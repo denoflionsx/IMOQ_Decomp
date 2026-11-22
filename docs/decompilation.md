@@ -3952,6 +3952,14 @@ compiler-only functions, instructions, data, relocations, and raw symbol
 entries remain exact; only line tables and 49 compiler-private numbers
 change. Other debug comparison metrics remain unchanged.
 
+`ccGoblinSummonsElement` construction reproduces all 76 retail row
+addresses with separate star speed and acceleration stores and the star
+pointer advanced in the loop body. Both stores retain retail order, and only
+the index advances in the `for` clause. All 195 compiler-only functions remain
+exact, and only debug sections change. Full-definition LCS increases to
+9,765; type-entry and full-definition exact-position counts decrease to
+1,516 and 1,511. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

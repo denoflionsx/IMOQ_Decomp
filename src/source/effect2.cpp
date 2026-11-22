@@ -4085,7 +4085,7 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
 
         m_starTbl = new STAR_T[8];
         star = m_starTbl;
-        for (int i = 0; i < 8; star++, i++) {
+        for (int i = 0; i < 8; i++) {
             sceVu0CopyVector(sp, m_tPos);
             ccTransPosW2P(spP, sp);
             ClearVector(offset);
@@ -4113,9 +4113,11 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
             PauseGenerator(elm->m_gpTail);
             elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
             elm->SetFade(0.0f, 1.0f, 5.0f);
-            elm->m_accel[2] = elm->m_speed[2] = -10.0f;
+            elm->m_speed[2] = -10.0f;
+            elm->m_accel[2] = -10.0f;
             star->interval = i * 5;
             star->status = 0;
+            star++;
         }
         break;
     }
