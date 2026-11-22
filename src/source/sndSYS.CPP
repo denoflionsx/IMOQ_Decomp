@@ -1132,24 +1132,36 @@ int ccSndCmd3(int command, spointer data)
 
 void ccSound::bgmChange()
 {
-    if (sqReadyFlag && battleField && sqNum >= 2 && pgRideFlag != 1) {
-        if (bgmChangeFlag == 0 && game->inBattle) {
-            ccSndCmd3(0x130, 0);
-            bgmChangeFlag = 1;
-            sqStatus[1] = 1;
-            if (playtype != 2) {
-                ccSqFade(0, 0, 30, 3);
-            }
+    if (sqReadyFlag) {
+        if (battleField) {
+            if (sqNum >= 2) {
+                if (pgRideFlag != 1) {
+                    if (bgmChangeFlag == 0) {
+                        if (game->inBattle) {
+                            ccSndCmd3(0x130, 0);
+                            bgmChangeFlag = 1;
+                            sqStatus[1] = 1;
+                            if (playtype != 2) {
+                                ccSqFade(0, 0, 30, 3);
+                            }
 
-            ccSqFade(1, 0x100, 30, 1);
-        }
-        else if (bgmChangeFlag == 1 && !game->inBattle) {
-            ccSndCmd3(0x130, 0);
-            bgmChangeFlag = 0;
-            sqStatus[0] = 1;
-            ccSqFade(1, 0, 30, 3);
-            if (playtype != 2) {
-                ccSqFade(0, 0x100, 30, 1);
+                            ccSqFade(1, 0x100, 30, 1);
+                            return;
+                        }
+                    }
+
+                    if (bgmChangeFlag == 1) {
+                        if (!game->inBattle) {
+                            ccSndCmd3(0x130, 0);
+                            bgmChangeFlag = 0;
+                            sqStatus[0] = 1;
+                            ccSqFade(1, 0, 30, 3);
+                            if (playtype != 2) {
+                                ccSqFade(0, 0x100, 30, 1);
+                            }
+                        }
+                    }
+                }
             }
         }
     }

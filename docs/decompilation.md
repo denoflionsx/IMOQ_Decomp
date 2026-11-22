@@ -3090,6 +3090,17 @@ still differs. Native sections and symbol entries remain unchanged; six
 private constants are renumbered, and data verification passes. All other
 top-level debug metrics remain unchanged.
 
+`ccSound::bgmChange` tests readiness, battle-field availability, sequence
+count and ride state in nested gates, giving each its retail row. The two
+change-flag tests each contain their battle-state test; the first successful
+transition returns after its crossfade, as its native branch to the shared
+exit shows, before the separate return-to-field check. All 24 retail row
+addresses match, preserving command order, status writes, play-type gates
+and both fade directions. Relative source-line spacing still differs. Native
+sections and symbol entries remain unchanged; two private constants are
+renumbered, and data verification passes. All other top-level debug metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
