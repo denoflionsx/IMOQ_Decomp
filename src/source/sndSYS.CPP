@@ -1108,13 +1108,9 @@ int ccSndCmd3(int command, spointer data)
     mode = 0; // UNUSED: for DWARF
     rsize = 0;
     waitCnt = 0;
-    if (ccSnd->loadFlag) {
-        return -1;
-    }
+    if (ccSnd->loadFlag) return -1;
 
-    if (ccSnd->rpcCmd3 == 1) {
-        return -1;
-    }
+    if (ccSnd->rpcCmd3 == 1) return -1;
 
     if (sifFlag < 0) {
         sifFlag = 0;
@@ -1122,13 +1118,9 @@ int ccSndCmd3(int command, spointer data)
     }
 
     ccSnd->rpcCmd3 = 1;
-    if (command & 0x8000) {
-        rsize = 0x40;
-    }
+    if (command & 0x8000) rsize = 0x40;
 
-    if (command == 0x80C0) {
-        rsize = 0x60;
-    }
+    if (command == 0x80C0) rsize = 0x60;
 
     if (command & 0x1000) {
         sceSifCallRpc(&gCd2, command, 1, (void*)data, 0x40, sbuff2, rsize, 0, 0);

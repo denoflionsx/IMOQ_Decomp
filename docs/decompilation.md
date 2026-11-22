@@ -2030,6 +2030,12 @@ preserving locals, negative steering parameter handling, speed-reduction
 arithmetic and the three final steering guards. Relative source-line spacing
 still differs; only line-table sections change.
 
+`ccSndCmd3` keeps its two busy-state returns and two receive-size
+assignments with their guards. All thirty-six retail row addresses match,
+preserving locals, RPC arguments, buffers, command history and synchronization
+loop. Relative source-line spacing still differs; only line-table sections
+change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
