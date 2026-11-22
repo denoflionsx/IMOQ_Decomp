@@ -336,53 +336,28 @@ void ROOTTOWN01::DrawObj(float* camPos)
         if (modelArray[i]->type == 2) {
             if (clip[0]) {
                 if (i != 7 && i != 9 && i != 10 && i != 12 && i != 14 && i != 15) {
-                    if (i == 11 && camPos[1] > 2000.0f) {
-                        modelArray[29]->Draw();
-                    }
-                    else if (i == 8 && camPos[1] > 2200.0f) {
-                        modelArray[30]->Draw();
-                    }
-                    else if (i != 29 && i != 30) {
-                        modelArray[i]->Draw();
-                    }
+                    if (i == 11 && camPos[1] > 2000.0f) modelArray[29]->Draw();
+                    else if (i == 8 && camPos[1] > 2200.0f) modelArray[30]->Draw();
+                    else if (i != 29 && i != 30) modelArray[i]->Draw();
                 }
-            }
-            else if (clip[1]) {
+            } else if (clip[1]) {
                 if (i != 7 && i != 9 && i != 10 && i != 16 && i != 17) {
                     if (!clip[2]) {
-                        if (i == 11 && camPos[1] > 2000.0f) {
-                            modelArray[29]->Draw();
-                        }
-                        else if (i == 8 && camPos[1] > 2200.0f) {
-                            modelArray[30]->Draw();
-                        }
-                        else if (i != 29 && i != 30) {
-                            modelArray[i]->Draw();
-                        }
+                        if (i == 11 && camPos[1] > 2000.0f) modelArray[29]->Draw();
+                        else if (i == 8 && camPos[1] > 2200.0f) modelArray[30]->Draw();
+                        else if (i != 29 && i != 30) modelArray[i]->Draw();
                     }
                     else if (i != 12) {
-                        if (i == 11 && camPos[1] > 2000.0f) {
-                            modelArray[29]->Draw();
-                        }
-                        else if (i == 8 && camPos[1] > 2200.0f) {
-                            modelArray[30]->Draw();
-                        }
-                        else if (i != 29 && i != 30) {
-                            modelArray[i]->Draw();
-                        }
+                        if (i == 11 && camPos[1] > 2000.0f) modelArray[29]->Draw();
+                        else if (i == 8 && camPos[1] > 2200.0f) modelArray[30]->Draw();
+                        else if (i != 29 && i != 30) modelArray[i]->Draw();
                     }
                 }
             }
             else if (camPos[1] <= 1600.0f || i != 23) {
-                if (i == 11 && camPos[1] > 1600.0f) {
-                    modelArray[29]->Draw();
-                }
-                else if (i == 8 && camPos[1] > 2400.0f) {
-                    modelArray[30]->Draw();
-                }
-                else if (i != 29 && i != 30) {
-                    modelArray[i]->Draw();
-                }
+                if (i == 11 && camPos[1] > 1600.0f) modelArray[29]->Draw();
+                else if (i == 8 && camPos[1] > 2400.0f) modelArray[30]->Draw();
+                else if (i != 29 && i != 30) modelArray[i]->Draw();
             }
         }
     }

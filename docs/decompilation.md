@@ -2016,6 +2016,14 @@ conversion API and arithmetic remain intact; native sections are unchanged.
 The type-entry subsequence gains one entry and its exact-position count
 loses one; definitions and references remain unchanged.
 
+`ROOTTOWN01::DrawObj` keeps its twelve conditional model draws with
+their guards and joins the `clip[1]` branch boundary. All thirty retail row
+addresses match, preserving camera culling, exclusions, model 29/30
+substitutions, loop order and texture-group flow. Relative source-line spacing
+still differs; only line-table sections change. The shorter source shifts the
+absolute lines of `Draw` and `DrawFloor`, removing their byte-exact table
+status while retaining their exact relative lines and row addresses.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
