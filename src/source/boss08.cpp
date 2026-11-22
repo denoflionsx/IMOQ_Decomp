@@ -419,69 +419,68 @@ void ccBoss08::Affect()
     ccBoss08Seed* s;
     int i;
 
-    if (actForbid != 2 && !lockPlayer) {
-        hp = HP;
-        mhp = MaxHPOf(this);
-        p0 = GetAffectParam(0);
-        switch (affectType) {
-        case 1:
-        case 3:
-            if (!checkPartyAnnihilation() && !compulsionGameOver) {
-                ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
-                ccHitMarkDisp(this, GetAffectPerson());
-                hp -= p0;
-                if (hp <= 0) {
-                    hp = 0;
-                    m_pauseCntDownFlag = 1;
-                    s = m_seedTbl;
-                    for (i = 0; i < 8; i++) {
-                        if (!s->CheckExit()) {
-                            s->ChangeAction(14, 2, 4);
+    if (actForbid != 2) {
+        if (!lockPlayer) {
+            hp = HP;
+            mhp = MaxHPOf(this);
+            p0 = GetAffectParam(0);
+            switch (affectType) {
+            case 1:
+            case 3:
+                if (!checkPartyAnnihilation() && !compulsionGameOver) {
+                    ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+                    ccHitMarkDisp(this, GetAffectPerson());
+                    hp -= p0;
+                    if (hp <= 0) {
+                        hp = 0;
+                        m_pauseCntDownFlag = 1;
+                        s = m_seedTbl;
+                        for (i = 0; i < 8; i++) {
+                            if (!s->CheckExit())
+                                s->ChangeAction(14, 2, 4);
+
+                            s++;
                         }
 
-                        s++;
+                        ChangeAction(14, 2, 4);
+                    }
+                    else {
+                        if (!m_preFlash) {
+                            m_dmgCount++;
+                        }
+
+                        if (affectType == 1) {
+                            ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
+                        }
                     }
 
-                    ChangeAction(14, 2, 4);
+                    HP = hp;
                 }
-                else {
-                    if (!m_preFlash) {
-                        m_dmgCount++;
-                    }
-
-                    if (affectType == 1) {
-                        ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
-                    }
-                }
+                break;
+            case 7:
+            case 9:
+                ccEntryFlyFontNum(20, p0, pos, 1.4f, 1.5f, -20);
+                hp += p0;
+                if (hp > mhp) hp = mhp;
 
                 HP = hp;
+                break;
+            case 13:
+                break;
+            case 5:
+                stop = 1;
+                break;
+            case 6:
+                stop = 0;
+                break;
+            case 2:
+            case 4:
+            case 8:
+            case 10:
+            case 20:
+            case 0:
+                break;
             }
-            break;
-        case 7:
-        case 9:
-            ccEntryFlyFontNum(20, p0, pos, 1.4f, 1.5f, -20);
-            hp += p0;
-            if (hp > mhp) {
-                hp = mhp;
-            }
-
-            HP = hp;
-            break;
-        case 13:
-            break;
-        case 5:
-            stop = 1;
-            break;
-        case 6:
-            stop = 0;
-            break;
-        case 2:
-        case 4:
-        case 8:
-        case 10:
-        case 20:
-        case 0:
-            break;
         }
     }
 }
@@ -768,8 +767,7 @@ static void _calcJumpPos(float* pos, ccJumpData* d)
     sceVu0FMATRIX m;
 
     t = d->time;
-    T = 1.0f - t;
-    TT = T * T;
+    T = 1.0f - t; TT = T * T;
     tt = t * t;
     b[0] = TT * T;
     b[1] = 3.0f * TT * t;
@@ -860,21 +858,15 @@ void ccBoss08::OnThinkEscape()
     cnt = actCount++;
     moveSpd = 20.0f;
     if (!(cnt & 0x1F)) {
-        d = targetDirc - centerDirc;
-        if ((float)fabs(d) < 1.5707964f) {
+        d = fabs(targetDirc - centerDirc);
+        if (d < 1.5707964f)
             md = targetDirc - 1.5707964f;
-        }
-        else {
+        else
             md = 1.5707964f + targetDirc;
-        }
 
         // The original corrects d, not md, above pi
-        if (md > 3.1415927f) {
-            d -= 6.2831855f;
-        }
-        else if (md < -3.1415927f) {
-            md += 6.2831855f;
-        }
+        if (md > 3.1415927f) d -= 6.2831855f;
+        else if (md < -3.1415927f) md += 6.2831855f;
 
         actDirc[2] = md;
     }
@@ -1075,17 +1067,14 @@ void ccBoss08::OnThinkBodyPress()
             }
 
             sceVu0CopyVector(pos, tpos);
-            param[0] = 1.0f;
-            param[1] = 0.3f;
-            param[2] = 20.0f;
+            param[0] = 1.0f; param[1] = 0.3f; param[2] = 20.0f;
             ccBossEffAutoSamonRingCreate(tpos, dirc, param, 203);
             break;
         }
 
         sceVu0CopyVector(p1, m_prevPressPos);
         sceVu0CopyVector(p2, tpos);
-        p1[2] += 500.0f;
-        p2[2] += 500.0f;
+        p1[2] += 500.0f; p2[2] += 500.0f;
         Bezier3(pos, m_prevPressPos, p1, p2, tpos, m_splineTime);
         ccTransPosW2P(posP, pos);
         CalcTargetInfo();
@@ -1301,10 +1290,8 @@ ccBoss08Seed::ccBoss08Seed()
     eai->transparency = 1.0f;
     eai->transSpd = -0.033333335f;
     eai->colorAlpha = 100.0f;
-    eai->ss[0] = eai->ss[1] = eai->ss[2] = 3.0f;
-    eai->ss[3] = 1.0f;
-    eai->es[0] = eai->es[1] = eai->es[2] = 9.0f;
-    eai->es[3] = 1.0f;
+    eai->ss[0] = eai->ss[1] = eai->ss[2] = 3.0f; eai->ss[3] = 1.0f;
+    eai->es[0] = eai->es[1] = eai->es[2] = 9.0f; eai->es[3] = 1.0f;
     eai->scaleTime = 30.0f;
 }
 
@@ -1544,10 +1531,8 @@ void ccBoss08Seed::OnThinkFly()
     if (!m_rangeOutFlag && moveVector[2] < -7.0f) {
         if (pos[2] <= 75.0f) {
             pos[2] = 50.0f;
-            sceVu0CopyVector(sp, pos);
-            sp[2] += 100.0f;
-            sceVu0CopyVector(ep, pos);
-            ep[2] -= 100.0f;
+            sceVu0CopyVector(sp, pos); sp[2] += 100.0f;
+            sceVu0CopyVector(ep, pos); ep[2] -= 100.0f;
             if (ccHitCheckLM(sp, ep, 0x20000000) == -1.0f) {
                 m_rangeOutFlag = 1;
                 return;

@@ -1606,10 +1606,26 @@ preserving movement reset, drain-effect creation and the delayed exit. Relative
 source-line spacing still differs; only line-table sections change.
 
 `ccBoss08Seed::OnThinkFly` keeps four damping assignments with their
-guards and uses `SetTransparencyOf` for fading. All 37 retail row addresses
-remain, with two extra rows at the separate collision-probe vector adjustments,
-down from seven. Collision handling, bounce thresholds, rotation updates and
-local records are preserved; only line-table sections change.
+guards and uses `SetTransparencyOf` for fading. Each collision-probe endpoint is
+copied and offset on one line, `sceVu0CopyVector(sp, pos); sp[2] += 100.0f;`, because
+retail has no rows at the offsets (+0x8c and +0xb4). All 37 retail row addresses match.
+`ccBoss08Seed::ccBoss08Seed` sets each after-image scale vector's `w` on the line of its
+other lanes; retail has no rows at those stores (+0x268 and +0x27c). All 28 retail row
+addresses match.
+`_calcJumpPos` computes `T` and its square on one line, `T = 1.0f - t; TT = T * T;` (no
+retail row at +0x2c). All 17 retail row addresses match.
+`ccBoss08::OnThinkBodyPress` sets the summon-ring parameters on one line and raises both
+spline control points on one line; retail has no rows at the second and third parameter
+stores (+0x13c, +0x148) or the second raise (+0x1b0). All 29 retail row addresses match.
+`ccBoss08::Affect` tests the action lock and the player lock in nested `if`s, because
+retail starts a row at each (+0x1c and +0x2c). The seed-exit loop's action call is a
+two-line single-statement `if` body (no row at +0x1c4), and the healing cap stays on its
+guard line (none at +0x2ec). All 38 retail row addresses match.
+`ccBoss08::OnThinkEscape` uses `ccBoss06::OnThinkEscape`'s layout: `d` holds the
+absolute heading difference (retail's test row starts at +0x80, after the conversion
+calls), the side choice is a two-line single-statement `if`/`else` (no row at +0x88), and
+both wrap corrections stay on their guard lines (none at +0xb8 or +0xe0). All 32 retail
+row addresses match.
 
 `ccBoss06::OnThinkEpitaphWave` clears its HP and SP drain fields in one
 chained assignment, preserving the HP-then-SP store order. All twenty-nine
