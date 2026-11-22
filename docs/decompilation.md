@@ -1959,6 +1959,13 @@ relative source-line spacing, preserving multiply/add order, signed-short
 result stores, element order and the 0–999 bounds. Native sections remain
 unchanged.
 
+`ccMulBattleAbility` keeps all sixteen bounds assignments with their
+guards, like `ccMulAttribute`. All twenty-six rows match retail addresses,
+columns and relative source-line spacing, preserving multiply/add order,
+signed-short result stores, field order and the 0–999 bounds. Both exact-position
+type counts lose one entry; definitions, references and native sections
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

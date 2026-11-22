@@ -2524,68 +2524,36 @@ void ccAddTolerance(ccTolerance* d, ccTolerance* s, int limMax, int limMin)
 void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
 {
     d->pAtk += s->pAtk * m;
-    if (d->pAtk > 999) {
-        d->pAtk = 999;
-    }
-    else if (d->pAtk < 0) {
-        d->pAtk = 0;
-    }
+    if (d->pAtk > 999) d->pAtk = 999;
+    else if (d->pAtk < 0) d->pAtk = 0;
 
     d->pDef += s->pDef * m;
-    if (d->pDef > 999) {
-        d->pDef = 999;
-    }
-    else if (d->pDef < 0) {
-        d->pDef = 0;
-    }
+    if (d->pDef > 999) d->pDef = 999;
+    else if (d->pDef < 0) d->pDef = 0;
 
     d->pHit += s->pHit * m;
-    if (d->pHit > 999) {
-        d->pHit = 999;
-    }
-    else if (d->pHit < 0) {
-        d->pHit = 0;
-    }
+    if (d->pHit > 999) d->pHit = 999;
+    else if (d->pHit < 0) d->pHit = 0;
 
     d->pEva += s->pEva * m;
-    if (d->pEva > 999) {
-        d->pEva = 999;
-    }
-    else if (d->pEva < 0) {
-        d->pEva = 0;
-    }
+    if (d->pEva > 999) d->pEva = 999;
+    else if (d->pEva < 0) d->pEva = 0;
 
     d->mAtk += s->mAtk * m;
-    if (d->mAtk > 999) {
-        d->mAtk = 999;
-    }
-    else if (d->mAtk < 0) {
-        d->mAtk = 0;
-    }
+    if (d->mAtk > 999) d->mAtk = 999;
+    else if (d->mAtk < 0) d->mAtk = 0;
 
     d->mDef += s->mDef * m;
-    if (d->mDef > 999) {
-        d->mDef = 999;
-    }
-    else if (d->mDef < 0) {
-        d->mDef = 0;
-    }
+    if (d->mDef > 999) d->mDef = 999;
+    else if (d->mDef < 0) d->mDef = 0;
 
     d->mHit += s->mHit * m;
-    if (d->mHit > 999) {
-        d->mHit = 999;
-    }
-    else if (d->mHit < 0) {
-        d->mHit = 0;
-    }
+    if (d->mHit > 999) d->mHit = 999;
+    else if (d->mHit < 0) d->mHit = 0;
 
     d->mEva += s->mEva * m;
-    if (d->mEva > 999) {
-        d->mEva = 999;
-    }
-    else if (d->mEva < 0) {
-        d->mEva = 0;
-    }
+    if (d->mEva > 999) d->mEva = 999;
+    else if (d->mEva < 0) d->mEva = 0;
 }
 
 void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
