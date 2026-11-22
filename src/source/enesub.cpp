@@ -1465,9 +1465,7 @@ void ccEnemyBrPart::anim()
         effAnmPat++;
         effAnmPat++;
         effAnmPat++;
-        if (effAnmPat > 15) {
-            effAnmPat = 0;
-        }
+        if (effAnmPat > 15) { effAnmPat = 0; }
 
         eff->scaleX += bparam->param1[3];
         eff->scaleY += bparam->param1[3];
@@ -1476,17 +1474,13 @@ void ccEnemyBrPart::anim()
         break;
     case 2:
         effAnmPat++;
-        if (effAnmPat > 31) {
-            effAnmPat = 31;
-        }
+        if (effAnmPat > 31) { effAnmPat = 31; }
 
         eff->scaleX += bparam->param2[3];
         eff->scaleY += bparam->param2[3];
 
         ccSetDist(&transparency, -0.5f, 0.02f);
-        if (transparency < 0.01f) {
-            transparency = 0.0f;
-        }
+        if (transparency < 0.01f) { transparency = 0.0f; }
 
         eff->transparency = transparency;
         break;

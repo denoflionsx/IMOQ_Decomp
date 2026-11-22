@@ -1702,6 +1702,12 @@ initialization, `v`, `v2`, `pos` and `rot`, position stores, transform APIs and
 layer changes. Relative source-line spacing still differs; native sections
 remain unchanged.
 
+`ccEnemyBrPart::anim` keeps both frame clamps and the transparency
+cutoff with their guards. All twenty-one retail row addresses match,
+preserving the four separate frame increments, scale updates, `ccSetDist`
+calls and final transparency stores. Relative source-line spacing still
+differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
