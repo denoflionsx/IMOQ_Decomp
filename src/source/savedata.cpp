@@ -616,9 +616,7 @@ void SaveData_control::Slot_control()
             saveSys->SlotSelectReq();
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (Slot == 0) {
-                tempback = &Back[1];
-            }
+            if (Slot == 0) tempback = &Back[1];
             else {
                 tempback = &Back[2];
             }

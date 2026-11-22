@@ -3999,6 +3999,13 @@ data, relocations, and raw symbol entries remain exact; 26 compiler-private
 numbers change. Type-entry and full-definition exact-position counts decrease
 to 1,515 and 1,510. Other debug comparison metrics remain unchanged.
 
+`SaveData_control::Slot_control` reproduces all 62 retail row addresses
+with a short first arm in the slot-background selection, retaining the
+braced `else`. The braced first arm adds rows at the background address
+and branch. All 20 compiler-only functions remain exact, and only debug
+sections change. Type-entry and full-definition exact-position counts
+increase to 1,516 and 1,511. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
