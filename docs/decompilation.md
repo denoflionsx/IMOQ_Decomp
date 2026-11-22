@@ -4475,6 +4475,19 @@ entries remain exact; only debug sections and twenty-one compiler-private
 numbers change. Type-entry and full-definition exact-position counts each
 decrease by one, to 1,519 and 1,514; other debug comparison metrics remain unchanged.
 
+`ccAI::FollowBeacon` reproduces all 22 retail row addresses with a short
+unfinished-route landmark guard and separate `moveFlag`/`runFlag` stores in
+place of the combined `SetBodyMoveRun` call. The short guard removes +0x78;
+the separate stores recover +0x10c. Both native bitfield updates remain exact.
+Arrival-distance comparison, destination lookup, route completion, marker
+selection, area test, random wait calculation, and action-state updates remain
+unchanged. All 170 compiler-only functions, instructions, data, relocations,
+and raw symbol entries remain exact; only debug sections and twenty-three
+compiler-private numbers change. Type-entry and full-definition LCS each
+increase by two, to 9,793 and 9,765; their exact-position counts increase by
+one, to 1,520 and 1,515. Variable-owned type LCS and exact-position counts each
+decrease by one, to 2,225 and 477. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

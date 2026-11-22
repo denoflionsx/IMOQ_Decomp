@@ -2150,9 +2150,7 @@ void ccAI::FollowBeacon()
     navi.GetDestination(tp);
     dd = MoveP2P(mp, tp, 1);
     if (dd < 150.0f) {
-        if (!navi.finishFlag) {
-            navi.landmark++;
-        }
+        if (!navi.finishFlag) navi.landmark++;
 
         if (navi.step <= navi.landmark) {
             navi.finishFlag = 1;
@@ -2162,7 +2160,8 @@ void ccAI::FollowBeacon()
                 SetTargetPosDirc(dp->pos);
             }
 
-            SetBodyMoveRun(bp, 0);
+            bp->moveFlag = 0;
+            bp->runFlag = 0;
             if (game->area == 0) {
                 actTime = (rand() >> 3) % 15 * 30 + 100;
                 actTypeOld = actType;
