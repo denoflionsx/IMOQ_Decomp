@@ -4775,6 +4775,20 @@ LCS are 9,786/9,759, with 1,526/1,521 at their original positions; relative to
 the preceding verified contribution, order counts are unchanged and position
 counts decrease by two. Other top-level metrics remain unchanged.
 
+`ccAI::ChatCommandHealPlz` reproduces all 21 retail row addresses with
+short skill-mask, condition, active-skill, scheduling, and first-time guards.
+The existing `InBattle(game)` accessor separates its load from the battle-mode
+comparison, recovering +0xc4; the short guards remove
++0x24/+0x7c/+0x98/+0xb0/+0x18c. Eligibility order, normal/battle healing
+dispatch, self/skill flags, command reset, first-time clear, and result behavior
+remain unchanged. All 170 compiler-only functions, native sections, relocations,
+raw symbol entries, and this function's complete retail local records remain
+exact. Only debug sections and one compiler-private number change, and the
+data audit passes. Row-PC agreement rises to 3,497 of 4,397 tables. Type-entry
+and full-definition LCS each increase by one, to 9,787 and 9,760; exact-position
+counts each decrease by five, to 1,521 and 1,516. Other top-level debug metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -8388,24 +8388,16 @@ int ccAI::ChatCommandHealPlz()
     ccCondition* cd;
 
     result = 0;
-    if (!(skillMask & 4)) {
-        return result;
-    }
+    if (!(skillMask & 4)) return result;
 
     cd = bodyPtr->GetCondition();
-    if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) {
-        return 0;
-    }
+    if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) return 0;
 
-    if (bodyPtr->skillID > 1) {
-        return result;
-    }
+    if (bodyPtr->skillID > 1) return result;
 
-    if (CheckHealingSchedule()) {
-        return 0;
-    }
+    if (CheckHealingSchedule()) return 0;
 
-    if (game->inBattle == 1) {
+    if (InBattle(game) == 1) {
         result = HealPlzBattleMode();
     }
     else {
@@ -8427,9 +8419,7 @@ int ccAI::ChatCommandHealPlz()
         }
     }
 
-    if (firstTime) {
-        firstTime = 0;
-    }
+    if (firstTime) firstTime = 0;
 
     return result;
 }
