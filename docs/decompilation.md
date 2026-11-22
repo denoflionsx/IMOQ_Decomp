@@ -3127,6 +3127,15 @@ timeout flag and return values. Relative source-line spacing still differs.
 Only raw `.line` sections change; all other top-level debug metrics remain
 unchanged.
 
+`sewordCmd2` polls in a `do` loop, with `sceSifCheckStatRpc` assigned to
+`sifCheck` in the body and the nonzero test at the tail. This follows the
+call-then-condition layout in `ccSndSQLoad` and the RPC initialization loops.
+Retail records the call at +0x60 and the condition at +0x70; assigning in an
+empty `while` condition omitted the latter row. All 11 retail row addresses
+match, preserving the busy guard, RPC arguments, polling and return value.
+Relative source-line spacing still differs. Only raw `.line` sections change;
+all other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -1378,8 +1378,9 @@ int sewordCmd2(int command, void* dataAdrs, int dataSize)
 
     rpc4called = 1;
     sceSifCallRpc(&gCd4, command, 1, dataAdrs, dataSize, sbuff4, 0, 0, 0);
-    while ((sifCheck = sceSifCheckStatRpc(&gCd4.rpcd)) != 0) {
-    }
+    do {
+        sifCheck = sceSifCheckStatRpc(&gCd4.rpcd);
+    } while (sifCheck != 0);
 
     rpc4called = 0;
     return sbuff4[0];
