@@ -4729,6 +4729,20 @@ reducing byte-exact tables to 40; their row addresses and relative lines
 remain exact. Other top-level metrics remain unchanged from the preceding
 verified contribution.
 
+`ccAI::ChatMessageModify` reproduces all 47 retail row addresses with
+cuddled placeholder `else if` arms and short guards for the supplied name,
+first argument, and second argument copies. The branch boundaries remove
++0xb8/+0x138/+0x1b0; the short copy guards remove
++0xcc/+0xdc/+0x14c/+0x15c/+0x1c4/+0x1d4. Placeholder recognition, party-name
+fallbacks, space fallbacks, pointer/count traversal, the 79-character stop test,
+and final terminator remain unchanged. All 170 compiler-only functions, native
+sections, relocations, raw symbol entries, and private names remain exact;
+only debug sections change. The integrated build and data audit pass. With
+the concurrent target-selector and boss-eight recoveries, row-PC agreement
+reaches 3,487 of 4,397 tables. Variable-owned type LCS decreases by one, to
+2,223; all other top-level debug metrics remain unchanged from the preceding
+verified contribution.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

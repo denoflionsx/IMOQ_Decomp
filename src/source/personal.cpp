@@ -3514,11 +3514,8 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
                 }
 
                 mp += 2;
-            }
-            else if (mp[1] == '1') {
-                if (name) {
-                    strcpy(np, name);
-                }
+            } else if (mp[1] == '1') {
+                if (name) strcpy(np, name);
                 else {
                     strcpy(np, getPartyMenberChar(0)->base->name);
                 }
@@ -3529,11 +3526,8 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
                 }
 
                 mp += 2;
-            }
-            else if (mp[1] == 'a') {
-                if (arg1) {
-                    strcpy(np, arg1);
-                }
+            } else if (mp[1] == 'a') {
+                if (arg1) strcpy(np, arg1);
                 else {
                     strcpy(np, " ");
                 }
@@ -3544,11 +3538,8 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
                 }
 
                 mp += 2;
-            }
-            else if (mp[1] == 'b') {
-                if (arg2) {
-                    strcpy(np, arg2);
-                }
+            } else if (mp[1] == 'b') {
+                if (arg2) strcpy(np, arg2);
                 else {
                     strcpy(np, " ");
                 }

@@ -114,14 +114,14 @@ retain their relative order, measured by the longest common subsequence per file
 Comparing the full definitions of the types they reference gives 9,759 of
 50,846 in order, with 1,523 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,224 of
+When each type is identified by the file variables that refer to it, 2,223 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,486 of 4,397 line tables. Of those, 768 also
+All row addresses agree in 3,487 of 4,397 line tables. Of those, 768 also
 reproduce every column and the spacing between source lines. Forty tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,
@@ -144,7 +144,6 @@ All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccSkill::SummonsSystem` retains all 94 retail rows, with two extra sound-switch break rows.
 `ccSoundRpc` retains all 43 retail row addresses, with one extra at its standby call.
 `ccObjPartCreate0580::Ctrl` retains all 44 retail rows, with one extra at the lifetime comparison.
-`ccSelectTarget` retains 102 of 103 retail row addresses, with none extra.
 `ccRegisterDifficultyEnemy` retains 30 of 31 retail row addresses, with none extra.
 `ccBoss04::OnThinkEscape` retains all 23 retail row addresses, with one extra angle-branch row.
 `ccBossEffMeteoSworm` construction retains all 46 retail rows, with one extra light-range row.
@@ -154,7 +153,6 @@ All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccBossEffStarDustFlash::_Generate` retains all 74 retail rows, with one extra completion-check row.
 `ccAnimateObject::AnimateScale` retains all 26 retail rows, with one extra scale-pointer setup row.
 `ccWaterSummonsElement::Level4` retains all 32 retail rows, with one extra sound-call row.
-`ccBoss08Seed::OnThinkFly` retains all 37 retail rows, with two extra rows.
 The `ccBossEffCinemaFade` destructor retains all six retail rows, with one extra fade-array guard row.
 The `ccDrawEnv` constructor retains all four retail rows, with one extra initialization row.
 `CLOUD::Move` retains all thirty-one retail rows, with one extra terrain-assignment row.
