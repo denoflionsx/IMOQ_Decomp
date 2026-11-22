@@ -5264,23 +5264,18 @@ void ccBossEffStarDustFlash::_Generate()
     float v;
     float s;
 
-    allEnd = 1;
-    allUp = 1;
+    allUp = allEnd = 1;
     n = m_tblNum;
     tbl = m_starTbl;
     eff = &m_star;
-    if (cmn_bossCam->ResetFlg == 5) {
-        sceVu0CopyVector(cmn_bossCam->CamView, m_cp);
+    if (cmn_bossCam->ResetFlg == 5) sceVu0CopyVector(cmn_bossCam->CamView, m_cp);
+
+    if (m_energyUp >= m_tblNum / 3 && m_actCount++ < 60) {
+        v = (3000.0f - m_cp[2]) / 60.0f;
+        m_cp[2] += v;
     }
 
-    if (m_energyUp >= m_tblNum / 3) {
-        if (m_actCount++ < 60) {
-            v = (3000.0f - m_cp[2]) / 60.0f;
-            m_cp[2] += v;
-        }
-    }
-
-    for (i = 0; i < n; tbl++, i++) {
+    for (i = 0; i < n; i++) {
         switch (tbl->status) {
         case 0:
             if (tbl->interval-- < 0) {
@@ -5352,6 +5347,7 @@ void ccBossEffStarDustFlash::_Generate()
             eff->scaleX = eff->scaleY = tbl->scale;
             eff->Draw(tbl->p, 0);
         }
+        tbl++;
     }
 
     if (m_eScale) {
@@ -5363,9 +5359,10 @@ void ccBossEffStarDustFlash::_Generate()
 
     if (allUp) {
         tbl = m_starTbl;
-        for (i = 0; i < m_tblNum; tbl++, i++) {
+        for (i = 0; i < m_tblNum; i++) {
             tbl->interval = (i >> 2) * 5;
             tbl->status = 5;
+            tbl++;
         }
     }
 

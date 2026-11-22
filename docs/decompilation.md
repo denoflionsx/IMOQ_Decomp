@@ -3725,6 +3725,14 @@ LCS decreases to 9,794, while type-entry and full-definition exact-position
 counts increase to 1,517 and 1,511. Full-definition LCS, instructions, data,
 function attributes, and other debug metrics remain unchanged.
 
+`ccBossEffStarDustFlash::_Generate` retains all 74 retail row addresses
+with shared completion-flag initialization, a short camera-view guard, a
+combined energy/count guard, and both star-table pointers advanced in their
+loop bodies. One extra row remains in the unused `allGen` completion check;
+shortening that guard drops its required row. Instructions, data, relocations,
+and raw symbol entries stay exact; 20 compiler-private numbers change.
+All aggregate debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -141,6 +141,7 @@ All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccBossEffMeteoSworm::Draw` retains all 37 retail rows, with one extra initialization row.
 `ccBossEffNeedle::Draw` retains all 44 retail rows, with two extra calculation and fog-setup rows.
 `ccBossEffStarDustFlash::_Concentrate` retains all 37 retail rows, with three extra distance-branch and effect-parameter rows.
+`ccBossEffStarDustFlash::_Generate` retains all 74 retail rows, with one extra completion-check row.
 `ccBoss08Seed::OnThinkFly` retains all 37 retail rows, with two extra rows.
 The `EVENTAREA06` destructor retains its four retail rows, with one extra row.
 The `ccBossEffCinemaFade` destructor retains all six retail rows, with one extra fade-array guard row.
