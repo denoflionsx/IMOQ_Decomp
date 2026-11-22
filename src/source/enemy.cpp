@@ -1825,22 +1825,14 @@ void ccEnemy::actMove(float targetMd, float paramMd, float targetDd, float param
         }
 
         radS = rad1 - rad0;
-        if (radS > 3.1415927f) {
-            radS -= 6.2831855f;
-        }
+        if (radS > 3.1415927f) radS -= 6.2831855f;
 
-        if (radS < -3.1415927f) {
-            radS += 6.2831855f;
-        }
+        if (radS < -3.1415927f) radS += 6.2831855f;
 
-        if (radS < 0.0f) {
-            radS = -radS;
-        }
+        if (radS < 0.0f) radS = -radS;
 
         targetSpd -= targetSpd * (radS / (3.1415927f * paramReduce));
-        if (targetSpd < 0.0f) {
-            targetSpd = 0.0f;
-        }
+        if (targetSpd < 0.0f) targetSpd = 0.0f;
     }
 
     if (paramSpd) {

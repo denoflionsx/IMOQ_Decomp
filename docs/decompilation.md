@@ -2024,6 +2024,12 @@ still differs; only line-table sections change. The shorter source shifts the
 absolute lines of `Draw` and `DrawFloor`, removing their byte-exact table
 status while retaining their exact relative lines and row addresses.
 
+`ccEnemy::actMove` keeps its two angle wraps, magnitude conversion and
+speed floor with their guards. All twenty-two retail row addresses match,
+preserving locals, negative steering parameter handling, speed-reduction
+arithmetic and the three final steering guards. Relative source-line spacing
+still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
