@@ -102,9 +102,9 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         time = readPtr->ReadU32() << 8;
         val = readPtr->ReadU32();
         tf = time ? 1 : 0;
-        outputHeader.keyNum = inputHeader.keyNum + tf;
-        liner = (ccAnmCtrlColorLiner*)ccMalloc((outputHeader.keyNum + 1) * sizeof(ccAnmCtrlColorLinerKey) + sizeof(unsigned int));
+        liner = (ccAnmCtrlColorLiner*)ccMalloc((inputHeader.keyNum + tf + 1) * sizeof(ccAnmCtrlColorLinerKey) + sizeof(unsigned int));
         key = liner->keyTbl;
+        outputHeader.keyNum = inputHeader.keyNum + tf;
         liner->keyTbl[0].time = 0;
         liner->keyTbl[0].val = val;
         key++;
@@ -230,9 +230,9 @@ void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         time = readPtr->ReadU32() << 8;
         val = readPtr->ReadFloat();
         tf = time ? 1 : 0;
-        outputHeader.keyNum = inputHeader.keyNum + tf;
-        liner = (ccAnmCtrlFloatLiner*)ccMalloc((outputHeader.keyNum + 1) * sizeof(ccAnmCtrlFloatLinerKey) + sizeof(unsigned int));
+        liner = (ccAnmCtrlFloatLiner*)ccMalloc((inputHeader.keyNum + tf + 1) * sizeof(ccAnmCtrlFloatLinerKey) + sizeof(unsigned int));
         key = liner->keyTbl;
+        outputHeader.keyNum = inputHeader.keyNum + tf;
         liner->keyTbl[0].time = 0;
         liner->keyTbl[0].val = val;
         key++;
@@ -419,9 +419,9 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         value.y = readPtr->ReadFloat();
         value.z = readPtr->ReadFloat();
         tf = time ? 1 : 0;
-        outputHeader.keyNum = inputHeader.keyNum + tf;
-        liner = (ccAnmCtrlFVec3Liner*)ccMalloc((outputHeader.keyNum + 1) * sizeof(ccAnmCtrlFVec3LinerKey) + sizeof(unsigned int));
+        liner = (ccAnmCtrlFVec3Liner*)ccMalloc((inputHeader.keyNum + tf + 1) * sizeof(ccAnmCtrlFVec3LinerKey) + sizeof(unsigned int));
         key = liner->keyTbl;
+        outputHeader.keyNum = inputHeader.keyNum + tf;
         liner->keyTbl[0].time = 0;
         liner->keyTbl[0].x = value.x;
         liner->keyTbl[0].y = value.y;

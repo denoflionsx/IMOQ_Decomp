@@ -11409,6 +11409,14 @@ resolves the model's encoded material and bone index words into pointers.
 `ccModelChunk` has a `0x60`-byte header followed by `mmat[0]`, matching retail
 and the decoder TU's layout.
 
+`ccAnmCtrlColor_SetCtrl`, `ccAnmCtrlFloat_SetCtrl` and `ccAnmCtrlFVec3_SetCtrl`
+size their linear-key tables from `inputHeader.keyNum + tf + 1`, as
+`ccAnmCtrlRot_SetCtrl` does, and set `outputHeader.keyNum` after taking the first
+key pointer. CSE then keeps the key-count sum on the allocation's row: retail's row
+at the sum (+0xa4, +0xa0 and +0xf0) runs through the `ccMalloc` call, with no row at
+the size computation (+0xa8, +0xa4 and +0xf4). All 36, 40 and 57 retail row
+addresses match.
+
 `ConvALCNum_Obj` uses an inferred `GetObjectALCNum` inline. It encodes raw local
 numbers as `lcnum * 4 + 1` before lookup; the modified-parameter temporary
 preserves retail's register allocation. Retail records only the converter's
