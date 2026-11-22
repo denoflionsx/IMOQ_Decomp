@@ -2126,7 +2126,8 @@ void ccAI::FollowTargetTown(ccChar* target)
         sceVu0CopyVector(bodyPtr->dirc, dirc);
         if (((ccSpcChar*)bodyPtr)->moveFlag) {
             if (distTg < 50.0f) {
-                SetMoveRun(this, 0);
+                ((ccSpcChar*)bodyPtr)->moveFlag = 0;
+                ((ccSpcChar*)bodyPtr)->runFlag = 0;
             }
         }
         else if (((ccSpcChar*)bodyPtr)->CheckAction(1) && distTg > 180.0f) {

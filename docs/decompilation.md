@@ -3747,6 +3747,15 @@ compiler-private numbers decrease by one. Type-entry and full-definition LCS
 increase to 9,796 and 9,767, while exact-position counts decrease to 1,517 and
 1,511. Other debug comparison metrics remain unchanged.
 
+`ccAI::FollowTargetTown` reproduces all 24 retail row addresses with
+separate body movement and run-flag assignments in place of `SetMoveRun`,
+as in the matched `Greeting` sibling. All 170 compiler-only functions,
+instructions, data, relocations, and raw symbol entries remain exact; 23
+compiler-private numbers change. Type-entry and full-definition LCS decrease
+to 9,794 and 9,765, with exact-position counts of 1,512 and 1,506.
+Variable-owned type LCS increases to 2,228, with 477 at the original index.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
