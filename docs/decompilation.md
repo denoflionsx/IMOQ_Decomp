@@ -2659,6 +2659,14 @@ and window-state handling are unchanged. Each reproduces all twenty-one retail
 row addresses; relative source-line spacing still differs. Only debug sections
 change and all other comparison metrics remain unchanged.
 
+`ccChatMsg::OpenChat` writes its free-slot search as a brace-less `for` around
+the slot `if`: retail's row at +0xf4 covers the `if`'s fall-through, the
+increment and the loop test, with no row of its own at +0xf8. The speaker
+search above keeps its braces. All seventeen retail row addresses match,
+preserving the speaker reset, the first free slot's text, timer, width and
+speaker, and the unconditional -1 result. Relative source-line spacing still
+differs; only line-table sections change.
+
 `ccPucciguso::Main` uses `SetTransparencyOf` in both visibility branches
 and keeps its positive collision-distance adjustment with its guard. All
 seventy-three retail row addresses match, preserving vectors, collision APIs,

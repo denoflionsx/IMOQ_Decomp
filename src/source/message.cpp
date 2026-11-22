@@ -917,7 +917,7 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
     {
         int i;
 
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++)
             if (cf[i] == 0) {
                 strcpy(data[i], m);
                 cf[i] = 120;
@@ -925,7 +925,6 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
                 chatChar[i] = c;
                 break;
             }
-        }
     }
 
     return ret;
