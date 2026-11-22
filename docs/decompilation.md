@@ -1675,6 +1675,12 @@ fifteen retail row addresses match, preserving `sp`, track cleanup, traversal,
 link updates and the entry-count decrement. Relative source-line spacing
 still differs; native sections remain unchanged.
 
+`WORLD_MAN::GetFieldAttrb` keeps the low-weather returns in cases 9
+and 10 with their guards. All thirteen retail row addresses match, preserving
+the complete field-type switch, weather thresholds and conditional return
+values. Relative source-line spacing still differs; only line-table sections
+change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

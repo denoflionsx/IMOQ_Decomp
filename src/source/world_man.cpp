@@ -3490,15 +3490,11 @@ int WORLD_MAN::GetFieldAttrb()
             return 5;
         }
     case 9:
-        if (wordparam->weather < 4) {
-            return 3;
-        }
+        if (wordparam->weather < 4) { return 3; }
 
         return wordparam->weather < 6 ? 1 : 4;
     case 10:
-        if (wordparam->weather < 4) {
-            return 3;
-        }
+        if (wordparam->weather < 4) { return 3; }
 
         return wordparam->weather < 6 ? 5 : 4;
     default:
