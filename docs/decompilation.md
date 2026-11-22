@@ -5500,6 +5500,18 @@ addresses match.
 guards (rows at +0xec and +0x120, none at the stores at +0xf8 and +0x138). All 16
 retail row addresses match.
 
+The debug-menu items share two file-local inlines (the names are ours):
+`SetItemColor` picks the font color for the item's status, and `DrawItemName`
+calls it and draws the name at the item's position. `ccSysMenuItem::MenuFunc` and
+`ccSysSubMenu::MenuFunc` call `DrawItemName`: retail has one row from the status
+switch through the `MakePacketStr` call (+0x0c to +0x134 in the base item). The
+on/off, push and select items call `SetItemColor` and then position and draw the
+name themselves: retail has one row for the switch and rows at `SetPos` (+0x104)
+and `MakePacketStr` (+0x12c). `ccSysSubMenu::MenuFunc` tests the `ItemFunc` result
+directly (no row at +0x260; retail records no `ret`) and writes its wraparound reset
+as a one-line guard (no row at +0x2a8). All 8, 13, 14, 17 and 32 retail row
+addresses match. The system unit's type-entry subsequence loses three entries.
+
 snow's `CloudRad` truncates its 16-bit angle through a stack short (`sh`/`lh`)
 after one `fptosi`, as libccs `ccAnmCtrlRot_SetCtrl` does. A plain, array, union,
 struct, or reference-parameter short is promoted to a register and truncated with

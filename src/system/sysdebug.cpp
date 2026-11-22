@@ -91,9 +91,10 @@ void ccPrtChunkName(ccChunkIndex*)
 {
 }
 
-int ccSysMenuItem::MenuFunc()
+// Sets the font color for the item's status
+static inline void SetItemColor(ccSysMenuItem* item)
 {
-    switch (status) {
+    switch (item->status) {
     case 0:
         font->SetColor(7);
         break;
@@ -104,26 +105,25 @@ int ccSysMenuItem::MenuFunc()
         font->SetColor(2);
         break;
     }
+}
 
-    font->SetPos(x, y);
-    font->MakePacketStr(name, 0);
+// Draws the item's name at its position in its status color
+static inline void DrawItemName(ccSysMenuItem* item)
+{
+    SetItemColor(item);
+    font->SetPos(item->x, item->y);
+    font->MakePacketStr(item->name, 0);
+}
+
+int ccSysMenuItem::MenuFunc()
+{
+    DrawItemName(this);
     return 0;
 }
 
 int ccSysMenuItemOnOff::MenuFunc()
 {
-    switch (status) {
-    case 0:
-        font->SetColor(7);
-        break;
-    case 1:
-        font->SetColor(2);
-        break;
-    case 2:
-        font->SetColor(2);
-        break;
-    }
-
+    SetItemColor(this);
     font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     font->MakePacketStr((char*)(sw ? ":ON" : ":OFF"), 0);
@@ -136,18 +136,7 @@ int ccSysMenuItemOnOff::MenuFunc()
 
 int ccSysMenuItemPush::MenuFunc()
 {
-    switch (status) {
-    case 0:
-        font->SetColor(7);
-        break;
-    case 1:
-        font->SetColor(2);
-        break;
-    case 2:
-        font->SetColor(2);
-        break;
-    }
-
+    SetItemColor(this);
     font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     if (event & 0x20) {
@@ -163,18 +152,7 @@ int ccSysMenuItemPush::MenuFunc()
 
 int ccSysMenuItemSel::MenuFunc()
 {
-    switch (status) {
-    case 0:
-        font->SetColor(7);
-        break;
-    case 1:
-        font->SetColor(2);
-        break;
-    case 2:
-        font->SetColor(2);
-        break;
-    }
-
+    SetItemColor(this);
     font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     if (swmes) {
@@ -249,22 +227,7 @@ int ccSysMenu::MenuFunc()
 
 int ccSysSubMenu::MenuFunc()
 {
-    int ret;
-
-    switch (status) {
-    case 0:
-        font->SetColor(7);
-        break;
-    case 1:
-        font->SetColor(2);
-        break;
-    case 2:
-        font->SetColor(2);
-        break;
-    }
-
-    font->SetPos(this->x, this->y);
-    font->MakePacketStr(name, 0);
+    DrawItemName(this);
     font->SetPos(this->x + 72, this->y);
     font->MakePacketStr(">", 0);
     if (!flag) {
@@ -278,8 +241,7 @@ int ccSysSubMenu::MenuFunc()
         return 0;
     }
 
-    ret = ItemFunc(this->x + 80, this->y);
-    if (!ret) {
+    if (!ItemFunc(this->x + 80, this->y)) {
         if (event & 0x800) {
         close:
             flag = 0;
@@ -288,9 +250,7 @@ int ccSysSubMenu::MenuFunc()
         }
         else if (event & 0x1000) {
             activeItem--;
-            if (activeItem < 0) {
-                activeItem = itemMax - 1;
-            }
+            if (activeItem < 0) activeItem = itemMax - 1;
         }
         else if (event & 0x4000) {
             activeItem++;
