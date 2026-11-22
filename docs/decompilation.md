@@ -5143,6 +5143,11 @@ line, with no row at the last store (+0x58). The front remainder's two header
 stores share one line (one row at +0xac, none at +0xb0). All 28 retail row
 addresses match.
 
+`ccSysMenu::MenuFunc` tests the item result and the blocked-event mask in nested
+`if`s, one row each (+0xc0 and +0xc8), and writes both wraparound resets as one-line
+guards (rows at +0xec and +0x120, none at the stores at +0xf8 and +0x138). All 16
+retail row addresses match.
+
 snow's `CloudRad` truncates its 16-bit angle through a stack short (`sh`/`lh`)
 after one `fptosi`, as libccs `ccAnmCtrlRot_SetCtrl` does. A plain, array, union,
 struct, or reference-parameter short is promoted to a register and truncated with

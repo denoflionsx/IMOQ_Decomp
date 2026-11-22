@@ -230,18 +230,16 @@ int ccSysMenu::MenuFunc()
     }
 
     ret = ItemFunc(this->x, this->y);
-    if (!ret && !(event & 0xA860)) {
-        if (event & 0x1000) {
-            activeItem--;
-            if (activeItem < 0) {
-                activeItem = itemMax - 1;
+    if (!ret) {
+        if (!(event & 0xA860)) {
+            if (event & 0x1000) {
+                activeItem--;
+                if (activeItem < 0) activeItem = itemMax - 1;
             }
-        }
 
-        if (event & 0x4000) {
-            activeItem++;
-            if (activeItem > itemMax - 1) {
-                activeItem = 0;
+            if (event & 0x4000) {
+                activeItem++;
+                if (activeItem > itemMax - 1) activeItem = 0;
             }
         }
     }
