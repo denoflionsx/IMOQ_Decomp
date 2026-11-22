@@ -170,9 +170,7 @@ void EVENTAREA03::Draw()
 
         if (cnt < 140) {
             time = cnt / 120.0f;
-            if (time > 1.0f) {
-                time = 1.0f;
-            }
+            if (time > 1.0f) { time = 1.0f; }
 
             view[0] = area03CamViewStart[0] + time * (area03CamViewEnd[0] - area03CamViewStart[0]);
             view[1] = area03CamViewStart[1] + time * (area03CamViewEnd[1] - area03CamViewStart[1]);
@@ -204,8 +202,6 @@ void EVENTAREA03::Draw()
     worldman->SetActiveLayer(1);
     DrawFloor();
     for (i = 0; i < modelNum; i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
 }

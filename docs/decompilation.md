@@ -1655,6 +1655,11 @@ with their guards. All twenty-five retail row addresses match, preserving
 effect lifetimes, random call order, counter advancement and layer order.
 Relative source-line spacing still differs; only line-table sections change.
 
+`EVENTAREA03::Draw` keeps its camera-interpolation clamp and ordinary-model draw with
+their guards: retail's rows at +0x100 and +0x2bc cover the clamp store (+0x11c) and the
+draw call and loop branch (+0x2d4, +0x2dc). All 42 retail row addresses match; only
+line-table sections change.
+
 `ccBoss02::Pattern02` keeps the negative camera-relative direction
 assignment with its random-choice guard. All twenty retail row addresses match,
 preserving the alternate offset, local records, speed and range handling.
