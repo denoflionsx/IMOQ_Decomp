@@ -1555,55 +1555,54 @@ int ccBoss08_b::_DrawElement()
     ccDrawEnv::active->shadowPacket = worldman->shadow;
     ccDrawEnv::active->shadowLength = 3.0f * base->height;
     ccDrawEnv::active->shadowAlpha = 0;
-    for (i = 0; i < 16; tbl++, i++) {
-        if (tbl->status == 0) {
-            continue;
-        }
-
-        bDraw = 1;
-        ZERO_VECTOR(elmDirc);
-        ccTransPosW2P(spP, tbl->sp);
-        elmDirc[2] = ccGetDirc(spP, tposP);
-        elmDirc[0] = -1.5707964f;
-        elmAnm = &tbl->anm;
-        elmAnm->SetMatrix_PosRotXYZ(tbl->pos, elmDirc);
-        elmAnm->localtp = tbl->transparency;
-        elmAnm->Draw();
-        ccTransPosW2P(elmP, tbl->pos);
-        switch (tbl->status) {
-        case 1:
+    for (i = 0; i < 16; i++) {
+        if (tbl->status) {
+            bDraw = 1;
+            ZERO_VECTOR(elmDirc);
             ccTransPosW2P(spP, tbl->sp);
-            dist = ccGetDist(spP, elmP);
-            t = dist / 1000.0f;
-            if (!(t < 1.0f)) {
-                t = 1.0f;
-                tbl->status++;
-                ccBossSkillDamage(this, targetChar, 29);
+            elmDirc[2] = ccGetDirc(spP, tposP);
+            elmDirc[0] = -1.5707964f;
+            elmAnm = &tbl->anm;
+            elmAnm->SetMatrix_PosRotXYZ(tbl->pos, elmDirc);
+            elmAnm->localtp = tbl->transparency;
+            elmAnm->Draw();
+            ccTransPosW2P(elmP, tbl->pos);
+            switch (tbl->status) {
+            case 1:
+                ccTransPosW2P(spP, tbl->sp);
+                dist = ccGetDist(spP, elmP);
+                t = dist / 1000.0f;
+                if (!(t < 1.0f)) {
+                    t = 1.0f;
+                    tbl->status++;
+                    ccBossSkillDamage(this, targetChar, 29);
+                }
+
+                tbl->transparency = t;
+                break;
+            case 2:
+                ccTransPosW2P(epP, tbl->ep);
+                dist = ccGetDist(tposP, elmP);
+                t = 1.0f - dist / 1000.0f;
+                if (t <= 0.0f) {
+                    t = 0.0f;
+                    tbl->status = 0;
+                }
+
+                tbl->transparency = t;
+                break;
             }
 
-            tbl->transparency = t;
-            break;
-        case 2:
-            ccTransPosW2P(epP, tbl->ep);
-            dist = ccGetDist(tposP, elmP);
-            t = 1.0f - dist / 1000.0f;
-            if (t <= 0.0f) {
-                t = 0.0f;
-                tbl->status = 0;
+            count = tbl->count++;
+            if (!(count & 3)) {
+                sceVu0ScaleVector(v, tbl->v, 0.1f);
+                effSmoke(tbl->pos, v, 8.0f, 60, 0x72, 0x200, 0x20);
             }
 
-            tbl->transparency = t;
-            break;
+            sceVu0AddVector(elmP, elmP, tbl->v);
+            ccTransPosP2W(tbl->pos, elmP);
         }
-
-        count = tbl->count++;
-        if (!(count & 3)) {
-            sceVu0ScaleVector(v, tbl->v, 0.1f);
-            effSmoke(tbl->pos, v, 8.0f, 60, 0x72, 0x200, 0x20);
-        }
-
-        sceVu0AddVector(elmP, elmP, tbl->v);
-        ccTransPosP2W(tbl->pos, elmP);
+        tbl++;
     }
 
     return bDraw;

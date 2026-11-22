@@ -3855,6 +3855,14 @@ pointer advanced at the end of the body and only the index advanced in the
 Only the raw line-table section changes. All 40 compiler-only functions remain
 exact, and other debug comparison metrics remain unchanged.
 
+`ccBoss08_b::_DrawElement` reproduces all 53 retail row addresses with
+element drawing inside a nonzero-status guard and the element pointer advanced
+at the end of the loop body. The early `continue` form with both advances in
+the `for` clause omits the two advance rows. This follows the same explicit
+pointer traversal as `_EntryElement` and `Slave`. Only the raw line-table
+section changes. All 40 compiler-only functions remain exact, and other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
