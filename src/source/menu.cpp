@@ -11262,8 +11262,7 @@ void ccMenuCtrl::GateoutMenu()
                 menuWindowPr->InitCursol(1);
                 proccess++;
             }
-        }
-        else if (i == saveData->assignPADcancel) {
+        } else if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             BackMenu();
         }
@@ -11272,9 +11271,7 @@ void ccMenuCtrl::GateoutMenu()
         if (!menuFade->CheckFade(fade)) {
             CloseMenu();
             i = game->town;
-            if (i < 0) {
-                i = 0;
-            }
+            if (i < 0) i = 0;
 
             ccSpcManager.DeleteNoPartyMember();
             game->ChangeArea(0, i);

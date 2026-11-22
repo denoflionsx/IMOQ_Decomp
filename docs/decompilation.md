@@ -2251,6 +2251,14 @@ Relative source-line spacing still differs. Native sections remain unchanged;
 both type-order subsequences decrease by three while both retail-position type
 counts increase by one. Declaration mappings remain unchanged.
 
+`ccMenuCtrl::GateoutMenu` joins its cancel `else if` boundary and keeps
+the negative-town clamp with its guard, consistent with the matched logout
+dialog. All forty-three retail row addresses match, preserving locals, battle
+rejection, confirmation/fade APIs and area change. Relative source-line spacing
+still differs. Native sections remain unchanged; both type-order subsequences
+increase by two while both retail-position type counts decrease by one.
+Declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
