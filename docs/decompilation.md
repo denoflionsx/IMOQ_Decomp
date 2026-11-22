@@ -4193,6 +4193,16 @@ and normal recovery paths, SP use, and completion flags remain unchanged.
 All 54 compiler-only functions remain exact, and only debug sections change.
 Other debug comparison metrics remain unchanged.
 
+`ccSkill::RecoverySystem` reproduces all 113 retail row addresses with
+separate target-validity and dead-state guards, cuddled parameter-type
+`else if` arms, short affect-call guards, and a short SP clamp. The separate
+guards recover the target reload row; the compact arms remove five extras.
+Condition resets, cure and sanity effects, resurrection checks, SP use, and
+completion flags remain unchanged. All 54 compiler-only functions, instructions,
+data, relocations, and raw symbol entries remain exact; only debug sections
+and six compiler-private numbers change. Other debug comparison metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -2112,176 +2112,170 @@ void ccSkill::RecoverySystem()
     int n;
 
     affect = 0;
-    if (ccCheckTarget(target) && (!target->condition.dead || ID == 180)) {
-        if (count == 0 && ccCheckConditionSkillSuccess(target, ID)) {
-            cp = target->GetCondition();
-            charType = target->GetType();
-            if (charType & 0x60) {
-                baTemp = &((ccEnemyParam*)target->personality)->temp;
-                baTime = &((ccEnemyParam*)target->personality)->time;
+    if (ccCheckTarget(target)) {
+        if (!target->condition.dead || ID == 180) {
+            if (count == 0 && ccCheckConditionSkillSuccess(target, ID)) {
+                cp = target->GetCondition();
+                charType = target->GetType();
+                if (charType & 0x60) {
+                    baTemp = &((ccEnemyParam*)target->personality)->temp;
+                    baTime = &((ccEnemyParam*)target->personality)->time;
+                } else if (charType & 0x80) {
+                    baTemp = &((ccBossParam*)target->personality)->temp;
+                    baTime = &((ccBossParam*)target->personality)->time;
+                } else if (charType & 7) {
+                    baTemp = &((ccSpcParam*)target->personality)->temp;
+                    baTime = &((ccSpcParam*)target->personality)->time;
+                }
+                else {
+                    ccHalt();
+                }
+
+                switch (ID) {
+                case 0xB2:
+                    if (cp->poison != 0) {
+                        cp->poison = 0;
+                        affect += 1;
+                    }
+
+                    if (cp->paralysis != 0) {
+                        cp->paralysis = 0;
+                        affect += 1;
+                    }
+
+                    if (cp->speedValue < 1.0f) {
+                        cp->speed = 0;
+                        cp->speedValue = 1.0f;
+                        affect += 1;
+                    }
+
+                    if (baTemp->battleAbility.pAtk < 0) {
+                        baTemp->battleAbility.pAtk = 0;
+                        baTime->battleAbility.pAtk = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->battleAbility.pDef < 0) {
+                        baTemp->battleAbility.pDef = 0;
+                        baTime->battleAbility.pDef = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->battleAbility.pHit < 0) {
+                        baTemp->battleAbility.pHit = 0;
+                        baTime->battleAbility.pHit = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->attribute.soil < 0) {
+                        baTemp->attribute.soil = 0;
+                        baTime->attribute.soil = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->attribute.water < 0) {
+                        baTemp->attribute.water = 0;
+                        baTime->attribute.water = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->attribute.fire < 0) {
+                        baTemp->attribute.fire = 0;
+                        baTime->attribute.fire = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->attribute.wind < 0) {
+                        baTemp->attribute.wind = 0;
+                        baTime->attribute.wind = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->attribute.thunder < 0) {
+                        baTemp->attribute.thunder = 0;
+                        baTime->attribute.thunder = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->attribute.dark < 0) {
+                        baTemp->attribute.dark = 0;
+                        baTime->attribute.dark = 0;
+                        affect += 1;
+                    }
+
+                    effCure(target);
+                    if (affect > 0) target->EntryAffect(creator, 0x10, 0, ID, 0);
+                    break;
+                case 0xB3:
+                    if (cp->charm != 0) {
+                        cp->charm = 0;
+                        affect += 1;
+                    }
+
+                    if (cp->confusion != 0) {
+                        cp->confusion = 0;
+                        affect += 1;
+                    }
+
+                    if (cp->sleep != 0) {
+                        cp->sleep = 0;
+                        affect += 1;
+                    }
+
+                    if (cp->curse != 0) {
+                        cp->curse = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->battleAbility.mAtk < 0) {
+                        baTemp->battleAbility.mAtk = 0;
+                        baTime->battleAbility.mAtk = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->battleAbility.mDef < 0) {
+                        baTemp->battleAbility.mDef = 0;
+                        baTime->battleAbility.mDef = 0;
+                        affect += 1;
+                    }
+
+                    if (baTemp->battleAbility.mHit < 0) {
+                        baTemp->battleAbility.mHit = 0;
+                        baTime->battleAbility.mHit = 0;
+                        affect += 1;
+                    }
+
+                    effSanity(target);
+                    if (affect > 0) target->EntryAffect(creator, 0x10, 0, ID, 0);
+                    break;
+                case 0xB4:
+                    if (checkPartyAnnihilation() == 0) {
+                        target->HP = target->maxHP;
+                        target->SP = 0;
+                        effResurrect(target);
+                        target->EntryAffect(creator, 0x14, 0, ID, 0);
+                    }
+                    break;
+                }
+
+                if (creator && (creator->base->type & 5) && type == 0) {
+                    n = creator->GetSP() - ccGetSkillParam(ID)->cost;
+                    if (n < 0) n = 0;
+
+                    SetSP(creator, n);
+                }
             }
-            else if (charType & 0x80) {
-                baTemp = &((ccBossParam*)target->personality)->temp;
-                baTime = &((ccBossParam*)target->personality)->time;
-            }
-            else if (charType & 7) {
-                baTemp = &((ccSpcParam*)target->personality)->temp;
-                baTime = &((ccSpcParam*)target->personality)->time;
+
+            if (creator && (type == 0 || type == 2) && (creator->base->type & 5)) {
+                if (((ccSpcChar*)creator)->anmFlag) {
+                    creator->skillID = 0;
+                    creator->skillStatus = 0;
+                    endFlag = 1;
+                }
             }
             else {
-                ccHalt();
-            }
-
-            switch (ID) {
-            case 0xB2:
-                if (cp->poison != 0) {
-                    cp->poison = 0;
-                    affect += 1;
-                }
-
-                if (cp->paralysis != 0) {
-                    cp->paralysis = 0;
-                    affect += 1;
-                }
-
-                if (cp->speedValue < 1.0f) {
-                    cp->speed = 0;
-                    cp->speedValue = 1.0f;
-                    affect += 1;
-                }
-
-                if (baTemp->battleAbility.pAtk < 0) {
-                    baTemp->battleAbility.pAtk = 0;
-                    baTime->battleAbility.pAtk = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->battleAbility.pDef < 0) {
-                    baTemp->battleAbility.pDef = 0;
-                    baTime->battleAbility.pDef = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->battleAbility.pHit < 0) {
-                    baTemp->battleAbility.pHit = 0;
-                    baTime->battleAbility.pHit = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->attribute.soil < 0) {
-                    baTemp->attribute.soil = 0;
-                    baTime->attribute.soil = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->attribute.water < 0) {
-                    baTemp->attribute.water = 0;
-                    baTime->attribute.water = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->attribute.fire < 0) {
-                    baTemp->attribute.fire = 0;
-                    baTime->attribute.fire = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->attribute.wind < 0) {
-                    baTemp->attribute.wind = 0;
-                    baTime->attribute.wind = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->attribute.thunder < 0) {
-                    baTemp->attribute.thunder = 0;
-                    baTime->attribute.thunder = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->attribute.dark < 0) {
-                    baTemp->attribute.dark = 0;
-                    baTime->attribute.dark = 0;
-                    affect += 1;
-                }
-
-                effCure(target);
-                if (affect > 0) {
-                    target->EntryAffect(creator, 0x10, 0, ID, 0);
-                }
-                break;
-            case 0xB3:
-                if (cp->charm != 0) {
-                    cp->charm = 0;
-                    affect += 1;
-                }
-
-                if (cp->confusion != 0) {
-                    cp->confusion = 0;
-                    affect += 1;
-                }
-
-                if (cp->sleep != 0) {
-                    cp->sleep = 0;
-                    affect += 1;
-                }
-
-                if (cp->curse != 0) {
-                    cp->curse = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->battleAbility.mAtk < 0) {
-                    baTemp->battleAbility.mAtk = 0;
-                    baTime->battleAbility.mAtk = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->battleAbility.mDef < 0) {
-                    baTemp->battleAbility.mDef = 0;
-                    baTime->battleAbility.mDef = 0;
-                    affect += 1;
-                }
-
-                if (baTemp->battleAbility.mHit < 0) {
-                    baTemp->battleAbility.mHit = 0;
-                    baTime->battleAbility.mHit = 0;
-                    affect += 1;
-                }
-
-                effSanity(target);
-                if (affect > 0) {
-                    target->EntryAffect(creator, 0x10, 0, ID, 0);
-                }
-                break;
-            case 0xB4:
-                if (checkPartyAnnihilation() == 0) {
-                    target->HP = target->maxHP;
-                    target->SP = 0;
-                    effResurrect(target);
-                    target->EntryAffect(creator, 0x14, 0, ID, 0);
-                }
-                break;
-            }
-
-            if (creator && (creator->base->type & 5) && type == 0) {
-                n = creator->GetSP() - ccGetSkillParam(ID)->cost;
-                if (n < 0) {
-                    n = 0;
-                }
-
-                SetSP(creator, n);
-            }
-        }
-
-        if (creator && (type == 0 || type == 2) && (creator->base->type & 5)) {
-            if (((ccSpcChar*)creator)->anmFlag) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
                 endFlag = 1;
             }
-        }
-        else {
-            endFlag = 1;
         }
     }
 }
