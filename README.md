@@ -132,6 +132,7 @@ all four methods in `roottown.cpp`, `ROOTTOWN01::Draw` and `DrawFloor`, the cons
 `ccAddRequestFileListGameOver`, `ccThGameOverDelete` and `std::logic_error::what`.
 All eight Ryu Book displays reproduce every retail row address and column in
 order, covering 1,033 rows.
+`ccBoss08Seed::OnThinkFly` retains all 37 retail rows, with two extra rows.
 Run `python tools/compare_debug.py --detail --list` to see the differing
 function declarations and register locations alongside the `.debug` and `.line` counts.
 

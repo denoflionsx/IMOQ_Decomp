@@ -1490,6 +1490,12 @@ keeps its zero clamp with the guard. All sixteen retail row addresses match,
 preserving movement reset, drain-effect creation and the delayed exit. Relative
 source-line spacing still differs; only line-table sections change.
 
+`ccBoss08Seed::OnThinkFly` keeps four damping assignments with their
+guards and uses `SetTransparencyOf` for fading. All 37 retail row addresses
+remain, with two extra rows at the separate collision-probe vector adjustments,
+down from seven. Collision handling, bounce thresholds, rotation updates and
+local records are preserved; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
