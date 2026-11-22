@@ -2036,6 +2036,12 @@ preserving locals, RPC arguments, buffers, command history and synchronization
 loop. Relative source-line spacing still differs; only line-table sections
 change.
 
+`ccBossCam::CamMain` keeps the guarded distance ratio, zero floor and
+unmodified X-rotation assignments with their conditions. All fifty-six retail
+row addresses match, preserving locals, matrix/vector APIs, lock handling,
+quake paths and camera calls. Relative source-line spacing still differs;
+native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

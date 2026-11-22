@@ -45,17 +45,11 @@ void ccBossCam::CamMain()
         if (ResetFlg == 0 || ResetFlg == 1 || ResetFlg == 2 || ResetFlg == 4 || ResetFlg == 3) {
             Renp = 0.0f;
             ren = transfer[1] + MaxRenge - MoveTransfer[1];
-            if (ren >= 0.0f) {
-                Renp = ren / MaxRenge;
-            }
+            if (ren >= 0.0f) Renp = ren / MaxRenge;
 
-            if (Renp <= 0.0f) {
-                Renp = 0.0f;
-            }
+            if (Renp <= 0.0f) Renp = 0.0f;
 
-            if (RenXrotFlg == 0) {
-                TempXrot = Xrot;
-            }
+            if (RenXrotFlg == 0) TempXrot = Xrot;
             else {
                 TempXrot = Xrot * (BasisRot + Renp * LimitRot);
             }
