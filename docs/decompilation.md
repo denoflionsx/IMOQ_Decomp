@@ -3733,6 +3733,12 @@ shortening that guard drops its required row. Instructions, data, relocations,
 and raw symbol entries stay exact; 20 compiler-private numbers change.
 All aggregate debug comparison metrics remain unchanged.
 
+`ccAnalyzeEnemyList` reproduces all 22 retail row addresses with the
+rank increment in a separate statement before its end-of-list comparison.
+Only debug sections change, and all 56 compiler-only functions remain exact.
+Type-entry and full-definition exact-position counts increase to 1,520 and
+1,514; instructions, data, function attributes, and other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

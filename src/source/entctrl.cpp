@@ -445,7 +445,8 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
         eneLevel[i] = bParam->level;
         registerTable++;
         eneListEnd = eneList->num;
-        if (++lrk == eneListEnd) {
+        lrk++;
+        if (lrk == eneListEnd) {
             lrk--;
             registerTable--;
         }
