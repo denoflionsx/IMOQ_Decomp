@@ -2376,12 +2376,8 @@ float WORLD_MAN::GetHeight(float x, float y)
     case 0:
         return roottown->GetHeight(x, y);
     case 1:
-        if (game->field == 0) {
-            return world->GetHeight(x, y);
-        }
-        else if (eventAreaFlag == 0) {
-            return world->GetHeight(x, y);
-        }
+        if (game->field == 0) { return world->GetHeight(x, y); }
+        else if (eventAreaFlag == 0) { return world->GetHeight(x, y); }
         break;
     case 2:
         return dungeon[game->dungeon]->GetHeight(x, y);

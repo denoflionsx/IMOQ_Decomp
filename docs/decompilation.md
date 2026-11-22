@@ -1686,6 +1686,11 @@ ten retail row addresses match, preserving U/V increments, material lookup,
 `Ftoi12` conversions, crop offsets and the `mat` local. Relative source-line
 spacing still differs; native sections remain unchanged.
 
+`WORLD_MAN::GetHeight` keeps both field-height returns with their
+guards. All nine retail row addresses match, preserving both world calls,
+the `else if`, town and dungeon dispatch, arguments and zero fallback.
+Relative source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
