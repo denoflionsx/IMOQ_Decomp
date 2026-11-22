@@ -1224,8 +1224,7 @@ void ccEnemyG::actEscapeGold(float zoom)
             if ((eneRand >> 1) & 1) {
                 lraise = -lraise;
             }
-        }
-        else if (crisisRate < 0.7f) {
+        } else if (crisisRate < 0.7f) {
             if (!((eneRand >> 1) & 1)) {
                 lraise = 0.0f;
             }
@@ -1236,9 +1235,7 @@ void ccEnemyG::actEscapeGold(float zoom)
         break;
     }
 
-    if ((actCnt & 3) == 2) {
-        goldDirc = crisisDirc;
-    }
+    if ((actCnt & 3) == 2) goldDirc = crisisDirc;
 
     switch (goldParam[1]) {
     case 0:
@@ -1262,9 +1259,7 @@ void ccEnemyG::actEscapeGold(float zoom)
         crisisRotate *= 0.25f;
     }
 
-    if ((actCnt & 3) == 1) {
-        goldRotate = crisisRotate;
-    }
+    if ((actCnt & 3) == 1) goldRotate = crisisRotate;
 
     switch (goldVolume) {
     case 1:

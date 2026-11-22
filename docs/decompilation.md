@@ -3379,6 +3379,11 @@ cuddled branches. Keep the periodic counter tests separate from their random
 calls. All 38 linked line tables owned by `enemy.cpp` now reproduce their retail
 row addresses, with instruction bytes and function attributes preserved.
 
+`ccEnemyG::actEscapeGold` reproduces all 49 retail row addresses with a verified
+cuddled crisis-rate branch and short guards for the periodic `goldDirc` and
+`goldRotate` assignments. These spelling changes affect only line tables; all
+instruction, data, symbol, and DWARF section bytes remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
