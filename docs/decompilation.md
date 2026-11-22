@@ -454,6 +454,10 @@ definition in relative retail order and two more at their retail index; the
 destructor's unbraced guards account for the relative-order change.
 Declaration graphs are unchanged.
 
+`ccParty::DelMember` tests the list index and the slot's member ID in two
+nested guards rather than one `&&` chain. Retail starts a row at each test,
+offsets 0x14 and 0x1c; all nine retail row addresses match.
+
 `ccGetStartPositions` skips unregistered slots with a one-line `continue`
 guard. Its no-party branch clears the start position and continues, and the
 party-member copy follows it without an `else`. Retail ends that branch with

@@ -40,11 +40,13 @@ int ccParty::AddMember(int spcID)
 
 void ccParty::DelMember(int listNum)
 {
-    if (listNum > 0 && memberID[listNum] != -1) {
-        memberChar[listNum] = 0;
-        disbandSpc(memberID[listNum]);
-        memberID[listNum] = -1;
-        num--;
+    if (listNum > 0) {
+        if (memberID[listNum] != -1) {
+            memberChar[listNum] = 0;
+            disbandSpc(memberID[listNum]);
+            memberID[listNum] = -1;
+            num--;
+        }
     }
 }
 
