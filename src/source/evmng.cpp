@@ -6429,22 +6429,28 @@ int ccEvent::CheckOperate(int num, int flag)
 
     ret = 1;
     if (num >= 0) {
-        if (!flag && operateSet < 0) {
-            operateSet = num;
+        if (!flag) {
+            if (operateSet < 0) {
+                operateSet = num;
+            }
         }
 
-        if (operate && (operate & (1 << num))) {
-            ret = 0;
+        if (operate) {
+            if (operate & (1 << num)) {
+                ret = 0;
+            }
         }
 
-        if (num == 9 && cmndTarget) {
-            operateTarget = cmndTarget;
-            b = operateTarget->GetBaseParam();
-            for (i = 0; i < 16; i++) {
-                t = this->GetTarget(i);
-                if ((b->type & (1 << t->type)) && b->id == t->code) {
-                    ret = 0;
-                    break;
+        if (num == 9) {
+            if (cmndTarget) {
+                operateTarget = cmndTarget;
+                b = operateTarget->GetBaseParam();
+                for (i = 0; i < 16; i++) {
+                    t = this->GetTarget(i);
+                    if ((b->type & (1 << t->type)) && b->id == t->code) {
+                        ret = 0;
+                        break;
+                    }
                 }
             }
         }

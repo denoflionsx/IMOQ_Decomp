@@ -3478,6 +3478,12 @@ precedes its `for` loop, matching the verified structure in `ccEventFlagSet`.
 Only the raw line table changes; all instructions, data, function attributes,
 and other debug comparison metrics remain unchanged.
 
+`ccEvent::CheckOperate` reproduces all 22 retail row addresses with separate
+flag and `operateSet` guards, separate nonzero and bit-mask checks on `operate`,
+and separate command-number and `cmndTarget` guards. Raw changes are limited to
+line tables and eight private literal numbers advancing by three. Instructions,
+data, function attributes, and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
