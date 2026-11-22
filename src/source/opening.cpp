@@ -1012,9 +1012,7 @@ void ccOpening_Control::PlayDataLoad()
     case 0:
         if (m_Dat_SW) {
             sw = m_APP_DataLoad->Main_Control();
-            if (sw == -1) {
-                m_DatAct = 1;
-            }
+            if (sw == -1) { m_DatAct = 1; }
 
             if (sw == 1) {
                 m_DatAct = 2;
@@ -1040,9 +1038,7 @@ void ccOpening_Control::PlayDataLoad()
         if (m_Dat_SW == 1) {
             m_DatAct = 0;
             EndDataLoad();
-            if (m_LoadSW) {
-                ChangeMainAct(6);
-            }
+            if (m_LoadSW) { ChangeMainAct(6); }
             else {
                 ChangeMainAct(5);
             }
