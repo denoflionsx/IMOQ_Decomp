@@ -2145,6 +2145,13 @@ row addresses match, preserving static animation state, locals, the four-clump
 draw loop, material updates and crisis layers. Relative source-line spacing
 still differs; native sections and all other comparison metrics remain unchanged.
 
+`ROOTTOWN04::DrawBG` keeps both UV-scroll resets with their guards,
+as in its matched town siblings. All forty-eight retail row addresses match,
+preserving statics, local declarations, dummy-position lookup, material calls
+and background/crisis layer order. Relative source-line spacing still differs.
+Native sections remain unchanged; the retail-position entry and full-definition
+counts each increase by one, with both type-order subsequences unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
