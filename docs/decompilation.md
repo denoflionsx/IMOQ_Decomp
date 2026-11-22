@@ -10732,6 +10732,11 @@ before its rate argument. `moveELG` uses scoped float parameters for its
 movement and stopping rates. Both compiler-only and linked objects match;
 `source/enemyL` has no remaining assembly fallbacks.
 
+`ccEnemyL::dispELG` positions and draws the model on one line in its plain
+cases 0 and 3. Retail starts one row at each `SetMatrix_PosRotZYX` setup,
+offsets 0xa8 and 0x11c, and none at the `Draw` calls, 0xbc and 0x130. All
+thirteen retail row addresses match.
+
 `ccPlayer::Attack` retains the trailing integer parameter present in its retail
 mangled name, although DWARF omits it and the body does not read it. Its item
 and skill notifications pass eight arguments in registers; retain the signed

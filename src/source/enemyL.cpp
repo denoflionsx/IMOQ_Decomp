@@ -1378,16 +1378,14 @@ void ccEnemyL::dispELG()
     dispSW = 1;
     switch (elgType) {
     case 0:
-        anm->SetMatrix_PosRotZYX(pos, dirc);
-        Draw();
+        anm->SetMatrix_PosRotZYX(pos, dirc); Draw();
         break;
     case 1:
     case 2:
         DrawScaledELG(this);
         break;
     case 3:
-        anm->SetMatrix_PosRotZYX(pos, dirc);
-        Draw();
+        anm->SetMatrix_PosRotZYX(pos, dirc); Draw();
         break;
     }
 }
