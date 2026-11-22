@@ -1873,6 +1873,11 @@ subsequences and both exact-position type counts lose one entry, while
 definitions and references remain unchanged. Relative source-line spacing
 still differs.
 
+`kyviaCore::CoreVoice` keeps its six conditional voice calls with their
+guards. All twelve retail row addresses match, preserving the counter
+increment, mode branches, trigger counts and sound-code/note combinations.
+Relative source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

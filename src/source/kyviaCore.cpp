@@ -809,30 +809,18 @@ void kyviaCore::CoreVoice(int Mode)
 {
     ConeVoiceCou++;
     if (Mode) {
-        if (ConeVoiceCou == 1) {
-            ccSeOn3DNote(0xC1, pos, 0x3A);
-        }
+        if (ConeVoiceCou == 1) ccSeOn3DNote(0xC1, pos, 0x3A);
 
-        if (ConeVoiceCou == 5) {
-            ccSeOn3DNote(0xC2, pos, 0x40);
-        }
+        if (ConeVoiceCou == 5) ccSeOn3DNote(0xC2, pos, 0x40);
 
-        if (ConeVoiceCou == 12) {
-            ccSeOn3DNote(0xC1, pos, 0x39);
-        }
+        if (ConeVoiceCou == 12) ccSeOn3DNote(0xC1, pos, 0x39);
     }
     else {
-        if (ConeVoiceCou == 1) {
-            ccSeOn3DNote(0xC1, pos, 0x38);
-        }
+        if (ConeVoiceCou == 1) ccSeOn3DNote(0xC1, pos, 0x38);
 
-        if (ConeVoiceCou == 5) {
-            ccSeOn3DNote(0xC2, pos, 0x3C);
-        }
+        if (ConeVoiceCou == 5) ccSeOn3DNote(0xC2, pos, 0x3C);
 
-        if (ConeVoiceCou == 12) {
-            ccSeOn3DNote(0xC1, pos, 0x3A);
-        }
+        if (ConeVoiceCou == 12) ccSeOn3DNote(0xC1, pos, 0x3A);
     }
 }
 
