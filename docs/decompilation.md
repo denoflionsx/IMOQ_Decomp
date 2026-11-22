@@ -4269,6 +4269,21 @@ instructions, data, relocations, and raw symbol entries remain exact; only
 debug sections and five compiler-private numbers change. Other debug
 comparison metrics remain unchanged.
 
+`ccSkill::UpheavalSystem` retains 73 of 80 retail row addresses in order,
+with none extra. One initialized declaration groups the timing variables,
+retaining their order and dependencies. This removes six extra initialization
+rows. A cuddled start branch, four short pillar-index guards, and three short
+radius-selection arms remove eleven further extras. Separate first-stage and
+creator-cleanup guards recover the missing creator-load row. The seven missing
+rows at +0x1e0/+0x1e4/+0x1ec/+0x1f0/+0x1f8/+0x1fc/+0x204 remain in the
+`UpheavalGeneratorIndex` inline call. Replacing that call with m2c's direct
+switch changes native code (99.57386% compiler-only comparison), so the helper
+remains. Timing, target checks, pillar placement, damage, and completion flags
+remain unchanged. All 54 compiler-only functions, instructions, data,
+relocations, and raw symbol entries remain exact; only line tables and one
+compiler-private number change. All aggregate debug comparison metrics remain
+unchanged because this table still lacks the seven inline-call rows.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
