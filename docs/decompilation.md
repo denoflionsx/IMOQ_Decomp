@@ -6504,6 +6504,19 @@ matched boss-three and boss-four wave handlers. All 18 retail row addresses
 match, preserving frame timing, target validation, damage and affect calls,
 pattern changes and direction adjustment. Relative source-line spacing still
 differs; only line-table sections change.
+`ccBoss01::OnThinkEpitaphNeutral` cuddles the `else if` tests of its stop-time chain,
+because retail's row at the jump over the first `else` (+0x94) also covers the `-1` test
+(none at +0x9c). It keeps the pattern-8 hold as an early return under nested `if`s, one
+test each, since retail starts a row at each (+0x12c, +0x13c and +0x148). All 21 retail
+row addresses match.
+`ccBoss01::OnThinkEpitaphWave` and `ccBoss01::OnWaveAtk` write their frame sound cues as
+two-line single-statement branches (no rows at the jumps, +0xa0 and +0xfc), and set the
+quake vector's first two lanes in one statement and the third in the next, as retail's
+rows at the `v[2]` store (+0x19c and +0x164) show. All 27 and 28 retail row addresses
+match.
+`ccBoss01::OnDataDrainAtk` tests the menu type and the post-drain delay in nested `if`s
+(rows at +0x1a8 and +0x1c0) and keeps both cinema-mode calls on their guard lines (no
+rows at +0x124 or +0x224). All 30 retail row addresses match.
 `ccTornadeElement::ccTornadeElement` keeps its angle wrap with its guard
 on one line, like the matched effect rotation helpers. All 19 retail row
 addresses match, preserving three offsets at 120-degree intervals, their

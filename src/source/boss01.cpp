@@ -576,11 +576,9 @@ void ccBoss01::OnThinkEpitaphNeutral()
         }
 
         m_stopTime = 0;
-    }
-    else if (m_stopTime == -1) {
+    } else if (m_stopTime == -1) {
         return;
-    }
-    else if (m_stopTime == -2) {
+    } else if (m_stopTime == -2) {
         if (skillID) {
             return;
         }
@@ -591,9 +589,15 @@ void ccBoss01::OnThinkEpitaphNeutral()
     targetChar = SelectTarget(0, 999999.0f);
     if (ccCheckTarget(targetChar)) {
         CalcTargetInfo();
-        if (patNum != 8 || count >= 300 || targetDist <= 900.0f) {
-            ChangeNextPattern();
+        if (patNum == 8) {
+            if (count < 300) {
+                if (targetDist > 900.0f) {
+                    return;
+                }
+            }
         }
+
+        ChangeNextPattern();
     }
 }
 
@@ -609,9 +613,8 @@ void ccBoss01::OnThinkEpitaphWave()
         ccSeOn3D(0xDF, pos);
         break;
     case 1:
-        if (anm->frameNow == 20) {
+        if (anm->frameNow == 20)
             ccSeOn3D(0xE0, pos);
-        }
         else if (anm->frameNow >= 29) {
             if (anm->frameNow == 29) {
                 scFadeDef->EntryFlash(15, 0x80E0FFFF);
@@ -623,7 +626,8 @@ void ccBoss01::OnThinkEpitaphWave()
             m_anmw->SetMatrix_PosRotZYX(pos, dirc);
             m_anmw->Draw();
             if (bossCam) {
-                v[2] = v[0] = v[1] = 35.0f;
+                v[0] = v[1] = 35.0f;
+            v[2] = 35.0f;
                 v[3] = 1.0f;
                 bossCam->QuakeCam(v);
             }
@@ -1036,12 +1040,10 @@ void ccBoss01::OnWaveAtk()
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
         }
 
-        if (anm->frameNow == 10) {
+        if (anm->frameNow == 10)
             ccSeOn3D(0xDF, pos);
-        }
-        else if (anm->frameNow == 65) {
+        else if (anm->frameNow == 65)
             ccSeOn3D(0xE0, pos);
-        }
         break;
     case 1:
         if (actCount++ == 25) {
@@ -1049,7 +1051,8 @@ void ccBoss01::OnWaveAtk()
         }
 
         if (bossCam) {
-            v[2] = v[0] = v[1] = 35.0f;
+            v[0] = v[1] = 35.0f;
+            v[2] = 35.0f;
             v[3] = 1.0f;
             bossCam->QuakeCam(v);
         }
@@ -1084,9 +1087,7 @@ void ccBoss01::OnDataDrainAtk()
 
         CalcTargetInfo();
         LockPlayer(0);
-        if (_g_bossEffManager) {
-            _g_bossEffManager->OnCinemaMode(-1);
-        }
+        if (_g_bossEffManager) _g_bossEffManager->OnCinemaMode(-1);
 
         actCount = 0;
         actProccess++;
@@ -1100,17 +1101,17 @@ void ccBoss01::OnDataDrainAtk()
         }
         break;
     case 2:
-        if (ccMenu->CheckMenuType() == -1 && actCount++ >= 2) {
-            if (ccCheckTarget(targetChar)) {
-                targetChar->EntryAffect(this, 13, 0, 0, 0);
-            }
+        if (ccMenu->CheckMenuType() == -1) {
+            if (actCount++ >= 2) {
+                if (ccCheckTarget(targetChar)) {
+                    targetChar->EntryAffect(this, 13, 0, 0, 0);
+                }
 
-            UnlockPlayer();
-            if (_g_bossEffManager) {
-                _g_bossEffManager->OffCinemaMode();
-            }
+                UnlockPlayer();
+                if (_g_bossEffManager) _g_bossEffManager->OffCinemaMode();
 
-            ChangeNextPattern();
+                ChangeNextPattern();
+            }
         }
         break;
     }
