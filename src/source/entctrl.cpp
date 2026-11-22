@@ -1240,9 +1240,7 @@ void ccEntryCtrl::deleteEnemy(ccEntryObj* en)
     lenPre = en->pre;
     lenNext = en->next;
     if (lenPre == 0) {
-        if (lenNext != 0) {
-            lenNext->pre = 0;
-        }
+        if (lenNext != 0) lenNext->pre = 0;
 
         enHead = lenNext;
     }
@@ -1251,9 +1249,7 @@ void ccEntryCtrl::deleteEnemy(ccEntryObj* en)
     }
 
     if (lenNext == 0) {
-        if (lenPre != 0) {
-            lenPre->next = 0;
-        }
+        if (lenPre != 0) lenPre->next = 0;
 
         enFoot = lenPre;
     }

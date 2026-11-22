@@ -2179,6 +2179,13 @@ retail row addresses match, preserving locals, matrix APIs, slave offsets, spin
 rates, scales and start counts. Relative source-line spacing still differs;
 native sections and all other comparison metrics remain unchanged.
 
+`ccEntryCtrl::deleteEnemy` keeps both guarded list-link resets on one
+line. All seventeen retail row addresses match, preserving locals, head/tail
+updates, count decrement and deletion. Its matched magic-circle, gimmick and NPC
+cleanup siblings share the unlinking structure. Relative source-line spacing
+still differs; only line-table sections change and all other comparison metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
