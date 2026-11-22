@@ -4100,6 +4100,15 @@ to 9,790 and 9,762, with exact-position counts of 1,517 and 1,512.
 Variable-owned type LCS and exact-position counts increase to 2,226 and 476.
 Other debug comparison metrics remain unchanged.
 
+`ccMenuCtrl::PartyInMenuDisp` reproduces all 31 retail row addresses
+with the face-name lookup assigned in its null guard, and `cnum` assigned
+in the dependent character-parameter lookup. Both locals retain their
+retail attributes. All 172 compiler-only functions, instructions, data,
+relocations, and raw symbol entries remain exact; only debug sections and
+138 compiler-private numbers change. Type-entry and definition LCS increase
+to 9,793 and 9,765; exact-position counts decrease to 1,515 and 1,510.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

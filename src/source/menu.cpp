@@ -10951,16 +10951,14 @@ void ccMenuCtrl::PartyInMenuDisp()
     }
 
     menuKanji->Extract(str);
-    strT = ccCheckMenuFaceName(faceNum);
-    if (strT) {
+    if ((strT = ccCheckMenuFaceName(faceNum))) {
         menuFace[3]->SetTex(strT[0], strT[1], 1);
     }
 
     font->SetType(2);
     font->SetColor(22);
     font->SetAlpha(alpha);
-    cnum = faceNum;
-    spc = ccGetCharParam(cnum);
+    spc = ccGetCharParam(cnum = faceNum);
     x = 220;
     y = 96;
     FacePanelDisp(x, y, alpha, 3, faceNum, spc->maxHP, spc->maxHP, spc->maxSP, spc->maxSP, 0x80808080, 0);
