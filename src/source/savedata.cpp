@@ -524,9 +524,7 @@ void SaveData_control::SlotStateData()
     }
 
     if (pn == 1) {
-        if (Slot == 0) {
-            SaveMode = 4;
-        }
+        if (Slot == 0) { SaveMode = 4; }
         else {
             SaveMode = 5;
         }
