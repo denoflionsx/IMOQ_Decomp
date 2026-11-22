@@ -1325,54 +1325,60 @@ void ccBoss08Seed::Affect()
     ccEffectElement* eff;
     sceVu0FVECTOR s;
 
-    if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
-        hp = HP;
-        mhp = GetMaxHP();
-        p0 = GetAffectParam(0);
-        switch (affectType) {
-        case 1:
-        case 3:
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
-            if (p0 >= 0) {
-                ccHitMarkDisp(this, GetAffectPerson());
-                if (cheatHP) {
-                    hp -= p0 / 10;
-                    if (hp < mhp / 2) {
-                        hp = mhp / 2;
-                    }
-                }
-                else {
-                    hp -= p0;
-                }
-
-                if (hp <= 0) {
-                    hp = 0;
-                    ClearCondition();
-                    ChangeAction(14, 2, 4);
-                }
-                else if (affectType == 1) {
-                    ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
-                }
-
-                HP = hp;
-            }
-
-            if (ccSkillCheckType(affectParam[1]) == 1) {
-                eff = effResistantShield(this, 1, -1);
-                if (eff) {
-                    sceVu0CopyVector(s, eff->m_scale);
-                    s[0] *= 0.25f;
-                    sceVu0CopyVector(eff->m_scale, s);
-                    sceVu0CopyVector(s, eff->m_offset);
-                    s[2] -= 100.0f;
-                    sceVu0CopyVector(eff->m_offset, s);
-                }
-            }
-            break;
-        default:
-            ccBoss::Affect();
-            break;
+    if (affectType != 21) {
+        if (actForbid == 2) {
+            return;
         }
+
+        if (lockPlayer) {
+            return;
+        }
+    }
+
+    hp = HP;
+    mhp = GetMaxHP();
+    p0 = GetAffectParam(0);
+    switch (affectType) {
+    case 1:
+    case 3:
+        ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+        if (p0 >= 0) {
+            ccHitMarkDisp(this, GetAffectPerson());
+            if (cheatHP) {
+                hp -= p0 / 10;
+                if (hp < mhp / 2) { hp = mhp / 2; }
+            }
+            else {
+                hp -= p0;
+            }
+
+            if (hp <= 0) {
+                hp = 0;
+                ClearCondition();
+                ChangeAction(14, 2, 4);
+            }
+            else if (affectType == 1) {
+                ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
+            }
+
+            HP = hp;
+        }
+
+        if (ccSkillCheckType(affectParam[1]) == 1) {
+            eff = effResistantShield(this, 1, -1);
+            if (eff) {
+                sceVu0CopyVector(s, eff->m_scale);
+                s[0] *= 0.25f;
+                sceVu0CopyVector(eff->m_scale, s);
+                sceVu0CopyVector(s, eff->m_offset);
+                s[2] -= 100.0f;
+                sceVu0CopyVector(eff->m_offset, s);
+            }
+        }
+        break;
+    default:
+        ccBoss::Affect();
+        break;
     }
 }
 

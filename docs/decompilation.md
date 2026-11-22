@@ -3887,6 +3887,13 @@ sharing the `else` line with the first arm's closing brace still retains the
 extra branch row. All 75 compiler-only functions remain exact, and only debug
 sections change. Other debug comparison metrics remain unchanged.
 
+`ccBoss08Seed::Affect` reproduces all 37 retail row addresses with the
+non-drain guard enclosing separate action-forbid and player-lock returns,
+as in the matched boss affect siblings. A short half-HP clamp removes the
+extra clamp-assignment row. Only the raw line-table section changes. All 41
+compiler-only functions remain exact, and other debug comparison metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
