@@ -4390,6 +4390,13 @@ raw symbol entries remain exact; only debug sections and thirteen compiler-priva
 numbers change. All aggregate debug comparison metrics remain unchanged because
 this table still has one missing and one extra row.
 
+`ccAI::CheckHealingSchedule` reproduces all twelve retail row addresses
+with eight short guarded returns, following the matched `CheckSchedule` sibling.
+The expanded arms add one return row per lookup. Receiver ID handling, each
+sixteen-message search, the eight request classes and their priority order,
+and the zero fallback remain unchanged. All 170 compiler-only functions remain
+exact, and only line tables change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

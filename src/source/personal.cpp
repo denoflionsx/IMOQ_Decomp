@@ -8419,37 +8419,21 @@ int ccAI::CheckHealingSchedule()
     unsigned short m;
 
     m = sysMsg.id;
-    if (ccAISys->SearchMessage(0x20000, m)) {
-        return 0x20000;
-    }
+    if (ccAISys->SearchMessage(0x20000, m)) { return 0x20000; }
 
-    if (ccAISys->SearchMessage(0x80000, m)) {
-        return 0x80000;
-    }
+    if (ccAISys->SearchMessage(0x80000, m)) { return 0x80000; }
 
-    if (ccAISys->SearchMessage(0x30000, m)) {
-        return 0x30000;
-    }
+    if (ccAISys->SearchMessage(0x30000, m)) { return 0x30000; }
 
-    if (ccAISys->SearchMessage(0x90000, m)) {
-        return 0x90000;
-    }
+    if (ccAISys->SearchMessage(0x90000, m)) { return 0x90000; }
 
-    if (ccAISys->SearchMessage(0x40000, m)) {
-        return 0x40000;
-    }
+    if (ccAISys->SearchMessage(0x40000, m)) { return 0x40000; }
 
-    if (ccAISys->SearchMessage(0xA0000, m)) {
-        return 0xA0000;
-    }
+    if (ccAISys->SearchMessage(0xA0000, m)) { return 0xA0000; }
 
-    if (ccAISys->SearchMessage(0x50000, m)) {
-        return 0x50000;
-    }
+    if (ccAISys->SearchMessage(0x50000, m)) { return 0x50000; }
 
-    if (ccAISys->SearchMessage(0xB0000, m)) {
-        return 0xB0000;
-    }
+    if (ccAISys->SearchMessage(0xB0000, m)) { return 0xB0000; }
 
     return 0;
 }
