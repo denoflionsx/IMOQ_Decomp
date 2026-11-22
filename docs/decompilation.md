@@ -3418,6 +3418,13 @@ compiler-private literal numbers decrease by four. Type-entry and full-definitio
 LCS each decrease by one (9,795 and 9,765), and exact-position counts each decrease
 by three (1,517 and 1,511); the remaining debug comparison metrics are unchanged.
 
+`ccEnemyL::setExtendSkill` reproduces all 34 retail row addresses with short
+negative-ID corrections and the lower-range adjustment, followed by separate
+ID-range and skill-level guards. The raw object changes only line tables and
+five compiler-private literal numbers. Instructions, data, relocations, and
+all other debug comparison metrics remain unchanged, including the existing
+direct objdiff table alias documented above.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

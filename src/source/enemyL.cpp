@@ -1178,13 +1178,9 @@ void ccEnemyL::setExtendSkill()
             switch (elgType) {
             case 0:
                 lsid = ccRand() % 304;
-                if (lsid < 0) {
-                    lsid = -lsid;
-                }
+                if (lsid < 0) lsid = -lsid;
 
-                if (lsid < 150) {
-                    lsid += 150;
-                }
+                if (lsid < 150) lsid += 150;
 
                 if (lsid > 294) {
                     lsid -= 9;
@@ -1192,25 +1188,23 @@ void ccEnemyL::setExtendSkill()
 
                 if (lsid == 152 || lsid == 155 || (lsid >= 163 && lsid <= 192 && lsid != 177)) {
                     lsid = ccRand() % 102;
-                    if (lsid < 0) {
-                        lsid = -lsid;
-                    }
+                    if (lsid < 0) lsid = -lsid;
 
                     lsid += 193;
                 }
 
                 lspp = ccGetSkillParam(lsid);
-                if (lsid >= 193 && lspp->level == 1) {
-                    lsid++;
+                if (lsid >= 193) {
+                    if (lspp->level == 1) {
+                        lsid++;
+                    }
                 }
                 break;
             case 1:
             case 2:
             case 3:
                 lsid = ccRand() % 8;
-                if (lsid < 0) {
-                    lsid = -lsid;
-                }
+                if (lsid < 0) lsid = -lsid;
 
                 lsid = elgSkillTbl[elgType - 1][lsid];
                 lspp = ccGetSkillParam(lsid);
