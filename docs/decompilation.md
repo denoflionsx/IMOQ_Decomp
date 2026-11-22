@@ -1993,6 +1993,14 @@ update and fallback branches. Native sections remain unchanged. Both type-order
 subsequences lose one entry, while definitions and references remain
 unchanged. Relative source-line spacing still differs.
 
+`ccEnemy::checkSkillList` keeps its four successful-target range writes
+with their guards and joins the three skill-type `else if` boundaries. All
+seventy retail row addresses match, preserving locals, bit-field accesses,
+lookup and targeting APIs, range/cost checks and attack-list updates. Native
+sections remain unchanged. The variable-owned type-order subsequence and
+exact-position count each lose one entry; definitions and references remain
+unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

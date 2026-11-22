@@ -1381,39 +1381,28 @@ int ccEnemy::checkSkillList()
         if (sid == 180) {
             lst->intFlag = 1;
             ltg = ccSearchNearPerson(this, 0x60, 2, spp->triggerRange);
-            if (ltg) {
-                lst->rangeFlag = 1;
-            }
+            if (ltg) lst->rangeFlag = 1;
             else {
                 lst->rangeFlag = 0;
             }
-        }
-        else if (spp->type & 0x40000) {
+        } else if (spp->type & 0x40000) {
             lst->intFlag = 1;
             ltg = selectSkillTarget(sid, spp);
-            if (ltg) {
-                lst->rangeFlag = 1;
-            }
+            if (ltg) lst->rangeFlag = 1;
             else {
                 lst->rangeFlag = 0;
             }
-        }
-        else if (spp->type & 0x20000) {
+        } else if (spp->type & 0x20000) {
             lst->intFlag = 0;
             ltg = selectSkillTarget(sid, spp);
-            if (ltg) {
-                lst->rangeFlag = 1;
-            }
+            if (ltg) lst->rangeFlag = 1;
             else {
                 lst->rangeFlag = 0;
             }
-        }
-        else if (spp->type & 0x10000) {
+        } else if (spp->type & 0x10000) {
             lst->intFlag = 0;
             ltg = selectSkillTarget(sid, spp);
-            if (ltg) {
-                lst->rangeFlag = 1;
-            }
+            if (ltg) lst->rangeFlag = 1;
             else {
                 lst->rangeFlag = 0;
             }
