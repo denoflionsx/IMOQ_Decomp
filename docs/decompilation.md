@@ -3384,6 +3384,12 @@ cuddled crisis-rate branch and short guards for the periodic `goldDirc` and
 `goldRotate` assignments. These spelling changes affect only line tables; all
 instruction, data, symbol, and DWARF section bytes remain unchanged.
 
+`ccEnemyG::moveGold` reproduces all 66 retail row addresses with short clamps,
+separate action-counter and hold-flag guards, and a scoped `lep` calculation in
+the unheld escape branch. The constant escape case passes `-0.8f` directly.
+This preserves the four retail `lep` records and their storage, all instructions,
+and every other project-wide debug comparison metric.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -1095,9 +1095,7 @@ void ccEnemyG::moveGold()
             case 2:
             default:
                 ldg = 2.5f;
-                if (lep > 2.5f) {
-                    lep = 2.5f;
-                }
+                if (lep > 2.5f) lep = 2.5f;
                 break;
             case 3:
             case 4:
@@ -1111,9 +1109,7 @@ void ccEnemyG::moveGold()
                 }
 
                 lcr = 1.0f - lcr;
-                if (lcr < 0.7f) {
-                    lcr = 0.7f;
-                }
+                if (lcr < 0.7f) lcr = 0.7f;
 
                 crisisRate = lcr + ccRandF(0.1f);
                 break;
@@ -1123,7 +1119,10 @@ void ccEnemyG::moveGold()
             actEscapeGold(lep);
         }
         else {
-            actEscapeGold(goldParam[2] / 100.0f);
+            float lep;
+
+            lep = goldParam[2] / 100.0f;
+            actEscapeGold(lep);
         }
         break;
     case 4:
@@ -1143,9 +1142,7 @@ void ccEnemyG::moveGold()
         float lep;
 
         lep = goldParam[2] / 100.0f;
-        if (lep > 1.6f) {
-            lep = 1.6f;
-        }
+        if (lep > 1.6f) lep = 1.6f;
 
         lep -= 1.6f;
         actEscapeGold(lep);
@@ -1162,26 +1159,21 @@ void ccEnemyG::moveGold()
                 ccSetDist(&speed, 0.0f, 0.5f);
                 break;
             case 2:
-            default: {
-                float lep = -0.8f;
-
-                actEscapeGold(lep);
+            default:
+                actEscapeGold(-0.8f);
                 break;
-            }
             case 3:
             case 4: {
                 float lep;
 
                 lep = goldParam[3] / 100.0f;
-                if (lep > 3.0f) {
-                    lep = 3.0f;
-                }
+                if (lep > 3.0f) lep = 3.0f;
 
                 lep -= 1.5f;
                 crisisRate = 0.8f;
                 actEscapeGold(lep);
-                if (actCnt == 0 && goldDisHold == 0) {
-                    goldDisHold = 1;
+                if (actCnt == 0) {
+                    if (goldDisHold == 0) goldDisHold = 1;
                 }
                 break;
             }
