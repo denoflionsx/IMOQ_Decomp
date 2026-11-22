@@ -3787,6 +3787,12 @@ All 32 compiler-only functions, instructions, data, relocations, and raw
 symbol entries remain exact; five compiler-private numbers change. Only raw
 line tables and those names change, and other debug metrics remain unchanged.
 
+`ccFractionalHsv` reproduces all 19 retail row addresses with the
+converted RGB and alpha composed in the assignment to `col`, followed by
+returning that local. Only debug sections change. All 63 compiler-only
+functions, instructions, data, function attributes, and other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -287,8 +287,8 @@ unsigned int ccFractionalHsv(unsigned int c0, float per0, float per1)
     if (a > 255) a = 255;
 
     hsv = (h << 16) | (s << 8) | v;
-    col = hsv2rgb(hsv);
-    return (a << 24) | col;
+    col = (a << 24) | hsv2rgb(hsv);
+    return col;
 }
 
 // Cubic Bezier
