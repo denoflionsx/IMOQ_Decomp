@@ -6787,12 +6787,10 @@ ccBossEffLaserRain2::~ccBossEffLaserRain2()
     delete m_laserWhite;
     delete m_anmHead;
     delete m_cmpHead;
-    if (m_laserNum > 1) {
+    if (m_laserNum > 1)
         delete[] m_laserTbl;
-    }
-    else {
+    else
         delete m_laserTbl;
-    }
 }
 
 void ccBossEffLaserRain2::Draw()

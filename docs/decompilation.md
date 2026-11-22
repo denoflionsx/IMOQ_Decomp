@@ -1904,6 +1904,12 @@ one. Its four retail row addresses remain, with one extra row at the cloud
 delete, down from two. All 25 cloud destructions, the local index and base
 destruction are preserved; only line-table sections change.
 
+`ccBossEffLaserRain2::~ccBossEffLaserRain2` uses two-line single-statement
+branches for array or single laser-storage deletion. All ten retail row
+addresses match, preserving the preceding cleanup, both delete forms and base
+destruction. Relative source-line spacing still differs; native sections
+remain unchanged.
+
 Retail's `FIREFLY2` destructor contains nine copies of its recursive body before
 the remaining destructor call, as depth 8 produces (`smart` gives two), without an
 explicit `inline` on its definition.
