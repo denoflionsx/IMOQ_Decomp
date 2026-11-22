@@ -1808,6 +1808,12 @@ All eight retail row addresses match, preserving independent positive and
 negative corrections by 80 and the vector-copy API. Relative source-line
 spacing still differs; only line-table sections change.
 
+`ccAI::CheckNeedHealing` keeps its null-target fallback, dead-condition
+return and healing-result assignment with their guards. All ten retail row
+addresses remain in order, reducing four extra rows to one at the healing-rate
+calculation. The character-ID lookup and rate calculation remain separate;
+native sections are unchanged. Both type-order subsequences gain one entry.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

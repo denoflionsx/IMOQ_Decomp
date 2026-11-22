@@ -4867,14 +4867,10 @@ int ccAI::CheckNeedHealing(ccChar* tp, int flag)
     ccCondition* cd;
 
     result = 0;
-    if (!tp) {
-        tp = bodyPtr;
-    }
+    if (!tp) tp = bodyPtr;
 
     cd = &tp->condition;
-    if (cd->dead != 0 && cd->dead != 5) {
-        return 0;
-    }
+    if (cd->dead != 0 && cd->dead != 5) return 0;
 
     if (flag || game->inBattle != 1 || (strategy == 3 && bodyPtr == tp)) {
         n = tp->maxHP;
@@ -4884,9 +4880,7 @@ int ccAI::CheckNeedHealing(ccChar* tp, int flag)
         n = tp->maxHP * spcAIParam[n].healRate / 100;
     }
 
-    if (tp->HP < n) {
-        result = 1;
-    }
+    if (tp->HP < n) result = 1;
 
     return result;
 }
