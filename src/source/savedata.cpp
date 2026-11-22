@@ -792,16 +792,11 @@ void SaveData_control::SaveData()
 
 void SaveData_control::ListMove()
 {
-    if (KeyRepeat(saveData->assignPADcancel)) {
-        pushflg = 0;
-        pushcnt = 0;
-    }
+    if (KeyRepeat(saveData->assignPADcancel)) pushcnt = pushflg = 0;
 
     if (KeyRepeat(0x1000)) {
         listNO--;
-        if (listNO <= 0) {
-            listNO = 12;
-        }
+        if (listNO <= 0) listNO = 12;
 
         ccSeOn(6);
         ParFlg = 0;
@@ -809,9 +804,7 @@ void SaveData_control::ListMove()
     else if (KeyRepeat(0x4000)) {
         listNO++;
         ccSeOn(6);
-        if (listNO > 12) {
-            listNO = 1;
-        }
+        if (listNO > 12) listNO = 1;
 
         ParFlg = 0;
     }

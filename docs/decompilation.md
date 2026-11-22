@@ -2409,6 +2409,13 @@ pattern transitions and the original comparisons, including the lower test
 against positive pi. Relative source-line spacing still differs. Only debug
 sections change and all other comparison metrics remain unchanged.
 
+`SaveData_control::ListMove` keeps its repeat-state reset and both
+list-wrap assignments with their guards. The chained zero assignment retains
+the `pushflg`-then-`pushcnt` store order. All fifteen retail row addresses match,
+preserving key repeat, list navigation, sounds and page flags. Relative source-line
+spacing still differs. Only line-table sections change and all other comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
