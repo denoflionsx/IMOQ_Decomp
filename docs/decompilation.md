@@ -5171,6 +5171,15 @@ preserve all native sections, relocations, and debug attributes. Private compile
 numbers change; the data audit and all other aggregate comparison metrics remain
 unchanged. Relative source-line spacing still differs.
 
+`ccBoss05Brother::OnThinkNeutral` and `OnThinkEpitaph` each reproduce all
+fifteen retail row addresses when the stopped/held message flag store and
+parent notification share a source line. Separate statements on separate lines
+add a parent-load row at `+0x40` and `+0x74`, respectively. The statement order,
+stop and hold tests, parent selection, facing update and orbit rotation remain
+unchanged. Only line-table sections change; native sections, relocations, debug
+attributes, and all other aggregate comparison metrics remain unchanged.
+Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

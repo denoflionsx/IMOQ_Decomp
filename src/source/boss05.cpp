@@ -1894,8 +1894,7 @@ void ccBoss05Brother::OnThinkNeutral()
     parent = (ccBoss05*)master;
     moveSpd = 0.0f;
     if (stop || condition.hold) {
-        m_sendMsgFlag[3] = 1;
-        m_parent->SendMessage(this, 3);
+        m_sendMsgFlag[3] = 1; m_parent->SendMessage(this, 3);
     }
     else {
         sceVu0CopyVector(vm, parent->posP);
@@ -1921,8 +1920,7 @@ void ccBoss05Brother::OnThinkEpitaph()
     centerDirc = ccGetDirc(posP, vm);
     ccSetDirc(&dirc[2], centerDirc, 0x100);
     if (stop || condition.hold) {
-        m_sendMsgFlag[3] = 1;
-        m_parent->SendMessage(this, 3);
+        m_sendMsgFlag[3] = 1; m_parent->SendMessage(this, 3);
     }
     else {
         sceVu0UnitMatrix(mat);
