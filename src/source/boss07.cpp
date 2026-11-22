@@ -867,8 +867,7 @@ void ccBoss07::OnThinkMagic()
         switch (m_skillID) {
         case 0x114:
         case 0x10C:
-            wt = 120;
-            break;
+            wt = 120; break;
         default:
             wt = 240;
             break;
@@ -899,9 +898,7 @@ void ccBoss07::OnThinkMagic()
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             EntryCmndTarget();
             UnlockPlayer();
-            if (bossCam) {
-                bossCam->SetMode(6, 0.0f, 0, 0);
-            }
+            if (bossCam) bossCam->SetMode(6, 0.0f, 0, 0);
 
             ChangeNextPattern();
         }
