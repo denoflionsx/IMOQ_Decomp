@@ -19,16 +19,11 @@ FIELD_MESH::FIELD_MESH()
 {
     disp = 1;
     model = 0;
-    my = 0;
-    mx = 0;
-    ofs_y = 0.0f;
-    ofs_x = 0.0f;
-    pos[2] = 0.0f;
-    pos[1] = 0.0f;
-    pos[0] = 0.0f;
-    rot[2] = 0.0f;
-    rot[1] = 0.0f;
-    rot[0] = 0.0f;
+    mx = my = 0;
+    ofs_x = ofs_y = 0.0f;
+    pos[0] = pos[1] = pos[2] = 0.0f;
+    rot[0] = rot[1] = rot[2] = 0.0f;
+    return;
 }
 
 FIELD_MESH::~FIELD_MESH()

@@ -4895,6 +4895,12 @@ full-definition subsequences each gain one entry.
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
 sections change.
+`FIELD_MESH::FIELD_MESH` clears the map indices, offsets, position and rotation with
+chained assignments, which store the right-most member first as retail does
+(`pos[2]` at +0x1c before `pos[1]` and `pos[0]`). Retail gives each chain one row
+(+0xc, +0x14, +0x1c, +0x28) and the `this` result its own row at +0x34 before the
+closing brace's at +0x38, which an explicit `return;` reproduces. All nine retail row
+addresses, columns and relative source lines match; native sections remain unchanged.
 `FIELD_MESH::~FIELD_MESH` and `STATICMODEL::~STATICMODEL` keep their optional
 model deletions with the null guards. All four retail row addresses, columns and
 relative source lines match in each, preserving the model-destructor calls.
