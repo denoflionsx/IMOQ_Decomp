@@ -4437,6 +4437,18 @@ remain unchanged. All 170 compiler-only functions remain exact, and only debug
 sections change. Type-entry and full-definition exact-position counts each
 increase by two, to 1,522 and 1,517; other debug comparison metrics remain unchanged.
 
+`ccAISystem::SearchHistoryMessageP` reproduces all nineteen retail row
+addresses with separate name/parameter and optional-pointer guards in both
+scan paths, short successful returns and initial clamp, and dependent
+`--i`/wraparound and `++c`/limit guards. These recover the pointer checks at
++0x40/+0xc8 and remove six extra return, clamp, and counter-check rows, following
+the matched unfiltered history search. Null-pointer wildcard behavior, lookup
+order, unsigned delivery-time comparison, backward traversal, wraparound,
+sixteen-entry limit, and return pointers remain unchanged. All 170 compiler-only
+functions, instructions, data, relocations, and raw symbol entries remain exact;
+only line tables and eight compiler-private numbers change. Other debug comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -5980,33 +5980,25 @@ ccAISysMsg* ccAISystem::SearchHistoryMessageP(unsigned int n, int p, int t, void
 
     if (t == -1) {
         for (i = 0; i < 16; i++) {
-            if (msgHistory[i].name == n && msgHistory[i].param == p && (!ptr || msgHistory[i].pointer == ptr)) {
-                return &msgHistory[i];
+            if (msgHistory[i].name == n && msgHistory[i].param == p) {
+                if (!ptr || msgHistory[i].pointer == ptr) return &msgHistory[i];
             }
         }
     }
     else {
         e = time - t;
         i = historyTop - 1;
-        if (i < 0) {
-            i = 15;
-        }
+        if (i < 0) i = 15;
 
         c = 0;
         while (msgHistory[i].deliveryTime >= e) {
-            if (msgHistory[i].name == n && msgHistory[i].param == p && (!ptr || msgHistory[i].pointer == ptr)) {
-                return &msgHistory[i];
+            if (msgHistory[i].name == n && msgHistory[i].param == p) {
+                if (!ptr || msgHistory[i].pointer == ptr) return &msgHistory[i];
             }
 
-            i--;
-            if (i < 0) {
-                i = 15;
-            }
+            if (--i < 0) i = 15;
 
-            c++;
-            if (c > 15) {
-                break;
-            }
+            if (++c > 15) break;
         }
     }
 
