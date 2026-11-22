@@ -867,16 +867,12 @@ void ccThStaffRollLine::SetLink(ccSRData* data)
     newElm->kanjiBack.SetDrawLayer(Layer());
     newElm->kanjiBack.kt = 3;
     last = m_linkRoot;
-    while (last && last->next) {
+    while (last && last->next)
         last = last->next;
-    }
 
-    if (last) {
-        last->next = newElm;
-    }
-    else {
+    if (last) { last->next = newElm; }
+    else
         m_linkRoot = newElm;
-    }
 }
 
 void ccThStaffRollLine::ClearLink()

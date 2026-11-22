@@ -1671,6 +1671,12 @@ and reading the short through a pointer to it keeps it in memory.
 `ccAnm::GetSubstAdrsF` retain byte masks that `!` omits. `_Random` also reads
 generated character bytes as unsigned before comparing ASCII format markers.
 
+`ccThStaffRollLine::SetLink` uses a two-line traversal and keeps the tail
+assignment with its guard, followed by a two-line root assignment. All fifteen
+retail row addresses match, preserving node construction, both kanji layer
+setters and list ordering. Relative source-line spacing still differs; only
+line-table sections change.
+
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain
 `MW MIPS C Compiler (2.4.1.01)`, which identifies the backend, not the product version.
