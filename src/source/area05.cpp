@@ -249,16 +249,12 @@ void EVENTAREA05::Draw()
     worldman->SetActiveLayer(1);
     worldman->SetActiveLayer(4);
     for (i = 0; i < modelNum; i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
 
     worldman->SetActiveLayer(1);
     for (i = 0; i < anmNum; i++) {
-        if (anmArray[i]->type == 0) {
-            anmArray[i]->Draw();
-        }
+        if (anmArray[i]->type == 0) { anmArray[i]->Draw(); }
     }
 
     worldman->SetActiveLayer(3);
