@@ -5001,6 +5001,15 @@ removes `+0xEC` but changes `cmnd`'s retail debug register from `v0` to `s0`.
 The retained layout preserves all native sections, relocations, and function
 debug records; private compiler numbers and type order change.
 
+`ccAI::Reconnoiter` reproduces all 120 retail row addresses with its initial
+strategy choices and final territory-distance choice flattened into their
+surrounding `else if` chains. Cuddled branch layout removes transition rows,
+except the leader's stop-count and final `mode != 2` arms must retain a separate
+`else if` line. The normal-attack stop, target assignment after an action check,
+and action-failure return are short guards. Native sections, relocations, and
+function debug records remain exact; only debug sections change in the raw
+object, while file-scope type emission order shifts.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
