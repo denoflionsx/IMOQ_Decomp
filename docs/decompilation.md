@@ -1687,6 +1687,20 @@ fades, the distinct `alpha` and `ld->alpha` accesses, stream checks and mask
 packet setup. Relative source-line spacing still differs; only line-table
 sections change.
 
+`ccLoadDispInit` keeps each `strPtr` and field-8 `return 0` on its guard's line
+(single rows at +0x1b4, +0x1cc and +0x4dc) and cuddles `} else if` for the
+area-2 test, which has no row of its own at +0x350. All thirty-eight retail
+row addresses match, preserving the null-game check, the area switch, the
+three display types and the thread start. Relative source-line spacing still
+differs; only line-table sections change.
+
+`ccLoadDisp::townSetup` scales `towntype` by the table's three names per town
+in its assignment: retail's row at +0x94 covers the multiply, and the first
+`strcpy` row starts at the table address at +0xa8. All sixteen retail row
+addresses match, preserving the kanji setup loop, both town-name copies and
+the centred positions. Relative source-line spacing still differs; only
+line-table sections change.
+
 `startParticleEffect2` keeps the generator kill-flag assignment with its
 validation guard. All eighteen retail row addresses match, preserving the
 synchronization APIs, vector-copy path, switch pointer and generator insertion

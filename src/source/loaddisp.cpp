@@ -122,21 +122,15 @@ ccTscb* ccLoadDispInit()
             break;
         case 1:
             if (game->areaPrev == 0) {
-                if (strPtr) {
-                    return 0;
-                }
-
-                if (game->field == 8) {
-                    return 0;
-                }
+                if (strPtr) return 0;
+                if (game->field == 8) return 0;
 
                 ld = new ccLoadDisp;
                 ld->loadType = 1;
                 ld->setupInit();
                 ld->fieldSetup();
                 ld->serverSetup();
-            }
-            else if (game->areaPrev == 2) {
+            } else if (game->areaPrev == 2) {
                 ld = new ccLoadDisp;
                 ld->loadType = 2;
             }
@@ -146,9 +140,7 @@ ccTscb* ccLoadDispInit()
             break;
         case 2:
             if (game->areaPrev == 0 && worldman->GetFieldType() == 4 && game->dungeon == 0) {
-                if (strPtr) {
-                    return 0;
-                }
+                if (strPtr) return 0;
 
                 ld = new ccLoadDisp;
                 ld->loadType = 1;
@@ -197,9 +189,9 @@ void ccLoadDisp::townSetup()
         SetKt(kanji[i], 2);
     }
 
-    towntype = worldman->GetTownType();
-    strcpy(dest1, townNameTbl[towntype * 3]);
-    strcpy(dest2, townNameTbl[towntype * 3 + 1]);
+    towntype = worldman->GetTownType() * 3;
+    strcpy(dest1, townNameTbl[towntype]);
+    strcpy(dest2, townNameTbl[towntype + 1]);
     x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
     y1 = 168.0f;
     x2 = 256.0f - ccKanjiStrWidth(dest2, 2) / 2.0f;
