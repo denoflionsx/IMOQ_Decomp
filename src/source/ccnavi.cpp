@@ -140,10 +140,8 @@ int ccNaviSearchNearLandmarkN(float* pos, int n)
         d = sqrtf(sceVu0InnerProduct(tp, tp));
         for (j = 0; j < n; j++) {
             if (d < lp[j].dist) {
-                for (k = n - 1; k > j; k--) {
-                    lp[k].num = lp[k - 1].num;
-                    lp[k].dist = lp[k - 1].dist;
-                }
+                for (k = n - 1; k > j; k--)
+                    lp[k] = lp[k - 1];
 
                 lp[j].num = i;
                 lp[j].dist = d;

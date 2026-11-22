@@ -2358,6 +2358,13 @@ retail row addresses match, preserving random height generation, `SetHeight`
 and the repeated check-array stores. Relative source-line spacing still differs.
 Only debug sections change and all other comparison metrics remain unchanged.
 
+`ccNaviSearchNearLandmarkN` shifts entries with ordinary `list`
+assignment instead of separate `num` and `dist` stores. MWCC emits the same
+byte and float accesses. The single-action loop is unbraced, with its body on
+a separate line. All twenty-five retail row addresses remain in order, with
+one extra loop-body row instead of three extra rows. Only debug sections
+change and all top-level comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -135,6 +135,7 @@ order, covering 1,033 rows.
 `ccBoss08Seed::OnThinkFly` retains all 37 retail rows, with two extra rows.
 The `EVENTAREA01` and `EVENTAREA06` destructors each retain their four retail
 rows, with one extra row.
+`ccNaviSearchNearLandmarkN` retains all twenty-five retail rows, with one extra loop-body row.
 `ccMatchStr2` retains all twelve retail rows, with one extra loop-boundary row.
 `ccBoss03::Main` retains all nine retail rows, with one extra clamp-test row.
 Run `python tools/compare_debug.py --detail --list` to see the differing
