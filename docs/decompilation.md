@@ -2886,6 +2886,14 @@ sections remain unchanged. Both type-order subsequences increase by one and
 both retail-position type counts decrease by one; other type metrics and
 declaration mappings remain unchanged.
 
+`ccSaveData::GetItemSlot` and `GetItemNum` use the same body-end `il++`
+and loop-increment `i++` as their matched player-inventory siblings. Retail
+starts separate rows at +0x48/+0x4c in the slot scan and +0x70/+0x74 in the
+quantity scan. All ten and fifteen retail row addresses match respectively,
+preserving the 40-entry scan, first-match exit, defaults and important-item
+direct lookup. Relative source-line spacing still differs. Native sections
+remain unchanged; all other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

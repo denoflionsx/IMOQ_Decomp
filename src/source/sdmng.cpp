@@ -2315,11 +2315,13 @@ int ccSaveData::GetItemNum(int pid, int ca, int iid)
     }
     else {
         il = itemList[pid];
-        for (i = 0; i < 40; il++, i++) {
+        for (i = 0; i < 40; i++) {
             if (il->id == iid && il->category == ca) {
                 ret = il->num;
                 break;
             }
+
+            il++;
         }
     }
 
@@ -2334,11 +2336,13 @@ int ccSaveData::GetItemSlot(int pid)
 
     ret = -1;
     il = itemList[pid];
-    for (i = 0; i < 40; il++, i++) {
+    for (i = 0; i < 40; i++) {
         if (il->id < 0 && il->category < 0) {
             ret = i;
             break;
         }
+
+        il++;
     }
 
     return ret;
