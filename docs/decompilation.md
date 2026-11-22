@@ -2810,6 +2810,23 @@ reset as `lightGrp.end = lightGrp.begin = 0` preserves every native section
 and the begin-then-end store order, but retains that extra row. The separate
 stores remain; ordinary assignment chaining does not account for this
 constructor boundary.
+An inline `ccLightGrp` constructor would put both stores under the opening row,
+as retail shows here and in `ccAnm::ccAnm`, but it reorders the type graphs of
+eight units that include `libcc3d.h`, so the header keeps none.
+
+`ccDrawEnv::Reset` writes its shadow setup on one line,
+`sceVu0CopyVector(shadowVector, lightVector); shadowLength = 1000.0f; shadowAlpha =
+0x80;`: retail's last body row starts at the copy's argument setup (+0xa0, again at
++0xa8 after the `localLightGrp` store at +0xa4) and covers the length and alpha
+stores through +0xc4, with the closing row at +0xc8. All 17 retail row addresses
+match.
+
+`ccDrawEnv::SetLightMatrix` clears the color matrix with one asm line holding all
+four `sq zero` stores, one row at +0x60. It sets the three `ptbl` values on one
+line, one row at +0x7c over the interleaved stores through +0x90. Both light walks
+are `for` loops: the `GetNext` advance and the loop test share the closing brace's
+row (+0x190 and +0x290), with no row at the test (+0x198 and +0x298). All 28 retail
+row addresses match.
 
 `ccBossEffIceMissile::~ccBossEffIceMissile` keeps its four resource
 deletes with their null guards on consecutive lines, as the matched `ccSpcChar`

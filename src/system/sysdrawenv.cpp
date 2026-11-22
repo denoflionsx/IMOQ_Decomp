@@ -50,9 +50,7 @@ void ccDrawEnv::Reset()
     ResetFogBlend();
     localLightGrp = 0;
     shadowPacket = 0;
-    sceVu0CopyVector(shadowVector, lightVector);
-    shadowLength = 1000.0f;
-    shadowAlpha = 0x80;
+    sceVu0CopyVector(shadowVector, lightVector); shadowLength = 1000.0f; shadowAlpha = 0x80;
 }
 
 // FAKEMATCH
@@ -205,12 +203,7 @@ void ccDrawEnv::SetLightMatrix(sceVu0FMATRIX lightNormal, sceVu0FMATRIX lightCol
     s->lightColorPtr = (float(*)[4][4])lightColor;
     sceVu0UnitMatrix(lightNormal);
 #ifdef __MWERKS__
-    asm {
-        sq zero, 0x00(lightColor)
-        sq zero, 0x10(lightColor)
-        sq zero, 0x20(lightColor)
-        sq zero, 0x30(lightColor)
-    }
+    asm { sq zero, 0x00(lightColor); sq zero, 0x10(lightColor); sq zero, 0x20(lightColor); sq zero, 0x30(lightColor) }
 #else
     *(u_long128*)lightColor[0] = 0;
     *(u_long128*)lightColor[1] = 0;
@@ -219,21 +212,15 @@ void ccDrawEnv::SetLightMatrix(sceVu0FMATRIX lightNormal, sceVu0FMATRIX lightCol
 #endif
 
     sceVu0CopyVector(lightColor[3], this->lightColor[3]);
-    s->ptbl[0].value = 0x80;
-    s->ptbl[1].value = 0x180;
-    s->ptbl[2].value = 0x280;
+    s->ptbl[0].value = 0x80; s->ptbl[1].value = 0x180; s->ptbl[2].value = 0x280;
     if (localLightGrp) {
-        light = localLightGrp->begin;
-        while (light) {
+        for (light = localLightGrp->begin; light; light = light->GetNext()) {
             AddLight(s, light, checkPos);
-            light = light->GetNext();
         }
     }
 
-    light = lightGrp.begin;
-    while (light) {
+    for (light = lightGrp.begin; light; light = light->GetNext()) {
         AddLight(s, light, checkPos);
-        light = light->GetNext();
     }
 
     sceVu0NormalLightMatrix(lightNormal, lightNormal[0], lightNormal[1], lightNormal[2]);
