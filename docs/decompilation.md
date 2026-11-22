@@ -4178,6 +4178,14 @@ and only debug sections change. Type-entry and definition exact-position
 counts increase to 1,519 and 1,514. Other debug comparison metrics remain
 unchanged.
 
+`ccCheckTargetConditionBySkill` reproduces all 50 retail row addresses
+with short guarded returns in its 32 conditional cases and cuddled
+parameter-type `else if` arms. The expanded layout adds 34 rows. Every
+comparison, including the unordered floating-point speed tests, remains
+unchanged, as do the class-specific parameter accesses and switch cases.
+All 54 compiler-only functions remain exact, and only debug sections change.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
