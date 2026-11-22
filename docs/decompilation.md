@@ -6143,6 +6143,30 @@ instructions, data and function records are unchanged, and relative
 source-line spacing still differs. The unit's type-entry and type-definition
 ordered subsequences each gain one; exact type positions are unchanged.
 
+The thread constructor stores `size` in its own statement and passes
+`s + 0x400` to `ccMalloc`, giving the call its own retail row; the repeated
+sum reuses the stored register, where passing `size` reloads the member. All
+nineteen retail row addresses match.
+
+`ccTscb::Breath` writes the sleep sequence in place in both loops: retail has
+rows at the kernel call and at the bit clear inside each of our two `Sleep()`
+expansions. All thirteen retail row addresses match. `ccBreathThread` writes
+the same sequence after its search, where retail also has those two rows, and
+assigns the list head before a `while` traversal, which gives the loop's entry
+branch its own row. Its inlined `Breath` keeps the single row retail records.
+All thirteen retail row addresses match.
+
+`ccDeleteThread` and `ccDeleteAllThread` test the no-delete mask bit and the
+delete flag in nested `if`s, with the flag write on its guard's row, and
+write the sleep sequence in place, where retail has rows at all three steps
+inside our `Sleep()` expansion. `ccDeleteThread` nests its thread-ID test as
+`ccSleepThread` does; `ccDeleteAllThread` assigns the next link inside its
+null guard as `ccWakeAllThread` does. All ten and thirteen retail row
+addresses match. In these five functions instructions, data and function
+records are unchanged, and relative source-line spacing still differs. The
+unit's type-entry and type-definition ordered subsequences each lose one,
+while one more type entry and one more definition keep their retail index.
+
 A sibling class's accessor is often the missing one (`kyviaCore::GetGomoraTbl()` after
 `ccBoss08_c::GetEyeTbl()`), as is a helper the file already has (`StartTableGenerator` in
 `effOpenTrapBox`). A parameter type that needs a conversion gives its argument a temporary,

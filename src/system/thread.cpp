@@ -30,7 +30,8 @@ ccTscb::ccTscb(int s)
         s = 0x800;
     }
 
-    stack = (char*)ccMalloc(size = s + 0x400);
+    size = s + 0x400;
+    stack = (char*)ccMalloc(s + 0x400);
 }
 
 void ccTscb::GoThread(void (*func)(void*), int pri)
@@ -60,11 +61,15 @@ void ccTscb::GoThread(void (*func)(void*), int pri)
 void ccTscb::Breath(int cnt)
 {
     while (cnt--) {
-        Sleep();
+        mask |= 0x20;
+        SleepThread();
+        mask &= ~0x20;
     }
 
     while (sleep || del) {
-        Sleep();
+        mask |= 0x20;
+        SleepThread();
+        mask &= ~0x20;
     }
 }
 
@@ -83,12 +88,16 @@ ccTscb* ccStartThread(void (*func)(void*), int pri, int size)
 
 void ccDeleteThread(ccTscb* tscb)
 {
-    if (!(tscb->mask & 1) && !tscb->del) {
-        tscb->del = 1;
+    if (!(tscb->mask & 1)) {
+        if (!tscb->del) { tscb->del = 1; }
     }
 
-    if (tscb->tid == GetThreadId() && !(tscb->mask & 1)) {
-        tscb->Sleep();
+    if (tscb->tid == GetThreadId()) {
+        if (!(tscb->mask & 1)) {
+            tscb->mask |= 0x20;
+            SleepThread();
+            tscb->mask &= ~0x20;
+        }
     }
 }
 
@@ -98,19 +107,20 @@ void ccDeleteAllThread()
 
     tscb = tscbCtrl;
     for (;;) {
-        tscb = tscb->GetLink();
-        if (!tscb) {
+        if ((tscb = tscb->GetLink()) == 0) {
             break;
         }
 
-        if (!(tscb->mask & 1) && !tscb->del) {
-            tscb->del = 1;
+        if (!(tscb->mask & 1)) {
+            if (!tscb->del) { tscb->del = 1; }
         }
     }
 
     tscb = ccCheckThreadMoving(GetThreadId());
     if (!(tscb->mask & 1)) {
-        tscb->Sleep();
+        tscb->mask |= 0x20;
+        SleepThread();
+        tscb->mask &= ~0x20;
     }
 }
 
@@ -207,14 +217,17 @@ void ccBreathThread(int cnt)
     ccTscb* tscb;
 
     tid = GetThreadId();
-    for (tscb = tscbCtrl; (tscb = tscb->GetLink()) != 0;) {
+    tscb = tscbCtrl;
+    while ((tscb = tscb->GetLink()) != 0) {
         if (tid == tscb->tid) {
             tscb->Breath(cnt);
             return;
         }
     }
 
-    tscb->Sleep();
+    tscb->mask |= 0x20;
+    SleepThread();
+    tscb->mask &= ~0x20;
 }
 
 ccTscb* ccCheckThreadMoving(int tid)
