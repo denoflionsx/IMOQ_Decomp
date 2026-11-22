@@ -1614,6 +1614,13 @@ twenty-nine retail row addresses match, preserving the alternate marker,
 entry parameters, unused growth pointer, marker lookup API and vector copies.
 Relative source-line spacing still differs; only line-table sections change.
 
+`STATICMODEL::STATICMODEL` keeps the inner hit-enable call with its
+guard. All twenty retail row addresses remain; one extra row at offset 172
+remains for the duplicate hit-pointer test, down from two. The existing
+`ccModel::HitEnable` inline also stores the hit type, which this retail path
+does not, so both tests and the direct hit API remain. Only line-table
+sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

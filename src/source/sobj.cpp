@@ -156,9 +156,7 @@ STATICMODEL::STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info)
 
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF(info->modelname, 0));
     if (model->hit) {
-        if (model->hit) {
-            model->hit->HitEnable(0);
-        }
+        if (model->hit) { model->hit->HitEnable(0); }
     }
 
     if (info->posname) {
