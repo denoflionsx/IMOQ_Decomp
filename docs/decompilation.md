@@ -3653,6 +3653,14 @@ in the `for` clause. Two extra rows remain at the length division and fog
 setup. All 214 compiler-only functions remain exact, and only debug sections
 change. Aggregate debug comparison metrics remain unchanged.
 
+`ccBossEffMeteoSworm::Draw` retains all 37 retail row addresses with the
+meteor pointer advanced in the loop body and the final-meteor and light
+checks combined in the cleanup branch. One extra initialization row remains.
+Instructions, data, relocations, and raw symbol entries stay exact; 41
+compiler-private numbers decrease by one. Type-entry and full-definition LCS
+increase to 9,795 and 9,765, while their exact-position counts decrease to
+1,517 and 1,511. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -3601,7 +3601,7 @@ void ccBossEffMeteoSworm::Draw()
     meteo = m_meteoTbl;
     alldie = 1;
     unborn = 0;
-    for (i = 0; i < n; meteo++, i++) {
+    for (i = 0; i < n; i++) {
         if (meteo->interval-- <= 0) {
             meteo->enabled = 1;
             if (!meteo->meteo.m_endFlag) {
@@ -3627,17 +3627,16 @@ void ccBossEffMeteoSworm::Draw()
                     }
                 }
             }
-            else if (i == n - 1) {
-                if (m_light) {
-                    cc3d->lightGrp.DelGrp(m_light);
-                    delete m_light;
-                    m_light = 0;
-                }
+            else if (i == n - 1 && m_light) {
+                cc3d->lightGrp.DelGrp(m_light);
+                delete m_light;
+                m_light = 0;
             }
         }
         else {
             unborn = 1;
         }
+        meteo++;
     }
 
     if (!unborn && alldie) {
