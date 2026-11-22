@@ -3357,31 +3357,20 @@ int ccAI::ChatCommandBuffPlz()
     ccCondition* cd;
 
     result = 0;
-    if (!(skillMask & 16)) {
-        return 0;
-    }
+    if (!(skillMask & 16)) return 0;
 
-    if (!firstTime && count % 90 != 0) {
-        return 0;
+    if (!firstTime) {
+        if (count % 90 != 0) return 0;
     }
 
     cd = bodyPtr->GetCondition();
-    if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) {
-        return 0;
-    }
+    if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) return 0;
 
-    if (bodyPtr->skillID > 1) {
-        return 0;
-    }
+    if (bodyPtr->skillID > 1) return 0;
 
-    if (CheckSchedule()) {
-        return 0;
-    }
+    if (CheckSchedule()) return 0;
 
-    buffSkillMax = CheckBuffSkillListNum();
-    if (!buffSkillMax && !SearchItemListByBuff()) {
-        return 0;
-    }
+    if (!(buffSkillMax = CheckBuffSkillListNum()) && !SearchItemListByBuff()) return 0;
 
     myTbl = spcBuffPriorityType[buffTableIndex[bodyPtr->base->id]];
     for (i = 0; i < 5; i++) {
@@ -3398,10 +3387,8 @@ int ccAI::ChatCommandBuffPlz()
                         goto done;
                     }
                 }
-            }
-            else if (sid == -2) {
-                si = worldman->GetFieldAttrb();
-                if (BuffForUnusedFellow(buffSkillAttributeTable[si])) {
+            } else if (sid == -2) {
+                if (BuffForUnusedFellow(buffSkillAttributeTable[si = worldman->GetFieldAttrb()])) {
                     if (firstTime) {
                         firstTime = 0;
                     }
@@ -3410,16 +3397,17 @@ int ccAI::ChatCommandBuffPlz()
                     goto done;
                 }
 
-                for (j = 0; j < 6; j++) {
-                    if (j != worldman->GetFieldAttrb() && BuffForUnusedFellow(buffSkillAttributeTable[j])) {
-                        if (firstTime) {
-                            firstTime = 0;
-                        }
+                for (j = 0; j < 6; j++)
+                    if (j != worldman->GetFieldAttrb()) {
+                        if (BuffForUnusedFellow(buffSkillAttributeTable[j])) {
+                            if (firstTime) {
+                                firstTime = 0;
+                            }
 
-                        result = 1;
-                        goto done;
+                            result = 1;
+                            goto done;
+                        }
                     }
-                }
             }
         }
         else if (BuffForUnusedFellow(sid)) {
@@ -3444,9 +3432,7 @@ done:
         if (chatCmd == 18) {
             chatCmd = -1;
             chatCmdFlag = 0;
-            if (firstTime) {
-                firstTime = 0;
-            }
+            if (firstTime) firstTime = 0;
         }
     }
 

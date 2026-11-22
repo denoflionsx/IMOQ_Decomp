@@ -4958,6 +4958,13 @@ the `sid == -2` arm uses a cuddled `else if`. Keep the four success-path
 command-close clear is short. These forms preserve all native sections,
 relocations, and function debug attributes; private compiler numbers change.
 
+`ccAI::ChatCommandBuffPlz` uses the same verified initial guards, nested
+retry-period check, skill-count assignment, field-attribute index assignment,
+and unbraced fallback loop as `ChatCommandDeBuffPlz`. These forms recover all
+62 retail row addresses while preserving the buff handler's shared command-close
+path, four braced success-path flag clears, native sections, relocations, and
+function debug records. Only the final command-close flag clear is short.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
