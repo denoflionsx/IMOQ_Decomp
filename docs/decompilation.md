@@ -2324,6 +2324,13 @@ and symbol entries remain unchanged; eight private constant names are renumbered
 and data verification passes. Both type-order subsequences decrease by one,
 with retail-position counts and declaration mappings unchanged.
 
+`SaveData_control::TimeAlphaCurDraw` keeps each result-flag alpha
+assignment with its guard. The three checks remain independent, preserving
+frame-rate timing, mode-dependent alpha selection and sprite APIs. All twenty-nine
+retail row addresses match; relative source-line spacing still differs. Only
+debug sections change. Both retail-position type counts increase by one,
+with type-order subsequences and declaration mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
