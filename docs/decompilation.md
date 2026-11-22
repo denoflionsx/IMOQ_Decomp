@@ -1780,6 +1780,12 @@ center updates, the default field path, town and dungeon dispatch and
 arguments. Relative source-line spacing still differs; native sections remain
 unchanged.
 
+`ccParticleCtrl::GenerateParticle` keeps both successful search returns
+with their guards. All fifteen retail row addresses match, preserving `i`
+and `p2`, alternating search direction, loop bounds, pointer stepping and
+the null fallback. Relative source-line spacing still differs; native
+sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

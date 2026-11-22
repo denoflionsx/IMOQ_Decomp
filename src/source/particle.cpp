@@ -2223,17 +2223,13 @@ ccParticle* ccParticleCtrl::GenerateParticle()
     if (particleSearch) {
         p2 = pWork;
         for (i = 0; i < pMax; i++, p2++) {
-            if (p2->texID == -1) {
-                return p2;
-            }
+            if (p2->texID == -1) { return p2; }
         }
     }
     else {
         p2 = &pWork[pMax - 1];
         for (i = pMax - 1; i > -1; i--, p2--) {
-            if (p2->texID == -1) {
-                return p2;
-            }
+            if (p2->texID == -1) { return p2; }
         }
     }
 
