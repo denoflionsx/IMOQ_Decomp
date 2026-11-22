@@ -1760,8 +1760,10 @@ void ccSaveData::InitTradeItem()
 
         il = spcTradeList[i - 1];
         tl = spcDefTradeList[i - 1];
-        for (j = 0; j < 16; tl++, il++, j++) {
+        for (j = 0; j < 16; j++) {
             *il = tl->lst;
+            tl++;
+            il++;
         }
     }
 
@@ -1772,8 +1774,10 @@ void ccSaveData::InitTradeItem()
 
         il = npcTradeList[i];
         tl = npcDefTradeList[i];
-        for (j = 0; j < 16; tl++, il++, j++) {
+        for (j = 0; j < 16; j++) {
             *il = tl->lst;
+            tl++;
+            il++;
         }
     }
 

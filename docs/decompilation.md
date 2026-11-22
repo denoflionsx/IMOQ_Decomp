@@ -2942,6 +2942,15 @@ unchanged; eight private constants are renumbered, and data verification
 passes. Both type-order subsequences increase by one; other type metrics and
 declaration mappings remain unchanged.
 
+`ccSaveData::InitTradeItem` advances `tl` and then `il` at the end of each
+copy-loop body, leaving `j++` in the header as its matched inventory scans
+do. Retail gives the source pointer, destination pointer and index separate
+rows. All 29 retail row addresses match, preserving record copies, table
+order, local scopes and the final loop's repeated list-zero category test.
+Relative source-line spacing still differs. Native sections remain unchanged.
+Both type-order subsequences decrease by one; other type metrics and
+declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
