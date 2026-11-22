@@ -3496,6 +3496,12 @@ counter and spline-index clamp guards and the verified cuddled upper-end
 spline branch. Only the raw line table changes; instructions, data, function
 attributes, and other debug comparison metrics remain unchanged.
 
+`ccEvent::CheckAreaCode` reproduces all 29 retail row addresses with the
+shared reset `sv = cc = bc = ac = -1` and a verified cuddled exception branch.
+The assignment order matters: `ac = bc = cc = sv = -1` changes register
+allocation. Only the raw line table changes in the matching form; instructions,
+data, function attributes, and other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

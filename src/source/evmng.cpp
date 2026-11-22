@@ -6390,10 +6390,7 @@ int ccEvent::CheckAreaCode(signed short c0, signed short c1, signed short c2)
     ret = 1;
     for (i = 0; i < 16; i++) {
         t = GetAreaCode(i);
-        ac = -1;
-        bc = -1;
-        cc = -1;
-        sv = -1;
+        sv = cc = bc = ac = -1;
         if (t->code >= 0) {
             info = worldman->GetEventAreaInfo(t->code);
             a = worldman->GetWordParamFromEvCode(t->code, 0);
@@ -6409,8 +6406,7 @@ int ccEvent::CheckAreaCode(signed short c0, signed short c1, signed short c2)
             if (ac == c0 && bc == c1 && cc == c2 && sv == game->GetServer()) {
                 ret = 0;
             }
-        }
-        else if (t->except == 1) {
+        } else if (t->except == 1) {
             if (ac != c0 || bc != c1 || cc != c2 || sv != game->GetServer()) {
                 ret = 0;
             }
