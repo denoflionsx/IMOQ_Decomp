@@ -2751,6 +2751,15 @@ type-entry order subsequence increases by two; the type-entry and full-definitio
 retail-position counts decrease by two and one respectively. Other type metrics
 and declaration mappings remain unchanged.
 
+`ccLattice::NextVertex` keeps the full-ring flag and both signed-short wrap
+updates with their guards, following the matched message-history circular-index
+updates. Its recorded local `n` captures `++iNum` inside the saturation test,
+and the flag store shares that guard. All nine retail row addresses match,
+preserving head/tail update order, signed narrowing, vertex count and the
+initialization threshold. Relative source-line spacing still differs. Only
+the raw object's `.line` section changes; all other top-level debug comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

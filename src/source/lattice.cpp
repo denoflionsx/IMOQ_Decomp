@@ -225,26 +225,17 @@ void ccLattice::NextVertex()
 {
     int n;
 
-    if (head == tail) {
-        nFlag = 1;
-    }
+    if (head == tail) nFlag = 1;
 
-    if (--head < 0) {
-        head = maxX - 1;
-    }
+    if (--head < 0) head = maxX - 1;
 
     if (head == tail) {
-        if (--tail < 0) {
-            tail = maxX - 1;
-        }
+        if (--tail < 0) tail = maxX - 1;
     }
 
     vertex[head].cnt = 6;
     if (!iFlag) {
-        n = ++iNum;
-        if (n >= 16) {
-            iFlag = 1;
-        }
+        if ((n = ++iNum) >= 16) iFlag = 1;
     }
 }
 
