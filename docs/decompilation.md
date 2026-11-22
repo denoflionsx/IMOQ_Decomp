@@ -1744,6 +1744,12 @@ transition calls. Relative source-line spacing still differs; native sections
 remain unchanged. The type-entry and full-definition ordered subsequences
 each lose one entry; exact-index counts and declaration mappings stay fixed.
 
+`ccOpening_Control::PlayNextData` uses the same short failed-load and
+loaded-game transition guards as `PlayDataLoad`. All twenty-nine retail row
+addresses match, preserving `sw`, its distinct flags, flash sequence and
+start-mode assignment. Relative source-line spacing still differs; native
+sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

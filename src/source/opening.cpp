@@ -1091,9 +1091,7 @@ void ccOpening_Control::PlayNextData()
     case 0:
         if (m_NextSW) {
             sw = m_APP_NextDataLoad->Main_Control();
-            if (sw == -1) {
-                m_NextAct = 1;
-            }
+            if (sw == -1) { m_NextAct = 1; }
 
             if (sw == 1) {
                 m_NextAct = 2;
@@ -1119,9 +1117,7 @@ void ccOpening_Control::PlayNextData()
     case 3:
         if (m_NextSW == 1) {
             m_NextAct = 0;
-            if (m_LoadSW) {
-                ChangeMainAct(6);
-            }
+            if (m_LoadSW) { ChangeMainAct(6); }
             else {
                 ChangeMainAct(5);
             }
