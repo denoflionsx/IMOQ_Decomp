@@ -4526,6 +4526,22 @@ relocations, and raw symbol entries remain exact. Only debug sections and
 and full-definition exact-position counts each increase by one, to 1,520
 and 1,515; every other top-level debug comparison metric remains unchanged.
 
+`ccAI::SearchItemListByBuff` recovers +0xa0 and +0xf0 with separate
+item-presence and skill-ID exclusion guards. It retains thirteen of fourteen
+retail row addresses, lacking the item-parameter lookup row at +0xc4 and
+keeping an extra category-shift row at +0x50. The adjacent
+`ccAI::SearchItemListByMagicAttack` recovers +0xa0 with the same separate
+item-presence guard, following the matched skill search and the improved
+debuff search. It retains eleven of twelve retail rows, lacking +0xc4 and
+keeping extra rows at +0x4c and +0x100. A short magic-success guard loses the
+retail +0xf0 row, while an unbraced return adds no benefit; retain the ordinary
+braced success guard. Inventory lookup, forty-entry traversal, category and
+presence tests, buff exclusions, magic classification, and return values stay
+unchanged. All 170 compiler-only functions, native sections, relocations, and
+raw symbol entries remain exact. Only debug sections and fourteen
+compiler-private numbers change, and the data audit passes. Every top-level
+debug comparison metric remains unchanged because both tables remain partial.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

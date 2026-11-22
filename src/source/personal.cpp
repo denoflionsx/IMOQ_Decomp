@@ -4641,10 +4641,14 @@ int ccAI::SearchItemListByBuff()
     il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         m = il[i].category;
-        if (CheckUsableItem(m << 16) && il[i].id != -1 && il[i].num) {
-            s = ccGetItemParam((m << 16) | il[i].id)->skillID;
-            if ((ccGetSkillParam(s)->type & 0x10000) && s != 178 && s != 179 && s != 180) {
-                return 1;
+        if (CheckUsableItem(m << 16)) {
+            if (il[i].id != -1 && il[i].num) {
+                s = ccGetItemParam((m << 16) | il[i].id)->skillID;
+                if (ccGetSkillParam(s)->type & 0x10000) {
+                    if (s != 178 && s != 179 && s != 180) {
+                        return 1;
+                    }
+                }
             }
         }
     }
@@ -4682,9 +4686,11 @@ int ccAI::SearchItemListByMagicAttack()
     il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         m = il[i].category;
-        if (CheckUsableItem(m << 16) && il[i].id != -1 && il[i].num) {
-            if (ccSkillCheckType(ccGetSkillParam(ccGetItemParam((m << 16) | il[i].id)->skillID)) == 1) {
-                return 1;
+        if (CheckUsableItem(m << 16)) {
+            if (il[i].id != -1 && il[i].num) {
+                if (ccSkillCheckType(ccGetSkillParam(ccGetItemParam((m << 16) | il[i].id)->skillID)) == 1) {
+                    return 1;
+                }
             }
         }
     }
