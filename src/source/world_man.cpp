@@ -1605,13 +1605,9 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
 void WORLD_MAN::SetGenerateCode(int w0, int w1, int w2)
 {
     SimGenerateCode(w0, w1, w2);
-    if (wordparam->fieldType != 4) {
-        game->ChangeArea(1, eventAreaNumber);
-    }
+    if (wordparam->fieldType != 4) { game->ChangeArea(1, eventAreaNumber); }
     else {
-        if (eventAreaNumber == 0) {
-            game->ChangeArea(2, 0);
-        }
+        if (eventAreaNumber == 0) { game->ChangeArea(2, 0); }
         else {
             game->ChangeScene(2, -2, eventAreaNumber, 0, 0, 0);
         }

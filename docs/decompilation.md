@@ -1763,6 +1763,11 @@ guards, matching the vblank suspension layout. All six retail row addresses
 match, preserving resume order, the infinite loop and one-frame yield.
 Relative source-line spacing still differs; native sections remain unchanged.
 
+`WORLD_MAN::SetGenerateCode` keeps both area-change calls with their
+guards. All seven retail row addresses match, preserving simulated generation,
+field-type and event selection, both area calls and scene-change arguments.
+Relative source-line spacing still differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
