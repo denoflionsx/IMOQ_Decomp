@@ -551,9 +551,7 @@ void ccEnemy::moveEnemy()
     overSpeed = speed / 30.0f;
     if (overSpeed > 1.0f) {
         bodyHit.radius *= 0.6f + overSpeed;
-        if (bodyHit.radius > 600.0f) {
-            bodyHit.radius = 600.0f;
-        }
+        if (bodyHit.radius > 600.0f) bodyHit.radius = 600.0f;
 
         correctRate = 32;
     }
@@ -640,14 +638,10 @@ void ccEnemy::moveEnemy()
 
             lcc = ccGetDircChgF(ff, mm, correctRate);
             lcd = 0.1308997f * retry;
-            if (lcc < 0.0f) {
-                lcd *= -1.0f;
-            }
+            if (lcc < 0.0f) lcd *= -1.0f;
 
             lcs = speed / maxSpd;
-            if (lcs > 1.0f) {
-                lcs = 1.0f;
-            }
+            if (lcs > 1.0f) lcs = 1.0f;
 
             lcd *= lcs;
             lcs = 1.0f + 0.05f * hitCnt;

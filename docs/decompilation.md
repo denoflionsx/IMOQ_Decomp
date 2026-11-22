@@ -3315,6 +3315,14 @@ secondary-layer draw order and scratchpad restoration. Relative source-line
 spacing still differs. Only raw debug sections change; all other top-level
 debug metrics remain unchanged.
 
+`ccEnemy::moveEnemy` keeps its 600-unit radius clamp, negative steering
+sign flip and unit speed-ratio clamp with their short guards, following
+matched routine/escape guards. This removes extra action rows at +0x90,
++0x480 and +0x4b8. All 98 retail row addresses match, preserving collision
+retries, correction rates, terrain checks, damping and position updates.
+Relative source-line spacing still differs. Only raw debug sections change;
+all other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
