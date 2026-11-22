@@ -2026,6 +2026,43 @@ twelve-entry list and the cursor draw. Retail's two code-free lines between
 the cursor draw and the function's closing brace also fit the nested blocks.
 Native sections remain unchanged.
 
+`Data_Control::Slot_Select` sets the data-list limits `m_Max` and `m_Min`
+on one row. Its info request for the chosen slot calls `LoadInfoPrevReq`
+on the `m_PrevFlg` guard's row, with the `LoadInfoReq` alternative on the
+`else` row. All 38 retail row addresses match, preserving the highlighted
+titles, the two-slot drawing loop and the cursor draw. Relative source-line
+spacing still differs; native sections remain unchanged.
+
+`Data_Control::SlotStateData` uses the same limit row and info-request pair
+in its reset and reload branches. All 39 retail row addresses match,
+preserving the result-code branches, the delayed confirmation sound and the
+yes/no dialog. Relative source-line spacing still differs; native sections
+remain unchanged.
+
+`Data_Control::Data_Select` applies these layouts to both limit resets and
+both info requests, and selects the current or previous-volume info record
+with the same guard-and-`else` pair. The result-code slot reset and the
+final parameter refresh share their guards' rows. All 62 retail row
+addresses match, preserving the cancel and confirm paths and both load
+requests. Relative source-line spacing still differs; native sections remain
+unchanged.
+
+`Data_Control::SetLoadPar` initializes its ten-byte buffers `LV`, `H`, `M`,
+`S` and `VOLNUM` in one declaration and `Str_LV` and `Str_TIME` in another;
+`NO` and `Str_Par` keep their own rows. Its five colour loops each occupy one
+row. The parody test joins the cleared-volume block's closing brace as
+`} else if`; separate lines leave an extra stop at `+0x2e4`. The previous-volume
+status message and its `else` alternative each share their branch's row. All
+60 retail row addresses match without changing the declaration order.
+Relative source-line spacing still differs; native sections remain unchanged.
+
+`Data_Control::Init` chooses the kanji layer in a one-line `if`, `else if`
+and `else` chain, matching retail's single row for each `ccLayer` choice.
+All 70 retail row addresses match, preserving the field resets, cursor
+texture switch, layout constants and the six kanji arrays. Relative
+source-line spacing still differs; native sections remain unchanged. With
+these layouts every `DataControl.cpp` line table has retail's row addresses.
+
 `skillVoicePlay` keeps the six non-skill-type index assignments with
 their guards. All fifty-three retail row addresses match, preserving character
 groups, offsets, both equal-offset paths, local declarations, bank selection

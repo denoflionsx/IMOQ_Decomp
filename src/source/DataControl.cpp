@@ -110,14 +110,9 @@ int Data_Control::Slot_Select()
         m_SlotProc = 1;
         m_SlotNO = m_CurNo;
         m_CurNo = 0;
-        m_Max = 11;
-        m_Min = 0;
-        if (m_PrevFlg) {
-            saveSys->LoadInfoPrevReq(m_SlotNO);
-        }
-        else {
-            saveSys->LoadInfoReq(m_SlotNO);
-        }
+        m_Max = 11; m_Min = 0;
+        if (m_PrevFlg) saveSys->LoadInfoPrevReq(m_SlotNO);
+        else saveSys->LoadInfoReq(m_SlotNO);
     }
 
     InfoMessage(pn, 0);
@@ -133,8 +128,7 @@ int Data_Control::SlotStateData()
         m_SlotProc = 0;
         m_dialog = 0;
         m_CurNo = saveSys->GetPort();
-        m_Max = 1;
-        m_Min = 0;
+        m_Max = 1; m_Min = 0;
         saveSys->SlotSelectReq();
     }
 
@@ -142,12 +136,8 @@ int Data_Control::SlotStateData()
         m_dialog = 0;
         m_CurNo = 0;
         m_SlotProc = 1;
-        if (m_PrevFlg) {
-            saveSys->LoadInfoPrevReq(m_SlotNO);
-        }
-        else {
-            saveSys->LoadInfoReq(m_SlotNO);
-        }
+        if (m_PrevFlg) saveSys->LoadInfoPrevReq(m_SlotNO);
+        else saveSys->LoadInfoReq(m_SlotNO);
     }
 
     if (pn == 1) {
@@ -195,39 +185,28 @@ int Data_Control::Data_Select()
         m_SlotProc = 0;
         m_dialog = 0;
         m_CurNo = saveSys->GetPort();
-        m_Max = 1;
-        m_Min = 0;
+        m_Max = 1; m_Min = 0;
         saveSys->SlotSelectReq();
     }
 
     if (pn == 2) {
         m_SlotProc = 1;
         m_dialog = 0;
-        if (m_PrevFlg) {
-            saveSys->LoadInfoPrevReq(m_SlotNO);
-        }
-        else {
-            saveSys->LoadInfoReq(m_SlotNO);
-        }
+        if (m_PrevFlg) saveSys->LoadInfoPrevReq(m_SlotNO);
+        else saveSys->LoadInfoReq(m_SlotNO);
     }
 
     if (pn == 1) {
         m_SlotProc = 1;
         m_dialog = 0;
-        if (m_PrevFlg) {
-            saveSys->LoadInfoPrevReq(m_SlotNO);
-        }
-        else {
-            saveSys->LoadInfoReq(m_SlotNO);
-        }
+        if (m_PrevFlg) saveSys->LoadInfoPrevReq(m_SlotNO);
+        else saveSys->LoadInfoReq(m_SlotNO);
     }
 
     if (pn & 0x3000) {
         m_Mask |= 2;
         if (ccSys->pad[0].push & saveData->assignPADok) {
-            if ((pn & 0xFFF) == 5 || (pn & 0xFFF) == 6) {
-                m_SlotProc = 1;
-            }
+            if ((pn & 0xFFF) == 5 || (pn & 0xFFF) == 6) m_SlotProc = 1;
 
             saveSys->NextProccess(0);
         }
@@ -249,20 +228,15 @@ int Data_Control::Data_Select()
     InfoMessage(pn, 0);
     if (pn == 1 || pn == 0x10) {
         m_DataNO = m_CurNo;
-        if (m_PrevFlg) {
-            m_infoState = saveSys->GetInfoPrev(m_DataNO);
-        }
-        else {
-            m_infoState = saveSys->GetInfo(m_DataNO);
-        }
+        if (m_PrevFlg) m_infoState = saveSys->GetInfoPrev(m_DataNO);
+        else m_infoState = saveSys->GetInfo(m_DataNO);
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             m_dialog = 0;
             m_CurNo = saveSys->GetPort();
             m_SlotProc = 0;
             saveSys->SlotSelectReq();
-            m_Max = 1;
-            m_Min = 0;
+            m_Max = 1; m_Min = 0;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
             m_Mask |= 0x10;
@@ -282,9 +256,7 @@ int Data_Control::Data_Select()
             }
         }
 
-        if (pn != 1 && m_SlotProc) {
-            SetLoadPar(m_infoState, m_DataNO);
-        }
+        if (pn != 1 && m_SlotProc) SetLoadPar(m_infoState, m_DataNO);
     }
 
     return 0;
@@ -539,14 +511,9 @@ void Data_Control::WriteDataList()
 
 void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
 {
-    char LV[10] = "";
-    char H[10] = "";
-    char M[10] = "";
-    char S[10] = "";
-    char VOLNUM[10] = "";
+    char LV[10] = "", H[10] = "", M[10] = "", S[10] = "", VOLNUM[10] = "";
     char NO[10] = "";
-    char Str_LV[20] = "";
-    char Str_TIME[40] = "";
+    char Str_LV[20] = "", Str_TIME[40] = "";
     char Str_Par[50] = "";
     int DispFlg;
     int playtime;
@@ -567,32 +534,23 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
             dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
             dec2sjis(no + 1, NO, 2, 2);
             sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
-            for (n = 0; n < 4; n++) {
-                m_KanjiPar[n].SetColor(6);
-            }
-        }
-        else if (infoState->parodyFlag) {
+            for (n = 0; n < 4; n++) m_KanjiPar[n].SetColor(6);
+        } else if (infoState->parodyFlag) {
             dec2sjis(no + 1, NO, 2, 2);
             sprintf(Str_Par, "%s%s\x81\x40\x81\x40%s", STR_DATA, NO, STR_PARODY);
-            for (n = 0; n < 4; n++) {
-                m_KanjiPar[n].SetColor(18);
-            }
+            for (n = 0; n < 4; n++) m_KanjiPar[n].SetColor(18);
         }
         else {
             dec2sjis(no + 1, NO, 2, 2);
             sprintf(Str_Par, "%s%s", STR_DATA, NO);
-            for (n = 0; n < 4; n++) {
-                m_KanjiPar[n].SetColor(7);
-            }
+            for (n = 0; n < 4; n++) m_KanjiPar[n].SetColor(7);
         }
     }
     else if (infoState->clearFlag >= volumeNum - 1) {
         dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
-        for (n = 0; n < 4; n++) {
-            m_KanjiPar[n].SetColor(6);
-        }
+        for (n = 0; n < 4; n++) m_KanjiPar[n].SetColor(6);
     }
     else {
         DispFlg = 0;
@@ -616,18 +574,12 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         m_KanjiPar[2].Disp(Str_TIME, -1, 1.0f, 1.0f);
     }
     else {
-        for (n = 0; n < 4; n++) {
-            m_KanjiPar[n].SetColor(7);
-        }
+        for (n = 0; n < 4; n++) m_KanjiPar[n].SetColor(7);
 
         SetPosII(&m_KanjiPar[0], Par_X, Par_Y + m_hi);
         if (m_PrevFlg) {
-            if (infoState->status) {
-                m_KanjiPar[0].Disp(STR_NOFLG_DETA, -1, 1.0f, 1.0f);
-            }
-            else {
-                m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
-            }
+            if (infoState->status) m_KanjiPar[0].Disp(STR_NOFLG_DETA, -1, 1.0f, 1.0f);
+            else m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
         }
         else {
             m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
@@ -662,15 +614,9 @@ void Data_Control::Init()
     m_Pushflg = 0;
     m_Pushcnt = 0;
     m_RepeatCount = 30;
-    if (m_pri > 0) {
-        m_KanjiLayer = new ccLayer(m_pri, 0);
-    }
-    else if (m_pri < 0) {
-        m_KanjiLayer = new ccLayer(0x81, sysLayer.view);
-    }
-    else {
-        m_KanjiLayer = new ccLayer(0x81, 0);
-    }
+    if (m_pri > 0) m_KanjiLayer = new ccLayer(m_pri, 0);
+    else if (m_pri < 0) m_KanjiLayer = new ccLayer(0x81, sysLayer.view);
+    else m_KanjiLayer = new ccLayer(0x81, 0);
 
     m_KanjiLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     m_SlotProc = 0;
