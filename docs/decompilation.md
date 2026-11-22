@@ -3579,6 +3579,12 @@ the needle pointer advanced after the direction copy and only the index
 increment in the `for` clause. Only debug sections change; instructions, data,
 function attributes, and other debug comparison metrics remain unchanged.
 
+`ccBossEffThunder2` construction reproduces all 30 retail row addresses with
+the connection pointer advanced after assigning its index, leaving only the
+loop index increment in the `for` clause. Only debug sections change. Type-
+entry and full-definition LCS become 9,794 and 9,764; their exact-position
+counts increase to 1,519 and 1,513. Other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

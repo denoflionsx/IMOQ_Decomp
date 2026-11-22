@@ -3886,7 +3886,7 @@ ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
     ccClutChunk* clt = static_cast<ccClutChunk*>(ccscPtcl->GetChunkAdrsF(cltStr[type], 0));
     int i;
 
-    for (i = 0; i < 10; co++, i++) {
+    for (i = 0; i < 10; i++) {
         thunder = new ccEff(ccscPtcl, "EFF_x011", 1);
         thunder->tex.clutChunk = static_cast<ccClutChunk*>(ccscPtcl->GetChunkAdrsF("CLT_x011c2", 0));
         bow = new ccClump(ccscPtcl, "CMP_x012");
@@ -3894,6 +3894,7 @@ ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
         co->thunder = thunder;
         co->bow = bow;
         co->index = ccRand() % thunder->patNum;
+        co++;
     }
 
     m_bEnabled = 1;
