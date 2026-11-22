@@ -3307,6 +3307,14 @@ angle limits and movement arguments. Relative source-line spacing still
 differs. Only raw `.line` sections change; all other top-level debug
 metrics remain unchanged.
 
+`ccEnemy::dispEnemy` multiplies the camera-derived `ltrans` by
+`setTransparency` before assigning `anm2->localtp`. Retail records the
+multiply at +0x194 and the animation lookup/store at +0x19c, separately.
+All 31 retail row addresses match, preserving matrix work, transparency,
+secondary-layer draw order and scratchpad restoration. Relative source-line
+spacing still differs. Only raw debug sections change; all other top-level
+debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

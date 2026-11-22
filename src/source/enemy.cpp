@@ -817,7 +817,8 @@ void ccEnemy::dispEnemy()
     if (ccs2Flag) {
 #pragma stale_hascall(0, 1)
         ltrans = ccGetCameraTransparency(pos, bParam->width, bParam->height, 7000.0f, 600.0f);
-        anm2->localtp = ltrans * setTransparency;
+        ltrans *= setTransparency;
+        anm2->localtp = ltrans;
     }
 
     if (ccs2Flag) {
