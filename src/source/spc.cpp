@@ -812,29 +812,17 @@ int ccSpcChar::CheckSpRegeneSpeed()
 
 int ccSpcChar::CheckChangeEquip()
 {
-    if (condition.hold) {
-        return 1;
-    }
+    if (condition.hold) return 1;
 
-    if (condition.sleep) {
-        return 2;
-    }
+    if (condition.sleep) return 2;
 
-    if (condition.paralysis) {
-        return 3;
-    }
+    if (condition.paralysis) return 3;
 
-    if (condition.charm) {
-        return 4;
-    }
+    if (condition.charm) return 4;
 
-    if (condition.confusion) {
-        return 5;
-    }
+    if (condition.confusion) return 5;
 
-    if (skillID > 1) {
-        return 7;
-    }
+    if (skillID > 1) return 7;
 
     if (actNum == 12 || actNum == 13) {
         return 8;

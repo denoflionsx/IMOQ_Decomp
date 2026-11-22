@@ -1860,6 +1860,11 @@ addresses match, retaining previous-state snapshots, the two-write town/save
 block, local lookup table, battle reset and change request. Relative source-line
 spacing still differs; only line-table sections change.
 
+`ccSpcChar::CheckChangeEquip` keeps its five condition returns and skill
+return with their guards. All eleven retail row addresses match, preserving
+rejection priority, the later action checks and zero fallback. Relative
+source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
