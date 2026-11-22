@@ -8313,82 +8313,81 @@ int ccAI::HealSPC(ccChar* target, float rate)
 
     mhp = 9999;
     tp = 0;
-    if (selfFlag) {
-        target = bodyPtr;
-    }
+    if (selfFlag) target = bodyPtr;
 
     if (!target) {
         for (i = 0; i < 3; i++) {
             cp = (ccSpcChar*)getPartyMenberChar(i);
-            if (cp && cp->partyFlag > 0) {
-                cd = &cp->condition;
-                if ((cp->condition.dead == 0 || cp->condition.dead == 5) && HpUnderRate(this, cp, rate) && !CheckSolution(0x20000, cp) && mhp > cp->HP) {
-                    mhp = cp->HP;
-                    tp = cp;
+            if (cp) {
+                if (cp->partyFlag > 0) {
+                    cd = &cp->condition;
+                    if (cp->condition.dead == 0 || cp->condition.dead == 5) {
+                        if (HpUnderRate(this, cp, rate)) {
+                            if (!CheckSolution(0x20000, cp)) {
+                                if (mhp > cp->HP) {
+                                    mhp = cp->HP;
+                                    tp = cp;
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
     }
     else {
-        if (!HpUnderRate(this, target, rate)) {
-            return 0;
-        }
+        if (!HpUnderRate(this, target, rate)) return 0;
 
-        if (CheckSolution(0x20000, target)) {
-            return 0;
-        }
+        if (CheckSolution(0x20000, target)) return 0;
 
         tp = (ccSpcChar*)target;
     }
 
-    if (!tp) {
-        return 0;
-    }
+    if (!tp) return 0;
 
-    result = CheckHealHpSkill();
-    if (result) {
-        if (!selfFlag && game->inBattle != 1) {
-            op = (ccSpcChar*)CheckHealSkillOtherSPC(1);
-            if (op && checkHealSkillOtherSPCFlag == -1 && ((rand() >> 3) & 1)) {
-                nm = tp->CheckSysMsgID() | 0x20000;
-                ccAISysMsgSend(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30);
-                return 0;
+    if ((result = CheckHealHpSkill())) {
+        if (!selfFlag) {
+            if (game->inBattle != 1) {
+                op = (ccSpcChar*)CheckHealSkillOtherSPC(1);
+                if (op) {
+                    if (checkHealSkillOtherSPCFlag == -1 && ((rand() >> 3) & 1)) {
+                        nm = tp->CheckSysMsgID() | 0x20000;
+                        ccAISysMsgSend(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30);
+                        return 0;
+                    }
+                }
             }
         }
 
         SysMsgFromMeToMe(0x20000, tp, 30, 0, 0);
-        if (firstTime) {
-            firstTime = 0;
-        }
+        if (firstTime) firstTime = 0;
 
         return 1;
     }
 
     iid = SearchItemListByHeal(tp->GetMaxHP() - tp->GetHP());
-    if (iid == -1) {
-        return 0;
-    }
+    if (iid == -1) return 0;
 
-    if (!selfFlag && game->inBattle != 1) {
-        op = (ccSpcChar*)CheckHealSkillOtherSPC(1);
-        if (op && (checkHealSkillOtherSPCFlag == -1 || (rand() >> 3))) {
-            nm = tp->CheckSysMsgID();
-            if (checkHealSkillOtherSPCFlag != -1) {
-                nm |= 0x80000;
-            }
-            else {
-                nm |= 0x20000;
-            }
+    if (!selfFlag) {
+        if (game->inBattle != 1) {
+            op = (ccSpcChar*)CheckHealSkillOtherSPC(1);
+            if (op) {
+                if (checkHealSkillOtherSPCFlag == -1 || (rand() >> 3)) {
+                    nm = tp->CheckSysMsgID();
+                    if (checkHealSkillOtherSPCFlag != -1) nm |= 0x80000;
+                    else {
+                        nm |= 0x20000;
+                    }
 
-            ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkHealSkillOtherSPCFlag, 0);
-            return 0;
+                    ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkHealSkillOtherSPCFlag, 0);
+                    return 0;
+                }
+            }
         }
     }
 
     SysMsgFromMeToMe(0x80000, tp, 30, iid, 0);
-    if (firstTime) {
-        firstTime = 0;
-    }
+    if (firstTime) firstTime = 0;
 
     return 1;
 }

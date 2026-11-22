@@ -5045,6 +5045,17 @@ adds a row at `+0x18C`. The item-delegation arm retains its flag-or-random-choic
 condition. These forms preserve native sections, relocations, and function
 debug records; private compiler numbers and file-scope type order change.
 
+`ccAI::HealSPC` retains all 50 retail row addresses with one extra party-loop
+increment row at `+0x180`. Separate party-pointer, party-state, dead-state,
+HP-threshold, existing-request, and HP-ranking gates recover its selection rows.
+The self assignment, failure guards, `firstTime` clears, and first item-message
+class assignment are short. Assigning `CheckHealHpSkill()` to `result` in its
+condition removes `+0x284` while preserving the local's `v0` record. Keep the
+party-member assignment separate: combining it with its guard and unbracing
+the loop changes native code and loses the retail row at `+0x7C`. The retained
+layout changes only debug sections in the raw object; all function attributes
+remain exact.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
