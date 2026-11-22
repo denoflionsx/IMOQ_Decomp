@@ -3585,6 +3585,12 @@ loop index increment in the `for` clause. Only debug sections change. Type-
 entry and full-definition LCS become 9,794 and 9,764; their exact-position
 counts increase to 1,519 and 1,513. Other debug metrics remain unchanged.
 
+`ccBossEffRockTower` construction reproduces all 36 retail row addresses
+with the tower pointer advanced after its status initialization and only the
+index increment in the `for` clause. Only debug sections change. Type-entry
+and full-definition LCS each increase by one, to 9,795 and 9,765; other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

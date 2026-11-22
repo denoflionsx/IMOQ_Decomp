@@ -4425,7 +4425,7 @@ ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
     cmpChunk = static_cast<ccClumpChunk*>(ccscPtcl->GetChunkAdrsF(cmpName, 0));
     tbl = new TOWER_T[num];
     m_towerTbl = tbl;
-    for (i = 0; i < num; tbl++, i++) {
+    for (i = 0; i < num; i++) {
         tbl->tower.Init(cmpChunk);
         ClearVector(offset);
         offset[0] = ccRandF(400.0f);
@@ -4442,6 +4442,7 @@ ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
         tbl->interval = ((i * 5) >> 2) + 15;
         tbl->transparency = 1.0f;
         tbl->status = 0;
+        tbl++;
     }
 
     m_tblNum = num;
