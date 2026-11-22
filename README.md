@@ -121,7 +121,7 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,533 of 4,397 line tables. Of those, 770 also
+All row addresses agree in 3,534 of 4,397 line tables. Of those, 770 also
 reproduce every column and the spacing between source lines. Forty tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,
@@ -163,7 +163,6 @@ All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 The `ccBossEffCinemaFade` destructor retains all six retail rows, with one extra fade-array guard row.
 The `ccDrawEnv` constructor retains all four retail rows, with one extra initialization row.
 `CLOUD::Move` retains all thirty-one retail rows, with one extra terrain-assignment row.
-`ccMenuWindow::DispScrollBar` retains all forty retail rows, with two extra position-update rows.
 `ccNaviSearchNearLandmarkN` retains all twenty-five retail rows, with one extra loop-body row.
 `ccMatchStr2` retains all twelve retail rows, with one extra loop-boundary row.
 `ccBoss03::Main` retains all nine retail rows, with one extra clamp-test row.

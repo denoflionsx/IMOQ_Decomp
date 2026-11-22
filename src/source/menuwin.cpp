@@ -729,9 +729,7 @@ void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
         SetPos(x, 8.0f + y);
         MakePacket(0, 1);
         SetDrawSize(8.0f, 0.5f + len);
-        dx = x;
-        y = 20.0f + y;
-        dy = y;
+        dx = x; dy = y = 20.0f + y;
         MakePacket(1, 1);
         SetDrawSize(8.0f, 12.0f);
         SetPos(x, y + len);

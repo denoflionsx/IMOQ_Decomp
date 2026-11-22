@@ -2788,11 +2788,14 @@ increase by one and both retail-position counts decrease by one; declaration
 mappings remain unchanged.
 
 `ccMenuWindow::DispScrollBar` keeps its negative-length clamp with its
-guard. All forty retail row addresses remain in order, with two extra rows
-at the separate position-update statements instead of three extras. Only
-line-table sections change and all top-level comparison metrics remain unchanged.
-Restoring `SetPos` at that update still requires investigation: advancing `y`
-before the call or assigning it in the argument changes register allocation.
+guard. All forty retail row addresses match when the middle-thumb position
+update uses `dx = x; dy = y = 20.0f + y;` on one line, following the direct
+paired stores in the matched divider drawing routines. Separate position-update
+statements add two rows. Using `SetPos`, either after advancing `y` or with
+the assignment inside its argument, changes register allocation. Only line-table
+sections change; native code, data, relocations, debug attributes, and all other
+aggregate comparison metrics remain unchanged. Relative source-line spacing
+still differs.
 
 `ccBoss01::OnThinkWander` uses an unbraced single-action target
 fallback and keeps both angle corrections with their guards. All twenty-one
