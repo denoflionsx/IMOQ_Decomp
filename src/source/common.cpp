@@ -2518,52 +2518,28 @@ void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int 
 void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
 {
     d->soil += s->soil;
-    if (d->soil > limMax) {
-        d->soil = limMax;
-    }
-    else if (d->soil < limMin) {
-        d->soil = limMin;
-    }
+    if (d->soil > limMax) d->soil = limMax;
+    else if (d->soil < limMin) d->soil = limMin;
 
     d->water += s->water;
-    if (d->water > limMax) {
-        d->water = limMax;
-    }
-    else if (d->water < limMin) {
-        d->water = limMin;
-    }
+    if (d->water > limMax) d->water = limMax;
+    else if (d->water < limMin) d->water = limMin;
 
     d->fire += s->fire;
-    if (d->fire > limMax) {
-        d->fire = limMax;
-    }
-    else if (d->fire < limMin) {
-        d->fire = limMin;
-    }
+    if (d->fire > limMax) d->fire = limMax;
+    else if (d->fire < limMin) d->fire = limMin;
 
     d->wind += s->wind;
-    if (d->wind > limMax) {
-        d->wind = limMax;
-    }
-    else if (d->wind < limMin) {
-        d->wind = limMin;
-    }
+    if (d->wind > limMax) d->wind = limMax;
+    else if (d->wind < limMin) d->wind = limMin;
 
     d->thunder += s->thunder;
-    if (d->thunder > limMax) {
-        d->thunder = limMax;
-    }
-    else if (d->thunder < limMin) {
-        d->thunder = limMin;
-    }
+    if (d->thunder > limMax) d->thunder = limMax;
+    else if (d->thunder < limMin) d->thunder = limMin;
 
     d->dark += s->dark;
-    if (d->dark > limMax) {
-        d->dark = limMax;
-    }
-    else if (d->dark < limMin) {
-        d->dark = limMin;
-    }
+    if (d->dark > limMax) d->dark = limMax;
+    else if (d->dark < limMin) d->dark = limMin;
 }
 
 void ccAddTolerance(ccTolerance* d, ccTolerance* s, int limMax, int limMin)

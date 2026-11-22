@@ -1941,6 +1941,12 @@ checks, equal-valued fallback paths, thread setup, frame calls and one-frame
 breath. Relative source-line spacing still differs; only line-table sections
 change.
 
+`ccAddAttribute` keeps all twelve bounds assignments with their guards,
+like `ccAddTolerance`. All twenty rows match retail addresses, columns and
+relative source-line spacing, preserving signed-short sum stores, element
+order, upper-before-lower tests and supplied bounds. Both exact-position
+type counts gain two entries; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
