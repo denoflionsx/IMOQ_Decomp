@@ -1854,6 +1854,12 @@ with its guard. All sixteen retail row addresses match, retaining the action
 gate, six switch cases, boolean `ret` and shared return. Relative source-line
 spacing still differs; native sections remain unchanged.
 
+`ccGame::ChangeScene` keeps its guarded server, field, dungeon, floor,
+block and area assignments with their conditions. All twenty-four retail row
+addresses match, retaining previous-state snapshots, the two-write town/save
+block, local lookup table, battle reset and change request. Relative source-line
+spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

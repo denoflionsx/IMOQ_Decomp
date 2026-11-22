@@ -207,34 +207,22 @@ void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
     }
 
     serverPrev = server;
-    if (town >= 0) {
-        server = town2server[town];
-    }
+    if (town >= 0) server = town2server[town];
 
     fieldPrev = field;
-    if (fd >= -1) {
-        field = fd;
-    }
+    if (fd >= -1) field = fd;
 
     dungeonPrev = dungeon;
-    if (d >= -1) {
-        dungeon = d;
-    }
+    if (d >= -1) dungeon = d;
 
     floorPrev = floor;
-    if (f >= -1) {
-        floor = f;
-    }
+    if (f >= -1) floor = f;
 
     blockPrev = block;
-    if (b >= -1) {
-        block = b;
-    }
+    if (b >= -1) block = b;
 
     areaPrev = area;
-    if (a >= -1) {
-        area = a;
-    }
+    if (a >= -1) area = a;
 
     inBattle = 0;
     inBattleCnt = 0;
