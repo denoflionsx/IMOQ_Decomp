@@ -6932,12 +6932,8 @@ void ccAI::ChatMessageReencounter()
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
         m = (rand() >> 3) % 100;
-        if (m < 60) {
-            n = 0;
-        }
-        else if (m < 90) {
-            n = 1;
-        }
+        if (m < 60) n = 0;
+        else if (m < 90) n = 1;
         else {
             n = 2;
         }

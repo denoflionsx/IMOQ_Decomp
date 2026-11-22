@@ -2054,6 +2054,11 @@ retail row addresses match, preserving locals, gold-mode gating, sound checks,
 dust cadence and APIs. Relative source-line spacing still differs; only
 line-table sections change.
 
+`ccAI::ChatMessageReencounter` keeps its first two weighted message choices
+with their guards. All ten retail row addresses match, preserving the single
+random sample, 60/90 thresholds, party gate, message-index accessor and chat API.
+Relative source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
