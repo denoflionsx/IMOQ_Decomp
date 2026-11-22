@@ -3781,6 +3781,12 @@ remain exact, and only debug sections change. Type-entry and full-definition
 LCS increase to 9,794 and 9,766, with exact-position counts of 1,513 and 1,507;
 instructions, data, function attributes, and other debug metrics remain unchanged.
 
+`ccBoss07::Affect` reproduces all 28 retail row addresses with the
+affect-type test enclosing a separate action-forbid/player-lock guard.
+All 32 compiler-only functions, instructions, data, relocations, and raw
+symbol entries remain exact; five compiler-private numbers change. Only raw
+line tables and those names change, and other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

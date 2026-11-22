@@ -408,8 +408,10 @@ void ccBoss07::Affect()
         return;
     }
 
-    if (this->affectType != 21 && (actForbid == 2 || lockPlayer)) {
-        return;
+    if (this->affectType != 21) {
+        if (actForbid == 2 || lockPlayer) {
+            return;
+        }
     }
 
     switch (this->affectType) {
