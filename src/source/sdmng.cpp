@@ -1672,22 +1672,33 @@ void ccSaveData::SetSpcItemTown()
             spc = GetSpcParam(i);
             mn = 0;
             il = il0;
-            for (j = 0; j < 40; il++, j++) {
+            for (j = 0; j < 40; j++) {
                 if (il->category >= 0) {
                     mn++;
                 }
+
+                il++;
             }
 
             if (mn - 20 > 0) {
-                for (dn = 0; mn - 20 > dn; dn++) {
+                dn = 0;
+                while (mn - 20 > dn) {
                     int j;
 
                     vp = 9999999;
                     vpn = -1;
                     il = il0;
                     for (j = 0; j < 40; j++, il++) {
-                        if (il->category >= 0 && !(il->category == 10 && il->id >= 0 && il->id <= 5) && !(il->category == 10 && il->id >= 18 && il->id <= 23)
-                            && !(il->category == 13 && il->id == 1) && !(i == 1 && il->category == 14 && il->id == 10)) {
+                        if (il->category >= 0) {
+                            if (il->category == 10 && il->id >= 0 && il->id <= 5) continue;
+                            if (il->category == 10 && il->id >= 18 && il->id <= 23) continue;
+                            if (il->category == 13 && il->id == 1) {
+                                continue;
+                            }
+                            if (i == 1) {
+                                if (il->category == 14 && il->id == 10) continue;
+                            }
+
                             int vpr;
 
                             vpr = ccGetItemPrice(il->category, il->id);
@@ -1698,24 +1709,25 @@ void ccSaveData::SetSpcItemTown()
                         }
                     }
 
-                    if (vpn < 0) {
+                    if (vpn >= 0) {
+                        il = (ccItemList*)saveData->itemList[i] + vpn;
+                        int pr;
+
+                        pr = spc->base.gold + il->num * vp / 2;
+                        if (pr > 9999999) pr = 9999999;
+
+                        spc->base.gold = pr;
+                        saveData->DelItem(i, il->category, il->id, il->num);
+                    }
+                    else {
                         break;
                     }
 
-                    il = (ccItemList*)saveData->itemList[i] + vpn;
-                    int pr;
-
-                    pr = spc->base.gold + il->num * vp / 2;
-                    if (pr > 9999999) {
-                        pr = 9999999;
-                    }
-
-                    spc->base.gold = pr;
-                    saveData->DelItem(i, il->category, il->id, il->num);
+                    dn++;
                 }
             }
 
-            for (j = 0; j < 10; il1++, j++) {
+            for (j = 0; j < 10; j++) {
                 if (il1->category >= 0) {
                     int pr;
                     int n;
@@ -1728,12 +1740,12 @@ void ccSaveData::SetSpcItemTown()
                     }
 
                     pr = spc->base.gold - pr;
-                    if (pr < 0) {
-                        pr = 0;
-                    }
+                    if (pr < 0) pr = 0;
 
                     spc->base.gold = pr;
                 }
+
+                il1++;
             }
         }
     }

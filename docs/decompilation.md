@@ -3046,6 +3046,20 @@ bounds, duplicate detection and the final slot writes. Relative source-line
 spacing still differs. Native sections remain unchanged; all other
 top-level debug comparison metrics remain unchanged.
 
+`ccSaveData::SetSpcItemTown` advances the count/restock pointers in their
+loop bodies, following matched inventory scans. The sale counter is initialized
+before a `while` and incremented at its body's end, reproducing separate
+retail initialization, increment and test rows. Protected-item exclusions are
+explicit skip guards, with the character-one exception nested separately;
+the third exclusion retains its closing-brace row at +0x1ac. The positive
+`vpn` guard contains the sale, and both gold clamps share their guards
+with their stores. All 58 retail row addresses match, preserving membership
+gating, protected items, minimum-price tie handling, sale/restock order and
+pricing. Relative source-line spacing still differs. Native sections and
+symbol entries remain unchanged; fifteen private constants are renumbered,
+and data verification passes. All other top-level debug metrics remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
