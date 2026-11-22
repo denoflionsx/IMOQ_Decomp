@@ -1865,6 +1865,14 @@ return with their guards. All eleven retail row addresses match, preserving
 rejection priority, the later action checks and zero fallback. Relative
 source-line spacing still differs; only line-table sections change.
 
+`ccChar::LevelDown` keeps its four maximum-stat clamps and two current-stat
+clamps with their guards. All thirty-nine retail row addresses match,
+preserving the level-one exit, table lookup, aggregate locals, stat subtraction
+and maximum-stat copies. Native sections remain unchanged. Both type-order
+subsequences and both exact-position type counts lose one entry, while
+definitions and references remain unchanged. Relative source-line spacing
+still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

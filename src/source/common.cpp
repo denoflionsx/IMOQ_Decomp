@@ -1015,31 +1015,19 @@ void ccChar::LevelDown()
     ccAddTolerance(&elm->tolerance, &tol, 999, 0);
     p->maxHP -= tbl->maxHP;
     p->maxSP -= tbl->maxSP;
-    if (p->maxHP <= 0) {
-        p->maxHP = 1;
-    }
+    if (p->maxHP <= 0) p->maxHP = 1;
 
-    if (p->maxHP > 9999) {
-        p->maxHP = 9999;
-    }
+    if (p->maxHP > 9999) p->maxHP = 9999;
 
-    if (p->maxSP <= 0) {
-        p->maxSP = 1;
-    }
+    if (p->maxSP <= 0) p->maxSP = 1;
 
-    if (p->maxSP > 999) {
-        p->maxSP = 999;
-    }
+    if (p->maxSP > 999) p->maxSP = 999;
 
     maxHP = p->maxHP;
     maxSP = p->maxSP;
-    if (HP > p->maxHP) {
-        HP = p->maxHP;
-    }
+    if (HP > p->maxHP) HP = p->maxHP;
 
-    if (SP > p->maxSP) {
-        SP = p->maxSP;
-    }
+    if (SP > p->maxSP) SP = p->maxSP;
 }
 
 int ccChar::CalcBattleDamage(ccChar* t, int s, float mag, int h)
