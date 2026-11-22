@@ -1692,8 +1692,9 @@ guard and assigns the texture override inside its `-1` test, as `ccNavi`'s
 link-count test does. All 176 retail row addresses match.
 
 `ccParticleForceField::Calc` joins seven `} else if` boundaries in the
-calculation-type, scale-type and transparency chains and keeps the zero-vector
-selection, scale clamp and triangle-wave reflection on their guards' rows. The
+calculation-type, scale-type and transparency chains, uses an unbraced two-line
+branch for the zero-vector selection and keeps the scale clamp and triangle-wave
+reflection on their guards' rows. The
 spiral case computes `ss` and `f1` on one row, while the rotation case stores the
 summed angle in `ss` before converting it. The relative-target case and the
 deceleration stop test their two conditions in nested guards. The approach test
