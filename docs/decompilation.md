@@ -4462,6 +4462,19 @@ and seven compiler-private numbers change. Type-entry and full-definition
 exact-position counts each decrease by two, to 1,520 and 1,515; other debug
 comparison metrics remain unchanged.
 
+`ccAI::CheckHealHpSkill` reproduces all 23 retail row addresses with
+separate nonempty-entry, healing-range, and cost guards. The existing `j`
+read belongs in the nonempty-entry guard, followed by the retained
+`sid = SkillAt(sl, i)` access. This removes the extra comparison row at +0x64
+and recovers the range/cost rows at +0x70/+0x90. `j` now participates in the
+guard, so its old unused comment is removed; all local declarations and debug
+records remain intact. The unsigned range test, switch values, cost check,
+maximum-healing selection, and twenty-entry traversal remain unchanged.
+All 170 compiler-only functions, instructions, data, relocations, and raw symbol
+entries remain exact; only debug sections and twenty-one compiler-private
+numbers change. Type-entry and full-definition exact-position counts each
+decrease by one, to 1,519 and 1,514; other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

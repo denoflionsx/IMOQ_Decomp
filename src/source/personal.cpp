@@ -4177,27 +4177,29 @@ int ccAI::CheckHealHpSkill()
     result = 0;
     sl = SkillListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 20; i++) {
-        // Unused
-        j = sl[i];
-        sid = SkillAt(sl, i);
-        if (sid != -1 && ((unsigned int)(sid - 150) <= 4 || sid == 155) && ccSkillCostCheck(bodyPtr, sid)) {
-            switch (sid) {
-            case 150:
-            case 153:
-                chp = 150;
-                break;
-            case 151:
-            case 154:
-                chp = 400;
-                break;
-            case 152:
-            case 155:
-                chp = 9999;
-                break;
-            }
+        if ((j = sl[i]) != -1) {
+            sid = SkillAt(sl, i);
+            if ((unsigned int)(sid - 150) <= 4 || sid == 155) {
+                if (ccSkillCostCheck(bodyPtr, sid)) {
+                    switch (sid) {
+                    case 150:
+                    case 153:
+                        chp = 150;
+                        break;
+                    case 151:
+                    case 154:
+                        chp = 400;
+                        break;
+                    case 152:
+                    case 155:
+                        chp = 9999;
+                        break;
+                    }
 
-            if (result < chp) {
-                result = chp;
+                    if (result < chp) {
+                        result = chp;
+                    }
+                }
             }
         }
     }
