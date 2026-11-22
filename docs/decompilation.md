@@ -2287,6 +2287,13 @@ unchanged, with two private constant names renumbered. Both type-order
 subsequences and both retail-position type counts increase by one; declaration
 mappings remain unchanged.
 
+The `ccMessage::Open` and `Change` overloads taking `ccEvMsgData*`
+also use `SetDispPos`, preserving the missing-message fallback, voice requests
+and window-state handling. Each reproduces all nineteen retail row addresses;
+relative source-line spacing still differs. Only debug sections change. Both
+type-order subsequences decrease by one and both retail-position counts increase
+by two; declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
