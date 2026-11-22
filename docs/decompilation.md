@@ -488,6 +488,33 @@ relative source-line spacing still differs. Two `spc.cpp` type definitions
 lose their retail index; relative type order and declaration graphs are
 unchanged.
 
+`ccSpcChar::EquipWeapon` keeps each of its six weapon-model deletes and six
+lattice creations on its guard's source row. All fifty-nine retail row
+addresses match.
+
+`ccSpcChar::ArmsEffect` keeps its four trail-colour calls on their guards'
+source rows. All seventy-four retail row addresses match.
+
+`ccSpcChar::HitCheck` keeps its distance-cull return, both collision result
+bits and the control-mode mask restore on their guards' source rows. The
+run-speed choice is an unbraced `if`/`else` pair: retail starts rows at the
+test, offset 0x424, and at the walking speed, 0x448, with none at the running
+speed or the branch past it, 0x438 and 0x440. All seventy-one retail row
+addresses match.
+
+`ccSpcChar::CheckAction` tests the skill slot, skill status and action
+number in nested guards, each `return 1` sharing its guard's line. Retail
+starts a row at each test: offsets 0x28 and 0x34 in case 0, 0x108, 0x118
+and 0x124 in case 1, and 0x18c, 0x19c and 0x1a8 in case 4. Case 2's
+five-way comparison has a single row from 0x140. All twenty-three retail
+row addresses match.
+
+These four functions keep their instructions, data and function records;
+relative source-line spacing still differs. One more `spc.cpp` type
+definition loses its retail index, and one more type referenced by a
+file-scope variable takes its retail index. Relative type order and
+declaration graphs are unchanged.
+
 `ccNavi::LinkNum` counts each valid neighboring cell on the same source row
 as its validity test. The four guarded increments reproduce all fifteen
 retail row addresses. Relative source-line spacing still differs. Instructions,

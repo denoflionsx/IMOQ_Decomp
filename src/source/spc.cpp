@@ -177,30 +177,22 @@ void ccSpcChar::EquipWeapon()
     case 1:
     case 2:
         ccMakeModelName(name, ccsWeapon->ccsName, 0);
-        if (modelWeaponR != 0) {
-            delete modelWeaponR;
-        }
+        if (modelWeaponR != 0) delete modelWeaponR;
 
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandR->SetModel(modelWeaponR);
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
         weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
-        if (weaponEffR == 0) {
-            weaponEffR = new ccLattice(2, 0);
-        }
+        if (weaponEffR == 0) weaponEffR = new ccLattice(2, 0);
         break;
     case 0:
         ccMakeModelName(name, ccsWeapon->ccsName, 1);
-        if (modelWeaponR != 0) {
-            delete modelWeaponR;
-        }
+        if (modelWeaponR != 0) delete modelWeaponR;
 
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandR->SetModel(modelWeaponR);
         ccMakeModelName(name, ccsWeapon->ccsName, 2);
-        if (modelWeaponL != 0) {
-            delete modelWeaponL;
-        }
+        if (modelWeaponL != 0) delete modelWeaponL;
 
         modelWeaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandL->SetModel(modelWeaponL);
@@ -208,56 +200,40 @@ void ccSpcChar::EquipWeapon()
         weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
         weaponPos[2] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w03", 1);
         weaponPos[3] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w04", 1);
-        if (weaponEffL == 0) {
-            weaponEffL = new ccLattice(2, 0);
-        }
+        if (weaponEffL == 0) weaponEffL = new ccLattice(2, 0);
 
-        if (weaponEffR == 0) {
-            weaponEffR = new ccLattice(2, 0);
-        }
+        if (weaponEffR == 0) weaponEffR = new ccLattice(2, 0);
         break;
     case 3:
         ccMakeModelName(name, ccsWeapon->ccsName, 0);
-        if (modelWeaponL != 0) {
-            delete modelWeaponL;
-        }
+        if (modelWeaponL != 0) delete modelWeaponL;
 
         modelWeaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandL->SetModel(modelWeaponL);
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
         weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
-        if (weaponEffL == 0) {
-            weaponEffL = new ccLattice(2, 0);
-        }
+        if (weaponEffL == 0) weaponEffL = new ccLattice(2, 0);
         break;
     case 5:
         ccMakeModelName(name, ccsWeapon->ccsName, 0);
-        if (modelWeaponR != 0) {
-            delete modelWeaponR;
-        }
+        if (modelWeaponR != 0) delete modelWeaponR;
 
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandR->SetModel(modelWeaponR);
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
         weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
-        if (weaponEffR == 0) {
-            weaponEffR = new ccLattice(2, 0);
-        }
+        if (weaponEffR == 0) weaponEffR = new ccLattice(2, 0);
         break;
     case 4:
         ccMakeModelName(name, ccsWeapon->ccsName, 0);
-        if (modelWeaponR != 0) {
-            delete modelWeaponR;
-        }
+        if (modelWeaponR != 0) delete modelWeaponR;
 
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandR->SetModel(modelWeaponR);
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
         weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
         weaponPos[2] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w03", 1);
-        if (weaponEffR == 0) {
-            weaponEffR = new ccLattice(3, 0);
-        }
+        if (weaponEffR == 0) weaponEffR = new ccLattice(3, 0);
         break;
     default:
         ccHalt();
@@ -298,9 +274,7 @@ void ccSpcChar::ArmsEffect()
             weaponEffL->NextVertex();
             weaponEffL->SetPos(weaponEffPos[1], 0);
             weaponEffL->SetPos(weaponEffPos[3], 1);
-            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) {
-                _SetArmsEffectColor(asw);
-            }
+            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) _SetArmsEffectColor(asw);
         }
 
         weaponEffR->Disp();
@@ -320,9 +294,7 @@ void ccSpcChar::ArmsEffect()
             weaponEffR->SetPos(weaponEffPos[1], 0);
             weaponEffR->SetPos(weaponEffPos[0], 1);
             weaponEffR->SetPos(weaponEffPos[2], 2);
-            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) {
-                _SetArmsEffectColor(asw);
-            }
+            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) _SetArmsEffectColor(asw);
         }
 
         weaponEffR->Disp();
@@ -345,9 +317,7 @@ void ccSpcChar::ArmsEffect()
             weaponEffR->NextVertex();
             weaponEffR->SetPos(weaponEffPos[1], 0);
             weaponEffR->SetPos(weaponEffPos[0], 1);
-            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) {
-                _SetArmsEffectColor(asw);
-            }
+            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) _SetArmsEffectColor(asw);
         }
 
         weaponEffR->Disp();
@@ -363,9 +333,7 @@ void ccSpcChar::ArmsEffect()
             weaponEffL->NextVertex();
             weaponEffL->SetPos(weaponEffPos[1], 0);
             weaponEffL->SetPos(weaponEffPos[0], 1);
-            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) {
-                _SetArmsEffectColor(asw);
-            }
+            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) _SetArmsEffectColor(asw);
         }
 
         weaponEffL->Disp();
@@ -464,36 +432,34 @@ int ccSpcChar::CheckAction(int actType)
 {
     switch (actType) {
     case 0:
-        if (!skillStatus && actNum < 7) {
-            return 1;
+        if (!skillStatus) {
+            if (actNum < 7) return 1;
         }
         break;
     case 3:
         if (skillID < 2) {
-            if (actNum == 15 || actNum == 16) {
-                return 1;
-            }
+            if (actNum == 15 || actNum == 16) return 1;
 
-            if (!skillStatus && actNum < 7) {
-                return 1;
+            if (!skillStatus) {
+                if (actNum < 7) return 1;
             }
         }
         break;
     case 6:
     case 7:
         if (skillID < 2) {
-            if (actNum == 15 || actNum == 16) {
-                return 1;
-            }
+            if (actNum == 15 || actNum == 16) return 1;
 
-            if (!skillStatus && actNum < 9) {
-                return 1;
+            if (!skillStatus) {
+                if (actNum < 9) return 1;
             }
         }
         break;
     case 1:
-        if (skillID < 2 && !skillStatus && actNum < 5) {
-            return 1;
+        if (skillID < 2) {
+            if (!skillStatus) {
+                if (actNum < 5) return 1;
+            }
         }
         break;
     case 2:
@@ -502,14 +468,14 @@ int ccSpcChar::CheckAction(int actType)
         }
         break;
     case 4:
-        if (skillID < 2 && !skillStatus && (actNum == 6 || actNum == 5)) {
-            return 1;
+        if (skillID < 2) {
+            if (!skillStatus) {
+                if (actNum == 6 || actNum == 5) return 1;
+            }
         }
         break;
     case 5:
-        if (actNum == 0) {
-            return 1;
-        }
+        if (actNum == 0) return 1;
         break;
     }
 
@@ -695,9 +661,7 @@ int ccSpcChar::HitCheck(float* movePos)
     sceVu0CopyVector(bodyHit.pos, hp1);
     bodyHit.radius = base->width + nowSpeed;
     if (!(base->type & 1) && game->area == 1 && !worldman->CheckEventArea()) {
-        if (PlaneLength(posP) > 7000.0f) {
-            return result;
-        }
+        if (PlaneLength(posP) > 7000.0f) return result;
     }
 
     if (actNum == 14 || condition.dead == 4) {
@@ -710,9 +674,7 @@ int ccSpcChar::HitCheck(float* movePos)
     }
 
     if (bodyHit.CollisionDetection()) {
-        if (hitResultCharType & 2) {
-            result |= 1;
-        }
+        if (hitResultCharType & 2) result |= 1;
 
         sceVu0AddVector(hp1, movePos, bodyHit.offset);
         hp1[0] += pos[0];
@@ -722,9 +684,7 @@ int ccSpcChar::HitCheck(float* movePos)
         hp1[2] = ccLandHitCheck(hp1, 0x20000001);
         sceVu0CopyVector(bodyHit.pos, hp1);
         if (bodyHit.CollisionDetection()) {
-            if (hitResultCharType & 2) {
-                result |= 1;
-            }
+            if (hitResultCharType & 2) result |= 1;
 
             sceVu0AddVector(hp2, hp1, bodyHit.offset);
             hp2[2] = ccLandHitCheck(hp2, 0x20000001);
@@ -760,12 +720,8 @@ int ccSpcChar::HitCheck(float* movePos)
             ZERO_VECTOR(movePos);
         }
 
-        if (runFlag) {
-            spd = 8.0f;
-        }
-        else {
-            spd = 1.0f;
-        }
+        if (runFlag) spd = 8.0f;
+        else spd = 1.0f;
 
         if (movePos[0] < spd && movePos[0] > -spd && movePos[1] < spd && movePos[1] > -spd) {
             result |= 2;
@@ -782,9 +738,7 @@ int ccSpcChar::HitCheck(float* movePos)
         }
     }
 
-    if (CheckControlMode()) {
-        bodyHit.mask = msk;
-    }
+    if (CheckControlMode()) bodyHit.mask = msk;
 
     return result;
 }
