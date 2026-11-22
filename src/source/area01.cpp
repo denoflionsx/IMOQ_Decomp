@@ -211,9 +211,7 @@ void EVENTAREA01::Draw()
     DrawObj();
     DrawFloor();
     for (i = 0; i < modelNum; i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
 
     worldman->SetActiveLayer(3);
@@ -230,9 +228,7 @@ void EVENTAREA01::Draw()
             effLife[i]--;
             eff[i]->Draw(effPos[i], effCnt[i]);
             effCnt[i]++;
-            if (effCnt[i] == eff[i]->patNum) {
-                effCnt[i] = 0;
-            }
+            if (effCnt[i] == eff[i]->patNum) { effCnt[i] = 0; }
         }
     }
 }

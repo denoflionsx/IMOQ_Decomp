@@ -1542,6 +1542,11 @@ lens-flare call with their guards. All twenty-two retail row addresses match,
 preserving layer switches, reverse animation, local vectors and draw order.
 Relative source-line spacing still differs; only line-table sections change.
 
+`EVENTAREA01::Draw` keeps its ordinary-model draw and effect-frame reset
+with their guards. All twenty-five retail row addresses match, preserving
+effect lifetimes, random call order, counter advancement and layer order.
+Relative source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
