@@ -4658,6 +4658,24 @@ two compiler-private numbers change, and the data audit passes. Row-PC
 agreement rises to 3,459 of 4,397 tables; every other top-level debug
 comparison metric remains unchanged.
 
+`ccAI::SearchHealSkill` reproduces all 34 retail row addresses with
+paired initialized declarations for `thp`/`mhp` and `m`/`n`/`result`, a
+separate healing-amount guard before the cost check, a cuddled insufficient-
+healing `else if`, and short final selection guards. The `n` initializer
+still reads the initialized `m`, preserving the stack dependency and recorded
+declaration order. The declarations remove +0x38/+0x4c; the cost guard
+recovers +0x110; the branch and final guards remove
++0x150/+0x18c/+0x190/+0x1a4. Skill-list traversal, healing tiers, SP cost
+eligibility, tie handling, sufficient-heal priority, fallback selection, and
+return values remain unchanged. All 170 compiler-only functions, native
+sections, relocations, raw symbol entries, and this function's complete retail
+local records remain exact. Only debug sections and twenty compiler-private
+numbers change, and the data audit passes. This healing-selection change adds
+one matching row-PC table without changing any other top-level metric. After
+integrating the concurrent area, lattice, model, enemy, gimmick-box and boss
+recoveries, 3,473 of 4,397 row-PC tables agree. The model recovery also places
+`STATICMODEL::GetPos` at its retail source lines, raising byte-exact tables to 42.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

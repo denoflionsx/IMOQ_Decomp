@@ -121,15 +121,16 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,472 of 4,397 line tables. Of those, 768 also
-reproduce every column and the spacing between source lines. Forty-one tables
+All row addresses agree in 3,473 of 4,397 line tables. Of those, 768 also
+reproduce every column and the spacing between source lines. Forty-two tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,
 `ccFellow::Privately`, startup,
 the four linked CodeWarrior bridge functions, both `ccDrawEnv` mipmap setters,
 all four methods in `roottown.cpp`, the constructors and destructors of
 `FIELD` and `LENSFLARE`,
-`ccAddRequestFileListGameOver`, `ccThGameOverDelete`, `ccThPuccigusoDelete` and `std::logic_error::what`.
+`ccAddRequestFileListGameOver`, `ccThGameOverDelete`, `ccThPuccigusoDelete`,
+`STATICMODEL::GetPos` and `std::logic_error::what`.
 All eight Ryu Book displays reproduce every retail row address and column in
 order, covering 1,033 rows.
 All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
@@ -154,7 +155,6 @@ All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccAnimateObject::AnimateScale` retains all 26 retail rows, with one extra scale-pointer setup row.
 `ccWaterSummonsElement::Level4` retains all 32 retail rows, with one extra sound-call row.
 `ccBoss08Seed::OnThinkFly` retains all 37 retail rows, with two extra rows.
-The `EVENTAREA06` destructor retains its four retail rows, with one extra row.
 The `ccBossEffCinemaFade` destructor retains all six retail rows, with one extra fade-array guard row.
 The `ccDrawEnv` constructor retains all four retail rows, with one extra initialization row.
 `CLOUD::Move` retains all thirty-one retail rows, with one extra terrain-assignment row.

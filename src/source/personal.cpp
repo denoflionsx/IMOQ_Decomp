@@ -4334,18 +4334,11 @@ int ccAI::SearchHealSkill(ccChar* tp)
 {
     int nhp;
     int rhp;
-    int thp;
-    int mhp;
+    int thp = 9999, mhp = 0;
     int i;
-    int m;
-    int n;
-    int result;
+    int m = -1, n = m, result = 0;
     short* sl;
 
-    thp = 9999;
-    mhp = 0;
-    n = m = -1;
-    result = 0;
     nhp = tp->GetMaxHP() - tp->GetHP();
     sl = SkillListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 20; i++) {
@@ -4368,27 +4361,24 @@ int ccAI::SearchHealSkill(ccChar* tp)
                 break;
             }
 
-            if (rhp && ccSkillCostCheck(bodyPtr, sl[i])) {
-                if (nhp <= rhp) {
-                    if (thp >= rhp) {
-                        n = sl[i];
-                        thp = rhp;
+            if (rhp) {
+                if (ccSkillCostCheck(bodyPtr, sl[i])) {
+                    if (nhp <= rhp) {
+                        if (thp >= rhp) {
+                            n = sl[i];
+                            thp = rhp;
+                        }
+                    } else if (rhp > mhp) {
+                        m = sl[i];
+                        mhp = rhp;
                     }
-                }
-                else if (rhp > mhp) {
-                    m = sl[i];
-                    mhp = rhp;
                 }
             }
         }
     }
 
-    if (n != -1) {
-        result = n;
-    }
-    else if (m != -1) {
-        result = m;
-    }
+    if (n != -1) result = n;
+    else if (m != -1) result = m;
 
     return result;
 }
