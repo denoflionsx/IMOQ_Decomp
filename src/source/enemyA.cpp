@@ -350,9 +350,7 @@ void ccEnemyA::action()
         else {
             switch (eneType) {
             case 1:
-                if (!optFlag0) {
-                    le = 0;
-                }
+                if (!optFlag0) le = 0;
                 else {
                     le = 2;
                 }
@@ -360,9 +358,7 @@ void ccEnemyA::action()
                 ls = 0.8f;
                 break;
             case 2:
-                if (!optFlag0) {
-                    le = 0;
-                }
+                if (!optFlag0) le = 0;
                 else {
                     le = 2;
                 }
@@ -370,9 +366,7 @@ void ccEnemyA::action()
                 ls = 0.6f;
                 break;
             case 3:
-                if (!optFlag0) {
-                    le = 1;
-                }
+                if (!optFlag0) le = 1;
                 else {
                     le = 2;
                 }

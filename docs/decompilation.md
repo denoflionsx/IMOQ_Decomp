@@ -3425,6 +3425,12 @@ five compiler-private literal numbers. Instructions, data, relocations, and
 all other debug comparison metrics remain unchanged, including the existing
 direct objdiff table alias documented above.
 
+`ccEnemyA::action` reproduces all 77 retail row addresses with short `if`
+assignments for the three escape-type selections, retaining their ordinary
+`else` blocks. Conditional expressions generate conditional moves instead of
+the retail branches. All seven linked `enemyA.cpp` line tables now reproduce
+their row addresses; only debug sections change and other metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
