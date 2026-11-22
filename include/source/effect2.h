@@ -243,9 +243,7 @@ public:
     }
 
     virtual void Main() = 0;
-    virtual ~ccEffectElement()
-    {
-    }
+    virtual ~ccEffectElement() {}
 }; /* size 0x190 */
 typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
 
