@@ -5109,6 +5109,14 @@ table selection, all native sections, relocations, and function debug records.
 Private compiler numbers change; aggregate type metrics and declaration mappings
 remain unchanged. Relative source-line spacing remains different.
 
+`ccSetFileListGcmn` reproduces all six retail row addresses when its initial
+file-list reset and common-file registration use the existing
+`ccSetFileListCmn()` routine. The compiler expands that call into the same two
+native calls while removing the extra parameter-load row at `+0x10`. GCMN and
+stream-common registration retain their order. Only line-table sections change;
+all native code, data, relocations, debug attributes, and aggregate type metrics
+remain unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

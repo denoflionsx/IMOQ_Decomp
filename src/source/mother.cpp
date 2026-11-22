@@ -887,8 +887,7 @@ void ccSetFileListCmn()
 
 void ccSetFileListGcmn()
 {
-    ccInitFileList();
-    ccAddFileList(cmnFileList);
+    ccSetFileListCmn();
     ccAddFileList(gcmnFileList);
     ccAddFileListOne(&strcmnFileList);
 }
