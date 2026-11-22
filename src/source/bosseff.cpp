@@ -5481,7 +5481,8 @@ void ccBossEffStarDustFlash::_CameraDown()
     sceVu0FVECTOR camRot;
     float rot;
 
-    h = m_camPos[2] + m_camV;
+    h = m_camPos[2];
+    h += m_camV;
     if (h < 200.0f) {
         m_actProccess++;
         m_effRain = new ccBossEffLaserRain(m_targetPos);
@@ -5512,9 +5513,7 @@ void ccBossEffStarDustFlash::_CameraDown()
     camRot[0] = rot;
     cameraSetRot(camRot, 3);
     rot += 1.5707964f;
-    if (rot > 3.1415927f) {
-        rot -= 6.2831855f;
-    }
+    if (rot > 3.1415927f) rot -= 6.2831855f;
 
     m_camRot = rot;
 }

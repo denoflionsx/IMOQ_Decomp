@@ -3634,6 +3634,12 @@ sections change. Type-entry and full-definition exact-position counts decrease
 to 1,517 and 1,511; instructions, data, function attributes, and other debug
 comparison metrics remain unchanged.
 
+`ccBossEffStarDustFlash::_CameraDown` reproduces all 35 retail row
+addresses with the camera-height load and velocity addition in separate
+statements and a short angle-wrap guard. Only debug sections change;
+instructions, data, function attributes, and all other debug comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
