@@ -31,14 +31,13 @@ int SaveData_control::MainSaveData_control()
         SlotSelect();
         break;
     case 7:
-        if (delcount < 0) {
-            delcount++;
-            break;
+        if (delcount < 0) delcount++;
+        else {
+            ResetData();
+            DelData();
+            return -1;
         }
-
-        ResetData();
-        DelData();
-        return -1;
+        break;
     case 2:
         SlotStateData();
         break;

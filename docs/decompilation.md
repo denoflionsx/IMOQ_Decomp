@@ -3991,6 +3991,14 @@ braced guards add rows at each array-length load. All 22 compiler-only
 functions remain exact, and only debug sections change. Other debug
 comparison metrics remain unchanged.
 
+`SaveData_control::MainSaveData_control` reproduces all 23 retail row
+addresses with a short negative-count increment arm, cleanup in its `else`,
+and the switch break after the conditional. The early-break form adds rows
+at the increment and branch. All 20 compiler-only functions, instructions,
+data, relocations, and raw symbol entries remain exact; 26 compiler-private
+numbers change. Type-entry and full-definition exact-position counts decrease
+to 1,515 and 1,510. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
