@@ -1908,6 +1908,14 @@ match, retaining battle priority, the chat-command threshold choice, party
 lookup, final heal guard and zero fallback. Relative source-line spacing
 still differs; only line-table sections change.
 
+`ccLoadStreamOnMemDelete` keeps its six resource releases with their
+guards. All sixteen retail row addresses match, preserving the outer null
+check, delete/thread/allocator APIs, release order and reset writes, including
+the repeated `rb0` clear. Native sections remain unchanged. Both type-order
+subsequences and both exact-position type counts lose one entry, while
+definitions and references remain unchanged. Relative source-line spacing
+still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

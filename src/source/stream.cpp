@@ -654,29 +654,17 @@ static void ccLoadStreamOnMemGzipTh(ccTscb* tsm)
 static void ccLoadStreamOnMemDelete(ccStreamLoadOnmTbl* onm)
 {
     if (onm) {
-        if (onm->ccs) {
-            delete onm->ccs;
-        }
+        if (onm->ccs) delete onm->ccs;
 
-        if (onm->rb0) {
-            delete onm->rb0;
-        }
+        if (onm->rb0) delete onm->rb0;
 
-        if (onm->rb1) {
-            delete onm->rb1;
-        }
+        if (onm->rb1) delete onm->rb1;
 
-        if (onm->ungzip) {
-            delete onm->ungzip;
-        }
+        if (onm->ungzip) delete onm->ungzip;
 
-        if (onm->ungzipTscb) {
-            ccDeleteThread(onm->ungzipTscb);
-        }
+        if (onm->ungzipTscb) ccDeleteThread(onm->ungzipTscb);
 
-        if (onm->buff) {
-            ccFree(onm->buff);
-        }
+        if (onm->buff) ccFree(onm->buff);
 
         onm->rb0 = 0;
         onm->rb0 = 0;
