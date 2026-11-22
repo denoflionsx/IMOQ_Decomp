@@ -3118,13 +3118,22 @@ source-line spacing also match; native sections remain unchanged. Exact-index
 type-entry and full-definition counts each increase by one; their subsequences
 and variable-owned type-order metrics are unchanged.
 
-`EVENTAREA01::~EVENTAREA01` uses a two-line single-statement deletion
-loop. Its four retail row addresses remain, with one extra row at the delete
-operation, down from two. The local index and base destructor are preserved;
-only line-table sections change.
+`EVENTAREA01::~EVENTAREA01` deletes its seven effects in a one-line loop,
+as the snow destructor does: retail starts one row at the loop (+0x30) and
+none at the delete (+0x3c). All four retail row addresses match, with the local
+index and base destructor preserved; only line-table sections change.
 
-`EVENTAREA06::~EVENTAREA06` uses the same two-line deletion loop as area
-one. Its four retail row addresses remain, with one extra row at the cloud
+`EVENTAREA04::~EVENTAREA04` deletes the lens flare, then its 25 clouds in a
+one-line loop. Retail rows at the flare delete (+0x30) and the loop (+0x40),
+with none at the cloud delete (+0x4c) or the increment (+0x64); all five retail
+row addresses match. Only line-table sections change.
+
+`EVENTAREA05::~EVENTAREA05` uses the same one-line cloud loop before its
+lens-flare delete: retail rows at the loop (+0x30) and the flare delete
+(+0x64), with none at +0x3c or +0x54. All five retail row addresses match; only
+line-table sections change.
+
+`EVENTAREA06::~EVENTAREA06` uses a two-line single-statement deletion loop. Its four retail row addresses remain, with one extra row at the cloud
 delete, down from two. All 25 cloud destructions, the local index and base
 destruction are preserved; only line-table sections change.
 
@@ -4508,6 +4517,14 @@ town four, retaining both crisis branches and their identical stream names.
 All 82 retail row addresses match, preserving fog, lighting, models, map layers
 and effects. Relative source-line spacing still differs; native sections and
 type-order metrics remain unchanged.
+`ROOTTOWN04::~ROOTTOWN04` deletes its five backgrounds and the lens flare on
+separate lines, then its 25 clouds in a one-line loop. Retail rows at the loop
+(+0x90) and none at the cloud delete (+0x9c) or the increment (+0xb4); all ten
+retail row addresses match. Only line-table sections change.
+`ROOTTOWN05::~ROOTTOWN05` deletes its four backgrounds on separate lines and
+its six lens flares in a one-line loop: retail rows at the loop (+0x70) and
+none at +0x7c or +0x90. All eight retail row addresses match; only line-table
+sections change.
 `ccCharHit::~ccCharHit` keeps hit disabling with its active-hit guard on
 one line. All four retail row addresses match, preserving conditional list
 removal and destructor deletion handling. Relative source-line spacing still

@@ -165,9 +165,7 @@ ROOTTOWN05::~ROOTTOWN05()
     delete bg2[1];
     delete bg2[2];
     delete bg2[3];
-    for (i = 0; i < 6; i++) {
-        delete LensFlare[i];
-    }
+    for (i = 0; i < 6; i++) delete LensFlare[i];
 }
 
 // FAKEMATCH: the discarded flare renderer follows the event-area version.

@@ -213,9 +213,7 @@ ROOTTOWN04::~ROOTTOWN04()
     delete bg2[3];
     delete bg2[4];
     delete lensflare;
-    for (i = 0; i < 25; i++) {
-        delete cloud[i];
-    }
+    for (i = 0; i < 25; i++) delete cloud[i];
 }
 
 void ROOTTOWN04::DrawBG()

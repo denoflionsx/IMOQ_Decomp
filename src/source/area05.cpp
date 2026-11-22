@@ -148,9 +148,7 @@ EVENTAREA05::~EVENTAREA05()
 {
     int i;
 
-    for (i = 0; i < 25; i++) {
-        delete cloud[i];
-    }
+    for (i = 0; i < 25; i++) delete cloud[i];
 
     delete lensflare;
 }

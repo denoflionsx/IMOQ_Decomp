@@ -163,9 +163,7 @@ EVENTAREA04::~EVENTAREA04()
     int i;
 
     delete lensflare;
-    for (i = 0; i < 25; i++) {
-        delete cloud[i];
-    }
+    for (i = 0; i < 25; i++) delete cloud[i];
 }
 
 void EVENTAREA04::DrawBG()
