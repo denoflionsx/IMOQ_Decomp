@@ -3522,6 +3522,13 @@ and a short menu-pointer guard nested in the hack-state check. Only line tables
 and five private literal numbers advancing by two change; instructions, data,
 function attributes, and other debug comparison metrics remain unchanged.
 
+`ccEvent::GetSpc` reproduces all 20 retail row addresses with the existing
+`GetMemberID` API and the negated index assigned to `n` in its argument.
+Passing `-code` directly drops the retail `n` record, while assigning `n` in
+a separate statement adds a lookup row. Instructions, data, and all function
+attributes are preserved; eight private literal numbers advance by two and
+all other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

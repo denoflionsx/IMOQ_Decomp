@@ -6194,9 +6194,9 @@ ccSpcChar* ccEvent::GetSpc(int code)
         }
     }
     else {
-        int n = -code;
+        int n;
 
-        code = ccPartyManager.memberID[n];
+        code = ccPartyManager.GetMemberID(n = -code);
         if (code >= 0) {
             for (int i = 0; i < 5; i++) {
                 if (code == ccSpcManager.registry[i].id) {
