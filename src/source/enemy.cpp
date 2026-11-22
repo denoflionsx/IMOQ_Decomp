@@ -840,8 +840,7 @@ void ccEnemy::defaultThink()
                 if (actCnt > 30) {
                     setAct(3);
                 }
-            }
-            else if (tParam->atkRangeA && targetDist < tParam->atkRangeA) {
+            } else if (tParam->atkRangeA && targetDist < tParam->atkRangeA) {
                 setAct(1);
             }
             else if (!atkDellay) {
@@ -851,8 +850,10 @@ void ccEnemy::defaultThink()
         else if (selectTarget()) {
             setAct(3);
         }
-        else if ((actCnt & 0x3F) == 0x3F && (ccRand() & 1)) {
-            setAct(2);
+        else if ((actCnt & 0x3F) == 0x3F) {
+            if (ccRand() & 1) {
+                setAct(2);
+            }
         }
         break;
     case 1:
@@ -884,9 +885,7 @@ void ccEnemy::defaultThink()
                         setAct(6);
                     }
                 }
-                else if (damageCnt) {
-                    setAct(6);
-                }
+                else if (damageCnt) setAct(6);
             }
         }
         else {
@@ -895,8 +894,10 @@ void ccEnemy::defaultThink()
         break;
     case 2:
         actCnt++;
-        if (!(actCnt & 0xFF) && (ccRand() & 3)) {
-            setAct(5);
+        if (!(actCnt & 0xFF)) {
+            if (ccRand() & 3) {
+                setAct(5);
+            }
         }
 
         if (selectTarget()) {
@@ -914,15 +915,21 @@ void ccEnemy::defaultThink()
             setAct(5);
         }
 
-        if (actCnt > 240 && !(ccRand() & 7)) {
-            setAct(5);
+        if (actCnt > 240) {
+            if (!(ccRand() & 7)) {
+                setAct(5);
+            }
         }
         break;
     case 4:
         actCnt++;
         if (baseDist > tParam->territory) {
-            if (actCnt > 240 && !(actCnt & 0x1F) && (ccRand() & 1)) {
-                setAct(5);
+            if (actCnt > 240) {
+                if (!(actCnt & 0x1F)) {
+                    if (ccRand() & 1) {
+                        setAct(5);
+                    }
+                }
             }
         }
         else {
@@ -942,8 +949,10 @@ void ccEnemy::defaultThink()
         }
 
         actCnt++;
-        if ((atkNum == 4 || atkNum == 5) && ccSkillRangeCheck(skillParam, targetDist)) {
-            targetPtr->EntryAffect(this, 5, 0, 0, 0);
+        if (atkNum == 4 || atkNum == 5) {
+            if (ccSkillRangeCheck(skillParam, targetDist)) {
+                targetPtr->EntryAffect(this, 5, 0, 0, 0);
+            }
         }
 
         if (actionFlag || actCnt > 240) {
@@ -980,8 +989,7 @@ void ccEnemy::defaultThink()
             }
 
             actionFlag = 0;
-        }
-        else if (actCnt > 240) {
+        } else if (actCnt > 240) {
             setAct(0);
         }
         break;

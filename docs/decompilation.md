@@ -3373,6 +3373,12 @@ existing `clearConditionEnemy` cleanup helper. Keep the action-type test separat
 from its attack-delay test. These structures preserve the instructions and
 function attributes; the only private symbol changes are compiler literal numbers.
 
+`ccEnemy::defaultThink` reproduces all 121 retail row addresses with nested
+random-choice and skill-range guards, a short damage-counter guard, and verified
+cuddled branches. Keep the periodic counter tests separate from their random
+calls. All 38 linked line tables owned by `enemy.cpp` now reproduce their retail
+row addresses, with instruction bytes and function attributes preserved.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
