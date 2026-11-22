@@ -764,9 +764,7 @@ void ccBoss05::OnThinkDead()
 
         d = centerDirc;
         d = d + 1.5707964f;
-        if (d > 3.1415927f) {
-            d -= 6.2831855f;
-        }
+        if (d > 3.1415927f) d -= 6.2831855f;
 
         ClearVector(posB);
         posB[0] = 300.0f;
@@ -776,9 +774,7 @@ void ccBoss05::OnThinkDead()
         sceVu0ApplyMatrix(posB, mat, posB);
         SetBrotherPos(m_brotherP, posB);
         d = centerDirc - 1.5707964f;
-        if (d < -3.1415927f) {
-            d += 6.2831855f;
-        }
+        if (d < -3.1415927f) d += 6.2831855f;
 
         ClearVector(posB);
         posB[0] = 300.0f;
