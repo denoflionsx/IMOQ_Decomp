@@ -1515,6 +1515,11 @@ down from two. The separate pointer increments retain the required row at
 gains one entry, and exact-index type entries, definitions and variable-owned
 types increase by one, two and one respectively.
 
+`Data_Control::TimeAlphaCurDraw` keeps both result-flag alpha assignments
+with their guards. All twenty-seven retail row addresses match, preserving
+the independent flag tests, frame-rate pulse and cursor drawing APIs. Relative
+source-line spacing still differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

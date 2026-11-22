@@ -445,13 +445,9 @@ void Data_Control::TimeAlphaCurDraw(int x, int y, int Modeflg)
     }
     else {
         pn = saveSys->GetResult();
-        if (pn & 0x8000) {
-            TmpAlpha = 0x50;
-        }
+        if (pn & 0x8000) { TmpAlpha = 0x50; }
 
-        if (pn & 0x3000) {
-            TmpAlpha = 0x50;
-        }
+        if (pn & 0x3000) { TmpAlpha = 0x50; }
 
         m_Cur->SetAlpha((int)(48.0f + TmpAlpha));
         m_Cur->SetTexPos(13, 0, 1);
