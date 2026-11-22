@@ -2451,68 +2451,36 @@ void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int limMax,
 void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int limMin)
 {
     d->pAtk += s->pAtk;
-    if (d->pAtk > limMax) {
-        d->pAtk = limMax;
-    }
-    else if (d->pAtk < limMin) {
-        d->pAtk = limMin;
-    }
+    if (d->pAtk > limMax) d->pAtk = limMax;
+    else if (d->pAtk < limMin) d->pAtk = limMin;
 
     d->pDef += s->pDef;
-    if (d->pDef > limMax) {
-        d->pDef = limMax;
-    }
-    else if (d->pDef < limMin) {
-        d->pDef = limMin;
-    }
+    if (d->pDef > limMax) d->pDef = limMax;
+    else if (d->pDef < limMin) d->pDef = limMin;
 
     d->pHit += s->pHit;
-    if (d->pHit > limMax) {
-        d->pHit = limMax;
-    }
-    else if (d->pHit < limMin) {
-        d->pHit = limMin;
-    }
+    if (d->pHit > limMax) d->pHit = limMax;
+    else if (d->pHit < limMin) d->pHit = limMin;
 
     d->pEva += s->pEva;
-    if (d->pEva > limMax) {
-        d->pEva = limMax;
-    }
-    else if (d->pEva < limMin) {
-        d->pEva = limMin;
-    }
+    if (d->pEva > limMax) d->pEva = limMax;
+    else if (d->pEva < limMin) d->pEva = limMin;
 
     d->mAtk += s->mAtk;
-    if (d->mAtk > limMax) {
-        d->mAtk = limMax;
-    }
-    else if (d->mAtk < limMin) {
-        d->mAtk = limMin;
-    }
+    if (d->mAtk > limMax) d->mAtk = limMax;
+    else if (d->mAtk < limMin) d->mAtk = limMin;
 
     d->mDef += s->mDef;
-    if (d->mDef > limMax) {
-        d->mDef = limMax;
-    }
-    else if (d->mDef < limMin) {
-        d->mDef = limMin;
-    }
+    if (d->mDef > limMax) d->mDef = limMax;
+    else if (d->mDef < limMin) d->mDef = limMin;
 
     d->mHit += s->mHit;
-    if (d->mHit > limMax) {
-        d->mHit = limMax;
-    }
-    else if (d->mHit < limMin) {
-        d->mHit = limMin;
-    }
+    if (d->mHit > limMax) d->mHit = limMax;
+    else if (d->mHit < limMin) d->mHit = limMin;
 
     d->mEva += s->mEva;
-    if (d->mEva > limMax) {
-        d->mEva = limMax;
-    }
-    else if (d->mEva < limMin) {
-        d->mEva = limMin;
-    }
+    if (d->mEva > limMax) d->mEva = limMax;
+    else if (d->mEva < limMin) d->mEva = limMin;
 }
 
 void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)

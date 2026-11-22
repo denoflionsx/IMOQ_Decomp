@@ -1947,6 +1947,12 @@ relative source-line spacing, preserving signed-short sum stores, element
 order, upper-before-lower tests and supplied bounds. Both exact-position
 type counts gain two entries; native sections remain unchanged.
 
+`ccAddBattleAbility` keeps all sixteen bounds assignments with their
+guards, like its attribute and tolerance siblings. All twenty-six rows match
+retail addresses, columns and relative source-line spacing, preserving
+signed-short sum stores, field order, upper-before-lower tests and supplied
+bounds. Native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
