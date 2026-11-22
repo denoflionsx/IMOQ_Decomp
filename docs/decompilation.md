@@ -1849,6 +1849,11 @@ sections remain unchanged. Both type-order subsequences gain one entry,
 while both exact-position type counts lose two; definitions and references
 remain unchanged. Relative source-line spacing still differs.
 
+`ccEnemyWeapon::checkWeapon` keeps each attack-mask result assignment
+with its guard. All sixteen retail row addresses match, retaining the action
+gate, six switch cases, boolean `ret` and shared return. Relative source-line
+spacing still differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

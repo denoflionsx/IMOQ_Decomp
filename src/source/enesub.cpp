@@ -2433,34 +2433,22 @@ bool ccEnemyWeapon::checkWeapon(int lact, int latk)
     if (lact == 6) {
         switch (latk) {
         case 0:
-            if (type & 0x80) {
-                ret = true;
-            }
+            if (type & 0x80) ret = true;
             break;
         case 1:
-            if (type & 0x100) {
-                ret = true;
-            }
+            if (type & 0x100) ret = true;
             break;
         case 2:
-            if (type & 0x200) {
-                ret = true;
-            }
+            if (type & 0x200) ret = true;
             break;
         case 3:
-            if (type & 0x400) {
-                ret = true;
-            }
+            if (type & 0x400) ret = true;
             break;
         case 4:
-            if (type & 0x800) {
-                ret = true;
-            }
+            if (type & 0x800) ret = true;
             break;
         case 5:
-            if (type & 0x1000) {
-                ret = true;
-            }
+            if (type & 0x1000) ret = true;
             break;
         }
     }
