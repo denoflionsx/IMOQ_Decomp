@@ -3669,6 +3669,14 @@ exact; 25 compiler-private numbers change. Type-entry LCS decreases to 9,794,
 while type-entry and full-definition exact-position counts increase to 1,519
 and 1,513. Full-definition LCS and other debug metrics remain unchanged.
 
+`ccBossEffPhantom::ChangePtclGenerator` reproduces all 24 retail row
+addresses with both element pointers advanced in their loop bodies and the
+existing `ccParticleGenerator::SyncPos` API replacing its two direct field
+assignments. Instructions, data, relocations, and raw symbol entries stay
+exact; two compiler-private numbers change. Type-entry and full-definition
+exact-position counts decrease to 1,518 and 1,512. Other debug comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

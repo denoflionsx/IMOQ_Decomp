@@ -7417,26 +7417,27 @@ void ccBossEffPhantom::ChangePtclGenerator()
     gen = &g_phantomGen[1];
     ff = g_phantomFF;
     elm = m_elements;
-    for (i = 0; i < 14; elm++, i++) {
+    for (i = 0; i < 14; i++) {
         if (elm->gp) {
             elm->gp->pauseFlag = 0;
             elm->gp->ParticleDelete();
         }
 
         elm->gp = 0;
+        elm++;
     }
 
     elm = m_elements;
-    for (index = 0; index < 14; elm++, index += 2) {
+    for (index = 0; index < 14; index += 2) {
         gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
         if (gp) {
             gp->pSyncFlag = 1;
             gp->pTexMod = (index & 7) + 109;
-            gp->syncPosType = 0;
-            gp->syncPos = elm->pos;
+            gp->SyncPos(elm->pos);
             startParticleGenerator(gp);
             elm->gp = gp;
         }
+        elm++;
     }
 }
 
