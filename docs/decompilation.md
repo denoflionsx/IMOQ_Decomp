@@ -4169,6 +4169,15 @@ sections change. Type-entry and definition LCS increase to 9,794 and 9,766;
 variable-owned type LCS and exact-position counts decrease to 2,224 and 474.
 Other debug comparison metrics remain unchanged.
 
+`ccSkillDamage2` with an `acFlag` reference reproduces all 69 retail
+row addresses with the position-copy, command-list, and damage-rate layouts
+verified in its damage sibling, plus a cuddled direct-target fallback
+`else if`. Target validation, critical-hit handling, chat calls, declarations,
+and locals remain unchanged. All 54 compiler-only functions remain exact,
+and only debug sections change. Type-entry and definition exact-position
+counts increase to 1,519 and 1,514. Other debug comparison metrics remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

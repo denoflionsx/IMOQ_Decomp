@@ -1110,17 +1110,14 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
     rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (rType) {
-            CopyCharPosP(s->pos0, attacker);
-        }
+        if (rType) { CopyCharPosP(s->pos0, attacker); }
         else {
             ccTransPosW2P(s->pos0, tPos);
         }
 
         if (tType & 6) {
             cmnd = cmndPcRoot;
-        }
-        else if (tType & 0xE0) {
+        } else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
         }
         else {
@@ -1149,8 +1146,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
 
                         if (acFlag && target == cmnd) {
                             dmgRate = 2.0f;
-                        }
-                        else if (halfDmgFlag && target != cmnd) {
+                        } else if (halfDmgFlag && target != cmnd) {
                             dmgRate = 0.5f;
                         }
                         else {
@@ -1174,8 +1170,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
 
             cmnd = cmnd->GetCmndLink();
         }
-    }
-    else if (ccCheckTarget(target)) {
+    } else if (ccCheckTarget(target)) {
         if (acFlag == 1) {
             ccParticleAttributeCritical(target);
             if (attacker->base->id) {
