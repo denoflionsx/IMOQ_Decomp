@@ -1670,36 +1670,28 @@ void WORLD::SetRainEffect()
         j = fieldrand(4000) / 1000;
         switch (j) {
         case 0:
-            if (worldman->GetWeather() == 2) {
+            if (worldman->GetWeather() == 2)
                 rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai1", 0), 1);
-            }
-            else {
+            else
                 rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai7", 0), 1);
-            }
             break;
         case 1:
-            if (worldman->GetWeather() == 2) {
+            if (worldman->GetWeather() == 2)
                 rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai2", 0), 1);
-            }
-            else {
+            else
                 rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai8", 0), 1);
-            }
             break;
         case 2:
-            if (worldman->GetWeather() == 2) {
+            if (worldman->GetWeather() == 2)
                 rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai3", 0), 1);
-            }
-            else {
+            else
                 rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai9", 0), 1);
-            }
             break;
         case 3:
-            if (worldman->GetWeather() == 2) {
+            if (worldman->GetWeather() == 2)
                 rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai4", 0), 1);
-            }
-            else {
+            else
                 rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai10", 0), 1);
-            }
             break;
         }
 

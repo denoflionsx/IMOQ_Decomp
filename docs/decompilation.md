@@ -2760,6 +2760,14 @@ initialization threshold. Relative source-line spacing still differs. Only
 the raw object's `.line` section changes; all other top-level debug comparison
 metrics remain unchanged.
 
+`WORLD::SetRainEffect` leaves each weather-selected effect allocation in an
+unbraced multiline branch. All 31 retail row addresses match, preserving
+the four switch cases, weather queries, resource names, constructor sequence
+and per-drop initialization. Relative source-line spacing still differs.
+Native sections remain unchanged. Both type-order subsequences increase by
+one, while both retail-position type counts decrease by two; other type
+metrics and declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
