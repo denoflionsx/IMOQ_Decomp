@@ -1502,6 +1502,12 @@ retail row addresses match, retaining wave timing, damage, animation and
 camera behavior. Relative source-line spacing still differs; native sections
 remain unchanged.
 
+`WORLD::SetCover` clears both case-zero grid offsets in one chained
+assignment. The other cases retain their separate assignments. All thirty-nine
+retail row addresses match, preserving cover placement, randomized mesh
+selection, height queries and field registration. Relative source-line spacing
+still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

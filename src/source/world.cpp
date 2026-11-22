@@ -3516,8 +3516,7 @@ void WORLD::SetCover()
                 ypos = 1200.0f * j;
                 switch (t) {
                 case 0:
-                    y = 0;
-                    x = 0;
+                    x = y = 0;
                     xpos -= 300.0f;
                     ypos -= 300.0f;
                     break;
