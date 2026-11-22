@@ -1187,23 +1187,15 @@ int ccFellow::UseSkill(int sid, ccChar* tp)
     ccCondition* cp;
 
     cp = GetCondition();
-    if (cp->sleep || cp->paralysis || cp->charm || cp->confusion) {
-        return 0;
-    }
+    if (cp->sleep || cp->paralysis || cp->charm || cp->confusion) { return 0; }
 
-    if (!CheckAction(6)) {
-        return 0;
-    }
+    if (!CheckAction(6)) { return 0; }
 
     targetChar = tp;
     distTg = DistanceToTarget(targetChar);
-    if (!ccSkillCostCheck(this, sid)) {
-        return -1;
-    }
+    if (!ccSkillCostCheck(this, sid)) { return -1; }
 
-    if (!ccSkillRangeCheck(sid, distTg)) {
-        return -1;
-    }
+    if (!ccSkillRangeCheck(sid, distTg)) { return -1; }
 
     ccSkillRequest(this, targetChar, sid);
     return 1;
