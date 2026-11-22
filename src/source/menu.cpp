@@ -6189,13 +6189,9 @@ void ccMenuCtrl::ItemMenu()
         exceptionDisp = 1;
         bgStatus = 1;
         ml->pageNum = 5;
-        if (ml->page >= ml->pageNum) {
-            ml->page = ml->pageNum - 1;
-        }
+        if (ml->page >= ml->pageNum) ml->page = ml->pageNum - 1;
 
-        if (ml->page < 0) {
-            ml->page = 0;
-        }
+        if (ml->page < 0) ml->page = 0;
 
         SetItemList(0, ml->page, itlist, 1);
         proccess++;
@@ -6349,8 +6345,7 @@ void ccMenuCtrl::ItemMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess += 2;
-        }
-        else if (i == saveData->assignPADok) {
+        } else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);

@@ -4117,6 +4117,13 @@ data, relocations, and raw symbol entries remain exact; only line tables
 and 128 compiler-private numbers change. Other debug comparison metrics
 remain unchanged.
 
+`ccMenuCtrl::ItemMenu` reproduces all 152 retail row addresses with
+the short independent page clamps verified in `ItemStatusMenu`, and a
+cuddled confirmation-handler `else if`. The braced clamps and separated
+input branch add three rows. All 172 compiler-only functions remain exact,
+and only debug sections change. Variable-owned type LCS decreases to 2,225;
+other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
