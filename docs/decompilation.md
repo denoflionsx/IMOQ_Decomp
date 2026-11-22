@@ -1786,6 +1786,11 @@ and `p2`, alternating search direction, loop bounds, pointer stepping and
 the null fallback. Relative source-line spacing still differs; native
 sections remain unchanged.
 
+`ccEnemy::checkCrisisRate` keeps all four clamp assignments with their
+guards. All twelve retail row addresses match, preserving the range division,
+puppet handling, comparison order, inversion and distinct clamp limits.
+Relative source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

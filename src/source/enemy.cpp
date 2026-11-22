@@ -312,22 +312,14 @@ void ccEnemy::checkCrisisRate()
         }
         else {
             crisisRate = targetDist / tParam->atkRangeA;
-            if (crisisRate > 1.0f) {
-                crisisRate = 1.0f;
-            }
+            if (crisisRate > 1.0f) { crisisRate = 1.0f; }
 
-            if (crisisRate < 0.0f) {
-                crisisRate = 0.0f;
-            }
+            if (crisisRate < 0.0f) { crisisRate = 0.0f; }
 
             crisisRate = 1.0f - crisisRate;
-            if (crisisRate < 0.1f) {
-                crisisRate = 0.1f;
-            }
+            if (crisisRate < 0.1f) { crisisRate = 0.1f; }
 
-            if (crisisRate > 1.0f) {
-                crisisRate = 0.99f;
-            }
+            if (crisisRate > 1.0f) { crisisRate = 0.99f; }
         }
     }
 }
