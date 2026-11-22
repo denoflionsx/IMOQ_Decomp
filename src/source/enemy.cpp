@@ -1665,13 +1665,14 @@ unsigned char ccEnemy::selectTarget(int lttype)
     tt = cmndPcRoot;
     pcnum = 0;
     alivenum = 0;
-    for (; tt; tt = NextPc(tt)) {
+    while (tt) {
         tcon = &tt->condition;
         if (!tcon->dead) {
             alivenum++;
         }
 
         pcnum++;
+        tt = NextPc(tt);
     }
 
     if (pcnum > 6) {
@@ -1679,10 +1680,8 @@ unsigned char ccEnemy::selectTarget(int lttype)
     }
 
     if ((!alivenum || !pcnum) && !actNum) {
-        targetFlag = 0;
-        targetDirc = mdirc[2] = dirc[2];
-        ClearCondition(&eParam);
-        ClearConditionEffect();
+        clearTarget();
+        clearConditionEnemy();
         if (!pgRideFlag) {
             actCnt = 1;
         }
@@ -1740,10 +1739,11 @@ unsigned char ccEnemy::selectTarget(int lttype)
         min_index = -1;
         for (index = 0; index < pcnum; index++) {
             sw = &s0->s1[index];
-            fart = sw->dist;
-            if (fart && fart < fmin) {
-                fmin = fart;
-                min_index = index;
+            if ((fart = sw->dist)) {
+                if (fart < fmin) {
+                    fmin = fart;
+                    min_index = index;
+                }
             }
         }
     }

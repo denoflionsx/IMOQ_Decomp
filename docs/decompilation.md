@@ -3356,6 +3356,17 @@ tolerance scoring and early return. Relative source-line spacing still
 differs. Only raw debug sections change; all other top-level debug metrics
 remain unchanged.
 
+`ccEnemy::selectTarget(int)` counts candidates with a `while` traversal
+and body-end advancement, calls existing `clearTarget` and
+`clearConditionEnemy` for its empty-list cleanup, and assigns `fart` in the
+nonzero-distance gate before a nested minimum test. These restore +0x64
+and +0x308 and remove extras at +0xb4, +0xd0 and +0x2f0. All 99 retail row
+addresses match, preserving candidate limits, charm/confusion handling,
+HP/level selection and fallback order. The labeled `fart` initializer stays:
+removing it changes its retail stack record to `$f2` despite identical code.
+Relative source-line spacing still differs. Only raw `.line` sections change;
+all other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
