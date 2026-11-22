@@ -301,8 +301,7 @@ void Data_Control::LoadData()
         m_SlotProc = 0;
         m_dialog = 0;
         m_CurNo = saveSys->GetPort();
-        m_Max = 1;
-        m_Min = 0;
+        m_Max = 1; m_Min = 0;
         saveSys->SlotSelectReq();
     }
 
@@ -321,9 +320,7 @@ void Data_Control::LoadData()
         }
 
         if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
-            if ((pn & 0xFFF) == 0x17) {
-                m_LoadFlg = 1;
-            }
+            if ((pn & 0xFFF) == 0x17) m_LoadFlg = 1;
 
             m_tempPN = 1;
             saveSys->NextProccess(0);
@@ -377,7 +374,8 @@ void Data_Control::DispButton(int dx, int dy)
         spd = sp1 - spd;
     }
 
-    bn = 16.0f + 112.0f * spd / sp0;
+    spd = 16.0f + 112.0f * spd / sp0;
+    bn = spd;
     cc = bn;
     spd = 128.0f - cc;
     spd /= 600.0f;
@@ -462,22 +460,15 @@ void Data_Control::InfoMessage(int pn, bool FLG)
         m_Mask |= 4;
     }
 
-    if (pn & 0x3000) {
-        m_Mask |= 8;
-    }
+    if (pn & 0x3000) m_Mask |= 8;
 
-    if (FLG) {
-        Max = 5;
-    }
+    if (FLG) Max = 5;
 
     if (str) {
         for (n = 0; n < Max; n++) {
             SetPosII(&m_KanjiInfo[n], Info_X, Info_Y + n * m_hi);
-            if (strcmp(ccKanjiStrSeparate(str, n), "") == 0) {
-                break;
-            }
-
-            m_KanjiInfo[n].Disp(ccKanjiStrSeparate(str, n), -1, 1.0f, 1.0f);
+            if (strcmp(ccKanjiStrSeparate(str, n), "") != 0) m_KanjiInfo[n].Disp(ccKanjiStrSeparate(str, n), -1, 1.0f, 1.0f);
+            else break;
         }
     }
 
@@ -493,11 +484,9 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
     int Y2;
 
     strcpy(ColStr, "#G");
-    Y = 3;
-    Y2 = 4;
+    Y = 3; Y2 = 4;
     if (FLG) {
-        Y = 5;
-        Y2 = 6;
+        Y = 5; Y2 = 6;
     }
 
     if (!dialog) {
@@ -528,26 +517,23 @@ void Data_Control::WriteDataList()
     int n;
 
     pn = saveSys->GetResult();
-    if ((pn & 0xFFF) != 5 && (pn & 0xFFF) != 6) {
-        char StrNo[10] = "";
-        char StrDataList[12][20] = { "" };
+    if ((pn & 0xFFF) != 5) {
+        if ((pn & 0xFFF) != 6) {
+            char StrNo[10] = "", StrDataList[12][20] = { "" };
 
-        for (n = 0; n < 12; n++) {
-            dec2sjis(n + 1, StrNo, 2, 2);
-            if (n == m_CurNo) {
-                sprintf(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
-            }
-            else {
-                sprintf(StrDataList[n], "%s%s", STR_DATA, StrNo);
+            for (n = 0; n < 12; n++) {
+                dec2sjis(n + 1, StrNo, 2, 2);
+                if (n == m_CurNo) sprintf(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
+                else sprintf(StrDataList[n], "%s%s", STR_DATA, StrNo);
+
+                m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
+                m_KanjiData[n].Disp(StrDataList[n], -1, 1.0f, 1.0f);
             }
 
-            m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
-            m_KanjiData[n].Disp(StrDataList[n], -1, 1.0f, 1.0f);
+            m_CurXY.X = Data_X - 14;
+            m_CurXY.Y = Data_Y + m_hi * m_CurNo + 3;
+            TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
         }
-
-        m_CurXY.X = Data_X - 14;
-        m_CurXY.Y = Data_Y + m_hi * m_CurNo + 3;
-        TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
     }
 }
 

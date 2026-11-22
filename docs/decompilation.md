@@ -1928,6 +1928,41 @@ writes and wrap limits. Native sections remain unchanged. Both type-order
 subsequences lose three entries, while definitions and references remain
 unchanged. Relative source-line spacing still differs.
 
+`Data_Control::LoadData` sets the slot cursor limits `m_Max` and `m_Min` on
+one row and keeps the load-flag assignment with its result-code guard. All 39
+retail row addresses match, preserving the slot-select reset, both
+`NextProccess` paths and the parameter refreshes. Relative source-line spacing
+still differs; native sections remain unchanged.
+
+`Data_Control::DispButton` stores the pulse value `16 + 112 * spd / sp0` in
+`spd` before converting it to `bn`. The `fptosi` call then starts its own
+source row, as retail's row at `+0x144` requires; the old single assignment
+gave the conversion no stop. All 29 retail row addresses match without
+changing instructions or locals. The identical `SaveData_control::DispButton`
+lacks the same row. Native sections remain unchanged.
+
+`Data_Control::InfoMessage` keeps the button-mask and five-line guards with
+their assignments. Its message loop displays each non-empty line on the
+`strcmp` test's row and leaves through `else break;`. A `break` guard
+followed by a separate `Disp` line keeps an extra stop at `+0x17c`. All 18
+retail row addresses match, preserving the inline `SetPosII`, both
+`ccKanjiStrSeparate` calls and the button placement. Relative source-line
+spacing still differs; native sections remain unchanged.
+
+`Data_Control::YesNoDialogue` sets both choice-line indices `Y` and `Y2` on
+one row, in the default and five-line layouts. All 25 retail row addresses
+match, preserving both highlighted-choice paths and the cursor position.
+Relative source-line spacing still differs; native sections remain unchanged.
+
+`Data_Control::WriteDataList` tests the two excluded result codes in
+nested `if` statements, which gives the second compare its retail row at
+`+0x2c`. Both list buffers are initialized on one row, and the current-entry
+`sprintf` and its `else` alternative each share their branch's row. All 17
+retail row addresses match, preserving the single masked result, the
+twelve-entry list and the cursor draw. Retail's two code-free lines between
+the cursor draw and the function's closing brace also fit the nested blocks.
+Native sections remain unchanged.
+
 `skillVoicePlay` keeps the six non-skill-type index assignments with
 their guards. All fifty-three retail row addresses match, preserving character
 groups, offsets, both equal-offset paths, local declarations, bank selection
