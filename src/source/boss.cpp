@@ -578,12 +578,10 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
         }
 
         SetStopTime(st);
-        if (!CheckEpitaph()) {
+        if (!CheckEpitaph())
             ChangeAction(0, 3, 4);
-        }
-        else {
+        else
             ChangeAction(12, 3, 4);
-        }
         break;
     }
     case 4:
@@ -611,18 +609,15 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(tp, offset, posP);
         ccTransPosP2W(tp, tp);
-        sceVu0CopyVector(dashPos, tp);
-        sceVu0CopyVector(dashPrevPos, pos);
+        sceVu0CopyVector(dashPos, tp); sceVu0CopyVector(dashPrevPos, pos);
         ChangeAction(7, 3, 1);
         break;
     }
     case 8:
-        if (!CheckEpitaph()) {
+        if (!CheckEpitaph())
             ChangeAction(0, 3, 4);
-        }
-        else {
+        else
             ChangeAction(12, 3, 4);
-        }
         break;
     case 9:
     case 11: {
@@ -642,12 +637,10 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
             CalcTargetInfo();
         }
 
-        if (pattern == 9) {
+        if (pattern == 9)
             target = targetChar;
-        }
-        else {
+        else
             target = this;
-        }
 
         ccItemSkillRequest(this, target, id, 0);
         ExecPattern(2, 30, 0, 0);
@@ -664,16 +657,14 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
         lastChar = 0;
         for (int i = 0; i < 3; i++) {
             ch = ccPartyManager.GetMemberChar(i);
-            if (ccCheckTarget(ch) && !ch->condition.dead) {
+            if (ccCheckTarget(ch) && !ch->condition.dead)
                 lastChar = ch;
-            }
         }
 
         for (int i = 0; i < 3; i++) {
             ch = ccPartyManager.GetMemberChar(i);
-            if (ch != lastChar && ccCheckTarget(ch) && !ch->condition.dead) {
+            if (ch != lastChar && ccCheckTarget(ch) && !ch->condition.dead)
                 ccItemSkillRequest(this, ch, id, 0);
-            }
         }
 
         if (ccCheckTarget(lastChar) && !lastChar->condition.dead) {
@@ -684,12 +675,10 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
         break;
     }
     default:
-        if (!CheckEpitaph()) {
+        if (!CheckEpitaph())
             ChangeAction(0, 1, 4);
-        }
-        else {
+        else
             ChangeAction(12, 3, 4);
-        }
         break;
     }
 
@@ -778,26 +767,23 @@ void ccBoss::Draw()
     sceVu0FVECTOR ambs;
 
     conCol = 0; // UNUSED: for DWARF
-    limit = 0.0f; // UNUSED: for DWARF
     worldman->SetActiveLayer(5);
     if (condition.dead != 0) {
         if (condition.dead == 4) {
             ccDrawEnv::active->SetFogBlend(60.0f, 0xC0C060);
-        }
-        else if (condition.dead == 5) {
+        } else if (condition.dead == 5) {
             if (!affectColorFix) {
                 affectColorRate = 0;
                 affectColor = 0;
             }
+        } else if (condition.dead != 5) {
+            if (condition.dead != 1 || !m_bEraseTarget) {
+                ccDrawEnv::active->SetFogBlend(60.0f, 0);
+            }
         }
-        else if (condition.dead != 5 && (condition.dead != 1 || !m_bEraseTarget)) {
-            ccDrawEnv::active->SetFogBlend(60.0f, 0);
-        }
-    }
-    else if (affectColorFix) {
+    } else if (affectColorFix) {
         ccDrawEnv::active->SetFogBlend(affectColorRate, affectColor);
-    }
-    else if (affectColorRate) {
+    } else if (affectColorRate) {
         affectColorRate += affectColorCnt;
         if (affectColorRate <= 0) {
             affectColorRate = 0;
@@ -836,8 +822,7 @@ void ccBoss::Draw()
             if (conditionColorRate >= 60) {
                 conditionColorRate = 60;
                 conditionColorCnt = -2;
-            }
-            else if (conditionColorRate <= 0) {
+            } else if (conditionColorRate <= 0) {
                 conditionColorRate = 0;
                 conditionColorCnt = 12;
             }
@@ -848,7 +833,7 @@ void ccBoss::Draw()
 
     near = 0;
     if (transDist && checkCameraType() != 1) {
-        if (game->area == 0) {
+        if (game->GetArea() == 0) {
             rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
         }
         else {
@@ -870,7 +855,8 @@ void ccBoss::Draw()
 
     anm->localtp = transparency;
     if (!(transparency < 0.05f) || near) {
-        ccDrawEnv::active->shadowLength = base->height + 2.0f * base->height;
+        limit = base->height + 2.0f * base->height;
+        ccDrawEnv::active->shadowLength = limit;
         if (hitAttribute & 0x40000) {
             ccDrawEnv::active->GetAmbient(amb);
             ambs[0] = amb[0];
@@ -1045,24 +1031,20 @@ inline ccChar* PcRoot()
     return cmndPcRoot;
 }
 
-static inline void PcCount(ccChar* tt, int& n)
-{
-    n = 0;
-    for (; tt; tt = tt->GetCmndLink()) {
-        n++;
-    }
-}
-
 ccChar* ccBoss::SelectTarget(int targetType, float radius)
 {
     int pcnum;
     ccChar* pc;
 
     pc = PcRoot();
-    PcCount(pc, pcnum);
+    pcnum = 0;
+    while (pc) {
+        pcnum++;
+        pc = pc->GetCmndLink();
+    }
 
     if (pcnum == 1) {
-        ccCondition* tcon = &pc->condition;
+        ccCondition* tcon = &PcRoot()->condition;
 
         if (tcon->dead) {
             targetDirc = dirc[2];
@@ -1083,7 +1065,8 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
 
         dist0 = 1.17549435e-38f;
         ret = 0;
-        for (pc = PcRoot(); pc; pc = pc->GetCmndLink()) {
+        pc = PcRoot();
+        while (pc) {
             ccCondition* cd = &pc->condition;
 
             if (!cd->dead) {
@@ -1096,6 +1079,8 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                     ret = pc;
                 }
             }
+
+            pc = pc->GetCmndLink();
         }
 
         return ret;
@@ -1110,122 +1095,105 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
         ccCondition* cd;
         int i;
 
-        tt = pc; // UNUSED: for DWARF
+        tt = PcRoot();
         minV = 0x7FFF;
         maxV = -0x8000;
-        maxChar = 0;
-        minChar = 0;
+        minChar = maxChar = 0;
         for (i = 0; i < pcnum; i++) {
-            if (pc->GetHP() <= 0) {
-                pc = pc->GetCmndLink();
+            if (tt->GetHP() <= 0) {
+                tt = tt->GetCmndLink();
                 continue;
             }
 
-            tba = &((ccSpcParam*)pc->personality)->real.battleAbility;
-            cd = pc->GetCondition();
+            tba = &((ccSpcParam*)tt->personality)->real.battleAbility;
+            cd = tt->GetCondition();
             switch (targetType) {
             case 2:
-                if (maxV < pc->HP) {
-                    maxV = pc->HP;
-                    maxChar = pc;
+                if (maxV < tt->HP) {
+                    maxV = tt->HP;
+                    maxChar = tt;
                 }
                 break;
             case 3:
-                if (minV > pc->HP) {
-                    minV = pc->HP;
-                    minChar = pc;
+                if (minV > tt->HP) {
+                    minV = tt->HP;
+                    minChar = tt;
                 }
                 break;
             case 4:
                 if (maxV < tba->pAtk) {
                     maxV = tba->pAtk;
-                    maxChar = pc;
+                    maxChar = tt;
                 }
                 break;
             case 5:
                 if (minV > tba->pAtk) {
                     minV = tba->pAtk;
-                    minChar = pc;
+                    minChar = tt;
                 }
                 break;
             case 6:
                 if (maxV < tba->pDef) {
                     maxV = tba->pDef;
-                    maxChar = pc;
+                    maxChar = tt;
                 }
                 break;
             case 7:
                 if (minV > tba->pDef) {
                     minV = tba->pDef;
-                    minChar = pc;
+                    minChar = tt;
                 }
                 break;
             case 8:
                 if (maxV < tba->mAtk) {
                     maxV = tba->mAtk;
-                    maxChar = pc;
+                    maxChar = tt;
                 }
                 break;
             case 9:
                 if (minV > tba->mAtk) {
                     minV = tba->mAtk;
-                    minChar = pc;
+                    minChar = tt;
                 }
                 break;
             case 10:
                 if (maxV < tba->mDef) {
                     maxV = tba->mDef;
-                    maxChar = pc;
+                    maxChar = tt;
                 }
                 break;
             case 11:
                 if (minV > tba->mDef) {
                     minV = tba->mDef;
-                    minChar = pc;
+                    minChar = tt;
                 }
                 break;
             case 12:
-                if (!cd->curse && !cd->sleep && !cd->confusion && !cd->charm && !cd->poison && !cd->paralysis && !cd->speed) {
-                    if (!(cd->speed && cd->speedValue < 1.0f)) {
-                        minChar = pc;
-                    }
+                if (!cd->curse && !cd->sleep && !cd->confusion && !cd->charm && !cd->poison && !cd->paralysis && !cd->speed && !(cd->speed && cd->speedValue < 1.0f)) {
+                    minChar = tt;
                 }
                 break;
             case 13: {
                 signed short sn;
 
                 sn = 0;
-                if (cd->curse) {
-                    sn++;
-                }
+                if (cd->curse) sn++;
 
-                if (cd->sleep) {
-                    sn++;
-                }
+                if (cd->sleep) sn++;
 
-                if (cd->confusion) {
-                    sn++;
-                }
+                if (cd->confusion) sn++;
 
-                if (cd->charm) {
-                    sn++;
-                }
+                if (cd->charm) sn++;
 
-                if (cd->poison) {
-                    sn++;
-                }
+                if (cd->poison) sn++;
 
-                if (cd->paralysis) {
-                    sn++;
-                }
+                if (cd->paralysis) sn++;
 
-                if (cd->speed && cd->speedValue < 1.0f) {
-                    sn++;
-                }
+                if (cd->speed && cd->speedValue < 1.0f) sn++;
 
                 if (sn > maxV) {
                     maxV = sn;
-                    maxChar = pc;
+                    maxChar = tt;
                 }
                 break;
             }
@@ -1233,54 +1201,36 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 signed short sn;
 
                 sn = 0;
-                if (cd->curse) {
-                    sn++;
-                }
+                if (cd->curse) sn++;
 
-                if (cd->sleep) {
-                    sn++;
-                }
+                if (cd->sleep) sn++;
 
-                if (cd->confusion) {
-                    sn++;
-                }
+                if (cd->confusion) sn++;
 
-                if (cd->charm) {
-                    sn++;
-                }
+                if (cd->charm) sn++;
 
-                if (cd->poison) {
-                    sn++;
-                }
+                if (cd->poison) sn++;
 
-                if (cd->paralysis) {
-                    sn++;
-                }
+                if (cd->paralysis) sn++;
 
-                if (cd->speed && cd->speedValue < 1.0f) {
-                    sn++;
-                }
+                if (cd->speed && cd->speedValue < 1.0f) sn++;
 
                 if (sn > minV) {
                     minV = sn;
-                    minChar = pc;
+                    minChar = tt;
                 }
                 break;
             }
             }
 
-            pc = pc->GetCmndLink();
+            tt = tt->GetCmndLink();
         }
 
         ccChar* ret;
 
         ret = 0;
-        if (minChar) {
-            ret = minChar;
-        }
-        else if (maxChar) {
-            ret = maxChar;
-        }
+        if (minChar) ret = minChar;
+        else if (maxChar) ret = maxChar;
 
         if (ret && radius != 0.0f) {
             sceVu0FVECTOR tposP;

@@ -5760,6 +5760,42 @@ spacing still differs in both. Across these five functions only line-table
 sections change; native sections, data verification and type-order metrics are
 unchanged.
 
+`ccBoss::ExecPatternIndex` writes its three epitaph-dependent action changes and
+the skill-target choice as unbraced two-line if/else branches, as
+`ChangeNextPattern` does: retail has rows at each test and each arm but none at
+the jump between the arms (0xd8, 0xfc and 0x12c in pattern 2). Both party loops
+use unbraced two-line `if`s; retail's row for the body runs through the
+increment (0x510 to 0x518 and 0x574 to 0x590). The dash target and start copies
+share one line, as in the constructor; retail has one row for both, from 0x2b0.
+All 78 retail row addresses match; relative source-line spacing still differs.
+
+`ccBoss::Draw` places five `else if` tests on the preceding closing brace's line;
+retail's rows at 0x58, 0x80, 0xc0, 0xf4 and 0x23c run through those tests. The
+erase-target exception is a nested `if`, which has its own retail row at 0x90.
+MWCC folds an if/else that assigns `rate` in both arms into one statement on the
+else arm's line, and a direct `game->area` load joins it. The condition reads the
+area through the existing `ccGame::GetArea` inline, whose expansion stays on the
+`if` row: retail has rows at the load (0x29c) and at the branch (0x2a4), and none
+at either call. The shadow length is computed into the recorded `limit` local
+before the store, matching retail's separate row at 0x41c. All 77 retail row
+addresses match. `ccChar::Draw` and `ccPucciguso::DrawPG` miss the same two rows.
+
+`ccBoss::SelectTarget` counts the party in place: retail has rows at 0x28, 0x2c,
+0x34, 0x38 and 0x40 for the reset, loop jump, increment, advance and test.
+Retail counts through a copy of the root and keeps the root itself in a saved
+register, which the stat-ranking loop then advances. MWCC gives each variable one
+register, so the count walks `pc` and the stat-ranking loop walks its recorded
+`tt`, starting again from `PcRoot`; the one-party check also reads `PcRoot`. The
+nearest-target loop advances `pc` as the last statement of a `while` body, giving
+the advance (0x118) and the test (0x120) separate rows. `minChar` and `maxChar`
+clear in one chained assignment (one row at 0x13c), case 12 tests the slow-speed
+exception in the status condition (one row from 0x370), and the status counters
+and the fallback choice share their guards' lines (rows only at the tests, such as
+0x404 and 0x618). All 131 retail row addresses match; relative source-line
+spacing still differs. Across these three functions one `boss.cpp` type
+definition and type entry lose their original index; relative type order and
+declaration graphs are unchanged.
+
 The position-based `ccBossSkillDamage` wrapper keeps the guarded
 `EraseCmndTarget` call on one row. Its eight retail row addresses match,
 preserving both target-state inline expansions and the saved result and erase
@@ -6353,7 +6389,7 @@ was usually an inline's body. Its arguments evaluate right to left; when retail 
 statement order, the values were computed inside the inline, whose locals may need reverse
 declaration to take retail's registers (`ccPGuso::JudgeGrowth`, `SoilBurst`). A value
 retail keeps across calls without a name was an inline's parameter (ccModel::Duplicate's old
-bounding box, SelectTarget's party count). Locals that only feed one call's arguments belong
+bounding box). Locals that only feed one call's arguments belong
 to a helper: ccPuccigusoExit's zero offsets are the
 locals of a by-reference `FadeScreen(fd, ...)`, whose `stale_hascall` list moves into its body.
 A `?:` into a local merges it (`tmp = x < 0 ? (short)-x : x`); an if/else keeps its record:
