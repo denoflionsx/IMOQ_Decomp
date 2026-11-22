@@ -5125,6 +5125,21 @@ flag, store order, native sections, relocations, and local debug records. Only
 debug sections change; aggregate type metrics and declaration mappings remain
 unchanged. Relative source-line spacing still differs.
 
+`Audio_control::ResetData` reproduces all nine retail row addresses when
+its existing conditional sentinel write is a short guard. Keep the six reset
+stores in order and preserve the `NowNum == -1` test and its `NowNum = -1`
+store. The braced form adds a store row at `+0x28`. Only debug sections change;
+all native code, data, relocations, function attributes, and aggregate type
+metrics remain unchanged. Relative source-line spacing still differs.
+
+The extra delay-loop row at `+0x48` in `rpcInit` and `rpcInit2` survives
+multiline empty-statement bodies, including an equivalent empty `for` loop.
+Those forms provide no row improvement, so the existing braced loops remain.
+In `ccStartEventConvert`, an empty explicit default arm does not recover the
+missing row at `+0x30`. Moving the zero initialization from `grp`'s declaration
+to that default arm changes native code and its local debug record; retain the
+initialized declaration.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

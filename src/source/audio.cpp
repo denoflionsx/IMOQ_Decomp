@@ -222,9 +222,7 @@ void Audio_control::ResetData()
     listNO = 0;
     Accesmode = 0;
     KillFlg = 0;
-    if (NowNum == -1) {
-        NowNum = -1;
-    }
+    if (NowNum == -1) NowNum = -1;
 }
 
 void Audio_control::SetData()
