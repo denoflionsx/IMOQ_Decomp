@@ -3898,9 +3898,10 @@ ccBossEffThunder2::~ccBossEffThunder2()
     int i;
 
     co = m_connection;
-    for (i = 0; i < 10; co++, i++) {
+    for (i = 0; i < 10; i++) {
         delete co->thunder;
         delete co->bow;
+        co++;
     }
 }
 
