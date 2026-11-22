@@ -2755,7 +2755,7 @@ void ccWaterSummonsElement::Level4()
     int level = m_level;
     int i;
 
-    for (i = 0; i < elmNum; elements++, i++) {
+    for (i = 0; i < elmNum; i++) {
         if (!elements->elm.m_delFlag) {
             if (--elements->interval <= 0) {
                 if (elements->interval == 0) {
@@ -2785,6 +2785,7 @@ void ccWaterSummonsElement::Level4()
 
             allEnd = 0;
         }
+        elements++;
     }
 
     if (allEnd) {

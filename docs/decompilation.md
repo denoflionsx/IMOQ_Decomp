@@ -3937,6 +3937,13 @@ bit-mask `1` before retaining the dust arguments' recorded `hascall` values.
 Only the raw line-table section changes. All four compiler-only functions
 remain exact, and other debug comparison metrics remain unchanged.
 
+`ccWaterSummonsElement::Level4` retains all 32 retail row addresses with
+the element pointer advanced at the end of the loop body and only the index
+advanced in the `for` clause. The shared clause omits the index-advance row.
+One extra row remains at the second sound call; the two original calls stay
+separate. All 195 compiler-only functions remain exact, and only debug sections
+change. Aggregate debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
