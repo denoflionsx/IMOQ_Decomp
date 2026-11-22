@@ -4146,6 +4146,13 @@ functions remain exact, and only debug sections change. Type-entry and
 definition LCS decrease to 9,792 and 9,764, while exact-position counts
 increase to 1,516 and 1,511. Other debug comparison metrics remain unchanged.
 
+The character-target `ccSkillRecovery` overload reproduces all 61
+retail row addresses with the position-copy guard and command-list branch
+layout verified in its float-position sibling. The direct-target fallback,
+recovery amounts, heal effects, and scratchpad handling remain unchanged.
+All 54 compiler-only functions remain exact, and only debug sections change.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
