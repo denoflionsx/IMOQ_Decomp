@@ -593,52 +593,47 @@ static void ccSortCmnd(ccChar* cmnd)
     ccChar* cmnds;
     ccChar* cmndn;
 
-    pl = (ccPlayer*)ccPartyManager.GetMemberChar(0);
-    if (pl) {
+    if ((pl = (ccPlayer*)ccPartyManager.GetMemberChar(0)) != 0) {
         s = (S*)ccSpadAlloc(sizeof(S));
         sceVu0CopyVector(s->posPl, pl->posP);
-        for (; cmnd; cmnd = cmnd->cmndLink) {
-            if (cmnd == pl) {
-                continue;
-            }
+        while (cmnd) {
+            if (cmnd != pl) {
+                sceVu0CopyVector(s->pos, cmnd->posP);
+                s->pos[0] -= s->posPl[0];
+                s->pos[1] -= s->posPl[1];
+                s->pos[2] = 0.0f;
+                s->pos[3] = 1.0f;
+                GetVectorLength(s->dist, s->pos);
+                s->dirc = atan2f(s->pos[1], s->pos[0]);
+                SetCmndDist(cmnd, s->dist, s->dirc);
+                if (s->dist <= 3000.0f) {
+                    cmnds = cmndSortRoot;
+                    if (!cmnds) {
+                        cmndSortRoot = cmnd;
+                        cmnd->cmndSort = 0;
+                    } else if (cmnds->cmndDist > s->dist) {
+                        cmnd->cmndSort = cmnds;
+                        cmndSortRoot = cmnd;
+                    }
+                    else {
+                        while (1) {
+                            cmndn = cmnds->GetCmndSort();
+                            if (!cmndn) {
+                                cmnds->cmndSort = cmnd;
+                                cmnd->cmndSort = 0;
+                                break;
+                            } else if (cmndn->cmndDist > s->dist) {
+                                cmnds->cmndSort = cmnd;
+                                cmnd->cmndSort = cmndn;
+                                break;
+                            }
 
-            sceVu0CopyVector(s->pos, cmnd->posP);
-            s->pos[0] -= s->posPl[0];
-            s->pos[1] -= s->posPl[1];
-            s->pos[2] = 0.0f;
-            s->pos[3] = 1.0f;
-            GetVectorLength(s->dist, s->pos);
-            s->dirc = atan2f(s->pos[1], s->pos[0]);
-            SetCmndDist(cmnd, s->dist, s->dirc);
-            if (s->dist <= 3000.0f) {
-                cmnds = cmndSortRoot;
-                if (!cmnds) {
-                    cmndSortRoot = cmnd;
-                    cmnd->cmndSort = 0;
-                }
-                else if (cmnds->cmndDist > s->dist) {
-                    cmnd->cmndSort = cmnds;
-                    cmndSortRoot = cmnd;
-                }
-                else {
-                    while (1) {
-                        cmndn = cmnds->GetCmndSort();
-                        if (!cmndn) {
-                            cmnds->cmndSort = cmnd;
-                            cmnd->cmndSort = 0;
-                            break;
+                            cmnds = cmndn;
                         }
-
-                        if (cmndn->cmndDist > s->dist) {
-                            cmnds->cmndSort = cmnd;
-                            cmnd->cmndSort = cmndn;
-                            break;
-                        }
-
-                        cmnds = cmndn;
                     }
                 }
             }
+            cmnd = cmnd->cmndLink;
         }
 
         ccSys->spadAdrs = (upointer)s;

@@ -3194,6 +3194,17 @@ verification passes. Type-entry LCS gains one entry, and type-entry and
 full-definition exact-position counts each gain one; all other top-level
 debug metrics remain unchanged.
 
+`ccSortCmnd` assigns its player lookup in the nonnull guard, then traverses
+commands with a `while` loop, processing only nonplayer entries before
+advancing the link. This restores the separate advance and loop-end rows
+at +0x198 and +0x1a0. Its root insertion and inner insertion comparisons use
+`else if`, sharing the preceding closing brace where retail omits separate
+comparison rows at +0x118 and +0x160. Combining the player lookup and guard
+removes the extra +0x20 row. All 42 retail row addresses match, preserving
+the distance calculations, sort order, insertion exits and scratchpad
+allocation/restoration. Relative source-line spacing still differs. Only
+raw debug sections change; all other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
