@@ -137,10 +137,8 @@ ccGimBox::ccGimBox(ccEntry* ent)
         break;
     }
 
-    lccsc = ent->ccsc;
-    ccsc = lccsc;
-    lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF(cmpName, 0));
-    clump = lclump;
+    ccsc = lccsc = ent->ccsc;
+    clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF(cmpName, 0));
     ccEntryChangeCLUT(ent, lclump);
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
@@ -187,8 +185,7 @@ ccGimBox::ccGimBox(ccEntry* ent)
         break;
     }
 
-    transparency = 0.0f;
-    setTransparency = 0.0f;
+    setTransparency = transparency = 0.0f;
     fadeFlag = 1;
     fadeCnt = 10;
     boxRadiate = entryBoxRadiate(this);
@@ -575,7 +572,8 @@ unsigned char ccGimBox::main()
             rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
             rate *= setTransparency;
             (ccDrawEnv::active)->SetShadowAlpha(rate);
-            ccDrawEnv::active->shadowLength = base->height + 2.0f * base->height;
+            limit = base->height + 2.0f * base->height;
+            ccDrawEnv::active->shadowLength = limit;
             anm->localtp = rate;
             worldman->SetActiveLayer(layer);
             anm->SetMatrix_PosRotZYX(pos, dirc);

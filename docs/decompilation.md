@@ -3986,6 +3986,17 @@ row. All nine compiler-only functions, instructions, data, relocations, and
 raw symbol entries remain exact; only line tables and one compiler-private
 number change. Other debug comparison metrics remain unchanged.
 
+`ccGimBox::main` computes the shadow length into its `limit` local before
+storing it to the active draw environment, as `ccBoss::Draw`'s shadow update
+does. Retail starts one row at the height computation, offset 0x1c8, and a
+second at the draw-environment load and store, 0x1e4. All thirty-three retail
+row addresses match.
+
+`ccGimBox::ccGimBox` assigns its scene and clump locals and members with
+chained assignments, and both transparencies with one chained assignment.
+Retail has no rows at the member stores, offsets 0x39c and 0x3f0, or at the
+second transparency store, 0x5ac. All eighty-one retail row addresses match.
+
 `ccBoss03::Affect` reproduces all 38 retail row addresses with a short
 half-HP clamp, as in the matched seed and killer-eye affect routines, and
 the high-drive eligibility and PP threshold on one combined guard. The
