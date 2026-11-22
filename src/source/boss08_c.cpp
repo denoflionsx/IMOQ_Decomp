@@ -2417,12 +2417,9 @@ void ccBoss08KillerEye::OnThinkDead()
     case 1:
         t = GetTransparency();
         t -= 0.016666668f;
-        if (t <= 0.0f) {
-            t = 0.0f;
-        }
+        if (t <= 0.0f) { t = 0.0f; }
 
-        transparency = t;
-        setTransparency = t;
+        SetTransparencyOf(this, t);
         if (!IsBossEffEnabled(m_bossEff)) {
             OnExit();
         }
