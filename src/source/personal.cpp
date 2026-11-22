@@ -4664,9 +4664,11 @@ int ccAI::SearchItemListByDebuff()
     il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         m = il[i].category;
-        if (CheckUsableItem(m << 16) && il[i].id != -1 && il[i].num) {
-            if (ccGetSkillParam(ccGetItemParam((m << 16) | il[i].id)->skillID)->type & 0x20000) {
-                return 1;
+        if (CheckUsableItem(m << 16)) {
+            if (il[i].id != -1 && il[i].num) {
+                if (ccGetSkillParam(ccGetItemParam((m << 16) | il[i].id)->skillID)->type & 0x20000) {
+                    return 1;
+                }
             }
         }
     }
