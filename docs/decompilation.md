@@ -1726,6 +1726,12 @@ their guards. All twenty-three retail row addresses match, preserving cloud
 initialization and updates, lens flare, layer order and the `i` local.
 Relative source-line spacing still differs; only line-table sections change.
 
+`EVENTAREA06::Draw` likewise keeps ordinary model and animation draw
+calls with their guards. All twenty-four retail row addresses match,
+preserving cloud variant 3, initialization and updates, every layer switch
+and the `i` local. Relative source-line spacing still differs; only line-table
+sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
