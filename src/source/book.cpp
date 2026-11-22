@@ -1839,8 +1839,7 @@ void BOOK::PadControl01()
                     ccSeOn(0x11);
                     sel++;
                 }
-            }
-            else if (ccSys->pad[0].push & 0x1000) {
+            } else if (ccSys->pad[0].push & 0x1000) {
                 if (sel == 1) {
                     keyWait = 2;
                     ccSeOn(0x11);
@@ -1848,10 +1847,7 @@ void BOOK::PadControl01()
                 }
             }
         }
-    }
-    else {
-        wait--;
-    }
+    } else wait--;
 }
 
 void BOOK::CheckItemGet02()
@@ -1873,8 +1869,7 @@ void BOOK::PadControl02()
                     ccSeOn(0x11);
                     sel++;
                 }
-            }
-            else if (ccSys->pad[0].push & 0x1000) {
+            } else if (ccSys->pad[0].push & 0x1000) {
                 if (sel) {
                     keyWait = 2;
                     ccSeOn(0x11);
@@ -1882,10 +1877,7 @@ void BOOK::PadControl02()
                 }
             }
         }
-    }
-    else {
-        wait--;
-    }
+    } else wait--;
 }
 
 void BOOK::CheckItemGet03()
@@ -2271,8 +2263,7 @@ void BOOK::PadControl06()
                     ccSeOn(0x11);
                     sel++;
                 }
-            }
-            else if (ccSys->pad[0].push & 0x1000) {
+            } else if (ccSys->pad[0].push & 0x1000) {
                 if (sel) {
                     keyWait = 2;
                     ccSeOn(0x11);
@@ -2280,10 +2271,7 @@ void BOOK::PadControl06()
                 }
             }
         }
-    }
-    else {
-        wait--;
-    }
+    } else wait--;
 }
 
 void BOOK::CheckItemGet07()
@@ -2320,8 +2308,7 @@ void BOOK::PadControl07()
                     ccSeOn(0x11);
                     sel++;
                 }
-            }
-            else if (ccSys->pad[0].push & 0x1000) {
+            } else if (ccSys->pad[0].push & 0x1000) {
                 if (sel) {
                     keyWait = 2;
                     ccSeOn(0x11);
@@ -2329,10 +2316,7 @@ void BOOK::PadControl07()
                 }
             }
         }
-    }
-    else {
-        wait--;
-    }
+    } else wait--;
 }
 
 static inline int NextFood(int n)
