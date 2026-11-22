@@ -3614,6 +3614,12 @@ the index increment in the `for` clause. One extra row remains at the squared
 light-range assignment. All 214 compiler-only functions remain exact, and
 only debug sections change. Aggregate debug comparison metrics are unchanged.
 
+`ccBossEffRefrectionLaser` construction reproduces all 34 retail row
+addresses with a short transparency clamp and the connection pointer advanced
+after its status initialization, leaving only the index increment in the
+`for` clause. Only raw line tables change; instructions, data, function
+attributes, and all other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

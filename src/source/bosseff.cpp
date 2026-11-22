@@ -6055,15 +6055,14 @@ ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar*
     sceVu0CopyVector(m_refPoints[tpNum + 1], ep);
     CONNECTION_T* co = m_connection;
     float t = 1.0f;
-    for (int i = 0; i < 16; co++, i++) {
+    for (int i = 0; i < 16; i++) {
         sceVu0CopyVector(co->pos, sp);
         co->transparency = t;
         t -= 0.0625f;
-        if (t < 0.0f) {
-            t = 0.0f;
-        }
+        if (t < 0.0f) t = 0.0f;
 
         co->status = 0;
+        co++;
     }
 
     ccStream* ccscEff = ccStream::GetCCSAdrs("xeffect");
