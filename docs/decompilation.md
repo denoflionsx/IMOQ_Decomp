@@ -1552,6 +1552,11 @@ assignment with its random-choice guard. All twenty retail row addresses match,
 preserving the alternate offset, local records, speed and range handling.
 Relative source-line spacing still differs; only line-table sections change.
 
+`effRemoveTrap` keeps its two texture-ID override assignments with their
+guards. All seventeen retail row addresses match, preserving default IDs,
+effect creation, position copies and particle-generator setup. Relative
+source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

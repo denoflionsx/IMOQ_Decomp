@@ -4707,13 +4707,9 @@ ccEffect* effRemoveTrap(float* p, int t1, int t2)
     ccEffect* eff;
     ccParticleGenerator* gp;
 
-    if (t1 != -1) {
-        tx1 = t1;
-    }
+    if (t1 != -1) { tx1 = t1; }
 
-    if (t2 != -1) {
-        tx2 = t2;
-    }
+    if (t2 != -1) { tx2 = t2; }
 
     eff = effc->NewEffect(-6, 0);
     if (eff) {
