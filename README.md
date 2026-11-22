@@ -111,7 +111,7 @@ those files also maps one-to-one to retail. Thirteen files, including the founta
 level-up, party-chat and both mail tables, emit every type in retail order with the same
 references between entries. Across the 213 files, 9,794 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,764 of
+Comparing the full definitions of the types they reference gives 9,765 of
 50,846 in order, with 1,512 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,226 of
@@ -140,6 +140,7 @@ All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccBossEffMeteoSworm` construction retains all 46 retail rows, with one extra light-range row.
 `ccBossEffMeteoSworm::Draw` retains all 37 retail rows, with one extra initialization row.
 `ccBossEffNeedle::Draw` retains all 44 retail rows, with two extra calculation and fog-setup rows.
+`ccBossEffStarDustFlash::_Concentrate` retains all 37 retail rows, with three extra distance-branch and effect-parameter rows.
 `ccBoss08Seed::OnThinkFly` retains all 37 retail rows, with two extra rows.
 The `EVENTAREA06` destructor retains its four retail rows, with one extra row.
 The `ccBossEffCinemaFade` destructor retains all six retail rows, with one extra fade-array guard row.

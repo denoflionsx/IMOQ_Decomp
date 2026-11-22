@@ -3687,6 +3687,13 @@ with short lower and upper type-clamp guards. Only debug sections change.
 Type-entry and full-definition LCS decrease to 9,794 and 9,764; instructions,
 data, function attributes, and other debug comparison metrics remain unchanged.
 
+`ccBossEffStarDustFlash::_Concentrate` retains all 37 retail row
+addresses with short angle-wrap guards. Three extra rows remain in the
+zero-distance branch and effect-parameter setup. Shortening the transparency
+clamp instead drops its required row, so that guard retains its block.
+Only debug sections change. Full-definition LCS increases to 9,765;
+instructions, data, function attributes, and other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

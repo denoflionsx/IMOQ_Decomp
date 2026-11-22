@@ -5396,13 +5396,9 @@ void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
     dist = ccGetDist(posP, tposP);
     dist3D = ccGetDist3D(posP, tposP);
     tan = atan2f(posP[2] - tposP[2], dist);
-    if (tan < -3.1415927f) {
-        tan += 6.2831855f;
-    }
+    if (tan < -3.1415927f) tan += 6.2831855f;
 
-    if (tan > 3.1415927f) {
-        tan -= 6.2831855f;
-    }
+    if (tan > 3.1415927f) tan -= 6.2831855f;
 
     if (dist3D > 25.0f) {
         ClearVector(offset);
