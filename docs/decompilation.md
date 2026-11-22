@@ -5046,6 +5046,38 @@ call and its join (+0x228, +0x294). It stores both GIF tag doublewords on one li
 the interleaved halves one source line at +0x104, +0x124 and +0x13c, with no row
 between them at +0x128 or +0x12c. All 23 retail row addresses match.
 
+`ccDrawPacket::Init` walks to the last packet with an empty one-line loop,
+`for (p = root; p->next; p = p->next) { }`: retail has one row from the loop at
++0x64 to the link store at +0x88, with no closing-brace row at +0x6c. All 19
+retail row addresses match.
+
+`ccDrawPacket::UnifyFreeWorkAll` clears each deleted group's owners with a
+one-line loop (one row at +0x14, none at +0x30 or +0x34). It returns the checked
+block's tail in place rather than through `ReturnCheck`, reusing `i` for the
+block size and `ntag` for the returned header: retail has rows at the size update
+(+0x6c), the header load (+0x80), the header stores (+0x84, with the owner store
+at +0x88 on the same line), and the two clears (+0x8c and +0x90), and keeps the
+size in `a1` and the header in `v1`, the registers retail records for `i` and
+`ntag`. Block-scoped locals give the same rows but add two records. `ReturnCheck`
+stays defined: removing it moves four sysdl type entries out of retail order. All
+15 retail row addresses match.
+
+`ccDrawPacket::GetFreeWork` initializes `ctag` in its declaration (retail's row at
++0x04 lies five lines before the `stag` row at +0x00) and scans with two `while`
+loops: each advance has its own row (+0x38 and +0x78) and each loop test takes the
+closing brace's row (+0x3c and +0x7c). The found block stores the next tag in
+`stag` before choosing the new search start: retail has one row for the next-tag
+load (+0x90) and one for the test and both stores (+0x98). All 16 retail row
+addresses match.
+
+`ccDrawPacket::SearchFreeWork` takes the tag in its null test,
+`if ((tag = now->GetFreeWork(...)))`, with no row at the test (+0x3c). It links
+the tag into the group on one line, `tag->grpRootPtr = &grpRoot; tag->next =
+grpRoot; grpRoot = tag;`: retail's rows at +0x44, +0x4c and +0x54 all carry that
+line, with no row at the last store (+0x58). The front remainder's two header
+stores share one line (one row at +0xac, none at +0xb0). All 28 retail row
+addresses match.
+
 snow's `CloudRad` truncates its 16-bit angle through a stack short (`sh`/`lh`)
 after one `fptosi`, as libccs `ccAnmCtrlRot_SetCtrl` does. A plain, array, union,
 struct, or reference-parameter short is promoted to a register and truncated with

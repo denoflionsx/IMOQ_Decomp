@@ -20,8 +20,7 @@ void ccDrawPacket::Init(int size)
     workEnd = (ccDrawPacketTag*)((unsigned char*)workTop + size);
     searchTop = workTop;
     if (root) {
-        for (p = root; p->next; p = p->next) {
-        }
+        for (p = root; p->next; p = p->next) { }
 
         next = 0;
         p->next = this;
@@ -77,14 +76,17 @@ void ccDrawPacket::UnifyFreeWorkAll()
 
     delNum = delGrpNum;
     for (i = 0; i < delNum; i++) {
-        for (ntag = delGrpTbl[i]; ntag; ntag = ntag->next) {
-            ntag->grpRootPtr = 0;
-        }
+        for (ntag = delGrpTbl[i]; ntag; ntag = ntag->next) ntag->grpRootPtr = 0;
     }
 
     delGrpNum = 0;
     if (checkSize) {
-        ReturnCheck();
+        i = checkSize + sizeof(ccDrawPacketTag);
+        checkTag->size -= i;
+        ntag = (ccDrawPacketTag*)checkAdrs;
+        ntag->size = i; ntag->grpRootPtr = 0;
+        checkSize = 0;
+        checkTag = 0;
     }
 
     for (now = root; now; now = now->next) {
@@ -94,28 +96,33 @@ void ccDrawPacket::UnifyFreeWorkAll()
 
 ccDrawPacketTag* ccDrawPacket::GetFreeWork(int size, ccDrawPacketTag*& grpRoot)
 {
-    ccDrawPacketTag* ctag;
+    ccDrawPacketTag* ctag = checkTag;
     ccDrawPacketTag* tag;
     ccDrawPacketTag* stag;
 
     stag = searchTop;
-    ctag = checkTag;
-    for (tag = stag; tag != workEnd; tag = (ccDrawPacketTag*)((unsigned char*)tag + tag->size)) {
+    tag = stag;
+    while (tag != workEnd) {
         if (tag->size > size && tag->grpRootPtr == 0 && tag != ctag) {
             goto found;
         }
+
+        tag = (ccDrawPacketTag*)((unsigned char*)tag + tag->size);
     }
 
-    for (tag = workTop; tag != stag; tag = (ccDrawPacketTag*)((unsigned char*)tag + tag->size)) {
+    tag = workTop;
+    while (tag != stag) {
         if (tag->size > size && tag->grpRootPtr == 0 && tag != ctag) {
             goto found;
         }
+
+        tag = (ccDrawPacketTag*)((unsigned char*)tag + tag->size);
     }
 
     return 0;
 found:
-    // Retail restarts at workTop unless the found block was last
-    searchTop = (ccDrawPacketTag*)((unsigned char*)tag + tag->size) == workEnd ? (ccDrawPacketTag*)((unsigned char*)tag + tag->size) : workTop;
+    stag = (ccDrawPacketTag*)((unsigned char*)tag + tag->size);
+    searchTop = stag == workEnd ? stag : workTop;
     return tag;
 }
 
@@ -129,11 +136,8 @@ sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int
     int csize2;
 
     for (now = root; now; now = now->next) {
-        tag = now->GetFreeWork(size + sizeof(ccDrawPacketTag), grpRoot);
-        if (tag) {
-            tag->grpRootPtr = &grpRoot;
-            tag->next = grpRoot;
-            grpRoot = tag;
+        if ((tag = now->GetFreeWork(size + sizeof(ccDrawPacketTag), grpRoot))) {
+            tag->grpRootPtr = &grpRoot; tag->next = grpRoot; grpRoot = tag;
             size += sizeof(ccDrawPacketTag);
             csize1 += sizeof(ccDrawPacketTag);
             cadrs1 = checkAdrs;
@@ -152,8 +156,7 @@ sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int
                 checkTag = tag;
                 checkRoot = &grpRoot;
                 if (csize1 != sizeof(ccDrawPacketTag)) {
-                    ((ccDrawPacketTag*)cadrs1)->size = csize1;
-                    ((ccDrawPacketTag*)cadrs1)->grpRootPtr = 0;
+                    ((ccDrawPacketTag*)cadrs1)->size = csize1; ((ccDrawPacketTag*)cadrs1)->grpRootPtr = 0;
                 }
             }
 
