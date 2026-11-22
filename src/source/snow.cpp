@@ -528,14 +528,10 @@ void CLOUD::Move()
     float l;
 
     patNum++;
-    if (patNum == eff->patNum) {
-        patNum = 0;
-    }
+    if (patNum == eff->patNum) patNum = 0;
 
     rot += rotSpeed;
-    if (rot == 360.0f) {
-        rot = 0.0f;
-    }
+    if (rot == 360.0f) rot = 0.0f;
 
     eff->rotate = CloudRad(rot);
     switch (type) {
@@ -560,9 +556,7 @@ void CLOUD::Move()
         ccTransPosP2W(pos, lp);
         l = worldman->GetHeight(pos[0], pos[1]);
         pos[2] = l;
-        if (l < 0.0f) {
-            pos[2] = 0.0f;
-        }
+        if (l < 0.0f) pos[2] = 0.0f;
         break;
     case 3:
         pos[0] += speed;

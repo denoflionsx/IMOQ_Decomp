@@ -2416,6 +2416,12 @@ preserving key repeat, list navigation, sounds and page flags. Relative source-l
 spacing still differs. Only line-table sections change and all other comparison
 metrics remain unchanged.
 
+`CLOUD::Move` keeps its pattern wrap, rotation wrap and negative-height
+clamp with their guards. All thirty-one retail row addresses remain in order,
+with one extra terrain-assignment row instead of four extras. Angle quantization,
+distance calculations, respawn calls and terrain sampling are preserved. Only
+line-table sections change and all top-level comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

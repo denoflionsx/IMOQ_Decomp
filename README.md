@@ -136,6 +136,7 @@ All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccBoss08Seed::OnThinkFly` retains all 37 retail rows, with two extra rows.
 The `EVENTAREA01` and `EVENTAREA06` destructors each retain their four retail
 rows, with one extra row.
+`CLOUD::Move` retains all thirty-one retail rows, with one extra terrain-assignment row.
 `ccMenuWindow::DispScrollBar` retains all forty retail rows, with two extra position-update rows.
 `ccNaviSearchNearLandmarkN` retains all twenty-five retail rows, with one extra loop-body row.
 `ccMatchStr2` retains all twelve retail rows, with one extra loop-boundary row.
