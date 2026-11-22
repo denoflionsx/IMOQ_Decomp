@@ -2776,6 +2776,13 @@ initialization rows instead of eight extras. Allocation, packet traversal,
 layer handling and counter updates remain unchanged. Only the raw object's
 `.line` section changes; all top-level debug metrics remain unchanged.
 
+`ccLattice::SendPacket` tests `iFlag` before a nested `num >= 2` gate,
+as typed m2c and retail's separate row at the second test show. All 32
+retail row addresses match, preserving packet contents, sort submission,
+layer restoration and the unconditional counter/flag reset. Relative source-
+line spacing still differs. Only the raw object's `.line` section changes;
+all other top-level debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

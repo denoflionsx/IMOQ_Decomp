@@ -121,7 +121,7 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,212 of 4,397 line tables. Of those, 756 also
+All row addresses agree in 3,213 of 4,397 line tables. Of those, 756 also
 reproduce every column and the spacing between source lines. Forty tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,
@@ -134,8 +134,7 @@ All eight Ryu Book displays reproduce every retail row address and column in
 order, covering 1,033 rows.
 All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccBoss08Seed::OnThinkFly` retains all 37 retail rows, with two extra rows.
-The `EVENTAREA01` and `EVENTAREA06` destructors each retain their four retail
-rows, with one extra row.
+The `EVENTAREA06` destructor retains its four retail rows, with one extra row.
 The `ccBossEffCinemaFade` destructor retains all six retail rows, with one extra fade-array guard row.
 The `ccDrawEnv` constructor retains all four retail rows, with one extra initialization row.
 `CLOUD::Move` retains all thirty-one retail rows, with one extra terrain-assignment row.
