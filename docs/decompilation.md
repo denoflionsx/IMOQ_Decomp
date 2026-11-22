@@ -2590,6 +2590,28 @@ conversions, comparisons, transfer state and reset flags consumed by `CamMain`.
 Relative source-line spacing still differs; only line-table sections change
 and all other comparison metrics remain unchanged.
 
+`ccBossCam::Pad_Control` computes the lock flag in two statements, the masked
+`ExLock` bits first and the `^ 1` inversion second, because retail starts a row at the
+`xori` (+0x3c). Its short guards keep their actions on the guard line: the direction
+tests, the distance clamps, the reset-button `if`/`else if`, the four
+`CameraType` rotation pairs (`if` with its action, `else` with its action on the next
+line) and both rotation clamps. Retail has no rows at those actions or closing braces
+(for example +0xd0 and +0xd4 in the first direction test). All 69 retail row addresses
+match.
+
+`ccBossCam::CheckMoveCamera` assigns `cou` from `count` before masking `FLG` with
+`count`. Retail records `cou` and starts rows at the `count` load (+0x4) and at the
+`and` (+0x8), so the load belongs to the `cou` assignment. All five retail row addresses
+match.
+
+`ccBossCam::CamZRotDeg2Dad` tests `InitLock` and the rotation limit in nested `if`s,
+because retail starts a row at each test (+0x58 and +0x64). Both sign choices are an
+`if` with its action followed by an `else` with its action, with no rows at the
+then-branch store or the jump over the `else` (+0x84 and +0x8c in the first). The
+`count > 20` doubling and the `deg += dv >> 2` step keep their actions on the guard line,
+and the `else` branch puts `deg = memDircZ; InitLock = 0;` on one line, as retail's
+single row at +0x160 shows (none at +0x168). All 25 retail row addresses match.
+
 `ccMessage::Open(ccMsgData*, char*, int, int)` uses the existing
 `SetDispPos` inline for its two coordinate stores, as the matched display
 routines do. All eighteen retail row addresses match; relative source-line

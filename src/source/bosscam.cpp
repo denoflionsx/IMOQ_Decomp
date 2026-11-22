@@ -187,7 +187,8 @@ void ccBossCam::Pad_Control()
     float pow;
 
     PadMoveFlg = -1;
-    ExLockFlg = (char)((ExLock >> 4) | (ExLock & 1)) ^ 1;
+    ExLockFlg = (char)((ExLock >> 4) | (ExLock & 1));
+    ExLockFlg = ExLockFlg ^ 1;
     DircR = ccSys->pad[0].dircR;
     CameraType = checkCameraCtrlType();
     switch (CameraType) {
@@ -195,39 +196,25 @@ void ccBossCam::Pad_Control()
     case 0:
         if (ExLockFlg) {
             if (ccSys->pad[0].powR > 1) {
-                if (DircR > 2.3561945f) {
-                    PadMoveFlg = 0;
-                }
-                else if (DircR < -2.3561945f) {
-                    PadMoveFlg = 0;
-                }
+                if (DircR > 2.3561945f) PadMoveFlg = 0;
+                else if (DircR < -2.3561945f) PadMoveFlg = 0;
 
-                if (DircR < 0.7853982f && DircR > -0.7853982f) {
-                    PadMoveFlg = 1;
-                }
+                if (DircR < 0.7853982f && DircR > -0.7853982f) PadMoveFlg = 1;
 
                 switch (PadMoveFlg) {
                 case 1:
                     MoveTransfer[1] += checkCameraDistModValue();
-                    if (transfer[1] + MaxRenge < MoveTransfer[1]) {
-                        MoveTransfer[1] = transfer[1] + MaxRenge;
-                    }
+                    if (transfer[1] + MaxRenge < MoveTransfer[1]) MoveTransfer[1] = transfer[1] + MaxRenge;
                     break;
                 case 0:
                     MoveTransfer[1] += checkCameraDistModValue();
-                    if (transfer[1] > MoveTransfer[1]) {
-                        MoveTransfer[1] = transfer[1];
-                    }
+                    if (transfer[1] > MoveTransfer[1]) MoveTransfer[1] = transfer[1];
                     break;
                 }
             }
 
-            if (ccSys->pad[0].direct & 2) {
-                ResetFlg = 1;
-            }
-            else if (ccSys->pad[0].direct & 1) {
-                ResetFlg = 2;
-            }
+            if (ccSys->pad[0].direct & 2) ResetFlg = 1;
+            else if (ccSys->pad[0].direct & 1) ResetFlg = 2;
 
             if (ZrotControlFlg) {
                 pow = 0.015f;
@@ -237,12 +224,8 @@ void ccBossCam::Pad_Control()
                     powUD = ccSys->pad[0].powR * sinf(ccSys->pad[0].dircR);
                     if (fabs(powUD) > 1.0) {
                         powUD *= 0.00023f;
-                        if (CameraType == 0) {
-                            ZrotCont += powUD;
-                        }
-                        else {
-                            ZrotCont -= powUD;
-                        }
+                        if (CameraType == 0) ZrotCont += powUD;
+                        else ZrotCont -= powUD;
                     }
                     else if (ccSys->pad[0].direct & 4) {
                         if (ccSys->pad[0].pow[8] > 0x9B) {
@@ -252,12 +235,8 @@ void ccBossCam::Pad_Control()
                             pow += 0.08f;
                         }
 
-                        if (CameraType == 0) {
-                            ZrotCont += pow;
-                        }
-                        else {
-                            ZrotCont -= pow;
-                        }
+                        if (CameraType == 0) ZrotCont += pow;
+                        else ZrotCont -= pow;
                     }
                     else if (ccSys->pad[0].direct & 8) {
                         if (ccSys->pad[0].pow[9] > 0x9B) {
@@ -267,22 +246,14 @@ void ccBossCam::Pad_Control()
                             pow += 0.08f;
                         }
 
-                        if (CameraType == 0) {
-                            ZrotCont -= pow;
-                        }
-                        else {
-                            ZrotCont += pow;
-                        }
+                        if (CameraType == 0) ZrotCont -= pow;
+                        else ZrotCont += pow;
                     }
                 }
 
-                if (ZrotCont > 0.5f) {
-                    ZrotCont = 0.5f;
-                }
+                if (ZrotCont > 0.5f) ZrotCont = 0.5f;
 
-                if (ZrotCont < -0.5f) {
-                    ZrotCont = -0.5f;
-                }
+                if (ZrotCont < -0.5f) ZrotCont = -0.5f;
             }
         }
         break;
@@ -291,16 +262,12 @@ void ccBossCam::Pad_Control()
         if (ExLockFlg) {
             if (ccSys->pad[0].direct & 2) {
                 MoveTransfer[1] += checkCameraDistModValue();
-                if (transfer[1] + MaxRenge < MoveTransfer[1]) {
-                    MoveTransfer[1] = transfer[1] + MaxRenge;
-                }
+                if (transfer[1] + MaxRenge < MoveTransfer[1]) MoveTransfer[1] = transfer[1] + MaxRenge;
             }
 
             if (ccSys->pad[0].direct & 8) {
                 MoveTransfer[1] += checkCameraDistModValue();
-                if (transfer[1] > MoveTransfer[1]) {
-                    MoveTransfer[1] = transfer[1];
-                }
+                if (transfer[1] > MoveTransfer[1]) MoveTransfer[1] = transfer[1];
             }
 
             if (ccSys->pad[0].direct & 4) {
@@ -318,22 +285,14 @@ void ccBossCam::Pad_Control()
                     powUD = ccSys->pad[0].powR * sinf(ccSys->pad[0].dircR);
                     if (fabs(powUD) > 1.0) {
                         powUD *= 0.00023f;
-                        if (CameraType == 2) {
-                            ZrotCont += powUD;
-                        }
-                        else {
-                            ZrotCont -= powUD;
-                        }
+                        if (CameraType == 2) ZrotCont += powUD;
+                        else ZrotCont -= powUD;
                     }
                 }
 
-                if (ZrotCont > 0.5f) {
-                    ZrotCont = 0.5f;
-                }
+                if (ZrotCont > 0.5f) ZrotCont = 0.5f;
 
-                if (ZrotCont < -0.5f) {
-                    ZrotCont = -0.5f;
-                }
+                if (ZrotCont < -0.5f) ZrotCont = -0.5f;
             }
         }
         break;
@@ -418,8 +377,8 @@ int ccBossCam::CheckMoveCamera()
     signed short cou;
 
     FLG = 0xFFFF;
+    cou = count;
     FLG &= count;
-    cou = FLG;
     return FLG;
 }
 
@@ -483,29 +442,19 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
 
     dv = memDircZ - deg;
     Checkdv = abs(dv);
-    if (InitLock == 0 && Checkdv > RemitRotMax) {
-        if (dv > 0) {
-            dv = RemitRotMax;
+    if (InitLock == 0) {
+        if (Checkdv > RemitRotMax) {
+            if (dv > 0) dv = RemitRotMax;
+            else dv = -RemitRotMax;
+            count++;
         }
-        else {
-            dv = -RemitRotMax;
-        }
-
-        count++;
     }
 
-    if (count > 20) {
-        dv = dv * 2;
-    }
+    if (count > 20) dv = dv * 2;
 
     if (Checkdv < 0x80 && Checkdv > 0x70) {
-        if (dv > 0) {
-            dv = 0x80;
-        }
-        else {
-            dv = -0x80;
-        }
-
+        if (dv > 0) dv = 0x80;
+        else dv = -0x80;
         count = 2;
     }
 
@@ -514,12 +463,9 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
         count = 0;
     }
 
-    if (!InitLock && dv) {
-        deg += dv >> 2;
-    }
+    if (!InitLock && dv) deg += dv >> 2;
     else {
-        deg = memDircZ;
-        InitLock = 0;
+        deg = memDircZ; InitLock = 0;
     }
 
     if (abs(memDircZ - deg) <= 0x80) {
