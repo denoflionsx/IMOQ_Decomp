@@ -705,7 +705,6 @@ void ccEnemy::animEnemy()
     float lcr;
     signed short lact;
 
-    lspf = 0.0f; // UNUSED: for DWARF
     if (anmNumOld != anmNum) {
         strcpy((char*)anmName1, anmTbl[anmNum]);
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName1, 0), 0);
@@ -716,42 +715,38 @@ void ccEnemy::animEnemy()
     }
 
     lspd = 256;
-    lspf = tParam->anmSpd;
-    if (1.0f != lspf) {
+    if (1.0f != (lcr = tParam->anmSpd)) {
         switch (moveFlag) {
         case 0:
         default:
             if (!mycon->dead && actNum != 6) {
-                lspd = 256.0f * (1.0f + crisisRate);
+                lspf = 256.0f * (1.0f + crisisRate);
+                lspd = lspf;
             }
             break;
         case 1:
-            lspd = lspf * (256.0f * (speed / maxSpd));
+            lspf = lcr * (256.0f * (speed / maxSpd));
+            lspd = lspf;
             break;
         case 2:
             lact = actNum;
             actNum = 0;
             selectTarget(0);
             lcr = targetDist / 400.0f;
-            if (lcr > 1.0f) {
-                lcr = 1.0f;
-            }
+            if (lcr > 1.0f) lcr = 1.0f;
 
-            if (lcr < 0.0f) {
-                lcr = 0.0f;
-            }
+            if (lcr < 0.0f) lcr = 0.0f;
 
             lcr = 1.0f - lcr;
-            lspd = 256.0f + 512.0f * lcr;
+            lspf = 256.0f + 512.0f * lcr;
+            lspd = lspf;
             actNum = lact;
             selectTarget();
             break;
         }
     }
 
-    if (lspd < 64) {
-        lspd = 64;
-    }
+    if (lspd < 64) lspd = 64;
 
     anm->frameSpd = lspd;
     if (ccs2Flag) {

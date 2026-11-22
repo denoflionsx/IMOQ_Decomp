@@ -3323,6 +3323,18 @@ retries, correction rates, terrain checks, damping and position updates.
 Relative source-line spacing still differs. Only raw debug sections change;
 all other top-level debug metrics remain unchanged.
 
+`ccEnemy::animEnemy` assigns base animation speed to `lcr` in the unit-speed
+test and computes each branch's floating speed in `lspf` before converting
+it to `lspd`. This preserves the base/ratio value in `$f2` and restores
+separate conversion rows at +0x154, +0x188 and +0x22c. Using `lspf` for both
+base speed and conversion input instead moves the base value to `$f12`.
+The ratio clamps and minimum speed use short guards. All 40 retail row
+addresses match, retaining the local records and all animation/note calls.
+The recovered `lspf` uses also retain its retail record without the old
+`UNUSED: for DWARF` zero initializer, which is removed. Relative source-line
+spacing still differs. Only raw debug sections change; all other top-level
+debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
