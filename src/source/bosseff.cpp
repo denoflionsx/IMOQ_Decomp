@@ -4573,13 +4573,14 @@ ccBossEffTransform::ccBossEffTransform(float* pos)
     m_count = 0;
     m_proccess = 0;
     lay = m_layTbl;
-    for (i = 0; i < 8; lay++, i++) {
+    for (i = 0; i < 8; i++) {
         lay->status = 0;
         lay->count = 0;
         lay->alpha = 0.0f;
         ClearVector(lay->dirc);
         lay->dirc[1] = ccRandF(3.1415927f);
         lay->dirc[2] = ccRandF(3.1415927f);
+        lay++;
     }
 
     m_bEnabled = 1;

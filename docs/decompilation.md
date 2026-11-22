@@ -3563,6 +3563,12 @@ with the output-pointer store and increment in separate statements. The
 compiler retains the same store and increment instructions. Only debug
 sections change; all other debug comparison metrics remain unchanged.
 
+`ccBossEffTransform` construction reproduces all 22 retail row addresses
+with the layer pointer advanced at the end of the loop body and only the
+index increment in the `for` clause. Only debug sections change. Type-entry
+and full-definition LCS increase to 9,795 and 9,766; exact-position counts
+decrease to 1,518 and 1,512. Other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
