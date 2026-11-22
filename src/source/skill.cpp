@@ -365,10 +365,11 @@ int ccSkillEntryCheck(ccSkill* ptr)
 {
     ccSkill* sp;
 
-    for (sp = SkillEntryTop; sp; sp = sp->next) {
-        if (sp == ptr) {
-            return 1;
-        }
+    sp = SkillEntryTop;
+    while (sp) {
+        if (sp == ptr) return 1;
+
+        sp = sp->next;
     }
 
     return 0;

@@ -4223,6 +4223,15 @@ unchanged. All 54 compiler-only functions remain exact, and only debug sections
 change. Type-entry and full-definition exact-position counts each increase by
 one, to 1,520 and 1,515; other debug comparison metrics remain unchanged.
 
+`ccSkillEntryCheck` reproduces all eight retail row addresses with a
+separate list-head assignment, a `while` traversal, and a short successful-match
+return guard. This follows the traversal layout in `ccThSkillDelete` and
+`ccSkillCheck`. The `for` form loses the initial branch and loop-condition rows;
+the expanded return adds another. List order, pointer comparison, and return
+values remain unchanged. All 54 compiler-only functions, instructions, data,
+relocations, and raw symbol entries remain exact; only debug sections and nine
+compiler-private numbers change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
