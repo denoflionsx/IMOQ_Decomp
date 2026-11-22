@@ -7063,9 +7063,7 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
-    if (lzp->cnt < lzp->rate) {
-        lzp->cnt += 1.0f;
-    }
+    if (lzp->cnt < lzp->rate) lzp->cnt += 1.0f;
 
     lper0 = lzp->cnt / lzp->rate;
     lper1 = (lzp->inpNum - 1) * lper0;
@@ -7074,13 +7072,9 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     switch (lzp->spdType) {
     case 4:
         lnum--;
-        if (lnum < 0) {
-            lnum = 0;
-        }
+        if (lnum < 0) lnum = 0;
 
-        if (lnum > lzp->inpNum - 4) {
-            lnum = lzp->inpNum - 4;
-        }
+        if (lnum > lzp->inpNum - 4) lnum = lzp->inpNum - 4;
 
         i = lnum;
         lper1 -= i;
@@ -7098,8 +7092,7 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
             sceVu0CopyVector(s->p1, lzp->inpPos[lnum]);
             sceVu0CopyVector(s->p2, lzp->inpPos[lnum + 1]);
             sceVu0CopyVector(s->p3, lzp->inpPos[lnum + 2]);
-        }
-        else if (lnum > lzp->inpNum - 4) {
+        } else if (lnum > lzp->inpNum - 4) {
             i = 1.0f + lnum;
             lper1 -= i;
             sceVu0CopyVector(s->p0, lzp->inpPos[lnum]);

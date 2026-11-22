@@ -3491,6 +3491,11 @@ original type is unresolved. Only debug sections change. Type-entry and
 full-definition LCS each decrease by one to 9,793 and 9,763; instructions,
 data, function attributes, and the remaining debug metrics are unchanged.
 
+`ccEvent::CamzInpMain` reproduces all 41 retail row addresses with short
+counter and spline-index clamp guards and the verified cuddled upper-end
+spline branch. Only the raw line table changes; instructions, data, function
+attributes, and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
