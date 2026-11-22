@@ -104,11 +104,13 @@ ccBossAfterImageEx* ccBossAfterImageManager::EntryAfterImageAnm(ccAnm* a, ENTRYA
     m = maxAfterImgs;
     newImage = -1;
     img = afterImgs;
-    for (i = 0; i < m; img++, i++) {
+    for (i = 0; i < m; i++) {
         if (!img->m_bDrawing) {
             newImage = i;
             break;
         }
+
+        img++;
     }
 
     if (newImage == -1) {
@@ -698,12 +700,8 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
 
 void ccBoss::ExecPattern(int pat, int p0, int p1, int p2)
 {
-    int patTbl[5] = { 0, 0, 0, 0, -1 };
+    int patTbl[5] = { pat, p0, p1, p2, -1 };
 
-    patTbl[0] = pat;
-    patTbl[1] = p0;
-    patTbl[2] = p1;
-    patTbl[3] = p2;
     ExecPatternIndex(patTbl, 0);
 }
 
@@ -939,15 +937,22 @@ void ccBoss::SpdDown(float ms, float rate)
     }
 }
 
+static inline void InitAfterImageManager(ccBossAfterImageManager* mngr, ccChar* owner)
+{
+    mngr->Release();
+    mngr->maxAfterImgs = 256;
+    mngr->bInitialized = 1;
+    mngr->m_shadowLength = owner->base->height + 2.0f * owner->base->height;
+    ClearVector(mngr->m_shadowVector);
+    mngr->m_setPreDrawCB = 0;
+}
+
 void ccBoss::InitAfterImage(ccAnm* anm, int n)
 {
     ReleaseAfterImage();
-    m_aiMngr.Release();
-    m_aiMngr.maxAfterImgs = 256;
-    m_aiMngr.bInitialized = 1;
-    m_aiMngr.m_shadowLength = base->height + 2.0f * base->height;
-    ClearVector(m_aiMngr.m_shadowVector);
-    m_aiMngr.m_setPreDrawCB = 0;
+
+    InitAfterImageManager(&m_aiMngr, this);
+
     m_bUseAfterImage = 1;
     drawAfterImageSW = 1;
     SetBlendTypeAfterImage(1);
@@ -1314,10 +1319,7 @@ void ccBoss::InitBossCamera(float height, float depth)
     }
 
     bossCam = new ccBossCam(v, &pos);
-    bossCamSW = 1;
-    if (bossCam) {
-        changeCamera(2);
-    }
+    bossCamSW = 1; if (bossCam) { changeCamera(2); }
 
     ccIBossEff::cmn_bossCam = bossCam;
 }
@@ -1336,8 +1338,7 @@ void ccBoss::LockPlayer(int chatExcept)
 {
     menuForbid = ccMenu->forbid;
     lockPlayer = 1;
-    bReserveForbidMenu = 1;
-    bReserveForbidChatExcept = chatExcept;
+    bReserveForbidMenu = 1; bReserveForbidChatExcept = chatExcept;
 }
 
 void ccBoss::UnlockPlayer()

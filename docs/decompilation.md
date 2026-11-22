@@ -5494,6 +5494,37 @@ The inline expansion preserves both stores and reproduces all six retail row
 addresses and relative source lines. The two following drawing flags remain
 separate assignments.
 
+`ccBoss::InitAfterImage` resets and configures its manager through an inferred
+file-local `InitAfterImageManager` inline; its name is ours. The helper takes the
+manager and its owner and reads the owner's height after the count and
+initialization stores, as retail does; passing the height itself loads it before
+them. All eight retail row addresses and relative source lines match. Member
+declarations in `boss.h` reproduce the same rows but move type order in every unit
+that includes the header.
+
+`ccBossAfterImageManager::EntryAfterImageAnm` advances `img` at the end of the
+free-slot loop body and keeps `i++` as the loop increment, giving each its own
+retail stop. All twenty-six retail row addresses match, preserving the slot search,
+the full-manager return and both `Init` paths. Relative source-line spacing still
+differs.
+
+`ccBoss::ExecPattern` initializes its five-entry pattern table from the four
+arguments and the terminator in one declaration. The compiler still copies the
+template before storing the arguments, and all five retail row addresses match.
+Relative source-line spacing still differs.
+
+`ccBoss::InitBossCamera` enables the new boss camera and makes its guarded
+camera switch on one line. All eleven retail row addresses match, preserving the
+camera replacement and the effect-camera pointer. Relative source-line spacing
+still differs.
+
+`ccBoss::LockPlayer` sets both reserved menu-lock fields on one line, as
+`ccNavi::SetBeacon` does for its paired counters. All five retail row addresses
+match; relative source-line spacing still differs. Across these five functions
+native sections and data verification are unchanged. In `boss.cpp`, two more type
+entries and definitions keep their retail index and one more variable-owned type
+is in relative order; other type-order metrics are unchanged.
+
 The position-based `ccBossSkillDamage` wrapper keeps the guarded
 `EraseCmndTarget` call on one row. Its eight retail row addresses match,
 preserving both target-state inline expansions and the saved result and erase
