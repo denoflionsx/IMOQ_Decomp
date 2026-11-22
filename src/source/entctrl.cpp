@@ -1040,13 +1040,9 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
         for (i = 0; i < objNum; i++) {
             sceVu0UnitMatrix(lmat);
             rzd = ezd + czd * i + czd / 2.0f;
-            if (rzd > 3.1415927f) {
-                rzd -= 6.2831855f;
-            }
+            if (rzd > 3.1415927f) rzd -= 6.2831855f;
 
-            if (rzd < -3.1415927f) {
-                rzd += 6.2831855f;
-            }
+            if (rzd < -3.1415927f) rzd += 6.2831855f;
 
             sceVu0RotMatrixZ(lmat, lmat, rzd);
             ClearVector(lpos);

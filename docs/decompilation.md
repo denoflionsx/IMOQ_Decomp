@@ -2086,6 +2086,14 @@ calculation. Its matched `moveEG` sibling uses the same movement APIs and action
 switch structure. Relative source-line spacing still differs; native sections
 and all other comparison metrics remain unchanged.
 
+`ccEntryCtrl::entryObject(ccEntryParam*, int)` keeps both circular-entry
+angle wraps with their guards. All fifty-eight retail row addresses match,
+preserving local declarations, matrix/vector APIs, land checks, registration
+and entry dispatch. The matched overload uses the same typed entry data and
+registration APIs. Relative source-line spacing still differs. Native sections
+remain unchanged; the retail-position entry and full-definition counts each
+increase by one, with both type-order subsequences unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
