@@ -96,15 +96,13 @@ void FIELD::MakeField(int type)
     switch (type) {
     case 0:
         for (i = 0; i < 80; i++)
-            for (j = 0; j < 80; j++) {
+            for (j = 0; j < 80; j++)
                 map[i][j] = fieldrand(64) & 0xFF;
-            }
         break;
     case 1:
         for (i = 0; i < 80; i++)
-            for (j = 0; j < 80; j++) {
+            for (j = 0; j < 80; j++)
                 SetHeight(i, j, 0.0f);
-            }
         break;
     }
 }

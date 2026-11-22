@@ -2352,6 +2352,12 @@ state, animation and callback order. Relative source-line spacing still differs.
 Only debug sections change; both type-order subsequences and both retail-position
 type counts increase by one, with declaration mappings unchanged.
 
+`FIELD::MakeField` uses unbraced inner loops for the two single-action
+height-generation paths, with each body on a separate line. All twenty-four
+retail row addresses match, preserving random height generation, `SetHeight`
+and the repeated check-array stores. Relative source-line spacing still differs.
+Only debug sections change and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
