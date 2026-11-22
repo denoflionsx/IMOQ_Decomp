@@ -6036,17 +6036,14 @@ int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
     result = 0;
     if (t == -1) {
         for (i = 0; i < 16; i++) {
-            if (msgHistory[i].name == 0x10008 && msgHistory[i].pointer == p) {
+            if (msgHistory[i].name == 0x10008 && msgHistory[i].pointer == p)
                 result += msgHistory[i].param;
-            }
         }
     }
     else {
         e = time - t;
         i = historyTop - 1;
-        if (i < 0) {
-            i = 15;
-        }
+        if (i < 0) i = 15;
 
         c = 0;
         while (msgHistory[i].deliveryTime >= e) {
@@ -6054,15 +6051,9 @@ int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
                 result += msgHistory[i].param;
             }
 
-            i--;
-            if (i < 0) {
-                i = 15;
-            }
+            if (--i < 0) i = 15;
 
-            c++;
-            if (c > 15) {
-                break;
-            }
+            if (++c > 15) break;
         }
     }
 

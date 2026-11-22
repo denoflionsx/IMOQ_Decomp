@@ -4416,6 +4416,17 @@ All 170 compiler-only functions, instructions, data, relocations, and raw symbol
 entries remain exact; only line tables and one compiler-private number change.
 Other debug comparison metrics remain unchanged.
 
+`ccAISystem::CalcEstimateDamage` reproduces all nineteen retail row
+addresses with an unbraced first accumulation arm, a short initial index clamp,
+and dependent `--i`/wraparound and `++c`/limit guards. These remove five extra
+closing, clamp, and counter-check rows. The full-history and time-window paths,
+message and pointer comparisons, signed accumulation, unsigned delivery-time
+comparison, backward scan order, wraparound, and sixteen-entry bound remain
+unchanged. All 170 compiler-only functions remain exact, and only debug sections
+change. Type-entry and full-definition LCS each decrease by one, to 9,791 and
+9,763; their exact-position counts each decrease by one, to 1,520 and 1,515.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
