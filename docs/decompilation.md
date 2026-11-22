@@ -3367,6 +3367,12 @@ removing it changes its retail stack record to `$f2` despite identical code.
 Relative source-line spacing still differs. Only raw `.line` sections change;
 all other top-level debug metrics remain unchanged.
 
+`ccEnemy::interruptThink` reproduces all 71 retail row addresses with separate
+condition and action-number guards, a short attack-delay decrement, and the
+existing `clearConditionEnemy` cleanup helper. Keep the action-type test separate
+from its attack-delay test. These structures preserve the instructions and
+function attributes; the only private symbol changes are compiler literal numbers.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

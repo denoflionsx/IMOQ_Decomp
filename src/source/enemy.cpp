@@ -1029,12 +1029,12 @@ void ccEnemy::interruptThink()
     if (madFlag) {
         selectTarget();
         if (targetPtr == this) {
-            if (atkDellay > 0) {
-                atkDellay--;
-            }
+            if (atkDellay > 0) atkDellay--;
 
-            if ((actNum == 1 || actNum == 3) && !atkDellay) {
-                setAct(6);
+            if (actNum == 1 || actNum == 3) {
+                if (!atkDellay) {
+                    setAct(6);
+                }
             }
         }
     }
@@ -1043,9 +1043,11 @@ void ccEnemy::interruptThink()
         speed = 0.0f;
     }
 
-    if ((mycon->paralysis || mycon->sleep || (mycon->hold && eventMng->puppetShow)) && actNum != 6 && actNum != 7 && actNum != 8 && actNum != 9) {
-        clearTarget();
-        setAct(0);
+    if (mycon->paralysis || mycon->sleep || (mycon->hold && eventMng->puppetShow)) {
+        if (actNum != 6 && actNum != 7 && actNum != 8 && actNum != 9) {
+            clearTarget();
+            setAct(0);
+        }
     }
 
     if (affectFlag) {
@@ -1096,14 +1098,12 @@ void ccEnemy::interruptThink()
     case 8:
         if (!actCnt) {
             mycon->dead = 2;
-            ClearCondition(&eParam);
-            ClearConditionEffect();
+            clearConditionEnemy();
         }
 
         if (actCnt > 90) {
             setAct(9);
-            ClearCondition(&eParam);
-            ClearConditionEffect();
+            clearConditionEnemy();
             deleteCmnd(1);
             ccExpDistributor(base->level);
             fadeFlag = 2;
