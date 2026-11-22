@@ -1400,7 +1400,8 @@ void ccEntryRecoveryReq(ccChar* c, int r)
     ccRecoveryReq* rr;
     int i;
 
-    for (rr = recoveryReq, i = 0; i < 16; i++, rr++) {
+    rr = recoveryReq;
+    for (i = 0; i < 16; i++, rr++) {
         if (!rr->cmnd) {
             rr->cmnd = c;
             rr->recovery = r;
@@ -1415,7 +1416,8 @@ void ccCtrlRecoveryReq()
     ccRecoveryReq* rr;
     int i;
 
-    for (rr = recoveryReq, i = 0; i < 16; i++, rr++) {
+    rr = recoveryReq;
+    for (i = 0; i < 16; i++, rr++) {
         if (rr->cmnd) {
             if (ccCheckTarget(rr->cmnd) && !rr->cmnd->condition.dead) {
                 rr->cnt--;
@@ -1451,7 +1453,8 @@ void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs)
     ccFlyFont* ff;
     int i;
 
-    for (ff = flyFontCtrl, i = 0; i < 16; i++, ff++) {
+    ff = flyFontCtrl;
+    for (i = 0; i < 16; i++, ff++) {
         if (!ff->cnt) {
             ff->cnt = 40;
             ff->color = col;

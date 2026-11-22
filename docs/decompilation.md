@@ -3154,6 +3154,15 @@ relative source-line spacing, preserving the 16-entry loops and their
 interleaved index/pointer increments. Only raw `.line` sections change; all
 other top-level debug metrics remain unchanged.
 
+`ccEntryRecoveryReq`, `ccCtrlRecoveryReq` and `ccEntryFlyFontNum` use the
+same separate array-pointer setup as their matched initialization siblings.
+Their missing index-initialization rows (+0x08, +0x18 and +0x34) return
+without changing native sections. All 10, 15 and 21 retail row addresses
+match; the entry-recovery table also matches columns and relative source
+lines. The other two retain different source-line spacing. Only raw debug
+sections change. Type-entry and full-definition relative-order LCS each gain
+one entry; all other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
