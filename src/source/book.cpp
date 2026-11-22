@@ -2023,10 +2023,7 @@ void BOOK::PadControl03()
                     }
                 }
             }
-        }
-        else {
-            wait--;
-        }
+        } else wait--;
     }
     else if (ccSys->pad[0].push & saveData->assignPADcancel) {
         BookOfs[type * 3 + 1] = 19;
@@ -2145,10 +2142,7 @@ void BOOK::PadControl04()
                     }
                 }
             }
-        }
-        else {
-            wait--;
-        }
+        } else wait--;
     }
     else if (ccSys->pad[0].push & saveData->assignPADcancel) {
         ccSeOn(0x13);
@@ -2231,10 +2225,7 @@ void BOOK::PadControl05()
                 sel--;
             }
         }
-    }
-    else {
-        wait--;
-    }
+    } else wait--;
 }
 
 void BOOK::CheckItemGet05()

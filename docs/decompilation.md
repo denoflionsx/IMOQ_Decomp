@@ -2386,6 +2386,15 @@ and sounds. Relative source-line spacing still differs. Only debug sections
 change. Both type-order subsequences decrease by two, with retail-position
 counts and declaration mappings unchanged.
 
+`BOOK::PadControl03`, `PadControl04` and `PadControl05` use the same
+short countdown branch as their matched siblings. They reproduce all forty-nine,
+fifty-three and forty-two retail row addresses respectively, preserving character/
+enemy filtering, scrolling, subwindow state and input handling. All seven
+selection handlers now reproduce 208 retail row addresses. Relative source-line
+spacing still differs. Only debug sections change. Both type-order subsequences
+increase by one and both retail-position counts decrease by one; declaration
+mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
