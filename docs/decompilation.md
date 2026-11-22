@@ -3915,6 +3915,13 @@ local remains inside the modulo guard, and the counter reset remains after
 the smoke call. Only the raw line-table section changes. All 75 compiler-only
 functions remain exact, and other debug comparison metrics remain unchanged.
 
+`ccBoss03LeafExplode::Init` reproduces all 10 retail row addresses with
+separate base-alpha and alpha assignments to `0.8f`, in retail store order.
+The chained assignment omits the second store's row. All 75 compiler-only
+functions, instructions, data, relocations, and raw symbol entries remain
+exact; only line tables and one compiler-private number change. Other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

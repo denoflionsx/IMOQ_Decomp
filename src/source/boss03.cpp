@@ -2802,7 +2802,8 @@ ccBoss03LeafExplode::~ccBoss03LeafExplode()
 
 void ccBoss03LeafExplode::Init()
 {
-    m_stEff.alpha = m_stEff.baseAlpha = 0.8f;
+    m_stEff.baseAlpha = 0.8f;
+    m_stEff.alpha = 0.8f;
     m_stEff.alphaSpd = -0.05f;
     m_stEff.scaleMax = 60.0f;
     m_stEff.scaleSpd = 5.0f;
