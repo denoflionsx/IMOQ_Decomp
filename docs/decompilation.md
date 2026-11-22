@@ -2678,6 +2678,12 @@ their guards. All twenty-five retail row addresses match, preserving random
 call order, area validation, stopping and pattern changes. Relative source-line
 spacing still differs; native sections remain unchanged.
 
+`ccBossEffEnergyGrow2::Draw` keeps its pitch and yaw wrap assignments
+with their guards. All thirty-one retail row addresses match, preserving
+fade-state handling, both photon effects, shock-animation drawing and axis
+update order. Relative source-line spacing still differs; only line-table
+sections change.
+
 Both `ccPiLimit` overloads keep the two independent angle-wrap assignments
 with their guards on consecutive lines. Their nine retail row addresses and
 relative source lines match, preserving the original floating-point constants.

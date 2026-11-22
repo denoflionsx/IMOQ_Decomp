@@ -6450,14 +6450,10 @@ void ccBossEffEnergyGrow2::Draw()
         }
 
         m_dirc[1] += 0.17453294f;
-        if (m_dirc[1] > 3.1415927f) {
-            m_dirc[1] -= 6.2831855f;
-        }
+        if (m_dirc[1] > 3.1415927f) { m_dirc[1] -= 6.2831855f; }
 
         m_dirc[2] += 1.0471976f;
-        if (m_dirc[2] > 3.1415927f) {
-            m_dirc[2] -= 6.2831855f;
-        }
+        if (m_dirc[2] > 3.1415927f) { m_dirc[2] -= 6.2831855f; }
         break;
     }
 }
