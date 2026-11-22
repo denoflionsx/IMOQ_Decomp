@@ -1497,7 +1497,7 @@ void ccBoss08_b::_EntryElement()
     tbl = m_elementTbl;
     d = ccRandF(3.1415927f);
     ccTransPosW2P(tposP, targetPos);
-    for (i = 0; i < 16; tbl++, i++) {
+    for (i = 0; i < 16; i++) {
         if (tbl->status == 0) {
             tbl->status = 1;
             ZERO_VECTOR(offset);
@@ -1522,6 +1522,7 @@ void ccBoss08_b::_EntryElement()
             tbl->count = 0;
             break;
         }
+        tbl++;
     }
 }
 
