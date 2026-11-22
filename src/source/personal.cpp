@@ -8777,19 +8777,12 @@ char* getAttributeStr(int atype, int sw)
     char* result;
 
     i = atype;
-    if (i < 2) {
-        i = 0;
-    }
-    else if (i > 7) {
-        i = 1;
-    }
+    if (i < 2) i = 0;
+    else if (i > 7) i = 1;
 
-    if (sw) {
-        result = attributeStrTbl2[i];
-    }
-    else {
+    if (sw) result = attributeStrTbl2[i];
+    else
         result = attributeStrTbl[i];
-    }
 
     return result;
 }

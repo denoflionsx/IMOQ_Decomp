@@ -2787,6 +2787,13 @@ layer restoration and the unconditional counter/flag reset. Relative source-
 line spacing still differs. Only the raw object's `.line` section changes;
 all other top-level debug comparison metrics remain unchanged.
 
+`getAttributeStr` keeps each index clamp with its guard and selects the
+second attribute-string table with a short guarded assignment, leaving the
+first-table alternative unbraced. All six retail row addresses match,
+preserving the recorded `i` and `result`, both table lookups and the original
+index ranges. Relative source-line spacing still differs. Native sections
+remain unchanged; type metrics and declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
