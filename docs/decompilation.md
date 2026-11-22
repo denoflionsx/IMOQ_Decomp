@@ -2300,6 +2300,15 @@ and window-state handling are unchanged. Each reproduces all twenty-one retail
 row addresses; relative source-line spacing still differs. Only debug sections
 change and all other comparison metrics remain unchanged.
 
+`ccPucciguso::Main` uses `SetTransparencyOf` in both visibility branches
+and keeps its positive collision-distance adjustment with its guard. All
+seventy-three retail row addresses match, preserving vectors, collision APIs,
+player synchronization, camera updates and animation order. Relative source-line
+spacing still differs. Native sections and symbol entries remain unchanged;
+four private constant names are renumbered and data verification passes. Both
+retail-position type counts decrease by one, with type-order subsequences
+and declaration mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

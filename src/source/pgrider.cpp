@@ -412,9 +412,7 @@ void ccPucciguso::Main()
         dd = ccHitCheckLM2(ap, bp, 0x40000001);
         if (dd != -1.0f) {
             dd -= bodyHit.radius;
-            if (dd > 0.0f) {
-                dd *= 0.5f;
-            }
+            if (dd > 0.0f) dd *= 0.5f;
 
             sceVu0SubVector(ap, hp1, pos);
             ap[2] = 0.0f;
@@ -451,11 +449,10 @@ void ccPucciguso::Main()
     AnimCtrl();
     sceVu0CopyVector(plw.camPos, activeCamPtr->pos);
     if (lostHeadFlag) {
-        transparency = 0.0f;
-        setTransparency = 0.0f;
+        SetTransparencyOf(this, 0.0f);
     }
     else {
-        setTransparency = transparency = cloak;
+        SetTransparencyOf(this, cloak);
     }
 
     Draw();
