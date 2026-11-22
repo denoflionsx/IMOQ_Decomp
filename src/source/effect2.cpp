@@ -4480,13 +4480,10 @@ void ccLightBallElement::Init(float* pos, short attr)
 
     sceVu0CopyVector(m_pos, pos);
     sceVu0CopyVector(m_sp, pos);
-    if (attr >= 8) {
+    if (attr >= 8)
         tex = 0x1F;
-    }
     else {
-        if (attr < 0) {
-            attr = 0;
-        }
+        if (attr < 0) { attr = 0; }
 
         tex = attr + 0x6D;
     }

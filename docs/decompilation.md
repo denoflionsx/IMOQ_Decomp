@@ -1651,6 +1651,13 @@ wrap with their guards. All twenty-six retail row addresses match, preserving
 handling. Relative source-line spacing still differs; native sections remain
 unchanged.
 
+`ccLightBallElement::Init` leaves the default-texture assignment
+unbraced and keeps its negative-attribute clamp with the guard. All sixteen
+retail row addresses match, preserving texture IDs, `tex`, `gen` and `ff`,
+position synchronization and generator setup. Relative source-line spacing
+still differs; native sections remain unchanged. The full-definition ordered
+subsequence and the type-entry exact-index count each gain one.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
