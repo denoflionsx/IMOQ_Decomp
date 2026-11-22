@@ -1843,6 +1843,11 @@ loop. Its four retail row addresses remain, with one extra row at the delete
 operation, down from two. The local index and base destructor are preserved;
 only line-table sections change.
 
+`EVENTAREA06::~EVENTAREA06` uses the same two-line deletion loop as area
+one. Its four retail row addresses remain, with one extra row at the cloud
+delete, down from two. All 25 cloud destructions, the local index and base
+destruction are preserved; only line-table sections change.
+
 Retail's `FIREFLY2` destructor contains nine copies of its recursive body before
 the remaining destructor call, as depth 8 produces (`smart` gives two), without an
 explicit `inline` on its definition.
