@@ -889,19 +889,11 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
     syncPos = 0;
     syncPos2 = 0;
     syncSW = 0;
-    if (p) {
-        gRate = param->pGenRate / 30.0f;
-    }
-    else {
-        gRate = 0.0f;
-    }
+    if (p) gRate = param->pGenRate / 30.0f;
+    else gRate = 0.0f;
 
-    if (gRate < 1.0f) {
-        gRateCnt = 1.0f - gRate;
-    }
-    else {
-        gRateCnt = 0.0f;
-    }
+    if (gRate < 1.0f) gRateCnt = 1.0f - gRate;
+    else gRateCnt = 0.0f;
 
     syncPosType = 0;
     syncPosType2 = 0;
@@ -926,8 +918,8 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
                 break;
             }
 
-            if (f == 0 && param->ffNum[i] != -1) {
-                f = &particleForceFieldTbl[param->ffNum[i]];
+            if (f == 0) {
+                if (param->ffNum[i] != -1) { f = &particleForceFieldTbl[param->ffNum[i]]; }
             }
 
             if (f) {
@@ -944,9 +936,7 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
         pLife = param->pLife;
     }
     else {
-        for (i = 0; i < 4; i++) {
-            ff[i] = 0;
-        }
+        for (i = 0; i < 4; i++) { ff[i] = 0; }
 
         gSyncFlag = 0;
         pSyncFlag = 0;
@@ -1266,13 +1256,9 @@ void ccParticleGenerator::Main()
     }
 
     if (killFlag > 1 || (syncSW && !*syncSW) || (gLife != -1 && gAge >= gLife)) {
-        if (killFlag < 2) {
-            ParticleKill();
-        }
+        if (killFlag < 2) { ParticleKill(); }
 
-        if (pCnt <= 0) {
-            endFlag = 1;
-        }
+        if (pCnt <= 0) { endFlag = 1; }
     }
     else {
         a = gRateCnt;
@@ -1282,9 +1268,7 @@ void ccParticleGenerator::Main()
         case 0:
             if (a != b) {
                 b -= a;
-                for (a = 0; a < b; a++) {
-                    Generate();
-                }
+                for (a = 0; a < b; a++) { Generate(); }
             }
             break;
         case 1:
@@ -1292,16 +1276,14 @@ void ccParticleGenerator::Main()
             break;
         case 2:
             if (pNum == 0) {
-                for (a = 0; a < param->pGenRate; a++) {
-                    Generate();
-                }
+                for (a = 0; a < param->pGenRate; a++) { Generate(); }
             }
             break;
         }
     }
 
-    if (param->gLife != -1 && gAge >= 0) {
-        gAge++;
+    if (param->gLife != -1) {
+        if (gAge >= 0) { gAge++; }
     }
 }
 
@@ -1988,21 +1970,18 @@ void ccParticle::MainStr()
 
     if (killFlag) {
         if (gene->killFlag == 2) {
-            if (fadeFlag == 3) {
-                age = lifeTime;
-            }
-            else {
-                fadeFlag = 2;
-            }
-        }
-        else if (gene->killFlag == 3) {
+            if (fadeFlag == 3) age = lifeTime;
+            else fadeFlag = 2;
+        } else if (gene->killFlag == 3) {
             age = lifeTime;
             fadeFlag = 3;
         }
     }
 
-    if (!(age < lifeTime) && fadeFlag == 3) {
-        endFlag = 1;
+    if (!(age < lifeTime)) {
+        if (fadeFlag == 3) {
+            endFlag = 1;
+        }
     }
 
     if (endFlag == 1) {
@@ -2038,9 +2017,11 @@ void ccParticle::MainStr()
 
     if (gene) {
         for (i = 0; i < 4; i++) {
-            if (gene->ff[i] && gene->ff[i]->Calc(this)) {
-                lifeTime = -1;
-                fadeFlag = 2;
+            if (gene->ff[i]) {
+                if (gene->ff[i]->Calc(this)) {
+                    lifeTime = -1;
+                    fadeFlag = 2;
+                }
             }
         }
     }
@@ -2052,9 +2033,7 @@ void ccParticle::MainStr()
         tex->scaleX = scale[0];
         tex->scaleY = scale[1];
         sceVu0AddVector(s->tt, pos, offset);
-        if (syncFlag && gene) {
-            sceVu0AddVector(s->tt, s->tt, gene->pos);
-        }
+        if (syncFlag && gene) { sceVu0AddVector(s->tt, s->tt, gene->pos); }
 
         sceVu0CopyVector(tex->pos, s->tt);
         if (dispSW) {
@@ -2065,9 +2044,7 @@ void ccParticle::MainStr()
 
     if (clump) {
         sceVu0AddVector(s->tt, pos, offset);
-        if (syncFlag && gene) {
-            sceVu0AddVector(s->tt, s->tt, gene->pos);
-        }
+        if (syncFlag && gene) { sceVu0AddVector(s->tt, s->tt, gene->pos); }
 
         clump->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
         if (dispSW) {
@@ -2078,14 +2055,10 @@ void ccParticle::MainStr()
 
     if (anm) {
         sceVu0AddVector(s->tt, pos, offset);
-        if (syncFlag && gene) {
-            sceVu0AddVector(s->tt, s->tt, gene->pos);
-        }
+        if (syncFlag && gene) { sceVu0AddVector(s->tt, s->tt, gene->pos); }
 
         anm->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
-        if (!endFlag) {
-            endFlag = anm->AnimateForward() ? 1 : 0;
-        }
+        if (!endFlag) { endFlag = anm->AnimateForward() ? 1 : 0; }
 
         if (dispSW) {
             anm->localtp = transparency * (color / 2048.0f);
@@ -2101,16 +2074,12 @@ void ccParticle::MainStr()
         }
     }
 
-    if (tex && !endFlag) {
-        if (anmType == 2 || anmType == 3) {
+    if (tex) {
+        if (!endFlag && (anmType == 2 || anmType == 3)) {
             anmPat++;
             if (!(anmPat < tex->patNum)) {
-                if (anmType == 3) {
-                    anmPat = 0;
-                }
-                else {
-                    endFlag = 1;
-                }
+                if (anmType == 3) anmPat = 0;
+                else endFlag = 1;
             }
         }
     }
@@ -2187,27 +2156,32 @@ void ccParticleCtrl::FreeParticleCtrl()
     ccParticleGenerator* gp;
     ccParticleGenerator* gpNext;
 
-    for (gp = gTop; gp; gp = gpNext) {
+    gp = gTop;
+    while (gp) {
         gpNext = gp->next;
         DelGenerator(gp);
         delete gp;
+        gp = gpNext;
     }
 
-    for (p2 = pWork, i = 0; i < pMax; i++, p2++) {
-        if (pWork[i].texID != -1 && p2->pChar) {
-            switch (p2->style) {
-            case 0:
-                delete p2->pChar;
-                break;
-            case 1:
-                delete (ccClump*)p2->pChar;
-                break;
-            case 2:
-                delete (ccAnm*)p2->pChar;
-                break;
-            }
+    p2 = pWork;
+    for (i = 0; i < pMax; i++, p2++) {
+        if (pWork[i].texID != -1) {
+            if (p2->pChar) {
+                switch (p2->style) {
+                case 0:
+                    delete p2->pChar;
+                    break;
+                case 1:
+                    delete (ccClump*)p2->pChar;
+                    break;
+                case 2:
+                    delete (ccAnm*)p2->pChar;
+                    break;
+                }
 
-            p2->pChar = 0;
+                p2->pChar = 0;
+            }
         }
     }
 }
@@ -2268,37 +2242,31 @@ void ccParticleCtrl::Main()
     ccParticle* p2;
     ccLayer* alp;
 
-    for (gp = gTop; gp; gp = gpNext) {
+    gp = gTop;
+    while (gp) {
         gp->Main();
         gpNext = gp->next;
         if (gp->endFlag) {
             DelGenerator(gp);
             delete gp;
         }
+
+        gp = gpNext;
     }
 
     alp = ccLayer::GetActive();
-    for (p2 = pWork, i = 0; i < pMax; i++, p2++) {
+    p2 = pWork;
+    for (i = 0; i < pMax; i++, p2++) {
         if (p2->texID != -1) {
-            if (p2->layer) {
-                ccLayer::active = p2->layer;
-            }
-            else {
-                ccLayer::active = worldman->effLayer;
-            }
+            if (p2->layer) ccLayer::active = p2->layer;
+            else ccLayer::active = worldman->effLayer;
 
-            if (p2->strFlag) {
-                p2->MainStr();
-            }
-            else {
-                p2->Main();
-            }
+            if (p2->strFlag) p2->MainStr();
+            else p2->Main();
 
             // Finished this frame
             if (p2->texID == -1) {
-                if (p2->gene) {
-                    p2->gene->pCnt--;
-                }
+                if (p2->gene) { p2->gene->pCnt--; }
 
                 pNum--;
             }

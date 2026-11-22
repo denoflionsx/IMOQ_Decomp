@@ -1648,6 +1648,40 @@ the five-generator loop, the slot reset and the effect end flag. Relative
 source-line spacing still differs. In all five particle functions, instructions,
 data, function records and type-order counts are unchanged.
 
+`ccParticleCtrl::FreeParticleCtrl` walks the generator list with a `while`
+loop that assigns `gp` before it and advances to `gpNext` at the end of the
+body. The particle loop assigns `p2` before the `for` and tests the texture ID
+and model pointer in nested guards. All twenty-five retail row addresses match,
+preserving generator deletion and the three model-type deletions.
+
+`ccParticleCtrl::Main` uses the same generator `while` loop and `p2`
+assignment. Its layer and `Main`/`MainStr` selections are unbraced two-line
+branches, and the generator count decrement shares its guard's row. All
+twenty-six retail row addresses match, preserving the layer save and restore,
+generator cleanup and particle counters.
+
+`ccParticleGenerator::Main` keeps its kill call, end flag, age increment and
+both single-call generation loops with their guards. The age increment tests
+the generator lifetime and age in nested guards. All forty-four retail row
+addresses match, preserving synchronization, matrix setup, rate accumulation
+and the three generation types.
+
+`ccParticleGenerator::ccParticleGenerator` uses unbraced two-line branches for
+its rate and rate-counter defaults and keeps the force-field reset loop on one
+line. A table force field is chosen in a nested guard after the explicit field
+test. All sixty-seven retail row addresses match, preserving the explicit field
+switch, force-field allocation and field defaults.
+
+`ccParticle::MainStr` joins the generator kill-mode `} else if`, uses unbraced
+two-line branches for the fade and pattern-end selections, and keeps the three
+synchronized position offsets and the animation end flag with their guards.
+The age, force-field and pattern tests use nested guards. All ninety-two retail
+row addresses match, preserving the model selection, drawing and fade states.
+Relative source-line spacing still differs in these five functions. Instructions,
+data and function records are unchanged; one more type entry and full definition
+in `particle.cpp` retain their original indices, and type-order subsequences
+are unchanged.
+
 `SaveData_control::SlotStateData` keeps its slot-zero mode assignment
 with the guard. All forty-five retail row addresses match, preserving mode
 selection, dialog resets, sound and save-system call order, and both local
