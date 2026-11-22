@@ -2901,6 +2901,17 @@ preserving the 40-entry scan, first-match exit, defaults and important-item
 direct lookup. Relative source-line spacing still differs. Native sections
 remain unchanged; all other top-level debug metrics remain unchanged.
 
+`ccSaveData::DelItem` and `DelPlItem` advance `il` at the end of the loop
+body, leaving `i++` in the header as their matched lookup siblings do. The
+important-item path in `DelItem` loads its count into `n0` before a separate
+`n0 -= n`; retail starts rows at the load (+0x14) and subtraction (+0x20).
+All 22 and 14 retail row addresses match respectively, preserving the lower
+clamp, signed quantity comparisons, partial subtraction, full slot clearing
+and first-match exit. Relative source-line spacing still differs. Native
+sections remain unchanged. Both type-order subsequences decrease by two and
+both retail-position type counts decrease by one; other type metrics and
+declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

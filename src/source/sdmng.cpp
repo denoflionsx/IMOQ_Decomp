@@ -2375,7 +2375,8 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
     int i;
 
     if (pid == 0 && ca == 15) {
-        n0 = impItemList[iid] - n;
+        n0 = impItemList[iid];
+        n0 -= n;
         if (n0 < 0) {
             n0 = 0;
         }
@@ -2384,7 +2385,7 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
     }
     else {
         il = itemList[pid];
-        for (i = 0; i < 40; il++, i++) {
+        for (i = 0; i < 40; i++) {
             if (il->id == iid && il->category == ca) {
                 if (il->num > n) {
                     il->num -= n;
@@ -2396,6 +2397,8 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
                 }
                 break;
             }
+
+            il++;
         }
     }
 }
@@ -2472,7 +2475,7 @@ void ccSaveData::DelPlItem(int ca, int iid, int n)
     int i;
 
     il = plItemList;
-    for (i = 0; i < 99; il++, i++) {
+    for (i = 0; i < 99; i++) {
         if (il->id == iid && il->category == ca) {
             if (il->num > n) {
                 il->num -= n;
@@ -2484,6 +2487,8 @@ void ccSaveData::DelPlItem(int ca, int iid, int n)
             }
             break;
         }
+
+        il++;
     }
 }
 
