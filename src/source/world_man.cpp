@@ -3724,10 +3724,12 @@ int ccCheckEventAreaNum(int A, int B, int C)
     wB = worldman->GetWordParamPtr(B);
     wC = worldman->GetWordParamPtr(C);
     for (i = 0; i < eventAreaInfoNum; i++) {
-        if (eventAreaInfo[i].wordA && eventAreaInfo[i].server == game->GetServer() && strcmp(eventAreaInfo[i].wordA, wA->word) == 0
-            && strcmp(eventAreaInfo[i].wordB, wB->word) == 0 && strcmp(eventAreaInfo[i].wordC, wC->word) == 0) {
-            ret = eventAreaInfo[i].code;
-            return ret;
+        if (eventAreaInfo[i].wordA) {
+            if (eventAreaInfo[i].server == game->GetServer() && strcmp(eventAreaInfo[i].wordA, wA->word) == 0
+                && strcmp(eventAreaInfo[i].wordB, wB->word) == 0 && strcmp(eventAreaInfo[i].wordC, wC->word) == 0) {
+                ret = eventAreaInfo[i].code;
+                return ret;
+            }
         }
     }
 

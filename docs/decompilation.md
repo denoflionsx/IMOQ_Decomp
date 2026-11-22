@@ -3820,6 +3820,12 @@ the non-event branch structure. All 74 compiler-only functions, instructions,
 data, relocations, and raw symbol entries remain exact; five compiler-private
 numbers change. Other debug comparison metrics remain unchanged.
 
+`ccCheckEventAreaNum` reproduces all 13 retail row addresses with the
+word-presence guard enclosing the server and three string comparisons.
+Short-circuit lookup order is unchanged. All 74 compiler-only functions,
+instructions, data, relocations, and raw symbol entries remain exact; one
+compiler-private number changes. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
