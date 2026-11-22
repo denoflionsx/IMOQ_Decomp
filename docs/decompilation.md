@@ -1579,6 +1579,12 @@ fades, the distinct `alpha` and `ld->alpha` accesses, stream checks and mask
 packet setup. Relative source-line spacing still differs; only line-table
 sections change.
 
+`startParticleEffect2` keeps the generator kill-flag assignment with its
+validation guard. All eighteen retail row addresses match, preserving the
+synchronization APIs, vector-copy path, switch pointer and generator insertion
+order. Relative source-line spacing still differs; only line-table sections
+change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

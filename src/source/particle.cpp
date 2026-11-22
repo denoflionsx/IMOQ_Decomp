@@ -2816,9 +2816,7 @@ void startParticleEffect2(sceVu0FVECTOR* s, sceVu0FVECTOR* e, int num, int* sw)
                 sceVu0CopyVector(gp->pos2, *e);
             }
 
-            if (!ccCheckParticleGenerator(gp)) {
-                gp->killFlag = 1;
-            }
+            if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
 
             ccParticleCtrlAddGenerator(gp);
         }
