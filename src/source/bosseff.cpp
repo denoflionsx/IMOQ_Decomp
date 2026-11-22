@@ -4305,17 +4305,15 @@ ccBossEffBrightMagicSquare::~ccBossEffBrightMagicSquare()
 
     m = m_tblNum;
     foton = m_tbl;
-    for (i = 0; i < m; foton++, i++) {
+    for (i = 0; i < m; i++) {
         delete foton->foton;
+        foton++;
     }
 
     foton = m_tbl;
-    if (m > 1) {
-        delete[] foton;
-    }
-    else {
+    if (m > 1) delete[] foton;
+    else
         delete foton;
-    }
 }
 
 void ccBossEffBrightMagicSquare::Draw()

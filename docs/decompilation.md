@@ -2725,6 +2725,15 @@ verification passes. Both type-order subsequences increase by two, both
 retail-position counts decrease by five, and the variable-owned type subsequence
 decreases by two; declaration mappings remain unchanged.
 
+`ccBossEffBrightMagicSquare::~ccBossEffBrightMagicSquare` advances
+`foton` at the end of the loop body and leaves `i++` as the loop increment,
+as the matched afterimage loop does. Its array delete shares the size guard
+and the scalar-delete alternative is unbraced. All twelve retail row addresses
+match, preserving pointer/index order, per-effect cleanup, the allocation-form
+choice and base destruction. Relative source-line spacing still differs.
+Native sections remain unchanged. The full-definition type-order subsequence
+decreases by one, with other type metrics and declaration mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
