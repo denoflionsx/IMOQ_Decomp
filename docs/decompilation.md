@@ -1547,6 +1547,11 @@ with their guards. All twenty-five retail row addresses match, preserving
 effect lifetimes, random call order, counter advancement and layer order.
 Relative source-line spacing still differs; only line-table sections change.
 
+`ccBoss02::Pattern02` keeps the negative camera-relative direction
+assignment with its random-choice guard. All twenty retail row addresses match,
+preserving the alternate offset, local records, speed and range handling.
+Relative source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

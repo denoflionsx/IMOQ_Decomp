@@ -1247,9 +1247,7 @@ void ccBoss02::Pattern02()
         Rand = ccRand() % 2 != 0;
         cameraGetRot(tp, camID);
         dd = tp[2];
-        if (Rand == 1) {
-            moveDirc = dd - 1.0471976f;
-        }
+        if (Rand == 1) { moveDirc = dd - 1.0471976f; }
         else {
             moveDirc = 1.0471976f + dd;
         }
