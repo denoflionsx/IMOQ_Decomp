@@ -6328,6 +6328,14 @@ sections change.
 branch. All 37 retail row addresses match, preserving fade transitions, the
 command-entry fallback, blur callback restoration and facing update. Relative
 source-line spacing still differs; only line-table sections change.
+`ccBoss06::ExecPatternIndex` writes the stop-time and target-selection branches as
+two-line single-statement `if`/`else` bodies, as `ccBoss07::ExecPatternIndex` does, so
+the jumps over each `else` share the preceding statement's row (none at +0x184 or
++0x584), and keeps the case-1 action calls on the `if` and `else` lines (one row at
++0x240, none at +0x264 or +0x28c). All 70 retail row addresses match.
+`ccBoss06::OnThinkLightBall` sets both far fade distances of its light on one line (no
+row at +0x200) and keeps its three angle wraps on their guard lines (none at +0x4d0,
++0x674 or +0x6a8). All 114 retail row addresses match.
 `ccBoss03::OnThinkWave` uses two-line single-statement branches for its
 initial and frame-30 sound calls, as in the matched boss-four wave routines.
 All 26 retail row addresses match, preserving animation setup, frame-25 damage,

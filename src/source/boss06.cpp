@@ -276,12 +276,10 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
         }
 
         SetStopTime(st);
-        if (CheckEpitaph()) {
+        if (CheckEpitaph())
             ChangeAction(12, 3, 1);
-        }
-        else {
+        else
             ChangeAction(0, 1, 1);
-        }
         break;
     case 14:
         ChangeAction(3, 3, 1);
@@ -293,12 +291,8 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
         ChangeAction(6, 3, 1);
         break;
     case 1:
-        if (CheckEpitaph()) {
-            ChangeAction(13, 3, 1);
-        }
-        else {
-            ChangeAction(4, 3, 1);
-        }
+        if (CheckEpitaph()) ChangeAction(13, 3, 1);
+        else ChangeAction(4, 3, 1);
         break;
     case 9:
     case 11:
@@ -351,12 +345,10 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
         }
         else {
             id = patTbl[index++];
-            if (pattern == 9) {
+            if (pattern == 9)
                 target = targetChar;
-            }
-            else {
+            else
                 target = this;
-            }
 
             ccItemSkillRequest(this, target, id, 1);
             ExecPattern(2, -2, 0, 0);
@@ -902,8 +894,7 @@ void ccBoss06::OnThinkLightBall()
         ccSetColor(light->color, 0xFFFFFF, 1.0f);
         light->intensity = 1.0f;
         light->farDownStart = 0.0f;
-        light->farDownEnd = 500.0f;
-        light->farDownEnd2 = 250000.0f;
+        light->farDownEnd = 500.0f; light->farDownEnd2 = 250000.0f;
         cc3d->lightGrp.AddGrp(light);
         m_light = light;
         m_lightRot = ccRandF(3.1415927f);
@@ -939,9 +930,7 @@ void ccBoss06::OnThinkLightBall()
             p[2] = 300.0f;
             rotZ = m_lightRot;
             rotZ += 0.20943952f;
-            if (rotZ > 3.1415927f) {
-                rotZ -= 6.2831855f;
-            }
+            if (rotZ > 3.1415927f) rotZ -= 6.2831855f;
 
             m_lightRot = rotZ;
             ClearVector(offset);
@@ -971,13 +960,8 @@ void ccBoss06::OnThinkLightBall()
         tan = atan2f(550.0f, targetDist);
         ClearVector(v);
         sceVu0UnitMatrix(mat);
-        if (tan < -3.1415927f) {
-            tan += 6.2831855f;
-        }
-
-        if (tan > 3.1415927f) {
-            tan -= 6.2831855f;
-        }
+        if (tan < -3.1415927f) tan += 6.2831855f;
+        if (tan > 3.1415927f) tan -= 6.2831855f;
 
         v[0] = m_ballSpeed;
         sceVu0RotMatrixY(mat, mat, tan);
