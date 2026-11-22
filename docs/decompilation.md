@@ -3596,6 +3596,12 @@ the table pointer advanced at the end of the loop body and the verified
 cuddled status branch. Only the raw line table changes; instructions, data,
 function attributes, and other debug comparison metrics remain unchanged.
 
+`ccBossEffRockTower::Draw` reproduces all 46 retail row addresses with the
+transparency load and fade subtraction in separate statements and a short
+completion guard. Only debug sections change. Type-entry and full-definition
+LCS each decrease by one to 9,794 and 9,764; instructions, data, function
+attributes, and other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

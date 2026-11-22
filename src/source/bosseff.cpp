@@ -4511,7 +4511,8 @@ void ccBossEffRockTower::Draw()
             bAllEnd = 0;
             break;
         case 2:
-            t = tbl->transparency - 0.06666667f;
+            t = tbl->transparency;
+            t -= 0.06666667f;
             if (t < 0.0f) {
                 t = 0.0f;
                 tbl->status++;
@@ -4529,9 +4530,7 @@ void ccBossEffRockTower::Draw()
         ccSeOnNote(56, (abs(ccRand()) & 7) + 60);
     }
 
-    if (bAllEnd) {
-        m_bEnabled = 0;
-    }
+    if (bAllEnd) m_bEnabled = 0;
 }
 
 // FAKEMATCH. The original interface for the x81 clump names is unknown.
