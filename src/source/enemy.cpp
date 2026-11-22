@@ -442,9 +442,7 @@ unsigned char ccEnemy::affectEnemy()
     case 7:
     case 9:
         nhp += afp;
-        if (nhp > mhp) {
-            nhp = mhp;
-        }
+        if (nhp > mhp) nhp = mhp;
 
         sceVu0CopyVector(dpos, pos);
         ccEntryFlyFontNew(20, afp, dpos, this, 1.0f, 1.0f);
@@ -456,21 +454,20 @@ unsigned char ccEnemy::affectEnemy()
         ccHitMarkDisp(this, GetAffectPerson());
         if (afp >= 0) {
             afc = GetAffectPerson();
-            if ((afc->base->type & 4) && !((ccSpcChar*)afc)->partyFlag) {
-                afp = 0;
+            if (afc->base->type & 4) {
+                if (!((ccSpcChar*)afc)->partyFlag) {
+                    afp = 0;
+                }
             }
 
             if (virusFlag) {
-                nhp -= afp / 10;
-                if (nhp < mhp / 2) {
-                    nhp = mhp / 2;
-                }
+                afp = (short)((int)afp / 10);
+                nhp -= afp;
+                if (nhp < mhp / 2) nhp = mhp / 2;
             }
             else {
                 nhp -= afp;
-                if (nhp < 0) {
-                    nhp = 0;
-                }
+                if (nhp < 0) nhp = 0;
             }
         }
 
@@ -478,18 +475,14 @@ unsigned char ccEnemy::affectEnemy()
         break;
     case 10:
         nsp += afp;
-        if (nsp > msp) {
-            nsp = msp;
-        }
+        if (nsp > msp) nsp = msp;
 
         sceVu0CopyVector(dpos, pos);
         ccEntryFlyFontNew(5, afp, dpos, this, 1.0f, 1.0f);
         break;
     case 4:
         nsp -= afp;
-        if (nsp < 0) {
-            nsp = 0;
-        }
+        if (nsp < 0) nsp = 0;
 
         sceVu0CopyVector(dpos, pos);
         ccEntryFlyFontNew(3, afp, dpos, this, 1.0f, 1.0f);

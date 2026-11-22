@@ -3335,6 +3335,17 @@ The recovered `lspf` uses also retain its retail record without the old
 spacing still differs. Only raw debug sections change; all other top-level
 debug metrics remain unchanged.
 
+`ccEnemy::affectEnemy` nests its party-flag check under the attacker type
+gate and uses short guards for five HP/SP clamps. Virus damage promotes
+`afp` to `int`, divides by ten, narrows back to `short`, then subtracts it
+from HP. This restores the separate +0x1e0 subtraction row while retaining
+retail's input/output sign-extension pairs; `afp /= 10` removes those pairs.
+All 60 retail row addresses match, preserving damage/recovery limits,
+party exclusions, revival and resistance effects. Relative source-line
+spacing still differs. Native sections and symbol entries remain unchanged;
+three private constants are renumbered, and data verification passes. All
+other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
