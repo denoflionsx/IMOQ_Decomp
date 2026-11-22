@@ -6811,6 +6811,19 @@ area-validity test remain unchanged; relative source-line spacing still differs.
 All 40 retail row addresses match, preserving all four attack states and cleanup
 order. Relative source-line spacing still differs; only line-table sections change
 in the compiler object.
+`ccBoss07::OnThinkDrain` switches to its third defence mode through `SetDefMode(2)`,
+whose inlined store and parameter load share retail's row at +0x3c, and stores `HP` and
+`maxHP` in separate statements, as retail's rows at +0x6c and +0x74 show. Its aura
+disable stays on the guard line (no row at +0x10c). All 12 retail row addresses match.
+`ccBoss07::OnThinkTransfer` toggles the defence mode through `SetDefMode(1)` and
+`SetDefMode(0)`, each a single retail row (+0x374 and +0x410) with none at the inlined
+parameter loads, and tests the transfer quake's count and state in nested `if`s
+(rows at +0x28c and +0x29c). All 60 retail row addresses match.
+`ccBoss07::ExecPatternIndex` writes the stop-time and target-selection branches as
+two-line single-statement `if`/`else` bodies, so the jumps over each `else` share the
+preceding statement's row (none at +0x280 or +0x5fc), and keeps the case-1 action calls
+on the `if` and `else` lines (one row at +0x2b8, none at +0x2dc or +0x304). All 72
+retail row addresses match.
 `ccBoss03::OnThinkDash` uses the same short sound-call layout and reproduces
 all 25 retail row addresses. Its state fallthrough, after-image entry and
 movement calculations remain unchanged; relative source-line spacing differs.

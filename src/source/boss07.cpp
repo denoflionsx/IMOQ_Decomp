@@ -241,20 +241,14 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
         }
 
         SetStopTime(st);
-        if (CheckEpitaph()) {
+        if (CheckEpitaph())
             ChangeAction(12, 3, 4);
-        }
-        else {
+        else
             ChangeAction(0, 1, 4);
-        }
         break;
     case 1:
-        if (!CheckEpitaph()) {
-            ChangeAction(4, 3, 4);
-        }
-        else {
-            ChangeAction(13, 3, 4);
-        }
+        if (!CheckEpitaph()) ChangeAction(4, 3, 4);
+        else ChangeAction(13, 3, 4);
         break;
     case 9:
     case 11:
@@ -307,12 +301,10 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
         }
         else {
             id = patTbl[index++];
-            if (pattern == 9) {
+            if (pattern == 9)
                 target = targetChar;
-            }
-            else {
+            else
                 target = this;
-            }
 
             ccItemSkillRequest(this, target, id, 1);
             ExecPattern(2, -2, 0, 0);
@@ -576,14 +568,12 @@ void ccBoss07::OnThinkDrain()
 {
     cheatHP = 0;
     ChangeAction(12, 3, 4);
-    m_defMode = 2;
-    SetBaseParam(ccGetBossParam(6), &param);
-    maxHP = HP = 7000;
+    SetDefMode(2);
+    HP = 7000;
+    maxHP = 7000;
     SetPatternMode(2);
     moveSpd = 0.0f;
-    if (m_effAura) {
-        m_effAura->m_bEnabled = 0;
-    }
+    if (m_effAura) m_effAura->m_bEnabled = 0;
 
     m_effAura = 0;
 }
@@ -1067,14 +1057,6 @@ inline void OpenTransferMenu(ccMenuCtrl* m)
     m->firstTime = 1;
 }
 
-inline void SetDefParam(ccBoss* bs, int id)
-{
-    ccBossParamData* b = ccGetBossParam(id);
-
-    bs->base = &b->base;
-    bs->param.real = b->elm;
-}
-
 void ccBoss07::OnThinkTransfer()
 {
     switch (actProccess) {
@@ -1136,15 +1118,17 @@ void ccBoss07::OnThinkTransfer()
             ccBossEffTransEffectCreate(pos);
         }
 
-        if (actCount > 45 && actProccess != 0) {
-            sceVu0FVECTOR v;
+        if (actCount > 45) {
+            if (actProccess != 0) {
+                sceVu0FVECTOR v;
 
-            v[0] = 35.0f;
-            v[1] = 15.0f;
-            v[2] = 35.0f;
-            v[3] = 1.0f;
-            if (bossCam) {
-                bossCam->QuakeCam(v);
+                v[0] = 35.0f;
+                v[1] = 15.0f;
+                v[2] = 35.0f;
+                v[3] = 1.0f;
+                if (bossCam) {
+                    bossCam->QuakeCam(v);
+                }
             }
         }
 
@@ -1158,12 +1142,10 @@ void ccBoss07::OnThinkTransfer()
 
         if (anmStatus) {
             if (m_defMode == 0) {
-                m_defMode = 1;
-                SetDefParam(this, 0x2B);
+                SetDefMode(1);
             }
             else {
-                m_defMode = 0;
-                SetDefParam(this, 0x2A);
+                SetDefMode(0);
             }
 
             EntryCmndTarget();
