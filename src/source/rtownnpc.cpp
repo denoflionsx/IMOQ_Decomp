@@ -667,11 +667,9 @@ void ccRtownPC::move()
             if (bodyHitFlag && !changeRouteFlag) {
                 if (bodyHitCnt < 40) {
                     deg -= 0.5f;
-                }
-                else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
+                } else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
                     deg += 0.5f;
-                }
-                else if (bodyHitCnt >= 120) {
+                } else if (bodyHitCnt >= 120) {
                     bodyHitCnt = 0;
                 }
             }
@@ -681,18 +679,14 @@ void ccRtownPC::move()
             if (chatCnt == 0) {
                 if (plDist < 100.0f) {
                     words = rtpcChatTbl[ccRand() & 3];
-                    if (!eventMng->puppetShow) {
-                        ccChat->OpenChat(this, words);
-                    }
+                    if (!eventMng->puppetShow) ccChat->OpenChat(this, words);
 
                     chatCnt = 1;
                 }
             }
             else {
                 chatCnt++;
-                if (chatCnt > 60) {
-                    chatCnt = 0;
-                }
+                if (chatCnt > 60) chatCnt = 0;
             }
         }
         else if (posCnt > 60) {

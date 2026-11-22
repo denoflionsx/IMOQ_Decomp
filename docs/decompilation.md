@@ -2112,6 +2112,15 @@ source-line spacing still differs. Native sections remain unchanged; the
 retail-position entry and full-definition counts each increase by one, with
 both type-order subsequences unchanged.
 
+`ccRtownPC::move` joins its two body-hit `else if` boundaries and keeps
+the guarded chat call and counter reset on one line. All sixty-two retail row
+addresses match, preserving local declarations, steering, navigation APIs,
+collision recovery and chat suppression. Its matched route helpers use the
+same navigation structure and APIs. Relative source-line spacing still differs.
+Native sections remain unchanged; the retail-position entry and full-definition
+counts each decrease by one, with both type-order subsequences and declaration
+mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
