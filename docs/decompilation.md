@@ -10801,6 +10801,12 @@ cases 0 and 3. Retail starts one row at each `SetMatrix_PosRotZYX` setup,
 offsets 0xa8 and 0x11c, and none at the `Draw` calls, 0xbc and 0x130. All
 thirteen retail row addresses match.
 
+`ccEnemyL::initELG` sets up the type-3 lights' colour and falloff in the
+file-local `InitELGLights` inline; the name is ours. Retail covers the colour
+switch and the second light loop, offsets 0x1ec through 0x284, with a single
+row, and the first loop's rows at 0x160, 0x170, 0x17c and 0x1dc stay in place.
+All twenty-seven retail row addresses match.
+
 `ccPlayer::Attack` retains the trailing integer parameter present in its retail
 mangled name, although DWARF omits it and the body does not read it. Its item
 and skill notifications pass eight arguments in registers; retain the signed

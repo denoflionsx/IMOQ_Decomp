@@ -1239,6 +1239,28 @@ inline void SetFarDown(ccOmniLight* l, float end = 1500.0f)
     l->farDownEnd2 = end * end;
 }
 
+static inline void InitELGLights(ccEnemyL* e)
+{
+    int color;
+    int i;
+
+    switch (e->elgType) {
+    case 1:
+    default:
+        color = 0x80E0FF;
+        break;
+    case 2:
+        color = 0xFF4040;
+        break;
+    }
+
+    for (i = 0; i < 2; i++) {
+        e->lgt[i]->farDownStart = 0.0f;
+        SetFarDown(e->lgt[i]);
+        e->lgt[i]->SetColor(color, 1.0f);
+    }
+}
+
 void ccEnemyL::initELG()
 {
     ccMaterialChunk* mater;
@@ -1274,21 +1296,7 @@ void ccEnemyL::initELG()
                 lgt[i] = new ccOmniLight;
             }
 
-            switch (elgType) {
-            case 1:
-            default:
-                m1 = 0x80E0FF;
-                break;
-            case 2:
-                m1 = 0xFF4040;
-                break;
-            }
-
-            for (i = 0; i < 2; i++) {
-                lgt[i]->farDownStart = 0.0f;
-                SetFarDown(lgt[i]);
-                lgt[i]->SetColor(m1, 1.0f);
-            }
+            InitELGLights(this);
         }
         break;
     }
