@@ -1830,6 +1830,11 @@ their guards. All thirteen retail row addresses match, preserving X/Z spin
 updates, comparison forms, axis order and the copied position offset.
 Relative source-line spacing still differs; only line-table sections change.
 
+`ccAddTolerance` keeps both spirit and body bounds assignments with
+their guards. All eight rows match retail addresses, columns and relative
+source-line spacing, preserving signed-short sum stores, upper-before-lower
+checks and caller-supplied bounds. Native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

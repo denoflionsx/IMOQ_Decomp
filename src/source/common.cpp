@@ -2593,20 +2593,12 @@ void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
 void ccAddTolerance(ccTolerance* d, ccTolerance* s, int limMax, int limMin)
 {
     d->spirit += s->spirit;
-    if (d->spirit > limMax) {
-        d->spirit = limMax;
-    }
-    else if (d->spirit < limMin) {
-        d->spirit = limMin;
-    }
+    if (d->spirit > limMax) d->spirit = limMax;
+    else if (d->spirit < limMin) d->spirit = limMin;
 
     d->body += s->body;
-    if (d->body > limMax) {
-        d->body = limMax;
-    }
-    else if (d->body < limMin) {
-        d->body = limMin;
-    }
+    if (d->body > limMax) d->body = limMax;
+    else if (d->body < limMin) d->body = limMin;
 }
 
 void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
