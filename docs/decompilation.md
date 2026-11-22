@@ -6234,6 +6234,11 @@ line, followed immediately by the fade query. This reproduces every row
 address and relative source line without changing instructions or debug
 declarations.
 
+`ccIBossEff::~ccIBossEff` is an empty destructor spelled `{}` on its declaration line in
+`bosseff.h`, like the empty virtual bodies in `fellow.h` and `eventarea.h`. Retail's 84-byte
+destructor has one row at +0x0 and none at the +0x40 epilogue, and both retail row
+addresses match.
+
 An inlined body takes the call's line, so a retail row that starts inside one of our calls
 marks statements retail wrote in place (the vector divisions in `CamCtrl`, the disc camera
 in the kyvia `CheckDiscMove`s, the list unlinking in `ccDeleteCmnd`, whose own `cmndt` then
