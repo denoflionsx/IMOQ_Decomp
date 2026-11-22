@@ -1527,7 +1527,7 @@ int ccBoss05::EntrySlave(int sn, int on)
 
     ret = -1;
     slv = (ccBoss05Brother*)slaveCtrl[sn];
-    for (i = 0; i < slaveNum[sn]; slv++, i++) {
+    for (i = 0; i < slaveNum[sn]; i++) {
         if (slv->CheckExit()) {
             slv->OffExit();
             slv->OnDraw();
@@ -1535,6 +1535,7 @@ int ccBoss05::EntrySlave(int sn, int on)
             ret = slv->CheckSlaveID();
             break;
         }
+        slv++;
     }
 
     return ret;

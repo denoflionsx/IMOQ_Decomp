@@ -3445,6 +3445,12 @@ change. Variable-owned type LCS increases to 2,226 and exact positions to 476;
 ordinary type-entry and full-definition exact positions decrease to 1,515 and
 1,509. Their LCS counts and the other debug comparison metrics are unchanged.
 
+`ccBoss05::EntrySlave` likewise reproduces all 15 retail row addresses with
+the slave pointer increment in the loop body, as in the matched boss02 method.
+Only debug sections change. Type-entry and full-definition exact-position
+counts each increase by one, to 1,516 and 1,510; their LCS counts and all
+other debug comparison metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
