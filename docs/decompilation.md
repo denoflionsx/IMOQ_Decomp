@@ -1557,6 +1557,11 @@ guards. All seventeen retail row addresses match, preserving default IDs,
 effect creation, position copies and particle-generator setup. Relative
 source-line spacing still differs; only line-table sections change.
 
+`FIELD_MESH::draw` keeps its near-distance opacity assignment with the
+guard. All twenty retail row addresses match, preserving far-distance fading,
+transforms, draw parameters and scratchpad restoration. Relative source-line
+spacing still differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

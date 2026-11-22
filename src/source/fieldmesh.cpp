@@ -83,9 +83,7 @@ void FIELD_MESH::draw()
             s = (S*)ccSpadAlloc(sizeof(S));
             sceVu0UnitMatrix(s->local_world);
             sceVu0TransMatrix(s->local_world, s->local_world, wp);
-            if (l < 6700.0f) {
-                s->t = 1.0f;
-            }
+            if (l < 6700.0f) { s->t = 1.0f; }
             else {
                 s->t = 7200.0f - l;
                 s->t /= 500.0f;
