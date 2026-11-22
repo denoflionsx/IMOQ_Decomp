@@ -11970,6 +11970,11 @@ recovery and fly-font arrays and the compiler's registration record are
 source-owned GCMN BSS. Their addresses and alignments agree with retail; the
 initializer's relocations reference the linked root, destructor and record.
 The initializer is outside the text-progress denominator.
+`ccList2::~ccList2` unlinks the node with both pointer stores on one line in
+`uprollstr.h`: retail's row at +0x18 covers both stores and the delete-flag
+test, and its next row, at +0x4c, is the closing brace. All four retail row
+addresses match. Relative source-line spacing still differs; only line-table
+sections change.
 
 `ccThGameCtrl`'s retail records were the guide. `cmnd`, `pl`, both `ch` locals,
 `tscbG` and `con` are located `v0` while their values live in saved registers,

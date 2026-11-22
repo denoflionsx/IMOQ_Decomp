@@ -55,8 +55,7 @@ public:
 
     ~ccList2()
     {
-        next->before = before;
-        before->next = next;
+        next->before = before; before->next = next;
     }
 
     void Insert(ccList2* r)
