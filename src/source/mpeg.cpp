@@ -379,13 +379,9 @@ static int isAudioOK()
 static void WakeThread(ccTscb*)
 {
     for (;;) {
-        if (defMainTh) {
-            ResumeThread(defMainTh);
-        }
+        if (defMainTh) { ResumeThread(defMainTh); }
 
-        if (videoDecTh) {
-            ResumeThread(videoDecTh);
-        }
+        if (videoDecTh) { ResumeThread(videoDecTh); }
 
         ccBreathThread(1);
     }
