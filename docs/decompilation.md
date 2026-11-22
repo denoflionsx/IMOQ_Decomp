@@ -3768,6 +3768,12 @@ All 63 compiler-only functions, instructions, data, relocations, and raw
 symbol entries remain exact; two compiler-private numbers change. Type-entry
 LCS decreases to 9,793. Other debug comparison metrics remain unchanged.
 
+`ccGimBoxRad::ctrl` reproduces all 42 retail row addresses with the
+length and bank damping initializations in separate statements, preserving
+the original store order. All 63 compiler-only functions, instructions, data,
+relocations, and raw symbol entries remain exact; two compiler-private
+numbers increase by one. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
