@@ -4693,6 +4693,25 @@ integrating the concurrent area, lattice, model, enemy, gimmick-box and boss
 recoveries, 3,473 of 4,397 row-PC tables agree. The model recovery also places
 `STATICMODEL::GetPos` at its retail source lines, raising byte-exact tables to 42.
 
+`ccAI::UseItem` reproduces all 31 retail row addresses with short failure
+guards sharing the cancellation block, following the matched `UseSkill`
+sibling. Separate usable-category, inventory, target, and revival checks
+recover +0x78/+0xc0/+0x138/+0x14c. A short action/target-clear guard removes
++0x2f0. Merely wrapping the compound eligibility condition or cuddling its
+`else` changes none of these row addresses. Condition order, item consumption,
+revival exception, category/result switch, command cancellation, target reset,
+and virtual action test remain unchanged. All 170 compiler-only functions,
+native sections, relocations, raw symbol entries, and this function's complete
+retail local records remain exact. Only debug sections and eleven compiler-
+private numbers change, and the data audit passes. With the concurrent system
+and boss recoveries integrated, row-PC agreement reaches 3,479 of 4,397 tables.
+Type-entry/full-definition LCS are 9,786/9,759, with 1,528/1,523 at their
+original positions; variable-owned type LCS/position counts are 2,224/476.
+The system source edits shift both mipmap setters' absolute source lines,
+reducing byte-exact tables to 40; their row addresses and relative lines
+remain exact. Other top-level metrics remain unchanged from the preceding
+verified contribution.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

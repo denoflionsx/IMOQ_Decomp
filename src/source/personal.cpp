@@ -4779,8 +4779,12 @@ int ccAI::UseItem(int iid, ccChar* target)
     result = 0;
     bp = (ccSpcChar*)bodyPtr;
     cp = bp->GetCondition();
-    if (!bp->condition.sleep && !cp->hold && !cp->paralysis && !cp->charm && !cp->confusion && CheckUsableItem(iid) && CheckItemList(iid) && ccCheckTarget(target)
-        && (target->condition.dead <= 1 || (target->condition.dead != 0 && ccGetItemParam(iid)->skillID == 180))) {
+    if (!bp->condition.sleep && !cp->hold && !cp->paralysis && !cp->charm && !cp->confusion) {
+        if (!CheckUsableItem(iid)) goto cancel;
+        if (!CheckItemList(iid)) goto cancel;
+        if (!ccCheckTarget(target)) goto cancel;
+        if (!(target->condition.dead <= 1 || (target->condition.dead != 0 && ccGetItemParam(iid)->skillID == 180))) goto cancel;
+
         ccUseItemRequest(bodyPtr, target, iid, 0);
         ConsumeItemList(iid);
         if (chatCmd == 99) {
@@ -4817,6 +4821,7 @@ int ccAI::UseItem(int iid, ccChar* target)
         }
     }
     else {
+    cancel:
         if (chatCmd != -1) {
             chatCmd = -1;
             chatCmdFlag = 0;
@@ -4824,9 +4829,7 @@ int ccAI::UseItem(int iid, ccChar* target)
 
         targetFlag = 0;
         targetPtr = 0;
-        if (bp->CheckAction(0)) {
-            bp->targetChar = 0;
-        }
+        if (bp->CheckAction(0)) bp->targetChar = 0;
     }
 
     return result;
