@@ -8694,33 +8694,19 @@ int ccAI::HealSPC(ccChar* target, float rate)
 // Out of battle; returns 1 if a recovery started
 int ccAI::HealPlzNormalMode()
 {
-    if (CureOnlyCharmConfusionOtherSPC()) {
-        return 1;
-    }
+    if (CureOnlyCharmConfusionOtherSPC()) return 1;
 
-    if (ResurrectSPC()) {
-        return 1;
-    }
+    if (ResurrectSPC()) return 1;
 
-    if (CurePoisonSPC()) {
-        return 1;
-    }
+    if (CurePoisonSPC()) return 1;
 
-    if (HealSPC(0, 100.0f)) {
-        return 1;
-    }
+    if (HealSPC(0, 100.0f)) return 1;
 
-    if (CureOnlyParalysisSleepOtherSPC()) {
-        return 1;
-    }
+    if (CureOnlyParalysisSleepOtherSPC()) return 1;
 
-    if (CureSPC(getPartyMenberChar(0), 0)) {
-        return 1;
-    }
+    if (CureSPC(getPartyMenberChar(0), 0)) return 1;
 
-    if (CureSPC(bodyPtr, 0)) {
-        return 1;
-    }
+    if (CureSPC(bodyPtr, 0)) return 1;
 
     if (CureOtherSPC(0)) {
         return 1;

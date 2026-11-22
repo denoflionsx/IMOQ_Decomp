@@ -1897,6 +1897,11 @@ unchanged. The full-definition type-order subsequence loses one entry;
 definitions and references remain unchanged. Relative source-line spacing
 still differs.
 
+`ccAI::HealPlzNormalMode` keeps its first seven successful returns with
+their guards. All eleven retail row addresses match, retaining healing
+priority, arguments, party-member lookup, final guard and zero fallback.
+Relative source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
