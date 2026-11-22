@@ -112,7 +112,7 @@ level-up, party-chat and both mail tables, emit every type in retail order with 
 references between entries. Across the 213 files, 9,793 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Comparing the full definitions of the types they reference gives 9,765 of
-50,846 in order, with 1,514 definitions at their original position in the file.
+50,846 in order, with 1,515 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,225 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -133,6 +133,8 @@ all four methods in `roottown.cpp`, the constructors and destructors of
 All eight Ryu Book displays reproduce every retail row address and column in
 order, covering 1,033 rows.
 All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
+`ccAI::SearchDebuffUnusedEnemy` retains 30 of 31 retail row addresses, with two extra position-update and traversal-guard rows.
+`ccAI::SearchBuffUnusedFellow` retains 31 of 32 retail row addresses, with the same two extra rows.
 `ccAI::SearchItemListByDebuff` retains 11 of 12 retail row addresses, with one extra category-shift row.
 `ccSkill::UpheavalSystem` retains 73 of 80 retail row addresses, with none extra.
 `ccSkill::SummonsSystem` retains all 94 retail rows, with two extra sound-switch break rows.

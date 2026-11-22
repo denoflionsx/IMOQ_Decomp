@@ -4508,6 +4508,24 @@ only debug sections change. Type-entry and full-definition exact-position
 counts each decrease by one, to 1,519 and 1,514; other debug comparison metrics
 remain unchanged.
 
+`ccAI::SearchDebuffUnusedEnemy` and `ccAI::SearchBuffUnusedFellow` recover
++0x1c8 by separating the caution-range guard from the nearest-distance guard.
+They retain 30 of 31 and 31 of 32 retail row addresses, respectively; both
+still lack the repeated traversal-test row at +0x208 and have extra rows at
++0x7c (position update) and +0x94 (initial null guard). Comparison with their
+shared traversal and position setup preserves the existing scratch allocator,
+local layout, candidate links, line-of-sight rejection, and distinct dead-state
+checks. Combining `zOfst` assignment with its position update removes +0x7c
+without changing instructions, but loses the retail stack-location record for
+`zOfst`; retain the separate statements. Combining root assignment with the
+initial guard changes pointer registers. A `while` traversal with explicit
+advances also changes native code; wrapping the existing `for` header does
+not recover +0x208. All 170 compiler-only functions, native sections,
+relocations, and raw symbol entries remain exact. Only debug sections and
+21 compiler-private numbers change, and the data audit passes. Type-entry
+and full-definition exact-position counts each increase by one, to 1,520
+and 1,515; every other top-level debug comparison metric remains unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

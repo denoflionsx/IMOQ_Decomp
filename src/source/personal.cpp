@@ -4001,9 +4001,11 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
                     s->posP1[2] = 0.0f;
                     s->posP1[3] = 1.0f;
                     s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
-                    if (s->dist < param->cautionRange && (s->distm >= s->dist || s->distm < 0.0f)) {
-                        ret = cmnd;
-                        s->distm = s->dist;
+                    if (s->dist < param->cautionRange) {
+                        if (s->distm >= s->dist || s->distm < 0.0f) {
+                            ret = cmnd;
+                            s->distm = s->dist;
+                        }
                     }
                 }
             }
@@ -4059,9 +4061,11 @@ ccChar* ccAI::SearchBuffUnusedFellow(int sid)
                     s->posP1[2] = 0.0f;
                     s->posP1[3] = 1.0f;
                     s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
-                    if (s->dist < param->cautionRange && (s->distm >= s->dist || s->distm < 0.0f)) {
-                        ret = cmnd;
-                        s->distm = s->dist;
+                    if (s->dist < param->cautionRange) {
+                        if (s->distm >= s->dist || s->distm < 0.0f) {
+                            ret = cmnd;
+                            s->distm = s->dist;
+                        }
                     }
                 }
             }
