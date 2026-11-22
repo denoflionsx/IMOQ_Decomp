@@ -305,13 +305,9 @@ void SaveData_control::DiaWindow()
         dialog--;
     }
 
-    if (dialog > 1) {
-        dialog = 0;
-    }
+    if (dialog > 1) dialog = 0;
 
-    if (dialog < 0) {
-        dialog = 1;
-    }
+    if (dialog < 0) dialog = 1;
 
     if (!dialog) {
         strcat(ColStr, STR_NO);
@@ -334,9 +330,7 @@ void SaveData_control::DiaWindow()
     ResWindow();
     info->SendPacket();
     alpha += 8;
-    if (alpha >= 0x80) {
-        alpha = 0x80;
-    }
+    if (alpha >= 0x80) alpha = 0x80;
 }
 
 void SaveData_control::DrawCur()
