@@ -1613,7 +1613,8 @@ int ccAI::ManualControl()
     sceVu0CopyVector(pos, sp->pos);
     switch (remoteCmd) {
     case 0:
-        SetBodyMoveRun(sp, 0);
+        sp->moveFlag = 0;
+        sp->runFlag = 0;
         ccSetDirc(&dirc[2], DEG2RAD(gDeg), gRotSp);
         if (sp->stopFlag & (gDeg == RAD2DEG(dirc[2]))) {
             remoteFlag = 0;
@@ -1634,9 +1635,9 @@ int ccAI::ManualControl()
         }
 
         if (gPoint == -1) {
-            dd = MoveP2P(pos, gPos, rflag);
-            if (dd < 50.0f) {
-                SetBodyMoveRun(sp, 0);
+            if ((dd = MoveP2P(pos, gPos, rflag)) < 50.0f) {
+                sp->moveFlag = 0;
+                sp->runFlag = 0;
                 remoteCmd = 0;
                 remoteFlag = 1;
                 gDeg = RAD2DEG(dirc[2]);
@@ -1651,14 +1652,13 @@ int ccAI::ManualControl()
             navi.GetDestination(tp);
             dd = MoveP2P(pos, tp, rflag);
             if (dd < 50.0f) {
-                if (!navi.finishFlag) {
-                    navi.landmark++;
-                }
+                if (!navi.finishFlag) navi.landmark++;
 
                 if (navi.step <= navi.landmark) {
                     navi.finishFlag = 1;
                     lastMarker = navi.name;
-                    SetBodyMoveRun(sp, 0);
+                    sp->moveFlag = 0;
+                    sp->runFlag = 0;
                     remoteCmd = 0;
                     remoteFlag = 1;
                     gDeg = RAD2DEG(dirc[2]);
@@ -1670,8 +1670,7 @@ int ccAI::ManualControl()
         if (sp->actNum == 2) {
             remoteCmd = 0;
             remoteFlag = 0;
-        }
-        else if (sp->actNum == 14) {
+        } else if (sp->actNum == 14) {
             sp->TransferIn();
             remoteFlag = 1;
         }
@@ -1683,8 +1682,7 @@ int ccAI::ManualControl()
         if (sp->actNum == 14) {
             remoteCmd = 0;
             remoteFlag = 0;
-        }
-        else if (sp->actNum != 12) {
+        } else if (sp->actNum != 12) {
             sp->TransferOut();
             remoteFlag = 1;
         }
@@ -1696,9 +1694,7 @@ int ccAI::ManualControl()
         if (sp->actNum != 14) {
             if (sp->actNum != 12) {
                 sp->TransferOut();
-                if (sp->partyFlag == 1) {
-                    resignParty(sp->base->id);
-                }
+                if (sp->partyFlag == 1) resignParty(sp->base->id);
                 else {
                     disbandSpc(sp->base->id);
                 }

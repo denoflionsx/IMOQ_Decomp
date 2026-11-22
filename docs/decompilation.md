@@ -4867,6 +4867,22 @@ Type-entry and full-definition LCS each increase by one, to 9,785 and 9,758;
 exact-position counts each increase by two, to 1,525 and 1,520. Every other
 top-level debug metric remains unchanged.
 
+`ccAI::ManualControl` reproduces all 88 retail row addresses with separate
+move/run stores at all three stop sites, following matched `LeavePlayer`.
+These recover +0x84/+0x1c8/+0x2d8. The first `MoveP2P` result is assigned to the
+existing `dd` inside its distance guard, removing +0x190 while keeping its
+retail record. A short landmark increment, cuddled transfer `else if` arms,
+and a short party-removal guard remove +0x28c/+0x35c/+0x3ec/+0x484/+0x494.
+Remote-command dispatch, heading conversion, path markers, distance thresholds,
+transfer and party actions, transparency/cloak changes, collision enabling,
+and remote flags remain unchanged. All 170 compiler-only functions, native
+sections, relocations, raw symbol entries, and this function's complete retail
+local records remain exact. Only debug sections and twenty-four compiler-
+private numbers change, and the data audit passes. Row-PC agreement rises to
+3,509 of 4,397 tables. Type-entry and full-definition LCS each decrease by four,
+to 9,781 and 9,754; exact-position counts each increase by two, to 1,527 and
+1,522. Other top-level metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
