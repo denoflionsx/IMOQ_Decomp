@@ -5035,6 +5035,11 @@ chained assignments, which store the right-most member first as retail does
 (+0xc, +0x14, +0x1c, +0x28) and the `this` result its own row at +0x34 before the
 closing brace's at +0x38, which an explicit `return;` reproduces. All nine retail row
 addresses, columns and relative source lines match; native sections remain unchanged.
+`STATICMODEL::STATICMODEL` enables the model's hit through a file-local inline,
+`EnableModelHit` (the name is ours), under its own `model->hit` guard on one line. The
+inline repeats the null test, as `ccModel::HitEnable` does without storing the hit type:
+retail's row at +0x9c covers the reload, both tests (+0xa4, +0xac) and the call, with no
+row at the inner test. All 20 retail row addresses match.
 `FIELD_MESH::~FIELD_MESH` and `STATICMODEL::~STATICMODEL` keep their optional
 model deletions with the null guards. All four retail row addresses, columns and
 relative source lines match in each, preserving the model-destructor calls.

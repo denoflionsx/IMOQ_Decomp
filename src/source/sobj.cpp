@@ -134,6 +134,14 @@ void STATICOBJECT::SetPos(float* p)
     }
 }
 
+// ccModel::HitEnable without the hit-type store
+static inline void EnableModelHit(ccModel* model)
+{
+    if (model->hit) {
+        model->hit->HitEnable(0);
+    }
+}
+
 STATICMODEL::STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info)
 {
     int i;
@@ -147,9 +155,7 @@ STATICMODEL::STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info)
     }
 
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF(info->modelname, 0));
-    if (model->hit) {
-        if (model->hit) { model->hit->HitEnable(0); }
-    }
+    if (model->hit) EnableModelHit(model);
 
     if (info->posname) {
         switch (info->postype) {
