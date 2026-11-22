@@ -2697,10 +2697,12 @@ void WORLD_MAN::EntryGimmick()
             }
         }
         else {
-            if (eventAreaFlag == 0 && entryFlag[0] == 0) {
-                world->SetFood();
-                world->SetMagicCircle();
-                world->SetSpecialObj();
+            if (eventAreaFlag == 0) {
+                if (entryFlag[0] == 0) {
+                    world->SetFood();
+                    world->SetMagicCircle();
+                    world->SetSpecialObj();
+                }
             }
         }
         break;
