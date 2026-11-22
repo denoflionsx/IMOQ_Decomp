@@ -2046,8 +2046,7 @@ void ccBoss08Root::Think()
             OnExit();
         }
 
-        transparency = t;
-        setTransparency = t;
+        SetTransparencyOf(this, t);
         break;
     }
     }
