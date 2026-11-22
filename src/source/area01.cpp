@@ -125,9 +125,8 @@ EVENTAREA01::~EVENTAREA01()
 {
     int i;
 
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < 7; i++)
         delete eff[i];
-    }
 }
 
 void EVENTAREA01::DrawBG()

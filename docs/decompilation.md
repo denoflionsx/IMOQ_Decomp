@@ -1838,6 +1838,11 @@ source-line spacing also match; native sections remain unchanged. Exact-index
 type-entry and full-definition counts each increase by one; their subsequences
 and variable-owned type-order metrics are unchanged.
 
+`EVENTAREA01::~EVENTAREA01` uses a two-line single-statement deletion
+loop. Its four retail row addresses remain, with one extra row at the delete
+operation, down from two. The local index and base destructor are preserved;
+only line-table sections change.
+
 Retail's `FIREFLY2` destructor contains nine copies of its recursive body before
 the remaining destructor call, as depth 8 produces (`smart` gives two), without an
 explicit `inline` on its definition.
