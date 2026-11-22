@@ -1650,13 +1650,10 @@ int WORLD_MAN::GetFieldType()
 
 int WORLD_MAN::CheckLensFlare()
 {
-    if (hackFlag == 3) {
-        return 0;
-    }
+    if (hackFlag == 3) return 0;
 
-    if ((GetWeather() == 0 || GetWeather() == 1 || GetWeather() == 4) && (GetTime() == 0 || GetTime() == 1)) {
-        return 1;
-    }
+    if (GetWeather() == 0 || GetWeather() == 1 || GetWeather() == 4)
+        if (GetTime() == 0 || GetTime() == 1) return 1;
 
     return 0;
 }

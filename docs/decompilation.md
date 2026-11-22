@@ -3262,6 +3262,17 @@ spacing still differs. Native sections and symbol entries remain unchanged;
 three private constants are renumbered, and data verification passes. All
 other top-level debug metrics remain unchanged.
 
+`WORLD_MAN::CheckLensFlare` uses a short hack-flag rejection and nests its
+time-of-day short return under an unbraced weather gate, following matched
+short guards in `SetStartPos`. This removes extra return rows at +0x20 and
++0x98 and restores the separate time test at +0x6c. All seven retail row
+addresses match, preserving the weather/time calls and short-circuit order.
+Relative source-line spacing still differs. Native sections and symbol
+entries remain unchanged. Fifteen anonymous constants and the numeric
+suffixes of local `fogflag$1918`/`init$1919` advance by one; their source
+names and static data remain unchanged, and data verification passes. All
+other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
