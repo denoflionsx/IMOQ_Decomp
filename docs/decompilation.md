@@ -3294,6 +3294,19 @@ differs. Native sections and symbol entries remain unchanged; three private
 constants are renumbered, and data verification passes. All other top-level
 debug metrics remain unchanged.
 
+`ccEnemy::actEscapeX` uses short guards for both random-direction sign
+flips and shares the preceding brace line for its 0.8 crisis-rate test.
+`escapeParam` holds the computed escape factor; `crisisRaise` supplies the
+final call's 0.2 turn rate. This replaces an unused chain assignment and
+preserves retail's local records: `escapeParam` in `$f2`, `crisisRaise` at
+`$sp+0x30`. Retail records the turn-rate load at +0x21c and the remaining
+call setup at +0x228. The call's existing `stale_hascall` list becomes
+`(0, 1)` for its remaining 0.5 and 2.0 literals, preserving their load order.
+All 26 retail row addresses match, preserving random calls, crisis speed,
+angle limits and movement arguments. Relative source-line spacing still
+differs. Only raw `.line` sections change; all other top-level debug
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

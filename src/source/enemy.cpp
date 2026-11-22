@@ -1985,28 +1985,24 @@ void ccEnemy::actEscapeX()
     }
 
 #pragma stale_hascall(0, 1)
-    crisisRaise = escapeParam = 1.1f + ccRandF(0.2f);
+    escapeParam = 1.1f + ccRandF(0.2f);
     crisisParam = 10.0f * crisisRate;
-    crisisParam = crisisRaise * (crisisParam * crisisParam) / 100.0f;
+    crisisParam = escapeParam * (crisisParam * crisisParam) / 100.0f;
     crisisSpeed = maxSpd + maxSpd * crisisParam;
     crisisDirc = ccPiLimit(3.1415927f + targetDirc);
     if (crisisRate < 0.4f) {
         lp = 1.2566371f * (1.0f - crisisRate) + ccRandF(0.31415927f);
-        if ((eneRand >> 1) & 1) {
-            lp *= -1.0f;
-        }
-    }
-    else if (crisisRate < 0.8f) {
+        if ((eneRand >> 1) & 1) lp *= -1.0f;
+    } else if (crisisRate < 0.8f) {
         lp = 1.2566371f * crisisRate;
-        if (!((eneRand >> 1) & 1)) {
-            lp *= -1.0f;
-        }
+        if (!((eneRand >> 1) & 1)) lp *= -1.0f;
     }
     else {
         lp = 0.0f;
     }
 
     crisisDirc = ccPiLimit(crisisDirc + lp);
-#pragma stale_hascall(0, 0, 1)
-    actMove(crisisDirc, 0.2f, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
+    crisisRaise = 0.2f;
+#pragma stale_hascall(0, 1)
+    actMove(crisisDirc, crisisRaise, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
 }
