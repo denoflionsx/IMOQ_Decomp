@@ -191,45 +191,16 @@ SaveData_control::SaveData_control()
 
 SaveData_control::~SaveData_control()
 {
-    if (icon) {
-        delete icon;
-    }
-
-    if (diakanji) {
-        delete[] diakanji;
-    }
-
-    if (CurLayer) {
-        delete CurLayer;
-    }
-
-    if (mask) {
-        delete mask;
-    }
-
-    if (info) {
-        delete info;
-    }
-
-    if (Back) {
-        delete[] Back;
-    }
-
-    if (infoLayer) {
-        delete infoLayer;
-    }
-
-    if (kanji) {
-        delete[] kanji;
-    }
-
-    if (infokanji) {
-        delete[] infokanji;
-    }
-
-    if (menuWindow) {
-        delete menuWindow;
-    }
+    if (icon) delete icon;
+    if (diakanji) delete[] diakanji;
+    if (CurLayer) delete CurLayer;
+    if (mask) delete mask;
+    if (info) delete info;
+    if (Back) delete[] Back;
+    if (infoLayer) delete infoLayer;
+    if (kanji) delete[] kanji;
+    if (infokanji) delete[] infokanji;
+    if (menuWindow) delete menuWindow;
 }
 
 void SaveData_control::ReCheckData()
@@ -634,14 +605,9 @@ void SaveData_control::Slot_control()
 
 void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
 {
-    char LV[10] = "";
-    char H[10] = "";
-    char M[10] = "";
-    char S[10] = "";
-    char VOLNUM[10] = "";
+    char LV[10] = "", H[10] = "", M[10] = "", S[10] = "", VOLNUM[10] = "";
     char NO[10] = "";
-    char Str_LV[20] = "";
-    char Str_TIME[40] = "";
+    char Str_LV[20] = "", Str_TIME[40] = "";
     char Str_Info[30] = "";
     char Str_Par[50] = "";
     int playtime;
@@ -661,24 +627,17 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
         sprintf(Str_Info, "%s%s%s", "Vol.", VOLNUM, STR_CLEAR);
-        for (n = 0; n < 5; n++) {
-            kanji[n].SetColor(6);
-        }
-    }
-    else if (infoState->parodyFlag) {
+        for (n = 0; n < 5; n++) kanji[n].SetColor(6);
+    } else if (infoState->parodyFlag) {
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
         sprintf(Str_Info, "%s", STR_PARODY);
-        for (n = 0; n < 5; n++) {
-            kanji[n].SetColor(18);
-        }
+        for (n = 0; n < 5; n++) kanji[n].SetColor(18);
     }
     else {
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
-        for (n = 0; n < 5; n++) {
-            kanji[n].SetColor(7);
-        }
+        for (n = 0; n < 5; n++) kanji[n].SetColor(7);
     }
 
     if (infoState->status) {
@@ -701,9 +660,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         kanji[2].Disp(Str_TIME, -1, 1.0f, 1.0f);
     }
     else {
-        for (n = 0; n < 5; n++) {
-            kanji[n].SetColor(7);
-        }
+        for (n = 0; n < 5; n++) kanji[n].SetColor(7);
 
         kanji[2].SetPos(Mojipos.x, Mojipos.y + 16.0f);
         kanji[2].Disp(STR_NODETA, -1, 1.0f, 1.0f);
@@ -724,8 +681,7 @@ void SaveData_control::SaveData()
     }
 
     if (pn == 1) {
-        pushflg = 0;
-        pushcnt = 0;
+        pushflg = 0; pushcnt = 0;
         RecheckFlg = 1;
         SaveMode = 8;
         dialog = 0;
@@ -748,9 +704,7 @@ void SaveData_control::SaveData()
     }
 
     if (pn & 0x8000) {
-        if (!PacketFlg) {
-            PacketFlg = 1;
-        }
+        if (!PacketFlg) PacketFlg = 1;
 
         DiaWindow();
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
@@ -769,9 +723,7 @@ void SaveData_control::SaveData()
     }
 
     str = saveSys->GetMessage(pn);
-    if (str) {
-        SubCh = str;
-    }
+    if (str) SubCh = str;
 
     if (str) {
         InfoWindow(str, pn);

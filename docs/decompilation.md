@@ -4046,6 +4046,27 @@ The loop counters, texture coordinates, and packet order remain unchanged.
 All 20 compiler-only functions remain exact, and the raw object differs
 only in its line table. Other debug comparison metrics remain unchanged.
 
+`SaveData_control::~SaveData_control` writes each of its ten guarded deletes
+on one line: retail has one row per member from +0x24 to +0x10c, and the
+`menuWindow` delete's destructor call shares that row, with the closing brace
+at +0x15c. All thirteen retail row addresses match. Relative source-line
+spacing still differs; only line-table sections change.
+
+`SaveData_control::SaveData` clears `pushflg` and `pushcnt` on one line
+(retail's row at +0x64 covers both stores, then +0x6c), and writes the
+`PacketFlg` set (+0x190) and the `SubCh` store (+0x320) as one-line guards.
+All forty-nine retail row addresses match. Relative source-line spacing still
+differs; only line-table sections change.
+
+`SaveData_control::SetSavePar` declares its five ten-byte buffers in one
+comma-separated declaration (retail's row at +0x2c covers all five
+initializations, then +0xb8) and pairs `Str_LV` with `Str_TIME` (+0xd4, then
++0x114). Its four colour loops are one-line `for` statements, at +0x28c,
++0x364, +0x418 and +0x6b4, and the parody test is a cuddled `} else if`, whose
+brace row at +0x304 also covers the test. The DWARF locals are unchanged. All
+fifty-two retail row addresses match. Relative source-line spacing still
+differs; only line-table sections change.
+
 `ccBoss02::Pattern06` reproduces all 12 retail row addresses with a
 cuddled `else if` chain for its mutually exclusive reset and acceleration
 cases. Separate guards after early returns add rows at the later tests.
