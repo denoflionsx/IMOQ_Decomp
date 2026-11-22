@@ -1916,6 +1916,11 @@ subsequences and both exact-position type counts lose one entry, while
 definitions and references remain unchanged. Relative source-line spacing
 still differs.
 
+`SaveData_control::DelData` keeps its seven guarded deletes with their
+conditions. All twenty-four retail row addresses match, preserving scalar
+and array delete forms, menu-window destruction, release order and resets.
+Relative source-line spacing still differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

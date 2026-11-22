@@ -113,33 +113,19 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 
 void SaveData_control::DelData()
 {
-    if (icon) {
-        delete icon;
-    }
+    if (icon) delete icon;
 
-    if (info) {
-        delete info;
-    }
+    if (info) delete info;
 
-    if (infokanji) {
-        delete[] infokanji;
-    }
+    if (infokanji) delete[] infokanji;
 
-    if (kanji) {
-        delete[] kanji;
-    }
+    if (kanji) delete[] kanji;
 
-    if (diakanji) {
-        delete[] diakanji;
-    }
+    if (diakanji) delete[] diakanji;
 
-    if (CurLayer) {
-        delete CurLayer;
-    }
+    if (CurLayer) delete CurLayer;
 
-    if (menuWindow) {
-        delete menuWindow;
-    }
+    if (menuWindow) delete menuWindow;
 
     delete mask;
     delete[] Back;
