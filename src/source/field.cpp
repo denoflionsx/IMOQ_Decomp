@@ -51,7 +51,6 @@ float FIELD::GetHeight(int x, int y)
     if (x >= 80) {
         x -= 80;
     }
-
     if (x < 0) {
         x += 79;
     }
@@ -59,7 +58,6 @@ float FIELD::GetHeight(int x, int y)
     if (y >= 80) {
         y -= 80;
     }
-
     if (y < 0) {
         y += 79;
     }
