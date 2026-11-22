@@ -3118,6 +3118,15 @@ selection, SIF arguments, wrapped wait counter and return value. Relative
 source-line spacing still differs. Only the raw object's `.line` section
 changes; all other top-level debug metrics remain unchanged.
 
+`ccTransToIOP` increments its timeout counter separately from the limit
+test, following the separate counter update in `ccSndCmd`, and keeps its
+zero-DMA-ID error return with its guard. Retail has distinct rows at +0x6c
+and +0x70 for the increment and test, and no separate return row at +0x90.
+All 17 retail row addresses match, preserving the DMA descriptor, polling,
+timeout flag and return values. Relative source-line spacing still differs.
+Only raw `.line` sections change; all other top-level debug metrics remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

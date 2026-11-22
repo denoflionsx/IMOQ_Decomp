@@ -505,15 +505,14 @@ static int ccTransToIOP(void* iopAddr, void* eeAddr, int size)
             break;
         }
 
-        if (++wait > 10000) {
+        wait++;
+        if (wait > 10000) {
             sifDmaFalse = 1;
             break;
         }
     }
 
-    if (did == 0) {
-        return -1;
-    }
+    if (did == 0) return -1;
 
     return 0;
 }
