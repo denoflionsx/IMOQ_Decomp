@@ -1978,6 +1978,14 @@ result. Native sections remain unchanged. Both exact-position type counts lose
 three entries, while definitions and references remain unchanged. Relative
 source-line spacing still differs.
 
+`ccSetRad` keeps twelve single-action clamps, wraps and sign changes with
+their guards, and joins both shortest-path `else if` boundaries. All forty-three
+retail row addresses match, preserving arithmetic order, negative-parameter
+handling, flag writes, local declarations and the conditional output write.
+The type-entry subsequence gains three entries and the full-definition
+subsequence gains one. Relative source-line spacing still differs; native
+sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

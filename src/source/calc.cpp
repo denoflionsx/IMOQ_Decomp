@@ -307,31 +307,22 @@ void ccSetRad(float* ndp, float td, float param)
     ld = -3.1415927f;
     rd = 3.1415927f;
     nd = *ndp;
-    if (param > 1.0f) {
-        param = 1.0f;
-    }
+    if (param > 1.0f) param = 1.0f;
 
-    if (param < -1.0f) {
-        param = -1.0f;
-    }
+    if (param < -1.0f) param = -1.0f;
 
     if (param < 0.0f) {
         td += 3.1415927f;
-        if (td > rd) {
-            td -= 6.2831855f;
-        }
+        if (td > rd) td -= 6.2831855f;
 
-        if (td < ld) {
-            td += 6.2831855f;
-        }
+        if (td < ld) td += 6.2831855f;
 
         param = -param;
         d = td - nd;
         if (d > hd) {
             d = fd - d;
             flg = 1;
-        }
-        else if (d < -hd) {
+        } else if (d < -hd) {
             d = fd + d;
             flg = 0;
         }
@@ -340,37 +331,26 @@ void ccSetRad(float* ndp, float td, float param)
         }
 
         d *= param;
-        if (flg) {
-            d = -d;
-        }
+        if (flg) d = -d;
 
         td = nd + d;
-        if (td > rd) {
-            td -= 6.2831855f;
-        }
+        if (td > rd) td -= 6.2831855f;
 
-        if (td < ld) {
-            td += 6.2831855f;
-        }
+        if (td < ld) td += 6.2831855f;
 
         param = 1.0f;
     }
 
-    if (nd < 0.0f) {
-        nd += 6.2831855f;
-    }
+    if (nd < 0.0f) nd += 6.2831855f;
 
-    if (td < 0.0f) {
-        td += 6.2831855f;
-    }
+    if (td < 0.0f) td += 6.2831855f;
 
     d = td - nd;
     if (d != 0.0f) {
         if (d > hd) {
             d = fd - d;
             flg = 1;
-        }
-        else if (d < -hd) {
+        } else if (d < -hd) {
             d = fd + d;
             flg = 0;
         }
@@ -379,18 +359,12 @@ void ccSetRad(float* ndp, float td, float param)
         }
 
         d *= param;
-        if (flg) {
-            d = -d;
-        }
+        if (flg) d = -d;
 
         nd = *ndp + d;
-        if (nd > rd) {
-            nd -= 6.2831855f;
-        }
+        if (nd > rd) nd -= 6.2831855f;
 
-        if (nd < ld) {
-            nd += 6.2831855f;
-        }
+        if (nd < ld) nd += 6.2831855f;
 
         *ndp = nd;
     }
