@@ -431,9 +431,9 @@ void ccEnemyU::moveEU()
 
     ldircP = (int*)&targetDirc;
     ldirc = *ldircP;
-    lrnd = (ccRand() & 3) + 18;
-    ldirc >>= lrnd;
-    ldirc <<= lrnd;
+    lrnd = ccRand() & 3;
+    ldirc >>= lrnd + 18;
+    ldirc <<= lrnd + 18;
     *ldircP = ldirc;
     switch (actNum) {
     case 0:
@@ -513,9 +513,7 @@ void ccEnemyU::moveEU()
                     dirc[2] = ldd;
                     speed = lsp;
                     ldo = ccRandF(2.3561945f, 2.3561945f);
-                    if (ldo < 0.0f) {
-                        ldo *= -1.0f;
-                    }
+                    if (ldo < 0.0f) ldo *= -1.0f;
 
                     ldo *= lrd;
                     mdirc[2] = ccPiLimit(mdirc[2] + ldo);

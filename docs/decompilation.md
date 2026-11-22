@@ -3431,6 +3431,13 @@ assignments for the three escape-type selections, retaining their ordinary
 the retail branches. All seven linked `enemyA.cpp` line tables now reproduce
 their row addresses; only debug sections change and other metrics are unchanged.
 
+`ccEnemyU::moveEU` reproduces all 88 retail row addresses when `lrnd` holds
+the two random low bits and both shifts use `lrnd + 18`, followed by a short
+negative escape-offset guard. The compiler shares the shift-count addition.
+All eight linked `enemyU.cpp` line tables now reproduce their retail row
+addresses, with instructions, data, local records, and other debug metrics
+preserved; only debug sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
