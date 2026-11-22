@@ -2588,19 +2588,15 @@ void ccSetBeffToCondition(ccCondition* d, ccBattleEffect* s)
     if (d->drainHP < s->drainHP) {
         d->drainHP = s->drainHP;
     }
-
     if (d->drainSP < s->drainSP) {
         d->drainSP = s->drainSP;
     }
-
     if (d->critical < s->critical) {
         d->critical = s->critical;
     }
-
     if (d->dying < s->dying) {
         d->dying = s->dying;
     }
-
     if (d->invincible < s->invincible) {
         d->invincible = s->invincible;
     }

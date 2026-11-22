@@ -1966,6 +1966,11 @@ signed-short result stores, field order and the 0–999 bounds. Both exact-posit
 type counts lose one entry; definitions, references and native sections
 remain unchanged.
 
+`ccSetBeffToCondition` groups its five guarded assignments without blank
+lines between them. All twelve rows match retail addresses, columns and
+relative source-line spacing, preserving the signed-short comparisons,
+conditional copies and field order. Only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
