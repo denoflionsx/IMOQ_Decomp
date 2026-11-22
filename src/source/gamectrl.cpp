@@ -667,13 +667,15 @@ static ccChar* ccSelectTarget(int f)
                 ct2[i] = 0;
             }
 
-            for (cmnd = cmndSortRoot, ci1 = 0, ci2 = 0; cmnd; cmnd = cmnd->cmndSort) {
+            cmnd = cmndSortRoot;
+            ci1 = 0;
+            ci2 = 0;
+            while (cmnd) {
                 if (!cmnd->condition.dead) {
                     tr = ccCheckTargetRange(cmnd);
                     if (tr) {
                         cset = 1;
-                        fn = TypeOf(cmnd);
-                        if (fn & 0x700000F) {
+                        if ((fn = TypeOf(cmnd)) & 0x700000F) {
                             if (game->inBattle) {
                                 cset = 0;
                             }
@@ -692,33 +694,33 @@ static ccChar* ccSelectTarget(int f)
                                     cset = 0;
                                 }
                             }
-                        }
-                        else if (fn & 0xE0) {
+                        } else if (fn & 0xE0) {
                             // FAKEMATCH
                             cset = 1;
-                        }
-                        else if (fn && (!InBattle(game) || f < 2)) {
-                            cset = 1;
+                        } else if (fn) {
+                            if (!InBattle(game) || f < 2) {
+                                cset = 1;
+                            }
                         }
 
                         if (cset) {
                             if (tr == 1) {
-                                ct1[ci1++] = cmnd;
-                            }
-                            else if (tr == 2) {
-                                ct2[ci2++] = cmnd;
+                                ct1[ci1] = cmnd;
+                                ci1++;
+                            } else if (tr == 2) {
+                                ct2[ci2] = cmnd;
+                                ci2++;
                             }
                         }
                     }
                 }
+                cmnd = cmnd->cmndSort;
             }
 
             cn = ci1 + ci2;
             if (f == 2 && cn) {
                 cmndTargetPriNum++;
-                if (cmndTargetPriNum >= cn) {
-                    cmndTargetPriNum = 0;
-                }
+                if (cmndTargetPriNum >= cn) cmndTargetPriNum = 0;
             }
 
             cia = 0;

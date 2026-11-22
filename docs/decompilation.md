@@ -3224,6 +3224,20 @@ target selection, input dispatch and menu state. Relative source-line
 spacing still differs. Only raw debug sections change; all other top-level
 debug metrics remain unchanged.
 
+`ccSelectTarget` separates its candidate pointer/count setup, traverses with
+a `while` loop and advances each candidate count after storing its entry.
+The type test assigns `fn`; a nested nonzero-type gate and shared brace
+lines for the type and range `else if` tests recover their boundaries.
+The cycling wraparound reset uses a short guard. It retains 102 of 103
+retail rows with none extra, versus eight missing and five extra before.
+The field-range test still lacks +0x11c. Assigning `GetField()` to the
+existing outer `i` supplies that row but changes its DWARF location from
+retail's `$v1` to `$v0`; direct field assignment changes native allocation.
+Keep the combined field test until its original form is established.
+Candidate filters, the provisional `cset` assignment, cycling and the
+selection order remain unchanged. Only raw `.line` sections change; all
+top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
