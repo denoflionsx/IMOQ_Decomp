@@ -1528,9 +1528,7 @@ void ccEntryCtrl::deleteNpc(ccEntryObj* npc)
     lnpcPre = npc->pre;
     lnpcNext = npc->next;
     if (lnpcPre == 0) {
-        if (lnpcNext != 0) {
-            lnpcNext->pre = 0;
-        }
+        if (lnpcNext != 0) lnpcNext->pre = 0;
 
         npcHead = lnpcNext;
     }
@@ -1539,9 +1537,7 @@ void ccEntryCtrl::deleteNpc(ccEntryObj* npc)
     }
 
     if (lnpcNext == 0) {
-        if (lnpcPre != 0) {
-            lnpcPre->next = 0;
-        }
+        if (lnpcPre != 0) lnpcPre->next = 0;
 
         npcFoot = lnpcPre;
     }

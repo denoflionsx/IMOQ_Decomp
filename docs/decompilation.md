@@ -2199,6 +2199,12 @@ deletion. Relative source-line spacing still differs. Native sections remain
 unchanged; the retail-position entry and full-definition counts each decrease
 by one, with both type-order subsequences and declaration mappings unchanged.
 
+`ccEntryCtrl::deleteNpc` uses the same guarded list-link reset layout
+as its three verified cleanup siblings. All seventeen retail row addresses
+match, preserving locals, head/tail updates, count decrement and deletion.
+Relative source-line spacing still differs; only line-table sections change
+and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
