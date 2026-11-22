@@ -642,22 +642,12 @@ ccEntryObj::~ccEntryObj()
     }
 
     if (ccs2Flag) {
-        if (anm2 != 0) {
-            delete anm2;
-        }
-
-        if (clump2 != 0) {
-            delete clump2;
-        }
+        if (anm2 != 0) delete anm2;
+        if (clump2 != 0) delete clump2;
     }
 
-    if (anm != 0) {
-        delete anm;
-    }
-
-    if (clump != 0) {
-        delete clump;
-    }
+    if (anm != 0) delete anm;
+    if (clump != 0) delete clump;
 }
 
 void ccEntryObj::routine()

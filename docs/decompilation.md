@@ -2734,6 +2734,13 @@ choice and base destruction. Relative source-line spacing still differs.
 Native sections remain unchanged. The full-definition type-order subsequence
 decreases by one, with other type metrics and declaration mappings unchanged.
 
+`ccEntryObj::~ccEntryObj` keeps each resource delete with its null
+guard. All ten retail row addresses match, preserving the destruction callback,
+secondary-resource gate, animation/clump order and hit-member/base destruction.
+Relative source-line spacing still differs. Native sections remain unchanged.
+Both retail-position type counts increase by one, with type-order subsequences
+and declaration mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
