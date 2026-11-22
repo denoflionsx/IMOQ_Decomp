@@ -2232,6 +2232,12 @@ comparisons, state transitions, fade flags and command entry. Relative
 source-line spacing still differs; only line-table sections change and all
 other comparison metrics remain unchanged.
 
+`DUNGEON::DrawBG` keeps both UV-scroll wraps with their guards, as in
+the verified world background code. All fifty-six retail row addresses match,
+preserving static state, locals, negated comparisons, room scaling, material
+selection and layer order. Relative source-line spacing still differs; only
+line-table sections change and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -10583,9 +10583,7 @@ void DUNGEON::DrawBG(int here)
 
             mat->v = Ftoi12(v) - mat->chunk->cropV;
             v += 0.003f;
-            if (!(v <= 1.0f)) {
-                v -= 1.0f;
-            }
+            if (!(v <= 1.0f)) v -= 1.0f;
         }
 
         if (type == 9) {
@@ -10606,9 +10604,7 @@ void DUNGEON::DrawBG(int here)
 
             mat->v = Ftoi12(v) - mat->chunk->cropV;
             v += 0.003f;
-            if (!(v <= 1.0f)) {
-                v -= 1.0f;
-            }
+            if (!(v <= 1.0f)) v -= 1.0f;
         }
 
         switch (minimap[level][here].size) {
