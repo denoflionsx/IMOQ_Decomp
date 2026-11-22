@@ -132,25 +132,11 @@ ccSpcChar::ccSpcChar()
 
 ccSpcChar::~ccSpcChar()
 {
-    if (modelWeaponL != 0) {
-        delete modelWeaponL;
-    }
-
-    if (modelWeaponR != 0) {
-        delete modelWeaponR;
-    }
-
-    if (weaponEffL != 0) {
-        delete weaponEffL;
-    }
-
-    if (weaponEffR != 0) {
-        delete weaponEffR;
-    }
-
-    if (ai != 0) {
-        delete ai;
-    }
+    if (modelWeaponL != 0) delete modelWeaponL;
+    if (modelWeaponR != 0) delete modelWeaponR;
+    if (weaponEffL != 0) delete weaponEffL;
+    if (weaponEffR != 0) delete weaponEffR;
+    if (ai != 0) delete ai;
 }
 
 // FAKEMATCH
@@ -1104,9 +1090,7 @@ void ccSPC::ChangeWeapon(int listNum, int newWeaponID)
     oldWeapon = rp->equip.weapon;
     reserveWeapon = rp->reserveWeapon;
     if (reserveWeapon == -1) {
-        if (oldWeapon == newWeaponID) {
-            return;
-        }
+        if (oldWeapon == newWeaponID) return;
     }
     else if (oldWeapon == newWeaponID) {
         DelWeaponCcs(listNum, reserveWeapon);
@@ -1126,9 +1110,7 @@ void ccSPC::ChangeWeapon(int listNum, int newWeaponID)
     }
 
     rp->reserveWeapon = newWeaponID;
-    if (rp->oldWeapon == -1) {
-        rp->oldWeapon = rp->equip.weapon;
-    }
+    if (rp->oldWeapon == -1) rp->oldWeapon = rp->equip.weapon;
 
     rp->equip.weapon = newWeaponID;
     if (rp->charPtr != 0) {
@@ -1173,19 +1155,21 @@ void ccSPC::SetParty()
     int j;
     int n;
 
-    n = 0; // UNUSED: for DWARF
     for (i = 0; i < 3; i++) {
-        if (ccPartyManager.memberID[i] != -1) {
-            for (j = 0; j < 5; j++) {
-                if (ccPartyManager.memberID[i] == registry[j].id) {
-                    goto found;
-                }
-            }
-
-            ccHalt();
-        found:
-            SetPartyMemberChar(i, registry[j].charPtr);
+        n = ccPartyManager.memberID[i];
+        if (n == -1) {
+            continue;
         }
+
+        for (j = 0; j < 5; j++) {
+            if (ccPartyManager.memberID[i] == registry[j].id) {
+                goto found;
+            }
+        }
+
+        ccHalt();
+    found:
+        SetPartyMemberChar(i, registry[j].charPtr);
     }
 }
 #pragma pop
@@ -1417,9 +1401,7 @@ void ccThSpcDelete(void* data)
 {
     int i;
 
-    for (i = 0; i < 5; i++) {
-        ccSpcManager.registry[i].bootParam = 0;
-    }
+    for (i = 0; i < 5; i++) ccSpcManager.registry[i].bootParam = 0;
 }
 
 void rebootSpcManager()
@@ -1720,22 +1702,26 @@ void ccSpcCheckLevelUp()
     }
 
     for (n = 1; n < 18; n++) {
-        if (saveData->IsPartyMember(n) && CheckPartyMemberExp(saveData, n) && checkPartyMenberNum(n) == -1) {
-            p = &saveData->spcParam[n];
-            tbl = &LevelUpParamTbl[p->base.id];
-            elm = &p->elm;
-            while (p->base.exp - 999 > 0) {
-                p->base.exp -= 1000;
-                p->base.level++;
-                ccAddBattleAbility(&elm->battleAbility, &tbl->battleAbility, 999, 0);
-                ccAddAttribute(&elm->attribute, &tbl->attribute, 999, 0);
-                ccAddTolerance(&elm->tolerance, &tbl->tolerance, 999, 0);
-                p->maxHP += tbl->maxHP;
-                p->maxSP += tbl->maxSP;
-                if (p->base.level >= 99) {
-                    p->base.level = 99;
-                    p->base.exp = 0;
-                    break;
+        if (saveData->IsPartyMember(n)) {
+            if (CheckPartyMemberExp(saveData, n)) {
+                if (checkPartyMenberNum(n) == -1) {
+                    p = &saveData->spcParam[n];
+                    tbl = &LevelUpParamTbl[p->base.id];
+                    elm = &p->elm;
+                    while (p->base.exp - 999 > 0) {
+                        p->base.exp -= 1000;
+                        p->base.level++;
+                        ccAddBattleAbility(&elm->battleAbility, &tbl->battleAbility, 999, 0);
+                        ccAddAttribute(&elm->attribute, &tbl->attribute, 999, 0);
+                        ccAddTolerance(&elm->tolerance, &tbl->tolerance, 999, 0);
+                        p->maxHP += tbl->maxHP;
+                        p->maxSP += tbl->maxSP;
+                        if (p->base.level >= 99) {
+                            p->base.level = 99;
+                            p->base.exp = 0;
+                            break;
+                        }
+                    }
                 }
             }
         }

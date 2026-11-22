@@ -420,6 +420,39 @@ source row, reproducing all five retail row addresses. Code, data,
 declaration records and type-order counts are unchanged; relative
 source-line spacing still differs.
 
+The `ccSpcChar` destructor keeps each of its five weapon-model,
+weapon-effect and AI deletes on its null guard's source row, on consecutive
+lines as in retail. All eight retail row addresses match.
+
+`ccThSpcDelete` clears the five registry boot parameters in a one-line
+loop, as the lens flare destructor deletes its sprites. All three retail
+row addresses match.
+
+`ccSPC::ChangeWeapon` keeps the unchanged-weapon return and the saved-weapon
+assignment on their guards' source rows. All twenty-six retail row
+addresses match, preserving the reserve-weapon branches, the weapon file
+unload and reload and the `weaponChangeSW` updates.
+
+`ccSPC::SetParty` reads each party member ID into `n` before testing it and
+continues past empty slots, leaving the registry search unnested. The load
+and its `-1` test then occupy separate rows, and the loop increment shares
+the closing brace's row with the skipped-slot target. All twelve retail row
+addresses match. The search still reads `ccPartyManager.memberID[i]`;
+comparing `n` there keeps `n` live in `t0`, while retail records it in `r2`.
+This form reproduces that record without the former dead store.
+
+`ccSpcCheckLevelUp` tests party membership, pending experience and
+active-party absence in three nested guards rather than one `&&` chain,
+giving each test its own row. All twenty-five retail row addresses match;
+the membership and experience tests still share the `saveData` pointer and
+member bit.
+
+These five functions keep their instructions, data and function records;
+relative source-line spacing still differs. `spc.cpp` has one fewer type
+definition in relative retail order and two more at their retail index.
+The destructor's unbraced guards account for the relative-order change,
+which blank-line separation does not avoid. Declaration graphs are unchanged.
+
 `ccNavi::LinkNum` counts each valid neighboring cell on the same source row
 as its validity test. The four guarded increments reproduce all fifteen
 retail row addresses. Relative source-line spacing still differs. Instructions,
