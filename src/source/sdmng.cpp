@@ -1001,10 +1001,11 @@ void ccSaveData::Init(int flag)
 
     plRealName[0] = 0;
     il = plItemList;
-    for (j = 0; j < 99; il++, j++) {
+    for (j = 0; j < 99; j++) {
         il->id = -1;
         il->category = -1;
         il->num = 0;
+        il++;
     }
 
     for (j = 0; j < 320; j++) {
@@ -1013,15 +1014,17 @@ void ccSaveData::Init(int flag)
 
     for (i = 0; i < 18; i++) {
         il = itemList[i];
-        for (j = 0; j < 40; il++, j++) {
+        for (j = 0; j < 40; j++) {
             il->id = -1;
             il->category = -1;
             il->num = 0;
+            il++;
         }
 
         sl = skillList[i];
-        for (j = 0; j < 20; sl++, j++) {
+        for (j = 0; j < 20; j++) {
             *sl = -1;
+            sl++;
         }
     }
 
@@ -1155,9 +1158,7 @@ void ccSaveData::Init(int flag)
         g->cruel = 0;
         g->iq = 0;
         g->pure = 0;
-        g->type[2] = 0;
-        g->type[1] = 0;
-        g->type[0] = 0;
+        g->type[0] = g->type[1] = g->type[2] = 0;
         g->foodNum = -1;
     }
 

@@ -3060,6 +3060,16 @@ symbol entries remain unchanged; fifteen private constants are renumbered,
 and data verification passes. All other top-level debug metrics remain
 unchanged.
 
+`ccSaveData::Init` advances the player-item, ordinary-item and skill
+pointers at their loop-body ends, leaving index increments in the headers
+as matched inventory/reset siblings do. Its growth-type reset is one chain,
+`g->type[0] = g->type[1] = g->type[2] = 0`, preserving retail's right-to-left
+store order under one row. All 198 retail row addresses match, preserving
+all reset values, optional sound/display settings, loops and the documented
+32-entry `protectArea` clear. Relative source-line spacing still differs.
+Native sections remain unchanged; all other top-level debug metrics remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
