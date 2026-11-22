@@ -3799,6 +3799,13 @@ setup. All 195 compiler-only functions remain exact, and only debug sections
 change. Instructions, data, function attributes, and aggregate debug
 comparison metrics remain unchanged.
 
+`ccMagicCircleElement::Draw` reproduces all 35 retail row addresses
+with the scale load and speed addition in separate statements, matching the
+fade-ramp structure in the same function. All 195 compiler-only functions
+remain exact, and only debug sections change. Type-entry LCS decreases to
+9,793, while type-entry and full-definition exact-position counts increase
+to 1,514 and 1,510. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

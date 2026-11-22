@@ -4415,7 +4415,9 @@ void ccMagicCircleElement::Draw()
     cmp->SetTransparency(m_transparency);
     cmp->Draw();
     if (m_scaleSpd != 0.0f) {
-        float s = m_scale[0] + m_scaleSpd;
+        float s = m_scale[0];
+
+        s += m_scaleSpd;
 
         if (m_scaleSpd > 0.0f) {
             if (s >= m_scaleLimit) {
