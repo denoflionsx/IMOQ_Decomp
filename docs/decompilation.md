@@ -4406,6 +4406,16 @@ unchanged. All 170 compiler-only functions, instructions, data, relocations,
 and raw symbol entries remain exact; only debug sections and eight
 compiler-private numbers change. Other debug comparison metrics remain unchanged.
 
+`ccAI::CheckBossEntry` reproduces all fourteen retail row addresses
+with a short first target-mask arm and a separate list-head assignment followed
+by a `while` traversal. The short arm removes extra assignment/closing rows
+at +0x0c/+0x10; the traversal recovers initial and repeated test rows at
++0x20/+0x70. Target-mask values, command-list order, boss and entry-root tests,
+first-match break, next-command lookup, and result remain unchanged.
+All 170 compiler-only functions, instructions, data, relocations, and raw symbol
+entries remain exact; only line tables and one compiler-private number change.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

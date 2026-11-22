@@ -8347,14 +8347,13 @@ ccChar* ccAI::CheckBossEntry(int n)
     int targetType;
 
     result = 0;
-    if (n == 0) {
-        targetType = 0xC0;
-    }
+    if (n == 0) { targetType = 0xC0; }
     else {
         targetType = 0x80;
     }
 
-    for (cmndE = cmndEneRoot; cmndE; cmndE = NextCmnd(cmndE)) {
+    cmndE = cmndEneRoot;
+    while (cmndE) {
         if (targetType & cmndE->base->type) {
             ep = (ccEntryObj*)cmndE;
             if ((cmndE->base->type & 0x80) || !ep->entParam.entRoot) {
@@ -8362,6 +8361,8 @@ ccChar* ccAI::CheckBossEntry(int n)
                 break;
             }
         }
+
+        cmndE = NextCmnd(cmndE);
     }
 
     return result;
