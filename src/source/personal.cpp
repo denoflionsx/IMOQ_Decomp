@@ -4092,27 +4092,17 @@ int ccAI::CheckHealParty(int flag)
         pp = getPartyMenberChar(i);
         if (pp) {
             cp = pp->GetCondition();
-            if (pp->condition.dead) {
-                m |= 1;
-            }
+            if (pp->condition.dead) m |= 1;
 
-            if (!pp->condition.dead && CheckNeedHealing(pp, flag)) {
-                m |= 2;
-            }
+            if (!pp->condition.dead && CheckNeedHealing(pp, flag)) m |= 2;
 
-            if (!cp->dead && CheckConditionMinus(pp, -1)) {
-                m |= 4;
-            }
+            if (!cp->dead && CheckConditionMinus(pp, -1)) m |= 4;
 
-            if (!cp->dead && CheckConditionMinus(pp, -2)) {
-                m |= 8;
-            }
+            if (!cp->dead && CheckConditionMinus(pp, -2)) m |= 8;
         }
     }
 
-    if (!m) {
-        return -2;
-    }
+    if (!m) return -2;
 
     m2 = m;
     m3 = 0;
@@ -4121,33 +4111,22 @@ int ccAI::CheckHealParty(int flag)
         j = sl[i];
         if (j != -1) {
             if (j == 180) {
-                if (ccSkillCostCheck(bodyPtr, j)) {
-                    m &= ~1;
-                }
+                if (ccSkillCostCheck(bodyPtr, j)) m &= ~1;
                 else {
                     m3 |= 1;
                 }
-            }
-            else if ((unsigned int)(j - 150) <= 4 || j == 155) {
-                if (ccSkillCostCheck(bodyPtr, j)) {
-                    m &= ~2;
-                }
+            } else if ((unsigned int)(j - 150) <= 4 || j == 155) {
+                if (ccSkillCostCheck(bodyPtr, j)) m &= ~2;
                 else {
                     m3 |= 2;
                 }
-            }
-            else if (j == 178) {
-                if (ccSkillCostCheck(bodyPtr, j)) {
-                    m &= ~4;
-                }
+            } else if (j == 178) {
+                if (ccSkillCostCheck(bodyPtr, j)) m &= ~4;
                 else {
                     m3 |= 4;
                 }
-            }
-            else if (j == 179) {
-                if (ccSkillCostCheck(bodyPtr, j)) {
-                    m &= ~8;
-                }
+            } else if (j == 179) {
+                if (ccSkillCostCheck(bodyPtr, j)) m &= ~8;
                 else {
                     m3 |= 8;
                 }
@@ -4156,41 +4135,28 @@ int ccAI::CheckHealParty(int flag)
     }
 
     il = saveData->GetItemList(bodyPtr->base->id);
-    for (i = 0; i < 40; i++) {
-        if (CheckUsableItem(il[i].category << 16) && il[i].id != -1) {
-            n = (il[i].category << 16) | il[i].id;
-            if (ccGetItemParam(n)->skillID == 180) {
-                m &= ~1;
-            }
+    for (i = 0; i < 40; i++)
+        if (CheckUsableItem(il[i].category << 16)) {
+            if (il[i].id != -1) {
+                n = (il[i].category << 16) | il[i].id;
+                if (ccGetItemParam(n)->skillID == 180) m &= ~1;
 
-            if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22)) {
-                m &= ~2;
-            }
+                if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22)) {
+                    m &= ~2;
+                }
 
-            if (ccGetSkillParam(ccGetItemParam(n)->skillID)->type & 0x40000) {
-                m &= ~2;
-            }
+                if (ccGetSkillParam(ccGetItemParam(n)->skillID)->type & 0x40000) m &= ~2;
 
-            if (ccGetItemParam(n)->skillID == 178) {
-                m &= ~4;
-            }
+                if (ccGetItemParam(n)->skillID == 178) m &= ~4;
 
-            if (ccGetItemParam(n)->skillID == 179) {
-                m &= ~8;
+                if (ccGetItemParam(n)->skillID == 179) m &= ~8;
             }
         }
-    }
 
-    if (!m) {
-        result = 2;
-    }
-    else if (m != m2) {
-        result = 1;
-    }
+    if (!m) result = 2;
+    else if (m != m2) result = 1;
     else if (m == m2) {
-        if (m3) {
-            result = -1;
-        }
+        if (m3) result = -1;
         else {
             result = 0;
         }

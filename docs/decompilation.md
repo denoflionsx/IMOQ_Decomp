@@ -5056,6 +5056,16 @@ the loop changes native code and loses the retail row at `+0x7C`. The retained
 layout changes only debug sections in the raw object; all function attributes
 remain exact.
 
+`ccAI::CheckHealParty` retains all 49 retail row addresses with extra rows at
+`+0xF8` (party-loop increment), `+0x164` (skill-presence guard), and `+0x280`
+(skill-loop increment). Short need-bit, skill-cost, and item-availability updates,
+separate item usability/presence checks, an unbraced item loop, and short result
+choices recover the retail rows. Keep the category/ID item check braced. Keep
+the party-member assignment separate: combining it with its guard and unbracing
+the party loop changes native code and loses `+0x54`. All native sections,
+relocations, and function debug records remain exact in the retained layout;
+private compiler numbers and file-scope type order change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
