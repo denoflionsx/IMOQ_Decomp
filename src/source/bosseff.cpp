@@ -5530,12 +5530,8 @@ ccBossEffThunder3::ccBossEffThunder3(sceVu0FVECTOR* sp, sceVu0FVECTOR* ep, float
 
     ccsc = ccStream::GetCCSAdrs("particle");
     char* cltstr[2] = { "CLT_x012", "CLT_x012c1" };
-    if (type < 0) {
-        type = 0;
-    }
-    else if (type > 1) {
-        type = 1;
-    }
+    if (type < 0) type = 0;
+    else if (type > 1) type = 1;
 
     cmp = static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF("CMP_x012", 0));
     clt = static_cast<ccClutChunk*>(ccsc->GetChunkAdrsF(cltstr[type], 0));

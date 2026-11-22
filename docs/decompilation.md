@@ -3682,6 +3682,11 @@ short guards for the animation restart and both light-angle wraps. Only
 debug sections change. Type-entry LCS increases to 9,795; instructions,
 data, function attributes, and other debug comparison metrics remain unchanged.
 
+`ccBossEffThunder3` construction reproduces all 30 retail row addresses
+with short lower and upper type-clamp guards. Only debug sections change.
+Type-entry and full-definition LCS decrease to 9,794 and 9,764; instructions,
+data, function attributes, and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
