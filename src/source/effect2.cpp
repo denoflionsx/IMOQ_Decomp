@@ -2607,16 +2607,12 @@ ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
 
 ccFireSummonElement::~ccFireSummonElement()
 {
-    for (int i = 0; i < m_elmNum; i++) {
+    for (int i = 0; i < m_elmNum; i++)
         delete m_elements[i].elm;
-    }
 
-    if (m_elmNum == 1) {
-        delete m_elements;
-    }
-    else {
+    if (m_elmNum == 1) delete m_elements;
+    else
         delete[] m_elements;
-    }
 }
 
 void ccFireSummonElement::Main()

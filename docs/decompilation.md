@@ -2741,6 +2741,16 @@ Relative source-line spacing still differs. Native sections remain unchanged.
 Both retail-position type counts increase by one, with type-order subsequences
 and declaration mappings unchanged.
 
+`ccFireSummonElement::~ccFireSummonElement` leaves its per-element virtual-delete
+loop unbraced, following the matched `ccFallElement` destructor. Its scalar
+table delete shares the size guard, and the array-delete alternative is
+unbraced. All seven retail row addresses match, preserving element order,
+allocation-form selection, base destruction and final deallocation. Relative
+source-line spacing still differs. Native sections remain unchanged. The
+type-entry order subsequence increases by two; the type-entry and full-definition
+retail-position counts decrease by two and one respectively. Other type metrics
+and declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
