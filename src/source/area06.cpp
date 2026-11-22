@@ -143,12 +143,8 @@ EVENTAREA06::EVENTAREA06()
         }
     }
 
-    if (game->areaPrev == 2) {
-        dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker02", 0);
-    }
-    else {
-        dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
-    }
+    if (game->areaPrev == 2) dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker02");
+    else dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker01");
 
     dmy->pos[3] = dmy->rot[2];
     worldman->SetStartPos(dmy->pos);
@@ -161,8 +157,7 @@ EVENTAREA06::~EVENTAREA06()
 {
     int i;
 
-    for (i = 0; i < 25; i++)
-        delete cloud[i];
+    for (i = 0; i < 25; i++) delete cloud[i];
 }
 
 void EVENTAREA06::DrawBG()

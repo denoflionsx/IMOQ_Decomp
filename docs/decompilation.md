@@ -5037,9 +5037,17 @@ lens-flare delete: retail rows at the loop (+0x30) and the flare delete
 (+0x64), with none at +0x3c or +0x54. All five retail row addresses match; only
 line-table sections change.
 
-`EVENTAREA06::~EVENTAREA06` uses a two-line single-statement deletion loop. Its four retail row addresses remain, with one extra row at the cloud
-delete, down from two. All 25 cloud destructions, the local index and base
-destruction are preserved; only line-table sections change.
+`EVENTAREA06::~EVENTAREA06` writes its cloud-deletion loop on one line: retail's
+row at +0x30 covers the loop and the delete (+0x3c), which has no row of its own.
+All four retail row addresses match; only line-table sections change.
+
+`EVENTAREA06::EVENTAREA06` selects the start marker with `if (x) a;` and
+`else b;` on the next line, each arm fetching its chunk through the existing
+`GetChunk` inline. Retail has a row at the test (+0x618) that runs through the
+first arm's call, and the second arm's own row at +0x650. Written with
+`GetChunkAdrsF` directly, MWCC folds the two assignments to `dmy` into one
+statement on the `else` line and drops the row at +0x650. All 80 retail row
+addresses match; only line-table sections change.
 
 `ccBossEffLaserRain2::~ccBossEffLaserRain2` uses two-line single-statement
 branches for array or single laser-storage deletion. All ten retail row
