@@ -3774,6 +3774,13 @@ the original store order. All 63 compiler-only functions, instructions, data,
 relocations, and raw symbol entries remain exact; two compiler-private
 numbers increase by one. Other debug comparison metrics remain unchanged.
 
+`SaveData_control::DispButton` reproduces all 29 retail row addresses
+with the floating-point brightness calculation assigned to the existing
+`spd` local before its conversion to `bn`. All 20 compiler-only functions
+remain exact, and only debug sections change. Type-entry and full-definition
+LCS increase to 9,794 and 9,766, with exact-position counts of 1,513 and 1,507;
+instructions, data, function attributes, and other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
