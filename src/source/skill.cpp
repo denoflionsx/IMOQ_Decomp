@@ -731,21 +731,16 @@ void ccSkill::NoteEventAffect(unsigned int a)
     switch (a) {
     case 1:
     case 3:
-        if (ccCheckTarget(target) && !target->condition.dead) {
-            ccSkillDamage(creator, target, acFlag, ID);
-        }
-        else {
+        if (ccCheckTarget(target) && !target->condition.dead) { ccSkillDamage(creator, target, acFlag, ID); }
+        else
             ccSkillDamage(creator, tPos, tType, ID);
-        }
         break;
     case 2:
     case 4:
         p3 = 0;
         p2 = 0;
         p1 = 1;
-        if (ccCheckTarget(target)) {
-            target->EntryAffect(creator, a, p1, p2, p3);
-        }
+        if (ccCheckTarget(target)) { target->EntryAffect(creator, a, p1, p2, p3); }
         break;
     case 5:
         holdFlag = 1;

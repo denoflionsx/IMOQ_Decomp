@@ -1708,6 +1708,12 @@ preserving the four separate frame increments, scale updates, `ccSetDist`
 calls and final transparency stores. Relative source-line spacing still
 differs; native sections remain unchanged.
 
+`ccSkill::NoteEventAffect` keeps target damage and affect calls with
+their guards and leaves the fallback damage call unbraced. All twelve retail
+row addresses match, preserving `p1`, `p2` and `p3`, both damage overloads,
+case dispatch and hold-state updates. Relative source-line spacing still
+differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
