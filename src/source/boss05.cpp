@@ -1406,7 +1406,8 @@ void ccBoss05::OnThinkChase()
         actProccess++;
         break;
     case 1:
-        dirc[2] = moveDirc = targetDirc;
+        moveDirc = targetDirc;
+        dirc[2] = moveDirc;
         sceVu0CopyVector(m_brotherP->dirc, dirc);
         sceVu0CopyVector(m_brotherM->dirc, dirc);
         if (actCount++ == 60 || targetDist < 300.0f) {
