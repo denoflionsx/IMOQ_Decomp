@@ -4087,8 +4087,9 @@ ccBossEffThunderStorm::~ccBossEffThunderStorm()
 
     tbl = m_tbl;
     n = m_num;
-    for (i = 0; i < n; tbl++, i++) {
+    for (i = 0; i < n; i++) {
         delete tbl->thunder;
+        tbl++;
     }
 
     delete[] m_tbl;
