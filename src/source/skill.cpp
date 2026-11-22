@@ -919,17 +919,14 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
     tType = target->GetType();
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (rType) {
-            CopyCharPosP(s->pos0, attacker);
-        }
+        if (rType) { CopyCharPosP(s->pos0, attacker); }
         else {
             CopyCharPosP(s->pos0, target);
         }
 
         if (tType & 6) {
             cmnd = cmndPcRoot;
-        }
-        else if (tType & 0xE0) {
+        } else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
         }
         else {
@@ -958,8 +955,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
 
                         if (acFlag && target == cmnd) {
                             dmgRate = 2.0f;
-                        }
-                        else if (halfDmgFlag && target != cmnd) {
+                        } else if (halfDmgFlag && target != cmnd) {
                             dmgRate = 0.5f;
                         }
                         else {

@@ -4160,6 +4160,15 @@ The bypass order, common application block, failure feedback, and direct-target
 path remain unchanged. All 54 compiler-only functions remain exact, and
 only debug sections change. Other debug comparison metrics remain unchanged.
 
+The character-target `ccSkillDamage` overload with an `acFlag`
+reference reproduces all 70 retail row addresses with the position-copy and
+command-list layouts verified in its skill siblings, plus a cuddled damage-rate
+`else if`. Critical-hit handling, chat calls, declarations, and locals remain
+unchanged. All 54 compiler-only functions remain exact, and only debug
+sections change. Type-entry and definition LCS increase to 9,794 and 9,766;
+variable-owned type LCS and exact-position counts decrease to 2,224 and 474.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
