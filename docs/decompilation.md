@@ -1645,6 +1645,12 @@ guard. All thirty-one retail row addresses match, preserving DMA and buffer
 state, interrupt exits, both local records and thread-call order. Relative
 source-line spacing still differs; native sections remain unchanged.
 
+`ccFireElement::Draw` keeps its animation restart and umbrella-angle
+wrap with their guards. All twenty-six retail row addresses match, preserving
+`fire`, `kasa`, `anmEnd` and `mat`, the matrix APIs, draw order and transparency
+handling. Relative source-line spacing still differs; native sections remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

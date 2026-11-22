@@ -4675,17 +4675,13 @@ void ccFireElement::Draw()
     SetFrameMatrix(fire, mat);
     fire->localtp = m_transparency;
     fire->Draw();
-    if (anmEnd) {
-        fire->SetAnm(fire->anmChunk, 0);
-    }
+    if (anmEnd) { fire->SetAnm(fire->anmChunk, 0); }
 
     SetFrameMatrix(kasa, mat);
     kasa->SetTransparency(m_transparency);
     kasa->Draw();
     m_kasaRot += 0.10471976f;
-    if (m_kasaRot > 3.1415927f) {
-        m_kasaRot -= 6.2831855f;
-    }
+    if (m_kasaRot > 3.1415927f) { m_kasaRot -= 6.2831855f; }
 }
 
 ccNeedleElement::ccNeedleElement()
