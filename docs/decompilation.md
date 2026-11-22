@@ -2139,6 +2139,12 @@ texture locking, material APIs, crisis gating and background-layer order. The
 other towns use the same UV-animation structure. Relative source-line spacing
 still differs; native sections and all other comparison metrics remain unchanged.
 
+`ROOTTOWN03::DrawBG` keeps both UV-scroll resets with their guards,
+matching the recovered layout in its town 01 sibling. All thirty-two retail
+row addresses match, preserving static animation state, locals, the four-clump
+draw loop, material updates and crisis layers. Relative source-line spacing
+still differs; native sections and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
