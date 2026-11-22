@@ -3548,6 +3548,11 @@ generator. Its kyvia03 and kyvia04 siblings have the same guard structure.
 Only debug sections change; instructions, data, function attributes, and other
 debug comparison metrics remain unchanged.
 
+`ccBossKyvia03::CheckDmgSmokeEff` likewise reproduces all 23 retail row
+addresses with the two short rejection guards verified in kyvia02. Account
+for its four-byte shift in the HP threshold fields when preparing analysis
+context. Only debug sections change; all other comparison metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

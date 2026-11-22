@@ -903,14 +903,10 @@ int ccBossKyvia03::CheckDmgSmokeEff()
     sceVu0FVECTOR dmy;
 
     dmyProccess = HpProccess + 1;
-    if (DiscLV != DiscMaxLV) {
-        return -1;
-    }
+    if (DiscLV != DiscMaxLV) return -1;
 
     if (MaxHP - SwitchHp * dmyProccess >= SlaveCore->GetHP()) {
-        if (DmgGp[HpProccess]) {
-            return -1;
-        }
+        if (DmgGp[HpProccess]) return -1;
     }
     else {
         return -1;
