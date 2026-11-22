@@ -7536,7 +7536,8 @@ static void eventSub(int grp)
     }
 
     eventMng->ClearCurrentOpen();
-    for (ev = 0; ev < 62; ev++) {
+    ev = 0;
+    for (; ev < 62; ev++) {
         // -1 terminates; the empty arm is intentional
         if (*eot != -1) {
         }

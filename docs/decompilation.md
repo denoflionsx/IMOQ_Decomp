@@ -3473,6 +3473,11 @@ the `for` loop, leaving its initializer empty. This separates the index store
 from the initial branch to the loop condition. Only the raw line table changes;
 instructions, data, function attributes, and other debug metrics are unchanged.
 
+`eventSub` likewise reproduces all 25 retail row addresses when `ev = 0`
+precedes its `for` loop, matching the verified structure in `ccEventFlagSet`.
+Only the raw line table changes; all instructions, data, function attributes,
+and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
