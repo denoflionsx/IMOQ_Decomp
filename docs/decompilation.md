@@ -4213,6 +4213,16 @@ All 54 compiler-only functions, instructions, data, relocations, and raw symbol
 entries remain exact; only debug sections and six compiler-private numbers
 change. Other debug comparison metrics remain unchanged.
 
+`ccSkill::ConvergenceSystem` reproduces all 85 retail row addresses with
+cuddled timing and charge-state `else if` arms, unbraced multiline element
+and sound calls, and a short guarded charge-effect update. These remove seven
+extra rows. Putting the element and sound calls on their guard lines also
+removes two retail call rows; their separate lines retain both. Timing,
+repeated target checks, fragment tables, damage, and completion flags remain
+unchanged. All 54 compiler-only functions remain exact, and only debug sections
+change. Type-entry and full-definition exact-position counts each increase by
+one, to 1,520 and 1,515; other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

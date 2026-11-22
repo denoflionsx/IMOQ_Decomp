@@ -2553,14 +2553,12 @@ void ccSkill::ConvergenceSystem()
             level = ID - 276;
             break;
         }
-    }
-    else if (count == START) {
+    } else if (count == START) {
         if (target && ccCheckTarget(target)) {
             sceVu0CopyVector(tp, target->pos);
             sceVu0CopyVector(tPos, target->pos);
-            if (level >= 3) {
+            if (level >= 3)
                 m_effElm = ccConvergenceElementGenerate(this, param->type & 0xFC, level);
-            }
             else {
                 effPtr[0] = effSkillChargeObject(target, param->type, level);
                 ccSeOn3D(63, tPos);
@@ -2573,17 +2571,13 @@ void ccSkill::ConvergenceSystem()
                 creator->skillStatus = 0;
             }
         }
-    }
-    else if (count == MOVE) {
+    } else if (count == MOVE) {
         if (level < 3) {
             ccSeOn3D(64, tPos);
         }
-    }
-    else if (count == FIRE) {
+    } else if (count == FIRE) {
         atkCnt = 1;
-        if (level < 3 && effPtr[0]) {
-            effPtr[0]->temp[0].i = 1;
-        }
+        if (level < 3 && effPtr[0]) effPtr[0]->temp[0].i = 1;
 
         if (creator && (type == 0 || type == 2)) {
             creator->skillID = 0;
@@ -2598,8 +2592,7 @@ void ccSkill::ConvergenceSystem()
                     ccSkillDamage(creator, target, acFlag, ID);
                 }
             }
-        }
-        else if (effPtr[0] && effPtr[0]->temp[0].i > 1) {
+        } else if (effPtr[0] && effPtr[0]->temp[0].i > 1) {
             if (tempCnt == 0) {
                 if (tempCnt == 0 && target != 0 && ccCheckTarget(target)) {
                     sceVu0CopyVector(tp, target->pos);
@@ -2631,9 +2624,8 @@ void ccSkill::ConvergenceSystem()
                         cameraShake(0, 2, 10, 0);
                     }
 
-                    if ((param->type & 0xFC) == 8) {
+                    if ((param->type & 0xFC) == 8)
                         ccSeOn3DNote(66, tPos, 52);
-                    }
                     else {
                         effSkillBreakSE(tp, param->type & 0xFC);
                     }
