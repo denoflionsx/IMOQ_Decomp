@@ -4896,10 +4896,12 @@ the compiler unrolls under one row (retail +0x34, +0x44, +0x50 and +0x60, betwee
 the `maxf` and outer-loop rows). It stores the 2x2 minor in `f` and takes
 `f = fabs(f)` as its own statement: retail starts that row at the `fptodp` call
 (+0xec), after the minor's row at +0x70. All 37 retail row addresses match.
+
 `m2a` clears the degenerate axis with one chained assignment, `a[3] = a[2] =
 a[1] = a[0] = 0.0f`: retail has one row at +0x2c for the stores and the next at
 the branch (+0x38), whose delay slot holds the last store. All 11 retail row
 addresses match.
+
 `ccDLSort::Add` writes each child read and its null test on one line,
 `nxt = nxt->GetBack(); if (nxt == 0) {` and its `GetFront` twin: retail has one row
 for the read and the test (+0x50 and +0x64) and the next at the `return` (+0x5c and
@@ -4911,6 +4913,7 @@ the condition gives the same rows but records `nxt` in `r5`; retail records it i
 &sysLayer;` and `if (viewFlag) delete view;`: retail has one row for each (+0x24 and
 +0x38), with no row at the store (+0x30) or inside the `ccView` deletion (+0x44,
 +0xa0). All six retail row addresses match.
+
 `ccLayer::AddAll` writes the sort-tree guard and the draw-group guard on one line
 each: retail has no row at the `StoreDLNode` call (+0x28) or the `AddPacketAfter`
 call and its join (+0x228, +0x294). It stores both GIF tag doublewords on one line,
