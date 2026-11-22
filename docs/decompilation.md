@@ -4917,6 +4917,23 @@ full-definition LCS each increase by four, to 9,784 and 9,757; exact-position
 counts each decrease by one, to 1,527 and 1,522. Other top-level metrics remain
 unchanged because the table still has one extra row.
 
+`ccAI::ChatCommandFulfilCheck` reproduces all 96 retail row addresses
+with the existing `cp` assigned from `GetCondition` inside the dead-state test,
+a short ghost-message guard, cuddled outer command `else if` arms, and a
+separate command-zero gate before its skill checks. The nested gate recovers
++0x254; the other changes remove +0x18/+0x3c/+0x178/+0x2c0/+0x354/+0x3b8/+0x44c.
+A standalone accessor assignment still retains +0x18; using its result in the
+first test removes that boundary while preserving `cp`'s retail record.
+Condition rejection, skill/item fallback, battle and command checks, healing
+responses, ocarina gating, first-time flags, and the existing ok/deny/cancel
+paths remain unchanged. All 170 compiler-only functions, native sections,
+relocations, raw symbol entries, and this function's complete retail local
+records remain exact. Only debug sections and twenty-two compiler-private
+numbers change, and the data audit passes. Row-PC agreement rises to 3,511 of
+4,397 tables. Type-entry/full-definition LCS decrease by one, to 9,783/9,756;
+exact positions increase by one, to 1,528/1,523. Variable-owned type LCS and
+positions increase by one, to 2,223/478. Other top-level metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

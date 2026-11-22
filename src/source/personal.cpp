@@ -2454,11 +2454,8 @@ int ccAI::ChatCommandFulfilCheck()
     ccCondition* cp;
     int i;
 
-    cp = &bodyPtr->condition;
-    if (bodyPtr->condition.dead) {
-        if (!((rand() >> 3) & 3)) {
-            ChatMessageGhost();
-        }
+    if ((cp = bodyPtr->GetCondition())->dead) {
+        if (!((rand() >> 3) & 3)) ChatMessageGhost();
 
         goto deny;
     }
@@ -2494,8 +2491,7 @@ int ccAI::ChatCommandFulfilCheck()
         }
 
         firstTime = 1;
-    }
-    else if (chatCmdNew == 13 || chatCmdNew == 14 || chatCmdNew == 0) {
+    } else if (chatCmdNew == 13 || chatCmdNew == 14 || chatCmdNew == 0) {
         if (game->inBattle != 1) {
             ChatMessageNoBattleModeDeny();
             goto deny;
@@ -2514,14 +2510,15 @@ int ccAI::ChatCommandFulfilCheck()
             }
         }
 
-        if (chatCmdNew == 0 && !CheckSkillList2(0, 0xE0) && !CheckSkillList2(1, 0xE0)) {
-            ChatMessageCanNot();
-            goto deny;
+        if (chatCmdNew == 0) {
+            if (!CheckSkillList2(0, 0xE0) && !CheckSkillList2(1, 0xE0)) {
+                ChatMessageCanNot();
+                goto deny;
+            }
         }
 
         firstTime = 1;
-    }
-    else if (chatCmdNew == 16) {
+    } else if (chatCmdNew == 16) {
         i = CheckHealParty(1);
         if (i == -2) {
             ChatMessageAccept();
@@ -2539,16 +2536,14 @@ int ccAI::ChatCommandFulfilCheck()
         }
 
         firstTime = 1;
-    }
-    else if (chatCmdNew == 18) {
+    } else if (chatCmdNew == 18) {
         if (!CheckBuffSkillListNum() && !SearchItemListByBuff()) {
             ChatMessageCanNot();
             goto deny;
         }
 
         firstTime = 1;
-    }
-    else if (chatCmdNew == 17) {
+    } else if (chatCmdNew == 17) {
         if (game->inBattle != 1) {
             ChatMessageNoBattleModeDeny();
             goto cancel;
@@ -2560,8 +2555,7 @@ int ccAI::ChatCommandFulfilCheck()
         }
 
         firstTime = 1;
-    }
-    else if (chatCmdNew == 19) {
+    } else if (chatCmdNew == 19) {
         if (game->area != 2 || (worldman->GetFieldType() == 4 && !game->dungeon)) {
             ChatMessageDisableOcarinaDeny();
             goto cancel;
