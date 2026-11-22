@@ -4542,6 +4542,20 @@ raw symbol entries remain exact. Only debug sections and fourteen
 compiler-private numbers change, and the data audit passes. Every top-level
 debug comparison metric remains unchanged because both tables remain partial.
 
+`ccAI::DebuffForUnusedEnemy` and `ccAI::BuffForUnusedFellow` each
+reproduce all 22 retail row addresses with short skill/item-selection guards,
+short missing-target and duplicate-message returns, and a cuddled item-dispatch
+`else if`. These remove the same six extra rows in each function: +0xac,
++0x1a4, +0x1cc, +0x288, +0x358, and +0x408. The short guards follow the
+verified layout in the matched AI chat and scheduling routines. Skill-cost
+eligibility, item precedence, target selection, history/queue suppression,
+message classes, delay, sender/receiver IDs, and return values remain unchanged.
+All 170 compiler-only functions remain exact, and only debug sections change;
+native data, relocations, raw symbol entries, and private names remain exact.
+Row-PC agreement rises to 3,444 of 4,397 tables. Type-entry and full-definition
+exact-position counts each decrease by one, to 1,519 and 1,514; every other
+top-level debug comparison metric remains unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

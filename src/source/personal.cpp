@@ -7646,35 +7646,24 @@ int ccAI::DebuffForUnusedEnemy(int sid)
     ccChar* p;
 
     si = 0;
-    if (CheckSkillList(sid) && ccSkillCostCheck(bodyPtr, sid)) {
-        si = 1;
-    }
+    if (CheckSkillList(sid) && ccSkillCostCheck(bodyPtr, sid)) si = 1;
 
     iid = SearchItemListBySkill(sid);
-    if (iid != -1) {
-        si = 2;
-    }
+    if (iid != -1) si = 2;
 
     if (si) {
         p = SearchDebuffUnusedEnemy(sid);
-        if (!p) {
-            return 0;
-        }
+        if (!p) { return 0; }
 
         if (si == 1) {
             nm = 0x60000;
-            if (ccAISys->SearchHistoryMessageP(nm, sid, 90, p) || ccAISys->SearchQueuedP(nm, sid, p)) {
-                return 0;
-            }
+            if (ccAISys->SearchHistoryMessageP(nm, sid, 90, p) || ccAISys->SearchQueuedP(nm, sid, p)) { return 0; }
 
             m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
             ccAISysMsgSendP(nm, -1, m, m, 0, 30, sid, p);
-        }
-        else if (si == 2) {
+        } else if (si == 2) {
             nm = 0x70000;
-            if (ccAISys->SearchHistoryMessageP(nm, iid, 180, p) || ccAISys->SearchQueuedP(nm, iid, p)) {
-                return 0;
-            }
+            if (ccAISys->SearchHistoryMessageP(nm, iid, 180, p) || ccAISys->SearchQueuedP(nm, iid, p)) { return 0; }
 
             m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
             ccAISysMsgSendP(nm, -1, m, m, 0, 30, iid, p);
@@ -7695,35 +7684,24 @@ int ccAI::BuffForUnusedFellow(int sid)
     ccChar* p;
 
     si = 0;
-    if (CheckSkillList(sid) && ccSkillCostCheck(bodyPtr, sid)) {
-        si = 1;
-    }
+    if (CheckSkillList(sid) && ccSkillCostCheck(bodyPtr, sid)) si = 1;
 
     iid = SearchItemListBySkill(sid);
-    if (iid != -1) {
-        si = 2;
-    }
+    if (iid != -1) si = 2;
 
     if (si) {
         p = SearchBuffUnusedFellow(sid);
-        if (!p) {
-            return 0;
-        }
+        if (!p) { return 0; }
 
         if (si == 1) {
             nm = 0x60000;
-            if (ccAISys->SearchHistoryMessageP(nm, sid, 90, p) || ccAISys->SearchQueuedP(nm, sid, p)) {
-                return 0;
-            }
+            if (ccAISys->SearchHistoryMessageP(nm, sid, 90, p) || ccAISys->SearchQueuedP(nm, sid, p)) { return 0; }
 
             m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
             ccAISysMsgSendP(nm, -1, m, m, 0, 30, sid, p);
-        }
-        else if (si == 2) {
+        } else if (si == 2) {
             nm = 0x70000;
-            if (ccAISys->SearchHistoryMessageP(nm, iid, 180, p) || ccAISys->SearchQueuedP(nm, iid, p)) {
-                return 0;
-            }
+            if (ccAISys->SearchHistoryMessageP(nm, iid, 180, p) || ccAISys->SearchQueuedP(nm, iid, p)) { return 0; }
 
             m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
             ccAISysMsgSendP(nm, -1, m, m, 0, 30, iid, p);
