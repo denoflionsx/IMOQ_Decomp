@@ -3944,6 +3944,14 @@ One extra row remains at the second sound call; the two original calls stay
 separate. All 195 compiler-only functions remain exact, and only debug sections
 change. Aggregate debug comparison metrics remain unchanged.
 
+`ccThMother` reproduces all 82 retail row addresses with nested event-phase,
+game-pause, and pad-connection guards around the disconnected-pad pause path.
+The combined condition omits the game and pad load rows. The existing
+pause/reconnect loop and its literal pragma remain unchanged. All 34
+compiler-only functions, instructions, data, relocations, and raw symbol
+entries remain exact; only line tables and 49 compiler-private numbers
+change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

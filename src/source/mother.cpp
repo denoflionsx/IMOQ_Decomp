@@ -443,40 +443,44 @@ restart:
             ccDeleteAllThread();
             break;
         default:
-            if (eventMng->enablePhase >= 4 && !game->pauseFlag && PadConnected(&ccSys->pad[0]) == 0) {
-                FlipOff(game);
-                evTscb->mask &= ~2;
-                ccSleepThread(evTscb);
+            if (eventMng->enablePhase >= 4) {
+                if (!game->pauseFlag) {
+                    if (PadConnected(&ccSys->pad[0]) == 0) {
+                        FlipOff(game);
+                        evTscb->mask &= ~2;
+                        ccSleepThread(evTscb);
 
 #pragma stale_hascall(0, 0, 0, 0, 1, 1, 1)
-                fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);
-                while (1) {
-                    game->fade->SendPacket();
-                    fb = font;
-                    font = fontSys;
-                    font->SetType(1);
-                    font->SetAlpha(0x80);
-                    font->SetLocate(16.0f, 10.0f);
-                    font->SetColor(20);
-                    font->MakePacketStr((char*)"P A U S E", 0);
-                    font->SetType(0);
-                    if (PadConnected(&ccSys->pad[0])) {
-                        font->SetLocate(18.0f, 16.0f);
-                        font->MakePacketStr((char*)"START button: Retun to game", 0);
-                        font->SetColor(7);
-                        if (ccSys->pad[0].push & SCE_PADstart) {
-                            break;
+                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);
+                        while (1) {
+                            game->fade->SendPacket();
+                            fb = font;
+                            font = fontSys;
+                            font->SetType(1);
+                            font->SetAlpha(0x80);
+                            font->SetLocate(16.0f, 10.0f);
+                            font->SetColor(20);
+                            font->MakePacketStr((char*)"P A U S E", 0);
+                            font->SetType(0);
+                            if (PadConnected(&ccSys->pad[0])) {
+                                font->SetLocate(18.0f, 16.0f);
+                                font->MakePacketStr((char*)"START button: Retun to game", 0);
+                                font->SetColor(7);
+                                if (ccSys->pad[0].push & SCE_PADstart) {
+                                    break;
+                                }
+                            }
+
+                            font = fb;
+                            tsm->Breath(1);
                         }
+
+                        game->fade->DeleteFade(fn);
+                        WakeFlipOn(game);
+                        ccWakeThread(evTscb);
+                        evTscb->mask |= 2;
                     }
-
-                    font = fb;
-                    tsm->Breath(1);
                 }
-
-                game->fade->DeleteFade(fn);
-                WakeFlipOn(game);
-                ccWakeThread(evTscb);
-                evTscb->mask |= 2;
             }
             break;
         }
