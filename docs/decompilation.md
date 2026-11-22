@@ -2331,6 +2331,13 @@ retail row addresses match; relative source-line spacing still differs. Only
 debug sections change. Both retail-position type counts increase by one,
 with type-order subsequences and declaration mappings unchanged.
 
+`SaveData_control::SlotSelect` keeps both slot-wrap assignments with
+their guards. The independent checks, key-repeat inline, confirmation/cancellation
+handling and save-system APIs are preserved. All twenty-eight retail row addresses
+match; relative source-line spacing still differs. Only debug sections change.
+Both retail-position type counts decrease by one, with type-order subsequences
+and declaration mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

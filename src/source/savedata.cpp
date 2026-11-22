@@ -469,13 +469,9 @@ void SaveData_control::SlotSelect()
         SaveMode = 7;
     }
 
-    if (Slot < 0) {
-        Slot = 1;
-    }
+    if (Slot < 0) Slot = 1;
 
-    if (Slot > 1) {
-        Slot = 0;
-    }
+    if (Slot > 1) Slot = 0;
 
     pn = saveSys->GetResult();
     str = saveSys->GetMessage(pn);
