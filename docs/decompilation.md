@@ -2526,6 +2526,13 @@ retail row addresses match, preserving the nested loops, vertex sampling and
 64-unit height threshold. Relative source-line spacing still differs. Only
 line-table sections change and all other comparison metrics remain unchanged.
 
+The `ccDrawEnv` constructor retains the retail row offsets `0`, `20`,
+`28` and `48`, with an extra initialization row at `12`. Chaining its light-group
+reset as `lightGrp.end = lightGrp.begin = 0` preserves every native section
+and the begin-then-end store order, but retains that extra row. The separate
+stores remain; ordinary assignment chaining does not account for this
+constructor boundary.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
