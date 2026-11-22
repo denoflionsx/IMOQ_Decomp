@@ -1306,8 +1306,7 @@ void ccBoss06::OnThinkEpitaphWave()
         else if (actCount == 15) {
             condition.drainSP = 100;
             ccBossSkillDamage(this, pos, 22);
-            condition.drainHP = 0;
-            condition.drainSP = 0;
+            condition.drainSP = condition.drainHP = 0;
         }
 
         aws = anmw->AnimateForward();

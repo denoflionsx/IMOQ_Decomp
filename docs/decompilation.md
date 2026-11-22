@@ -1496,6 +1496,12 @@ remain, with two extra rows at the separate collision-probe vector adjustments,
 down from seven. Collision handling, bounce thresholds, rotation updates and
 local records are preserved; only line-table sections change.
 
+`ccBoss06::OnThinkEpitaphWave` clears its HP and SP drain fields in one
+chained assignment, preserving the HP-then-SP store order. All twenty-nine
+retail row addresses match, retaining wave timing, damage, animation and
+camera behavior. Relative source-line spacing still differs; native sections
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
