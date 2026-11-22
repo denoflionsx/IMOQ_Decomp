@@ -3806,12 +3806,8 @@ int ccAI::CountTargetInArea(int targetType, float range)
     s->posW0[2] += zOfst;
     cp = bodyPtr->GetCondition();
     if (bodyPtr->condition.charm) {
-        if (targetType & 6) {
-            targetType = 0xE0;
-        }
-        else if (targetType & 0xE0) {
-            targetType = 6;
-        }
+        if (targetType & 6) targetType = 0xE0;
+        else if (targetType & 0xE0) targetType = 6;
     }
 
     if (cp->confusion) {
@@ -3821,51 +3817,58 @@ int ccAI::CountTargetInArea(int targetType, float range)
     if (targetType & 6) {
         cmnd = cmndPcRoot;
         if (cmnd) {
-            for (; cmnd; cmnd = cmnd->cmndLink) {
-                if ((targetType & cmnd->base->type) && cmnd != bodyPtr && !cmnd->condition.dead) {
-                    if (game->area == 2) {
-                        sceVu0CopyVector(s->posWS, s->posW0);
-                        sceVu0CopyVector(s->posW1, cmnd->pos);
-                        s->posW1[2] += 0.8f * bodyPtr->base->height;
-                        if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
-                            continue;
+            while (cmnd) {
+                if ((targetType & cmnd->base->type) && cmnd != bodyPtr) {
+                    if (!cmnd->condition.dead) {
+                        if (game->area == 2) {
+                            sceVu0CopyVector(s->posWS, s->posW0);
+                            sceVu0CopyVector(s->posW1, cmnd->pos);
+                            s->posW1[2] += 0.8f * bodyPtr->base->height;
+                            if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
+                                goto nextPc;
+                            }
                         }
-                    }
 
-                    sceVu0CopyVector(s->posP1, cmnd->posP);
-                    sceVu0SubVector(s->posP1, s->posP1, s->posP0);
-                    s->posP1[2] = 0.0f;
-                    s->posP1[3] = 1.0f;
-                    s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
-                    if (s->dist <= range) {
-                        result++;
+                        sceVu0CopyVector(s->posP1, cmnd->posP);
+                        sceVu0SubVector(s->posP1, s->posP1, s->posP0);
+                        s->posP1[2] = 0.0f;
+                        s->posP1[3] = 1.0f;
+                        s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
+                        if (s->dist <= range) result++;
                     }
                 }
+nextPc:
+                cmnd = cmnd->cmndLink;
             }
         }
     }
 
-    if ((targetType & 0xE0) && g_entCtrl->enNum) {
-        for (cmndE = g_entCtrl->enHead; cmndE; cmndE = cmndE->next) {
-            if ((targetType & cmndE->base->type) && cmndE != bodyPtr && cmndE->condition.dead <= 1) {
-                if (game->area == 2) {
-                    sceVu0CopyVector(s->posWS, s->posW0);
-                    sceVu0CopyVector(s->posW1, cmndE->pos);
-                    s->posW1[2] += 0.8f * bodyPtr->base->height;
-                    if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
-                        continue;
+    if (targetType & 0xE0) {
+        if (g_entCtrl->enNum) {
+            cmndE = g_entCtrl->enHead;
+            while (cmndE) {
+                if ((targetType & cmndE->base->type) && cmndE != bodyPtr) {
+                    if (cmndE->condition.dead <= 1) {
+                        if (game->area == 2) {
+                            sceVu0CopyVector(s->posWS, s->posW0);
+                            sceVu0CopyVector(s->posW1, cmndE->pos);
+                            s->posW1[2] += 0.8f * bodyPtr->base->height;
+                            if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
+                                goto nextEnemy;
+                            }
+                        }
+
+                        sceVu0CopyVector(s->posP1, cmndE->pos);
+                        ccTransPosW2P(s->posP1, s->posP1);
+                        sceVu0SubVector(s->posP1, s->posP1, s->posP0);
+                        s->posP1[2] = 0.0f;
+                        s->posP1[3] = 1.0f;
+                        s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
+                        if (s->dist <= range) result++;
                     }
                 }
-
-                sceVu0CopyVector(s->posP1, cmndE->pos);
-                ccTransPosW2P(s->posP1, s->posP1);
-                sceVu0SubVector(s->posP1, s->posP1, s->posP0);
-                s->posP1[2] = 0.0f;
-                s->posP1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
-                if (s->dist <= range) {
-                    result++;
-                }
+nextEnemy:
+                cmndE = cmndE->next;
             }
         }
     }

@@ -4991,6 +4991,16 @@ its distance and own run state before a separate leader move/run-state check.
 All native sections, relocations, and function debug records remain exact;
 private compiler numbers and type order change.
 
+`ccAI::CountTargetInArea` retains all 58 retail row addresses with two extra
+rows: the initial position update at `+0x84` and the character-root null check
+at `+0xEC`. Separate dead-state gates and entry-count checks, short charm-side
+assignments and count increments, and explicit `while` traversals recover the
+missing retail rows. Line-of-sight failures jump to each traversal's pointer
+advance. Keep the root assignment separate: assigning it in the null check
+removes `+0xEC` but changes `cmnd`'s retail debug register from `v0` to `s0`.
+The retained layout preserves all native sections, relocations, and function
+debug records; private compiler numbers and type order change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
