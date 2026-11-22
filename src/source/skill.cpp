@@ -1043,17 +1043,14 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
     rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (rType) {
-            CopyCharPosP(s->pos0, attacker);
-        }
+        if (rType) { CopyCharPosP(s->pos0, attacker); }
         else {
             ccTransPosW2P(s->pos0, tPos);
         }
 
         if (tType & 6) {
             cmnd = cmndPcRoot;
-        }
-        else if (tType & 0xE0) {
+        } else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
         }
         else {
