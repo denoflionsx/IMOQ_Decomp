@@ -1474,6 +1474,12 @@ reuses their `hascall` bytes, so a helper's list stands in its body. A helper ar
 that is a loaded value is loaded before the helper's literals; a plain variable such as
 `this` is not.
 
+`ccBoss08Seed::OnThinkDead` uses the existing `SetTransparencyOf` inline
+for its paired transparency writes, as the matched boss-five and boss-eight
+siblings do. All fourteen retail row addresses match, preserving the fade,
+exit callback and phase transitions. Relative source-line spacing still
+differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
