@@ -3009,6 +3009,15 @@ line spacing still differs. Native sections and symbol entries remain
 unchanged; nine private constants are renumbered, and data verification
 passes. All other top-level debug comparison metrics remain unchanged.
 
+`ccSaveData::InitSpcParam` advances `il1` and each `il` at the ends of
+their default-item loop bodies, leaving `j++` and `i++` in the headers as
+matched inventory scans do. Retail starts separate pointer/index rows at
++0x150/+0x154, +0x240/+0x244 and +0x284/+0x288. All 62 retail row addresses
+match, preserving new-game/party gating, equipment order, item additions
+and parody-level setup. Relative source-line spacing still differs. Native
+sections remain unchanged; all other top-level debug comparison metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

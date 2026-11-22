@@ -1573,10 +1573,12 @@ void ccSaveData::InitSpcParam()
                 ChangeEquipment(i, 8, -1);
                 ChangeEquipment(i, 9, -1);
                 il1 = spcDefaultItemList[i];
-                for (j = 0; j < 10; il1++, j++) {
+                for (j = 0; j < 10; j++) {
                     if (il1->category >= 0) {
                         AddItem(i, il1->category, il1->id, il1->num);
                     }
+
+                    il1++;
                 }
             }
         }
@@ -1590,13 +1592,15 @@ void ccSaveData::InitSpcParam()
         ChangeEquipment(0, 8, -1);
         ChangeEquipment(0, 9, -1);
         il = playerDefaultItemList;
-        for (i = 0; i < 24; il++, i++) {
+        for (i = 0; i < 24; i++) {
             AddItem(0, il->category, il->id, il->num);
+            il++;
         }
 
         il = playerDefaultImportantItemList;
-        for (i = 0; i < 24; il++, i++) {
+        for (i = 0; i < 24; i++) {
             AddItem(0, il->category, il->id, il->num);
+            il++;
         }
 
         if (parodyFlag) {
