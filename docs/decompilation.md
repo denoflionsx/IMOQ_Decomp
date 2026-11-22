@@ -3410,6 +3410,14 @@ scale component computes its float displacement through `lzm` before adding
 the original double arithmetic, conversion, instruction bytes, and local debug
 records. Only debug sections change, with all other comparison metrics preserved.
 
+`ccEnemyL::setLight` reproduces all 28 retail row addresses with its three
+per-axis jitter calculations written directly in the function. Removing the
+local `AddLightJitter` wrapper recovers the two missing call boundaries while
+preserving instructions, data, relocations, and function attributes. Five
+compiler-private literal numbers decrease by four. Type-entry and full-definition
+LCS each decrease by one (9,795 and 9,765), and exact-position counts each decrease
+by three (1,517 and 1,511); the remaining debug comparison metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

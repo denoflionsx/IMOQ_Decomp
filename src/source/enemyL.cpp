@@ -1099,14 +1099,6 @@ inline void AddSceneLight(ccOmniLight* light)
     cc3d->lightGrp.AddGrp(light);
 }
 
-static inline void AddLightJitter(float* position)
-{
-#pragma stale_hascall(0, 0, 1)
-    position[0] += ccRandF(30.0f, 10.0f);
-    position[1] += ccRandF(30.0f, 10.0f);
-    position[2] += ccRandF(10.0f, 5.0f);
-}
-
 void ccEnemyL::setLight()
 {
     sceVu0FVECTOR lvec;
@@ -1131,7 +1123,10 @@ void ccEnemyL::setLight()
 
         sceVu0ApplyMatrix(lvec, lmat, lvec);
         sceVu0CopyVector(lpos, bobj0->lwMatrix[3]);
-        AddLightJitter(lpos);
+#pragma stale_hascall(0, 0, 1)
+        lpos[0] += ccRandF(30.0f, 10.0f);
+        lpos[1] += ccRandF(30.0f, 10.0f);
+        lpos[2] += ccRandF(10.0f, 5.0f);
         ccTransPosFW2LW(lpos, lpos);
         sceVu0AddVector(lpos, lpos, lvec);
         lpos[3] = 1.0f;
