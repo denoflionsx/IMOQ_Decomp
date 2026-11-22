@@ -3101,6 +3101,14 @@ sections and symbol entries remain unchanged; two private constants are
 renumbered, and data verification passes. All other top-level debug metrics
 remain unchanged.
 
+`ccSound::ccSound` clears its three fade flags in one chain, following
+matched `initBeforeLoad`, and sets both voice-command sentinels through
+`voiceCmdBuf[0] = voiceCmdBuf[1] = -1`. The right-hand assignments preserve
+retail's fade-two/one/zero and voice-one/zero store order under one row each.
+All 47 retail row addresses match, preserving all defaults, loops and flag
+initialization. Relative source-line spacing still differs. Native sections
+remain unchanged; all other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

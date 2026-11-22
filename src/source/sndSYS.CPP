@@ -137,9 +137,7 @@ ccSound::ccSound()
         sdData[i] = 0;
     }
 
-    fade[2].fadeSw = 0;
-    fade[1].fadeSw = 0;
-    fade[0].fadeSw = 0;
+    fade[0].fadeSw = fade[1].fadeSw = fade[2].fadeSw = 0;
     sqNum = 0;
     iopSQAddrOld = -1;
     loadFlag = 0;
@@ -175,8 +173,7 @@ ccSound::ccSound()
     gateHackFlag = 0;
     moviePlayerFlag = 0;
     staffRollFlag = 0;
-    voiceCmdBuf[1] = -1;
-    voiceCmdBuf[0] = -1;
+    voiceCmdBuf[0] = voiceCmdBuf[1] = -1;
 }
 
 static inline void SetOutputMode(ccSound* s, int m)
