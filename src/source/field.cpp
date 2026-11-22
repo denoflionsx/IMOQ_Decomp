@@ -395,6 +395,17 @@ void FIELD::InitQuad()
     CalcQuadVertexNormal();
 }
 
+// Clamps a lit color component to the 0 to 255 range
+static inline void ClampColor(float& c)
+{
+    if (c < 0.0f) {
+        c = 0.0f;
+    }
+    else if (c > 255.0f) {
+        c = 255.0f;
+    }
+}
+
 void Lambert(float* light, float* n, float* color, float* ambient, float* lightcolor)
 {
     int i;
@@ -410,17 +421,10 @@ void Lambert(float* light, float* n, float* color, float* ambient, float* lightc
     sceVu0Normalize(lv, lv);
     w = sceVu0InnerProduct(n, lv);
     w *= -1.0f;
-    if (w < 0.0f) {
-        w = 0.0f;
-    }
+    if (w < 0.0f) { w = 0.0f; }
 
     for (i = 0; i < 3; i++) {
         color[i] = color[i] * (ambient[i] + w * lightcolor[i]);
-        if (color[i] < 0.0f) {
-            color[i] = 0.0f;
-        }
-        else if (color[i] > 255.0f) {
-            color[i] = 255.0f;
-        }
+        ClampColor(color[i]);
     }
 }

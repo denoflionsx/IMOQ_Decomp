@@ -7773,6 +7773,11 @@ function-ending source-line gaps remain different.
 layout. All 11 retail row addresses, columns and relative source-line gaps
 match, preserving the four repeated cell stores and nested loops. Only line
 tables change; native sections and type-order metrics remain unchanged.
+`Lambert` keeps its negative-intensity clamp with the guard on one line, as
+retail's row at +0xc0 covers the store (+0xd8). Each lit component is clamped
+through a file-local inline, `ClampColor` (the name is ours): retail's row at
++0x114 covers both bounds tests (+0x114, +0x138) and both stores (+0x12c, +0x154),
+with no row at the branch over the `else` (+0x130). All 16 retail row addresses match.
 
 `CLOUD::Draw` keeps the distance-guarded draw call on the condition line.
 All seven retail row addresses match, preserving the double-precision
