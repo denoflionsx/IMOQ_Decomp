@@ -1664,6 +1664,12 @@ match, preserving allocations, dummy-position handling, local records and
 transform APIs. Relative source-line spacing still differs; native sections
 remain unchanged.
 
+The three-argument `STATICOBJECT` constructor uses the same guarded
+matrix-call layout as its two-argument sibling. All twenty-seven retail row
+addresses match, preserving `LIGHT_ENV_GLOBAL`, allocation paths, dummy
+positions and local records. Relative source-line spacing still differs;
+native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
