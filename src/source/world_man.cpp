@@ -2680,16 +2680,10 @@ void WORLD_MAN::SetStartPos(float* pos)
     switch (flag) {
     case 1:
         if (game->field != 0) {
-            if (eventAreaFlag == 1) {
-                sceVu0CopyVector(eventStartPos, pos);
-            }
-            else {
+            if (eventAreaFlag == 1) sceVu0CopyVector(eventStartPos, pos);
+            else
                 sceVu0CopyVector(fieldStartPos, pos);
-            }
-        }
-        else {
-            sceVu0CopyVector(fieldStartPos, pos);
-        }
+        } else sceVu0CopyVector(fieldStartPos, pos);
         break;
     }
 }

@@ -2808,6 +2808,15 @@ preserving the recorded `i` and `result`, both table lookups and the original
 index ranges. Relative source-line spacing still differs. Native sections
 remain unchanged; type metrics and declaration mappings remain unchanged.
 
+`WORLD_MAN::SetStartPos` keeps the event-position copy with its flag guard
+and the outer field-position fallback with its preceding branch boundary.
+The inner alternative remains an unbraced multiline copy, as in matched
+weather-selection branches. All eight retail row addresses match, preserving
+the manager flag dispatch, game-field check, event-area test and all three
+vector-copy paths. Relative source-line spacing still differs. Native
+sections remain unchanged; type metrics and declaration mappings remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
