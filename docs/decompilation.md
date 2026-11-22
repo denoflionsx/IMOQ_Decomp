@@ -3070,6 +3070,15 @@ all reset values, optional sound/display settings, loops and the documented
 Native sections remain unchanged; all other top-level debug metrics remain
 unchanged.
 
+`ccSound::initBeforeLoad` clears its two local fade flags through
+`fade[0].fadeSw = fade[1].fadeSw = 0`, following matched reset chains.
+The right-hand assignment preserves retail's fade-one then fade-zero store
+order under its first row, with no separate row at +0x4. All nine retail
+row addresses match, preserving the later separate `ccSnd` writes and all
+other flag resets. Relative source-line spacing still differs. Only the
+raw object's `.line` section changes; all other top-level debug metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

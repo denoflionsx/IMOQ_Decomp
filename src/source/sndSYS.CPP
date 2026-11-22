@@ -1060,8 +1060,7 @@ static void sqStatusGet()
 
 void ccSound::initBeforeLoad()
 {
-    fade[1].fadeSw = 0;
-    fade[0].fadeSw = 0;
+    fade[0].fadeSw = fade[1].fadeSw = 0;
     bgmStopFlag = 1;
     ccSnd->fade[0].fadeSw = 0;
     ccSnd->fade[1].fadeSw = 0;
