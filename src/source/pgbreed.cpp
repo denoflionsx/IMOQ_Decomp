@@ -1741,25 +1741,19 @@ void ccPGuso::adultSetup()
         localID = 0;
         SetBaseParam(ccGetNpcParam(0x91));
         grow.type[0] = 1;
-        if (gSaveParam->type[0] == 1) {
-            exist = 1;
-        }
+        if (gSaveParam->type[0] == 1) exist = 1;
         break;
     case 1:
         localID = game->town * 2 - 1;
         SetBaseParam(ccGetNpcParam(localID + 0x91));
         grow.type[1] = 1;
-        if (gSaveParam->type[1] == 1) {
-            exist = 1;
-        }
+        if (gSaveParam->type[1] == 1) exist = 1;
         break;
     case 2:
         localID = game->town * 2;
         SetBaseParam(ccGetNpcParam(localID + 0x91));
         grow.type[2] = 1;
-        if (gSaveParam->type[2] == 1) {
-            exist = 1;
-        }
+        if (gSaveParam->type[2] == 1) exist = 1;
         break;
     }
 

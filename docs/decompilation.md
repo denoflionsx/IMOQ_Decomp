@@ -2238,6 +2238,12 @@ preserving static state, locals, negated comparisons, room scaling, material
 selection and layer order. Relative source-line spacing still differs; only
 line-table sections change and all other comparison metrics remain unchanged.
 
+`ccPGuso::adultSetup` keeps all three guarded existence assignments
+on one line. All twenty-eight retail row addresses match, preserving the local,
+adult-type selection, base parameters, resource creation, animation/note APIs
+and save updates. Relative source-line spacing still differs; only line-table
+sections change and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
