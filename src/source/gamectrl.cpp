@@ -1508,7 +1508,8 @@ void ccCtrlFlyFont(int t)
     int sn;
 
     s = (S*)ccSpadAlloc(sizeof(S));
-    for (ff = flyFontCtrl, i = 0; i < 16; i++, ff++) {
+    ff = flyFontCtrl;
+    for (i = 0; i < 16; i++, ff++) {
         if (!ff->cnt) {
             continue;
         }
@@ -1540,11 +1541,9 @@ void ccCtrlFlyFont(int t)
                 sn = 4;
                 if (ff->num < 10) {
                     sn = 1;
-                }
-                else if (ff->num < 100) {
+                } else if (ff->num < 100) {
                     sn = 2;
-                }
-                else if (ff->num < 1000) {
+                } else if (ff->num < 1000) {
                     sn = 3;
                 }
 

@@ -3205,6 +3205,16 @@ the distance calculations, sort order, insertion exits and scratchpad
 allocation/restoration. Relative source-line spacing still differs. Only
 raw debug sections change; all other top-level debug metrics remain unchanged.
 
+`ccCtrlFlyFont` sets its array pointer before the `for` header, following
+matched font initialization and entry, and shares the preceding brace line
+for both numeric-width `else if` tests. The separate index initialization
+restores +0x38; the brace layout removes extra rows at +0x318 and +0x330.
+All 35 retail row addresses match, preserving countdown, projection,
+visibility, scaling, color, alpha, numeric width and scratchpad handling.
+Relative source-line spacing still differs. Only raw debug sections change.
+Type-entry and full-definition relative-order LCS each lose one entry; all
+other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
