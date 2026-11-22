@@ -198,13 +198,9 @@ unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
         a = af;
     }
 
-    if (a < 0) {
-        a = 0;
-    }
+    if (a < 0) a = 0;
 
-    if (a > 255) {
-        a = 255;
-    }
+    if (a > 255) a = 255;
 
     if (r0 < r1) {
         af = r1 - r0;
@@ -219,13 +215,9 @@ unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
         r = af;
     }
 
-    if (r < 0) {
-        r = 0;
-    }
+    if (r < 0) r = 0;
 
-    if (r > 255) {
-        r = 255;
-    }
+    if (r > 255) r = 255;
 
     if (g0 < g1) {
         af = g1 - g0;
@@ -240,13 +232,9 @@ unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
         g = af;
     }
 
-    if (g < 0) {
-        r = 0;
-    }
+    if (g < 0) r = 0;
 
-    if (g > 255) {
-        r = 255;
-    }
+    if (g > 255) r = 255;
 
     if (b0 < b1) {
         af = b1 - b0;
@@ -261,13 +249,9 @@ unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
         b = af;
     }
 
-    if (b < 0) {
-        r = 0;
-    }
+    if (b < 0) r = 0;
 
-    if (b > 255) {
-        r = 255;
-    }
+    if (b > 255) r = 255;
 
     ret = (a << 24) | (b << 16) | (g << 8) | r;
     return ret;

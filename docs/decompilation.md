@@ -1889,6 +1889,14 @@ match, preserving experience consumption, stat additions, maximum-stat copies,
 level count and the level-99 cap. Relative source-line spacing still differs;
 native sections remain unchanged.
 
+`ccFractionalRgba` keeps all eight channel-bound assignments with their
+guards. All sixty retail row addresses match, preserving interpolation order,
+float-to-integer conversions, recorded locals and packed result. The green
+and blue checks still overwrite red, as retail does. Native sections remain
+unchanged. The full-definition type-order subsequence loses one entry;
+definitions and references remain unchanged. Relative source-line spacing
+still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
