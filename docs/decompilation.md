@@ -3238,6 +3238,19 @@ Candidate filters, the provisional `cset` assignment, cycling and the
 selection order remain unchanged. Only raw `.line` sections change; all
 top-level debug metrics remain unchanged.
 
+`ccSearchNearPerson` uses three `while` traversals with separate root setup
+and body-end link advancement, following matched command-list checks.
+Its type/self filters assign `b`, then nested death-state tests control the
+distance calculations. The player lookup belongs in its nonnull guard;
+the party-list guard checks `cmndPcRoot` before assigning `cmnd` inside.
+Assigning that root in the guard instead rotates three saved-register
+allocations, despite identical control flow. All 71 retail row addresses
+match, preserving list order, limits, nearest-distance tie handling and the
+charm/confusion self fallback. Relative source-line spacing still differs.
+Native sections and symbol entries remain unchanged; three private
+constants are renumbered, and data verification passes. All other top-level
+debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

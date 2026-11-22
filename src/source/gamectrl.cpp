@@ -1163,29 +1163,51 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
     sceVu0CopyVector(s->pos0, ch->posP);
     s->distm = -1.0f;
     if (type & 1) {
-        pl = (ccPlayer*)ccPartyManager.GetMemberChar(0);
-        if (pl) {
+        if ((pl = (ccPlayer*)ccPartyManager.GetMemberChar(0)) != 0) {
             b = pl->base;
-            if (ccCheckTargetTypeId(b->type, b->id) && (dcon == 6 || (dcon == 0 && pl->condition.dead == 0) || (dcon == 2 && pl->condition.dead == 2))) {
-                sceVu0CopyVector(s->pos1, pl->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                GetVectorLength(s->dist, s->pos1);
-                if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
-                    ret = pl;
-                    s->distm = s->dist;
+            if (ccCheckTargetTypeId(b->type, b->id)) {
+                if (dcon == 6 || (dcon == 0 && pl->condition.dead == 0) || (dcon == 2 && pl->condition.dead == 2)) {
+                    sceVu0CopyVector(s->pos1, pl->posP);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    GetVectorLength(s->dist, s->pos1);
+                    if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
+                        ret = pl;
+                        s->distm = s->dist;
+                    }
                 }
             }
         }
     }
 
     if (type & 6) {
-        cmnd = cmndPcRoot;
-        if (cmnd) {
-            for (; cmnd; cmnd = cmnd->cmndLink) {
-                b = cmnd->base;
-                if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
+        if (cmndPcRoot) {
+            cmnd = cmndPcRoot;
+            while (cmnd) {
+                if ((type & (b = cmnd->base)->type) && cmnd != ch) {
+                    if (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2)) {
+                        sceVu0CopyVector(s->pos1, cmnd->posP);
+                        sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                        s->pos1[2] = 0.0f;
+                        s->pos1[3] = 1.0f;
+                        GetVectorLength(s->dist, s->pos1);
+                        if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
+                            ret = cmnd;
+                            s->distm = s->dist;
+                        }
+                    }
+                }
+                cmnd = cmnd->cmndLink;
+            }
+        }
+    }
+
+    if (type & 0xE0) {
+        cmnd = cmndEneRoot;
+        while (cmnd) {
+            if ((type & (b = cmnd->base)->type) && cmnd != ch) {
+                if (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2)) {
                     sceVu0CopyVector(s->pos1, cmnd->posP);
                     sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                     s->pos1[2] = 0.0f;
@@ -1197,40 +1219,27 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
                     }
                 }
             }
-        }
-    }
-
-    if (type & 0xE0) {
-        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
-            b = cmnd->base;
-            if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                GetVectorLength(s->dist, s->pos1);
-                if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
-                    ret = cmnd;
-                    s->distm = s->dist;
-                }
-            }
+            cmnd = cmnd->cmndLink;
         }
     }
 
     if (type & ~0xE7) {
-        for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
-            b = cmnd->base;
-            if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                GetVectorLength(s->dist, s->pos1);
-                if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
-                    ret = cmnd;
-                    s->distm = s->dist;
+        cmnd = cmndObjRoot;
+        while (cmnd) {
+            if ((type & (b = cmnd->base)->type) && cmnd != ch) {
+                if (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2)) {
+                    sceVu0CopyVector(s->pos1, cmnd->posP);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    GetVectorLength(s->dist, s->pos1);
+                    if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
+                        ret = cmnd;
+                        s->distm = s->dist;
+                    }
                 }
             }
+            cmnd = cmnd->cmndLink;
         }
     }
 
