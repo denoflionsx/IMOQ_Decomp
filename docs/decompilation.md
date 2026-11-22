@@ -2121,6 +2121,12 @@ Native sections remain unchanged; the retail-position entry and full-definition
 counts each decrease by one, with both type-order subsequences and declaration
 mappings unchanged.
 
+`ccSystem::SetDisplayOffset` keeps all four X/Y clamp assignments with
+their guards. All twenty-seven retail row addresses match, preserving signed
+offsets, GS display bit fields and the full-height/FSAA paths shared with
+`SetScreenModeMain`. Relative source-line spacing still differs; native sections
+and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

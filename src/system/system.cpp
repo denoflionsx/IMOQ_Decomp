@@ -421,22 +421,14 @@ void ccSystem::SetDisplayOffset(int x, int y)
     gsDisplayDxOffs = x;
     gsDisplayDyOffs = y;
     x += gsDisplayDx;
-    if (x < 0) {
-        x = 0;
-    }
+    if (x < 0) x = 0;
 
-    if (x > 0xFFF) {
-        x = 0xFFF;
-    }
+    if (x > 0xFFF) x = 0xFFF;
 
     y += gsDisplayDy;
-    if (y < 0) {
-        y = 0;
-    }
+    if (y < 0) y = 0;
 
-    if (y > 0x7FE) {
-        y = 0x7FE;
-    }
+    if (y > 0x7FE) y = 0x7FE;
 
     db.disp[0].display.DX = x;
     db.disp[1].display.DX = x;
