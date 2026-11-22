@@ -245,13 +245,9 @@ int ccBossAfterImageEx::Draw()
 
     if (colorSpd != 0.0f) {
         colorAlpha += colorSpd;
-        if (colorAlpha < 0.0f) {
-            colorAlpha = 0.0f;
-        }
+        if (colorAlpha < 0.0f) colorAlpha = 0.0f;
 
-        if (colorAlpha > 100.0f) {
-            colorAlpha = 100.0f;
-        }
+        if (colorAlpha > 100.0f) colorAlpha = 100.0f;
     }
 
     transparency += transSpd;
@@ -271,9 +267,8 @@ int ccBossAfterImageEx::Draw()
         sceVu0CopyVector(s, m_scale);
         sceVu0AddVector(s, s, sv);
         for (i = 0; i < 3; i++) {
-            if (fabs(s[i]) > fabs(es[i])) {
+            if (fabs(s[i]) > fabs(es[i]))
                 s[i] = es[i];
-            }
         }
 
         sceVu0CopyVector(m_scale, s);

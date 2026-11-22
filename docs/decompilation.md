@@ -2345,6 +2345,13 @@ calculations, damping and the `actSlide` inline. Relative source-line spacing
 still differs. Only line-table sections change and all other comparison
 metrics remain unchanged.
 
+`ccBossAfterImageEx::Draw` keeps its two color-alpha clamps with their
+guards and uses an unbraced per-axis scale check inside the loop. All fifty-seven
+retail row addresses match, preserving fade arithmetic, vectors, fog/shadow
+state, animation and callback order. Relative source-line spacing still differs.
+Only debug sections change; both type-order subsequences and both retail-position
+type counts increase by one, with declaration mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
