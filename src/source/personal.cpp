@@ -4842,8 +4842,7 @@ int ccAI::CheckNeedHealing(ccChar* tp, int flag)
         n = tp->maxHP;
     }
     else {
-        n = bodyPtr->base->id;
-        n = tp->maxHP * spcAIParam[n].healRate / 100;
+        n = tp->maxHP * spcAIParam[CharacterIDOf(bodyPtr)].healRate / 100;
     }
 
     if (tp->HP < n) result = 1;

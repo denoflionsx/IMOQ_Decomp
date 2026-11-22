@@ -2073,10 +2073,10 @@ negative corrections by 80 and the vector-copy API. Relative source-line
 spacing still differs; only line-table sections change.
 
 `ccAI::CheckNeedHealing` keeps its null-target fallback, dead-condition
-return and healing-result assignment with their guards. All ten retail row
-addresses remain in order, reducing four extra rows to one at the healing-rate
-calculation. The character-ID lookup and rate calculation remain separate;
-native sections are unchanged. Both type-order subsequences gain one entry.
+return and healing-result assignment with their guards. The healing-rate
+expression indexes `spcAIParam` through `CharacterIDOf(bodyPtr)` directly.
+All ten retail row addresses match; native sections and local records remain
+unchanged.
 
 `FIELD::GetHeight` groups each axis's positive and negative corrections
 without an intervening blank line. All eleven rows match retail addresses,
@@ -4933,6 +4933,20 @@ numbers change, and the data audit passes. Row-PC agreement rises to 3,511 of
 4,397 tables. Type-entry/full-definition LCS decrease by one, to 9,783/9,756;
 exact positions increase by one, to 1,528/1,523. Variable-owned type LCS and
 positions increase by one, to 2,223/478. Other top-level metrics remain unchanged.
+
+`ccAI::CheckNeedHealing` removes its last extra row at +0x88 by using
+`CharacterIDOf(bodyPtr)` directly in the healing-rate table index, rather than
+first assigning that ID to the threshold local `n`. The existing accessor and
+dependent calculation share one retail row. All ten retail row addresses now
+match. The table still uses the body's ID, and null fallback, dead-state
+rejection, battle/strategy gating, target max HP, integer percentage arithmetic,
+and result test remain unchanged. All 170 compiler-only functions, native
+sections, relocations, raw symbol entries, and this function's complete retail
+local records remain exact. Only debug sections and ten compiler-private
+numbers change, and the data audit passes. Row-PC agreement rises to 3,512 of
+4,397 tables. Type-entry/full-definition exact positions decrease by two, to
+1,526/1,521; variable-owned type LCS and positions decrease by one, to 2,222/477.
+Other top-level metrics remain unchanged.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
