@@ -2650,6 +2650,11 @@ The demo's `handler_endimage` keeps its positive-count decrement with the
 guard, then clears `isFrameEnd` and exits the interrupt handler. All seven
 retail row addresses and relative source lines match, preserving the volatile
 buffer count and existing `ExitHandler` expansion.
+`ccGetDirc` keeps its two independent angle-wrap assignments with their
+guards. All eleven retail row addresses match, preserving the scratchpad
+record, position differences, angle calculation and scratchpad restoration.
+Relative source-line spacing still differs; native sections remain unchanged.
+
 Both `ccPiLimit` overloads keep the two independent angle-wrap assignments
 with their guards on consecutive lines. Their nine retail row addresses and
 relative source lines match, preserving the original floating-point constants.
