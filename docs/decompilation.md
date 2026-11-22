@@ -5037,6 +5037,14 @@ condition preference and existing delegation eligibility. Both layouts preserve
 native sections, relocations, and function debug records; private compiler
 numbers and file-scope type order change.
 
+`ccAI::CureSPC` reproduces all 47 retail row addresses with short failure
+guards, message-class assignments, and `firstTime` clears, plus separate self,
+battle, and delegate-pointer gates. In the skill-delegation arm, keep the
+`checkSkillOtherSPCFlag == -1` and random-choice tests together: separating them
+adds a row at `+0x18C`. The item-delegation arm retains its flag-or-random-choice
+condition. These forms preserve native sections, relocations, and function
+debug records; private compiler numbers and file-scope type order change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
