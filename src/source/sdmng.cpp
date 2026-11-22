@@ -1242,16 +1242,7 @@ void ccSaveData::NewGame(int f)
     for (i = 0; i < 18; i++) {
         s = &charTbl[i];
         d = &spcParam[i];
-        d->base.name = s->base.name;
-        d->base.ccsname = s->base.ccsname;
-        d->base.type = s->base.type;
-        d->base.id = s->base.id;
-        d->base.level = s->base.level;
-        d->base.exp = s->base.exp;
-        d->base.gold = s->base.gold;
-        d->base.height = s->base.height;
-        d->base.width = s->base.width;
-        d->base.msg = s->base.msg;
+        d->base = s->base;
         d->maxHP = s->maxHP;
         d->maxSP = s->maxSP;
         d->elm = s->elm;

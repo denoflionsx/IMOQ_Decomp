@@ -2975,6 +2975,17 @@ private constants are renumbered, and data verification passes. The
 variable-owned retail-position type count increases by one; other type
 metrics and declaration mappings remain unchanged.
 
+`ccSaveData::NewGame` copies the common base through `d->base = s->base`,
+as the matched `ConvGame` does. Retail gives all ten members one row. All
+54 retail row addresses match, preserving parameter order, bounded name
+copies and null fallbacks, parody-level selection and the play-time, word,
+trade, camera, vibration, display and sound setup. Relative source-line
+spacing still differs. Native sections and symbol entries remain unchanged;
+fifteen private constants are renumbered, and data verification passes. Both
+type-order subsequences increase by one and both retail-position counts
+increase by two; the variable-owned retail-position count decreases by one.
+Other type metrics and declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
