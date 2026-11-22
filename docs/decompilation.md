@@ -2211,6 +2211,12 @@ commands, mirrored placement, `SetBrotherPos`/`TransPosB2W` and event-camera
 setup. Relative source-line spacing still differs; native sections and all
 other comparison metrics remain unchanged.
 
+`ccBoss08::OnThinkWave` keeps both 120-degree jump-angle wraps with
+their guards. All thirty retail row addresses match, preserving scoped locals,
+target selection, command handling, jump timing, `BeginJump`/`_calcJumpPos` and
+wave effects. Relative source-line spacing still differs; only line-table
+sections change and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -821,9 +821,7 @@ void ccBoss08::OnThinkWave()
         {
             float d = 2.0943952f + centerDirc;
 
-            if (d > 3.1415927f) {
-                d -= 6.2831855f;
-            }
+            if (d > 3.1415927f) d -= 6.2831855f;
 
             moveDirc = d;
             BeginJump(&m_jumpData, pos, d);
@@ -838,9 +836,7 @@ void ccBoss08::OnThinkWave()
         if (m_jumpData.time >= 1.0f) {
             float d = 2.0943952f + moveDirc;
 
-            if (d > 3.1415927f) {
-                d -= 6.2831855f;
-            }
+            if (d > 3.1415927f) d -= 6.2831855f;
 
             moveDirc = d;
             BeginJump(&m_jumpData, pos, d);
