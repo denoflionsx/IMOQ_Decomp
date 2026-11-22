@@ -136,6 +136,7 @@ All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccSoundRpc` retains all 43 retail row addresses, with one extra at its standby call.
 `ccSelectTarget` retains 102 of 103 retail row addresses, with none extra.
 `ccRegisterDifficultyEnemy` retains 30 of 31 retail row addresses, with none extra.
+`ccBoss04::OnThinkEscape` retains all 23 retail row addresses, with one extra angle-branch row.
 `ccBoss08Seed::OnThinkFly` retains all 37 retail rows, with two extra rows.
 The `EVENTAREA06` destructor retains its four retail rows, with one extra row.
 The `ccBossEffCinemaFade` destructor retains all six retail rows, with one extra fade-array guard row.

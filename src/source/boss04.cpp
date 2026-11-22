@@ -1436,9 +1436,11 @@ void ccBoss04::OnThinkEscape()
             moveSpd = 50.0f;
         }
 
-        if (actCount >= 30 && !IsValidArea(posP)) {
-            ExecPattern(6, 1500, 0, 0);
-            return;
+        if (actCount >= 30) {
+            if (!IsValidArea(posP)) {
+                ExecPattern(6, 1500, 0, 0);
+                return;
+            }
         }
 
         if (stop || condition.hold) {

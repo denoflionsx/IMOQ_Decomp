@@ -3535,6 +3535,13 @@ test. Only debug sections change. Type-entry LCS increases to 9,794 and full-
 definition LCS to 9,765; exact-position counts increase to 1,520 and 1,514.
 Instructions, data, function attributes, and other debug metrics are unchanged.
 
+`ccBoss04::OnThinkEscape` retains all 23 retail row addresses with a separate
+action-count guard around the area-validity test. The extra angle-branch row
+at offset `0x54` remains: cuddling the branch loses the required `0x5C` row,
+and an unbraced first arm retains the extra row. Keep the existing angle
+layout. Raw changes are limited to line tables and three private literal
+numbers advancing by one; all project-wide debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
