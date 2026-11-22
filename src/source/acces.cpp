@@ -198,25 +198,10 @@ void Acces_control::ControlDataSet(ccLayer* TempLayer, ccAnm* Back, WallData* wa
 
 void Acces_control::DelData()
 {
-    if (kanji) {
-        delete[] kanji;
-        kanji = 0;
-    }
-
-    if (mask) {
-        delete mask;
-        mask = 0;
-    }
-
-    if (scrmask) {
-        delete scrmask;
-        scrmask = 0;
-    }
-
-    if (ScrLayer) {
-        delete ScrLayer;
-        ScrLayer = 0;
-    }
+    if (kanji) { delete[] kanji; kanji = 0; }
+    if (mask) { delete mask; mask = 0; }
+    if (scrmask) { delete scrmask; scrmask = 0; }
+    if (ScrLayer) { delete ScrLayer; ScrLayer = 0; }
 }
 
 void Acces_control::AddWallList()
@@ -415,15 +400,11 @@ void Acces_control::PhantomDrawBack()
 {
     int PhantomNum;
 
-    for (PhantomNum = 0; PhantomNum <= 8; PhantomNum++) {
+    PhantomNum = 0;
+    for (; PhantomNum <= 8; PhantomNum++) {
         PhantomAnm[PhantomNum].AnimateForward();
         PhantomAnm[PhantomNum].Draw();
     }
-}
-
-inline float Div(float a, float b)
-{
-    return a / b;
 }
 
 void Acces_control::SetLength()
@@ -436,12 +417,10 @@ void Acces_control::SetLength()
     float moveY;
     float Len;
 
-    T = Div(Numremit << 4, WallNumber << 4);
-    h = scrsize.hi;
-    Len = scrsize.hi * T;
-    if (Len > scrsize.hi) {
-        Len = scrsize.hi;
-    }
+    moveY = (float)(WallNumber << 4);
+    T = (float)(Numremit << 4) / moveY;
+    h = scrsize.hi; Len = scrsize.hi * T;
+    if (Len > scrsize.hi) { Len = scrsize.hi; }
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);

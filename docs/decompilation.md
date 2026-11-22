@@ -7233,6 +7233,22 @@ preserving input tests, reset gating and change-state progression. Relative
 source-line spacing still differs; native sections remain unchanged. Type-entry
 and definition subsequences each lose one; exact-index counts, variable-owned
 type ordering and reference graphs stay fixed.
+`Acces_control::DelData` writes each delete and its pointer reset in a one-line
+guard. Retail has one row per member, at +0x10, +0x30, +0x4c and +0x68, then the
+closing brace at +0x84. All seven retail row addresses match. Relative
+source-line spacing still differs; only line-table sections change.
+`Acces_control::PhantomDrawBack` sets the phantom index before a `for` with an
+empty initializer. Retail's row at +0x18 is the index store alone, and the
+branch to the loop test has its own row at +0x1c; the increment and test share
+the closing-brace row at +0x60. All eight retail row addresses match. Relative
+source-line spacing still differs; only line-table sections change.
+`Acces_control::SetLength` converts the wall count into `moveY` before dividing
+the remaining count by it, matching retail's rows at +0x10 and +0x24 and
+retail's DWARF record of `moveY` in `$f1`, the divisor's register. It assigns `h`
+and `Len` on one line (+0x3c, then +0x44) and keeps the length clamp with its
+guard (+0x44, then +0x58). All twenty-one retail row addresses match, and
+function attributes are unchanged. Relative source-line spacing still differs;
+only line-table sections change.
 `ccAnm::HitEnable()` keeps the direct hit-enable calls with compact
 guards, combining the object-model and model-hit null checks. All 12 retail
 row addresses match, preserving index traversal and zero-type hit enabling.
