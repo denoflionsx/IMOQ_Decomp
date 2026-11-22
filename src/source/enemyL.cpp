@@ -812,9 +812,11 @@ void ccEnemyL::animScale()
     sceVu0CopyVector(scale1, scale0);
     lcv = 0.12f;
     scaleDeg[0] += 1092;
-    scale0[0] = 1.0f + (float)(lcv * ((1.0 + cos(DEG2RAD(scaleDeg[0]))) / 2.0));
+    lzm = (float)(lcv * ((1.0 + cos(DEG2RAD(scaleDeg[0]))) / 2.0));
+    scale0[0] = 1.0f + lzm;
     scaleDeg[1] += 1092;
-    scale0[1] = 1.0f + (float)(lcv * ((1.0 + sin(DEG2RAD(scaleDeg[1]))) / 2.0));
+    lzm = (float)(lcv * ((1.0 + sin(DEG2RAD(scaleDeg[1]))) / 2.0));
+    scale0[1] = 1.0f + lzm;
     scaleDeg[2] += 728;
     lzm = (float)(lcv * ((1.0 - sin(DEG2RAD(scaleDeg[2]))) / 2.0));
     scale0[2] = 1.0f + lzm;

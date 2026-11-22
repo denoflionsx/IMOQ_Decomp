@@ -3404,6 +3404,12 @@ literal names advance by one. The direct objdiff table-alias discrepancy in
 `setExtendSkill` also occurs in the baseline object and is unrelated to this
 source structure. Data verification confirms its linked target.
 
+`ccEnemyL::animScale` reproduces all 41 retail row addresses when each initial
+scale component computes its float displacement through `lzm` before adding
+`1.0f`, matching the third component. The intermediate assignments preserve
+the original double arithmetic, conversion, instruction bytes, and local debug
+records. Only debug sections change, with all other comparison metrics preserved.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
