@@ -391,8 +391,7 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     SetScaleI(m_maskBbs, 5.0f, m_MsgPage.m_sbLow.m_bLength);
     m_maskBbs->SetDrawPos(472.0f, m_MsgPage.m_sbLow.m_bPos + 225);
     m_maskBbs->MakePacket(0, 1);
-    nkanji = 0;
-    for (line = start; line < last; line++, my += 18) {
+    for (nkanji = 0, line = start; line < last; line++, my += 18) {
         if (pmsg->m_sentenceTbl[line]) {
             kanjiTmp = m_MsgPage.m_kMsgTbl[nkanji++];
             kanjiTmp->SetDrawPos(40.0f, my);

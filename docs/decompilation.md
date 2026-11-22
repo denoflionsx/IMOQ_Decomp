@@ -4014,6 +4014,14 @@ instructions, data, relocations, and raw symbol entries remain exact;
 only line tables and one compiler-private number change. Other debug
 comparison metrics remain unchanged.
 
+`ccThBBSCtrl::DrawWritingMsgPage` reproduces all 74 retail row addresses
+with both text counters initialized in the `for` clause. A separate
+`nkanji = 0` statement adds a row at the line-counter initialization.
+The line counter still advances on every iteration, while the Kanji counter
+advances only for populated entries. All 35 compiler-only functions,
+instructions, data, relocations, and raw symbol entries remain exact;
+only debug sections change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
