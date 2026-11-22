@@ -3502,6 +3502,13 @@ The assignment order matters: `ac = bc = cc = sv = -1` changes register
 allocation. Only the raw line table changes in the matching form; instructions,
 data, function attributes, and other debug metrics remain unchanged.
 
+`ccRegisterEventMng` reproduces all 53 retail row addresses with separate
+valid-type and mask guards, a loaded `t` before the regular-entry validity
+check, and the gimmick entry code passed directly in its verified cuddled
+branch. The existing `lid` remains for enemy registration. Raw changes are
+limited to line tables and four private literal numbers advancing by one;
+instructions, data, function attributes, and other debug metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

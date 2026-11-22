@@ -7912,9 +7912,11 @@ void ccRegisterEventMng(int flag)
             ccEvEntry* ent = eventMng->GetEntry(i);
             int t = ent->type;
 
-            if (t != -1 && (t & 0x40)) {
-                de = 1;
-                break;
+            if (t != -1) {
+                if (t & 0x40) {
+                    de = 1;
+                    break;
+                }
             }
         }
 
@@ -7929,9 +7931,10 @@ void ccRegisterEventMng(int flag)
     ccRegisterRegularNpc();
     for (int i = 0; i < 16; i++) {
         ccEvEntry* ent = eventMng->GetEntry(i);
+        int t = ent->type;
 
-        if (ent->type != -1) {
-            int t = 1 << ent->type;
+        if (t != -1) {
+            t = 1 << t;
 
             if (t & 7) {
                 int sn = ccSpcManager.EntrySpc(ent->code);
@@ -7964,10 +7967,8 @@ void ccRegisterEventMng(int flag)
             if (ent->type == 0) {
                 lid = ent->code;
                 ccRegisterEnemyOne(lid);
-            }
-            else if (ent->type == 1) {
-                lid = ent->code;
-                ccRegisterGimmick(lid);
+            } else if (ent->type == 1) {
+                ccRegisterGimmick(ent->code);
             }
         }
     }
