@@ -3468,6 +3468,11 @@ sections change. Type-entry and full-definition LCS decrease by one to 9,794
 and 9,764; their exact-position counts increase by two to 1,518 and 1,512.
 Other debug comparison metrics remain unchanged.
 
+`ccEventFlagSet` reproduces all 19 retail row addresses when `ev = 0` precedes
+the `for` loop, leaving its initializer empty. This separates the index store
+from the initial branch to the loop condition. Only the raw line table changes;
+instructions, data, function attributes, and other debug metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
