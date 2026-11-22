@@ -643,8 +643,7 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
 
     pp = ccParticleSetup(pt, pos, -1, 0, 0);
     if (pp) {
-        sceVu0CopyVector(pp->velocity, speed);
-        pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
+        sceVu0CopyVector(pp->velocity, speed); pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
         pp->scale[0] = pp->scale[1] = scale;
     }
 }
@@ -2241,27 +2240,22 @@ void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
 {
     ccParticleGenerator* gp;
 
-    if (gTop) {
-        gp = gTop;
-        if (gp == p) {
-            gTop = gp->next;
-            if (!gTop) {
-                gTail = 0;
-            }
-        }
-        else {
-            while (gp->next != p) {
-                gp = gp->next;
-            }
+    gp = gTop;
+    if (!gTop) { return; }
 
-            gp->next = gp->next->next;
-            if (!gp->next) {
-                gTail = gp;
-            }
+    if (gp == p) {
+        gTop = gp->next;
+        if (!gTop) { gTail = 0; }
+    } else {
+        while (gp->next != p) {
+            gp = gp->next;
         }
 
-        gNum--;
+        gp->next = gp->next->next;
+        if (!gp->next) { gTail = gp; }
     }
+
+    gNum--;
 }
 
 #pragma dont_inline off
@@ -2706,20 +2700,18 @@ ccConditionEffect::~ccConditionEffect()
 
     for (i = 0; i < 5; i++) {
         if (gene[i]) {
-            if (now == 0) {
-                gene[i]->ParticleKill();
-            }
-            else if (now == -1) {
-                gene[i]->ParticleDelete();
-            }
+            if (now == 0) { gene[i]->ParticleKill(); }
+            else if (now == -1) { gene[i]->ParticleDelete(); }
 
             gene[i] = 0;
         }
     }
 
-    ep = (ccEffect*)eff;
-    if (eff && effSN == ep->sn) {
-        ep->endFlag = 1;
+    if (eff) {
+        ep = (ccEffect*)eff;
+        if (effSN == ep->sn) {
+            ep->endFlag = 1;
+        }
     }
 }
 
@@ -2765,12 +2757,8 @@ void startParticleEffect(ccChar* cp, int num)
             if (gp->gSyncFlag) {
                 ZeroVector(pos);
                 pos[2] = ep->offset[i];
-                if (ep->sync[i] == 2) {
-                    pos[2] += head;
-                }
-                else if (ep->sync[i] == 3) {
-                    pos[2] += half;
-                }
+                if (ep->sync[i] == 2) { pos[2] += head; }
+                else if (ep->sync[i] == 3) { pos[2] += half; }
 
                 sceVu0CopyVector(gp->offset, pos);
                 gp->SyncPos(PosOf(cp));
@@ -2880,12 +2868,12 @@ ccParticle* ccParticleCtrlGenerateParticle()
 
 int ccCheckParticleGenerator(ccParticleGenerator* gp)
 {
-    if (particleSystem && particleSystem->SearchGenerator(gp)) {
-        return 1;
+    if (particleSystem) {
+        if (particleSystem->SearchGenerator(gp)) { return 1; }
     }
 
-    if (particleSystemStr && particleSystemStr->SearchGenerator(gp)) {
-        return 1;
+    if (particleSystemStr) {
+        if (particleSystemStr->SearchGenerator(gp)) { return 1; }
     }
 
     return 0;

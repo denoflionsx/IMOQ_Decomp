@@ -1585,6 +1585,36 @@ synchronization APIs, vector-copy path, switch pointer and generator insertion
 order. Relative source-line spacing still differs; only line-table sections
 change.
 
+`startParticleEffect` keeps both height-offset additions with their sync-type
+guards. All twenty-three retail row addresses match, preserving the generator
+table lookup, the synchronized and copied position paths and generator insertion.
+Relative source-line spacing still differs.
+
+`ccParticleExplode` copies the velocity and derives the particle speed on
+one source row. Retail's `effSmoke` and `effSmokeN` record the same pair on
+one row. All fifteen retail row addresses match, preserving the particle-ID
+switch, setup call and shared scale store. Relative source-line spacing still
+differs.
+
+`ccCheckParticleGenerator` tests each particle system before searching it,
+keeping each successful return with its search guard. All seven retail row
+addresses and relative source lines match, preserving the inline
+`SearchGenerator` calls and search order.
+
+`ccParticleCtrl::DelGenerator` copies the list head into `gp`, returns
+early when `gTop` is null, joins the head-removal block's closing brace with
+its `else` and keeps both tail updates with their guards. All thirteen retail
+row addresses and relative source lines match. Testing `gTop` rather than `gp`
+keeps retail's register record for `gp`; testing `gp` records the variable's
+own register.
+
+`ccConditionEffect::~ccConditionEffect` keeps the generator kill and delete
+calls with their mode guards and tests `eff` before assigning `ep` and
+comparing serial numbers. All fourteen retail row addresses match, preserving
+the five-generator loop, the slot reset and the effect end flag. Relative
+source-line spacing still differs. In all five particle functions, instructions,
+data, function records and type-order counts are unchanged.
+
 `SaveData_control::SlotStateData` keeps its slot-zero mode assignment
 with the guard. All forty-five retail row addresses match, preserving mode
 selection, dialog resets, sound and save-system call order, and both local
