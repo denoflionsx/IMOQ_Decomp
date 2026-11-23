@@ -526,7 +526,8 @@ void ccSystem::SetScreenModeMain()
     buffer.size = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
     fbuffAdrs[0] = 0;
     fbuffAdrs[1] = adrs = buffer.size; // FAKEMATCH: retains the first framebuffer address in the cursor
-    buffer.adrs = ccGetFramePageNum(fbuffType, screenW, fh) * 64;
+    adrs = ccGetFramePageNum(fbuffType, screenW, fh);
+    buffer.adrs = adrs * 64;
     buffer.size = zbuffSw ? ccGetFramePageNum(fbuffType, screenW, fh) * 32 : 0;
     zbuffAdrs = buffer.adrs;
     buffer.adrs += buffer.size;
@@ -539,12 +540,10 @@ void ccSystem::SetScreenModeMain()
         sceGsResetGraph(0, interMode = 0, 2, 1);
     }
     else if (!hf) {
-        interMode = 1;
-        sceGsResetGraph(0, interMode, 2, 0);
+        sceGsResetGraph(0, interMode = 1, 2, 0);
     }
     else {
-        interMode = 1;
-        sceGsResetGraph(0, interMode, 2, 1);
+        sceGsResetGraph(0, interMode = 1, 2, 1);
     }
 
     sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw == 0 ? 0 : 3, zbuffType, 1);

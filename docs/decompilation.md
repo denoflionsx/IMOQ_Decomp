@@ -2486,6 +2486,14 @@ offsets, GS display bit fields and the full-height/FSAA paths shared with
 `SetScreenModeMain`. Relative source-line spacing still differs; native sections
 and all other comparison metrics remain unchanged.
 
+`ccSystem::SetScreenModeMain` stores the color buffer's page count in `adrs`
+before scaling it into `buffer.adrs`: retail has a row at the inlined
+`ccGetFramePageNum` call (+0x1bc) and another where its switch paths join for
+the multiply (+0x250). The two non-low-resolution `sceGsResetGraph` calls assign
+`interMode` in their argument, as the low-resolution call does: retail has one
+row for each assignment and call (+0x45c and +0x47c). All 85 retail row
+addresses match.
+
 `cameraSet` keeps its sub-280-unit distance attenuation assignment with
 its guard. All twenty-nine retail row addresses match, preserving local
 vectors/matrix, shake composition, coordinate conversion and `SetSysView`.
