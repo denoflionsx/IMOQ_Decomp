@@ -49,21 +49,17 @@ static void SetFloatRockParam(FLOATROCK* rock)
     case 10:
     case 11:
     case 12:
-        for (j = 0; j < 6; j++) {
-            for (i = 0; i < 6; i++) {
+        for (j = 0; j < 6; j++)
+            for (i = 0; i < 6; i++)
                 floatRockPos[i + 2][j + 2] = 1;
-            }
-        }
 
         rock->pos[0] = fieldrand(2000) + 6000;
         rock->pos[1] = fieldrand(2000) + 6000;
         break;
     default:
-        for (j = 0; j < 4; j++) {
-            for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++)
+            for (i = 0; i < 4; i++)
                 floatRockPos[i + 3][j + 3] = 1;
-            }
-        }
 
         rock->pos[0] = fieldrand(6000) + 2000;
         rock->pos[1] = fieldrand(6000) + 2000;
@@ -89,21 +85,13 @@ static void SetFloatRockParam(FLOATROCK* rock)
     floatRockPos[rock->x][rock->y] = 1;
     rock->pos[0] = rock->x;
     rock->pos[0] -= 5.0f;
-    if (worldman->eventAreaNumber == 10) {
-        rock->pos[0] = 1500.0f * rock->pos[0];
-    }
-    else {
-        rock->pos[0] = 800.0f * rock->pos[0];
-    }
+    if (worldman->eventAreaNumber == 10) rock->pos[0] = 1500.0f * rock->pos[0];
+    else rock->pos[0] = 800.0f * rock->pos[0];
 
     rock->pos[1] = rock->y;
     rock->pos[1] -= 5.0f;
-    if (worldman->eventAreaNumber == 10) {
-        rock->pos[1] = 1500.0f * rock->pos[1];
-    }
-    else {
-        rock->pos[1] = 800.0f * rock->pos[1];
-    }
+    if (worldman->eventAreaNumber == 10) rock->pos[1] = 1500.0f * rock->pos[1];
+    else rock->pos[1] = 800.0f * rock->pos[1];
 
     i = fieldrand(15);
     rock->dirc = i / 1000.0f;
@@ -130,11 +118,9 @@ EVENTAREAB8::EVENTAREAB8()
     ccCoord* coord;
     sceVu0FVECTOR diff;
 
-    for (j = 0; j < 10; ++j) {
-        for (i = 0; i < 10; ++i) {
+    for (j = 0; j < 10; ++j)
+        for (i = 0; i < 10; ++i)
             floatRockPos[i][j] = 0;
-        }
-    }
 
     ccs = ccStream::GetCCSAdrs("se1_6");
     if (game->field == 12) {
@@ -265,9 +251,7 @@ EVENTAREAB8::EVENTAREAB8()
         break;
     }
 
-    for (i = 0; i < 6; i++) {
-        body[i] = 0;
-    }
+    for (i = 0; i < 6; i++) body[i] = 0;
 
     bodyanm = 0;
     if (game->field != 12) {
@@ -340,13 +324,9 @@ EVENTAREAB8::~EVENTAREAB8()
         delete rock[i].rock;
     }
 
-    for (i = 0; i < 25; i++) {
-        delete cloud[i];
-    }
+    for (i = 0; i < 25; i++) delete cloud[i];
 
-    for (i = 0; i < 6; i++) {
-        delete body[i];
-    }
+    for (i = 0; i < 6; i++) delete body[i];
 
     delete bodyanm;
 }
@@ -415,12 +395,12 @@ void EVENTAREAB8::Move()
 {
     if (game->field != 9) {
         discCnt++;
-        if (game->field == 10 && discCnt == 3) {
-            discCnt = 2;
+        if (game->field == 10) {
+            if (discCnt == 3) discCnt = 2;
         }
 
-        if (game->field == 11 && discCnt == 4) {
-            discCnt = 3;
+        if (game->field == 11) {
+            if (discCnt == 4) discCnt = 3;
         }
     }
 }
@@ -493,9 +473,7 @@ void EVENTAREAB8::Draw()
 
     worldman->SetActiveLayer(1);
     if (game->field != 12) {
-        if (game->field != 11) {
-            DrawRock();
-        }
+        if (game->field != 11) DrawRock();
 
         DrawFloor();
     }
@@ -504,67 +482,41 @@ void EVENTAREAB8::Draw()
     switch (game->field) {
     case 9:
         flg = discAnm->AnimateForward();
-        if (flg == 1) {
-            move = 0;
-        }
+        if (flg == 1) move = 0;
         break;
     case 10:
         switch (discCnt) {
         case 0:
-            if (discAnm->frameNow < 420) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 420) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 1:
-            if (discAnm->frameNow < 800) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 800) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 2:
             flg = discAnm->AnimateForward();
-            if (flg == 1) {
-                move = 0;
-            }
+            if (flg == 1) move = 0;
             break;
         }
         break;
     case 11:
         switch (discCnt) {
         case 0:
-            if (discAnm->frameNow < 400) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 400) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 1:
-            if (discAnm->frameNow < 1270) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 1270) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 2:
-            if (discAnm->frameNow < 2340) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 2340) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 3:
             flg = discAnm->AnimateForward();
-            if (flg == 1) {
-                move = 0;
-            }
+            if (flg == 1) move = 0;
             break;
         }
         break;

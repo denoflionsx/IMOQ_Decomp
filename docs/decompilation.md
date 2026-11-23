@@ -8354,6 +8354,24 @@ All five reproduce the ten retail row addresses, columns and relative source
 lines. The fireball renderer restarts its animation when it finishes. Its guard
 and restart share a source line, which recovers all nine relative rows.
 
+`SetFloatRockParam` and `EVENTAREAB8::EVENTAREAB8` fill and clear the rock grid
+with unbraced nested loops, each `for` and the store on its own line: retail has
+rows at both loop heads and the store but none at either loop end (+0xec and
++0xfc, +0x1ec and +0x1fc in `SetFloatRockParam`; +0x98 and +0xac in the
+constructor). `SetFloatRockParam` scales each grid coordinate as `if (x) a;`
+with `else b;` on the next line (no rows at +0x43c, +0x454, +0x4d8, +0x4f0), and
+the constructor clears its body slots in a one-line loop (no rows at +0xae4 or
++0xaf4). All 43 and all 155 retail row addresses match.
+`EVENTAREAB8::~EVENTAREAB8` writes its cloud and body deletion loops on one
+line each (no rows at +0x90, +0xa8, +0xc8, +0xe0). `EVENTAREAB8::Move` tests
+the field and the disc counter in nested `if`s, with each counter test and its
+store on one line: retail's rows at +0x34 and +0x60 start at the counter loads
+and cover the stores (+0x44, +0x70). `EVENTAREAB8::Draw` keeps the rock draw and
+its three end-of-animation stores with their guards on one line and writes each
+of its five frame checks as `if (x) a;` with `else b;` on the next line, with no
+rows at the first arm or the `b` over the second. All 11, 8 and 65 retail row
+addresses match; only line-table sections change.
+
 `WORLD_MAN::SetActiveLayer`, `Get3DPos` and `Get2DMapInfo` each return after
 their switch. Their complete line tables match up to a constant source-line
 offset. The dungeon minimap stores the current room's corner and side length
