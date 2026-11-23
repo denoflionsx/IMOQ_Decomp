@@ -538,13 +538,11 @@ static int rpcInit()
     sceSifInitRpc(0);
     do {
         if (sceSifBindRpc(&gCd, 0x12346, 0) < 0) {
-            while (1) {
-            }
+            while (1) { }
         }
 
         i = 10000;
-        while (i--) {
-        }
+        while (i--) { }
     } while (gCd.serve == 0);
     return 1;
 }
@@ -556,23 +554,19 @@ static int rpcInit3()
     sceSifInitRpc(0);
     do {
         if (sceSifBindRpc(&gCd3, 0x12348, 0) < 0) {
-            while (1) {
-            }
+            while (1) { }
         }
 
         i = 10000;
-        while (i--) {
-        }
+        while (i--) { }
     } while (gCd3.serve == 0);
     do {
         if (sceSifBindRpc(&gCd4, 0x12349, 0) < 0) {
-            while (1) {
-            }
+            while (1) { }
         }
 
         i = 10000;
-        while (i--) {
-        }
+        while (i--) { }
     } while (gCd4.serve == 0);
     return 1;
 }
@@ -1050,13 +1044,11 @@ static int rpcInit2()
     sceSifInitRpc(0);
     do {
         if (sceSifBindRpc(&gCd2, 0x12347, 0) < 0) {
-            while (1) {
-            }
+            while (1) { }
         }
 
         i = 10000;
-        while (i--) {
-        }
+        while (i--) { }
     } while (gCd2.serve == 0);
     return 1;
 }
