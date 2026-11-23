@@ -1346,8 +1346,7 @@ void ccConvergenceElement::ShockSE()
             if (!m_shockSEOne) {
                 m_shockSEOne = 1;
                 ccSeOn3DNote(0x42, pos, 0x30);
-                ccSeOn3D(0x23, pos);
-                ccSeOn3DNote(0x38, pos, 0x48);
+                ccSeOn3D(0x23, pos); ccSeOn3DNote(0x38, pos, 0x48);
             }
         }
         else {

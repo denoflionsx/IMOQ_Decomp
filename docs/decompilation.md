@@ -5198,6 +5198,16 @@ definition exact-position counts each increase by two; their subsequences,
 variable-owned type order and declaration mappings remain unchanged. Relative
 source-line spacing still differs.
 
+`ccConvergenceElement::ShockSE` reproduces all sixteen retail row
+addresses when the final two level-three sound calls share a source line.
+Separating those calls adds the row at `+0x8C`. The one-shot flag, playback
+order, sound IDs, notes, position sources and attribute dispatch remain
+unchanged. Only debug sections change; native sections, relocations and
+function attributes remain exact. Type-entry and full-definition subsequence
+counts each decrease by one; exact-position counts, variable-owned type order
+and declaration mappings remain unchanged. Relative source-line spacing still
+differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
