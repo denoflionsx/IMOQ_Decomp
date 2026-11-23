@@ -186,6 +186,12 @@ public:
     void Affect();
     int CheckBlink();
     void SetBlinkTime(unsigned int t);
+    // Fades from t to zero over the animation
+    void SetFadeOut(float t)
+    {
+        m_transparency = t;
+        m_transSpd = t / anm->GetAnmFrameMax();
+    }
 }; /* size 0x29810 */
 
 class ccBoss03 : public ccBoss {
