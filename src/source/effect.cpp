@@ -4800,8 +4800,7 @@ ccEffect* effEvolvePG(ccChar* tp)
     eff = effc->NewEffect(-7, 0);
     if (eff) {
         eff->lifeTime = 120;
-        eff->targetPtr = tp;
-        eff->targetPtr->GetPos(eff->posT);
+        SetTarget(eff, tp);
     }
 
     return eff;

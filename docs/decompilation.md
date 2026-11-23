@@ -5188,6 +5188,16 @@ remain unchanged. Only debug sections change; native code, data, relocations,
 function attributes, and all other aggregate comparison metrics remain
 unchanged. Relative source-line spacing still differs.
 
+`effEvolvePG` reproduces all eight retail row addresses when target binding
+uses the existing `SetTarget` inline, as neighboring effect spawners do. The
+direct target assignment followed by `GetPos` adds a target-read row at `+0x94`.
+The lifetime store, allocation search, target store and position copy retain
+their order, native sections, relocations and function debug attributes.
+Private compiler numbers change; the data audit passes. Type-entry and full
+definition exact-position counts each increase by two; their subsequences,
+variable-owned type order and declaration mappings remain unchanged. Relative
+source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
