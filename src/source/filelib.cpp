@@ -101,9 +101,7 @@ int ccFileListDeleteOne(ccFileList* fl)
     char* tmp;
 
     j = 0;
-    if (fl->category == -1 || fl->name == 0) {
-        return 0;
-    }
+    if (fl->category == -1 || fl->name == 0) return 0;
 
     strcpy(name, fl->name);
     tmp = strchr(name, '.');
@@ -116,43 +114,45 @@ int ccFileListDeleteOne(ccFileList* fl)
     }
 
     for (i = 0; i < sceneFileListNum; i++) {
-        if (fl->category == dbgList[i].category && CompareFileListName(name, dbgList[i]) == 0) {
-            dbgList[i].deleteCnt--;
-            if (dbgList[i].deleteCnt == 0) {
-                delete ccsLoad[i];
-                if (fl->category == 19) {
-                    directNum--;
-                }
+        if (fl->category == dbgList[i].category) {
+            if (CompareFileListName(name, dbgList[i]) == 0) {
+                dbgList[i].deleteCnt--;
+                if (dbgList[i].deleteCnt == 0) {
+                    delete ccsLoad[i];
+                    if (fl->category == 19) directNum--;
 
-                ccsLoad[i] = 0;
-                dbgList[i].category = -1;
-                strcpy(dbgList[i].name, "NULL");
-                for (j2 = 0; j2 < sceneFileListNum; j2++) {
-                    if (fl->category == sceneFileList[j2].category && CompareFileListName(name, sceneFileList[j2]) == 0) {
-                        sceneFileList[j2].category = -1;
-                        strcpy(sceneFileList[j2].name, "NULL");
-                        sceneFileList[j2].deleteCnt = 0;
-                        for (; j2 < sceneFileListNum; j2++) {
-                            sceneFileList[j2].category = sceneFileList[j2 + 1].category;
-                            strcpy(sceneFileList[j2].name, sceneFileList[j2 + 1].name);
-                            sceneFileList[j2].deleteCnt = sceneFileList[j2 + 1].deleteCnt;
-                            sceneFileList[j2].addFlag = sceneFileList[j2 + 1].addFlag;
+                    ccsLoad[i] = 0;
+                    dbgList[i].category = -1;
+                    strcpy(dbgList[i].name, "NULL");
+                    for (j2 = 0; j2 < sceneFileListNum; j2++) {
+                        if (fl->category == sceneFileList[j2].category) {
+                            if (CompareFileListName(name, sceneFileList[j2]) == 0) {
+                                sceneFileList[j2].category = -1;
+                                strcpy(sceneFileList[j2].name, "NULL");
+                                sceneFileList[j2].deleteCnt = 0;
+                                for (; j2 < sceneFileListNum; j2++) {
+                                    sceneFileList[j2].category = sceneFileList[j2 + 1].category;
+                                    strcpy(sceneFileList[j2].name, sceneFileList[j2 + 1].name);
+                                    sceneFileList[j2].deleteCnt = sceneFileList[j2 + 1].deleteCnt;
+                                    sceneFileList[j2].addFlag = sceneFileList[j2 + 1].addFlag;
+                                }
+                                break;
+                            }
                         }
-                        break;
                     }
-                }
 
-                sceneFileListNum--;
-                for (j2 = i; j2 < sceneFileListNumOld; j2++) {
-                    dbgList[j2] = dbgList[j2 + 1];
-                }
+                    sceneFileListNum--;
+                    for (j2 = i; j2 < sceneFileListNumOld; j2++) {
+                        dbgList[j2] = dbgList[j2 + 1];
+                    }
 
-                for (j2 = i; j2 < sceneFileListNumOld; j2++) {
-                    ccsLoad[j2] = ccsLoad[j2 + 1];
-                }
+                    for (j2 = i; j2 < sceneFileListNumOld; j2++) {
+                        ccsLoad[j2] = ccsLoad[j2 + 1];
+                    }
 
-                sceneFileListNumOld--;
-                return 1;
+                    sceneFileListNumOld--;
+                    return 1;
+                }
             }
         }
     }

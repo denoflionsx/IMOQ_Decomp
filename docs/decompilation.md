@@ -6537,6 +6537,12 @@ the category/name guard. Both reproduce every retail row address, preserving
 conflict checks, filename normalization and direct-file capacity handling.
 Relative source-line spacing remains different. Type and definition order
 subsequences each lose one entry, with exact definition positions unchanged.
+`ccFileListDeleteOne` keeps its invalid-entry return with the category/name
+guard (+0x24, then +0x4c) and the direct-file count decrement with its category
+test. Both entry matches are nested `if`s: retail has rows at the category test
+(+0xb0) and at the name comparison (+0xd8), and inside the scene-list search
+at +0x188 and +0x1b0. All forty-seven retail row addresses match. Relative
+source-line spacing still differs; only line-table sections change.
 `DUNGEON::ChangeClut` keeps its type-8/type-9 rejection return with the guard.
 All 26 retail row addresses match, preserving the palette arrays, stream lookups
 and CLUT replacement call. Relative source-line spacing remains different.
