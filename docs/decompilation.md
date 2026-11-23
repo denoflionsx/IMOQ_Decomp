@@ -13385,6 +13385,14 @@ addresses match. `ROOTTOWN01::~ROOTTOWN01` writes its water-animation deletion
 loop on one line, with no rows at the delete (+0x3c) or the loop end (+0x54).
 All five retail row addresses match; only line-table sections change.
 
+`ROOTTOWN03::ROOTTOWN03` uses the same layout: two-line crisis-stream branches
+(rows at the test +0x168 and the arms +0x178 and +0x198, none at the `b` at
++0x190), its own file-local `SetWaterTexDesc` (name ours; retail's row at +0xd60
+covers the six format stores through +0xd98), the VRAM position pair on one
+line (row +0xd9c covering +0xda8) and `texChunk = texc = new ccTexChunk(...)`
+(row +0xdb0 covering the `texChunk` store at +0xdec). All 117 retail row
+addresses match; only line-table sections change.
+
 `DelAreaCode` tests each entry through the array and takes `ent` only inside
 the match block. The optimizer does not unify an explicitly taken address with
 the address of a member access, and a pointer assigned and used within one
