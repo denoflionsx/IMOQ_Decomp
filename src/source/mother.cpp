@@ -908,10 +908,7 @@ void ccSetFileListTown()
 
 void ccSetFileListTownDel()
 {
-    ccInitFileList();
-    ccAddFileList(cmnFileList);
-    ccAddFileList(gcmnFileList);
-    ccAddFileListOne(&strcmnFileList);
+    ccSetFileListGcmn();
     ccRegisterEventMng(1);
     ccAddRequestFileListEntry();
     worldman->RequestCCS(0);
@@ -933,10 +930,7 @@ void ccSetFileListField()
 
 void ccSetFileListFieldDel()
 {
-    ccInitFileList();
-    ccAddFileList(cmnFileList);
-    ccAddFileList(gcmnFileList);
-    ccAddFileListOne(&strcmnFileList);
+    ccSetFileListGcmn();
     ccRegisterEventMng(1);
     ccAddRequestFileListEntry();
     worldman->RequestCCS(1);
@@ -970,10 +964,7 @@ void ccSetFileListDungeonDel()
 
 static void ccSetFileListDemo()
 {
-    ccInitFileList();
-    ccAddFileList(cmnFileList);
-    ccAddFileList(gcmnFileList);
-    ccAddFileListOne(&strcmnFileList);
+    ccSetFileListGcmn();
     ccAddRequestFileListDemo();
 }
 
@@ -991,9 +982,6 @@ static void ccSetFileListDesktop()
 
 static void ccSetFileListToppage()
 {
-    ccInitFileList();
-    ccAddFileList(cmnFileList);
-    ccAddFileList(gcmnFileList);
-    ccAddFileListOne(&strcmnFileList);
+    ccSetFileListGcmn();
     ccAddRequestFileListToppage();
 }

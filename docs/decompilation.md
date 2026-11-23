@@ -5225,6 +5225,12 @@ stream-common registration retain their order. Only line-table sections change;
 all native code, data, relocations, debug attributes, and aggregate type metrics
 remain unchanged. Relative source-line spacing still differs.
 
+`ccSetFileListTownDel`, `ccSetFileListFieldDel`, `ccSetFileListDemo` and
+`ccSetFileListToppage` start with a `ccSetFileListGcmn()` call, which the
+compiler expands into the four common registrations. Retail covers them with
+one row from offset 0x8 and none at 0x10, 0x20 or 0x30. All eight, eight, five
+and five retail row addresses match.
+
 `ccRegisterGimmick` and `ccRegisterNpc` each reproduce all nine retail row
 addresses when the table store and registration-count increment are separate
 statements. A post-increment in the array index omits the count-update row at
