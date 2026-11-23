@@ -266,19 +266,19 @@ static void ccPuccigusoExit()
             sceVu0CopyVector(d, plw.pw->dirc);
             for (i = 0; i < 5; i++) {
                 sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
-                if (sp && sp->partyFlag == 1) {
-                    if (sp->condition.dead == 0) {
-                        sp->bodyHit.HitEnable();
-                    }
+                if (sp) {
+                    if (sp->partyFlag == 1) {
+                        if (sp->condition.dead == 0) { sp->bodyHit.HitEnable(); }
 
-                    if (sp->base->id) {
-                        sceVu0CopyVector(sp->dirc, d);
-                        *(u_long128*)t = 0;
-                        angle = DEG2RAD(RAD2DEG(d[2]) + puccigusoAngleTbl[i]);
-                        t[0] += 150.0f * sinf(angle);
-                        t[1] -= 150.0f * cosf(angle);
-                        sceVu0AddVector(t, t, p);
-                        sceVu0CopyVector(sp->pos, t);
+                        if (sp->base->id) {
+                            sceVu0CopyVector(sp->dirc, d);
+                            *(u_long128*)t = 0;
+                            angle = DEG2RAD(RAD2DEG(d[2]) + puccigusoAngleTbl[i]);
+                            t[0] += 150.0f * sinf(angle);
+                            t[1] -= 150.0f * cosf(angle);
+                            sceVu0AddVector(t, t, p);
+                            sceVu0CopyVector(sp->pos, t);
+                        }
                     }
                 }
             }

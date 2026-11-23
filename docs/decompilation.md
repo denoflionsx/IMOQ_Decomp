@@ -6740,6 +6740,12 @@ The rider's `ccPucciguso::MapLoopAdjustPos` uses the same guarded-call layout
 with its existing `ccTransPosW2M` API. Its five retail row addresses also
 match, preserving the rider-specific `pgR` and `pgDIN` updates in the
 collision expansion. Relative source-line spacing remains different.
+
+`ccPuccigusoExit` tests each party slot's pointer and party flag in nested
+`if`s, which gives the flag test its own retail row at offset 0x12c, and keeps
+the living member's hit re-enable on its guard's line, with no rows at 0x150 or
+0x15c. All fifty-two retail row addresses match.
+
 The BGM and sound-effect volume setters keep both clamp assignments with
 their guards. All 16 retail row addresses match, retaining the comparison
 against the original request and the existing volume accessors. Relative
