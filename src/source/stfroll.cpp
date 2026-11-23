@@ -308,8 +308,7 @@ void ccThStaffRoll(void* data)
     ccLoadFLAddOne(&stfRollFileList[volumeNum - 1]);
     sr = new ccThStaffRollCtrl;
     ((ccTscb*)data)->name = "STAFF ROLL";
-    ((ccTscb*)data)->func = ccThStaffRollDelete;
-    ((ccTscb*)data)->tmng = sr;
+    ((ccTscb*)data)->func = ccThStaffRollDelete; ((ccTscb*)data)->tmng = sr;
     ccBgmPlay(1);
     ((ccTscb*)data)->Breath(2);
     do {
@@ -318,9 +317,7 @@ void ccThStaffRoll(void* data)
     } while (sr->m_exit == 0);
     ccBgmStop();
     ((ccTscb*)data)->param[0] = 1;
-    for (;;) {
-        ((ccTscb*)data)->Breath(1);
-    }
+    for (;;) ((ccTscb*)data)->Breath(1);
 }
 
 static inline char* CcsName()
@@ -523,8 +520,6 @@ inline void SetRandomStr(char* buffer)
             buffer[j] = '&';
         }
     }
-
-    buffer[44] = 0;
 }
 
 void ccThStaffRollCtrl::_Random()
@@ -545,21 +540,14 @@ void ccThStaffRollCtrl::_Random()
     line = m_lineTbl;
     lineBuffer = LineBuffer();
     t = m_transparency;
-    w = m_w;
-    h = m_h;
-    cx = m_cx;
-    cy = m_cy;
-    ax = m_ax;
-    ay = m_ay;
+    w = m_w; h = m_h;
+    cx = m_cx; cy = m_cy;
+    ax = m_ax; ay = m_ay;
     ax -= 5.0f / SR_RND_FADEIN_TIME;
     ay -= 5.0f / SR_RND_FADEIN_TIME;
-    if (ax < 1.0f) {
-        ax = 1.0f;
-    }
+    if (ax < 1.0f) { ax = 1.0f; }
 
-    if (ay < 1.0f) {
-        ay = 1.0f;
-    }
+    if (ay < 1.0f) { ay = 1.0f; }
 
     m_ax = ax;
     m_ay = ay;
@@ -572,6 +560,7 @@ void ccThStaffRollCtrl::_Random()
     m_layer->SetFrame(0.0f, 0.0f, w, h, cx, cy, ax, ay);
     for (i = 0; i < 19; i++) {
         SetRandomStr(lineBuffer);
+        lineBuffer[44] = 0;
         line->m_transparency = t;
         line->Draw(lineBuffer);
         line++;
@@ -590,8 +579,7 @@ void ccThStaffRollCtrl::_Random()
 
             line++;
         }
-    }
-    else if (m_count + m_stopTimeRate > SR_RND_FADEIN_TIME) {
+    } else if (m_count + m_stopTimeRate > SR_RND_FADEIN_TIME) {
         line = m_lineTbl;
         for (i = 0; i < 19; i++) {
             if (line->IsAllStop() == 0) {
@@ -694,13 +682,9 @@ void ccThStaffRollCtrl::_End()
         if (m_count++ >= SR_BG_FIX_TIME) {
             m_ax -= 1.0f / SR_BG_FADEOUT_TIME;
             m_ay -= 1.0f / SR_BG_FADEOUT_TIME;
-            if (m_ax < 0.0f) {
-                m_ax = 0.0f;
-            }
+            if (m_ax < 0.0f) { m_ax = 0.0f; }
 
-            if (m_ay < 0.0f) {
-                m_ay = 0.0f;
-            }
+            if (m_ay < 0.0f) { m_ay = 0.0f; }
 
             t -= 1.0f / SR_BG_FADEOUT_TIME;
             if (t < 0.0f) {
@@ -710,9 +694,7 @@ void ccThStaffRollCtrl::_End()
 
             m_transparency = t;
             bgt -= 1.0f / SR_BG_FADEOUT_TIME;
-            if (bgt < 0.0f) {
-                bgt = 0.0f;
-            }
+            if (bgt < 0.0f) { bgt = 0.0f; }
 
             m_bgTransparency = bgt;
         }
@@ -941,9 +923,7 @@ void ccThStaffRollLine::Build()
     link = LinkRoot();
     memset(buffer, 0, 45);
 
-    if (!link) {
-        return;
-    }
+    if (!link) { return; }
 
     {
         while (link) {
@@ -954,18 +934,14 @@ void ccThStaffRollLine::Build()
             tmpBuffer[44] = 0;
             memset(link->convertBuffer, 0, 45);
             len = strlen(tmpBuffer);
-            if (index == -1) {
+            if (index == -1)
                 index = (41 - len) / 2;
-            }
-            else if (index == -2) {
+            else if (index == -2)
                 index = 42 - len;
-            }
-            else if (index <= 0) {
+            else if (index <= 0)
                 index = 1;
-            }
-            else if (index >= 42) {
+            else if (index >= 42)
                 goto skip;
-            }
 
             bytes = len;
             if (index + bytes > 42) {
@@ -975,8 +951,7 @@ void ccThStaffRollLine::Build()
             memcpy(buffer + index, tmpBuffer, bytes);
             memcpy(link->convertBuffer, tmpBuffer, bytes);
         skip:
-            x = index * 12;
-            link->x = x;
+            x = index * 12; link->x = x;
             link->y = m_y;
             link = link->Next();
         }

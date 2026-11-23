@@ -7150,6 +7150,22 @@ graphs remain unchanged.
 the special line indices. All 27 retail row addresses match, preserving the
 `-1` to 9 and `-2` to 18 mappings, line initialization, linking and building.
 Relative source-line spacing still differs; only line-table sections change.
+`ccThStaffRoll` sets the thread's delete callback and manager pointer on one
+line (+0x90, then +0xa0) and ends with a one-line `for (;;)` wait (+0xf4).
+`ccThStaffRollLine::Build` writes the empty-list return as a one-line guard
+(+0x3c) and its column mapping as a brace-less `else if` chain: retail has rows
+at each assignment (+0xac, +0xdc, +0xf8) and at each later test (+0xd0, +0xf0,
++0x108), with no closing-brace rows. It pairs the pixel-column store with its
+link write (+0x160). `ccThStaffRollCtrl::_End` writes its two axis clamps and
+the background-fade clamp as one-line guards (+0xc8, +0xe8, +0x16c).
+`ccThStaffRollCtrl::_Random` copies the frame size, centre and scale in pairs
+(+0x30, +0x38, +0x40), clamps both scales with one-line guards (+0x64, +0x84),
+and joins the fade-in stop branch to the preceding brace: retail's row at
++0x274 covers the brace and the `else if` test. `SetRandomStr` fills the 44
+random characters and its caller writes the terminator, which retail gives its
+own row at +0x194 after the inlined loop. All 16, 33, 41 and 56 retail row
+addresses match. Relative source-line spacing still differs; only line-table
+sections change.
 `ccBossEffManager::ccBossEffManager` uses the same two-line table-clearing
 loop as `ccEffectManager`. All nine retail row addresses match, preserving
 blur construction, initialization of all 1,024 effect slots, cinema allocation
