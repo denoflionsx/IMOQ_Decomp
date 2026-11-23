@@ -941,8 +941,7 @@ void ccSoundRpc(void* data)
     tsm->mask |= 3;
     sqStFlag = 0;
     voiceStFlag = 0;
-    while (!ccSnd->standby)
-        tsm->Breath(1);
+    while (!ccSnd->standby) tsm->Breath(1);
 
     cmdOld = -1;
     sifFlag = 0;

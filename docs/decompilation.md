@@ -3228,6 +3228,11 @@ branch (+0x44 in `rpcInit` and `rpcInit2`, +0x44 and +0xac in `rpcInit3`) and
 one row over the second hang's `nop` and branch in `rpcInit3` (+0x9c). All 10,
 10 and 16 retail row addresses match.
 
+`ccSoundRpc` waits for the sound manager's standby flag in a one-line `while`
+loop: retail has one row from the jump to the test (+0x30) through the
+`Breath` call and the test itself, with the next at `cmdOld` (+0x58). All 43
+retail row addresses match.
+
 `ccSoundRpc` nests its skill-voice area test inside the game-start gate,
 following the nested gates in matched `ccSound::bgmChange`, and leaves its
 single-call standby loop unbraced. The area test regains retail's +0x168 row;
