@@ -541,9 +541,8 @@ void ccBoss08_b::ChangeNextPattern()
 
 void ccBoss08_b::SetPatternMode(int m)
 {
-    int* tbl;
+    int* tbl = 0;
 
-    tbl = 0;
     switch (m) {
     case 0:
         tbl = boss08BNormalActTbl;
@@ -553,8 +552,14 @@ void ccBoss08_b::SetPatternMode(int m)
         break;
     }
 
+
+
+
+
+
     SetPatternTbl(tbl);
     m_patMode = m;
+
     patIndex = ExecPatternIndex(tbl, 0);
 }
 

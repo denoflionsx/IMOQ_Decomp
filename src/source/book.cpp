@@ -1519,36 +1519,53 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 }
 
 // Awards every reward step value has reached
+#line 2952
 void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
 {
-    int n;
+    int n = 1;
 
-    n = 1;
+
+
+
+
+
+
     while (itemtbl->cnt != -1) {
         if (value >= itemtbl->cnt) {
+
             helpDisp = 0;
+
+
             switch (type) {
+
             case 0:
                 GetBook01Item(itemtbl, value, type, sel, n);
                 break;
+
             case 1:
                 GetBook02Item(itemtbl, value, type, sel, n);
                 break;
+
             case 2:
                 GetBook03Item(itemtbl, value, type, sel, n);
                 break;
+
             case 3:
                 GetBook04Item(itemtbl, value, type, sel, n);
                 break;
+
             case 4:
                 GetBook05Item(itemtbl, value, type, sel, n);
                 break;
+
             case 5:
                 GetBook06Item(itemtbl, value, type, sel, n);
                 break;
+
             case 6:
                 GetBook07Item(itemtbl, value, type, sel, n);
                 break;
+
             case 7:
                 GetBook08Item(itemtbl, value, type, sel, n);
                 break;
@@ -1556,6 +1573,7 @@ void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
         }
 
         helpDisp = 1;
+
         n++;
         itemtbl++;
     }

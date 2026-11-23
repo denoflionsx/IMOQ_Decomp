@@ -124,11 +124,11 @@ ccThToppageCtrl::~ccThToppageCtrl()
 }
 
 // After the constructor so it is not inlined there
+#line 177
 void ccThToppageCtrl::Init()
 {
-    ccStream* ccsc;
+    ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0");
 
-    ccsc = ccStream::GetCCSAdrs("xdttopen0");
     m_anmEnter->SetAnm(ccsc, "ANM_xdttopst", 0);
     m_anmNeutral->SetAnm(ccsc, "ANM_xdttop1a", 0);
     m_anmLogin->SetAnm(ccsc, "ANM_xdtlog1a", 0);
@@ -137,6 +137,7 @@ void ccThToppageCtrl::Init()
     m_anmNew->SetAnm(ccsc, "ANM_xdtnew1a", 0);
     m_anmQuit->SetAnm(ccsc, "ANM_xdtqui1a", 0);
     m_anmCamera->SetAnm(ccsc, "ANM_xdtcame0", 0);
+
     m_anmCamera->AnimateForward();
 }
 

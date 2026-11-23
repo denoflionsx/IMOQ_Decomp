@@ -113,18 +113,31 @@ ccChar* ccEntryEnemyK(ccEntry* ent)
     return ew;
 }
 
+#line 324
 static void ccDestEnemyK(ccEntryObj* obj)
 {
     ccEnemyK* gw;
     ccEnemyWeaponCtrl* wc;
-    ccEnemyDustCtrl* dc;
-
     gw = (ccEnemyK*)obj;
+
+
+
+
+
+
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
-    dc = gw->dc;
+
+
+
+
+
+
+    ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
+
+
 }
 
 #line 358

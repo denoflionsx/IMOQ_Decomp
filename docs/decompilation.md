@@ -6473,6 +6473,13 @@ in place of a `while` loop that updates at the end of its body. A chained
 assignment adds a type entry for its intermediate value; where retail's types lack
 it, two statements share the line instead.
 
+Where retail has fewer lines between a function's `{` and its first statement than
+our declarations take, the last declarations merge into their variables' first
+assignments, or move to just before the top-level statement that first uses them.
+Locals keep their order, which retail's records follow. A declaration's position
+can change the register its debug record names (`tsmStrm` in `audio.cpp` moves
+from r2 to r18), so a move stays only where every function record still matches.
+
 **`#pragma stale_hascall`** states what a numeric literal's node found in reused
 memory. MWCC never sets a float constant's `hascall` byte, and loads a constant
 argument whose byte is nonzero before the other arguments, so that order comes from

@@ -561,15 +561,35 @@ void Data_Control::TimeAlphaCurDraw(int x, int y, int Modeflg)
     m_Cur->SetAlpha(0x80);
 }
 
+#line 627
 void Data_Control::InfoMessage(int pn, bool FLG)
 {
     int n;
-    int Max;
-    char* str;
+    int Max = 4;
 
-    Max = 4;
-    str = saveSys->GetMessage(pn);
+
+    char* str = saveSys->GetMessage(pn);
+
     switch (pn & 0xFFF) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     case 0x13:
     case 0x14:
     case 0x15:
@@ -583,7 +603,11 @@ void Data_Control::InfoMessage(int pn, bool FLG)
         m_Mask |= 4;
     }
 
+
+
+
     if (pn & 0x3000) m_Mask |= 8;
+
 
     if (FLG) Max = 5;
 
@@ -595,9 +619,11 @@ void Data_Control::InfoMessage(int pn, bool FLG)
         }
     }
 
+
     if (pn & 0x3000) {
         DispButton((int)(Info_X + m_hi * 7.5), Info_Y + n * m_hi + m_hi);
     }
+
 }
 
 void Data_Control::YesNoDialogue(int dialog, bool FLG)
@@ -634,27 +660,39 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
     TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 1);
 }
 
+#line 744
 void Data_Control::WriteDataList()
 {
-    int pn;
+    int pn = saveSys->GetResult();
     int n;
 
-    pn = saveSys->GetResult();
+
     if ((pn & 0xFFF) != 5) {
         if ((pn & 0xFFF) != 6) {
+
+
+
+
+
             char StrNo[10] = "", StrDataList[12][20] = { "" };
 
             for (n = 0; n < 12; n++) {
+
                 dec2sjis(n + 1, StrNo, 2, 2);
                 if (n == m_CurNo) sprintf(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
                 else sprintf(StrDataList[n], "%s%s", STR_DATA, StrNo);
 
+
                 m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
                 m_KanjiData[n].Disp(StrDataList[n], -1, 1.0f, 1.0f);
+
             }
+
+
 
             m_CurXY.X = Data_X - 14;
             m_CurXY.Y = Data_Y + m_hi * m_CurNo + 3;
+
             TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
         }
     }

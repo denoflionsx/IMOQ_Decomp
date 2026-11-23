@@ -78,10 +78,9 @@ int Acces_control::MainAcces_control()
     return Accesmode;
 }
 
+#line 70
 Acces_control::Acces_control()
 {
-    int i;
-
     ResetData();
     listNO = 0;
     kanji = 0;
@@ -89,23 +88,35 @@ Acces_control::Acces_control()
     scrmask = 0;
     ScrLayer = 0;
     ChangeFlg = 0;
+
     laysize.x = 180.0f;
     laysize.y = 130.0f;
     laysize.wid = 192.0f;
     laysize.hi = 178.0f;
+
     scrsize.x = 240.0f;
     scrsize.y = 12.0f;
     scrsize.hi = 156.0f;
     scrsize.wid = 5.0f;
+
     RepeatCount = 30;
+
     Numremit = 9;
     UpRemit = 2;
     shiftRemit = 6;
+
+
     PhantomFlg = 0;
+
     PhantomAnm = 0;
+    int i;
     for (i = 0; i < 9; i++) {
         PhantomCharFlg[i] = 0;
+
     }
+
+
+
 
     HideCharStr[0] = "ANM_xddw_tk0_a";
     HideCharStr[1] = "ANM_xddw_mm0_a";
@@ -116,6 +127,8 @@ Acces_control::Acces_control()
     HideCharStr[6] = "ANM_xddw_bt0_a";
     HideCharStr[7] = "ANM_xddw_sr0_a";
     HideCharStr[8] = "ANM_xddw_an0_a";
+
+
     ViewCharStr[0] = "ANM_xddw_tk1_a";
     ViewCharStr[1] = "ANM_xddw_mm1_a";
     ViewCharStr[2] = "ANM_xddw_ba1_a";
@@ -125,6 +138,7 @@ Acces_control::Acces_control()
     ViewCharStr[6] = "ANM_xddw_bt1_a";
     ViewCharStr[7] = "ANM_xddw_sr1_a";
     ViewCharStr[8] = "ANM_xddw_an1_a";
+
     wallProccess = 0;
 }
 
@@ -535,40 +549,117 @@ void Acces_control::WriteList()
     TimeAlphaCurDraw(20, csr + 3, 0);
 }
 
+#line 679
 void Acces_control::ListMove()
 {
     int SW;
-    int Listremit;
-
     SW = 0;
+
+
     if (ccSys->pad[0].push & saveData->assignPADcancel) { pushflg = 0; pushcnt = 0; }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (KeyRepeat(0x1000)) {
+
         ccSeOn(6);
         listNO--;
         SW = 2;
+
         if (listNO < 0) {
             listNO = WallNumber - 1;
             MinMax = listNO - Numremit + 1;
             if (MinMax < 0) { MinMax = 0; }
         }
+
     }
     else if (KeyRepeat(0x4000)) {
+
         ccSeOn(6);
         listNO++;
         SW = 1;
+
+
         if (listNO > WallNumber - 1) {
             listNO = 0;
             MinMax = 0;
         }
     }
 
-    Listremit = WallNumber - (MinMax + Numremit);
+
+
+    int Listremit = WallNumber - (MinMax + Numremit);
     if (shiftRemit < listNO - MinMax) {
         if (SW == 1 && Listremit > 0) { MinMax++; }
     }
 
+
+
     if (SW == 2 && MinMax > 0) {
         if (listNO - UpRemit < MinMax) { MinMax--; }
     }
+
 }

@@ -13,14 +13,20 @@
 
 void initHitCheck()
 {
-    int area;
-    int areaPrev;
+    int area = game->GetArea();
+    int areaPrev = game->GetAreaPrev();
 
-    area = game->GetArea();
-    areaPrev = game->GetAreaPrev();
+
     if (areaPrev == -1 || area == 0 || (area == 1 && areaPrev == 0)) {
+
+
         initHitCheck1();
     }
+
+
+
+
+
 }
 
 #line 42

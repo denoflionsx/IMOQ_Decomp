@@ -1009,7 +1009,6 @@ int ccNavi::MakeBeaconTbl(ccPath* tbl, short* bp, int gx, int gy)
     int y;
     int i;
     int n;
-    int result;
 
     for (x = mapX; x < mapX + mapS; x++) {
         for (y = mapY; y < mapY + mapS; y++) {
@@ -1050,7 +1049,7 @@ int ccNavi::MakeBeaconTbl(ccPath* tbl, short* bp, int gx, int gy)
     }
 
     tbl->num = n;
-    result = n;
+    int result = n;
     x = gx;
     y = gy;
     tbl->pos = (ccPathPos*)ccMalloc(n * 4);

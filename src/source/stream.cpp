@@ -716,15 +716,19 @@ static void ccLoadStreamOnMemReadTh(ccTscb* tsm)
         tsm->Breath(1);
 }
 
+#line 1195
 static void ccLoadStreamOnMemGzipTh(ccTscb* tsm)
 {
-    ccStreamLoadOnmTbl* onm;
+    ccStreamLoadOnmTbl* onm = (ccStreamLoadOnmTbl*)tsm->GetParamValue(0);
 
-    onm = (ccStreamLoadOnmTbl*)tsm->GetParamValue(0);
     tsm->mask |= 4;
     tsm->name = "StreamGzip";
+
     onm->ungzip->Decode(0);
+
+
     onm->gend = 1;
+
     while (1)
         tsm->Breath(1);
 }

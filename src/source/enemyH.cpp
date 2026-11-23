@@ -92,37 +92,60 @@ ccChar* ccEntryEnemyH(ccEntry* ent)
     return ew;
 }
 
+#line 429
 static void ccDestEnemyH(ccEntryObj* obj)
 {
     ccEnemyH* gw;
     int i;
     ccEnemyWeaponCtrl* wc;
-    ccEnemyDustCtrl* dc;
-    ccEnemyBreath* br;
-
     gw = (ccEnemyH*)obj;
+
+
+
+
+
+
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
-    dc = gw->dc;
+
+
+
+
+
+
+    ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
 
+
+
+
+
+
+    ccEnemyBreath* br;
     for (i = 0; i < 2; i++) {
         br = gw->br[i];
         ccDeleteEnemyResource(br);
     }
+
+
 }
 
+#line 476
 ccEnemyH::ccEnemyH(ccEntry* ent)
 {
     ccEnemyBrInfo* bi;
-    int i;
-
     initEnemy(ent);
+
+
     actNum = 0;
     actCnt = 0;
     anmNumOld = -1;
     anmNum = 6;
+
+
+
+
     switch (eneId) {
     case 167:
         eneType = 0;
@@ -142,43 +165,80 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
     case 177:
         eneType = 3;
         break;
+
     case 176:
         eneType = 4;
         break;
     }
 
+
+
+
+
+
+
+
+    int i;
     for (i = 0; i < 2; i++) {
         br[i] = 0;
     }
 
+
     if (eneType == 3 || eneType == 4) {
+
         for (i = 0; i < 2; i++) {
+
             br[i] = new ccEnemyBreath;
             if (br[i]) {
                 bi = &ehkBreathInfo[i];
+
+
                 bi->objp = (ccObj*)clump->GetObjAdrsF(bi->objName, 0, 0);
                 bi->ccsc = ccsc;
+
+
+
                 br[i]->initBreath(bi);
             }
         }
     }
 
+
+
+
+
+
+
     wc = 0;
     switch (eneType) {
+
+
     case 0:
         wc = new ccEnemyWeaponCtrl(1, ehx1WpInfo, this);
         break;
+
+
     case 1:
         wc = new ccEnemyWeaponCtrl(4, ehs1WpInfo, this);
         break;
+
+
     case 2:
         wc = new ccEnemyWeaponCtrl(3, ehh1WpInfo, this);
         break;
+
+
+
     case 3:
     case 4:
         wc = new ccEnemyWeaponCtrl(3, ehk1WpInfo, this);
         break;
     }
+
+
+
+
+
 
     dc = 0;
     switch (eneType) {
@@ -190,6 +250,9 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
         dc = new ccEnemyDustCtrl(1, ehk1DustInfo, this);
         break;
     }
+
+
+
 
     destFunc = ccDestEnemyH;
 }

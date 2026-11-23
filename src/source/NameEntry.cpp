@@ -363,30 +363,34 @@ void NameEntry_Control::MenuMoveCUr()
     if (4 < m_NowMode) { m_NowMode = 0; }
 }
 
+#line 460
 void NameEntry_Control::EXMoveCur(int key, int Cur_SW)
 {
     unsigned char ReFlg;
-    int FLG;
-    int Listremit;
-
     ReFlg = 0;
+
+
 retry:
-    FLG = CheckSpace();
+    int FLG = CheckSpace();
+
     if (FLG) {
         switch (key) {
         case -1:
             m_CurPos.Y--;
             ReFlg = 1;
             break;
+
         case 1:
             m_CurPos.Y++;
             ReFlg = 1;
             break;
+
         case 2:
             m_CurPos.X--;
             ReFlg = 1;
             if (m_CurPos.X < m_Min.X) { m_CurPos.X = m_Max.X; }
             break;
+
         case 3:
             m_CurPos.X++;
             ReFlg = 1;
@@ -395,11 +399,18 @@ retry:
         }
     }
 
+
+
+
+
+
+
     if (m_CurPos.Y > m_Max.Y) {
         m_CurPos.Y = m_Min.Y; m_BreakNum = 0;
     }
 
     if (m_CurPos.Y < m_Min.Y) {
+
         if (m_BreakNum > 0) {
             m_BreakNum = 0;
             m_CurPos.Y = 1;
@@ -410,7 +421,11 @@ retry:
         }
     }
 
-    Listremit = m_MaxLine - m_BreakNum;
+
+
+
+
+    int Listremit = m_MaxLine - m_BreakNum;
     if (5 < m_CurPos.Y - m_BreakNum) {
         if (Cur_SW == 1 && Listremit > 0) { m_BreakNum++; }
     }
@@ -419,8 +434,13 @@ retry:
 
     if (ReFlg) {
         ReFlg = 0;
+
+
+
         goto retry;
     }
+
+
 }
 
 #line 541
@@ -2444,27 +2464,65 @@ void NameEntry_Control::PlayNameTwo()
 
 }
 
+#line 3064
 void NameEntry_Control::SetNameThree()
 {
-    int num;
-
     m_TmpWinAct = m_WinAct;
     m_MainAct = 0x11;
     m_WinAct = 3;
     m_CurAct = 4;
     m_dialog = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     m_StrMaxNum = 0x12;
     strcpy(m_EntryName, m_TrueSurName);
-    num = NameCount(this, m_TrueSurName);
+    int num = NameCount(this, m_TrueSurName);
     m_EntryName[num] = 0;
+
     m_StrMaxNum = 0x12;
     strcpy(m_EntrySurName, m_TrueSurName);
     num = NameCount(this, m_TrueSurName);
     m_EntrySurName[num] = 0;
+
+
+
+
+
+
     m_StrMaxNum = 0xE;
     strcpy(m_EntryGameName, m_GameName);
     num = NameCount(this, m_GameName);
     m_EntryGameName[num] = 0;
+
+
 }
 
 #line 3125

@@ -499,11 +499,10 @@ int ccCheckCameraDeg(float* pos, short pdeg)
     return ret;
 }
 
+#line 806
 float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, float farTrans)
 {
-    int near;
-
-    near = 0;
+    int near = 0;
     return ccGetCameraTransparency(pos, lw, lh, farDist, farTrans, near);
 }
 

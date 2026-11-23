@@ -1621,6 +1621,7 @@ void ccStream::Decode_Obj()
     chunk->shadowIndex = shadowIndex;
 }
 
+#line 2826
 void ccStream::Decode_ExtObj()
 {
     unsigned int succession;
@@ -1630,17 +1631,22 @@ void ccStream::Decode_ExtObj()
     ccObj2Chunk* obj2chunk;
     ccExtObjChunk* chunk;
     ccChunkIndex* index;
-    ccChunkIndex* parentIndex;
-    ccChunkIndex* objectIndex;
-
     index = GetChunkIndex(readBuff->ReadU32());
-    parentIndex = GetChunkIndex(readBuff->ReadU32());
-    objectIndex = GetChunkIndex(readBuff->ReadU32());
+    ccChunkIndex* parentIndex = GetChunkIndex(readBuff->ReadU32());
+    ccChunkIndex* objectIndex = GetChunkIndex(readBuff->ReadU32());
+
+
+
+
+
+
+
     succession = 0;
     modifierIndex = 0;
     layerIndex = 0;
     slayerIndex = 0;
     if (index->ccstag == 0x2000) {
+
         obj2chunk = (ccObj2Chunk*)index->chunk;
         succession = obj2chunk->succession;
         modifierIndex = obj2chunk->modifierIndex;
@@ -1649,14 +1655,26 @@ void ccStream::Decode_ExtObj()
         delete obj2chunk;
     }
 
+
+
+
     chunk = (ccExtObjChunk*)ccMalloc(sizeof(ccExtObjChunk));
+
+
+
     chunk->next = extObjChunkRoot;
     extObjChunkRoot = chunk;
+
+
     index->ccstag = 0xA00;
     index->chunk = chunk;
+
+
     index->name[0] = 'E';
     index->name[1] = 'X';
     index->name[2] = 'T';
+
+
     chunk->index = index;
     chunk->succession = succession;
     chunk->modifierIndex = modifierIndex;
@@ -1664,6 +1682,7 @@ void ccStream::Decode_ExtObj()
     chunk->slayerIndex = slayerIndex;
     chunk->parentIndex = parentIndex;
     chunk->objIndex = objectIndex;
+
 }
 
 #line 2893

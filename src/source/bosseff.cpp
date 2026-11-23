@@ -286,16 +286,31 @@ inline void SetThreadCleanup(ccTscb* thread, void (*function)(void*), void* data
     thread->tmng = data;
 }
 
+#line 984
 void ccThBossEffect(void* data)
 {
-    ccTscb* tsm;
+    ccTscb* tsm = static_cast<ccTscb*>(data);
 
-    tsm = static_cast<ccTscb*>(data);
     _g_bossEffManager = new ccBossEffManager;
     tsm->name = "BOSS EFFECT";
     SetThreadCleanup(tsm, ccThBossEffectDelete, _g_bossEffManager);
     while (1) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         tsm->Breath(1);
+
         _g_bossEffManager->Draw();
     }
 }
@@ -368,22 +383,24 @@ void ccBossEffManager::Draw()
     m_cinema->Draw();
 }
 
+#line 1232
 void ccBossEffManager::OnCinemaMode(int skillID)
 {
-    int mode;
+    int mode = m_cinema->GetCineMode();
 
-    mode = m_cinema->GetCineMode();
     if (mode != 2 && mode != 3 && mode != 1 && !checkPartyAnnihilation() && !compulsionGameOver) {
+
+
         m_cinema->CinemaOn(skillID);
     }
 }
 
 void ccBossEffManager::OffCinemaMode()
 {
-    int mode;
+    int mode = m_cinema->GetCineMode();
 
-    mode = m_cinema->GetCineMode();
     if (mode != 4 && mode != 5 && mode != 0) {
+
         m_cinema->CinemaOff();
     }
 }
@@ -5682,16 +5699,15 @@ void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
     m_eScale += 200.0f / m_tblNum;
 }
 
+#line 8404
 void ccBossEffStarDustFlash::_Birst()
 {
-    ccEff* eff;
-
     if (m_actCount++ == 15) {
         scFadeDef->EntryFlash(15, 0x80E0FFFF);
         m_actProccess++;
     }
 
-    eff = &m_energy;
+    ccEff* eff = &m_energy;
     eff->scaleX = eff->scaleY = m_eScale;
     eff->Draw(m_cp, 0);
 }
@@ -6250,13 +6266,13 @@ ccBossEffFlush::~ccBossEffFlush()
 
 void ccBossEffFlush::Draw()
 {
-    ccEff* eff;
+    ccEff* eff = m_corona;
 
-    eff = m_corona;
     eff->scaleX = eff->scaleY = m_scale;
     eff->SetRenderState(CCRS_ZENABLE, 0);
     eff->color = 0x80E0FFFF;
     eff->Draw(m_pos, 0);
+
     m_scale += (m_es - m_ss) / 10.0f;
     if (m_scale < m_es) {
         m_scale = m_ss;
@@ -6578,14 +6594,18 @@ ccBossEffWave::~ccBossEffWave()
 
 void ccBossEffWave::Draw()
 {
-    int anmEnd;
-
-    anmEnd = m_anmWave->AnimateForward();
+    int anmEnd = m_anmWave->AnimateForward();
     m_anmWave->SetTransMatrix(m_pos);
     m_anmWave->Draw();
+
     if (anmEnd) { m_bEnabled = 0; }
 
+
     m_func(m_anmWave, m_pos);
+
+
+
+
 }
 
 ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
@@ -8020,15 +8040,18 @@ int ccBossEffEruptionCreate(float* pos, short tex, float, float)
     return RegisterBossEff(eruption);
 }
 
+#line 11771
 int ccBossEffThunderCreate(float* pos)
 {
     ccParticleGenerator* gp;
-    ccParticleForceFieldParam* ff;
+    ccParticleForceFieldParam* ff = g_thunderForceField;
 
-    ff = g_thunderForceField;
     gp = new ccParticleGenerator(&g_thunderGenerator, ff++, ff, 0, 0);
+
     sceVu0CopyVector(gp->pos, pos);
+
     startParticleGenerator(gp);
+
     return -1;
 }
 
@@ -8349,18 +8372,18 @@ int ccBossEffThunder3Create(sceVu0FVECTOR* sp, sceVu0FVECTOR* ep, float scale, i
     return RegisterBossEff(new ccBossEffThunder3(sp, ep, scale, life, sync, col));
 }
 
+#line 12398
 int ccBossEffPollenCreate(float* pos)
 {
     ccParticleGenerator* gp;
-    ccParticleForceFieldParam* ff;
-    ccParticleGeneratorParam* pp;
+    ccParticleForceFieldParam* ff = g_pollenFF;
+    ccParticleGeneratorParam* pp = g_pollenGenerator;
 
-    ff = g_pollenFF;
-    pp = g_pollenGenerator;
     gp = new ccParticleGenerator(pp, ff++, ff++, 0, 0);
     sceVu0CopyVector(gp->pos, pos);
     gp->pTexMod = 110;
     startParticleGenerator(gp);
+
     return -1;
 }
 
@@ -8385,36 +8408,57 @@ int ccBossEffEnergyGrowCreate(float* pos, float* gp, float* vp, float* rp, float
     return RegisterBossEff(new ccBossEffEnergyGrow(pos, gp, vp, rp, fp, life, type));
 }
 
+#line 12443
 int ccBossEffExplode2Create(float* pos)
 {
     sceVu0FVECTOR offset;
     ccParticleGenerator* gp;
-    ccParticleGenerator* gp2;
-    ccParticleGenerator* gp3;
-    ccParticleGenerator* gp4;
-    ccParticleGenerator* gp5;
-
     sceVu0CopyVector(offset, pos);
+
+
     gp = new ccParticleGenerator(&BurstSmokeGenerator[2], &BurstSmokeForceField[2], 0, 0, 0);
+
     offset[2] += 100.0f;
     sceVu0CopyVector(gp->pos, offset);
+
+
     startParticleGenerator(gp);
-    gp2 = new ccParticleGenerator(&BurstSmokeGenerator[2], &BurstSmokeForceField[2], 0, 0, 0);
+
+
+    ccParticleGenerator* gp2 = new ccParticleGenerator(&BurstSmokeGenerator[2], &BurstSmokeForceField[2], 0, 0, 0);
+
     offset[2] += 70.0f;
     sceVu0CopyVector(gp2->pos, offset);
+
     startParticleGenerator(gp2);
-    gp3 = new ccParticleGenerator(&BurstSmokeGenerator[3], &BurstSmokeForceField[2], 0, 0, 0);
+
+
+    ccParticleGenerator* gp3 = new ccParticleGenerator(&BurstSmokeGenerator[3], &BurstSmokeForceField[2], 0, 0, 0);
+
+
     sceVu0CopyVector(gp3->pos, offset);
+
     startParticleGenerator(gp3);
-    gp4 = new ccParticleGenerator(&BurstSmokeGenerator[4], &BurstSmokeForceField[3], &BurstSmokeForceField[2], 0, 0);
+
+    ccParticleGenerator* gp4 = new ccParticleGenerator(&BurstSmokeGenerator[4], &BurstSmokeForceField[3], &BurstSmokeForceField[2], 0, 0);
+
     offset[2] = 0.0f;
     sceVu0CopyVector(gp4->pos, offset);
+
     startParticleGenerator(gp4);
-    gp5 = new ccParticleGenerator(&BurstSmokeGenerator[7], &BurstSmokeForceField[6], &BurstSmokeForceField[7], &BurstSmokeForceField[8], 0);
+
+
+
+    ccParticleGenerator* gp5 = new ccParticleGenerator(&BurstSmokeGenerator[7], &BurstSmokeForceField[6], &BurstSmokeForceField[7], &BurstSmokeForceField[8], 0);
+
     offset[2] += 90.0f;
     sceVu0CopyVector(gp5->pos, offset);
+
     startParticleGenerator(gp5);
+
+
     ccEnemyEffDust(pos, 10, 5.0f);
+
     return -1;
 }
 
@@ -8466,9 +8510,8 @@ int ccBossEffPhantomCreate(float* pos, float dirc)
 
 int ccBossEffWaveCreate(float* pos, ccBossEffWaveCB func)
 {
-    ccBossEffWave* n;
+    ccBossEffWave* n = new ccBossEffWave(pos, func);
 
-    n = new ccBossEffWave(pos, func);
     return RegisterBossEff(n);
 }
 
@@ -8480,20 +8523,20 @@ int ccBossEffFlushCreate(float* pos, float ss, float es)
 
 ccIBossEff* ccBossEffLaserRainCreate2(float* tpos, float range, sceVu0FVECTOR* posTbl, int tblNum)
 {
-    ccBossEffLaserRain2* eff;
+    ccBossEffLaserRain2* eff = new ccBossEffLaserRain2(tpos, range, posTbl, tblNum);
 
-    eff = new ccBossEffLaserRain2(tpos, range, posTbl, tblNum);
     RegisterBossEff(eff);
     return eff;
+
 }
 
 ccIBossEff* ccBossEffTeraLaserCreate(float* pos, float* dirc, float* scale, float* tpos, ccBossEffTeraLaserCB func)
 {
-    ccIBossEff* eff;
+    ccIBossEff* eff = new ccBossEffTeraLaser(pos, dirc, scale, tpos, func);
 
-    eff = new ccBossEffTeraLaser(pos, dirc, scale, tpos, func);
     RegisterBossEff(eff);
     return eff;
+
 }
 
 ccIBossEff* ccBossEffRootDrainCreate(float* pos)
@@ -8510,23 +8553,22 @@ ccIBossEff* ccBossEffRootDrainCreate(float* pos)
     return eff;
 }
 
+#line 12649
 ccIBossEff* ccBossEffTransformCreate(float* pos)
 {
-    ccIBossEff* eff;
+    ccIBossEff* eff = new ccBossEffTransform(pos);
 
-    eff = new ccBossEffTransform(pos);
     RegisterBossEff(eff);
     return eff;
+
 }
 
 void ccBossEffGenerateEyeCreate(float* pos)
 {
     ccParticleGenerator* gp;
-    ccParticleGeneratorParam* gen;
-    ccParticleForceFieldParam* ff;
+    ccParticleGeneratorParam* gen = g_generateEyeGen;
+    ccParticleForceFieldParam* ff = g_generateEyeFF;
 
-    gen = g_generateEyeGen;
-    ff = g_generateEyeFF;
     gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
     if (gp) {
         sceVu0CopyVector(gp->pos, pos);

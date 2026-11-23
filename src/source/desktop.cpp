@@ -29,35 +29,80 @@ void ccThDesktopDelete(void* data)
 
 static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
 
+#line 61
 void ccAddRequestFileListDesktop()
 {
-    int No;
+    int No = saveData->GetDtWallpaper();
 
-    No = saveData->GetDtWallpaper();
     ccAddFileList(desktopFileList);
     ccAddFileListOne(WallTbl[No].Wall);
 }
 
+#line 82
 void ccThDesktop(void* data)
 {
     ccTscb* tsm;
     ccStream* ccsc;
-    Desktop_control* desk;
-
     DESKTOP_FLG = 1;
+
+
+
     tsm = (ccTscb*)data;
     tsm->name = "DESKTOP";
+
+
+
+
     ccsc = ccStream::GetCCSAdrs("xddesk01");
-    desk = new Desktop_control;
+
+
+    Desktop_control* desk = new Desktop_control;
     SetDeleteFunc(tsm, ccThDesktopDelete, desk);
+
     desk->SetStream(ccsc);
     desk->SetWall();
+
+
+
     ccBreathThread(1);
+
+
     desk->PlayOpening();
+
+
     desk->AddAllList();
     for (;;) {
+
+
+
+
+
+
+
+
         tsm->Breath(1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         desk->SelectMode();
+
+
         desk->ChooseMode();
     }
 }

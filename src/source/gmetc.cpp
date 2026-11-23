@@ -417,50 +417,97 @@ unsigned char ccGimEtc::ctrlGimRadiator()
     return 0;
 }
 
+#line 629
 void ccGimEtc::initFountain(ccEntry* ent)
 {
     ccStream* lccsc;
     ccClump* lclump;
     ccAnm* lanm;
-    WORDPARAM* wp;
-    int i;
-
     spiritFlag = 0;
+
+
+
     scale[0] = scale[1] = scale[2] = scale[3] = 1.0f;
     scale0[0] = scale0[1] = scale0[2] = scale0[3] = 1.0f;
     scale1[0] = scale1[1] = scale1[2] = scale1[3] = 1.0f;
+
+
     sceVu0CopyVector(vpos, pos);
     radCnt = 0.0f;
     windowOfs = 0.0f;
+
+
     bounceCnt = 1;
     bounceOfs = 0.0f;
     bounceDeg[0] = ccRandS();
     bounceDeg[1] = ccRandS();
     bounceDeg[2] = ccRandS();
     bounceDeg[3] = ccRandS();
+
+
     springCnt = springDec = springZoom = 0.0f;
-    wp = worldman->wordparam;
+
+
+
+
+
+
+
+
+
+    WORDPARAM* wp = worldman->wordparam;
+
+
     ccsc = lccsc = ent->ccsc;
+
+
+
+
+
     if (wp->areaLevel < 4) {
+
         spiritType = 0;
+
         clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall1", 0));
+
+
+
+
         lanm = anm = new ccAnm;
         lanm->ApplyClump(lclump, lccsc);
         lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF("ANM_xgwater1a", 0), 0);
+
+
         lanm->SetBlendType(4);
     }
     else {
         spiritType = 1;
+
         clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall2", 0));
+
+
+
+
         lanm = anm = new ccAnm;
         lanm->ApplyClump(lclump, lccsc);
         lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF("ANM_xgwater2a", 0), 0);
+
+
         lanm->SetBlendType(4);
     }
 
+
+
+
+
+
+    int i;
     for (i = 0; i < 2; i++) {
         lgt[i] = new ccOmniLight;
     }
+
+
+
 
     destFunc = ccDestGimEtc;
 }

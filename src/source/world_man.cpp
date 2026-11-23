@@ -3458,6 +3458,12 @@ int WORLD_MAN::GetWordParamID(char* str)
 
 
 
+
+
+
+
+
+
         res = &top[i];
 
         if (strcmp(res->word, str) == 0) {
@@ -3546,8 +3552,11 @@ int WORLD_MAN::GetFieldAttrb()
         if (wordparam->weather < 4) { return 3; }
 
         return wordparam->weather < 6 ? 1 : 4;
+
     case 10:
         if (wordparam->weather < 4) { return 3; }
+
+
 
         return wordparam->weather < 6 ? 5 : 4;
     default:

@@ -728,19 +728,23 @@ void ccBoss::ExecPattern(int pat, int p0, int p1, int p2)
     ExecPatternIndex(patTbl, 0);
 }
 
+#line 2057
 void ccBoss::ChangeNextPattern()
 {
-    int* tbl;
-    int action;
+    int* tbl = patTbl;
 
-    tbl = patTbl;
-    action = tbl[patIndex];
+
+    int action = tbl[patIndex];
     if (action == -1) {
+
         patIndex = 0;
     }
 
+
     moveSpd = 0.0f;
     ClearVector(moveVector);
+
+
     if (!CheckEpitaph())
         ChangeAction(0, 1, 4);
     else
@@ -749,11 +753,11 @@ void ccBoss::ChangeNextPattern()
     patIndex = ExecPatternIndex(tbl, patIndex);
 }
 
+#line 2084
 void ccBoss::ChangeAction(short n, short forbid, int af)
 {
-    int chg;
+    int chg = 0;
 
-    chg = 0;
     switch (forbid) {
     case 0:
         if (!actForbid) {
@@ -785,6 +789,9 @@ void ccBoss::ChangeAction(short n, short forbid, int af)
             }
         }
     }
+
+
+
 }
 
 #line 2127
@@ -1492,33 +1499,51 @@ void ccBoss::OffBossCamera()
     bossCamSW = 0;
 }
 
+#line 2998
 ccIBossEff* ccBoss::BeginDeadEffect(float dist, float height)
 {
     sceVu0FVECTOR offset;
     sceVu0FVECTOR cp;
     sceVu0FMATRIX mat;
-    signed short bossID;
-
     ClearVector(offset);
     sceVu0UnitMatrix(mat);
+
+
     offset[0] = dist;
     offset[2] = height;
+
     sceVu0RotMatrixZ(mat, mat, dirc[2]);
     sceVu0RotMatrixZ(mat, mat, -1.5707964f);
     sceVu0ApplyMatrix(offset, mat, offset);
+
     sceVu0AddVector(cp, posP, offset);
     ccTransPosP2W(cp, cp);
+
+
     OffBossCamera();
+
+
     changeCamera(3);
     cameraSetPos(cp, 3);
     cameraSetView(pos, camID);
+
+
+
+
+
+
     LockPlayer(0);
-    bossID = base->id;
+
+
+
+    signed short bossID = base->id;
     if (bossID < 7 || bossID > 9) {
         ccSqFade(0, 0, 30, 3);
     }
 
     return ccGetBossEffAdrs(ccBossEffDeadCreate(pos, pos, 0));
+
+
 }
 
 // Unused; retail's link dropped it

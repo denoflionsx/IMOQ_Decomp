@@ -2855,11 +2855,8 @@ ccEquipmentParam* ccGetEquipParam(int type, int i)
 
 ccEquipmentParam* ccGetEquipParam(int i)
 {
-    int hi;
-    int low;
-
-    hi = i >> 16;
-    low = i & 0xFFFF;
+    int hi = i >> 16;
+    int low = i & 0xFFFF;
     return ccGetEquipParam(hi, low);
 }
 

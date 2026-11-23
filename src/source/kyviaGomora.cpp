@@ -862,12 +862,13 @@ void kyviaGomora::Main()
     }
 }
 
+#line 1153
 void kyviaGomora::Move()
 {
     float spd;
-    sceVu0FVECTOR hitVec;
-
     ccTransPosW2P(posP, pos);
+
+
     if (moveSpd != 0.0f) {
         spd = moveSpd;
         posP[0] += spd * sinf(moveDirc);
@@ -875,15 +876,26 @@ void kyviaGomora::Move()
     }
 
     sceVu0AddVector(posP, posP, moveVector);
+
+
     ccTransPosP2W(pos, posP);
+    sceVu0FVECTOR hitVec;
+
+
+
+
     sceVu0CopyVector(hitVec, pos);
     hitVec[2] -= 100.0f;
+
+
     CopyVec4(bodyHit.pos, hitVec);
+
     if (bodyHit.CollisionDetection()) {
         sceVu0AddVector(pos, pos, bodyHit.offset);
         sceVu0AddVector(posP, posP, bodyHit.offset);
         sceVu0CopyVector(bodyHit.pos, pos);
     }
+
 }
 
 // Returns 1 when the departure path is finished
@@ -1272,19 +1284,24 @@ retry:
 }
 
 // type: 1 support, 2 debuff
+#line 1834
 int kyviaGomora::GetRndSkill(int atb)
 {
-    int NUM;
+    int NUM = 1;
 
-    NUM = 1;
     switch (atb) {
+
+
     case 1:
         NUM = Skill_VARIOUS[abs(ccRand() % 7)];
         break;
+
     case 2:
         NUM = Skill_DOWNER[abs(ccRand() % 12)];
         break;
     }
+
+
 
     return NUM;
 }

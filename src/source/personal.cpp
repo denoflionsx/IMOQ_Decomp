@@ -4270,25 +4270,32 @@ nextEnemy:
 }
 
 // Tells the party; returns -1 on level loss, 1 on gain
+#line 6414
 int ccAI::levelCheck()
 {
-    int result;
-    ccSpcChar* bp;
+    int result = 0;
+    ccSpcChar* bp = (ccSpcChar*)bodyPtr;
 
-    result = 0;
-    bp = (ccSpcChar*)bodyPtr;
+
     if (!manualSW && bp->actNum != 14) {
+
+
         if (bp->base->level < levelOld) {
             ccAISysMsgSendP(0x10009, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
             result = -1;
+
+
         } else if (levelOld < bp->base->level) {
             ccAISysMsgSendP(0x1000A, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
             result = 1;
         }
     }
 
+
+
     levelOld = bp->base->level;
     return result;
+
 }
 
 // Nearest living enemy in caution range without sid
@@ -5051,45 +5058,78 @@ int ccAI::StopNormalAttack()
 }
 
 // Returns -1 if unable or out of range, 1 once started
+#line 7686
 int ccAI::UseSkill(int sid, ccChar* target)
 {
-    int result;
-    ccSpcChar* bp;
+    int result = 0;
 
-    result = 0;
+
+
+
     if (sid < 0 || sid >= 304) return 0;
 
-    bp = (ccSpcChar*)bodyPtr;
+    ccSpcChar* bp = (ccSpcChar*)bodyPtr;
+
+
     if (!bp->CheckAction(3)) return -1;
 
+
     if (target && ccCheckTarget(target)) {
+
+
         if (!DeadOf(target)) {
+
+
             if (!(bp->base->type & 1)) {
+
+
                 if (bp->base->type & 4) {
+
                     result = ((ccFellow*)bodyPtr)->UseSkill(sid, target);
                     if (result == -1) FollowTarget(target);
                     else if (result == 1) {
+
+
                         if (chatCmd == 5) {
+
                             chatCmd = -1;
                             chatCmdFlag = 0;
                         }
                     }
                 }
             }
+
+
+
+
+
         } else if (sid == 180 && target->condition.dead != 0 && target->condition.dead != 5) {
             // Skill 180 revives, so it may target the dead
+
+
+
             if (!(bp->base->type & 1)) {
+
+
                 if (bp->base->type & 4) {
+
                     result = ((ccFellow*)bodyPtr)->UseSkill(sid, target);
                     if (result == -1) FollowTarget(target);
                     else if (result == 1) {
+
+
                         if (chatCmd == 5) {
+
                             chatCmd = -1;
                             chatCmdFlag = 0;
                         }
                     }
                 }
             }
+
+
+
+
         }
         else {
             goto cancel;
@@ -5098,15 +5138,25 @@ int ccAI::UseSkill(int sid, ccChar* target)
     else {
 cancel:
         if (chatCmd != -1) {
+
             chatCmd = -1;
             chatCmdFlag = 0;
+
+
+
             if (strategyCMD == 5) ChangeStrategyCMD(strategyCMD);
         }
 
+
         targetFlag = 0;
         targetPtr = 0;
+
+
         if (bp->CheckAction(0)) bp->targetChar = 0;
     }
+
+
+
 
     return result;
 }
@@ -9561,42 +9611,69 @@ int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
     return ccAISysMsgSendP(nm, -1, me, me, 0, t, p, pp);
 }
 
+#line 15278
 int ccAI::ChatCommandHealPlz()
 {
-    int result;
-    ccCondition* cd;
+    int result = 0;
 
-    result = 0;
+
+
+
     if (!(skillMask & 4)) return result;
 
-    cd = bodyPtr->GetCondition();
+
+    ccCondition* cd = bodyPtr->GetCondition();
     if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) return 0;
+
 
     if (bodyPtr->skillID > 1) return result;
 
+
     if (CheckHealingSchedule()) return 0;
+
+
 
     if (InBattle(game) == 1) {
         result = HealPlzBattleMode();
     }
     else {
+
+
+
         result = HealPlzNormalMode();
     }
 
+
     if (game->inBattle != 1) {
+
+
         if (strategy == 3) {
             selfFlag = 1;
             skillMask = 4;
+
+
         }
         else {
             skillMask = 0;
         }
 
+
+
         if (chatCmd == 16) {
+
+
             chatCmd = -1;
             chatCmdFlag = 0;
         }
     }
+
+
+
+
+
+
+
+
 
     if (firstTime) firstTime = 0;
 
@@ -9830,20 +9907,20 @@ int ccAI::HealPlzBattleMode()
 }
 
 // True when p is off the last beacon's cell
+#line 15801
 int ccAI::CheckGoalBeaconPos(float* p)
 {
     sceVu0FVECTOR t;
     short gx;
     short gy;
     short px;
-    short py;
-
     worldman->Get2DPos(p, t);
     px = t[0];
-    py = t[1];
+    short py = t[1];
     navi.CheckBeaconPos2D(t, navi.beacon.num - 1);
     gx = t[0];
     gy = t[1];
+
     if (px != gx || py != gy) { return 1; }
 
     return 0;

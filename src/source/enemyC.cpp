@@ -109,18 +109,30 @@ ccChar* ccEntryEnemyC(ccEntry* ent)
     return ew;
 }
 
+#line 353
 static void ccDestEnemyC(ccEntryObj* obj)
 {
     ccEnemyC* gw;
     ccEnemyWeaponCtrl* wc;
-    ccEnemyDustCtrl* dc;
-
     gw = (ccEnemyC*)obj;
+
+
+
+
+
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
-    dc = gw->dc;
+
+
+
+
+
+
+    ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
+
+
 }
 
 #line 387
@@ -469,27 +481,63 @@ static sceVu0FVECTOR wheelPos[4] = {
     { -130.0f, 200.0f, 0.0f, 1.0f },
 };
 
+#line 873
 void ccEnemyC::exclusive()
 {
     sceVu0FVECTOR lpos;
     sceVu0FMATRIX lmat;
-    int i;
-
     if (wc) { wc->ctrl(this); }
+
+
 
     if (dc) { dc->ctrl(this, 0); }
 
+
+    int i;
     switch (eneType) {
+
+
+
+
+
+
+
     case 3:
         if (actNum == 5 && (actCnt & 1)) {
             for (i = 0; i < 4; i++) {
+
                 sceVu0CopyMatrix(lmat, anm->lwMatrix);
+
                 sceVu0CopyVector(lpos, wheelPos[i]);
                 sceVu0ApplyMatrix(lpos, lmat, lpos);
+
+
+
+
                 ccEnemyEffDust(lpos, 2, 3.0f, 20, eneSmoke);
             }
         }
         break;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
 

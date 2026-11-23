@@ -489,11 +489,11 @@ int ccBoss05::ExecPatternIndex(int* patTbl, int index)
     return index;
 }
 
+#line 1401
 void ccBoss05::SetPatternMode(int m)
 {
-    int* tbl;
+    int* tbl = 0;
 
-    tbl = 0;
     switch (m) {
     case 0:
         tbl = boss05NormalActTbl;
@@ -506,8 +506,19 @@ void ccBoss05::SetPatternMode(int m)
         break;
     }
 
+
+
+
+
+
+
+
     SetPatternTbl(tbl);
+
+
     m_patMode = m;
+
+
     patIndex = ExecPatternIndex(tbl, 0);
 }
 

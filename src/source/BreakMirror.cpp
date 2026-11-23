@@ -111,23 +111,32 @@ BreakMirror::~BreakMirror()
 
 }
 
+#line 178
 void BreakMirror::SetData()
 {
     float subT;
-    int i;
-    float SubV0;
-
     SetPointFlg = 1;
+    int i;
+
+
+
+
+
     for (i = 0; i < 60; i++) {
         ZERO_VECTOR(m_pos[i]);
         ZERO_VECTOR(m_rot[i]);
     }
 
+
+    float SubV0;
     for (i = 0; i < 60; i++) {
+
         SubV0 = ccRand() % 6 * 10;
         SubV0 = abs((int)SubV0);
         V0[i] = 80.0f + SubV0;
     }
+
+
 
     for (i = 0; i < 60; i++) {
         spin[i][0] = ccRandF(0.4f);
@@ -135,14 +144,19 @@ void BreakMirror::SetData()
         spin[i][2] = ccRandF(0.5f);
     }
 
+
+
     for (i = 0; i < 60; i++) {
         subT = rand() % 1 * 10;
         subT += 55.0f;
         theta[i] = 3.1415927f * subT / 180.0f;
     }
 
+
     for (i = 0; i < 60; i++) {
+
         Zrot[i] = ccRandF(3.14f);
+
     }
 
     for (i = 0; i < 60; i++) {
@@ -150,9 +164,18 @@ void BreakMirror::SetData()
         VZ[i] = V0[i] * sin(theta[i]);
     }
 
+
     for (i = 0; i < 60; i++) {
         Z[i] = X[i] = 0.0f;
     }
+
+
+
+
+
+
+
+
 
     f = 1;
 }

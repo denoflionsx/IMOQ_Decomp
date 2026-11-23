@@ -1543,17 +1543,22 @@ void ccBoss03::OnThinkEpitaph()
     }
 }
 
+#line 2757
 void ccBoss03::OnThinkDataDrain()
 {
     ccBoss03Leaf* leaf;
-    int i;
-
     cheatHP = 0;
     m_bEpitaph = 1;
+
+
+
     ChangeAction(12, 3, 4);
     moveSpd = 0.0f;
+
     leaf = (ccBoss03Leaf*)slaveCtrl[0];
+    int i;
     for (i = 0; i < 12; i++) {
+
         leaf->Order(0x1B);
         leaf++;
     }
@@ -2221,12 +2226,13 @@ void ccBoss03::OnThinkDmg0()
 
 void ccBoss03::OnThinkDestroyLeaf()
 {
-    int i;
-
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
+    int i;
+
     if (!anm->frameNow) {
         if (actCount++ == 0) {
+
             for (i = 0; i < 12; i++)
                 EntryLeaf(28);
         }

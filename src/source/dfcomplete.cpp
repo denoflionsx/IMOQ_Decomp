@@ -7,27 +7,40 @@
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
 
+#line 27
 static void ccThDfCompDelete(void* data)
 {
-    ccDfComp* deldata;
-
-    deldata = (ccDfComp*)data;
+    ccDfComp* deldata = (ccDfComp*)data;
     if (deldata) { deldata->Delete(); delete deldata; }
 }
 
+#line 34
 void ccThDfComp(ccTscb* tscb)
 {
-    int flg;
-    ccDfComp* dfcomp;
+    int flg = 1;
 
-    flg = 1;
+
+
+
+
+
+
+
     tscb->name = "DF_COMP";
-    dfcomp = new ccDfComp;
+
+    ccDfComp* dfcomp = new ccDfComp;
+
+
+
+
     SetDeleteFunc(tscb, ccThDfCompDelete, dfcomp);
+
     while (flg) {
         tscb->Breath(1);
         flg = dfcomp->Main();
     }
+
+
 
     ccDeleteThread(tscb);
 }
@@ -109,19 +122,21 @@ void ccDfComp::Clear()
     Init();
 }
 
+#line 170
 void ccDfComp::Init()
 {
-    ccLayer* m_layer;
-
     m_n2 = 90;
     m_n0 = m_n2;
-    m_layer = ccMenu->GetMenuLayer();
+    ccLayer* m_layer = ccMenu->GetMenuLayer();
     m_scale = 2.0f;
+
     m_Mode = game->GetArea();
+
     m_dfInfo = new ccSprite;
     m_dfInfo->SetPrim(0x14, 0);
     m_dfInfo->SetTex("xwindow", "TEX_xwindo01", 1);
     m_dfInfo->layer = m_layer;
+
     switch (m_Mode) {
     case 1:
         m_Sy = 0x21;
@@ -130,12 +145,16 @@ void ccDfComp::Init()
     case 2:
         m_Sy = 0;
         m_Sx = 5;
+
+
         if (worldman->GetFieldType() == 4 && game->dungeon == 0) {
             m_Sy = 0x21;
             m_Sx = 0;
         }
         break;
     }
+
+
 }
 
 #line 205

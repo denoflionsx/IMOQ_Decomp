@@ -1302,28 +1302,35 @@ int ccBoss04::OnIceBreak()
     return 0;
 }
 
+#line 2474
 int ccBoss04::OnThunderStorm()
 {
     int id;
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR vp;
     sceVu0FVECTOR d;
-    sceVu0FVECTOR offset;
-
     sceVu0CopyVector(tpos, targetPos);
+    sceVu0FVECTOR offset;
     switch (actSubProccess) {
+
     case 0:
         if (actSubCount++ == 0)
             ccBossEffMagicSquareCreate(pos, 1);
         else if (actSubCount == 30) {
             tpos[2] = 1000.0f;
             id = ccBossEffThunderStormCreate(targetPos, 200.0f, 16);
+
             m_effMagic = ccGetBossEffAdrs(id);
             actSubProccess++;
             actSubCount = 0;
+
             OffDraw();
+
 #pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
+
+
             sceVu0CopyVector(vp, targetPos);
             sceVu0CopyVector(d, dirc);
             ZERO_VECTOR(offset);
@@ -1332,12 +1339,31 @@ int ccBoss04::OnThunderStorm()
             vp[2] += 200.0f;
             OnMagicCamera(vp, d, offset, 3);
         }
+
+
+
+
         break;
+
+
     case 1:
         if (!m_effMagic->m_bEnabled) {
+
             ccBossSkillDamage(this, pos, 17);
+
+
+
+
+
+
+
+
             OnDraw();
+
+
+
             OffMagicCamera(0);
+
             return 1;
         }
         break;

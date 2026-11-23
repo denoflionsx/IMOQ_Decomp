@@ -1435,13 +1435,13 @@ void kyviaCore::SetCoreState(int ste)
     CoreState = ste;
 }
 
+#line 2177
 int kyviaCore::GetActNum()
 {
-    int check;
-    unsigned char Gcheck;
+    int check = 0;
 
-    check = 0;
-    Gcheck = GetGomoraState(0);
+    unsigned char Gcheck = GetGomoraState(0);
+
     if (actNum == 0 || actNum == 14) {
         check = 1;
     }
@@ -1726,16 +1726,17 @@ inline kyviaGomora* kyviaCore::GetGomoraTbl()
     return (kyviaGomora*)slaveCtrl[0];
 }
 
+#line 2483
 void kyviaCore::StepGomoraList()
 {
-    kyviaGomora* slv;
+    kyviaGomora* slv = GetGomoraTbl();
     int i;
 
-    slv = GetGomoraTbl();
     for (i = 0; i < 5; i++) {
         slv->NextGList();
         slv++;
     }
+
 }
 
 #line 2497
@@ -1895,14 +1896,15 @@ void kyviaCore::StartGomora()
     }
 }
 
+#line 2652
 int kyviaCore::CheckGomoraSkillAct(int ID)
 {
-    kyviaGomora* slv;
+    kyviaGomora* slv = (kyviaGomora*)slaveCtrl[0];
     int i;
-
-    slv = (kyviaGomora*)slaveCtrl[0];
     for (i = 0; i < slaveNum[0]; i++) {
+
         if (i != ID && slv->CheckActNum() == 4) {
+
             return 1;
         }
 

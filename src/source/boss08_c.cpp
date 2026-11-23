@@ -215,18 +215,26 @@ static void ccThBoss08cDelete(void* bs)
 }
 
 // Runs the third form; freed by the delete callback
+#line 541
 void ccThBoss08c_Main(ccTscb* tscb)
 {
-    ccBoss08_c* bs_c;
-
-    bs_c = new ccBoss08_c;
+    ccBoss08_c* bs_c = new ccBoss08_c;
     SetDeleteFunc(tscb, ccThBoss08cDelete, bs_c);
+
     tscb->param[1] = (spointer)bs_c;
     do {
+
+
         tscb->Breath(1);
+
         font->SetType(0);
+
+
         bs_c->Main();
+
+
     } while (!bs_c->CheckExit());
+
 }
 
 // Rings the hit eye with summoning circles and flashes it
@@ -317,11 +325,11 @@ ccBoss08_c::ccBoss08_c()
     }
 }
 
+#line 686
 ccBoss08_c::~ccBoss08_c()
 {
-    ccBoss08Eye* eyeTbl;
+    ccBoss08Eye* eyeTbl = GetEyeTbl();
 
-    eyeTbl = GetEyeTbl();
     delete anm;
     delete[] eyeTbl;
     delete anmw;
@@ -390,9 +398,10 @@ void ccBoss08_c::Main()
 
 void ccBoss08_c::PreDrawAnm()
 {
+    ccBoss::PreDrawAnm();
     sceVu0FVECTOR p;
 
-    ccBoss::PreDrawAnm();
+
     sceVu0ApplyMatrix(p, anm->lwMatrix, dmyEye->pos);
     ccTransPosW2P(p, p);
     sceVu0SubVector(m_eyeCenterOffset, p, posP);
@@ -1506,14 +1515,19 @@ void ccBoss08_c::ChangeAction(short n, short forbid, int af)
     }
 }
 
+#line 2199
 void ccBoss08_c::Slave()
 {
-    ccBoss08Eye* tbl;
-    int m;
-    ccBoss08KillerEye* eye;
+    ccBoss08Eye* tbl = GetEyeTbl();
+    int m = 16;
 
-    tbl = GetEyeTbl();
-    m = 16;
+
+
+
+
+
+
+
     while (m--) {
         tbl->targetDirc = targetDirc;
         tbl->targetDist = targetDist;
@@ -1523,11 +1537,12 @@ void ccBoss08_c::Slave()
     }
 
     m = 3;
-    eye = m_killerEyeTbl;
+    ccBoss08KillerEye* eye = m_killerEyeTbl;
     while (m--) {
         eye->Main();
         eye++;
     }
+
 }
 
 // Sixteen eyes at random points on a shell around the boss
@@ -1757,12 +1772,11 @@ void ccBoss08_c::SetupRefrectLaserPos()
 }
 
 // Retail bug: eye never advances, so only the first is reset
+#line 2544
 void ccBoss08_c::ResetRefrectLaserPos()
 {
-    ccBoss08Eye* eye;
+    ccBoss08Eye* eye = GetEyeTbl();
     int i;
-
-    eye = GetEyeTbl();
     for (i = 0; i < 16; i++) {
         sceVu0CopyVector(eye->pos, eye->actPos);
     }
@@ -2017,13 +2031,13 @@ void ccBoss08Eye::Order(int cmd)
 }
 
 // Follows the boss's eye point plus this eye's drift
+#line 2800
 void ccBoss08Eye::CalcMasterCoord()
 {
     sceVu0FVECTOR mposP;
-    ccBoss08_c* parent;
+    ccBoss08_c* parent = (ccBoss08_c*)master;
     float spd;
 
-    parent = (ccBoss08_c*)master;
     if (m_moveSpdB != 0.0f) {
         spd = m_moveSpdB;
         m_posB[0] += spd * sinf(m_moveDircB);
@@ -2031,6 +2045,7 @@ void ccBoss08Eye::CalcMasterCoord()
     }
 
     sceVu0AddVector(m_posB, m_posB, m_moveVectorB);
+
     sceVu0ApplyMatrix(mposP, parent->anm->lwMatrix, parent->dmyEye->pos);
     ccTransPosW2P(mposP, mposP);
     sceVu0AddVector(posP, mposP, m_posB);

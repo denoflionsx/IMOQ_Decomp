@@ -769,15 +769,15 @@ void ccMessage::DispInfo(char* m0, char* m1, char* m2, char* m3)
 
 ccChatMsg* ccChat;
 
+#line 866
 ccChatMsg::ccChatMsg()
 {
-    int i;
-
     window = new ccSprite;
     window->SetPrim(0x30, 0);
     window->SetTexelSize(14, 16);
     window->SetTexPos(0, 0x150, 4);
     window->SetAlpha(0x60);
+    int i;
     for (i = 0; i < 4; i++) {
         chat[i] = ccInitKanji(16, 0);
         cf[i] = 0;

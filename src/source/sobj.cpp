@@ -248,10 +248,10 @@ void STATICMODEL::DrawWithOutFog()
 
 void STATICMODEL::SetPos(float* p)
 {
-    sceVu0FMATRIX hm;
-
     sceVu0CopyVector(pos, p);
+    sceVu0FMATRIX hm;
     if (model->hit) {
+
         sceVu0UnitMatrix(hm);
         sceVu0TransMatrix(hm, hm, pos);
         model->SetHitMatrix(hm);

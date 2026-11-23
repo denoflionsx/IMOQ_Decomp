@@ -536,6 +536,7 @@ inline int HasNewWeb(Web_control* weber)
     return 1;
 }
 
+#line 753
 void Desktop_control::NewIconDraw()
 {
     sceVu0FVECTOR IconRot;
@@ -545,21 +546,25 @@ void Desktop_control::NewIconDraw()
     int tp1;
     int tp2;
     int Tmpcolor;
-    int tc0;
-    int tc1;
-
     ZERO_VECTOR(IconRot);
     sceVu0UnitMatrix(IconMat);
     tp2 = 40;
     Tmpcolor = 0;
-    tc0 = 128;
-    tc1 = tc0 + tc0;
+
+
+    int tc0 = 128;
+    int tc1 = tc0 + tc0;
+
+
     if (fl) {
+
         IconY += 12.566371f / tp2;
         tmpIrot += 12.566371f / tp2;
+
         if (tmpIrot > 3.1415927f) {
             tmpIrot -= 6.2831855f;
         }
+
 
         if (IconY >= 12.566371f) {
             fl++;
@@ -588,18 +593,23 @@ void Desktop_control::NewIconDraw()
     }
 
     color = ((255 - Tmpcolor) << 8) | 0xFF0000 | (255 - Tmpcolor);
+
     ccDrawEnv::active->SetFogBlend(90, color);
+
     if ((tp0 = HasNewMail(Mailer)) != 0) {
         NewIcon->SetMatrix_PosRotXYZ(IconPos[0], IconRot);
         NewIcon->Draw();
     }
 
     if ((tp1 = HasNewWeb(weber)) != 0) {
+
         NewIcon->SetMatrix_PosRotXYZ(IconPos[1], IconRot);
         NewIcon->Draw();
     }
 
     ccDrawEnv::active->ResetFogBlend();
+
+
 }
 
 void Desktop_control::DrawBack()

@@ -91,16 +91,20 @@ static void ccDestEnemy4(ccEntryObj* obj)
 
 }
 
+#line 258
 ccEnemy4::ccEnemy4(ccEntry* ent)
 {
     ccEnemySkill* lst;
-    int i;
-
     initEnemy(ent);
+
+
     actNum = 0;
     actCnt = 0;
     anmNumOld = -1;
     anmNum = 6;
+
+
+
     switch (eneId) {
     case 35:
         eneType = 0;
@@ -123,20 +127,42 @@ ccEnemy4::ccEnemy4(ccEntry* ent)
         break;
     }
 
+
+
+
+
     wc = 0;
     switch (eneType) {
+
+
     case 0:
         wc = new ccEnemyWeaponCtrl(2, e4x1WpInfo, this);
         break;
+
+
     case 1:
         wc = new ccEnemyWeaponCtrl(1, e4m1WpInfo, this);
         break;
+
+
     case 2:
         wc = new ccEnemyWeaponCtrl(1, e4w1WpInfo, this);
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+    int i;
     switch (eneType) {
+
     case 1:
     case 2:
         for (i = 0; i < skillNum; i++) {
@@ -154,6 +180,10 @@ ccEnemy4::ccEnemy4(ccEntry* ent)
         }
         break;
     }
+
+
+
+
 
     destFunc = ccDestEnemy4;
 }

@@ -2087,11 +2087,8 @@ int ccCheckSkillCount(ccEquipment* eq, int sn, ccSpcParam* d)
 
 int ccSaveData::GetEquipmentNum(int id, int type)
 {
-    ccSpcParam* d;
-    ccEquipment* eq;
-
-    d = &spcParam[id];
-    eq = &d->equipment;
+    ccSpcParam* d = &spcParam[id];
+    ccEquipment* eq = &d->equipment;
     return ccGetEquipmentNum(eq, type);
 }
 
@@ -2127,13 +2124,11 @@ int ccGetEquipmentNum(ccEquipment* eq, int type)
     return e;
 }
 
+#line 2536
 void ccSaveData::ChangeEquipment(int id, int type, int e)
 {
-    ccSpcParam* d;
-    ccEquipment* eq;
-
-    d = &spcParam[id];
-    eq = &d->equipment;
+    ccSpcParam* d = &spcParam[id];
+    ccEquipment* eq = &d->equipment;
     ccChangeEquipment(eq, skillList[id], type, e, d);
 }
 

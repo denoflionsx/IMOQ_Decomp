@@ -308,32 +308,60 @@ ccChar* ccEntryEnemyL(ccEntry* ent)
     return ew;
 }
 
+#line 1586
 static void ccDestEnemyL(ccEntryObj* obj)
 {
     ccEnemyL* gw;
     ccEnemyWeaponCtrl* wc;
-    ccEnemyDustCtrl* dc;
-    ccEnemyBreath* br;
-    int i;
-
     gw = (ccEnemyL*)obj;
+
+
+
+
+
+
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
-    dc = gw->dc;
+
+
+
+
+
+
+    ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
 
-    br = gw->br;
+
+
+
+
+
+
+    ccEnemyBreath* br = gw->br;
     ccDeleteEnemyResource(br);
+
+
+
+
+
 
     if (gw->stBuf0) {
         delete gw->stBuf0;
     }
 
+
+
+
+
     gw->delLight();
+    int i;
     for (i = 0; i < 2; i++) {
         ccDeleteEnemyResource(gw->lgt[i]);
     }
+
+
+
 }
 
 ccEnemyL::ccEnemyL(ccEntry* ent)

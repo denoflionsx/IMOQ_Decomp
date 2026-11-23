@@ -543,11 +543,11 @@ void ccBoss06::Affect()
     }
 }
 
+#line 1108
 void ccBoss06::ChangeAction(short n, short forbid, int af)
 {
-    int chg;
+    int chg = 0;
 
-    chg = 0;
     switch (forbid) {
     case 0:
         if (!actForbid) {
@@ -580,6 +580,9 @@ void ccBoss06::ChangeAction(short n, short forbid, int af)
             }
         }
     }
+
+
+
 }
 
 void ccBoss06::OnThinkNeutral()
