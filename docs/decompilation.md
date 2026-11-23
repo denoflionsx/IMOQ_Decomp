@@ -5180,6 +5180,14 @@ unchanged. Only line-table sections change; native sections, relocations, debug
 attributes, and all other aggregate comparison metrics remain unchanged.
 Relative source-line spacing still differs.
 
+`Web_control::AddHtmlList` reproduces all eighteen retail row addresses
+when HTML-list insertion and the cached `htmlnumber` update share a source
+line. A separate line for the size update adds the read row at `+0xE4`.
+The sentinel scan, saved-news-state dispatch, insertion order and cached count
+remain unchanged. Only debug sections change; native code, data, relocations,
+function attributes, and all other aggregate comparison metrics remain
+unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

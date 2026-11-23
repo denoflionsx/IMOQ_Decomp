@@ -161,8 +161,7 @@ void Web_control::AddHtmlList()
                 break;
             }
 
-            htmllist.push_back(&HtmlTbl[checkListNo]);
-            htmlnumber = htmllist.size();
+            htmllist.push_back(&HtmlTbl[checkListNo]); htmlnumber = htmllist.size();
         }
 
         checkListNo++;
