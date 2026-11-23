@@ -5260,6 +5260,16 @@ increase by two, and the full-definition exact-position count increases by one;
 full-definition subsequence, variable-owned type order and declaration mappings
 remain unchanged. Relative source-line spacing still differs.
 
+`ccBoss05::OnThinkDataDrainAtk` and `OnThinkTalk` each reproduce all
+twenty-one retail row addresses when each pair of brother command-target
+calls shares a source line. Separate calls add rows at `+0xF4` and `+0x1CC`
+in the drain handler and `+0x138` and `+0x1E8` in the talk handler. Keep the
+positive brother before the negative brother for both erasure and re-entry.
+The target checks, menu requests, player locking, effects and pattern changes
+retain their order. Only debug sections change; native sections, relocations,
+function attributes, and all other aggregate comparison metrics remain
+unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

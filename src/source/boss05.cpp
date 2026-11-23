@@ -1110,8 +1110,7 @@ void ccBoss05::OnThinkDataDrainAtk()
 
         CalcTargetInfo();
         LockPlayer(0);
-        m_brotherP->EraseCmndTarget();
-        m_brotherM->EraseCmndTarget();
+        m_brotherP->EraseCmndTarget(); m_brotherM->EraseCmndTarget();
         pn = ccPartyManager.CheckMemberID(targetChar->base->id);
         ccMenu->RequestStreamMenu(72, 1 << pn);
         actProccess++;
@@ -1123,8 +1122,7 @@ void ccBoss05::OnThinkDataDrainAtk()
             }
 
             UnlockPlayer();
-            m_brotherP->EntryCmndTarget();
-            m_brotherM->EntryCmndTarget();
+            m_brotherP->EntryCmndTarget(); m_brotherM->EntryCmndTarget();
             ChangeNextPattern();
         }
         break;
@@ -1314,8 +1312,7 @@ void ccBoss05::OnThinkTalk()
         pn = ccPartyManager.CheckMemberID(targetChar->base->id);
         ccMenu->RequestStreamMenu(71, 1 << pn);
         LockPlayer(0);
-        m_brotherP->EraseCmndTarget();
-        m_brotherM->EraseCmndTarget();
+        m_brotherP->EraseCmndTarget(); m_brotherM->EraseCmndTarget();
         actProccess++;
         break;
     case 1:
@@ -1323,8 +1320,7 @@ void ccBoss05::OnThinkTalk()
             ccBossSkillDamage(m_brotherM, targetChar, 20);
             scFadeDef->EntryFlash(15, 0x80E0FFFF);
             UnlockPlayer();
-            m_brotherP->EntryCmndTarget();
-            m_brotherM->EntryCmndTarget();
+            m_brotherP->EntryCmndTarget(); m_brotherM->EntryCmndTarget();
             ChangeNextPattern();
         }
         break;
