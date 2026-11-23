@@ -1619,8 +1619,7 @@ int kyviaCore::KillGomora()
     int voiceFlg;
     kyviaGomora* slv;
 
-    DeadCou = 0;
-    voiceFlg = 1;
+    DeadCou = 0; voiceFlg = 1;
     GomoraCount = 0;
     Gomorahold = 0;
     GomoraMeter = 0;

@@ -5208,6 +5208,14 @@ counts each decrease by one; exact-position counts, variable-owned type order
 and declaration mappings remain unchanged. Relative source-line spacing still
 differs.
 
+`kyviaCore::KillGomora` reproduces all twenty-two retail row addresses
+when the initial `DeadCou` and `voiceFlg` assignments share a source line.
+Putting the voice flag on its own line adds a row at `+0x24`. The reset stores,
+slave traversal, exit and state checks, death action and one-shot voice retain
+their original order. Only line-table sections change; native sections,
+relocations, function attributes, and all other aggregate comparison metrics
+remain unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
