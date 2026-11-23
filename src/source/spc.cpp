@@ -359,40 +359,69 @@ void ccSpcChar::DeleteWeaponCCS()
     ccSpcManager.ChangeWeaponOldNewCcs(SpcListNum);
 }
 
+#line 942
 void ccSpcChar::ArmsEffect()
 {
     int asw;
 
-    if (weaponPos[0] == 0 && weaponPos[1] == 0 && weaponPos[2] == 0 && weaponPos[3] == 0) {
-        return;
-    }
+
+    if (weaponPos[0] == 0 && weaponPos[1] == 0 && weaponPos[2] == 0 && weaponPos[3] == 0) { return; }
 
     switch (((ccSpcParam*)personality)->job) {
+
     case 0:
         sceVu0ApplyMatrix(weaponEffPos[0], objHandR->lwMatrix, weaponPos[0]->pos);
         sceVu0ApplyMatrix(weaponEffPos[1], objHandL->lwMatrix, weaponPos[1]->pos);
         sceVu0ApplyMatrix(weaponEffPos[2], objHandR->lwMatrix, weaponPos[2]->pos);
         sceVu0ApplyMatrix(weaponEffPos[3], objHandL->lwMatrix, weaponPos[3]->pos);
+
         weaponEffPos[0][3] = 1.0f;
         weaponEffPos[1][3] = 1.0f;
         weaponEffPos[2][3] = 1.0f;
         weaponEffPos[3][3] = 1.0f;
+
         weaponEffR->ClearCnt();
         weaponEffL->ClearCnt();
         asw = ccGetEquipParam(0, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
+
         if (trajectorySW || asw != -1) {
+
             weaponEffR->NextVertex();
             weaponEffR->SetPos(weaponEffPos[0], 0);
             weaponEffR->SetPos(weaponEffPos[2], 1);
+
             weaponEffL->NextVertex();
             weaponEffL->SetPos(weaponEffPos[1], 0);
             weaponEffL->SetPos(weaponEffPos[3], 1);
+
+
             if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) _SetArmsEffectColor(asw);
         }
 
+
+
+
         weaponEffR->Disp();
         weaponEffL->Disp();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         break;
+
+
     case 4:
         sceVu0ApplyMatrix(weaponEffPos[0], objHandR->lwMatrix, weaponPos[0]->pos);
         sceVu0ApplyMatrix(weaponEffPos[1], objHandR->lwMatrix, weaponPos[1]->pos);
@@ -400,57 +429,133 @@ void ccSpcChar::ArmsEffect()
         weaponEffPos[0][3] = 1.0f;
         weaponEffPos[1][3] = 1.0f;
         weaponEffPos[3][3] = 1.0f;
+
         weaponEffR->ClearCnt();
         asw = ccGetEquipParam(4, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
+
         if (trajectorySW || asw != -1) {
+
             weaponEffR->NextVertex();
             weaponEffR->SetPos(weaponEffPos[1], 0);
             weaponEffR->SetPos(weaponEffPos[0], 1);
             weaponEffR->SetPos(weaponEffPos[2], 2);
+
+
             if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) _SetArmsEffectColor(asw);
         }
 
+
+
+
         weaponEffR->Disp();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         break;
+
     case 1:
         asw = ccGetEquipParam(1, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
         goto oneHand;
+
     case 2:
         asw = ccGetEquipParam(2, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
         goto oneHand;
+
     case 5:
         asw = ccGetEquipParam(5, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
+
     oneHand:
         sceVu0ApplyMatrix(weaponEffPos[0], objHandR->lwMatrix, weaponPos[0]->pos);
         sceVu0ApplyMatrix(weaponEffPos[1], objHandR->lwMatrix, weaponPos[1]->pos);
         weaponEffPos[0][3] = 1.0f;
         weaponEffPos[1][3] = 1.0f;
+
         weaponEffR->ClearCnt();
         if (trajectorySW || asw != -1) {
+
             weaponEffR->NextVertex();
             weaponEffR->SetPos(weaponEffPos[1], 0);
             weaponEffR->SetPos(weaponEffPos[0], 1);
+
+
             if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) _SetArmsEffectColor(asw);
         }
 
+
+
         weaponEffR->Disp();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         break;
+
+
     case 3:
         sceVu0ApplyMatrix(weaponEffPos[0], objHandL->lwMatrix, weaponPos[0]->pos);
         sceVu0ApplyMatrix(weaponEffPos[1], objHandL->lwMatrix, weaponPos[1]->pos);
         weaponEffPos[0][3] = 1.0f;
         weaponEffPos[1][3] = 1.0f;
+
         weaponEffL->ClearCnt();
         asw = ccGetEquipParam(3, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
+
         if (trajectorySW || asw != -1) {
+
             weaponEffL->NextVertex();
             weaponEffL->SetPos(weaponEffPos[1], 0);
             weaponEffL->SetPos(weaponEffPos[0], 1);
+
+
             if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) _SetArmsEffectColor(asw);
         }
 
+
+
         weaponEffL->Disp();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         break;
+
     default:
         ccHalt();
         break;
@@ -547,20 +652,28 @@ void ccSpcChar::_SetArmsEffectColor(int c)
     }
 }
 
+#line 1288
 void ccSpcChar::StartArmsEffect(int sid)
 {
     int n;
 
+
+
     if (ccSkillCheckType(sid) == 0) {
+
+
         n = ccGetArmsEffectAttribute(ccSkillCheckTypeAttribute(ccGetSkillParam(sid)->type));
+
         if (n) {
             if (!armsEffectSW) {
                 armsEffectSW = 1;
+
                 switch (((ccSpcParam*)personality)->job) {
                 case 0:
                     startParticleEffect2(&weaponEffPos[0], &weaponEffPos[2], n, &armsEffectSW);
                     startParticleEffect2(&weaponEffPos[1], &weaponEffPos[3], n, &armsEffectSW);
                     break;
+
                 case 1:
                 case 2:
                 case 3:
@@ -568,16 +681,17 @@ void ccSpcChar::StartArmsEffect(int sid)
                 case 5:
                     startParticleEffect2(&weaponEffPos[0], &weaponEffPos[1], n, &armsEffectSW);
                     break;
+
                 default:
                     ccHalt();
                     break;
                 }
             }
-        }
-        else {
+        } else {
             armsEffectSW = 0;
         }
     }
+
 }
 
 int ccSpcChar::CheckAction(int actType)
@@ -712,29 +826,40 @@ void ccSpcChar::TransferIn()
     actCnt = 0;
 }
 
+#line 1541
 void ccSpcChar::TransferOut()
 {
+
+
     if (dispSW && cloak != 0.0f) {
+
+
+
         ConditionAdjustment();
+
+
+
+
         if (condition.dead == 4 || (actNum != 2 && actNum != 4)) {
             actNum = 12;
             actNumOld = -1;
-        }
-        else {
+        } else {
             actNum = 12;
             actNumOld = 12;
         }
-
         anmFlag = 0;
         actCnt = 0;
         moveFlag = 0;
+
+
         bodyHit.HitDisable();
     }
 
+
     if (ai) {
+
         if (!ai->manualSW) { ccDeleteCmnd(this); }
-    }
-    else {
+    } else {
         ccDeleteCmnd(this);
     }
 }
@@ -2229,9 +2354,18 @@ void ccSpcCheckLevelUp()
     }
 }
 
+#line 3869
 void ccSpcShoutOperationName()
 {
     char chatText[40];
+
+
+
+
+
+
+
+
 
     if (game->area && getPartyMenberNum() > 1) {
         switch (game->inBattle) {
@@ -2239,12 +2373,20 @@ void ccSpcShoutOperationName()
         case 2:
             spcOpnCnt = 60;
             break;
+
+
+
         case 1:
             if (!eventMng->puppetShow) {
+
                 if (spcOpnCnt == 20) {
+
+
                     strcpy(chatText, ccKanjiStrSeparate(chatActionStr, 5));
                     strcat(chatText, ccKanjiStrSeparate(chatMenuStr, saveData->GetTactics() + 1));
                     strcat(chatText, ccKanjiStrSeparate(chatActionStr, 6));
+
+
                     ccChat->OpenChat(getPartyMenberChar(0), chatText);
                 }
 
@@ -2254,8 +2396,16 @@ void ccSpcShoutOperationName()
             }
             break;
         }
-    }
-    else {
+
+
+
+
+
+
+
+
+
+    } else {
         spcOpnCnt = 60;
     }
 }

@@ -55,19 +55,27 @@ static int DroppedSysCount()
 
 void (*funcDefaultNoteProcess)(ccAnmNote*);
 
+#line 724
 void ccStream::Init(ccStreamReader* _reader)
 {
+
+
+
     cpathIndex = 0;
     chunkIndex = 0;
     cpathIndexNum = 0;
     chunkIndexNum = 0;
     ccsName[0] = 0;
+
+
     cnoObjRoot = 0;
     cnoCameraRoot = 0;
     cptr = &defaultCamera;
     sceVu0CopyVector(ambient, ccDefAmbientColor);
     defaultShadow = 0;
     defaultLayer = 0;
+
+
     bboxChunkRoot = 0;
     clumpChunkRoot = 0;
     texChunkRoot = 0;
@@ -85,16 +93,27 @@ void ccStream::Init(ccStreamReader* _reader)
     dummyPointChunkRoot = 0;
     dummyPosRotChunkRoot = 0;
     layerChunkTbl = 0;
+
+
+
+
     anmIndex = 0;
     anm = 0;
+
+
     funcNoteProcess = funcDefaultNoteProcess;
+
     modifyMat = 0;
     drawLayerList = 0;
+
     chunkFlag = 1;
     shadowChunkFlag = 1;
     sceneSizeTbl = 0;
     frameOffsetTbl = 0;
     frameDataStart = 0;
+
+
+
     dupFlag = 0;
     noteRoot = 0;
     frameNow = 0;
@@ -107,16 +126,19 @@ void ccStream::Init(ccStreamReader* _reader)
     state = 0;
     section = 0;
     overCheck = 0;
+
     sceneTscb = 0;
     debugCam.spd = 0.0f;
     sceVu0UnitMatrix(debugCam.mat);
+
     if (!_reader) {
         _reader = new ccStreamReader;
         dupFlag |= 2;
     }
-
     reader = _reader;
     readBuff = _reader;
+
+
     next = ccscRoot;
     ccscRoot = this;
 }
@@ -529,16 +551,19 @@ void ccStream::DecodeSetup()
 }
 
 // '#' paths are external references and never match
+#line 1213
 void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
 {
     ccSearchChunkName tmp;
     ccChunkIndex* index;
     int i;
-
     ccSetSearchChunkName(tmp, name);
+
+
     for (i = 0; i < chunkIndexNum; i++) {
         if (chunkIndex[i].path[0] != '#') {
             if ((index = ccMatchIndex(tmp, &chunkIndex[i]))) {
+
                 result->SetTbl(index->chunk);
             }
         }
@@ -1549,6 +1574,7 @@ void ccStreamDrawLayerList::Draw()
     }
 }
 
+#line 3246
 void ccStreamDrawLayerList::SetTransparency(float t)
 {
     ccStreamDrawLayer* now;
@@ -1556,7 +1582,11 @@ void ccStreamDrawLayerList::SetTransparency(float t)
     ccCoord* coord;
 
     for (now = root; now; now = now->next) {
+
         ccLayer::active = now->layer;
+
+
+
         for (onow = now->root; onow; onow = onow->next) {
             coord = onow->coord;
             switch (coord->ccstag) {
@@ -1571,9 +1601,16 @@ void ccStreamDrawLayerList::SetTransparency(float t)
     }
 }
 
+#line 3310
 ccShadowChunk::ccShadowChunk()
 {
     pri = buffx = buffy = buffw = buffh = zbuffx = zbuffy = 0;
+
+
+
+
+
+
     multi = 1;
     shift = 0;
     length = 1000.0f;

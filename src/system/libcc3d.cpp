@@ -88,21 +88,28 @@ void ccClutChunk::AddBltGrp(ccChunkIndex* index)
     dupGrpChunk = 1;
 }
 
+#line 169
 void ccClutChunk::SetBltData(ccClutChunkDesc* desc)
 {
+
     if (desc->psm == SCE_GS_PSMT8) {
         w = 16;
         h = 16;
-    }
-    else {
+    } else {
         w = 8;
         h = 2;
     }
 
+
+
     flag = desc->flag & 5;
     cpsm = desc->cpsm;
     psm = desc->psm;
+
     tex0.CPSM = desc->cpsm;
+
+
+
     if (dupBltData && bltData) {
         delete bltData;
     }
@@ -110,6 +117,8 @@ void ccClutChunk::SetBltData(ccClutChunkDesc* desc)
     dupBltData = 1;
     bltData = new ccBltData;
     bltData->Init(1, desc->cpsm, w, h);
+
+
     SetBuffAdrs(desc->pos.x, desc->pos.y);
 }
 
@@ -190,11 +199,23 @@ void ccTexChunk::AddBltGrp(ccChunkIndex* index)
     dupGrpChunk = 1;
 }
 
+#line 475
 void ccTexChunk::SetBltData(ccTexChunkDesc* desc)
 {
+
+
     unsigned short w = 1 << desc->tw;
     unsigned short h = 1 << desc->th;
     int i;
+
+
+
+
+
+
+
+
+
 
     flag = desc->flag & 0x1D;
     this->w = w;
@@ -204,12 +225,16 @@ void ccTexChunk::SetBltData(ccTexChunkDesc* desc)
     aref = desc->aref;
     tw = desc->tw;
     th = desc->th;
+
+
+
     if (desc->flag & 0x10) {
         *(ulong*)&clamp = 5;
-    }
-    else {
+    } else {
         *(ulong*)&clamp = 0;
     }
+
+
 
     if (dupBltData && bltData) {
         delete[] bltData;
@@ -222,13 +247,12 @@ void ccTexChunk::SetBltData(ccTexChunkDesc* desc)
             w >>= 1;
             h >>= 1;
         }
-
         dupBltData = 1;
-    }
-    else {
+    } else {
         bltData = 0;
         dupBltData = 0;
     }
+
 
     SetBuffAdrs(desc->pos);
 }
@@ -245,18 +269,20 @@ void ccTexChunk::DelBltData()
 }
 
 // One buffer address per mip level
+#line 548
 void ccTexChunk::SetBuffAdrs(short* buffAdrs)
 {
     unsigned int i;
     unsigned short w;
-
     if (bltData) {
         for (i = 0; i <= mipmap; i++) {
             bltData[i].SetBuffAdrs(buffAdrs[i]);
         }
     }
 
+
     w = 1 << tw;
+
     for (i = 0; i <= mipmap; i++) {
         switch (i) {
         case 0:
@@ -277,8 +303,8 @@ void ccTexChunk::SetBuffAdrs(short* buffAdrs)
             miptbp1.TBW3 = ccGetTexTransW(psm, w);
             break;
         }
-
         w >>= 1;
+
     }
 }
 
@@ -489,13 +515,14 @@ ccBltGrpChunk::~ccBltGrpChunk()
 #ifdef __MWERKS__
 inline
 #endif
+#line 930
 ccBltGrpChunk* ccBltGrpChunk::SearchChunk(ccChunkIndex* index)
 {
     ccBltGrpChunk* chunk;
-
     if ((spointer)index->chunk != 4) {
         return (ccBltGrpChunk*)index->chunk;
     }
+
 
     for (chunk = root; chunk; chunk = chunk->next) {
         if (ccCmpChunkName(chunk->name, index->name)) {
@@ -503,10 +530,15 @@ ccBltGrpChunk* ccBltGrpChunk::SearchChunk(ccChunkIndex* index)
         }
     }
 
+
     chunk = new ccBltGrpChunk(index);
+
+
+
     index->chunk = chunk;
     index->ccstag = 0x1000;
     return chunk;
+
 }
 
 #line 958
@@ -552,6 +584,7 @@ void ccBltGrpChunk::AddChunk(ccClutChunk* chunk)
     clutRoot = now;
 }
 
+#line 1003
 void ccBltGrpChunk::DelChunk(ccTexChunk* chunk)
 {
     ccBltGrpTexList* now;
@@ -559,18 +592,18 @@ void ccBltGrpChunk::DelChunk(ccTexChunk* chunk)
 
     old = 0;
     for (now = texRoot; now; old = now, now = now->next) {
+
         if (now->texChunk == chunk) {
             if (!old) {
                 texRoot = now->next;
             }
-            else {
-                old->next = now->next;
-            }
+            else { old->next = now->next; }
 
             delete now;
             break;
         }
     }
+
 
     if (IsEmpty()) {
         delete this;
@@ -581,21 +614,20 @@ void ccBltGrpChunk::DelChunk(ccClutChunk* chunk)
 {
     ccBltGrpClutList* now;
     ccBltGrpClutList* old;
-
     old = 0;
     for (now = clutRoot; now; old = now, now = now->next) {
+
         if (now->clutChunk == chunk) {
             if (!old) {
                 clutRoot = now->next;
             }
-            else {
-                old->next = now->next;
-            }
+            else { old->next = now->next; }
 
             delete now;
             break;
         }
     }
+
 
     if (IsEmpty()) {
         delete this;
@@ -1014,12 +1046,15 @@ static void DroppedDebugCam(ccDebugCam* debugCam)
 }
 
 // vmm is 12-bit fixed point
+#line 2036
 void ccBbox_SetBox(ccBbox* bbox, ccVertexMinMum* vmm, float scale)
 {
     bbox->center[0] = scale / 4096.0f * ((vmm->minx + vmm->maxx) >> 1);
     bbox->center[1] = scale / 4096.0f * ((vmm->miny + vmm->maxy) >> 1);
     bbox->center[2] = scale / 4096.0f * ((vmm->minz + vmm->maxz) >> 1);
     bbox->center[3] = 1.0f;
+
+
     bbox->vertex[0][0] = vmm->minx * (scale / 4096.0f);
     bbox->vertex[1][0] = vmm->maxx * (scale / 4096.0f);
     bbox->vertex[0][1] = vmm->miny * (scale / 4096.0f);
@@ -1224,28 +1259,30 @@ void ccLightGrp::AddGrp(ccLight* light)
     AddNext(old, light);
 }
 
+#line 2386
 void ccLightGrp::DelGrp(ccLight* light)
 {
     if (!light->grpRoot || light->grpRoot != this) {
+
         return;
     }
 
+
     if (light->next) {
         light->next->before = light->before;
-    }
-    else {
+    } else {
         end = light->before;
     }
 
     if (light->before) {
         light->before->next = light->next;
-    }
-    else {
+    } else {
         begin = light->next;
     }
 
     light->grpRoot = 0;
     light->next = light->before = 0;
+
 }
 
 #line 2441
@@ -1575,15 +1612,17 @@ void ccMaterial::Init(ccMaterialChunk* chunk)
     }
 }
 
+#line 2906
 void ccMmat::Init(ccMmatChunk* chunk)
 {
     vertexNum = chunk->vertexNum;
     if (chunk->materialIndex->subst) {
         material = (ccMaterial*)chunk->materialIndex->subst;
-    }
-    else {
+
+    } else {
         material = 0;
     }
+
 
     dmaTagSize = chunk->dmaTagSize;
     dmaTagData = chunk->dmaTagData;
@@ -1591,13 +1630,18 @@ void ccMmat::Init(ccMmatChunk* chunk)
     normalData = chunk->normalData;
     colorData = chunk->colorData;
     stData = chunk->stData;
+
+
     boneNum = 0;
     offsetNum = 0;
     offsetTbl = 0;
     bone2Id = 0;
+
+
     csBoneData = chunk->csBoneData;
     csBoneSize = chunk->csBoneSize;
     dupFlag = 0;
+
 }
 
 #line 2941
@@ -2048,23 +2092,39 @@ void ccModel::SetUseMaterialTbl()
     delete[] create;
 }
 
+#line 3571
 void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     switch (state) {
+
     case CCRS_ZENABLE:
         test = (test & ~0x10000) | (value << 16);
+
+
         break;
+
+
     case CCRS_ZWRITEENABLE:
         if (!value) {
             test = (test & ~0x300F) | 0x1001;
-        }
-        else {
+
+
+        } else {
             test = (test & ~0x300F) | 0x100B;
         }
         break;
     default:
         return;
     }
+
+
+
+
+
+
+
+
+
 }
 
 #line 3688
@@ -2298,11 +2358,20 @@ void ccObj::Duplicate(unsigned int dup)
     }
 }
 
+#line 4073
 void ccObj::Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
 {
+
+
+
     ccstag = 0x100;
+
+
     parent = 0;
+
+
     if (GetChunk(chunk->modelIndex)) {
+
         dupModel = 1;
         model = new ccModel((ccModelChunk*)GetChunk(chunk->modelIndex), boneObjTbl, boneObjNum);
         dispSW = 3;
@@ -2313,7 +2382,10 @@ void ccObj::Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNu
         dispSW = 0;
     }
 
+
     if (chunk->shadowIndex && GetChunk(chunk->shadowIndex)) {
+
+
         dupShadow = 1;
         shadow = new ccShadowModel((ccModelChunk*)GetChunk(chunk->shadowIndex), 0, 0);
         shadowSW = 1;
@@ -2328,14 +2400,13 @@ void ccObj::Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNu
     modifier = 0;
     fogSW = 1;
     aa1SW = 0;
+
     if (chunk->succession & 1) {
         flag |= 1;
     }
-
     if (chunk->succession & 2) {
         partFlag = 1;
-    }
-    else {
+    } else {
         partFlag = 0;
     }
 }
@@ -2382,6 +2453,7 @@ void ccPart::Init(ccPartChunk* chunk)
 
 }
 
+#line 4234
 void ccEff::Init(ccEffChunk* chunk, int fogSw)
 {
     index = chunk->index;
@@ -2404,8 +2476,11 @@ void ccEff::Init(ccEffChunk* chunk, int fogSw)
     zoffs = chunk->zoffs;
     flag = chunk->flag;
     tex.Set((ccTexChunk*)chunk->texIndex->chunk);
+
+
     prim = ((fogSw & 0xFFFF) << 5) | 0x54;
     test = 0x50000;
+
     SetBlendType(chunk->flag & 7);
 }
 
@@ -2417,23 +2492,36 @@ void ccEff::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
     }
 }
 
+#line 4283
 void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     switch (state) {
+
     case CCRS_ZENABLE:
         test = (test & ~0x10000) | ((slong)value << 16);
+
+
         break;
+
+
     case CCRS_ZWRITEENABLE:
         if (!value) {
             test = (test & ~0x300F) | 0x1001;
-        }
-        else {
+
+
+        } else {
             test = (test & ~0x300F) | 0x100B;
         }
         break;
     default:
         return;
     }
+
+
+
+
+
+
 }
 
 #line 4337
@@ -4065,15 +4153,19 @@ int ccObj::CheckBoundingBox()
     return 0;
 }
 
+#line 6448
 void ccClump::Draw()
 {
     int i;
+
+
 
     for (i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
             ((ccObj*)objTbl[i])->Draw(1.0f);
             break;
+
         case 0xE00:
             ((ccEffObj*)objTbl[i])->DrawNoAnm();
             break;

@@ -521,6 +521,7 @@ ccBossCam::ccBossCam(float* pos, sceVu0FVECTOR* view)
 
 }
 
+#line 742
 float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
 {
     float rot;
@@ -528,7 +529,15 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
     short Checkdv;
 
     dv = memDircZ - deg;
+
+
+
+
+
+
     Checkdv = abs(dv);
+
+
     if (InitLock == 0) {
         if (Checkdv > RemitRotMax) {
             if (dv > 0) dv = RemitRotMax;
@@ -537,7 +546,9 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
         }
     }
 
+
     if (count > 20) dv = dv * 2;
+
 
     if (Checkdv < 0x80 && Checkdv > 0x70) {
         if (dv > 0) dv = 0x80;
@@ -545,15 +556,19 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
         count = 2;
     }
 
+
+
     if (Checkdv < 0x70) {
         dv = 0;
         count = 0;
     }
 
+
+
+
     if (!InitLock && dv) deg += dv >> 2;
-    else {
-        deg = memDircZ; InitLock = 0;
-    }
+    else { deg = memDircZ; InitLock = 0; }
+
 
     if (abs(memDircZ - deg) <= 0x80) {
         deg = memDircZ;

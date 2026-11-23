@@ -352,25 +352,44 @@ void ccEnemyF::action()
     }
 }
 
+#line 756
 void ccEnemyF::exclusive()
 {
+
+
     if (wc) { wc->ctrl(this); }
+
+
 
     if (dc) { dc->ctrl(this, 0); }
 
+
+
+
+
+
+
     if (eneType == 2) {
+
         if (actNum == 6 && (atkNum == 2 || atkNum == 3)) {
+
+
+
             if (actCnt < 50) {
+
+
                 SetYOffset(-300.0f, 0.04f);
             }
             else {
                 SetYOffset(0.0f);
             }
-        }
-        else {
+        } else {
             SetYOffset(0.0f);
         }
     }
+
+
+
 }
 
 #line 798

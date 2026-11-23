@@ -1347,22 +1347,26 @@ void ccConvergenceElement::ShockSE()
     sceVu0FVECTOR pos;
 
     sceVu0CopyVector(pos, m_tPos);
+
     switch (m_attr) {
     case 0x8:
         if (m_level == 3) {
             if (!m_shockSEOne) {
+
                 m_shockSEOne = 1;
                 ccSeOn3DNote(0x42, pos, 0x30);
                 ccSeOn3D(0x23, pos); ccSeOn3DNote(0x38, pos, 0x48);
             }
-        }
-        else {
+        } else {
             ccSeOn3D(0x41, pos);
         }
+
         break;
+
     case 0x80:
         ccSeOn3DNote(0xAA, m_tPos, 0x34);
         break;
+
     default:
         effSkillBreakSE(pos, m_attr);
         break;
@@ -6121,14 +6125,17 @@ void ccBubbleElement::Draw()
     }
 }
 
+#line 9987
 ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
 {
     ccEffectElement* eff;
 
+
+
+
     if (((unsigned int)atr & 0xFC) == 0x40) {
         eff = new ccThunderFallElement(skillPtr, level);
-    }
-    else {
+    } else {
         eff = new ccFallElement(skillPtr, atr & 0xFC, level);
     }
 

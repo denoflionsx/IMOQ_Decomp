@@ -163,6 +163,7 @@ int ccSaveSys::CheckRightInfo(ccSaveDataInfo* inf)
     int i;
 
     ret = 1;
+
     for (i = 0; i < 12; i++) {
         switch (inf[i].status) {
         default:
@@ -170,20 +171,23 @@ int ccSaveSys::CheckRightInfo(ccSaveDataInfo* inf)
             break;
         case 0:
             if (inf[i].level || inf[i].clearFlag || inf[i].parodyFlag || inf[i].sum || inf[i].playtime) {
+
+
+
+
                 ret = 0;
             }
             break;
         case 1:
             if (inf[i].level < 0 || inf[i].level > 99 || inf[i].clearFlag < 0 || inf[i].clearFlag > 4 || inf[i].parodyFlag < 0 || inf[i].parodyFlag > 1
                 || inf[i].playtime < 0 || inf[i].playtime > 215999940) {
+
+
                 ret = 0;
             }
             break;
         }
-
-        if (!ret) {
-            break;
-        }
+        if (!ret) { break; }
     }
 
     return ret;
@@ -3215,6 +3219,7 @@ int ccGetItemTradeRate(short* tbl, int category, int id)
     return ret;
 }
 
+#line 3773
 int ccGetItemEditCode(int code)
 {
     int hi;
@@ -3223,11 +3228,23 @@ int ccGetItemEditCode(int code)
     ccEquipmentParam* ep;
     int ipn;
 
+
+
+
+
+
+
+
+
+
+
+
     hi = code >> 24;
     low = code & 0xFFFFFF;
     ip = 0;
     ep = 0;
     ipn = 0;
+
     switch (hi) {
     case 'R':
         hi = 10;
@@ -3267,51 +3284,61 @@ int ccGetItemEditCode(int code)
         break;
     case 'G':
         hi = 8;
+
         ep = ccGetEquipParam(8 << 16);
         ipn = 67;
         break;
     case 'B':
         hi = 9;
+
         ep = ccGetEquipParam(9 << 16);
         ipn = 68;
         break;
     case 'H':
         hi = 6;
+
         ep = ccGetEquipParam(6 << 16);
         ipn = 69;
         break;
     case 'A':
         hi = 7;
+
         ep = ccGetEquipParam(7 << 16);
         ipn = 68;
         break;
     case '1':
         hi = 0;
+
         ep = ccGetEquipParam(0 << 16);
         ipn = 82;
         break;
     case '2':
         hi = 1;
+
         ep = ccGetEquipParam(1 << 16);
         ipn = 77;
         break;
     case '3':
         hi = 2;
+
         ep = ccGetEquipParam(2 << 16);
         ipn = 97;
         break;
     case '4':
         hi = 3;
+
         ep = ccGetEquipParam(3 << 16);
         ipn = 75;
         break;
     case '5':
         hi = 4;
+
         ep = ccGetEquipParam(4 << 16);
         ipn = 74;
         break;
     case '6':
         hi = 5;
+
         ep = ccGetEquipParam(5 << 16);
         ipn = 76;
         break;
@@ -3323,7 +3350,6 @@ int ccGetItemEditCode(int code)
                 low = i;
                 break;
             }
-
             ip++;
         }
     } else if (ep) {
@@ -3332,11 +3358,9 @@ int ccGetItemEditCode(int code)
                 low = i;
                 break;
             }
-
             ep++;
         }
-    }
-    else {
+    } else {
         hi = 0;
         low = 0;
     }

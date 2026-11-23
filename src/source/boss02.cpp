@@ -1355,34 +1355,47 @@ void ccBoss02::Pattern01()
 
 }
 
+#line 2079
 void ccBoss02::Pattern02()
 {
     sceVu0FVECTOR tp;
     unsigned char Rand;
     float dd;
     int SwitchFlg;
-
     SwitchFlg = 0; // UNUSED: for DWARF
     if (PFlg) {
         pDist = targetDist;
+
         PFlg = 0;
+
         Rand = ccRand() % 2 != 0;
         cameraGetRot(tp, camID);
+
         dd = tp[2];
         if (Rand == 1) { moveDirc = dd - 1.0471976f; }
-        else {
-            moveDirc = 1.0471976f + dd;
-        }
+        else { moveDirc = 1.0471976f + dd; }
     }
 
+
     SpdUp(150.0f, 5.0f);
+
+
+
     if (CheckRange(pos) == 1) {
+
         ResetData();
+
+
+
+
+
         SubNO = NO;
         MoveFlg = 14;
         Enyint = 0;
+
         return;
     }
+
 
     if (900.0f + pDist < targetDist) {
         ResetData();
@@ -1403,38 +1416,48 @@ void ccBoss02::Pattern03(int time)
     }
 }
 
+#line 2190
 void ccBoss02::Pattern05(int dist)
 {
     sceVu0FVECTOR tp;
     float dd;
 
+
+
     if (PFlg) {
         pDist = targetDist;
+
         PFlg = 0;
+
         cameraGetRot(tp, camID);
+
         dd = tp[2];
         if (ActionFlg == 0) moveDirc = dd;
-        else {
-            moveDirc = 3.1415927f + dd;
-        }
+        else { moveDirc = 3.1415927f + dd; }
 
         if (!(moveDirc <= 3.1415927f)) moveDirc -= 6.2831855f;
-
         if (moveDirc < -3.1415927f) moveDirc += 6.2831855f;
     }
 
+
     SpdUp(200.0f, 30.0f);
+
+
+
     if (CheckRange(pos) == 1) {
         ResetData();
         SubNO = NO;
+
         MoveFlg = 14;
         Enyint = 0;
         return;
     }
 
+
     if (pDist + dist < targetDist) {
         ResetData();
     }
+
 }
 
 void ccBoss02::Pattern06()
@@ -2980,29 +3003,44 @@ void ccBoss02Slave::GetMasterTarget()
     targetChar = master->targetChar;
 }
 
+#line 4485
 void ccBoss02Slave::SetTan()
 {
     float tan;
     sceVu0FVECTOR Spd;
     sceVu0FMATRIX mtx;
 
-    tan = atan2f(posP[2], Dist);
-    if (!(tan <= 3.1415927f)) tan -= 6.2831855f;
 
+
+
+
+    tan = atan2f(posP[2], Dist);
+
+    if (!(tan <= 3.1415927f)) tan -= 6.2831855f;
     if (tan < -3.1415927f) tan += 6.2831855f;
+
+
+
 
     sceVu0UnitMatrix(mtx);
     ClearVector(Spd);
     ClearVector(moveVector);
+
     sceVu0RotMatrixY(mtx, mtx, tan);
     sceVu0RotMatrixZ(mtx, mtx, Dirc);
+
     sceVu0RotMatrixZ(mtx, mtx, -1.5707964f);
+
+
     if (!(Dist <= 100.0f)) Spd[0] = 150.0f;
-    else {
-        Spd[0] = 100.0f;
-    }
+    else { Spd[0] = 100.0f; }
+
+
 
     sceVu0ApplyMatrix(moveVector, mtx, Spd);
+
+
+
 }
 
 #line 4527

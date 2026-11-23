@@ -1065,27 +1065,29 @@ void cameraShockAbsorber()
     }
 }
 
+#line 2182
 void cameraShake(int power, int cycle, int time, int dirc)
 {
     int i;
 
+
+
     for (i = 0; i < 8; i++) {
         if (sfList[i].power != -1) {
-            if (power < sfList[i].power && sfList[i].time > time) { return; }
 
-            if (sfList[i].power <= power && sfList[i].time <= time) {
-                goto set;
-            }
+
+            if (power < sfList[i].power && sfList[i].time > time) { return; }
+            if (sfList[i].power <= power && sfList[i].time <= time) { goto set; }
         }
     }
 
+
     for (i = 0; i < 8; i++) {
-        if (sfList[i].power == -1) {
-            goto set;
-        }
+        if (sfList[i].power == -1) { goto set; }
     }
 
     return;
+
 set:
     sfList[i].power = (char)power;
     sfList[i].cycle = (char)cycle;
@@ -1095,10 +1097,12 @@ set:
         sfList[i].dirc = 0x4000;
         sfList[i].rot = 0;
         break;
+
     case 0:
         sfList[i].dirc = 0;
         sfList[i].rot = 0;
         break;
+
     case 2:
         sfList[i].dirc = (rand() << 7) & 0xF800;
         sfList[i].rot = 1;

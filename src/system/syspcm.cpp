@@ -29,11 +29,15 @@ enum {
     PCM_CLOSE = 4,
 };
 
+#line 426
 void ccPcmSound::Open()
 {
     SemaParam semaParam;
-
     pcmSetData = 0;
+
+
+
+
     pcmTransStream = 0;
     pcmBuffCnt = 0;
     pcmBuffWNum = 0;
@@ -41,9 +45,14 @@ void ccPcmSound::Open()
     pcmBuffCntNext = -1;
     pcmErr0 = 0;
     pcmBuff = (char*)ccMemalign(0x80, 0x40000);
+
+
+
     semaParam.initCount = 0;
     semaParam.maxCount = 0;
     pcmSema = CreateSema(&semaParam);
+
+
     tscb = ccStartThread(ccPsmSoundPlayTh, thPri, 0x800);
     tscb->name = "PCM";
     tscb->param[0] = (spointer)this;

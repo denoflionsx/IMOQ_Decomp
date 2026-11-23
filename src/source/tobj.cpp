@@ -25,21 +25,28 @@ TOBJ::~TOBJ() {
     delete dog[1];
 }
 
+#line 27
 void TOBJ::Init(ccStream* ccsp, char* name, int t)
 {
     int tmp;
 
     type = t;
+
     pai = 0.0f;
+
     ccs = ccsp;
+
     rot[0] = 0.0f;
     rot[1] = 0.0f;
     rot[2] = 0.0f;
     rot[3] = 1.0f;
+
     anm = new ccAnm;
     anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(name, 0), 0);
+
     dog[0] = 0;
     dog[1] = 0;
+
     if (type == 4) {
         dog[0] = new ccAnm;
         dog[0]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sft5run0", 0), 0);
@@ -49,28 +56,34 @@ void TOBJ::Init(ccStream* ccsp, char* name, int t)
 
     tmp = fieldrand(360) - 180;
     r = tmp / 57.295776f;
+
     speed = 10.0f;
     life = fieldrand(600) + 630;
+
     if (type != 3) {
         pos[0] = fieldrand(12000);
         pos[1] = fieldrand(12000);
-    }
-    else {
+    } else {
         pos[0] = fieldrand(5000);
         pos[1] = fieldrand(5000);
+
         pos[0] -= 2500.0f;
         pos[1] -= 2500.0f;
     }
 
     alpha = 0.0f;
+
     rot[2] = r;
+
     sleep = 0;
+
     if (type == 3) {
         rot[0] = 1.0471976f;
         rot[1] = 0.0f;
         rot[2] = 0.0f;
         life = 1;
     }
+
 
     if (type == 0 || type == 2) { tobjSeLoopStart(pos); }
 }
@@ -321,23 +334,39 @@ void BIRD::Draw()
     clump->Draw();
 }
 
+#line 405
 void BIRD::Move()
 {
     int x;
     int y;
+
+
     sceVu0FVECTOR add = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot2 = { 0.0f, 0.0f, 0.0f, 0.0f };
     sceVu0FVECTOR lp;
 
+
+
     x = 20.0f * sinf(rot);
     y = -20.0f * cosf(rot);
+
     add[0] = x;
     add[1] = y;
+
     ccTransPosW2P(lp, pos);
     ccTransPosP2W(pos, lp);
+
     sceVu0AddVector(pos, pos, add);
+
+
+
+
+
     clip = 0;
     if (sqrt(lp[0] * lp[0] + lp[1] + lp[1]) > 9600.0) { clip = 1; }
+
+
+
 
     rot2[2] = rot;
     clump->SetMatrix_PosRotZYX(pos, rot2);
@@ -346,18 +375,42 @@ void BIRD::Move()
         if (rot >= 3.1415927f) {
             rot -= step;
             step = -0.031415928f;
+
             pos[0] = startpos[0];
             pos[1] = startpos[1];
             pos[2] = startpos[2];
         }
-    }
-    else {
+
+    } else {
         if (rot <= -3.1415927f) {
             rot -= step;
             step = 0.031415928f;
+
             pos[0] = startpos[0];
             pos[1] = startpos[1];
             pos[2] = startpos[2];
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -4898,14 +4898,13 @@ void ccBossEffTransform::EntryLay(int n)
 
     index = 0; // UNUSED: for DWARF
     lay = m_layTbl;
-    for (i = 0; i < 8; i++) {
-        if (n <= 0) {
-            break;
-        }
 
+    for (i = 0; i < 8; i++) {
+        if (n <= 0) { break; }
         if (lay->status == 0) {
             lay->status = 1;
             lay->alpha = 0.0f;
+
             n--;
         }
         lay++;

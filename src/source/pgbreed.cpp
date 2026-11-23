@@ -735,8 +735,10 @@ unsigned char ccPGuso::main()
     return 0;
 }
 
+#line 923
 void ccPGuso::adultMain()
 {
+
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
         sceVu0AddVector(pos, pos, bodyHit.offset);
@@ -744,8 +746,7 @@ void ccPGuso::adultMain()
         sceVu0CopyVector(bodyHit.pos, pos);
         bodyHitFlag = 1;
         bodyHitCnt++;
-    }
-    else {
+    } else {
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
@@ -754,7 +755,10 @@ void ccPGuso::adultMain()
     anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
     Draw();
+
     worldman->SetActiveLayer(0);
+
+
 }
 
 // At a marker: rest, or skip ahead 1-3

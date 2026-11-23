@@ -616,25 +616,33 @@ FIREFLY2::~FIREFLY2()
     }
 }
 
+#line 881
 void FIREFLY2::SetBasePosition(float* b)
 {
     int r;
 
+
     sceVu0CopyVector(base, b);
+
     if (type == 0) {
         r = fieldrand(500);
+
         pos[0][0] = r - 250;
         r = fieldrand(500);
+
         pos[0][1] = r - 250;
-    }
-    else {
+    } else {
         r = fieldrand(3000);
+
         pos[0][0] = r - 1500;
         r = fieldrand(3000);
+
         pos[0][1] = r - 1500;
     }
 
+
     sceVu0AddVector(pos[0], pos[0], base);
+
     pos[0][2] = fieldrand(100);
     if (type == 1) {
         pos[0][2] = worldman->GetHeight(pos[0][0], pos[0][1]) + fieldrand(300);
@@ -643,42 +651,52 @@ void FIREFLY2::SetBasePosition(float* b)
     pos[0][3] = 1.0f;
 }
 
+#line 914
 void FIREFLY2::SetBasePosition2(float* b)
 {
     int r;
     sceVu0FVECTOR camDirc;
     sceVu0FMATRIX m;
 
+
     sceVu0CopyVector(base, b);
+
     if (type == 0) {
         r = fieldrand(500);
+
         pos[0][0] = r - 250;
         r = fieldrand(500);
+
         pos[0][1] = r - 250;
-    }
-    else {
+    } else {
         if (checkCameraType() == 1) {
             cameraGetRot2(camDirc, 1);
-        }
-        else {
+        } else {
             cameraGetRot(camDirc, 1);
         }
 
         r = fieldrand(3000);
+
         pos[0][0] = r - 1500;
         r = fieldrand(3000);
+
         pos[0][1] = r - 1500;
         r = fieldrand(300);
         pos[0][2] = r;
+
         camDirc[0] = 0.0f;
         camDirc[1] = 0.0f;
+
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, camDirc);
+
         sceVu0ApplyMatrix(pos[0], m, pos[0]);
+
         pos[0][2] = worldman->GetHeight(pos[0][0], pos[0][1]);
     }
 
     sceVu0AddVector(pos[0], pos[0], base);
+
     pos[0][3] = 1.0f;
 }
 

@@ -281,10 +281,14 @@ void EVENTAREA07::ChangeBlock(int block)
     }
 }
 
+#line 352
 void EVENTAREA07::DrawBG()
 {
     int i;
+
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+
+
 
     i = fieldrand(25);
     if (dirc) {
@@ -293,14 +297,17 @@ void EVENTAREA07::DrawBG()
             pos[2] = 350.0f;
             dirc = 0;
         }
-    }
-    else {
+    } else {
         pos[2] -= i;
         if (pos[2] < 0.0f) {
             pos[2] = 0.0f;
             dirc = 1;
         }
     }
+
+
+
+
 
     for (i = 0; i < sizeof(EA_moveTex07) / sizeof(MOVETEX); i++) {
         MoveTexture(&EA_moveTex07[i], ccs);
@@ -309,8 +316,10 @@ void EVENTAREA07::DrawBG()
     for (i = 0; i < 4; i++) {
         ccLayer::active = worldman->bgLayer[i];
         bg[i]->SetMatrix_PosRotZYX(pos, rot);
+
         bg[i]->Draw();
     }
+
 }
 
 #line 392

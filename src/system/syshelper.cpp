@@ -122,28 +122,36 @@ ccChunkIndex* ccGetExternalCCSIndex(const ccChunkIndex* index)
 }
 
 // EXT names match external indices; others resolve first
+#line 163
 ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* index)
 {
     int f;
 
     if (match.name[0] == 'E' && match.name[1] == 'X' && match.name[2] == 'T') {
+
+
+
         if (index->ccstag != 0xA00) {
+
             return 0;
         }
     }
     else {
+
         if ((index = ccGetExternalIndex(index)) == 0) {
             return 0;
         }
     }
 
+
+
     if (match.flag) {
+
         f = ccMatchStr(index->name, match.name);
     }
     else {
         f = ccCmpChunkName(index->name, match.name);
     }
-
     return f ? (ccChunkIndex*)index : 0;
 }
 

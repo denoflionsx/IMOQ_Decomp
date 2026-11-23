@@ -845,6 +845,7 @@ void ccKanji::Disp(char* str, int c, float, float)
     }
 }
 
+#line 1648
 void ccKanji::SetClm(int c, int u, int v, int wi)
 {
     int su;
@@ -852,14 +853,24 @@ void ccKanji::SetClm(int c, int u, int v, int wi)
 
     if (c < 0) { c = clm; }
 
+
+
+
+
+
+
+
+
+
+
     if (kt == 0 || kt == 1) {
         su = 8;
         sv = 16;
-    }
-    else {
+    } else {
         su = 12;
         sv = 20;
     }
+
 
     SetSize(c * su, sv);
     SetTexPos(u * su, v * sv, wi);

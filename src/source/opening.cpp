@@ -1062,16 +1062,18 @@ void ccOpening_Control::PlayParodyGame()
 
 }
 
+#line 1181
 void ccOpening_Control::PlayDataLoad()
 {
     int sw;
+
+
 
     switch (m_DatAct) {
     case 0:
         if (m_Dat_SW) {
             sw = m_APP_DataLoad->Main_Control();
             if (sw == -1) { m_DatAct = 1; }
-
             if (sw == 1) {
                 m_DatAct = 2;
                 m_FlashCount = 0;
@@ -1079,12 +1081,15 @@ void ccOpening_Control::PlayDataLoad()
             }
         }
         break;
+
+
     case 1:
         SetDataLoad();
         m_DatAct = 3;
         m_Dat_SW = 0;
         m_LoadSW = 0;
         break;
+
     case 2:
         if (m_FlashCount++ == 20) {
             m_DatAct = 3;
@@ -1092,19 +1097,21 @@ void ccOpening_Control::PlayDataLoad()
             m_LoadSW = 1;
         }
         break;
+
     case 3:
         if (m_Dat_SW == 1) {
             m_DatAct = 0;
             EndDataLoad();
             if (m_LoadSW) { ChangeMainAct(6); }
-            else {
-                ChangeMainAct(5);
-            }
+            else { ChangeMainAct(5); }
 
             m_LoadSW = 0;
         }
         break;
     }
+
+
+
 }
 
 void ccOpening_Control::PlayOption()
@@ -1141,16 +1148,17 @@ void ccOpening_Control::PlayOption()
     }
 }
 
+#line 1271
 void ccOpening_Control::PlayNextData()
 {
     int sw;
+
 
     switch (m_NextAct) {
     case 0:
         if (m_NextSW) {
             sw = m_APP_NextDataLoad->Main_Control();
             if (sw == -1) { m_NextAct = 1; }
-
             if (sw == 1) {
                 m_NextAct = 2;
                 m_LoadSW = 1;
@@ -1159,12 +1167,16 @@ void ccOpening_Control::PlayNextData()
             }
         }
         break;
+
+
     case 1:
         SetNextData(1);
         m_NextAct = 3;
         m_NextSW = 0;
         m_LoadSW = 0;
+
         break;
+
     case 2:
         if (m_FlashCount++ == 20) {
             m_NextAct = 3;
@@ -1172,19 +1184,20 @@ void ccOpening_Control::PlayNextData()
             m_LoadSW = 1;
         }
         break;
+
     case 3:
         if (m_NextSW == 1) {
             m_NextAct = 0;
-            if (m_LoadSW) { ChangeMainAct(6); }
-            else {
-                ChangeMainAct(5);
-            }
 
+            if (m_LoadSW) { ChangeMainAct(6); }
+            else { ChangeMainAct(5); }
             m_StartMode = 4;
             m_LoadSW = 0;
         }
         break;
     }
+
+
 }
 
 void ccOpening_Control::MoveCurNut()

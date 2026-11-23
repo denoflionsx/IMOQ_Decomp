@@ -767,33 +767,59 @@ void ccRtownPC::move()
     navi.DispNaviRoute(1);
 }
 
+#line 1506
 unsigned char ccRtownPC::main()
 {
+
+
+
+
+
+
+
     ccTransPosW2P(posP, pos);
+
     if (!thinkMode) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (normalMode()) { return 0; }
     }
     else if (eventMode()) { return 0; }
 
+
+
     if (plDist < 300.0f) {
         bodyHit.mask2 = 0x40000001;
-    }
-    else {
+    } else {
         bodyHit.mask2 = 1;
     }
 
+
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
+
         if (!thinkMode) {
             sceVu0AddVector(pos, pos, bodyHit.offset);
             sceVu0AddVector(posP, posP, bodyHit.offset);
             sceVu0CopyVector(bodyHit.pos, pos);
         }
-
         bodyHitFlag = 1;
         bodyHitCnt++;
-    }
-    else {
+    } else {
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
@@ -803,9 +829,27 @@ unsigned char ccRtownPC::main()
         anm->SetMatrix_PosRotZYX(pos, dirc);
         rtpcPtr = this;
         anm->NoteProcess();
+
+
+
         setTransparency = transparency = transrate;
         Draw();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     return 0;
 }

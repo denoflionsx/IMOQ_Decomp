@@ -2262,14 +2262,17 @@ void ccBoss08KillerEye::Attack()
 
 void ccBoss08KillerEye::ChangeNextPattern()
 {
+
+
+
     if (((ccBoss08_c*)master)->m_pauseSlaveFlag) {
         m_pauseFlag = 1;
         ExecPattern(2, -1, 0, 0);
-    }
-    else {
+    } else {
         m_pauseFlag = 0;
         ccBoss::ChangeNextPattern();
     }
+
 }
 
 int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)

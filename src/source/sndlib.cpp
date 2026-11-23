@@ -131,14 +131,18 @@ void ccSetOutputMode(int mode)
     }
 }
 
+#line 242
 void ccSndChangeOption()
 {
+
     if (ccSnd->changeBgmVol != 0) {
         if (game->status == 5) {
             switch (game->area) {
+
             case 0:
                 if (ccSnd->stageParam == 3) {
                     if (ccSnd->free[0] == 0) {
+
                         ccPortVolSet(1, ccSnd->sqtbl[0].vol);
                         ccPortVolSet(3, ccSnd->sqtbl[2].vol);
                     }
@@ -146,17 +150,19 @@ void ccSndChangeOption()
                         ccPortVolSet(2, ccSnd->sqtbl[1].vol);
                         ccPortVolSet(3, ccSnd->sqtbl[2].vol);
                     }
-                }
-                else {
+                } else {
                     ccPortVolSet(1, ccSnd->sqtbl[0].vol);
                     ccPortVolSet(2, ccSnd->sqtbl[1].vol);
                     ccPortVolSet(3, ccSnd->sqtbl[2].vol);
                 }
                 break;
+
             case 1:
             case 2:
                 if (ccSnd->stageParam == 2) {
                     if (ccSnd->free[1] != 1) {
+
+
                         ccPortVolSet(2, ccSnd->sqtbl[1].vol);
                     }
                     else {
@@ -186,20 +192,52 @@ void ccSndChangeOption()
                 ccPortVolSet(3, ccSnd->sqtbl[2].vol);
                 break;
             }
-        }
-        else {
+        } else {
             ccPortVolSet(1, ccSnd->sqtbl[0].vol);
             ccPortVolSet(2, ccSnd->sqtbl[1].vol);
             ccPortVolSet(3, ccSnd->sqtbl[2].vol);
         }
-
         ccSnd->changeBgmVol = 0;
     }
 
+
     if (ccSnd->changeSeVol != 0) {
         ccPortVolSet(0, 256);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         ccSnd->changeSeVol = 0;
     }
+
+
+
+
 }
 
 #line 354
@@ -229,22 +267,21 @@ void ccSqPlayVol(int sqId, unsigned short vol)
     int hdport;
     int midiport;
 
-    if (sqId >= ccSnd->sqNum) {
-        return;
-    }
 
+    if (sqId >= ccSnd->sqNum) { return; }
     if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) { return; }
 
     hdport = ccSnd->sqtbl[sqId].hdPort;
     midiport = ccSnd->sqtbl[sqId].midiPort;
-    if (vol < 0) { vol = 0; }
 
+    if (vol < 0) { vol = 0; }
     if (vol > ccSnd->sqtbl[sqId].vol) { vol = ccSnd->sqtbl[sqId].vol; }
 
     hdSynPortVol[hdport] = vol;
     ccPortVolSet(hdport, hdSynPortVol[hdport]);
     ccSndCmd3(midiport + 0x110, 0);
     sqStatus[sqId] = 1;
+
 }
 
 void ccSqStop(int sqId)
@@ -729,23 +766,31 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
     }
 }
 
+#line 1108
 void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category)
 {
     ccCharBaseParam* bp = ch->base;
     SE_NT* setbl;
     sceVu0FVECTOR pos;
 
+
+
+
     sceVu0CopyVector(pos, ch->pos);
+
+
     setbl = enemySeTbl[category];
+
     if (setbl) {
+
         setbl += param;
+
         if (setbl->code >= 0) {
+
             if (setbl->note) {
                 ccSeOn3DNote(setbl->code, pos, setbl->note);
             }
-            else {
-                ccSeOn3D(setbl->code, pos);
-            }
+            else { ccSeOn3D(setbl->code, pos); }
         }
     }
 }
@@ -756,18 +801,21 @@ void ccSeSetParamInu(unsigned int param, ccChar* ch)
     SE_NT* setbl;
     sceVu0FVECTOR pos;
 
+
     sceVu0CopyVector(pos, ch->pos);
+
     setbl = &inuSeData[param];
+
+
     if (setbl->code >= 0) {
+
         if (param < 2) {
             ccSeSetParamPC(0, ch, 0);
             return;
         }
-
         if (setbl->note) {
             ccSeOn3DNote(setbl->code, pos, setbl->note);
-        }
-        else {
+        } else {
             ccSeOn3D(setbl->code, pos);
         }
     }
@@ -1414,6 +1462,7 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
     }
 }
 
+#line 2125
 void ccSndEvRequest(int cmd, int param1, int param2, int param3)
 {
     switch (cmd) {
@@ -1430,21 +1479,28 @@ void ccSndEvRequest(int cmd, int param1, int param2, int param3)
     case 4:
         if (param2 == -1) {
             ccSeOn(param1);
-        }
-        else {
+        } else {
             ccSeOnNote(param1, param2);
         }
         break;
+
+
+
+
     case 7:
         ccEvVoiceStop();
         break;
     case 8:
         ccPortVolSet(param1, param2);
         break;
+
+
+
     case 10:
         ccSnd->staffRollFlag = 1;
         break;
     }
+
 }
 
 #line 2173
@@ -1948,13 +2004,13 @@ static char* evVoiceFileE[20] = {
     "cdrom0:\\VOICE_E\\BOSSTALK.BIN",
 };
 
+#line 2827
 void evVoicePlay()
 {
     int i;
 
-    if (!ccSnd->evVoiceFlag) {
-        return;
-    }
+
+    if (!ccSnd->evVoiceFlag) { return; }
 
     for (i = 0; i < 2; i++) {
         switch (ccSnd->voiceCmdBuf[i]) {
@@ -1963,12 +2019,27 @@ void evVoicePlay()
             vBank.siz = vdRequest->siz;
             vBank.mode = 0;
             vBank.vol = 0x6FFF6FFF;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             if (saveData->voice == 0) {
                 strcpy(vBank.fName, evVoiceFile[voiceFile]);
             }
             else {
                 strcpy(vBank.fName, evVoiceFileE[voiceFile]);
             }
+
 
             sewordCmd(0x80E0, (spointer)&vBank);
             ccSnd->evVoiceFlag = 0;
@@ -1981,8 +2052,11 @@ void evVoicePlay()
             break;
         case -1:
             break;
+
         }
     }
+
+
 }
 
 #line 2878

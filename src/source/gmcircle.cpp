@@ -586,42 +586,99 @@ inline void ccMagicCircle::DrawCircle()
     }
 }
 
+#line 1078
 unsigned char ccMagicCircle::main()
 {
+
+
+
+
+
+
+
     if (actNum == 0 && freezeFlag) {
+
         DeletePart();
+
         return 0;
     }
 
     if (!partFlag) { InitPart(); }
 
+
+
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
+
+
+
     switch (actNum) {
+
+
+
+
     case 0:
         if (ccCheckTarget(plw.pw) && plDist <= 3000.0f) {
+
+
+
+
             ccSeOn3D(0xD8, pos);
             ccSeOn3D(0xD9, pos);
+
+
+
             actNum = 1;
             actCnt = 0;
         }
+
+
+
+
+
+
+
         break;
+
+
     case 1:
         if (actCnt++ > 30) {
+
+
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmagcir2", 0), 0);
+
+
             actNum = 2;
             actCnt = 0;
+
+
             destFlag = 1;
         }
         break;
+
+
     case 2:
         if (actCnt++ > 20) {
+
             ccSeOn3D(0xD7, pos);
+
+
+
+
+
+
             g_entCtrl->entryCircleObject(this);
+
+
             actNum = 3;
             actCnt = 0;
         }
         break;
+
+
+
+
     case 3:
         actCnt++;
         if (anmFlag) {
@@ -629,21 +686,42 @@ unsigned char ccMagicCircle::main()
             actCnt = 0;
         }
         break;
+
+
     case 4:
         if (actCnt++ > 64) {
+
+
+
+
+
+
+
+
+
+
             if (entParam.entRoot) {
+
                 CountCircle(saveData);
+
                 if (g_entCtrl->mcNum == 1) {
+
+
+
+
                     ccStartThread(ccThDfComp, 0x21, 0x1000);
+
+
                     switch (game->GetArea()) {
                     case 1:
                         CountFieldComplete(saveData);
                         break;
+
+
                     case 2:
                         if (worldman->GetFieldType() == 4 && game->dungeon == 0) {
                             CountFieldComplete(saveData);
-                        }
-                        else {
+                        } else {
                             CountDungeonComplete(saveData);
                         }
                         break;
@@ -651,16 +729,41 @@ unsigned char ccMagicCircle::main()
                 }
             }
 
+
             return 1;
         }
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+
     createPart();
     MovePart();
+
+
+
+
+
+
+
+
+
+
+
+
     if (actNum != 0 || plDist < 7000.0f) {
         DrawCircle();
     }
+
 
     return 0;
 }

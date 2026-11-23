@@ -99,6 +99,21 @@ void ccRingBufferTh::OpenBuffer(unsigned int bsize, unsigned int bnum)
 
 void ccRingBufferTh::OpenBuffer(void* adrs, unsigned int bsize, unsigned int bnum)
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     CloseBuffer();
     CreateSemas();
     blockSize = bsize;
@@ -107,12 +122,10 @@ void ccRingBufferTh::OpenBuffer(void* adrs, unsigned int bsize, unsigned int bnu
     if (adrs) {
         buffMine = 0;
         buffAdrs = (char*)adrs;
-    }
-    else {
+    } else {
         buffMine = 1;
         buffAdrs = (char*)ccMemalign(0x80, buffSize);
     }
-
     blockInfo = (BlockInfo*)ccMemalign(0x80, bnum * sizeof(BlockInfo));
     exitWrite = 0;
     ResetBuffer();

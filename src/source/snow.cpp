@@ -414,6 +414,7 @@ static inline float CloudRad(float deg)
     return 9.58738e-05f * *p;
 }
 
+#line 418
 void CLOUD::SetPos()
 {
     int p;
@@ -421,67 +422,101 @@ void CLOUD::SetPos()
 
     eff->scaleX = 2.0f;
     eff->scaleY = 2.0f;
+
     switch (type) {
+
     case 0:
         sceVu0CopyVector(ppos, plw.pw->pos);
+
         SetTransp(eff, 0.8f);
+
         p = fieldrand(5000);
+
         pos[0] = (p - 2500) + ppos[0];
+
         p = fieldrand(5000);
+
         pos[1] = (p - 2500) + ppos[1];
+
         p = fieldrand(400);
+
         pos[2] = (p - 200) + ppos[2];
+
         speed = fieldrand(15) + 5;
+
         p = fieldrand(360);
         rot = p;
         break;
+
     case 1:
         p = fieldrand(25000);
+
         pos[0] = p - 12500;
+
         p = fieldrand(25000);
+
         pos[1] = p - 12500;
+
         p = fieldrand(300);
+
+
         pos[2] = -800 - p;
+
         speed = fieldrand(100);
         speed += 100;
+
         p = fieldrand(360);
         rot = p;
         break;
+
     case 2:
         eff->scaleX = 0.5f;
         eff->scaleY = 0.5f;
+
         p = fieldrand(15000);
+
         pos[0] = p - 7500;
+
         p = fieldrand(15000);
+
         pos[1] = p - 7500;
+
         pos[2] = 0.0f;
+
         speed = fieldrand(20);
         speed += 60;
+
         p = fieldrand(360);
         rot = p;
         break;
+
     case 3:
         sceVu0CopyVector(ppos, plw.pw->pos);
+
         SetTransp(eff, 0.8f);
+
         p = fieldrand(1000);
+
         if (fieldrand(100) > 50) {
             pos[0] = ppos[0] + (p + 500);
-        }
-        else {
+        } else {
             pos[0] = ppos[0] - (p + 500);
         }
 
         p = fieldrand(1000);
+
         if (fieldrand(100) > 50) {
             pos[1] = ppos[1] + (p + 500);
-        }
-        else {
+        } else {
             pos[1] = ppos[1] - (p + 500);
         }
 
         p = fieldrand(400);
+
         pos[2] = (p - 200) + ppos[2];
+
         speed = fieldrand(15) + 20;
+
         p = fieldrand(360);
         rot = p;
         break;
@@ -624,21 +659,28 @@ static void calcLeafPos(float* pos, float* direc, float range, float speed)
 
 }
 
+#line 659
 LEAF::LEAF(ccStream* ccs, float* p)
 {
+
+
+
     sceVu0CopyVector(base, p);
+
     range = 15.0f;
     speed = 0.6f;
+
     cnt = fieldrand(20) + 10;
     roll = 0.0f;
     if (fieldrand(100) > 50) { rollspeed = 0.05f; }
-    else {
-        rollspeed = -0.05f;
-    }
+    else { rollspeed = -0.05f; }
 
     pitch = -2.0f * ccRandF();
+
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF("MDL_se4_2lea", 0));
+
     calcLeafPos(pos, direc, range, speed);
+
 }
 
 #line 681

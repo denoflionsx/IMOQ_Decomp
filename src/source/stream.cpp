@@ -477,26 +477,67 @@ void ccRequestLoadStream(int code)
     strPtr = 0;
 }
 
+#line 818
 ccStreamLoadPlay* ccStreamInit(int code)
 {
     STREAMDATA* sdata;
 
+
+
+
     ccCd->cdMode.spindlctrl = 0;
+
     if (!saveData->parodyFlag) {
         if (!saveData->voice) {
             sdata = streamTbl[code];
-        }
-        else {
+        } else {
             sdata = streamTblE[code];
         }
     }
 
+
+
+
+
+
+
+
     ccSnd->strSeInit(code);
+
+
+
+
+
+
+
+
+
+
+
+
+
     strPtr = new ccStreamLoadPlay;
     strPtr->sd = sdata;
+
     streamEndFlag = 1;
+
+
     strPtr->testFlag = 1;
+
+
+
+
+
+
+
+
+
+
+
+
     ccCd->StInit();
+
+
     return strPtr;
 }
 
@@ -795,31 +836,57 @@ void ccStreamLoadPlay::ccLoadStreamOnMem(STREAMDATA* sd, int* param)
     }
 }
 
+#line 1371
 void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea)
 {
     STREAMDATA* sdata;
 
+
+
     ccPcmSound::active->Open();
+
     strPtr = 0;
+
     if (!saveData->voice) {
         sdata = streamTbl[code];
     }
-    else {
-        sdata = streamTblE[code];
-    }
+    else { sdata = streamTblE[code]; }
 
     ccSnd->strSeInit(code);
+
     strPtr = new ccStreamLoadPlay;
     strPtr->sd = sdata;
+
     streamEndFlag = 1;
+
+
     strPtr->testFlag = 1;
+
+
+
+
+
+
+
+
+
+
+
+
     ccCd->StInit();
+
     ccSndStreamCtrl(code, sdata, 0);
+
     strPtr->RequestStrPlayGH(nowArea, afterArea);
+
+
     ccSndStreamCtrl(code, sdata, 1);
     ccSnd->strSeEnd();
+
     ccPcmSound::active->Close();
+
     delete strPtr;
+
     strPtr = 0;
 }
 

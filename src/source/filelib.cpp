@@ -315,6 +315,7 @@ void ccAddFileListName(int c, char* n)
     }
 }
 
+#line 597
 static int fileConflictCheck(ccFileList* check)
 {
     int i;
@@ -325,8 +326,7 @@ static int fileConflictCheck(ccFileList* check)
     tmp = strchr(name, '.');
     if (tmp) {
         strupr(name);
-    }
-    else {
+    } else {
         strcat(name, ".ccs");
         strupr(name);
     }
@@ -334,13 +334,13 @@ static int fileConflictCheck(ccFileList* check)
     for (i = 0; i < sceneFileListNum; i++) {
         if (CompareFileListName(name, sceneFileList[i]) == 0) {
             if (check->category) {
+
+
                 sceneFileList[i].deleteCnt++;
             }
-
             return 1;
         }
     }
-
     return 0;
 }
 

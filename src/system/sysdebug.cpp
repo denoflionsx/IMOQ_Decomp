@@ -116,59 +116,74 @@ static inline void DrawItemName(ccSysMenuItem* item)
     font->MakePacketStr(item->name, 0);
 }
 
+#line 939
 int ccSysMenuItem::MenuFunc()
 {
+
+
     DrawItemName(this);
+
+
     return 0;
 }
 
+#line 970
 int ccSysMenuItemOnOff::MenuFunc()
 {
+
+
     SetItemColor(this);
     font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     font->MakePacketStr((char*)(sw ? ":ON" : ":OFF"), 0);
+
+
     if (event & 0x2020) {
         sw = (sw + 1) & 1;
     }
-
     return 0;
 }
 
+#line 1002
 int ccSysMenuItemPush::MenuFunc()
 {
+
+
     SetItemColor(this);
     font->SetPos(x, y);
     font->MakePacketStr(name, 0);
+
+
     if (event & 0x20) {
         if (func) {
             ((void (*)(ccSysMenuItemPush*))func)(this);
         }
-
         resetEvent = 0x800;
     }
-
     return 0;
 }
 
+#line 1038
 int ccSysMenuItemSel::MenuFunc()
 {
+
+
     SetItemColor(this);
     font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     if (swmes) {
         font->MakePacketStr(swmes[sw], 0);
+
+
         if (event & 0x2020) {
             sw = (sw + 1) % swnum;
         }
-
         if (event & 0x800) {
             if (func) {
                 ((void (*)(ccSysMenuItemSel*))func)(this);
             }
         }
     }
-
     return 0;
 }
 
@@ -200,29 +215,34 @@ inline int ccSysMenu::ItemFunc(short x, short y)
     return ret;
 }
 
+#line 1128
 int ccSysMenu::MenuFunc()
 {
     int ret;
+
 
     if (event & 0x5000) {
         event &= ~0x2020;
     }
 
+
     ret = ItemFunc(this->x, this->y);
+
+
     if (!ret) {
+
         if (!(event & 0xA860)) {
+
             if (event & 0x1000) {
                 activeItem--;
                 if (activeItem < 0) activeItem = itemMax - 1;
             }
-
             if (event & 0x4000) {
                 activeItem++;
                 if (activeItem > itemMax - 1) activeItem = 0;
             }
         }
     }
-
     return 0;
 }
 

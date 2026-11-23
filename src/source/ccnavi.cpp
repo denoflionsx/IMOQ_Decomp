@@ -126,6 +126,7 @@ int ccNaviSearchNearLandmark(float* pos)
     return result;
 }
 
+#line 250
 int ccNaviSearchNearLandmarkN(float* pos, int n)
 {
     int i;
@@ -136,25 +137,29 @@ int ccNaviSearchNearLandmarkN(float* pos, int n)
     sceVu0FVECTOR tp;
     list* lp;
 
+
+
+
     lp = (list*)ccMalloc(n * sizeof(list));
     for (i = 0; i < n; i++) {
         lp[i].num = -1;
         lp[i].dist = 10000.0f;
     }
 
+
     for (i = 1; i < landMarkNum; i++) {
         sceVu0SubVector(tp, naviMapPtr[i].pos, pos);
-        if (fabs(tp[2]) > 301.0) {
-            continue;
-        }
+
+
+        if (fabs(tp[2]) > 301.0) { continue; }
 
         tp[2] = 0.0f;
         tp[3] = 1.0f;
         d = sqrtf(sceVu0InnerProduct(tp, tp));
+
         for (j = 0; j < n; j++) {
             if (d < lp[j].dist) {
                 for (k = n - 1; k > j; k--) lp[k] = lp[k - 1];
-
                 lp[j].num = i;
                 lp[j].dist = d;
                 break;
@@ -164,6 +169,7 @@ int ccNaviSearchNearLandmarkN(float* pos, int n)
 
     result = lp[n - 1].num;
     ccFree(lp);
+
     return result;
 }
 
@@ -310,6 +316,7 @@ unsigned char* ccNavi::SetRouteM2M(unsigned char* rt, int start, int goal)
     return rt;
 }
 
+#line 1154
 unsigned char* ccNavi::SetRouteL2L(unsigned char* rt, int startJCT, int goalJCT)
 {
     int i;
@@ -317,31 +324,39 @@ unsigned char* ccNavi::SetRouteL2L(unsigned char* rt, int startJCT, int goalJCT)
     int l1;
     int l2;
 
+
+
     if (startJCT == goalJCT) {
         rt[0] = goalJCT;
         return rt + 1;
     }
 
+
     for (i = 0; i < 4; i++) {
         l1 = naviMapPtr[startJCT].line[i];
-        if (l1 < 0) {
-            break;
-        }
+        if (l1 < 0) { break; }
 
         for (j = 0; j < 4; j++) {
             l2 = naviMapPtr[goalJCT].line[j];
-            if (l2 < 0) {
-                break;
-            }
+            if (l2 < 0) { break; }
 
             if (l1 == l2) {
+
                 rt = SetRouteMainLine(rt, l1, startJCT, goalJCT);
                 return rt;
             }
         }
     }
 
+
+
+
+
+
+
+
     return SearchRouteMainLineLink(rt, startJCT, goalJCT);
+
 }
 
 #line 1202
@@ -393,6 +408,7 @@ found:
     return rt + 1;
 }
 
+#line 1269
 void ccNavi::SetRouteOptimize(unsigned char* rt, float*, float*)
 {
     int s;
@@ -411,19 +427,44 @@ void ccNavi::SetRouteOptimize(unsigned char* rt, float*, float*)
     p1 = rt;
 
     while (1) {
-        if (*p2 == g) {
-            break;
-        }
 
+        if (*p2 == g) { break; }
         if (*p1 != *p2) {
             p1[1] = *p2;
             p1++;
         }
-
         p2++;
     }
 
+
+
+
+
+
+
+
+
+
     p1[1] = g;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 unsigned char* ccNavi::SearchRouteMainLineLink(unsigned char* rt, int startJCT, int goalJCT)
@@ -619,6 +660,7 @@ found:
     return dn;
 }
 
+#line 1809
 unsigned int ccNavi::CheckCommonMainLine(int jct1, int jct2)
 {
     int a;
@@ -628,17 +670,15 @@ unsigned int ccNavi::CheckCommonMainLine(int jct1, int jct2)
     unsigned int result;
 
     result = 0;
+
+
     for (i = 0; i < 4; i++) {
         a = naviMapPtr[jct1].line[i];
-        if (a < 0) {
-            break;
-        }
+        if (a < 0) { break; }
 
         for (j = 0; j < 4; j++) {
             b = naviMapPtr[jct2].line[j];
-            if (b < 0) {
-                break;
-            }
+            if (b < 0) { break; }
 
             if (a == b) { result = (result << 8) | a; }
         }

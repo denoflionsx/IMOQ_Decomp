@@ -611,45 +611,58 @@ float ccPucciguso::PadLeverPower(float p)
     return cd;
 }
 
+#line 816
 void ccPucciguso::AnimCtrl()
 {
+
+
+
     if (actNum < 4) {
         if (++reactCnt > 450) {
             reactCnt = 0;
+
             switch (actNum) {
             case 0:
                 actNum = 1;
                 break;
+
             case 2:
                 actNum = 3;
                 break;
             }
         }
-    }
-    else {
+    } else {
         reactCnt = 0;
     }
 
+
     if (anmFlag) {
         switch (actNum) {
+
         case 1:
             actNum = 2;
             break;
+
         case 3:
             actNum = 4;
             break;
         }
     }
 
+
+
     if (stopFlag == 1 && moveFlag == 1) {
         stopFlag = 0;
         actNum = 6;
+
+
     } else if (stopFlag == 0 && moveFlag == 0) {
         stopFlag = 1;
         if (actNum == 6 || actNum == 5) {
             actNum = 2;
         }
     }
+
 
     if (!stopFlag && moveFlag == 1) {
         if (runFlag == 1 && actNum == 6) {
@@ -659,10 +672,12 @@ void ccPucciguso::AnimCtrl()
         }
     }
 
+
     if (actNumOld != actNum) {
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(puccigusoAnimTbl[actNum], 0), 0);
         anmPG->SetAnm((ccAnmChunk*)ccscPG->GetChunkAdrsF(puccigusoAnimTblPG[actNum], 0), 0);
     }
+
 
     if (actNum == 6) {
         anm->frameSpd = 2.0f * (256.0f * speedRate);
@@ -670,16 +685,21 @@ void ccPucciguso::AnimCtrl()
     } else if (actNum == 5) {
         anm->frameSpd = 256.0f * speedRate;
         anmPG->frameSpd = 256.0f * speedRate;
-    }
-    else {
+    } else {
         anm->frameSpd = 0x100;
         anmPG->frameSpd = 0x100;
     }
 
+
     anmFlag = anm->AnimateForward();
     anmFlag = anmPG->AnimateForward();
+
+
     anmPG->NoteProcess();
+
+
     actNumOld = actNum;
+
 }
 
 #line 907
@@ -744,23 +764,36 @@ void ccPucciguso::CameraPosCalc()
     angle[2] = dirc[2];
 }
 
+#line 972
 void ccPucciguso::CameraPosSet()
 {
+
+
     switch (activeCamPtr->type) {
+
     case 1:
         cameraSetEyeLevel(posEye, angle);
+
+
+
+
+
+
         if (checkCameraID() == 1) {
             lostHeadFlag = 1;
             dirc[2] = angle[2];
-        }
-        else {
+        } else {
             lostHeadFlag = 0;
         }
+
+
         break;
+
     case 2:
         cameraSetManual(posView);
         lostHeadFlag = 0;
         break;
+
     case 3:
     default:
         cameraSetManual(posView);

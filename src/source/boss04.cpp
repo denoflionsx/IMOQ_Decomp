@@ -403,24 +403,31 @@ ccBoss04::~ccBoss04()
     delete anmw;
 }
 
+#line 1073
 void ccBoss04::Affect()
 {
+
+
+
     if (affectType != 21) {
         if (actForbid == 2) {
             return;
         }
-
-        if (lockPlayer) {
-            return;
-        }
+        if (lockPlayer) { return; }
     }
 
     ccBoss::Affect();
+
     switch (affectType) {
+
     case 21:
         HP = 5000;
         maxHP = 5000;
+
         break;
+
+
+
     case 1:
     case 3:
         if (!m_patMode) {
@@ -1452,16 +1459,24 @@ void ccBoss04::OnMagicCamera(float* vp, float* d, float* offset, short cameraID)
     }
 }
 
+#line 2758
 void ccBoss04::OffMagicCamera(int resetMode)
 {
+
+
+
+
+
+
+
+
     if (resetMode) {
         if (bossCam) {
             bossCam->SetMode(6, 0.0f, 0, 0);
         }
+
     }
-    else {
-        changeCamera(2);
-    }
+    else { changeCamera(2); }
 }
 
 #line 2777

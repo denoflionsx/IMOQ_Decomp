@@ -960,6 +960,7 @@ int ccParticleForceField::Calc(void* p)
 }
 
 // Explicit f1-f4 override the table's force fields
+#line 1506
 ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticleForceFieldParam* f1, ccParticleForceFieldParam* f2, ccParticleForceFieldParam* f3,
                                          ccParticleForceFieldParam* f4)
 {
@@ -967,15 +968,19 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
     ccParticleForceFieldParam* f;
 
     param = p;
+
     pCnt = 0;
     gAge = 0;
     pNum = 0;
     regularlyOfst = 0;
+
     distSW = 1;
+
     syncRot = 0;
     syncPos = 0;
     syncPos2 = 0;
     syncSW = 0;
+
     if (p) gRate = param->pGenRate / 30.0f;
     else gRate = 0.0f;
 
@@ -986,9 +991,12 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
     syncPosType2 = 0;
     strFlag = 0;
     pauseFlag = 0;
+
     next = 0;
+
     if (param) {
         for (i = 0; i < 4; i++) {
+
             f = 0;
             switch (i) {
             case 0:
@@ -1005,14 +1013,16 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
                 break;
             }
 
+
             if (f == 0) {
                 if (param->ffNum[i] != -1) f = &particleForceFieldTbl[param->ffNum[i]];
             }
 
             if (f) {
+
                 ff[i] = new ccParticleForceField(f);
-            }
-            else {
+
+            } else {
                 ff[i] = 0;
             }
         }
@@ -1021,10 +1031,9 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
         pSyncFlag = param->pSync;
         gLife = param->gLife;
         pLife = param->pLife;
-    }
-    else {
-        for (i = 0; i < 4; i++) ff[i] = 0;
 
+    } else {
+        for (i = 0; i < 4; i++) ff[i] = 0;
         gSyncFlag = 0;
         pSyncFlag = 0;
         gLife = -999;
@@ -1033,6 +1042,7 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
 
     layer = 0;
     pStopFlag = 0;
+
     ZeroVector(rot);
     ZERO_VECTOR(pos);
     ZERO_VECTOR(pos2);
@@ -2220,25 +2230,29 @@ ccParticleCtrl::~ccParticleCtrl()
     FreeParticleCtrl();
 }
 
+#line 3214
 void ccParticleCtrl::InitParticleCtrl(int sw)
 {
     int i;
     ccStream* ccs;
     ccParticle* p2;
 
+
     for (i = 0; i < 245; i++) {
         ccs = ccStream::GetCCSAdrs(particleCcsAnmTbl[i].ccs);
+
         particleCcsAdrs[i] = ccs->GetChunkAdrsF(particleCcsAnmTbl[i].anm, 0);
     }
+
 
     gTop = 0;
     gTail = 0;
     strFlag = sw;
+
     if (sw) {
         pWork = particlesStr;
         pMax = 150;
-    }
-    else {
+    } else {
         pWork = particles;
         pMax = 2000;
     }
@@ -2246,6 +2260,8 @@ void ccParticleCtrl::InitParticleCtrl(int sw)
     gNum = 0;
     pNum = 0;
     particleSearch = 0;
+
+
     for (i = 0, p2 = pWork; i < pMax; i++, p2++) {
         p2->texID = -1;
     }
@@ -2975,6 +2991,7 @@ void deleteConditionEffect(ccConditionEffect* ep)
     }
 }
 
+#line 4200
 void startParticleEffect(ccChar* cp, int num)
 {
     int i;
@@ -2984,26 +3001,33 @@ void startParticleEffect(ccChar* cp, int num)
     float half;
     ccParticleEffectParam* ep;
 
+
     head = cp->base->height;
     half = 0.5f * head;
+
     ep = &particleEffectTbl[num];
+
+
     for (i = 0; i < 4; i++) {
         if (ep->geneNum[i] != -1) {
+
+
             gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
+
+
             if (gp->gSyncFlag) {
                 ZeroVector(pos);
                 pos[2] = ep->offset[i];
                 if (ep->sync[i] == 2) { pos[2] += head; }
                 else if (ep->sync[i] == 3) { pos[2] += half; }
-
                 sceVu0CopyVector(gp->offset, pos);
                 gp->SyncPos(PosOf(cp));
-            }
-            else {
+            } else {
                 sceVu0CopyVector(pos, cp->pos);
                 pos[2] += ep->offset[i];
                 sceVu0CopyVector(gp->pos, pos);
             }
+
 
             ccParticleCtrlAddGenerator(gp);
         }
@@ -3016,27 +3040,37 @@ inline void SetSyncPos2(ccParticleGenerator* gp, float* p)
     gp->syncPos2 = p;
 }
 
+#line 4243
 void startParticleEffect2(sceVu0FVECTOR* s, sceVu0FVECTOR* e, int num, int* sw)
 {
     int i;
     ccParticleGenerator* gp;
     ccParticleEffectParam* ep;
 
+
     ep = &particleEffectTbl[num];
+
+
     for (i = 0; i < 4; i++) {
         if (ep->geneNum[i] != -1) {
+
+
             gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
+
+
             gp->syncSW = sw;
+
             if (gp->gSyncFlag) {
                 gp->SyncPos(*s);
                 SetSyncPos2(gp, *e);
-            }
-            else {
+            } else {
                 sceVu0CopyVector(gp->pos, *s);
                 sceVu0CopyVector(gp->pos2, *e);
             }
 
+
             if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+
 
             ccParticleCtrlAddGenerator(gp);
         }

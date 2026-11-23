@@ -881,27 +881,37 @@ void ccEnemyG::checkGold()
 
 }
 
+#line 1484
 void ccEnemyG::setActGold(int act)
 {
+
+
+
+
     short actNumOld = actNum;
 
     switch (act) {
+
+
     case 6:
         if (selectAttack()) {
             actNum = 6;
         }
         else {
+
             actNum = 0;
         }
         break;
+
+
     case 1:
         if (eventMng->puppetShow) {
             actNum = 0;
-        }
-        else {
+        } else {
             actNum = 1;
         }
         break;
+
     default:
         actNum = act;
         break;
@@ -1284,6 +1294,7 @@ void ccEnemyG::moveGold()
 }
 
 #pragma opt_lifetimes on
+#line 2333
 void ccEnemyG::actEscapeGold(float zoom)
 {
     float lraise;
@@ -1295,27 +1306,45 @@ void ccEnemyG::actEscapeGold(float zoom)
     float crisisAccel;
 
     switch (goldParam[0]) {
+
+
+
     case 0:
         crisisDirc = ccPiLimit(sPi + targetDirc);
+
         crisisDirc += ccRandF(0.9424779f * (1.0f - crisisRate));
         break;
+
+
+
     case 1:
         crisisDirc = ccPiLimit(sPi + targetDirc);
+
         crisisDirc += ccRandF(3.1415927f * (1.0f - crisisRate), 0.31415927f * (1.0f - crisisRate));
+
+
         break;
+
+
+
+
+
     case 2:
     default:
         crisisDirc = ccPiLimit(sPi + targetDirc);
+
         if (crisisRate < 0.3f) {
+
             lraise = ccRandF(0.31415927f);
-            if ((eneRand >> 1) & 1) {
-                lraise = -lraise;
-            }
+
+            if ((eneRand >> 1) & 1) { lraise = -lraise; }
         } else if (crisisRate < 0.7f) {
+
+
+
             if (!((eneRand >> 1) & 1)) {
                 lraise = 0.0f;
             }
-
             // FAKEMATCH
             lraise = lraise;
         }
@@ -1324,61 +1353,174 @@ void ccEnemyG::actEscapeGold(float zoom)
 
     if ((actCnt & 3) == 2) goldDirc = crisisDirc;
 
+
+
+
+
+
+
+
     switch (goldParam[1]) {
+
+
+
     case 0:
         lp = ccRandF(0.2f * (1.0f - crisisRate));
         crisisRotate = lp + 0.5f * lp;
         break;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     case 1:
     default:
         crazyParam = 0.1f + ccRandF(0.1f);
+
+
         crisisRotate = crisisRate / 5.0f;
+
+
+
+
+
         if (targetDist < 1200.0f) {
+
             crisisRotate -= crazyParam + ccRandF(crazyParam * crisisRate);
         }
         else {
+
             crisisRotate -= 0.1f * crazyParam + ccRandF(crazyParam * crisisRate);
         }
         break;
     }
 
+
+
+
+
+
+
+
     if (mycon->hold) {
         crisisRotate *= 0.25f;
     }
 
+
+
     if ((actCnt & 3) == 1) goldRotate = crisisRotate;
 
+
+
+
+
+
+
+
+
     switch (goldVolume) {
+
+
     case 1:
         if (zoom >= 0.0f) {
+
+
+
             crisisSpeed = maxSpd + zoom * (maxSpd * crisisRate);
         }
         else {
+
+
+
+
             crisisSpeed = maxSpd + zoom * (maxSpd * (1.1f - crisisRate));
         }
         break;
+
+
+
+
+
+
+
     default:
         lp = 2.0f;
+
+
+
+
         lp = 10.0f * crisisRate * lp;
         lp = lp * lp / 400.0f;
+
+
+
         crisisSpeed = maxSpd + zoom * (maxSpd * lp);
         break;
     }
 
+
+
     goldSpeed = crisisSpeed;
+
+
+
+
+
+
+
+
+
     switch (goldVolume) {
+
+
     case 1:
         crisisAccel = crisisRate / 10.0f;
         break;
+
+
+
     default:
         lp = 2.0f;
+
         lp = 10.0f * crisisRate * lp;
         crisisAccel = lp * lp / 400.0f;
         break;
     }
 
+
     goldAccel = crisisAccel;
+
+
+
+
     actMove(goldDirc, goldRotate, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
+
+
+
+
+
+
+
+
+
 }
 #pragma opt_lifetimes reset
 

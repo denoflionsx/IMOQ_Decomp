@@ -289,39 +289,178 @@ void InitCCSys()
 
 static short interMode;
 
+#line 1064
 void ccSystem::Ctrl()
 {
     int changeScreen;
 
+
+
+
     font = fontSys;
     font->SetType(0);
+
+
     pad[0].directSave = pad[0].direct;
     pad[1].directSave = pad[1].direct;
     do {
+
+
         ccShadowPacket::SetShadowPacketAll();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (stillFlag != 1) {
             cpuPcount = *T0_COUNT;
         }
 
+
+
+
+
+
         do {
             if (sceGsSyncPath(0, 0)) {
+
+
+
+
+
+
+
+
+
+
                 sceGsResetPath();
                 dma1trans = 0;
             }
+
         } while (dma1trans == 1);
+
         if (!vblankMode) {
+
+
             do {
                 sceGsSyncV(0);
             } while (frameRate > frameRateCnt);
+
+
+
+
+
         }
+
+
+
+
 
         *T0_COUNT = 0;
         frameRateCnt = 0;
+
+
         count++;
         changeScreen = changeScreen_hf;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (!vblankMode) {
+
             if (changeScreen >= 0) {
                 SetScreenModeMain();
+
             }
             else {
                 FlushCache(0);
@@ -329,18 +468,173 @@ void ccSystem::Ctrl()
             }
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
         fontSend(&stillLayer);
+
+
         ccLayer::AddAll(rootTagDMA1);
+
+
         if (changeScreen < 0) {
             SendDMA();
             iEnableDmac(1);
         }
 
+
         ReadPadAll();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         ccRefrashDL();
+
         ccDLSort::buffNow = ccDLSort::buffTop;
+
+
+
+
+
+
     } while (stillFlag == 1);
+
     font = fontDef;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 1415
@@ -371,18 +665,30 @@ static inline void InitPadAll()
     padDeviceFlag = 0;
 }
 
+#line 1488
 void ccSystem::Init()
 {
+
+
     ResetSpad();
+
     count = 0;
     page = 0;
+
     vblankMode = 0;
+
     changeScreen_w = 0;
     changeScreen_h = 0;
     changeScreen_hf = -1;
+
+
+
+
     stillFlag = 0;
     pMeterSW = 1;
     memStatusSW = 0;
+
+
     harfMode = 0;
     screenW = 0;
     screenH = 0;
@@ -397,29 +703,45 @@ void ccSystem::Init()
     gsDisplayDyOffs = 0;
     gsDisplayDx = 0;
     gsDisplayDy = 0;
+
     SetScreenMode(512, 448, 0);
+
+
     SetScreenModeMain();
+
+
     SetFrameRate(1);
+
+
     dataFileDir = "cdrom0:\\DATA\\";
+
+
     InitPadAll();
 }
 
+#line 1553
 void ccSystem::RefrashDMA()
 {
     sceDmaTag* dp;
 
     dp = rootTagBuff[count & 1];
+
+
     sendTagDMA1 = dp;
     *(u_long128*)dp = 0;
     dp->id = 0x30;
     dp->next = (sceDmaTag*)&ccInitDL_dsmS;
     dp->qwc = ((upointer)&ccInitDL_dsmE - (upointer)&ccInitDL_dsmS + 15) >> 4;
     dp++;
+
+
     rootTagDMA1 = dp;
     *(u_long128*)dp = 0;
     dp->id = 0x20;
     dp->next = dp + 1;
     dp++;
+
+
     *(u_long128*)dp = 0;
     dp->id = 0x70;
     dp++;
@@ -427,18 +749,36 @@ void ccSystem::RefrashDMA()
     dp->id = 0x70;
 }
 
+#line 1585
 void ccSystem::SendDMA()
 {
+
+
+
+
+
+
+
     sendTagDMAOld = sendTagDMA1;
+
     *D1_QWC = 0;
     *D1_MADR = 0;
     *D1_TADR = DmaAddr(sendTagDMA1);
+
     *D_STAT = 2;
     FlushCache(0);
+
     dma1trans = 1;
     DIntr();
     *D_ENABLEW = *D_ENABLER | 0x10000;
     *D1_CHCR = 0x145;
+
+
+
+
+
+
+
     *D_ENABLEW = *D_ENABLER & ~0x10000;
     EIntr();
 }
@@ -468,19 +808,28 @@ void ccSystem::SetDisplayOffset(int x, int y)
     }
 }
 
+#line 1658
 void ccSystem::SwapDoubleBuffer(int l_page)
 {
+
+
     if (!harfMode) {
         *GS_DISPFB1 = *(ulong*)&db.disp[l_page].dispfb;
         *GS_DISPLAY1 = *(ulong*)&fsaaInfo[l_page].display1;
     }
 
+
     field = ((*GS_CSR >> 13) & 1) != 0;
     if (harfMode) {
+
         sceGsSetHalfOffset(l_page ? &db.draw1 : &db.draw0, 0x800, 0x800, field ^ 1);
     }
-
     sceGsSwapDBuff(&db, l_page);
+
+
+
+
+
     page = l_page;
 }
 

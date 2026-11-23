@@ -1247,30 +1247,55 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
     return -1;
 }
 
+#line 2227
 void ccBoss03::OnFireEnd()
 {
+
     ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
     int i;
-
     for (i = 0; i < 12; i++) {
-        if (leaf->m_bDrop && !leaf->CheckExit()) {
-            return;
-        }
-
+        if (leaf->m_bDrop && !leaf->CheckExit()) { return; }
         leaf++;
     }
 
     m_bExplosion = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     ChangeAction(28, 3, 4);
     {
         ccSkillParam* srcParam;
         ccSkillParam newParam;
         int expNum;
 
+
+
         srcParam = ccGetBossSkillParam(10);
         newParam = *srcParam;
+
+
         expNum = m_explodeLeafNum;
         newParam.atk = expNum * 300 / 7;
+
         ccBossSkillDamage(this, targetPos, &newParam);
     }
 
@@ -2540,32 +2565,53 @@ void ccBoss03Leaf::Move()
 void ccBoss03Leaf::Main()
 {
     if (!exit) {
+
+
+
+
+
+
+
         CalcReal(0);
+
+
         CalcTargetInfo();
+
+
         if (stop) {
             stopCount++;
             if (stopCount > 60) {
                 stopCount = 0;
                 stop = 0;
             }
-
             moveSpd = 0.0f;
-        }
-        else {
+        } else {
             stopCount = 0;
         }
 
+
         Think();
+
         Action();
+
+
         Move();
+
+
         if (drawSW) {
             PreDrawAnm();
             Draw();
+
             DrawAfterImages();
         }
 
+
         Slave();
     }
+
+
+
+
 }
 
 #line 4100

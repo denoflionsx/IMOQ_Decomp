@@ -4579,6 +4579,7 @@ ROOMDATA D0781_room[37] = {
 GIMMICKDATA D0781_gim[5] = {
 
 
+
     { 0, 13, 6000, 12046, 3, 34, 0, 0 },
     { 0, 6, 16500, 16546, 3, 4, 0, 3 },
     { 1, 5, 8250, 16546, 3, 33, 0, 0 },
@@ -10505,17 +10506,18 @@ int DUNGEON::MakeMiniMap(int here)
     return 0;
 }
 
+#line 6869
 void DUNGEON::DrawEff()
 {
     int i;
     int flag;
-
     flag = 0; // UNUSED: for DWARF
     for (i = 0; i < 60; i++) {
         if (fire[i]) {
             fire[i]->Move();
             fire[i]->Draw();
         }
+
     }
 
     for (i = 0; i < 32; i++) {
@@ -10531,14 +10533,20 @@ void DUNGEON::DrawEff()
         }
     }
 
+
     if (tree) {
         tree->AnimateForward();
         tree->Draw();
+
         for (i = 0; i < 20; i++) {
             leaf[i]->Move();
             leaf[i]->Draw();
         }
+
     }
+
+
+
 }
 
 #line 6971

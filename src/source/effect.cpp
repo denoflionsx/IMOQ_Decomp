@@ -3503,16 +3503,18 @@ end:
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 5469
 void ccEffect::FadeIn(int fadeInTime, int tt)
 {
     int timeCnt = tt;
 
     if (timeCnt < 0) { timeCnt = cnt; }
 
+
+
     if (timeCnt <= fadeInTime) {
         transparency = (float)timeCnt / fadeInTime;
-    }
-    else {
+    } else {
         transparency = 1.0f;
     }
 }
@@ -3555,16 +3557,25 @@ void ccEffect2::InitEffect(int effectID)
     effPtr = 0;
 }
 
+#line 5537
 void ccEffect2::Main()
 {
+
+
+
     if (endFlag == 1) {
         status = 0;
+
         switch (id) {
         case 0:
         case 1: {
             ccThunderBoltElement* bep;
 
+
+
             bep = (ccThunderBoltElement*)effPtr;
+
+
             if (bep) {
                 delete bep;
             }
@@ -3576,16 +3587,24 @@ void ccEffect2::Main()
         return;
     }
 
+
+
+
+
+
+
     switch (id) {
     case 0:
     case 1: {
         ccThunderBoltElement* bep;
 
+
+
         bep = (ccThunderBoltElement*)effPtr;
+
         if (!bep->EndFlg) {
             bep->Draw();
-        }
-        else {
+        } else {
             endFlag = 1;
             delete bep;
             effPtr = 0;
@@ -3594,7 +3613,12 @@ void ccEffect2::Main()
     }
     }
 
+
+
+
     cnt++;
+
+
     if (lifeTime != -1) {
         if (age++ > lifeTime) {
             endFlag = 1;
@@ -6306,6 +6330,7 @@ struct TornadeClut {
     int tx;
 };
 
+#line 9306
 ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
 {
     ccEffect* eff;
@@ -6314,31 +6339,46 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
     int i;
     TornadeClut c;
 
+
+
+
+
+
+
+
     switch (atr & 0xFC) {
     case 0x4:
         c.c1 = 0xB5;
         c.c2 = 0xDF;
         c.c3 = 0xD8;
         c.tx = 0x72;
+
         break;
+
     case 0x8:
         c.c1 = 0;
         c.c2 = 0;
         c.c3 = 0;
         c.tx = 0x6E;
+
         break;
+
     case 0x10:
         c.c1 = 0xB0;
         c.c2 = 0xDA;
         c.c3 = 0xD3;
         c.tx = 0x97;
+
         break;
+
     case 0x20:
         c.c1 = 0xB2;
         c.c2 = 0xDC;
         c.c3 = 0xD5;
         c.tx = 0x99;
+
         break;
+
     case 0x40:
         c.c1 = 0xB1;
         c.c2 = 0xDB;
@@ -6347,13 +6387,29 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
         break;
     }
 
+
+
+
+
+
+
+
+
     eff = effc->NewEffect(0x59, 0);
+
     if (eff) {
         eff->lifeTime = 60;
         eff->param = level - 1;
+
+
         eff->temp[0].i = 1;
         sceVu0CopyVector(eff->posT, tpos);
         sceVu0CopyVector(eff->pos, tpos);
+
+
+
+
+
         if (c.c1) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
             static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c1), (ccClutChunk*)ccParticleAdrs(0xAF));
@@ -6361,14 +6417,28 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
     }
 
     for (i = 0; i < 2; i++) {
+
+
+
+
+
+
         eff = effc->NewEffect(0x5A, 0);
+
         if (eff) {
             eff->lifeTime = 60;
             eff->param = level - 1;
             eff->flags = i;
+
+
             eff->temp[0].i = 1;
             sceVu0CopyVector(eff->posT, tpos);
             sceVu0CopyVector(eff->pos, tpos);
+
+
+
+
+
             if (c.c2) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
                 static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c2), (ccClutChunk*)ccParticleAdrs(0xD9));
@@ -6377,14 +6447,28 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
     }
 
     for (i = 0; i < 4; i++) {
+
+
+
+
+
+
         eff = effc->NewEffect(0x5B, 0);
+
         if (eff) {
             eff->lifeTime = 60;
             eff->param = level - 1;
             eff->flags = i;
+
+
             eff->temp[0].i = 1;
             sceVu0CopyVector(eff->posT, tpos);
             sceVu0CopyVector(eff->pos, tpos);
+
+
+
+
+
             if (c.c3) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
                 static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c3), (ccClutChunk*)ccParticleAdrs(0xD2));
@@ -6392,7 +6476,12 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
         }
     }
 
+
+
     if (level >= 2) {
+
+
+
         gp = new ccParticleGenerator(
             &particleGeneratorTbl[level + 191],
             &skillTornadeSmokePFF1[level - 1],
@@ -6401,24 +6490,38 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
             0
         );
         sceVu0CopyVector(p, tpos);
+
+
+
         sceVu0CopyVector(gp->pos, p);
         gp->pTexMod = c.tx;
         startParticleGenerator(gp);
+
+
+
         if (atr & 0x40) {
+
             effSkillTornadeThunderPos(tpos, level);
-        }
-        else {
+
+
+
+        } else {
             p[0] = DEG2RAD(skillTornadeSmokePFF2[level - 1].rotate * 2);
             p[1] = 0.25f * particleGeneratorTbl[level + 191].pIV;
             p[2] = 0.75f * skillTornadeSmokePFF1[level - 1].force[2];
             p[3] = particleGeneratorTbl[level + 191].gRadius;
+
             effSkillTornadeObjectPos(tpos, p, atr, level);
         }
     }
 
+
+
+
     return eff;
 }
 
+#line 9512
 ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level)
 {
     ccEffect* eff;
@@ -6427,28 +6530,48 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
     sceVu0FVECTOR p;
     TornadeClut c;
 
+
+
     ccTransPosFW2LW(pos, tpos);
+
+
+
+
+
+
     switch (atr & 0xFC) {
     case 0x4:
         c.c1 = 0xB5;
         c.c2 = 0xDF;
         c.c3 = 0xD8;
+
+
         break;
+
     case 0x8:
         c.c1 = 0;
         c.c2 = 0;
         c.c3 = 0;
+
+
         break;
+
     case 0x10:
         c.c1 = 0xB0;
         c.c2 = 0xDA;
         c.c3 = 0xD3;
+
+
         break;
+
     case 0x20:
         c.c1 = 0xB2;
         c.c2 = 0xDC;
         c.c3 = 0xD5;
+
+
         break;
+
     case 0x40:
         c.c1 = 0xB1;
         c.c2 = 0xDB;
@@ -6456,13 +6579,30 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
         break;
     }
 
+
+
+
+
+
+
+
+
+
     eff = effc->NewEffect(0x59, 0);
+
     if (eff) {
         eff->lifeTime = 60;
         eff->param = level - 1;
+
+
         eff->temp[0].i = 1;
         sceVu0CopyVector(eff->pos, pos);
         sceVu0CopyVector(eff->posT, pos);
+
+
+
+
+
         sceVu0CopyVector(eff->offset, offset);
         if (c.c1) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
@@ -6471,15 +6611,29 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
     }
 
     for (i = 0; i < 2; i++) {
+
+
+
+
+
+
         eff = effc->NewEffect(0x5A, 0);
+
         if (eff) {
             eff->lifeTime = 60;
             eff->param = level - 1;
             eff->flags = i;
+
+
             eff->temp[0].i = 1;
             sceVu0CopyVector(eff->pos, pos);
             sceVu0CopyVector(eff->posT, pos);
+
+
+
+
             sceVu0CopyVector(eff->offset, offset);
+
             if (c.c2) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
                 static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c2), (ccClutChunk*)ccParticleAdrs(0xD9));
@@ -6488,15 +6642,29 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
     }
 
     for (i = 0; i < 4; i++) {
+
+
+
+
+
+
         eff = effc->NewEffect(0x5B, 0);
+
         if (eff) {
             eff->lifeTime = 60;
             eff->param = level - 1;
             eff->flags = i;
+
+
             eff->temp[0].i = 1;
             sceVu0CopyVector(eff->pos, pos);
             sceVu0CopyVector(eff->posT, pos);
+
+
+
+
             sceVu0CopyVector(eff->offset, offset);
+
             if (c.c3) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
                 static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c3), (ccClutChunk*)ccParticleAdrs(0xD2));
@@ -6504,18 +6672,47 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
         }
     }
 
+
+
+
     if (level >= 2) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (atr & 0x40) {
+
             effSkillTornadeThunderPos(pos, offset, level);
-        }
-        else {
+
+
+
+        } else {
             p[0] = DEG2RAD(skillTornadeSmokePFF2[level - 1].rotate * 2);
             p[1] = 0.25f * particleGeneratorTbl[level + 191].pIV;
             p[2] = 0.75f * skillTornadeSmokePFF1[level - 1].force[2];
             p[3] = particleGeneratorTbl[level + 191].gRadius;
+
             effSkillTornadeObjectPos(pos, offset, p, atr, level);
         }
     }
+
+
+
 
     return eff;
 }

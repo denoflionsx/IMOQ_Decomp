@@ -6170,11 +6170,13 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
     delete msgLayer;
 }
 
+#line 7208
 ccSpcChar* ccEvent::GetSpc(int code)
 {
     ccSpcChar* ch;
 
     ch = 0;
+
     if (code >= 0) {
         for (int i = 0; i < 5; i++) {
             if (code == ccSpcManager.registry[i].id) {
@@ -6182,10 +6184,8 @@ ccSpcChar* ccEvent::GetSpc(int code)
                 break;
             }
         }
-    }
-    else {
+    } else {
         int n;
-
         code = ccPartyManager.GetMemberID(n = -code);
         if (code >= 0) {
             for (int i = 0; i < 5; i++) {
@@ -6196,10 +6196,10 @@ ccSpcChar* ccEvent::GetSpc(int code)
             }
         }
     }
-
     return ch;
 }
 
+#line 7235
 ccEntryObj* ccEvent::GetNpc(int code)
 {
     ccEntryObj* ch;
@@ -6209,22 +6209,20 @@ ccEntryObj* ccEvent::GetNpc(int code)
 
     ch = g_entCtrl->npcHead;
     ret = 0;
+
+
     if (code == 29 || code == 158) {
         t = 0x10;
     }
-    else {
-        t = 8;
-    }
+    else { t = 8; }
 
     for (i = 0; i < g_entCtrl->npcNum; i++) {
         if ((t & ch->base->type) && code == ch->base->id) {
             ret = ch;
             break;
         }
-
         ch = ch->next;
     }
-
     return ret;
 }
 
@@ -6445,6 +6443,7 @@ int ccEvent::CheckOperate(int num, int flag)
     return ret;
 }
 
+#line 7475
 void ccEvent::AddOperate(int num, int except, int sf)
 {
     int m0;
@@ -6452,17 +6451,17 @@ void ccEvent::AddOperate(int num, int except, int sf)
 
     m0 = sf ? OPERATE_SF_FIRST : OPERATE_FIRST;
     m1 = sf ? OPERATE_SF_END : OPERATE_END;
+
     if (!except) {
         if (num < 0) {
+
             for (int i = m0; i < m1; i++) {
                 operate |= (1 << i);
             }
-        }
-        else {
+        } else {
             operate |= (1 << num);
         }
-    }
-    else {
+    } else {
         for (int i = m0; i < m1; i++) {
             if (num != i) {
                 operate |= (1 << i);
@@ -6471,6 +6470,7 @@ void ccEvent::AddOperate(int num, int except, int sf)
     }
 }
 
+#line 7498
 void ccEvent::DelOperate(int num, int except, int sf)
 {
     int m0;
@@ -6478,17 +6478,17 @@ void ccEvent::DelOperate(int num, int except, int sf)
 
     m0 = sf ? OPERATE_SF_FIRST : OPERATE_FIRST;
     m1 = sf ? OPERATE_SF_END : OPERATE_END;
+
     if (!except) {
         if (num < 0) {
+
             for (int i = m0; i < m1; i++) {
                 operate &= ~(1 << i);
             }
-        }
-        else {
+        } else {
             operate &= ~(1 << num);
         }
-    }
-    else {
+    } else {
         for (int i = m0; i < m1; i++) {
             if (num != i) {
                 operate &= ~(1 << i);
@@ -8096,9 +8096,12 @@ static void ccRegisterDifficultyEnemy()
     }
 }
 
+#line 9551
 static void ccRegisterRegularGimmick()
 {
+
     switch (game->area) {
+
     case 0:
         ccRegisterGimmick(0x10);
         return;
@@ -8154,8 +8157,10 @@ static void ccRegisterRegularGimmick()
         ccRegisterGimmick(0xF);
         ccRegisterGimmick(0x11);
         ccRegisterGimmick(0x13);
+
         ccRegisterGimmick(0x16);
         switch (worldman->GetDungeonType()) {
+
         case 0:
         case 4:
             ccRegisterGimmick(0x22);
@@ -8164,6 +8169,7 @@ static void ccRegisterRegularGimmick()
             ccRegisterGimmick(0xA);
             ccRegisterGimmick(0xC);
             break;
+
         case 1:
         case 5:
             ccRegisterGimmick(0x23);
@@ -8172,6 +8178,7 @@ static void ccRegisterRegularGimmick()
             ccRegisterGimmick(9);
             ccRegisterGimmick(0xC);
             break;
+
         case 2:
         case 6:
             ccRegisterGimmick(0x24);
@@ -8180,6 +8187,7 @@ static void ccRegisterRegularGimmick()
             ccRegisterGimmick(0xB);
             ccRegisterGimmick(0xC);
             break;
+
         case 3:
         case 7:
             ccRegisterGimmick(0x25);
@@ -8188,16 +8196,15 @@ static void ccRegisterRegularGimmick()
             ccRegisterGimmick(0xD);
             ccRegisterGimmick(0xE);
             break;
+
         case 8:
         case 9:
             ccRegisterGimmick(0x21);
             break;
         }
-
         if (worldman->timeSym != 0) {
             ccRegisterGimmick(0x2C);
-        }
-        else {
+        } else {
             switch (worldman->GetFieldAttrb()) {
             case 1:
                 ccRegisterGimmick(0x26);
@@ -8219,7 +8226,6 @@ static void ccRegisterRegularGimmick()
                 break;
             }
         }
-
         if (worldman->GetFieldType() == 4) {
             ccRegisterGimmick(0x14);
         }

@@ -1255,30 +1255,40 @@ static inline float Atan2(float y, float x)
     return atan2f(y, x);
 }
 
+#line 2203
 void ccPlayer::SetTargetDirc()
 {
     sceVu0FVECTOR tp;
 
+
     if (ccCheckTarget(targetChar)) {
         if (targetChar != this) {
+
             if (!targetChar->condition.dead) {
+
+
                 sceVu0CopyVector(tp, targetChar->pos);
+
+
+
                 dircTg = Atan2(tp[0] - pos[0], -1.0f * (tp[1] - pos[1]));
                 if (checkCameraType() != 1) {
                     dirc[2] = dircTg;
                 }
 
+
+
                 if (ai->manualSW == 1) {
                     ai->SetDircZ(RAD2DEG(dirc[2]));
                 }
+
             }
-            else {
-                targetChar = 0;
-            }
+            else { targetChar = 0; }
         }
     }
 }
 
+#line 2236
 void ccPlayer::SetTargetDist()
 {
     ccChar* tp;
@@ -1286,16 +1296,24 @@ void ccPlayer::SetTargetDist()
     sceVu0FVECTOR bp;
 
     tp = GetTargetChar();
+
     if (ccCheckTarget(tp)) {
         if (!tp->condition.dead) {
+
+
             sceVu0CopyVector(ap, pos);
             sceVu0CopyVector(bp, tp->pos);
             sceVu0SubVector(ap, bp, ap);
             ap[2] = 0.0f;
             ap[3] = 1.0f;
+
             distTg = sqrtf(sceVu0InnerProduct(ap, ap)) - tp->GetBaseParam()->width;
-        }
-        else {
+
+
+
+
+
+        } else {
             targetChar = 0;
         }
     }
@@ -1725,31 +1743,459 @@ void ccPlayer::CameraPosCalc()
 
 }
 
+#line 2899
 void ccPlayer::CameraPosSet()
 {
+
+
+
+
     if (!cameraFlag) {
         switch (activeCamPtr->type) {
+
+
+
+
+
+
         case 1:
             cameraSetEyeLevel(posEye, angle);
+
+
+
+
+
+
             if (checkCameraID() == 1) {
                 lostHeadFlag = 1;
                 dirc[2] = angle[2];
-            }
-            else {
+            } else {
                 lostHeadFlag = 0;
             }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             break;
+
         case 2:
             cameraSetManual(posView);
+
+
             lostHeadFlag = 0;
             break;
+
         default:
         case 3:
             cameraSetManual(posView);
+
+
             lostHeadFlag = 0;
             break;
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     cameraSet();
 }
@@ -2061,17 +2507,20 @@ void ccPlayer::DamageActuate(int dmg)
     }
 }
 
+#line 3934
 void ccPlayer::AttackCancel()
 {
+
+
     if (actNum == 15 || actNum == 16 || actNum == 25) {
+
         if (actNum == 25) { restraintSW = 0; }
-        else {
-            restraintSW = 1;
-        }
+        else { restraintSW = 1; }
 
         SetActNum(0);
         SetActNumOld(-1);
         armsEffectSW = 0;
+
         trajectorySW = 0;
         moveFlag = 0;
         runFlag = 0;

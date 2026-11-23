@@ -1422,6 +1422,7 @@ int viBufDelete(ViBuf* f)
     return 1;
 }
 
+#line 1857
 int viBufModifyPts(ViBuf* f, TimeStamp* new_ts)
 {
     TimeStamp* ts;
@@ -1432,6 +1433,7 @@ int viBufModifyPts(ViBuf* f, TimeStamp* new_ts)
     if (f->count_ts > 0) {
         while (loop) {
             ts = f->ts + rd;
+
             if (ts->len == 0 || new_ts->len == 0) {
                 break;
             }
@@ -1441,18 +1443,18 @@ int viBufModifyPts(ViBuf* f, TimeStamp* new_ts)
 
                 ts->pos = (ts->pos + len) % datasize;
                 ts->len -= len;
+
                 if (ts->len == 0) {
                     if (ts->pts >= 0) {
+
                         ts->pts = -1;
                         ts->dts = -1;
                         ts->pos = 0;
                         ts->len = 0;
                     }
-
                     f->count_ts = VB_MAX(f->count_ts - 1, 0);
                 }
-            }
-            else {
+            } else {
                 loop = 0;
             }
 
@@ -1956,6 +1958,7 @@ void audioDecReset(AudioDec* ad)
     ad->iopPausePos = 0;
 }
 
+#line 2588
 void audioDecBeginPut(AudioDec* ad, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1)
 {
     int len;
@@ -1965,17 +1968,22 @@ void audioDecBeginPut(AudioDec* ad, unsigned char** ptr0, int* len0, unsigned ch
         *len0 = AU_HDR_SIZE - ad->hdrCount;
         *ptr1 = ad->data;
         *len1 = ad->size;
+
         return;
     }
 
+
+
+
+
     len = ad->size - ad->count;
+
     if (ad->size - ad->put >= len) {
         *ptr0 = ad->data + ad->put;
         *len0 = len;
         *ptr1 = 0;
         *len1 = 0;
-    }
-    else {
+    } else {
         *ptr0 = ad->data + ad->put;
         *len0 = ad->size - ad->put;
         *ptr1 = ad->data;
@@ -2085,19 +2093,23 @@ int audioDecSendToIOP(AudioDec* ad)
     return count_sent;
 }
 
+#line 2741
 static void iopGetArea(int* pd0, int* d0, int* pd1, int* d1, AudioDec* ad, int pos)
 {
     int len;
 
     len = (pos + ad->iopBuffSize - ad->iopLastPos - 1024) % ad->iopBuffSize;
+
+
+
     len = (len / 1024) * 1024;
+
     if (ad->iopBuffSize - ad->iopLastPos >= len) {
         *pd0 = ad->iopBuff + ad->iopLastPos;
         *d0 = len;
         *pd1 = 0;
         *d1 = 0;
-    }
-    else {
+    } else {
         *pd0 = ad->iopBuff + ad->iopLastPos;
         *d0 = ad->iopBuffSize - ad->iopLastPos;
         *pd1 = ad->iopBuff;

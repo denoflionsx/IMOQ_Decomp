@@ -2427,49 +2427,63 @@ inline void SetUVOf(ccObj* o, float u, float v, int n)
     ObjSetUV(o, iu, iv, 0, n);
 }
 
+#line 2436
 void WORLD::DrawBG()
 {
     static float v = 0.0f;
     static float v2 = 1.0f;
+
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     ccMaterial* mat;
     static sceVu0FVECTOR rot2 = { 0.0f, 0.0f, 0.0f, 1.0f };
     static sceVu0FVECTOR rot3 = { 0.0f, 0.0f, 0.0f, 1.0f };
 
+
+
     BGPos[0] = ofs_x;
     BGPos[1] = ofs_y;
     BGPos[2] = 0.0f;
+
+
     if (isHacked == 2) {
         mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName[fieldType].p[bgNum], 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
+
         v += 0.003f;
         if (v > 1.0f) v -= 1.0f;
-    }
-    else {
+
+    } else {
         rot2[2] += 0.001f;
         if (rot2[2] > 3.14f) rot2[2] = -3.14f;
-
         rot3[2] -= 0.001f;
         if (rot3[2] < -3.14f) rot3[2] = 3.14f;
 
         mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName2[fieldType].p[bgNum], 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
+
         ccLayer::active = worldman->bgLayer[4];
         BG[4]->SetMatrix_PosRotZYX(BGPos, rot);
         BG[4]->Draw();
+
         v -= 0.003f;
         if (v < 0.0f) v += 1.0f;
     }
 
+
+
     ccLayer::active = worldman->bgLayer[0];
     BG[0]->SetMatrix_PosRotZYX(BGPos, rot);
     BG[0]->Draw();
+
     ccLayer::active = worldman->bgLayer[1];
     BG[1]->SetMatrix_PosRotZYX(BGPos, rot);
     BG[1]->Draw();
+
     ccLayer::active = worldman->bgLayer[2];
     BG[2]->SetMatrix_PosRotZYX(BGPos, rot2);
     BG[2]->Draw();
+
+
     if (fieldType == 6) {
         SetUVOf((ccObj*)BG[5]->objTbl[0], v, 0.0f, 2);
         BG[5]->SetMatrix_PosRotZYX(BGPos, rot3);
@@ -2479,7 +2493,13 @@ void WORLD::DrawBG()
     ccLayer::active = worldman->bgLayer[3];
     BG[3]->SetMatrix_PosRotZYX(BGPos, rot3);
     BG[3]->Draw();
+
+
+
+
     ccLayer::active = worldman->bgLayer[0];
+
+
 }
 
 static inline int WrapChip(int n)

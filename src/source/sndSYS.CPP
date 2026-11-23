@@ -322,16 +322,25 @@ static void main_loop(spointer iopMSINBuffAddr)
 
 }
 
+#line 484
 void ccSound::gameInterrupt()
 {
     if (ccSnd->stageParam == 2) {
+
         if (game->CheckSceneReplace()) {
             gameStart = 0;
         }
-    }
-    else {
+
+    } else {
         gameStart = 0;
     }
+
+
+
+
+
+
+
 }
 
 #line 506

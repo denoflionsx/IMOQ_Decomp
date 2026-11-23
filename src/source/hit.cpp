@@ -23,6 +23,7 @@ void initHitCheck()
     }
 }
 
+#line 42
 float ccLandHitCheck(float* pos, unsigned int mask)
 {
     struct SP {
@@ -36,13 +37,51 @@ float ccLandHitCheck(float* pos, unsigned int mask)
     SP* sp;
 
     sp = (SP*)ccSpadAlloc(sizeof(SP));
+
     ccTransPosW2M(sp->mp, pos);
+
+
     sceVu0CopyVector(sp->s, sp->mp);
     sceVu0CopyVector(sp->model, sp->mp);
+
+
     sp->s[2] += 105.0f;
     sp->model[2] -= 1000.0f;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     d = ccHitCheckLM2(sp->s, sp->model, mask);
     if (d == -1.0f) {
+
+
         sp->model[2] = sp->mp[2];
     }
 
@@ -50,18 +89,25 @@ float ccLandHitCheck(float* pos, unsigned int mask)
     case 0:
         resultZ = sp->model[2];
         break;
+
     case 2:
         resultZ = sp->model[2];
         break;
+
     case 1:
         if (!worldman->CheckEventArea()) {
+
             if (d == -1.0f) {
                 sceVu0CopyVector(sp->mesh, sp->mp);
                 sp->mesh[3] = 1.0f;
                 resultZ = sp->mesh[2] = ccSetGroundHeight(sp->mesh[0], sp->mesh[1]);
+
+
                 if (resultZ < 0.0f) {
+
                     resultZ = sp->mesh[2] = sp->mp[2];
                 }
+
 
                 sceVu0CopyVector(hitResultNearest.cp, sp->mesh);
                 ZERO_VECTOR(hitResultNearest.nv);
@@ -71,15 +117,18 @@ float ccLandHitCheck(float* pos, unsigned int mask)
                 hitResultNearest.face.attlibute = worldman->defSE | 0x20000F0F;
                 hitResult[0] = hitResultNearest;
                 hitResultNum = 1;
-            }
-            else {
+
+
+
+
+            } else {
                 resultZ = sp->model[2];
             }
-        }
-        else {
+        } else {
             resultZ = sp->model[2];
         }
         break;
+
     default:
         resultZ = sp->model[2];
         break;

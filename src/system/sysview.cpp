@@ -65,29 +65,46 @@ inline ulong ccScissor(ulong x0, ulong x1, ulong y0, ulong y1)
     return x0 | (x1 << 16) | (y0 << 32) | (y1 << 48);
 }
 
+#line 221
 void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, float ax, float ay)
 {
+
+
     this->cx = cx;
     this->cy = cy;
     this->x = x;
     this->y = y;
     this->w = w;
     this->h = h;
+
+
     x *= (float)ccSys->screenW / 512.0f;
     w *= (float)ccSys->screenW / 512.0f;
     cx *= (float)ccSys->screenW / 512.0f;
     y *= (float)ccSys->screenH / 384.0f;
     h *= (float)ccSys->screenH / 384.0f;
     cy *= (float)ccSys->screenH / 384.0f;
+
+
+
+
+
+
     *(ulong*)&scissor = ccScissor((ulong)(0.5f + x), (ulong)(0.5f + x + w) - 1, (ulong)(0.5f + y), (ulong)(0.5f + y + h) - 1);
+
+
     x += 2048.0f - ccSys->screenW / 2;
     y += 2048.0f - ccSys->screenH / 2;
     scx = x + cx;
     scy = y + cy;
+
+
     bboxClipMin[0] = (unsigned int)(0.5f + x);
     bboxClipMin[1] = (unsigned int)(0.5f + y);
     bboxClipMax[0] = (unsigned int)(0.5f + (x + w));
     bboxClipMax[1] = (unsigned int)(0.5f + (y + h));
+
+
     SetAspect(ax, ay);
 }
 

@@ -1454,13 +1454,42 @@ void ccEnemy::defaultThink()
 }
 
 // Overrides the action for range, conditions, damage, death
+#line 2711
 void ccEnemy::interruptThink()
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (targetFlag && actNum != 6 && targetDist > tParam->viewRange) {
+
+
+
         clearTarget();
+
         speed = 0.0f;
         setAct(0);
     }
+
 
     if (baseDist > tParam->area) {
         switch (actNum) {
@@ -1477,57 +1506,189 @@ void ccEnemy::interruptThink()
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (!madFlag) {
+
         if (mycon->charm || mycon->confusion) {
             madFlag = 1;
         }
     }
+
     else if (!mycon->charm && !mycon->confusion) {
         madFlag = 0;
+
         selectTarget();
     }
 
+
     if (madFlag) {
+
         selectTarget();
+
+
         if (targetPtr == this) {
+
             if (atkDellay > 0) atkDellay--;
 
+
+
             if (actNum == 1 || actNum == 3) {
+
+
+
                 if (!atkDellay) {
+
                     setAct(6);
                 }
             }
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (mycon->hold || mycon->paralysis || mycon->sleep) {
+
+
         speed = 0.0f;
     }
 
+
+
     if (mycon->paralysis || mycon->sleep || (mycon->hold && eventMng->puppetShow)) {
+
+
+
+
         if (actNum != 6 && actNum != 7 && actNum != 8 && actNum != 9) {
+
+
+
+
+
+
             clearTarget();
+
             setAct(0);
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (affectFlag) {
+
         switch (affectType) {
+
+
+
         case 1:
             if (HP > 0) {
+
+
+
                 if (base->level > 30) {
                     if (!damageCnt && affectParam[0] > 0 && actNum != 6 && actNum != 7) {
+
+
+
+
+
                         setAct(7);
                     }
+
                 }
+
                 else if (affectParam[0] > 0 && actNum != 6 && actNum != 7) {
+
+
+
+
                     setAct(7);
                 }
-            }
-            else {
+
+
+
+
+
+
+
+
+
+            } else {
                 setAct(8);
             }
             break;
+
+
+
         case 3:
             if (HP <= 0) {
                 setAct(8);
@@ -1538,9 +1699,38 @@ void ccEnemy::interruptThink()
         case 4:
         case 10:
             break;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         case 20:
             if (mycon->dead == 2) {
+
                 mycon->dead = 0;
+
                 setAct(0);
             }
             break;
@@ -1548,37 +1738,136 @@ void ccEnemy::interruptThink()
             break;
         }
 
+
         affectFlag = 0;
     }
+
+
+
+
+
+
+
+
+
 
     if (HP <= 0 && actNum < 8) {
         setAct(8);
     }
 
+
+
+
+
+
     switch (actNum) {
+
+
+
     case 8:
         if (!actCnt) {
+
             mycon->dead = 2;
+
+
             clearConditionEnemy();
         }
 
+
+
+
+
+
+
+
+
         if (actCnt > 90) {
             setAct(9);
+
+
+
             clearConditionEnemy();
+
+
+
             deleteCmnd(1);
+
+
+
+
+
+
             ccExpDistributor(base->level);
+
+
             fadeFlag = 2;
             fadeCnt = 30;
+
+
+
             saveData->AddEnemyKill(eneId);
+
             saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
         }
+
+
+
+
+
+
+
+
+
+
+
         break;
+
+
+
+
+
+
+
     case 9:
         if (actCnt > 30) {
+
             mycon->dead = 3;
         }
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 3131
@@ -2645,6 +2934,7 @@ void ccEnemy::actEscape(int escType, float escReduce)
 }
 
 // Escape for raceId 0
+#line 4930
 void ccEnemy::actEscapeX()
 {
     float crisisDirc;
@@ -2654,30 +2944,73 @@ void ccEnemy::actEscapeX()
     float escapeParam;
     float lp;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (actCnt > 60) {
+
         if (selectAttack()) {
             setAct(6);
+
 #pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
+        } else {
             setAct(5);
         }
 
         return;
     }
 
+
+
+
+
+
+
+
+
+
 #pragma stale_hascall(0, 1)
     escapeParam = 1.1f + ccRandF(0.2f);
+
+
     crisisParam = 10.0f * crisisRate;
     crisisParam = escapeParam * (crisisParam * crisisParam) / 100.0f;
     crisisSpeed = maxSpd + maxSpd * crisisParam;
+
+
+
+
+
+
+
+
     crisisDirc = ccPiLimit(3.1415927f + targetDirc);
+
     if (crisisRate < 0.4f) {
+
         lp = 1.2566371f * (1.0f - crisisRate) + ccRandF(0.31415927f);
+
         if ((eneRand >> 1) & 1) lp *= -1.0f;
     } else if (crisisRate < 0.8f) {
+
         lp = 1.2566371f * crisisRate;
+
         if (!((eneRand >> 1) & 1)) lp *= -1.0f;
     }
     else {
@@ -2685,7 +3018,47 @@ void ccEnemy::actEscapeX()
     }
 
     crisisDirc = ccPiLimit(crisisDirc + lp);
+
+
+
+
+
+
+
+
+
+
+
+
     crisisRaise = 0.2f;
+
+
+
+
+
+
 #pragma stale_hascall(0, 1)
     actMove(crisisDirc, crisisRaise, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

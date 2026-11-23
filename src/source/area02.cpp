@@ -392,18 +392,19 @@ void EVENTAREA02::DrawObj2()
 {
     int i;
 
+
     objTexGrp2->LockBlt();
+
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 3) {
             if (i == 2) { modelArray[i]->DrawWithOutFog(); }
-            else {
-                modelArray[i]->Draw();
-            }
+            else { modelArray[i]->Draw(); }
         }
     }
 
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
 #line 487

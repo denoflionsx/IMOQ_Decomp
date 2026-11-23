@@ -204,6 +204,7 @@ int FIELD::CheckArea(int x, int y, int x2, int y2)
     return 0;
 }
 
+#line 366
 int FIELD::CheckAreaHeight(int x, int y, int w, int h)
 {
     int i;
@@ -215,16 +216,21 @@ int FIELD::CheckAreaHeight(int x, int y, int w, int h)
         for (i = x * 2; i < (x + w) * 2; i++) {
             for (k = 0; k < 4; k++) {
                 if (quad[i][j].pos[k][2] > max) max = quad[i][j].pos[k][2];
-
                 if (quad[i][j].pos[k][2] < min) min = quad[i][j].pos[k][2];
             }
         }
     }
 
-    if (max - min > 64.0f) {
-        return 1;
-    }
 
+
+
+
+
+
+
+
+
+    if (max - min > 64.0f) { return 1; }
     return 0;
 }
 

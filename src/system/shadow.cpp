@@ -1069,34 +1069,90 @@ static inline void PrependShadowPacket(ccDrawPacketCtrl* ctrl, sceDmaTag* tag, u
 
 ccShadowPacket* ccShadowPacket::root;
 
+#line 2724
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
 {
     gss_Packet* pk;
     short h;
     short tbw0;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     pk = (gss_Packet*)layer->packetCtrl.GetWork(sizeof(gss_Packet));
-    if (!pk) {
-        return;
-    }
+
+    if (!pk) { return; }
 
     PrependShadowPacket(&layer->packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000009);
+
+
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
+
+
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x51000008;
+
+
+
     h = 1 << th;
     tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) / 64;
+
+
     ((ulong*)&pk->gif0.g0Tag)[1] = 0xEEEEEEEEEEEEEEEE;
     ((ulong*)&pk->gif0.g0Tag)[0] = 0x8007 | ((ulong)0x10000000 << 32);
+
+
+
+
+
+
+
+
     if (type == 2 || type == 3) {
+
         *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24);
     }
-    else {
-        *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)0xFF000000 << 32);
-    }
+    else { *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)0xFF000000 << 32); }
 
     pk->gif0.g0.framea = 0x4D;
     *(ulong*)&pk->gif0.g0.zbuf = (slong)(zbp0 / 32) | (0x30000000 | ((slong)1 << 32));
@@ -1111,6 +1167,7 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     pk->gif0.g0.rgbaqa = 1;
     *(ulong*)&pk->gif0.g0.test = 0x70000;
     pk->gif0.g0.testa = 0x48;
+
 }
 
 static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int flag, unsigned int mask)
@@ -1324,6 +1381,7 @@ void ccShadowPacket::TransShadowTex(int flag)
     }
 }
 
+#line 3386
 void ccShadowPacket::FillShadowBuff(unsigned char alpha)
 {
     fsb_Packet* pk;
@@ -1335,26 +1393,114 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     int i;
     short tbw0;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     pk = (fsb_Packet*)layer.packetCtrl.GetWork(sizeof(fsb_Packet) + sizeof(fsb_Gif00_Sprite));
-    if (!pk) {
-        return;
-    }
+    if (!pk) { return; }
 
     PrependShadowPacket(&layer.packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000012);
+
+
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
+
+
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x51000011;
+
+
+
+
+
+
+
+
     w = 1 << buffTw;
     h = 1 << buffTh;
     tw = buffTw;
     th = buffTh;
     tbw0 = w < 64 ? 1 : w >> 6;
     tbp0 = buffAdrs;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     ((ulong*)&pk->gif0.f1Tag)[1] = 0xEEEEEEEEEEEEEEEE;
     ((ulong*)&pk->gif0.f1Tag)[0] = 0x8010 | ((ulong)0x118B4000 << 32);
+
+
+
+
+
+
+
+
     pk->gif0.f1.framea = 0x4D;
     pk->gif0.f1.zbufa = 0x4F;
     pk->gif0.f1.xyoffseta = 0x19;
@@ -1367,6 +1513,8 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     pk->gif0.f1.testa = 0x48;
     pk->gif0.f1.alphaa = 0x43;
     pk->gif0.f1.rgbaqa = 1;
+
+
     *(ulong*)&pk->gif0.f1.frame = SCE_GS_SET_FRAME(tbp0 >> 5, tbw0, 0, 0);
     *(ulong*)&pk->gif0.f1.zbuf = SCE_GS_SET_ZBUF(0, 0x30, 1);
     *(ulong*)&pk->gif0.f1.xyoffset = SCE_GS_SET_XYOFFSET(0, 0);
@@ -1376,9 +1524,18 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     *(ulong*)&pk->gif0.f1.texa = SCE_GS_SET_TEXA(alpha, 1, 0);
     *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
     *(ulong*)&pk->gif0.f1.tex1 = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0);
+
+
+
+
+
     *(ulong*)&pk->gif0.f1.test = SCE_GS_SET_TEST(1, 5, alpha, 0, 0, 0, 1, 1);
+
+
     *(ulong*)&pk->gif0.f1.alpha = alphaBlendTbl[0];
     *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0x3F800000);
+
+
     for (i = 0; i < 1; i++) {
         pk->gif0.f1.sp[i].uv0a = 3;
         pk->gif0.f1.sp[i].xyz0a = 0xD;
@@ -1389,6 +1546,7 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
         *(ulong*)&pk->gif0.f1.sp[i].uv0 = SCE_GS_SET_UV(0, 0);
         *(ulong*)&pk->gif0.f1.sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
     }
+
 }
 
 void ccShadowPacket::SetShadowPacket()

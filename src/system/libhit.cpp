@@ -243,13 +243,14 @@ void ccCharHit::HitDisable()
     }
 }
 
+#line 381
 void ccCharHit::SetHitSW(int sw)
 {
+
+
     if (hitSW != sw) {
         if (sw) { HitEnable(); }
-        else {
-            HitDisable();
-        }
+        else { HitDisable(); }
     }
 }
 
@@ -369,19 +370,28 @@ void ccModelHit::HitEnable(int t)
 
 }
 
+#line 779
 void ccModelHit::HitDisable()
 {
     ccModelHit* pp;
 
     if (hitSW == 1) {
+
+
+
+
+
+
         age = 0;
+
         hitSW = 0;
+
         pp = ccModelHitTop;
+
         if (pp == this) {
             ccModelHitTop = next;
             if (!next) { ccModelHitTail = 0; }
-        }
-        else {
+        } else {
             while (pp->next != this) {
                 pp = pp->next;
             }
@@ -391,11 +401,21 @@ void ccModelHit::HitDisable()
         }
 
         next = 0;
+
         ccModelHitEntryNum--;
+
+
         age = 0;
     }
+
+
+
+
+
+
 }
 
+#line 852
 void ccModelHit::MultiplexEntryCheck()
 {
     int i;
@@ -403,11 +423,12 @@ void ccModelHit::MultiplexEntryCheck()
 
     i = 0;
     pp = ccModelHitTop;
+
+
     while (pp) {
         if (sn == pp->sn) {
             ccHalt();
-        }
-        else {
+        } else {
             pp = pp->next;
             i++;
         }

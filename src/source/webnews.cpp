@@ -586,6 +586,7 @@ void Web_control::WriteList()
     TimeAlphaCurDraw(0, csr + 3, 0, 0);
 }
 
+#line 728
 void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
 {
     int TmpAlpha;
@@ -594,38 +595,48 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
     int Sw;
     ccMask* TempMask;
 
+
     if (MaskData) TempMask = MaskData;
     else TempMask = mask;
+
+
     if ((Sw = ccSys->GetFrameRate()) == 2) {
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
-    }
-    else {
+    } else {
         TmpAlpha = (ccSys->count * 5) % 0xA0;
         tp0 = 0x50;
         tp1 = 0xA0;
     }
+
 
     if (TmpAlpha >= tp0) {
         TmpAlpha = tp1 - TmpAlpha;
     }
 
     if (Modeflg) {
+
+
+
         TempMask->SetAlpha((int)(48.0f + TmpAlpha));
         TempMask->SetTexPos(0, 0, 1);
         TempMask->SetSize(13, 10);
     }
     else {
+
+
+
         TempMask->SetAlpha((int)(48.0f + TmpAlpha));
         TempMask->SetTexPos(13, 0, 1);
         TempMask->SetSize(14, 11);
     }
-
     TempMask->SetPos(x, y);
     TempMask->MakePacket(0, 1);
     TempMask->SendPacket();
+
     TempMask->SetAlpha(0x80);
+
 }
 
 void Web_control::SetLength()

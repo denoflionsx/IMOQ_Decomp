@@ -926,18 +926,16 @@ static inline EVENTAREA_INFO* FindEventAreaInfo(int field)
     return 0;
 }
 
+#line 846
 int WORLD_MAN::IsProtectArea()
 {
     EVENTAREA_INFO* info;
 
     info = FindEventAreaInfo(eventAreaNumber);
+
     if (eventAreaNumber == 0) { return 0; }
-
     if (!info) { return 0; }
-
-    if (info->protect[1] == 0) {
-        return 0;
-    }
+    if (info->protect[1] == 0) { return 0; }
 
     return 1;
 }
@@ -1597,15 +1595,20 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     dungeonRoomNum = dungeonData[wordparam->dungeonSize].roomMax;
 }
 
+#line 1585
 void WORLD_MAN::SetGenerateCode(int w0, int w1, int w2)
 {
     SimGenerateCode(w0, w1, w2);
+
+
+
+
+
+
     if (wordparam->fieldType != 4) { game->ChangeArea(1, eventAreaNumber); }
     else {
         if (eventAreaNumber == 0) { game->ChangeArea(2, 0); }
-        else {
-            game->ChangeScene(2, -2, eventAreaNumber, 0, 0, 0);
-        }
+        else { game->ChangeScene(2, -2, eventAreaNumber, 0, 0, 0); }
     }
 }
 
@@ -1809,17 +1812,20 @@ void WORLD_MAN::DeleteEvent()
 
 }
 
+#line 1873
 void WORLD_MAN::SetDungeonTexClut()
 {
     int flag;
     EVENTAREA_INFO* info;
 
     flag = 2;
+
+
     texType = 0;
     clutType = flag;
-    if (eventAreaNumber == 120) {
-        return;
-    }
+
+
+    if (eventAreaNumber == 120) { return; }
 
     if (eventAreaNumber) {
         info = FindEventAreaInfo(eventAreaNumber);
@@ -1828,7 +1834,6 @@ void WORLD_MAN::SetDungeonTexClut()
     else {
         flag = 0;
     }
-
     switch (game->GetServer()) {
     case 0:
         switch (fieldtype) {
@@ -1878,6 +1883,10 @@ void WORLD_MAN::SetDungeonTexClut()
         case 4:
             clutType = 3;
             break;
+
+
+
+
         case 7:
             clutType = 3;
             break;
@@ -2016,6 +2025,8 @@ void WORLD_MAN::SetDungeonTexClut()
         }
         break;
     }
+
+
 }
 
 void WORLD_MAN::GO(int f)
@@ -2730,8 +2741,11 @@ void WORLD_MAN::SetStartPos(float* pos)
     }
 }
 
+#line 2994
 void WORLD_MAN::EntryGimmick()
 {
+
+
     switch (flag) {
     case 1:
         if (game->GetField() == 0) {
@@ -2740,8 +2754,8 @@ void WORLD_MAN::EntryGimmick()
                 world->SetMagicCircle();
                 world->SetSpecialObj();
             }
-        }
-        else {
+
+        } else {
             if (eventAreaFlag == 0) {
                 if (entryFlag[0] == 0) {
                     world->SetFood();
@@ -2750,14 +2764,21 @@ void WORLD_MAN::EntryGimmick()
                 }
             }
         }
+
         break;
+
+
+
+
+
     case 2:
         if (entryFlag[game->GetDungeon() + 1] == 0) {
             dungeon[game->GetDungeon()]->SetItemBox();
+
+
             if (volumeNum != 2 || game->GetField() != 27) {
                 dungeon[game->GetDungeon()]->SetMagicCircle();
             }
-
             dungeon[game->GetDungeon()]->SetIDOL();
             entryFlag[game->GetDungeon() + 1] = 1;
         }
@@ -2765,6 +2786,8 @@ void WORLD_MAN::EntryGimmick()
         dungeon[game->GetDungeon()]->EntryBreakObject();
         break;
     }
+
+
 }
 
 #line 3045
@@ -3425,6 +3448,10 @@ int WORLD_MAN::GetWordParamID(char* str)
 
 
 
+
+
+
+
         res = &top[i];
 
         if (strcmp(res->word, str) == 0) {
@@ -3523,6 +3550,7 @@ int WORLD_MAN::GetFieldAttrb()
 int WORLD_MAN::GetFood()
 {
     switch (flag) {
+
     case 1:
         switch (fieldtype) {
         case 0:
@@ -3530,7 +3558,6 @@ int WORLD_MAN::GetFood()
 
         case 1:
             return 0x18;
-
 
         case 2:
             return 0x19;

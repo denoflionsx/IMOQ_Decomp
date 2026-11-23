@@ -552,6 +552,7 @@ void ccInitRegisterGimmick()
     ccRegisterGimmickNum = 0;
 }
 
+#line 1328
 void ccRegisterGimmick(int lid)
 {
     ccEntry* ent;
@@ -559,14 +560,19 @@ void ccRegisterGimmick(int lid)
 
     ent = &gimmickTbl[lid].entry;
     ent->exist = 1;
+
+
+
+
+
+
     for (i = 0; i < ccRegisterGimmickNum; i++) {
-        if (lid == ccRegisterGimmickTbl[i]) {
-            return;
-        }
+        if (lid == ccRegisterGimmickTbl[i]) { return; }
     }
 
     ccRegisterGimmickTbl[ccRegisterGimmickNum] = lid;
     ccRegisterGimmickNum++;
+
 }
 
 int ccRegisterNpcTbl[16];
@@ -589,6 +595,7 @@ void ccInitRegisterNpc()
     ccRegisterNpcNum = 0;
 }
 
+#line 1388
 void ccRegisterNpc(int lid)
 {
     ccEntry* ent;
@@ -596,14 +603,18 @@ void ccRegisterNpc(int lid)
 
     ent = &npcTbl[lid].entry;
     ent->exist = 1;
+
+
+
+
+
     for (i = 0; i < ccRegisterNpcNum; i++) {
-        if (lid == ccRegisterNpcTbl[i]) {
-            return;
-        }
+        if (lid == ccRegisterNpcTbl[i]) { return; }
     }
 
     ccRegisterNpcTbl[ccRegisterNpcNum] = lid;
     ccRegisterNpcNum++;
+
 }
 
 class ccEntryClutName {
@@ -1373,6 +1384,7 @@ void ccEntryCtrl::restoreEntry()
     }
 }
 
+#line 2755
 ccEntryObj* ccEntryCtrl::entryEnemy(ccEntryParam* param)
 {
     ccEntryObj* lenPre;
@@ -1380,22 +1392,33 @@ ccEntryObj* ccEntryCtrl::entryEnemy(ccEntryParam* param)
     ccEntry* entT;
     int eneId;
 
+
     eneId = param->id;
+
     entT = &enemyTbl[eneId].entry;
+
+
     entT->ep = param;
+
     lenNow = (ccEntryObj*)entT->func(entT);
+
     initObject(lenNow);
+
+
+
     lenPre = enFoot;
     if (lenPre == 0) {
+
         enHead = lenNow;
     }
-    else {
-        lenPre->next = lenNow;
-    }
+    else { lenPre->next = lenNow; }
 
     lenNow->pre = lenPre;
     lenNow->next = 0;
+
     enFoot = lenNow;
+
+
     enNum++;
     return lenNow;
 }
@@ -1573,6 +1596,7 @@ void ccEntryCtrl::deleteAllMagicCircle()
     }
 }
 
+#line 3151
 ccEntryObj* ccEntryCtrl::entryGimmick(ccEntryParam* param)
 {
     ccEntryObj* lgimPre;
@@ -1580,22 +1604,34 @@ ccEntryObj* ccEntryCtrl::entryGimmick(ccEntryParam* param)
     ccEntry* entT;
     int gimId;
 
+
     gimId = param->id;
+
     entT = &gimmickTbl[gimId].entry;
+
+
     entT->ep = param;
+
     lgimNow = (ccEntryObj*)entT->func(entT);
+
     initObject(lgimNow);
+
+
+
     lgimPre = gimFoot;
+
     if (lgimPre == 0) {
+
         gimHead = lgimNow;
     }
-    else {
-        lgimPre->next = lgimNow;
-    }
+    else { lgimPre->next = lgimNow; }
 
     lgimNow->pre = lgimPre;
     lgimNow->next = 0;
+
     gimFoot = lgimNow;
+
+
     gimNum++;
     return lgimNow;
 }
@@ -1666,6 +1702,7 @@ void ccEntryCtrl::deleteAllGimmick()
     }
 }
 
+#line 3336
 ccEntryObj* ccEntryCtrl::entryNpc(ccEntryParam* param)
 {
     ccEntryObj* lnpcPre;
@@ -1673,22 +1710,34 @@ ccEntryObj* ccEntryCtrl::entryNpc(ccEntryParam* param)
     ccEntry* entT;
     int npcId;
 
+
     npcId = param->id;
+
     entT = &npcTbl[npcId].entry;
+
+
     entT->ep = param;
+
     lnpcNow = (ccEntryObj*)entT->func(entT);
+
     initObject(lnpcNow);
+
+
+
     lnpcPre = npcFoot;
+
     if (lnpcPre == 0) {
+
         npcHead = lnpcNow;
     }
-    else {
-        lnpcPre->next = lnpcNow;
-    }
+    else { lnpcPre->next = lnpcNow; }
 
     lnpcNow->pre = lnpcPre;
     lnpcNow->next = 0;
+
     npcFoot = lnpcNow;
+
+
     npcNum++;
     return lnpcNow;
 }

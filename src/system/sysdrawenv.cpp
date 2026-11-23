@@ -112,9 +112,12 @@ void ccDrawEnv::SetAmbient(unsigned int amb)
     SetAmbient(ambient);
 }
 
+#line 160
 unsigned int ccDrawEnv::GetAmbient()
 {
     return (unsigned int)(255.0f * lightColor[3][0]) + ((unsigned int)(255.0f * lightColor[3][1]) << 8) + ((unsigned int)(255.0f * lightColor[3][2]) << 16);
+
+
 }
 
 #line 166
@@ -138,6 +141,7 @@ void ccDrawEnv::ResetFogBlend()
     blendRate = 0.0f;
 }
 
+#line 196
 void ccDrawEnv::SetFog(float fogNear, float fogFar, float fogMin, float fogMax, unsigned int color)
 {
     float fMin;
@@ -147,10 +151,18 @@ void ccDrawEnv::SetFog(float fogNear, float fogFar, float fogMin, float fogMax, 
     this->fogFar = fogFar;
     nearRate = fogMin;
     farRate = fogMax;
+
     fMin = 2.55f * (100.0f - fogMax);
     fMax = 2.55f * (100.0f - fogMin);
+
+
+
+
+
+
     fogA = (fMin - fMax) / (fogFar - fogNear);
     fogB = fMax - fogNear * (fMin - fMax) / (fogFar - fogNear);
+
     this->fMin = fMin;
     this->fMax = fMax;
     fogColor = color & 0xFFFFFF;
