@@ -7560,6 +7560,16 @@ and `Len` on one line (+0x3c, then +0x44) and keeps the length clamp with its
 guard (+0x44, then +0x58). All twenty-one retail row addresses match, and
 function attributes are unchanged. Relative source-line spacing still differs;
 only line-table sections change.
+`Acces_control::~Acces_control` writes each delete and pointer reset in a
+one-line guard, as `DelData` does: retail has one row per member from +0x20 to
++0x98, then the closing brace at +0x100. `Acces_control::AddWallList` zeroes
+both counters on one line (+0x1c) and pairs each `push_back` with its
+`WallNumber` update, as `Web_control` does for its HTML list (+0xd0, +0x118,
++0x164 and +0x1b0). `Acces_control::ListMove` uses the same one-line cancel
+reset, clamp guard and nested scroll tests as `Web_control::MoveCur` (rows at
++0x14, +0x12c, +0x238/+0x250 and +0x26c/+0x284). All eight, seventeen and
+twenty-six retail row addresses match. Relative source-line spacing still
+differs; only line-table sections change.
 `ccAnm::HitEnable()` keeps the direct hit-enable calls with compact
 guards, combining the object-model and model-hit null checks. All 12 retail
 row addresses match, preserving index traversal and zero-type hit enabling.

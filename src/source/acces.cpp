@@ -130,30 +130,11 @@ Acces_control::Acces_control()
 
 Acces_control::~Acces_control()
 {
-    if (PhantomAnm) {
-        delete[] PhantomAnm;
-        PhantomAnm = 0;
-    }
-
-    if (kanji) {
-        delete[] kanji;
-        kanji = 0;
-    }
-
-    if (mask) {
-        delete mask;
-        mask = 0;
-    }
-
-    if (scrmask) {
-        delete scrmask;
-        scrmask = 0;
-    }
-
-    if (ScrLayer) {
-        delete ScrLayer;
-        ScrLayer = 0;
-    }
+    if (PhantomAnm) { delete[] PhantomAnm; PhantomAnm = 0; }
+    if (kanji) { delete[] kanji; kanji = 0; }
+    if (mask) { delete mask; mask = 0; }
+    if (scrmask) { delete scrmask; scrmask = 0; }
+    if (ScrLayer) { delete ScrLayer; ScrLayer = 0; }
 }
 
 void Acces_control::ResetData()
@@ -210,8 +191,7 @@ void Acces_control::AddWallList()
     int checkListNo;
     int ListNo;
 
-    checkListNo = 0;
-    ListNo = 0;
+    checkListNo = 0; ListNo = 0;
     for (;;) {
         if (strncmp(WallTbl[checkListNo].title, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) {
             break;
@@ -220,8 +200,7 @@ void Acces_control::AddWallList()
         if (checkListNo != ORIGINAL_WALL_1 && checkListNo != ORIGINAL_WALL_2 && checkListNo != ORIGINAL_WALL_3) {
             Flg = WallOn(saveData, ListNo);
             if (Flg) {
-                wallList.push_back(&WallTbl[checkListNo]);
-                WallNumber = wallList.size();
+                wallList.push_back(&WallTbl[checkListNo]); WallNumber = wallList.size();
             }
 
             ListNo++;
@@ -230,12 +209,9 @@ void Acces_control::AddWallList()
         checkListNo++;
     }
 
-    wallList.push_back(&WallTbl[ORIGINAL_WALL_1]);
-    WallNumber = wallList.size();
-    wallList.push_back(&WallTbl[ORIGINAL_WALL_2]);
-    WallNumber = wallList.size();
-    wallList.push_back(&WallTbl[ORIGINAL_WALL_3]);
-    WallNumber = wallList.size();
+    wallList.push_back(&WallTbl[ORIGINAL_WALL_1]); WallNumber = wallList.size();
+    wallList.push_back(&WallTbl[ORIGINAL_WALL_2]); WallNumber = wallList.size();
+    wallList.push_back(&WallTbl[ORIGINAL_WALL_3]); WallNumber = wallList.size();
 }
 
 void Acces_control::WallList()
@@ -488,10 +464,7 @@ void Acces_control::ListMove()
     int Listremit;
 
     SW = 0;
-    if (ccSys->pad[0].push & saveData->assignPADcancel) {
-        pushflg = 0;
-        pushcnt = 0;
-    }
+    if (ccSys->pad[0].push & saveData->assignPADcancel) { pushflg = 0; pushcnt = 0; }
 
     if (KeyRepeat(0x1000)) {
         ccSeOn(6);
@@ -500,9 +473,7 @@ void Acces_control::ListMove()
         if (listNO < 0) {
             listNO = WallNumber - 1;
             MinMax = listNO - Numremit + 1;
-            if (MinMax < 0) {
-                MinMax = 0;
-            }
+            if (MinMax < 0) { MinMax = 0; }
         }
     }
     else if (KeyRepeat(0x4000)) {
@@ -516,11 +487,11 @@ void Acces_control::ListMove()
     }
 
     Listremit = WallNumber - (MinMax + Numremit);
-    if (shiftRemit < listNO - MinMax && SW == 1 && Listremit > 0) {
-        MinMax++;
+    if (shiftRemit < listNO - MinMax) {
+        if (SW == 1 && Listremit > 0) { MinMax++; }
     }
 
-    if (SW == 2 && MinMax > 0 && listNO - UpRemit < MinMax) {
-        MinMax--;
+    if (SW == 2 && MinMax > 0) {
+        if (listNO - UpRemit < MinMax) { MinMax--; }
     }
 }
