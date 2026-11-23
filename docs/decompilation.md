@@ -7732,6 +7732,16 @@ header, retaining the separate NUL check and all increments inside the body.
 All 21 retail row addresses match, preserving the five recognized color codes,
 ordinary character counting and scan bounds. Relative source-line spacing still
 differs; native sections and type-order metrics remain unchanged.
+`ccStrRangeCopy` likewise initializes its output index in a `for` header with
+an empty increment: retail's row at +0xc covers the store and the branch to the
+loop test. It writes each copied byte with its index increment on one line
+(+0x28 and +0xa0). All twenty retail row addresses match.
+`ccBBSMsgObj::Init` adds the terminator byte to `buffsize` before the
+allocation: retail's row at +0x4c ends after the `+ 1`, and the `new[]` call
+starts its own row at +0x78. It clears the sentence table with the file's
+two-line loop (+0xac, +0xb8). All twenty-five retail row addresses match, and
+`buffsize` keeps its DWARF record. Relative source-line spacing still differs;
+only line-table sections change.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base

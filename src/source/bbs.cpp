@@ -59,14 +59,12 @@ static int ccStrRangeCopy(char* pDst, const char* pSrc, int nbegin, int nsize)
     i = 0; // UNUSED: for DWARF
     nstart = nbegin * 2;
     nlast = nstart + nsize * 2;
-    buffindex = 0;
-    while (nstart < nlast) {
+    for (buffindex = 0; nstart < nlast;) {
         if (!pSrc[nstart]) {
             break;
         }
 
-        pDst[buffindex] = pSrc[nstart];
-        buffindex++;
+        pDst[buffindex] = pSrc[nstart]; buffindex++;
         if (pSrc[nstart] == '#' && nstart < nlast - 1) {
             switch (pSrc[nstart + 1]) {
             case 'R':
@@ -74,8 +72,7 @@ static int ccStrRangeCopy(char* pDst, const char* pSrc, int nbegin, int nsize)
             case 'B':
             case 'Y':
             case 'W':
-                pDst[buffindex] = pSrc[nstart + 1];
-                buffindex++;
+                pDst[buffindex] = pSrc[nstart + 1]; buffindex++;
                 nstart += 2;
                 nlast += 2;
                 break;
@@ -978,13 +975,12 @@ void ccBBSMsgObj::Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, in
         m_MaxMsgTbl = 10;
     }
 
-    buffsize = strlen(m_msgList->transname) + strlen("Author: ");
-    m_lpTransName = new char[buffsize + 1];
+    buffsize = strlen(m_msgList->transname) + strlen("Author: ") + 1;
+    m_lpTransName = new char[buffsize];
     strcpy(m_lpTransName, "Author: ");
     strcat(m_lpTransName, m_msgList->transname);
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < 128; i++)
         m_sentenceTbl[i] = 0;
-    }
 
     m_sentenceTbl[0] = m_msgList->title;
     m_sentenceTbl[1] = m_lpTransName;
