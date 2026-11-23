@@ -89,9 +89,7 @@ EVENTAREA07::~EVENTAREA07()
 {
     int i;
 
-    for (i = 0; i < 25; i++) {
-        delete cloud[i];
-    }
+    for (i = 0; i < 25; i++) delete cloud[i];
 
     delete lensflare;
 }
@@ -199,12 +197,8 @@ void EVENTAREA07::ChangeBlock(int block)
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
         objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
         floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
-        if (game->areaPrev == 2) {
-            dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker02", 0);
-        }
-        else {
-            dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
-        }
+        if (game->areaPrev == 2) dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker02");
+        else dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker01");
 
         dmy->pos[3] = dmy->rot[2];
         worldman->SetStartPos(dmy->pos);

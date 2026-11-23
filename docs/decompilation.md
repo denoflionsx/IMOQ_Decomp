@@ -5777,6 +5777,14 @@ first arm's call, and the second arm's own row at +0x650. Written with
 statement on the `else` line and drops the row at +0x650. All 80 retail row
 addresses match; only line-table sections change.
 
+`EVENTAREA07::~EVENTAREA07` uses the same one-line cloud loop before its
+lens-flare delete: retail rows at the loop (+0x30) and the flare delete
+(+0x64), with none at +0x3c or +0x54. All five retail row addresses match.
+`EVENTAREA07::ChangeBlock` selects its start marker the same way as
+`EVENTAREA06::EVENTAREA06`, through `GetChunk` in both arms, which keeps the
+second arm's row at +0x634. All 133 retail row addresses match; only line-table
+sections change.
+
 `ccBossEffLaserRain2::~ccBossEffLaserRain2` uses two-line single-statement
 branches for array or single laser-storage deletion. All ten retail row
 addresses match, preserving the preceding cleanup, both delete forms and base
