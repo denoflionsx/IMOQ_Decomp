@@ -7246,6 +7246,33 @@ retail row addresses match.
 since retail constructs them under one row (none at +0x30 or +0x44), and writes both
 clearing loops as two-line single-statement `for`s (no rows at +0xf8 or +0x1f4). All 28
 retail row addresses match.
+`ccBoss03::SetupLaserShock` keeps its action guard's return on the guard line (no row at
++0x6c) and writes the suffix-to-index tests as two-line single-statement `else if`
+branches, so no jump has a row of its own (+0xe4 through +0x29c). The final `else` stays
+braced, because retail starts a row at its closing brace, where the branches join
+(+0x2ac). All 44 retail row addresses match.
+`ccBoss03::OnThinkNeutral` writes the explode-all order loop as a two-line
+single-statement `for` (no row at its step, +0x110) and the laser-or-drop choice as a
+two-line single-statement `if`/`else` (no row at +0x490). All 56 retail row addresses
+match.
+`ccBoss03::OnThinkEscape` sets the new heading before copying it into the first action
+angle, as retail's row at the copy (+0xac) shows, and writes both heading wraps and the
+alternating heading as two-line single-statement branches (no rows at +0xf4, +0x184 or
++0x1d8). All 36 retail row addresses match.
+`ccBoss03::OnThinkLeafDrop` keeps the post-incremented action count in `proccess` and the
+leaf count's remainder in `ln` before testing them, because retail starts rows at both
+stores and both tests (+0x84 and +0x90, +0x38c and +0x3a8). Every sixth leaf's action
+change and the fifth leaf's target choice form a two-line single-statement `if` and an
+`else if` (no row at +0x3d8), and the laser-or-drop choice is a two-line single-statement
+`if`/`else` (none at +0x344). All 40 retail row addresses match.
+`ccBoss03Leaf::ccBoss03Leaf` clears the blink scale lanes in one chained assignment and
+the blink transparency in the next statement, as retail's row at +0x5a4 shows. It sets the
+after-image start scales in one chain and the end scales on one line (row at +0x610, none
+at +0x614 through +0x624). All 39 retail row addresses match.
+`ccBoss03LeafExplode::Draw` keeps both alpha clamps' actions on their guard lines (no rows
+at +0x70, +0x74, +0x94, +0x1d8, +0x1dc or +0x1fc) and returns `m_stExp.alpha ? 0 : 1`,
+since retail has no rows at either result (+0x2d0 and +0x2dc). All 30 retail row
+addresses match.
 `LENSFLARE::Draw` combines the flag and camera-angle early-return guards,
 preserving short-circuit evaluation. All 43 retail row addresses match; native
 bytes, relocations and symbol attributes remain unchanged. The compiler renumbers

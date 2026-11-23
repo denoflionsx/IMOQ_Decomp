@@ -592,9 +592,7 @@ void ccBoss03::SetupLaserShock()
     int i;
     int li;
 
-    if (actNum != 25) {
-        return;
-    }
+    if (actNum != 25) return;
 
     anm->GetSubstAdrs("OBJ_ex31les*", &res);
     for (i = 0; i < res.num; i++) {
@@ -603,42 +601,30 @@ void ccBoss03::SetupLaserShock()
         len = strlen(idx->name);
         c = idx->name + (len - 2);
 
-        if (c[0] == '0' && c[1] == '0') {
+        if (c[0] == '0' && c[1] == '0')
             index = 0;
-        }
-        else if (c[0] == '0' && c[1] == '5') {
+        else if (c[0] == '0' && c[1] == '5')
             index = 1;
-        }
-        else if (c[0] == '1' && c[1] == '0') {
+        else if (c[0] == '1' && c[1] == '0')
             index = 2;
-        }
-        else if (c[0] == '1' && c[1] == '5') {
+        else if (c[0] == '1' && c[1] == '5')
             index = 3;
-        }
-        else if (c[0] == '2' && c[1] == '0') {
+        else if (c[0] == '2' && c[1] == '0')
             index = 4;
-        }
-        else if (c[0] == '2' && c[1] == '5') {
+        else if (c[0] == '2' && c[1] == '5')
             index = 5;
-        }
-        else if (c[0] == '3' && c[1] == '0') {
+        else if (c[0] == '3' && c[1] == '0')
             index = 6;
-        }
-        else if (c[0] == '3' && c[1] == '5') {
+        else if (c[0] == '3' && c[1] == '5')
             index = 7;
-        }
-        else if (c[0] == '4' && c[1] == '0') {
+        else if (c[0] == '4' && c[1] == '0')
             index = 8;
-        }
-        else if (c[0] == '4' && c[1] == '5') {
+        else if (c[0] == '4' && c[1] == '5')
             index = 9;
-        }
-        else if (c[0] == '5' && c[1] == '0') {
+        else if (c[0] == '5' && c[1] == '0')
             index = 10;
-        }
-        else if (c[0] == '5' && c[1] == '5') {
+        else if (c[0] == '5' && c[1] == '5')
             index = 11;
-        }
         else {
             index = -1;
         }
@@ -1279,9 +1265,8 @@ void ccBoss03::OnThinkNeutral()
             ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
             int i;
 
-            for (i = 0; i < 12; i++) {
+            for (i = 0; i < 12; i++)
                 leaf[i].Order(27);
-            }
         }
 
         return;
@@ -1328,12 +1313,10 @@ void ccBoss03::OnThinkNeutral()
 
     if (m_bReserveLeafDrop) {
         if (CountDroppedLeaves(this) == 12) {
-            if (GetPP() > GetMaxPP() >> 2) {
+            if (GetPP() > GetMaxPP() >> 2)
                 m_breserveLaser = 1;
-            }
-            else {
+            else
                 m_bReserveLeafDrop = 1;
-            }
 
             ChangeAction(26, 3, 4);
             return;
@@ -1749,33 +1732,28 @@ void ccBoss03::OnThinkEscape()
     }
 
     if (cnt == 0) {
-        actDirc[0] = moveDirc = centerDirc + ccRandF(3.1415927f);
+        moveDirc = centerDirc + ccRandF(3.1415927f);
+        actDirc[0] = moveDirc;
         actDirc[2] = moveDirc;
-        if (!(moveDirc <= 3.1415927f)) {
+        if (!(moveDirc <= 3.1415927f))
             moveDirc -= 6.2831855f;
-        }
-        else if (moveDirc < -3.1415927f) {
+        else if (moveDirc < -3.1415927f)
             moveDirc += 6.2831855f;
-        }
 
         sceVu0CopyVector(actPos, pos);
     }
 
     if ((cnt & 0x1F) == 0x1F) {
         actProccess ^= 1;
-        if (actProccess) {
+        if (actProccess)
             d = 0.5235988f + actDirc[2];
-        }
-        else {
+        else
             d = actDirc[2] - 0.5235988f;
-        }
 
-        if (!(d <= 3.1415927f)) {
+        if (!(d <= 3.1415927f))
             d -= 6.2831855f;
-        }
-        else if (d < -3.1415927f) {
+        else if (d < -3.1415927f)
             d += 6.2831855f;
-        }
 
         actDirc[0] = d;
     }
@@ -1834,7 +1812,6 @@ void ccBoss03::OnThinkLeafDrop()
 {
     int proccess;
 
-    proccess = 0; // UNUSED: for DWARF
 #pragma stale_hascall(0, 1)
     SpdUp(10.0f, 10.0f);
     m_bDropping = 1;
@@ -1842,7 +1819,8 @@ void ccBoss03::OnThinkLeafDrop()
     if (stop || condition.hold) {
         moveSpd = 0.0f;
         ZERO_VECTOR(moveVector);
-        if (actProccess++ > 60) {
+        proccess = actProccess++;
+        if (proccess > 60) {
             ChangeAction(4, 3, 4);
             return;
         }
@@ -1865,28 +1843,23 @@ void ccBoss03::OnThinkLeafDrop()
         int num;
         int ln;
 
-        ln = 0; // UNUSED: for DWARF
         m_actCnt = 0;
         if ((num = EntryLeaf(24)) == -1) {
             m_actCnt = 0;
             m_bNoLeaf = 1;
-            if (GetPP() > GetMaxPP() >> 2) {
+            if (GetPP() > GetMaxPP() >> 2)
                 m_breserveLaser = 1;
-            }
-            else {
+            else
                 m_bReserveLeafDrop = 1;
-            }
 
             ChangeAction(0, 3, 4);
             return;
         }
 
-        if (abs(num % 6) == 0) {
+        ln = abs(num % 6);
+        if (ln == 0)
             ChangeAction(4, 3, 4);
-            return;
-        }
-
-        if (num == 5) {
+        else if (num == 5) {
             int skillID[3] = { 0x9D, 0x9E, 0xA0 };
 
             targetChar = SelectTarget(3, 999999.0f);
@@ -2223,7 +2196,8 @@ ccBoss03Leaf::ccBoss03Leaf()
     m_blinkInterval = 0;
     m_bExplode = 0;
     m_charge = 0;
-    m_animateBlink.m_transparency = m_animateBlink.m_scale[0] = m_animateBlink.m_scale[1] = m_animateBlink.m_scale[2] = 0.0f;
+    m_animateBlink.m_scale[0] = m_animateBlink.m_scale[1] = m_animateBlink.m_scale[2] = 0.0f;
+    m_animateBlink.m_transparency = 0.0f;
     m_bDrop = 0;
     {
         ENTRYAFTERIMAGE_T* eai = &m_eai;
@@ -2232,10 +2206,8 @@ ccBoss03Leaf::ccBoss03Leaf()
         eai->transparency = 0.5f;
         eai->transSpd = -1.0f / 60.0f;
         eai->colorAlpha = 100.0f;
-        eai->es[0] = eai->ss[0] = eai->ss[1] = eai->ss[2] = eai->ss[3] = 1.0f;
-        eai->es[1] = 4.0f;
-        eai->es[2] = 2.0f;
-        eai->es[3] = 1.0f;
+        eai->ss[0] = eai->ss[1] = eai->ss[2] = eai->ss[3] = 1.0f;
+        eai->es[0] = 1.0f; eai->es[1] = 4.0f; eai->es[2] = 2.0f; eai->es[3] = 1.0f;
         eai->scaleTime = 30.0f;
     }
 
@@ -2811,12 +2783,8 @@ int ccBoss03LeafExplode::Draw()
         m_stEff.alpha += m_stEff.alphaSpd;
     }
 
-    if (!(m_stEff.alpha <= 1.0f)) {
-        m_stEff.alpha = 1.0f;
-    }
-    else if (m_stEff.alpha < 0.0f) {
-        m_stEff.alpha = 0.0f;
-    }
+    if (!(m_stEff.alpha <= 1.0f)) m_stEff.alpha = 1.0f;
+    else if (m_stEff.alpha < 0.0f) m_stEff.alpha = 0.0f;
 
     sceVu0UnitMatrix(mat);
     sceVu0CopyVector(vec, pos);
@@ -2834,12 +2802,8 @@ int ccBoss03LeafExplode::Draw()
         m_stExp.alpha += m_stExp.alphaSpd;
     }
 
-    if (!(m_stExp.alpha <= 1.0f)) {
-        m_stExp.alpha = 1.0f;
-    }
-    else if (m_stExp.alpha < 0.0f) {
-        m_stExp.alpha = 0.0f;
-    }
+    if (!(m_stExp.alpha <= 1.0f)) m_stExp.alpha = 1.0f;
+    else if (m_stExp.alpha < 0.0f) m_stExp.alpha = 0.0f;
 
     mat[0][0] = mat[1][1] = mat[2][2] = m_stExp.scale;
     m_exp->SetTransMatrix(pos);
@@ -2847,11 +2811,7 @@ int ccBoss03LeafExplode::Draw()
     SetFrameMatrix(m_exp, mat);
     SetFrameTransparency(m_exp, m_stExp.alpha);
     m_exp->Draw(1.0f);
-    if (m_stExp.alpha) {
-        return 0;
-    }
-
-    return 1;
+    return m_stExp.alpha ? 0 : 1;
 }
 
 void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
