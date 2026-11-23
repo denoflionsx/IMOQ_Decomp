@@ -3865,11 +3865,15 @@ returning that local. Only debug sections change. All 63 compiler-only
 functions, instructions, data, function attributes, and other debug
 comparison metrics remain unchanged.
 
-`ccAnimateObject::AnimateScale` retains all 26 retail row addresses
-with a short completion guard. One extra row remains at the end-scale pointer
-setup. All 195 compiler-only functions remain exact, and only debug sections
-change. Instructions, data, function attributes, and aggregate debug
-comparison metrics remain unchanged.
+`ccAnimateObject::AnimateScale` reproduces all 26 retail row addresses
+with a short completion guard and both scale-pointer assignments on one source
+line. A separate end-scale pointer assignment adds a row at `+0x30`.
+All 195 compiler-only functions remain exact; only debug sections change.
+Instructions, data, relocations and function attributes remain unchanged.
+Type-entry subsequence and full-definition exact-position counts each increase
+by one, while the full-definition subsequence decreases by one. Type-entry
+exact positions, variable-owned type order and declaration mappings remain
+unchanged. Relative source-line spacing still differs.
 
 `ccMagicCircleElement::Draw` reproduces all 35 retail row addresses
 with the scale load and speed addition in separate statements, matching the

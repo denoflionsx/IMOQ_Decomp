@@ -329,8 +329,7 @@ int ccAnimateObject::AnimateScale()
     int i;
 
     if (m_scaleFlag) {
-        ss = m_startScale;
-        es = m_endScale;
+        ss = m_startScale; es = m_endScale;
         sceVu0CopyVector(s, m_scale);
         sceVu0AddVector(s, s, m_scaleSpd);
         for (i = 0; i < 3; i++) {
