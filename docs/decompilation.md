@@ -8079,6 +8079,19 @@ reference-name difference. Relative source-line spacing remains different.
 chained assignments, as `ccGimBox::ccGimBox` does: retail has no rows at the
 member stores, offsets 0xd8, 0x158 and 0x244. All thirty-seven retail row
 addresses match.
+
+`ccGimEtc::ctrlFountain` clears and restores both transparencies with chained
+assignments, with no rows at 0x1a0 or 0x9a4, and keeps each yaw wrap on its
+guard's line, with no rows at 0x3ec or 0x760. The idle spring test nests its
+random draw under the zero-count test, which gives the draw its own retail row
+at 0x44c, and starts the spring with the class's `SetSpring` inline, with no
+rows at 0x480 or 0x498. The open-box test keeps its frame range in one
+condition and nests the four-frame cadence, as retail's rows at 0xaf4 and
+0xb10 show. The bounce and running-spring updates are in the file-local
+`Bounce` and `StepSpring` inlines; the names are ours. Retail covers the bounce
+with one row from 0xd48 and the spring step with one row from 0xed4, with none
+at 0xd64 through 0xe80 or 0xef4 through 0xf60. All 174 retail row addresses
+match.
 `ccRotate` likewise keeps both angle-wrap assignments with their guards,
 while preserving its sign-dependent branch structure and reference parameter.
 All nine retail row addresses match; relative source-line spacing remains

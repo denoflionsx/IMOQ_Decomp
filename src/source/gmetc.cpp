@@ -371,6 +371,30 @@ inline void SetFarDown(ccOmniLight* l, float e)
     l->farDownEnd2 = e * e;
 }
 
+static inline void Bounce(ccGimEtc* e)
+{
+    e->bounceDeg[0] += (ccRandS() & 0xFF) + 0x345;
+    e->scale0[0] = 1.2f + 0.22f * cosf(DEG2RAD(e->bounceDeg[0]));
+    e->bounceDeg[1] += (ccRandS() & 0xFF) + 0x456;
+    e->scale0[1] = 1.1f + 0.23f * cosf(DEG2RAD(e->bounceDeg[1]));
+    e->bounceDeg[2] += (ccRandS() & 0xFF) + 0x234;
+    e->scale0[2] = 1.0f + 0.12f * sinf(DEG2RAD(e->bounceDeg[2]));
+    e->bounceDeg[3] += (ccRandS() & 0x7F) + 0x456;
+    e->bounceOfs = 20.0f * sinf(DEG2RAD(e->bounceDeg[3]));
+}
+
+static inline void StepSpring(ccGimEtc* e)
+{
+    if (e->springCnt < 0.01f) {
+        e->springCnt = 0.0f;
+    }
+    else {
+        e->springCnt -= e->springDec;
+        e->scale1[0] = 1.0f + e->springZoom * e->springCnt * cosf(1.5707964f + 6.2831855f * e->springCnt);
+        e->scale1[2] = 1.0f + e->springZoom * e->springCnt * sinf(6.2831855f * e->springCnt);
+    }
+}
+
 unsigned char ccGimEtc::ctrlFountain()
 {
     int i;
@@ -407,8 +431,7 @@ unsigned char ccGimEtc::ctrlFountain()
     case 2:
         switch (actCnt++) {
         case 0:
-            transparency = 0.0f;
-            setTransparency = 0.0f;
+            setTransparency = transparency = 0.0f;
             fadeFlag = 1;
             fadeCnt = 10;
             dirc[2] = DEG2RAD(RAD2DEG(plDirc) + 0x7FFF + 1);
@@ -441,9 +464,7 @@ unsigned char ccGimEtc::ctrlFountain()
         radCnt += 0.0349065848f;
         ccSetDist(&pos[2], 150.0f + 230.0f * sinf(2.0f * radCnt), 0.1f);
         dirc[2] += 0.6f * sinf(radCnt);
-        if (dirc[2] > 3.1415927f) {
-            dirc[2] -= 6.2831855f;
-        }
+        if (dirc[2] > 3.1415927f) { dirc[2] -= 6.2831855f; }
         break;
     case 3:
         switch (actCnt++) {
@@ -452,10 +473,10 @@ unsigned char ccGimEtc::ctrlFountain()
             break;
         }
 
-        if (!springCnt && !(ccRand() & 7)) {
-            springCnt = (ccRand() + 1) & 3;
-            springZoom = 0.2f / springCnt;
-            springDec = springCnt / 60.0f;
+        if (!springCnt) {
+            if (!(ccRand() & 7)) {
+                SetSpring((ccRand() + 1) & 3, 0.2f, 60.0f);
+            }
         }
 
 #pragma stale_hascall(0, 0, 1)
@@ -502,9 +523,7 @@ unsigned char ccGimEtc::ctrlFountain()
 
         if (actCnt < 31) {
             dirc[2] += 0.418879032f;
-            if (dirc[2] > 3.1415927f) {
-                dirc[2] -= 6.2831855f;
-            }
+            if (dirc[2] > 3.1415927f) { dirc[2] -= 6.2831855f; }
         }
 
         if (actCnt == 80) {
@@ -552,8 +571,7 @@ unsigned char ccGimEtc::ctrlFountain()
             SetSpring(3.0f, 0.9f, 180.0f);
             break;
         case 30:
-            transparency = 1.0f;
-            setTransparency = 1.0f;
+            setTransparency = transparency = 1.0f;
             fadeFlag = 2;
             fadeCnt = 60;
             SetSpring(7.0f, 0.7f, 90.0f);
@@ -578,8 +596,10 @@ unsigned char ccGimEtc::ctrlFountain()
             ccSetDist(&scale0[2], 0.0f, 0.12f);
         }
 
-        if (actCnt > 5 && actCnt < 60 && (actCnt & 3) == 2) {
-            effOpenBox(pos);
+        if (actCnt > 5 && actCnt < 60) {
+            if ((actCnt & 3) == 2) {
+                effOpenBox(pos);
+            }
         }
         break;
     case 11:
@@ -615,26 +635,12 @@ unsigned char ccGimEtc::ctrlFountain()
 
     vpos[2] += windowOfs;
     if (bounceCnt) {
-        bounceDeg[0] += (ccRandS() & 0xFF) + 0x345;
-        scale0[0] = 1.2f + 0.22f * cosf(DEG2RAD(bounceDeg[0]));
-        bounceDeg[1] += (ccRandS() & 0xFF) + 0x456;
-        scale0[1] = 1.1f + 0.23f * cosf(DEG2RAD(bounceDeg[1]));
-        bounceDeg[2] += (ccRandS() & 0xFF) + 0x234;
-        scale0[2] = 1.0f + 0.12f * sinf(DEG2RAD(bounceDeg[2]));
-        bounceDeg[3] += (ccRandS() & 0x7F) + 0x456;
-        bounceOfs = 20.0f * sinf(DEG2RAD(bounceDeg[3]));
+        Bounce(this);
         vpos[2] += bounceOfs;
     }
 
     if (springCnt) {
-        if (springCnt < 0.01f) {
-            springCnt = 0.0f;
-        }
-        else {
-            springCnt -= springDec;
-            scale1[0] = 1.0f + springZoom * springCnt * cosf(1.5707964f + 6.2831855f * springCnt);
-            scale1[2] = 1.0f + springZoom * springCnt * sinf(6.2831855f * springCnt);
-        }
+        StepSpring(this);
     }
 
     scale[0] = scale0[0] * scale1[0];
