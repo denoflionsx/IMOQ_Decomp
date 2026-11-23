@@ -128,6 +128,7 @@ Acces_control::Acces_control()
     wallProccess = 0;
 }
 
+#line 133
 Acces_control::~Acces_control()
 {
     if (PhantomAnm) { delete[] PhantomAnm; PhantomAnm = 0; }
@@ -137,6 +138,7 @@ Acces_control::~Acces_control()
     if (ScrLayer) { delete ScrLayer; ScrLayer = 0; }
 }
 
+#line 146
 void Acces_control::ResetData()
 {
     pushflg = 0;

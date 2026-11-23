@@ -825,6 +825,7 @@ ccOpening_Control::ccOpening_Control()
     Init();
 }
 
+#line 1002
 ccOpening_Control::~ccOpening_Control()
 {
     Delete();
@@ -1223,6 +1224,7 @@ void ccOpening_Control::SwitchCur(int cur)
     }
 }
 
+#line 1440
 void ccOpening_Control::EndDataLoad()
 {
     m_Transparency_ico = 1.0f;

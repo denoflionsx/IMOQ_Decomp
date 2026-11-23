@@ -371,6 +371,7 @@ void ccStream::DecodeSetupSection()
     }
 }
 
+#line 727
 void ccStream::Decode_Setup()
 {
 }
@@ -2191,6 +2192,7 @@ void ccStream::Decode_Frame()
     frameEnd = readBuff->ReadU32() - 1;
 }
 
+#line 4159
 unsigned int ccStream::DecodeF_Top()
 {
     unsigned int frame;
@@ -3506,11 +3508,13 @@ void ccAnm::SetAnm(ccStream* ccsc, char* name, unsigned int chgframe)
     SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), chgframe);
 }
 
+#line 5936
 void ccAnm::SetLightEnv(ccAnmOption opt)
 {
     optFlag = (optFlag & ~1) | (opt & 1);
 }
 
+#line 5944
 void ccAnm::GetSubstAdrs(const char* name, ccSubstSearchResult* result)
 {
     ccSearchChunkName tmp;
@@ -3561,6 +3565,7 @@ void ccAnm::HitEnable()
     }
 }
 
+#line 5995
 void ccAnm::HitEnable(int type)
 {
     for (int i = 0; i < anmChunk->indexNum; i++) {
@@ -3592,6 +3597,7 @@ void ccAnm::HitDisable()
     }
 }
 
+#line 6024
 void ccAnm::SetHitMatrix()
 {
     int i;
@@ -3753,6 +3759,7 @@ void ccAnm::Draw()
     ccDrawEnv::active->localLightGrp = 0;
 }
 
+#line 6232
 void ccAnm::GetAmbient(float* amb)
 {
     amb[0] = (float)(anmChunk->ambient & 0xFF) / 255.0f;
@@ -3760,6 +3767,7 @@ void ccAnm::GetAmbient(float* amb)
     amb[2] = (float)((anmChunk->ambient >> 16) & 0xFF) / 255.0f;
 }
 
+#line 6245
 void ccAnm::SetShadowSw(int sw)
 {
     int i;
@@ -3778,6 +3786,7 @@ static inline void SetEffectFog(ccEffObj* object, int sw)
     object->eff.SetPrim(FogPrim(object->eff.GetPrim(), sw));
 }
 
+#line 6256
 void ccAnm::SetFogSw(int sw)
 {
     int i;
@@ -3794,6 +3803,7 @@ void ccAnm::SetFogSw(int sw)
     }
 }
 
+#line 6275
 void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     for (int i = 0; i < anmChunk->indexNum; i++) {
@@ -3821,6 +3831,7 @@ inline void ccModel::SetBlendType(int type)
     }
 }
 
+#line 6292
 void ccAnm::SetBlendType(unsigned char type)
 {
     int i;
@@ -3836,6 +3847,7 @@ void ccAnm::SetBlendType(unsigned char type)
     }
 }
 
+#line 6310
 void ccAnm::ChangeClut(ccClutChunk* clut1, ccClutChunk* clut2)
 {
     int i;
@@ -3852,6 +3864,7 @@ void ccAnm::ChangeClut(ccClutChunk* clut1, ccClutChunk* clut2)
     }
 }
 
+#line 6402
 void ccAnm::SetUV(int u, int v, ccMaterialChunk* check, int mask)
 {
     int i;

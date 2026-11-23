@@ -710,6 +710,7 @@ int ccMcard::CheckPort(int portNum, int slot)
     return 4;
 }
 
+#line 1181
 void ccMcard::errorCheck(int, int)
 {
 }

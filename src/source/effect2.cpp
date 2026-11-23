@@ -176,6 +176,7 @@ static ccParticleForceFieldParam effElementFFTbl[22] = {
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 1.0f, 1.0f } },
 };
 
+#line 836
 ccEffectElementManager::ccEffectElementManager()
 {
     for (int i = 0; i < 1024; i++)
@@ -292,6 +293,7 @@ int ccAnimateObject::AnimateFade()
     return 1;
 }
 
+#line 1931
 void ccAnimateObject::SetScaleAnm(float ss, float es, float time)
 {
     sceVu0FVECTOR vs, ve;
@@ -610,6 +612,7 @@ ccFallElement::~ccFallElement()
     delete[] m_elements;
 }
 
+#line 963
 inline void ccMoveElement::Main()
 {
 }
@@ -1637,6 +1640,7 @@ ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int leve
     }
 }
 
+#line 4121
 ccDarkUpheavalMngrElement::~ccDarkUpheavalMngrElement()
 {
 }
@@ -2352,6 +2356,7 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
     return eff;
 }
 
+#line 5059
 void ccTreeUpheavalMngrElement::_SetupLevel3()
 {
 }
@@ -2386,6 +2391,7 @@ void ccTreeUpheavalMngrElement::_SetupLevel4()
     gp->pauseFlag = 1;
 }
 
+#line 5113
 ccSoilUpheavalMngrElement::~ccSoilUpheavalMngrElement()
 {
 }
@@ -2706,6 +2712,7 @@ ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
     }
 }
 
+#line 5530
 ccWaterSummonsElement::~ccWaterSummonsElement()
 {
     if (m_elements) { delete[] m_elements; }
@@ -2814,6 +2821,7 @@ ccThunderSummonsElement::ccThunderSummonsElement(ccSkill* skillPtr, int level)
     _Init();
 }
 
+#line 5731
 ccThunderSummonsElement::~ccThunderSummonsElement()
 {
 }
@@ -3154,6 +3162,7 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
     m_smokeGenerateSEOne = 0;
 }
 
+#line 6591
 ccDarkSummonsElement::~ccDarkSummonsElement()
 {
     delete m_darkBall;
@@ -3574,6 +3583,7 @@ ccSoilSummonsElement::ccSoilSummonsElement(ccSkill* skillPtr, int level)
     }
 }
 
+#line 7085
 ccSoilSummonsElement::~ccSoilSummonsElement()
 {
     delete[] m_elements;
@@ -4398,6 +4408,7 @@ ccMagicCircleElement::ccMagicCircleElement(int attr)
     m_scaleLimit = 1.0f;
 }
 
+#line 8027
 ccMagicCircleElement::~ccMagicCircleElement()
 {
     delete m_cmpCircle;
@@ -4453,6 +4464,7 @@ void ccMagicCircleElement::Draw()
     }
 }
 
+#line 8088
 ccLightBallElement::~ccLightBallElement()
 {
     if (m_gpBall) {
@@ -4461,6 +4473,7 @@ ccLightBallElement::~ccLightBallElement()
     }
 }
 
+#line 1059
 inline void ccLightBallElement::Draw()
 {
 }
@@ -4505,6 +4518,7 @@ ccDarkHandElement::ccDarkHandElement()
     ZERO_VECTOR(m_offset);
 }
 
+#line 8138
 ccDarkHandElement::~ccDarkHandElement()
 {
     delete m_hand;
@@ -4674,6 +4688,7 @@ void ccFireElement::Draw()
     if (m_kasaRot > 3.1415927f) { m_kasaRot -= 6.2831855f; }
 }
 
+#line 8386
 ccNeedleElement::ccNeedleElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -4715,6 +4730,7 @@ ccStarElement::ccStarElement()
     m_gpTail->pauseFlag = 1;
 }
 
+#line 8433
 ccStarElement::~ccStarElement()
 {
     if (ccCheckParticleGenerator(m_gpTail)) {
@@ -4740,6 +4756,7 @@ void ccStarElement::Draw()
     m_dirc[1] = rot;
 }
 
+#line 8456
 ccRockElement::ccRockElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -4772,6 +4789,7 @@ ccDarkElement::ccDarkElement()
     }
 }
 
+#line 8489
 ccDarkElement::~ccDarkElement()
 {
     delete m_cmpDark;
@@ -4918,6 +4936,7 @@ ccIceElement::ccIceElement(int type)
     m_cmpIce = new ccClump(ccsc, nameTbl[type]);
 }
 
+#line 8690
 ccIceElement::~ccIceElement()
 {
     delete m_cmpIce;
@@ -5218,6 +5237,7 @@ ccFireBallElement::~ccFireBallElement()
     delete m_anmBall;
 }
 
+#line 9105
 void ccFireBallElement::Draw()
 {
     ccAnm* anm = m_anmBall;
@@ -5245,6 +5265,7 @@ ccPlasmaBallElement::~ccPlasmaBallElement()
     delete m_anmBall;
 }
 
+#line 9151
 void ccPlasmaBallElement::Draw()
 {
     ccAnm* anm = m_anmBall;
@@ -5360,6 +5381,7 @@ ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
     m_scale[0] = m_scale[1] = m_scale[2] = 2.0f;
 }
 
+#line 9283
 ccTreeUpheavalElement::~ccTreeUpheavalElement()
 {
 }
@@ -5438,6 +5460,7 @@ ccBlantchElement::ccBlantchElement()
     m_cmpTree = new ccClump(ccsc, name[abs(ccRand() & 3)]);
 }
 
+#line 9372
 ccBlantchElement::~ccBlantchElement()
 {
     delete m_cmpTree;
@@ -5452,6 +5475,7 @@ void ccBlantchElement::Draw()
     tree->Draw();
 }
 
+#line 9387
 ccDarkBatElement::ccDarkBatElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -5530,6 +5554,7 @@ ccExplodeElement::ccExplodeElement(int attr)
     }
 }
 
+#line 9702
 ccExplodeElement::~ccExplodeElement()
 {
     delete m_anm;
@@ -5600,6 +5625,7 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     m_energy.scaleX = m_energy.scaleY = 5.0f;
 }
 
+#line 9788
 ccEnergyGrowElement::~ccEnergyGrowElement()
 {
     delete[] m_energyTbl;
@@ -5782,6 +5808,7 @@ ccBubbleElement::ccBubbleElement()
     SetScaleAnm(0.0f, 10.0f, 8.0f);
 }
 
+#line 9947
 ccBubbleElement::~ccBubbleElement()
 {
     delete m_bubble;
@@ -6344,6 +6371,7 @@ void ccThunderBoltElement::UnitPoint()
     }
 }
 
+#line 10720
 void ccThunderBoltElement::SetBreakPoint()
 {
     int i;
@@ -6450,6 +6478,7 @@ void ccThunderBoltElement::Draw()
     }
 }
 
+#line 10912
 ccResistantShieldElement::~ccResistantShieldElement()
 {
     delete m_anmShield;

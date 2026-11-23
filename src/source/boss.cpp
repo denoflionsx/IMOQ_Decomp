@@ -89,6 +89,7 @@ ccBossAfterImageManager::ccBossAfterImageManager()
         afterImgs[i].SetManager(this);
 }
 
+#line 1118
 ccBossAfterImageManager::~ccBossAfterImageManager()
 {
     Release();
@@ -135,12 +136,14 @@ ccBossAfterImageEx* ccBossAfterImageManager::EntryAfterImageAnm(ccAnm* a, ENTRYA
     return img;
 }
 
+#line 1176
 void ccBossAfterImageManager::Release()
 {
     maxAfterImgs = 0;
     bInitialized = 0;
 }
 
+#line 1253
 ccBossAfterImageEx::ccBossAfterImageEx()
 {
     m_bDrawing = 0;
@@ -190,6 +193,7 @@ void ccBossAfterImageEx::Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_
     SetMatrix_PosRotZYXScale(p, d, m_scale);
 }
 
+#line 1307
 void ccBossAfterImageEx::Release()
 {
     m_bDrawing = 0;
@@ -751,6 +755,7 @@ void ccBoss::ChangeAction(short n, short forbid, int af)
     }
 }
 
+#line 2127
 void ccBoss::PreDrawAnm()
 {
     anmStatus = anm->AnimateForward();
@@ -878,6 +883,7 @@ void ccBoss::Draw()
     worldman->SetActiveLayer(0);
 }
 
+#line 2311
 void ccBoss::DrawParts(ccAnm* pa, int cf)
 {
     worldman->SetActiveLayer(1);
@@ -894,6 +900,7 @@ void ccBoss::DrawParts(ccAnm* pa, int cf)
     worldman->SetActiveLayer(0);
 }
 
+#line 2328
 void ccBoss::DrawPartsClump(ccClump* pa)
 {
     worldman->SetActiveLayer(1);
@@ -901,6 +908,7 @@ void ccBoss::DrawPartsClump(ccClump* pa)
     worldman->SetActiveLayer(0);
 }
 
+#line 2339
 void ccBoss::SpdUp(float ms, float rate)
 {
     if (moveSpd < ms) {
@@ -931,6 +939,7 @@ static inline void InitAfterImageManager(ccBossAfterImageManager* mngr, ccChar* 
     mngr->m_setPreDrawCB = 0;
 }
 
+#line 2360
 void ccBoss::InitAfterImage(ccAnm* anm, int n)
 {
     ReleaseAfterImage();
@@ -960,6 +969,7 @@ ccBossAfterImageEx* ccBoss::EntryAfterImage(ENTRYAFTERIMAGE_T* eai)
     return 0;
 }
 
+#line 2388
 void ccBoss::DrawAfterImages()
 {
     if (m_bUseAfterImage && drawAfterImageSW) {
@@ -969,6 +979,7 @@ void ccBoss::DrawAfterImages()
     }
 }
 
+#line 2411
 void ccBoss::SetBlendTypeAfterImage(unsigned char t)
 {
     m_aiMngr.blendType = t;
@@ -1247,10 +1258,12 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
     }
 }
 
+#line 2807
 void ccBoss::InitBossEffect(int n)
 {
 }
 
+#line 2815
 void ccBoss::DrawBossEffect()
 {
 }
@@ -1305,6 +1318,7 @@ int ccBoss::BeginStageEffect(int rgba, int t0, int t1, int t2)
     return -1;
 }
 
+#line 2896
 int ccBoss::CheckStageEffect(int id)
 {
     if (id < 0 || id >= 4) { return 0; }
@@ -1352,6 +1366,7 @@ void ccBoss::DrawStageEffect()
     }
 }
 
+#line 2939
 void ccBoss::CalcTargetInfo()
 {
     if (ccCheckTarget(targetChar)) {
@@ -1474,6 +1489,7 @@ static void bossAffectFunc(ccChar* ch)
     bs->Affect();
 }
 
+#line 3225
 ccSkillParam* ccGetBossSkillParam(int skillID)
 {
     return &BossSkillTbl[skillID];
@@ -1660,6 +1676,7 @@ static inline int ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillPar
     return result;
 }
 
+#line 3487
 int ccBossSkillDamage(ccBoss* attacker, ccChar* target, int skillID)
 {
     return ccBossSkillDamage(attacker, target, ccGetBossSkillParam(skillID));

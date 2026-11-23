@@ -157,6 +157,7 @@ static int boss08BNormalActTbl[21] = { 2, 60, 4, 1, 2, 90, 17, 2, 120, 16, 3, 18
 static int boss08BSuperActTbl[18] = { 2, 60, 4, 1, 2, 90, 17, 3, 18, 2, 150, 4, 1, 3, 15, 2, 150, -1 };
 
 // Slow scale and rotation wobble, fixed color
+#line 60
 static void boss08BBlurParamCB(float* s, float* r, unsigned int* abgr)
 {
     static float blurRad = 0.0f;
@@ -278,6 +279,7 @@ ccBoss08_b::ccBoss08_b()
     }
 }
 
+#line 707
 ccBoss08_b::~ccBoss08_b()
 {
     delete anm;
@@ -700,6 +702,7 @@ void ccBoss08_b::OnThinkNeutral()
     }
 }
 
+#line 1455
 void ccBoss08_b::OnThinkDmg()
 {
     ChangeAction(0, 1, 0);

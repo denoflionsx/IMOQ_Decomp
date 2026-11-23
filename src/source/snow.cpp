@@ -20,6 +20,7 @@ static inline void SetTransp(ccEff* e, float t)
     e->transparency = t;
 }
 
+#line 17
 static void calcPos(float* pos, float* direc, float range, float speed)
 {
     float r;
@@ -51,6 +52,7 @@ static void calcPos(float* pos, float* direc, float range, float speed)
     return;
 }
 
+#line 50
 static void calcPos2(float* pos, float* direc, float range, float speed)
 {
     float r;
@@ -79,6 +81,7 @@ static void calcPos2(float* pos, float* direc, float range, float speed)
     return;
 }
 
+#line 80
 static void calcPos3(float* base, float* pos, float* direc, float range, float speed)
 {
     float r;
@@ -107,6 +110,7 @@ static void calcPos3(float* base, float* pos, float* direc, float range, float s
     return;
 }
 
+#line 110
 LENSFLARE::LENSFLARE(ccStream* ccs)
 {
     int i;
@@ -287,6 +291,7 @@ SNOW::SNOW(ccStream* ccs, float* base)
     eff->prim = eff->prim & ~0x20U;
 }
 
+#line 315
 SNOW::~SNOW()
 {
     delete eff;
@@ -378,6 +383,7 @@ void SNOW::Draw()
     eff->Draw(0);
 }
 
+#line 410
 CLOUD::CLOUD()
 {
 }
@@ -597,6 +603,7 @@ LEAF::LEAF(ccStream* ccs, float* p)
     calcLeafPos(pos, direc, range, speed);
 }
 
+#line 681
 LEAF::~LEAF()
 {
     delete model;

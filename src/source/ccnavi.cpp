@@ -64,6 +64,7 @@ void ccSetNaviMap()
     }
 }
 
+#line 173
 int ccNaviSearchLandmark(int name)
 {
     int i;
@@ -263,6 +264,7 @@ set:
     return result;
 }
 
+#line 1107
 unsigned char* ccNavi::SetRouteP2M(unsigned char* rt, int start, int goal)
 {
     rt[0] = start;
@@ -326,6 +328,7 @@ unsigned char* ccNavi::SetRouteL2L(unsigned char* rt, int startJCT, int goalJCT)
     return SearchRouteMainLineLink(rt, startJCT, goalJCT);
 }
 
+#line 1202
 unsigned char* ccNavi::SetRouteM2P(unsigned char* rt, int start, int goal)
 {
     rt[0] = start;
@@ -692,6 +695,7 @@ int ccNavi::GetDestination(float* p)
     return 0;
 }
 
+#line 1965
 void ccNavi::DispNaviRoute(int)
 {
     int i;
@@ -709,6 +713,7 @@ void ccNavi::SetDungeonMapInfo()
     mapS = mm[2];
 }
 
+#line 1992
 int ccNavi::PathFindingInDungeon(float* s, float* g)
 {
     sceVu0FVECTOR s2;
@@ -1109,6 +1114,7 @@ void ccNavi::CheckBeaconPos(float* p, int n)
 
 #pragma optimization_level 1
 
+#line 2782
 void ccNavi::CheckBeaconPos2D(float* p, int n)
 {
     *(u_long128*)p = 0;

@@ -118,6 +118,7 @@ unsigned char ccCheckActiveObject(int floor, int block)
     return 1;
 }
 
+#line 253
 unsigned char ccCheckFountain()
 {
     ccEntryObj* lobj;
@@ -167,6 +168,7 @@ void ccEntryParamClear(ccEntryParam* p)
     sceVu0CopyVector(p->dirc, FZeroPosition);
 }
 
+#line 320
 void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src)
 {
     memcpy(dst, src, sizeof(ccEntryParam));
@@ -208,6 +210,7 @@ void ccGetEnemyRace(int id, int* race, int* raceId)
     }
 }
 
+#line 439
 unsigned char ccCheckDrainEnemy(int id)
 {
     int race;
@@ -314,6 +317,7 @@ void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump)
     }
 }
 
+#line 722
 void ccInitRegisterAll()
 {
     ccInitRegisterEnemy();
@@ -464,6 +468,7 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 int ccRegisterGimmickTbl[45];
 int ccRegisterGimmickNum = -1;
 
+#line 1308
 void ccInitRegisterGimmick()
 {
     ccEntry* ent;
@@ -500,6 +505,7 @@ void ccRegisterGimmick(int lid)
 int ccRegisterNpcTbl[16];
 int ccRegisterNpcNum = -1;
 
+#line 1368
 void ccInitRegisterNpc()
 {
     ccEntry* ent;
@@ -1472,6 +1478,7 @@ void ccEntryCtrl::routineGimmick()
     }
 }
 
+#line 3260
 void ccEntryCtrl::deleteAllGimmick()
 {
     ccEntryObj* lgim;
@@ -1564,6 +1571,7 @@ void ccEntryCtrl::routineNpc()
     }
 }
 
+#line 3444
 void ccEntryCtrl::deleteAllNpc()
 {
     ccEntryObj* lnpc;

@@ -70,6 +70,7 @@ ccChar* ccEntryGimFood(ccEntry* ent)
     return gw;
 }
 
+#line 166
 static void ccDestGimFood(ccEntryObj* obj)
 {
     ccGimFood* gw;

@@ -291,6 +291,7 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
     }
 }
 
+#line 430
 void ccThStaffRollDelete(void* data)
 {
     delete (ccThStaffRollCtrl*)data;
@@ -415,6 +416,7 @@ void ccThStaffRollCtrl::Main()
     }
 }
 
+#line 722
 void ccThStaffRollCtrl::ChangeStatus(int s)
 {
     m_status = s;
@@ -786,6 +788,7 @@ ccThStaffRollLine::ccThStaffRollLine()
     m_backShadowAlpha = 0.0f;
 }
 
+#line 1295
 ccThStaffRollLine::~ccThStaffRollLine()
 {
     delete m_kanji;

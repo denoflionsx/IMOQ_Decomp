@@ -12,6 +12,7 @@ ccGimmick::~ccGimmick()
 {
 }
 
+#line 55
 void ccGimmickAffect(ccChar* p)
 {
     ccGimmick* lgm;

@@ -88,6 +88,7 @@ void ccPcmSound::EndPlay()
     }
 }
 
+#line 521
 ccPcmSound::~ccPcmSound()
 {
     Close();
@@ -207,6 +208,7 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
     tsm->Breath(1);
 }
 
+#line 698
 void ccPsmSoundPlayTh(ccTscb* tsm)
 {
     ((ccPcmSound*)tsm->param[0])->PlayThread(tsm);

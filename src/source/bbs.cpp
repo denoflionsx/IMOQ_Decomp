@@ -95,6 +95,7 @@ ccThBBSCtrl::ccThBBSCtrl()
     m_initialized = 0;
 }
 
+#line 118
 ccThBBSCtrl::~ccThBBSCtrl()
 {
     Release();
@@ -573,6 +574,7 @@ void ccThBBSCtrl::DrawThreadPage()
     }
 }
 
+#line 765
 void ccThBBSCtrl::InitMessagePage()
 {
     m_iDrawState = 1;
@@ -877,6 +879,7 @@ void ccThBBSCtrl::ShowMessage()
     }
 }
 
+#line 1180
 ccBBSThreadObj::ccBBSThreadObj()
 {
     int i;
@@ -946,6 +949,7 @@ int ccBBSThreadObj::BbsCheck()
     return 3;
 }
 
+#line 1309
 ccBBSMsgObj::ccBBSMsgObj()
 {
     m_read = 0;
@@ -1100,6 +1104,7 @@ void ccBBSMsgObj::SetSaveState(int state)
     }
 }
 
+#line 1479
 ccScrollBar::ccScrollBar()
 {
 }

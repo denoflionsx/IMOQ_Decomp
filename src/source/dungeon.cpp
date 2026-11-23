@@ -5664,6 +5664,7 @@ static int CheckBossEffect()
     return 1;
 }
 
+#line 830
 EDITDUNGEON* GetEditDungeonPtr(int val)
 {
     int i;
@@ -10754,23 +10755,27 @@ void DUNGEON::Draw()
     worldman->SetActiveLayer(0);
 }
 
+#line 7213
 void DUNGEON::SetCenter(float x, float y)
 {
     center[0] = x;
     center[1] = y;
 }
 
+#line 7218
 void DUNGEON::AddCenter(float x, float y)
 {
     center[0] += x;
     center[1] += y;
 }
 
+#line 7223
 float DUNGEON::GetHeight(float x, float y)
 {
     return 0.0f;
 }
 
+#line 7229
 void DUNGEON::GetStartPosition(float* p)
 {
     sceVu0CopyVector(p, startpos[0][0]);

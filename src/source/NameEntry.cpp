@@ -1740,6 +1740,7 @@ void NameEntry_Control::SearchPoint()
     m_KanjiCordNum = 0;
 }
 
+#line 2683
 void NameEntry_Control::InitCurXY(CUR_XY& xypos)
 {
     xypos.X = 0;
@@ -1971,6 +1972,7 @@ void NameEntry_Control::PlayNameThree()
     }
 }
 
+#line 3176
 void NameEntry_Control::SetStartInfoMsg()
 {
     m_MainAct = 1;
@@ -2003,6 +2005,7 @@ void NameEntry_Control::PlayStartInfoMsg()
     }
 }
 
+#line 3216
 void NameEntry_Control::SetInfoMsg()
 {
     m_CurAct = 5;
@@ -2055,6 +2058,7 @@ inline void NameEntry_Control::SetReserveACT()
     m_ALL_Lock = 1;
 }
 
+#line 3252
 void NameEntry_Control::SetKana()
 {
     if (m_ALL_Lock != 0) { m_ALL_Lock = 0; }
@@ -2083,6 +2087,7 @@ void NameEntry_Control::SetHira()
     m_Min.Y = 0;
 }
 
+#line 3290
 void NameEntry_Control::PlayHira()
 {
     if (m_NowMode != 0) { SetReserveACT(); }
@@ -2203,6 +2208,7 @@ void NameEntry_Control::SetKigou()
     m_Min.Y = 0;
 }
 
+#line 3454
 void NameEntry_Control::PlayKigou()
 {
     if (m_NowMode != 3) { SetReserveACT(); }

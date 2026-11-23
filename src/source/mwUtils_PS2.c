@@ -5,6 +5,7 @@
 #include "sifdev.h"
 #include "string.h"
 
+#line 150
 void mwInit(void)
 {
     __initialize_cpp_rts(__static_init, __static_init_end, __exception_table_start__, __exception_table_end__);
@@ -94,6 +95,7 @@ void mwOverlayNotifyToDebugger(const void* pAddress)
 #endif
 #endif
 
+#line 338
 int mwLoadOverlay(char* pFilePath, void* pAddress)
 {
     int size = 0;

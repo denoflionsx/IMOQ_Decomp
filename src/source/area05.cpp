@@ -144,6 +144,7 @@ EVENTAREA05::EVENTAREA05()
     }
 }
 
+#line 208
 EVENTAREA05::~EVENTAREA05()
 {
     int i;

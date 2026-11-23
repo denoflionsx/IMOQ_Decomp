@@ -12,6 +12,7 @@ static const ulong ccFadeGIFtag[2] = { 0x80A2400000000001, 0x51515151 };
 ccScFade* scFadeSys;
 ccScFade* scFadeDef;
 
+#line 34
 ccScFade::ccScFade()
 {
     int i;
@@ -28,6 +29,7 @@ ccScFade::~ccScFade()
 {
 }
 
+#line 57
 void ccScFade::Init()
 {
     int i;
@@ -323,6 +325,7 @@ int ccScFade::CheckFade(int pn)
     return (unsigned char)(e->cnt >= e->tcnt ? 0 : 1);
 }
 
+#line 399
 void ccScFade::DeleteFade(int pn)
 {
     elm[pn].status = 0;

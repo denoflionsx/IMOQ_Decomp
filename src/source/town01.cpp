@@ -405,6 +405,7 @@ void ROOTTOWN01::DrawObj2(float* camPos)
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
 
+#line 437
 void ROOTTOWN01::DrawFloor(float* camPos)
 {
     const int floorType = 1;

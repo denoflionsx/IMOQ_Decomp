@@ -521,6 +521,7 @@ int ccBoss05::IsValidArea(float* _posP)
     return 0;
 }
 
+#line 1482
 void ccBoss05::Affect()
 {
 }
@@ -1737,6 +1738,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
     }
 }
 
+#line 3439
 ccBoss05Brother::ccBoss05Brother()
 {
     m_parent = 0;
@@ -2409,6 +2411,7 @@ void ccBoss05Brother::Affect()
     }
 }
 
+#line 4428
 void ccBoss05Brother::OnExit()
 {
     exit = 1;

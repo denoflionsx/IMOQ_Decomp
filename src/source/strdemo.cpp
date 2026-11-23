@@ -1010,15 +1010,19 @@ static void DroppedPartCalls(ccStrPart* part, ccPartCreate* create)
     create->ccPartCreate::~ccPartCreate();
 }
 
+#line 710
 ccStrPart::~ccStrPart()
 {}
 
+#line 742
 ccPartCreate::~ccPartCreate()
 {}
 
+#line 711
 int ccStrPart::Ctrl()
 { return 1; }
 
+#line 743
 int ccPartCreate::Ctrl()
 { return 1; }
 
@@ -1087,6 +1091,7 @@ static void ccSetStreamDemoNote(ccAnmNote* anmNote)
     ccSndStreamSE(anmNote);
 }
 
+#line 1994
 int ccGetStreamDemoMsg()
 {
     int value;
@@ -2997,6 +3002,7 @@ static const demoFuncTbl StreamDemoFuncTbl[23] = {
     { "", 0 },
 };
 
+#line 9299
 void ccInitStreamDemoThread()
 {
     eventExTscb = 0;

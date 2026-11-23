@@ -332,6 +332,7 @@ ccAI::ccAI(int spcID)
     }
 }
 
+#line 483
 void ccAI::Imprint(int spcID)
 {
     param = &spcAIParam[spcID];
@@ -2254,6 +2255,7 @@ float ccAI::DistanceToTarget(ccChar* tt)
     return result;
 }
 
+#line 3741
 float ccAI::DirectionOfTarget(ccChar* tt)
 {
 
@@ -2275,6 +2277,7 @@ float ccAI::DirectionOfTarget(ccChar* tt)
     return atan2f(ap[0], -ap[1]);
 }
 
+#line 3787
 void ccAI::SetTargetPosDirc(float* tp)
 {
 
@@ -2330,6 +2333,7 @@ void ccAI::SetRemoteCmd(int cmd)
     }
 }
 
+#line 3907
 void ccAI::SetGoalPos(float* v, int t)
 {
 
@@ -4517,6 +4521,7 @@ int ccAI::SearchItemListByMagicAttack()
     return 0;
 }
 
+#line 7671
 int ccAI::StopNormalAttack()
 {
     int result;
@@ -4659,6 +4664,7 @@ int ccAI::UseItem(int iid, ccChar* target)
 }
 
 // Unless f, announces the change to its own queue
+#line 8019
 void ccAI::ChangeMode(int n, int f)
 {
     int i;
@@ -5147,12 +5153,14 @@ int ccAI::CheckFrontObstacleF(float* goal)
     return result;
 }
 
+#line 8908
 void ccAI::SysMsgEntry()
 {
 
     ccAISysMsgEntry(this, &sysMsg);
 }
 
+#line 8917
 void ccAI::SysMsgWithdrawal()
 {
 
@@ -5771,6 +5779,7 @@ void ccThAISystem(void* data)
     }
 }
 
+#line 10172
 void ccThAISystemDelete(void*)
 {
 
@@ -5819,6 +5828,7 @@ int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
     return result;
 }
 
+#line 10224
 int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime)
 {
 
@@ -5839,6 +5849,7 @@ int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiv
     return -1;
 }
 
+#line 10245
 int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr)
 {
 
@@ -5860,22 +5871,26 @@ int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short recei
     return -1;
 }
 
+#line 10267
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p)
 {
 
     return ccAISys->AddEntry(a, p);
 }
 
+#line 10275
 void ccAISysMsgWithdrawal(int id)
 {
     ccAISys->Withdrawal(id);
 }
 
+#line 10282
 ccChar* ccAISysMsgCheckEntryChar(int n)
 {
     return ccAISys->CheckEntryChar(n);
 }
 
+#line 10338
 int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
 {
 
@@ -7234,6 +7249,7 @@ void ccAI::ChangeStrategyCMD(int n)
 }
 
 // The leader keeps the commanded strategy
+#line 13726
 void ccAI::ChangeStrategy(int n)
 {
     if (((ccSpcChar*)bodyPtr)->SpcListNum) {
@@ -8001,6 +8017,7 @@ int ccAI::CheckSchedule()
     return 0;
 }
 
+#line 15188
 int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
 {
     int nm;
@@ -8278,6 +8295,7 @@ int ccAI::CheckGoalBeaconPos(float* p)
     return 0;
 }
 
+#line 15822
 float ccAI::CheckEyeLineToTarget(ccChar* tp)
 {
     sceVu0FVECTOR a;

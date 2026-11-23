@@ -1517,6 +1517,7 @@ WORLD::WORLD()
     snowfirst = 0;
 }
 
+#line 1428
 WORLD::~WORLD()
 {
     Quit();
@@ -3929,6 +3930,7 @@ void WORLD::SetTreeObject_B(FOBJECT_TABLE* tbl, int loop)
     }
 }
 
+#line 4375
 void WORLD::SetHackFlag(int f)
 {
     isHacked = f;
@@ -3993,6 +3995,7 @@ void WORLD::DrawSteam(int flag)
     sleep--;
 }
 
+#line 4470
 void WORLD::ShowMap()
 {
     mapFlag = 1;

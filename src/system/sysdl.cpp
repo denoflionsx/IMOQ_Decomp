@@ -167,6 +167,7 @@ sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int
     return 0;
 }
 
+#line 588
 ccDrawPacketCtrl::ccDrawPacketCtrl()
 {
     grp[0].grpRoot = 0;
@@ -223,6 +224,7 @@ inline void* GetWorkSub(int size, ccDrawPacketTag*& grpRoot, int csize)
     }
 }
 
+#line 614
 void* ccDrawPacketCtrl::GetWork(int size)
 {
     return GetWorkSub(size, useGrp->grpRoot, ccDrawPacket::checkSize);

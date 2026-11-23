@@ -122,15 +122,11 @@ references from functions to file-scope types and variables. Two extra reference
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
 All row addresses agree in 3,684 of 4,397 line tables. Of those, 773 also
-reproduce every column and the spacing between source lines. Forty tables
-match byte for byte. They cover the `TOBJ` constructor and destructor, nine
-`EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,
-`ccFellow::Privately`, startup,
-the four linked CodeWarrior bridge functions,
-all four methods in `roottown.cpp`, the constructors and destructors of
-`FIELD` and `LENSFLARE`,
-`ccAddRequestFileListGameOver`, `ccThGameOverDelete`, `ccThPuccigusoDelete`,
-`STATICMODEL::GetPos` and `std::logic_error::what`.
+reproduce every column and the spacing between source lines, and 751 match
+byte for byte. Bare `#line` directives between functions put those functions at
+their retail source lines. The other 22 differ only in their absolute source lines:
+21 are member functions defined inside class bodies in headers, and one is MSL's
+`vector::at`.
 All eight Ryu Book displays reproduce every retail row address and column in
 order, covering 1,033 rows.
 All seven Ryu Book selection handlers reproduce their 208 retail row addresses.

@@ -286,6 +286,7 @@ void ccMessage::Close()
     kanjiStatus = 4;
 }
 
+#line 324
 void ccMessage::CloseInstant()
 {
     mode = 7;
@@ -629,6 +630,7 @@ int ccMessage::Check(int chk)
     return ret;
 }
 
+#line 727
 void ccMessage::DispMsg(ccMsgData* m, char* n)
 {
     if (mode != 9) {
@@ -921,6 +923,7 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
     return ret;
 }
 
+#line 1045
 void ccChatMsg::CloseChat()
 {
     int i;

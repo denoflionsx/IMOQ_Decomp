@@ -1834,6 +1834,7 @@ void BOOK::PadControl01()
     } else wait--;
 }
 
+#line 3243
 void BOOK::CheckItemGet02()
 {
     if (wait == 1) {
@@ -1864,6 +1865,7 @@ void BOOK::PadControl02()
     } else wait--;
 }
 
+#line 3280
 void BOOK::CheckItemGet03()
 {
     if (!isSubWinOpen) {
@@ -2018,6 +2020,7 @@ void BOOK::PadControl03()
     }
 }
 
+#line 3380
 void BOOK::CheckItemGet04()
 {
     if (!isSubWinOpen) {
@@ -2212,6 +2215,7 @@ void BOOK::PadControl05()
     } else wait--;
 }
 
+#line 3542
 void BOOK::CheckItemGet05()
 {
     if (wait == 1) {
@@ -2249,6 +2253,7 @@ void BOOK::PadControl06()
     } else wait--;
 }
 
+#line 3587
 void BOOK::CheckItemGet07()
 {
     if (wait == 1) {
@@ -3896,6 +3901,7 @@ void BOOK::Disp08()
 
 BOOK* book;
 
+#line 5813
 void ccThBookDelete(void*)
 {
     delete book;

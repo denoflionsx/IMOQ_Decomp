@@ -15,6 +15,7 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 9
 FIELD_MESH::FIELD_MESH()
 {
     disp = 1;
@@ -26,16 +27,19 @@ FIELD_MESH::FIELD_MESH()
     return;
 }
 
+#line 19
 FIELD_MESH::~FIELD_MESH()
 {
     if (model) { delete model; }
 }
 
+#line 23
 void FIELD_MESH::SetParent(FIELD* p)
 {
     parent = p;
 }
 
+#line 27
 void FIELD_MESH::SetClump(ccStream* ccs, char* name)
 {
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF(name, 0));

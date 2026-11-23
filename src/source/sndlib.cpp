@@ -104,6 +104,7 @@ void ccSetInputVol(int vol)
     sceSdRemote(1, 0x8010, 0x1080, vol);
 }
 
+#line 228
 void ccSetOutputMode(int mode)
 {
     if (mode == ccSnd->outputMode) return;
@@ -1613,6 +1614,7 @@ void skillVoicePlay()
 
 static int bgmWavCmd;
 
+#line 2512
 void ccBgmPlay(int code)
 {
     if (ccSnd->bgmWavFlag != 1) {
@@ -1623,6 +1625,7 @@ void ccBgmPlay(int code)
     }
 }
 
+#line 2524
 void ccBgmStop()
 {
     if (ccSnd->bgmWavFlag != 1) {

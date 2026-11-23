@@ -136,6 +136,7 @@ static void ccThBoss06Delete(void* bs)
     delete (ccBoss06*)bs;
 }
 
+#line 398
 static void ccBoss06BlurParamFuncCB(float* s, float*, unsigned int* abgr)
 {
     float rot = g_sinRot;
@@ -227,6 +228,7 @@ ccBoss06::ccBoss06()
     SetPatternMode(0);
 }
 
+#line 569
 ccBoss06::~ccBoss06()
 {
     delete anm;
@@ -377,6 +379,7 @@ void ccBoss06::Main()
     }
 }
 
+#line 940
 void ccBoss06::Action()
 {
 }

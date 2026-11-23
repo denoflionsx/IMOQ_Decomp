@@ -558,6 +558,7 @@ int ccPucciguso::ControlMove()
     return 1;
 }
 
+#line 796
 float ccPucciguso::PadLeverPower(float p)
 {
     signed short jd;

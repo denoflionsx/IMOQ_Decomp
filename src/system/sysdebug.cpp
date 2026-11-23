@@ -87,6 +87,7 @@ unsigned int ccSysMenuItem::activeCol;
 unsigned int ccSysMenuItem::normalCol;
 unsigned int ccSysMenuItem::resetEvent;
 
+#line 586
 void ccPrtChunkName(ccChunkIndex*)
 {
 }

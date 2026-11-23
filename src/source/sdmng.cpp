@@ -106,6 +106,7 @@ ccSaveSys* saveSys;
 
 static void ccThSaveSys(ccTscb*);
 
+#line 157
 static void ccThSaveSys(ccTscb* tscb)
 {
     tscb->name = "SAVE SYS";
@@ -121,6 +122,7 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 170
 ccSaveSys::ccSaveSys()
 {
     InitInfo();
@@ -133,6 +135,7 @@ ccSaveSys::ccSaveSys()
     tscb = 0;
 }
 
+#line 183
 void ccSaveSys::InitInfo()
 {
     int i;
@@ -186,6 +189,7 @@ int ccSaveSys::CheckRightInfo(ccSaveDataInfo* inf)
     return ret;
 }
 
+#line 243
 void ccSaveSys::StartReq(int op)
 {
     tscb = ccStartThread(ccThSaveSys, 20, 0x1000);
@@ -194,6 +198,7 @@ void ccSaveSys::StartReq(int op)
     operate = op;
 }
 
+#line 255
 void ccSaveSys::EndReq()
 {
     if (tscb) {
@@ -202,6 +207,7 @@ void ccSaveSys::EndReq()
     }
 }
 
+#line 267
 void ccSaveSys::SlotSelectReq()
 {
     proccess = 2;
@@ -219,6 +225,7 @@ void ccSaveSys::LoadInfoReq(int pn)
     }
 }
 
+#line 293
 void ccSaveSys::LoadInfoPrevReq(int pn)
 {
     InitInfo();
@@ -229,12 +236,14 @@ void ccSaveSys::LoadInfoPrevReq(int pn)
     port = pn;
 }
 
+#line 307
 void ccSaveSys::LoadSelectReq()
 {
     proccess = 5;
     result = 16;
 }
 
+#line 317
 void ccSaveSys::LoadDataReq(int fn)
 {
     proccess = 6;
@@ -245,6 +254,7 @@ void ccSaveSys::LoadDataReq(int fn)
     }
 }
 
+#line 330
 void ccSaveSys::LoadDataPrevReq(int fn)
 {
     proccess = 7;
@@ -253,12 +263,14 @@ void ccSaveSys::LoadDataPrevReq(int fn)
     operate = 2;
 }
 
+#line 343
 void ccSaveSys::SaveSelectReq()
 {
     proccess = 10;
     result = 25;
 }
 
+#line 353
 void ccSaveSys::SaveDataReq(int fn)
 {
     proccess = 11;
@@ -266,6 +278,7 @@ void ccSaveSys::SaveDataReq(int fn)
     fileNum = fn;
 }
 
+#line 364
 void ccSaveSys::BootCheckReq()
 {
     proccess = 16;
@@ -983,6 +996,7 @@ void ccSaveSys::NextProccess(int sel)
     }
 }
 
+#line 1129
 char* ccSaveSys::GetMessage(int pn)
 {
     char* str;
@@ -1661,6 +1675,7 @@ void ccSaveData::InitSpcParam()
     }
 }
 
+#line 2119
 void ccSaveData::SetSpcBaseMsg()
 {
     int i;
@@ -2183,6 +2198,7 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
     }
 }
 
+#line 2696
 void ccSaveData::AddSkill(int pid, int n)
 {
     ccAddSkill(skillList[pid], n);
@@ -2238,6 +2254,7 @@ void ccAddSkill(short* sl, int n)
     }
 }
 
+#line 2753
 void ccDelSkill(short* sl, int n)
 {
     int i;
@@ -2551,6 +2568,7 @@ int ccSaveData::GetPlItemNum(int ca, int iid)
     return ret;
 }
 
+#line 3110
 void ccSaveData::AddFriendship(int sid, int num)
 {
     int lim[5] = { 1000, 250, 500, 750, 1000 };
@@ -2564,6 +2582,7 @@ void ccSaveData::AddFriendship(int sid, int num)
     }
 }
 
+#line 3124
 void ccSaveData::DelSpcTradeList(int pid, int n)
 {
     ccItemList* il;
@@ -2574,6 +2593,7 @@ void ccSaveData::DelSpcTradeList(int pid, int n)
     il->num = 0;
 }
 
+#line 3132
 void ccSaveData::DelNpcTradeList(int pid, int n)
 {
     ccItemList* il;
@@ -2689,6 +2709,7 @@ int ccSaveData::CheckFountain(int w)
     return ret;
 }
 
+#line 3277
 void ccSaveData::SetFountain(int w)
 {
     if (!CheckFountain(w)) {
@@ -2749,6 +2770,7 @@ void ccSaveData::ClearAreaBan(int field, int dungeon, int floor, int block)
     }
 }
 
+#line 3358
 void ccSaveData::SetSoundEnv()
 {
     ccSetMainVol(mainVol);
@@ -2757,6 +2779,7 @@ void ccSaveData::SetSoundEnv()
     ccSetOutputMode(output);
 }
 
+#line 3368
 int ccSaveData::CheckTradeCount(int charType, int id)
 {
     int ret;
@@ -2865,6 +2888,7 @@ int ccSaveData::CheckMail(int num)
     return ret;
 }
 
+#line 3480
 void ccSaveData::NewMail(int num)
 {
     for (int i = 0; i < 512; i++) {
@@ -2882,6 +2906,7 @@ void ccSaveData::NewMail(int num)
     }
 }
 
+#line 3500
 void ccSaveData::ReadNewMail(int num)
 {
     for (int i = 0; i < 512; i++) {
@@ -2930,6 +2955,7 @@ char* ccGetItemName(int category, int id)
     return str;
 }
 
+#line 3552
 char* ccGetItemName(ccItemList* il)
 {
     return ccGetItemName(il->category, il->id);
@@ -3024,6 +3050,7 @@ int ccGetItemIcon(int category, int id)
     return ret;
 }
 
+#line 3656
 int ccGetItemIcon(ccItemList* il)
 {
     return ccGetItemIcon(il->category, il->id);
@@ -3060,6 +3087,7 @@ int ccGetItemPrice(int category, int id)
     return r;
 }
 
+#line 3694
 int ccGetItemPrice(ccItemList* il)
 {
     return ccGetItemPrice(il->category, il->id);

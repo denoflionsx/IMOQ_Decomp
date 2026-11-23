@@ -97,6 +97,7 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
     if (clump) { clump->SetMatrix_PosRotZYX(pos, rot); }
 }
 
+#line 93
 STATICOBJECT::~STATICOBJECT()
 {
     if (anm) { delete anm; }
@@ -175,6 +176,7 @@ STATICMODEL::STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info)
     type = info->type;
 }
 
+#line 179
 STATICMODEL::~STATICMODEL()
 {
     if (model) { delete model; }
@@ -249,6 +251,7 @@ void STATICMODEL::SetPos(float* p)
     }
 }
 
+#line 252
 void STATICMODEL::GetPos(float* p)
 {
     sceVu0CopyVector(p, pos);

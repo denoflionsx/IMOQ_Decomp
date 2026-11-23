@@ -297,6 +297,7 @@ void ccEnemy::setAct(int act)
     }
 }
 
+#line 829
 void ccEnemy::clearConditionEnemy()
 {
     ClearCondition(&eParam);
@@ -1806,6 +1807,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
     return 0;
 }
 
+#line 4537
 unsigned char ccEnemy::selectTarget()
 {
     return selectTarget(tParam->targetType);

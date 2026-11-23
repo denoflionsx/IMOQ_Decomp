@@ -153,11 +153,13 @@ void ccStreamLoadPlay::WaitEnd()
     }
 }
 
+#line 249
 void ccStreamLoadPlay::ResetPause()
 {
     ccsTbl[readNum].flag &= ~StreamScenePaused;
 }
 
+#line 255
 ccStream* ccStreamLoadPlay::CheckPause()
 {
     if (ccsTbl[readNum].flag & StreamScenePaused)
@@ -170,6 +172,7 @@ ccStream* ccStreamLoadPlay::CheckPause()
     return 0;
 }
 
+#line 308
 void ccStreamLoadPlay::PrtBlock(int, int)
 {
 }
@@ -183,6 +186,7 @@ void ccStreamLoadPlay::ExitScene()
     exitScene = 1;
 }
 
+#line 334
 static void ccReadThread(ccTscb* tsm)
 {
     ((ccStreamLoadPlay*)tsm->param[0])->ReadThread(tsm);
@@ -284,6 +288,7 @@ void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
     }
 }
 
+#line 537
 static void ccGzipThread(ccTscb* tsm)
 {
     ((ccStreamLoadPlay*)tsm->param[0])->GzipDecodeThread(tsm);
@@ -320,6 +325,7 @@ void ccStreamLoadPlay::GzipDecodeThread(ccTscb* tsm)
     tsm->Breath(1);
 }
 
+#line 627
 static void ccDecodeThread(ccTscb* tsm)
 {
     ((ccStreamLoadPlay*)tsm->param[0])->DecodeThread(tsm);
@@ -955,6 +961,7 @@ ccStream* ccGetStreamAdrs()
     return 0;
 }
 
+#line 1726
 int ccGetStreamCode()
 {
     if (strPtr) {

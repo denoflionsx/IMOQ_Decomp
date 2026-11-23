@@ -189,6 +189,7 @@ void ccSleepNoSleepThread(int mask, int compel)
     }
 }
 
+#line 488
 void ccWakeThread(ccTscb* tscb)
 {
     if (tscb->sleep) {
@@ -196,6 +197,7 @@ void ccWakeThread(ccTscb* tscb)
     }
 }
 
+#line 502
 void ccWakeAllThread()
 {
     ccTscb* tscb;

@@ -2131,6 +2131,7 @@ ccParticle* ccParticleCtrl::GenerateParticle()
 }
 #pragma dont_inline on
 
+#line 3358
 void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
 {
     ccParticleGenerator* gp;
@@ -2682,6 +2683,7 @@ ccParticle* ccParticleSetup(int t, float* p, int life, int pat, ccParticleGenera
     return pp;
 }
 
+#line 4337
 void* ccParticleAdrs(int t)
 {
     return particleCcsAdrs[t];
@@ -2721,6 +2723,7 @@ ccParticle* ccParticleCtrlGenerateParticle()
     return result;
 }
 
+#line 4396
 int ccCheckParticleGenerator(ccParticleGenerator* gp)
 {
     if (particleSystem) {

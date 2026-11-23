@@ -98,6 +98,7 @@ static ccEnemyDustInfo efe1DustInfo[3] = {
 
 static void ccDestEnemyF(ccEntryObj* obj);
 
+#line 413
 ccChar* ccEntryEnemyF(ccEntry* ent)
 {
     ccEnemy* ew;

@@ -627,6 +627,7 @@ int ccPlayer::ControlMove()
     return 1;
 }
 
+#line 1478
 float ccPlayer::PadLeverPower(float p)
 {
     signed short jd;
@@ -1415,6 +1416,7 @@ void ccPlayer::MapLoopAdjustPos()
     if (W2MPos(pos, pos)) { CollisionTest(); }
 }
 
+#line 2619
 int ccPlayer::W2MPos(float* mp, float* wp)
 {
     int result = 0;
@@ -1922,6 +1924,7 @@ void ccPlayer::BreakSomething(ccChar* tp)
     SetArmsEffectColor(1);
 }
 
+#line 3979
 int ccCheckGtHackAnm()
 {
     return ghoFlag;

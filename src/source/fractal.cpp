@@ -422,6 +422,7 @@ void FIREFLY::Draw()
     }
 }
 
+#line 539
 FRACTAL2::FRACTAL2(int len)
 {
     size = len;
@@ -432,12 +433,14 @@ FRACTAL2::FRACTAL2(int len)
     splineData = new tagNSPLINEDATA[keyNum];
 }
 
+#line 555
 FRACTAL2::~FRACTAL2()
 {
     delete[] height;
     delete[] splineData;
 }
 
+#line 560
 float FRACTAL2::getHeight(int x, int y)
 {
     return height[x + y * size];

@@ -198,6 +198,7 @@ void kyviaGomora::GomoraInit(int kLv)
     bossCamSW = 0;
 }
 
+#line 362
 int kyviaGomora::GetAttribute()
 {
     signed short* List;
@@ -1002,6 +1003,7 @@ void kyviaGomora::TargetSetting()
     if (!timeFlg) { timeFlg = 1; }
 }
 
+#line 1586
 void kyviaGomora::ActionEnd()
 {
     endFlg = 1;
@@ -1273,6 +1275,7 @@ void kyviaGomora::SwitchActionPattern()
 }
 
 // Catmull-Rom at SetT, or at time when SetT is 0
+#line 1979
 void kyviaGomora::MoveSpline(float* point1, float* point2, float* point3, float* point4, float SetT)
 {
     float b1;

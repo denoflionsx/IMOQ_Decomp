@@ -1365,6 +1365,7 @@ int kyviaCore::GetActNum()
     return check && Gcheck;
 }
 
+#line 2191
 void kyviaCore::ActionEnd()
 {
     endFlg = 1;
@@ -1539,6 +1540,7 @@ void kyviaCore::SetSpPoint()
     }
 }
 
+#line 2435
 void kyviaCore::Slave()
 {
     for (int i = 0; i < 4; i++) {

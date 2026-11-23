@@ -153,6 +153,7 @@ inline void AddLayerPacketFront(ccLayer* layer, sceDmaTag* head, sceDmaTag* tail
     }
 }
 
+#line 26
 void ccRasterNoize::Init(ccLayer* l_layer)
 {
     layer = l_layer;
@@ -163,6 +164,7 @@ void ccRasterNoize::Init(ccLayer* l_layer)
     SetNoize(32);
 }
 
+#line 39
 void ccRasterNoize::SetYH(int l_y, int l_h)
 {
     y = ScaleY(layer, l_y);
@@ -170,6 +172,7 @@ void ccRasterNoize::SetYH(int l_y, int l_h)
     if (h > 32) h = 32;
 }
 
+#line 45
 void ccRasterNoize::SetY(int l_y)
 {
     y = ScaleY(layer, l_y);
@@ -289,6 +292,7 @@ void ccRasterNoize::MakePacket()
     }
 }
 
+#line 171
 ccBufferReverce::ccBufferReverce()
 {
     Init();
@@ -354,6 +358,7 @@ void ccBufferReverce::MakePacket()
     }
 }
 
+#line 232
 ccBufferSampling::ccBufferSampling()
 {
     Init();
@@ -457,11 +462,13 @@ inline short FBuffAdrs(ccSystem* sys, int n)
     return sys->fbuffAdrs[n & 1];
 }
 
+#line 516
 static void iFuncBuffSampling0(bsPacket0* pk0)
 {
     *(ulong*)&pk0->bs0.tex0 = (slong)FBuffAdrs(ccSys, *(int*)&pk0->bs0.texflush + 1) | (0x64020000 | ((slong)2 << 32));
 }
 
+#line 519
 static void iFuncBuffSampling1(bsPacket1* pk1)
 {
     ulong tbp;
@@ -816,6 +823,7 @@ void ccLayer::Init(short pri, ccView* view)
     Refresh();
 }
 
+#line 1317
 ccLayer::~ccLayer()
 {
     Del();
@@ -913,6 +921,7 @@ void ccLayer::OnFlipExcept()
     OnFlipExcept(tbl, 1);
 }
 
+#line 1512
 void ccLayer::Add()
 {
     ccLayer* old = reinterpret_cast<ccLayer*>(&root);
@@ -926,6 +935,7 @@ void ccLayer::Add()
     old->next = this;
 }
 
+#line 1529
 void ccLayer::Del()
 {
     ccLayer* old = reinterpret_cast<ccLayer*>(&root);
@@ -939,6 +949,7 @@ void ccLayer::Del()
     }
 }
 
+#line 1710
 static void iFuncDrawBuffTrans(BuffTransPacket* pk)
 {
     *(ulong*)&pk->d0.vif0.gif0.tex0 = (slong)FBuffAdrs(ccSys, 1) | 0x20000 | ((slong)ccSys->fbuffType << 20) | (0x64000000 | ((slong)2 << 32));

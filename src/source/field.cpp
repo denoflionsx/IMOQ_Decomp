@@ -41,11 +41,13 @@ FIELD::~FIELD()
 {
 }
 
+#line 65
 void FIELD::SetCCS(ccStream* p)
 {
     ccsc = p;
 }
 
+#line 69
 float FIELD::GetHeight(int x, int y)
 {
     if (x >= 80) {
@@ -161,6 +163,7 @@ void FIELD::SetSmallMESH(int x, int y, ccModel* model)
     SetMeshHeight(this, model, vertexData, colorData, x, y);
 }
 
+#line 342
 void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccClump* clump, int flatflag, float z)
 {
     int i;
@@ -178,6 +181,7 @@ void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccC
     }
 }
 
+#line 357
 int FIELD::CheckArea(int x, int y, int x2, int y2)
 {
     int i;
@@ -214,6 +218,7 @@ int FIELD::CheckAreaHeight(int x, int y, int w, int h)
     return 0;
 }
 
+#line 392
 int FIELD::CheckMount(int x, int y, int x2, int y2)
 {
     int i;
@@ -226,6 +231,7 @@ int FIELD::CheckMount(int x, int y, int x2, int y2)
     return 0;
 }
 
+#line 413
 void FIELD::Flat(int x, int y, int w, int h)
 {
     int i;
@@ -251,6 +257,7 @@ void FIELD::Hide(int x, int y, int w, int h)
     }
 }
 
+#line 449
 void FIELD::CalcWorldMeshPosition(float* pos, int x, int y)
 {
     pos[0] = 600.0f + 1200.0f * x;
@@ -317,6 +324,7 @@ void FIELD::CalcQuadVertexNormal()
     }
 }
 
+#line 542
 void FIELD::CalcVertexColor(float* ambient, ccDistantLight* light)
 {
     int i, j;

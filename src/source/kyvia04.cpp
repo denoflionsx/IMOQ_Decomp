@@ -599,6 +599,7 @@ void ccBossKyvia04::Action()
     }
 }
 
+#line 765
 void ccBossKyvia04::DeadKyviaVoice()
 {
     if (actCount == 30) { ccSeOn3DNote(0xC0, pos, 60); }
@@ -1434,6 +1435,7 @@ void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
     }
 }
 
+#line 2119
 int ccBossKyvia04::KyviaMagicDamage(float* pos)
 {
     int flg;
@@ -2961,6 +2963,7 @@ void ccBossKyvia04::ThunderDmg()
 }
 
 // Returns 1 when the sequence ends
+#line 3988
 unsigned char ccBossKyvia04::ThunderSound()
 {
     actCount++;

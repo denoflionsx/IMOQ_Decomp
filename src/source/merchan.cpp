@@ -508,6 +508,7 @@ int ccMerchan::sysopeAct()
     return 0;
 }
 
+#line 764
 static void breederInfluence(ccChar* p)
 {
     ccMerchan* mp;

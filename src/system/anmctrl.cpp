@@ -2,6 +2,7 @@
 #include "system/libcc3d.h"
 #include "system/sysaxis.h"
 
+#line 48
 unsigned int ccAnmCtrlColor_GetSize(unsigned int flag)
 {
     switch (flag) {
@@ -25,6 +26,7 @@ static void ccAnmCtrlColorLiner_Init(ccAnmCtrlColorLinerWork* w, ccAnmCtrlColorL
     w->fcnt = 0;
 }
 
+#line 63
 void ccAnmCtrlColor_Init(char*& work, void* ctrl, unsigned int flag)
 {
     switch (flag) {
@@ -130,6 +132,7 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
     return 0;
 }
 
+#line 202
 unsigned int ccAnmCtrlFloat_GetSize(unsigned int flag)
 {
     switch (flag) {
@@ -153,6 +156,7 @@ static void ccAnmCtrlFloatLiner_Init(ccAnmCtrlFloatLinerWork* w, ccAnmCtrlFloatL
     w->fcnt = 0;
 }
 
+#line 217
 void ccAnmCtrlFloat_Init(char*& work, void* ctrl, unsigned int flag)
 {
     switch (flag) {
@@ -189,6 +193,7 @@ static inline void ccAnmCtrlFloatLiner_Set(float& val, ccAnmCtrlFloatLinerWork* 
     val = w->val + key->val * ((float)time / (float)key->time);
 }
 
+#line 234
 void ccAnmCtrlFloat_Set(float& val, char*& work, unsigned int time, unsigned int flag, float defval)
 {
     switch (flag) {
@@ -258,6 +263,7 @@ void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
     return 0;
 }
 
+#line 391
 unsigned int ccAnmCtrlFVec3_GetSize(unsigned int flag)
 {
     switch (flag) {
@@ -283,6 +289,7 @@ static void ccAnmCtrlFVec3Liner_Init(ccAnmCtrlFVec3LinerWork* w, ccAnmCtrlFVec3L
     w->fcnt = 0;
 }
 
+#line 405
 void ccAnmCtrlFVec3_Init(char*& work, void* ctrl, unsigned int flag)
 {
     switch (flag) {
@@ -375,6 +382,7 @@ static inline void ccAnmCtrlFVec3Liner_Set(float (*m1)[4], ccAnmCtrlFVec3LinerWo
     m1[2][2] = w->z + key->z * t;
 }
 
+#line 442
 void ccAnmCtrlFVec3_Set(sceVu0FVECTOR* m1, char*& work, unsigned int time, unsigned int flag)
 {
     sceVu0UnitMatrix(m1);
@@ -451,6 +459,7 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
     return 0;
 }
 
+#line 598
 unsigned int ccAnmCtrlRot_GetSize(unsigned int flag)
 {
     switch (flag) {
@@ -481,6 +490,7 @@ static inline void ccAnmCtrlRotLiner_Init(ccAnmCtrlRotLinerWork* w, ccAnmCtrlRot
     w->fcnt = 0;
 }
 
+#line 612
 void ccAnmCtrlRot_Init(char*& work, void* ctrl, unsigned int flag)
 {
     switch (flag) {
@@ -527,6 +537,7 @@ static inline void ccAnmCtrlRotLiner_Set(float (*m0)[4], ccAnmCtrlRotLinerWork* 
     sceVu0MulMatrix(m0, m0, w->mat);
 }
 
+#line 629
 void ccAnmCtrlRot_Set(sceVu0FVECTOR* m0, char*& work, unsigned int time, unsigned int flag)
 {
     sceVu0UnitMatrix(m0);

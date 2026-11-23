@@ -78,6 +78,7 @@ void ccInitRand()
     }
 }
 
+#line 136
 int ccRand()
 {
     int rnd;
@@ -96,6 +97,7 @@ float ccRandF(float sc)
     return sc * (ccRand() / 2147483648.0);
 }
 
+#line 162
 float ccRandF(float sc, float abs)
 {
     float ret;
@@ -111,6 +113,7 @@ float ccRandF(float sc, float abs)
 
 static unsigned short lastRnd;
 
+#line 184
 signed short ccRandS()
 {
     lastRnd = (unsigned short)((lastRnd ^ 0x1100) - 0x6553) << 2 | (slong)((unsigned short)((lastRnd ^ 0x1100) - 0x6553) >> 14);

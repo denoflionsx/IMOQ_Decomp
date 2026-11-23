@@ -188,6 +188,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
     }
 }
 
+#line 212
 void ccMenuWindow::SetType(int t)
 {
     switch (t) {
@@ -515,6 +516,7 @@ static void DrawTabRow(ccMenuWindow* window, char (&tiles)[32])
 }
 
 // Tab n of m is selected, sn cells wide
+#line 536
 void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
 {
     float x = dx; // Unused
@@ -646,6 +648,7 @@ enum {
     DividerBottom = 18
 };
 
+#line 768
 void ccMenuWindow::DispSquareW2(int w0, int w1, int h, char* str)
 {
     float x = dx;
@@ -774,6 +777,7 @@ void ccMenuWindow::DispLineH(int h)
     MakePacket(20, 1);
 }
 
+#line 951
 void ccMenuWindow::DispLineV(int v)
 {
     float x = dx;
@@ -1134,11 +1138,13 @@ void ccInitMenuWindow(ccLayer* layer)
     menuWin->layer = layer;
 }
 
+#line 1393
 void ccDelMenuWindow()
 {
     delete menuWin;
 }
 
+#line 1403
 ccMenuList::ccMenuList()
 {
     element = 0;
@@ -1156,6 +1162,7 @@ ccMenuList::ccMenuList()
     index = 0;
 }
 
+#line 1514
 ccNoiz::ccNoiz()
 {
     cntRn = 0;
@@ -1169,6 +1176,7 @@ ccNoiz::ccNoiz()
     breverse = new ccBufferReverce;
 }
 
+#line 1530
 ccNoiz::~ccNoiz()
 {
     delete bsample;
@@ -1177,6 +1185,7 @@ ccNoiz::~ccNoiz()
     delete noizLayer;
 }
 
+#line 1541
 void ccNoiz::SetNoizRn(int rn)
 {
     if (rn > 0) {
@@ -1198,6 +1207,7 @@ void ccNoiz::SetNoizBs(int bs)
     }
 }
 
+#line 1561
 void ccNoiz::SetNoizBr(int br)
 {
     if (br >= 0) {

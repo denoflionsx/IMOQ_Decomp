@@ -189,6 +189,7 @@ SaveData_control::SaveData_control()
     tempPN = 1;
 }
 
+#line 250
 SaveData_control::~SaveData_control()
 {
     if (icon) delete icon;

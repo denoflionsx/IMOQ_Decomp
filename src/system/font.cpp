@@ -78,6 +78,7 @@ void fontSend(ccLayer* sl)
     }
 }
 
+#line 107
 void fontOnFlip()
 {
     FlipDown(&fontDef->flipFlag);
@@ -90,6 +91,7 @@ void fontOffFlip()
     FlipUp(&scFadeDef->flipFlag);
 }
 
+#line 131
 void ccFont::SetType(int t)
 {
     switch (t) {
@@ -112,6 +114,7 @@ void ccFont::SetType(int t)
     }
 }
 
+#line 157
 void ccFont::MakeNum(int t, int clm, ulong num)
 {
     if (clm > 127) { clm = 127; }
@@ -124,6 +127,7 @@ void ccFont::MakeNum(int t, int clm, ulong num)
     MakePacketStr(fontTempStr, 0);
 }
 
+#line 170
 void ccFont::MakeSignedNum(int clm, slong num)
 {
     if (clm > 126) { clm = 126; }
@@ -1106,6 +1110,7 @@ int ccKanjiStrWidth(char* m, int kt)
     return i;
 }
 
+#line 2058
 char* ccKanjiStrSeparate(char* m, int n)
 {
     int i;

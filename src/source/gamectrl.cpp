@@ -1060,6 +1060,7 @@ void ccChangeCmndTarget(ccChar* cmnd)
 }
 
 // Whether cmnd is in a command list
+#line 1379
 unsigned char ccCheckTarget(ccChar* cmnd)
 {
     ccChar* cmndt;
@@ -1416,6 +1417,7 @@ int ccCalcTagPos(sceVu0FVECTOR& pos, sceVu0IVECTOR& hv, float* ofs)
 
 static ccRecoveryReq recoveryReq[16];
 
+#line 1796
 void ccInitRecoveryReq()
 {
     ccRecoveryReq* rr;
@@ -1467,6 +1469,7 @@ void ccCtrlRecoveryReq()
 
 static ccFlyFont flyFontCtrl[16];
 
+#line 1865
 void ccInitFlyFont()
 {
     ccFlyFont* ff;
@@ -1626,6 +1629,7 @@ ccDamUprStr* ccEntryFlyFontNewExp(int col, int exp, float*, ccChar* ch)
     return ccDamUprStr::AddStr(str, col, 3, ch, 1.0f, 1.0f);
 }
 
+#line 2033
 ccDamUprStr* ccEntryFlyFontNewLevelDown(int col, float*, ccChar* ch)
 {
     return ccDamUprStr::AddStr(ffstrLEVELDOWN, col, 3, ch, 1.0f, 1.0f);

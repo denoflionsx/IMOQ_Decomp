@@ -324,6 +324,7 @@ ccBoss04::ccBoss04()
     ChangePatternTbl(boss04NormalActTbl, 0);
 }
 
+#line 947
 ccBoss04::~ccBoss04()
 {
     delete anm;
@@ -1340,6 +1341,7 @@ void ccBoss04::OnThinkBackDash()
     }
 }
 
+#line 2848
 void ccBoss04::OnThinkJump()
 {
 }

@@ -77,6 +77,7 @@ FOBJECT::FOBJECT()
     rot[0] = rot[1] = rot[2] = 0.0f;
 }
 
+#line 71
 FOBJECT::~FOBJECT()
 {
     if (clump) { delete clump; }
@@ -103,6 +104,7 @@ void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, 
     my = (int)(ypos / 600.0f);
 }
 
+#line 114
 void FOBJECT::Draw(float*)
 {
     float len;
@@ -267,6 +269,7 @@ void FOBJECT2::HitEnable()
     }
 }
 
+#line 320
 FCOVER::FCOVER()
 {
     type = 0;

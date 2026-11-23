@@ -521,6 +521,7 @@ void ccBoss08_c::OnMagicCamera(float* vp, float* d, float* offset, int id)
     }
 }
 
+#line 1081
 void ccBoss08_c::OnPauseSlave()
 {
     m_pauseSlaveFlag = 1;
@@ -589,6 +590,7 @@ void ccBoss08_c::OnThinkNeutral()
     }
 }
 
+#line 1208
 void ccBoss08_c::OnThinkDmg()
 {
     ChangeAction(0, 1, 0);
@@ -1197,6 +1199,7 @@ void ccBoss08_c::OnThinkSlaveAttack()
     }
 }
 
+#line 1896
 void ccBoss08_c::OnThinkWander()
 {
     int count = actCount++;
@@ -1761,6 +1764,7 @@ ccBoss08Eye::ccBoss08Eye()
     }
 }
 
+#line 2633
 ccBoss08Eye::~ccBoss08Eye()
 {
     delete anm;
@@ -1855,6 +1859,7 @@ void ccBoss08Eye::OnThinkNeutral()
     sceVu0ApplyMatrix(m_posB, mat, offset);
 }
 
+#line 2765
 void ccBoss08Eye::OnThinkTeraLaser()
 {
     sceVu0FVECTOR tposP;
@@ -1877,6 +1882,7 @@ void ccBoss08Eye::OnThinkLaser()
     m_moveSpdB = 0.0f;
 }
 
+#line 2792
 void ccBoss08Eye::Order(int cmd)
 {
     if (cmd != 23) { ChangeAction(cmd, 3, 0); }
@@ -1946,6 +1952,7 @@ ccBoss08KillerEye::~ccBoss08KillerEye()
     anm = 0;
 }
 
+#line 2904
 void ccBoss08KillerEye::Main()
 {
     ccBoss::Main();

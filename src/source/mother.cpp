@@ -230,6 +230,7 @@ void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
     ChangeRequest(6, 7);
 }
 
+#line 345
 void ccGame::ChangeArea(int a, int n)
 {
     switch (a) {
@@ -269,6 +270,7 @@ int ccGame::CheckSceneReplace()
     return 0;
 }
 
+#line 377
 int ccGame::CompArea()
 {
     int ret = 0;
@@ -278,6 +280,7 @@ int ccGame::CompArea()
     return ret;
 }
 
+#line 393
 int ccGame::CompTown()
 {
     int ret = 0;
@@ -287,6 +290,7 @@ int ccGame::CompTown()
     return ret;
 }
 
+#line 401
 int ccGame::CompField()
 {
     int ret = 0;
@@ -296,6 +300,7 @@ int ccGame::CompField()
     return ret;
 }
 
+#line 409
 int ccGame::CompDungeon()
 {
     int ret = 0;
@@ -879,6 +884,7 @@ ccFileList strcmnFileList = { 1, "STR8000E.CCS" };
 ccFileList datadrainFileList = { 1, "STR8001E.CCS" };
 ccFileList happyakuyujunFileList = { 1, "STR8800E.CCS" };
 
+#line 1407
 void ccSetFileListCmn()
 {
     ccInitFileList();
@@ -962,6 +968,7 @@ void ccSetFileListDungeonDel()
     ccAddFileListOne(&datadrainFileList);
 }
 
+#line 1484
 static void ccSetFileListDemo()
 {
     ccSetFileListGcmn();
@@ -980,6 +987,7 @@ static void ccSetFileListDesktop()
     ccAddFileListOne(&happyakuyujunFileList);
 }
 
+#line 1497
 static void ccSetFileListToppage()
 {
     ccSetFileListGcmn();

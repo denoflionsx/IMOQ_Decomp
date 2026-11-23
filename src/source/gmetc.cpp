@@ -254,6 +254,7 @@ unsigned char ccGimEtc::main()
     return ret;
 }
 
+#line 535
 unsigned char ccGimEtc::ctrlWarning()
 {
     return 0;
@@ -678,6 +679,7 @@ unsigned char ccGimEtc::ctrlFountain()
     return 0;
 }
 
+#line 1481
 unsigned char ccGimEtc::ctrlEntrance()
 {
     return 0;

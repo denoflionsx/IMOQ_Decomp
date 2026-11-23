@@ -107,6 +107,7 @@ int dbits = 6;
 
 unsigned int hufts;
 
+#line 238
 ccUngzip::ccUngzip()
 {
     ifname = "";
@@ -128,6 +129,7 @@ ccUngzip::~ccUngzip()
     ccFree(window);
 }
 
+#line 265
 void ccUngzip::SetBuffer(ccRingBufferTh* _rb, ccRingBufferTh* _wb)
 {
     rb = _rb;
@@ -193,6 +195,7 @@ unsigned int ccUngzip::Decode(unsigned int)
     return bytes_out;
 }
 
+#line 398
 unsigned int ccUngzip::updcrc(unsigned char* s, unsigned int n)
 {
     unsigned int c;
@@ -285,6 +288,7 @@ void ccUngzip::flush_window()
     }
 }
 
+#line 710
 int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsigned short* d, unsigned short* e, huft** t, int* m)
 {
     unsigned int a; // counter for codes of length k
@@ -468,6 +472,7 @@ int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsign
     return y != 0 && g != 1;
 }
 
+#line 897
 int ccUngzip::huft_free(huft* t)
 {
     huft* p;
@@ -629,6 +634,7 @@ int ccUngzip::inflate_stored()
     return 0;
 }
 
+#line 1149
 int ccUngzip::inflate_fixed()
 {
     int i;
@@ -829,6 +835,7 @@ int ccUngzip::inflate_dynamic()
     return 0;
 }
 
+#line 1405
 int ccUngzip::inflate_block(int* e)
 {
     // The DEFLATE header starts at the current bit position.
@@ -876,6 +883,7 @@ int ccUngzip::inflate_block(int* e)
     return 2;
 }
 
+#line 1455
 int ccUngzip::inflate()
 {
     int e;

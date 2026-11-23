@@ -203,6 +203,7 @@ ret:
     return;
 }
 
+#line 253
 static void VSyncCallBack()
 {
     ccSys->frameRateCnt++;
@@ -477,12 +478,14 @@ void ccSystem::SwapDoubleBuffer(int l_page)
     page = l_page;
 }
 
+#line 1687
 void ccSystem::SetFrameRate(int frame)
 {
     frameRate = frame;
     frameRateCnt = 0;
 }
 
+#line 1692
 int ccSystem::GetFrameRate()
 {
     return frameRate;

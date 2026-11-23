@@ -145,11 +145,13 @@ static int DroppedPlayer()
     return plw.pw != 0;
 }
 
+#line 740
 void ccSpcChar::SetActNum(int n)
 {
     actNum = n;
 }
 
+#line 755
 void ccSpcChar::SetActNumOld(int n)
 {
     actNumOld = n;
@@ -499,6 +501,7 @@ float ccSpcChar::DistanceToTarget(ccChar* tt)
     return result;
 }
 
+#line 1467
 int ccSpcChar::CheckBootStatus()
 {
     return ccSpcManager.registry[SpcListNum].bootParam;
@@ -537,6 +540,7 @@ void ccSpcChar::RequestChatCmd(int cmd, ccChar* tp, int sid)
     if (ai) { ai->RequestChatCmd(cmd, tp, sid); }
 }
 
+#line 1530
 void ccSpcChar::TransferIn()
 {
     actNum = 13;
@@ -743,6 +747,7 @@ int ccSpcChar::HitCheck(float* movePos)
     return result;
 }
 
+#line 1856
 int ccSpcChar::CheckSpRegeneSpeed()
 {
     if (moveFlag || skillID) { return 0; }
@@ -864,6 +869,7 @@ void ccSPC::Initialise()
     }
 }
 
+#line 2073
 int ccSPC::CheckSpc(int spcID)
 {
     int i;
@@ -1215,6 +1221,7 @@ void ccSPC::Reboot()
     SetParty();
 }
 
+#line 2771
 void ccSPC::DeleteNoPartyMember()
 {
 }
@@ -1384,21 +1391,25 @@ void ccSpcWakeup()
     ccSpcManager.Wakeup();
 }
 
+#line 3304
 void ccSpcConditionEffectON()
 {
     spcConditionEffectFlag = 1;
 }
 
+#line 3311
 void ccSpcConditionEffectOFF()
 {
     spcConditionEffectFlag = 0;
 }
 
+#line 3318
 unsigned char ccSpcConditionEffectSW()
 {
     return spcConditionEffectFlag;
 }
 
+#line 3325
 ccChar* ccSpcGetCharPtr(int n)
 {
     return ccSpcManager.registry[n].charPtr;
@@ -1597,6 +1608,7 @@ void ccAddRequestFileListSpc()
     }
 }
 
+#line 3663
 char* ccGateHackOutCcsName()
 {
     return GateHackOutCcsName[gateHackingOutID];
@@ -1633,6 +1645,7 @@ void ccMakeName(char* header, char* name, char* file, int cmd)
     }
 }
 
+#line 3798
 int ccSpcRegistryNum()
 {
     return ccSpcManager.registryNum;

@@ -379,6 +379,7 @@ void ccRegisterInu()
     }
 }
 
+#line 524
 ccChar* ccEntryChibiGuso(ccEntry* ent)
 {
     ccPGuso* inu;
@@ -2322,6 +2323,7 @@ void ccPGuso::evoEff()
 }
 
 // Dust behind the running adult
+#line 2502
 void ccPGuso::effect()
 {
     ccObj* op;
@@ -2476,6 +2478,7 @@ int ccPgAdultCheck(int townNum, int pgType)
     return result - 0x91;
 }
 
+#line 2792
 void ccPGuso::testDisp()
 {
 }

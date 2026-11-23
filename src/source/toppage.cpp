@@ -23,11 +23,13 @@ static ccFileList toppageFileList[2] = {
     { -1, 0 },
 };
 
+#line 73
 void ccAddRequestFileListToppage()
 {
     ccAddFileList(toppageFileList);
 }
 
+#line 83
 void ccThToppageDelete(void* data)
 {
     delete (ccThToppageCtrl*)data;
@@ -70,6 +72,7 @@ ccThToppageCtrl::ccThToppageCtrl()
     _SetCommand(0);
 }
 
+#line 164
 ccThToppageCtrl::~ccThToppageCtrl()
 {
     delete m_anmEnter;

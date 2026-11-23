@@ -349,36 +349,43 @@ int ccMemReduce(void* adrs, unsigned int newsize)
     return 1;
 }
 
+#line 1634
 void* ccMalloc(unsigned int size)
 {
     return _ccMalloc(0, size, 0, 0);
 }
 
+#line 1636
 void* ccMallocB(unsigned int size)
 {
     return _ccMalloc(0, size, 0, 2);
 }
 
+#line 1638
 void* ccMemalign(unsigned int align, unsigned int size)
 {
     return _ccMalloc(align, size, 0, 0);
 }
 
+#line 1640
 void* ccMemalignB(unsigned int align, unsigned int size)
 {
     return _ccMalloc(align, size, 0, 2);
 }
 
+#line 1642
 void ccFree(void* adrs)
 {
     _ccFree(adrs);
 }
 
+#line 1643
 void* operator new(usize size)
 {
     return _ccMalloc(0, size, 0, 0);
 }
 
+#line 1644
 void operator delete(void* adrs)
 {
     _ccFree(adrs);

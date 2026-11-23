@@ -50,6 +50,7 @@ void ccParty::DelMember(int listNum)
     }
 }
 
+#line 108
 int ccParty::CheckMemberID(int spcID)
 {
     int i;
@@ -61,16 +62,19 @@ int ccParty::CheckMemberID(int spcID)
     return -1;
 }
 
+#line 145
 int getPartyMenberID(int n)
 {
     return ccPartyManager.memberID[n];
 }
 
+#line 152
 ccChar* getPartyMenberChar(int n)
 {
     return ccPartyManager.memberChar[n];
 }
 
+#line 159
 int getPartyMenberNum()
 {
     return ccPartyManager.num;
@@ -105,11 +109,13 @@ unsigned char checkPartyAnnihilation()
     return ccPartyManager.CheckAnnihilation();
 }
 
+#line 182
 int checkPartyMenberNum(int n)
 {
     return ccPartyManager.CheckMemberID(n);
 }
 
+#line 188
 void resignParty(int spcID)
 {
     int listNum;

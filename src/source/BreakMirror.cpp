@@ -244,6 +244,7 @@ void BreakMirror::EndData()
     }
 }
 
+#line 384
 unsigned char BreakMirror::CheckAnmEnd()
 {
     if (f == 2) {

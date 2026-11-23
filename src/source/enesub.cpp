@@ -292,6 +292,7 @@ unsigned int ccFractionalHsv(unsigned int c0, float per0, float per1)
 }
 
 // Cubic Bezier
+#line 426
 void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t)
 {
     float b0;
@@ -1022,6 +1023,7 @@ int ccCheckDustColor(ccChar* tp)
     return c;
 }
 
+#line 2420
 void ccEnemyEffDust(float* lpos, int num, float scale)
 {
     ccEnemyEffDust(lpos, num, scale, 30, 0x6D);
@@ -1149,6 +1151,7 @@ ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
     }
 }
 
+#line 2747
 ccEnemyDustCtrl::~ccEnemyDustCtrl()
 {
     ccEnemyDust* lds;
@@ -1230,6 +1233,7 @@ void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
     }
 }
 
+#line 2896
 void ccPiLimit(float* rot)
 {
     if (*rot > 3.1415927f) { *rot -= 6.2831855f; }
@@ -1584,6 +1588,7 @@ void ccEnemyBrPart::explode()
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 3695
 ccEnemyBreath::ccEnemyBreath()
 {
 }
@@ -2458,6 +2463,7 @@ ccEnemyWeaponCtrl::ccEnemyWeaponCtrl(int wn, ccEnemyWpInfo* wi, ccEntryObj* op)
     }
 }
 
+#line 5589
 ccEnemyWeaponCtrl::~ccEnemyWeaponCtrl()
 {
     ccEnemyWeapon* lwp;

@@ -271,11 +271,13 @@ void TOBJ::Move()
     }
 }
 
+#line 360
 BIRD::BIRD()
 {
     clump = 0;
 }
 
+#line 364
 BIRD::~BIRD()
 {
     delete clump;
@@ -305,6 +307,7 @@ void BIRD::SetPos(float x, float y)
     pos[1] = startpos[1];
 }
 
+#line 401
 void BIRD::Draw()
 {
     clump->Draw();

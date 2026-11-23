@@ -410,6 +410,7 @@ ccBoss08::ccBoss08()
     }
 }
 
+#line 778
 ccBoss08::~ccBoss08()
 {
     delete anm;
@@ -776,6 +777,7 @@ inline void ccBoss08::ChangeNextPattern()
     ccBoss::ChangeNextPattern();
 }
 
+#line 1429
 void ccBoss08::OnThinkDmg()
 {
     ChangeAction(0, 0, 0);
@@ -1247,6 +1249,7 @@ void ccBoss08::_ChangeVibeType(int n)
     }
 }
 
+#line 2191
 void ccBoss08::_BeginBlink(int time, unsigned int color)
 {
     m_blinkCount = time;
@@ -1296,6 +1299,7 @@ ccBoss08Seed::ccBoss08Seed()
     eai->scaleTime = 30.0f;
 }
 
+#line 2266
 ccBoss08Seed::~ccBoss08Seed()
 {
     delete anm;

@@ -198,6 +198,7 @@ static inline int RegisterBossEff(ccIBossEff* eff)
     return index;
 }
 
+#line 290
 void ccBoss03BlurParamCB(float* s, float* r, unsigned int* abgr)
 {
     static float blurRad = 0.0f;
@@ -292,6 +293,7 @@ void ccThBossEffect(void* data)
     }
 }
 
+#line 1040
 ccIBossEff* ccGetBossEffAdrs(int n)
 {
     return _g_bossEffManager->m_effTbl[n];
@@ -377,6 +379,7 @@ void ccBossEffManager::OffCinemaMode()
     }
 }
 
+#line 1253
 void ccBossEffManager::Release()
 {
     if (m_bInitialized == 1) {
@@ -401,6 +404,7 @@ void ccBossEffManager::DeleteAllEffects()
     }
 }
 
+#line 1346
 unsigned char ccBossEffManager::IsEnabledEffect(ccIBossEff* eff)
 {
     if (!eff) { return 0; }
@@ -410,6 +414,7 @@ unsigned char ccBossEffManager::IsEnabledEffect(ccIBossEff* eff)
     return 0;
 }
 
+#line 1352
 unsigned char ccBossEffManager::IsValidAdrs(ccIBossEff* eff)
 {
     ccIBossEff** tbl;
@@ -751,12 +756,14 @@ void ccEffSamonRing::BurstTransparency(float trans)
     Tpoint = trans;
 }
 
+#line 1815
 void ccEffSamonRing::SetPosRot(float* pos, float* rot)
 {
     sceVu0CopyVector(Rot, rot);
     sceVu0CopyVector(Pos, pos);
 }
 
+#line 1830
 ccBossEffIceMissile::~ccBossEffIceMissile()
 {
     if (EffCmp) delete EffCmp;
@@ -1003,6 +1010,7 @@ void ccBossEffIceMissile::Spline()
     Pos[3] = 1.0f;
 }
 
+#line 2139
 ccBossEffLightningMissile::~ccBossEffLightningMissile()
 {
     if (EffCmp) { delete EffCmp; }
@@ -1209,6 +1217,7 @@ ccBossEffExplode::ccBossEffExplode(float* p)
     ccEnemyEffDust(pos, 10, 5.0f);
 }
 
+#line 2392
 ccBossEffExplode::~ccBossEffExplode()
 {
     delete anm;
@@ -1242,6 +1251,7 @@ void ccBossEffExplode::Draw()
     }
 }
 
+#line 2430
 ccBossEffBlazeMissile::~ccBossEffBlazeMissile()
 {
     if (EffCmp) { delete EffCmp; }
@@ -2555,6 +2565,7 @@ void ccBossEffMagicalBall::SetSpPoint()
     }
 }
 
+#line 4166
 void ccBossEffMagicalBall::Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time)
 {
     float b1;
@@ -2754,6 +2765,7 @@ void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
     HellCou = 0;
 }
 
+#line 4401
 HellSpecialExpress::~HellSpecialExpress()
 {
     if (BungAnm) { delete BungAnm; }
@@ -2938,6 +2950,7 @@ void HellSpecialExpress::Draw()
     }
 }
 
+#line 4632
 void HellSpecialExpress::Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time)
 {
     float b1;
@@ -3117,6 +3130,7 @@ void ccBossEffCinemaFade::CinemaOn(int skillID)
     CineMode = 2;
 }
 
+#line 4827
 void ccBossEffCinemaFade::CinemaOff()
 {
     CineMode = 4;
@@ -3153,6 +3167,7 @@ void ccBossEffCinemaFade::Init(CinemaDataSet* Data)
     m_bEnabled = 1;
 }
 
+#line 4876
 void ccBossEffCinemaFade::Clear()
 {
     m_layer = 0;
@@ -3303,6 +3318,7 @@ void ccBossEffCinemaFade::Draw()
     }
 }
 
+#line 5291
 ccBossEffWaveShock::~ccBossEffWaveShock()
 {
     delete anm;
@@ -3636,6 +3652,7 @@ void ccBossEffMeteoSworm::Draw()
     }
 }
 
+#line 5819
 ccBossEffMeteo2::~ccBossEffMeteo2()
 {
     delete m_anmFire;
@@ -3772,6 +3789,7 @@ ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
     m_bEnabled = 1;
 }
 
+#line 5989
 ccBossEffIceBreak::~ccBossEffIceBreak()
 {
     delete m_cmpIce;
@@ -4444,6 +4462,7 @@ ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
     m_bEnabled = 1;
 }
 
+#line 6879
 ccBossEffRockTower::~ccBossEffRockTower()
 {
     delete[] m_towerTbl;
@@ -4528,6 +4547,7 @@ static ccClump* CreateBossEffectClump(const char (&name)[12], ccStream* stream)
     return new ccClump(stream, name);
 }
 
+#line 7023
 ccBossEffAutoSamonRing::~ccBossEffAutoSamonRing()
 {
     if (m_ring) { delete m_ring; }
@@ -4577,6 +4597,7 @@ ccBossEffTransform::ccBossEffTransform(float* pos)
     m_bEnabled = 1;
 }
 
+#line 7104
 ccBossEffTransform::~ccBossEffTransform()
 {
     delete m_cmpLay;
@@ -4693,6 +4714,7 @@ ccBossEffFinalPhotonFlash::ccBossEffFinalPhotonFlash(float* pos)
     m_bEnabled = 1;
 }
 
+#line 7222
 ccBossEffFinalPhotonFlash::~ccBossEffFinalPhotonFlash()
 {
     delete m_corona;
@@ -5045,6 +5067,7 @@ ccBossEffLaserShot::ccBossEffLaserShot(float* sp, float* ep, float v)
     m_bEnabled = 1;
 }
 
+#line 7764
 ccBossEffLaserShot::~ccBossEffLaserShot()
 {
     delete m_laser;
@@ -5096,6 +5119,7 @@ void ccBossEffLaserShot::Draw()
     ccTransPosP2W(m_pos, m_pos);
 }
 
+#line 7842
 ccBossEffLightBallShock::~ccBossEffLightBallShock()
 {
     delete m_dome;
@@ -5550,6 +5574,7 @@ ccBossEffThunder3::ccBossEffThunder3(sceVu0FVECTOR* sp, sceVu0FVECTOR* ep, float
     m_bEnabled = 1;
 }
 
+#line 8535
 ccBossEffThunder3::~ccBossEffThunder3()
 {
     delete[] m_coTbl;
@@ -5723,6 +5748,7 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float
     m_bEnabled = 1;
 }
 
+#line 8711
 ccBossEffEnergyGrow::~ccBossEffEnergyGrow()
 {
     delete[] m_energyTbl;
@@ -5987,6 +6013,7 @@ ccBossEffFlush::ccBossEffFlush(float* pos, float ss, float es)
     m_bEnabled = 1;
 }
 
+#line 9042
 ccBossEffFlush::~ccBossEffFlush()
 {
     delete m_corona;
@@ -6047,6 +6074,7 @@ ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar*
     m_bEnabled = 1;
 }
 
+#line 9118
 ccBossEffRefrectionLaser::~ccBossEffRefrectionLaser()
 {
     delete[] m_refCharTbl;
@@ -6195,6 +6223,7 @@ void ccBossEffRefrectionLaser::Draw()
     }
 }
 
+#line 9314
 void ccBossEffRefrectionLaser::OffEnabled()
 {
     m_bEnabled = 0;
@@ -6297,6 +6326,7 @@ ccBossEffWave::ccBossEffWave(float* pos, ccBossEffWaveCB func)
     m_bEnabled = 1;
 }
 
+#line 9673
 ccBossEffWave::~ccBossEffWave()
 {
     delete m_anmWave;
@@ -6355,6 +6385,7 @@ ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
     m_bEnabled = 1;
 }
 
+#line 9836
 ccBossEffEnergyGrow2::~ccBossEffEnergyGrow2()
 {
     delete m_effPhoton;
@@ -6514,6 +6545,7 @@ ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, fl
     m_bEnabled = 1;
 }
 
+#line 10045
 ccBossEffTeraLaser::~ccBossEffTeraLaser()
 {
     delete m_cmpLaser;
@@ -6991,6 +7023,7 @@ ccBossEffLaserRain::ccBossEffLaserRain(float* tpos)
     m_bEnabled = 1;
 }
 
+#line 10756
 ccBossEffLaserRain::~ccBossEffLaserRain()
 {
     delete m_laserWhite;
@@ -7318,6 +7351,7 @@ ccBossEffPhantom::ccBossEffPhantom(float* pos, float dirc)
     m_bEnabled = 1;
 }
 
+#line 11166
 ccBossEffPhantom::~ccBossEffPhantom()
 {
     delete m_corona;
@@ -7900,32 +7934,38 @@ int ccBossEffMagicSquareCreate(float* pos, int Mode)
     return -1;
 }
 
+#line 12062
 int ccBossEffExplodeCreate(float* pos)
 {
     return RegisterBossEff(new ccBossEffExplode(pos));
 }
 
+#line 12095
 int ccBossEffNeedleCreate(float* p, float l, float v, float a, int n, short t1, short t2, short t3)
 {
     return RegisterBossEff((ccIBossEff*)new ccBossEffNeedle(p, l, v, a, n, t1, t2, t3));
 }
 
+#line 12130
 int ccBossEffMeteoSwormCreate(float* sp, float* ep, int n, float radius, float v, sceVu0FVECTOR* syncPos)
 {
     return RegisterBossEff(new ccBossEffMeteoSworm(sp, ep, n, radius, v, syncPos));
 }
 
+#line 12145
 int ccBossEffIceBreakCreate(float* tpos, float scale)
 {
     return RegisterBossEff(new ccBossEffIceBreak(tpos, scale));
 }
 
+#line 12159
 int ccBossEffThunderStormCreate(float* pos, float radius, int n)
 {
     ccSeOnNote(41, 67);
     return RegisterBossEff(new ccBossEffThunderStorm(pos, radius, n));
 }
 
+#line 12189
 int ccBossEffLightCreate(float* vec, int mode, int time, int delay)
 {
     return RegisterBossEff(new ccBossEffLight(vec, mode, time, delay));
@@ -7941,11 +7981,13 @@ int ccBossEffDeadCreate(float* pos, float* ran, int time)
     return RegisterBossEff(new ccBossEffDead(pos, ran, time));
 }
 
+#line 12222
 int ccBossEffRockTowerCreate(float* pos, int num)
 {
     return RegisterBossEff((ccIBossEff*)new ccBossEffRockTower(pos, num));
 }
 
+#line 12242
 int ccBossEffForceGeneratorCreate(float* pos, float* dirc, float velocity, float genR, float outR, int num, int life, int type)
 {
     return RegisterBossEff(new ccBossEffBrightMagicSquare(pos, dirc, velocity, genR, outR, num, life, type));
@@ -7956,16 +7998,19 @@ int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int type
     return RegisterBossEff(new ccBossEffAutoSamonRing(pos, dirc, param, type));
 }
 
+#line 12284
 int ccBossEffFinalPhotonFlashCreate(float* pos)
 {
     return RegisterBossEff(new ccBossEffFinalPhotonFlash(pos));
 }
 
+#line 12313
 int ccBossEffSpikeRainCreate(ccChar* ch, ccChar* master, ccBossEffSpikeRainCB funcCB)
 {
     return RegisterBossEff((ccIBossEff*)new ccBossEffSpikeRain(ch, master, funcCB));
 }
 
+#line 12341
 int ccBossEffLaserShotCreate(float* sp, float* ep, float v)
 {
     return RegisterBossEff(new ccBossEffLaserShot(sp, ep, v));
@@ -7991,16 +8036,19 @@ inline ccBossEffLightBallShock::ccBossEffLightBallShock(float* pos)
     m_bEnabled = 1;
 }
 
+#line 12353
 int ccBossEffLightBallShockCreate(float* pos)
 {
     return RegisterBossEff(new ccBossEffLightBallShock(pos));
 }
 
+#line 12365
 int ccBossEffStarDustFlashCreate(float* pos, float* targetPos)
 {
     return RegisterBossEff(new ccBossEffStarDustFlash(pos, targetPos));
 }
 
+#line 12386
 int ccBossEffThunder3Create(sceVu0FVECTOR* sp, sceVu0FVECTOR* ep, float scale, int life, int sync, int col)
 {
     return RegisterBossEff(new ccBossEffThunder3(sp, ep, scale, life, sync, col));
@@ -8036,6 +8084,7 @@ static int DroppedDiffusion(float* pos)
     return -1;
 }
 
+#line 12425
 int ccBossEffEnergyGrowCreate(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int type)
 {
     return RegisterBossEff(new ccBossEffEnergyGrow(pos, gp, vp, rp, fp, life, type));
@@ -8107,6 +8156,7 @@ int ccBossEffTransEffectCreate(float* pos)
     return -1;
 }
 
+#line 12595
 int ccBossEffPhantomCreate(float* pos, float dirc)
 {
     return RegisterBossEff(new ccBossEffPhantom(pos, dirc));
@@ -8120,6 +8170,7 @@ int ccBossEffWaveCreate(float* pos, ccBossEffWaveCB func)
     return RegisterBossEff(n);
 }
 
+#line 12614
 int ccBossEffFlushCreate(float* pos, float ss, float es)
 {
     return RegisterBossEff(new ccBossEffFlush(pos, ss, es));

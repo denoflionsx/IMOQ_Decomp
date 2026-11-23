@@ -188,6 +188,7 @@ ccBoss07::ccBoss07()
     SetDefMode(0);
 }
 
+#line 680
 ccBoss07::~ccBoss07()
 {
     delete anmw;
@@ -1344,6 +1345,7 @@ void ccBoss07::OnThinkEpitaphWave()
     }
 }
 
+#line 2520
 void ccBoss07::OnThinkPoison()
 {
 }

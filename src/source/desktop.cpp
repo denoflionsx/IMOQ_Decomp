@@ -20,6 +20,7 @@
 
 unsigned char DESKTOP_FLG;
 
+#line 46
 void ccThDesktopDelete(void* data)
 {
     delete (Desktop_control*)data;

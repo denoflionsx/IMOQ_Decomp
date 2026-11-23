@@ -455,6 +455,7 @@ void ccBossKyvia02::Action()
     }
 }
 
+#line 734
 void ccBossKyvia02::DeadKyviaVoice()
 {
     if (actCount == 30) { ccSeOn3DNote(0xC0, pos, 60); }
@@ -888,6 +889,7 @@ int ccBossKyvia02::CheckDmgSmokeEff()
     return HpProccess;
 }
 
+#line 1430
 int ccBossKyvia02::KyviaMagicDamage(float* pos)
 {
     int flg;
@@ -1847,6 +1849,7 @@ void ccBossKyvia02::ThunderDmg()
 }
 
 // Returns 1 when the sequence ends
+#line 2488
 unsigned char ccBossKyvia02::ThunderSound()
 {
     actCount++;

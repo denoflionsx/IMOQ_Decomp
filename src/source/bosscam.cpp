@@ -93,6 +93,7 @@ void ccBossCam::CamMain()
     QuakeFlg = 0;
 }
 
+#line 200
 void ccBossCam::QuakeCam(float* vec)
 {
     Quakevector[0] = ccRandF(vec[0]);
@@ -478,6 +479,7 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
     return rot;
 }
 
+#line 804
 ccBossCam::~ccBossCam()
 {
     changeCamera(1);

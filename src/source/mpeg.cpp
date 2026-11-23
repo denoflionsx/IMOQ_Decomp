@@ -285,6 +285,7 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     return retFlag;
 }
 
+#line 205
 static int defMain(void*)
 {
     readMpeg(videoDec, readBuf, &infile);
@@ -359,11 +360,13 @@ static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
     return 1;
 }
 
+#line 404
 void switchThread()
 {
     RotateThreadReadyQueue(20);
 }
 
+#line 413
 static int isAudioOK()
 {
     return isWithAudio ? audioDecIsPreset(audioDec) : 1;
@@ -460,6 +463,7 @@ static void termAll()
     strFileClose(&infile);
 }
 
+#line 649
 void proceedAudio()
 {
     audioDecSendToIOP(audioDec);
@@ -479,12 +483,14 @@ void voBufCreate(VoBuf* f, int size)
     }
 }
 
+#line 678
 void voBufDelete(VoBuf* f)
 {
     ccFree(f->tag);
     ccFree((void*)DmaAddr(f->data));
 }
 
+#line 690
 int voBufIsFull(VoBuf* f)
 {
     return f->count == f->size;
@@ -628,6 +634,7 @@ end:
     return 0;
 }
 
+#line 934
 int handler_endimage(int)
 {
     if (isFrameEnd) {
@@ -647,6 +654,7 @@ void startDisplay(int waitEven)
     vblankCount = 0;
 }
 
+#line 963
 void endDisplay()
 {
     isCountVblank = 0;
@@ -710,6 +718,7 @@ int pcmCallback(sceMpeg* mp, sceMpegCbDataStr* str, void* data)
     return (ret > 0) ? 1 : 0;
 }
 
+#line 1063
 static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1)
 {
     if (d0 + d1 < s0 + s1) {
@@ -733,16 +742,19 @@ static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, uns
     return s0 + s1;
 }
 
+#line 1125
 void readBufCreate(ReadBuf* b)
 {
     b->put = b->count = 0;
     b->size = READ_BUF_SIZE;
 }
 
+#line 1135
 void readBufDelete(ReadBuf*)
 {
 }
 
+#line 1142
 int readBufBeginPut(ReadBuf* b, unsigned char** ptr)
 {
     int size;
@@ -754,6 +766,7 @@ int readBufBeginPut(ReadBuf* b, unsigned char** ptr)
     return size;
 }
 
+#line 1158
 int readBufEndPut(ReadBuf* b, int size)
 {
     int size_ok = (size < b->size - b->count) ? size : b->size - b->count;
@@ -764,6 +777,7 @@ int readBufEndPut(ReadBuf* b, int size)
     return size_ok;
 }
 
+#line 1172
 int readBufBeginGet(ReadBuf* b, unsigned char** ptr)
 {
     if (b->count) {
@@ -772,6 +786,7 @@ int readBufBeginGet(ReadBuf* b, unsigned char** ptr)
     return b->count;
 }
 
+#line 1184
 int readBufEndGet(ReadBuf* b, int size)
 {
     int size_ok = (size < b->count) ? size : b->count;
@@ -956,6 +971,7 @@ int viBufReset(ViBuf* f)
     return 1;
 }
 
+#line 1528
 void viBufBeginPut(ViBuf* f, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1)
 {
     int es;
@@ -1294,27 +1310,32 @@ int videoDecCreate(VideoDec* vd, unsigned char* mpegWork, int mpegWorkSize, u_lo
     return 1;
 }
 
+#line 2039
 int videoDecSetStream(VideoDec* vd, int strType, int ch, int (*cb)(sceMpeg*, sceMpegCbData*, void*), void* data)
 {
     sceMpegAddStrCallback(&vd->mpeg, (sceMpegStrType)strType, ch, cb, data);
     return 1;
 }
 
+#line 2050
 void videoDecBeginPut(VideoDec* vd, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1)
 {
     viBufBeginPut(&vd->vibuf, ptr0, len0, ptr1, len1);
 }
 
+#line 2059
 void videoDecEndPut(VideoDec* vd, int size)
 {
     viBufEndPut(&vd->vibuf, size);
 }
 
+#line 2068
 void videoDecReset(VideoDec* vd)
 {
     vd->state = 0;
 }
 
+#line 2077
 int videoDecDelete(VideoDec* vd)
 {
     viBufDelete(&vd->vibuf);
@@ -1323,11 +1344,13 @@ int videoDecDelete(VideoDec* vd)
     return 1;
 }
 
+#line 2089
 void videoDecAbort(VideoDec* vd)
 {
     vd->state = 1;
 }
 
+#line 2098
 unsigned int videoDecGetState(VideoDec* vd)
 {
     return vd->state;
@@ -1450,11 +1473,13 @@ int decBs0(VideoDec* vd)
     return status;
 }
 
+#line 2307
 int mpegError(sceMpeg*, sceMpegCbDataError*, void*)
 {
     return 1;
 }
 
+#line 2316
 int mpegNodata(sceMpeg*, sceMpegCbData*, void*)
 {
     switchThread();
@@ -1474,6 +1499,7 @@ int mpegRestartDMA(sceMpeg*, sceMpegCbData*, void*)
     return 1;
 }
 
+#line 2350
 int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp* cbts, void*)
 {
     TimeStamp ts;
@@ -1484,6 +1510,7 @@ int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp* cbts, void*)
     return 1;
 }
 
+#line 2365
 static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1)
 {
     if (d0 + d1 < s0 + s1) {
@@ -1621,6 +1648,7 @@ void audioDecEndPut(AudioDec* ad, int size)
     ad->totalBytes += size;
 }
 
+#line 2676
 int audioDecIsPreset(AudioDec* ad)
 {
     return ad->totalBytesSent >= ad->iopBuffSize;

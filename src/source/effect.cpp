@@ -427,6 +427,7 @@ ccParticleForceFieldParam hitPhotonDummyF2 = { 1, 0, 6, 0, 0.0f, { 4.0f, 1.0f, 3
 ccParticleGenerator hitPhotonDummyG(0, 0, 0, 0, 0);
 ccParticleGenerator hitPhotonDummyStrG(0, 0, 0, 0, 0);
 
+#line 981
 void ccSetQuaternion(float* q, float* v, float w)
 {
     sceVu0FVECTOR t;
@@ -3431,6 +3432,7 @@ void ccEffect::FadeIn(int fadeInTime, int tt)
     }
 }
 
+#line 5489
 void ccEffect::FadeOut(int fadeOutTime, int tt)
 {
     if (cnt >= tt - fadeOutTime) {
@@ -3441,6 +3443,7 @@ void ccEffect::FadeOut(int fadeOutTime, int tt)
     }
 }
 
+#line 5504
 void ccEffect::FadeInOut(int fadeInTime, int fadeOutTime, int life)
 {
     if (cnt <= fadeInTime) {
@@ -7391,6 +7394,7 @@ void ccEffect::MainStr()
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 12024
 int effCheckAttributeGuardEntry(ccChar* tp)
 {
     int i;
@@ -7402,6 +7406,7 @@ int effCheckAttributeGuardEntry(ccChar* tp)
     return -1;
 }
 
+#line 12040
 int effAddAttributeGuardEntry(ccChar* tp)
 {
     int i;
@@ -7416,6 +7421,7 @@ int effAddAttributeGuardEntry(ccChar* tp)
     return -1;
 }
 
+#line 12059
 int effDelAttributeGuardEntry(ccChar* tp)
 {
     int i;

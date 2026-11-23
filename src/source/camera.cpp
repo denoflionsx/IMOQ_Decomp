@@ -161,11 +161,13 @@ void cameraInit(int type)
 }
 #pragma global_optimizer reset
 
+#line 374
 int checkCameraID()
 {
     return camID;
 }
 
+#line 381
 int checkCameraType()
 {
     return activeCamPtr->type;
@@ -298,6 +300,7 @@ void setCameraCtrlType(int n)
     cameraControlType = n;
 }
 
+#line 765
 int checkCameraCtrlType()
 {
     return cameraControlType;
@@ -349,26 +352,31 @@ void cameraSet()
     ccLayer::active = &sysLayer;
 }
 
+#line 832
 void cameraSetPos(float* pos, int id)
 {
     sceVu0CopyVector(cameraList[id]->pos, pos);
 }
 
+#line 838
 void cameraSetView(float* view, int id)
 {
     sceVu0CopyVector(cameraList[id]->view, view);
 }
 
+#line 844
 void cameraSetRot(float* rot, int id)
 {
     sceVu0CopyVector(cameraList[id]->rot, rot);
 }
 
+#line 850
 void cameraGetPos(float* pos, int id)
 {
     sceVu0CopyVector(pos, cameraList[id]->pos);
 }
 
+#line 856
 void cameraGetView(float* pos, int id)
 {
     sceVu0CopyVector(pos, cameraList[id]->view);
@@ -408,6 +416,7 @@ void cameraGetRot2(float* rot, int id)
     }
 }
 
+#line 901
 void changeCamera(int id)
 {
     camID = id;
@@ -937,6 +946,7 @@ float checkCameraDistModValue()
     return value;
 }
 
+#line 2296
 void cameraSoftReset()
 {
     sceVu0FVECTOR t;
@@ -976,6 +986,7 @@ void cameraSoftResetParam(short dz, short dx, float dist)
     tcam.dist = dist;
 }
 
+#line 2348
 void ccTransPosW2CZW(float* np, float* bp, float dist)
 {
     sceVu0FVECTOR tp;

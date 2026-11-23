@@ -781,6 +781,7 @@ int ccBossKyvia01::CheckDmgSmokeEff()
     return HpProccess;
 }
 
+#line 1312
 int ccBossKyvia01::KyviaMagicDamage(float* pos)
 {
     int flg;
@@ -1312,6 +1313,7 @@ void ccBossKyvia01::MegidFlame()
     }
 }
 
+#line 1989
 void ccBossKyvia01::Slave()
 {
     for (int i = 0; i < 1; i++) {

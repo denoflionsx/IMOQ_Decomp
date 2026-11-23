@@ -151,6 +151,7 @@ int ccSkillRangeCheck(int id, float dist)
     return ccSkillRangeCheck(ccGetSkillParam(id), dist);
 }
 
+#line 1267
 int ccSkillRangeCheck(ccSkillParam* param, float dist)
 {
     if (dist <= param->triggerRange) {
@@ -861,6 +862,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkill* sp)
     return ccSkillDamage(attacker, target, sp->param, sp->acFlag, sp->GetID());
 }
 
+#line 2451
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, int skillID)
 {
     short acFlag = 0;

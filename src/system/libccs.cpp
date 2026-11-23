@@ -25,15 +25,18 @@ ccStreamReader::ccStreamReader()
 {
 }
 
+#line 661
 ccStreamReader::~ccStreamReader()
 {
 }
 
+#line 682
 void ccStreamReader::SetStreamBuffer(void* blockAdrs, int blockSize, short blockNum, short (*check)(), short flag)
 {
     OpenBuffer(blockAdrs, blockSize, blockNum);
 }
 
+#line 692
 void ccStreamReader::SetDataAdrs(void* dataAdrs)
 {
     OpenData(dataAdrs);
@@ -113,12 +116,14 @@ void ccStream::Init(ccStreamReader* _reader)
     ccscRoot = this;
 }
 
+#line 818
 ccStream::ccStream(ccStreamReader* reader)
 {
     Init(reader);
     dataTop = 0;
 }
 
+#line 827
 ccStream* ccStream::GetCCSAdrs(const char* name)
 {
     ccStream* ccs;
@@ -132,6 +137,7 @@ ccStream* ccStream::GetCCSAdrs(const char* name)
 }
 
 // A missing stream is not fatal
+#line 838
 ccStream* ccStream::GetCCSAdrsNE(const char* name)
 {
     ccStream* ccs;
@@ -400,6 +406,7 @@ ccStream::~ccStream()
     }
 }
 
+#line 1074
 void ccStream::DelBboxChunk(ccBboxChunk* chunk)
 {
     ccFree(chunk);
@@ -424,6 +431,7 @@ void ccStream::DelModelChunk(ccModelChunk* modelChunk)
     ccFree(modelChunk);
 }
 
+#line 1108
 void ccStream::DelClumpChunk(ccClumpChunk* chunk)
 {
     ccFree(chunk->parentTbl);
@@ -435,11 +443,13 @@ void ccStream::DelPartChunk(ccPartChunk* chunk)
     ccFree(chunk);
 }
 
+#line 1123
 void ccStream::DelObjChunk(ccObjChunk* chunk)
 {
     ccFree(chunk);
 }
 
+#line 1129
 void ccStream::DelEffChunk(ccEffChunk* chunk)
 {
     ccFree(chunk);
@@ -451,16 +461,19 @@ void ccStream::DelHitChunk(ccHitChunk* chunk)
     ccFree(chunk);
 }
 
+#line 1142
 void ccStream::DelMaterialChunk(ccMaterialChunk* chunk)
 {
     ccFree(chunk);
 }
 
+#line 1149
 void ccStream::DelCamChunk(ccCamChunk* chunk)
 {
     ccFree(chunk);
 }
 
+#line 1155
 void ccStream::DelLightChunk(void* chunk)
 {
     ccFree(chunk);
@@ -725,6 +738,7 @@ static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& data
     }
 }
 
+#line 1713
 static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {
     union {
@@ -1336,6 +1350,7 @@ void ccStream::CompleteDecodeSetup()
     CompleteSubst();
 }
 
+#line 2986
 void ccAnmNote::DelAll()
 {
     ccAnmNote* now;
@@ -1865,6 +1880,7 @@ static void ccStream_PlaySceneThread(ccTscb* tscb)
         tscb->Breath(1);
 }
 
+#line 3736
 ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
 {
     sceneTscb = ccStartThread(ccStream_PlaySceneThread, pri, 0x800);
@@ -2034,6 +2050,7 @@ static ccTscb* DroppedDebugPlayScene(ccStream* ccsc, unsigned int pri)
     return ccsc->sceneTscb;
 }
 
+#line 4213
 void ccStream::PrtDebugStatus(int lx, int ly)
 {
     // Status, frame and stream name share one advancing font cursor.

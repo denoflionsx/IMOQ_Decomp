@@ -1846,12 +1846,14 @@ void ccBoss02::CharRangeHold()
     }
 }
 
+#line 2978
 void ccBoss02::LockTarget()
 {
     LockTargetFlg = 0;
     ResetData();
 }
 
+#line 2985
 void ccBoss02::UnLockTarget()
 {
     LockTargetFlg = 2;
@@ -2390,6 +2392,7 @@ void ccBoss02::BlazeAttack()
     }
 }
 
+#line 3812
 void ccBoss02::Slave()
 {
     for (int i = 0; i < 4; i++) {
@@ -2505,6 +2508,7 @@ void ccBoss02Slave::EnemyAttackStream(int ID)
     }
 }
 
+#line 4031
 ccBoss02Slave::~ccBoss02Slave()
 {
     delete Mirror;
@@ -2752,12 +2756,14 @@ void ccBoss02Slave::EnemyBurst()
     ccSeOn3DNote(66, pos, 45);
 }
 
+#line 4447
 void ccBoss02Slave::GetPosRot(sceVu0FVECTOR* Getpos, sceVu0FVECTOR* Getrot)
 {
     ARRAY_ASSIGN(*Getpos, pos);
     ARRAY_ASSIGN(*Getrot, dirc);
 }
 
+#line 4465
 void ccBoss02Slave::GetMasterTarget()
 {
     targetChar = master->targetChar;

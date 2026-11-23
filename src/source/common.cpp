@@ -302,6 +302,7 @@ void ccChar::SetBaseParam(ccEnemyParamData* d, ccEnemyParam* b)
     condition.dead = 0;
 }
 
+#line 591
 void ccChar::SetBaseParam(ccNpcParam* b)
 {
     base = &b->base;
@@ -309,6 +310,7 @@ void ccChar::SetBaseParam(ccNpcParam* b)
     condition.dead = 0;
 }
 
+#line 597
 void ccChar::SetBaseParam(ccGimmickParam* b)
 {
     base = &b->base;
@@ -820,6 +822,7 @@ void ccChar::ClearCondition()
     condition.invincible = 0;
 }
 
+#line 1200
 void ccChar::ClearCondition(ccSpcParam* sp)
 {
     ClearCondition();
@@ -836,6 +839,7 @@ void ccChar::ClearCondition(ccEnemyParam* ep)
     ep->PPcount = 0;
 }
 
+#line 1220
 void ccStoreSpcCondition()
 {
     for (int i = 0; i < 18; i++) {
@@ -1018,6 +1022,7 @@ void ccChar::LevelDown()
     if (SP > p->maxSP) SP = p->maxSP;
 }
 
+#line 1465
 int ccChar::CalcBattleDamage(ccChar* t, int s, float mag, int h)
 {
     return CalcBattleDamage(t, ccGetSkillParam(s), mag, h);
@@ -2414,6 +2419,7 @@ int ccChar::CheckCharAttribute(int flag)
     return an;
 }
 
+#line 2606
 void ccClearParamElement(ccCharParamElement* p)
 {
     ccBattleAbility* bt;
@@ -2441,6 +2447,7 @@ void ccClearParamElement(ccCharParamElement* p)
     to->body = 0;
 }
 
+#line 2639
 void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int limMax, int limMin)
 {
     ccAddBattleAbility(&d->battleAbility, &s->battleAbility, limMax, limMin);
@@ -2448,6 +2455,7 @@ void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int limMax,
     ccAddTolerance(&d->tolerance, &s->tolerance, limMax, limMin);
 }
 
+#line 2651
 void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int limMin)
 {
     d->pAtk += s->pAtk;
@@ -2483,6 +2491,7 @@ void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int 
     else if (d->mEva < limMin) d->mEva = limMin;
 }
 
+#line 2691
 void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
 {
     d->soil += s->soil;
@@ -2510,6 +2519,7 @@ void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
     else if (d->dark < limMin) d->dark = limMin;
 }
 
+#line 2724
 void ccAddTolerance(ccTolerance* d, ccTolerance* s, int limMax, int limMin)
 {
     d->spirit += s->spirit;
@@ -2521,6 +2531,7 @@ void ccAddTolerance(ccTolerance* d, ccTolerance* s, int limMax, int limMin)
     else if (d->body < limMin) d->body = limMin;
 }
 
+#line 2741
 void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
 {
     d->pAtk += s->pAtk * m;
@@ -2556,6 +2567,7 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
     else if (d->mEva < 0) d->mEva = 0;
 }
 
+#line 2781
 void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
 {
     d->soil += s->soil * m;
@@ -2583,6 +2595,7 @@ void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
     else if (d->dark < 0) d->dark = 0;
 }
 
+#line 2831
 void ccSetBeffToCondition(ccCondition* d, ccBattleEffect* s)
 {
     if (d->drainHP < s->drainHP) {
@@ -2602,26 +2615,31 @@ void ccSetBeffToCondition(ccCondition* d, ccBattleEffect* s)
     }
 }
 
+#line 2856
 ccSpcParam* ccGetCharParam(int i)
 {
     return &saveData->spcParam[i];
 }
 
+#line 2867
 ccEnemyParamData* ccGetEnemyParam(int i)
 {
     return &enemyTbl[i].param;
 }
 
+#line 2878
 ccNpcParam* ccGetNpcParam(int i)
 {
     return &npcTbl[i].param;
 }
 
+#line 2889
 ccGimmickParam* ccGetGimmickParam(int i)
 {
     return &gimmickTbl[i].param;
 }
 
+#line 2900
 ccSkillParam* ccGetSkillParam(int i)
 {
     return &skillTbl[i];
@@ -2659,51 +2677,61 @@ ccItemParam* ccGetItemParam(int i)
     return &it[low];
 }
 
+#line 2945
 ccEquipmentParam* ccGetEquipHeadParam(int i)
 {
     return &equipmentHeadTbl[i];
 }
 
+#line 2955
 ccEquipmentParam* ccGetEquipBodyParam(int i)
 {
     return &equipmentBodyTbl[i];
 }
 
+#line 2965
 ccEquipmentParam* ccGetEquipArmParam(int i)
 {
     return &equipmentArmTbl[i];
 }
 
+#line 2975
 ccEquipmentParam* ccGetEquipLegParam(int i)
 {
     return &equipmentLegTbl[i];
 }
 
+#line 2985
 ccEquipmentParam* ccGetEquipWeapon1Param(int i)
 {
     return &equipmentWeapon1Tbl[i];
 }
 
+#line 2989
 ccEquipmentParam* ccGetEquipWeapon2Param(int i)
 {
     return &equipmentWeapon2Tbl[i];
 }
 
+#line 2993
 ccEquipmentParam* ccGetEquipWeapon3Param(int i)
 {
     return &equipmentWeapon3Tbl[i];
 }
 
+#line 2997
 ccEquipmentParam* ccGetEquipWeapon4Param(int i)
 {
     return &equipmentWeapon4Tbl[i];
 }
 
+#line 3001
 ccEquipmentParam* ccGetEquipWeapon5Param(int i)
 {
     return &equipmentWeapon5Tbl[i];
 }
 
+#line 3005
 ccEquipmentParam* ccGetEquipWeapon6Param(int i)
 {
     return &equipmentWeapon6Tbl[i];
@@ -2818,6 +2846,7 @@ int ccGetJobWeaponCategory(int job)
     return wt;
 }
 
+#line 3124
 ccBossParamData* ccGetBossParam(int i)
 {
     return &bossTbl[i];

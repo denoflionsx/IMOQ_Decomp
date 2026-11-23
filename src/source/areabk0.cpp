@@ -370,6 +370,7 @@ void EVENTAREAB8::DrawObj()
     }
 }
 
+#line 453
 void EVENTAREAB8::DrawObj2()
 {
 }
@@ -405,6 +406,7 @@ void EVENTAREAB8::Move()
     }
 }
 
+#line 486
 int EVENTAREAB8::IsMove()
 {
     return move;

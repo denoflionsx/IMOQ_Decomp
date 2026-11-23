@@ -9,6 +9,7 @@ float clipy = 240.0f;
 float SinCosTbl[1025];
 
 // Compares 30 of 32 bytes; ignores the last two
+#line 9
 int ccCmpChunkName(const char* name1, const char* name2)
 {
     if (*(const u64*)(name1 + 0) == *(const u64*)(name2 + 0) && *(const u64*)(name1 + 8) == *(const u64*)(name2 + 8)

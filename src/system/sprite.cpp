@@ -92,10 +92,12 @@ ccSprite::ccSprite()
     clutChunk = 0;
 }
 
+#line 120
 ccSprite::~ccSprite()
 {
 }
 
+#line 128
 void ccSprite::SetPrim(int m, int t)
 {
     if (m) {
@@ -763,12 +765,14 @@ static inline void CopyTexTo(ccSprite* d, ccSprite* m)
     d->tex1 = tex1;
 }
 
+#line 888
 void ccSprite::CopyTex(ccSprite* m)
 {
     tex0 = m->tex0;
     tex1 = m->tex1;
 }
 
+#line 898
 void ccSprite::Trans()
 {
     ccLayer* l = GetDrawLayer();
@@ -840,6 +844,7 @@ void ccSprite::SetTex(char* ccs, char* chunk, int tr)
     }
 }
 
+#line 981
 ccMask::ccMask(int m, int ms)
 {
     SetPrim(m, 0);
@@ -850,6 +855,7 @@ ccMask::ccMask(int m, int ms)
     }
 }
 
+#line 995
 ccMask::~ccMask()
 {
     if (msp) { delete msp; }

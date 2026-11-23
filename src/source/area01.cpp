@@ -183,6 +183,7 @@ void EVENTAREA01::DrawObj2()
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
 
+#line 255
 void EVENTAREA01::DrawFloor()
 {
     int i;

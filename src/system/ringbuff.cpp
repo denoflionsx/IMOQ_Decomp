@@ -34,6 +34,7 @@ ccRingBufferTh::ccRingBufferTh()
     overCheck = 0;
 }
 
+#line 199
 ccRingBufferTh::~ccRingBufferTh()
 {
     CloseBuffer();
@@ -66,6 +67,7 @@ void ccRingBufferTh::OpenBufferData(void* adrs, unsigned int size, unsigned int 
     buffType = 1;
 }
 
+#line 312
 void ccRingBufferTh::OpenBuffer(unsigned int bsize, unsigned int bnum)
 {
     OpenBuffer(0, bsize, bnum);
@@ -134,6 +136,7 @@ void ccRingBufferTh::ResetBuffer()
     }
 }
 
+#line 411
 int ccRingBufferTh::CheckCancelWriteBlock()
 {
     return exitWrite;
@@ -205,6 +208,7 @@ end:
     return wsize;
 }
 
+#line 514
 void ccRingBufferTh::SetWriteBlock(unsigned int wsize)
 {
     wbptr += wsize;
@@ -300,6 +304,7 @@ end:
     return rsize;
 }
 
+#line 744
 void ccRingBufferTh::SetReadBlock(unsigned int rsize)
 {
     rbptr += rsize;
@@ -314,6 +319,7 @@ void* ccRingBufferTh::GetReadPointer()
     return 0;
 }
 
+#line 777
 void ccRingBufferTh::SetReadPointer(void* adrs)
 {
     unsigned int cnt;

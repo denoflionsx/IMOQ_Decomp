@@ -7,6 +7,7 @@
 
 ccView* ccView::root;
 
+#line 98
 void ccView::GetWindowPos(int* pos)
 {
     pos[0] = scissor.SCAX0 << 4;
@@ -15,6 +16,7 @@ void ccView::GetWindowPos(int* pos)
     pos[3] = (scissor.SCAY1 + 1) << 4;
 }
 
+#line 116
 void ccView::GetScreenClip(float* pos)
 {
     pos[0] = bboxClipMin[0];
@@ -109,6 +111,7 @@ inline void SetLayerScreen(ccView* v)
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 266
 void ccView::SetAspect(float _ax, float _ay)
 {
     ax = _ax;
@@ -116,6 +119,7 @@ void ccView::SetAspect(float _ax, float _ay)
     SetLayerScreen(this);
 }
 
+#line 276
 void ccView::SetLayerCenter(float _fcx, float _fcy)
 {
     fcx = _fcx;

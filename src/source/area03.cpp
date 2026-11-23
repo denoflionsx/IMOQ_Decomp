@@ -104,6 +104,7 @@ EVENTAREA03::EVENTAREA03()
     worldman->SetStartPos(tpos);
 }
 
+#line 142
 EVENTAREA03::~EVENTAREA03()
 {
 }
@@ -121,6 +122,7 @@ void EVENTAREA03::DrawBG()
     bg[0]->Draw();
 }
 
+#line 162
 void EVENTAREA03::DrawObj()
 {
 }

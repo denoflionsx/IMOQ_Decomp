@@ -98,6 +98,7 @@ static void setNearest();
 float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType);
 float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType);
 
+#line 130
 void initHitCheck1()
 {
     ccCharHitEntryNum = 0;

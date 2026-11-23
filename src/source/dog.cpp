@@ -90,6 +90,7 @@ inline ccDummyPosChunk* GetMarker(char* name)
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
 }
 
+#line 122
 ccChar* ccEntryDog(ccEntry* ent)
 {
     ccDog* inu;

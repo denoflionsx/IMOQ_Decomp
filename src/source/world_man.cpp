@@ -649,6 +649,7 @@ unsigned int seed = 13;
 int randcnt;
 
 // Drives all field and dungeon generation
+#line 482
 unsigned int fieldrand(unsigned int range)
 {
     randcnt++;
@@ -1065,11 +1066,13 @@ void WORLD_MAN::SetDungeonTypeFromField()
     }
 }
 
+#line 1043
 EVENTAREA_INFO* WORLD_MAN::GetEventAreaInfo()
 {
     return FindEventAreaInfo(eventAreaNumber);
 }
 
+#line 1047
 EVENTAREA_INFO* WORLD_MAN::GetEventAreaInfo(int n)
 {
     return FindEventAreaInfo(n);
@@ -1394,6 +1397,7 @@ void WORLD_MAN::GoField()
     }
 }
 
+#line 1385
 void WORLD_MAN::GetCenter(float* c)
 {
     sceVu0CopyVector(c, centerPos);
@@ -1638,11 +1642,13 @@ int WORLD_MAN::GetTime()
     }
 }
 
+#line 1713
 int WORLD_MAN::GetBG()
 {
     return bgnum;
 }
 
+#line 1726
 int WORLD_MAN::GetFieldType()
 {
     return fieldtype;
@@ -2722,6 +2728,7 @@ void WORLD_MAN::EntryGimmick()
     }
 }
 
+#line 3045
 void WORLD_MAN::SetActiveLayer(int layer)
 {
     switch (layer) {
@@ -2750,26 +2757,31 @@ void WORLD_MAN::SetActiveLayer(int layer)
     return;
 }
 
+#line 3072
 int WORLD_MAN::GetTownType()
 {
     return game->town;
 }
 
+#line 3076
 int WORLD_MAN::GetDungeonType()
 {
     return dungeonType[game->dungeon];
 }
 
+#line 3090
 int WORLD_MAN::CheckEventArea()
 {
     return eventAreaFlag;
 }
 
+#line 3094
 int WORLD_MAN::GetEventAreaNumber()
 {
     return eventAreaNumber;
 }
 
+#line 3098
 void WORLD_MAN::SetLightDirection(ccDistantLight* light)
 {
     mainLight = light;
@@ -2787,6 +2799,7 @@ void WORLD_MAN::AwakeDistantLight()
 }
 
 // A dungeon map cell spans 300 world units, with its center 150 units from each edge.
+#line 3122
 void WORLD_MAN::Get2DPos(float* pos3d, float* pos2d)
 {
     switch (flag) {
@@ -2797,6 +2810,7 @@ void WORLD_MAN::Get2DPos(float* pos3d, float* pos2d)
     }
 }
 
+#line 3135
 void WORLD_MAN::Get3DPos(float* pos3d, float* pos2d)
 {
     switch (flag) {
@@ -2815,6 +2829,7 @@ unsigned char* WORLD_MAN::Get2DMapPtr()
     return dungeon[game->dungeon]->smallmap[dungeon[game->dungeon]->level][0];
 }
 
+#line 3152
 void WORLD_MAN::Get2DMapInfo(int* data)
 {
     // The minimap uses the corner and side length of the current room in map cells.
@@ -3512,36 +3527,43 @@ int WORLD_MAN::GetFood()
     return 0x17;
 }
 
+#line 3671
 void WORLD_MAN::SetTransMode(int m)
 {
     transMode = m;
 }
 
+#line 3674
 int WORLD_MAN::GetTransMode()
 {
     return transMode;
 }
 
+#line 3678
 void WORLD_MAN::SetTransCenter(float* p)
 {
     sceVu0CopyVector(transCenter, p);
 }
 
+#line 3681
 void WORLD_MAN::GetTransCenter(float* p)
 {
     sceVu0CopyVector(p, transCenter);
 }
 
+#line 3685
 void WORLD_MAN::SetTransDiff(float* p)
 {
     sceVu0CopyVector(transDiff, p);
 }
 
+#line 3692
 void WORLD_MAN::SetMapAlpha(float a)
 {
     mapAlpha = a;
 }
 
+#line 3695
 float WORLD_MAN::GetMapAlpha()
 {
     return mapAlpha;
@@ -3656,6 +3678,7 @@ void WORLD_MAN::ChangeMapMode()
     }
 }
 
+#line 3822
 void WORLD_MAN::SetPrevRoom(float* pos)
 {
     prevBlock = game->block;
@@ -3671,18 +3694,21 @@ void WORLD_MAN::GoPrevRoom()
     game->ChangeScene(2, game->GetTown(), game->GetField(), game->GetDungeon(), prevFloor, prevBlock);
 }
 
+#line 3846
 void WORLD_MAN::SetDungeonMarkerPoint(float* in0, float* in1)
 {
     sceVu0CopyVector(inPoint[0], in0);
     sceVu0CopyVector(inPoint[1], in1);
 }
 
+#line 3850
 void WORLD_MAN::GetDungeonMarkerPoint(float* in0, float* in1)
 {
     sceVu0CopyVector(in0, inPoint[0]);
     sceVu0CopyVector(in1, inPoint[1]);
 }
 
+#line 3855
 void WORLD_MAN::SetLastStage()
 {
     switch (flag) {
@@ -3755,10 +3781,12 @@ void ccThFieldDisp(void* data)
     }
 }
 
+#line 4135
 void fieldSel()
 {
 }
 
+#line 4175
 void dungeonSel()
 {
 }

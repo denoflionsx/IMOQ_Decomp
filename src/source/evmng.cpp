@@ -971,6 +971,7 @@ void ccEvent::Init()
     holdTscb = 0;
 }
 
+#line 1363
 void ccEvent::ClearCurrentOpen()
 {
     currentOpen.phase.phase = -1;
@@ -6270,6 +6271,7 @@ int ccEvent::AddTarget(ccEvTarget* e)
     return ret;
 }
 
+#line 7308
 void ccEvent::DelTarget(ccEvTarget* e)
 {
     int i;
@@ -6494,6 +6496,7 @@ void ccEvent::DelOperate(int num, int except, int sf)
     }
 }
 
+#line 7528
 void ccEvent::SetEventPos(int floor, int block, int posnum, float dirc, float* pos)
 {
     for (int i = 0; i < 16; i++) {
@@ -6510,6 +6513,7 @@ void ccEvent::SetEventPos(int floor, int block, int posnum, float dirc, float* p
     }
 }
 
+#line 7545
 void ccEvent::SetEventPoint(int floor, int block, int evnum)
 {
     int i;
@@ -7212,6 +7216,7 @@ void ccEnableThEvent(int lv)
     }
 }
 
+#line 8313
 void ccDisableThEvent()
 {
     SetEnablePhase(eventMng, -1);
@@ -7857,6 +7862,7 @@ void ccEntryEventMng()
     }
 }
 
+#line 9257
 static void ccEntryRandomNpc()
 {
     if (game->area == 0) {
@@ -8214,6 +8220,7 @@ void ccClearGtHack()
     gtHackFlag = 0;
 }
 
+#line 9786
 void ccSetGtHack()
 {
     gtHackFlag = 1;

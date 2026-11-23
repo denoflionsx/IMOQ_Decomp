@@ -2392,6 +2392,7 @@ void ccMenuCtrl::SetPanelBure(int id, short bure)
 }
 
 // Menus with their own display routine
+#line 2528
 void ccMenuCtrl::ExceptionDisp()
 {
     switch (menu) {
@@ -3089,6 +3090,7 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect
     settingKanji[5]->Extract(str);
 }
 
+#line 3559
 void ccMenuCtrl::StillOff()
 {
     still = 0;
@@ -3097,6 +3099,7 @@ void ccMenuCtrl::StillOff()
 }
 
 // Freezes the scene behind the menu
+#line 3569
 void ccMenuCtrl::StillOn()
 {
     still = 1;
@@ -3133,6 +3136,7 @@ void ccMenuCtrl::OpenMenu(int t)
 }
 
 // OpenMenu without the window animation
+#line 3615
 void ccMenuCtrl::OpenMenuNWD(int t)
 {
     openReqNum = -1;
@@ -3455,6 +3459,7 @@ int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
 
 // lim: bit 0 clamps x, bit 1 clamps y
 // Returns bit 0 = vertical move, bit 1 = horizontal move
+#line 4030
 int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys)
 {
     ccMenuList* ml = &menuList[menu];
@@ -3618,6 +3623,7 @@ void ccMenuCtrl::SetFountainCamera()
 }
 
 // Protect marker pn on c for 60 frames
+#line 4231
 void ccMenuCtrl::SetProtect(int pn, ccChar* c)
 {
     int i;
@@ -3746,6 +3752,7 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
 }
 
 // ca selects usable items, one equipment category, or all equipment
+#line 4387
 void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
 {
     int caTbl[5] = { -1, 11, 12, 14, -2 };
@@ -3804,6 +3811,7 @@ void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
 }
 
 // Key items are category 15, numbered by slot
+#line 4441
 void ccMenuCtrl::SetImportantItemList(int ca, ccItemList* itlist, int flag)
 {
     char* il;
@@ -3884,6 +3892,7 @@ void ccMenuCtrl::SetImportantItemList(int ca, ccItemList* itlist, int flag)
 }
 
 // SetItemList for the shared storage
+#line 4524
 void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
 {
     int caTbl[5] = { -1, 11, 12, 14, -2 };
@@ -11280,6 +11289,7 @@ void ccMenuCtrl::GateoutMenu()
     }
 }
 
+#line 11983
 void ccMenuCtrl::LogoutMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -11937,6 +11947,7 @@ void ccMenuCtrl::ScreenMenuDisp()
 }
 
 // Volumes: 0..32 in temp[], 0..256 saved; temp[3] is output 0..1
+#line 12740
 void ccMenuCtrl::SoundMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -12088,6 +12099,7 @@ void ccMenuCtrl::SoundMenuDisp()
 }
 
 // Returns to the title after two confirmations
+#line 12912
 void ccMenuCtrl::ResetMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -12244,6 +12256,7 @@ void ccMenuCtrl::DataDrainDemoMenuDisp()
     }
 }
 
+#line 13088
 void ccMenuCtrl::VoiceMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -12329,6 +12342,7 @@ void ccMenuCtrl::VoiceMenuDisp()
     }
 }
 
+#line 13174
 void ccMenuCtrl::StrwinMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -19879,6 +19893,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
 }
 
 // Chaos Gate; greys out entries with nothing to show
+#line 21001
 void ccMenuCtrl::GateMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -23556,6 +23571,7 @@ void ccOpenGameOverMenu()
     game->ChangeRequest(1, 7);
 }
 
+#line 25255
 void ccMenuCtrl::AreaInfoMenu()
 {
     switch (proccess) {
@@ -23641,6 +23657,7 @@ int ccGetParamColor(int n0, int n1)
 }
 
 // Gauge colour by fill percentage
+#line 25354
 int ccGetNowMaxColor(int n, int m)
 {
     int col;

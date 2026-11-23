@@ -163,6 +163,7 @@ ccTscb* ccLoadDispInit()
     return 0;
 }
 
+#line 222
 void ccLoadDisp::setupInit()
 {
     switch (loadType) {
@@ -348,6 +349,7 @@ void ccLoadDisp::serverDisp()
     kanji[4]->Disp(svname2, -1, 1.0f, 1.0f);
 }
 
+#line 492
 void ccLoadDispThDel(void*)
 {
     delete ld;

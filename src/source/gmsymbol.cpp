@@ -298,6 +298,7 @@ void ccGimSymbol::initFire()
     fireFlag = 1;
 }
 
+#line 510
 void ccGimSymbol::deleteFire()
 {
     ccSymFire* fr;
@@ -349,6 +350,7 @@ void ccGimSymbol::setFire(int ftype, int fnum)
     }
 }
 
+#line 599
 void ccGimSymbol::advanceFire()
 {
     int i;
