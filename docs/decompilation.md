@@ -1689,10 +1689,10 @@ with their guards. All twenty-seven retail row addresses match, preserving
 the independent flag tests, frame-rate pulse and cursor drawing APIs. Relative
 source-line spacing still differs; native sections remain unchanged.
 
-`ccBoss03::Main` keeps its attack-wait zero clamp with the guard. All nine
-retail row addresses remain, with one extra row at the test, down from two.
-The decrement stays separate to preserve native code; only line-table sections
-change. Base update, camera calculation and leaf-hold release are preserved.
+`ccBoss03::Main` decrements the attack wait and clamps it at zero on one line,
+`m_atkWait--; if (m_atkWait < 0) m_atkWait = 0;`, because retail has no row at the test
+(+0x6c). A pre-decrement inside the test changes native code. All nine retail row
+addresses match.
 
 The two-argument `ccRandF` keeps its negative and positive clamps with
 their guards. All eight retail row addresses match, preserving the nested
