@@ -12658,6 +12658,22 @@ field and array expansion accounts for most of its native instruction count.
 Checksums sum unsigned bytes into an unsigned short. The current-volume and
 previous-volume paths retain separate slot information and error handling.
 
+`MainProccess` tests each request-state condition with its own early return,
+as the zero-state guard does: retail has one row per test (+0x44, +0x50, +0x60
+and +0x6c before the port check, +0xc8 through +0x100 after it), each branching
+straight to the exit. The error-filter conditions nest in three `if`s, with one
+row each at +0x108, +0x120 and +0x158. The `ReadSys` and `DataRead` results are
+assigned in their `== 5` tests (rows at +0x3b0, +0x5d4, +0x840 and +0x1450, none
+at +0x3d4, +0x5f4, +0x868 or +0x1474). Each `gameCntStop` update is a one-line
+guard (no rows at +0x800, +0x13cc, +0x13ec, +0x1fdc, +0x20ec or +0x2264). The
+checksum loops read each byte into `im` before adding it: retail has rows at the
+load (+0x8ac, +0x14bc, +0x2130) and at the add (+0x8b4, +0x14c4, +0x2138), and
+`im` keeps its retail `r2` record. The stored checksum is read into `sum1` and
+tested on one line (rows at +0x8d0 and +0x14e0, none at +0x8d4 or +0x14e4). The
+save path's `DataWrite` takes `saveData` through `sd`, assigned in its own
+`else` block: retail has a row at the `saveData` load (+0x2214) and another at
+the call (+0x2218). All 264 retail row addresses match.
+
 Inventory additions copy and clear the existing list, merge the requested item,
 then restore items by category and increasing ID. `ccAddSkill` reuses its `n` and
 `ix` locals while sorting rather than introducing separate minimum temporaries.
