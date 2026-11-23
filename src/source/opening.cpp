@@ -684,20 +684,26 @@ static int DroppedOpening()
     return n + ccSys->count;
 }
 
+#line 800
 void ccOpening_Control::SetVolCcs()
 {
+
     ccStream* ccsc;
 
     switch (m_NowVol) {
+
     case 1:
         ccsc = ccStream::GetCCSAdrs("title1");
         break;
+
     case 2:
         ccsc = ccStream::GetCCSAdrs("title2");
         break;
+
     case 3:
         ccsc = ccStream::GetCCSAdrs("title3");
         break;
+
     case 4:
         ccsc = ccStream::GetCCSAdrs("title4");
         break;
@@ -833,6 +839,7 @@ void ccOpening_Control::Delete()
     delete m_O_light;
 }
 
+#line 995
 #line 995
 ccOpening_Control::ccOpening_Control()
 {

@@ -278,17 +278,19 @@ ICONPOS RT04ICONPOS[6] = {
     { 17, 128, 231, 24, -1, -1, -1, -1, 128 }, { 112, 50, 231, 72, -1, -1, -1, -1, 128 }, { 121, 128, 231, 0, -1, -1, -1, -1, 128 },
 };
 
+#line 367
 void ROOTTOWN04::DrawObj()
 {
+
     int i;
 
     objTexGrp->LockBlt();
+
     for (i = 0; i < sizeof(RT_MODELTABLE04) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
         }
     }
-
     for (i = 0; i < sizeof(RT_OBJTABLE04) / sizeof(STATIC_OBJ_INFO); i++) {
         if (anmArray[i]->type == 2) {
             anmArray[i]->Draw();
@@ -297,13 +299,16 @@ void ROOTTOWN04::DrawObj()
 
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN04::DrawObj2()
 {
+
     int i;
 
     objTexGrp2->LockBlt();
+
     for (i = 0; i < sizeof(RT_MODELTABLE04) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 3) {
             modelArray[i]->Draw();
@@ -318,10 +323,12 @@ void ROOTTOWN04::DrawObj2()
 
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN04::DrawFloor()
 {
+
     int i;
 
     floorTexGrp->LockBlt();
@@ -333,6 +340,7 @@ void ROOTTOWN04::DrawFloor()
 
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN04::DrawMap()

@@ -62,14 +62,17 @@ const ccChunkName foodAnimTbl[16][1] = {
 
 static void ccDestGimFood(ccEntryObj* obj);
 
+#line 149
 ccChar* ccEntryGimFood(ccEntry* ent)
 {
+
     ccGimFood* gw;
 
     gw = new ccGimFood(ent);
     return gw;
 }
 
+#line 166
 #line 166
 static void ccDestGimFood(ccEntryObj* obj)
 {

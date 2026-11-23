@@ -41,13 +41,16 @@ void ccThFellow02(void* data)
     ccDeleteThread(tsm);
 }
 
+#line 99
 ccSpcChar* ccFellow02Start(int listNum, int cmd)
 {
+
     ccTscb* fTscb;
 
     fw = new ccFellow02(listNum);
     fTscb = ccStartThread(ccThFellow02, 50, 0x1000);
     fTscb->param[0] = cmd;
+
     return fw;
 }
 

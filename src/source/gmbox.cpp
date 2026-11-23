@@ -38,8 +38,10 @@ const ccChunkName tboxAnimTbl[4] = { "ANM_xgbbox00", "ANM_xgbbox01", "ANM_xgbbox
 
 static void ccDestGimBox(ccEntryObj* obj);
 
+#line 133
 ccChar* ccEntryGimBox(ccEntry* ent)
 {
+
     ccGimBox* gw;
 
     gw = new ccGimBox(ent);

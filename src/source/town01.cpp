@@ -323,11 +323,14 @@ ICONPOS RT01ICONPOS[6] = {
     { 107, 163, 231, 0, -1, -1, -1, -1, 128 },
 };
 
+#line 363
 void ROOTTOWN01::DrawObj(float* camPos)
 {
+
     int i;
 
     objTexGrp->LockBlt();
+
     for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 2) {
             if (clip[0]) {
@@ -356,10 +359,12 @@ void ROOTTOWN01::DrawObj(float* camPos)
                 else if (i != 29 && i != 30) modelArray[i]->Draw();
             }
         }
+
     }
 
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN01::DrawObj2(float* camPos)
@@ -405,6 +410,7 @@ void ROOTTOWN01::DrawObj2(float* camPos)
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
 
+#line 437
 #line 437
 void ROOTTOWN01::DrawFloor(float* camPos)
 {

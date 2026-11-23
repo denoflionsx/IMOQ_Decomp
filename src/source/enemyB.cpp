@@ -91,8 +91,10 @@ static ccEnemyDustInfo ebk1DustInfo[3] = {
 
 static void ccDestEnemyB(ccEntryObj* obj);
 
+#line 540
 ccChar* ccEntryEnemyB(ccEntry* ent)
 {
+
     ccEnemy* ew;
 
     ew = new ccEnemyB(ent);
@@ -176,6 +178,7 @@ ccEnemyB::ccEnemyB(ccEntry* ent)
     destFunc = ccDestEnemyB;
 }
 
+#line 690
 #line 690
 void ccEnemyB::think()
 {

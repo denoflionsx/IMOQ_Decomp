@@ -334,8 +334,10 @@ void EVENTAREA02::DrawBG()
     }
 }
 
+#line 445
 void EVENTAREA02::DrawObj()
 {
+
     int i;
 
     objTexGrp->LockBlt();
@@ -353,6 +355,7 @@ void EVENTAREA02::DrawObj()
 
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void EVENTAREA02::DrawObj2()
@@ -373,6 +376,7 @@ void EVENTAREA02::DrawObj2()
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
 
+#line 487
 #line 487
 #line 487
 void EVENTAREA02::DrawFloor()

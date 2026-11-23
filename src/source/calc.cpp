@@ -521,25 +521,31 @@ inline float DEG2RAD(short d);
 #endif
 
 // FAKEMATCH
+#line 872
 signed short RAD2DEG(float r)
 {
     volatile signed short result;
+
     float t;
 
     t = 32768.0f * (3.1415927f + r) / 3.1415927f - 32768.0f;
     result = t;
+
     return result;
 }
 
 // FAKEMATCH
+#line 887
 float DEG2RAD(short d)
 {
     volatile signed short t;
+
     float result;
 
     t = d;
     result = 3.1415927f * t / 32768.0f;
     return result;
+
 }
 
 // FAKEMATCH

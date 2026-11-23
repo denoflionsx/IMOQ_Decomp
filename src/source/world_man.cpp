@@ -2345,17 +2345,23 @@ void WORLD_MAN::AddCenter(float x, float y)
     }
 }
 
+#line 2619
 float WORLD_MAN::GetHeight(float x, float y)
 {
+
     switch (flag) {
     case 0:
         return roottown->GetHeight(x, y);
+
     case 1:
         if (game->field == 0) { return world->GetHeight(x, y); }
+
         else if (eventAreaFlag == 0) { return world->GetHeight(x, y); }
         break;
+
     case 2:
         return dungeon[game->dungeon]->GetHeight(x, y);
+
     }
 
     return 0.0f;
@@ -2728,6 +2734,7 @@ void WORLD_MAN::EntryGimmick()
     }
 }
 
+#line 3045
 #line 3045
 void WORLD_MAN::SetActiveLayer(int layer)
 {
@@ -3487,6 +3494,7 @@ int WORLD_MAN::GetFood()
             return 0x17;
         case 1:
             return 0x18;
+
         case 2:
             return 0x19;
 

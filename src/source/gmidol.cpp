@@ -45,8 +45,10 @@ const ccChunkName idolAnimTbl[7][3] = {
 
 static void ccDestGimIdol(ccEntryObj* obj);
 
+#line 105
 ccChar* ccEntryGimIdol(ccEntry* ent)
 {
+
     ccGimIdol* gw;
 
     gw = new ccGimIdol(ent);

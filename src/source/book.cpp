@@ -596,6 +596,7 @@ static void itoa(char* s0, int num)
 }
 
 // Up to four digits, no leading zeros
+#line 848
 static void itoa_ns(char* s0, int num)
 {
     int flag;
@@ -603,24 +604,28 @@ static void itoa_ns(char* s0, int num)
 
     flag = 0;
     i = 0;
+
     s0[i] = num / 1000 + '0';
     if (s0[i] != '0') {
         flag = 1;
         i++;
     }
-
     s0[i] = num % 1000 / 100 + '0';
     if (flag == 1) i++;
+
     else if (s0[i] != '0') {
         flag = 1;
         i++;
+
     }
 
     s0[i] = num % 1000 % 100 / 10 + '0';
     if (flag == 1) i++;
+
     else if (s0[i] != '0') {
         flag = 1;
         i++;
+
     }
 
     s0[i] = num % 1000 % 100 % 10 + '0';
@@ -932,6 +937,7 @@ void BOOK::Draw()
     bg->SendPacket();
 }
 
+#line 1879
 #line 1879
 void BOOK::CheckItemGet()
 {

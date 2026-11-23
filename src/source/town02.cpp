@@ -352,11 +352,14 @@ ICONPOS RT02ICONPOS[6] = {
     { 46, 108, 231, 0, -1, -1, -1, -1, 128 },
 };
 
+#line 421
 void ROOTTOWN02::DrawObj()
 {
+
     int i;
 
     objTexGrp->LockBlt();
+
     for (i = 0; i < sizeof(RT_MODELTABLE02) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
@@ -371,13 +374,16 @@ void ROOTTOWN02::DrawObj()
 
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN02::DrawObj2()
 {
+
     int i;
 
     objTexGrp2->LockBlt();
+
     for (i = 0; i < sizeof(RT_MODELTABLE02) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 3) {
             modelArray[i]->Draw();
@@ -392,10 +398,12 @@ void ROOTTOWN02::DrawObj2()
 
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN02::DrawFloor()
 {
+
     int i;
 
     floorTexGrp->LockBlt();
@@ -407,6 +415,7 @@ void ROOTTOWN02::DrawFloor()
 
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN02::DrawMap()

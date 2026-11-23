@@ -2319,13 +2319,17 @@ void ccAI::ManualMode()
     remoteCmd = 0;
 }
 
+#line 3887
 void ccAI::SetRemoteCmd(int cmd)
 {
+
     sceVu0FVECTOR dirc;
 
     remoteCmd = cmd;
     remoteFlag = 1;
+
     if (cmd == 0) {
+
         sceVu0CopyVector(dirc, bodyPtr->dirc);
         gDeg = RAD2DEG(dirc[2]);
     } else if (cmd == 5) {
@@ -2333,6 +2337,7 @@ void ccAI::SetRemoteCmd(int cmd)
     }
 }
 
+#line 3907
 #line 3907
 void ccAI::SetGoalPos(float* v, int t)
 {
@@ -8006,22 +8011,25 @@ int ccAI::CheckHealingSchedule()
     return 0;
 }
 
+#line 15168
 int ccAI::CheckSchedule()
 {
     unsigned short m;
+
     int n;
 
     m = sysMsg.id;
+
     n = CheckHealingSchedule();
     if (n) { return n; }
 
     if (ccAISys->SearchMessage(0x60000, m)) { return 0x60000; }
-
     if (ccAISys->SearchMessage(0x70000, m)) { return 0x70000; }
 
     return 0;
 }
 
+#line 15188
 #line 15188
 #line 15188
 int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)

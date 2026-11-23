@@ -133,8 +133,10 @@ static ccEnemyDustInfo egg1DustInfo[5] = {
 
 static void ccDestEnemyG(ccEntryObj* obj);
 
+#line 533
 ccChar* ccEntryEnemyG(ccEntry* ent)
 {
+
     ccEnemy* ew;
 
     ew = new ccEnemyG(ent);
@@ -326,6 +328,7 @@ unsigned char ccEnemyG::freeze()
     return 0;
 }
 
+#line 854
 #line 854
 void ccEnemyG::think()
 {

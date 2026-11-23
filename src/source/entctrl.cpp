@@ -1396,11 +1396,13 @@ void ccEntryCtrl::routineMagicCircle()
     }
 }
 
+#line 3067
 void ccEntryCtrl::deleteAllMagicCircle()
 {
     ccEntryObj* lmc;
     ccEntryObj* lmcNext;
     int i;
+
     int j;
 
     lmc = mcHead;
@@ -1490,6 +1492,7 @@ void ccEntryCtrl::routineGimmick()
     }
 }
 
+#line 3260
 #line 3260
 #line 3260
 void ccEntryCtrl::deleteAllGimmick()

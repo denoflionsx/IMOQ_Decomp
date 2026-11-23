@@ -374,14 +374,17 @@ void ccMagicCircle::createPart()
     }
 }
 
+#line 878
 ccChar* ccEntryGimCircle(ccEntry* ent)
 {
+
     ccMagicCircle* gw;
 
     gw = new ccMagicCircle(ent);
     return gw;
 }
 
+#line 891
 #line 891
 static void ccDestMagicCircle(ccEntryObj* obj)
 {

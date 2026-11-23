@@ -236,8 +236,10 @@ ccEntryObj* ccSetMerchant(int flag)
     return e;
 }
 
+#line 302
 ccChar* ccEntryRtownMerchant(ccEntry* ent)
 {
+
     ccMerchan* rtmc;
 
     rtmc = new ccMerchan(ent);
@@ -355,6 +357,7 @@ unsigned char ccMerchan::main()
     return 0;
 }
 
+#line 495
 #line 495
 void ccMerchan::breederAct()
 {

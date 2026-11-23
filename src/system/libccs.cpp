@@ -1447,16 +1447,17 @@ void ccStream::DelSceneObject()
     dupFlag &= ~0xD;
 }
 
+#line 3168
 ccStreamDrawLayerList::~ccStreamDrawLayerList()
 {
     ccStreamDrawLayer* now;
+
     ccStreamDrawLayer* nxt;
 
     for (now = root; now; now = nxt) {
         nxt = now->next;
         delete now;
     }
-
     root = 0;
 }
 
@@ -1880,6 +1881,7 @@ static void ccStream_PlaySceneThread(ccTscb* tscb)
         tscb->Breath(1);
 }
 
+#line 3736
 #line 3736
 ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
 {

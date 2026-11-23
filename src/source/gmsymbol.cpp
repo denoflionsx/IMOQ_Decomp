@@ -212,8 +212,10 @@ void ccSymFire::main(int sw)
     }
 }
 
+#line 338
 ccChar* ccEntryGimSymbol(ccEntry* ent)
 {
+
     ccGimSymbol* gw;
 
     gw = new ccGimSymbol(ent);
@@ -298,6 +300,7 @@ void ccGimSymbol::initFire()
     fireFlag = 1;
 }
 
+#line 510
 #line 510
 void ccGimSymbol::deleteFire()
 {

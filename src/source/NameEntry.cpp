@@ -1256,15 +1256,19 @@ void NameEntry_Control::KanjiDraw()
     }
 }
 
+#line 1845
 void NameEntry_Control::DrawCur()
 {
+
     if (m_WinAct == 1) {
+
         if (m_KanjiFlg == 0) {
             m_DispCurPos.X += 20.0f;
             m_DispCurPos.Y += 20.0f;
         }
         else {
             m_DispCurPos.Y += 20.0f;
+
         }
 
         if (m_Transparency) {
@@ -1272,6 +1276,7 @@ void NameEntry_Control::DrawCur()
             m_Windows->SendPacket();
         }
     }
+
 }
 
 inline int NameCount(NameEntry_Control* entry, char* name)
@@ -1675,6 +1680,7 @@ void NameEntry_Control::Init()
     ccPortVolSet(0, hdSynPortVol[0]);
 }
 
+#line 2513
 #line 2513
 void NameEntry_Control::Delete()
 {

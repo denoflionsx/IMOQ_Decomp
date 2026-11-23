@@ -99,16 +99,20 @@ void ccBltData::LoadData()
     sceGsSyncPath(0, 0);
 }
 
+#line 211
 void ccBltData::SetDataAdrs(u_long128* dataAdrs)
 {
+
     if (dupFlag) {
         ccFree(this->dataAdrs);
+
     }
 
     dupFlag = 0;
     this->dataAdrs = dataAdrs;
 }
 
+#line 238
 #line 238
 ccBltGrp::ccBltGrp()
 {

@@ -269,6 +269,7 @@ void ccAnimateObject::SetFade(float st, float et, float time)
 }
 
 // Returns 1 when finished or idle
+#line 1905
 int ccAnimateObject::AnimateFade()
 {
     if (m_fadeFlag) {
@@ -284,9 +285,11 @@ int ccAnimateObject::AnimateFade()
             m_transparency = m_endFade;
             m_fadeFlag = 0;
             return 1;
+
         }
 
         m_fadeSpd += m_fadeAccel;
+
         return 0;
     }
 
@@ -613,6 +616,7 @@ ccFallElement::~ccFallElement()
     delete[] m_elements;
 }
 
+#line 963
 #line 963
 inline void ccMoveElement::Main()
 {
@@ -5946,14 +5950,18 @@ ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
     ClearVector(m_offsets[3]);
 }
 
+#line 10131
 void ccTornadeElement::Main()
 {
+
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+
         if (!ccCheckTarget(m_skillPtr->creator)) {
             m_delFlag = 1;
             return;
         }
+
     }
 
     if (m_level == 3)
@@ -6170,6 +6178,7 @@ ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int l
 }
 
 #line 10378
+#line 10378
 void effSummonRingElement(float* pos, float* dirc, int type)
 {
     sceVu0FVECTOR s;
@@ -6271,6 +6280,7 @@ inline ccSoilUpheavalMngrElement::ccSoilUpheavalMngrElement(ccSkill* skillPtr, i
     }
 }
 
+#line 10525
 ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level)
 {
     ccEffectElement* eff = 0;
@@ -6279,15 +6289,19 @@ ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level)
     case 0x8:
         eff = new ccIceUpheavalMngrElement(skillPtr, level);
         break;
+
     case 0x20:
         eff = new ccTreeUpheavalMngrElement(skillPtr, level);
         break;
+
     case 0x4:
         eff = new ccSoilUpheavalMngrElement(skillPtr, level);
         break;
+
     case 0x80:
         eff = new ccDarkUpheavalMngrElement(skillPtr, level);
         break;
+
     }
 
     if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
@@ -6310,6 +6324,7 @@ ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level)
     return eff;
 }
 
+#line 10569
 #line 10569
 ccThunderBoltElement::~ccThunderBoltElement()
 {

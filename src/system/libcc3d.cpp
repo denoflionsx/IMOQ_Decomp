@@ -1076,6 +1076,7 @@ ccLight::~ccLight()
 }
 
 // Null prev inserts at the head
+#line 2328
 void ccLightGrp::AddNext(ccLight* l1, ccLight* l2)
 {
     if (l2->grpRoot) {
@@ -1084,12 +1085,12 @@ void ccLightGrp::AddNext(ccLight* l1, ccLight* l2)
 
     l2->grpRoot = this;
     if (!l1) {
+
         l2->before = 0;
         l2->next = begin;
         if (begin) {
             begin->before = l2;
         }
-
         begin = l2;
     }
     else {
@@ -1098,8 +1099,8 @@ void ccLightGrp::AddNext(ccLight* l1, ccLight* l2)
         if (l1->next) {
             l1->next->before = l2;
         }
-
         l1->next = l2;
+
     }
 
     if (!l2->next) {
@@ -1108,6 +1109,7 @@ void ccLightGrp::AddNext(ccLight* l1, ccLight* l2)
 }
 
 // Goes after lights of equal or higher priority
+#line 2363
 #line 2363
 void ccLightGrp::AddGrp(ccLight* light)
 {

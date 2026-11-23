@@ -82,8 +82,10 @@ static ccEnemyDustInfo ehk1DustInfo[1] = {
 
 static void ccDestEnemyH(ccEntryObj* obj);
 
+#line 415
 ccChar* ccEntryEnemyH(ccEntry* ent)
 {
+
     ccEnemy* ew;
 
     ew = new ccEnemyH(ent);
@@ -192,6 +194,7 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
     destFunc = ccDestEnemyH;
 }
 
+#line 604
 #line 604
 void ccEnemyH::think()
 {

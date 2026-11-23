@@ -68,8 +68,10 @@ FILEDATA* searchFname(FILELIST* list);
 static void ccLoadFLStart();
 static int loadCheck();
 
+#line 172
 void ccInitFileList()
 {
+
     int i;
 
     sceneFileListNum = 0;
@@ -79,15 +81,14 @@ void ccInitFileList()
         sceneFileList[i].deleteCnt = 0;
         sceneFileList[i].addFlag = -1;
     }
-
     for (i = 0; i < 16; i++) {
         strcpy(directCCSTbl[i].fn, "NULL");
         directCCSTbl[i].ofs = 0;
         directCCSTbl[i].size = 0;
         directCCSTbl[i].flag = 0;
     }
-
     directNum = 0;
+
     addFileCheck = 0;
     existCheckFlag = 0;
 }
@@ -786,6 +787,7 @@ FILEDATA* searchFname(FILELIST* list)
     return fdata;
 }
 
+#line 1293
 #line 1293
 void ccLoadFLAdd(ccFileList* fl)
 {

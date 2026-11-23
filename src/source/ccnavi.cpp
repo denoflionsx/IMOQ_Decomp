@@ -1103,8 +1103,10 @@ int ccNavi::LinkNum(short* bp, int x, int y)
 
 #pragma optimization_level 1
 
+#line 2767
 void ccNavi::CheckBeaconPos(float* p, int n)
 {
+
     sceVu0FVECTOR b;
 
     *(u_long128*)b = 0;
@@ -1116,6 +1118,7 @@ void ccNavi::CheckBeaconPos(float* p, int n)
 
 #pragma optimization_level 1
 
+#line 2782
 #line 2782
 void ccNavi::CheckBeaconPos2D(float* p, int n)
 {

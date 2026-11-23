@@ -481,11 +481,15 @@ void CLOUD::SetPos()
     patNum = fieldrand(eff->patNum);
 }
 
+#line 528
 void CLOUD::Init(ccStream* ccs, int t)
 {
     type = t;
+
     patNum = 0;
+
     rotSpeed = 0.25f;
+
     switch (type) {
     case 0:
     case 3:
@@ -498,10 +502,12 @@ void CLOUD::Init(ccStream* ccs, int t)
         rotSpeed = 5.0f;
         eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfsmo1", 0), 1);
         break;
+
     }
 
     eff->SetRenderState(CCRS_ZENABLE, 0);
     eff->prim = eff->prim & ~0x20U;
+
     SetPos();
 }
 
@@ -551,6 +557,7 @@ void CLOUD::Move()
     }
 }
 
+#line 614
 #line 614
 void CLOUD::Draw()
 {
@@ -626,6 +633,7 @@ static inline void SetStaticDrawParam(ccDrawModelParam* p, float (*lw)[4], int p
     p->prim = prim;
 }
 
+#line 685
 void LEAF::Draw()
 {
     struct S {
@@ -634,24 +642,30 @@ void LEAF::Draw()
     };
     sceVu0FVECTOR p;
     S* s;
-
     s = (S*)ccSpadAlloc(sizeof(S));
+
     sceVu0AddVector(p, base, pos);
+
     sceVu0UnitMatrix(s->local_world);
     sceVu0RotMatrixZ(s->local_world, s->local_world, roll);
     sceVu0RotMatrixX(s->local_world, s->local_world, pitch);
     sceVu0TransMatrix(s->local_world, s->local_world, p);
+
     roll += rollspeed;
     cnt--;
     if (cnt == 0) {
         cnt = fieldrand(20) + 10;
         if (roll < 0.0f) rollspeed = 0.05f;
         else rollspeed = -0.05f;
+
     }
 
     SetStaticDrawParam(&s->param, s->local_world, 12);
+
     model->Draw(&s->param);
+
     ccSys->spadAdrs = (upointer)s;
+
 }
 
 void LEAF::Move()

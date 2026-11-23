@@ -48,8 +48,10 @@ static ccEnemyWpInfo e3m1WpInfo[2] = {
 
 static void ccDestEnemy3(ccEntryObj* obj);
 
+#line 202
 ccChar* ccEntryEnemy3(ccEntry* ent)
 {
+
     ccEnemy* ew;
 
     ew = new ccEnemy3(ent);
@@ -133,6 +135,7 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
     destFunc = ccDestEnemy3;
 }
 
+#line 346
 #line 346
 void ccEnemy3::think()
 {

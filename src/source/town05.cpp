@@ -277,8 +277,10 @@ void ROOTTOWN05::DrawObj2()
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
 
+#line 421
 void ROOTTOWN05::DrawFloor()
 {
+
     int i;
 
     floorTexGrp->LockBlt();
@@ -290,6 +292,7 @@ void ROOTTOWN05::DrawFloor()
 
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN05::DrawMap()

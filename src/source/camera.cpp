@@ -888,9 +888,11 @@ set:
     }
 }
 
+#line 2227
 unsigned char checkCameraShakeRange(float* pos)
 {
     sceVu0FVECTOR tv;
+
     float dist;
 
     if (ccCheckCameraDeg(pos, 0x3000)) {
@@ -898,7 +900,6 @@ unsigned char checkCameraShakeRange(float* pos)
         dist = sqrtf(sceVu0InnerProduct(tv, tv));
         if (dist < 2000.0f) { return 1; }
     }
-
     return 0;
 }
 
@@ -952,6 +953,7 @@ float checkCameraDistModValue()
     return value;
 }
 
+#line 2296
 #line 2296
 void cameraSoftReset()
 {

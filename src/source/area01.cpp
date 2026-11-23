@@ -141,11 +141,14 @@ void EVENTAREA01::DrawBG()
     bg[0]->Draw();
 }
 
+#line 207
 void EVENTAREA01::DrawObj()
 {
+
     int i;
 
     objTexGrp->LockBlt();
+
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
@@ -160,13 +163,16 @@ void EVENTAREA01::DrawObj()
 
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void EVENTAREA01::DrawObj2()
 {
+
     int i;
 
     objTexGrp2->LockBlt();
+
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 3) {
             modelArray[i]->Draw();
@@ -181,8 +187,10 @@ void EVENTAREA01::DrawObj2()
 
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
+#line 255
 #line 255
 #line 255
 void EVENTAREA01::DrawFloor()

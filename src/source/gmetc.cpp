@@ -128,11 +128,14 @@ void ccGimRadiator::ctrl()
     }
 }
 
+#line 295
 ccChar* ccEntryGimEtc(ccEntry* ent)
 {
+
     ccGimEtc* gw;
 
     return gw = new ccGimEtc(ent);
+
 }
 
 static void ccDestGimEtc(ccEntryObj* obj)
@@ -255,6 +258,7 @@ unsigned char ccGimEtc::main()
 }
 
 #line 535
+#line 535
 unsigned char ccGimEtc::ctrlWarning()
 {
     return 0;
@@ -352,15 +356,16 @@ void ccGimEtc::initFountain(ccEntry* ent)
     destFunc = ccDestGimEtc;
 }
 
+#line 809
 void ccGimEtc::delLight()
 {
+
     int i;
 
     if (lgtFlag) {
         for (i = 0; i < 2; i++) {
             if (lgt[i]) { cc3d->lightGrp.DelGrp(lgt[i]); }
         }
-
         lgtFlag = 0;
     }
 }
@@ -679,6 +684,7 @@ unsigned char ccGimEtc::ctrlFountain()
     return 0;
 }
 
+#line 1481
 #line 1481
 unsigned char ccGimEtc::ctrlEntrance()
 {

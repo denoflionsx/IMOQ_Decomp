@@ -442,11 +442,13 @@ void EVENTAREAB8::HitEnable(int num)
 
 }
 
+#line 524
 void EVENTAREAB8::Draw()
 {
     sceVu0FVECTOR pos;
     ccCoord* coord;
     int flg;
+
     static int rockflg = 1;
 
     switch (game->field) {
@@ -476,15 +478,15 @@ void EVENTAREAB8::Draw()
         worldman->SetActiveLayer(3);
         DrawObj();
     }
-
     worldman->SetActiveLayer(1);
     if (game->field != 12) {
         if (game->field != 11) DrawRock();
-
         DrawFloor();
+
     }
 
     move = 1;
+
     switch (game->field) {
     case 9:
         flg = discAnm->AnimateForward();
@@ -529,21 +531,28 @@ void EVENTAREAB8::Draw()
     }
 
     if (game->field != 12) {
+
         anmArray[0]->anm->SetHitMatrix();
+
         worldman->SetTransCenter(pos);
         sceVu0SubVector(discPrevPos, pos, discPrevPos);
         worldman->SetTransDiff(discPrevPos);
     }
     else {
+
         bodyanm->AnimateForward();
         bodyanm->Draw();
+
         worldman->SetActiveLayer(1);
+
         body[0]->Draw();
         body[1]->Draw();
         body[2]->Draw();
     }
+
 }
 
+#line 632
 #line 632
 void EVENTAREAB8::DrawRock()
 {

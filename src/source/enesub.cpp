@@ -1707,8 +1707,10 @@ ccGimBoxRad::ccGimBoxRad(ccPrimRadInfo* info, ccChar* user)
 
 static ccPrimRadInfo boxRadInfo[1] = { { 4, 16 } };
 
+#line 3956
 ccPrimRadiate* entryBoxRadiate(ccChar* user)
 {
+
     ccPrimRadiate* pp;
 
     pp = new ccGimBoxRad(boxRadInfo, user);
@@ -2415,6 +2417,7 @@ void ccEnemyWeapon::ctrlRadiate()
     }
 }
 
+#line 5519
 #line 5519
 bool ccEnemyWeapon::checkWeapon(int lact, int latk)
 {

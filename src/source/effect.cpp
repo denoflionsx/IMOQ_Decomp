@@ -552,20 +552,26 @@ void ccThEffectDelete(void*)
     ccEffectElementManager::m_instance = 0;
 }
 
+#line 1206
 void ccThEffectStr(void* data)
 {
+
     ccTscb* tsm;
 
     effcStr = new ccEffectCtrl(1);
     tsm = (ccTscb*)data;
+
     tsm->name = "EFFECT(STR)";
     SetDeleteFunc(tsm, ccThEffectStrDelete, 0);
     for (;;) {
+
         tsm->Breath(1);
+
         if (!strEffectStopFlag) { effcStr->MainStr(); }
     }
 }
 
+#line 1228
 #line 1228
 void ccThEffectStrDelete(void*)
 {
@@ -4082,12 +4088,15 @@ ccEffect* effLevelUp(ccChar* t)
     return eff;
 }
 
+#line 6507
 ccEffect* effTransferRing(ccChar* t, float offZ)
 {
     ccEffect* eff;
+
     sceVu0FVECTOR p;
 
     eff = effc->NewEffect(3, 0);
+
     if (eff) {
         eff->lifeTime = 40;
         ClearVector(p);
@@ -4096,6 +4105,7 @@ ccEffect* effTransferRing(ccChar* t, float offZ)
         sceVu0CopyVector(eff->offset, p);
         p[2] = DEG2RAD(rand() & 0x3F00);
         sceVu0CopyVector(eff->rot, p);
+
         SetTarget(eff, t);
     }
 
@@ -4803,11 +4813,14 @@ int effStatueOfGod(float* p, int* sw)
     return 1;
 }
 
+#line 7679
 ccEffect* effEvolvePG(ccChar* tp)
 {
+
     ccEffect* eff;
 
     eff = effc->NewEffect(-7, 0);
+
     if (eff) {
         eff->lifeTime = 120;
         SetTarget(eff, tp);
@@ -5647,6 +5660,7 @@ ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag)
     return eff;
 }
 
+#line 8879
 #line 8879
 ccEffect* effSkillStart(ccChar* tp, int id, int item, int sw)
 {

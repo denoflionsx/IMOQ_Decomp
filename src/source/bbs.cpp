@@ -918,10 +918,12 @@ void ccBBSThreadObj::Init(ccBBSThreadList* th, int logic)
     m_read = BbsCheck();
 }
 
+#line 1232
 void ccBBSThreadObj::CreateViewTbl()
 {
     int i;
     int state;
+
     ccBBSMsgObj* p;
 
     m_maxVisibles = 0;
@@ -929,15 +931,18 @@ void ccBBSThreadObj::CreateViewTbl()
         m_msgTbl[i] = 0;
 
     for (i = 0; i < m_thList->msgNum; i++) {
+
         state = BbsFlag(m_logicalindex, i);
         if (state) {
-            if (state == 7) { state = 1; }
 
+            if (state == 7) { state = 1; }
             p = new ccBBSMsgObj;
             p->Init(this, i, &m_thList->msgList[i], state);
             m_msgTbl[m_maxVisibles] = p;
             m_maxVisibles++;
+
         }
+
     }
 }
 
@@ -955,6 +960,7 @@ int ccBBSThreadObj::BbsCheck()
     return 3;
 }
 
+#line 1309
 #line 1309
 ccBBSMsgObj::ccBBSMsgObj()
 {

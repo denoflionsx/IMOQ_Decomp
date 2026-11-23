@@ -298,8 +298,10 @@ static ccEnemyBrInfo elBrInfo[17] = {
 
 static void ccDestEnemyL(ccEntryObj* obj);
 
+#line 1572
 ccChar* ccEntryEnemyL(ccEntry* ent)
 {
+
     ccEnemy* ew;
 
     ew = new ccEnemyL(ent);
@@ -511,6 +513,7 @@ ccEnemyL::ccEnemyL(ccEntry* ent)
     destFunc = ccDestEnemyL;
 }
 
+#line 1923
 #line 1923
 void ccEnemyL::think()
 {
@@ -1141,15 +1144,16 @@ void ccEnemyL::setLight()
     lgtFlag = 1;
 }
 
+#line 3148
 void ccEnemyL::delLight()
 {
+
     int i;
 
     if (lgtFlag) {
         for (i = 0; i < 2; i++) {
             if (lgt[i]) { cc3d->lightGrp.DelGrp(lgt[i]); }
         }
-
         lgtFlag = 0;
     }
 }
@@ -1378,6 +1382,7 @@ static inline void DrawScaledELG(ccEnemyL* e)
     e->Draw();
 }
 
+#line 3607
 #line 3607
 void ccEnemyL::dispELG()
 {

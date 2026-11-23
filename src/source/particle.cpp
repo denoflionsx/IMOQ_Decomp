@@ -446,11 +446,14 @@ void ccThParticleStrDelete(void*)
     particleThreadStrFlag = 0;
 }
 
+#line 504
 void ccParticleHitMark(float* pos)
 {
+
     ccParticleGenerator* gp;
 
     CreateParticleGenerator(gp, &particleGeneratorTbl[1]);
+
     sceVu0CopyVector(gp->pos, pos);
     ccParticleCtrlAddGenerator(gp);
 }
@@ -619,21 +622,26 @@ void ccParticleAttributeGuard(ccChar* target, ccChar* attacker)
     }
 }
 
+#line 1011
 void ccParticleExplode(float* pos, float* speed, float scale, int type)
 {
     ccParticle* pp;
+
     int pt;
 
     switch (type) {
     case 0:
         pt = 10;
         break;
+
     case 1:
         pt = 155;
         break;
+
     case 2:
         pt = 44;
         break;
+
     case 3:
     case 4:
     case 5:
@@ -644,6 +652,7 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
     }
 
     pp = ccParticleSetup(pt, pos, -1, 0, 0);
+
     if (pp) {
         sceVu0CopyVector(pp->velocity, speed); pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
         pp->scale[0] = pp->scale[1] = scale;
@@ -949,8 +958,10 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
     pTexMod = -1;
 }
 
+#line 1600
 ccParticleGenerator::~ccParticleGenerator()
 {
+
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -2031,6 +2042,7 @@ void ccParticle::MainStr()
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 3200
 #line 3200
 ccParticleCtrl::ccParticleCtrl(int n)
 {

@@ -1360,8 +1360,10 @@ unsigned int videoDecGetState(VideoDec* vd)
     return vd->state;
 }
 
+#line 2121
 int videoDecPutTs(VideoDec* vd, slong pts_val, slong dts_val, unsigned char* start, int len)
 {
+
     TimeStamp ts;
 
     ts.pts = pts_val;
@@ -1371,6 +1373,7 @@ int videoDecPutTs(VideoDec* vd, slong pts_val, slong dts_val, unsigned char* sta
     return viBufPutTs(&videoDec->vibuf, &ts);
 }
 
+#line 2161
 #line 2161
 int videoDecFlush(VideoDec* vd)
 {

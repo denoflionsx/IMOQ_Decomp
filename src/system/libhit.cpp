@@ -920,9 +920,11 @@ void makeNormal(float* v1, float* v2, float* v3, float* nv)
     nv[3] = 1.0f;
 }
 
+#line 2327
 void normal2Angle(float* av, float* nv)
 {
     sceVu0FVECTOR t;
+
     float d;
 
     sceVu0CopyVector(t, nv);

@@ -81,8 +81,10 @@ char* GateHackOutCcsName[27] = {
     "7481cam", "7482cam", "7484cam",
 };
 
+#line 643
 ccSpcChar::ccSpcChar()
 {
+
     int i;
 
     pauseSW = 0;
@@ -93,13 +95,17 @@ ccSpcChar::ccSpcChar()
     runFlag = 0;
     ghostFlag = 0;
     noDeathFlag = 0;
+
     weaponChangeSW = 0;
+
     exitFlag = 0;
     trajectorySW = 0;
     recallFlag = 0;
     lostHeadFlag = 0;
     partyFlag = 0;
+
     armsEffectSW = 0;
+
     status = 0;
     actNum = 0;
     actNumOld = 0;
@@ -110,24 +116,33 @@ ccSpcChar::ccSpcChar()
     reactCnt = 0;
     stopCnt = 0;
     transferLag = 0;
+
     speed = 0.0f;
     speedRate = 1.0f;
     nowSpeed = 0.0f;
+
     cloak = 1.0f;
+
     cnt = 0;
     id = -1;
     cycle = rand() >> 3;
+
     consecutiveCnt = 30;
     walkRunCnt = 0;
+
     attack = 0;
+
     ai = 0;
+
     modelWeaponL = 0;
     modelWeaponR = 0;
     weaponEffL = 0;
     weaponEffR = 0;
+
     for (i = 0; i < 4; i++) {
         weaponPos[i] = 0;
     }
+
 }
 
 ccSpcChar::~ccSpcChar()
@@ -145,6 +160,7 @@ static int DroppedPlayer()
     return plw.pw != 0;
 }
 
+#line 740
 #line 740
 void ccSpcChar::SetActNum(int n)
 {
