@@ -525,8 +525,8 @@ void ccBoss05::SetPatternMode(int m)
 
 int ccBoss05::IsValidArea(float* _posP)
 {
-    float mx; float my;
-    float x; float y;
+    float mx, my;
+    float x, y;
     sceVu0FVECTOR _pos;
 
     ccTransPosP2W(_pos, _posP);

@@ -320,8 +320,8 @@ static inline tagQUAD* GetQuad(FIELD* field, int x, int y)
 #line 500
 void FIELD::CalcQuadVertexNormal()
 {
-    int i; int j;
-    sceVu0FVECTOR n; sceVu0FVECTOR tmp;
+    int i, j;
+    sceVu0FVECTOR n, tmp;
 
     for (j = 0; j < 80; j++) {
         for (i = 0; i < 80; i++) {

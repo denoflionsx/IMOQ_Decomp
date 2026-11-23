@@ -89,7 +89,7 @@ inline void DisableGeneratorDist(ccParticleGenerator* gp)
 static void ccElementShock(float* _pos, int attr)
 {
     sceVu0FVECTOR dirc; int ringTex;
-    sceVu0FVECTOR pos; sceVu0FVECTOR offset;
+    sceVu0FVECTOR pos, offset;
     sceVu0FMATRIX mat;
 
     ClearVector(dirc);

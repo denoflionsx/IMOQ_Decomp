@@ -1187,7 +1187,7 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
 {
     class S {
     public:
-        cczQW v1; cczQW v2;
+        cczQW v1, v2;
         cczQW v3;
         cczQW v4;
         cczQW c1;
@@ -1648,7 +1648,7 @@ void ccSetMat2Rot(sceVu0FVECTOR* mat, float* rot)
 {
     struct S {
         sceVu0FMATRIX m; sceVu0FVECTOR t;
-        float xd; float yd;
+        float xd, yd;
         float zd;
     };
     S* s;

@@ -3939,7 +3939,7 @@ void ccBossEffMeteo2::Draw()
 void ccBossEffMeteo2::Move()
 {
     sceVu0FVECTOR posP; float v;
-    sceVu0FVECTOR r; sceVu0FVECTOR spd;
+    sceVu0FVECTOR r, spd;
     sceVu0FVECTOR pos;
     ccTransPosW2P(posP, m_pos);
     sceVu0AddVector(posP, posP, m_velocity);

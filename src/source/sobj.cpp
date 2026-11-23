@@ -103,7 +103,7 @@ STATICOBJECT::~STATICOBJECT()
 
 void STATICOBJECT::Draw()
 {
-    sceVu0FVECTOR lp; sceVu0FVECTOR camPos;
+    sceVu0FVECTOR lp, camPos;
     float l;
 
     cameraGetPos(camPos, camID);

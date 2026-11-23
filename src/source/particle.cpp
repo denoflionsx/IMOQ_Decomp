@@ -2059,7 +2059,8 @@ void ccParticle::MainStr()
 {
     class S {
     public:
-        /* 0x00 */ sceVu0FVECTOR tt; /* 0x10 */ float dist;
+        /* 0x00 */ sceVu0FVECTOR tt;
+        /* 0x10 */ float dist;
         /* 0x14 */ float tRate;
         /* 0x20 */ sceVu0FVECTOR camPos;
     };

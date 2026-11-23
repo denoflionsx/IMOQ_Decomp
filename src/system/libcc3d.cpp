@@ -1210,7 +1210,7 @@ void ccSetBlendColor(float* color, unsigned int col1, unsigned int col2, float r
 {
     class S {
     public:
-        sceVu0FVECTOR col1; sceVu0FVECTOR col2;
+        sceVu0FVECTOR col1, col2;
     };
     S* s;
     s = (S*)ccSpadAlloc(sizeof(S));

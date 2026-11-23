@@ -40,7 +40,7 @@ unsigned char ccNaviTempRoute[16];
 #line 76
 void ccSetNaviMap()
 {
-    int i; int j;
+    int i, j;
     ccDummyPosChunk* dp;
     char num[4];
     char markerName[14];

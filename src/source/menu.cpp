@@ -15193,7 +15193,7 @@ void ccMenuCtrl::InuMenu()
 void ccMenuCtrl::InuMenuDisp()
 {
     ccMenuList* ml; int i;
-    int x; int y;
+    int x, y;
     GROWTH_PARAM* g;
     // Unused
     ml = &menuList[menu];

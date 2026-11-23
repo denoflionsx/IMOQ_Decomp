@@ -751,7 +751,7 @@ int ccSpcChar::CheckAction(int actType)
 #line 1420
 float ccSpcChar::DistanceToTarget(ccChar* tt)
 {
-    sceVu0FVECTOR ap; sceVu0FVECTOR tp;
+    sceVu0FVECTOR ap, tp;
     float result = 100000.0f;
 
 
