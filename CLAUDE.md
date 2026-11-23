@@ -16,6 +16,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - `#pragma stale_hascall(...)` records where retail's compiler found a literal's `hascall` byte set; it is not a FAKEMATCH and needs no label. `#pragma stale_hascall reset` is one: it hands a unit back to whatever the memory holds.
 - A `Dropped*` function labelled `// FAKEMATCH` stands in for code retail compiled and the link dropped: double arithmetic that leaves the runtime-helper registers set (`DroppedDouble`), or references that retail's records keep. Replace it when the unit's own source does the same.
 - Start game sources and headers, `mw/gcc_wrapper.c`, and `msl/iostream.cpp` with their recorded name, `#line 2 "<path>"`. Give other headers and C includes under `include` their repository name as described in [File names and stale memory](docs/decompilation.md#file-names-and-stale-memory).
+- A bare `#line N` may sit between functions or file-scope declarations to put the following code at its retail source lines, taken from retail's line tables. Never place one inside a function body.
 - Prefer the standard tools installed by `tools/setup.py` over new project scripts.
 - Use the pinned, unmodified mwccgap for partial units. Keep compiler-only comparisons separate from assembly fallbacks, and inspect the placeholder compilation when compiler state changes.
 - Retail checksums do not prove shiftability. Keep pointers relocatable, derive boundaries from linked symbols, and document unresolved cross-image bindings rather than hiding them with fixed addresses.
