@@ -3725,13 +3725,16 @@ in the `for` clause. Two extra rows remain at the length division and fog
 setup. All 214 compiler-only functions remain exact, and only debug sections
 change. Aggregate debug comparison metrics remain unchanged.
 
-`ccBossEffMeteoSworm::Draw` retains all 37 retail row addresses with the
+`ccBossEffMeteoSworm::Draw` reproduces all 37 retail row addresses with the
 meteor pointer advanced in the loop body and the final-meteor and light
-checks combined in the cleanup branch. One extra initialization row remains.
-Instructions, data, relocations, and raw symbol entries stay exact; 41
-compiler-private numbers decrease by one. Type-entry and full-definition LCS
-increase to 9,795 and 9,765, while their exact-position counts decrease to
-1,517 and 1,511. Other debug comparison metrics remain unchanged.
+checks combined in the cleanup branch. The `alldie` and `unborn`
+initializations share a source line; separating them adds a row at `+0x34`.
+All 214 compiler-only functions remain exact. Only debug sections change;
+instructions, data, relocations, raw symbol entries and function attributes
+remain unchanged. Type-entry and full-definition exact-position counts each
+increase by two, while the full-definition subsequence decreases by one.
+Type-entry subsequence, variable-owned type order and declaration mappings
+remain unchanged. Relative source-line spacing still differs.
 
 `ccBossEffTransform::Draw` reproduces all 45 retail row addresses with
 a single-statement flash branch, a combined no-generator/count completion

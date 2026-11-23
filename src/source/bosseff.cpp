@@ -3596,8 +3596,7 @@ void ccBossEffMeteoSworm::Draw()
 
     n = m_meteoNum;
     meteo = m_meteoTbl;
-    alldie = 1;
-    unborn = 0;
+    alldie = 1; unborn = 0;
     for (i = 0; i < n; i++) {
         if (meteo->interval-- <= 0) {
             meteo->enabled = 1;

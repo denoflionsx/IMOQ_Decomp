@@ -111,8 +111,8 @@ those files also maps one-to-one to retail. Thirteen files, including the founta
 level-up, party-chat and both mail tables, emit every type in retail order with the same
 references between entries. Across the 213 files, 9,779 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,751 of
-50,846 in order, with 1,524 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,750 of
+50,846 in order, with 1,526 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,223 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -121,7 +121,7 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,569 of 4,397 line tables. Of those, 770 also
+All row addresses agree in 3,570 of 4,397 line tables. Of those, 770 also
 reproduce every column and the spacing between source lines. Forty tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,
@@ -154,7 +154,6 @@ All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccRegisterDifficultyEnemy` retains 30 of 31 retail row addresses, with none extra.
 `ccBoss04::OnThinkEscape` retains all 23 retail row addresses, with one extra angle-branch row.
 `ccBossEffMeteoSworm` construction retains all 46 retail rows, with one extra light-range row.
-`ccBossEffMeteoSworm::Draw` retains all 37 retail rows, with one extra initialization row.
 `ccBossEffNeedle::Draw` retains all 44 retail rows, with two extra calculation and fog-setup rows.
 `ccBossEffStarDustFlash::_Concentrate` retains all 37 retail rows, with three extra distance-branch and effect-parameter rows.
 `ccBossEffStarDustFlash::_Generate` retains all 74 retail rows, with one extra completion-check row.
