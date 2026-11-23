@@ -3529,6 +3529,11 @@ the branch, 0x61c, and none at the test, 0x624. The chat-number wrap keeps its
 reset on the guard's line, with no rows at 0x64c or 0x650. All 148 retail row
 addresses match.
 
+`rtpcCheckNote` reads the town NPC's base parameters into its unused `bp`
+local, a FAKEMATCH that keeps the record retail lists for `bp`. Retail starts
+a row at the `rtpcPtr` load, offset 0x2c, before the sound call's row at 0x30.
+All seven retail row addresses match.
+
 `ccMenuCtrl::OpenMenu` reproduces all 20 retail row addresses with separate
 `menuNext = t` and `menu = t` assignments, as in `OpenMenuNWD`. Only debug
 sections change. Type-entry and full-definition LCS decrease by one to 9,794

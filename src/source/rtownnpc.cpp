@@ -1262,10 +1262,11 @@ static void rtpcCheckNote(ccAnmNote* note)
 {
     ccCharBaseParam* bp;
 
-    bp = 0; // UNUSED: for DWARF
     switch (note->event) {
     case 1:
     case 2:
+        bp = rtpcPtr->GetBaseParam(); // FAKEMATCH: unused; keeps bp and the rtpcPtr load row
+
         ccSeSetParamPC(note->param, rtpcPtr, rtpcPtr->ccsType);
         ccEffPawSmoke(rtpcPtr, rtpcPtr->walkSpd);
         break;
