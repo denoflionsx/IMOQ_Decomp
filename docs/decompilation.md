@@ -2105,6 +2105,23 @@ preserving the four-frame color cadence, post-incremented alpha comparison
 and packed color write. Relative source-line spacing still differs; native
 sections remain unchanged.
 
+`ccMcPart::main` keeps each scale, speed-wrap, sign, life and animation-pattern
+update on its guard's line, with no rows at offsets 0x1a8, 0x2dc, 0x318,
+0x5a0, 0x5dc, 0x690, 0x6cc, 0x8ec, 0x928, 0xb3c, 0xb78, 0xbb8 or 0xbf4. The
+fourth part type sets its two effect scales in separate statements, as
+retail's rows at 0x95c and 0x968 show. All 141 retail row addresses match.
+
+`ccMagicCircle::setPart` keeps both index wraps on their guards' lines, with
+no rows at 0x64, 0x1b4 or 0x1bc, and advances `j` after the `next` label:
+retail starts separate rows at the increment, 0x1c0, and at the loop test,
+0x1c4. All nineteen retail row addresses match.
+
+`ccMagicCircle::main` keeps the part initialization on its guard's line, with
+no row at 0xc0, and `DrawCircle` advances the animation and checks camera
+visibility before drawing: retail covers the whole display step with one row
+from 0x4f4, and none at 0x520, 0x534, 0x560 or 0x574. All fifty-one retail row
+addresses match.
+
 `FIELD::GetColor` keeps its four coordinate-wrap updates with their guards.
 All eight retail row addresses match, preserving independent positive and
 negative corrections by 80 and the vector-copy API. Relative source-line

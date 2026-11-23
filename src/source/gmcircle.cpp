@@ -167,9 +167,7 @@ void ccMcPart::main()
             sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0CopyMatrix(mat, lmat);
             rnd = ccRandF(0.2f);
-            if (rnd < 0.0f) {
-                rnd *= -1.0f;
-            }
+            if (rnd < 0.0f) { rnd *= -1.0f; }
         }
         else {
             deg = RAD2DEG(radCnt);
@@ -184,13 +182,9 @@ void ccMcPart::main()
             *(u_long128*)lvec = 0;
             lvec[2] = 6.0f * sinf(DEG2RAD(cnt * 0x567));
             sceVu0AddVector(eff->pos, eff->pos, lvec);
-            if (eff->scaleX > 1.0f) {
-                eff->scaleX -= 0.04f;
-            }
+            if (eff->scaleX > 1.0f) { eff->scaleX -= 0.04f; }
 
-            if (eff->scaleY > 1.0f) {
-                eff->scaleY -= 0.04f;
-            }
+            if (eff->scaleY > 1.0f) { eff->scaleY -= 0.04f; }
         }
         break;
     case 2:
@@ -223,13 +217,9 @@ void ccMcPart::main()
             lvec[0] = -speed;
             sceVu0CopyMatrix(lmat, mat);
             speed = 0.072f * cosf(radCnt);
-            if (speed > 3.1415927f) {
-                speed -= 6.2831855f;
-            }
+            if (speed > 3.1415927f) { speed -= 6.2831855f; }
 
-            if (speed < -3.1415927f) {
-                speed += 6.2831855f;
-            }
+            if (speed < -3.1415927f) { speed += 6.2831855f; }
 
             sceVu0RotMatrixX(lmat, lmat, speed);
             sceVu0RotMatrixY(lmat, lmat, speed);
@@ -237,13 +227,9 @@ void ccMcPart::main()
             sceVu0CopyMatrix(mat, lmat);
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
-            if (eff->scaleX > 1.0f) {
-                eff->scaleX -= 0.28f;
-            }
+            if (eff->scaleX > 1.0f) { eff->scaleX -= 0.28f; }
 
-            if (eff->scaleY > 1.0f) {
-                eff->scaleY -= 0.28f;
-            }
+            if (eff->scaleY > 1.0f) { eff->scaleY -= 0.28f; }
         }
         break;
     case 3:
@@ -276,19 +262,16 @@ void ccMcPart::main()
             *(u_long128*)lvec = 0;
             lvec[2] = -4.0f;
             sceVu0AddVector(eff->pos, eff->pos, lvec);
-            if (eff->scaleX > 2.0f) {
-                eff->scaleX -= 0.06f;
-            }
+            if (eff->scaleX > 2.0f) { eff->scaleX -= 0.06f; }
 
-            if (eff->scaleY > 2.0f) {
-                eff->scaleY -= 0.06f;
-            }
+            if (eff->scaleY > 2.0f) { eff->scaleY -= 0.06f; }
         }
         break;
     case 4:
         if (cnt == 0) {
             life = 120;
-            eff->scaleY = eff->scaleX = 5.0f;
+            eff->scaleX = 5.0f;
+            eff->scaleY = 5.0f;
             sceVu0CopyMatrix(lmat, mat);
             lpos[0] = lmat[3][0];
             lpos[1] = lmat[3][1];
@@ -312,26 +295,18 @@ void ccMcPart::main()
             sceVu0CopyMatrix(lmat, mat);
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
-            if (eff->scaleX > 1.0f) {
-                eff->scaleX -= 0.03f;
-            }
+            if (eff->scaleX > 1.0f) { eff->scaleX -= 0.03f; }
 
-            if (eff->scaleY > 1.0f) {
-                eff->scaleY -= 0.03f;
-            }
+            if (eff->scaleY > 1.0f) { eff->scaleY -= 0.03f; }
         }
         break;
     }
 
     fade();
-    if (cnt++ > life) {
-        anmFlag = 1;
-    }
+    if (cnt++ > life) { anmFlag = 1; }
 
     effAnmPat++;
-    if (effAnmPat >= eff->patNum) {
-        effAnmPat = 0;
-    }
+    if (effAnmPat >= eff->patNum) { effAnmPat = 0; }
 
     if (anmFlag == 1) {
         status = 0;
@@ -351,12 +326,10 @@ void ccMagicCircle::setPart(int ptype, sceVu0FVECTOR* lmat, int num)
     int j;
     int k;
 
-    for (j = 0; j < num; j++) {
+    for (j = 0; j < num;) {
         for (i = 0; i < 128; i++) {
             k = partTop + i;
-            if (k >= 128) {
-                k -= 128;
-            }
+            if (k >= 128) { k -= 128; }
 
             pa = &mcpart[k];
             if (pa->status == 0) {
@@ -368,10 +341,9 @@ void ccMagicCircle::setPart(int ptype, sceVu0FVECTOR* lmat, int num)
         pa = &mcpart[partTop];
         pa->Start(ptype, lmat, actCnt);
         partTop++;
-        if (partTop >= 128) {
-            partTop -= 128;
-        }
-    next:;
+        if (partTop >= 128) { partTop -= 128; }
+    next:
+        j++;
     }
 }
 
@@ -488,31 +460,37 @@ inline void ccMagicCircle::DrawCircle()
     int i;
     ccMcPart* pa;
 
+    anmFlag = anm->AnimateForward();
+    if (dispSW) {
+        dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
+        if (dispSW) {
 #pragma stale_hascall(0, 1, 0, 1)
-    rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
-    rate *= setTransparency;
-    anm->localtp = rate;
-    worldman->SetActiveLayer(3);
-    anm->SetMatrix_PosRotZYX(pos, dirc);
-    anm->Draw();
-    for (i = 0; i < 128; i++) {
-        pa = &mcpart[i];
-        if (pa->status) {
-            rate *= pa->transparency;
-            if (rate > 1.0f) {
-                rate = 1.0f;
+            rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
+            rate *= setTransparency;
+            anm->localtp = rate;
+            worldman->SetActiveLayer(3);
+            anm->SetMatrix_PosRotZYX(pos, dirc);
+            anm->Draw();
+            for (i = 0; i < 128; i++) {
+                pa = &mcpart[i];
+                if (pa->status) {
+                    rate *= pa->transparency;
+                    if (rate > 1.0f) {
+                        rate = 1.0f;
+                    }
+
+                    if (rate < 0.0f) {
+                        rate = 0.0f;
+                    }
+
+                    pa->eff->transparency = rate;
+                    pa->eff->Draw(pa->effAnmPat);
+                }
             }
 
-            if (rate < 0.0f) {
-                rate = 0.0f;
-            }
-
-            pa->eff->transparency = rate;
-            pa->eff->Draw(pa->effAnmPat);
+            worldman->SetActiveLayer(0);
         }
     }
-
-    worldman->SetActiveLayer(0);
 }
 
 unsigned char ccMagicCircle::main()
@@ -522,9 +500,7 @@ unsigned char ccMagicCircle::main()
         return 0;
     }
 
-    if (!partFlag) {
-        InitPart();
-    }
+    if (!partFlag) { InitPart(); }
 
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
@@ -590,13 +566,7 @@ unsigned char ccMagicCircle::main()
     createPart();
     MovePart();
     if (actNum != 0 || plDist < 7000.0f) {
-        anmFlag = anm->AnimateForward();
-        if (dispSW) {
-            dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
-            if (dispSW) {
-                DrawCircle();
-            }
-        }
+        DrawCircle();
     }
 
     return 0;
