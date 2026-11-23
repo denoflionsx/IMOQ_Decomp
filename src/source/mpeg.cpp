@@ -857,15 +857,14 @@ int strFileOpen(StrFile* file, char* filename)
     return 1;
 }
 
+#line 1290
 int strFileClose(StrFile* file)
 {
     if (file->isOnCD) {
         sceCdStStop();
         sceSifFreeIopHeap(file->iopBuf);
     }
-    else {
-        sceClose(file->fd);
-    }
+    else { sceClose(file->fd); }
 
     return 1;
 }
@@ -975,6 +974,7 @@ int viBufReset(ViBuf* f)
     return 1;
 }
 
+#line 1528
 #line 1528
 void viBufBeginPut(ViBuf* f, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1)
 {

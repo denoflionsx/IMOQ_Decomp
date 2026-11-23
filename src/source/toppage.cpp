@@ -270,6 +270,7 @@ void ccThToppageCtrl::_Exit()
     }
 }
 
+#line 452
 void ccThToppageCtrl::_BBS()
 {
     if (m_bc && m_bc->m_initialized) {
@@ -277,24 +278,26 @@ void ccThToppageCtrl::_BBS()
         if (m_bc->m_exit) {
             Init();
             _ChangeMode(1);
-
             scFadeDef->EntryFlash(30, 0x80E0FFFF);
+
         }
+
     }
 }
 
 static int g_TP_pushFlag;
 static int g_TP_pushCntr;
 
+#line 477
 unsigned char ccIsKeyRepeat(unsigned int key, unsigned int interval)
 {
     if (ccSys->pad[0].push & key) {
         g_TP_pushFlag = 1;
         return 1;
-    }
-    else if (ccSys->pad[0].unpush & key) {
+    } else if (ccSys->pad[0].unpush & key) {
         g_TP_pushFlag = 0;
         return 0;
+
     }
     else if (ccSys->pad[0].repeat & key) {
         g_TP_pushCntr++;

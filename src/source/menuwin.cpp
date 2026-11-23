@@ -23,6 +23,7 @@ ccMenuWindow::ccMenuWindow()
     InitCursol(0);
 }
 
+#line 63
 void ccMenuWindow::InitCursol(int f)
 {
     int i;
@@ -30,11 +31,10 @@ void ccMenuWindow::InitCursol(int f)
     if (f) {
         cursolSelNum = -1;
     }
-    else {
-        cursolSelNum = -2;
-    }
+    else { cursolSelNum = -2; }
 
     cursolIndex = 0;
+
     for (i = 0; i < 12; i++) {
         cursolAlpha[i] = 0;
     }
@@ -188,6 +188,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
     }
 }
 
+#line 212
 #line 212
 void ccMenuWindow::SetType(int t)
 {
@@ -1131,19 +1132,19 @@ void ccMenuWindow::DispPageCursol(int f)
     }
 }
 
+#line 1381
 void ccInitMenuWindow(ccLayer* layer)
 {
     menuWin = new ccSprite;
     if (game->status != 1) {
         menuWin->SetTex("xwindow", "TEX_xwindo00", 1);
     }
-    else {
-        menuWin->SetTex("xwindo10", "TEX_xwindo10", 1);
-    }
+    else { menuWin->SetTex("xwindo10", "TEX_xwindo10", 1); }
 
     menuWin->layer = layer;
 }
 
+#line 1393
 #line 1393
 void ccDelMenuWindow()
 {

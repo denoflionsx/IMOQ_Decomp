@@ -25,10 +25,10 @@ void ccView::GetScreenClip(float* pos)
     pos[3] = bboxClipMax[1];
 }
 
+#line 123
 void ccView::GetScreenClip(int* pos)
 {
     sceVu0FVECTOR vec;
-
     GetScreenClip(vec);
     sceVu0FTOI4Vector(pos, vec);
 }
@@ -111,6 +111,7 @@ inline void SetLayerScreen(ccView* v)
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 266
 #line 266
 void ccView::SetAspect(float _ax, float _ay)
 {

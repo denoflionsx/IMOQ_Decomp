@@ -1074,6 +1074,7 @@ int ccBBSMsgObj::GetLineLengthNoColor(int line)
     return cnt;
 }
 
+#line 1429
 char* ccBBSMsgObj::GetLineText(int line)
 {
     char* start;
@@ -1088,11 +1089,8 @@ char* ccBBSMsgObj::GetLineText(int line)
             i++;
             start = ++tmp;
         }
-        else {
-            tmp++;
-        }
+        else { tmp++; }
     }
-
     return start;
 }
 
@@ -1117,6 +1115,7 @@ void ccBBSMsgObj::SetSaveState(int state)
     }
 }
 
+#line 1479
 #line 1479
 ccScrollBar::ccScrollBar()
 {

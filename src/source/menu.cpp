@@ -3160,6 +3160,7 @@ void ccMenuCtrl::OpenMenuNWD(int t)
     menuWindowPr->InitCursol(0);
 }
 
+#line 3638
 void ccMenuCtrl::CloseMenu()
 {
     menuNext = -1;
@@ -3170,15 +3171,14 @@ void ccMenuCtrl::CloseMenu()
         Disp();
         ccBreathThread(1);
         StillOff();
-    }
-    else {
+    } else {
         Disp();
         ccBreathThread(1);
     }
-
     firstTime = 0;
 }
 
+#line 3672
 void ccMenuCtrl::CloseMenuDisp()
 {
     menuStatus = 3;
@@ -3190,8 +3190,7 @@ void ccMenuCtrl::CloseMenuDisp()
         Disp();
         ccBreathThread(1);
         StillOff();
-    }
-    else {
+    } else {
         Disp();
         ccBreathThread(1);
     }
@@ -3228,6 +3227,7 @@ void ccMenuCtrl::ChangeMenu()
     menuWindowPr->InitCursol(1);
 }
 
+#line 3721
 #line 3721
 void ccMenuCtrl::ChangeMenu(int m)
 {
@@ -8666,14 +8666,14 @@ void ccMenuCtrl::DataDrainMenu()
     }
 }
 
+#line 9240
 void ccMenuCtrl::DataDrainSubMenu()
 {
     if (drainItemCnt) {
         drainItemCnt--;
         itemNum = drainItem[drainItemCnt];
         ChangeMenu(29);
-    }
-    else {
+    } else {
         CloseMenu();
     }
 }
@@ -11299,6 +11299,7 @@ void ccMenuCtrl::GateoutMenu()
     }
 }
 
+#line 11983
 #line 11983
 void ccMenuCtrl::LogoutMenu()
 {
@@ -23649,12 +23650,12 @@ static char** ccCheckMenuFaceNameParty(int num)
 }
 
 // Colour of a stat against its base
+#line 25333
 int ccGetParamColor(int n0, int n1)
 {
     int col;
 
     if (n0 > 990) { n0 = 990; }
-
     if (n1 > 990) { n1 = 990; }
 
     if (n0 > n1) {
@@ -23662,14 +23663,13 @@ int ccGetParamColor(int n0, int n1)
     } else if (n0 < n1) {
         col = 23;
     }
-    else {
-        col = 7;
-    }
+    else { col = 7; }
 
     return col;
 }
 
 // Gauge colour by fill percentage
+#line 25354
 #line 25354
 #line 25354
 int ccGetNowMaxColor(int n, int m)

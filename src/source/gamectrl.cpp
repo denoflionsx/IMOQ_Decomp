@@ -1046,20 +1046,21 @@ void ccDeleteCmnd(ccChar* cmnd)
     }
 }
 
+#line 1361
 void ccChangeCmndTarget(ccChar* cmnd)
 {
     if (cmnd != cmndTarget) {
         cmndTargetPrev = cmndTarget;
         if (ccCheckTarget(cmnd)) {
             cmndTarget = cmnd;
-        }
-        else {
+        } else {
             cmndTarget = 0;
         }
     }
 }
 
 // Whether cmnd is in a command list
+#line 1379
 #line 1379
 unsigned char ccCheckTarget(ccChar* cmnd)
 {

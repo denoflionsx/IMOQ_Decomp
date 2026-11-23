@@ -48,13 +48,17 @@ ccChar* ccEntryGimBox(ccEntry* ent)
     return gw;
 }
 
+#line 145
 static void ccDestGimBox(ccEntryObj* obj)
 {
+
     ccGimBox* gw;
 
     gw = (ccGimBox*)obj;
+
     if (gw->boxRadiate) {
         delete gw->boxRadiate;
+
     }
 }
 

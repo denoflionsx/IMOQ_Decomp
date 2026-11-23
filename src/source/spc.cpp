@@ -1138,6 +1138,7 @@ inline void SetPartyMemberChar(int index, ccChar* character)
 
 #pragma push
 #pragma auto_inline off
+#line 2576
 void ccSPC::SetParty()
 {
     int i;
@@ -1146,17 +1147,14 @@ void ccSPC::SetParty()
 
     for (i = 0; i < 3; i++) {
         n = ccPartyManager.memberID[i];
-        if (n == -1) {
-            continue;
-        }
+        if (n == -1) { continue; }
 
         for (j = 0; j < 5; j++) {
-            if (ccPartyManager.memberID[i] == registry[j].id) {
-                goto found;
-            }
+            if (ccPartyManager.memberID[i] == registry[j].id) { goto found; }
         }
 
         ccHalt();
+
     found:
         SetPartyMemberChar(i, registry[j].charPtr);
     }
@@ -1250,6 +1248,7 @@ void ccSPC::Reboot()
     SetParty();
 }
 
+#line 2771
 #line 2771
 #line 2771
 void ccSPC::DeleteNoPartyMember()

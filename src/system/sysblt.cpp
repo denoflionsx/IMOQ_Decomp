@@ -36,10 +36,10 @@ void ccBltData::Init(unsigned char type, unsigned char psm, unsigned short w, un
     *(ulong*)&trxreg = (ulong)w | ((ulong)h << 32);
 }
 
+#line 123
 void ccBltData::MakePacketLoadDataSub(ccLayer* layer, int num, _sceDmaTag* tag)
 {
     int i;
-
     for (i = 0; i < num; i++) {
         this[i].MakePacketLoadDataSub(layer, tag);
     }
@@ -89,16 +89,17 @@ void ccBltData::MakePacketLoadDataSub(ccLayer* layer, sceDmaTag* tag)
     }
 }
 
+#line 187
 void ccBltData::LoadData()
 {
     sceGsLoadImage gsLdImage;
-
     sceGsSetDefLoadImage(&gsLdImage, bitbltbuf.DBP, bitbltbuf.DBW, bitbltbuf.DPSM, 0, 0, trxreg.RRW, trxreg.RRH);
     FlushCache(0);
     sceGsExecLoadImage(&gsLdImage, dataAdrs);
     sceGsSyncPath(0, 0);
 }
 
+#line 211
 #line 211
 void ccBltData::SetDataAdrs(u_long128* dataAdrs)
 {
@@ -143,14 +144,13 @@ void ccBltGrp::SetBuffAdrs(short adrs)
     }
 }
 
+#line 306
 void ccBltGrp::AddBltInfo(ccBltData* blt)
 {
     if (!infoRoot) {
         infoRoot = blt;
     }
-    else {
-        infoEnd->next = blt;
-    }
+    else { infoEnd->next = blt; }
 
     infoEnd = blt;
     blt->next = 0;

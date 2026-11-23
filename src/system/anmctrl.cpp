@@ -64,9 +64,11 @@ static inline void ccAnmCtrlColorLiner_Set(float* val, ccAnmCtrlColorLinerWork* 
     ccSetBlendColor(val, w->val, key->val, (float)time / (float)key->time);
 }
 
+#line 80
 void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int flag)
 {
     switch (flag) {
+
     case 0:
         break;
     case 1:
@@ -132,6 +134,7 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
     return 0;
 }
 
+#line 202
 #line 202
 unsigned int ccAnmCtrlFloat_GetSize(unsigned int flag)
 {

@@ -707,15 +707,14 @@ unsigned char Data_Control::CurRepeat(unsigned int key)
     if (ccSys->pad[0].push & key) {
         m_Pushflg = 1;
         return 1;
-    }
-    else if (ccSys->pad[0].unpush & key) {
+    } else if (ccSys->pad[0].unpush & key) {
         m_RepeatCount = 30;
         m_Pushflg = 0;
         return 0;
+
     }
     else if (ccSys->pad[0].repeat & key) {
         if (KeyIn(saveData->assignPADcancel | saveData->assignPADok, key)) return 0;
-
         m_Pushcnt++;
         if (m_Pushcnt == m_RepeatCount) {
             m_RepeatCount = 9;

@@ -2126,19 +2126,20 @@ void ccParticleCtrl::FreeParticleCtrl()
 }
 
 // Free particles have texID -1; search direction alternates
+#line 3297
 ccParticle* ccParticleCtrl::GenerateParticle()
 {
     int i;
     ccParticle* p2;
 
     particleSearch = (unsigned short)(particleSearch ? 0 : 1);
+
     if (particleSearch) {
         p2 = pWork;
         for (i = 0; i < pMax; i++, p2++) {
             if (p2->texID == -1) { return p2; }
         }
-    }
-    else {
+    } else {
         p2 = &pWork[pMax - 1];
         for (i = pMax - 1; i > -1; i--, p2--) {
             if (p2->texID == -1) { return p2; }
@@ -2149,6 +2150,7 @@ ccParticle* ccParticleCtrl::GenerateParticle()
 }
 #pragma dont_inline on
 
+#line 3358
 #line 3358
 #line 3358
 void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)

@@ -1496,26 +1496,27 @@ ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
     return ptbl2;
 }
 
+#line 3758
 void ccShadowPacket::AddPacket(int alpha, void* tag1, void* tag2)
 {
     ccShadowPacketList* plist;
-
     plist = GetPacketList(alpha);
     if (plist->tage) {
         AddPacketAfter((sceDmaTag*)tag1, (sceDmaTag*)tag2, plist->tage);
         plist->tage = (sceDmaTag*)tag2;
-    }
-    else {
+    } else {
         plist->tags = (sceDmaTag*)tag1;
         plist->tage = (sceDmaTag*)tag2;
     }
 }
 
+#line 3780
 ccShadowPacket::ccShadowPacket(short pri, ccView* view)
     : layer(pri, view)
 {
     next = root;
     root = this;
+
     plistNum = 0;
     plistRoot = 0;
     type = 1;
@@ -1533,6 +1534,7 @@ ccShadowPacket::ccShadowPacket(ccShadowChunk* chunk, ccView* view)
 {
     next = root;
     root = this;
+
     plistNum = 0;
     plistRoot = 0;
     type = 1;
@@ -1543,19 +1545,19 @@ ccShadowPacket::ccShadowPacket(ccShadowChunk* chunk, ccView* view)
     zbuffAdrs = ccGetPageAdrs(0x30, chunk->zbuffx, chunk->zbuffy) << 5;
 }
 
+#line 3817
 ccShadowPacket::~ccShadowPacket()
 {
     ccShadowPacket* old;
     ccShadowPacket* shd;
-
     old = 0;
     for (shd = root; shd; old = shd, shd = shd->next) {
         if (shd == this) {
             if (old) {
                 old->next = shd->next;
-            }
-            else {
+            } else {
                 root = shd->next;
+
             }
             break;
         }

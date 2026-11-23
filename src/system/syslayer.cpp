@@ -49,6 +49,7 @@ public:
     /* 0x68 */ ulong tex1a;
     /* 0x70 */ sceGsClamp clamp;
     /* 0x78 */ ulong clampa;
+
     /* 0x80 */ sceGsTexflush texflush;
     /* 0x88 */ ulong texflusha;
     /* 0x90 */ sceGsRgbaq rgbaq;
@@ -886,10 +887,10 @@ inline void ccLayer::OffFlipExcept(ccLayer** tbl, int num)
     }
 }
 
+#line 1457
 void ccLayer::OffFlipExcept()
 {
     ccLayer* tbl[1];
-
     tbl[0] = this;
     OffFlipExcept(tbl, 1);
 }
@@ -913,14 +914,15 @@ inline void ccLayer::OnFlipExcept(ccLayer** tbl, int num)
     }
 }
 
+#line 1479
 void ccLayer::OnFlipExcept()
 {
     ccLayer* tbl[1];
-
     tbl[0] = this;
     OnFlipExcept(tbl, 1);
 }
 
+#line 1512
 #line 1512
 void ccLayer::Add()
 {

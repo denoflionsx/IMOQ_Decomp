@@ -970,8 +970,10 @@ void BOOK::CheckItemGet()
     }
 }
 
+#line 1909
 void BOOK::PadControl()
 {
+
     switch (type) {
     case 0:
         PadControl01();
@@ -1001,7 +1003,9 @@ void BOOK::PadControl()
 
     if (!isSubWinOpen && !cancelFlag && !wait && (ccSys->pad[0].push & saveData->assignPADcancel)) {
         exit = 1;
+
     }
+
 }
 
 // Unlocks the next desktop reward and announces it
@@ -1813,6 +1817,7 @@ void BOOK::Disp01()
     }
 }
 
+#line 3211
 #line 3211
 void BOOK::CheckItemGet01()
 {

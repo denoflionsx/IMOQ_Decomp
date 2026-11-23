@@ -66,6 +66,7 @@ void EigenVec2Mat(sceVu0FMATRIX smat, float* ev, float* t)
     }
 }
 
+#line 117
 void m2a(float* a, sceVu0FMATRIX m)
 {
     sceVu0FMATRIX r1;
@@ -77,12 +78,15 @@ void m2a(float* a, sceVu0FMATRIX m)
     if (EigenVector(a, vt, m) < 0) {
         a[3] = a[2] = a[1] = a[0] = 0.0f;
     }
+
     else {
+
         EigenVec2Mat(eig, a, vt);
         sceVu0TransposeMatrix(ieig, eig);
         sceVu0MulMatrix(r1, m, ieig);
         sceVu0MulMatrix(xrot, eig, r1);
         a[3] = atan2(xrot[1][2], xrot[1][1]);
+
     }
 }
 

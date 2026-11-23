@@ -105,15 +105,16 @@ void ccPcmSound::Close()
 }
 
 // Returns 0 when the ring is full (counted in pcmErr0)
+#line 554
 char* ccPcmSound::GetWriteBlock()
 {
     if (tscb == 0) { return 0; }
 
     if (pcmBuff == 0 || pcmBuffCnt == 256) {
+
         pcmErr0++;
         return 0;
     }
-
     return pcmBuff + pcmBuffWNum * 1024;
 }
 
@@ -208,6 +209,7 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
     tsm->Breath(1);
 }
 
+#line 698
 #line 698
 void ccPsmSoundPlayTh(ccTscb* tsm)
 {

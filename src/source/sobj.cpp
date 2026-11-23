@@ -124,14 +124,16 @@ void STATICOBJECT::Draw()
     }
 }
 
+#line 121
 void STATICOBJECT::SetPos(float* p)
 {
     sceVu0CopyVector(pos, p);
+
     if (anm) {
         anm->SetMatrix_PosRotZYX(pos, rot);
-    }
-    else {
+    } else {
         clump->SetMatrix_PosRotZYX(pos, rot);
+
     }
 }
 
@@ -176,6 +178,7 @@ STATICMODEL::STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info)
     type = info->type;
 }
 
+#line 179
 #line 179
 STATICMODEL::~STATICMODEL()
 {

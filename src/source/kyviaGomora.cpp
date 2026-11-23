@@ -856,12 +856,11 @@ int kyviaGomora::DepartureMove()
     return 0;
 }
 
+#line 1234
 void kyviaGomora::NextGList()
 {
     if (MasterList[NowListNum + 1]) { NowListNum++; }
-    else {
-        NowListNum = 0;
-    }
+    else { NowListNum = 0; }
 }
 
 void kyviaGomora::ListStepUp(int num)
@@ -1005,6 +1004,7 @@ void kyviaGomora::TargetSetting()
     if (!timeFlg) { timeFlg = 1; }
 }
 
+#line 1586
 #line 1586
 #line 1586
 void kyviaGomora::ActionEnd()

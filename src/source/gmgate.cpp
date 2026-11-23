@@ -161,6 +161,7 @@ void ccChgate::gateAnm()
     }
 }
 
+#line 316
 static void chaosGateInfluence(ccChar* p)
 {
     ccChgate* gt;
@@ -170,8 +171,7 @@ static void chaosGateInfluence(ccChar* p)
     case 0xB:
         if (gt->gateSw == 0) {
             gt->gateSw = 1;
-        }
-        else {
+        } else {
             gt->gateSw = 3;
         }
         break;
@@ -181,6 +181,7 @@ static void chaosGateInfluence(ccChar* p)
     }
 }
 
+#line 338
 #line 338
 void ccGetChgatePosDirc(float* p, float* d)
 {

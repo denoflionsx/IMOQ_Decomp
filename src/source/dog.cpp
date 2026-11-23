@@ -398,6 +398,7 @@ static void dogAction(ccChar* p)
     }
 }
 
+#line 512
 static void inuCheckNote(ccAnmNote* note)
 {
     switch (note->event) {
@@ -405,10 +406,13 @@ static void inuCheckNote(ccAnmNote* note)
     case 2:
         if (note->param) {
             ccSeSetParamInu(note->param, inuPtr);
+
         }
 
         if (note->param == 1) { inuPtr->effect(); }
+
         break;
+
     }
 }
 

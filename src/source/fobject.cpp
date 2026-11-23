@@ -263,22 +263,25 @@ void FOBJECT2::Draw()
     }
 }
 
+#line 300
 void FOBJECT2::HitEnable()
 {
+
     if (clump || anm) {
         if (anm) {
             anm->SetTransMatrix(wp);
             anm->HitEnable();
             anm->SetHitMatrix();
-        }
-        else {
+        } else {
             clump->SetTransMatrix(wp);
             clump->SetHitMatrix(clump);
             clump->HitEnable();
+
         }
     }
 }
 
+#line 320
 #line 320
 #line 320
 FCOVER::FCOVER()

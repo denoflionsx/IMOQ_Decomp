@@ -281,6 +281,7 @@ void ccSetViewScreenClipMatrix(
     mcs[3][3] = 1.0f;
 }
 
+#line 676
 void ccRotate(float& rot, float rad)
 {
     rot += rad;
@@ -288,6 +289,7 @@ void ccRotate(float& rot, float rad)
         if (rot > 3.14159265f) { rot -= 6.2831853f; }
     }
     else if (rot < -3.14159265f) { rot += 6.2831853f; }
+
 }
 
 // Retail quirk: tests *sp == '?', not *p0

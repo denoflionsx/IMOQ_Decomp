@@ -2996,12 +2996,16 @@ void ccInitStreamDemoThread()
     eventExTscb = 0;
 }
 
+#line 9305
 void ccEndStreamDemoThread()
 {
     if (eventExTscb) {
+
         eventExTscb->param[1] = 1;
         eventExTscb = 0;
+
     }
+
 }
 
 void ccSetStreamDemoThread(ccStream* ccs)

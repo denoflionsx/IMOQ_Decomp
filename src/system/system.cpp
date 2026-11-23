@@ -436,18 +436,17 @@ void ccSystem::SendDMA()
     EIntr();
 }
 
+#line 1632
 void ccSystem::SetDisplayOffset(int x, int y)
 {
     gsDisplayDxOffs = x;
     gsDisplayDyOffs = y;
     x += gsDisplayDx;
     if (x < 0) x = 0;
-
     if (x > 0xFFF) x = 0xFFF;
 
     y += gsDisplayDy;
     if (y < 0) y = 0;
-
     if (y > 0x7FE) y = 0x7FE;
 
     db.disp[0].display.DX = x;
@@ -479,6 +478,7 @@ void ccSystem::SwapDoubleBuffer(int l_page)
 }
 
 #line 1687
+#line 1687
 void ccSystem::SetFrameRate(int frame)
 {
     frameRate = frame;
@@ -491,12 +491,15 @@ int ccSystem::GetFrameRate()
     return frameRate;
 }
 
+#line 1711
 void ccSystem::SetScreenMode(unsigned short w, unsigned short h, unsigned int hf)
 {
     changeScreen_w = w;
     changeScreen_h = h;
     changeScreen_hf = hf;
+
     vblankMode = 0;
+
 }
 
 // Halts if pages are allocated or VRAM overflows

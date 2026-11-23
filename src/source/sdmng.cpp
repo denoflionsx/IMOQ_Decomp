@@ -2425,6 +2425,7 @@ int ccSaveData::GetPlItemSlot()
     return ret;
 }
 
+#line 2926
 void ccSaveData::DelItem(int pid, int ca, int iid, int n)
 {
     int n0;
@@ -2437,7 +2438,6 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
         if (n0 < 0) {
             n0 = 0;
         }
-
         impItemList[iid] = n0;
     }
     else {
@@ -2446,15 +2446,13 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
             if (il->id == iid && il->category == ca) {
                 if (il->num > n) {
                     il->num -= n;
-                }
-                else {
+                } else {
                     il->id = -1;
                     il->category = -1;
                     il->num = 0;
                 }
                 break;
             }
-
             il++;
         }
     }
@@ -2529,6 +2527,7 @@ void ccSaveData::AddPlItem(int ca, int iid, int n)
     }
 }
 
+#line 3069
 void ccSaveData::DelPlItem(int ca, int iid, int n)
 {
     ccItemList* il;
@@ -2539,19 +2538,18 @@ void ccSaveData::DelPlItem(int ca, int iid, int n)
         if (il->id == iid && il->category == ca) {
             if (il->num > n) {
                 il->num -= n;
-            }
-            else {
+            } else {
                 il->id = -1;
                 il->category = -1;
                 il->num = 0;
             }
             break;
         }
-
         il++;
     }
 }
 
+#line 3089
 #line 3089
 int ccSaveData::GetPlItemNum(int ca, int iid)
 {

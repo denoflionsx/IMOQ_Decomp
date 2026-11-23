@@ -1273,6 +1273,7 @@ static void rtpcCheckNote(ccAnmNote* note)
     }
 }
 
+#line 2289
 static void rTownNPCInfluence(ccChar* p)
 {
     ccRtownPC* rt = (ccRtownPC*)p;
@@ -1293,10 +1294,10 @@ static void rTownNPCInfluence(ccChar* p)
         if (!rt->thinkType) {
             rt->actNum = 3;
             rt->actProcess = 0;
-        }
-        else {
+        } else {
             rt->actNum = 5;
             rt->actProcess = 1;
+
             talkFlagChatPC = 0;
         }
         break;

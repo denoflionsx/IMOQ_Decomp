@@ -243,17 +243,15 @@ void ccSprite::SendPacket()
     }
 }
 
+#line 307
 void ccSprite::MakePacket(int code, int t)
 {
     char str[2];
-
     str[0] = code;
     if (!t) {
         str[1] = 0;
     }
-    else {
-        str[1] = -1;
-    }
+    else { str[1] = -1; }
 
     MakePacketStr(str, t);
 }
@@ -765,6 +763,7 @@ static inline void CopyTexTo(ccSprite* d, ccSprite* m)
     d->tex1 = tex1;
 }
 
+#line 888
 #line 888
 void ccSprite::CopyTex(ccSprite* m)
 {

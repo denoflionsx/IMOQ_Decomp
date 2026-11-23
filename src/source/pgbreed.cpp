@@ -2227,17 +2227,21 @@ static void dogActionAdult(ccChar* p)
     }
 }
 
+#line 2410
 static void inuCheckNote(ccAnmNote* note)
 {
     switch (note->event) {
     case 1:
     case 2:
         if (note->param < 2) {
+
             pgPtr->effect();
         }
         else {
             ccSeSetParamInu(note->param, pgPtr);
+
         }
+
         break;
     }
 }
@@ -2333,6 +2337,7 @@ void ccPGuso::evoEff()
 }
 
 // Dust behind the running adult
+#line 2502
 #line 2502
 #line 2502
 void ccPGuso::effect()

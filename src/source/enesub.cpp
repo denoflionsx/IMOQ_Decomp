@@ -1133,12 +1133,12 @@ void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 2723
 ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
 {
     ccEnemyDust* lds;
     ccEnemyDust* pre;
     int i;
-
     dsNum = 0;
     dsTop = 0;
     for (i = 0; i < dn; i++) {
@@ -1146,11 +1146,9 @@ ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
         if (lds) {
             if (i == 0) {
                 dsTop = lds;
-            }
-            else {
+            } else {
                 pre->next = lds;
             }
-
             pre = lds;
             di++;
             dsNum++;
@@ -1158,6 +1156,7 @@ ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
     }
 }
 
+#line 2747
 #line 2747
 ccEnemyDustCtrl::~ccEnemyDustCtrl()
 {

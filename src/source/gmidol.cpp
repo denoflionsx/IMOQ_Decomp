@@ -55,13 +55,17 @@ ccChar* ccEntryGimIdol(ccEntry* ent)
     return gw;
 }
 
+#line 117
 static void ccDestGimIdol(ccEntryObj* obj)
 {
+
     ccGimIdol* gw;
 
     gw = (ccGimIdol*)obj;
+
     if (gw->boxRadiate) {
         delete gw->boxRadiate;
+
     }
 }
 

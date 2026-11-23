@@ -3391,7 +3391,9 @@ int WORLD_MAN::GetWordParamID(char* str)
     top = word_a3;
     num = sizeof(word_a3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
+
         res = &top[i];
+
         if (strcmp(res->word, str) == 0) {
             return top[i].ID;
         }

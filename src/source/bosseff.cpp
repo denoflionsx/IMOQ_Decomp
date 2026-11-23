@@ -3618,13 +3618,11 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
     ClearVector(m_camView);
 }
 
+#line 5699
 ccBossEffMeteoSworm::~ccBossEffMeteoSworm()
 {
     if (m_meteoNum < 2) { delete m_meteoTbl; }
-    else {
-        delete[] m_meteoTbl;
-    }
-
+    else { delete[] m_meteoTbl; }
     if (m_light) {
         cc3d->lightGrp.DelGrp(m_light);
         delete m_light;
@@ -3687,6 +3685,7 @@ void ccBossEffMeteoSworm::Draw()
     }
 }
 
+#line 5819
 #line 5819
 ccBossEffMeteo2::~ccBossEffMeteo2()
 {

@@ -205,18 +205,20 @@ void ccCharHit::HitEnable()
     }
 }
 
+#line 355
 void ccCharHit::HitDisable()
 {
     ccCharHit* pp;
 
     if (hitSW == 1) {
         hitSW = 0;
+
         pp = ccCharHitTop;
+
         if (pp == this) {
             ccCharHitTop = next;
             if (!next) { ccCharHitTail = 0; }
-        }
-        else {
+        } else {
             while (pp->next != this) {
                 pp = pp->next;
             }
@@ -373,6 +375,7 @@ void ccModelHit::MultiplexEntryCheck()
     }
 }
 
+#line 900
 #line 900
 float ccHitCheckLM(float* sp, float* ep, unsigned int mask)
 {

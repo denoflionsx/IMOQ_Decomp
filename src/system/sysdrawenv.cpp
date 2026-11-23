@@ -104,10 +104,10 @@ void ccDrawEnv::SetAmbient(float* ambient)
     lightColor[3][2] = ambient[2];
 }
 
+#line 154
 void ccDrawEnv::SetAmbient(unsigned int amb)
 {
     sceVu0FVECTOR ambient;
-
     ccSetColor(ambient, amb, 1.0f);
     SetAmbient(ambient);
 }
@@ -117,6 +117,7 @@ unsigned int ccDrawEnv::GetAmbient()
     return (unsigned int)(255.0f * lightColor[3][0]) + ((unsigned int)(255.0f * lightColor[3][1]) << 8) + ((unsigned int)(255.0f * lightColor[3][2]) << 16);
 }
 
+#line 166
 #line 166
 void ccDrawEnv::GetAmbient(float* amb)
 {
