@@ -7992,6 +7992,11 @@ The enemy sibling `ccEnemyL::delLight` uses the same guarded group-removal
 layout and reproduces all eight retail row addresses. Its flag reset and
 list call remain unchanged, as does the unit's existing `setExtendSkill`
 reference-name difference. Relative source-line spacing remains different.
+
+`ccGimEtc::initFountain` assigns its scene and clump locals and members with
+chained assignments, as `ccGimBox::ccGimBox` does: retail has no rows at the
+member stores, offsets 0xd8, 0x158 and 0x244. All thirty-seven retail row
+addresses match.
 `ccRotate` likewise keeps both angle-wrap assignments with their guards,
 while preserving its sign-dependent branch structure and reference parameter.
 All nine retail row addresses match; relative source-line spacing remains

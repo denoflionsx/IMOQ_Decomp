@@ -326,12 +326,10 @@ void ccGimEtc::initFountain(ccEntry* ent)
     bounceDeg[3] = ccRandS();
     springCnt = springDec = springZoom = 0.0f;
     wp = worldman->wordparam;
-    lccsc = ent->ccsc;
-    ccsc = lccsc;
+    ccsc = lccsc = ent->ccsc;
     if (wp->areaLevel < 4) {
         spiritType = 0;
-        lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall1", 0));
-        clump = lclump;
+        clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall1", 0));
         lanm = anm = new ccAnm;
         lanm->ApplyClump(lclump, lccsc);
         lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF("ANM_xgwater1a", 0), 0);
@@ -339,8 +337,7 @@ void ccGimEtc::initFountain(ccEntry* ent)
     }
     else {
         spiritType = 1;
-        lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall2", 0));
-        clump = lclump;
+        clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall2", 0));
         lanm = anm = new ccAnm;
         lanm->ApplyClump(lclump, lccsc);
         lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF("ANM_xgwater2a", 0), 0);
