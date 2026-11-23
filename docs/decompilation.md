@@ -7322,6 +7322,15 @@ at +0x614 through +0x624). All 39 retail row addresses match.
 at +0x70, +0x74, +0x94, +0x1d8, +0x1dc or +0x1fc) and returns `m_stExp.alpha ? 0 : 1`,
 since retail has no rows at either result (+0x2d0 and +0x2dc). All 30 retail row
 addresses match.
+`ccBoss03Leaf::Order` plays an exploding leaf's two sound cues through the file-local
+`PlayLeafBurstSound` inline (the name is ours), since retail has no row at the second cue
+(+0x358). It sets the fade-out transparency and speed in place, because retail starts a
+row at the speed store (+0x458). All 43 retail row addresses match.
+`ccBoss03Leaf::OnThinkCountDown` starts the boss's explosion through the file-local
+`StartBossExplosion` inline (the name is ours), because retail gives the whole block one
+row at its action test (+0x390, none from +0x3b8 through +0x470). The explode-alpha clamp
+is a two-line single-statement `if`/`else if` (no row at +0x324). All 52 retail row
+addresses match.
 `LENSFLARE::Draw` combines the flag and camera-angle early-return guards,
 preserving short-circuit evaluation. All 43 retail row addresses match; native
 bytes, relocations and symbol attributes remain unchanged. The compiler renumbers

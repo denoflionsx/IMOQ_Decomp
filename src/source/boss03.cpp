@@ -186,12 +186,6 @@ public:
     void Affect();
     int CheckBlink();
     void SetBlinkTime(unsigned int t);
-    // Fades from t to zero over the animation
-    void SetFadeOut(float t)
-    {
-        m_transparency = t;
-        m_transSpd = t / anm->GetAnmFrameMax();
-    }
 }; /* size 0x29810 */
 
 class ccBoss03 : public ccBoss {
@@ -2520,6 +2514,27 @@ void ccBoss03Leaf::OnThinkFire()
     }
 }
 
+// Start the boss's explosion action when a leaf's countdown ends, or leave it to the
+// next explode-all while the boss is predicting, stopped or held
+static inline void StartBossExplosion(ccBoss03* bs)
+{
+    if (bs->CheckActNum() != 27) {
+        bs->m_fPrevRise = bs->pos[2];
+        if (bs->CheckActNum() == 4) {
+            bs->m_bPrepareExplodeAll = 1;
+        }
+        else if (bs->stop || bs->condition.hold) {
+            bs->m_bPrepareExplodeAll = 1;
+        }
+        else {
+            bs->m_bExplosion = 1;
+            bs->moveSpd = 0.0f;
+            bs->ChangeAction(27, 3, 4);
+            bs->m_bPrepareExplodeAll = 0;
+        }
+    }
+}
+
 void ccBoss03Leaf::OnThinkCountDown()
 {
     ccBoss03* parent = (ccBoss03*)master;
@@ -2567,31 +2582,15 @@ void ccBoss03Leaf::OnThinkCountDown()
             m_expBaseAlpha = 50.0f;
         }
 
-        if (!(m_expAlpha <= 100.0f)) {
+        if (!(m_expAlpha <= 100.0f))
             m_expAlpha = 100.0f;
-        }
-        else if (m_expAlpha < m_expBaseAlpha) {
+        else if (m_expAlpha < m_expBaseAlpha)
             m_expAlpha = m_expBaseAlpha;
-        }
 
         if (m_expCntr-- == 0) {
             m_expCntr = 0;
             PrepareExplode();
-            if (parent->CheckActNum() != 27) {
-                parent->m_fPrevRise = parent->pos[2];
-                if (parent->CheckActNum() == 4) {
-                    parent->m_bPrepareExplodeAll = 1;
-                }
-                else if (parent->stop || parent->condition.hold) {
-                    parent->m_bPrepareExplodeAll = 1;
-                }
-                else {
-                    parent->m_bExplosion = 1;
-                    parent->moveSpd = 0.0f;
-                    parent->ChangeAction(27, 3, 4);
-                    parent->m_bPrepareExplodeAll = 0;
-                }
-            }
+            StartBossExplosion(parent);
 
             ccDeleteCmnd(this);
         }
@@ -2648,6 +2647,13 @@ void ccBoss03Leaf::PrepareExplode()
     ClearCondition();
 }
 
+// Burst sound cues of an exploding leaf
+static inline void PlayLeafBurstSound()
+{
+    ccSeOnNote(0x23, 0x35);
+    ccSeOn(0x38);
+}
+
 void ccBoss03Leaf::Order(int n)
 {
     orderNum = n;
@@ -2669,8 +2675,7 @@ void ccBoss03Leaf::Order(int n)
         m_bExplode = 1;
         PrepareExplode();
         ChangeAction(21, 3, 4);
-        ccSeOnNote(0x23, 0x35);
-        ccSeOn(0x38);
+        PlayLeafBurstSound();
         break;
     case 27:
         if (m_charge && ccCheckParticleGenerator(m_charge)) {
@@ -2683,7 +2688,8 @@ void ccBoss03Leaf::Order(int n)
         break;
     case 28:
         Init();
-        SetFadeOut(1.0f);
+        m_transparency = 1.0f;
+        m_transSpd = 1.0f / anm->GetAnmFrameMax();
         ChangeAction(23, 3, 4);
         break;
     case 29: {
