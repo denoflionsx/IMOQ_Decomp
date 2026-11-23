@@ -762,6 +762,18 @@ void ccBoss01::OnThinkEscape()
     }
 }
 
+// Clear the random-drive state before the first leg
+static inline void ClearRandDrive(RANDDRIVEINFO* rd)
+{
+    ClearVector(rd->tpos);
+    ClearVector(rd->tposP);
+    rd->proccessCnt = 0;
+    rd->nextDirc = 0.0f;
+    rd->maxActCnt = 0;
+    rd->afterImgCnt = 0;
+    rd->speed = 0.0f;
+}
+
 void ccBoss01::OnThinkRandDrive()
 {
     float next;
@@ -778,13 +790,7 @@ void ccBoss01::OnThinkRandDrive()
     case 0:
         moveSpd = 0.0f;
         actProccess++;
-        ClearVector(m_rdInfo.tpos);
-        ClearVector(m_rdInfo.tposP);
-        m_rdInfo.proccessCnt = 0;
-        m_rdInfo.nextDirc = 0.0f;
-        m_rdInfo.maxActCnt = 0;
-        m_rdInfo.afterImgCnt = 0;
-        m_rdInfo.speed = 0.0f;
+        ClearRandDrive(&m_rdInfo);
         next = ccGetDirc(centerPosP, posP);
         m_rdInfo.nextDirc = next;
         m_rdInfo.speed = 10.0f;
@@ -806,13 +812,9 @@ void ccBoss01::OnThinkRandDrive()
                 actCount = 0;
                 d = m_rdInfo.nextDirc;
                 d += 2.6179941f;
-                if (d > 3.1415927f) {
-                    d -= 6.2831855f;
-                }
+                if (d > 3.1415927f) d -= 6.2831855f;
 
-                if (d < -3.1415927f) {
-                    d += 6.2831855f;
-                }
+                if (d < -3.1415927f) d += 6.2831855f;
 
                 m_rdInfo.nextDirc = d;
                 ++m_rdInfo.proccessCnt;
@@ -827,9 +829,7 @@ void ccBoss01::OnThinkRandDrive()
 
                 d = m_rdInfo.nextDirc;
                 d += 2.0943952f;
-                if (d > 3.1415927f) {
-                    d -= 6.2831855f;
-                }
+                if (d > 3.1415927f) d -= 6.2831855f;
 
                 actCount = 0;
                 m_rdInfo.nextDirc = d;
@@ -873,9 +873,7 @@ void ccBoss01::OnThinkRandDrive()
         }
 
         UnlockPlayer();
-        if (bossCam) {
-            bossCam->lock = 0;
-        }
+        if (bossCam) bossCam->lock = 0;
         break;
     }
     }

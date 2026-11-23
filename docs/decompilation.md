@@ -7454,6 +7454,11 @@ choice as two-line single-statement `if`/`else` branches (no rows at the jumps, 
 +0x684 and +0x690), keeps both cinema-mode calls on their guard lines (none at +0x1f4 or
 +0x74c) and sets the ice direction's yaw and `w` on one line (none at +0x258). All 97
 retail row addresses match.
+`ccBoss01::OnThinkRandDrive` clears its drive state through the file-local
+`ClearRandDrive` inline (the name is ours), because retail gives the seven clears one row
+(none from +0xbc through +0xfc). It keeps the three heading wraps and the camera unlock on
+their guard lines (no rows at +0x274, +0x2a8, +0x354 or +0x584). All 69 retail row
+addresses match.
 `ccTornadeElement::ccTornadeElement` keeps its angle wrap with its guard
 on one line, like the matched effect rotation helpers. All 19 retail row
 addresses match, preserving three offsets at 120-degree intervals, their
