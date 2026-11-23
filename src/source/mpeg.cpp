@@ -267,10 +267,7 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     WaitVblankMode(ccSys);
     sceGsSyncVCallback((int (*)(int))vblankHandler);
     isWithAudio = flag & 1;
-    if (ccSys->spadSw) {
-        ccSys->spadAdrs = ccSys->spadWork = (upointer)ccMalloc(0x4000);
-        ccSys->spadSw = 0;
-    }
+    if (ccSys->spadSw) { ccSys->spadAdrs = ccSys->spadWork = (upointer)ccMalloc(0x4000); ccSys->spadSw = 0; }
 
     initAll(name);
     retFlag = 0;
@@ -281,11 +278,7 @@ int ccDecodeMpeg(char* name, unsigned int flag)
 
     termAll();
     ccBreathThread(1);
-    if (ccSys->spadSw != 1) {
-        ccFree((void*)ccSys->spadWork);
-        ccSys->spadAdrs = ccSys->spadWork = 0x70000000;
-        ccSys->spadSw = 1;
-    }
+    if (ccSys->spadSw != 1) { ccFree((void*)ccSys->spadWork); ccSys->spadAdrs = ccSys->spadWork = 0x70000000; ccSys->spadSw = 1; }
 
     ccSys->zbuffSw = 1;
     ccSys->SetScreenMode(512, 448, 0);

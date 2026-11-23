@@ -7960,6 +7960,12 @@ retail starts a row at the `sceLseek` call (+0x1a8) and another at the
 sign test (+0x1bc). `ret` keeps its retail `r2` record. All 34 retail row
 addresses match.
 
+`ccDecodeMpeg` writes each scratchpad switch as a one-line guard: retail has
+one row from the `spadSw` test at +0xa4 through the work allocation and flag
+clear, with the next at `initAll` (+0xd8), and one row from the restore test
+at +0x128 through the free, the two address stores and the flag set, with the
+next at `zbuffSw` (+0x168). All 23 retail row addresses match.
+
 The stream-demo particle classes `ccStrPart` and `ccPartCreate` have empty
 destructors and default `Ctrl` methods that return one. Each body occupies
 one retail debugger row. The four out-of-class definitions reproduce those
