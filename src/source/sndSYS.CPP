@@ -695,12 +695,9 @@ int ccSndSQLoad(int param)
         ccSnd->playtype = 0;
         if (worldman->GetTownType() == 0) {
             ccSnd->stageParam = 1;
-        }
-        else if (worldman->GetTownType() > 0) {
+        } else if (worldman->GetTownType() > 0) {
             ccSnd->stageParam = 3;
-            for (i = 0; i < 4; i++) {
-                ccSnd->free[i] = 0;
-            }
+            for (i = 0; i < 4; i++) ccSnd->free[i] = 0;
         }
         break;
     case 1:
@@ -722,9 +719,7 @@ int ccSndSQLoad(int param)
 
         if (game->field == 0xF) {
             ccSnd->stageParam = 2;
-            for (i = 0; i < 4; i++) {
-                ccSnd->free[i] = 0;
-            }
+            for (i = 0; i < 4; i++) ccSnd->free[i] = 0;
         }
 
         if (game->field == 0x30) {
@@ -777,8 +772,7 @@ int ccSndSQLoad(int param)
     }
 
     heapSize = sqData->hdSize + sqData->sqSize1 + sqData->sqSize2 + sqData->sqSize3;
-    ccSnd->fade[1].fadeSw = 0;
-    ccSnd->fade[0].fadeSw = 0;
+    ccSnd->fade[1].fadeSw = 0; ccSnd->fade[0].fadeSw = 0;
     if (ccSnd->iopSQAddrOld) {
         sceSifFreeIopHeap((void*)ccSnd->iopSQAddrOld);
     }
@@ -873,10 +867,10 @@ int ccSndSQLoad(int param)
     for (i = 1; i < 4; i++) {
         if (i == 2 && param == 3) {
             hdSynPortVol[i] = 0;
+            continue;
         }
-        else {
-            hdSynPortVol[i] = ccSnd->sqtbl[i - 1].vol;
-        }
+
+        hdSynPortVol[i] = ccSnd->sqtbl[i - 1].vol;
     }
 
     ccPortVolSet(0, hdSynPortVol[0]);

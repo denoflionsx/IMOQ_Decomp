@@ -3260,6 +3260,17 @@ loop: retail has one row from the jump to the test (+0x30) through the
 `Breath` call and the test itself, with the next at `cmdOld` (+0x58). All 43
 retail row addresses match.
 
+`ccSndSQLoad` cuddles the town-type `} else if`: retail has a row at the
+branch over it (+0x244) and none at the second `GetTownType` test (+0x24c).
+Both four-entry `free` clears are one-line `for` loops, with one row each from
+the initializer through the bottom test (+0x26c and +0x34c, none at +0x278,
++0x288, +0x358 or +0x368). The two fade-switch clears share one line (row at
++0x548, none at +0x550). The port-volume loop skips the muted port with
+`continue` and stores the table volume after the guard, without an `else`:
+retail has a row at the guard's jump (+0x9a8), one at the table store (+0x9b0)
+and a single row from the jump target through the increment and bottom test
+(+0x9d4, none at +0x9d8). All 173 retail row addresses match.
+
 `ccSoundRpc` nests its skill-voice area test inside the game-start gate,
 following the nested gates in matched `ccSound::bgmChange`, and leaves its
 single-call standby loop unbraced. The area test regains retail's +0x168 row;
