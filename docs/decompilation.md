@@ -3617,12 +3617,11 @@ test. Only debug sections change. Type-entry LCS increases to 9,794 and full-
 definition LCS to 9,765; exact-position counts increase to 1,520 and 1,514.
 Instructions, data, function attributes, and other debug metrics are unchanged.
 
-`ccBoss04::OnThinkEscape` retains all 23 retail row addresses with a separate
-action-count guard around the area-validity test. The extra angle-branch row
-at offset `0x54` remains: cuddling the branch loses the required `0x5C` row,
-and an unbraced first arm retains the extra row. Keep the existing angle
-layout. Raw changes are limited to line tables and three private literal
-numbers advancing by one; all project-wide debug metrics remain unchanged.
+`ccBoss04::OnThinkEscape` keeps a separate action-count guard around the area-validity
+test and writes both escape-angle wraps on their guard lines, `if (d > sPi) d -= 2.0f *
+sPi;` followed by `else if (d < -sPi) d += 2.0f * sPi;`. Retail has no row at the first
+wrap (+0x54) and starts one at the second test (+0x5c). All 23 retail row addresses
+match.
 
 `ccBossKyvia02::CheckDmgSmokeEff` reproduces all 23 retail row addresses
 with short rejection guards for the disc-level mismatch and existing damage
@@ -7442,6 +7441,22 @@ line-table sections change.
 order. All 28 retail row addresses match, preserving vector initialization,
 camera setup and shake, effect completion and damage dispatch. Relative
 source-line spacing still differs; only line-table sections change.
+`ccBoss04::Affect` returns early when the affect is not type 21 and the action is
+forbidden or the player is locked, one guard per test, because retail starts a row at each
+(+0x14, +0x24 and +0x34). It sets `HP` and `maxHP` in separate statements (rows at +0x7c
+and +0x84) and nests the pattern-mode and PP tests of the super-pattern switch (rows at
++0x90 and +0xa8). All 14 retail row addresses match.
+`ccBoss04::OnMeteoSworm` reads each camera vector and raises it on one line, and
+`ccBoss04::OnThinkSkill` clears the camera direction and sets its yaw on one line; retail
+has no rows at the raises (+0x124 and +0x14c) or the yaw store (+0xfc). All 28 and 41
+retail row addresses match.
+`ccBoss04::OnThinkBackDash` keeps each heading wrap and both alternating headings on
+their guard lines, because retail has no rows at those actions or the jumps over their
+`else`s (+0xc8 through +0xf8 and +0x180 through +0x22c). All 30 retail row addresses
+match.
+`ccBoss04::ExecPatternIndex` writes the skill-target choice and the epitaph action choice
+as two-line single-statement `if`/`else` branches (no rows at the jumps, +0x418 and
++0x4b4). All 66 retail row addresses match.
 `ccBoss05::OnThinkDmg` uses the same branch structure as boss four. All
 seven retail row addresses match, preserving the epitaph-dependent action
 arguments, virtual calls, speed reduction and compiler-state pragma. Relative

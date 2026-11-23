@@ -332,21 +332,30 @@ ccBoss04::~ccBoss04()
 
 void ccBoss04::Affect()
 {
-    if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
-        ccBoss::Affect();
-        switch (affectType) {
-        case 21:
-            maxHP = HP = 5000;
-            break;
-        case 1:
-        case 3:
-            if (m_patMode || GetPP() < GetMaxPP() >> 1) {
-                break;
-            }
-
-            ChangePatternTbl(boss04SuperActTbl, 1);
-            break;
+    if (affectType != 21) {
+        if (actForbid == 2) {
+            return;
         }
+
+        if (lockPlayer) {
+            return;
+        }
+    }
+
+    ccBoss::Affect();
+    switch (affectType) {
+    case 21:
+        HP = 5000;
+        maxHP = 5000;
+        break;
+    case 1:
+    case 3:
+        if (!m_patMode) {
+            if (GetPP() >= GetMaxPP() >> 1) {
+                ChangePatternTbl(boss04SuperActTbl, 1);
+            }
+        }
+        break;
     }
 }
 
@@ -502,24 +511,20 @@ int ccBoss04::ExecPatternIndex(int* patTbl, int index)
         }
         else {
             id = patTbl[index++];
-            if (pattern == 9) {
+            if (pattern == 9)
                 target = targetChar;
-            }
-            else {
+            else
                 target = this;
-            }
 
             ccItemSkillRequest(this, target, id, 1);
             ExecPattern(2, -2, 0, 0);
         }
         break;
     case 1:
-        if (CheckEpitaph()) {
+        if (CheckEpitaph())
             ChangeAction(13, 3, 4);
-        }
-        else {
+        else
             ChangeAction(4, 3, 4);
-        }
         break;
     case 16:
         ChangeAction(6, 3, 4);
@@ -970,10 +975,8 @@ int ccBoss04::OnMeteoSworm()
             sceVu0CopyVector(ep, targetPos);
             sp[2] = 3000.0f;
             OnMagicCamera((ccChar*)0);
-            cameraGetPos(cp, camID);
-            cp[2] += 100.0f;
-            cameraGetView(vp, camID);
-            vp[2] += 200.0f;
+            cameraGetPos(cp, camID); cp[2] += 100.0f;
+            cameraGetView(vp, camID); vp[2] += 200.0f;
             cameraSetPos(cp, camID);
             cameraSetView(vp, camID);
             effId = ccBossEffMeteoSwormCreate(sp, ep, 50, 500.0f, 50.0f, &m_predInfo.camView);
@@ -1301,12 +1304,8 @@ void ccBoss04::OnThinkBackDash()
 
             cameraGetRot(cr, camID);
             moveDirc = 3.1415927f + cr[2];
-            if (moveDirc < -3.1415927f) {
-                moveDirc += 6.2831855f;
-            }
-            else if (moveDirc > 3.1415927f) {
-                moveDirc -= 6.2831855f;
-            }
+            if (moveDirc < -3.1415927f) moveDirc += 6.2831855f;
+            else if (moveDirc > 3.1415927f) moveDirc -= 6.2831855f;
         }
     }
     else {
@@ -1319,20 +1318,12 @@ void ccBoss04::OnThinkBackDash()
             sceVu0FVECTOR v;
 
             cameraGetRot(cr, camID);
-            if (actProccess) {
-                moveDirc = 1.0471976f + cr[2];
-            }
-            else {
-                moveDirc = cr[2] - 1.0471976f;
-            }
+            if (actProccess) moveDirc = 1.0471976f + cr[2];
+            else moveDirc = cr[2] - 1.0471976f;
 
             actProccess ^= 1;
-            if (moveDirc < -3.1415927f) {
-                moveDirc += 6.2831855f;
-            }
-            else if (moveDirc > 3.1415927f) {
-                moveDirc -= 6.2831855f;
-            }
+            if (moveDirc < -3.1415927f) moveDirc += 6.2831855f;
+            else if (moveDirc > 3.1415927f) moveDirc -= 6.2831855f;
 
             ClearVector(v);
             v[0] = 3.0f * cosf(moveDirc);
@@ -1412,12 +1403,8 @@ void ccBoss04::OnThinkEscape()
     switch (actProccess) {
     case 0:
         d = sPi + targetDirc;
-        if (d > sPi) {
-            d -= 2.0f * sPi;
-        }
-        else if (d < -sPi) {
-            d += 2.0f * sPi;
-        }
+        if (d > sPi) d -= 2.0f * sPi;
+        else if (d < -sPi) d += 2.0f * sPi;
 
         if (IsValidArea(posP) && centerDist < 1500.0f) {
             d = centerDirc;
@@ -1752,8 +1739,7 @@ void ccBoss04::OnThinkSkill()
         height = 200.0f;
         sceVu0CopyVector(vp, targetPos);
         vp[2] = height;
-        ClearVector(d);
-        d[2] = targetDirc;
+        ClearVector(d); d[2] = targetDirc;
         ClearVector(offset);
         offset[0] = 1000.0f;
         OnMagicCamera(vp, d, offset, 3);
