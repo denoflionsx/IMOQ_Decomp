@@ -87,9 +87,7 @@ void TOBJ::Draw()
     sceVu0FVECTOR dogPos;
     sceVu0FVECTOR dogRot;
 
-    if (sleep) {
-        return;
-    }
+    if (sleep) return;
 
     anm->AnimateForward();
     if (type == 4) {
@@ -107,14 +105,10 @@ void TOBJ::Draw()
     if (life > 100 && alpha < 1.0f) {
         alpha += 0.01f;
         if (type == 0 || type == 2) {
-            if (alpha > 0.8f) {
-                alpha = 0.8f;
-            }
+            if (alpha > 0.8f) alpha = 0.8f;
         }
         else {
-            if (alpha > 1.0f) {
-                alpha = 1.0f;
-            }
+            if (alpha > 1.0f) alpha = 1.0f;
         }
 
         anm->localtp = alpha;
@@ -126,9 +120,7 @@ void TOBJ::Draw()
 
     if (life < 100) {
         alpha -= 0.01f;
-        if (alpha < 0.0f) {
-            alpha = 0.0f;
-        }
+        if (alpha < 0.0f) alpha = 0.0f;
 
         anm->localtp = alpha;
         if (type == 4) {
@@ -206,61 +198,44 @@ void TOBJ::Move()
         ccTransPosW2P(lp, pos);
         ccTransPosP2W(pos, lp);
         clip = 0;
-        if (sqrt(lp[0] * lp[0] + lp[1] * lp[1]) > 19200.0) {
-            clip = 1;
-        }
+        if (sqrt(lp[0] * lp[0] + lp[1] * lp[1]) > 19200.0) clip = 1;
 
         h = worldman->GetHeight(pos[0], pos[1]);
-        if (h > 0.0f) {
-            pos[2] = 2400.0f + h;
-        }
-        else {
-            pos[2] = 2400.0f;
-        }
+        if (h > 0.0f) pos[2] = 2400.0f + h;
+        else pos[2] = 2400.0f;
         break;
     case 1:
         clip = 0;
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sft2clo1", 0);
         mat->v = Ftoi12(u) - mat->chunk->cropV;
         u += 0.003f;
-        if (u > 1.0f) {
-            u -= 1.0f;
-        }
+        if (u > 1.0f) u -= 1.0f;
 
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sft2clo2", 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
         v += 0.0015f;
-        if (v > 1.0f) {
-            v -= 1.0f;
-        }
+        if (v > 1.0f) v -= 1.0f;
 
         ccTransPosW2P(lp, pos);
         ccTransPosP2W(pos, lp);
         h = worldman->GetHeight(pos[0], pos[1]);
-        if (h > 0.0f) {
-            pos[2] = 4000.0f + h;
-        }
-        else {
-            pos[2] = 4000.0f;
-        }
+        if (h > 0.0f) pos[2] = 4000.0f + h;
+        else pos[2] = 4000.0f;
         break;
     case 3:
         clip = 0;
         ccTransPosW2P(lp, pos);
         ccTransPosP2W(pos, lp);
         h = worldman->GetHeight(pos[0], pos[1]);
-        if (h > 0.0f) {
-            pos[2] = 6000.0f + h;
-        }
-        else {
-            pos[2] = 6000.0f;
-        }
+        if (h > 0.0f) pos[2] = 6000.0f + h;
+        else pos[2] = 6000.0f;
         break;
     }
 
     life--;
     if (life == 0) {
-        r = (int)(fieldrand(360) - 180) / 57.295776f;
+        tmp = fieldrand(360) - 180;
+        r = tmp / 57.295776f;
         rot[2] = r;
         life = fieldrand(500) + 230;
         alpha = 0.0f;
@@ -270,12 +245,8 @@ void TOBJ::Move()
         tmp = fieldrand(15000) - 7500;
         pos[1] = pos[1] + tmp;
         h = worldman->GetHeight(pos[0], pos[1]);
-        if (h > 0.0f) {
-            pos[2] = 2400.0f + h;
-        }
-        else {
-            pos[2] = 2400.0f;
-        }
+        if (h > 0.0f) pos[2] = 2400.0f + h;
+        else pos[2] = 2400.0f;
 
         if (type == 1) {
             pos[2] += 1600.0f;

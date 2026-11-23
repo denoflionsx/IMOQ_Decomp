@@ -8126,6 +8126,18 @@ The shadow-packet setter sits beside `TOBJ::Draw`, its only caller. This source
 gets `syshelper.h` from the rendering headers and drops the obsolete
 `include_asm.h` dependency.
 
+`TOBJ::Draw` keeps its sleep return and its three alpha clamps with their
+guards on one line: retail has no rows at the guarded stores (+0x4c, +0x16c,
++0x18c, +0x208). All 63 retail row addresses match.
+`TOBJ::Move` keeps its clip store and both UV-scroll wraps with their guards,
+and writes each of its four height placements as `if (h > 0.0f) a;` with
+`else b;` on the next line: retail has a row at each test and at each `else`
+arm, none at the first arm or at the `b` over the second (+0x198 and +0x1ac,
++0x31c and +0x330, +0x398 and +0x3b0, +0x4c0 and +0x4d4). The respawn angle
+goes through `tmp`, as in `TOBJ::Init`: retail's row at +0x3ec starts at the
+integer-to-float move of the random offset. All 73 retail row addresses match;
+only line-table sections change.
+
 In `roottown.cpp` the destructor's loop over the three background clumps
 occupies one source row. Each center setter also writes both coordinates on
 one row. The destructor, both setters and `GetHeight` now reproduce their
