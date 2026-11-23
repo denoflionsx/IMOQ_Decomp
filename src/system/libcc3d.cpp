@@ -1860,9 +1860,7 @@ void ccModel::SetUseMaterialTbl()
     int i;
     int j;
 
-    if (useMatTbl) {
-        delete[] useMatTbl;
-    }
+    if (useMatTbl) delete[] useMatTbl;
 
     create = new CreateTbl[mmatNum];
     matNum = 0;
@@ -1875,8 +1873,7 @@ void ccModel::SetUseMaterialTbl()
                 }
             }
 
-            create[matNum].mat = mat;
-            matNum++;
+            create[matNum++].mat = mat;
         }
     next:;
     }

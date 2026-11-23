@@ -5224,6 +5224,17 @@ resets retain their order. Only debug sections change; native sections,
 relocations, function attributes, and all other aggregate comparison metrics
 remain unchanged. Relative source-line spacing still differs.
 
+`ccModel::SetUseMaterialTbl` reproduces all twenty-seven retail row
+addresses when the old-table deletion uses a short guard and a newly found
+material is stored with `create[matNum++].mat = mat`. The braced deletion
+adds a row at `+0x24`; a separate count increment adds one at `+0x9C`.
+The uniqueness scan, insertion order, final table copy and temporary cleanup
+retain their native sections, relocations and function debug attributes. Only
+debug sections change. Type-entry subsequence and exact-position counts each
+increase by two, and the full-definition exact-position count increases by one;
+full-definition subsequence, variable-owned type order and declaration mappings
+remain unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
