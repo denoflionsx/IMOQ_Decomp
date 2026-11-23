@@ -5510,8 +5510,7 @@ void ccBossEffStarDustFlash::_Fall()
         m_actProccess++;
     }
 
-    v[0] = v[1] = v[2] = 50.0f;
-    v[3] = 1.0f;
+    v[0] = v[1] = v[2] = 50.0f; v[3] = 1.0f;
     cmn_bossCam->QuakeCam(v);
 }
 

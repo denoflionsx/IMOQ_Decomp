@@ -5296,6 +5296,15 @@ three and one, respectively; their exact-position counts each increase by one.
 Variable-owned type order and declaration mappings remain unchanged. Relative
 source-line spacing still differs.
 
+`ccBossEffStarDustFlash::_Fall` reproduces all eight retail row addresses
+when the shake vector's three equal components and homogeneous component
+are assigned on one source line. A separate `v[3] = 1.0f` adds a row at
+`+0x50`. The rain draw, enabled-state test, process increment, four vector
+values and camera-shake call retain their order. Only line-table sections
+change; native sections, relocations, function attributes, and all other
+aggregate comparison metrics remain unchanged. Relative source-line spacing
+still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
