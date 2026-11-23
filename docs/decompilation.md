@@ -5308,6 +5308,15 @@ change; native sections, relocations, function attributes, and all other
 aggregate comparison metrics remain unchanged. Relative source-line spacing
 still differs.
 
+`ccBossEffAutoSamonRing::Draw` reproduces all ten retail row addresses
+when the three scale-speed components and homogeneous component are assigned
+on one source line, as in the matched stardust fall vector setup. A separate
+`s[3] = 1.0f` adds a row at `+0x20`. The burst-scale update, ring draw,
+enabled-state test, destruction and pointer reset retain their order. Only
+debug sections change; native sections, relocations, function attributes, and
+all other aggregate comparison metrics remain unchanged. Relative source-line
+spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

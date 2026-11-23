@@ -4541,8 +4541,7 @@ void ccBossEffAutoSamonRing::Draw()
 {
     sceVu0FVECTOR s;
 
-    s[0] = s[1] = s[2] = m_scaleSpd;
-    s[3] = 1.0f;
+    s[0] = s[1] = s[2] = m_scaleSpd; s[3] = 1.0f;
     m_ring->BurstScale(s);
     m_ring->Draw();
     if (!m_ring->m_bEnabled) {
