@@ -333,10 +333,7 @@ void MailList_control::SetPhot()
     ccMailData* tempmail;
 
     tempmail = maillist.at(mailNO);
-    if (OldPhot) {
-        delete OldPhot;
-        OldPhot = 0;
-    }
+    if (OldPhot) { delete OldPhot; OldPhot = 0; }
 
     if (NowPhot == 0) {
         ccObj* tmp;
@@ -363,10 +360,7 @@ void MailList_control::SetResPhot()
     ccMailData* tempmail;
 
     tempmail = maillist.at(mailNO);
-    if (OldPhot) {
-        delete OldPhot;
-        OldPhot = 0;
-    }
+    if (OldPhot) { delete OldPhot; OldPhot = 0; }
 
     if (NowPhot == 0) {
         ccObj* tmp;

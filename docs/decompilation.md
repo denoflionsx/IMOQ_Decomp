@@ -5270,6 +5270,17 @@ retain their order. Only debug sections change; native sections, relocations,
 function attributes, and all other aggregate comparison metrics remain
 unchanged. Relative source-line spacing still differs.
 
+`MailList_control::SetPhot` and `SetResPhot` each reproduce all sixteen
+retail row addresses when old-photo deletion and pointer reset stay on the
+null guard's line, following the matched access-control cleanup guards.
+Separate lines add rows at `+0x3C` and `+0x48` in `SetPhot`, and `+0x38` and
+`+0x44` in `SetResPhot`. Keep the reset inside the guard. The mail lookup,
+photo selection, old/current transition and position setup retain their order,
+native sections, relocations and function attributes. Only debug sections
+change. Type-entry and full-definition subsequence and exact-position counts
+each decrease by one; variable-owned type order and declaration mappings remain
+unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
