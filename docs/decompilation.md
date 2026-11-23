@@ -7433,6 +7433,15 @@ through +0x4c in `OnThinkReturn`). `OnThinkEscape` also writes its alternating h
 as an `if` with its action followed by an `else` with its action, and keeps both heading
 wraps on their guard lines (no rows at +0xb4, +0x140 or +0x170). All 35, 24, 14 and 29
 retail row addresses match.
+`ccBoss01::ExecPatternIndex` tests the stop time and the party check in nested `if`s
+(rows at +0xf0 and +0xfc), and writes both epitaph action choices and the skill target
+choice as two-line single-statement `if`/`else` branches (no rows at the jumps, +0x178 and
++0x1fc; rows at each target store, +0x468 and +0x474). All 52 retail row addresses match.
+`ccBoss01::OnMagicAtk` removes and restores its command target through
+`HideCommandTarget` and `ShowCommandTarget` (no rows at the cursor guards, +0x198, +0x1a4,
++0x684 and +0x690), keeps both cinema-mode calls on their guard lines (none at +0x1f4 or
++0x74c) and sets the ice direction's yaw and `w` on one line (none at +0x258). All 97
+retail row addresses match.
 `ccTornadeElement::ccTornadeElement` keeps its angle wrap with its guard
 on one line, like the matched effect rotation helpers. All 19 retail row
 addresses match, preserving three offsets at 120-degree intervals, their

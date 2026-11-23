@@ -449,24 +449,22 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
     case 2:
         stopTime = patTbl[index++];
         SetStopTime(stopTime);
-        if (stopTime == -1 && checkPartyAnnihilation() == 0) {
-            SetStopTime(30);
+        if (stopTime == -1) {
+            if (checkPartyAnnihilation() == 0) {
+                SetStopTime(30);
+            }
         }
 
-        if (!CheckEpitaph()) {
+        if (!CheckEpitaph())
             ChangeAction(0, 1, 4);
-        }
-        else {
+        else
             ChangeAction(12, 3, 4);
-        }
         break;
     case 1:
-        if (!CheckEpitaph()) {
+        if (!CheckEpitaph())
             ChangeAction(4, 3, 4);
-        }
-        else {
+        else
             ChangeAction(13, 3, 4);
-        }
         break;
     case 14:
         ChangeAction(3, 3, 4);
@@ -502,7 +500,10 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
         }
         else {
             id = patTbl[index++];
-            target = action == 9 ? targetChar : this;
+            if (action == 9)
+                target = targetChar;
+            else
+                target = this;
         }
 
         ccItemSkillRequest(this, target, id, 0);
@@ -1125,17 +1126,12 @@ void ccBoss01::OnMagicAtk()
 
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEffId = BeginStageEffect(0x64000000, 15, 15, 0x7FFF);
-        EraseCmndTarget();
-        if (ccMenu) {
-            ccMenu->cursolOff = 1;
-        }
+        HideCommandTarget(this);
 
         anm->SetAnm(ccsc, "ANM_ex11mag0", 0);
         ccBossEffMagicSquareCreate(pos, 0);
         ccSeOn3D(0xE1, pos);
-        if (_g_bossEffManager) {
-            _g_bossEffManager->OnCinemaMode(2);
-        }
+        if (_g_bossEffManager) _g_bossEffManager->OnCinemaMode(2);
 
         ++actProccess;
         break;
@@ -1155,8 +1151,7 @@ void ccBoss01::OnMagicAtk()
             sceVu0CopyVector(tpos, targetPos);
             tpos[2] = 1000.0f;
             ClearVector(d);
-            d[0] = 1.5707964f;
-            d[3] = 1.0f;
+            d[0] = 1.5707964f; d[3] = 1.0f;
             v = 10.0f;
             genR = 200.0f;
             outR = 200.0f;
@@ -1241,10 +1236,7 @@ void ccBoss01::OnMagicAtk()
 
         if (!m_effIceBreak->m_bEnabled) {
             OnDraw();
-            EntryCmndTarget();
-            if (ccMenu) {
-                ccMenu->cursolOff = 0;
-            }
+            ShowCommandTarget(this);
 
             UnlockPlayer();
             EndStageEffect(m_stageEffId, 0x64000000, 15);
@@ -1255,9 +1247,7 @@ void ccBoss01::OnMagicAtk()
             ccSeOn3DNote(0x42, pos, 0x34);
             ccSeOn3D(0x41, pos);
             ccSeOn3D(0x38, pos);
-            if (_g_bossEffManager) {
-                _g_bossEffManager->OffCinemaMode();
-            }
+            if (_g_bossEffManager) _g_bossEffManager->OffCinemaMode();
 
             ChangeNextPattern();
         }
