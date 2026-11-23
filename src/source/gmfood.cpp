@@ -40,18 +40,6 @@ const ccChunkName foodAnimTbl[16][1] = {
     "ANM_xgfood08a", "ANM_xgfood09a", "ANM_xgfood0aa", "ANM_xgfood0ba", "ANM_xgfood0ca", "ANM_xgfood0da", "ANM_xgfood0ea", "ANM_xgfood0fa",
 };
 
-inline void InitBodyHit(ccEntryObj* o)
-{
-    ccCharBaseParam* b;
-
-    b = o->base;
-    sceVu0CopyVector(o->bodyHit.pos, o->pos);
-    o->bodyHit.radius = b->width;
-    o->bodyHit.height = b->height / 2.0f;
-    o->bodyHit.type = b->type;
-    o->bodyHit.SetHitSW(1);
-}
-
 static void ccDestGimFood(ccEntryObj* obj);
 
 ccChar* ccEntryGimFood(ccEntry* ent)
@@ -86,8 +74,7 @@ ccGimFood::ccGimFood(ccEntry* ent)
     sceVu0CopyVector(dirc, lep->dirc);
     gimId = lep->id;
     foodId = gimId - 0x16;
-    bParam = (ccCharBaseParam*)ccGetGimmickParam(gimId);
-    SetBaseParam((ccGimmickParam*)bParam);
+    SetBaseParam(ccGetGimmickParam(gimId));
     actNum = 0;
     scale[0] = scale[1] = scale[2] = scale[3] = 1.0f;
     deg[0] = 0;
@@ -98,11 +85,14 @@ ccGimFood::ccGimFood(ccEntry* ent)
     rollCnt = rollStab = rollDump = 0;
     ZERO_VECTOR(roll);
     perceive = 0;
-    InitBodyHit(this);
-    lccsc = ent->ccsc;
-    ccsc = lccsc;
-    lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
-    clump = lclump;
+    bParam = GetBaseParam();
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = bParam->width;
+    bodyHit.height = bParam->height / 2.0f;
+    bodyHit.type = bParam->type;
+    bodyHit.SetHitSW(1);
+    ccsc = lccsc = ent->ccsc;
+    clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
     lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF(foodAnimTbl[foodId][0], 0), 0);
@@ -122,22 +112,15 @@ void ccGimFood::actRolling()
     }
     else {
         dirc[1] += roll[1];
-        if (dirc[1] > 3.1415927f) {
-            dirc[1] -= 6.2831855f;
-        }
+        if (dirc[1] > 3.1415927f) { dirc[1] -= 6.2831855f; }
 
-        if (dirc[1] < -3.1415927f) {
-            dirc[1] += 6.2831855f;
-        }
+        if (dirc[1] < -3.1415927f) { dirc[1] += 6.2831855f; }
 
         ccSetDirc(&roll[1], 0.0f, rollDump);
     }
 
     if (yrollEnd) {
-        roll[1] = 0.0f;
-        roll[0] = 0.0f;
-        dirc[1] = 0.0f;
-        dirc[0] = 0.0f;
+        dirc[0] = dirc[1] = roll[0] = roll[1] = 0.0f;
         rollCnt = 0;
     }
 }

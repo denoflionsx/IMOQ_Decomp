@@ -4068,6 +4068,18 @@ chained assignments, and both transparencies with one chained assignment.
 Retail has no rows at the member stores, offsets 0x39c and 0x3f0, or at the
 second transparency store, 0x5ac. All eighty-one retail row addresses match.
 
+`ccGimFood::ccGimFood` passes the gimmick parameters straight to
+`SetBaseParam` and writes the body-hit setup in place after
+`bParam = GetBaseParam()`, as `ccGimBox::ccGimBox` does: retail starts rows at
+each setup statement, offsets 0x180, 0x188, 0x198, 0x1a4, 0x1bc and 0x1c8.
+Chained scene and clump assignments leave no rows at the member stores, 0x1e0
+and 0x238. All thirty-four retail row addresses match.
+
+`ccGimFood::actRolling` keeps each yaw wrap on its guard's line, with no rows
+at 0xec or 0x128, and clears both roll and both direction angles with one
+chained assignment: retail has one row from 0x15c and none at 0x160, 0x164 or
+0x168. All sixteen retail row addresses match.
+
 `ccBoss03::Affect` reproduces all 38 retail row addresses with a short
 half-HP clamp, as in the matched seed and killer-eye affect routines, and
 the high-drive eligibility and PP threshold on one combined guard. The
