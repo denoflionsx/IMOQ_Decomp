@@ -36,15 +36,17 @@ static char floatRockPos[10][10];
 
 static void SetFloatRockParam(FLOATROCK* rock);
 
+#line 47
 static void SetFloatRockParam(FLOATROCK* rock)
 {
     int i;
     int j;
-
     rock->cnt = 0;
     rock->rot = 0;
+
     rock->life = fieldrand(150) + 90;
     rock->speed = fieldrand(20) + 5;
+
     switch (worldman->eventAreaNumber) {
     case 10:
     case 11:
@@ -56,6 +58,7 @@ static void SetFloatRockParam(FLOATROCK* rock)
         rock->pos[0] = fieldrand(2000) + 6000;
         rock->pos[1] = fieldrand(2000) + 6000;
         break;
+
     default:
         for (j = 0; j < 4; j++)
             for (i = 0; i < 4; i++)
@@ -66,10 +69,28 @@ static void SetFloatRockParam(FLOATROCK* rock)
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (fieldrand(100) > 50) {
         rock->pos[0] *= -1.0f;
     }
-
     if (fieldrand(100) > 50) {
         rock->pos[1] *= -1.0f;
     }
@@ -77,23 +98,29 @@ static void SetFloatRockParam(FLOATROCK* rock)
     rock->pos[2] = fieldrand(7400) + 600;
     rock->pos[3] = 1.0f;
     do {
+
+
+
+
         rock->x = ccRand();
         rock->y = ccRand();
         rock->x %= 10;
         rock->y %= 10;
     } while (floatRockPos[rock->x][rock->y] == 1);
+
     floatRockPos[rock->x][rock->y] = 1;
+
     rock->pos[0] = rock->x;
     rock->pos[0] -= 5.0f;
     if (worldman->eventAreaNumber == 10) rock->pos[0] = 1500.0f * rock->pos[0];
     else rock->pos[0] = 800.0f * rock->pos[0];
-
     rock->pos[1] = rock->y;
     rock->pos[1] -= 5.0f;
     if (worldman->eventAreaNumber == 10) rock->pos[1] = 1500.0f * rock->pos[1];
     else rock->pos[1] = 800.0f * rock->pos[1];
 
     i = fieldrand(15);
+
     rock->dirc = i / 1000.0f;
     if (fieldrand(100) > 50) {
         rock->dirc *= -1.0f;
@@ -335,41 +362,54 @@ void EVENTAREAB8::DrawBG()
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
+
+
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
+
     ccLayer::active = worldman->bgLayer[0];
     bg[0]->SetMatrix_PosRotZYX(pos, rot);
+
     bg[0]->Draw();
     ccLayer::active = worldman->bgLayer[1];
     bg[1]->SetMatrix_PosRotZYX(pos, rot);
+
     bg[1]->Draw();
     ccLayer::active = worldman->bgLayer[2];
     bg[2]->SetMatrix_PosRotZYX(pos, rot);
+
     bg[2]->Draw();
     ccLayer::active = worldman->bgLayer[3];
     bg[3]->SetMatrix_PosRotZYX(pos, rot);
+
     bg[3]->Draw();
+
 }
 
 void EVENTAREAB8::DrawObj()
 {
     int i;
 
+
+
+
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
         }
     }
-
     for (i = 0; i < anmNum; i++) {
         if (anmArray[i]->type == 2) {
             anmArray[i]->Draw();
         }
     }
+
+
+
+
 }
 
-#line 453
 #line 453
 void EVENTAREAB8::DrawObj2()
 {
@@ -552,7 +592,6 @@ void EVENTAREAB8::Draw()
 
 }
 
-#line 632
 #line 632
 void EVENTAREAB8::DrawRock()
 {

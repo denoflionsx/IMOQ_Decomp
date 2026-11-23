@@ -616,6 +616,7 @@ static inline ccMaterialChunk* TexMaterial(ccStream* s)
     return (ccMaterialChunk*)s->GetChunkAdrsF("MAT_tex", 0);
 }
 
+#line 1296
 static void changeTEX(ccEntry* ent, ccClump* clump)
 {
     ccStream* ccsc;
@@ -625,25 +626,54 @@ static void changeTEX(ccEntry* ent, ccClump* clump)
 
     ccsc = ent->ccsc;
     cp = ent->clut;
+
+
     if (*cp) {
+
         mater = TexMaterial(ccsc);
+
         clut = (ccTexChunk*)GetChunk(ccsc, cp);
+
         clump->Duplicate(0x2000);
+
         clump->ChangeTex(clut, mater);
     }
 }
 
+#line 1326
 static void ccDestRtpc(ccEntryObj* obj)
 {
-    ccRtownPC* rtpc = (ccRtownPC*)obj;
 
+
+    ccRtownPC* rtpc = (ccRtownPC*)obj;
     delete rtpc->anm;
     delete rtpc->clump;
     rtpc->anm = 0;
     rtpc->clump = 0;
-    if (rtpc->weaponR) { delete rtpc->weaponR; }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if (rtpc->weaponR) { delete rtpc->weaponR; }
     if (rtpc->weaponL) { delete rtpc->weaponL; }
+
+
+
 }
 
 void ccRtownPC::move()
@@ -1211,6 +1241,7 @@ int ccRtownPC::whatShop()
     return 1;
 }
 
+#line 2199
 void ccRtownPC::changeRoute(int changetype)
 {
     sceVu0FVECTOR pos2;
@@ -1221,6 +1252,7 @@ void ccRtownPC::changeRoute(int changetype)
         randomize = ccRand();
         randomize %= 4;
         targetNum = markPos[randomize];
+
     } while (targetNum == targetNumOld);
     targetNumStart = targetNumOld;
     targetNumOld = targetNum;
@@ -1229,8 +1261,9 @@ void ccRtownPC::changeRoute(int changetype)
     if (changetype) {
         navi.landmark++;
     }
-
     navi.GetDestination(nextPos);
+
+
 }
 
 void ccRtownPC::returnRoute()

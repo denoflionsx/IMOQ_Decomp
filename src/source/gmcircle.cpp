@@ -115,6 +115,7 @@ typedef char check_size_ccMagicCircle[sizeof(ccMagicCircle) == 0x39f0 ? 1 : -1];
 
 static void ccDestMagicCircle(ccEntryObj* obj);
 
+#line 242
 void ccMcPart::fade()
 {
     unsigned int lcol;
@@ -124,22 +125,41 @@ void ccMcPart::fade()
     unsigned int a;
 
     lcol = eff->color;
+
     r = lcol & 0xFF;
     g = (lcol >> 8) & 0xFF;
     b = (lcol >> 16) & 0xFF;
     a = (lcol >> 24) & 0xFF;
+
+
     if ((cnt & 3) == 0) {
         if (r) r--;
-
         if (g) g--;
-
         if (b) b--;
     }
 
     if (a++ > 0xFF) a = 0xFF;
 
     lcol = (a << 24) | (b << 16) | (g << 8) | r;
+
     eff->color = lcol;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccMcPart::main()
@@ -319,55 +339,86 @@ inline void ccMcPart::Create(ccStream*& s)
     eff = new ccEff((ccEffChunk*)s->GetChunkAdrsF("EFF_xmagpat1", 0), 0);
 }
 
+#line 776
 void ccMagicCircle::setPart(int ptype, sceVu0FVECTOR* lmat, int num)
 {
     ccMcPart* pa;
     int i;
     int j;
     int k;
-
     for (j = 0; j < num;) {
+
+
         for (i = 0; i < 128; i++) {
+
+
             k = partTop + i;
             if (k >= 128) { k -= 128; }
 
+
             pa = &mcpart[k];
             if (pa->status == 0) {
+
+
                 pa->Start(ptype, lmat, actCnt);
+
                 goto next;
+
             }
         }
 
+
+
+
         pa = &mcpart[partTop];
+
+
         pa->Start(ptype, lmat, actCnt);
+
+
         partTop++;
         if (partTop >= 128) { partTop -= 128; }
+
+
+
     next:
         j++;
     }
 }
 
+#line 828
 void ccMagicCircle::createPart()
 {
     sceVu0FMATRIX lmat;
+
 
     sceVu0UnitMatrix(lmat);
     lmat[3][0] = pos[0];
     lmat[3][1] = pos[1];
     lmat[3][2] = pos[2];
     lmat[3][3] = pos[3];
+
+
     switch (actNum) {
     case 0:
         setPart(1, lmat, 3);
+
         break;
+
     case 1:
         setPart(2, lmat, (actCnt >> 2) + 1);
+
         break;
+
+
+
     case 2:
         setPart(4, lmat, 8);
         break;
+
     case 3:
         if (actCnt < 16) {
+
             setPart(3, lmat, 2);
         }
         break;
@@ -384,7 +435,6 @@ ccChar* ccEntryGimCircle(ccEntry* ent)
     return gw;
 }
 
-#line 891
 #line 891
 static void ccDestMagicCircle(ccEntryObj* obj)
 {
@@ -409,30 +459,67 @@ void ccMagicCircle::InitPart()
     partTop = 0;
 }
 
+#line 905
 ccMagicCircle::ccMagicCircle(ccEntry* ent)
 {
     ccEntryParam* lep;
     sceVu0FVECTOR lposp;
 
+
+
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
+
+
+
     sceVu0CopyVector(pos, lep->pos);
     ccTransPosW2P(lposp, lep->pos);
     sceVu0CopyVector(posP, lposp);
     sceVu0CopyVector(dirc, lep->dirc);
+
+
+
     actNum = 0;
     actCnt = 0;
+
+
     gimId = lep->id;
+
+
+
+
     SetBaseParam(ccGetGimmickParam(gimId));
+
+
+
     ccsc = ent->ccsc;
+
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmagcir0", 0));
+
+
+
+
     clump->SetFogSw(0);
+
+
     ccEntryChangeCLUT(ent, clump);
+
+
     anm = new ccAnm;
     anm->ApplyClump(clump, ccsc);
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmagcir1", 0), 0);
+
+
+
     partFlag = 0;
+
+
+
     destFunc = ccDestMagicCircle;
+
+
+
+
     deleteCmnd(1);
 }
 

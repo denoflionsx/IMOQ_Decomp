@@ -1404,11 +1404,17 @@ void WORLD_MAN::GetCenter(float* c)
 }
 
 // 0xFF (dungeonSize: 0) means unset
+#line 1390
 static void CopyWordParam(WORDPARAM* wp, WORDPARAM* wp2)
 {
     if (wp2->fieldType != 0xFF) {
         wp->fieldType = wp2->fieldType;
     }
+
+
+
+
+
 
     if (wp2->dungeonSize) {
         wp->dungeonSize = wp2->dungeonSize;
@@ -1441,6 +1447,7 @@ static void CopyWordParam(WORDPARAM* wp, WORDPARAM* wp2)
     if (wp2->circleOfs != 0xFF) {
         wp->circleOfs = wp2->circleOfs;
     }
+
 }
 
 static inline int CheckWeather(int fieldType, int weather)
@@ -1602,6 +1609,7 @@ void WORLD_MAN::SetGenerateCode(int w0, int w1, int w2)
     }
 }
 
+#line 1604
 int WORLD_MAN::GetTime()
 {
     if (fieldtype == 4 || fieldtype == 7 || fieldtype == 8 || fieldtype == 9 || fieldtype == 10) {
@@ -1611,20 +1619,25 @@ int WORLD_MAN::GetTime()
         case 4:
         case 6:
             return 0;
+
         case 1:
             return 1;
+
         default:
             return 2;
         }
     }
+
     else if (fieldtype == 5 || fieldtype == 6) {
         switch (bgnum) {
         case 0:
         case 3:
         case 4:
             return 0;
+
         case 1:
             return 1;
+
         default:
             return 2;
         }
@@ -1634,12 +1647,17 @@ int WORLD_MAN::GetTime()
         case 0:
         case 3:
             return 0;
+
         case 1:
             return 1;
+
         default:
             return 2;
         }
     }
+
+
+
 }
 
 #line 1713
@@ -1654,8 +1672,12 @@ int WORLD_MAN::GetFieldType()
     return fieldtype;
 }
 
+#line 1789
 int WORLD_MAN::CheckLensFlare()
 {
+
+
+
     if (hackFlag == 3) return 0;
 
     if (GetWeather() == 0 || GetWeather() == 1 || GetWeather() == 4)
@@ -1712,6 +1734,7 @@ static inline int WeatherOf6BG(int bgnum)
     }
 }
 
+#line 1805
 int WORLD_MAN::GetWeather()
 {
     switch (fieldtype) {
@@ -1720,19 +1743,26 @@ int WORLD_MAN::GetWeather()
     case 2:
     case 3:
         return WeatherOf4BG(bgnum);
+
     case 4:
     case 7:
     case 8:
     case 9:
     case 10:
         return WeatherOf8BG(bgnum);
+
     default:
         return WeatherOf6BG(bgnum);
     }
+
+
+
 }
 
+#line 1828
 void WORLD_MAN::DeleteEvent()
 {
+
     switch (eventAreaNumber) {
     case 0:
         break;
@@ -1774,6 +1804,9 @@ void WORLD_MAN::DeleteEvent()
         delete (EVENTAREA03*)eventmap;
         break;
     }
+
+
+
 }
 
 void WORLD_MAN::SetDungeonTexClut()
@@ -2735,7 +2768,6 @@ void WORLD_MAN::EntryGimmick()
 }
 
 #line 3045
-#line 3045
 void WORLD_MAN::SetActiveLayer(int layer)
 {
     switch (layer) {
@@ -2809,7 +2841,6 @@ void WORLD_MAN::AwakeDistantLight()
 }
 
 // A dungeon map cell spans 300 world units, with its center 150 units from each edge.
-#line 3122
 #line 3122
 void WORLD_MAN::Get2DPos(float* pos3d, float* pos2d)
 {
@@ -3392,6 +3423,8 @@ int WORLD_MAN::GetWordParamID(char* str)
     num = sizeof(word_a3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
 
+
+
         res = &top[i];
 
         if (strcmp(res->word, str) == 0) {
@@ -3494,50 +3527,66 @@ int WORLD_MAN::GetFood()
         switch (fieldtype) {
         case 0:
             return 0x17;
+
         case 1:
             return 0x18;
+
 
         case 2:
             return 0x19;
 
         case 3:
             return 0x1A;
+
         case 5:
             return 0x1B;
+
         case 6:
             return 0x1C;
+
         case 7:
             return 0x1D;
+
         case 8:
             return 0x1E;
+
         case 9:
             return 0x1F;
+
         case 10:
             return 0x20;
+
         case 4:
             return 0x21;
         }
         break;
+
     case 2:
         switch (GetDungeonType()) {
         case 0:
         case 4:
             return 0x22;
+
         case 1:
         case 5:
             return 0x23;
+
         case 2:
         case 6:
             return 0x24;
+
         case 3:
         case 7:
             return 0x25;
+
         case 8:
         case 9:
             return 0x21;
         }
         break;
     }
+
+
 
     return 0x17;
 }
@@ -3776,18 +3825,59 @@ int ccCheckEventAreaNum(int A, int B, int C)
     return 0;
 }
 
+#line 3908
 void ccThFieldDispDelete(void*)
 {
     worldman->Quit();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 3937
 void ccThFieldDisp(void* data)
 {
     ccTscb* tsm;
-
     tsm = (ccTscb*)data;
     tsm->name = "WORLD";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     SetDeleteFunc(tsm, ccThFieldDispDelete, 0);
+
     tsm->Breath(1);
     while (1) {
         tsm->Breath(1);

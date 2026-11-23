@@ -23,16 +23,22 @@ int ccCmpChunkName(const char* name1, const char* name2)
 }
 
 // flag: 0 full word, 1 bytes 1-3, 2 exclude '#', 3 require '#'
+#line 31
 int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index, int flag)
 {
     char* s1;
 
     if (ccCmpChunkName(cname, index->name)) {
         s1 = index->path;
+
+
+
+
         switch (flag) {
         case 0:
             if (*(u32*)cpath != *(u32*)s1) { return 0; }
             break;
+
         case 1:
             if (((u8*)cpath)[1] != ((u8*)s1)[1] || ((u16*)cpath)[1] != ((u16*)s1)[1]) {
                 return 0;
@@ -40,17 +46,22 @@ int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index
             break;
         case 2:
             if (s1[0] == '#' || ((u8*)cpath)[1] != ((u8*)s1)[1] || ((u16*)cpath)[1] != ((u16*)s1)[1]) {
+
                 return 0;
             }
             break;
         case 3:
             if (s1[0] != '#' || ((u8*)cpath)[1] != ((u8*)s1)[1] || ((u16*)cpath)[1] != ((u16*)s1)[1]) {
+
                 return 0;
             }
             break;
         }
 
         if (((u32*)cpath)[1] == ((u32*)s1)[1] && ((u64*)cpath)[1] == ((u64*)s1)[1] && ((u64*)cpath)[2] == ((u64*)s1)[2] && ((u64*)cpath)[3] == ((u64*)s1)[3]) {
+
+
+
             return 1;
         }
     }
@@ -83,26 +94,31 @@ void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
 }
 
 // ccstag 0xA00 marks an external-object index
+#line 119
 ccChunkIndex* ccGetExternalIndex(const ccChunkIndex* index)
 {
     ccCoordChunk* coordChunk;
 
     while (index->ccstag == 0xA00) {
+
         coordChunk = (ccCoordChunk*)((ccExtObjChunk*)index->chunk)->objIndex->chunk;
         if (coordChunk == 0 || coordChunk == (ccCoordChunk*)4) {
+
+
             return 0;
         }
-
         index = coordChunk->index;
     }
-
     return (ccChunkIndex*)index;
 }
 
 // A '#' path refers to another CCS file's index
+#line 152
 ccChunkIndex* ccGetExternalCCSIndex(const ccChunkIndex* index)
 {
     return index->path[0] == '#' ? index->chunk->index : (ccChunkIndex*)index;
+
+
 }
 
 // EXT names match external indices; others resolve first
@@ -293,6 +309,7 @@ void ccRotate(float& rot, float rad)
 }
 
 // Retail quirk: tests *sp == '?', not *p0
+#line 907
 static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
 {
     char* c0;
@@ -300,19 +317,22 @@ static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
 
     for (; *sp; sp++) {
         if (*sp == *p0 || *sp == '?') {
+
+
+
             c1 = (char*)p0 + 1;
             for (c0 = (char*)sp + 1; c1 != p1; c1++, c0++) {
                 if (*c0 != *c1 && *c1 != '?') {
                     goto mismatch;
                 }
-            }
 
+
+            }
             return c0;
         }
     mismatch:
         if (!f) { return 0; }
     }
-
     return 0;
 }
 

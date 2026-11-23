@@ -228,13 +228,18 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
     for (n = 0; n < 4; n++) DmgGp[n] = 0;
 }
 
+#line 435
 ccBossKyvia01::~ccBossKyvia01()
 {
     if (clump) { delete clump; }
 
+
     delete anm;
     delete anmw;
+
+
     delete[] (kyviaCore*)slaveCtrl[0];
+
 }
 
 void ccBossKyvia01::Action()
@@ -430,6 +435,7 @@ void ccBossKyvia01::Action()
     }
 }
 
+#line 692
 void ccBossKyvia01::DeadKyviaVoice()
 {
     if (actCount == 30) { ccSeOn3DNote(0xC0, pos, 60); }
@@ -451,11 +457,16 @@ void ccBossKyvia01::DeadKyviaVoice()
     if (actCount == 300) { ccSeOn3DNote(0xC0, pos, 72); }
     if (actCount == 320) { ccSeOn3DNote(0xBF, pos, 69); }
     if (actCount == 330) { ccSeOn3DNote(0xC0, pos, 72); }
+
+
 }
 
 // Two random orbit shots, then a slow rise
 void ccBossKyvia01::DeadKyviaCam()
 {
+
+
+
     if (actCount == 70) {
         bossBlur->SetAbgr(ExARGB);
         ClearVector(LOffset);
@@ -463,10 +474,13 @@ void ccBossKyvia01::DeadKyviaCam()
         sceVu0CopyVector(LOffset, pos);
         ClearVector(Atk_vec);
         sceVu0UnitMatrix(Atk_mat);
+
         LOffset[1] -= 350.0f;
         LOffset[2] += 550.0f;
         Atk_vec[1] = -800.0f;
+
         bossCam->SetMode(5, 0.0f, 0, 0);
+
         Z = -fabs(ccRandF(1.0f));
         sceVu0RotMatrixZ(Atk_mat, Atk_mat, Z);
         sceVu0ApplyMatrix(Atk_vec, Atk_mat, Atk_vec);
@@ -474,16 +488,23 @@ void ccBossKyvia01::DeadKyviaCam()
         bossCam->SetFreeCamPosView(Atk_vec, LOffset);
     }
 
+
+
+
+
     if (actCount == 150) {
+
         ClearVector(LOffset);
         ClearVector(MoveTransfer);
         sceVu0CopyVector(LOffset, pos);
         ClearVector(Atk_vec);
         sceVu0UnitMatrix(Atk_mat);
+
         LOffset[1] -= 100.0f;
         LOffset[2] += 150.0f;
         Atk_vec[1] -= 1500.0f;
         Atk_vec[2] += 200.0f;
+
         Z = fabs(ccRandF(0.5f)) + 0.2;
         sceVu0RotMatrixZ(Atk_mat, Atk_mat, Z);
         sceVu0ApplyMatrix(Atk_vec, Atk_mat, Atk_vec);
@@ -495,6 +516,12 @@ void ccBossKyvia01::DeadKyviaCam()
         Atk_vec[2] += 4.0f;
         bossCam->SetFreeCamPosView(Atk_vec, LOffset);
     }
+
+
+
+
+
+
 }
 
 void ccBossKyvia01::Main()
@@ -564,15 +591,34 @@ void ccBossKyvia01::Main()
     }
 }
 
+#line 906
 void ccBossKyvia01::Think()
 {
+
+
+
+
+
+
+
+
     AFcou++;
     if (AFcou > AFtiming) { AFcou = 0; }
 
+
+
     CheckDiscMove();
+
+
     switch (actNum) {
+
+
+
+
     case 0:
         SwitchActionPattern();
+
+
         break;
     case 1:
     case 2:
@@ -584,6 +630,36 @@ void ccBossKyvia01::Think()
     case 13:
     case 14:
         break;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     default:
         ChangeAction(0, 0, 4);
         break;
@@ -591,10 +667,17 @@ void ccBossKyvia01::Think()
 }
 
 // Cycles three attacks when the core asks
+#line 984
 void ccBossKyvia01::SwitchActionPattern()
 {
+
+
+
     SwitchDeadCheck();
+
+
     if (SlaveCore->kAtkFlg == 2) {
+
         if (!SlaveCore->CoreState) {
             switch (AtkPatMode) {
             case 1:
@@ -604,16 +687,19 @@ void ccBossKyvia01::SwitchActionPattern()
             case 2:
                 ChangeAction(4, 0, 4);
                 AtkPatMode++;
+
+
                 break;
             case 3:
                 ChangeAction(5, 0, 4);
                 AtkPatMode = 1;
                 break;
             }
-
             SlaveCore->kAtkFlg = 0;
         }
     }
+
+
 }
 
 void ccBossKyvia01::SwitchDeadCheck()
@@ -784,7 +870,6 @@ int ccBossKyvia01::CheckDmgSmokeEff()
 }
 
 #line 1312
-#line 1312
 int ccBossKyvia01::KyviaMagicDamage(float* pos)
 {
     int flg;
@@ -805,32 +890,51 @@ int ccBossKyvia01::KyviaMagicDamage(float* pos)
 }
 
 // Scatters the six beam points around the disc
+#line 1336
 void ccBossKyvia01::SetBPos()
 {
+
+
     sceVu0CopyVector(LPoint[0], DiscPos);
     sceVu0CopyVector(LPoint[1], DiscPos);
     sceVu0CopyVector(LPoint[2], DiscPos);
     sceVu0CopyVector(LPoint[3], DiscPos);
     sceVu0CopyVector(LPoint[4], DiscPos);
     sceVu0CopyVector(LPoint[5], DiscPos);
+
+
+
+
     LPoint[0][0] += ccRandF(700.0f);
     LPoint[1][0] += ccRandF(650.0f);
     LPoint[2][0] += ccRandF(520.0f);
+
     LPoint[3][0] += ccRandF(500.0f);
     LPoint[4][0] += ccRandF(750.0f);
     LPoint[5][0] += ccRandF(650.0f);
+
+
+
+
     LPoint[0][1] += ccRandF(400.0f);
     LPoint[1][1] += ccRandF(450.0f);
     LPoint[2][1] += ccRandF(590.0f);
+
     LPoint[3][1] += ccRandF(300.0f);
     LPoint[4][1] += ccRandF(550.0f);
     LPoint[5][1] += ccRandF(400.0f);
+
+
+
+
     LPoint[0][2] += 300.0f + ccRandF(340.0f);
     LPoint[1][2] += 300.0f + ccRandF(350.0f);
     LPoint[2][2] += 300.0f + ccRandF(390.0f);
+
     LPoint[3][2] += 100.0 + fabs(ccRandF(300.0f));
     LPoint[4][2] += 100.0 + fabs(ccRandF(550.0f));
     LPoint[5][2] += 100.0 + fabs(ccRandF(400.0f));
+
 }
 
 // Hit lands on frame 48

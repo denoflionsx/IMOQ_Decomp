@@ -90,8 +90,28 @@ static int ccStrRangeCopy(char* pDst, const char* pSrc, int nbegin, int nsize)
     return buffindex;
 }
 
+#line 94
 ccThBBSCtrl::ccThBBSCtrl()
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     m_initialized = 0;
 }
 
@@ -240,8 +260,11 @@ int ccThBBSCtrl::CheckNewMessage()
     return 0;
 }
 
+#line 382
 void ccThBBSCtrl::DrawBBS()
 {
+
+
     switch (m_iDrawState) {
     case 0:
         DrawThreadPage();
@@ -580,7 +603,6 @@ void ccThBBSCtrl::DrawThreadPage()
 }
 
 #line 765
-#line 765
 void ccThBBSCtrl::InitMessagePage()
 {
     m_iDrawState = 1;
@@ -910,11 +932,16 @@ ccBBSThreadObj::~ccBBSThreadObj()
     }
 }
 
+#line 1220
 void ccBBSThreadObj::Init(ccBBSThreadList* th, int logic)
 {
     m_thList = th;
     m_logicalindex = logic;
+
+
     CreateViewTbl();
+
+
     m_read = BbsCheck();
 }
 
@@ -946,21 +973,34 @@ void ccBBSThreadObj::CreateViewTbl()
     }
 }
 
+#line 1277
 int ccBBSThreadObj::BbsCheck()
 {
     ccBBSMsgObj** tbl;
     int i;
 
     tbl = m_msgTbl;
+
+
+
+
     for (i = 0; i < m_maxVisibles; i++) {
         if (BbsFlag(m_logicalindex, tbl[i]->GetLogicalIndex()) == 1)
             return 1;
     }
 
+
+
+
+
+
+
+
+
+
     return 3;
 }
 
-#line 1309
 #line 1309
 ccBBSMsgObj::ccBBSMsgObj()
 {
@@ -978,30 +1018,42 @@ ccBBSMsgObj::~ccBBSMsgObj()
     delete[] m_lpTransName;
 }
 
+#line 1324
 void ccBBSMsgObj::Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, int state)
 {
     int i;
     int buffsize;
-
     m_lpParent = parent;
     m_logicalindex = logic;
     m_msgList = list;
     m_read = state;
+
+
     m_MaxMsgTbl = m_msgList->maxLines + 3;
     if (m_MaxMsgTbl > 10) {
         m_MaxMsgTbl = 10;
     }
 
+
+
+
+
+
+
     buffsize = strlen(m_msgList->transname) + strlen("Author: ") + 1;
     m_lpTransName = new char[buffsize];
     strcpy(m_lpTransName, "Author: ");
     strcat(m_lpTransName, m_msgList->transname);
+
+
+
     for (i = 0; i < 128; i++)
         m_sentenceTbl[i] = 0;
-
     m_sentenceTbl[0] = m_msgList->title;
     m_sentenceTbl[1] = m_lpTransName;
     m_sentenceTbl[2] = 0;
+
+
     if (m_lpParent->m_logicalindex == 0x1D && m_logicalindex == 1) {
         _SetupTimeIdolMessage();
     }
@@ -1012,6 +1064,7 @@ void ccBBSMsgObj::Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, in
     }
 }
 
+#line 1370
 void ccBBSMsgObj::_SetupTimeIdolMessage()
 {
     int rank;
@@ -1023,14 +1076,23 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
 
     i = 7;
     for (rank = 0; rank < 5; rank++) {
+
         memset(m_timeRankTime[rank], 0, 61);
         memset(m_timeRankName[rank], 0, 61);
+
+
+
+
         strcpy(m_timeRankTime[rank], "Time:   ");
         strcpy(m_timeRankName[rank], "Player: ");
+
+
         strcat(m_timeRankTime[rank], (const char*)SaveOf()->timeIdolRankStr[rank][1]);
         strcat(m_timeRankName[rank], (const char*)saveData->timeIdolRankStr[rank][0]);
+
         m_sentenceTbl[i] = m_timeRankTime[rank];
         m_sentenceTbl[(int)(i + 1)] = m_timeRankName[rank];
+
         i += 5;
     }
 }
@@ -1094,6 +1156,7 @@ char* ccBBSMsgObj::GetLineText(int line)
     return start;
 }
 
+#line 1447
 void ccBBSMsgObj::SetSaveState(int state)
 {
     int thNum;
@@ -1101,21 +1164,28 @@ void ccBBSMsgObj::SetSaveState(int state)
 
     thNum = m_lpParent->GetLogicalIndex();
     msgNum = GetLogicalIndex();
+
     m_read = state;
     switch (state) {
     case 0:
         SetBbsFlag(thNum, msgNum, 0);
         break;
+
     case 1:
         SetBbsFlag(thNum, msgNum, 1);
         break;
+
     case 3:
         SetBbsFlag(thNum, msgNum, 3);
         break;
     }
+
+
+
+
+
 }
 
-#line 1479
 #line 1479
 ccScrollBar::ccScrollBar()
 {
@@ -1136,17 +1206,29 @@ void ccScrollBar::SetRange(int lmin, int lmax)
 {
     m_lmin = lmin;
     m_lmax = lmax;
+
+
     if ((lmin = lmax - lmin) <= 0 || lmin < m_nPage)
         m_bLength = m_sLength;
     else
         m_bLength = m_nPage * m_sLength / lmin;
+
+
 }
 
 void ccScrollBar::SetPos(int lpos)
 {
     m_lPos = lpos;
+
     if (m_lmax - m_lmin <= 0)
         m_bPos = 0;
+
+
+
     else
         m_bPos = m_lPos * (m_sLength - m_bLength) / (m_lmax - m_lmin - m_nPage);
+
+
+
+
 }

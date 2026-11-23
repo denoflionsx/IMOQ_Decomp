@@ -51,15 +51,24 @@ LIGHT_INFO eventarea0702Light[3] = {
     { 1, "LGT_omn02" },
 };
 
+#line 77
 EVENTAREA07::EVENTAREA07()
 {
     int i;
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
+
+
+
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     anmFlag = 0;
+
+
+
     ccs = ccStream::GetCCSAdrs("se1_7_1");
     effccs = ccStream::GetCCSAdrs("town_z");
+
     lensflare = new LENSFLARE(effccs);
+
     for (i = 0; i < 25; i++) {
         cloud[i] = 0;
     }
@@ -67,22 +76,22 @@ EVENTAREA07::EVENTAREA07()
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
-
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
 
     lgtAnm = 0;
+
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
     dirc = 0;
     lightNum = 0;
     ChangeBlock(0);
+
 }
 
 #line 119
@@ -376,9 +385,11 @@ void EVENTAREA07::DrawFloor()
 
 }
 
+#line 469
 void EVENTAREA07::Draw()
 {
     int i;
+
 
     if (!blk) {
         DrawBG();
@@ -386,13 +397,39 @@ void EVENTAREA07::Draw()
         DrawObj2();
         DrawObj();
         DrawFloor();
+
         worldman->SetActiveLayer(3);
         for (i = 0; i < 25; i++) {
             cloud[i]->Move();
             cloud[i]->Draw();
         }
-
         lensflare->Draw(ccs, "DMY_se1_7lig1point", 0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
     else {
         worldman->SetActiveLayer(1);
@@ -400,4 +437,8 @@ void EVENTAREA07::Draw()
         worldman->SetActiveLayer(4);
         DrawFloor();
     }
+
+
+
+
 }

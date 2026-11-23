@@ -20,15 +20,23 @@ static inline void SetPosII(ccSprite* s, int x, int y)
     s->dy = y;
 }
 
+#line 20
 void Data_Control::Main()
 {
+
+
     m_SW = 0;
+
+
+
     if (!(m_Mask & 2)) {
+
         if (!(m_Mask & 0x10)) {
             if (CurRepeat(0x1000)) {
                 m_CurNo--;
                 if (!(m_Mask & 8)) ccSeOn(6);
             }
+
             else if (CurRepeat(0x4000)) {
                 m_CurNo++;
                 if (!(m_Mask & 8)) ccSeOn(6);
@@ -36,10 +44,14 @@ void Data_Control::Main()
         }
     }
     else {
+
+
+
         if (CurRepeat(0x1000)) {
             m_dialog++;
             if (!(m_Mask & 8)) ccSeOn(6);
         }
+
         else if (CurRepeat(0x4000)) {
             m_dialog--;
             if (!(m_Mask & 8)) ccSeOn(6);
@@ -51,6 +63,7 @@ void Data_Control::Main()
             m_SW = 1;
             if (!(m_Mask & 4)) ccSeOn(4);
         }
+
         else if (CurRepeat(saveData->assignPADcancel)) {
             m_SW = -1;
             if (!(m_Mask & 4)) ccSeOn(7);
@@ -58,73 +71,114 @@ void Data_Control::Main()
     }
 
     m_Mask = 0;
-    if (m_CurNo > m_Max) m_CurNo = m_Min;
 
+
+    if (m_CurNo > m_Max) m_CurNo = m_Min;
     if (m_CurNo < m_Min) m_CurNo = m_Max;
 
     if (m_dialog > 1) m_dialog = 0;
-
     if (m_dialog < 0) m_dialog = 1;
 }
 
+#line 82
 int Data_Control::Slot_Select()
 {
+
     char colortitle[2][34] = { "" };
+
     char colortitleMEMORY[2][34] = { "" };
     int n;
     int StrPos;
     int pn;
 
+
     if (m_SelInitFlg) {
+
         saveSys->SlotSelectReq();
         m_SelInitFlg = 0;
     }
 
+
     pn = saveSys->GetResult();
+
     if (m_CurNo == 0) {
         strcpy(colortitle[0], "#G");
         strcpy(colortitleMEMORY[0], "#G");
     }
-
     if (m_CurNo == 1) {
         strcpy(colortitle[1], "#G");
         strcpy(colortitleMEMORY[1], "#G");
     }
 
+
     strcat(colortitleMEMORY[0], STR_MEMORYCARD);
     strcat(colortitleMEMORY[1], STR_MEMORYCARD);
+
     strcat(colortitle[0], STR_SLOT1);
     strcat(colortitle[1], STR_SLOT2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     for (n = 0; n < 2; n++) {
+
         StrPos = Slot_Y + n * (m_hi * 3);
+
         m_MEMORYCARD[n].SetDrawPos(Slot_X - 7, StrPos - m_hi);
         m_MEMORYCARD[n].Disp(colortitleMEMORY[n], -1, 1.0f, 1.0f);
+
         m_KanjiSlot[n].SetDrawPos(Slot_X, StrPos);
         m_KanjiSlot[n].Disp(colortitle[n], -1, 1.0f, 1.0f);
     }
 
     m_CurXY.X = Slot_X - 12;
     m_CurXY.Y = Slot_Y + m_CurNo * (m_hi * 3) + 3;
+
+
     TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
+
     if (m_SW == 1) {
         m_SlotProc = 1;
         m_SlotNO = m_CurNo;
         m_CurNo = 0;
         m_Max = 11; m_Min = 0;
+
+
         if (m_PrevFlg) saveSys->LoadInfoPrevReq(m_SlotNO);
         else saveSys->LoadInfoReq(m_SlotNO);
     }
 
+
     InfoMessage(pn, 0);
+
     return 0;
 }
 
+#line 225
 int Data_Control::SlotStateData()
 {
     int pn;
 
+
     pn = saveSys->GetResult();
+
+
     if (pn == 0) {
+
         m_SlotProc = 0;
         m_dialog = 0;
         m_CurNo = saveSys->GetPort();
@@ -132,26 +186,36 @@ int Data_Control::SlotStateData()
         saveSys->SlotSelectReq();
     }
 
+
     if (pn == 2) {
         m_dialog = 0;
         m_CurNo = 0;
         m_SlotProc = 1;
+
+
         if (m_PrevFlg) saveSys->LoadInfoPrevReq(m_SlotNO);
         else saveSys->LoadInfoReq(m_SlotNO);
     }
 
+
     if (pn == 1) {
+
         m_SlotProc = 2;
         m_dialog = 0;
+
         saveSys->LoadSelectReq();
     }
 
+
     if (pn & 0x3000) {
+
         m_Mask |= 2;
+
         if (m_tempPN && (pn & 0xFFF) == 0x17) {
             ccSeOn(0x4A);
             m_tempPN = 0;
         }
+
 
         if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
             saveSys->NextProccess(0);
@@ -159,29 +223,42 @@ int Data_Control::SlotStateData()
         }
     }
 
+
     if (pn & 0x8000) {
+
         m_Mask |= 2;
+
+
+
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
         }
+
         else if (ccSys->pad[0].push & saveData->assignPADok) {
+
             saveSys->NextProccess(m_dialog);
         }
+
 
         YesNoDialogue(m_dialog, 0);
     }
 
+
     InfoMessage(pn, 0);
+
     return pn;
 }
 
+#line 311
 int Data_Control::Data_Select()
 {
     int pn;
-
     pn = saveSys->GetResult();
+
+
     if (pn == 0) {
+
         m_SlotProc = 0;
         m_dialog = 0;
         m_CurNo = saveSys->GetPort();
@@ -189,44 +266,69 @@ int Data_Control::Data_Select()
         saveSys->SlotSelectReq();
     }
 
+
     if (pn == 2) {
         m_SlotProc = 1;
         m_dialog = 0;
+
+
         if (m_PrevFlg) saveSys->LoadInfoPrevReq(m_SlotNO);
         else saveSys->LoadInfoReq(m_SlotNO);
     }
+
 
     if (pn == 1) {
         m_SlotProc = 1;
         m_dialog = 0;
+
+
         if (m_PrevFlg) saveSys->LoadInfoPrevReq(m_SlotNO);
         else saveSys->LoadInfoReq(m_SlotNO);
     }
 
+
     if (pn & 0x3000) {
         m_Mask |= 2;
+
         if (ccSys->pad[0].push & saveData->assignPADok) {
+
+
+
             if ((pn & 0xFFF) == 5 || (pn & 0xFFF) == 6) m_SlotProc = 1;
 
             saveSys->NextProccess(0);
         }
     }
 
+
+
     if (pn & 0x8000) {
+
         m_Mask |= 2;
+
+
+
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
         }
+
         else if (ccSys->pad[0].push & saveData->assignPADok) {
+
             saveSys->NextProccess(m_dialog);
         }
+
 
         YesNoDialogue(m_dialog, 0);
     }
 
+
+
     InfoMessage(pn, 0);
+
+
     if (pn == 1 || pn == 0x10) {
+
         m_DataNO = m_CurNo;
         if (m_PrevFlg) m_infoState = saveSys->GetInfoPrev(m_DataNO);
         else m_infoState = saveSys->GetInfo(m_DataNO);
@@ -236,40 +338,68 @@ int Data_Control::Data_Select()
             m_CurNo = saveSys->GetPort();
             m_SlotProc = 0;
             saveSys->SlotSelectReq();
+
+
+
+
+
             m_Max = 1; m_Min = 0;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
+
+
             m_Mask |= 0x10;
+
+
             if (!m_PrevFlg) {
                 if (m_infoState->status) {
                     m_DataNO = m_CurNo;
                     m_SlotProc = 3;
                     m_dialog = 0;
+
+
                     saveSys->LoadDataReq(m_DataNO);
                 }
             }
+
+
             else if (m_infoState->clearFlag >= volumeNum - 1) {
                 m_DataNO = m_CurNo;
                 m_SlotProc = 3;
                 m_dialog = 0;
+
+
                 saveSys->LoadDataPrevReq(m_DataNO);
             }
         }
 
+
+
+
+
         if (pn != 1 && m_SlotProc) SetLoadPar(m_infoState, m_DataNO);
     }
+
+
+
 
     return 0;
 }
 
+#line 449
 void Data_Control::LoadData()
 {
     unsigned char LV[10] = "";
     int pn;
 
     m_Mask |= 0x10;
+
+
     pn = saveSys->GetResult();
+
+
     if (pn == 0) {
+
         m_SlotProc = 0;
         m_dialog = 0;
         m_CurNo = saveSys->GetPort();
@@ -277,48 +407,69 @@ void Data_Control::LoadData()
         saveSys->SlotSelectReq();
     }
 
+
     if (pn == 1) {
+
+
         m_SlotProc = 2;
+
+
         if (m_dialog) {
             m_CurNo = 0;
             m_dialog = 0;
         }
     }
 
+
     if (pn & 0x3000) {
+
         if (m_tempPN && (pn & 0xFFF) == 0x17) {
             ccSeOn(0x4A);
             m_tempPN = 0;
         }
 
+
         if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
             if ((pn & 0xFFF) == 0x17) m_LoadFlg = 1;
-
             m_tempPN = 1;
+
             saveSys->NextProccess(0);
         }
 
         m_Mask |= 2;
     }
 
+
     if (pn & 0x8000) {
+
         m_Mask |= 2;
+
+
+
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
         }
+
         else if (ccSys->pad[0].push & saveData->assignPADok) {
             saveSys->NextProccess(m_dialog);
         }
+
 
         YesNoDialogue(m_dialog, 0);
         SetLoadPar(m_infoState, m_DataNO);
     }
 
+
     InfoMessage(pn, 0);
+
+
+
     if (pn == 4) {
+
         SetLoadPar(m_infoState, m_DataNO);
     }
+
 }
 
 void Data_Control::DispButton(int dx, int dy)
@@ -597,6 +748,7 @@ Data_Control::~Data_Control()
 {
 }
 
+#line 941
 void Data_Control::Init()
 {
     int n;
@@ -608,20 +760,28 @@ void Data_Control::Init()
     m_LoadFlg = 0;
     m_CurNo = saveSys->GetPort();
     m_DataNO = saveSys->GetFileNum();
+
     m_Max = 1;
     m_Min = 0;
     m_dialog = 0;
     m_Pushflg = 0;
     m_Pushcnt = 0;
     m_RepeatCount = 30;
+
     if (m_pri > 0) m_KanjiLayer = new ccLayer(m_pri, 0);
     else if (m_pri < 0) m_KanjiLayer = new ccLayer(0x81, sysLayer.view);
     else m_KanjiLayer = new ccLayer(0x81, 0);
 
     m_KanjiLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     m_SlotProc = 0;
+
+
+
+
+
     m_Cur = new ccMask(10, 0);
     m_Cur->SetDrawLayer(m_KanjiLayer);
+
     switch (volumeNum) {
     case 1:
         m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
@@ -638,6 +798,7 @@ void Data_Control::Init()
     }
 
     m_hi = 17;
+
     Slot_X = 75;
     Slot_Y = m_hi * 7;
     Data_X = 75;
@@ -646,15 +807,19 @@ void Data_Control::Init()
     Info_Y = m_hi * 13.5;
     Par_X = 165;
     Par_Y = m_hi * 6;
+
     m_KanjiInfo = new ccKanji[4];
     m_KanjiSlot = new ccKanji[2];
     m_KanjiData = new ccKanji[12];
     m_KanjiDia = new ccKanji[2];
     m_KanjiPar = new ccKanji[4];
+
     m_MEMORYCARD = new ccKanji[2];
+
     for (n = 0; n < 2; n++) {
         m_MEMORYCARD[n].SetDrawLayer(m_KanjiLayer);
         m_MEMORYCARD[n].SetColor(7);
+
         m_KanjiSlot[n].SetDrawLayer(m_KanjiLayer);
         m_KanjiSlot[n].SetColor(7);
     }
@@ -681,6 +846,8 @@ void Data_Control::Init()
 
     m_SelInitFlg = 1;
     saveSys->SlotSelectReq();
+
+
 }
 
 #line 1043
@@ -726,29 +893,45 @@ unsigned char Data_Control::CurRepeat(unsigned int key)
     return 0;
 }
 
+#line 1088
 int DataLoad_Control::Main_Control()
 {
+
+
     Main();
+
+
     switch (m_SlotProc) {
+
     case 0:
         Slot_Select();
         if (m_SW == -1) { return -1; }
         break;
+
     case 1:
         SlotStateData();
+
+
+
+
         break;
+
     case 2:
         WriteDataList();
         Data_Select();
         break;
+
     case 3:
         WriteDataList();
         LoadData();
+
         if (m_LoadFlg) { return 1; }
         break;
     }
 
+
     return 0;
+
 }
 
 #line 1128
@@ -766,29 +949,45 @@ DataLoad_Control::~DataLoad_Control()
     Delete();
 }
 
+#line 1145
 int NextDataLoad_Control::Main_Control()
 {
+
+
     Main();
+
+
     switch (m_SlotProc) {
+
     case 0:
         Slot_Select();
         if (m_SW == -1) { return -1; }
         break;
+
     case 1:
         SlotStateData();
+
+
+
+
         break;
+
     case 2:
         WriteDataList();
         Data_Select();
         break;
+
     case 3:
         WriteDataList();
         LoadData();
+
         if (m_LoadFlg) { return 1; }
         break;
     }
 
+
     return 0;
+
 }
 
 #line 1185
@@ -807,12 +1006,20 @@ NextDataLoad_Control::~NextDataLoad_Control()
     Delete();
 }
 
+#line 1201
 int BootMem_Control::Main_Control()
 {
+
+
+
+
     switch (m_DataAct) {
+
+
     case 0:
         saveSys->BootCheckReq();
         m_DataAct++;
+
         break;
     case 1:
         m_Mask |= 2;
@@ -821,12 +1028,15 @@ int BootMem_Control::Main_Control()
         BootCheck();
         m_DataAct++;
         break;
+
     case 2:
         m_Mask |= 2;
         m_Mask |= 8;
         m_Mask |= 1;
+
         BootCheck();
         Main();
+
         break;
     case 3:
         if (m_DrawFlg == -1) {
@@ -845,19 +1055,28 @@ void BootMem_Control::BootCheck()
     int pn;
 
     pn = saveSys->GetResult();
+
+
+
     if (pn == 1) {
+
         m_DataAct++;
     }
 
+
     if (pn & 0x8000) {
+
         m_DrawFlg = 0;
         m_Mask &= ~8;
         m_Mask &= ~1;
+
+
         if (!(m_Mask & 1)) {
             if (ccSys->pad[0].push & saveData->assignPADcancel) {
                 m_dialog = 0;
                 saveSys->NextProccess(m_dialog);
             }
+
             else if (ccSys->pad[0].push & saveData->assignPADok) {
                 saveSys->NextProccess(m_dialog);
             }
@@ -875,6 +1094,7 @@ void BootMem_Control::Init()
 
     m_CurXY.X = 0;
     m_CurXY.Y = 0;
+
     m_PrevFlg = 0;
     m_StratProc = 1;
     m_CurNo = 0;
@@ -885,11 +1105,14 @@ void BootMem_Control::Init()
     m_Pushcnt = 0;
     m_RepeatCount = 30;
     m_SlotProc = 0;
+
     m_KanjiLayer = new ccLayer(0x82, 0);
 #pragma stale_hascall(0, 1, 0, 0, 0, 0, 1)
     SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f, m_KanjiLayer);
+
     m_Cur = new ccMask(10, 0);
     m_Cur->SetDrawLayer(m_KanjiLayer);
+
     switch (volumeNum) {
     case 1:
         m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
@@ -906,10 +1129,13 @@ void BootMem_Control::Init()
     }
 
     m_hi = 17;
+
     Info_X = 85;
     Info_Y = m_hi * 7.5;
+
     m_KanjiInfo = new ccKanji[5];
     m_KanjiDia = new ccKanji[2];
+
     for (n = 0; n < 5; n++) {
         m_KanjiInfo[n].SetDrawLayer(m_KanjiLayer);
         m_KanjiInfo[n].SetColor(7);
@@ -922,6 +1148,10 @@ void BootMem_Control::Init()
 
     m_DataAct = 0;
     m_DrawFlg = -1;
+
+
+
+
 }
 
 #line 1350

@@ -194,19 +194,33 @@ void Acces_control::DelData()
 
 }
 
+#line 222
 void Acces_control::AddWallList()
 {
     int Flg;
     int checkListNo;
     int ListNo;
-
     checkListNo = 0; ListNo = 0;
     for (;;) {
+
+
+
+
+
         if (strncmp(WallTbl[checkListNo].title, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) {
             break;
         }
 
+
+
+
+
+
+
         if (checkListNo != ORIGINAL_WALL_1 && checkListNo != ORIGINAL_WALL_2 && checkListNo != ORIGINAL_WALL_3) {
+
+
+
             Flg = WallOn(saveData, ListNo);
             if (Flg) {
                 wallList.push_back(&WallTbl[checkListNo]); WallNumber = wallList.size();
@@ -215,24 +229,34 @@ void Acces_control::AddWallList()
             ListNo++;
         }
 
+
         checkListNo++;
     }
+
 
     wallList.push_back(&WallTbl[ORIGINAL_WALL_1]); WallNumber = wallList.size();
     wallList.push_back(&WallTbl[ORIGINAL_WALL_2]); WallNumber = wallList.size();
     wallList.push_back(&WallTbl[ORIGINAL_WALL_3]); WallNumber = wallList.size();
 }
 
+#line 270
 void Acces_control::WallList()
 {
+
+
+
     if (ChangeFlg == 0) { ListMove(); }
 
+
     SetLength();
+
+
     WriteList();
+
+
     if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
         if (ChangeFlg == 0) { ChangeFlg = 1; }
-
         game->enableReset = 0;
     }
     else if (ChangeFlg == 0 && (ccSys->pad[0].push & saveData->assignPADcancel)) {
@@ -240,14 +264,18 @@ void Acces_control::WallList()
         ChangeFlg = 0;
     }
 
+
     if (ChangeFlg == 1) {
         ChangeFlg = ChangeWall();
+
         if (ChangeFlg == 0) {
+
             pushflg = 0;
             pushcnt = 0;
             game->SetEnableResetFlag(1);
         }
     }
+
 }
 
 void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
@@ -289,21 +317,51 @@ void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
     mask->SetAlpha(0x80);
 }
 
+#line 356
 void Acces_control::CheckPhantomWall(WallData* Data)
 {
     int i;
+
+
+
+
+
+
+
+
+
+
+
     int CharID[9] = { 42, 43, 44, 45, 46, 47, 48, 49, 50 };
     ccStream* Phantccsc;
 
+
+
+
+
+
+
+
+
+
+
     if (strncmp("ANM_xddwal49_a", Data->AnmName, strlen("ANM_xddwal49_a")) == 0) {
+
+
         PhantomFlg = 1;
+
         if (PhantomAnm == 0) {
+
             PhantomAnm = new ccAnm[9];
+
+
             for (i = 0; i < 9; i++) {
                 PhantomCharFlg[i] = EventStatus(saveData, CharID[i]);
             }
 
             Phantccsc = ccStream::GetCCSAdrs(Data->name);
+
+
             for (i = 0; i < 9; i++) {
                 if (PhantomCharFlg[i] == 6) {
                     PhantomAnm[i].SetAnm(Phantccsc, ViewCharStr[i], 0);
@@ -315,12 +373,16 @@ void Acces_control::CheckPhantomWall(WallData* Data)
         }
     }
     else {
+
+
         PhantomFlg = 0;
+
         if (PhantomAnm) {
             delete[] PhantomAnm;
             PhantomAnm = 0;
         }
     }
+
 }
 
 int Acces_control::ChangeWall()
@@ -374,22 +436,28 @@ void Acces_control::ccThWallLoad(void* tscbtemp)
         tsm->Breath(1);
 }
 
+#line 507
 void Acces_control::DrawBack()
 {
-    if (mask) { mask->SendPacket(); }
 
+    if (mask) { mask->SendPacket(); }
     if (scrmask) { scrmask->SendPacket(); }
+
+
 }
 
+#line 517
 void Acces_control::PhantomDrawBack()
 {
     int PhantomNum;
-
     PhantomNum = 0;
+
+
     for (; PhantomNum <= 8; PhantomNum++) {
         PhantomAnm[PhantomNum].AnimateForward();
         PhantomAnm[PhantomNum].Draw();
     }
+
 }
 
 void Acces_control::SetLength()

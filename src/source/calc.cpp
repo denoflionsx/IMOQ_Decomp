@@ -79,7 +79,6 @@ void ccInitRand()
 }
 
 #line 136
-#line 136
 int ccRand()
 {
     int rnd;
@@ -95,12 +94,14 @@ float ccRandF()
     return (int)genrand() / 4294967296.0f;
 }
 
+#line 153
 float ccRandF(float sc)
 {
+
+
     return sc * (ccRand() / 2147483648.0);
 }
 
-#line 162
 #line 162
 float ccRandF(float sc, float abs)
 {
@@ -124,6 +125,7 @@ signed short ccRandS()
     return lastRnd;
 }
 
+#line 240
 float ccGetDirc0(float* pos0, float* pos1)
 {
     struct S {
@@ -134,17 +136,22 @@ float ccGetDirc0(float* pos0, float* pos1)
     };
     float dirc;
     S* s;
-
     s = (S*)ccSpadAlloc(sizeof(S));
+
     s->xx = pos1[0] - pos0[0];
     s->yy = pos1[1] - pos0[1];
     s->zz = atan2f(s->yy, s->xx);
     s->deg = RAD2DEG(s->zz);
+
     dirc = DEG2RAD(s->deg + 0x4000);
+
+
     ccSys->spadAdrs = (upointer)s;
     return dirc;
+
 }
 
+#line 268
 float ccGetDirc(float* pos0, float* pos1)
 {
     struct S {
@@ -154,20 +161,23 @@ float ccGetDirc(float* pos0, float* pos1)
     };
     float dirc;
     S* s;
-
     s = (S*)ccSpadAlloc(sizeof(S));
+
     s->xx = pos1[0] - pos0[0];
     s->yy = pos1[1] - pos0[1];
     s->zz = atan2f(s->yy, s->xx);
     dirc = 1.5707964f + s->zz;
-    if (dirc > 3.1415927f) { dirc -= 6.2831855f; }
 
+    if (dirc > 3.1415927f) { dirc -= 6.2831855f; }
     if (dirc < -3.1415927f) { dirc += 6.2831855f; }
+
 
     ccSys->spadAdrs = (upointer)s;
     return dirc;
+
 }
 
+#line 297
 float ccGetDist(float* pos0, float* pos1)
 {
     struct S {
@@ -179,14 +189,26 @@ float ccGetDist(float* pos0, float* pos1)
     S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
+
+
+
+
+
+
     sceVu0SubVector(s->fv, pos1, pos0);
     s->fv[2] = 0.0f;
     s->fv[3] = 1.0f;
     dist = sqrtf(sceVu0InnerProduct(s->fv, s->fv));
+
+
+
     ccSys->spadAdrs = (upointer)s;
     return dist;
 }
 
+#line 330
 float ccGetDist3D(float* pos0, float* pos1)
 {
     struct S {
@@ -197,11 +219,21 @@ float ccGetDist3D(float* pos0, float* pos1)
     };
     float dist;
     S* s;
-
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
+
+
+
+
+
+
     sceVu0SubVector(s->fv, pos1, pos0);
     s->fv[3] = 1.0f;
     dist = sqrtf(sceVu0InnerProduct(s->fv, s->fv));
+
+
+
     ccSys->spadAdrs = (upointer)s;
     return dist;
 }
@@ -280,16 +312,21 @@ float ccGetDircChgF(float nd, float td, int param)
     return DEG2RAD(deg0);
 }
 
+#line 474
 void ccSetDirc(float* ndp, float td, int param)
 {
     float nd;
     signed short deg0;
     signed short deg1;
-
     nd = *ndp;
+
+
     deg0 = RAD2DEG(nd);
     deg1 = RAD2DEG(td);
+
     deg0 = deg0 + ccGetDircChg(deg0, deg1, param);
+
+
     *ndp = DEG2RAD(deg0);
 }
 
@@ -396,6 +433,7 @@ void ccSetDist(float* ndp, float td, float param)
     }
 }
 
+#line 707
 float ccGetDircPL(float* pos)
 {
     struct S {
@@ -404,18 +442,27 @@ float ccGetDircPL(float* pos)
     float dirc;
     S* s;
 
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     ccTransPosW2P(s->fv, pos);
+
     s->fv[0] *= -1.0f;
     s->fv[1] *= -1.0f;
     s->fv[2] = 0.0f;
-    dirc = 1.5707964f + atan2f(s->fv[1], s->fv[0]);
-    if (dirc > 3.1415927f) { dirc -= 6.2831855f; }
 
+
+
+    dirc = 1.5707964f + atan2f(s->fv[1], s->fv[0]);
+
+    if (dirc > 3.1415927f) { dirc -= 6.2831855f; }
     if (dirc < -3.1415927f) { dirc += 6.2831855f; }
+
 
     ccSys->spadAdrs = (upointer)s;
     return dirc;
+
 }
 
 int ccCheckCameraDeg(float* pos, short pdeg)

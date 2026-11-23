@@ -67,6 +67,7 @@ float FIELD::GetHeight(int x, int y)
     return map[x][y];
 }
 
+#line 147
 void FIELD::SetHeight(int x, int y, float z)
 {
     if (x >= 80) { x -= 80; }
@@ -75,6 +76,11 @@ void FIELD::SetHeight(int x, int y, float z)
     if (z < 0.0f) {
         map[x][y] = 0.0f;
     }
+
+
+
+
+
 }
 
 #line 162
@@ -167,7 +173,6 @@ void FIELD::SetSmallMESH(int x, int y, ccModel* model)
     SetMeshHeight(this, model, vertexData, colorData, x, y);
 }
 
-#line 342
 #line 342
 void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccClump* clump, int flatflag, float z)
 {
@@ -265,7 +270,6 @@ void FIELD::Hide(int x, int y, int w, int h)
 }
 
 #line 449
-#line 449
 void FIELD::CalcWorldMeshPosition(float* pos, int x, int y)
 {
     pos[0] = 600.0f + 1200.0f * x;
@@ -331,7 +335,6 @@ void FIELD::CalcQuadVertexNormal()
     }
 }
 
-#line 542
 #line 542
 void FIELD::CalcVertexColor(float* ambient, ccDistantLight* light)
 {
@@ -422,25 +425,31 @@ static inline void ClampColor(float& c)
     }
 }
 
+#line 707
 void Lambert(float* light, float* n, float* color, float* ambient, float* lightcolor)
 {
     int i;
     sceVu0FMATRIX m0;
     sceVu0FVECTOR lv;
     float w;
-
     sceVu0UnitMatrix(m0);
     sceVu0RotMatrixX(m0, m0, light[0]);
     sceVu0RotMatrixY(m0, m0, light[1]);
     sceVu0RotMatrixZ(m0, m0, light[2]);
     sceVu0ApplyMatrix(lv, m0, lightVector);
     sceVu0Normalize(lv, lv);
+
+
+
     w = sceVu0InnerProduct(n, lv);
+
     w *= -1.0f;
     if (w < 0.0f) { w = 0.0f; }
+
 
     for (i = 0; i < 3; i++) {
         color[i] = color[i] * (ambient[i] + w * lightcolor[i]);
         ClampColor(color[i]);
     }
+
 }

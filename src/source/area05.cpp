@@ -157,7 +157,10 @@ EVENTAREA05::~EVENTAREA05()
 void EVENTAREA05::DrawBG()
 {
     int i;
+
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+
+
 
     for (i = 0; i < sizeof(EA_moveTex05) / sizeof(MOVETEX); i++) {
         MoveTexture(&EA_moveTex05[i], ccs);
@@ -166,8 +169,10 @@ void EVENTAREA05::DrawBG()
     for (i = 0; i < 5; i++) {
         ccLayer::active = worldman->bgLayer[i];
         bg[i]->SetMatrix_PosRotZYX(pos, rot);
+
         bg[i]->Draw();
     }
+
 }
 
 #line 238
@@ -242,6 +247,7 @@ void EVENTAREA05::DrawFloor()
 
 }
 
+#line 315
 void EVENTAREA05::Draw()
 {
     int i;
@@ -255,11 +261,15 @@ void EVENTAREA05::Draw()
 
     DrawBG();
     worldman->SetActiveLayer(1);
+
+
+
+
+
     worldman->SetActiveLayer(4);
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
-
     worldman->SetActiveLayer(1);
     for (i = 0; i < anmNum; i++) {
         if (anmArray[i]->type == 0) { anmArray[i]->Draw(); }
@@ -267,8 +277,11 @@ void EVENTAREA05::Draw()
 
     worldman->SetActiveLayer(3);
     lensflare->Draw(ccs, "DMY_dummy5", 0);
+
+
     for (i = 0; i < 25; i++) {
         cloud[i]->Move();
         cloud[i]->Draw();
     }
+
 }

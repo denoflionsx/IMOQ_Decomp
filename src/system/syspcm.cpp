@@ -94,10 +94,19 @@ ccPcmSound::~ccPcmSound()
     Close();
 }
 
+#line 530
 void ccPcmSound::Close()
 {
+
+
+
+
     pcmTransStream = 0;
     if (tscb) {
+
+
+
+
         tscb->param[1] |= PCM_CLOSE;
         tscb = 0;
         SignalSema(pcmSema);
@@ -209,7 +218,6 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
     tsm->Breath(1);
 }
 
-#line 698
 #line 698
 void ccPsmSoundPlayTh(ccTscb* tsm)
 {

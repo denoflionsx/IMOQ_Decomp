@@ -74,14 +74,21 @@ ccChar* ccEntryEnemy4(ccEntry* ent)
     return ew;
 }
 
+#line 233
 static void ccDestEnemy4(ccEntryObj* obj)
 {
     ccEnemy4* gw;
     ccEnemyWeaponCtrl* wc;
 
+
+
+
+
     gw = (ccEnemy4*)obj;
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
+
+
 }
 
 ccEnemy4::ccEnemy4(ccEntry* ent)
@@ -151,7 +158,6 @@ ccEnemy4::ccEnemy4(ccEntry* ent)
     destFunc = ccDestEnemy4;
 }
 
-#line 357
 #line 357
 void ccEnemy4::think()
 {
@@ -312,12 +318,25 @@ void ccEnemy4::moveE4()
     }
 }
 
+#line 603
 void ccEnemy4::exclusive()
 {
+
+
     if (wc) wc->ctrl(this);
+
+
+
+
+
+
 }
 
+#line 619
 void ccEnemy4::note(ccAnmNote* note)
 {
+
+
     if (wc) wc->note(this, note);
+
 }

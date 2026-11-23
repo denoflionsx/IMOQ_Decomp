@@ -270,30 +270,66 @@ void ccThBoss04(ccTscb* tscb)
         tscb->Breath(1);
 }
 
+#line 819
 ccBoss04::ccBoss04()
 {
+
     SetBaseParam(ccGetBossParam(3), &param);
+
+
+
+
+
     actAnmTbl = boss0xAnmTbl;
+
+
     OffExit();
+
     OnDraw();
+
     OnBodyHit();
+
     OnCheatHP();
+
+
+
+
+
     ((ccChar*)plw.pw)->GetPos(pos);
     ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     pos[2] += 10.0f;
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
+
+
     ccsc = ccStream::GetCCSAdrs("x41");
+
+
+
     clump = 0;
+
+
     clumpx = 0;
+
+
     clumpw = 0;
+
+
     anm = new ccAnm;
+
     ChangeAction(0, 0, 4);
+
+
     anmw = new ccAnm;
+
+
+
     m_effMagic = 0;
     actSubCount = 0;
     actSubProccess = 0;
@@ -304,15 +340,23 @@ ccBoss04::ccBoss04()
     m_skillID = 0;
     m_effStart = 0;
     m_reservePred = 0;
+
+
     ccEntryCmnd(this);
+
+
+
+
     InitBossEffect(32);
     InitCenterPos();
     InitStageEffect();
+
     InitBossCamera(200.0f, 1500.0f);
+
     InitAfterImage(anm, 32);
     {
-        ENTRYAFTERIMAGE_T* t = &m_eai;
 
+        ENTRYAFTERIMAGE_T* t = &m_eai;
         t->maxFrame = 20.0f;
         t->color = -1;
         t->colorAlpha = 100.0f;
@@ -323,10 +367,35 @@ ccBoss04::ccBoss04()
 
     bossBlur->Enable();
     SetBlurFunc(bossBlur, ccBoss03BlurParamCB);
+
+
     ChangePatternTbl(boss04NormalActTbl, 0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-#line 947
 #line 947
 ccBoss04::~ccBoss04()
 {
@@ -363,69 +432,104 @@ void ccBoss04::Affect()
     }
 }
 
+#line 1112
 void ccBoss04::Think()
 {
     switch (actNum) {
+
+
     case 0:
         OnThinkNeutral();
         break;
+
     case 7:
         OnThinkDashCenter();
         break;
+
+
     case 1:
         OnThinkDmg();
         break;
+
+
     case 2:
         OnThinkDmg();
         break;
+
+
     case 5:
         OnThinkExecPrediction();
         break;
+
+
     case 4:
         OnThinkWave();
         break;
+
+
     case 3:
         OnThinkPrediction();
         break;
+
+
     case 6:
         OnThinkDrainAtk();
         break;
+
+
     case 11:
         OnThinkDrain();
         break;
+
+
     case 12:
         OnThinkEpitaph();
         break;
+
+
     case 13:
         OnThinkEpitaphWave();
         break;
+
+
     case 14:
         OnThinkDead();
         break;
+
     case 20:
         OnThinkWander();
         break;
+
     case 21:
         OnThinkTransfer();
         break;
+
     case 22:
         OnThinkBackDash();
         break;
+
     case 23:
         OnThinkJump();
         break;
+
     case 16:
         OnThinkEscape();
+
         break;
+
     case 18:
         OnThinkChase();
         break;
+
     case 24:
         OnThinkSkill();
         break;
+
     case 25:
         OnThinkMagic();
         break;
+
+
     default:
         ChangeAction(0, 0, 4);
         break;
@@ -636,10 +740,23 @@ void ccBoss04::OnThinkWave()
     }
 }
 
+#line 1620
 void ccBoss04::OnThinkDrain()
 {
+
     cheatHP = 0;
+
+
+
+
+
+
+
+
+
     ChangePatternTbl(boss04EpitaphActTbl, 2);
+
+
     ChangeAction(12, 3, 4);
     moveSpd = 0.0f;
 }
@@ -953,6 +1070,7 @@ void ccBoss04::OnThinkExecPrediction()
     }
 }
 
+#line 2016
 int ccBoss04::OnMeteoSworm()
 {
     float t;
@@ -962,41 +1080,76 @@ int ccBoss04::OnMeteoSworm()
     sceVu0FVECTOR cp;
     sceVu0FVECTOR vp;
 
+
     t = 0.0f; // UNUSED: for DWARF
     if (actSubProccess) {
         cameraSetView(m_predInfo.camView, 3);
     }
-
     switch (actSubProccess) {
     case 0:
         if (actSubCount++ == 0) {
             effId = ccBossEffMagicSquareCreate(pos, 2);
+
+
             OffDraw();
         }
 
+
+
         if (actSubCount >= 30) {
+
+
             CalcEffectCameraPos(targetPos, -1000.0f, sp);
+
             sceVu0CopyVector(ep, targetPos);
             sp[2] = 3000.0f;
+
+
+
+
+
+
+
+
+
+
+
             OnMagicCamera((ccChar*)0);
+
             cameraGetPos(cp, camID); cp[2] += 100.0f;
             cameraGetView(vp, camID); vp[2] += 200.0f;
             cameraSetPos(cp, camID);
             cameraSetView(vp, camID);
+
+
+
             effId = ccBossEffMeteoSwormCreate(sp, ep, 50, 500.0f, 50.0f, &m_predInfo.camView);
             m_effMagic = ccGetBossEffAdrs(effId);
             actSubProccess++;
         }
         break;
+
     case 1:
         if (!m_effMagic->m_bEnabled) {
+
             ccBossSkillDamage(this, pos, 14);
+
+
+
+
+
+
+
+
             OffMagicCamera(0);
             OnDraw();
+
+
             return 1;
         }
         break;
     }
+
 
     return 0;
 }
@@ -1229,17 +1382,28 @@ int ccBoss04::OnGroundQuake()
     return 0;
 }
 
+#line 2681
 void ccBoss04::OnMagicCamera(ccChar* tp)
 {
     sceVu0FVECTOR cpos;
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR vp;
 
+
     if (!tp) {
         tp = targetChar;
     }
 
     changeCamera(3);
+
+
+
+
+
+
+
+
+
     if (tp == targetChar || !ccCheckTarget(tp))
         sceVu0CopyVector(tpos, targetPos);
     else
@@ -1250,9 +1414,11 @@ void ccBoss04::OnMagicCamera(ccChar* tp)
     CalcEffectCameraPos(tpos, 1500.0f, cpos);
     cameraSetPos(cpos, 3);
     cameraSetView(vp, 3);
+
     m_predInfo.Init();
     sceVu0CopyVector(m_predInfo.camPos, cpos);
     sceVu0CopyVector(m_predInfo.camView, tpos);
+
 }
 
 void ccBoss04::OnMagicCamera(float* vp, float* d, float* offset, short cameraID)
@@ -1298,21 +1464,39 @@ void ccBoss04::OffMagicCamera(int resetMode)
     }
 }
 
+#line 2777
 void ccBoss04::OnThinkBackDash()
 {
     if (actCount++ == 0) {
+
+
         EraseCmndTarget();
         SpdUp(150.0f, 150.0f);
+
+
         if (!IsValidArea(posP)) {
             sceVu0FVECTOR cr;
-
             cameraGetRot(cr, camID);
             moveDirc = 3.1415927f + cr[2];
             if (moveDirc < -3.1415927f) moveDirc += 6.2831855f;
             else if (moveDirc > 3.1415927f) moveDirc -= 6.2831855f;
         }
+
     }
     else {
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (!IsValidArea(posP)) {
             moveDirc = centerDirc;
         }
@@ -1322,12 +1506,15 @@ void ccBoss04::OnThinkBackDash()
             sceVu0FVECTOR v;
 
             cameraGetRot(cr, camID);
+
             if (actProccess) moveDirc = 1.0471976f + cr[2];
             else moveDirc = cr[2] - 1.0471976f;
-
             actProccess ^= 1;
+
             if (moveDirc < -3.1415927f) moveDirc += 6.2831855f;
             else if (moveDirc > 3.1415927f) moveDirc -= 6.2831855f;
+
+
 
             ClearVector(v);
             v[0] = 3.0f * cosf(moveDirc);
@@ -1335,10 +1522,13 @@ void ccBoss04::OnThinkBackDash()
             effSmoke(pos, v, 8.0f, 60, 0x72, 0x200, 0x20);
         }
 
+
+
         if (actCount > 30) {
             EntryCmndTarget();
             moveSpd = 0.0f;
             ClearVector(moveVector);
+
             ChangeNextPattern();
         }
     }
@@ -1354,11 +1544,17 @@ void ccBoss04::OnThinkWander()
     ChangeNextPattern();
 }
 
+#line 2883
 void ccBoss04::OnThinkChase()
 {
     int cnt;
 
+
+
+
+
     switch (actProccess) {
+
     case 0:
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             targetChar = SelectTarget(0, 999999.0f);
@@ -1367,27 +1563,38 @@ void ccBoss04::OnThinkChase()
                 return;
             }
         }
-
         CalcTargetInfo();
+
+
         EraseCmndTarget();
+
+
         ccSeOnNote(0x39, 0x37);
+
+
         moveDirc = targetDirc;
         moveSpd = 100.0f;
+
         actProccess++;
+
         break;
+
     case 1:
         cnt = actCount++;
+
         if (targetDist < 200.0f || cnt > 150) {
             EntryCmndTarget();
             ChangeNextPattern();
             return;
         }
 
+
         if (!IsValidArea(posP)) {
             EntryCmndTarget();
             ExecPattern(6, 500, 0, 0);
             return;
         }
+
 
         if ((cnt & 3) == 0) {
             EntryAfterImage(&m_eai);
@@ -1397,6 +1604,7 @@ void ccBoss04::OnThinkChase()
         }
         break;
     }
+
 
     dirc[2] = moveDirc;
 }

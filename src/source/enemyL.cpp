@@ -514,7 +514,6 @@ ccEnemyL::ccEnemyL(ccEntry* ent)
 }
 
 #line 1923
-#line 1923
 void ccEnemyL::think()
 {
 
@@ -731,15 +730,25 @@ void ccEnemyL::moveEL2()
     }
 }
 
+#line 2227
 void ccEnemyL::exclusive()
 {
+
+
+
     if (eneType == 3) {
         dispELG();
     }
 
+
+
+
     if (wc) { wc->ctrl(this); }
 
+
+
     if (dc) { dc->ctrl(this, 0); }
+
 
     switch (eneType) {
     case 2:
@@ -748,34 +757,130 @@ void ccEnemyL::exclusive()
     case 4:
         exclELD();
         break;
+
     case 3:
         exclELG();
         break;
     }
+
 }
 
+#line 2264
 void ccEnemyL::exclELW()
 {
     ccEnemyBrParam* bp;
-
     if (dispSW) {
+
+
+
+
+
+
+
         if (br) {
+
             br->ctrlBreath();
+
+
             if (targetFlag && actNum == 6 && atkNum == 4) {
+
+
+
+
                 bp = &elBrParam[2];
                 br->setBreath(bp, this);
             }
         }
     }
+
 }
 
+#line 2307
 void ccEnemyL::exclELD()
 {
     ccEnemyBrParam* bp;
-
     if (dispSW) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (actNum == 6 && atkNum == 4) {
             if (actCnt < 190) {
+
 #pragma stale_hascall(0, 1)
                 ccSetDist(&yoffs, 300.0f, 0.04f);
             }
@@ -783,27 +888,46 @@ void ccEnemyL::exclELD()
 #pragma stale_hascall(0, 1)
                 ccSetDist(&yoffs, 0.0f, 0.1f);
             }
+
         }
         else {
             ccSetDist(&yoffs, 0.0f, 0.1f);
         }
 
+
+
         if (br) {
+
             br->ctrlBreath();
+
+
             if (targetFlag && actNum == 6 && (atkNum == 4 || atkNum == 5)) {
+
+
+
+
                 switch (atkNum) {
+
                 case 4:
                     bp = &elBrParam[0];
                     break;
+
                 case 5:
                     bp = &elBrParam[1];
                     break;
                 }
 
+
+
+
+
+
                 br->setBreath(bp, this);
             }
         }
     }
+
+
 }
 
 void ccEnemyL::animScale()
@@ -1165,12 +1289,40 @@ static const int elgSkillTbl[3][8] = {
     { 0xE4, 0xE8, 0xEC, 0xF0, 0x114, 0x118, 0x11C, 0x120 },
 };
 
+#line 3323
 void ccEnemyL::setExtendSkill()
 {
     ccEnemySkill* lst;
     ccSkillParam* lspp;
     int lsid;
     int i;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     if (actNum == 6) {
         return;
@@ -1182,30 +1334,71 @@ void ccEnemyL::setExtendSkill()
         case 2:
         case 3:
             switch (elgType) {
+
+
+
+
             case 0:
                 lsid = ccRand() % 304;
                 if (lsid < 0) lsid = -lsid;
 
+
+
+
+
                 if (lsid < 150) lsid += 150;
+
+
+
 
                 if (lsid > 294) {
                     lsid -= 9;
                 }
 
+
                 if (lsid == 152 || lsid == 155 || (lsid >= 163 && lsid <= 192 && lsid != 177)) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                     lsid = ccRand() % 102;
                     if (lsid < 0) lsid = -lsid;
-
                     lsid += 193;
                 }
 
+
                 lspp = ccGetSkillParam(lsid);
+
+
                 if (lsid >= 193) {
                     if (lspp->level == 1) {
                         lsid++;
                     }
                 }
+
+
+
+
+
+
+
+
+
                 break;
+
+
+
             case 1:
             case 2:
             case 3:
@@ -1213,16 +1406,21 @@ void ccEnemyL::setExtendSkill()
                 if (lsid < 0) lsid = -lsid;
 
                 lsid = elgSkillTbl[elgType - 1][lsid];
+
                 lspp = ccGetSkillParam(lsid);
                 break;
             }
 
+
             lst->skiId = lsid;
             lst->skiParam = lspp;
+
+
             setSkillRate();
             break;
         }
     }
+
 
     SP = 999;
 }
@@ -1383,7 +1581,6 @@ static inline void DrawScaledELG(ccEnemyL* e)
 }
 
 #line 3607
-#line 3607
 void ccEnemyL::dispELG()
 {
 
@@ -1428,14 +1625,23 @@ void ccEnemyL::exclELG()
     }
 }
 
+#line 3666
 void ccEnemyL::note(ccAnmNote* note)
 {
+
+
     if (wc) { wc->note(this, note); }
 
+
+
     switch (note->event) {
+
+
+
     case 1:
     case 2:
         if (dc) { dc->ctrl(this, 1); }
         break;
     }
+
 }

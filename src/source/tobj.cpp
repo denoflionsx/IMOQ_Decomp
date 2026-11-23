@@ -316,7 +316,6 @@ void BIRD::SetPos(float x, float y)
 }
 
 #line 401
-#line 401
 void BIRD::Draw()
 {
     clump->Draw();

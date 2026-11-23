@@ -281,12 +281,16 @@ ccBoss05::ccBoss05()
     SetPatternMode(0);
 }
 
+#line 924
 ccBoss05::~ccBoss05()
 {
     delete anm;
     delete anmw;
     delete clump;
+
+
     delete[] (ccBoss05Brother*)slaveCtrl[0];
+
 }
 
 // PPcount expired: PP refills, brothers protected
@@ -349,13 +353,17 @@ void ccBoss05::TransPosB2W(float* o, float* i)
     sceVu0ApplyMatrix(o, mat, i);
 }
 
+#line 1231
 void ccBoss05::PreDrawAnm()
 {
     int act;
 
+
     act = 0; // UNUSED: for DWARF
     anmStatus = anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
+
+
 }
 
 int ccBoss05::ExecPatternIndex(int* patTbl, int index)
@@ -524,7 +532,6 @@ int ccBoss05::IsValidArea(float* _posP)
 }
 
 #line 1482
-#line 1482
 void ccBoss05::Affect()
 {
 }
@@ -618,11 +625,13 @@ void ccBoss05::Main()
     }
 }
 
+#line 1651
 void ccBoss05::Move()
 {
     float spd;
-
     ccTransPosW2P(posP, pos);
+
+
     if (moveSpd != 0.0f) {
         spd = moveSpd;
         posP[0] += spd * sinf(moveDirc);
@@ -630,82 +639,145 @@ void ccBoss05::Move()
     }
 
     sceVu0AddVector(posP, posP, moveVector);
+
+
     ccTransPosP2W(pos, posP);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccBoss05::ChangeAction(short act, short forbid, int af)
 {
     ccBoss::ChangeAction(act, forbid, af);
+
+
+
     m_brotherP->Order(act);
     m_brotherM->Order(act);
+
+
+
     m_actSubCount = 0;
     m_actSubProccess = 0;
 }
 
+#line 1707
 void ccBoss05::Think()
 {
     switch (actNum) {
+
+
     case 0:
         OnThinkNeutral();
         break;
+
+
     case 1:
         OnThinkDmg();
         break;
+
+
     case 2:
         OnThinkDmg();
         break;
+
+
     case 3:
         OnThinkKerse();
         break;
+
+
     case 4:
         OnThinkWave();
         break;
+
+
     case 5:
         OnThinkTalk();
         break;
+
+
     case 6:
         OnThinkDataDrainAtk();
         break;
+
+
     case 11:
         OnThinkDrain();
         break;
+
+
     case 12:
         OnThinkEpitaph();
         break;
+
+
     case 13:
         OnThinkEpitaphWave();
         break;
+
+
     case 14:
         OnThinkDead();
         break;
+
+
     case 15:
         OnThinkNeutral();
         break;
+
     case 18:
         OnThinkChase();
         break;
+
     case 16:
         OnThinkEscape();
         break;
+
     case 20:
         OnThinkSkill();
         break;
+
     case 21:
         OnThinkTornade();
         break;
+
     case 7:
         OnThinkDashCenter();
         break;
+
     case 8:
         OnThinkWander();
         break;
+
     case 22:
         OnThinkMagic();
         break;
+
+
     default:
         ccHalt();
         break;
     }
+
 }
 
 void ccBoss05::OnThinkNeutral()
@@ -737,10 +809,31 @@ void ccBoss05::OnThinkNeutral()
     }
 }
 
+#line 1907
 void ccBoss05::OnThinkDrain()
 {
+
     ChangeAction(12, 3, 4);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     SetPatternMode(2);
+
 }
 
 // Boss-local posB
@@ -1008,6 +1101,7 @@ void ccBoss05::OnThinkKerse()
     }
 }
 
+#line 2287
 void ccBoss05::OnThinkWander()
 {
     switch (actProccess) {
@@ -1015,16 +1109,22 @@ void ccBoss05::OnThinkWander()
         actDirc[2] = ccRandF(3.1415927f);
         actProccess++;
         break;
+
+
     case 1:
         moveSpd = 30.0f;
+
+
         if (!IsValidArea(posP)) {
             ExecPattern(6, 500, 0, 0);
             break;
         }
 
+
         if (stop || condition.hold)
             moveSpd = 0.0f;
         else {
+
             ccSetDirc(&moveDirc, actDirc[2], 0x100);
             dirc[2] = moveDirc;
         }
@@ -1389,8 +1489,17 @@ void ccBoss05::OnThinkWave()
 }
 
 // Charges the target; brothers face the same way
+#line 2819
 void ccBoss05::OnThinkChase()
 {
+
+
+
+
+
+
+
+
     switch (actProccess) {
     case 0:
         targetChar = SelectTarget(7, 999999.0f);
@@ -1398,23 +1507,33 @@ void ccBoss05::OnThinkChase()
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
         moveSpd = 100.0f;
+
         m_brotherP->EraseCmndTarget();
         m_brotherM->EraseCmndTarget();
+
         actProccess++;
+
         break;
+
     case 1:
         moveDirc = targetDirc;
         dirc[2] = moveDirc;
         sceVu0CopyVector(m_brotherP->dirc, dirc);
         sceVu0CopyVector(m_brotherM->dirc, dirc);
+
+
         if (actCount++ == 60 || targetDist < 300.0f) {
+
             m_brotherP->EntryCmndTarget();
             m_brotherM->EntryCmndTarget();
             ChangeNextPattern();
         }
+
+
+
         else if (!IsValidArea(posP)) {
             m_brotherP->EntryCmndTarget();
             m_brotherM->EntryCmndTarget();
@@ -1502,21 +1621,38 @@ void ccBoss05::OnThinkEpitaphWave()
 }
 
 // Runs both brothers, facing the boss
+#line 3072
 void ccBoss05::Slave()
 {
     sceVu0FVECTOR p0;
     sceVu0FVECTOR p1;
     ccBoss05Brother* br0;
     ccBoss05Brother* br1;
-
     br0 = m_brotherP;
     br1 = m_brotherM;
+
     sceVu0CopyVector(p0, br0->posP);
     sceVu0CopyVector(p1, br1->posP);
+
+
     br0->m_dircB[2] = ccGetDirc(p0, posP);
     br1->m_dircB[2] = ccGetDirc(p1, posP);
+
     br0->Main();
     br1->Main();
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Revives group sn's first exited slave; returns its ID or -1
@@ -1851,10 +1987,14 @@ void ccBoss05Brother::Move()
     }
 }
 
+#line 3691
 void ccBoss05Brother::Main()
 {
     ccBoss::Main();
     condition.hold = 0;
+
+
+
     if (m_parent->lockPlayer && ((ccBossParam*)personality)->PPcount > 0) {
         ((ccBossParam*)personality)->PPcount++;
     }
@@ -2427,7 +2567,6 @@ void ccBoss05Brother::Affect()
     }
 }
 
-#line 4428
 #line 4428
 void ccBoss05Brother::OnExit()
 {

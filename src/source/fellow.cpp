@@ -49,12 +49,18 @@ inline void CopyVec(float* d, float* s)
     sceVu0CopyVector(d, s);
 }
 
+#line 57
 ccFellow::~ccFellow()
 {
     int n;
-
     delete anm;
     delete clump;
+
+
+
+
+
+
     n = ccSpcManager.CheckSpc(base->id);
     if (n != -1) {
         ccSpcManager.registry[n].charPtr = 0;
@@ -64,6 +70,12 @@ ccFellow::~ccFellow()
     if (n != -1) {
         ccPartyManager.memberChar[n] = 0;
     }
+
+
+
+
+
+
 }
 
 void ccFellow::Initialize(char** mtbl)
@@ -1170,9 +1182,12 @@ void ccFellow::CheckNote(ccAnmNote* note)
     }
 }
 
+#line 1793
 void fellowsAffectFunc(ccChar* p)
 {
     ccFellow* fw = (ccFellow*)p;
+
+
 
     fw->Influence();
 }
@@ -1184,22 +1199,38 @@ void ccFellowCheckNote(ccAnmNote* note)
     nowFellowPtr->CheckNote(note);
 }
 
+#line 1816
 int ccFellow::UseSkill(int sid, ccChar* tp)
 {
     ccCondition* cp;
 
+
+
     cp = GetCondition();
+
+
+
     if (cp->sleep || cp->paralysis || cp->charm || cp->confusion) { return 0; }
+
+
+
 
     if (!CheckAction(6)) { return 0; }
 
+
     targetChar = tp;
     distTg = DistanceToTarget(targetChar);
+
+
     if (!ccSkillCostCheck(this, sid)) { return -1; }
+
+
 
     if (!ccSkillRangeCheck(sid, distTg)) { return -1; }
 
+
     ccSkillRequest(this, targetChar, sid);
+
     return 1;
 }
 

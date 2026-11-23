@@ -135,7 +135,6 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
 }
 
 #line 202
-#line 202
 unsigned int ccAnmCtrlFloat_GetSize(unsigned int flag)
 {
     switch (flag) {
@@ -337,11 +336,14 @@ static inline void ccAnmCtrlFVec3Liner_Set(float* vec, ccAnmCtrlFVec3LinerWork* 
     vec[2] = w->z + key->z * t;
 }
 
+#line 422
 void ccAnmCtrlFVec3_Set(float* vec, char*& work, unsigned int time, unsigned int flag)
 {
     switch (flag) {
     case 0:
         vec[0] = vec[1] = vec[2] = 0.0f;
+
+
         break;
     case 1:
         ccAnmCtrlFVec3Fix_Set(vec, ((ccAnmCtrlFVec3FixWork*)work)->fix);

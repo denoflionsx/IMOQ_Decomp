@@ -74,6 +74,7 @@ static sceMcTblGetDir dirTbl[24];
 
 ccMcard* ccMc;
 
+#line 133
 void ccMcardInit()
 {
     int ret;
@@ -88,57 +89,94 @@ void ccMcardInit()
     case -0x79:
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 169
 ccMcard::ccMcard()
 {
     port[0].slot = 0;
     port[1].slot = 0;
     port[0].type = port[0].free = port[0].format = port[0].result = 0;
     port[1].type = port[1].free = port[1].format = port[1].result = 0;
+
+
+
     strcpy(dirName, mcDirName[volumeNum - 1]);
+
+
 }
 
+#line 196
 int ccMcard::getInfo(int portNum, int slot)
 {
     int ret;
     MC_INFO* info;
     MC_INFO info2;
-
     info = &port[portNum];
     for (;;) {
+
         ret = sceMcGetInfo(portNum, slot, &info->type, &info->free, &info->format);
+
         if (ret == 0) {
             while (sceMcSync(1, 0, &info->result) == 0) {
+
                 ccBreathThread(1);
             }
         }
         else {
             while (sceMcSync(1, 0, &info->result) == 0) {
+
                 ccBreathThread(1);
             }
-
             continue;
         }
-
         ret = sceMcGetInfo(portNum, slot, &info2.type, &info2.free, &info2.format);
+
         if (ret == 0) {
             while (sceMcSync(1, 0, &info2.result) == 0) {
+
                 ccBreathThread(1);
             }
         }
         else {
             while (sceMcSync(1, 0, &info->result) == 0) {
+
                 ccBreathThread(1);
             }
-
             continue;
         }
-
         if (info->type == info2.type && info->free == info2.free && info->format == info2.format && info->result == info2.result) {
             break;
         }
     }
+
+
+
+
+
+
+
+
+
+
 
     return info->result;
 }

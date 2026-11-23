@@ -17,24 +17,59 @@ static void WakeController(ccTscb* controller)
     WakeupThread(controller->tid);
 }
 
+#line 57
 int main()
 {
+
+
     ccHeap::InitFirst();
+
+
     mwInit();
+
+
+
     ccCdInit();
+
+
     InitCCSys();
+
+
+
     ccLoad_SndModules();
     ccSndInit();
+
+
     ccMcardInit();
+
+
+
     ccInitThread();
+
+
+
+
+
+
+
+
     ccStartThread(ccPadThread, 100, 0x800);
     ccStartThread(ccThMother, 2, 0x1000);
+
+
     mainTid = GetThreadId();
+
+
+
+
 
     while (1) {
         WakeController(tscbCtrl);
+
         SleepThread();
         ccSys->Ctrl();
+
         ccAddPlayTime();
+
     }
 }

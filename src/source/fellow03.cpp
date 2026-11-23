@@ -54,23 +54,35 @@ ccSpcChar* ccFellow03Start(int listNum, int cmd)
     return fw;
 }
 
+#line 115
 void ccThFellow03Delete(void*)
 {
     int num;
     int del;
     int pf;
-
     num = fw->SpcListNum;
+
     pf = fw->partyFlag;
+
     delete fw;
     fw = 0;
+
+
     if ((del = pf) != 1) ccSpcManager.DelSpc(num);
 }
 
+#line 135
 ccFellow03::ccFellow03(int listNum)
 {
+
+
+
     SetBaseParam(ccGetCharParam(3));
+
+
     SpcListNum = listNum;
 
+
     Initialize((char**)fellowAnimTbl);
+
 }

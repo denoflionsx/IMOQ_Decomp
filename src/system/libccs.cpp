@@ -21,8 +21,13 @@
 ccStream* ccscRoot;
 ccStream* pcmTransStream;
 
+#line 653
 ccStreamReader::ccStreamReader()
 {
+
+
+
+
 }
 
 #line 661
@@ -541,25 +546,28 @@ void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
 }
 
 // Halts on a missing chunk unless f is set
+#line 1231
 ccChunkBasis* ccStream::GetChunkAdrsF(const char* name, int f)
 {
     ccSearchChunkName tmp;
     ccChunkIndex* index;
     int i;
-
     ccSetSearchChunkName(tmp, name);
+
     for (i = 0; i < chunkIndexNum; i++) {
         if (chunkIndex[i].path[0] != '#') {
             if ((index = ccMatchIndex(tmp, &chunkIndex[i]))) {
+
                 return index->chunk;
             }
         }
     }
 
     if (!f) {
+
+
         ccHalt();
     }
-
     return 0;
 }
 
@@ -1342,11 +1350,34 @@ inline void ccStream::CompleteSubst()
     }
 }
 
+#line 2936
 void ccStream::CompleteDecodeSetup()
 {
+
+
+
     CompleteIndexChunkAdrs();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     CompleteChunkAdrs();
+
+
     CompleteChunk();
+
+
     CompleteSubst();
 }
 
@@ -1400,43 +1431,69 @@ void ccStream::DeleteAnmIndex()
     anmIndex = 0;
 }
 
+#line 3057
 void ccStream::DelSceneObject()
 {
     ccLightChunk* lightChunk;
 
+
     state &= ~0x40;
+
+
     ccFree(frameOffsetTbl);
     frameOffsetTbl = 0;
+
+
+
     for (lightChunk = lightChunkRoot; lightChunk; lightChunk = lightChunk->next) {
         drawEnv->lightGrp.DelGrp((ccLight*)lightChunk->index->subst);
     }
+
+
+
+
+
+
+
+
+
 
     if (noteRoot) {
         noteRoot->DelAll();
         noteRoot = 0;
     }
 
+
     if (drawLayerList) {
         delete drawLayerList;
     }
+
 
     if (anmIndex) {
         DeleteAnmIndex();
     }
 
+
+
     if (modifyMat) {
         delete modifyMat;
     }
 
+
     if (defaultShadow && (dupFlag & 8)) {
+
         delete defaultShadow;
     }
 
+
     if (defaultLayer && (dupFlag & 4)) {
+
         delete defaultLayer;
     }
 
+
     if (drawEnv && (dupFlag & 1)) {
+
         delete drawEnv;
     }
 
@@ -1882,7 +1939,6 @@ static void ccStream_PlaySceneThread(ccTscb* tscb)
 }
 
 #line 3736
-#line 3736
 ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
 {
     sceneTscb = ccStartThread(ccStream_PlaySceneThread, pri, 0x800);
@@ -1993,8 +2049,10 @@ end:
     state |= 0x20;
 }
 
+#line 3862
 void ccStream::EndScene()
 {
+
     if (state & 0x80) {
         ccPcmSound::active->EndPlay();
     }
@@ -2003,8 +2061,17 @@ void ccStream::EndScene()
         ctrl |= 0x10;
         sceneTscb = 0;
     }
-
     state &= ~8;
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccStream::ResetScene()

@@ -43,58 +43,148 @@ ccStream* xnote_ccs;
 // Unused; retail's link dropped it
 ccFileList skillTempFileList;
 
+#line 1011
 void ccThSkill(void* data)
 {
     ccTscb* tsm;
     ccSkill* sp;
     ccSkill* np;
 
+
     tsm = (ccTscb*)data;
     tsm->name = "SKILL";
     SetDeleteFunc(tsm, ccThSkillDelete, 0);
+
     SkillEntryTop = 0;
     SkillEntryTail = 0;
     SkillEntryNum = 0;
     xnote_ccs = ccStream::GetCCSAdrs("xnote");
     for (;;) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         tsm->Breath(1);
         sp = SkillEntryTop;
+
+
         while (sp) {
             np = sp->GetNext();
             if (sp->Main()) { delete sp; }
-
             sp = np;
         }
+
+
+
+
     }
 }
 
+#line 1085
 void ccThSkillDelete(void*)
 {
     ccSkill* sp;
     ccSkill* np;
 
+
     sp = SkillEntryTop;
+
     while (sp) {
         np = sp->GetNext();
         delete sp;
         sp = np;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 1116
 int ccSkillCheck(ccChar* cp)
 {
     ccSkill* sp;
     ccSkill* np;
 
+
+
     sp = SkillEntryTop;
+
     while (sp) {
         np = sp->GetNext();
+
+
+
+
+
+
         if (sp->creator == cp && sp->ID && sp->endFlag == 0) {
+
+
+
+
+
             if (cp->base->type & 0x0700000F) {
                 if (sp->unwired == 1 || (ccGetSkillParam(sp->ID)->type & 1) || ((ccGetSkillParam(sp->ID)->type & 2) && plw.pw->actNum == 17) || plw.pw->actNum == 18) {
+
+
+
+
                     return sp->ID;
                 }
             }
+
+
+
+
+
+
         }
 
         sp = np;
@@ -103,14 +193,22 @@ int ccSkillCheck(ccChar* cp)
     return 0;
 }
 
+#line 1165
 int ccSkillCostCheck(ccChar* cp, int id)
 {
+
+
+
     return ccSkillCostCheck(cp, ccGetSkillParam(id));
 }
 
+#line 1179
 int ccSkillCostCheck(ccChar* cp, ccSkillParam* param)
 {
     return cp->SP >= param->cost;
+
+
+
 }
 
 #line 1190
@@ -120,40 +218,54 @@ int ccSkillAttributeCheck(int id)
     return ccSkillAttributeCheck(ccGetSkillParam(id));
 }
 
+#line 1197
 int ccSkillAttributeCheck(ccSkillParam* param)
 {
     int result;
 
     result = -1;
+
+
+
     if (param->type & 4) result = 2;
+
 
     if (param->type & 8) result = 3;
 
+
     if (param->type & 0x10) result = 4;
+
 
     if (param->type & 0x20) result = 5;
 
+
     if (param->type & 0x40) result = 6;
+
 
     if (param->type & 0x80) result = 7;
 
     return result;
 }
 
+#line 1242
 int ccSkillCostConsume(ccChar* cp, ccSkillParam* param)
 {
     if (cp->SP < param->cost) { return 0; }
+
 
     cp->SP -= param->cost;
     return 1;
 }
 
+#line 1254
 int ccSkillRangeCheck(int id, float dist)
 {
+
+
+
     return ccSkillRangeCheck(ccGetSkillParam(id), dist);
 }
 
-#line 1267
 #line 1267
 int ccSkillRangeCheck(ccSkillParam* param, float dist)
 {
@@ -164,9 +276,12 @@ int ccSkillRangeCheck(ccSkillParam* param, float dist)
     return 0;
 }
 
+#line 1281
 int ccSkillRecoveryCheck(int sid)
 {
     switch (sid) {
+
+
     case 156:
     case 157:
     case 158:
@@ -180,6 +295,7 @@ int ccSkillRecoveryCheck(int sid)
     case 173:
     case 174:
         return 178;
+
     case 159:
     case 160:
     case 161:
@@ -188,54 +304,129 @@ int ccSkillRecoveryCheck(int sid)
     case 167:
     case 168:
         return 179;
+
+
+
+
+
+
     default:
         return 179;
     }
+
 }
 
+#line 1346
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id)
 {
+
+
+
+
+
+
+
+
+
+
+
     _ccSkillRequest(cp, tp, id, 0);
 }
 
+#line 1365
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm)
 {
     ccSkill* sp;
+
+
+
+
+
+
+
+
+
+
+
 
     if (id == -1) {
         return;
     }
 
     sp = _ccSkillRequest(cp, tp, id, anm ? 2 : 1);
+
+
     if (sp) { sp->successFlag = 1; }
+
 }
 
+#line 1394
 void ccItemSkillRequest(ccChar* cp, ccChar* tp, int id, int anm)
 {
+
+
+
+
+
+
+
+
+
+
+
+
     if (id == -1) {
         return;
     }
 
     _ccSkillRequest(cp, tp, id, anm ? 2 : 1);
+
 }
 
+#line 1419
 void ccItemSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param, int anm)
 {
     ccSkill* sp;
+
+
+
+
+
+
+
+
+
+
+
 
     if (id == -1) {
         return;
     }
 
     sp = _ccSkillRequest(cp, tp, id, anm ? 2 : 1);
+
+
     if (sp) { sp->cParam = param; }
+
 }
 
+#line 1448
 void ccSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param)
 {
     ccSkill* sp;
 
+
+
+
+
+
+
+
+
+
     sp = _ccSkillRequest(cp, tp, id, 0);
+
+
     if (sp) { sp->cParam = param; }
 }
 
@@ -385,6 +576,7 @@ int ccSkillEntryCheck(ccSkill* ptr)
     return 0;
 }
 
+#line 1700
 ccSkill::ccSkill(int snum)
 {
     int i;
@@ -395,6 +587,7 @@ ccSkill::ccSkill(int snum)
     clump = 0;
     nCcs = 0;
     nTrack = 0;
+
     type = 0;
     endFlag = 0;
     conFlag = 0;
@@ -402,6 +595,7 @@ ccSkill::ccSkill(int snum)
     holdFlag = 0;
     successFlag = 0;
     acFlag = 0;
+
     level = 0;
     count = 0;
     trigger = 0;
@@ -412,20 +606,23 @@ ccSkill::ccSkill(int snum)
     skillType = 0;
     tType = 0;
     cParam = 0;
+
     ZERO_VECTOR(cPos);
     ZeroVector(cDirc);
     cHeight = 200.0f;
     ZERO_VECTOR(tPos);
+
     creator = 0;
     target = 0;
     for (i = 0; i < 8; i++) effPtr[i] = 0;
 
+
     if (!SkillEntryTop) SkillEntryTop = this;
-
     if (SkillEntryTail) SkillEntryTail->next = this;
-
     SkillEntryTail = this;
     SkillEntryNum++;
+
+
     m_effElm = 0;
 }
 
@@ -768,8 +965,11 @@ void ccSkill::CheckNote(ccAnmNote* note)
     }
 }
 
+#line 2310
 void ccSkillCheckNote(ccAnmNote* note)
 {
+
+
     nowSkillPtr->CheckNote(note);
 }
 
@@ -810,19 +1010,37 @@ int ccSkillCheckType(ccSkillParam* param)
     return _ccSkillCheckType(param->type);
 }
 
+#line 2359
 int _ccSkillCheckType(int type)
 {
     if (type & 1) {
+
+
+
+
+
         return type & 0x1C00 ? 0 : -1;
     }
 
+
+
+
     if (type & 2) {
+
+
         if (type & 0x40000) { return 3; }
+
 
         if (type & 0x10000) { return 2; }
 
+
         return type & 0x20000 ? -2 : 1;
     }
+
+
+
+
+
 
     return -1;
 }
@@ -864,14 +1082,17 @@ int ccGetArmsEffectAttribute(int a)
     return n;
 }
 
+#line 2432
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkill* sp)
 {
+
+
+
     if (!ccSkillEntryCheck(sp)) { return 0; }
 
     return ccSkillDamage(attacker, target, sp->param, sp->acFlag, sp->GetID());
 }
 
-#line 2451
 #line 2451
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, int skillID)
 {
@@ -1018,8 +1239,11 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
     return result;
 }
 
+#line 2659
 int ccSkillDamage(ccChar* attacker, float* tPos, int tType, int skillID)
 {
+
+
     return ccSkillDamage(attacker, tPos, tType, ccGetSkillParam(skillID), skillID);
 }
 
@@ -1091,8 +1315,11 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
     return result;
 }
 
+#line 2797
 int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, short& acFlag, int skillID)
 {
+
+
     return ccSkillDamage2(attacker, target, tPos, tType, ccGetSkillParam(skillID), acFlag, skillID);
 }
 
@@ -1401,8 +1628,11 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
     return result;
 }
 
+#line 3282
 int ccSkillHold(ccChar* attacker, ccChar* target, int skillID)
 {
+
+
     return ccSkillHold(attacker, target, ccGetSkillParam(skillID));
 }
 
@@ -1468,8 +1698,11 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
     return result;
 }
 
+#line 3404
 int ccSkillHold(ccChar* caster, float* tPos, int tType, int skillID)
 {
+
+
     return ccSkillHold(caster, tPos, tType, ccGetSkillParam(skillID));
 }
 

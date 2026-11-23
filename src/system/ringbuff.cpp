@@ -16,10 +16,14 @@ static inline void AdvanceBlock(BlockInfo*& current, const ccRingBufferTh* buffe
     current = current + 1 < buffer->blockInfo + buffer->blockNum ? current + 1 : buffer->blockInfo;
 }
 
+#line 161
 ccRingBufferTh::ccRingBufferTh()
 {
     wbptr = wbend = 0;
+
     rbptr = rbend = 0;
+
+
     buffAdrs = 0;
     buffSize = 0;
     blockInfo = 0;
@@ -27,6 +31,7 @@ ccRingBufferTh::ccRingBufferTh()
     blockNum = 0;
     wsema = -1;
     rsema = -1;
+
     wblock = 0;
     rblock = 0;
     buffType = 0;
@@ -41,9 +46,18 @@ ccRingBufferTh::~ccRingBufferTh()
 }
 
 // Reads straight from memory; one block from adrs up
+#line 265
 void ccRingBufferTh::OpenData(void* adrs)
 {
+
+
+
+
+
+
+
     CloseBuffer();
+
     blockSize = (0xFFFFFFFF - (upointer)adrs) & 0xFFFFFFBF;
     blockNum = 1;
     buffSize = blockSize;
@@ -53,16 +67,26 @@ void ccRingBufferTh::OpenData(void* adrs)
     exitWrite = 0;
     ResetBuffer();
     buffType = 2;
+
     SetWriteBlock(CheckWriteBlock(0));
     EndWriteBlock();
 }
 
+#line 292
 void ccRingBufferTh::OpenBufferData(void* adrs, unsigned int size, unsigned int bsize)
 {
     unsigned int bnum;
     unsigned int brest = size;
 
+
+
+
+
+
+
+
     bnum = (brest + bsize - 1) / bsize;
+
     OpenBuffer(adrs, bsize, bnum);
     buffType = 1;
 }
@@ -142,7 +166,6 @@ void ccRingBufferTh::ResetBuffer()
 }
 
 #line 411
-#line 411
 int ccRingBufferTh::CheckCancelWriteBlock()
 {
     return exitWrite;
@@ -155,6 +178,7 @@ static inline void SetBlockAddress(char** output, char* const& address)
     }
 }
 
+#line 420
 void ccRingBufferTh::EndWriteBlock()
 {
     int f;
@@ -164,13 +188,17 @@ void ccRingBufferTh::EndWriteBlock()
         wblock->size = wbptr - wblock->adrs;
         wblock->state = BlockEndOfStream;
         wbyte += wblock->size;
+
+
         AdvanceBlock(wblock, this);
         wbptr = 0;
         wbend = 0;
     }
-
     exitWrite = 0;
     RestoreInterrupts(f);
+
+
+
 }
 
 unsigned int ccRingBufferTh::CheckWriteBlock(char** wadrs)
@@ -246,6 +274,7 @@ void ccRingBufferTh::CancelReadBlock()
     RestoreInterrupts(f);
 }
 
+#line 649
 void ccRingBufferTh::EndReadBlock()
 {
     int f;
@@ -262,8 +291,10 @@ void ccRingBufferTh::EndReadBlock()
         rbptr = 0;
         rbend = 0;
     }
-
     RestoreInterrupts(f);
+
+
+
 }
 
 unsigned int ccRingBufferTh::CheckReadBlock(char** radrs)

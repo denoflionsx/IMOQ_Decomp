@@ -725,31 +725,59 @@ ret:
     return;
 }
 
+#line 804
 void ccSprite::SetTag(ccSpriteTex* t)
 {
     *(u_long128*)&t->nextTag = 0;
     ((unsigned int*)&t->nextTag)[2] = 0x11000000;
     ((unsigned int*)&t->nextTag)[3] = 0x50000008;
+
+
     *(u_long128*)&t->giftag = 0;
     t->giftag.NLOOP = 7;
     t->giftag.EOP = 1;
     t->giftag.NREG = 1;
     t->giftag.REGS0 = 0xE;
+
+
+
+
+
+
+
     t->testaddr = 0x47;
     *(ulong*)&t->test = 0x30000;
+
+
     t->zbufaddr = 0x4E;
     *(ulong*)&t->zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
+
+
+
     t->texflushaddr = 0x3F;
+
     *(ulong*)&t->texflush = 0;
+
     t->tex0addr = 6;
     t->tex0 = tex0;
+
     t->tex1addr = 0x14;
     t->tex1 = tex1;
     t->tex1.MXL = 0;
+
+
     t->clamp1addr = 8;
     *(ulong*)&t->clamp1 = 0;
+
+
     t->alpha1addr = 0x42;
     *(ulong*)&t->alpha1 = alphaBlendTbl[alphaBlendType];
+
+
+
+
+
+
 }
 
 static inline void CopyTexTo(ccSprite* d, ccSprite* m)
@@ -763,7 +791,6 @@ static inline void CopyTexTo(ccSprite* d, ccSprite* m)
     d->tex1 = tex1;
 }
 
-#line 888
 #line 888
 void ccSprite::CopyTex(ccSprite* m)
 {
@@ -915,8 +942,11 @@ static inline void SetCtrl(ccSprite* s, int on, int bit)
     }
 }
 
+#line 1017
 void ccMask::MakePacketS(int code, int t)
 {
+
+
     CopyTexTo(msp, this);
     msp->SetDrawLayer(layer);
     msp->SetTexPos(wu >> 4, wv >> 4, wi);

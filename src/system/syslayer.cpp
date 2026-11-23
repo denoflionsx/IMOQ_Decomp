@@ -754,14 +754,22 @@ ccDLSortNode* ccDLSort::buffNow;
 ccDLSortNode* ccDLSort::buffEnd;
 
 #pragma dont_inline on
+#line 1183
 void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
 {
+
+
     if (front) {
+
         front->StoreDLNode(packetCtrl);
     }
 
+
     packetCtrl->AddPacketBack(headTag, tailTag);
+
+
     if (back) {
+
         back->StoreDLNode(packetCtrl);
     }
 }
@@ -832,12 +840,36 @@ ccLayer::~ccLayer()
     if (viewFlag) delete view;
 }
 
+#line 1329
 void ccLayer::Refresh()
 {
     sort.root = 0;
+
     if (flipFlag == 0) {
+
         page = (page + 1) & 1;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccLayer::AddAll(_sceDmaTag* tag)
@@ -922,7 +954,6 @@ void ccLayer::OnFlipExcept()
     OnFlipExcept(tbl, 1);
 }
 
-#line 1512
 #line 1512
 void ccLayer::Add()
 {

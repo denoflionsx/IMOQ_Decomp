@@ -87,9 +87,11 @@ FOBJECT::~FOBJECT()
     if (anm) { delete anm; }
 }
 
+#line 76
 void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname)
 {
     float xpos, ypos;
+
 
     if (anmname) {
         anm = new ccAnm;
@@ -98,16 +100,32 @@ void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, 
     } else clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
 
     f->SetObjectPosition2(x, y, w, h, clump, 0, 0.0f);
+
+
+
+
+
     xpos = 1200.0f * x + 1200.0f * w / 2.0f;
     ypos = 1200.0f * y + 1200.0f * h / 2.0f;
+
     wp[0] = xpos;
     wp[1] = ypos;
     wp[3] = 1.0f;
+
     mx = (int)(xpos / 600.0f);
     my = (int)(ypos / 600.0f);
+
+
+
+
+
+
+
+
+
+
 }
 
-#line 114
 #line 114
 void FOBJECT::Draw(float*)
 {
@@ -281,8 +299,6 @@ void FOBJECT2::HitEnable()
     }
 }
 
-#line 320
-#line 320
 #line 320
 FCOVER::FCOVER()
 {

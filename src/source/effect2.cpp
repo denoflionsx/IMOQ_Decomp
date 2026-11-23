@@ -297,7 +297,6 @@ int ccAnimateObject::AnimateFade()
 }
 
 #line 1931
-#line 1931
 void ccAnimateObject::SetScaleAnm(float ss, float es, float time)
 {
     sceVu0FVECTOR vs, ve;
@@ -616,7 +615,6 @@ ccFallElement::~ccFallElement()
     delete[] m_elements;
 }
 
-#line 963
 #line 963
 inline void ccMoveElement::Main()
 {
@@ -1371,24 +1369,31 @@ void ccConvergenceElement::ShockSE()
     }
 }
 
+#line 3642
 void ccConvergenceElement::Shock3(float* _pos)
 {
     sceVu0FVECTOR r;
     float v;
 
+
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
     v = 45.0f;
+
     switch (m_attr & 0xFC) {
     case 0x8:
         effRadiateSomething2(_pos, r, v, m_attr & 0xFC, m_level * 5 / 2);
         break;
+
+
     case 0x10:
         effSmokeRock(_pos, r, v, 0, 1, 0);
         effRadiateSomething2(_pos, r, v, m_attr, 1);
         break;
     }
+
+
 }
 
 void ccConvergenceElement::Shock4(float* _pos)
@@ -1578,12 +1583,15 @@ ccSummonsSystemElement::~ccSummonsSystemElement()
 
 void ccSummonsSystemElement::Main()
 {
+
+
     ccMagicCircleElement* eff = m_effCircle;
     int fadeEnd;
     int scaleEnd;
-
     if (eff) {
         fadeEnd = 0;
+
+
         switch (eff->m_status[0]) {
         case 1:
             if (m_count++ == 60) {
@@ -1591,10 +1599,12 @@ void ccSummonsSystemElement::Main()
                 eff->m_status[0]++;
             }
             break;
+
         case 3:
             fadeEnd = 1;
             break;
         }
+
 
         if (eff->m_status[1]) {
             scaleEnd = 1;
@@ -1613,6 +1623,61 @@ void ccSummonsSystemElement::Main()
         else if (!m_effCircle)
             m_delFlag = 1;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Starts on the floor below the target, if any
@@ -1649,7 +1714,6 @@ ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int leve
     }
 }
 
-#line 4121
 #line 4121
 ccDarkUpheavalMngrElement::~ccDarkUpheavalMngrElement()
 {
@@ -2035,18 +2099,24 @@ void ccIceUpheavalMngrElement::_SetupLevel3()
     sceVu0FVECTOR ss;
     sceVu0FVECTOR es;
     int i;
-
     ClearVector(ss);
     ClearVector(es);
+
     es[0] = es[1] = 1.0f;
     es[2] = 5.0f;
     for (i = 0; i < 32; i++) {
         elm = new ccIceElement(6);
+
+
         sceVu0CopyVector(elm->m_pos, m_pos);
+
+
         elm->m_dirc[1] = fabs(ccRandF(3.1415927f));
         elm->m_dirc[2] = ccRandF(3.1415927f);
+
         elm->SetScaleAnm(ss, es, 8.0f);
         elm->SetFade(0.0f, 1.0f, 4.0f);
+
         elements[i].elm = elm;
         elements[i].status = 0;
     }
@@ -2109,26 +2179,33 @@ void ccIceUpheavalMngrElement::_SetupLevel4()
     }
 }
 
+#line 4700
 ccTreeUpheavalMngrElement::ccTreeUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
-
     m_skillPtr = skillPtr;
     m_level = level;
     m_target = skillPtr->target;
     sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+
+
+
     sceVu0CopyVector(tpos, skillPtr->tPos);
     ccTransPosW2P(tposP, skillPtr->tPos);
+
     sceVu0CopyVector(m_pos, tpos);
     sceVu0CopyVector(m_sp, tpos);
+
     m_bigTree = 0;
     m_gpLeaf = 0;
     m_anmRoots = 0;
+
     switch (level) {
     case 3:
         _SetupLevel3();
         break;
+
     case 4:
         _SetupLevel4();
         break;
@@ -2378,7 +2455,6 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
     return eff;
 }
 
-#line 5059
 #line 5059
 void ccTreeUpheavalMngrElement::_SetupLevel3()
 {
@@ -2817,6 +2893,7 @@ void ccWaterSummonsElement::Level4()
     }
 }
 
+#line 5700
 ccThunderSummonsElement::ccThunderSummonsElement(ccSkill* skillPtr, int level)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -2826,9 +2903,9 @@ ccThunderSummonsElement::ccThunderSummonsElement(ccSkill* skillPtr, int level)
     sceVu0FVECTOR sp;
     sceVu0FVECTOR spP;
     sceVu0FVECTOR basePosP;
-
     sceVu0CopyVector(tpos, skillPtr->tPos);
     ccTransPosW2P(tposP, tpos);
+
     sceVu0CopyVector(spP, tposP);
     spP[2] += 280.0f;
     ccTransPosP2W(sp, spP);
@@ -2836,11 +2913,15 @@ ccThunderSummonsElement::ccThunderSummonsElement(ccSkill* skillPtr, int level)
     sceVu0CopyVector(m_sp, sp);
     sceVu0CopyVector(m_basePos, sp);
     sceVu0CopyVector(basePosP, spP);
+
     m_skillPtr = skillPtr;
     m_target = skillPtr->target;
     m_level = level;
     sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+
+
     m_shockSEOne = 0;
+
     _Init();
 }
 
@@ -3113,6 +3194,7 @@ void ccThunderSummonsElement::Main()
 }
 
 // Level 3: 32 bats; level 4: four dark balls
+#line 6507
 ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -3123,21 +3205,27 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
 
     sceVu0CopyVector(tpos, skillPtr->tPos);
     ccTransPosW2P(tposP, tpos);
+
     m_skillPtr = skillPtr;
     m_target = skillPtr->target;
     m_level = level;
     sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+
     sceVu0CopyVector(posP, tposP);
     posP[2] += 580.0f;
     ccTransPosP2W(pos, posP);
+
     sceVu0CopyVector(m_pos, pos);
     sceVu0CopyVector(m_sp, pos);
     sceVu0CopyVector(m_ep, tpos);
+
     m_darkBall = new ccDarkBallElement;
     m_darkBall->SetScale(50.0f);
     sceVu0CopyVector(m_darkBall->m_pos, pos);
+
     m_ballTbl = 0;
     m_elements = 0;
+
     switch (level) {
     case 3: {
         ELEMENT_T* elements;
@@ -3148,6 +3236,7 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
             elements[i].elm.SetScale(2.0f);
             elements[i].status = 0;
         }
+
         break;
     }
     case 4: {
@@ -3158,27 +3247,32 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
         for (int i = 0; i < 4; i++) {
             ball[i].elm.Init(m_pos, 8);
             if (ball[i].elm.m_gpBall) { ball[i].elm.m_gpBall->pauseFlag = 1; }
-
             ball[i].status = 0;
             ball[i].splineTime = 0.0f;
             ball[i].addTime = 0.04f + ccRandF(0.01f);
             ball[i].timeMode = 0;
+
             sceVu0CopyVector(ball->spP, posP);
             sceVu0CopyVector(ball->epP, posP);
         }
         break;
     }
+
+
+
+
+
     }
 
     int ringNum = 16;
     sceVu0FVECTOR dirc;
-
     for (int i = 0; i < ringNum; i++) {
         ClearVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_pos, dirc, 0xA5);
     }
+
 
     m_batGenerateSE = 0;
     m_batShockSE = 0;
@@ -4431,13 +4525,13 @@ ccMagicCircleElement::ccMagicCircleElement(int attr)
 }
 
 #line 8027
-#line 8027
 ccMagicCircleElement::~ccMagicCircleElement()
 {
     delete m_cmpCircle;
 }
 
 // m_status[0] counts finished fades, [1] finished scales
+#line 8032
 void ccMagicCircleElement::Draw()
 {
     ccClump* cmp = m_cmpCircle;
@@ -4445,6 +4539,8 @@ void ccMagicCircleElement::Draw()
     cmp->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     cmp->SetTransparency(m_transparency);
     cmp->Draw();
+
+
     if (m_scaleSpd != 0.0f) {
         float s = m_scale[0];
 
@@ -4463,13 +4559,16 @@ void ccMagicCircleElement::Draw()
             m_status[1]++;
         }
 
+
         m_scale[0] = m_scale[1] = m_scale[2] = s;
     }
+
 
     if (m_fadeSpd != 0.0f) {
         float t = GetTransparency();
 
         t += m_fadeSpd;
+
         if (m_fadeSpd > 0.0f) {
             if (t >= m_fadeLimit) {
                 t = m_fadeLimit;
@@ -4482,6 +4581,7 @@ void ccMagicCircleElement::Draw()
             m_fadeSpd = 0.0f;
             m_status[0]++;
         }
+
 
         m_transparency = t;
     }
@@ -4640,13 +4740,21 @@ ccDarkBallElement::ccDarkBallElement()
     m_gpStar->pauseFlag = 1;
 }
 
+#line 8256
 ccDarkBallElement::~ccDarkBallElement()
 {
     delete m_effDark;
     m_gpConv->pauseFlag = 0;
     m_gpConv->ParticleKill();
+
+
+
+
+
+
     m_gpStar->pauseFlag = 0;
     m_gpStar->ParticleKill();
+
 }
 
 void ccDarkBallElement::Draw()
@@ -4655,29 +4763,70 @@ void ccDarkBallElement::Draw()
 
     eff->scaleX = eff->scaleY = m_scale[0];
     eff->Draw(m_pos, 0);
+
+
+
+
+
+
+
+
     if (m_proccess++ == 0) {
         m_gpStar->pauseFlag = 0;
     }
+
 }
 
+#line 8293
 ccFireElement::ccFireElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
 
+
     m_anmFire = new ccAnm;
     m_anmFire->SetAnm(ccsc, "ANM_x300", 0);
     m_anmFire->SetFogSw(0);
+
     m_cmpKasa = new ccClump(ccsc, "CMP_x100");
     m_cmpKasa->SetFogSw(0);
+
     m_kasaRot = 0.0f;
+
     m_syncSW = 1;
+
     m_count = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 ccFireElement::~ccFireElement()
 {
+
+
+
+
+
+
+
+
     delete m_anmFire;
     delete m_cmpKasa;
+
 }
 
 void ccFireElement::Draw()
@@ -4688,9 +4837,11 @@ void ccFireElement::Draw()
     sceVu0FMATRIX mat;
 
     sceVu0UnitMatrix(mat);
+
     mat[0][0] = m_scale[0];
     mat[1][1] = m_scale[1];
     mat[2][2] = m_scale[2];
+
     sceVu0RotMatrixY(mat, mat, m_kasaRot);
     sceVu0RotMatrixZ(mat, mat, 1.5707964f);
     sceVu0RotMatrixX(mat, mat, m_dirc[0]);
@@ -4698,6 +4849,7 @@ void ccFireElement::Draw()
     sceVu0RotMatrixZ(mat, mat, m_dirc[2]);
     sceVu0RotMatrixZ(mat, mat, -1.5707964f);
     sceVu0TransMatrix(mat, mat, m_pos);
+
     anmEnd = fire->AnimateForward();
     SetFrameMatrix(fire, mat);
     fire->localtp = m_transparency;
@@ -4707,8 +4859,15 @@ void ccFireElement::Draw()
     SetFrameMatrix(kasa, mat);
     kasa->SetTransparency(m_transparency);
     kasa->Draw();
+
     m_kasaRot += 0.10471976f;
     if (m_kasaRot > 3.1415927f) { m_kasaRot -= 6.2831855f; }
+
+
+
+
+
+
 }
 
 #line 8386
@@ -4827,6 +4986,8 @@ void ccDarkElement::Draw()
     cmp->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     cmp->SetTransparency(m_transparency);
     cmp->Draw();
+
+
     for (int i = 1; i < 3; i++) {
         m_dirc[i] += 0.20943952f;
         if (m_dirc[i] > 3.1415927f) { m_dirc[i] -= 6.2831855f; }
@@ -4840,14 +5001,29 @@ ccThunderElement::ccThunderElement()
     // Unused
     CONNECTION_T* co = m_connection;
 
+
+
+
+
+
+
+
+
+
+
+
     m_bow = new ccClump(ccscPtcl, "CMP_x012");
     m_bow->SetFogSw(0);
+
     m_anmIndex = 0;
     m_bShock = 0;
 }
 
 ccThunderElement::~ccThunderElement()
 {
+
+
+
     delete m_bow;
 }
 
@@ -5228,27 +5404,39 @@ ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
 }
 
 // Grows by Spoint, fades by Tpoint per frame
+#line 9019
 void ccRingElement::Draw()
 {
     float t;
-
     if (!EnyFlg) {
+
         EffCmp->SetMatrix_PosRotXYZScale(Pos, Rot, Scale);
+
     }
     else {
+
+
         t = Transparency;
+
+
+
+
+
         sceVu0AddVector(Scale, Scale, Spoint);
+
         EffCmp->SetMatrix_PosRotXYZScale(Pos, Rot, Scale);
         EffCmp->SetTransparency(t);
         t -= Tpoint;
         if (t < 0.0f) { m_delFlag = 1; }
-
         Transparency = t;
     }
+
+
 
     EffCmp->Draw();
 }
 
+#line 9061
 ccFireBallElement::ccFireBallElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -5256,10 +5444,40 @@ ccFireBallElement::ccFireBallElement()
     m_anmBall = new ccAnm;
     m_anmBall->SetAnm(ccsc, "ANM_x300", 0);
     m_anmBall->SetFogSw(0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 ccFireBallElement::~ccFireBallElement()
 {
+
+
+
+
+
+
+
+
+
     delete m_anmBall;
 }
 
@@ -5277,6 +5495,7 @@ void ccFireBallElement::Draw()
     return;
 }
 
+#line 9119
 ccPlasmaBallElement::ccPlasmaBallElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -5284,11 +5503,29 @@ ccPlasmaBallElement::ccPlasmaBallElement()
     m_anmBall = new ccAnm;
     m_anmBall->SetAnm(ccsc, "ANM_x502", 0);
     m_anmBall->SetFogSw(0);
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 ccPlasmaBallElement::~ccPlasmaBallElement()
 {
     delete m_anmBall;
+
+
+
+
+
+
 }
 
 #line 9151
@@ -5412,7 +5649,6 @@ ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
 }
 
 #line 9283
-#line 9283
 ccTreeUpheavalElement::~ccTreeUpheavalElement()
 {
 }
@@ -5493,7 +5729,6 @@ ccBlantchElement::ccBlantchElement()
 
 }
 
-#line 9372
 #line 9372
 ccBlantchElement::~ccBlantchElement()
 {
@@ -5597,16 +5832,20 @@ ccExplodeElement::~ccExplodeElement()
 void ccExplodeElement::Draw()
 {
     ccAnm* anm = m_anm;
-    int anmEnd = anm->AnimateForward();
 
+
+    int anmEnd = anm->AnimateForward();
     anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     anm->localtp = m_transparency;
     anm->Draw();
+
     AnimateFade();
     AnimateScale();
+
     ccTransPosW2P(m_pos, m_pos);
     sceVu0AddVector(m_pos, m_pos, m_speed);
     ccTransPosP2W(m_pos, m_pos);
+
     if (anmEnd) {
         m_delFlag = 1;
     }
@@ -6169,15 +6408,19 @@ void ccTornadeElement::_Level4()
     }
 }
 
+#line 10366
 ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int level)
 {
-    ccEffectElement* eff = new ccConvergenceElement(skillPtr, attr & 0xFC, level);
 
+
+
+
+    ccEffectElement* eff = new ccConvergenceElement(skillPtr, attr & 0xFC, level);
     ccEffectElementManager::GetInstance()->Entry(eff);
+
     return eff;
 }
 
-#line 10378
 #line 10378
 void effSummonRingElement(float* pos, float* dirc, int type)
 {
@@ -6209,16 +6452,26 @@ ccEffectElement* effEnergyGrow(float* pos, float* gp, float* vp, float* rp, floa
 ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr)
 {
     ccEffectElement* eff;
+
     int attrTbl[6] = { 0x10, 0x8, 0x40, 0x20, 0x80, 0x4 };
+
+
+
+
+
+
+
+
+
 
     if (attr < 0 || attr > 5) {
         attr = abs(ccRand() % 6);
     }
-
     eff = new ccExplodeElement(attrTbl[attr] & 0xFC);
     sceVu0CopyVector(eff->m_pos, pos);
     sceVu0CopyVector(eff->m_speed, spd);
     eff->m_scale[0] = eff->m_scale[1] = eff->m_scale[2] = scale;
+
     if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
         delete eff;
         eff = 0;
@@ -6257,16 +6510,36 @@ void effThunderShock(float* pos, int type)
     }
 }
 
+#line 10497
 ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level)
 {
     ccSummonsSystemElement* eff = new ccSummonsSystemElement(skillPtr, attr, level);
     sceVu0FVECTOR pos;
-
     ccEffectElementManager::GetInstance()->Entry(eff);
+
+
     sceVu0CopyVector(pos, skillPtr->tPos);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     return eff;
 }
 
+#line 10514
 inline ccSoilUpheavalMngrElement::ccSoilUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
     m_skillPtr = skillPtr;
@@ -6314,6 +6587,8 @@ ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level)
 
 ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level)
 {
+
+
     ccEffectElement* eff = new ccTornadeElement(skillPtr, level);
 
     if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
@@ -6324,7 +6599,6 @@ ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level)
     return eff;
 }
 
-#line 10569
 #line 10569
 ccThunderBoltElement::~ccThunderBoltElement()
 {
@@ -6426,7 +6700,6 @@ void ccThunderBoltElement::UnitPoint()
     }
 }
 
-#line 10720
 #line 10720
 void ccThunderBoltElement::SetBreakPoint()
 {
@@ -6566,13 +6839,17 @@ void ccResistantShieldElement::Main()
     }
 }
 
+#line 10963
 ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
 {
+
     ccEffectElement* eff = 0;
     int charType = ch->GetType();
     sceVu0FVECTOR scale;
 
     ClearVector(scale);
+
+
     if (charType & 0x60) {
         float s = 0.0f;
 
@@ -6591,8 +6868,11 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
         }
 
         scale[0] = scale[1] = scale[2] = 0.5f * s;
+
+
         eff = effResistantShield(ch, type, scale);
     }
+
     else if (charType & 0x80) {
         float s = 0.0f;
 
@@ -6612,12 +6892,15 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
             scale[0] = scale[1] = scale[2] = s;
         }
         else {
+
             scale[0] = ch->base->width;
             scale[1] = ch->base->width;
             scale[2] = 0.5f * ch->base->height;
             scale[3] = 1.0f;
+
             sceVu0ScaleVector(scale, scale, 0.01f);
         }
+
 
         eff = effResistantShield(ch, type, scale);
     }

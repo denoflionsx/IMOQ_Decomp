@@ -182,13 +182,20 @@ static void ccDestEnemyZ(ccEntryObj* obj)
     ccDeleteEnemyResource(dc);
 }
 
+#line 666
 ccEnemyZ::ccEnemyZ(ccEntry* ent)
 {
+
     initEnemy(ent);
+
+
     actNum = 0;
     actCnt = 0;
     anmNumOld = -1;
     anmNum = 6;
+
+
+
     switch (eneId) {
     case 288:
         eneType = 0;
@@ -215,6 +222,10 @@ ccEnemyZ::ccEnemyZ(ccEntry* ent)
         break;
     }
 
+
+
+
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -231,6 +242,11 @@ ccEnemyZ::ccEnemyZ(ccEntry* ent)
         break;
     }
 
+
+
+
+
+
     dc = 0;
     switch (eneType) {
     case 0:
@@ -243,6 +259,9 @@ ccEnemyZ::ccEnemyZ(ccEntry* ent)
         dc = new ccEnemyDustCtrl(3, ezc1DustInfo, this);
         break;
     }
+
+
+
 
     destFunc = ccDestEnemyZ;
 }
@@ -379,21 +398,34 @@ void ccEnemyZ::moveEZ()
     }
 }
 
+#line 944
 void ccEnemyZ::exclusive()
 {
+
+
     if (wc) { wc->ctrl(this); }
 
+
+
     if (dc) { dc->ctrl(this, 0); }
+
 }
 
+#line 959
 void ccEnemyZ::note(ccAnmNote* note)
 {
+
+
     if (wc) { wc->note(this, note); }
 
+
+
     switch (note->event) {
+
     case 1:
     case 2:
         if (dc) { dc->ctrl(this, 1); }
         break;
     }
+
 }

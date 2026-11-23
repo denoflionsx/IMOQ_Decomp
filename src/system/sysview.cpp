@@ -112,7 +112,6 @@ inline void SetLayerScreen(ccView* v)
 }
 
 #line 266
-#line 266
 void ccView::SetAspect(float _ax, float _ay)
 {
     ax = _ax;

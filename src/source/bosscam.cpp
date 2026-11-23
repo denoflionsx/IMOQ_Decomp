@@ -110,68 +110,117 @@ void ccBossCam::SetRotXLimit(float rot)
 
 }
 
+#line 226
 void ccBossCam::GetPosViewDirc(float* SetRot)
 {
     sceVu0FVECTOR PosP;
     sceVu0FVECTOR TPosP;
     sceVu0FVECTOR Rot;
-
     ZERO_VECTOR(PosP);
     ZERO_VECTOR(TPosP);
     ZERO_VECTOR(Rot);
+
+
+
+
     sceVu0CopyVector(CamPos, tempChar->pos);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     Rot[2] = ccGetDirc(CamPos, *PView);
+
+
     sceVu0CopyVector(SetRot, Rot);
+
 }
 
+#line 265
 void ccBossCam::SetMode(int mode, float SetRenge, float* SetHi, ccChar* tmpchar)
 {
+
     ResetFlg = mode;
     Range = SetRenge;
     if (SetHi) { HiRange = SetHi[2]; }
-
     switch (mode) {
     case 0:
     case 1:
     case 2:
         break;
+
+
+
+
+
+
+
+
     case 3:
         ExLock |= 0x10;
+
         break;
+
     case 4:
         ExLock &= 1;
         break;
+
+
     case 5:
         ExLock |= 1;
+
         lock = 1;
         sceVu0CopyVector(TempCamView, CamView);
         sceVu0CopyVector(TempCamPos, CamPos);
         sceVu0CopyVector(TempCamRot, CamRot);
         break;
+
+
     case 6:
         ExLock &= 0x10;
+
+
         lock = 0;
         sceVu0CopyVector(CamView, TempCamView);
         sceVu0CopyVector(CamPos, TempCamPos);
+
         cameraSetPos(CamPos, 2);
         cameraSetView(CamView, 2);
         ResetFlg = 0;
+
         break;
+
+
     case 7:
         tempChar = tmpchar;
         break;
+
     case 8:
         ResetFlg = 0;
         tempChar = plw.pw;
         break;
+
     case 9:
         tempChar = tmpchar;
         break;
+
     case 10:
         ResetFlg = 0;
         tempChar = plw.pw;
         break;
     }
+
 }
 
 #line 345
@@ -376,17 +425,24 @@ void ccBossCam::SetTransfer()
     }
 }
 
+#line 608
 int ccBossCam::CheckMoveCamera()
 {
     int FLG;
     signed short cou;
 
     FLG = 0xFFFF;
+
+
     cou = count;
+
     FLG &= count;
     return FLG;
+
+
 }
 
+#line 663
 ccBossCam::ccBossCam(float* pos, sceVu0FVECTOR* view)
 {
     sceVu0FVECTOR tempPos;
@@ -394,6 +450,8 @@ ccBossCam::ccBossCam(float* pos, sceVu0FVECTOR* view)
 
     ZERO_VECTOR(tempPos);
     sceVu0UnitMatrix(Mat);
+
+
     count = 0;
     lock = 0;
     ResetFlg = 0;
@@ -414,29 +472,53 @@ ccBossCam::ccBossCam(float* pos, sceVu0FVECTOR* view)
     BasisRot = 0.0f;
     LimitRot = 1.0f;
     ZERO_VECTOR(Quakevector);
+
     ZrotControlFlg = 0;
+
+
+
+
     PView = view;
+
+
     ZERO_VECTOR(MoveTransfer);
     sceVu0CopyVector(transfer, pos);
     sceVu0CopyVector(MoveTransfer, transfer);
     changeCamera(2);
     activeCamPtr->type = 3;
+
     ZERO_VECTOR(CamRot);
     sceVu0CopyVector(CamPos, tempChar->pos);
+
+
+
     sceVu0RotMatrixZ(Mat, Mat, CamRot[2]);
+
     sceVu0ApplyMatrix(tempPos, Mat, transfer);
     sceVu0AddVector(CamPos, CamPos, tempPos);
+
+
     GetPosViewDirc(RotZ);
+
+
+
     switch (checkCameraCtrlType()) {
+
+
     case 0:
     case 1:
         CameraType = 0;
         break;
+
+
     case 2:
     case 3:
         CameraType = 1;
         break;
     }
+
+
+
 }
 
 float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
@@ -483,7 +565,6 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
     return rot;
 }
 
-#line 804
 #line 804
 ccBossCam::~ccBossCam()
 {

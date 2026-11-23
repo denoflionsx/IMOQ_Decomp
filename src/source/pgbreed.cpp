@@ -384,7 +384,6 @@ void ccRegisterInu()
 }
 
 #line 524
-#line 524
 ccChar* ccEntryChibiGuso(ccEntry* ent)
 {
     ccPGuso* inu;
@@ -1787,8 +1786,11 @@ static int DroppedPlayer()
 }
 
 // Level 0-1 chick, 2-3 young pig, 4 adult
+#line 1970
 void ccPGuso::changeAnmPG(int anmNo, int level)
 {
+
+
     switch (level) {
     case 0:
     case 1:
@@ -1807,6 +1809,8 @@ void ccPGuso::changeAnmPG(int anmNo, int level)
     }
 
     anmNum = anmNo;
+
+
 }
 
 static void setDog(int id)
@@ -2337,8 +2341,6 @@ void ccPGuso::evoEff()
 }
 
 // Dust behind the running adult
-#line 2502
-#line 2502
 #line 2502
 void ccPGuso::effect()
 {

@@ -458,46 +458,63 @@ void ccBoss08_b::Affect()
     }
 }
 
+#line 1054
 void ccBoss08_b::Think()
 {
+
+
+
+
     switch (actNum) {
     case 0:
         OnThinkNeutral();
         break;
+
     case 1:
     case 2:
         OnThinkDmg();
         break;
+
     case 3:
         OnThinkWave();
         break;
+
     case 4:
         OnThinkBodyPress();
         break;
+
     case 5:
         OnThinkStarDust();
         break;
+
     case 14:
         OnThinkDie();
         break;
+
     case 20:
         OnThinkRandomDrive();
         break;
+
     case 6:
         OnThinkMagic();
         break;
+
     case 21:
         OnThinkSybly();
         break;
+
     case 16:
         OnThinkEscape();
         break;
+
     case 22:
         OnThinkRootDrain();
         break;
+
     case 23:
         OnThinkSetupBarrier();
         break;
+
     default:
         ChangeAction(0, 1, 4);
         break;
@@ -506,11 +523,18 @@ void ccBoss08_b::Think()
 
 void ccBoss08_b::ChangeNextPattern()
 {
+
+
+
     if (m_reserveSetupBarrier) {
         m_reserveSetupBarrier = 0;
         ExecPattern(19, 0, 0, 0);
     }
     else {
+
+
+
+
         ccBoss::ChangeNextPattern();
     }
 }
@@ -585,9 +609,73 @@ int ccBoss08_b::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 
+#line 1216
 void ccBoss08_b::ChangeAction(short n, short forbid, int af)
 {
+
     ccBoss::ChangeAction(n, forbid, af);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccBoss08_b::PreDrawAnm()
@@ -1996,17 +2084,24 @@ int ccBoss08_b::EntryRoot()
     return index;
 }
 
+#line 3160
 ccBoss08Root::ccBoss08Root()
 {
+
     SetBaseParam(ccGetBossParam(8), &param);
+
+
     if (ccRand() & 1)
         actAnmTbl = boss08RootAnmTblA;
     else
         actAnmTbl = boss08RootAnmTblB;
 
+
     ccsc = ccStream::GetCCSAdrs("x81");
     anm = new ccAnm;
     anm->frameSpd = 0x200;
+
+
     OffBodyHit();
     OnDraw();
     OnExit();
@@ -2022,6 +2117,12 @@ ccBoss08Root::~ccBoss08Root()
 
 void ccBoss08Root::Order(int order)
 {
+
+
+
+
+
+
     setTransparency = transparency = 1.0f;
     OffExit();
     ChangeAction(order, 3, 4);
@@ -2030,16 +2131,21 @@ void ccBoss08Root::Order(int order)
 void ccBoss08Root::Think()
 {
     switch (actNum) {
+
     case 3:
         if (anmStatus) {
             sceVu0FVECTOR d;
-
             m_quakeTime = 30;
+
+
+
             ClearVector(d);
             d[1] = DEG2RAD(-0x4000);
             effRadiateSomething(pos, d, 45.0f, 4, 4);
+
             ChangeAction(0, 3, 4);
         }
+
         break;
     case 14: {
         float t;
@@ -2050,7 +2156,6 @@ void ccBoss08Root::Think()
             t = 0.0f;
             OnExit();
         }
-
         SetTransparencyOf(this, t);
         break;
     }

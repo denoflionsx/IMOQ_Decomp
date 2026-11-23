@@ -124,8 +124,11 @@ ccUngzip::ccUngzip()
     outcnt = 0;
 }
 
+#line 257
 ccUngzip::~ccUngzip()
 {
+
+
     ccFree(window);
 }
 
@@ -683,6 +686,7 @@ int ccUngzip::inflate_fixed()
     return 0;
 }
 
+#line 1200
 int ccUngzip::inflate_dynamic()
 {
     int i;
@@ -721,14 +725,20 @@ int ccUngzip::inflate_dynamic()
     nb = 4 + (b & 0xf);
     DUMPBITS(4)
 
+
     // Two encodings in each five-bit count field are reserved.
     if (nl > 286 || nd > 30) {
+
+
+
+
+
         return 1;
     }
 
-
     // The code-length alphabet is transmitted in border order. Omitted symbols have length zero.
     for (j = 0; j < nb; j++) {
+
         NEEDBITS(3)
         ll[border[j]] = b & 7;
         DUMPBITS(3)
@@ -739,7 +749,12 @@ int ccUngzip::inflate_dynamic()
 
     // The lengths of the code-length codes are three-bit fields, so one lookup level is enough.
     bl = 7;
+
+
+
+
     if ((i = huft_build(ll, 19, 19, 0, 0, &tl, &bl)) != 0) {
+
         if (i == 1)
             huft_free(tl);
         return i;
@@ -751,6 +766,7 @@ int ccUngzip::inflate_dynamic()
     m = mask_bits[bl];
     i = l = 0;
     while (static_cast<unsigned int>(i) < n) {
+
         NEEDBITS(static_cast<unsigned int>(bl))
         j = (td = tl + (b & m))->b;
         DUMPBITS(j)
@@ -758,43 +774,52 @@ int ccUngzip::inflate_dynamic()
         if (j < 16)
             ll[i++] = l = j;
         else if (j == 16) {
+
             NEEDBITS(2)
             j = 3 + (b & 3);
             DUMPBITS(2)
             if (static_cast<unsigned int>(i) + j > n) {
+
+
+
                 return 1;
             }
-
             while (j--)
                 ll[i++] = l;
         }
         else if (j == 17) {
+
             NEEDBITS(3)
             j = 3 + (b & 7);
             DUMPBITS(3)
             if (static_cast<unsigned int>(i) + j > n) {
+
+
+
                 return 1;
             }
-
             while (j--)
                 ll[i++] = 0;
-
             l = 0;
         }
         else {
+
             NEEDBITS(7)
             j = 11 + (b & 0x7f);
             DUMPBITS(7)
             if (static_cast<unsigned int>(i) + j > n) {
+
+
+
                 return 1;
             }
-
             while (j--)
                 ll[i++] = 0;
-
             l = 0;
         }
     }
+
+
 
     huft_free(tl);
 
@@ -806,29 +831,57 @@ int ccUngzip::inflate_dynamic()
 
     // A return of 1 leaves an incomplete table for the caller to free.
     bl = lbits;
+
+
+
     if ((i = huft_build(ll, nl, 257, cplens, cplext, &tl, &bl)) != 0) {
+
+
+
+
         if (i == 1) {
             fprintf(stderr, " incomplete literal tree\n");
             huft_free(tl);
         }
 
+
+
+
         return i;
     }
-
     bd = dbits;
+
+
+
+
+
     if ((i = huft_build(ll + nl, nd, 0, cpdist, cpdext, &td, &bd)) != 0) {
+
+
+
+
         if (i == 1) {
             fprintf(stderr, " incomplete distance tree\n");
             huft_free(td);
         }
-
         huft_free(tl);
+
+
+
+
         return i;
     }
+
+
+
+
+
+
 
     if (inflate_codes(tl, td, bl, bd)) {
         return 1;
     }
+
 
     huft_free(tl);
     huft_free(td);

@@ -2384,17 +2384,21 @@ void ccMenuCtrl::Disp()
     font = fontDef;
 }
 
+#line 2512
 void ccMenuCtrl::SetPanelBure(int id, short bure)
 {
     if (id >= 0 && id < 3) {
         panelBure[id] = bure;
     }
 
+
+
+
+
     panelFlash[id] = 4;
 }
 
 // Menus with their own display routine
-#line 2528
 #line 2528
 void ccMenuCtrl::ExceptionDisp()
 {
@@ -2891,6 +2895,7 @@ void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleA
 }
 
 // sklist: (skill, colour) pairs; eight per column
+#line 3341
 void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
 {
     char str[177];
@@ -2899,14 +2904,20 @@ void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
     int i;
 
     x += 10.0f;
+
+
     strcpy(str, statusMenuStr[2]);
     settingKanji[2]->Extract(str);
     settingKanji[2]->SetColor(17);
     settingKanji[2]->SetAlpha(kanjiAlpha);
+
     settingKanji[2]->SetClm(16, 0, 0, 1);
     settingKanji[2]->SetPos(x, y);
     settingKanji[2]->MakePacket(0, 1);
+
+
     y += 18.0f;
+
     kn = 0;
     ski = 3;
     settingKanji[3]->SetClm(16, 0, 0, 1);
@@ -2914,11 +2925,14 @@ void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
     str[0] = 0;
     for (i = 0; i < 20; i++)
         if (sklist[i * 2] >= 0) {
+
+
             ccKanjiStrcat(str, ccGetSkillParam(sklist[i * 2])->name, 16);
             settingKanji[ski]->SetColor(sklist[i * 2 + 1]);
             settingKanji[ski]->SetAlpha(kanjiAlpha);
             settingKanji[ski]->SetPos(x + (ski - 3) * 126, y + (kn % 8) * 17);
             settingKanji[ski]->MakePacket(kn, 1);
+
             kn++;
             if (kn >= 8) {
                 settingKanji[ski]->Extract(str);
@@ -2926,12 +2940,10 @@ void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
                 kn = 0;
                 ski++;
             }
-
             if (ski >= 5) {
                 break;
             }
         }
-
     if (kn) {
         settingKanji[ski]->Extract(str);
     }
@@ -3113,6 +3125,7 @@ void ccMenuCtrl::StillOn()
     DecFlip(game->layer);
 }
 
+#line 3583
 void ccMenuCtrl::OpenMenu(int t)
 {
     openReqNum = -1;
@@ -3129,8 +3142,12 @@ void ccMenuCtrl::OpenMenu(int t)
         ccSleepAllThread();
         StillOn();
     }
-
     if (t != 75 && t != 78 && t != 80 && t != 83 && t != 84 && t != 85) {
+
+
+
+
+
         ccSeOn(16);
     }
 
@@ -3227,7 +3244,6 @@ void ccMenuCtrl::ChangeMenu()
     menuWindowPr->InitCursol(1);
 }
 
-#line 3721
 #line 3721
 void ccMenuCtrl::ChangeMenu(int m)
 {
@@ -3468,7 +3484,6 @@ int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
 
 // lim: bit 0 clamps x, bit 1 clamps y
 // Returns bit 0 = vertical move, bit 1 = horizontal move
-#line 4030
 #line 4030
 int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys)
 {
@@ -11299,7 +11314,6 @@ void ccMenuCtrl::GateoutMenu()
     }
 }
 
-#line 11983
 #line 11983
 void ccMenuCtrl::LogoutMenu()
 {
@@ -22462,17 +22476,76 @@ static void ccThGtHackMenu(ccTscb* tscb)
 }
 
 // Button legend only
+#line 23904
 void ccMenuCtrl::GtHackMenuDisp()
 {
     float x;
     float y;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     y = x = 0.0f; // UNUSED: for DWARF
     menuKanji->kt = 0;
     menuKanji->Extract(gtHackStr);
     menuKanji->SetClm(12, 0, 0, 1);
+
     menuKanji->SetColor(7);
     menuKanji->SetAlpha(alpha);
+
     menuKanji->SetPos(68.0f, 402.0f);
     menuKanji->MakePacket(0, 1);
     menuKanji->SetPos(180.0f, 402.0f);
@@ -22481,31 +22554,43 @@ void ccMenuCtrl::GtHackMenuDisp()
     menuKanji->MakePacket(2, 1);
     menuKanji->SetPos(418.0f, 402.0f);
     menuKanji->MakePacket(3, 1);
+
     menuWindow->SetType(2);
+
     menuWindow->SetColor(18);
     menuWindow->SetAlpha(alpha);
+
     menuWindow->SetPos(32.0f, 404.0f);
     menuWindow->MakePacket(20, 1);
     menuWindow->SetPos(50.0f, 404.0f);
     menuWindow->MakePacket(22, 1);
+
     menuWindow->SetPos(153.0f, 395.0f);
     menuWindow->MakePacket(21, 1);
     menuWindow->SetPos(153.0f, 413.0f);
     menuWindow->MakePacket(23, 1);
+
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
+
     menuWindow->SetPos(144.0f, 404.0f);
     menuWindow->MakePacket(20, 1);
     menuWindow->SetPos(162.0f, 404.0f);
     menuWindow->MakePacket(22, 1);
+
     menuWindow->SetPos(41.0f, 395.0f);
     menuWindow->MakePacket(21, 1);
     menuWindow->SetPos(41.0f, 413.0f);
     menuWindow->MakePacket(23, 1);
+
+
     menuWindow->SetPos(296.0f, 402.0f);
     menuWindow->MakePacket(19, 1);
+
+
     menuWindow->SetPos(400.0f, 402.0f);
     menuWindow->MakePacket(16, 1);
+
 }
 
 // Tutorial: only the seventh entry is accepted
@@ -23585,7 +23670,6 @@ void ccOpenGameOverMenu()
 }
 
 #line 25255
-#line 25255
 void ccMenuCtrl::AreaInfoMenu()
 {
     switch (proccess) {
@@ -23669,8 +23753,6 @@ int ccGetParamColor(int n0, int n1)
 }
 
 // Gauge colour by fill percentage
-#line 25354
-#line 25354
 #line 25354
 int ccGetNowMaxColor(int n, int m)
 {

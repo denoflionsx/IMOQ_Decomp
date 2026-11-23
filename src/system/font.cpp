@@ -38,6 +38,7 @@ static void sdec2str(int clm, slong num, char* str, int f);
 static const short maskTbl[5] = { 0, 1, 3, 7, 15 };
 static const char hexTbl[17] = "0123456789ABCDEF";
 
+#line 37
 void fontInit()
 {
     fontTex = 0;
@@ -48,17 +49,30 @@ void fontInit()
     fontSys->SetType(0);
     fontDef->SetType(0);
     font = fontDef;
+
+
     fontLayer = new ccLayer(0xF0, 0);
+
+
+
     scFadeSys = new ccScFade;
     scFadeDef = new ccScFade;
+
+
     vLineSysInit(64);
 }
 
 void fontSetup()
 {
+
+
+
+
+
     fontTex = new ccSprite;
     fontTex->SetPrim(0, 0);
     fontTex->SetTex("xasc00", "TEX_xasc00", 1);
+
     fontSys->CopyTex(fontTex);
     fontDef->CopyTex(fontTex);
 }
@@ -1116,7 +1130,6 @@ int ccKanjiStrWidth(char* m, int kt)
 }
 
 #line 2058
-#line 2058
 char* ccKanjiStrSeparate(char* m, int n)
 {
     int i;
@@ -1167,17 +1180,20 @@ char* dec2sjis(int num, char* sj, int clm, int ctrl)
     return ret;
 }
 
+#line 2153
 int sjis2dec(char* sj)
 {
     int num;
 
     if (sj[0] < '0' || sj[0] > '9') { return -1; }
 
+
     if (sj[1] < '0' || sj[1] > '9') { return -1; }
 
     num = (sj[0] - '0') * 10;
     num += sj[1] - '0';
     return num;
+
 }
 
 // Unused; retail's link dropped it

@@ -4578,6 +4578,7 @@ ROOMDATA D0781_room[37] = {
 };
 GIMMICKDATA D0781_gim[5] = {
 
+
     { 0, 13, 6000, 12046, 3, 34, 0, 0 },
     { 0, 6, 16500, 16546, 3, 4, 0, 3 },
     { 1, 5, 8250, 16546, 3, 33, 0, 0 },
@@ -5569,6 +5570,7 @@ typedef char check_size_KUJIRA_SMOKE[sizeof(KUJIRA_SMOKE) == 0x20 ? 1 : -1];
 
 // Unused; retail's link dropped it
 KUJIRA_SMOKE kujiraSmoke[6];
+#line 686
 void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
 {
     int i;
@@ -5581,20 +5583,19 @@ void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
     for (i = 0; i < edit->roomnum; i++) {
         info->lvl = edit->roomname[i].floor;
         info->roomNum = edit->roomname[i].index;
+
         if (saveData->CheckAreaBan(game->GetField(), game->GetDungeon(), info->lvl, info->roomNum)) {
             if (edit->roomname[i].next0 != 20) info->prevRoom = edit->roomname[i].next0;
-
             if (edit->roomname[i].next1 != 20) info->prevRoom = edit->roomname[i].next1;
-
             if (edit->roomname[i].next2 != 20) info->prevRoom = edit->roomname[i].next2;
-
             if (edit->roomname[i].next3 != 20) info->prevRoom = edit->roomname[i].next3;
-
             return;
         }
     }
 
+
     info->lvl = -1;
+
 }
 
 // FAKEMATCH
@@ -5603,9 +5604,12 @@ static int DroppedBG()
     return worldman->GetBG();
 }
 
+#line 754
 static int CheckBossEffect()
 {
     switch (game->field) {
+
+
     case 17:
         if (saveData->eventFlag[14] & 0x4000000000000000L) return 0;
         break;
@@ -5621,6 +5625,7 @@ static int CheckBossEffect()
     case 22:
         if (saveData->eventFlag[24] & 0x4000000000000000L) return 0;
         break;
+
     case 44:
         if (saveData->eventFlag[104] & 0x4000000000000000L) return 0;
         break;
@@ -5630,6 +5635,7 @@ static int CheckBossEffect()
     case 50:
         if (saveData->eventFlag[113] & 0x4000000000000000L) return 0;
         break;
+
     case 72:
         if (saveData->eventFlag[206] & 0x4000000000000000L) return 0;
         break;
@@ -5642,6 +5648,8 @@ static int CheckBossEffect()
     case 76:
         if (saveData->eventFlag[214] & 0x4000000000000000L) return 0;
         break;
+
+
     case 100:
         if (saveData->eventFlag[302] & 0x4000000000000000L) return 0;
         break;
@@ -5651,6 +5659,10 @@ static int CheckBossEffect()
     case 106:
         if (saveData->eventFlag[311] & 0x4000000000000000L) return 0;
         break;
+
+
+
+
     case 23:
     case 25:
     case 48:
@@ -5658,9 +5670,11 @@ static int CheckBossEffect()
     case 77:
     case 101:
         return 0;
+
     default:
         return 1;
     }
+
 
     return 1;
 }
@@ -10760,7 +10774,6 @@ void DUNGEON::Draw()
     worldman->SetActiveLayer(0);
 }
 
-#line 7213
 #line 7213
 void DUNGEON::SetCenter(float x, float y)
 {

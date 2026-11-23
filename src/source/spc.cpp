@@ -145,8 +145,11 @@ ccSpcChar::ccSpcChar()
 
 }
 
+#line 707
 ccSpcChar::~ccSpcChar()
 {
+
+
     if (modelWeaponL != 0) delete modelWeaponL;
     if (modelWeaponR != 0) delete modelWeaponR;
     if (weaponEffL != 0) delete weaponEffL;
@@ -160,7 +163,6 @@ static int DroppedPlayer()
     return plw.pw != 0;
 }
 
-#line 740
 #line 740
 void ccSpcChar::SetActNum(int n)
 {
@@ -178,13 +180,17 @@ static inline void SetWeaponOf(ccSpcParam* p, short w)
     p->equipment.weapon = w;
 }
 
+#line 761
 void ccSpcChar::EquipWeapon()
 {
     char name[32];
 
+
+
     if (weaponChangeSW == 1) {
         ccsWeapon = ccSpcManager.registry[SpcListNum].weaponNew;
         SetWeaponOf((ccSpcParam*)personality, ccSpcManager.registry[SpcListNum].equip.weapon);
+
     }
     else {
         ccsWeapon = ccSpcManager.registry[SpcListNum].weapon;
@@ -192,67 +198,154 @@ void ccSpcChar::EquipWeapon()
     }
 
     switch (((ccSpcParam*)personality)->job) {
+
+
     case 1:
     case 2:
         ccMakeModelName(name, ccsWeapon->ccsName, 0);
         if (modelWeaponR != 0) delete modelWeaponR;
 
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+
+
         objHandR->SetModel(modelWeaponR);
+
+
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
         weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
+
+
+
+
+
+
+
+
+
         if (weaponEffR == 0) weaponEffR = new ccLattice(2, 0);
+
         break;
+
+
     case 0:
         ccMakeModelName(name, ccsWeapon->ccsName, 1);
         if (modelWeaponR != 0) delete modelWeaponR;
 
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+
+
         objHandR->SetModel(modelWeaponR);
+
+
         ccMakeModelName(name, ccsWeapon->ccsName, 2);
         if (modelWeaponL != 0) delete modelWeaponL;
 
         modelWeaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+
+
         objHandL->SetModel(modelWeaponL);
+
+
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
         weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
         weaponPos[2] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w03", 1);
         weaponPos[3] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w04", 1);
-        if (weaponEffL == 0) weaponEffL = new ccLattice(2, 0);
 
+
+
+
+
+
+
+
+
+
+
+        if (weaponEffL == 0) weaponEffL = new ccLattice(2, 0);
         if (weaponEffR == 0) weaponEffR = new ccLattice(2, 0);
+
         break;
+
+
     case 3:
         ccMakeModelName(name, ccsWeapon->ccsName, 0);
         if (modelWeaponL != 0) delete modelWeaponL;
 
         modelWeaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+
+
         objHandL->SetModel(modelWeaponL);
+
+
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
         weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
+
+
+
+
+
+
+
+
+
         if (weaponEffL == 0) weaponEffL = new ccLattice(2, 0);
+
         break;
+
+
     case 5:
         ccMakeModelName(name, ccsWeapon->ccsName, 0);
         if (modelWeaponR != 0) delete modelWeaponR;
 
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+
+
         objHandR->SetModel(modelWeaponR);
+
+
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
         weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
+
+
+
+
+
+
+
+
+
+
         if (weaponEffR == 0) weaponEffR = new ccLattice(2, 0);
+
         break;
+
+
     case 4:
         ccMakeModelName(name, ccsWeapon->ccsName, 0);
         if (modelWeaponR != 0) delete modelWeaponR;
 
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+
+
         objHandR->SetModel(modelWeaponR);
+
+
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
         weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
         weaponPos[2] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w03", 1);
+
+
+
+
+
+
+
+
+
         if (weaponEffR == 0) weaponEffR = new ccLattice(3, 0);
+
         break;
+
     default:
         ccHalt();
         break;
@@ -364,32 +457,67 @@ void ccSpcChar::ArmsEffect()
     }
 }
 
+#line 1187
 void ccSpcChar::ClearArmsEffect()
 {
     if (weaponPos[0] || weaponPos[1] || weaponPos[2] || weaponPos[3]) {
+
         switch (((ccSpcParam*)personality)->job) {
+
         case 0:
             StopLattice(weaponEffR);
             StopLattice(weaponEffL);
             break;
+
+
         case 1:
         case 2:
         case 4:
         case 5:
             StopLattice(weaponEffR);
             break;
+
+
         case 3:
             StopLattice(weaponEffL);
             break;
         }
     }
+
+
 }
 
+#line 1220
 void ccSpcChar::SetArmsEffectColor(int sid)
 {
     int c;
 
+
+
     c = ccSkillCheckTypeAttribute(ccGetSkillParam(sid)->type);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     _SetArmsEffectColor(c);
 }
 
@@ -524,36 +652,47 @@ float ccSpcChar::DistanceToTarget(ccChar* tt)
 }
 
 #line 1467
-#line 1467
 int ccSpcChar::CheckBootStatus()
 {
     return ccSpcManager.registry[SpcListNum].bootParam;
 }
 
+#line 1475
 void ccSpcChar::SetBootStatus(int cmd)
 {
+
+
     if (cmd & 4) {
         if (ai) { ai->ManualMode(); }
     }
 
+
     if (cmd & 1) {
         actNum = 2;
+
+
         if (!condition.dead) { bodyHit.HitEnable(); }
     }
+
 
     if (cmd & 2) {
         actNum = 14;
         transferLag = 0;
         transparency = 0.0f;
         cloak = 0.0f;
+
+
         bodyHit.HitDisable();
     }
+
 
     if (cmd & 8) {
         actNum = 13;
         transferLag = 1;
         transparency = 0.0f;
         cloak = 0.0f;
+
+
         bodyHit.HitDisable();
     }
 }
@@ -565,7 +704,6 @@ void ccSpcChar::RequestChatCmd(int cmd, ccChar* tp, int sid)
     if (ai) { ai->RequestChatCmd(cmd, tp, sid); }
 }
 
-#line 1530
 #line 1530
 void ccSpcChar::TransferIn()
 {
@@ -622,31 +760,49 @@ void ccSpcChar::ManualModeAI(int ev)
     if (ai) { ai->ManualMode(); }
 }
 
+#line 1623
 void ccSpcChar::ConditionAdjustment()
 {
+
+
     switch (condition.dead) {
+
     case 5:
         HP = maxHP;
+
+
         SP = 0;
+
+
+
         bodyHit.HitEnable();
+
         condition.dead = 0;
         ghostFlag = 0;
         cloak = 1.0f;
         restraintSW = 0;
         cnt = 0;
+
         if (actNum != 2) {
             actNum = 2;
             actNumOld = -1;
         }
         break;
+
+
+
     case 2:
     case 3:
     case 4:
         HP = 0;
         SP = 0;
         bodyHit.HitDisable();
+
         ClearCondition((ccSpcParam*)personality);
+
+
         ClearConditionEffect();
+
         condition.dead = 4;
         ghostFlag = 1;
         cloak = 0.5f;
@@ -654,6 +810,7 @@ void ccSpcChar::ConditionAdjustment()
         moveFlag = 0;
         trajectorySW = 0;
         cnt = 0;
+
         if (actNum == 9 || actNum == 10) {
             actNum = 2;
             actNumOld = -1;
@@ -776,7 +933,6 @@ int ccSpcChar::HitCheck(float* movePos)
 }
 
 #line 1856
-#line 1856
 int ccSpcChar::CheckSpRegeneSpeed()
 {
     if (moveFlag || skillID) { return 0; }
@@ -784,38 +940,57 @@ int ccSpcChar::CheckSpRegeneSpeed()
     return 1;
 }
 
+#line 1868
 int ccSpcChar::CheckChangeEquip()
 {
     if (condition.hold) return 1;
 
+
     if (condition.sleep) return 2;
+
 
     if (condition.paralysis) return 3;
 
+
     if (condition.charm) return 4;
+
 
     if (condition.confusion) return 5;
 
+
     if (skillID > 1) return 7;
+
 
     if (actNum == 12 || actNum == 13) {
         return 8;
     }
-
     if (actNum == 14) {
         return 9;
     }
 
+
+
+
+
+
+
     return 0;
 }
 
+#line 1907
 void ccSpcChar::ChangeEquipReport(int stat)
 {
+
+
+
     if (base->id) {
+
         switch (stat) {
+
         case 0:
             ai->ChatMessageEquipOK();
             break;
+
         case 1:
         case 2:
         case 3:
@@ -827,6 +1002,7 @@ void ccSpcChar::ChangeEquipReport(int stat)
         case 10:
             ai->ChatMessageEquipNOT(0);
             break;
+
         case 7:
             ai->ChatMessageEquipNOT(1);
             break;
@@ -834,9 +1010,11 @@ void ccSpcChar::ChangeEquipReport(int stat)
     }
 }
 
+#line 1942
 int ccSpcChar::CheckSysMsgID()
 {
     int result = -1;
+
 
     if (ai) {
         result = ai->sysMsg.id;
@@ -845,9 +1023,11 @@ int ccSpcChar::CheckSysMsgID()
     return result;
 }
 
+#line 1957
 int ccSpcChar::CheckControlMode()
 {
     int result = 0;
+
 
     if (ai) {
         result = ai->manualSW;
@@ -856,33 +1036,48 @@ int ccSpcChar::CheckControlMode()
     return result;
 }
 
+#line 1977
 ccSPC::~ccSPC()
 {
     int i;
+
+
 
     for (i = 0; i < 3; i++) {
         ccPartyManager.memberChar[i] = 0;
     }
 }
 
+#line 1989
 void ccSPC::Initialise()
 {
     int i;
     ccSPCRegistry* rp;
 
+
     registryNum = 1;
     spcConditionEffectFlag = 1;
     rp = registry;
+
+
     rp->id = (unsigned short)ccGetCharParam(0)->base.id;
     rp->partyFlag = 1;
     rp->bootParam = 0;
     rp->reserveWeapon = -1;
     rp->oldWeapon = -1;
     rp->equip.head = rp->equip.body = rp->equip.arm = rp->equip.leg = rp->equip.weapon = -1;
+
+
+
+
+
+
     rp->charPtr = 0;
+
     rp->body = 0;
     rp->weapon = 0;
     rp->weaponNew = 0;
+
     for (i = 1; i < 5; i++) {
         rp = &registry[i];
         rp->id = -1;
@@ -891,11 +1086,48 @@ void ccSPC::Initialise()
         rp->reserveWeapon = -1;
         rp->oldWeapon = -1;
         rp->equip.head = rp->equip.body = rp->equip.arm = rp->equip.leg = rp->equip.weapon = -1;
+
+
+
+
+
         rp->charPtr = 0;
         rp->body = 0;
         rp->weapon = 0;
         rp->weaponNew = 0;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 2073
@@ -923,6 +1155,7 @@ inline int FreeSlot(ccSPC* spc)
     return -1;
 }
 
+#line 2087
 int ccSPC::EntrySpc(int spcID)
 {
     int n;
@@ -930,35 +1163,86 @@ int ccSPC::EntrySpc(int spcID)
 
     if (registryNum == 5) { return -1; }
 
+
     n = CheckSpc(spcID);
     if (n != -1) { return n; }
+
 
     n = FreeSlot(this);
     registryNum++;
     rp = &registry[n];
+
+
     rp->id = (unsigned short)spcID;
     return n;
+
 }
 
+#line 2172
 void ccSPC::DelSpc(int listNum)
 {
+
+
+
     ccSPCRegistry* rp = &registry[listNum];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     DelWeaponCcs(listNum, rp->equip.weapon);
     rp->equip.weapon = -1;
     rp->weapon = 0;
+
+
     DelBodyCcs(rp->id);
     rp->body = 0;
+
+
+
     rp->id = -1;
     rp->partyFlag = 0;
+
+
     rp->bootParam = 0;
+
+
     rp->reserveWeapon = -1;
     rp->oldWeapon = -1;
+
+
     rp->equip.head = rp->equip.body = rp->equip.arm = rp->equip.leg = rp->equip.weapon = -1;
+
+
+
+
+
+
     rp->charPtr = 0;
     rp->body = 0;
     rp->weapon = 0;
     rp->weaponNew = 0;
+
     registryNum--;
 }
 
@@ -971,34 +1255,52 @@ void ccSPC::DelBodyCcs(int spcID)
     }
 }
 
+#line 2314
 void ccSPC::DelWeaponCcs(int listNum, int weaponID)
 {
     if (weaponID >= 0) {
+
         ccSPCRegistry* rp = &registry[listNum];
         ccEquipmentParam* ep;
 
+
         spcTempFileList.category = 7;
+
         ep = ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, weaponID);
         spcTempFileList.name = ep->ccsname;
         ccFileListDeleteOne(&spcTempFileList);
     }
+
+
 }
 
+#line 2334
 void ccSPC::ChangeEquip(int category, int listNum, int newEquipID)
 {
+
+
     switch (category) {
     case 6:
         ChangeHelmet(listNum, newEquipID);
+
         break;
+
     case 7:
         ChangeArmor(listNum, newEquipID);
+
         break;
+
     case 8:
         ChangeGlove(listNum, newEquipID);
+
         break;
+
     case 9:
         ChangeBoots(listNum, newEquipID);
+
         break;
+
+
     case 0:
     case 1:
     case 2:
@@ -1008,50 +1310,102 @@ void ccSPC::ChangeEquip(int category, int listNum, int newEquipID)
         ChangeWeapon(listNum, newEquipID);
         break;
     }
+
+
+
+
 }
 
+#line 2379
 void ccSPC::ChangeHelmet(int listNum, int newHelmetID)
 {
     int oldHelmet;
     ccSPCRegistry* rp = &registry[listNum];
-
     oldHelmet = rp->equip.head;
+
+
     if (oldHelmet != newHelmetID) {
+
+
+
+
+
         rp->equip.head = newHelmetID;
     }
+
+
+
+
+
 }
 
+#line 2405
 void ccSPC::ChangeArmor(int listNum, int newArmorID)
 {
     int oldArmor;
     ccSPCRegistry* rp = &registry[listNum];
-
     oldArmor = rp->equip.body;
+
+
     if (oldArmor != newArmorID) {
+
+
+
+
+
         rp->equip.body = newArmorID;
     }
+
+
+
+
+
 }
 
+#line 2431
 void ccSPC::ChangeGlove(int listNum, int newGloveID)
 {
     int oldGlove;
     ccSPCRegistry* rp = &registry[listNum];
-
     oldGlove = rp->equip.arm;
+
+
     if (oldGlove != newGloveID) {
+
+
+
+
+
         rp->equip.arm = newGloveID;
     }
+
+
+
+
+
 }
 
+#line 2457
 void ccSPC::ChangeBoots(int listNum, int newBootsID)
 {
     int oldBoots;
     ccSPCRegistry* rp = &registry[listNum];
-
     oldBoots = rp->equip.leg;
+
+
     if (oldBoots != newBootsID) {
+
+
+
+
+
         rp->equip.leg = newBootsID;
     }
+
+
+
+
+
 }
 
 inline ccStream* LoadWeaponCcs(ccSPCRegistry* rp, int weaponID)
@@ -1111,10 +1465,13 @@ void ccSPC::ChangeWeapon(int listNum, int newWeaponID)
     }
 }
 
+#line 2551
 void ccSPC::ChangeWeaponOldNewCcs(int listNum)
 {
-    ccSPCRegistry* rp = &registry[listNum];
 
+
+
+    ccSPCRegistry* rp = &registry[listNum];
     DelWeaponCcs(listNum, rp->oldWeapon);
     rp->reserveWeapon = -1;
     rp->oldWeapon = -1;
@@ -1224,6 +1581,7 @@ inline void AttachAI(ccSpcChar* sp, ccAI* ap)
     }
 }
 
+#line 2657
 void ccSPC::Reboot()
 {
     int i;
@@ -1231,25 +1589,95 @@ void ccSPC::Reboot()
     ccSpcChar* sp;
     ccAI* ap;
 
+
     for (i = 0; i < 5; i++) {
         spcID = RegistryIDOf(this, i);
         if (spcID != -1) {
+
+
             registry[i].charPtr = 0;
             registry[i].body = 0;
             registry[i].weapon = 0;
+
+
             LoadRegistry(this, i);
+
+
             sp = ccSpcStart[spcID & 0xFFFF](i, 0);
+
+
             registry[i].charPtr = sp;
+
+
+
             ap = new ccAI(spcID & 0xFFFF);
+
             AttachAI(sp, ap);
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
+
 
     SetParty();
 }
 
-#line 2771
-#line 2771
 #line 2771
 void ccSPC::DeleteNoPartyMember()
 {
@@ -1396,11 +1824,16 @@ void ccThSpc(void* data)
     }
 }
 
+#line 3260
 void ccThSpcDelete(void* data)
 {
     int i;
 
     for (i = 0; i < 5; i++) ccSpcManager.registry[i].bootParam = 0;
+
+
+
+
 }
 
 #line 3280
@@ -1426,7 +1859,6 @@ void ccSpcWakeup()
     ccSpcManager.Wakeup();
 }
 
-#line 3304
 #line 3304
 void ccSpcConditionEffectON()
 {
@@ -1542,10 +1974,14 @@ void disbandSpc(int spcID)
     }
 }
 
+#line 3452
 void expulsionSpc(int listNum)
 {
-    int partyCheck = ccPartyManager.CheckMemberID(ccSpcManager.GetSpcID(listNum));
 
+
+
+
+    int partyCheck = ccPartyManager.CheckMemberID(ccSpcManager.GetSpcID(listNum));
     if (partyCheck != -1) { ccPartyManager.DelMember(partyCheck); }
 }
 
@@ -1650,16 +2086,57 @@ char* ccGateHackOutCcsName()
     return GateHackOutCcsName[gateHackingOutID];
 }
 
+#line 3670
 void ccAddRequestFileListEquip(int spcID)
 {
     ccEquipment* param = &ccGetCharParam(spcID)->equipment;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     int id = param->weapon;
     ccEquipmentParam* ep = ccGetJobWeaponParam(ccGetCharParam(spcID)->job, id);
+
 
     spcTempFileList.category = 7;
     if ((spcTempFileList.name = ep->ccsname) != 0) {
         ccAddFileListOne(&spcTempFileList);
     }
+
+
+
 }
 
 #line 3760
@@ -1669,8 +2146,11 @@ void ccMakeModelName(char* name, char* file, int cmd)
     ccMakeName("MDL_", name, file, cmd);
 }
 
+#line 3778
 void ccMakeName(char* header, char* name, char* file, int cmd)
 {
+
+
     strcpy(name, header);
     strcat(name, file);
     switch (cmd) {
@@ -1684,38 +2164,57 @@ void ccMakeName(char* header, char* name, char* file, int cmd)
 }
 
 #line 3798
-#line 3798
 int ccSpcRegistryNum()
 {
     return ccSpcManager.registryNum;
 }
 
+#line 3807
 void ccSpcCheckLevelUp()
 {
     int n;
     ccSpcParam* p;
     ccLevelUpTbl* tbl;
     ccCharParamElement* elm;
-
     if (game->area == 0) {
         return;
     }
-
     for (n = 1; n < 18; n++) {
+
+
         if (saveData->IsPartyMember(n)) {
+
+
             if (CheckPartyMemberExp(saveData, n)) {
+
+
                 if (checkPartyMenberNum(n) == -1) {
+
+
+
+
+
+
                     p = &saveData->spcParam[n];
                     tbl = &LevelUpParamTbl[p->base.id];
                     elm = &p->elm;
+
                     while (p->base.exp - 999 > 0) {
                         p->base.exp -= 1000;
                         p->base.level++;
+
+
                         ccAddBattleAbility(&elm->battleAbility, &tbl->battleAbility, 999, 0);
                         ccAddAttribute(&elm->attribute, &tbl->attribute, 999, 0);
                         ccAddTolerance(&elm->tolerance, &tbl->tolerance, 999, 0);
+
+
                         p->maxHP += tbl->maxHP;
                         p->maxSP += tbl->maxSP;
+
+
+
+
                         if (p->base.level >= 99) {
                             p->base.level = 99;
                             p->base.exp = 0;
@@ -1725,6 +2224,8 @@ void ccSpcCheckLevelUp()
                 }
             }
         }
+
+
     }
 }
 
@@ -1806,13 +2307,19 @@ static inline int PlayerMsgID()
     return id;
 }
 
+#line 3951
 void ccSpcMessageOpenTrapBox()
 {
+
+
     ccAISysMsgSend(0x1000F, -1, PlayerMsgID(), 0xFFFF, 0, 30);
 }
 
+#line 3959
 void ccSpcMessageOpenTreasureBox()
 {
+
+
     ccAISysMsgSend(0x10010, -1, PlayerMsgID(), 0xFFFF, 0, 30);
 }
 

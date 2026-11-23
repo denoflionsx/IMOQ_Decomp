@@ -2187,12 +2187,23 @@ unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, in
     return nowf;
 }
 
+#line 4138
 void ccStream::Decode_Frame()
 {
+
+
     frameEnd = readBuff->ReadU32() - 1;
+
+
+
+
+
+
+
+
+
 }
 
-#line 4159
 #line 4159
 unsigned int ccStream::DecodeF_Top()
 {
@@ -2924,14 +2935,19 @@ void ccAnm::DeleteAnmIndex()
     ccFree(anmIndex);
 }
 
+#line 5255
 void ccAnm::ApplyClump(ccClump* clump, ccStream*)
 {
     ccAnmClumpList* cl;
 
+
+
     cl = (ccAnmClumpList*)ccMalloc(sizeof(ccAnmClumpList));
     cl->clump = clump;
+
     cl->next = clumpListRoot;
     clumpListRoot = cl;
+
 }
 
 void ccAnm::ResetAnmCtrlWork(ccAnmCtrlWork* wp)
@@ -3511,7 +3527,6 @@ void ccAnm::SetAnm(ccStream* ccsc, char* name, unsigned int chgframe)
     SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), chgframe);
 }
 
-#line 5936
 #line 5936
 void ccAnm::SetLightEnv(ccAnmOption opt)
 {

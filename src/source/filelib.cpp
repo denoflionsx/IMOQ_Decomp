@@ -457,19 +457,25 @@ void FileReadTh(ccTscb* tsm)
     }
 }
 
+#line 831
 void UngzipTh(ccTscb* tsm)
 {
     ccUngzip* ungzip;
-
     tsm->name = "File Ungzip";
     tsm->mask |= 6;
     while (1) {
-        while (tsm->param[1] == 0) tsm->Breath(1);
 
+
+
+
+        while (tsm->param[1] == 0) tsm->Breath(1);
         ungzip = (ccUngzip*)tsm->param[2];
+
         if (ungzip) {
+
             ungzip->Decode(0);
         }
+
 
         tsm->param[1] = 0;
     }
@@ -788,7 +794,6 @@ FILEDATA* searchFname(FILELIST* list)
 }
 
 #line 1293
-#line 1293
 void ccLoadFLAdd(ccFileList* fl)
 {
 
@@ -808,11 +813,14 @@ void ccLoadFLAddOne(ccFileList* fl)
     }
 }
 
+#line 1311
 static void ccLoadFLStart()
 {
     ccTscb* tsm;
     int i;
     int sec;
+
+
 
     ccFileExistCheck(1);
     i = 0;
@@ -822,8 +830,17 @@ static void ccLoadFLStart()
     tsm->param[1] = 1;
     while (tsm->param[0]) {
         ccBreathThread(1);
-    }
 
+
+
+
+
+
+
+
+
+
+    }
     ccDeleteThread(tsm);
 }
 

@@ -1443,15 +1443,51 @@ void ccShadowPacket::SetShadowPacket()
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 3641
 void ccShadowPacket::SetShadowPacketAll()
 {
     ccShadowPacket* shd;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     for (shd = root; shd; shd = shd->next) {
         shd->SetShadowPacket();
+
+
+
+
+
     }
 }
 
+#line 3697
 ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
 {
     ccShadowPacketList* ptbl;
@@ -1460,18 +1496,21 @@ ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
     ptbl2 = 0;
     for (ptbl = plistRoot; ptbl; ptbl = ptbl->next) {
         if (ptbl->alpha == alpha) {
+
             return ptbl;
         }
-
         if (alpha < ptbl->alpha) {
+
             ptbl2 = ptbl;
         }
     }
 
     if (plistNum < 15) {
+
         plistTbl[plistNum].alpha = alpha;
         plistTbl[plistNum].tage = 0;
         if (!ptbl2) {
+
             plistTbl[plistNum].next = plistRoot;
             plistRoot = &plistTbl[plistNum];
         }
@@ -1479,21 +1518,24 @@ ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
             plistTbl[plistNum].next = ptbl2->next;
             ptbl2->next = &plistTbl[plistNum];
         }
-
         return &plistTbl[plistNum++];
     }
 
+
     if (!ptbl2) {
+
         return plistRoot;
     }
 
     if (ptbl2->next) {
+
         if (ptbl2->next->alpha - alpha > alpha - ptbl2->alpha) {
             return ptbl2->next;
         }
     }
-
     return ptbl2;
+
+
 }
 
 #line 3758

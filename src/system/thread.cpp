@@ -12,6 +12,7 @@ char* noname = "NO NAME";
 // Unused; retail's link dropped it
 char* errString;
 
+#line 73
 ccTscb::ccTscb(int s)
 {
     mask = 0;
@@ -24,14 +25,42 @@ ccTscb::ccTscb(int s)
     funcI = 0;
     tmngI = 0;
     name = noname;
+
     t0count = 0;
     stackOverFlag = 0;
+
     if (s < 0x800) {
         s = 0x800;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     size = s + 0x400;
     stack = (char*)ccMalloc(s + 0x400);
+
+
+
+
+
+
 }
 
 void ccTscb::GoThread(void (*func)(void*), int pri)
@@ -58,34 +87,102 @@ void ccTscb::GoThread(void (*func)(void*), int pri)
     ccSys->spadAdrs = (upointer)t;
 }
 
+#line 186
 void ccTscb::Breath(int cnt)
 {
+
+
+
+
+
+
+
+
+
+
     while (cnt--) {
+
+
         mask |= 0x20;
         SleepThread();
         mask &= ~0x20;
+
+
+
+
+
+
+
+
+
+
     }
+
 
     while (sleep || del) {
+
         mask |= 0x20;
         SleepThread();
         mask &= ~0x20;
+
+
+
+
+
+
+
+
+
+
     }
+
+
+
+
+
+
+
 }
 
+#line 260
 ccTscb* ccStartThread(void (*func)(void*), int pri, int size)
 {
     ccTscb* tscb;
     ccTscb* start;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
     tscb = new ccTscb(size);
+
+
+
+
     start = tscbEnd->link;
     start->link = tscb;
     tscbEnd->link = tscb;
     tscb->GoThread(func, pri);
+
+
+
+
+
+
+
     return tscb;
 }
 
+#line 303
 void ccDeleteThread(ccTscb* tscb)
 {
     if (!(tscb->mask & 1)) {
@@ -94,23 +191,28 @@ void ccDeleteThread(ccTscb* tscb)
 
     if (tscb->tid == GetThreadId()) {
         if (!(tscb->mask & 1)) {
+
             tscb->mask |= 0x20;
             SleepThread();
             tscb->mask &= ~0x20;
         }
     }
+
+
+
 }
 
+#line 328
 void ccDeleteAllThread()
 {
     ccTscb* tscb;
+
 
     tscb = tscbCtrl;
     for (;;) {
         if ((tscb = tscb->GetLink()) == 0) {
             break;
         }
-
         if (!(tscb->mask & 1)) {
             if (!tscb->del) { tscb->del = 1; }
         }
@@ -118,54 +220,93 @@ void ccDeleteAllThread()
 
     tscb = ccCheckThreadMoving(GetThreadId());
     if (!(tscb->mask & 1)) {
+
+
+
+
+
+
         tscb->mask |= 0x20;
         SleepThread();
         tscb->mask &= ~0x20;
     }
+
+
+
 }
 
+#line 366
 void ccSleepThread(ccTscb* tscb)
 {
     if (!(tscb->mask & 2)) {
         tscb->sleep++;
     }
-
     if (tscb->tid == GetThreadId()) {
         if (!(tscb->mask & 2)) {
+
+
+
+
+
+
+
+
+
+
             tscb->mask |= 0x20;
             SleepThread();
             tscb->mask &= ~0x20;
         }
     }
+
+
+
+
 }
 
+#line 400
 void ccSleepAllThread()
 {
     ccTscb* tscb;
 
+
     tscb = tscbCtrl;
     for (;;) {
         tscb = tscb->GetLink();
         if (!tscb) {
             break;
         }
-
         if (!(tscb->mask & 2)) {
             tscb->sleep++;
         }
     }
-
     tscb = ccCheckThreadMoving(GetThreadId());
     if (!(tscb->mask & 2)) {
+
+
+
+
+
+
+
+
+
+
         tscb->mask |= 0x20;
         SleepThread();
         tscb->mask &= ~0x20;
     }
+
+
+
+
 }
 
+#line 443
 void ccSleepNoSleepThread(int mask, int compel)
 {
     ccTscb* tscb;
+
 
     tscb = tscbCtrl;
     for (;;) {
@@ -173,20 +314,32 @@ void ccSleepNoSleepThread(int mask, int compel)
         if (!tscb) {
             break;
         }
-
         if (!(mask & tscb->mask)) {
             if (!tscb->sleep || compel) {
                 tscb->sleep++;
             }
         }
     }
-
     tscb = ccCheckThreadMoving(GetThreadId());
     if (!(tscb->mask & 2)) {
+
+
+
+
+
+
+
+
+
+
         tscb->mask |= 0x20;
         SleepThread();
         tscb->mask &= ~0x20;
     }
+
+
+
+
 }
 
 #line 488
@@ -213,13 +366,18 @@ void ccWakeAllThread()
     }
 }
 
+#line 535
 void ccBreathThread(int cnt)
 {
     int tid;
     ccTscb* tscb;
 
+
+
+
     tid = GetThreadId();
     tscb = tscbCtrl;
+
     while ((tscb = tscb->GetLink()) != 0) {
         if (tid == tscb->tid) {
             tscb->Breath(cnt);
@@ -227,9 +385,28 @@ void ccBreathThread(int cnt)
         }
     }
 
+
+
+
+
+
+
+
+
+
+
     tscb->mask |= 0x20;
     SleepThread();
     tscb->mask &= ~0x20;
+
+
+
+
+
+
+
+
+
 }
 
 #line 581
@@ -270,12 +447,22 @@ ccTscb* ccCheckThreadMovingName(char* n)
     return ret;
 }
 
+#line 626
 void ccInitThread()
 {
+
+
+
+
+
+
+
     tscbCtrl = new ccTscb(0x800);
     tscbCtrl->GoThread(ccThControl, 1);
+
     tscbEnd = new ccTscb(0x800);
     tscbEnd->GoThread(ccThEndProcess, 0x7F);
+
     tscbEnd->SetLink(tscbCtrl);
 }
 
@@ -340,9 +527,47 @@ void ccThControl(void*)
     }
 }
 
+#line 918
 void ccThEndProcess(void*)
 {
     for (;;) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         WakeupThread(mainTid);
+
+
+
+
+
+
     }
 }

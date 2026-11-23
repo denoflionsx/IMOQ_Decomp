@@ -57,58 +57,79 @@ inline ccCoord* GetObjCoord(ccAnm* a, char* name)
     return (ccCoord*)a->GetSubstAdrsF(name, 0);
 }
 
+#line 24
 int ccOpening_Control::Main()
 {
+
+
+
     switch (m_MainAct) {
+
     case 2:
         SetNeutral();
         break;
+
     case 3:
         PlayNeutral();
         break;
+
     case 4:
         SetNewGame();
         break;
+
     case 5:
         PlayNewGame();
         break;
+
     case 6:
         SetDataLoad();
         break;
+
     case 7:
         PlayDataLoad();
         break;
+
     case 10:
         SetNextData(0);
         break;
+
     case 11:
         PlayNextData();
         break;
+
     case 8:
         SetOption(0);
         break;
+
     case 9:
         PlayOption();
         break;
+
     case 12:
         SetParodyGame();
         break;
+
     case 13:
         PlayParodyGame();
         break;
+
     case 15:
         m_Nut_CurNo = 1;
         SetNeutral();
         return m_StartMode;
     }
 
+
+
     if (!(m_Mask & 1)) { AllAnimate(); }
-
     if (!(m_Mask & 2)) { AllTransparency(); }
-
     AllDraw();
+
+
     MOVEcount();
+
     m_Mask = 0;
+
     return 0;
 }
 
@@ -166,6 +187,7 @@ int ccOpening_Control::LogoMain()
     return 0;
 }
 
+#line 180
 void ccOpening_Control::MOVEcount()
 {
     int time;
@@ -178,10 +200,14 @@ void ccOpening_Control::MOVEcount()
         break;
     }
 
+
+
     if (m_DemoCount == 2380) {
         m_MainAct = 14;
         scFadeDef->EntryFlash3(20, 1, 1, 0x80000000);
     }
+
+
 
     if (m_DemoCount == 2400) {
         m_MainAct = 15;
@@ -840,7 +866,6 @@ void ccOpening_Control::Delete()
 }
 
 #line 995
-#line 995
 ccOpening_Control::ccOpening_Control()
 {
     m_NowVol = volumeNum;
@@ -848,7 +873,6 @@ ccOpening_Control::ccOpening_Control()
 
 }
 
-#line 1002
 #line 1002
 ccOpening_Control::~ccOpening_Control()
 {
@@ -992,21 +1016,27 @@ int ccOpening_Control::PlayBootMemCard()
     return 0;
 }
 
+#line 1131
 void ccOpening_Control::PlayNeutral()
 {
+
+
     switch (m_NutAct) {
     case 0:
         MoveCurNut();
         if (ccSys->pad[0].push & saveData->assignPADok) {
             m_NutAct++;
+
             ccSeOn(4);
         }
+
         break;
     case 1:
         ChangeMainAct(m_Nut_CurNo);
         m_NutAct = 0;
         break;
     }
+
 }
 
 #line 1156
@@ -1251,7 +1281,6 @@ void ccOpening_Control::SwitchCur(int cur)
     }
 }
 
-#line 1440
 #line 1440
 void ccOpening_Control::EndDataLoad()
 {
@@ -1512,10 +1541,15 @@ void ccOpening_Control::SetNeutral()
     }
 }
 
+#line 1742
 void ccOpening_Control::SetNewGame()
 {
+
+
     m_MainAct = 5;
+
     switch (m_NowVol) {
+
     case 1:
     case 2:
     case 3:
@@ -2097,10 +2131,15 @@ void ccOpening_Control::SetNextData(int mode)
     }
 }
 
+#line 2502
 void ccOpening_Control::SetParodyGame()
 {
+
+
     m_MainAct = 13;
+
     switch (m_NowVol) {
+
     case 1:
         m_A_APP[3].SetAnm(m_ccsc, "ANM_xdt_de03", 0);
         break;

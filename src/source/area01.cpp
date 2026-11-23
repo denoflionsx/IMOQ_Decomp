@@ -133,12 +133,17 @@ void EVENTAREA01::DrawBG()
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
+
+
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
+
     ccLayer::active = worldman->bgLayer[0];
     bg[0]->SetMatrix_PosRotZYX(pos, rot);
+
     bg[0]->Draw();
+
 }
 
 #line 207
@@ -190,8 +195,6 @@ void EVENTAREA01::DrawObj2()
 
 }
 
-#line 255
-#line 255
 #line 255
 void EVENTAREA01::DrawFloor()
 {

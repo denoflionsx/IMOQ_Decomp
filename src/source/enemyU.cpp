@@ -217,12 +217,22 @@ static ccEnemyDustInfo euc1DustInfo[3] = {
 
 static void ccDestEnemyU(ccEntryObj* obj);
 
+#line 824
 ccChar* ccEntryEnemyU(ccEntry* ent)
 {
     ccEnemy* ew;
 
+
+
+
+
     ew = new ccEnemyU(ent);
     return ew;
+
+
+
+
+
 }
 
 static void ccDestEnemyU(ccEntryObj* obj)
@@ -239,13 +249,20 @@ static void ccDestEnemyU(ccEntryObj* obj)
     ccDeleteEnemyResource(dc);
 }
 
+#line 880
 ccEnemyU::ccEnemyU(ccEntry* ent)
 {
+
     initEnemy(ent);
+
+
     actNum = 0;
     actCnt = 0;
     anmNumOld = -1;
     anmNum = 6;
+
+
+
     switch (eneId) {
     case 245:
         eneType = 0;
@@ -274,9 +291,11 @@ ccEnemyU::ccEnemyU(ccEntry* ent)
     case 261:
         eneType = 4;
         break;
+
     case 262:
         eneType = 5;
         break;
+
     case 263:
     case 264:
     case 265:
@@ -285,39 +304,71 @@ ccEnemyU::ccEnemyU(ccEntry* ent)
         break;
     }
 
+
+
+
+
     wc = 0;
     switch (eneType) {
+
+
     case 0:
         wc = new ccEnemyWeaponCtrl(1, eux1WpInfo, this);
         break;
+
+
     case 1:
         wc = new ccEnemyWeaponCtrl(1, eus1WpInfo, this);
         break;
+
+
     case 2:
         wc = new ccEnemyWeaponCtrl(1, euz1WpInfo, this);
         break;
+
+
+
     case 3:
         wc = new ccEnemyWeaponCtrl(3, eud1WpInfo, this);
         break;
+
+
     case 4:
         switch (eneId) {
+
+
+
         case 258:
         case 260:
         case 261:
             wc = new ccEnemyWeaponCtrl(3, eug1WpInfo, this);
             break;
+
+
+
         case 259:
             wc = new ccEnemyWeaponCtrl(4, eugaWpInfo, this);
             break;
         }
         break;
+
+
+
     case 5:
         wc = new ccEnemyWeaponCtrl(6, eugzWpInfo, this);
         break;
+
+
+
     case 6:
         wc = new ccEnemyWeaponCtrl(4, euc1WpInfo, this);
         break;
     }
+
+
+
+
+
 
     dc = 0;
     switch (eneType) {
@@ -341,12 +392,31 @@ ccEnemyU::ccEnemyU(ccEntry* ent)
         break;
     }
 
+
+
+
     destFunc = ccDestEnemyU;
 }
 
+#line 1031
 void ccEnemyU::think()
 {
+
     defaultThink();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccEnemyU::action()
@@ -593,21 +663,37 @@ void ccEnemyU::moveEU()
     }
 }
 
+#line 1440
 void ccEnemyU::exclusive()
 {
+
+
     if (wc) { wc->ctrl(this); }
 
+
+
     if (dc) { dc->ctrl(this, 0); }
+
 }
 
+#line 1455
 void ccEnemyU::note(ccAnmNote* note)
 {
+
+
     if (wc) { wc->note(this, note); }
 
+
+
     switch (note->event) {
+
+
+
+
     case 1:
     case 2:
         if (dc) { dc->ctrl(this, 1); }
         break;
     }
+
 }

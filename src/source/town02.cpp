@@ -263,20 +263,25 @@ static ccObj* GetWaterObj(ccAnm* a)
     return (ccObj*)a->GetSubstAdrsF("OBJ_sr2wat00", 0);
 }
 
+#line 270
 ROOTTOWN02::~ROOTTOWN02()
 {
     int i;
+
+
 
     delete bg2[0];
     delete bg2[1];
     delete bg2[2];
     delete bg2[3];
+
     delete lensflare;
+
     for (i = 0; i < 25; i++) delete cloud[i];
 
     for (i = 0; i < 3; i++) delete waterAnm[i];
-
     delete texChunk;
+
 }
 
 // Where the sun and lens flare sit
@@ -617,6 +622,7 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
     a->SetUV(iu, iv, 0, n);
 }
 
+#line 742
 void ROOTTOWN02::Draw()
 {
     int i;
@@ -631,8 +637,18 @@ void ROOTTOWN02::Draw()
         }
     }
 
+
+
+
+
+
+
+
     cameraGetPos(camPos, camID);
     worldman->SetActiveLayer(1);
+
+
+
     SetUVOf(waterAnm[1], u, 0.0f, 2);
     SetUVOf(waterAnm[2], 0.0f, u, 1);
     worldman->SetActiveLayer(3);
@@ -646,6 +662,7 @@ void ROOTTOWN02::Draw()
     waterAnm[0]->AnimateForward();
     waterAnm[0]->Draw();
     worldman->objLayer->MakePacketDrawBuffTrans(texChunk);
+
     u += 0.005f;
     if (u >= 1.0f) u = 0.0f;
 
@@ -654,13 +671,17 @@ void ROOTTOWN02::Draw()
     DrawObj2();
     DrawObj();
     DrawFloor();
+
     DrawMap();
+
+
     for (i = 0; i < sizeof(RT_MODELTABLE02) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 0) modelArray[i]->Draw();
     }
 
     worldman->SetActiveLayer(3);
     lensflare->Draw(ccs, "DMY_sr2lig_1point", 0);
+
     if (cloudFlag) {
         for (i = 0; i < 25; i++) {
             cloud[i]->Move();
@@ -669,4 +690,5 @@ void ROOTTOWN02::Draw()
     }
 
     worldman->SetActiveLayer(0);
+
 }

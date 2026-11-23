@@ -144,27 +144,73 @@ void ccThBoss07(ccTscb* tscb)
         tscb->Breath(1);
 }
 
+#line 555
 ccBoss07::ccBoss07()
 {
+
     SetBaseParam(ccGetBossParam(6), &param);
+
+
     actAnmTbl = boss0xAnmTbl;
+
+
     OffExit();
+
     OnDraw();
+
     OnBodyHit();
+
     OnCheatHP();
+
+
+
+
+
     ((ccChar*)plw.pw)->GetPos(pos);
     ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
+
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
+
+
     ccsc = ccStream::GetCCSAdrs("x71");
+
+
+
+
+
+
+
+
+
     anm = new ccAnm;
+
     ChangeAction(0, 0, 4);
+
+
     anmw = new ccAnm;
+
+
+
+
+
+
+
+
+
+
+
+
+
     ccEntryCmnd(this);
+
+
     m_stageEff = -1;
     m_modeID = 0;
     m_modeCount = 0;
@@ -176,21 +222,51 @@ ccBoss07::ccBoss07()
     m_reserveRevenge = 0;
     m_reserveChangeMode = -1;
     m_bPlayTearStream = 0;
+
+
     m_blendRate = 0.0f;
     m_blendColor = 0x404080;
+
+
     cmn_thisPtr = this;
+
     InitAfterImage(anm, 30);
     InitStageEffect();
     InitCenterPos();
     InitBossEffect(32);
     InitBossCamera(200.0f, 1000.0f);
+
+
     bossBlur->Enable();
     SetBlurFunc(bossBlur, ccBoss03BlurParamCB);
+
+
     SetPatternMode(0);
+
+
     SetDefMode(0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-#line 680
 #line 680
 ccBoss07::~ccBoss07()
 {
@@ -325,11 +401,20 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 
+#line 843
 void ccBoss07::SetPatternMode(int m)
 {
+
+
+
+
+
+
+
     int* tbl[3] = { boss07NormalActTbl, boss07SuperActTbl, boss07EpitaphActTbl };
 
     m_patternMode = m;
+
     SetPatternTbl(tbl[m]);
     patIndex = ExecPatternIndex(tbl[m], 0);
 }
@@ -361,32 +446,62 @@ void ccBoss07::OnMagicCamera(float* vp, float* d, float* offset, int id)
     }
 }
 
+#line 923
 void ccBoss07::SetDefMode(int d)
 {
     ccBossParamData* b;
 
+
+
+
+
+
+
+
+
     m_defMode = d;
+
+
     if (d == 0) {
         b = ccGetBossParam(42);
+
         base = &b->base;
         param.real = b->elm;
+
+
     }
     else if (d == 1) {
         b = ccGetBossParam(43);
+
         base = &b->base;
         param.real = b->elm;
+
     } else if (d == 2) {
+
         SetBaseParam(ccGetBossParam(6), &param);
     }
+
+
 }
 
+#line 963
 void ccBoss07::Main()
 {
     ccBoss::Main();
     condition.hold = 0;
+
+
     if (lockPlayer && !CheckEpitaph() && ((ccBossParam*)personality)->PPcount > 0) {
         ((ccBossParam*)personality)->PPcount++;
     }
+
+
+
+
+
+
+
+
 }
 
 void ccBoss07::Affect()
@@ -471,74 +586,146 @@ void ccBoss07::PreDrawAnm()
     }
 }
 
+#line 1175
 void ccBoss07::Think()
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     switch (actNum) {
+
+
     case 0:
         OnThinkNeutral();
         break;
+
+
     case 1:
     case 2:
         ChangeAction(0, 1, 0);
         break;
+
+
     case 3:
         OnThinkSpikeShot();
         break;
+
+
     case 4:
         OnThinkWave();
         break;
+
+
     case 5:
         OnThinkSacrifice();
         break;
+
     case 26:
         OnThinkPoison();
         break;
+
+
     case 11:
         OnThinkDrain();
         break;
+
+
     case 12:
         OnThinkEpitaph();
         break;
+
+
     case 13:
         OnThinkEpitaphWave();
         break;
+
+
     case 14:
         OnThinkDead();
         break;
+
+
+
     case 20:
         OnThinkWander();
         break;
+
+
     case 17:
         OnThinkReturn();
         break;
+
     case 7:
         OnThinkDashCenter();
         break;
+
+
     case 18:
         OnThinkChase();
         break;
+
     case 21:
         OnThinkTransfer();
         break;
+
     case 22:
         OnThinkSkill();
         break;
+
     case 6:
         OnThinkPhantom();
         break;
+
     case 16:
         OnThinkEscape();
         break;
+
     case 23:
         OnThinkMagic();
         break;
+
     case 25:
         OnThinkDataDrainAtk();
         break;
+
+
     default:
         ChangeAction(0, 0, 4);
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccBoss07::OnThinkNeutral()
@@ -570,36 +757,61 @@ void ccBoss07::OnThinkNeutral()
     }
 }
 
+#line 1434
 void ccBoss07::OnThinkDrain()
 {
+
     cheatHP = 0;
+
+
     ChangeAction(12, 3, 4);
+
+
     SetDefMode(2);
+
+
+
+
+
+
     HP = 7000;
     maxHP = 7000;
-    SetPatternMode(2);
-    moveSpd = 0.0f;
-    if (m_effAura) m_effAura->m_bEnabled = 0;
 
+
+    SetPatternMode(2);
+
+    moveSpd = 0.0f;
+
+
+    if (m_effAura) m_effAura->m_bEnabled = 0;
     m_effAura = 0;
+
 }
 
 void ccBoss07::OnThinkDead()
 {
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
+
     switch (actProccess) {
+
     case 0:
         ccDeleteCmnd(this);
         m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
         actProccess++;
+
         break;
+
     case 1:
         if (!IsBossEffEnabled(m_effDead)) {
+
+
+
             OnExit();
         }
         break;
     }
+
 }
 
 void ccBoss07::OnThinkSacrifice()
@@ -915,6 +1127,7 @@ void ccBoss07::OnThinkMagic()
     }
 }
 
+#line 1867
 void ccBoss07::OnThinkPhantom()
 {
     sceVu0FVECTOR tPos;
@@ -922,6 +1135,11 @@ void ccBoss07::OnThinkPhantom()
     int id;
 
     switch (actProccess) {
+
+
+
+
+
     case 0:
         ch = plw.pw;
         if (!ccCheckTarget(ch) || ch->condition.dead) {
@@ -931,23 +1149,47 @@ void ccBoss07::OnThinkPhantom()
                 break;
             }
         }
-
         sceVu0CopyVector(tPos, ch->pos);
+
+
         LockPlayer(1);
+
+
         EraseCmndTarget();
+
+
+
+
         id = ccBossEffPhantomCreate(tPos, centerDirc);
         m_effPhantom = ccGetBossEffAdrs(id);
+
         actProccess++;
+
         break;
+
+
     case 1:
         if (m_effPhantom && !m_effPhantom->m_bEnabled) {
+
+
+
             ccBossSkillDamage(this, pos, 25);
+
+
+
             UnlockPlayer();
+
+
             EntryCmndTarget();
+
+
             ChangeNextPattern();
         }
         break;
     }
+
+
+
 }
 
 void ccBoss07::OnThinkDataDrainAtk()
@@ -983,30 +1225,49 @@ void ccBoss07::OnThinkDataDrainAtk()
     }
 }
 
+#line 1975
 void ccBoss07::OnThinkSpikeShot()
 {
+
     switch (actProccess) {
+
+
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
         m_effSpike = ccGetBossEffAdrs(ccBossEffSpikeRainCreate(targetChar, this, _SpikeShotCB));
+
         actProccess++;
+
         break;
+
     case 1:
         if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
             targetChar->EntryAffect(this, 5, 0, 0, 0);
         }
+
+
+
+
+
+
+
 
         if (IsBossEffEnabled(m_effSpike) == 0) {
             ChangeNextPattern();
         }
         break;
     }
+
+
+
+
+
 }
 
 static inline void SpikeHit(ccBoss07* bs, ccChar* ch, float* pos, int index)
@@ -1355,7 +1616,6 @@ void ccBoss07::OnThinkEpitaphWave()
     }
 }
 
-#line 2520
 #line 2520
 void ccBoss07::OnThinkPoison()
 {

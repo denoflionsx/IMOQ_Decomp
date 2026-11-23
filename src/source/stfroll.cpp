@@ -381,39 +381,171 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
     m_stopTimeRate = SR_RND_FADEIN_TIME / 44;
 }
 
+#line 549
 ccThStaffRollCtrl::~ccThStaffRollCtrl()
 {
     delete m_bs;
     delete m_maskBG;
     delete m_layer;
+
+
+
+
+
+
     if (m_maskBackShadow)
         delete m_maskBackShadow;
 }
 
 void ccThStaffRollCtrl::Main()
 {
+
+
+
+
+
+
+
+
+
     if (m_pageNum > m_pageIndex) {
+
         ccLayer::active = m_layer;
+
         switch (m_status) {
         case 0:
             _Random();
             break;
+
         case 1:
             _Fix();
             break;
+
         case 2:
             _End();
             break;
+
         case 3:
             _BGOnly();
             break;
+
+
+
+
         default:
             ChangeStatus(0);
             break;
         }
 
+
+
         worldman->SetActiveLayer(0);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 722
@@ -469,6 +601,7 @@ void ccThStaffRollCtrl::ChangePage(int n)
     }
 }
 
+#line 792
 void ccThStaffRollCtrl::BuildPage(int page)
 {
     ccThStaffRollLine* lineTbl;
@@ -478,6 +611,7 @@ void ccThStaffRollCtrl::BuildPage(int page)
     int dataNum;
     int lineIndex;
 
+
     lineTbl = m_lineTbl;
     tblNum = 19;
     while (tblNum--) {
@@ -485,9 +619,20 @@ void ccThStaffRollCtrl::BuildPage(int page)
         lineTbl++;
     }
 
+
     grp = g_srDataGrp;
     dataTbl = grp[page].data;
     dataNum = grp[page].dataNum;
+
+
+
+
+
+
+
+
+
+
     lineTbl = m_lineTbl;
     while (dataNum--) {
         lineIndex = dataTbl->y;
@@ -496,9 +641,18 @@ void ccThStaffRollCtrl::BuildPage(int page)
         else if (lineIndex == -2)
             lineIndex = 18;
 
+
+
+
+
+
+
+
         m_lineTbl[lineIndex].SetLink(dataTbl);
+
         dataTbl++;
     }
+
 
     tblNum = 19;
     while (tblNum--) {
@@ -775,12 +929,17 @@ void ccThStaffRollCtrl::_BGOnly()
     m_bgTransparency = t;
 }
 
+#line 1278
 ccThStaffRollLine::ccThStaffRollLine()
 {
     m_y = m_x = 0;
     m_linkRoot = 0;
     m_kanji = new ccKanji;
+
+
+
     SetKt(3);
+
     SetLayer(&sysLayer);
     Init();
     m_setCtrl = 0;
@@ -828,11 +987,16 @@ void ccThStaffRollLine::Draw(const char* str)
     kanji->SetColor(7);
 }
 
+#line 1340
 void ccThStaffRollLine::Init()
 {
+
     m_transparency = 1.0f;
     SetKanjiTransp(m_kanji, 1.0f);
+
+
     ClearLink();
+
     memset(m_viewBuffer, 0, 45);
     memset(m_strBuild, 0, 45);
     memset(m_strStop, 0, 45);
@@ -963,13 +1127,21 @@ void ccThStaffRollLine::Build()
     }
 }
 
+#line 1536
 void ccThStaffRollLine::DrawFix()
 {
     LINKELEMENT_T* link;
     int x;
     int y;
 
+
+
+
+
+
     link = LinkRoot();
+
+
     while (link) {
         x = link->x - 262;
         y = link->y;
@@ -977,8 +1149,11 @@ void ccThStaffRollLine::DrawFix()
         link->kanji.transp = m_transparency;
         link->kanji.Disp(link->convertBuffer, -1, 1.0f, 1.0f);
         link->kanji.SetColor(7);
+
         link = link->Next();
     }
+
+
 }
 
 void ccThStaffRollLine::Except()

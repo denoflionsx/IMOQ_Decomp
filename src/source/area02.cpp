@@ -52,32 +52,42 @@ MOVETEX EA_moveTex02[2] = {
     { 0.0f, 0.0f, 0.0f, 0.01f, "MAT_se1_2wa1" },
 };
 
+#line 77
 EVENTAREA02::EVENTAREA02()
 {
     int i;
     int r;
     int g;
     int b;
+
+
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
     ccDummyPosRotChunk* dmy;
 
+
     ccs = ccStream::GetCCSAdrs("se1_2");
     r = 0x1E;
     g = 0x1E;
     b = 0x1E;
+
+
+
+
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
+
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
-
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
@@ -85,17 +95,21 @@ EVENTAREA02::EVENTAREA02()
     lightNum = 0;
     lgtAnm = 0;
     revAnm = 0;
+
     ChangeBlock(0);
     dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
     dmy->pos[3] = dmy->rot[2];
     worldman->SetStartPos(dmy->pos);
+
     effccs = ccStream::GetCCSAdrs("town_z");
+
     LensFlare[0] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_2", 0), 1);
     LensFlare[1] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_3", 0), 1);
     LensFlare[2] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_4", 0), 1);
     LensFlare[3] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_5", 0), 1);
     LensFlare[4] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
+
     for (i = 0; i < 6; i++) {
         LensFlare[i]->SetRenderState(CCRS_ZENABLE, 0);
         LensFlare[i]->prim = LensFlare[i]->prim & ~0x20U;
@@ -299,16 +313,22 @@ void EVENTAREA02::DrawLensFlare()
     }
 }
 
+#line 395
 void EVENTAREA02::DrawBG()
 {
     int i;
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
+
+
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
+
+
     switch (blk) {
+
     case 0:
         for (i = 0; i < sizeof(EA_moveTex02) / sizeof(MOVETEX); i++) {
             MoveTexture(&EA_moveTex02[i], ccs);
@@ -316,22 +336,32 @@ void EVENTAREA02::DrawBG()
 
         ccLayer::active = worldman->bgLayer[3];
         bg[3]->SetMatrix_PosRotZYX(pos, rot);
+
         bg[3]->Draw();
+
         ccLayer::active = worldman->bgLayer[2];
         bg[2]->SetMatrix_PosRotZYX(pos, rot);
+
         bg[2]->Draw();
+
+
         worldman->SetActiveLayer(3);
         bg[1]->SetMatrix_PosRotZYX(pos, rot);
+
         bg[1]->Draw();
         bg[0]->SetMatrix_PosRotZYX(pos, rot);
+
         bg[0]->Draw();
+
         break;
     case 1:
         ccLayer::active = worldman->bgLayer[0];
         bg[0]->SetMatrix_PosRotZYX(pos, rot);
+
         bg[0]->Draw();
         break;
     }
+
 }
 
 #line 445
@@ -377,8 +407,6 @@ void EVENTAREA02::DrawObj2()
 }
 
 #line 487
-#line 487
-#line 487
 void EVENTAREA02::DrawFloor()
 {
     int i;
@@ -396,6 +424,7 @@ void EVENTAREA02::DrawFloor()
     return;
 }
 
+#line 506
 void EVENTAREA02::Draw()
 {
     int i;
@@ -403,10 +432,21 @@ void EVENTAREA02::Draw()
     DrawBG();
     worldman->SetActiveLayer(2);
     DrawObj2();
+
     worldman->SetActiveLayer(2);
     DrawObj();
+
     sceVu0FVECTOR rot = { 0.0f, 3.14f, -3.14f, 0.0f };
+
+
+
+
     sceVu0FVECTOR pos = { 0.0f, 5400.0f, 0.0f, 0.0f };
+
+
+
+
+
     if (revAnm) {
         revAnm->AnimateForward();
         revAnm->SetMatrix_PosRotZYX(pos, rot);
@@ -415,11 +455,15 @@ void EVENTAREA02::Draw()
 
     worldman->SetActiveLayer(1);
     DrawFloor();
+
+
     worldman->SetActiveLayer(1);
+
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
 
     worldman->SetActiveLayer(3);
     if (blk == 1 && !eventMng->puppetShow) { DrawLensFlare(); }
+
 }

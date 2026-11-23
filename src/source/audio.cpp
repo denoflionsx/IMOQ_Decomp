@@ -227,17 +227,29 @@ void Audio_control::ResetData()
     if (NowNum == -1) NowNum = -1;
 }
 
+#line 237
 void Audio_control::SetData()
 {
     int m;
 
+
+
+
+
+
+
+
+
+
+
     if (WaveNumber) kanji = new ccKanji[Numremit];
-
     if (StrNumber) Strkanji = new ccKanji[Numremit];
-
     Infokanji = new ccKanji[7];
+
     mask = new ccMask(2, 0);
     scrmask = new ccMask(2, 0);
+
+
     if (WaveNumber) {
         for (m = 0; m < Numremit; m++) {
             kanji[m].SetDrawLayer(layer);
@@ -259,17 +271,29 @@ void Audio_control::SetData()
 
     ScrLayer = new ccLayer(0x81, 0);
     ScrLayer->SetFrame(Tmpsize.x, Tmpsize.y, Tmpsize.wid, Tmpsize.hi);
+
     mask->SetDrawLayer(layer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+
     scrmask->SetDrawLayer(ScrLayer);
     scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
 }
 
+#line 291
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {
+
     layer = TempLayer;
     SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
+
     ClearFlg = saveData->clearFlag;
+
+
+
+
+
+
+
 }
 
 void Audio_control::DelData()
@@ -467,24 +491,41 @@ int Audio_control::SelectMode()
     return Mode;
 }
 
+#line 616
 void Audio_control::Strlist()
 {
+
+
     switch (Accesmode) {
+
+
     case 4:
         StartStream();
+
         if (PreviewCount == -1) {
+
             ListMove(listNO, MinMax, StrNumber);
         }
+
+
     case 5:
         SetLength(MinMax, StrNumber);
+
+
         WriteStrList(listNO, MinMax);
         break;
     }
+
+
 }
 
+#line 644
 void Audio_control::StartStream()
 {
+
+
     if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
+
         if (StrNumList[listNO] <= ClearFlg) {
             PreviewCount = 0;
             scFadeDef->EntryFlash3(30, 1, 1, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
@@ -497,8 +538,8 @@ void Audio_control::StartStream()
     }
 
     if (PreviewCount >= 0) PreviewCount++;
-
     if (PreviewCount == 30) Accesmode = 5;
+
 }
 
 void Audio_control::SimplePlayStream(int num)
@@ -531,11 +572,19 @@ void Audio_control::SimplePlayStream(int num)
     ccSys->SetClearColor(bgcol & 0xFFFFFF);
 }
 
+#line 722
 void Audio_control::Wavelist()
 {
+
     ListMove(listNO, MinMax, WaveNumber);
+
+
     SetLength(MinMax, WaveNumber);
+
+
     WriteList();
+
+
     ChangeWeve();
 }
 
@@ -630,11 +679,14 @@ static void BgmRead(void* data)
         tsm->Breath(1);
 }
 
+#line 890
 void Audio_control::DrawBack()
 {
-    if (mask) { mask->SendPacket(); }
 
+    if (mask) { mask->SendPacket(); }
     if (scrmask) { scrmask->SendPacket(); }
+
+
 }
 
 void Audio_control::SetLength(int MinMax, int Number)

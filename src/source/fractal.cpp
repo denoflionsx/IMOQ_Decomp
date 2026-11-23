@@ -425,7 +425,6 @@ void FIREFLY::Draw()
 }
 
 #line 539
-#line 539
 FRACTAL2::FRACTAL2(int len)
 {
     size = len;
@@ -683,20 +682,31 @@ void FIREFLY2::SetBasePosition2(float* b)
     pos[0][3] = 1.0f;
 }
 
+#line 961
 void FIREFLY2::Init(ccStream* c, char* name)
 {
+
+
     ofs[0] = ofs[1] = ofs[2] = 0.0f;
+
     ccs = c;
     life = fieldrand(200) + 220;
+
     eff[0] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF(name, 0), 1);
+
     eff[0]->scaleX = 1.5f;
     eff[0]->scaleY = 1.5f;
+
     strcpy(effname, name);
 }
 
+#line 976
 void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d)
 {
+
+
     ofs[0] = ofs[1] = ofs[2] = 0.0f;
+
     ccs = c;
     life = fieldrand(30) + 60;
     isSpark = 1;
@@ -705,13 +715,19 @@ void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d)
     eff[0] = new ccEff(ccs, name, 1);
     eff[0]->scaleX = 0.75f;
     eff[0]->scaleY = 0.75f;
+
     strcpy(effname, name);
 }
 
+#line 992
 void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d, int l)
 {
+
+
     ofs[0] = ofs[1] = ofs[2] = 0.0f;
+
     speed = 2.0f;
+
     ccs = c;
     life = l;
     isSpark = 1;
@@ -721,6 +737,7 @@ void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d, int l)
     eff[0] = new ccEff(ccs, name, 1);
     eff[0]->scaleX = 1.2f;
     eff[0]->scaleY = 1.2f;
+
     strcpy(effname, name);
 }
 

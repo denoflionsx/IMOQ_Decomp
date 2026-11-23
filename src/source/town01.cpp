@@ -266,13 +266,16 @@ ROOTTOWN01::ROOTTOWN01()
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
 }
 
+#line 305
 ROOTTOWN01::~ROOTTOWN01()
 {
     int i;
 
-    for (i = 0; i < 3; i++) delete waterAnm[i];
 
+
+    for (i = 0; i < 3; i++) delete waterAnm[i];
     delete texChunk;
+
 }
 
 void ROOTTOWN01::DrawBG()
@@ -410,7 +413,6 @@ void ROOTTOWN01::DrawObj2(float* camPos)
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
 
-#line 437
 #line 437
 void ROOTTOWN01::DrawFloor(float* camPos)
 {

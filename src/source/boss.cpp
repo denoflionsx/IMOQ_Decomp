@@ -70,11 +70,20 @@ static void (*bossFunc[16])(ccTscb*) = {
     0,          0,          0,          0,          ccThKyvia01, ccThKyvia02, ccThKyvia03, ccThKyvia04,
 };
 
+#line 1086
 ccTscb* ccBossEntryStart(int bn)
 {
     ccTscb* tscb;
 
+
+
+
+
+
+
+
     ccStartThread(ccThBossEffect, 0x42, 0x800);
+
     tscb = ccStartThread(bossFunc[bn], 0x42, 0x1000);
     tscb->param[0] = 0;
     return tscb;
@@ -91,7 +100,6 @@ ccBossAfterImageManager::ccBossAfterImageManager()
         afterImgs[i].SetManager(this);
 }
 
-#line 1118
 #line 1118
 ccBossAfterImageManager::~ccBossAfterImageManager()
 {
@@ -365,6 +373,7 @@ ccBoss::ccBoss()
     bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
 }
 
+#line 1544
 ccBoss::~ccBoss()
 {
     if (useStageEff) {
@@ -378,8 +387,15 @@ ccBoss::~ccBoss()
         ccIBossEff::cmn_bossCam = 0;
     }
 
+
+
     UnlockPlayer();
+
     ReleaseAfterImage();
+
+
+
+
 }
 
 void ccBoss::Main()
@@ -448,11 +464,13 @@ void ccBoss::Main()
     }
 }
 
+#line 1682
 void ccBoss::Move()
 {
     float spd;
-
     ccTransPosW2P(posP, pos);
+
+
     if (moveSpd != 0.0f) {
         spd = moveSpd;
         posP[0] += spd * sinf(moveDirc);
@@ -460,7 +478,16 @@ void ccBoss::Move()
     }
 
     sceVu0AddVector(posP, posP, moveVector);
+
+
     ccTransPosP2W(pos, posP);
+
+
+
+
+
+
+
     bodyHit.SetHitSW(bodyHitSW);
     if (bodyHitSW) {
         sceVu0CopyVector(bodyHit.pos, pos);
@@ -761,7 +788,6 @@ void ccBoss::ChangeAction(short n, short forbid, int af)
 }
 
 #line 2127
-#line 2127
 void ccBoss::PreDrawAnm()
 {
     anmStatus = anm->AnimateForward();
@@ -999,6 +1025,7 @@ ccBossAfterImageEx* ccBoss::EntryAfterImageAnm(ccAnm* a, float* p, float* d, ENT
     return 0;
 }
 
+#line 2433
 int ccBoss::IsValidArea(float* _posP)
 {
     float mx;
@@ -1006,17 +1033,32 @@ int ccBoss::IsValidArea(float* _posP)
     float x;
     float y;
     sceVu0FVECTOR _pos;
-
     ccTransPosP2W(_pos, _posP);
+
     mx = sAreaSize + centerPos[0] - 500.0f;
     my = sAreaSize + centerPos[1] - 500.0f;
+
     x = fabs(_pos[0]);
     y = fabs(_pos[1]);
+
     if (x < mx && y < my) {
         return 1;
     }
-
     return 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 2468
@@ -1266,7 +1308,6 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
 }
 
 #line 2807
-#line 2807
 void ccBoss::InitBossEffect(int n)
 {
 }
@@ -1303,16 +1344,31 @@ void ccBoss::InitCenterPos()
     ccTransPosW2P(centerPosP, centerPos);
 }
 
+#line 2855
 void ccBoss::LockPlayer(int chatExcept)
 {
     menuForbid = ccMenu->forbid;
+
     lockPlayer = 1;
+
+
+
+
+
+
     bReserveForbidMenu = 1; bReserveForbidChatExcept = chatExcept;
 }
 
+#line 2872
 void ccBoss::UnlockPlayer()
 {
     lockPlayer = 0;
+
+
+
+
+
+
     bReserveForbidMenu = -1;
 }
 
@@ -1326,7 +1382,6 @@ int ccBoss::BeginStageEffect(int rgba, int t0, int t1, int t2)
     return -1;
 }
 
-#line 2896
 #line 2896
 int ccBoss::CheckStageEffect(int id)
 {
@@ -1396,14 +1451,21 @@ void ccBoss::CalcEffectCameraPos(float* tpos, float d, float* p)
     sceVu0FVECTOR offset;
     float tdirc;
 
+
     ccTransPosW2P(tposP, tpos);
+
     tdirc = ccGetDirc(tposP, centerPosP);
+
     ClearVector(offset);
     offset[0] = d;
+
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixZ(mat, mat, -1.5707964f);
     sceVu0RotMatrixZ(mat, mat, tdirc);
     sceVu0ApplyMatrix(offset, mat, offset);
+
+
+
     sceVu0AddVector(p, tposP, offset);
     ccTransPosP2W(p, p);
 }
@@ -1693,7 +1755,6 @@ static inline int ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillPar
     return result;
 }
 
-#line 3487
 #line 3487
 int ccBossSkillDamage(ccBoss* attacker, ccChar* target, int skillID)
 {

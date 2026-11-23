@@ -43,6 +43,7 @@ inline void ccDtMenu::SetDispFlag(short f)
     dispFlag = f;
 }
 
+#line 94
 void ccThDemo(void* data)
 {
     int cnt;
@@ -50,20 +51,33 @@ void ccThDemo(void* data)
     int flg = 0, ExitFlg = 0;
     char str[20] = "";
     ccOpening_Control* open;
-
     tsm = (ccTscb*)data;
     tsm->name = "DEMO";
+
     ccSqStop(0);
+
     open = new ccOpening_Control;
+
+
     open->SetVolCcs();
+
+
+
+
+
     while (!flg) {
         tsm->Breath(1);
         flg = open->PlayBootMemCard();
     }
 
+
+
+
+
     if (!ResetOpFlg) {
         flg = 0;
         ResetOpFlg = 1;
+
         dtMenu->dispFlag = 0;
     }
     else {
@@ -73,16 +87,38 @@ void ccThDemo(void* data)
         ccSqPlay(0);
     }
 
+
+
+
+
     SetDeleteFunc(tsm, ccThDemoDelete, open);
     do {
+
+
+
+
+
+
+
+
         while (!flg) {
+
+
+
+
             flg = open->LogoMain();
             tsm->Breath(1);
             if (flg) dtMenu->SetDispFlag(1);
         }
 
+
+
+
         open->PlayOpeningStream();
+
         flg = 0;
+
+
         while (!flg) {
             tsm->Breath(1);
             flg = cnt = open->Main();
@@ -93,15 +129,18 @@ void ccThDemo(void* data)
             saveData->NewGame(0);
             ExitFlg = 1;
             break;
+
         case 3:
             saveData->LoadGame();
             ExitFlg = 1;
             break;
+
         case 4:
             ccStartEventConvert();
             saveData->ConvGame();
             ExitFlg = 1;
             break;
+
         case 5:
             ccSqStop(0);
             flg = 0;
@@ -109,9 +148,14 @@ void ccThDemo(void* data)
             open->m_LogoAct = 3;
             break;
         }
+
     } while (!ExitFlg);
+
+
     ccSqFade(0, 0, 8, 3);
+
     tsm->Breath(2);
+
     game->ChangeRequest(3, 7);
     for (;;) tsm->Breath(1);
 }

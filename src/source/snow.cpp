@@ -276,18 +276,24 @@ SNOW::SNOW(ccStream* ccs, int tp)
     eff->prim = eff->prim & ~0x20U;
 }
 
+#line 296
 SNOW::SNOW(ccStream* ccs, float* base)
 {
+
     type = 3;
+
+
     range = 15.0f;
     speed = 1.0f;
     cnt = fieldrand(10) + 3;
     life = fieldrand(50) + 10;
+
     sceVu0CopyVector(basePos, base);
     eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_o_spark_s0_", 0), 1);
     eff->scaleX = 0.5f;
     eff->scaleY = 0.5f;
     calcPos3(basePos, pos, direc, range, speed);
+
     eff->prim = eff->prim & ~0x20U;
 }
 
@@ -372,10 +378,14 @@ void SNOW::Move()
     }
 }
 
+#line 391
 void SNOW::Draw()
 {
+
     if (type == 2 || type == 3) {
         if (life <= 31) {
+
+
             eff->transparency = life / 100.0f;
         } else SetTransp(eff, 1.0f);
     }
@@ -511,6 +521,7 @@ void CLOUD::Init(ccStream* ccs, int t)
     SetPos();
 }
 
+#line 556
 void CLOUD::Move()
 {
     sceVu0FVECTOR lp;
@@ -521,13 +532,15 @@ void CLOUD::Move()
 
     rot += rotSpeed;
     if (rot == 360.0f) rot = 0.0f;
-
     eff->rotate = CloudRad(rot);
+
+
     switch (type) {
     case 0:
         pos[0] += speed;
         ccTransPosW2P(lp, pos);
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
+
         if (l > 5000.0f) {
             SetPos();
         }
@@ -541,8 +554,18 @@ void CLOUD::Move()
     case 2:
         pos[0] -= speed;
         pos[1] -= speed;
+
+
+
+
+
+
+
+
+
         ccTransPosW2P(lp, pos);
         ccTransPosP2W(pos, lp);
+
         pos[2] = l = worldman->GetHeight(pos[0], pos[1]);
         if (l < 0.0f) pos[2] = 0.0f;
         break;
@@ -550,6 +573,7 @@ void CLOUD::Move()
         pos[0] += speed;
         ccTransPosW2P(lp, pos);
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
+
         if (l > 3000.0f) {
             SetPos();
         }
@@ -557,7 +581,6 @@ void CLOUD::Move()
     }
 }
 
-#line 614
 #line 614
 void CLOUD::Draw()
 {
@@ -573,17 +596,20 @@ void CLOUD::Draw()
     }
 }
 
+#line 630
 static void calcLeafPos(float* pos, float* direc, float range, float speed)
 {
     float r;
-    sceVu0FVECTOR cp = { 0.0f, 0.0f, 0.0f, 1.0f };
 
+
+    sceVu0FVECTOR cp = { 0.0f, 0.0f, 0.0f, 1.0f };
     pos[0] = fieldrand(100);
     pos[1] = fieldrand(100);
     pos[0] -= 50.0f;
     pos[1] -= 50.0f;
     pos[2] = fieldrand(600) + 400;
     pos[3] = 1.0f;
+
     r = fieldrand((int)range);
     r = (r - range / 2.0f) / 10.0f;
     direc[0] = r;
@@ -594,6 +620,8 @@ static void calcLeafPos(float* pos, float* direc, float range, float speed)
     r = -1.0f * r;
     direc[2] = r * speed;
     direc[3] = 1.0f;
+
+
 }
 
 LEAF::LEAF(ccStream* ccs, float* p)
@@ -613,7 +641,6 @@ LEAF::LEAF(ccStream* ccs, float* p)
     calcLeafPos(pos, direc, range, speed);
 }
 
-#line 681
 #line 681
 LEAF::~LEAF()
 {
@@ -668,11 +695,19 @@ void LEAF::Draw()
 
 }
 
+#line 718
 void LEAF::Move()
 {
+
+
+
+
     sceVu0AddVector(pos, pos, direc);
     pos[3] = 1.0f;
+
     if (pos[2] < 300.0f) {
         calcLeafPos(pos, direc, range, speed);
     }
+
+
 }

@@ -139,7 +139,6 @@ static void ccThBoss06Delete(void* bs)
 }
 
 #line 398
-#line 398
 static void ccBoss06BlurParamFuncCB(float* s, float*, unsigned int* abgr)
 {
     float rot = g_sinRot;
@@ -240,12 +239,22 @@ ccBoss06::~ccBoss06()
     delete anmBall;
 }
 
+#line 720
 void ccBoss06::SetPatternMode(int m)
 {
+
+
+
+
+
+
+
     int* tbl[4] = { boss06NormalActTbl, boss06SuperActTbl, boss06ExpertActTbl, boss6EpitaphActTbl };
 
     SetPatternTbl(tbl[m]);
     m_patMode = m;
+
+
     patIndex = ExecPatternIndex(tbl[m], 0);
 }
 
@@ -373,13 +382,25 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 
+#line 920
 void ccBoss06::Main()
 {
     ccBoss::Main();
     condition.hold = 0;
+
+
     if ((lockPlayer || m_bEraseTarget) && !CheckEpitaph() && ((ccBossParam*)personality)->PPcount > 0) {
         ((ccBossParam*)personality)->PPcount++;
     }
+
+
+
+
+
+
+
+
+
 }
 
 #line 940
@@ -619,9 +640,11 @@ void ccBoss06::OnThinkDamage()
     m_stopCounter = stopCounter;
 }
 
+#line 1269
 void ccBoss06::OnThinkChase()
 {
     int cnt = actCount++;
+
 
     if ((cnt & 3) == 0) {
         SetBlendTypeAfterImage(1);
@@ -630,20 +653,30 @@ void ccBoss06::OnThinkChase()
         if (cnt == 1) { ccSeOn3D(0xE0, pos); }
     }
 
+
     switch (actProccess) {
+
+
     case 0:
         targetChar = SelectTarget(4, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             return;
         }
-
         CalcTargetInfo();
+
+
         EraseCmndTarget();
+
+
         moveDirc = targetDirc;
         moveSpd = 100.0f;
+
         actProccess++;
+
         break;
+
+
     case 1:
         if (targetDist < 300.0f || cnt > 300) {
             EntryCmndTarget();
@@ -652,6 +685,16 @@ void ccBoss06::OnThinkChase()
         }
         break;
     }
+
+
+
+
+
+
+
+
+
+
 
     dirc[2] = moveDirc;
 }
@@ -778,13 +821,17 @@ void ccBoss06::OnThinkEscape()
     dirc[2] = moveDirc;
 }
 
+#line 1494
 void ccBoss06::OnThinkTransfer()
 {
     float t;
 
     switch (actProccess) {
+
     case 0:
         EraseCmndTarget();
+
+
         if (bossBlur) {
             m_orgBlurParamFunc = bossBlur->m_func;
             SetBlurFunc(bossBlur, ccBoss06BlurParamFuncCB);
@@ -792,23 +839,33 @@ void ccBoss06::OnThinkTransfer()
         }
 
         actProccess++;
+
         break;
+
+
     case 1:
         t = GetSetTransparency();
         t -= 0.011111111f;
         if (t < 0.0f) {
             t = 0.0f;
+
+
             sceVu0CopyVector(pos, m_transferPos);
+
             actProccess++;
         }
-
         setTransparency = transparency = t;
+
         break;
+
+
     case 2:
         t = GetSetTransparency();
         t += 0.06666667f;
         if (t > 1.0f) {
             t = 1.0f;
+
+
             if (bossBlur)
                 bossBlur->Disable();
             else {
@@ -818,38 +875,44 @@ void ccBoss06::OnThinkTransfer()
 
             actProccess++;
         }
-
         setTransparency = transparency = t;
+
         break;
+
     case 3:
         if (bossBlur && bossBlur->m_exit) {
             EntryCmndTarget();
             ChangeAction(0, 1, 0);
             SetBlurFunc(bossBlur, m_orgBlurParamFunc);
             bossBlur->Enable();
+
             sceVu0CopyVector(m_transferPos, centerPos);
         }
         break;
     }
-
     ccSetDirc(&dirc[2], targetDirc, 0x100);
 }
 
 void ccBoss06::OnThinkBackDash()
 {
     if (actCount++ == 0) {
+
+
         EraseCmndTarget();
         SpdUp(150.0f, 150.0f);
+
+
         if (!IsValidArea(posP)) {
             sceVu0FVECTOR cr;
-
             cameraGetRot(cr, camID);
             moveDirc = 3.1415927f + cr[2];
             if (moveDirc < -3.1415927f) moveDirc += 6.2831855f;
             else if (moveDirc > 3.1415927f) moveDirc -= 6.2831855f;
         }
+
     }
     else {
+
         if (!IsValidArea(posP)) {
             EntryCmndTarget();
             moveSpd = 0.0f;
@@ -858,23 +921,29 @@ void ccBoss06::OnThinkBackDash()
             return;
         }
 
+
         if (actCount % 10 == 0) {
             sceVu0FVECTOR cr;
             sceVu0FVECTOR v;
 
             cameraGetRot(cr, camID);
+
             if (actProccess) moveDirc = 1.0471976f + cr[2];
             else moveDirc = cr[2] - 1.0471976f;
-
             actProccess ^= 1;
+
             if (moveDirc < -3.1415927f) moveDirc += 6.2831855f;
             else if (moveDirc > 3.1415927f) moveDirc -= 6.2831855f;
+
+
 
             ClearVector(v);
             v[0] = 3.0f * cosf(moveDirc);
             v[1] = 3.0f * sinf(moveDirc);
             effSmoke(pos, v, 8.0f, 60, 0x72, 0x200, 0x20);
         }
+
+
 
         if (actCount > 30) {
             EntryCmndTarget();
@@ -1211,16 +1280,23 @@ void ccBoss06::OnThinkEyeLaser()
     }
 }
 
+#line 2104
 void ccBoss06::OnThinkDead()
 {
     switch (actProccess) {
+
     case 0:
         ccDeleteCmnd(this);
         m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
         actProccess++;
+
         break;
+
     case 1:
         if (!IsBossEffEnabled(m_effDead)) {
+
+
+
             OnExit();
         }
         break;
@@ -1229,10 +1305,21 @@ void ccBoss06::OnThinkDead()
 
 void ccBoss06::OnThinkDrain()
 {
+
     cheatHP = 0;
+
+
+
+
+
+
     HP = 6000;
     maxHP = 6000;
+
+
     SetPatternMode(3);
+
+
     ChangeAction(12, 3, 1);
     moveSpd = 0.0f;
 }

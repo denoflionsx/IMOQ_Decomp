@@ -101,6 +101,7 @@ int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
 }
 
 // In quadwords
+#line 150
 unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h)
 {
     unsigned int bsize;
@@ -108,6 +109,13 @@ unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned sho
     switch (psm) {
     default:
         bsize = 32;
+
+
+
+
+
+
+
         break;
     case PSMCT16:
     case PSMCT16S:
@@ -125,16 +133,28 @@ unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned sho
         bsize = 4;
         break;
     }
-
     return (w * h * bsize + 127) >> 7;
 }
 
 // Buffer width in 64-pixel units
+#line 190
 unsigned short ccGetTexTransW(unsigned char psm, unsigned short w)
 {
     switch (psm) {
+
+
+
+
+
+
+
+
+
+
+
     default:
         return (w + 63) >> 6;
+
     case PSMT8:
     case PSMT4:
         return ((w + 127) >> 7) * 2;

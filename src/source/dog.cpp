@@ -99,45 +99,79 @@ ccChar* ccEntryDog(ccEntry* ent)
     return inu;
 }
 
+#line 132
 ccDog::ccDog(ccEntry* ent)
 {
     ccEntryParam* lep;
     int npcNum;
     ccDummyPosChunk* dmy;
 
+
     inuNum++;
+
+
+
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
+
+
+
     sceVu0CopyVector(pos, lep->pos);
     sceVu0CopyVector(dirc, lep->dirc);
+
     affectFunc = dogAction;
+
+
+
     npcNum = lep->id;
+
+
+
     SetBaseParam(ccGetNpcParam(npcNum));
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 65.0f;
     bodyHit.height = 120.0f;
     bodyHit.type = 2;
     bodyHit.mask2 = 0x40000001;
     bodyHit.HitEnable();
+
+
     anmTbl = inuAnmTbl;
+
+
+
     ccsc = ent->ccsc;
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+
+
+
+
+
     anm = new ccAnm;
+
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
     NoteFunc(anm) = inuCheckNote;
+
     actNum = actNumOld = 3;
     actChange = -1;
     actProcess = 0;
     bodyHitFlag = 0;
     bodyHitCnt = 0;
     actCnt = 0;
+
+
     markPos = markPosTbl[lep->param[0]];
     markPosRes = markPos;
     markPosOld = markPos;
     markPos++;
+
     dmy = GetMarker(*markPos);
     sceVu0CopyVector(nextPos, dmy->pos);
     dirc[2] = ccGetDirc(pos, nextPos);
+
+
 }
 
 unsigned char ccDog::main()
@@ -416,6 +450,7 @@ static void inuCheckNote(ccAnmNote* note)
     }
 }
 
+#line 531
 void ccDog::effect()
 {
     int c;
@@ -441,4 +476,33 @@ void ccDog::effect()
     s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, 3.0f, 10, c, 0x200, 0x20);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

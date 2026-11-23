@@ -26,8 +26,11 @@ static ulong latticeAttributeColorTable[8][2] = {
     LATTICE_RGBA(0xF0, 0x00, 0xF0, 0x80),
 };
 
+#line 87
 ccLattice::ccLattice(int n, int c)
 {
+
+
     Init(n, c);
 }
 
@@ -38,6 +41,7 @@ ccLattice::~ccLattice()
     if (packetTop) { delete packetTop; }
 }
 
+#line 106
 void ccLattice::Init(int n, int c)
 {
     int i;
@@ -55,13 +59,19 @@ void ccLattice::Init(int n, int c)
     alpha = 0x30;
     head = 0;
     tail = 0;
+
+
     iNum = 0;
     iFlag = 0;
+
     cFlag = 0;
+
     colorTbl = (u_long128*)latticeAttributeColorTable[color];
     packetTop = 0;
+
     for (i = 0; i < maxX; i++) {
         vertex[i].cnt = 0;
+
         for (j = 0; j < maxY; j++) {
             vertex[i].calcFlag[j] = 0;
         }
@@ -182,39 +192,80 @@ inline void AddSort(float z, ccQW* pack)
     ccLayer::active->sort.Add(z, (_sceDmaTag*)pack, (_sceDmaTag*)pack);
 }
 
+#line 288
 void ccLattice::SendPacket()
 {
     ccQW* pack;
     unsigned int qwc;
     ccLayer* alp;
 
+
+
     if (iFlag) {
+
+
         if (num >= 2) {
+
             pack = &packetTop[packetSize * flip];
             qwc = ((num * 4 + 6) * sizeof(ccQW) + 15) >> 4;
+
+
             pack[0].ul128 = 0;
             pack[0].ul64[0] = qwc - 1 + 0x20000000;
+
+
             pack[0].ui32[2] = 0x11000000;
             pack[0].ui32[3] = (num * 4 + 5) | 0x50000000;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             pack[1].ul64[0] = latticeGIFtag11[0];
             pack[1].ul64[1] = latticeGIFtag11[1];
+
+
             pack[2].ul64[0] = 0x73001;
+
             pack[2].ul64[1] = 0x47;
+
+
             pack[3].ul64[0] = ccSys->zbuf_1;
             pack[3].ul64[1] = 0x4E;
+
+
             pack[4].ul64[0] = latticeGIFtag2[0];
             pack[4].ul64[1] = latticeGIFtag2[1];
+
+
             pack[5].ul64[0] = latticeGIFtag3[0];
             pack[5].ul64[1] = latticeGIFtag3[1];
             pack[5].ui32[0] |= num;
+
+
+
             sortZ /= 2.0f * num;
+
             alp = ccLayer::GetActive();
+
+
             worldman->SetActiveLayer(3);
             AddSort(sortZ, pack);
+
             ccLayer::active = alp;
         }
     }
-
     nFlag = 0;
     num = 0;
     sortZ = 0.0f;
@@ -230,6 +281,7 @@ void ccLattice::SetPos(float* pos, int number)
     if (nFlag) { sceVu0CopyVector(vertex[tail].pos[number], pos); }
 }
 
+#line 382
 void ccLattice::NextVertex()
 {
     int n;
@@ -237,15 +289,16 @@ void ccLattice::NextVertex()
     if (head == tail) nFlag = 1;
 
     if (--head < 0) head = maxX - 1;
-
     if (head == tail) {
         if (--tail < 0) tail = maxX - 1;
     }
-
     vertex[head].cnt = 6;
+
+
     if (!iFlag) {
         if ((n = ++iNum) >= 16) iFlag = 1;
     }
+
 }
 
 // Allocates the double-buffered packet area for the whole lattice

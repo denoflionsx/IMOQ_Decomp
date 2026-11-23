@@ -209,11 +209,14 @@ char* epitaphStrM3[2] = {
 void ccPuccigusoStart(int num);
 static void ccEpitaphMsg(char** estr0, int mn);
 
+#line 34
 int ccCheckItemUseful(int ca, int id)
 {
     int ret;
 
     ret = 0;
+
+
     switch (ca) {
     case 10:
         ret = 1;
@@ -238,6 +241,10 @@ int ccCheckItemUseful(int ca, int id)
         break;
     case 15:
         switch (id) {
+
+
+
+
         case 0x2A:
         case 0x2B:
         case 0x2C:
@@ -256,6 +263,7 @@ int ccCheckItemUseful(int ca, int id)
         case 0x122:
             ret = 2;
             break;
+
         case 0x111:
         case 0x112:
         case 0x113:
@@ -269,7 +277,6 @@ int ccCheckItemUseful(int ca, int id)
         }
         break;
     }
-
     return ret;
 }
 

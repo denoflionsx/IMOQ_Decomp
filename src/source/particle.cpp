@@ -431,8 +431,11 @@ void ccThParticle(void* data)
     }
 }
 
+#line 486
 void ccThParticleDelete(void*)
 {
+
+
     delete particleSystem;
     particleSystem = 0;
 }
@@ -458,103 +461,186 @@ void ccParticleHitMark(float* pos)
     ccParticleCtrlAddGenerator(gp);
 }
 
+#line 516
 void ccParticleHeal(ccChar* target, int)
 {
     ccParticleGenerator* gp;
 
+
+
+
+
+
+
+
+
     CreateParticleGenerator(gp, &particleGeneratorTbl[2]);
+
     gp->SyncPos(PosOf(target));
     ccParticleCtrlAddGenerator(gp);
+
+
+
+
+
+
+
+
+
 }
 
+#line 584
 void ccParticleCritical(ccChar* target)
 {
     ccParticleGenerator* gp;
     ccEffect* eff;
     sceVu0FVECTOR pos;
 
+
+
     ZeroVector(pos);
     pos[2] = 0.5f * target->base->height;
+
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[59], 0, 0, 0, 0);
+
     gp->SyncPos(PosOf(target));
     sceVu0CopyVector(gp->offset, pos);
     ccParticleCtrlAddGenerator(gp);
+
+
     eff = ccNewEffect(0x97);
+
     if (eff) {
+
         sceVu0CopyVector(pos, target->pos);
+
         pos[2] += 0.5f * target->base->height;
         sceVu0CopyVector(eff->offset, pos);
+
         eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
+
+
         static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
+
+
         eff->layer = effSBL;
     }
 
+
     sceVu0CopyVector(pos, target->pos);
     if (checkCameraShakeRange(pos)) {
+
+
         cameraShake(0, 2, 2, 0);
     }
 }
 
+#line 634
 void ccParticleDying(ccChar* target)
 {
     ccParticleGenerator* gp;
     ccEffect* eff;
     sceVu0FVECTOR pos;
 
+
     ZeroVector(pos);
     pos[2] = 15.0f + target->base->height;
+
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[60], 0, 0, 0, 0);
+
     gp->SyncPos(PosOf(target));
     sceVu0CopyVector(gp->offset, pos);
     ccParticleCtrlAddGenerator(gp);
+
+
     ZeroVector(pos);
     pos[2] = 0.5f * target->base->height;
+
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[206], 0, 0, 0, 0);
+
     gp->SyncPos(PosOf(target));
     sceVu0CopyVector(gp->offset, pos);
     ccParticleCtrlAddGenerator(gp);
+
+
     eff = ccNewEffect(0x96);
+
     if (eff) {
+
         sceVu0CopyVector(pos, target->pos);
+
         pos[2] += 0.5f * target->base->height;
         sceVu0CopyVector(eff->offset, pos);
+
         eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
+
+
         static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
+
+
         eff->layer = effSBL;
     }
+
 }
 
+#line 688
 void ccParticleNoDamage(ccChar* target)
 {
     ccParticleGenerator* gp;
     ccEffect* eff;
     sceVu0FVECTOR pos;
 
+
     ZeroVector(pos);
     pos[2] = 15.0f + target->base->height;
+
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[207], 0, 0, 0, 0);
+
     gp->SyncPos(PosOf(target));
     sceVu0CopyVector(gp->offset, pos);
     ccParticleCtrlAddGenerator(gp);
+
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[208], 0, 0, 0, 0);
+
     gp->SyncPos(PosOf(target));
     sceVu0CopyVector(gp->offset, pos);
     ccParticleCtrlAddGenerator(gp);
+
+
     eff = ccNewEffect(0x98);
+
     if (eff) {
+
         sceVu0CopyVector(pos, target->pos);
+
         pos[2] += 0.5f * target->base->height;
         sceVu0CopyVector(eff->offset, pos);
+
         eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
+
+
         static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
+
+
         eff->layer = effSBL;
     }
+
 }
 
 // Critical-hit sparks, tinted by target attribute
@@ -1212,18 +1298,18 @@ void* ccParticleGenerator::Generate()
     return pp;
 }
 
+#line 1945
 void ccParticleGenerator::Main()
 {
     int a;
     int b;
-
     if (strEffectStopFlag && strFlag) {
         return;
     }
-
     if (gSyncFlag && syncRot) {
         sceVu0CopyVector(rot, (float*)syncRot);
     }
+
 
     if (syncPosType) {
         if (gSyncFlag && syncPos) {
@@ -1236,6 +1322,7 @@ void ccParticleGenerator::Main()
         pos[3] = 1.0f;
     }
 
+
     if (syncPosType2) {
         if (gSyncFlag && syncPos2) {
             sceVu0AddVector(pos2, offset2, ((ccDummyPosRotChunk*)syncPos2)->pos);
@@ -1247,21 +1334,70 @@ void ccParticleGenerator::Main()
         pos2[3] = 1.0f;
     }
 
+
+
+
+
+
+
+
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrix(mat, mat, rot);
+
+
     if (pauseFlag) {
         return;
     }
 
     if (killFlag > 1 || (syncSW && !*syncSW) || (gLife != -1 && gAge >= gLife)) {
+
+
+
+
+
+
+
+
+
+
+
         if (killFlag < 2) ParticleKill();
 
+
+
+
         if (pCnt <= 0) endFlag = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
     else {
+
+
+
+
+
+
+
+
         a = gRateCnt;
         gRateCnt += gRate;
         b = gRateCnt;
+
+
         switch (param->gType) {
         case 0:
             if (a != b) {
@@ -1269,34 +1405,62 @@ void ccParticleGenerator::Main()
                 for (a = 0; a < b; a++) Generate();
             }
             break;
+
         case 1:
             Generate();
             break;
+
         case 2:
             if (pNum == 0) {
                 for (a = 0; a < param->pGenRate; a++) Generate();
             }
             break;
         }
+
     }
+
 
     if (param->gLife != -1) {
         if (gAge >= 0) gAge++;
     }
 }
 
+#line 2090
 void ccParticleGenerator::ParticleKill()
 {
+
+
+
     if (ccCheckParticleGenerator(this)) {
         killFlag = 2;
     }
+
+
+
+
+
+
+
 }
 
+#line 2108
 void ccParticleGenerator::ParticleDelete()
 {
+
+
+
     if (ccCheckParticleGenerator(this)) {
         killFlag = 3;
     }
+
+
+
+
+
+
+
+
+
 }
 
 static inline char ParticleStyle(int t)
@@ -2043,7 +2207,6 @@ void ccParticle::MainStr()
 }
 
 #line 3200
-#line 3200
 ccParticleCtrl::ccParticleCtrl(int n)
 {
 
@@ -2088,6 +2251,7 @@ void ccParticleCtrl::InitParticleCtrl(int sw)
     }
 }
 
+#line 3252
 void ccParticleCtrl::FreeParticleCtrl()
 {
     int i;
@@ -2095,13 +2259,17 @@ void ccParticleCtrl::FreeParticleCtrl()
     ccParticleGenerator* gp;
     ccParticleGenerator* gpNext;
 
+
+
     gp = gTop;
     while (gp) {
         gpNext = gp->next;
+
         DelGenerator(gp);
         delete gp;
         gp = gpNext;
     }
+
 
     p2 = pWork;
     for (i = 0; i < pMax; i++, p2++) {
@@ -2111,9 +2279,11 @@ void ccParticleCtrl::FreeParticleCtrl()
                 case 0:
                     delete p2->pChar;
                     break;
+
                 case 1:
                     delete (ccClump*)p2->pChar;
                     break;
+
                 case 2:
                     delete (ccAnm*)p2->pChar;
                     break;
@@ -2151,8 +2321,6 @@ ccParticle* ccParticleCtrl::GenerateParticle()
 #pragma dont_inline on
 
 #line 3358
-#line 3358
-#line 3358
 void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
 {
     ccParticleGenerator* gp;
@@ -2177,6 +2345,7 @@ void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
 
 #pragma dont_inline off
 
+#line 3399
 void ccParticleCtrl::Main()
 {
     int i;
@@ -2185,38 +2354,212 @@ void ccParticleCtrl::Main()
     ccParticle* p2;
     ccLayer* alp;
 
+
+
+
+
+
     gp = gTop;
+
+
+
     while (gp) {
         gp->Main();
         gpNext = gp->next;
         if (gp->endFlag) {
+
             DelGenerator(gp);
             delete gp;
         }
 
+
+
+
         gp = gpNext;
     }
 
+
+
+
+
     alp = ccLayer::GetActive();
+
+
     p2 = pWork;
     for (i = 0; i < pMax; i++, p2++) {
         if (p2->texID != -1) {
+
+
             if (p2->layer) ccLayer::active = p2->layer;
             else ccLayer::active = worldman->effLayer;
 
+
             if (p2->strFlag) p2->MainStr();
             else p2->Main();
-
             // Finished this frame
             if (p2->texID == -1) {
-                if (p2->gene) p2->gene->pCnt--;
 
+                if (p2->gene) p2->gene->pCnt--;
                 pNum--;
             }
         }
     }
 
+
     ccLayer::active = alp;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Pass -1 to keep the generator's texture
@@ -2570,6 +2913,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
 }
 
 // Fade out if now is 0, remove at once if -1
+#line 4136
 ccConditionEffect::~ccConditionEffect()
 {
     int i;
@@ -2579,29 +2923,42 @@ ccConditionEffect::~ccConditionEffect()
         if (gene[i]) {
             if (now == 0) { gene[i]->ParticleKill(); }
             else if (now == -1) { gene[i]->ParticleDelete(); }
-
             gene[i] = 0;
         }
     }
 
     if (eff) {
         ep = (ccEffect*)eff;
+
+
+
         if (effSN == ep->sn) {
             ep->endFlag = 1;
         }
+
+
+
+
     }
 }
 
+#line 4166
 ccConditionEffect* setConditionEffect(ccChar* cp)
 {
     ccConditionEffect* ep;
 
+
+
     ep = new ccConditionEffect(cp, cp->GetConditionNum());
     return ep;
+
 }
 
+#line 4179
 void killConditionEffect(ccConditionEffect* ep)
 {
+
+
     if (ep) {
         ep->now = 0;
         delete ep;
@@ -2686,27 +3043,42 @@ void startParticleEffect2(sceVu0FVECTOR* s, sceVu0FVECTOR* e, int num, int* sw)
     }
 }
 
+#line 4280
 void startParticleGenerator(ccParticleGenerator* gp)
 {
+
+
     ccParticleCtrlAddGenerator(gp);
 }
 
+#line 4288
 ccParticle* ccParticleSetup(int t, float* p, int life, int pat, ccParticleGenerator* gp)
 {
+
+
+
     ccParticle* pp = ccParticleCtrlGenerateParticle();
 
+
     if (pp) {
+
         pp->Setup(gp, t, pat, 1);
+
+
         sceVu0CopyVector(pp->pos, p);
+
+
         pp->lifeTime = life;
+
+
         ccParticleCtrlParticleCountUp();
         p2Num++;
     }
 
+
     return pp;
 }
 
-#line 4337
 #line 4337
 void* ccParticleAdrs(int t)
 {
@@ -2737,11 +3109,15 @@ void ccParticleCtrlParticleCountUp()
     }
 }
 
+#line 4377
 ccParticle* ccParticleCtrlGenerateParticle()
 {
     ccParticle* result;
 
+
+
     if (particleThreadStrFlag) {
+
         result = particleSystemStr->GenerateParticle();
     }
     else {
@@ -2751,7 +3127,6 @@ ccParticle* ccParticleCtrlGenerateParticle()
     return result;
 }
 
-#line 4396
 #line 4396
 int ccCheckParticleGenerator(ccParticleGenerator* gp)
 {

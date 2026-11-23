@@ -67,6 +67,7 @@ static void SetSysView(ccLayer* layer, ccCam* c)
 }
 
 #pragma opt_propagation off
+#line 149
 void ccThCamera(void* data)
 {
     int i;
@@ -75,10 +76,15 @@ void ccThCamera(void* data)
 
     tsm = (ccTscb*)data;
     tsm->name = "CAMERA";
+
     tcam.cptr = new ccCam;
     changeCamera(1);
+
+
     camResetFlag = 0;
     camTypeLock = 0;
+
+
     for (i = 0; i < 8; i++) {
         sfList[(int)i].power = -1; // FAKEMATCH
         sfList[i].cycle = 0;
@@ -88,22 +94,117 @@ void ccThCamera(void* data)
 
     vibrateForce = 0.0f;
     *(u_long128*)vibrateOffset = 0;
+
+
     tcam.cptr->viewRange = 45.0f;
+
+
+
+
+
+
+
+
+
+
+
+
+
     area = game->GetArea(); // never read
     cameraInit(0);
+
+
+
     tcam.resetFlag = 0;
     bcam = ecam = tcam;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     SetDeleteFunc(tsm, ccThCameraDelete, 0);
     while (1) {
+
         tsm->Breath(1);
         cameraMain();
     }
 }
 #pragma opt_propagation reset
 
+#line 270
 void ccThCameraDelete(void*)
 {
+
     delete tcam.cptr;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #pragma global_optimizer off
@@ -306,7 +407,6 @@ void setCameraCtrlType(int n)
 }
 
 #line 765
-#line 765
 int checkCameraCtrlType()
 {
     return cameraControlType;
@@ -429,11 +529,125 @@ void changeCamera(int id)
     activeCamPtr = cameraList[id];
 }
 
+#line 908
 void cameraSetManual(float* target)
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (camID == 1 && activeCamPtr->type == 3) {
         cameraPosCalc(target, &tcam);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 static void avoidObstacle(float* np, float* tp, float* cp, CAMERA* cam);
@@ -768,6 +982,7 @@ static inline void SetCamAngle(CAMERA* c, float dist, short d0, short d1)
     c->dist = dist;
 }
 
+#line 1924
 void cameraParamChange(float* view, float* pos)
 {
     sceVu0FVECTOR temp;
@@ -778,11 +993,14 @@ void cameraParamChange(float* view, float* pos)
     sceVu0SubVector(temp, view, pos);
     temp[3] = 1.0f;
     dist = sqrtf(sceVu0InnerProduct(temp, temp));
+
+
     deg1 = temp[2];
     temp[2] = 0.0f;
     deg0 = sqrtf(sceVu0InnerProduct(temp, temp));
     deg1 = atan2f(deg0, -1.0f * deg1);
     deg0 = atan2f(temp[0], temp[1]);
+
     SetCamAngle(activeCamPtr, dist, RAD2DEG(deg0), RAD2DEG(deg1) - 0x4000);
 }
 
@@ -954,7 +1172,6 @@ float checkCameraDistModValue()
 }
 
 #line 2296
-#line 2296
 void cameraSoftReset()
 {
     sceVu0FVECTOR t;
@@ -963,28 +1180,36 @@ void cameraSoftReset()
     cameraSoftResetParam(RAD2DEG(t[2]), 0x5E8, camResetDist);
 }
 
+#line 2307
 void cameraSoftResetParam(short dz, short dx, float dist)
 {
     CAMERA* cp;
     float dd;
     float df;
 
+
     if (dist == -1.0f) dist = camResetDist;
 
-    if (dist < 280.0f) dist = 280.0f;
 
+    if (dist < 280.0f) dist = 280.0f;
     if (dist > 1950.0f) dist = 1950.0f;
 
+
     if (camCtrlType) {
+
+
         dx = 0x5E8;
+
     }
     else {
+
         if (dx < 0x7FFF && dx > 0x1FFF) dx = 0x1FFF;
 
         df = 1950.0f;
         df = (df - dist) / 1670.0f;
         if (dx < (dd = 896.0f - 896.0f * df)) dx = dd;
     }
+
 
     cp = &tcam;
     tcam.rot[2] = DEG2RAD(dz);

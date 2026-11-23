@@ -82,6 +82,7 @@ void ccThBoss02(ccTscb* tscb)
         tscb->Breath(1);
 }
 
+#line 336
 ccBoss02::ccBoss02()
 {
     int i;
@@ -89,7 +90,6 @@ ccBoss02::ccBoss02()
     int Num;
     ccBoss02Slave* slv;
     ccDummyPosChunk* dmy;
-
     ActionStartFlg = 0.0f;
     m = 0.0f;
     PosB = 0.0f;
@@ -114,22 +114,36 @@ ccBoss02::ccBoss02()
     PatEndFlg = 1;
     ExSpinBackFlg = 0;
     EscapeActCou = 0;
+
     DmgWait = 500;
     Dmgtime = 600;
     DmgCount = maxHP;
     BackStepDist = 0;
     NowMode = 0;
     LockTargetFlg = 2;
+
     ClearVector(InitVector);
     targetPOS = &InitVector;
+
     THIS = this;
+
+
+
     MAXRangeX = 2200.0f;
     MAXRangeY = 2200.0f;
+
     Num = 0;
     PAT_NUM = 150;
+
+
+
+
+
     PatEndMode[0] = -1;
     PatEndMode[1] = -1;
     PatEndMode[2] = -1;
+
+
     for (i = 0; i < PAT_NUM; i++) {
         if (Pattern[i] == 29) {
             PatEndMode[Num] = i;
@@ -137,80 +151,170 @@ ccBoss02::ccBoss02()
         }
     }
 
+
+
     SetBaseParam(ccGetBossParam(1), &param);
+
+
     cheatHP = 1;
+
     actAnmTbl = boss02AnmTbl;
+
+
     OffExit();
+
     OnDraw();
+
     OnBodyHit();
+
     OnCheatHP();
+
+
+
     CopyPosOf(pos, (ccChar*)plw.pw);
     CopyDircOf(dirc, (ccChar*)plw.pw);
     pos[1] += 1500.0f;
     pos[2] += 20.0f;
     Hipos = pos[2];
+
+
+
     InitBossCamera(200.0f, 900.0f);
+
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(1);
+
+
     ccsc = ccStream::GetCCSAdrs("x21");
+
+
+
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex21nut0", 0);
     ChangeAction(0, 0, 4);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     t.color = 0x187500;
+
     t.colorAlpha = 30.0f;
     t.colorSpd = 0.0f;
     t.maxFrame = 80.0f;
     t.transparency = 0.5f;
     t.transSpd = -0.02f;
+
+
+
+
     InitBossEffect(30);
+
     InitAfterImage(anm, 40);
+
     InitStageEffect();
+
+
     DefaultARGB = 0x30808080;
     ExARGB = 0x60808080;
+
     bossBlur = &_g_bossEffManager->m_blur;
     bossBlur->Enable();
     bossBlur->m_abgr = DefaultARGB;
     bossBlur->SetScale(1.01f);
     bossBlur->SetRot(0.02f);
+
+
+
     ClearVector(QuakeVector);
+
+
     QuakeVector[0] = 5.0f;
     QuakeVector[1] = 5.0f;
     QuakeVector[2] = 5.0f;
+
+
     anmw = new ccAnm;
     anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+
+
+
+
     slaveNum[0] = 3;
     slaveCtrl[0] = new ccBoss02Slave[3];
     slv = (ccBoss02Slave*)slaveCtrl[0];
+
+
+
+
+
+
+
+
     for (i = 0; i < 3; i++) {
         slv->SetMaster(this, i);
         slv->MyNo = i;
         slv++;
     }
 
+
+
     dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_center01", 0);
     sceVu0CopyVector(vecCenter, dmy->pos);
     ccTransPosW2P(vecCenterP, vecCenter);
+
+
+
     bparam = BossParamOf(this);
+
+
+
     bdata = ccGetBossParam(1);
+
+
+
     ccEntryCmnd(this);
 }
 
+#line 546
 ccBoss02::~ccBoss02()
 {
+
+
     delete clump;
+
+
     delete anm;
     delete anmw;
     delete[] (ccBoss02Slave*)slaveCtrl[0];
+
+
+
+
+
 }
 
+#line 566
 void ccBoss02::Move()
 {
     float spd;
-
     ccTransPosW2P(posP, pos);
+
+
     if (moveSpd != 0.0f) {
         spd = moveSpd;
         posP[0] += spd * sinf(moveDirc);
@@ -218,7 +322,16 @@ void ccBoss02::Move()
     }
 
     sceVu0AddVector(posP, posP, moveVector);
+
+
     ccTransPosP2W(pos, posP);
+
+
+
+
+
+
+
     bodyHit.SetHitSW(bodyHitSW);
     if (bodyHitSW) {
         sceVu0CopyVector(bodyHit.pos, pos);
@@ -1796,34 +1909,55 @@ retry:
     return target;
 }
 
+#line 2907
 void ccBoss02::ParticularCount()
 {
     switch (MoveFlg) {
+
+
     case 4:
         cou += 2;
+
+
+
+
+
+
         return;
+
     case 5:
         cou++;
+
+
+
+
+
+
+
         return;
     case 14:
     case 15:
         cou++;
         return;
     }
+
+
 }
 
+#line 2945
 void ccBoss02::SetCameraEyes()
 {
     float Yrot;
+
 
     cameraGetRot(CamRot, camID);
     Yrot = CamRot[2];
     Yrot += 3.1415927f;
     if (!(Yrot <= 3.1415927f)) { Yrot -= 6.2831855f; }
-
     if (Yrot < -3.1415927f) { Yrot += 6.2831855f; }
-
     ccSetDirc(&dirc[2], Yrot, 256);
+
+
 }
 
 void ccBoss02::CharALLHold()
@@ -1859,7 +1993,6 @@ void ccBoss02::CharRangeHold()
     }
 }
 
-#line 2978
 #line 2978
 void ccBoss02::LockTarget()
 {
@@ -2475,25 +2608,39 @@ ccBoss02Slave::ccBoss02Slave()
     QuakeVector[2] = 14.0f;
 }
 
+#line 3968
 void ccBoss02Slave::SetMonster(int ID)
 {
     switch (ID) {
+
+
     case 0:
         actAnmTbl = Mon1;
         anm->SetAnm(ccsc, Mon1[0], 0);
+
         Mirror->SetStream(ccsc, ID);
+
         break;
+
+
     case 1:
         actAnmTbl = Mon2;
         anm->SetAnm(ccsc, Mon2[0], 0);
+
         Mirror->SetStream(ccsc, ID);
+
         break;
+
+
     case 2:
         actAnmTbl = Mon3;
         anm->SetAnm(ccsc, Mon3[0], 0);
+
         Mirror->SetStream(ccsc, ID);
         break;
     }
+
+
 
     samonID = ID;
 }
@@ -2507,19 +2654,27 @@ inline void OpenBossMenuStream(ccMenuCtrl* menu, int stream)
     menu->firstTime = 1;
 }
 
+#line 4006
 void ccBoss02Slave::EnemyAttackStream(int ID)
 {
     switch (ID) {
+
+
     case 0:
         OpenBossMenuStream(ccMenu, 39);
         return;
+
+
     case 1:
         OpenBossMenuStream(ccMenu, 40);
         return;
+
+
     case 2:
         OpenBossMenuStream(ccMenu, 41);
         return;
     }
+
 }
 
 #line 4031
@@ -2532,6 +2687,7 @@ ccBoss02Slave::~ccBoss02Slave()
     if (EffCmp) { delete EffCmp; }
 }
 
+#line 4054
 void ccBoss02Slave::SetStartPosition()
 {
     sceVu0FMATRIX Mat;
@@ -2540,68 +2696,109 @@ void ccBoss02Slave::SetStartPosition()
     float ObjRot;
     float Yrot;
 
+
+
+
+
     ObjRot = 0.0f; // UNUSED: for DWARF
     cameraGetRot(CamRot, camID);
     Yrot = 3.1415927f + CamRot[2];
     if (!(Yrot <= 3.1415927f)) Yrot -= 6.2831855f;
-
     if (Yrot < -3.1415927f) Yrot += 6.2831855f;
+
+
 
     dirc[2] = Yrot;
     sceVu0UnitMatrix(Mat);
     ClearVector(spd);
+
+
+
     switch (slaveID) {
+
+
     case 0:
         spd[2] += 500.0f;
+
         sceVu0RotMatrixZ(Mat, Mat, Yrot);
         sceVu0ApplyMatrix(spd, Mat, spd);
         sceVu0AddVector(pos, pos, spd);
+
+
         StartCount = 0;
+
+
         spin[0] = ccRandF(0.04f);
         spin[1] = ccRandF(0.1f);
         spin[2] = ccRandF(0.01f);
+
         scale[0] = 5.0f;
         scale[1] = 5.0f;
         scale[2] = 5.0f;
+
         sceVu0CopyVector(Pos, pos);
         Pos[2] += 150.0f;
+
         return;
+
+
     case 1:
         moveDirc = dirc[2];
+
         spd[0] += 500.0f;
         spd[2] += 500.0f;
+
         sceVu0RotMatrixZ(Mat, Mat, -3.1415927f);
         sceVu0RotMatrixZ(Mat, Mat, Yrot);
         sceVu0ApplyMatrix(spd, Mat, spd);
         sceVu0AddVector(pos, spd, pos);
+
+
         StartCount = 30;
+
+
         spin[0] = ccRandF(0.01f);
         spin[1] = ccRandF(0.2f);
         spin[2] = ccRandF(0.3f);
+
         scale[0] = 5.0f;
         scale[1] = 5.0f;
         scale[2] = 5.0f;
+
         sceVu0CopyVector(Pos, pos);
         Pos[2] += 150.0f;
         return;
+
+
     case 2:
         spd[0] -= 500.0f;
         spd[2] = 500.0f;
+
+
         sceVu0RotMatrixZ(Mat, Mat, -3.1415927f);
         sceVu0RotMatrixZ(Mat, Mat, Yrot);
         sceVu0ApplyMatrix(spd, Mat, spd);
         sceVu0AddVector(pos, spd, pos);
+
+
         StartCount = 60;
+
+
         spin[0] = ccRandF(0.03f);
         spin[1] = ccRandF(0.09f);
         spin[2] = ccRandF(0.3f);
+
         scale[0] = 5.0f;
         scale[1] = 5.0f;
         scale[2] = 5.0f;
+
         sceVu0CopyVector(Pos, pos);
         Pos[2] += 150.0f;
         return;
     }
+
+
+
 }
 
 void ccBoss02Slave::Think()
@@ -2808,22 +3005,24 @@ void ccBoss02Slave::SetTan()
     sceVu0ApplyMatrix(moveVector, mtx, Spd);
 }
 
+#line 4527
 void ccBoss02Slave::SetLotate()
 {
+
     dirc[0] += spin[0];
+
     dirc[2] += spin[2];
+
+
     if (!(dirc[0] <= 3.1415927f)) dirc[0] -= 6.2831855f;
-
     if (!(dirc[1] <= 3.1415927f)) dirc[1] -= 6.2831855f;
-
     if (!(dirc[2] <= 3.1415927f)) dirc[2] -= 6.2831855f;
 
     if (dirc[0] < -3.1415927f) dirc[0] += 6.2831855f;
-
     if (dirc[1] < -3.1415927f) dirc[1] += 6.2831855f;
-
     if (dirc[2] < -3.1415927f) dirc[2] += 6.2831855f;
 
     sceVu0CopyVector(Pos, pos);
     Pos[2] += 150.0f;
+
 }

@@ -1042,6 +1042,7 @@ static inline int MiniMapPos(int m, int* pos)
     return pos[0] + m * 4;
 }
 
+#line 804
 void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
     int i;
@@ -1053,30 +1054,71 @@ void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
             minimap->SetTexPos(KeyIconTBL[fieldType][fobj2[i]->idx].x, KeyIconTBL[fieldType][fobj2[i]->idx].y, 1);
             minimap->SetSize(KeyIconTBL[fieldType][fobj2[i]->idx].w, KeyIconTBL[fieldType][fobj2[i]->idx].h);
             minimap->SetAlpha(64.0f * rate);
+
             circleX = MiniMapPos(79 - fobj2[i]->mx, xpos);
             circleY = MiniMapPos(fobj2[i]->my, ypos);
+
             minimap->SetDrawPos(circleX - subx - KeyIconTBL[fieldType][fobj2[i]->idx].ofsx, circleY - suby - KeyIconTBL[fieldType][fobj2[i]->idx].ofsy);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
+
+
         } else if (fobj2[i]->type == 2) {
             minimap->SetTexPos(SubIconTBL[fieldType][fobj2[i]->idx].x, SubIconTBL[fieldType][fobj2[i]->idx].y, 1);
             minimap->SetSize(SubIconTBL[fieldType][fobj2[i]->idx].w, SubIconTBL[fieldType][fobj2[i]->idx].h);
             minimap->SetAlpha(64.0f * rate);
+
             circleX = MiniMapPos(79 - fobj2[i]->mx, xpos);
             circleY = MiniMapPos(fobj2[i]->my, ypos);
+
             minimap->SetDrawPos(circleX - subx - SubIconTBL[fieldType][fobj2[i]->idx].ofsx, circleY - suby - SubIconTBL[fieldType][fobj2[i]->idx].ofsy);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
+
         }
+
     }
+
+
 }
 
+#line 846
 void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
     int i;
     int j;
     int circleX;
     int circleY;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
@@ -1085,22 +1127,28 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
                     minimap->SetTexPos(BaseIconTBL[fieldType][fobj[i][j]->idx].x, BaseIconTBL[fieldType][fobj[i][j]->idx].y, 1);
                     minimap->SetSize(BaseIconTBL[fieldType][fobj[i][j]->idx].w, BaseIconTBL[fieldType][fobj[i][j]->idx].h);
                     minimap->SetAlpha(64.0f * rate);
+
                     circleX = MiniMapPos(79 - fobj[i][j]->mx, xpos);
                     circleY = MiniMapPos(fobj[i][j]->my, ypos);
+
                     minimap->SetDrawPos(circleX - subx - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsx, circleY - suby - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsy);
                     minimap->SetCenter(0.0f, 0.0f);
                     minimap->MakePacket(0, 1);
+
                 } else if (fobj[i][j]->type == 4) {
                     minimap->SetTexPos(TreeIconTBL[fieldType][fobj[i][j]->idx].x, TreeIconTBL[fieldType][fobj[i][j]->idx].y, 1);
                     minimap->SetSize(TreeIconTBL[fieldType][fobj[i][j]->idx].w, TreeIconTBL[fieldType][fobj[i][j]->idx].h);
                     minimap->SetCenter(TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx, TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy);
                     minimap->SetAlpha(64.0f * rate);
+
                     circleX = MiniMapPos(79 - fobj[i][j]->mx, xpos);
                     circleY = MiniMapPos(fobj[i][j]->my, ypos);
+
                     minimap->SetDrawPos(circleX - subx - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx, circleY - suby - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy);
                     minimap->SetCenter(0.0f, 0.0f);
                     minimap->MakePacket(0, 1);
                 }
+
             }
         }
     }
@@ -1376,6 +1424,7 @@ static inline const volatile int& MiniMapDrawCoordinate(const int& coordinate)
     return coordinate;
 }
 
+#line 1425
 static inline void WrapMiniMapOrigin(int offset, int& edge)
 {
     if (offset < -159) {
@@ -3000,28 +3049,37 @@ void WORLD::SetCenter(float x, float y)
     }
 }
 
+#line 3181
 void WORLD::AddCenter(float x, float y)
 {
     int skip;
+
+
     sceVu0FVECTOR ls = { 0.0f, 0.0f, 2000.0f, 0.0f };
     sceVu0FVECTOR le = { 0.0f, 0.0f, -100.0f, 0.0f };
-
     skip = 0;
     ofs_x += x;
     ofs_y += y;
+
     field->flagx = skip;
     field->flagy = skip;
+
     if (!(ofs_x <= field->maxx)) {
         ofs_x += field->minx - field->maxx;
+
     } else if (ofs_x < field->minx) {
         ofs_x += field->maxx - field->minx;
     }
 
+
     if (!(ofs_y <= field->maxy)) {
         ofs_y += field->miny - field->maxy;
+
     } else if (ofs_y < field->miny) {
         ofs_y += field->maxy - field->miny;
     }
+
+
 }
 
 // Returns -500 over a blocked cell
@@ -3484,6 +3542,7 @@ void WORLD::SetMagicCircle()
     }
 }
 
+#line 3823
 void WORLD::SetCover()
 {
     int i;
@@ -3497,10 +3556,55 @@ void WORLD::SetCover()
     int t;
     float z;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     err = 0; // UNUSED: for DWARF
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
             if (field->check2[i][j] != 1 && field->check3[i][j] == 0) {
+
                 t = fieldrand(4);
                 xpos = 1200.0f * i;
                 ypos = 1200.0f * j;
@@ -3538,6 +3642,7 @@ void WORLD::SetCover()
             }
         }
     }
+
 }
 
 void WORLD::SetDungeonEnter(int index, FOBJECT_TABLE* tbl)
@@ -3933,7 +4038,6 @@ void WORLD::SetTreeObject_B(FOBJECT_TABLE* tbl, int loop)
     }
 }
 
-#line 4375
 #line 4375
 void WORLD::SetHackFlag(int f)
 {

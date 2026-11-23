@@ -67,6 +67,7 @@ inline void Unify(ccDrawPacket* p)
     }
 }
 
+#line 252
 void ccDrawPacket::UnifyFreeWorkAll()
 {
     int i;
@@ -79,18 +80,49 @@ void ccDrawPacket::UnifyFreeWorkAll()
         for (ntag = delGrpTbl[i]; ntag; ntag = ntag->next) ntag->grpRootPtr = 0;
     }
 
+
+
+
+
+
+
+
+
+
+
+
     delGrpNum = 0;
     if (checkSize) {
         i = checkSize + sizeof(ccDrawPacketTag);
+
+
         checkTag->size -= i;
+
+
         ntag = (ccDrawPacketTag*)checkAdrs;
         ntag->size = i; ntag->grpRootPtr = 0;
         checkSize = 0;
+
+
         checkTag = 0;
     }
 
+
     for (now = root; now; now = now->next) {
+
+
+
+
+
+
+
+
         Unify(now);
+
+
+
+
+
     }
 }
 

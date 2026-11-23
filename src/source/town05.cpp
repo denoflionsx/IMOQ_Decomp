@@ -157,15 +157,20 @@ ROOTTOWN05::ROOTTOWN05()
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
 }
 
+#line 216
 ROOTTOWN05::~ROOTTOWN05()
 {
     int i;
+
+
 
     delete bg2[0];
     delete bg2[1];
     delete bg2[2];
     delete bg2[3];
+
     for (i = 0; i < 6; i++) delete LensFlare[i];
+
 }
 
 // FAKEMATCH: the discarded flare renderer follows the event-area version.
@@ -247,34 +252,53 @@ ICONPOS RT05ICONPOS[6] = {
     { 76, 130, 231, 24, -1, -1, -1, -1, 128 },  { 48, 23, 231, 72, -1, -1, -1, -1, 128 }, { 111, 67, 231, 0, -1, -1, -1, -1, 128 },
 };
 
+#line 373
 void ROOTTOWN05::DrawObj()
 {
     int i;
 
+
     objTexGrp->LockBlt();
+
     for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
         }
     }
 
+
+
+
+
+
+
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN05::DrawObj2()
 {
     int i;
 
+
     objTexGrp2->LockBlt();
+
     for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 3) {
             modelArray[i]->Draw();
         }
     }
 
+
+
+
+
+
+
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
 #line 421
@@ -491,19 +515,25 @@ void ROOTTOWN05::DrawMap()
     map[1]->SendPacketS();
 }
 
+#line 689
 void ROOTTOWN05::Draw()
 {
     int i;
 
     DrawBG();
     worldman->SetActiveLayer(1);
+
     DrawObj2();
     DrawObj();
     DrawFloor();
+
     DrawMap();
+
+
     for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
 
     worldman->SetActiveLayer(0);
+
 }

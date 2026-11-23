@@ -100,7 +100,6 @@ void ccBltData::LoadData()
 }
 
 #line 211
-#line 211
 void ccBltData::SetDataAdrs(u_long128* dataAdrs)
 {
 
@@ -113,7 +112,6 @@ void ccBltData::SetDataAdrs(u_long128* dataAdrs)
     this->dataAdrs = dataAdrs;
 }
 
-#line 238
 #line 238
 ccBltGrp::ccBltGrp()
 {
@@ -132,7 +130,6 @@ ccBltGrp::~ccBltGrp()
     }
 }
 
-#line 291
 #line 291
 void ccBltGrp::SetBuffAdrs(short adrs)
 {

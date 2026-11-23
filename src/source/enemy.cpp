@@ -28,16 +28,26 @@
 
 static ccEnemy* ccEnemyNoteChar;
 
+#line 90
 void ccEnemyInfluence(ccChar* p)
 {
-    ccEnemy* ew = (ccEnemy*)p;
 
+
+    ccEnemy* ew = (ccEnemy*)p;
     ew->affectFlag = 1;
+
+
+
+
     if (ew->affectEnemy()) {
+
+
         ew->drainFlag = 1;
     }
+
 }
 
+#line 116
 void ccEnemyCheckNote(ccAnmNote* note)
 {
     ccEnemy* ene;
@@ -45,15 +55,24 @@ void ccEnemyCheckNote(ccAnmNote* note)
     sceVu0FVECTOR lpos;
 
     ene = ccEnemyNoteChar;
+
     ctg = ccEntryRaceTbl[ene->race].seCategory;
+
     switch (note->event) {
     case 0x8001:
     case 0x8004:
     case 3:
         break;
+
+
+
+
+
+
     case 0x8002:
         sceVu0CopyVector(lpos, ene->pos);
         if (checkCameraShakeRange(lpos)) {
+
             switch (note->param) {
             case 0:
                 cameraShake(0, 2, 20, 2);
@@ -66,13 +85,20 @@ void ccEnemyCheckNote(ccAnmNote* note)
                 break;
             }
         }
+
         break;
+
+
     case 0x8003:
         ene->startSkill();
         break;
+
+
     case 0x8005:
         ene->affectSkill();
         break;
+
+
     case 1:
         ccSeSetParamEnemy(note->param, ene, ctg);
         break;
@@ -81,43 +107,130 @@ void ccEnemyCheckNote(ccAnmNote* note)
         break;
     }
 
+
     ene->note(note);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 221
 ccEnemy::ccEnemy()
 {
+
+
     targetFlag = actionFlag = drainFlag = moveFlag = madFlag = virusFlag = 0;
+
+
+
+
+
+
     optFlag0 = optFlag1 = 0;
+
+
+
+
     targetPtr = 0;
     targetDirc = targetDist = crisisRate = 0.0f;
+
+
+
+
+
     setTransparency = transparency = 0.0f;
     fadeFlag = 1;
     fadeCnt = 30;
+
+
+
     hitSpd = 1.0f;
     maxSpd = speed = radCnt = 0.0f;
+
+
     hitCnt = 0;
+
+
+
+
+
     atkNum = 0;
     atkCnt = 0;
     atkDellay = 0;
     drainCnt = 0;
     damageCnt = 0;
+
+
+
     yoffs = zoffs = 0.0f;
+
+
+
     frameNum = 0;
     anmFlag = 0;
+
+
+
     lifeRate = 1.0f;
+
+
+
     skillId = 0;
     skillParam = 0;
     skillTarget = 0;
+
+
     clearSkillList();
 }
 
 // Returns 1 when the enemy should be deleted
+#line 322
 unsigned char ccEnemy::main()
 {
     mycon = &condition;
+
+
+
+
+
+
+
+
     if (drainCnt) {
+
         drainCnt--;
         if (drainCnt) {
+
+
+
             mycon->hold = 1;
         }
         else {
@@ -125,49 +238,160 @@ unsigned char ccEnemy::main()
         }
     }
 
+
+
+
+
+
+
+
     if (mycon->dead == 3) {
+
         g_entCtrl->entryEnemyObject(this);
+
         return 1;
     }
 
+
+
+
+
+
+
     if (freeze()) {
+
+
+
+
+
         clearConditionEnemy();
+
+
         if (cmndFlag == 1) {
+
             return 1;
         }
 
+
         if (mycon->dead == 2 || mycon->dead == 3) {
+
             return 1;
         }
+
 
         clearTarget();
         setAct(0);
+
         speed = 0.0f;
+
+
+
         anmNum = 6;
         anmNumOld = 0;
+
+
         return 0;
     }
 
+
+
+
     routineEnemy();
+
+
+
     checkEnemy();
+
+
+
+
+
+
+
+
     if (drainFlag) {
+
         saveData->AddEnemyKill(eneId);
+
         saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
+
+
+
+
+
+
+
         clearConditionEnemy();
+
         deleteCmnd(1);
+
         entryDrainEnemy();
+
         return 1;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     think();
+
+
+
     interruptThink();
+
+
+
     action();
+
+
+
+
+
     condition.hold = 0;
+
+
+
     moveEnemy();
+
+
+
     animEnemy();
+
+
+
     if (dispSW) { dispEnemy(); }
 
+
+
+
     exclusive();
+
     return 0;
 }
 
@@ -178,40 +402,109 @@ inline ccNoteFunc& NoteFunc(ccAnm* a)
     return a->funcNoteProcess;
 }
 
+#line 512
 void ccEnemy::initEnemyCCS(ccEntry* ent)
 {
     int bid;
     ccChunkName anmName;
     ccEnemyParamData* dt;
 
+
+
+
+
     anmTbl = ent->anm;
+
+
+
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+
+
+
     ccEntryChangeCLUT(ent, clump);
+
+
     anm = new ccAnm;
+
     anm->ApplyClump(clump, ccsc);
+
+
     anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, ent->anm[6]), 0);
+
+
+
     NoteFunc(anm) = ccEnemyCheckNote;
+
+
+
+
+
+
+
+
+
+
     bid = ccCheckMiddleBoss(eneId);
     if (bid >= 0) {
+
+
         ccsc2 = ent->ccsc2;
+
+
+
+
         clump2 = new ccClump((ccClumpChunk*)ccsc2->GetChunkAdrsF("CMP_trall", 0));
+
+
+
         anm2 = new ccAnm;
         anm2->ApplyClump(clump2, ccsc2);
+
+
+
+
+
+
         ccGetNameBossAnm(anmTbl[6], anmName);
         anm2->SetAnm((ccAnmChunk*)ccsc2->GetChunkAdrsF(anmName, 0), 0);
+
+
         anm2->SetShadowSw(0);
+
+
+
+
+
+
         ccs2Flag = 1;
+
+
+
+
+
+
         fadeFlag = 0;
         setTransparency = transparency = 1.0f;
+
+
+
+
+
         dt = ccGetEnemyParam(eneId);
+
         if (dt->maxPP != -1) {
+
             virusFlag = 1;
         }
+
+
     }
     else {
+
         ccsc2 = 0;
         clump2 = 0;
         anm2 = 0;
+
         ccs2Flag = 0;
     }
 }
@@ -222,35 +515,116 @@ void ccEnemy::initEnemy(ccEntry* ent)
     sceVu0FVECTOR lpos;
     sceVu0FVECTOR lposP;
 
+
     lep = ent->ep;
+
     ccEntryParamCopy(&entParam, lep);
+
+
+
+
+
+
     eneId = lep->id;
+
     ccGetEnemyRace(eneId, &race, &raceId);
     enePart = lep->param[3];
     ccsc = ent->ccsc;
+
+
+
     sceVu0CopyVector(lpos, lep->pos);
+
+
+
+
+
+
+
+
+
     sceVu0CopyVector(pos, lpos);
+
     ccTransPosW2P(lposP, lpos);
     sceVu0CopyVector(posP, lposP);
+
     sceVu0CopyVector(bpos, lpos);
+
+
     sceVu0CopyVector(dirc, lep->dirc);
+
     sceVu0CopyVector(mdirc, lep->dirc);
+
+
     clearTarget();
+
+
+
     SetBaseParam(ccGetEnemyParam(eneId), &eParam);
+
+
+
+
+
     bParam = base;
+
     tParam = &enemyTbl[eneId].think;
+
     sParam = &enemyTbl[eneId].skill;
+
+
+
+
+
+
+
+
+
+
+
+
     atkDellay = (ccRand() & 0x3F) + 32;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     initEnemyCCS(ent);
+
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = bParam->width;
     bodyHit.height = bParam->height / 2.0f;
     bodyHit.type = bParam->type;
     bodyHit.mask2 = 0x40000002;
     bodyHit.SetHitSW(1);
+
+
+
     affectFunc = ccEnemyInfluence;
+
+
+
     initSkillList();
+
+
+
     eneSmoke = ccCheckDustColor(this);
+
+
+
+
     eneRand = ccRand();
 }
 
@@ -395,25 +769,41 @@ void ccEnemy::checkEnemy()
     }
 }
 
+#line 1077
 void ccEnemy::routineEnemy()
 {
     float lhp;
     float lmh;
 
+
     CalcReal(0);
+
+
+
     lhp = GetHP();
     lmh = GetMaxHP();
     lifeRate = lhp / lmh;
+
+
+
     maxSpd = mycon->speedValue * (tParam->maxSpd * hitSpd);
+
+
+
     if (atkDellay > 0) atkDellay--;
+
 
     if (eventMng->puppetShow) {
         if (atkDellay > 0) atkDellay--;
     }
 
+
+
+
     if (actNum != 7 && damageCnt > 0) {
         damageCnt--;
     }
+
 }
 
 // Returns 1 for affect 13 (drain)
@@ -765,6 +1155,7 @@ void ccEnemy::noteEnemy()
     anm->NoteProcess();
 }
 
+#line 2037
 void ccEnemy::dispEnemy()
 {
     class S {
@@ -779,41 +1170,99 @@ void ccEnemy::dispEnemy()
     S* s;
     float ltrans;
 
+
+
+
+
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(-0x4000));
     ClearVector(lofs);
     lofs[0] = yoffs;
     sceVu0ApplyMatrix(lofs, lmat, lofs);
+
+
+
+
+
+
+
+
+
+
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
     sceVu0UnitMatrix(s->m1);
+
     sceVu0RotMatrix(s->m1, s->m1, dirc);
+
     sceVu0CopyVector(s->v1, lofs);
     sceVu0ApplyMatrix(s->v1, s->m1, s->v1);
+
     sceVu0CopyVector(s->p1, pos);
     sceVu0AddVector(s->p1, s->v1, s->p1);
     s->p1[3] = 1.0f;
+
+
+
+
+
+
+
+
     sceVu0TransMatrix(anm->matrix, s->m1, s->p1);
     anm->matCalcSW = 1;
+
     if (ccs2Flag) {
         sceVu0TransMatrix(anm2->matrix, s->m1, s->p1);
         anm2->matCalcSW = 1;
     }
-
     ccSys->spadAdrs = (upointer)s;
+
+
+
+
+
+
+
+
+
+
+
+
     if (ccs2Flag) {
 #pragma stale_hascall(0, 1)
         ltrans = ccGetCameraTransparency(pos, bParam->width, bParam->height, 7000.0f, 600.0f);
+
+
+
+
+
+
+
+
         ltrans *= setTransparency;
         anm2->localtp = ltrans;
     }
 
+
+
+
+
+
+
+
     if (ccs2Flag) {
+
+
         worldman->SetActiveLayer(5);
         anm2->Draw();
         worldman->SetActiveLayer(0);
     }
 
+
     Draw();
+
 }
 
 void ccEnemy::defaultThink()
@@ -1132,6 +1581,7 @@ void ccEnemy::interruptThink()
     }
 }
 
+#line 3131
 void ccEnemy::entryDrainEnemy()
 {
     ccChar* ch;
@@ -1140,35 +1590,123 @@ void ccEnemy::entryDrainEnemy()
     int lid;
     ccCondition* lc;
     short dc;
-
     lid = ccGetDrainId(eneId);
+
+
+
+
+
 
     // Unused
     ent = &enemyTbl[lid].entry;
     ccEntryParamCopy(&ep, &entParam);
+
+
+
+
+
+
     sceVu0CopyVector(ep.pos, pos);
     sceVu0CopyVector(ep.dirc, dirc);
+
+
+
+
+
+
+
     ep.type = 0;
     ep.id = lid;
+
+
+
+
     ch = g_entCtrl->entryObject(&ep, 1);
+
+
+
     SetTransparencyOf(ch, 1.0f);
+
     fadeFlag = 0;
     lc = &ch->condition;
+
+
+
+
+
+
+
+
+
+
     lc->dead = 1;
+
+
+
+
+
+
+
+
     dc = ccCheckDrainEnemy(lid) ? 60 : 30;
+
     ((ccEnemy*)ch)->drainCnt = dc;
+
+
+
+
+
     effAfterDrain(ch, -1);
 }
 
+#line 3215
 void ccEnemy::startSkill()
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (atkNum != 0 && atkNum != 1) {
+
         effSkillStart(this, skillParam, 0, 0);
+
         switch (atkNum) {
+
         case 2:
         case 3:
             ccSkillRequest(this, skillTarget, skillId);
             break;
+
+
+
         case 4:
         case 5:
             ccSkillCostConsume(this, skillParam);
@@ -1627,8 +2165,21 @@ found:
     return 0;
 }
 
+#line 4131
 void ccEnemy::setInterval()
 {
+
+
+
+
+
+
+
+
+
+
+
+
     atkDellay = tParam->attackDelay + ccCheckActiveEnemy() * 8;
 }
 
@@ -1817,7 +2368,6 @@ unsigned char ccEnemy::selectTarget(int lttype)
 }
 
 #line 4537
-#line 4537
 unsigned char ccEnemy::selectTarget()
 {
     return selectTarget(tParam->targetType);
@@ -1870,39 +2420,61 @@ void ccEnemy::actFollow(float tMd, float pMd, float tSpd, float pSpd, float pRed
     actMove(tMd, pMd, tMd, pMd, tSpd, pSpd, pRed);
 }
 
+#line 4692
 void ccEnemy::actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed)
 {
+
+
     actMove(dirc[2], pMd, tMd, pMd, tSpd, pSpd, pRed);
+
+
+
+
+
 }
 
+#line 4711
 void ccEnemy::actEscape()
 {
     int escType;
     float escReduce;
 
+
+
     if (!raceId) {
         actEscapeX();
+
+
         return;
     }
 
+
+
+
+
     switch (ccCheckObjectSize(this)) {
+
     case 4:
         escReduce = 1.0f;
         break;
+
     case 3:
         escReduce = 0.8f;
         break;
+
     case 1:
     default:
         escReduce = 0.4f;
         break;
     }
 
+
+
     if (!actCnt) {
+
         optFlag0 = ccRand() & 1;
         optFlag1 = ccRand() & 1;
     }
-
     switch (optFlag0) {
     case 0:
         escType = 0;
@@ -1919,10 +2491,13 @@ void ccEnemy::actEscape()
         break;
     }
 
+
     actEscape(escType, escReduce);
+
 }
 
 // escType selects the damping
+#line 4775
 void ccEnemy::actEscape(int escType, float escReduce)
 {
     float crisisDirc;
@@ -1931,29 +2506,58 @@ void ccEnemy::actEscape(int escType, float escReduce)
     float escapeParam;
     float lp;
 
+
+
     if (tParam->atkRangeA < 100.0f) {
+
         crisisRate = 0.8f;
     }
+
+
+
 
     if (!raceId) {
         actEscapeX();
         return;
     }
 
+
     if (mycon->hold) {
+
         escReduce /= 1.5f;
     }
 
+
+
+
+
+
+
+
     crisisRaise = 1.0f;
+
     escapeParam = 10.0f * crisisRate;
     escapeParam = crisisRaise * (escapeParam * escapeParam) / 100.0f;
     crisisSpeed = maxSpd + maxSpd * escapeParam;
+
+
+
+
+
+
+
+
     crisisDirc = ccPiLimit(3.1415927f + targetDirc);
+
     if (crisisRate < 0.4f) {
+
         lp = 1.2566371f * (1.0f - crisisRate) + ccRandF(0.31415927f);
+
         if ((eneRand >> 1) & 1) lp *= -1.0f;
     } else if (crisisRate < 0.8f) {
+
         lp = 1.2566371f * crisisRate;
+
         if (!((eneRand >> 1) & 1)) lp *= -1.0f;
     }
     else {
@@ -1961,19 +2565,83 @@ void ccEnemy::actEscape(int escType, float escReduce)
     }
 
     crisisDirc = ccPiLimit(crisisDirc + lp);
+
+
+
+
     switch (escType) {
+
+
+
+
     case 0:
     default:
 #pragma stale_hascall(0, 1)
         actMove(crisisDirc, crisisRate / 5.0f * escReduce, crisisDirc, 0.1f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         break;
+
+
     case 1:
         actMove(crisisDirc, crisisRate / 5.0f * escReduce, targetDirc, 0.05f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         break;
+
+
     case 2:
         actSlide(crisisDirc, 0.05f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Escape for raceId 0

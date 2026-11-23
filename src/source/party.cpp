@@ -7,29 +7,39 @@
 ccParty ccPartyManager;
 int partyStrategy;
 
+#line 27
 void ccParty::InitParty()
 {
     int i;
 
+
+
     num = 1;
     memberChar[0] = plw.pw;
     memberID[0] = (unsigned short)ccGetCharParam(0)->base.id;
+
     for (i = 1; i < 3; i++) {
         memberChar[i] = 0;
         memberID[i] = -1;
     }
 }
 
+#line 45
 int ccParty::AddMember(int spcID)
 {
     int i;
 
+
     for (i = 0; i < 3; i++) {
         if (memberID[i] == -1) {
+
             memberChar[i] = inviteSpc(spcID);
+
+
             if (memberChar[i] == 0) { return -1; }
 
             memberID[i] = (unsigned short)spcID;
+
             num++;
             return i;
         }
@@ -104,9 +114,12 @@ inline int ccParty::CheckAnnihilation()
     return dead == n;
 }
 
+#line 166
 unsigned char checkPartyAnnihilation()
 {
     return ccPartyManager.CheckAnnihilation();
+
+
 }
 
 #line 182

@@ -118,7 +118,6 @@ unsigned int ccDrawEnv::GetAmbient()
 }
 
 #line 166
-#line 166
 void ccDrawEnv::GetAmbient(float* amb)
 {
     amb[0] = lightColor[3][0];

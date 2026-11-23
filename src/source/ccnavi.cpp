@@ -76,9 +76,21 @@ int ccNaviSearchLandmark(int name)
     return -1;
 }
 
+#line 187
 int ccNaviGetLandmarkPos(float* pos, int num)
 {
+
     if (num <= 0 || num > landMarkNum) {
+
+
+
+
+
+
+
+
+
+
         return 0;
     }
 
@@ -174,8 +186,11 @@ ccNavi::ccNavi()
     if (game->GetArea() == 2) { SetDungeonMapInfo(); }
 }
 
+#line 955
 ccNavi::~ccNavi()
 {
+
+
     if (beacon.pos) { ccFree(beacon.pos); }
 }
 
@@ -265,7 +280,6 @@ set:
     return result;
 }
 
-#line 1107
 #line 1107
 unsigned char* ccNavi::SetRouteP2M(unsigned char* rt, int start, int goal)
 {
@@ -671,28 +685,35 @@ next_line:
     return rt;
 }
 
+#line 1886
 int ccNavi::GetDestination(float* p)
 {
+
     switch (game->GetArea()) {
+
     case 0:
         if (landmark < step) {
             sceVu0CopyVector(p, naviMapPtr[route[landmark]].pos);
             return landmark;
         }
-
         sceVu0CopyVector(p, goalPos);
         return 0;
+
+
+
     case 2:
         if (landmark < step) {
             CheckBeaconPos(p, landmark);
             return landmark;
         }
-
         sceVu0CopyVector(p, goalPos);
         return 0;
     case 1:
         break;
     }
+
+
+
 
     return 0;
 }
@@ -705,14 +726,18 @@ void ccNavi::DispNaviRoute(int)
     i = 0;
 }
 
+#line 1976
 void ccNavi::SetDungeonMapInfo()
 {
     sceVu0IVECTOR mm;
+
 
     worldman->Get2DMapInfo(mm);
     mapX = mm[0];
     mapY = mm[1];
     mapS = mm[2];
+
+
 }
 
 #line 1992
@@ -858,17 +883,34 @@ repeat:
     return 0;
 }
 
+#line 2255
 int ccNavi::ShortPath(short* bp, int x, int y)
 {
     int a;
 
+
+
+
     for (;;) {
         a = MinimumLinkDirc(bp, x, y);
+
         if (a == -1) {
+
+
+
             return 0;
         }
 
+
+
+
+
+
+
+
         buf[y + (x << 8)] |= 0x80;
+
+
         switch (a) {
         case 0:
             y--;
@@ -884,15 +926,41 @@ int ccNavi::ShortPath(short* bp, int x, int y)
             break;
         }
 
+
         if (bp[y + (x << 8)] == 0) {
+
+
+
+
+
+
+
             buf[y + (x << 8)] |= 0x80;
             return 1;
+
+
+
         } else if (bp[y + (x << 8)] & 0x80) {
             break;
         }
     }
 
+
+
     return 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 int ccNavi::MakeBeaconTbl(ccPath* tbl, short* bp, int gx, int gy)
@@ -1005,30 +1073,59 @@ int ccNavi::SetBeacon(ccPath* tbl)
     return n;
 }
 
+#line 2494
 int ccNavi::LinkInfo(short* bp, int x, int y)
 {
     int result;
 
     result = 0;
+
+
+
+
     if (y - 1 >= mapY) {
+
+
+
+
         result |= bp[(y - 1) + (x << 8)] != -1 ? 1 : 0;
     }
 
+
+
     if (x + 1 < mapX + mapS) {
+
+
+
+
         result |= bp[y + ((x + 1) << 8)] != -1 ? 2 : 0;
     }
 
+
+
     if (y + 1 < mapY + mapS) {
+
+
+
+
         result |= bp[(y + 1) + (x << 8)] != -1 ? 4 : 0;
     }
 
+
+
     if (x - 1 >= mapX) {
+
+
+
+
         result |= bp[y + ((x - 1) << 8)] != -1 ? 8 : 0;
     }
+
 
     return result;
 }
 
+#line 2586
 int ccNavi::MinimumLinkDirc(short* bp, int x, int y)
 {
     signed short n;
@@ -1037,7 +1134,14 @@ int ccNavi::MinimumLinkDirc(short* bp, int x, int y)
 
     m = 0x7FFF;
     d = -1;
+
+
+
     if (y - 1 >= mapY) {
+
+
+
+
         n = bp[(y - 1) + (x << 8)];
         if (n >= 0 && n < m) {
             m = n;
@@ -1045,7 +1149,13 @@ int ccNavi::MinimumLinkDirc(short* bp, int x, int y)
         }
     }
 
+
+
     if (x + 1 < mapX + mapS) {
+
+
+
+
         n = bp[y + ((x + 1) << 8)];
         if (n >= 0 && n < m) {
             m = n;
@@ -1053,7 +1163,13 @@ int ccNavi::MinimumLinkDirc(short* bp, int x, int y)
         }
     }
 
+
+
     if (y + 1 < mapY + mapS) {
+
+
+
+
         n = bp[(y + 1) + (x << 8)];
         if (n >= 0 && n < m) {
             m = n;
@@ -1061,7 +1177,13 @@ int ccNavi::MinimumLinkDirc(short* bp, int x, int y)
         }
     }
 
+
+
     if (x - 1 >= mapX) {
+
+
+
+
         n = bp[y + ((x - 1) << 8)];
         if (n >= 0 && n < m) {
             m = n;
@@ -1072,31 +1194,59 @@ int ccNavi::MinimumLinkDirc(short* bp, int x, int y)
     return d;
 }
 
+#line 2708
 int ccNavi::LinkNum(short* bp, int x, int y)
 {
     int n;
     int t;
 
     n = 0;
+
+
+
+
     if (y - 1 >= mapY) {
+
+
+
+
         t = bp[(y - 1) + (x << 8)];
         if (t > 0 && (t & 0xF)) { n++; }
     }
 
+
+
     if (x + 1 < mapX + mapS) {
+
+
+
+
         t = bp[y + ((x + 1) << 8)];
         if (t > 0 && (t & 0xF)) { n++; }
     }
 
+
+
     if (y + 1 < mapY + mapS) {
+
+
+
+
         t = bp[(y + 1) + (x << 8)];
         if (t > 0 && (t & 0xF)) { n++; }
     }
 
+
+
     if (x - 1 >= mapX) {
+
+
+
+
         t = bp[y + ((x - 1) << 8)];
         if (t > 0 && (t & 0xF)) { n++; }
     }
+
 
     return n;
 }
@@ -1118,7 +1268,6 @@ void ccNavi::CheckBeaconPos(float* p, int n)
 
 #pragma optimization_level 1
 
-#line 2782
 #line 2782
 void ccNavi::CheckBeaconPos2D(float* p, int n)
 {

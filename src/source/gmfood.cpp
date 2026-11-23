@@ -73,7 +73,6 @@ ccChar* ccEntryGimFood(ccEntry* ent)
 }
 
 #line 166
-#line 166
 static void ccDestGimFood(ccEntryObj* obj)
 {
     ccGimFood* gw;
@@ -81,6 +80,7 @@ static void ccDestGimFood(ccEntryObj* obj)
     gw = (ccGimFood*)obj;
 }
 
+#line 176
 ccGimFood::ccGimFood(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -89,37 +89,88 @@ ccGimFood::ccGimFood(ccEntry* ent)
     ccStream* lccsc;
     ccClump* lclump;
     ccAnm* lanm;
-
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
+
+
     sceVu0CopyVector(pos, lep->pos);
     ccTransPosW2P(lposp, lep->pos);
     sceVu0CopyVector(posP, lposp);
     sceVu0CopyVector(dirc, lep->dirc);
+
+
+
     gimId = lep->id;
     foodId = gimId - 0x16;
+
+
+
+
     SetBaseParam(ccGetGimmickParam(gimId));
+
+
+
     actNum = 0;
+
+
+
     scale[0] = scale[1] = scale[2] = scale[3] = 1.0f;
+
+
+
+
     deg[0] = 0;
     deg[1] = 0;
     deg[2] = 0;
+
+
     initDirc = dirc[2];
+
+
     springCnt = springDec = springZoom = 0.0f;
+
+
+
+
     rollCnt = rollStab = rollDump = 0;
+
+
     ZERO_VECTOR(roll);
+
     perceive = 0;
+
+
+
     bParam = GetBaseParam();
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = bParam->width;
     bodyHit.height = bParam->height / 2.0f;
     bodyHit.type = bParam->type;
     bodyHit.SetHitSW(1);
+
+
+
+
+
+
+
+
+
     ccsc = lccsc = ent->ccsc;
+
     clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
+
+
+
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
     lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF(foodAnimTbl[foodId][0], 0), 0);
+
+
+
+
+
     destFunc = ccDestGimFood;
 }
 

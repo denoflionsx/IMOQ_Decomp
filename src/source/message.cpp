@@ -287,7 +287,6 @@ void ccMessage::Close()
 }
 
 #line 324
-#line 324
 void ccMessage::CloseInstant()
 {
     mode = 7;
@@ -643,7 +642,6 @@ int ccMessage::Check(int chk)
 }
 
 #line 727
-#line 727
 void ccMessage::DispMsg(ccMsgData* m, char* n)
 {
     if (mode != 9) {
@@ -946,7 +944,6 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
 }
 
 #line 1045
-#line 1045
 void ccChatMsg::CloseChat()
 {
     int i;
@@ -956,29 +953,76 @@ void ccChatMsg::CloseChat()
     }
 }
 
+#line 1057
 void ccChatMsg::DrawWindow(int h, int v, int n, int col, int a)
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     window->SetColor(col);
     window->SetAlpha(a);
+
+
     window->SetDrawSize(14.0f, 16.0f);
     window->SetDrawPos(h - 14, v - 8);
     window->MakePacket(0, 1);
+
     window->SetDrawSize(n, 16.0f);
     window->SetDrawPos(h, v - 8);
     window->MakePacket(1, 1);
+
     window->SetDrawSize(14.0f, 16.0f);
     window->SetDrawPos(h + n, v - 8);
     window->MakePacket(2, 1);
+
+
     window->SetDrawSize(14.0f, 16.0f);
     window->SetDrawPos(h - 14, v + 8);
     window->MakePacket(8, 1);
+
     window->SetDrawSize(n, 16.0f);
     window->SetDrawPos(h, v + 8);
     window->MakePacket(9, 1);
+
     window->SetDrawSize(14.0f, 16.0f);
     window->SetDrawPos(h + n, v + 8);
     window->MakePacket(10, 1);
+
+
     window->SetDrawSize(14.0f, 16.0f);
     window->SetDrawPos(h + n / 3, v + 24);
     window->MakePacket(7, 1);
+
 }

@@ -25,13 +25,23 @@
 #include "system/fade.h"
 #include "source/vector.h"
 
+#line 51
 Desktop_control::Desktop_control()
 {
+
     Mailer = new MailList_control;
+
     weber = new Web_control;
+
+
     acces = new Acces_control;
+
+
     audio = new Audio_control;
+
+
     save = new SaveData_control;
+
     dsel = 1;
     App = -1;
     flg = 1;
@@ -46,17 +56,23 @@ Desktop_control::Desktop_control()
     IconY = 0;
     fl = 0;
     TmpCou = 126;
+
     ZERO_VECTOR(IconPos[0]);
     ZERO_VECTOR(IconPos[1]);
 }
 
+#line 87
 Desktop_control::~Desktop_control()
 {
+
+
     delete Mailer;
     delete weber;
     delete acces;
     delete audio;
     delete save;
+
+
     delete[] Back;
     delete[] Icon;
     delete NewIcon;
@@ -70,9 +86,12 @@ Desktop_control::~Desktop_control()
     delete[] Mailview;
     delete[] Data;
     delete mask;
+
     delete ScrBack;
+
     delete backlayer;
     delete kanjilayer;
+
     delete BackBar;
     delete Title;
 }
@@ -303,18 +322,26 @@ void Desktop_control::ChooseMode()
     App = -1;
 }
 
+#line 443
 void Desktop_control::SetWall()
 {
     int No;
     ccStream* Backccsc;
-
     ScrBack = new ccAnm;
+
     No = saveData->dtWallpaper;
+
+
     tempWall = &WallTbl[No];
+
     Backccsc = ccStream::GetCCSAdrs(WallTbl[No].name);
+
+
     ScrBack->SetAnm(Backccsc, WallTbl[No].AnmName, 0);
     ScrBack->AnimateForward();
+
     acces->CheckPhantomWall(&WallTbl[No]);
+
 }
 
 inline void SetLayer(ccSprite* sprite, ccLayer* layer)
@@ -469,14 +496,21 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     mask->SetSize(12, 9);
 }
 
+#line 713
 void Desktop_control::AddAllList()
 {
+
+
+
     NewMail = Mailer->AddMailList();
     if (NewMail) {
         alpha = 0;
         infoFlg = 0;
+
+
         ccSeOn(3);
     }
+
 
     weber->AddHtmlList();
     acces->AddWallList();
@@ -1020,13 +1054,20 @@ int Desktop_control::DrawLogo()
     return 0;
 }
 
+#line 1336
 void Desktop_control::DrawMailer()
 {
     int view;
-
     DrawBack();
+
     Logo->Draw();
+
     view = Mailview->AnimateForward();
+
+
+
+
+
 }
 
 #line 1351
@@ -1065,9 +1106,14 @@ void Desktop_control::DrawAudio()
 
     DrawBack();
     Logo->Draw();
+
     view = Audio->AnimateForward();
+
     Audio->Draw();
+
     if (view) Audio->SetAnm(ccsc, AudioAnm, 0);
+
+
 }
 
 #line 1396

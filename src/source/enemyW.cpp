@@ -130,13 +130,20 @@ static void ccDestEnemyW(ccEntryObj* obj)
     ccDeleteEnemyResource(dc);
 }
 
+#line 365
 ccEnemyW::ccEnemyW(ccEntry* ent)
 {
+
     initEnemy(ent);
+
+
     actNum = 0;
     actCnt = 0;
     anmNumOld = -1;
     anmNum = 6;
+
+
+
     switch (eneId) {
     case 279:
         eneType = 0;
@@ -157,6 +164,10 @@ ccEnemyW::ccEnemyW(ccEntry* ent)
         break;
     }
 
+
+
+
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -173,6 +184,11 @@ ccEnemyW::ccEnemyW(ccEntry* ent)
         break;
     }
 
+
+
+
+
+
     dc = 0;
     switch (eneType) {
     case 2:
@@ -183,10 +199,12 @@ ccEnemyW::ccEnemyW(ccEntry* ent)
         break;
     }
 
+
+
+
     destFunc = ccDestEnemyW;
 }
 
-#line 442
 #line 442
 void ccEnemyW::think()
 {
@@ -339,14 +357,35 @@ void ccEnemyW::action()
     }
 }
 
+#line 678
 void ccEnemyW::exclusive()
 {
+
+
     if (wc) { wc->ctrl(this); }
 
+
+
     if (dc) { dc->ctrl(this, 0); }
+
 }
 
+#line 693
 void ccEnemyW::note(ccAnmNote* note)
 {
+
+
     if (wc) wc->note(this, note);
+
+
+
+
+
+
+
+
+
+
+
+
 }

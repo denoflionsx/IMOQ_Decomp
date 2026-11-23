@@ -138,22 +138,38 @@ ccChar* ccEntryGimEtc(ccEntry* ent)
 
 }
 
+#line 306
 static void ccDestGimEtc(ccEntryObj* obj)
 {
     ccGimEtc* gw;
     int i;
-
     gw = (ccGimEtc*)obj;
+
+
+
+
+
+
+
     gw->delLight();
+
+
     for (i = 0; i < 2; i++) {
         if (gw->lgt[i]) { delete gw->lgt[i]; }
     }
 
+
+
+
     if (gw->gimRad) {
         delete gw->gimRad;
     }
+
+
+
 }
 
+#line 338
 ccGimEtc::ccGimEtc(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -163,53 +179,105 @@ ccGimEtc::ccGimEtc(ccEntry* ent)
 
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
+
+
     sceVu0CopyVector(pos, lep->pos);
     ccTransPosW2P(lposp, lep->pos);
     sceVu0CopyVector(posP, lposp);
     sceVu0CopyVector(dirc, lep->dirc);
+
+
     gimId = lep->id;
+
+
+
+
     SetBaseParam(ccGetGimmickParam(gimId));
+
+
+
     actNum = 0;
     actCnt = 0;
+
     effsw = 1;
+
+
+
+
+
+
     for (i = 0; i < 2; i++) {
         lgt[i] = 0;
     }
 
+
+
+
+
     gimRad = 0;
+
+
+
+
     switch (gimId) {
+
+
     case 0x13:
         deleteCmnd(1);
+
+
         switch (entParam.param[2]) {
         case -1:
             break;
+
+
+
+
+
+
         case 0:
             lspc = (ccSpcChar*)entParam.param[3];
+
             gimRad = new ccGimRadiator(gimRadInfo, lspc);
+
             setGimRadPos(lspc);
             break;
         }
+
+
         break;
     case 0x14:
         initFountain(ent);
         break;
+
     case 0x15:
         deleteCmnd(1);
         break;
     }
+
+
+
 }
 
+#line 436
 unsigned char ccGimEtc::main()
 {
     unsigned char ret;
+
+
 
     if (freezeFlag) {
         return 0;
     }
 
+
+
+
     if (initFlag) {
         if (effsw == 1) {
+
             switch (gimId) {
+
             case 0x13:
                 switch (entParam.param[2]) {
                 default:
@@ -219,22 +287,39 @@ unsigned char ccGimEtc::main()
                 case 0:
                     break;
                 }
+
+
+
                 break;
+
+
             case 0x14:
                 effFountain(pos, &effsw);
                 break;
+
+
+
+
             case 0x15:
                 effDungeonEntrance(pos, &effsw, 2);
                 break;
             }
         }
 
+
         initFlag = 0;
     }
 
+
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
+
+
+
     switch (gimId) {
+
+
     case 0x13:
         switch (entParam.param[2]) {
         default:
@@ -245,6 +330,9 @@ unsigned char ccGimEtc::main()
             ret = ctrlGimRadiator();
             break;
         }
+
+
+
         break;
     case 0x14:
         ret = ctrlFountain();
@@ -253,17 +341,16 @@ unsigned char ccGimEtc::main()
         ret = ctrlEntrance();
         break;
     }
-
     return ret;
 }
 
-#line 535
 #line 535
 unsigned char ccGimEtc::ctrlWarning()
 {
     return 0;
 }
 
+#line 552
 void ccGimEtc::setGimRadPos(ccSpcChar* lspc)
 {
     ccObj* lhand;
@@ -273,38 +360,60 @@ void ccGimEtc::setGimRadPos(ccSpcChar* lspc)
 
     lhand = lspc->objHandR;
     sceVu0CopyMatrix(lmat, lhand->lwMatrix);
+
     sceVu0CopyVector(gimRad->pos, lmat[3]);
+
     sceVu0CopyVector(lpos, lmat[3]);
     sceVu0CopyVector(pos, lpos);
+
+
+
+
     lwmat2lmat(lmat, 1);
+
     lmat[3][0] = lmat[3][1] = lmat[3][2] = 0.0f;
+
     ccSetMat2Rot(lmat, ldirc);
+
+
     gimRad->rot[0] = ldirc[0];
     gimRad->rot[1] = ldirc[1];
     gimRad->rot[2] = ldirc[2];
+
+
     sceVu0CopyVector(dirc, ldirc);
 }
 
+#line 587
 unsigned char ccGimEtc::ctrlGimRadiator()
 {
     ccSpcChar* lspc;
 
+
     switch (actNum) {
+
+
+
     case 0:
         gimRad->radFlag = 1;
         actNum++;
         break;
     }
-
     if ((lspc = (ccSpcChar*)gimRad->GetUser())) {
+
+
         setGimRadPos(lspc);
+
         if (!(*(unsigned char*)lspc->ai & 1)) {
+
             delete gimRad;
             return 1;
         }
     }
 
     gimRad->main();
+
+
     return 0;
 }
 
@@ -684,7 +793,6 @@ unsigned char ccGimEtc::ctrlFountain()
     return 0;
 }
 
-#line 1481
 #line 1481
 unsigned char ccGimEtc::ctrlEntrance()
 {

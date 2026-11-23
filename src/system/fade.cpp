@@ -32,7 +32,6 @@ ccScFade::~ccScFade()
 }
 
 #line 57
-#line 57
 void ccScFade::Init()
 {
     int i;
@@ -337,26 +336,40 @@ int ccScFade::CheckFade(int pn)
 }
 
 #line 399
-#line 399
 void ccScFade::DeleteFade(int pn)
 {
     elm[pn].status = 0;
 }
 
+#line 409
 void ccScFade::SetTag(ccScFadeTexDL* t)
 {
     *(u_long128*)&t->nextTag = 0;
     t->nextTag.p[0] = 0x11000000;
     t->nextTag.p[1] = 0x50000006;
+
+
     *(u_long128*)&t->giftag = 0;
     t->giftag.NLOOP = 5;
     t->giftag.EOP = 1;
     t->giftag.NREG = 1;
     t->giftag.REGS0 = 0xE;
+
+
+
+
+
+
+
     t->testaddr = 0x47;
     *(ulong*)&t->test = 0x30000;
+
+
     t->zbufaddr = 0x4E;
     *(ulong*)&t->zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
+
+
+
     t->alpha1addr = 0x42;
     *(ulong*)&t->alpha1 = 0x44;
     t->pabeaddr = 0x49;

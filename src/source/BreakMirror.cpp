@@ -20,13 +20,19 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 76
 void BreakMirror::MainMirror()
 {
+
     if (f == 0) { SetData(); }
+
 
     if (f == 1) { Mbreak(); }
 
+
+
     if (f == 2) { EndData(); }
+
 }
 
 void BreakMirror::SetStream(ccStream* Setccs, int ID)
@@ -68,6 +74,7 @@ void BreakMirror::SetStream(ccStream* Setccs, int ID)
     }
 }
 
+#line 139
 BreakMirror::BreakMirror()
 {
     int i;
@@ -76,12 +83,22 @@ BreakMirror::BreakMirror()
         Mirclump[i] = 0;
     }
 
+
+
     g = 9.8f;
+
     dt = 0.6f;
+
+
     AX = 0.0f;
     AZ = -g;
+
+
     bound = 0.8f;
+
     f = 0;
+
+
 }
 
 #line 165
@@ -247,7 +264,6 @@ void BreakMirror::EndData()
     }
 }
 
-#line 384
 #line 384
 unsigned char BreakMirror::CheckAnmEnd()
 {

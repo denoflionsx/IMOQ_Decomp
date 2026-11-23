@@ -203,17 +203,26 @@ ROOTTOWN04::ROOTTOWN04()
     lensflare = new LENSFLARE(effccs);
 }
 
+#line 266
 ROOTTOWN04::~ROOTTOWN04()
 {
     int i;
+
+
 
     delete bg2[0];
     delete bg2[1];
     delete bg2[2];
     delete bg2[3];
     delete bg2[4];
+
     delete lensflare;
+
     for (i = 0; i < 25; i++) delete cloud[i];
+
+
+
+
 }
 
 void ROOTTOWN04::DrawBG()
@@ -536,11 +545,20 @@ void ROOTTOWN04::DrawMap()
     map[1]->SendPacketS();
 }
 
+#line 702
 void ROOTTOWN04::Draw()
 {
     int i;
     static float u = 0.0f;
     sceVu0FVECTOR camPos;
+
+
+
+
+
+
+
+
 
     if (!cloudFlag) {
         cloudFlag = 1;
@@ -549,22 +567,34 @@ void ROOTTOWN04::Draw()
         }
     }
 
+
+
     cameraGetPos(camPos, camID);
     worldman->SetActiveLayer(1);
+
     DrawBG();
     worldman->SetActiveLayer(1);
     DrawObj2();
     DrawObj();
     DrawFloor();
+
     DrawMap();
+
+
+
+
+
+
+
     worldman->SetActiveLayer(3);
     lensflare->Draw(ccs, "DMY_sr4lig1point", 0);
+
     if (cloudFlag) {
         for (i = 0; i < 25; i++) {
             cloud[i]->Move();
             cloud[i]->Draw();
         }
     }
-
     worldman->SetActiveLayer(0);
+
 }

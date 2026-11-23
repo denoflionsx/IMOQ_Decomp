@@ -143,17 +143,31 @@ ccChar* ccEntryEnemyG(ccEntry* ent)
     return ew;
 }
 
+#line 547
 static void ccDestEnemyG(ccEntryObj* obj)
 {
+
+
     ccEnemyG* gw = (ccEnemyG*)obj;
     ccEnemyWeaponCtrl* wc;
     ccEnemyDustCtrl* dc;
 
+
+
+
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
+
+
+
+
+
+
     dc = gw->dc;
     ccDeleteEnemyResource(dc);
+
+
 }
 
 ccEnemyG::ccEnemyG(ccEntry* ent)
@@ -310,25 +324,35 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
     destFunc = ccDestEnemyG;
 }
 
+#line 821
 unsigned char ccEnemyG::freeze()
 {
+
+
+
+
+
+
+
+
     if (freezeFlag) {
+
+
         if (goldFlag) {
+
             freezeFlag = 0;
+
             if (!cmndFlag) {
                 ccEntryCmnd(this);
             }
-
             return 0;
         }
-
         return 1;
     }
-
     return 0;
+
 }
 
-#line 854
 #line 854
 void ccEnemyG::think()
 {
@@ -600,9 +624,13 @@ void ccEnemyG::moveEGG()
     }
 }
 
+#line 1222
 void ccEnemyG::checkGold()
 {
+
+
     switch (eneId) {
+
     case 0x83:
     case 0x84:
     case 0x8C:
@@ -610,6 +638,7 @@ void ccEnemyG::checkGold()
     case 0x9A:
         goldVolume = 1;
         break;
+
     case 0x85:
     case 0x86:
     case 0x8D:
@@ -617,6 +646,7 @@ void ccEnemyG::checkGold()
     case 0x9B:
         goldVolume = 2;
         break;
+
     case 0x87:
     case 0x88:
     case 0x8E:
@@ -624,6 +654,7 @@ void ccEnemyG::checkGold()
     case 0x9C:
         goldVolume = 3;
         break;
+
     case 0x89:
     case 0x8A:
     case 0x8F:
@@ -633,15 +664,18 @@ void ccEnemyG::checkGold()
         break;
     }
 
+
     switch (eneType) {
     case 1:
         switch (eneId) {
+
         case 0x83:
         case 0x85:
         case 0x87:
         case 0x89:
             goldType = 1;
             break;
+
         case 0x84:
         case 0x86:
         case 0x88:
@@ -650,16 +684,24 @@ void ccEnemyG::checkGold()
             break;
         }
         break;
+
     case 2:
         goldType = 3;
         break;
+
     case 3:
         goldType = 4;
         break;
+
     case 4:
         goldType = 5;
         break;
     }
+
+
+
+
+
 
     switch (goldVolume) {
     case 3:
@@ -670,13 +712,47 @@ void ccEnemyG::checkGold()
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     switch (goldVolume) {
+
+
     case 1:
         goldParam[0] = 0;
         goldParam[1] = 0;
         goldParam[2] = 80;
         goldParam[3] = 80;
         break;
+
+
     case 2:
         switch (goldType) {
         case 1:
@@ -711,6 +787,14 @@ void ccEnemyG::checkGold()
             break;
         }
         break;
+
+
+
+
+
+
+
+
     case 3:
         switch (goldType) {
         case 1:
@@ -745,6 +829,11 @@ void ccEnemyG::checkGold()
             break;
         }
         break;
+
+
+
+
+
     case 4:
         switch (goldType) {
         case 1:
@@ -780,6 +869,16 @@ void ccEnemyG::checkGold()
         }
         break;
     }
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccEnemyG::setActGold(int act)
@@ -1340,14 +1439,23 @@ void ccEnemyG::exclusive()
     }
 }
 
+#line 2641
 void ccEnemyG::note(ccAnmNote* note)
 {
+
+
     if (wc) { wc->note(this, note); }
 
+
+
     switch (note->event) {
+
+
+
     case 1:
     case 2:
         if (dc) { dc->ctrl(this, 1); }
         break;
     }
+
 }

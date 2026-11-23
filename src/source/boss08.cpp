@@ -413,16 +413,20 @@ ccBoss08::ccBoss08()
 }
 
 #line 778
-#line 778
 ccBoss08::~ccBoss08()
 {
     delete anm;
 }
 
+#line 879
 void ccBoss08::Main()
 {
     ccBoss::Main();
     condition.hold = 0;
+
+
+
+
 }
 
 void ccBoss08::Slave()
@@ -715,6 +719,7 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 
+#line 1267
 void ccBoss08::SetPatternMode(int mode)
 {
     int* tbl = 0;
@@ -725,8 +730,14 @@ void ccBoss08::SetPatternMode(int mode)
         break;
     }
 
+
+
+
+
+
     SetPatternTbl(tbl);
     m_patMode = mode;
+
     patIndex = ExecPatternIndex(tbl, 0);
 }
 
@@ -785,13 +796,20 @@ void ccBoss08::OnThinkNeutral()
     }
 }
 
+#line 280
 inline void ccBoss08::ChangeNextPattern()
 {
+
+
     m_pauseCntDownFlag = 0;
+
+
+
+
     ccBoss::ChangeNextPattern();
+
 }
 
-#line 1429
 #line 1429
 void ccBoss08::OnThinkDmg()
 {
@@ -841,53 +859,69 @@ void ccBoss08::WaveFuncCB(ccAnm* anm, float* pos)
     }
 }
 
+#line 1511
 void ccBoss08::OnThinkWave()
 {
     dirc[2] = moveDirc;
+
+
+
+
+
     switch (actProccess) {
+
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             return;
         }
-
         CalcTargetInfo();
+
+
+
         EraseCmndTarget();
         {
+
+
             float d = 2.0943952f + centerDirc;
-
             if (d > 3.1415927f) d -= 6.2831855f;
-
             moveDirc = d;
             BeginJump(&m_jumpData, pos, d);
         }
 
         actProccess++;
+
         break;
+
+
     case 1:
     case 2:
     case 3:
         m_jumpData.time += 0.04f;
         if (m_jumpData.time >= 1.0f) {
             float d = 2.0943952f + moveDirc;
-
             if (d > 3.1415927f) d -= 6.2831855f;
-
             moveDirc = d;
             BeginJump(&m_jumpData, pos, d);
+
+
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             ccBossEffWaveCreate(pos, WaveFuncCB);
+
             actProccess++;
         }
 
         _calcJumpPos(pos, &m_jumpData);
+
         break;
+
     case 4:
         EntryCmndTarget();
         ChangeNextPattern();
         break;
     }
+
 }
 
 void ccBoss08::OnThinkEscape()
@@ -1063,6 +1097,7 @@ void ccBoss08::OnThinkPollen()
     }
 }
 
+#line 1820
 void ccBoss08::OnThinkBodyPress()
 {
     sceVu0FVECTOR tpos;
@@ -1072,43 +1107,73 @@ void ccBoss08::OnThinkBodyPress()
     sceVu0FVECTOR p1;
     sceVu0FVECTOR p2;
 
+
+
+
     ZERO_VECTOR(offset);
     sceVu0UnitMatrix(mat);
+
     sceVu0CopyVector(tpos, targetPos);
+
+
     if (ccCheckTarget(targetChar)) {
         targetChar->EntryAffect(this, 5, 30000, 0, 0);
     }
-
     switch (actProccess) {
     case 0:
         if (anmStatus || anm->frameNow == 0) {
+
             _InitPress();
+
+
             moveSpd = 0.0f;
             ZERO_VECTOR(moveVector);
+
             actProccess++;
         }
         break;
+
+
     case 1:
         if (targetDist < 50.0f) {
+
+
+
+
             if (ccCheckTarget(targetChar)) {
                 targetChar->EntryAffect(this, 1, 0, 0, 0);
             }
-
             sceVu0CopyVector(pos, tpos);
+
+
+
+
             param[0] = 1.0f; param[1] = 0.3f; param[2] = 20.0f;
             ccBossEffAutoSamonRingCreate(tpos, dirc, param, 203);
+
+
+
+
             break;
         }
+
+
+
+
 
         sceVu0CopyVector(p1, m_prevPressPos);
         sceVu0CopyVector(p2, tpos);
         p1[2] += 500.0f; p2[2] += 500.0f;
         Bezier3(pos, m_prevPressPos, p1, p2, tpos, m_splineTime);
+
         ccTransPosW2P(posP, pos);
         CalcTargetInfo();
+
         m_splineTime += 0.03f;
         break;
     }
+
+
 }
 
 void ccBoss08::OnThinkDie()
@@ -1252,11 +1317,18 @@ void ccBoss08::OnThinkMagic()
     }
 }
 
+#line 2173
 void ccBoss08::_ChangeVibeType(int n)
 {
+
+
+
+
+
     m_vibeType = n;
     m_vibeChanged = 1;
     m_preFlash = 0;
+
     if (n == 4) {
         m_vibeChanged = 0;
         m_preFlash = 1;
@@ -1283,27 +1355,42 @@ void ccBoss08::_InitPress()
     m_splineTime = 0.0f;
 }
 
+#line 2220
 ccBoss08Seed::ccBoss08Seed()
 {
     ENTRYAFTERIMAGE_T* eai;
-
     SetBaseParam(ccGetBossParam(44), &param);
+
     actAnmTbl = boss08SeedAnmTbl;
+
+
     ZERO_VECTOR(bodyHit.pos);
     bodyHit.radius = 300.0f;
     bodyHit.height = 300.0f;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
+
     ccsc = ccStream::GetCCSAdrs("x81");
     anm = new ccAnm;
+
     ChangeAction(0, 3, 4);
+
     ZERO_VECTOR(pos);
     ZERO_VECTOR(dirc);
+
+
     InitAfterImage(anm, 256);
+
+
     m_expCount = 150;
+
     m_blinkTime = 30;
+
     m_rangeOutFlag = 0;
+
     m_gpCharge = 0;
+
+
     eai = &m_eai;
     eai->color = 0x5050FF;
     eai->transparency = 1.0f;
@@ -1312,6 +1399,7 @@ ccBoss08Seed::ccBoss08Seed()
     eai->ss[0] = eai->ss[1] = eai->ss[2] = 3.0f; eai->ss[3] = 1.0f;
     eai->es[0] = eai->es[1] = eai->es[2] = 9.0f; eai->es[3] = 1.0f;
     eai->scaleTime = 30.0f;
+
 }
 
 #line 2266
@@ -1457,6 +1545,7 @@ void ccBoss08Seed::Main()
     }
 }
 
+#line 2441
 void ccBoss08Seed::PreDrawAnm()
 {
     sceVu0FVECTOR s;
@@ -1464,10 +1553,14 @@ void ccBoss08Seed::PreDrawAnm()
 
     ZERO_VECTOR(s);
     s[0] = s[1] = s[2] = 3.0f;
+
+
     sceVu0CopyVector(p, pos);
     p[2] += 50.0f;
+
     anmStatus = anm->AnimateForward();
     anm->SetMatrix_PosRotZYXScale(p, dirc, s);
+
     anm->Draw();
 }
 
@@ -1477,16 +1570,26 @@ void ccBoss08Seed::Think()
     case 3:
         OnThinkFly();
         break;
+
     case 4:
         OnThinkCountDown();
         break;
+
     case 5:
         OnThinkFire();
         break;
+
     case 14:
         OnThinkDead();
         break;
     }
+
+
+
+
+
+
+
 }
 
 void ccBoss08Seed::Order(int order)
@@ -1596,6 +1699,7 @@ void ccBoss08Seed::OnThinkFly()
     dirc[2] = DEG2RAD(m_rotSpeed[2] + RAD2DEG(dirc[2]));
 }
 
+#line 142
 inline void ccBoss08Seed::OnExit()
 {
     ccBoss::OnExit();
@@ -1603,10 +1707,11 @@ inline void ccBoss08Seed::OnExit()
     OffBodyHit();
     m_rangeOutFlag = 0;
     ccDeleteCmnd(this);
+
+
     if (ccCheckParticleGenerator(m_gpCharge)) {
         m_gpCharge->ParticleDelete();
     }
-
     m_gpCharge = 0;
 }
 

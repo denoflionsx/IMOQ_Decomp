@@ -155,7 +155,6 @@ void ccStreamLoadPlay::WaitEnd()
 }
 
 #line 249
-#line 249
 void ccStreamLoadPlay::ResetPause()
 {
     ccsTbl[readNum].flag &= ~StreamScenePaused;
@@ -188,7 +187,6 @@ void ccStreamLoadPlay::ExitScene()
     exitScene = 1;
 }
 
-#line 334
 #line 334
 static void ccReadThread(ccTscb* tsm)
 {
@@ -442,20 +440,40 @@ void ccStreamLoadPlay::DecodeThread(ccTscb* tsm)
     }
 }
 
+#line 780
 void ccRequestLoadStream(int code)
 {
     ccStreamLoadPlay* slp;
 
+
+
+
+
     ccPcmSound::active->Open();
+
+
+
     strPtr = 0;
+
     slp = ccStreamInit(code);
+
     ccSndStreamCtrl(code, slp->sd, 0);
+
     slp->RequestStrPlay(0);
+
+
+
     ccSndStreamCtrl(code, slp->sd, 1);
     ccSnd->strSeEnd();
+
+
     ccPcmSound::active->Close();
+
+
     ccBreathThread(1);
+
     delete slp;
+
     strPtr = 0;
 }
 
@@ -564,18 +582,28 @@ void ccStreamLoadPlay::RequestStrPlay(int param)
     streamEndFlag = 0;
 }
 
+#line 1035
 void ccStreamLoadPlay::searchPreLoad()
 {
     int* param;
     STREAMDATA* data;
 
+
+
+
+
+
     binOfs = sd->ofs;
     param = (int*)&binOfs;
+
+
+
     for (data = sd + 1; data->name; data++) {
         if (data->type == -2) {
             ccLoadStreamOnMem(data, param);
         }
     }
+
 
     for (data = sd + 1; data->name; data++) {
         if (data->flag == 0x10) {
@@ -963,7 +991,6 @@ ccStream* ccGetStreamAdrs()
 
 }
 
-#line 1726
 #line 1726
 int ccGetStreamCode()
 {

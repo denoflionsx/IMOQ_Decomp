@@ -687,67 +687,78 @@ static void WaitMsg(BOOK* b)
     b->msgDispFlag = 0;
 }
 
+#line 1474
 int BOOK::CheckBookLimit(int idx, int val)
 {
     int vol;
 
     countOver = 0;
+
+
     if (!(vol = volumeNum)) vol = 1;
+
 
     vol--;
     if (vol != 4) {
         switch (type) {
         case 0:
             if (book01CountLimit[vol * 2 + idx] < val) {
+
                 countOver = 1;
                 return book01CountLimit[vol * 2 + idx];
             }
             break;
         case 1:
             if (book02CountLimit[vol * 3 + idx] < val) {
+
                 countOver = 1;
                 return book02CountLimit[vol * 3 + idx];
             }
             break;
         case 2:
             if (book03CountLimit[vol * 2 + idx] < val) {
+
                 countOver = 1;
                 return book03CountLimit[vol * 2 + idx];
             }
             break;
         case 3:
             if (book04CountLimit[vol + idx] < val) {
+
                 countOver = 1;
                 return book04CountLimit[vol + idx];
             }
             break;
         case 4:
             if (book05CountLimit[vol + idx] < val) {
+
                 countOver = 1;
                 return book05CountLimit[vol + idx];
             }
             break;
         case 5:
             if (book06CountLimit[vol * 3 + idx] < val) {
+
                 countOver = 1;
                 return book06CountLimit[vol * 3 + idx];
             }
             break;
         case 6:
             if (book07CountLimit[vol * 3 + idx] < val) {
+
                 countOver = 1;
                 return book07CountLimit[vol * 3 + idx];
             }
             break;
         case 7:
             if (book08CountLimit[vol + idx] < val) {
+
                 countOver = 1;
                 return book08CountLimit[vol + idx];
             }
             break;
         }
     }
-
     return val;
 }
 
@@ -835,11 +846,13 @@ static int DroppedCount()
     return ccSys->count;
 }
 
+#line 1709
 void BOOK::Draw()
 {
     int i;
 
     for (i = 0; i < 4; i++) checkValue[i] = 0;
+
 
     switch (type) {
     case 0:
@@ -868,66 +881,133 @@ void BOOK::Draw()
         break;
     }
 
+
     win->SetAlpha(0x80);
+
     win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
     win->DispSquare(BookOfs[type * 3 + 1], BookOfs[type * 3 + 2], 0);
+
+
+
     switch (type) {
+
     case 0:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
+
+
+
         win->DispSelectCursol(curX - 14, curY, 16, sel, 0x80, 3);
+
         break;
+
     case 1:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
+
+
+
         win->DispSelectCursol(curX - 14, curY, 19, sel, 0x80, 3);
+
         break;
     case 2:
         if (!isSubWinOpen) {
+
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
+
+
+
+
+
+
             win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
+
             win->SetDrawPos(BOOK_WIN_X(type) + 252, BookOfs[type * 3] + 96);
             win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
         }
+
         break;
     case 3:
         if (!isSubWinOpen) {
+
+
+
+
+
+
+
+
+
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
             win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
+
             win->SetDrawPos(BOOK_WIN_X(type) + 252, BookOfs[type * 3] + 76);
             win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
         }
+
         break;
+
     case 4:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
+
+
+
+
+
+
+
+
+
+
         win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
         win->SetDrawPos(BOOK_WIN_X(type) + 252, BookOfs[type * 3] + 76);
         win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
+
         break;
+
     case 5:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
+
+
+
         win->DispSelectCursol(curX - 14, curY, 21, sel, 0x80, 3);
+
         break;
+
     case 6:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
+
+
+
         win->DispSelectCursol(curX - 14, curY, 16, sel, 0x80, 3);
+
         break;
     case 7:
         if (!isSubWinOpen) {
+
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
             win->DispSelectCursol(curX - 14, curY, 10, sel, 0x80, 3);
         }
-
         if (isSubWinOpen == 2) {
+
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
+
+
+
+
+
+
             win->DispSelectCursol(curX - 14, curY, 14, sel + scrollInfo.allIndex, 0x80, 3);
+
             win->SetDrawPos(BOOK_WIN_X(type) + 224, BookOfs[type * 3] + 76);
             win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
         }
         break;
     }
 
+
     win->SendPacket();
     button->SendPacket();
     menuWin->Trans();
+
     bg->SetTexPos(0, 0, 1);
     bg->SetTexelSize(256, 256);
     bg->SetDrawSize(512.0f, 512.0f);
@@ -935,9 +1015,9 @@ void BOOK::Draw()
     bg->SetAlpha(0x80);
     bg->MakePacket(0, 1);
     bg->SendPacket();
+
 }
 
-#line 1879
 #line 1879
 void BOOK::CheckItemGet()
 {
@@ -1049,6 +1129,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
     return flag;
 }
 
+#line 2401
 void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     int hour;
@@ -1057,34 +1138,55 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s0[128];
     char s1[128];
 
+
     if (saveData->hyProccess[type][sel] < num) {
+
+
         RewardFlash(this);
+
         switch (sel) {
+
         case 0:
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
+
+
+
+
+
             strcpy(s0, BookItemMsg10.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg10.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
+
             WaitMsg(this);
             break;
+
         case 1:
             hour = itemtbl->cnt / 10000;
             min = itemtbl->cnt % 10000 / 100;
             sec = itemtbl->cnt % 10000 % 100;
+
             SetTimeStr(s0, hour, min, sec);
             strcpy(s1, (char*)s0);
+
+
+
+
+
             strcpy(s0, BookItemMsg11.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg11.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
+
             WaitMsg(this);
             break;
         }
 
+
         OpenMsg(BookItemMsg1.str[1], BookItemMsg1.str[2], 0);
         WaitMsg(this);
+
         if (BookAddItem(itemtbl) == 1) { saveData->hyProccess[type][sel] = num; }
     }
 }
@@ -1094,40 +1196,69 @@ void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s0[128];
     char s1[128];
 
+
+
+
     if (saveData->hyProccess[type][sel] < num) {
+
+
         RewardFlash(this);
+
         switch (sel) {
+
         case 0:
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
+
+
+
+
+
             strcpy(s0, BookItemMsg20.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg20.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
+
             WaitMsg(this);
             break;
+
         case 1:
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
+
+
+
+
+
             strcpy(s0, BookItemMsg21.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg21.str[2]);
             OpenMsg(s0, BookItemMsg21.str[3], 0);
+
             WaitMsg(this);
             break;
+
         case 2:
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
+
+
+
+
+
             strcpy(s0, BookItemMsg22.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg22.str[2]);
             OpenMsg(s0, BookItemMsg22.str[3], 0);
+
             WaitMsg(this);
             break;
         }
 
+
         OpenMsg(BookItemMsg2.str[1], BookItemMsg2.str[2], 0);
         WaitMsg(this);
+
         if (BookAddItem(itemtbl) == 1) { saveData->hyProccess[type][sel] = num; }
     }
 }
@@ -1818,7 +1949,6 @@ void BOOK::Disp01()
 }
 
 #line 3211
-#line 3211
 void BOOK::CheckItemGet01()
 {
 
@@ -1849,7 +1979,6 @@ void BOOK::PadControl01()
     } else wait--;
 }
 
-#line 3243
 #line 3243
 void BOOK::CheckItemGet02()
 {

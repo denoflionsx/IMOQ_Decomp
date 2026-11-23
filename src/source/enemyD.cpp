@@ -176,13 +176,20 @@ static void ccDestEnemyD(ccEntryObj* obj)
     ccDeleteEnemyResource(dc);
 }
 
+#line 626
 ccEnemyD::ccEnemyD(ccEntry* ent)
 {
+
     initEnemy(ent);
+
+
     actNum = 0;
     actCnt = 0;
     anmNumOld = -1;
     anmNum = 6;
+
+
+
     switch (eneId) {
     case 89:
         eneType = 0;
@@ -211,45 +218,75 @@ ccEnemyD::ccEnemyD(ccEntry* ent)
         break;
     }
 
+
+
+
+
     wc = 0;
     switch (eneType) {
+
+
+
     case 0:
         wc = new ccEnemyWeaponCtrl(1, edx1WpInfo, this);
         break;
+
+
+
     case 1:
         wc = new ccEnemyWeaponCtrl(2, edi1WpInfo, this);
         break;
+
+
+
+
     case 2:
         wc = new ccEnemyWeaponCtrl(4, edd1WpInfo, this);
         break;
+
+
+
     case 3:
         wc = new ccEnemyWeaponCtrl(3, edv1WpInfo, this);
         break;
+
+
     case 4:
         wc = new ccEnemyWeaponCtrl(6, ede1WpInfo, this);
         break;
     }
 
+
+
+
+
+
     dc = 0;
     switch (eneType) {
+
     case 1:
         dc = new ccEnemyDustCtrl(2, edi1DustInfo, this);
         break;
+
     case 2:
         dc = new ccEnemyDustCtrl(3, edd1DustInfo, this);
         break;
+
     case 3:
         dc = new ccEnemyDustCtrl(1, edv1DustInfo, this);
         break;
+
     case 4:
         dc = new ccEnemyDustCtrl(6, ede1DustInfo, this);
         break;
     }
 
+
+
+
     destFunc = ccDestEnemyD;
 }
 
-#line 739
 #line 739
 void ccEnemyD::think()
 {
@@ -483,11 +520,22 @@ void ccEnemyD::moveEDD()
     }
 }
 
+#line 1089
 void ccEnemyD::exclusive()
 {
+
+
     if (wc) { wc->ctrl(this); }
 
+
+
     if (dc) { dc->ctrl(this, 0); }
+
+
+
+
+
+
 
     switch (eneType) {
     case 3:
@@ -498,22 +546,34 @@ void ccEnemyD::exclusive()
 #pragma stale_hascall(0, 1)
             ccSetDist(&zoffs, -50.0f, 0.08f);
             break;
+
+
         default:
             ccSetDist(&zoffs, 0.0f, 0.2f);
             break;
         }
         break;
     }
+
 }
 
+#line 1128
 void ccEnemyD::note(ccAnmNote* note)
 {
+
+
     if (wc) { wc->note(this, note); }
 
+
+
     switch (note->event) {
+
+
+
     case 1:
     case 2:
         if (dc) { dc->ctrl(this, 1); }
         break;
     }
+
 }

@@ -1061,7 +1061,6 @@ void ccChangeCmndTarget(ccChar* cmnd)
 
 // Whether cmnd is in a command list
 #line 1379
-#line 1379
 unsigned char ccCheckTarget(ccChar* cmnd)
 {
     ccChar* cmndt;

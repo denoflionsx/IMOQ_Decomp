@@ -207,6 +207,7 @@ void kyviaCore::CoreInit(signed short kLv)
 }
 
 // attribute picks one of the paired tables
+#line 366
 void kyviaCore::SetCoreBaseParam(int kLv, int attribute)
 {
     ccBossParamData* BossParam;
@@ -288,25 +289,40 @@ kyviaCore::kyviaCore()
 {
     InitData();
     OffDraw();
+
     ((ccChar*)plw.pw)->GetPos(pos);
+
     ZERO_VECTOR(dirc);
+
+
+
     clump = 0;
+
+
     bossCamSW = 0;
+
     t.color = 0x187500;
+
     t.colorAlpha = 30.0f;
     t.colorSpd = 0.0f;
     t.maxFrame = 80.0f;
     t.transparency = 0.5f;
     t.transSpd = -0.02f;
+
 }
 
+#line 472
 kyviaCore::~kyviaCore()
 {
     if (clump) { delete clump; }
 
+
     delete anm;
     delete anmw;
+
+
     delete[] (kyviaGomora*)slaveCtrl[0];
+
 }
 
 void kyviaCore::Action()
@@ -805,23 +821,26 @@ void kyviaCore::KyviaExModeOn()
     }
 }
 
+#line 1330
 void kyviaCore::CoreVoice(int Mode)
 {
     ConeVoiceCou++;
+
     if (Mode) {
+
         if (ConeVoiceCou == 1) ccSeOn3DNote(0xC1, pos, 0x3A);
-
         if (ConeVoiceCou == 5) ccSeOn3DNote(0xC2, pos, 0x40);
-
         if (ConeVoiceCou == 12) ccSeOn3DNote(0xC1, pos, 0x39);
+
     }
     else {
+
+
         if (ConeVoiceCou == 1) ccSeOn3DNote(0xC1, pos, 0x38);
-
         if (ConeVoiceCou == 5) ccSeOn3DNote(0xC2, pos, 0x3C);
-
         if (ConeVoiceCou == 12) ccSeOn3DNote(0xC1, pos, 0x3A);
     }
+
 }
 
 void kyviaCore::Think()
@@ -952,27 +971,48 @@ void kyviaCore::ThinkESCAPE()
 }
 
 // Reloads parameters; keeps HP and death state
+#line 1566
 void kyviaCore::ChangeAttribute()
 {
     int TempDead;
-
     if (!KyviaExFlg) {
+
         TempDead = 0;
         if (condition.dead == 1) { TempDead = 1; }
 
         if (!Myattribute) {
+
             Myattribute = 1;
+
         }
         else {
+
             Myattribute = 0;
         }
 
+
         SetCoreBaseParam(KyviaLV, Myattribute);
+
         HP = DmgCount;
         if (TempDead) { condition.dead = 1; }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 1611
 void kyviaCore::CharHoldON(float* Vec, int RangeX, int RangeY)
 {
     ccChar* ch;
@@ -982,7 +1022,14 @@ void kyviaCore::CharHoldON(float* Vec, int RangeX, int RangeY)
     int i;
 
     for (i = 0; i < 3; i++) {
+
         ch = ccPartyManager.GetMemberChar(i);
+
+
+
+
+
+
         if (ccCheckTarget(ch)) {
             sceVu0CopyVector(pos, ch->pos);
             X = fabs(pos[0] - Vec[0]);
@@ -990,24 +1037,41 @@ void kyviaCore::CharHoldON(float* Vec, int RangeX, int RangeY)
             if (X < RangeX && Y < RangeY) { ch->EntryAffect(this, 5, -1, 0, 0); }
         }
     }
+
 }
 
+#line 1658
 void kyviaCore::FadeCore()
 {
+
+
+
     if (0.0f == timeFlg) {
         switch (CoreState) {
+
         case 7:
             Alpha += 0.05f;
+
             if (Alpha > 1.0f) {
+
                 timeFlg = 1.0f;
                 CoreState = tempState;
                 Alpha = 1.0f;
                 FadeFlg = 1;
+
                 EntryCmndTarget();
             }
+
+
+
+
+
+
             break;
+
         case 8:
             Alpha -= 0.05f;
+
             if (Alpha < 0.0f) {
                 Alpha = 0.0f;
                 FadeFlg = 1;
@@ -1016,8 +1080,17 @@ void kyviaCore::FadeCore()
             break;
         }
     }
+
+
+
+
+
+
+
+
 }
 
+#line 1709
 void kyviaCore::EndFadeEX()
 {
     timeFlg = 1.0f;
@@ -1025,6 +1098,11 @@ void kyviaCore::EndFadeEX()
     Alpha = 1.0f;
     FadeFlg = 1;
     EntryCmndTarget();
+
+
+
+
+
 }
 
 // 0 while a living slave is still fading
@@ -1125,15 +1203,21 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
     return Gomorastate;
 }
 
+#line 1853
 void kyviaCore::JudgmentDmgAnm()
 {
+
     switch (actNum) {
+
     case 2:
         if (abs(ccRand() % 10) < 2) {
+
             kDmgFlg = 4;
         }
         break;
     }
+
+
 }
 
 // Slave phase: Dmgtime frames (kAtkFlg 2) or DmgWait damage (1)
@@ -1372,12 +1456,20 @@ void kyviaCore::ActionEnd()
     NO++;
 }
 
+#line 2198
 void kyviaCore::ActionDecision()
 {
     int CharFlg;
 
+
+
+
+
     CharFlg = ccRand() % 15;
     targetChar = SelectTarget(CharFlg, 999999.0f);
+
+
+
 }
 
 // Spline path, one segment per timeMode
@@ -1434,6 +1526,7 @@ void kyviaCore::SwitchActionPattern()
 }
 
 // Catmull-Rom through the four points at time
+#line 2279
 void kyviaCore::MoveSpline(float* point1, float* point2, float* point3, float* point4)
 {
     sceVu0FVECTOR bVec;
@@ -1441,19 +1534,33 @@ void kyviaCore::MoveSpline(float* point1, float* point2, float* point3, float* p
     float T3;
     sceVu0FMATRIX mat;
 
+
+
+
     T2 = time * time;
     T3 = T2 * time;
     sceVu0UnitMatrix(mat);
+
     bVec[0] = -0.5f * T3 + T2 - 0.5f * time;
     bVec[1] = 1.0f + (1.5f * T3 + -2.5f * T2);
     bVec[2] = 0.5f * time + (-1.5f * T3 + 2.0f * T2);
     bVec[3] = 0.5f * T3 - 0.5f * T2;
+
+
     sceVu0CopyVector(mat[0], point1);
     sceVu0CopyVector(mat[1], point2);
     sceVu0CopyVector(mat[2], point3);
     sceVu0CopyVector(mat[3], point4);
+
     sceVu0ApplyMatrix(pos, mat, bVec);
+
     pos[3] = 1.0f;
+
+
+
+
+
+
 }
 
 #line 2316
@@ -1475,75 +1582,102 @@ void kyviaCore::SetSpPoint()
     sceVu0UnitMatrix(InitMat);
     ZERO_VECTOR(InitPos);
     ZERO_VECTOR(SetP);
+
     InitPos[1] = fabs(ccRandF(350.0f)) + fabs(ccRandF(150.0f));
+
+
     sceVu0ApplyMatrix(InitPos, InitMat, InitPos);
     sceVu0AddVector(NewPos, InitPos, DiscPos);
+
     sceVu0CopyVector(SpVec1, pos);
     sceVu0CopyVector(SpVec2, NewPos);
     sceVu0CopyVector(SpVec3, NewPos);
     sceVu0CopyVector(SpVec4, NewPos);
+
+
     MovePattern = abs(ccRand() % 3);
+
+
     switch (MovePattern) {
+
     case 0:
         SetP[0] = fabs(ccRandF(650.0f));
         SetP[1] = fabs(ccRandF(100.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec2, SpVec2, SetP);
+
         SetP[0] = -100.0 + fabs(ccRandF(650.0f));
         SetP[1] = -50.0 + -1.0 * fabs(ccRandF(300.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec3, SpVec3, SetP);
+
         SetP[0] = ccRandF(450.0f);
         SetP[1] = fabs(ccRandF(100.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec4, SpVec4, SetP);
         break;
+
+
     case 1:
         SetP[0] = ccRandF(650.0f);
         SetP[1] = -1.0 * fabs(ccRandF(700.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec2, SpVec2, SetP);
+
         SetP[0] = 100.0 + fabs(ccRandF(450.0f));
         SetP[1] = fabs(ccRandF(100.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec3, SpVec3, SetP);
+
         SetP[0] = -100.0 + fabs(ccRandF(450.0f));
         SetP[1] = -50.0 + -1.0 * fabs(ccRandF(500.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec4, SpVec4, SetP);
+
         break;
+
+
     case 2:
         SetP[0] = fabs(ccRandF(600.0f));
         SetP[1] = -1.0 * fabs(ccRandF(800.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec2, SpVec2, SetP);
+
         SetP[0] = ccRandF(650.0f);
         SetP[1] = fabs(ccRandF(100.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec3, SpVec3, SetP);
+
         SetP[0] = -100.0 + fabs(ccRandF(650.0f));
         SetP[1] = -50.0 + -1.0 * fabs(ccRandF(700.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec4, SpVec4, SetP);
+
         break;
+
+
     default:
         SetP[0] = ccRandF(650.0f);
         SetP[1] = -1.0 * fabs(ccRandF(500.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec2, SpVec2, SetP);
+
         SetP[0] = ccRandF(650.0f);
         SetP[1] = 50.0 + fabs(ccRandF(100.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec3, SpVec3, SetP);
+
+
         SetP[0] = -100.0 + fabs(ccRandF(450.0f));
         SetP[1] = -50.0 + -1.0 * fabs(ccRandF(600.0f));
         SetP[2] = fabs(ccRandF(100.0f));
         sceVu0AddVector(SpVec4, SpVec4, SetP);
         break;
     }
+
+
 }
 
-#line 2435
 #line 2435
 void kyviaCore::Slave()
 {
@@ -1662,67 +1796,93 @@ int kyviaCore::AtkGomora()
     DeadCou = 0;
     slv = (kyviaGomora*)slaveCtrl[0];
     for (i = 0; i < slaveNum[0]; i++) {
+
+
         if (slv->state != 2 && slv->state != 3) {
             slv->TmpAtkFlg = 1;
+
         }
 
         slv++;
+
     }
 
     return DeadCou;
 }
 
+#line 2569
 void kyviaCore::FadeOutGomora()
 {
     kyviaGomora* slv;
     int i;
-
     slv = (kyviaGomora*)slaveCtrl[0];
     for (i = 0; i < slaveNum[0]; i++) {
+
+
         if (slv->state != 2 && slv->state != 3) {
             slv->SetGomoraState(6);
+
         }
 
         slv++;
+
     }
+
 }
 
+#line 2589
 void kyviaCore::FadeInGomora()
 {
     kyviaGomora* slv;
     int i;
-
     slv = (kyviaGomora*)slaveCtrl[0];
     for (i = 0; i < slaveNum[0]; i++) {
+
+
         if (slv->state != 2 && slv->state != 3) {
             slv->SetGomoraState(5);
+
         }
 
         slv++;
+
     }
+
 }
 
 // Revives the first dead slave; skips attribute 4
+#line 2610
 void kyviaCore::EntryGomora()
 {
     kyviaGomora* slv;
     int i;
 
+
     slv = (kyviaGomora*)slaveCtrl[0];
+
+
     for (i = 0; i < slaveNum[0]; i++) {
+
         if (slv->GetAttribute() == 4) {
+
             slv++;
+
             continue;
+
         }
 
         if (slv->state == 2 || slv->state == 3) {
             slv->SetDiscPos(DiscPos);
             NowGomoraNum = EntrySlave(0, 1);
+
             return;
         }
 
         slv++;
     }
+
+
+
 }
 
 void kyviaCore::StartGomora()

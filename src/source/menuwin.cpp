@@ -17,9 +17,13 @@ static inline void SetScale(ccSprite* s, float w, float h)
     s->sy = h;
 }
 
+#line 49
 ccMenuWindow::ccMenuWindow()
 {
+
     CopyTex(menuWin);
+
+
     InitCursol(0);
 }
 
@@ -188,7 +192,6 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
     }
 }
 
-#line 212
 #line 212
 void ccMenuWindow::SetType(int t)
 {
@@ -456,6 +459,7 @@ static void DrawFrameSides(ccMenuWindow* window, int rows, char (&tiles)[5])
     window->DispLine(3, rows, tiles);
 }
 
+#line 472
 void ccMenuWindow::DispSquare(int w, int h, char* str)
 {
     float x = dx;
@@ -463,22 +467,24 @@ void ccMenuWindow::DispSquare(int w, int h, char* str)
 
     SetType(1);
     {
-        char uc[] = { 2, 6, w, 3, -1 };
 
+
+        char uc[] = { 2, 6, w, 3, -1 };
         DrawFrameEdge(this, 1, uc);
     }
 
+
     if (h > 0) {
         char mc[] = { 8, 1, w, 9, -1 };
-
         DrawFrameSides(this, h, mc);
     }
 
+
     {
         char bc[] = { 4, 7, w, 5, -1 };
-
         DrawFrameEdge(this, 2, bc);
     }
+
 
     if (str) {
         SetPos(x, y);
@@ -486,24 +492,27 @@ void ccMenuWindow::DispSquare(int w, int h, char* str)
     }
 }
 
+#line 507
 void ccMenuWindow::DispSquareName(spointer w, int h)
 {
     float x = dx;
     float y = dy;
 
     SetType(1);
+
+
     dy += 20.0f;
     if (h > 0) {
         char mc[] = { 8, 1, w, 9, -1 };
-
         DrawFrameSides(this, h + 1, mc);
     }
 
+
     {
         char bc[] = { 4, 7, w, 5, -1 };
-
         DrawFrameEdge(this, 2, bc);
     }
+
 
     dx = x;
     dy = y;
@@ -738,26 +747,38 @@ void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
     }
 }
 
+#line 890
 void ccMenuWindow::DispSlideBar(int w, int now, int m)
 {
     float x = dx;
     float y = dy;
 
     SetType(1);
+
+
+
     SetScale(su, sv);
     MakePacket(11, 1);
+
     SetScale(su * w, sv);
     MakePacket(12, 1);
+
     SetScale(su, sv);
     MakePacket(13, 1);
+
+
+
     SetPos((x = 6.0f + x) - 5.0f + now * (su * w + 18) / m, 6.0f + y);
     MakePacket(29, 1);
+
+
     SetColor(22);
     SetTexPos(84, 128, 1);
     SetDrawSize(now * (su * w + 18) / m, 8.0f);
     SetTexelSize(8, 8);
     SetPos(x, 4.0f + y);
     MakePacket(0, 1);
+
     SetColor(7);
     SetType(1);
 }
@@ -783,7 +804,6 @@ void ccMenuWindow::DispLineH(int h)
     MakePacket(20, 1);
 }
 
-#line 951
 #line 951
 void ccMenuWindow::DispLineV(int v)
 {
@@ -1145,7 +1165,6 @@ void ccInitMenuWindow(ccLayer* layer)
 }
 
 #line 1393
-#line 1393
 void ccDelMenuWindow()
 {
     delete menuWin;
@@ -1280,16 +1299,25 @@ void ccNoiz::Draw()
     ccLayer::active = saveLayer;
 }
 
+#line 1650
 ccFacePanel::ccFacePanel(ccLayer* layer)
 {
     face = new ccSprite;
     face->SetPrim(2, 0);
     face->layer = layer;
+
+
+
     face->SetTex("xwin_f00", "TEX_xwin_f18", 1);
+
     face->SetTexPos(0, 0, 1);
+
     win = new ccMenuWindow;
     win->SetPrim(32, 0);
     win->layer = layer;
+
+
+
 }
 
 #line 1670

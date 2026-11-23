@@ -228,7 +228,6 @@ void ccSaveSys::LoadInfoReq(int pn)
 }
 
 #line 293
-#line 293
 void ccSaveSys::LoadInfoPrevReq(int pn)
 {
     InitInfo();
@@ -1021,8 +1020,13 @@ ccSaveData::ccSaveData()
     Init(0);
 }
 
+#line 1178
 ccSaveData::~ccSaveData()
 {
+
+
+
+
 }
 
 ccSaveData* saveData;
@@ -1432,6 +1436,7 @@ void ccSaveData::ConvGame()
     newGameFlag = 2;
 }
 
+#line 1842
 void ccSaveData::SetDefaultWord()
 {
     if (volumeNum > 0) {
@@ -1450,6 +1455,8 @@ void ccSaveData::SetDefaultWord()
         wordList[4] |= 1;
         wordList[4] |= 2;
         wordList[4] |= 8;
+
+
         wordList[4] |= 0x10;
         wordList[4] |= 0x20;
         wordList[4] |= 0x40;
@@ -1463,15 +1470,18 @@ void ccSaveData::SetDefaultWord()
         wordList[4] |= 0x4000;
         wordList[4] |= 0x8000;
         wordList[4] |= 0x10000;
+
         wordList[4] |= 0x40000;
         wordList[4] |= 0x80000;
         wordList[4] |= 0x100000;
     }
 
+
     if (volumeNum >= 2) {
         wordList[3] |= 0x800000;
         wordList[4] |= 0x200;
         wordList[4] |= 0x200000;
+
         wordList[5] |= 2;
         wordList[5] |= 4;
         wordList[5] |= 8;
@@ -1484,6 +1494,7 @@ void ccSaveData::SetDefaultWord()
         wordList[5] |= 0x400;
         wordList[5] |= 0x800;
         wordList[5] |= 0x1000;
+
         wordList[5] |= 0x10000;
         wordList[5] |= 0x20000;
         wordList[5] |= 0x40000;
@@ -1497,6 +1508,7 @@ void ccSaveData::SetDefaultWord()
         wordList[5] |= 0x04000000;
         wordList[5] |= 0x08000000;
         wordList[5] |= 0x10000000;
+
         wordList[5] |= 0x80000000;
         wordList[6] |= 1;
         wordList[6] |= 2;
@@ -1508,10 +1520,12 @@ void ccSaveData::SetDefaultWord()
         wordList[6] |= 0x80;
     }
 
+
     if (volumeNum >= 3) {
         wordList[5] |= 4;
         wordList[5] |= 0x40000000;
         wordList[6] |= 0x2000;
+
         wordList[6] |= 0x4000;
         wordList[6] |= 0x8000;
         wordList[6] |= 0x10000;
@@ -1526,6 +1540,7 @@ void ccSaveData::SetDefaultWord()
         wordList[6] |= 0x02000000;
         wordList[6] |= 0x04000000;
         wordList[6] |= 0x08000000;
+
         wordList[6] |= 0x20000000;
         wordList[6] |= 0x40000000;
         wordList[6] |= 0x80000000;
@@ -1538,6 +1553,7 @@ void ccSaveData::SetDefaultWord()
         wordList[7] |= 0x40;
         wordList[7] |= 0x80;
         wordList[7] |= 0x100;
+
         wordList[7] |= 0x1000;
         wordList[7] |= 0x2000;
         wordList[7] |= 0x4000;
@@ -1548,10 +1564,12 @@ void ccSaveData::SetDefaultWord()
         wordList[7] |= 0x80000;
     }
 
+
     if (volumeNum >= 4) {
         wordList[1] |= 0x10000;
         wordList[6] |= 0x40000000;
         wordList[7] |= 0x04000000;
+
         wordList[7] |= 0x08000000;
         wordList[7] |= 0x10000000;
         wordList[7] |= 0x20000000;
@@ -1565,6 +1583,7 @@ void ccSaveData::SetDefaultWord()
         wordList[8] |= 0x20;
         wordList[8] |= 0x40;
         wordList[8] |= 0x80;
+
         wordList[8] |= 0x400;
         wordList[8] |= 0x800;
         wordList[8] |= 0x1000;
@@ -1577,6 +1596,7 @@ void ccSaveData::SetDefaultWord()
         wordList[8] |= 0x80000;
         wordList[8] |= 0x100000;
         wordList[8] |= 0x200000;
+
         wordList[8] |= 0x02000000;
         wordList[8] |= 0x04000000;
         wordList[8] |= 0x08000000;
@@ -2203,7 +2223,6 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
 }
 
 #line 2696
-#line 2696
 void ccSaveData::AddSkill(int pid, int n)
 {
     ccAddSkill(skillList[pid], n);
@@ -2550,7 +2569,6 @@ void ccSaveData::DelPlItem(int ca, int iid, int n)
 }
 
 #line 3089
-#line 3089
 int ccSaveData::GetPlItemNum(int ca, int iid)
 {
     int ret;
@@ -2569,7 +2587,6 @@ int ccSaveData::GetPlItemNum(int ca, int iid)
     return ret;
 }
 
-#line 3110
 #line 3110
 void ccSaveData::AddFriendship(int sid, int num)
 {
@@ -2642,9 +2659,17 @@ int ccSaveData::CheckEventEntry(int num)
         }
     }
 
+
+
+
+
+
+
+
     return ret;
 }
 
+#line 3189
 void ccSaveData::ClearEventEntry(int num)
 {
     int fn;
@@ -2657,26 +2682,40 @@ void ccSaveData::ClearEventEntry(int num)
             }
         }
     }
+
+
+
+
+
+
+
+
 }
 
+#line 3213
 void ccSaveData::SetGateList(int t, int n)
 {
     int i;
 
     gateList[t][n / 32] |= 1 << (n % 32);
+
+
+
+
     for (i = 0; i < 64; i++) {
         if (gateOrderList[t][i] == n) {
             gateOrderList[t][i] = -1;
         }
     }
 
+
     for (i = 63; i > 0; i--) {
         gateOrderList[t][i] = gateOrderList[t][i - 1];
     }
-
     gateOrderList[t][0] = n;
 }
 
+#line 3239
 void ccSaveData::SetGateRecord(int t, int n)
 {
     int i;
@@ -2687,10 +2726,10 @@ void ccSaveData::SetGateRecord(int t, int n)
         }
     }
 
+
     for (i = 19; i > 0; i--) {
         gateRecord[t][i] = gateRecord[t][i - 1];
     }
-
     gateRecord[t][0] = n;
 }
 
@@ -2713,7 +2752,6 @@ int ccSaveData::CheckFountain(int w)
 }
 
 #line 3277
-#line 3277
 void ccSaveData::SetFountain(int w)
 {
     if (!CheckFountain(w)) {
@@ -2731,8 +2769,12 @@ int ccSaveData::CheckAreaBan(int field, int dungeon, int floor, int block)
     int i;
 
     ret = 0;
+
     for (i = 0; i < 32; i++) {
         if (areaBan[i][0] == field && areaBan[i][1] == dungeon && areaBan[i][2] == floor && areaBan[i][3] == block) {
+
+
+
             ret = 1;
             break;
         }
@@ -2741,16 +2783,23 @@ int ccSaveData::CheckAreaBan(int field, int dungeon, int floor, int block)
     return ret;
 }
 
+#line 3311
 void ccSaveData::SetAreaBan(int field, int dungeon, int floor, int block)
 {
     for (int i = 0; i < 32; i++) {
         if (areaBan[i][0] == field && areaBan[i][1] == dungeon && areaBan[i][2] == floor && areaBan[i][3] == block) {
             return;
+
+
+
         }
     }
 
     for (int i = 0; i < 32; i++) {
         if (areaBan[i][0] == -1 && areaBan[i][1] == -1 && areaBan[i][2] == -1 && areaBan[i][3] == -1) {
+
+
+
             areaBan[i][0] = field;
             areaBan[i][1] = dungeon;
             areaBan[i][2] = floor;
@@ -2760,12 +2809,16 @@ void ccSaveData::SetAreaBan(int field, int dungeon, int floor, int block)
     }
 }
 
+#line 3337
 void ccSaveData::ClearAreaBan(int field, int dungeon, int floor, int block)
 {
     int i;
 
     for (i = 0; i < 32; i++) {
         if (areaBan[i][0] == field && areaBan[i][1] == dungeon && areaBan[i][2] == floor && areaBan[i][3] == block) {
+
+
+
             areaBan[i][0] = -1;
             areaBan[i][1] = -1;
             areaBan[i][2] = -1;
@@ -2893,7 +2946,6 @@ int ccSaveData::CheckMail(int num)
     return ret;
 }
 
-#line 3480
 #line 3480
 void ccSaveData::NewMail(int num)
 {
@@ -3056,7 +3108,6 @@ int ccGetItemIcon(int category, int id)
     return ret;
 }
 
-#line 3656
 #line 3656
 int ccGetItemIcon(ccItemList* il)
 {

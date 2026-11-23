@@ -94,9 +94,13 @@ ccChar::ccChar()
     transDist = 1;
 }
 
+#line 253
 ccChar::~ccChar()
 {
+
+
     ccDeleteCmnd(this);
+
     if (conditionEffect) { delete conditionEffect; }
 }
 
@@ -278,20 +282,33 @@ int ccChar::Draw()
     return result;
 }
 
+#line 543
 void ccChar::SetBaseParam(ccSpcParam* b)
 {
     base = &b->base;
     personality = b;
+
+
+
+
+
     b->real = b->elm;
+
     ccClearParamElement(&b->tune);
     ccClearParamElement(&b->temp);
     ccClearParamElement(&b->time);
+
+
     maxHP = b->maxHP;
     maxSP = b->maxSP;
+
+
     HP = maxHP;
     SP = maxSP;
+
     ClearCondition();
     condition.dead = 0;
+
 }
 
 #line 571
@@ -315,7 +332,6 @@ void ccChar::SetBaseParam(ccEnemyParamData* d, ccEnemyParam* b)
     condition.dead = 0;
 }
 
-#line 591
 #line 591
 void ccChar::SetBaseParam(ccNpcParam* b)
 {
@@ -844,7 +860,6 @@ void ccChar::ClearCondition()
 }
 
 #line 1200
-#line 1200
 void ccChar::ClearCondition(ccSpcParam* sp)
 {
     ClearCondition();
@@ -904,9 +919,36 @@ void ccRestoreSpcCondition(ccChar* ch)
     ccSpcParam* param;
 
     if (game->area != 1 || game->GetField() != 13 || saveData->eventStatus[39] != 1) {
+
+
+
+
+
         if (game->area != 0 && game->areaPrev != -1) {
+
             con = storeCondition;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             i = ch->base->id;
+
             param = (ccSpcParam*)ch->GetPersonality();
             ch->condition = con[i].condition;
             param->temp = con[i].temp;
@@ -915,9 +957,12 @@ void ccRestoreSpcCondition(ccChar* ch)
             ch->SP = con[i].SP;
             ch->maxHP = con[i].maxHP;
             ch->maxSP = con[i].maxSP;
+
             ch->conditionNum = con[i].conditionNum;
         }
     }
+
+
 }
 
 void ccClearSpcCondition()
@@ -1047,7 +1092,6 @@ void ccChar::LevelDown()
     if (SP > p->maxSP) SP = p->maxSP;
 }
 
-#line 1465
 #line 1465
 int ccChar::CalcBattleDamage(ccChar* t, int s, float mag, int h)
 {
@@ -2673,6 +2717,7 @@ ccSkillParam* ccGetSkillParam(int i)
     return &skillTbl[i];
 }
 
+#line 2906
 ccItemParam* ccGetItemParam(int i)
 {
     int hi;
@@ -2681,6 +2726,8 @@ ccItemParam* ccGetItemParam(int i)
 
     hi = i >> 16;
     low = i & 0xFFFF;
+
+
     switch (hi) {
     case 10:
         it = itemTblR;
@@ -2701,7 +2748,6 @@ ccItemParam* ccGetItemParam(int i)
         it = itemTblE;
         break;
     }
-
     return &it[low];
 }
 
@@ -2875,7 +2921,6 @@ int ccGetJobWeaponCategory(int job)
     return wt;
 }
 
-#line 3124
 #line 3124
 ccBossParamData* ccGetBossParam(int i)
 {

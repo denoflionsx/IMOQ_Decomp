@@ -135,7 +135,6 @@ inline void ccClutChunk::SetBuffAdrs(short adrs)
 }
 
 #line 227
-#line 227
 void ccClutChunk::SetBuffAdrs(short fx, short fy)
 {
     SetBuffAdrs(ccGetBuffAdrs(cpsm, fx, fy));
@@ -235,7 +234,6 @@ void ccTexChunk::SetBltData(ccTexChunkDesc* desc)
 }
 
 #line 535
-#line 535
 void ccTexChunk::DelBltData()
 {
     if (dupBltData && bltData) {
@@ -296,6 +294,7 @@ void ccTexChunk::SetBuffAdrs(ccBuffPos* buffPos)
     SetBuffAdrs(buffAdrs);
 }
 
+#line 652
 ccAnmChunk::~ccAnmChunk()
 {
     int i;
@@ -378,6 +377,78 @@ ccAnmChunk::~ccAnmChunk()
             }
             }
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
     ccFree(indexTbl);
     ccFree(parentTbl);
@@ -438,9 +509,21 @@ ccBltGrpChunk* ccBltGrpChunk::SearchChunk(ccChunkIndex* index)
     return chunk;
 }
 
+#line 958
 void ccBltGrpChunk::AddChunk(ccTexChunk* chunk)
 {
     ccBltGrpTexList* now;
+
+
+
+
+
+
+
+
+
+
+
 
     now = new ccBltGrpTexList;
     now->texChunk = chunk;
@@ -451,6 +534,17 @@ void ccBltGrpChunk::AddChunk(ccTexChunk* chunk)
 void ccBltGrpChunk::AddChunk(ccClutChunk* chunk)
 {
     ccBltGrpClutList* now;
+
+
+
+
+
+
+
+
+
+
+
 
     now = new ccBltGrpClutList;
     now->clutChunk = chunk;
@@ -1052,7 +1146,6 @@ void ccSetBlendColor(float* color, unsigned int col1, unsigned int col2, float r
 }
 
 #line 2294
-#line 2294
 ccLight::ccLight(short typ, signed char pri)
 {
     chunk = 0;
@@ -1111,7 +1204,6 @@ void ccLightGrp::AddNext(ccLight* l1, ccLight* l2)
 }
 
 // Goes after lights of equal or higher priority
-#line 2363
 #line 2363
 void ccLightGrp::AddGrp(ccLight* light)
 {
@@ -1182,8 +1274,6 @@ void ccDistantLight::GetDirc(float* d)
     sceVu0CopyVector(d, dirc);
 }
 
-#line 2490
-#line 2490
 #line 2490
 void ccDirectLight::Init(ccLightChunk* c)
 {
@@ -1510,23 +1600,32 @@ void ccMmat::Init(ccMmatChunk* chunk)
     dupFlag = 0;
 }
 
+#line 2941
 void ccMmat::Copy(const ccMmat& orig)
 {
     vertexNum = orig.vertexNum;
     material = orig.material;
+
+
     dmaTagSize = orig.dmaTagSize;
     dmaTagData = orig.dmaTagData;
     vertexData = orig.vertexData;
     normalData = orig.normalData;
     colorData = orig.colorData;
     stData = orig.stData;
+
+
+
     boneNum = 0;
     offsetNum = 0;
     offsetTbl = 0;
     bone2Id = 0;
+
+
     csBoneData = orig.csBoneData;
     csBoneSize = orig.csBoneSize;
     dupFlag = 0;
+
 }
 
 // New buffer's tail quadword is cleared first
@@ -1681,11 +1780,17 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
 }
 
 // dupFlag marks the buffers this copy owns
+#line 2865
 inline ccMmat::~ccMmat()
 {
+
+
+
     if ((dupFlag & 0xF) && csBoneData) {
         ccFree(csBoneData);
     }
+
+
 
     if ((dupFlag & 1) && vertexData) {
         ccFree(vertexData);
@@ -1766,11 +1871,18 @@ void ccModel::Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneO
     SetUseMaterialTbl();
 }
 
+#line 3291
 ccModel::~ccModel()
 {
+
+
     if (useMatTbl) {
         delete[] useMatTbl;
     }
+
+
+
+
 
     if ((dupFlag & 0x40) && objTbl) {
         ccFree(objTbl);
@@ -1780,30 +1892,31 @@ ccModel::~ccModel()
         delete bbox;
     }
 
+
     if (hit) {
         delete hit;
     }
 
+
     if (mmat) { delete[] mmat; }
+
 }
 
+#line 3324
 void ccModel::Copy(const ccModel& orig)
 {
     int i;
-
     if (orig.mmat) {
         mmat = new ccMmat[orig.mmatNum];
         for (i = 0; i < orig.mmatNum; i++) {
             mmat[i].Copy(orig.mmat[i]);
         }
     }
-
     if (orig.useMatTbl) {
         useMatTbl = 0;
         useMatNum = 0;
         SetUseMaterialTbl();
     }
-
     index = orig.index;
     bbox = orig.bbox;
     vertexScale = orig.vertexScale;
@@ -1811,12 +1924,18 @@ void ccModel::Copy(const ccModel& orig)
     objNum = orig.objNum;
     flag = orig.flag;
     boneFlag = orig.boneFlag;
+
     zoffs = orig.zoffs;
     type = orig.type;
     mmatNum = orig.mmatNum;
+
     dupFlag = 0;
+
     alpha = orig.alpha;
     test = orig.test;
+
+
+
     hit = 0;
 }
 
@@ -1846,7 +1965,6 @@ void ccModel::Duplicate(unsigned int dup)
     SetUseMaterialTbl();
 }
 
-#line 3390
 #line 3390
 void ccModel::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
 {
@@ -1949,8 +2067,6 @@ void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
     }
 }
 
-#line 3688
-#line 3688
 #line 3688
 void ccMorpher::SetTarget(ccModel* model, float rate, int num)
 {
@@ -2236,7 +2352,6 @@ ccObj::~ccObj()
 }
 
 #line 4156
-#line 4156
 void ccObj::SetModel(ccModel* model)
 {
     if (this->model) {
@@ -2255,11 +2370,16 @@ void ccObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
     if (model) { model->SetRenderState(state, value); }
 }
 
+#line 4206
 void ccPart::Init(ccPartChunk* chunk)
 {
     ccstag = 0xD00;
+
+
     index = chunk->index;
     parent = 0;
+
+
 }
 
 void ccEff::Init(ccEffChunk* chunk, int fogSw)
@@ -2329,7 +2449,6 @@ void ccEff::SetBlendType(int type)
     }
 }
 
-#line 4366
 #line 4366
 void ccEff::Draw(float* pos, unsigned short patNum)
 {
@@ -2559,7 +2678,6 @@ void ccEffObj::Init(ccEffChunk* chunk)
     }
 }
 
-#line 4629
 #line 4629
 void ccEffObj::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
 {
@@ -2980,7 +3098,6 @@ void ccClump::ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check)
 }
 
 #line 5206
-#line 5206
 void ccClump::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
 {
     int i;
@@ -3047,7 +3164,6 @@ void ccClump::SetFogSw(int sw)
     }
 }
 
-#line 5270
 #line 5270
 void ccClump::SetShadowSw(int sw)
 {

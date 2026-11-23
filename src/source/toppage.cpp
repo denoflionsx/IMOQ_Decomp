@@ -42,19 +42,51 @@ void ccThToppage(void* data)
 
     tsm = (ccTscb*)data;
     tsm->name = "TOPPAGE";
+
+
     ccLayer::active = &sysLayer;
+
+
     tc = new ccThToppageCtrl;
     SetDeleteFunc(tsm, ccThToppageDelete, tc);
+
     ccSys->SetClearColor(0);
     do {
+
+
+
+
+
         tsm->Breath(1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         tc->Main();
     } while (!tc->m_exit);
+
+
     for (;;) tsm->Breath(1);
 }
 
+#line 139
 ccThToppageCtrl::ccThToppageCtrl()
 {
+
     m_anmEnter = new ccAnm;
     m_anmNeutral = new ccAnm;
     m_anmLogin = new ccAnm;
@@ -64,8 +96,13 @@ ccThToppageCtrl::ccThToppageCtrl()
     m_anmCommand = 0;
     m_anmBBSNew = new ccAnm;
     m_anmNew = new ccAnm;
+
+
     m_bc = new ccThBBSCtrl;
+
+
     m_bc->Init(this);
+
     m_exit = 0;
     Init();
     _ChangeMode(0);
@@ -159,22 +196,44 @@ void ccThToppageCtrl::_SetCommand(int cmd)
 void ccThToppageCtrl::Main()
 {
     ccAnm* anm;
-
     anm = m_anmCamera; SetActiveView(*anm->cam);
+
+
     switch (m_mode) {
+
     case 0:
         _Enter();
+
         break;
+
     case 1:
         _Normal();
+
         break;
+
     case 2:
         _Exit();
+
         break;
+
     case 3:
         _BBS();
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 333
@@ -203,39 +262,57 @@ void ccThToppageCtrl::_Normal()
 {
     int tsel;
     ccAnm* anm;
-
     anm = m_anmNeutral;
+
+
     anm->AnimateForward();
     anm->Draw();
+
+
+
+
+
     tsel = _GetCommand();
     if (ccIsKeyRepeat(0x1000, 6)) {
         ccSeOn(6);
         tsel--;
     }
-
     if (ccIsKeyRepeat(0x4000, 6)) {
         ccSeOn(6);
         tsel++;
     }
-
     if (tsel < 0) tsel = 2;
     else if (tsel > 2) tsel = 0;
 
     _SetCommand(tsel);
+
+
+
+
+
+
+
+
     if (ccSys->pad[0].push & saveData->assignPADok) {
+
         if (eventMng->CheckOperate(tsel + 6, 0) && eventMng->CheckOperate(tsel + 25, 0)) {
+
             if (tsel == 0) ccSeOn(13);
             else ccSeOn(4);
-
             _ChangeMode(2);
+
+
             if (tsel == 0 || tsel == 2) {
                 game->enableReset = 0;
             }
         }
     }
 
+
     m_anmCommand->AnimateForward();
     m_anmCommand->Draw();
+
+
     if (m_bBBSNew) {
         m_anmNew->AnimateForward();
         m_anmNew->Draw();
@@ -244,26 +321,35 @@ void ccThToppageCtrl::_Normal()
 
 void ccThToppageCtrl::_Exit()
 {
+
     m_anmNeutral->AnimateForward();
     m_anmNeutral->Draw();
+
     m_anmCommand->AnimateForward();
     m_anmCommand->Draw();
+
     if (m_bBBSNew) {
         m_anmNew->AnimateForward();
         m_anmNew->Draw();
     }
 
     if (m_actCount++ >= 30) {
+
         switch (m_cmd) {
+
         case 0:
             game->ChangeRequest(5, 8);
             game->ChangeArea(0, saveData->lastTown);
             break;
+
+
         case 2:
             game->ChangeRequest(3, 7);
             break;
+
         case 1:
             _ChangeMode(3);
+
             m_bc->Init(this);
             break;
         }

@@ -158,9 +158,14 @@ static char* Boss01AnmTbl[22] = {
     0,
 };
 
+#line 416
 static void ccThBoss01Delete(void* bs)
 {
+
     delete (ccBoss01*)bs;
+
+
+
 }
 
 void ccThBoss01(ccTscb* tscb)
@@ -180,34 +185,76 @@ void ccThBoss01(ccTscb* tscb)
         tscb->Breath(1);
 }
 
+#line 471
 ccBoss01::ccBoss01()
 {
+
     SetBaseParam(ccGetBossParam(0), &param);
+
+
     actAnmTbl = Boss01AnmTbl;
+
+
     OffExit();
+
     OnDraw();
+
     OnBodyHit();
+
     OnCheatHP();
+
+
+
+
+
     ((ccChar*)plw.pw)->GetPos(pos);
     CopyDircOf(dirc, (ccChar*)plw.pw);
     pos[1] -= 500.0f;
+
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
+
+
     ccsc = ccStream::GetCCSAdrs("x11");
+
+
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+
+
     m_clumpx = 0;
+
+
     m_clumpw = 0;
+
+
     anm = new ccAnm;
     anm->ApplyClump(clump, ccsc);
     ChangeAction(0, 0, 4);
+
+
     m_anmw = new ccAnm;
+
+
+
     m_lattice = new ccLattice(2, 7);
+
+
     ccEntryCmnd(this);
+
+
     SetStopTime(0);
+
     SetPatMode(0);
+
+
+
+
+
     InitAfterImage(anm, 50);
     InitBossEffect(64);
     InitBossCamera(200.0f, 1000.0f);
@@ -215,7 +262,6 @@ ccBoss01::ccBoss01()
     InitStageEffect();
     {
         ENTRYAFTERIMAGE_T* t = &m_eai;
-
         t->maxFrame = 20.0f;
         t->color = -1;
         t->colorAlpha = 100.0f;
@@ -223,27 +269,58 @@ ccBoss01::ccBoss01()
         t->transparency = 1.0f;
         t->transSpd = -0.05f;
     }
-
     bossBlur->Enable();
     SetBlurFunc(bossBlur, ccBoss03BlurParamCB);
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 574
 ccBoss01::~ccBoss01()
 {
     delete m_lattice;
     delete anm;
     delete clump;
     delete m_anmw;
+
+
+
+
 }
 
+#line 622
 void ccBoss01::Main()
 {
     ccBoss::Main();
+
+
     condition.hold = 0;
+
+
+
+
     DrawCross();
+
+
+
     if ((lockPlayer || m_bEraseTarget) && !CheckEpitaph() && ((ccBossParam*)personality)->PPcount > 0) {
         ((ccBossParam*)personality)->PPcount++;
     }
+
+
+
+
 }
 
 void ccBoss01::Affect()
@@ -409,17 +486,24 @@ void ccBoss01::DrawCross()
 {
     sceVu0FVECTOR posW01;
     sceVu0FVECTOR posW02;
-
     if (actNum == 3) {
+
+
         if (actProccess == 0) {
             actProccess++;
+
             m_dmyW0 = (ccDummyPosChunk*)ccsc->GetChunkAdrsF("DMY_xdummy_w01", 0);
             m_dmyW1 = (ccDummyPosChunk*)ccsc->GetChunkAdrsF("DMY_xdummy_w02", 0);
+
             m_objDmyParent = (ccObj*)clump->GetObjAdrsF("OBJ_ex11swd", 0, 0);
         }
 
+
         sceVu0ApplyMatrix(posW01, m_objDmyParent->lwMatrix, m_dmyW0->pos);
         sceVu0ApplyMatrix(posW02, m_objDmyParent->lwMatrix, m_dmyW1->pos);
+
+
+
         m_lattice->NextVertex();
         m_lattice->SetPos(posW01, 0);
         m_lattice->SetPos(posW02, 1);
@@ -517,11 +601,28 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
     return index;
 }
 
+#line 1164
 int ccBoss01::IsValidArea(float* _posP)
 {
     if (ccGetDist(_posP, centerPosP) < 1500.0f) {
+
+
         return 1;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     return 0;
 }
@@ -555,41 +656,63 @@ void ccBoss01::OnThinkNeutral()
     }
 }
 
+#line 1285
 void ccBoss01::OnThinkDamage()
 {
+
+
     OnThinkNeutral();
+
     if (anm->frameNow == 0) {
         ccSeOn3D(0xC3, pos);
+
         ChangeAction(0, 1, 0);
     }
 }
 
+#line 1301
 void ccBoss01::OnThinkEpitaphNeutral()
 {
     int count = actCount++;
 
+
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
     ccSetDirc(&dirc[2], moveDirc, 0x100);
+
+
+
+
     if (m_stopTime > 0) {
         if (m_stopCounter++ <= m_stopTime) {
             return;
         }
-
         m_stopTime = 0;
     } else if (m_stopTime == -1) {
         return;
     } else if (m_stopTime == -2) {
+
         if (skillID) {
             return;
         }
-
         m_stopTime = 0;
     }
 
+
+
+
+
+
+
     targetChar = SelectTarget(0, 999999.0f);
     if (ccCheckTarget(targetChar)) {
+
+
         CalcTargetInfo();
+
+
+
+
         if (patNum == 8) {
             if (count < 300) {
                 if (targetDist > 900.0f) {
@@ -598,8 +721,14 @@ void ccBoss01::OnThinkEpitaphNeutral()
             }
         }
 
+
+
         ChangeNextPattern();
     }
+
+
+
+
 }
 
 void ccBoss01::OnThinkEpitaphWave()
@@ -668,21 +797,48 @@ static inline void ShowCommandTarget(ccBoss* bs)
     }
 }
 
+#line 1488
 void ccBoss01::OnThinkChase()
 {
     int cnt = actCount++;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     switch (actProccess) {
     case 0:
         SpdUp(150.0f, 150.0f);
+
+
+
         HideCommandTarget(this);
 
+
         FadeOutOf(&m_animate, transparency);
+
+
         ccSeOn3D(0xE5, pos);
+
+
         targetChar = SelectTarget(0, 999999.0f);
         CalcTargetInfo();
+
         actProccess++;
+
         break;
+
+
     case 1:
         if ((cnt & 3) == 3) {
             EntryAfterImage(&m_eai);
@@ -692,58 +848,81 @@ void ccBoss01::OnThinkChase()
         }
 
         if (ccCheckTarget(targetChar)) {
+
             moveDirc = targetDirc;
             if (targetDist < 400.0f) {
+
                 ChangeNextPattern();
+
                 goto end;
             }
         }
         else {
+
+
+
+
             targetChar = SelectTarget(0, 999999.0f);
+
+
             if (!ccCheckTarget(targetChar)) {
                 ExecPattern(2, -1, 0, 0);
+
                 goto end;
             }
-
             CalcTargetInfo();
         }
+
 
         if (cnt >= 90) {
             actProccess++;
         }
 
         dirc[2] = moveDirc;
+
         m_animate.AnimateFade();
         setTransparency = m_animate.m_transparency;
+
         break;
+
     case 2:
     end:
         setTransparency = 1.0f;
+
+
         ShowCommandTarget(this);
         break;
     }
+
 }
 
+#line 1589
 void ccBoss01::OnThinkEscape()
 {
     int cnt = actCount++;
 
+
     if (cnt > 90) {
         ShowCommandTarget(this);
-
         ChangeNextPattern();
+
         return;
     }
+
+
+
 
     if (stop || condition.hold) {
         moveSpd = 0.0f;
         return;
     }
 
+
     if (cnt == 0) {
         moveDirc = centerDirc;
         m_actDirc[2] = centerDirc;
     }
+
 
     if (actProccess) moveDirc = 0.5235988f + m_actDirc[2];
     else moveDirc = m_actDirc[2] - 0.5235988f;
@@ -751,15 +930,21 @@ void ccBoss01::OnThinkEscape()
     if ((cnt & 0x1F) == 0) {
         actProccess ^= 1;
     }
-
     if (!(moveDirc <= 3.1415927f)) moveDirc = moveDirc - 6.2831855f;
     else if (moveDirc < 3.1415927f) moveDirc += 6.2831855f;
 
     moveSpd = 35.0f;
+
+
+
+
     if (!IsValidArea(posP)) {
+
         ChangeNextPattern();
+
         ShowCommandTarget(this);
     }
+
 }
 
 // Clear the random-drive state before the first leg
@@ -881,26 +1066,41 @@ void ccBoss01::OnThinkRandDrive()
     ccSetDirc(&dirc[2], moveDirc, 0x100);
 }
 
+#line 1787
 void ccBoss01::OnThinkReturn()
 {
+
+
     switch (actProccess) {
     case 0:
         HideCommandTarget(this);
 
+
         SpdUp(100.0f, 100.0f);
+
         moveDirc = centerDirc;
+
         actProccess++;
+
         break;
+
+
     case 1:
         if (centerDist < 400.0f) {
+
             moveSpd = 0.0f;
             ZERO_VECTOR(moveVector);
+
             ShowCommandTarget(this);
 
             ChangeNextPattern();
         }
         break;
     }
+
+
+
+
 }
 
 void ccBoss01::OnThinkWander()
@@ -909,22 +1109,27 @@ void ccBoss01::OnThinkWander()
         moveSpd = 0.0f;
         return;
     }
-
     moveSpd = 45.0f;
+
+
     if (actCount++ > 60 || !IsValidArea(posP)) {
         ChangeNextPattern();
         return;
     }
 
     switch (actProccess) {
+
     case 0:
         moveDirc = sPi + targetDirc;
+
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
             targetChar = SelectTarget(0, 999999.0f);
+
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0)
                 moveDirc = centerDirc;
             else {
                 CalcTargetInfo();
+
                 moveDirc = centerDirc + 3.1415927f;
             }
         }
@@ -935,6 +1140,7 @@ void ccBoss01::OnThinkWander()
         actProccess++;
         break;
     }
+
 }
 
 void ccBoss01::OnThinkDash()

@@ -195,7 +195,6 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
 }
 
 #line 604
-#line 604
 void ccEnemyH::think()
 {
 
@@ -329,13 +328,20 @@ void ccEnemyH::moveEH()
     }
 }
 
+#line 784
 void ccEnemyH::exclusive()
 {
+
+
     if (wc) { wc->ctrl(this); }
+
+
 
     if (dc) { dc->ctrl(this, 0); }
 
+
     switch (eneType) {
+
     case 3:
     case 4:
         exclEHK();
@@ -360,7 +366,22 @@ void ccEnemyH::exclEHK()
     }
 }
 
+#line 848
 void ccEnemyH::note(ccAnmNote* note)
 {
+
+
     if (wc) wc->note(this, note);
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -97,39 +97,99 @@ inline ccPlayerNoteFunc& NoteFunc(ccAnm* a)
     return a->funcNoteProcess;
 }
 
+#line 188
 void ccThPlayer(void* data)
 {
     ccTscb* tsm;
     ccPlayer* pw;
     int cmd;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
     cmd = 0; // UNUSED: for DWARF
     tsm = (ccTscb*)data;
-
     tsm->name = "PLAYER";
     SetDeleteFunc(tsm, ccThPlayerDelete, 0);
+
     pw = (ccPlayer*)tsm->GetParamValue(0);
+
+
     pgRideFlag = 0;
     pgR = 0;
+
+
     if (game->area == 0) {
         ccSetNaviMap();
     }
 
+
     pw->tptr = tsm;
     for (;;) {
+
         tsm->Breath(1);
+
+
         pw->Main();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
 
+#line 274
 ccSpcChar* ccPlayerStart(int listNum, int cmd)
 {
     ccTscb* fTscb;
 
+
+
     plw.pw = new ccPlayer(listNum);
+
+
     fTscb = ccStartThread(ccThPlayer, 0x31, 0x1000);
     fTscb->param[0] = (spointer)plw.pw;
     fTscb->param[1] = cmd;
+
     return plw.pw;
 }
 
@@ -292,13 +352,19 @@ startTown:
     }
 }
 
+#line 584
 ccPlayer::~ccPlayer()
 {
     int n;
-
     delete anm;
     delete clump;
+
+
     if (ghoCam) { delete ghoCam; }
+
+
+
+
 
     n = ccSpcManager.CheckSpc(base->id);
     if (n != -1) {
@@ -309,6 +375,12 @@ ccPlayer::~ccPlayer()
     if (n != -1) {
         ccPartyManager.memberChar[n] = 0;
     }
+
+
+
+
+
+
 }
 
 void ccPlayer::Main()
@@ -629,7 +701,6 @@ int ccPlayer::ControlMove()
     return 1;
 }
 
-#line 1478
 #line 1478
 float ccPlayer::PadLeverPower(float p)
 {
@@ -1400,22 +1471,35 @@ react:
     }
 }
 
+#line 2588
 void ccPlayer::CollisionTest()
 {
     posP[2] = pos[2] = ccLandHitCheck(pos, 0x20000001);
     if (!dneFlag && hitResultNum) {
         if (hitResultNearest.face.attlibute & 0x80000) {
+
+
             worldman->Enter(pos);
         }
     }
+
+
+
+
 }
 
 // Unused; retail's link dropped it
 float gho[8];
 
+#line 2606
 void ccPlayer::MapLoopAdjustPos()
 {
+
+
+
     worldman->AddCenter(movePos[0], movePos[1]);
+
+
     if (W2MPos(pos, pos)) { CollisionTest(); }
 }
 
@@ -1451,6 +1535,7 @@ int ccPlayer::W2MPos(float* mp, float* wp)
     return result;
 }
 
+#line 2652
 int ccPlayer::W2PPos(float* pp, float* wp)
 {
     int result = 0;
@@ -1462,17 +1547,22 @@ int ccPlayer::W2PPos(float* pp, float* wp)
     tp[3] = 1.0f;
     halfX = (worldman->minx + worldman->maxx) / 2.0f;
     halfY = (worldman->miny + worldman->maxy) / 2.0f;
+
+
     if (tp[0] < worldman->minx - halfX) {
         tp[0] += worldman->maxx - worldman->minx;
         result = 1;
+
     } else if (tp[0] > worldman->maxx - halfX) {
         tp[0] += worldman->minx - worldman->maxx;
         result = 1;
     }
 
+
     if (tp[1] < worldman->miny - halfY) {
         tp[1] += worldman->maxy - worldman->miny;
         result = 1;
+
     } else if (tp[1] > worldman->maxy - halfY) {
         tp[1] += worldman->miny - worldman->maxy;
         result = 1;
@@ -1480,9 +1570,11 @@ int ccPlayer::W2PPos(float* pp, float* wp)
 
     tp[2] = wp[2];
     sceVu0CopyVector(pp, tp);
+
     return result;
 }
 
+#line 2692
 int ccPlayer::P2WPos(float* wp, float* pp)
 {
     int result = 0;
@@ -1494,30 +1586,40 @@ int ccPlayer::P2WPos(float* wp, float* pp)
     tp[3] = 1.0f;
     halfX = (worldman->minx + worldman->maxx) / 2.0f;
     halfY = (worldman->miny + worldman->maxy) / 2.0f;
+
+
     if (pos[0] < halfX) {
+
         if (pp[0] > worldman->maxx - halfX) {
             tp[0] += worldman->minx - worldman->maxx;
             result = 1;
         }
     }
+
     else if (pp[0] < worldman->minx - halfX) {
         tp[0] += worldman->maxx - worldman->minx;
         result = 1;
     }
 
+
+
     if (pos[1] < halfY) {
+
         if (pp[1] > worldman->maxy - halfY) {
             tp[1] += worldman->miny - worldman->maxy;
             result = 1;
         }
     }
+
     else if (pp[1] < worldman->miny - halfY) {
         tp[1] += worldman->maxy - worldman->miny;
         result = 1;
     }
 
+
     tp[2] = pp[2];
     sceVu0CopyVector(wp, tp);
+
     return result;
 }
 
@@ -1528,40 +1630,99 @@ float ccSetGroundHeight(float x, float y)
     return worldman->GetHeight(x, y);
 }
 
+#line 2751
 int ccTransPosW2M(float* m, float* w)
 {
+
+
     return plw.pw->W2MPos(m, w);
 }
 
+#line 2760
 int ccTransPosW2P(float* p, float* w)
 {
+
+
     return plw.pw->W2PPos(p, w);
 }
 
+#line 2769
 int ccTransPosP2W(float* w, float* p)
 {
+
+
     return plw.pw->P2WPos(w, p);
 }
 
+#line 2778
 int ccTransPosFW2LW(float* lw, float* fw)
 {
+
+
     plw.pw->W2PPos(lw, fw);
     return plw.pw->P2WPos(lw, lw);
 }
 
+#line 2836
 void ccPlayer::CameraPosCalc()
 {
     float playerCamOffset = 140.0f;
 
+
+
+
+
     if (!cameraFlag) {
+
         sceVu0CopyVector(posView, pos);
         posView[2] += playerCamOffset;
         posView[3] = 1.0f;
+
+
+
+
+
+
+
+
+
         sceVu0CopyVector(posEye, pos);
         posEye[2] += playerCamOffset;
         posEye[3] = 1.0f;
+
+
         angle[2] = dirc[2];
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccPlayer::CameraPosSet()
@@ -1917,8 +2078,11 @@ void ccPlayer::AttackCancel()
     }
 }
 
+#line 3956
 void ccPlayer::BreakSomething(ccChar* tp)
 {
+
+
     SetActNum(25);
     SetActNumOld(-1);
     armsEffectSW = 0;
@@ -1926,27 +2090,39 @@ void ccPlayer::BreakSomething(ccChar* tp)
     trajectorySW = 1;
     moveFlag = 0;
     runFlag = 0;
+
     targetChar = tp;
     SetTargetDirc();
+
+
     SetArmsEffectColor(1);
 }
 
-#line 3979
 #line 3979
 int ccCheckGtHackAnm()
 {
     return ghoFlag;
 }
 
+#line 3987
 int ccPlayerMenuCheck()
 {
+
+
     if (checkPartyAnnihilation()) { return 0; }
 
+
     if (ccSkillCheck(plw.pw) > 1) { return 0; }
+
 
     if (plw.pw->actNum == 12 || plw.pw->actNum == 13) {
         return 0;
     }
+
+
+
+
+
 
     return 1;
 }

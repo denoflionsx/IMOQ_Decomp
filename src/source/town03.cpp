@@ -462,14 +462,18 @@ static ccObj* GetWaterObj(ccAnm* a)
     return (ccObj*)a->GetSubstAdrsF("OBJ_sr3wat00", 0);
 }
 
+#line 555
 ROOTTOWN03::~ROOTTOWN03()
 {
     int i;
+
+
 
     delete bg2[0];
     delete bg2[1];
     delete bg2[2];
     delete bg2[3];
+
     for (i = 0; i < 3; i++) delete waterAnm[i];
 
     delete texChunk;
@@ -522,34 +526,53 @@ ICONPOS RT03ICONPOS[6] = {
     { 49, 181, 231, 24, -1, -1, -1, -1, 128 },  { 86, 49, 231, 72, -1, -1, -1, -1, 128 },  { 11, 98, 231, 0, -1, -1, -1, -1, 128 },
 };
 
+#line 632
 void ROOTTOWN03::DrawObj()
 {
     int i;
 
+
     objTexGrp->LockBlt();
+
     for (i = 0; i < sizeof(RT_MODELTABLE03) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
         }
     }
 
+
+
+
+
+
+
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN03::DrawObj2()
 {
     int i;
 
+
     objTexGrp2->LockBlt();
+
     for (i = 0; i < sizeof(RT_MODELTABLE03) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 3) {
             modelArray[i]->Draw();
         }
     }
 
+
+
+
+
+
+
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
 #line 680
@@ -777,6 +800,7 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
     a->SetUV(iu, iv, 0, n);
 }
 
+#line 961
 void ROOTTOWN03::Draw()
 {
     ccObj* obj;
@@ -785,28 +809,48 @@ void ROOTTOWN03::Draw()
     sceVu0FVECTOR camPos;
 
     worldman->SetActiveLayer(1);
+
+
+
     SetUVOf(waterAnm[1], u, 0.0f, 2);
     SetUVOf(waterAnm[2], 0.0f, u, 1);
+
     cameraGetPos(camPos, camID);
+
+
     worldman->SetActiveLayer(3);
     obj = GetWaterObj(waterAnm[0]);
     waterUVModifi2(obj, camPos, 32000.0f);
+
+
+
+
+
+
     worldman->SetActiveLayer(1);
     waterAnm[0]->AnimateForward();
     waterAnm[0]->Draw();
+
     worldman->objLayer->MakePacketDrawBuffTrans(texChunk);
+
     town03Ship->Move();
     town03Ship->ship[0]->Draw();
+
     DrawBG();
     worldman->SetActiveLayer(2);
     DrawObj2();
     DrawObj();
     DrawFloor();
+
+
     modelArray[29]->DrawWithOutFog();
     modelArray[30]->DrawWithOutFog();
     modelArray[31]->DrawWithOutFog();
     modelArray[32]->DrawWithOutFog();
     modelArray[33]->DrawWithOutFog();
+
+
+
     for (i = 0; i < sizeof(RT_MODELTABLE03) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 0) {
             if (i < 29) {
@@ -816,8 +860,10 @@ void ROOTTOWN03::Draw()
     }
 
     DrawMap();
+
     u += 0.005f;
     if (u >= 1.0f) u = 0.0f;
 
     worldman->SetActiveLayer(0);
+
 }

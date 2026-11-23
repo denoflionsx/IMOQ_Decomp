@@ -6459,6 +6459,12 @@ its headers at their recorded MSL installation paths in a private Wine prefix.
 Other Metrowerks runtime sources use stock 3.0 and the SDK uses EE GCC. An earlier
 trial of main-file path directives with the unmodified compiler changed code in 24 units.
 
+**Source lines.** Line tables store absolute source lines. A bare `#line N` between
+functions puts the next function at retail's first row; inside a body, where a
+directive is not allowed, runs of blank lines take the place of retail's comments
+or disabled code and reproduce the gaps between rows. `.clang-format` keeps up to
+400 blank lines so formatting does not close those gaps.
+
 **`#pragma stale_hascall`** states what a numeric literal's node found in reused
 memory. MWCC never sets a float constant's `hascall` byte, and loads a constant
 argument whose byte is nonzero before the other arguments, so that order comes from

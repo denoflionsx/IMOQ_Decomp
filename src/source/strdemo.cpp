@@ -1056,9 +1056,14 @@ static inline ccAnmNote* GetEventExNote(unsigned int& param)
     return 0;
 }
 
+#line 1950
 static void ccSetStreamDemoNote(ccAnmNote* anmNote)
 {
+
     switch (anmNote->event) {
+
+
+
     case 0x8010:
         if (eventExTscb) {
             if (eventExNum < sizeof(eventExNoteTbl) / sizeof(eventExNoteTbl[0])) {
@@ -1068,13 +1073,21 @@ static void ccSetStreamDemoNote(ccAnmNote* anmNote)
             }
         }
         break;
+
+
+
     case 0x8011:
         eventMsg = -1;
         break;
+
+
+
+
     case 0x8001:
         eventMsg = anmNote->param;
         break;
     }
+
 
     ccSndStreamSE(anmNote);
 }
@@ -1928,8 +1941,11 @@ static void Func_str0570(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
+#line 3142
 int ccObjPart0580::Ctrl()
 {
+
+
     sceVu0AddVector(pos, pos, spd);
     sceVu0AddVector(spd, spd, acl);
     ccRotate(rot[1], rotspd[1]);
@@ -1938,7 +1954,6 @@ int ccObjPart0580::Ctrl()
     if (!obj.CheckBoundingBox()) {
         return 1;
     }
-
     obj.Draw(1.0f);
     return 0;
 }
@@ -2005,8 +2020,11 @@ int ccObjPartCreate0580::Ctrl()
     return time < timeEnd ? 0 : 1;
 }
 
+#line 3313
 int ccEffPart0580::Ctrl()
 {
+
+
     sceVu0AddVector(pos, pos, spd);
     sceVu0AddVector(spd, spd, acl);
     xscale += xscaleSpd;
@@ -2015,6 +2033,7 @@ int ccEffPart0580::Ctrl()
     if (tr < 0.01f) {
         return 1;
     }
+
 
     eff.transparency = tr;
     eff.scaleX = xscale;

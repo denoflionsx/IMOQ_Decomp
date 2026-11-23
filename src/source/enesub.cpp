@@ -470,6 +470,7 @@ void ccPrimPacket::sendPacket(int sw)
     }
 }
 
+#line 1239
 void ccPrimPart::setAlphaPart(float rate)
 {
     ccPrimVert* lv;
@@ -477,7 +478,9 @@ void ccPrimPart::setAlphaPart(float rate)
     float af;
     int i;
 
+
     for (i = 0; i < 4; i++) {
+
         lv = &vert[i];
         if (i & 1) {
             ai = col1 >> 24;
@@ -486,11 +489,16 @@ void ccPrimPart::setAlphaPart(float rate)
             ai = col0 >> 24;
         }
 
+
+
+
+
+
         af = ai;
         af *= rate;
         ai = af;
-        if (ai > 255) ai = 255;
 
+        if (ai > 255) ai = 255;
         if (ai < 0) ai = 0;
 
         lv->color &= 0xFFFFFF;
@@ -498,41 +506,72 @@ void ccPrimPart::setAlphaPart(float rate)
     }
 }
 
+#line 1281
 ccPrimRadiate::ccPrimRadiate(ccPrimRadInfo* inf, ccChar* chr)
 {
+
+
+
+
     user = 0;
     info = 0;
     part = 0;
     partC = 0;
     lgt = 0;
+
+
+
     user = chr;
     info = inf;
+
+
+
     init();
+
+
+
+
     part = new ccPrimPart[info->pnum];
+
+
+
     if (inf->type & 0x10) {
         partC = new ccPrimPart[info->pnum];
     }
 
+
+
+
     lgt = new ccOmniLight;
+
+
+
     init();
 }
 
+#line 1325
 ccPrimRadiate::~ccPrimRadiate()
 {
+
     user = 0;
     info = 0;
+
+
     if (part) {
         delete[] part;
     }
-
     if (partC) {
         delete[] partC;
     }
 
+
     if (lgt) {
+
         delLight();
+
         delete lgt;
     }
+
 }
 
 void ccPrimRadiate::init()
@@ -667,6 +706,7 @@ void ccPrimRadiate::delLight()
     }
 }
 
+#line 1533
 void ccPrimRadiate::create()
 {
     class S {
@@ -676,16 +716,55 @@ void ccPrimRadiate::create()
         sceVu0FMATRIX mat0;
     };
     S* s;
-
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
+
     sceVu0CopyVector(s->rot, rot);
+
+
+
+
+
+
     if (type & 1) {
+
         if (checkCameraType() == 1) {
+
             cameraGetRot2(s->vec, camID);
         }
         else {
             cameraGetRot(s->vec, camID);
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         s->rot[1] = -s->vec[0];
         ccPiLimit(&s->rot[1]);
@@ -694,10 +773,18 @@ void ccPrimRadiate::create()
         s->rot[3] = 0.0f;
     }
 
+
     sceVu0UnitMatrix(s->mat0);
+
     sceVu0RotMatrixX(s->mat0, s->mat0, s->rot[0]);
     sceVu0RotMatrixY(s->mat0, s->mat0, s->rot[1]);
     sceVu0RotMatrixZ(s->mat0, s->mat0, s->rot[2]);
+
+
+
+
+
+
     if (part) {
         if (type & 4) {
             createPlate(s->mat0);
@@ -706,9 +793,18 @@ void ccPrimRadiate::create()
         }
     }
 
+
+
+
+
+
+
+
+
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 1634
 void ccPrimRadiate::createPlate(sceVu0FVECTOR* mat0)
 {
     ccPrimPart* lc;
@@ -726,87 +822,178 @@ void ccPrimRadiate::createPlate(sceVu0FVECTOR* mat0)
     yoffs = width / 2.0f * scale;
     zoffs = scale * (length * lscale);
     coffs = center * scale;
+
     fz = fzoom;
+
+
     sceVu0UnitMatrix(bmat0);
     sceVu0RotMatrixY(bmat0, bmat0, bank);
+
+
+
     for (i = 0; i < pnum; i++) {
+
+
+
+
         if (dpLength) {
             zoffs = scale * (lscale * (length + ccRandF(length * dpLength)));
         }
 
+
         sceVu0CopyMatrix(bmat, bmat0);
+
+
+
         if (dpBank) {
             sceVu0RotMatrixY(bmat, bmat, ccRandF(bank * dpBank));
         }
 
+
+
         lc = &part[i];
+
+
         sceVu0UnitMatrix(mat1);
         ang = angle * i;
         ccPiLimit(&ang);
         sceVu0RotMatrixX(mat1, mat1, ang);
+
+
         sceVu0MulMatrix(mat1, mat0, mat1);
+
+
+
+
+
         sceVu0CopyVector(mat1[3], pos);
+
+
+
+
+
+
+
+
+
+
+
+
+
         ZERO_VECTOR(vec);
         vec[1] = -yoffs;
         vec[2] = coffs;
         sceVu0ApplyMatrix(vec, mat1, vec);
         sceVu0CopyVector(lc->vert[0].pos, vec);
+
+
+
         ZERO_VECTOR(vec);
         vec[1] = -yoffs * fz;
         vec[2] = coffs + zoffs;
+
         if (!(type & 1)) {
             sceVu0ApplyMatrix(vec, bmat, vec);
         }
-
         sceVu0ApplyMatrix(vec, mat1, vec);
         sceVu0CopyVector(lc->vert[1].pos, vec);
+
+
+
         ZERO_VECTOR(vec);
         vec[1] = yoffs;
         vec[2] = coffs;
         sceVu0ApplyMatrix(vec, mat1, vec);
         sceVu0CopyVector(lc->vert[2].pos, vec);
+
+
+
         ZERO_VECTOR(vec);
         vec[1] = yoffs * fz;
         vec[2] = coffs + zoffs;
+
         if (!(type & 1)) {
             sceVu0ApplyMatrix(vec, bmat, vec);
         }
-
         sceVu0ApplyMatrix(vec, mat1, vec);
         sceVu0CopyVector(lc->vert[3].pos, vec);
+
+
+
+
         lc->setAlphaPart(alpha);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (partC) {
             lc = &partC[i];
+
+
+
             sceVu0UnitMatrix(mat1);
             ang = angle * i;
             ccPiLimit(&ang);
             sceVu0RotMatrixX(mat1, mat1, ang);
             sceVu0MulMatrix(mat1, mat0, mat1);
             sceVu0CopyVector(mat1[3], pos);
+
+
+
+
+
+
             ZERO_VECTOR(vec);
             if (!(type & 1)) {
                 vec[1] = -yoffs;
                 vec[2] = coffs;
                 sceVu0ApplyMatrix(vec, bmat, vec);
+
                 vec[0] = -vec[0];
                 vec[1] = 0.0f;
                 vec[2] = 0.0f;
                 vec[3] = 1.0f;
             }
-
             sceVu0ApplyMatrix(vec, mat1, vec);
             sceVu0CopyVector(lc->vert[0].pos, vec);
+
+
+
             ZERO_VECTOR(vec);
             vec[1] = -yoffs;
             vec[2] = coffs;
+
+
+
+
+
             sceVu0ApplyMatrix(vec, mat1, vec);
             sceVu0CopyVector(lc->vert[1].pos, vec);
+
+
+
             sceVu0UnitMatrix(mat1);
             ang = angle * (i + 1);
             ccPiLimit(&ang);
             sceVu0RotMatrixX(mat1, mat1, ang);
             sceVu0MulMatrix(mat1, mat0, mat1);
             sceVu0CopyVector(mat1[3], pos);
+
+
+
             ZERO_VECTOR(vec);
             if (!(type & 1)) {
                 vec[1] = yoffs;
@@ -817,19 +1004,35 @@ void ccPrimRadiate::createPlate(sceVu0FVECTOR* mat0)
                 vec[2] = 0.0f;
                 vec[3] = 1.0f;
             }
-
             sceVu0ApplyMatrix(vec, mat1, vec);
             sceVu0CopyVector(lc->vert[2].pos, vec);
+
+
+
             ZERO_VECTOR(vec);
             vec[1] = yoffs;
             vec[2] = coffs;
+
+
+
+
+
             sceVu0ApplyMatrix(vec, mat1, vec);
             sceVu0CopyVector(lc->vert[3].pos, vec);
+
+
             lc->setAlphaPart(alpha);
+
+
+
+
+
         }
+
     }
 }
 
+#line 1866
 void ccPrimRadiate::createRing(sceVu0FVECTOR* mat0)
 {
     ccPrimPart* lc;
@@ -842,61 +1045,119 @@ void ccPrimRadiate::createRing(sceVu0FVECTOR* mat0)
     float coffs;
     int i;
 
+
+
+
     zoffs = scale * (length * lscale);
     coffs = center * scale;
+
+
     sceVu0UnitMatrix(bmat0);
     sceVu0RotMatrixY(bmat0, bmat0, bank);
+
+
+
     for (i = 0; i < pnum; i++) {
+
+
+
+
+
         if (dpLength) {
+
             zoffs = lscale * (length + ccRandF(length * dpLength));
         }
 
+
         sceVu0CopyMatrix(bmat, bmat0);
+
+
+
         if (dpBank) {
+
             sceVu0RotMatrixY(bmat, bmat, ccRandF(bank * dpBank));
         }
 
         lc = &part[i];
+
+
+
+
+
+
+
+
+
+
+
         sceVu0UnitMatrix(mat1);
         ang = angle * i;
         ccPiLimit(&ang);
         sceVu0RotMatrixX(mat1, mat1, ang);
         sceVu0MulMatrix(mat1, mat0, mat1);
         sceVu0CopyVector(mat1[3], pos);
+
+
+
+
         ZERO_VECTOR(vec);
         vec[1] = 0.0f;
         vec[2] = coffs;
         sceVu0ApplyMatrix(vec, mat1, vec);
         sceVu0CopyVector(lc->vert[0].pos, vec);
+
+
+
         ZERO_VECTOR(vec);
         vec[1] = 0.0f;
         vec[2] = coffs + zoffs;
+
+
         if (!(type & 1)) {
             sceVu0ApplyMatrix(vec, bmat, vec);
         }
-
         sceVu0ApplyMatrix(vec, mat1, vec);
         sceVu0CopyVector(lc->vert[1].pos, vec);
+
+
+
         sceVu0UnitMatrix(mat1);
         ang = angle * (i + 1);
         ccPiLimit(&ang);
         sceVu0RotMatrixX(mat1, mat1, ang);
         sceVu0MulMatrix(mat1, mat0, mat1);
         sceVu0CopyVector(mat1[3], pos);
+
+
+
         ZERO_VECTOR(vec);
         vec[1] = 0.0f;
         vec[2] = coffs;
         sceVu0ApplyMatrix(vec, mat1, vec);
         sceVu0CopyVector(lc->vert[2].pos, vec);
+
+
+
         ZERO_VECTOR(vec);
         vec[1] = 0.0f;
         vec[2] = coffs + zoffs;
+
+
         if (!(type & 1))
             sceVu0ApplyMatrix(vec, bmat, vec);
 
         sceVu0ApplyMatrix(vec, mat1, vec);
         sceVu0CopyVector(lc->vert[3].pos, vec);
+
+
+
+
+
         lc->setAlphaPart(alpha);
+
+
+
+
     }
 }
 
@@ -993,15 +1254,17 @@ void ccPrimRadiate::main()
 }
 
 // Dust particle type from the ground attribute
+#line 2372
 int ccCheckDustColor(ccChar* tp)
 {
     int c;
     int ha;
     sceVu0FVECTOR p;
-
     sceVu0CopyVector(p, tp->pos);
     ccLandHitCheck(p, 0x20000000);
     ha = checkHitResultAttlibute() & 0xF0F0F0;
+
+
     switch (ha) {
     case 0x606060:
     case 0x505050:
@@ -1015,7 +1278,14 @@ int ccCheckDustColor(ccChar* tp)
     case 0x405060:
     case 0x304050:
         c = 0x74;
+
+
         break;
+
+
+
+
+
     case 0x8080F0:
     case 0x70C0E0:
     case 0x60B0D0:
@@ -1026,16 +1296,17 @@ int ccCheckDustColor(ccChar* tp)
         break;
     }
 
+
     return c;
 }
 
-#line 2420
 #line 2420
 void ccEnemyEffDust(float* lpos, int num, float scale)
 {
     ccEnemyEffDust(lpos, num, scale, 30, 0x6D);
 }
 
+#line 2428
 void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
 {
     class S {
@@ -1048,26 +1319,39 @@ void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
     int i;
 
     s = (S*)ccSpadAlloc(sizeof(S));
+
     for (i = 0; i < num; i++) {
+
         sceVu0UnitMatrix(s->mat);
         sceVu0RotMatrixZ(s->mat, s->mat, ccRandF(3.1415927f));
+
+
         ZERO_VECTOR(s->pos);
+
         s->pos[0] = 10.0f * scale;
         sceVu0ApplyMatrix(s->pos, s->mat, s->pos);
+
         s->pos[0] += lpos[0];
         s->pos[1] += lpos[1];
+
         s->pos[2] += lpos[2];
         s->pos[3] = 1.0f;
+
+
         ZERO_VECTOR(s->spd);
         s->spd[0] = scale / 2.0f;
         sceVu0ApplyMatrix(s->spd, s->mat, s->spd);
+
         s->spd[2] += scale / 4.0f;
+
+
         effSmoke(s->pos, s->spd, scale, life, ptcl, 0x200, 0x20);
     }
 
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 2475
 void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int life, int ptcl)
 {
     class S {
@@ -1080,16 +1364,25 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
     float lrad;
     int i;
 
+
     if (div < 4) {
+
         ccEnemyEffDust(lpos, div, scale, life, ptcl);
         return;
     }
 
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     lrad = ccRandF(3.1415927f);
+
     for (i = 0; i < div; i++) {
+
         sceVu0UnitMatrix(s->mat);
         sceVu0RotMatrixZ(s->mat, s->mat, lrad);
+
+
         ZERO_VECTOR(s->pos);
         s->pos[0] = radius;
         sceVu0ApplyMatrix(s->pos, s->mat, s->pos);
@@ -1097,11 +1390,17 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
         s->pos[1] += lpos[1];
         s->pos[2] += lpos[2];
         s->pos[3] = 1.0f;
+
+
         ZERO_VECTOR(s->spd);
         s->spd[0] = scale;
         sceVu0ApplyMatrix(s->spd, s->mat, s->spd);
+
         s->spd[2] += scale / 4.0f;
+
+
         effSmoke(s->pos, s->spd, scale, life, ptcl, 0x200, 0x20);
+
         lrad += 6.2831855f / div;
         if (lrad > 3.1415927f) { lrad -= 6.2831855f; }
     }
@@ -1109,6 +1408,7 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 2536
 void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int div, int life, int ptcl)
 {
     class S {
@@ -1119,17 +1419,27 @@ void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int
     };
     S* s;
 
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     sceVu0CopyVector(s->vec, chr->dirc);
     sceVu0UnitMatrix(s->mat);
     sceVu0RotMatrix(s->mat, s->mat, s->vec);
+
     sceVu0CopyVector(s->vec, opos);
     sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
+
     sceVu0CopyVector(s->pos, chr->pos);
     ccTransPosFW2LW(s->pos, s->pos);
     sceVu0AddVector(s->pos, s->pos, s->vec);
     s->pos[3] = 1.0f;
+
+
     ccEnemyEffDustRing(s->pos, scale, radius, div, life, ptcl);
+
+
+
     ccSys->spadAdrs = (upointer)s;
 }
 
@@ -1156,7 +1466,6 @@ ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
     }
 }
 
-#line 2747
 #line 2747
 ccEnemyDustCtrl::~ccEnemyDustCtrl()
 {
@@ -1254,19 +1563,35 @@ float ccPiLimit(float rot)
     return rot;
 }
 
+#line 2915
 void lwmat2lmat(sceVu0FVECTOR* lmat, int type)
 {
     sceVu0FVECTOR ltrans;
     sceVu0FVECTOR lrot;
     sceVu0FMATRIX umat;
 
+
+
+
+
+
+
     sceVu0CopyVector(ltrans, lmat[3]);
+
+
+
     switch (type) {
+
+
+
+
+
     case 0:
         lrot[0] = 1.5707964f;
         lrot[1] = 1.5707964f;
         lrot[2] = 0.0f;
         lrot[3] = 1.0f;
+
         sceVu0UnitMatrix(umat);
         sceVu0RotMatrix(umat, umat, lrot);
         sceVu0MulMatrix(lmat, lmat, umat);
@@ -1274,6 +1599,14 @@ void lwmat2lmat(sceVu0FVECTOR* lmat, int type)
     case 1:
         break;
     }
+
+
+
+
+
+
+
+
 }
 
 void ccSetMat2Rot(sceVu0FVECTOR* mat, float* rot)
@@ -1312,6 +1645,7 @@ void ccSetMat2Rot(sceVu0FVECTOR* mat, float* rot)
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 3028
 static void mov2rot(float* mov, float* rot, float*)
 {
     sceVu0FMATRIX lmat;
@@ -1330,28 +1664,59 @@ static void mov2rot(float* mov, float* rot, float*)
     float yd;
     float zd;
 
+
+
+
+
+
     xx0 = mov[0];
     yy0 = mov[1];
     zz0 = mov[2];
     ZERO_VECTOR(lrot);
+
     lrot[2] = 1.5707964f;
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
+
     lvec[0] = mov[0];
     lvec[1] = mov[1];
     lvec[2] = mov[2];
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
+
     xx = lvec[0];
     yy = lvec[1];
     zz = lvec[2];
+
+
+
+
+
+
+
+
+
+
+
+
+
     xd = 0.0f;
+
+
+
+
+
+
+
     yd = atan2f(xx, zz) - 1.5707964f;
     ccPiLimit(&yd);
+
     *(u_long128*)lrot = 0;
     lrot[1] = -yd;
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
+
+
     lvec[0] = xx;
     lvec[1] = yy;
     lvec[2] = zz;
@@ -1360,11 +1725,17 @@ static void mov2rot(float* mov, float* rot, float*)
     xx = lvec[0];
     yy = lvec[1];
     zz = lvec[2];
+
+
+
+
     zd = atan2f(yy, xx);
+
     *(u_long128*)lrot = 0;
     lrot[2] = -zd;
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
+
     lvec[0] = xx;
     lvec[1] = yy;
     lvec[2] = zz;
@@ -1373,13 +1744,162 @@ static void mov2rot(float* mov, float* rot, float*)
     xx1 = lvec[0];
     yy1 = lvec[1];
     zz1 = lvec[2];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     lrot[0] = yd;
     lrot[1] = -xd;
     lrot[2] = zd - 1.5707964f;
     ccPiLimit(&lrot[2]);
+
     xd = lrot[0];
     yd = lrot[1];
     zd = lrot[2];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     rot[0] = xd;
     rot[1] = yd;
     rot[2] = zd;
@@ -1439,31 +1959,57 @@ void ccEnemyBrPart::init(sceVu0FVECTOR* lmat, ccEnemyBrParam* pa)
     ccSetMat2Rot(lmat, mdirc);
 }
 
+#line 3363
 void ccEnemyBrPart::anim()
 {
+
+
     switch (actNum) {
+
+
+
     case 1:
         effAnmPat++;
         effAnmPat++;
         effAnmPat++;
         effAnmPat++;
+
         if (effAnmPat > 15) { effAnmPat = 0; }
 
         eff->scaleX += bparam->param1[3];
         eff->scaleY += bparam->param1[3];
+
+
+
+
+
+
+
+
+
+
         ccSetDist(&transparency, 1.0f, 0.36f);
         eff->transparency = transparency;
+
         break;
+
+
+
     case 2:
         effAnmPat++;
+
+
         if (effAnmPat > 31) { effAnmPat = 31; }
 
         eff->scaleX += bparam->param2[3];
         eff->scaleY += bparam->param2[3];
 
+
+
+
+
         ccSetDist(&transparency, -0.5f, 0.02f);
         if (transparency < 0.01f) { transparency = 0.0f; }
-
         eff->transparency = transparency;
         break;
     }
@@ -1599,6 +2145,7 @@ ccEnemyBreath::ccEnemyBreath()
 {
 }
 
+#line 3700
 ccEnemyBreath::~ccEnemyBreath()
 {
     ccEnemyBrPart* bp;
@@ -1606,9 +2153,13 @@ ccEnemyBreath::~ccEnemyBreath()
     int i;
 
     for (i = 0, bp = bpart; i < 64; i++) {
+
         bp1 = bp->next;
+
+
         delete bp->eff;
         delete bp;
+
         bp = bp1;
     }
 }
@@ -1618,28 +2169,50 @@ static inline void BindEffectClut(ccEff* effect, ccStream* stream, const char* n
     effect->tex.clutChunk = static_cast<ccClutChunk*>(stream->GetChunkAdrsF(name, 0));
 }
 
+#line 3720
 void ccEnemyBreath::initBreath(ccEnemyBrInfo* bi)
 {
     ccEnemyBrPart* bp0;
     ccEnemyBrPart* bp;
     int i;
-
     breathNum = 0;
+
+
     binfo = bi;
     objMouth = bi->objp;
+
+
     for (i = 0; i < 64; i++) {
+
+
         bp = new ccEnemyBrPart;
+
+
+
         if (i == 0) {
             bpart = bp;
             bp0 = bp;
         }
 
+
+
+
+
+
+
         bp->status = 0;
         bp->binfo = bi;
+
+
         bp->eff = new ccEff((ccEffChunk*)bi->ccsc->GetChunkAdrsF(bi->effName, 0), 0);
+
+
+
         if (*bi->cltName) {
             BindEffectClut(bp->eff, bi->ccsc, bi->cltName);
         }
+
+
 
         bp0->next = bp;
         bp0 = bp;
@@ -1689,12 +2262,23 @@ void ccEnemyBreath::entryPart(ccEnemyBrParam* pa)
     }
 }
 
+#line 3878
 void ccEnemyBreath::setBreath(ccEnemyBrParam* pa, ccEntryObj* en)
 {
     ccEnemy* len;
 
+
+
     len = (ccEnemy*)en;
     if (len->dispSW && len->transparency >= 0.05f && len->actCnt >= pa->start && len->actCnt <= pa->end && !(len->actCnt & pa->inter)) {
+
+
+
+
+
+
+
+
         entryPart(pa);
     }
 }
@@ -1815,8 +2399,12 @@ void ccEnemyWeaponRad::ctrl()
 
 static ccPrimRadInfo wpRadInfo[1] = { { 5, 8 } };
 
+#line 4297
 ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
 {
+
+
+
     cell = 0;
     info = 0;
     user = 0;
@@ -1824,10 +2412,19 @@ ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
     objp = 0;
     head = tail = 0;
     wpRadiate = 0;
+
+
     next = 0;
+
+
+
     info = wi;
     user = op;
+
+
+
     if (wi->life < 2) {
+
         cellNum = 1;
     }
     else {
@@ -1835,15 +2432,27 @@ ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
     }
 
     cell = new ccEnemyCell[cellNum];
+
+
     edgeNum = wi->edgeNum;
     type = wi->type;
+
+
     setEdgeRate();
+
     init(0);
+
+
+
     if (*wi->dmyName) {
         dmyp = (ccDummyPosRotChunk*)op->ccsc->GetChunkAdrsF(wi->dmyName, 1);
     }
 
+
+
     if (ccCheckNameExtObject(wi->objName)) {
+
+
         objp = (ccObj*)op->anm->GetSubstAdrsF(wi->objName, false);
         extObjFlag = 1;
     }
@@ -1852,28 +2461,39 @@ ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
         extObjFlag = 0;
     }
 
+
+
     flashFlag = 0;
     flashType = 0;
     flashLife = 0;
+
     wpRadiate = new ccEnemyWeaponRad(wpRadInfo, 0);
+
 }
 
+#line 4370
 ccEnemyWeapon::~ccEnemyWeapon()
 {
+
     info = 0;
     user = 0;
     dmyp = 0;
     objp = 0;
     head = tail = 0;
+
+
     if (cell) {
         delete[] cell;
         cell = 0;
     }
 
+
     if (wpRadiate) {
+
         delete (ccEnemyWeaponRad*)wpRadiate;
         wpRadiate = 0;
     }
+
 }
 
 void ccEnemyWeapon::init(int stype)
@@ -1939,12 +2559,19 @@ void ccEnemyWeapon::setEdgeRate()
     }
 }
 
+#line 4514
 void ccEnemyWeapon::initCell(ccEnemyCell* lc)
 {
+
     lc->life = 0;
     lc->alpha = 1.0f;
     lc->insert = 0;
+
+
+
     initCellColorHSV(lc);
+
+
     lc->pre = lc->next = 0;
 }
 
@@ -2188,6 +2815,7 @@ inline void ccPrimRadiate::start(float* p, int a, int l, float sc)
     radFlag = 1;
 }
 
+#line 4985
 void ccEnemyWeapon::setCell()
 {
     ccEnemyCell* lc;
@@ -2198,8 +2826,18 @@ void ccEnemyWeapon::setCell()
     ccPrimVert* lv0;
     ccPrimVert* lv1;
 
+
+
+
+
+
     lc = getNewCell();
+
+
+
+
     if (!tail) {
+
         tail = lc;
     }
 
@@ -2210,43 +2848,92 @@ void ccEnemyWeapon::setCell()
     lc->pre = 0;
     lc->next = head;
     head = lc;
+
+
+
     lc->life = info->life;
     lc->alpha = 1.0f;
+
+
     getMatrix(lmat);
+
+
+
     for (i = 0; i < edgeNum; i++) {
+
         sceVu0CopyVector(lpos, info->pos[i]);
         sceVu0ApplyMatrix(lpos, lmat, lpos);
+
         lv = &lc->vert[i];
         sceVu0CopyVector(lv->pos, lpos);
     }
 
+
+
+
+
+
+
     if ((type & 0x20) || (type & 0x40)) {
+
         if (cellActive > 3) {
             interpolateCell();
         }
     }
 
+
+
+
+
+
+
+
+
     if (type & 0x10) {
+
+
         if (edgeNum < 2) {
+
             lv0 = &lc->vert[edgeNum - 1];
             sceVu0CopyVector(lpos, lv0->pos);
         }
         else {
             lv0 = &lc->vert[edgeNum - 1];
             lv1 = &lc->vert[edgeNum - 2];
+
             sceVu0AddVector(lpos, lv0->pos, lv1->pos);
             sceVu0ScaleVector(lpos, lpos, 0.5f);
             lpos[3] = 1.0f;
         }
 
+
         if (flashFlag) {
+
+
             if (wpRadiate) {
+
                 wpRadiate->start(lpos, attr, flashLife, info->scale);
             }
+
+
 
             flashFlag = 0;
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccEnemyWeapon::ctrlCell()
@@ -2417,7 +3104,6 @@ void ccEnemyWeapon::ctrlRadiate()
 }
 
 #line 5519
-#line 5519
 bool ccEnemyWeapon::checkWeapon(int lact, int latk)
 {
     bool ret = false;
@@ -2447,6 +3133,7 @@ bool ccEnemyWeapon::checkWeapon(int lact, int latk)
     return ret;
 }
 
+#line 5556
 ccEnemyWeaponCtrl::ccEnemyWeaponCtrl(int wn, ccEnemyWpInfo* wi, ccEntryObj* op)
 {
     ccEnemyWeapon* lwp;
@@ -2455,9 +3142,13 @@ ccEnemyWeaponCtrl::ccEnemyWeaponCtrl(int wn, ccEnemyWpInfo* wi, ccEntryObj* op)
 
     wpNum = 0;
     wpTop = 0;
+
+
     for (i = 0; i < wn; i++) {
+
         lwp = new ccEnemyWeapon(wi, op);
         if (lwp) {
+
             if (i == 0) {
                 wpTop = lwp;
             }
@@ -2466,13 +3157,14 @@ ccEnemyWeaponCtrl::ccEnemyWeaponCtrl(int wn, ccEnemyWpInfo* wi, ccEntryObj* op)
             }
 
             pre = lwp;
+
             wi++;
+
             wpNum++;
         }
     }
 }
 
-#line 5589
 #line 5589
 ccEnemyWeaponCtrl::~ccEnemyWeaponCtrl()
 {
@@ -2488,6 +3180,7 @@ ccEnemyWeaponCtrl::~ccEnemyWeaponCtrl()
     }
 }
 
+#line 5605
 void ccEnemyWeaponCtrl::ctrl(ccEntryObj* lobj)
 {
     ccEnemy* ene;
@@ -2496,26 +3189,85 @@ void ccEnemyWeaponCtrl::ctrl(ccEntryObj* lobj)
     int st;
 
     ene = (ccEnemy*)lobj;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     for (i = 0, lwp = wpTop; i < wpNum; i++) {
+
         if (lwp) {
+
+
             lwp->ctrlCell();
+
+
             if (ene->dispSW) {
+
+
                 if (lwp->checkWeapon(ene->actNum, ene->atkNum)) {
+
+
                     if (!ene->actCnt) {
+
                         st = ccSkillCheckTypeAttribute(ene->skillParam->type);
+
+
+
                         lwp->init(st);
                     }
+
+
+
 
                     lwp->setCell();
                 }
 
+
+
                 lwp->dispCell();
+
             }
 
+
+
+
             lwp->ctrlRadiate();
+
             lwp = lwp->next;
         }
     }
+
 }
 
 void ccEnemyWeaponCtrl::note(ccEntryObj* lobj, ccAnmNote* note)

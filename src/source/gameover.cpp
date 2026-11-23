@@ -96,15 +96,33 @@ static int DroppedCount()
     return ccSys->count;
 }
 
+#line 138
 unsigned char ccGameOverNoise::Main()
 {
+
     if (MainSW) {
+
+
         NOISE();
+
+
         TV();
     }
     else {
+
+
+
         NOISE();
     }
+
+
+
+
+
+
+
+
+
 
     return MainSW;
 }
@@ -113,22 +131,31 @@ void ccGameOverNoise::NOISE()
 {
     int ran;
 
+
     switch (NoiseAct) {
     case 0:
         break;
+
+
+
     case 1:
         if (!noiztime) {
             ran = abs(ccRand() % 8);
+
             if (ran < 4) {
                 Noise2();
             }
         }
 
         if (NoiseCount++ == 50) { NoiseAct = 2; NoiseCount = 0; }
+
         break;
+
+
     case 2:
         if (!noiztime) {
             ran = abs(ccRand() % 8);
+
             if (ran < 4) {
                 Noise3();
             }
@@ -136,8 +163,18 @@ void ccGameOverNoise::NOISE()
 
         if (NoiseCount++ == 40) { NoiseAct = 3; NoiseCount = 0; }
         break;
+
+
+
+
+
+
+
+
     case 3:
         ccSys->SetClearColor(0);
+
+
         if (game->area == 2) {
             if (worldman->dungeon[game->GetDungeon()]) {
                 worldman->dungeon[game->GetDungeon()]->fog = 0;
@@ -145,13 +182,18 @@ void ccGameOverNoise::NOISE()
         }
 
         Noise();
+
         NoiseAct = 0;
         NoiseCount = 0;
         S_Sw = 1;
         break;
+
+
+
     case 4:
         if (!noiztime) {
             ran = abs(ccRand() % 8);
+
             if (ran < 2) {
                 Noise4();
             }
@@ -159,7 +201,12 @@ void ccGameOverNoise::NOISE()
         break;
     }
 
+
+
+
+
     if (noiztime > 0) {
+
         if (noiztime % 10 == 1) {
             if (!S_Sw) { ccSeOn(0x5E); }
         }
@@ -168,37 +215,60 @@ void ccGameOverNoise::NOISE()
             RnSW = abs(ccRand() % 50);
         }
 
+
         if (BsSW <= 0) {
             BsSW = abs(ccRand() % 50);
         }
 
+
         if (RnSW >= 0) { noiz->SetNoizRn(1); }
 
+
         noiz->Draw();
+
         noiztime--;
         RnSW--;
         BsSW--;
     }
 }
 
+#line 274
 void ccGameOverNoise::TV()
 {
+
+
+
     switch (S_Sw) {
     case 0:
         break;
+
+
+
+
+
+
     case 1:
         StretchTV_Y();
         break;
+
+
+
     case 5:
         StretchTV_X();
         break;
+
+
     case 6:
         StretchTV_Init();
         break;
+
+
     default:
         S_Sw++;
         break;
     }
+
+
 }
 
 #line 314
@@ -211,7 +281,6 @@ void ccGameOverNoise::Noise()
     noizSW = 1;
 }
 
-#line 324
 #line 324
 void ccGameOverNoise::Noise2()
 {
@@ -243,13 +312,13 @@ inline ccLayer*& FadeLayer(ccScFade* f)
     return f->layer;
 }
 
+#line 351
 void ccGameOverNoise::StretchTV_Y()
 {
     int Ay2;
 
     Ay2 = Ay >> 1;
     if (!Ay2) { Ay2 = 1; }
-
     Ay = Ay - Ay2;
     if (Ay == 1) {
         S_Sw++;
@@ -260,6 +329,8 @@ void ccGameOverNoise::StretchTV_Y()
     Cy = (384 - Ay) / 2;
     as = Ay / 384.0f;
     as2 = 0.85714287f * as;
+
+
     if (FlashSW && 0.5 > as) {
         FadeLayer(SF1) = &sysLayer;
         SF1->EntryFlash(6, 0x80FFFFFF);
@@ -267,9 +338,10 @@ void ccGameOverNoise::StretchTV_Y()
     }
 
     SF1->SendPacket();
-
 #pragma stale_hascall(0, 0, 0, 0, 1)
     view->SetFrame(0.0f, Cy, 512.0f, Ay, 256.0f, Ay / 2.0f, 1.0f, as);
+
+
 }
 
 #line 383
@@ -292,15 +364,16 @@ void ccGameOverNoise::StretchTV_X()
 }
 
 #line 407
-#line 407
 void ccGameOverNoise::StretchTV_Init()
 {
     MainSW = 0;
     NoiseAct = 4;
 }
 
+#line 416
 void ccGameOverNoise::InitData()
 {
+
     MainSW = 1;
     noiztime = 0;
     noizSW = 0;
@@ -308,7 +381,10 @@ void ccGameOverNoise::InitData()
     RnSW = 0;
     BsSW = 0;
     FlashSW = 1;
+
     view = sysLayer.view;
+
+
     Ax = 512;
     Ay = 384;
     Cx = 0;
@@ -319,9 +395,13 @@ void ccGameOverNoise::InitData()
     as2 = 0.0f;
     SF1 = new ccScFade;
     noiz = new ccNoiz;
+
     NoiseAct = 1;
     NoiseCount = 0;
+
+
     GetLayerState(view, &Srect);
+
 }
 
 #line 485
@@ -342,14 +422,20 @@ void ccGameOverNoise::GetLayerState(ccView* view, FrameRECT* rect)
 }
 
 #line 519
-#line 519
 ccGameOverNoise::ccGameOverNoise()
 {
     InitData();
 }
 
+#line 525
 ccGameOverNoise::~ccGameOverNoise()
 {
+
+
+
+
     view->SetFrame(Srect.x, Srect.y, Srect.w, Srect.h, Srect.cx, Srect.cy, Srect.ax, Srect.ay);
+
+
     delete SF1; delete noiz;
 }

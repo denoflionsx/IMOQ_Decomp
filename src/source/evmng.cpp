@@ -893,9 +893,14 @@ ccEvMsgData** evMsgTblp[10] = {
     0,
 };
 
+#line 1281
 ccEvent::ccEvent()
 {
     Init();
+
+
+
+
 }
 
 #line 1293
@@ -966,7 +971,6 @@ void ccEvent::Init()
     holdTscb = 0;
 }
 
-#line 1363
 #line 1363
 void ccEvent::ClearCurrentOpen()
 {
@@ -1102,6 +1106,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
 
 ccEvent* eventMng;
 
+#line 1492
 int ccEvent::CheckCurrentOpen(int grp)
 {
     int ret;
@@ -1112,8 +1117,10 @@ int ccEvent::CheckCurrentOpen(int grp)
     int num;
 
     ret = 0;
+
     onum0 = 0;
     onum1 = 0;
+
     if (currentOpen.phase.phase >= 0) {
         onum0++;
         phase = eventMng->GetEnablePhase();
@@ -1134,18 +1141,18 @@ int ccEvent::CheckCurrentOpen(int grp)
             }
             break;
         }
-
         if (onum0 != onum1) return 0;
     }
+
 
     if (currentOpen.status.status >= 0) {
         onum0++;
         if (currentOpen.status.status == game->GetStatus()) {
             onum1++;
         }
-
         if (onum0 != onum1) return 0;
     }
+
 
     if (currentOpen.scene.area >= 0) {
         onum0++;
@@ -1153,25 +1160,29 @@ int ccEvent::CheckCurrentOpen(int grp)
         if (sc->area == game->GetArea() && (sc->town < 0 || sc->town == game->GetTown()) && (sc->field < 0 || sc->field == game->GetField())
             && (sc->dungeon < 0 || sc->dungeon == game->GetDungeon()) && (sc->floor < 0 || sc->floor == game->GetFloor())
             && (sc->block < 0 || sc->block == game->GetBlock())) {
+
+
+
             onum1++;
         }
-
         if (onum0 != onum1) return 0;
     }
+
 
     if ((num = currentOpen.flag.num) >= 0) {
         onum0++;
         if (CheckEventFlag(saveData, grp, num)) {
             onum1++;
         }
-
         if (onum0 != onum1) return 0;
     }
+
 
     if (currentOpen.openStatus.index >= 0) {
         onum0++;
         num = EventStatus(saveData, currentOpen.openStatus.index);
         if (!currentOpen.openStatusRangeFlag) {
+
             switch (currentOpen.openStatus.comp) {
             case 0:
                 if (num == currentOpen.openStatus.num) {
@@ -1189,14 +1200,12 @@ int ccEvent::CheckCurrentOpen(int grp)
                 }
                 break;
             }
-
             if (onum0 != onum1) return 0;
         }
         else {
             if (num >= currentOpen.openStatus.num && num <= currentOpen.openStatus.comp) {
                 onum1++;
             }
-
             if (onum0 != onum1) return 0;
         }
     }
@@ -1204,7 +1213,6 @@ int ccEvent::CheckCurrentOpen(int grp)
     if (onum0 == onum1) {
         ret = 1;
     }
-
     return ret;
 }
 
@@ -6261,7 +6269,6 @@ int ccEvent::AddTarget(ccEvTarget* e)
 }
 
 #line 7308
-#line 7308
 void ccEvent::DelTarget(ccEvTarget* e)
 {
     int i;
@@ -6315,21 +6322,22 @@ int ccEvent::AddEntryMc(ccEvEntryMc* e)
     return ret;
 }
 
+#line 7360
 void ccEvent::AddAreaCode(ccEvAreaCode* e)
 {
     for (int i = 0; i < 16; i++) {
         ccEvAreaCode* ac = GetAreaCode(i);
-
         if (ac->code == e->code && ac->except == e->except) {
             return;
         }
     }
-
     for (int i = 0; i < 16; i++) {
         ccEvAreaCode* ac = GetAreaCode(i);
-
         if (ac->code < 0) {
             *ac = *e;
+
+
+
             break;
         }
     }
@@ -6343,9 +6351,13 @@ void ccEvent::DelAreaCode(ccEvAreaCode* e)
     for (i = 0; i < 16; i++) {
         if (areaCode[i].code == e->code && areaCode[i].except == e->except) {
             ent = &areaCode[i];
+
             ent->code = -1;
             ent->except = -1;
         }
+
+
+
     }
 }
 
@@ -6485,7 +6497,6 @@ void ccEvent::DelOperate(int num, int except, int sf)
     }
 }
 
-#line 7528
 #line 7528
 void ccEvent::SetEventPos(int floor, int block, int posnum, float dirc, float* pos)
 {
@@ -6899,6 +6910,7 @@ void ccEvent::CamCtrl()
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 7861
 void ccEvent::CamzCtrl()
 {
     struct S {
@@ -6907,10 +6919,12 @@ void ccEvent::CamzCtrl()
     };
     ccEvCamz* lzp;
     S* s;
-
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     lzp = &cam.zcam[0];
     if (cam.zcam[0].rate) {
+
         CamzMovMain(lzp);
     }
     else {
@@ -6919,9 +6933,13 @@ void ccEvent::CamzCtrl()
 
     sceVu0CopyVector(s->view, lzp->now);
     cameraSetView(s->view, camID);
+
     sceVu0CopyVector(cam.vp, lzp->now);
+
+
     lzp = &cam.zcam[1];
     if (cam.zcam[1].rate) {
+
         CamzMovMain(lzp);
     }
     else {
@@ -6930,12 +6948,27 @@ void ccEvent::CamzCtrl()
 
     sceVu0CopyVector(s->pos, lzp->now);
     cameraSetPos(s->pos, camID);
+
     sceVu0CopyVector(cam.cp, lzp->now);
+
+
+
+
+
+
+
+
+
+
+
+
+
     cameraGetRot(s->pos, camID);
     cameraSetRot(s->pos, camID);
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 7920
 void ccEvent::CamzMovMain(ccEvCamz* lzp)
 {
     struct S {
@@ -6944,12 +6977,19 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
     float lper;
     S* s;
     ccEvCamz progress; // FAKEMATCH: the original rate snapshot type is unknown
-
     s = (S*)ccSpadAlloc(sizeof(S));
-    if (lzp->cnt < lzp->rate) lzp->cnt += 1.0f;
 
+
+    if (lzp->cnt < lzp->rate) lzp->cnt += 1.0f;
     lper = lzp->cnt / (progress.rate = lzp->rate);
+
     switch (lzp->spdType) {
+
+
+
+
+
+
     default:
     case 0:
     case 1:
@@ -6959,20 +6999,31 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
         s->pos[2] /= progress.rate;
         sceVu0AddVector(lzp->now, lzp->now, s->pos);
         lzp->now[3] = 1.0f;
+
+
         if (lzp->spdType != 1) {
             lzp->rate -= 1.0f;
             if (lzp->rate < 0.0f) lzp->rate = 0.0f;
         }
         break;
+
+
+
     case 2:
         lper = sinf(3.1415927f * (0.5f * lper));
+
         sceVu0SubVector(s->pos, lzp->target, lzp->start);
+
         s->pos[0] *= lper;
         s->pos[1] *= lper;
         s->pos[2] *= lper;
         sceVu0AddVector(lzp->now, lzp->start, s->pos);
+
         lzp->now[3] = 1.0f;
         break;
+
+
+
     case 3:
         sceVu0SubVector(s->pos, lzp->target, lzp->start);
         s->pos[0] *= lper;
@@ -6986,6 +7037,7 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 7990
 void ccEvent::CamzInpCtrl()
 {
     struct S {
@@ -6996,8 +7048,11 @@ void ccEvent::CamzInpCtrl()
     S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     lzp = &cam.zcam[0];
     if (cam.zcam[0].rate) {
+
         CamzInpMain(lzp);
     }
     else {
@@ -7006,9 +7061,13 @@ void ccEvent::CamzInpCtrl()
 
     sceVu0CopyVector(s->view, lzp->now);
     cameraSetView(s->view, camID);
+
     sceVu0CopyVector(cam.vp, lzp->now);
+
+
     lzp = &cam.zcam[1];
     if (cam.zcam[1].rate) {
+
         CamzInpMain(lzp);
     }
     else {
@@ -7017,7 +7076,9 @@ void ccEvent::CamzInpCtrl()
 
     sceVu0CopyVector(s->pos, lzp->now);
     cameraSetPos(s->pos, camID);
+
     sceVu0CopyVector(cam.cp, lzp->now);
+
     cameraGetRot(s->pos, camID);
     cameraSetRot(s->pos, camID);
     ccSys->spadAdrs = (upointer)s;
@@ -7094,12 +7155,20 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 8179
 static void ccThCameraExecute(ccTscb* tscb)
 {
     tscb->name = "EV CAM EXEC";
     changeCamera(3);
     for (;;) {
+
+
+
+
+
+
         eventMng->CamCtrl();
+
         tscb->Breath(1);
     }
 }
@@ -7163,13 +7232,21 @@ static void ccThEvHold(ccTscb* tscb)
     }
 }
 
+#line 8253
 void ccStartThEvent()
 {
     int grp;
-
     eventMng->registNpcNum = 0;
+
+
+
+
     eventMng->Init();
+
+
     ccClearGtHack();
+
+
     for (grp = 0; grp < 450; grp++) {
         if (saveData->eventFlag[grp] & 0x8000000000000000L) {
             saveData->eventFlag[grp] |= 0x4000000000000000L;
@@ -7177,6 +7254,7 @@ void ccStartThEvent()
     }
 }
 
+#line 8280
 void ccEnableThEvent(int lv)
 {
     eventMng->enablePhase = lv;
@@ -7184,26 +7262,24 @@ void ccEnableThEvent(int lv)
     case 0:
         for (;;) {
             int ph = eventMng->GetEnablePhase();
-
             if (ph == 1 || ph < 0) {
                 break;
             }
-
             ccBreathThread(1);
         }
         break;
     case 2:
         for (;;) {
             int ph = eventMng->GetEnablePhase();
-
             if (ph == 3 || ph < 0) {
                 break;
             }
-
             ccBreathThread(1);
         }
         break;
     }
+
+
 }
 
 #line 8313
@@ -7212,6 +7288,7 @@ void ccDisableThEvent()
     SetEnablePhase(eventMng, -1);
 }
 
+#line 8427
 void ccStartEvent(int vol, int sf)
 {
     int i;
@@ -7220,14 +7297,17 @@ void ccStartEvent(int vol, int sf)
     for (i = 1; i < vol; i++) {
         SaveOf()->clearFlag++;
     }
-
     grp = 0;
     if (vol >= 2) {
+
         for (grp = 0; grp < 50; grp++) {
             ccEventFlagSet(grp);
         }
-
         if (!sf) {
+
+
+
+
             SaveOf()->eventFlag[62] |= 0x4000000000000000L;
         }
         else {
@@ -7235,17 +7315,17 @@ void ccStartEvent(int vol, int sf)
                 ccEventFlagSet(grp);
             }
         }
-
         grp = 100;
     }
-
     if (vol >= 3) {
         SaveOf()->crisis = 1;
+
         for (grp = 100; grp < 150; grp++) {
             ccEventFlagSet(grp);
         }
-
         if (!sf) {
+
+
             saveData->eventFlag[163] |= 0x4000000000000000L;
         }
         else {
@@ -7253,16 +7333,16 @@ void ccStartEvent(int vol, int sf)
                 ccEventFlagSet(grp);
             }
         }
-
         grp = 200;
     }
-
     if (vol >= 4) {
+
         for (grp = 200; grp < 250; grp++) {
             ccEventFlagSet(grp);
         }
-
         if (!sf) {
+
+
             saveData->eventFlag[263] |= 0x4000000000000000L;
         }
         else {
@@ -7270,10 +7350,8 @@ void ccStartEvent(int vol, int sf)
                 ccEventFlagSet(grp);
             }
         }
-
         grp = 300;
     }
-
     saveData->eventFlag[grp] |= 0x4000000000000000L;
 }
 
@@ -8149,18 +8227,43 @@ static void ccRegisterRegularGimmick()
     }
 }
 
+#line 9691
 static void ccRegisterRegularNpc()
 {
     switch (game->area) {
+
     case 0:
         ccRegisterInu();
         ccRegisterMerchant();
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 9719
 static void ccRegisterRandomNpc(int entNum)
 {
+
+
+
+
+
+
+
+
+
+
+
     if (game->area == 0) {
         for (int i = 0; i < 16; i++) {
             SetRegistNpc(eventMng, i, -1);
@@ -8175,22 +8278,22 @@ static void ccRegisterRandomNpc(int entNum)
             }
 
             for (int i = 0; i < m; i++) {
+
                 int id = ccRand() % 50;
-
                 if (id < 0) { id = -id; }
-
                 for (;;) {
                     if (!list[id]) {
                         list[id] = 1;
+
                         SetRegistNpc(eventMng, i, id + 30);
                         ccRegisterNpc(id + 30);
                         break;
                     }
-
                     id++;
                     if (id >= 50) {
                         id = 0;
                     }
+
                 }
             }
         }
@@ -8211,7 +8314,6 @@ void ccClearGtHack()
     gtHackFlag = 0;
 }
 
-#line 9786
 #line 9786
 void ccSetGtHack()
 {

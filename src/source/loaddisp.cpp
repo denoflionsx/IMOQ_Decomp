@@ -81,12 +81,15 @@ inline void SetKt(ccKanji* k, int kt)
 
 static ccLoadDisp* ld;
 
+#line 129
 ccLoadDisp::~ccLoadDisp()
 {
+
     switch (loadType) {
     case 0:
         delete kanji[0];
         delete kanji[1];
+
         delete kanji[3];
         delete kanji[4];
         delete wakuMask;
@@ -95,6 +98,7 @@ ccLoadDisp::~ccLoadDisp()
         delete kanji[0];
         delete kanji[1];
         delete kanji[2];
+
         delete kanji[3];
         delete kanji[4];
         delete wakuMask;
@@ -103,9 +107,13 @@ ccLoadDisp::~ccLoadDisp()
         break;
     }
 
+
     delete loadLayer;
     delete backLayer;
+
     delete backAnm;
+
+
     loadDispFlag = 0;
 }
 
@@ -179,6 +187,7 @@ void ccLoadDisp::setupInit()
     }
 }
 
+#line 239
 void ccLoadDisp::townSetup()
 {
     int i;
@@ -189,14 +198,22 @@ void ccLoadDisp::townSetup()
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
     }
-
     towntype = worldman->GetTownType() * 3;
     strcpy(dest1, townNameTbl[towntype]);
     strcpy(dest2, townNameTbl[towntype + 1]);
+
+
+
+
+
+
+
     x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
     y1 = 168.0f;
     x2 = 256.0f - ccKanjiStrWidth(dest2, 2) / 2.0f;
     y2 = 196.0f;
+
+
     loadType = 0;
 }
 
@@ -209,11 +226,17 @@ void ccLoadDisp::serverSetup()
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
     }
-
     strcpy(svname1, serverNameTbl[game->server]);
+
+
+
+
+
     strcpy(svname2, "Server");
     sx = 364.0f;
     sy = 40.0f;
+
+
 }
 
 void ccLoadDisp::fieldSetup()
@@ -248,6 +271,7 @@ void ccLoadDisp::fieldSetup()
     loadType = 1;
 }
 
+#line 335
 void ccLoadDisp::allDisp(int sw)
 {
     switch (sw) {
@@ -277,6 +301,10 @@ void ccLoadDisp::allDisp(int sw)
         break;
     }
 
+
+
+
+
     if (loadType < 2 && ccGetStreamCode() != 0x6B) {
         wakuMask->SetTexPos(0, 0, 1);
         wakuMask->SetDrawSize(256.0f, 128.0f);
@@ -285,6 +313,7 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetCenter(0.0f, 0.0f);
         wakuMask->SetAlpha(alpha);
         wakuMask->MakePacket(0, 1);
+
         wakuMask->SetTexPos(0, 0x80, 1);
         wakuMask->SetDrawSize(144.0f, 128.0f);
         wakuMask->SetTexelSize(0x90, 0x80);
@@ -292,12 +321,18 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetCenter(0.0f, 0.0f);
         wakuMask->SetAlpha(alpha);
         wakuMask->MakePacket(0, 1);
+
+
         wakuMask->SendPacketS();
     }
+
+
 }
 
+#line 402
 void ccLoadDisp::townDisp()
 {
+
     kanji[0]->SetColor(7);
     kanji[0]->SetAlpha(alpha);
     kanji[0]->SetPos(x1, y1);
@@ -306,18 +341,53 @@ void ccLoadDisp::townDisp()
     kanji[1]->SetAlpha(alpha);
     kanji[1]->SetPos(x2, y2);
     kanji[1]->Disp(dest2, -1, 1.0f, 1.0f);
+
+
 }
 
 void ccLoadDisp::fieldDisp()
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     kanji[0]->SetColor(7);
     kanji[0]->SetAlpha(alpha);
     kanji[0]->SetPos(x1, y1);
     kanji[0]->Disp(dest1, -1, 1.0f, 1.0f);
+
+
 }
 
 void ccLoadDisp::serverDisp()
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     switch (game->server) {
     case 0:
         kanji[3]->SetColor(2);
@@ -340,13 +410,13 @@ void ccLoadDisp::serverDisp()
         kanji[4]->SetColor(5);
         break;
     }
-
     kanji[3]->SetAlpha(alpha);
     kanji[3]->SetPos(sx, sy);
     kanji[3]->Disp(svname1, -1, 1.0f, 1.0f);
     kanji[4]->SetAlpha(alpha);
     kanji[4]->SetPos(24.0f + sx, sy);
     kanji[4]->Disp(svname2, -1, 1.0f, 1.0f);
+
 }
 
 #line 492
@@ -365,6 +435,8 @@ void ccLoadDispTh(void* data)
     tsm->name = "LOAD DISP";
     tsm->mask |= 2;
     SetDeleteFunc(tsm, ccLoadDispThDel, 0);
+
+
     while (ccSnd->gameStart == 0) {
         ccBreathThread(1);
         ld->allDisp(0);
@@ -372,8 +444,9 @@ void ccLoadDispTh(void* data)
             ld->DrawBack();
         }
     }
-
     if (ld->loadType < 2) {
+
+
         for (i = 0; i < 30; i++) {
             ccBreathThread(1);
             ld->allDisp(1);
@@ -388,7 +461,9 @@ void ccLoadDispTh(void* data)
     ccBreathThread(2);
     delete ld;
     ld = 0;
+
     ccDeleteThread(tsm);
+
 }
 
 #line 540

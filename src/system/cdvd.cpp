@@ -60,14 +60,19 @@ void ccCdInit()
     ccLoadModule("sdrdrv.irx", 0, 0);
 }
 
+#line 197
 ccCdvd::ccCdvd()
 {
     sectNum = 0;
+
+
 }
 
+#line 219
 int ccCdvd::Read2(unsigned int lsn, unsigned int sectSize, void* buf)
 {
     int err;
+
 
     do {
         while (sceCdDiskReady(1) != 2) {
@@ -78,14 +83,35 @@ int ccCdvd::Read2(unsigned int lsn, unsigned int sectSize, void* buf)
             ccBreathThread(1);
         }
 
+
+
         while (sceCdSync(1)) {
         }
 
         err = sceCdGetError();
+
     } while (err);
+
     return 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 288
 void ccLoadModule(char* name, int args, char* argp)
 {
     char module[64];
@@ -93,10 +119,16 @@ void ccLoadModule(char* name, int args, char* argp)
 
     strcpy(module, "cdrom0:\\MODULES\\");
     strcpy(tmp, name);
+
     strcat(tmp, ";1");
     strupr(tmp);
+
     strcat(module, tmp);
     while (sceSifLoadModule(module, args, argp) < 0) {
+
+
+
+
     }
 }
 
@@ -143,10 +175,209 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
     }
 }
 
+#line 461
 int ccCdvd::ReadSt(unsigned int sectSize, void* buf)
 {
+
+
     ccCdStRead(sectSize, buf, 1, readlsn, cdMode);
     return 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccCdvd::StStart(unsigned int lsn)
@@ -169,8 +400,51 @@ void ccCdvd::StStart(unsigned int lsn)
     readlsn = lsn;
 }
 
+#line 700
 void ccCdvd::StInit()
 {
+
+
+
+
+
     sceCdDiskReady(0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     sceCdStInit(0x40, 4, iop_buf);
+
+
+
+
+
+
 }

@@ -172,8 +172,15 @@ fail:
     return -1.0f;
 }
 
+#line 279
 ccCharHit::ccCharHit()
 {
+
+
+
+
+
+
     hitSW = 0;
     mask = -1;
     mask2 = -1;
@@ -183,11 +190,16 @@ ccCharHit::ccCharHit()
     height = 0.0f;
     sceVu0CopyVector(pos, FloatZeroPosition);
     sceVu0CopyVector(offset, FloatZeroVector);
+
 }
 
+#line 325
 ccCharHit::~ccCharHit()
 {
+
+
     if (hitSW) { HitDisable(); }
+
 }
 
 #line 337
@@ -296,8 +308,11 @@ model:
     return result;
 }
 
+#line 692
 ccModelHit::ccModelHit()
 {
+
+
     hitSW = 0;
     hitObjMask = -1;
     type = 0;
@@ -309,25 +324,49 @@ ccModelHit::ccModelHit()
     age = 0;
 }
 
+#line 709
 ccModelHit::~ccModelHit()
 {
+
+
     if (hitSW) { HitDisable(); }
+
 }
 
+#line 738
 void ccModelHit::HitEnable(int t)
 {
+
+
+
+
+
     type = t;
+
     if (!hitSW) {
+
+
+
+
+
+
         MultiplexEntryCheck();
+
         hitSW = 1;
         next = 0;
         if (!ccModelHitTop) { ccModelHitTop = this; }
-
         if (ccModelHitTail) { ccModelHitTail->next = this; }
-
         ccModelHitTail = this;
+
         ccModelHitEntryNum++;
     }
+
+
+
+
+
+
+
 }
 
 void ccModelHit::HitDisable()
@@ -375,7 +414,6 @@ void ccModelHit::MultiplexEntryCheck()
     }
 }
 
-#line 900
 #line 900
 float ccHitCheckLM(float* sp, float* ep, unsigned int mask)
 {
@@ -459,15 +497,26 @@ static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int ma
     line->mask = mask;
 }
 
+#line 1101
 static void prepareHitSphere(HIT_SPHERE* q, float* cp, float radius, unsigned int mask, ccModelHit* mhit)
 {
+
+
+
+
+
+
+
+
     sceVu0SubVector(q->cp, cp, mhit->rm[3]);
     q->cp[3] = 1.0f;
+
     if (mhit->type) {
         sceVu0ApplyMatrix(q->cp, mhit->im, q->cp);
         sceVu0SubVector(q->cp, q->cp, mhit->im[3]);
         q->cp[3] = 1.0f;
     }
+
 
     q->xmin = q->cp[0] - radius;
     q->xmax = q->cp[0] + radius;
@@ -475,9 +524,14 @@ static void prepareHitSphere(HIT_SPHERE* q, float* cp, float radius, unsigned in
     q->ymax = q->cp[1] + radius;
     q->zmin = q->cp[2] - radius;
     q->zmax = q->cp[2] + radius;
+
+
     q->r = radius;
     q->r2 = radius * radius;
+
+
     q->mask = mask;
+
 }
 
 static void setNearest()
@@ -499,6 +553,7 @@ static void setNearest()
     hitResultNearest = hitResult[j];
 }
 
+#line 1165
 unsigned int checkHitResultAttlibute()
 {
     unsigned int i;
@@ -509,19 +564,41 @@ unsigned int checkHitResultAttlibute()
 
     attlibute = 0;
     dist = 10000.0f;
+
+
+
+
+
+
+
     hitNum = hitResultNum < 32 ? hitResultNum : 32;
+
+
+
+
+
+
+
+
     for (i = 0; i < hitNum; i++) {
+
+
         if ((hitResult[i].face.attlibute & 0x40000) != 0x40000 && (hitResult[i].face.attlibute & 0xF0F0F0) != 0xE000E0 && hitResult[i].dist < dist) {
+
+
             col = hitResult[i].face.attlibute;
             dist = hitResult[i].dist;
         }
-
         attlibute |= hitResult[i].face.attlibute;
     }
 
+
     attlibute &= 0xFF0F0F0F;
+
+
     attlibute |= col & 0xF0F0F0;
     return attlibute;
+
 }
 
 float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
@@ -1011,6 +1088,7 @@ int ccHitResultGrouping()
     return result;
 }
 
+#line 2447
 float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mask, int maskType)
 {
     struct SP {
@@ -1023,15 +1101,45 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
     float d;
 
     sp = (SP*)ccSpadAlloc(sizeof(SP));
+
+
+
+
     sceVu0CopyVector(sp->t, pos);
     sp->t[3] = 1.0f;
+
+
     d = _ccHitCheckQM(sp->t, radius, mask, maskType);
 
     if (-1.0f != d) {
+
+
         ccHitResultGrouping();
+
+
+
+
+
         hitNum = hitResultNum < 32 ? hitResultNum : 32;
+
+
+
+
+
+
+
+
         for (i = 0, j = 0; i < hitNum; i++) {
+
+
+
+
             if (hitResult[i].temp != -1) {
+
+
+
+
+
                 sceVu0ScaleVector(sp->t, hitResult[i].nv, radius - hitResult[i].dist);
                 sp->t[2] = 0.0f;
                 sceVu0AddVector(offset, offset, sp->t);
@@ -1041,10 +1149,12 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
     }
 
     offset[3] = 1.0f;
+
     ccSys->spadAdrs = (upointer)sp;
     return d;
 }
 
+#line 2513
 float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int mask, int maskType)
 {
     struct SP {
@@ -1057,16 +1167,47 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
     float d;
 
     sp = (SP*)ccSpadAlloc(sizeof(SP));
+
+
+
+
     sceVu0CopyVector(sp->t, pos);
     sp->t[3] = 1.0f;
+
+
     d = _ccHitCheckQM(sp->t, radius, mask, maskType);
 
     if (-1.0f != d) {
+
+
         ccHitResultGrouping();
+
+
+
+
+
         hitNum = hitResultNum < 32 ? hitResultNum : 32;
+
+
+
+
+
+
+
+
         for (i = 0, j = 0; i < hitNum; i++) {
+
+
+
+
             if (hitResult[i].temp != -1) {
+
+
+
+
+
                 sceVu0ScaleVector(sp->t, hitResult[i].nv, radius - hitResult[i].dist);
+
                 sceVu0AddVector(offset, offset, sp->t);
                 j++;
             }
@@ -1074,6 +1215,7 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
     }
 
     offset[3] = 1.0f;
+
     ccSys->spadAdrs = (upointer)sp;
     return d;
 }

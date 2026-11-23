@@ -142,6 +142,7 @@ static inline void SetVertexColor(FIELD_MESH* m, ccModelDmaColor* c, int x, int 
 
 // FAKEMATCH
 #pragma optimization_level 1
+#line 100
 void FIELD_MESH::SetMESH2(int x, int y, int, int)
 {
     ccMmat* mat;
@@ -149,63 +150,127 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     ccModelDmaNormal* normalData;
     ccModelDmaColor* colorData;
 
+
+
     mat = model->mmat;
     vertexData = mat->vertexData;
     normalData = mat->normalData;
     colorData = mat->colorData;
+
+
+
+
+
+
     minz = 5000.0f;
     maxz = -5000.0f;
+
+
+
+
+
+
+
+
+
     SetVertexHeightFirst(this, &vertexData[0], (x << 1), (y << 1) + 1);
     SetVertexHeight(this, &vertexData[1], (x << 1), (y << 1));
     SetVertexHeight(this, &vertexData[2], (x << 1) + 1, (y << 1) + 1);
     SetVertexColor(this, &colorData[0], (x << 1), (y << 1) + 1);
     SetVertexColor(this, &colorData[1], (x << 1), (y << 1));
     SetVertexColor(this, &colorData[2], (x << 1) + 1, (y << 1) + 1);
+
+
     SetVertexHeight(this, &vertexData[3], (x << 1) + 1, (y << 1));
     SetVertexHeight(this, &vertexData[4], (x << 1) + 1, (y << 1) + 1);
     SetVertexHeight(this, &vertexData[5], (x << 1), (y << 1));
     SetVertexColor(this, &colorData[3], (x << 1) + 1, (y << 1));
     SetVertexColor(this, &colorData[4], (x << 1) + 1, (y << 1) + 1);
     SetVertexColor(this, &colorData[5], (x << 1), (y << 1));
+
     SetVertexHeight(this, &vertexData[6], (x << 1) + 1, (y << 1) + 1);
     SetVertexHeight(this, &vertexData[7], (x << 1) + 1, (y << 1));
     SetVertexHeight(this, &vertexData[8], (x << 1) + 2, (y << 1) + 1);
     SetVertexColor(this, &colorData[6], (x << 1) + 1, (y << 1) + 1);
     SetVertexColor(this, &colorData[7], (x << 1) + 1, (y << 1));
     SetVertexColor(this, &colorData[8], (x << 1) + 2, (y << 1) + 1);
+
     SetVertexHeight(this, &vertexData[9], (x << 1) + 2, (y << 1));
     SetVertexHeight(this, &vertexData[10], (x << 1) + 2, (y << 1) + 1);
     SetVertexHeight(this, &vertexData[11], (x << 1) + 1, (y << 1));
     SetVertexColor(this, &colorData[9], (x << 1) + 2, (y << 1));
     SetVertexColor(this, &colorData[10], (x << 1) + 2, (y << 1) + 1);
     SetVertexColor(this, &colorData[11], (x << 1) + 1, (y << 1));
+
+
     SetVertexHeight(this, &vertexData[12], (x << 1), (y << 1) + 2);
     SetVertexHeight(this, &vertexData[13], (x << 1), (y << 1) + 1);
     SetVertexHeight(this, &vertexData[14], (x << 1) + 1, (y << 1) + 2);
     SetVertexColor(this, &colorData[12], (x << 1), (y << 1) + 2);
     SetVertexColor(this, &colorData[13], (x << 1), (y << 1) + 1);
     SetVertexColor(this, &colorData[14], (x << 1) + 1, (y << 1) + 2);
+
     SetVertexHeight(this, &vertexData[15], (x << 1) + 1, (y << 1) + 1);
     SetVertexHeight(this, &vertexData[16], (x << 1) + 1, (y << 1) + 2);
     SetVertexHeight(this, &vertexData[17], (x << 1), (y << 1) + 1);
     SetVertexColor(this, &colorData[15], (x << 1) + 1, (y << 1) + 1);
     SetVertexColor(this, &colorData[16], (x << 1) + 1, (y << 1) + 2);
     SetVertexColor(this, &colorData[17], (x << 1), (y << 1) + 1);
+
     SetVertexHeight(this, &vertexData[18], (x << 1) + 1, (y << 1) + 2);
     SetVertexHeight(this, &vertexData[19], (x << 1) + 1, (y << 1) + 1);
     SetVertexHeight(this, &vertexData[20], (x << 1) + 2, (y << 1) + 2);
     SetVertexColor(this, &colorData[18], (x << 1) + 1, (y << 1) + 2);
     SetVertexColor(this, &colorData[19], (x << 1) + 1, (y << 1) + 1);
     SetVertexColor(this, &colorData[20], (x << 1) + 2, (y << 1) + 2);
+
     SetVertexHeight(this, &vertexData[21], (x << 1) + 2, (y << 1) + 1);
     SetVertexHeight(this, &vertexData[22], (x << 1) + 2, (y << 1) + 2);
     SetVertexHeight(this, &vertexData[23], (x << 1) + 1, (y << 1) + 1);
     SetVertexColor(this, &colorData[21], (x << 1) + 2, (y << 1) + 1);
     SetVertexColor(this, &colorData[22], (x << 1) + 2, (y << 1) + 2);
     SetVertexColor(this, &colorData[23], (x << 1) + 1, (y << 1) + 1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     model->bbox->center[2] = (minz + maxz) / 2.0f;
+
+
+
+
+
+
+
+
+
+
+
     model->bbox->vertex[0][2] = minz;
     model->bbox->vertex[1][2] = maxz;
+
 }
 
 #pragma optimization_level reset
@@ -222,11 +287,33 @@ static inline void PlaceMesh(FIELD_MESH* m, int x, int y, float dx, float dy)
     m->SetMESH2(x, y, 2, 2);
 }
 
+#line 341
 void FIELD_MESH::RelocateMesh(int x, int y)
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     mx = x;
     my = y;
+
     pos[0] = 600.0f + 1200.0f * x;
     pos[1] = 600.0f + 1200.0f * y;
+
     PlaceMesh(this, mx, my, 0.0f, 0.0f);
+
 }

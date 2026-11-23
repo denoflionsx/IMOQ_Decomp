@@ -310,6 +310,7 @@ static void ccPuccigusoExit()
     camTypeLock = 0;
 }
 
+#line 399
 ccPucciguso::ccPucciguso(int n)
 {
     int aid;
@@ -321,11 +322,16 @@ ccPucciguso::ccPucciguso(int n)
     stopFlag = 1;
     runFlag = 0;
     lostHeadFlag = 0;
+
     actNum = 2;
     actNumOld = -1;
     anmFlag = 0;
+
+
     reactCnt = 440;
+
     foCnt = 0;
+
     id = n;
     base = &pcgsTbl;
     speed = 60.0f;
@@ -333,10 +339,13 @@ ccPucciguso::ccPucciguso(int n)
     cloak = 1.0f;
     cnt = 0;
     cycle = rand() >> 3;
+
+
     aid = id > 0 ? id + 1 : id;
     for (i = 0; i < 7; i++) {
         puccigusoAnimTblPG[i][7] = aid + '0';
     }
+
 
     sceVu0CopyVector(posP, FZeroPosition);
     SetPos(plw.pw);
@@ -344,33 +353,57 @@ ccPucciguso::ccPucciguso(int n)
     ZERO_VECTOR(angle);
     ZERO_VECTOR(movePos);
     ZERO_VECTOR(moveSpeed);
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 100.0f;
     bodyHit.height = 100.0f;
     bodyHit.type = 0x1000000;
     bodyHit.mask2 = 0x40000001;
     bodyHit.SetHitSW(1);
+
+
     ccsc = ccStream::GetCCSAdrs("ctu1body");
     ccscPG = ccStream::GetCCSAdrs(puccigusoCharTbl[id]);
+
+
+
+
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
     clumpPG = new ccClump((ccClumpChunk*)ccscPG->GetChunkAdrsF("CMP_trall", 0));
+
+
     anm = new ccAnm;
     anmPG = new ccAnm;
+
+
+
+
     anm->ApplyClump(clump, ccsc);
     anmPG->ApplyClump(clumpPG, ccscPG);
+
+
     actNum = 2;
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(puccigusoAnimTbl[actNum], 0), 0);
     anmPG->SetAnm((ccAnmChunk*)ccscPG->GetChunkAdrsF(puccigusoAnimTblPG[actNum], 0), 0);
+
+
     SetNoteProcess(anmPG, ccPuccigusoCheckNote);
+
 }
 
+#line 482
 ccPucciguso::~ccPucciguso()
 {
+
     bodyHit.~ccCharHit();
     delete anm;
     delete clump;
+
+
     delete anmPG;
     delete clumpPG;
+
 }
 
 void ccPucciguso::Main()
@@ -649,35 +682,65 @@ void ccPucciguso::AnimCtrl()
     actNumOld = actNum;
 }
 
+#line 907
 void ccPucciguso::CollisionTest()
 {
+
+
     posP[2] = pos[2] = ccLandHitCheck(pos, 0x20000001);
+
     if (!dneFlag && hitResultNum) {
         if (hitResultNearest.face.attlibute & 0x80000) {
+
             pgR = 0;
             pgDIN = 1;
+
+
             worldman->Enter(pos);
         }
     }
+
+
+
 }
 
+#line 930
 void ccPucciguso::MapLoopAdjustPos()
 {
+
+
+
     worldman->AddCenter(movePos[0], movePos[1]);
+
+
     if (ccTransPosW2M(pos, pos)) { CollisionTest(); }
 }
 
+#line 943
 void ccPucciguso::CameraPosCalc()
 {
     float CamOffset;
+
+
 
     CamOffset = posView[2]; // Unused
     sceVu0CopyVector(posView, pos);
     posView[2] += 190.0f;
     posView[3] = 1.0f;
+
+
+
+
+
+
+
+
     sceVu0CopyVector(posEye, pos);
     posEye[2] += 250.0f;
     posEye[3] = 1.0f;
+
+
+
     angle[2] = dirc[2];
 }
 

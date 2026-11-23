@@ -113,15 +113,44 @@ static int ccSetCSL();
 static void sqStatusGet();
 void ccSoundRpc(void* data);
 
+#line 220
 void ccLoad_SndModules()
 {
     sceSifInitRpc(0);
+
+
+
+
+
+
+
+
+
+
     ccLoadModule("modmidi.irx", 0, 0);
+
+
+
     ccLoadModule("modhsyn.irx", 0, 0);
+
+
+
+
+
+
+
+
+
+
+
     ccLoadModule("sndbase.irx", 0, 0);
     ccLoadModule("sewords.irx", 0, 0);
+
+
+
 }
 
+#line 258
 ccSound::ccSound()
 {
     int i;
@@ -132,28 +161,34 @@ ccSound::ccSound()
     outputMode = 1;
     standby = 0;
     gameStart = 0;
+
     for (i = 0; i < 8; i++) {
         sdRemote[i] = 0;
         sdData[i] = 0;
     }
 
     fade[0].fadeSw = fade[1].fadeSw = fade[2].fadeSw = 0;
+
     sqNum = 0;
     iopSQAddrOld = -1;
     loadFlag = 0;
+
     for (i = 0; i < 8; i++) {
         loopID[i] = -1;
     }
-
     sndDebugFlag = 0;
     fieldNum = 0;
     fieldType = 0;
     battleField = 0;
     bgmChangeFlag = 0;
     bgmStopFlag = 0;
+
     changeBgmVol = 0;
     changeSeVol = 0;
+
+
     strtbl = 0;
+
     rpcCmd = 0;
     rpcCmd3 = 0;
     waterFlag = 0;
@@ -164,11 +199,11 @@ ccSound::ccSound()
         selWordsBuf[i].charType = -1;
         selWordsBuf[i].skillID = -1;
     }
-
     skillVoiceNum = 0;
     soundOffFlag = 0;
     bgmWavFlag = 0;
     evVoiceFlag = 0;
+
     sqReadyFlag = 0;
     gateHackFlag = 0;
     moviePlayerFlag = 0;
@@ -224,14 +259,67 @@ void ccSoundMain(void* data)
     }
 }
 
+#line 420
 static void main_loop(spointer iopMSINBuffAddr)
 {
+
+
+
+
+
     if (((MSIN_BUFF*)msinBf)->validsize) {
+
         ccTransToIOP((void*)iopMSINBuffAddr, msinBf, 0x100);
+
+
+
         ((MSIN_BUFF*)msinBf)->validsize = 0;
         seNum++;
         seNum = seNum & 0xFF;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccSound::gameInterrupt()
@@ -246,51 +334,50 @@ void ccSound::gameInterrupt()
     }
 }
 
+#line 506
 void ccSound::ccFade()
 {
+
     if (fade[0].fadeSw) {
         if (fade[0].time == 0) {
+
             hdSynPortVol[1] = fade[0].endVol;
             ccPortVolSet(1, hdSynPortVol[1]);
             if ((fade[0].fadeSw & 2) && fade[0].rate >= 0) ccSqStop(0);
-
             fade[0].fadeSw = 0;
         }
         else {
             fade[0].volume -= fade[0].rate;
             if (fade[0].volume < 0) fade[0].volume = 0;
-
             if (fade[0].volume > 0x10000) fade[0].volume = 0x10000;
-
             hdSynPortVol[1] = fade[0].volume >> 8;
             if (fade[0].time & 1) {
+
                 ccPortVolSet(1, hdSynPortVol[1]);
             }
-
             fade[0].time--;
         }
     }
-
     if (sqNum >= 2) {
+
+
         if (fade[1].fadeSw) {
             if (fade[1].time == 0) {
+
                 hdSynPortVol[2] = fade[1].endVol;
                 ccPortVolSet(2, hdSynPortVol[2]);
                 if ((fade[1].fadeSw & 2) && fade[1].rate >= 0) ccSqStop(1);
-
                 fade[1].fadeSw = 0;
             }
             else {
                 fade[1].volume -= fade[1].rate;
                 if (fade[1].volume < 0) fade[1].volume = 0;
-
                 if (fade[1].volume > 0x10000) fade[1].volume = 0x10000;
-
                 hdSynPortVol[2] = fade[1].volume >> 8;
                 if (!(fade[1].time & 1)) {
+
                     ccPortVolSet(2, hdSynPortVol[2]);
                 }
-
                 fade[1].time--;
             }
         }
@@ -517,33 +604,57 @@ static int ccTransToIOP(void* iopAddr, void* eeAddr, int size)
     return 0;
 }
 
+#line 915
 void ccSndInit()
 {
     int i;
 
+
     rpcInit();
     rpcInit2();
     rpcInit3();
+
+
     spuInit();
+
+
     for (i = 0; i < 4; i++) {
         hdSynPortVol[i] = 0x100;
         hdSynPortVolR[i] = 0x100;
     }
+
+
+
+
+
+
+
+
+
 }
 
+#line 946
 static int rpcInit()
 {
     int i;
 
+
+
+
     sceSifInitRpc(0);
     do {
+
+
         if (sceSifBindRpc(&gCd, 0x12346, 0) < 0) {
+
             while (1) { }
         }
 
         i = 10000;
         while (i--) { }
     } while (gCd.serve == 0);
+
+
     return 1;
 }
 
@@ -551,50 +662,112 @@ static int rpcInit3()
 {
     int i;
 
+
     sceSifInitRpc(0);
     do {
+
+
         if (sceSifBindRpc(&gCd3, 0x12348, 0) < 0) {
+
             while (1) { }
         }
 
         i = 10000;
         while (i--) { }
     } while (gCd3.serve == 0);
+
+
+
+
     do {
+
         if (sceSifBindRpc(&gCd4, 0x12349, 0) < 0) {
+
             while (1) { }
         }
 
         i = 10000;
         while (i--) { }
     } while (gCd4.serve == 0);
+
+
+
     return 1;
 }
 
+#line 1009
 static void spuInit()
 {
     int i;
     sceSdEffectAttr r_attr;
 
+
     sceSdRemoteInit();
+
     sceSdRemote(1, 0x8000, 0);
+
+
+
+
+
     for (i = 0; i < 2; i++) {
+
+
+
+
+
         sceSdRemote(1, 0x8050, i | 0x1D00, 0x1FFFFF - (i << 17));
+
+
+
         r_attr.depth_L = 0x7FFF;
         r_attr.depth_R = 0x7FFF;
         r_attr.delay = 0x7F;
         r_attr.mode = 0x105;
+
         sceSdRemote(1, 0x8130, i, &r_attr);
+
+
+
+
+
+
         sceSdRemote(1, 0x8010, i | 0xB80, 0x3FFF);
         sceSdRemote(1, 0x8010, i | 0xC80, 0x3FFF);
+
+
         sceSdRemote(1, 0x8010, i | 0x980, 0x3FFF);
         sceSdRemote(1, 0x8010, i | 0xA80, 0x3FFF);
+
+
+
+
+
     }
 
     sceSdRemote(1, 0x8010, 0x800, 0xFC0);
+
+
     sceSdRemote(1, 0x8010, 0x801, 0xFCC);
+
+
+
+
+
     sceSdRemote(1, 0x8070, 2, 1);
     sceSdRemote(1, 0x8070, 3, 1);
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 static inline void SetLoadFlag(unsigned char f, ccSound* s)
@@ -607,31 +780,50 @@ int ccSndCommSeLoad()
     spointer seHDaddrTop;
     unsigned int* data;
 
+
     sceSifInitIopHeap();
+
     data = commseTbl;
+
     seHDaddrTop = (spointer)sceSifAllocIopHeap(commseTbl[CommonSeHeaderSize]);
     if (seHDaddrTop < 0) {
+
         return -1;
     }
 
+
+
+
+
+
     strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
+
     dataLoad.iopAddr = seHDaddrTop;
     dataLoad.ofs = data[CommonSeOffset];
     dataLoad.hdSize = data[CommonSeHeaderSize];
     dataLoad.bdSize = data[CommonSeBodySize];
     dataLoad.spuAddr = 0x5010;
+
+
+
+
     ccSndCmd(0x9210, (spointer)&dataLoad);
+
     SetLoadFlag(1, ccSnd);
     while (1) {
+
         if (sbuff[0] == dataLoad.bdSize) {
             break;
         }
 
+
         ccBreathThread(1);
     }
-
     ccSnd->loadFlag = 0;
+
     ccSetCSL();
+
+
     gBank.hdAddr = dataLoad.iopAddr;
     gBank.spuAddr = 0x5010;
     sndAddr.hdAddr = gBank.hdAddr;
@@ -639,6 +831,7 @@ int ccSndCommSeLoad()
     ccSndCmd(0x9050, (spointer)&sndAddr);
     ccSndCmd(0xA0, 0x1040);
     ccSndCmd(0xB0, 0x100);
+
     return 0;
 }
 
@@ -889,42 +1082,67 @@ int ccSndSQLoad(int param)
     return 0;
 }
 
+#line 1543
 static int ccSetCSL()
 {
+
+
     msinCtx.extmod = 0;
+
     msinCtx.callBack = 0;
     msinCtx.conf = 0;
+
     msinCtx.buffGrpNum = 2;
     msinCtx.buffGrp = msinBfGrp;
+
+
     msinBfGrp[0].buffNum = 0;
     msinBfGrp[0].buffCtx = 0;
     msinBfGrp[1].buffNum = 1;
     msinBfGrp[1].buffCtx = msinBfCtx;
+
+
     msinBfCtx[0].sema = 0;
     msinBfCtx[0].buff = msinBf;
+
     ((MSIN_BUFF*)msinBf)->buffsize = 0xF4;
     ((MSIN_BUFF*)msinBf)->validsize = 0;
+
     ((MSIN_BUFF*)msinBf)->flag = 1;
+
+
     if (sceMSIn_Init(&msinCtx)) {
         return 1;
     }
 
     msinCtxPtr = &msinCtx;
+
+
     sceMSIn_PutMsg(&msinCtx, 0, 0xC0);
+
     return 0;
 }
 
+#line 1590
 void ccSndSysWait()
 {
     while (!ccSnd->standby) {
+
+
+
+
+
         ccBreathThread(1);
     }
+
+
 }
 
 static int cmdOld;
 static int sifFlag;
 static int cmdNum;
 
+#line 1609
 void ccSoundRpc(void* data)
 {
     int i;
@@ -933,22 +1151,26 @@ void ccSoundRpc(void* data)
     tsm = (ccTscb*)data;
     tsm->name = "SND_RPC";
     tsm->mask |= 3;
+
     sqStFlag = 0;
     voiceStFlag = 0;
-    while (!ccSnd->standby) tsm->Breath(1);
 
+
+    while (!ccSnd->standby) tsm->Breath(1);
     cmdOld = -1;
     sifFlag = 0;
     sifRpcFalse = 0;
     sceSifInitRpc(0);
+
     cmdNum = 0;
     while (1) {
         tsm->Breath(1);
+
         for (i = 0; i < 16; i++) {
             cmdBuff[i] = -1;
         }
-
         cmdNum = 0;
+
         if (sqStFlag) {
             sqStatusGet();
         }
@@ -963,12 +1185,16 @@ void ccSoundRpc(void* data)
         }
 
         if (!ccSnd->gameStart) {
+
             ccSnd->ccSceneFade();
         }
+
 
         if (ccSnd->gateHackFlag) {
             ccSndGateHackCtrl();
         }
+
+
 
         if (ccSnd->gameStart) {
             if (game->area == 1 || game->area == 2) {
@@ -981,42 +1207,87 @@ void ccSoundRpc(void* data)
         }
 
         evVoicePlay();
+
+
         ccSndChangeOption();
+
+
         ccSnd->sdCommand();
+
+
         if (ccSnd->soundOffFlag) {
             ccSndCmd(0x140, 0);
             ccSnd->soundOffFlag = 0;
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
 
+#line 1708
 static void sqStatusGet()
 {
     int i;
     int sqPortStatus;
 
+
+
+
     sqPortStatus = ccSndCmd3(0x8090, 0);
+
     for (i = 0; i < 3; i++) {
         if (sqStatus[i] == 2) {
+
             sqStatus[i] = 2;
         } else if (sqStatus[i] != 1) {
+
+
+
+
+
             if (!(sqPortStatus & (1 << i)) && sqStatus[i] == 3) {
+
                 sqStatus[i] = 0;
             }
+
+
+
         }
         else {
             sqStatus[i] = 3;
         }
+
+
+
     }
+
 }
 
+#line 1750
 void ccSound::initBeforeLoad()
 {
     fade[0].fadeSw = fade[1].fadeSw = 0;
     bgmStopFlag = 1;
+
+
+
     ccSnd->fade[0].fadeSw = 0;
     ccSnd->fade[1].fadeSw = 0;
     ccSnd->soundOffFlag = 1;
+
+
     tobjFlag = 0;
     sqReadyFlag = 0;
 }
@@ -1032,19 +1303,27 @@ void ccSound::initAfterLoad()
 
 }
 
+#line 1782
 static int rpcInit2()
 {
     int i;
 
+
+
     sceSifInitRpc(0);
     do {
+
+
         if (sceSifBindRpc(&gCd2, 0x12347, 0) < 0) {
+
             while (1) { }
         }
 
         i = 10000;
         while (i--) { }
     } while (gCd2.serve == 0);
+
+
     return 1;
 }
 
@@ -1108,31 +1387,36 @@ int ccSndCmd3(int command, spointer data)
     return sbuff2[0];
 }
 
+#line 1910
 void ccSound::bgmChange()
 {
     if (sqReadyFlag) {
         if (battleField) {
             if (sqNum >= 2) {
                 if (pgRideFlag != 1) {
+
                     if (bgmChangeFlag == 0) {
                         if (game->inBattle) {
+
                             ccSndCmd3(0x130, 0);
                             bgmChangeFlag = 1;
+
                             sqStatus[1] = 1;
                             if (playtype != 2) {
                                 ccSqFade(0, 0, 30, 3);
                             }
-
                             ccSqFade(1, 0x100, 30, 1);
                             return;
                         }
                     }
-
                     if (bgmChangeFlag == 1) {
                         if (!game->inBattle) {
+
                             ccSndCmd3(0x130, 0);
                             bgmChangeFlag = 0;
+
                             sqStatus[0] = 1;
+
                             ccSqFade(1, 0, 30, 3);
                             if (playtype != 2) {
                                 ccSqFade(0, 0x100, 30, 1);
@@ -1143,6 +1427,34 @@ void ccSound::bgmChange()
             }
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void ccSndChangeData(WaveData* wave, int oldNum)
@@ -1329,18 +1641,33 @@ void ccSndChangeData(WaveData* wave, int oldNum)
 
 unsigned char rpc3called;
 
+#line 2210
 int sewordCmd(int command, spointer data)
 {
     int rsize;
 
+
     rsize = 0x40;
+
+
+
+
+
+
+
+
     if (rpc3called) {
         return sbuff3[0];
     }
 
+
+
     if ((command & 0xFFF0) == 0x8020 || (command & 0xFFF0) == 0x80E0 || (command & 0xFFF0) == 0x80F0) {
+
+
         rpc3called = 1;
         sceSifCallRpc(&gCd3, command, 0, (void*)data, 0x40, sbuff3, rsize, 0, 0);
+
     }
     else {
         sbuff3[0] = data;
@@ -1349,20 +1676,36 @@ int sewordCmd(int command, spointer data)
     }
 
     rpc3called = 0;
+
     return sbuff3[0];
 }
 
 unsigned char rpc4called;
 
+#line 2251
 int sewordCmd2(int command, void* dataAdrs, int dataSize)
 {
     int sifCheck;
     int waitCnt;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
     waitCnt = 0; // UNUSED: for DWARF
     if (rpc4called) {
         return sbuff4[0];
     }
+
 
     rpc4called = 1;
     sceSifCallRpc(&gCd4, command, 1, dataAdrs, dataSize, sbuff4, 0, 0, 0);
@@ -1370,32 +1713,75 @@ int sewordCmd2(int command, void* dataAdrs, int dataSize)
         sifCheck = sceSifCheckStatRpc(&gCd4.rpcd);
     } while (sifCheck != 0);
 
+
+
+
+
+
     rpc4called = 0;
     return sbuff4[0];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 2304
 int sewordCmd2a(int command, spointer data)
 {
+
+
     sbuff4[0] = data;
+
+
+
+
+
+
     if (rpc4called) {
         return sbuff4[0];
     }
 
+
     rpc4called = 1;
     sceSifCallRpc(&gCd4, command, 0, sbuff4, 0x10, sbuff4, 0x40, 0, 0);
+
     rpc4called = 0;
     return sbuff4[0];
+
+
+
+
+
+
+
+
 }
 
+#line 2346
 void ccSound::strSeInit(int code)
 {
     int i;
 
     strsndtbl = strSndTbl[code];
+
     for (i = 0; i < 4; i++) {
         loopNum[i][0] = -1;
         loopNum[i][1] = -1;
     }
+
+
 }
 
 #line 2360

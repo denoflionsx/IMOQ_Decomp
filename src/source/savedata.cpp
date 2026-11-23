@@ -20,41 +20,55 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 22
 int SaveData_control::MainSaveData_control()
 {
     switch (SaveMode) {
+
+
     case 0:
         SaveMode = 1;
         saveSys->SlotSelectReq();
         break;
+
     case 1:
         SlotSelect();
         break;
+
     case 7:
         if (delcount < 0) delcount++;
         else {
             ResetData();
             DelData();
+
             return -1;
         }
         break;
     case 2:
         SlotStateData();
         break;
+
+
+
     case 4:
         Slot_control();
         break;
+
     case 5:
         Slot_control();
         break;
+
     case 6:
         SaveData();
         break;
+
     case 8:
         ReCheckData();
     }
 
+
     return 0;
+
 }
 
 void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
@@ -137,33 +151,49 @@ void SaveData_control::DelData()
     menuWindow = 0;
 }
 
+#line 183
 SaveData_control::SaveData_control()
 {
     ResetData();
+
+
     laysize.x = 114.0f;
     laysize.y = 125.0f;
     laysize.wid = 285.0f;
     laysize.hi = 175.0f;
     MoveY = 11.3f;
+
     WID = 20;
     HI = 7;
+
     dialog = 0;
+
+
     Windowsize.x = 204.0f;
     Windowsize.y = 260.0f;
     Windowsize.wid = WID * 8;
     Windowsize.hi = HI * 8;
+
+
     Mojipos.x = 177.0f;
     Mojipos.y = 153.0f;
     Mojipos.wid = 285.0f;
     Mojipos.hi = 175.0f;
+
+
+
     InfoMojipos.x = 177.0f;
     InfoMojipos.y = 240.0f;
     InfoMojipos.wid = WID * 8;
     InfoMojipos.hi = HI * 8;
+
+
+
     YNpos.x = 204.0f;
     YNpos.y = 260.0f;
     YNpos.wid = WID * 8;
     YNpos.hi = HI * 8;
+
     CurLayer = 0;
     diakanji = 0;
     mask = 0;
@@ -181,10 +211,10 @@ SaveData_control::SaveData_control()
     alpha = 0;
     ParFlg = 1;
     RepeatCount = 30;
+
     tempPN = 1;
 }
 
-#line 250
 #line 250
 SaveData_control::~SaveData_control()
 {
@@ -228,47 +258,83 @@ void SaveData_control::ResetData()
     delcount = 0;
 }
 
+#line 332
 void SaveData_control::DrawBack()
 {
     switch (SaveMode) {
+
     case 0:
         if (Back) { Back->Draw(); }
+
         break;
+
+
     case 2:
         if (Back) { Back->Draw(); }
+
         break;
+
+
     case 1:
         if (Back) { Back->Draw(); }
+
         break;
+
+
     case 4:
         DrawCur();
+
         Back[1].Draw();
+
         break;
+
+
     case 5:
         DrawCur();
         Back[2].Draw();
+
         break;
+
+
     case 6:
         DrawCur();
+
         tempback->Draw();
+
         break;
+
     case 7:
         Back->Draw();
         break;
+
+
+
     case 8:
         DrawCur();
+
         tempback->Draw();
         break;
     }
+
 }
 
+#line 393
 void SaveData_control::DiaWindow()
 {
-    char ColStr[10] = "";
 
+
+
+
+
+    char ColStr[10] = "";
     strcpy(ColStr, "#G");
+
+
     diakanji[0].SetAlpha(alpha);
     diakanji[1].SetAlpha(alpha);
+
+
+
     if (KeyRepeat(0x1000)) {
         ccSeOn(6);
         dialog++;
@@ -279,41 +345,68 @@ void SaveData_control::DiaWindow()
     }
 
     if (dialog > 1) dialog = 0;
-
     if (dialog < 0) dialog = 1;
+
 
     if (!dialog) {
         strcat(ColStr, STR_NO);
+
         diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
         diakanji[1].Disp(STR_YES, -1, 1.0f, 1.0f);
         diakanji[0].SetPos(YNpos.x + 50.0f, YNpos.y + 32.0f);
         diakanji[0].Disp(ColStr, -1, 1.0f, 1.0f);
+
+
+
         TimeAlphaCurDraw(YNpos.x + 35.0f, YNpos.y + 32.0f + 2.0f, 1);
+
+
     }
     else {
+
+
         strcat(ColStr, STR_YES);
+
         diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
         diakanji[1].Disp(ColStr, -1, 1.0f, 1.0f);
         diakanji[0].SetPos(YNpos.x + 50.0f, YNpos.y + 32.0f);
         diakanji[0].Disp(STR_NO, -1, 1.0f, 1.0f);
+
         TimeAlphaCurDraw(YNpos.x + 35.0f, YNpos.y + 16.0f + 2.0f, 1);
     }
 
+
+
+
     info->SetAlpha(alpha);
+
     ResWindow();
+
     info->SendPacket();
+
+
+
     alpha += 8;
     if (alpha >= 0x80) alpha = 0x80;
+
 }
 
+#line 470
 void SaveData_control::DrawCur()
 {
     float X;
     float Y;
 
     X = laysize.x;
+
+
     Y = (float)(laysize.y) + MoveY * listNO + MoveY + 3.0f;
+
+
+
+
     TimeAlphaCurDraw(X, Y, 0);
+
 }
 
 void SaveData_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
@@ -415,20 +508,28 @@ void SaveData_control::SlotSelect()
     char* str;
 
     if (SaveMode == 1) {
+
+
         TimeAlphaCurDraw(laysize.x - 2.0f, laysize.y + Slot * 36 + 14.0f, 0);
     }
 
+
+
+
     if (KeyRepeat(0x1000)) {
+
         Slot--;
         ccSeOn(6);
     }
     else if (KeyRepeat(0x4000)) {
+
         Slot++;
         ccSeOn(6);
     }
     else if (ccSys->pad[0].push & saveData->assignPADok) {
         SaveMode = 2;
         listNO = saveSys->fileNum + 1;
+
         dialog = 0;
         ccSeOn(4);
         saveSys->LoadInfoReq(Slot);
@@ -437,15 +538,18 @@ void SaveData_control::SlotSelect()
         SaveMode = 7;
     }
 
-    if (Slot < 0) Slot = 1;
 
+
+    if (Slot < 0) Slot = 1;
     if (Slot > 1) Slot = 0;
 
     pn = saveSys->GetResult();
     str = saveSys->GetMessage(pn);
     if (str) {
+
         InfoWindow(str, pn);
     }
+
 }
 
 void SaveData_control::SlotStateData()
@@ -670,20 +774,26 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
     }
 }
 
+#line 963
 void SaveData_control::SaveData()
 {
     unsigned char LV[10] = "";
     int pn;
     char* str;
-
     pn = saveSys->GetResult();
+
+
     if (pn == 0) {
+
         SaveMode = 1;
         dialog = 0;
         saveSys->SlotSelectReq();
     }
 
+
     if (pn == 1) {
+
+
         pushflg = 0; pushcnt = 0;
         RecheckFlg = 1;
         SaveMode = 8;
@@ -691,12 +801,21 @@ void SaveData_control::SaveData()
         saveSys->LoadInfoReq(Slot);
     }
 
+
+
+
     if (pn & 0x3000) {
+
+
+
+
+
+
+
         if (tempPN && (pn & 0xFFF) == 0x1C) {
             ccSeOn(0x4A);
             tempPN = 0;
         }
-
         if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
             alpha = 0;
             tempPN = 1;
@@ -706,10 +825,17 @@ void SaveData_control::SaveData()
         }
     }
 
+
+
     if (pn & 0x8000) {
+
+
         if (!PacketFlg) PacketFlg = 1;
 
+
         DiaWindow();
+
+
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             dialog = 0;
             ccSeOn(7);
@@ -717,20 +843,33 @@ void SaveData_control::SaveData()
             m_DammyInfoState = *infoState;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
+
             ccSeOn(4);
             saveSys->NextProccess(dialog);
             m_DammyInfoState = *infoState;
         }
 
+
+
+
+
+
+
+
         SetSavePar(infoState, fn);
     }
 
-    str = saveSys->GetMessage(pn);
-    if (str) SubCh = str;
 
+    str = saveSys->GetMessage(pn);
+
+
+    if (str) SubCh = str;
     if (str) {
+
         InfoWindow(str, pn);
     }
+
+
 
     if (RecheckFlg == 1) {
         SetSavePar(&m_DammyInfoState, TempListNo);
@@ -738,9 +877,15 @@ void SaveData_control::SaveData()
         RecheckFlg = 0;
     }
 
+
     if (pn == 4) {
+
+
+
+
         SetSavePar(infoState, fn);
     }
+
 }
 
 #line 1080

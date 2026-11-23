@@ -343,10 +343,17 @@ void ccSystem::Ctrl()
     font = fontDef;
 }
 
+#line 1415
 static void ccRefrashDL()
 {
+
+
     ccSys->RefrashDMA();
+
+
     ccFlipLayerAll();
+
+
     ccDrawPacket::UnifyFreeWorkAll();
 }
 
@@ -477,7 +484,6 @@ void ccSystem::SwapDoubleBuffer(int l_page)
     page = l_page;
 }
 
-#line 1687
 #line 1687
 void ccSystem::SetFrameRate(int frame)
 {

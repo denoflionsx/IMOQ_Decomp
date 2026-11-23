@@ -161,15 +161,23 @@ static void ccDestEnemyV(ccEntryObj* obj)
     ccDeleteEnemyResource(dc);
 }
 
+#line 740
 ccEnemyV::ccEnemyV(ccEntry* ent)
 {
+
     initEnemy(ent);
+
+
     actNum = 0;
     actCnt = 0;
+
     anmNumOld = -1;
     anmNum = 6;
     anmFlag = 1;
     frameNum = 0xFFFF;
+
+
+
     switch (eneId) {
     case 267:
         eneType = 0;
@@ -195,14 +203,24 @@ ccEnemyV::ccEnemyV(ccEntry* ent)
         break;
     }
 
+
+
+
+
     wc = 0;
     switch (eneType) {
+
+
     case 0:
         wc = new ccEnemyWeaponCtrl(1, evx1WpInfo, this);
         break;
+
+
     case 1:
         wc = new ccEnemyWeaponCtrl(3, evm1WpInfo, this);
         break;
+
+
     case 2:
         switch (eneId) {
         case 271:
@@ -216,13 +234,22 @@ ccEnemyV::ccEnemyV(ccEntry* ent)
             break;
         }
         break;
+
+
     case 3:
         wc = new ccEnemyWeaponCtrl(3, evr1WpInfo, this);
         break;
+
+
     case 4:
         wc = new ccEnemyWeaponCtrl(5, evg1WpInfo, this);
         break;
     }
+
+
+
+
+
 
     dc = 0;
     switch (eneType) {
@@ -236,6 +263,9 @@ ccEnemyV::ccEnemyV(ccEntry* ent)
         dc = new ccEnemyDustCtrl(3, evg1DustInfo, this);
         break;
     }
+
+
+
 
     destFunc = ccDestEnemyV;
 }
@@ -385,14 +415,35 @@ void ccEnemyV::action()
     }
 }
 
+#line 1062
 void ccEnemyV::exclusive()
 {
+
+
     if (wc) { wc->ctrl(this); }
 
+
+
     if (dc) { dc->ctrl(this, 0); }
+
 }
 
+#line 1077
 void ccEnemyV::note(ccAnmNote* note)
 {
+
+
     if (wc) wc->note(this, note);
+
+
+
+
+
+
+
+
+
+
+
+
 }
