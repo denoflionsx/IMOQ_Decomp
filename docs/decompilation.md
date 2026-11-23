@@ -1626,6 +1626,16 @@ absolute heading difference (retail's test row starts at +0x80, after the conver
 calls), the side choice is a two-line single-statement `if`/`else` (no row at +0x88), and
 both wrap corrections stay on their guard lines (none at +0xb8 or +0xe0). All 32 retail
 row addresses match.
+`ccBoss08::OnThinkDie`, `OnThinkMagic` and `OnThinkFlash` remove and restore the boss's
+and its seeds' command targets through the file-local `HideCommandTargets` and
+`ShowCommandTargets` inlines (the names are ours), because retail gives each pair one row
+(no rows at the seed calls, +0x50 in `OnThinkDie`, +0x10c and +0x46c in `OnThinkMagic`,
++0x2b0 in `OnThinkFlash`). `OnThinkDie` returns to the boss or field camera through the
+file-local `ReturnCamera` inline (the name is ours); retail has no rows at either
+`changeCamera` call or the jump between them (+0x3a0, +0x3ac and +0x3b4). `OnThinkMagic`
+keeps its camera-sway cutoff on its guard line (no row at +0x440), and `OnThinkFlash` sets
+each energy-grow parameter vector on one line (no rows at +0x60 through +0xb8). All 38, 51
+and 35 retail row addresses match.
 
 `ccBoss06::OnThinkEpitaphWave` clears its HP and SP drain fields in one
 chained assignment, preserving the HP-then-SP store order. All twenty-nine

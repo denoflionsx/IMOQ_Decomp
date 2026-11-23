@@ -292,6 +292,30 @@ inline void SwingCamera(float* cp, float r)
     ccTransPosP2W(cp, cp);
 }
 
+// Command-target registration for the boss and its live seeds together
+static inline void HideCommandTargets(ccBoss08* bs)
+{
+    bs->EraseCmndTarget();
+    bs->EraseSeedCmndTarget();
+}
+
+static inline void ShowCommandTargets(ccBoss08* bs)
+{
+    bs->EntryCmndTarget();
+    bs->EntrySeedCmndTarget();
+}
+
+// Return to the boss camera when there is one, otherwise to the field camera
+static inline void ReturnCamera(ccBoss08* bs)
+{
+    if (bs->bossCam) {
+        changeCamera(2);
+    }
+    else {
+        changeCamera(1);
+    }
+}
+
 ccBoss08* ccBoss08::cmn_thisPtr;
 
 static char* boss08AnmTbl[22] = { "ANM_ex8nut1", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex8aatc0" };
@@ -958,22 +982,10 @@ void ccBoss08::OnThinkFlash()
             return;
         }
 
-        gp[0] = 5.0f;
-        gp[1] = 1.0f;
-        gp[2] = 500.0f;
-        gp[3] = 0.0f;
-        vp[0] = 10.0f;
-        vp[1] = 0.5f;
-        vp[2] = 100.0f;
-        vp[3] = 1.0f;
-        rp[0] = 100.0f;
-        rp[1] = 20.0f;
-        rp[2] = 500.0f;
-        rp[3] = 0.5f;
-        fp[0] = 15.0f;
-        fp[1] = 30.0f;
-        fp[2] = 15.0f;
-        fp[3] = 1.0f;
+        gp[0] = 5.0f; gp[1] = 1.0f; gp[2] = 500.0f; gp[3] = 0.0f;
+        vp[0] = 10.0f; vp[1] = 0.5f; vp[2] = 100.0f; vp[3] = 1.0f;
+        rp[0] = 100.0f; rp[1] = 20.0f; rp[2] = 500.0f; rp[3] = 0.5f;
+        fp[0] = 15.0f; fp[1] = 30.0f; fp[2] = 15.0f; fp[3] = 1.0f;
         sceVu0CopyVector(p, pos);
         id = ccBossEffEnergyGrowCreate(p, gp, vp, rp, fp, -1, 139);
         m_effFlash = ccGetBossEffAdrs(id);
@@ -1000,8 +1012,7 @@ void ccBoss08::OnThinkFlash()
                 }
             }
 
-            EntryCmndTarget();
-            EntrySeedCmndTarget();
+            ShowCommandTargets(this);
 
             _ChangeVibeType(0);
             ChangeAction(0, 1, 4);
@@ -1093,8 +1104,7 @@ void ccBoss08::OnThinkDie()
 
     switch (actProccess) {
     case 0:
-        EraseCmndTarget();
-        EraseSeedCmndTarget();
+        HideCommandTargets(this);
 
         LockPlayer(0);
         m_bossEff = ccGetBossEffAdrs(ccBossEffDeadCreate(pos, 0, 0));
@@ -1137,12 +1147,7 @@ void ccBoss08::OnThinkDie()
         if (ccMenu->CheckMenuType() == -1) {
             OnExit();
             ccDeleteCmnd(this);
-            if (bossCam) {
-                changeCamera(2);
-            }
-            else {
-                changeCamera(1);
-            }
+            ReturnCamera(this);
         }
         break;
     }
@@ -1166,8 +1171,7 @@ void ccBoss08::OnThinkMagic()
         }
 
         CalcTargetInfo();
-        EraseCmndTarget();
-        EraseSeedCmndTarget();
+        HideCommandTargets(this);
 
         LockPlayer(1);
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
@@ -1214,16 +1218,13 @@ void ccBoss08::OnThinkMagic()
             sceVu0AddVector(cp, cp, actPos);
             cameraSetView(cp, camID);
             actPos[2] *= -0.9f;
-            if (fabs(actPos[2]) < 10.0) {
-                actPos[2] = 0.0f;
-            }
+            if (fabs(actPos[2]) < 10.0) actPos[2] = 0.0f;
         }
         break;
     case 3:
         if (count == 15) {
             UnlockPlayer();
-            EntryCmndTarget();
-            EntrySeedCmndTarget();
+            ShowCommandTargets(this);
 
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             changeCamera(1);
