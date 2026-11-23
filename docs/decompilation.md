@@ -2893,10 +2893,30 @@ spacing still differs. Only line-table sections change and all other comparison
 metrics remain unchanged.
 
 `CLOUD::Move` keeps its pattern wrap, rotation wrap and negative-height
-clamp with their guards. All thirty-one retail row addresses remain in order,
-with one extra terrain-assignment row instead of four extras. Angle quantization,
-distance calculations, respawn calls and terrain sampling are preserved. Only
-line-table sections change and all top-level comparison metrics remain unchanged.
+clamp with their guards, and stores the terrain height with
+`pos[2] = l = worldman->GetHeight(...)`: retail's row at +0x200 covers the
+`pos[2]` store at +0x214. All thirty-one retail row addresses match.
+`CLOUD::SetPos` draws each starting rotation into `p` and then assigns it, as it
+does for the coordinates: retail's rows at +0x12c, +0x1dc, +0x27c and +0x3d8
+start at the integer-to-float move after each `fieldrand(360)` call. All 60
+retail row addresses match.
+
+`SNOW::SNOW` picks its snowflake effects with unbraced two-line `if`/`else if`
+arms: retail has a row at each arm and each `else if` test but none at the `b`
+before the next test (+0x1b0, +0x21c, +0x288, +0x344, +0x3b0, +0x41c). Its
+spark-or-fire choice is `if (x) a;` with `else b;` on the next line, with no rows
+at the first arm (+0x5a4) or the `b` (+0x5ec). All 51 retail row addresses match.
+`SNOW::Move` keeps its two screen-transform calls with their `type != 3` guards
+and writes both effect-position choices as `if (x) a;` with `else b;` on the next
+line (no rows at +0x40, +0x1a4, +0x1b8, +0x3f0, +0x410, +0x424). All 47 retail
+row addresses match. `SNOW::Draw` cuddles `} else SetTransp(eff, 1.0f);`:
+retail's row at +0x5c covers the `b` and the `else` store (+0x64), which has no
+row of its own. All eight retail row addresses match.
+`LEAF::Draw` writes its roll-speed flip as `if (x) a;` with `else b;` on the next
+line (no rows at +0xd8 or +0xe4) and fills its draw parameters through a
+file-local `SetStaticDrawParam`, the same helper `sobj.cpp` uses (the name is
+ours): retail's row at +0xf8 covers all eight parameter stores, through +0x130.
+All 18 retail row addresses match; only line-table sections change.
 
 `FIELD::CheckAreaHeight` declares its two initial bounds together, in
 the original order, and keeps each bound update with its comparison. All twelve
