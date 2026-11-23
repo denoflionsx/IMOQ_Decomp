@@ -8359,19 +8359,16 @@ at +0x128 through the free, the two address stores and the flag set, with the
 next at `zbuffSw` (+0x168). All 23 retail row addresses match.
 
 The stream-demo particle classes `ccStrPart` and `ccPartCreate` have empty
-destructors and default `Ctrl` methods that return one. Each body occupies
-one retail debugger row. The four out-of-class definitions reproduce those
-rows and the original addresses of both classes' methods and vtables.
-Their inline declarations recover Metrowerks' multiple-definition binding
-on all six symbols. `__declspec(weak)` instead emits ordinary ELF weak binding.
-The labeled `DroppedPartCalls` stand-in requests the four inline bodies before
-their definitions, preserving their native emission order and the file's
-variable order without layout overrides. Its qualified calls emit no linked
-code. Retail's missing caller and its signature are unknown. All 39 bodies,
-function attributes and relative line rows remain unchanged. The file's type
-entries still have the same definitions and reference graph; their emission
-order changes, with three fewer entries and four fewer variable-identified
-types in relative retail order.
+destructors and default `Ctrl` methods that return one, defined in the class
+bodies: retail's line tables put each on its own row at lines 711, 712, 743 and
+744, inside the two class definitions. In-class definition also gives all six
+symbols, with both vtables, Metrowerks' multiple-definition binding.
+Retail emits the four bodies after `ccEventObj::SetObj`, where only a call that
+was not inlined would request them; the caller did not survive the link. The
+labeled `DroppedPartCalls` stand-in calls them under `#pragma dont_inline`, which
+emits them there in retail order (the reverse of the calls). Its signature and
+the original caller are unknown. All 39 bodies, function attributes and line
+tables match.
 
 `ccBltGrpChunk` walks the texture list before the palette list when locking,
 unlocking or queuing an upload. The upload calls the two existing

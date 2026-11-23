@@ -646,13 +646,15 @@ public:
     }
 }; /* size 0x8 */
 
+#line 709
 class ccStrPart : public ccPartList {
 public:
-    inline virtual ~ccStrPart();
-    inline virtual int Ctrl();
+    virtual ~ccStrPart() {}
+    virtual int Ctrl() { return 1; }
 }; /* size 0xC */
 typedef char check_size_ccStrPart[sizeof(ccStrPart) == 0xC ? 1 : -1];
 
+#line 730
 class ccPartCreate {
 public:
     /* 0x00 */ ccPartList list;
@@ -666,8 +668,8 @@ public:
     /* 0x24 */ int NumCnt;
     /* 0x28 */ int maxNum;
 
-    inline virtual ~ccPartCreate();
-    inline virtual int Ctrl();
+    virtual ~ccPartCreate() {}
+    virtual int Ctrl() { return 1; }
 
     // Advances the fixed-point birth counters; returns how many to create
     int Birth()
@@ -1001,30 +1003,16 @@ found:
     return coord;
 }
 
-// FAKEMATCH: request the inline bodies before their definitions.
+// FAKEMATCH: retail's dropped caller emits the four inline bodies here.
+#pragma dont_inline on
 static void DroppedPartCalls(ccStrPart* part, ccPartCreate* create)
 {
-    part->ccStrPart::Ctrl();
     create->ccPartCreate::Ctrl();
-    part->ccStrPart::~ccStrPart();
+    part->ccStrPart::Ctrl();
     create->ccPartCreate::~ccPartCreate();
+    part->ccStrPart::~ccStrPart();
 }
-
-#line 710
-ccStrPart::~ccStrPart()
-{}
-
-#line 742
-ccPartCreate::~ccPartCreate()
-{}
-
-#line 711
-int ccStrPart::Ctrl()
-{ return 1; }
-
-#line 743
-int ccPartCreate::Ctrl()
-{ return 1; }
+#pragma dont_inline reset
 
 static const BossSkillNameTbl bossSkillNameTbl[6] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
