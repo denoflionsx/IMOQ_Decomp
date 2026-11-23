@@ -2054,12 +2054,12 @@ void ccParticle::Main()
 }
 
 // Main for streamed-demo particles
+#line 2871
 void ccParticle::MainStr()
 {
     class S {
     public:
-        /* 0x00 */ sceVu0FVECTOR tt;
-        /* 0x10 */ float dist;
+        /* 0x00 */ sceVu0FVECTOR tt; /* 0x10 */ float dist;
         /* 0x14 */ float tRate;
         /* 0x20 */ sceVu0FVECTOR camPos;
     };
@@ -2072,19 +2072,26 @@ void ccParticle::MainStr()
     float DISP_FC = 5000.0f;
     int i;
 
-    if (strEffectStopFlag && strFlag) {
-        return;
-    }
+
+    if (strEffectStopFlag && strFlag) { return; }
+
 
     if (killFlag) {
         if (gene->killFlag == 2) {
+
+
             if (fadeFlag == 3) age = lifeTime;
             else fadeFlag = 2;
+
         } else if (gene->killFlag == 3) {
+
+
             age = lifeTime;
             fadeFlag = 3;
         }
     }
+
+
 
     if (!(age < lifeTime)) {
         if (fadeFlag == 3) {
@@ -2092,15 +2099,19 @@ void ccParticle::MainStr()
         }
     }
 
+
     if (endFlag == 1) {
         texID = -1;
+
         switch (style) {
         case 0:
             delete (ccEff*)pChar;
             break;
+
         case 1:
             delete (ccClump*)pChar;
             break;
+
         case 2:
             delete (ccAnm*)pChar;
             break;
@@ -2110,18 +2121,29 @@ void ccParticle::MainStr()
         return;
     }
 
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     switch (style) {
     case 0:
         tex = (ccEff*)pChar;
         break;
+
     case 1:
         clump = (ccClump*)pChar;
         break;
+
     case 2:
         anm = (ccAnm*)pChar;
         break;
     }
+
+
+
+
+
+
 
     if (gene) {
         for (i = 0; i < 4; i++) {
@@ -2134,8 +2156,15 @@ void ccParticle::MainStr()
         }
     }
 
+
     sceVu0AddVector(pos, pos, velocity);
     pos[3] = 1.0f;
+
+
+
+
+
+
     if (tex) {
         tex->rotate = DEG2RAD(rotate[3]);
         tex->scaleX = scale[0];
@@ -2144,17 +2173,75 @@ void ccParticle::MainStr()
         if (syncFlag && gene) sceVu0AddVector(s->tt, s->tt, gene->pos);
 
         sceVu0CopyVector(tex->pos, s->tt);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (dispSW) {
             tex->transparency = transparency * (color / 2048.0f);
             tex->Draw(anmPat);
         }
     }
 
+
     if (clump) {
         sceVu0AddVector(s->tt, pos, offset);
         if (syncFlag && gene) sceVu0AddVector(s->tt, s->tt, gene->pos);
 
         clump->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (dispSW) {
             clump->SetTransparency(transparency * (color / 2048.0f));
             clump->Draw();
@@ -2166,7 +2253,38 @@ void ccParticle::MainStr()
         if (syncFlag && gene) sceVu0AddVector(s->tt, s->tt, gene->pos);
 
         anm->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
+
+
+
+
         if (!endFlag) endFlag = anm->AnimateForward() ? 1 : 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         if (dispSW) {
             anm->localtp = transparency * (color / 2048.0f);
@@ -2174,23 +2292,35 @@ void ccParticle::MainStr()
         }
     }
 
+
+
+
+
+
     if (lifeTime != -1) {
+
         age++;
+
+
         if (!(age < lifeTime)) {
             lifeTime = -1;
             fadeFlag = 2;
         }
     }
 
+
     if (tex) {
+
         if (!endFlag && (anmType == 2 || anmType == 3)) {
             anmPat++;
+
             if (!(anmPat < tex->patNum)) {
                 if (anmType == 3) anmPat = 0;
                 else endFlag = 1;
             }
         }
     }
+
 
     switch (fadeFlag) {
     case 0:
@@ -2203,6 +2333,8 @@ void ccParticle::MainStr()
     case 1:
     case 3:
         break;
+
+
     case 2:
         color -= fadeOutD;
         if (color <= 0) {
@@ -2212,7 +2344,28 @@ void ccParticle::MainStr()
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     cnt++;
+
+
+
     ccSys->spadAdrs = (upointer)s;
 }
 

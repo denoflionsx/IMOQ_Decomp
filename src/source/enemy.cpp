@@ -2120,6 +2120,7 @@ void ccEnemy::initSkillList()
     setSkillRate();
 }
 
+#line 3456
 void ccEnemy::setSkillRate()
 {
     ccEnemySkill* lst;
@@ -2127,11 +2128,25 @@ void ccEnemy::setSkillRate()
     float ltotal;
     int i;
 
+
+
+
+
+
+
+
+
     ltotal = 0.0f;
     for (i = 0; i < skillNum; i++) {
+
         lrate[i] = 1.0f / skillNum;
+
         lst = &skillList[i];
+
+
         switch (lst->skiId) {
+
+
         case 0x9C:
         case 0x9D:
         case 0x9E:
@@ -2139,13 +2154,22 @@ void ccEnemy::setSkillRate()
         case 0xA0:
         case 0xA1:
         case 0xA2:
+
+
             lrate[i] *= 1.3f;
             break;
+
+
+
+
+
         case 0xAF:
         case 0xB0:
         case 0xB1:
             lrate[i] *= 1.5f;
             break;
+
+
         case 0x96:
         case 0x97:
         case 0x98:
@@ -2156,7 +2180,6 @@ void ccEnemy::setSkillRate()
             lrate[i] *= 0.0f;
             break;
         }
-
         ltotal += lrate[i];
     }
 
@@ -2268,25 +2291,33 @@ int ccEnemy::checkSkillList()
     return lsnum;
 }
 
+#line 3733
 unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
 {
     class S0 {
     public:
-        float dist;
-        sceVu0FVECTOR pos0;
+        float dist; sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    S0* s0;
-    unsigned char ret;
+    S0* s0; unsigned char ret;
 
     ret = 0;
+
     s0 = (S0*)ccSpadAlloc(sizeof(S0));
+
+
     sceVu0CopyVector(s0->pos0, posP);
+
+
     if (!ch->condition.dead) {
+
+
+
         if (ch == this) {
             ret = 1;
         }
         else {
+
             sceVu0CopyVector(s0->pos1, ch->posP);
             sceVu0SubVector(s0->pos1, s0->pos1, s0->pos0);
             s0->pos1[2] = 0.0f;
@@ -2295,7 +2326,6 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
             if (s0->dist < range) { ret = 1; }
         }
     }
-
     ccSys->spadAdrs = (upointer)s0;
     return ret;
 }

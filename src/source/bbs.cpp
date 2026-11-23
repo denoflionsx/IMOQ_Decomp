@@ -49,6 +49,7 @@ static inline void BlinkMark(ccScrollMark* m, float y)
     }
 }
 
+#line 54
 static int ccStrRangeCopy(char* pDst, const char* pSrc, int nbegin, int nsize)
 {
     int buffindex;
@@ -59,19 +60,21 @@ static int ccStrRangeCopy(char* pDst, const char* pSrc, int nbegin, int nsize)
     i = 0; // UNUSED: for DWARF
     nstart = nbegin * 2;
     nlast = nstart + nsize * 2;
+
     for (buffindex = 0; nstart < nlast;) {
-        if (!pSrc[nstart]) {
-            break;
-        }
+        if (!pSrc[nstart]) { break; }
 
         pDst[buffindex] = pSrc[nstart]; buffindex++;
         if (pSrc[nstart] == '#' && nstart < nlast - 1) {
+
+
             switch (pSrc[nstart + 1]) {
             case 'R':
             case 'G':
             case 'B':
             case 'Y':
             case 'W':
+
                 pDst[buffindex] = pSrc[nstart + 1]; buffindex++;
                 nstart += 2;
                 nlast += 2;
@@ -81,11 +84,8 @@ static int ccStrRangeCopy(char* pDst, const char* pSrc, int nbegin, int nsize)
                 break;
             }
         }
-        else {
-            nstart++;
-        }
+        else { nstart++; }
     }
-
     pDst[buffindex] = 0;
     return buffindex;
 }

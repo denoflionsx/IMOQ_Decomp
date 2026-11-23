@@ -5556,38 +5556,55 @@ ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp)
     return eff;
 }
 
+#line 8103
 ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
 {
     ccEffect* eff;
     int i;
     int p1;
     int p2;
-
     for (i = 0; i < 3; i++) {
         p1 = 0x40;
         eff = effc->NewEffect(p1, 0);
+
         if (eff) {
+
+
             eff->lifeTime = 20;
+
             switch (atr) {
+
             case 0x4:
                 p2 = 0xDF;
                 break;
+
             case 0x8:
+
                 p2 = 0;
                 break;
+
             case 0x10:
+
                 p2 = 0xDA;
                 break;
+
             case 0x20:
+
                 p2 = 0xDC;
                 break;
+
             case 0x40:
+
                 p2 = 0xDB;
                 break;
+
             case 0x80:
+
                 p2 = 0xDD;
                 break;
+
             default:
+
                 p2 = 0xDE;
                 break;
             }
@@ -5595,6 +5612,7 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
             eff->param = i;
             eff->level = lvl;
             sceVu0CopyVector(eff->pos, p);
+
             if (p2) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
                 static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xD9));
@@ -5603,33 +5621,50 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
     }
 
     eff = effc->NewEffect(0x41, 0);
+
     if (eff) {
+
         eff->lifeTime = 40;
+
         switch (atr) {
+
         case 0x4:
             p2 = 0xD8;
             break;
+
+
         case 0x8:
             p2 = 0;
             break;
+
+
         case 0x10:
             p2 = 0xD3;
             break;
+
+
         case 0x20:
             p2 = 0xD5;
             break;
+
+
         case 0x40:
             p2 = 0xD4;
             break;
+
+
         case 0x80:
             p2 = 0xD6;
             break;
+
+
         default:
             p2 = 0xD7;
             break;
         }
 
         sceVu0CopyVector(eff->pos, p);
+
         if (p2) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
             static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xD2));

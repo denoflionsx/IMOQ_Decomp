@@ -340,15 +340,16 @@ void ccBoss05::CalcRealEx(int flag)
 }
 
 // Boss-local to world
+#line 1206
 void ccBoss05::TransPosB2W(float* o, float* i)
 {
     ccBoss05* p;
     sceVu0FVECTOR pvec;
     sceVu0FMATRIX mat;
 
-    sceVu0UnitMatrix(mat);
-    p = this;
+    sceVu0UnitMatrix(mat); p = this;
     sceVu0CopyVector(pvec, p->pos);
+
     sceVu0TransMatrix(mat, mat, pvec);
     sceVu0ApplyMatrix(o, mat, i);
 }
@@ -524,21 +525,21 @@ void ccBoss05::SetPatternMode(int m)
 
 int ccBoss05::IsValidArea(float* _posP)
 {
-    float mx;
-    float my;
-    float x;
-    float y;
+    float mx; float my;
+    float x; float y;
     sceVu0FVECTOR _pos;
 
     ccTransPosP2W(_pos, _posP);
+
     mx = sAreaSize + centerPos[0] - 500.0f;
     my = sAreaSize + centerPos[1] - 500.0f;
+
     x = fabs(_pos[0]);
     y = fabs(_pos[1]);
+
     if (x < mx && y < my) {
         return 1;
     }
-
     return 0;
 }
 

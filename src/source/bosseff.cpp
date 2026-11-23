@@ -3941,18 +3941,23 @@ void ccBossEffMeteo2::Draw()
 
 void ccBossEffMeteo2::Move()
 {
-    sceVu0FVECTOR posP;
-    float v;
-    sceVu0FVECTOR r;
-    sceVu0FVECTOR spd;
+    sceVu0FVECTOR posP; float v;
+    sceVu0FVECTOR r; sceVu0FVECTOR spd;
     sceVu0FVECTOR pos;
-
     ccTransPosW2P(posP, m_pos);
     sceVu0AddVector(posP, posP, m_velocity);
     ccTransPosP2W(m_pos, posP);
+
+
     sceVu0AddVector(m_velocity, m_velocity, m_accel);
+
+
     if (m_pos[2] <= m_endHeight) {
         m_endFlag = 1;
+
+
+
+
         sceVu0CopyVector(pos, m_pos);
         pos[2] = m_endHeight;
         ClearVector(r);
@@ -3964,9 +3969,12 @@ void ccBossEffMeteo2::Move()
         ccParticleExplode(pos, spd, 5.0f, 1);
         spd[2] = 15.0f;
         ccParticleExplode(pos, spd, 5.0f, 1);
+
+
         ccSeOn3D(35, pos);
         ccSeOn3D(40, pos);
     }
+
 }
 
 ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
@@ -7286,27 +7294,36 @@ void ccBossEffLaserRain2::_Entry(int num)
     }
 }
 
+#line 10724
 ccBossEffLaserRain::ccBossEffLaserRain(float* tpos)
 {
-    ccStream* ccscEff;
-    int i;
-
+    ccStream* ccscEff; int i;
     ccscEff = ccStream::GetCCSAdrs("xeffect");
     m_laserBlue = new ccObj(ccscEff, "OBJ_ex31les1");
     SetObjBlendType(m_laserBlue, 1);
     m_laserWhite = new ccObj(ccscEff, "OBJ_ex31les0");
+
     m_anmHead = new ccAnm;
     m_anmHead->SetAnm(ccscEff, "ANM_ex31les3", 0);
     m_anmHead->SetBlendType(1);
+
     m_cmpHead = new ccClump(ccscEff, "CMP_ex31les3");
+
+
     sceVu0CopyVector(m_targetPos, tpos);
+
+
     for (i = 0; i < 32; i++) {
         _Init(&m_laserTbl[i]);
+
         m_laserTbl[i].status = 3;
     }
 
+
     _Entry(4);
+
     m_actCount = 0;
+
     m_bEnabled = 1;
 }
 

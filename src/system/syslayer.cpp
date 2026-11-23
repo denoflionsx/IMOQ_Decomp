@@ -55,9 +55,9 @@ public:
 
 
 
-    /* 0x80 */ sceGsTexflush texflush;
-    /* 0x88 */ ulong texflusha;
+    /* 0x80 */ sceGsTexflush texflush; /* 0x88 */ ulong texflusha;
     /* 0x90 */ sceGsRgbaq rgbaq;
+
     /* 0x98 */ ulong rgbaqa;
     /* 0xA0 */ sceGsUv uv0;
     /* 0xA8 */ ulong uv0a;

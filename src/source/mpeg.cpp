@@ -1347,6 +1347,7 @@ int viBufStopDMA(ViBuf* f)
     return 1;
 }
 
+#line 1708
 int viBufRestartDMA(ViBuf* f)
 {
     int bp = f->env.ipubp & 0x7f;
@@ -1355,34 +1356,48 @@ int viBufRestartDMA(ViBuf* f)
     upointer d4madr_next = f->env.d4madr - ((fp + ifc) << 4);
     unsigned int d4qwc_next = f->env.d4qwc + (fp + ifc);
     unsigned int d4tadr_next = f->env.d4tadr;
-
-    d4tadr_next = f->env.d4tadr;
-    unsigned int d4chcr_next = f->env.d4chcr | 0x100;
+    d4tadr_next = f->env.d4tadr; unsigned int d4chcr_next = f->env.d4chcr | 0x100;
     int index;
     int index_next;
     int id;
 
     WaitSema(f->sema);
+
+
+
+
     if (d4madr_next < (upointer)f->data) {
         d4qwc_next = (VB_DATA_ADDR(0) - d4madr_next) >> 4;
         d4madr_next += (unsigned int)(f->n * VIBUF_ELM_SIZE);
         d4tadr_next = VB_TAG_ADDR(0);
         id = (f->env.d4madr == VB_DATA_ADDR(0) || f->env.d4madr == VB_DATA_ADDR(f->n)) ? 0 : 3;
+
+
+
         d4chcr_next = (f->env.d4chcr & 0x0fffffff) | (id << 28) | 0x100;
+
+
         if (!VB_IsInRegion(0, f->dmaStart, f->dmaN, f->n)) {
             f->dmaStart = f->n - 1;
             f->dmaN++;
         }
     } else if ((index = getFIFOindex(f, (void*)f->env.d4madr)) != (index_next = getFIFOindex(f, (void*)d4madr_next))) {
+
         d4tadr_next = VB_TAG_ADDR(index);
         d4qwc_next = (VB_DATA_ADDR(index) - d4madr_next) >> 4;
         id = (VB_WRAP_ADDR(f->env.d4madr) == VB_DATA_ADDR((f->dmaStart + f->dmaN) % f->n)) ? 0 : 3;
+
+
+
         d4chcr_next = (f->env.d4chcr & 0x0fffffff) | (id << 28) | 0x100;
+
+
         if (!VB_IsInRegion(index_next, f->dmaStart, f->dmaN, f->n)) {
             f->dmaStart = index_next;
             f->dmaN++;
         }
     }
+
 
     if (f->env.d3madr && f->env.d3qwc) {
         *D3_MADR = f->env.d3madr;
@@ -1399,6 +1414,7 @@ int viBufRestartDMA(ViBuf* f)
         }
     }
 
+
     *D4_MADR = d4madr_next;
     *D4_TADR = d4tadr_next;
     *D4_QWC = d4qwc_next;
@@ -1407,8 +1423,11 @@ int viBufRestartDMA(ViBuf* f)
     }
 
     *IPU_CTRL = f->env.ipuctrl;
+
     f->isActive = 1;
+
     SignalSema(f->sema);
+
     return 1;
 }
 

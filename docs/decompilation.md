@@ -6479,6 +6479,7 @@ assignments, or move to just before the top-level statement that first uses them
 Locals keep their order, which retail's records follow. A declaration's position
 can change the register its debug record names (`tsmStrm` in `audio.cpp` moves
 from r2 to r18), so a move stays only where every function record still matches.
+Where rows put two plain statements on one retail line, they share a line here too.
 
 **`#pragma stale_hascall`** states what a numeric literal's node found in reused
 memory. MWCC never sets a float constant's `hascall` byte, and loads a constant

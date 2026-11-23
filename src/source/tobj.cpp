@@ -185,16 +185,16 @@ void TOBJ::Draw()
     }
 }
 
+#line 198
 void TOBJ::Move()
 {
     ccMaterial* mat;
     int tmp;
     sceVu0FVECTOR add = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR lp;
-    float h;
-    sceVu0FVECTOR tp;
-    static float u = 0.0f;
+    sceVu0FVECTOR lp; float h;
+    sceVu0FVECTOR tp; static float u = 0.0f;
     static float v = 0.0f;
+
 
     if (sleep) {
         sleep--;
@@ -202,23 +202,36 @@ void TOBJ::Move()
     }
 
     switch (type) {
+
+
+
     case 0:
     case 2:
     case 4:
         add[0] = speed * sinf(r);
         add[1] = -speed * cosf(r);
+
         sceVu0AddVector(pos, pos, add);
+
         ccTransPosW2P(lp, pos);
+
         ccTransPosP2W(pos, lp);
+
         clip = 0;
         if (sqrt(lp[0] * lp[0] + lp[1] * lp[1]) > 19200.0) clip = 1;
 
         h = worldman->GetHeight(pos[0], pos[1]);
         if (h > 0.0f) pos[2] = 2400.0f + h;
         else pos[2] = 2400.0f;
+
         break;
+
+
+
+
     case 1:
         clip = 0;
+
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sft2clo1", 0);
         mat->v = Ftoi12(u) - mat->chunk->cropV;
         u += 0.003f;
@@ -231,32 +244,70 @@ void TOBJ::Move()
 
         ccTransPosW2P(lp, pos);
         ccTransPosP2W(pos, lp);
+
+
         h = worldman->GetHeight(pos[0], pos[1]);
         if (h > 0.0f) pos[2] = 4000.0f + h;
         else pos[2] = 4000.0f;
+
         break;
     case 3:
         clip = 0;
+
         ccTransPosW2P(lp, pos);
         ccTransPosP2W(pos, lp);
+
+
         h = worldman->GetHeight(pos[0], pos[1]);
         if (h > 0.0f) pos[2] = 6000.0f + h;
         else pos[2] = 6000.0f;
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     life--;
     if (life == 0) {
         tmp = fieldrand(360) - 180;
         r = tmp / 57.295776f;
         rot[2] = r;
+
         life = fieldrand(500) + 230;
+
         alpha = 0.0f;
+
         sceVu0CopyVector(pos, plw.pw->pos);
         tmp = fieldrand(15000) - 7500;
         pos[0] = pos[0] + tmp;
         tmp = fieldrand(15000) - 7500;
         pos[1] = pos[1] + tmp;
+
+
         h = worldman->GetHeight(pos[0], pos[1]);
         if (h > 0.0f) pos[2] = 2400.0f + h;
         else pos[2] = 2400.0f;
@@ -264,6 +315,7 @@ void TOBJ::Move()
         if (type == 1) {
             pos[2] += 1600.0f;
             rot[2] = 0.0f;
+
             tp[0] = pos[0];
             tp[1] = pos[1];
             rot[0] = ccGetDirc(tp, lp);
@@ -272,16 +324,22 @@ void TOBJ::Move()
             tp[1] = pos[2];
         }
 
+
+
         if (type == 3) {
+
             sceVu0CopyVector(pos, plw.pw->pos);
+
             tmp = fieldrand(4000);
             pos[0] = pos[0] + (tmp - 2000.0f);
             tmp = fieldrand(4000);
             pos[1] = pos[1] + (tmp - 2000.0f);
         }
 
+
         sleep = fieldrand(100) + 30;
     }
+
 }
 
 #line 360

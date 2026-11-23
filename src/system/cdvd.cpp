@@ -132,6 +132,7 @@ void ccLoadModule(char* name, int args, char* argp)
     }
 }
 
+#line 330
 int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned int& readlsn, sceCdRMode& cdMode)
 {
     unsigned int err;
@@ -139,39 +140,126 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
     int status;
 
     for (;;) {
-        status = sceCdStatus();
-        if (status != SCECdStatShellOpen) {
-            break;
-        }
 
+
+
+
+        status = sceCdStatus();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        if (status != SCECdStatShellOpen) { break; }
         if (breath) { ccBreathThread(breath); }
     }
 
     for (;;) {
+
+
+
         ret = sceCdStRead(sectSize, (unsigned int*)buf, STMBLK, &err);
+
         if (ret == sectSize) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             switch (err) {
             case -1:
             case SCECdErCUD:
             case SCECdErNORDY:
             case SCECdErREAD:
                 break;
+
+
+
+
+
+
+
+
             case SCECdErABRT:
             case SCECdErEOM:
             case SCECdErNO:
             default:
+
+
+
                 readlsn += sectSize;
                 return 1;
             }
         }
 
         while (!sceCdStStop()) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             if (breath) { ccBreathThread(breath); }
         }
+
 
         while (!sceCdStStart(readlsn, &cdMode)) {
             if (breath) { ccBreathThread(breath); }
         }
+
     }
 }
 

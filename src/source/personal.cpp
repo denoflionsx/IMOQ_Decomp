@@ -6060,22 +6060,72 @@ int ccAI::ReadSysMsg()
 }
 
 // Drains the queue without acting
+#line 9558
 int ccAI::ReadSysMsg2()
 {
-    ccAISysMsg* m;
-    int of;
+    ccAISysMsg* m; int of;
     int result;
     ccChar* sp;
-
     result = 0;
     of = 0;
     while (sysMsg.msgNum) {
+
+
         m = &sysMsg.msgBuff[sysMsg.msgTop];
-        if (m->sender == sysMsg.id) {
-            of = 1;
-        }
+
+
+
+
+
+        if (m->sender == sysMsg.id) { of = 1; }
 
         sp = ccAISysMsgCheckEntryChar(m->sender);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         sysMsg.msgNum--;
         if (sysMsg.msgTop == sysMsg.msgTail) {
             if (++sysMsg.msgTail >= sysMsg.msgMax) { sysMsg.msgTail = 0; }
@@ -6116,6 +6166,7 @@ ccAISystem::ccAISystem()
 }
 
 // Returns the ID, or -1 when full
+#line 9666
 int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
 {
     int i;
@@ -6123,12 +6174,14 @@ int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
 
     if (entryNum >= 5) return -1;
 
+
     for (i = 0; i < 5; i++) {
-        if (!entry[i]) {
-            break;
-        }
+        if (!entry[i]) { break; }
     }
+
 retry:
+
+
     for (j = 0; j < 5; j++) {
         if (entry[j]) {
             if (entry[j]->id == nextID) {
@@ -6138,6 +6191,7 @@ retry:
             }
         }
     }
+
 
     entry[i] = p;
     p->id = nextID;

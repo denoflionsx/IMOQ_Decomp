@@ -181,6 +181,7 @@ Web_control::~Web_control()
     if (WebScrmask) { delete WebScrmask; }
 }
 
+#line 192
 void Web_control::AddHtmlList()
 {
     int Flg;
@@ -188,27 +189,42 @@ void Web_control::AddHtmlList()
 
     checkListNo = 0;
     for (;;) {
-        if (strncmp(HtmlTbl[checkListNo].title, "NULL", 5) == 0) {
-            break;
-        }
+
+
+        if (strncmp(HtmlTbl[checkListNo].title, "NULL", 5) == 0) { break; }
 
         Flg = saveData->webnewsList[checkListNo];
+
+
+
+
+
+
         if (Flg) {
             switch (Flg) {
             case 3:
+
                 HtmlTbl[checkListNo].flg = 3;
+
                 break;
+
             default:
                 WebFlg = 1;
                 NewWebNum++;
                 break;
-            }
 
+
+            }
             htmllist.push_back(&HtmlTbl[checkListNo]); htmlnumber = htmllist.size();
         }
 
         checkListNo++;
     }
+
+
+
+
+
 }
 
 #line 240

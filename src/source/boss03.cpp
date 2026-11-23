@@ -2407,48 +2407,61 @@ void ccBoss03::OnThinkRise()
     }
 }
 
+#line 3814
 void ccBoss03::OnThinkFall()
 {
     switch (actProccess) {
     case 0:
         moveVector[2] = -50.0f;
+
         if (pos[2] <= 0.0f) {
             moveVector[2] = 0.0f;
             actProccess++;
             pos[2] = m_fPrevRise;
         }
         break;
+
     case 1:
         moveVector[2] = 0.0f;
+
         if (actCount++ >= 30) {
+
+
             actProccess++;
             actCount = 0;
         }
+
         break;
     case 2: {
-        ccBoss03Leaf* leaf;
-        int i;
+        ccBoss03Leaf* leaf; int i;
 
         changeCamera(1);
         m_camID = 1;
+
         UnlockPlayer();
+
         EntryCmndTarget();
+
         pos[2] = 0.0f;
+
+
         if (CountDroppedLeaves(this) == 12) {
             leaf = (ccBoss03Leaf*)slaveCtrl[0];
+
             for (i = 0; i < 12; i++)
                 leaf[i].m_bDrop = 0;
 
+
             ChangeAction(26, 3, 4);
         }
-        else {
-            ChangeAction(0, 3, 4);
-        }
+        else { ChangeAction(0, 3, 4); }
 
         actProccess++;
         break;
     }
     }
+
+
 }
 
 static char* Boss03SlaveAnmTbl[24] = {

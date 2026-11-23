@@ -310,13 +310,10 @@ void ccTexChunk::SetBuffAdrs(short* buffAdrs)
 
 void ccTexChunk::SetBuffAdrs(ccBuffPos* buffPos)
 {
-    short buffAdrs[4];
-    int i;
-
+    short buffAdrs[4]; int i;
     for (i = 0; i <= mipmap; i++) {
         buffAdrs[i] = ccGetBuffAdrs(psm, buffPos[i].x, buffPos[i].y);
     }
-
     SetBuffAdrs(buffAdrs);
 }
 
@@ -485,27 +482,38 @@ ccCam defaultCamera;
 ccDistantLight defaultDistantLight;
 ccBltGrpChunk* ccBltGrpChunk::root;
 
+#line 881
 ccBltGrpChunk::~ccBltGrpChunk()
 {
-    ccBltGrpTexList* tnow;
-    ccBltGrpTexList* tnxt;
+    ccBltGrpTexList* tnow; ccBltGrpTexList* tnxt;
     ccBltGrpClutList* cnow;
     ccBltGrpClutList* cnxt;
     ccBltGrpChunk* chunk;
-
     for (tnow = texRoot; tnow; tnow = tnxt) {
         tnxt = tnow->next;
         delete tnow;
     }
+
+
+
 
     for (cnow = clutRoot; cnow; cnow = cnxt) {
         cnxt = cnow->next;
         delete cnow;
     }
 
+
+
+
+
     for (chunk = root; chunk; chunk = chunk->next) {
         if (chunk == this) {
+
+
             root = chunk->next;
+
+
+
             break;
         }
     }
@@ -1172,15 +1180,14 @@ void ccSetColor(float* vec, unsigned int col, float rate)
     }
 }
 
+#line 2258
 void ccSetBlendColor(float* color, unsigned int col1, unsigned int col2, float rate)
 {
     class S {
     public:
-        sceVu0FVECTOR col1;
-        sceVu0FVECTOR col2;
+        sceVu0FVECTOR col1; sceVu0FVECTOR col2;
     };
     S* s;
-
     s = (S*)ccSpadAlloc(sizeof(S));
     ccSetColor(s->col1, col1, 1.0f - rate);
     ccSetColor(s->col2, col2, rate);
@@ -2332,16 +2339,18 @@ void ccMorpher::Modify(ccDrawModelParam* param)
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 4028
 void ccObj::Duplicate(unsigned int dup)
 {
-    ccModel* m;
-    ccShadowModel* s;
-
+    ccModel* m; ccShadowModel* s;
     if (model) {
         if (dup & 0x4000) {
             m = model;
+
             model = new ccModel(*model);
+
             if (dupModel) {
+
                 ccHalt();
                 delete m;
             }
@@ -2349,20 +2358,25 @@ void ccObj::Duplicate(unsigned int dup)
             dupModel = 1;
         }
 
+
         model->Duplicate(dup);
     }
 
     if (shadow) {
         if (dup & 0x4000) {
             s = shadow;
+
             shadow = new ccShadowModel(*shadow);
+
             if (dupShadow) {
+
                 ccHalt();
                 delete s;
             }
 
             dupShadow = 1;
         }
+
 
         shadow->Duplicate(dup);
     }
@@ -3013,11 +3027,11 @@ inline void ccObj::SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum)
     }
 }
 
+#line 4957
 void ccClump::Duplicate(unsigned int dup)
 {
     int i;
     ccCoord** oldObjTbl;
-
     if (dup & 0x8000) {
         oldObjTbl = objTbl;
         objTbl = (ccCoord**)ccMalloc(objNum * sizeof(ccCoord*));
@@ -3027,14 +3041,18 @@ void ccClump::Duplicate(unsigned int dup)
                 case 0x100:
                     objTbl[i] = new ccObj(*(ccObj*)oldObjTbl[i]);
                     if (dupObj) {
+
                         ccHalt();
                         delete (ccObj*)oldObjTbl[i];
                     }
                     break;
+
+
                 case 0xE00:
                     ccHalt();
                     break;
                 case 0xD00:
+
                     ccHalt();
                     break;
                 }
@@ -3045,17 +3063,21 @@ void ccClump::Duplicate(unsigned int dup)
         dupObj = 1;
     }
 
+
     for (i = 0; i < objNum; i++) {
         if (objTbl[i]) {
             switch (objTbl[i]->ccstag) {
             case 0x100:
                 ((ccObj*)objTbl[i])->Duplicate(dup);
+
                 ((ccObj*)objTbl[i])->SetBoneObjTbl(objTbl, objNum);
                 break;
             case 0xE00:
+
                 ccHalt();
                 break;
             case 0xD00:
+
                 ccHalt();
                 break;
             }
@@ -3179,6 +3201,7 @@ inline void ccModel::ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check)
     }
 }
 
+#line 5164
 void ccClump::ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check)
 {
     int i;

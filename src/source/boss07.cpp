@@ -421,21 +421,21 @@ void ccBoss07::SetPatternMode(int m)
 
 void ccBoss07::OnMagicCamera(float* vp, float* d, float* offset, int id)
 {
-    sceVu0FMATRIX mat;
-    sceVu0FVECTOR cp;
+    sceVu0FMATRIX mat; sceVu0FVECTOR cp;
     sceVu0FVECTOR op;
     sceVu0FVECTOR vpP;
     sceVu0FVECTOR cpP;
-
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixZ(mat, mat, -1.5707964f);
     sceVu0RotMatrixX(mat, mat, d[0]);
     sceVu0RotMatrixY(mat, mat, d[1]);
     sceVu0RotMatrixZ(mat, mat, d[2]);
     sceVu0ApplyMatrix(op, mat, offset);
+
     ccTransPosW2P(vpP, vp);
     sceVu0AddVector(cpP, op, vpP);
     ccTransPosP2W(cp, cpP);
+
     if (id == 3) {
         changeCamera(3);
         cameraSetPos(cp, 3);
@@ -444,6 +444,12 @@ void ccBoss07::OnMagicCamera(float* vp, float* d, float* offset, int id)
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
     }
+
+
+
+
+
+
 }
 
 #line 923

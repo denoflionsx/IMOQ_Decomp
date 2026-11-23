@@ -12,14 +12,15 @@
 #include "system/system.h"
 #include "source/camera.h"
 
+#line 12
 STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
 {
-    int i;
-    ccDummyPosChunk* dmy;
+    int i; ccDummyPosChunk* dmy;
     ccDummyPosRotChunk* dmy2;
 
     clump = 0;
     anm = 0;
+
     for (i = 0; i < 3; i++) {
         pos[i] = 0.0f;
         rot[i] = 0.0f;
@@ -29,9 +30,7 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
         anm = new ccAnm;
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info->anmname, 0), 0);
     }
-    else {
-        clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(info->clumpname, 0));
-    }
+    else { clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(info->clumpname, 0)); }
 
     if (info->posname) {
         switch (info->postype) {
@@ -49,19 +48,19 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
 
     clip = info->clip;
     type = info->type;
-    if (anm) { anm->SetMatrix_PosRotZYX(pos, rot); }
 
+    if (anm) { anm->SetMatrix_PosRotZYX(pos, rot); }
     if (clump) { clump->SetMatrix_PosRotZYX(pos, rot); }
 }
 
 STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
 {
-    int i;
-    ccDummyPosChunk* dmy;
+    int i; ccDummyPosChunk* dmy;
     ccDummyPosRotChunk* dmy2;
 
     clump = 0;
     anm = 0;
+
     for (i = 0; i < 3; i++) {
         pos[i] = 0.0f;
         rot[i] = 0.0f;
@@ -72,9 +71,7 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
         anm->SetLightEnv(LIGHT_ENV_GLOBAL);
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info->anmname, 0), 0);
     }
-    else {
-        clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(info->clumpname, 0));
-    }
+    else { clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(info->clumpname, 0)); }
 
     if (info->posname) {
         switch (info->postype) {
@@ -92,8 +89,8 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
 
     clip = info->clip;
     type = info->type;
-    if (anm) { anm->SetMatrix_PosRotZYX(pos, rot); }
 
+    if (anm) { anm->SetMatrix_PosRotZYX(pos, rot); }
     if (clump) { clump->SetMatrix_PosRotZYX(pos, rot); }
 }
 

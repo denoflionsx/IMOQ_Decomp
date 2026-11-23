@@ -39,17 +39,21 @@ ccDrawEnv::ccDrawEnv()
     Reset();
 }
 
+#line 29
 void ccDrawEnv::Reset()
 {
     SetFog(0.1f, 16777215.0f, 0.0f, 0.0f, 0);
+
+
     SetLightNormal(lightVector, lightVector, lightVector);
     SetLightColor(ccDefLightColor, ccDefBlackColor, ccDefBlackColor, ccDefAmbientColor);
     *(ulong*)&tex1 = 0;
+
     SetMipmapMode(1, 5);
     SetMipmap(0xFF18, 0);
     ResetFogBlend();
-    localLightGrp = 0;
-    shadowPacket = 0;
+
+    localLightGrp = 0; shadowPacket = 0;
     sceVu0CopyVector(shadowVector, lightVector); shadowLength = 1000.0f; shadowAlpha = 0x80;
 }
 

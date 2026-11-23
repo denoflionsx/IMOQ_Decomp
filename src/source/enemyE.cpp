@@ -453,35 +453,73 @@ static ccChunkName footObjTbl[4] = {
     "OBJ_t0 r toe0",
 };
 
+#line 908
 void ccEnemyE::note(ccAnmNote* note)
 {
-    ccObj* lobj;
-    ccEnemyDustInfo* linf;
-    sceVu0FVECTOR lpos;
-    int i;
-
+    ccObj* lobj; ccEnemyDustInfo* linf;
+    sceVu0FVECTOR lpos; int i;
     if (wc) wc->note(this, note);
 
+
+
+
+
+
+
+
+
+
+
+
     if (eneType == 3 && anmNum == 7 && (note->event == 1 || note->event == 2)) {
+
+
+
+
+
+
+
+
+
+
+
+
         if (frameNum < 46) {
+
+
             for (i = 0; i < 2; i++) {
                 linf = &eet1DustInfo[i + 8];
                 lobj = FindObj(footObjTbl[i], clump);
+
                 if (lobj) {
                     sceVu0CopyVector(lpos, lobj->lwMatrix[3]);
                     ccEnemyEffDustRing(lpos, linf->scale, linf->radius, linf->div, linf->life, eneSmoke);
                 }
+
+
+
+
             }
+
+
         }
         else {
+
             for (i = 0; i < 2; i++) {
                 linf = &eet1DustInfo[i + 10];
                 lobj = FindObj(footObjTbl[i + 2], clump);
+
                 if (lobj) {
                     sceVu0CopyVector(lpos, lobj->lwMatrix[3]);
                     ccEnemyEffDustRing(lpos, linf->scale, linf->radius, linf->div, linf->life, eneSmoke);
+
+
+
+
                 }
             }
         }
+
     }
+
 }

@@ -18,26 +18,36 @@ static char* fellowAnimTbl[22] = {
 
 void ccThFellow03Delete(void*);
 
+#line 63
 void ccThFellow03(void* data)
 {
     ccTscb* tsm;
     int cmd;
 
-    tsm = (ccTscb*)data;
-    cmd = tsm->param[0];
+
+    tsm = (ccTscb*)data; cmd = tsm->param[0];
     tsm->name = "SPC_03";
     SetDeleteFunc(tsm, ccThFellow03Delete, 0);
+
+
+
+
     fw->tptr = tsm;
     for (;;) {
+
         tsm->Breath(1);
+
+
         if (fw->exitFlag) {
             break;
         }
-
         fw->Main();
     }
 
+
     expulsionSpc(fw->SpcListNum);
+
+
     ccDeleteThread(tsm);
 }
 

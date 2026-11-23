@@ -1361,31 +1361,36 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
 }
 
 // Returns 1 on screen; with fl, 2 outside the inner margin
+#line 1722
 int ccCalcTagPosChar(ccChar* cmnd, sceVu0IVECTOR& hv, float* ofs, int fl)
 {
     class S {
     public:
-        sceVu0FVECTOR pos;
-        sceVu0IVECTOR hv;
+        sceVu0FVECTOR pos; sceVu0IVECTOR hv;
     };
-    S* s;
-    int ret;
+    S* s; int ret;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     ret = 0;
+
     sceVu0CopyVector(s->pos, cmnd->pos);
     if (ccCalcTagPos(s->pos, s->hv, ofs)) {
         hv[0] = s->hv[0];
         hv[1] = s->hv[1];
         if (!fl) {
             if (s->hv[0] > -128 && s->hv[0] < 640 && s->hv[1] > -32 && s->hv[1] < 480) {
+
+
+
                 ret = 1;
             }
         }
         else if (s->hv[0] > -20 && s->hv[0] < 532 && s->hv[1] > -16 && s->hv[1] < 464) {
+
+
+
             ret = 1;
-        }
-        else {
+        } else {
             ret = 2;
         }
     }
@@ -1619,11 +1624,10 @@ static const char ffstrMISS[4] = { '+', ',', '-', '-' };
 static const char ffstrEXP[3] = { '.', '/', '0' };
 #pragma align
 
+#line 2025
 ccDamUprStr* ccEntryFlyFontNewExp(int col, int exp, float*, ccChar* ch)
 {
-    char str[16];
-    int i;
-
+    char str[16]; int i;
     i = Int2StrFF(str, exp, 5);
     strcat(&str[i], ffstrEXP);
     return ccDamUprStr::AddStr(str, col, 3, ch, 1.0f, 1.0f);

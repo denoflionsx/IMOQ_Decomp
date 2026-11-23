@@ -1218,6 +1218,7 @@ static inline void ResolveIndex(ccStream* ccs, unsigned int& index)
     }
 }
 
+#line 2701
 void ccStream::CompleteChunkAdrs()
 {
     int i;
@@ -1227,16 +1228,25 @@ void ccStream::CompleteChunkAdrs()
     ccMmatChunk* mmat;
 
     for (i = 0; i < chunkIndexNum; i++) {
+
+
         index = &chunkIndex[i];
         if ((spointer)(chunk = index->chunk) == 4) {
             continue;
         }
 
         switch (index->ccstag) {
+
         case 0x800:
+
             if (chunk) {
+
+
                 for (mmat = ((ccModelChunk*)chunk)->mmat; mmat < &((ccModelChunk*)chunk)->mmat[((ccModelChunk*)chunk)->mmatNum]; mmat++) {
                     ResolveIndex(this, reinterpret_cast<unsigned int&>(mmat->materialIndex));
+
+
+
                     for (j = 0; j < mmat->boneNum; j++) {
                         ResolveIndex(this, reinterpret_cast<unsigned int&>(mmat->boneData[j]));
                     }
@@ -1244,7 +1254,9 @@ void ccStream::CompleteChunkAdrs()
             }
             break;
         }
+
     }
+
 }
 
 // Null while missing or still external (4)

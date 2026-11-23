@@ -2740,6 +2740,7 @@ void ccStream::DecodeF_Morpher()
 
 }
 
+#line 4336
 void ccStream::DecodeF_Shadow()
 {
     class S {
@@ -2752,7 +2753,22 @@ void ccStream::DecodeF_Shadow()
     } s[1];
     ccStreamShadow* shadow;
 
+
+
+
+
+
+
     readBuff->ReadStruct(&s->f, sizeof(s->f));
+
+
+
+
+
+
+
+
+
     shadow = static_cast<ccStreamShadow*>(SubstOf(this, s->f.myID));
     if (!shadow) { shadow = defaultShadow; }
 
@@ -2761,13 +2777,14 @@ void ccStream::DecodeF_Shadow()
         s->rot[1] = (3.1415927f * s->f.ry) / 180.0f;
         s->rot[2] = (3.1415927f * s->f.rz) / 180.0f;
         s->vec[0] = 0.0f;
-        s->vec[2] = -1.0f;
-        s->vec[1] = 0.0f;
+
+        s->vec[2] = -1.0f; s->vec[1] = 0.0f;
         sceVu0UnitMatrix(s->m);
         sceVu0RotMatrix(s->m, s->m, s->rot);
         sceVu0ApplyMatrix(shadow->dirc, s->m, s->vec);
         shadow->alpha = s->f.transparency;
     }
+
 }
 
 void ccStream::DecodeF_Obj()

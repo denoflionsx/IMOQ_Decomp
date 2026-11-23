@@ -3017,60 +3017,101 @@ void ccSkill::FallSystem()
     }
 }
 
+#line 5204
 void ccSkill::ConvergenceSystem()
 {
+
     int START = 20;
     int MOVE = 45;
-    int FIRE = START + 20;
-    sceVu0FVECTOR tp;
+    int FIRE = START + 20; sceVu0FVECTOR tp;
     sceVu0FVECTOR sp;
     int maxFragmentTbl[4] = { 6, 8, 10, 12 };
     int maxSmokeObjTbl[4] = { 6, 8, 10, 12 };
     int maxChargeObjTbl[4] = { 8, 16, 24, 32 };
 
+
     if (count == 0) {
+
         effPtr[0] = 0;
+
         if (ccCheckTarget(target)) {
+
+
+
+
             effMagicAttackSign(target, param->type & 0xFC);
+
         }
         else {
+
             endFlag = 1;
+
+
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
         }
 
+
         switch (param->type & 0xFC) {
         case 8:
             level = ID - 212;
             break;
+
         case 16:
             level = ID - 232;
             break;
+
         case 32:
             level = ID - 244;
             break;
+
         case 64:
             level = ID - 264;
             break;
+
         case 128:
             level = ID - 276;
             break;
         }
+
     } else if (count == START) {
+
+
         if (target && ccCheckTarget(target)) {
+
+
             sceVu0CopyVector(tp, target->pos);
+
+
             sceVu0CopyVector(tPos, target->pos);
+
+
+
+
+
+
             if (level >= 3)
                 m_effElm = ccConvergenceElementGenerate(this, param->type & 0xFC, level);
             else {
+
+
+
+
+
                 effPtr[0] = effSkillChargeObject(target, param->type, level);
+
+
                 ccSeOn3D(63, tPos);
             }
+
         }
         else {
+
             endFlag = 1;
+
+
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
@@ -3081,53 +3122,77 @@ void ccSkill::ConvergenceSystem()
             ccSeOn3D(64, tPos);
         }
     } else if (count == FIRE) {
+
+
         atkCnt = 1;
         if (level < 3 && effPtr[0]) effPtr[0]->temp[0].i = 1;
+
 
         if (creator && (type == 0 || type == 2)) {
             creator->skillID = 0;
             creator->skillStatus = 0;
         }
-    }
-    else {
+
+
+    } else {
         if (level >= 3) {
             if (m_effElm && m_effElm->m_delFlag) {
                 endFlag = 1;
+
                 if (ccCheckTarget(target)) {
                     ccSkillDamage(creator, target, acFlag, ID);
                 }
             }
         } else if (effPtr[0] && effPtr[0]->temp[0].i > 1) {
             if (tempCnt == 0) {
+
+
+
                 if (tempCnt == 0 && target != 0 && ccCheckTarget(target)) {
+
+
                     sceVu0CopyVector(tp, target->pos);
                     tp[2] += 0.5f * target->base->height;
                     ZeroVector(sp);
                     sp[0] = DEG2RAD(-0x4000);
                     effRadiateSomething(tp, sp, 30.0f, param->type & 0xFC, maxFragmentTbl[level - 1]);
+
                     switch (param->type & 0xFC) {
+
                     case 8:
                         effSmokeIce(tp, sp, 30.0f, 0.5f, maxSmokeObjTbl[level - 1]);
                         break;
+
                     case 16:
                         effSmokeSparks(tp, sp, 30.0f, 2.0f, maxSmokeObjTbl[level - 1]);
                         break;
+
                     case 32:
                         effSmokeLeaf(tp, sp, 30.0f, 1.0f, maxSmokeObjTbl[level - 1]);
                         break;
+
                     case 64:
                         effSmokeElectric(tp, sp, 30.0f, 1.0f, maxSmokeObjTbl[level - 1]);
                         break;
+
                     case 128:
                         effSmokeSmoke(tp, sp, 30.0f, 2.0f, maxSmokeObjTbl[level - 1]);
                         break;
                     }
 
+
                     ccSkillDamage(creator, target, acFlag, ID);
+
                     if (checkCameraShakeRange(tPos)) {
+
+
                         ccMenu->menuNoiz->SetNoizBs(10);
+
+
                         cameraShake(0, 2, 10, 0);
                     }
+
+
 
                     if ((param->type & 0xFC) == 8)
                         ccSeOn3DNote(66, tPos, 52);
@@ -3136,15 +3201,94 @@ void ccSkill::ConvergenceSystem()
                     }
                 }
 
+
                 tempCnt = maxChargeObjTbl[level - 1] + 1;
             }
 
+
+
             if (effPtr[0] && effPtr[0]->temp[0].i >= tempCnt) {
+
+
                 holdFlag = 0;
+
+
                 endFlag = 1;
             }
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 inline void UpheavalGeneratorIndex(int type, int& n)

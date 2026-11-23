@@ -1580,12 +1580,11 @@ static void DroppedDrainBossThread(ccTscb* tscb)
     }
 }
 
+#line 3047
 static void bossAffectFunc(ccChar* ch)
 {
     ccBoss* bs;
-
-    bs = (ccBoss*)ch;
-    bs->Affect();
+    bs = (ccBoss*)ch; bs->Affect();
 }
 
 #line 3225

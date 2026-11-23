@@ -15189,20 +15189,21 @@ void ccMenuCtrl::InuMenu()
 }
 
 // This town's grunty status panel
+#line 16125
 void ccMenuCtrl::InuMenuDisp()
 {
-    ccMenuList* ml;
-    int i;
-    int x;
-    int y;
+    ccMenuList* ml; int i;
+    int x; int y;
     GROWTH_PARAM* g;
-
     // Unused
     ml = &menuList[menu];
     x = ml->x * 14 + 87;
     y = (ml->select - ml->dy) * 20 + 112;
     menuWindow->SetPos(336.0f, 36.0f);
     menuWindow->DispSquare(9, 6, "STATUS");
+
+
+
     settingKanji[0]->SetColor(7);
     settingKanji[0]->SetAlpha(alpha);
     settingKanji[0]->SetClm(16, 0, 0, 1);
@@ -15211,6 +15212,8 @@ void ccMenuCtrl::InuMenuDisp()
         settingKanji[0]->SetPos(350.0f, i * 20 + 52);
         settingKanji[0]->MakePacket(i, 1);
     }
+
+
 
     g = saveData->GetGrowth(game->town);
     font->SetType(1);

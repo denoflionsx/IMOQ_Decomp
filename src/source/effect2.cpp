@@ -85,34 +85,40 @@ inline void DisableGeneratorDist(ccParticleGenerator* gp)
 }
 
 // Attribute-coloured ring at a random offset
+#line 774
 static void ccElementShock(float* _pos, int attr)
 {
-    sceVu0FVECTOR dirc;
-    int ringTex;
-    sceVu0FVECTOR pos;
-    sceVu0FVECTOR offset;
+    sceVu0FVECTOR dirc; int ringTex;
+    sceVu0FVECTOR pos; sceVu0FVECTOR offset;
     sceVu0FMATRIX mat;
 
     ClearVector(dirc);
+
     switch (attr & 0xFC) {
     case 0x10:
         ringTex = 0xBF;
         break;
+
     case 0x8:
         ringTex = 0xBE;
         break;
+
     case 0x40:
         ringTex = 0xC0;
         break;
+
     case 0x4:
         ringTex = 0xC4;
         break;
+
     case 0x20:
         ringTex = 0xC1;
         break;
+
     case 0x80:
         ringTex = 0xC2;
         break;
+
     default:
         ringTex = -1;
         break;
@@ -121,15 +127,23 @@ static void ccElementShock(float* _pos, int attr)
     if (ringTex != -1) {
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
+
+
+
+
+
         ClearVector(offset);
         offset[0] = 100.0f + ccRandF(300.0f);
+
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, fabs(ccRandF(3.1415927f)));
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
         sceVu0ApplyMatrix(offset, mat, offset);
+
         ccTransPosW2P(pos, _pos);
         sceVu0AddVector(pos, _pos, offset);
         ccTransPosP2W(pos, pos);
+
         effSummonRingElement(pos, dirc, ringTex);
     }
 }
@@ -1685,15 +1699,14 @@ void ccSummonsSystemElement::Main()
 }
 
 // Starts on the floor below the target, if any
+#line 4083
 ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
-    int attr;
-    ccEffectElement* elm;
+    int attr; ccEffectElement* elm;
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
     sceVu0FVECTOR ep;
     sceVu0FVECTOR epP;
-
     attr = 0; // UNUSED: for DWARF
     elm = 0; // UNUSED: for DWARF
     m_skillPtr = skillPtr;
@@ -1701,8 +1714,15 @@ ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int leve
     m_target = skillPtr->target;
     m_attr = skillPtr->param->type & 0xFC;
     sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+
+
+
+
     sceVu0CopyVector(tpos, skillPtr->tPos);
     ccTransPosW2P(tposP, tpos);
+
+
+
     sceVu0CopyVector(epP, tposP);
     epP[2] -= 500.0f;
     ccTransPosP2W(ep, epP);
@@ -1710,12 +1730,12 @@ ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int leve
         sceVu0CopyVector(m_pos, ep);
         sceVu0CopyVector(m_sp, ep);
         sceVu0CopyVector(m_ep, ep);
-    }
-    else {
+    } else {
         sceVu0CopyVector(m_pos, tpos);
         sceVu0CopyVector(m_sp, tpos);
         sceVu0CopyVector(m_ep, tpos);
     }
+
 }
 
 #line 4121
@@ -4715,14 +4735,17 @@ void ccDarkHandElement::Draw()
 
 ccDarkBallElement::ccDarkBallElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-    ccParticleGeneratorParam* gen;
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle"); ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
-
     m_effDark = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x000", 0), 1);
     m_effDark->SetPrim(m_effDark->GetPrim() & ~0x20);
     m_effDark->SetBlendType(2);
     m_effDark->tex.clutChunk = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x000c7", 0);
+
+
+
+
+
     gen = &effElementGeneratorTbl[4];
     ff = &effElementFFTbl[11];
     m_gpConv = new ccParticleGenerator(gen, ff, ++ff, 0, 0);
@@ -4732,8 +4755,23 @@ ccDarkBallElement::ccDarkBallElement()
     m_gpConv->SyncPos(m_pos);
     startParticleGenerator(m_gpConv);
     m_gpConv->pauseFlag = 1;
+
+
     int texTbl[3] = { 123, 120, 119 };
+
     gen = &effElementGeneratorTbl[5];
+
+
+
+
+
+
+
+
+
+
+
+
     m_gpStar = new ccParticleGenerator(gen, 0, 0, 0, 0);
     SetGeneratorPos(m_gpStar, m_pos);
     m_gpStar->distSW = 0;
@@ -4742,6 +4780,8 @@ ccDarkBallElement::ccDarkBallElement()
     m_gpStar->SyncPos(m_pos);
     startParticleGenerator(m_gpStar);
     m_gpStar->pauseFlag = 1;
+
+
 }
 
 #line 8256
@@ -6688,23 +6728,31 @@ ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, i
     hoge = 0;
 }
 
+#line 10691
 void ccThunderBoltElement::UnitPoint()
 {
-    THUNDER_T* tbl = m_thunderTbl;
-    int i;
-    float B;
-    sceVu0FMATRIX mat;
+    THUNDER_T* tbl = m_thunderTbl; int i;
+    float B; sceVu0FMATRIX mat;
 
     B = BottomRange / 10;
+
+
     for (i = 0; i < Num; i++) {
         sceVu0UnitMatrix(mat);
         ClearVector(tbl->spot);
+
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+
         tbl->spot[1] = BottomRange - ccRandF(B);
+
         sceVu0ApplyMatrix(tbl->spot, mat, tbl->spot);
         sceVu0AddVector(tbl->spot, CenterPos, tbl->spot);
+
         tbl++;
     }
+
+
+
 }
 
 #line 10720
@@ -6822,28 +6870,40 @@ ccResistantShieldElement::~ccResistantShieldElement()
 
 void ccResistantShieldElement::Main()
 {
-    int anmEnd;
-    sceVu0FVECTOR posP;
-    sceVu0FVECTOR offset;
-    sceVu0FMATRIX mat;
+    int anmEnd; sceVu0FVECTOR posP;
+    sceVu0FVECTOR offset; sceVu0FMATRIX mat;
 
     if (!ccCheckTarget(m_targetChar) || (m_targetChar->condition.dead != 0 && m_targetChar->condition.dead != 1)) {
+
+
         m_delFlag = 1;
     }
     else {
+
+
+
         sceVu0CopyVector(posP, m_targetChar->posP);
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrix(mat, mat, m_dirc);
         sceVu0ApplyMatrix(offset, mat, m_offset);
         sceVu0AddVector(posP, posP, offset);
         ccTransPosP2W(m_pos, posP);
+
         anmEnd = m_anmShield->AnimateForward();
         m_anmShield->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
         m_anmShield->Draw();
+
         if (anmEnd) {
             m_delFlag = 1;
         }
     }
+
+
+
+
+
+
+
 }
 
 #line 10963

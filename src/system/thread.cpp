@@ -428,11 +428,10 @@ ccTscb* ccCheckThreadMoving(int tid)
     return ret;
 }
 
+#line 605
 ccTscb* ccCheckThreadMovingName(char* n)
 {
-    ccTscb* ret;
-    ccTscb* tscb;
-
+    ccTscb* ret; ccTscb* tscb;
     ret = 0;
     tscb = tscbCtrl;
     if (tscb != 0) {
@@ -443,7 +442,6 @@ ccTscb* ccCheckThreadMovingName(char* n)
             }
         }
     }
-
     return ret;
 }
 

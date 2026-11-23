@@ -317,28 +317,45 @@ static inline tagQUAD* GetQuad(FIELD* field, int x, int y)
     return &field->quad[x][y];
 }
 
+#line 500
 void FIELD::CalcQuadVertexNormal()
 {
-    int i;
-    int j;
-    sceVu0FVECTOR n;
-    sceVu0FVECTOR tmp;
+    int i; int j;
+    sceVu0FVECTOR n; sceVu0FVECTOR tmp;
 
     for (j = 0; j < 80; j++) {
         for (i = 0; i < 80; i++) {
+
             sceVu0AddVector(n, quad[i][j].face[0], quad[i][j].face[1]);
             sceVu0CopyVector(tmp, GetQuad(this, i - 1, j - 1)->face[0]);
             sceVu0AddVector(n, n, tmp);
             sceVu0CopyVector(tmp, GetQuad(this, i - 1, j - 1)->face[1]);
             sceVu0AddVector(n, n, tmp);
+
             sceVu0CopyVector(tmp, GetQuad(this, i - 1, j)->face[1]);
             sceVu0AddVector(n, n, tmp);
+
             sceVu0CopyVector(tmp, GetQuad(this, i + 1, j - 1)->face[0]);
             sceVu0AddVector(n, n, tmp);
+
             sceVu0DivVector(n, n, 6.0f);
+
             sceVu0Normalize(vn[i][j], n);
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 542

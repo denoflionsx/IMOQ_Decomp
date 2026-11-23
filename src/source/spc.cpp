@@ -748,19 +748,24 @@ int ccSpcChar::CheckAction(int actType)
     return 0;
 }
 
+#line 1420
 float ccSpcChar::DistanceToTarget(ccChar* tt)
 {
-    sceVu0FVECTOR ap;
-    sceVu0FVECTOR tp;
+    sceVu0FVECTOR ap; sceVu0FVECTOR tp;
     float result = 100000.0f;
 
+
     if (ccCheckTarget(tt)) {
+
+
         sceVu0CopyVector(tp, tt->posP);
         sceVu0SubVector(ap, tp, posP);
         ap[2] = 0.0f;
         ap[3] = 1.0f;
+
         result = sqrtf(sceVu0InnerProduct(ap, ap)) - (tt->GetBaseParam()->width + GetBaseParam()->width);
     }
+
 
     return result;
 }

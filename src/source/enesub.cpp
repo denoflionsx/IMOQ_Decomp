@@ -1182,12 +1182,12 @@ inline u_long128 ccRgbaq(unsigned int col)
     return *(u_long128*)&q;
 }
 
+#line 2145
 void ccPrimRadiate::disp(ccPrimPart* ptop)
 {
     class S {
     public:
-        cczQW v1;
-        cczQW v2;
+        cczQW v1; cczQW v2;
         cczQW v3;
         cczQW v4;
         cczQW c1;
@@ -1200,40 +1200,74 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
     ccPrimPart* lc;
     ccPrimVert* lv;
     int i;
-
     if (packet.open(pnum * 2) == false) {
         return;
     }
 
+
+
     worldman->SetActiveLayer(6);
+
+
+
+
+
+
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
     for (i = 0; i < pnum; i++) {
         lc = &ptop[i];
+
+
+
         lv = &lc->vert[0];
+
+
         ccTransPosFW2LW(lv->pos, lv->pos);
         sceVu0CopyVector(s->tp, lv->pos);
         sceVu0RotTransPers(s->v1.i32, ccLayer::active->view->world_screen, s->tp, 0);
+
         s->c1.ul128 = ccRgbaq(lv->color);
+
+
+
         lv = &lc->vert[1];
         ccTransPosFW2LW(lv->pos, lv->pos);
         sceVu0CopyVector(s->tp, lv->pos);
         sceVu0RotTransPers(s->v2.i32, ccLayer::active->view->world_screen, s->tp, 0);
+
         s->c2.ul128 = ccRgbaq(lv->color);
+
+
+
         lv = &lc->vert[2];
         ccTransPosFW2LW(lv->pos, lv->pos);
         sceVu0CopyVector(s->tp, lv->pos);
         sceVu0RotTransPers(s->v3.i32, ccLayer::active->view->world_screen, s->tp, 0);
+
         s->c3.ul128 = ccRgbaq(lv->color);
+
+
+
         lv = &lc->vert[3];
         ccTransPosFW2LW(lv->pos, lv->pos);
         sceVu0CopyVector(s->tp, lv->pos);
         sceVu0RotTransPers(s->v4.i32, ccLayer::active->view->world_screen, s->tp, 0);
+
         s->c4.ul128 = ccRgbaq(lv->color);
+
+
+
         packet.makePacket(s->v1, s->c1, s->v2, s->c2, 0);
         packet.makePacket(s->v3, s->c3, s->v4, s->c4, 1);
     }
 
     ccSys->spadAdrs = (upointer)s;
+
+
+
+
     packet.sendPacket(0);
     worldman->SetActiveLayer(0);
 }
@@ -1609,39 +1643,60 @@ void lwmat2lmat(sceVu0FVECTOR* lmat, int type)
 
 }
 
+#line 2966
 void ccSetMat2Rot(sceVu0FVECTOR* mat, float* rot)
 {
     struct S {
-        sceVu0FMATRIX m;
-        sceVu0FVECTOR t;
-        float xd;
-        float yd;
+        sceVu0FMATRIX m; sceVu0FVECTOR t;
+        float xd; float yd;
         float zd;
     };
     S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
+
     sceVu0CopyMatrix(s->m, mat);
+
+
+
+
+
+
     ZeroVector(s->t);
     s->t[1] = 1.0f;
     s->t[2] = 1.0f;
     sceVu0ApplyMatrix(s->t, s->m, s->t);
     s->xd = atan2f(s->t[2], s->t[1]);
+
     sceVu0RotMatrixX(s->m, s->m, -s->xd);
+
+
+
+
     ZeroVector(s->t);
     s->t[0] = 1.0f;
     sceVu0ApplyMatrix(s->t, s->m, s->t);
     s->yd = -atan2f(s->t[2], s->t[0]);
+
     sceVu0RotMatrixY(s->m, s->m, -s->yd);
+
+
+
     ZeroVector(s->t);
     s->t[0] = 1.0f;
     sceVu0ApplyMatrix(s->t, s->m, s->t);
     s->zd = atan2f(s->t[1], s->t[0]);
+
     sceVu0RotMatrixZ(s->m, s->m, -s->zd);
+
+
+
     rot[0] = s->xd;
     rot[1] = s->yd;
     rot[2] = s->zd;
     rot[3] = 0.0f;
+
+
     ccSys->spadAdrs = (upointer)s;
 }
 
@@ -2575,26 +2630,52 @@ void ccEnemyWeapon::initCell(ccEnemyCell* lc)
     lc->pre = lc->next = 0;
 }
 
+#line 4588
 void ccEnemyWeapon::initCellColorHSV(ccEnemyCell* lc)
 {
-    ccPrimVert* lv;
-    unsigned int hsv;
-    int i;
-    float per0;
+    ccPrimVert* lv; unsigned int hsv;
+    int i; float per0;
     float per1;
     float rate;
 
     hsv = attrHsvTable[attr] | 0x80000000;
+
+
     for (i = 0; i < edgeNum; i++) {
         lv = &lc->vert[i];
+
+
         lv->calcFlag = 0;
+
         if (type & 1) {
+
+
+
             lv->color = attrRgbTable[attr];
         } else if (type & 2) {
+
+
+
+
+
+
+
+
             rate = edgeRate[i];
             per0 = rate;
+
+
+
+
+
+
+
+
+
             per1 = 0.7f * rate;
+
             lv->color = ccFractionalHsv(hsv, per0, per1);
+
         }
     }
 }

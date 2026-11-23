@@ -1454,31 +1454,31 @@ void ccBoss04::OnMagicCamera(ccChar* tp)
 
 }
 
+#line 2728
 void ccBoss04::OnMagicCamera(float* vp, float* d, float* offset, short cameraID)
 {
-    sceVu0FMATRIX mat;
-    sceVu0FVECTOR cp;
+    sceVu0FMATRIX mat; sceVu0FVECTOR cp;
     sceVu0FVECTOR op;
     sceVu0FVECTOR vpP;
     sceVu0FVECTOR cpP;
-
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixZ(mat, mat, -1.5707964f);
     sceVu0RotMatrixX(mat, mat, d[0]);
     sceVu0RotMatrixY(mat, mat, d[1]);
     sceVu0RotMatrixZ(mat, mat, d[2]);
     sceVu0ApplyMatrix(op, mat, offset);
+
     ccTransPosW2P(vpP, vp);
     sceVu0AddVector(cpP, op, vpP);
     ccTransPosP2W(cp, cpP);
+
     if (cameraID == 2) {
         if (bossCam) {
             bossCam->SetMode(5, 0.0f, 0, 0);
             bossCam->SetFreeCamPosView(cp, vp);
             cameraSetPos(cp, 3);
         }
-    }
-    else {
+    } else {
         changeCamera(cameraID);
         cameraSetPos(cp, cameraID);
         cameraSetView(vp, cameraID);
