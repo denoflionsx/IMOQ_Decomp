@@ -4080,6 +4080,18 @@ at 0xec or 0x128, and clears both roll and both direction angles with one
 chained assignment: retail has one row from 0x15c and none at 0x160, 0x164 or
 0x168. All sixteen retail row addresses match.
 
+`ccGimFood::main` advances a running spring in the `StepSpring` member inline
+and starts a roll in the `SetRoll` member inline; the names are ours. Retail
+covers the spring step, offsets 0x150 through 0x1c8, with one row, and each
+roll start with one row from its stability store, 0x334 and 0x3ac, with none
+at 0x338, 0x33c, 0x344, 0x364, 0x3b0, 0x3b4, 0x3b8 or 0x3d8. Each spring
+start writes its four assignments on one line, as retail's single rows from
+0x214 and 0x28c show, with none at 0x224, 0x230, 0x23c, 0x29c, 0x2a8 or
+0x2b4; an inline with a zoom parameter materializes the zoom constant before
+the count store. The idle spring draw assigns `spr_loop` in its test, with no
+row at 0x200, and the sine sign flip keeps its negation on the guard's line,
+with no row at 0x5b0. All eighty-two retail row addresses match.
+
 `ccBoss03::Affect` reproduces all 38 retail row addresses with a short
 half-HP clamp, as in the matched seed and killer-eye affect routines, and
 the high-drive eligibility and PP threshold on one combined guard. The

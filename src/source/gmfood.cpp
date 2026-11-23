@@ -32,6 +32,26 @@ public:
     ccGimFood(ccEntry* ent);
     void actRolling();
     unsigned char main();
+
+    void StepSpring()
+    {
+        if (springCnt < 0.01f) {
+            springCnt = 0.0f;
+        }
+        else {
+            springCnt = springCnt - springDec;
+            scale[2] = 1.0f + springZoom * (springCnt * sinf(6.2831855f * springCnt));
+        }
+    }
+
+    void SetRoll(float disp, int stab, int dump)
+    {
+        rollStab = stab;
+        rollDump = dump;
+        rollCnt = 1;
+        roll[0] = ccGetDircChgF(dirc[0], ccRandF(disp), rollDump);
+        roll[1] = ccGetDircChgF(dirc[1], ccRandF(disp), rollDump);
+    }
 }; /* size 0x240 */
 typedef char check_size_ccGimFood[sizeof(ccGimFood) == 0x240 ? 1 : -1];
 
@@ -158,24 +178,14 @@ unsigned char ccGimFood::main()
     }
 
     if (springCnt) {
-        if (springCnt < 0.01f) {
-            springCnt = 0.0f;
-        }
-        else {
-            springCnt = springCnt - springDec;
-            scale[2] = 1.0f + springZoom * (springCnt * sinf(6.2831855f * springCnt));
-        }
+        StepSpring();
     }
     else {
         switch (perceive) {
         case 0:
-            spr_loop = ccRand() & 3;
-            if (spr_loop == 0) {
+            if (!(spr_loop = ccRand() & 3)) {
                 spr_time = ccRand() & 3;
-                springCnt = spr_time;
-                spr_zoom = 0.2f;
-                springZoom = spr_zoom / springCnt;
-                springDec = springCnt / 90.0f;
+                springCnt = spr_time; spr_zoom = 0.2f; springZoom = spr_zoom / springCnt; springDec = springCnt / 90.0f;
             }
             break;
         case 1:
@@ -184,10 +194,7 @@ unsigned char ccGimFood::main()
             }
 
             spr_time = ccRand() & 7;
-            springCnt = spr_time;
-            spr_zoom = 0.3f;
-            springZoom = spr_zoom / springCnt;
-            springDec = springCnt / 30.0f;
+            springCnt = spr_time; spr_zoom = 0.3f; springZoom = spr_zoom / springCnt; springDec = springCnt / 30.0f;
             break;
         }
     }
@@ -202,22 +209,14 @@ unsigned char ccGimFood::main()
                 rol_disp = 0.7853982f;
                 rol_lsf = 0x80;
                 rol_ldf = 0x100;
-                rollStab = rol_lsf;
-                rollDump = rol_ldf;
-                rollCnt = 1;
-                roll[0] = ccGetDircChgF(dirc[0], ccRandF(rol_disp), rollDump);
-                roll[1] = ccGetDircChgF(dirc[1], ccRandF(rol_disp), rollDump);
+                SetRoll(rol_disp, rol_lsf, rol_ldf);
             }
             break;
         case 1:
             rol_disp = 0.7853982f;
             rol_lsf = 0x30;
             rol_ldf = 0x4C;
-            rollStab = rol_lsf;
-            rollDump = rol_ldf;
-            rollCnt = 1;
-            roll[0] = ccGetDircChgF(dirc[0], ccRandF(rol_disp), rollDump);
-            roll[1] = ccGetDircChgF(dirc[1], ccRandF(rol_disp), rollDump);
+            SetRoll(rol_disp, rol_lsf, rol_ldf);
             break;
         }
     }
@@ -266,9 +265,7 @@ unsigned char ccGimFood::main()
             springCnt = 0.0f;
             deg[2] += 0x2345;
             lcv = sinf(DEG2RAD(deg[2]));
-            if (lcv < 0.0f) {
-                lcv *= -1.0f;
-            }
+            if (lcv < 0.0f) { lcv *= -1.0f; }
 
             scale[2] = 0.5f + 0.02f * actCnt + lcv * (0.01f * actCnt);
             break;
