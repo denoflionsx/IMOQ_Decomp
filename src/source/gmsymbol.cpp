@@ -282,10 +282,8 @@ ccGimSymbol::ccGimSymbol(ccEntry* ent)
     bodyHit.height = bParam->height / 2.0f;
     bodyHit.type = bParam->type;
     bodyHit.SetHitSW(1);
-    lccsc = ent->ccsc;
-    ccsc = lccsc;
-    lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_xgsymbo0", 0));
-    clump = lclump;
+    ccsc = lccsc = ent->ccsc;
+    clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_xgsymbo0", 0));
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
     lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF("ANM_xgsymbol", 0), 0);

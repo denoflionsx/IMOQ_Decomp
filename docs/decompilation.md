@@ -7607,6 +7607,12 @@ spacing still differs; native sections remain unchanged.
 row addresses match, preserving status and fade transitions and advancing the
 active effect's animation counter even when drawing is disabled. Relative
 source-line spacing still differs; only line-table sections change.
+
+`ccGimSymbol::ccGimSymbol` assigns its scene and clump locals and members with
+chained assignments, as `ccGimBox::ccGimBox` does: retail has no rows at the
+member stores, offsets 0x2d4 and 0x32c. All forty-one retail row addresses
+match.
+
 `ccBoss03Leaf::PreDrawAnm` keeps the disappearing leaf's zero-transparency
 clamp with its negative guard. All 22 retail row addresses match, preserving
 action dispatch, rendering-field assignments, animation advancement and matrix
