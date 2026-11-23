@@ -899,8 +899,7 @@ float checkCameraDistModValue()
             pow = 30.0f;
             if (ccSys->pad[0].pow[9] > 128) {
                 pow += 0.75f * (ccSys->pad[0].pow[9] - 128);
-            }
-            else if (!ccSys->pad[0].pow[9]) {
+            } else if (!ccSys->pad[0].pow[9]) {
                 pow += 95.25f;
             }
 
@@ -913,8 +912,7 @@ float checkCameraDistModValue()
             pow = 30.0f;
             if (ccSys->pad[0].pow[11] > 128) {
                 pow += 0.75f * (ccSys->pad[0].pow[11] - 128);
-            }
-            else if (!ccSys->pad[0].pow[11]) {
+            } else if (!ccSys->pad[0].pow[11]) {
                 pow += 95.25f;
             }
 
@@ -926,17 +924,11 @@ float checkCameraDistModValue()
 
         powUD = cosf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
         if (fabs(powUD) > 64.0) {
-            if (powUD > 0.0f) {
-                powUD -= 32.0f;
-            }
-            else {
-                powUD += 32.0f;
-            }
+            if (powUD > 0.0f) powUD -= 32.0f;
+            else powUD += 32.0f;
 
             powUD *= 0.4f;
-            if (camRevUD) {
-                powUD = -powUD;
-            }
+            if (camRevUD) powUD = -powUD;
 
             value = powUD;
         }
@@ -959,31 +951,21 @@ void cameraSoftResetParam(short dz, short dx, float dist)
     float dd;
     float df;
 
-    if (dist == -1.0f) {
-        dist = camResetDist;
-    }
+    if (dist == -1.0f) dist = camResetDist;
 
-    if (dist < 280.0f) {
-        dist = 280.0f;
-    }
+    if (dist < 280.0f) dist = 280.0f;
 
-    if (dist > 1950.0f) {
-        dist = 1950.0f;
-    }
+    if (dist > 1950.0f) dist = 1950.0f;
 
     if (camCtrlType) {
         dx = 0x5E8;
     }
     else {
-        if (dx < 0x7FFF && dx > 0x1FFF) {
-            dx = 0x1FFF;
-        }
+        if (dx < 0x7FFF && dx > 0x1FFF) dx = 0x1FFF;
 
-        df = (1950.0f - dist) / 1670.0f;
-        dd = 896.0f - 896.0f * df;
-        if (dx < dd) {
-            dx = dd;
-        }
+        df = 1950.0f;
+        df = (df - dist) / 1670.0f;
+        if (dx < (dd = 896.0f - 896.0f * df)) dx = dd;
     }
 
     cp = &tcam;

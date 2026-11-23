@@ -2570,6 +2570,20 @@ vectors/matrix, shake composition, coordinate conversion and `SetSysView`.
 Relative source-line spacing still differs; only line-table sections change
 and all other comparison metrics remain unchanged.
 
+`cameraSoftResetParam` keeps its three distance clamps and its pitch clamp with
+their guards on one line (no rows at +0x3c, +0x64, +0x88, +0xc4). It starts the
+distance fraction from the far limit, `df = 1950.0f;`, then divides the
+remaining span: retail's row at +0xc8 holds only the constant load, and the
+next row starts at the subtraction (+0xd8). The minimum pitch is assigned in
+the final test, `if (dx < (dd = ...)) dx = dd;`, so retail's row at +0xf0 covers
+the comparison (+0x104) and the clamp (+0x120). All 18 retail row addresses
+match. `checkCameraDistModValue` cuddles both full-press tests as
+`} else if (...) {`, so retail's rows at the `b` before each test cover the
+test (+0x78, +0xe8). It writes the dead-zone shift as `if (x) a;` with
+`else b;` on the next line (no rows at +0x1ac or +0x1bc) and keeps the
+reversal with its guard (+0x1f4). All 27 retail row addresses match; only
+line-table sections change.
+
 `ROOTTOWN01::DrawBG` keeps both UV-scroll resets with their guards.
 All thirty-two retail row addresses match, preserving static animation state,
 texture locking, material APIs, crisis gating and background-layer order. The
