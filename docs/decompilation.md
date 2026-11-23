@@ -6597,6 +6597,14 @@ test. Both entry matches are nested `if`s: retail has rows at the category test
 (+0xb0) and at the name comparison (+0xd8), and inside the scene-list search
 at +0x188 and +0x1b0. All forty-seven retail row addresses match. Relative
 source-line spacing still differs; only line-table sections change.
+`ccMcard::DataWrite`, `SaveSys`, `DataRead` and `ReadSys` write each
+`sceMcSync` wait as a one-line `while` around `ccBreathThread(1)`: retail
+has one row per wait, covering the call, the test and the loop branch
+(`DataWrite` at +0xe4, +0x140, +0x1b4 and +0x248), with no row at the
+closing brace. Their argument-range and error-code returns are one-line guards
+(`DataWrite` at +0x40 and +0x28c). All 37, 34, 35 and 32 retail row addresses
+match. Relative source-line spacing still differs; only line-table sections
+change.
 `DUNGEON::ChangeClut` keeps its type-8/type-9 rejection return with the guard.
 All 26 retail row addresses match, preserving the palette arrays, stream lookups
 and CLUT replacement call. Relative source-line spacing remains different.
