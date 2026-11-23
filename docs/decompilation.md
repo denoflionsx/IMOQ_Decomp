@@ -2912,6 +2912,11 @@ the assignment inside its argument, changes register allocation. Only line-table
 sections change; native code, data, relocations, debug attributes, and all other
 aggregate comparison metrics remain unchanged. Relative source-line spacing
 still differs.
+`ccMenuWindow::DispSelectCursol` writes its fade-in step floor, fade-out step
+floor and blink-alpha cap as one-line guards, like `DispScrollBar`'s clamp:
+retail's rows at +0x248, +0x2b0 and +0x5e0 each cover the test and the store.
+All one hundred retail row addresses match. Relative source-line spacing still
+differs; only line-table sections change.
 
 `ccBoss01::OnThinkWander` uses an unbraced single-action target
 fallback and keeps both angle corrections with their guards. All twenty-one

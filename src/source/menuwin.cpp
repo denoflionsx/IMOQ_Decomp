@@ -91,9 +91,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
                 int ca = (32 - cursolAlpha[i]) / 16;
 
                 ca /= 3 - ccSys->GetFrameRate();
-                if (ca >= 0) {
-                    ca = -1;
-                }
+                if (ca >= 0) ca = -1;
 
                 cursolAlpha[i] += ca;
             }
@@ -102,9 +100,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
             int ca = cursolAlpha[i] / 8;
 
             ca /= 3 - ccSys->GetFrameRate();
-            if (ca < 4) {
-                ca = 4;
-            }
+            if (ca < 4) ca = 4;
 
             cursolAlpha[i] -= ca;
             if (cursolAlpha[i] < 8) {
@@ -160,9 +156,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
                 c = c << 16 | c << 8 | c;
                 SetColor((ulong)c);
                 aw = 48 - i * 8;
-                if (a < aw) {
-                    aw = a;
-                }
+                if (a < aw) aw = a;
 
                 SetAlpha(aw);
             }
