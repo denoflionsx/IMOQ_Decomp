@@ -7166,6 +7166,24 @@ All 27 retail row addresses match, preserving the twelve-leaf count check,
 drop-flag clearing, camera change, player unlock and next-action selection.
 Relative source-line spacing still differs; native sections and type-order
 metrics remain unchanged.
+`ccBoss03::OnThinkDestroyLeaf` tests the frame and the first-call count in nested `if`s
+(rows at +0x24 and +0x34) and writes its leaf-spawn loop as a two-line single-statement
+`for`, so the loop step has no row of its own (none at +0x108). All 10 retail row
+addresses match.
+`ccBoss03::OnThinkStop` keeps the stop-time decrement on its guard line inside the
+countdown test (row at +0x30, none at +0x44) and writes the epitaph action choice as a
+two-line single-statement `if`/`else` (no row at +0xc4). All 12 retail row addresses
+match.
+`ccBoss03Leaf::DeadEffect` sets the summon-ring parameters on one line; retail has no
+rows at the second and third stores (+0xa8 and +0xb0). All 15 retail row addresses
+match.
+`ccBoss03::OnThinkDie` tests the dead effect and its enabled flag in nested `if`s (rows at
++0xb8 and +0xcc) and keeps the exit call on its fade guard line (no row at +0x128). All 19
+retail row addresses match.
+`ccBoss03::SetupLeafObjPtr` declares its three search results with comma declarators,
+since retail constructs them under one row (none at +0x30 or +0x44), and writes both
+clearing loops as two-line single-statement `for`s (no rows at +0xf8 or +0x1f4). All 28
+retail row addresses match.
 `LENSFLARE::Draw` combines the flag and camera-angle early-return guards,
 preserving short-circuit evaluation. All 43 retail row addresses match; native
 bytes, relocations and symbol attributes remain unchanged. The compiler renumbers

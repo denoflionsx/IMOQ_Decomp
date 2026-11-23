@@ -984,9 +984,7 @@ void ccBoss03::ChangeAction(short n, short forbid, int af)
 
 void ccBoss03::SetupLeafObjPtr()
 {
-    ccSubstSearchResult res;
-    ccSubstSearchResult res2;
-    ccSubstSearchResult res3;
+    ccSubstSearchResult res, res2, res3;
     ccBoss03Leaf* leaf;
     ccBoss03Leaf* slv;
     int i;
@@ -998,9 +996,8 @@ void ccBoss03::SetupLeafObjPtr()
         anm->GetSubstAdrs("OBJ_ex31ligh", &res2);
         anm->GetSubstAdrs("OBJ_ex31les*", &res3);
         if (!res.num) {
-            for (i = 0; i < 12; i++) {
+            for (i = 0; i < 12; i++)
                 slv[i].m_objLeaf = 0;
-            }
         }
         else {
             for (i = 0; i < 12; i++) {
@@ -1012,9 +1009,8 @@ void ccBoss03::SetupLeafObjPtr()
         }
 
         if (!res2.num) {
-            for (i = 0; i < 12; i++) {
+            for (i = 0; i < 12; i++)
                 slv[i].m_objLight = 0;
-            }
         }
         else {
             for (i = 0; i < 12; i++) {
@@ -1601,17 +1597,17 @@ void ccBoss03::OnThinkDie()
         actProccess++;
         break;
     case 1:
-        if (m_effDead && !m_effDead->m_bEnabled) {
-            m_effDead = 0;
-            actProccess++;
+        if (m_effDead) {
+            if (!m_effDead->m_bEnabled) {
+                m_effDead = 0;
+                actProccess++;
+            }
         }
         break;
     case 2:
         setTransparency = transparency = m_animateDead.m_transparency;
         fadeEnd = m_animateDead.AnimateFade();
-        if (fadeEnd) {
-            OnExit();
-        }
+        if (fadeEnd) OnExit();
         break;
     }
 }
@@ -1639,17 +1635,15 @@ void ccBoss03::OnThinkStop()
 {
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
-    if (StopCount(m_stopTime) && m_stopTime) {
-        m_stopTime--;
+    if (StopCount(m_stopTime)) {
+        if (m_stopTime) m_stopTime--;
     }
 
     if (!StopCount(m_stopTime) && !anm->frameNow) {
-        if (CheckEpitaph()) {
+        if (CheckEpitaph())
             ChangeAction(12, 3, 4);
-        }
-        else {
+        else
             ChangeAction(0, 3, 4);
-        }
 
         SetStopTime(0);
     }
@@ -1979,9 +1973,10 @@ void ccBoss03::OnThinkDestroyLeaf()
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
-    if (!anm->frameNow && actCount++ == 0) {
-        for (i = 0; i < 12; i++) {
-            EntryLeaf(28);
+    if (!anm->frameNow) {
+        if (actCount++ == 0) {
+            for (i = 0; i < 12; i++)
+                EntryLeaf(28);
         }
     }
 }
@@ -2440,9 +2435,7 @@ void ccBoss03Leaf::DeadEffect()
     gp->pTexMod = 0x6C;
     startParticleGenerator(gp);
     ZERO_VECTOR(param);
-    param[0] = 0.5f;
-    param[1] = 1.0f;
-    param[3] = 40.0f;
+    param[0] = 0.5f; param[1] = 1.0f; param[3] = 40.0f;
     sceVu0CopyVector(p, pos);
     p[2] += 50.0f;
     ccBossEffAutoSamonRingCreate(p, dirc, param, 0xC3);
