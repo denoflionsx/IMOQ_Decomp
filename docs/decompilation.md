@@ -7542,11 +7542,6 @@ two-line single-statement `if`/`else` bodies, so the jumps over each `else` shar
 preceding statement's row (none at +0x280 or +0x5fc), and keeps the case-1 action calls
 on the `if` and `else` lines (one row at +0x2b8, none at +0x2dc or +0x304). All 72
 retail row addresses match.
-`ccBoss07::OnThinkMagic` ends the short-wait case with `wt = 120; break;` on one line:
-retail's relative lines place the switch, both case labels, that line, `default:` and
-the long wait on consecutive lines, with no row at the `break` jump (+0x2dc). The
-camera-mode call after the layer switch stays on its guard line (no row at +0x3e4). All
-50 retail row addresses match.
 `ccBoss03::OnThinkDash` uses the same short sound-call layout and reproduces
 all 25 retail row addresses. Its state fallthrough, after-image entry and
 movement calculations remain unchanged; relative source-line spacing differs.
