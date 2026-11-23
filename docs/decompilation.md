@@ -1516,6 +1516,28 @@ are unchanged.
 guard. All fourteen retail row addresses match, preserving cancel priority,
 the menu-gated selection, HTML-list access and reset suppression. Relative
 source-line spacing remains different; native sections are unchanged.
+`Web_control::~Web_control` and `ResetWebNews` write each array delete with
+its pointer reset on one line: retail's rows at +0x2c and +0x1c cover the
+`__dla` call and the store. The destructor's last three deletes, and the reset's
+page-background delete and reset, are one-line guards (+0x58, +0x70 and +0x88;
++0x30). `ResetWebNews` also pairs the mask delete and reset (+0x58). All ten and
+fifteen retail row addresses match.
+`Web_control::DrawBack` nests the mask-presence test under the mode test (rows at
++0x10 and +0x20) and keeps the final packet send with its guard (+0x40). All
+eight retail row addresses match.
+`Web_control::SetWebLength` stores the page-height divisor in `Len` before the
+`Div` call: retail's rows at +0x30 and +0x5c split the divisor from the
+dividend, and retail's DWARF places `Len` in `$f2`, the divisor's register. It
+assigns `h` and `Temp` on one line (+0x78), and writes the short-page clamp,
+the break offset and both scroll positions as one-line guards and branches
+(+0x80, +0x148, +0x170 and +0x1a4). All nineteen retail row addresses match.
+`Web_control::MoveCur` and `WebMove` write their cancel resets, clamps and
+direction settings as one-line guards (for example `WebMove` at +0x10, +0x3c,
++0x60 and +0x74). `MoveCur` splits each scroll adjustment into a nested pair:
+retail has rows at the outer tests (+0x240, +0x274) and at the inner tests with
+their updates (+0x258, +0x28c). All twenty-six and twenty-seven retail row
+addresses match. Relative source-line spacing still differs in all six; only
+line-table sections change.
 `ResWindow_Control` repeats its state-15 check at line 1548. Its inferred
 `SetMailStatus` helper retains the saved-data pointer after `A_Point` is read.
 

@@ -117,25 +117,17 @@ Web_control::Web_control()
 Web_control::~Web_control()
 {
     if (kanji) {
-        delete[] kanji;
-        kanji = 0;
+        delete[] kanji; kanji = 0;
     }
 
     if (mask) {
         delete mask;
     }
 
-    if (PageBack) {
-        delete PageBack;
-    }
+    if (PageBack) { delete PageBack; }
 
-    if (WebMask) {
-        delete WebMask;
-    }
-
-    if (WebScrmask) {
-        delete WebScrmask;
-    }
+    if (WebMask) { delete WebMask; }
+    if (WebScrmask) { delete WebScrmask; }
 }
 
 void Web_control::AddHtmlList()
@@ -171,18 +163,13 @@ void Web_control::AddHtmlList()
 void Web_control::ResetWebNews()
 {
     if (kanji) {
-        delete[] kanji;
-        kanji = 0;
+        delete[] kanji; kanji = 0;
     }
 
-    if (PageBack) {
-        delete PageBack;
-        PageBack = 0;
-    }
+    if (PageBack) { delete PageBack; PageBack = 0; }
 
     if (mask) {
-        delete mask;
-        mask = 0;
+        delete mask; mask = 0;
     }
 
     Webmode = 0;
@@ -261,14 +248,14 @@ void Web_control::HtmlDataSet()
 
 void Web_control::DrawBack()
 {
-    if (Webmode == 3 && WebMask) {
-        WebMask->SendPacket();
-        WebScrmask->SendPacket();
+    if (Webmode == 3) {
+        if (WebMask) {
+            WebMask->SendPacket();
+            WebScrmask->SendPacket();
+        }
     }
 
-    if (mask) {
-        mask->SendPacket();
-    }
+    if (mask) { mask->SendPacket(); }
 }
 
 void Web_control::MoveCur()
@@ -277,11 +264,7 @@ void Web_control::MoveCur()
     int SW;
 
     SW = 0;
-    if (ccSys->pad[0].push & saveData->assignPADcancel) {
-        pushflg = 0;
-        pushcnt = 0;
-        RepeatCount = 30;
-    }
+    if (ccSys->pad[0].push & saveData->assignPADcancel) { pushflg = 0; pushcnt = 0; RepeatCount = 30; }
 
     if (KeyRepeat(0x1000)) {
         ccSeOn(6);
@@ -290,9 +273,7 @@ void Web_control::MoveCur()
         if (listNO < 0) {
             listNO = htmlnumber - 1;
             MinMax = listNO - Numremit + 1;
-            if (MinMax < 0) {
-                MinMax = 0;
-            }
+            if (MinMax < 0) { MinMax = 0; }
         }
     }
     else if (KeyRepeat(0x4000)) {
@@ -306,37 +287,24 @@ void Web_control::MoveCur()
     }
 
     Listremit = htmlnumber - (MinMax + Numremit);
-    if (shiftRemit < listNO - MinMax && SW == 1 && Listremit > 0) {
-        MinMax++;
+    if (shiftRemit < listNO - MinMax) {
+        if (SW == 1 && Listremit > 0) { MinMax++; }
     }
 
-    if (SW == 2 && MinMax > 0 && listNO - UpRemit < MinMax) {
-        MinMax--;
+    if (SW == 2 && MinMax > 0) {
+        if (listNO - UpRemit < MinMax) { MinMax--; }
     }
 }
 
 void Web_control::WebMove()
 {
-    if (ccSys->pad[0].push & saveData->assignPADcancel) {
-        pushflg = 0;
-        pushcnt = 0;
-    }
+    if (ccSys->pad[0].push & saveData->assignPADcancel) { pushflg = 0; pushcnt = 0; }
 
-    if (ccSys->pad[0].direct & 0x1000) {
-        pushflg = -1;
-    }
-    else if (ccSys->pad[0].direct & 0x4000) {
-        pushflg = 1;
-    }
+    if (ccSys->pad[0].direct & 0x1000) { pushflg = -1; }
+    else if (ccSys->pad[0].direct & 0x4000) { pushflg = 1; }
 
-    if (pushflg == -1 && !(ccSys->pad[0].direct & 0x1000)) {
-        pushflg = 0;
-        pushcnt = 0;
-    }
-    else if (pushflg == 1 && !(ccSys->pad[0].direct & 0x4000)) {
-        pushflg = 0;
-        pushcnt = 0;
-    }
+    if (pushflg == -1 && !(ccSys->pad[0].direct & 0x1000)) { pushflg = 0; pushcnt = 0; }
+    else if (pushflg == 1 && !(ccSys->pad[0].direct & 0x4000)) { pushflg = 0; pushcnt = 0; }
 
     if (pushflg == -1) {
         pushcnt++;
@@ -348,9 +316,7 @@ void Web_control::WebMove()
             Hi -= MovePoint;
         }
 
-        if (0 > Hi) {
-            Hi = 0;
-        }
+        if (0 > Hi) { Hi = 0; }
     }
 
     if (pushflg == 1) {
@@ -363,14 +329,10 @@ void Web_control::WebMove()
             Hi += MovePoint;
         }
 
-        if (Hi >= Html->hight - websize.hi) {
-            Hi = Html->hight - websize.hi;
-        }
+        if (Hi >= Html->hight - websize.hi) { Hi = Html->hight - websize.hi; }
     }
 
-    if (Html->hight <= websize.hi) {
-        Hi = 0;
-    }
+    if (Html->hight <= websize.hi) { Hi = 0; }
 }
 
 void Web_control::WriteList()
@@ -530,13 +492,10 @@ void Web_control::SetWebLength()
     int moveY;
 
     breakRemit = Len = 0.0f;
-    T = Div(MovePoint * (websize.hi / MovePoint), Html->hight / MovePoint * MovePoint);
-    h = scrweb.hi;
-
-    Temp = scrweb.hi * T;
-    if (Html->hight <= websize.hi) {
-        Temp = scrweb.hi;
-    }
+    Len = Html->hight / MovePoint * MovePoint;
+    T = Div(MovePoint * (websize.hi / MovePoint), Len);
+    h = scrweb.hi; Temp = scrweb.hi * T;
+    if (Html->hight <= websize.hi) { Temp = scrweb.hi; }
 
     WebScrmask->SetTexPos(0, 23, 1);
     WebScrmask->SetTexelSize(7, 7);
@@ -544,16 +503,10 @@ void Web_control::SetWebLength()
     x = scrweb.x - 1.0f;
     moveY = (Html->hight - websize.hi) / MovePoint;
     Len = (scrweb.hi - Temp) / moveY;
-    if (Hi) {
-        breakRemit = Hi / MovePoint;
-    }
+    if (Hi) { breakRemit = Hi / MovePoint; }
 
-    if (Hi && Hi >= Html->hight - websize.hi) {
-        y = scrweb.y + (scrweb.hi - Temp);
-    }
-    else {
-        y = scrweb.y + Len * breakRemit;
-    }
+    if (Hi && Hi >= Html->hight - websize.hi) { y = scrweb.y + (scrweb.hi - Temp); }
+    else { y = scrweb.y + Len * breakRemit; }
 
     WebScrmask->SetPos(x, y);
     WebScrmask->MakePacket(0, 1);
