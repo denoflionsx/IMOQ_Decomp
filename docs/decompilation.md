@@ -5442,6 +5442,15 @@ sections change; native sections, relocations, function attributes, and all
 other aggregate comparison metrics remain unchanged. Relative source-line
 spacing still differs.
 
+`ccShadowPacket::GetPacketList` reproduces all twenty-four retail row
+addresses when the next-node guard encloses a separate alpha-distance
+comparison. Combining them with `&&` omits the comparison's row at `+0xFC`.
+Keep the strict comparison, alpha promotion, list insertion and full-table
+fallback unchanged. `shadow.cpp` is compiled through `libcc3d.cpp`; all 158
+compiler-only functions remain exact. Only debug sections change; native
+sections, relocations and function attributes remain unchanged. Relative
+source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -1487,8 +1487,10 @@ ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
         return plistRoot;
     }
 
-    if (ptbl2->next && ptbl2->next->alpha - alpha > alpha - ptbl2->alpha) {
-        return ptbl2->next;
+    if (ptbl2->next) {
+        if (ptbl2->next->alpha - alpha > alpha - ptbl2->alpha) {
+            return ptbl2->next;
+        }
     }
 
     return ptbl2;
