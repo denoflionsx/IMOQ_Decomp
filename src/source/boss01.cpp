@@ -396,12 +396,12 @@ void ccBoss01::Think()
     }
 }
 
+#line 961
 void ccBoss01::PreDrawAnm()
 {
     if (actNum == 4 || actNum == 13) {
         m_anmw->frameSpd = 0x200;
     }
-
     ccBoss::PreDrawAnm();
 }
 

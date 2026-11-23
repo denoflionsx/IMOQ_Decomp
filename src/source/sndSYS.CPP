@@ -1021,6 +1021,7 @@ void ccSound::initBeforeLoad()
     sqReadyFlag = 0;
 }
 
+#line 1768
 void ccSound::initAfterLoad()
 {
     int i;
@@ -1028,6 +1029,7 @@ void ccSound::initAfterLoad()
     for (i = 0; i < 8; i++) {
         loopID[i] = -1;
     }
+
 }
 
 static int rpcInit2()
@@ -1396,22 +1398,28 @@ void ccSound::strSeInit(int code)
     }
 }
 
+#line 2360
 void ccSound::strSeEnd()
 {
     int i;
 
     for (i = 0; i < 4; i++) {
         if (loopNum[i][0] >= 0) {
+
             ccSeOffLoop(loopNum[i][1], loopNum[i][0]);
             loopNum[i][0] = -1;
             loopNum[i][1] = -1;
         }
     }
+
 }
 
+#line 2451
 void ccSndGetStatus()
 {
+
     ccSndCmd3(0x80C0, 0);
+
     mStatus = *(SND_STATUS*)sbuff2;
     sSt = mStatus;
 }

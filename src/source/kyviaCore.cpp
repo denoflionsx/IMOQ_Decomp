@@ -1456,9 +1456,12 @@ void kyviaCore::MoveSpline(float* point1, float* point2, float* point3, float* p
     pos[3] = 1.0f;
 }
 
+#line 2316
 void kyviaCore::SetEnterPos(float* Setpos)
 {
+
     sceVu0CopyVector(DiscPos, Setpos);
+
 }
 
 // Random target near DiscPos, then one of three offset patterns
@@ -1541,6 +1544,7 @@ void kyviaCore::SetSpPoint()
 }
 
 #line 2435
+#line 2435
 void kyviaCore::Slave()
 {
     for (int i = 0; i < 4; i++) {
@@ -1600,17 +1604,19 @@ void kyviaCore::StepGomoraList()
     }
 }
 
+#line 2497
 void kyviaCore::StepAllGomoraList()
 {
     kyviaGomora* slv;
     int i;
-
     slv = (kyviaGomora*)slaveCtrl[0];
+
     for (i = 0; i < 5; i++) {
         slv->ListStepUp(DeadCount);
         slv->KyviaStep++;
         slv++;
     }
+
 }
 
 // Returns how many slaves had not exited

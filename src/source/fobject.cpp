@@ -68,13 +68,16 @@ inline void SetDrawParam(ccDrawModelParam* p, float (*lw)[4], float t)
     p->prim = 0x2C;
 }
 
+#line 61
 FOBJECT::FOBJECT()
 {
     type = 1;
     clump = 0;
     anm = 0;
+
     pos[0] = pos[1] = pos[2] = 0.0f;
     rot[0] = rot[1] = rot[2] = 0.0f;
+
 }
 
 #line 71
@@ -105,6 +108,7 @@ void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, 
 }
 
 #line 114
+#line 114
 void FOBJECT::Draw(float*)
 {
     float len;
@@ -132,19 +136,25 @@ void FOBJECT::Draw(float*)
     }
 }
 
+#line 148
 FOBJECT2::FOBJECT2()
 {
     type = 0;
     flag = 0;
     clump = 0;
     anm = 0;
+
     model = 0;
+
     pos[0] = pos[1] = pos[2] = 0.0f;
     rot[0] = rot[1] = rot[2] = 0.0f;
+
 }
 
+#line 161
 FOBJECT2::~FOBJECT2()
 {
+
     if (model) {
         delete model;
     }
@@ -270,6 +280,7 @@ void FOBJECT2::HitEnable()
 }
 
 #line 320
+#line 320
 FCOVER::FCOVER()
 {
     type = 0;
@@ -278,17 +289,22 @@ FCOVER::FCOVER()
     model = 0;
 }
 
+#line 327
 FCOVER::~FCOVER()
 {
     if (model) {
         delete model;
     }
+
 }
 
+#line 336
 void FCOVER::SetPosition(int, int, int t, FIELD*, ccStream* ccs, char* name, float z)
 {
+
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF(name, 0));
     model->Duplicate(0x27);
+
     switch (t) {
     case 0:
         pos[0] = -300.0f;
@@ -310,6 +326,7 @@ void FCOVER::SetPosition(int, int, int t, FIELD*, ccStream* ccs, char* name, flo
 
     z = 2.5f;
     pos[2] = z;
+
 }
 
 void FCOVER::Draw(float* p)

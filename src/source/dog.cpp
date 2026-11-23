@@ -357,8 +357,10 @@ inline void EntryDog(int id)
     g_entCtrl->entryObject(&ep);
 }
 
+#line 468
 void ccSetDog()
 {
+
     if (game->area == 0) {
         switch (game->town) {
         case 1:
@@ -372,6 +374,7 @@ void ccSetDog()
     }
 }
 
+#line 487
 static void dogAction(ccChar* p)
 {
     ccDog* inu;
@@ -381,10 +384,12 @@ static void dogAction(ccChar* p)
     case 15:
         inu->actNum = 2;
         inu->actProcess = 0;
+
         break;
     case 14:
         inu->actNum = 1;
         inu->actProcess = 0;
+
         break;
     case 0:
         inu->actNum = 4;

@@ -243,8 +243,10 @@ void ccSpcChar::EquipWeapon()
     }
 }
 
+#line 933
 void ccSpcChar::DeleteWeaponCCS()
 {
+
     ccSpcManager.ChangeWeaponOldNewCcs(SpcListNum);
 }
 
@@ -375,6 +377,7 @@ void ccSpcChar::SetArmsEffectColor(int sid)
     _SetArmsEffectColor(c);
 }
 
+#line 1259
 void ccSpcChar::_SetArmsEffectColor(int c)
 {
     switch (((ccSpcParam*)personality)->job) {
@@ -386,12 +389,15 @@ void ccSpcChar::_SetArmsEffectColor(int c)
     case 2:
     case 4:
     case 5:
+
         weaponEffR->color = c;
         break;
     case 3:
+
         weaponEffL->color = c;
         break;
     default:
+
         ccHalt();
         break;
     }
@@ -502,6 +508,7 @@ float ccSpcChar::DistanceToTarget(ccChar* tt)
 }
 
 #line 1467
+#line 1467
 int ccSpcChar::CheckBootStatus()
 {
     return ccSpcManager.registry[SpcListNum].bootParam;
@@ -535,11 +542,14 @@ void ccSpcChar::SetBootStatus(int cmd)
     }
 }
 
+#line 1517
 void ccSpcChar::RequestChatCmd(int cmd, ccChar* tp, int sid)
 {
+
     if (ai) { ai->RequestChatCmd(cmd, tp, sid); }
 }
 
+#line 1530
 #line 1530
 void ccSpcChar::TransferIn()
 {
@@ -575,8 +585,10 @@ void ccSpcChar::TransferOut()
     }
 }
 
+#line 1581
 void ccSpcChar::ManualModeAI(int ev)
 {
+
     if (ev == 1 && checkPartyAnnihilation() == 0) {
         if (condition.dead) {
             condition.dead = 0;
@@ -747,6 +759,7 @@ int ccSpcChar::HitCheck(float* movePos)
     return result;
 }
 
+#line 1856
 #line 1856
 int ccSpcChar::CheckSpRegeneSpeed()
 {
@@ -1093,10 +1106,10 @@ void ccSPC::ChangeWeaponOldNewCcs(int listNum)
     rp->weaponNew = 0;
 }
 
+#line 2568
 void ccSPC::ClearReserveWeapon(int listNum)
 {
     ccSPCRegistry* rp = &registry[listNum];
-
     rp->reserveWeapon = -1;
     rp->oldWeapon = -1;
     rp->weaponNew = 0;
@@ -1221,6 +1234,7 @@ void ccSPC::Reboot()
     SetParty();
 }
 
+#line 2771
 #line 2771
 void ccSPC::DeleteNoPartyMember()
 {
@@ -1374,23 +1388,30 @@ void ccThSpcDelete(void* data)
     for (i = 0; i < 5; i++) ccSpcManager.registry[i].bootParam = 0;
 }
 
+#line 3280
 void rebootSpcManager()
 {
+
     spcMotherFlag = 1;
     ccSpcManager.Reboot();
     spcMotherFlag = 0;
 }
 
+#line 3289
 void ccSpcSleep()
 {
+
     ccSpcManager.Sleep();
 }
 
+#line 3296
 void ccSpcWakeup()
 {
+
     ccSpcManager.Wakeup();
 }
 
+#line 3304
 #line 3304
 void ccSpcConditionEffectON()
 {
@@ -1626,8 +1647,10 @@ void ccAddRequestFileListEquip(int spcID)
     }
 }
 
+#line 3760
 void ccMakeModelName(char* name, char* file, int cmd)
 {
+
     ccMakeName("MDL_", name, file, cmd);
 }
 
@@ -1645,6 +1668,7 @@ void ccMakeName(char* header, char* name, char* file, int cmd)
     }
 }
 
+#line 3798
 #line 3798
 int ccSpcRegistryNum()
 {
@@ -1720,6 +1744,7 @@ void ccSpcShoutOperationName()
     }
 }
 
+#line 3928
 void ccSpcSetOperation()
 {
     switch (saveData->tactics) {
@@ -1727,13 +1752,16 @@ void ccSpcSetOperation()
         partyStrategy = 3;
         break;
     case 9:
+
         partyStrategy = 2;
         break;
     case 8:
+
         partyStrategy = 1;
         break;
     case 7:
     default:
+
         partyStrategy = 0;
         break;
     }

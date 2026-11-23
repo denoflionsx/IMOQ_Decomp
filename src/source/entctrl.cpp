@@ -132,6 +132,7 @@ unsigned char ccCheckFountain()
     return 0;
 }
 
+#line 271
 int ccCheckObjectSize(ccChar* tptr)
 {
     ccEntryObj* tobj;
@@ -141,6 +142,7 @@ int ccCheckObjectSize(ccChar* tptr)
 
     tobj = (ccEntryObj*)tptr;
     ep = &tobj->entParam;
+
     switch (ep->type) {
     case 0:
         entT = &enemyTbl[ep->id].entry;
@@ -155,7 +157,6 @@ int ccCheckObjectSize(ccChar* tptr)
         esize = entT->esize;
         break;
     }
-
     return esize;
 }
 
@@ -169,6 +170,7 @@ void ccEntryParamClear(ccEntryParam* p)
 }
 
 #line 320
+#line 320
 void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src)
 {
     memcpy(dst, src, sizeof(ccEntryParam));
@@ -180,12 +182,14 @@ static int DroppedGameArea()
     return game->GetArea();
 }
 
+#line 393
 int ccCheckMiddleBoss(int lid)
 {
     ccCharBaseParam* bp;
 
     bp = &enemyTbl[lid].param.base;
     if (bp->type == 0x40) {
+
         return bp->gold;
     }
 
@@ -210,6 +214,7 @@ void ccGetEnemyRace(int id, int* race, int* raceId)
     }
 }
 
+#line 439
 #line 439
 unsigned char ccCheckDrainEnemy(int id)
 {
@@ -249,6 +254,7 @@ int ccGetDrainId(int id)
     return drainId;
 }
 
+#line 498
 void ccClearConditionAllEnemy()
 {
     ccEnemy* lene;
@@ -256,10 +262,11 @@ void ccClearConditionAllEnemy()
 
     lene = (ccEnemy*)g_entCtrl->enHead;
     for (i = 0; i < g_entCtrl->enNum; i++) {
+
         if (lene->objFlag == 1 && !lene->freezeFlag) {
+
             lene->clearConditionEnemy();
         }
-
         lene = (ccEnemy*)lene->next;
     }
 }
@@ -275,23 +282,23 @@ void ccGetNameBossAnm(char* sp, char* dp)
     strcpy(dp, cp);
 }
 
+#line 627
 unsigned char ccCheckNameExtObject(const char* name)
 {
     ccChunkName cname;
     char* cp;
 
     strcpy(cname, name);
+
     cp = strchr(cname, '_');
     if (cp) {
         while (*cp) {
             *cp++ = 0;
         }
     }
-
     if (strcmp(cname, "EXT") == 0) {
         return 1;
     }
-
     return 0;
 }
 
@@ -317,6 +324,7 @@ void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump)
     }
 }
 
+#line 722
 #line 722
 void ccInitRegisterAll()
 {
@@ -1125,8 +1133,10 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
     return entryObject(ep, objNum);
 }
 
+#line 2516
 void ccEntryCtrl::deleteAllObject()
 {
+
     deleteAllEnemy();
     deleteAllMagicCircle();
     deleteAllGimmick();
@@ -1282,18 +1292,20 @@ void ccEntryCtrl::routineEnemy()
     }
 }
 
+#line 2866
 void ccEntryCtrl::deleteAllEnemy()
 {
     ccEntryObj* len;
     ccEntryObj* lenNext;
     int i;
     int j;
-
     len = enHead;
     j = enNum;
     for (i = 0; i < j; i++) {
         lenNext = len->next;
+
         deleteEnemy(len);
+
         len = lenNext;
     }
 }
@@ -1478,6 +1490,7 @@ void ccEntryCtrl::routineGimmick()
     }
 }
 
+#line 3260
 #line 3260
 void ccEntryCtrl::deleteAllGimmick()
 {
@@ -1841,19 +1854,22 @@ end:
     }
 }
 
+#line 4546
 void ccThDrainEnemyDelete(void* t)
 {
     ccDispDrainEnemy* wk;
 
     wk = (ccDispDrainEnemy*)t;
+
     delete wk->anm1;
     delete wk->cmp1;
+
     if (wk->eflag) {
         delete wk->anm2;
         delete wk->cmp2;
     }
-
     delete wk->anmd;
     delete wk->cmpd;
+
     delete wk;
 }

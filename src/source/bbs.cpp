@@ -157,6 +157,7 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     m_initialized = 1;
 }
 
+#line 239
 void ccThBBSCtrl::Release()
 {
     int i;
@@ -164,6 +165,7 @@ void ccThBBSCtrl::Release()
     if (m_initialized) {
         delete m_maskBbs; m_maskBbs = 0;
         delete m_lpLayer; m_lpLayer = 0;
+
         for (i = 0; i < m_thNum; i++) {
             delete m_ThreadTbl[i];
             m_ThreadTbl[i] = 0;
@@ -186,6 +188,7 @@ void ccThBBSCtrl::Release()
     }
 
     m_scrollMark.m_setMask = 0;
+
     m_initialized = 0;
 }
 
@@ -209,15 +212,16 @@ void ccThBBSCtrl::_CreateReadTable()
     }
 }
 
+#line 322
 ccBBSThreadList* ccThBBSCtrl::CheckThreadData()
 {
     if (SaveOf()->parodyFlag) {
         return bbsThreadTblP;
     }
-
     return bbsThreadTbl;
 }
 
+#line 327
 int ccThBBSCtrl::CheckNewMessage()
 {
     ccBBSThreadList* thList;
@@ -225,6 +229,7 @@ int ccThBBSCtrl::CheckNewMessage()
     int k;
 
     thList = CheckThreadData();
+
     for (i = 0; i < 63; i++) {
         for (k = 0; k < thList[i].msgNum; k++) {
             if (saveData->bbsList[i][k] == 1)
@@ -574,6 +579,7 @@ void ccThBBSCtrl::DrawThreadPage()
     }
 }
 
+#line 765
 #line 765
 void ccThBBSCtrl::InitMessagePage()
 {
@@ -962,6 +968,7 @@ ccBBSMsgObj::ccBBSMsgObj()
 
 ccBBSMsgObj::~ccBBSMsgObj()
 {
+
     delete[] m_lpTransName;
 }
 

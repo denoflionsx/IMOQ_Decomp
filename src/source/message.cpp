@@ -276,16 +276,17 @@ void ccMessage::Disp()
     window->SendPacket();
 }
 
+#line 312
 void ccMessage::Close()
 {
     if (windowStatus == 1 || windowStatus == 2) {
         mode = 7;
         windowStatus = 4;
     }
-
     kanjiStatus = 4;
 }
 
+#line 324
 #line 324
 void ccMessage::CloseInstant()
 {
@@ -467,6 +468,7 @@ static const ccEvMsgData errorData = {
     "#R\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1#W",
 };
 
+#line 532
 void ccMessage::Open(ccEvMsgData* m, char* n, int grp, int msgnum)
 {
     if (!m || !m->str) {
@@ -481,16 +483,22 @@ void ccMessage::Open(ccEvMsgData* m, char* n, int grp, int msgnum)
 
     mode = 7;
     type = 5;
+
     windowStatus = 1;
     windowAlpha = 0;
+
     kanjiStatus = 1;
     kanjiAlpha = 0;
+
     waitCnt = 10;
     waitCloseCnt = 0;
+
     SetMsg(m, n);
+
     SetDispPos(39.0f, 328.0f);
 }
 
+#line 564
 void ccMessage::Change(ccEvMsgData* m, char* n, int grp, int msgnum)
 {
     if (!m || !m->str) {
@@ -505,15 +513,19 @@ void ccMessage::Change(ccEvMsgData* m, char* n, int grp, int msgnum)
 
     if (type != 5 || windowStatus != 2) {
         type = 5;
+
         windowStatus = 1;
         windowAlpha = -24;
     }
 
     kanjiStatus = 1;
     kanjiAlpha = -24;
+
     waitCnt = 10;
     waitCloseCnt = 0;
+
     SetMsg(m, n);
+
     SetDispPos(39.0f, 328.0f);
 }
 
@@ -631,6 +643,7 @@ int ccMessage::Check(int chk)
 }
 
 #line 727
+#line 727
 void ccMessage::DispMsg(ccMsgData* m, char* n)
 {
     if (mode != 9) {
@@ -674,20 +687,24 @@ void ccMessage::SetInfo(char** mc)
     }
 }
 
+#line 773
 void ccMessage::OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum)
 {
     char* mc[4];
-
     mc[0] = m0;
     mc[1] = m1;
     mc[2] = m2;
     mc[3] = m3;
+
     mode = 7;
     type = 6;
+
     windowStatus = 1;
     windowAlpha = 0;
+
     kanjiStatus = 1;
     kanjiAlpha = 0;
+
     grpNum = grp;
     msgNum = msgnum;
     if (grp != -1) {
@@ -696,26 +713,30 @@ void ccMessage::OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int ms
 
     waitCnt = 10;
     waitCloseCnt = 0;
+
     SetInfo(mc);
     SetDispPos(39.0f, 240.0f);
 }
 
+#line 806
 void ccMessage::ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum)
 {
     char* mc[4];
-
     mc[0] = m0;
     mc[1] = m1;
     mc[2] = m2;
     mc[3] = m3;
+
     if (type != 6 || (windowStatus != 1 && windowStatus != 2)) {
         type = 6;
+
         windowStatus = 1;
         windowAlpha = -24;
     }
 
     kanjiStatus = 1;
     kanjiAlpha = -24;
+
     grpNum = grp;
     msgNum = msgnum;
     if (grp != -1) {
@@ -724,6 +745,7 @@ void ccMessage::ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int 
 
     waitCnt = 10;
     waitCloseCnt = 0;
+
     SetInfo(mc);
     SetDispPos(39.0f, 240.0f);
 }
@@ -844,6 +866,7 @@ void ccChatMsg::Disp(int t)
     window->SendPacket();
 }
 
+#line 956
 void ccChatMsg::CheckScope()
 {
     int ymin;
@@ -857,6 +880,7 @@ void ccChatMsg::CheckScope()
 
     ymin = 9999;
     ymax = -9999;
+
     for (i = 0; i < 4; i++) {
         if (cf[i] > 0) {
             y0 = scope[i][1];
@@ -879,11 +903,9 @@ void ccChatMsg::CheckScope()
 
                 scope[i][1] = y0;
             }
-
             if (y0 < ymin) {
                 ymin = y0;
             }
-
             if (ymax < y1) {
                 ymax = y1;
             }
@@ -923,6 +945,7 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
     return ret;
 }
 
+#line 1045
 #line 1045
 void ccChatMsg::CloseChat()
 {

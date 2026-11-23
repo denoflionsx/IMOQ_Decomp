@@ -93,8 +93,10 @@ int ccDfComp::Main()
     return 1;
 }
 
+#line 154
 void ccDfComp::Clear()
 {
+
     m_n0 = 0;
     m_n1 = 0;
     m_n2 = 0;
@@ -136,7 +138,10 @@ void ccDfComp::Init()
     }
 }
 
+#line 205
 void ccDfComp::Delete()
 {
+
     delete m_dfInfo;
+
 }

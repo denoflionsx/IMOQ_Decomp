@@ -31,8 +31,10 @@ ccLattice::ccLattice(int n, int c)
     Init(n, c);
 }
 
+#line 97
 ccLattice::~ccLattice()
 {
+
     if (packetTop) { delete packetTop; }
 }
 
@@ -66,16 +68,19 @@ void ccLattice::Init(int n, int c)
     }
 }
 
+#line 160
 void ccLattice::ClearCnt()
 {
     int i;
 
     if (cFlag == 1) {
+
         for (i = 0; i < maxX; i++) {
             vertex[i].cnt = 0;
         }
 
         cFlag = 0;
+
         tail = head;
     }
 }
@@ -217,8 +222,10 @@ void ccLattice::SendPacket()
     flip = (flip + 1) & 1;
 }
 
+#line 371
 void ccLattice::SetPos(float* pos, int number)
 {
+
     sceVu0CopyVector(vertex[head].pos[number], pos);
     if (nFlag) { sceVu0CopyVector(vertex[tail].pos[number], pos); }
 }

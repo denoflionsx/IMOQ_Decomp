@@ -102,11 +102,13 @@ EVENTAREA02::EVENTAREA02()
     }
 }
 
+#line 141
 EVENTAREA02::~EVENTAREA02()
 {
     int i;
 
     delete revAnm;
+
     for (i = 0; i < 6; i++) {
         delete LensFlare[i];
     }
@@ -371,6 +373,7 @@ void EVENTAREA02::DrawObj2()
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
 
+#line 487
 #line 487
 void EVENTAREA02::DrawFloor()
 {

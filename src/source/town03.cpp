@@ -552,17 +552,21 @@ void ROOTTOWN03::DrawObj2()
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
 
+#line 680
 void ROOTTOWN03::DrawFloor()
 {
+
     floorTexGrp->LockBlt();
     modelArray[0]->Draw();
     modelArray[1]->Draw();
     modelArray[2]->Draw();
     modelArray[3]->Draw();
+
     modelArray[4]->Draw();
     modelArray[5]->Draw();
     modelArray[6]->Draw();
     modelArray[7]->Draw();
+
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }

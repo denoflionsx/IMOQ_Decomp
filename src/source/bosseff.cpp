@@ -312,9 +312,11 @@ ccBossEffManager::ccBossEffManager()
     Init();
 }
 
+#line 1182
 ccBossEffManager::~ccBossEffManager()
 {
     Release();
+
     delete m_cinema;
 }
 
@@ -379,6 +381,7 @@ void ccBossEffManager::OffCinemaMode()
     }
 }
 
+#line 1253
 #line 1253
 void ccBossEffManager::Release()
 {
@@ -991,6 +994,7 @@ void ccBossEffIceMissile::Draw()
     }
 }
 
+#line 2102
 void ccBossEffIceMissile::Spline()
 {
     float b1;
@@ -1000,16 +1004,19 @@ void ccBossEffIceMissile::Spline()
     float T;
 
     T = 1.0f - t;
+
     b1 = T * (T * T);
     b2 = t * (3.0f * T * T);
     b3 = t * (3.0f * T * t);
     b4 = t * (t * t);
+
     Pos[0] = Vec1[0] * b1 + Vec2[0] * b2 + Vec3[0] * b3 + Vec4[0] * b4;
     Pos[1] = Vec1[1] * b1 + Vec2[1] * b2 + Vec3[1] * b3 + Vec4[1] * b4;
     Pos[2] = Vec1[2] * b1 + Vec2[2] * b2 + Vec3[2] * b3 + Vec4[2] * b4;
     Pos[3] = 1.0f;
 }
 
+#line 2139
 #line 2139
 ccBossEffLightningMissile::~ccBossEffLightningMissile()
 {
@@ -1168,6 +1175,7 @@ void ccBossEffLightningMissile::Draw()
     t += Tpoint;
 }
 
+#line 2322
 void ccBossEffLightningMissile::Spline()
 {
     float b1;
@@ -1177,10 +1185,12 @@ void ccBossEffLightningMissile::Spline()
     float T;
 
     T = 1.0f - t;
+
     b1 = T * (T * T);
     b2 = t * (3.0f * T * T);
     b3 = t * (3.0f * T * t);
     b4 = t * (t * t);
+
     Pos[0] = Vec1[0] * b1 + Vec2[0] * b2 + Vec3[0] * b3 + Vec4[0] * b4;
     Pos[1] = Vec1[1] * b1 + Vec2[1] * b2 + Vec3[1] * b3 + Vec4[1] * b4;
     Pos[2] = Vec1[2] * b1 + Vec2[2] * b2 + Vec3[2] * b3 + Vec4[2] * b4;
@@ -1217,6 +1227,7 @@ ccBossEffExplode::ccBossEffExplode(float* p)
     ccEnemyEffDust(pos, 10, 5.0f);
 }
 
+#line 2392
 #line 2392
 ccBossEffExplode::~ccBossEffExplode()
 {
@@ -1440,6 +1451,7 @@ void ccBossEffBlazeMissile::Draw()
     t += Tpoint;
 }
 
+#line 2671
 void ccBossEffBlazeMissile::Spline()
 {
     float b1;
@@ -1449,10 +1461,12 @@ void ccBossEffBlazeMissile::Spline()
     float T;
 
     T = 1.0f - t;
+
     b1 = T * (T * T);
     b2 = t * (3.0f * T * T);
     b3 = t * (3.0f * T * t);
     b4 = t * (t * t);
+
     Pos[0] = Vec1[0] * b1 + Vec2[0] * b2 + Vec3[0] * b3 + Vec4[0] * b4;
     Pos[1] = Vec1[1] * b1 + Vec2[1] * b2 + Vec3[1] * b3 + Vec4[1] * b4;
     Pos[2] = Vec1[2] * b1 + Vec2[2] * b2 + Vec3[2] * b3 + Vec4[2] * b4;
@@ -1700,6 +1714,7 @@ void ccBossEffMeteoriteMissile::Draw()
     m_bEnabled = 0;
 }
 
+#line 3010
 void ccBossEffMeteoriteMissile::Spline(float* Pos, float* Vec1, float* Vec2, float* Vec3, float* Vec4, float t)
 {
     float b1;
@@ -1709,21 +1724,26 @@ void ccBossEffMeteoriteMissile::Spline(float* Pos, float* Vec1, float* Vec2, flo
     float T;
 
     T = 1.0f - t;
+
     b1 = T * (T * T);
     b2 = t * (3.0f * T * T);
     b3 = t * (3.0f * T * t);
     b4 = t * (t * t);
+
     Pos[0] = Vec1[0] * b1 + Vec2[0] * b2 + Vec3[0] * b3 + Vec4[0] * b4;
     Pos[1] = Vec1[1] * b1 + Vec2[1] * b2 + Vec3[1] * b3 + Vec4[1] * b4;
     Pos[2] = Vec1[2] * b1 + Vec2[2] * b2 + Vec3[2] * b3 + Vec4[2] * b4;
     Pos[3] = 1.0f;
 }
 
+#line 3045
 ccBossEffThunderbolt::~ccBossEffThunderbolt()
 {
+
     delete EffCmp;
     delete[] BreakPoint;
     delete[] Spot;
+
 }
 
 ccBossEffThunderbolt::ccBossEffThunderbolt(float* vec, int SetTime, int Ran, short num, ThunderData* dat)
@@ -1988,10 +2008,13 @@ ccBossEffLight::ccBossEffLight(float* vec, int setmode, int settime, int setdela
     m_bEnabled = 1;
 }
 
+#line 3449
 ccBossEffLight::~ccBossEffLight()
 {
+
     cc3d->DelLightGrp(light);
     delete light;
+
     if (light2) {
         cc3d->lightGrp.DelGrp(light2);
         delete light2;
@@ -2001,6 +2024,7 @@ ccBossEffLight::~ccBossEffLight()
         cc3d->lightGrp.DelGrp(light3);
         delete light3;
     }
+
 }
 
 void ccBossEffLight::Draw()
@@ -2566,6 +2590,7 @@ void ccBossEffMagicalBall::SetSpPoint()
 }
 
 #line 4166
+#line 4166
 void ccBossEffMagicalBall::Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time)
 {
     float b1;
@@ -3055,10 +3080,13 @@ void ccBossEffDead::Draw()
     }
 }
 
+#line 4776
 ccBossEffCinemaFade::ccBossEffCinemaFade(CinemaDataSet* Data)
 {
+
     Clear();
     Init(Data);
+
     m_name = new ccMask(128, 0);
     m_name->layer = m_layer;
     m_texTransparency = 0.0f;
@@ -3131,6 +3159,7 @@ void ccBossEffCinemaFade::CinemaOn(int skillID)
 }
 
 #line 4827
+#line 4827
 void ccBossEffCinemaFade::CinemaOff()
 {
     CineMode = 4;
@@ -3176,10 +3205,12 @@ void ccBossEffCinemaFade::Clear()
     CinemaHight = 0;
 }
 
+#line 4893
 ccBossEffCinemaFade::~ccBossEffCinemaFade()
 {
     if (m_layer) delete m_layer; if (scfade) delete[] scfade;
     Clear();
+
     delete m_name;
 }
 
@@ -3319,6 +3350,7 @@ void ccBossEffCinemaFade::Draw()
 }
 
 #line 5291
+#line 5291
 ccBossEffWaveShock::~ccBossEffWaveShock()
 {
     delete anm;
@@ -3331,9 +3363,12 @@ void ccBossEffWaveShock::Draw()
 
     s[0] = s[1] = s[2] = 5.0f * scale;
     s[3] = 1.0f;
+
     ret = anm->AnimateForward();
     anm->SetMatrix_PosRotZYXScale(pos, dirc, s);
+
     anm->Draw();
+
     if (ret) { m_bEnabled = 0; }
 }
 
@@ -3706,19 +3741,22 @@ void ccBossEffMeteo2::Init(float* sp, float* ep, float v, ccBossEffMeteoCB cbFun
     m_rotLight = 0.0f;
 }
 
+#line 5894
 void ccBossEffMeteo2::Draw()
 {
     sceVu0FMATRIX mat;
     ccAnm* anm;
     int anmEnd;
-
     sceVu0UnitMatrix(mat);
+
     sceVu0RotMatrixY(mat, mat, m_rotLight);
     sceVu0RotMatrixZ(mat, mat, 1.5707964f);
     sceVu0RotMatrixY(mat, mat, m_dirc[1]);
     sceVu0RotMatrixZ(mat, mat, m_dirc[2]);
     sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+
     sceVu0TransMatrix(mat, mat, m_pos);
+
     anm = m_anmFire;
     anmEnd = anm->AnimateForward();
     SetFrameMatrix(anm, mat);
@@ -3727,9 +3765,9 @@ void ccBossEffMeteo2::Draw()
 
     SetFrameMatrix(m_cmpLight, mat);
     m_cmpLight->Draw();
+
     m_rotLight += 0.10471976f;
     if (m_rotLight < -3.1415927f) m_rotLight += 6.2831855f;
-
     if (m_rotLight > 3.1415927f) m_rotLight -= 6.2831855f;
 }
 
@@ -3789,6 +3827,7 @@ ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
     m_bEnabled = 1;
 }
 
+#line 5989
 #line 5989
 ccBossEffIceBreak::~ccBossEffIceBreak()
 {
@@ -4558,8 +4597,10 @@ void ccBossEffAutoSamonRing::Draw()
     sceVu0FVECTOR s;
 
     s[0] = s[1] = s[2] = m_scaleSpd; s[3] = 1.0f;
+
     m_ring->BurstScale(s);
     m_ring->Draw();
+
     if (!m_ring->m_bEnabled) {
         m_bEnabled = 0;
         delete m_ring;
@@ -7740,11 +7781,12 @@ void ccBossEffTransEffect::Draw()
     m_actCount++;
 }
 
+#line 11759
 int ccBossEffEruptionCreate(float* pos, short tex, float, float)
 {
     ccBossEffEruption* eruption;
-
     eruption = new ccBossEffEruption(pos, tex);
+
     return RegisterBossEff(eruption);
 }
 
@@ -7760,46 +7802,56 @@ int ccBossEffThunderCreate(float* pos)
     return -1;
 }
 
+#line 11832
 int ccBossEffSamonRingCreate(float* pos, float* rot, float* scale, int mode)
 {
-    ccEffSamonRing* p = new ccEffSamonRing(pos, rot, scale, mode);
 
+    ccEffSamonRing* p = new ccEffSamonRing(pos, rot, scale, mode);
     return RegisterBossEff(p);
 }
 
+#line 11849
 int ccBossEffIceMissileCreate(sceVu0FVECTOR* Bdata, int flg, ccBossEffMissileCB cbFunc, ccBossCam* Cam)
 {
-    ccBossEffIceMissile* p = new ccBossEffIceMissile(Bdata, flg, cbFunc, Cam);
 
+    ccBossEffIceMissile* p = new ccBossEffIceMissile(Bdata, flg, cbFunc, Cam);
     return RegisterBossEff(p);
+
 }
 
+#line 11860
 int ccBossEffLightningMissileCreate(sceVu0FVECTOR* Bdata, int flg, ccBossEffMissileCB cbFunc, ccBossCam* Cam)
 {
-    ccBossEffLightningMissile* p = new ccBossEffLightningMissile(Bdata, flg, cbFunc, Cam);
 
+    ccBossEffLightningMissile* p = new ccBossEffLightningMissile(Bdata, flg, cbFunc, Cam);
     return RegisterBossEff(p);
+
 }
 
+#line 11872
 int ccBossEffBlazeMissileCreate(sceVu0FVECTOR* Bdata, int flg, ccBossEffMissileCB cbFunc, ccBossCam* Cam)
 {
-    ccBossEffBlazeMissile* p = new ccBossEffBlazeMissile(Bdata, flg, cbFunc, Cam);
 
+    ccBossEffBlazeMissile* p = new ccBossEffBlazeMissile(Bdata, flg, cbFunc, Cam);
     return RegisterBossEff(p);
+
 }
 
+#line 11888
 int ccBossEffMeteoriteMissileCreate(sceVu0FVECTOR* Bdata, float ren, int IN, int OUT, ccBossEffMeteoriteCB cbFunc, ccBossCam* Cam)
 {
-    ccBossEffMeteoriteMissile* p = new ccBossEffMeteoriteMissile(Bdata, ren, IN, OUT, cbFunc, Cam);
 
+    ccBossEffMeteoriteMissile* p = new ccBossEffMeteoriteMissile(Bdata, ren, IN, OUT, cbFunc, Cam);
     return RegisterBossEff(p);
+
 }
 
+#line 11900
 int ccBossEffThunderboltCreate(float* vec, int time, int ran, short num, ThunderData* dat)
 {
     ccBossEffThunderbolt* p = new ccBossEffThunderbolt(vec, time, ran, num, dat);
-
     return RegisterBossEff(p);
+
 }
 
 int HellSpecialExpressCreate(float* pos, HeDataSet* func)
@@ -7821,11 +7873,14 @@ inline ccBossEffWaveShock::ccBossEffWaveShock(float* p, float s)
     RegisterBossEff(new ccBossEffEruption(pos, 158));
 }
 
+#line 11927
 int ccBossEffWaveShockCreate(float* pos, float* dirc, float scale)
 {
+
     ccSeOn3DNote(36, pos, 60);
     ccSeOn3DNote(68, pos, 60);
     ccSeOn3DNote(56, pos, 60);
+
     return RegisterBossEff(new ccBossEffWaveShock(pos, scale));
 }
 
@@ -7935,6 +7990,7 @@ int ccBossEffMagicSquareCreate(float* pos, int Mode)
 }
 
 #line 12062
+#line 12062
 int ccBossEffExplodeCreate(float* pos)
 {
     return RegisterBossEff(new ccBossEffExplode(pos));
@@ -7971,16 +8027,21 @@ int ccBossEffLightCreate(float* vec, int mode, int time, int delay)
     return RegisterBossEff(new ccBossEffLight(vec, mode, time, delay));
 }
 
+#line 12197
 int ccBossEffMagicalBallCreate(float ren, float* pos, ccBossBlur* blur, ccBossEffMissileCB cbFunc)
 {
+
     return RegisterBossEff(new ccBossEffMagicalBall(ren, pos, blur, cbFunc));
 }
 
+#line 12207
 int ccBossEffDeadCreate(float* pos, float* ran, int time)
 {
+
     return RegisterBossEff(new ccBossEffDead(pos, ran, time));
 }
 
+#line 12222
 #line 12222
 int ccBossEffRockTowerCreate(float* pos, int num)
 {
@@ -7993,11 +8054,14 @@ int ccBossEffForceGeneratorCreate(float* pos, float* dirc, float velocity, float
     return RegisterBossEff(new ccBossEffBrightMagicSquare(pos, dirc, velocity, genR, outR, num, life, type));
 }
 
+#line 12257
 int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int type)
 {
     return RegisterBossEff(new ccBossEffAutoSamonRing(pos, dirc, param, type));
+
 }
 
+#line 12284
 #line 12284
 int ccBossEffFinalPhotonFlashCreate(float* pos)
 {
@@ -8128,11 +8192,11 @@ int ccBossEffRefrectionLaserCreate(float* sp, float* ep, ccChar** tp, int tpNum,
     return RegisterBossEff(new ccBossEffRefrectionLaser(sp, ep, tp, tpNum, func));
 }
 
+#line 12567
 int ccBossEffTransEffectCreate(float* pos)
 {
     ccParticleGenerator* gp;
     ccParticleGenerator* gp2;
-
     gp2 = new ccParticleGenerator(g_transEffGen, g_transEffFF, 0, 0, 0);
     if (gp2) {
         sceVu0CopyVector(gp2->pos, pos);
@@ -8146,7 +8210,6 @@ int ccBossEffTransEffectCreate(float* pos)
         gp2->pTexMod = 114;
         startParticleGenerator(gp2);
     }
-
     if (gp) {
         sceVu0CopyVector(gp->pos, pos);
         gp->pTexMod = 31;
@@ -8154,8 +8217,10 @@ int ccBossEffTransEffectCreate(float* pos)
     }
 
     return -1;
+
 }
 
+#line 12595
 #line 12595
 int ccBossEffPhantomCreate(float* pos, float dirc)
 {

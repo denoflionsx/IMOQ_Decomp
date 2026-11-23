@@ -372,13 +372,12 @@ static int isAudioOK()
     return isWithAudio ? audioDecIsPreset(audioDec) : 1;
 }
 
+#line 421
 static void WakeThread(ccTscb*)
 {
     for (;;) {
         if (defMainTh) { ResumeThread(defMainTh); }
-
         if (videoDecTh) { ResumeThread(videoDecTh); }
-
         ccBreathThread(1);
     }
 }
@@ -464,15 +463,16 @@ static void termAll()
 }
 
 #line 649
+#line 649
 void proceedAudio()
 {
     audioDecSendToIOP(audioDec);
 }
 
+#line 665
 void voBufCreate(VoBuf* f, int size)
 {
     int i;
-
     f->data = (VoData*)UncAddr(DmaAddr(ccMemalign(0x80, size * sizeof(VoData))));
     f->tag = (VoTag*)ccMemalign(0x80, size * sizeof(VoTag));
     f->size = size;
@@ -483,6 +483,7 @@ void voBufCreate(VoBuf* f, int size)
     }
 }
 
+#line 678
 #line 678
 void voBufDelete(VoBuf* f)
 {
@@ -645,15 +646,18 @@ int handler_endimage(int)
     return 0;
 }
 
+#line 948
 void startDisplay(int waitEven)
 {
     while (sceGsSyncV(0) == waitEven) {
+
     }
 
     isCountVblank = 1;
     vblankCount = 0;
 }
 
+#line 963
 #line 963
 void endDisplay()
 {
@@ -1367,6 +1371,7 @@ int videoDecPutTs(VideoDec* vd, slong pts_val, slong dts_val, unsigned char* sta
     return viBufPutTs(&videoDec->vibuf, &ts);
 }
 
+#line 2161
 int videoDecFlush(VideoDec* vd)
 {
     unsigned char* pd0;
@@ -1377,17 +1382,21 @@ int videoDecFlush(VideoDec* vd)
     int d0;
     int d1;
     int len;
-
     viBufBeginPut(&vd->vibuf, &pd0, &d0, &pd1, &d1);
+
     if (d0 + d1 < 4) {
         return 0;
     }
 
     pd0Unc = (unsigned char*)UncAddr(DmaAddr(pd0));
     pd1Unc = (unsigned char*)UncAddr(DmaAddr(pd1));
+
     len = cpy2area(pd0Unc, d0, pd1Unc, d1, seq_end_code, 4, 0, 0);
+
     videoDecEndPut(videoDec, len);
+
     viBufFlush(&vd->vibuf);
+
     if (vd->state == 0) {
         vd->state = 2;
     }
@@ -1395,9 +1404,11 @@ int videoDecFlush(VideoDec* vd)
     return 1;
 }
 
+#line 2198
 int videoDecIsFlushed(VideoDec* vd)
 {
     return (unsigned char)(viBufCount(&vd->vibuf) == 0 && sceMpegIsRefBuffEmpty(&vd->mpeg));
+
 }
 
 inline void voBufReset(VoBuf* f)
@@ -1406,12 +1417,16 @@ inline void voBufReset(VoBuf* f)
     f->write = 0;
 }
 
+#line 2209
 void videoDecMain(VideoDec* vd)
 {
     viBufReset(&vd->vibuf);
+
     voBufReset(voBuf);
+
     decBs0(vd);
     while (voBuf->count) {
+
     }
 
     vd->state = 3;
@@ -1474,6 +1489,7 @@ int decBs0(VideoDec* vd)
 }
 
 #line 2307
+#line 2307
 int mpegError(sceMpeg*, sceMpegCbDataError*, void*)
 {
     return 1;
@@ -1487,18 +1503,23 @@ int mpegNodata(sceMpeg*, sceMpegCbData*, void*)
     return 1;
 }
 
+#line 2327
 int mpegStopDMA(sceMpeg*, sceMpegCbData*, void*)
 {
+
     viBufStopDMA(&videoDec->vibuf);
     return 1;
 }
 
+#line 2338
 int mpegRestartDMA(sceMpeg*, sceMpegCbData*, void*)
 {
+
     viBufRestartDMA(&videoDec->vibuf);
     return 1;
 }
 
+#line 2350
 #line 2350
 int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp* cbts, void*)
 {
@@ -1586,8 +1607,10 @@ void audioDecResume(AudioDec* ad)
     ad->state = 2;
 }
 
+#line 2551
 void audioDecStart(AudioDec* ad)
 {
+
     audioDecResume(ad);
 }
 
@@ -1648,6 +1671,7 @@ void audioDecEndPut(AudioDec* ad, int size)
     ad->totalBytes += size;
 }
 
+#line 2676
 #line 2676
 int audioDecIsPreset(AudioDec* ad)
 {
@@ -1754,6 +1778,7 @@ static int sendToIOP2area(int pd0, int d0, int pd1, int d1, unsigned char* ps0, 
     return s0 + s1;
 }
 
+#line 2806
 static int sendToIOP(int dst, unsigned char* src, int size)
 {
     sceSifDmaData transData;
@@ -1768,8 +1793,10 @@ static int sendToIOP(int dst, unsigned char* src, int size)
     transData.size = size;
     transData.mode = 0;
     FlushCache(0);
+
     did = sceSifSetDma(&transData, 1);
     while (sceSifDmaStat(did) >= 0) {
+
     }
 
     return size;

@@ -786,10 +786,14 @@ FILEDATA* searchFname(FILELIST* list)
     return fdata;
 }
 
+#line 1293
 void ccLoadFLAdd(ccFileList* fl)
 {
+
     ccAddFileList(fl);
+
     if (sceneFileListNum) {
+
         ccLoadFLStart();
     }
 }

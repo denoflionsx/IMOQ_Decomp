@@ -214,12 +214,14 @@ Audio_control::~Audio_control()
     }
 }
 
+#line 222
 void Audio_control::ResetData()
 {
     pushflg = 0;
     MinMax = 0;
     pushcnt = 0;
     listNO = 0;
+
     Accesmode = 0;
     KillFlg = 0;
     if (NowNum == -1) NowNum = -1;

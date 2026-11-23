@@ -131,11 +131,14 @@ static int boss6EpitaphActTbl[18] = { 2, 90, 4, 1, 3, 2, 60, 18, 1, 2, 60, 10, -
 
 static float g_sinRot;
 
+#line 387
 static void ccThBoss06Delete(void* bs)
 {
+
     delete (ccBoss06*)bs;
 }
 
+#line 398
 #line 398
 static void ccBoss06BlurParamFuncCB(float* s, float*, unsigned int* abgr)
 {
@@ -388,58 +391,75 @@ void ccBoss06::Think()
 {
     switch (actNum) {
     case 0:
+
         OnThinkNeutral();
         break;
     case 1:
     case 2:
+
         OnThinkDamage();
         break;
     case 3:
+
         OnThinkLightBall();
         break;
     case 4:
+
         OnThinkWave();
         break;
     case 5:
+
         OnThinkCharm();
         break;
     case 6:
+
         OnThinkEyeLaser();
         break;
     case 18:
+
         OnThinkChase();
         break;
     case 14:
+
         OnThinkDead();
         break;
     case 11:
+
         OnThinkDrain();
         break;
     case 12:
+
         OnThinkEpitaph();
         break;
     case 13:
+
         OnThinkEpitaphWave();
         break;
     case 20:
+
         OnThinkBackDash();
         break;
     case 21:
         OnThinkTransfer();
         break;
     case 16:
+
         OnThinkEscape();
         break;
     case 22:
+
         OnThinkSkill();
         break;
     case 23:
+
         OnThinkDataDrainAtk();
         break;
     case 24:
+
         OnThinkMagic();
         break;
     default:
+
         ChangeAction(0, 0, 1);
         break;
     }

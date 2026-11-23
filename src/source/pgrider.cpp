@@ -900,7 +900,9 @@ inline void ccPuccigusoNote(ccPucciguso* pg, ccAnmNote* note)
     }
 }
 
+#line 1237
 static void ccPuccigusoCheckNote(ccAnmNote* note)
 {
+
     ccPuccigusoNote(pcgs, note);
 }

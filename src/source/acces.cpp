@@ -149,13 +149,14 @@ void Acces_control::ResetData()
     KillFlg = 0;
 }
 
+#line 159
 void Acces_control::SetData()
 {
     int m;
-
     kanji = new ccKanji[WallNumber + 2];
     mask = new ccMask(2, 0);
     scrmask = new ccMask(3, 0);
+
     for (m = 0; m < WallNumber + 2; m++) {
         kanji[m].SetDrawLayer(layer);
         kanji[m].SetColor(7);
@@ -163,28 +164,34 @@ void Acces_control::SetData()
 
     ScrLayer = new ccLayer(0x81, 0);
     SetViewFrame(ScrLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f);
+
     mask->SetDrawLayer(layer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
     mask->SetTexPos(13, 0, 1);
     mask->SetSize(14, 11);
+
     scrmask->SetDrawLayer(ScrLayer);
     scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
 }
 
+#line 186
 void Acces_control::ControlDataSet(ccLayer* TempLayer, ccAnm* Back, WallData* wall)
 {
+
     layer = TempLayer;
     SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
     OldWall = wall;
     ScrBack = Back;
 }
 
+#line 198
 void Acces_control::DelData()
 {
     if (kanji) { delete[] kanji; kanji = 0; }
     if (mask) { delete mask; mask = 0; }
     if (scrmask) { delete scrmask; scrmask = 0; }
     if (ScrLayer) { delete ScrLayer; ScrLayer = 0; }
+
 }
 
 void Acces_control::AddWallList()

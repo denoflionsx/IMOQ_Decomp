@@ -149,8 +149,10 @@ ccEnemy4::ccEnemy4(ccEntry* ent)
     destFunc = ccDestEnemy4;
 }
 
+#line 357
 void ccEnemy4::think()
 {
+
     defaultThink();
 }
 

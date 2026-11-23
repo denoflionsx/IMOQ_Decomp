@@ -119,8 +119,10 @@ static int boss07EpitaphActTbl[22] = {
     2, 120, 4, 2, 60, 1, 3, 2, 90, 19, 3, 2, 120, 10, -1, 3, 11, 151, 2, 120, 21, -1,
 };
 
+#line 487
 static void ccThBoss07Delete(void* bs)
 {
+
     delete (ccBoss07*)bs;
 }
 
@@ -188,6 +190,7 @@ ccBoss07::ccBoss07()
     SetDefMode(0);
 }
 
+#line 680
 #line 680
 ccBoss07::~ccBoss07()
 {
@@ -455,6 +458,7 @@ void ccBoss07::Affect()
     }
 }
 
+#line 1160
 void ccBoss07::PreDrawAnm()
 {
     if (actNum != 21 || actProccess != 2) {
@@ -462,6 +466,7 @@ void ccBoss07::PreDrawAnm()
     }
 
     if (actNum == 21 && m_blendRate > 0.0f) {
+
         ccDrawEnv::active->SetFogBlend(m_blendRate, m_blendColor);
     }
 }
@@ -1020,9 +1025,11 @@ inline void ccBoss07::_SpikeShotCB(ccChar* ch, float* pos, int index)
     SpikeHit(cmn_thisPtr, ch, pos, index);
 }
 
+#line 2019
 void ccBoss07::OnThinkWander()
 {
     moveSpd = 5.0f;
+
     if (stop || condition.hold) {
         moveSpd = 0.0f;
         return;
@@ -1035,11 +1042,14 @@ void ccBoss07::OnThinkWander()
 
     switch (actProccess) {
     case 0:
+
         moveDirc = ccRandF(3.1415927f);
         actCount = ccRand() % 30 + 60;
         actProccess++;
+
         break;
     case 1:
+
         if (actCount-- == 0) {
             ChangeAction(15, 3, 4);
         }
@@ -1345,6 +1355,7 @@ void ccBoss07::OnThinkEpitaphWave()
     }
 }
 
+#line 2520
 #line 2520
 void ccBoss07::OnThinkPoison()
 {

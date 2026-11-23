@@ -65,12 +65,12 @@ static ulong genrand()
     return y;
 }
 
+#line 122
 void ccInitRand()
 {
     int i;
 
     sgenrand(0x1100);
-
     // Retail bug: parses as (i < count) & 0x1F
     for (i = 0; i < ccSys->count & 0x1F; i++) {
         ccRand();
@@ -78,6 +78,7 @@ void ccInitRand()
     }
 }
 
+#line 136
 #line 136
 int ccRand()
 {
@@ -87,8 +88,10 @@ int ccRand()
     return rnd;
 }
 
+#line 145
 float ccRandF()
 {
+
     return (int)genrand() / 4294967296.0f;
 }
 
@@ -97,6 +100,7 @@ float ccRandF(float sc)
     return sc * (ccRand() / 2147483648.0);
 }
 
+#line 162
 #line 162
 float ccRandF(float sc, float abs)
 {
@@ -263,6 +267,7 @@ signed short ccGetDircChg(short nd, short td, int param)
     return d;
 }
 
+#line 459
 float ccGetDircChgF(float nd, float td, int param)
 {
     signed short deg0;
@@ -271,6 +276,7 @@ float ccGetDircChgF(float nd, float td, int param)
     deg0 = RAD2DEG(nd);
     deg1 = RAD2DEG(td);
     deg0 = ccGetDircChg(deg0, deg1, param);
+
     return DEG2RAD(deg0);
 }
 
@@ -365,6 +371,7 @@ void ccSetRad(float* ndp, float td, float param)
     }
 }
 
+#line 617
 void ccSetRadDisperse(float* nrp, float dsp)
 {
     float nr;
@@ -372,9 +379,7 @@ void ccSetRadDisperse(float* nrp, float dsp)
     nr = *nrp;
     nr += ccRandF(dsp);
     if (nr > 3.1415927f) { nr -= 6.2831855f; }
-
     if (nr < -3.1415927f) { nr += 6.2831855f; }
-
     *nrp = nr;
 }
 

@@ -377,8 +377,10 @@ int kyviaGomora::StartInit()
     return 1;
 }
 
+#line 584
 kyviaGomora::kyviaGomora()
 {
+
     InitData();
 }
 
@@ -1004,14 +1006,17 @@ void kyviaGomora::TargetSetting()
 }
 
 #line 1586
+#line 1586
 void kyviaGomora::ActionEnd()
 {
     endFlg = 1;
     NO++;
 }
 
+#line 1593
 void kyviaGomora::ActionDecision()
 {
+
     targetChar = RndTarget();
     endFlg = 2;
 }
@@ -1265,16 +1270,19 @@ void kyviaGomora::FadeGomora()
     }
 }
 
+#line 1972
 void kyviaGomora::SwitchActionPattern()
 {
+
     if (!state) {
         if (TmpAtkFlg) { AtkFlg = TmpAtkFlg; }
-
         if (AtkFlg) { ChangeAction(3, 0, 4); }
     }
+
 }
 
 // Catmull-Rom at SetT, or at time when SetT is 0
+#line 1979
 #line 1979
 void kyviaGomora::MoveSpline(float* point1, float* point2, float* point3, float* point4, float SetT)
 {
@@ -1524,14 +1532,19 @@ void kyviaGomora::SetAtkPoint()
     sceVu0CopyVector(AtkVec6, AtkVec4);
 }
 
+#line 2246
 void kyviaGomora::SetDiscPos(float* POS)
 {
+
     sceVu0CopyVector(DiscPos, POS);
 }
 
 void kyviaGomora::SetMasterPos(sceVu0FVECTOR* POS)
 {
+
     CorePos = POS;
+
     sceVu0CopyVector(pos, *CorePos);
     sceVu0AddVector(pos, pos, OffSet);
+
 }

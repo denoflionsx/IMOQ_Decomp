@@ -511,8 +511,10 @@ ccEnemyL::ccEnemyL(ccEntry* ent)
     destFunc = ccDestEnemyL;
 }
 
+#line 1923
 void ccEnemyL::think()
 {
+
     defaultThink();
 }
 
@@ -1376,14 +1378,17 @@ static inline void DrawScaledELG(ccEnemyL* e)
     e->Draw();
 }
 
+#line 3607
 void ccEnemyL::dispELG()
 {
+
     if (plDist > 7000.0f) {
         dispSW = 0;
+
         return;
     }
-
     dispSW = 1;
+
     switch (elgType) {
     case 0:
         anm->SetMatrix_PosRotZYX(pos, dirc); Draw();

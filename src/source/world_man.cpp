@@ -2788,17 +2788,21 @@ void WORLD_MAN::SetLightDirection(ccDistantLight* light)
     light->GetDirc(lightDirc);
 }
 
+#line 3107
 void WORLD_MAN::SleepDistantLight()
 {
     mainLight->SetIntensity(0.3f);
+
 }
 
 void WORLD_MAN::AwakeDistantLight()
 {
     mainLight->SetIntensity(1.0f);
+
 }
 
 // A dungeon map cell spans 300 world units, with its center 150 units from each edge.
+#line 3122
 #line 3122
 void WORLD_MAN::Get2DPos(float* pos3d, float* pos2d)
 {
@@ -3485,6 +3489,7 @@ int WORLD_MAN::GetFood()
             return 0x18;
         case 2:
             return 0x19;
+
         case 3:
             return 0x1A;
         case 5:
@@ -3734,7 +3739,6 @@ EVENTAREA_INFO* ccGetEventAreaInfo(int num)
             break;
         }
     }
-
     return ret;
 }
 

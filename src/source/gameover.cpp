@@ -201,14 +201,17 @@ void ccGameOverNoise::TV()
     }
 }
 
+#line 314
 void ccGameOverNoise::Noise()
 {
+
     noiztime = abs(ccRand() % 120) + 30;
     noiz->SetNoizBr(noiztime);
     noiz->SetNoizBs(noiztime);
     noizSW = 1;
 }
 
+#line 324
 #line 324
 void ccGameOverNoise::Noise2()
 {
@@ -226,8 +229,10 @@ void ccGameOverNoise::Noise3()
     noizSW = 1;
 }
 
+#line 342
 void ccGameOverNoise::Noise4()
 {
+
     noiztime = abs(ccRand() % 10) + 20;
     noiz->SetNoizBs(noiztime);
     noizSW = 1;
@@ -267,23 +272,26 @@ void ccGameOverNoise::StretchTV_Y()
     view->SetFrame(0.0f, Cy, 512.0f, Ay, 256.0f, Ay / 2.0f, 1.0f, as);
 }
 
+#line 383
 void ccGameOverNoise::StretchTV_X()
 {
     int Ax2;
 
     Ax2 = Ax >> 2;
     if (!Ax2) { Ax2 = 1; }
-
     Ax = Ax - Ax2;
     if (Ax == 1) {
+
         S_Sw = 6;
     }
 
     Cx = (512 - Ax) / 2;
     as = Ax / 512.0f;
+
     view->SetFrame(Cx, Cy, Ax, Ay, Ax / 2.0f, Ay / 2.0f, 1.0f, as);
 }
 
+#line 407
 #line 407
 void ccGameOverNoise::StretchTV_Init()
 {
@@ -316,20 +324,24 @@ void ccGameOverNoise::InitData()
     GetLayerState(view, &Srect);
 }
 
+#line 485
 void ccGameOverNoise::GetLayerState(ccView* view, FrameRECT* rect)
 {
     rect->scx = view->scx;
     rect->scy = view->scy;
+
     rect->ay = view->ay;
     rect->ax = view->ax;
     rect->cy = view->cy;
     rect->cx = view->cx;
+
     rect->y = view->y;
     rect->x = view->x;
     rect->w = view->w;
     rect->h = view->h;
 }
 
+#line 519
 #line 519
 ccGameOverNoise::ccGameOverNoise()
 {

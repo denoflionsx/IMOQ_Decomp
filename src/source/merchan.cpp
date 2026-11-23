@@ -43,8 +43,10 @@ sceVu0FVECTOR breederCamView[4] = {
 
 static void breederInfluence(ccChar* p);
 
+#line 107
 void ccRegisterMerchant()
 {
+
     switch (game->town) {
     case 0:
         ccRegisterNpc(0);
@@ -82,6 +84,7 @@ void ccRegisterMerchant()
         ccRegisterNpc(27);
         break;
     }
+
 }
 
 inline int GameArea()
@@ -352,25 +355,27 @@ unsigned char ccMerchan::main()
     return 0;
 }
 
+#line 495
 void ccMerchan::breederAct()
 {
+
     switch (actNum) {
     case 0:
         if (actProcess == 0) {
+
             if (anmOld) {
                 ChangeAnm(anmTbl[0]);
             }
-
             anmOld = 0;
             actProcess++;
         }
         break;
     case 1:
         if (actProcess == 0) {
+
             if (anmOld != 2) {
                 ChangeAnm(anmTbl[2]);
             }
-
             anmOld = 2;
             actProcess++;
         }
@@ -383,14 +388,13 @@ void ccMerchan::breederAct()
         break;
     case 2:
         if (actProcess == 0) {
+
             if (anmOld) {
                 ChangeAnm(anmTbl[0]);
             }
-
             anmOld = 0;
             actProcess++;
         }
-
         ccSetDirc(&dirc[2], defaultDirc[2], 0x80);
         break;
     }
@@ -508,6 +512,7 @@ int ccMerchan::sysopeAct()
     return 0;
 }
 
+#line 764
 #line 764
 static void breederInfluence(ccChar* p)
 {

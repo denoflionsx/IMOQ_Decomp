@@ -391,6 +391,7 @@ void ccLoadDispTh(void* data)
     ccDeleteThread(tsm);
 }
 
+#line 540
 int ccLoadDispCheck()
 {
     if (ld) {
@@ -398,4 +399,5 @@ int ccLoadDispCheck()
     }
 
     return 0;
+
 }

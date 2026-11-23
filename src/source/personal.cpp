@@ -4224,12 +4224,14 @@ int ccAI::SearchHealSkill(ccChar* tp)
 }
 
 // Item ID high half is the category; 10-15 are field-usable
+#line 7262
 int ccAI::CheckUsableItem(int itemID)
 {
     int c;
     int result;
 
     c = itemID >> 16;
+
     switch (c) {
     case 10:
     case 11:
@@ -4240,6 +4242,7 @@ int ccAI::CheckUsableItem(int itemID)
         result = 1;
         break;
     default:
+
         result = 0;
         break;
     }
@@ -4521,6 +4524,7 @@ int ccAI::SearchItemListByMagicAttack()
     return 0;
 }
 
+#line 7671
 #line 7671
 int ccAI::StopNormalAttack()
 {
@@ -7243,12 +7247,15 @@ int ccAI::Reconnoiter()
     return result;
 }
 
+#line 13715
 void ccAI::ChangeStrategyCMD(int n)
 {
     strategy = strategyCMD = n;
+
 }
 
 // The leader keeps the commanded strategy
+#line 13726
 #line 13726
 void ccAI::ChangeStrategy(int n)
 {
@@ -7977,25 +7984,23 @@ int ccAI::CheckSolution(int n, ccChar* tp)
 }
 
 // Class of the first queued heal, cure or revive request
+#line 15144
 int ccAI::CheckHealingSchedule()
 {
     unsigned short m;
 
     m = sysMsg.id;
-    if (ccAISys->SearchMessage(0x20000, m)) { return 0x20000; }
 
+    if (ccAISys->SearchMessage(0x20000, m)) { return 0x20000; }
     if (ccAISys->SearchMessage(0x80000, m)) { return 0x80000; }
 
     if (ccAISys->SearchMessage(0x30000, m)) { return 0x30000; }
-
     if (ccAISys->SearchMessage(0x90000, m)) { return 0x90000; }
 
     if (ccAISys->SearchMessage(0x40000, m)) { return 0x40000; }
-
     if (ccAISys->SearchMessage(0xA0000, m)) { return 0xA0000; }
 
     if (ccAISys->SearchMessage(0x50000, m)) { return 0x50000; }
-
     if (ccAISys->SearchMessage(0xB0000, m)) { return 0xB0000; }
 
     return 0;
@@ -8017,6 +8022,7 @@ int ccAI::CheckSchedule()
     return 0;
 }
 
+#line 15188
 #line 15188
 int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
 {

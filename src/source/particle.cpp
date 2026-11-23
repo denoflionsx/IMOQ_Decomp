@@ -437,8 +437,10 @@ void ccThParticleDelete(void*)
     particleSystem = 0;
 }
 
+#line 495
 void ccThParticleStrDelete(void*)
 {
+
     delete particleSystemStr;
     particleSystemStr = 0;
     particleThreadStrFlag = 0;
@@ -2029,13 +2031,17 @@ void ccParticle::MainStr()
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 3200
 ccParticleCtrl::ccParticleCtrl(int n)
 {
+
     InitParticleCtrl(n);
 }
 
+#line 3207
 ccParticleCtrl::~ccParticleCtrl()
 {
+
     FreeParticleCtrl();
 }
 
@@ -2131,6 +2137,7 @@ ccParticle* ccParticleCtrl::GenerateParticle()
 }
 #pragma dont_inline on
 
+#line 3358
 #line 3358
 void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
 {
@@ -2587,8 +2594,10 @@ void killConditionEffect(ccConditionEffect* ep)
     }
 }
 
+#line 4190
 void deleteConditionEffect(ccConditionEffect* ep)
 {
+
     if (ep) {
         ep->now = -1;
         delete ep;
@@ -2684,14 +2693,17 @@ ccParticle* ccParticleSetup(int t, float* p, int life, int pat, ccParticleGenera
 }
 
 #line 4337
+#line 4337
 void* ccParticleAdrs(int t)
 {
     return particleCcsAdrs[t];
 }
 
+#line 4347
 void ccParticleCtrlAddGenerator(ccParticleGenerator* gp)
 {
     if (particleThreadStrFlag) {
+
         particleSystemStr->AddGenerator(gp);
     }
     else {
@@ -2699,9 +2711,11 @@ void ccParticleCtrlAddGenerator(ccParticleGenerator* gp)
     }
 }
 
+#line 4363
 void ccParticleCtrlParticleCountUp()
 {
     if (particleThreadStrFlag) {
+
         particleSystemStr->pNum++;
     }
     else {
@@ -2723,6 +2737,7 @@ ccParticle* ccParticleCtrlGenerateParticle()
     return result;
 }
 
+#line 4396
 #line 4396
 int ccCheckParticleGenerator(ccParticleGenerator* gp)
 {

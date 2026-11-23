@@ -283,20 +283,27 @@ BIRD::~BIRD()
     delete clump;
 }
 
+#line 368
 void BIRD::Init(ccStream* ccs, char* name, int t)
 {
+
     type = t;
+
     clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
+
     step = 0.031415928f;
     rot = 3.1415927f;
     center = -200.0f;
     bank = 0.785f;
+
     startpos[0] = 24000.0f;
     startpos[1] = 24000.0f;
     startpos[2] = 800.0f;
+
     pos[0] = startpos[0];
     pos[1] = startpos[1];
     pos[2] = startpos[2];
+
 }
 
 void BIRD::SetPos(float x, float y)
@@ -305,8 +312,10 @@ void BIRD::SetPos(float x, float y)
     startpos[1] = y;
     pos[0] = startpos[0];
     pos[1] = startpos[1];
+
 }
 
+#line 401
 #line 401
 void BIRD::Draw()
 {

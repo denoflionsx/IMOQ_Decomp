@@ -125,6 +125,7 @@ inline ccGame::~ccGame()
     delete layer;
 }
 
+#line 152
 void ccGame::Init()
 {
     status = 0;
@@ -132,15 +133,20 @@ void ccGame::Init()
     request[1] = 0;
     request[2] = 0;
     request[3] = 0;
+
     setupMode = 0;
+
     gameCnt[0] = 0;
     gameCnt[1] = 0;
     gameCnt[2] = 0;
     gameCntTotal = 0;
     gameCntStop = 0;
+
     areaLevel = 0;
     pauseFlag = 0;
+
     enableReset = 0;
+
     InitScene();
 }
 
@@ -175,6 +181,7 @@ void ccGame::ChangeRequest(int num, int sf)
     }
 }
 
+#line 274
 void ccGame::InitScene()
 {
     area = -1;
@@ -191,6 +198,7 @@ void ccGame::InitScene()
     dungeonPrev = -1;
     floorPrev = -1;
     blockPrev = -1;
+
     inBattle = 0;
     inBattleCnt = 0;
     inBattleDist = 2200.0f;
@@ -230,6 +238,7 @@ void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
     ChangeRequest(6, 7);
 }
 
+#line 345
 #line 345
 void ccGame::ChangeArea(int a, int n)
 {
@@ -327,6 +336,7 @@ void ccGame::SetInBattle(int n)
     }
 }
 
+#line 463
 void ccResetPlayTime()
 {
     if (game) {
@@ -334,6 +344,7 @@ void ccResetPlayTime()
         game->gameCnt[1] = 0;
         game->gameCnt[2] = 0;
         game->gameCntTotal = 0;
+
         saveData->playTime = 0;
     }
 }
@@ -354,6 +365,7 @@ static inline void AddTotal(int v, ccGame* g)
     }
 }
 
+#line 475
 void ccAddPlayTime()
 {
     if (game && !game->gameCntStop) {
@@ -361,6 +373,7 @@ void ccAddPlayTime()
         AddCnt(ccSys->GetFrameRate(), game, 1);
         AddCnt(ccSys->GetFrameRate(), game, 2);
         AddTotal(ccSys->GetFrameRate(), game);
+
         saveData->playTime += ccSys->GetFrameRate();
         if (saveData->playTime > 215999940) { saveData->playTime = 215999940; }
     }
@@ -885,6 +898,7 @@ ccFileList datadrainFileList = { 1, "STR8001E.CCS" };
 ccFileList happyakuyujunFileList = { 1, "STR8800E.CCS" };
 
 #line 1407
+#line 1407
 void ccSetFileListCmn()
 {
     ccInitFileList();
@@ -934,11 +948,14 @@ void ccSetFileListField()
     ccAddFileListOne(&datadrainFileList);
 }
 
+#line 1453
 void ccSetFileListFieldDel()
 {
     ccSetFileListGcmn();
+
     ccRegisterEventMng(1);
     ccAddRequestFileListEntry();
+
     worldman->RequestCCS(1);
     ccAddFileListOne(&datadrainFileList);
 }
@@ -956,6 +973,7 @@ void ccSetFileListDungeon()
     ccAddFileListOne(&datadrainFileList);
 }
 
+#line 1480
 void ccSetFileListDungeonDel()
 {
     ccInitFileList();

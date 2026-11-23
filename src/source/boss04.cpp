@@ -245,8 +245,10 @@ static char* boss0xAnmTbl[26] = {
     "ANM_ex41nut", 0, 0, 0, "ANM_ex41act2", 0, 0, 0, 0, 0, 0, 0, "ANM_ex4xnut", "ANM_ex4xact1", "ANM_ex4xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
+#line 751
 static void ccThBoss04Delete(void* bs)
 {
+
     delete (ccBoss04*)bs;
 }
 
@@ -324,6 +326,7 @@ ccBoss04::ccBoss04()
     ChangePatternTbl(boss04NormalActTbl, 0);
 }
 
+#line 947
 #line 947
 ccBoss04::~ccBoss04()
 {

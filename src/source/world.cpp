@@ -1664,11 +1664,11 @@ void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight
     }
 }
 
+#line 1593
 void WORLD::SetRainEffect()
 {
     int i;
     int j;
-
     for (i = 0; i < 50; i++) {
         j = fieldrand(4000) / 1000;
         switch (j) {
@@ -1697,12 +1697,12 @@ void WORLD::SetRainEffect()
                 rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai10", 0), 1);
             break;
         }
-
         rain[i].mark = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai6", 0), 1);
         rain[i].state = 0;
         rain[i].anum = fieldrand(20);
         rain[i].flag = 0;
     }
+
 }
 
 inline void SetMapFrame(ccLayer* l)
@@ -2009,13 +2009,16 @@ void WORLD::Init()
     }
 }
 
+#line 2035
 void WORLD::SetSmoke2d(int i)
 {
     smoke2d[i].x = fieldrand(512);
     smoke2d[i].x = -smoke2d[i].x;
     smoke2d[i].y = fieldrand(384);
+
     smoke2d[i].speedX = fieldrand(20);
     smoke2d[i].speedX += 20;
+
     smoke2d[i].speedY = fieldrand(20);
     smoke2d[i].speedY -= 10;
 }
@@ -3930,6 +3933,7 @@ void WORLD::SetTreeObject_B(FOBJECT_TABLE* tbl, int loop)
     }
 }
 
+#line 4375
 #line 4375
 void WORLD::SetHackFlag(int f)
 {

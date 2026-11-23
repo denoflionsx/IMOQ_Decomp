@@ -1177,8 +1177,10 @@ void fellowsAffectFunc(ccChar* p)
     fw->Influence();
 }
 
+#line 1806
 void ccFellowCheckNote(ccAnmNote* note)
 {
+
     nowFellowPtr->CheckNote(note);
 }
 

@@ -84,13 +84,14 @@ BreakMirror::BreakMirror()
     f = 0;
 }
 
+#line 165
 BreakMirror::~BreakMirror()
 {
     int i;
-
     for (i = 0; i < 60; i++) {
         if (Mirclump[i]) { delete Mirclump[i]; }
     }
+
 }
 
 void BreakMirror::SetData()
@@ -232,18 +233,21 @@ void BreakMirror::Mbreak()
     }
 }
 
+#line 368
 void BreakMirror::EndData()
 {
     int i;
 
     SetData();
     f = 2;
+
     for (i = 0; i < 60; i++) {
         delete Mirclump[i];
         Mirclump[i] = 0;
     }
 }
 
+#line 384
 #line 384
 unsigned char BreakMirror::CheckAnmEnd()
 {

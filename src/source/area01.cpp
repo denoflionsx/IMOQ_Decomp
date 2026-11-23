@@ -121,10 +121,10 @@ EVENTAREA01::EVENTAREA01()
     }
 }
 
+#line 183
 EVENTAREA01::~EVENTAREA01()
 {
     int i;
-
     for (i = 0; i < 7; i++) delete eff[i];
 }
 
@@ -183,6 +183,7 @@ void EVENTAREA01::DrawObj2()
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
 
+#line 255
 #line 255
 void EVENTAREA01::DrawFloor()
 {

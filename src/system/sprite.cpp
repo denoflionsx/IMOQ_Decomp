@@ -884,13 +884,13 @@ static inline void SendIf(ccSprite* p)
 
 // Preserves the packet reloads
 #pragma optimization_level 1
+#line 1004
 void ccMask::SendPacketS()
 {
     SendIf(msp);
     if (!packetNum) {
         (void)PacketTopS(this, LayerOf(this));
     }
-
     SendPacket();
 }
 #pragma optimization_level reset

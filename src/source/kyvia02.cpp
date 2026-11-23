@@ -128,8 +128,10 @@ static char* Kyvia02AnmTbl[15] = {
     "ANM_ex02nut0", "ANM_ex02dmg0", "ANM_ex02dmg0", "ANM_ex02atc0", "ANM_ex02atc0", "ANM_ex02atc0", 0, 0, 0, 0, 0, 0, "ANM_ex02nut0", 0, "ANM_ex02dea0",
 };
 
+#line 245
 static void ccThKyvia02Delete(void* bs)
 {
+
     delete (ccBossKyvia02*)bs;
 }
 
@@ -455,6 +457,7 @@ void ccBossKyvia02::Action()
     }
 }
 
+#line 734
 #line 734
 void ccBossKyvia02::DeadKyviaVoice()
 {

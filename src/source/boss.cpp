@@ -57,8 +57,10 @@ static void DroppedParty(int* out)
     out[2] = ccSpcManager.registryNum;
 }
 
+#line 840
 void ccSetFileListBoss(int bn)
 {
+
     ccAddFileListOne(&bossFileList[bn]);
     ccAddFileListOne(&bossEffect);
 }
@@ -89,6 +91,7 @@ ccBossAfterImageManager::ccBossAfterImageManager()
         afterImgs[i].SetManager(this);
 }
 
+#line 1118
 #line 1118
 ccBossAfterImageManager::~ccBossAfterImageManager()
 {
@@ -689,8 +692,10 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
     return index;
 }
 
+#line 2046
 void ccBoss::ExecPattern(int pat, int p0, int p1, int p2)
 {
+
     int patTbl[5] = { pat, p0, p1, p2, -1 };
 
     ExecPatternIndex(patTbl, 0);
@@ -755,6 +760,7 @@ void ccBoss::ChangeAction(short n, short forbid, int af)
     }
 }
 
+#line 2127
 #line 2127
 void ccBoss::PreDrawAnm()
 {
@@ -965,7 +971,6 @@ ccBossAfterImageEx* ccBoss::EntryAfterImage(ENTRYAFTERIMAGE_T* eai)
     if (m_bUseAfterImage == 1) {
         return m_aiMngr.EntryAfterImageAnm(anm, eai, pos, dirc);
     }
-
     return 0;
 }
 
@@ -1014,14 +1019,17 @@ int ccBoss::IsValidArea(float* _posP)
     return 0;
 }
 
+#line 2468
 void ccBoss::EraseCmndTarget()
 {
     if (!condition.dead && ccCheckTarget(this)) {
         condition.dead = 1;
+
         m_bBodyHitOnErase = bodyHitSW;
         OffBodyHit();
         m_bEraseTarget = 1;
     }
+
 }
 
 void ccBoss::EntryCmndTarget()
@@ -1032,7 +1040,6 @@ void ccBoss::EntryCmndTarget()
             OnBodyHit();
             m_bBodyHitOnErase = 0;
         }
-
         m_bEraseTarget = 0;
     }
 }
@@ -1259,6 +1266,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
 }
 
 #line 2807
+#line 2807
 void ccBoss::InitBossEffect(int n)
 {
 }
@@ -1285,10 +1293,10 @@ void ccBoss::InitBossCamera(float height, float depth)
     ccIBossEff::cmn_bossCam = bossCam;
 }
 
+#line 2842
 void ccBoss::InitCenterPos()
 {
     ccDummyPosChunk* dmy;
-
     dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_center01", 0);
     sceVu0CopyVector(centerPos, dmy->pos);
     centerPos[3] = 1.0f;
@@ -1308,16 +1316,17 @@ void ccBoss::UnlockPlayer()
     bReserveForbidMenu = -1;
 }
 
+#line 2887
 int ccBoss::BeginStageEffect(int rgba, int t0, int t1, int t2)
 {
     if (useStageEff) {
         bStageEffFlag = 1;
         return scStageFade->EntryFlash3(t0, t1, t2, rgba, 0.0f, 0.0f, 512.0f, 384.0f);
     }
-
     return -1;
 }
 
+#line 2896
 #line 2896
 int ccBoss::CheckStageEffect(int id)
 {
@@ -1325,6 +1334,7 @@ int ccBoss::CheckStageEffect(int id)
     return scStageFade->CheckFade(id);
 }
 
+#line 2905
 void ccBoss::EndStageEffect(int& id, int rgba, int t)
 {
     if (useStageEff) {
@@ -1334,7 +1344,6 @@ void ccBoss::EndStageEffect(int& id, int rgba, int t)
                 bStageEffFlag = 0;
                 scStageFade->EntryFlash(t, rgba);
             }
-
             id = -1;
         }
     }
@@ -1346,10 +1355,12 @@ inline void SetStageFrame(ccLayer* l)
     l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
 }
 
+#line 2919
 void ccBoss::InitStageEffect()
 {
     stageLayer = new ccLayer;
     scStageFade = new ccScFade;
+
     stageLayer->Init(2, sysLayer.view);
     SetStageFrame(stageLayer);
     scStageFade->Init();
@@ -1359,6 +1370,7 @@ void ccBoss::InitStageEffect()
     stageSW = 1;
 }
 
+#line 2936
 void ccBoss::DrawStageEffect()
 {
     if (useStageEff) {

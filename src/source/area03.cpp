@@ -117,9 +117,12 @@ void EVENTAREA03::DrawBG()
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
+
     ccLayer::active = worldman->bgLayer[0];
     bg[0]->SetMatrix_PosRotZYX(pos, rot);
+
     bg[0]->Draw();
+
 }
 
 #line 162
@@ -148,6 +151,7 @@ void EVENTAREA03::DrawFloor()
     return;
 }
 
+#line 190
 void EVENTAREA03::Draw()
 {
     int i;
@@ -162,15 +166,17 @@ void EVENTAREA03::Draw()
 
     if (!flag) {
         if (cnt == 0) {
+
             changeCamera(3);
             cameraSetView(area03CamViewStart, camID);
             cameraSetPos(area03CamPosStart, camID);
             cameraGetRot(dirc, camID);
             cameraSetRot(dirc, camID);
+
             eventMng->MenuBan();
         }
-
         if (cnt < 140) {
+
             time = cnt / 120.0f;
             if (time > 1.0f) { time = 1.0f; }
 
@@ -180,6 +186,7 @@ void EVENTAREA03::Draw()
             pos[0] = area03CamPosStart[0] + time * (area03CamPosEnd[0] - area03CamPosStart[0]);
             pos[1] = area03CamPosStart[1] + time * (area03CamPosEnd[1] - area03CamPosStart[1]);
             pos[2] = area03CamPosStart[2] + time * (area03CamPosEnd[2] - area03CamPosStart[2]);
+
             cameraSetView(view, camID);
             cameraSetPos(pos, camID);
             cameraGetRot(dirc, camID);
@@ -191,9 +198,9 @@ void EVENTAREA03::Draw()
             ccMsg->Open(kiteSelfTalk, 0, -1, -1);
             cnt++;
         }
-
         if (cnt == 141) {
             if (ccMsg->Check(0)) {
+
                 eventMng->MenuClr();
                 changeCamera(1);
                 game->ChangeArea(0, 1);
@@ -203,6 +210,7 @@ void EVENTAREA03::Draw()
 
     worldman->SetActiveLayer(1);
     DrawFloor();
+
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }

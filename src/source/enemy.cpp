@@ -756,9 +756,12 @@ void ccEnemy::animEnemy()
     }
 }
 
+#line 2024
 void ccEnemy::noteEnemy()
 {
+
     ccEnemyNoteChar = this;
+
     anm->NoteProcess();
 }
 
@@ -1183,6 +1186,7 @@ void ccEnemy::affectSkill()
     }
 }
 
+#line 3291
 void ccEnemy::clearSkillList()
 {
     ccEnemySkill* lst;
@@ -1194,9 +1198,12 @@ void ccEnemy::clearSkillList()
         lst->intFlag = 0;
         lst->rangeFlag = 0;
         lst->costFlag = 0;
+
         lst->atkId = -1;
         lst->skiId = -1;
+
         lst->percentage = 0.0f;
+
         lst->skiParam = 0;
         lst->skiTarget = 0;
     }
@@ -1625,9 +1632,11 @@ void ccEnemy::setInterval()
     atkDellay = tParam->attackDelay + ccCheckActiveEnemy() * 8;
 }
 
+#line 4153
 void ccEnemy::clearTarget()
 {
     targetFlag = 0;
+
     targetDirc = mdirc[2] = dirc[2];
 }
 
@@ -1808,6 +1817,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
 }
 
 #line 4537
+#line 4537
 unsigned char ccEnemy::selectTarget()
 {
     return selectTarget(tParam->targetType);
@@ -1853,8 +1863,10 @@ void ccEnemy::actMove(float targetMd, float paramMd, float targetDd, float param
     }
 }
 
+#line 4659
 void ccEnemy::actFollow(float tMd, float pMd, float tSpd, float pSpd, float pRed)
 {
+
     actMove(tMd, pMd, tMd, pMd, tSpd, pSpd, pRed);
 }
 

@@ -125,10 +125,12 @@ FIREFLY::~FIREFLY()
     delete pathZ1;
 }
 
+#line 183
 void FIREFLY::SetBasePosition(float* p)
 {
     sceVu0CopyVector(base, p);
     base[2] += fieldrand(200) + 100;
+
     sceVu0CopyVector(oldPos, base);
 }
 
@@ -422,6 +424,7 @@ void FIREFLY::Draw()
     }
 }
 
+#line 539
 #line 539
 FRACTAL2::FRACTAL2(int len)
 {
@@ -721,9 +724,11 @@ void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d, int l)
     strcpy(effname, name);
 }
 
+#line 1012
 void FIREFLY2::SetDirc(float* v)
 {
     type = 1;
+
     speed = 2.0f;
     sceVu0CopyVector(vec, v);
 }

@@ -324,9 +324,12 @@ static char* Boss03AnmTbl[32] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc2", "ANM_ex31grow", 0, 0, 0, 0, 0,
 };
 
+#line 822
 static void ccThBoss03Delete(void* bs)
 {
+
     delete (ccBoss03*)bs;
+
 }
 
 void ccThBoss03(ccTscb* tscb)
@@ -734,6 +737,7 @@ inline int ccBoss03::CheckEpitaph()
     return m_bEpitaph;
 }
 
+#line 1758
 #line 1758
 void ccBoss03::Action()
 {
@@ -1877,9 +1881,11 @@ static inline void OrderDroppedLeaves(ccBoss03* b, int order)
     }
 }
 
+#line 3480
 void ccBoss03::OnThinkLeafCountDown()
 {
     if (m_actCnt++ >= 0) {
+
         OrderDroppedLeaves(this, 25);
         ChangeAction(0, 3, 4);
         m_actCnt = 0;
@@ -1927,6 +1933,7 @@ void ccBoss03::OnThinkLeafGrow()
     }
 }
 
+#line 3558
 #line 3558
 void ccBoss03::OnThinkDmg0()
 {
@@ -2628,8 +2635,10 @@ void ccBoss03Leaf::OnThinkCountDown()
     m_leafMarker.Draw();
 }
 
+#line 4704
 void ccBoss03Leaf::OnThinkDestroy()
 {
+
     if (anmStatus) {
         OnExit();
     }
@@ -2638,9 +2647,12 @@ void ccBoss03Leaf::OnThinkDestroy()
 void ccBoss03Leaf::OnExit()
 {
     exit = 1;
+
     NotifyLeafExit((ccBoss03*)master);
     ccDeleteCmnd(this);
+
     m_bPrepareExplode = 0;
+
 }
 
 void ccBoss03Leaf::PrepareExplode()
@@ -2736,17 +2748,20 @@ void ccBoss03Leaf::ChangeAction(short act, short forbid, int af)
     anmStatus = 0;
 }
 
+#line 4841
 inline int ccBoss03Leaf::CheckBlink()
 {
     if (m_blinkInterval-- <= 0) {
         m_blinkInterval = 0;
         m_bBlink ^= 1;
+
         return 1;
     }
 
     return 0;
 }
 
+#line 4853
 #line 4853
 inline void ccBoss03Leaf::SetBlinkTime(unsigned int t)
 {
@@ -2765,6 +2780,7 @@ ccBoss03LeafExplode::ccBoss03LeafExplode()
 
 ccBoss03LeafExplode::~ccBoss03LeafExplode()
 {
+
     delete m_eff;
     delete m_exp;
 }
@@ -2777,7 +2793,9 @@ void ccBoss03LeafExplode::Init()
     m_stEff.scaleMax = 60.0f;
     m_stEff.scaleSpd = 5.0f;
     m_stEff.scale = 0.0f;
+
     m_stExp = m_stEff;
+
     m_stExp.alpha = 1.0f;
 }
 
@@ -2849,10 +2867,12 @@ void ccBoss03LaserShock::Init(ccObj* o, ccObj* l, int idx)
     m_index = idx;
     obj = o;
     leaf = l;
+
     transparency = 1.0f;
     obj->GetWorldPos(basePos);
     m_bDraw = 0;
     m_actCount = 0;
+
 }
 
 #line 4989
@@ -2913,13 +2933,16 @@ float ccBoss03LaserShock::Draw()
     return bdraw;
 }
 
+#line 5074
 ccLeafMark::ccLeafMark()
 {
     m_gpSmoke = 0;
     m_gpSmoke2 = 0;
+
     m_bInitAtOnce = 0;
 }
 
+#line 5082
 #line 5082
 ccLeafMark::~ccLeafMark()
 {

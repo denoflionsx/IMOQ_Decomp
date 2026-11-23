@@ -85,13 +85,14 @@ EVENTAREA07::EVENTAREA07()
     ChangeBlock(0);
 }
 
+#line 119
 EVENTAREA07::~EVENTAREA07()
 {
     int i;
 
     for (i = 0; i < 25; i++) delete cloud[i];
-
     delete lensflare;
+
 }
 
 void EVENTAREA07::ChangeBlock(int block)

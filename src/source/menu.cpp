@@ -662,9 +662,11 @@ static inline void ExtractListNames(ccMenuCtrl* m)
 static void ccThMenuDelete(void* m);
 static void ccThMenuDeleteInstant(void* m);
 
+#line 340
 static void ccThMenuDelete(void* m)
 {
     delete (ccMenuCtrl*)m;
+
     ccMenu = 0;
 }
 
@@ -2393,6 +2395,7 @@ void ccMenuCtrl::SetPanelBure(int id, short bure)
 
 // Menus with their own display routine
 #line 2528
+#line 2528
 void ccMenuCtrl::ExceptionDisp()
 {
     switch (menu) {
@@ -3225,14 +3228,18 @@ void ccMenuCtrl::ChangeMenu()
     menuWindowPr->InitCursol(1);
 }
 
+#line 3721
 void ccMenuCtrl::ChangeMenu(int m)
 {
     menuNext = m;
     menuList[menuNext].prev = menu;
+
     proccess = 0;
     waitCount = 0;
+
     menuStatus = 3;
     firstTime = 0;
+
     menuWindow->InitCursol(1);
     menuWindowPr->InitCursol(1);
 }
@@ -3244,9 +3251,11 @@ static int DroppedTargetFix()
 }
 
 // 88 means a menu change is pending
+#line 3779
 int ccMenuCtrl::CheckMenuType()
 {
     return menu != menuNext ? 88 : menu;
+
 }
 
 // lim: bit 1 clamps row, bit 0 page; af restarts the help fade
@@ -3459,6 +3468,7 @@ int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
 
 // lim: bit 0 clamps x, bit 1 clamps y
 // Returns bit 0 = vertical move, bit 1 = horizontal move
+#line 4030
 #line 4030
 int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys)
 {
@@ -21776,13 +21786,13 @@ void ccMenuCtrl::GtTownMenu()
 }
 
 // Marks towns with an unread gate word
+#line 23168
 void ccMenuCtrl::GtTownMenuDisp()
 {
     int i;
     short townList[5];
     int ty;
     int j;
-
     ty = 0;
     for (i = 0; i < 5; i++) {
         if (saveData->townMoveFlag & (1 << i)) {
@@ -23566,11 +23576,14 @@ void ccMenuCtrl::TransFieldMenu()
     }
 }
 
+#line 25243
 void ccOpenGameOverMenu()
 {
     game->ChangeRequest(1, 7);
+
 }
 
+#line 25255
 #line 25255
 void ccMenuCtrl::AreaInfoMenu()
 {
@@ -23614,13 +23627,14 @@ static char* menuFaceCcsList[38] = {
     "xwin_f00", "TEX_xwin_f18",
 };
 // Character 0 uses row 18 until the player colour is chosen
+#line 25310
 static char** ccCheckMenuFaceName(int num)
 {
     if (num == 0 && !saveData->plcol) { num = 18; }
-
     return &menuFaceCcsList[num * 2];
 }
 
+#line 25314
 static char** ccCheckMenuFaceNameParty(int num)
 {
     int id;
@@ -23631,7 +23645,6 @@ static char** ccCheckMenuFaceNameParty(int num)
     }
 
     if (id == 0 && !saveData->plcol) { id = 18; }
-
     return &menuFaceCcsList[id * 2];
 }
 
@@ -23657,6 +23670,7 @@ int ccGetParamColor(int n0, int n1)
 }
 
 // Gauge colour by fill percentage
+#line 25354
 #line 25354
 int ccGetNowMaxColor(int n, int m)
 {

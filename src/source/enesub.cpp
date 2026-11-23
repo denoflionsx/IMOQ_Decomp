@@ -645,16 +645,22 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
     }
 }
 
+#line 1508
 void ccPrimRadiate::setLight(float* lp)
 {
+
     ccTransPosFW2LW(lp, lp);
     lgt->SetTransMatrix(lp);
+
     cc3d->AddLightGrp(lgt);
+
     lgtFlag = 1;
 }
 
+#line 1520
 void ccPrimRadiate::delLight()
 {
+
     if (lgtFlag) {
         cc3d->DelLightGrp(lgt);
         lgtFlag = 0;
@@ -1023,6 +1029,7 @@ int ccCheckDustColor(ccChar* tp)
     return c;
 }
 
+#line 2420
 #line 2420
 void ccEnemyEffDust(float* lpos, int num, float scale)
 {
@@ -2408,6 +2415,7 @@ void ccEnemyWeapon::ctrlRadiate()
     }
 }
 
+#line 5519
 bool ccEnemyWeapon::checkWeapon(int lact, int latk)
 {
     bool ret = false;
@@ -2434,7 +2442,6 @@ bool ccEnemyWeapon::checkWeapon(int lact, int latk)
             break;
         }
     }
-
     return ret;
 }
 
@@ -2463,6 +2470,7 @@ ccEnemyWeaponCtrl::ccEnemyWeaponCtrl(int wn, ccEnemyWpInfo* wi, ccEntryObj* op)
     }
 }
 
+#line 5589
 #line 5589
 ccEnemyWeaponCtrl::~ccEnemyWeaponCtrl()
 {

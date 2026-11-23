@@ -95,13 +95,13 @@ void ccRingBufferTh::OpenBuffer(void* adrs, unsigned int bsize, unsigned int bnu
     buffType = 0;
 }
 
+#line 356
 void ccRingBufferTh::CloseBuffer()
 {
     if (wsema != -1) {
         DeleteSema(wsema);
         wsema = -1;
     }
-
     if (rsema != -1) {
         DeleteSema(rsema);
         rsema = -1;
@@ -109,6 +109,7 @@ void ccRingBufferTh::CloseBuffer()
 
     ccFree(blockInfo);
     blockInfo = 0;
+
     if (buffMine && buffAdrs) {
         ccFree(buffAdrs);
     }
@@ -118,13 +119,17 @@ void ccRingBufferTh::CloseBuffer()
     buffSize = 0;
 }
 
+#line 377
 void ccRingBufferTh::ResetBuffer()
 {
     unsigned int i;
 
     wbyte = rbyte = 0;
+
     wbptr = wbend = 0;
+
     rbptr = rbend = 0;
+
     wblock = blockInfo;
     rblock = blockInfo;
     if (blockInfo) {
@@ -136,6 +141,7 @@ void ccRingBufferTh::ResetBuffer()
     }
 }
 
+#line 411
 #line 411
 int ccRingBufferTh::CheckCancelWriteBlock()
 {
@@ -330,57 +336,63 @@ void ccRingBufferTh::SetReadPointer(void* adrs)
     rbend = rblock->adrs + blockSize;
 }
 
+#line 790
 unsigned char ccRingBufferTh::ReadU8()
 {
     if (rbptr < rbend || CheckReadBlock(0)) {
+
         return *((unsigned char*&)rbptr)++;
     }
-
     return 0;
 }
 
+#line 806
 unsigned short ccRingBufferTh::ReadU16()
 {
     if (rbptr < rbend || CheckReadBlock(0)) {
+
         return *((unsigned short*&)rbptr)++;
     }
-
     return 0;
 }
 
+#line 814
 signed short ccRingBufferTh::ReadS16()
 {
     if (rbptr < rbend || CheckReadBlock(0)) {
+
         return *((signed short*&)rbptr)++;
     }
-
     return 0;
 }
 
+#line 822
 unsigned int ccRingBufferTh::ReadU32()
 {
     if (rbptr < rbend || CheckReadBlock(0)) {
+
         return *((unsigned int*&)rbptr)++;
     }
-
     return 0;
 }
 
+#line 830
 int ccRingBufferTh::ReadS32()
 {
     if (rbptr < rbend || CheckReadBlock(0)) {
+
         return *((int*&)rbptr)++;
     }
-
     return 0;
 }
 
+#line 838
 float ccRingBufferTh::ReadFloat()
 {
     if (rbptr < rbend || CheckReadBlock(0)) {
+
         return *((float*&)rbptr)++;
     }
-
     return 0.0f;
 }
 
@@ -416,9 +428,11 @@ void ccRingBufferTh::ReadStruct(void* data, unsigned int size)
     }
 }
 
+#line 872
 void ccRingBufferTh::ReadPadding(int val)
 {
     if (val) {
+
         rbptr = (char*)(((upointer)rbptr + (val - 1)) & ~(val - 1));
     }
 }

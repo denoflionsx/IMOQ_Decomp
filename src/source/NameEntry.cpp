@@ -394,25 +394,23 @@ void NameEntry_Control::InfoMoveCur()
     }
 }
 
+#line 577
 int NameEntry_Control::CheckSpace()
 {
     int res;
     char cbuf[3];
     NameBlockL L_buf;
-
     ARRAY_ASSIGN(L_buf, KanjiCodeBlock[m_CurPos.Y]);
+
     cbuf[0] = L_buf[m_CurPos.X * 2];
     cbuf[1] = L_buf[m_CurPos.X * 2 + 1];
     cbuf[2] = 0;
+
     res = strcmp(cbuf, "");
     if (res != 0) { res = strcmp(cbuf, "@A"); }
-
     if (res != 0) { res = strcmp(cbuf, "ct"); }
-
     if (res != 0) { res = strcmp(cbuf, "Sp"); }
-
     if (res == 0) { return 1; }
-
     return 0;
 }
 
@@ -421,10 +419,13 @@ inline void SetRealName(ccSaveData* data, char* name)
     strcpy(data->plRealName, name);
 }
 
+#line 626
 void NameEntry_Control::SetSaveData()
 {
+
     strcpy(saveData->plName, m_EntryGameName);
     SetRealName(saveData, m_EntryName);
+
 }
 
 void NameEntry_Control::NameSelSet()
@@ -1674,9 +1675,12 @@ void NameEntry_Control::Init()
     ccPortVolSet(0, hdSynPortVol[0]);
 }
 
+#line 2513
 void NameEntry_Control::Delete()
 {
+
     ccDelMenuWindow();
+
     delete[] m_KanjiList;
     delete m_KanjiLayer;
     delete m_menu;
@@ -1734,12 +1738,15 @@ void NameEntry_Control::SetALLPos()
     m_FacePos.Y = 0xE;
 }
 
+#line 2673
 void NameEntry_Control::SearchPoint()
 {
     m_ListNum = 0;
     m_KanjiCordNum = 0;
+
 }
 
+#line 2683
 #line 2683
 void NameEntry_Control::InitCurXY(CUR_XY& xypos)
 {
@@ -2104,22 +2111,28 @@ void NameEntry_Control::SetEigo()
     m_Min.Y = 0;
 }
 
+#line 3318
 void NameEntry_Control::PlayEigo()
 {
     if (m_NowMode != 2) { SetReserveACT(); }
+
 }
 
+#line 3327
 void NameEntry_Control::SetKanji()
 {
     if (m_ALL_Lock != 0) { m_ALL_Lock = 0; }
 
     m_MainAct = 0xB;
+
     m_Max.X = 9;
     m_Max.Y = 4;
     m_Min.X = 0;
     m_Min.Y = 0;
+
     m_dat->ResetFlg = 1;
     m_ExKanjiLock = 1;
+
 }
 
 void NameEntry_Control::PlayKanji()
@@ -2197,17 +2210,21 @@ void NameEntry_Control::SubSetKanji(int mode)
     }
 }
 
+#line 3440
 void NameEntry_Control::SetKigou()
 {
     if (m_ALL_Lock != 0) { m_ALL_Lock = 0; }
 
     m_MainAct = 9;
+
     m_Max.X = 0xC;
     m_Max.Y = 4;
     m_Min.X = 0;
     m_Min.Y = 0;
+
 }
 
+#line 3454
 #line 3454
 void NameEntry_Control::PlayKigou()
 {

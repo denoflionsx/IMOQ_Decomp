@@ -58,8 +58,10 @@ inline void CopyPosOf(float* d, ccChar* c)
     sceVu0CopyVector(d, c->pos);
 }
 
+#line 277
 static void ccThBoss02Delete(void* bs)
 {
+
     delete (ccBoss02*)bs;
 }
 
@@ -952,12 +954,14 @@ void ccBoss02::ActionDecision()
     }
 }
 
+#line 1728
 void ccBoss02::ActionEnd()
 {
     if (targetChar) { NO++; }
 
     endFlg = 1; ActionStartFlg = 0.0f;
     if (SubNO == 0) { MoveFlg = 0; }
+
 }
 
 void ccBoss02::SwitchActionPattern(int pattern)
@@ -1223,14 +1227,19 @@ void ccBoss02::SwitchActionPattern(int pattern)
     }
 }
 
+#line 2062
 void ccBoss02::Pattern01()
 {
+
     moveDirc = targetDirc;
     PosB = (PosA - PosB) / 8.0f;
     SpdUp(PosB, 5.0f);
+
     if (targetDist <= 500.0f) {
+
         ResetData();
     }
+
 }
 
 void ccBoss02::Pattern02()
@@ -1698,11 +1707,13 @@ void ccBoss02::SkillAttack()
     }
 }
 
+#line 2729
 void ccBoss02::DataDrainAtk()
 {
     LockPlayer(0);
     ChangeAction(6, 0, 4);
     ResetData();
+
 }
 
 int ccBoss02::GetRndSkill_INIS(int atb)
@@ -1721,11 +1732,13 @@ int ccBoss02::GetRndSkill_INIS(int atb)
     }
 }
 
+#line 2766
 void ccBoss02::Checkstate()
 {
-    if (!(targetDist <= 500.0f)) { NO -= 2; }
 
+    if (!(targetDist <= 500.0f)) { NO -= 2; }
     ResetData();
+
 }
 
 unsigned char ccBoss02::CheckRange(float* pos)
@@ -1846,6 +1859,7 @@ void ccBoss02::CharRangeHold()
     }
 }
 
+#line 2978
 #line 2978
 void ccBoss02::LockTarget()
 {

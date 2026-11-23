@@ -202,8 +202,10 @@ static int boss05EpitaphActTbl[26] = {
     19, -1,
 };
 
+#line 702
 static void ccThBoss05Delete(void* bs)
 {
+
     delete (ccBoss05*)bs;
 }
 
@@ -521,6 +523,7 @@ int ccBoss05::IsValidArea(float* _posP)
     return 0;
 }
 
+#line 1482
 #line 1482
 void ccBoss05::Affect()
 {
@@ -1857,6 +1860,7 @@ void ccBoss05Brother::Main()
     }
 }
 
+#line 3715
 void ccBoss05Brother::Think()
 {
     switch (actNum) {
@@ -1864,18 +1868,23 @@ void ccBoss05Brother::Think()
         OnThinkNeutral();
         break;
     case 12:
+
         OnThinkEpitaph();
         break;
     case 4:
+
         OnThinkWave();
         break;
     case 21:
+
         OnThinkTornade();
         break;
     case 14:
+
         OnThinkDead();
         break;
     case 13:
+
         OnThinkEpitaphWave();
         break;
     }
@@ -2309,6 +2318,7 @@ void ccBoss05Brother::OnThinkDead()
 }
 
 // Follows the boss's action change
+#line 4287
 void ccBoss05Brother::Order(int on)
 {
     switch (on) {
@@ -2317,24 +2327,30 @@ void ccBoss05Brother::Order(int on)
         ChangeAction(0, 1, 4);
         break;
     case 4:
+
         m_bWaveEnd = 0;
         anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
         ChangeAction(4, 3, 4);
         break;
     case 3:
     case 5:
+
         ChangeAction(15, 3, 4);
         break;
     case 14:
+
         ChangeAction(14, 3, 4);
         break;
     case 21:
+
         ChangeAction(21, 3, 4);
         break;
     case 12:
+
         ChangeAction(12, 3, 4);
         break;
     default:
+
         ChangeAction(on, 3, 4);
         break;
     }
@@ -2411,6 +2427,7 @@ void ccBoss05Brother::Affect()
     }
 }
 
+#line 4428
 #line 4428
 void ccBoss05Brother::OnExit()
 {

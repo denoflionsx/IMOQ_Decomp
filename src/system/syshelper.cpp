@@ -155,13 +155,14 @@ template <class Entry> static inline void Reset_Search_Table(Entry*& table, u16&
     count = 0;
 }
 
+#line 380
 void ccChunkSearchResult::Reset(unsigned short tSize)
 {
     if (tbl) { delete[] tbl; }
+
     if (tSize == 0) {
         tSize = 64;
     }
-
     tbl = new ccChunkSearchTbl[tSize];
     tblSize = tSize;
     num = 0;

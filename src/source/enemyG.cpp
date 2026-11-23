@@ -326,9 +326,11 @@ unsigned char ccEnemyG::freeze()
     return 0;
 }
 
+#line 854
 void ccEnemyG::think()
 {
     if (goldFlag) {
+
         thinkGold();
     }
     else {

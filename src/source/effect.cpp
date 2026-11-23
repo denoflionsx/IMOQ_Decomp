@@ -566,8 +566,10 @@ void ccThEffectStr(void* data)
     }
 }
 
+#line 1228
 void ccThEffectStrDelete(void*)
 {
+
     delete effcStr;
 }
 
@@ -794,8 +796,10 @@ void ccEffectCtrl::MainStr()
     ccLayer::active = alp;
 }
 
+#line 1774
 ccEffect* ccNewEffect(int e)
 {
+
     return effc->NewEffect(e, 0);
 }
 
@@ -3433,6 +3437,7 @@ void ccEffect::FadeIn(int fadeInTime, int tt)
 }
 
 #line 5489
+#line 5489
 void ccEffect::FadeOut(int fadeOutTime, int tt)
 {
     if (cnt >= tt - fadeOutTime) {
@@ -3456,6 +3461,7 @@ void ccEffect::FadeInOut(int fadeInTime, int fadeOutTime, int life)
     }
 }
 
+#line 5521
 void ccEffect2::InitEffect(int effectID)
 {
     id = effectID;
@@ -3464,6 +3470,7 @@ void ccEffect2::InitEffect(int effectID)
     age = 0;
     cnt = 0;
     endFlag = 0;
+
     targetPtr = 0;
     effPtr = 0;
 }
@@ -5640,8 +5647,10 @@ ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag)
     return eff;
 }
 
+#line 8879
 ccEffect* effSkillStart(ccChar* tp, int id, int item, int sw)
 {
+
     return effSkillStart(tp, ccGetSkillParam(id), item, sw);
 }
 
@@ -7394,6 +7403,7 @@ void ccEffect::MainStr()
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 12024
 #line 12024
 int effCheckAttributeGuardEntry(ccChar* tp)
 {

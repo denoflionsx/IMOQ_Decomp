@@ -683,8 +683,10 @@ void Data_Control::Init()
     saveSys->SlotSelectReq();
 }
 
+#line 1043
 void Data_Control::Delete()
 {
+
     delete m_Cur;
     delete m_KanjiLayer;
     delete[] m_KanjiInfo;
@@ -750,14 +752,18 @@ int DataLoad_Control::Main_Control()
     return 0;
 }
 
+#line 1128
 DataLoad_Control::DataLoad_Control()
 {
+
     m_DataAct = 0;
     Init();
+
 }
 
 DataLoad_Control::~DataLoad_Control()
 {
+
     Delete();
 }
 
@@ -786,15 +792,19 @@ int NextDataLoad_Control::Main_Control()
     return 0;
 }
 
+#line 1185
 NextDataLoad_Control::NextDataLoad_Control()
 {
+
     m_DataAct = 0;
     Init();
     m_PrevFlg = 1;
+
 }
 
 NextDataLoad_Control::~NextDataLoad_Control()
 {
+
     Delete();
 }
 
@@ -915,23 +925,29 @@ void BootMem_Control::Init()
     m_DrawFlg = -1;
 }
 
+#line 1350
 void BootMem_Control::Delete()
 {
+
     delete m_Cur;
     delete m_KanjiLayer;
     delete[] m_KanjiInfo;
     delete[] m_KanjiDia;
+
     m_KanjiLayer = 0;
     m_KanjiInfo = 0;
     m_KanjiDia = 0;
+
 }
 
 BootMem_Control::BootMem_Control()
 {
+
     Init();
 }
 
 BootMem_Control::~BootMem_Control()
 {
     Delete();
+
 }

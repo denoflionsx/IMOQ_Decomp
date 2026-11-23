@@ -1491,6 +1491,7 @@ void MailList_control::MoveLine(int& pos, int line)
     }
 }
 
+#line 2115
 int MailList_control::ReplyList(ccMailData* mail, int ResNo)
 {
     ccReMailData* one;
@@ -1498,16 +1499,22 @@ int MailList_control::ReplyList(ccMailData* mail, int ResNo)
 
     one = &mail->oneRes;
     two = &mail->twoRes;
+
     reskanji[0].SetPos(24.0f, 22.0f);
     reskanji[0].Disp(one->title, -1, 1.0f, 1.0f);
+
     reskanji[1].SetPos(24.0f, 40.0f);
     ResKanji()[1].Disp(two->title, -1, 1.0f, 1.0f);
+
     reskanji[2].SetPos(24.0f, 58.0f);
     ResKanji()[2].Disp(STR_NORES, -1, 1.0f, 1.0f);
+
     reskanji[3].SetPos(10.0f, 5.0f);
     ResKanji()[3].Disp(STR_SEL_REMAIL, -1, 1.0f, 1.0f);
+
     TimeAlphaCurDraw(8, ResNo * 17 + 26, 1, resmask);
     return 0;
+
 }
 
 void MailList_control::CheckList(int CheckNo)
@@ -1542,16 +1549,20 @@ void MailList_control::InfoWindowEnd()
     ResWindow(0, 0);
 }
 
+#line 2201
 int MailList_control::FlgCheck(ccMailData* flgmail)
 {
     switch (flgmail->reFlg) {
     case 0:
+
         MailMode = 2;
         break;
     case 1:
+
         MailMode = 3;
         break;
     }
 
     return flgmail->reFlg;
+
 }

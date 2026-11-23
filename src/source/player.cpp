@@ -133,8 +133,10 @@ ccSpcChar* ccPlayerStart(int listNum, int cmd)
     return plw.pw;
 }
 
+#line 292
 void ccThPlayerDelete(void*)
 {
+
     delete plw.pw;
 }
 
@@ -627,6 +629,7 @@ int ccPlayer::ControlMove()
     return 1;
 }
 
+#line 1478
 #line 1478
 float ccPlayer::PadLeverPower(float p)
 {
@@ -1518,8 +1521,10 @@ int ccPlayer::P2WPos(float* wp, float* pp)
     return result;
 }
 
+#line 2743
 float ccSetGroundHeight(float x, float y)
 {
+
     return worldman->GetHeight(x, y);
 }
 
@@ -1768,8 +1773,10 @@ void ccPlayer::CheckNote(ccAnmNote* note)
     }
 }
 
+#line 3726
 void ccPlayerCheckNote(ccAnmNote* note)
 {
+
     plw.pw->CheckNote(note);
 }
 
@@ -1924,6 +1931,7 @@ void ccPlayer::BreakSomething(ccChar* tp)
     SetArmsEffectColor(1);
 }
 
+#line 3979
 #line 3979
 int ccCheckGtHackAnm()
 {

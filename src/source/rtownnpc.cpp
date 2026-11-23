@@ -401,10 +401,10 @@ ccChar* ccSetRtownPC(int npcId, int marker)
     return ret;
 }
 
+#line 1033
 ccChar* ccEntryRtownPC(ccEntry* ent)
 {
     ccRtownPC* rtpc = new ccRtownPC(ent);
-
     return rtpc;
 }
 

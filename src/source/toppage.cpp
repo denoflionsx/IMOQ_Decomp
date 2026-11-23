@@ -134,6 +134,7 @@ inline int ccThToppageCtrl::_GetCommand()
 }
 
 // After the constructor so it is not inlined there
+#line 231
 void ccThToppageCtrl::_SetCommand(int cmd)
 {
     m_cmd = cmd;
@@ -142,12 +143,14 @@ void ccThToppageCtrl::_SetCommand(int cmd)
         m_anmCommand = m_anmLogin;
         break;
     case 1:
+
         if (m_bBBSNew)
             m_anmCommand = m_anmBBSNew;
         else
             m_anmCommand = m_anmBBS;
         break;
     case 2:
+
         m_anmCommand = m_anmQuit;
         break;
     }
@@ -174,6 +177,7 @@ void ccThToppageCtrl::Main()
     }
 }
 
+#line 333
 void ccThToppageCtrl::_Enter()
 {
     int anmEnd;
@@ -182,10 +186,13 @@ void ccThToppageCtrl::_Enter()
     anmEnd = m_anmEnter->AnimateForward();
     m_anmEnter->Draw();
     cnt = m_anmEnter->frameNow;
+
     if (cnt == 1)
         ccSeOn(9);
+
     else if (cnt == 60)
         ccSeOn(10);
+
     else if (anmEnd || (ccSys->pad[0].push & saveData->assignPADcancel)) {
         scFadeDef->EntryFlash(30, 0x80E0FFFF);
         _ChangeMode(1);

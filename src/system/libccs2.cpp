@@ -1167,10 +1167,10 @@ void ccStream::Decode_Shadow()
     chunk->length = s->shd.length;
 }
 
+#line 2512
 ccLayerChunkTbl::~ccLayerChunkTbl()
 {
     if (defaultLayerChunk) { delete defaultLayerChunk; }
-
     if (defaultShadowChunk) { delete defaultShadowChunk; }
 }
 
@@ -2192,6 +2192,7 @@ void ccStream::Decode_Frame()
     frameEnd = readBuff->ReadU32() - 1;
 }
 
+#line 4159
 #line 4159
 unsigned int ccStream::DecodeF_Top()
 {
@@ -3503,11 +3504,14 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
     ccFree(l_indexTbl);
 }
 
+#line 5928
 void ccAnm::SetAnm(ccStream* ccsc, char* name, unsigned int chgframe)
 {
+
     SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), chgframe);
 }
 
+#line 5936
 #line 5936
 void ccAnm::SetLightEnv(ccAnmOption opt)
 {

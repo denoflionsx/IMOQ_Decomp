@@ -382,12 +382,15 @@ ccChar* ccEntryGimCircle(ccEntry* ent)
     return gw;
 }
 
+#line 891
 static void ccDestMagicCircle(ccEntryObj* obj)
 {
     ccMagicCircle* gw;
 
     gw = (ccMagicCircle*)obj;
+
     gw->DeletePart();
+
 }
 
 // Must stay before the constructor (string order)

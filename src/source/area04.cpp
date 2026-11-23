@@ -158,12 +158,14 @@ EVENTAREA04::EVENTAREA04()
     lensflare = new LENSFLARE(effccs);
 }
 
+#line 225
 EVENTAREA04::~EVENTAREA04()
 {
     int i;
 
     delete lensflare;
     for (i = 0; i < 25; i++) delete cloud[i];
+
 }
 
 void EVENTAREA04::DrawBG()

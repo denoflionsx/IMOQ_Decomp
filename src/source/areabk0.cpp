@@ -314,21 +314,20 @@ EVENTAREAB8::EVENTAREAB8()
     }
 }
 
+#line 385
 EVENTAREAB8::~EVENTAREAB8()
 {
     int i;
-
     worldman->SetTransMode(0);
     delete discAnm;
     for (i = 0; i < 40; i++) {
         delete rock[i].rock;
     }
-
     for (i = 0; i < 25; i++) delete cloud[i];
 
     for (i = 0; i < 6; i++) delete body[i];
-
     delete bodyanm;
+
 }
 
 void EVENTAREAB8::DrawBG()
@@ -370,6 +369,7 @@ void EVENTAREAB8::DrawObj()
     }
 }
 
+#line 453
 #line 453
 void EVENTAREAB8::DrawObj2()
 {
@@ -415,6 +415,7 @@ int EVENTAREAB8::IsMove()
 void EVENTAREAB8::HitDisable(int num)
 {
     if (game->field == 12) {
+
         switch (num) {
         case 0:
         case 1:
@@ -423,11 +424,13 @@ void EVENTAREAB8::HitDisable(int num)
             break;
         }
     }
+
 }
 
 void EVENTAREAB8::HitEnable(int num)
 {
     if (game->field == 12) {
+
         switch (num) {
         case 0:
         case 1:
@@ -436,6 +439,7 @@ void EVENTAREAB8::HitEnable(int num)
             break;
         }
     }
+
 }
 
 void EVENTAREAB8::Draw()
@@ -540,6 +544,7 @@ void EVENTAREAB8::Draw()
     }
 }
 
+#line 632
 void EVENTAREAB8::DrawRock()
 {
     int i;
@@ -553,7 +558,6 @@ void EVENTAREAB8::DrawRock()
             t *= 0.025f;
             rock[i].rock->SetTransparency(t);
         }
-
         if (rock[i].life < 40) {
             t = rock[i].life;
             t *= 0.025f;
@@ -561,9 +565,12 @@ void EVENTAREAB8::DrawRock()
         }
 
         ccRotate(rock[i].rot, rock[i].dirc);
+
         r[0] = rock[i].rot;
+
         rock[i].pos[2] += rock[i].speed;
         rock[i].life--;
+
         if (ccCheckCameraDeg(rock[i].pos, 0x3000)) {
             rock[i].rock->SetMatrix_PosRotXYZ(rock[i].pos, r);
             rock[i].rock->Draw();
@@ -573,5 +580,6 @@ void EVENTAREAB8::DrawRock()
             floatRockPos[rock[i].x][rock[i].y] = 0;
             SetFloatRockParam(&rock[i]);
         }
+
     }
 }

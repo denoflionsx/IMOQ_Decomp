@@ -13,6 +13,7 @@
 #include "system/system.h"
 #include "source/boss.h"
 
+#line 139
 ccUprollStr::ccUprollStr()
 {
     int i;
@@ -29,7 +30,6 @@ ccUprollStr::ccUprollStr()
         line[i].sx = 1.0f;
         line[i].sy = 1.0f;
     }
-
     lineTop = 0;
     lineNum = 0;
     x = 0;
@@ -182,11 +182,11 @@ ccDamUprStr::ccDamUprStr()
     ch = 0;
 }
 
+#line 387
 void ccDamUprStr::ResetAll()
 {
     ccList2* nowl;
     ccList2* nextl;
-
     for (nowl = root.next; nowl != &root; nowl = nextl) {
         nextl = nowl->next;
         delete (ccDamUprStr*)nowl;
@@ -300,6 +300,7 @@ static inline ccDamUprStr* Search(ccChar* ch)
     return 0;
 }
 
+#line 516
 ccDamUprStr* ccDamUprStr::AddStr(const char* str, int col, int ftype, ccChar* ch, float sx, float sy)
 {
     ccDamUprStr* damupr;
@@ -309,7 +310,6 @@ ccDamUprStr* ccDamUprStr::AddStr(const char* str, int col, int ftype, ccChar* ch
         damupr = new ccDamUprStr;
         damupr->ch = ch;
     }
-
     damupr->uproll.AddStr(str, col, ftype, sx, sy);
     damupr->uproll.dispSw = 0;
     return damupr;

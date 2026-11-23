@@ -385,8 +385,10 @@ void ccGimSymbol::invokeEff()
     ccParticleExplode(expPos, expSpd, 1.5f, 1);
 }
 
+#line 700
 void ccGimSymbol::symDelLight()
 {
+
     if (lgtFlag) {
         cc3d->DelLightGrp(lgt);
         lgtFlag = 0;

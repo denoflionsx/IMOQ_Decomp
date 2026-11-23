@@ -117,8 +117,10 @@ static char* Kyvia01AnmTbl[15] = {
     "ANM_ex01nut0", "ANM_ex01dmg0", "ANM_ex01dmg0", "ANM_ex01atc0", "ANM_ex01atc0", "ANM_ex01atc0", 0, 0, 0, 0, 0, 0, "ANM_ex01nut0", 0, "ANM_ex01dea0",
 };
 
+#line 223
 static void ccThKyvia01Delete(void* bs)
 {
+
     delete (ccBossKyvia01*)bs;
 }
 
@@ -781,6 +783,7 @@ int ccBossKyvia01::CheckDmgSmokeEff()
     return HpProccess;
 }
 
+#line 1312
 #line 1312
 int ccBossKyvia01::KyviaMagicDamage(float* pos)
 {

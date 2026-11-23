@@ -102,10 +102,12 @@ void ccBossCam::QuakeCam(float* vec)
     QuakeFlg = 1;
 }
 
+#line 213
 void ccBossCam::SetRotXLimit(float rot)
 {
     BasisRot = rot;
     LimitRot = 1.0f - rot;
+
 }
 
 void ccBossCam::GetPosViewDirc(float* SetRot)
@@ -172,12 +174,14 @@ void ccBossCam::SetMode(int mode, float SetRenge, float* SetHi, ccChar* tmpchar)
     }
 }
 
+#line 345
 void ccBossCam::SetFreeCamPosView(float* pos, float* view)
 {
     if (ResetFlg == 5) {
         sceVu0CopyVector(CamView, view);
         sceVu0CopyVector(CamPos, pos);
     }
+
 }
 
 void ccBossCam::Pad_Control()
@@ -479,6 +483,7 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
     return rot;
 }
 
+#line 804
 #line 804
 ccBossCam::~ccBossCam()
 {

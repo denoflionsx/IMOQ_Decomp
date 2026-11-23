@@ -327,8 +327,10 @@ static int boss08ActNormalTbl[15] = { 2, 60, 3, 15, 8, 2, 150, 14, 2, 150, 1, 15
 void ccThBoss08b_Main(ccTscb* tscb);
 void ccThBoss08c_Main(ccTscb* tscb);
 
+#line 533
 static void ccThBoss08Delete(void* bs)
 {
+
     delete (ccBoss08*)bs;
 }
 
@@ -410,6 +412,7 @@ ccBoss08::ccBoss08()
     }
 }
 
+#line 778
 #line 778
 ccBoss08::~ccBoss08()
 {
@@ -510,6 +513,7 @@ void ccBoss08::Affect()
     }
 }
 
+#line 1044
 void ccBoss08::Think()
 {
     switch (actNum) {
@@ -518,33 +522,43 @@ void ccBoss08::Think()
         break;
     case 1:
     case 2:
+
         OnThinkDmg();
         break;
     case 3:
+
         OnThinkFlash();
         break;
     case 4:
+
         OnThinkPollen();
         break;
     case 5:
+
         OnThinkBodyPress();
         break;
     case 6:
+
         OnThinkWave();
         break;
     case 14:
+
         OnThinkDie();
         break;
     case 20:
+
         OnThinkMagic();
         break;
     case 16:
+
         OnThinkEscape();
         break;
     case 21:
+
         OnThinkSeed();
         break;
     default:
+
         ChangeAction(0, 1, 4);
         break;
     }
@@ -777,6 +791,7 @@ inline void ccBoss08::ChangeNextPattern()
     ccBoss::ChangeNextPattern();
 }
 
+#line 1429
 #line 1429
 void ccBoss08::OnThinkDmg()
 {

@@ -135,13 +135,16 @@ void ccFont::MakeSignedNum(int clm, slong num)
     MakePacketStr(fontTempStr, 0);
 }
 
+#line 239
 static void bits2str(int bit, int clm, ulong num, char* str)
 {
     ulong mask;
     int i;
 
     mask = maskTbl[bit];
+
     str[clm] = 0;
+
     for (i = clm - 1; i >= 0; i--) {
         str[i] = hexTbl[num & mask];
         num >>= bit;
@@ -235,13 +238,16 @@ void ccKanji::Init(int l, int m)
     ctrl |= 0x10;
 }
 
+#line 392
 ccKanji::~ccKanji()
 {
+
     ccFree(texAdrs[1]);
     ccFree(texAdrs[0]);
     delete bltGrp;
 }
 
+#line 822
 static unsigned short ccGetExtendedCode(unsigned short code)
 {
     switch (code) {
@@ -276,7 +282,6 @@ static unsigned short ccGetExtendedCode(unsigned short code)
         code = 0x2544;
         break;
     }
-
     return code;
 }
 
@@ -1110,6 +1115,7 @@ int ccKanjiStrWidth(char* m, int kt)
     return i;
 }
 
+#line 2058
 #line 2058
 char* ccKanjiStrSeparate(char* m, int n)
 {

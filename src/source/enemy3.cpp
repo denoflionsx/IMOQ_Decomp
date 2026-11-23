@@ -133,8 +133,10 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
     destFunc = ccDestEnemy3;
 }
 
+#line 346
 void ccEnemy3::think()
 {
+
     defaultThink();
 }
 

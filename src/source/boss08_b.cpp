@@ -43,7 +43,6 @@ public:
     void PreDrawAnm()
     {
         sceVu0FVECTOR s = { 1.5f, 1.5f, 1.5f, 1.0f };
-
         anmStatus = anm->AnimateForward();
         anm->SetMatrix_PosRotZYXScale(pos, dirc, s);
     }
@@ -87,6 +86,7 @@ public:
     /* 0x29364 */ ccIBossEff* m_bossEff;
     /* 0x29370 */ ENTRYAFTERIMAGE_T m_eai;
     /* 0x293C0 */ ENTRYAFTERIMAGE_T m_eaiRD;
+
     /* 0x29410 */ int m_bBarriar;
     /* 0x29414 */ int m_barriarAnmStatus;
     /* 0x29418 */ int m_patMode;
@@ -2013,8 +2013,10 @@ ccBoss08Root::ccBoss08Root()
     m_quakeTime = 0;
 }
 
+#line 3183
 ccBoss08Root::~ccBoss08Root()
 {
+
     delete anm; anm = 0;
 }
 

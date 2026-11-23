@@ -155,6 +155,7 @@ int ccNaviSearchNearLandmarkN(float* pos, int n)
     return result;
 }
 
+#line 934
 ccNavi::ccNavi()
 {
     int i;
@@ -167,9 +168,9 @@ ccNavi::ccNavi()
     dist = 0.0f;
     dirc = 0.0f;
     for (i = 0; i < 48; i++) route[i] = 0;
-
     beacon.num = 0;
     beacon.pos = 0;
+
     if (game->GetArea() == 2) { SetDungeonMapInfo(); }
 }
 
@@ -264,6 +265,7 @@ set:
     return result;
 }
 
+#line 1107
 #line 1107
 unsigned char* ccNavi::SetRouteP2M(unsigned char* rt, int start, int goal)
 {

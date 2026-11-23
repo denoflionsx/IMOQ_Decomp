@@ -603,28 +603,35 @@ void ccOpening_Control::AllDraw()
     }
 }
 
+#line 673
 void ccOpening_Control::ChangeMainAct(int mode)
 {
     switch (m_NowVol) {
     case 1:
+
         switch (mode) {
         case 0:
             m_MainAct = 4;
             break;
         case 1:
+
             m_MainAct = 6;
             break;
         case 2:
+
             m_MainAct = 8;
             break;
         case 3:
         case 4:
+
             m_MainAct = 12;
             break;
         case 5:
+
             m_MainAct = 2;
             break;
         case 6:
+
             m_MainAct = 15;
             break;
         }
@@ -632,26 +639,32 @@ void ccOpening_Control::ChangeMainAct(int mode)
     case 2:
     case 3:
     case 4:
+
         switch (mode) {
         case 0:
             m_MainAct = 4;
             break;
         case 1:
+
             m_MainAct = 6;
             break;
         case 2:
+
             m_MainAct = 8;
             break;
         case 3:
             m_MainAct = 10;
             break;
         case 4:
+
             m_MainAct = 12;
             break;
         case 5:
+
             m_MainAct = 2;
             break;
         case 6:
+
             m_MainAct = 15;
             break;
         }
@@ -659,6 +672,7 @@ void ccOpening_Control::ChangeMainAct(int mode)
     }
 
     m_FlashFlg = 1;
+
 }
 
 // FAKEMATCH
@@ -819,12 +833,15 @@ void ccOpening_Control::Delete()
     delete m_O_light;
 }
 
+#line 995
 ccOpening_Control::ccOpening_Control()
 {
     m_NowVol = volumeNum;
     Init();
+
 }
 
+#line 1002
 #line 1002
 ccOpening_Control::~ccOpening_Control()
 {
@@ -985,6 +1002,7 @@ void ccOpening_Control::PlayNeutral()
     }
 }
 
+#line 1156
 void ccOpening_Control::PlayNewGame()
 {
     if (m_Ne_SW) {
@@ -992,8 +1010,10 @@ void ccOpening_Control::PlayNewGame()
         m_NewGameSW = 0;
         m_StartMode = 2;
     }
+
 }
 
+#line 1168
 void ccOpening_Control::PlayParodyGame()
 {
     if (m_Ne_SW) {
@@ -1001,8 +1021,8 @@ void ccOpening_Control::PlayParodyGame()
         m_NewGameSW = 4;
         m_StartMode = 2;
     }
-
     SetParodyFlag(saveData);
+
 }
 
 void ccOpening_Control::PlayDataLoad()
@@ -1225,6 +1245,7 @@ void ccOpening_Control::SwitchCur(int cur)
 }
 
 #line 1440
+#line 1440
 void ccOpening_Control::EndDataLoad()
 {
     m_Transparency_ico = 1.0f;
@@ -1233,9 +1254,12 @@ void ccOpening_Control::EndDataLoad()
     m_StartMode = 3;
 }
 
+#line 1451
 void ccOpening_Control::SetStream(ccStream* ccs)
 {
+
     m_ccsc = ccs;
+
     m_Camera->SetAnm(m_ccsc, "ANM_xdtcam00", 0);
     m_Camera->AnimateForward();
     SetActiveView(*m_Camera->cam);

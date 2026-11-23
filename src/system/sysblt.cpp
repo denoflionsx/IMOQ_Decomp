@@ -116,17 +116,18 @@ ccBltGrp::ccBltGrp()
     infoEnd = 0;
 }
 
+#line 247
 ccBltGrp::~ccBltGrp()
 {
     ccBltData* now;
     ccBltData* nxt;
-
     for (now = infoRoot; now; now = nxt) {
         nxt = now->next;
         delete now;
     }
 }
 
+#line 291
 #line 291
 void ccBltGrp::SetBuffAdrs(short adrs)
 {

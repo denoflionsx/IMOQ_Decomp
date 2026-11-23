@@ -148,8 +148,10 @@ ccEnemy2::ccEnemy2(ccEntry* ent)
     destFunc = ccDestEnemy2;
 }
 
+#line 443
 void ccEnemy2::think()
 {
+
     defaultThink();
 }
 

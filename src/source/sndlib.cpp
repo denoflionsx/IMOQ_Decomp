@@ -242,6 +242,7 @@ void ccSqStop(int sqId)
     }
 }
 
+#line 431
 void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw)
 {
     int nowVol;
@@ -250,12 +251,16 @@ void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw)
     int midiport;
 
     if (sqId < ccSnd->sqNum) {
+
         hdport = ccSnd->sqtbl[sqId].hdPort;
         midiport = ccSnd->sqtbl[sqId].midiPort;
+
         ccSnd->fade[midiport].fadeSw = sw;
+
         ccSnd->fade[midiport].time = t;
         nowVol = hdSynPortVol[hdport] << 8;
         endVol = (ccSnd->sqtbl[sqId].vol * per) & 0x1FF00;
+
         ccSnd->fade[midiport].rate = (nowVol - endVol) / t;
         ccSnd->fade[midiport].volume = nowVol;
         ccSnd->fade[midiport].endVol = endVol >> 8;
@@ -271,15 +276,15 @@ void ccSeOn(int code)
         : 0;
 }
 
+#line 507
 void ccSeOnNote(int code, char note)
 {
     SETBL* se;
 
     if (note < 0) { note = 0; }
-
     if (note > 127) { note = 127; }
-
     se = &seData[code];
+
     sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0
         ? sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16))
         : 0;
@@ -765,12 +770,15 @@ void ccPortVolSet(int port, unsigned short vol)
     ccSndCmd(portParam, volume);
 }
 
+#line 1313
 void ccAllSoundOff()
 {
+
     if (ccSnd->stageParam != 2) {
         ccSnd->fade[0].fadeSw = 0;
         ccSnd->fade[1].fadeSw = 0;
         ccSnd->soundOffFlag = 1;
+
         ccEvVoiceStop();
     }
 }
@@ -1614,6 +1622,7 @@ void skillVoicePlay()
 
 static int bgmWavCmd;
 
+#line 2512
 #line 2512
 void ccBgmPlay(int code)
 {

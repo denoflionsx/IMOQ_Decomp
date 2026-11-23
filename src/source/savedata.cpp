@@ -110,25 +110,20 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
     }
 }
 
+#line 154
 void SaveData_control::DelData()
 {
     if (icon) delete icon;
-
     if (info) delete info;
-
     if (infokanji) delete[] infokanji;
-
     if (kanji) delete[] kanji;
-
     if (diakanji) delete[] diakanji;
-
     if (CurLayer) delete CurLayer;
-
     if (menuWindow) delete menuWindow;
-
     delete mask;
     delete[] Back;
     delete infoLayer;
+
     icon = 0;
     mask = 0;
     Back = 0;
@@ -190,6 +185,7 @@ SaveData_control::SaveData_control()
 }
 
 #line 250
+#line 250
 SaveData_control::~SaveData_control()
 {
     if (icon) delete icon;
@@ -204,25 +200,31 @@ SaveData_control::~SaveData_control()
     if (menuWindow) delete menuWindow;
 }
 
+#line 296
 void SaveData_control::ReCheckData()
 {
     SetSavePar(&m_DammyInfoState, TempListNo);
     InfoWindow(SubCh, 0);
+
     SlotStateData();
 }
 
+#line 310
 void SaveData_control::ResetData()
 {
     fn = -1;
     NowSaveNo = 0;
     listNO = 1;
+
     SaveMode = 0;
     pushflg = 0;
     pushcnt = 0;
     Slot = saveSys->port;
     SubMode = 0;
+
     Slot1Max = 12;
     Slot2Max = 12;
+
     delcount = 0;
 }
 
@@ -741,14 +743,14 @@ void SaveData_control::SaveData()
     }
 }
 
+#line 1080
 void SaveData_control::ListMove()
 {
-    if (KeyRepeat(saveData->assignPADcancel)) pushcnt = pushflg = 0;
 
+    if (KeyRepeat(saveData->assignPADcancel)) pushcnt = pushflg = 0;
     if (KeyRepeat(0x1000)) {
         listNO--;
         if (listNO <= 0) listNO = 12;
-
         ccSeOn(6);
         ParFlg = 0;
     }
@@ -756,7 +758,6 @@ void SaveData_control::ListMove()
         listNO++;
         ccSeOn(6);
         if (listNO > 12) listNO = 1;
-
         ParFlg = 0;
     }
 }

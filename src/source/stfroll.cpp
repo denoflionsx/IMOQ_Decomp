@@ -861,18 +861,17 @@ void ccThStaffRollLine::SetLink(ccSRData* data)
         m_linkRoot = newElm;
 }
 
+#line 1385
 void ccThStaffRollLine::ClearLink()
 {
     LINKELEMENT_T* elm;
     LINKELEMENT_T* next;
-
     elm = m_linkRoot;
     while (elm) {
         next = elm->next;
         delete elm;
         elm = next;
     }
-
     m_linkRoot = 0;
 }
 

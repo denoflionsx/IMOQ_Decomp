@@ -898,71 +898,66 @@ ccEvent::ccEvent()
     Init();
 }
 
+#line 1293
 void ccEvent::Init()
 {
     int i;
 
     enablePhase = -1;
+
     for (i = 0; i < 16; i++) {
         ccEvEntry* ent = &entry[i];
-
         ent->type = -1;
         ent->code = -1;
         ent->marker = -1;
     }
-
     for (i = 0; i < 16; i++) {
         ccEvEntryMc* ent = &entryMc[i];
-
         ent->type = -1;
         ent->code = -1;
         ent->marker = -1;
     }
-
     for (i = 0; i < 16; i++) {
         ccEvTarget* t = &target[i];
-
         t->type = -1;
         t->code = -1;
     }
-
     for (i = 0; i < 16; i++) {
         ccEvPos* ep = &evPos[i];
-
         ep->floor = -1;
         ep->block = -1;
         ep->posnum = -1;
     }
-
     for (i = 0; i < 16; i++) {
         ccEvPoint* ep = &evPoint[i];
-
         ep->floor = -1;
         ep->block = -1;
         ep->evnum = -1;
     }
-
     for (i = 0; i < 16; i++) {
         ccEvAreaCode* ea = &areaCode[i];
-
         ea->code = -1;
         ea->except = -1;
     }
 
     ClearCurrentOpen();
+
     entryNpcNum = 0;
     registNpcNum = 0;
     operateSet = -1;
     operate = 0;
     operateTarget = 0;
+
     areaCodeSet[0] = -1;
     areaCodeSet[1] = -1;
     areaCodeSet[2] = -1;
+
     msgSelect = 0;
     msgNum = 0;
     crisis = 0;
     fadeNum = -1;
     puppetShow = 0;
+
     actEvent = -1;
     status = 0;
     bossEntry = -1;
@@ -971,6 +966,7 @@ void ccEvent::Init()
     holdTscb = 0;
 }
 
+#line 1363
 #line 1363
 void ccEvent::ClearCurrentOpen()
 {
@@ -999,15 +995,15 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     tag = *eot++;
     switch (tag) {
     case 3: {
-        ccEvPhase* eos = (ccEvPhase*)eot;
 
+        ccEvPhase* eos = (ccEvPhase*)eot;
         eot = (signed short*)(eos + 1);
         currentOpen.phase = *eos;
+
         break;
     }
     case 4: {
         ccEvGstatus* eos = (ccEvGstatus*)eot;
-
         eot = (signed short*)(eos + 1);
         currentOpen.status.status = eos->status;
         if (eos->status != 5) {
@@ -1018,18 +1014,18 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
             currentOpen.scene.floor = -1;
             currentOpen.scene.block = -1;
         }
+
         break;
     }
     case 6: {
         ccEvScene* eos = (ccEvScene*)eot;
-
         eot = (signed short*)(eos + 1);
         currentOpen.scene = *eos;
+
         break;
     }
     case 7: {
         ccEvTown* eos = (ccEvTown*)eot;
-
         eot = (signed short*)(eos + 1);
         currentOpen.scene.area = 0;
         currentOpen.scene.town = eos->town;
@@ -1037,11 +1033,11 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
         currentOpen.scene.dungeon = -1;
         currentOpen.scene.floor = -1;
         currentOpen.scene.block = -1;
+
         break;
     }
     case 8: {
         ccEvField* eos = (ccEvField*)eot;
-
         eot = (signed short*)(eos + 1);
         currentOpen.scene.area = 1;
         currentOpen.scene.town = eos->town;
@@ -1049,11 +1045,11 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
         currentOpen.scene.dungeon = -1;
         currentOpen.scene.floor = -1;
         currentOpen.scene.block = -1;
+
         break;
     }
     case 9: {
         ccEvDungeon* eos = (ccEvDungeon*)eot;
-
         eot = (signed short*)(eos + 1);
         currentOpen.scene.area = 2;
         currentOpen.scene.town = eos->town;
@@ -1061,48 +1057,46 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
         currentOpen.scene.dungeon = eos->dungeon;
         currentOpen.scene.floor = -1;
         currentOpen.scene.block = -1;
+
         break;
     }
     case 2: {
         ccEvFlagLocal* eos = (ccEvFlagLocal*)eot;
-
         eot = (signed short*)(eos + 1);
         currentOpen.flag.num = eos->num;
+
         break;
     }
     case 5: {
         ccEvPointNum* eos = (ccEvPointNum*)eot;
-
         eot = (signed short*)(eos + 1);
         for (int i = 0; i < 16; i++) {
             ccEvPoint* p = this->GetEvPoint(i);
-
             if (p->evnum == eos->num) {
                 currentOpen.scene.floor = p->floor;
                 currentOpen.scene.block = p->block;
                 break;
             }
         }
+
         break;
     }
     case 10: {
         ccEvOpenStatus* eos = (ccEvOpenStatus*)eot;
-
         eot = (signed short*)(eos + 1);
         currentOpen.openStatus = *eos;
         currentOpen.openStatusRangeFlag = 0;
+
         break;
     }
     case 11: {
         ccEvOpenStatus* eos = (ccEvOpenStatus*)eot;
-
         eot = (signed short*)(eos + 1);
         currentOpen.openStatus = *eos;
         currentOpen.openStatusRangeFlag = 1;
         break;
     }
     }
-
     return eot;
 }
 
@@ -6226,6 +6220,7 @@ ccEntryObj* ccEvent::GetNpc(int code)
     return ret;
 }
 
+#line 7260
 ccEntryObj* ccEvent::GetEnemy(int code)
 {
     ccEntryObj* ch;
@@ -6239,38 +6234,33 @@ ccEntryObj* ccEvent::GetEnemy(int code)
             ret = ch;
             break;
         }
-
         ch = ch->next;
     }
-
     return ret;
 }
 
+#line 7288
 int ccEvent::AddTarget(ccEvTarget* e)
 {
     int ret = -1;
-
     for (int i = 0; i < 16; i++) {
         ccEvTarget* t = GetTarget(i);
-
         if (t->type == e->type && t->code == e->code) {
             return -1;
         }
     }
-
     for (int i = 0; i < 16; i++) {
         ccEvTarget* t = GetTarget(i);
-
         if (t->type == -1) {
             *t = *e;
             ret = 0;
             break;
         }
     }
-
     return ret;
 }
 
+#line 7308
 #line 7308
 void ccEvent::DelTarget(ccEvTarget* e)
 {
@@ -6287,6 +6277,7 @@ void ccEvent::DelTarget(ccEvTarget* e)
     }
 }
 
+#line 7322
 int ccEvent::AddEntry(ccEvEntry* e)
 {
     int ret;
@@ -6302,10 +6293,10 @@ int ccEvent::AddEntry(ccEvEntry* e)
             break;
         }
     }
-
     return ret;
 }
 
+#line 7339
 int ccEvent::AddEntryMc(ccEvEntryMc* e)
 {
     int ret;
@@ -6321,7 +6312,6 @@ int ccEvent::AddEntryMc(ccEvEntryMc* e)
             break;
         }
     }
-
     return ret;
 }
 
@@ -6405,6 +6395,7 @@ int ccEvent::CheckAreaCode(signed short c0, signed short c1, signed short c2)
     return ret;
 }
 
+#line 7440
 int ccEvent::CheckOperate(int num, int flag)
 {
     int ret;
@@ -6419,7 +6410,6 @@ int ccEvent::CheckOperate(int num, int flag)
                 operateSet = num;
             }
         }
-
         if (operate) {
             if (operate & (1 << num)) {
                 ret = 0;
@@ -6440,7 +6430,6 @@ int ccEvent::CheckOperate(int num, int flag)
             }
         }
     }
-
     return ret;
 }
 
@@ -6496,6 +6485,7 @@ void ccEvent::DelOperate(int num, int except, int sf)
     }
 }
 
+#line 7528
 #line 7528
 void ccEvent::SetEventPos(int floor, int block, int posnum, float dirc, float* pos)
 {
@@ -8209,17 +8199,19 @@ static void ccRegisterRandomNpc(int entNum)
 
 int gtHackFlag;
 
+#line 9775
 void ccClearGtHack()
 {
     if (game->area == 1 || (game->area == 2 && (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9))) {
+
         if (game->areaPrev == 0) {
             return;
         }
     }
-
     gtHackFlag = 0;
 }
 
+#line 9786
 #line 9786
 void ccSetGtHack()
 {

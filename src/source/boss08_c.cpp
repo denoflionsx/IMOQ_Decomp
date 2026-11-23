@@ -207,8 +207,10 @@ static int boss08CNormalActTbl[44] = {
     2, 90, 17, 7, 18, 45, 2, 150, 1, 2, 300, 18, 47, 7, 2, 150, 2, -3, 14, 2, 150, 1, 2, 150, 18, 45, 2, 150, 18, 46, 7, 2, 150, 2, -3, 16, 2, 150, 17, 7, 2, -3, 15, -1,
 };
 
+#line 515
 static void ccThBoss08cDelete(void* bs)
 {
+
     delete (ccBoss08_c*)bs;
 }
 
@@ -331,13 +333,16 @@ int ccBoss08_c::TeraLaserDamageCB(float* p)
     return 1;
 }
 
+#line 820
 void ccBoss08_c::Affect()
 {
     ccBoss::Affect();
+
     switch (affectType) {
     case 1:
     case 3:
         if (!CheckExit() && HP <= 0) {
+
             ccMenu->RequestStreamMenu(0x56, 0);
             ccDeleteCmnd(this);
             OffDraw();
@@ -345,6 +350,7 @@ void ccBoss08_c::Affect()
         }
         break;
     }
+
 }
 
 inline void ccBoss08_c::OnExit()
@@ -522,14 +528,17 @@ void ccBoss08_c::OnMagicCamera(float* vp, float* d, float* offset, int id)
 }
 
 #line 1081
+#line 1081
 void ccBoss08_c::OnPauseSlave()
 {
     m_pauseSlaveFlag = 1;
 }
 
+#line 1098
 void ccBoss08_c::OffPauseSlave()
 {
     m_pauseSlaveFlag = 0;
+
 }
 
 int ccBoss08_c::IsValidArea(float* p)
@@ -540,11 +549,12 @@ int ccBoss08_c::IsValidArea(float* p)
     ZERO_VECTOR(cp);
     ccTransPosW2P(pp, p);
     ccTransPosW2P(cp, cp);
+
     if (ccGetDist(cp, pp) >= 1000.0f) {
         return 0;
     }
-
     return 1;
+
 }
 
 void ccBoss08_c::OnThinkNeutral()
@@ -590,6 +600,7 @@ void ccBoss08_c::OnThinkNeutral()
     }
 }
 
+#line 1208
 #line 1208
 void ccBoss08_c::OnThinkDmg()
 {
@@ -1821,6 +1832,7 @@ void ccBoss08Eye::PreDrawAnm()
     }
 }
 
+#line 2719
 void ccBoss08Eye::Think()
 {
     switch (actNum) {
@@ -1828,12 +1840,15 @@ void ccBoss08Eye::Think()
         OnThinkNeutral();
         break;
     case 3:
+
         OnThinkLaser();
         break;
     case 5:
+
         OnThinkTeraLaser();
         break;
     default:
+
         ChangeAction(0, 1, 4);
         break;
     }
@@ -1859,6 +1874,7 @@ void ccBoss08Eye::OnThinkNeutral()
     sceVu0ApplyMatrix(m_posB, mat, offset);
 }
 
+#line 2765
 #line 2765
 void ccBoss08Eye::OnThinkTeraLaser()
 {
@@ -2047,6 +2063,7 @@ void ccBoss08KillerEye::Generate()
     ChangeAction(3, 3, 4);
 }
 
+#line 3094
 void ccBoss08KillerEye::Think()
 {
     switch (actNum) {
@@ -2054,15 +2071,19 @@ void ccBoss08KillerEye::Think()
         OnThinkNeutral();
         break;
     case 4:
+
         OnThinkBodyPress();
         break;
     case 3:
+
         OnThinkGenerate();
         break;
     case 14:
+
         OnThinkDead();
         break;
     default:
+
         OnThinkNeutral();
         break;
     }

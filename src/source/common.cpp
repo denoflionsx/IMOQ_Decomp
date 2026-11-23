@@ -53,10 +53,12 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 210
 ccChar::ccChar()
 {
     cmndLink = 0;
     cmndSort = 0;
+
     affectFunc = 0;
     affectPerson = 0;
     affectType = 0;
@@ -67,19 +69,26 @@ ccChar::ccChar()
     affectParam[2] = 0;
     affectHoldNest = 0;
     affectMask = 0;
+
     ccsc = 0;
     clump = 0;
     anm = 0;
+
     base = 0;
     personality = 0;
+
     ClearCondition();
     condition.dead = 0;
+
     conditionEffect = 0;
     conditionNum = -1;
+
     targetChar = 0;
     skillID = 0;
     skillStatus = -1;
+
     hitAttribute = 0;
+
     transparency = 1.0f;
     setTransparency = 1.0f;
     transDist = 1;
@@ -285,23 +294,28 @@ void ccChar::SetBaseParam(ccSpcParam* b)
     condition.dead = 0;
 }
 
+#line 571
 void ccChar::SetBaseParam(ccEnemyParamData* d, ccEnemyParam* b)
 {
     base = &d->base;
     personality = b;
+
     b->real = d->elm;
     ccClearParamElement(&b->temp);
     ccClearParamElement(&b->time);
+
     maxHP = d->maxHP;
     maxSP = d->maxSP;
     HP = maxHP;
     SP = maxSP;
     b->PP = 0;
     b->PPcount = 0;
+
     ClearCondition();
     condition.dead = 0;
 }
 
+#line 591
 #line 591
 void ccChar::SetBaseParam(ccNpcParam* b)
 {
@@ -318,13 +332,16 @@ void ccChar::SetBaseParam(ccGimmickParam* b)
     condition.dead = 0;
 }
 
+#line 603
 void ccChar::SetBaseParam(ccBossParamData* d, ccBossParam* b)
 {
     base = &d->base;
+
     personality = b;
     b->real = d->elm;
     ccClearParamElement(&b->temp);
     ccClearParamElement(&b->time);
+
     maxHP = d->maxHP;
     maxSP = d->maxSP;
     HP = maxHP;
@@ -332,6 +349,7 @@ void ccChar::SetBaseParam(ccBossParamData* d, ccBossParam* b)
     b->PP = 0;
     b->PPcount = 0;
     b->PPrestore = 0;
+
     ClearCondition();
     condition.dead = 0;
 }
@@ -802,6 +820,7 @@ void ccChar::ConditionBattleEffect()
     }
 }
 
+#line 1177
 void ccChar::ClearCondition()
 {
     condition.curse = 0;
@@ -814,7 +833,9 @@ void ccChar::ClearCondition()
     condition.regeneSP = 0;
     condition.speed = 0;
     condition.speedValue = 1.0f;
+
     condition.hold = 0;
+
     condition.drainHP = 0;
     condition.drainSP = 0;
     condition.critical = 0;
@@ -822,6 +843,7 @@ void ccChar::ClearCondition()
     condition.invincible = 0;
 }
 
+#line 1200
 #line 1200
 void ccChar::ClearCondition(ccSpcParam* sp)
 {
@@ -853,6 +875,7 @@ void ccStoreSpcCondition()
     }
 }
 
+#line 1232
 void ccStoreSpcConditionOne(ccChar* ch)
 {
     ccStoreCondition* con;
@@ -860,6 +883,7 @@ void ccStoreSpcConditionOne(ccChar* ch)
     int i;
 
     con = storeCondition;
+
     param = (ccSpcParam*)ch->GetPersonality();
     i = ch->base->id;
     con[i].condition = ch->condition;
@@ -869,6 +893,7 @@ void ccStoreSpcConditionOne(ccChar* ch)
     con[i].SP = ch->SP;
     con[i].maxHP = ch->maxHP;
     con[i].maxSP = ch->maxSP;
+
     con[i].conditionNum = ch->conditionNum;
 }
 
@@ -1022,6 +1047,7 @@ void ccChar::LevelDown()
     if (SP > p->maxSP) SP = p->maxSP;
 }
 
+#line 1465
 #line 1465
 int ccChar::CalcBattleDamage(ccChar* t, int s, float mag, int h)
 {
@@ -2324,16 +2350,18 @@ createEffect:
     conditionEffect = setConditionEffect(this);
 }
 
+#line 2528
 void ccChar::ClearConditionEffect()
 {
+
     if (conditionEffect) {
         deleteConditionEffect((ccConditionEffect*)conditionEffect);
         conditionEffect = 0;
     }
-
     conditionNum = -1;
 }
 
+#line 2776
 int ccChar::CheckCharAttribute(int flag)
 {
     ccAttribute* att;
@@ -2737,11 +2765,13 @@ ccEquipmentParam* ccGetEquipWeapon6Param(int i)
     return &equipmentWeapon6Tbl[i];
 }
 
+#line 3013
 ccEquipmentParam* ccGetEquipParam(int type, int i)
 {
     ccEquipmentParam* eq;
 
     eq = 0;
+
     switch (type) {
     case 6:
         eq = &equipmentHeadTbl[i];
@@ -2774,7 +2804,6 @@ ccEquipmentParam* ccGetEquipParam(int type, int i)
         eq = &equipmentWeapon6Tbl[i];
         break;
     }
-
     return eq;
 }
 
@@ -2788,6 +2817,7 @@ ccEquipmentParam* ccGetEquipParam(int i)
     return ccGetEquipParam(hi, low);
 }
 
+#line 3065
 ccEquipmentParam* ccGetJobWeaponParam(int job, int i)
 {
     ccEquipmentParam* ep;
@@ -2813,10 +2843,10 @@ ccEquipmentParam* ccGetJobWeaponParam(int job, int i)
         ep = &equipmentWeapon6Tbl[i];
         break;
     }
-
     return ep;
 }
 
+#line 3091
 int ccGetJobWeaponCategory(int job)
 {
     int wt;
@@ -2842,10 +2872,10 @@ int ccGetJobWeaponCategory(int job)
         wt = 5;
         break;
     }
-
     return wt;
 }
 
+#line 3124
 #line 3124
 ccBossParamData* ccGetBossParam(int i)
 {

@@ -1029,28 +1029,34 @@ void Desktop_control::DrawMailer()
     view = Mailview->AnimateForward();
 }
 
+#line 1351
 void Desktop_control::DrawWebnews(int)
 {
     int view;
-
     DrawBack();
     Logo->Draw();
+
     view = Webnews->AnimateForward();
     if (weber->PreMode == 3) Webnews->Draw();
 
     Webnews->Draw();
+
     if (view) Webnews->SetAnm(ccsc, WebnewsAnm, 0);
+
 }
 
 void Desktop_control::DrawAccess()
 {
     int view;
-
     DrawBack();
     Logo->Draw();
+
     view = Acces->AnimateForward();
+
     Acces->Draw();
+
     if (view) Acces->SetAnm(ccsc, AccesAnm, 0);
+
 }
 
 void Desktop_control::DrawAudio()
@@ -1064,13 +1070,17 @@ void Desktop_control::DrawAudio()
     if (view) Audio->SetAnm(ccsc, AudioAnm, 0);
 }
 
+#line 1396
 void Desktop_control::DrawData()
 {
     int view;
-
     DrawBack();
     Logo->Draw();
+
     view = Data->AnimateForward();
+
     Data->Draw();
+
     if (view) Data->SetAnm(ccsc, DataAnm[0], 0);
+
 }

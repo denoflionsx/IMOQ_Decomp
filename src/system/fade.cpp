@@ -25,10 +25,13 @@ ccScFade::ccScFade()
     layer = 0;
 }
 
+#line 50
 ccScFade::~ccScFade()
 {
+
 }
 
+#line 57
 #line 57
 void ccScFade::Init()
 {
@@ -194,6 +197,7 @@ void ccScFade::SendPacket()
     }
 }
 
+#line 255
 int ccScFade::EntryFlash(int t, int c0, float dx, float dy, float sx, float sy)
 {
     ccScFadeElement* e;
@@ -201,6 +205,7 @@ int ccScFade::EntryFlash(int t, int c0, float dx, float dy, float sx, float sy)
     int i;
 
     pn = -1;
+
     for (i = 0; i < 4; i++) {
         e = &elm[i];
         if (e->status == 0) {
@@ -217,10 +222,10 @@ int ccScFade::EntryFlash(int t, int c0, float dx, float dy, float sx, float sy)
             break;
         }
     }
-
     return pn;
 }
 
+#line 283
 int ccScFade::EntryFlash2(int t0, int t1, int c0, float dx, float dy, float sx, float sy)
 {
     ccScFadeElement* e;
@@ -228,6 +233,7 @@ int ccScFade::EntryFlash2(int t0, int t1, int c0, float dx, float dy, float sx, 
     int i;
 
     pn = -1;
+
     for (i = 0; i < 4; i++) {
         e = &elm[i];
         if (e->status == 0) {
@@ -245,10 +251,10 @@ int ccScFade::EntryFlash2(int t0, int t1, int c0, float dx, float dy, float sx, 
             break;
         }
     }
-
     return pn;
 }
 
+#line 312
 int ccScFade::EntryFlash3(int t0, int t1, int t2, int c0, float dx, float dy, float sx, float sy)
 {
     ccScFadeElement* e;
@@ -256,6 +262,7 @@ int ccScFade::EntryFlash3(int t0, int t1, int t2, int c0, float dx, float dy, fl
     int i;
 
     pn = -1;
+
     for (i = 0; i < 4; i++) {
         e = &elm[i];
         if (e->status == 0) {
@@ -274,10 +281,10 @@ int ccScFade::EntryFlash3(int t0, int t1, int t2, int c0, float dx, float dy, fl
             break;
         }
     }
-
     return pn;
 }
 
+#line 342
 int ccScFade::EntryFade(int t, int c0, int c1, float dx, float dy, float sx, float sy)
 {
     ccScFadeElement* e;
@@ -285,6 +292,7 @@ int ccScFade::EntryFade(int t, int c0, int c1, float dx, float dy, float sx, flo
     int i;
 
     pn = -1;
+
     for (i = 0; i < 4; i++) {
         e = &elm[i];
         if (e->status == 0) {
@@ -301,15 +309,16 @@ int ccScFade::EntryFade(int t, int c0, int c1, float dx, float dy, float sx, flo
             break;
         }
     }
-
     return pn;
 }
 
+#line 371
 void ccScFade::ContinueFade(int en, int t, int c1)
 {
     ccScFadeElement* e;
 
     e = &elm[en];
+
     e->status = 1;
     e->tcnt = t;
     e->cnt = 0;
@@ -317,14 +326,17 @@ void ccScFade::ContinueFade(int en, int t, int c1)
     e->col1 = c1;
 }
 
+#line 386
 int ccScFade::CheckFade(int pn)
 {
     ccScFadeElement* e;
 
     e = &elm[pn];
+
     return (unsigned char)(e->cnt >= e->tcnt ? 0 : 1);
 }
 
+#line 399
 #line 399
 void ccScFade::DeleteFade(int pn)
 {

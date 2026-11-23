@@ -153,11 +153,13 @@ EVENTAREA06::EVENTAREA06()
     }
 }
 
+#line 214
 EVENTAREA06::~EVENTAREA06()
 {
     int i;
 
     for (i = 0; i < 25; i++) delete cloud[i];
+
 }
 
 void EVENTAREA06::DrawBG()

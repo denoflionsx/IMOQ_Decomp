@@ -240,8 +240,10 @@ ccEnemyV::ccEnemyV(ccEntry* ent)
     destFunc = ccDestEnemyV;
 }
 
+#line 851
 void ccEnemyV::think()
 {
+
     defaultThink();
 }
 

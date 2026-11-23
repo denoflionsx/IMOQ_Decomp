@@ -677,14 +677,17 @@ void ccMenuWindow::DispSquareW2(int w0, int w1, int h, char* str)
     }
 }
 
+#line 820
 void ccMenuWindow::DispSquareSB(int w, int h, int n0, int n1, int, char* str)
 {
     float x = dx;
     float y = dy;
 
     DispSquare(w + 1, h, str);
+
     dx = x;
     dy = y;
+
     DispScrollBar(w + 1, h, n0, n1);
 }
 
@@ -758,14 +761,16 @@ void ccMenuWindow::DispSlideBar(int w, int now, int m)
     SetType(1);
 }
 
+#line 928
 void ccMenuWindow::DispLineH(int h)
 {
     float x = dx;
     float y = dy;
     float len;
-
     SetType(1);
+
     len = 14.0f * h;
+
     SetDrawSize(14.0f, 16.0f);
     SetPos(x, y);
     MakePacket(19, 1);
@@ -777,6 +782,7 @@ void ccMenuWindow::DispLineH(int h)
     MakePacket(20, 1);
 }
 
+#line 951
 #line 951
 void ccMenuWindow::DispLineV(int v)
 {
@@ -1196,11 +1202,13 @@ void ccNoiz::SetNoizRn(int rn)
     }
 }
 
+#line 1550
 void ccNoiz::SetNoizBs(int bs)
 {
     if (bs > 0) {
         cntBs = bs;
         cntBsRem = 6;
+
         bsample->SetReflex(1.028f, 0.0f, 0x50808080);
     } else if (bs == 0) {
         cntBs = 0;
@@ -1217,12 +1225,12 @@ void ccNoiz::SetNoizBr(int br)
     }
 }
 
+#line 1570
 void ccNoiz::SetNoiz(int rn, int bs, int br)
 {
     if (rn || bs || br) {
         ccSeOn(0x5E);
     }
-
     SetNoizRn(rn);
     SetNoizBs(bs);
     SetNoizBr(br);
@@ -1283,8 +1291,10 @@ ccFacePanel::ccFacePanel(ccLayer* layer)
     win->layer = layer;
 }
 
+#line 1670
 ccFacePanel::~ccFacePanel()
 {
+
     delete win;
     delete face;
 }

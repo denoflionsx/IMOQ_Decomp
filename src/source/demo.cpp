@@ -17,8 +17,10 @@ static ccFileList DemoFileList[5] = {
 };
 static ccFileList DemoFileWINDOWList[2] = { { 2, "XWINDO10.CCS" }, { -1, 0 } };
 
+#line 68
 void ccAddRequestFileListDemo()
 {
+
     ccAddFileListOne(&DemoFileList[volumeNum - 1]);
     ccAddFileListOne(DemoFileWINDOWList);
 }
@@ -26,12 +28,14 @@ void ccAddRequestFileListDemo()
 // Unused; retail's link dropped it
 ccMenuWindow* g_Windows;
 
+#line 76
 static void ccThDemoDelete(void* data)
 {
     ccOpening_Control* open;
 
     open = (ccOpening_Control*)data;
     delete open;
+
 }
 
 inline void ccDtMenu::SetDispFlag(short f)

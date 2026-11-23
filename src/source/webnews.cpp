@@ -582,11 +582,15 @@ void Web_control::DeleteWeb()
     Hi = 0;
 }
 
+#line 1017
 void Web_control::PreviwWeb()
 {
+
     WebMask->SetTexPos(0, Hi, 1);
     WebMask->SetDrawSize(websize.wid - 23.0f, websize.hi);
     WebMask->SetTexelSize(websize.wid - 23.0f, websize.hi);
+
     WebMask->SetPos(0.0f, 0.0f);
     WebMask->MakePacket(0, 1);
+
 }

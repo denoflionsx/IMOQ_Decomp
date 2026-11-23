@@ -182,12 +182,15 @@ static ccFileList chibiFileList[4] = {
     { -1, 0 },
 };
 
+#line 350
 void ccAddRequestFileListInu()
 {
+
     switch (game->town) {
     case 0:
         break;
     case 1:
+
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod2.ccs");
         ccAddFileListName(11, "cdogbod3.ccs");
@@ -208,6 +211,7 @@ void ccAddRequestFileListInu()
         ccAddFileListName(11, "cdogbod9.ccs");
         break;
     }
+
 }
 
 // NPC data for this town's pigs
@@ -380,6 +384,7 @@ void ccRegisterInu()
 }
 
 #line 524
+#line 524
 ccChar* ccEntryChibiGuso(ccEntry* ent)
 {
     ccPGuso* inu;
@@ -506,17 +511,20 @@ ccPGuso::ccPGuso(ccEntry* ent)
     destFunc = ccDestPGuso;
 }
 
+#line 684
 static void ccDestPGuso(ccEntryObj* obj)
 {
     ccPGuso* pg;
 
     pg = (ccPGuso*)obj;
+
     delete pg->anmB;
     delete pg->clumpB;
     if (pg->delFlag) {
         delete pg->anmC;
         delete pg->clumpC;
     }
+
 }
 
 unsigned char ccPGuso::main()
@@ -1034,6 +1042,7 @@ void ccPGuso::paramCalc()
     *gSaveParam = grow;
 }
 
+#line 1213
 void ccPGuso::evoAct()
 {
     switch (evolevel) {
@@ -1047,6 +1056,7 @@ void ccPGuso::evoAct()
         evoActPon2();
         break;
     }
+
 }
 
 // Chick to young pig
@@ -1715,12 +1725,12 @@ void ccPGuso::runAway()
     hitAttribute = checkHitResultAttlibute();
 }
 
+#line 1874
 void ccPGuso::pgDead()
 {
     sceVu0FVECTOR p;
     sceVu0FVECTOR s;
     sceVu0FMATRIX m;
-
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ(m, m, dirc[2]);
     sceVu0CopyVector(p, pos);
@@ -2323,6 +2333,7 @@ void ccPGuso::evoEff()
 }
 
 // Dust behind the running adult
+#line 2502
 #line 2502
 void ccPGuso::effect()
 {

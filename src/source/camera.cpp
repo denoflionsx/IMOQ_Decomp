@@ -266,6 +266,7 @@ reset:
     cameraShockAbsorber();
 }
 
+#line 725
 void setCameraCtrlType(int n)
 {
     switch (n) {
@@ -275,21 +276,25 @@ void setCameraCtrlType(int n)
         camRevUD = 0;
         break;
     case 1:
+
         camCtrlType = 1;
         camRevLR = 0;
         camRevUD = 0;
         break;
     case 2:
+
         camCtrlType = 0;
         camRevLR = 1;
         camRevUD = 0;
         break;
     case 3:
+
         camCtrlType = 0;
         camRevLR = 0;
         camRevUD = 0;
         break;
     default:
+
         camCtrlType = 1;
         camRevLR = 1;
         camRevUD = 0;
@@ -300,6 +305,7 @@ void setCameraCtrlType(int n)
     cameraControlType = n;
 }
 
+#line 765
 #line 765
 int checkCameraCtrlType()
 {

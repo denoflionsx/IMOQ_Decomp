@@ -47,6 +47,7 @@ void ccSetChaosGate()
     g_entCtrl->entryObject(&ep);
 }
 
+#line 101
 ccChar* ccEntryGimGate(ccEntry* ent)
 {
     ccChgate* rtgt;
@@ -54,6 +55,7 @@ ccChar* ccEntryGimGate(ccEntry* ent)
     rtgt = new ccChgate(ent);
     chgate = rtgt;
     return rtgt;
+
 }
 
 static void ccDestChaosGate(ccEntryObj* obj)
@@ -179,10 +181,13 @@ static void chaosGateInfluence(ccChar* p)
     }
 }
 
+#line 338
 void ccGetChgatePosDirc(float* p, float* d)
 {
+
     sceVu0CopyVector(p, chgate->pos);
     sceVu0CopyVector(d, chgate->dirc);
+
 }
 
 // FAKEMATCH

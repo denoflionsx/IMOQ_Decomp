@@ -138,8 +138,10 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 268
 static void ccThKyvia03Delete(void* bs)
 {
+
     delete (ccBossKyvia03*)bs;
 }
 
@@ -465,6 +467,7 @@ void ccBossKyvia03::Action()
     }
 }
 
+#line 753
 #line 753
 void ccBossKyvia03::DeadKyviaVoice()
 {

@@ -214,9 +214,11 @@ void ccSaveSys::SlotSelectReq()
     result = 13;
 }
 
+#line 277
 void ccSaveSys::LoadInfoReq(int pn)
 {
     InitInfo();
+
     proccess = 3;
     result = 4;
     port = pn;
@@ -225,6 +227,7 @@ void ccSaveSys::LoadInfoReq(int pn)
     }
 }
 
+#line 293
 #line 293
 void ccSaveSys::LoadInfoPrevReq(int pn)
 {
@@ -2068,11 +2071,13 @@ int ccSaveData::GetEquipmentNum(int id, int type)
     return ccGetEquipmentNum(eq, type);
 }
 
+#line 2502
 int ccGetEquipmentNum(ccEquipment* eq, int type)
 {
     int e;
 
     e = -1;
+
     switch (type) {
     case 6:
         e = eq->head;
@@ -2095,7 +2100,6 @@ int ccGetEquipmentNum(ccEquipment* eq, int type)
         e = eq->weapon;
         break;
     }
-
     return e;
 }
 
@@ -2198,6 +2202,7 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
     }
 }
 
+#line 2696
 #line 2696
 void ccSaveData::AddSkill(int pid, int n)
 {
@@ -2356,6 +2361,7 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
     }
 }
 
+#line 2868
 int ccSaveData::GetItemNum(int pid, int ca, int iid)
 {
     int ret;
@@ -2373,14 +2379,13 @@ int ccSaveData::GetItemNum(int pid, int ca, int iid)
                 ret = il->num;
                 break;
             }
-
             il++;
         }
     }
-
     return ret;
 }
 
+#line 2890
 int ccSaveData::GetItemSlot(int pid)
 {
     int ret;
@@ -2388,19 +2393,19 @@ int ccSaveData::GetItemSlot(int pid)
     int i;
 
     ret = -1;
+
     il = itemList[pid];
     for (i = 0; i < 40; i++) {
         if (il->id < 0 && il->category < 0) {
             ret = i;
             break;
         }
-
         il++;
     }
-
     return ret;
 }
 
+#line 2908
 int ccSaveData::GetPlItemSlot()
 {
     int ret;
@@ -2408,16 +2413,15 @@ int ccSaveData::GetPlItemSlot()
     int i;
 
     ret = -1;
+
     il = plItemList;
     for (i = 0; i < 99; i++) {
         if (il->id < 0 && il->category < 0) {
             ret = i;
             break;
         }
-
         il++;
     }
-
     return ret;
 }
 
@@ -2548,6 +2552,7 @@ void ccSaveData::DelPlItem(int ca, int iid, int n)
     }
 }
 
+#line 3089
 int ccSaveData::GetPlItemNum(int ca, int iid)
 {
     int ret;
@@ -2561,13 +2566,12 @@ int ccSaveData::GetPlItemNum(int ca, int iid)
             ret = il->num;
             break;
         }
-
         il++;
     }
-
     return ret;
 }
 
+#line 3110
 #line 3110
 void ccSaveData::AddFriendship(int sid, int num)
 {
@@ -2692,12 +2696,14 @@ void ccSaveData::SetGateRecord(int t, int n)
     gateRecord[t][0] = n;
 }
 
+#line 3257
 int ccSaveData::CheckFountain(int w)
 {
     int ret;
     int i;
 
     w |= game->server << 29;
+
     ret = 0;
     for (i = 0; i < 100; i++) {
         if (fountainRecord[i] == w) {
@@ -2705,10 +2711,10 @@ int ccSaveData::CheckFountain(int w)
             break;
         }
     }
-
     return ret;
 }
 
+#line 3277
 #line 3277
 void ccSaveData::SetFountain(int w)
 {
@@ -2797,6 +2803,7 @@ int ccSaveData::CheckTradeCount(int charType, int id)
     return ret;
 }
 
+#line 3383
 void ccSaveData::AddTradeCount(int charType, int id)
 {
     int idn;
@@ -2811,11 +2818,11 @@ void ccSaveData::AddTradeCount(int charType, int id)
             idn = id - 13;
         }
     }
-
     pcTradeCount[idn]++;
     if (pcTradeCount[idn] > 99) { pcTradeCount[idn] = 99; }
 }
 
+#line 3404
 void ccSaveData::AddLvErosion(int n, float f)
 {
     int erosionTbl[16] = { 7, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20 };
@@ -2876,6 +2883,7 @@ int ccSaveData::CheckTimeIdolRankIn(int t)
     return ret;
 }
 
+#line 3466
 int ccSaveData::CheckMail(int num)
 {
     int ret;
@@ -2884,10 +2892,10 @@ int ccSaveData::CheckMail(int num)
     if (ret == 1) {
         mailList[num] = 2;
     }
-
     return ret;
 }
 
+#line 3480
 #line 3480
 void ccSaveData::NewMail(int num)
 {
@@ -2992,6 +3000,7 @@ char* ccGetItemComment(int category, int id)
     return str;
 }
 
+#line 3599
 int ccGetItemIcon(int category, int id)
 {
     int ret;
@@ -3046,10 +3055,10 @@ int ccGetItemIcon(int category, int id)
         ret = 8;
         break;
     }
-
     return ret;
 }
 
+#line 3656
 #line 3656
 int ccGetItemIcon(ccItemList* il)
 {

@@ -113,8 +113,10 @@ int ccSkillCostCheck(ccChar* cp, ccSkillParam* param)
     return cp->SP >= param->cost;
 }
 
+#line 1190
 int ccSkillAttributeCheck(int id)
 {
+
     return ccSkillAttributeCheck(ccGetSkillParam(id));
 }
 
@@ -151,6 +153,7 @@ int ccSkillRangeCheck(int id, float dist)
     return ccSkillRangeCheck(ccGetSkillParam(id), dist);
 }
 
+#line 1267
 #line 1267
 int ccSkillRangeCheck(ccSkillParam* param, float dist)
 {
@@ -367,14 +370,15 @@ end:
     return sp;
 }
 
+#line 1685
 int ccSkillEntryCheck(ccSkill* ptr)
 {
     ccSkill* sp;
 
     sp = SkillEntryTop;
+
     while (sp) {
         if (sp == ptr) return 1;
-
         sp = sp->next;
     }
 
@@ -769,41 +773,40 @@ void ccSkillCheckNote(ccAnmNote* note)
     nowSkillPtr->CheckNote(note);
 }
 
+#line 2317
 int ccSkillCheckTypeAttribute(int type)
 {
     int result;
 
     result = 0;
+
     if (type & 4) return 2;
-
     if (type & 8) return 3;
-
     if (type & 0x10) return 4;
-
     if (type & 0x20) return 5;
-
     if (type & 0x40) return 6;
-
     if (type & 0x80) result = 7;
 
     return result;
 }
 
+#line 2334
 int ccSkillCheckType(int id)
 {
     if (id == 1) {
+
         return 0;
     }
-
     return _ccSkillCheckType(ccGetSkillParam(id)->type);
 }
 
+#line 2344
 int ccSkillCheckType(ccSkillParam* param)
 {
     if (param == ccGetSkillParam(1)) {
+
         return 0;
     }
-
     return _ccSkillCheckType(param->type);
 }
 
@@ -824,6 +827,7 @@ int _ccSkillCheckType(int type)
     return -1;
 }
 
+#line 2395
 int ccGetArmsEffectAttribute(int a)
 {
     int n;
@@ -833,25 +837,30 @@ int ccGetArmsEffectAttribute(int a)
         n = 40;
         break;
     case 3:
+
         n = 41;
         break;
     case 4:
+
         n = 42;
         break;
     case 5:
+
         n = 43;
         break;
     case 6:
+
         n = 44;
         break;
     case 7:
+
         n = 45;
         break;
     default:
+
         n = 0;
         break;
     }
-
     return n;
 }
 
@@ -863,6 +872,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkill* sp)
 }
 
 #line 2451
+#line 2451
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, int skillID)
 {
     short acFlag = 0;
@@ -870,8 +880,10 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, in
     return ccSkillDamage(attacker, target, skillParam, acFlag, skillID);
 }
 
+#line 2459
 int ccSkillDamage(ccChar* attacker, ccChar* target, short& acFlag, int skillID)
 {
+
     return ccSkillDamage(attacker, target, ccGetSkillParam(skillID), acFlag, skillID);
 }
 

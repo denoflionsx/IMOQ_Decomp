@@ -199,8 +199,10 @@ static char* Kyvia04AnmTbl_EX[24] = {
     "ANM_ex04nut0", 0, "ANM_ex04atc0", 0, 0, 0, 0, 0, "ANM_ex04atc0", "ANM_ex04atc0", "ANM_ex04atc0", "ANM_ex04atc0",
 };
 
+#line 155
 static void ccThKyvia04Delete(void* bs)
 {
+
     delete (ccBossKyvia04*)bs;
 }
 
@@ -599,6 +601,7 @@ void ccBossKyvia04::Action()
     }
 }
 
+#line 765
 #line 765
 void ccBossKyvia04::DeadKyviaVoice()
 {
@@ -1335,8 +1338,10 @@ int ccBossKyvia04::CheckCorePoint()
     return 0;
 }
 
+#line 1955
 void ccBossKyvia04::SwitchGateON(int gateNum)
 {
+
     switch (gateNum) {
     case 1:
         ((EVENTAREAB8*)worldman->eventmap)->HitDisable(0);
@@ -1348,6 +1353,7 @@ void ccBossKyvia04::SwitchGateON(int gateNum)
         SetPause(CoreAppGp2[1], 0);
         break;
     case 2:
+
         ((EVENTAREAB8*)worldman->eventmap)->HitDisable(1);
         WallGp[1]->pauseFlag = 1;
         SetPause(WallGp2[1], 1);
@@ -1357,16 +1363,18 @@ void ccBossKyvia04::SwitchGateON(int gateNum)
         SetPause(CoreAppGp2[2], 0);
         break;
     case 3:
+
         ((EVENTAREAB8*)worldman->eventmap)->HitDisable(2);
         WallGp[2]->pauseFlag = 1;
         SetPause(WallGp2[2], 1);
+
         SetPause(WallGp[3], 0);
         if (WallGp2[3]) { WallGp2[3]->pauseFlag = 0; }
-
         CoreAppGp[3]->pauseFlag = 0;
         SetPause(CoreAppGp2[3], 0);
         break;
     }
+
 }
 
 void ccBossKyvia04::SwitchGateOFF(int gateNum)
@@ -1435,6 +1443,7 @@ void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
     }
 }
 
+#line 2119
 #line 2119
 int ccBossKyvia04::KyviaMagicDamage(float* pos)
 {

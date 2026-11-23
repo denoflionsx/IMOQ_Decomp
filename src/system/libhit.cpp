@@ -190,16 +190,17 @@ ccCharHit::~ccCharHit()
     if (hitSW) { HitDisable(); }
 }
 
+#line 337
 void ccCharHit::HitEnable()
 {
     if (!hitSW) {
         hitSW = 1;
         next = 0;
+
         if (!ccCharHitTop) { ccCharHitTop = this; }
-
         if (ccCharHitTail) { ccCharHitTail->next = this; }
-
         ccCharHitTail = this;
+
         ccCharHitEntryNum++;
     }
 }
@@ -372,13 +373,17 @@ void ccModelHit::MultiplexEntryCheck()
     }
 }
 
+#line 900
 float ccHitCheckLM(float* sp, float* ep, unsigned int mask)
 {
+
     return _ccHitCheckLM(sp, ep, mask, 0);
 }
 
+#line 907
 float ccHitCheckLM2(float* sp, float* ep, unsigned int mask)
 {
+
     return _ccHitCheckLM(sp, ep, mask, 1);
 }
 
@@ -902,12 +907,12 @@ static inline float _ccHitCheckQM(float* cp, float radius, unsigned int mask, in
     return -1.0f;
 }
 
+#line 2313
 void makeNormal(float* v1, float* v2, float* v3, float* nv)
 {
     sceVu0FVECTOR a;
     sceVu0FVECTOR b;
     sceVu0FVECTOR p;
-
     sceVu0SubVector(a, v2, v1);
     sceVu0SubVector(b, v3, v1);
     sceVu0OuterProduct(p, a, b);

@@ -40,6 +40,7 @@ static signed short ccCheckReadBlock()
     return 0;
 }
 
+#line 76
 ccStreamLoadPlay::ccStreamLoadPlay()
 {
     decodeNum = 0;
@@ -49,6 +50,7 @@ ccStreamLoadPlay::ccStreamLoadPlay()
     blocksize = 0x8000;
     blocknum = 4;
     hsync = 200;
+
     adrs = 0;
     adrs2 = 0;
     pri = 23;
@@ -65,14 +67,13 @@ ccStreamLoadPlay::ccStreamLoadPlay()
     stPause = 0;
     gateHackTown = -1;
     frameStart = 0;
+
     for (int i = 0; i < 16; i++) {
         ccsTbl[i].adrs = 0;
     }
-
     for (int i = 0; i < 4; i++) {
         ccsTbl[i].adrs = 0;
     }
-
     for (int i = 0; i < 16; i++) {
         fileSize[i] = 0;
     }
@@ -154,6 +155,7 @@ void ccStreamLoadPlay::WaitEnd()
 }
 
 #line 249
+#line 249
 void ccStreamLoadPlay::ResetPause()
 {
     ccsTbl[readNum].flag &= ~StreamScenePaused;
@@ -177,15 +179,16 @@ void ccStreamLoadPlay::PrtBlock(int, int)
 {
 }
 
+#line 313
 void ccStreamLoadPlay::ExitScene()
 {
     if (ccsTbl[sceneNum].type == -2) {
         exitScene = 1;
     }
-
     exitScene = 1;
 }
 
+#line 334
 #line 334
 static void ccReadThread(ccTscb* tsm)
 {
@@ -657,21 +660,16 @@ static void ccLoadStreamOnMemGzipTh(ccTscb* tsm)
         tsm->Breath(1);
 }
 
+#line 1216
 static void ccLoadStreamOnMemDelete(ccStreamLoadOnmTbl* onm)
 {
     if (onm) {
         if (onm->ccs) delete onm->ccs;
-
         if (onm->rb0) delete onm->rb0;
-
         if (onm->rb1) delete onm->rb1;
-
         if (onm->ungzip) delete onm->ungzip;
-
         if (onm->ungzipTscb) ccDeleteThread(onm->ungzipTscb);
-
         if (onm->buff) ccFree(onm->buff);
-
         onm->rb0 = 0;
         onm->rb0 = 0;
         onm->ungzip = 0;
@@ -943,6 +941,7 @@ unsigned int ccGetStreamFrame()
     return 0;
 }
 
+#line 1701
 signed short ccGetStreamNum()
 {
     if (strPtr) {
@@ -950,17 +949,21 @@ signed short ccGetStreamNum()
     }
 
     return 0;
+
 }
 
+#line 1713
 ccStream* ccGetStreamAdrs()
 {
     if (strPtr && streamEndFlag && strPtr->ccsTbl[strPtr->decodeNum].adrs) {
+
         return strPtr->ccsTbl[strPtr->decodeNum].adrs;
     }
-
     return 0;
+
 }
 
+#line 1726
 #line 1726
 int ccGetStreamCode()
 {

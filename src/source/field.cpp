@@ -77,21 +77,23 @@ void FIELD::SetHeight(int x, int y, float z)
     }
 }
 
+#line 162
 void FIELD::MakeField(int type)
 {
     int i;
     int j;
-
     for (i = 0; i < 40; i++)
         for (j = 0; j < 40; j++) {
             check[i][j] = 0;
             check[i][j] = 0;
             check[i][j] = 0;
             check[i][j] = 0;
+
             check2[i][j] = 0;
             check2[i][j] = 0;
             check2[i][j] = 0;
             check2[i][j] = 0;
+
             check3[i][j] = 0;
         }
 
@@ -106,7 +108,9 @@ void FIELD::MakeField(int type)
             for (j = 0; j < 80; j++)
                 SetHeight(i, j, 0.0f);
         break;
+
     }
+
 }
 
 static inline void SetMeshVertex(FIELD* field, ccModelDmaVertex* v, ccModelDmaColor* c, float scale, int x, int y, float& max, float& min)
@@ -163,6 +167,7 @@ void FIELD::SetSmallMESH(int x, int y, ccModel* model)
     SetMeshHeight(this, model, vertexData, colorData, x, y);
 }
 
+#line 342
 #line 342
 void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccClump* clump, int flatflag, float z)
 {
@@ -244,6 +249,7 @@ void FIELD::Flat(int x, int y, int w, int h)
     }
 }
 
+#line 433
 void FIELD::Hide(int x, int y, int w, int h)
 {
     int i;
@@ -255,8 +261,10 @@ void FIELD::Hide(int x, int y, int w, int h)
             check3[i][j] = 1;
         }
     }
+
 }
 
+#line 449
 #line 449
 void FIELD::CalcWorldMeshPosition(float* pos, int x, int y)
 {
@@ -266,14 +274,13 @@ void FIELD::CalcWorldMeshPosition(float* pos, int x, int y)
     pos[3] = 1.0f;
 }
 
+#line 471
 void FIELD::GetColor(float* n, int x, int y)
 {
+
     if (x >= 80) x -= 80;
-
     if (x < 0) x += 80;
-
     if (y >= 80) y -= 80;
-
     if (y < 0) y += 80;
 
     sceVu0CopyVector(n, color[x][y]);
@@ -324,6 +331,7 @@ void FIELD::CalcQuadVertexNormal()
     }
 }
 
+#line 542
 #line 542
 void FIELD::CalcVertexColor(float* ambient, ccDistantLight* light)
 {

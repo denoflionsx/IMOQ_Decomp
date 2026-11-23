@@ -932,8 +932,10 @@ void BOOK::Draw()
     bg->SendPacket();
 }
 
+#line 1879
 void BOOK::CheckItemGet()
 {
+
     switch (type) {
     case 0:
         CheckItemGet01();
@@ -1805,8 +1807,10 @@ void BOOK::Disp01()
     }
 }
 
+#line 3211
 void BOOK::CheckItemGet01()
 {
+
     if (wait == 1 || wait == 0) {
         GetBookItem(Book10Item, checkValue[0], type, 0);
         GetBookItem(Book11Item, checkValue[1], type, 1);
@@ -1834,6 +1838,7 @@ void BOOK::PadControl01()
     } else wait--;
 }
 
+#line 3243
 #line 3243
 void BOOK::CheckItemGet02()
 {

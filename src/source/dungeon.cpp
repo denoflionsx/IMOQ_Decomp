@@ -4577,6 +4577,7 @@ ROOMDATA D0781_room[37] = {
     { 3, 8, 4, 25, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0781_gim[5] = {
+
     { 0, 13, 6000, 12046, 3, 34, 0, 0 },
     { 0, 6, 16500, 16546, 3, 4, 0, 3 },
     { 1, 5, 8250, 16546, 3, 33, 0, 0 },
@@ -10526,6 +10527,7 @@ void DUNGEON::DrawEff()
     }
 }
 
+#line 6971
 void DUNGEON::DrawWater()
 {
     static float u = 0.0f;
@@ -10534,8 +10536,10 @@ void DUNGEON::DrawWater()
         water[0]->AnimateForward();
         water[1]->AnimateForward();
         water[2]->AnimateForward();
+
         SetUVOf(water[1], u, 0.0f, 2);
         SetUVOf(water[2], 0.0f, u, 1);
+
         u = 0.005f + u;
         if (u >= 1.0f) { u = 0.0f; }
 
@@ -10547,6 +10551,7 @@ void DUNGEON::DrawWater()
         water[0]->Draw();
         worldman->refLayer->MakePacketDrawBuffTrans(texChunk);
     }
+
 }
 
 void DUNGEON::DrawBG(int here)
@@ -10755,6 +10760,7 @@ void DUNGEON::Draw()
     worldman->SetActiveLayer(0);
 }
 
+#line 7213
 #line 7213
 void DUNGEON::SetCenter(float x, float y)
 {

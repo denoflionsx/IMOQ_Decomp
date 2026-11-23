@@ -232,6 +232,7 @@ void ccBreathThread(int cnt)
     tscb->mask &= ~0x20;
 }
 
+#line 581
 ccTscb* ccCheckThreadMoving(int tid)
 {
     ccTscb* ret;
@@ -247,7 +248,6 @@ ccTscb* ccCheckThreadMoving(int tid)
             }
         }
     }
-
     return ret;
 }
 
