@@ -107,6 +107,29 @@ inline void ItemSkill(ccChar* cp, int id, ccChar* tp)
     ccItemSkillRequest(cp, tp, id, 0);
 }
 
+static inline void UseSymbol(ccGimSymbol* sym)
+{
+    ccSeOn3D(0x23, sym->pos);
+    effUseSymbol(sym->effPos);
+    ItemSkill(sym, sym->skillID, sym->affectPerson);
+}
+
+static inline void FadeUp(int& c, int var)
+{
+    c += var;
+    if (c > 0xFF) {
+        c = 0xFF;
+    }
+}
+
+static inline void FadeDown(int& c, int var)
+{
+    c -= var;
+    if (c < 0) {
+        c = 0xFF;
+    }
+}
+
 void ccSymFire::fade(int act, int var)
 {
     unsigned int lcol;
@@ -122,46 +145,16 @@ void ccSymFire::fade(int act, int var)
     a = (lcol >> 24) & 0xFF;
     switch (act) {
     case 0:
-        r += var;
-        if (r > 0xFF) {
-            r = 0xFF;
-        }
-
-        g += var;
-        if (g > 0xFF) {
-            g = 0xFF;
-        }
-
-        b += var;
-        if (b > 0xFF) {
-            b = 0xFF;
-        }
-
-        a += var;
-        if (a > 0xFF) {
-            a = 0xFF;
-        }
+        FadeUp(r, var);
+        FadeUp(g, var);
+        FadeUp(b, var);
+        FadeUp(a, var);
         break;
     case 1:
-        r -= var;
-        if (r < 0) {
-            r = 0xFF;
-        }
-
-        g -= var;
-        if (g < 0) {
-            g = 0xFF;
-        }
-
-        b -= var;
-        if (b < 0) {
-            b = 0xFF;
-        }
-
-        a -= var;
-        if (a < 0) {
-            a = 0xFF;
-        }
+        FadeDown(r, var);
+        FadeDown(g, var);
+        FadeDown(b, var);
+        FadeDown(a, var);
         break;
     }
 
@@ -458,9 +451,7 @@ unsigned char ccGimSymbol::symMain()
         case 0:
             deleteCmnd(1);
             entParam.param[2] = 0;
-            ccSeOn3D(0x23, pos);
-            effUseSymbol(effPos);
-            ItemSkill(this, skillID, affectPerson);
+            UseSymbol(this);
             break;
         case 30:
             actNum = 2;
@@ -515,9 +506,7 @@ unsigned char ccGimSymbol::objMain()
         switch (actCnt++) {
         case 0:
             deleteCmnd(1);
-            ccSeOn3D(0x23, pos);
-            effUseSymbol(effPos);
-            ItemSkill(this, skillID, affectPerson);
+            UseSymbol(this);
             break;
         case 30:
             actNum = 2;

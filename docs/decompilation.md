@@ -7636,6 +7636,18 @@ chained assignments, as `ccGimBox::ccGimBox` does: retail has no rows at the
 member stores, offsets 0x2d4 and 0x32c. All forty-one retail row addresses
 match.
 
+`ccSymFire::fade` raises or lowers each colour channel in the file-local
+`FadeUp` and `FadeDown` inlines, which take the channel by reference; the
+names are ours. Retail gives each channel's step and clamp one row, from
+offsets 0x44, 0x58, 0x6c, 0x80, 0x9c, 0xac, 0xbc and 0xcc, on consecutive
+lines. All nineteen retail row addresses match.
+
+`ccGimSymbol::objMain` and `ccGimSymbol::symMain` play the use sound, start the
+symbol effect and request the item skill in the file-local `UseSymbol` inline;
+the name is ours. Retail covers the three calls with one row, from offset
+0x168 in `objMain` and 0x210 in `symMain`, with none at 0x178, 0x184, 0x220 or
+0x22c. All thirty-nine and forty-one retail row addresses match.
+
 `ccBoss03Leaf::PreDrawAnm` keeps the disappearing leaf's zero-transparency
 clamp with its negative guard. All 22 retail row addresses match, preserving
 action dispatch, rendering-field assignments, animation advancement and matrix
