@@ -2012,8 +2012,7 @@ ccBoss08Root::ccBoss08Root()
 
 ccBoss08Root::~ccBoss08Root()
 {
-    delete anm;
-    anm = 0;
+    delete anm; anm = 0;
 }
 
 void ccBoss08Root::Order(int order)

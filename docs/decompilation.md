@@ -5317,6 +5317,14 @@ debug sections change; native sections, relocations, function attributes, and
 all other aggregate comparison metrics remain unchanged. Relative source-line
 spacing still differs.
 
+`ccBoss08Root::~ccBoss08Root` reproduces all four retail row addresses
+when animation deletion and pointer reset share a source line. A separate
+`anm = 0` adds a row at `+0x44`. Keep deletion before reset, followed by the
+implicit base destruction and conditional object release. Only line-table
+sections change; native sections, relocations, function attributes, and all
+other aggregate comparison metrics remain unchanged. Relative source-line
+spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
