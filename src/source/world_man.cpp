@@ -3452,6 +3452,12 @@ int WORLD_MAN::GetWordParamID(char* str)
 
 
 
+
+
+
+
+
+
         res = &top[i];
 
         if (strcmp(res->word, str) == 0) {
@@ -3465,8 +3471,11 @@ int WORLD_MAN::GetWordParamID(char* str)
         res = &top[i];
         if (strcmp(res->word, str) == 0) {
             return top[i].ID;
+
         }
+
     }
+
 
     top = word_c3;
     num = sizeof(word_c3) / sizeof(WORDPARAM);
@@ -3494,7 +3503,6 @@ int WORLD_MAN::GetWordParamID(char* str)
             return top[i].ID;
         }
     }
-
     top = word_c4;
     num = sizeof(word_c4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
@@ -3544,13 +3552,14 @@ int WORLD_MAN::GetFieldAttrb()
         return wordparam->weather < 6 ? 5 : 4;
     default:
         return 2;
+
     }
 }
 
+#line 3601
 int WORLD_MAN::GetFood()
 {
     switch (flag) {
-
     case 1:
         switch (fieldtype) {
         case 0:
@@ -3777,12 +3786,23 @@ void WORLD_MAN::SetPrevRoom(float* pos)
     sceVu0CopyVector(prevPos, pos);
 }
 
+#line 3828
 void WORLD_MAN::GoPrevRoom()
 {
+
     prevFlag = 1;
     eventAreaNumber = ccCheckEventAreaNum(A, B, C);
+
+
     sceVu0CopyVector(position, prevPos);
+
+
+
+
+
+
     game->ChangeScene(2, game->GetTown(), game->GetField(), game->GetDungeon(), prevFloor, prevBlock);
+
 }
 
 #line 3846

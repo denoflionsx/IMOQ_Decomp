@@ -1419,14 +1419,15 @@ void ccAnmNote::DelAll()
 }
 
 // Flag bit 0: the index owns its scene object
+#line 3012
 void ccStream::DeleteAnmIndex()
 {
     ccAnmIndex* l_anmIndex;
-    unsigned int l_indexNum;
-    unsigned int i;
-
-    l_indexNum = chunkIndexNum;
+    unsigned int l_indexNum, i;
     l_anmIndex = anmIndex;
+    l_indexNum = chunkIndexNum;
+
+
     for (i = 0; i < l_indexNum; i++) {
         if (l_anmIndex[i].flag & 1) {
             switch (l_anmIndex[i].ccstag) {
@@ -1449,9 +1450,14 @@ void ccStream::DeleteAnmIndex()
                 delete (ccCam*)l_anmIndex[i].subst;
                 break;
             }
+
+
+
+
+
+
         }
     }
-
     ccFree(anmIndex);
     anmIndex = 0;
 }
@@ -2111,28 +2117,61 @@ void ccStream::EndScene()
 
 }
 
+#line 4031
 void ccStream::ResetScene()
 {
     ccAnmIndex* l_anmIndex;
     int l_indexNum;
     int i;
-
     if (frameOffsetTbl) {
         readBuff = reader;
         frameCnt = 0;
         frameNow = 0;
+
         error = 0;
         ctrl = 0x20;
         section = 2;
         state &= ~0x34;
-        l_indexNum = chunkIndexNum;
+
+
         l_anmIndex = anmIndex;
+        l_indexNum = chunkIndexNum;
+
         for (i = 0; i < l_indexNum; i++) {
             if (l_anmIndex[i].ccstag == 0xE00 && l_anmIndex[i].subst) {
+
+
                 ((ccEffObj*)l_anmIndex[i].subst)->EndAnm();
             }
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 static void ccStream_DebugPlaySceneThread(ccTscb* tscb)

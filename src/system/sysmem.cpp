@@ -19,6 +19,7 @@ static ccTscb* hmtsm;
 static int hmflag;
 ccHeapFreeList2 ccHeapFree::freeTbl[257];
 
+#line 259
 void ccHeap::InitFirst()
 {
     s32 heap_size;
@@ -26,17 +27,58 @@ void ccHeap::InitFirst()
     ccHeap* he;
     ccHeapFree* free;
 
+
+
+
+
+
+
+
+
+
+
+
     if (reinterpret_cast<upointer>(_stack_size) != 0x8000) {
+
+
+
+
+
+
+
+
+
+
+
         ccHalt();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     heap_size = 0x1ffe000 - (static_cast<s32>(reinterpret_cast<upointer>(_end) + (reinterpret_cast<upointer>(_stack_size) + 0x1000)) + 0x1000);
+
+
+
+
+
     ht = static_cast<ccHeap*>(malloc(heap_size - 0x10));
     if (ht == 0) {
+
         ccHalt();
     }
-
     he = reinterpret_cast<ccHeap*>(reinterpret_cast<spointer>(ht) + heap_size - 0x10) - 1;
+
     ht = reinterpret_cast<ccHeap*>((reinterpret_cast<upointer>(ht) + 15) & ~15U);
     he = reinterpret_cast<ccHeap*>(reinterpret_cast<spointer>(he) & ~15);
 
@@ -45,10 +87,16 @@ void ccHeap::InitFirst()
     heapNow = ht;
     useEndB = reinterpret_cast<upointer>(he);
     useEnd = reinterpret_cast<upointer>(ht + 1);
-    useSize = 0;
-    useMax = 0;
+    useMax = useSize = 0;
+
+
 
     ccHeapFree::InitTbl();
+
+
+
+
+
 
     ht->before = 0;
     ht->next = he;
@@ -61,6 +109,50 @@ void ccHeap::InitFirst()
     free = reinterpret_cast<ccHeapFree*>(ht + 1);
     free->heap = ht;
     free->AddTbl(reinterpret_cast<upointer>(he) - reinterpret_cast<upointer>(free));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // 16-byte buckets below 4 KB, then the size-sorted large list
@@ -102,8 +194,8 @@ void ccHeapFree::AddTbl(unsigned int l_size)
     ccHeapFreeList2* lnow;
 
     if (l_size < 0x1000) {
-        size = l_size;
         ltop = &freeTbl[l_size >> 4];
+        size = l_size;
         if (&list <= ltop->next) {
             list.Insert_After(ltop);
             return;
@@ -120,8 +212,8 @@ void ccHeapFree::AddTbl(unsigned int l_size)
         return;
     }
 
-    size = l_size;
     ltop = &freeTbl[256];
+    size = l_size;
     for (lnow = ltop->next; lnow != ltop; lnow = lnow->next) {
         if (&list < lnow) {
             list.Insert_Before(lnow);

@@ -6465,6 +6465,14 @@ directive is not allowed, runs of blank lines take the place of retail's comment
 or disabled code and reproduce the gaps between rows. `.clang-format` keeps up to
 400 blank lines so formatting does not close those gaps.
 
+Statements keep their source lines through scheduling, so a table whose rows run
+out of source order shows statements written in a different order or on one line.
+A `for` loop's increment and bottom test take the row of its closing brace: rows
+that put a loop counter update on that line recover `for (...; num > 0; num -= 48, i++)`
+in place of a `while` loop that updates at the end of its body. A chained
+assignment adds a type entry for its intermediate value; where retail's types lack
+it, two statements share the line instead.
+
 **`#pragma stale_hascall`** states what a numeric literal's node found in reused
 memory. MWCC never sets a float constant's `hascall` byte, and loads a constant
 argument whose byte is nonzero before the other arguments, so that order comes from

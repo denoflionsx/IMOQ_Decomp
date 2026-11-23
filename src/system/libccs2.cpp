@@ -2451,8 +2451,8 @@ advance:
         }
         else {
             if (decf < static_cast<unsigned int>(1 - add)) {
-                decf = 1;
                 ctrl |= 1;
+                decf = 1;
             }
             else {
                 decf += add;
@@ -4124,9 +4124,9 @@ int ccAnm::_AnimateForward(unsigned int addframe)
     fmax = (anmChunk->frameMax - 1) << 8;
     flg = 0;
     if (fdec > fmax) {
-        flg = 1;
         addframe -= fdec - fmax;
         fdec = fmax;
+        flg = 1;
     }
 
     if (addframe) {

@@ -51,6 +51,8 @@ public:
     /* 0x78 */ ulong clampa;
 
 
+
+
     /* 0x80 */ sceGsTexflush texflush;
     /* 0x88 */ ulong texflusha;
     /* 0x90 */ sceGsRgbaq rgbaq;
@@ -518,35 +520,36 @@ static inline void SetDmaCallback(ccDmaFuncTag* tag, void (*callback)(void*), vo
 void ccBufferSampling::MakePacket(ccLayer* layer)
 {
     ccView* view;
+    bsPacket1* pk1;
+    ccBufferSamplingPacket1* bs1;
+    ccBufferSamplingPacket2* bs2;
+    struct S {
+        sceVu0IVECTOR wpos;
+        sceVu0FVECTOR spos;
+        sceVu0FMATRIX m0;
+        sceVu0FVECTOR v0;
+        sceVu0FVECTOR v1;
+        sceVu0FVECTOR v2;
+        sceVu0FVECTOR v3;
+        sceVu0IVECTOR i0;
+    };
+    S* s;
+    int iw;
+    int ih;
+    float w;
+    float h;
+    int thw;
 
     view = layer->view;
     if (texuse) {
-        bsPacket1* pk1;
-        ccBufferSamplingPacket1* bs1;
-        ccBufferSamplingPacket2* bs2;
-        struct S {
-            sceVu0IVECTOR wpos;
-            sceVu0FVECTOR spos;
-            sceVu0FMATRIX m0;
-            sceVu0FVECTOR v0;
-            sceVu0FVECTOR v1;
-            sceVu0FVECTOR v2;
-            sceVu0FVECTOR v3;
-            sceVu0IVECTOR i0;
-        };
-        S* s;
-        int iw;
-        int ih;
-        float w;
-        float h;
-        int thw;
-
         pk1 = (bsPacket1*)layer->packetCtrl.GetWork(sizeof(bsPacket1));
         if (pk1) {
             InitDmaTag(&pk1->bs2.nextTag, 0x20, 0x13);
             AddLayerPacketFront(layer, &pk1->bs2.nextTag, &pk1->bs2.nextTag);
             InitDmaTag(&pk1->bs1.nextTag, 0x20, 0x16);
             AddLayerPacketFront(layer, &pk1->bs1.nextTag, &pk1->bs1.nextTag);
+            bs1 = &pk1->bs1;
+            bs2 = &pk1->bs2;
             s = (S*)ccSpadAlloc(sizeof(S));
             view->GetWindowPos(s->wpos);
             view->GetScreenClip(s->spos);
@@ -569,8 +572,6 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             pk1->bs2.box[0].uv.V = pk1->bs2.box[1].uv.V = 0;
             pk1->bs2.box[2].uv.V = pk1->bs2.box[3].uv.V = ih;
             pk1->bs2.box[0].uvaddr = pk1->bs2.box[1].uvaddr = pk1->bs2.box[2].uvaddr = pk1->bs2.box[3].uvaddr = 3;
-            bs1 = &pk1->bs1;
-            bs2 = &pk1->bs2;
             sceVu0UnitMatrix(s->m0);
             w = s->spos[2] - s->spos[0];
             h = s->spos[3] - s->spos[1];

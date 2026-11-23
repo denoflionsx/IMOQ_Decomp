@@ -897,8 +897,8 @@ void ccSystem::SetScreenModeMain()
     fh = changeScreen_h <= 256 ? 256 : 512;
     displayH = fh;
     if (hf) {
-        fh >>= 1;
         screenH >>= 1;
+        fh >>= 1;
     }
 
     screenAspect = 4.0f / 3.0f * screenH / screenW;
