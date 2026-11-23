@@ -5216,6 +5216,14 @@ their original order. Only line-table sections change; native sections,
 relocations, function attributes, and all other aggregate comparison metrics
 remain unchanged. Relative source-line spacing still differs.
 
+`ccThBBSCtrl::Release` reproduces all twenty-five retail row addresses
+when each initial mask/layer deletion and its pointer clear share a source
+line. Separate clear statements add rows at `+0x34` and `+0x48`. The
+initialization guard, destructor calls, four cleanup loops and final state
+resets retain their order. Only debug sections change; native sections,
+relocations, function attributes, and all other aggregate comparison metrics
+remain unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
