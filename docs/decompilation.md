@@ -13392,6 +13392,13 @@ covers the six format stores through +0xd98), the VRAM position pair on one
 line (row +0xd9c covering +0xda8) and `texChunk = texc = new ccTexChunk(...)`
 (row +0xdb0 covering the `texChunk` store at +0xdec). All 117 retail row
 addresses match; only line-table sections change.
+`AIRSHIP::Move` keeps its six end-of-turn rotation stores and the turn wrap with
+their guards on one line (no rows at +0xcc, +0x100, +0x13c, +0x178, +0x1ac,
++0x1e8 or +0x4f4). Both smoke countdowns cuddle `} else smokeSleep--;`: retail's
+rows at the `b` over the `else` (+0x46c, +0x884) cover the decrements (+0x474,
++0x88c), which have no rows of their own. The second one ends the function, so
+it needs no `return`. All 117 retail row addresses match; only line-table
+sections change.
 
 `DelAreaCode` tests each entry through the array and takes `ent` only inside
 the match block. The optimizer does not unify an explicitly taken address with

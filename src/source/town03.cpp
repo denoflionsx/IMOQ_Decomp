@@ -116,39 +116,27 @@ void AIRSHIP::Move()
         switch (turn) {
         case 0:
             rot[2] -= 0.010471975f;
-            if (sleep == 0) {
-                rot[2] = 0.0f;
-            }
+            if (sleep == 0) rot[2] = 0.0f;
             break;
         case 1:
             rot[2] += -0.0052359877f;
-            if (sleep == 0) {
-                rot[2] = -1.5707964f;
-            }
+            if (sleep == 0) rot[2] = -1.5707964f;
             break;
         case 2:
             rot[2] += -0.0052359877f;
-            if (sleep == 0) {
-                rot[2] = 3.1415927f;
-            }
+            if (sleep == 0) rot[2] = 3.1415927f;
             break;
         case 3:
             rot[2] += -0.010471975f;
-            if (sleep == 0) {
-                rot[2] = 0.0f;
-            }
+            if (sleep == 0) rot[2] = 0.0f;
             break;
         case 4:
             rot[2] -= -0.0052359877f;
-            if (sleep == 0) {
-                rot[2] = 1.5707964f;
-            }
+            if (sleep == 0) rot[2] = 1.5707964f;
             break;
         case 5:
             rot[2] -= -0.0052359877f;
-            if (sleep == 0) {
-                rot[2] = 3.1415927f;
-            }
+            if (sleep == 0) rot[2] = 3.1415927f;
             break;
         }
 
@@ -188,10 +176,7 @@ void AIRSHIP::Move()
             effSmokeN(smokePos, pos2, (float)(fieldrand(3) + 3), fieldrand(40) + 40, 109, 0x200, 0x20);
             ccSeOn3D(235, pos);
             smokeSleep = fieldrand(8) + 6;
-        }
-        else {
-            smokeSleep--;
-        }
+        } else smokeSleep--;
 
         return;
     }
@@ -202,9 +187,7 @@ void AIRSHIP::Move()
         sceVu0CopyVector(pos, goalPos);
         sleep = 300;
         turn++;
-        if (turn == 6) {
-            turn = 0;
-        }
+        if (turn == 6) turn = 0;
 
         switch (turn) {
         case 0:
@@ -265,10 +248,7 @@ void AIRSHIP::Move()
         sceVu0AddVector(smokePos, smokePos, pos);
         effSmokeN(smokePos, pos2, (float)(fieldrand(3) + 3), fieldrand(40) + 40, 109, 0x200, 0x20);
         smokeSleep = fieldrand(8) + 6;
-        return;
-    }
-
-    smokeSleep--;
+    } else smokeSleep--;
 }
 
 STATIC_MODEL_INFO RT_MODELTABLE03[34] = {
