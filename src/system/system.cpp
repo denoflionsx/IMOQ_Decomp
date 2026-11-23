@@ -108,7 +108,7 @@ inline void ccPadActTimer(ccPad* pad)
     }
 }
 
-static inline void ccReadPadAll()
+static inline void ReadPadAll()
 {
     ccPadActTimer(&ccSys->pad[0]);
     ccPadActTimer(&ccSys->pad[1]);
@@ -225,7 +225,7 @@ static void ccAddDmacHandlers()
     AddDmacHandler(1, (int (*)(int))DmacVIF1, 0);
 }
 
-static inline void ccInitDLSortBuff()
+static inline void InitDLSortBuff()
 {
     ccDLSort::buffTop = (ccDLSortNode*)ccMalloc(0x5000);
     ccDLSort::buffEnd = (ccDLSortNode*)((char*)ccDLSort::buffTop + 0x5000);
@@ -280,7 +280,7 @@ void InitCCSys()
     ccSys->debugLayer.Init(0x7FFE, 0);
     ccSys->stillLayer.Init(0x7FFF, ccSys->debugLayer.view);
     ccRefrashDL();
-    ccInitDLSortBuff();
+    InitDLSortBuff();
     fontInit();
     cc3d = new ccDrawEnv;
     ccDrawEnv::active = cc3d;
@@ -335,7 +335,7 @@ void ccSystem::Ctrl()
             iEnableDmac(1);
         }
 
-        ccReadPadAll();
+        ReadPadAll();
         ccRefrashDL();
         ccDLSort::buffNow = ccDLSort::buffTop;
     } while (stillFlag == 1);
@@ -349,14 +349,14 @@ static void ccRefrashDL()
     ccDrawPacket::UnifyFreeWorkAll();
 }
 
-static inline void ccResetSpad()
+static inline void ResetSpad()
 {
     ccSys->spadAdrs = 0x70000000;
     ccSys->spadWork = 0x70000000;
     ccSys->spadSw = 1;
 }
 
-static inline void ccInitPadAll()
+static inline void InitPadAll()
 {
     ccSys->pad[0].Init(0, 0);
     ccSys->pad[1].Init(1, 0);
@@ -365,7 +365,7 @@ static inline void ccInitPadAll()
 
 void ccSystem::Init()
 {
-    ccResetSpad();
+    ResetSpad();
     count = 0;
     page = 0;
     vblankMode = 0;
@@ -393,7 +393,7 @@ void ccSystem::Init()
     SetScreenModeMain();
     SetFrameRate(1);
     dataFileDir = "cdrom0:\\DATA\\";
-    ccInitPadAll();
+    InitPadAll();
 }
 
 void ccSystem::RefrashDMA()
