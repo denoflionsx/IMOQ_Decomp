@@ -2543,6 +2543,27 @@ the multiply (+0x250). The two non-low-resolution `sceGsResetGraph` calls assign
 row for each assignment and call (+0x45c and +0x47c). All 85 retail row
 addresses match.
 
+`InitCCSys` installs its DMAC and INTC handlers on one line: retail has one
+row from the inlined `ccAddDmacHandlers` (+0x108) through the inlined
+`ccAddIntcHandlers` loop, with none at the second call (+0x11c) and the next at
+`new ccSystem` (+0x14c). The three display-list sort buffer stores sit under
+one retail row at +0x9e4, with none at +0x9fc, +0xa00 or +0xa04; they are a
+file-local inline, `ccInitDLSortBuff` (the name is ours). All 50 retail row
+addresses match.
+
+`ccSystem::Init` resets the scratchpad cursor and initializes both pads through
+two file-local inlines, `ccResetSpad` and `ccInitPadAll` (the names are ours):
+retail has one row over the three scratchpad stores (+0x4 through +0x30, none
+at +0x34 or +0x3c) and one from the first pad's `Init` (+0xbc) through the
+`padDeviceFlag` clear, with none at the second `Init` (+0xd8) or the clear
+(+0xec). All 43 retail row addresses match.
+
+`ccSystem::Ctrl` updates and reads both pads through a file-local inline,
+`ccReadPadAll` (the name is ours): retail has one row from the first inlined
+`ccPadActTimer` (+0x140) through the second pad's `Read`, with none at +0x1c0,
++0x240 or +0x24c and the next at `ccRefrashDL` (+0x258). All 41 retail row
+addresses match.
+
 `cameraSet` keeps its sub-280-unit distance attenuation assignment with
 its guard. All twenty-nine retail row addresses match, preserving local
 vectors/matrix, shake composition, coordinate conversion and `SetSysView`.
