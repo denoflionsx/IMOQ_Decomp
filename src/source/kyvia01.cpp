@@ -223,9 +223,7 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
     QuakeVector[0] = 10.0f;
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
-    for (n = 0; n < 4; n++) {
-        DmgGp[n] = 0;
-    }
+    for (n = 0; n < 4; n++) DmgGp[n] = 0;
 }
 
 ccBossKyvia01::~ccBossKyvia01()
@@ -511,9 +509,8 @@ void ccBossKyvia01::Main()
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
-                if (ccCheckTarget(ch)) {
+                if (ccCheckTarget(ch))
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
-                }
             }
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
@@ -522,15 +519,13 @@ void ccBossKyvia01::Main()
                     ccMenu->forbidChatExcept = 1;
                 }
 
-                bReserveForbidMenu = 0;
-                bReserveForbidChatExcept = 0;
+                bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
             }
         }
         else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
             ccMenu->forbid = 0;
             ccMenu->forbidChatExcept = 0;
-            bReserveForbidMenu = 0;
-            bReserveForbidChatExcept = 0;
+            bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
         }
 
         if (stop) {
@@ -553,9 +548,7 @@ void ccBossKyvia01::Main()
             bossCam->CamMain();
         }
 
-        if (stageSW) {
-            DrawStageEffect();
-        }
+        if (stageSW) DrawStageEffect();
 
         if (drawSW) {
             PreDrawAnm();
@@ -563,9 +556,7 @@ void ccBossKyvia01::Main()
             DrawAfterImages();
         }
 
-        if (effSW) {
-            DrawBossEffect();
-        }
+        if (effSW) DrawBossEffect();
 
         Slave();
     }
@@ -683,9 +674,7 @@ void ccBossKyvia01::CheckDiscMove()
 
             WaitDiscCount++;
             if (WaitDiscCount < 21) {
-                if (bossCam) {
-                    bossCam->QuakeCam(QuakeVector);
-                }
+                if (bossCam) bossCam->QuakeCam(QuakeVector);
 
                 bossBlur->SetScale(1.03f);
             }
@@ -728,9 +717,7 @@ void ccBossKyvia01::CheckDiscMove()
                 unsigned int nowFrame;
 
                 nowFrame = anm->GetAnmFrameNow();
-                if (nowFrame == 20 || nowFrame == 60) {
-                    ccSeOn3D(0xE8, pos);
-                }
+                if (nowFrame == 20 || nowFrame == 60) ccSeOn3D(0xE8, pos);
             }
         }
     }
@@ -755,9 +742,7 @@ void ccBossKyvia01::CheckDiscMove()
                 bossBlur->Disable();
                 break;
             default:
-                if (WaitDiscCount > 40 && bossCam) {
-                    bossCam->QuakeCam(QuakeVector);
-                }
+                if (WaitDiscCount > 40 && bossCam) bossCam->QuakeCam(QuakeVector);
                 break;
             }
         }

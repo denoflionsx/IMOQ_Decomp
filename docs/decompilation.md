@@ -7897,6 +7897,14 @@ its null guard. All 19 retail row addresses match, preserving the HP threshold,
 separate threshold-failure return, random offset calculations, particle setup
 and progress increment. Relative source-line spacing still differs; only
 line-table sections change.
+`ccBossKyvia01::Main` writes the party-lock affect as a two-line single-statement `if`
+inside its loop (no row at the loop step, +0xe4), clears both menu reservations on one
+line (none at +0x188 or +0x204) and keeps the stage- and boss-effect draws on their guard
+lines (none at +0x2d8 or +0x338). All 45 retail row addresses match.
+`ccBossKyvia01::CheckDiscMove` keeps both camera quakes and the frame-20/60 sound cue on
+their guard lines (no rows at +0x1a8, +0x3a4 or +0x528), and the constructor clears its
+damage generators in a one-line `for` (none at +0x77c or +0x794). All 74 and 79 retail row
+addresses match.
 `ccMenuCtrl::AreaItem` keeps the item-table offset cap with its upper-bound
 guard. All 30 retail row addresses match, preserving all six table selections,
 area/word offsets, floor and random contributions, and the final lookup.
