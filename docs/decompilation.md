@@ -2860,15 +2860,17 @@ preserving clump/animation destruction order, base destruction and conditional
 deallocation. Native sections remain unchanged. Both type-order subsequences
 decrease by one, with retail-position counts and declaration mappings unchanged.
 
-`ccBossEffCinemaFade::~ccBossEffCinemaFade` restores its existing
-`Clear` API, already used by the constructor, and keeps layer/fade-array deletes
-with their guards. All six retail row addresses remain in order, with one extra
-fade-array guard row instead of six extras. Resource cleanup, reset-store order,
-base destruction and deallocation are preserved. Native sections and symbol
-entries remain unchanged; private constant names are renumbered and data
-verification passes. Both type-order subsequences increase by two, both
-retail-position counts decrease by five, and the variable-owned type subsequence
-decreases by two; declaration mappings remain unchanged.
+`ccBossEffCinemaFade::~ccBossEffCinemaFade` uses its existing `Clear`
+API, already used by the constructor, and keeps the layer/fade-array deletion
+guards on one source line. All six retail row addresses match; a separate
+fade-array guard adds a row at `+0x44`. Removing that explicit guard changes
+native code and function attributes, so retain both tests. Cleanup order,
+reset stores, base destruction and deallocation remain unchanged. All 214
+compiler-only functions remain exact; only debug sections change. Type-entry
+and full-definition subsequences each increase by one, while their
+exact-position counts each decrease by one. Variable-owned type order and
+declaration mappings remain unchanged. Relative source-line spacing still
+differs.
 
 `ccBossEffBrightMagicSquare::~ccBossEffBrightMagicSquare` advances
 `foton` at the end of the loop body and leaves `i++` as the loop increment,

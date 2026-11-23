@@ -3163,8 +3163,7 @@ void ccBossEffCinemaFade::Clear()
 
 ccBossEffCinemaFade::~ccBossEffCinemaFade()
 {
-    if (m_layer) delete m_layer;
-    if (scfade) delete[] scfade;
+    if (m_layer) delete m_layer; if (scfade) delete[] scfade;
     Clear();
     delete m_name;
 }
