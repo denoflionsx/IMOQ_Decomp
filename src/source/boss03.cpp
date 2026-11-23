@@ -460,13 +460,9 @@ void ccBoss03::CalcCamera()
     rad = 5.759587f + dirc[2];
     switch (actNum) {
     case 27:
-        if (!(rad <= 3.1415927f)) {
-            rad -= 6.2831855f;
-        }
+        if (!(rad <= 3.1415927f)) rad -= 6.2831855f;
 
-        if (rad < -3.1415927f) {
-            rad += 6.2831855f;
-        }
+        if (rad < -3.1415927f) rad += 6.2831855f;
 
         vec[0] = -pos[0];
         vec[1] = -pos[1];
@@ -518,8 +514,7 @@ void ccBoss03::CalcCamera()
             sceVu0AddVector(vecPos, vecPos, pos);
             cameraSetPos(vecPos, 3);
             cameraSetView(pos, 3);
-        }
-        else if (actProccess == 2) {
+        } else if (actProccess == 2) {
             if (anm->frameNow < 135 && actCount++ == 15) {
                 actCount = 0;
             }
@@ -559,13 +554,9 @@ void ccBoss03::CalcCamera()
 
                 m_camCount++;
                 dr = ccRandF();
-                if (dr < -3.1415927f) {
-                    dr += 6.2831855f;
-                }
+                if (dr < -3.1415927f) dr += 6.2831855f;
 
-                if (!(dr <= 3.1415927f)) {
-                    dr -= 6.2831855f;
-                }
+                if (!(dr <= 3.1415927f)) dr -= 6.2831855f;
 
                 sceVu0CopyVector(vt, pos);
                 vt[2] = 10.0f;

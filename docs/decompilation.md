@@ -7292,6 +7292,9 @@ retail row addresses match.
 since retail constructs them under one row (none at +0x30 or +0x44), and writes both
 clearing loops as two-line single-statement `for`s (no rows at +0xf8 or +0x1f4). All 28
 retail row addresses match.
+`ccBoss03::CalcCamera` keeps its four camera-angle wraps on their guard lines (no rows at
++0x94, +0xc8, +0x5f0 or +0x624) and cuddles the `else if` for the second laser phase
+(none at +0x3a0). All 88 retail row addresses match.
 `ccBoss03::SetupLaserShock` keeps its action guard's return on the guard line (no row at
 +0x6c) and writes the suffix-to-index tests as two-line single-statement `else if`
 branches, so no jump has a row of its own (+0xe4 through +0x29c). The final `else` stays
