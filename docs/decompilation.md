@@ -2776,10 +2776,15 @@ Only debug sections change and all other comparison metrics remain unchanged.
 
 `ccNaviSearchNearLandmarkN` shifts entries with ordinary `list`
 assignment instead of separate `num` and `dist` stores. MWCC emits the same
-byte and float accesses. The single-action loop is unbraced, with its body on
-a separate line. All twenty-five retail row addresses remain in order, with
-one extra loop-body row instead of three extra rows. Only debug sections
-change and all top-level comparison metrics remain unchanged.
+byte and float accesses. The shift loop sits on one line: retail has no row at
+its body (+0x140). All twenty-five retail row addresses match.
+`ccNavi::ccNavi` clears its route in a one-line loop and keeps the dungeon-map
+call with its area guard, with no rows at the store (+0x40), the loop end
+(+0x48) or the call (+0x7c). All 14 retail row addresses match.
+`ccNavi::CheckDistMainLine` cuddles `} else if (b == gjct) {` after the first
+junction match: retail's row at +0x84 covers the join and the second test
+(+0x88), which has no row of its own. All 26 retail row addresses match; only
+line-table sections change.
 
 `SaveData_control::DiaWindow` keeps both dialog-wrap assignments and
 the final alpha clamp with their guards. All thirty-five retail row addresses

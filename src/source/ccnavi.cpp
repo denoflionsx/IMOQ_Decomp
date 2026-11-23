@@ -140,8 +140,7 @@ int ccNaviSearchNearLandmarkN(float* pos, int n)
         d = sqrtf(sceVu0InnerProduct(tp, tp));
         for (j = 0; j < n; j++) {
             if (d < lp[j].dist) {
-                for (k = n - 1; k > j; k--)
-                    lp[k] = lp[k - 1];
+                for (k = n - 1; k > j; k--) lp[k] = lp[k - 1];
 
                 lp[j].num = i;
                 lp[j].dist = d;
@@ -166,15 +165,11 @@ ccNavi::ccNavi()
     landmark = 0;
     dist = 0.0f;
     dirc = 0.0f;
-    for (i = 0; i < 48; i++) {
-        route[i] = 0;
-    }
+    for (i = 0; i < 48; i++) route[i] = 0;
 
     beacon.num = 0;
     beacon.pos = 0;
-    if (game->GetArea() == 2) {
-        SetDungeonMapInfo();
-    }
+    if (game->GetArea() == 2) { SetDungeonMapInfo(); }
 }
 
 ccNavi::~ccNavi()
@@ -588,9 +583,7 @@ float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
         if (b == sjct) {
             b = gjct;
             goto found;
-        }
-
-        if (b == gjct) {
+        } else if (b == gjct) {
             b = sjct;
             goto found;
         }
