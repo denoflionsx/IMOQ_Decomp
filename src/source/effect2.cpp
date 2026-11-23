@@ -6211,29 +6211,29 @@ void ccTornadeObjectCtrlElement::Main()
 }
 
 // Three offsets, 120 degrees apart
+#line 10107
 ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
 {
-    float r;
-    float radius;
-    int i;
-
     m_level = level;
     m_skillPtr = skillPtr;
     m_target = skillPtr->target;
     sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     m_skillType = m_skillPtr->param->type;
-    r = 0.0f;
-    radius = 300.0f;
+
+    float r = 0.0f;
+    float radius = 300.0f;
     m_index = 0;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         ClearVector(m_offsets[i]);
         m_offsets[i][0] = radius * cosf(r);
         m_offsets[i][1] = radius * sinf(r);
+
         r += 2.0943952f;
         if (r > 3.1415927f) { r -= 6.2831855f; }
     }
 
     ClearVector(m_offsets[3]);
+
 }
 
 #line 10131

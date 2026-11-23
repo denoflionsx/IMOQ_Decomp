@@ -1983,13 +1983,14 @@ void ccBoss02::SetCameraEyes()
 
 }
 
+#line 2964
 void ccBoss02::CharALLHold()
 {
     ccChar* ch;
-    int i;
+    for (int i = 0; i < 3; i++) {
 
-    for (i = 0; i < 3; i++) {
         ch = ccPartyManager.GetMemberChar(i);
+
         if (ccCheckTarget(ch)) {
             ch->EntryAffect(this, 5, -1, 0, 0);
         }
@@ -2576,15 +2577,13 @@ void ccBoss02::Slave()
     }
 }
 
+#line 3830
 int ccBoss02::EntrySlave(int sn, int on)
 {
-    int ret;
-    ccBoss02Slave* slv;
-    int i;
+    int ret = -1;
 
-    ret = -1;
-    slv = (ccBoss02Slave*)slaveCtrl[sn];
-    for (i = 0; i < slaveNum[sn]; i++) {
+    ccBoss02Slave* slv = (ccBoss02Slave*)slaveCtrl[sn];
+    for (int i = 0; i < slaveNum[sn]; i++) {
         if (slv->CheckExit()) {
             slv->OffExit();
             slv->Order(on);

@@ -2075,15 +2075,13 @@ void ccBoss08_b::SetupRoot()
 }
 
 // Revives the first exited root; returns its index or -1
+#line 3138
 int ccBoss08_b::EntryRoot()
 {
-    ccBoss08Root* roots;
-    int index;
-    int i;
+    ccBoss08Root* roots = GetRootTbl();
+    int index = -1;
 
-    roots = GetRootTbl();
-    index = -1;
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         if (roots[i].CheckExit()) {
             index = i;
             break;
@@ -2093,6 +2091,7 @@ int ccBoss08_b::EntryRoot()
     if (index == -1) { return -1; }
 
     roots[index].Order(3);
+
     return index;
 }
 

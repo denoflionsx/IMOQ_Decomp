@@ -718,53 +718,60 @@ void ccCoord::SetMatrix_PosRotXYZScale(float* pos, float* rot, float* scale)
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 1242
 void ccCoord::SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale)
 {
     class S {
     public:
         sceVu0FMATRIX m1;
     };
-    S* s;
-
-    s = (S*)ccSpadAlloc(sizeof(S));
+    S* s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0UnitMatrix(s->m1);
     s->m1[0][0] = scale[0];
     s->m1[1][1] = scale[1];
     s->m1[2][2] = scale[2];
+
     sceVu0RotMatrix(s->m1, s->m1, rot);
+
+
+
+
+
     sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 1285
 void ccCoord::SetMatrix_RotZYX(float* rot)
 {
     class S {
     public:
         sceVu0FMATRIX m1;
     };
-    S* s;
-
-    s = (S*)ccSpadAlloc(sizeof(S));
+    S* s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0UnitMatrix(s->m1);
     sceVu0RotMatrix(matrix, s->m1, rot);
     matCalcSW = 1;
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 1299
 void ccCoord::SetMatrix_PosRotXYZ(float* pos, float* rot)
 {
     class S {
     public:
         sceVu0FMATRIX m1;
     };
-    S* s;
-
-    s = (S*)ccSpadAlloc(sizeof(S));
+    S* s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0UnitMatrix(s->m1);
+
     sceVu0RotMatrixX(s->m1, s->m1, rot[0]);
     sceVu0RotMatrixY(s->m1, s->m1, rot[1]);
     sceVu0RotMatrixZ(s->m1, s->m1, rot[2]);
+
+
+
     sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
     ccSys->spadAdrs = (upointer)s;
@@ -776,11 +783,15 @@ void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
     public:
         sceVu0FMATRIX m1;
     };
-    S* s;
-
-    s = (S*)ccSpadAlloc(sizeof(S));
+    S* s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0UnitMatrix(s->m1);
+
     sceVu0RotMatrix(s->m1, s->m1, rot);
+
+
+
+
+
     sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
     ccSys->spadAdrs = (upointer)s;
@@ -991,6 +1002,7 @@ void ccCam::SetMatrix_PosRotXYZDebug(float* pos, float* rot, sceVu0FVECTOR* debu
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 1723
 void ccCam::SetMatrix_PosRotXYZ(float* pos, float* rot)
 {
     class S {
@@ -998,11 +1010,12 @@ void ccCam::SetMatrix_PosRotXYZ(float* pos, float* rot)
         sceVu0FVECTOR v0;
         sceVu0FMATRIX m0;
     };
-    S* s;
+    S* s = (S*)ccSpadAlloc(sizeof(S));
 
-    s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0UnitMatrix(s->m0);
     sceVu0RotMatrixX(s->m0, s->m0, 3.1415927f);
+
+
     sceVu0RotMatrixX(s->m0, s->m0, rot[0]);
     sceVu0RotMatrixY(s->m0, s->m0, rot[1]);
     sceVu0RotMatrixZ(s->m0, s->m0, rot[2]);
@@ -1013,6 +1026,18 @@ void ccCam::SetMatrix_PosRotXYZ(float* pos, float* rot)
     sceVu0TransMatrix(s->m0, s->m0, s->v0);
     sceVu0InversMatrix(s->m0, s->m0);
     sceVu0CopyMatrix(matrix, s->m0);
+
+
+
+
+
+
+
+
+
+
+
+
     ccSys->spadAdrs = (upointer)s;
 }
 
@@ -3085,11 +3110,10 @@ void ccClump::Duplicate(unsigned int dup)
     }
 }
 
+#line 5017
 void ccClump::HitEnable()
 {
-    int i;
-
-    for (i = 0; i < objNum; i++) {
+    for (int i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
             if (((ccObj*)objTbl[i])->model && ((ccObj*)objTbl[i])->model->hit) ((ccObj*)objTbl[i])->model->hit->HitEnable(0);
@@ -3098,11 +3122,10 @@ void ccClump::HitEnable()
     }
 }
 
+#line 5027
 void ccClump::HitEnable(int type)
 {
-    int i;
-
-    for (i = 0; i < objNum; i++) {
+    for (int i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
             if (((ccObj*)objTbl[i])->model) ((ccObj*)objTbl[i])->model->HitEnable(type);
@@ -3111,11 +3134,10 @@ void ccClump::HitEnable(int type)
     }
 }
 
+#line 5037
 void ccClump::HitDisable()
 {
-    int i;
-
-    for (i = 0; i < objNum; i++) {
+    for (int i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
             if (((ccObj*)objTbl[i])->model && ((ccObj*)objTbl[i])->model->hit) ((ccObj*)objTbl[i])->model->hit->HitDisable();
@@ -3124,11 +3146,10 @@ void ccClump::HitDisable()
     }
 }
 
+#line 5051
 void ccClump::SetHitMatrix(ccCoord* coord)
 {
-    int i;
-
-    for (i = 0; i < objNum; i++) {
+    for (int i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
             if (((ccObj*)objTbl[i])->model) ((ccObj*)objTbl[i])->model->SetHitMatrix(coord);
@@ -3139,9 +3160,7 @@ void ccClump::SetHitMatrix(ccCoord* coord)
 
 void ccClump::SetHitMatrix(sceVu0FMATRIX lwMatrix)
 {
-    int i;
-
-    for (i = 0; i < objNum; i++) {
+    for (int i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
             if (((ccObj*)objTbl[i])->model) ((ccObj*)objTbl[i])->model->SetHitMatrix(lwMatrix);

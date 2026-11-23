@@ -2162,6 +2162,7 @@ void ccEnemyBrPart::move()
     ccTransPosP2W(eff->pos, lpp);
 }
 
+#line 3606
 void ccEnemyBrPart::explode()
 {
     class S {
@@ -2171,27 +2172,47 @@ void ccEnemyBrPart::explode()
         sceVu0FVECTOR pos;
         sceVu0FVECTOR spd;
     };
-    S* s;
-    float lrad;
-    float lrate;
+    S* s = (S*)ccSpadAlloc(sizeof(S));
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+
+
+
+
     sceVu0CopyVector(s->pos, eff->pos);
+
     s->pos[0] += ccRandF(50.0f);
     s->pos[1] += ccRandF(50.0f);
     s->pos[2] += ccRandF(50.0f);
+
+
+
+
     sceVu0UnitMatrix(s->m);
     sceVu0RotMatrix(s->m, s->m, mdirc);
     sceVu0CopyVector(s->t, velocity);
     sceVu0ApplyMatrix(s->spd, s->m, s->t);
+
+
     s->spd[0] *= 0.5f;
     s->spd[1] *= 0.5f;
     s->spd[2] *= 0.5f;
-    lrad = 1.5707964f * rate;
+
+
+
+
+
+
+
+    float lrad = 1.5707964f * rate;
+
     lrad -= 0.7853982f;
     ccPiLimit(&lrad);
-    lrate = cosf(lrad);
+    float lrate = cosf(lrad);
+
     effSmoke(s->pos, s->spd, eff->scaleX * lrate, 8, binfo->effType, 0x200, 0x20);
+
+
+
     ccSys->spadAdrs = (upointer)s;
 }
 

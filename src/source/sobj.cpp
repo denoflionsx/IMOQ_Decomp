@@ -103,19 +103,21 @@ STATICOBJECT::~STATICOBJECT()
 
 void STATICOBJECT::Draw()
 {
-    sceVu0FVECTOR lp;
-    sceVu0FVECTOR camPos;
+    sceVu0FVECTOR lp; sceVu0FVECTOR camPos;
     float l;
 
     cameraGetPos(camPos, camID);
+
     sceVu0SubVector(lp, camPos, pos);
+
     l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
+
     if (l < clip || clip == 0.0f) {
+
         if (anm) {
             anm->AnimateForward();
             anm->Draw();
-        }
-        else {
+        } else {
             clump->Draw();
         }
     }

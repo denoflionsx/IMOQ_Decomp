@@ -365,34 +365,69 @@ inline ccBoss08Seed* ccBoss08::GetSeedTbl()
     return m_seedTbl;
 }
 
+#line 684
 ccBoss08::ccBoss08()
 {
     ccBoss08Seed* s;
-    int i;
-
     SetBaseParam(ccGetBossParam(7), &param);
+
+
     actAnmTbl = boss08AnmTbl;
+
+
     OffExit();
+
     OnDraw();
+
     OnBodyHit();
+
     OnCheatHP();
+
+
+
+
+
     ((ccChar*)plw.pw)->GetPos(pos);
     ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     pos[2] += 10.0f;
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
+
+
     ccsc = ccStream::GetCCSAdrs("x81");
+
+
+
+
+
+
+
+
+
     anm = new ccAnm;
+
     ChangeAction(0, 0, 4);
+
+
+
+
+
+
     ccEntryCmnd(this);
+
     InitCenterPos();
     InitAfterImage(anm, 30);
     InitBossEffect(128);
     InitStageEffect();
+
+
+
     m_scale = 1.0f;
     m_dmgCount = 0;
     m_preFlash = 0;
@@ -404,12 +439,25 @@ ccBoss08::ccBoss08()
     m_deadFlag = 0;
     m_entrySeedNum = 1;
     cmn_thisPtr = this;
+
     SetPatternMode(0);
+
+
+
     s = GetSeedTbl();
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         s->SetMaster(this, i);
         s++;
     }
+
+
+
+
+
+
+
+
+
 }
 
 #line 778

@@ -274,52 +274,97 @@ inline ccBoss08KillerEye* ccBoss08_c::GetKillerEyeTbl()
     return m_killerEyeTbl;
 }
 
+#line 591
 ccBoss08_c::ccBoss08_c()
 {
     ccBoss08KillerEye* eye;
-    int i;
-
     SetBaseParam(ccGetBossParam(9), &param);
+
+
     actAnmTbl = boss08cAnmTbl;
+
+
     OffExit();
+
     OnDraw();
+
     OnBodyHit();
+
     OnCheatHP();
+
+
+
+
+
     ((ccChar*)plw.pw)->GetPos(pos);
     ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
+
+
     ccsc = ccStream::GetCCSAdrs("x81");
+
+
     anm = new ccAnm;
+
     anm->SetAnm(ccsc, actAnmTbl[0], 0);
     dmyEye = (ccDummyPosChunk*)ccsc->GetChunkAdrsF("DMY_dummy1", 0);
+
+
     anmw = new ccAnm;
     anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+
+
     ccEntryCmnd(this);
+
+
     SetupSlave();
+
     InitCenterPos();
     InitStageEffect();
+
+
     ChangeAction(0, 0, 1);
+
+
+
     cheatHP = 0;
+
+
     SetPatternMode(0);
+
+
     m_bossEff = 0;
     ZERO_VECTOR(m_camSpeed);
     ZERO_VECTOR(m_eyeCenterOffset);
     OffPauseSlave();
     m_slvAtkMode = 1;
     m_attackIndex = 0;
+
     cmn_thisPtr = this;
+
+
+
+
+
+
     InitBossCamera(450.0f, 1000.0f);
     bossCam->Xrot = atan2f(350.0f, 1000.0f);
+
+
     bossBlur->Enable();
     bossBlur->SetAbgr(0x48808080);
     bossBlur->SetScale(1.01f);
+
+
     eye = GetKillerEyeTbl();
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         eye->SetMaster(this, i);
         eye++;
     }

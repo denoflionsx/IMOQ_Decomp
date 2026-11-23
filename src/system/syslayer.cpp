@@ -55,6 +55,7 @@ public:
 
 
 
+
     /* 0x80 */ sceGsTexflush texflush; /* 0x88 */ ulong texflusha;
     /* 0x90 */ sceGsRgbaq rgbaq;
 

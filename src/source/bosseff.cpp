@@ -3607,13 +3607,10 @@ ccBossEffNeedle::ccBossEffNeedle(float* p, float l, float v, float a, int n, sho
 
 ccBossEffNeedle::~ccBossEffNeedle()
 {
-    NEEDLE_T* ndl;
-    int nmax;
-    int i;
+    NEEDLE_T* ndl = needle;
+    int nmax = needleNum;
 
-    ndl = needle;
-    nmax = needleNum;
-    for (i = 0; i < nmax; i++) {
+    for (int i = 0; i < nmax; i++) {
         delete ndl->needle;
         ndl++;
     }
@@ -4119,13 +4116,12 @@ ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
     m_bEnabled = 1;
 }
 
+#line 6123
 ccBossEffThunder2::~ccBossEffThunder2()
 {
-    CONNECTION_T* co;
-    int i;
+    CONNECTION_T* co = m_connection;
 
-    co = m_connection;
-    for (i = 0; i < 10; i++) {
+    for (int i = 0; i < 10; i++) {
         delete co->thunder;
         delete co->bow;
         co++;
@@ -4806,30 +4802,30 @@ void ccBossEffAutoSamonRing::Draw()
     }
 }
 
+#line 7075
 ccBossEffTransform::ccBossEffTransform(float* pos)
 {
-    ccStream* ccsc;
-    ccClutChunk* clt;
-    ccClutChunk* old;
-    LAY_T* lay;
-    int i;
+    ccStream* ccsc = ccStream::GetCCSAdrs("x81");
+    ccClutChunk* clt = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_ex8efc2c1", 0);
+    ccClutChunk* old = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_ex8efc2", 0);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
-    clt = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_ex8efc2c1", 0);
-    old = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_ex8efc2", 0);
     m_cmpLay = CreateBossEffectClump("CMP_ex8efc2", ccsc);
     m_cmpLay->ChangeClut(clt, old);
+
     sceVu0CopyVector(m_pos, pos);
     m_count = 0;
     m_proccess = 0;
-    lay = m_layTbl;
-    for (i = 0; i < 8; i++) {
+
+
+    LAY_T* lay = m_layTbl;
+    for (int i = 0; i < 8; i++) {
         lay->status = 0;
         lay->count = 0;
         lay->alpha = 0.0f;
         ClearVector(lay->dirc);
         lay->dirc[1] = ccRandF(3.1415927f);
         lay->dirc[2] = ccRandF(3.1415927f);
+
         lay++;
     }
 

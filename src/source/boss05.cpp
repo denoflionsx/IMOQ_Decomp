@@ -1668,15 +1668,13 @@ void ccBoss05::Slave()
 }
 
 // Revives group sn's first exited slave; returns its ID or -1
+#line 3110
 int ccBoss05::EntrySlave(int sn, int on)
 {
-    int ret;
-    ccBoss05Brother* slv;
-    int i;
+    int ret = -1;
 
-    ret = -1;
-    slv = (ccBoss05Brother*)slaveCtrl[sn];
-    for (i = 0; i < slaveNum[sn]; i++) {
+    ccBoss05Brother* slv = (ccBoss05Brother*)slaveCtrl[sn];
+    for (int i = 0; i < slaveNum[sn]; i++) {
         if (slv->CheckExit()) {
             slv->OffExit();
             slv->OnDraw();

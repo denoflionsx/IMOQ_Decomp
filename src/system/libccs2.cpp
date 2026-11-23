@@ -4071,11 +4071,10 @@ void* ccAnm::GetSubstAdrsF(const char* name, bool f)
     return 0;
 }
 
+#line 5981
 void ccAnm::HitEnable()
 {
-    int i;
-
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (int i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x800:
             if (((ccModel*)anmIndex[i].subst)->hit) { ((ccModel*)anmIndex[i].subst)->hit->HitEnable(0); }
@@ -4105,9 +4104,7 @@ void ccAnm::HitEnable(int type)
 
 void ccAnm::HitDisable()
 {
-    int i;
-
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (int i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x800:
             if (((ccModel*)anmIndex[i].subst)->hit) { ((ccModel*)anmIndex[i].subst)->hit->HitDisable(); }
