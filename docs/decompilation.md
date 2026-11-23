@@ -2811,6 +2811,19 @@ spacing still differs. Only debug sections change. Both type-order subsequences
 increase by one and both retail-position counts decrease by one; declaration
 mappings remain unchanged.
 
+`itoa` and `itoa_ns` write each digit's already-printing increment as a one-line
+`if (flag == 1) i++;` before its `else if`: retail's rows at +0x9c and +0x120 in
+`itoa`, and at +0x88 and +0xf8 in `itoa_ns`, cover the test, the increment and
+the branch past the `else`. `BOOK::CheckBookLimit` folds the volume load into
+its zero guard, `if (!(vol = volumeNum)) vol = 1;`: retail's row at +0x4 covers
+the load, the test and the default, then +0x18. `BOOK::Draw` clears
+`checkValue` with a one-line `for`, whose single row at +0x10 covers the
+store, increment and test. The `BOOK` constructor sets up each book's scroll
+counts with `InitScroll`, defined before the constructor, so each case has a
+single row for all five stores (+0x330, +0x35c and +0x388). All 28, 19, 31, 71 and 45 retail row addresses match, and the
+DWARF locals are unchanged. Relative source-line spacing still differs; only
+line-table sections change.
+
 `ccMenuWindow::DispScrollBar` keeps its negative-length clamp with its
 guard. All forty retail row addresses match when the middle-thumb position
 update uses `dx = x; dy = y = 20.0f + y;` on one line, following the direct

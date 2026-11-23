@@ -569,9 +569,7 @@ static void itoa(char* s0, int num)
     }
 
     s0[i] = num % 1000 / 100 + '0';
-    if (flag == 1) {
-        i++;
-    }
+    if (flag == 1) i++;
     else if (s0[i] != '0') {
         flag = 1;
         i++;
@@ -582,9 +580,7 @@ static void itoa(char* s0, int num)
     }
 
     s0[i] = num % 1000 % 100 / 10 + '0';
-    if (flag == 1) {
-        i++;
-    }
+    if (flag == 1) i++;
     else if (s0[i] != '0') {
         flag = 1;
         i++;
@@ -614,18 +610,14 @@ static void itoa_ns(char* s0, int num)
     }
 
     s0[i] = num % 1000 / 100 + '0';
-    if (flag == 1) {
-        i++;
-    }
+    if (flag == 1) i++;
     else if (s0[i] != '0') {
         flag = 1;
         i++;
     }
 
     s0[i] = num % 1000 % 100 / 10 + '0';
-    if (flag == 1) {
-        i++;
-    }
+    if (flag == 1) i++;
     else if (s0[i] != '0') {
         flag = 1;
         i++;
@@ -695,10 +687,7 @@ int BOOK::CheckBookLimit(int idx, int val)
     int vol;
 
     countOver = 0;
-    vol = volumeNum;
-    if (!vol) {
-        vol = 1;
-    }
+    if (!(vol = volumeNum)) vol = 1;
 
     vol--;
     if (vol != 4) {
@@ -757,6 +746,15 @@ int BOOK::CheckBookLimit(int idx, int val)
     return val;
 }
 
+static inline void InitScroll(SCROLL_INFO* s, int page_count, int all_count)
+{
+    s->pageIndexNum = page_count;
+    s->allIndexNum = all_count;
+    s->pageIndex = 0;
+    s->allIndex = 0;
+    s->pageTop = 0;
+}
+
 BOOK::BOOK(int t)
 {
     int i;
@@ -801,27 +799,15 @@ BOOK::BOOK(int t)
     switch (type) {
     case 2:
         selMax = 2;
-        scrollInfo.pageIndexNum = 7;
-        scrollInfo.allIndexNum = 67;
-        scrollInfo.pageIndex = 0;
-        scrollInfo.allIndex = 0;
-        scrollInfo.pageTop = 0;
+        InitScroll(&scrollInfo, 7, 67);
         break;
     case 3:
         selMax = 1;
-        scrollInfo.pageIndexNum = 9;
-        scrollInfo.allIndexNum = 303;
-        scrollInfo.pageIndex = 0;
-        scrollInfo.allIndex = 0;
-        scrollInfo.pageTop = 0;
+        InitScroll(&scrollInfo, 9, 303);
         break;
     case 4:
         selMax = 1;
-        scrollInfo.pageIndexNum = 9;
-        scrollInfo.allIndexNum = 17;
-        scrollInfo.pageIndex = 0;
-        scrollInfo.allIndex = 0;
-        scrollInfo.pageTop = 0;
+        InitScroll(&scrollInfo, 9, 17);
         break;
     }
 }
@@ -848,9 +834,7 @@ void BOOK::Draw()
 {
     int i;
 
-    for (i = 0; i < 4; i++) {
-        checkValue[i] = 0;
-    }
+    for (i = 0; i < 4; i++) checkValue[i] = 0;
 
     switch (type) {
     case 0:
@@ -2342,15 +2326,6 @@ static inline int PrevFood(int n)
     }
 
     return -1;
-}
-
-static inline void InitScroll(SCROLL_INFO* s, int page_count, int all_count)
-{
-    s->pageIndexNum = page_count;
-    s->allIndexNum = all_count;
-    s->pageIndex = 0;
-    s->allIndex = 0;
-    s->pageTop = 0;
 }
 
 void BOOK::PadControl08()
