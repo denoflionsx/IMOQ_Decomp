@@ -13144,6 +13144,20 @@ at the call site: a helper taking the environment loads `cc3d` before the consta
 Its `pos` initializer is `{ 0, 4200, 0, 1 }`; the image fallback had hidden a zero
 in the draft.
 
+`ROOTTOWN02::ROOTTOWN02` picks its crisis stream with two-line single-statement
+branches: retail has rows at the test (+0x140) and at each arm (+0x150, +0x170),
+but none at the `b` over the second arm (+0x168), where a closing brace or a
+cuddled `} else {` adds one. The water texture's six format fields are set
+through `SetWaterTexDesc`, a file-local inline whose name is ours: retail's row at
++0xe30 covers all six stores, through +0xe68. The VRAM position pair sits on one
+line (row +0xe6c covering the store at +0xe78), and the chunk is created with
+`texChunk = texc = new ccTexChunk(...)`, so retail's row at +0xe80 covers the
+`texChunk` store at +0xebc. All 124 retail row addresses match.
+`ROOTTOWN02::~ROOTTOWN02` writes its cloud and water-animation deletion loops on
+one line each, with no rows at the deletes (+0x8c, +0xc0) or the loop ends
+(+0xa4, +0xd8). All 11 retail row addresses match; only line-table sections
+change.
+
 `DelAreaCode` tests each entry through the array and takes `ent` only inside
 the match block. The optimizer does not unify an explicitly taken address with
 the address of a member access, and a pointer assigned and used within one

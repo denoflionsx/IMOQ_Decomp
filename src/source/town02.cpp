@@ -91,6 +91,17 @@ LIGHT_INFO town02Light[6] = {
     { 1, "LGT_sr2omn05" },
 };
 
+// Describes the null texture the water surfaces draw through
+static inline void SetWaterTexDesc(ccTexChunkDesc& d)
+{
+    d.flag = 0x50;
+    d.psm = 0;
+    d.tw = 7;
+    d.th = 7;
+    d.aref = 0x70;
+    d.mipmap = 0;
+}
+
 ROOTTOWN02::ROOTTOWN02()
 {
     int i;
@@ -114,12 +125,10 @@ ROOTTOWN02::ROOTTOWN02()
     maph = 256;
     stepw = 1.28f;
     steph = 1.296f;
-    if (saveData->crisis) {
+    if (saveData->crisis)
         ccs = ccStream::GetCCSAdrs("town02d");
-    }
-    else {
+    else
         ccs = ccStream::GetCCSAdrs("town02");
-    }
 
     r = 0x80;
     g = 0xC0;
@@ -242,16 +251,9 @@ ROOTTOWN02::ROOTTOWN02()
     waterAnm[1]->AnimateForward();
     waterAnm[2]->SetMatrix_PosRotZYX(pos, rot);
     waterAnm[2]->AnimateForward();
-    desc.flag = 0x50;
-    desc.psm = 0;
-    desc.tw = 7;
-    desc.th = 7;
-    desc.aref = 0x70;
-    desc.mipmap = 0;
-    desc.pos[0].x = 0x380;
-    desc.pos[0].y = 0;
-    texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
-    texChunk = texc;
+    SetWaterTexDesc(desc);
+    desc.pos[0].x = 0x380; desc.pos[0].y = 0;
+    texChunk = texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
     obj = (ccObj*)waterAnm[0]->GetSubstAdrsF("OBJ_sr2wat00", 0);
     ChangeTexOf(obj, texChunk, 0);
 }
@@ -270,13 +272,9 @@ ROOTTOWN02::~ROOTTOWN02()
     delete bg2[2];
     delete bg2[3];
     delete lensflare;
-    for (i = 0; i < 25; i++) {
-        delete cloud[i];
-    }
+    for (i = 0; i < 25; i++) delete cloud[i];
 
-    for (i = 0; i < 3; i++) {
-        delete waterAnm[i];
-    }
+    for (i = 0; i < 3; i++) delete waterAnm[i];
 
     delete texChunk;
 }
