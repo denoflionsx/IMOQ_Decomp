@@ -122,7 +122,7 @@ references from functions to file-scope types and variables. Two extra reference
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
 All row addresses agree in 3,684 of 4,397 line tables. Of those, 2,615 also
-reproduce every column and the spacing between source lines, and 2,590 match
+reproduce every column and the spacing between source lines, and 2,592 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 23 differ only in their absolute source lines:

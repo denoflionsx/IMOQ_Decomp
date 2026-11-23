@@ -1553,6 +1553,7 @@ void WORLD::DrawMiniMap()
     }
 }
 
+#line 1412
 WORLD::WORLD()
 {
     WORDPARAM* w0;

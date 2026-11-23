@@ -2085,6 +2085,7 @@ int ccCheckSkillCount(ccEquipment* eq, int sn, ccSpcParam* d)
     return ret;
 }
 
+#line 2497
 int ccSaveData::GetEquipmentNum(int id, int type)
 {
     ccSpcParam* d = &spcParam[id];
