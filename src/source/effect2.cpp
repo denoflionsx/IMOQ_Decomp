@@ -1782,9 +1782,7 @@ void ccIceUpheavalMngrElement::Delete()
         d[2] = ccRandF(3.1415927f);
         s[0] = s[1] = s[2] = fabs(ccRandF(2.0f)) + 1.0;
         eff = effRadiateSomething(m_pos, d, v, 8, 4);
-        if (eff) {
-            sceVu0CopyVector(eff->scale, s);
-        }
+        if (eff) sceVu0CopyVector(eff->scale, s);
     }
 
     for (int i = 0; i < 24; i++) {
@@ -1792,9 +1790,7 @@ void ccIceUpheavalMngrElement::Delete()
         d[2] = ccRandF(3.1415927f);
         s[0] = s[1] = s[2] = fabs(ccRandF(2.0f)) + 1.0;
         eff = effRadiateSomething2(m_pos, d, v, 8, 4);
-        if (eff) {
-            sceVu0CopyVector(eff->scale, s);
-        }
+        if (eff) sceVu0CopyVector(eff->scale, s);
     }
 
     for (int i = 0; i < 5; i++) {

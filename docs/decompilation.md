@@ -5281,6 +5281,17 @@ change. Type-entry and full-definition subsequence and exact-position counts
 each decrease by one; variable-owned type order and declaration mappings remain
 unchanged. Relative source-line spacing still differs.
 
+`ccIceUpheavalMngrElement::Delete` reproduces all twenty-five retail row
+addresses when both successful effect allocations copy their scale on the
+null guard's line. Braced copies add rows at `+0xD0` and `+0x1A0`. The
+three breakup loops, random draws, double-precision scale calculation,
+radiation calls, ring emissions and deletion flag retain their order. Only
+debug sections change; native sections, relocations and function attributes
+remain exact. Type-entry and full-definition subsequence counts decrease by
+three and one, respectively; their exact-position counts each increase by one.
+Variable-owned type order and declaration mappings remain unchanged. Relative
+source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
