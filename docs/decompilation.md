@@ -3768,11 +3768,16 @@ Only debug sections change. Type-entry and full-definition LCS increase to
 9,794 and 9,764, and their exact-position counts increase to 1,518 and 1,512;
 instructions, data, function attributes, and other debug metrics remain unchanged.
 
-`ccBossEffNeedle::Draw` retains all 44 retail row addresses with the
+`ccBossEffNeedle::Draw` reproduces all 44 retail row addresses with the
 needle pointer advanced after its draw call and only the index increment
-in the `for` clause. Two extra rows remain at the length division and fog
-setup. All 214 compiler-only functions remain exact, and only debug sections
-change. Aggregate debug comparison metrics remain unchanged.
+in the `for` clause. The `t1` and `t3` fade-rate loads share a source line,
+and the negative-length clamp keeps its assignment with the guard. Separate
+fade-rate loads add a row at `+0x40`; a braced clamp adds one at `+0x88`.
+Keep the length division and fog setup on their own lines: joining them with
+the preceding setup statements removes required rows at `+0x44` and `+0x90`.
+All 214 compiler-only functions remain exact; only debug sections change.
+Instructions, data, relocations, function attributes and all other aggregate
+comparison metrics remain unchanged. Relative source-line spacing still differs.
 
 `ccBossEffMeteoSworm::Draw` reproduces all 37 retail row addresses with the
 meteor pointer advanced in the loop body and the final-meteor and light

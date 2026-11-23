@@ -3414,13 +3414,10 @@ void ccBossEffNeedle::Draw()
 
     nmax = needleNum;
     alpha = transparency;
-    t1 = trans1;
-    t3 = trans3;
+    t1 = trans1; t3 = trans3;
     len = length / 200.0f;
     t2 = trans2;
-    if (len < 0.0f) {
-        len = 0.0f;
-    }
+    if (len < 0.0f) len = 0.0f;
 
     ndl = needle;
     ccDrawEnv::active->SetFogBlend(75.0f, 0);
