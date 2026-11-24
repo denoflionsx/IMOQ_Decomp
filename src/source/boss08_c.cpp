@@ -2730,11 +2730,9 @@ void ccBoss08KillerEye::OnThinkBodyPress()
     }
 }
 
-#line 3473
+#line 3544
 void ccBoss08KillerEye::OnThinkDead()
-{
-    float t;
-
+{ float t;
     switch (actProccess) {
     case 0:
         ZERO_VECTOR(moveVector);
@@ -2744,14 +2742,14 @@ void ccBoss08KillerEye::OnThinkDead()
         actProccess++;
         break;
     case 1:
+
         t = GetTransparency();
         t -= 0.016666668f;
         if (t <= 0.0f) { t = 0.0f; }
-
         SetTransparencyOf(this, t);
+
         if (!IsBossEffEnabled(m_bossEff)) {
             OnExit();
         }
-        break;
     }
 }

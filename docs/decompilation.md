@@ -7160,6 +7160,14 @@ brace/else row is at `+0xDC`. All twelve rows reproduce retail lines
 animation advances, XYZ matrix calls and fade decrement unchanged.
 Only `.line` changes in the raw object; the following `Think` anchor stays at 2719.
 
+`ccBoss08KillerEye::OnThinkDead` keeps `t` on the opening-brace row and
+lets its final switch case fall through the closing braces, as matched
+boss08_b handlers do. Preserve the short nonpositive fade clamp, both
+transparency stores through their existing inline, root-drain creation,
+command deletion and effect-completion exit. All fifteen rows reproduce
+retail lines 3545–3565 byte for byte; only `.line` changes in the raw object.
+Replace the old immediate line anchor rather than retaining it beside the new one.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
