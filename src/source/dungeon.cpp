@@ -9576,6 +9576,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
     }
 }
 
+#line 5715
 void DUNGEON::CloseDoor(int lvl, int idx)
 {
     int i;
@@ -9584,22 +9585,33 @@ void DUNGEON::CloseDoor(int lvl, int idx)
     sceVu0FVECTOR p;
     sceVu0FVECTOR rot;
     sceVu0FMATRIX m;
+
     char* doorname[1] = { "OBJ_0pae0_*" };
+
+
+
 
     lockNum = 0;
     lockOff = 0;
     doorAnm = 0;
     doorFlag = 0;
+
     room[lvl][idx]->GetSubstAdrs(doorname[0], &result);
+
     lockNum = result.num;
+
     for (i = 0; i < 4; i++) {
         delete door[i];
         door[i] = 0;
     }
 
     for (i = 0; i < result.num; i++) {
+
         coord = (ccCoord*)result.tbl[i].adrs;
+
         door[i] = new ccAnm;
+
+
         switch (type) {
         case 0:
             door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0), 0);
@@ -9613,19 +9625,24 @@ void DUNGEON::CloseDoor(int lvl, int idx)
         case 3:
             door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0), 0);
             break;
+
         case 4:
             door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0), 0);
             break;
         case 5:
+
             door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0), 0);
             break;
         case 6:
+
             door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0), 0);
             break;
         case 7:
+
             door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0), 0);
             break;
         case 8:
+
         case 9:
             door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd4ae0_a", 0), 0);
             ChangeDungeonClut(this, door[i]);
@@ -9638,24 +9655,29 @@ void DUNGEON::CloseDoor(int lvl, int idx)
         rot[0] = 0.0f;
         rot[1] = 0.0f;
         rot[2] = rotate[lvl][idx];
+
+
+
         sceVu0CopyMatrix(m, coord->matrix);
         sceVu0RotMatrix(m, m, rot);
         sceVu0TransMatrix(m, m, p);
         sceVu0CopyMatrix(door[i]->matrix, m);
+
         door[i]->matCalcSW = 1;
+
         door[i]->AnimateForward();
+
         door[i]->HitEnable(1);
         door[i]->SetHitMatrix();
-        if (worldman->clutType == 3) {
-            ChangeDungeonAnmClut(this, door[i]);
-        }
 
-        if (worldman->clutType == 4) {
-            ChangeDungeonAnmClut(this, door[i]);
-        }
+        if (worldman->clutType == 3) ChangeDungeonAnmClut(this, door[i]);
+        if (worldman->clutType == 4) ChangeDungeonAnmClut(this, door[i]);
+
     }
+
 }
 
+#line 4758
 void DUNGEON::RoomSelect(float* nxt, int floor, int block)
 {
     int ret;

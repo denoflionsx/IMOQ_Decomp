@@ -6754,6 +6754,14 @@ replacement, coordinate helpers, search-result lifetime and magma effect
 loop. All 51 rows reproduce retail lines 4814–4922 byte for byte, with only
 `.line` changed in the raw object.
 
+`DUNGEON::CloseDoor` keeps each `ChangeDungeonAnmClut` call with its
+`clutType` guard, as in `SetWater`. This removes the separate call and closing
+rows at `+0x520`/`+0x584` and `+0x59C`/`+0x5FC`, preserving both independent
+tests and the helper's type exclusion and palette traversal. The animation
+switch, matrix transforms, hit setup and search-result lifetime remain intact.
+All 63 rows reproduce retail lines 5716–5813 byte for byte; only `.line`
+changes in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
