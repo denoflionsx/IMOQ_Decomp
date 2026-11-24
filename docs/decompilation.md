@@ -6897,6 +6897,13 @@ item-dependent force-ring gate, particle synchronization and `SetTarget`.
 All 49 rows reproduce retail lines 8887–8993 byte for byte, with only `.line`
 changed in the raw object.
 
+`ccEffectCtrl::~ccEffectCtrl` keeps each of its five guarded deletes on
+its condition row and shares the two table-selection/cleanup `else` braces.
+These remove five extra rows. Preserve both nonempty deletion loops, local
+order, and the retail bug that tests `ff[0]` before deleting `ff[1]` in both
+force-field branches. All 42 rows reproduce retail lines 1385–1458 byte for
+byte, preserving native code, data, relocations and local records.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

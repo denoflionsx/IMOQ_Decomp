@@ -703,21 +703,21 @@ ccEffectCtrl::ccEffectCtrl(int sw)
     }
 }
 
+#line 1384
 ccEffectCtrl::~ccEffectCtrl()
 {
     int i;
     int j;
     ccEffectTbl* et;
     ccThunderBoltElement* bep;
-
     if (strFlag) {
         j = 50;
         et = effectStrTbl;
-    }
-    else {
+    } else {
         j = 500;
         et = effectTbl;
     }
+
 
     for (i = 0; i < j; i++) {
         if (eff[i].effPtr) {
@@ -729,8 +729,10 @@ ccEffectCtrl::~ccEffectCtrl()
                 delete (ccEff*)eff[i].effPtr;
                 break;
             case 1:
+
                 delete (ccAnm*)eff[i].effPtr;
                 break;
+
             case 0:
                 delete (ccClump*)eff[i].effPtr;
                 break;
@@ -738,49 +740,44 @@ ccEffectCtrl::~ccEffectCtrl()
         }
     }
 
+
     if (!strFlag) {
+
         for (i = 0; i < 100; i++) {
             if (eff2[i].effPtr) {
                 switch (eff2[i].id) {
                 case 0:
+
                 case 1:
                     bep = (ccThunderBoltElement*)eff2[i].effPtr;
-                    if (bep) {
-                        delete bep;
-                    }
+
+
+
+
+
+                    if (bep) delete bep;
                     break;
                 }
+
             }
         }
     }
 
+
     if (strFlag) {
-        // Retail bug: tests ff[0] before deleting ff[1]
-        if (hitPhotonDummyStrG.ff[0]) {
-            delete hitPhotonDummyStrG.ff[0];
-        }
-
-        if (hitPhotonDummyStrG.ff[0]) {
-            delete hitPhotonDummyStrG.ff[1];
-        }
-
+        if (hitPhotonDummyStrG.ff[0]) delete hitPhotonDummyStrG.ff[0];
+        if (hitPhotonDummyStrG.ff[0]) delete hitPhotonDummyStrG.ff[1]; // Retail bug: tests ff[0] before deleting ff[1]
         hitPhotonDummyStrG.ff[0] = 0;
         hitPhotonDummyStrG.ff[1] = 0;
-    }
-    else {
-        if (hitPhotonDummyG.ff[0]) {
-            delete hitPhotonDummyG.ff[0];
-        }
-
-        if (hitPhotonDummyG.ff[0]) {
-            delete hitPhotonDummyG.ff[1];
-        }
-
+    } else {
+        if (hitPhotonDummyG.ff[0]) delete hitPhotonDummyG.ff[0];
+        if (hitPhotonDummyG.ff[0]) delete hitPhotonDummyG.ff[1];
         hitPhotonDummyG.ff[0] = 0;
         hitPhotonDummyG.ff[1] = 0;
         delete effSBL;
         effSBL = 0;
     }
+
 }
 
 #line 1464
