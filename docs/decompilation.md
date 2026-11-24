@@ -6669,6 +6669,17 @@ functions and function attributes remain exact, as do all five image hashes.
 Raw changes are confined to debug sections and normalized private numeric
 suffixes; the data audit passes.
 
+`searchFname` scans both extensions with `for` headers containing index
+initialization and increment. Pair the error loop's `SetLocate` and
+`MakePacketStr` calls on one row. These remove five extra rows. Use short
+comparison/break guards and cuddle the category `else`; with recorded gaps,
+all 32 rows at lines 1240 through 1289 match retail. Preserve all four locals,
+category-19 handling, sentinel comparisons, candidate-only uppercase conversion,
+font APIs and the nonempty missing-file loop. All 16 compiler-only functions
+and function attributes remain exact, as do all five image hashes. Raw changes
+are confined to `.line` and normalized private numeric suffixes; the data
+audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

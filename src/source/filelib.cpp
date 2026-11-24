@@ -730,6 +730,7 @@ static void ccFileListLoad(void* data)
     }
 }
 
+#line 1239
 FILEDATA* searchFname(FILELIST* list)
 {
     FILEDATA* fdata;
@@ -738,59 +739,48 @@ FILEDATA* searchFname(FILELIST* list)
     int i;
 
     fdata = categoryFDTbl[list->category];
+
     if (list->category != 19) {
         while (strcmp(fdata->fn, "NULL")) {
-            if (strcmp(list->name, fdata->fn) == 0) {
-                break;
-            }
-
+            if (strcmp(list->name, fdata->fn) == 0) break;
             fdata++;
         }
-    }
-    else {
-        i = 0;
-        while (list->name[i]) {
-            if (list->name[i] == '.') {
-                break;
-            }
-
+    } else {
+        for (i = 0; list->name[i]; i++) {
+            if (list->name[i] == '.') break;
             tmp[i] = list->name[i];
-            i++;
         }
-
         tmp[i] = 0;
         while (strcmp(fdata->fn, "NULL")) {
-            i = 0;
-            while (fdata->fn[i]) {
-                if (fdata->fn[i] == '.') {
-                    break;
-                }
-
+            for (i = 0; fdata->fn[i]; i++) {
+                if (fdata->fn[i] == '.') break;
                 tmp2[i] = fdata->fn[i];
-                i++;
             }
-
             tmp2[i] = 0;
             strupr(tmp2);
-            if (strcmp(tmp, tmp2) == 0) {
-                break;
-            }
-
+            if (strcmp(tmp, tmp2) == 0) break;
             fdata++;
         }
+
+
+
     }
+
 
     if (strcmp(fdata->fn, "NULL") == 0) {
         while (1) {
+
+
+
             ccBreathThread(1);
             font->SetType(0);
             font->SetColor(7);
-            font->SetLocate(8.0f, 12.0f);
-            font->MakePacketStr((char*)"FILE NONE", 0);
+            font->SetLocate(8.0f, 12.0f); font->MakePacketStr((char*)"FILE NONE", 0);
         }
     }
 
     return fdata;
+
 }
 
 #line 1293
