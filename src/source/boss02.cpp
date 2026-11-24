@@ -745,92 +745,143 @@ void ccBoss02::Main()
 }
 
 #line 1006
+#line 1102
 void ccBoss02::Affect()
 {
-    short hp;
-    short mhp;
-    short p0;
-    short skillID;
+    short hp, mhp, p0, skillID;
     int skillType;
 
-    if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
-        hp = HP;
-        mhp = GetMaxHP();
-        p0 = GetAffectParam(0);
-        switch (affectType) {
-        case 1:
-        case 3:
-            if (!checkPartyAnnihilation() && !compulsionGameOver) {
-                ccEntryFlyFontNew(2, (int)p0, pos, this);
-                if (p0 >= 0) {
-                    ccHitMarkDisp(this, GetAffectPerson());
-                    if (cheatHP) {
-                        hp -= p0 / 10;
-                        if (hp < mhp / 2) {
-                            hp = mhp / 2;
-                        }
-                    }
-                    else {
-                        hp -= p0;
-                    }
+    if (affectType != 21) {
+        if (actForbid == 2) { return; }
 
-                    if (hp <= 0) {
-                        hp = 0;
-                        ccClearSpcCondition();
-                        ClearCondition();
-                        ChangeAction(14, 2, 4);
-                    }
-                    else if (affectType == 1) {
-                        ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
-                    }
 
-                    HP = hp;
-                }
-
-                skillID = affectParam[1];
-                skillType = ccSkillCheckType(skillID);
-                if (skillType == 1) {
-                    effResistantShield(this, 1, -1);
-                    return;
-                }
-            }
-            break;
-        case 7:
-        case 9:
-            ccEntryFlyFontNew(20, p0, pos, this);
-            hp += p0;
-            if (hp > mhp) {
-                hp = mhp;
-            }
-
-            HP = hp;
-            break;
-        case 13:
-            ChangeAction(11, 2, 4);
-            affectType = 0;
-            break;
-        case 21:
-            maxHP = HP = mhp / 10;
-            ((ccBossParam*)personality)->SetPP(-1);
-            ((ccBossParam*)personality)->PPcount = 0;
-            break;
-        case 5:
-            stop = 1;
-            break;
-        case 6:
-            stop = 0;
-            break;
-        case 2:
-        case 4:
-        case 8:
-        case 10:
-        case 20:
-        case 0:
-            break;
-        }
+        if (lockPlayer) { return; }
     }
+
+    hp = HP;
+    mhp = GetMaxHP();
+    p0 = GetAffectParam(0);
+
+
+    switch (affectType) {
+    case 1:
+    case 3:
+
+
+
+
+
+
+
+
+        if (!checkPartyAnnihilation() && !compulsionGameOver) {
+
+
+
+            ccEntryFlyFontNew(2, (int)p0, pos, this);
+
+
+            if (p0 >= 0) {
+
+                ccHitMarkDisp(this, GetAffectPerson());
+
+
+                if (cheatHP) {
+                    hp -= p0 / 10;
+                    if (hp < mhp / 2) { hp = mhp / 2; }
+                } else {
+                    hp -= p0;
+                }
+                if (hp <= 0) {
+                    hp = 0;
+
+
+
+
+
+
+                    ccClearSpcCondition();
+
+
+                    ClearCondition();
+
+
+                    ChangeAction(14, 2, 4);
+                }
+                else if (affectType == 1) {
+
+                    ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
+                }
+
+
+
+                HP = hp;
+            }
+
+            skillID = affectParam[1];
+            skillType = ccSkillCheckType(skillID);
+
+
+            if (skillType == 1) { effResistantShield(this, 1, -1);
+
+
+
+
+                return;
+            }
+        }
+        break;
+    case 7:
+    case 9:
+
+        ccEntryFlyFontNew(20, p0, pos, this);
+
+
+        hp += p0;
+        if (hp > mhp) { hp = mhp; }
+
+
+        HP = hp;
+        break;
+    case 13:
+
+
+
+
+        ChangeAction(11, 2, 4);
+
+        affectType = 0;
+        break;
+    case 21:
+
+
+        HP = mhp / 10;
+        maxHP = mhp / 10;
+        ((ccBossParam*)personality)->SetPP(-1);
+        ((ccBossParam*)personality)->PPcount = 0;
+
+        break;
+    case 5:
+
+
+        stop = 1;
+        break;
+    case 6:
+
+        stop = 0;
+        break;
+    case 2:
+    case 4:
+    case 8:
+    case 10:
+    case 20:
+    case 0:
+        break;
+    }
+
 }
 
+#line 1092
 // FAKEMATCH
 static void DroppedFontColor()
 {

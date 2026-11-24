@@ -6470,6 +6470,19 @@ callback distinction. All 54 compiler-only functions and function attributes
 remain exact, as do all five image hashes; the raw object changes only in
 `.line`.
 
+`ccBoss02::Affect` follows the matched base-class handler's nested lock
+rejection: affect type 21 bypasses separate action-lock and player-lock
+returns. Use short HP clamps and put the shield call on its guard line,
+retaining the separate return row. Case 21 writes `mhp / 10` to `HP` and
+`maxHP` in separate statements, as in the base class; copying `HP` would
+reload it. These restore three missing rows and remove three extra rows.
+Pair the short declarations and use the verified cuddled cheat-HP `else`;
+with recorded gaps, all 47 rows at lines 1103 through 1235 match retail.
+Preserve all damage/recovery branches, skill checks and PP stores. All 54
+compiler-only functions and function attributes remain exact, as do all five
+image hashes. Raw changes are confined to debug sections and normalized
+private numeric suffixes; the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
