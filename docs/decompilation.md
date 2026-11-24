@@ -6954,6 +6954,16 @@ combinations, offset updates and final dust call. All 26 rows reproduce
 retail lines 7276–7330 byte for byte; native code, data, relocations and
 function records remain unchanged.
 
+`ccBossEffBlazeMissile` construction shares its stream-name assignment
+and lookup row, as in the matched thunderbolt constructor, and keeps both
+particle-distance writes with their null guards, as in ice missile. These
+remove three extra rows. Preserve animation setup, both generator/force-field
+combinations, synchronization helpers, start order and quake vector. All 38
+rows reproduce retail lines 2439–2515 byte for byte; native code, data,
+relocations and function records remain unchanged. Type-entry and
+full-definition subsequences lose one and two entries respectively, while
+both position counts gain five; declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

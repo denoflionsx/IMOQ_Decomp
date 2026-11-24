@@ -1393,55 +1393,87 @@ ccBossEffBlazeMissile::~ccBossEffBlazeMissile()
     if (EffAnm) { delete EffAnm; }
 }
 
+#line 2438
 ccBossEffBlazeMissile::ccBossEffBlazeMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
     char* CMPSTR;
+
+
+
+
 
     t = 0.0f;
     EnyFlg = 0;
     Enyint = 0;
     NO = ModelFlg;
+
     m_cbFunc = func;
+
     EffEobj = 0;
     EffAnm = 0;
     EffCmp = 0;
     Transparency = 1.0f;
+
     ClearVector(Scale);
     ClearVector(Rot);
+
     Rot[0] = 1.5707964f;
+
     sceVu0CopyVector(Vec1, vec[0]);
     sceVu0CopyVector(Vec2, vec[1]);
     sceVu0CopyVector(Vec3, vec[2]);
     sceVu0CopyVector(Vec4, vec[3]);
+
+
+
     bossCam = Cam;
-    CMPSTR = "particle";
-    Effccsc = ccStream::GetCCSAdrs(CMPSTR);
+
+    CMPSTR = "particle"; Effccsc = ccStream::GetCCSAdrs(CMPSTR);
     EffAnm = new ccAnm;
     EffAnm->SetAnm(Effccsc, "ANM_x300", 0);
+
+
+
+
+
+
+
+
+
+
+
+
     m_bEnabled = 1;
+
     sceVu0CopyVector(Pos, Vec1);
+
+
+
+
     Pgp = new ccParticleGenerator(&MissileSmokeGenerator[3], &MissileSmokeForceField[2], 0, 0, 0);
     Pgp->SyncPos(Pos);
     SetSyncRot(Pgp, Rot);
-    if (Pgp) {
-        Pgp->distSW = 0;
-    }
+    if (Pgp) Pgp->distSW = 0;
 
     Pgp2 = new ccParticleGenerator(&MissileSmokeGenerator[4], &MissileSmokeForceField[3], 0, 0, 0);
     Pgp2->SyncPos(Pos);
     SetSyncRot(Pgp2, Rot);
-    if (Pgp2) {
-        Pgp2->distSW = 0;
-    }
+    if (Pgp2) Pgp2->distSW = 0;
+
 
     startParticleGenerator(Pgp);
     startParticleGenerator(Pgp2);
+
+
     ClearVector(QuakeVector);
+
     QuakeVector[0] = 10.0f;
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
+
 }
 
+#line 2486
 void ccBossEffBlazeMissile::Draw()
 {
     sceVu0FVECTOR PosP;
