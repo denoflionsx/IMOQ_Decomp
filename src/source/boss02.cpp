@@ -1711,59 +1711,60 @@ void ccBoss02::Pattern10()
     }
 }
 
+#line 2588
 void ccBoss02::Pattern11(int dist)
 {
     sceVu0FVECTOR tp;
     float dd;
 
+
+
     if (cou == 0) {
+
         if (CheckRange(pos) == 1) {
             ActionFlg = 1;
             Enyint = 35;
         }
-
         cou++;
+
         if (dist < targetDist) {
             ResetData();
             return;
         }
     }
 
+
     if (PFlg) {
         pDist = targetDist;
+
         PFlg = 0;
+
         cameraGetRot(tp, camID);
+
         dd = tp[2];
-        if (ActionFlg == 0) {
-            moveDirc = dd;
-        }
-        else {
-            moveDirc = 3.1415927f + dd;
-        }
+        if (ActionFlg == 0) { moveDirc = dd; }
+        else { moveDirc = 3.1415927f + dd; }
 
-        if (!(moveDirc <= 3.1415927f)) {
-            moveDirc -= 6.2831855f;
-        }
-
-        if (moveDirc < -3.1415927f) {
-            moveDirc += 6.2831855f;
-        }
+        if (!(moveDirc <= 3.1415927f)) { moveDirc -= 6.2831855f; }
+        if (moveDirc < -3.1415927f) { moveDirc += 6.2831855f; }
     }
 
-    CharALLHold();
-    if (dist < targetDist) {
-        if (!bossCam->CheckMoveCamera()) {
-            ResetData();
-            return;
-        }
 
+    CharALLHold();
+
+    if (dist < targetDist) {
+
+        if (!bossCam->CheckMoveCamera()) { ResetData(); return; }
         moveSpd = 0.0f;
         return;
     }
-
     SpdUp(250.0f, 5.0f);
+
+
+
 }
 
+#line 2537
 void ccBoss02::SkillAttack()
 {
     int Skilltype;

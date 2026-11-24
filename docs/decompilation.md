@@ -6327,6 +6327,15 @@ construction, draw disable, allocations, mirror backlink and quake vector.
 All 54 compiler-only functions and the function attributes remain exact,
 as do all five image hashes; the raw object changes only in `.line`.
 
+`ccBoss02::Pattern11` uses short direction-selection arms and angle clamps,
+and keeps `ResetData` plus the return on the camera-completion guard line.
+These forms remove six extra rows and, with recorded gaps, reproduce all
+25 rows at lines 2589 through 2638. Preserve the initial range check and
+separate distance exits, camera-derived angle, negated upper comparison,
+character hold and virtual speed-up call. All 54 compiler-only functions
+and the function attributes remain exact, as do all five image hashes;
+the raw object changes only in `.line`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
