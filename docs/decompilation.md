@@ -5805,6 +5805,16 @@ all timing tests, existing `SkillDamage` inline, sound and camera guards, and
 the unused recorded `level` initializer. All 195 compiler-only functions and
 the function attributes remain exact; raw changes are confined to debug sections.
 
+`ccDarkUpheavalMngrElement::Main` also assigns `s` inside each `_Entry(...)`
+call, with four independent unbraced timing guards. Separate call statements
+add rows at `+0xB8`, `+0x110`, `+0x168` and `+0x1CC`. The four two-line guards
+and recorded gaps reproduce the complete 23-row table at lines 4126 through
+4214. Declare `count`, `level` and `s` together in their original order to keep
+the initial skill check two lines after the opening brace. Keep the level-four
+restriction, damage beats, existing `SkillDamage` inline, sound and final
+deletion tests unchanged. All 195 compiler-only functions and the function
+attributes remain exact; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

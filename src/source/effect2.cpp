@@ -1808,55 +1808,99 @@ ccDarkUpheavalMngrElement::~ccDarkUpheavalMngrElement()
 {
 }
 
+#line 4125
 void ccDarkUpheavalMngrElement::Main()
 {
-    int count;
-    int level;
-    int s;
-
+    int count, level, s;
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
 
+
+
+
+
+
+
+
+
+
     count = m_count++;
     level = m_level;
+
+
+
+
+
+
     if (count == 0) {
         ccSeOn3DNote(0xBF, m_pos, 0x48);
     }
 
-    if (count == 0x14 || count == 0x16 || count == 0x18 || count == 0x1A) {
-        s = (count - 0x14) / 2 + 1;
-        _Entry(s);
-    }
 
-    if (count == 0x28 || count == 0x2A || count == 0x2C || count == 0x2E) {
-        s = (count - 0x28) / 2 + 5;
-        _Entry(s);
-    }
 
-    if (count == 0x3C || count == 0x3E || count == 0x40 || count == 0x42) {
-        s = (count - 0x3C) / 2 + 9;
-        _Entry(s);
-    }
 
-    if (level == 4 && (count == 0x50 || count == 0x52 || count == 0x54 || count == 0x56)) {
-        s = (count - 0x50) / 2 + 13;
-        _Entry(s);
-    }
+
+    if (count == 0x14 || count == 0x16 || count == 0x18 || count == 0x1A)
+        _Entry(s = (count - 0x14) / 2 + 1);
+    if (count == 0x28 || count == 0x2A || count == 0x2C || count == 0x2E)
+        _Entry(s = (count - 0x28) / 2 + 5);
+    if (count == 0x3C || count == 0x3E || count == 0x40 || count == 0x42)
+        _Entry(s = (count - 0x3C) / 2 + 9);
+    if (level == 4 && (count == 0x50 || count == 0x52 || count == 0x54 || count == 0x56))
+        _Entry(s = (count - 0x50) / 2 + 13);
+
+
+
+
+
+
+
+
+
+
+
 
     if (count == 0x50 || count == 0x64 || count == 0x78 || (level == 4 && count == 0x8C)) {
+
+
+
+
         if (ccSkillEntryCheck(m_skillPtr)) {
+
+
             SkillDamage(m_skillPtr);
         }
+
+
+
 
         ccSeOn3DNote(0xAB, m_tPos, 0x38);
     }
 
+
+
+
+
+
+
+
+
+
     if ((level == 3 && count == 0x7E) || (level == 4 && count == 0x92)) {
+
+
         m_delFlag = 1;
     }
+
+
+
+
+
+
 }
 
+#line 4174
 // Dark hand at slot s (1-16), four per ring
 ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
 {
