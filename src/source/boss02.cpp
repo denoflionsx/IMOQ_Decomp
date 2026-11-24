@@ -1542,49 +1542,59 @@ void ccBoss02::Pattern07()
 }
 
 #line 2301
+#line 2338
 void ccBoss02::Pattern08()
 {
     sceVu0FVECTOR tp;
     int SwitchFlg;
 
-    if (cou == 0 && CheckRange(pos) == 1) {
-        ActionFlg = 1;
+
+    if (cou == 0) {
+
+        if (CheckRange(pos) == 1) { ActionFlg = 1; }
     }
 
     SpdUp(150.0f, 150.0f);
+
     if (cou > 30) {
         ResetData();
         return;
     }
 
     if (cou % 10 == 0) {
+
+
         ccSeOn3DNote(57, pos, 55);
+
         cameraGetRot(tp, camID);
-        if (EnyFlg) {
-            moveDirc = 1.0471976f + tp[2];
-            EnyFlg = 0;
-        }
-        else {
-            moveDirc = tp[2] - 1.0471976f;
-            EnyFlg = 1;
-        }
+
+        if (EnyFlg) { moveDirc = 1.0471976f + tp[2]; EnyFlg = 0; }
+        else { moveDirc = tp[2] - 1.0471976f; EnyFlg = 1; }
+
+
 
         if (ActionFlg == 1) {
+
             moveDirc += 3.1415927f;
         }
 
-        if (!(moveDirc <= 3.1415927f)) {
-            moveDirc -= 6.2831855f;
-        }
 
-        if (moveDirc < -3.1415927f) {
-            moveDirc += 6.2831855f;
-        }
+        if (!(moveDirc <= 3.1415927f)) { moveDirc -= 6.2831855f; }
+        if (moveDirc < -3.1415927f) { moveDirc += 6.2831855f; }
     }
 
+
+
+
     cou++;
+
+
     if (ActionFlg == 0 && CheckRange(pos) == 1) {
+
         ResetData();
+
+
+
         SwitchFlg = ccRandF(1.5f);
         if (SwitchFlg < 0) {
             SubNO = NO;
@@ -1592,8 +1602,11 @@ void ccBoss02::Pattern08()
             Enyint = 0;
         }
     }
+
+
 }
 
+#line 2353
 void ccBoss02::Pattern10()
 {
     ccParticleGenerator* gp;

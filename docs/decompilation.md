@@ -6385,6 +6385,17 @@ and the function attributes remain exact, as do all five image hashes.
 Raw changes are confined to `.line` and normalized private numeric suffixes;
 the data audit passes.
 
+`ccBoss02::Pattern08` nests its initial range test under `cou == 0`, with
+the `ActionFlg` store on the range-test line. This restores the missing
+`+0x28` row. Short alternating-direction arms pair each angle update and
+`EnyFlg` store; short angle clamps remove the remaining extra rows. With
+recorded gaps, all 25 rows at lines 2339 through 2399 match retail. Preserve
+the later combined range test, distance timeout, sound, camera-angle order,
+float comparisons and random fallback decision. All 54 compiler-only functions
+and the function attributes remain exact, as do all five image hashes.
+Raw changes are confined to `.line` and normalized private numeric suffixes;
+the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
