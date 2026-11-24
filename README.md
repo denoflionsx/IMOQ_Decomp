@@ -109,10 +109,10 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,758 of 50,846 type entries
+references between entries. Across the 213 files, 9,759 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,730 of
-50,846 in order, with 1,529 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,731 of
+50,846 in order, with 1,530 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,223 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -121,7 +121,7 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,777 of 4,397 line tables. Of those, 2,800 also
+All row addresses agree in 3,778 of 4,397 line tables. Of those, 2,800 also
 reproduce every column and the spacing between source lines, and 2,777 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
@@ -134,6 +134,7 @@ extra outer-loop increment row at `+0xC8`.
 the attenuation subtraction row at `+0xEC` remains missing.
 `ccVoiceRequest` reproduces all 182 retail row addresses with separate
 request-pointer and offset guards; source-line spacing still differs.
+`ccBoss02::Main` reproduces all 47 retail row addresses; source-line spacing still differs.
 `ccBoss02::EnemyAttack` retains all retail row addresses, with two extra
 condition-branch rows at `+0x50` and `+0xA8`.
 All eight Ryu Book displays reproduce every retail row address and column in

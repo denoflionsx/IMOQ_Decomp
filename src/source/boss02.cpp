@@ -689,9 +689,8 @@ void ccBoss02::Main()
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
-                if (ccCheckTarget(ch)) {
+                if (ccCheckTarget(ch))
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
-                }
             }
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
@@ -700,15 +699,13 @@ void ccBoss02::Main()
                     ccMenu->forbidChatExcept = 1;
                 }
 
-                bReserveForbidMenu = 0;
-                bReserveForbidChatExcept = 0;
+                bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
             }
         }
         else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
             ccMenu->forbid = 0;
             ccMenu->forbidChatExcept = 0;
-            bReserveForbidMenu = 0;
-            bReserveForbidChatExcept = 0;
+            bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
         }
 
         if (stop) {
@@ -731,9 +728,7 @@ void ccBoss02::Main()
             bossCam->CamMain();
         }
 
-        if (stageSW) {
-            DrawStageEffect();
-        }
+        if (stageSW) { DrawStageEffect(); }
 
         if (drawSW) {
             anmStatus = anm->AnimateForward();
@@ -749,6 +744,7 @@ void ccBoss02::Main()
     }
 }
 
+#line 1006
 void ccBoss02::Affect()
 {
     short hp;

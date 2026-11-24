@@ -6344,6 +6344,16 @@ comparison, separate reset-test/call rows and the final matrix/vector calls.
 All 54 compiler-only functions and the function attributes remain exact,
 as do all five image hashes; the raw object changes only in `.line`.
 
+`ccBoss02::Main` leaves its single party-affect call under an unbraced
+conditional. Bracing that call gives the loop's following nop an extra row
+at `+0xe4`; the unbraced form retains the separate target-test and call rows.
+Pair the two reserve-menu reset stores on each path and use a short stage-draw
+guard to remove the other three extra rows. All 47 retail row addresses now
+match; relative source-line spacing still differs. Preserve the menu predicates,
+party loop, stop handling, virtual dispatch, animation path and final hold reset.
+All 54 compiler-only functions and the function attributes remain exact,
+as do all five image hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
