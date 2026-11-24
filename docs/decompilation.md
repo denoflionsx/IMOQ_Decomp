@@ -6866,6 +6866,13 @@ life and palette choice, the separate scale branches, texture rotation and
 random sequence. All 61 rows reproduce retail lines 7787–7879 byte for byte;
 only `.line` changes in the raw object.
 
+`effSmmonsFragment` keeps its optional palette and pattern writes on
+their `t == 1` and `t == 2` guard rows, removing four extra call/write and
+closing rows. Group `rn, i, t` in their original order to fit the first-loop
+gap. Preserve every attribute choice, separate scale branch, texture
+rotation, fog switch and random call. All 68 rows reproduce retail lines
+8225–8338 byte for byte; only `.line` changes in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

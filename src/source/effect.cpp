@@ -5872,19 +5872,17 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
     return eff;
 }
 
+#line 8224
 ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
 {
     ccEffect* eff;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
-    int rn;
-    int i;
-    int t;
+    int rn, i, t;
     float x;
     int p1;
     int p2;
     ccEff* tex;
-
     for (i = 0; i < num; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -5892,36 +5890,55 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
         a[2] = DEG2RAD(0x1800 - (rn & 0xFC0));
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, a);
+
         ClearVector(a);
         a[1] = -1.0f;
         sceVu0ApplyMatrix(a, m, a);
+
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, r);
         sceVu0ApplyMatrix(a, m, a);
+
         t = 0;
+
         switch (atr) {
+
+
         case 0x4:
             p1 = (rand() >> 3) % 4 + 0x42;
             break;
         case 0x8:
+
+
             p1 = (rand() >> 3) % 4 + 0x46;
             break;
         case 0x10:
+
+
             p1 = 0x4A;
             p2 = 0x9B;
+
             t = 1;
             break;
+
+
         case 0x20:
             p1 = 0x4B;
             p2 = (rand() >> 3) % 4;
             t = 2;
             break;
+
+
         case 0x40:
             p1 = 0x4C;
             break;
+
+
         case 0x80:
             p1 = 0x4D;
             break;
+
+
         default:
             p1 = 0x4E;
             break;
@@ -5931,19 +5948,15 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
         if (eff) {
             eff->lifeTime = 45;
             sceVu0CopyVector(eff->pos, p);
-            if (t == 1) {
-                static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0x9A));
-            }
-
-            if (t == 2) {
-                static_cast<ccEff*>(eff->effPtr)->patNum = p2;
-            }
+            if (t == 1) static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0x9A));
+            if (t == 2) static_cast<ccEff*>(eff->effPtr)->patNum = p2;
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0x3C0;
             eff->rotSpeed[2] = (rn >> 8) & 0x3C0;
+
             if (atr == 0x4) {
                 sceVu0ScaleVector(a, oneVector, 0.3f);
                 sceVu0CopyVector(eff->scale, a);
@@ -5955,9 +5968,13 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
             }
 
             if (atr == 0x20) {
+
+
                 tex = TexOf(eff);
                 tex->rotate = DEG2RAD((rand() >> 3) & 0xF800);
             }
+
+
 
             switch (atr & 0xFC) {
             case 0x4:
@@ -5966,11 +5983,13 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
                 break;
             }
         }
+
     }
 
     return eff;
 }
 
+#line 8319
 ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
 {
     ccEffect* eff;
