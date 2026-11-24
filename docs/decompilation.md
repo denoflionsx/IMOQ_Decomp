@@ -7050,6 +7050,15 @@ checks, target validation, damage call, animation/layer sequence and final
 completion guard. All 30 rows reproduce retail lines 1612–1659 byte for
 byte; native code, data, relocations and function records remain unchanged.
 
+`ccBoss08_b::OnThinkSybly` clears the camera direction and assigns
+its yaw on one row, following the matched boss06 skill/charm setup,
+removing the extra row at `+0x158`. Group locals into the two rows before
+the switch without changing order or scope. Like the matched wave routine,
+its final case needs no redundant `break`; preserve the other exits, party
+loop, skill calls, stage timing and camera/layer sequence. All 41 rows
+reproduce retail lines 1535–1609 byte for byte; only `.line` changes in the
+raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

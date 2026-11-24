@@ -871,41 +871,52 @@ void ccBoss08_b::OnThinkEscape()
     dirc[2] = moveDirc;
 }
 
+#line 1534
 void ccBoss08_b::OnThinkSybly()
 {
-    sceVu0FVECTOR p;
-    sceVu0FVECTOR offset;
-    sceVu0FVECTOR d;
-    ccChar* ch;
-    int num;
-    int i;
-
+    sceVu0FVECTOR p, offset, d;
+    ccChar* ch; int num, i;
     switch (actProccess) {
     case 0:
+
+
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             return;
         }
-
         CalcTargetInfo();
+
+
         EraseCmndTarget();
         LockPlayer(1);
+
+
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
+
+
+
+
         sceVu0CopyVector(p, targetChar->pos);
-        ZERO_VECTOR(d);
-        d[2] = centerDirc;
+        ZERO_VECTOR(d); d[2] = centerDirc;
         ZERO_VECTOR(offset);
         offset[0] = 1500.0f;
         offset[2] = 300.0f;
         p[2] += 100.0f;
+
         OnMagicCamera(p, d, offset, 3);
+
         actProccess++;
+
         break;
     case 1:
+
+
         if (actCount++ == 15) {
+
             num = abs(ccRand()) % 3 + 1;
+
             for (i = 0; i < num; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
@@ -916,20 +927,25 @@ void ccBoss08_b::OnThinkSybly()
             actCount = 0;
             actProccess++;
         }
+
         break;
     case 2:
+
+
         actCount++;
         if (actCount == 45) {
             EndStageEffect(m_stageEff, 0x64000000, 15);
         }
         else if (actCount == 60) {
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+
             EntryCmndTarget();
             UnlockPlayer();
+
             changeCamera(2);
+
             ChangeNextPattern();
         }
-        break;
     }
 }
 
