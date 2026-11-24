@@ -430,7 +430,7 @@ void ccSeOn3DNote(int code, float* pos, char note)
 
 }
 
-#line 617
+#line 595
 int ccSeOn3DLoop(int code, float* pos)
 {
     sceMSInHsMsg hsMsg;
@@ -442,52 +442,42 @@ int ccSeOn3DLoop(int code, float* pos)
     int i;
 
     se = &seData[code];
+
+
     velocity = calcVel(pos, se);
-    if (velocity == -1) {
-        return -1;
-    }
+    if (velocity == -1) { return -1; }
+
 
     panpot = calcPan(pos);
     cdeg = panpot;
+
+
+
     for (i = 0; i < 8; i++) {
         if (ccSnd->loopID[i] == -1) {
             ccSnd->loopID[i] = i;
             id = i;
             break;
         }
+        if (i == 7) { return -1; }
 
-        if (i == 7) {
-            return -1;
-        }
     }
-
     sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8));
-    hsMsg.d[0] = 0xF9;
-    hsMsg.d[1] = 1;
-    hsMsg.d[2] = se->ch;
-    hsMsg.d[3] = panpot >> 16;
-    hsMsg.d[4] = 0;
+
+    sceMSIn_MakeHsPrePanpot(&hsMsg, se->ch, panpot >> 16);
     sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
     if (cdeg > 0x4000 && cdeg < 0xC000) {
-        hsMsg.d[0] = 0xF9;
-        hsMsg.d[1] = 2;
-        hsMsg.d[2] = se->ch;
-        hsMsg.d[3] = 120;
-        hsMsg.d[4] = 63;
+        sceMSIn_MakeHsPrePitchBend(&hsMsg, se->ch, 120, 63);
         sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
     }
 
-    hsMsg.d[0] = 0xFD;
-    hsMsg.d[1] = 0x10;
-    hsMsg.d[2] = se->ch;
-    hsMsg.d[3] = se->note;
-    hsMsg.d[4] = id;
-    hsMsg.d[5] = velocity;
-    hsMsg.d[6] = 0;
+    sceMSIn_MakeHsNoteOn(&hsMsg, se->ch, se->note, id, velocity);
     sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
+
     return id;
 }
 
+#line 674
 static int calcVel(float* pos, SETBL* se)
 {
     sceVu0FVECTOR cpos;

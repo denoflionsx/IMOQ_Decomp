@@ -6039,6 +6039,17 @@ rear-source pitch range. All 55 compiler-only functions and the function
 attributes remain exact, as do all five image hashes; raw changes are confined
 to debug sections.
 
+`ccSeOn3DLoop` combines the matched spatial-sound message constructors
+with its original loop-slot scan. Short guards for velocity failure and slot
+exhaustion remove the rows at `+0x5C`, `+0xBC` and `+0xC4`; SDK pre-panpot,
+pre-pitch-bend and note-on constructors remove fourteen expanded-store rows.
+Those forms and recorded gaps reproduce all 23 rows at lines 596 through 639.
+Keep the scan, first-free-slot store, local `id`, packed pan and final slot-ID
+return unchanged. The velocity check is equality with minus one, without the
+non-looped siblings' cap. All 55 compiler-only functions and the function
+attributes remain exact, as do all five image hashes; raw changes are confined
+to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
