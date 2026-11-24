@@ -5858,6 +5858,19 @@ table at lines 11505 through 11525. Keep the default `-1`, case order, attribute
 mask, six sound IDs and existing `ccSeOn3D` call. All 113 compiler-only functions
 and the function attributes remain exact; only the raw `.line` section changes.
 
+`ccMenuCtrl::InitMenuList` and `ccDtMenu::InitMenuList` share the
+`INIT_MENU_LIST_ENTRY` macro; the name is ours. Each entry binds its element
+and data pointers, then reads `disp`, `x` and `y` while advancing the stored
+short pointer three times. The main menu's retail table attributes all five
+stores to one source row, as a macro invocation does. Separate statements add
+rows at `+0x38`, `+0x58`, `+0x78` and `+0x98`. The shared expansion reproduces
+the complete five-row table at lines 637 through 640, preserving the 89-entry
+main loop and 13-entry desktop loop. The desktop sibling is built with `-sym off`
+and has no retail line table. All 172 main-menu and 32 desktop-menu compiler-only
+functions remain exact. Main-menu function attributes are unchanged; raw object
+changes are confined to debug sections and private literal numbers, and the
+complete data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

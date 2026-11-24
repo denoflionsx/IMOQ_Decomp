@@ -887,19 +887,17 @@ ccMenuCtrl::~ccMenuCtrl()
     delete menuLayer;
 }
 
+#line 633
 void ccMenuCtrl::InitMenuList()
 {
     int i;
 
     for (i = 0; i < 89; i++) {
-        menuList[i].element = &menuElementData[i];
-        menuList[i].data = menuElementData[i].data;
-        menuList[i].disp = *menuList[i].data++;
-        menuList[i].x = *menuList[i].data++;
-        menuList[i].y = *menuList[i].data++;
+        INIT_MENU_LIST_ENTRY(menuList[i], menuElementData[i]);
     }
 }
 
+#line 577
 // Added to a hit party panel as its flash fades
 static const unsigned int panelFlashTbl[5] = { 0x2A2A2A, 0x3F3F3F, 0x545454, 0x696969, 0x7F7F7F };
 // Every corner takes corner 0's alpha

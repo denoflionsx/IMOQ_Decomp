@@ -166,11 +166,7 @@ void ccDtMenu::InitMenuList()
     int i;
 
     for (i = 0; i < 13; i++) {
-        menuListDt[i].element = &dtMenuElementData[i];
-        menuListDt[i].data = dtMenuElementData[i].data;
-        menuListDt[i].disp = *menuListDt[i].data++;
-        menuListDt[i].x = *menuListDt[i].data++;
-        menuListDt[i].y = *menuListDt[i].data++;
+        INIT_MENU_LIST_ENTRY(menuListDt[i], dtMenuElementData[i]);
     }
 }
 
