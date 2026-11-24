@@ -467,32 +467,40 @@ void MailList_control::Resetmail()
     if (NowPhot) { delete NowPhot; NowPhot = 0; }
 }
 
-#line 501
+#line 566
 int MailList_control::AddMailList()
 {
-    int Flg;
-    int NewFlg;
-    int mn;
-    int parodyFlag;
-    int no;
+    int Flg; int NewFlg; int mn; int parodyFlag; int no; NewFlg = 0;
 
-    NewFlg = 0;
     parodyFlag = saveData->parodyFlag;
+
+
     for (no = 0; no < 326; no++) {
+
         mn = saveData->GetMailOrder(no);
+
+
+
+
+
+
         if (mn < 0) {
             break;
         }
 
-        Flg = saveData->CheckMail(mn);
-        if (Flg == 0) {
-            continue;
-        }
 
+
+
+
+        Flg = saveData->CheckMail(mn);
+
+
+        if (Flg == 0) { continue; }
         switch (Flg) {
-        case 4:
-        case 5:
-        case 6:
+
+
+        case 4: case 5: case 6:
+
             if (parodyFlag) {
                 MailTblp[mn].reFlg = 0;
                 MailTblp[mn].mailFlg = 1;
@@ -501,25 +509,37 @@ int MailList_control::AddMailList()
                 MailTbl[mn].reFlg = 0;
                 MailTbl[mn].mailFlg = 1;
             }
+
             break;
+
         case 2:
             NewMailNum++;
             break;
+
+
         case 1:
             NewFlg = 1;
+
+
+
+
+
             NewMailNum++;
             break;
         }
 
-        if (parodyFlag) {
-            maillist.insert(maillist.begin(), &MailTblp[mn]);
-            mailnumber = maillist.size();
-        }
-        else {
-            maillist.insert(maillist.begin(), &MailTbl[mn]);
-            mailnumber = maillist.size();
-        }
+        if (parodyFlag) { maillist.insert(maillist.begin(), &MailTblp[mn]); mailnumber = maillist.size(); }
+        else { maillist.insert(maillist.begin(), &MailTbl[mn]); mailnumber = maillist.size(); }
+
+
     }
+
+
+
+
+
+
+
 
     return NewFlg;
 }

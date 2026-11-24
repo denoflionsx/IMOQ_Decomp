@@ -6270,6 +6270,17 @@ unconditional final deletes and the compiler's vector-member destruction.
 All 35 compiler-only functions and the function attributes remain exact,
 as do all five image hashes; raw changes are confined to debug sections.
 
+`MailList_control::AddMailList` keeps each vector insertion and cached
+mail count on its parody-selection guard or else line, removing four extra
+rows. The zero-status continue is also a short guard, placing switch dispatch
+on the following recorded line. Keep the five locals in their original order
+and scope; their declarations and `NewFlg` initialization share the first
+statement row. With recorded gaps, all 26 rows at lines 567 through 640 match
+retail. Preserve `GetMailOrder`, the status transition, unread counts, table
+selection and insertion order. All 35 compiler-only functions and the function
+attributes remain exact, as do all five image hashes; raw changes are confined
+to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
