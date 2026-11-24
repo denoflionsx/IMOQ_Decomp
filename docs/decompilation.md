@@ -6818,6 +6818,15 @@ selection and unused saved `alp`. All 13 rows reproduce retail lines
 1465–1636 byte for byte, including the trailing gap before the closing brace;
 native code, data, relocations and local records remain unchanged.
 
+`effOpenTrapBox` keeps `r` and `v` initializers on one row and spells
+the `sc` choice as short `if (sc == 0) m = 1;` / `else m = 0;` arms.
+This removes the separate speed, true assignment and branch-closing rows
+at `+0x3C`, `+0xD8` and `+0xDC`. Group `pp, tt` and the following `n`/`m`
+declarations without changing their order or scope. Preserve the existing
+`NewEffect`, vector helpers, `effWoodFragment`, `StartTableGenerator` and
+sound call. All 20 rows reproduce retail lines 7477–7512 byte for byte,
+preserving native code, data, relocations and local records.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

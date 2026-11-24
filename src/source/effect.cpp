@@ -5116,38 +5116,39 @@ int effCrushCorpse(float* p, int c)
     return 1;
 }
 
-#line 7369
+#line 7476
 ccEffect* effOpenTrapBox(float* p, int bc, int sc)
 {
     ccEffect* eff;
-    sceVu0FVECTOR pp;
-    sceVu0FVECTOR tt;
-    int n = 15;
-    int m;
-    float r = 50.0f;
-    float v = 18.0f;
+    sceVu0FVECTOR pp, tt;
+    int n = 15; int m;
+    float r = 50.0f; float v = 18.0f;
+
 
     eff = effc->NewEffect(-5, 0);
+
     if (eff) {
+
         eff->lifeTime = 5;
         sceVu0CopyVector(eff->pos, p);
-        if (sc == 0) {
-            m = 1;
-        }
-        else {
-            m = 0;
-        }
-
+        if (sc == 0) m = 1;
+        else m = 0;
         eff->param = m;
+
         sceVu0CopyVector(pp, p);
         pp[2] += r;
+
+
         if (bc) {
             ZeroVector(tt);
             tt[0] = DEG2RAD(-0x4000);
             effWoodFragment(p, tt, v, r, n, bc);
         }
 
+
         StartTableGenerator(sc + 110, p);
+
+
         ccSeOn3D(0x27, p);
     }
 
