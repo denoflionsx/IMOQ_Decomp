@@ -1199,80 +1199,83 @@ ccBossEffLightningMissile::ccBossEffLightningMissile(sceVu0FVECTOR* vec, int Mod
     QuakeVector[2] = 10.0f;
 }
 
-#line 2197
+#line 2218
 void ccBossEffLightningMissile::Draw()
 {
-    sceVu0FVECTOR PosP;
-    sceVu0FVECTOR TPosP;
-    sceVu0FVECTOR tempRot;
-    sceVu0FVECTOR Tscale;
-    float Spoint;
-    float Tpoint;
-
+    sceVu0FVECTOR PosP, TPosP, tempRot, Tscale;
+    float Spoint, Tpoint;
     // Unused
     Spoint = 1.0f;
+
     Tpoint = 0.015f;
     ClearVector(PosP);
     ClearVector(TPosP);
     ClearVector(tempRot);
     ClearVector(Tscale);
+
     Tscale[0] = 3.0f;
     Tscale[1] = 3.0f;
     Tscale[2] = 3.0f;
-    if (t == 0.0f) {
-        ccSeOn3DNote(0x39, Pos, 60);
-    }
+
+    if (t == 0.0f) ccSeOn3DNote(0x39, Pos, 60);
 
     if (!EnyFlg) {
+
         Spline();
+
+
         ccTransPosW2P(PosP, Pos);
+
         ccTransPosW2P(TPosP, Vec4);
+
         Rot[0] = ccGetDirc(PosP, TPosP);
+
         EffCmp->SetTransparency(0.5f);
+
         EffCmp->SetMatrix_PosRotXYZScale(Pos, Rot, Tscale);
+
         EffCmp->Draw();
     }
 
-    if (t > 0.984 && !EnyFlg) {
-        if (Pgp) {
-            Pgp->ParticleKill();
-        }
 
+
+    if (t > 0.984 && !EnyFlg) {
+
+
+        if (Pgp) Pgp->ParticleKill();
         Pgp2->ParticleKill();
+
         ClearVector(Rot);
         EnyFlg = 1;
         if (NO == 1) {
             ccBossEffWaveShockCreate(Pos, tempRot, 1.0f);
             ccParticleGenerator* gp;
-
             gp = new ccParticleGenerator(&BurstSmokeGenerator[1], &BurstSmokeForceField[1], 0, 0, 0);
             sceVu0CopyVector(gp->pos, Pos);
             sceVu0CopyVector(gp->offset, offset);
-            if (gp) {
-                gp->distSW = 0;
-            }
+            if (gp) gp->distSW = 0;
 
             startParticleGenerator(gp);
             ccParticleGenerator* gp2;
-
             gp2 = new ccParticleGenerator(&BurstSmokeGenerator[6], &BurstSmokeForceField[5], 0, 0, 0);
             sceVu0CopyVector(gp2->pos, Pos);
+
             sceVu0CopyVector(offset, Pos);
+
             sceVu0CopyVector(gp2->offset, offset);
-            if (gp2) {
-                gp2->distSW = 0;
-            }
+            if (gp2) gp2->distSW = 0;
 
             startParticleGenerator(gp2);
             ccParticleGenerator* gp3;
 
             gp3 = new ccParticleGenerator(&BurstSmokeGenerator[13], &BurstSmokeForceField[9], 0, 0, 0);
             sceVu0CopyVector(gp3->pos, Pos);
-            if (gp3) {
-                gp3->distSW = 0;
-            }
+            if (gp3) gp3->distSW = 0;
+
 
             startParticleGenerator(gp3);
+
+
             ccSeOn3DNote(0x23, Pos, 53);
             ccSeOn3DNote(0x44, Pos, 60);
         }
@@ -1280,22 +1283,23 @@ void ccBossEffLightningMissile::Draw()
 
     if (EnyFlg) {
         Enyint++;
-        if (bossCam) {
-            bossCam->QuakeCam(QuakeVector);
-        }
+        if (bossCam) bossCam->QuakeCam(QuakeVector);
     }
 
+
     if (Enyint > 20) {
+
+
+
+
         if (m_cbFunc) {
-            if (m_cbFunc(Pos, 6)) {
+
+            if (m_cbFunc(Pos, 6))
                 m_bEnabled = 0;
-            }
-        }
-        else {
+        } else {
             m_bEnabled = 0;
         }
     }
-
     t += Tpoint;
 }
 

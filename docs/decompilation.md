@@ -6997,6 +6997,16 @@ subsequences gain two entries, both position counts lose five, and the
 variable-owned type-position count gains two; declaration mappings remain
 unchanged.
 
+`ccBossEffLightningMissile::Draw` keeps its start sound, particle
+cleanup, three distance writes and camera shake with their guards, removing
+six extra rows. Group same-type locals in order. The callback-result `if`
+keeps its action on the next line without braces, while the outer `else`
+shares its preceding brace; its controlling condition remains unchanged.
+Preserve the double-precision impact threshold, all generator setup and
+start calls, and the unused `Spoint` local. All 53 rows reproduce retail
+lines 2219–2319 byte for byte; native code, data, relocations and function
+records remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
