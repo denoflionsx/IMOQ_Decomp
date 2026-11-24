@@ -1902,46 +1902,73 @@ void ccDarkUpheavalMngrElement::Main()
 
 #line 4174
 // Dark hand at slot s (1-16), four per ring
+#line 4216
 ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
 {
     ccEffectElement* elm;
-    float d;
-    float r;
-    sceVu0FVECTOR pp;
-    sceVu0FVECTOR rr;
+    float d, r;
+    sceVu0FVECTOR pp, rr;
     int sc;
     short pillarDegTbl[16] = { 0, -0x8000, 0x4000, -0x4000, 0x6000, -0x2000, 0x2000, -0x6000, -0x4000, 0x4000, 0, -0x8000, 0x2000, -0x6000, 0x6000, -0x2000 };
 
-    sc = 0; // UNUSED: for DWARF
-    elm = new ccDarkHandElement;
-    elm->m_life = 80;
-    if (s < 5) {
-        r = 150.0f;
-    }
-    else if (s < 9) {
-        r = 200.0f;
-    }
-    else if (s < 13) {
-        r = 300.0f;
-    }
-    else {
-        r = 400.0f;
-    }
 
+    sc = 0; // UNUSED: for DWARF
+
+    elm = new ccDarkHandElement;
+
+
+
+    elm->m_life = 80;
+
+
+    if (s < 5) r = 150.0f;
+    else if (s < 9) r = 200.0f;
+    else if (s < 13) r = 300.0f;
+    else r = 400.0f;
     d = DEG2RAD(pillarDegTbl[s - 1]);
     sceVu0CopyVector(pp, m_pos);
     pp[0] += r * cosf(d);
     pp[1] += r * sinf(d);
     sceVu0CopyVector(elm->m_pos, pp);
     sceVu0CopyVector(elm->m_sp, pp);
+
+
     ZeroVector(rr);
     rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
     sceVu0CopyVector(elm->m_dirc, rr);
+
+
     elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 1.0 + fabs(ccRandF(1.5f));
+
     if (ccEffectElementManager::GetInstance()->Entry(elm) == false) {
         delete elm;
         elm = 0;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     return elm;
 }
@@ -2543,6 +2570,7 @@ void ccTreeUpheavalMngrElement::_Level4()
 }
 
 // Tree at slot s (1-16), four per ring
+#line 4989
 ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
 {
     ccEffectElement* eff;
@@ -2552,23 +2580,22 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
     sceVu0FVECTOR rr;
     short pillarDegTbl[16] = { 0, -0x8000, 0x4000, -0x4000, 0x6000, -0x2000, 0x2000, -0x6000, -0x4000, 0x4000, 0, -0x8000, 0x2000, -0x6000, 0x6000, -0x2000 };
 
-    eff = new ccTreeUpheavalElement(-1);
-    if (eff) {
-        eff->m_life = 80;
-        if (s < 5) {
-            r = 450.0f;
-        }
-        else if (s < 9) {
-            r = 500.0f;
-        }
-        else if (s < 13) {
-            r = 600.0f;
-        }
-        else {
-            r = 700.0f;
-        }
 
+
+
+    eff = new ccTreeUpheavalElement(-1);
+
+    if (eff) {
+
+        eff->m_life = 80;
+
+
+        if (s < 5) r = 450.0f;
+        else if (s < 9) r = 500.0f;
+        else if (s < 13) r = 600.0f;
+        else r = 700.0f;
         d = DEG2RAD(pillarDegTbl[s - 1]);
+
         ccTransPosW2P(pp, m_sp);
         pp[0] += r * cosf(d);
         pp[1] += r * sinf(d);
@@ -2576,9 +2603,34 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
         ccTransPosP2W(pp, pp);
         sceVu0CopyVector(eff->m_pos, pp);
         sceVu0CopyVector(eff->m_sp, pp);
+
+
         ZeroVector(rr);
         rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
         sceVu0CopyVector(eff->m_dirc, rr);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
             delete eff;
             eff = 0;

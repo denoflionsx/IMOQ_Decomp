@@ -5815,6 +5815,21 @@ restriction, damage beats, existing `SkillDamage` inline, sound and final
 deletion tests unchanged. All 195 compiler-only functions and the function
 attributes remain exact; raw changes are confined to debug sections.
 
+`ccTreeUpheavalMngrElement::_EntryLevel4` and
+`ccDarkUpheavalMngrElement::_Entry` keep each radius assignment on its short
+guard line. Separate assignment and closing-brace lines add six rows per
+function: `+0x84`, `+0x8C`, `+0xA0`, `+0xA8`, `+0xBC`, `+0xC4` in the tree
+helper and `+0x78`, `+0x80`, `+0x94`, `+0x9C`, `+0xB0`, `+0xB8` in the dark
+helper. The three short guards, one-line fallback and recorded gaps reproduce
+the complete 26-row tree table at lines 4990 through 5056 and 24-row dark
+table at lines 4217 through 4284. Group the dark helper's float and vector
+declarations in their original order so the pillar-table initializer remains
+five lines after the opening brace. Keep both helpers' allocation behavior,
+placement, facing and manager inlines, and the dark helper's double-precision
+random scale and unused recorded `sc`. All 195 compiler-only functions and
+both function attribute records remain exact; raw changes are confined to
+debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
