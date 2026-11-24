@@ -6709,6 +6709,13 @@ removes a separate fallback-call row. All 21 rows reproduce retail lines
 3560–3592 byte for byte. Both generation loops retain multiline bodies, and
 the native object, local records, and all five image hashes remain exact.
 
+`DUNGEON::CheckEntryCircle` tests the room's event flag separately from
+its floor/index pair. The nested short return restores retail's row at
+`+0x124` without adding a return row at `+0x13C`. Its no-edit return shares
+the initial guard's row. Keep the four type-switch returns on separate rows:
+retail records both the case labels and their exits. All 21 rows reproduce
+lines 7346–7379 byte for byte, with the raw object's only change in `.line`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
