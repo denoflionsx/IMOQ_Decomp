@@ -6095,6 +6095,16 @@ function attributes remain exact, as do all five image hashes. Raw changes
 are confined to debug sections and private literal numbers; the complete
 data audit passes.
 
+`ccVoiceRequest` checks `vdRequest` and then its `ofs` in separate nested
+guards for all twenty voice groups, following the matched `ccVoicePgFood`
+shape. Combining each pair hides one row at its offset load. The nested
+guards restore all 182 retail row addresses with none extra; source-line
+spacing still differs. Preserve every voice-table pair, language selection,
+file number, case order and call to the existing auto-inlined playback API.
+All 55 compiler-only functions and the function attributes remain exact, as
+do all five image hashes. Raw changes are confined to the line table and
+private literal numbers; the complete data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -2061,6 +2061,7 @@ void ccEvVoiceStop()
 
 }
 
+#line 2947
 void ccVoiceRequest(int id, int mesNum)
 {
     switch (id) {
@@ -2072,9 +2073,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &chibigusoTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -3:
@@ -2085,9 +2088,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &gusoponTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -4:
@@ -2098,9 +2103,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &kizokuTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -5:
@@ -2111,9 +2118,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &ironTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -6:
@@ -2124,9 +2133,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &poisonTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -7:
@@ -2137,9 +2148,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &boneTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -8:
@@ -2150,9 +2163,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &suneTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -9:
@@ -2163,9 +2178,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &aquaTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -10:
@@ -2176,9 +2193,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &milkTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -11:
@@ -2189,9 +2208,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &rockerTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -12:
@@ -2202,9 +2223,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &woodTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -13:
@@ -2215,9 +2238,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &inu0VoiceTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 5;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 5;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -14:
@@ -2228,9 +2253,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &inu1VoiceTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 5;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 5;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -15:
@@ -2241,9 +2268,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &inu2VoiceTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 5;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 5;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -16:
@@ -2254,9 +2283,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &inu3VoiceTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 5;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 5;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -20:
@@ -2267,9 +2298,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &fountainVoiceTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 1;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 1;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -30:
@@ -2280,9 +2313,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &partyInOutVoiceTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 2;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 2;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -31:
@@ -2293,9 +2328,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &spcTalkVoiceTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 3;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 3;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -32:
@@ -2306,9 +2343,11 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &presentVoiceTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 4;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 4;
+                ccMesVoicePlay();
+            }
         }
         break;
     case -40:
@@ -2319,13 +2358,17 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &fidhellVoiceTblE[mesNum];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 0x13;
-            ccMesVoicePlay();
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 0x13;
+                ccMesVoicePlay();
+            }
         }
         break;
     }
 }
+#line 3164
+
 
 int ccCheckVoiceGrp(int id)
 {

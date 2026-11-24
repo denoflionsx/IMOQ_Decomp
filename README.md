@@ -121,7 +121,7 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,749 of 4,397 line tables. Of those, 2,773 also
+All row addresses agree in 3,750 of 4,397 line tables. Of those, 2,773 also
 reproduce every column and the spacing between source lines, and 2,750 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
@@ -132,6 +132,8 @@ one is MSL's `vector::at`.
 extra outer-loop increment row at `+0xC8`.
 `tobjSeLoop` reproduces all 26 retained retail rows with no extra rows;
 the attenuation subtraction row at `+0xEC` remains missing.
+`ccVoiceRequest` reproduces all 182 retail row addresses with separate
+request-pointer and offset guards; source-line spacing still differs.
 `ccBoss02::EnemyAttack` retains all retail row addresses, with two extra
 condition-branch rows at `+0x50` and `+0xA8`.
 All eight Ryu Book displays reproduce every retail row address and column in
