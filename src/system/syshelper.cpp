@@ -155,15 +155,6 @@ ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* i
     return f ? (ccChunkIndex*)index : 0;
 }
 
-static inline void Grow_Search_Table_Capacity(u16& capacity)
-{
-    if (capacity >= 0x8000) {
-        ccHalt();
-    }
-
-    capacity *= 2;
-}
-
 template <class Entry> static inline void Reset_Search_Table(Entry*& table, u16& count, u16& capacity, u16& requested_size)
 {
     if (table) {
@@ -192,62 +183,76 @@ void ccChunkSearchResult::Reset(unsigned short tSize)
     num = 0;
 }
 
+#line 395
 void ccChunkSearchResult::SetTbl(ccChunkBasis* data)
 {
     int i;
     ccChunkSearchTbl* newTbl;
 
     for (i = 0; i < num; i++) {
-        if (tbl[i].adrs == data) {
-            return;
-        }
+        if (tbl[i].adrs == data) return;
     }
 
+
     if (num == tblSize) {
-        Grow_Search_Table_Capacity(tblSize);
+
+        if (tblSize >= 0x8000) {
+
+            ccHalt();
+        }
+
+        tblSize *= 2;
+
+
         newTbl = new ccChunkSearchTbl[tblSize];
         for (i = 0; i < num; i++) {
             newTbl[i] = tbl[i];
         }
-
         delete[] tbl;
         tbl = newTbl;
     }
-
     tbl[num++].adrs = data;
 }
 
+#line 417
 void ccSubstSearchResult::Reset(unsigned short tSize)
 {
     Reset_Search_Table(tbl, num, tblSize, tSize);
 }
 
+#line 462
 void ccSubstSearchResult::SetTbl(void* data, unsigned short ccstag)
 {
     int i;
     ccSubstSearchTbl* newTbl;
 
     for (i = 0; i < num; i++) {
-        if (tbl[i].adrs == data) {
-            return;
-        }
+        if (tbl[i].adrs == data) return;
     }
 
+
     if (num == tblSize) {
-        Grow_Search_Table_Capacity(tblSize);
+
+        if (tblSize >= 0x8000) {
+
+            ccHalt();
+        }
+
+        tblSize *= 2;
+
+
         newTbl = new ccSubstSearchTbl[tblSize];
         for (i = 0; i < num; i++) {
             newTbl[i] = tbl[i];
         }
-
         delete[] tbl;
         tbl = newTbl;
     }
-
     tbl[num].adrs = data;
     tbl[num++].ccstag = ccstag;
 }
 
+#line 448
 void ccSetViewScreenClipMatrix(
     sceVu0FMATRIX m,
     sceVu0FMATRIX mc,

@@ -5912,6 +5912,19 @@ compiler-only functions in the owning system unit and the function attributes
 remain exact. Raw changes are confined to `.line` and private literal numbers;
 the complete data audit passes.
 
+Both `ccChunkSearchResult::SetTbl` and `ccSubstSearchResult::SetTbl` keep
+the capacity check, `ccHalt()` and doubling directly in the growth branch.
+The inferred `Grow_Search_Table_Capacity` helper hides rows at `+0x70` and
+`+0x78` in the chunk caller and `+0x78` and `+0x80` in the substitution caller;
+it is no longer needed. Short duplicate-entry returns and the recorded gaps
+reproduce the complete 19-row chunk table at lines 396 through 423 and 20-row
+substitution table at lines 463 through 491. Preserve the unsigned-short
+capacity, overflow threshold, allocation size, typed copy loop, old-array
+deletion and final entry stores. All 145 compiler-only functions in the owning
+system unit and both function attribute records remain exact. Raw changes are
+confined to debug sections and private literal numbers; the complete data audit
+passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
