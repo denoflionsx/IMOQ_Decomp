@@ -6374,6 +6374,17 @@ functions and the function attributes remain exact, as do all five image
 hashes. Raw changes are confined to `.line` and normalized private numeric
 suffixes; the data audit passes.
 
+`ccBoss02::RndTarget` counts the party list with a separate root assignment
+and a `while` loop whose body advances `pc`. This restores the two missing
+loop rows at `+0x24` and `+0x38`. Pair the initial zero stores and keep the
+retry decrement, random reseed and goto on their guard line to remove four
+extra rows. With recorded gaps, all 22 rows at lines 2866 through 2903 match
+retail. Preserve local order and scope, signed random selection, retry value,
+fallback HP scan and `GetCmndLink` accessor. All 54 compiler-only functions
+and the function attributes remain exact, as do all five image hashes.
+Raw changes are confined to `.line` and normalized private numeric suffixes;
+the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
