@@ -6964,6 +6964,15 @@ relocations and function records remain unchanged. Type-entry and
 full-definition subsequences lose one and two entries respectively, while
 both position counts gain five; declaration mappings remain unchanged.
 
+`ccBossEffStarDustFlash::_Concentrate` uses short `if`/`else` arms
+for the zero-distance choice and groups its three effect-parameter writes.
+These remove the three remaining extra rows without changing the block-form
+transparency clamp. All 36 retail row addresses now agree; every source
+line/column pair also agrees except the status increment at `+0x20C`, which
+is on build line 8383 instead of retail 8382. Keep the separate closing brace
+after the early return. Only `.line` changes in the raw object; native code,
+data, relocations and function records remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

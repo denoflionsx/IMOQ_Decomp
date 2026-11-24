@@ -121,7 +121,7 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,841 of 4,397 line tables. Of those, 2,863 also
+All row addresses agree in 3,842 of 4,397 line tables. Of those, 2,863 also
 reproduce every column and the spacing between source lines, and 2,840 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
@@ -135,6 +135,8 @@ the attenuation subtraction row at `+0xEC` remains missing.
 `ccVoiceRequest` reproduces all 182 retail row addresses with separate
 request-pointer and offset guards; source-line spacing still differs.
 `ccBoss02::Main` reproduces all 47 retail row addresses; source-line spacing still differs.
+`ccBossEffStarDustFlash::_Concentrate` reproduces all 36 retail row addresses;
+only the status increment at `+0x20C` is one source line late.
 `ccBoss02::EnemyAttack` retains all retail row addresses, with two extra
 condition-branch rows at `+0x50` and `+0xA8`.
 `ccPGuso::evoActChibi2` reproduces all 33 source-line/column pairs; one frame-test

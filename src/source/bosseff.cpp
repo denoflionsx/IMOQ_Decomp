@@ -5791,6 +5791,7 @@ void ccBossEffStarDustFlash::_Generate()
     }
 }
 
+#line 8336
 void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
 {
     sceVu0FVECTOR offset;
@@ -5808,12 +5809,12 @@ void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
 
     ccTransPosW2P(posP, star->p);
     ccTransPosW2P(tposP, m_cp);
+
     dirc = ccGetDirc(posP, tposP);
     dist = ccGetDist(posP, tposP);
     dist3D = ccGetDist3D(posP, tposP);
     tan = atan2f(posP[2] - tposP[2], dist);
     if (tan < -3.1415927f) tan += 6.2831855f;
-
     if (tan > 3.1415927f) tan -= 6.2831855f;
 
     if (dist3D > 25.0f) {
@@ -5825,34 +5826,38 @@ void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
         sceVu0RotMatrixZ(mat, mat, -1.5707964f);
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(posP, posP, offset);
-        ccTransPosP2W(star->p, posP);
-        if (star->dist3D <= 0.0f) {
-            t = 0.0f;
-        }
-        else {
-            t = dist3D / star->dist3D;
-        }
 
+        ccTransPosP2W(star->p, posP);
+
+
+        if (star->dist3D <= 0.0f) t = 0.0f;
+        else t = dist3D / star->dist3D;
         if (t < 0.0f) {
             t = 0.0f;
         }
-
         star->transparency = t;
+
         return;
     }
-
     star->status++;
+
+
+
     ClearVector(param);
     ClearVector(d);
     d[0] = ccRandF(3.1415927f);
     d[2] = ccRandF(3.1415927f);
+
+
     type = ccRand() & 7;
-    param[0] = 0.5f;
-    param[1] = 1.0f;
-    param[3] = 40.0f;
+    param[0] = 0.5f; param[1] = 1.0f; param[3] = 40.0f;
     ccBossEffAutoSamonRingCreate(star->p, d, param, type + 190);
+
     star->transparency = 0.0f;
+
+
     m_eScale += 200.0f / m_tblNum;
+
 }
 
 #line 8404
