@@ -6603,6 +6603,15 @@ resets and four young-form IDs. All 30 compiler-only functions and function
 attributes remain exact, as do all five image hashes; only the raw `.line`
 section changes.
 
+`dogAction` uses short level/size message-selection arms and a short adult
+message-reset guard, removing five extra rows. Pair the first three guarded
+case bodies' closing braces with their breaks and omit the redundant final-arm
+break. With recorded gaps, all 50 rows at lines 2116 through 2239 match retail.
+Preserve all action locks and state stores, message fallbacks, chat calls,
+both camera paths, `SetDiscPos` and the guarded deletion. All 30 compiler-only
+functions and function attributes remain exact, as do all five image hashes;
+only the raw `.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

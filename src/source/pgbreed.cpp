@@ -1941,52 +1941,89 @@ static inline void SetDiscPos(ccPGuso* inu)
     sceVu0CopyVector(inu->dirc, d);
 }
 
+#line 2115
 static void dogAction(ccChar* p)
 {
     ccPGuso* inu;
 
+
+
     inu = (ccPGuso*)p;
+
     switch (inu->affectType) {
     case 15:
         if (inu->actNum != 8) {
             inu->actNum = 2;
             inu->actProcess = 0;
-            if (inu->grow.level == 4) {
-                inu->msgNum = 7;
-            }
-            else if (inu->grow.size == 0) {
-                inu->msgNum = 2;
-            }
+
+            if (inu->grow.level == 4) { inu->msgNum = 7; }
+
+
+            else if (inu->grow.size == 0) { inu->msgNum = 2; }
             else {
                 inu->msgNum = inu->grow.foodNum;
             }
 
             inu->chatFlag = 0;
             ccChat->CloseChat();
-        }
-        break;
+        } break;
     case 14:
+
         if (inu->actNum != 8) {
             inu->actNum = 0;
+
             inu->actProcess = 0;
             inu->selFood = 0;
-            if (inu->grow.level == 4) {
-                inu->msgNum = 0;
-            }
+
+            if (inu->grow.level == 4) inu->msgNum = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             inu->chatFlag = 0;
-        }
-        break;
+        } break;
     case 0:
         if (inu->actNum != 8) {
             inu->actNum = 3;
             inu->actProcess = 0;
+
+
+
+
+
+
+
+
+
+
+
+
             ccChat->CloseChat();
             inu->msgNum = 0;
-        }
-        break;
+        } break;
     case 11:
+
         if (!inu->camFlag) {
+
             sceVu0CopyVector(inu->camPos, camPosDef[inu->discNum]);
             sceVu0CopyVector(inu->camView, camViewDef[inu->discNum]);
             changeCamera(3);
@@ -1994,15 +2031,28 @@ static void dogAction(ccChar* p)
             cameraSetView(inu->camView, camID);
             inu->camFlag = 1;
             inu->actNum = 4;
+
             SetDiscPos(inu);
         }
         else {
             changeCamera(1);
             inu->camFlag = 0;
+
+
             if (inu->evonum == 7 && inu->grow.level == 4) {
                 inu->deleteCmnd(1);
             }
         }
+
+
+
+
+
+
+
+
+
+
         break;
     case 19:
         if (inu->actNum != 8) {
@@ -2015,10 +2065,10 @@ static void dogAction(ccChar* p)
             ccChat->CloseChat();
             inu->chatcnt = 0;
         }
-        break;
     }
 }
 
+#line 2227
 // Adult answers its owner with a random line
 static void dogAction2(ccChar* p)
 {
