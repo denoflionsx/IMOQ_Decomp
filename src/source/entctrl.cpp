@@ -1010,6 +1010,7 @@ inline int ccRandomRegisterEnemy()
     return ccRegisterEnemyTbl[r];
 }
 
+#line 2038
 void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
 {
     ccEntryParam ep;
@@ -1019,7 +1020,12 @@ void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
 
     ltype = obj->entParam.param[1];
     if (ltype == -1) {
+
+
+
+
         if ((ccRand() & 7) == 3) {
+
             ltype = 1;
         }
         else {
@@ -1027,9 +1033,20 @@ void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
         }
     }
 
+
+
     lid = obj->entParam.param[2];
     if (lid == -1) {
+
+
         switch (ltype) {
+
+
+
+
+
+
+
         case 1:
             switch (ccRand() & 1) {
             case 0:
@@ -1041,30 +1058,84 @@ void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
                 break;
             }
             break;
+
+
         case 0:
             lid = ccRandomRegisterEnemy();
             break;
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     ccEntryParamCopy(&ep, &obj->entParam);
     ep.type = ltype;
     ep.id = lid;
     ep.entRoot = 2;
+
+
     ep.land = -1;
+
+
+
+
+
     ClearVector(ep.dirc);
     ep.dirc[2] = obj->plDirc;
-    ep.param[3] = -1;
-    ep.param[2] = -1;
-    ep.param[1] = -1;
-    ep.param[0] = -1;
+
+
+    ep.param[0] = ep.param[1] = ep.param[2] = ep.param[3] = -1;
+
+
+
+
+
+
     if (obj->entParam.entRoot == 0 && ep.type == 0) {
+
+
+
+
+
         ep.param[2] = 0;
+
+
+
+
+
         ep.entRoot = 0;
     }
 
+
+
+
+
+
+
+
+
+
     lnum = obj->entParam.param[3];
     if (lnum == -1) {
+
         entryObject(&ep);
     }
     else {
@@ -1072,6 +1143,7 @@ void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
     }
 }
 
+#line 2018
 inline int ccCheckEntryEvent(ccEntryParam* ep)
 {
     unsigned char ret;

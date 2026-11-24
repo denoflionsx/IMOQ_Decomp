@@ -6310,6 +6310,15 @@ calls and `BottomRowY` evaluation. All 35 compiler-only functions and the
 function attributes remain exact, as do all five image hashes; the raw
 object changes only in `.line`.
 
+`ccEntryCtrl::entryCircleObject` chains its four `-1` parameter assignments
+as `param[0] = param[1] = param[2] = param[3] = -1`. Evaluation retains the
+original stores to indices 3, 2, 1 and 0 while removing three extra rows.
+With recorded gaps, all 33 rows at lines 2039 through 2168 match retail.
+Preserve both random-selection switches, `ccRandomRegisterEnemy`, the
+parameter-copy and direction helpers, root override and entry overloads.
+All 56 compiler-only functions and the function attributes remain exact,
+as do all five image hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
