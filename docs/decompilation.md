@@ -6427,6 +6427,19 @@ pointer fallback. All 54 compiler-only functions and function attributes
 remain exact, as do all five image hashes; raw changes are confined to debug
 sections.
 
+`ccBoss02::AllAttack` uses short descent, particle-distance, height and
+completion-transition guards, removing five extra rows. Pair the `Trot` and
+`Tsca` declarations without changing local order or scope. The flash pragma
+sits before the `actCount == 3` test so the following call can occupy its
+recorded line; prepend a zero entry for that intervening integer constant.
+Moving the original five-entry pragma across the test without that entry
+changes flash-argument scheduling. With recorded gaps and the six-entry
+sequence, all 53 rows at lines 3373 through 3488 match retail. Preserve the
+inlined party-range hold, effect setup, null-check order, animation/draw path
+and completion stores. All 54 compiler-only functions and function attributes
+remain exact, as do all five image hashes; raw changes are confined to debug
+sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

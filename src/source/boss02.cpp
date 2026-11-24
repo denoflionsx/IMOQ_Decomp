@@ -2358,99 +2358,126 @@ void ccBoss02::EnemyAttack()
     ChangeAction(5, 3, 4);
 }
 
+#line 3372
 void ccBoss02::AllAttack()
 {
     ccEffSamonRing* Sub1;
-    sceVu0FVECTOR Trot;
-    sceVu0FVECTOR Tsca;
+    sceVu0FVECTOR Trot, Tsca;
     sceVu0FVECTOR Spoint;
     int ID;
     ccParticleGenerator* gp;
     int aws;
-
     switch (flg) {
     case 1:
+
         if (pos[2] <= -4.0f) {
+
             moveVector[2] = 0.0f;
             pos[2] = -4.0f;
             flg++;
             anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
+
             QuakeVector[0] = 15.0f;
             QuakeVector[1] = 15.0f;
             QuakeVector[2] = 15.0f;
+
+
             SkAtk = ccGetBossSkillParam(4);
             return;
         }
+        if (temphi) { moveVector[2] = -100.0f; }
 
-        if (temphi) {
-            moveVector[2] = -100.0f;
-        }
+
+
+
         break;
     case 2: {
+
+
+
+
         CharRangeHold();
+
         actCount++;
+
+
+
         if (actCount < 51) {
             bossCam->QuakeCam(QuakeVector);
         }
-
+#pragma stale_hascall(0, 0, 0, 1, 0, 1)
         if (actCount == 3) {
-#pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             EnyFlg = 0;
         }
 
         if (actCount == 30) {
+
+
+
+
+
             ClearVector(Trot);
             ClearVector(Tsca);
+
             Tsca[0] = Tsca[1] = Tsca[2] = Tsca[3] = 1.0f;
+
+
+
+
             Spoint[0] = Spoint[1] = Spoint[2] = Spoint[3] = 0.5f;
+
+
+
+
+
             ID = ccBossEffSamonRingCreate(pos, Trot, Tsca, 192);
             Sub1 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
             Sub1->BurstTransparency(0.02f);
             Sub1->BurstScale(Spoint);
             Sub1->EnyFlg = 1;
+
+
+
             gp = new ccParticleGenerator(&BurstGenerator[2], &BurstForceField[1], 0, 0, 0);
             sceVu0CopyVector(gp->pos, pos);
-            if (gp) {
-                gp->distSW = 0;
-            }
-
+            if (gp) { gp->distSW = 0; }
             startParticleGenerator(gp);
         }
+
+
+
 
         if (actCount == 40) {
             ccBossSkillDamage(this, pos, 4);
         }
 
-        if (!(Hipos < pos[2])) {
-            pos[2] += 2.0f;
-        }
+        if (!(Hipos < pos[2])) { pos[2] += 2.0f; }
 
         aws = anmw->AnimateForward();
         anmw->SetMatrix_PosRotZYX(pos, dirc);
         DrawParts(anmw, 0);
+
         if (aws) {
             pos[2] = Hipos;
             actProccess = 3;
+
             QuakeVector[0] = 5.0f;
             QuakeVector[1] = 5.0f;
             QuakeVector[2] = 5.0f;
             OnBodyHit();
             EntryCmndTarget();
-            if (EPITAPH_FLG == 0) {
-                ChangeAction(0, 0, 4);
-            }
-
-            if (EPITAPH_FLG == 1) {
-                ChangeAction(12, 3, 4);
-            }
+            if (EPITAPH_FLG == 0) { ChangeAction(0, 0, 4); }
+            if (EPITAPH_FLG == 1) { ChangeAction(12, 3, 4); }
         }
         break;
     }
     }
+
 }
 
+#line 3290
 void ccBoss02::IceAttack()
 {
     sceVu0FMATRIX Mat;
