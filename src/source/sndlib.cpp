@@ -1082,15 +1082,13 @@ void tobjSeLoopStart(float*)
     }
 }
 
-#line 1582
+#line 1590
 void tobjSeLoop(float* pos, float alpha)
 {
     sceMSInHsMsg hsMsg;
     sceVu0FVECTOR cpos;
     float dist;
-    float x;
-    float y;
-    float z;
+    float x, y, z;
     int velocity;
     float per;
     float decay;
@@ -1099,11 +1097,14 @@ void tobjSeLoop(float* pos, float alpha)
     unsigned short cdeg;
 
     if (ccSnd->tobjFlag) {
-        if (looptest > -1) {
-            ccSnd->tobjFlag = 1;
-        }
+
+        if (looptest > -1) { ccSnd->tobjFlag = 1; }
 
         se = &seData[44];
+
+
+
+
         sceVu0CopyVector(cpos, activeCamPtr->pos);
         x = pos[0] - cpos[0];
         y = pos[1] - cpos[1];
@@ -1111,53 +1112,43 @@ void tobjSeLoop(float* pos, float alpha)
         dist = sqrtf(x * x + y * y + z * z);
         dist = 15000.0f * se->decay / 256.0f - dist;
         decay = dist;
-        if (decay < 0.0f) {
-            decay = 0.0f;
-        }
-
+        if (decay < 0.0f) { decay = 0.0f; }
         per = decay / 10.0f;
         velocity = se->velocity * per / 100.0f;
-        if (velocity <= 0) {
-            velocity = 0;
-        }
+        if (velocity <= 0) { velocity = 0; }
+        if (velocity > 127) { velocity = 127; }
 
-        if (velocity > 127) {
-            velocity = 127;
-        }
 
         velocity = velocity * alpha;
+
         panpot = calcPan(pos);
         cdeg = panpot;
-        hsMsg.d[0] = 0xFD;
-        hsMsg.d[1] = 1;
-        hsMsg.d[2] = se->ch;
-        hsMsg.d[3] = se->note;
-        hsMsg.d[4] = looptest;
-        hsMsg.d[5] = panpot >> 16;
-        hsMsg.d[6] = 0;
+
+
+
+
+
+
+
+
+
+
+
+        sceMSIn_MakeHsPanpot(&hsMsg, se->ch, se->note, looptest, panpot >> 16);
         sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
         if (cdeg > 0x4000 && cdeg < 0xC000) {
-            hsMsg.d[0] = 0xFD;
-            hsMsg.d[1] = 2;
-            hsMsg.d[2] = se->ch;
-            hsMsg.d[3] = se->note;
-            hsMsg.d[4] = looptest;
-            hsMsg.d[5] = 120;
-            hsMsg.d[6] = 63;
+            sceMSIn_MakeHsPitchBend(&hsMsg, se->ch, se->note, looptest, 120, 63);
             sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
         }
 
-        hsMsg.d[0] = 0xFD;
-        hsMsg.d[1] = 0;
-        hsMsg.d[2] = se->ch;
-        hsMsg.d[3] = se->note;
-        hsMsg.d[4] = looptest;
-        hsMsg.d[5] = velocity;
-        hsMsg.d[6] = 0;
+
+        sceMSIn_MakeHsExpression(&hsMsg, se->ch, se->note, looptest, velocity);
         sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
+
     }
 }
 
+#line 1657
 void bgmChurch()
 {
     sceVu0FVECTOR pos1;

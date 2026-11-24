@@ -6050,6 +6050,19 @@ non-looped siblings' cap. All 55 compiler-only functions and the function
 attributes remain exact, as do all five image hashes; raw changes are confined
 to debug sections.
 
+`tobjSeLoop` uses the SDK panpot, pitch-bend and expression constructors
+for its seven-byte messages. Short flag, decay and velocity guards remove four
+other rows. All 22 extra rows disappear, and all 26 retained retail rows match
+their source lines and columns. The subtraction row at `+0xEC` remains missing.
+Keep the original `dist` result followed by its copy into `decay`: calculating
+the range in `decay` and subtracting in place changes float registers and debug
+attributes; calculating the range there before assigning the subtraction to
+`dist` and copying back adds a move. A line break inside the original expression
+does not create the missing row. Preserve vector math, float operation order,
+alpha scaling, packed pan and local declaration order. All 55 compiler-only
+functions and the function attributes remain exact, as do all five image
+hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
