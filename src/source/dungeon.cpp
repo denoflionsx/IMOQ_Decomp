@@ -7315,6 +7315,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     }
 }
 
+#line 2491
 void DUNGEON::MakeRealMap()
 {
     int i;
@@ -7322,38 +7323,37 @@ void DUNGEON::MakeRealMap()
     int k;
     int door;
     int roomsize;
-
     for (i = 0; i < 150; i++) {
         if (roomdata[i].floor == level) {
+
             switch (roomdata[i].size) {
             case 0:
-                door = 1;
-                roomsize = 4;
+                door = 1; roomsize = 4;
                 break;
             case 1:
-                door = 3;
-                roomsize = 8;
+                door = 3; roomsize = 8;
                 break;
             case 2:
-                door = 7;
-                roomsize = 16;
+                door = 7; roomsize = 16;
                 break;
             }
+
 
             for (j = 0; j < roomsize; j++)
                 for (k = 0; k < roomsize; k++) {
                     realmap[level][j + roomdata[i].x][k + roomdata[i].y].here = roomdata[i].index;
                 }
-
             // FAKEMATCH
             k = roomdata[i].dirc;
             k = roomdata[i].dirc;
+
             if (k & 1) {
                 realmap[level][roomdata[i].x + door][roomdata[i].y].d = 1;
                 realmap[level][roomdata[i].x + door + 1][roomdata[i].y].d = 1;
                 realmap[level][roomdata[i].x + door][roomdata[i].y].next = roomdata[i].next0;
                 realmap[level][roomdata[i].x + door + 1][roomdata[i].y].next = roomdata[i].next0;
             }
+
 
             if (roomdata[i].dirc & 2) {
                 realmap[level][roomdata[i].x + door][roomdata[i].y + roomsize - 1].d = 2;
@@ -7375,10 +7375,13 @@ void DUNGEON::MakeRealMap()
                 realmap[level][roomdata[i].x + roomsize - 1][roomdata[i].y + door].next = roomdata[i].next3;
                 realmap[level][roomdata[i].x + roomsize - 1][roomdata[i].y + door + 1].next = roomdata[i].next3;
             }
+
         }
     }
+
 }
 
+#line 2523
 void DUNGEON::SetIDOL()
 {
     int i;

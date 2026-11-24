@@ -6740,6 +6740,13 @@ call, the three normal minimap sizes, both integer coordinate conversions,
 and the two signed half-size adjustments. All 18 rows reproduce retail lines
 7239–7272 byte for byte; the raw object's only change is `.line`.
 
+`DUNGEON::MakeRealMap` pairs `door` and `roomsize` assignments on each
+of the three size cases' rows. This removes the extra `+0x74`, `+0x84` and
+`+0x94` rows while retaining the following break rows. The nested fill loops,
+four directional exit updates, declaration order and documented repeated
+`k` read remain intact. All 39 rows reproduce retail lines 2498–2554 byte for
+byte; native code, data, relocations and local records remain exact.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
