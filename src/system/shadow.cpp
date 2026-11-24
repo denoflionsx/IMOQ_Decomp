@@ -1764,18 +1764,13 @@ ccShadowPacket::~ccShadowPacket()
     }
 }
 
+#line 3838
 void ccShadowPacket::SetBuffer(int x, int y, int w, int h)
 {
-    int tw;
-    int th;
-
     buffAdrs = ccGetBuffAdrs(0, x, y);
-    for (tw = 0; (w >> tw) >= 2; tw++) {
-    }
-
-    for (th = 0; (h >> th) >= 2; th++) {
-    }
-
+    int tw, th;
+    for (tw = 0; (w >> tw) >= 2; tw++) { }
+    for (th = 0; (h >> th) >= 2; th++) { }
     buffTw = tw;
     buffTh = th;
 }

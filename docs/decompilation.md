@@ -5566,6 +5566,15 @@ recorded gaps reproduces the complete thirteen-row table at lines 4256 through
 4285. All 50 compiler-only functions remain exact, and only the raw line table
 changes.
 
+`ccShadowPacket::SetBuffer` uses consecutive one-line empty loops to find
+the width and height exponents. Multiline bodies add rows at `+0x44` and
+`+0x68`, as in the RPC and packet-list empty-loop cases. Declaring `tw` and
+`th` together immediately before the loops preserves their scope, order and
+debug locations while fitting the gap after the buffer-address assignment.
+The complete fourteen-row table matches retail at lines 3839 through 3846.
+All 158 compiler-only functions in `libcc3d.cpp` remain exact, and only the
+raw object's line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
