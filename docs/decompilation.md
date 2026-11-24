@@ -6512,6 +6512,24 @@ accessors and lock/unlock order. All 54 compiler-only functions and function
 attributes remain exact, as do all five image hashes; raw changes are confined
 to debug sections.
 
+`ccBoss02::Action` pairs each random-direction assignment with its sound
+call and uses short epitaph, completion-flag and monster-wrap guards. Both
+rotation guards keep their three stores on the test line and the return on
+its own row, as in the matched `Think` and `Affect` handlers. These remove
+fifteen extra rows. The slave-completion scan uses an early zero-end-flag
+break, retaining the repeated accessor test and pointer advance on successive
+rows. Drop empty case wrappers and redundant last-arm breaks; keep the
+recorded case-label/action pairs, grouped empty cases and switch-closing
+brace/break pairs. The two rotation fallback `else` clauses share their
+preceding brace lines. Move case 5's speed pragma before `SetCameraEyes`;
+that call introduces no intervening literals, so the sequence stays unchanged.
+With recorded gaps, all 176 rows at lines 604 through 1001 match retail.
+Preserve all loops and local declarations/scopes, both animation paths,
+float/double comparisons, camera APIs, virtual calls and return paths.
+All 54 compiler-only functions and function attributes remain exact, as do
+all five image hashes. Raw changes are confined to debug sections and
+normalized private numeric suffixes; the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

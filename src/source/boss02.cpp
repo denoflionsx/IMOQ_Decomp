@@ -368,58 +368,59 @@ inline void SetSlaveCamera(ccBoss02Slave* s, ccBossCam* c)
     s->bcamera = c;
 }
 
+#line 603
 void ccBoss02::Action()
 {
+
     unsigned char check = 0;
     int dirCou;
     ccBoss02Slave* slv;
     sceVu0FVECTOR tempPos;
     float Z;
-
     switch (actNum) {
     case 1:
+
+
+
+
+
+
+
+
         switch (actProccess) {
         case 0:
-            dirCou = RandDir();
-            ccSeOn3DNote(195, pos, dirCou + 63);
+            dirCou = RandDir(); ccSeOn3DNote(195, pos, dirCou + 63);
             actProccess++;
             break;
         }
 
         if (anmStatus) {
-            if (EPITAPH_FLG == 0) {
-                ChangeAction(0, 0, 4);
-            }
-
-            if (EPITAPH_FLG == 1) {
-                ChangeAction(12, 0, 4);
-            }
+            if (EPITAPH_FLG == 0) ChangeAction(0, 0, 4);
+            if (EPITAPH_FLG == 1) ChangeAction(12, 0, 4);
         }
 
         SpdDown(0.0f, 5.0f);
         return;
     case 2:
+
+
+
         switch (actProccess) {
         case 0:
-            dirCou = RandDir();
-            ccSeOn3DNote(195, pos, dirCou + 67);
+            dirCou = RandDir(); ccSeOn3DNote(195, pos, dirCou + 67);
             ++actProccess;
             break;
         }
 
         if (anmStatus) {
-            if (EPITAPH_FLG == 0) {
-                ChangeAction(0, 0, 4);
-            }
-
-            if (EPITAPH_FLG == 1) {
-                ChangeAction(12, 0, 4);
-            }
+            if (EPITAPH_FLG == 0) ChangeAction(0, 0, 4);
+            if (EPITAPH_FLG == 1) ChangeAction(12, 0, 4);
         }
 
         SpdDown(0.0f, 5.0f);
         return;
     case 7:
+
         switch (actProccess) {
         case 0:
             anm->frameSpd = 0xF00;
@@ -427,58 +428,81 @@ void ccBoss02::Action()
             bossBlur->m_abgr = ExARGB;
             return;
         case 1:
+
             if (actCount++ < 121) {
                 if (anmStatus) {
                     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
-                    dirCou = RandDir();
-                    ccSeOn3DNote(195, pos, dirCou + 67);
+                    dirCou = RandDir(); ccSeOn3DNote(195, pos, dirCou + 67);
                 }
+
+
                 break;
             }
-
             bossBlur->m_abgr = DefaultARGB;
             anm->frameSpd = 256;
             actProccess++;
             ChangeAction(0, 0, 4);
+
+
+
+
             return;
         }
         break;
     case 3:
 #pragma stale_hascall(0, 1)
+
+
+
+
+
+
+
         SpdDown(0.0f, 5.0f);
+
         switch (actProccess) {
         case 0:
+
+
+
             Rotate = 0.1f;
             Dircsub = dirc[2];
             SubHi = pos[2];
+
             flg = -1;
             temphi = 0;
             moveDirc = 0.0f;
             ccSetDirc(&dirc[2], targetDirc, 256);
             EraseCmndTarget();
+
             actProccess++;
             return;
         case 1:
+
+
             if (temphi < 25) {
                 moveVector[2] = 50.0f;
                 ++temphi;
                 Rotate += 0.6f;
                 dirc[2] = Dircsub + Rotate;
-                if (Rotate > 3.14) {
-                    flg = 1;
-                    temphi++;
-                    Rotate = -3.14f;
+
+                if (Rotate > 3.14) { flg = 1; temphi++; Rotate = -3.14f;
                     return;
                 }
-            }
-            else {
+            } else {
                 ccSeOn3D(224, pos);
                 actProccess = 2;
+
+
+
                 return;
             }
             break;
         case 2:
             AllAttack();
+
+
+
             return;
         }
         break;
@@ -491,37 +515,65 @@ void ccBoss02::Action()
             LockPlayer(0);
             break;
         }
+
+
+
         break;
     case 5:
-        SetCameraEyes();
 #pragma stale_hascall(0, 1)
+
+
+        SetCameraEyes();
         SpdDown(0.0f, 5.0f);
+
+
+
         switch (actProccess) {
         case 0:
+
             LockPlayer(0);
+
             slv = (ccBoss02Slave*)slaveCtrl[0];
             slv->EnemyAttackStream(MonsterID);
+
+
             actProccess = 1;
             return;
         case 1:
+
+
             if (ccMenu->CheckMenuType() == -1) {
                 actProccess = 5;
+
                 ClearVector(ZoomVec);
                 ClearVector(tempPos);
                 sceVu0UnitMatrix(CamMat);
+
                 bossCam->SetMode(5, 0.0f, 0, 0);
                 Z = ccGetDirc(targetPos, pos);
                 sceVu0RotMatrixZ(CamMat, CamMat, Z);
+
+
                 ZoomVec[1] += 1500.0f;
                 ZoomVec[2] += 350.0f;
                 sceVu0ApplyMatrix(tempPos, CamMat, ZoomVec);
                 sceVu0AddVector(tempPos, targetPos, tempPos);
                 bossCam->SetFreeCamPosView(tempPos, pos);
+
                 return;
             }
             break;
-        case 5: {
+        case 5:
+
+
+
+
+
             slv = (ccBoss02Slave*)slaveCtrl[0];
+
+
+
+
             for (int i = 0; i < 3; i++) {
                 slv->EndFlg = 0;
                 slv->SetMonster(MonsterID);
@@ -532,149 +584,192 @@ void ccBoss02::Action()
             }
 
             ++actProccess;
-        }
-        case 6: {
+        case 6:
+
             slv = (ccBoss02Slave*)slaveCtrl[0];
             for (int i = 0; i < 3; i++) {
-                if (slv->GetEndFlg()) {
-                    if (i == 2 && slv->GetEndFlg() == 1) {
-                        check = 1;
-                    }
 
-                    slv++;
-                }
-                else {
-                    break;
-                }
+                if (!slv->GetEndFlg()) break;
+                if (i == 2 && slv->GetEndFlg() == 1) check = 1;
+                slv++;
             }
+
+
+
+
 
             if (check) {
                 UnlockPlayer();
                 bossCam->SetMode(6, 0.0f, 0, 0);
+
+
                 actProccess = 0;
                 cou = 0;
                 endFlg = 0;
                 ActionStartFlg = 1.0f;
                 ExSpinBackFlg = 0;
+
                 ++MonsterID;
-                if (MonsterID == 3) {
-                    MonsterID = 0;
-                }
+                if (MonsterID == 3) MonsterID = 0;
 
                 ChangeAction(0, 1, 4);
+
+
+
+
+
+
                 return;
             }
-            break;
-        }
-        }
-        break;
-    case 6:
-        SetCameraEyes();
+        } break;
+    case 6: SetCameraEyes();
         switch (actProccess) {
         case 0:
             if (ccCheckTarget(targetChar)) {
                 int pn = ccPartyManager.CheckMemberID(targetChar->base->id);
-
                 OpenDrainMenu(ccMenu, pn);
                 actProccess = 1;
                 return;
             }
 
+
             actProccess = 5;
+
             return;
         case 1:
+
             if (ccMenu->CheckMenuType() == -1) {
                 ExSpinBackFlg = 0;
+
                 targetChar->EntryAffect(this, 13, 0, 0, 0);
                 ChangeAction(0, 1, 4);
                 UnlockPlayer();
+
                 return;
             }
             break;
-        case 5:
-            ExSpinBackFlg = 0;
+        case 5: ExSpinBackFlg = 0;
             UnlockPlayer();
             ChangeAction(0, 1, 4);
+
+
             return;
         }
         break;
     case 11:
+
         cheatHP = 0;
+
         anm->SetAnm(ccsc, "ANM_ex2xnut0", 0);
+
         ChangeAction(12, 3, 4);
         ResetData();
         NO = -1;
         return;
     case 13:
 #pragma stale_hascall(0, 1)
+
+
+
+
+
+
+
         SpdDown(0.0f, 5.0f);
+
         switch (actProccess) {
         case 0:
+
+
+
             Rotate = 0.1f;
             Dircsub = dirc[2];
             SubHi = pos[2];
+
             flg = -1;
             temphi = 0;
             moveDirc = 0.0f;
             ccSetDirc(&dirc[2], targetDirc, 256);
             EraseCmndTarget();
+
             actProccess++;
             return;
         case 1:
+
+
             if (temphi < 25) {
                 moveVector[2] = 50.0f;
                 temphi++;
                 Rotate += 0.6f;
                 dirc[2] = Dircsub + Rotate;
-                if (Rotate > 3.14) {
-                    flg = 1;
-                    temphi++;
-                    Rotate = -3.14f;
+
+                if (Rotate > 3.14) { flg = 1; temphi++; Rotate = -3.14f;
                     return;
                 }
-            }
-            else {
+            } else {
+
                 AllAttack();
+
+
+
+
+
                 return;
             }
             break;
-        }
-        break;
+        } break;
     case 14:
         switch (actProccess) {
         case 0:
             OffBodyHit();
+
             ccDeleteCmnd(this);
+
             moveSpd = 0.0f;
             ClearVector(moveVector);
+
             Alpha = 1.0f;
+
+
             DeadEff = BeginDeadEffect(3500.0f, 100.0f);
+
             actProccess++;
             return;
         case 1:
+
+
+
+
             if (!DeadEff->m_bEnabled) {
+
                 actProccess++;
+
+
                 return;
             }
             break;
         case 2:
+
+
             if (actCount++ == 30) {
+
+
+
                 OnExit();
+
+
+
+
                 return;
             }
-            break;
-        }
-        break;
-    case 0:
-    case 8:
-    case 12:
-        break;
-    default:
-        ChangeAction(0, 0, 4);
+        } break;
+    case 0: case 8: case 12: break;
+    default: ChangeAction(0, 0, 4);
         break;
     }
 }
 
+#line 932
 void ccBoss02::Main()
 {
     ccChar* ch;
