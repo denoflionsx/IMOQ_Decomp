@@ -7177,6 +7177,16 @@ the candidate, the first-free fallback and separate output-pointer increment.
 Only `.line` changes in the raw object; the following eye constructor keeps
 its existing anchor at 2583.
 
+`ccBoss08_c::OnThinkNeutral` uses a short invalid-target return before
+the final target-info, pattern and heading updates. This preserves native
+control flow and leaves the function-closing row immediately after the
+heading call at line 1205. Keep both locals on the opening-brace row,
+share the stop-mode `else` braces and use an unbraced two-line return guard
+inside the killer-eye scan. Preserve the postincremented stop counter,
+all four stop modes and virtual-check order. All 24 rows reproduce retail
+lines 1121–1206 byte for byte; only `.line` changes in the raw object.
+The following damage-handler anchor stays at 1208.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

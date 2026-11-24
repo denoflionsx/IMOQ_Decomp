@@ -673,47 +673,93 @@ int ccBoss08_c::IsValidArea(float* p)
 
 }
 
+#line 1120
 void ccBoss08_c::OnThinkNeutral()
-{
-    ccBoss08KillerEye* eye;
-    int i;
-
+{ ccBoss08KillerEye* eye; int i;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
+
     ccSetDirc(&dirc[2], targetDirc, 0x100);
+
+
+
+
+
     if (m_stopTime > 0) {
         if (m_stopCounter++ <= m_stopTime) {
             return;
         }
-
         m_stopTime = 0;
     } else if (m_stopTime == -1) {
         return;
-    }
-    else if (m_stopTime == -2) {
+    } else if (m_stopTime == -2) {
+
         if (skillID) {
             return;
         }
-
         m_stopTime = 0;
-    } else if (m_stopTime == -3) {
-        // Wait while a living killer eye is acting
+
+    } else if (m_stopTime == -3) { // Wait while a living killer eye is acting
         eye = GetKillerEyeTbl();
         for (i = 0; i < 3; i++) {
-            if (!eye->CheckExit() && eye->CheckActNum()) {
+            if (!eye->CheckExit() && eye->CheckActNum())
                 return;
-            }
-
             eye++;
         }
     }
 
+
     targetChar = SelectTarget(0, 999999.0f);
-    if (ccCheckTarget(targetChar)) {
-        CalcTargetInfo();
-        ChangeNextPattern();
-        ccSetDirc(&dirc[2], targetDirc, 0x100);
-    }
+    if (!ccCheckTarget(targetChar)) return;
+
+
+    CalcTargetInfo();
+
+
+
+
+    ChangeNextPattern();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
 }
 
 #line 1208
