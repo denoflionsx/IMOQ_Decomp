@@ -6553,6 +6553,15 @@ function attributes remain exact, as do all five image hashes. Raw changes
 are confined to `.line` and normalized private numeric suffixes; the data
 audit passes.
 
+`ccPGuso::burpEff` keeps each growth-stage case label, two offset stores,
+scale assignment and break on one row. These remove eleven extra rows.
+Pair the `p` and `s` declarations without changing local order or scope;
+with recorded gaps, all 21 rows at lines 2431 through 2459 match retail.
+Preserve the separate vector-component rows, vector clears, matrix order,
+all stage constants, uninitialized out-of-range scale behavior and smoke
+arguments. All 30 compiler-only functions and function attributes remain
+exact, as do all five image hashes; only the raw `.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

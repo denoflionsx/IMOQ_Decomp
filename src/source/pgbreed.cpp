@@ -2254,40 +2254,22 @@ static void inuCheckNote(ccAnmNote* note)
     }
 }
 
+#line 2430
 void ccPGuso::burpEff()
 {
-    sceVu0FVECTOR p;
-    sceVu0FVECTOR s;
+    sceVu0FVECTOR p, s;
     sceVu0FVECTOR offset;
     sceVu0FMATRIX m;
     float burpSize;
-
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ(m, m, dirc[2]);
     ZERO_VECTOR(offset);
     switch (grow.level) {
-    case 0:
-        offset[1] = -50.0f;
-        offset[2] = 45.0f;
-        burpSize = 1.0f;
-        break;
-    case 1:
-        offset[1] = -80.0f;
-        offset[2] = 55.0f;
-        burpSize = 1.2f;
-        break;
-    case 2:
-        offset[1] = -80.0f;
-        offset[2] = 65.0f;
-        burpSize = 2.0f;
-        break;
-    case 3:
-        offset[1] = -100.0f;
-        offset[2] = 85.0f;
-        burpSize = 2.5f;
-        break;
+    case 0: offset[1] = -50.0f; offset[2] = 45.0f; burpSize = 1.0f; break;
+    case 1: offset[1] = -80.0f; offset[2] = 55.0f; burpSize = 1.2f; break;
+    case 2: offset[1] = -80.0f; offset[2] = 65.0f; burpSize = 2.0f; break;
+    case 3: offset[1] = -100.0f; offset[2] = 85.0f; burpSize = 2.5f; break;
     }
-
     sceVu0CopyVector(p, pos);
     sceVu0ApplyMatrix(offset, m, offset);
     p[0] += offset[0];
@@ -2299,8 +2281,12 @@ void ccPGuso::burpEff()
     s[2] = 0.5f;
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, burpSize, 5, 0x72, 0x200, 0x20);
+
+
+
 }
 
+#line 2475
 void ccPGuso::evoEff()
 {
     sceVu0FVECTOR p;
