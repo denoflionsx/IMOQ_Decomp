@@ -29,7 +29,9 @@
 #include "source/sndtbl.h"
 #include "source/town01.h"
 #include "source/voicetbl.h"
+#include "cslmidi.h"
 
+#line 33
 static int looptest;
 // Unused; retail's link dropped it
 static char wordsname[2][64];
@@ -1075,6 +1077,7 @@ void waterTest()
     }
 }
 
+#line 1557
 void tobjSeLoopStart(float*)
 {
     sceMSInHsMsg hsMsg;
@@ -1083,43 +1086,33 @@ void tobjSeLoopStart(float*)
     int id;
 
     if (!ccSnd->tobjFlag) {
+
         se = &seData[44];
+
+
         for (i = 0; i < 8; i++) {
             if (ccSnd->loopID[i] == -1) {
                 ccSnd->loopID[i] = i;
                 id = i;
                 break;
             }
-
-            if (i == 7) {
+            if (i == 7)
                 return;
-            }
         }
+
 
         sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8));
-        hsMsg.d[0] = 0xFD;
-        hsMsg.d[1] = 0x10;
-        hsMsg.d[2] = se->ch;
-        hsMsg.d[3] = se->note;
-        hsMsg.d[4] = id;
-        hsMsg.d[5] = 127;
-        hsMsg.d[6] = 0;
+
+        sceMSIn_MakeHsNoteOn(&hsMsg, se->ch, se->note, id, 127);
         sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
-        hsMsg.d[0] = 0xFD;
-        hsMsg.d[1] = 0;
-        hsMsg.d[2] = se->ch;
-        hsMsg.d[3] = se->note;
-        hsMsg.d[4] = id;
-        hsMsg.d[5] = 0;
-        hsMsg.d[6] = 0;
+        sceMSIn_MakeHsExpression(&hsMsg, se->ch, se->note, id, 0);
         sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
         looptest = id;
-        if (id > -1) {
-            ccSnd->tobjFlag = 1;
-        }
+        if (id > -1) { ccSnd->tobjFlag = 1; }
     }
 }
 
+#line 1582
 void tobjSeLoop(float* pos, float alpha)
 {
     sceMSInHsMsg hsMsg;

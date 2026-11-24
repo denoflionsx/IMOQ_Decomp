@@ -5995,6 +5995,19 @@ All 35 compiler-only functions and the function attributes remain exact, as do
 all five image hashes. Raw changes are confined to the line table and private
 literal numbers; the complete data audit passes.
 
+`tobjSeLoopStart` constructs its two seven-byte messages with the existing
+SDK `sceMSIn_MakeHsNoteOn` and `sceMSIn_MakeHsExpression` macros. Expanding
+their stores onto separate source lines adds twelve rows. The macros require
+the constants from [the reference SDK `cslmidi.h`](https://github.com/parappadev/parappa2/blob/main/include/rtl/common/cslmidi.h);
+`include/cslmidi.h` restores that constants subset without adding unused SDK
+types. Keep the final flag assignment on its success guard and the last-slot
+return unbraced so the loop-closing row lands on line 1577. Together these
+forms and recorded gaps reproduce all 19 rows at lines 1558 through 1589.
+Preserve message order, the original function-scope locals, eight-slot scan and
+exhaustion return. All 55 compiler-only functions and the function attributes
+remain exact, as do all five image hashes; raw changes are confined to debug
+sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
