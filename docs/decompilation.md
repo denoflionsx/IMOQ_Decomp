@@ -6243,6 +6243,15 @@ cancel and timed flashes, completion test and final thread deletion. All 31
 compiler-only functions and the function attributes remain exact, as do all
 five image hashes; raw changes are confined to debug sections.
 
+`ccOpening_Control::MoveCurNut` keeps the lower cursor clamp and both
+assignments on its guard line. The upper clamp retains a separate test row
+but pairs the cursor assignment and `SW` reset on the following line.
+These forms remove three extra rows and, with recorded gaps, reproduce all
+17 rows at lines 1326 through 1354. Preserve both input-repeat calls, cursor
+changes, inactivity resets, selection update and sound. All 31 compiler-only
+functions and the function attributes remain exact, as do all five image
+hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

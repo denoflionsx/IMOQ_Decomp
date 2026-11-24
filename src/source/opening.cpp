@@ -1164,8 +1164,10 @@ void ccOpening_Control::PlayNextData()
 
 }
 
+#line 1325
 void ccOpening_Control::MoveCurNut()
 {
+
     int SW = 0;
 
     if (CurRepeat(this, 0x1000)) {
@@ -1180,22 +1182,21 @@ void ccOpening_Control::MoveCurNut()
         m_DemoCount = 0;
     }
 
-    if (m_Nut_CurNo < 0) {
-        m_Nut_CurNo = 0;
-        SW = 0;
-    }
 
+
+
+    if (m_Nut_CurNo < 0) { m_Nut_CurNo = 0; SW = 0; }
     if (m_Nut_CurNo > m_Max_CurNO - 1) {
-        m_Nut_CurNo = m_Max_CurNO - 1;
-        SW = 0;
+        m_Nut_CurNo = m_Max_CurNO - 1; SW = 0;
     }
-
     if (SW) {
         SwitchCur(m_Nut_CurNo);
         ccSeOn(2);
     }
+
 }
 
+#line 1354
 void ccOpening_Control::SwitchCur(int cur)
 {
     switch (m_NowVol) {
