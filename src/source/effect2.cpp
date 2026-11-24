@@ -2817,47 +2817,71 @@ void ccSoilUpheavalMngrElement::_Level4()
 
 #line 5221
 // Rock pillar at slot s (1-16), four per ring
+#line 5286
 ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
 {
     ccEffectElement* eff;
     float d;
     float r;
     float sc;
-    sceVu0FVECTOR pp;
-    sceVu0FVECTOR rr;
+    sceVu0FVECTOR pp, rr;
     short pillarDegTbl[16] = { 0, -0x8000, 0x4000, -0x4000, 0x6000, -0x2000, 0x2000, -0x6000, -0x4000, 0x4000, 0, -0x8000, 0x2000, -0x6000, 0x6000, -0x2000 };
 
+
+
+
     eff = new ccSoilUpheavalElement(-1);
+
     if (eff) {
+
         eff->m_life = 80;
-        if (s < 5) {
-            r = 250.0f;
-            sc = 1.0f;
-        }
-        else if (s < 9) {
-            r = 300.0f;
-            sc = 2.0f;
-        }
-        else if (s < 13) {
-            r = 400.0f;
-            sc = 3.0f;
-        }
-        else {
-            r = 500.0f;
-            sc = 3.5f;
-        }
+
+
+        if (s < 5) { r = 250.0f; sc = 1.0f; }
+        else if (s < 9) { r = 300.0f; sc = 2.0f; }
+        else if (s < 13) { r = 400.0f; sc = 3.0f; }
+        else { r = 500.0f; sc = 3.5f; }
 
         d = DEG2RAD(pillarDegTbl[s - 1]);
+
         ccTransPosW2P(pp, m_sp);
         pp[0] += r * cosf(d);
         pp[1] += r * sinf(d);
         ccTransPosP2W(pp, pp);
         sceVu0CopyVector(eff->m_pos, pp);
         sceVu0CopyVector(eff->m_sp, pp);
+
+
         eff->m_scale[0] = eff->m_scale[1] = eff->m_scale[2] = sc;
+
+
         ZeroVector(rr);
         rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
         sceVu0CopyVector(eff->m_dirc, rr);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
             delete eff;
             eff = 0;
@@ -2867,6 +2891,7 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
     return eff;
 }
 
+#line 5272
 // Scatters explosions; level 1 puts one on the target
 ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
 {

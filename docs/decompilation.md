@@ -5830,6 +5830,17 @@ random scale and unused recorded `sc`. All 195 compiler-only functions and
 both function attribute records remain exact; raw changes are confined to
 debug sections.
 
+`ccSoilUpheavalMngrElement::_Entry` keeps both radius and scale assignments
+on each short guard line, including the fallback pair. Splitting them adds
+rows at `+0x88`, `+0x90`, `+0x98`, `+0xAC`, `+0xB4`, `+0xBC`, `+0xD0`,
+`+0xD8`, `+0xE0` and `+0xF0`. The four paired selections and recorded gaps
+reproduce the complete 26-row table at lines 5287 through 5357. Declare `pp`
+and `rr` together in their original order to leave the pillar-table initializer
+six lines after the opening brace. Keep the allocation guard, four parameter
+pairs, coordinate conversions, scale stores, facing and manager inlines unchanged.
+All 195 compiler-only functions and the function attributes remain exact;
+raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
