@@ -6593,6 +6593,16 @@ query, old-position copy and final counter increment. All 30 compiler-only
 functions and function attributes remain exact, as do all five image hashes;
 raw changes are confined to debug sections.
 
+`ccSetChibiGuso` keeps each spawn case's label, `setDog` call and break on
+one row, following the matched adult-check and effect switches. This removes
+eighteen extra rows. The area and town rejection returns use short guards;
+with recorded gaps, all 38 rows at lines 2051 through 2111 match retail.
+Preserve both local declarations, the three-type loop, town-specific adult
+IDs, growth/save accessors, complete-type early return, seven separate growth
+resets and four young-form IDs. All 30 compiler-only functions and function
+attributes remain exact, as do all five image hashes; only the raw `.line`
+section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
