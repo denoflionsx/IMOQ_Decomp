@@ -6117,6 +6117,16 @@ desktop's repeated stream-common registration. All 34 compiler-only functions
 and function attributes remain exact, as do all five image hashes. Only line
 tables change.
 
+`ccSprite::ccSprite` initializes its coordinate and size pairs with chained
+assignments: `cx = cy`, `dx = dy`, `sx = sy`, `su = sv` and `wu = wv`.
+Each retains the original right-field-then-left-field store order while
+removing one extra source row. The chains and recorded gaps reproduce the
+complete 22-row table at lines 82 through 114. Preserve the independent
+rotation reset, default texture width, eight-color chain, transparency and
+remaining pointer resets. All 14 compiler-only functions and the function
+attributes remain exact, as do all five image hashes; raw changes are confined
+to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

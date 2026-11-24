@@ -62,28 +62,35 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 80
 ccSprite::ccSprite()
 {
     flipFlag = 0;
     ctrl = 0;
     type = 0;
+
     packetNum = 0;
     packetMax = 0;
     packetSize = 0;
     packet = 0;
-    cy = 0.0f;
-    cx = 0.0f;
+
+    cx = cy = 0.0f;
     rot = 0.0f;
-    dy = 0.0f;
-    dx = 0.0f;
-    sy = 0.0f;
-    sx = 0.0f;
-    sv = 0;
-    su = 0;
-    wv = 0;
-    wu = 0;
+
+    dx = dy = 0.0f;
+    sx = sy = 0.0f;
+    su = sv = 0;
+    wu = wv = 0;
     wi = 1;
     color[0][0] = color[0][1] = color[1][0] = color[1][1] = color[2][0] = color[2][1] = color[3][0] = color[3][1] = 0x80 | ((ulong)0x80 << 32);
+
+
+
+
+
+
+
+
     transp = 1.0f;
     alphaBlendType = 0;
     layer = 0;
