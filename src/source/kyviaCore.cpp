@@ -651,35 +651,41 @@ void kyviaCore::Affect()
 }
 
 // Random angle around DiscPos; starts the aura
+#line 925
 void kyviaCore::StartInit()
 {
-    sceVu0FVECTOR InitPos;
-    sceVu0FMATRIX InitMat;
+    sceVu0FVECTOR InitPos; sceVu0FMATRIX InitMat;
     ccParticleGenerator* gp;
-
     sceVu0UnitMatrix(InitMat);
     ZERO_VECTOR(InitPos);
-    if (KyviaLV > 4) {
-        InitPos[1] = 500.0f;
-    }
-    else {
-        InitPos[1] = 5.0f;
-    }
+
+    if (KyviaLV > 4) { InitPos[1] = 500.0f; }
+    else { InitPos[1] = 5.0f; }
 
     sceVu0RotMatrixZ(InitMat, InitMat, ccRandF(3.1415927f));
     sceVu0ApplyMatrix(InitPos, InitMat, InitPos);
     sceVu0AddVector(pos, InitPos, DiscPos);
+
     OnDraw();
+
+
     gp = new ccParticleGenerator(CoreGenerator, CoreGeneratorForceField, 0, 0, 0);
-    gp->syncPosType = 0;
-    gp->syncPos = pos;
+    gp->SyncPos(pos);
+
     startParticleGenerator(gp);
+
+
     DeadFlg = 0;
+
     timeMode = 1;
+
+
     SetSpPoint();
+
     ConeVoiceCou = 0;
 }
 
+#line 833
 // Battle start: both auras, inactive paused; sets the damage threshold
 void kyviaCore::ActionStart()
 {

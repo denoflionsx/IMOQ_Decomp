@@ -6182,6 +6182,18 @@ but changes native code in both this function and its inlined
 `ccSetModelPacket` caller. Both trials are reverted; retain the original
 expression until its source structure is supported by stronger evidence.
 
+`kyviaCore::StartInit` follows its matched `ActionStart` sibling through
+the particle generator's existing `SyncPos(pos)` API. Its inline expansion
+keeps the sync-type bit reset and position-pointer store together, removing
+the row at `+0x120`. Short height-selection guards remove rows at `+0x3C`
+and `+0x44`. These forms and recorded gaps reproduce the complete 17-row
+table at lines 926 through 956. Preserve local names, types and order, random
+rotation, vector operations, virtual draw enable, generator allocation and
+startup, flag updates and special-point setup. All 46 compiler-only functions
+and the function attributes remain exact, as do all five image hashes. Raw
+changes are confined to debug sections and private literal numbers; the complete
+data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
