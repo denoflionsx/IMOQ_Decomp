@@ -1402,18 +1402,18 @@ void ccBoss02::Pattern02()
     }
 }
 
+#line 2127
 void ccBoss02::Pattern03(int time)
 {
     cou++;
-    if (m_bEraseTarget) {
-        OnBodyHit();
-        EntryCmndTarget();
-        EntryFlg = 0;
-    }
+    if (m_bEraseTarget) { OnBodyHit(); EntryCmndTarget(); EntryFlg = 0; }
 
     if (cou > time) {
         ResetData();
     }
+
+
+
 }
 
 #line 2190

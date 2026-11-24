@@ -6145,6 +6145,14 @@ positioned effect-draw API. All 158 compiler-only functions and the function
 attributes remain exact, as do all five image hashes. Raw changes are confined
 to debug sections and private literal numbers; the complete data audit passes.
 
+`ccBoss02::Pattern03` keeps its body-hit restoration, command-target entry
+and entry-flag reset on the erased-target guard line. Separate actions add
+rows at `+0x3C`, `+0x54` and `+0x60`. The short guard and recorded gaps
+reproduce the complete six-row table at lines 2128 through 2138. Preserve the
+virtual body-hit call, action order, counter increment and strictly-greater
+timeout. All 54 compiler-only functions and the function attributes remain
+exact, as do all five image hashes. Only the line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
