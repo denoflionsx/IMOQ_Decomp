@@ -5685,6 +5685,14 @@ table at lines 1423 through 1494. Preserve both stores and the existing
 conversion helper. All 56 compiler-only functions remain exact; only the raw
 object's line table changes.
 
+`ccPlayer::CheckNote` uses short guards for note sounds and attack smoke.
+Separate action lines add rows at `+0x200` and `+0x220`. The damage fallback
+shares its `else` with the preceding closing brace, keeping the branch and
+fallback call on consecutive source lines. Those layouts and the recorded
+gaps reproduce the complete fourteen-row table at lines 3667 through 3723.
+Keep the target checks, distance inline and damage calls unchanged. All 34
+compiler-only functions remain exact; only the raw object's line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

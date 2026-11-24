@@ -2344,39 +2344,63 @@ void ccPlayer::ResultOfConditions()
         inactiveSW = 0;
 }
 
+#line 3666
 void ccPlayer::CheckNote(ccAnmNote* note)
 {
+
+
     switch (note->event) {
+
+
+
+
+
+
     case 0x8001:
     case 0x8002:
     case 0x8003:
     case 0x8004:
         break;
+
+
+
+
+
+
     case 0x8005:
         if (ccCheckTarget(targetChar)) {
             if (!targetChar->condition.dead && targetChar->HP) {
+
+
                 SetTargetDist();
+
+
                 if ((float)distTg <= 450.0f) {
+
                     targetChar->EntryAffect(this, 1, CalcBattleDamage(targetChar, skillID, 1.0f, -1), skillID, 0);
-                }
-                else {
+
+
+                } else {
                     targetChar->EntryAffect(this, 1, -1, skillID, 0);
                 }
             }
         }
         break;
+
+
+
     case 1:
     case 2:
-        if (dispSW) {
-            ccSeSetParamSPC(note->param, this);
-        }
+        if (dispSW) { ccSeSetParamSPC(note->param, this); }
 
-        if (actNum == 5) {
-            ccEffPawSmoke(this, speed);
-        }
+
+        if (actNum == 5) { ccEffPawSmoke(this, speed); }
         break;
+
+
     case 3:
         break;
+
     }
 }
 
