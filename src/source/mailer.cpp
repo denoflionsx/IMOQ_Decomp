@@ -437,12 +437,14 @@ void MailList_control::SetResPhot()
 
 }
 
+#line 467
 void MailList_control::Resetmail()
 {
     MailMode = 0;
     PreResMode = 16;
     ResMode = 8;
     ResubMode = 8;
+
     reflg = 0;
     mailNO = 0;
     pushflg = 0;
@@ -458,23 +460,26 @@ void MailList_control::Resetmail()
     MinMax = 0;
     alpha = 0;
     if (mailnumber) {
+
+
+
+
+
         delete[] kanji;
         kanji = 0;
     }
 
+
     delete Mailview;
     Mailview = 0;
-    if (OldPhot) {
-        delete OldPhot;
-        OldPhot = 0;
-    }
 
-    if (NowPhot) {
-        delete NowPhot;
-        NowPhot = 0;
-    }
+
+
+    if (OldPhot) { delete OldPhot; OldPhot = 0; }
+    if (NowPhot) { delete NowPhot; NowPhot = 0; }
 }
 
+#line 501
 int MailList_control::AddMailList()
 {
     int Flg;

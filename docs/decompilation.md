@@ -5880,6 +5880,16 @@ and recorded gaps reproduce the complete nine-row table at lines 312 through
 null checks and member order unchanged. All 22 compiler-only functions and
 the function attributes remain exact; raw changes are confined to debug sections.
 
+`MailList_control::Resetmail` uses one-line delete/reset guards for `OldPhot`
+and `NowPhot`, following the matched photo helpers. Separate actions add rows
+at `+0xA4`, `+0xB0`, `+0xC0` and `+0xCC`. The short photo guards and recorded
+reset-statement gaps reproduce the complete 28-row table at lines 468 through
+506. Keep the `mailnumber`-guarded Kanji deletion and unconditional `Mailview`
+deletion/reset on separate lines: retail records those actions separately.
+All initial values, reset order and ownership checks remain unchanged. All 35
+compiler-only functions and the function attributes remain exact; raw changes
+are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
