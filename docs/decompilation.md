@@ -5575,6 +5575,13 @@ The complete fourteen-row table matches retail at lines 3839 through 3846.
 All 158 compiler-only functions in `libcc3d.cpp` remain exact, and only the
 raw object's line table changes.
 
+`WORLD_MAN::GoField` writes the event-area choice as a short guarded call
+and a short fallback on consecutive lines. Separate body and closing-brace
+lines add rows at `+0x84` and `+0x94`. The outer field-type `else` shares
+the closing brace's line. With the recorded statement gaps, all eleven rows
+match byte for byte at lines 1364 through 1381. All 74 compiler-only functions
+remain exact, and raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

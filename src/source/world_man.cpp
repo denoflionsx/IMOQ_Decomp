@@ -1373,25 +1373,24 @@ void WORLD_MAN::Enter(float* pos)
     }
 }
 
+#line 1363
 void WORLD_MAN::GoField()
 {
+
     switch (flag) {
     case 2:
         if (fieldtype == 4) {
             if (game->GetDungeon() == 1) {
+
                 entryFlag[game->GetDungeon() + 1] = 0;
                 game->ChangeScene(2, -2, -2, 0, 0, GetLastRoom());
             }
-        }
-        else {
-            if (eventAreaNumber) {
-                game->ChangeArea(1, eventAreaNumber);
-            }
-            else {
-                game->ChangeArea(1, 0);
-            }
+        } else {
+            if (eventAreaNumber) { game->ChangeArea(1, eventAreaNumber); }
+            else { game->ChangeArea(1, 0); }
         }
         break;
+
     }
 }
 
