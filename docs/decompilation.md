@@ -6633,6 +6633,16 @@ four initial registrations and each town's final NPC. All 30 compiler-only
 functions and function attributes remain exact, as do all five image hashes;
 raw changes are confined to debug sections.
 
+`ccPGuso::ccPGuso` keeps each growth-scale and town/disc case's label,
+assignment and break on one row, removing six extra rows. The three fallback
+`else` clauses share their preceding brace lines. With recorded gaps, all
+84 rows at lines 535 through 667 match retail. Preserve both locals, base
+construction, entry copy, affect callbacks, collision setup, growth copy,
+resource allocations, animation note callbacks, marker setup, chained action
+stores, trait differences and destruction callback. All 30 compiler-only
+functions and function attributes remain exact, as do all five image hashes;
+raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -368,88 +368,115 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
 }
 
 // Adults (0x91-0x99) start idle; chicks wander between markers
+#line 534
 ccPGuso::ccPGuso(ccEntry* ent)
 {
     ccEntryParam* lep;
     ccDummyPosChunk* dmy;
 
+
+
+
+
+
+
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
+
+
+
     sceVu0CopyVector(pos, lep->pos);
     sceVu0CopyVector(dirc, lep->dirc);
+
+
+
+
     inuID = lep->id;
+
     if (inuID > 0x99) {
         affectFunc = dogAction;
-    }
-    else {
+    } else {
         affectFunc = dogAction2;
     }
 
+
     SetBaseParam(ccGetNpcParam(inuID));
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 65.0f;
     bodyHit.height = 60.0f;
     bodyHit.type = 2;
+
     bodyHit.HitEnable();
+
+
     gSaveParam = GrowthOf(game->town);
     grow = *gSaveParam;
+
+
     if (inuID > 0x99) {
         anmTbl = pgAnmPtr[grow.level];
-    }
-    else {
+    } else {
         anmTbl = pgAnmPtrAdult[(unsigned int)(inuID - 0x91)];
     }
 
+
     ccsc = ent->ccsc;
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+
     ccscB = ccStream::GetCCSAdrs("cdogbodb");
     clumpB = new ccClump((ccClumpChunk*)ccscB->GetChunkAdrsF("CMP_trall", 0));
+
+
+
     anmNum = 0;
+
     anm = new ccAnm;
     anmB = new ccAnm;
+
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[anmNum], 0), 0);
     NoteFunc(anm) = inuCheckNote;
     anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(pgAnmTblB[anmNum], 0), 0);
     NoteFunc(anmB) = inuCheckNote;
+
     actChange = -1;
     actProcess = 0;
     bodyHitFlag = 0;
     bodyHitCnt = 0;
     actCnt = 0;
+
     if (inuID > 0x99) {
+
         markPos = markPosTbl[(game->town - 1) * 2];
         markPosRes = markPos;
         markPos++;
+
         dmy = GetMarker(*markPos);
         sceVu0CopyVector(nextPos, dmy->pos);
         dirc[2] = ccGetDirc(pos, nextPos);
         actNum = actNumOld = 3;
         switch (grow.level) {
-        case 0:
-            pgScale = 1.0f;
-            break;
-        case 1:
-            pgScale = 1.5f;
-            break;
-        case 2:
-            pgScale = 1.0f;
-            break;
-        case 3:
-            pgScale = 1.2f;
-            break;
+        case 0: pgScale = 1.0f; break;
+        case 1: pgScale = 1.5f; break;
+        case 2: pgScale = 1.0f; break;
+        case 3: pgScale = 1.2f; break;
         }
-    }
-    else {
+
+    } else {
         actNum = actNumOld = 9;
         pgScale = 1.0f;
     }
-
     camFlag = 0;
     delFlag = 0;
+
+
     scale[0] = pgScale;
     scale[1] = pgScale;
     scale[2] = pgScale;
     scale[3] = 1.0f;
+
+
     growthNum = 0;
     msgNum = 0;
     adultType = -1;
@@ -460,18 +487,10 @@ ccPGuso::ccPGuso(ccEntry* ent)
     chatFlag = 0;
     foodMode = 0;
     switch (game->town) {
-    case 1:
-        discNum = 0;
-        break;
-    case 2:
-        discNum = 1;
-        break;
-    case 3:
-        discNum = 2;
-        break;
-    case 4:
-        discNum = 3;
-        break;
+    case 1: discNum = 0; break;
+    case 2: discNum = 1; break;
+    case 3: discNum = 2; break;
+    case 4: discNum = 3; break;
     }
 
     selFood = 0;
