@@ -5669,6 +5669,14 @@ are confined to debug sections.
 The type-entry order LCS count falls by one; all other aggregate debug metrics
 remain unchanged.
 
+`FOBJECT2::SetPosition2` uses the matched `FOBJECT` sibling's clump-creation
+layout: the `else` and creation share the animation branch's closing-brace
+line. A separate creation line adds a row at `+0xD4`. The two coordinate
+temporaries share a declaration line, preserving their order and fitting the
+gap before the flag reset. The complete 21-row table matches byte for byte
+at lines 173 through 200. All 13 compiler-only functions remain exact; only
+the raw object's line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

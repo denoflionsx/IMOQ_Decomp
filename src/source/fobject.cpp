@@ -182,28 +182,27 @@ FOBJECT2::~FOBJECT2()
     if (anm) delete anm;
 }
 
+#line 172
 void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname)
 {
-    float xpos;
-    float ypos;
+    float xpos, ypos;
     int j;
     int i;
-
     flag = 0;
+
     if (anmname) {
         anm = new ccAnm;
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(anmname, 0), 0);
         anm->AnimateForward();
-    }
-    else {
-        clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
-    }
+    } else clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
 
     xpos = 1200.0f * x + 1200.0f * w / 2.0f;
     ypos = 1200.0f * y + 1200.0f * h / 2.0f;
+
     wp[0] = xpos;
     wp[1] = ypos;
     wp[3] = 1.0f;
+
     for (j = y; j < h + y; j++) {
         for (i = x; i < w + x; i++) {
             f->check[i][j] = 1;
@@ -214,6 +213,7 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
     my = (int)(ypos / 600.0f);
 }
 
+#line 205
 void FOBJECT2::Draw()
 {
     struct S {
