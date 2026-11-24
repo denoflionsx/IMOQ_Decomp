@@ -7232,8 +7232,18 @@ on their guard rows, removing six extra rows. All 50 rows reproduce retail
 lines 2373–2448 byte for byte. Preserve the four vectors, matrix, radius and
 height tables, both scoped loop indices and final root index; keep all
 separate component stores, transforms and the copy before the third ring.
-Only debug sections change in the raw object. The following reflection-setup
-comment retains its original line 2358 through a forward anchor.
+Only debug sections change in the raw object.
+
+`ccBoss08_c::SetupRefrectLaserPos` keeps all seven angle-wrap corrections
+on their guard rows, following the matched tera-laser setup. This removes
+nine extra rows; all 61 rows reproduce retail lines 2451–2542 byte for byte.
+Preserve the saved-position loop, three ring loops and their index scopes,
+radius/height tables, `BR` reuse, additional Z rotation and third-ring copy.
+Only debug sections change in the raw object. Type-entry, full-definition
+and variable-owned type subsequence counts each decrease by one; declaration
+mappings, definitions and exact-position counts remain unchanged. Replace
+the old comment anchor with 2449 before the comment; the reset handler stays
+anchored at 2544.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
