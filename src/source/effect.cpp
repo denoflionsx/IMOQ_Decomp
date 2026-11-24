@@ -4386,17 +4386,16 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
     return eff1;
 }
 
+#line 6379
 ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
 {
     ccParticleGenerator* gp;
     ccEffect* eff;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
-    int rn;
-    int i;
-    int ts;
-    int tf;
+    int rn, i, ts, tf;
     float x;
+
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -4405,12 +4404,16 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
         a[2] = DEG2RAD((rn & 0xF00) + 0x1000);
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, a);
+
+
         ClearVector(a);
         a[1] = -1.0f;
         sceVu0ApplyMatrix(a, m, a);
+
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, r);
         sceVu0ApplyMatrix(a, m, a);
+
         eff = effc->NewEffect((rn & 0xF) % 3 + 9, 0);
         if (eff) {
             eff->lifeTime = 90;
@@ -4420,10 +4423,11 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
-            tf = -1;
-            switch (c) {
+
+            tf = -1; switch (c) {
             case 0:
                 ts = 0xBD;
+
                 break;
             case -1:
             default:
@@ -4432,21 +4436,34 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
                 break;
             }
 
+
+
             static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
+
+
+
+
             gp = new ccParticleGenerator(&particleGeneratorTbl[ts], 0, 0, 0, 0);
+
             gp->SyncPos(eff->pos);
             startParticleGenerator(gp);
+
+
             if (tf > 0) {
+
                 gp = new ccParticleGenerator(&particleGeneratorTbl[tf], 0, 0, 0, 0);
+
                 gp->SyncPos(eff->pos);
                 startParticleGenerator(gp);
             }
         }
+
     }
 
     return eff;
 }
 
+#line 6402
 ccEffect* effLevelUp(ccChar* t)
 {
     ccEffect* eff;

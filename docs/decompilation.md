@@ -6844,6 +6844,13 @@ local order, temporary-clear loop and effect-type allocation switch.
 All 50 rows reproduce retail lines 1793–1873 byte for byte, preserving
 native code, data, relocations and local records.
 
+`effSmokeRock` keeps the fallback particle initialization and dispatch
+on one row, `tf = -1; switch (c) {`, removing `+0x21C`. Group the four
+integer declarations in their original order to fit the first-loop gap.
+Preserve the particle-ID choices, random sequence, vector/matrix helpers,
+`NewEffect`, `SyncPos`, and both generator paths. All 42 rows reproduce
+retail lines 6380–6453 byte for byte; only `.line` changes in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
