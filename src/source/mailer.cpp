@@ -953,47 +953,57 @@ void MailList_control::ReplyMailDel(ccMailData* mail)
     preMode = 5;
 }
 
+#line 1221
 void MailList_control::SubReplyMail(ccMailData* Mail)
 {
-    int n;
-    int point;
-    int remitpos;
-    int breakRemit;
-    int Resflg;
-
-    remitpos = point = n = 0; // UNUSED: for DWARF
+    int n; int point;
+    int remitpos; int breakRemit;
+    int Resflg; remitpos = point = n = 0; // UNUSED: for DWARF
     Resflg = -1;
+
     switch (ResubMode) {
+
+
+
     case 8:
         MoveLine(RePos, Mail->line);
+
+
     case 9:
         damyflg = 1;
-        if (ResubMode == 9) {
-            Resflg = ResWindow_Control(Mail);
-        }
 
-        if (Resflg == 1 || Resflg == 0) {
-            ResubMode = 13;
-        }
+        if (ResubMode == 9) { Resflg = ResWindow_Control(Mail); }
+        if (Resflg == 1 || Resflg == 0) { ResubMode = 13; }
 
-        if (Resflg == 2) {
-            ResubMode = 8;
-        }
+        if (Resflg == 2) { ResubMode = 8; }
 
-        if (Resflg == 5) {
-            preMode = 7;
-        }
+
+        if (Resflg == 5) { preMode = 7; }
+
+
+
 
         breakRemit = RePos;
+
         SetLength(RePos, breakRemit, Mail);
+
         WriteMail(RePos, Mail);
-        if (ResubMode == 8 && (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) && dtMenu->CheckMenuType() == -1 && Resflg != 2) {
-            ccSeOn(4);
-            ResubMode = 9;
+
+
+
+        if (ResubMode == 8 && (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) && dtMenu->CheckMenuType() == -1) {
+            if (Resflg != 2) {
+                ccSeOn(4);
+                ResubMode = 9;
+            }
         }
         break;
+
+
+
     case 13:
         Resflg = ResWindow_Control(Mail);
+
         if (damyflg == 1) {
             SetLength(RePos, 0, Mail);
             damyflg = 0;
@@ -1002,23 +1012,25 @@ void MailList_control::SubReplyMail(ccMailData* Mail)
         if (Resflg == 2) {
             ResubMode = 9;
         }
+
+
         else if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
             ResubMode = 14;
         }
+
         break;
+
+
     case 14:
         Resflg = ResWindow_Control(Mail);
-        if (Resflg == 1) {
-            ResubMode = 13;
-        }
+        if (Resflg == 1) { ResubMode = 13; }
+        if (Resflg == 3) { preMode = 7; }
 
-        if (Resflg == 3) {
-            preMode = 7;
-        }
         break;
     }
 }
 
+#line 1283
 int MailList_control::ResWindow_Control(ccMailData* mail)
 {
     int endflg;

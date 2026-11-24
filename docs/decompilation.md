@@ -6281,6 +6281,16 @@ selection and insertion order. All 35 compiler-only functions and the function
 attributes remain exact, as do all five image hashes; raw changes are confined
 to debug sections.
 
+`MailList_control::SubReplyMail` nests `Resflg != 2` after the existing
+state, pad and menu checks. Its comparison owns the missing row at `+0x164`.
+Six short state guards remove the six extra assignment/call rows. Preserve
+the case-13 redraw block and its separate else-if path, switch fallthrough,
+all recorded locals and the unused initializer. With recorded gaps, all 31
+rows at lines 1222 through 1295 match retail. All 35 compiler-only functions
+and the function attributes remain exact, as do all five image hashes.
+Raw changes are confined to debug sections and normalized private numeric
+suffixes; the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
