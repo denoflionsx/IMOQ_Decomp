@@ -5773,6 +5773,16 @@ constructor chain unchanged. All 195 compiler-only functions and the function
 attributes remain exact. Raw changes are confined to debug sections and private
 literal numbers; the complete data audit passes.
 
+`ccFireSummonElement::Main` keeps `elements++` at the end of the loop body
+and `i++` in the `for` clause. Combining them in the clause omits the retail
+index-increment row at `+0x12C`. Its camera-range guard, noise call and shake
+call share one line, removing extra rows at `+0x98`, `+0xAC` and `+0xC4`.
+The recorded gaps and unbraced final flag guard reproduce the complete 22-row
+table at lines 5429 through 5455. Keep the interval pre-decrement, first-element
+damage guard and existing `SkillDamage` inline unchanged. All 195 compiler-only
+functions and the function attributes remain exact; raw changes are confined
+to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

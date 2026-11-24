@@ -2801,40 +2801,37 @@ ccFireSummonElement::~ccFireSummonElement()
         delete[] m_elements;
 }
 
+#line 5428
 void ccFireSummonElement::Main()
 {
     ELEMENT_T* elements = m_elements;
     int allEnd = 1;
     int i;
-
-    for (i = 0; i < m_elmNum; elements++, i++) {
+    for (i = 0; i < m_elmNum; i++) {
         if (!elements->elm->m_delFlag) {
             if (--elements->interval <= 0) {
                 if (elements->interval == 0) {
                     ccElementShock(elements->elm->m_pos, 0x10);
                     ccSeOn3D(0x23, elements->elm->m_pos);
-                    if (checkCameraShakeRange(m_tPos)) {
-                        ccMenu->menuNoiz->SetNoizBs(20);
-                        cameraShake(2, 2, 20, 2);
-                    }
+                    if (checkCameraShakeRange(m_tPos)) { ccMenu->menuNoiz->SetNoizBs(20); cameraShake(2, 2, 20, 2); }
+
 
                     if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
                         SkillDamage(m_skillPtr);
                     }
                 }
-
                 elements->elm->Main();
             }
-
             allEnd = 0;
         }
+        elements++;
     }
 
-    if (allEnd) {
+    if (allEnd)
         m_delFlag = 1;
-    }
 }
 
+#line 5368
 // Level 3: one ice fall; level 4: scattered bubbles
 ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
 {
