@@ -6223,6 +6223,16 @@ greater-or-equal guard, both vector insertions and index increment. All 22
 compiler-only functions and the function attributes remain exact, as do all
 five image hashes; raw changes are confined to debug sections.
 
+`ccOpening_Control::PlayBootMemCard` keeps state/error assignments and
+boot-animation deletion/reset on their short guard lines. Assign the
+`AnimateForward` result to recorded `checkSW` in its completion guard, with
+the state increment on that line. These forms remove nine extra rows and,
+with recorded gaps, reproduce all 26 rows at lines 1083 through 1128.
+Preserve the zero initializer needed by the inlined animation path, independent
+result tests, state transitions, animation/draw order and completion returns.
+All 31 compiler-only functions and the function attributes remain exact, as do
+all five image hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

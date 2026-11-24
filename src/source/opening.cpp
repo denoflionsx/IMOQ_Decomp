@@ -941,50 +941,45 @@ void ccOpening_Control::PlayOpeningStream()
     ccDeleteThread(tsmStrm);
 }
 
+#line 1082
 int ccOpening_Control::PlayBootMemCard()
 {
     int checkSW = 0;
 
     switch (m_BootAct) {
+
     case 0:
         SetBootMemCard();
         m_BootAct++;
         break;
+
     case 1:
         checkSW = m_APP_BootMem->Main_Control();
-        if (checkSW == 1) {
-            m_BootAct = 3;
-            m_ErrFlg = 1;
-        }
+        if (checkSW == 1) { m_BootAct = 3; m_ErrFlg = 1; }
+        if (checkSW == 2) { m_BootAct++; m_ErrFlg = 2; }
+        if (checkSW == 0) { m_ErrFlg = 0; }
 
-        if (checkSW == 2) {
-            m_BootAct++;
-            m_ErrFlg = 2;
-        }
-
-        if (checkSW == 0) {
-            m_ErrFlg = 0;
-        }
         break;
+
+
     case 2:
-        checkSW = m_A_BACK[3].AnimateForward();
-        if (checkSW) {
-            m_BootAct++;
-        }
-        break;
-    case 3:
-        if (m_A_BOOT) {
-            delete m_A_BOOT;
-            m_A_BOOT = 0;
-        }
+        if ((checkSW = m_A_BACK[3].AnimateForward())) { m_BootAct++; }
 
+        break;
+
+    case 3:
+        if (m_A_BOOT) { delete m_A_BOOT; m_A_BOOT = 0; }
         return 1;
     }
 
+
     if (m_ErrFlg == 0 || m_ErrFlg == 2) {
+
         m_A_BACK[0].AnimateForward();
         m_A_BACK[1].AnimateForward();
         m_A_BACK[2].AnimateForward();
+
+
         m_A_BACK[0].Draw();
         m_A_BACK[1].Draw();
         m_A_BACK[2].Draw();
