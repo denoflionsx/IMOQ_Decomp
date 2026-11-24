@@ -857,70 +857,104 @@ static ccClutChunk* FindEffectClut(ccStream* stream, const char (&name)[32])
     return static_cast<ccClutChunk*>(stream->GetChunkAdrsF(name, 0));
 }
 
+#line 1839
 ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
     char* CMPSTR;
 
+
+
+
+
     t = 0.0f;
     EnyFlg = 0;
     NO = ModelFlg;
+
     m_cbFunc = func;
+
     EffEobj = 0;
     EffAnm = 0;
     EffAnm2 = 0;
     Transparency = 1.0f;
+
     bossCam = Cam;
+
     ClearVector(Scale);
     ClearVector(Rot);
+
+
+
     sceVu0CopyVector(Vec1, vec[0]);
     sceVu0CopyVector(Vec2, vec[1]);
     sceVu0CopyVector(Vec3, vec[2]);
     sceVu0CopyVector(Vec4, vec[3]);
+
     CMPSTR = "CMP_x202a";
+
+
     Effccsc = ccStream::GetCCSAdrs("particle");
     EffCmp = new ccClump(Effccsc, CMPSTR);
+
     char* nameTbl[4] = { "OBJ_x048", "OBJ_x049", "OBJ_x050", "OBJ_x051" };
+
+
+
+
+
+
     char* cltTbl[4] = { "CLT_x048", "CLT_x049", "CLT_x050", "CLT_x051" };
     char buff[32];
     ccClutChunk* clut;
     ccObj* obj;
     int i;
 
+
+
     if (NO == 1) {
+
         EffAnm2 = new ccAnm;
         EffAnm2->SetAnm(Effccsc, "ANM_x305", 0);
+
+
+
         for (i = 0; i < 4; i++) {
             obj = (ccObj*)GetSubst(EffAnm2, nameTbl[i]);
             strcpy(buff, cltTbl[i]);
             strcat(buff, "c1");
             clut = FindEffectClut(Effccsc, buff);
             obj->Duplicate(0x2000);
-            if (obj->model) {
-                obj->model->ChangeClut(clut, static_cast<ccClutChunk*>(0));
-            }
+            if (obj->model) obj->model->ChangeClut(clut, static_cast<ccClutChunk*>(0));
         }
 
         Effccsc = ccStream::GetCCSAdrs("xeffect");
+
+
         EffAnm = new ccAnm;
         EffAnm->SetAnm(Effccsc, "ANM_ex31lhit", 0);
     }
-
     m_bEnabled = 1;
+
     sceVu0CopyVector(Pos, Vec1);
+
+
+
     Pgp = new ccParticleGenerator(&MissileSmokeGenerator[0], &MissileSmokeForceField[0], 0, 0, 0);
     Pgp->SyncPos(Pos);
     SetSyncRot(Pgp, Rot);
-    if (Pgp) {
-        Pgp->distSW = 0;
-    }
+    if (Pgp) Pgp->distSW = 0;
 
     startParticleGenerator(Pgp);
+
+
     ClearVector(QuakeVector);
+
     QuakeVector[0] = 10.0f;
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
+
 }
 
+#line 1913
 void ccBossEffIceMissile::Draw()
 {
     sceVu0FVECTOR PosP;

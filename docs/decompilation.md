@@ -6911,6 +6911,15 @@ retail spacing. Preserve all seven locals in order, every effect/scale
 choice, `TexOf`, fog selection and `SetOffset`. All 34 rows reproduce retail
 lines 10380–10481 byte for byte; only `.line` changes in the raw object.
 
+`ccBossEffIceMissile` construction keeps the model palette call and
+particle-distance write with their null guards, following its matched
+resource-delete guards. These remove two extra rows while preserving the
+palette loop, stream/animation allocation order, synchronization helpers,
+quake vector and all local declarations. All 47 rows reproduce retail
+lines 1840–1933 byte for byte; native code, data, relocations and function
+records remain unchanged. The full-definition type subsequence loses one entry,
+while both type-position counts gain one; declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
