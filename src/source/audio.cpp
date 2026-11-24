@@ -181,37 +181,18 @@ Audio_control::Audio_control()
     ResetData();
 }
 
+#line 205
 Audio_control::~Audio_control()
 {
-    if (kanji) {
-        delete[] kanji;
-        kanji = 0;
-    }
 
-    if (Strkanji) {
-        delete[] Strkanji;
-        Strkanji = 0;
-    }
 
-    if (Infokanji) {
-        delete[] Infokanji;
-        Infokanji = 0;
-    }
 
-    if (mask) {
-        delete mask;
-        mask = 0;
-    }
-
-    if (scrmask) {
-        delete scrmask;
-        scrmask = 0;
-    }
-
-    if (ScrLayer) {
-        delete ScrLayer;
-        ScrLayer = 0;
-    }
+    if (kanji) { delete[] kanji; kanji = 0; }
+    if (Strkanji) { delete[] Strkanji; Strkanji = 0; }
+    if (Infokanji) { delete[] Infokanji; Infokanji = 0; }
+    if (mask) { delete mask; mask = 0; }
+    if (scrmask) { delete scrmask; scrmask = 0; }
+    if (ScrLayer) { delete ScrLayer; ScrLayer = 0; }
 }
 
 #line 222

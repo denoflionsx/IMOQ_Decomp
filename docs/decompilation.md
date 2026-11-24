@@ -5955,6 +5955,16 @@ and the function attributes remain exact, as do all five image hashes. Raw
 changes are confined to the line table and private literal numbers; the complete
 data audit passes.
 
+`Audio_control::~Audio_control` uses the same short guarded delete/reset
+pairs as its matched `DelData` sibling, in the destructor's own field order.
+Keeping the final guard immediately before the closing brace also attributes
+the automatic vector destruction correctly, without an extra row at `+0xD4`.
+The complete eight-row table matches at lines 206 through 216. Preserve array
+deletion for the three kanji buffers, scalar deletion for the masks and layer,
+and automatic destruction of all three vector members. All 22 compiler-only
+functions and the function attributes remain exact, as do all five image
+hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
