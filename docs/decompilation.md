@@ -6028,6 +6028,17 @@ and table-pointer locals, and the original unguarded index accesses. All 55
 compiler-only functions and the function attributes remain exact, as do all
 five image hashes; raw changes are confined to debug sections.
 
+`ccSeOn3DNote` follows its matched `ccSeOn3D` sibling with SDK pre-panpot,
+pre-pitch-bend and note-on constructors. Keep the explicit note argument in
+the last constructor and preserve its range check before calculating velocity.
+The short note-range and velocity-cap guards remove rows at `+0x5C` and
+`+0x88`; the message constructors remove fourteen expanded-store rows. Those
+forms and recorded gaps reproduce all 17 rows at lines 561 through 593.
+Preserve the recorded local order, negative-velocity return, packed pan and
+rear-source pitch range. All 55 compiler-only functions and the function
+attributes remain exact, as do all five image hashes; raw changes are confined
+to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
