@@ -5755,6 +5755,15 @@ Keep `DAMAGE` after the element loop, the existing `GetCreator` inline, and
 the particle force-field post-increment. All 195 compiler-only functions and
 the function attributes remain exact; raw changes are confined to debug sections.
 
+`ccFallElement::Shock` keeps each attribute assignment and its switch-arm
+`break` on one source line. Separate breaks add rows at `+0xB0`, `+0xBC`,
+`+0xC8`, `+0xD4` and `+0xE0`. The six consecutive arms and recorded gaps
+reproduce the complete 25-row table at lines 2666 through 2759. Declare the
+two vectors together, preserving their order before `attr`; keep the absence
+of a default arm, vector clears, camera guard and sound logic unchanged. All 195
+compiler-only functions and the function attributes remain exact; raw changes
+are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
