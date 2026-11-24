@@ -7068,6 +7068,15 @@ tracking and both blur calls. All 40 rows reproduce retail lines
 1662–1770 byte for byte; native code, data, relocations and function
 records remain unchanged.
 
+`ccBoss08_b::OnThinkSetupBarrier` pairs each camera-position copy
+with its height adjustment and keeps the optional camera-mode call with
+its guard, following the matched StarDust setup. These remove three extra
+rows. The 30-frame wait keeps `break` on its guard row so the next layer
+switch follows immediately. Preserve the barrier effect, parameter/base
+copy, completion checks, player lock and camera/layer sequence. All 32 rows
+reproduce retail lines 2261–2327 byte for byte; only `.line` changes in the
+raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
