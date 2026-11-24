@@ -5537,17 +5537,17 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
     return eff;
 }
 
+#line 7884
 ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
 {
     ccEffect* eff;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
-    int rn;
-    int i;
+    int rn, i;
     float x;
-    int p1;
-    int p2 = -1;
-    int p3 = -1;
+    int p1; int p2 = -1; int p3 = -1;
+
+
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -5556,31 +5556,38 @@ ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
         a[2] = DEG2RAD(0x1800 - (rn & 0xFC0));
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, a);
+
         ClearVector(a);
         a[1] = -1.0f;
         sceVu0ApplyMatrix(a, m, a);
+
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, r);
         sceVu0ApplyMatrix(a, m, a);
+
         switch (atr) {
         case 0:
             p1 = 0x34;
             p2 = 0x79;
             p3 = 0x76;
             break;
+
         case 1:
             p1 = 0x35;
             break;
+
         case 2:
             p1 = 0x36;
             p2 = 0x77;
             p3 = 0x76;
             break;
+
         case 3:
             p1 = 0x37;
             p2 = 0x78;
             p3 = 0x76;
             break;
+
         }
 
         eff = effc->NewEffect(p1, 0);
@@ -5588,9 +5595,7 @@ ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
             sceVu0CopyVector(eff->pos, p);
             eff->lifeTime = 25;
             static_cast<ccEff*>(eff->effPtr)->patNum = (rand() >> 3) % 4;
-            if (p2 != -1) {
-                static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
-            }
+            if (p2 != -1) static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);

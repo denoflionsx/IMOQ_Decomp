@@ -6851,6 +6851,13 @@ Preserve the particle-ID choices, random sequence, vector/matrix helpers,
 `NewEffect`, `SyncPos`, and both generator paths. All 42 rows reproduce
 retail lines 6380–6453 byte for byte; only `.line` changes in the raw object.
 
+`effUpheavalFlash` keeps its palette sentinel initializers on one row
+and the optional palette replacement with its guard, removing `+0x48` and
+`+0x268`. Group `rn, i` and the `p1`/`p2`/`p3` declarations while retaining
+all locals' order and scope. Preserve both `-1` initializers, every attribute
+palette choice, the random sequence and movement setup. All 48 rows reproduce
+retail lines 7885–7952 byte for byte; only `.line` changes in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
