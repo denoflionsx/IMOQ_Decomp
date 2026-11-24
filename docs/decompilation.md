@@ -6689,6 +6689,17 @@ Retain its `gameStart` gate and all three stage branches. All 32 compiler-only
 functions and function attributes remain exact, as do all five image hashes;
 raw changes are confined to debug sections.
 
+`ccEntryCtrl::entryEnemyObject` separates the parameter gate from its
+nested random test, recovering `+0x28`, and chains all four parameter sentinel
+assignments as in the matched `entryCircleObject` sibling. The right-to-left
+assignment order preserves the original stores while removing three extra
+rows. Leave the outer gate unbraced; with recorded gaps, all 17 rows at lines
+1962 through 2017 match retail. Preserve both locals, random ID dispatch,
+entry-copy/vector APIs, root/land fields, entry call, trap effect and sound.
+All 56 compiler-only functions and function attributes remain exact, as do
+all five image hashes. Raw changes are confined to debug sections and
+normalized private numeric suffixes; the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

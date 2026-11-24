@@ -966,38 +966,66 @@ void ccEntryCtrl::deleteEventEntry(ccEntryParam* ep)
     }
 }
 
+#line 1961
 void ccEntryCtrl::entryEnemyObject(ccEntryObj* obj)
 {
     int lid;
     ccEntryParam ep;
 
-    if (obj->entParam.param[2] != 0 && (ccRand() & 3) == 0) {
-        switch (ccRand() & 1) {
-        case 0:
-            lid = 0;
-            break;
-        case 1:
-            lid = 1;
-            break;
-        }
 
-        ccEntryParamCopy(&ep, &obj->entParam);
-        sceVu0CopyVector(ep.pos, obj->pos);
-        sceVu0CopyVector(ep.dirc, obj->dirc);
-        ep.type = 1;
-        ep.id = lid;
-        ep.entRoot = 1;
-        ep.land = -1;
-        ep.param[3] = -1;
-        ep.param[2] = -1;
-        ep.param[1] = -1;
-        ep.param[0] = -1;
-        entryObject(&ep);
-        effRemoveTrap(ep.pos, 0x67, 0x79);
-        ccSeOn3D(0xD7, ep.pos);
-    }
+    if (obj->entParam.param[2] != 0)
+
+
+
+
+        if ((ccRand() & 3) == 0) {
+
+
+
+            switch (ccRand() & 1) {
+            case 0:
+                lid = 0;
+                break;
+            case 1:
+                lid = 1;
+                break;
+            }
+
+
+
+
+
+            ccEntryParamCopy(&ep, &obj->entParam);
+
+
+            sceVu0CopyVector(ep.pos, obj->pos);
+            sceVu0CopyVector(ep.dirc, obj->dirc);
+            ep.type = 1;
+            ep.id = lid;
+            ep.entRoot = 1;
+
+
+            ep.land = -1;
+
+
+
+            ep.param[0] = ep.param[1] = ep.param[2] = ep.param[3] = -1;
+
+
+
+
+
+            entryObject(&ep);
+
+
+            effRemoveTrap(ep.pos, 0x67, 0x79);
+
+
+            ccSeOn3D(0xD7, ep.pos);
+        }
 }
 
+#line 1944
 inline int ccRandomRegisterEnemy()
 {
     int r;
