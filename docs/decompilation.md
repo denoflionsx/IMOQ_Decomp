@@ -6396,6 +6396,15 @@ and the function attributes remain exact, as do all five image hashes.
 Raw changes are confined to `.line` and normalized private numeric suffixes;
 the data audit passes.
 
+`ccBoss02::Pattern10` pairs each `RotPoint` division and following `Rot`
+addition on one line. Short particle-distance, lower-angle, final-alpha and
+pattern-number guards remove the other extra rows. With recorded gaps, all
+80 rows at lines 2425 through 2583 match retail. Preserve the six-state switch,
+particle construction and null-check order, vector/matrix calls, upper-angle
+sounds, explicit double comparison and every transition. All 54 compiler-only
+functions and the function attributes remain exact, as do all five image
+hashes; the raw object changes only in `.line`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

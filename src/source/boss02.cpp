@@ -1607,6 +1607,7 @@ void ccBoss02::Pattern08()
 }
 
 #line 2353
+#line 2424
 void ccBoss02::Pattern10()
 {
     ccParticleGenerator* gp;
@@ -1618,15 +1619,23 @@ void ccBoss02::Pattern10()
     float APoint;
     float Zrot;
 
+
+
     ClearVector(Test);
     ClearVector(sub);
+
     sceVu0UnitMatrix(Mat);
+
     WaitCount = 40;
+
     RotPoint = 8.0f;
     APoint = 0.02f;
     Zrot = 0.0f;
+
     switch (EscapeActCou) {
     case 0:
+
+
         moveSpd = Zrot;
         moveDirc = Zrot;
         Rot = dirc[2];
@@ -1634,11 +1643,14 @@ void ccBoss02::Pattern10()
         EnyFlg = 0;
         Alpha = 1.0f;
         EscapeActCou = 1;
+
         ClearVector(SubVec);
         ClearVector(RotVec);
         sceVu0CopyVector(RotVec, pos);
+
         if (ExSpinBackFlg == 0) {
             OnBodyHit();
+
             EntryCmndTarget();
             cou = 0;
         }
@@ -1648,59 +1660,72 @@ void ccBoss02::Pattern10()
         }
         break;
     case 1:
+
+
+
         cou++;
+
         if (cou >= WaitCount) {
             EscapeActCou = 2;
+
+
             gp = new ccParticleGenerator(&TornadoGenerator, &TornadoForceField[0], &TornadoForceField[1], &TornadoForceField[2], 0);
             sceVu0CopyVector(gp->pos, RotVec);
-            if (gp) {
-                gp->distSW = 0;
-            }
-
+            if (gp) { gp->distSW = 0; }
             startParticleGenerator(gp);
+
             EraseCmndTarget();
         }
 
+
+
         SetCameraEyes();
+
         break;
     case 2:
-        RotPoint = 3.1415927f / RotPoint;
-        Rot += RotPoint;
+
+
+        RotPoint = 3.1415927f / RotPoint; Rot += RotPoint;
+
+
         if (!(Rot <= 3.1415927f)) {
             Rot -= 6.2831855f;
             ccSeOn3DNote(169, pos, 52);
         }
-
-        if (Rot < -3.1415927f) {
-            Rot += 6.2831855f;
-        }
+        if (Rot < -3.1415927f) { Rot += 6.2831855f; }
 
         dirc[2] = Rot;
+
         Alpha -= APoint;
+
         if (!(0.0f <= Alpha)) {
             Alpha = 0.0f;
             EscapeActCou = 3;
+
             sub[0] = 1100.0f;
             sceVu0RotMatrixZ(Mat, Mat, ccRandF(3.1415927f));
             sceVu0ApplyMatrix(Test, Mat, sub);
             sceVu0AddVector(pos, Test, SubVec);
             pos[2] = Hipos;
         }
+
+
+
         break;
     case 3:
+
         Alpha += APoint;
-        RotPoint = 3.1415927f / RotPoint;
-        Rot += RotPoint;
+        RotPoint = 3.1415927f / RotPoint; Rot += RotPoint;
+
         if (!(Rot <= 3.1415927f)) {
             Rot -= 6.2831855f;
             ccSeOn3DNote(169, pos, 48);
         }
-
-        if (Rot < -3.1415927f) {
-            Rot += 6.2831855f;
-        }
+        if (Rot < -3.1415927f) { Rot += 6.2831855f; }
 
         dirc[2] = Rot;
+
+
         if (1.0 < (double)Alpha) {
             Alpha = 1.0f;
             EscapeActCou = 4;
@@ -1710,32 +1735,38 @@ void ccBoss02::Pattern10()
         }
         break;
     case 4:
+
         cou++;
         SetCameraEyes();
+
         if (cou >= WaitCount) {
             EscapeActCou = 5;
         }
         break;
     case 5:
-        if (ExSpinBackFlg == 0) {
-            NO--;
-        }
+
+        if (ExSpinBackFlg == 0) { NO--; }
 
         ResetData();
+
         MoveFlg = 0;
         break;
     default:
+
+
+
+
+
         EscapeActCou = 0;
         break;
     }
 
-    if (!(Alpha < 1.0f)) {
-        Alpha = 1.0f;
-    }
 
-    if (Alpha <= 0.0f) {
-        Alpha = 0.0f;
-    }
+
+
+    if (!(Alpha < 1.0f)) { Alpha = 1.0f; }
+    if (Alpha <= 0.0f) { Alpha = 0.0f; }
+
 }
 
 #line 2588
