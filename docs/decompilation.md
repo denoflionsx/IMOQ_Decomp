@@ -6063,6 +6063,15 @@ alpha scaling, packed pan and local declaration order. All 55 compiler-only
 functions and the function attributes remain exact, as do all five image
 hashes; raw changes are confined to debug sections.
 
+`ccPgBgmEnd` places its play-type guard and switch dispatch on one source
+line, then pairs `ccSqPlayVol` and `ccSqFade` on each case's action line.
+Separate lines add rows at `+0x54`, `+0x80` and `+0x150`. These forms and
+recorded gaps reproduce all nine rows at lines 3260 through 3284. Preserve
+both distinct cases, their identical channel-zero calls, the existing inlined
+fade implementation, unconditional BGM stop and final change-flag reset.
+All 55 compiler-only functions and the function attributes remain exact, as do
+all five image hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

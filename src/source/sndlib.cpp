@@ -2375,23 +2375,30 @@ void ccPgBgmInit()
 
 }
 
+#line 3259
 void ccPgBgmEnd(int param)
 {
     ccBgmStop();
+
     if (param == 0) {
-        if (ccSnd->playtype != 3 && ccSnd->playtype != 2) {
-            switch (ccSnd->playtype) {
+
+        if (ccSnd->playtype != 3 && ccSnd->playtype != 2) { switch (ccSnd->playtype) {
             case 0:
-                ccSqPlayVol(0, 0);
-                ccSqFade(0, 256, 10, 1);
+                ccSqPlayVol(0, 0); ccSqFade(0, 256, 10, 1);
                 break;
             case 1:
-                ccSqPlayVol(0, 0);
-                ccSqFade(0, 256, 10, 1);
+                ccSqPlayVol(0, 0); ccSqFade(0, 256, 10, 1);
                 break;
             }
         }
     }
+
+
+
+
+
+
+
 
     ccSnd->bgmChangeFlag = 0;
 }
