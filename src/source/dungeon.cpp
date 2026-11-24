@@ -8756,22 +8756,29 @@ void DUNGEON::ClearRoom()
         }
 }
 
+#line 4748
 void DUNGEON::SetAnmObject(int lvl, int idx)
 {
-    int i;
-    int k = 0;
-    sceVu0FVECTOR p;
-    sceVu0FVECTOR dmy;
-    sceVu0FVECTOR rot;
+    int i; int k = 0;
+    sceVu0FVECTOR p, dmy, rot;
     sceVu0FMATRIX m;
     ccSubstSearchResult result;
     ccCoord* coord;
+
     char* serachName[4] = { "OBJ_0pag0_*", "OBJ_0pac0_*", "OBJ_0par0_*", "OBJ_0pab0_*" };
+
+
+
+
+
     char* anmName[4] = { "ANM_sd1ag0_a", "ANM_sd2ag0_a", "ANM_sd3ag0_a", "ANM_sd5ag0_a" };
 
-    if (type >= 4) {
-        return;
-    }
+
+
+
+
+
+    if (type >= 4) return;
 
     for (i = 0; i < 10; i++) {
         delete anmobj2[i];
@@ -8782,6 +8789,7 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
         if (!anmobj2[k]) {
+
             anmobj2[k] = new ccAnm;
             anmobj2[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(anmName[type], 0), 0);
             anmobj2[k]->AnimateForward();
@@ -8792,6 +8800,7 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
             rot[1] = 0.0f;
             rot[2] = rotate[lvl][idx];
             sceVu0CopyVector(dmy, coord->matrix[3]);
+
             sceVu0CopyMatrix(m, coord->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
@@ -8799,20 +8808,15 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
             anmobj2[k]->matCalcSW = 1;
             anmobj2[k]->HitEnable(1);
             anmobj2[k]->SetHitMatrix();
-            if (worldman->clutType == 3) {
-                ChangeDungeonAnmClut(this, anmobj2[k]);
-            }
 
-            if (worldman->clutType == 4) {
-                ChangeDungeonAnmClut(this, anmobj2[k]);
-            }
+            if (worldman->clutType == 3) ChangeDungeonAnmClut(this, anmobj2[k]);
+            if (worldman->clutType == 4) ChangeDungeonAnmClut(this, anmobj2[k]);
 
             k++;
-            if (k == 10) {
-                return;
-            }
+            if (k == 10) return;
         }
     }
+
 }
 
 #line 4813

@@ -6762,6 +6762,16 @@ switch, matrix transforms, hit setup and search-result lifetime remain intact.
 All 63 rows reproduce retail lines 5716–5813 byte for byte; only `.line`
 changes in the raw object.
 
+`DUNGEON::SetAnmObject` keeps its type and capacity returns on their
+guard rows and both independent palette calls on their `clutType` rows, as
+in `CloseDoor`. This removes six extra rows without changing search-result
+cleanup or palette traversal. `int i; int k = 0;` shares a row, followed by
+`sceVu0FVECTOR p, dmy, rot;` and the matrix declaration, preserving every
+local's scope and order within retail's initializer gaps. Retain the distinct
+`anmobj2[i]` matrix-copy destination and `anmobj2[k]` setup accesses.
+All 37 rows reproduce retail lines 4749–4808 byte for byte, with native code,
+data, relocations and local records unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
