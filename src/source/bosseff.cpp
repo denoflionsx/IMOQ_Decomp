@@ -1477,136 +1477,155 @@ ccBossEffBlazeMissile::ccBossEffBlazeMissile(sceVu0FVECTOR* vec, int ModelFlg, c
 
 }
 
-#line 2486
+#line 2519
 void ccBossEffBlazeMissile::Draw()
 {
-    sceVu0FVECTOR PosP;
-    sceVu0FVECTOR TPosP;
-    sceVu0FVECTOR tempRot;
-    sceVu0FVECTOR Tscale;
+    sceVu0FVECTOR PosP, TPosP, tempRot, Tscale;
+
+
+
     float Spoint = 0.8f;
     float Tpoint = 0.013f;
-    int anmFlg;
-    int no;
-
+    int anmFlg, no;
     ClearVector(PosP);
     ClearVector(TPosP);
     ClearVector(tempRot);
     ClearVector(Tscale);
+
     Tscale[0] = 3.0f;
     Tscale[1] = 3.0f;
     Tscale[2] = 3.0f;
-    if (t == 0.0f) {
-        ccSeOn3DNote(57, Pos, 60);
-    }
+
+    if (t == 0.0f) ccSeOn3DNote(57, Pos, 60);
 
     if (!EnyFlg) {
+
         Spline();
+
+
         ccTransPosW2P(PosP, Pos);
+
         ccTransPosW2P(TPosP, Vec4);
+
         Rot[0] = ccGetDirc(PosP, TPosP);
         EffAnm->AnimateForward();
         EffAnm->SetLocalTp(0.5f);
         EffAnm->SetMatrix_PosRotXYZScale(Pos, Rot, Tscale);
+
         EffAnm->Draw();
+
+
     }
     else {
+
+
+
+
         Scale[0] += Spoint;
         Scale[1] += Spoint;
         Scale[2] += Spoint;
+
+
+
         for (no = 0; no < 3; no++) {
-            if (Scale[no] > 100.0f) {
-                Scale[no] = 100.0f;
-            }
+            if (Scale[no] > 100.0f) Scale[no] = 100.0f;
         }
 
         Transparency -= Tpoint;
+
         Tscale[0] = Tscale[1] = Tscale[2] = 4.0f;
+
         if (NO == 1) {
             anmFlg = EffAnm->AnimateForward();
             EffAnm->SetMatrix_PosRotXYZScale(Pos, tempRot, Tscale);
             EffAnm->Draw();
-            if (anmFlg) {
-                EffAnm->SetAnm(Effccsc, "ANM_x305", EffAnm->GetAnmFrameMax());
-            }
+            if (anmFlg) EffAnm->SetAnm(Effccsc, "ANM_x305", EffAnm->GetAnmFrameMax());
         }
     }
 
     if (t > 0.984 && !EnyFlg) {
+
+
         Pgp->ParticleKill();
         Pgp2->ParticleKill();
         ClearVector(Rot);
         EnyFlg = 1;
         if (NO == 1) {
-            ccParticleGenerator* gp;
-            ccParticleGenerator* gp2;
-            ccParticleGenerator* gp3;
-            ccParticleGenerator* gp4;
-            ccParticleGenerator* gp5;
-
+            ccParticleGenerator* gp; ccParticleGenerator* gp2; ccParticleGenerator* gp3; ccParticleGenerator* gp4; ccParticleGenerator* gp5;
             sceVu0CopyVector(offset, Pos);
+
+
             gp = new ccParticleGenerator(&BurstSmokeGenerator[2], &BurstSmokeForceField[10], 0, 0, 0);
+
+
             sceVu0CopyVector(gp->pos, offset);
-            if (gp) {
-                gp->distSW = 0;
-            }
+            if (gp) gp->distSW = 0;
+
 
             startParticleGenerator(gp);
+
+
             gp2 = new ccParticleGenerator(&BurstSmokeGenerator[2], &BurstSmokeForceField[2], 0, 0, 0);
-            if (gp2) {
-                gp2->distSW = 0;
-            }
+            if (gp2) gp2->distSW = 0;
 
             offset[2] += 70.0f;
             sceVu0CopyVector(gp2->pos, offset);
+
             startParticleGenerator(gp2);
+
+
             gp3 = new ccParticleGenerator(&BurstSmokeGenerator[3], &BurstSmokeForceField[16], &BurstSmokeForceField[2], 0, 0);
-            if (gp3) {
-                gp3->distSW = 0;
-            }
+            if (gp3) gp3->distSW = 0;
 
             sceVu0CopyVector(gp3->pos, offset);
+
             startParticleGenerator(gp3);
+
             gp4 = new ccParticleGenerator(&BurstSmokeGenerator[4], &BurstSmokeForceField[3], &BurstSmokeForceField[2], 0, 0);
+
             offset[2] = 0.0f;
             sceVu0CopyVector(gp4->pos, offset);
-            if (gp4) {
-                gp4->distSW = 0;
-            }
+            if (gp4) gp4->distSW = 0;
 
             startParticleGenerator(gp4);
+
+
+
             gp5 = new ccParticleGenerator(&BurstSmokeGenerator[7], &BurstSmokeForceField[6], &BurstSmokeForceField[7], &BurstSmokeForceField[8], 0);
+
             offset[2] += 90.0f;
             sceVu0CopyVector(gp5->pos, offset);
-            if (gp5) {
-                gp5->distSW = 0;
-            }
+            if (gp5) gp5->distSW = 0;
 
             startParticleGenerator(gp5);
+
+
             ccEnemyEffDust(Pos, 10, 5.0f);
+
             ccSeOn3DNote(35, Pos, 60);
+
             EffAnm->SetAnm(Effccsc, "ANM_x305", 0);
         }
     }
 
     if (EnyFlg) {
         Enyint++;
-        if (bossCam) {
-            bossCam->QuakeCam(QuakeVector);
-        }
+        if (bossCam) bossCam->QuakeCam(QuakeVector);
     }
 
+
     if (Enyint > 20) {
+
+
+
         if (m_cbFunc) {
-            if (m_cbFunc(Pos, 7)) {
+
+            if (m_cbFunc(Pos, 7))
                 m_bEnabled = 0;
-            }
-        }
-        else {
+        } else {
             m_bEnabled = 0;
         }
     }
-
     t += Tpoint;
 }
 

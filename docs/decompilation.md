@@ -7007,6 +7007,19 @@ start calls, and the unused `Spoint` local. All 53 rows reproduce retail
 lines 2219–2319 byte for byte; native code, data, relocations and function
 records remain unchanged.
 
+`ccBossEffBlazeMissile::Draw` keeps the start sound, scale clamp,
+animation restart, five particle-distance writes and camera shake with
+their guards, removing nine extra rows. Use the matched lightning-missile
+callback layout, retaining the outer `else` and the inner action on its
+own line. Group vectors, integer locals and scoped generator declarations
+without changing order or scope. Preserve the scale loop, animation frame
+lookup, double-precision impact threshold and all five generator sequences.
+All 78 rows reproduce retail lines 2520–2668 byte for byte; native code,
+data, relocations and function records remain unchanged. Both type-order
+subsequences gain two entries. Type-entry and definition position counts
+lose seven and six respectively, while the variable-owned position count
+gains one; declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
