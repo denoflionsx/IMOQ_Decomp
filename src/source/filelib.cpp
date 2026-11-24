@@ -844,6 +844,7 @@ static void ccLoadFLStart()
     ccDeleteThread(tsm);
 }
 
+#line 1344
 static int loadCheck()
 {
     int i;
@@ -854,15 +855,17 @@ static int loadCheck()
         loadCheckFlag = 0;
         for (j = 0; j < sceneFileListNumOld; j++) {
             if (dbgList[j].category == sceneFileList[i].category && strcmp(dbgList[j].name, sceneFileList[i].name) == 0) {
+
+
                 loadCheckFlag = 1;
                 break;
             }
         }
-
         if (!loadCheckFlag) {
+
+
             return 1;
         }
     }
-
     return 0;
 }

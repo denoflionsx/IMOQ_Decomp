@@ -5582,6 +5582,12 @@ the closing brace's line. With the recorded statement gaps, all eleven rows
 match byte for byte at lines 1364 through 1381. All 74 compiler-only functions
 remain exact, and raw changes are confined to debug sections.
 
+`loadCheck` now assigns every retained retail row its original source line
+and column at lines 1345 through 1367. The extra outer-loop increment row at
+`+0xC8` remains. An unbraced missing-file return preserves native code but
+removes retail's closing-guard row at `+0xC4`, so keep the braced guard.
+All 16 compiler-only functions remain exact; only the raw line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

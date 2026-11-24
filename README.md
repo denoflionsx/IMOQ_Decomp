@@ -128,6 +128,8 @@ their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 23 differ only in their absolute source lines:
 22 are member functions defined inside class bodies, 21 of them in headers, and
 one is MSL's `vector::at`.
+`loadCheck` reproduces every retail row's source line and column, with one
+extra outer-loop increment row at `+0xC8`.
 All eight Ryu Book displays reproduce every retail row address and column in
 order, covering 1,033 rows.
 All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
