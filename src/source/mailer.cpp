@@ -204,47 +204,34 @@ MailList_control::MailList_control()
     PhotName[26] = "CMP_xddphot27";
 }
 
+#line 223
 MailList_control::~MailList_control()
 {
+
     if (kanji) {
+
+
+
+
+
         delete[] kanji;
     }
+    if (Mailview) { delete Mailview; }
 
-    if (Mailview) {
-        delete Mailview;
-    }
 
-    if (OldPhot) {
-        delete OldPhot;
-        OldPhot = 0;
-    }
+    if (OldPhot) { delete OldPhot; OldPhot = 0; }
+    if (NowPhot) { delete NowPhot; NowPhot = 0; }
 
-    if (NowPhot) {
-        delete NowPhot;
-        NowPhot = 0;
-    }
 
-    if (reskanji) {
-        delete[] reskanji;
-    }
+    if (reskanji) { delete[] reskanji; }
+    if (sentence) { delete[] sentence; }
+    if (kMail) { delete[] kMail; }
 
-    if (sentence) {
-        delete[] sentence;
-    }
-
-    if (kMail) {
-        delete[] kMail;
-    }
-
-    if (ResSentence) {
-        delete[] ResSentence;
-    }
-
-    if (ResSen) {
-        delete[] ResSen;
-    }
+    if (ResSentence) { delete[] ResSentence; }
+    if (ResSen) { delete[] ResSen; }
 
     TempResDataDel();
+
     delete[] InfoKanji;
     delete MailnumKanji;
     delete resLayer;
@@ -252,6 +239,7 @@ MailList_control::~MailList_control()
     delete resmask;
 }
 
+#line 229
 void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
 {
     mask = mask1;

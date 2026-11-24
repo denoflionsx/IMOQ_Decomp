@@ -6261,6 +6261,15 @@ no trailing break. With recorded gaps, all 24 rows at lines 1124 through
 remain exact, as do all five image hashes; raw changes are confined to
 debug sections.
 
+`MailList_control::~MailList_control` retains the separate `kanji` test
+and array-delete rows, while the following eight guarded deletes occupy
+their guard lines. Keep the `OldPhot` and `NowPhot` resets on their respective
+guards. This removes ten extra rows and, with recorded gaps, reproduces all
+18 rows at lines 224 through 255. Preserve ownership, deletion order, the
+unconditional final deletes and the compiler's vector-member destruction.
+All 35 compiler-only functions and the function attributes remain exact,
+as do all five image hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
