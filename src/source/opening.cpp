@@ -811,55 +811,34 @@ void ccOpening_Control::Init()
     m_O_light->SetTransMatrix(tepos);
 }
 
+#line 939
 void ccOpening_Control::Delete()
 {
-    if (m_A_APP) {
-        delete[] m_A_APP;
-        m_A_APP = 0;
-    }
 
-    if (m_A_ICO) {
-        delete[] m_A_ICO;
-        m_A_ICO = 0;
-    }
+    if (m_A_APP) { delete[] m_A_APP; m_A_APP = 0; }
+    if (m_A_ICO) { delete[] m_A_ICO; m_A_ICO = 0; }
+    if (m_A_BACK) { delete[] m_A_BACK; m_A_BACK = 0; }
+    if (m_A_WIN) { delete m_A_WIN; m_A_WIN = 0; }
 
-    if (m_A_BACK) {
-        delete[] m_A_BACK;
-        m_A_BACK = 0;
-    }
 
-    if (m_A_WIN) {
-        delete m_A_WIN;
-        m_A_WIN = 0;
-    }
+    if (m_A_BOOT) { delete m_A_BOOT; m_A_BOOT = 0; }
 
-    if (m_A_BOOT) {
-        delete m_A_BOOT;
-        m_A_BOOT = 0;
-    }
 
-    if (m_A_ICO_D) {
-        delete[] m_A_ICO_D;
-        m_A_ICO_D = 0;
-    }
+    if (m_A_ICO_D) { delete[] m_A_ICO_D; m_A_ICO_D = 0; }
+    if (m_A_APP_D) { delete[] m_A_APP_D; m_A_APP_D = 0; }
 
-    if (m_A_APP_D) {
-        delete[] m_A_APP_D;
-        m_A_APP_D = 0;
-    }
 
     delete m_Cur;
     delete m_Layer;
-    if (m_Camera) {
-        delete m_Camera;
-        m_Camera = 0;
-    }
+
+
+    if (m_Camera) { delete m_Camera; m_Camera = 0; }
+
 
     delete m_APP_DataLoad;
     delete m_APP_NextDataLoad;
-    if (m_APP_BootMem) {
-        delete m_APP_BootMem;
-    }
+    if (m_APP_BootMem) { delete m_APP_BootMem; }
+
 
     cc3d->DelLightGrp(m_O_light);
     delete m_O_light;

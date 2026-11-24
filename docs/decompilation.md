@@ -5965,6 +5965,15 @@ and automatic destruction of all three vector members. All 22 compiler-only
 functions and the function attributes remain exact, as do all five image
 hashes; raw changes are confined to debug sections.
 
+`ccOpening_Control::Delete` follows the matched audio cleanup guards: keep
+each guarded deletion and optional pointer reset on one source line. The final
+boot-memory guard deletes without resetting its pointer. Preserve separate rows
+for unconditional cursor, layer and data-loader deletion, light-group removal
+and light deletion. Those guards and recorded gaps reproduce the complete
+17-row table at lines 940 through 969. All 31 compiler-only functions and the
+function attributes remain exact, as do all five image hashes; raw changes are
+confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
