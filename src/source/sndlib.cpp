@@ -2478,6 +2478,7 @@ void ccSndGateHack(int sw)
 
 }
 
+#line 3323
 void ccSndGateHackCtrl()
 {
     switch (ccSnd->gateHackFlag) {
@@ -2487,18 +2488,18 @@ void ccSndGateHackCtrl()
         ccSnd->ccSceneFade();
         break;
     case 2:
-        ccSqPlayVol(0, 0);
-        ccSqFade(0, 256, 20, 1);
-        ccSqPlayVol(2, 0);
-        ccSqFade(2, 256, 20, 1);
+        ccSqPlayVol(0, 0); ccSqFade(0, 256, 20, 1);
+        ccSqPlayVol(2, 0); ccSqFade(2, 256, 20, 1);
         ccSnd->gateHackFlag++;
         break;
     case 3:
         ccSnd->ccSceneFade();
         break;
+
     }
 }
 
+#line 3345
 void ccSndMoviePlayer(int sw, int playNum)
 {
     if (sw == 0) {

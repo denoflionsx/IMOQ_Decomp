@@ -5702,6 +5702,13 @@ Those layouts and the recorded gaps reproduce the complete 29-row table at
 lines 1343 through 1387. All 58 compiler-only functions remain exact; only
 the raw object's line table changes.
 
+`ccSndGateHackCtrl` pairs each sequence play-volume call with its fade call
+on one source line. Separate fade lines add rows at `+0x64` and `+0x12C`.
+The pairing and recorded source position reproduce the complete eleven-row
+table at lines 3324 through 3341. Keep both original APIs and their argument
+order. All 55 compiler-only functions remain exact; only the raw object's
+line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
