@@ -5718,6 +5718,15 @@ than a direct link read, and preserve collision and nearest-hit calls. All 27
 compiler-only functions and the function attributes remain exact; raw changes
 are confined to debug sections.
 
+`_RefrectLaserCB` puts all three summon-ring parameter assignments on line
+581. Separate second and fourth components add rows at `+0x90` and `+0x98`.
+Its grouped declarations preserve their order while fitting the single line
+between the opening brace and first vector copy. The complete fourteen-row
+table now matches byte for byte at lines 563 through 589. Keep both vector
+clears, random calls, loop count and final eye order unchanged. All 58
+compiler-only functions and the function attributes remain exact; raw changes
+are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

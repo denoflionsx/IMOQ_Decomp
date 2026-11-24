@@ -238,32 +238,37 @@ void ccThBoss08c_Main(ccTscb* tscb)
 }
 
 // Rings the hit eye with summoning circles and flashes it
+#line 562
 void _RefrectLaserCB(ccChar* ch)
 {
-    sceVu0FVECTOR pos;
-    sceVu0FVECTOR d;
-    sceVu0FVECTOR param;
-    int i;
-    int type;
-    ccBoss08Eye* eye;
-
+    sceVu0FVECTOR pos, d, param; int i, type; ccBoss08Eye* eye;
     sceVu0CopyVector(pos, ch->pos);
+
+
+
+
+
+
+
     for (i = 0; i < 3; i++) {
         ZERO_VECTOR(param);
         ZERO_VECTOR(d);
         d[0] = ccRandF(3.1415927f);
         d[2] = ccRandF(3.1415927f);
+
+
         type = abs(ccRand()) & 7;
-        param[0] = 0.5f;
-        param[1] = 1.0f;
-        param[3] = 40.0f;
+        param[0] = 0.5f; param[1] = 1.0f; param[3] = 40.0f;
         ccBossEffAutoSamonRingCreate(pos, d, param, type + 190);
     }
 
+
     eye = (ccBoss08Eye*)ch;
     eye->Order(23);
+
 }
 
+#line 589
 inline ccBoss08Eye* ccBoss08_c::GetEyeTbl()
 {
     return (ccBoss08Eye*)slaveCtrl[0];
