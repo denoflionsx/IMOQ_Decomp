@@ -6656,6 +6656,19 @@ camera test and return behavior. All four compiler-only functions and function
 attributes remain exact, as do all five image hashes. Raw changes are confined
 to debug sections and normalized private numeric suffixes; the data audit passes.
 
+`ccTransCode2Name` retains its infinite name-copy loops with compound
+capacity/end-of-name exit guards. Keep each copy and its explicit read/write
+index increments on one row; literal-copy branches likewise pair the store
+and write-index increment. These remove eight extra rows. Initialize each
+scoped `readIndex` at declaration. With recorded gaps, all 26 rows at lines
+361 through 405 match retail; the first row is the `writeIndex` initializer.
+Preserve the outer bounds disjunction, name accessors, signed name bytes,
+both local scopes and two-character substitution advance. A bounded `while`
+with post-incremented copies changes native loop scheduling. All 24 compiler-only
+functions and function attributes remain exact, as do all five image hashes.
+Raw changes are confined to debug sections and normalized private numeric
+suffixes; the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -223,70 +223,55 @@ static int DroppedVolume()
     return volumeNum;
 }
 
+#line 355
 static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize)
 {
     int writeIndex;
     char* playerName;
     char* playerRealName;
     int i;
-
     writeIndex = 0;
+
+
+
+
+
     for (i = 0; i < (int)(bufferSize & 0xFFFFFFFE) || writeIndex < (int)(bufferSize & 0xFFFFFFFE); i++) {
+
         if (inBuffer[i] == 0) {
             break;
         }
-
         if (inBuffer[i] == '#') {
-            if (inBuffer[i + 1] == '0') {
-                int readIndex;
 
-                readIndex = 0;
+            if (inBuffer[i + 1] == '0') {
+                int readIndex = 0;
                 playerName = PlName();
                 for (;;) {
-                    if (writeIndex >= (bufferSize & ~1)) {
-                        break;
-                    }
+                    if (writeIndex >= (bufferSize & ~1) || playerName[readIndex] == 0) break;
 
-                    if (playerName[readIndex] == 0) {
-                        break;
-                    }
-
-                    outBuffer[writeIndex] = playerName[readIndex];
-                    readIndex++;
-                    writeIndex++;
+                    outBuffer[writeIndex] = playerName[readIndex]; readIndex++; writeIndex++;
                 }
-
                 i++;
             }
-            else if (inBuffer[i + 1] == '1') {
-                int readIndex;
 
-                readIndex = 0;
+            else if (inBuffer[i + 1] == '1') {
+                int readIndex = 0;
                 playerRealName = PlRealName();
                 for (;;) {
-                    if (writeIndex >= (bufferSize & ~1)) {
-                        break;
-                    }
+                    if (writeIndex >= (bufferSize & ~1) || playerRealName[readIndex] == 0) break;
 
-                    if (playerRealName[readIndex] == 0) {
-                        break;
-                    }
-
-                    outBuffer[writeIndex] = playerRealName[readIndex];
-                    readIndex++;
-                    writeIndex++;
+                    outBuffer[writeIndex] = playerRealName[readIndex]; readIndex++; writeIndex++;
                 }
-
                 i++;
             }
             else {
-                outBuffer[writeIndex] = inBuffer[i];
-                writeIndex++;
+
+                outBuffer[writeIndex] = inBuffer[i]; writeIndex++;
             }
         }
         else {
-            outBuffer[writeIndex] = inBuffer[i];
-            writeIndex++;
+
+            outBuffer[writeIndex] = inBuffer[i]; writeIndex++;
         }
     }
 }
