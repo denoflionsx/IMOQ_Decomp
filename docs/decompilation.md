@@ -6680,6 +6680,15 @@ and function attributes remain exact, as do all five image hashes. Raw changes
 are confined to `.line` and normalized private numeric suffixes; the data
 audit passes.
 
+`ccSoundMain` keeps each stage-dispatch case label, sound-update call and
+break on one row, removing three extra rows. With recorded gaps, all 27 rows
+at lines 321 through 417 match retail. Preserve all three locals, thread
+name/mask setup, sound allocation, command order, output-mode wrapper,
+standby store, RPC-thread launch, global resets and the nonempty service loop.
+Retain its `gameStart` gate and all three stage branches. All 32 compiler-only
+functions and function attributes remain exact, as do all five image hashes;
+raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

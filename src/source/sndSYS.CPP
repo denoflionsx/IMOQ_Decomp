@@ -216,46 +216,104 @@ static inline void SetOutputMode(ccSound* s, int m)
     s->outputMode = m;
 }
 
+#line 320
 void ccSoundMain(void* data)
 {
     ccTscb* tsm;
     int iopMSINBuffAddr;
     ccSound* snd;
 
+
     tsm = (ccTscb*)data;
     tsm->name = "SOUND";
     tsm->mask |= 3;
+
     snd = new ccSound;
     ccSnd = snd;
+
+
+
+
+
+
+
+
+
+
+
     iopMSINBuffAddr = ccSndCmd(0x8010, 0x4000);
+
+
+
+
+
+
+
+
+
+
     SetOutputMode(ccSnd, 1);
     ccSndCmd(0x100, 1);
+
+
+
+
+
+
+
+
+
     sewordCmd(0x130, 2);
     sewordCmd(0x140, 1);
+
+
     ccSndCommSeLoad();
+
+
     snd->standby = 1;
+
     ccStartThread(ccSoundRpc, 0x71, 0x1000);
+
+
+
+
     wait = 0;
     seNum = 0;
     sifDmaFalse = 0;
     loopid = -1;
     loopFlag = 0;
     while (1) {
+
         tsm->Breath(1);
+
+
         main_loop(iopMSINBuffAddr);
+
+
+
+
+
+
         if (ccSnd->gameStart) {
             switch (ccSnd->stageParam) {
-            case 1:
-                waterTest();
-                break;
-            case 2:
-                bgmChurch();
-                break;
-            case 3:
-                bgmBreed();
-                break;
+            case 1: waterTest(); break;
+            case 2: bgmChurch(); break;
+            case 3: bgmBreed(); break;
             }
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
 
