@@ -6733,6 +6733,13 @@ switch store and entry call. All 35 rows reproduce lines 3144–3201 byte for
 byte, preserving native code and local records. Raw changes are `.line` and
 compiler-number suffixes in `.strtab`; the data audit and five image hashes pass.
 
+`DUNGEON::GetRoom2DPos` keeps its event-room size fallback on the
+preceding brace row: `} else size = 80;` removes the separate `+0x134` row,
+as in the short fallback of `Generate`. Preserve the inferred `EventRoomType`
+call, the three normal minimap sizes, both integer coordinate conversions,
+and the two signed half-size adjustments. All 18 rows reproduce retail lines
+7239–7272 byte for byte; the raw object's only change is `.line`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

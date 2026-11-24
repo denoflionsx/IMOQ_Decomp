@@ -10810,6 +10810,7 @@ void DUNGEON::GetStartPosition(float* p)
     sceVu0CopyVector(p, startpos[0][0]);
 }
 
+#line 7238
 void DUNGEON::GetRoom2DPos(int* pos2d)
 {
     int here;
@@ -10817,8 +10818,12 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
     int ret;
     sceVu0FVECTOR tmp;
 
+
+
     here = game->block;
+
     ret = EventRoomType(edit, level, here);
+
     if (!ret) {
         switch (minimap[level][here].size) {
         case 0:
@@ -10831,10 +10836,7 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
             size = 40;
             break;
         }
-    }
-    else {
-        size = 80;
-    }
+    } else size = 80;
 
     worldman->Get2DPos(pos[level][here], tmp);
     pos2d[0] = (int)tmp[0];
@@ -10842,8 +10844,10 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
     pos2d[0] -= size / 2;
     pos2d[1] -= size / 2;
     pos2d[2] = size;
+
 }
 
+#line 7268
 // Result discarded in retail
 static inline void MapBlock(float y, float x)
 {
