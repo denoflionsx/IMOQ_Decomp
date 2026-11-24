@@ -5624,6 +5624,14 @@ remain exact, and raw changes are confined to debug sections.
 Type-entry and full-definition order LCS counts each fall by one; all other
 aggregate debug metrics remain unchanged.
 
+`ccStream::DecodeF_OmniLight` puts the attenuation end-distance store and its
+squared-distance cache on one source line. A separate square assignment adds
+a row at `+0x128`. Restoring the statement gaps reproduces all thirty-two rows
+byte for byte at lines 4823 through 4886, including scheduled instructions
+whose source lines run backward. Keep the stream reads, local record and light
+APIs unchanged. All 77 compiler-only functions remain exact, and raw changes
+are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -3139,6 +3139,7 @@ void ccStream::DecodeF_SpotLight()
     }
 }
 
+#line 4822
 void ccStream::DecodeF_OmniLight()
 {
     class S {
@@ -3153,10 +3154,23 @@ void ccStream::DecodeF_OmniLight()
     } s[1];
     ccOmniLight* light;
 
+
+
+
+
+
     s->myID = readBuff->ReadU32();
     s->flag = readBuff->ReadU32();
+
     light = (ccOmniLight*)SubstOf(this, s->myID);
     if (light) {
+
+
+
+
+
+
+
         s->trans[0] = readBuff->ReadFloat();
         s->trans[1] = readBuff->ReadFloat();
         s->trans[2] = readBuff->ReadFloat();
@@ -3169,8 +3183,15 @@ void ccStream::DecodeF_OmniLight()
         ccSetColor(light->color, s->color, 1.0f);
         light->intensity = s->intensity;
         light->farDownStart = s->farDownStart;
-        light->farDownEnd = s->farDownEnd;
-        light->farDownEnd2 = light->farDownEnd * light->farDownEnd;
+        light->farDownEnd = s->farDownEnd; light->farDownEnd2 = light->farDownEnd * light->farDownEnd;
+
+
+
+
+
+
+
+
     }
     else {
         readBuff->ReadFloat();
@@ -3181,6 +3202,8 @@ void ccStream::DecodeF_OmniLight()
         readBuff->ReadFloat();
         readBuff->ReadFloat();
     }
+
+
 }
 
 #line 4891
