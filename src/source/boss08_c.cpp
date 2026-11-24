@@ -1593,13 +1593,11 @@ void ccBoss08_c::OnThinkLaser()
     }
 }
 
+#line 2156
 void ccBoss08_c::ChangeAction(short n, short forbid, int af)
-{
-    int chg;
-    ccBoss08Eye* eye;
-    int i;
-
+{ int chg; ccBoss08Eye* eye; int i;
     chg = 0;
+
     switch (forbid) {
     case 0:
         if (!actForbid) {
@@ -1624,12 +1622,12 @@ void ccBoss08_c::ChangeAction(short n, short forbid, int af)
         actNum = n;
         actProccess = 0;
         actCount = 0;
+
         eye = GetEyeTbl();
         for (i = 0; i < 16; i++) {
             eye->Order(n);
             eye++;
         }
-
         if (af && actAnmTbl[actNum]) {
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
             if (!epitaph && actNum == 12) {

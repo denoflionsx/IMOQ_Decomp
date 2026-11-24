@@ -7187,6 +7187,12 @@ all four stop modes and virtual-check order. All 24 rows reproduce retail
 lines 1121–1206 byte for byte; only `.line` changes in the raw object.
 The following damage-handler anchor stays at 1208.
 
+`ccBoss08_c::ChangeAction` keeps its three locals on the opening-brace
+row and retains separate forbid cases two and three. All 28 rows reproduce
+retail lines 2157–2197 byte for byte. Preserve the action/process/count stores,
+16-eye order loop, conditional animation lookup and epitaph update. Only
+`.line` changes in the raw object; the following `Slave` anchor stays at 2199.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
