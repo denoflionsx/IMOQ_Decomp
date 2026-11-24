@@ -3020,6 +3020,7 @@ void ccStream::DecodeF_DistantLight()
 
 }
 
+#line 4647
 void ccStream::DecodeF_DirectLight()
 {
     class S {
@@ -3037,10 +3038,24 @@ void ccStream::DecodeF_DirectLight()
     } s[1];
     ccDirectLight* light;
 
+
+
+
+
+
+
     s->myID = readBuff->ReadU32();
     s->flag = readBuff->ReadU32();
+
     light = (ccDirectLight*)SubstOf(this, s->myID);
     if (light) {
+
+
+
+
+
+
+
         s->trans[0] = readBuff->ReadFloat();
         s->trans[1] = readBuff->ReadFloat();
         s->trans[2] = readBuff->ReadFloat();
@@ -3060,8 +3075,18 @@ void ccStream::DecodeF_DirectLight()
         light->farDownStart = s->farDownStart;
         light->farDownEnd = s->farDownEnd;
         light->hotSpot = s->hotSpot;
-        light->fallOff = s->fallOff;
-        light->fallOff2 = light->fallOff * light->fallOff;
+        light->fallOff = s->fallOff; light->fallOff2 = light->fallOff * light->fallOff;
+
+
+
+
+
+
+
+
+
+
+
     }
     else {
         readBuff->ReadFloat();
@@ -3077,8 +3102,11 @@ void ccStream::DecodeF_DirectLight()
         readBuff->ReadFloat();
         readBuff->ReadFloat();
     }
+
+
 }
 
+#line 4703
 void ccStream::DecodeF_SpotLight()
 {
     class S {

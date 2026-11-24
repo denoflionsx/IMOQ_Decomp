@@ -5659,6 +5659,16 @@ are confined to debug sections.
 Type-entry and full-definition order LCS counts each fall by one; all other
 aggregate debug metrics remain unchanged.
 
+`ccStream::DecodeF_DirectLight` pairs the falloff store and squared-falloff
+cache on line 4701, following the omni-light attenuation-store pattern. A
+separate square assignment adds a row at `+0x1E4`. The pairing and recorded
+statement gaps reproduce the complete 44-row table at lines 4648 through
+4730. Keep the read order, local record and light APIs unchanged. All 77
+compiler-only functions and the function attributes remain exact; raw changes
+are confined to debug sections.
+The type-entry order LCS count falls by one; all other aggregate debug metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
