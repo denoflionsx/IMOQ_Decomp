@@ -5935,6 +5935,7 @@ retry:
     }
 }
 
+#line 1113
 int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
 {
     int i;
@@ -5943,10 +5944,8 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
     int loopsize;
     int door;
     int ofs;
+    if (exitSize[d] == 0x80) return 0;
 
-    if (exitSize[d] == 0x80) {
-        return 0;
-    }
 
     switch (size) {
     case 0:
@@ -5963,8 +5962,10 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
         break;
     }
 
+
     switch (exitSize[d]) {
     case 0:
+
         switch (size) {
         case 0:
             ofs = 0;
@@ -5976,10 +5977,10 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
             ofs = 6;
             break;
         }
-
         loopsize = 4;
         break;
     case 1:
+
         switch (size) {
         case 0:
             ofs = -2;
@@ -5991,10 +5992,10 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
             ofs = 4;
             break;
         }
-
         loopsize = 8;
         break;
     case 2:
+
         switch (size) {
         case 0:
             ofs = -6;
@@ -6006,10 +6007,10 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
             ofs = 0;
             break;
         }
-
         loopsize = 16;
         break;
     }
+
 
     switch (d) {
     case 0:
@@ -6030,43 +6031,38 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
         break;
     }
 
-    if (nextX[d] >= 80 || nextX[d] < 0) {
-        return 0;
-    }
-
-    if (nextY[d] >= 80 || nextY[d] < 0) {
-        return 0;
-    }
+    if (nextX[d] >= 80 || nextX[d] < 0) return 0;
+    if (nextY[d] >= 80 || nextY[d] < 0) return 0;
 
     for (j = nextY[d]; j < nextY[d] + loopsize; j++)
         for (i = nextX[d]; i < nextX[d] + loopsize; i++) {
-            if (i >= 80 || j >= 80) {
-                return 0;
-            }
 
-            if (RealMap[level][i][j].here != 15) {
-                return 0;
-            }
+            if (i >= 80 || j >= 80) return 0;
+            if (RealMap[level][i][j].here != 15) return 0;
         }
 
-    if (!flag) {
-        return 1;
-    }
+
+    if (!flag) return 1;
+
 
     switch (d) {
     case 0:
+
         RealMap[level][x + door][y].d = 1;
         RealMap[level][x + door + 1][y].d = 1;
         break;
     case 1:
+
         RealMap[level][x + door][y + roomsize - 1].d = 2;
         RealMap[level][x + door + 1][y + roomsize - 1].d = 2;
         break;
     case 2:
+
         RealMap[level][x][y + door].d = 4;
         RealMap[level][x][y + door + 1].d = 4;
         break;
     case 3:
+
         RealMap[level][x + roomsize - 1][y + door].d = 8;
         RealMap[level][x + roomsize - 1][y + door + 1].d = 8;
         break;
@@ -6075,6 +6071,7 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
     return 1;
 }
 
+#line 1219
 unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
 {
     int roomsize;

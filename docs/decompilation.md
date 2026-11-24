@@ -6772,6 +6772,15 @@ local's scope and order within retail's initializer gaps. Retain the distinct
 All 37 rows reproduce retail lines 4749–4808 byte for byte, with native code,
 data, relocations and local records unchanged.
 
+`FOOT::Move` keeps its six guard returns on the test rows: the blocked
+exit, two destination bounds, per-cell bounds, occupied-cell rejection and
+validation-only success. This removes seven extra rows, including the
+per-cell bounds guard's closing row. Preserve all six locals in order, both
+nested validation loops, the size/offset switches and four directional exit
+writes. The first row is the exit test, not the function brace. All 66 rows
+reproduce retail lines 1121–1246 byte for byte, preserving the native object
+outside debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
