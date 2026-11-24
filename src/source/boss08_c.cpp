@@ -2152,11 +2152,7 @@ ccBoss08KillerEye::ccBoss08KillerEye()
 
 ccBoss08KillerEye::~ccBoss08KillerEye()
 {
-    if (anm) {
-        delete anm;
-    }
-
-    anm = 0;
+    if (anm) delete anm; anm = 0;
 }
 
 #line 2904

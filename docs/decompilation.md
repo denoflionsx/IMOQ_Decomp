@@ -5544,6 +5544,15 @@ resets add rows at `+0x50` and `+0x6C`. With the opening brace at retail line
 object's line table changes; all 50 compiler-only functions, native sections,
 relocations and function attributes remain exact.
 
+`ccBoss08KillerEye::~ccBoss08KillerEye` keeps its explicit null guard, unlike
+`ccBoss08Root`'s destructor. The guarded deletion and unconditional pointer
+reset share retail line 2901. Separate lines add rows at `+0x40` and `+0x4C`;
+the paired layout reproduces the complete four-row table. All 58 compiler-only
+functions remain exact, and raw object changes are confined to debug sections.
+Type emission order shifts: the counts of type entries and full definitions
+at their retail positions each fall by one; their order-based LCS counts and
+all other aggregate debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
