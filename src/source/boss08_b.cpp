@@ -290,77 +290,115 @@ ccBoss08_b::~ccBoss08_b()
     delete clump;
 }
 
+#line 823
 void ccBoss08_b::Main()
-{
-    ccChar* ch;
-    int i;
+{ ccChar* ch; int i;
+    if (exit) return;
 
-    if (!exit) {
-        CalcReal(0);
-        CalcTargetInfo();
-        ccTransPosW2P(centerPosP, centerPos);
-        centerDist = ccGetDist(posP, centerPosP);
-        centerDirc = ccGetDirc(posP, centerPosP);
-        if (stop) {
-            stopCount++;
-            if (stopCount > 60) {
-                stopCount = 0;
-                stop = 0;
-            }
 
-            moveSpd = 0.0f;
-        }
-        else {
+    CalcReal(0);
+
+
+    CalcTargetInfo();
+
+
+    ccTransPosW2P(centerPosP, centerPos);
+    centerDist = ccGetDist(posP, centerPosP);
+    centerDirc = ccGetDirc(posP, centerPosP);
+
+
+
+    if (stop) {
+        stopCount++;
+        if (stopCount > 60) {
             stopCount = 0;
+            stop = 0;
         }
-
-        Think();
-        Action();
-        if (lockPlayer) {
-            for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.GetMemberChar(i);
-                if (ccCheckTarget(ch)) {
-                    ch->EntryAffect(this, 5, 0, 0, 0);
-                }
-            }
-
-            if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
-                ccMenu->SetMenuForbid(1);
-                if (bReserveForbidChatExcept) {
-                    ccMenu->forbidChatExcept = 1;
-                }
-
-                bReserveForbidMenu = 0;
-                bReserveForbidChatExcept = 0;
-            }
-        }
-        else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
-            ccMenu->forbid = 0;
-            ccMenu->forbidChatExcept = 0;
-            bReserveForbidMenu = 0;
-            bReserveForbidChatExcept = 0;
-        }
-
-        Move();
-        if (bossCam && bossCamSW) {
-            bossCam->CamMain();
-        }
-
-        if (stageSW) {
-            DrawStageEffect();
-        }
-
-        if (drawSW) {
-            PreDrawAnm();
-            Draw();
-        }
-
-        DrawAfterImages();
-        Slave();
-        condition.hold = 0;
+        moveSpd = 0.0f;
+    } else {
+        stopCount = 0;
     }
+
+
+    Think();
+
+    Action();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if (lockPlayer) {
+
+
+
+        for (i = 0; i < 3; i++) {
+            ch = ccPartyManager.GetMemberChar(i);
+            if (ccCheckTarget(ch))
+                ch->EntryAffect(this, 5, 0, 0, 0);
+        }
+
+
+
+
+
+        if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
+            ccMenu->SetMenuForbid(1);
+            if (bReserveForbidChatExcept) {
+                ccMenu->forbidChatExcept = 1;
+            }
+            bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
+        }
+
+    }
+
+    else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
+        ccMenu->forbid = 0;
+        ccMenu->forbidChatExcept = 0;
+        bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
+    }
+
+
+
+    Move();
+
+
+    if (bossCam && bossCamSW) {
+        bossCam->CamMain();
+    }
+
+    if (stageSW) DrawStageEffect();
+    if (drawSW) {
+        PreDrawAnm();
+        Draw();
+    }
+
+    DrawAfterImages();
+
+
+
+
+    Slave();
+
+
+    condition.hold = 0;
 }
 
+#line 788
 // Runs the roots; quake timers shake the camera
 inline void ccBoss08_b::Slave()
 {

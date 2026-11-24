@@ -7086,6 +7086,18 @@ stream-menu request, draw/exit calls and command deletion. All 25 rows
 reproduce retail lines 2129–2181 byte for byte; only `.line` changes in the
 raw object.
 
+`ccBoss08_b::Main` uses the matched boss02/Kyvia party-affect and
+menu-reservation layouts: the affect call follows an unbraced condition,
+both reservation resets share each path’s row, and stage drawing shares
+its guard. These remove four extra rows. Its exit test is a short early
+return; the equivalent outer `if (!exit)` block adds a closing-brace line
+that does not fit retail’s final hold/reset rows. Both forms preserve
+native code and function records. Locals share the opening-brace row and
+the stop-handling `else` shares its preceding brace. Preserve menu
+predicates, stop handling and virtual-call order. All 44 rows reproduce
+retail lines 824–928 byte for byte; code, data and relocations remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
