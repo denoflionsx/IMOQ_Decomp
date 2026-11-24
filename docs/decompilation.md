@@ -6417,6 +6417,16 @@ returns and dispatch. All 54 compiler-only functions and function attributes
 remain exact, as do all five image hashes; raw changes are confined to debug
 sections.
 
+`ccBoss02::ActionDecision` uses short guards for pattern-table selection,
+the movement counter, repeated target direction/distance updates, the lock
+state, target-position pointer and escape flag. These remove thirteen extra
+rows. With recorded gaps, all 48 rows at lines 1617 through 1721 match retail.
+Preserve the double-precision PP thresholds and branch order, repeated target
+tests, target acquisition, recorded unused local, final state stores and
+pointer fallback. All 54 compiler-only functions and function attributes
+remain exact, as do all five image hashes; raw changes are confined to debug
+sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
