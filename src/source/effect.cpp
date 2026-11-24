@@ -7998,34 +7998,28 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
     return eff;
 }
 
+#line 11504
 void effSkillBreakSE(float* pos, int attr)
 {
     int id = -1;
 
     switch (attr & 0xFC) {
     case 0x4:
-        id = 0x41;
-        break;
+        id = 0x41; break;
     case 0x8:
-        id = 0x42;
-        break;
+        id = 0x42; break;
     case 0x20:
-        id = 0x43;
-        break;
+        id = 0x43; break;
     case 0x40:
-        id = 0x44;
-        break;
+        id = 0x44; break;
     case 0x80:
-        id = 0x45;
-        break;
+        id = 0x45; break;
     case 0x10:
-        id = 0x23;
-        break;
+        id = 0x23; break;
     }
 
-    if (id >= 0) {
+    if (id >= 0)
         ccSeOn3D(id, pos);
-    }
 }
 
 #line 11532

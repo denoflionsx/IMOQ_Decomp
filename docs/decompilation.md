@@ -5850,6 +5850,14 @@ and break rows, default color and final `col` return. All 113 compiler-only
 functions and the function attributes remain exact; raw changes are confined
 to debug sections.
 
+`effSkillBreakSE` keeps each sound-ID assignment and switch-arm `break` on
+one line, following the matched `ccFallElement::Shock` layout. Separate breaks
+add rows at `+0x68`, `+0x74`, `+0x80`, `+0x8C` and `+0x98`. The paired arms,
+recorded gaps and unbraced final sound guard reproduce the complete 13-row
+table at lines 11505 through 11525. Keep the default `-1`, case order, attribute
+mask, six sound IDs and existing `ccSeOn3D` call. All 113 compiler-only functions
+and the function attributes remain exact; only the raw `.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
