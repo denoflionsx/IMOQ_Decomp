@@ -7805,33 +7805,38 @@ ccEffect* effAbilityDown(ccChar* tp, int ab)
     return eff;
 }
 
+#line 11280
 int checkEffAbilityColor(int ab)
 {
-    int col = 6;
 
-    switch (ab) {
+    int col = 6; switch (ab) {
     case 29:
     case 13:
         col = 0;
         break;
+
     case 30:
     case 14:
     case 21:
         col = 1;
         break;
+
     case 31:
     case 15:
         col = 2;
         break;
+
     case 32:
     case 16:
     case 20:
         col = 3;
         break;
+
     case 33:
     case 17:
         col = 4;
         break;
+
     case 34:
     case 18:
     case 0:
@@ -7841,6 +7846,11 @@ int checkEffAbilityColor(int ab)
         col = 5;
         break;
     }
+
+
+
+
+
 
     return col;
 }

@@ -5841,6 +5841,15 @@ pairs, coordinate conversions, scale stores, facing and manager inlines unchange
 All 195 compiler-only functions and the function attributes remain exact;
 raw changes are confined to debug sections.
 
+`checkEffAbilityColor` keeps its `col = 6` declaration and `switch (ab)` on
+one source line. Separating them adds a dispatch row at `+0x4`. The paired
+initialization and recorded case gaps reproduce the complete 14-row table at
+lines 11283 through 11327. The final `jr` takes the closing brace's line, so
+keep the return one line before it. Preserve the case order, separate assignment
+and break rows, default color and final `col` return. All 113 compiler-only
+functions and the function attributes remain exact; raw changes are confined
+to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
