@@ -941,13 +941,14 @@ void ccBoss02::Think()
     }
 }
 
+#line 1576
 void ccBoss02::ResetData()
 {
-    if (!lockPlayer && m_bEraseTarget) {
-        OnBodyHit();
-        EntryCmndTarget();
-        EntryFlg = 0;
+    if (!lockPlayer) {
+        if (m_bEraseTarget) { OnBodyHit(); EntryCmndTarget(); EntryFlg = 0; }
     }
+
+
 
     ActionFlg = 0;
     ActionStartFlg = 1.0f;
@@ -965,6 +966,7 @@ void ccBoss02::ResetData()
     EscapeActCou = 0;
 }
 
+#line 1226
 void ccBoss02::ActionDecision()
 {
     int CharFlg;

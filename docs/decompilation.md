@@ -6354,6 +6354,16 @@ party loop, stop handling, virtual dispatch, animation path and final hold reset
 All 54 compiler-only functions and the function attributes remain exact,
 as do all five image hashes; raw changes are confined to debug sections.
 
+`ccBoss02::ResetData` keeps `!lockPlayer` as an outer guard and the target
+test as a short nested guard containing `OnBodyHit`, `EntryCmndTarget` and
+the `EntryFlg` reset, matching `Pattern03`'s three-action guard. This restores
+the missing `+0x1c` test row and removes three extra action rows. With recorded
+gaps, all 18 rows at lines 1577 through 1598 match retail. Preserve every
+subsequent state store, virtual speed-up call and HP snapshot. All 54
+compiler-only functions and the function attributes remain exact, as do all
+five image hashes. Raw changes are confined to debug sections and normalized
+private numeric suffixes; the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
