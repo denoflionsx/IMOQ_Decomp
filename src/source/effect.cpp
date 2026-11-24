@@ -3892,35 +3892,38 @@ ccEffect* effHitMarkStr(float* pos, float* rot, ccLayer* layerPtr)
     return eff;
 }
 
+#line 5736
 ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker)
 {
     ccEffect* eff;
     float size;
-    sceVu0FVECTOR pos;
-    sceVu0FVECTOR rot;
-    sceVu0FVECTOR a;
-    sceVu0FVECTOR b;
-    sceVu0FVECTOR scale;
+    sceVu0FVECTOR pos, rot, a, b, scale;
 
-    if (!ccCheckTarget(target)) {
-        return 0;
-    }
 
-    if (!ccCheckTarget(attacker)) {
-        return 0;
-    }
+
+    if (!ccCheckTarget(target)) return 0;
+
+
+    if (!ccCheckTarget(attacker)) return 0;
 
     eff = effc->NewEffect(170, 0);
+
     if (eff) {
+
+
         SetTarget(eff, target);
+
         sceVu0CopyVector(pos, target->pos);
         pos[2] += 0.5f * target->base->height;
         ZeroVector(rot);
+
+
         if (target == attacker) {
             sceVu0CopyVector(b, target->dirc);
             rot[2] = b[2];
-        }
-        else {
+
+
+        } else {
             sceVu0CopyVector(a, target->pos);
             a[2] = 0.0f;
             sceVu0CopyVector(b, attacker->pos);
@@ -3929,22 +3932,32 @@ ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker)
             rot[2] = DEG2RAD(RAD2DEG(atan2f(b[1], b[0])) + 0x4000);
         }
 
+
         sceVu0CopyVector(eff->pos, pos);
+
+
         sceVu0CopyVector(eff->rot, rot);
+
+
         switch (ccCheckObjectSize(target)) {
         case 4:
             size = 1.0f;
             break;
         case 3:
+
             size = 2.0f;
             break;
         case 1:
+
             size = 3.5f;
             break;
         }
 
+
         sceVu0ScaleVector(scale, oneVector, size);
         sceVu0CopyVector(eff->scale, scale);
+
+
         sceVu0CopyVector(pos, target->pos);
         ccSeOn3D(0x63, pos);
     }

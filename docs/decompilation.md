@@ -6827,6 +6827,14 @@ declarations without changing their order or scope. Preserve the existing
 sound call. All 20 rows reproduce retail lines 7477–7512 byte for byte,
 preserving native code, data, relocations and local records.
 
+`effAttributeGuard` keeps both failed target-validity returns on their
+guard rows, removing `+0x30` and `+0x50`. Group the five vector declarations
+in their original order, and cuddle the rotation fallback's `else` to fit
+the gap before its first vector copy. Preserve `SetTarget`, both rotation
+paths, the object-size switch and final scale/sound setup. All 33 rows
+reproduce retail lines 5737–5806 byte for byte, with only `.line` changed in
+the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
