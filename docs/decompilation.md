@@ -7077,6 +7077,15 @@ copy, completion checks, player lock and camera/layer sequence. All 32 rows
 reproduce retail lines 2261–2327 byte for byte; only `.line` changes in the
 raw object.
 
+`ccBoss08_b::OnThinkDie` pairs its camera-position copy and height
+write and keeps fade deletion and optional camera-mode calls with their
+guards, removing three extra rows. Like the matched wave routine, locals
+share the opening-brace row; their order and scope stay unchanged. Keep
+`break` with the hold/menu wait guard, preserving short-circuit order, the
+stream-menu request, draw/exit calls and command deletion. All 25 rows
+reproduce retail lines 2129–2181 byte for byte; only `.line` changes in the
+raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

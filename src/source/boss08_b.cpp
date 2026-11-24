@@ -1373,54 +1373,63 @@ void ccBoss08_b::OnThinkBodyPress()
     }
 }
 
+#line 2128
 void ccBoss08_b::OnThinkDie()
-{
-    sceVu0FVECTOR p;
-    sceVu0FVECTOR d;
-    sceVu0FVECTOR offset;
-    int count;
-
+{ sceVu0FVECTOR p, d, offset; int count;
     switch (actProccess) {
     case 0:
+
         EraseCmndTarget();
         LockPlayer(0);
-        sceVu0CopyVector(p, pos);
-        p[2] += 200.0f;
+
+
+
+        sceVu0CopyVector(p, pos); p[2] += 200.0f;
         ZERO_VECTOR(offset);
         offset[0] = 1500.0f;
         offset[2] = 200.0f;
         sceVu0CopyVector(d, dirc);
         OnMagicCamera(p, d, offset, 2);
+
         m_stageEff = scFadeDef->EntryFlash3(90, 0x7FFF, 1, 0x80FFFFFF);
+
         actProccess++;
+
         break;
     case 1:
-        count = actCount++;
-        if (condition.hold || ccMenu->CheckMenuType() != -1) {
-            break;
-        }
 
-        if (CheckFadeOf(m_stageEff)) {
-            DeleteFadeOf(m_stageEff);
-        }
+        count = actCount++;
+
+        if (condition.hold || ccMenu->CheckMenuType() != -1) break;
+
+        if (CheckFadeOf(m_stageEff)) DeleteFadeOf(m_stageEff);
 
         ccMenu->RequestStreamMenu(0x55, 0);
+
+
         OffDraw();
+
         actProccess++;
+
         break;
     case 2:
+
+
         if (ccMenu->CheckMenuType() == -1) {
-            if (bossCam) {
-                bossCam->SetMode(6, 0.0f, 0, 0);
-            }
+
+            if (bossCam) bossCam->SetMode(6, 0.0f, 0, 0);
+
 
             OnExit();
+
+
             ccDeleteCmnd(this);
         }
         break;
     }
 }
 
+#line 2004
 void ccBoss08_b::OnThinkMagic()
 {
     sceVu0FVECTOR cp;
