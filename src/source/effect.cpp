@@ -1031,6 +1031,7 @@ ccEffect* ccNewEffect(int e)
     return effc->NewEffect(e, 0);
 }
 
+#line 1792
 void ccEffect::InitEffect(int effectID, int sw)
 {
     int t;
@@ -1041,12 +1042,15 @@ void ccEffect::InitEffect(int effectID, int sw)
     ZeroVector(rot);
     ZeroVector(speed);
     sceVu0CopyVector(scale, oneVector);
+
     dispSW = 1;
     distSW = 1;
     zyxFlag = 1;
     pauseSW = 0;
+
     param = 0;
     level = 0;
+
     id = effectID;
     status = 1;
     flags = 0;
@@ -1058,14 +1062,18 @@ void ccEffect::InitEffect(int effectID, int sw)
     rotSpeed[0] = rotSpeed[1] = rotSpeed[2] = rotSpeed[3] = 0;
     velocity = 0.0f;
     transparency = 1.0f;
-    sn = effectSerialNum;
-    effectSerialNum++;
+
+
+    sn = effectSerialNum; effectSerialNum++;
+
+
     targetPtr = 0;
     effPtr = 0;
     posPtr = 0;
     rotPtr = 0;
     linkPtr = 0;
     layer = 0;
+
     for (i = 0; i < 4; i++) {
         temp[i].i = 0;
     }
@@ -1073,12 +1081,12 @@ void ccEffect::InitEffect(int effectID, int sw)
     if (effectID < 0) {
         return;
     }
-
     if (sw) {
         t = effectStrTbl[effectID].type;
         cp = effcStr;
-    }
-    else {
+
+
+    } else {
         t = effectTbl[effectID].type;
         cp = effc;
     }
@@ -1092,17 +1100,22 @@ void ccEffect::InitEffect(int effectID, int sw)
         static_cast<ccEff*>(effPtr)->SetPrim(static_cast<ccEff*>(effPtr)->GetPrim() & ~0x20);
         break;
     case 1:
+
         effPtr = new ccAnm;
         static_cast<ccAnm*>(effPtr)->SetAnm((ccAnmChunk*)cp->adrs[effectID], 0);
         static_cast<ccAnm*>(effPtr)->SetFogSw(0);
         break;
     case 0:
+
         effPtr = new ccClump((ccClumpChunk*)cp->adrs[effectID]);
         static_cast<ccClump*>(effPtr)->SetFogSw(0);
         break;
     }
+
+
 }
 
+#line 1852
 static inline void SetShadowLength(ccDrawEnv* e, float l)
 {
     e->shadowLength = l;

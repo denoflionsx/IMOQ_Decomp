@@ -6835,6 +6835,15 @@ paths, the object-size switch and final scale/sound setup. All 33 rows
 reproduce retail lines 5737–5806 byte for byte, with only `.line` changed in
 the raw object.
 
+`ccEffect::InitEffect` keeps `sn = effectSerialNum; effectSerialNum++;`
+on one row, removing `+0x128`. Preserve the separate statements: retail
+loads the global, stores `sn`, then reloads the global for its increment.
+The table-selection `else` shares the preceding brace row to fit the gap
+before the normal table lookup. Keep the vector helpers, bitfield writes,
+local order, temporary-clear loop and effect-type allocation switch.
+All 50 rows reproduce retail lines 1793–1873 byte for byte, preserving
+native code, data, relocations and local records.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
