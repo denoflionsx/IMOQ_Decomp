@@ -4275,22 +4275,17 @@ static inline void EffAssert(unsigned char c)
     }
 }
 
+#line 6244
 ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
 {
     ccParticleGenerator* gp;
-    ccEffect* eff1;
-    ccEffect* eff2;
-    sceVu0FVECTOR r;
-    sceVu0FVECTOR pp;
-    float z0;
-    float z1;
-    float z2;
-    int i;
-    int p1 = -1;
-    int p2 = -1;
-    int p3 = -1;
+    ccEffect* eff1; ccEffect* eff2;
+    sceVu0FVECTOR r, pp;
+    float z0, z1, z2;
+    int i; int p1 = -1; int p2 = -1; int p3 = -1;
     short et[4][3] = { { 185, 186, 187 }, { 87, 88, 89 }, { -1, -1, -1 }, { 188, -1, -1 } };
     int rn;
+
 
     switch (atr) {
     case 0x4:
@@ -4298,28 +4293,36 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
         p3 = 0;
         break;
     case 0x10:
+
         p1 = 6;
         p2 = 5;
         p3 = 1;
         break;
     case 0x40:
+
         p1 = -14;
         p3 = 2;
         break;
     case 0x80:
+
         p1 = 0x58;
         p3 = 3;
         break;
     }
 
+
+
+
     EffAssert(ccCheckTarget(t));
+
     eff1 = effc->NewEffect(p1, 0);
+
     if (eff1) {
         eff1->lifeTime = 300;
         eff1->param = atr;
         sceVu0CopyVector(eff1->offset, p);
-        eff1->targetPtr = t;
-        sceVu0CopyVector(eff1->posT, eff1->targetPtr->pos);
+        SetTarget(eff1, t);
+
         switch (p3) {
         case 1:
             ClearVector(r);
@@ -4327,38 +4330,57 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
             sceVu0CopyVector(eff1->rot, r);
             break;
         case 3:
+
             ClearVector(r);
             r[0] = DEG2RAD(0x2000);
             sceVu0CopyVector(eff1->rot, r);
             sceVu0ScaleVector(eff1->scale, oneVector, 4.0f);
+
+
+
             static_cast<ccClump*>(eff1->effPtr)->SetFogSw(1);
+
             break;
         default:
+
+
+
+
             ClearVector(r);
             rn = rand() >> 3;
             r[0] = DEG2RAD(rn & 0x7000);
             r[1] = DEG2RAD((rn << 4) & 0x7000);
             r[2] = DEG2RAD((rn << 8) & 0xF000);
             sceVu0CopyVector(eff1->rot, r);
-            if (p3 == 0) {
-                static_cast<ccClump*>(eff1->effPtr)->SetFogSw(1);
-            }
+
+
+
+
+            if (p3 == 0) static_cast<ccClump*>(eff1->effPtr)->SetFogSw(1);
             break;
         }
 
+
+
         eff1->speed[2] = -20.0f;
+
         t->GetPos(r);
         sceVu0AddVector(r, r, p);
         r[2] = p[2];
         sceVu0CopyVector(eff1->pos, r);
+
         eff1->flags = 1;
+
         if (p2 > 0) {
             eff2 = effc->NewEffect(p2, 0);
+
             if (eff2) {
                 eff2->lifeTime = 300;
                 eff2->linkPtr = eff1;
             }
         }
+
+
 
         t->GetPos(pp);
         z0 = pp[2];
@@ -4366,16 +4388,16 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
         pp[3] = 1.0f;
         z2 = -1.0f * (500.0f + pp[2]);
         z1 = ccLandHitCheck2(pp, z2, 0x20000000);
-        if (z1 == 9900.0f) {
-            eff1->temp[0].f = z0;
-        }
-        else {
-            eff1->temp[0].f = z1;
-        }
+        if (z1 == 9900.0f) eff1->temp[0].f = z0;
+        else eff1->temp[0].f = z1;
+
+
 
         for (i = 0; i < 3; i++) {
             if (et[p3][i] > 0) {
+
                 gp = new ccParticleGenerator(&particleGeneratorTbl[et[p3][i]], 0, 0, 0, 0);
+
                 gp->SyncPos(eff1->pos);
                 gp->syncSW = &eff1->flags;
                 startParticleGenerator(gp);

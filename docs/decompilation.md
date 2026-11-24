@@ -6873,6 +6873,15 @@ gap. Preserve every attribute choice, separate scale branch, texture
 rotation, fog switch and random call. All 68 rows reproduce retail lines
 8225–8338 byte for byte; only `.line` changes in the raw object.
 
+`effMeteoFireBall2` uses the existing `SetTarget` helper, like the
+matched target effects, removing the separate target-position copy row at
+`+0x180`. Group the three sentinel initializers and keep the default fog
+call and terrain-height choice on their guard rows. These remove six extra
+rows. Group preceding declarations without moving any local, preserving
+the assertion, every meteor variant, secondary-effect link and particle
+sync fields. All 71 rows reproduce retail lines 6245–6374 byte for byte,
+preserving native code, data, relocations and local records.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
