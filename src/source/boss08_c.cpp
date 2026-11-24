@@ -853,50 +853,55 @@ void ccBoss08_c::OnThinkEntryEye()
     }
 }
 
+#line 1342
 void ccBoss08_c::OnThinkWave()
 {
-    sceVu0FVECTOR v;
-    int aws;
+    sceVu0FVECTOR v; int aws; switch (actProccess) {
 
-    switch (actProccess) {
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
         anmw->SetAnm(anmw->anmChunk, 0);
         anmw->frameSpd = 0x200;
         actProccess++;
+
         break;
+
     case 1:
         if (anm->frameNow >= 70) {
             if (anm->frameNow == 70) {
+
                 scFadeDef->EntryFlash(15, 0x80E0FFFF);
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             }
+
             else if (anm->frameNow == 85) {
                 ccBossSkillDamage(this, pos, 59);
             }
 
-            v[0] = v[1] = v[2] = 50.0f;
-            v[3] = 1.0f;
+
+            v[0] = v[1] = v[2] = 50.0f; v[3] = 1.0f;
             bossCam->QuakeCam(v);
+
             aws = anmw->AnimateForward();
             anmw->SetMatrix_PosRotZYX(pos, dirc);
             worldman->SetActiveLayer(3);
             anmw->Draw();
             worldman->SetActiveLayer(0);
+
             if (aws && anmStatus) {
                 ChangeNextPattern();
             }
         }
-        break;
     }
 }
 
+#line 1405
 // Fades out, then sweeps the laser while the eyes rain fire
 static inline void SetKillerTransparency(ccBoss08_c* b, float t)
 {

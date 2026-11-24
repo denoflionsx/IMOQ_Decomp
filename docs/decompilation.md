@@ -5693,6 +5693,15 @@ gaps reproduce the complete fourteen-row table at lines 3667 through 3723.
 Keep the target checks, distance inline and damage calls unchanged. All 34
 compiler-only functions remain exact; only the raw object's line table changes.
 
+`ccBoss08_c::OnThinkWave` puts the quake vector's three equal components and
+homogeneous component on line 1373, as in the stardust setup. A separate
+`v[3]` store adds a row at `+0x1B8`. The local declarations share the first
+switch line to preserve their function scope within retail's one-line opening
+gap. The last case falls out of the switch without a redundant `break`.
+Those layouts and the recorded gaps reproduce the complete 29-row table at
+lines 1343 through 1387. All 58 compiler-only functions remain exact; only
+the raw object's line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
