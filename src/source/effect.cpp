@@ -7357,6 +7357,7 @@ void effSkillTornadeObjectPos(float* tpos, float* offset, float* v, int atr, int
     }
 }
 
+#line 10379
 void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
 {
     ccEffect* eff;
@@ -7367,45 +7368,76 @@ void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
     int en;
     int tn;
 
+
+
     rn = rand() >> 3;
     p1 = rn & 3;
-    tn = atr & 0xFC;
-    switch (tn) {
+
+    tn = atr & 0xFC; switch (tn) {
     case 0x4:
         en = p1 + 0x5C;
+
         s = 0.1f * (0.5f * ((rn >> 2) % 7 + 3));
         break;
     case 0x8:
+
         en = p1 + 0x60;
+
         s = 0.1f * ((rn >> 2) % 7 + 3);
         break;
     case 0x10:
+
         en = 0x64;
+
         s = 0.1f * (4.0f * ((rn >> 2) % 7 + 3));
         break;
     case 0x20:
+
         en = 0x65;
+
         s = 1.0f;
         break;
     }
 
     eff = effc->NewEffect(en, 0);
+
     if (eff) {
+
+
         eff->lifeTime = 35;
+
+
+
         sceVu0CopyVector(eff->speed, v);
+
+
+
         sceVu0CopyVector(eff->posT, tpos);
+
+
+
+
+
         eff->velocity = 0.1f * (v[3] * ((rn & 0xFF0) % 7 + 1));
+
+
         eff->rotSpeed[2] = rn & 0xF000;
+
+
         sceVu0ScaleVector(eff->scale, oneVector, s);
+
+
         if (atr & 0x30) {
             tex = TexOf(eff);
             eff->texAnmPat = p1;
             tex->rotate = DEG2RAD((rand() >> 3) & 0xF100);
-        }
-        else {
+
+        } else {
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[1] = (rn >> 8) & 0xF000;
         }
+
+
 
         switch (atr & 0xFC) {
         case 0x4:
@@ -7414,8 +7446,20 @@ void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
             break;
         }
 
+
+
         SetOffset(eff, offset);
     }
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 10496

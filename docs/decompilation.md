@@ -6904,6 +6904,13 @@ order, and the retail bug that tests `ff[0]` before deleting `ff[1]` in both
 force-field branches. All 42 rows reproduce retail lines 1385–1458 byte for
 byte, preserving native code, data, relocations and local records.
 
+`effSkillTornadeObjPos` keeps its selector assignment and `switch` on
+one row, following the matched `effSmokeRock` dispatch. This removes the
+extra row at `+0x54`. The texture branch shares its `else` brace to fit the
+retail spacing. Preserve all seven locals in order, every effect/scale
+choice, `TexOf`, fog selection and `SetOffset`. All 34 rows reproduce retail
+lines 10380–10481 byte for byte; only `.line` changes in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
