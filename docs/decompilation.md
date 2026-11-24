@@ -6173,6 +6173,15 @@ return values. The owning system unit includes this source; all 145
 compiler-only functions and the function attributes remain exact, as do all
 five image hashes. Raw changes are confined to debug sections.
 
+`ccModelDmaTag_GetUseSize` does not recover its five missing rows by
+wrapping the final `0x400` conditional term onto another source line. MWCC
+keeps the entire return expression attributed to its first line. Retail
+records only the `n` local, matching its existing quotient register. Reusing
+`vertexNum` for the preceding per-block terms restores some row boundaries
+but changes native code in both this function and its inlined
+`ccSetModelPacket` caller. Both trials are reverted; retain the original
+expression until its source structure is supported by stronger evidence.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
