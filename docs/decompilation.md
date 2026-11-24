@@ -6008,6 +6008,17 @@ exhaustion return. All 55 compiler-only functions and the function attributes
 remain exact, as do all five image hashes; raw changes are confined to debug
 sections.
 
+`ccSeOn3D` uses the SDK `sceMSIn_MakeHsPrePanpot`,
+`sceMSIn_MakeHsPrePitchBend` and `sceMSIn_MakeHsNoteOn` constructors. They
+preserve the five-, five- and seven-byte store sequences and restore their
+single source rows. A short velocity-cap guard removes the extra branch row
+at `+0x5C`. Together with the recorded gaps, these forms reproduce all 17 rows
+at lines 521 through 558. Keep the function-scope locals in their recorded
+order, velocity calculation and debug store, negative-velocity return, packed
+pan calculation and rear-source pitch range unchanged. All 55 compiler-only
+functions and the function attributes remain exact, as do all five image
+hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
