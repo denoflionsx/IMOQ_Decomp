@@ -7219,6 +7219,14 @@ remainder-before-absolute random selection, scoped `i` and `id` locals, first
 matching live slave, pause writes and party-failure check. Only `.line`
 changes in the raw object; the following wander anchor stays at 1896.
 
+`ccBoss08KillerEye::Affect` keeps all four locals on the opening-brace
+row, uses unbraced two-line player-lock and negative-damage guards, and
+shares the cheat-HP `else` with its preceding brace. All 32 rows reproduce
+retail lines 2910–2989 byte for byte. Preserve short narrowing in the damage
+calculation, the half-max-HP floor, damage-number call before the negative
+check, condition clearing/death action and both shield cases. Only `.line`
+changes in the raw object; the following `Generate` anchor stays at 2991.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
