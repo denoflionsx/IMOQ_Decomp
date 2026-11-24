@@ -6405,6 +6405,18 @@ sounds, explicit double comparison and every transition. All 54 compiler-only
 functions and the function attributes remain exact, as do all five image
 hashes; the raw object changes only in `.line`.
 
+`ccBoss02::Think` pairs its affect-counter increment and short wrap guard.
+Both action paths use short completion/decision and switch/return guards;
+the fallback direction store is also a short guard. Each following target
+guard keeps its `PosA` store on the test line and its return on a separate
+row. These layouts remove fourteen extra rows. Recorded gaps require the
+two cuddled fallback `else` clauses, case labels paired with `ParticularCount`,
+and grouped empty-case labels. All 39 rows at lines 1431 through 1568 match
+retail. Preserve repeated target tests, float truth tests, both state paths,
+returns and dispatch. All 54 compiler-only functions and function attributes
+remain exact, as do all five image hashes; raw changes are confined to debug
+sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

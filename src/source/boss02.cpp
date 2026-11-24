@@ -837,105 +837,142 @@ static void DroppedFontColor()
     font->SetColor(7);
 }
 
+#line 1430
 void ccBoss02::Think()
 {
-    AFcou++;
-    if (AFcou > AFtiming) {
-        AFcou = 0;
-    }
+
+
+
+
+
+    AFcou++; if (AFcou > AFtiming) { AFcou = 0; }
+
+
+
+
+
+
 
     DmgCheckCount();
+
     switch (actNum) {
     case 0:
-        if (!ExSpinBackFlg) {
-            if (endFlg == 0 && ActionStartFlg == 1.0f) {
-                ActionEnd();
-            }
 
-            if (endFlg == 1 && ActionStartFlg == 0.0f) {
-                ActionDecision();
-            }
+
+
+        if (!ExSpinBackFlg) {
+
+            if (endFlg == 0 && ActionStartFlg == 1.0f) { ActionEnd(); }
+
+            if (endFlg == 1 && ActionStartFlg == 0.0f) { ActionDecision(); }
         }
+
 
         if (ccCheckTarget(targetChar)) {
-            if (ActionStartFlg) {
-                if (condition.hold == 0 || ExSpinBackFlg || Escape) {
-                    SwitchActionPattern(MoveFlg);
-                    return;
-                }
 
+
+            if (ActionStartFlg) {
+
+                if (condition.hold == 0 || ExSpinBackFlg || Escape) { SwitchActionPattern(MoveFlg); return; }
                 moveSpd = 0.0f;
+
+
                 return;
             }
-        }
-        else {
+        } else {
             SetCameraEyes();
             targetChar = RndTarget();
-            if (targetChar) {
-                moveDirc = targetDirc;
-            }
+            if (targetChar) { moveDirc = targetDirc; }
+            if (targetChar) { PosA = targetDist;
 
-            if (targetChar) {
-                PosA = targetDist;
+
                 return;
             }
         }
         break;
-    case 1:
-        ParticularCount();
+    case 1: ParticularCount();
         return;
-    case 2:
-        ParticularCount();
+
+
+
+    case 2: ParticularCount();
         return;
     case 11:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         EPITAPH_FLG = 1;
         NowMode = 3;
         return;
     case 12:
-        if (!ExSpinBackFlg) {
-            if (endFlg == 0 && ActionStartFlg == 1.0f) {
-                ActionEnd();
-            }
 
-            if (endFlg == 1 && ActionStartFlg == 0.0f) {
-                ActionDecision();
-            }
+
+
+
+        if (!ExSpinBackFlg) {
+
+            if (endFlg == 0 && ActionStartFlg == 1.0f) { ActionEnd(); }
+
+            if (endFlg == 1 && ActionStartFlg == 0.0f) { ActionDecision(); }
         }
+
 
         if (ccCheckTarget(targetChar)) {
-            if (ActionStartFlg) {
-                if (condition.hold == 0 || ExSpinBackFlg || Escape) {
-                    SwitchActionPattern(MoveFlg);
-                    return;
-                }
 
+
+            if (ActionStartFlg) {
+
+                if (condition.hold == 0 || ExSpinBackFlg || Escape) { SwitchActionPattern(MoveFlg); return; }
                 moveSpd = 0.0f;
+
+
                 return;
             }
-        }
-        else {
+        } else {
             SetCameraEyes();
             targetChar = RndTarget();
-            if (targetChar) {
-                moveDirc = targetDirc;
-            }
+            if (targetChar) { moveDirc = targetDirc; }
+            if (targetChar) { PosA = targetDist;
 
-            if (targetChar) {
-                PosA = targetDist;
+
+
+
                 return;
             }
         }
         break;
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 13:
-    case 14:
+    case 3: case 4: case 5: case 6: case 7: case 8: case 13: case 14:
         break;
     default:
+
+
+
+
+
         ChangeAction(0, 0, 4);
         break;
     }
