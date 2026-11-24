@@ -4180,12 +4180,13 @@ bit-mask `1` before retaining the dust arguments' recorded `hascall` values.
 Only the raw line-table section changes. All four compiler-only functions
 remain exact, and other debug comparison metrics remain unchanged.
 
-`ccWaterSummonsElement::Level4` retains all 32 retail row addresses with
-the element pointer advanced at the end of the loop body and only the index
-advanced in the `for` clause. The shared clause omits the index-advance row.
-One extra row remains at the second sound call; the two original calls stay
-separate. All 195 compiler-only functions remain exact, and only debug sections
-change. Aggregate debug comparison metrics remain unchanged.
+`ccWaterSummonsElement::Level4` advances the element pointer at the end of
+the loop body and only the index in the `for` clause. A shared increment
+clause omits retail's index-advance row. Both original sound calls share
+line 5673; separate call lines add a row at `+0xE0`. That pairing and the
+recorded statement gaps reproduce the complete 32-row table byte for byte
+at lines 5642 through 5697. All 195 compiler-only functions and the function
+attributes remain exact, and raw changes are confined to debug sections.
 
 `ccThMother` reproduces all 82 retail row addresses with nested event-phase,
 game-pause, and pad-connection guards around the disconnected-pad pause path.

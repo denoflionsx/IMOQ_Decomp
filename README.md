@@ -121,8 +121,8 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,699 of 4,397 line tables. Of those, 2,723 also
-reproduce every column and the spacing between source lines, and 2,700 match
+All row addresses agree in 3,700 of 4,397 line tables. Of those, 2,724 also
+reproduce every column and the spacing between source lines, and 2,701 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 23 differ only in their absolute source lines:
@@ -157,7 +157,6 @@ All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccBossEffMeteoSworm` construction retains all 46 retail rows, with one extra light-range row.
 `ccBossEffStarDustFlash::_Concentrate` retains all 37 retail rows, with three extra distance-branch and effect-parameter rows.
 `ccBossEffStarDustFlash::_Generate` retains all 74 retail rows, with one extra completion-check row.
-`ccWaterSummonsElement::Level4` retains all 32 retail rows, with one extra sound-call row.
 The `ccDrawEnv` constructor retains all four retail rows, with one extra initialization row.
 `CLOUD::Move` retains all thirty-one retail rows, with one extra terrain-assignment row.
 `ccNaviSearchNearLandmarkN` retains all twenty-five retail rows, with one extra loop-body row.

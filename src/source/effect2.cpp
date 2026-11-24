@@ -2866,6 +2866,7 @@ void ccWaterSummonsElement::Level3()
     }
 }
 
+#line 5641
 void ccWaterSummonsElement::Level4()
 {
     ccEffectElement* elm;
@@ -2874,47 +2875,54 @@ void ccWaterSummonsElement::Level4()
     sceVu0FVECTOR r;
     float v;
     int elmNum = m_elmNum;
-
-    // Unused
-    int level = m_level;
+    int level = m_level; // UNUSED: for DWARF
     int i;
-
     for (i = 0; i < elmNum; i++) {
+
+
         if (!elements->elm.m_delFlag) {
             if (--elements->interval <= 0) {
                 if (elements->interval == 0) {
+
+
                     ClearVector(r);
                     r[0] = DEG2RAD(-0x4000);
                     r[2] = ccRandF(3.1415927f);
                     v = 45.0f;
+
+
                     effRadiateSomething2(elements->elm.m_pos, r, v, 8, 10);
+
+
+
                     effSummonRingElement(elements->elm.m_pos, r, 0xA1);
+
+
                     if (!(i & 3)) {
-                        ccSeOn3D(0x23, m_tPos);
-                        ccSeOn3DNote(0x42, m_tPos, 0x34);
+                        ccSeOn3D(0x23, m_tPos); ccSeOn3DNote(0x42, m_tPos, 0x34);
                     }
 
                     if (i & 1) {
                         ccElementShock(elements->elm.m_pos, 8);
-                    }
 
+                    }
                     if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
                         SkillDamage(m_skillPtr);
                     }
                 }
-
-                elm = &elements->elm;
-                elm->Main();
+                elm = &elements->elm; elm->Main();
             }
 
             allEnd = 0;
         }
+
         elements++;
     }
 
     if (allEnd) {
         m_delFlag = 1;
     }
+
 }
 
 #line 5700
