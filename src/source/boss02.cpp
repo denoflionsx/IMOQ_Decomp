@@ -2672,47 +2672,60 @@ void ccBoss02::ThunderAttack()
 }
 
 #line 3445
+#line 3688
 void ccBoss02::BlazeAttack()
 {
     sceVu0FMATRIX Mat;
     sceVu0FVECTOR Vec[4];
-    float Y;
-    float Z;
-    float Rot;
-    float Rot2;
+    float Y, Z;
+    float Rot, Rot2;
     int n;
 
     sceVu0UnitMatrix(Mat);
+
     ClearVector(Vec[0]);
     ClearVector(Vec[1]);
     ClearVector(Vec[2]);
     ClearVector(Vec[3]);
-    Rot = dirc[2] + ccRandF(0.2f);
-    if (!(Rot <= 3.1415927f)) {
-        Rot -= 6.2831855f;
-    }
 
-    if (Rot < -3.1415927f) {
-        Rot += 6.2831855f;
-    }
+
+    Rot = dirc[2] + ccRandF(0.2f);
+
+
+    if (!(Rot <= 3.1415927f)) { Rot -= 6.2831855f; }
+    if (Rot < -3.1415927f) { Rot += 6.2831855f; }
+
+
+
+
 
     sceVu0CopyVector(Vec[0], pos);
+
     for (n = 0; n < 3; n++) {
+
         sceVu0UnitMatrix(Mat);
+
         Y = (ccRand() % 5) * 100 + 1200;
         Y = abs(Y);
         Vec[1][0] = Y;
+
         Z = (ccRand() % 6) * 100;
         Z = abs(Z);
         Vec[2][0] = Z;
+
         Y = (ccRand() % 5) * 100;
         Y = abs(Y);
         Vec[1][2] = 500.0f + Y;
+
+
         Z = (ccRand() % 5) * 100;
         Z = abs(Z);
         Vec[2][2] = 800.0f + Z;
+
+
         sceVu0CopyVector(Vec[3], targetChar->pos);
         Vec[3][2] = 10.0f;
+
         switch (n) {
         case 0:
             Vec[1][0] = Vec[1][0];
@@ -2721,32 +2734,36 @@ void ccBoss02::BlazeAttack()
         case 1:
             Vec[1][0] = -Vec[1][0];
             Vec[2][0] = -abs(ccRand() % 5) * 100 - 400;
+
             break;
         case 2:
+
+
             Vec[1][0] = Vec[1][0] * (0.5 + ccRandF(1.0f));
             Vec[2][0] *= ccRandF(0.3f);
             Rot = dirc[2];
+
             Y = (ccRand() % 5) * 100 + 800;
             Y = abs(Y);
             Vec[1][2] = 50.0f + Y;
+
+
             Z = abs(ccRand() % 5) * 100;
             Vec[2][2] = 100.0f + Z;
             break;
         }
 
+
         sceVu0RotMatrixZ(Mat, Mat, Rot);
+
         sceVu0ApplyMatrix(Vec[1], Mat, Vec[1]);
-        // Unused
-        Rot2 = -3.1415927f;
-        sceVu0ApplyMatrix(Vec[2], Mat, Vec[2]);
+        Rot2 = -3.1415927f; sceVu0ApplyMatrix(Vec[2], Mat, Vec[2]); // UNUSED: for DWARF (Rot2)
+
         sceVu0AddVector(Vec[1], Vec[1], pos);
         sceVu0AddVector(Vec[2], Vec[2], Vec[3]);
-        if (n != 0) {
-            ccBossEffBlazeMissileCreate(Vec, 0, 0, 0);
-        }
-        else {
-            ccBossEffBlazeMissileCreate(Vec, 1, MagicDamage, bossCam);
-        }
+        if (n != 0) { ccBossEffBlazeMissileCreate(Vec, 0, 0, 0); }
+        else { ccBossEffBlazeMissileCreate(Vec, 1, MagicDamage, bossCam); }
+
     }
 }
 

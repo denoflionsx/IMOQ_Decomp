@@ -6460,6 +6460,16 @@ callback distinction. All 54 compiler-only functions and function attributes
 remain exact, as do all five image hashes; raw changes are confined to debug
 sections.
 
+`ccBoss02::BlazeAttack` uses the same short angle clamps and launch arms
+verified in `ThunderAttack`, removing five extra rows. Pair its float
+declarations and retain the unused `Rot2` assignment on the second vector
+transform's row. With recorded gaps, all 53 rows at lines 3689 through 3780
+match retail. Preserve blaze's absolute-value lateral formulas and 400-unit
+offsets, double scaling, case-2 direction reset, single matrix rotation and
+callback distinction. All 54 compiler-only functions and function attributes
+remain exact, as do all five image hashes; the raw object changes only in
+`.line`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
