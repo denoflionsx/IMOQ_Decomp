@@ -6781,6 +6781,15 @@ writes. The first row is the exit test, not the function brace. All 66 rows
 reproduce retail lines 1121–1246 byte for byte, preserving the native object
 outside debug sections.
 
+`FOOT::CheckDirection` combines each bounds test with the current
+room's door bit, then checks the two neighboring door bits in a nested
+condition. This restores rows at `+0xB0`, `+0x174`, `+0x224` and `+0x2D4`
+and removes the earlier rows at `+0x68`, `+0x12C`, `+0x1DC` and `+0x28C`.
+Keep all link sources, including the first direction's repeated source cell,
+and the three locals in their original order. The first row is `d = 0;`.
+All 32 rows reproduce retail lines 1252–1312 byte for byte; only `.line`
+changes in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

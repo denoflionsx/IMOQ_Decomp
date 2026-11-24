@@ -6071,14 +6071,15 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
     return 1;
 }
 
-#line 1219
+#line 1247
 unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
 {
     int roomsize;
     int door;
     int d;
-
     d = 0;
+
+
     switch (size) {
     case 0:
         roomsize = 4;
@@ -6094,41 +6095,51 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
         break;
     }
 
-    if (y - 1 > 0) {
-        if (RealMap[level][x + door][y].d && RealMap[level][x + door][y - 1].d && RealMap[level][x + door + 1][y - 1].d) {
+
+    if (y - 1 > 0 && RealMap[level][x + door][y].d) {
+        if (RealMap[level][x + door][y - 1].d && RealMap[level][x + door + 1][y - 1].d) {
+
+
+
             RealMap[level][x + door][y].next = RealMap[level][x + door][y - 1].here;
             RealMap[level][x + door + 1][y].next = RealMap[level][x + door][y - 1].here;
             d |= 1;
         }
     }
 
-    if (y + roomsize < 80) {
-        if (RealMap[level][x + door][y + roomsize - 1].d && RealMap[level][x + door][y + roomsize].d && RealMap[level][x + door + 1][y + roomsize].d) {
+    if (y + roomsize < 80 && RealMap[level][x + door][y + roomsize - 1].d) {
+        if (RealMap[level][x + door][y + roomsize].d && RealMap[level][x + door + 1][y + roomsize].d) {
+
             RealMap[level][x + door][y + roomsize - 1].next = RealMap[level][x + door][y + roomsize].here;
             RealMap[level][x + door + 1][y + roomsize - 1].next = RealMap[level][x + door + 1][y + roomsize].here;
+
             d |= 2;
         }
     }
 
-    if (x - 1 > 0) {
-        if (RealMap[level][x][y + door].d && RealMap[level][x - 1][y + door].d && RealMap[level][x - 1][y + door + 1].d) {
+    if (x - 1 > 0 && RealMap[level][x][y + door].d) {
+        if (RealMap[level][x - 1][y + door].d && RealMap[level][x - 1][y + door + 1].d) {
+
             RealMap[level][x][y + door].next = RealMap[level][x - 1][y + door].here;
             RealMap[level][x][y + door + 1].next = RealMap[level][x - 1][y + door + 1].here;
+
             d |= 4;
         }
     }
 
-    if (x + roomsize < 80) {
-        if (RealMap[level][x + roomsize - 1][y + door].d && RealMap[level][x + roomsize][y + door].d && RealMap[level][x + roomsize][y + door + 1].d) {
+    if (x + roomsize < 80 && RealMap[level][x + roomsize - 1][y + door].d) {
+        if (RealMap[level][x + roomsize][y + door].d && RealMap[level][x + roomsize][y + door + 1].d) {
+
             RealMap[level][x + roomsize - 1][y + door].next = RealMap[level][x + roomsize][y + door].here;
             RealMap[level][x + roomsize - 1][y + door + 1].next = RealMap[level][x + roomsize][y + door + 1].here;
+
             d |= 8;
         }
     }
-
     return d;
 }
 
+#line 1276
 static inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color & 0xFFFFFF;
