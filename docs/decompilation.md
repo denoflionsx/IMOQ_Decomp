@@ -6501,6 +6501,17 @@ mirror completion and every final state store. All 54 compiler-only functions
 and function attributes remain exact, as do all five image hashes; raw changes
 are confined to debug sections.
 
+`ccBoss02::SwitchActionPattern` uses short entry-flag, after-image and
+back-step guards. Pair `endFlg` and `ActionStartFlg` only in case 16 and the
+default arm; the corresponding case-29 stores retain separate rows. Keep
+both final target-cleanup actions on their guard line. These remove 28 extra
+rows and, with recorded gaps, reproduce all 134 rows at lines 1743 through
+2057. Preserve both independent particle-setup paths and their local scopes,
+all dispatch arms, repeated state tests, separate epitaph transitions, blur
+accessors and lock/unlock order. All 54 compiler-only functions and function
+attributes remain exact, as do all five image hashes; raw changes are confined
+to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -1173,9 +1173,13 @@ void ccBoss02::ActionEnd()
 
 }
 
+#line 1742
 void ccBoss02::SwitchActionPattern(int pattern)
 {
+
+
     SetCameraEyes();
+
     if (ddFlg == 0) {
         ccParticleGenerator* gp;
         sceVu0FVECTOR tempoff;
@@ -1184,15 +1188,24 @@ void ccBoss02::SwitchActionPattern(int pattern)
         tempoff[1] = 0.0f;
         tempoff[2] = 200.0f;
         tempoff[3] = 1.0f;
+
+
         gp = new ccParticleGenerator(&InisFieldGenerator[2], &InisFieldForceField[0], &InisFieldForceField[1], 0, 0);
+
         sceVu0CopyVector(gp->pos, tempoff);
+
+
+
+
         startParticleGenerator(gp);
+
         gp = new ccParticleGenerator(&InisFieldGenerator[3], &InisFieldForceField[0], &InisFieldForceField[2], 0, 0);
         sceVu0CopyVector(gp->pos, tempoff);
+
         startParticleGenerator(gp);
+
         ddFlg = 1;
     }
-
     if (ddFlg == 1) {
         ccParticleGenerator* gp;
         sceVu0FVECTOR tempoff;
@@ -1201,207 +1214,233 @@ void ccBoss02::SwitchActionPattern(int pattern)
         tempoff[1] = 0.0f;
         tempoff[2] = 200.0f;
         tempoff[3] = 1.0f;
+
+
         gp = new ccParticleGenerator(&InisFieldGenerator[0], &InisFieldForceField[0], &InisFieldForceField[1], 0, 0);
+
         sceVu0CopyVector(gp->pos, tempoff);
+
+
+
+
         startParticleGenerator(gp);
+
         gp = new ccParticleGenerator(&InisFieldGenerator[1], &InisFieldForceField[0], &InisFieldForceField[2], 0, 0);
         sceVu0CopyVector(gp->pos, tempoff);
+
         startParticleGenerator(gp);
+
         ddFlg = -1;
     }
 
+
+
     switch (pattern) {
     case 1:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
-        if (AFcou == AFtiming) {
-            EntryAfterImage(&t);
-        }
 
+
+        if (EntryFlg != -1) EntryFlg = 1;
+
+        if (AFcou == AFtiming) EntryAfterImage(&t);
         Pattern01();
         break;
     case 2:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
-        if (AFcou == AFtiming) {
-            EntryAfterImage(&t);
-        }
 
+
+        if (EntryFlg != -1) EntryFlg = 1;
+
+        if (AFcou == AFtiming) EntryAfterImage(&t);
         Pattern06();
         break;
     case 3:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
-        if (AFcou == AFtiming) {
-            EntryAfterImage(&t);
-        }
 
+        if (EntryFlg != -1) EntryFlg = 1;
+
+        if (AFcou == AFtiming) EntryAfterImage(&t);
         Pattern02();
+
         break;
     case 7:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
-        if (AFcou == AFtiming) {
-            EntryAfterImage(&t);
-        }
+
+
+
+        if (EntryFlg != -1) EntryFlg = 1;
+
+        if (AFcou == AFtiming) EntryAfterImage(&t);
 
         Pattern07();
         break;
     case 13:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
-        if (AFcou == AFtiming) {
-            EntryAfterImage(&t);
-        }
+
+        if (EntryFlg != -1) EntryFlg = 1;
+        if (AFcou == AFtiming) EntryAfterImage(&t);
 
         Pattern08();
         break;
     case 8:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
-        if (AFcou == 1) {
-            EntryAfterImage(&t);
-        }
+
+        if (EntryFlg != -1) EntryFlg = 1;
+        if (AFcou == 1) EntryAfterImage(&t);
 
         Pattern05(0x898);
+
         break;
     case 9:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
+
+
+
+        if (EntryFlg != -1) EntryFlg = 1;
 
         Pattern05(0x1F4);
+
         break;
     case 10:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
-        if (AFcou == 1) {
-            EntryAfterImage(&t);
-        }
+
+        if (EntryFlg != -1) EntryFlg = 1;
+        if (AFcou == 1) EntryAfterImage(&t);
 
         Pattern11(0x898);
+
         break;
     case 11:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
+        if (EntryFlg != -1) EntryFlg = 1;
         if (BackStepDist == 0) {
             NO += 1;
             BackStepDist = Pattern[NO];
-            if (BackStepDist <= 0) {
-                BackStepDist = 1;
-            }
+            if (BackStepDist <= 0) BackStepDist = 1;
         }
-
         Pattern05(BackStepDist);
         break;
     case 4:
+
+
+
         Pattern03(0xC8);
         break;
     case 5:
+
+
+
         Pattern03(0x64);
         break;
     case 6:
+
+
+
         Pattern03(0x14);
         break;
     case 22:
+
+
+
         Checkstate();
         break;
     case 16:
+
+
+
+
         if (EPITAPH_FLG == 0) {
+
             ChangeAction(3, 1, 4);
         }
-
         if (EPITAPH_FLG == 1) {
             ChangeAction(0xD, 3, 4);
         }
 
         ccSeOn3D(0xDF, pos);
         ExSpinBackFlg = 0;
-        endFlg = 0;
-        ActionStartFlg = 1.0f;
+        endFlg = 0; ActionStartFlg = 1.0f;
         break;
     case 17:
-        MirrorPros = 0;
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
+
+
+
+        MirrorPros = 0;
+        if (EntryFlg != -1) EntryFlg = 1;
         EnemyAttack();
+
         break;
     case 19:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
+
+        if (EntryFlg != -1) EntryFlg = 1;
         MagicSquare();
         break;
     case 20:
+
+
+
         SkillAttack();
         break;
     case 21:
+
+
         DataDrainAtk();
         break;
     case 25:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
+
+
+        if (EntryFlg != -1) EntryFlg = 1;
         Escape = 1;
         LockTarget();
         break;
     case 26:
+
+
+
         UnLockTarget();
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
+        if (EntryFlg != -1) EntryFlg = 1;
+
         break;
     case 27:
-        Escape = 1;
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
+
+        Escape = 1;
+        if (EntryFlg != -1) EntryFlg = 1;
         bossBlur->SetAbgr(ExARGB);
         LockPlayer(0);
         ResetData();
         break;
     case 28:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
+
+        if (EntryFlg != -1) EntryFlg = 1;
         bossBlur->SetAbgr(DefaultARGB);
         ResetData();
         UnlockPlayer();
         break;
     case 29:
+
+
+
+
+
         switch (NowMode) {
         case 0:
+
             NO = -1;
             break;
         case 1:
+
             NO = PatEndMode[0] + 1;
             break;
         case 2:
+
             NO = PatEndMode[1] + 1;
             break;
         case 3:
+
             NO = -1;
             break;
         }
@@ -1412,28 +1451,44 @@ void ccBoss02::SwitchActionPattern(int pattern)
         ExSpinBackFlg = 0;
         break;
     case 14:
+
+
+
+
+
+
+
+
+
         Pattern10();
         break;
     case 15:
+
+
         ExSpinBackFlg = 1;
+
         Pattern10();
+
         break;
     default:
-        if (EntryFlg != -1) {
-            EntryFlg = 1;
-        }
 
-        endFlg = 0;
-        ActionStartFlg = 1.0f;
+
+        if (EntryFlg != -1) EntryFlg = 1;
+        endFlg = 0; ActionStartFlg = 1.0f;
         ExSpinBackFlg = 0;
         PatEndFlg = 1;
         break;
     }
 
-    if (EntryFlg == 1) {
-        EraseCmndTarget();
-        EntryFlg = -1;
-    }
+
+
+
+
+
+    if (EntryFlg == 1) { EraseCmndTarget(); EntryFlg = -1; }
+
+
+
 }
 
 #line 2062
