@@ -783,19 +783,27 @@ ccEffectCtrl::~ccEffectCtrl()
     }
 }
 
+#line 1464
 void ccEffectCtrl::Main()
 {
     int i;
     ccLayer* alp;
-
     alp = ccLayer::GetActive(); // never restored
+
+
+
+
+
     worldman->SetActiveLayer(3);
+
+
     for (i = 0; i < 500; i++) {
         if (eff[i].status) {
-            if (eff[i].layer) {
-                ccLayer::active = eff[i].layer;
-            }
+
+
+            if (eff[i].layer) ccLayer::active = eff[i].layer;
             else {
+
                 worldman->SetActiveLayer(3);
             }
 
@@ -803,12 +811,151 @@ void ccEffectCtrl::Main()
         }
     }
 
+
     worldman->SetActiveLayer(3);
+
+
     for (i = 0; i < 100; i++) {
-        if (eff2[i].status) {
-            eff2[i].Main();
-        }
+        if (eff2[i].status) eff2[i].Main();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 1641

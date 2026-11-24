@@ -6810,6 +6810,14 @@ helpers, effect variants and light registration. All 87 rows reproduce
 retail lines 5037–5198 byte for byte, preserving native code, data,
 relocations and local records.
 
+`ccEffectCtrl::Main` keeps the active-layer assignment with its null
+guard, as in `MainStr`, and the secondary-effect update with its status
+guard. This removes extra rows at `+0x60`, `+0x64` and `+0xE0`. Preserve
+both multiline effect loops, the three layer-three selections, fallback
+selection and unused saved `alp`. All 13 rows reproduce retail lines
+1465–1636 byte for byte, including the trailing gap before the closing brace;
+native code, data, relocations and local records remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
