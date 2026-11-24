@@ -6440,6 +6440,16 @@ and completion stores. All 54 compiler-only functions and function attributes
 remain exact, as do all five image hashes; raw changes are confined to debug
 sections.
 
+`ccBoss02::IceAttack` uses a short upper-angle guard, pairs `Rot2` setup
+with its matrix call, and keeps each missile-launch arm on its guard/else
+line. These remove five extra rows. Pair the `Y, Z` and `Rot, Rot2`
+declarations without changing local order or scope. With recorded gaps,
+all 54 rows at lines 3494 through 3588 match retail. Preserve the initial
+angle calculation, signed random conversions, double scaling expression,
+three vector paths, matrix order and callback distinction. All 54 compiler-only
+functions and function attributes remain exact, as do all five image hashes;
+the raw object changes only in `.line`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

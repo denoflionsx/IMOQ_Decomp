@@ -2478,47 +2478,59 @@ void ccBoss02::AllAttack()
 }
 
 #line 3290
+#line 3493
 void ccBoss02::IceAttack()
 {
     sceVu0FMATRIX Mat;
     sceVu0FVECTOR Vec[4];
-    float Y;
-    float Z;
-    float Rot;
-    float Rot2;
+    float Y, Z;
+    float Rot, Rot2;
     int n;
-
     sceVu0UnitMatrix(Mat);
+
     ClearVector(Vec[0]);
     ClearVector(Vec[1]);
     ClearVector(Vec[2]);
     ClearVector(Vec[3]);
-    Y = dirc[2] + ccRandF(0.2f);
-    if (!(Y <= 3.1415927f)) {
-        Y -= 6.2831855f;
-    }
 
+
+    Y = dirc[2] + ccRandF(0.2f);
+
+
+    if (!(Y <= 3.1415927f)) { Y -= 6.2831855f; }
     if (Y < -3.1415927f) {
         Y += 6.2831855f;
     }
 
+
+
     sceVu0CopyVector(Vec[0], pos);
+
     for (n = 0; n < 3; n++) {
+
         sceVu0UnitMatrix(Mat);
+
         Y = (ccRand() % 5) * 100 + 1200;
         Y = abs(Y);
         Vec[1][0] = Y;
+
         Z = (ccRand() % 6) * 100;
         Z = abs(Z);
         Vec[2][0] = Z;
+
         Y = (ccRand() % 5) * 100;
         Y = abs(Y);
         Vec[1][2] = 500.0f + Y;
+
+
         Z = (ccRand() % 5) * 100;
         Z = abs(Z);
         Vec[2][2] = 800.0f + Z;
+
+
         sceVu0CopyVector(Vec[3], targetChar->pos);
         Vec[3][2] = 10.0f;
+
         switch (n) {
         case 0:
             Vec[1][0] = Vec[1][0];
@@ -2527,34 +2539,44 @@ void ccBoss02::IceAttack()
         case 1:
             Vec[1][0] = -Vec[1][0];
             Vec[2][0] = -abs(ccRand() % 5) * 100 - 900;
+
             break;
         case 2:
+
+
             Vec[1][0] = Vec[1][0] * (0.5 + ccRandF(1.0f));
             Vec[2][0] *= ccRandF(0.3f);
+
+
             Y = abs(ccRand() % 5) * 100 + 1200;
+
             Vec[1][2] = 50.0f + Y;
+
+
             Z = abs(ccRand() % 5) * 100;
             Vec[2][2] = 100.0f + Z;
             break;
         }
 
         Rot = dirc[2];
+
+
         sceVu0RotMatrixZ(Mat, Mat, Rot);
+
         sceVu0ApplyMatrix(Vec[1], Mat, Vec[1]);
-        Rot2 = -3.1415927f;
-        sceVu0RotMatrixZ(Mat, Mat, Rot2);
+
+        Rot2 = -3.1415927f; sceVu0RotMatrixZ(Mat, Mat, Rot2);
         sceVu0ApplyMatrix(Vec[2], Mat, Vec[2]);
+
         sceVu0AddVector(Vec[1], Vec[1], pos);
         sceVu0AddVector(Vec[2], Vec[2], Vec[3]);
-        if (n != 0) {
-            ccBossEffIceMissileCreate(Vec, 0, 0, 0);
-        }
-        else {
-            ccBossEffIceMissileCreate(Vec, 1, MagicDamage, bossCam);
-        }
+        if (n != 0) { ccBossEffIceMissileCreate(Vec, 0, 0, 0); }
+        else { ccBossEffIceMissileCreate(Vec, 1, MagicDamage, bossCam); }
+
     }
 }
 
+#line 3367
 void ccBoss02::ThunderAttack()
 {
     sceVu0FMATRIX Mat;
