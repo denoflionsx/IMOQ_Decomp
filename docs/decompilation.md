@@ -6153,6 +6153,15 @@ virtual body-hit call, action order, counter increment and strictly-greater
 timeout. All 54 compiler-only functions and the function attributes remain
 exact, as do all five image hashes. Only the line table changes.
 
+Moving `ccBoss07::_SpikeShotCB` into its class does not explain retail's
+single row at source line 200. With the existing hit helper defined before
+the class, all 32 compiler-only functions and callback attributes remain
+exact, but rows at `+0x24` and `+0x9C` remain. A forward declaration alone
+leaves an actual helper call because MWCC has not seen the inline body. The
+trial is reverted; retain the existing callback and helper until stronger
+evidence explains its source form. Do not infer a one-line table merely from
+a member being defined inside its class.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
