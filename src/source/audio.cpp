@@ -296,39 +296,29 @@ void Audio_control::ControlDataSet(ccLayer* TempLayer)
 
 }
 
+#line 311
 void Audio_control::DelData()
 {
-    if (Infokanji) {
-        delete[] Infokanji;
-        Infokanji = 0;
-    }
 
-    if (Strkanji) {
-        delete[] Strkanji;
-        Strkanji = 0;
-    }
 
-    if (kanji) {
-        delete[] kanji;
-        kanji = 0;
-    }
 
-    if (mask) {
-        delete mask;
-        mask = 0;
-    }
 
-    if (scrmask) {
-        delete scrmask;
-        scrmask = 0;
-    }
 
-    if (ScrLayer) {
-        delete ScrLayer;
-        ScrLayer = 0;
-    }
+
+
+
+
+
+    if (Infokanji) { delete[] Infokanji; Infokanji = 0; }
+    if (Strkanji) { delete[] Strkanji; Strkanji = 0; }
+    if (kanji) { delete[] kanji; kanji = 0; }
+    if (mask) { delete mask; mask = 0; }
+    if (scrmask) { delete scrmask; scrmask = 0; }
+    if (ScrLayer) { delete ScrLayer; ScrLayer = 0; }
+
 }
 
+#line 340
 static inline int StrOn(ccSaveData* sd, int no)
 {
     return *(no / 32 + sd->dtStrList) & (1 << (no % 32));

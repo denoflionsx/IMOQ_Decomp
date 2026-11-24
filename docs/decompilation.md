@@ -5871,6 +5871,15 @@ functions remain exact. Main-menu function attributes are unchanged; raw object
 changes are confined to debug sections and private literal numbers, and the
 complete data audit passes.
 
+`Audio_control::DelData` follows `Acces_control::DelData` with one-line
+delete/reset guards for its six owned members. Separate deletes and resets add
+rows at `+0x1C`, `+0x2C`, `+0x3C`, `+0x4C`, `+0x5C`, `+0x6C`, `+0x7C`,
+`+0x88`, `+0x98`, `+0xA4`, `+0xB4` and `+0xC0`. The six consecutive guards
+and recorded gaps reproduce the complete nine-row table at lines 312 through
+330. Keep the three Kanji array deletions, scalar mask and layer deletions,
+null checks and member order unchanged. All 22 compiler-only functions and
+the function attributes remain exact; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
