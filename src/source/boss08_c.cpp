@@ -532,52 +532,60 @@ void ccBoss08_c::SetPatternMode(int m)
 
 }
 
+#line 957
 int ccBoss08_c::ExecPatternIndex(int* _patTbl, int _index)
-{
-    int index;
-    int pattern;
-    int af;
-    short an;
-    int slave;
-    ccBoss08KillerEye* eye;
-    int i;
-
-    an = 0; // UNUSED: for DWARF
+{ int index; int pattern; int af; short an; int slave; ccBoss08KillerEye* eye; int i; an = 0; // UNUSED: for DWARF
     index = _index;
 retry:
+
+
+
+
     pattern = _patTbl[index++];
+
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
+
+
     if (pattern == -1) {
         pattern = _patTbl[0];
         index = 1;
     }
 
-    patNum = pattern;
-    OffPauseSlave();
 
+    patNum = pattern;
+
+
+    OffPauseSlave();
     // Otherwise unused
-    af = 1;
-    switch (pattern) {
+    af = 1; switch (pattern) {
     case 18:
+
         slave = _patTbl[index++];
         m_attackSlave = slave;
         ChangeAction(21, 3, 1);
+
         break;
     case 16:
+
         OnPauseSlave();
         ChangeAction(5, 3, 1);
         break;
     case 14:
+
         OnPauseSlave();
         ChangeAction(3, 3, 1);
         break;
     case 15:
+
         OnPauseSlave();
         ChangeAction(4, 3, 1);
         break;
     case 17:
         // No summon while a killer eye is alive
+
+
+
         eye = GetKillerEyeTbl();
         for (i = 0; i < 3; i++) {
             if (!eye[i].CheckExit()) {
@@ -585,12 +593,16 @@ retry:
             }
         }
 
+
+
         ChangeAction(20, 3, 1);
         break;
     case 1:
+
         ChangeAction(6, 3, 1);
         break;
     default:
+
         index = ccBoss::ExecPatternIndex(_patTbl, _index);
         break;
     }

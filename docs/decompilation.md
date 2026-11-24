@@ -7117,6 +7117,14 @@ does not remove it, so retain the ordinary function ending. Preserve menu
 predicates, virtual dispatch and the final hold reset. Only `.line` changes
 in the raw object.
 
+`ccBoss08_c::ExecPatternIndex` shares the otherwise unused `af = 1` row
+with its pattern switch, removing the extra row at `+0x74`. Its opening
+brace row keeps the recorded locals in order and the existing unused `an`
+assignment, leaving the next row for the initial index copy. Preserve the
+retry label, killer-eye scan, pause calls and base-class fallback. All 35
+retail rows reproduce lines 958–1032 byte for byte, with unchanged function
+records and native object sections. The following camera anchor stays at 1034.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
