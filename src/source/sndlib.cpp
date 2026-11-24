@@ -926,6 +926,7 @@ void ccSndBgmCtrl()
     ccSnd->sqReadyFlag = 1;
 }
 
+#line 1420
 void waterTest()
 {
     sceMSInHsMsg hsMsg;
@@ -940,111 +941,111 @@ void waterTest()
     float per;
     float decay;
     float xpos;
+
+
     int areaFlag = 0;
     ROOTTOWN01* rt;
 
     rt = (ROOTTOWN01*)worldman->roottown;
-    if (rt && worldman->GetTownType() == 0 && (spointer)activeCamPtr > 0) {
-        pos1[0] = 0.0f;
-        pos1[1] = 0.0f;
-        pos1[2] = 0.0f;
-        pos1[2] = 1.0f;
-        sceVu0CopyVector(pos2, activeCamPtr->pos);
-        xpos = pos2[0];
-        pos2[0] = 0.0f;
-        pos2[2] = 0.0f;
-        se = &seData[42];
-        decay = 3000.0f * se->decay / 256.0f;
-        dist = ccGetDist(pos1, pos2);
-        if (dist < 1700.0f) {
-            dist = 0.0f;
-            areaFlag = 1;
-        }
-        else {
-            dist -= 1700.0f;
-        }
+    if (rt)
+        if (worldman->GetTownType() == 0) {
+            if ((spointer)activeCamPtr > 0) {
 
-        dist = decay - dist;
-        if (dist < 0.0f) {
-            dist = 0.0f;
-        }
+                pos1[0] = 0.0f;
+                pos1[1] = 0.0f;
+                pos1[2] = 0.0f;
+                pos1[2] = 1.0f;
+                sceVu0CopyVector(pos2, activeCamPtr->pos);
+                xpos = pos2[0];
+                pos2[0] = 0.0f;
 
-        per = dist / 10.0f;
-        velocity = se->velocity * per / 100.0f;
-        if (velocity <= 0) {
-            velocity = 0;
-        }
+                pos2[2] = 0.0f;
 
-        if (velocity > 127) {
-            velocity = 127;
-        }
 
-        if (xpos < -3000.0f && areaFlag == 0 && velocity < 48) {
-            velocity = 48;
-        }
 
-        if (pos2[1] < -6300.0f && xpos < 0.0f && areaFlag == 0) {
-            velocity = 48;
-        }
 
-        if (velocity > se->velocity) {
-            velocity = se->velocity;
-        }
 
-        vol = velocity;
-        if (!ccSnd->waterFlag) {
-            for (i = 0; i < 8; i++) {
-                if (ccSnd->loopID[i] == -1) {
-                    ccSnd->loopID[i] = i;
-                    id = i;
-                    break;
+
+
+
+
+
+
+                se = &seData[42];
+
+                decay = 3000.0f * se->decay / 256.0f;
+
+                dist = ccGetDist(pos1, pos2);
+                if (dist < 1700.0f) {
+                    dist = 0.0f;
+                    areaFlag = 1;
+                } else { dist -= 1700.0f; }
+
+                dist = decay - dist;
+                if (dist < 0.0f) { dist = 0.0f; }
+
+                per = dist / 10.0f;
+                velocity = se->velocity * per / 100.0f;
+                if (velocity <= 0) { velocity = 0; }
+                if (velocity > 127) { velocity = 127; }
+                if (xpos < -3000.0f && areaFlag == 0 && velocity < 48) { velocity = 48; }
+
+                if (pos2[1] < -6300.0f && xpos < 0.0f && areaFlag == 0) { velocity = 48; }
+                if (velocity > se->velocity) { velocity = se->velocity; }
+                vol = velocity;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                if (!ccSnd->waterFlag) {
+
+                    for (i = 0; i < 8; i++) {
+                        if (ccSnd->loopID[i] == -1) {
+                            ccSnd->loopID[i] = i;
+                            id = i;
+                            break;
+                        }
+                        if (i == 7)
+                            return;
+                    }
+
+
+                    sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8));
+
+                    sceMSIn_MakeHsNoteOn(&hsMsg, se->ch, se->note, id, 127);
+                    sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
+                    sceMSIn_MakeHsExpression(&hsMsg, se->ch, se->note, id, 0);
+                    sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
+                    ccSnd->waterFlag = 1;
+                    looptest = id;
                 }
+                else {
+                    se = &seData[42];
+                    sceMSIn_MakeHsPanpot(&hsMsg, se->ch, se->note, looptest, 60);
+                    sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
 
-                if (i == 7) {
-                    return;
+
+
+
+
+
+
+                    sceMSIn_MakeHsExpression(&hsMsg, se->ch, se->note, looptest, vol);
+                    sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
                 }
             }
-
-            sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8));
-            hsMsg.d[0] = 0xFD;
-            hsMsg.d[1] = 0x10;
-            hsMsg.d[2] = se->ch;
-            hsMsg.d[3] = se->note;
-            hsMsg.d[4] = id;
-            hsMsg.d[5] = 127;
-            hsMsg.d[6] = 0;
-            sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
-            hsMsg.d[0] = 0xFD;
-            hsMsg.d[1] = 0;
-            hsMsg.d[2] = se->ch;
-            hsMsg.d[3] = se->note;
-            hsMsg.d[4] = id;
-            hsMsg.d[5] = 0;
-            hsMsg.d[6] = 0;
-            sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
-            ccSnd->waterFlag = 1;
-            looptest = id;
         }
-        else {
-            se = &seData[42];
-            hsMsg.d[0] = 0xFD;
-            hsMsg.d[1] = 1;
-            hsMsg.d[2] = se->ch;
-            hsMsg.d[3] = se->note;
-            hsMsg.d[4] = looptest;
-            hsMsg.d[5] = 60;
-            hsMsg.d[6] = 0;
-            sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
-            hsMsg.d[0] = 0xFD;
-            hsMsg.d[1] = 0;
-            hsMsg.d[2] = se->ch;
-            hsMsg.d[3] = se->note;
-            hsMsg.d[4] = looptest;
-            hsMsg.d[5] = vol;
-            hsMsg.d[6] = 0;
-            sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
-        }
-    }
 }
 
 #line 1557

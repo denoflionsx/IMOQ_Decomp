@@ -6072,6 +6072,18 @@ fade implementation, unconditional BGM stop and final change-flag reset.
 All 55 compiler-only functions and the function attributes remain exact, as do
 all five image hashes; raw changes are confined to debug sections.
 
+`waterTest` checks the root-town pointer, town type and active camera in
+separate nested guards, restoring rows at `+0x44` and `+0x54`. SDK note-on,
+expression and panpot constructors replace its four expanded seven-byte
+messages. Keep the distance fallback on its `else` line, the decay and volume
+clamps on their guard lines, and the last-slot return unbraced. Those forms
+and recorded gaps reproduce the complete table at lines 1421 through 1539,
+removing all 31 extra rows. Preserve local names, types and order, the repeated
+`pos1[2]` stores, distance arithmetic, area overrides, slot selection and water
+flag timing. All 55 compiler-only functions and the function attributes remain
+exact, as do all five image hashes. Raw changes are confined to debug sections
+and private literal numbers; the complete data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
