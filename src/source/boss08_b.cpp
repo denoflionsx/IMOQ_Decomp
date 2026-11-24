@@ -933,53 +933,58 @@ void ccBoss08_b::OnThinkSybly()
     }
 }
 
+#line 1611
 void ccBoss08_b::OnThinkWave()
-{
-    sceVu0FVECTOR v;
-    int aws;
-
+{ sceVu0FVECTOR v; int aws;
     switch (actProccess) {
     case 0:
         if (anm->frameNow == 1) {
+
             targetChar = SelectTarget(0, 999999.0f);
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
                 ExecPattern(2, -1, 0, 0);
                 break;
             }
-
             CalcTargetInfo();
+
             anm->SetAnm(ccsc, "ANM_ex8act3", 0);
+
             anmw->SetAnm(anmw->anmChunk, 0);
             anmw->frameSpd = 0x200;
             actProccess++;
         }
         break;
     case 1:
+
         if (anm->frameNow >= 105) {
             if (anm->frameNow == 105) {
+
                 scFadeDef->EntryFlash(15, 0x80E0FFFF);
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             }
+
             else if (anm->frameNow == 110) {
                 ccBossSkillDamage(this, pos, 28);
             }
 
-            v[0] = v[1] = v[2] = 50.0f;
-            v[3] = 1.0f;
+
+            v[0] = v[1] = v[2] = 50.0f; v[3] = 1.0f;
             bossCam->QuakeCam(v);
+
             aws = anmw->AnimateForward();
             anmw->SetMatrix_PosRotZYX(pos, dirc);
             worldman->SetActiveLayer(3);
             anmw->Draw();
             worldman->SetActiveLayer(0);
+
             if (aws && anmStatus) {
                 ChangeNextPattern();
             }
         }
-        break;
     }
 }
 
+#line 1632
 void ccBoss08_b::OnThinkStarDust()
 {
     int id;

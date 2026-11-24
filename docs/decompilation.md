@@ -7041,6 +7041,15 @@ lookups, particle synchronization and final blur/camera calls. All 94 rows
 reproduce retail lines 4248–4393 byte for byte; native code, data,
 relocations and function records remain unchanged.
 
+`ccBoss08_b::OnThinkWave` groups all four quake-vector components
+on one row, as in the matched `ccBoss08_c` wave routine, removing the extra
+row at `+0x1E4`. Like that sibling, the final switch case needs no redundant
+`break`. Its two locals share the opening-brace row so the following switch
+retains its retail line, preserving their order and scope. Keep both frame
+checks, target validation, damage call, animation/layer sequence and final
+completion guard. All 30 rows reproduce retail lines 1612–1659 byte for
+byte; native code, data, relocations and function records remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
