@@ -7168,6 +7168,15 @@ command deletion and effect-completion exit. All fifteen rows reproduce
 retail lines 3545–3565 byte for byte; only `.line` changes in the raw object.
 Replace the old immediate line anchor rather than retaining it beside the new one.
 
+`ccBoss08_c::CalcLaserTurningPoints` groups its four locals into two
+declaration rows without changing their order, and uses a short
+`if (!indexTbl[index]) break;` in the fallback scan, like matched boss02
+scan guards. All seventeen rows reproduce retail lines 2554–2581 byte for
+byte. Preserve `abs(ccRand()) % 3` for the count, `abs(ccRand() % 16)` for
+the candidate, the first-free fallback and separate output-pointer increment.
+Only `.line` changes in the raw object; the following eye constructor keeps
+its existing anchor at 2583.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

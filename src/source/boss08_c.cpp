@@ -1884,29 +1884,33 @@ void ccBoss08_c::ResetRefrectLaserPos()
 }
 
 // Picks three to five distinct eyes as bounce points
+#line 2553
 void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
 {
-    int num;
-    ccBoss08Eye* eye;
-    int index;
-    int indexTbl[16];
-
+    int num; ccBoss08Eye* eye;
+    int index; int indexTbl[16];
     eye = GetEyeTbl();
+
+
+
+
+
     num = abs(ccRand()) % 3 + 3;
     *ptNum = num;
+
+
     memset(indexTbl, 0, sizeof(indexTbl));
+
     while (num--) {
         index = abs(ccRand() % 16);
         if (indexTbl[index]) {
             for (index = 0; index < 16; index++) {
-                if (!indexTbl[index]) {
-                    break;
-                }
+                if (!indexTbl[index]) break;
             }
         }
-
         indexTbl[index] = 1;
         *chTbl = &eye[index];
+
         chTbl++;
     }
 }
