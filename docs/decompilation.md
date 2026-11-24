@@ -6105,6 +6105,18 @@ All 55 compiler-only functions and the function attributes remain exact, as
 do all five image hashes. Raw changes are confined to the line table and
 private literal numbers; the complete data audit passes.
 
+The remaining town, field, dungeon, dungeon-deletion and desktop file-list
+builders also start with `ccSetFileListGcmn()`, following their matched
+siblings. Its inline expansion preserves all four common registration calls
+while removing three extra parameter-load rows per builder. Recorded gaps
+and function anchors reproduce all five complete tables: town lines 1422
+through 1431, field 1444 through 1452, dungeon 1464 through 1472, dungeon
+deletion 1474 through 1482 and desktop 1490 through 1496. Preserve each
+subsequent registration, overlay request, mode and file order, including the
+desktop's repeated stream-common registration. All 34 compiler-only functions
+and function attributes remain exact, as do all five image hashes. Only line
+tables change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

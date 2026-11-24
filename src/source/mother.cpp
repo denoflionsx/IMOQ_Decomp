@@ -1067,12 +1067,11 @@ void ccSetFileListGcmn()
 
 }
 
+#line 1421
 void ccSetFileListTown()
 {
-    ccInitFileList();
-    ccAddFileList(cmnFileList);
-    ccAddFileList(gcmnFileList);
-    ccAddFileListOne(&strcmnFileList);
+    ccSetFileListGcmn();
+
     ccRegisterEventMng(0);
     ccAddRequestFileListEntry();
     ccAddRequestFileListSpc();
@@ -1094,13 +1093,11 @@ void ccSetFileListTownDel()
     ccAddFileListOne(&happyakuyujunFileList);
 }
 
-#line 1449
+#line 1443
 void ccSetFileListField()
 {
-    ccInitFileList();
-    ccAddFileList(cmnFileList);
-    ccAddFileList(gcmnFileList);
-    ccAddFileListOne(&strcmnFileList);
+    ccSetFileListGcmn();
+
     ccRegisterEventMng(0);
     ccAddRequestFileListEntry();
     ccAddRequestFileListSpc();
@@ -1120,12 +1117,11 @@ void ccSetFileListFieldDel()
     ccAddFileListOne(&datadrainFileList);
 }
 
+#line 1463
 void ccSetFileListDungeon()
 {
-    ccInitFileList();
-    ccAddFileList(cmnFileList);
-    ccAddFileList(gcmnFileList);
-    ccAddFileListOne(&strcmnFileList);
+    ccSetFileListGcmn();
+
     ccRegisterEventMng(0);
     ccAddRequestFileListEntry();
     ccAddRequestFileListSpc();
@@ -1133,15 +1129,14 @@ void ccSetFileListDungeon()
     ccAddFileListOne(&datadrainFileList);
 }
 
-#line 1480
+#line 1473
 void ccSetFileListDungeonDel()
 {
-    ccInitFileList();
-    ccAddFileList(cmnFileList);
-    ccAddFileList(gcmnFileList);
-    ccAddFileListOne(&strcmnFileList);
+    ccSetFileListGcmn();
+
     ccRegisterEventMng(1);
     ccAddRequestFileListEntry();
+
     worldman->RequestCCS(2);
     ccAddFileListOne(&datadrainFileList);
 }
@@ -1153,12 +1148,10 @@ static void ccSetFileListDemo()
     ccAddRequestFileListDemo();
 }
 
+#line 1489
 static void ccSetFileListDesktop()
 {
-    ccInitFileList();
-    ccAddFileList(cmnFileList);
-    ccAddFileList(gcmnFileList);
-    ccAddFileListOne(&strcmnFileList);
+    ccSetFileListGcmn();
     ccAddRequestFileListDesktop();
     ccAddFileListOne(&strcmnFileList);
     ccAddFileListOne(&datadrainFileList);
