@@ -7227,6 +7227,14 @@ calculation, the half-max-HP floor, damage-number call before the negative
 check, condition clearing/death action and both shield cases. Only `.line`
 changes in the raw object; the following `Generate` anchor stays at 2991.
 
+`ccBoss08_c::CalcTeraLaserPos` keeps all three angle-wrap subtractions
+on their guard rows, removing six extra rows. All 50 rows reproduce retail
+lines 2373–2448 byte for byte. Preserve the four vectors, matrix, radius and
+height tables, both scoped loop indices and final root index; keep all
+separate component stores, transforms and the copy before the third ring.
+Only debug sections change in the raw object. The following reflection-setup
+comment retains its original line 2358 through a forward anchor.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

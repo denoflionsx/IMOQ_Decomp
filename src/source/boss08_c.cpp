@@ -1760,6 +1760,7 @@ void ccBoss08_c::EntryKiller(int n)
 static char* boss08EyeAnmTbl[15] = { "ANM_ex8nut6", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 // Rings of 3, 5 and 8 eyes around the target
+#line 2372
 void ccBoss08_c::CalcTeraLaserPos()
 {
     sceVu0FVECTOR tpos;
@@ -1767,14 +1768,22 @@ void ccBoss08_c::CalcTeraLaserPos()
     sceVu0FVECTOR p;
     sceVu0FVECTOR offset;
     sceVu0FMATRIX mat;
+
+
+
+
+
+
+
     ccBoss08Eye* eye = GetEyeTbl();
     float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
     float HD[4] = { 1000.0f, 750.0f, 500.0f, 250.0f };
     float rot;
     int i;
-
     sceVu0CopyVector(tpos, targetPos);
     ccTransPosW2P(tposP, tpos);
+
+
     rot = 0.0f;
     for (int i = 0; i < 3; i++) {
         ZERO_VECTOR(offset);
@@ -1784,13 +1793,14 @@ void ccBoss08_c::CalcTeraLaserPos()
         sceVu0RotMatrixZ(mat, mat, rot);
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(p, tposP, offset);
+
         ccTransPosP2W(p, p);
         sceVu0CopyVector(eye[i].pos, p);
+
         rot += 2.0943952f;
-        if (rot > 3.1415927f) {
-            rot -= 6.2831855f;
-        }
+        if (rot > 3.1415927f) rot -= 6.2831855f;
     }
+
 
     rot = 0.0f;
     for (int i = 3; i < 8; i++) {
@@ -1801,13 +1811,14 @@ void ccBoss08_c::CalcTeraLaserPos()
         sceVu0RotMatrixZ(mat, mat, rot);
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(p, tposP, offset);
+
         ccTransPosP2W(p, p);
         sceVu0CopyVector(eye[i].pos, p);
+
         rot += 1.2566371f;
-        if (rot > 3.1415927f) {
-            rot -= 6.2831855f;
-        }
+        if (rot > 3.1415927f) rot -= 6.2831855f;
     }
+
 
     sceVu0CopyVector(p, tpos);
     rot = 0.0f;
@@ -1819,15 +1830,16 @@ void ccBoss08_c::CalcTeraLaserPos()
         sceVu0RotMatrixZ(mat, mat, rot);
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(p, tposP, offset);
+
         ccTransPosP2W(p, p);
         sceVu0CopyVector(eye[i].pos, p);
+
         rot += 0.7853982f;
-        if (rot > 3.1415927f) {
-            rot -= 6.2831855f;
-        }
+        if (rot > 3.1415927f) rot -= 6.2831855f;
     }
 }
 
+#line 2358
 // Rings of 3, 5 and 8 facing away; actPos keeps old positions
 void ccBoss08_c::SetupRefrectLaserPos()
 {
