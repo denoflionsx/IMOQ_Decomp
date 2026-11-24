@@ -1106,26 +1106,34 @@ void kyviaCore::EndFadeEX()
 }
 
 // 0 while a living slave is still fading
+#line 1749
 unsigned char kyviaCore::FadeCheck()
 {
     int flg;
     kyviaGomora* slv;
     int i;
 
+
     slv = (kyviaGomora*)slaveCtrl[0];
     for (i = 0; i < slaveNum[0]; i++) {
+
         flg = slv->FadeFlg;
-        if (slv->state != 2 && slv->state != 3 && !flg) {
-            return 0;
+
+
+        if (slv->state != 2 && slv->state != 3) {
+
+            if (!flg) return 0;
         }
 
         slv++;
+
     }
 
     return FadeFlg;
 }
 
 // CheckCase: 0 idle/dying, 1 or 3 exited, 2 exited or alive
+#line 1744
 unsigned char kyviaCore::GetGomoraState(int CheckCase)
 {
     unsigned char Gomorastate;

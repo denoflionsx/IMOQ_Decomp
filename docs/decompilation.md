@@ -5597,6 +5597,15 @@ lines 7401, 7420, 7439 and 7458. Keep the unused raised position, original
 fragment calls and table-generator inline unchanged. All 113 compiler-only
 functions remain exact; only the raw object's line table changes.
 
+`kyviaCore::FadeCheck` separates the two slave-state comparisons from a short
+inner fade-flag guard. Combining all three tests with `&&` omits the inner
+condition's row at `+0x40` and adds a return row at `+0x48`. The nested form
+reproduces the complete eleven-row table at lines 1756 through 1772. Keep the
+fade-flag load before the state tests and preserve the slave stride. All 46
+compiler-only functions, native sections, relocations and function attributes
+remain exact. Raw changes are limited to debug sections and one private literal
+number advancing by one; the linked-data verifier passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
