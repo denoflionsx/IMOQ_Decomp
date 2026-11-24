@@ -5796,6 +5796,15 @@ the recorded declaration order. All 195 compiler-only functions and the
 function attributes remain exact. Raw changes are confined to debug sections
 and private literal numbers; the complete data audit passes.
 
+`ccSoilUpheavalMngrElement::_Level4` uses unbraced pillar-entry branches with
+the recorded `s` assignment inside `_Entry(...)`. Separate assignments and
+braced bodies add rows at `+0x6C`, `+0x78`, `+0xCC`, `+0xD8`, `+0x12C`,
+`+0x138` and `+0x18C`. The four two-line branches and recorded gaps reproduce
+the complete 21-row table at lines 5218 through 5284. Keep the signed division,
+all timing tests, existing `SkillDamage` inline, sound and camera guards, and
+the unused recorded `level` initializer. All 195 compiler-only functions and
+the function attributes remain exact; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
