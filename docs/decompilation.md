@@ -6319,6 +6319,14 @@ parameter-copy and direction helpers, root override and entry overloads.
 All 56 compiler-only functions and the function attributes remain exact,
 as do all five image hashes; raw changes are confined to debug sections.
 
+`ccBoss02Slave::ccBoss02Slave` pairs `n = 10` with its parameter-setup
+call and `CMPSTR = "x21"` with its CCS lookup. The two setup/call rows remove
+two extra entries and, with recorded gaps, reproduce all 22 rows at lines
+3911 through 3962. Preserve the recorded locals and their order, base
+construction, draw disable, allocations, mirror backlink and quake vector.
+All 54 compiler-only functions and the function attributes remain exact,
+as do all five image hashes; the raw object changes only in `.line`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

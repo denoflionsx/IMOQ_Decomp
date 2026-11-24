@@ -2606,6 +2606,7 @@ static char* Mon1[15] = { "ANM_ex21mon1" };
 static char* Mon2[15] = { "ANM_ex21mon2" };
 static char* Mon3[15] = { "ANM_ex21mon3" };
 
+#line 3910
 ccBoss02Slave::ccBoss02Slave()
 {
     int n;
@@ -2621,19 +2622,43 @@ ccBoss02Slave::ccBoss02Slave()
     Dist = 0.0f;
     Dirc = 0.0f;
     Transparency = 1.0f;
+
+
+
     setP = this;
-    n = 10;
-    SetBaseParam(ccGetBossParam(n), &param);
+
+
+    n = 10; SetBaseParam(ccGetBossParam(n), &param);
+
     OffDraw();
-    CMPSTR = "x21";
-    ccsc = ccStream::GetCCSAdrs(CMPSTR);
+
+
+    CMPSTR = "x21"; ccsc = ccStream::GetCCSAdrs(CMPSTR);
+
+
+
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex21mon1", 0);
+
     Mirror = new BreakMirror;
+
+
+
+
+
+
+
+
+
+
     Mirror->SlaveMaster = setP;
+
+
     QuakeVector[0] = 20.0f;
     QuakeVector[1] = 16.0f;
     QuakeVector[2] = 14.0f;
+
+
 }
 
 #line 3968
