@@ -6301,6 +6301,15 @@ response flags and recorded locals. All 35 compiler-only functions and the
 function attributes remain exact, as do all five image hashes; raw changes
 are confined to debug sections.
 
+`MailList_control::ResWindow` keeps each selected height/width pair on its
+size-selection branch line. Its tile-texture choices and right-edge overrides
+also use short guard/else arms, removing fourteen extra rows. With recorded
+gaps, all 28 rows at lines 1741 through 1789 match retail. Preserve the three
+drawing loops, inclusive width bounds, negated float comparisons, packet
+calls and `BottomRowY` evaluation. All 35 compiler-only functions and the
+function attributes remain exact, as do all five image hashes; the raw
+object changes only in `.line`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

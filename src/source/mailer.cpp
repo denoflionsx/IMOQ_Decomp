@@ -1429,74 +1429,59 @@ void MailList_control::SetA(ccKanji* kanji, int alpha)
 
 }
 
+#line 1740
 void MailList_control::ResWindow(RECT* SetSize, int Sety)
 {
     int X;
     int Y;
     int na = 0; // UNUSED: for DWARF
     RECT size;
-
     resmask->SetSize(8, 8);
-    if (SetSize == 0) {
-        size.hi = ressize.hi;
-        size.wid = ressize.wid;
-    }
-    else {
-        size.hi = SetSize->hi;
-        size.wid = SetSize->wid;
-    }
+
+
+
+    if (SetSize == 0) { size.hi = ressize.hi; size.wid = ressize.wid; }
+    else { size.hi = SetSize->hi; size.wid = SetSize->wid; }
+
 
     for (X = 0; X <= size.wid; X += 8) {
-        if (X > 7) {
-            resmask->SetTexPos(8, 31, 1);
-        }
-        else {
-            resmask->SetTexPos(0, 31, 1);
-        }
 
-        if (!(X < size.wid - 8.0f)) {
-            resmask->SetTexPos(16, 31, 1);
-        }
+        if (X > 7) { resmask->SetTexPos(8, 31, 1); }
+        else { resmask->SetTexPos(0, 31, 1); }
+        if (!(X < size.wid - 8.0f)) { resmask->SetTexPos(16, 31, 1); }
 
         resmask->SetPos(X, Sety);
         resmask->MakePacket(0, 1);
+
     }
+
 
     for (Y = 8; Y < size.hi - 8.0f; Y += 8) {
         for (X = 0; X <= size.wid; X += 8) {
-            if (X == 0) {
-                resmask->SetTexPos(0, 39, 1);
-            }
-            else {
-                resmask->SetTexPos(8, 39, 1);
-            }
 
-            if (!(X < size.wid - 8.0f)) {
-                resmask->SetTexPos(16, 39, 1);
-            }
+            if (X == 0) { resmask->SetTexPos(0, 39, 1); }
+            else { resmask->SetTexPos(8, 39, 1); }
+            if (!(X < size.wid - 8.0f)) { resmask->SetTexPos(16, 39, 1); }
 
             resmask->SetPos(X, Y + Sety);
             resmask->MakePacket(0, 1);
         }
     }
 
-    for (X = 0; X <= size.wid; X += 8) {
-        if (X > 7) {
-            resmask->SetTexPos(8, 47, 1);
-        }
-        else {
-            resmask->SetTexPos(0, 47, 1);
-        }
 
-        if (!(X < size.wid - 8.0f)) {
-            resmask->SetTexPos(16, 47, 1);
-        }
+    for (X = 0; X <= size.wid; X += 8) {
+        if (X > 7) { resmask->SetTexPos(8, 47, 1); }
+        else { resmask->SetTexPos(0, 47, 1); }
+        if (!(X < size.wid - 8.0f)) { resmask->SetTexPos(16, 47, 1); }
 
         resmask->SetPos(X, BottomRowY(size.hi, Sety));
         resmask->MakePacket(0, 1);
     }
+
+
 }
 
+#line 1803
 void MailList_control::SetLength(int breakRemit)
 {
     float h;
