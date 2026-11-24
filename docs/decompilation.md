@@ -6540,6 +6540,19 @@ retail. Preserve signed random selection, the retry value, first-living-player
 fallback and link accessor. All 32 compiler-only functions and function
 attributes remain exact, as do all five image hashes; only `.line` changes.
 
+`ccBossKyvia04::KyviaRndTarget` uses the same separate root assignment,
+counting `while` loop, paired zero stores and short retry guard as the
+matched boss02 and Gomora siblings. Its fallback also separates root setup
+from the `for` initializer and advances the link in the body. These restore
+four missing rows and remove four extra rows. Group the recorded declarations
+onto two lines without changing order or scope. With recorded gaps, all 21
+rows at lines 1902 through 1939 match retail. Preserve Kyvia04's additional
+zero-HP predicate, its short-circuit order, both link accessors, signed random
+selection and living-player fallback. All 40 compiler-only functions and
+function attributes remain exact, as do all five image hashes. Raw changes
+are confined to `.line` and normalized private numeric suffixes; the data
+audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

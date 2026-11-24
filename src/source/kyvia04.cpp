@@ -1515,39 +1515,45 @@ int ccBossKyvia04::CheckDmgSmokeEff()
 }
 
 // Falls back to the first living party member
+#line 1901
 ccChar* ccBossKyvia04::KyviaRndTarget()
 {
-    ccChar* target;
-    int Retake;
-    int num;
-    int CharFlg;
-    ccChar* pc;
-    int n;
+    ccChar* target; int Retake; int num;
+    int CharFlg; ccChar* pc; int n;
+    Retake = 0; num = 0;
 
-    Retake = 0;
-    num = 0;
-    for (pc = cmndPcRoot; pc; pc = pc->GetCmndLink()) {
+
+
+
+
+    pc = cmndPcRoot;
+    while (pc) {
         num++;
+        pc = pc->GetCmndLink();
     }
+
+
 retake:
     CharFlg = abs(ccRand() % 15);
     target = SelectTarget(CharFlg, 999999.0f);
-    if (Retake > 0 && !target) {
-        Retake--;
-        ccInitRand();
-        goto retake;
-    }
+
+
+
+    if (Retake > 0 && !target) { Retake--; ccInitRand(); goto retake; }
 
     if ((Retake <= 0 && !target) || !target->HP) {
-        for (pc = cmndPcRoot, n = 0; n < num; pc = pc->GetCmndLink(), n++) {
+
+        pc = cmndPcRoot;
+        for (n = 0; n < num; n++) {
             if (pc->HP > 0) {
                 target = pc;
                 break;
             }
+            pc = pc->GetCmndLink();
         }
     }
-
     return target;
+
 }
 
 #line 1942
