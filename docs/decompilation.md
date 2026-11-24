@@ -5745,6 +5745,16 @@ color setup and later chained integer and parameter resets unchanged. All 63
 compiler-only functions and the function attributes remain exact; raw changes
 are confined to debug sections.
 
+`ccThunderFallElement::Main` keeps the camera-range guard, noise call and
+shake call on one source line, as in matched short effect guards. Separate
+call lines add rows at `+0x1B0` and `+0x1C4`. The recorded statement gaps
+reproduce all 39 retail rows at lines 2835 through 2912. The damage-block and
+particle-block declarations share their opening guard lines to keep the first
+stores on the following source lines, retaining their original scope and order.
+Keep `DAMAGE` after the element loop, the existing `GetCreator` inline, and
+the particle force-field post-increment. All 195 compiler-only functions and
+the function attributes remain exact; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

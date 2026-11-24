@@ -859,13 +859,17 @@ ccThunderFallElement::~ccThunderFallElement()
 }
 
 // Bolts fall in turn; damage on four beats; burst at the end
+#line 2834
 void ccThunderFallElement::Main()
 {
     ELEMENT_T* elements = m_elements;
     ccEffectElement* elm;
     int count = m_count++;
+
+
     int allEnd = 1;
     int elmNum = m_elmNum;
+
 
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
@@ -873,6 +877,7 @@ void ccThunderFallElement::Main()
 
     while (elmNum--) {
         elm = elements->elm;
+
         if (!elm->m_delFlag) {
             if (elements->interval-- < 0) {
                 elm->Main();
@@ -881,41 +886,51 @@ void ccThunderFallElement::Main()
                     elements->status++;
                 }
             }
-
             allEnd = 0;
         }
+
 
         elements++;
     }
 
-    int DAMAGE[4] = { 0, 10, 20, 30 };
-    if (count == DAMAGE[0] + 25 || count == DAMAGE[1] + 25 || count == DAMAGE[2] + 25 || count == DAMAGE[3] + 25) {
-        if (ccSkillEntryCheck(m_skillPtr)) {
-            ccChar* creator;
-            sceVu0FVECTOR tPos;
-            int tType;
-            int ID;
 
+    int DAMAGE[4] = { 0, 10, 20, 30 };
+
+
+    if (count == DAMAGE[0] + 25 || count == DAMAGE[1] + 25 || count == DAMAGE[2] + 25 || count == DAMAGE[3] + 25) {
+
+
+
+
+
+        if (ccSkillEntryCheck(m_skillPtr)) { ccChar* creator; sceVu0FVECTOR tPos; int tType; int ID;
             creator = m_skillPtr->GetCreator();
+
+
+
+
+
             sceVu0CopyVector(tPos, m_skillPtr->tPos);
             tType = m_skillPtr->tType;
             ID = m_skillPtr->ID;
+
+
+
             ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
-            if (checkCameraShakeRange(tPos)) {
-                ccMenu->menuNoiz->SetNoizBs(20);
-                cameraShake(2, 2, 20, 2);
-            }
+
+
+
+
+            if (checkCameraShakeRange(tPos)) { ccMenu->menuNoiz->SetNoizBs(20); cameraShake(2, 2, 20, 2); }
         }
     }
-
-    if (allEnd) {
-        ccParticleGeneratorParam* gen;
-        ccParticleForceFieldParam* ff;
-        ccParticleGenerator* gp;
-
+    if (allEnd) { ccParticleGeneratorParam* gen; ccParticleForceFieldParam* ff; ccParticleGenerator* gp;
         m_delFlag = 1;
+
         gen = &effElementGeneratorTbl[2];
         ff = &effElementFFTbl[8];
+
+
         gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
         if (gp) {
             sceVu0CopyVector(gp->pos, m_tPos);
@@ -925,6 +940,7 @@ void ccThunderFallElement::Main()
     }
 }
 
+#line 2901
 void ccThunderFallElement::Shock(float* pos)
 {
     sceVu0FVECTOR spd;
