@@ -5901,6 +5901,17 @@ these layouts and recorded gaps reproduce the complete 15-row table at lines
 and remaining store order. All 214 compiler-only functions and the function
 attributes remain exact; raw changes are confined to debug sections.
 
+`ccMatchStr` keeps its empty-pattern return with the guard and scans to the
+next `*` or terminator with an empty one-line `for` loop. The separate return
+adds a row at `+0x14`; the braced `while` scan adds rows at `+0x70` and `+0x74`.
+Declare `f` and `p1` in their original order and initialize `f` on the line
+before the first guard. The short guard, empty scan and recorded gaps reproduce
+the complete 16-row table at lines 940 through 976. Keep the wildcard branches,
+`ccMatchStr2` call, text-pointer result and flag resets unchanged. All 145
+compiler-only functions in the owning system unit and the function attributes
+remain exact. Raw changes are confined to `.line` and private literal numbers;
+the complete data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

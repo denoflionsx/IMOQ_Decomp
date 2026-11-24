@@ -121,8 +121,8 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,731 of 4,397 line tables. Of those, 2,755 also
-reproduce every column and the spacing between source lines, and 2,732 match
+All row addresses agree in 3,732 of 4,397 line tables. Of those, 2,756 also
+reproduce every column and the spacing between source lines, and 2,733 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 23 differ only in their absolute source lines:

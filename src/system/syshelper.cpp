@@ -345,19 +345,22 @@ static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
 }
 
 // Pattern p0: '*' any run, '?' any character
+#line 939
 int ccMatchStr(const char* sp, const char* p0)
 {
-    int f;
-    char* p1;
+    int f; char* p1; f = 0;
+    if (*p0 == 0) return 1;
 
-    f = 0;
-    if (*p0 == 0) {
-        return 1;
-    }
+
+
+
 
     for (;;) {
         if (*p0 == 0) {
+
             if (f == 1 || *sp == 0) {
+
+
                 return 1;
             }
 
@@ -369,17 +372,15 @@ int ccMatchStr(const char* sp, const char* p0)
             p0++;
             continue;
         }
-
-        p1 = (char*)p0;
-        while (*p1 != 0 && *p1 != '*') {
-            p1++;
-        }
+        for (p1 = (char*)p0; *p1 != 0 && *p1 != '*'; p1++) { }
 
         if ((sp = ccMatchStr2(sp, p0, p1, f)) == 0) {
+
             return 0;
         }
 
         p0 = p1;
         f = 0;
+
     }
 }
