@@ -5936,6 +5936,15 @@ also remains exact. All 145 compiler-only functions in the owning system unit
 and the function attributes remain exact. Raw changes are confined to debug
 sections and private literal numbers; the complete data audit passes.
 
+`Acces_control::MainAcces_control` keeps the cancel-mode assignment on its
+guard line and the shutdown flag increment and `break` on another short guard
+line. Separate actions add rows at `+0x78`, `+0xBC` and `+0xC4`. The short
+guards and recorded case gaps reproduce the complete 17-row table at lines
+29 through 68. Keep the empty-list return, mode-one fallthrough, `Idle` call,
+cleanup order and final mode return unchanged. All 20 compiler-only functions
+and the function attributes remain exact; raw changes are confined to debug
+sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

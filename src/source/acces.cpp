@@ -44,38 +44,47 @@ inline void Idle()
 
 typedef char check_size_Acces_control[sizeof(Acces_control) == 0xe0 ? 1 : -1];
 
+#line 28
 int Acces_control::MainAcces_control()
 {
     switch (Accesmode) {
+
+
+
     case 0:
         if (wallList.size() == 0) {
-            if (ccSys->pad[0].push & saveData->assignPADcancel) {
-                Accesmode = 3;
-            }
-
+            if (ccSys->pad[0].push & saveData->assignPADcancel) { Accesmode = 3; }
             return 0;
         }
 
         SetData();
         Accesmode = 1;
+
         break;
+
+
+
     case 1:
         WallList();
+
     case 2:
         Idle();
         break;
-    case 3:
-        if (KillFlg == 0) {
-            KillFlg++;
-            break;
-        }
 
+
+    case 3:
+        if (KillFlg == 0) { KillFlg++; break; }
         DelData();
         ResetData();
         return -1;
     }
 
+
+
+
     return Accesmode;
+
+
 }
 
 #line 70
