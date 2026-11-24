@@ -8815,6 +8815,7 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
     }
 }
 
+#line 4813
 void DUNGEON::SetWater(int lvl, int idx)
 {
     int i;
@@ -8826,9 +8827,28 @@ void DUNGEON::SetWater(int lvl, int idx)
 
     char* waterAnmName[10] = { "ANM_sd1af0_a", "ANM_sd2af0_a", "ANM_sd3af0_a", "ANM_sd5af0_a", "ANM_sd1af0_a",
                                "ANM_sd2af0_a", "ANM_sd3af0_a", "ANM_sd5af0_a", "ANM_sd4af0_a", "ANM_sd4af0_a" };
+
+
+
+
+
+
+
+
+
+
     char* waterObjName[10] = { "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_",
                                "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_" };
     sceVu0FVECTOR firePos;
+
+
+
+
+
+
+
+
+
 
     for (i = 0; i < 3; i++) {
         delete water[i];
@@ -8837,29 +8857,39 @@ void DUNGEON::SetWater(int lvl, int idx)
 
     result.num = 0;
     room[lvl][idx]->GetSubstAdrs("OBJ_0paf0_", &result);
+
     p[0] = pos[lvl][idx][0];
     p[1] = pos[lvl][idx][1];
     p[2] = 0.0f;
+
     if (result.num) {
+
+
+
         coord = (ccCoord*)result.tbl[0].adrs;
+
         sceVu0CopyMatrix(mat, coord->matrix);
         sceVu0TransMatrix(mat, mat, p);
+
         water[0] = new ccAnm;
         water[0]->SetAnm(AnmChunkOf(ccs, waterAnmName[type]), 0);
         water[0]->SetFogSw(0);
         obj = (ccObj*)water[0]->GetSubstAdrsF(waterObjName[type], false);
         obj->Duplicate(0x2008);
         ChangeTexOf(obj, texChunk, 0);
+
         water[1] = new ccAnm;
         water[1]->SetAnm(AnmChunkOf(ccs, waterAnmName[type]), 0);
         water[1]->SetFogSw(0);
         obj = (ccObj*)water[1]->GetSubstAdrsF(waterObjName[type], false);
         obj->Duplicate(0x2000);
+
         water[2] = new ccAnm;
         water[2]->SetAnm(AnmChunkOf(ccs, waterAnmName[type]), 0);
         water[2]->SetFogSw(0);
         obj = (ccObj*)water[2]->GetSubstAdrsF(waterObjName[type], false);
         obj->Duplicate(0x2000);
+
         SetCoordMatrix(water[0], mat);
         water[0]->AnimateForward();
         SetCoordMatrix(water[1], mat);
@@ -8868,24 +8898,36 @@ void DUNGEON::SetWater(int lvl, int idx)
         water[2]->AnimateForward();
     }
 
+
+
+
+
+
     result.num = 0;
     room[lvl][idx]->GetSubstAdrs("OBJ_o_magma*", &result);
+
     for (i = 0; i < result.num; i++) {
+
         coord = (ccCoord*)result.tbl[i].adrs;
         sceVu0CopyMatrix(mat, coord->lwMatrix);
-        sceVu0CopyVector(firePos, mat[3]);
-        firePos[2] = -100.0f;
-        fire[i] = new SNOW(ccs, firePos);
-        if (worldman->clutType == 3) {
-            ChangeClut(fire[i]->eff, "c1");
-        }
 
-        if (worldman->clutType == 4) {
-            ChangeClut(fire[i]->eff, "c2");
-        }
+        sceVu0CopyVector(firePos, mat[3]);
+
+        firePos[2] = -100.0f;
+
+
+        fire[i] = new SNOW(ccs, firePos);
+        if (worldman->clutType == 3) ChangeClut(fire[i]->eff, "c1");
+        if (worldman->clutType == 4) ChangeClut(fire[i]->eff, "c2");
+
     }
+
+
+
+
 }
 
+#line 4030
 ROOMLIGHT::~ROOMLIGHT()
 {
     use = 0;

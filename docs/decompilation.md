@@ -6747,6 +6747,13 @@ four directional exit updates, declaration order and documented repeated
 `k` read remain intact. All 39 rows reproduce retail lines 2498–2554 byte for
 byte; native code, data, relocations and local records remain exact.
 
+`DUNGEON::SetWater` keeps the two magma palette changes with their
+`clutType` guards, removing the separate call rows at `+0x4E4` and `+0x514`.
+The tests remain independent. Preserve the three water animations, texture
+replacement, coordinate helpers, search-result lifetime and magma effect
+loop. All 51 rows reproduce retail lines 4814–4922 byte for byte, with only
+`.line` changed in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
