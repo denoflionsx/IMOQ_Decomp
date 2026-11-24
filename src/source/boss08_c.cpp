@@ -753,10 +753,9 @@ inline void EntryEyeTargets(ccBoss08_c* b)
 }
 
 // Data drain via the menu; eyes untargetable meanwhile
+#line 1213
 void ccBoss08_c::OnThinkDataDrain()
-{
-    int pn;
-
+{ int pn;
     switch (actProccess) {
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
@@ -764,32 +763,39 @@ void ccBoss08_c::OnThinkDataDrain()
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
         LockPlayer(0);
-        EraseEyeTargets(this);
-        EraseCmndTarget();
+        EraseEyeTargets(this); EraseCmndTarget();
+
+
         OnPauseSlave();
+
         pn = ccPartyManager.CheckMemberID(targetChar->base->id);
         ccMenu->RequestStreamMenu(0x65, 1 << pn);
+
         actProccess++;
+
         break;
     case 1:
+
         if (ccMenu->CheckMenuType() == -1) {
+
             OffPauseSlave();
+
             if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
                 targetChar->EntryAffect(this, 13, 0, 0, 0);
             }
-
             UnlockPlayer();
-            EntryEyeTargets(this);
-            EntryCmndTarget();
+            EntryEyeTargets(this); EntryCmndTarget();
+
             ChangeNextPattern();
         }
         break;
     }
 }
 
+#line 1281
 // Summons the killer eyes while the camera circles
 void ccBoss08_c::OnThinkEntryEye()
 {

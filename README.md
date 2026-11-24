@@ -112,17 +112,17 @@ level-up, party-chat and both mail tables, emit every type in retail order with 
 references between entries. Across the 213 files, 9,760 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Comparing the full definitions of the types they reference gives 9,731 of
-50,846 in order, with 1,523 definitions at their original position in the file.
+50,846 in order, with 1,524 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,225 of
+When each type is identified by the file variables that refer to it, 2,226 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,855 of 4,397 line tables. Of those, 2,876 also
-reproduce every column and the spacing between source lines, and 2,853 match
+All row addresses agree in 3,856 of 4,397 line tables. Of those, 2,877 also
+reproduce every column and the spacing between source lines, and 2,854 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 23 differ only in their absolute source lines:

@@ -7125,6 +7125,16 @@ retry label, killer-eye scan, pause calls and base-class fallback. All 35
 retail rows reproduce lines 958–1032 byte for byte, with unchanged function
 records and native object sections. The following camera anchor stays at 1034.
 
+`ccBoss08_c::OnThinkDataDrain` groups each eye-group command-target
+update with the boss's corresponding call, following the matched boss05
+drain/talk layouts. Separate boss calls add rows at `+0x14C` and `+0x294`.
+Keep `pn` on the opening-brace row to leave the next row for the switch.
+All 22 retail rows reproduce source lines 1214–1252 byte for byte. Preserve
+the target/death checks, inline eye scans, pause writes, stream-menu request,
+player locking and pattern transitions. Native sections and function records
+remain unchanged; the following entry-eye comment keeps its original line
+1281 through a forward anchor.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
