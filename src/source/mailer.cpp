@@ -1309,32 +1309,42 @@ inline void MailList_control::WriteMail(int pos, ccReMailData* mail)
     (ResSen + mail->line)[1].Disp(mail->from);
 }
 
+#line 1616
 void MailList_control::PreviewRes(ccReMailData* mail, int flg)
 {
     int remitpos;
-    int breakRemit;
-
-    remitpos = 0; // UNUSED: for DWARF
+    int breakRemit; remitpos = 0; // UNUSED: for DWARF
     breakRemit = 0;
+
+
     switch (PreResMode) {
+
+
+
     case 16:
         if (tmp_ResSen == 0) {
+
+
+
+
+
+
+
             SetMailData(mail);
             PreResMode = 17;
         }
-        else {
-            break;
-        }
-    case 17:
-        MoveLine(PreResPos, mail->line);
-        if (Numremit < Numremit + PreResPos) {
-            breakRemit = PreResPos;
-        }
+        else { break; }
+    case 17: MoveLine(PreResPos, mail->line);
 
+
+        if (Numremit < Numremit + PreResPos) { breakRemit = PreResPos; }
         SetLength(PreResPos, breakRemit, mail);
+
+
         if (ResMode == 13) {
             if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
                 PreResMode = 18;
+
             }
             else if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
                 PreResPos = 0;
@@ -1342,25 +1352,32 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
             }
         }
 
-        if (PreResMode != 19) {
-            WriteMail(PreResPos, mail);
-        }
+
+
+        if (PreResMode != 19) { WriteMail(PreResPos, mail); }
         break;
+
+
+
     case 18:
         if (ResMode == 14) {
             if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
-                if (flg == 1) {
-                    PreResMode = 19;
-                }
 
-                if (flg == 0) {
-                    PreResMode = 17;
-                }
+
+
+                if (flg == 1) { PreResMode = 19; }
+                if (flg == 0) { PreResMode = 17; }
+
+
+
             }
             else if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
                 PreResMode = 17;
             }
         }
+
+
+
 
         if (flg == -1 || flg == 0) {
             WriteMail(PreResPos, mail);
@@ -1369,13 +1386,28 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
         break;
     case 19:
         if (PreResMode == 19) {
+
             mail->mailFlg = 1;
+
+
+
+
+
+
+
+
+
             tmp_ResSen = ResSen;
             tmp_ResSentence = ResSentence;
+
             ResSentence = 0;
             ResSen = 0;
+
+
+
             PreResMode = 16;
         }
+
         break;
     }
 }

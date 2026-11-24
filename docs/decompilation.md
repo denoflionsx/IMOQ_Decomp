@@ -6291,6 +6291,16 @@ and the function attributes remain exact, as do all five image hashes.
 Raw changes are confined to debug sections and normalized private numeric
 suffixes; the data audit passes.
 
+`MailList_control::PreviewRes` puts the scroll-offset assignment, guarded
+preview draw and two flag-dependent state assignments on their guard lines,
+removing four extra rows. Its case-16 break uses a short else arm; the
+fallthrough `case 17` label shares the `MoveLine` call row. With recorded
+gaps, all 37 rows at lines 1617 through 1716 match retail. Preserve both
+inlined `WriteMail` paths, the repeated state-19 test, pointer transfers,
+response flags and recorded locals. All 35 compiler-only functions and the
+function attributes remain exact, as do all five image hashes; raw changes
+are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
