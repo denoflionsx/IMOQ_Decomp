@@ -6920,6 +6920,16 @@ lines 1840–1933 byte for byte; native code, data, relocations and function
 records remain unchanged. The full-definition type subsequence loses one entry,
 while both type-position counts gain one; declaration mappings remain unchanged.
 
+`ccBossEffLightningMissile` construction keeps the second generator
+distance update and first generator start with their null guards, following
+the matched ice-missile constructor. These remove two extra rows. Preserve
+both generator allocations and synchronization helpers, the unconditional
+first distance update and second start, quake vector and unused `ANMSTR`
+local. All 39 rows reproduce retail lines 2148–2214 byte for byte, preserving
+native code, data, relocations and function records. Both type-order
+subsequences lose one entry and both position counts lose three; declaration
+mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -1129,57 +1129,77 @@ ccBossEffLightningMissile::~ccBossEffLightningMissile()
     if (EffAnm) { delete EffAnm; }
 }
 
+#line 2147
 ccBossEffLightningMissile::ccBossEffLightningMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
     char* CMPSTR;
     char* ANMSTR;
-
     ANMSTR = 0; // UNUSED: for DWARF
+
+
+
+
     t = 0.0f;
     EnyFlg = 0;
     Enyint = 0;
     NO = ModelFlg;
+
     m_cbFunc = func;
+
     EffCmp = 0;
     EffEobj = 0;
     EffAnm = 0;
     Transparency = 1.0f;
+
     bossCam = Cam;
+
     ClearVector(Scale);
     ClearVector(Rot);
+
     Rot[0] = 1.5707964f;
+
     sceVu0CopyVector(Vec1, vec[0]);
     sceVu0CopyVector(Vec2, vec[1]);
     sceVu0CopyVector(Vec3, vec[2]);
     sceVu0CopyVector(Vec4, vec[3]);
+
     CMPSTR = "CMP_x500";
+
+
     Effccsc = ccStream::GetCCSAdrs("particle");
     EffCmp = new ccClump(Effccsc, CMPSTR);
+
+
     m_bEnabled = 1;
+
     sceVu0CopyVector(Pos, Vec1);
+
+
+
     Pgp = 0;
     Pgp = new ccParticleGenerator(&MissileSmokeGenerator[1], &MissileSmokeForceField[12], 0, 0, 0);
     Pgp->SyncPos(Pos);
     SetSyncRot(Pgp, Rot);
     Pgp->SetDistSW(0);
+
     Pgp2 = new ccParticleGenerator(&MissileSmokeGenerator[2], &MissileSmokeForceField[1], 0, 0, 0);
     Pgp2->SyncPos(Pos);
     SetSyncRot(Pgp2, Rot);
-    if (Pgp2) {
-        Pgp2->SetDistSW(0);
-    }
+    if (Pgp2) Pgp2->SetDistSW(0);
 
-    if (Pgp) {
-        startParticleGenerator(Pgp);
-    }
 
+    if (Pgp) startParticleGenerator(Pgp);
     startParticleGenerator(Pgp2);
+
+
     ClearVector(QuakeVector);
+
     QuakeVector[0] = 10.0f;
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
 }
 
+#line 2197
 void ccBossEffLightningMissile::Draw()
 {
     sceVu0FVECTOR PosP;
