@@ -1579,38 +1579,81 @@ void MailList_control::MoveLine()
     }
 }
 
+#line 2035
 void MailList_control::MoveLine(int& pos, int line)
 {
-    if (reflg == 0 && !(ccSys->pad[0].direct & saveData->assignPADok)) {
-        reflg = 1;
-    }
-    else if (ccSys->pad[0].push & saveData->assignPADcancel) {
-        pushflg = 0;
-        pushcnt = 0;
-    }
+
+
+    if (reflg == 0 && !(ccSys->pad[0].direct & saveData->assignPADok)) { reflg = 1; }
+    else if (ccSys->pad[0].push & saveData->assignPADcancel) { pushflg = 0; pushcnt = 0; }
+
+
 
     if (CurRepeat(0x1000)) {
         pos--;
-        if (0 > pos) {
-            pos = 0;
-        }
-        else {
-            ccSeOn(6);
-        }
+
+        if (0 > pos) { pos = 0; }
+        else { ccSeOn(6); }
     }
+
     else if (CurRepeat(0x4000)) {
         pos++;
-        if (pos + Numremit > line) {
-            pos--;
-        }
-        else {
-            ccSeOn(6);
-        }
 
-        if (0 > pos) {
-            pos = 0;
-        }
+        if (pos + Numremit > line) { pos--; }
+        else { ccSeOn(6); }
+
+        if (0 > pos) { pos = 0; }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 2115

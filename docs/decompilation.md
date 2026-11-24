@@ -5974,6 +5974,16 @@ and light deletion. Those guards and recorded gaps reproduce the complete
 function attributes remain exact, as do all five image hashes; raw changes are
 confined to debug sections.
 
+`MailList_control::MoveLine(int&, int)` keeps the input-enable assignment,
+cancel resets, position clamps and overflow decrement on their short guard
+lines. Each sound-only `else` branch occupies one source line as well. Separate
+action lines add nine rows without changing native code. The compact guards
+and recorded gaps reproduce all 14 rows at lines 2036 through 2109, including
+the final epilogue after the large source gap. Preserve the reference parameter,
+repeat-key order, unsigned-byte repeat result and sound calls only after valid
+movement. All 35 compiler-only functions and the function attributes remain
+exact, as do all five image hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
