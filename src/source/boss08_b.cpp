@@ -1000,7 +1000,7 @@ void ccBoss08_b::OnThinkWave()
     }
 }
 
-#line 1632
+#line 1661
 void ccBoss08_b::OnThinkStarDust()
 {
     int id;
@@ -1009,62 +1009,110 @@ void ccBoss08_b::OnThinkStarDust()
     sceVu0FVECTOR offset;
     sceVu0FVECTOR tpos;
 
+
+
+
+
+
+
+
+
+
     switch (actProccess) {
     case 0:
+
+
         targetChar = SelectTarget(3, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             return;
         }
-
         CalcTargetInfo();
-        sceVu0CopyVector(p, pos);
-        p[2] = 200.0f;
-        ZERO_VECTOR(d);
-        d[2] = centerDirc;
+
+
+
+        sceVu0CopyVector(p, pos); p[2] = 200.0f;
+        ZERO_VECTOR(d); d[2] = centerDirc;
         ZERO_VECTOR(offset);
         offset[0] = 2000.0f;
         offset[2] = 200.0f;
         OnMagicCamera(p, d, offset, 2);
+
+
+
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
         LockPlayer(1);
+
         EraseCmndTarget();
         actProccess++;
+
+
         _g_bossEffManager->m_blur.Disable();
+
+
         break;
     case 1:
+
         if (actCount++ == 15) {
+
+
             sceVu0CopyVector(tpos, targetPos);
+
+
             id = ccBossEffStarDustFlashCreate(pos, tpos);
+
             m_effStar = ccGetBossEffAdrs(id);
+
+
+
+
+
+
+
+
+
+
+
             actProccess++;
         }
         break;
     case 2:
+
         if (!m_effStar->m_bEnabled) {
+
             EndStageEffect(m_stageEff, 0x64000000, 15);
+
+
             ccBossSkillDamage(this, targetPos, 30);
+
             actCount = 0;
             actProccess++;
         }
         break;
     case 3:
+
         if (actCount++ == 30) {
+
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
-            if (bossCam) {
-                bossCam->SetMode(6, 0.0f, 0, 0);
-            }
+
+
+            if (bossCam) bossCam->SetMode(6, 0.0f, 0, 0);
+
 
             EntryCmndTarget();
             UnlockPlayer();
+
+
             _g_bossEffManager->m_blur.Enable();
+
             ChangeNextPattern();
         }
         break;
     }
 }
 
+#line 1696
 void ccBoss08_b::OnThinkBodyPress()
 {
     int count;

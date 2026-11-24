@@ -7059,6 +7059,15 @@ loop, skill calls, stage timing and camera/layer sequence. All 41 rows
 reproduce retail lines 1535–1609 byte for byte; only `.line` changes in the
 raw object.
 
+`ccBoss08_b::OnThinkStarDust` pairs the camera-position copy and
+height write, as in the matched boss04 meteor camera setup, and pairs the
+direction clear and yaw write, as in its matched Sybly routine. Keep the
+optional camera-mode call on its guard row. These remove three extra rows
+while preserving target validation, stage/damage timing, animation-effect
+tracking and both blur calls. All 40 rows reproduce retail lines
+1662–1770 byte for byte; native code, data, relocations and function
+records remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
