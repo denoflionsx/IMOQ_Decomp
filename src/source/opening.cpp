@@ -858,57 +858,42 @@ ccOpening_Control::~ccOpening_Control()
     Delete();
 }
 
+#line 1008
 void ccOpening_Control::PlayOpeningStream()
 {
-    ccTscb* tsmStrm;
-    int MaxFlame;
-    ccStream* ccs;
-    int FlashFlg;
-    int fn;
-
-    tsmStrm = ccStartThread(ccThExecuteStream, 0x21, 0x1000);
+    ccTscb* tsmStrm = ccStartThread(ccThExecuteStream, 0x21, 0x1000);
+    int MaxFlame; ccStream* ccs; int FlashFlg; int fn;
     switch (m_NowVol) {
+
     case 1:
-        if (m_ParoFLG) {
-            tsmStrm->param[0] = 1;
-            MaxFlame = 450;
-        }
-        else {
-            tsmStrm->param[0] = 0;
-            MaxFlame = 410;
-        }
+        if (m_ParoFLG) { tsmStrm->param[0] = 1; MaxFlame = 450; }
+        else { tsmStrm->param[0] = 0; MaxFlame = 410; }
+
         break;
+
     case 2:
-        if (m_ParoFLG) {
-            tsmStrm->param[0] = 22;
-            MaxFlame = 490;
-        }
-        else {
-            tsmStrm->param[0] = 21;
-            MaxFlame = 450;
-        }
+        if (m_ParoFLG) { tsmStrm->param[0] = 22; MaxFlame = 490; }
+        else { tsmStrm->param[0] = 21; MaxFlame = 450; }
+
         break;
+
     case 3:
-        if (m_ParoFLG) {
-            tsmStrm->param[0] = 51;
-            MaxFlame = 490;
-        }
-        else {
-            tsmStrm->param[0] = 50;
-            MaxFlame = 450;
-        }
+        if (m_ParoFLG) { tsmStrm->param[0] = 51; MaxFlame = 490; }
+        else { tsmStrm->param[0] = 50; MaxFlame = 450; }
+
         break;
+
     case 4:
-        if (m_ParoFLG) {
-            tsmStrm->param[0] = 76;
-            MaxFlame = 490;
-        }
-        else {
-            tsmStrm->param[0] = 75;
-            MaxFlame = 450;
-        }
+        if (m_ParoFLG) { tsmStrm->param[0] = 76; MaxFlame = 490; }
+        else { tsmStrm->param[0] = 75; MaxFlame = 450; }
         break;
     }
+
+
+
+
+
+
 
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
@@ -919,6 +904,8 @@ void ccOpening_Control::PlayOpeningStream()
     }
 
     FlashFlg = 1;
+
+
     while (1) {
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && FlashFlg == 1) {
             scFadeDef->EntryFlash(50, 0x80FFFFFF);
@@ -938,7 +925,10 @@ void ccOpening_Control::PlayOpeningStream()
         ccBreathThread(1);
     }
 
+
     ccDeleteThread(tsmStrm);
+
+
 }
 
 #line 1082

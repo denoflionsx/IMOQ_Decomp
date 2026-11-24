@@ -6233,6 +6233,16 @@ result tests, state transitions, animation/draw order and completion returns.
 All 31 compiler-only functions and the function attributes remain exact, as do
 all five image hashes; raw changes are confined to debug sections.
 
+`ccOpening_Control::PlayOpeningStream` pairs each selected stream number
+and frame limit on its volume/parody guard line, removing sixteen extra
+rows. Initialize `tsmStrm` in its declaration, then retain the other locals
+in their recorded order and function scope on the following line. These
+forms and recorded gaps reproduce all 34 rows at lines 1009 through 1078.
+Preserve every stream/frame pair, both readiness waits, one-shot flash flag,
+cancel and timed flashes, completion test and final thread deletion. All 31
+compiler-only functions and the function attributes remain exact, as do all
+five image hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
