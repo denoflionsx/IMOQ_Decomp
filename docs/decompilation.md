@@ -5537,6 +5537,13 @@ sections change; all 58 compiler-only functions, native sections, relocations
 and function attributes remain exact. All other aggregate debug metrics are
 unchanged.
 
+`ccBoss05Brother::~ccBoss05Brother` puts each animation deletion and its
+pointer reset on one source line, as in `ccBoss08Root`'s destructor. Separate
+resets add rows at `+0x50` and `+0x6C`. With the opening brace at retail line
+3449, the complete five-row line table matches byte for byte. Only the raw
+object's line table changes; all 50 compiler-only functions, native sections,
+relocations and function attributes remain exact.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

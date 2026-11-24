@@ -1894,12 +1894,11 @@ ccBoss05Brother::ccBoss05Brother()
     memset(m_sendMsgFlag, 0, sizeof(m_sendMsgFlag));
 }
 
+#line 3448
 ccBoss05Brother::~ccBoss05Brother()
 {
-    delete anmw;
-    anmw = 0;
-    delete anm;
-    anm = 0;
+    delete anmw; anmw = 0;
+    delete anm; anm = 0;
 }
 
 // Boss-local offset; id 1 is the minus brother
