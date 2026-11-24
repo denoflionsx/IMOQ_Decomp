@@ -5632,6 +5632,13 @@ whose source lines run backward. Keep the stream reads, local record and light
 APIs unchanged. All 77 compiler-only functions remain exact, and raw changes
 are confined to debug sections.
 
+`ccBoss02::EnemyAttack` keeps the random test nested inside the PP guard.
+Flattening the tests into one `&&` condition, even while preserving the unused
+byte flag and both values, changes native branches: the compiler-only function
+scores 96.61% and the GCMN checksum fails. The original nested form is restored
+byte for byte. Its extra source rows at `+0x50` and `+0xA8` remain unresolved;
+the combined condition inferred by m2c is not a native match.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
