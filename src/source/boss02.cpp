@@ -3103,41 +3103,62 @@ void ccBoss02Slave::SetStartPosition()
 
 }
 
+#line 4171
 void ccBoss02Slave::Think()
 {
     sceVu0FVECTOR Test;
     sceVu0FVECTOR sub;
-
     ClearVector(Test);
+
+
     switch (actNum) {
     case 0:
+
+
         if (orderNum) {
+
             Transparency = 1.0f;
             EnyFlg = 1;
             sceVu0CopyVector(pos, master->pos);
             sceVu0CopyVector(dirc, master->dirc);
-            dirc[2] -= 3.1415927f;
-            if (!(dirc[2] <= 3.1415927f)) {
-                dirc[2] -= 6.2831855f;
-            }
 
-            if (dirc[2] < -3.1415927f) {
-                dirc[2] += 6.2831855f;
-            }
+
+
+
+            dirc[2] -= 3.1415927f;
+
+            if (!(dirc[2] <= 3.1415927f)) dirc[2] -= 6.2831855f;
+            if (dirc[2] < -3.1415927f) dirc[2] += 6.2831855f;
 
             ccTransPosW2P(posP, pos);
+
+
+
             OnDraw();
             ChangeAction(7, 0, 4);
+
             ClearVector(sub);
             ClearVector(Rot);
             ClearVector(scale);
             ClearVector(moveVector);
         }
 
+
+
+
         GetMasterTarget();
+
+
+
         SetStartPosition();
         return;
     case 7:
+
+
+
+
+
+
         if (0 < StartCount) {
             StartCount--;
         }
@@ -3146,53 +3167,80 @@ void ccBoss02Slave::Think()
         targetDist = ccGetDist(pos, TargetPOS);
         Dist = targetDist;
         Dirc = targetDirc;
-        if (StartCount == 1) {
-            ccSeOn3DNote(61, pos, 53);
-        }
+
+
+
+
+
+
+        if (StartCount == 1) ccSeOn3DNote(61, pos, 53);
 
         if (StartCount <= 0 && flg == 0) {
+
+
             SetLotate();
+
+
             SetTan();
-            if (samon) {
-                samon->SetPosRot(Pos, dirc);
-            }
+
+
+
+            if (samon) samon->SetPosRot(Pos, dirc);
         }
 
+
         if (flg == 0 && targetDist < 70.0f) {
+
+
             flg = 1;
+
             OffDraw();
+
+
             EnemyBurst();
+
             QuakeTime = 40;
             QuakeVector[0] = 30.0f;
             QuakeVector[1] = 34.0f;
             QuakeVector[2] = 40.0f;
+
             ccBossSkillDamage(master, pos, 8);
         }
 
+
         if (flg) {
+
+
             Mirror->MainMirror();
+
+
             if (QuakeTime == 20) {
                 QuakeVector[0] = 10.0f;
                 QuakeVector[1] = 8.0f;
                 QuakeVector[2] = 7.0f;
             }
 
-            if (QuakeTime-- >= 0) {
-                bcamera->QuakeCam(QuakeVector);
-            }
+            if (QuakeTime-- >= 0) bcamera->QuakeCam(QuakeVector);
+
 
             if (Mirror->CheckAnmEnd()) {
+
                 ChangeAction(0, 0, 4);
+
                 flg = 0;
                 EndFlg = 1;
                 actNum = 0;
+
+
                 OnExit();
+
+
                 actAnmTbl = 0;
             }
         }
-
         return;
     }
+
 }
 
 #line 4343

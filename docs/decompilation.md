@@ -6492,6 +6492,15 @@ both ring effects and both sounds. All 54 compiler-only functions and function
 attributes remain exact, as do all five image hashes; the raw object changes
 only in `.line`.
 
+`ccBoss02Slave::Think` uses short angle clamps, start-sound, ring-position
+and post-decrement quake guards. These remove five extra rows, following the
+matched slave burst and boss02 attack guards. With recorded gaps, all 56 rows
+at lines 4172 through 4308 match retail. Preserve the separate start-count
+decrement, both state paths, target calculations, virtual draw/action calls,
+mirror completion and every final state store. All 54 compiler-only functions
+and function attributes remain exact, as do all five image hashes; raw changes
+are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
