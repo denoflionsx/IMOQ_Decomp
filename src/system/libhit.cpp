@@ -449,28 +449,59 @@ float ccHitCheckLM2(float* sp, float* ep, unsigned int mask)
     return _ccHitCheckLM(sp, ep, mask, 1);
 }
 
+#line 914
 float _ccHitCheckLM(float* sp, float* ep, unsigned int mask, int maskType)
 {
     ccModelHit* mhit;
 
+
+
+
+
     hitResultNum = 0;
-    for (mhit = ccModelHitTop; mhit; mhit = mhit->GetNext()) {
+    mhit = ccModelHitTop;
+
+
+
+
+
+    while (mhit) {
+
+
         prepareHitLine(&hitLine, sp, ep, mask, mhit);
+
+
         collisionLM(&hitLine, mhit, maskType);
-        if (mhit == ccModelHitTail) {
-            break;
-        }
+
+
+
+
+
+
+
+
+        if (mhit == ccModelHitTail) { break; }
+
+        mhit = mhit->GetNext();
     }
 
+
     if (hitResultNum) {
+
+
+
+
         setNearest();
         sceVu0CopyVector(ep, hitResultNearest.cp);
         return hitResultNearest.dist;
     }
 
+
     return -1.0f;
+
 }
 
+#line 935
 static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int mask, ccModelHit* mhit)
 {
     sceVu0FMATRIX tempM;

@@ -5709,6 +5709,15 @@ table at lines 3324 through 3341. Keep both original APIs and their argument
 order. All 55 compiler-only functions remain exact; only the raw object's
 line table changes.
 
+`_ccHitCheckLM` loads the first model before a `while` traversal and calls
+`GetNext` at the end of the body. A shared `for` clause omits retail's initial
+test row at `+0x34` and bottom-test row at `+0x88`. The tail break uses a short
+guard. This structure and recorded statement gaps reproduce the complete
+sixteen-row table at lines 915 through 963. Keep the `GetNext` inline rather
+than a direct link read, and preserve collision and nearest-hit calls. All 27
+compiler-only functions and the function attributes remain exact; raw changes
+are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
