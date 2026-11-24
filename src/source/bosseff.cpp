@@ -4138,17 +4138,19 @@ ccBossEffIceBreak::~ccBossEffIceBreak()
     if (m_gp) { m_gp->ParticleKill(); }
 }
 
+#line 5995
 void ccBossEffIceBreak::Draw()
 {
     switch (m_proccess) {
     case 0:
-
 #pragma stale_hascall(0, 0, 1, 0, 1)
         scFadeDef->EntryFlash(60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         m_count = 0;
         m_proccess++;
         break;
     case 1:
+
+
         m_transparency = 1.0f;
         if (m_count++ == 60) {
             m_gp->ParticleKill();
@@ -4156,25 +4158,30 @@ void ccBossEffIceBreak::Draw()
             m_proccess++;
             m_count = 0;
         }
+
+
+
+
+
+
+
+
         break;
     case 2:
-        if (m_count++ >= 60) {
-            sceVu0FVECTOR tpos;
-            sceVu0FVECTOR r;
-            sceVu0FVECTOR dirc;
-            int i;
 
+        if (m_count++ >= 60) {
+            sceVu0FVECTOR tpos, r, dirc; int i;
             sceVu0CopyVector(tpos, m_tPos);
             m_proccess++;
-
 #pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
             tpos[2] += 100.0f;
+
+
+
             ZeroVector(dirc);
-            r[0] = 0.0f;
-            r[1] = 1.5707964f;
-            r[2] = -3.1415927f;
-            r[3] = -1.5707964f;
+            r[0] = 0.0f; r[1] = 1.5707964f; r[2] = -3.1415927f; r[3] = -1.5707964f;
             for (i = 0; i < 4; i++) {
                 dirc[2] = r[i];
                 effIceRock(tpos, dirc, 50.0f, 0.2f, 10);
@@ -4182,21 +4189,22 @@ void ccBossEffIceBreak::Draw()
                 effIceRock(tpos, dirc, 10.0f, 5.0f, 1);
             }
 
+
             m_bEnabled = 0;
         }
         break;
     }
 
+
+
     switch (m_proccess) {
     case 1:
     case 2: {
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR scale;
-        sceVu0FVECTOR dirc;
-
+        sceVu0FVECTOR pos, scale, dirc;
         ZeroVector(dirc);
         scale[0] = scale[1] = scale[2] = m_scale;
         scale[3] = 1.0f;
+
         sceVu0CopyVector(pos, m_tPos);
         m_cmpIce->SetMatrix_PosRotZYXScale(pos, dirc, scale);
         m_cmpIce->SetTransparency(m_transparency);
@@ -4206,6 +4214,7 @@ void ccBossEffIceBreak::Draw()
     }
 }
 
+#line 6063
 ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
 {
     ccStream* ccscEff;

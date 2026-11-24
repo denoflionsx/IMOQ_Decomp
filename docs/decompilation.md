@@ -6973,6 +6973,18 @@ is on build line 8383 instead of retail 8382. Keep the separate closing brace
 after the early return. Only `.line` changes in the raw object; native code,
 data, relocations and function records remain unchanged.
 
+`ccBossEffIceBreak::Draw` groups the four rotation-table writes,
+removing three extra rows. Group both vector declaration blocks without
+changing local order or scope, and retain the nonempty debris loop and all
+three `effIceRock` calls. All 36 retail row addresses agree. The rows at
+`+0x40`, `+0x70`, `+0x74` and `+0x104` remain one source line late; every
+other source-line/column pair matches. Keep each flash `stale_hascall` list
+at its verified call position: moving the first list before the function
+and the second before its case guard changes native instructions and
+function records. The retained layout preserves code, data, relocations
+and function records. Both type-position counts lose three entries;
+type-order subsequences and declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
