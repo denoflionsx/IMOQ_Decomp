@@ -1530,52 +1530,141 @@ void MailList_control::SetLength(int pos, int breakRemit, ccReMailData* mail)
     mask->MakePacket(0, 1);
 }
 
+#line 1899
 void MailList_control::MoveLine()
 {
     int SW;
     int Listremit;
-
     ChangePhotFlg = 0;
+
     SW = 0;
-    if (reflg == 0 && !(ccSys->pad[0].direct & saveData->assignPADok)) {
-        reflg = 1;
-    }
-    else if (ccSys->pad[0].push & saveData->assignPADcancel) {
-        pushflg = 0;
-        pushcnt = 0;
-    }
+
+
+    if (reflg == 0 && !(ccSys->pad[0].direct & saveData->assignPADok)) { reflg = 1; }
+    else if (ccSys->pad[0].push & saveData->assignPADcancel) { pushflg = 0; pushcnt = 0; }
+
+
 
     if (CurRepeat(0x1000)) {
+
         SW = 2;
         ccSeOn(6);
         mailNO--;
         ChangePhotFlg = 1;
+
         if (mailNO < 0) {
             mailNO = mailnumber - 1;
             MinMax = mailNO - Numremit + 1;
-            if (MinMax < 0) {
-                MinMax = 0;
-            }
+            if (MinMax < 0) { MinMax = 0; }
         }
+
     }
     else if (CurRepeat(0x4000)) {
+
+
         ccSeOn(6);
         mailNO++;
-        SW = 1;
-        ChangePhotFlg = 1;
+        SW = 1; ChangePhotFlg = 1;
+
+
         if (mailNO > mailnumber - 1) {
             mailNO = 0;
             MinMax = 0;
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     Listremit = mailnumber - (MinMax + Numremit);
-    if (shiftRemit < mailNO - MinMax && SW == 1 && Listremit > 0) {
-        MinMax++;
+    if (shiftRemit < mailNO - MinMax) {
+        if (SW == 1 && Listremit > 0) { MinMax++; }
     }
 
-    if (SW == 2 && MinMax > 0 && mailNO - UpRemit < MinMax) {
-        MinMax--;
+
+
+
+
+
+
+
+
+    if (SW == 2 && MinMax > 0) {
+        if (mailNO - UpRemit < MinMax) { MinMax--; }
     }
 }
 

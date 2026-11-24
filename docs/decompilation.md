@@ -5984,6 +5984,17 @@ repeat-key order, unsigned-byte repeat result and sound calls only after valid
 movement. All 35 compiler-only functions and the function attributes remain
 exact, as do all five image hashes; raw changes are confined to debug sections.
 
+`MailList_control::MoveLine()` follows the position overload's short input
+and clamp guards. The down-scroll limit and its direction/remaining-count test
+are nested guards, as are the up-scroll direction/range test and its position
+comparison. Flattening them hides the rows at `+0x18C` and `+0x1C0`. The
+`SW = 1` and photo-change stores share a line. These forms and recorded gaps
+reproduce all 28 rows at lines 1900 through 2034. Preserve `SW` and `Listremit`
+in their recorded order and scope, wraparound arithmetic and sound timing.
+All 35 compiler-only functions and the function attributes remain exact, as do
+all five image hashes. Raw changes are confined to the line table and private
+literal numbers; the complete data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
