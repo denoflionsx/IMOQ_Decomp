@@ -6889,6 +6889,14 @@ rows while preserving the attribute-offset switch, particle offset/sync,
 three ring calls and `SetTarget`. All 43 rows reproduce retail lines
 8999–9089 byte for byte; only `.line` changes in the raw object.
 
+The `ccSkillParam` overload of `effSkillStart` uses the same short
+choices and height guard as `effSkillStartEffect`; its non-skill `else if`
+keeps its own row, while the sound `else if` shares the preceding brace.
+These remove eight extra rows. Preserve both skill-type checks, the
+item-dependent force-ring gate, particle synchronization and `SetTarget`.
+All 49 rows reproduce retail lines 8887–8993 byte for byte, with only `.line`
+changed in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
