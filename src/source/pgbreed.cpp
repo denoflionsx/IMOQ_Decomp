@@ -2286,37 +2286,28 @@ void ccPGuso::burpEff()
 
 }
 
-#line 2475
+#line 2463
 void ccPGuso::evoEff()
 {
     sceVu0FVECTOR p;
     sceVu0FVECTOR s;
     sceVu0FVECTOR offset;
     sceVu0FMATRIX m;
-
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ(m, m, dirc[2]);
     ZERO_VECTOR(offset);
+
     switch (grow.level) {
-    case 0:
-        offset[1] = -100.0f;
-        offset[2] = 25.0f;
-        break;
-    case 1:
-        offset[1] = -100.0f;
-        offset[2] = 50.0f;
-        break;
-    case 2:
-        offset[1] = -120.0f;
-        offset[2] = 70.0f;
-        break;
-    case 3:
-        offset[1] = -170.0f;
-        offset[2] = 70.0f;
-        break;
+    case 0: offset[1] = -100.0f; offset[2] = 25.0f; break;
+    case 1: offset[1] = -100.0f; offset[2] = 50.0f; break;
+    case 2: offset[1] = -120.0f; offset[2] = 70.0f; break;
+    case 3: offset[1] = -170.0f; offset[2] = 70.0f; break;
     }
 
+
     offset[0] = ccRandF(63.0f, 31.0f) - 32.0f;
+
+
     sceVu0CopyVector(p, pos);
     sceVu0ApplyMatrix(offset, m, offset);
     p[0] += offset[0];
@@ -2328,6 +2319,9 @@ void ccPGuso::evoEff()
     s[2] = 3.0f;
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, 4.0f, 10, 0x6D, 0x200, 0x20);
+
+
+
 }
 
 // Dust behind the running adult

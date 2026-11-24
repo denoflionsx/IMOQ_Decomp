@@ -6562,6 +6562,15 @@ all stage constants, uninitialized out-of-range scale behavior and smoke
 arguments. All 30 compiler-only functions and function attributes remain
 exact, as do all five image hashes; only the raw `.line` section changes.
 
+`ccPGuso::evoEff` keeps each growth-stage case label, both offset stores
+and break on one row, as in the matched `burpEff` sibling. This removes
+seven extra rows. With recorded gaps and its own source anchor, all 22 rows
+at lines 2464 through 2498 match retail. Preserve the four local declarations,
+random lateral offset, separate component updates, vector clears, matrix
+order and evolution-specific smoke arguments. All 30 compiler-only functions
+and function attributes remain exact, as do all five image hashes; only the
+raw `.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
