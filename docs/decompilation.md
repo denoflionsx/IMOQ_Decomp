@@ -7257,6 +7257,19 @@ counts for those and variable-owned types each lose one. Definitions and
 declaration mappings remain unchanged. Replace the old comment anchor with
 1253; the wave handler stays at 1342.
 
+`ccBoss08KillerEye::OnThinkGenerate` tests falling speed and landing height
+in nested `if` blocks. A wrapped `&&` still loses the height-test row at
+`+0x344`; nesting recovers it without changing native code or function records.
+Short transparency, spin, horizontal-speed and angle guards, the shared
+frame-120 `else`, and a paired direction clear/yaw write remove ten extra
+rows. The final pattern-start, draw/exit/body-hit activation, command entry
+and HP reset share one caller row, removing the other five. Group `count`/`t`
+and the four launch locals in their recorded order. All 50 rows reproduce
+retail lines 3324–3434 byte for byte. Preserve unsigned spin conversion,
+double `fabs` thresholds, angle conversion calls and all three existing
+inferred inline APIs. Only `.line` changes in the raw object; the following
+body-press anchor stays at 3436.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

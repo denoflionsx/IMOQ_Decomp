@@ -2669,100 +2669,118 @@ static inline void BeginKillerEyePattern(ccBoss08KillerEye* eye)
     eye->patIndex = eye->ExecPatternIndex(tbl, 0);
 }
 
+#line 3323
 void ccBoss08KillerEye::OnThinkGenerate()
 {
-    int count;
-    float t;
-
+    int count; float t;
     count = actCount++;
+
+
     switch (actProccess) {
     case 0:
         ClearVector(moveVector);
         if (count < 91) {
+
             t = GetTransparency();
             t += 0.011111111f;
-            if (t >= 1.0f) {
-                t = 1.0f;
-            }
+            if (t >= 1.0f) t = 1.0f;
+
 
             ClearVector(moveVector);
             DriftPos(moveVector, moveVector, dirc[2]);
-            setTransparency = transparency = t;
-        }
-        else if (count == 120) {
-            float oddsTbl[3] = { -1.0f, 0.0f, 1.0f };
-            float d;
-            float odds;
-            sceVu0FVECTOR r;
 
+            setTransparency = transparency = t;
+
+        } else if (count == 120) {
+
+
+            float oddsTbl[3] = { -1.0f, 0.0f, 1.0f }; float d; float odds; sceVu0FVECTOR r;
             odds = oddsTbl[slaveID % 3];
             d = dirc[2] - 1.5707964f + 0.7853982f * odds;
-            if (d > 3.1415927f) {
-                d -= 6.2831855f;
-            }
-            else if (d < -3.1415927f) {
-                d += 6.2831855f;
-            }
+            if (d > 3.1415927f) d -= 6.2831855f;
+            else if (d < -3.1415927f) d += 6.2831855f;
 
-            ZERO_VECTOR(r);
-            r[2] = d;
+
+            ZERO_VECTOR(r); r[2] = d;
             LaunchEye(this, r, 30.0f);
+
             actProccess++;
             actCount = 0;
         }
+
         break;
     case 1:
-        if (moveVector[2] < -7.0f && pos[2] <= 50.0f) {
-            pos[2] = 50.0f;
-            m_rotSpeed[0] = 0.8f * m_rotSpeed[0];
-            m_rotSpeed[2] = 0.8f * m_rotSpeed[2];
-            if (abs(m_rotSpeed[0]) < 16) {
-                m_rotSpeed[0] = 0;
-            }
 
-            if (abs(m_rotSpeed[2]) < 16) {
-                m_rotSpeed[2] = 0;
-            }
 
-            moveVector[0] *= 0.8f;
-            moveVector[1] *= 0.8f;
-            moveVector[2] *= -0.5f;
-            if (fabs(moveVector[0]) < 4.0) {
-                moveVector[0] = 0.0f;
-            }
+        if (moveVector[2] < -7.0f) {
+            if (pos[2] <= 50.0f) {
+                pos[2] = 50.0f;
+                m_rotSpeed[0] = 0.8f * m_rotSpeed[0];
+                m_rotSpeed[2] = 0.8f * m_rotSpeed[2];
+                if (abs(m_rotSpeed[0]) < 16) m_rotSpeed[0] = 0;
+                if (abs(m_rotSpeed[2]) < 16) m_rotSpeed[2] = 0;
 
-            if (fabs(moveVector[1]) < 4.0) {
-                moveVector[1] = 0.0f;
-            }
 
-            if (fabs(moveVector[2]) < 16.0) {
-                ClearVector(moveVector);
-                actCount = 0;
-                actProccess++;
-                break;
+                moveVector[0] *= 0.8f;
+                moveVector[1] *= 0.8f;
+                moveVector[2] *= -0.5f;
+
+                if (fabs(moveVector[0]) < 4.0) moveVector[0] = 0.0f;
+                if (fabs(moveVector[1]) < 4.0) moveVector[1] = 0.0f;
+                if (fabs(moveVector[2]) < 16.0) {
+
+                    ClearVector(moveVector);
+
+
+                    actCount = 0;
+                    actProccess++;
+
+                    break;
+                }
             }
         }
-
         moveVector[2] -= 4.0f;
         dirc[0] = DEG2RAD(RAD2DEG(dirc[0]) + m_rotSpeed[0]);
         dirc[2] = DEG2RAD(RAD2DEG(dirc[2]) + m_rotSpeed[2]);
+
         break;
     case 2:
+
         if (count >= 60) {
             ccSetDirc(&dirc[2], targetDirc, 256);
             ccSetDirc(&dirc[0], atan2f(posP[2] - targetPosP[2], ccGetDist(posP, targetPosP)), 256);
             ccSetDist(&pos[2], 200.0f, 0.05f);
             if (count >= 90) {
-                BeginKillerEyePattern(this);
-                OnDraw();
-                OffExit();
-                OnBodyHit();
-                ccEntryCmnd(this);
-                HP = maxHP;
+                BeginKillerEyePattern(this); OnDraw(); OffExit(); OnBodyHit(); ccEntryCmnd(this); HP = maxHP;
             }
         }
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Dives onto the target from above, then returns
