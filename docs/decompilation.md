@@ -6800,6 +6800,16 @@ registration loops, the random object switch and both animation paths.
 All 118 rows reproduce retail lines 5232–5376 byte for byte, preserving
 native code, data, relocations and local records.
 
+`DUNGEON::SetLight` places its three initialized integer declarations
+on one row, preserving `i`, `j`, `cnt` order, and keeps seven capacity returns
+on their guard rows. These remove eight extra rows. Pair each `ROOMLIGHT`
+allocation with its color assignment to fit the following setup-call row;
+the multi-light cases have no separate color row. Preserve the dead `j`
+initialization and per-iteration `coord` reads documented below, all setup
+helpers, effect variants and light registration. All 87 rows reproduce
+retail lines 5037–5198 byte for byte, preserving native code, data,
+relocations and local records.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -8951,58 +8951,68 @@ ROOMLIGHT::~ROOMLIGHT()
 }
 
 // Retail: j and coord are set but never read
+#line 5036
 void DUNGEON::SetLight(int lvl, int idx)
 {
-    int i = 0;
-    int j = 0;
-    int cnt = 0;
+    int i = 0; int j = 0; int cnt = 0;
     unsigned int color;
     ccSubstSearchResult result;
     ccCoord* coord;
+
+
 
     for (; i < 32; i++) {
         if (roomlight[i]) {
             delete roomlight[i];
         }
-
         roomlight[i] = 0;
     }
 
     result.num = 0;
-    room[lvl][idx]->GetSubstAdrs("OBJ_o_light_m0*", &result);
-    for (i = 0; i < result.num; i++) {
-        if (cnt >= 32) {
-            return;
-        }
 
+    room[lvl][idx]->GetSubstAdrs("OBJ_o_light_m0*", &result);
+
+
+
+
+    for (i = 0; i < result.num; i++) {
+        if (cnt >= 32) return;
         coord = (ccCoord*)result.tbl[i].adrs;
+
         switch (type) {
         case 0:
         case 4:
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0xE6FAFA;
+
+
+            roomlight[cnt] = new ROOMLIGHT; color = 0xE6FAFA;
+
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -2.35f, 310.0f, color);
             cnt++;
             break;
         case 1:
         case 5:
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0xE6FAFA;
+
+            roomlight[cnt] = new ROOMLIGHT; color = 0xE6FAFA;
+
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -0.35f, 310.0f, color);
             cnt++;
             break;
         case 2:
         case 6:
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0x96B4FA;
+
+
+            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
+
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 175.0f, 215.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 0.0f, 175.0f, 215.0f);
             cnt++;
             break;
         case 3:
         case 7:
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0x6EC3E1;
+
+
+            roomlight[cnt] = new ROOMLIGHT; color = 0x6EC3E1;
+
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 64.0f, 416.0f, color);
             cnt++;
             break;
@@ -9012,101 +9022,101 @@ void DUNGEON::SetLight(int lvl, int idx)
     result.num = 0;
     room[lvl][idx]->GetSubstAdrs("OBJ_o_light_s0*", &result);
     for (i = 0; i < result.num; i++) {
-        if (cnt >= 32) {
-            return;
-        }
-
+        if (cnt >= 32) return;
         coord = (ccCoord*)result.tbl[i].adrs;
+
         switch (type) {
         case 0:
         case 4:
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0x96B4FA;
+
+
+
+            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0let0_", 0.0f, 0.0f, 90.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0let1_", 0.0f, 0.0f, 90.0f);
             cnt++;
             break;
         case 1:
         case 5:
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0x96B4FA;
+
+
+
+            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 45.0f, 0.0f, 205.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 45.0f, 0.0f, 205.0f);
             cnt++;
-            if (cnt >= 32) {
-                return;
-            }
+            if (cnt >= 32) return;
 
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0x96B4FA;
+
+            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -45.0f, 0.0f, 205.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", -45.0f, 0.0f, 205.0f);
             cnt++;
             break;
         case 2:
         case 6:
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0x96B4FA;
+
+
+
+            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 10.0f, 215.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 0.0f, 10.0f, 215.0f);
             cnt++;
             break;
         case 3:
         case 7:
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0xE6FAFA;
+
+
+
+            roomlight[cnt] = new ROOMLIGHT; color = 0xE6FAFA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 0.0f, 400.0f, color);
             cnt++;
-            if (cnt >= 32) {
-                return;
-            }
+            if (cnt >= 32) return;
 
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0xE6FAFA;
+            roomlight[cnt] = new ROOMLIGHT; color = 0xE6FAFA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 100.0f, 0.0f, 275.0f, color);
             cnt++;
-            if (cnt >= 32) {
-                return;
-            }
+            if (cnt >= 32) return;
 
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0xE6FAFA;
+            roomlight[cnt] = new ROOMLIGHT; color = 0xE6FAFA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", -100.0f, 0.0f, 200.0f, color);
             cnt++;
             break;
         }
+
     }
 
     result.num = 0;
     room[lvl][idx]->GetSubstAdrs("OBJ_o_altar_l0*", &result);
     for (i = 0; i < result.num; i++) {
-        if (cnt >= 32) {
-            return;
-        }
-
+        if (cnt >= 32) return;
         coord = (ccCoord*)result.tbl[i].adrs;
+
         switch (type) {
         case 2:
         case 6:
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0x96B4FA;
+
+
+
+            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 200.0f, 310.0f, 215.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 200.0f, 310.0f, 215.0f);
             cnt++;
-            if (cnt >= 32) {
-                return;
-            }
+            if (cnt >= 32) return;
 
-            roomlight[cnt] = new ROOMLIGHT;
-            color = 0x96B4FA;
+            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -200.0f, 310.0f, 215.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", -200.0f, 310.0f, 215.0f);
             cnt++;
             break;
         }
+
     }
+
+
 }
 
+#line 4197
 void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num)
 {
     sceVu0FVECTOR p;
