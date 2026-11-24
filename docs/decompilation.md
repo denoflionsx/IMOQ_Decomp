@@ -6790,6 +6790,16 @@ and the three locals in their original order. The first row is `d = 0;`.
 All 32 rows reproduce retail lines 1252–1312 byte for byte; only `.line`
 changes in the raw object.
 
+`DUNGEON::SetObject` uses short type/capacity returns and keeps both
+independent palette calls with their guards in each animation path, like
+`SetAnmObject`. These remove nine extra rows. Group `int i, k;` and
+`sceVu0FVECTOR p, dmy, rot;` to fit the constructor gap without moving locals.
+The two matrix copies still index `anmobj[i]`, with the indexing caveat on
+the statement row; setup continues to use `anmobj[k]`. Preserve all five
+registration loops, the random object switch and both animation paths.
+All 118 rows reproduce retail lines 5232–5376 byte for byte, preserving
+native code, data, relocations and local records.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

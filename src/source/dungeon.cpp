@@ -9134,19 +9134,18 @@ void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num)
     ChangeDungeonClut(this, object[num]);
 }
 
+#line 5231
 void DUNGEON::SetObject(int lvl, int idx)
 {
-    int i;
-    int k;
-    sceVu0FVECTOR p;
-    sceVu0FVECTOR dmy;
-    sceVu0FVECTOR rot;
+    int i, k;
+    sceVu0FVECTOR p, dmy, rot;
     sceVu0FMATRIX m;
     ccSubstSearchResult result;
     ccCoord* coord;
 
     if (type == 8 || type == 9) {
         k = 0;
+
         result.num = 0;
         room[level][idx]->GetSubstAdrs("OBJ_0ps0*", &result);
         for (i = 0; i < result.num; i++) {
@@ -9197,14 +9196,13 @@ void DUNGEON::SetObject(int lvl, int idx)
                 EntryObject(coord, lvl, idx, "CMP_o_flower_l1_", k);
                 break;
             }
-
             k++;
         }
     }
 
-    if (type != 3 && type != 7) {
-        return;
-    }
+    if (type != 3 && type != 7) return;
+
+
 
     for (i = 0; i < 10; i++) {
         delete anmobj[i];
@@ -9219,6 +9217,7 @@ void DUNGEON::SetObject(int lvl, int idx)
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
         if (!anmobj[k]) {
+
             anmobj[k] = new ccAnm;
             anmobj[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5aw0_a", 0), 0);
             anmobj[k]->AnimateForward();
@@ -9229,30 +9228,22 @@ void DUNGEON::SetObject(int lvl, int idx)
             rot[1] = 0.0f;
             rot[2] = rotate[lvl][idx];
             sceVu0CopyVector(dmy, coord->matrix[3]);
+
             sceVu0CopyMatrix(m, coord->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
-
-            // Retail bug: indexes with i, not k
-            sceVu0CopyMatrix(anmobj[i]->matrix, m);
+            sceVu0CopyMatrix(anmobj[i]->matrix, m); // Retail bug: indexes with i, not k
             anmobj[k]->matCalcSW = 1;
             anmobj[k]->HitEnable(1);
             anmobj[k]->SetHitMatrix();
-            if (worldman->clutType == 3) {
-                ChangeDungeonAnmClut(this, anmobj[k]);
-            }
 
-            if (worldman->clutType == 4) {
-                ChangeDungeonAnmClut(this, anmobj[k]);
-            }
+            if (worldman->clutType == 3) ChangeDungeonAnmClut(this, anmobj[k]);
+            if (worldman->clutType == 4) ChangeDungeonAnmClut(this, anmobj[k]);
+
         }
-
         k++;
-        if (k == 10) {
-            return;
-        }
+        if (k == 10) return;
     }
-
     result.num = 0;
     room[lvl][idx]->GetSubstAdrs("OBJ_0paw1*", &result);
     p[0] = pos[lvl][idx][0];
@@ -9261,6 +9252,7 @@ void DUNGEON::SetObject(int lvl, int idx)
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
         if (!anmobj[k]) {
+
             anmobj[k] = new ccAnm;
             anmobj[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5aw1_a", 0), 0);
             anmobj[k]->AnimateForward();
@@ -9271,31 +9263,26 @@ void DUNGEON::SetObject(int lvl, int idx)
             rot[1] = 0.0f;
             rot[2] = rotate[lvl][idx];
             sceVu0CopyVector(dmy, coord->matrix[3]);
+
             sceVu0CopyMatrix(m, coord->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
-
-            // Retail bug: indexes with i, not k
-            sceVu0CopyMatrix(anmobj[i]->matrix, m);
+            sceVu0CopyMatrix(anmobj[i]->matrix, m); // Retail bug: indexes with i, not k
             anmobj[k]->matCalcSW = 1;
             anmobj[k]->HitEnable(1);
             anmobj[k]->SetHitMatrix();
-            if (worldman->clutType == 3) {
-                ChangeDungeonAnmClut(this, anmobj[k]);
-            }
 
-            if (worldman->clutType == 4) {
-                ChangeDungeonAnmClut(this, anmobj[k]);
-            }
+            if (worldman->clutType == 3) ChangeDungeonAnmClut(this, anmobj[k]);
+            if (worldman->clutType == 4) ChangeDungeonAnmClut(this, anmobj[k]);
         }
-
         k++;
-        if (k == 10) {
-            return;
-        }
+        if (k == 10) return;
     }
+
+
 }
 
+#line 4386
 static inline unsigned char CheckActiveDoor(int lvl, int idx)
 {
     return ccCheckActiveObject(lvl, idx);
