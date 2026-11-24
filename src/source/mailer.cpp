@@ -656,26 +656,25 @@ void MailList_control::SetMailData(ccReMailData* mail)
     (&(ResSen + mail->line)[1])->OffCtrl(0x10);
 }
 
+#line 770
 unsigned char MailList_control::TempResDataDel()
 {
     unsigned char flg;
-
     flg = 0;
-    if (tmp_ResSen) {
-        delete[] tmp_ResSen;
-        tmp_ResSen = 0;
-        flg = 1;
-    }
+    if (tmp_ResSen) { delete[] tmp_ResSen; tmp_ResSen = 0; flg = 1; }
+    if (tmp_ResSentence) { delete[] tmp_ResSentence; tmp_ResSentence = 0; flg = 1; }
 
-    if (tmp_ResSentence) {
-        delete[] tmp_ResSentence;
-        tmp_ResSentence = 0;
-        flg = 1;
-    }
+
+
+
+
+
+
 
     return flg;
 }
 
+#line 790
 void MailList_control::WriteMail(int pos, ccMailData* mail)
 {
     int remitpos;

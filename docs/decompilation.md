@@ -6127,6 +6127,14 @@ remaining pointer resets. All 14 compiler-only functions and the function
 attributes remain exact, as do all five image hashes; raw changes are confined
 to debug sections.
 
+`MailList_control::TempResDataDel` keeps each array deletion, pointer reset
+and `flg = 1` on the guard line. Separate actions add six source rows. The
+short guards and recorded gaps reproduce the complete five-row table at
+lines 771 through 785. Preserve the unsigned-byte result local, conditional
+flag updates, kanji-array destruction and pointer-array deletion. All 35
+compiler-only functions and the function attributes remain exact, as do all
+five image hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
