@@ -334,30 +334,37 @@ static inline int StrOn(ccSaveData* sd, int no)
     return *(no / 32 + sd->dtStrList) & (1 << (no % 32));
 }
 
+#line 373
 void Audio_control::AddWaveList()
 {
     int Flg;
     int checkListNo;
-
     checkListNo = 0;
+
+
     for (;;) {
-        if (strncmp(Wave[checkListNo].title, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) {
-            break;
-        }
+        if (strncmp(Wave[checkListNo].title, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) { break; }
 
         Flg = BgmOn(saveData, checkListNo);
+
+
+
+
+
+
         if (checkListNo < MAX_WAVE_NUM && Flg) {
-            WaveList.push_back(&Wave[checkListNo]);
-            WaveNumber = WaveList.size();
+            WaveList.push_back(&Wave[checkListNo]); WaveNumber = WaveList.size();
         }
 
         checkListNo++;
     }
 
-    WaveList.push_back(&Wave[MAX_WAVE_NUM]);
-    WaveNumber = WaveList.size();
+
+    WaveList.push_back(&Wave[MAX_WAVE_NUM]); WaveNumber = WaveList.size();
+
 }
 
+#line 369
 void Audio_control::AddStrList()
 {
     int Flg;

@@ -5615,6 +5615,15 @@ native sections, relocations and function attributes remain exact. Only the
 line table and four private literal numbers change; the linked-data verifier
 passes.
 
+`Audio_control::AddWaveList` pairs each vector insertion with its cached
+`WaveNumber` update, as in `Web_control::AddHtmlList`. Separate size updates
+add rows at `+0xD8` and `+0x134`. The short sentinel-break guard and recorded
+statement gaps reproduce the complete eleven-row table at lines 374 through
+400. Keep both insertions and both size reads. All 22 compiler-only functions
+remain exact, and raw changes are confined to debug sections.
+Type-entry and full-definition order LCS counts each fall by one; all other
+aggregate debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

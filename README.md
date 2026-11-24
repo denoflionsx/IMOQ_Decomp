@@ -109,9 +109,9 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,775 of 50,846 type entries
+references between entries. Across the 213 files, 9,774 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,743 of
+Comparing the full definitions of the types they reference gives 9,742 of
 50,846 in order, with 1,530 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,217 of
@@ -121,8 +121,8 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,697 of 4,397 line tables. Of those, 2,721 also
-reproduce every column and the spacing between source lines, and 2,698 match
+All row addresses agree in 3,698 of 4,397 line tables. Of those, 2,722 also
+reproduce every column and the spacing between source lines, and 2,699 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 23 differ only in their absolute source lines:
