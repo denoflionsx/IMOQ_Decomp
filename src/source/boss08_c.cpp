@@ -2030,18 +2030,18 @@ void ccBoss08Eye::Move()
     }
 }
 
+#line 2703
 void ccBoss08Eye::PreDrawAnm()
 {
     if (m_colorBlend) {
         ccDrawEnv::active->SetFogBlend(m_colorBlend, 0xFFFFFF);
         anmStatus = anm->AnimateForward();
         anm->SetMatrix_PosRotXYZ(pos, dirc);
+
         m_colorBlend -= 3.3333333f;
-        if (m_colorBlend < 0.0f) {
+        if (m_colorBlend < 0.0f)
             m_colorBlend = 0.0f;
-        }
-    }
-    else {
+    } else {
         anmStatus = anm->AnimateForward();
         anm->SetMatrix_PosRotXYZ(pos, dirc);
     }

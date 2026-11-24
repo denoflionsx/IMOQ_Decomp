@@ -7152,6 +7152,14 @@ three-eye loop and separate pointer increment. All seven retail rows
 reproduce source lines 2273–2306 byte for byte. Only `.line` changes in the
 raw object; the following animation table retains its original line 2287.
 
+`ccBoss08Eye::PreDrawAnm` uses an unbraced two-line color-blend clamp
+and shares the outer `else` with the preceding brace. The condition and
+zero assignment retain separate rows at `+0xB8` and `+0xD0`; the shared
+brace/else row is at `+0xDC`. All twelve rows reproduce retail lines
+2704–2717 byte for byte. Keep the float truth test, fog blend, both
+animation advances, XYZ matrix calls and fade decrement unchanged.
+Only `.line` changes in the raw object; the following `Think` anchor stays at 2719.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
