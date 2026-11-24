@@ -7020,6 +7020,18 @@ subsequences gain two entries. Type-entry and definition position counts
 lose seven and six respectively, while the variable-owned position count
 gains one; declaration mappings remain unchanged.
 
+`ccBossEffIceMissile::Draw` keeps the scale clamp, two object calls,
+three particle-distance writes, camera shake and final time adjustment with
+their guards, removing nine extra rows. Use the matched missile callback
+layout and group same-type outer locals without moving their order or scope.
+Retain both sound blocks, the scale loop, two distinct transparency updates,
+animation/particle order and both double-precision thresholds. All 87 rows
+reproduce retail lines 1939–2099 byte for byte; native code, data,
+relocations and function records remain unchanged. Both type-order
+subsequences lose three entries and both position counts gain four. The
+variable-owned subsequence gains one and its position count loses three;
+declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

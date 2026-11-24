@@ -954,16 +954,11 @@ ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBos
 
 }
 
-#line 1913
+#line 1938
 void ccBossEffIceMissile::Draw()
 {
-    sceVu0FVECTOR PosP;
-    sceVu0FVECTOR TPosP;
-    sceVu0FVECTOR tempRot;
-    sceVu0FVECTOR tempScale;
-    sceVu0FVECTOR tempScale2;
-    float Spoint;
-    float Tpoint;
+    sceVu0FVECTOR PosP, TPosP, tempRot, tempScale, tempScale2;
+    float Spoint, Tpoint;
     int no;
 
     Spoint = 1.0f;
@@ -973,97 +968,122 @@ void ccBossEffIceMissile::Draw()
     ClearVector(tempRot);
     ClearVector(tempScale);
     ClearVector(tempScale2);
+
+
     if (t == 0.0f) {
         ccSeOn3DNote(0x39, Pos, 60);
     }
 
     if (NO == 1 && t == 0.0f) {
+
         ccSeOn3DNote(0x3D, Pos, 65);
     }
-
     if (!EnyFlg) {
+
         Spline();
+
+
         ccTransPosW2P(PosP, Pos);
+
         ccTransPosW2P(TPosP, Vec4);
+
         Rot[2] = ccGetDirc(PosP, TPosP);
+
         tempScale[0] = 3.0f;
         tempScale[1] = 3.0f;
         tempScale[2] = 3.0f;
+
         EffCmp->SetMatrix_PosRotXYZScale(Pos, Rot, tempScale);
+
         EffCmp->Draw();
     }
     else {
+
+
+
+
+
         Scale[0] += Spoint;
         Scale[1] += Spoint;
         Scale[2] += Spoint;
+
+
         tempRot[0] = 5.0f;
         tempRot[1] = 5.0f;
         tempRot[2] = 5.0f;
+
         for (no = 0; no < 3; no++) {
-            if (Scale[no] > 100.0f) {
-                Scale[no] = 100.0f;
-            }
+            if (Scale[no] > 100.0f) Scale[no] = 100.0f;
         }
 
         Transparency -= Tpoint;
+
         if (NO == 1) {
+
             tempScale[0] = 2.5f;
             tempScale[1] = 2.5f;
             tempScale[2] = 2.5f;
-            if (EffEobj) {
-                EffEobj->SetMatrix_PosRotZYXScale(Pos, Rot, Scale);
-            }
 
-            if (EffEobj) {
-                EffEobj->SetTransparency(Transparency);
-            }
-
+            if (EffEobj) EffEobj->SetMatrix_PosRotZYXScale(Pos, Rot, Scale);
+            if (EffEobj) EffEobj->SetTransparency(Transparency);
             Transparency -= Tpoint;
+
             EffAnm->SetMatrix_PosRotZYXScale(Pos, Rot, tempRot);
             EffAnm->AnimateForward();
+
             EffAnm2->SetMatrix_PosRotZYXScale(Pos, Rot, tempScale);
+
             EffAnm2->AnimateForward();
+
+
             EffAnm->Draw();
+
             EffAnm2->Draw();
         }
     }
 
     if (t > 0.984 && !EnyFlg) {
+
+
         Pgp->ParticleKill();
+
         ClearVector(Rot);
         EnyFlg = 1;
+
         if (NO == 1) {
             ccParticleGenerator* gp;
-
             gp = new ccParticleGenerator(&BurstSmokeGenerator[0], &BurstSmokeForceField[0], 0, 0, 0);
             sceVu0CopyVector(gp->pos, Pos);
             sceVu0CopyVector(gp->offset, offset);
-            if (gp) {
-                gp->distSW = 0;
-            }
+            if (gp) gp->distSW = 0;
 
             startParticleGenerator(gp);
             ccParticleGenerator* gp2;
 
             gp2 = new ccParticleGenerator(&BurstSmokeGenerator[0], &BurstSmokeForceField[0], 0, 0, 0);
             sceVu0CopyVector(offset, Pos);
+
             offset[2] += 50.0f;
             sceVu0CopyVector(gp2->pos, offset);
-            if (gp2) {
-                gp2->distSW = 0;
-            }
+            if (gp2) gp2->distSW = 0;
 
             startParticleGenerator(gp2);
             ccParticleGenerator* gp3;
-
             gp3 = new ccParticleGenerator(&BurstSmokeGenerator[5], &BurstSmokeForceField[4], &BurstSmokeForceField[0], &BurstSmokeForceField[9], 0);
+
             offset[2] += 150.0f;
             sceVu0CopyVector(gp3->pos, offset);
-            if (gp3) {
-                gp3->distSW = 0;
-            }
+            if (gp3) gp3->distSW = 0;
 
             startParticleGenerator(gp3);
+
+
+
+
+
+
+
+
             Rot[0] = -1.5707964f;
             effIceRock(Pos, Rot, 50.0f, 1.0f, 20);
             effIceRock(Pos, Rot, 100.0f, 0.5f, 20);
@@ -1072,31 +1092,30 @@ void ccBossEffIceMissile::Draw()
             ccSeOn3DNote(0x42, Pos, 50);
             ccSeOn3DNote(0x23, Pos, 52);
             ccEnemyEffDust(Pos, 10, 5.0f);
+
             ClearVector(Rot);
         }
     }
 
+
     if (EnyFlg) {
-        if (bossCam) {
-            bossCam->QuakeCam(QuakeVector);
-        }
+        if (bossCam) bossCam->QuakeCam(QuakeVector);
     }
 
+
     if (Transparency < 0.0f) {
+
+
         if (m_cbFunc) {
-            if (m_cbFunc(Pos, 5)) {
+
+            if (m_cbFunc(Pos, 5))
                 m_bEnabled = 0;
-            }
-        }
-        else {
+        } else {
             m_bEnabled = 0;
         }
     }
-
     t += 0.02f;
-    if (t > 0.35) {
-        t += 0.005f;
-    }
+    if (t > 0.35) t += 0.005f;
 }
 
 #line 2102
