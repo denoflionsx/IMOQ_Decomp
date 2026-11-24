@@ -4901,13 +4901,12 @@ static inline void StartTableGenerator(int n, float* pos)
     }
 }
 
+#line 7400
 int effCrushBarrel(float* p, int c)
 {
-    sceVu0FVECTOR pp;
-    sceVu0FVECTOR tt;
+    sceVu0FVECTOR pp, tt;
     int n = 15;
-    float r = 50.0f;
-    float v = 18.0f;
+    float r = 50.0f, v = 18.0f;
 
     sceVu0CopyVector(pp, p);
     pp[2] += r;
@@ -4919,13 +4918,12 @@ int effCrushBarrel(float* p, int c)
     return 1;
 }
 
+#line 7419
 int effCrushEgg(float* p, int c)
 {
-    sceVu0FVECTOR pp;
-    sceVu0FVECTOR tt;
+    sceVu0FVECTOR pp, tt;
     int n = 15;
-    float r = 50.0f;
-    float v = 18.0f;
+    float r = 50.0f, v = 18.0f;
 
     sceVu0CopyVector(pp, p);
     pp[2] += r;
@@ -4937,13 +4935,12 @@ int effCrushEgg(float* p, int c)
     return 1;
 }
 
+#line 7438
 int effCrushPot(float* p, int c)
 {
-    sceVu0FVECTOR pp;
-    sceVu0FVECTOR tt;
+    sceVu0FVECTOR pp, tt;
     int n = 15;
-    float r = 50.0f;
-    float v = 18.0f;
+    float r = 50.0f, v = 18.0f;
 
     sceVu0CopyVector(pp, p);
     pp[2] += r;
@@ -4955,13 +4952,12 @@ int effCrushPot(float* p, int c)
     return 1;
 }
 
+#line 7457
 int effCrushCorpse(float* p, int c)
 {
-    sceVu0FVECTOR pp;
-    sceVu0FVECTOR tt;
+    sceVu0FVECTOR pp, tt;
     int n = 15;
-    float r = 50.0f;
-    float v = 18.0f;
+    float r = 50.0f, v = 18.0f;
 
     sceVu0CopyVector(pp, p);
     pp[2] += r;
@@ -4973,6 +4969,7 @@ int effCrushCorpse(float* p, int c)
     return 1;
 }
 
+#line 7369
 ccEffect* effOpenTrapBox(float* p, int bc, int sc)
 {
     ccEffect* eff;

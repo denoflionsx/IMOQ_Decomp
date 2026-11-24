@@ -5588,6 +5588,15 @@ and column at lines 1345 through 1367. The extra outer-loop increment row at
 removes retail's closing-guard row at `+0xC4`, so keep the braced guard.
 All 16 compiler-only functions remain exact; only the raw line table changes.
 
+`effCrushBarrel`, `effCrushEgg`, `effCrushPot` and `effCrushCorpse` declare
+the radius and speed together on one source line. A separate speed initializer
+adds a row at `+0x30`. The two vector declarations also share a line, keeping
+their order and fitting the gap before the fragment-count initializer.
+The four complete twelve-row tables now match byte for byte, beginning at
+lines 7401, 7420, 7439 and 7458. Keep the unused raised position, original
+fragment calls and table-generator inline unchanged. All 113 compiler-only
+functions remain exact; only the raw object's line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
