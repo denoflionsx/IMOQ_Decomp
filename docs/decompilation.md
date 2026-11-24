@@ -6450,6 +6450,16 @@ three vector paths, matrix order and callback distinction. All 54 compiler-only
 functions and function attributes remain exact, as do all five image hashes;
 the raw object changes only in `.line`.
 
+`ccBoss02::ThunderAttack` uses short upper/lower angle clamps and missile
+launch arms, removing five extra rows. Pair the float declarations as in
+`IceAttack`; the retained unused `Rot2` assignment shares the following
+vector-transform row. With recorded gaps, all 53 rows at lines 3594 through
+3684 match retail. Preserve thunder's signed lateral formulas, random-angle
+reuse, case-2 direction reset, double scaling, single matrix rotation and
+callback distinction. All 54 compiler-only functions and function attributes
+remain exact, as do all five image hashes; raw changes are confined to debug
+sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
