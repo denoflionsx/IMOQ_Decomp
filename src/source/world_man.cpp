@@ -678,6 +678,7 @@ void MoveTexture(MOVETEX* tex, ccStream* ccs)
     mat->v = Ftoi12(tex->v) - mat->chunk->cropV;
 }
 
+#line 549
 WORLD_MAN::WORLD_MAN()
 {
     int i;
@@ -686,31 +687,52 @@ WORLD_MAN::WORLD_MAN()
     roottown = 0;
     world = 0;
     eventmap = 0;
-    for (i = 0; i < 4; i++) {
-        entryFlag[i] = 0;
-    }
 
-    for (i = 0; i < 3; i++) {
-        dungeon[i] = 0;
-    }
+    for (i = 0; i < 4; entryFlag[i++] = 0) { }
+    for (i = 0; i < 3; dungeon[i++] = 0) { }
 
     bgnum = 0;
     GateNum = 0;
     fieldtype = 0;
+
     shadow = 0;
     shadow2 = 0;
+
     dof = new ccBufferSampling;
+
+
+
+
+
+
+
+
+
+
     dof->SetShade(0, 896, 0, 8, 7, 3000.0f, 0x48808080);
+
     dof2 = new ccBufferSampling;
+
     dof2->SetShade(0, 896, 0, 7, 6, 6000.0f, 0x48808080);
+
+
+
+
+
+
     dungeonType[0] = 0;
     dungeonType[1] = 0;
     dungeonType[2] = 0;
+
     wordparam = new WORDPARAM;
+
     memset(wordparam, 0, sizeof(WORDPARAM));
+
     transMode = 0;
+
 }
 
+#line 543
 void WORLD_MAN::Quit()
 {
     int i;

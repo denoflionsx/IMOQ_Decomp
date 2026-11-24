@@ -6194,6 +6194,16 @@ and the function attributes remain exact, as do all five image hashes. Raw
 changes are confined to debug sections and private literal numbers; the complete
 data audit passes.
 
+`WORLD_MAN::WORLD_MAN` follows the matched constructor array-clear form:
+empty loops with `entryFlag[i++] = 0` and `dungeon[i++] = 0` as their
+increment expressions. Separate stores and index increments add four rows.
+The empty loops and recorded gaps reproduce all 23 rows at lines 550 through
+600. Preserve the recorded `i` local, array bounds, clear order, both buffer
+sampling allocations and shade configurations, word-parameter allocation and
+zeroing, and final transition-mode reset. All 74 compiler-only functions and
+the function attributes remain exact, as do all five image hashes; raw changes
+are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
