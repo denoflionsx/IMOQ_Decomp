@@ -280,70 +280,64 @@ int ccCheckItemUseful(int ca, int id)
     return ret;
 }
 
+#line 109
 int ccCheckSkillUseful(int sid)
 {
-    int ret;
-    ccSkillParam* sk;
-    ccChar* cmnd;
-    int i;
-    sceVu0FVECTOR pos;
-
-    ret = 0;
+    int ret; ccSkillParam* sk; ccChar* cmnd; int i; sceVu0FVECTOR pos; ret = 0;
     if (sid > 0) {
         sk = ccGetSkillParam(sid);
+
+
         if (sk->targetType & 3) {
-            for (i = 0; i < 3; i++) {
-                cmnd = ccPartyManager.GetMemberChar(i);
-                if (cmnd) {
+            for (i = 0; i < 3; i++)
+                if ((cmnd = ccPartyManager.GetMemberChar(i)))
+
                     if (sid != 0xB4 || (cmnd->condition.dead != 0 && cmnd->condition.dead != 5)) {
+
                         ret = 1;
                         break;
                     }
-                }
-            }
         }
         else {
             cmnd = cmndSortRoot;
             while (cmnd) {
-                if (sk->targetType & cmnd->GetType()) {
-                    if (cmnd->GetCmndDist() <= sk->triggerRange + cmnd->base->width) {
-                        if (cmnd->condition.dead == 0) {
-                            sceVu0CopyVector(pos, cmnd->pos);
-                            if (ccCheckCameraDeg(pos, 0x1400)) {
-                                if (sid == 2 || sid == 3 || sid == 4 || sid == 5) {
-                                    if (cmnd->base->type & 0x60) {
-                                        ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
+                if ((sk->targetType & cmnd->GetType()) && cmnd->GetCmndDist() <= sk->triggerRange + cmnd->base->width && cmnd->condition.dead == 0) {
 
-                                        if (ep->PPcount == 0) {
-                                            cmnd = cmnd->cmndSort;
-                                            continue;
-                                        }
-                                    }
-                                    else if (cmnd->base->type & 0x80) {
-                                        ccBossParam* ep = (ccBossParam*)cmnd->personality;
 
-                                        if (ep->PPcount == 0) {
-                                            cmnd = cmnd->cmndSort;
-                                            continue;
-                                        }
-                                    }
+
+
+                    sceVu0CopyVector(pos, cmnd->pos);
+                    if (ccCheckCameraDeg(pos, 0x1400)) {
+                        if (sid == 2 || sid == 3 || sid == 4 || sid == 5) {
+
+
+
+                            if (cmnd->base->type & 0x60) {
+                                ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
+                                if (ep->PPcount == 0) {
+                                    cmnd = cmnd->cmndSort;
+                                    continue;
                                 }
-
-                                ret = 1;
-                                break;
+                            } else if (cmnd->base->type & 0x80) {
+                                ccBossParam* ep = (ccBossParam*)cmnd->personality;
+                                if (ep->PPcount == 0) {
+                                    cmnd = cmnd->cmndSort;
+                                    continue;
+                                }
                             }
                         }
+                        ret = 1;
+                        break;
                     }
                 }
-
                 cmnd = cmnd->cmndSort;
             }
         }
     }
-
     return ret;
 }
 
+#line 168
 inline void OpenInfoMsg(char* m0, char* m1, char* m2)
 {
     ccMsg->OpenInfo(m0, m1, m2, 0, -1, -1);

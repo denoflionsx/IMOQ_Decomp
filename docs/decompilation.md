@@ -6643,6 +6643,19 @@ stores, trait differences and destruction callback. All 30 compiler-only
 functions and function attributes remain exact, as do all five image hashes;
 raw changes are confined to debug sections.
 
+`ccCheckSkillUseful` assigns the party member in its outer condition and
+leaves the party `for` and outer test unbraced. The nested skill/dead-state
+check retains its own row. Combining both tests loses `+0x6c`; bracing the
+loop adds `+0xa0`. The command-list scan combines its type, range and dead-state
+predicates in their original short-circuit order. These recover all 35 row
+addresses and remove four extra rows. Keep the five declarations and initial
+zero store on one row, and cuddle the boss-personality `else if`; with recorded
+gaps, the complete table at lines 110 through 163 matches retail. Preserve
+the character accessors, both typed `ep` scopes, PP traversal/continue paths,
+camera test and return behavior. All four compiler-only functions and function
+attributes remain exact, as do all five image hashes. Raw changes are confined
+to debug sections and normalized private numeric suffixes; the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
