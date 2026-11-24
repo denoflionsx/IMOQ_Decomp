@@ -6930,6 +6930,14 @@ native code, data, relocations and function records. Both type-order
 subsequences lose one entry and both position counts lose three; declaration
 mappings remain unchanged.
 
+`ccBossEffMeteoSworm` construction pairs the light range and squared
+range writes, as in `ccBoss06` light setup, removing the extra row at
+`+0x320`. Its declarations share the single row between the opening brace
+and first stream call, retaining every type, order and scope. Keep the
+meteor pointer advance after its padding write and the index increment in
+the nonempty loop. All 45 rows reproduce retail lines 5632–5697 byte for
+byte; native code, data, relocations and function records remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

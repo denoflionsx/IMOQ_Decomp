@@ -3777,37 +3777,40 @@ void ccBossEffNeedleShot::Draw()
     needle->life--;
 }
 
+#line 5631
 ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radius, float v, sceVu0FVECTOR* syncPos)
 {
-    ccStream* ccsc;
-    float rad;
-    sceVu0FVECTOR posP;
-    sceVu0FVECTOR tposP;
-    sceVu0FVECTOR tpos;
-    sceVu0FVECTOR offset;
-    int i;
-    METEO_T* meteo;
-    sceVu0FMATRIX mat;
-    ccOmniLight* light;
-
+    ccStream* ccsc; float rad; sceVu0FVECTOR posP, tposP, tpos, offset; int i; METEO_T* meteo; sceVu0FMATRIX mat; ccOmniLight* light;
     ccsc = ccStream::GetCCSAdrs("particle");
+
+
+
+
+
+
     meteo = new METEO_T[n];
     m_meteoNum = n;
     m_meteoTbl = meteo;
     m_syncPos = syncPos;
+
     for (i = 0; i < n - 1; i++) {
         ccTransPosW2P(posP, sp);
         ccTransPosW2P(tposP, ep);
+
         sceVu0UnitMatrix(mat);
         ClearVector(offset);
         rad = ccRandF(3.1415927f);
+
         offset[0] = ccRandF(radius);
         sceVu0TransMatrix(mat, mat, offset);
         sceVu0RotMatrixZ(mat, mat, rad);
         ClearVector(offset);
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(tposP, tposP, offset);
+
         ccTransPosP2W(tpos, tposP);
+
+
         meteo->meteo.Init(sp, tpos, v, 0, 2.0 + fabs(ccRandF(2.0f)));
         meteo->interval = (ccRand() & 31) + 31;
         meteo->enabled = 0;
@@ -3822,19 +3825,25 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
     meteo->bSEOn = 0;
     meteo->pad = 0;
     m_syncPos = syncPos;
+
+
     light = new ccOmniLight;
     ccSetColor(light->color, 0x80FFFFFF, 1.0f);
     light->intensity = 1.0f;
     light->farDownStart = 0.0f;
-    light->farDownEnd = 500.0f;
-    light->farDownEnd2 = 250000.0f;
+    light->farDownEnd = 500.0f; light->farDownEnd2 = 250000.0f;
     light->SetTransMatrix(sp);
+
+
     cc3d->lightGrp.AddGrp(light);
     m_light = light;
+
     m_bEnabled = 1;
+
     m_camStatus = 0;
     ClearVector(m_camPos);
     ClearVector(m_camView);
+
 }
 
 #line 5699
