@@ -6500,6 +6500,7 @@ ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw)
     return eff;
 }
 
+#line 8998
 ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw)
 {
     ccParticleGenerator* gp;
@@ -6507,74 +6508,86 @@ ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw)
     sceVu0FVECTOR pos;
     int p1;
 
-    if (sw) {
-        p1 = 0xB2;
-    }
-    else {
-        p1 = 0xA4;
-    }
+
+
+
+    if (sw) p1 = 0xB2;
+    else p1 = 0xA4;
 
     switch (atr & 0xFC) {
     case 0x4:
         break;
     case 0x8:
+
+
         p1 += 1;
         break;
     case 0x10:
+
         p1 += 2;
         break;
     case 0x20:
+
         p1 += 3;
         break;
     case 0x40:
+
         p1 += 4;
         break;
     case 0x80:
+
         p1 += 5;
         break;
     default:
+
         p1 += 6;
         break;
     }
 
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[p1], 0, 0, 0, 0);
+
+
     if (gp) {
         ZeroVector(pos);
-        if (sw) {
-            pos[2] = tp->base->height;
-        }
-
+        if (sw) pos[2] = tp->base->height;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(tp));
         startParticleGenerator(gp);
     }
 
+
     ZeroVector(pos);
     pos[2] = tp->base->height;
     effSkillExecRing(tp, pos, atr, sw);
-    if (sw) {
-        p1 = -13;
-    }
-    else {
-        p1 = -12;
-    }
+
+
+    if (sw) p1 = -13;
+    else p1 = -12;
 
     eff = effc->NewEffect(p1, 0);
+
     if (eff) {
         eff->lifeTime = 7;
+
         eff->param = atr;
         eff->flags = 1;
         sceVu0CopyVector(eff->offset, pos);
         SetTarget(eff, tp);
     }
 
+
     effSkillExecForceRing2(tp, atr, sw);
+
+
     effSkillExecForceRing(tp, atr, sw);
+
+
     sceVu0CopyVector(pos, tp->pos);
     if (tp->base->type & 0x0700000F) {
         ccSeOn3D(0x68, pos);
-    }
-    else if (tp->base->type & 0xE0) {
+    } else if (tp->base->type & 0xE0) {
         ccSeOn3D(0x9F, pos);
     }
 

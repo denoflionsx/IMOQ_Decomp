@@ -6882,6 +6882,13 @@ the assertion, every meteor variant, secondary-effect link and particle
 sync fields. All 71 rows reproduce retail lines 6245–6374 byte for byte,
 preserving native code, data, relocations and local records.
 
+`effSkillStartEffect` uses short `if`/`else` arms for both effect-ID
+choices and keeps the optional particle height on its guard row. The final
+sound `else if` shares the preceding brace line. These remove six extra
+rows while preserving the attribute-offset switch, particle offset/sync,
+three ring calls and `SetTarget`. All 43 rows reproduce retail lines
+8999–9089 byte for byte; only `.line` changes in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
