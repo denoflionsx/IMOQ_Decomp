@@ -7107,6 +7107,16 @@ sequence. All rows reproduce retail lines 1005–1097 byte for byte; only
 `.line` changes in the raw object. Remove the obsolete intermediate line
 anchor before the existing `Affect` anchor at 1102.
 
+`ccBoss08Seed::Main` uses the matched boss08_b/boss02 party-affect,
+reservation-reset and stage-draw layouts, removing four extra rows. Its
+short exit return, opening-row locals and shared stop `else` brace preserve
+code and function records. All 43 retained retail rows reproduce their
+source lines/columns at 2351–2439; one extra epilogue row remains at
+`+0x344`, build line 2440. A separate or grouped explicit final `return`
+does not remove it, so retain the ordinary function ending. Preserve menu
+predicates, virtual dispatch and the final hold reset. Only `.line` changes
+in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

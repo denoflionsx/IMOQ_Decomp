@@ -140,6 +140,8 @@ only the status increment at `+0x20C` is one source line late.
 source rows remain one line late around the flash compiler-state pragmas.
 `ccBoss02::EnemyAttack` retains all retail row addresses, with two extra
 condition-branch rows at `+0x50` and `+0xA8`.
+`ccBoss08Seed::Main` reproduces all 43 retained retail rows, with one extra
+epilogue row at `+0x344`.
 `ccPGuso::evoActChibi2` reproduces all 33 source-line/column pairs; one frame-test
 row starts at `+0x1E0` instead of retail's `+0x1E8`.
 All eight Ryu Book displays reproduce every retail row address and column in
