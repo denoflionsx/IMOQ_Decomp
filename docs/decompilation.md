@@ -5649,6 +5649,16 @@ The reset's index declaration sits immediately before the loop, preserving
 its scope and debug location. All 46 compiler-only functions and both function
 attribute records remain exact; raw changes are confined to debug sections.
 
+`MailList_control::MainMailer` places the cancel guard, mode change and early
+return together on line 45. Separate action lines add rows at `+0xA0` and
+`+0xA8`. That short guard and the recorded statement gaps reproduce the
+complete 28-row table at lines 32 through 99. Keep the menu-type check,
+constructor call, case fallthrough and unused reply flag unchanged. All 35
+compiler-only functions and the function attributes remain exact; raw changes
+are confined to debug sections.
+Type-entry and full-definition order LCS counts each fall by one; all other
+aggregate debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

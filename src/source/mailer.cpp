@@ -39,52 +39,78 @@ static inline float BottomRowY(float hi, int y)
     return hi - 8.0f + y;
 }
 
+#line 31
 int MailList_control::MainMailer()
 {
     int replyflg;
     ccMailData* tempmail;
     int m;
-
     switch (MailMode) {
+
+
+
+
+
     case 0:
         if (maillist.size() == 0) {
-            if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
-                MailMode = 4;
-                return 0;
-            }
 
+            if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) { MailMode = 4; return 0; }
             return 0;
         }
 
+
+
         ccSeOn(5);
         SetPhot();
+
+
+
+
+
+
         kanji = new ccKanji[Numremit * 2];
+
         MailMode = 1;
+
+
         for (m = 0; m < Numremit * 2; m++) {
             SetLayer(&kanji[m], kanjiLayer);
             kanji[m].SetColor(7);
         }
+
     case 1:
+
+
         tempmail = MailList();
+
         if (tempmail) {
             mail = tempmail;
             replyflg = FlgCheck(mail);
         }
+
         break;
+
+
     case 2:
         PreviewMail(mail);
         break;
+
+
     case 3:
         ReplyMail(mail);
         break;
+
+
     case 4:
         Resetmail();
         return -1;
     }
 
+
     return 0;
 }
 
+#line 88
 MailList_control::MailList_control()
 {
     int n;
