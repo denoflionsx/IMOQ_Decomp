@@ -7135,6 +7135,16 @@ player locking and pattern transitions. Native sections and function records
 remain unchanged; the following entry-eye comment keeps its original line
 1281 through a forward anchor.
 
+`ccBoss08KillerEye::OnThinkBodyPress` keeps each movement-vector clear and
+its X-component speed write on one row, as matched boss06/boss08_b direction
+setups do. Separate writes add rows at `+0x154` and `+0x318`. Group the
+matrix, projected position and counter declarations on one row in each case,
+retaining their order and scopes. All 54 retail rows reproduce source lines
+3437–3542 byte for byte. Preserve the distinct outgoing/return matrix order,
+alternating after-images, repeated return-position projection, sound calls,
+damage and target registration. Only `.line` changes in the raw object;
+the existing death handler keeps its original line 3473 through a forward anchor.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

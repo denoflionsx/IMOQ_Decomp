@@ -2598,82 +2598,108 @@ void ccBoss08KillerEye::OnThinkGenerate()
 }
 
 // Dives onto the target from above, then returns
+#line 3436
 void ccBoss08KillerEye::OnThinkBodyPress()
 {
     switch (actProccess) {
     case 0:
+
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             targetChar = SelectTarget(0, 999999.0f);
             if (!targetChar) {
                 ChangeNextPattern();
                 break;
             }
-
             CalcTargetInfo();
         }
 
+
         sceVu0CopyVector(actPos, pos);
+
         EraseCmndTarget();
+
+
         ccSeOn(0x40);
+
         actProccess++;
+
         break;
     case 1: {
-        sceVu0FMATRIX mat;
-        sceVu0FVECTOR tposP;
-        int count;
+        sceVu0FMATRIX mat; sceVu0FVECTOR tposP; int count;
 
         targetChar->EntryAffect(this, 5, 0, 0, 0);
+
+
+
+
+
+
         ccTransPosW2P(tposP, targetPos);
-        ZERO_VECTOR(moveVector);
-        moveVector[0] = 50.0f;
+        ZERO_VECTOR(moveVector); moveVector[0] = 50.0f;
+
         dirc[1] = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
         dirc[2] = ccGetDirc(posP, tposP);
+
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, dirc[1]);
         sceVu0RotMatrixZ(mat, mat, dirc[2]);
         sceVu0RotMatrixZ(mat, mat, -1.5707964f);
         sceVu0ApplyMatrix(moveVector, mat, moveVector);
+
         count = actCount++;
         if (count & 1) {
             EntryAfterImage(&m_eai);
         }
 
         if (pos[2] <= targetPos[2]) {
+
             sceVu0CopyVector(pos, targetPos);
             sceVu0CopyVector(posP, tposP);
+
+
             ccBossSkillDamage(this, targetChar, 60);
+
+
             ccSeOn(0x3F);
+
             actCount = 0;
             actProccess++;
         }
+
         break;
     }
     case 2: {
-        sceVu0FMATRIX mat;
-        sceVu0FVECTOR tposP;
-        int count;
-
+        sceVu0FMATRIX mat; sceVu0FVECTOR tposP; int count;
         targetChar->EntryAffect(this, 5, 0, 0, 0);
+
+
+
+
+
         ccTransPosW2P(tposP, actPos);
+
         dirc[1] = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
         dirc[2] = ccGetDirc(posP, tposP);
-        ZERO_VECTOR(moveVector);
-        moveVector[0] = 50.0f;
+
+        ZERO_VECTOR(moveVector); moveVector[0] = 50.0f;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, dirc[1]);
         sceVu0RotMatrixZ(mat, mat, dirc[2]);
         sceVu0RotMatrixZ(mat, mat, -1.5707964f);
         sceVu0ApplyMatrix(moveVector, mat, moveVector);
+
         count = actCount++;
         ccTransPosW2P(tposP, actPos);
+
         if (count & 1) {
             EntryAfterImage(&m_eai);
         }
-
         if (ccGetDist3D(posP, tposP) <= 60.0f) {
             sceVu0CopyVector(pos, actPos);
             sceVu0CopyVector(posP, tposP);
+
             EntryCmndTarget();
+
             ChangeNextPattern();
         }
         break;
@@ -2681,6 +2707,7 @@ void ccBoss08KillerEye::OnThinkBodyPress()
     }
 }
 
+#line 3473
 void ccBoss08KillerEye::OnThinkDead()
 {
     float t;
