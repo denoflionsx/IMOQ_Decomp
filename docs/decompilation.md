@@ -5727,6 +5727,16 @@ clears, random calls, loop count and final eye order unchanged. All 58
 compiler-only functions and the function attributes remain exact; raw changes
 are confined to debug sections.
 
+`FIREFLY` and `FIREFLY2` clear pointer arrays with empty loops whose increment
+expression performs the store, as in the core flag initializers. Separate
+spark stores and index increments add rows at `+0x44`/`+0x50` in `FIREFLY`
+and `+0x68`/`+0x74` in `FIREFLY2`; the blur loop adds `+0x70`/`+0x7C` in
+`FIREFLY`. The empty loops and recorded gaps reproduce the complete 18-row
+and 20-row constructor tables. Keep the three-entry spark limit, sixteen-entry
+blur limit, random calls and initializer order. All 23 compiler-only functions
+and both function attribute records remain exact; raw changes are confined to
+debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

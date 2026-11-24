@@ -80,33 +80,38 @@ void NSPLINE::PreCalc()
     delete[] localVal;
 }
 
+#line 142
 FIREFLY::FIREFLY()
 {
     int i;
 
     t = 0.0f;
+
     flag = 0;
+
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
+
     anum = fieldrand(100);
+
     eff = 0;
-    for (i = 0; i < 3; i++) {
-        spark[i] = 0;
-    }
 
-    for (i = 0; i < 16; i++) {
-        blur[i] = 0;
-    }
-
+    for (i = 0; i < 3; spark[i++] = 0) { }
+    for (i = 0; i < 16; blur[i++] = 0) { }
     sparkNum = 0;
+
     blurNum = 0;
+
     hack = 0;
+
     step = 1;
     sleep = 1;
+
     blurMax = 8;
 }
 
+#line 110
 FIREFLY::~FIREFLY()
 {
     int i;
@@ -580,32 +585,41 @@ void FRACTAL2::Generate()
     delete[] val;
 }
 
+#line 843
 FIREFLY2::FIREFLY2()
 {
     int i;
 
     type = 0;
+
     t = 0.0f;
+
     flag = 0;
+
     range = 15.0f;
     cnt = fieldrand(20) + 10;
+
     pos[0][0] = 0.0f;
     pos[0][1] = 0.0f;
     pos[0][2] = 0.0f;
+
     anum = fieldrand(100);
+
     sparkNum = 0;
     eff[0] = 0;
-    for (i = 0; i < 3; i++) {
-        spark[i] = 0;
-    }
+    for (i = 0; i < 3; spark[i++] = 0) { }
 
     vec[0] = 0.0f;
     vec[1] = 0.0f;
     vec[2] = 1.0f;
+
     isSpark = 0;
+
     speed = 1.0f;
+
 }
 
+#line 723
 FIREFLY2::~FIREFLY2()
 {
     int i;
