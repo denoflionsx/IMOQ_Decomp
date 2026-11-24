@@ -2493,75 +2493,119 @@ int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 
-#line 3205
+#line 3212
 // Keeps close eyes inside the camera's view
 void ccBoss08KillerEye::OnThinkNeutral()
-{
-    sceVu0FVECTOR rot;
-    float dmin;
-    float dmax;
-    ccBoss08_c* parent;
-
+{ sceVu0FVECTOR rot; float dmin; float dmax; ccBoss08_c* parent;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
+
     ccSetDirc(&dirc[2], targetDirc, 0x100);
+
+
+
+
+
+
     if (!stop && !condition.hold) {
         if (targetDist >= 100.0f) {
             moveSpd = 15.0f;
             moveDirc = targetDirc;
+
         }
         else {
             cameraGetRot(rot, camID);
             moveSpd = 3.0f;
+
+
+
             dmin = rot[2] - 1.5707964f;
             dmax = 1.5707964f + rot[2];
-            if (dmin < -3.1415927f) {
-                dmin += 6.2831855f;
-            }
+            if (dmin < -3.1415927f) dmin += 6.2831855f;
+            if (dmax > 3.1415927f) dmax -= 6.2831855f;
 
-            if (dmax > 3.1415927f) {
-                dmax -= 6.2831855f;
-            }
-
-            if (moveDirc > dmax) {
-                ccSetDirc(&moveDirc, dmax, 0x100);
-            }
-            else if (moveDirc < dmin) {
-                ccSetDirc(&moveDirc, dmin, 0x100);
-            }
+            if (moveDirc > dmax) ccSetDirc(&moveDirc, dmax, 0x100);
+            else if (moveDirc < dmin) ccSetDirc(&moveDirc, dmin, 0x100);
         }
     }
+
+
+
 
     parent = (ccBoss08_c*)master;
     if (parent->m_pauseSlaveFlag) {
         return;
     }
 
+
+
     if (m_stopTime > 0) {
         if (m_stopCounter++ <= m_stopTime) {
             return;
         }
-
         m_stopTime = 0;
-    }
-    else if (m_stopTime == -1) {
+    } else if (m_stopTime == -1) {
         return;
-    }
-    else if (m_stopTime == -2) {
+    } else if (m_stopTime == -2) {
+
         if (skillID) {
             return;
         }
-
         m_stopTime = 0;
     }
 
+
     targetChar = SelectTarget(0, 999999.0f);
     if (ccCheckTarget(targetChar)) {
+
+
         CalcTargetInfo();
+
+
+
+
         ChangeNextPattern();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 3273
 static inline void BeginKillerEyePattern(ccBoss08KillerEye* eye)
 {
     int* tbl;

@@ -7198,8 +7198,17 @@ and existing unused `an` initialization on the opening-brace row. All 26
 rows reproduce retail lines 3157–3211 byte for byte. Preserve both local
 skill tables and their separate `num` initializers, remainder-before-absolute
 random selection, request/compel distinction, case order and base fallback.
-Only `.line` changes in the raw object. The following neutral-handler comment
-retains its original line 3205 through a forward anchor.
+Only `.line` changes in the raw object.
+
+`ccBoss08KillerEye::OnThinkNeutral` keeps both angle-wrap corrections
+and both conditional heading calls on their guard rows. Unbraced heading
+choices also remove their intervening closing-brace row; sharing the first
+stop-mode `else` removes the sixth extra row. All 31 rows reproduce retail
+lines 3214–3321 byte for byte. Keep the four locals on the opening-brace row,
+the near/far movement arms, parent pause check, postincremented stop counter
+and final target dispatch unchanged. Only `.line` changes in the raw object.
+Consolidate the old comment anchor into one at 3212 before the comment;
+the following pattern helper retains its original line 3273.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
