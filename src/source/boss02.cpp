@@ -2192,32 +2192,38 @@ void ccBoss02::MagicSquare()
     }
 }
 
+#line 3323
 int ccBoss02::MagicDamage(float*, int mode)
 {
     int flg;
+
+
 
     if (THIS->Enyint == 0) {
         ccBossSkillDamage(THIS, THIS->targetChar, mode);
     }
 
+
     THIS->Enyint++;
+
     if (THIS->Enyint < 21) {
+
         THIS->bossCam->QuakeCam(THIS->QuakeVector);
     }
+
 
     if (THIS->Enyint == 60) {
         THIS->ChangeAction(0, 1, 4);
         THIS->UnlockPlayer();
         THIS->bossCam->SetMode(6, 0.0f, 0, 0);
-        flg = 1;
-    }
-    else {
-        flg = 0;
-    }
 
-    return flg;
+        flg = 1; return flg;
+    }
+    flg = 0; return flg;
+
 }
 
+#line 3178
 void ccBoss02::EnemyAttack()
 {
     unsigned char flg;

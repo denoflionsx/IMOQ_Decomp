@@ -5945,6 +5945,16 @@ cleanup order and final mode return unchanged. All 20 compiler-only functions
 and the function attributes remain exact; raw changes are confined to debug
 sections.
 
+`ccBoss02::MagicDamage` returns from its completion branch, then assigns and
+returns zero on the remaining path. Pair each assignment to the recorded `flg`
+local with its return on one source line; a shared trailing return adds a row
+at `+0xF8`. The branch layout and gaps reproduce all 14 rows at lines 3324
+through 3351. Preserve the static callback ABI, initial damage call, counter
+increment, camera timing and completion calls. All 54 compiler-only functions
+and the function attributes remain exact, as do all five image hashes. Raw
+changes are confined to the line table and private literal numbers; the complete
+data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
