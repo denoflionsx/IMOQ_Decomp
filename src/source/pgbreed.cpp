@@ -2387,91 +2387,62 @@ void ccPGuso::moveCam()
 }
 
 // Which pig (0-2) the town's adult came from, or negative
+#line 2563
 int ccPgAdultCheck(int townNum, int pgType)
 {
     GROWTH_PARAM* gp;
     int result;
-
     result = -1;
-    if (townNum == 0) {
-        return result;
-    }
 
-    if (pgType > 2) {
-        return result;
-    }
+    if (townNum == 0) return result;
+    if (pgType > 2) return result;
 
     gp = SaveOf()->GetGrowth(townNum);
+
+
+
     switch (townNum) {
     case 1:
         if (gp->type[pgType]) {
             switch (pgType) {
-            case 0:
-                result = 0x91;
-                break;
-            case 1:
-                result = 0x92;
-                break;
-            case 2:
-                result = 0x93;
-                break;
+            case 0: result = 0x91; break;
+            case 1: result = 0x92; break;
+            case 2: result = 0x93; break;
             }
-        }
-        else {
+        } else {
             return result;
         }
         break;
     case 2:
         if (gp->type[pgType]) {
             switch (pgType) {
-            case 0:
-                result = 0x91;
-                break;
-            case 1:
-                result = 0x94;
-                break;
-            case 2:
-                result = 0x95;
-                break;
+            case 0: result = 0x91; break;
+            case 1: result = 0x94; break;
+            case 2: result = 0x95; break;
             }
-        }
-        else {
+        } else {
             return result;
         }
         break;
     case 3:
         if (gp->type[pgType]) {
             switch (pgType) {
-            case 0:
-                result = 0x91;
-                break;
-            case 1:
-                result = 0x96;
-                break;
-            case 2:
-                result = 0x97;
-                break;
+            case 0: result = 0x91; break;
+            case 1: result = 0x96; break;
+            case 2: result = 0x97; break;
             }
-        }
-        else {
+        } else {
             return result;
         }
         break;
     case 4:
         if (gp->type[pgType]) {
             switch (pgType) {
-            case 0:
-                result = 0x91;
-                break;
-            case 1:
-                result = 0x98;
-                break;
-            case 2:
-                result = 0x99;
-                break;
+            case 0: result = 0x91; break;
+            case 1: result = 0x98; break;
+            case 2: result = 0x99; break;
             }
-        }
-        else {
+        } else {
             return result;
         }
         break;

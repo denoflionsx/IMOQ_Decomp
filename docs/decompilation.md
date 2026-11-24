@@ -6571,6 +6571,17 @@ order and evolution-specific smoke arguments. All 30 compiler-only functions
 and function attributes remain exact, as do all five image hashes; only the
 raw `.line` section changes.
 
+`ccPgAdultCheck` uses short validation returns and keeps each inner type
+case's assignment and break on its label row, following the neighboring
+effect switches. These remove ten extra rows. The four town fallback `else`
+clauses share their preceding brace lines. With recorded gaps, all 35 rows
+at lines 2567 through 2624 match retail. This leaf function's first row belongs
+to `result = -1`, so its declarations precede that row. Preserve local order
+and scope, both save-data accessors, all town/type IDs, early `-1` returns
+and the final ID subtraction. All 30 compiler-only functions and function
+attributes remain exact, as do all five image hashes; raw changes are confined
+to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
