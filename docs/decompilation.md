@@ -7032,6 +7032,15 @@ subsequences lose three entries and both position counts gain four. The
 variable-owned subsequence gains one and its position count loses three;
 declaration mappings remain unchanged.
 
+`HellSpecialExpress::Init` keeps its direction choice, six angle
+wraps, two height adjustments and optional data copy with their guards,
+removing ten extra rows. Group the locals into the two rows before the
+first vector copy, preserving every type, order and scope. Retain each
+camera-angle read before its RNG call, both nonempty setup loops, palette
+lookups, particle synchronization and final blur/camera calls. All 94 rows
+reproduce retail lines 4248–4393 byte for byte; native code, data,
+relocations and function records remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
