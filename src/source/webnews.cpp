@@ -698,32 +698,51 @@ void Web_control::SetLength()
     mask->MakePacket(0, 1);
 }
 
+#line 820
 void Web_control::DrawPage()
 {
+
+
     switch (PreMode) {
+
     case 0:
         SetWeb();
+
     case 1:
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             PreMode = 3;
             ccSeOn(7);
         }
 
+
+
         WebMove();
+
+
         PreviwWeb();
+
         SetWebLength();
+
         break;
+
+
     case 3:
-        if (subkill == 0) {
-            subkill++;
-            break;
-        }
+        if (subkill == 0) { subkill++; break; }
+
+
+
+
+
 
         DeleteWeb();
         break;
+
+
+
     }
 }
 
+#line 839
 void Web_control::SetWebLength()
 {
     float h;

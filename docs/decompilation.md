@@ -5553,6 +5553,12 @@ Type emission order shifts: the counts of type entries and full definitions
 at their retail positions each fall by one; their order-based LCS counts and
 all other aggregate debug metrics remain unchanged.
 
+`Web_control::DrawPage` puts the one-frame close-delay guard, `subkill++`
+and `break` on retail line 848. Separate body lines add rows at `+0xB4` and
+`+0xBC`. Restoring that layout and the gaps between the other statements
+reproduces the complete fourteen-row table at lines 821 through 861. All 22
+compiler-only functions remain exact; only the raw object's line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
