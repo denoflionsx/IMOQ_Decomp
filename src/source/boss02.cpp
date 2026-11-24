@@ -1475,18 +1475,21 @@ void ccBoss02::Pattern06()
     }
 }
 
+#line 2267
 void ccBoss02::Pattern07()
 {
     sceVu0FMATRIX Mat;
     sceVu0FVECTOR Test;
-    sceVu0FVECTOR sub;
-    float RotPoint;
-
+    sceVu0FVECTOR sub; float RotPoint;
     ClearVector(Test);
     ClearVector(sub);
+
     sceVu0UnitMatrix(Mat);
+
     RotPoint = 18.0f;
+
     if (EnyFlg) {
+
         moveSpd = 0.0f;
         moveDirc = 0.0f;
         Rot = 0.0f;
@@ -1494,40 +1497,53 @@ void ccBoss02::Pattern07()
         Enyint = ccRand() % 2;
         Enyint = abs(Enyint);
         EnyFlg = 0;
+
+
         ClearVector(SubVec);
         ClearVector(RotVec);
         sceVu0CopyVector(RotVec, pos);
-        if (targetChar) {
-            sceVu0CopyVector(SubVec, targetChar->pos);
-        }
+        if (targetChar) { sceVu0CopyVector(SubVec, targetChar->pos); }
     }
 
-    if (Enyint == 1) {
-        Rot += static_cast<float>(3.1415927f / RotPoint);
-    }
-    else {
-        Rot -= static_cast<float>(3.1415927f / RotPoint);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+    if (Enyint == 1) { Rot += static_cast<float>(3.1415927f / RotPoint); }
+    else { Rot -= static_cast<float>(3.1415927f / RotPoint); }
 
     SubRot += static_cast<float>(3.1415927f / RotPoint);
-    if (!(Rot <= 3.1415927f)) {
-        Rot -= 6.2831855f;
-    }
 
-    if (Rot < -3.1415927f) {
-        Rot += 6.2831855f;
-    }
+
+    if (!(Rot <= 3.1415927f)) { Rot -= 6.2831855f; }
+    if (Rot < -3.1415927f) { Rot += 6.2831855f; }
+
 
     if (6.2831855f - static_cast<float>(3.1415927f / RotPoint) < SubRot) {
         ResetData();
     }
 
+
+
+
     sceVu0SubVector(sub, RotVec, SubVec);
     sceVu0RotMatrixZ(Mat, Mat, Rot);
     sceVu0ApplyMatrix(Test, Mat, sub);
     sceVu0AddVector(pos, Test, SubVec);
+
+
+
 }
 
+#line 2301
 void ccBoss02::Pattern08()
 {
     sceVu0FVECTOR tp;

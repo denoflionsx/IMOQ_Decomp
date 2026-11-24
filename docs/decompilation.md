@@ -6336,6 +6336,14 @@ character hold and virtual speed-up call. All 54 compiler-only functions
 and the function attributes remain exact, as do all five image hashes;
 the raw object changes only in `.line`.
 
+`ccBoss02::Pattern07` uses short target-copy, orbit-direction and angle-clamp
+guards, removing five extra rows. With recorded gaps, all 29 rows at lines
+2268 through 2332 match retail. Preserve local declaration order, signed
+random remainder and absolute value, vector clears, the negated upper-angle
+comparison, separate reset-test/call rows and the final matrix/vector calls.
+All 54 compiler-only functions and the function attributes remain exact,
+as do all five image hashes; the raw object changes only in `.line`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
