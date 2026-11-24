@@ -3195,6 +3195,7 @@ void ccBoss02Slave::Think()
     }
 }
 
+#line 4343
 void ccBoss02Slave::EnemyBurst()
 {
     sceVu0FVECTOR offset;
@@ -3208,65 +3209,86 @@ void ccBoss02Slave::EnemyBurst()
     ccEffSamonRing* Sub1;
     ccEffSamonRing* Sub2;
 
+
+
+
+
+
+
+
     gp = new ccParticleGenerator(&BurstGenerator[3], &BurstForceField[4], &BurstForceField[3], 0, 0);
     sceVu0CopyVector(gp->pos, TargetPOS);
+
     startParticleGenerator(gp);
+
+
     ClearVector(offset);
     offset[2] = 50.0f;
     sceVu0AddVector(offset, offset, TargetPOS);
+
     gp = new ccParticleGenerator(&BurstGenerator[4], &BurstForceField[5], 0, 0, 0);
     sceVu0CopyVector(gp->pos, offset);
-    startParticleGenerator(gp);
-    if (samon) {
-        samon->BurstTransparency(0.1f);
-    }
 
-    if (samon) {
-        samon->EnyFlg = 1;
-    }
+    startParticleGenerator(gp);
+
+
+    if (samon) samon->BurstTransparency(0.1f);
+
+    if (samon) samon->EnyFlg = 1;
+
+
 
     cameraGetRot(Vcam, camID);
     ClearVector(Trot);
+
     Trot[1] = 3.1415927f / 4.0 + ccRandF(0.2f);
     Trot[2] = 3.1415927f / 5.0 + Vcam[2];
-    if (!(Trot[2] <= 3.1415927f)) {
-        Trot[2] -= 6.2831855f;
-    }
 
-    if (Trot[2] < -3.1415927f) {
-        Trot[2] += 6.2831855f;
-    }
+    if (!(Trot[2] <= 3.1415927f)) Trot[2] -= 6.2831855f;
+    if (Trot[2] < -3.1415927f) Trot[2] += 6.2831855f;
+
 
     sceVu0CopyVector(Tpos, Pos);
     sceVu0CopyVector(Tsca, scale);
+
     Tsca[0] = Tsca[1] = Tsca[2] = Tsca[3] = 1.5f;
+
     Spoint[0] = Spoint[1] = Spoint[2] = Spoint[3] = 0.5f;
+
     int IDlist[3] = { 191, 193, 191 };
     int ringID;
-
     ringID = IDlist[samonID];
+
+
     ID = ccBossEffSamonRingCreate(Tpos, Trot, Tsca, ringID);
+
     Sub2 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
     Sub2->BurstTransparency(0.04f);
     Sub2->BurstScale(Spoint);
     Sub2->EnyFlg = 1;
-    Trot[0] = -Trot[0];
-    Trot[2] += 1.5707964f;
-    if (!(Trot[2] <= 3.1415927f)) {
-        Trot[2] -= 6.2831855f;
-    }
 
-    if (Trot[2] < -3.1415927f) {
-        Trot[2] += 6.2831855f;
-    }
+    Trot[0] = -Trot[0];
+
+
+
+
+
+    Trot[2] += 1.5707964f;
+
+    if (!(Trot[2] <= 3.1415927f)) Trot[2] -= 6.2831855f;
+    if (Trot[2] < -3.1415927f) Trot[2] += 6.2831855f;
 
     ID = ccBossEffSamonRingCreate(Tpos, Trot, Tsca, ringID);
+
     Sub1 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
     Sub1->BurstTransparency(0.04f);
     Sub1->BurstScale(Spoint);
     Sub1->EnyFlg = 1;
+
+
     ccSeOn3DNote(56, pos, 72);
     ccSeOn3DNote(66, pos, 45);
+
 }
 
 #line 4447

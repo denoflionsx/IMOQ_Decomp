@@ -6483,6 +6483,15 @@ compiler-only functions and function attributes remain exact, as do all five
 image hashes. Raw changes are confined to debug sections and normalized
 private numeric suffixes; the data audit passes.
 
+`ccBoss02Slave::EnemyBurst` uses short summon-ring guards and both pairs of
+angle clamps, as in the matched boss02 attack handlers. These remove six
+extra rows. With recorded gaps, all 41 rows at lines 4344 through 4436 match
+retail. Preserve the two independent ring checks, particle setup and vector
+calls, mixed float/double angles, late local declarations, ring lookup table,
+both ring effects and both sounds. All 54 compiler-only functions and function
+attributes remain exact, as do all five image hashes; the raw object changes
+only in `.line`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
