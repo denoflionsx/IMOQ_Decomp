@@ -6716,6 +6716,14 @@ the initial guard's row. Keep the four type-switch returns on separate rows:
 retail records both the case labels and their exits. All 21 rows reproduce
 lines 7346–7379 byte for byte, with the raw object's only change in `.line`.
 
+`DUNGEON::CheckEntryItemBox` uses the same nested event-flag and
+floor/index guards as `CheckEntryCircle`. Its short inner return restores
+`+0x14C` and removes the separate return row at `+0x164`. Keep both random
+checks as explicit integer returns; the final fallback is `} else return 1;`
+to fit the closing row without changing code or local records. All 25 rows
+reproduce retail lines 7383–7425 byte for byte; only `.line` changes in the
+raw object, and all 54 dungeon functions and five image hashes remain exact.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

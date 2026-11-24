@@ -10952,7 +10952,7 @@ int DUNGEON::CheckEntryCircle(int lvl, int idx)
     return 1;
 }
 
-#line 7373
+#line 7382
 int DUNGEON::CheckEntryItemBox(int lvl, int idx)
 {
     int i;
@@ -10962,37 +10962,38 @@ int DUNGEON::CheckEntryItemBox(int lvl, int idx)
         if (fieldrand(100) < 20) {
             return 0;
         }
-
         return 1;
     }
-
     for (i = 0; i < edit->gimnum; i++) {
         if (lvl == edit->gimname[i].floor && idx == edit->gimname[i].index) {
             switch (edit->gimname[i].type) {
             case 0:
                 return 0;
+
             case 1:
                 return 0;
+
             case 2:
                 return 0;
+
             case 3:
                 return 0;
+
             case 4:
                 return 0;
             }
+
         }
     }
 
     roomdata = edit->roomname;
     for (i = 0; i < edit->roomnum; i++) {
-        if (roomdata[i].eventFlag && lvl == roomdata[i].floor && idx == roomdata[i].index) {
-            return 0;
-        }
-    }
+        if (roomdata[i].eventFlag)
+            if (lvl == roomdata[i].floor && idx == roomdata[i].index) return 0;
 
+    }
     if (fieldrand(100) < 20) {
-        return 0;
-    }
 
-    return 1;
+        return 0;
+    } else return 1;
 }
