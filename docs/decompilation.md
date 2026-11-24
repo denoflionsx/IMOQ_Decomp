@@ -5783,6 +5783,19 @@ damage guard and existing `SkillDamage` inline unchanged. All 195 compiler-only
 functions and the function attributes remain exact; raw changes are confined
 to debug sections.
 
+`ccDarkSummonsElement::CalcSplinePoint` uses its recorded `o` local for each
+random offset: assign 300, apply a short negative-value multiplication guard,
+then add `r + o` to the coordinate. The inferred `SignOf` helper hides retail
+rows at `+0x134`, `+0x15C`, `+0x184` and `+0x1AC`; it is no longer needed.
+In the target-centered arm, pass `radTbl[index]` directly to both trigonometric
+calls. Assigning it to `o` first gives the later offsets an `$f12` preference
+instead of retail's `$f2`. Direct table use preserves the shared `$f20` load,
+removes the extra `+0xB4` row and reproduces the complete 23-row table at lines
+6602 through 6647. Keep the initializer after both position conversions and
+the recorded declaration order. All 195 compiler-only functions and the
+function attributes remain exact. Raw changes are confined to debug sections
+and private literal numbers; the complete data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

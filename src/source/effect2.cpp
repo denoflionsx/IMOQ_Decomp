@@ -3381,46 +3381,57 @@ ccDarkSummonsElement::~ccDarkSummonsElement()
     if (m_elements) { delete[] m_elements; }
 }
 
-// Returns d, negated if v < 0
-static inline float SignOf(float v, float d)
-{
-    if (v < 0.0f) {
-        d *= -1.0f;
-    }
-
-    return d;
-}
-
 // timeMode 0: around the target; else random near m_pos
+#line 6601
 void ccDarkSummonsElement::CalcSplinePoint(BALL_T* ball)
 {
+
     ccTransPosP2W(ball->cpP, ball->cpP);
     ccTransPosW2P(ball->spP, ball->cpP);
-    float radTbl[3] = { 0.0f, 2.0943952f, -2.0943952f };
-    int index;
-    float r;
-    float o;
 
+
+
+    float radTbl[3] = { 0.0f, 2.0943952f, -2.0943952f };
+    int index; float r, o;
     index = abs(ccRand()) % 3;
+
     switch (ball->timeMode) {
+
+
+
     case 0:
         ccTransPosW2P(ball->cpP, m_tPos);
-        o = radTbl[index];
-        ball->cpP[0] += 300.0f * cosf(o);
+
+        ball->cpP[0] += 300.0f * cosf(radTbl[index]);
         ball->cpP[1] += 300.0f * sinf(radTbl[index]);
+
         break;
+
+
+
+
+
     default:
         ccTransPosW2P(ball->cpP, m_pos);
+
         r = ccRandF(200.0f);
-        ball->cpP[0] += r + SignOf(r, 300.0f);
+        o = 300.0f;
+        if (r < 0.0f) { o *= -1.0f; }
+        ball->cpP[0] += r + o;
+
         r = ccRandF(200.0f);
-        ball->cpP[1] += r + SignOf(r, 300.0f);
+        o = 300.0f;
+        if (r < 0.0f) { o *= -1.0f; }
+        ball->cpP[1] += r + o;
+
         ball->cpP[2] += ccRandF(200.0f);
         ball->cpP[3] = 1.0f;
         break;
     }
+
 }
 
+#line 6638
 static inline void BezierPoint(float* out, float* p0, float* p1, float* p2, float* p3, float t)
 {
     float b[4];
