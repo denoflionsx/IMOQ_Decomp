@@ -6946,6 +6946,14 @@ switch and both chunk lookups, breakpoint allocation and setup calls. All
 55 rows reproduce retail lines 3058–3165 byte for byte; native code, data,
 relocations and function records remain unchanged.
 
+`ccBossEffFinalPhotonFlash::Explode` pairs its two sound calls on one
+row, removing the extra row at `+0x4C`. Keep the generator-pointer
+declarations together after `offset`, preserving every local in order and
+scope. Retain the one-shot sound flag, all five generator/force-field
+combinations, offset updates and final dust call. All 26 rows reproduce
+retail lines 7276–7330 byte for byte; native code, data, relocations and
+function records remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -5095,44 +5095,65 @@ void ccBossEffFinalPhotonFlash::Draw()
     }
 }
 
+#line 7275
 void ccBossEffFinalPhotonFlash::Explode()
 {
     sceVu0FVECTOR offset;
-    ccParticleGenerator* gp;
-    ccParticleGenerator* gp2;
-    ccParticleGenerator* gp3;
-    ccParticleGenerator* gp4;
-    ccParticleGenerator* gp5;
-
+    ccParticleGenerator* gp; ccParticleGenerator* gp2; ccParticleGenerator* gp3; ccParticleGenerator* gp4; ccParticleGenerator* gp5;
     sceVu0CopyVector(offset, m_pos);
+
+
     if (!m_expSE) {
         m_expSE = 1;
-        ccSeOnNote(35, 55);
-        ccSeOnNote(40, 55);
+        ccSeOnNote(35, 55); ccSeOnNote(40, 55);
     }
 
+
     gp = new ccParticleGenerator(&BurstSmokeGenerator[2], &BurstSmokeForceField[2], 0, 0, 0);
+
     offset[2] += 100.0f;
     sceVu0CopyVector(gp->pos, offset);
+
+
     startParticleGenerator(gp);
+
+
     gp2 = new ccParticleGenerator(&BurstSmokeGenerator[2], &BurstSmokeForceField[2], 0, 0, 0);
+
     offset[2] += 70.0f;
     sceVu0CopyVector(gp2->pos, offset);
+
     startParticleGenerator(gp2);
+
+
     gp3 = new ccParticleGenerator(&BurstSmokeGenerator[3], &BurstSmokeForceField[2], 0, 0, 0);
+
+
     sceVu0CopyVector(gp3->pos, offset);
+
     startParticleGenerator(gp3);
+
     gp4 = new ccParticleGenerator(&BurstSmokeGenerator[4], &BurstSmokeForceField[3], &BurstSmokeForceField[2], 0, 0);
+
     offset[2] = 0.0f;
     sceVu0CopyVector(gp4->pos, offset);
+
     startParticleGenerator(gp4);
+
+
+
     gp5 = new ccParticleGenerator(&BurstSmokeGenerator[7], &BurstSmokeForceField[6], &BurstSmokeForceField[7], &BurstSmokeForceField[8], 0);
+
     offset[2] += 90.0f;
     sceVu0CopyVector(gp5->pos, offset);
+
     startParticleGenerator(gp5);
+
+
     ccEnemyEffDust(m_pos, 10, 5.0f);
 }
 
+#line 7307
 class ccBossEffAuraGenerator : public ccIBossEff {
 public:
     /* 0x10 */ ccParticleGenerator* m_gp;
