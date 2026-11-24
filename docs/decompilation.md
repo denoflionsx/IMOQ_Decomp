@@ -6938,6 +6938,14 @@ meteor pointer advance after its padding write and the index increment in
 the nonempty loop. All 45 rows reproduce retail lines 5632–5697 byte for
 byte; native code, data, relocations and function records remain unchanged.
 
+`ccBossEffThunderbolt` construction keeps its `PlaStr` assignment and
+stream lookup on one row, removing the extra row at `+0x23C`. The six local
+declarations occupy the two rows before the first member write, preserving
+their types, order and scope. Keep both configuration branches, the palette
+switch and both chunk lookups, breakpoint allocation and setup calls. All
+55 rows reproduce retail lines 3058–3165 byte for byte; native code, data,
+relocations and function records remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

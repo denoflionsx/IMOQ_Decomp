@@ -1873,41 +1873,54 @@ ccBossEffThunderbolt::~ccBossEffThunderbolt()
 
 }
 
+#line 3057
 ccBossEffThunderbolt::ccBossEffThunderbolt(float* vec, int SetTime, int Ran, short num, ThunderData* dat)
 {
-    char* CLUT;
-    char* CLUTSTR;
-    char* CmpStr;
-    char* PlaStr;
-    ccClutChunk* tempChunk;
-    ccClutChunk* old;
-
+    char* CLUT; char* CLUTSTR; char* CmpStr; char* PlaStr;
+    ccClutChunk* tempChunk; ccClutChunk* old;
     Num = num;
     Time = SetTime;
     BottomRange = Ran;
     EndFlg = 0;
+
+
     if (dat) {
         DefaultScale = dat->DefaultScale;
         RandScale = dat->RandScale;
+
+
         DefaultAngle = dat->DefaultAngle;
         RandAngle = dat->RandAngle;
+
         Thunder_Mode = dat->Mode;
         flg = dat->EFF_SW;
         flg2 = dat->EFF_SW;
+
         sceVu0CopyVector(RndPoint, dat->RndPoint);
     }
     else {
+
+
+
         flg = 1;
         flg2 = 1;
+
         DefaultScale = 1;
         RandScale = 10;
+
+
         DefaultAngle = 0.0f;
         RandAngle = 3.1415927f;
+
         Thunder_Mode = 1;
+
+
         RndPoint[0] = 100.0f;
         RndPoint[1] = 100.0f;
         RndPoint[2] = 100.0f;
         RndPoint[3] = 1.0f;
+
+
         DefaultData.DefaultScale = DefaultScale;
         DefaultData.RandScale = RandScale;
         DefaultData.DefaultAngle = DefaultAngle;
@@ -1918,35 +1931,60 @@ ccBossEffThunderbolt::ccBossEffThunderbolt(float* vec, int SetTime, int Ran, sho
         sceVu0CopyVector(DefaultData.RndPoint, RndPoint);
     }
 
+
     sceVu0CopyVector(CenterPos, vec);
+
+
+
     CLUT = "CLT_x012";
+
+
     switch (Thunder_Mode) {
     case 0:
         CLUTSTR = CLUT;
         break;
     case 1:
+
         CLUTSTR = "CLT_x012c1";
         break;
     default:
+
         CLUTSTR = CLUT;
         break;
     }
 
+
     CmpStr = "CMP_x012";
-    PlaStr = "particle";
-    Effccsc = ccStream::GetCCSAdrs(PlaStr);
+
+
+
+    PlaStr = "particle"; Effccsc = ccStream::GetCCSAdrs(PlaStr);
     EffCmp = new ccClump(Effccsc, CmpStr);
+
+
+
     EffCmp->Duplicate(0x2000);
+
+
     tempChunk = static_cast<ccClutChunk*>(Effccsc->GetChunkAdrsF(CLUTSTR, 0));
     old = static_cast<ccClutChunk*>(Effccsc->GetChunkAdrsF(CLUT, 0));
     EffCmp->ChangeClut(tempChunk, old);
+
+
+
     BreakPoint = new short[Num];
+
     SetBreakPoint();
+
+
     UnitPoint();
+
     m_bEnabled = 1;
+
     hoge = 0;
 }
 
+#line 3128
 void ccBossEffThunderbolt::UnitPoint()
 {
     int i;
