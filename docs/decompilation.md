@@ -6624,6 +6624,15 @@ evidence. All 30 compiler-only functions, function attributes and five image
 hashes remain exact. Raw changes are confined to debug sections and normalized
 private numeric suffixes; the data audit passes.
 
+`ccRegisterInu` keeps each inner type/growth case's label, NPC registration
+and break on one row, as in the matched spawn helper. This removes 31 extra
+rows. With recorded gaps, all 75 rows at lines 381 through 520 match retail.
+Preserve both locals, all four nonempty type loops, town-specific adult IDs,
+separate level-4 guards, young-form registration switches, the first town's
+four initial registrations and each town's final NPC. All 30 compiler-only
+functions and function attributes remain exact, as do all five image hashes;
+raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

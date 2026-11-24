@@ -215,172 +215,147 @@ void ccAddRequestFileListInu()
 }
 
 // NPC data for this town's pigs
+#line 380
 void ccRegisterInu()
 {
     GROWTH_PARAM* gp;
     int i;
 
     gp = GrowthOf(game->GetTown());
+
+
+
+
+
+
+
     switch (game->town) {
     case 0:
         break;
     case 1:
+
+
         ccRegisterNpc(0x8D);
         ccRegisterNpc(0x8E);
         ccRegisterNpc(0x8F);
         ccRegisterNpc(0x90);
+
         for (i = 0; i < 3; i++) {
             if (gp->type[i]) {
                 switch (i) {
-                case 0:
-                    ccRegisterNpc(0x91);
-                    break;
-                case 1:
-                    ccRegisterNpc(0x92);
-                    break;
-                case 2:
-                    ccRegisterNpc(0x93);
-                    break;
+                case 0: ccRegisterNpc(0x91); break;
+                case 1: ccRegisterNpc(0x92); break;
+                case 2: ccRegisterNpc(0x93); break;
                 }
             }
         }
-
         if (gp->level == 4) {
+
+
+
+
+
+
+
+
+
+
+
+
             ccRegisterNpc(0x9A);
         }
 
+
         switch (gp->level) {
-        case 0:
-            ccRegisterNpc(0x9A);
-            break;
-        case 1:
-            ccRegisterNpc(0x9B);
-            break;
-        case 2:
-            ccRegisterNpc(0x9C);
-            break;
-        case 3:
-            ccRegisterNpc(0x9D);
-            break;
+        case 0: ccRegisterNpc(0x9A); break;
+        case 1: ccRegisterNpc(0x9B); break;
+        case 2: ccRegisterNpc(0x9C); break;
+        case 3: ccRegisterNpc(0x9D); break;
         }
 
         ccRegisterNpc(0xA);
         break;
     case 2:
+
         for (i = 0; i < 3; i++) {
             if (gp->type[i]) {
                 switch (i) {
-                case 0:
-                    ccRegisterNpc(0x91);
-                    break;
-                case 1:
-                    ccRegisterNpc(0x94);
-                    break;
-                case 2:
-                    ccRegisterNpc(0x95);
-                    break;
+                case 0: ccRegisterNpc(0x91); break;
+                case 1: ccRegisterNpc(0x94); break;
+                case 2: ccRegisterNpc(0x95); break;
                 }
             }
         }
-
         if (gp->level == 4) {
+
             ccRegisterNpc(0x9A);
         }
 
         switch (gp->level) {
-        case 0:
-            ccRegisterNpc(0x9A);
-            break;
-        case 1:
-            ccRegisterNpc(0x9B);
-            break;
-        case 2:
-            ccRegisterNpc(0x9C);
-            break;
-        case 3:
-            ccRegisterNpc(0x9D);
-            break;
+        case 0: ccRegisterNpc(0x9A); break;
+        case 1: ccRegisterNpc(0x9B); break;
+        case 2: ccRegisterNpc(0x9C); break;
+        case 3: ccRegisterNpc(0x9D); break;
         }
 
         ccRegisterNpc(0x10);
         break;
     case 3:
+
         for (i = 0; i < 3; i++) {
             if (gp->type[i]) {
                 switch (i) {
-                case 0:
-                    ccRegisterNpc(0x91);
-                    break;
-                case 1:
-                    ccRegisterNpc(0x96);
-                    break;
-                case 2:
-                    ccRegisterNpc(0x97);
-                    break;
+                case 0: ccRegisterNpc(0x91); break;
+                case 1: ccRegisterNpc(0x96); break;
+                case 2: ccRegisterNpc(0x97); break;
                 }
             }
         }
-
         if (gp->level == 4) {
+
             ccRegisterNpc(0x9A);
         }
 
         switch (gp->level) {
-        case 0:
-            ccRegisterNpc(0x9A);
-            break;
-        case 1:
-            ccRegisterNpc(0x9B);
-            break;
-        case 2:
-            ccRegisterNpc(0x9C);
-            break;
-        case 3:
-            ccRegisterNpc(0x9D);
-            break;
+        case 0: ccRegisterNpc(0x9A); break;
+        case 1: ccRegisterNpc(0x9B); break;
+        case 2: ccRegisterNpc(0x9C); break;
+        case 3: ccRegisterNpc(0x9D); break;
         }
 
         ccRegisterNpc(0x16);
         break;
     case 4:
+
         for (i = 0; i < 3; i++) {
             if (gp->type[i]) {
                 switch (i) {
-                case 0:
-                    ccRegisterNpc(0x91);
-                    break;
-                case 1:
-                    ccRegisterNpc(0x98);
-                    break;
-                case 2:
-                    ccRegisterNpc(0x99);
-                    break;
+                case 0: ccRegisterNpc(0x91); break;
+                case 1: ccRegisterNpc(0x98); break;
+                case 2: ccRegisterNpc(0x99); break;
                 }
             }
         }
-
         if (gp->level == 4) {
+
             ccRegisterNpc(0x9A);
         }
 
         switch (gp->level) {
-        case 0:
-            ccRegisterNpc(0x9A);
-            break;
-        case 1:
-            ccRegisterNpc(0x9B);
-            break;
-        case 2:
-            ccRegisterNpc(0x9C);
-            break;
-        case 3:
-            ccRegisterNpc(0x9D);
-            break;
+        case 0: ccRegisterNpc(0x9A); break;
+        case 1: ccRegisterNpc(0x9B); break;
+        case 2: ccRegisterNpc(0x9C); break;
+        case 3: ccRegisterNpc(0x9D); break;
         }
 
         ccRegisterNpc(0x1C);
         break;
     }
+
+
+
+
+
 }
 
 #line 524
