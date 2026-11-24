@@ -52,6 +52,7 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 151
 void kyviaCore::InitData()
 {
     int no;
@@ -74,10 +75,12 @@ void kyviaCore::InitData()
     ImgFlg = 0;
     AFcou = 0;
     AFtiming = 10;
+
     NowDmgtime = 0;
     DmgCount = 0;
     DmgWait = 1000;
     Dmgtime = 5400;
+
     AtkMeter = 30;
     ThinkLock = 0;
     FadeFlg = 1;
@@ -90,13 +93,12 @@ void kyviaCore::InitData()
     Aura = 0;
     Aura2 = 0;
     DeadCount = 0;
+
     Myattribute = 0;
     kAtkFlg = 0;
     kDmgFlg = 0;
     ConeVoiceCou = 0;
-    for (no = 0; no < 5; no++) {
-        GomoraFlg[no] = 0;
-    }
+    for (no = 0; no < 5; GomoraFlg[no++] = 0) { }
 
     ZERO_VECTOR(SpVec1);
     ZERO_VECTOR(SpVec2);
@@ -104,10 +106,9 @@ void kyviaCore::InitData()
     ZERO_VECTOR(SpVec4);
 }
 
+#line 204
 void kyviaCore::ResetData()
 {
-    int no;
-
     StFlg = 1;
     Alpha = 0.0f;
     endFlg = 1;
@@ -121,26 +122,32 @@ void kyviaCore::ResetData()
     CoreState = 0;
     GomoraMeter = 0;
     GomoraLock = 0;
+
     Myattribute = 0;
+
     SetCoreBaseParam(KyviaLV, Myattribute);
+
+
     DmgCount = maxHP;
     ImgFlg = 0;
     AFcou = 0;
     AtkMeter = 30;
     ThinkLock = 0;
     FadeFlg = 1;
+
     kDmgFlg = 0;
-    for (no = 0; no < 5; no++) {
-        GomoraFlg[no] = 0;
-    }
+    int no;
+    for (no = 0; no < 5; GomoraFlg[no++] = 0) { }
 
     ZERO_VECTOR(SpVec1);
     ZERO_VECTOR(SpVec2);
     ZERO_VECTOR(SpVec3);
     ZERO_VECTOR(SpVec4);
+
 }
 
 // Loads the level-kLv core and its five slaves
+#line 144
 void kyviaCore::CoreInit(signed short kLv)
 {
     kyviaGomora* slv;

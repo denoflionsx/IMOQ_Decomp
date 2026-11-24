@@ -5640,6 +5640,15 @@ scores 96.61% and the GCMN checksum fails. The original nested form is restored
 byte for byte. Its extra source rows at `+0x50` and `+0xA8` remain unresolved;
 the combined condition inferred by m2c is not a native match.
 
+`kyviaCore::InitData` and `ResetData` clear the five Gomora flags with an
+empty loop whose increment expression is `GomoraFlg[no++] = 0`. A separate
+body and index increment add rows at `+0x1FC`/`+0x20C` in the initializer and
+`+0x154`/`+0x164` in the reset. The empty-loop form and recorded statement
+spacing reproduce their complete 45-row and 30-row tables byte for byte.
+The reset's index declaration sits immediately before the loop, preserving
+its scope and debug location. All 46 compiler-only functions and both function
+attribute records remain exact; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
