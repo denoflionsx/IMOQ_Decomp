@@ -19,60 +19,45 @@ static int __x;
 
 static unsigned char padDeviceFlag;
 
+#line 84
 static int SetAnalogStick(float* dirc, unsigned char* pow, int x, int y)
 {
     int xx;
     int yy;
     float f;
 
-    if (x - 128 > 48) {
-        xx = x - 176;
-    }
-    else if (x - 128 < -48) {
-        xx = x - 80;
-    }
-    else {
-        xx = 0;
-    }
 
-    if (y - 128 > 48) {
-        yy = y - 176;
-    }
-    else if (y - 128 < -48) {
-        yy = y - 80;
-    }
-    else {
-        yy = 0;
-    }
 
-    f = sqrtf(xx * xx + yy * yy);
-    xx = 255.0f * f / 80.0f;
-    if (xx > 255) {
-        xx = 255;
-    }
 
+
+    if (x - 128 > 48) { xx = x - 176; }
+    else if (x - 128 < -48) { xx = x - 80; }
+    else { xx = 0; }
+    if (y - 128 > 48) { yy = y - 176; }
+    else if (y - 128 < -48) { yy = y - 80; }
+    else { yy = 0; }
+
+    f = sqrtf(xx * xx + yy * yy); xx = 255.0f * f / 80.0f;
+    if (xx > 255) { xx = 255; }
     if (xx) {
         if (y - 128) {
-            f = atan2f(-(x - 128), y - 128);
-            if (f < -3.1415927f) {
-                f = 6.2831855f + f;
-            }
 
+            f = atan2f(-(x - 128), y - 128);
+            if (f < -3.1415927f) { f = 6.2831855f + f; }
             *dirc = f;
         }
-        else {
-            *dirc = 0.0f;
-        }
+        else { *dirc = 0.0f; }
 
         *pow = xx;
         return 0;
     }
-
     *dirc = 0.0f;
     *pow = 0;
     return 1;
+
 }
 
+#line 76
 void ccPad::Init(unsigned char _port, unsigned char _slot)
 {
     int i;

@@ -6162,6 +6162,17 @@ trial is reverted; retain the existing callback and helper until stronger
 evidence explains its source form. Do not infer a one-line table merely from
 a member being defined inside its class.
 
+`SetAnalogStick` keeps each dead-zone assignment and both magnitude/angle
+clamps on their guard lines. Its square-root calculation and magnitude scale
+share one source line. Keep the angle branch's closing brace separate from
+its zero-angle `else`: joining them removes the row at `+0x130` and shifts
+the preceding store's source attribution. These forms and recorded gaps
+reproduce all 21 rows at lines 85 through 119. Preserve the integer squares,
+float operation order, dead-zone thresholds, saturation, output stores and
+return values. The owning system unit includes this source; all 145
+compiler-only functions and the function attributes remain exact, as do all
+five image hashes. Raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
