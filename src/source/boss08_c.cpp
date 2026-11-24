@@ -1669,21 +1669,44 @@ void ccBoss08_c::SetupSlave()
 
 }
 
+#line 2272
 void ccBoss08_c::EntryKiller(int n)
-{
-    ccBoss08KillerEye* eye;
-    int alivedNum;
-    int i;
-
-    alivedNum = 0; // UNUSED: for DWARF
+{ ccBoss08KillerEye* eye; int alivedNum; int i; alivedNum = 0; // UNUSED: for DWARF
     eye = m_killerEyeTbl;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     for (i = 0; i < 3; i++) {
         if (eye->CheckExit()) { eye->Generate(); }
-
         eye++;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 2287
 static char* boss08EyeAnmTbl[15] = { "ANM_ex8nut6", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 // Rings of 3, 5 and 8 eyes around the target

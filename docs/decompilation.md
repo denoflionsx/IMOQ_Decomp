@@ -7145,6 +7145,13 @@ alternating after-images, repeated return-position projection, sound calls,
 damage and target registration. Only `.line` changes in the raw object;
 the existing death handler keeps its original line 3473 through a forward anchor.
 
+`ccBoss08_c::EntryKiller` keeps its three recorded locals and existing
+unused `alivedNum` initialization on the opening-brace row, leaving the
+next row for the eye-table pointer. Preserve the short exit/generate guard,
+three-eye loop and separate pointer increment. All seven retail rows
+reproduce source lines 2273–2306 byte for byte. Only `.line` changes in the
+raw object; the following animation table retains its original line 2287.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
