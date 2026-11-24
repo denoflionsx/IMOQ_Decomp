@@ -580,23 +580,22 @@ static int calcPan(float* pos)
     return param;
 }
 
+#line 741
 void ccSeOffLoop(int code, int id)
 {
     sceMSInHsMsg hsMsg;
     SETBL* se;
 
     se = &seData[code];
-    hsMsg.d[0] = 0xFD;
-    hsMsg.d[1] = 0x10;
-    hsMsg.d[2] = se->ch;
-    hsMsg.d[3] = se->note;
-    hsMsg.d[4] = id;
-    hsMsg.d[5] = 0;
-    hsMsg.d[6] = 0;
+
+
+    sceMSIn_MakeHsNoteOff(&hsMsg, se->ch, se->note, id);
     sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
     ccSnd->loopID[id] = -1;
+
 }
 
+#line 769
 void ccSeOnPCStep(ccChar* pc)
 {
     int code;

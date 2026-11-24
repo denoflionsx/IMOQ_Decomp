@@ -6019,6 +6019,15 @@ pan calculation and rear-source pitch range unchanged. All 55 compiler-only
 functions and the function attributes remain exact, as do all five image
 hashes; raw changes are confined to debug sections.
 
+`ccSeOffLoop` builds its zero-velocity note control message with the SDK
+`sceMSIn_MakeHsNoteOff` macro. The seven stores then occupy the single retail
+source row rather than adding six intermediate rows. The constructor and
+recorded gaps reproduce all six rows at lines 742 through 753. Keep the
+message submission before releasing `loopID[id]`, the function-scope message
+and table-pointer locals, and the original unguarded index accesses. All 55
+compiler-only functions and the function attributes remain exact, as do all
+five image hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
