@@ -382,8 +382,7 @@ ccBoss08_c::~ccBoss08_c()
 
 int ccBoss08_c::TeraLaserDamageCB(float* p)
 {
-    ccBossSkillDamage(cmn_thisPtr, p, 56);
-    return 1;
+    ccBossSkillDamage(cmn_thisPtr, p, 56); return 1;
 }
 
 #line 820

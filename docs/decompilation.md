@@ -5528,6 +5528,15 @@ compiler-only functions remain exact. Only debug sections change; native
 sections, relocations and function attributes remain unchanged. Relative
 source-line spacing still differs.
 
+`ccBoss08_c::TeraLaserDamageCB` reproduces its complete retail line table
+when the damage call and constant success return share a source line.
+A separate `return 1` adds a row at `+0x1C`. Its existing position in the
+file gives the four rows their retail source lines, 696 through 698.
+Keep the return independent of the damage routine's result. Only line-table
+sections change; all 58 compiler-only functions, native sections, relocations
+and function attributes remain exact. All other aggregate debug metrics are
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
