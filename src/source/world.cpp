@@ -3052,26 +3052,23 @@ void WORLD::Draw()
     worldman->SetActiveLayer(0);
 }
 
+#line 3163
 void WORLD::SetCenter(float x, float y)
 {
-    int i;
-    int j;
-    float addx;
-    float addy;
+    int i, j; float addx, addy;
+    ofs_x = x; ofs_y = y;
 
-    ofs_x = x;
-    ofs_y = y;
     field->mx = x / 600.0f;
     field->my = y / 600.0f;
-
-    // Unused
-    addx = field->mx;
-    addy = field->my;
-    for (i = 0; i < 40; i++) {
+    addx = field->mx; addy = field->my; // UNUSED: for DWARF
+    for (i = 0; i < 40; i++)
         for (j = 0; j < 40; j++) {
             chip[i][j]->RelocateMesh(i, j);
         }
-    }
+
+
+
+
 }
 
 #line 3181

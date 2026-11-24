@@ -12268,7 +12268,16 @@ again into values that were discarded. Retail's debug records list float
 two members into them after both stores is exact in the compiler-only and
 placeholder objects with identical debug records; so are the forms that scale
 or subtract the values first, so the discarded expression cannot be recovered.
-The reads are labelled `FAKEMATCH` in the linked function.
+The retained receivers are marked `UNUSED: for DWARF` in the linked function.
+
+`WORLD::SetCenter` keeps both `ofs_x` and `ofs_y` stores on one source line
+and leaves the outer mesh loop unbraced around the braced inner loop. Separate
+stores and an outer closing brace add rows at `+0x24` and `+0xEC`. Group the
+existing integer and float declarations in their original order on the line
+before the coordinate stores, and keep both unused field reads together before
+the loops. These layouts and the recorded gaps reproduce the complete ten-row
+table at lines 3164 through 3179. All 40 compiler-only functions and the function
+attributes remain exact; raw changes are confined to debug sections.
 
 A debug record that gives a local register 2 does not mean `$v0`. `this` has
 it in leaf methods where the pointer never leaves `$a0`, and so do locals whose
