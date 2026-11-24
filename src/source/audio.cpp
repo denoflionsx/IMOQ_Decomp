@@ -336,34 +336,37 @@ void Audio_control::AddWaveList()
 }
 
 #line 369
+#line 412
 void Audio_control::AddStrList()
 {
     int Flg;
-    int checkListNo = 0;
-    int StrNum = 0;
+
+    int checkListNo = 0; int StrNum = 0;
     int StreamListNum[3] = { 18, 42, 63 };
 
+
     for (;;) {
-        if (strncmp(Stream[checkListNo].name, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) {
-            break;
-        }
+        if (strncmp(Stream[checkListNo].name, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) { break; }
 
         Flg = StrOn(saveData, checkListNo);
+
+
+
+
+
+
+
+
         if (Flg) {
-            StrList.push_back(&Stream[checkListNo]);
-            StrNumber = StrList.size();
-            if (checkListNo < StreamListNum[0]) {
-                StrNum = 1;
-            }
-            else if (checkListNo < StreamListNum[1]) {
-                StrNum = 2;
-            }
-            else if (checkListNo < StreamListNum[2]) {
-                StrNum = 3;
-            }
-            else if (StreamListNum[2] <= checkListNo) {
-                StrNum = 4;
-            }
+            StrList.push_back(&Stream[checkListNo]); StrNumber = StrList.size();
+
+
+
+
+            if (checkListNo < StreamListNum[0]) { StrNum = 1; }
+            else if (checkListNo < StreamListNum[1]) { StrNum = 2; }
+            else if (checkListNo < StreamListNum[2]) { StrNum = 3; }
+            else if (StreamListNum[2] <= checkListNo) { StrNum = 4; }
 
             StrNumList.push_back(StrNum);
         }
@@ -372,6 +375,7 @@ void Audio_control::AddStrList()
     }
 }
 
+#line 405
 int Audio_control::SelectMode()
 {
     char colortitle[30] = "";

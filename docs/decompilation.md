@@ -6213,6 +6213,16 @@ chunk lookup, position copy, direction calculation and final shop index. All
 15 compiler-only functions and the function attributes remain exact, as do
 all five image hashes. Only the line table changes.
 
+`Audio_control::AddStrList` follows the matched wave-list builder by pairing
+vector insertion with its cached-size update. Keep the four stream-number
+assignments on their guards and the two zero-initialized index/number locals
+on one source line, preserving declaration order. These forms remove ten
+extra rows and, with recorded gaps, reproduce all 16 rows at lines 413 through
+448. Preserve the stream-unlock test, sentinel, threshold table, final
+greater-or-equal guard, both vector insertions and index increment. All 22
+compiler-only functions and the function attributes remain exact, as do all
+five image hashes; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
