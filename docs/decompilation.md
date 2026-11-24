@@ -6858,6 +6858,14 @@ all locals' order and scope. Preserve both `-1` initializers, every attribute
 palette choice, the random sequence and movement setup. All 48 rows reproduce
 retail lines 7885–7952 byte for byte; only `.line` changes in the raw object.
 
+`effUpheavalFragment` pairs its palette sentinel initializers as in
+`effUpheavalFlash`, and keeps the palette, fog and primitive-state updates
+with their guards. These remove six extra rows. Group the initial integer
+declarations without changing local order or scope. Preserve every effect,
+life and palette choice, the separate scale branches, texture rotation and
+random sequence. All 61 rows reproduce retail lines 7787–7879 byte for byte;
+only `.line` changes in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

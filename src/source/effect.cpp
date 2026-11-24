@@ -5446,19 +5446,17 @@ int effMagicAttackSign(ccChar* tp, int atr)
     return 1;
 }
 
+#line 7786
 ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, int atr)
 {
     ccEffect* eff;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
-    int rn;
-    int i;
-    int life = -1;
+    int rn, i; int life = -1;
     float x;
-    int p1;
-    int p2 = -1;
-    int p3 = -1;
+    int p1; int p2 = -1; int p3 = -1;
     ccEff* tex;
+
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -5467,26 +5465,32 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
         a[2] = DEG2RAD(0x1800 - (rn & 0xFC0));
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, a);
+
         ClearVector(a);
         a[1] = -1.0f;
         sceVu0ApplyMatrix(a, m, a);
+
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, r);
         sceVu0ApplyMatrix(a, m, a);
+
         switch (atr) {
         case 0:
             p1 = (rand() >> 3) % 4 + 0x2A;
             life = 45;
             break;
+
         case 1:
             p1 = (rand() >> 3) % 4 + 0x2E;
             life = 45;
             break;
+
         case 2:
             p1 = 0x32;
             p2 = (rand() >> 3) % 4;
             life = 25;
             break;
+
         case 3:
             p1 = 0x33;
             p2 = 0x97;
@@ -5495,25 +5499,26 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
             break;
         }
 
+
         eff = effc->NewEffect(p1, 0);
         if (eff) {
             eff->lifeTime = life;
             sceVu0CopyVector(eff->pos, p);
             if (atr == 2) {
+
+
                 tex = TexOf(eff);
                 tex->patNum = p2;
                 tex->rotate = DEG2RAD((rand() >> 3) & 0xF800);
             }
-
-            if (atr == 3) {
-                static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
-            }
+            if (atr == 3) static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0x3C0;
             eff->rotSpeed[2] = (rn >> 8) & 0x3C0;
+
             if (atr == 0) {
                 sceVu0ScaleVector(a, oneVector, 0.3f);
                 sceVu0CopyVector(eff->scale, a);
@@ -5524,14 +5529,14 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
                 sceVu0CopyVector(eff->scale, a);
             }
 
-            if (atr == 0 || atr == 1) {
-                static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
-            }
 
-            if (atr == 2) {
-                static_cast<ccEff*>(eff->effPtr)->SetPrim((static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~0x20) | 0x20);
-            }
+
+            if (atr == 0 || atr == 1) static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
+
+
+            if (atr == 2) static_cast<ccEff*>(eff->effPtr)->SetPrim((static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~0x20) | 0x20);
         }
+
     }
 
     return eff;
