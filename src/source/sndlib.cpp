@@ -626,57 +626,81 @@ void ccSeOnPCStep(ccChar* pc)
     ccSeOn3DNote(code, pos, note);
 }
 
+#line 934
 static int seHitAttr(int hitAttr)
 {
     int code;
 
-    code = hitAttr & 0xF0F0F0;
-    switch (code) {
+    code = hitAttr & 0xF0F0F0; switch (code) {
     case 0xC000:
-        return 0x15;
+        code = 0x15;
+        break;
     case 0x606060:
-        return 0x16;
+        code = 0x16;
+        break;
+
     case 0x505050:
-        return 0x17;
+        code = 0x17;
+        break;
     case 0x404040:
-        return 0x17;
+        code = 0x17;
+        break;
     case 0xE0E0E0:
-        return 0x1C;
+        code = 0x1C;
+        break;
     case 0xD0D0D0:
-        return 0x16;
+        code = 0x16;
+        break;
     case 0xC0C0C0:
-        return 0x1C;
+        code = 0x1C;
+        break;
     case 0x70C0E0:
-        return 0x19;
+        code = 0x19;
+        break;
     case 0x60B0D0:
-        return 0x1A;
+        code = 0x1A;
+        break;
     case 0x4080:
     case 0x6040:
     case 0x5030:
-        return 0x18;
+        code = 0x18;
+        break;
     case 0x3060:
-        return 0x18;
+        code = 0x18;
+        break;
     case 0x2040:
-        return 0x18;
+        code = 0x18;
+        break;
     case 0x90B0C0:
-        return 0x1B;
+        code = 0x1B;
+        break;
     case 0x20F0:
-        return 0x18;
+        code = 0x18;
+        break;
     case 0x405060:
-        return 0x18;
+        code = 0x18;
+        break;
     case 0x304050:
-        return 0x18;
+        code = 0x18;
+        break;
     case 0xC0D000:
-        return 0x37;
+        code = 0x37;
+        break;
     case 0xB06010:
-        return 0x31;
+        code = 0x31;
+        break;
     case 0x8080F0:
-        return 0x32;
+        code = 0x32;
+        break;
+
     default:
-        return 0xCA;
+        code = 0xCA;
+        break;
     }
+    return code;
 }
 
+#line 874
 void ccSeSetParamSPC(unsigned int param, ccChar* ch)
 {
     ccCharBaseParam* bp = ch->GetBaseParam();

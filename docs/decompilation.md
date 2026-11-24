@@ -6084,6 +6084,17 @@ flag timing. All 55 compiler-only functions and the function attributes remain
 exact, as do all five image hashes. Raw changes are confined to debug sections
 and private literal numbers; the complete data audit passes.
 
+`seHitAttr` reuses the recorded `code` local for each switch result, with
+a separate `break`, then returns it after the switch. Direct returns hide
+nineteen branch rows. Keep the mask assignment and switch dispatch on one
+source line to avoid an extra row at `+0xC`. The result assignments, breaks
+and recorded gaps reproduce the complete table at lines 938 through 1005.
+Preserve every case value, result and the three-label group, including the
+separate cases with equal results. All 55 compiler-only functions and the
+function attributes remain exact, as do all five image hashes. Raw changes
+are confined to debug sections and private literal numbers; the complete
+data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
