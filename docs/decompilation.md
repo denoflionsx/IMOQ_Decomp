@@ -5559,6 +5559,13 @@ and `break` on retail line 848. Separate body lines add rows at `+0xB4` and
 reproduces the complete fourteen-row table at lines 821 through 861. All 22
 compiler-only functions remain exact; only the raw object's line table changes.
 
+`ccBoss05Brother::OnThinkDead` shares the message-flag assignment's source
+line with `SendMessage`, as in its neutral and epitaph handlers. A separate
+call line adds a row at `+0xB0`. Pairing the statements and restoring the
+recorded gaps reproduces the complete thirteen-row table at lines 4256 through
+4285. All 50 compiler-only functions remain exact, and only the raw line table
+changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

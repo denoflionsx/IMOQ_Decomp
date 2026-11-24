@@ -2446,23 +2446,36 @@ void ccBoss05Brother::OnThinkWave()
     ccSetDirc(&dirc[2], m_moveDircB, 0x100);
 }
 
+#line 4255
 void ccBoss05Brother::OnThinkDead()
 {
     switch (actProccess) {
+
+
+
+
     case 0:
         m_effDead = ccGetBossEffAdrs(ccBossEffDeadCreate(pos, pos, 0));
+
         ccDeleteCmnd(this);
+
         actProccess++;
+
         break;
+
     case 1:
         if (!IsBossEffValid(m_effDead)) {
-            m_sendMsgFlag[4] = 1;
-            m_parent->SendMessage(this, 4);
+            m_sendMsgFlag[4] = 1; m_parent->SendMessage(this, 4);
+
             OnExit();
+
             m_effDead = 0;
+
+
             actProccess++;
         }
         break;
+
     }
 }
 
