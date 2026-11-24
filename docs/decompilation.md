@@ -6724,6 +6724,15 @@ to fit the closing row without changing code or local records. All 25 rows
 reproduce retail lines 7383–7425 byte for byte; only `.line` changes in the
 raw object, and all 54 dungeon functions and five image hashes remain exact.
 
+`DUNGEON::EntryBreakObject` keeps its type-eight/type-nine return on
+the guard row. Like `CheckEntryCircle` and `CheckEntryItemBox`, it separates
+the event-flag gate from the room level/block test, restoring `+0xA0` without
+an extra return row. Nesting only the block comparison starts at `+0xB0`
+instead. Preserve `GetBlock`, the four-element object-type local and every
+switch store and entry call. All 35 rows reproduce lines 3144–3201 byte for
+byte, preserving native code and local records. Raw changes are `.line` and
+compiler-number suffixes in `.strtab`; the data audit and five image hashes pass.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

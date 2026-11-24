@@ -7821,28 +7821,28 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
     }
 }
 
+#line 3143
 void DUNGEON::EntryBreakObject()
 {
     int i;
     ROOMDATA* roomdata;
     int objType[4];
 
-    if (type == 8 || type == 9) {
-        return;
-    }
+    if (type == 8 || type == 9) return;
+
 
     if (game->field == 14) {
         return;
     }
-
     if (edit) {
         roomdata = edit->roomname;
         for (i = 0; i < edit->roomnum; i++) {
-            if (roomdata[i].eventFlag && level == roomdata[i].floor && roomdata[i].index == game->GetBlock()) {
-                return;
-            }
+            if (roomdata[i].eventFlag)
+                if (level == roomdata[i].floor && roomdata[i].index == game->GetBlock()) return;
+
         }
     }
+
 
     switch (type) {
     case 0:
@@ -7882,6 +7882,7 @@ void DUNGEON::EntryBreakObject()
     EntryBreakObjectMain("OBJ_0pr7*", objType[3]);
 }
 
+#line 3026
 void DUNGEON::MakeFloor()
 {
     int i;
