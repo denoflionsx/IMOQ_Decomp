@@ -6252,6 +6252,15 @@ changes, inactivity resets, selection update and sound. All 31 compiler-only
 functions and the function attributes remain exact, as do all five image
 hashes; raw changes are confined to debug sections.
 
+`MailList_control::ReplyMail` places its redraw-delay assignment and break
+on the `Redel` guard line. Its initial sound and alpha saturation also use
+short guards, removing four extra rows. Retain the separate confirmation
+reset stores, switch fallthrough and both early breaks; the last case needs
+no trailing break. With recorded gaps, all 24 rows at lines 1124 through
+1182 match retail. All 35 compiler-only functions and the function attributes
+remain exact, as do all five image hashes; raw changes are confined to
+debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

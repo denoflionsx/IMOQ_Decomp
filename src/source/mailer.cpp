@@ -853,41 +853,57 @@ void MailList_control::PreviewMail(ccMailData* mail)
     }
 }
 
+#line 1123
 void MailList_control::ReplyMail(ccMailData* mail)
 {
+
     switch (preMode) {
+
+
+
     case 5:
         preMode = 6;
+
+
+
+
+
         SetMailData(mail);
         alpha = 0;
+
 #pragma stale_hascall(1)
         SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
+
+
+
     case 6:
         SubReplyMail(mail);
+
         break;
     case 7:
+
+
+
         if (preMode == 7) {
-            if (Redel != 1) {
-                Redel = 1;
-                break;
-            }
+            if (Redel != 1) { Redel = 1; break; }
+
 
             if (lock != 1) {
                 if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
+
+
+
+
+
+
                     SetPhot();
                     pushflg = 0;
                     pushcnt = 0;
                 }
                 else {
-                    if (alpha == 0) {
-                        ccSeOn(15);
-                    }
-
+                    if (alpha == 0) { ccSeOn(15); }
                     alpha += 5;
-                    if (alpha >= 128) {
-                        alpha = 128;
-                    }
-
+                    if (alpha >= 128) { alpha = 128; }
                     SetA(InfoKanji, alpha);
                     InfoWindowEnd();
                     break;
@@ -896,7 +912,6 @@ void MailList_control::ReplyMail(ccMailData* mail)
 
             ReplyMailDel(mail);
         }
-        break;
     }
 }
 
