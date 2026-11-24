@@ -1245,42 +1245,45 @@ void kyviaGomora::CheckCountAtkTime()
 }
 
 // Falls back to the first living player
+#line 1793
 ccChar* kyviaGomora::RndTarget()
 {
-    ccChar* target;
-    int Retake;
-    int num;
-    int CharFlg;
-    ccChar* pc;
-    int n;
+    ccChar* target; int Retake; int num;
+    int CharFlg; ccChar* pc; int n;
+    Retake = 0; num = 0;
 
-    Retake = 0;
-    num = 0;
-    for (pc = cmndPcRoot; pc; pc = pc->cmndLink) {
+
+
+
+
+    pc = cmndPcRoot;
+    while (pc) {
         num++;
+        pc = pc->cmndLink;
     }
+
+
 retry:
     CharFlg = abs(ccRand() % 15);
     target = SelectTarget(CharFlg, 999999.0f);
-    if (Retake > 0 && !target) {
-        Retake--;
-        ccInitRand();
-        goto retry;
-    }
+
+
+
+    if (Retake > 0 && !target) { Retake--; ccInitRand(); goto retry; }
 
     if (Retake <= 0 && !target) {
+
         pc = cmndPcRoot;
         for (n = 0; n < num; n++) {
             if (pc->HP > 0) {
                 target = pc;
                 break;
             }
-
             pc = pc->GetCmndLink();
         }
     }
-
     return target;
+
 }
 
 // type: 1 support, 2 debuff

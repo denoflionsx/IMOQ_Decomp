@@ -6530,6 +6530,16 @@ All 54 compiler-only functions and function attributes remain exact, as do
 all five image hashes. Raw changes are confined to debug sections and
 normalized private numeric suffixes; the data audit passes.
 
+`kyviaGomora::RndTarget` follows the matched boss02 sibling: assign the
+party-list root before a `while` loop that counts and advances the link,
+pair the initial zero stores, and keep retry decrement, reseed and goto on
+the guard line. This restores two missing rows and removes four extra rows.
+Group the six declarations onto two lines without changing their order or
+scope. With recorded gaps, all 22 rows at lines 1794 through 1831 match
+retail. Preserve signed random selection, the retry value, first-living-player
+fallback and link accessor. All 32 compiler-only functions and function
+attributes remain exact, as do all five image hashes; only `.line` changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
