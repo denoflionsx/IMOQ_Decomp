@@ -574,28 +574,60 @@ ccPrimRadiate::~ccPrimRadiate()
 
 }
 
+#line 1354
 void ccPrimRadiate::init()
 {
     ZERO_VECTOR(pos);
     *(u_long128*)rot = 0;
+
     type = info->type;
     pnum = info->pnum;
     center = info->center;
     angle = 6.2831855f / pnum;
     bank = 0.0f;
-    alpha = lscale = scale = 1.0f;
+    scale = 1.0f;
+    lscale = 1.0f;
+
+    alpha = 1.0f;
     width = info->width;
     length = info->length;
     fzoom = info->fzoom;
+
     dpLength = 0.0f;
     dpBank = 0.0f;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     setColorRadiate(info->col0, info->col1);
+
+
     radFlag = 0;
     lgtFlag = 0;
+
+
     life = actNum = actCnt = 0;
     param[0] = param[1] = param[2] = param[3] = 0.0f;
 }
 
+#line 1371
 inline void ccOmniLight::SetFar(float e, float e2)
 {
     farDownEnd = e;

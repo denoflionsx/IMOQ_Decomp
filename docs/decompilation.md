@@ -5737,6 +5737,14 @@ blur limit, random calls and initializer order. All 23 compiler-only functions
 and both function attribute records remain exact; raw changes are confined to
 debug sections.
 
+`ccPrimRadiate::init` initializes `scale`, `lscale` and `alpha` with separate
+assignments in native store order. Chaining the three omits retail rows at
+`+0x74` and `+0x78`. The separate stores and recorded statement gaps reproduce
+the complete 23-row table at lines 1355 through 1404. Keep the vector clears,
+color setup and later chained integer and parameter resets unchanged. All 63
+compiler-only functions and the function attributes remain exact; raw changes
+are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
