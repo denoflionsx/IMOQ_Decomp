@@ -155,21 +155,6 @@ ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* i
     return f ? (ccChunkIndex*)index : 0;
 }
 
-template <class Entry> static inline void Reset_Search_Table(Entry*& table, u16& count, u16& capacity, u16& requested_size)
-{
-    if (table) {
-        delete[] table;
-    }
-
-    if (requested_size == 0) {
-        requested_size = 64;
-    }
-
-    table = new Entry[requested_size];
-    capacity = requested_size;
-    count = 0;
-}
-
 #line 380
 void ccChunkSearchResult::Reset(unsigned short tSize)
 {
@@ -214,10 +199,17 @@ void ccChunkSearchResult::SetTbl(ccChunkBasis* data)
     tbl[num++].adrs = data;
 }
 
-#line 417
+#line 447
 void ccSubstSearchResult::Reset(unsigned short tSize)
 {
-    Reset_Search_Table(tbl, num, tblSize, tSize);
+    if (tbl) { delete[] tbl; }
+
+    if (tSize == 0) {
+        tSize = 64;
+    }
+    tbl = new ccSubstSearchTbl[tSize];
+    tblSize = tSize;
+    num = 0;
 }
 
 #line 462

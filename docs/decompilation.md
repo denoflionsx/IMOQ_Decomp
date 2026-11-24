@@ -5925,6 +5925,17 @@ system unit and both function attribute records remain exact. Raw changes are
 confined to debug sections and private literal numbers; the complete data audit
 passes.
 
+`ccSubstSearchResult::Reset` follows the matched chunk reset with its own
+guarded old-array deletion, default size, allocation and three stores. The
+inferred `Reset_Search_Table` template hides rows at `+0x28`, `+0x34`,
+`+0x38`, `+0x48` and `+0x4C`; it is no longer needed. The direct statements
+reproduce the complete nine-row table at lines 448 through 457. Keep the
+one-line delete guard, unsigned-short size parameter, zero-size default of 64,
+typed eight-byte entries and reset order. The chunk sibling's complete table
+also remains exact. All 145 compiler-only functions in the owning system unit
+and the function attributes remain exact. Raw changes are confined to debug
+sections and private literal numbers; the complete data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
