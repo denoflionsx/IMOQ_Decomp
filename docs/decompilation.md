@@ -6700,6 +6700,15 @@ All 56 compiler-only functions and function attributes remain exact, as do
 all five image hashes. Raw changes are confined to debug sections and
 normalized private numeric suffixes; the data audit passes.
 
+`DUNGEON::Generate` initializes its sole local as `int k = 10;`, keeping
+retail's adjacent prologue and initializer rows. Its forced four-floor,
+single-floor, and room-count clamp assignments share their guard rows, as do
+the neighboring dungeon entry guards. The previous-room branch keeps both
+statements and its closing-brace row; `} else SetRoom(0, 0);` on that row
+removes a separate fallback-call row. All 21 rows reproduce retail lines
+3560–3592 byte for byte. Both generation loops retain multiline bodies, and
+the native object, local records, and all five image hashes remain exact.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

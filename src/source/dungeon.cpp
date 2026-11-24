@@ -8217,47 +8217,43 @@ generated:
     }
 }
 
+#line 3559
 void DUNGEON::Generate()
 {
-    int k;
+    int k = 10;
 
-    k = 10;
+
     if (isEventArea) {
+
         for (level = 0; level < 10; level++) {
             MakeRealMap();
         }
+
     }
     else {
-        if (worldman->A == 131 && type != 8 && type != 9) {
-            worldman->dungeonLevelNum = 4;
-        }
-
+        if (worldman->A == 131 && type != 8 && type != 9) worldman->dungeonLevelNum = 4;
         k = worldman->dungeonLevelNum;
     }
 
-    if (type == 8 || type == 9) {
-        k = 1;
-    }
+    if (type == 8 || type == 9) k = 1;
 
     for (level = 0; level < k; level++) {
         floorRoomNum = worldman->dungeonRoomNum + fieldrand(5);
-        if (floorRoomNum >= 15) {
-            floorRoomNum = 12;
-        }
+        if (floorRoomNum >= 15) floorRoomNum = 12;
 
         MakeFloor();
     }
-
     level = 0;
+
+
     if (worldman->prevFlag) {
         SetRoom(worldman->prevFloor, worldman->prevBlock);
         worldman->prevFlag = 0;
-    }
-    else {
-        SetRoom(0, 0);
-    }
+    } else SetRoom(0, 0);
+
 }
 
+#line 3402
 void DUNGEON::SetClutList(char* add)
 {
     int i;
