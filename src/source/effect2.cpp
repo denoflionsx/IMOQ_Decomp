@@ -4724,17 +4724,16 @@ void ccLightBallElement::Init(float* pos, short attr)
 }
 
 // Fades in over six frames
+#line 8126
 ccDarkHandElement::ccDarkHandElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
 
-    m_startFade = 0.0f;
-    m_endFade = 1.0f;
-    m_fadeSpd = 0.16666667f;
-    m_transparency = 0.0f;
-    m_fadeFlag = 1;
+    SetFade(0.0f, 1.0f, 6.0f);
+
     m_hand = new ccAnm;
     m_hand->SetAnm(ccsc, "ANM_x605", 0);
+
     ZERO_VECTOR(m_offset);
 }
 

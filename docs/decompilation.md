@@ -5764,6 +5764,15 @@ of a default arm, vector clears, camera guard and sound logic unchanged. All 195
 compiler-only functions and the function attributes remain exact; raw changes
 are confined to debug sections.
 
+`ccDarkHandElement`'s constructor uses the existing `SetFade(0.0f, 1.0f, 6.0f)`
+API. The constant arguments inline and fold to the five original stores;
+spelling them separately adds rows at `+0x144`, `+0x150`, `+0x160` and `+0x168`.
+The call and recorded gaps reproduce the complete eight-row table at lines
+8127 through 8136. Keep the animation setup, derived offset clear and base
+constructor chain unchanged. All 195 compiler-only functions and the function
+attributes remain exact. Raw changes are confined to debug sections and private
+literal numbers; the complete data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
