@@ -762,61 +762,59 @@ void ccPGuso::adultMain()
 }
 
 // At a marker: rest, or skip ahead 1-3
+#line 950
 void ccPGuso::move()
 {
-    ccDummyPosChunk* dmy;
-    int randpos;
-    int i;
-    float ds;
-    float deg;
-    unsigned short deg0;
-    unsigned short deg1;
+    ccDummyPosChunk* dmy; int randpos, i;
+    float ds, deg; unsigned short deg0, deg1;
     sceVu0FVECTOR tp;
-
     ds = ccGetDist3D(pos, nextPos);
     deg = ccGetDirc(pos, nextPos);
+
+
     deg0 = RAD2DEG(dirc[2]);
     deg1 = RAD2DEG(deg);
+
     deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
     dirc[2] = DEG2RAD(deg0);
     if ((unsigned short)(deg1 - deg0 + 0x1000) < 0x2000) {
         if (ds > 80.0f && posCnt < 121) {
+
             if (bodyHitFlag) {
                 if (bodyHitCnt < 40) {
                     deg -= 0.5f;
-                }
-                else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
+                } else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
                     deg += 0.5f;
-                }
-                else if (bodyHitCnt >= 120) {
+                } else if (bodyHitCnt >= 120) {
                     bodyHitCnt = 0;
                 }
             }
-
             if (actNum == 3) {
                 pos[0] += 1.5f * sinf(deg);
                 pos[1] -= 1.5f * cosf(deg);
-            }
-            else {
+            } else {
                 pos[0] += 12.0f * sinf(deg);
                 pos[1] -= 12.0f * cosf(deg);
             }
-        }
-        else {
+        } else {
             randpos = rand() & 3;
             if (randpos == 0 || randpos == 3) {
+
                 actNum = 1;
                 actProcess = 0;
                 actCnt = 0;
-            }
-            else {
+            } else {
                 for (i = 0; i < randpos; i++) {
                     markPos++;
-                    if (*markPos == 0) {
-                        markPos = markPosRes;
-                    }
+                    if (*markPos == 0) markPos = markPosRes;
                 }
             }
+
+
+
+
+
+
 
             dmy = GetMarker(*markPos);
             sceVu0CopyVector(nextPos, dmy->pos);
@@ -824,33 +822,27 @@ void ccPGuso::move()
         }
     }
 
+
     ccTransPosW2M(tp, pos);
     pos[2] = ccLandHitCheck(tp, 0x20000002);
     hitAttribute = checkHitResultAttlibute();
+
+
     if (posCnt == 120) {
         ds = pos[0] - oldPos[0];
-        if (ds > 50.0f || ds < -50.0f) {
-            posCnt = 0;
-        }
-
+        if (ds > 50.0f || ds < -50.0f) posCnt = 0;
         ds = pos[1] - oldPos[1];
-        if (ds > 50.0f || ds < -50.0f) {
-            posCnt = 0;
-        }
-
+        if (ds > 50.0f || ds < -50.0f) posCnt = 0;
         ds = pos[2] - oldPos[2];
-        if (ds > 50.0f || ds < -50.0f) {
-            posCnt = 0;
-        }
+        if (ds > 50.0f || ds < -50.0f) posCnt = 0;
     }
-
     if (posCnt == 0) {
         sceVu0CopyVector(oldPos, pos);
     }
-
     posCnt++;
 }
 
+#line 1038
 static inline void JudgeGrowthTrait(short difference, short& result)
 {
     if (difference >= -7 && difference < 8) {

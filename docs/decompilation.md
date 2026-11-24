@@ -6582,6 +6582,17 @@ and the final ID subtraction. All 30 compiler-only functions and function
 attributes remain exact, as do all five image hashes; raw changes are confined
 to debug sections.
 
+`ccPGuso::move` uses short marker-wrap and position-counter guards and
+cuddles the collision-angle `else if` clauses. These remove seven extra rows.
+Group the recorded locals onto three lines without changing declaration order
+or scope; the remaining movement/marker `else` clauses also share their
+preceding brace lines. With recorded gaps, all 51 rows at lines 951 through
+1027 match retail. Preserve the nonempty marker loop, both movement speeds,
+angle conversions and narrowing, float comparisons, marker accessor, terrain
+query, old-position copy and final counter increment. All 30 compiler-only
+functions and function attributes remain exact, as do all five image hashes;
+raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
