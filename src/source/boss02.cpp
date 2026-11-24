@@ -1867,20 +1867,26 @@ void ccBoss02::DataDrainAtk()
 
 }
 
+#line 2738
 int ccBoss02::GetRndSkill_INIS(int atb)
 {
-    int NUM;
+    int NUM = 1;
 
     switch (atb) {
+
+
     case 0:
-        NUM = abs(ccRand() % 7);
-        return Skill_VARIOUS_INIS[NUM];
+        NUM = Skill_VARIOUS_INIS[abs(ccRand() % 7)];
+        break;
+
     case 1:
-        NUM = abs(ccRand() % 12);
-        return Skill_DOWNER_INIS[NUM];
-    default:
-        return 1;
+        NUM = Skill_DOWNER_INIS[abs(ccRand() % 12)];
+        break;
     }
+
+
+
+    return NUM;
 }
 
 #line 2766

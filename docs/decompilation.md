@@ -6364,6 +6364,16 @@ compiler-only functions and the function attributes remain exact, as do all
 five image hashes. Raw changes are confined to debug sections and normalized
 private numeric suffixes; the data audit passes.
 
+`ccBoss02::GetRndSkill_INIS` initializes its recorded `NUM` local to the
+default skill ID 1, assigns the selected table value in each switch arm,
+and returns `NUM` after dispatch. Keep the signed remainder and `abs` inside
+the table index. This restores the initializer/dispatch and first-arm break
+rows while removing the separate index/return rows. With recorded gaps,
+all seven rows at lines 2739 through 2757 match retail. All 54 compiler-only
+functions and the function attributes remain exact, as do all five image
+hashes. Raw changes are confined to `.line` and normalized private numeric
+suffixes; the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
