@@ -6985,6 +6985,18 @@ function records. The retained layout preserves code, data, relocations
 and function records. Both type-position counts lose three entries;
 type-order subsequences and declaration mappings remain unchanged.
 
+`ccBossEffThunderbolt::Draw` uses short radius-choice arms and keeps
+both particle-distance writes with their null guards, removing four extra
+rows. Group same-type outer declarations without changing order; each scoped
+generator declaration shares its block-opening row to fit the following
+setup row. Preserve both nonempty geometry loops, every matrix/vector
+helper and random call, and the final lifetime/flag checks. All 76 rows
+reproduce retail lines 3215–3362 byte for byte; native code, data,
+relocations and function records remain unchanged. Both type-order
+subsequences gain two entries, both position counts lose five, and the
+variable-owned type-position count gains two; declaration mappings remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
