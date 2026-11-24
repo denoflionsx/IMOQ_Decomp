@@ -1550,13 +1550,16 @@ retake:
     return target;
 }
 
+#line 1942
 int ccBossKyvia04::CheckCorePoint()
 {
-    if (DiscLV >= CoreLvCount && 250.0f > ccGetDist(DiscPos, CoreAppearPos[CoreLvCount])) {
-        return 1;
-    }
 
+    if (DiscLV >= CoreLvCount) {
+
+        if (250.0f > ccGetDist(DiscPos, CoreAppearPos[CoreLvCount])) return 1;
+    }
     return 0;
+
 }
 
 #line 1955

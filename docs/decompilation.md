@@ -5606,6 +5606,15 @@ compiler-only functions, native sections, relocations and function attributes
 remain exact. Raw changes are limited to debug sections and one private literal
 number advancing by one; the linked-data verifier passes.
 
+`ccBossKyvia04::CheckCorePoint` separates level eligibility from the short
+distance-and-success guard. Combining both conditions with `&&` omits the
+distance row at `+0x2C` and adds a return row at `+0x70`. The nested form
+reproduces the complete six-row table at lines 1943 through 1951. Keep the
+strict comparison and its operand order. All 40 compiler-only functions,
+native sections, relocations and function attributes remain exact. Only the
+line table and four private literal numbers change; the linked-data verifier
+passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
