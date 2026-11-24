@@ -137,6 +137,8 @@ request-pointer and offset guards; source-line spacing still differs.
 `ccBoss02::Main` reproduces all 47 retail row addresses; source-line spacing still differs.
 `ccBoss02::EnemyAttack` retains all retail row addresses, with two extra
 condition-branch rows at `+0x50` and `+0xA8`.
+`ccPGuso::evoActChibi2` reproduces all 33 source-line/column pairs; one frame-test
+row starts at `+0x1E0` instead of retail's `+0x1E8`.
 All eight Ryu Book displays reproduce every retail row address and column in
 order, covering 1,033 rows.
 All seven Ryu Book selection handlers reproduce their 208 retail row addresses.

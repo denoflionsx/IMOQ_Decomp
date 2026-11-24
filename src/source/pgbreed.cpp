@@ -1055,6 +1055,7 @@ void ccPGuso::evoAct()
 }
 
 // Chick to young pig
+#line 1229
 void ccPGuso::evoActChibi2()
 {
     switch (evonum) {
@@ -1064,34 +1065,42 @@ void ccPGuso::evoActChibi2()
         inuID = 0x9B;
         changeAnmPG(4, pgPtr->dmylevel);
         evonum++;
+
         ccVoiceRequest(-2, 0x25);
         break;
     case 1:
         if (anm->frameNow >= 60) {
+
             grow.level = dmylevel;
             changeAnmPG(0, dmylevel);
-            scale[0] = pgScale = 1.5f;
+            pgScale = 1.5f;
+            scale[0] = 1.5f;
             scale[1] = pgScale;
             scale[2] = pgScale;
             *gSaveParam = grow;
             evonum++;
             evocnt = 0;
+
+
         }
         else {
             if (anm->frameNow < 30) {
                 scale[1] += 0.01f;
                 scale[2] += 0.04f;
-            }
-            else {
+            } else {
                 scale[1] += 0.01f;
                 scale[2] -= 0.02f;
             }
 
+
+
+
+
             if (anm->frameNow == 30) {
+
                 effEvolvePG(this);
             }
-        }
-        break;
+        } break;
     case 2:
         if (evocnt++ > 90) {
             actProcess = 3;
@@ -1099,8 +1108,10 @@ void ccPGuso::evoActChibi2()
         }
         break;
     }
+
 }
 
+#line 1276
 // Chick to middle form; camera circles, bodies cross-fade
 void ccPGuso::evoActPon1()
 {

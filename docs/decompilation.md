@@ -6612,6 +6612,18 @@ both camera paths, `SetDiscPos` and the guarded deletion. All 30 compiler-only
 functions and function attributes remain exact, as do all five image hashes;
 only the raw `.line` section changes.
 
+`ccPGuso::evoActChibi2` assigns `1.5f` separately to `pgScale` and
+`scale[0]`, recovering the missing store row at `+0xd4`. Retain the following
+`pgScale` reads and growth-struct copy. The inner scale-animation `else`
+shares its brace line, and case 1's closing brace shares its break line.
+All 33 source-line/column pairs at lines 1230 through 1282 now agree, but the
+frame-30 test still starts at `+0x1e0` instead of retail's `+0x1e8`. The existing
+frame accessor and reversed comparison do not move that row; a single-case
+switch changes native code. Keep the original conditional pending stronger
+evidence. All 30 compiler-only functions, function attributes and five image
+hashes remain exact. Raw changes are confined to debug sections and normalized
+private numeric suffixes; the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
