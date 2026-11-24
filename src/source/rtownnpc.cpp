@@ -1244,42 +1244,28 @@ inline int WORLD_MAN::GetTownType()
     return game->town;
 }
 
+#line 2171
 int ccRtownPC::whatShop()
 {
     int i;
     char posnum[64];
     ccDummyPosChunk* dmy;
     sceVu0FVECTOR p;
-
     for (i = 0; i < 5; i++) {
-        if (merchanNum[worldman->GetTownType()][i] == targetNum) {
-            break;
-        }
+        if (merchanNum[worldman->GetTownType()][i] == targetNum) { break; }
     }
-
     shopNum = -1;
     switch (i) {
-    case 0:
-        strcpy(posnum, "DMY_merchant1");
-        break;
-    case 1:
-        strcpy(posnum, "DMY_merchant2");
-        break;
-    case 2:
-        strcpy(posnum, "DMY_merchant3");
-        break;
-    case 3:
-        strcpy(posnum, "DMY_merchant4");
-        break;
-    case 4:
-        strcpy(posnum, "DMY_merchant5");
-        break;
-    default:
-        return 0;
+    case 0: strcpy(posnum, "DMY_merchant1"); break;
+    case 1: strcpy(posnum, "DMY_merchant2"); break;
+    case 2: strcpy(posnum, "DMY_merchant3"); break;
+    case 3: strcpy(posnum, "DMY_merchant4"); break;
+    case 4: strcpy(posnum, "DMY_merchant5"); break;
+    default: return 0;
     }
-
     dmy = (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(posnum, 0);
     sceVu0CopyVector(p, dmy->pos);
+
     merchanDeg = ccGetDirc0(pos, p);
     shopNum = i;
     return 1;

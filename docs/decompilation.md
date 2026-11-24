@@ -6204,6 +6204,15 @@ zeroing, and final transition-mode reset. All 74 compiler-only functions and
 the function attributes remain exact, as do all five image hashes; raw changes
 are confined to debug sections.
 
+`ccRtownPC::whatShop` keeps each merchant-name copy and `break` on its
+case line, removing five extra branch rows. The search's match-and-break
+guard fits on one line before the loop-closing row. These forms and recorded
+gaps reproduce all 18 rows at lines 2172 through 2195. Preserve the five
+merchant names and their order, town-index lookup, default failure return,
+chunk lookup, position copy, direction calculation and final shop index. All
+15 compiler-only functions and the function attributes remain exact, as do
+all five image hashes. Only the line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
