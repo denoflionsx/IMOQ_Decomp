@@ -7210,6 +7210,15 @@ and final target dispatch unchanged. Only `.line` changes in the raw object.
 Consolidate the old comment anchor into one at 3212 before the comment;
 the following pattern helper retains its original line 3273.
 
+`ccBoss08_c::OnThinkSlaveAttack` groups its root locals into two rows,
+uses an unbraced first-state `else` increment, and shares the found-slave
+`else` with its preceding brace. Case one's final brace shares its `break`,
+as in matched boss02 and breeding handlers. All 34 rows reproduce retail
+lines 1833–1894 byte for byte. Preserve the `{45, 47, 46}` type table,
+remainder-before-absolute random selection, scoped `i` and `id` locals, first
+matching live slave, pause writes and party-failure check. Only `.line`
+changes in the raw object; the following wander anchor stays at 1896.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

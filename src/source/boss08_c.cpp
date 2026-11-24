@@ -1323,63 +1323,69 @@ void ccBoss08_c::OnThinkTeraLaser()
     }
 }
 
+#line 1832
 void ccBoss08_c::OnThinkSlaveAttack()
 {
-    ccBoss08KillerEye* eye;
-    int bFind;
+    ccBoss08KillerEye* eye; int bFind;
     int slaveType;
-
     bFind = 0;
     slaveType = GetAttackSlave();
+
     switch (actProccess) {
     case 0:
+
         OnPauseSlave();
+
         if (GetSlaveAttackMode() == 1) {
+
+
             if (checkPartyAnnihilation() || compulsionGameOver) {
                 ExecPattern(2, -1, 0, 0);
             }
-            else {
+            else
+
                 actProccess++;
-            }
         }
         break;
     case 1:
+
         eye = m_killerEyeTbl;
+
         if (slaveType == -1) {
             int types[3] = { 45, 47, 46 };
-
             slaveType = types[abs(ccRand() % 3)];
         }
 
         for (int i = 0; i < 3; i++) {
             if (!eye->CheckExit()) {
                 int id = eye->base->id;
-
                 if (id == slaveType) {
                     eye->Attack();
                     bFind = 1;
                     break;
                 }
             }
-
             eye++;
         }
 
         if (bFind) {
             actProccess++;
-        }
-        else {
+        } else {
             OffPauseSlave();
             ChangeNextPattern();
-        }
-        break;
+        } break;
     case 2:
+
+
+
+
         if (GetSlaveAttackMode() == 1) {
             OffPauseSlave();
             ChangeNextPattern();
         }
         break;
     }
+
 }
 
 #line 1896
