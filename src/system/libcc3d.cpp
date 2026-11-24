@@ -2829,21 +2829,17 @@ void ccEffObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
     eff.SetRenderState(state, value);
 }
 
+#line 4666
 void ccEffObj::DrawNoAnm()
 {
-    if (pat != 0xFFFF) {
-        if (!parent) {
-            sceVu0CopyMatrix(lwMatrix, matrix);
-            matCalcSW = 0;
-        }
-        else {
-            _SetLWMatrix();
-        }
 
-        eff.Draw(lwMatrix[3], pat);
-    }
+    if (pat == 0xFFFF) { return; }
+
+    UpdateLWMatrix();
+    eff.Draw(lwMatrix[3], pat);
 }
 
+#line 4659
 int ccEffObj::Animate(int frame)
 {
     if (pat == 0xFFFF) {

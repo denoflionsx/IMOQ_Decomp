@@ -6135,6 +6135,16 @@ flag updates, kanji-array destruction and pointer-array deletion. All 35
 compiler-only functions and the function attributes remain exact, as do all
 five image hashes; raw changes are confined to debug sections.
 
+`ccEffObj::DrawNoAnm` uses the existing `UpdateLWMatrix()` API rather than
+expanding its parent test, matrix copy, flag reset and parented update. The
+inline call removes three extra source rows. A short inactive-pattern return
+lets the update, effect draw and closing brace occupy retail's final three
+lines. Together these forms reproduce the complete seven-row table at lines
+4667 through 4673. Preserve the inactive pattern, matrix behavior and existing
+positioned effect-draw API. All 158 compiler-only functions and the function
+attributes remain exact, as do all five image hashes. Raw changes are confined
+to debug sections and private literal numbers; the complete data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
