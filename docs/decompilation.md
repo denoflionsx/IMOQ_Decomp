@@ -5890,6 +5890,17 @@ All initial values, reset order and ownership checks remain unchanged. All 35
 compiler-only functions and the function attributes remain exact; raw changes
 are confined to debug sections.
 
+`ccBossEffCinemaFade::SetupSkillName` starts with a short null return and
+keeps each field-specific name assignment with its switch-arm `break`.
+Separate breaks add rows at `+0x68`, `+0x78`, `+0x88` and `+0x98`.
+Declare `ccsName` and `field` before the short guard on the same line, keeping
+both in function scope and their original order. The early return leaves the
+final name-pointer store immediately before the function's closing brace;
+these layouts and recorded gaps reproduce the complete 15-row table at lines
+4790 through 4815. Keep the four field overrides, fallback names, texture call
+and remaining store order. All 214 compiler-only functions and the function
+attributes remain exact; raw changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

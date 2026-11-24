@@ -3260,38 +3260,36 @@ ccBossEffCinemaFade::ccBossEffCinemaFade(CinemaDataSet* Data)
     m_cinemaName = 0;
 }
 
+#line 4789
 void ccBossEffCinemaFade::SetupSkillName(CINEMASKILLNAME_T* c)
 {
-    char* ccsName;
-    int field;
+    char* ccsName; int field; if (!c) return;
 
-    if (c) {
-        field = game->field;
-        switch (field) {
-        case 9:
-            ccsName = "x01";
-            break;
-        case 10:
-            ccsName = "x02";
-            break;
-        case 11:
-            ccsName = "x03";
-            break;
-        case 12:
-            ccsName = "x04";
-            break;
-        default:
-            ccsName = c->ccsName;
-            break;
-        }
 
-        m_name->SetTex(ccsName, c->texName, 1);
-        m_texTransparency = 0.0f;
-        m_drawNameFlag = 1;
-        m_cinemaName = c;
+
+    field = game->field;
+    switch (field) {
+    case 9: ccsName = "x01"; break;
+    case 10: ccsName = "x02"; break;
+    case 11: ccsName = "x03"; break;
+    case 12: ccsName = "x04"; break;
+    default:
+        ccsName = c->ccsName;
+        break;
     }
+
+    m_name->SetTex(ccsName, c->texName, 1);
+
+
+    m_texTransparency = 0.0f;
+
+
+    m_drawNameFlag = 1;
+
+    m_cinemaName = c;
 }
 
+#line 4821
 inline CINEMASKILLNAME_T* CinemaSkillName(int skillID)
 {
     CINEMASKILLNAME_T* name;
