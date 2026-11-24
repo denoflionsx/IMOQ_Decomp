@@ -5677,6 +5677,14 @@ gap before the flag reset. The complete 21-row table matches byte for byte
 at lines 173 through 200. All 13 compiler-only functions remain exact; only
 the raw object's line table changes.
 
+`ccAddRequestFileListEntry` puts the boss-file category copy, filename
+conversion and repeated category copy on line 1470. Separate conversion and
+second-copy lines add rows at `+0x104` and `+0x12C`. Keeping all three
+statements and restoring the recorded gaps reproduces the complete 31-row
+table at lines 1423 through 1494. Preserve both stores and the existing
+conversion helper. All 56 compiler-only functions remain exact; only the raw
+object's line table changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

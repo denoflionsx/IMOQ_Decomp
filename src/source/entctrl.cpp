@@ -654,6 +654,7 @@ static inline void ccGetNameCCS(char*& sp, char* dp)
     strcpy(dp, cname);
 }
 
+#line 1422
 void ccAddRequestFileListEntry()
 {
     ccEntry* ent;
@@ -661,28 +662,55 @@ void ccAddRequestFileListEntry()
     int bid;
     ccEntry* entB;
 
+
+
+
+
+
+
+
     for (i = 0; i < 0x12F; i++) {
         ent = &enemyTbl[i].entry;
         if (ent->exist) {
+
+
+
+
+
+
+
             ccFileList bossFileList = { 13, "EUGX.CCS" };
 
+
             bid = ccCheckMiddleBoss(i);
+
             if (bid >= 0) {
+
                 entB = &enemyTbl[bid].entry;
+
+
                 ent->anm = entB->anm;
                 *(ccEntryClutName*)ent->clut = *(ccEntryClutName*)entB->clut;
                 ent->fileList = entB->fileList;
             }
 
+
+
             ccAddFileListOne(&ent->fileList);
+
             if (bid >= 0) {
-                bossFileList.category = ent->fileList.category;
-                ccGetNameBossCCS(ent->fileList.name, bossFileList.name);
-                bossFileList.category = ent->fileList.category;
+
+
+
+
+                bossFileList.category = ent->fileList.category; ccGetNameBossCCS(ent->fileList.name, bossFileList.name); bossFileList.category = ent->fileList.category;
                 ccAddFileListOne(&bossFileList);
             }
         }
+
+
     }
+
 
     for (i = 0; i < 0x2D; i++) {
         ent = &gimmickTbl[i].entry;
@@ -690,6 +718,7 @@ void ccAddRequestFileListEntry()
             ccAddFileListOne(&ent->fileList);
         }
     }
+
 
     for (i = 0; i < 0xAF; i++) {
         ent = &npcTbl[i].entry;
