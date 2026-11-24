@@ -7098,6 +7098,15 @@ predicates, stop handling and virtual-call order. All 44 rows reproduce
 retail lines 824–928 byte for byte; code, data and relocations remain
 unchanged.
 
+`ccBoss02::Main` follows the verified boss08_b short exit-return
+layout, preserving its already-matched 47 row addresses while recovering
+the source-line spacing. Locals share the opening-brace row, and the
+stop-handling `else` shares its preceding brace. Keep the boss02 party-affect
+argument `0x7FFF`, menu predicates, Alpha stores and distinct animation/draw
+sequence. All rows reproduce retail lines 1005–1097 byte for byte; only
+`.line` changes in the raw object. Remove the obsolete intermediate line
+anchor before the existing `Affect` anchor at 1102.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
