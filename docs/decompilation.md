@@ -7132,8 +7132,7 @@ Keep `pn` on the opening-brace row to leave the next row for the switch.
 All 22 retail rows reproduce source lines 1214–1252 byte for byte. Preserve
 the target/death checks, inline eye scans, pause writes, stream-menu request,
 player locking and pattern transitions. Native sections and function records
-remain unchanged; the following entry-eye comment keeps its original line
-1281 through a forward anchor.
+remain unchanged.
 
 `ccBoss08KillerEye::OnThinkBodyPress` keeps each movement-vector clear and
 its X-component speed write on one row, as matched boss06/boss08_b direction
@@ -7244,6 +7243,19 @@ and variable-owned type subsequence counts each decrease by one; declaration
 mappings, definitions and exact-position counts remain unchanged. Replace
 the old comment anchor with 2449 before the comment; the reset handler stays
 anchored at 2544.
+
+`ccBoss08_c::OnThinkEntryEye` groups each eye/boss target-update pair,
+uses short angle-wrap and camera-reset guards, pairs the view-vector copy
+with its height write, and shares the frame-220 `else` brace. These remove
+nine extra rows. Keep `count` on the opening-brace row and case one's four
+locals on its own opening row, retaining their types, order and scope. All
+41 rows reproduce retail lines 1255–1340 byte for byte. Preserve frame-90
+and frame-220 behavior, all `GetOffsetPos` expansions, summon/effect calls,
+camera modes and player locking. Only debug sections change in the raw object.
+Type-entry and full-definition subsequences each gain one; exact-position
+counts for those and variable-owned types each lose one. Definitions and
+declaration mappings remain unchanged. Replace the old comment anchor with
+1253; the wave handler stays at 1342.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while

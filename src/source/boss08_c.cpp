@@ -841,13 +841,12 @@ void ccBoss08_c::OnThinkDataDrain()
     }
 }
 
-#line 1281
+#line 1253
 // Summons the killer eyes while the camera circles
 void ccBoss08_c::OnThinkEntryEye()
-{
-    int count;
-
+{ int count;
     count = actCount++;
+
     switch (actProccess) {
     case 0: {
         sceVu0FVECTOR cp;
@@ -855,71 +854,81 @@ void ccBoss08_c::OnThinkEntryEye()
         float d;
         sceVu0FVECTOR ep;
 
+
+
+
         LockPlayer(1);
-        EraseEyeTargets(this);
-        EraseCmndTarget();
+        EraseEyeTargets(this); EraseCmndTarget();
+
         dirc[2] = centerDirc;
+
+
+
+
+
         d = dirc[2] - 0.7853982f;
-        if (d < -3.1415927f) {
-            d += 6.2831855f;
-        }
-        else if (d > 3.1415927f) {
-            d -= 6.2831855f;
-        }
+        if (d < -3.1415927f) d += 6.2831855f;
+        else if (d > 3.1415927f) d -= 6.2831855f;
 
         sceVu0ApplyMatrix(vp, anm->lwMatrix, dmyEye->pos);
         GetOffsetPos(cp, vp, d, 1500.0f, -100.0f);
+
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
+
+
+
         sceVu0ApplyMatrix(ep, anm->lwMatrix, dmyEye->pos);
         ccBossEffGenerateEyeCreate(ep);
         EntryKiller(3);
+
         actCount = 0;
         actProccess++;
+
         break;
     }
-    case 1: {
-        sceVu0FVECTOR cp;
-        sceVu0FVECTOR vp;
-        float d;
-        sceVu0FVECTOR v;
-
+    case 1: { sceVu0FVECTOR cp; sceVu0FVECTOR vp; float d; sceVu0FVECTOR v;
         if (count >= 90) {
-            if (count == 90) {
-                d = dirc[2] - 0.5235988f;
-                if (d < -3.1415927f) {
-                    d += 6.2831855f;
-                }
 
-                sceVu0CopyVector(vp, pos);
-                vp[2] = 200.0f;
+            if (count == 90) {
+
+
+
+
+                d = dirc[2] - 0.5235988f;
+                if (d < -3.1415927f) d += 6.2831855f;
+
+
+                sceVu0CopyVector(vp, pos); vp[2] = 200.0f;
                 GetOffsetPos(cp, pos, d, 2000.0f, 50.0f);
                 bossCam->SetFreeCamPosView(cp, vp);
-            }
-            else if (count == 220) {
+
+            } else if (count == 220) {
                 actProccess++;
                 actCount = 0;
                 break;
             }
 
+
+
             sceVu0CopyVector(cp, bossCam->CamPos);
             ZERO_VECTOR(v);
             GetOffsetPos(v, v, dirc[2], 6.6666665f, 0.0f);
             sceVu0AddVector(cp, cp, v);
-            if (bossCam->ResetFlg == 5) {
-                sceVu0CopyVector(bossCam->CamPos, cp);
-            }
+            if (bossCam->ResetFlg == 5) sceVu0CopyVector(bossCam->CamPos, cp);
         }
         break;
     }
     case 2:
         UnlockPlayer();
-        EntryEyeTargets(this);
-        EntryCmndTarget();
+        EntryEyeTargets(this); EntryCmndTarget();
+
         bossCam->SetMode(6, 0.0f, 0, 0);
+
         ChangeNextPattern();
         break;
     }
+
 }
 
 #line 1342
