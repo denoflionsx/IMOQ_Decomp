@@ -2435,48 +2435,57 @@ void ccBoss08KillerEye::ChangeNextPattern()
 
 }
 
+#line 3156
 int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
-{
-    int index;
-    int pattern;
-    int af;
-    short an;
-
-    an = 0; // UNUSED: for DWARF
+{ int index; int pattern; int af; short an; an = 0; // UNUSED: for DWARF
     index = _index;
     pattern = _patTbl[index++];
-
     af = 1;
+
+
+
     moveSpd = 0.0f;
     ClearVector(moveVector);
+
+
     if (pattern == -1) {
         pattern = _patTbl[0];
         index = 1;
     }
 
+
     patNum = pattern;
+
     switch (pattern) {
     case 14: {
+
         int tbl[13] = { 196, 228, 260, 276, 200, 212, 232, 244, 264, 216, 236, 248, 268 };
+
+
         int num = 13;
 
         ccItemSkillRequest(this, targetChar, tbl[abs(ccRand() % num)], 0);
+
         break;
     }
     case 16:
         ccItemSkillRequest(this, master, 0x9A, 0);
         break;
     case 15: {
+
+
         int tbl[3] = { 157, 160, 161 };
         int num = 3;
 
         ccItemSkillCompel(this, targetChar, tbl[abs(ccRand() % num)], 0);
+
         break;
     }
     case 17:
         ChangeAction(4, 3, 4);
         break;
     default:
+
         index = ccBoss::ExecPatternIndex(_patTbl, _index);
         break;
     }
@@ -2484,6 +2493,7 @@ int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 
+#line 3205
 // Keeps close eyes inside the camera's view
 void ccBoss08KillerEye::OnThinkNeutral()
 {

@@ -7193,6 +7193,14 @@ retail lines 2157–2197 byte for byte. Preserve the action/process/count stores
 16-eye order loop, conditional animation lookup and epitaph update. Only
 `.line` changes in the raw object; the following `Slave` anchor stays at 2199.
 
+`ccBoss08KillerEye::ExecPatternIndex` keeps its four recorded locals
+and existing unused `an` initialization on the opening-brace row. All 26
+rows reproduce retail lines 3157–3211 byte for byte. Preserve both local
+skill tables and their separate `num` initializers, remainder-before-absolute
+random selection, request/compel distinction, case order and base fallback.
+Only `.line` changes in the raw object. The following neutral-handler comment
+retains its original line 3205 through a forward anchor.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
