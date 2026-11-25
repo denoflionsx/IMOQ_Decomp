@@ -1197,34 +1197,44 @@ void ccThStaffRollLine::DrawFix()
 
 }
 
+#line 1564
 void ccThStaffRollLine::Except()
 {
-    char* viewBuffer;
-    LINKELEMENT_T* link;
-    ccSRData* data;
-    int index;
-    int bytes;
-    int i;
-    char* orgnStrBuffer;
-    unsigned char* a;
-
-    viewBuffer = ViewBuffer();
+    char* viewBuffer; LINKELEMENT_T* link; ccSRData* data; int index, bytes, i; char* orgnStrBuffer; unsigned char* a; viewBuffer = ViewBuffer();
     link = LinkRoot();
+
+
+
+
+
+
     orgnStrBuffer = m_strBuild;
+
     while (link) {
         data = link->data;
+
+
         if (link->x > 0 && link->x < 42) {
+
+
             index = link->x / 12;
             bytes = strlen(data->str);
+
+
+
             if (index + bytes > 44) {
                 bytes = 44 - index;
             }
 
+
+
             for (i = index; i < index + bytes; i++) {
+
                 a = (unsigned char*)&orgnStrBuffer[i];
                 if (*a != ' ') {
                     viewBuffer[i] = ' ';
                 }
+
             }
         }
 

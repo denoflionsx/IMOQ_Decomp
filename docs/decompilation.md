@@ -7838,7 +7838,7 @@ The nineteen embedded line constructors, layer/frame APIs, line stride and
 positions, page counting, sampler and mask allocations, initial status/page,
 exit flag and integer timing calculations remain intact. All 24 owned
 `stfroll.cpp` tables now have exact row addresses and function attributes;
-15 tables are byte-exact. All 24 native functions match. Raw changes are
+16 tables are byte-exact. All 24 native functions match. Raw changes are
 confined to `.debug`, `.rel.debug` and `.line`. Type-entry and full-definition
 order subsequences each gain one match while their exact-position counts each
 lose one; all variable-owned and reference metrics remain unchanged.
@@ -7861,6 +7861,14 @@ Resource-table selection and loading, controller ownership, delete callback,
 BGM, initial delay, update-loop exit test and completion signaling remain
 intact; the following helper keeps its prior source anchor. All 24 native
 functions match, and only `.line` changes.
+
+`ccThStaffRollLine::Except` groups its locals with the initial `ViewBuffer`
+lookup, preserving declaration order and scopes, then restores the retail
+statement gaps. All 20 real rows at lines 1565–1606, the complete line table
+and function attributes now match retail exactly. The link-position test,
+index division, `strlen` call, 44-byte clamp, unsigned non-space test, view
+buffer masking and `LinkRoot`/`Next` APIs are preserved. All 24 native
+functions remain exact, and only `.line` changes.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while

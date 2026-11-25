@@ -147,11 +147,11 @@ exactly, retaining all 13 native matches in the unit.
 13 rows have exact source coordinates, and two remain one line late.
 
 All 24 owned `stfroll.cpp` line tables have exact row addresses, and all function
-attributes match. Fifteen tables are byte-exact, including the controller constructor,
+attributes match. Sixteen tables are byte-exact, including the controller constructor,
 `ChangePage`, `DrawBackShadow` and `ccThStaffRoll`.
 
-All row addresses agree in 3,875 of 4,397 line tables. Of those, 2,961 also
-reproduce every column and the spacing between source lines, and 2,939 match
+All row addresses agree in 3,875 of 4,397 line tables. Of those, 2,962 also
+reproduce every column and the spacing between source lines, and 2,940 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:
