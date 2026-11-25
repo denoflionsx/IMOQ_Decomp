@@ -7838,7 +7838,7 @@ The nineteen embedded line constructors, layer/frame APIs, line stride and
 positions, page counting, sampler and mask allocations, initial status/page,
 exit flag and integer timing calculations remain intact. All 24 owned
 `stfroll.cpp` tables now have exact row addresses and function attributes;
-22 tables are byte-exact. All 24 native functions match. Raw changes are
+23 tables are byte-exact. All 24 native functions match. Raw changes are
 confined to `.debug`, `.rel.debug` and `.line`. Type-entry and full-definition
 order subsequences each gain one match while their exact-position counts each
 lose one; all variable-owned and reference metrics remain unchanged.
@@ -7910,6 +7910,15 @@ The frame setup, count post-increment, axis clamps, fade/page transition,
 nineteen-line draw loops and background sprite APIs remain intact. Existing
 short clamp guards retain their verified row layout. All 24 native functions
 match, and only `.line` changes.
+
+`ccThStaffRollCtrl::_Random` groups its recorded locals in declaration
+order and restores the statement gaps, including the final closing row.
+All 55 real rows at lines 852–1024, the complete line table and function
+attributes now match retail exactly. Random-character filtering, unsigned
+format-marker checks, frame interpolation, nineteen-line draw loops,
+stop-rate timing, full-stop fallback and completion status remain intact.
+All 24 native functions match, and only `.line` changes. The unit's only
+remaining table difference is the two late `StopChar` source coordinates.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
@@ -8205,7 +8214,7 @@ guard. All 14 real rows at lines 1357–1383, the complete line table and
 function attributes now match retail exactly. The 0x210-byte allocation,
 both embedded kanji constructions, layer setters, character type 3 and
 list ordering remain intact. All 24 native functions match; only `.line`
-changes. Twenty-two of the unit's 24 owned tables are now byte-exact.
+changes. Twenty-three of the unit's 24 owned tables are now byte-exact.
 
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain

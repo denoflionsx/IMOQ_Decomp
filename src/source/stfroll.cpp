@@ -720,42 +720,42 @@ inline void SetRandomStr(char* buffer)
     }
 }
 
+#line 851
 void ccThStaffRollCtrl::_Random()
 {
-    ccThStaffRollLine* line;
-    int i;
-    char* lineBuffer;
-    float t;
-    float w;
-    float h;
-    float cx;
-    float cy;
-    float ax;
-    float ay;
-    int stopNum;
-    int allStop;
-
+    ccThStaffRollLine* line; int i; char* lineBuffer; float t, w, h, cx, cy, ax, ay; int stopNum, allStop;
     line = m_lineTbl;
+
     lineBuffer = LineBuffer();
     t = m_transparency;
+
+
+
+
+
+
+
+
     w = m_w; h = m_h;
     cx = m_cx; cy = m_cy;
     ax = m_ax; ay = m_ay;
+
     ax -= 5.0f / SR_RND_FADEIN_TIME;
     ay -= 5.0f / SR_RND_FADEIN_TIME;
     if (ax < 1.0f) { ax = 1.0f; }
-
     if (ay < 1.0f) { ay = 1.0f; }
-
     m_ax = ax;
     m_ay = ay;
+
+
     t += 1.0f / SR_RND_FADEIN_TIME;
     if (!(t <= 1.0f)) {
         t = 1.0f;
     }
-
     m_transparency = t;
+
     m_layer->SetFrame(0.0f, 0.0f, w, h, cx, cy, ax, ay);
+
     for (i = 0; i < 19; i++) {
         SetRandomStr(lineBuffer);
         lineBuffer[44] = 0;
@@ -764,41 +764,136 @@ void ccThStaffRollCtrl::_Random()
         line++;
     }
 
+
     stopNum = m_stopNumRate;
     allStop = 1;
+
     if (m_stopTimeRate == m_count - m_prevCount) {
         m_prevCount = m_count;
+
         line = m_lineTbl;
         for (i = 0; i < 19; i++) {
             if (line->IsAllStop() == 0) {
                 allStop = 0;
+
                 line->StopChar(stopNum);
             }
-
             line++;
         }
     } else if (m_count + m_stopTimeRate > SR_RND_FADEIN_TIME) {
         line = m_lineTbl;
         for (i = 0; i < 19; i++) {
             if (line->IsAllStop() == 0) {
+
                 line->StopChar(44);
             }
-
             line++;
         }
 
         allStop = 1;
     }
-
     m_count++;
+
+
     if (allStop && t == 1.0f) {
         ChangeStatus(1);
+
+
         line = m_lineTbl;
         for (i = 0; i < 19; i++) {
             line->Except();
             line++;
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 1026
