@@ -5,6 +5,7 @@
 #include "libvu0.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
+#include "include_asm.h"
 
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
@@ -250,17 +251,8 @@ int FIELD::CheckMount(int x, int y, int x2, int y2)
     return 0;
 }
 
-void FIELD::Flat(int x, int y, int w, int h)
-{
-    int i;
-    int j;
-
-    for (j = y * 2; j < h + y * 2; j++) {
-        for (i = x * 2; i < w + x * 2; i++) {
-            SetHeight(i, j, 0.0f);
-        }
-    }
-}
+#line 413
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/field", Flat__5FIELDFiiii);
 
 void FIELD::Hide(int x, int y, int w, int h)
 {
