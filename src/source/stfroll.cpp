@@ -542,24 +542,25 @@ void ccThStaffRollCtrl::ChangeStatus(int s)
     m_proccess = 0;
 }
 
+#line 730
 void ccThStaffRollCtrl::ChangePage(int n)
 {
-    int pn;
-    ccSRDataGrp* grp;
-    char* bgName;
-
+    int pn; ccSRDataGrp* grp; char* bgName;
     m_scale = 0.0f;
     m_rot = 0.0f;
     m_abgr = 0xC0808080;
+
+
     m_w = 512.0f;
     m_h = 384.0f;
     m_cx = 256.0f;
     m_cy = 192.0f;
-    if (n == 0 || n == (pn = m_pageNum - 1)) {
+
+
+    if (n == 0 || n == m_pageNum - 1) {
         m_ax = 1.0f;
         m_ay = 1.0f;
-    }
-    else {
+    } else {
         m_ax = 5.0f;
         m_ay = 5.0f;
     }
@@ -567,23 +568,41 @@ void ccThStaffRollCtrl::ChangePage(int n)
     m_layer->SetFrame(0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
     m_layer->view->SetLayerCenter(m_cx, m_cy);
     m_transparency = 0.0f;
-    if (m_pageNum <= n) {
+
+    pn = PageNum();
+
+    if (pn <= n) {
+
+
+
         m_exit = 1;
         return;
     }
-
     grp = g_srDataGrp;
+
+
+
     bgName = grp[n].bgName;
+
+
+
+
+
+
     m_maskBG->SetTex(CcsName(), bgName, 1);
     m_bgTransparency = 0.0f;
+
     m_pageIndex = n;
+
+
     if (grp[n].data) {
+
         ChangeStatus(0);
+
         BuildPage(n);
-    }
-    else {
+
+    } else
         ChangeStatus(3);
-    }
 }
 
 #line 792

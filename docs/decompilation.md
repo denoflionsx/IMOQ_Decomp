@@ -7812,6 +7812,22 @@ anchor. All 24 native functions and function attributes remain exact. Raw
 changes are confined to `.debug`, `.rel.debug` and `.line`; source-line
 recovery remains partial.
 
+`ccThStaffRollCtrl::ChangePage` uses the recorded `pn` local for the later
+page-count check: `pn = PageNum()` precedes `if (pn <= n)`. This recovers
+the separate load and comparison rows at +0xd8 and +0xdc. The earlier
+short-circuit last-page test compares `m_pageNum - 1` directly; assigning
+that result or its input to the same local changes the subtraction
+register and fails native matching. Grouped declarations, cuddled
+alternatives and the unbraced final status arm fit the retail statement
+gaps. All 31 real rows at lines 731–790, the complete line table and
+function attributes now match retail exactly. Frame setup, scale and alpha
+initialization, exit handling, background lookup, page index, `ChangeStatus`
+and `BuildPage` APIs and local names, types and scopes remain intact.
+All 24 native functions match; raw changes are confined to `.debug`,
+`.rel.debug` and `.line`. Type-entry and full-definition exact-position counts
+each gain one; all other type-order, variable-owned and reference metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
