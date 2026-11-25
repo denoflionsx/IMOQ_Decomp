@@ -4151,12 +4151,16 @@ assignment preserves the stores but omits the current-HP store's row.
 All 26 compiler-only functions remain exact, and only debug sections change.
 Other debug comparison metrics remain unchanged.
 
-`ccBoss03LaserShock::Draw` reproduces all 37 retail row addresses with
-the postincremented count test enclosing a separate modulo-three guard.
-The combined condition omits the row at the index load. The effect-speed
-local remains inside the modulo guard, and the counter reset remains after
-the smoke call. Only the raw line-table section changes. All 75 compiler-only
-functions remain exact, and other debug comparison metrics remain unchanged.
+`ccBoss03LaserShock::Draw` keeps the postincremented count test enclosing
+a separate modulo-three guard. The combined condition omits the row at the
+index load. Group `sp`, `ep`, `lp` and then `spd`, `rot` in their original
+declaration order and restore recorded gaps to reproduce all thirty-six real
+rows at lines 4995–5067 and the complete retail line table byte for byte.
+The effect-speed local remains inside the modulo guard, and the counter reset
+remains after the smoke call. Preserve world-position and effect APIs,
+collision test, transparency clamp and particle order. All 75 compiler-only
+functions and the function attributes remain exact; only the raw `.line`
+section changes.
 
 `ccBoss03LeafExplode::Init` reproduces all 10 retail row addresses with
 separate base-alpha and alpha assignments to `0.8f`, in retail store order.

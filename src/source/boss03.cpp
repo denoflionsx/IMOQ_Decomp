@@ -3730,24 +3730,25 @@ inline void ccBoss03LaserShock::SetDirc(float* d)
     sceVu0CopyVector(dirc, d);
 }
 
+#line 4994
 float ccBoss03LaserShock::Draw()
 {
-    sceVu0FVECTOR sp;
-    sceVu0FVECTOR ep;
-    sceVu0FVECTOR lp;
+    sceVu0FVECTOR sp, ep, lp;
     int bdraw = 0;
     sceVu0FMATRIX mat;
-    sceVu0FVECTOR spd;
-    sceVu0FVECTOR rot;
-
+    sceVu0FVECTOR spd, rot;
     obj->GetWorldPos(sp);
     leaf->GetWorldPos(lp);
+
     sceVu0CopyVector(ep, sp);
     ep[2] -= 2000.0f;
+
     sceVu0SubVector(ep, ep, sp);
     sceVu0RotMatrix(mat, leaf->matrix, dirc);
     sceVu0ApplyMatrix(ep, mat, ep);
     sceVu0AddVector(ep, ep, sp);
+
+
     if (ccHitCheckLM(sp, ep, 0x20000000) != -1.0f) {
         transparency -= 0.01f;
         if (transparency < 0.0f) {
@@ -3760,8 +3761,14 @@ float ccBoss03LaserShock::Draw()
         eff->SetTransMatrix(ep);
         eff->UpdateLWMatrix();
         eff->eff.Draw(eff->lwMatrix[3], 0);
+
+
+
+
         if (m_actCount++ == 5) {
             if (m_index % 3 == 0) {
+
+
                 float v = 45.0f;
 
                 ZERO_VECTOR(rot);
@@ -3770,15 +3777,32 @@ float ccBoss03LaserShock::Draw()
                 ccParticleExplode(ep, spd, 5.0f, 1);
                 spd[2] = 15.0f;
                 ccParticleExplode(ep, spd, 5.0f, 1);
+
+
                 rot[0] = DEG2RAD(-0x4000);
                 rot[2] = ccRandF(3.1415927f);
                 effSmokeRock(ep, rot, v, 2, 2, -1);
+
+
+
                 m_actCount = 0;
             }
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
     m_bDraw = bdraw;
+
     return bdraw;
 }
 
