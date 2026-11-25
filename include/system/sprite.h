@@ -120,6 +120,14 @@ public:
         cy *= s;
     }
 
+    void Scale(float x, float y)
+    {
+        sx *= x;
+        sy *= y;
+        cx *= x;
+        cy *= y;
+    }
+
     void SetPos(float x, float y)
     {
         dx = x;

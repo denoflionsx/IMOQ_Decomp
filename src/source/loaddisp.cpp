@@ -284,27 +284,33 @@ void ccLoadDisp::allDisp(int sw)
         serverDisp();
         break;
     case 1:
-        if (ccGetStreamCode() != 0x6B) {
+        if (ccGetStreamCode() != 0x71) {
             fieldDisp();
             serverDisp();
         }
         break;
     }
 
-    if (loadType < 2 && ccGetStreamCode() != 0x6B) {
+
+
+
+
+    if (loadType < 2 && ccGetStreamCode() != 0x71) {
         wakuMask->SetTexPos(0, 0, 1);
         wakuMask->SetDrawSize(256.0f, 128.0f);
         wakuMask->SetTexelSize(0x100, 0x80);
-        wakuMask->SetPos(56.0f, 128.0f);
-        wakuMask->SetCenter(0.0f, 0.0f);
+        wakuMask->SetPos(256.0f, 192.0f);
+        wakuMask->SetCenter(-200.0f, -64.0f);
+        wakuMask->Scale(1.2f, 1.0f);
         wakuMask->SetAlpha(alpha);
         wakuMask->MakePacket(0, 1);
 
         wakuMask->SetTexPos(0, 0x80, 1);
         wakuMask->SetDrawSize(144.0f, 128.0f);
         wakuMask->SetTexelSize(0x90, 0x80);
-        wakuMask->SetPos(312.0f, 128.0f);
-        wakuMask->SetCenter(0.0f, 0.0f);
+        wakuMask->SetPos(256.0f, 192.0f);
+        wakuMask->SetCenter(56.0f, -64.0f);
+        wakuMask->Scale(1.2f, 1.0f);
         wakuMask->SetAlpha(alpha);
         wakuMask->MakePacket(0, 1);
 
@@ -352,6 +358,7 @@ void ccLoadDisp::serverDisp()
         kanji[4]->SetColor(6);
         break;
     case 4:
+    case 5:
         kanji[3]->SetColor(5);
         kanji[4]->SetColor(5);
         break;
@@ -383,7 +390,7 @@ void ccLoadDispTh(void* data)
     while (ccSnd->gameStart == 0) {
         ccBreathThread(1);
         ld->allDisp(0);
-        if (ccGetStreamCode() != 0x6B) {
+        if (ccGetStreamCode() != 0x71) {
             ld->DrawBack();
         }
     }
