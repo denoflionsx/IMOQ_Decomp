@@ -7570,6 +7570,14 @@ byte. Preserve particle construction, texture mode, vector APIs and the
 three shared-row ring-parameter stores. Native code and function attributes
 remain exact; raw object changes are confined to debug sections.
 
+`ccBoss03::Slave` groups `i`, `slv` and `sn` on the opening-brace row without
+changing their order or scope. Consecutive loop and call rows reproduce all
+twelve real rows at lines 1888–1901 and the complete retail line table byte
+for byte. Preserve the four slave groups, per-group count reloads, `0x29810`
+leaf stride and virtual exit/draw/main calls. The following pattern dispatcher
+keeps its prior file-scope line anchor. Native code and function attributes
+remain exact; only the compiler object's `.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

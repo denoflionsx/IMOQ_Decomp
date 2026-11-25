@@ -990,21 +990,16 @@ void ccBoss03::Think()
 
 }
 
+#line 1887
 void ccBoss03::Slave()
-{
-    int i;
-    ccBoss03Leaf* slv;
-    int sn;
-
+{ int i; ccBoss03Leaf* slv; int sn;
     for (i = 0; i < 4; i++) {
         if (slaveNum[i] != 0) {
             slv = (ccBoss03Leaf*)slaveCtrl[i];
-
             for (sn = 0; sn < slaveNum[i]; sn++) {
                 if (!slv->CheckExit()) {
                     slv->OnDraw();
                 }
-
                 slv->Main();
                 slv++;
             }
@@ -1012,6 +1007,7 @@ void ccBoss03::Slave()
     }
 }
 
+#line 1905
 int ccBoss03::ExecPatternIndex(int* tbl, int _index)
 {
     int index;
