@@ -10123,11 +10123,14 @@ change.
 All 40 retail row addresses match, preserving animation allocations, random-call
 order and type-dependent initialization. Relative source-line spacing still
 differs; native sections remain unchanged.
-`ccBoss03::_GetLeafIndex` keeps the short-name return with its length guard.
-All 47 retail row addresses match, preserving tag dispatch, the existing
-provisional tag branch and suffix-to-slot mapping. Relative source-line spacing
-still differs; native sections remain unchanged. The type-entry and
-full-definition subsequences each gain one entry.
+`ccBoss03::_GetLeafIndex` keeps the short-name return with its length guard
+and writes each suffix return as an unbraced two-line guard. Keep the existing
+`0xB00` assignment's `FAKEMATCH` label on that assignment's row. Recorded gaps
+reproduce all forty-six real rows at lines 2160–2225 and the complete retail
+line table byte for byte, preserving tag dispatch, the provisional branch and
+suffix-to-slot mapping. Replace the comment's forward 2067 anchor with 2158.
+Native code and function attributes remain exact; only the compiler object's
+`.line` section changes.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

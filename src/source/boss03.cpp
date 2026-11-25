@@ -1258,7 +1258,7 @@ void ccBoss03::SetupLeafObjPtr()
     }
 }
 
-#line 2067
+#line 2158
 // Leaf names end in "af" or two digits; returns its slot
 int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
 {
@@ -1266,7 +1266,6 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
     char* c;
     int len;
     ccChunkIndex* index;
-
     switch (tbl->ccstag) {
     case 0x900:
         index = ((ccClump*)tbl->adrs)->index;
@@ -1281,8 +1280,7 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
         index = ((ccMaterial*)tbl->adrs)->chunk->index;
         break;
     case 0xB00:
-        // FAKEMATCH
-        name = 0;
+        name = 0; // FAKEMATCH
         break;
     case 0xE00:
         index = ((ccEffObj*)tbl->adrs)->index;
@@ -1295,58 +1293,37 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
         break;
     }
 
+
     name = index->name;
     len = strlen(name);
     if (len < 2) { return -1; }
-
     c = name + (len - 2);
-    if (c[0] == 'a' && c[1] == 'f') {
+
+
+    if (c[0] == 'a' && c[1] == 'f')
         return 0;
-    }
-
-    if (c[0] == '0' && c[1] == '1') {
+    if (c[0] == '0' && c[1] == '1')
         return 1;
-    }
-
-    if (c[0] == '0' && c[1] == '2') {
+    if (c[0] == '0' && c[1] == '2')
         return 2;
-    }
-
-    if (c[0] == '0' && c[1] == '3') {
+    if (c[0] == '0' && c[1] == '3')
         return 3;
-    }
-
-    if (c[0] == '0' && c[1] == '4') {
+    if (c[0] == '0' && c[1] == '4')
         return 4;
-    }
-
-    if (c[0] == '0' && c[1] == '5') {
+    if (c[0] == '0' && c[1] == '5')
         return 5;
-    }
-
-    if (c[0] == '0' && c[1] == '6') {
+    if (c[0] == '0' && c[1] == '6')
         return 6;
-    }
-
-    if (c[0] == '0' && c[1] == '7') {
+    if (c[0] == '0' && c[1] == '7')
         return 7;
-    }
-
-    if (c[0] == '0' && c[1] == '8') {
+    if (c[0] == '0' && c[1] == '8')
         return 8;
-    }
-
-    if (c[0] == '0' && c[1] == '9') {
+    if (c[0] == '0' && c[1] == '9')
         return 9;
-    }
-
-    if (c[0] == '1' && c[1] == '0') {
+    if (c[0] == '1' && c[1] == '0')
         return 10;
-    }
-
-    if (c[0] == '1' && c[1] == '1') {
+    if (c[0] == '1' && c[1] == '1')
         return 11;
-    }
 
     return -1;
 }
