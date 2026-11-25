@@ -3598,23 +3598,29 @@ void ccBoss03LeafExplode::Init()
     m_stExp.alpha = 1.0f;
 }
 
+#line 4894
 int ccBoss03LeafExplode::Draw()
 {
     sceVu0FMATRIX mat;
     sceVu0FVECTOR vec;
 
-    m_stEff.scale += m_stEff.scaleSpd;
-    if (m_stEff.scale >= m_stEff.scaleMax) {
-        m_stEff.alpha += m_stEff.alphaSpd;
-    }
 
+
+
+
+    m_stEff.scale += m_stEff.scaleSpd;
+    if (m_stEff.scale >= m_stEff.scaleMax)
+        m_stEff.alpha += m_stEff.alphaSpd;
     if (!(m_stEff.alpha <= 1.0f)) m_stEff.alpha = 1.0f;
     else if (m_stEff.alpha < 0.0f) m_stEff.alpha = 0.0f;
 
+
     sceVu0UnitMatrix(mat);
+
     sceVu0CopyVector(vec, pos);
     vec[2] += 100.0f;
     mat[0][0] = mat[1][1] = mat[2][2] = m_stEff.scale;
+
     m_eff->eff.transparency = m_stEff.alpha;
     m_eff->eff.scaleX = m_stEff.scale;
     m_eff->eff.scaleY = m_stEff.scale;
@@ -3622,11 +3628,10 @@ int ccBoss03LeafExplode::Draw()
     m_eff->UpdateLWMatrix();
     m_eff->eff.Draw(m_eff->lwMatrix[3], 0);
 
-    m_stExp.scale += m_stExp.scaleSpd;
-    if (m_stExp.scale >= m_stExp.scaleMax) {
-        m_stExp.alpha += m_stExp.alphaSpd;
-    }
 
+    m_stExp.scale += m_stExp.scaleSpd;
+    if (m_stExp.scale >= m_stExp.scaleMax)
+        m_stExp.alpha += m_stExp.alphaSpd;
     if (!(m_stExp.alpha <= 1.0f)) m_stExp.alpha = 1.0f;
     else if (m_stExp.alpha < 0.0f) m_stExp.alpha = 0.0f;
 
@@ -3636,7 +3641,9 @@ int ccBoss03LeafExplode::Draw()
     SetFrameMatrix(m_exp, mat);
     SetFrameTransparency(m_exp, m_stExp.alpha);
     m_exp->Draw(1.0f);
+
     return m_stExp.alpha ? 0 : 1;
+
 }
 
 #line 4941

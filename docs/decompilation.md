@@ -9471,8 +9471,13 @@ after-image start scales in one chain and the end scales on one line (row at +0x
 at +0x614 through +0x624). All 39 retail row addresses match.
 `ccBoss03LeafExplode::Draw` keeps both alpha clamps' actions on their guard lines (no rows
 at +0x70, +0x74, +0x94, +0x1d8, +0x1dc or +0x1fc) and returns `m_stExp.alpha ? 0 : 1`,
-since retail has no rows at either result (+0x2d0 and +0x2dc). All 30 retail row
-addresses match.
+since retail has no rows at either result (+0x2d0 and +0x2dc). Leave both
+single alpha-increment statements under unbraced scale guards and restore
+recorded gaps to reproduce all twenty-nine real rows at lines 4895–4939 and
+the complete retail line table byte for byte. Preserve matrix/vector and
+effect/clump APIs, transparency stores and float truth semantics. Native
+code and function attributes remain exact; only the compiler object's `.line`
+section changes.
 `ccBoss03Leaf::Order` plays an exploding leaf's two sound cues through the file-local
 `PlayLeafBurstSound` inline (the name is ours), since retail has no row at the second cue
 (+0x358). It sets the fade-out transparency and speed in place rather than through the
