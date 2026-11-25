@@ -1058,6 +1058,12 @@ void ccBoss::DrawAfterImages()
     }
 }
 
+void ccBoss::SetPreDrawCBAfterImage(ccPreDrawCB cb)
+{
+    m_aiMngr.m_setPreDrawCB = cb;
+}
+
+#line 2411
 void ccBoss::SetBlendTypeAfterImage(unsigned char t)
 {
     m_aiMngr.blendType = t;
