@@ -2901,21 +2901,26 @@ void ccBoss03Leaf::Think()
 
 }
 
+#line 4399
 void ccBoss03Leaf::DeadEffect()
 {
+
+    ccSeOn3DNote(0x68, pos, 0x24);
     ccParticleGenerator* gp;
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
     sceVu0FVECTOR param;
     sceVu0FVECTOR p;
 
-    ccSeOn3DNote(0x68, pos, 0x24);
     gen = g_leafDeadGen;
     ff = g_leafDeadFF;
     gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
     sceVu0CopyVector(gp->pos, pos);
     gp->pTexMod = 0x6C;
     startParticleGenerator(gp);
+
+
+
     ZERO_VECTOR(param);
     param[0] = 0.5f; param[1] = 1.0f; param[3] = 40.0f;
     sceVu0CopyVector(p, pos);

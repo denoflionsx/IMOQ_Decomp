@@ -7561,6 +7561,15 @@ byte for byte. Preserve the qualified base action call, short parameters,
 chunk lookup and animation API. Native code and function attributes remain
 exact; only the compiler object's `.line` section changes.
 
+`ccBoss03Leaf::DeadEffect` places its five locals after the opening sound
+call, retaining their declaration order and function scope. The seven-line
+gap before the generator setup accommodates those declarations; gaps before
+the ring parameters restore the remaining source rows. All fourteen real
+rows at lines 4400–4423 reproduce the complete retail line table byte for
+byte. Preserve particle construction, texture mode, vector APIs and the
+three shared-row ring-parameter stores. Native code and function attributes
+remain exact; raw object changes are confined to debug sections.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
