@@ -82,6 +82,13 @@ static void ccThDtMenuDeleteInstant(void* p)
 
 static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
 
+// Mutation: scePadGetState's result; 0 is a disconnected pad
+static inline int PadConnected(ccPad* pad)
+{
+    int ret = pad->status == 0 ? 0 : 1;
+    return ret;
+}
+
 ccDtMenu::ccDtMenu()
 {
     int i;
@@ -104,10 +111,12 @@ ccDtMenu::ccDtMenu()
         ccLayer* layer = menuLayer;
         float origin = 0.0f;
         float width = 512.0f;
+        float height = 384.0f;
         float centerX = 256.0f;
+        float centerY = 192.0f;
         float scaleX = 1.0f;
 
-        layer->SetFrame(origin, origin, width, 384.0f, centerX, 192.0f, scaleX, 0.85714287f);
+        layer->SetFrame(origin, origin, width, height, centerX, centerY, scaleX, 0.85714287f);
     }
 
     ccInitMenuWindow(menuLayer);
@@ -990,7 +999,7 @@ void ccDtMenu::ControllerMenuDisp()
     switch (saveData->camType) {
     case 0:
     case 1:
-        settingKanji[2]->SetPos(46.0f + x, y);
+        settingKanji[2]->SetPos(52.0f + x, y);
         settingKanji[2]->MakePacket(2, 1);
         break;
     case 2:
@@ -1700,7 +1709,7 @@ void ccDtMenu::FadeMenu()
         break;
     case 1:
         if (externFlag) {
-            menuFade->ContinueFade(fade, 6, 0);
+            menuFade->ContinueFade(fade, 10, 0);
             proccess++;
         }
         break;
@@ -2016,18 +2025,27 @@ void ccDtMenu::SaveMenu()
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
+                if (!game->pauseFlag && !PadConnected(&ccSys->pad[0])) {
+                    waitCount = 0;
+                }
             }
         }
         else if (code == 0x26) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
+                if (!game->pauseFlag && !PadConnected(&ccSys->pad[0])) {
+                    waitCount = 0;
+                }
             }
         }
         else if (code == 0x22) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
+                if (!game->pauseFlag && !PadConnected(&ccSys->pad[0])) {
+                    waitCount = 0;
+                }
             }
         }
 
