@@ -256,6 +256,14 @@ public:
     void ItemBoxMenuT();
     void TransFieldMenu();
     void AreaInfoMenu();
+    // Mutation: Grunty race entry and records, the item registry and its NPC
+    void GusoRaceMenu();
+    void GusoRaceMenuDisp();
+    void GusoRecordMenu();
+    void GusoRecordMenuDisp();
+    void RegistNpcMenu();
+    void RegistMenu();
+    void RegistMenuDisp();
 
     void BackMenu();
 

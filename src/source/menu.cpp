@@ -1027,7 +1027,144 @@ void ccMenuCtrl::SetPanelBure(int id, short bure)
 
 // Menus with their own display routine
 #line 2528
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ExceptionDisp__10ccMenuCtrlFv);
+void ccMenuCtrl::ExceptionDisp()
+{
+    switch (menu) {
+    case 3:
+        ChatMenuDisp();
+        break;
+    case 72:
+        SkillMenuDisp();
+        break;
+    case 4:
+        SkillMenuDisp();
+        break;
+    case 5:
+        ItemMenuDisp();
+        break;
+    case 6:
+        ImportantItemMenuDisp();
+        break;
+    case 7:
+        ThrowItemMenuDisp();
+        break;
+    case 30:
+        ItemMenuDisp();
+        break;
+    case 31:
+        ItemStatusMenuDisp();
+        break;
+    case 8:
+        StatusMenuDisp();
+        break;
+    case 63:
+        EquipmentMenuDisp();
+        break;
+    case 64:
+        EquipStatusMenuDisp();
+        break;
+    case 15:
+        ScreenMenuDisp();
+        break;
+    case 13:
+        ControllerMenuDisp();
+        break;
+    case 14:
+        VibrationMenuDisp();
+        break;
+    case 18:
+        DataDrainDemoMenuDisp();
+        break;
+    case 19:
+        VoiceMenuDisp();
+        break;
+    case 20:
+        StrwinMenuDisp();
+        break;
+    case 16:
+        SoundMenuDisp();
+        break;
+    case 48:
+    case 49:
+        TradeMenuDisp();
+        break;
+    case 50:
+        PresentMenuDisp();
+        break;
+    case 51:
+        SellMenuDisp();
+        break;
+    case 52:
+        BuyMenuDisp();
+        break;
+    case 53:
+        RecordMenuDisp();
+        break;
+    case 54:
+        ItemDepositMenuDisp();
+        break;
+    case 55:
+        ItemDrawMenuDisp();
+        break;
+    case 41:
+        FountainMenuDisp2();
+        break;
+    case 42:
+        FountainMenuDisp3();
+        break;
+    case 56:
+        BreedingMenuDisp();
+        break;
+    case 46:
+        InuMenuDisp();
+        break;
+    case 57:
+        GtNewMenuDisp();
+        break;
+    case 58:
+        GtNewMenuDisp();
+        break;
+    case 59:
+        GtListMenuDisp();
+        break;
+    case 60:
+        GtRecordMenuDisp();
+        break;
+    case 61:
+        GtTownMenuDisp();
+        break;
+    case 62:
+        GtHackMenuDisp();
+        break;
+    case 68:
+        PartyInMenuDisp();
+        break;
+    case 77:
+        PartyInMenuDisp();
+        break;
+    case 79:
+        GtNewMenuDisp();
+        break;
+    case 81:
+        SkillMenuDisp();
+        break;
+    case 83:
+        ChatMenuDisp();
+        break;
+    case 87:
+        GtNewMenuDisp();
+        break;
+    case 88:
+        GusoRaceMenuDisp();
+        break;
+    case 89:
+        GusoRecordMenuDisp();
+        break;
+    case 91:
+        RegistMenuDisp();
+        break;
+    }
+}
 
 // Five icons per row, growing upwards
 void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
@@ -2894,7 +3031,353 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
     saveData->AddItem(sid, ca, id, num);
 }
 // Owns ccMenu; opens requested menus and draws each frame
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThMenu__FPv);
+void ccThMenu(void* data)
+{ ccTscb* tsmMenu; ccPlayer* pl; int n;
+    tsmMenu = static_cast<ccTscb*>(data);
+    tsmMenu->name = "MENU";
+    tsmMenu->mask |= 2;
+
+
+    ccMenu = new ccMenuCtrl();
+    SetDeleteFunc(tsmMenu, ccThMenuDelete, ccMenu);
+    SetInstantFunc(tsmMenu, ccThMenuDeleteInstant, ccMenu);
+    do {
+
+
+        tsmMenu->Breath(1);
+        pl = static_cast<ccPlayer*>(ccPartyManager.memberChar[0]); } while (!pl);
+    for (;;) {
+
+
+        tsmMenu->Breath(1);
+
+
+
+        n = ccMenu->openReqNum; if (n >= 0) {
+            if (n & 0x1000) {
+                ccMenu->OpenMenuNWD(n & 0xFFF);
+            } else {
+                ccMenu->OpenMenu(n);
+            }
+        }
+
+        n = ccMenu->CheckMenuType();
+        if (n == 92) {
+
+            ApplyMenuChange(ccMenu, 1);
+        }
+
+
+
+
+        switch (ccMenu->CheckMenuType()) {
+        case -1:
+        case 92:
+            break;
+        case 0:
+        case 1:
+
+
+
+        case 2:
+            ccMenu->SystemMenu();
+            break;
+        case 3:
+            ccMenu->ChatMenu();
+            break;
+        case 4:
+            ccMenu->SkillMenu();
+            break;
+        case 5:
+            ccMenu->ItemMenu();
+            break;
+        case 6:
+            ccMenu->ImportantItemMenu();
+            break;
+        case 7:
+            ccMenu->ThrowItemMenu();
+            break;
+        case 31:
+            ccMenu->ItemStatusMenu();
+            break;
+        case 8:
+
+
+            ccMenu->StatusMenu();
+            break;
+        case 9:
+            ccMenu->PartyMenu();
+            break;
+        case 10:
+            ccMenu->GateoutMenu();
+            break;
+        case 11:
+            ccMenu->LogoutMenu();
+            break;
+        case 12:
+            ccMenu->SystemMenu();
+            break;
+        case 13:
+
+
+            ccMenu->ControllerMenu();
+            break;
+        case 14:
+            ccMenu->VibrationMenu();
+            break;
+        case 15:
+            ccMenu->ScreenMenu();
+            break;
+        case 16:
+            ccMenu->SoundMenu();
+            break;
+        case 17:
+            ccMenu->ResetMenu();
+            break;
+        case 18:
+            ccMenu->DataDrainDemoMenu();
+            break;
+        case 19:
+            ccMenu->VoiceMenu();
+            break;
+        case 20:
+            ccMenu->StrwinMenu();
+            break;
+        case 21:
+
+
+            ccMenu->SpcMenu();
+            break;
+        case 22:
+            ccMenu->PcMenu();
+            break;
+        case 23:
+            ccMenu->NpcMenu();
+            break;
+        case 24:
+            ccMenu->VenderMenu();
+            break;
+        case 25:
+            ccMenu->RecorderMenu();
+            break;
+        case 26:
+            ccMenu->FairyshopMenu();
+            break;
+        case 27:
+            ccMenu->BreederMenu();
+            break;
+        case 28:
+            ccMenu->GateMenu();
+            break;
+        case 29:
+            ccMenu->GetItemMenu();
+            break;
+        case 30:
+            ccMenu->ReplaceItemMenu();
+            break;
+        case 32:
+            ccMenu->ItemBoxMenu();
+            break;
+        case 33:
+            ccMenu->TrapBoxMenu();
+            break;
+        case 34:
+            ccMenu->ItemObjMenu();
+            break;
+        case 35:
+            ccMenu->TrapObjMenu();
+            break;
+        case 36:
+            ccMenu->SymbolMenu();
+            break;
+        case 37:
+            ccMenu->VirusMenu();
+            break;
+        case 38:
+            ccMenu->ItemIdolMenu();
+            break;
+        case 39:
+            ccMenu->TimeIdolMenu();
+            break;
+        case 40:
+            ccMenu->FountainMenu();
+            break;
+        case 41:
+            ccMenu->FountainMenu2();
+            break;
+        case 42:
+            ccMenu->FountainMenu3();
+            break;
+        case 43:
+            ccMenu->FoodMenu();
+            break;
+        case 44:
+            ccMenu->NorainuMenu();
+            break;
+        case 45:
+            ccMenu->OtonainuMenu();
+            break;
+        case 46:
+            ccMenu->InuMenu();
+            break;
+        case 47:
+
+
+            ccMenu->TalkMenu();
+            break;
+        case 48:
+            ccMenu->TradeMenu();
+            break;
+        case 49:
+            ccMenu->TradeSubMenu();
+            break;
+        case 50:
+            ccMenu->PresentMenu();
+            break;
+        case 51:
+            ccMenu->SellMenu();
+            break;
+        case 52:
+            ccMenu->BuyMenu();
+            break;
+        case 53:
+            ccMenu->RecordMenu();
+            break;
+        case 54:
+            ccMenu->ItemDepositMenu();
+            break;
+        case 55:
+            ccMenu->ItemDrawMenu();
+            break;
+        case 56:
+            ccMenu->BreedingMenu();
+            break;
+        case 57:
+            ccMenu->GtRandomMenu();
+            break;
+        case 58:
+            ccMenu->GtNewMenu();
+            break;
+        case 59:
+            ccMenu->GtListMenu();
+            break;
+        case 60:
+            ccMenu->GtRecordMenu();
+            break;
+        case 61:
+            ccMenu->GtTownMenu();
+            break;
+        case 62:
+            ccMenu->GtHackMenu();
+            break;
+        case 63:
+
+
+            ccMenu->EquipmentMenu();
+            break;
+        case 64:
+            ccMenu->EquipStatusMenu();
+            break;
+        case 65:
+
+
+            ccMenu->TargetMenu();
+            break;
+        case 66:
+            ccMenu->DataDrainMenu();
+            break;
+        case 67:
+            ccMenu->DataDrainSubMenu();
+            break;
+        case 74:
+            ccMenu->StreamMenu();
+            break;
+        case 68:
+
+
+            ccMenu->PartyInMenu();
+            break;
+        case 69:
+            ccMenu->PartyOutMenu();
+            break;
+        case 70:
+            ccMenu->PartyDisbandMenu();
+            break;
+        case 71:
+
+
+            ccMenu->ChatMenu1();
+            break;
+        case 72:
+            ccMenu->ChatMenu2();
+            break;
+        case 73:
+            ccMenu->ChatMenu3();
+            break;
+        case 75:
+
+
+            ccMenu->PersonalMenuT();
+            break;
+        case 76:
+            ccMenu->PartyMenuT();
+            break;
+        case 77:
+            ccMenu->PartyInMenuT();
+            break;
+        case 78:
+            ccMenu->GateMenuT();
+            break;
+        case 79:
+            ccMenu->GtNewMenuT();
+            break;
+        case 80:
+
+            ccMenu->PersonalMenuTS();
+            break;
+        case 81:
+            ccMenu->SkillMenuT();
+            break;
+        case 82:
+            ccMenu->TargetMenuT();
+            break;
+        case 83:
+            ccMenu->ChatMenuT();
+            break;
+        case 84:
+            ccMenu->ItemBoxMenuT();
+        case 85:
+            ccMenu->ItemBoxMenuT();
+            break;
+
+
+        case 86:
+            ccMenu->TransFieldMenu();
+            break;
+        case 87:
+
+
+            ccMenu->AreaInfoMenu();
+            break;
+        case 88:
+            ccMenu->GusoRaceMenu();
+            break;
+        case 89:
+            ccMenu->GusoRecordMenu();
+            break;
+        case 90:
+            ccMenu->RegistNpcMenu();
+            break;
+        case 91:
+            ccMenu->RegistMenu();
+            break;
+        }
+
+
+
+        ccMenu->Disp();
+    }
+}
 #line 5112
 
 // Root lists: personal, party command, item, option
@@ -5865,7 +6348,922 @@ static inline int HalfUp(int v)
 }
 
 // Drains the target, rolls erosion effects, evolves the bracelet
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::DataDrainMenu()
+{
+    ccMenuList* ml;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0: {
+        int fn;
+        int r;
+        int bgcol;
+        int sn;
+        ccTscb* tsmEne;
+        ccTscb* tsmStrm;
+        ccStream* ccs;
+        float fl;
+
+        fn = menuFade->EntryFade(25, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        waitCount = 0;
+        do {
+            if (waitCount % 6 == 0) {
+                r = rand() % 3 + 3;
+                menuNoiz->SetNoizRn(r);
+                menuNoiz->SetNoizBs(r);
+            }
+
+            menuNoiz->SetNoizBr(10);
+            waitCount++;
+            Disp();
+            ccBreathThread(1);
+        } while (menuFade->CheckFade(fn));
+        if (still == 1) {
+            StillOff();
+        }
+
+        bgcol = ccSys->bgColor;
+        ccSys->SetClearColor(0);
+        ccBreathThread(2);
+        menuFade->DeleteFade(fn);
+        if (cmndTarget->base->type & 0x80) {
+            cmndTarget->EntryAffect(plw.pw, 21, 0, 0, 0);
+        }
+
+        tsmEne = 0;
+        if (ccCheckTarget(cmndTarget)) {
+            if (cmndTarget->base->type & 0x60) {
+                if (!saveData->drainDemo) {
+                    goto skip;
+                }
+
+                switch (ccCheckObjectSize(cmndTarget)) {
+                case 4:
+                    sn = 115;
+                    break;
+                case 3:
+                    sn = 116;
+                    break;
+                case 1:
+                    sn = 117;
+                    break;
+                }
+            }
+            else {
+                r = cmndTarget->base->id;
+                if (r == 0) {
+                    sn = 18;
+                } else if (r == 1) {
+                    sn = 37;
+                } else if (r == 2) {
+                    sn = 44;
+                } else if (r == 3) {
+                    sn = 67;
+                } else if (r == 4) {
+                    sn = 69;
+                } else if (r == 5) {
+                    sn = 96;
+                } else if (r == 6) {
+                    sn = 100;
+                } else if (r == 7) {
+                    sn = 106;
+                }
+                else {
+                    sn = 117;
+                }
+            }
+        }
+        else {
+            sn = 115;
+        }
+
+        tsmStrm = ccStartThread(ccThExecuteStream, 0x41, 0x1000);
+        tsmStrm->SetParam(0, sn);
+        ccBreathThread(2);
+        if (ccCheckTarget(cmndTarget)) {
+            while ((ccs = ccGetStreamAdrs()) == 0) {
+                ccBreathThread(1);
+            }
+
+            while (!(ccs->state & 8)) {
+                ccBreathThread(1);
+            }
+
+            if (cmndTarget->base->type & 0x60) {
+                tsmEne = ccStartThread(ccThDrainEnemy, 0x41, 0x800);
+                tsmEne->param[0] = (spointer)cmndTarget;
+                tsmEne->param[1] = 0;
+                tsmEne->param[2] = (spointer)ccs;
+            }
+        }
+
+        for (;;) {
+            if (tsmEne) {
+                fn = ccGetStreamFrame();
+                sn = ccGetStreamNum();
+                if (sn == 0) {
+                    if (fn == 229) {
+                        tsmEne->param[1] = 3;
+                    } else if (fn == 30) {
+                        tsmEne->param[1] = 1;
+                    }
+                }
+            }
+
+            if (tsmStrm->param[0] == -1) {
+                break;
+            }
+
+            ccBreathThread(1);
+        }
+
+        if (tsmEne) {
+            tsmEne->param[1] = 3;
+            ccDeleteThread(tsmEne);
+        }
+
+        ccDeleteThread(tsmStrm);
+    skip:
+        fl = 0.0f;
+        switch (itemNum) {
+        case 2:
+            fl = 1.0f;
+            break;
+        case 3:
+            fl = 1.5f;
+            break;
+        case 4:
+            fl = 1.5f;
+            break;
+        case 5:
+            fl = 3.0f;
+            break;
+        }
+
+        saveData->AddLvErosion(BaseOf(cmndTarget)->level - BaseOf(plw.pw)->level, fl);
+        drainItemCnt = 0;
+        for (int i = 0; i < 17; i++) {
+            drainItem[i] = -1;
+        }
+
+        if (cmndTarget->base->type & 0x60) {
+            ccEnemyParamData* ed;
+
+            ed = ccGetEnemyParam(cmndTarget->base->id);
+            if (itemNum >= 4) {
+                fn = rand() % 100 + 60;
+            }
+            else {
+                fn = rand() % 100 + saveData->GetErosion() / 2;
+            }
+
+            drainItemCnt++;
+            if (fn >= 96) {
+                drainItem[0] = ed->item[2];
+            } else if (fn >= 50) {
+                drainItem[0] = ed->item[1];
+            }
+            else {
+                drainItem[0] = ed->item[0];
+            }
+        } else if (cmndTarget->base->type & 0x80) {
+            ccBossParamData* ed;
+
+            ed = ccGetBossParam(cmndTarget->base->id);
+            drainItemCnt++;
+            drainItem[0] = ed->item[0];
+        }
+
+        if (itemNum == 3 || itemNum == 5) {
+            ccChar* cmnd;
+            sceVu0FVECTOR pos0;
+
+            cmnd = cmndEneRoot;
+            sceVu0CopyVector(pos0, cmndTarget->posP);
+            sn = 0;
+            while (cmnd) {
+                if (cmnd != cmndTarget && cmnd->condition.dead == 0) {
+                    if (cmnd->base->type & 0x60) {
+                        ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
+
+                        if (ep->PPcount == 0) {
+                            cmnd = cmnd->cmndLink;
+                            continue;
+                        }
+                    }
+                    else if (cmnd->base->type & 0x80) {
+                        ccBossParam* ep = (ccBossParam*)cmnd->personality;
+
+                        if (ep->PPcount == 0) {
+                            cmnd = cmnd->cmndLink;
+                            continue;
+                        }
+                    }
+
+                    ccSkillParam* spm;
+                    sceVu0FVECTOR pos;
+                    float dist;
+
+                    spm = ccGetSkillParam(itemNum);
+                    sceVu0CopyVector(pos, cmnd->posP);
+                    sceVu0SubVector(pos, pos, pos0);
+                    pos[2] = 0.0f;
+                    pos[3] = 1.0f;
+                    dist = sqrtf(sceVu0InnerProduct(pos, pos));
+                    if (dist <= spm->targetRange + WidthOf(cmnd->base)) {
+                        if (cmnd->base->type & 0x60) {
+                            ccEnemyParamData* ed;
+
+                            ed = ccGetEnemyParam(cmnd->base->id);
+                            fn = rand() % 100 + saveData->GetErosion() / 2;
+                            drainItemCnt++;
+                            if (fn >= 96) {
+                                drainItem[sn + 1] = ed->item[0];
+                            } else if (fn >= 50) {
+                                drainItem[sn + 1] = ed->item[1];
+                            }
+                            else {
+                                drainItem[sn + 1] = ed->item[2];
+                            }
+                        } else if (cmnd->base->type & 0x80) {
+                            ccBossParamData* ed;
+
+                            ed = ccGetBossParam(cmnd->base->id);
+                            drainItemCnt++;
+                            drainItem[sn + 1] = ed->item[0];
+                        }
+
+                        sn++;
+                        if (sn >= 16) {
+                            break;
+                        }
+                    }
+                }
+
+                cmnd = cmnd->GetCmndLink();
+            }
+        }
+
+        if (!(cmndTarget->base->type & 0x80)) {
+            ccDeleteCmnd(cmndTarget);
+        }
+
+        cmndTarget = 0;
+        cmndTargetPrev = 0;
+        ccSys->SetClearColor(bgcol & 0xFFFFFF);
+        menuFade->EntryFlash(20, 0x70C0A020, 0.0f, 0.0f, 512.0f, 448.0f);
+        ccWakeAllThread();
+        Disp();
+        ccBreathThread(1);
+        Disp();
+        ccBreathThread(1);
+        Disp();
+        ccBreathThread(1);
+    }
+    case 1:
+        if (saveData->erosion / 2 < rand() % 100) {
+            proccess = proccess + 1;
+        }
+        else {
+            proccess = 10;
+        }
+        break;
+    case 2:
+        waitCount++;
+        if (waitCount > 45) {
+            menuNoiz->SetNoiz(0, 0, 0);
+            Disp();
+            ccBreathThread(1);
+            Disp();
+            ccBreathThread(1);
+            ccMsg->OpenInfo(ccKanjiStrSeparate(dataDrainWarn, 0), 0, 0, 0, -1, -1);
+            bgStatus = 1;
+            ccSleepAllThread();
+            StillOn();
+            proccess++;
+        } else if (waitCount % 8 == 0) {
+            int r;
+
+            r = rand() % 4 + 3;
+            menuNoiz->SetNoizRn(r);
+            menuNoiz->SetNoizBs(r);
+        }
+        else {
+            menuNoiz->SetNoizBr(10);
+        }
+        break;
+    case 3:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            proccess = 20;
+        }
+        break;
+    case 10: {
+        int ero;
+        ccChar* c;
+        ccSpcParam* param;
+        ccBattleAbility* baTemp;
+        ccBattleAbility* baTime;
+        sceVu0FVECTOR pos;
+        int exp;
+        int rnd;
+
+        ero = saveData->GetErosion();
+        ml->index = dataDrainErosionTbl[ero / 25][rand() % 16];
+        ml->page = 0;
+        param = (ccSpcParam*)plw.pw->personality;
+        baTemp = &((ccSpcParam*)plw.pw->personality)->temp.battleAbility;
+        baTime = &((ccSpcParam*)plw.pw->personality)->time.battleAbility;
+        sceVu0CopyVector(pos, plw.pw->pos);
+        rnd = rand() % 1001;
+        switch (ml->index) {
+        case 0:
+            for (int i = 0; i < 3; i++) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c && c->condition.dead == 0) {
+                    effHeal(c, 1);
+                    c->HP = c->maxHP;
+                    c->SP = c->maxSP;
+                }
+            }
+            break;
+        case 1:
+            if (plw.pw->condition.dead == 0) {
+                baTemp->pAtk = -20;
+                baTime->pAtk = 900;
+                SetConditionNum(plw.pw, 7);
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 2:
+            if (plw.pw->condition.dead == 0) {
+                baTemp->pDef = -20;
+                baTime->pDef = 900;
+                SetConditionNum(plw.pw, 8);
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 3:
+            if (plw.pw->condition.dead == 0) {
+                baTemp->pHit = -20;
+                baTime->pHit = 900;
+                SetConditionNum(plw.pw, 9);
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 4:
+            if (plw.pw->condition.dead == 0) {
+                baTemp->mAtk = -20;
+                baTime->mAtk = 900;
+                SetConditionNum(plw.pw, 10);
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 5:
+            if (!plw.pw->condition.dead) {
+                baTemp->mDef = -20;
+                baTime->mDef = 900;
+                SetConditionNum(plw.pw, 11);
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 6:
+            if (plw.pw->condition.dead == 0) {
+                baTemp->mHit = -20;
+                baTime->mHit = 900;
+                SetConditionNum(plw.pw, 12);
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 7:
+            if (plw.pw->GetCondition()->dead == 0) {
+                if (rnd >= param->real.tolerance.body) {
+                    plw.pw->GetCondition()->poison = 5400;
+                    plw.pw->conditionNum = 0;
+                }
+                else {
+                    ccEntryFlyFontNewMiss(pos, plw.pw);
+                }
+
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 8:
+            if (plw.pw->GetCondition()->dead == 0) {
+                if (rnd >= param->real.tolerance.body) {
+                    plw.pw->GetCondition()->paralysis = 450;
+                    SetConditionNum(plw.pw, 1);
+                }
+                else {
+                    ccEntryFlyFontNewMiss(pos, plw.pw);
+                }
+
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 9:
+            if (plw.pw->GetCondition()->dead == 0) {
+                if (rnd >= param->real.tolerance.body) {
+                    plw.pw->GetCondition()->speed = 900;
+                    SetSpeedValue(plw.pw, 0.5f);
+                    SetConditionNum(plw.pw, 2);
+                }
+                else {
+                    ccEntryFlyFontNewMiss(pos, plw.pw);
+                }
+
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 10:
+            if (plw.pw->GetCondition()->dead == 0) {
+                if (rnd >= param->real.tolerance.spirit) {
+                    plw.pw->GetCondition()->charm = 300;
+                    SetConditionNum(plw.pw, 3);
+                }
+                else {
+                    ccEntryFlyFontNewMiss(pos, plw.pw);
+                }
+
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 11:
+            if (plw.pw->GetCondition()->dead == 0) {
+                if (rnd >= param->real.tolerance.spirit) {
+                    plw.pw->GetCondition()->confusion = 300;
+                    SetConditionNum(plw.pw, 4);
+                }
+                else {
+                    ccEntryFlyFontNewMiss(pos, plw.pw);
+                }
+
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 12:
+            if (plw.pw->GetCondition()->dead == 0) {
+                if (rnd >= param->real.tolerance.spirit) {
+                    plw.pw->GetCondition()->sleep = 450;
+                    SetConditionNum(plw.pw, 5);
+                }
+                else {
+                    ccEntryFlyFontNewMiss(pos, plw.pw);
+                }
+
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 13:
+            if (!plw.pw->GetCondition()->dead) {
+                if (rnd >= param->real.tolerance.spirit) {
+                    plw.pw->GetCondition()->curse = 5400;
+                    SetConditionNum(plw.pw, 6);
+                }
+                else {
+                    ccEntryFlyFontNewMiss(pos, plw.pw);
+                }
+
+                effSkillStartEffect(plw.pw, 0, 1);
+            }
+            break;
+        case 14:
+            for (int i = 0; i < 3; i++) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c && c->condition.dead == 0) {
+                    param = (ccSpcParam*)c->personality;
+                    if (rnd >= param->real.tolerance.body) {
+                        c->condition.poison = 5400;
+                        c->conditionNum = 0;
+                    }
+                    else {
+                        sceVu0CopyVector(pos, c->pos);
+                        ccEntryFlyFontNewMiss(pos, c);
+                    }
+
+                    effSkillStartEffect(c, 0, 1);
+                }
+            }
+            break;
+        case 15:
+            for (int i = 0; i < 3; ++i) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c && c->condition.dead == 0) {
+                    param = (ccSpcParam*)c->personality;
+                    if (rnd >= param->real.tolerance.body) {
+                        c->condition.paralysis = 450;
+                        c->conditionNum = 1;
+                    }
+                    else {
+                        sceVu0CopyVector(pos, c->pos);
+                        ccEntryFlyFontNewMiss(pos, c);
+                    }
+
+                    effSkillStartEffect(c, 0, 1);
+                }
+            }
+            break;
+        case 16:
+            for (int i = 0; i < 3; i++) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c && c->condition.dead == 0) {
+                    param = (ccSpcParam*)c->personality;
+                    if (rnd >= param->real.tolerance.body) {
+                        c->condition.speed = 900;
+                        c->condition.speedValue = 0.5f;
+                        c->conditionNum = 2;
+                    }
+                    else {
+                        sceVu0CopyVector(pos, c->pos);
+                        ccEntryFlyFontNewMiss(pos, c);
+                    }
+
+                    effSkillStartEffect(c, 0, 1);
+                }
+            }
+            break;
+        case 17:
+            for (int i = 0; i < 3; i++) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c && c->condition.dead == 0) {
+                    param = (ccSpcParam*)c->personality;
+                    if (rnd >= param->real.tolerance.spirit) {
+                        c->condition.charm = 300;
+                        c->conditionNum = 3;
+                    }
+                    else {
+                        sceVu0CopyVector(pos, c->pos);
+                        ccEntryFlyFontNewMiss(pos, c);
+                    }
+
+                    effSkillStartEffect(c, 0, 1);
+                }
+            }
+            break;
+        case 18:
+            for (int i = 0; i < 3; i++) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c && c->condition.dead == 0) {
+                    param = (ccSpcParam*)c->personality;
+                    if (rnd >= param->real.tolerance.spirit) {
+                        c->condition.confusion = 300;
+                        c->conditionNum = 4;
+                    }
+                    else {
+                        sceVu0CopyVector(pos, c->pos);
+                        ccEntryFlyFontNewMiss(pos, c);
+                    }
+
+                    effSkillStartEffect(c, 0, 1);
+                }
+            }
+            break;
+        case 19:
+            for (int i = 0; i < 3; i++) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c && c->condition.dead == 0) {
+                    param = (ccSpcParam*)c->personality;
+                    if (rnd >= param->real.tolerance.spirit) {
+                        c->condition.sleep = 450;
+                        c->conditionNum = 5;
+                    }
+                    else {
+                        sceVu0CopyVector(pos, c->pos);
+                        ccEntryFlyFontNewMiss(pos, c);
+                    }
+
+                    effSkillStartEffect(c, 0, 1);
+                }
+            }
+            break;
+        case 20:
+            for (int i = 0; i < 3; i++) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c && !c->condition.dead) {
+                    param = (ccSpcParam*)c->personality;
+                    if (rnd >= param->real.tolerance.spirit) {
+                        c->condition.curse = 5400;
+                        c->conditionNum = 6;
+                    }
+                    else {
+                        sceVu0CopyVector(pos, c->pos);
+                        ccEntryFlyFontNewMiss(pos, c);
+                    }
+
+                    effSkillStartEffect(c, 0, 1);
+                }
+            }
+            break;
+        case 21:
+            for (int i = 0; i < 3; i++) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c != 0 && c->condition.dead == 0) {
+                    c->HP = HalfUp(c->HP);
+                    effSkillStartEffect(c, 0, 1);
+                }
+            }
+            break;
+        case 22:
+            for (int i = 0; i < 3; i++) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c && c->condition.dead == 0) {
+                    c->SP = HalfUp(c->SP);
+                    effSkillStartEffect(c, 0, 1);
+                }
+            }
+            break;
+        case 23:
+            exp = plw.pw->base->exp;
+            exp -= 200;
+            if (exp < 0) {
+                if (plw.pw->base->level > 1) {
+                    exp += 1000;
+                    ml->page = 1;
+                }
+                else {
+                    exp = 0;
+                }
+            }
+
+            plw.pw->base->exp = exp;
+            ccEntryFlyFontNewExp(23, -200, pos, plw.pw);
+            effAfterDrain(plw.pw, 0);
+            break;
+        case 24:
+            exp = plw.pw->base->exp;
+            exp -= 400;
+            if (exp < 0) {
+                if (plw.pw->base->level > 1) {
+                    exp += 1000;
+                    ml->page = 1;
+                }
+                else {
+                    exp = 0;
+                }
+            }
+
+            plw.pw->base->exp = exp;
+            ccEntryFlyFontNewExp(23, -400, pos, plw.pw);
+            effAfterDrain(plw.pw, 0);
+            break;
+        case 25:
+            exp = plw.pw->base->exp;
+            exp -= 600;
+            if (exp < 0) {
+                if (plw.pw->base->level > 1) {
+                    exp += 1000;
+                    ml->page = 1;
+                }
+                else {
+                    exp = 0;
+                }
+            }
+
+            plw.pw->base->exp = exp;
+            ccEntryFlyFontNewExp(23, -600, pos, plw.pw);
+            effAfterDrain(plw.pw, 0);
+            break;
+        case 26:
+            exp = plw.pw->base->exp;
+            exp -= 800;
+            if (exp < 0) {
+                if (plw.pw->base->level > 1) {
+                    exp += 1000;
+                    ml->page = 1;
+                }
+                else {
+                    exp = 0;
+                }
+            }
+
+            plw.pw->base->exp = exp;
+            ccEntryFlyFontNewExp(23, -800, pos, plw.pw);
+            effAfterDrain(plw.pw, 0);
+            break;
+        case 27:
+            exp = plw.pw->base->exp;
+            exp -= 1000;
+            if (exp < 0) {
+                if (plw.pw->base->level > 1) {
+                    exp += 1000;
+                    ml->page = 1;
+                }
+                else {
+                    exp = 0;
+                }
+            }
+
+            plw.pw->base->exp = exp;
+            ccEntryFlyFontNewExp(23, -1000, pos, plw.pw);
+            effAfterDrain(plw.pw, 0);
+            break;
+        case 28:
+            for (int i = 0; i < 3; i++) {
+                c = ccPartyManager.GetMemberChar(i);
+                if (c && !c->condition.dead) {
+                    c->HP = 1;
+                    c->SP = 1;
+                    effSkillStartEffect(c, 0, 1);
+                }
+            }
+            break;
+        case 29: {
+            ccItemList* il;
+
+            il = saveData->GetItemList(0);
+            trapNum = -1;
+            for (int i = rand() % 20; i < 40; i++) {
+                if (il[i].category >= 0 && il[i].id >= 0) {
+                    if (il[i].category != 15) {
+                        trapNum = (il[i].category << 16) | (il[i].id & 0xFFFF);
+                        il[i].id = -1;
+                        il[i].category = -1;
+                        il[i].num = 0;
+                    }
+                    break;
+                }
+            }
+
+            if (trapNum == -1) {
+                for (int i = 0; i < 40; i++) {
+                    if (il[i].category >= 0 && il[i].id >= 0) {
+                        if (il[i].category != 15) {
+                            trapNum = (il[i].category << 16) | (il[i].id & 0xFFFF);
+                            il[i].id = -1;
+                            il[i].category = -1;
+                            il[i].num = 0;
+                            break;
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 30:
+            break;
+        }
+    }
+
+        menuNoiz->SetNoiz(8, 8, 8);
+        proccess++;
+        break;
+    case 11:
+        if (waitCount++ > 60) {
+            char str[145];
+
+            menuNoiz->SetNoiz(0, 0, 0);
+            Disp();
+            ccBreathThread(1);
+            Disp();
+            ccBreathThread(1);
+            if (ml->index != 29) {
+                OpenInfo2(ccKanjiStrSeparate(dataDrainWarn, 1), ccKanjiStrSeparate(dataDrainWarn, ml->index + 2));
+            }
+            else if (trapNum >= 0) {
+                strcpy(str, ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
+                strcat(str, ccKanjiStrSeparate(dataDrainWarn, ml->index + 2));
+                ccMsg->OpenInfo(ccKanjiStrSeparate(dataDrainWarn, 1), str, 0, 0, -1, -1);
+                ccSeOn(79);
+                menuFade->EntryFlash(6, 0x8000FFFF);
+            }
+            else {
+                OpenInfo2(ccKanjiStrSeparate(dataDrainWarn, 1), ccKanjiStrSeparate(dataDrainWarn, 33));
+            }
+
+            bgStatus = 1;
+            ccSleepAllThread();
+            StillOn();
+            proccess++;
+            break; } if (waitCount == 30) {
+            menuNoiz->SetNoiz(3, 3, 3);
+            if (ml->page) {
+                sceVu0FVECTOR pos;
+
+                plw.pw->LevelDown();
+                sceVu0CopyVector(pos, plw.pw->pos);
+                ccEntryFlyFontNewLevelDown(23, pos, plw.pw);
+            }
+        } else if (waitCount == 10 || waitCount == 18 || waitCount == 45) {
+            int r;
+
+            r = rand() % 5 + 5;
+            menuNoiz->SetNoiz(r, r, r);
+        }
+        break;
+    case 12:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            if (ml->index == 30) {
+                compulsionGameOver = 1;
+            }
+
+            proccess = 20;
+        }
+        break;
+    case 20: {
+        int dc;
+        int de;
+        int dn;
+        char* str;
+
+        AddDrainCount(saveData);
+        dc = saveData->GetDrainCount();
+        de = saveData->GetDrainEvolution();
+        dn = 0;
+        if (dc >= 10 && de == 0) {
+            if (!saveData->parodyFlag) {
+                saveData->AddItem(0, 15, 273, 1);
+                saveData->drainEvolution++;
+                dn = 1;
+            }
+        } else if (dc >= 20 && de == 1) {
+            if (!saveData->parodyFlag) {
+                saveData->AddItem(0, 15, 274, 1);
+                saveData->drainEvolution++;
+                dn = 2;
+            }
+        } else if (dc >= 30 && de == 2) {
+            if (!saveData->parodyFlag) {
+                saveData->AddItem(0, 15, 275, 1);
+                saveData->drainEvolution++;
+                dn = 3;
+            }
+        } else if (dc >= 40 && de == 3) {
+            if (!saveData->parodyFlag) {
+                saveData->AddItem(0, 15, 276, 1);
+                saveData->drainEvolution++;
+                dn = 4;
+            }
+        } else if (dc >= 50 && de == 4) {
+            if (!saveData->parodyFlag) {
+                saveData->AddItem(0, 15, 277, 1);
+                saveData->drainEvolution++;
+                dn = 5;
+            }
+        } else if (dc >= 60 && de == 5) {
+            if (!saveData->parodyFlag) {
+                saveData->AddItem(0, 15, 278, 1);
+                saveData->drainEvolution++;
+                dn = 6;
+            }
+        } else if (dc >= 70 && de == 6) {
+            if (!saveData->parodyFlag) {
+                saveData->AddItem(0, 15, 279, 1);
+                saveData->drainEvolution++;
+                dn = 7;
+            }
+        } else if (dc >= 80 && de == 7) {
+            if (!saveData->parodyFlag) {
+                saveData->AddItem(0, 15, 280, 1);
+                saveData->drainEvolution++;
+                dn = 8;
+            }
+        } else if (dc >= 80 && de == 8 && volumeNum >= 2) {
+            saveData->drainEvolution++;
+            dn = 9;
+        } else if (dc >= 160 && de == 9 && volumeNum >= 3) {
+            saveData->drainEvolution++;
+            dn = 10;
+        } else if (dc >= 240 && de == 10 && volumeNum >= 4) {
+            saveData->drainEvolution++;
+            dn = 11;
+        }
+
+        if (dn) {
+            str = dataDrainEvolutionStr[dn - 1][0];
+            ChangeInfo2(ccKanjiStrSeparate(str, 0), ccKanjiStrSeparate(str, 1));
+            ccSeOn(74);
+            for (int i = 1; i < 5; i++) {
+                do {
+                    Disp();
+                    ccBreathThread(1);
+                } while (!ccMsg->Check(0));
+#ifndef __MWERKS__
+                // The fifth page comes from the next row. The last row reaches the following table.
+                if (i < 4) {
+                    str = dataDrainEvolutionStr[dn - 1][i];
+                }
+                else if (dn < 11) {
+                    str = dataDrainEvolutionStr[dn][0];
+                }
+                else {
+                    str = statusBeffStr[0];
+                }
+#else
+                str = dataDrainEvolutionStr[dn - 1][i];
+#endif
+                ChangeInfo2(ccKanjiStrSeparate(str, 0), ccKanjiStrSeparate(str, 1));
+            }
+
+            ccMsg->Close();
+        }
+    }
+
+        cmndTargetFix = 0;
+        ChangeMenu(67);
+        break;
+    }
+}
 
 void ccMenuCtrl::DataDrainSubMenu()
 {
@@ -12451,7 +13849,342 @@ void ccMenuCtrl::InuMenuDisp()
 }
 
 // Feeds the grunty; evolving may give a Grunty Flute
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreedingMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::BreedingMenu()
+{ ccMenuList* ml; char str[145]; int i; int my; ccPGuso* pg; char* imp; int mn; char strn[33]; ccCharBaseParam* base; ccEvMsgData* msg;
+    ml = &menuList[menu];
+
+
+    pg = (ccPGuso*)cmndTargetPrev;
+
+
+
+    switch (proccess) {
+    case 0:
+        ml->index = 0;
+        ml->select = 0;
+        ml->dy = 0;
+        ml->my = 0;
+
+        imp = saveData->impItemList;
+        for (i = 26; i < 42; i++) {
+            if (imp[i] > 0) {
+                ml->my++;
+            }
+        }
+        if (ml->my > 0) {
+            ml->y = ml->my;
+            if (ml->y > 8) {
+                ml->y = 8;
+            }
+            exceptionDisp = 1;
+            proccess++;
+        } else {
+            ccChangeCmndTarget(cmndTargetPrev);
+            BackMenu();
+        }
+        break;
+    case 1:
+        SelectScr(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            ccChangeCmndTarget(cmndTargetPrev);
+            BackMenu();
+        } else if (i == saveData->assignPADok) {
+            exceptionDisp = 2;
+            waitCount = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 2:
+
+
+        imp = saveData->GetImpItemList();
+        my = 0;
+        mn = 0;
+        for (i = 26; i < 42; i++) {
+            if (imp[i] > 0) {
+                if (my == ml->select) {
+                    mn = imp[i];
+                    itemNum = i | 0xF0000;
+                    break;
+                }
+                my++;
+            }
+        }
+        if (ccSys->pad[0].repeat & 0x1000) {
+            waitCount++;
+            if (waitCount > mn) {
+                waitCount = mn;
+            } else {
+                ccSeOn(17);
+            }
+        } else if (ccSys->pad[0].repeat & 0x4000) {
+            waitCount--;
+            if (waitCount <= 0) {
+                waitCount = 1;
+            } else {
+                ccSeOn(17);
+            }
+        } else if (ccSys->pad[0].repeat & 0x8000) {
+            if (waitCount < mn) {
+                waitCount += 10;
+                ccSeOn(17);
+                if (waitCount > mn) {
+                    waitCount = mn;
+                }
+            } else {
+                waitCount = mn;
+            }
+        } else if (ccSys->pad[0].repeat & 0x2000) {
+            if (waitCount > 1) {
+                waitCount -= 10;
+                ccSeOn(17);
+                if (waitCount <= 0) {
+                    waitCount = 1;
+                }
+            } else {
+                waitCount = 1;
+            }
+        }
+
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            exceptionDisp = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        } else if (i == saveData->assignPADok) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 3:
+
+        if (menuStatus == 0) {
+
+
+
+
+
+
+
+
+
+            strcpy(str, ccKanjiStrSeparate(breedingMenuHelp[1], 0));
+
+            dec2sjis(waitCount, strn, 16, 0);
+            strcat(str, strn);
+            strcat(str, " #G");
+            strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+            strcat(str, "#W.");
+
+            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+
+            SetKanji(menuKanji, dialogDefault);
+            ml->x = 6;
+            ml->y = 2;
+            ml->sx = ml->select;
+            ml->select = 0;
+            ml->disp = 11;
+            exceptionDisp = 0;
+            menuStatus = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 4:
+        Select(0, 0, 0);
+
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        } else if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            if (ml->select == 0) {
+                pg->EntryAffect(plw.pw, 19, (itemNum & 0xFFFF) - 26, waitCount, 0);
+                saveData->DelItem(0, itemNum >> 16, itemNum & 0xFFFF, waitCount);
+            }
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 5:
+        menuStatus = 3;
+        proccess++;
+        break;
+    case 6:
+        if (menuStatus == 0) {
+            if (pg->growthNum) {
+                waitCount = 0;
+                proccess = 10;
+            }
+            else {
+                ml->disp = 4;
+                menuStatus = 1;
+                menuWindow->InitCursol(1);
+                menuWindowPr->InitCursol(1);
+                proccess = 0;
+            } }
+        break;
+    case 10:
+
+
+
+        switch (pg->growthNum) {
+        case 0:
+            proccess++;
+            break;
+        case 1:
+            break;
+        case 2:
+            if (waitCount == 0) {
+                OpenEvMsg(&pgEvoMsg[0], 0, -1, -1);
+            } else if (waitCount == 60) {
+                ChangeEvMsg(&pgEvoMsg[1], 0, -1, -1);
+            } else if (waitCount == 120) {
+                ccMsg->Close();
+            }
+            waitCount++;
+            break;
+        case 3:
+            base = pg->GetBaseParam();
+            msg = (ccEvMsgData*)base->msg;
+            msg += pg->msgNum;
+            OpenEvMsg(msg, pg->base->name, ccCheckVoiceGrp(base->id), pg->msgNum);
+            proccess += 2;
+            break;
+        case 5:
+            ml->index = 1;
+            proccess = 20;
+            break;
+        }
+        break;
+    case 11:
+        ml->disp = 4;
+        menuStatus = 1;
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        proccess = 0;
+        break;
+    case 12:
+
+        if (ccMsg->Check(1)) {
+            ml->index = 1;
+            if (pg->exist) {
+
+                proccess++;
+            }
+            else if (saveData->GetItemNum(0, 15, 49) > 0) {
+
+                proccess = 20;
+            }
+            else {
+                bgStatus = 1;
+                if (still == 0) {
+                    ccSleepAllThread();
+                    StillOn();
+                }
+                waitCount = 0;
+                proccess += 2;
+            }
+
+            pg->growthNum = 4;
+        }
+        break;
+    case 13:
+        if (pg->growthNum == 5) {
+            proccess = 20;
+        }
+        break;
+    case 14:
+
+
+        if (waitCount++ > 8) {
+
+
+
+
+
+            strcpy(str, ccKanjiStrSeparate(getItemMenuStr, 0));
+            strcat(str, "#G");
+            strcat(str, ccGetItemName(15, 49));
+            strcat(str, "#W!");
+
+            ccMsg->OpenInfo(str, ccKanjiStrSeparate(getItemMenuStr, 8), 0, 0, -1, -1);
+            saveData->AddItem(0, 15, 49, 1);
+            ccSeOn(74);
+            proccess++;
+        }
+        break;
+    case 15:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            bgStatus = 3;
+            proccess = 20;
+        }
+        break;
+    case 20:
+        fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        // Mutation: three adult grunties send mail 324 from volume 2 on
+        if (volumeNum >= 2 && !saveData->mailList[324]) {
+            int n;
+            int j;
+
+            n = 0;
+            for (j = 0; j < 3; j++) {
+                if (ccPgAdultCheck(game->server, j) >= 0) {
+                    n++;
+                }
+            }
+
+            if (n >= 3) {
+                saveData->NewMail(324);
+            }
+        }
+
+        proccess++;
+        break;
+    case 21:
+        if (!menuFade->CheckFade(fade)) {
+            pg->EntryAffect(plw.pw, 11, 0, 0, 0);
+            proccess++;
+        }
+        break;
+    case 22:
+        menuFade->ContinueFade(fade, 10, 0);
+        proccess++;
+        break;
+    case 23:
+        if (!menuFade->CheckFade(fade)) {
+            menuFade->DeleteFade(fade);
+            if (!ml->index) {
+                ccChangeCmndTarget(cmndTargetPrev);
+                BackMenu();
+            } else {
+                pg->EntryAffect(plw.pw, 0, 0, 0, 0);
+                mapStatus = 1;
+                cursolOff = 0;
+                menuNext = -1; menuStatus = 3; bgStatus = 3; if (still == 1) { ccWakeAllThread(); Disp(); ccBreathThread(1); StillOff(); } else { Disp(); ccBreathThread(1); } firstTime = 0;
+            }
+        }
+        break;
+    }
+}
 #line 16477
 
 // Preview: green where a parameter rises, red where it falls
@@ -18778,15 +20511,15 @@ static ccItemList D_00682280[4][5] = {
 };
 static short D_006822D0[5] = { 55, 51, 52, 53, 54 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058A4F0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRaceMenu__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058C310);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRaceMenuDisp__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058C930);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRecordMenu__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058CA90);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRecordMenuDisp__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058D470);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RegistNpcMenu__10ccMenuCtrlFv);
 
 static short D_006822E0[4][2] = { { 6, 0 }, { 4, 0 }, { 3, 0 }, { 2, 0 } };
 static int D_006822F0[4][6] = {
@@ -18796,9 +20529,9 @@ static int D_006822F0[4][6] = {
     { -3, -4, -1, -1, -1, -1 },
 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058D9F0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RegistMenu__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058EDC0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RegistMenuDisp__10ccMenuCtrlFv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058F5D0);
 
