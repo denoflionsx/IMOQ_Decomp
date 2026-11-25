@@ -1301,12 +1301,12 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOtherSPC__4ccAIFi);
 #line 4494
 
 // Returns 1 if it acts itself
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOnlyCharmConfusionOtherSPC__4ccAIFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOnlyCharmConfusionOtherSPC__4ccAIFi);
 
 #line 4577
 
 #line 4959
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOnlyParalysisSleepOtherSPC__4ccAIFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOnlyParalysisSleepOtherSPC__4ccAIFi);
 
 #line 4659
 
@@ -1314,7 +1314,7 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOnlyParalysisSleepOther
 // Lowest-HP poisoned member; returns 1 if it acts itself
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CurePoisonSPC__4ccAIFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005AC400);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CurePoisonCurseSPC__4ccAIFi);
 
 #line 4738
 
@@ -5978,21 +5978,64 @@ int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandHealPlz__4ccAIFv);
 
 // Returns 1 if it acts itself
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ResurrectSPC__4ccAIFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ResurrectSPC__4ccAIFi);
 
 #line 15405
 
 // Null target: lowest HP under rate%; 1 if it acts itself
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealSPC__4ccAIFP6ccCharf);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealSPC__4ccAIFP6ccCharfi);
 
 #line 15498
 
 // Out of battle; returns 1 if a recovery started
 #line 15727
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzNormalMode__4ccAIFv);
+int ccAI::HealPlzNormalMode()
+{
+    int danger;
+
+    danger = 0;
+    if (CheckPartyDanger() == 1) {
+        danger = 1;
+    }
+
+    if (CureOnlyCharmConfusionOtherSPC(danger)) return 1;
+    if (ResurrectSPC(danger)) return 1;
+    if (CurePoisonCurseSPC(danger)) return 1;
+    if (HealSPC(0, 100.0f, danger)) return 1;
+    if (CureOnlyParalysisSleepOtherSPC(0)) return 1;
+    if (CureSPC(getPartyMenberChar(0), 0)) return 1;
+    if (CureSPC(bodyPtr, 0)) return 1;
+
+    if (CureOtherSPC(0)) {
+        return 1;
+    }
+    return 0;
+}
 
 #line 15761
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzBattleMode__4ccAIFv);
+int ccAI::HealPlzBattleMode()
+{
+    int danger;
+
+    danger = 0;
+    if (CheckPartyDanger() == 1) {
+        danger = 1;
+    }
+
+    if (ResurrectSPC(danger)) return 1;
+    if (CureOnlyCharmConfusionOtherSPC(danger)) return 1;
+    if (CureOnlyParalysisSleepOtherSPC(danger)) return 1;
+    if (HealSPC(0, chatCmdFlag == 2 ? 100.0f : 33.333f, danger)) return 1;
+    if (CurePoisonSPC()) return 1;
+    if (CureSPC(getPartyMenberChar(0), 0)) return 1;
+    if (CureSPC(bodyPtr, 0)) return 1;
+    if (CureOtherSPC(0)) return 1;
+
+    if (HealSPC(0, 75.0f, 0)) {
+        return 1;
+    }
+    return 0;
+}
 
 // True when p is off the last beacon's cell
 int ccAI::CheckGoalBeaconPos(float* p)

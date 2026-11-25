@@ -146,9 +146,10 @@ public:
     void ChatCommand();
     int CureSPC(ccChar* target, int sid);
     int CureOtherSPC(int sid);
-    int CureOnlyCharmConfusionOtherSPC();
-    int CureOnlyParalysisSleepOtherSPC();
+    int CureOnlyCharmConfusionOtherSPC(int danger);
+    int CureOnlyParalysisSleepOtherSPC(int danger);
     int CurePoisonSPC();
+    int CurePoisonCurseSPC(int danger);
     int ChatCommandDeBuffPlz();
     int ChatCommandBuffPlz();
     void ChatMessage(char* message, char* temp, char* arg1, char* arg2);
@@ -272,8 +273,8 @@ public:
     int CheckSchedule();
     int SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp);
     int ChatCommandHealPlz();
-    int ResurrectSPC();
-    int HealSPC(ccChar* target, float rate);
+    int ResurrectSPC(int danger);
+    int HealSPC(ccChar* target, float rate, int danger);
     int HealPlzNormalMode();
     int HealPlzBattleMode();
     int CheckGoalBeaconPos(float* p);
