@@ -1570,9 +1570,94 @@ void NameEntry_Control::JudgmentProcess()
 
 int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
 {
-    char* List[21] = {
-        "mia",      "orca",          "marlo",     "sanjuro", "nukeusagimaru", "balmung", "moonstone",         "piros", "wiseman",  "elk", "natsume", "rachel",
-        "gardenia", "terajimaryoko", "blackrose", "mistral", "helba",         "lios",    "bandai@uchiyamada", "linda", "tartarga",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    char* List[24] = {
+        "mia",
+        "orca",
+        "marlo",
+        "sanjuro",
+        "nukeusagimaru",
+        "balmung",
+        "moonstone",
+        "piros",
+        "wiseman",
+        "elk",
+        "natsume",
+        "rachel",
+        "gardenia",
+        "terajimaryoko",
+        "blackrose",
+        "mistral",
+        "helba",
+        "lios",
+        "bandai@uchiyamada",
+        "linda",
+        "tartarga",
+        "tsukasa",
+        "subaru",
+        "sora",
     };
     int n;
     int i;
@@ -1598,7 +1683,10 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
     }
 
     if (NameAct == 2) {
-        for (n = 0; n < 21; n++) {
+
+
+
+        for (n = 0; n < 24; n++) {
             if (strcmp(name, List[n]) == 0) {
                 return 1;
             }
@@ -1685,15 +1773,11 @@ void NameEntry_Control::CutInBlock(char* cblk, int point)
 
     strcpy(m_cbuf, cbuf);
 
-    res = strcmp(cbuf, "\x81\x40");
+    res = strcmp(cbuf, "  ");
 
     if (m_dat->NullFlg) {
-        if (res == 0) {
-            strcpy(cbuf, "\x81\xA1");
-        }
-        if (res == 0 && m_dat->ResetFlg && m_SW == 1) {
-            m_SW = 0;
-        }
+        if (res == 0) { strcpy(cbuf, "  "); }
+        if (res == 0 && m_dat->ResetFlg && m_SW == 1) { m_SW = 0; }
     }
 
     else if (res == 0) {
