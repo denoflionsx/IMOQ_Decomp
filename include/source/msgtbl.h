@@ -20,5 +20,8 @@ extern ccEvMsgData pgEvoMsg[];
 extern ccEvMsgData kiteSelfTalk[];
 // Mutation: a grunty once three adults are raised and mail 324 has arrived
 extern ccEvMsgData pgAdultTalkMsg[];
+// Mutation: the Flag Race desk
+extern ccEvMsgData raceEntryMsg[];
+extern ccEvMsgData* raceResultMsgTbl[];
 
 #endif

@@ -164,7 +164,7 @@ ccEvMsgData pgAdultTalkMsg[6] = {
     { 0, 0, "Avoiding them makes you go\0faster.\0\0" },
 };
 
-ccEvMsgData D_00660B90[2] = {
+ccEvMsgData raceEntryMsg[2] = {
     { 0x1, 0, "Thank you for entering the Flag\0Race.\0\0" },
     { 0, 0, "Each race will cost 100GP.\0\0\0" },
 };
@@ -213,16 +213,15 @@ ccEvMsgData D_00660CA0[2] = {
     { 0, 0, "For this outstanding achievement,\0we would like to present this to\0you.\0" },
 };
 
-ccEvMsgData* D_00660CC0[6] = {
+// Mutation: the Flag Race results by placing (0 unplaced, 4 just outside, 5 prizes gone), then the
+// extra first place, the Grand Slam and a first record
+ccEvMsgData* raceResultMsgTbl[9] = {
     D_00660BB0,
     D_00660BF0,
     D_00660C10,
     D_00660C30,
     D_00660C50,
     D_00660C70,
-};
-
-ccEvMsgData* D_00660CD8[3] = {
     D_00660C88,
     D_00660CA0,
     D_00660BD0,
