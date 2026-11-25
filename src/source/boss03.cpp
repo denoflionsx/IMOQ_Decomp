@@ -596,6 +596,7 @@ void ccBoss03::CalcCamera()
 }
 
 // Pairs each shock frame, named by angle, with its leaf
+#line 1257
 void ccBoss03::SetupLaserShock()
 {
     ccObj* obj;
@@ -604,19 +605,28 @@ void ccBoss03::SetupLaserShock()
     ccSubstSearchResult res;
     ccChunkIndex* idx;
     char* c;
-    int index;
-    int len;
-    int i;
-    int li;
+    int index, len, i, li;
+
 
     if (actNum != 25) return;
 
     anm->GetSubstAdrs("OBJ_ex31les*", &res);
+
+
+
+
+
+
+
+
+
     for (i = 0; i < res.num; i++) {
         obj = (ccObj*)res.tbl[i].adrs;
         idx = obj->index;
+
         len = strlen(idx->name);
         c = idx->name + (len - 2);
+
 
         if (c[0] == '0' && c[1] == '0')
             index = 0;
@@ -643,25 +653,27 @@ void ccBoss03::SetupLaserShock()
         else if (c[0] == '5' && c[1] == '5')
             index = 11;
         else {
+
             index = -1;
         }
 
         if (index != -1) {
+
             li = index & 1;
             if (li) {
                 li = index - 1;
-            }
-            else {
+            } else {
                 li = index + 1;
             }
-
             shock[index].Init(obj, leaf[li].m_objLeaf, index);
         }
+
     }
 
     m_shockIdx = 0;
 }
 
+#line 1225
 static inline void ReleaseLeafHold(ccBoss03* b)
 {
     ccBoss03Leaf* leaf = (ccBoss03Leaf*)b->slaveCtrl[0];

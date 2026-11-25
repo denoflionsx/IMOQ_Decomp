@@ -9475,7 +9475,13 @@ changes.
 +0x6c) and writes the suffix-to-index tests as two-line single-statement `else if`
 branches, so no jump has a row of its own (+0xe4 through +0x29c). The final `else` stays
 braced, because retail starts a row at its closing brace, where the branches join
-(+0x2ac). All 44 retail row addresses match.
+(+0x2ac). Group the four integer locals in their original order and join the
+neighbor-selection `else` to its preceding brace. Recorded gaps reproduce all
+forty-three real rows at lines 1258–1331 and the complete retail line table
+byte for byte. Preserve substitution search/destruction, suffix mapping,
+neighbor choice and shock initialization. The following leaf-hold helper
+keeps its prior file-scope source anchor. All 75 compiler-only functions and
+function attributes remain exact; only the raw `.line` section changes.
 `ccBoss03::OnThinkNeutral` writes the explode-all order loop as a two-line
 single-statement `for` (no row at its step, +0x110) and the laser-or-drop choice as a
 two-line single-statement `if`/`else` (no row at +0x490). All 56 retail row addresses
