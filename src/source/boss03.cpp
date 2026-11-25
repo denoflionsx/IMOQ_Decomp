@@ -2543,22 +2543,30 @@ void ccBoss03::OnThinkLaser()
     }
 }
 
+#line 3732
 void ccBoss03::OnThinkRise()
 {
     switch (actProccess) {
     case 0:
         if (actCount++ == 0) {
+
             m_explodeLeafNum = 0;
+
+
             bossBlur->SetAbgr(0x60808080);
+
             changeCamera(3);
             m_camID = 3;
             ZERO_VECTOR(moveVector);
             moveSpd = 0.0f;
+
+
             LockPlayer(1);
             EraseCmndTarget();
+
+
             ccSeOnNote(0x3D, 0x24);
         }
-
         moveVector[2] = 250.0f;
         if (pos[2] >= 5000.0f) {
             moveVector[2] = 0.0f;
@@ -2570,37 +2578,52 @@ void ccBoss03::OnThinkRise()
         }
         break;
     case 1:
+
+
         moveVector[2] = 0.0f;
         if (actCount++ >= 15) {
             actCount = 0;
             actProccess++;
         }
+
         break;
     default:
+
         actCount++;
         if (actProccess == 2 && actCount >= 5) {
+
+
             scFadeDef->EntryFlash2(60, 60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
+
+
+
+
+
+
             actProccess++;
         }
 
-        if (actCount == 5) {
-            ccBoss03Leaf* leaf;
-            int i;
 
+
+        if (actCount == 5) { ccBoss03Leaf* leaf; int i;
             actCount = 0;
             leaf = (ccBoss03Leaf*)slaveCtrl[0];
+
+
+
             for (i = 0; i < 12; i++) {
                 if (!leaf->CheckExit() && leaf->m_bDrop && !leaf->m_bExplode) {
                     leaf->Order(26);
                     m_explodeLeafNum++;
                     return;
                 }
-
                 leaf++;
             }
         }
         break;
     }
+
 }
 
 #line 3814

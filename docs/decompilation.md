@@ -7640,6 +7640,14 @@ counters, projectile arguments and the recorded unused vector setup. Native
 code and function attributes remain exact; only the compiler object's `.line`
 section changes.
 
+`ccBoss03::OnThinkRise` groups the leaf scan's two locals on its guard's
+opening row, retaining their declaration order and scope. Recorded gaps
+reproduce all forty-two real rows at lines 3733–3812 and the complete retail
+line table byte for byte. Preserve rise arithmetic and thresholds, camera
+and player-lock setup, flash timing, twelve-leaf scan and first-eligible-leaf
+return. Native code and function attributes remain exact; only the compiler
+object's `.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
