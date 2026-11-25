@@ -7341,6 +7341,22 @@ match. Raw changes stay in debug sections and normalized private numeric
 suffixes; the data audit passes. Type-order metrics and declaration mappings
 are unchanged. The following think anchor stays at 1054.
 
+`ccBoss08_b::OnThinkRandomDrive` keeps its movement-state clear and four
+scalar resets on one row. Short camera-lock and angle-wrap guards remove the
+other five extra rows. Preserve the initial 150-degree turn, three 120-degree
+turns, frame-25/frame-30 timing, matrix order and every after-image call.
+The root locals share the opening-brace row, and each scoped turn local stays
+on its guard's opening row, retaining all eight local records.
+
+Move the first slowdown pragma before its `else if`, prefixing a clear flag
+for the newly covered `0xF0` literal. This lets the guard and `SpdDown` occupy
+consecutive retail rows while preserving the original two float flags. All
+72 rows reproduce retail lines 2372–2514 byte for byte; every function attribute
+matches. Only `.debug`, `.rel.debug` and `.line` change in the raw object;
+type-order metrics and declaration mappings are unchanged.
+Replace the old comment anchor with 2370 and restore the following element
+helper's original comment line with a forward 2235 directive.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
