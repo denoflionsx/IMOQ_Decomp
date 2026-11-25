@@ -31,6 +31,7 @@
 #include "source/party.h"
 #include "source/personal.h"
 #include "source/pgbreed.h"
+#include "source/pgrace.h"
 #include "source/sdmng.h"
 #include "source/skillparam.h"
 #include "source/player.h"
@@ -577,6 +578,12 @@ static inline short* GateRow(short (*l)[64], int server)
 static inline int GateRecord(ccSaveData* s, int server, int n)
 {
     return s->gateRecord[server][n];
+}
+
+// Mutation: the three Flag Race times of a course, counted from 1
+static inline ccGusoRaceRank* RaceRecord(ccSaveData* s, int course)
+{
+    return s->raceRank[course - 1];
 }
 
 static inline int GetGold(ccChar* c)
@@ -23462,7 +23469,89 @@ static short D_006822D0[5] = { 55, 51, 52, 53, 54 };
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRaceMenu__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRaceMenuDisp__10ccMenuCtrlFv);
+// Mutation: the Flag Race course list beside each course's three rivals and their placings
+void ccMenuCtrl::GusoRaceMenuDisp()
+{
+    ccMenuList* ml;
+    char str[160];
+    int x;
+    ccGusoRaceRival* rv;
+    int i;
+    int ox;
+
+    ml = &menuList[menu];
+    switch (exceptionDisp) {
+    case 1:
+        menuWindow->SetColor(7);
+        x = 256 - (ml->x + 2) * 14 / 2;
+        menuWindow->SetType(1);
+        menuWindow->SetPos(x, 144.0f);
+        menuWindow->DispSquare(ml->x, ml->y + 1, 0);
+        settingKanji[0]->SetColor(7);
+        settingKanji[0]->SetAlpha(alpha);
+        settingKanji[0]->SetClm(16, 0, 0, 1);
+        settingKanji[0]->SetPos(x + 28, 180.0f);
+        settingKanji[0]->MakePacket(0, 1);
+        settingKanji[0]->SetPos(x + 28, 200.0f);
+        settingKanji[0]->MakePacket(1, 1);
+        settingKanji[0]->SetPos(x + 28, 220.0f);
+        settingKanji[0]->MakePacket(2, 1);
+        settingKanji[0]->SetPos(x + 150, 160.0f);
+        settingKanji[0]->MakePacket(3, 1);
+        settingKanji[0]->SetPos(x + 204, 160.0f);
+        settingKanji[0]->MakePacket(4, 1);
+        settingKanji[0]->SetPos(x + 300, 160.0f);
+        settingKanji[0]->MakePacket(5, 1);
+        settingKanji[1]->SetColor(7);
+        settingKanji[1]->SetAlpha(alpha);
+        SetKanjiType(settingKanji[1], 3);
+        settingKanji[1]->SetClm(2, 0, 0, 8);
+        str[0] = 0;
+        rv = ccGetGusoRaceRival(game->server);
+        for (i = 0; i < 3; i++) {
+            ccKanjiStrcat(str, ccGetNpcParam(rv[i].npcNum)->base.name, 16);
+            if (rv[i].param[0] == 3) {
+                ox = x + 21;
+            } else if (rv[i].param[0] == 0) {
+                ox = x + 24;
+            }
+            else {
+                ox = x + 28;
+            }
+            settingKanji[1]->SetPos(ox + 140, i * 20 + 178);
+            settingKanji[1]->MakePacket(rv[i].param[0], 1);
+            if (rv[i].param[1] == 3) {
+                ox = x + 21;
+            } else if (rv[i].param[0] == 0) {
+                ox = x + 24;
+            }
+            else {
+                ox = x + 28;
+            }
+            settingKanji[1]->SetPos(ox + 216, i * 20 + 178);
+            settingKanji[1]->MakePacket(rv[i].param[1], 1);
+            if (rv[i].param[2] == 3) {
+                ox = x + 21;
+            } else if (rv[i].param[0] == 0) {
+                ox = x + 24;
+            }
+            else {
+                ox = x + 28;
+            }
+            settingKanji[1]->SetPos(ox + 292, i * 20 + 178);
+            settingKanji[1]->MakePacket(rv[i].param[2], 1);
+        }
+        strcat(str, raceMenuStr[2]);
+        settingKanji[0]->Extract(str);
+        settingKanji[1]->Extract(raceMenuStr[3]);
+        SetKanjiType(settingKanji[1], 0);
+        menuWindow->DispSelectCursol(x + 14, ml->select * 20 + 180, ml->x - 2, ml->select, alpha, 3);
+        break;
+    case 2:
+        GusoRecordMenuDisp();
+        break;
+    }
+}
 
 // Mutation: the Flag Race records stay up until a button is pressed
 void ccMenuCtrl::GusoRecordMenu()
@@ -23483,7 +23572,120 @@ void ccMenuCtrl::GusoRecordMenu()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRecordMenuDisp__10ccMenuCtrlFv);
+// Mutation: the current course's best three Flag Race times, filled up with the default
+// rankings; the line just set blinks after a race
+void ccMenuCtrl::GusoRecordMenuDisp()
+{
+    int y;
+    int n;
+    ccGusoRaceRank* rec;
+    char str[64];
+    ccGusoRaceRecord* def;
+    int t;
+    int k;
+    int m;
+    int s;
+    int f;
+    int i;
+
+    menuWindow->SetColor(7);
+    menuKanji->SetColor(7);
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    y = 96;
+    menuWindow->SetType(1);
+    menuWindow->SetPos(67.0f, y);
+    menuWindow->DispSquare(24, 12, 0);
+    menuWindow->SetPos(67.0f, y + 32);
+    menuWindow->DispLineH(24);
+    settingKanji[0]->Extract(raceMenuStr[0]);
+    settingKanji[0]->SetColor(7);
+    settingKanji[0]->SetAlpha(alpha);
+    settingKanji[0]->SetClm(16, 0, 0, 1);
+    settingKanji[0]->SetPos(95.0f, y + 16);
+    settingKanji[0]->MakePacket(0, 1);
+    settingKanji[0]->SetPos(95.0f, y + 64);
+    settingKanji[0]->MakePacket(1, 1);
+    settingKanji[0]->SetPos(95.0f, y + 128);
+    settingKanji[0]->MakePacket(2, 1);
+    settingKanji[0]->SetPos(95.0f, y + 192);
+    settingKanji[0]->MakePacket(3, 1);
+    y += 80;
+    n = 0;
+    rec = RaceRecord(saveData, game->server);
+    def = ccGetGusoRaceRecord(game->server);
+    for (i = 0; i < 3; i++) {
+        str[0] = 0;
+        if (rec[i].time) {
+            ccKanjiStrcat(str, PlName(), 16);
+            ccKanjiStrcat(str, ccGetNpcParam(rec[i].npcNum)->base.name, 16);
+            t = rec[i].time;
+        }
+        else {
+            ccKanjiStrcat(str, def[n].name, 16);
+            ccKanjiStrcat(str, ccGetNpcParam(def[n].npcNum)->base.name, 16);
+            t = def[n].time;
+            n++;
+        }
+
+        // Times count 30 per second
+        m = t / 1800;
+        t -= m * 1800;
+        s = t / 30;
+        t -= s * 30;
+        f = t * 100 / 30;
+        k = i + 1;
+        settingKanji[k]->Extract(str);
+        settingKanji[k]->SetColor(7);
+        settingKanji[k]->SetAlpha(alpha);
+        settingKanji[k]->SetClm(16, 0, 0, 1);
+        settingKanji[k]->SetPos(123.0f, y);
+        settingKanji[k]->MakePacket(0, 1);
+        settingKanji[k]->SetPos(123.0f, y + 16);
+        settingKanji[k]->MakePacket(1, 1);
+        font->SetPos(291, y);
+        font->MakeNum(0, 2, m + 100);
+        font->SetPos(315, y);
+        font->MakePacketStr((char*)":", 0);
+        font->SetPos(323, y);
+        font->MakeNum(0, 2, s + 100);
+        font->SetPos(347, y);
+        font->MakePacketStr((char*)":", 0);
+        font->SetPos(355, y);
+        font->MakeNum(0, 2, f + 100);
+        if (exceptionDisp == 2 && gusoRace->rank - 1 == i) {
+            t = ccSys->count % 24;
+            if (t > 12) {
+                t = 24 - t;
+            }
+
+            t = alpha * t / 12;
+            settingKanji[k]->SetColor(6);
+            settingKanji[k]->SetAlpha(t);
+            settingKanji[k]->SetPos(123.0f, y);
+            settingKanji[k]->MakePacket(0, 1);
+            settingKanji[k]->SetPos(123.0f, y + 16);
+            settingKanji[k]->MakePacket(1, 1);
+            font->SetColor(6);
+            font->SetAlpha(t);
+            font->SetPos(291, y);
+            font->MakeNum(0, 2, m + 100);
+            font->SetPos(315, y);
+            font->MakePacketStr((char*)":", 0);
+            font->SetPos(323, y);
+            font->MakeNum(0, 2, s + 100);
+            font->SetPos(347, y);
+            font->MakePacketStr((char*)":", 0);
+            font->SetPos(355, y);
+            font->MakeNum(0, 2, f + 100);
+            font->SetColor(7);
+            font->SetAlpha(alpha);
+        }
+
+        y += 64;
+    }
+}
 
 // Mutation: the registry keeper; talk, or open the item registry
 void ccMenuCtrl::RegistNpcMenu()
