@@ -316,6 +316,12 @@ public:
     // Mutation: out of line; ids from 18 index a second table
     int GetTalkNum(int id);
 
+    // Mutation: out of line; ids from 18 index a second table
+    int GetPartyTime(int id);
+
+    // Mutation: evmng's party-time update moved here; ids from 18 index a second table
+    void UpdatePartyTime(int id);
+
     int GetTactics()
     {
         return tactics;

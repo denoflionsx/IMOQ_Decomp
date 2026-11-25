@@ -60,5 +60,7 @@ public:
 
 void ccAddRtpcWeapon(int id);
 ccChar* ccSetRtownPC(int npcId, int marker);
+// Mutation: enters an event NPC at the position its event status selects
+ccChar* ccSetEventRtownPC(int npcId);
 
 #endif

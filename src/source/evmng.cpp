@@ -8,6 +8,7 @@
 #include "source/gmgate.h"
 #include "source/menuwin.h"
 #include "source/pgbreed.h"
+#include "source/pgrace.h"
 #include "source/stfroll.h"
 #include "source/strdemo.h"
 #include "source/strmsg.h"
@@ -6088,8 +6089,15 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
     if (i >= 4) {
         i = game->GetStatus();
         if (i == 2 || i == 3) {
+            // Mutation: the desktop menu may be gone
+            if (!dtMenu) {
+                return;
+            }
             while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
                 ccBreathThread(1);
+                if (!dtMenu) {
+                    return;
+                }
             }
             if (dtMenu->menu == -1) {
                 dtMenu->openReqNum = 7;
@@ -6102,6 +6110,7 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
             }
             ccMsg->Close();
             SetExternFlag(dtMenu, 1);
+            ccBreathThread(1);
         }
         else {
             while (ccMenu->CheckMenuType() != -1) {
@@ -6119,7 +6128,7 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
         return;
     }
 
-#pragma stale_hascall(0, 0, 0, 1, 0, 0, 0, 0, 0, 1)
+#pragma stale_hascall(0, 0, 1, 0, 1, 0, 1, 0, 0, 1)
     msgLayer = new ccLayer(242, 0);
     msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     ccInitMenuWindow(msgLayer);
@@ -6866,6 +6875,13 @@ void ccEvent::CamzCtrl()
     };
     ccEvCamz* lzp;
     S* s;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR vo;
+    sceVu0FVECTOR vd;
+    sceVu0FMATRIX mm;
+    float dz;
+    float dd;
     s = (S*)ccSpadAlloc(sizeof(S));
 
     lzp = &cam.zcam[0];
@@ -6893,6 +6909,30 @@ void ccEvent::CamzCtrl()
     cameraSetPos(s->pos, camID);
 
     sceVu0CopyVector(cam.cp, lzp->now);
+
+    // Mutation: apply the camera shake, as cameraSet does for the field camera
+    sceVu0SubVector(vo, activeCamPtr->view, activeCamPtr->pos);
+    vo[2] = 0.0f;
+    dz = atan2(vo[0], -1.0f * vo[1]);
+    sceVu0UnitMatrix(mm);
+    sceVu0RotMatrixZ(mm, mm, dz);
+    sceVu0MulMatrix(mm, mm, vibrateMatrix);
+    sceVu0ApplyMatrix(vo, mm, vibrateOffset);
+    sceVu0ScaleVector(vo, vo, 0.5f);
+    sceVu0SubVector(vd, activeCamPtr->view, activeCamPtr->pos);
+    dd = sqrtf(sceVu0InnerProduct(vd, vd));
+    if (dd < 280.0f) {
+        dd = dd / 280.0f;
+    }
+    else {
+        dd = 1.0f;
+    }
+    sceVu0AddVector(cp, activeCamPtr->pos, vo);
+    sceVu0AddVector(vp, activeCamPtr->view, vo);
+    sceVu0ScaleVector(vo, vo, dd);
+    sceVu0AddVector(vp, vp, vo);
+    cameraSetView(vp, camID);
+    cameraSetPos(cp, camID);
 
     cameraGetRot(s->pos, camID);
     cameraSetRot(s->pos, camID);
@@ -7205,7 +7245,8 @@ void ccStartEvent(int vol, int sf)
     int i;
     int grp;
 
-    for (i = 1; i < vol; i++) {
+    // Mutation: counts on from the clears already recorded
+    for (i = SaveOf()->clearFlag + 1; i < vol; i++) {
         SaveOf()->clearFlag++;
     }
     grp = 0;
@@ -7373,13 +7414,17 @@ void ccThEvent(ccTscb* tscb)
             if (compulsionGameOver) {
                 continue;
             }
+            // Mutation: the Grunty race holds events too
+            if (gusoRace) {
+                continue;
+            }
         }
         if (game->GetStatus() == 5 && !game->gameCntStop && eventMng->enablePhase >= 4) {
             for (int i = 1; i < 3; i++) {
                 int id = ccPartyManager.GetMemberID(i);
                 if (id > 0) {
-                    UpdatePartyTime(saveData, id);
-                    if (saveData->partyTime[id - 1] % 7560 == 0) {
+                    saveData->UpdatePartyTime(id);
+                    if (saveData->GetPartyTime(id) % 7560 == 0) {
                         saveData->AddFriendship(id, 1);
                     }
                 }
@@ -7392,25 +7437,44 @@ void ccThEvent(ccTscb* tscb)
         eventMng->actEvent = -1;
         int grp;
 
-        if (volumeNum == 1) {
-            for (grp = 0; grp < 50; grp++) {
+
+
+
+
+
+
+
+        // Mutation: volume 2's groups; each pass stops once an event disables the manager
+        for (grp = 50; grp < 100; grp++) {
+            if (eventMng->enablePhase < 0) {
+                break;
+            }
+            eventSub(grp);
+        }
+        if (volumeNum == 2) {
+            for (grp = 100; grp < 150; grp++) {
+                if (eventMng->enablePhase < 0) {
+                    break;
+                }
                 eventSub(grp);
             }
         }
-
-        for (grp = 50; grp < 100; grp++) {
-            eventSub(grp);
-        }
-
         for (grp = 150; grp < 200; grp++) {
+            if (eventMng->enablePhase < 0) {
+                break;
+            }
             eventSub(grp);
         }
-
         for (grp = 250; grp < 300; grp++) {
+            if (eventMng->enablePhase < 0) {
+                break;
+            }
             eventSub(grp);
         }
-
         for (grp = 350; grp < 400; grp++) {
+            if (eventMng->enablePhase < 0) {
+                break;
+            }
             eventSub(grp);
         }
 
@@ -7550,6 +7614,10 @@ void ccEntryEventMng()
     sceVu0FVECTOR pos;
     sceVu0FVECTOR rot;
 
+    // Mutation: field 126 enters nothing
+    if (game->field == 126) {
+        return;
+    }
     for (int i = 0; i < 16; i++) {
         ccEvEntry* ent = eventMng->GetEntry(i);
 
@@ -7563,13 +7631,19 @@ void ccEntryEventMng()
 
                         if (ent->marker >= 0) {
                             switch (game->GetArea()) {
-                            case 0: {
-                                ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[ent->marker]);
+                            case 0:
+                                // Mutation: marker 99 keeps the character where it stands
+                                if (ent->marker < 99) {
+                                    ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[ent->marker]);
 
-                                sceVu0CopyVector(pos, dmy->pos);
-                                sceVu0CopyVector(rot, dmy->rot);
+                                    sceVu0CopyVector(pos, dmy->pos);
+                                    sceVu0CopyVector(rot, dmy->rot);
+                                }
+                                else {
+                                    sceVu0CopyVector(pos, ch->pos);
+                                    sceVu0CopyVector(rot, ch->dirc);
+                                }
                                 break;
-                            }
                             case 1:
                             case 2: {
                                 ccEvPos* ep = 0;
@@ -7676,10 +7750,14 @@ void ccEntryEventMng()
                 SetBossEntry(eventMng, ent->code);
             }
             else if (t & 0x18) {
-                ccChar* ch;
+                ccChar* ch = 0;
 
                 if (t & 0x10) {
                     ch = ccSetMerchant(ent->code);
+                }
+                // Mutation: event NPCs place themselves
+                else if (ent->param == -1) {
+                    ccSetEventRtownPC(ent->code);
                 }
                 else {
                     ch = ccSetRtownPC(ent->code, -1);
@@ -7811,11 +7889,10 @@ void ccEntryEventMng()
             ccSetDog();
         case 2:
         case 3:
-            ccSetChibiGuso();
-            ccEntryRandomNpc();
-            break;
+        // Mutation: town 4 gets its random NPCs too
         case 4:
             ccSetChibiGuso();
+            ccEntryRandomNpc();
             break;
         }
     }
@@ -7837,6 +7914,10 @@ void ccRegisterEventMng(int flag)
 {
     ccInitRegisterAll();
 
+    // Mutation: field 126 registers nothing
+    if (game->field == 126) {
+        return;
+    }
     if (flag) {
         ccRegisterRegularGimmick();
         return;
@@ -7928,8 +8009,8 @@ void ccRegisterEventMng(int flag)
 
 static void ccRegisterDifficultyEnemy()
 {
-    int lsv;
     int ltp;
+    int lsv;
     int lrk;
 
     switch (game->area) {
@@ -7938,7 +8019,7 @@ static void ccRegisterDifficultyEnemy()
     case 1:
     case 2:
         if (game->field > 0) {
-            lsv = game->GetServer();
+            lsv = game->server;
             ltp = 6;
             EVENTAREA_INFO* info = worldman->GetEventAreaInfo();
             lrk = info->enemy;
@@ -7955,7 +8036,8 @@ static void ccRegisterDifficultyEnemy()
                 lrk = 0;
             }
 
-            if (game->area == 2) {
+            // Mutation: dungeon types 8 and 9 add no floor bonus
+            if (game->area == 2 && worldman->GetDungeonType() != 8 && worldman->GetDungeonType() != 9) {
                 int fl = game->floor + 1;
 
                 if (fl < 0) {
@@ -7966,11 +8048,11 @@ static void ccRegisterDifficultyEnemy()
             }
         }
         else {
-            lsv = game->GetServer();
+            lsv = game->server;
             ltp = worldman->GetFieldAttrb();
             WORDPARAM* wp = worldman->wordparam;
             lrk = (wp->areaLevel - 1) * 25 + 10 + wp->enemyOfs;
-            if (game->area == 2) {
+            if (game->area == 2 && worldman->GetDungeonType() != 8 && worldman->GetDungeonType() != 9) {
                 int fl = game->floor + 1;
 
                 if (fl < 0) {
@@ -8135,34 +8217,75 @@ static void ccRegisterRegularNpc()
 
 static void ccRegisterRandomNpc(int entNum)
 {
+    // Mutation: NPCs for the extra random slots, unlocked by event flags
+    static int extraNpc[6] = { 180, 181, 183, 182, 120, 121 };
+
     if (game->area == 0) {
         for (int i = 0; i < 16; i++) {
             SetRegistNpc(eventMng, i, -1);
         }
 
         int m = 16 - entNum;
+        switch (game->server) {
+        case 1:
+            m -= 2;
+            break;
+        case 2:
+            m -= 6;
+            break;
+        case 3:
+            m -= 2;
+            break;
+        case 4:
+            m -= 10;
+            break;
+        }
         if (m > 0) {
-            char list[50];
+            char list[56];
 
-            for (int i = 0; i < 50; i++) {
+            for (int i = 0; i < 56; i++) {
                 list[i] = 0;
+            }
+            if (!CheckEventFlag(saveData, 300, 62)) {
+                list[50] = 1;
+                list[51] = 1;
+                list[52] = 1;
+            }
+            if (!CheckEventFlag(saveData, 358, 62)) {
+                list[53] = 1;
+            }
+            if (!CheckEventFlag(saveData, 315, 62)) {
+                list[54] = 1;
+                list[55] = 1;
             }
 
             for (int i = 0; i < m; i++) {
-                int id = ccRand() % 50;
+                int id;
+
+                if (i < 3) {
+                    id = ccRand() % 50;
+                }
+                else {
+                    id = ccRand() % 56;
+                }
                 if (id < 0) {
                     id = -id;
                 }
                 for (;;) {
                     if (!list[id]) {
                         list[id] = 1;
-
-                        SetRegistNpc(eventMng, i, id + 30);
-                        ccRegisterNpc(id + 30);
+                        if (id > 49) {
+                            id = extraNpc[id - 50];
+                        }
+                        else {
+                            id += 30;
+                        }
+                        SetRegistNpc(eventMng, i, id);
+                        ccRegisterNpc(id);
                         break;
                     }
                     id++;
-                    if (id >= 50) {
+                    if (id >= 56) {
                         id = 0;
                     }
                 }
