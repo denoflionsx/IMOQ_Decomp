@@ -8066,6 +8066,29 @@ round trip. All 63 native functions match. Raw changes are limited to
 passes. Sixty-one of the unit's 62 owned tables are byte-exact, and all
 owned function attributes match.
 
+`ccPrimRadiate::setColorRadiate` writes each part's two color fields in the
+caller before applying them to the four vertices. The file-local
+`ApplyPartColors` helper (name ours) shares the existing alternating-vertex
+loop, and the recorded `ccPrimPart::setColorPart` API delegates to it after
+its field stores. All ten missing rows are recovered without new caller
+locals or changed instructions. Making the original helper non-inline does
+not recover the rows and emits a standalone body; retain its inline API.
+Restored gaps and a file-scope 1409 anchor reproduce all 50 real rows at
+lines 1410–1503, the complete table and function attributes exactly.
+Part selection, center interpolation, field/vertex color order, light range,
+color mask and literal-state directive remain intact. All 62 owned
+`enesub.cpp` tables and function attributes now match retail exactly, as do
+all 63 native functions. Raw changes are confined to `.debug`, `.rel.debug`,
+`.line` and numeric private `.strtab` suffixes; the complete data audit
+passes. Type-entry and full-definition order subsequences gain three and
+one matches respectively; exact-position type entries lose two. All other
+type-order, variable-owned and reference metrics are unchanged by this
+function change. The integrated upstream layouts additionally change
+entry-order subsequence/exact-position counts by +3/-5, definition-order
+counts by -2/-6 and variable-owned counts by -3/+6. Current line totals
+are 4,113 byte-exact, 4,135 relative-source and 4,148 row-address matches
+out of 4,397; the remaining tables lack 1,077 retail rows and have 118 extra.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

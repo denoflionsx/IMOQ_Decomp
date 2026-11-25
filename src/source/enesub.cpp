@@ -790,24 +790,30 @@ inline void ccOmniLight::SetFar(float e, float e2)
     farDownEnd2 = e2;
 }
 
-inline void ccPrimPart::setColorPart(unsigned int c0, unsigned int c1)
+static inline void ApplyPartColors(ccPrimPart* part)
 {
     ccPrimVert* lv;
     int j;
 
-    col0 = c0;
-    col1 = c1;
     for (j = 0; j < 4; j++) {
-        lv = &vert[j];
+        lv = &part->vert[j];
         if (j & 1) {
-            lv->color = col1;
+            lv->color = part->col1;
         }
         else {
-            lv->color = col0;
+            lv->color = part->col0;
         }
     }
 }
 
+inline void ccPrimPart::setColorPart(unsigned int c0, unsigned int c1)
+{
+    col0 = c0;
+    col1 = c1;
+    ApplyPartColors(this);
+}
+
+#line 1409
 void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
 {
     ccPrimPart* lc;
@@ -816,23 +822,38 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
     float lrate;
 
     if (type & 0x10) {
+
+
         if (type & 0x20) {
+
             if (partC) {
                 for (i = 0; i < pnum; i++) {
                     lc = &partC[i];
-                    lc->setColorPart(col0, col0);
+                    lc->col0 = col0;
+                    lc->col1 = col0;
+
+                    ApplyPartColors(lc);
                 }
             }
 
             if (part) {
                 for (i = 0; i < pnum; i++) {
                     lc = &part[i];
-                    lc->setColorPart(col0, col1);
+                    lc->col0 = col0;
+                    lc->col1 = col1;
+
+                    ApplyPartColors(lc);
                 }
             }
+
+
         }
         else {
+
+
+
             if (center && length) {
+
                 lrate = center / (center + length);
                 col2 = ccFractionalRgba(col0, col1, lrate);
             }
@@ -843,14 +864,20 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
             if (partC) {
                 for (i = 0; i < pnum; i++) {
                     lc = &partC[i];
-                    lc->setColorPart(col0, col2);
+                    lc->col0 = col0;
+                    lc->col1 = col2;
+
+                    ApplyPartColors(lc);
                 }
             }
 
             if (part) {
                 for (i = 0; i < pnum; i++) {
                     lc = &part[i];
-                    lc->setColorPart(col2, col1);
+                    lc->col0 = col2;
+                    lc->col1 = col1;
+
+                    ApplyPartColors(lc);
                 }
             }
         }
@@ -859,17 +886,28 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
         if (part) {
             for (i = 0; i < pnum; i++) {
                 lc = &part[i];
-                lc->setColorPart(col0, col1);
+                lc->col0 = col0;
+                lc->col1 = col1;
+
+                ApplyPartColors(lc);
             }
         }
     }
 
+
     if (lgt) {
+
+
+
         lgt->farDownStart = 0.0f;
         lgt->SetFar(1000.0f, 1000000.0f);
 #pragma stale_hascall(0, 1)
+
+
         lgt->SetColor(col0 & 0xFFFFFF, 1.0f);
     }
+
+
 }
 
 #line 1508
