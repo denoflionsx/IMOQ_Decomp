@@ -1754,25 +1754,35 @@ void ccBoss03::OnThinkChase()
 
 }
 
+#line 2871
 void ccBoss03::OnThinkEpitaphWave()
-{
-    int aws;
-
+{ int aws;
     switch (actProccess) {
     case 0:
+
         m_anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
         actProccess++;
         ccSeOn3D(0xDF, pos);
+
         break;
     case 1:
         if (actCount++ == 60) {
+
+
             ccBossSkillDamage(this, pos, 12);
         }
+
+
+
+
+
+
+
+
 
         if (anm->frameNow == 30) {
             ccSeOn3D(0xE0, pos);
         }
-
         if (actCount >= 35) {
             if (actCount == 36) {
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
@@ -1783,15 +1793,18 @@ void ccBoss03::OnThinkEpitaphWave()
             m_anmw->frameSpd = 0x200;
             m_anmw->SetMatrix_PosRotZYX(pos, dirc);
             DrawParts(m_anmw, 0);
+
+
             if (aws && anmStatus) {
                 ChangeAction(12, 3, 4);
             }
         }
         break;
     }
-
 #pragma stale_hascall(0, 1)
+
     SpdDown(0.0f, 5.0f);
+
 }
 
 #line 2923

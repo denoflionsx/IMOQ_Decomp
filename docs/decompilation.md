@@ -7621,6 +7621,15 @@ leaf-pointer setup function keeps its prior file-scope source anchor. Native
 code and function attributes remain exact; only the compiler object's `.line`
 section changes.
 
+`ccBoss03::OnThinkEpitaphWave` keeps `aws` on the opening-brace row and
+restores the gaps around its sound, damage and animation steps. All twenty-two
+real rows at lines 2872–2921 reproduce the complete retail line table byte
+for byte. Preserve the post-incremented damage timing, frame sound cue,
+wave/flash calls, animation APIs and completion guard. The speed pragma
+continues to cover only the final speed call's two literals. Native code
+and function attributes remain exact; only the compiler object's `.line`
+section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
