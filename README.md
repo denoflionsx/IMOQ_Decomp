@@ -109,10 +109,10 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,761 of 50,846 type entries
+references between entries. Across the 213 files, 9,762 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,732 of
-50,846 in order, with 1,524 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,733 of
+50,846 in order, with 1,523 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,225 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -146,11 +146,11 @@ exactly, retaining all 13 native matches in the unit.
 `ccThStaffRollLine::StopChar` reproduces all 15 real row addresses;
 13 rows have exact source coordinates, and two remain one line late.
 
-`ccThStaffRollCtrl::ChangePage` reproduces its complete retail line table
-and function attributes using the recorded page-count local.
+All 24 owned `stfroll.cpp` line tables have exact row addresses and function
+attributes; 13 tables, including the controller constructor and `ChangePage`, are byte-exact.
 
-All row addresses agree in 3,874 of 4,397 line tables. Of those, 2,958 also
-reproduce every column and the spacing between source lines, and 2,936 match
+All row addresses agree in 3,875 of 4,397 line tables. Of those, 2,959 also
+reproduce every column and the spacing between source lines, and 2,937 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:

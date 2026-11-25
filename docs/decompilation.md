@@ -7828,6 +7828,21 @@ All 24 native functions match; raw changes are confined to `.debug`,
 each gain one; all other type-order, variable-owned and reference metrics
 remain unchanged.
 
+`ccThStaffRollCtrl::ccThStaffRollCtrl` groups the controller/index stores
+and the ordered `x`/`y` setup on their retail rows, and keeps the zero stop-rate
+replacement with its guard. These remove five extra rows. Grouped locals
+preserve declaration order; the page-data sentinel uses an unbraced two-line
+break guard to fit the following increment row. All 33 real rows at lines
+471–547, the full line table and function attributes now match retail exactly.
+The nineteen embedded line constructors, layer/frame APIs, line stride and
+positions, page counting, sampler and mask allocations, initial status/page,
+exit flag and integer timing calculations remain intact. All 24 owned
+`stfroll.cpp` tables now have exact row addresses and function attributes;
+13 tables are byte-exact. All 24 native functions match. Raw changes are
+confined to `.debug`, `.rel.debug` and `.line`. Type-entry and full-definition
+order subsequences each gain one match while their exact-position counts each
+lose one; all variable-owned and reference metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

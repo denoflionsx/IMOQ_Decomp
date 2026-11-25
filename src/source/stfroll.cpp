@@ -311,59 +311,84 @@ static inline char* CcsName()
     return SR_CCS_NAME;
 }
 
+#line 470
 ccThStaffRollCtrl::ccThStaffRollCtrl()
 {
-    int i;
-    ccThStaffRollLine* lineTbl;
-    int x;
-    int y;
-    ccSRDataGrp* grp;
-
+    int i; ccThStaffRollLine* lineTbl;
+    int x, y; ccSRDataGrp* grp;
     srand(ccSys->count);
+
+
+
     lineTbl = LineTbl();
+
+
+
+
+
     m_layer = new ccLayer(0xC8, 0);
     m_layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     for (i = 0; i < 19; i++) {
         lineTbl->SetLayer(m_layer);
-        lineTbl->m_setCtrl = this;
-        lineTbl->m_lineIndex = i;
-        x = -262;
-        lineTbl->m_x = x;
-        y = i * 20 - 192;
-        lineTbl->m_y = y;
+        lineTbl->m_setCtrl = this; lineTbl->m_lineIndex = i;
+        x = -262; lineTbl->m_x = x; y = i * 20 - 192; lineTbl->m_y = y;
         lineTbl++;
     }
+
+
 
     grp = g_srDataGrp;
     m_pageNum = 0;
     m_pageIndex = 0;
-
     while (1) {
-        if (!grp->data && !grp->dataNum && !grp->bgName) {
+        if (!grp->data && !grp->dataNum && !grp->bgName)
             break;
-        }
-
         m_pageNum++;
         grp++;
     }
+
+
 
     m_bs = new ccBufferSampling;
     m_scale = 0.0f;
     m_rot = 0.0f;
     m_abgr = 0x40808080;
     m_rad = 0.0f;
+
+
     m_maskBG = new ccMask(1, 0);
     m_maskBG->layer = m_layer;
+
+
     m_maskBackShadow = 0;
+
+
+
+
+
+
     ChangeStatus(3);
     ChangePage(0);
     m_exit = 0;
-    m_stopNumRate = 44 / SR_RND_FADEIN_TIME;
-    if (m_stopNumRate == 0) {
-        m_stopNumRate = 1;
-    }
 
+
+    m_stopNumRate = 44 / SR_RND_FADEIN_TIME;
+    if (m_stopNumRate == 0) { m_stopNumRate = 1; }
     m_stopTimeRate = SR_RND_FADEIN_TIME / 44;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 549
