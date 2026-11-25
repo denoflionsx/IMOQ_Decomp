@@ -968,7 +968,127 @@ void ccAI::LeavePlayer()
 }
 
 // Detours: path finding in dungeons, open direction on fields
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTarget__4ccAIFP6ccChar);
+void ccAI::FollowTarget(ccChar* target)
+{
+    short ds;
+    ccSpcChar* bp;
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR tp;
+    sceVu0FVECTOR posP;
+    sceVu0FVECTOR dirc;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (ccCheckTarget(target) != 0) {
+
+        sceVu0CopyVector(posP, bp->posP);
+        sceVu0CopyVector(dirc, bp->dirc);
+
+        sceVu0CopyVector(tp, target->pos);
+        ccTransPosW2P(tp, tp);
+        sceVu0SubVector(ap, tp, posP);
+        ds = RAD2DEG(atan2f(ap[1], ap[0]));
+        ds += 0x4000;
+        dircTg = DEG2RAD(ds);
+
+        ap[2] = 0.0f;
+
+        distTg = (int)(sqrtf(sceVu0InnerProduct(ap, ap)) - bp->GetBaseParam()->width - target->GetBaseParam()->width);
+
+        if (bp->CheckAction(2)) {
+            dirc[2] = dircTg;
+        }
+
+        switch (game->area) {
+        case 2:
+            if (CheckFrontObstacle(dirc[2])) {
+                sceVu0FVECTOR s;
+                sceVu0FVECTOR g;
+                sceVu0CopyVector(s, bp->pos);
+                sceVu0CopyVector(g, target->pos);
+
+                if (navi.PathFindingInDungeon(s, g)) {
+                    return;
+                }
+                if (bp->moveFlag) {
+                    bp->moveFlag = 0;
+                    bp->runFlag = 0;
+                }
+                return;
+            }
+            break;
+        case 1: {
+            int n;
+            sceVu0FVECTOR g;
+
+            sceVu0CopyVector(g, target->pos);
+            n = CheckFrontObstacleF(g);
+
+            if (n > 0) {
+
+                if (detourCnt <= 0) {
+                    dirc[2] = aiOpenDirc;
+
+                    sceVu0CopyVector(bp->dirc, dirc);
+
+                    if (n == 2) detourCnt = 60;
+                    else if (detourCnt <= 0) detourCnt = 30;
+                } else if (n == 2) {
+                    detourCnt = 60;
+                }
+            } else if (n == 0 && detourCnt > 5) {
+                detourCnt = 5;
+            }
+            break;
+        }
+        }
+
+        if (bp->skillID <= 1) {
+
+            if (detourCnt <= 0) sceVu0CopyVector(bp->dirc, dirc);
+        }
+
+        if (mode == 2) {
+            if (bp->moveFlag) {
+
+                if (distTg < param->stopRange) {
+                    bp->moveFlag = 0;
+                    bp->runFlag = 0;
+
+                    return; } if (DistanceToTarget(getPartyMenberChar(0)) >= param->territory) {
+                    bp->moveFlag = 0;
+                    bp->runFlag = 0;
+                    return; }
+                bp->runFlag = 1;
+
+                return;
+            }
+            if (bp->CheckAction(1) && (distTg > param->stopRange || DistanceToTarget(getPartyMenberChar(0)) < param->territory)) {
+
+                bp->moveFlag = 1;
+
+                bp->runFlag = 1;
+            }
+
+        } else {
+            if (bp->moveFlag) {
+
+                if (distTg < param->stopRange) {
+                    bp->moveFlag = 0;
+                    bp->runFlag = 0;
+                    return; }
+                bp->runFlag = 1;
+
+                return;
+            }
+
+            if (bp->CheckAction(1) && distTg > param->attackRange) {
+                bp->moveFlag = 1;
+
+                bp->runFlag = 1;
+            }
+        }
+    }
+}
 
 void ccAI::FollowTargetTown(ccChar* target)
 {
@@ -1436,7 +1556,249 @@ toStrategy6:
 #line 4019
 
 // Refuses with a line; acknowledge-only commands just close
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandFulfilCheck__4ccAIFv);
+int ccAI::ChatCommandFulfilCheck()
+{
+    int n;
+    ccCondition* cp;
+    int i;
+
+
+
+
+    if ((cp = bodyPtr->GetCondition())->dead) {
+        if (!((rand() >> 3) & 3)) ChatMessageGhost();
+        goto deny;
+    }
+
+
+
+    if (cp->paralysis || cp->sleep || cp->confusion || cp->charm) {
+        ChatMessageConditionMinus();
+        goto deny;
+    }
+
+
+
+
+    if (chatCmdNew == 5) {
+
+
+
+        if (!CheckSkillList(chatCmdSkill)) {
+
+            n = SearchItemListBySkill(chatCmdSkill);
+
+
+            if (n != -1) {
+
+                chatCmdNew = 99;
+                chatCmdItem = n;
+
+
+                goto ok; }
+            ChatMessageCanNot();
+            goto deny;
+        }
+
+
+        if (!ccSkillCostCheck(bodyPtr, chatCmdSkill)) {
+
+            n = SearchItemListBySkill(chatCmdSkill);
+
+
+            if (n != -1) {
+
+                chatCmdNew = 99;
+                chatCmdItem = n;
+
+
+                goto ok; }
+            ChatMessageOOM();
+            goto deny;
+        }
+
+
+
+
+        firstTime = 1;
+
+
+
+
+    } else if (chatCmdNew == 13 || chatCmdNew == 14 || chatCmdNew == 0) {
+
+
+
+
+        if (game->inBattle != 1) {
+
+
+            ChatMessageNoBattleModeDeny();
+            goto deny;
+        }
+
+
+        if (chatCmdNew == 13) {
+            if (!CheckSkillList2(0, 0xE0)) {
+                ChatMessageCanNot();
+                goto deny;
+            }
+        }
+
+        else if (chatCmdNew == 14) {
+            if (!CheckSkillList2(1, 0xE0) && !SearchItemListByMagicAttack()) {
+
+                ChatMessageCanNot();
+                goto deny;
+            }
+        }
+
+
+        if (chatCmdNew == 0) {
+            if (!CheckSkillList2(0, 0xE0) && !CheckSkillList2(1, 0xE0) && !SearchItemListByMagicAttack()) {
+
+                ChatMessageCanNot();
+                goto deny;
+            }
+        }
+
+
+        firstTime = 1;
+
+
+    } else if (chatCmdNew == 16) {
+
+
+        i = CheckHealParty(100.0f);
+        if (i == -2) {
+            if (game->inBattle != 1) {
+                ChatMessageAccept();
+                goto cancel;
+            }
+        } else if (i == -1) {
+            ChatMessageOOM();
+            goto deny;
+        } else if (i == 0) {
+
+
+            ChatMessageCanNot();
+            goto deny;
+        }
+
+
+        firstTime = 1;
+
+
+    } else if (chatCmdNew == 18) {
+
+
+        if (!CheckBuffSkillListNum() && !SearchItemListByBuff()) {
+            ChatMessageCanNot();
+            goto deny;
+        }
+
+        if (BuffByPriority() == -1 && !ccAISysMsgSearchQueuedBuff(sysMsg.id)) {
+            ChatMessageNoMoreBuff();
+            goto cancel;
+        }
+
+
+        firstTime = 1;
+
+
+    } else if (chatCmdNew == 17) {
+
+
+        if (game->inBattle != 1) {
+
+
+            ChatMessageNoBattleModeDeny();
+            goto cancel;
+        }
+
+
+        if (!CheckSkillList2(-2, 0xE0) && !CheckItemList2(7)) {
+            ChatMessageCanNot();
+            goto deny;
+        }
+
+        if (DebuffByPriority() == -1 && !ccAISysMsgSearchQueuedDebuff(sysMsg.id)) {
+            ChatMessageNoMoreDebuff();
+            goto cancel;
+        }
+
+
+        firstTime = 1;
+
+
+    } else if (chatCmdNew == 19) {
+
+
+        if (game->area != 2 || (worldman->GetFieldType() == 4 && !game->dungeon)) {
+
+
+
+            ChatMessageDisableOcarinaDeny();
+            goto cancel;
+        }
+
+
+        if (!CheckItemList(0xD0001)) {
+
+
+            ChatMessageNoOcarinaDeny();
+            goto deny;
+        }
+
+
+
+        if (((ccSpcChar*)bodyPtr)->CheckAction(0) != 1 || bodyPtr->skillID) {
+
+
+
+            ChatMessageEquipNOT(1);
+            goto cancel;
+        }
+    }
+ok:
+
+
+    return 1;
+deny:
+    if (strategyCMD == 6) {
+        ChangeStrategyCMD(3);
+        skillMask = 4;
+        selfFlag = 1;
+
+    }
+    else {
+
+
+        skillMask = 0;
+    }
+
+
+    chatCmd = -1;
+    chatCmdFlag = -1;
+    return 0;
+cancel:
+
+
+
+    if (strategy == 3) {
+        skillMask = 4;
+        selfFlag = 1;
+    }
+    else {
+        skillMask = 0;
+    }
+
+
+
+    chatCmd = -1;
+    chatCmdFlag = 0;
+    return 0;
+}
 
 #line 4171
 
@@ -7897,12 +8259,96 @@ int ccAI::CheckTargetConditionBySkill(ccChar* tp, int sid)
 }
 
 // By skill or item, on the nearest enemy without sid
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DebuffForUnusedEnemy__4ccAIFii);
+int ccAI::DebuffForUnusedEnemy(int sid, int mode)
+{ int si; int iid; int nm; int m; int j; ccChar* p;
+    si = 0;
+    j = 0;
+    p = 0;
+
+    if (CheckSkillList(sid) && ((mode == 2 && ccSkillMaxCostCheck(bodyPtr, sid)) || ccSkillCostCheck(bodyPtr, sid))) si = 1;
+
+    iid = SearchItemListBySkill(sid);
+    if (iid != -1) si = 2;
+
+    if (ccGetSkillParam(sid)->type & 0x6000) {
+        if (ccAISys->SearchClassMessageP(0x60000, sid, 90)) return 0;
+        if (iid != -1 && ccAISys->SearchClassMessageP(0x70000, iid, 90)) return 0;
+    }
+
+    if (si) {
+next:
+        if (!p) {
+            p = SearchDebuffUnusedEnemy(sid);
+        } else {
+            p = unusedTargets[++j];
+        }
+        if (!p) { return 0; }
+
+        if (mode) return 1;
+
+        if (si == 1) {
+            nm = 0x60000;
+            if (ccAISys->SearchHistoryMessageP(nm, sid, 90, p) || ccAISys->SearchQueuedP(nm, sid, p)) goto next;
+            m = MsgID(this);
+            ccAISysMsgSendP(nm, -1, m, m, 0, GetFirstTime() ? 30 : 1, sid, p);
+        } else if (si == 2) {
+            nm = 0x70000;
+            if (ccAISys->SearchHistoryMessageP(nm, iid, 180, p) || ccAISys->SearchQueuedP(nm, iid, p)) goto next;
+            m = MsgID(this);
+            ccAISysMsgSendP(nm, -1, m, m, 0, GetFirstTime() ? 30 : 1, iid, p);
+        }
+        return 1;
+    }
+
+    return 0;
+}
 
 #line 13951
 
 #line 13971
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", BuffForUnusedFellow__4ccAIFii);
+int ccAI::BuffForUnusedFellow(int sid, int mode)
+{ int si; int iid; int nm; int m; int j; ccChar* p;
+    si = 0;
+    j = 0;
+    p = 0;
+
+    if (CheckSkillList(sid) && ((mode == 2 && ccSkillMaxCostCheck(bodyPtr, sid)) || ccSkillCostCheck(bodyPtr, sid))) si = 1;
+
+    iid = SearchItemListBySkill(sid);
+    if (iid != -1) si = 2;
+
+    if (ccGetSkillParam(sid)->type & 0x6000) {
+        if (ccAISys->SearchClassMessageP(0x60000, sid, 90)) return 0;
+        if (iid != -1 && ccAISys->SearchClassMessageP(0x70000, iid, 90)) return 0;
+    }
+
+    if (si) {
+next:
+        if (!p) {
+            p = SearchBuffUnusedFellow(sid);
+        } else {
+            p = unusedTargets[++j];
+        }
+        if (!p) { return 0; }
+
+        if (mode) return 1;
+
+        if (si == 1) {
+            nm = 0x60000;
+            if (ccAISys->SearchHistoryMessageP(nm, sid, 90, p) || ccAISys->SearchQueuedP(nm, sid, p)) goto next;
+            m = MsgID(this);
+            ccAISysMsgSendP(nm, -1, m, m, 0, GetFirstTime() ? 30 : 1, sid, p);
+        } else if (si == 2) {
+            nm = 0x70000;
+            if (ccAISys->SearchHistoryMessageP(nm, iid, 180, p) || ccAISys->SearchQueuedP(nm, iid, p)) goto next;
+            m = MsgID(this);
+            ccAISysMsgSendP(nm, -1, m, m, 0, GetFirstTime() ? 30 : 1, iid, p);
+        }
+        return 1;
+    }
+
+    return 0;
+}
 
 #line 13989
 

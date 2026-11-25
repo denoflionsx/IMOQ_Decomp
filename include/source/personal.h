@@ -388,8 +388,10 @@ public:
         int i;
 
         for (i = 0; i < 16; i++) {
-            if (msgBuff[i].state && msgBuff[i].name == n && msgBuff[i].param == p && msgBuff[i].pointer == ptr) {
-                return &msgBuff[i];
+            if (msgBuff[i].state && msgBuff[i].name == n && msgBuff[i].param == p) {
+                if (!ptr || msgBuff[i].pointer == ptr) {
+                    return &msgBuff[i];
+                }
             }
         }
 
