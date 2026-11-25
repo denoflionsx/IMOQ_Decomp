@@ -430,6 +430,14 @@ public:
         flag = num;
     }
 
+    // Mutation: fades alpha to a over t frames
+    void FadeAlpha(int a, int t)
+    {
+        alphaFadeTime = t;
+        alphaFadeAdd = ((alpha - a) << 16) / t;
+        alphaFadeEnd = a;
+    }
+
     void Ctrl()
     {
         int i;
@@ -544,6 +552,23 @@ public:
     void CtrlRn()
     {
         rn->Ctrl();
+    }
+
+    // Mutation: Ctrl() in two parts, for str1040, which runs br between them;
+    // retail inlines br one level shallower than the shade
+    void CtrlPre()
+    {
+        bs->Ctrl();
+        fd->Ctrl();
+        CtrlRn();
+    }
+
+    void CtrlPost()
+    {
+        sd->Ctrl();
+        if (bsn) {
+            bsn->Ctrl();
+        }
     }
 
     void Ctrl()
@@ -948,8 +973,7 @@ static void Func_str0820(ccTscb* tscb);
 static void Func_str0821(ccTscb* tscb);
 static void Func_str0880(ccTscb* tscb);
 static void Func_str0932(ccTscb* tscb);
-// Mutation: still assembly, so not yet static
-void Func_str1040(ccTscb* tscb);
+static void Func_str1040(ccTscb* tscb);
 static void Func_str1041(ccTscb* tscb);
 static void Func_str1050(ccTscb* tscb);
 static void Func_str1070(ccTscb* tscb);
@@ -962,6 +986,9 @@ static void Func_str9903(ccTscb* tscb);
 static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
                                          190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
 ccLayer* strEffLayer;
+// Mutation: str1040's captions, from strmsg
+extern ccEvMsgData strMsg1040[];
+extern ccEvMsgData strMsg1040p[];
 static sceVu0FVECTOR vecWork[8];
 static int vecWorkCnt;
 
@@ -1239,6 +1266,54 @@ public:
     /* 0x10 */ signed short msgCnt;
     /* 0x12 */ signed short msgf;
     /* 0x14 */ int color;
+
+    ccStrMsgEasy()
+    {
+        msgLayer = new ccLayer(1000, sysLayer.view);
+        msg[0] = new ccStrMsg;
+        msg[1] = new ccStrMsg;
+        msg[0]->SetLayer(msgLayer);
+        msg[0]->SetAlpha(0.0f);
+        msg[1]->SetLayer(msgLayer);
+        msg[1]->SetAlpha(0.0f);
+        msgCnt = 0;
+        msgf = 0;
+        msgTbl = 0;
+        color = 2;
+    }
+
+    ~ccStrMsgEasy()
+    {
+        delete msg[1];
+        delete msg[0];
+        delete msgLayer;
+    }
+
+    // Shows lines 0 to 3 of data in the current message
+    void SetMes(ccEvMsgData* data)
+    {
+        // FAKEMATCH: the cast puts the string ahead of the message in the call
+        msg[msgf]->SetMes((char*)data->str, 3);
+        msg[msgf]->CenterX(256);
+        msg[msgf]->CenterY(175);
+        msg[msgf]->FadeIn();
+        msg[msgf]->SetColor(color);
+    }
+
+    // Fades the current message out and switches to the other one
+    void Next()
+    {
+        msg[msgf]->FadeOut();
+        msgf ^= 1;
+    }
+
+    void Disp()
+    {
+        msg[0]->Fade();
+        msg[1]->Fade();
+        msg[0]->Disp();
+        msg[1]->Disp();
+    }
 }; /* size 0x18 */
 
 static inline void SetEffLayerView(ccStream* ccs)
@@ -3896,7 +3971,109 @@ static void Func_str0932(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str1040__FP6ccTscb);
+static void Func_str1040(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
+    ccScFade_sc* fd = ectrl->fd;
+    ccBufferShade_sc* sd = ectrl->sd;
+    ccStrMsgEasy* msg = new ccStrMsgEasy;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 621:
+        case 1586:
+        case 2106:
+        case 2961:
+        case 3411:
+        case 4416:
+            sd->flag = 0;
+            break;
+        case 340:
+            sd->EnableDepth(2, 8, 310.0f, 2.0f, 0);
+            sd->FadeAlpha(96, 20);
+            break;
+        case 1331:
+            sd->EnableDepth(2, 8, 1000.0f, 1.6f, 64);
+            break;
+        case 1676:
+            sd->EnableDepth(2, 8, 150.0f, 2.0f, 80);
+            break;
+        case 1752:
+            sd->EnableDepth(2, 8, 1000.0f, 1.6f, 64);
+            break;
+        case 2400:
+            sd->EnableDepth(2, 8, 335.0f, 2.0f, 80);
+            break;
+        case 2566:
+            sd->EnableDepth(2, 8, 750.0f, 2.0f, 80);
+            break;
+        case 3170:
+            sd->EnableDepth(2, 8, 1500.0f, 2.0f, 64);
+            break;
+        case 4146:
+            sd->EnableDepth(2, 8, 1500.0f, 1.0f, 80);
+            break;
+        case 4306:
+        case 4725:
+            sd->EnableDepth(2, 8, 1500.0f, 1.0f, 80);
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 700:
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[16] : &strMsg1040p[16]);
+                break;
+            case 710:
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[17] : &strMsg1040p[17]);
+                break;
+            case 720:
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[18] : &strMsg1040p[18]);
+                break;
+            case 730:
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[19] : &strMsg1040p[19]);
+                break;
+            case 709:
+            case 719:
+            case 729:
+            case 739:
+                msg->Next();
+                break;
+            case 809:
+                fd->Entry(20, 0, 0x80000000);
+                break;
+            case 800:
+                fd->Entry(20, 0x80000000, 0);
+                break;
+            case 819:
+                fd->Entry(20, 0, 0x40000000);
+                break;
+            case 801:
+                fd->Entry(20, 0x40000000, 0);
+                break;
+            case 829:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        ectrl->CtrlPre();
+        ectrl->br->Ctrl();
+        ectrl->CtrlPost();
+        msg->Disp();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete msg;
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
 
 static void Func_str1041(ccTscb* tscb)
 {
