@@ -6,6 +6,7 @@
 #include "source/datatbl.h"
 #include "source/filelib.h"
 #include "source/loaddisp.h"
+#include "source/sndlib.h"
 #include "system/cdvd.h"
 #include "system/font.h"
 #include "system/libccs.h"
@@ -349,6 +350,7 @@ void ccFileExistCheck(int loadtype)
     int i;
     int j;
     int num;
+    char name[32];
 
     if (existCheckFlag && !loadtype) {
         return;
@@ -374,11 +376,17 @@ void ccFileExistCheck(int loadtype)
             }
             exist[i] = 0;
         }
-        if (!exist[i]) {
-            delete ccsLoad[i];
-            ccsLoad[i] = 0;
-            dbgList[i].category = -1;
-            strcpy(dbgList[i].name, "NULL");
+        // Mutation: release only a stream whose file name still matches the old entry
+        if (!exist[i] && ccsLoad[i]) {
+            strcpy(name, ccsLoad[i]->ccsName);
+            strcat(name, ".CCS");
+            strupr(name);
+            if (strcmp(dbgList[i].name, name) == 0) {
+                delete ccsLoad[i];
+                ccsLoad[i] = 0;
+                dbgList[i].category = -1;
+                strcpy(dbgList[i].name, "NULL");
+            }
         }
     }
 
@@ -394,6 +402,10 @@ void ccLoadResourceFL()
     int sec;
 
     if (sceneFileListNum) {
+        if (ccSnd) {
+            ccEvVoiceStop();
+        }
+
         ccFileExistCheck(0);
         addFileCheck = 1;
         tsm2 = 0;
@@ -582,12 +594,14 @@ static void ccFileListLoad(void* data)
     }
     cmp = 0;
     openNum = 0;
-
     if (loadCheck()) {
-        if (tsm->param[1] == 0) {
-            if (!ccLoadDispCheck()) {
-                ccLoadDispInit();
-            }
+        if (tsm->param[1] == 0 && !ccLoadDispCheck()) {
+            ccLoadDispInit();
+        }
+
+        // Mutation: flag the load for the sound system
+        if (ccSnd) {
+            ccSnd->fileLoadFlag = 1;
         }
     }
 
@@ -727,10 +741,13 @@ static void ccFileListLoad(void* data)
         }
     }
     else {
+        if (ccSnd) {
+            ccSnd->fileLoadFlag = 0;
+        }
+
         tsm->param[0] = 0;
         while (1) {
-            tsm->Breath(1);
-        }
+            tsm->Breath(1); }
     }
 }
 
@@ -811,6 +828,10 @@ static void ccLoadFLStart()
     ccTscb* tsm;
     int i;
     int sec;
+
+    if (ccSnd) {
+        ccEvVoiceStop();
+    }
 
     ccFileExistCheck(1);
     i = 0;
