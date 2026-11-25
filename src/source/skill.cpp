@@ -172,11 +172,10 @@ int ccSkillAttributeCheck(ccSkillParam* param)
 
 int ccSkillCostConsume(ccChar* cp, ccSkillParam* param)
 {
-    if (cp->SP < param->cost) {
-        return 0;
-    }
+    if (param->cost > cp->SP) { return 0; }
 
-    cp->SP -= param->cost;
+
+    cp->SP = cp->SP - param->cost;
     return 1;
 }
 
@@ -772,8 +771,15 @@ int ccSkill::Main()
         }
     }
 
-    else if (ID) {
-        endFlag = 1;
+    else {
+        // FAKEMATCH: a switch gives this body the aligned label retail has
+        switch (ID) {
+        case 0:
+            break;
+        default:
+            endFlag = 1;
+            break;
+        }
     }
 
     if (holdFlag) {
@@ -1039,6 +1045,9 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
+            tType = 0xE0;
+
+
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1174,6 +1183,9 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
+            tType = 0xE0;
+
+
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1255,6 +1267,9 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
+            tType = 0xE0;
+
+
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1563,6 +1578,8 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
 
             cmnd = cmnd->GetCmndLink();
         }
+    } else {
+        result = 0;
     }
 
     ccSys->spadAdrs = (upointer)s;
@@ -1609,6 +1626,9 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
+            tType = 0xE0;
+
+
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1684,6 +1704,9 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
+            tType = 0xE0;
+
+
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1710,6 +1733,8 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
 
             cmnd = cmnd->GetCmndLink();
         }
+    } else {
+        result = 0;
     }
 
     ccSys->spadAdrs = (upointer)s;
@@ -1747,6 +1772,9 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
+            tType = 0xE0;
+
+
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1848,6 +1876,9 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
+            tType = 0xE0;
+
+
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -2678,9 +2709,15 @@ void ccSkill::TornadoSystem()
             ccSeOn3D(sndcode[level - 1], tStartPos);
 
             effSkillTornadeRingsPos(tStartPos, param->type & 0xFC, level);
-        }
-        else if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
-            if (ccCheckTarget(target) && !target->condition.dead) {
+
+        } else if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
+
+
+
+
+
+
+            if (ccCheckTarget(target) && !target->GetCondition()->dead) {
                 ccSkillDamage(creator, target, acFlag, ID);
             }
             else {
