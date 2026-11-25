@@ -11836,7 +11836,147 @@ int ccAI::ResurrectSPC(int danger)
 #line 15405
 
 // Null target: lowest HP under rate%; 1 if it acts itself
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealSPC__4ccAIFP6ccCharfi);
+int ccAI::HealSPC(ccChar* target, float rate, int danger)
+{ int i; int nm; int iid; int mhp; int msp; int bf; int dmg; ccSpcChar* tp; ccSpcChar* cp; ccSpcChar* op; ccCondition* cd;
+    mhp = 9999;
+    msp = 0;
+    bf = 0;
+    tp = 0;
+
+    if (game->inBattle == 1) bf = 1;
+
+    if (selfFlag) target = bodyPtr;
+
+    if (!target) {
+        for (i = 0; i < 3; i++) {
+            cp = (ccSpcChar*)getPartyMenberChar(i);
+            if (cp) {
+                if (cp->partyFlag > 0) {
+                    cd = &cp->condition;
+                    if (cp->condition.dead == 0 || cp->condition.dead == 5) {
+                        if (HpUnderRate(this, cp, rate)) {
+                            if (!CheckSolution(0x20000, cp)) {
+                                // In battle, an HP tie goes to the one with more SP
+                                if (mhp >= cp->HP) {
+                                    if (bf && mhp == cp->HP && msp > cp->SP) continue;
+
+                                    mhp = cp->HP;
+                                    msp = cp->SP;
+                                    tp = cp;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    else {
+        if (!HpUnderRate(this, target, rate)) return 0;
+
+        if (CheckSolution(0x20000, target)) return 0;
+
+        tp = (ccSpcChar*)target;
+    }
+
+    if (!tp) return 0;
+
+    dmg = tp->GetMaxHP() - tp->GetHP();
+
+    // Mutation: a heal skill is tried before an item unless in danger. mhp now holds
+    // the skill's recovery.
+    if (!danger) {
+        mhp = CheckHealHpSkill();
+        if (mhp) {
+            if (!selfFlag && mhp < dmg && game->inBattle != 1) {
+                op = (ccSpcChar*)CheckHealSkillOtherSPC(mhp);
+                if (op) {
+                    if (checkHealSkillOtherSPCFlag == -1 && ((rand() >> 3) & 1)) {
+                        nm = tp->CheckSysMsgID() | 0x20000;
+                        ccAISysMsgSend(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, GetFirstTime() ? 30 : 1);
+                        return 0;
+                    }
+                }
+            }
+
+            SysMsgFromMeToMe(0x20000, tp, GetFirstTime() ? 30 : 1, 0, 0);
+
+            if (firstTime) firstTime = 0;
+
+            return 1;
+        }
+
+        iid = SearchItemListByHeal(dmg);
+        if (iid == -1) return 0;
+
+        if (!selfFlag) {
+            if (game->inBattle != 1) {
+                op = (ccSpcChar*)CheckHealSkillOtherSPC(itemHealPoint(iid));
+                if (op) {
+                    if (checkHealSkillOtherSPCFlag == -1 || (rand() >> 3)) {
+                        nm = tp->CheckSysMsgID();
+                        if (checkHealSkillOtherSPCFlag != -1) nm |= 0x80000;
+                        else { nm |= 0x20000; }
+                        ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, GetFirstTime() ? 30 : 1, checkHealSkillOtherSPCFlag, 0);
+                        return 0;
+                    }
+                }
+            }
+        }
+
+        SysMsgFromMeToMe(0x80000, tp, GetFirstTime() ? 30 : 1, iid, 0);
+
+        if (firstTime) firstTime = 0;
+
+        return 1;
+    } else {
+        iid = SearchItemListByHeal(dmg);
+        if (iid != -1) {
+            if (!selfFlag) {
+                if (game->inBattle != 1) {
+                    op = (ccSpcChar*)CheckHealSkillOtherSPC(itemHealPoint(iid));
+                    if (op) {
+                        if (checkHealSkillOtherSPCFlag == -1 || (rand() >> 3)) {
+                            nm = tp->CheckSysMsgID();
+                            if (checkHealSkillOtherSPCFlag != -1) nm |= 0x80000;
+                            else { nm |= 0x20000; }
+                            ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, GetFirstTime() ? 30 : 1, checkHealSkillOtherSPCFlag, 0);
+                            return 0;
+                        }
+                    }
+                }
+            }
+
+            SysMsgFromMeToMe(0x80000, tp, GetFirstTime() ? 30 : 1, iid, 0);
+
+            if (firstTime) firstTime = 0;
+
+            return 1;
+        }
+
+        mhp = CheckHealHpSkill();
+        if (mhp) {
+            if (!selfFlag && mhp < dmg && game->inBattle != 1) {
+                op = (ccSpcChar*)CheckHealSkillOtherSPC(mhp);
+                if (op) {
+                    if (checkHealSkillOtherSPCFlag == -1 && ((rand() >> 3) & 1)) {
+                        nm = tp->CheckSysMsgID() | 0x20000;
+                        ccAISysMsgSend(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, GetFirstTime() ? 30 : 1);
+                        return 0;
+                    }
+                }
+            }
+
+            SysMsgFromMeToMe(0x20000, tp, GetFirstTime() ? 30 : 1, 0, 0);
+
+            if (firstTime) firstTime = 0;
+
+            return 1;
+        }
+    }
+
+    return 0;
+}
 
 #line 15498
 
