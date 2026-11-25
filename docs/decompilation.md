@@ -14285,6 +14285,13 @@ Double-precision absolute values and range additions, float comparisons and
 the byte result remain intact. Only the compiler object's `.line` section
 changes; its native code and function debug records remain exact.
 
+`DmgCheckCount` joins the damage-recovery `else if` to the preceding brace.
+Blank gaps around the two epitaph states restore all 36 real rows at lines
+2994–3068, including their absolute source lines. The signed HP arithmetic,
+virtual action calls, state resets and early returns retain their existing
+order. The following `MagicSquare` keeps its previous file-scope line anchor
+until its own line layout is recovered.
+
 `ActionEnd` keeps its guarded updates with their conditions and pairs the
 completion flag with the action-start reset on one source line. `Checkstate`
 keeps its distance-based pattern adjustment with the guard. Both reproduce

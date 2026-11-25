@@ -2401,17 +2401,27 @@ void ccBoss02::UnLockTarget()
     ResetData();
 }
 
+#line 2993
 void ccBoss02::DmgCheckCount()
 {
+
+
+
+
     if (actNum == 11 && EPITAPH_FLG == 0) {
         DmgCount = HP;
         return;
     }
-
     switch (EPITAPH_FLG) {
     case 0:
+
         if ((DmgCount - HP) * 10 >= DmgWait * 2) {
+
+
             if (MoveFlg == 4 || MoveFlg == 5 || MoveFlg == 6) {
+
+
+
                 DmgCount = HP;
                 ChangeAction(0, 0, 4);
                 MoveFlg = 15;
@@ -2420,21 +2430,36 @@ void ccBoss02::DmgCheckCount()
                 EraseCmndTarget();
                 return;
             }
-
             DmgCount = HP;
             ExSpinBackFlg = 1;
+
+
+
             if (actNum < 3) {
                 ChangeAction(0, 0, 4);
+
+
                 return;
             }
-        }
-        else if (DmgCount - HP < 0) {
+        } else if (DmgCount - HP < 0) {
             DmgCount = HP;
         }
+
         break;
     case 1:
+
+
+
         if (DmgCount - HP >= DmgWait) {
+
+
+
             if (MoveFlg == 4 || MoveFlg == 6) {
+
+
+
+
+
                 DmgCount = HP;
                 ChangeAction(12, 0, 4);
                 ActionStartFlg = 1.0f;
@@ -2444,15 +2469,17 @@ void ccBoss02::DmgCheckCount()
                 EraseCmndTarget();
                 return;
             }
-
             DmgCount = HP;
             ExSpinBackFlg = 1;
             ChangeAction(12, 0, 4);
         }
         break;
     }
+
+
 }
 
+#line 3043
 void ccBoss02::MagicSquare()
 {
     sceVu0FVECTOR tempPos;
