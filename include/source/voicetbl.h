@@ -45,5 +45,6 @@ extern VOICE_DATA inu1VoiceTblE[];
 extern VOICE_DATA inu2VoiceTblE[];
 extern VOICE_DATA inu3VoiceTblE[];
 extern VOICE_DATA fidhellVoiceTblE[];
+extern VOICE_DATA altVoiceTblE[];
 
 #endif
