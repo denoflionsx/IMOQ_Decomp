@@ -6228,6 +6228,19 @@ the raw symbol table exact. Type-entry and full-definition subsequences each
 increase by one, while each original-position count decreases by one; all
 other aggregate debug metrics remain unchanged.
 
+`ccCharHit::CollisionDetection` first stores the separation length in `dd`,
+then subtracts it from the summed radii. Separate assignments restore the
+radius-load row at `+0xc0` without changing registers or operation order.
+The root declarations share the opening brace row, retaining their order and
+the existing unused counter initialization. These forms and recorded gaps
+reproduce all 37 source rows at lines 394–513. Preserve self exclusion, mask
+checks, accumulated offsets, the model-check path and attribute update.
+Twenty-four of 27 owned hit-library line tables, all 27 native functions and
+all function attributes are exact, and all five image hashes pass. Only debug
+sections change. The type-entry and variable-owned subsequences each decrease
+by one, with two fewer variable-owned entries at their original indices;
+all other aggregate debug metrics remain unchanged.
+
 `MailList_control::TempResDataDel` keeps each array deletion, pointer reset
 and `flg = 1` on the guard line. Separate actions add six source rows. The
 short guards and recorded gaps reproduce the complete five-row table at

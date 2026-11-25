@@ -321,20 +321,30 @@ void ccCharHit::SetHitSW(int sw)
     }
 }
 
+#line 393
 int ccCharHit::CollisionDetection()
-{
-    int cnt;
-    float dd;
-    int result;
-    ccCharHit* pp;
-    sceVu0FVECTOR tp;
-
+{ int cnt; float dd; int result; ccCharHit* pp; sceVu0FVECTOR tp;
     cnt = 0; // UNUSED: for DWARF
+
     result = 0;
+
+
+
+
+
     sceVu0CopyVector(offset, FloatZeroVector);
+
+
     hitResultCharType = 0;
+
+
     if (hitSW) {
+
+
+
         pp = ccCharHitTop;
+
+
         if (pp == this) {
             if (ccCharHitTail == this) {
                 goto model;
@@ -343,37 +353,93 @@ int ccCharHit::CollisionDetection()
             pp = pp->next;
         }
 
+
         while (pp) {
+
+
+
+
+
+
+
+
+
             if (pp != this) {
+
+
                 if (pp->hitSW) {
+
+
                     if (mask & pp->type) {
+
+
                         sceVu0SubVector(tp, pp->pos, pos);
-                        dd = pp->radius + radius - sqrtf(sceVu0InnerProduct(tp, tp));
+                        dd = sqrtf(sceVu0InnerProduct(tp, tp));
+
+
+                        dd = pp->radius + radius - dd;
+
+
                         if (dd >= 0.0f) {
                             sceVu0SubVector(tp, pos, pp->pos);
                             sceVu0Normalize(tp, tp);
                             sceVu0ScaleVector(tp, tp, dd);
                             tp[3] = 0.0f;
+
+
                             sceVu0AddVector(offset, offset, tp);
                             result = 1;
+
+
                             hitResultCharType |= pp->type;
                         }
+
+
                     } } }
 
             pp = pp->next;
         }
     }
 model:
+
     if (mask2) {
+
+
         sceVu0CopyVector(tp, pos);
         tp[2] += height;
         tp[3] = 1.0f;
         attlibute = 0;
+
+
         if (-1.0f != ccModelHitCheckQ(offset, tp, radius, mask2, 1)) {
             result += 2;
             attlibute = checkHitResultAttlibute();
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     return result;
 }
