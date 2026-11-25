@@ -176,13 +176,16 @@ remain missing. Native code and function attributes remain exact.
 attributes. Sixty-one of the 62 owned `enesub.cpp` tables are byte-exact;
 all 63 native functions and all owned function attributes match.
 
-All row addresses agree in 4,094 of 4,397 line tables. Of those, 4,083 also
-reproduce every column and the spacing between source lines, and 4,061 match
+All row addresses agree in 4,147 of 4,397 line tables. Of those, 4,134 also
+reproduce every column and the spacing between source lines, and 4,112 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
-removed comments and code. The other 22 differ only in their absolute source lines:
-13 are member functions defined inside class bodies in headers, eight are game
-functions defined in `.cpp` files, and one is MSL's `vector::at`.
+removed comments and code. Statements that share a retail row share a line, and
+conditions and chained assignments that span several retail rows are written as
+nested `if` blocks and separate assignments. 22 tables differ only in their
+absolute source lines, mostly member functions defined inside class bodies in
+headers, and 13 more in line spacing. The other 250 lack 1,087 retail
+rows and have 118 rows retail does not.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,
