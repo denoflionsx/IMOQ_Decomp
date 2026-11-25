@@ -168,22 +168,6 @@ static ccEffect effStrWork[50];
 ccLayer* effSBL;
 static unsigned int effectSerialNum;
 
-static inline ccEffect* AllocEffect(int e)
-{
-    ccEffect* ep = 0;
-    ccEffectCtrl* cp = effc;
-
-    for (int i = 0; i < 500; i++) {
-        if (!cp->eff[i].status) {
-            ep = &cp->eff[i];
-            ep->InitEffect(e, 0);
-            break;
-        }
-    }
-
-    return ep;
-}
-
 ccEffectTbl effectTbl[173] = {
     { "particle", "ANM_x300", 1 },
     { "particle", "CMP_x403", 0 },
@@ -437,6 +421,48 @@ void ccSetQuaternion(float* q, float* v, float w)
     sceVu0CopyVector(q, t);
 }
 
+// Shortest-arc rotation from b to a
+int ccQuaternionArc(float* q, float* a, float* b)
+{
+    float axis[4];
+    float d;
+    float f;
+
+    ClearVector(q);
+    sceVu0OuterProduct(axis, b, a);
+    d = sceVu0InnerProduct(b, a);
+    f = sqrtf(2.0f * (1.0f + d));
+    if (f == 0.0f) {
+        q[2] = 1.0f;
+        ccSetQuaternion(q, q, DEG2RAD(0x7FFF));
+        return 1;
+    }
+    else {
+        float r = 1.0f / f;
+
+        q[0] = axis[0] * r;
+        q[1] = axis[1] * r;
+        q[2] = axis[2] * r;
+        q[3] = 0.5f * f;
+    }
+
+    return 0;
+}
+
+float ccQuaternionAngle(float* q)
+{
+    return 2.0f * acosf(q[3]);
+}
+
+void ccQuaternionAxis(float* v, float* q)
+{
+    float t[4];
+
+    sceVu0ScaleVectorXYZ(t, q, 1.0f / sinf(acosf(q[3])));
+    t[3] = 1.0f;
+    sceVu0CopyVector(v, t);
+}
+
 const int QX = 0;
 const int QY = 1;
 const int QZ = 2;
@@ -468,45 +494,7 @@ void ccQuaternionToMatrix(sceVu0FVECTOR* m, float* q)
     m[0][2] = xz + wy, m[1][2] = yz - wx, m[2][2] = 1.0f - (xx + yy);
 }
 
-// Shortest-arc rotation from a to b
-static inline void ccQuaternionArc(float* q, float* a, float* b)
-{
-    float axis[4];
-    float d;
-    float f;
-
-    ClearVector(q);
-    sceVu0OuterProduct(axis, a, b);
-    d = sceVu0InnerProduct(a, b);
-    f = sqrtf(2.0f * (1.0f + d));
-    if (f == 0.0f) {
-        q[2] = 1.0f;
-        ccSetQuaternion(q, q, DEG2RAD(0x7FFF));
-    }
-    else {
-        float r = 1.0f / f;
-
-        q[0] = axis[0] * r;
-        q[1] = axis[1] * r;
-        q[2] = axis[2] * r;
-        q[3] = 0.5f * f;
-    }
-}
-
-static inline float ccQuaternionAngle(float* q)
-{
-    return 2.0f * acosf(q[3]);
-}
-
-static inline void ccQuaternionAxis(float* v, float* q)
-{
-    float t[4];
-
-    sceVu0ScaleVectorXYZ(t, q, 1.0f / sinf(acosf(q[3])));
-    t[3] = 1.0f;
-    sceVu0CopyVector(v, t);
-}
-
+// FAKEMATCH: the original placement of this effect helper is unknown.
 static int PawSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out)
 {
     ccParticle* pp;
@@ -814,6 +802,12 @@ ccEffect* ccNewEffect(int e)
     return effc->NewEffect(e, 0);
 }
 
+ccEffect2* ccNewEffect2(int e)
+{
+    return effc->NewEffect2(e);
+}
+
+#line 1792
 void ccEffect::InitEffect(int effectID, int sw)
 {
     int t;
@@ -877,7 +871,7 @@ void ccEffect::InitEffect(int effectID, int sw)
     case 4:
     case 5:
         effPtr = new ccEff((ccEffChunk*)cp->adrs[effectID], 1);
-        static_cast<ccEff*>(effPtr)->SetPrim(static_cast<ccEff*>(effPtr)->GetPrim() & ~0x20);
+        static_cast<ccEff*>(effPtr)->SetPrim(static_cast<ccEff*>(effPtr)->GetPrim() & ~(ulong)0x20);
         break;
     case 1:
 
@@ -3434,13 +3428,25 @@ end:
     ccSys->spadAdrs = (upointer)s;
 }
 
+// Outbreak: Main reads target positions through this call
+float* ccEffTargetPos(ccChar* t)
+{
+    return t->pos;
+}
+
+#line 5469
 void ccEffect::FadeIn(int fadeInTime, int tt)
 {
-    int timeCnt = tt;
+    int timeCnt;
 
-    if (timeCnt < 0) {
+    if (tt < 0) {
         timeCnt = cnt;
     }
+    else {
+        timeCnt = tt;
+    }
+
+
 
     if (timeCnt <= fadeInTime) {
         transparency = (float)timeCnt / fadeInTime;
@@ -3792,7 +3798,7 @@ ccEffect* effFlareRing(float* pos, int col)
     ccEffect* eff;
     int clt;
 
-    eff = AllocEffect(7);
+    eff = effc->NewEffect(7, 0);
     if (eff) {
         eff->lifeTime = 15;
         sceVu0CopyVector(eff->pos, pos);
@@ -3831,7 +3837,7 @@ ccEffect* effHugeFlareRing(float* pos, int col)
     ccEffect* eff;
     int clt;
 
-    eff = AllocEffect(171);
+    eff = effc->NewEffect(171, 0);
     if (eff) {
         eff->lifeTime = 20;
         sceVu0CopyVector(eff->pos, pos);
@@ -3870,7 +3876,8 @@ ccEffect* effStackRangeRing(float* pos, int range)
     ccEffect* eff = 0;
     int life = 9;
 
-    eff = AllocEffect(172);
+
+    eff = effc->NewEffect(172, 0);
 
     if (eff) {
         sceVu0CopyVector(eff->pos, pos);
@@ -4161,7 +4168,7 @@ ccEffect* effLevelUp(ccChar* t)
 {
     ccEffect* eff;
 
-    eff = AllocEffect(2);
+    eff = effc->NewEffect(2, 0);
     if (eff) {
         SetTarget(eff, t);
         eff->lifeTime = 80;
@@ -4203,7 +4210,7 @@ ccEffect* effTransfer(ccChar* t)
     ccEffect* eff;
     sceVu0FVECTOR p;
 
-    eff = AllocEffect(4);
+    eff = effc->NewEffect(4, 0);
     if (eff) {
         SetTarget(eff, t);
         eff->lifeTime = 12;
@@ -4220,7 +4227,7 @@ ccEffect* effWarpTransfer(ccChar* t)
     ccEffect* eff;
     sceVu0FVECTOR p;
 
-    eff = AllocEffect(-25);
+    eff = effc->NewEffect(-25, 0);
     if (eff) {
         SetTarget(eff, t);
         eff->lifeTime = 2;
@@ -4288,10 +4295,6 @@ int effSmokeN(float* pos, float* speed, float scale, int life, int id, unsigned 
     return 0;
 }
 
-static inline float* WorldPosOf(ccCoord* c)
-{
-    return c->lwMatrix[3];
-}
 
 int ccEffPawSmoke(ccChar* tp, float speed)
 {
@@ -4309,11 +4312,11 @@ int ccEffPawSmoke(ccChar* tp, float speed)
     sceVu0RotMatrixZ(m, m, p[2]);
     op = (ccObj*)tp->clump->GetObjAdrsF("OBJ_t0 l foot", 0, 0);
     op->UpdateLWMatrix();
-    sceVu0CopyVector(lp, WorldPosOf(op));
+    sceVu0CopyVector(lp, op->lwMatrix[3]);
     lp[3] = 1.0f;
     op = (ccObj*)tp->clump->GetObjAdrsF("OBJ_t0 r foot", 0, 0);
     op->UpdateLWMatrix();
-    sceVu0CopyVector(rp, WorldPosOf(op));
+    sceVu0CopyVector(rp, op->lwMatrix[3]);
     rp[3] = 1.0f;
     if (lp[2] < rp[2]) {
         sceVu0CopyVector(p, lp);
@@ -5104,9 +5107,11 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
                 static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
             }
 
-            if (atr == 2) {
-                static_cast<ccEff*>(eff->effPtr)->SetPrim((static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~0x20) | 0x20);
-            }
+
+            if (atr == 0 || atr == 1) static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
+
+
+            if (atr == 2) static_cast<ccEff*>(eff->effPtr)->SetPrim((static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~(ulong)0x20) | 0x20);
         }
     }
 
@@ -7118,7 +7123,11 @@ ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
             tex = TexOf(eff);
             tex->rotate = DEG2RAD((rand() >> 3) & 0xF100);
 
-            tex->SetPrim((tex->GetPrim() & ~0x20) | 0x20);
+
+
+
+
+            tex->SetPrim((tex->GetPrim() & ~(ulong)0x20) | 0x20);
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
 
@@ -7313,7 +7322,9 @@ ccEffect* effAbilityDown(ccChar* tp, int ab)
 
 int checkEffAbilityColor(int ab)
 {
-    int col = 6;
+
+    int col;
+
     switch (ab) {
     case 29:
     case 13:
@@ -7349,6 +7360,9 @@ int checkEffAbilityColor(int ab)
     case 4:
     case 6:
         col = 5;
+        break;
+    default:
+        col = 6;
         break;
     }
 
