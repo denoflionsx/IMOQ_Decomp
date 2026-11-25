@@ -337,6 +337,9 @@ public:
 
     int GetNpcTradeIndex(int id);
 
+    // Mutation: presents by character id; ids from 18 index a second table
+    int GetSpcPresent(int id);
+
     int GetInuCount(int n)
     {
         return inuCount[n];
