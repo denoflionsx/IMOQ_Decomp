@@ -752,7 +752,8 @@ void ROOTTOWN03::DrawMap()
                 fx = MapStep(fpos[0], stepw) + 16;
                 fy = MapStep((int)(-1.0f * fpos[1]), steph) + 46;
                 if (InMapY(24.0f + (80.0f + (mapY + fy) - cy - addy))) {
-                    fz = 24.0f + (80.0f + (mapY + fy) - cy - addy);
+                    // FAKEMATCH: the redundant cast keeps this out of CSE with the InMapY test.
+                    fz = 24.0f + (80.0f + (mapY + (int)fy) - cy - addy);
                     if (fz < 196.0f) {
                         map[3]->SetTexPos(0xE8, i * 24 + 0x90, 1);
                         map[3]->SetDrawSize(24.0f, 24.0f);
