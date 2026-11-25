@@ -252,16 +252,19 @@ void ccSaveSys::EndReq()
         ccDeleteThread(tscb);
         tscb = 0;
     }
+    game->pauseFlag = 0;
 }
 
 void ccSaveSys::SlotSelectReq()
 {
+    game->pauseFlag = 0;
     proccess = 2;
     result = 13;
 }
 
 void ccSaveSys::LoadInfoReq(int pn)
 {
+    game->pauseFlag = 1;
     InitInfo();
 
     proccess = 3;
