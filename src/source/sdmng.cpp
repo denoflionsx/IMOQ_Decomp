@@ -709,7 +709,7 @@ void ccSaveSys::MainProccess()
 
 
             for (i = 0; i < (int)(sizeof(ccSaveData) + sizeof(ccSaveDataEx)); i++) {
-                im = *(unsigned char*)((int)sd + i);
+                im = *(unsigned char*)((spointer)sd + i);
                 sum0 += im;
             }
             sum1 = info->sum; if (sum1 == sum0) {
@@ -758,7 +758,7 @@ void ccSaveSys::MainProccess()
 
 
             for (i = 0; i < (int)sizeof(ccSaveData); i++) {
-                im = *(unsigned char*)((int)sd + i);
+                im = *(unsigned char*)((spointer)sd + i);
                 sum0 += im;
             }
             sum1 = info->sum; if (sum1 == sum0) {
@@ -828,7 +828,7 @@ void ccSaveSys::MainProccess()
 
 
         for (i = 0; i < (int)(sizeof(ccSaveData) + sizeof(ccSaveDataEx)); i++) {
-            im = *(unsigned char*)((int)sd + i);
+            im = *(unsigned char*)((spointer)sd + i);
             sum0 += im;
         }
 
