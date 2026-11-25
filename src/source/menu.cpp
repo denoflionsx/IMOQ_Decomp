@@ -23758,6 +23758,8 @@ static int D_006822F0[4][6] = {
     { -3, -4, -1, -1, -1, -1 },
 };
 
+// Mutation: the item registry. Opening it flags everything the player holds, reports the new
+// entries, and completing it once gives a wallpaper, a BGM and seven movies
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RegistMenu__10ccMenuCtrlFv);
 
 // Mutation: one page of a registry list; ids the player never had stay dark
