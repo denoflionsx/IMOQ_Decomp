@@ -1165,6 +1165,7 @@ public:
     void Init();
     void Draw();
     void OnCinemaMode(int skillID);
+    void OnCinemaModeSkill(int skillID);
     void OffCinemaMode();
     void Release();
     void DeleteAllEffects();
@@ -1174,6 +1175,14 @@ public:
 typedef char check_size_ccBossEffManager[sizeof(ccBossEffManager) == 0x1038 ? 1 : -1];
 
 extern ccBossEffManager* _g_bossEffManager;
+
+// Mutation: shows a boss skill's name, looked up by skill ID for the current server.
+inline void ccBossCinemaSkill(int skillID)
+{
+    if (_g_bossEffManager) {
+        _g_bossEffManager->OnCinemaModeSkill(skillID);
+    }
+}
 
 inline unsigned char IsBossEffEnabled(ccIBossEff* eff)
 {

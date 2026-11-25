@@ -79,6 +79,12 @@ public:
     {
         ZrotControlFlg = f;
     }
+
+    // Mutation: inferred setter; it evaluates the camera before the range.
+    void SetMaxRenge(float r)
+    {
+        MaxRenge = r;
+    }
 }; /* size 0x150 */
 typedef char check_size_ccBossCam[sizeof(ccBossCam) == 0x150 ? 1 : -1];
 
