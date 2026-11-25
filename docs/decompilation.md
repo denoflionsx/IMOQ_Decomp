@@ -7533,6 +7533,16 @@ parameter-one store, boss update/exit loop and permanent breathing loop.
 Only `.line` changes in the raw object; function attributes, type-order
 metrics and declaration mappings are unchanged. Construction stays at 336.
 
+`ccBoss02::Pattern06` places the acceleration literal-state pragma before
+the outer distance test. Prefix clear flags for the newly covered `500.0f`
+and `20` literals, retaining the original clear/set flags for `150.0f` and
+`50.0f`. This lets the counter guard and `SpdUp` occupy consecutive source
+rows. With recorded gaps, all eleven rows reproduce retail lines 2239–2260
+byte for byte. Preserve the distance thresholds, acceleration values,
+counter increment/reset and reset call. Only `.line` changes in the raw
+object; function attributes, type-order metrics and declaration mappings
+are unchanged. The next pattern stays at 2267.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
