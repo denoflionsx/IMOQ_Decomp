@@ -9491,9 +9491,14 @@ neighbor choice and shock initialization. The following leaf-hold helper
 keeps its prior file-scope source anchor. All 75 compiler-only functions and
 function attributes remain exact; only the raw `.line` section changes.
 `ccBoss03::OnThinkNeutral` writes the explode-all order loop as a two-line
-single-statement `for` (no row at its step, +0x110) and the laser-or-drop choice as a
-two-line single-statement `if`/`else` (no row at +0x490). All 56 retail row addresses
-match.
+single-statement `for` (no row at its step, +0x110) and the laser-or-drop choice
+as a two-line single-statement `if`/`else` (no row at +0x490). Leave the initial
+wait assignment under an unbraced guard and group the scoped `leaf` and `i`
+declarations on one row. Recorded gaps reproduce all fifty-five real rows at
+lines 2500–2669 and the complete retail line table byte for byte. Preserve
+pattern priorities, random calls, dropped-leaf helper, PP decisions and all
+flag stores. Native code and function attributes remain exact; only the
+compiler object's `.line` section changes.
 `ccBoss03::OnThinkEscape` sets the new heading before copying it into the first action
 angle, as retail's row at the copy (+0xac) shows, and writes both heading wraps and the
 alternating heading as two-line single-statement branches (no rows at +0xf4, +0x184 or

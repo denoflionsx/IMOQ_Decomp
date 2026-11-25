@@ -1523,41 +1523,51 @@ static inline int CountDroppedLeaves(ccBoss03* b)
     return cnt;
 }
 
+#line 2499
 void ccBoss03::OnThinkNeutral()
 {
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
+
+
     ccSetDirc(&dirc[2], targetDirc, 0x100);
-    if (actCount++ == 0) {
+
+
+    if (actCount++ == 0)
         m_atkWait = abs(ccRand() & 0x3D);
-    }
-
     moveSpd = 0.0f;
-    targetChar = SelectTarget(0, 999999.0f);
-    if (!targetChar) {
-        if (m_bPrepareExplodeAll) {
-            ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
-            int i;
 
+
+    targetChar = SelectTarget(0, 999999.0f);
+
+
+    if (!targetChar) {
+
+
+
+        if (m_bPrepareExplodeAll) {
+            ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0]; int i;
             for (i = 0; i < 12; i++)
                 leaf[i].Order(27);
         }
-
         return;
     }
-
     CalcTargetInfo();
+
+
     if (!m_dmgCount) {
         ChangeAction(31, 3, 4);
         m_dmgCount = (ccRand() & 0x1F) + 50;
         return;
     }
 
+
     if (m_bPrepareExplodeAll) {
         ChangeAction(27, 3, 4);
         m_bPrepareExplodeAll = 0;
         return;
     }
+
 
     if (m_bDropping) {
         ChangeAction(20, 3, 4);
@@ -1566,13 +1576,18 @@ void ccBoss03::OnThinkNeutral()
 
     if (m_breserveLaser) {
         if (CountDroppedLeaves(this) == 0) {
+
             if (m_bHighDrive && m_laserCount > 0) {
                 ChangeAction(5, 3, 4);
                 m_laserCount = 0;
+
+
                 m_breserveLaser = 0;
                 m_bReserveLeafDrop = 1;
+
                 return;
             }
+
 
             ChangeAction(25, 3, 4);
             m_breserveLaser = 0;
@@ -1580,13 +1595,17 @@ void ccBoss03::OnThinkNeutral()
             m_laserCount++;
             return;
         }
-
         ChangeAction(30, 3, 4);
         return;
     }
 
+
     if (m_bReserveLeafDrop) {
         if (CountDroppedLeaves(this) == 12) {
+
+
+
+
             if (GetPP() > GetMaxPP() >> 2)
                 m_breserveLaser = 1;
             else
@@ -1595,14 +1614,86 @@ void ccBoss03::OnThinkNeutral()
             ChangeAction(26, 3, 4);
             return;
         }
-
         m_bReserveLeafDrop = 0;
         ChangeAction(20, 3, 4);
         return;
     }
 
+
     m_bReserveLeafDrop = 1;
     ChangeAction(20, 3, 4);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 2671
