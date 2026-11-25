@@ -7708,6 +7708,18 @@ The local names, types, order and scopes, first-free-slot selection, random
 placement and vector APIs are preserved. Raw changes are confined to `.line`,
 with exact native code and function attributes. This remains a partial recovery.
 
+`ccMerchan::main` keeps the successful system-operator return with its guard,
+as the matched town-NPC `main` does, and cuddles the collision fallback at its
+verified row. Both extra rows disappear; 20 of 21 real rows now reproduce
+retail lines 434–491 exactly. The dispatch row on line 447 still starts at
++0x7c rather than +0x80, including the NPC-ID load instead of starting at the
+first comparison constant. A two-case switch adds two instructions; reversing
+the equality operands preserves native code but leaves the row unchanged.
+The original comparisons remain. Distance calculation, camera test, operator
+and breeder dispatch, collision counters, animation and transparency APIs,
+locals and scopes are preserved. Only `.line` changes, with native code and
+function attributes exact. This remains a partial line-table recovery.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

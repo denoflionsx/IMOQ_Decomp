@@ -359,39 +359,63 @@ ccMerchan::ccMerchan(ccEntry* ent)
 
 }
 
+#line 433
 unsigned char ccMerchan::main()
 {
     int camFlag;
     float l;
-
     ccTransPosW2P(posP, pos);
+
     l = sqrt(posP[0] * posP[0] + posP[1] * posP[1] + posP[2] * posP[2]);
+
     camFlag = ccCheckCameraDeg(pos, 0x3000);
+
+
+
+
+
     if (npcID == 0x1D || npcID == 0x9E) {
-        if (sysopeAct()) {
-            return 1;
-        }
-    }
-    else {
+        if (sysopeAct()) { return 1; }
+    } else {
         breederAct();
     }
 
+
+
+
+
+
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
+
+
+
         bodyHitFlag = 1;
         bodyHitCnt++;
-    }
-    else {
+    } else {
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
 
+
     if (l < 4600.0f && camFlag) {
         anm->AnimateForward();
         anm->SetMatrix_PosRotZYX(pos, dirc);
+
+
         setTransparency = transparency = transrate;
         Draw();
     }
+
+
+
+
+
+
+
+
 
     return 0;
 }
