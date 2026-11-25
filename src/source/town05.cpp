@@ -335,7 +335,7 @@ void ROOTTOWN05::DrawMap()
     sceVu0FVECTOR direc; sceVu0FVECTOR pos; sceVu0FVECTOR fpos;
     int i; int addy; int cy; float x;
     float y; int alpha; int coveralpha;
-    int fx; int fy; float fz; int fa;
+    int fx; int fy; float fz; int fa; int fb;
     addy = 0;
     cy = (maph - 160) / 2;
 
@@ -427,10 +427,10 @@ void ROOTTOWN05::DrawMap()
                     if (fa < 11) {
                         map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
                     }
-                    fa = (int)(172.0f - fz);
-                    if (fa < 0) fa = 0;
-                    if (fa < 11) {
-                        map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                    fb = (int)(172.0f - fz);
+                    if (fb < 0) fb = 0;
+                    if (fb < 11) {
+                        map[3]->SetAlpha((int)((fb * 12) * raceFlag[i]->GetAlpha()));
                     }
                     map[3]->MakePacket(0, 1);
                     map[3]->ctrl &= ~0x20;
