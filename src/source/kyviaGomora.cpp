@@ -1239,7 +1239,8 @@ void kyviaGomora::CheckCountAtkTime()
             }
 
             num = 0;
-            for (pc = cmndPcRoot; pc; pc = pc->GetCmndLink()) {
+            pc = cmndPcRoot;
+            for (; pc; pc = pc->GetCmndLink()) {
                 num++;
             }
 

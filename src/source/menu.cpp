@@ -5791,7 +5791,8 @@ void ccMenuCtrl::ChatMenu3()
         }
     }
     else {
-        for (cmndc = cmndSortRoot; cmndc; cmndc = cmndc->cmndSort) {
+        cmndc = cmndSortRoot;
+        for (; cmndc; cmndc = cmndc->cmndSort) {
             if (cmndc->cmndDist <= 2200.0f) {
                 con = cmndc->GetCondition();
                 if ((cmndc->base->type & 0xE0) && con->dead == 0) {
@@ -5859,7 +5860,8 @@ void ccMenuCtrl::ChatMenu3()
                 cmndc = cmndObjRoot;
             }
 
-            for (i = 0; cmndc; cmndc = cmndc->cmndLink) {
+            i = 0;
+            for (; cmndc; cmndc = cmndc->cmndLink) {
                 if (cmndc != cmndTarget && cmndc->condition.dead == 0) {
                     sceVu0CopyVector(pos1, cmndc->posP);
                     sceVu0SubVector(pos1, pos1, pos0);
@@ -6644,7 +6646,8 @@ void ccMenuCtrl::ItemMenuDisp()
                                 ccChar* cmnd;
                                 sceVu0FVECTOR pos;
 
-                                for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->GetCmndSort()) {
+                                cmnd = cmndSortRoot;
+                                for (; cmnd; cmnd = cmnd->GetCmndSort()) {
                                     if (cmnd->cmndDist <= 7000.0f && (cmnd->base->type & 0x28000)) {
                                         sceVu0CopyVector(pos, cmnd->pos);
                                         if (ccCheckCameraDeg(pos, 0x1400)) {
@@ -7411,7 +7414,8 @@ void ccMenuCtrl::TargetMenu()
             if (il->category == 13 && il->id == 0) {
                 sceVu0FVECTOR pos;
 
-                for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->GetCmndSort()) {
+                cmnd = cmndSortRoot;
+                for (; cmnd; cmnd = cmnd->GetCmndSort()) {
                     if (cnum >= 8) {
                         break;
                     }
@@ -9996,7 +10000,8 @@ void ccMenuCtrl::EquipmentMenuDisp()
 
         eid[i] = -1;
         if (il->category == ca && il->id != id) {
-            if ((eqp = ccGetEquipParam(ca, il->id))->level <= elv) {
+            eqp = ccGetEquipParam(ca, il->id);
+            if (eqp->level <= elv) {
                 eid[my] = il->id;
                 my++;
             } }
@@ -18722,7 +18727,8 @@ void ccMenuCtrl::BuyMenuDisp()
             ccKanjiStrcat(str, strI, 16);
         }
 
-        if (++y >= ml->y) {
+        ++y;
+        if (y >= ml->y) {
             break;
         }
     }

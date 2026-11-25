@@ -11098,7 +11098,8 @@ int ccAI::SelectAttackSkill(ccChar* tp)
                                     } }
                             insertMagic:
                                 if (((ccSpcParam*)bodyPtr->personality)->job == 5 || !param->mercy || sp->tHP >= sp->sDmg[j] || sp->tHP >= sp->cDmg || firstTime) {
-                                    for (k = max - 1; k > j; k--) {
+                                    k = max - 1;
+                                    for (; k > j; k--) {
                                         sp->sDmg[k] = sp->sDmg[k - 1];
                                         sp->sSP[k] = sp->sSP[k - 1];
                                         sp->sSkill[k] = sp->sSkill[k - 1];
@@ -11141,9 +11142,10 @@ int ccAI::SelectAttackSkill(ccChar* tp)
                                     continue;
                                 }
 
-                                if (sp->sDmg[j] != 0 && sp->cSP > sp->sSP[j]) {
-                                    goto ratioPhysical;
-                                }
+                                if (sp->sDmg[j] != 0) {
+                                    if (sp->cSP > sp->sSP[j]) {
+                                        goto ratioPhysical;
+                                    } }
                             insertPhysical:
                                 if (!param->mercy || sp->tHP >= sp->sDmg[j] || sp->tHP >= sp->cDmg || firstTime) {
                                     for (k = max - 1; k > j; k--) {

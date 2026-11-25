@@ -479,7 +479,7 @@ void ccRegisterEnemyOne(int lid)
 
 
 }
-#line 851
+#line 934
 
 void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 {
@@ -491,18 +491,39 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     int eneListEnd;
 
     eneList = &ccEnemyListInfo[lsv][ltp];
+
+
     eneListP = eneList->list;
     registerTable = &eneListP[lrk];
+
+
+
     for (i = 0; i < ccRegisterEnemyRange; i++) {
+
         lid = *registerTable;
+
         ccRegisterEnemyOne(lid);
+
         registerTable++;
+
+
+
+
+
         eneListEnd = eneList->num;
-        if (++lrk == eneListEnd) {
+        ++lrk;
+
+        if (lrk == eneListEnd) {
             lrk--;
+
             registerTable--;
         }
+
     }
+
+
+
+
 }
 
 #line 988

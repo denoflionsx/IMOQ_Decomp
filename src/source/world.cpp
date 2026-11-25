@@ -1232,7 +1232,8 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         minimap->SetSize(4, 4);
     }
 
-    for (temp = g_entCtrl->mcHead; temp; temp = temp->next) {
+    temp = g_entCtrl->mcHead;
+    for (; temp; temp = temp->next) {
         if (worldman->fieldMapMode == 1) {
             x = temp->entParam.x * 2;
             x = 160 - x;

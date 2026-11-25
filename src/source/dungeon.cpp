@@ -10882,7 +10882,8 @@ int DUNGEON::MakeMiniMap(int here)
                 ret = (int)(p[1] / 375.0f);
                 sy = (int)((p[1] - 165.0f) / 300.0f);
                 if (sx < 200 && sy < 200) {
-                    if ((length = ccHitCheckLM(p, p2, 0xFFFFFFFF)) != -1.0f) {
+                    length = ccHitCheckLM(p, p2, 0xFFFFFFFF);
+                    if (length != -1.0f) {
                         if (!smallmap[level][sx][sy]) {
                             if (hitResultNearest.face.attlibute & 0x20000) { smallmap[level][sx][sy] = 3; }
                             else if (hitResultNearest.face.attlibute & 0x80000) { smallmap[level][sx][sy] = 2; }

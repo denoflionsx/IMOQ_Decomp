@@ -1262,7 +1262,8 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
 
     searchPreLoad();
     tsm01->mask = tsm01->mask & ~0x10U;
-    for (strtbl = sd + 1; strtbl->name; strtbl++) {
+    strtbl = sd + 1;
+    for (; strtbl->name; strtbl++) {
         AddStream(strtbl);
     }
 
