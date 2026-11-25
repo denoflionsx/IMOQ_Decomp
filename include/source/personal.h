@@ -169,7 +169,7 @@ public:
     int CheckBuffSkillListNum();
     int CheckDebuffSkillListNum();
     int CheckHealHpSkill();
-    int CheckHealParty(int flag);
+    int CheckHealParty(float rate);
     int SearchHealSkill(ccChar* tp);
     int CheckUsableItem(int itemID);
     int CheckItemList(int itemID);
@@ -184,7 +184,7 @@ public:
     int UseSkill(int sid, ccChar* target);
     int UseItem(int iid, ccChar* target);
     void ChangeMode(int n, int f);
-    int CheckNeedHealing(ccChar* tp, int flag);
+    int CheckNeedHealing(ccChar* tp, float rate);
     int CheckConditionMinus(ccChar* p, int n);
     int CheckFrontObstacle(float d);
     int CheckFrontObstacleF(float* goal);
