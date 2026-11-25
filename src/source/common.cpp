@@ -40,7 +40,7 @@ public:
     /* 0x6C */ int conditionNum;
 }; /* size 0x70 */
 
-static ccStoreCondition storeCondition[18];
+static ccStoreCondition storeCondition[21];
 
 short expCalcTbl[21] = { 1, 2, 3, 4, 6, 8, 13, 28, 40, 50, 60, 70, 80, 100, 130, 170, 220, 280, 350, 430, 520 };
 // Unused
@@ -876,7 +876,7 @@ void ccChar::ClearCondition(ccEnemyParam* ep)
 
 void ccStoreSpcCondition()
 {
-    for (int i = 0; i < 18; i++) {
+    for (int i = 0; i < 21; i++) {
         int id = ccSpcManager.CheckSpc(i);
         if (id >= 0) {
             ccChar* ch = ccSpcManager.registry[id].charPtr;
@@ -914,7 +914,16 @@ void ccRestoreSpcCondition(ccChar* ch)
     ccStoreCondition* con;
     ccSpcParam* param;
 
-    if (game->area != 1 || game->GetField() != 13 || saveData->eventStatus[39] != 1) {
+    if (game->area == 1 && game->GetField() == 13 && saveData->eventStatus[39] == 1) {
+        ch->HP = ch->maxHP;
+        ch->SP = ch->maxSP;
+    }
+    else {
+
+
+
+
+
         if (game->area != 0 && game->areaPrev != -1) {
             con = storeCondition;
 
@@ -943,7 +952,7 @@ void ccClearSpcCondition()
     int df;
     ccSpcConditionEffectOFF();
 
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < 21; i++) {
         id = ccSpcManager.CheckSpc(i);
         if (id >= 0) {
             ch = ccSpcManager.GetCharPtr(id);
@@ -1110,6 +1119,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     ccAttribute* tat;
     ccAttribute* tatElm;
     int adef;
+    int exdef;
     int d0;
     int d1;
     int asodmg;
@@ -1198,6 +1208,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     tbtElm = 0;
     tatElm = 0;
     adef = 0;
+    exdef = 0;
     if (charType & 7) {
         tbt = &((ccSpcParam*)t->personality)->real.battleAbility;
         tat = &((ccSpcParam*)t->personality)->real.attribute;
@@ -1207,25 +1218,54 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
         tbtElm = &ccGetEnemyParam(t->base->id)->elm.battleAbility;
         tat = &((ccEnemyParam*)t->personality)->real.attribute;
         tatElm = &ccGetEnemyParam(t->base->id)->elm.attribute;
-        adef = ccGetEnemyParam(t->base->id)->Exdefense;
-    }
-    else if (charType & 0x80) {
+        exdef = ccGetEnemyParam(t->base->id)->Exdefense;
+    } else if (charType & 0x80) {
         tbt = &BossParamOf(t)->real.battleAbility;
         tbtElm = &ccGetBossParam(t->base->id)->elm.battleAbility;
         tat = &((ccBossParam*)t->personality)->real.attribute;
         tatElm = &ccGetBossParam(t->base->id)->elm.attribute;
-        adef = ccGetBossParam(t->base->id)->Exdefense;
+        exdef = ccGetBossParam(t->base->id)->Exdefense;
     }
     else {
         return -1;
     }
 
-    if (!adef
-        || (!((adef & 1) && (sk->type & 1) && tbt->pDef >= tbtElm->pDef) && !((adef & 2) && (sk->type & 2) && tbt->mDef >= tbtElm->mDef)
-            && !((adef & 0x4) && (sk->type & 0x4) && tat->soil >= tatElm->soil) && !((adef & 0x8) && (sk->type & 0x8) && tat->water >= tatElm->water)
-            && !((adef & 0x10) && (sk->type & 0x10) && tat->fire >= tatElm->fire) && !((adef & 0x20) && (sk->type & 0x20) && tat->wind >= tatElm->wind)
-            && !((adef & 0x40) && (sk->type & 0x40) && tat->thunder >= tatElm->thunder) && !((adef & 0x80) && (sk->type & 0x80) && tat->dark >= tatElm->dark))) {
-        adef = 0;
+    if (exdef) {
+        if ((exdef & 1) && (sk->type & 1) && tbt->pDef >= tbtElm->pDef) {
+            adef |= 1;
+        }
+
+        if ((exdef & 2) && (sk->type & 2) && tbt->mDef >= tbtElm->mDef) {
+            adef |= 2;
+        }
+
+        if ((exdef & 0x4) && (sk->type & 0x4) && tat->soil >= tatElm->soil) {
+            adef |= 0x4;
+        }
+
+        if ((exdef & 0x8) && (sk->type & 0x8) && tat->water >= tatElm->water) {
+            adef |= 0x8;
+        }
+
+        if ((exdef & 0x10) && (sk->type & 0x10) && tat->fire >= tatElm->fire) {
+            adef |= 0x10;
+        }
+
+        if ((exdef & 0x20) && (sk->type & 0x20) && tat->wind >= tatElm->wind) {
+            adef |= 0x20;
+        }
+
+        if ((exdef & 0x40) && (sk->type & 0x40) && tat->thunder >= tatElm->thunder) {
+            adef |= 0x40;
+        }
+
+        if ((exdef & 0x80) && (sk->type & 0x80) && tat->dark >= tatElm->dark) {
+            adef |= 0x80;
+        }
+
+        if (exdef & 0x100) {
+            adef = 0;
+        }
     }
 
     asodmg = 0;
@@ -1977,6 +2017,9 @@ void ccChar::DispConditionEffect()
             conditionEffect = 0;
             conditionNum = -1;
         }
+        else {
+            conditionNum = -1;
+        }
 
         return;
     }
@@ -1985,6 +2028,9 @@ void ccChar::DispConditionEffect()
         if (cep) {
             deleteConditionEffect(cep);
             conditionEffect = 0;
+            conditionNum = -1;
+        }
+        else {
             conditionNum = -1;
         }
 
@@ -2753,7 +2799,7 @@ void ccSetBeffToCondition(ccCondition* d, ccBattleEffect* s)
 
 ccSpcParam* ccGetCharParam(int i)
 {
-    return &saveData->spcParam[i];
+    return saveData->GetSpcParam(i);
 }
 
 ccEnemyParamData* ccGetEnemyParam(int i)
@@ -2989,8 +3035,7 @@ void ccExpDistributor(short lv)
     int n;
 
     ReduceErosion(saveData, ccSys->count % 3 + 2);
-
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < 21; i++) {
         n = checkPartyMenberNum(i);
 
         if (n != -1) {
@@ -3018,6 +3063,11 @@ void ccExpDistributor(short lv)
                 }
             }
         }
+        else if (saveData->IsPartyMember(i) && CheckPartyMemberExp(saveData, i)) {
+            sp = saveData->GetSpcParam(i);
+            if (sp->base.level < 99) {
+                int dlv;
+                int exp;
 
         else if (saveData->IsPartyMember(i)) {
             if (CheckPartyMemberExp(saveData, i)) {
