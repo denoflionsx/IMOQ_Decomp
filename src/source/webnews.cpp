@@ -421,7 +421,7 @@ void Web_control::WriteList()
 {
     int counter;
     int n = counter = 0;
-    char colortitle[34] = "";
+    char colortitle[64] = "";
     char colorfrom[20] = "";
     HtmlData* Temphtml;
     int csr;
@@ -512,15 +512,10 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
 
 void Web_control::SetLength()
 {
-    float h;
-    float T;
-    float Temp;
-    float x;
-    float y;
-    float moveY;
-    float Len;
-    Len = static_cast<float>(htmlnumber << 4);
-    T = static_cast<float>(Numremit << 4) / Len;
+    float h; float T; float Temp;
+    float x; float y;
+    float moveY; float Len;
+    T = static_cast<float>(Numremit << 4) / static_cast<float>(htmlnumber << 4);
 
     h = scrsize.hi * T;
     Temp = h;
@@ -590,8 +585,7 @@ void Web_control::SetWebLength()
     int moveY;
     breakRemit = Len = 0.0f;
 
-    Len = Html->hight / MovePoint * MovePoint;
-    T = Div(MovePoint * (websize.hi / MovePoint), Len);
+    T = MovePoint * (websize.hi / MovePoint) / (Html->hight / MovePoint * MovePoint);
 
     h = scrweb.hi;
     Temp = scrweb.hi * T;

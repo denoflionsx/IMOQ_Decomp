@@ -202,7 +202,7 @@ void startDisplay(int waitEven);
 void endDisplay();
 int videoCallback(sceMpeg*, sceMpegCbDataStr* str, void* data);
 int pcmCallback(sceMpeg*, sceMpegCbDataStr* str, void* data);
-static int defMain(void*);
+static void defMain(void*);
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file);
 static int isAudioOK();
 static void WakeThread(ccTscb*);
@@ -299,11 +299,11 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     return retFlag;
 }
 
-static int defMain(void*)
+#line 205
+static void defMain(void*)
 {
     readMpeg(videoDec, readBuf, &infile);
     SleepThread();
-    return 0;
 }
 
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
@@ -440,7 +440,7 @@ static void initAll(char* bsfilename)
     wakeTesb->name = "MPEG WAKE";
 
     defMainStack = (char*)ccMalloc(0x4000);
-    th_param.entry = (void (*)(void*))defMain;
+    th_param.entry = defMain;
     th_param.stack = defMainStack;
     th_param.stackSize = 0x4000;
     th_param.initPriority = 20;

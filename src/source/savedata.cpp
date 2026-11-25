@@ -464,13 +464,9 @@ void SaveData_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
 
 void SaveData_control::DispButton(int dx, int dy)
 {
-    float spd;
-    int bn;
-    float sp0;
-    float sp1;
-    int cc;
-    float x;
-    float y;
+    float spd; int bn;
+    float sp0; float sp1;
+    float x; float y;
     if (ccSys->GetFrameRate() == 2) {
         spd = ccSys->count % 24;
         sp0 = 12.0f;
@@ -487,8 +483,7 @@ void SaveData_control::DispButton(int dx, int dy)
     }
     spd = 16.0f + 112.0f * spd / sp0;
     bn = spd;
-    cc = bn;
-    spd = 128.0f - cc;
+    spd = 128.0f - bn;
     spd /= 600.0f;
     spd += 0.9f;
 
@@ -957,24 +952,17 @@ void SaveData_control::InfoWindow(char* str, int pn)
 // Frame behind the yes/no question
 void SaveData_control::ResWindow()
 {
-    int X;
-    int Y;
-    int na;
-    X = 0;
+    int X; int Y; int na; na = 0; // UNUSED: for DWARF
+
 
     info->SetSize(8, 8);
     Y = 0;
 
-    for (; X < Windowsize.wid; X += 8) {
-        if (X > 7) {
-            info->SetTexPos(8, 31, 1);
-        }
-        else {
-            info->SetTexPos(0, 31, 1);
-        }
-        if (X >= Windowsize.wid - 8.0f) {
-            info->SetTexPos(16, 31, 1);
-        }
+    for (X = 0; X < Windowsize.wid; X += 8) {
+
+        if (X > 7) info->SetTexPos(8, 31, 1);
+        else info->SetTexPos(0, 31, 1);
+        if (X >= Windowsize.wid - 8.0f) info->SetTexPos(16, 31, 1);
 
         info->SetPos(Windowsize.x + X, Y + Windowsize.y);
         info->MakePacket(0, 1);

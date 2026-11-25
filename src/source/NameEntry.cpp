@@ -829,7 +829,7 @@ void NameEntry_Control::AllTlans()
             }
         }
         m_Windows->SetAlpha(m_Transparency);
-        return;
+        break;
     }
 }
 
@@ -2055,7 +2055,7 @@ void NameEntry_Control::SetNameOne()
 
     case 4:
         SetKanji();
-        return;
+        break;
     }
 }
 
@@ -2133,7 +2133,7 @@ void NameEntry_Control::SetNameTwo()
 
     case 4:
         SetKanji();
-        return;
+        break;
     }
 }
 
@@ -2256,7 +2256,7 @@ void NameEntry_Control::PlayStartInfoMsg()
 
     if (1 < m_InfoCount) {
         m_Tlans_Act = 2;
-        m_MainAct = 2;
+        m_MainAct = 6;
         m_WinAct = 1;
         m_CurAct = 0;
         m_Max.X = 0xE;
@@ -2481,7 +2481,7 @@ void NameEntry_Control::SubSetKanji(int mode)
         m_RemitLine = 6;
 
         m_ExKanjiLock = 1;
-        return;
+        break;
     }
 }
 
