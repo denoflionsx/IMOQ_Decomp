@@ -95,6 +95,13 @@ int Audio_control::MainAudio_control()
             SimplePlayStream(TempStr->StrNum);
 
             ccWakeAllThread();
+            scFadeDef->Init();
+
+
+
+
+
+
 
             kanji = new ccKanji[Numremit];
             Strkanji = new ccKanji[Numremit];
@@ -333,11 +340,13 @@ void Audio_control::AddWaveList()
             break;
         }
 
-        Flg = BgmOn(saveData, checkListNo);
+        // Mutation: the original track at MAX_WAVE_NUM is appended last, after the tracks that follow it.
+        if (checkListNo != MAX_WAVE_NUM) {
+            Flg = BgmOn(saveData, checkListNo);
 
-        if (checkListNo < MAX_WAVE_NUM && Flg) {
-            WaveList.push_back(&Wave[checkListNo]);
-            WaveNumber = WaveList.size();
+            if (checkListNo < MAX_WAVE_LIST_NUM && Flg) {
+                WaveList.push_back(&Wave[checkListNo]); WaveNumber = WaveList.size();
+            }
         }
 
         checkListNo++;
@@ -605,9 +614,11 @@ void Audio_control::ChangeWeve()
             bgmLoad->SetParam(1, 0);
             bgmLoad->SetParam(2, NowNum);
             loadFlag = 1;
-            NowNum = NO;
-
-            SetDtBgm(saveData, NowNum);
+            // Mutation: the radio entry (BGM 51) plays without becoming the desktop BGM.
+            if (NO != 51) {
+                NowNum = NO;
+                SetDtBgm(saveData, NowNum);
+            }
 
             game->enableReset = 0;
         }
