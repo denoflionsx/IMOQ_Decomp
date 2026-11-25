@@ -283,29 +283,42 @@ void ccThStaffRollDelete(void* data)
     ccFileListDeleteOne(&stfRollFileList[volumeNum - 1]);
 }
 
+#line 436
 void ccThStaffRoll(void* data)
 {
-    char* ccsNameTbl[4] = { "stfroll1", "stfroll2", "stfroll3", "stfroll4" };
-    ccTscb* tsm;
-    ccThStaffRollCtrl* sr;
 
-    tsm = (ccTscb*)data;
+    char* ccsNameTbl[4] = { "stfroll1", "stfroll2", "stfroll3", "stfroll4" }; ccTscb* tsm; ccThStaffRollCtrl* sr; tsm = (ccTscb*)data;
     SR_CCS_NAME = ccsNameTbl[volumeNum - 1];
+
+
+
     ccLoadFLAddOne(&stfRollFileList[volumeNum - 1]);
+
+
     sr = new ccThStaffRollCtrl;
+
     ((ccTscb*)data)->name = "STAFF ROLL";
     ((ccTscb*)data)->func = ccThStaffRollDelete; ((ccTscb*)data)->tmng = sr;
+
     ccBgmPlay(1);
     ((ccTscb*)data)->Breath(2);
     do {
+
         ((ccTscb*)data)->Breath(1);
+
         sr->Main();
+
     } while (sr->m_exit == 0);
+
+
+
     ccBgmStop();
-    ((ccTscb*)data)->param[0] = 1;
-    for (;;) ((ccTscb*)data)->Breath(1);
+
+    for (((ccTscb*)data)->param[0] = 1;;)
+        ((ccTscb*)data)->Breath(1);
 }
 
+#line 459
 static inline char* CcsName()
 {
     return SR_CCS_NAME;
