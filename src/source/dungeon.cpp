@@ -10678,36 +10678,37 @@ void DUNGEON::DrawMap()
             map1->SetTexelSize(4, 4);
             map1->SetDrawSize(4.0f, 4.0f);
             while (temp) {
-                if (temp->entParam.floor == level && minimap[level][temp->entParam.block].flag == 1) {
-                    idol = 0;
-                    if (temp->entParam.id >= 38 && temp->entParam.id < 45) { idol = 1;
-                    }
-
-                    if (temp->entParam.id <= 5 || temp->entParam.id == 17 || idol == 1) {
-                        tx = temp->entParam.pos[0];
-                        ty = temp->entParam.pos[1];
-                        x = tx / 300;
-                        x = 200 - x;
-                        y = ty / 300;
-                        x *= 2;
-                        y *= 2;
-                        x -= 1;
-                        if (tx % 300 > 200) {
-                            x -= 2;
+                if (temp->entParam.floor == level) {
+                    if (minimap[level][temp->entParam.block].flag == 1) {
+                        idol = 0;
+                        if (temp->entParam.id >= 38 && temp->entParam.id < 45) { idol = 1;
                         }
 
-                        if (ty % 300 <= 200) {
-                            y -= 2; }
-
-                        map1->SetPos(x - sx, y - sy);
-                        map1->SetAlpha(128);
-                        if (temp->entParam.id == 17 || idol == 1) {
-                            if (temp->entParam.param[2]) { map1->MakePacket(0, 1);
+                        if (temp->entParam.id <= 5 || temp->entParam.id == 17 || idol == 1) {
+                            tx = temp->entParam.pos[0];
+                            ty = temp->entParam.pos[1];
+                            x = tx / 300;
+                            x = 200 - x;
+                            y = ty / 300;
+                            x *= 2;
+                            y *= 2;
+                            x -= 1;
+                            if (tx % 300 > 200) {
+                                x -= 2;
                             }
-                        } else { map1->MakePacket(0, 1);
+
+                            if (ty % 300 <= 200) {
+                                y -= 2; }
+
+                            map1->SetPos(x - sx, y - sy);
+                            map1->SetAlpha(128);
+                            if (temp->entParam.id == 17 || idol == 1) {
+                                if (temp->entParam.param[2]) { map1->MakePacket(0, 1);
+                                }
+                            } else { map1->MakePacket(0, 1);
+                            }
                         }
-                    }
-                }
+                    } }
 
                 temp = temp->next;
             }
