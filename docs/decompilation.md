@@ -9506,9 +9506,13 @@ preserving the attribute-specific allocations, scoped locals, element
 intervals and higher-level trajectories. Relative source-line spacing still
 differs; native sections remain unchanged.
 `ccBoss02::SkillAttack` keeps the particle-generator distance-flag write
-with its null guard on one line. All 59 retail row addresses match, preserving
-skill timing, camera setup, pattern selection and particle and sound calls.
-Relative source-line spacing still differs; only line-table sections change.
+with its null guard on one line. Its 90-frame exit and 60-frame request share
+an `else if` chain, and the final camera increment shares its short `else`
+row. Grouping the first two locals with the opening brace and restoring blank
+gaps reproduces all 58 real rows at lines 2643–2725 byte for byte. Skill timing,
+camera setup, pattern selection, particle and sound calls, and the height-only
+initialization of `tempView` remain intact. Native sections and function debug
+records remain exact; private string-table suffixes only change numbering.
 `ccBossKyvia04::HellE_Atk` keeps the state-five core transition with its
 fight-mode guard on one line. All 46 retail row addresses match, preserving
 the two effect-data scopes, target selection, player locking and fade handling.

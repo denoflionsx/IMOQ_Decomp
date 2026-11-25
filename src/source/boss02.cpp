@@ -2121,22 +2121,18 @@ void ccBoss02::Pattern11(int dist)
 
 }
 
-#line 2537
+#line 2642
 void ccBoss02::SkillAttack()
-{
-    int Skilltype;
-    ccParticleGenerator* gp;
+{ int Skilltype; ccParticleGenerator* gp;
     sceVu0FVECTOR tempPos;
     sceVu0FVECTOR tempView;
     float Z;
-
     if (ccCheckTarget(targetChar) == 0) {
         UnlockPlayer();
         ResetData();
         EntryCmndTarget();
         return;
     }
-
     if (cou++ == 90) {
         bossBlur->m_abgr = DefaultARGB;
         bossCam->SetMode(6, 0.0f, 0, 0);
@@ -2145,19 +2141,17 @@ void ccBoss02::SkillAttack()
         ResetData();
         EntryCmndTarget();
         return;
-    }
-
-    if (cou == 60) {
+    } else if (cou == 60) {
         ccItemSkillRequest(this, targetChar, SkillID, 0);
     }
     else if (cou == 30) {
         ClearVector(ZoomVec);
+
         ZoomVec[2] += 250.0f;
         sceVu0AddVector(ZoomVec, ZoomVec, targetPos);
         gp = new ccParticleGenerator(&InisFieldGenerator[4], &InisFieldForceField[3], &InisFieldForceField[1], 0, 0);
         sceVu0CopyVector(gp->pos, ZoomVec);
         if (gp) { gp->distSW = 0; }
-
         startParticleGenerator(gp);
         ccSeOn3D(225, targetPos);
         ccSeOn3D(225, targetPos);
@@ -2165,24 +2159,34 @@ void ccBoss02::SkillAttack()
     }
     else if (cou == 1) {
         LockPlayer(0);
+
+
+
         ClearVector(ZoomVec);
         ClearVector(ZoomView);
         sceVu0UnitMatrix(CamMat);
         cameraGetPos(CamPos, 2);
         cameraGetView(CamView, 2);
+
+
+
         Z = ccGetDirc(targetPos, pos);
         sceVu0RotMatrixZ(CamMat, CamMat, Z);
         bossCam->SetMode(5, 0.0f, 0, 0);
+
         ZoomVec[1] += 800.0f;
         ZoomVec[2] += 50.0f;
-
         // Retail sets only the height
+
         tempView[2] = 250.0f;
         sceVu0AddVector(tempView, tempView, pos);
         sceVu0ApplyMatrix(tempPos, CamMat, ZoomVec);
         sceVu0AddVector(tempPos, targetPos, tempPos);
         bossCam->SetFreeCamPosView(tempPos, tempView);
+
+
         EraseCmndTarget();
+
         switch (EPITAPH_FLG) {
         case 0:
             NO++;
@@ -2190,15 +2194,17 @@ void ccBoss02::SkillAttack()
             SkillID = GetRndSkill_INIS(Skilltype);
             return;
         case 1:
+
             NO++;
             Skilltype = EPITAPH_Pattern[NO];
             SkillID = GetRndSkill_INIS(Skilltype);
+
+
             return;
         }
-    }
-    else {
-        bossCam->Xrot = 0.01f + bossCam->Xrot;
-    }
+    } else { bossCam->Xrot = 0.01f + bossCam->Xrot; }
+
+
 }
 
 #line 2729
