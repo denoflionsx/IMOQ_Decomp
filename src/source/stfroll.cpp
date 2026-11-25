@@ -801,18 +801,19 @@ void ccThStaffRollCtrl::_Random()
     }
 }
 
+#line 1026
 void ccThStaffRollCtrl::_Fix()
-{
-    ccThStaffRollLine* line;
-    int i;
-    int allOut;
-    float t;
-    float bgt;
-
+{   ccThStaffRollLine* line; int i; int allOut; float t; float bgt;
     line = m_lineTbl;
+
+
     t = m_transparency;
+
+
     bgt = m_bgTransparency;
     allOut = 0;
+
+
     for (i = 0; i < 19; i++) {
         line->m_transparency = 1.0f;
         line->DrawFix();
@@ -820,17 +821,36 @@ void ccThStaffRollCtrl::_Fix()
         line->Draw(0);
         line++;
     }
-
-    {
-        int i;
-        ccMask* maskBG;
-
-        line = m_lineTbl;
+    {   int i; ccMask* maskBG; line = m_lineTbl;
         for (i = 0; i < 19; i++) {
             line->m_backShadowAlpha = m_bgTransparency;
             line->DrawBackShadow(m_maskBackShadow);
             line++;
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         maskBG = m_maskBG;
         maskBG->transp = m_bgTransparency;
@@ -847,21 +867,37 @@ void ccThStaffRollCtrl::_Fix()
         m_transparency = 1.0f;
     }
     else {
+
         t -= 1.0f / SR_RND_FADEOUT_TIME;
         if (t < 0.0f) {
             t = 0.0f;
         }
-
         m_transparency = t;
+
         bgt += 1.0f / SR_BG_FADEIN_TIME;
         if (bgt > 1.0f) {
             bgt = 1.0f;
         }
-
         m_bgTransparency = bgt;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 1010
 void ccThStaffRollCtrl::_End()
 {
     ccThStaffRollLine* line;
