@@ -461,7 +461,7 @@ void ccBoss08_b::Affect()
             ccEntryFlyFontNew(2, (signed short)((p0 != -1) ? 0 : p0), pos, this, 1.0f, 1.0f);
         }
         else {
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
         }
 
         if (p0 >= 0) {

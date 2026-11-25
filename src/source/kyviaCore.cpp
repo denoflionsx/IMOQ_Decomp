@@ -642,7 +642,7 @@ void kyviaCore::Affect()
         switch (affectType) {
         case 1:
         case 3:
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {

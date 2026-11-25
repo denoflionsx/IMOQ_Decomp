@@ -913,7 +913,8 @@ void ccBoss03::Affect()
             break;
         }
 
-        ccEntryFlyFontNew(2, (int)p0, pos, this);
+
+        ccEntryFlyFontNew(2, p0, pos, this);
 
         if (p0 >= 0) {
             ccHitMarkDisp(this, GetAffectPerson());
@@ -2871,7 +2872,9 @@ void ccBoss03Leaf::Affect()
         case 1:
         case 3:
 
-            ccEntryFlyFontNew(2, (int)p0, pos, this);
+
+
+            ccEntryFlyFontNew(2, p0, pos, this);
 
             if (p0 >= 0) {
                 if (cheatHP) {

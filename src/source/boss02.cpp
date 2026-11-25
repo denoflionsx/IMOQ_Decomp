@@ -770,7 +770,10 @@ void ccBoss02::Affect()
     case 3:
 
         if (!checkPartyAnnihilation() && !compulsionGameOver) {
-            ccEntryFlyFontNew(2, (int)p0, pos, this);
+
+
+
+            ccEntryFlyFontNew(2, p0, pos, this);
 
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
