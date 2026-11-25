@@ -42,10 +42,11 @@ def fix(data):
             data[offset + 12] = (STB_GLOBAL << 4) | (data[offset + 12] & 0xF)
 
 
-def align_literals(data, minimum, all_objects=False):
+def align_literals(data, minimum):
+    """Apply retail literal and small read-only object alignment to the link copy."""
     elf = read_elf(data)
     literals = {symbol['st_shndx'] for _, symbol in symbols(elf)
-                if symbol.name.startswith('@') or (all_objects and symbol['st_info']['type'] == 'STT_OBJECT')}
+                if symbol.name.startswith('@') or symbol['st_info']['type'] == 'STT_OBJECT'}
     for index, section in enumerate(elf.iter_sections()):
         if index in literals and section.name == '.rodata':
             if section['sh_size'] < minimum and section['sh_addralign'] < minimum:
@@ -83,6 +84,85 @@ def function_sections(elf):
     return {symbol['st_shndx']: symbol.name for _, symbol in symbols(elf)
             if symbol['st_info']['type'] == 'STT_FUNC' and symbol['st_value'] == 0
             and isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.text'}
+
+
+def unreferenced_data(elf, sections, drop, exported, retail):
+    """Data that retail's linker stripped: no kept section or assembly refers to it, and it is file-local or retail's
+    symbol table lacks it."""
+    candidates, shared = set(), set()
+    for _, symbol in symbols(elf):
+        index = symbol['st_shndx']
+        if not isinstance(index, int) or symbol['st_info']['type'] == 'STT_SECTION' or sections[index].name not in ('.data', '.sdata', '.rodata', '.bss', '.sbss'):
+            continue
+        stripped = symbol['st_info']['bind'] == 'STB_LOCAL' or (symbol['st_info']['bind'] == 'STB_GLOBAL' and symbol.name not in retail)
+        if symbol['st_info']['type'] == 'STT_OBJECT' and stripped and symbol.name not in exported:
+            candidates.add(index)
+        else:
+            shared.add(index)
+    candidates -= shared
+    gone = set()
+    while True:
+        used = set()
+        for section in sections:
+            source = section['sh_info']
+            if section['sh_type'] != 'SHT_REL' or source in drop or source in gone or not sections[source]['sh_flags'] & 2:
+                continue
+            symtab = elf.get_section(section['sh_link'])
+            used.update(symtab.get_symbol(r['r_info_sym'])['st_shndx'] for r in section.iter_relocations())
+        more = candidates - used - gone
+        if not more:
+            return gone
+        gone |= more
+
+
+def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False, retail_data=None, exported=frozenset(),
+                   removed_sections=frozenset()):
+    """Discard unowned definitions, their literals, and catalog entries."""
+    elf = read_elf(data)
+    sections = list(elf.iter_sections())
+    functions = function_sections(elf)
+    drop = {index for index, name in functions.items() if name not in keep}
+    for _, symbol in symbols(elf):
+        index = symbol['st_shndx']
+        if not isinstance(index, int) or symbol['st_info']['type'] != 'STT_OBJECT' or symbol.name in keep:
+            continue
+        if sections[index].name == '.vtables' or (strip_sbss and sections[index].name == '.sbss' and symbol['st_info']['bind'] != 'STB_LOCAL'):
+            drop.add(index)
+    if retail_data is not None:
+        drop |= unreferenced_data(elf, sections, drop, exported, retail_data)
+    if not drop:
+        return
+    drop = dropped_rodata(elf, drop)
+    # MWCC names the section symbols for each function's DWARF and line table after the function.
+    stripped_functions = {name for index, name in functions.items() if index in drop}
+    for _, symbol in symbols(elf):
+        index = symbol['st_shndx']
+        if symbol['st_info']['type'] == 'STT_SECTION' and isinstance(index, int):
+            if sections[index].name in ('.debug', '.line') and symbol.name.partition('_')[2] in stripped_functions:
+                drop.add(index)
+                # BFD recognizes SHT_MIPS_DEBUG only under its original names.
+                struct.pack_into('<I', data, elf['e_shoff'] + index * elf['e_shentsize'] + 4, 1)
+    for section in sections:
+        if section['sh_type'] == 'SHT_REL' and sections[section['sh_info']].name == '.mwcats':
+            symtab = elf.get_section(section['sh_link'])
+            if {symtab.get_symbol(r['r_info_sym'])['st_shndx'] for r in section.iter_relocations()} & drop:
+                drop.add(section['sh_info'])
+    drop |= {index for index, section in enumerate(sections) if section['sh_type'] == 'SHT_REL' and section['sh_info'] in drop}
+    required = set()
+    for section in sections:
+        if section['sh_type'] != 'SHT_REL' or section['sh_info'] in drop:
+            continue
+        source = sections[section['sh_info']]
+        # For example, an omitted exception index can still name a discarded function.
+        if not source['sh_flags'] & 2 or source.name in removed_sections or (source.name == '.ctor' and not keep_ctors):
+            continue
+        required.update(r['r_info_sym'] for r in section.iter_relocations())
+    for index, (offset, symbol) in enumerate(symbols(elf)):
+        if symbol['st_shndx'] in drop and index in required and symbol['st_info']['type'] != 'STT_SECTION':
+            if symbol['st_info']['bind'] == 'STB_LOCAL':
+                raise ValueError(f'cannot discard referenced file-local function: {symbol.name}')
+            make_undefined(data, offset)
+    rename_sections(data, {index: '.rel.discard' if sections[index]['sh_type'] == 'SHT_REL' else '.discard' for index in drop})
 
 
 def discard_debug_references(data, removed):
