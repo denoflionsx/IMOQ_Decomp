@@ -6954,8 +6954,318 @@ void ccMenuCtrl::ItemMenuDisp()
     }
 }
 
-// Grunty Flute is (15, 49); books are (15, 273..280)
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ImportantItemMenu__10ccMenuCtrlFv);
+// Grunty Flute is (15, 49); books are (15, 273..280). Mutation: the flute picks one of the callable grunties
+void ccMenuCtrl::ImportantItemMenu()
+{
+    ccMenuList* ml;
+    ccItemList itlist[291];
+    int i;
+    ccMsgData m;
+    int x;
+    ccItemList* il;
+    int useful;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(0);
+        exceptionDisp = 1;
+        bgStatus = 1;
+        if (!saveData->plcol) {
+            ml->pageNum = 2;
+        } else if (saveData->parodyFlag) {
+            ml->pageNum = 3;
+        }
+        else {
+            ml->pageNum = 4;
+        }
+
+        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
+        }
+
+        if (ml->page < 0) { ml->page = 0;
+        }
+
+        SetImportantItemList(ml->page, itlist, 1);
+        proccess++;
+        break;
+    case 1:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+        }
+
+        SetImportantItemList(ml->page, itlist, 1);
+        il = &itlist[ml->select];
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            BackMenu();
+            break;
+        }
+
+        if (i == saveData->assignPADok) {
+            useful = ccCheckItemUseful(il->category, il->id);
+            if (il->category >= 0) {
+                if (!useful) {
+                    menuStatus = 3;
+                    waitCount = 0;
+                    proccess = 10;
+                    break;
+                }
+
+                if (game->area == 0 && il->category != 12 && (il->category != 15 || !useful)) {
+                    menuStatus = 3;
+                    waitCount = 1;
+                    proccess = 10;
+                }
+                else if (useful == 2) {
+                    menuStatus = 3;
+                    if (il->category == 15 && il->id == 49) {
+                        // Mutation: fields 66, 67 and 91 refuse the flute too
+                        int field = game->field;
+
+                        if (game->area == 1 && (field == 13 || field == 66 || field == 67 || field == 91)) {
+                            waitCount = 4;
+                            proccess = 10;
+                            break;
+                        }
+
+                        if (game->inBattle) {
+                            waitCount = 5;
+                            proccess = 10;
+                            break;
+                        }
+
+                        if (game->area != 1) {
+                            if (game->area == 2 && (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9)) {
+                                waitCount = 4;
+                                proccess = 10;
+                                break;
+                            }
+
+                            waitCount = 2;
+                            proccess = 10;
+                            break;
+                        }
+
+                        proccess = 20;
+                        break;
+                    }
+
+                    if (il->category == 15 && il->id >= 273 && il->id < 281 && game->area != 0) {
+                        waitCount = 8;
+                        proccess = 10;
+                        break;
+                    }
+
+                    proccess++;
+                    break;
+                }
+                else if (useful == 1) {
+                    ChangeMenu(65);
+                    break;
+                }
+            }
+        }
+
+        m.emode = 0x100;
+        SetItemHelp(&m, il->category, il->id);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 2:
+        if (!menuStatus) {
+            ccItemList* il;
+            int in;
+            int fn;
+
+            SetImportantItemList(ml->page, itlist, 1);
+            il = &itlist[ml->select];
+            in = (il->category << 16) | (il->id & 0xFFFF);
+            UseItemSelf(in);
+            if (il->category == 15 && il->id == 49) {
+                CloseMenu();
+                break; } if (il->category == 15 && il->id >= 273 && il->id < 281) {
+#pragma stale_hascall(0, 0, 0, 0, 1, 0, 1)
+                fn = menuFade->EntryFade(1, 0x80000000, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+                ccMsg->CloseInstant();
+                ccWakeAllThread();
+                Disp();
+                ccBreathThread(1);
+                StillOff();
+                Disp();
+                ccBreathThread(1);
+                ccSleepAllThread();
+                StillOn();
+                menuFade->ContinueFade(fn, 10, 0);
+                while (menuFade->CheckFade(fn)) {
+                    Disp();
+                    ccBreathThread(1);
+                }
+
+                menuFade->DeleteFade(fn);
+                bgStatus = 1;
+                waitCount = 5;
+                proccess = 12;
+                break;
+            }
+
+            waitCount = 0;
+            proccess = 12;
+        }
+        break;
+    case 20:
+        if (!menuStatus) {
+            char str[64];
+            int n;
+            int pn;
+            int kind;
+
+            // Mutation: list the grunties that can be called and let the player pick one
+            n = 0;
+            str[0] = 0;
+            for (kind = 0; kind < 3; kind++) {
+                pn = ccPgAdultCheck(game->server, kind);
+                if (pn >= 0) {
+                    ccKanjiStrcat(str, ccGetNpcParam(pn + 145)->base.name, 16);
+                    n++;
+                }
+            }
+
+            if (n <= 0) {
+                OpenInfo2(ccKanjiStrSeparate(puccigusoCallWarnStr, 0), ccKanjiStrSeparate(puccigusoCallWarnStr, 1));
+                waitCount = 0;
+                proccess++;
+                break;
+            }
+
+            exceptionDisp = 0;
+            menuStatus = 1;
+            ml->disp = 7;
+            ml->sx = ml->x;
+            ml->sy = ml->y;
+            temp[0] = ml->select;
+            temp[1] = ml->my;
+            ml->select = 0;
+            ml->x = 9;
+            ml->y = n;
+            ml->my = n;
+            menuKanji->Extract(str);
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 30;
+        }
+        break;
+    case 21:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 22:
+        if (waitCount++ > 6) {
+            menuStatus = 1;
+            proccess = 0;
+        }
+        break;
+    case 30:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADok) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 35;
+            break;
+        }
+
+        if (i == saveData->assignPADcancel) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+            break;
+        }
+
+        m.emode = 0x100;
+        m.str[0] = 0;
+        m.str[1] = ccKanjiStrSeparate(puccigusoSelectStr, 0);
+        m.str[2] = ccKanjiStrSeparate(puccigusoSelectStr, 1);
+        m.str[3] = 0;
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 31:
+        if (!menuStatus) {
+            menuStatus = 1;
+            ml->disp = 4;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            ml->select = temp[0];
+            ml->my = temp[1];
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 0;
+        }
+        break;
+    case 35:
+        if (!menuStatus) {
+            int pn;
+            int n;
+
+            ml->disp = 4;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            ml->my = temp[1];
+            pn = -1;
+            n = 0;
+            for (i = 0; i < 3; i++) {
+                pn = ccPgAdultCheck(game->server, i);
+                if (pn >= 0) {
+                    if (ml->select == n) {
+                        break;
+                    }
+                    n++;
+                }
+            }
+
+            ml->select = temp[0];
+            ccUseItemRequest(plw.pw, plw.pw, 0xF0031, pn);
+            CloseMenu();
+        }
+        break;
+    case 10:
+        if (!menuStatus) {
+            char* strT;
+
+            strT = ccKanjiStrSeparate(itemMenuHelp[waitCount], 1);
+            if (strT[0] == 0) {
+                ccMsg->OpenInfo(ccKanjiStrSeparate(itemMenuHelp[waitCount], 0), 0, 0, 0, -1, -1);
+            }
+            else {
+                ccMsg->OpenInfo(ccKanjiStrSeparate(itemMenuHelp[waitCount], 0), strT, 0, 0, -1, -1);
+            }
+
+            proccess++;
+        }
+        break;
+    case 11:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 12:
+        if (waitCount++ > 6) {
+            menuStatus = 1;
+            exceptionDisp = 1;
+            proccess = 1;
+        }
+        break;
+    }
+}
 
 void ccMenuCtrl::ImportantItemMenuDisp()
 {
@@ -21773,6 +22083,7 @@ void ccMenuCtrl::GtHackMenu()
                 }
             }
             if (waitCount == 45) {
+#pragma stale_hascall(0, 0, 0, 1, 0, 0, 1)
                 fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
             }
             if (fade >= 0) {
