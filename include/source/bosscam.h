@@ -70,6 +70,12 @@ public:
         return Xrot;
     }
 
+    // Outbreak: the kyvia constructors set the camera pitch through a setter.
+    void SetXrot(float x)
+    {
+        Xrot = x;
+    }
+
     void SetInitLockFlag(unsigned char f)
     {
         InitLock = f;
