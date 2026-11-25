@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\snddtbl.cpp"
 // The common sound-effect bank stores its file offset, header size and sample size in bytes.
-unsigned int commseTbl[] = { 0, 25648, 1242000 };
+unsigned int commseTbl[] = { 0, 25648, 1241360 };
 
 #include "source/sndSYS.h"
 #include "source/seWavTbl.h"
@@ -344,7 +344,13 @@ SQ_LOAD sqDataStream[28] = {
 
 // The BGM wave bank directory moved here from seWavTbl
 VOICE_DATA bgmWavTbl[] = {
-    { 0x0, 16941056 },      { 0x1028000, 46073124 }, { 0x3C18800, 36812964 },
-    { 0x5F34800, 856064 },  { 0x6005800, 1118208 },  { 0x6116800, 7022592 },
-    { 0x67C9000, 1207296 }, { 0x68F0000, 20386816 }, { 0x0, 0 },
+    { 0x0, 16941056 },
+    { 0x1028000, 46073124 },
+    { 0x3C18800, 36812964 },
+    { 0x5F34800, 856064 },
+    { 0x6005800, 1118208 },
+    { 0x6116800, 7022592 },
+    { 0x67C9000, 1207296 },
+    { 0x68F0000, 17889280 },
+    { 0x0, 0 },
 };
