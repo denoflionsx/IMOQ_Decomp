@@ -1209,30 +1209,38 @@ void ccBoss08_b::OnThinkStarDust()
     }
 }
 
-#line 1696
+#line 1772
 void ccBoss08_b::OnThinkBodyPress()
 {
     int count;
 
+
+
+
+
     count = actCount++;
+
     switch (actProccess) {
     case 0:
         if (count == 0) {
-            float d;
-            sceVu0FVECTOR tposP;
-
+            float d; sceVu0FVECTOR tposP;
             targetChar = SelectTarget(0, 999999.0f);
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
                 ExecPattern(2, -1, 0, 0);
                 return;
             }
-
             CalcTargetInfo();
+
             LockPlayer(1);
             EraseCmndTarget();
+
+
+
+
             ccTransPosW2P(tposP, targetPos);
             d = ccGetDirc(tposP, centerPosP);
             GetOffsetPos(actPos, targetPos, d, 500.0f, 0.0f);
+
             actCount = 0;
             actProccess++;
         }
@@ -1240,25 +1248,26 @@ void ccBoss08_b::OnThinkBodyPress()
     case 1: {
         sceVu0FVECTOR tposP;
 
+
         ccTransPosW2P(tposP, actPos);
         moveDirc = ccGetDirc(posP, tposP);
         moveSpd = 100.0f;
         if (ccGetDist(posP, tposP) <= 130.0f) {
-            BODYELEMENT_T* tbl;
-            float d;
-            float p2centerDirc;
-            int half;
+            BODYELEMENT_T* tbl; float d;
+            float p2centerDirc; int half;
             sceVu0FVECTOR tposP;
-
             tbl = m_aiElements;
+
+
             half = 8;
+
+
             ccTransPosW2P(tposP, targetPos);
             p2centerDirc = ccGetDirc(tposP, centerPosP);
+
             for (int i = 0; i < half; i++) {
                 d = p2centerDirc + 3.1415927f * i / half;
-                if (d > 3.1415927f) {
-                    d -= 6.2831855f;
-                }
+                if (d > 3.1415927f) d -= 6.2831855f;
 
                 sceVu0CopyVector(tbl->pos, pos);
                 tbl->rotFix = d;
@@ -1267,12 +1276,9 @@ void ccBoss08_b::OnThinkBodyPress()
                 tbl->status = 0;
                 tbl++;
             }
-
             for (int i = half; i < 16; i++) {
                 d = p2centerDirc - 3.1415927f * (i - half + 1) / half;
-                if (d < -3.1415927f) {
-                    d += 6.2831855f;
-                }
+                if (d < -3.1415927f) d += 6.2831855f;
 
                 sceVu0CopyVector(tbl->pos, pos);
                 tbl->rotFix = d;
@@ -1281,10 +1287,14 @@ void ccBoss08_b::OnThinkBodyPress()
                 tbl->status = 0;
                 tbl++;
             }
+
 
             m_aiElements[0].transparency = 1.0f;
             m_aiElements[0].status = 1;
+
+
             OffDraw();
+
             moveSpd = 0.0f;
             actCount = 0;
             actProccess++;
@@ -1293,39 +1303,47 @@ void ccBoss08_b::OnThinkBodyPress()
         if (count & 1) {
             EntryAfterImage(0);
         }
-
         dirc[2] = moveDirc;
+
         break;
     }
     case 2: {
+
         if (count == 30) {
             sceVu0FVECTOR cp;
             sceVu0FVECTOR vp;
             sceVu0FVECTOR tposP;
             float d;
 
+
             ccTransPosW2P(tposP, targetPos);
             d = ccGetDirc(tposP, centerPosP);
+
             bossCam->SetMode(5, 0.0f, 0, 0);
             GetOffsetPos(cp, targetPos, d, -400.0f, 10.0f);
-            sceVu0CopyVector(vp, targetPos);
-            vp[2] = 100.0f;
+
+            sceVu0CopyVector(vp, targetPos); vp[2] = 100.0f;
             bossCam->SetFreeCamPosView(cp, vp);
+
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             m_stageEff = BeginStageEffect(0x64000000, 15, 3000, 3000);
-        }
-        else if (count == 45) {
+
+        } else if (count == 45) {
+
+
             bossBlur->SetFunc(boss08BBlurParamCB);
+
             actCount = 0;
             actProccess++;
         }
 
         dirc[2] = targetDirc;
         {
-            float d;
-            sceVu0FVECTOR tposP;
-            BODYELEMENT_T& elm = m_aiElements[0];
+            float d; sceVu0FVECTOR tposP;
 
+
+
+            BODYELEMENT_T& elm = m_aiElements[0];
             ccTransPosW2P(tposP, targetPos);
             d = ccGetDirc(tposP, centerPosP);
             ZERO_VECTOR(elm.dirc);
@@ -1335,37 +1353,34 @@ void ccBoss08_b::OnThinkBodyPress()
             anm->SetMatrix_PosRotZYX(elm.pos, elm.dirc);
             anm->Draw();
         }
+
         break;
     }
     case 3: {
         if (count <= 60) {
-            BODYELEMENT_T* elm;
-            int half;
-            sceVu0FVECTOR tposP;
-            sceVu0FVECTOR elmPosP;
+            BODYELEMENT_T* elm; int half;
+            sceVu0FVECTOR tposP; sceVu0FVECTOR elmPosP;
             int i;
+            half = 8; // UNUSED: for DWARF
 
-            // Unused
-            half = 8;
             ccTransPosW2P(tposP, targetPos);
+
+
+
             elm = m_aiElements;
             for (i = 0; i < 16; i++) {
                 elm->rot += elm->rotFix / 60.0f;
-                if (elm->rot > 3.1415927f) {
-                    elm->rot -= 6.2831855f;
-                }
-                else if (elm->rot < -3.1415927f) {
-                    elm->rot += 6.2831855f;
-                }
+                if (elm->rot > 3.1415927f) elm->rot -= 6.2831855f;
+                else if (elm->rot < -3.1415927f) elm->rot += 6.2831855f;
 
                 elm->transparency += 0.016666668f;
-                if (elm->transparency > 1.0f) {
+                if (elm->transparency > 1.0f)
                     elm->transparency = 1.0f;
-                }
 
                 ccTransPosW2P(elmPosP, elm->pos);
                 ZERO_VECTOR(elm->dirc);
                 elm->dirc[2] = ccGetDirc(elmPosP, tposP);
+
                 elm++;
             }
 
@@ -1374,23 +1389,36 @@ void ccBoss08_b::OnThinkBodyPress()
                 sceVu0FVECTOR vp;
 
                 sceVu0CopyVector(vp, targetPos);
+
                 GetOffsetPos(cp, targetPos, centerDirc, 2500.0f, 2500.0f);
+
                 bossCam->SetFreeCamPosView(cp, vp);
             }
-        }
-        else if (count >= 90) {
-            float t;
-            BODYELEMENT_T* elm;
-            int i;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        } else if (count >= 90) {
+            float t; BODYELEMENT_T* elm;
+            int i;
             elm = m_aiElements;
             for (i = 0; i < 16; i++) {
-                t = elm->transparency - 0.033333335f;
-                if (t < 0.0f) {
-                    t = 0.0f;
-                }
-
+                t = elm->transparency;
+                t -= 0.033333335f;
+                if (t < 0.0f) t = 0.0f;
                 elm->transparency = t;
+
                 elm++;
             }
 
@@ -1398,47 +1426,107 @@ void ccBoss08_b::OnThinkBodyPress()
                 sceVu0FVECTOR cp;
                 float d;
                 sceVu0FVECTOR tposP;
-
                 ccTransPosW2P(tposP, targetPos);
                 d = ccGetDirc(tposP, centerPosP);
                 GetOffsetPos(cp, targetPos, d, 2000.0f, 1000.0f);
-                if (bossCam->ResetFlg == 5) {
-                    sceVu0CopyVector(bossCam->CamPos, cp);
-                }
+
+                if (bossCam->ResetFlg == 5) sceVu0CopyVector(bossCam->CamPos, cp);
+
 
                 bossBlur->SetFunc(0);
+
                 actCount = 0;
                 actProccess++;
             }
         }
-
         {
-            BODYELEMENT_T* elm;
-            sceVu0FVECTOR elmPosP;
-            sceVu0FVECTOR tposP;
-            int i;
-
+            BODYELEMENT_T* elm; sceVu0FVECTOR elmPosP;
+            sceVu0FVECTOR tposP; int i;
             elm = m_aiElements;
+
             ccTransPosW2P(tposP, targetPos);
             anm->AnimateForward();
             for (i = 0; i < 16; i++) {
                 GetOffsetPos(elm->pos, targetPos, elm->rot, 1000.0f, 0.0f);
                 ccTransPosW2P(elmPosP, elm->pos);
                 elm->dirc[2] = ccGetDirc(elmPosP, tposP);
+
                 anm->SetMatrix_PosRotZYX(elm->pos, elm->dirc);
                 anm->localtp = elm->transparency;
                 anm->Draw();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 elm++;
             }
         }
+
         break;
     }
     case 4: {
         int bDraw;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         worldman->SetActiveLayer(3);
         bDraw = _DrawElement();
         worldman->SetActiveLayer(0);
+
+
+
+
         if (count < 90) {
             if (!(count & 7)) {
                 _EntryElement();
@@ -1448,26 +1536,34 @@ void ccBoss08_b::OnThinkBodyPress()
             actCount = 0;
             actProccess++;
         }
+
+
+
         break;
     }
     case 5:
         OnDraw();
-        transparency = 1.0f;
-        setTransparency = 1.0f;
+        transparency = 1.0f; setTransparency = 1.0f;
         EndStageEffect(m_stageEff, 0x64000000, 15);
         actCount = 0;
         actProccess++;
+
         break;
     case 6:
+
         if (count == 15) {
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             UnlockPlayer();
             EntryCmndTarget();
+
             bossCam->SetMode(6, 0.0f, 0, 0);
+
+
             ChangeNextPattern();
         }
         break;
     }
+
 }
 
 #line 2128

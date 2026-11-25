@@ -7357,6 +7357,23 @@ type-order metrics and declaration mappings are unchanged.
 Replace the old comment anchor with 2370 and restore the following element
 helper's original comment line with a forward 2235 directive.
 
+`ccBoss08_b::OnThinkBodyPress` separates the fade's transparency load from
+its subtraction, recovering the row at `+0x954`. Short ring-angle corrections,
+short fade/camera guards, paired view-copy/height and boss-transparency stores,
+and shared frame-45/frame-90 `else` rows remove thirteen extras. The rising
+transparency clamp retains its action on the next line without braces; a short
+single-row clamp would lose that retail row.
+
+Group tight locals without changing their order, types or scopes, including
+both loop-local indices and the reference to the first body element. Retain
+the existing unused `half` assignment for its local record. Preserve both
+ring loops, all `GetOffsetPos` calls, blur/layer transitions, animation and
+sixteen-element drawing, after-images and final camera/player restoration.
+All 152 rows reproduce retail lines 1773–2126 byte for byte, and all function
+attributes match. Only `.debug`, `.rel.debug` and `.line` change in the raw
+object. Type-order metrics and declaration mappings are unchanged. Replace
+the old body-press anchor with 1772; the death handler stays at 2128.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
