@@ -2037,43 +2037,62 @@ next:
     ChangeNextPattern();
 }
 
+#line 3200
 void ccBoss03::OnThinkDash()
-{
-    sceVu0FVECTOR tpP;
-
+{ sceVu0FVECTOR tpP;
     SpdUp(50.0f, 50.0f);
+
     switch (actProccess) {
     case 0:
+
+
         EraseCmndTarget();
+
         actProccess++;
+
         ccSeOn3D(0xE5, pos);
     case 1:
+
+
+
+
+
         if ((actCount & 3) == 3) {
             EntryAfterImage(&m_eai);
             if (actCount == 6) { ccSeOn3D(0x39, pos); }
         }
+
 
         if (actCount > 120) {
             actProccess++;
             break;
         }
 
+
         sceVu0CopyVector(tpP, dashPos);
         ccTransPosW2P(tpP, tpP);
         moveDirc = ccGetDirc(posP, tpP);
+
+
         if (ccGetDist(posP, tpP) < 100.0f) {
             actProccess++;
         }
-
         dirc[2] = moveDirc;
+
+
+
+
         actCount++;
+
         break;
     case 2:
+
         EntryCmndTarget();
         ChangeNextPattern();
         setTransparency = 1.0f;
         break;
     }
+
 }
 
 #line 3257

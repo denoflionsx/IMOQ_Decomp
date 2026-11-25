@@ -10170,9 +10170,13 @@ two-line single-statement `if`/`else` bodies, so the jumps over each `else` shar
 preceding statement's row (none at +0x280 or +0x5fc), and keeps the case-1 action calls
 on the `if` and `else` lines (one row at +0x2b8, none at +0x2dc or +0x304). All 72
 retail row addresses match.
-`ccBoss03::OnThinkDash` uses the same short sound-call layout and reproduces
-all 25 retail row addresses. Its state fallthrough, after-image entry and
-movement calculations remain unchanged; relative source-line spacing differs.
+`ccBoss03::OnThinkDash` uses the same short sound-call layout and keeps
+`tpP` on the opening-brace row. Recorded gaps reproduce all twenty-four real
+rows at lines 3201–3255 and the complete retail line table byte for byte.
+Preserve state-zero fallthrough, after-image entry, timeout comparison,
+position transforms, direction updates and completion stores. Native code
+and function attributes remain exact; only the compiler object's `.line`
+section changes.
 `ccBoss03BlurParamCB` uses the same short angle-wrap guard, with no gap between
 the static angle declaration and its increment. All nine retail row addresses
 and relative source lines match, preserving static initialization and both sine
