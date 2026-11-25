@@ -3337,15 +3337,254 @@ ccAISysMsg* ccAISystem::SearchHistoryMessageP(unsigned int n, int p, int t, void
     return 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005B4020);
+// A queued skill or item message for r whose skill has type 2
+ccAISysMsg* ccAISystem::SearchQueuedBuff(unsigned short r)
+{
+    int i;
+    int s;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005B4170);
+    for (i = 0; i < 16; i++) {
+        if (msgBuff[i].state) {
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].receiver == r && ccSkillCheckType(msgBuff[i].param) == 2) {
+                return &msgBuff[i];
+            }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005B42C0);
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x70000 && msgBuff[i].receiver == r) {
+                if ((s = ccGetItemParam(msgBuff[i].param)->skillID) == -1) {
+                    continue;
+                }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005B4660);
+                if (ccSkillCheckType(s) == 2) {
+                    return &msgBuff[i];
+                }
+            }
+        }
+    }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005B4CC0);
+    return 0;
+}
+
+// A queued skill or item message for r whose skill has type -2
+ccAISysMsg* ccAISystem::SearchQueuedDebuff(unsigned short r)
+{
+    int i;
+    int s;
+
+    for (i = 0; i < 16; i++) {
+        if (msgBuff[i].state) {
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].receiver == r && ccSkillCheckType(msgBuff[i].param) == -2) {
+                return &msgBuff[i];
+            }
+
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x70000 && msgBuff[i].receiver == r) {
+                if ((s = ccGetItemParam(msgBuff[i].param)->skillID) == -1) {
+                    continue;
+                }
+
+                if (ccSkillCheckType(s) == -2) {
+                    return &msgBuff[i];
+                }
+            }
+        }
+    }
+
+    return 0;
+}
+
+// As SearchQueuedBuff, then through the history (the last t ticks, or all for -1)
+ccAISysMsg* ccAISystem::SearchBuffMessage(unsigned short r, int t)
+{
+    int s;
+
+    for (int i = 0; i < 16; i++) {
+        if (msgBuff[i].state) {
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].receiver == r && ccSkillCheckType(msgBuff[i].param) == 2) {
+                return &msgBuff[i];
+            }
+
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x70000 && msgBuff[i].receiver == r) {
+                if ((s = ccGetItemParam(msgBuff[i].param)->skillID) == -1) {
+                    continue;
+                }
+
+                if (ccSkillCheckType(s) == 2) {
+                    return &msgBuff[i];
+                }
+            }
+        }
+    }
+
+    if (t == -1) {
+        for (int i = 0; i < 16; i++) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x60000 && msgHistory[i].receiver == r && ccSkillCheckType(msgHistory[i].param) == 2) {
+                return &msgHistory[i];
+            }
+
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x70000 && msgHistory[i].receiver == r) {
+                if ((s = ccGetItemParam(msgHistory[i].param)->skillID) == -1) {
+                    continue;
+                }
+
+                if (ccSkillCheckType(s) == 2) {
+                    return &msgHistory[i];
+                }
+            }
+        }
+    }
+    else {
+        unsigned int e;
+        int i;
+        int c;
+
+        e = time - t;
+        i = historyTop - 1;
+        if (i < 0) i = 15;
+        c = 0;
+
+        while (msgHistory[i].deliveryTime >= e) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x60000 && msgHistory[i].receiver == r && ccSkillCheckType(msgHistory[i].param) == 2) {
+                return &msgHistory[i];
+            }
+
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x70000 && msgHistory[i].receiver == r) {
+                if ((s = ccGetItemParam(msgHistory[i].param)->skillID) == -1) {
+                    continue;
+                }
+
+                if (ccSkillCheckType(s) == 2) {
+                    return &msgHistory[i];
+                }
+            }
+            if (--i < 0) i = 15;
+            if (++c > 15) break;
+        }
+    }
+
+    return 0;
+}
+
+ccAISysMsg* ccAISystem::SearchResurrectMessage(unsigned short s, unsigned short r, int t)
+{
+    for (int i = 0; i < 16; i++) {
+        if (msgBuff[i].state) {
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x50000 && (s == 0xFFFF || (msgBuff[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgBuff[i].receiver == r)) {
+                return &msgBuff[i];
+            }
+
+            if ((msgBuff[i].name & 0xFFFF0000) == 0xB0000 && (s == 0xFFFF || (msgBuff[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgBuff[i].receiver == r)) {
+                return &msgBuff[i];
+            }
+
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].param == 180 && (s == 0xFFFF || (msgBuff[i].name & 0xFFFF) == s)
+                && (r == 0xFFFF || msgBuff[i].receiver == r)) {
+                return &msgBuff[i];
+            }
+
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x70000 && ccGetItemParam(msgBuff[i].param)->skillID == 180
+                && (s == 0xFFFF || (msgBuff[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgBuff[i].receiver == r)) {
+                return &msgBuff[i];
+            }
+        }
+    }
+
+    if (t == -1) {
+        for (int i = 0; i < 16; i++) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x50000 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s)
+                && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+                return &msgHistory[i];
+            }
+
+            if ((msgHistory[i].name & 0xFFFF0000) == 0xB0000 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s)
+                && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+                return &msgHistory[i];
+            }
+
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x60000 && msgHistory[i].param == 180 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s)
+                && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+                return &msgHistory[i];
+            }
+
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x70000 && ccGetItemParam(msgHistory[i].param)->skillID == 180
+                && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+                return &msgHistory[i];
+            }
+        }
+    }
+    else {
+        unsigned int e;
+        int i;
+        int c;
+
+        e = time - t;
+        i = historyTop - 1;
+        if (i < 0) i = 15;
+        c = 0;
+
+        while (msgHistory[i].deliveryTime >= e) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x50000 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s)
+                && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+                return &msgHistory[i];
+            }
+
+            if ((msgHistory[i].name & 0xFFFF0000) == 0xB0000 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s)
+                && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+                return &msgHistory[i];
+            }
+
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x60000 && msgHistory[i].param == 180 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s)
+                && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+                return &msgHistory[i];
+            }
+
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x70000 && ccGetItemParam(msgHistory[i].param)->skillID == 180
+                && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+                return &msgHistory[i];
+            }
+            if (--i < 0) i = 15;
+            if (++c > 15) break;
+        }
+    }
+
+    return 0;
+}
+
+// A queued or delivered message of class n (name's high 16 bits) with parameter p
+ccAISysMsg* ccAISystem::SearchClassMessageP(unsigned int n, int p, int t)
+{
+    for (int i = 0; i < 16; i++) {
+        if (msgBuff[i].state && (msgBuff[i].name & 0xFFFF0000) == n && msgBuff[i].param == p) {
+            return &msgBuff[i];
+        }
+    }
+
+    if (t == -1) {
+        for (int i = 0; i < 16; i++) {
+            if ((msgHistory[i].name & 0xFFFF0000) == n && msgHistory[i].param == p) {
+                return &msgHistory[i];
+            }
+        }
+    }
+    else {
+        unsigned int e;
+        int i;
+        int c;
+
+        e = time - t;
+        i = historyTop - 1;
+        if (i < 0) i = 15;
+        c = 0;
+
+        while (msgHistory[i].deliveryTime >= e) {
+            if ((msgHistory[i].name & 0xFFFF0000) == n && msgHistory[i].param == p) {
+                return &msgHistory[i];
+            }
+            if (--i < 0) i = 15;
+            if (++c > 15) break;
+        }
+    }
+
+    return 0;
+}
 
 #line 10009
 // Sums damage reports (0x10008) on p in the last t ticks
@@ -3541,11 +3780,20 @@ ccChar* ccAISysMsgCheckEntryChar(int n)
     return ccAISys->CheckEntryChar(n);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005B5580);
+ccAISysMsg* ccAISysMsgSearchQueuedBuff(unsigned short r)
+{
+    return ccAISys->SearchQueuedBuff(r);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005B55B0);
+ccAISysMsg* ccAISysMsgSearchQueuedDebuff(unsigned short r)
+{
+    return ccAISys->SearchQueuedDebuff(r);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005B55E0);
+ccAISysMsg* ccAISysMsgSearchBuff(unsigned short r, int t)
+{
+    return ccAISys->SearchBuffMessage(r, t);
+}
 
 #line 10338
 int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
@@ -5151,17 +5399,69 @@ found:;
 
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005BB760);
+void ccAI::ChatMessagePhysicalTolerance()
+{
+    ccSpcChar* bp;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005BB830);
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(physicalToleranceMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005BB900);
+void ccAI::ChatMessageMagicalTolerance()
+{
+    ccSpcChar* bp;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005BB9F0);
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(magicalToleranceMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005BBAE0);
+void ccAI::ChatMessageUseItem(int iid)
+{
+    ccSpcChar* bp;
+    char* iname;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005BBBB0);
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        iname = ccGetItemParam(iid)->name;
+        ChatMessage(useItemMessages[MessageIndex()], 0, iname, 0);
+    }
+}
+
+void ccAI::ChatMessageLastItem(int iid)
+{
+    ccSpcChar* bp;
+    char* iname;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        iname = ccGetItemParam(iid)->name;
+        ChatMessage(lastItemMessages[MessageIndex()], 0, iname, 0);
+    }
+}
+
+void ccAI::ChatMessageNoMoreBuff()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(noMoreBuffMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+
+void ccAI::ChatMessageNoMoreDebuff()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(noMoreDebuffMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 
 #line 13399
 
@@ -5554,7 +5854,53 @@ ccChar* ccAI::CheckBossEntry(int n)
 
 // True if request n about tp is queued or recent
 #line 15090
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSolution__4ccAIFiP6ccChar);
+int ccAI::CheckSolution(int n, ccChar* tp)
+{
+    int nm;
+    int nm2;
+    int c;
+    if (tp) {
+        c = ((ccSpcChar*)tp)->CheckSysMsgID();
+    } else {
+        c = 0;
+    }
+
+    switch (n & 0xFFFF0000) {
+    case 0x20000:
+    case 0x80000:
+        nm = c | 0x20000;
+        nm2 = c | 0x80000;
+        break;
+
+    case 0x30000:
+    case 0x90000:
+        nm = c | 0x30000;
+        nm2 = c | 0x90000;
+        break;
+
+    case 0x40000:
+    case 0xA0000:
+        nm = c | 0x40000;
+        nm2 = c | 0xA0000;
+        break;
+
+    case 0x50000:
+    case 0xB0000:
+        return ccAISys->SearchResurrectMessage(c, 0xFFFF, 90) != 0;
+
+
+
+
+    default:
+        return 0;
+    }
+
+
+    if (ccAISys->SearchHistoryMessage(nm, 90) || ccAISys->SearchQueued(nm) || ccAISys->SearchHistoryMessage(nm2, 20) || ccAISys->SearchQueued(nm2)) {
+        return 1;
+    }
+    return 0;
+}
 
 // Class of the first queued heal, cure or revive request
 int ccAI::CheckHealingSchedule()

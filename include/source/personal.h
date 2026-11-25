@@ -250,6 +250,12 @@ public:
     void ChatMessageFellowIsHighLevel(char* tname);
     void ChatMessageGratsLevelUp(ccChar* tp);
     void ChatMessageWalkingTalk();
+    void ChatMessagePhysicalTolerance();
+    void ChatMessageMagicalTolerance();
+    void ChatMessageUseItem(int iid);
+    void ChatMessageLastItem(int iid);
+    void ChatMessageNoMoreBuff();
+    void ChatMessageNoMoreDebuff();
     int Reconnoiter();
     void ChangeStrategyCMD(int n);
     void ChangeStrategy(int n);
@@ -323,6 +329,11 @@ public:
     int SendMessage(ccAISysMsg* m);
     ccAISysMsg* SearchHistoryMessage(unsigned int n, int t);
     ccAISysMsg* SearchHistoryMessageP(unsigned int n, int p, int t, void* ptr);
+    ccAISysMsg* SearchQueuedBuff(unsigned short r);
+    ccAISysMsg* SearchQueuedDebuff(unsigned short r);
+    ccAISysMsg* SearchBuffMessage(unsigned short r, int t);
+    ccAISysMsg* SearchResurrectMessage(unsigned short s, unsigned short r, int t);
+    ccAISysMsg* SearchClassMessageP(unsigned int n, int p, int t);
     int CalcEstimateDamage(ccChar* p, int t);
     int DeleteDelayMessage(unsigned int n, unsigned short s, unsigned short r);
 
@@ -467,6 +478,9 @@ int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short recei
 int ccSkillDamageValue(ccChar* ch, ccChar* tg, int sid);
 
 ccChar* ccAISysMsgCheckEntryChar(int n);
+ccAISysMsg* ccAISysMsgSearchQueuedBuff(unsigned short r);
+ccAISysMsg* ccAISysMsgSearchQueuedDebuff(unsigned short r);
+ccAISysMsg* ccAISysMsgSearchBuff(unsigned short r, int t);
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p);
 int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message);
 int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);

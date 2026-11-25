@@ -82,5 +82,15 @@ extern char* betterWeaponMessages[];
 extern char* worseWeaponMessages[];
 extern char* fellowIsHighLevelMessages[];
 extern char* walkingTalkMessages[][3];
+extern char* physicalToleranceMessages[];
+extern char* magicalToleranceMessages[];
+extern char* useItemMessages[];
+extern char* lastItemMessages[];
+extern char* noMoreBuffMessages[];
+extern char* noMoreDebuffMessages[];
+extern char* pgSearchMessages[];
+extern char* pgNothingLeftMessages[];
+extern char* pgAskDestinationMessages[];
+extern char* pgArrivedMessages[];
 
 #endif
