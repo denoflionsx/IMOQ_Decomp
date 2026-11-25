@@ -6176,6 +6176,19 @@ desktop's repeated stream-common registration. All 34 compiler-only functions
 and function attributes remain exact, as do all five image hashes. Only line
 tables change.
 
+`ccSetupGameCtrl` tests stream absence and stream pause in separate short
+guards, restoring the pause-call row at `+0x9bc`. The first sound-stop branch
+joins its `else` to the preceding brace, and the conditional skill-thread start
+shares its guard's row. Grouping `fn` and `area` preserves declaration order
+while leaving room for the first scene test. These forms, recorded gaps and
+the file-scope anchor reproduce all 117 rows at lines 1080–1327, completing
+all 34 owned `mother.cpp` line tables. Keep the existing fade, scene-comparison
+and flag APIs, request exits, thread priorities and resource order. Private-name
+positions are regenerated with `tools/name_counter.py refresh`; the raw symbol
+table and all nondebug sections remain exact. All 34 native functions and
+function attributes remain exact, all five image hashes and the complete data
+audit pass, and other aggregate debug metrics remain unchanged.
+
 `ccSprite::ccSprite` initializes its coordinate and size pairs with chained
 assignments: `cx = cy`, `dx = dy`, `sx = sy`, `su = sv` and `wu = wv`.
 Each retains the original right-field-then-left-field store order while

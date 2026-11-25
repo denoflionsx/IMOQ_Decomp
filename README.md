@@ -209,14 +209,18 @@ inside the note-selection helper remain missing. `calcVel` reproduces all fourte
 retained rows and has no extra rows; its attenuation subtraction row remains missing.
 Fifty-two of the unit's 55 owned line tables are byte-exact.
 
-All row addresses agree in 4,195 of 4,397 line tables. Of those, 4,184 also
-reproduce every column and the spacing between source lines, and 4,180 match
+All 34 owned `mother.cpp` line tables and function attributes now match retail
+exactly. All 34 native functions remain exact, including all 117 source rows in
+`ccSetupGameCtrl`.
+
+All row addresses agree in 4,196 of 4,397 line tables. Of those, 4,185 also
+reproduce every column and the spacing between source lines, and 4,181 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
 nested `if` blocks and separate assignments. Four tables differ only in their absolute source lines, and eleven more in
-line spacing. The other 202 lack 1,030 retail rows and have 63 extra rows.
+line spacing. The other 201 lack 1,029 retail rows and have 63 extra rows.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,
