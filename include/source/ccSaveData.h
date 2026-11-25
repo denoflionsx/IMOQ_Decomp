@@ -168,7 +168,6 @@ public:
     void SetGateList(int t, int n);
     void SetGateRecord(int t, int n);
     int CheckFountain(int w);
-    int GetTalkNum(int id);
     int CheckAreaBan(int field, int dungeon, int floor, int block);
     void SetAreaBan(int field, int dungeon, int floor, int block);
     void ClearAreaBan(int field, int dungeon, int floor, int block);
@@ -232,10 +231,11 @@ public:
         return partyMemberFlag & (1 << n);
     }
 
-    ccItemList* GetItemList(int n)
-    {
-        return itemList[n];
-    }
+    // Mutation: out of line; ids from 18 index a second table
+    ccItemList* GetItemList(int n);
+
+    // Mutation: out of line; ids from 18 index a second table
+    short* GetSkillList(int n);
 
     // Mutation: out of line; ids from 18 index a second table
     ccSpcParam* GetSpcParam(int n);
@@ -314,6 +314,9 @@ public:
     {
         return mapMode[n];
     }
+
+    // Mutation: out of line; ids from 18 index a second table
+    int GetTalkNum(int id);
 
     int GetTactics()
     {
@@ -421,7 +424,7 @@ inline void BreakProtect(ccSaveData* s, int code)
 
 inline short* SkillListOf(ccSaveData* s, int id)
 {
-    return s->skillList[id];
+    return s->GetSkillList(id);
 }
 
 #endif

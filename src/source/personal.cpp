@@ -239,7 +239,190 @@ void ccAI::Imprint(int spcID)
 }
 
 // Per-frame AI update; result unset unless alive or a ghost
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Brains__4ccAIFv);
+int ccAI::Brains()
+{
+    int result;
+    ccSpcChar* bp;
+    sceVu0FVECTOR dirc;
+
+
+    if (!mode) return -1;
+
+
+    if (!(bp = (ccSpcChar*)GetBodyPtr())) return -1;
+
+
+
+
+
+    if ((bp->base->type & 0xFFFF) != 1) {
+        distPl = DistanceToTarget(getPartyMenberChar(0));
+        if (targetPtr) dircTg = DirectionOfTarget(targetPtr);
+    }
+
+
+
+
+
+
+
+
+
+    if (talkFlag) {
+
+
+
+        sceVu0CopyVector(dirc, bp->dirc);
+        ccSetDirc(&dirc[2], DEG2RAD(gDeg), 0x40);
+        sceVu0CopyVector(bp->dirc, dirc);
+        return 0;
+    }
+
+
+    if (sysMsg.id == -1) {
+
+        SysMsgEntry();
+    }
+    else {
+
+        ReadSysMsg();
+    }
+
+
+
+    levelCheck();
+
+
+    if (bp->partyFlag == 1) ChatCommand();
+    else {
+
+        skillMask = 3;
+    }
+
+    if (!DeadOf(bp)) {
+
+        if (mode == 7) {
+
+
+            ChangeMode(1, 0);
+        }
+
+
+    }
+
+
+
+    else if (bp->condition.dead == 4 || bp->condition.dead == 5) {
+
+
+
+
+        if (GhostOf(bp) == 0) goto skip;
+        if (mode != 7) {
+
+
+            ChangeMode(7, 0);
+        } }
+    else {
+        goto skip;
+    }
+    if (manualSW) {
+        result = ManualControl();
+
+    }
+    else {
+
+        switch (game->area) {
+        case 0:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            if (game->field == 13) {
+                result = ActInField();
+            } else {
+                result = ActInTown();
+            }
+            break;
+        case 1:
+
+
+            result = ActInField();
+            break;
+        case 2:
+
+
+            result = ActInDungeon();
+            break;
+        }
+    }
+skip:
+
+
+
+
+    ChatMessageSender();
+
+
+    count++;
+
+
+    if (detourCnt > 0) detourCnt--;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    return result;
+}
 
 #line 568
 
@@ -1229,25 +1412,152 @@ int ccAI::CheckTarget(ccChar* tp)
 }
 
 #line 6753
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillList__4ccAIFi);
+int ccAI::CheckSkillList(int skillID)
+{
+    int i;
+    short* sl;
+
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+
+    for (i = 0; i < 20; i++) {
+        if (skillID == sl[i]) {
+
+            return 1;
+        }
+    }
+
+
+    return 0;
+}
 
 // Counts known stype skills whose targets match ttype
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillList2__4ccAIFii);
+int ccAI::CheckSkillList2(int stype, int ttype)
+{ int i; int result; short* sl;
+    result = 0;
+
+
+
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+
+    for (i = 0; i < 20; i++) {
+        if (sl[i] != -1) {
+            if (stype == ccSkillCheckType(sl[i]) && (ttype & ccGetSkillParam(sl[i])->targetType)) {
+
+
+                result++;
+            }
+        }
+    }
+
+
+    return result;
+}
 
 #line 6790
 
 // Skips skills 178-180
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckBuffSkillListNum__4ccAIFv);
+int ccAI::CheckBuffSkillListNum()
+{ int i; int j; int result; short* sl;
+    result = 0;
+
+
+
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+
+    for (i = 0; i < 20; i++) {
+        if ((j = sl[i]) != -1) {
+
+
+
+            if ((unsigned int)(j - 178) > 2) {
+                if (ccSkillCheckType(j) == 2) {
+
+                    result++;
+                }
+            } }
+    }
+
+
+    return result;
+}
 
 #line 6813
 
 #line 6896
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckDebuffSkillListNum__4ccAIFv);
+int ccAI::CheckDebuffSkillListNum()
+{ int i; int j; int result; short* sl;
+    result = 0;
+
+
+
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+
+    for (i = 0; i < 20; i++) {
+        if (sl[i] != -1) {
+
+
+
+            if ((j = ccSkillCheckType(sl[i])) == -2) {
+
+                result++;
+            }
+        }
+    }
+
+
+    return result;
+}
 
 #line 6833
 
 // Most HP its own skills can heal now
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealHpSkill__4ccAIFv);
+int ccAI::CheckHealHpSkill()
+{
+    int i; int j; int sid; int chp; int result; short* sl;
+    result = 0;
+
+
+
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+
+    for (i = 0; i < 20; i++) {
+        if ((j = sl[i]) != -1) {
+            sid = SkillAt(sl, i);
+
+
+            if ((unsigned int)(sid - 150) <= 4 || sid == 155) {
+
+
+                if (ccSkillCostCheck(bodyPtr, sid)) {
+
+                    switch (sid) {
+                    case 150:
+                    case 153:
+                        chp = 150;
+                        break;
+                    case 151:
+
+                    case 154:
+                        chp = 400;
+                        break;
+                    case 152:
+
+                    case 155:
+                        chp = 9999;
+                        break;
+                    }
+
+                    if (result < chp) {
+                        result = chp;
+                    }
+                }
+            }
+        }
+
+    }
+
+    return result;
+}
 
 #line 6971
 
@@ -1256,7 +1566,77 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealHpSkill__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealParty__4ccAIFi);
 
 // Cheapest heal covering the missing HP, else the strongest
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHealSkill__4ccAIFP6ccChar);
+int ccAI::SearchHealSkill(ccChar* tp)
+{ int nhp; int rhp;
+    int thp = 9999, mhp = 0; int i;
+    int m = -1, n = m, result = 0;
+    short* sl;
+
+
+
+    nhp = tp->GetMaxHP() - tp->GetHP();
+
+
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+
+    for (i = 0; i < 20; i++) {
+
+
+        if (sl[i] != -1) {
+
+
+            switch (sl[i]) {
+            case 150:
+            case 153:
+                rhp = 150;
+                break;
+            case 151:
+
+            case 154:
+                rhp = 400;
+                break;
+            case 152:
+
+            case 155:
+                rhp = tp->maxHP;
+                break;
+
+            default:
+                rhp = 0;
+                break; }
+
+
+            if (rhp) {
+
+
+                if (ccSkillCostCheck(bodyPtr, sl[i])) {
+
+
+                    if (nhp <= rhp) {
+
+
+                        if (thp >= rhp) {
+
+
+                            n = sl[i];
+                            thp = rhp;
+                        }
+
+                    } else if (rhp > mhp) {
+
+
+                        m = sl[i];
+                        mhp = rhp;
+                    }
+                } } }
+    }
+
+
+    if (n != -1) result = n;
+    else if (m != -1) result = m;
+
+    return result;
+}
 
 #line 7023
 
@@ -1287,34 +1667,354 @@ int ccAI::CheckUsableItem(int itemID)
 }
 
 #line 7289
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckItemList__4ccAIFi);
+int ccAI::CheckItemList(int itemID)
+{
+    int i;
+    int c;
+    int n;
+    ccItemList* il;
+
+    i = itemID & 0xFFFF;
+    c = itemID >> 16;
+
+
+    il = saveData->GetItemList(bodyPtr->base->id);
+
+    for (n = 0; n < 40; n++)
+        if (c == il[n].category) {
+            if (i == il[n].id)
+
+
+                return il[n].num;
+        }
+
+
+    return 0;
+}
 
 #line 7305
 
 // Kinds: 0 revive, 2 heal, 4/5 cures, 6 buff, 7 debuff, 8 attack
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckItemList2__4ccAIFi);
+int ccAI::CheckItemList2(int itype)
+{
+    int i;
+    int m;
+    int sid;
+    int result;
+    ccItemList* il;
+    ccItemParam* ip;
+    ccSkillParam* sp;
+    il = saveData->GetItemList(bodyPtr->base->id);
+
+    result = 0;
+
+    for (i = 0; i < 40; i++) {
+
+
+        if (CheckUsableItem(m = il[i].category << 16)) {
+
+            if (il[i].id != -1) {
+
+                m |= il[i].id;
+                ip = ccGetItemParam(m);
+                sid = ip->skillID;
+                if (sid != -1) { sp = ccGetSkillParam(sid); } else {
+                    sp = 0;
+                }
+                switch (itype) {
+                case 0:
+
+
+                    if (sid == 180) {
+
+                        result++;
+                    }
+                    break;
+                case 1:
+
+
+                    if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22)) {
+
+
+                        result++;
+                    }
+                    break;
+
+
+                case 2:
+                    if (sp && (sp->type & 0x40000)) {
+
+                        result++;
+                    }
+                    break;
+                case 3:
+
+
+                    if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22 || il[i].id == 18 || il[i].id == 19 || il[i].id == 20)) {
+
+
+
+
+
+
+                        result++;
+                    }
+                    break;
+
+
+                case 4:
+                    if (sid == 178) {
+
+                        result++;
+                    }
+                    break;
+                case 5:
+
+
+                    if (sid == 179) {
+
+                        result++;
+                    }
+                    break;
+                case 6:
+
+
+                    if (sp && (sp->type & 0x10000)) {
+
+                        result++;
+                    }
+                    break;
+                case 7:
+
+
+                    if (sp && (sp->type & 0x20000)) {
+
+                        result++;
+                    }
+                    break;
+                case 8:
+
+
+                    if (sp && sp->atk > 0 && (sp->targetType & 0xE0)) {
+
+                        result++;
+                    }
+                    break;
+                }
+            }
+        }
+
+
+    }
+
+
+    return result;
+}
 
 #line 7385
 
 // Returns the count left, -1 if none
 #line 7438
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ConsumeItemList__4ccAIFi);
+int ccAI::ConsumeItemList(int itemID)
+{
+    int c;
+    int i;
+    int n;
+    ccItemList* il;
+
+    i = itemID & 0xFFFF;
+    c = itemID >> 16;
+    il = saveData->GetItemList(bodyPtr->base->id);
+
+
+    for (n = 0; n < 40; n++) {
+
+        if (c != il[n].category) { continue; }
+
+        if (i != il[n].id) { continue; }
+
+
+        if (--il[n].num <= 0) {
+
+
+            il[n].id = -1;
+            il[n].category = -1;
+            il[n].num = 0;
+        }
+
+
+        return il[n].num;
+    }
+
+
+    return -1;
+}
 
 // Returns an item casting skill n, or -1
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListBySkill__4ccAIFi);
+int ccAI::SearchItemListBySkill(int n)
+{
+    ccItemList* il;
+    int i;
+    int m;
+    int result;
+
+
+
+
+
+    il = saveData->GetItemList(bodyPtr->base->id);
+
+
+
+    for (i = 0; i < 40; i++) {
+
+
+        if (CheckUsableItem(m = il[i].category << 16)) {
+
+            if (il[i].id != -1 && il[i].num) {
+                result = m | il[i].id;
+
+
+                if (n == ccGetItemParam(result)->skillID) {
+
+                    return result;
+                }
+            } }
+    }
+
+    return -1;
+}
 
 #line 7495
 
 // Sized for n missing HP; falls back to the last healing item
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByHeal__4ccAIFi);
+int ccAI::SearchItemListByHeal(int n)
+{
+    ccItemList* il; int i; int m; int result;
+    result = -1;
+
+
+
+    il = saveData->GetItemList(bodyPtr->base->id);
+
+
+    for (i = 0; i < 40; i++)
+
+
+        if (CheckUsableItem(il[i].category << 16)) {
+
+            if (il[i].id != -1 && il[i].num) {
+                m = (il[i].category << 16) | il[i].id;
+
+
+                if (ccGetSkillParam(ccGetItemParam(m)->skillID)->type & 0x40000) {
+
+                    switch (ccGetItemParam(m)->skillID) {
+                    case 150:
+                    case 153:
+                        if (n <= 150) return m;
+                        result = m;
+                        break;
+                    case 151:
+
+                    case 154:
+                        if (n > 150 && n <= 400) return m;
+                        result = m;
+                        break;
+                    case 152:
+
+                    case 155:
+                        if (n > 800) return m;
+                        result = m;
+                        break;
+
+                    case 295:
+                        if (n > 400 && n <= 800) return m;
+                        result = m;
+                        break;
+                    }
+
+                }
+
+                else if (il[i].category == 10) {
+                    if (il[i].id == 21 || il[i].id == 22) {
+
+                        if (n > 800) return m;
+                        result = m;
+                    }
+                }
+            }
+
+
+        }
+
+    return result;
+}
 
 #line 7549
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByBuff__4ccAIFv);
+int ccAI::SearchItemListByBuff()
+{
+    ccItemList* il;
+    int i;
+    int m;
+    int s;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByDebuff__4ccAIFv);
+    il = saveData->GetItemList(bodyPtr->base->id);
+    for (i = 0; i < 40; i++) {
+        m = il[i].category; if (CheckUsableItem(m << 16)) {
+            if (il[i].id != -1 && il[i].num) {
+                s = ccGetItemParam((m << 16) | il[i].id)->skillID;
+                if (ccGetSkillParam(s)->type & 0x10000) {
+                    if (s != 178 && s != 179 && s != 180) {
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByMagicAttack__4ccAIFv);
+    return 0;
+}
+
+int ccAI::SearchItemListByDebuff()
+{
+    ccItemList* il;
+    int i;
+    int m;
+
+    il = saveData->GetItemList(bodyPtr->base->id);
+    for (i = 0; i < 40; i++) {
+        m = il[i].category; if (CheckUsableItem(m << 16)) {
+            if (il[i].id != -1 && il[i].num) {
+                if (ccGetSkillParam(ccGetItemParam((m << 16) | il[i].id)->skillID)->type & 0x20000) {
+                    return 1;
+                }
+            }
+        }
+    }
+
+    return 0;
+}
+
+int ccAI::SearchItemListByMagicAttack()
+{
+    ccItemList* il;
+    int i;
+    int m;
+
+    il = saveData->GetItemList(bodyPtr->base->id);
+    for (i = 0; i < 40; i++) {
+        m = il[i].category; if (CheckUsableItem(m << 16)) {
+            if (il[i].id != -1 && il[i].num) {
+                if (ccSkillCheckType(ccGetSkillParam(ccGetItemParam((m << 16) | il[i].id)->skillID)) == 1) {
+                    return 1;
+                }
+            }
+        } }
+
+    return 0;
+}
 
 int ccAI::StopNormalAttack()
 {
@@ -1660,7 +2360,365 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckFrontObstacle__4ccAIFf
 float CFOFP = 2.5f;
 
 // Returns 0 clear, 1/2 detour (aiOpenDirc), -1 boxed in
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckFrontObstacleF__4ccAIFPf);
+int ccAI::CheckFrontObstacleF(float* goal)
+{ int result; short d; float dd; float hh; float ww; sceVu0FVECTOR pp; sceVu0FVECTOR sp; sceVu0FVECTOR ep; sceVu0FVECTOR rt; char tt[6]; ccSpcChar* bp;
+    result = 0;
+
+
+
+
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+    hh = bp->bodyHit.height;
+
+    ww = CFOFP * bp->bodyHit.radius;
+
+
+    sceVu0CopyVector(pp, bp->pos);
+
+    sceVu0SubVector(sp, goal, pp);
+    ZeroVector(rt);
+    d = RAD2DEG(atan2f(sp[1], sp[0]));
+    d += 0x4000;
+    rt[2] = ::DEG2RAD(d);
+
+
+    pp[2] += hh;
+
+
+    sceVu0CopyVector(sp, pp);
+
+    dd = 1.5f * ww;
+    ep[0] = dd * sinf(rt[2]);
+    ep[1] = -1.0f * dd * cosf(rt[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+
+
+    if (-1.0f == dd) {
+        return result;
+    }
+
+
+
+
+
+
+
+    sceVu0CopyVector(sp, pp);
+
+    dd = ww * sqrt(2.0);
+    ep[2] = ::DEG2RAD(RAD2DEG(rt[2]) - 0x2000);
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+
+
+    if (-1.0f == dd) {
+
+
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+
+
+        if (-1.0f == dd) {
+
+
+
+            tt[0] = 0;
+
+        }
+        else {
+
+
+
+
+            tt[0] = 1;
+        }
+
+    }
+    else {
+
+
+
+        tt[0] = 2;
+    }
+
+
+
+    sceVu0CopyVector(sp, pp);
+
+    dd = ww * sqrt(2.0);
+    ep[2] = ::DEG2RAD(RAD2DEG(rt[2]) + 0x2000);
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+
+
+    if (-1.0f == dd) {
+
+
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+
+
+        if (-1.0f == dd) {
+
+
+
+            tt[1] = 0;
+
+        }
+        else {
+
+
+
+
+            tt[1] = 1;
+        }
+
+    }
+    else {
+
+
+
+        tt[1] = 2;
+    }
+
+
+
+    sceVu0CopyVector(sp, pp);
+
+    dd = ww * sqrt(5.0);
+    ep[2] = ::DEG2RAD(RAD2DEG(rt[2]) - RAD2DEG(atan2(2.0, 1.0)));
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+
+
+    if (-1.0f == dd) {
+
+
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+
+
+        if (-1.0f == dd) {
+
+
+
+            tt[2] = 0;
+
+        }
+        else {
+
+
+
+
+            tt[2] = 1;
+        }
+
+    }
+    else {
+
+
+
+        tt[2] = 2;
+    }
+
+
+
+    sceVu0CopyVector(sp, pp);
+    dd = ww * sqrt(5.0);
+    ep[2] = ::DEG2RAD(RAD2DEG(rt[2]) + RAD2DEG(atan2(2.0, 1.0)));
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+
+
+    if (-1.0f == dd) {
+
+
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+
+
+        if (-1.0f == dd) {
+
+
+
+            tt[3] = 0;
+
+        }
+        else {
+
+
+
+
+            tt[3] = 1;
+        }
+
+    }
+    else {
+
+
+
+        tt[3] = 2;
+    }
+
+
+
+    sceVu0CopyVector(sp, pp);
+
+    dd = 2.0f * ww;
+    ep[2] = ::DEG2RAD(RAD2DEG(rt[2]) - 0x4800);
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+
+
+    if (-1.0f == dd) {
+
+
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+
+
+        if (-1.0f == dd) {
+
+
+
+            tt[4] = 0;
+
+        }
+        else {
+
+
+
+
+            tt[4] = 1;
+        }
+
+    }
+    else {
+
+
+
+        tt[4] = 2;
+    }
+
+
+
+    sceVu0CopyVector(sp, pp);
+
+    dd = 2.0f * ww;
+    ep[2] = ::DEG2RAD(RAD2DEG(rt[2]) + 0x4800);
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+
+
+    if (-1.0f == dd) {
+
+
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+
+
+        if (-1.0f == dd) {
+
+
+
+            tt[5] = 0;
+
+        }
+        else {
+
+
+
+
+            tt[5] = 1;
+        }
+
+    }
+    else {
+
+
+
+        tt[5] = 2;
+    }
+
+
+    result = 1;
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1)
+    if (tt[0] != 2) {
+        if (tt[1] == 0 && tt[0] != 0) {
+            aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + 0x2000);
+        } else {
+            aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - 0x2000);
+        }
+    } else if (tt[1] != 2) {
+        if (tt[2] == 0 && tt[1] != 0) {
+            aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - RAD2DEG(atan2(2.0, 1.0)));
+        } else {
+            aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + 0x2000);
+        }
+    } else if (tt[2] != 2) {
+        if (tt[3] == 0 && tt[2] != 0) {
+            aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + RAD2DEG(atan2(2.0, 1.0)));
+        } else {
+            aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - RAD2DEG(atan2(2.0, 1.0)));
+        }
+    } else if (tt[3] != 2) {
+        if (tt[4] == 0 && tt[3]) {
+            aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - 0x4800);
+        } else {
+            aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + RAD2DEG(atan2(2.0, 1.0)));
+        }
+    } else if (tt[4] != 2) {
+        result = 2;
+        if (tt[5] == 0 && tt[4] != 0) {
+            aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + 0x4800);
+        } else {
+            aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - 0x4800);
+        }
+    } else if (tt[5] != 2) {
+        result = 2;
+        aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + 0x4800);
+    } else {
+        result = -1;
+    }
+
+    return result;
+}
 
 void ccAI::SysMsgEntry()
 {
@@ -3940,7 +4998,83 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
 }
 
 // Another member who can use sid, by skill or item
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillOtherSPC__4ccAIFi);
+ccChar* ccAI::CheckSkillOtherSPC(int sid)
+{
+    ccSpcChar* tp;
+    ccCondition* cd;
+    int i;
+    int mk;
+    int myID;
+    checkSkillOtherSPCFlag = -1;
+
+
+    if (getPartyMenberNum() < 3) return 0;
+
+
+    myID = checkPartyMenberNum(bodyPtr->base->id);
+
+
+    for (i = 1; i < 3; i++) {
+
+
+        if (i != myID) {
+
+            tp = (ccSpcChar*)getPartyMenberChar(i);
+
+            if (tp) {
+
+
+                cd = tp->GetCondition();
+
+
+                if (tp->condition.dead == 0 || tp->condition.dead == 5) {
+
+
+                    if (!cd->hold && !cd->sleep && !cd->paralysis && !cd->charm && !cd->confusion) {
+
+
+                        if (tp->ai->skillMask) {
+
+                            switch (ccSkillCheckType(sid)) {
+                            case 0:
+                                mk = 1;
+                                break;
+                            case 1:
+
+                                mk = 2;
+                                break;
+
+                            case 2:
+                                mk = 16;
+                                break;
+
+                            case 3:
+                                mk = 4;
+                                break;
+
+                            case -2:
+                                mk = 8;
+                                break;
+                            default:
+                                continue;
+
+                            }
+
+                            if (mk & tp->ai->skillMask) {
+
+
+                                if (!tp->ai->CheckHealingSchedule()) {
+
+
+                                    if (tp->ai->CheckSkillList(sid) && ccSkillCostCheck(tp, sid)) { return tp; }
+
+
+                                    checkSkillOtherSPCFlag = tp->ai->SearchItemListBySkill(sid);
+                                    if (checkSkillOtherSPCFlag != -1) return tp;
+                                } } } } } } } }
+
+    return 0;
+}
 
 #line 14919
 
