@@ -109,12 +109,12 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,762 of 50,846 type entries
+references between entries. Across the 213 files, 9,763 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,733 of
-50,846 in order, with 1,523 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,737 of
+50,846 in order, with 1,514 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,225 of
+When each type is identified by the file variables that refer to it, 2,226 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,062 retail
@@ -160,13 +160,17 @@ all 32 native functions remain exact.
 All eight owned `BreakMirror.cpp` line tables and function attributes match
 retail exactly, retaining all eight native matches.
 
-All row addresses agree in 3,878 of 4,397 line tables. Of those, 3,811 also
-reproduce every column and the spacing between source lines, and 3,797 match
+Forty of the 41 owned `boss08.cpp` line tables are byte-exact, and all
+function attributes match. `ccBoss08Seed::OnThinkFire` remains; all 41
+native functions match.
+
+All row addresses agree in 4,090 of 4,397 line tables. Of those, 4,004 also
+reproduce every column and the spacing between source lines, and 3,982 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
-removed comments and code. The other 14 differ only in their absolute source lines:
-13 are member functions defined inside class bodies in headers, and one is
-MSL's `vector::at`.
+removed comments and code. The other 22 differ only in their absolute source lines:
+13 are member functions defined inside class bodies in headers, eight are game
+functions defined in `.cpp` files, and one is MSL's `vector::at`.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,

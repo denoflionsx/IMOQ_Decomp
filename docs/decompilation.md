@@ -7957,6 +7957,24 @@ line table exactly. Preserve the sixty-fragment physics, double-precision
 test and completion scan. All eight owned tables, function attributes and
 native functions now match retail exactly. Only `.line` changes.
 
+`ccBoss08::PreDrawAnm` reuses its recorded `blink` local for the initial
+blink-status read before the branch, recovering the missing row at +0x50.
+The countdown/clamp, height adjustment and scale stores share their recorded
+rows; switch-arm breaks share the scale assignments. Grouped root locals
+preserve types and declaration order, and the final default arm leaves the
+switch without a redundant break. All 40 real rows at lines 1117–1186,
+the complete line table and function attributes match retail exactly.
+Animation, fog blend, blink bounds and timing, vibration modes, position and
+scale APIs remain intact. All 41 native functions match; only `.line`
+changes. After upstream integration, forty of the unit's 41 owned tables
+are byte-exact; `ccBoss08Seed::OnThinkFire` remains.
+The integrated upstream layouts change type-entry and full-definition order
+subsequence counts by +1/+4, and their exact-position counts by -8/-9.
+Variable-owned types gain one order match and five exact positions; all other
+aggregate metrics remain unchanged except the line-table counts. Current
+line totals are 3,982 byte-exact, 4,004 relative-source and 4,090 row-address
+matches out of 4,397.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -738,25 +738,23 @@ void ccBoss08::Think()
     }
 }
 
+#line 1116
 void ccBoss08::PreDrawAnm()
-{
-    int blink;
-    int change;
-    sceVu0FVECTOR p;
-    sceVu0FVECTOR s;
-    float ms;
-
+{   int blink, change; sceVu0FVECTOR p, s; float ms;
     anmStatus = anm->AnimateForward();
-    if (m_blinkStatus) {
+
+    blink = m_blinkStatus;
+    if (blink) {
         ccDrawEnv::active->SetFogBlend(m_blend, m_blendColor);
+
         change = 0;
+
         m_blend += m_blendSpd;
         if (m_blend > 100.0f) {
             change = 1;
             m_blend = 100.0f;
             m_blendSpd = -1.0f * (100.0f - m_baseBlend) / m_blinkInterval;
         }
-
         if (m_blend < m_baseBlend) {
             change = 1;
             m_blend = m_baseBlend;
@@ -766,9 +764,7 @@ void ccBoss08::PreDrawAnm()
         if (change) {
             m_blinkInterval = 30.0f * m_blinkCount / m_blinkTime;
         }
-
-        blink = --m_blinkCount; if (blink < 0) { m_blinkCount = 0;
-        }
+        blink = --m_blinkCount; if (blink < 0) { m_blinkCount = 0; }
 
         m_baseBlend += 80.0f / m_blinkTime;
         if (m_baseBlend > 80.0f) {
@@ -777,7 +773,12 @@ void ccBoss08::PreDrawAnm()
         }
     }
 
+
+
+
+
     if (m_vibeChanged) {
+
         m_scale += 0.016666668f;
         switch (m_vibeType) {
         case 0:
@@ -792,9 +793,7 @@ void ccBoss08::PreDrawAnm()
             ms = 2.5f; break;
         default:
             ccHalt();
-            break;
         }
-
         if (m_scale > ms) {
             m_scale = ms;
             m_vibeChanged = 0;
@@ -802,11 +801,14 @@ void ccBoss08::PreDrawAnm()
     }
 
     sceVu0AddVector(p, m_vibeOffset, pos);
-    if (m_scale > 1.0f) { p[2] -= 100.0f * m_scale;
-    }
+    if (m_scale > 1.0f) { p[2] -= 100.0f * m_scale; }
 
     s[0] = s[1] = s[2] = m_scale; s[3] = 1.0f;
+
     anm->SetMatrix_PosRotZYXScale(p, dirc, s);
+
+
+
 }
 
 #line 1188
