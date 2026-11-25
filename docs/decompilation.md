@@ -7720,6 +7720,19 @@ and breeder dispatch, collision counters, animation and transparency APIs,
 locals and scopes are preserved. Only `.line` changes, with native code and
 function attributes exact. This remains a partial line-table recovery.
 
+`ccGimIdol::ccGimIdol` follows the matched symbol constructor: it calls
+`SetBaseParam(ccGetGimmickParam(gimId))`, retrieves the recorded `bParam`
+with `GetBaseParam()`, then assigns `effsw` directly. The getter explains
+the separate pointer-load row on line 160 before the flag assignment on line
+162; assigning the gimmick-parameter lookup to `bParam` instead obscures it.
+Chained scene and clump assignments remove the extra member-store rows.
+All 26 real rows at lines 134–224, the complete line table and function
+attributes now match retail exactly. Entry copying, IDs, switch states,
+allocation and animation APIs, radiate ownership, destructor callback and local
+declarations remain intact. The following helper keeps its old source anchor.
+All four native functions match; raw changes are limited to `.line` and
+normalized compiler-number suffixes in `.strtab`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -69,6 +69,7 @@ static void ccDestGimIdol(ccEntryObj* obj)
     }
 }
 
+#line 133
 ccGimIdol::ccGimIdol(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -77,40 +78,92 @@ ccGimIdol::ccGimIdol(ccEntry* ent)
     ccStream* lccsc;
     ccClump* lclump;
     ccAnm* lanm;
-
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
+
+
     sceVu0CopyVector(pos, lep->pos);
     ccTransPosW2P(lposp, lep->pos);
     sceVu0CopyVector(posP, lposp);
     sceVu0CopyVector(dirc, lep->dirc);
+
+
+
     gimId = lep->id;
+
     idolId = gimId - 0x26;
-    bParam = (ccCharBaseParam*)ccGetGimmickParam(gimId);
-    SetBaseParam((ccGimmickParam*)bParam);
-    EffSw() = 1;
+
+
+
+
+    SetBaseParam(ccGetGimmickParam(gimId));
+    bParam = GetBaseParam();
+
+    effsw = 1;
+
+
+
+
     switch (entParam.param[2]) {
+
     case -1:
         actNum = 0;
         break;
     case 0:
+
         actNum = 2;
         effsw = 0;
+
+
+
         deleteCmnd(1);
         break;
     }
 
-    lccsc = ent->ccsc;
-    ccsc = lccsc;
-    lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
-    clump = lclump;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ccsc = lccsc = ent->ccsc;
+
+    clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
+
+
+
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
+
+
     lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF(idolAnimTbl[idolId][actNum], 0), 0);
+
+
+
+
+
+
     boxRadiate = entryBoxRadiate(this);
+
+
+
     destFunc = ccDestGimIdol;
 }
 
+#line 172
 inline void IdolEffect(ccGimIdol* g)
 {
     float v[4];

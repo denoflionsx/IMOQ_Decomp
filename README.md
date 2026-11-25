@@ -130,8 +130,12 @@ one inner-loop exit row remains missing.
 `ccMerchan::main` reproduces 20 of 21 real rows exactly, with no extra rows;
 its remaining NPC dispatch row starts four bytes early.
 
-All row addresses agree in 3,869 of 4,397 line tables. Of those, 2,949 also
-reproduce every column and the spacing between source lines, and 2,927 match
+`ccGimIdol::ccGimIdol` reproduces its complete retail line table and function
+attributes using the same base-parameter API sequence as the matched symbol constructor.
+Three of the unit's four owned line tables are byte-exact; all four function attributes match.
+
+All row addresses agree in 3,870 of 4,397 line tables. Of those, 2,950 also
+reproduce every column and the spacing between source lines, and 2,928 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:
