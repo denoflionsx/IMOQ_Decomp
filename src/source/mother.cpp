@@ -454,7 +454,14 @@ restart:
     saveData->Init(1);
     eventMng->Init();
 
-    ccStartEvent(2, 0);
+
+
+
+
+
+
+
+    ccStartEvent(3, 0);
     game->ChangeRequest(2, 7);
     while (1) {
         switch (PopRequest(game)) {
@@ -493,7 +500,6 @@ restart:
         default:
 
             if (eventMng->enablePhase >= 4) {
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1, 1, 1)
                 if (!game->pauseFlag) {
                     if (PadConnected(&ccSys->pad[0]) == 0) {
                         FlipOff(game);
