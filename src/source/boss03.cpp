@@ -1149,46 +1149,84 @@ void ccBoss03::ChangeAction(short n, short forbid, int af)
 
 }
 
-#line 2028
+#line 2083
 void ccBoss03::SetupLeafObjPtr()
 {
-    ccSubstSearchResult res, res2, res3;
-    ccBoss03Leaf* leaf;
-    ccBoss03Leaf* slv;
-    int i;
-    int leafidx;
-
+    ccSubstSearchResult res, res2, res3; ccBoss03Leaf* leaf; ccBoss03Leaf* slv; int i; int leafidx;
     slv = (ccBoss03Leaf*)slaveCtrl[0];
+
+
+
+
     if (slv) {
         anm->GetSubstAdrs("EXT_ex31leaf*", &res);
         anm->GetSubstAdrs("OBJ_ex31ligh", &res2);
         anm->GetSubstAdrs("OBJ_ex31les*", &res3);
+
+
+
+
+
+
+
+
+
+
+
         if (!res.num) {
             for (i = 0; i < 12; i++)
                 slv[i].m_objLeaf = 0;
-        }
-        else {
+        } else {
             for (i = 0; i < 12; i++) {
+
+
+
+
                 leafidx = _GetLeafIndex(&res.tbl[i]);
+
+
+
                 slv[leafidx].m_objLeaf = (ccObj*)res.tbl[i].adrs;
-                leaf = &slv[leafidx];
-                leaf->m_objLight = (ccObj*)res2.tbl[i].adrs;
+                leaf = &slv[leafidx]; leaf->m_objLight = (ccObj*)res2.tbl[i].adrs;
             }
         }
 
         if (!res2.num) {
             for (i = 0; i < 12; i++)
                 slv[i].m_objLight = 0;
-        }
-        else {
+        } else {
             for (i = 0; i < 12; i++) {
+
+
+
+
                 leafidx = _GetLeafIndex(&res.tbl[i]);
+
+
+
                 slv[leafidx].m_objLight = (ccObj*)res2.tbl[i].adrs;
             }
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
 
+#line 2067
 // Leaf names end in "af" or two digits; returns its slot
 int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
 {

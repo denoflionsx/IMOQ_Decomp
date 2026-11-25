@@ -7616,10 +7616,9 @@ single leaf-pointer setup and after-image initialization calls under unbraced
 guards, and joins the final `else` with its preceding brace. Recorded gaps
 reproduce all thirty real rows at lines 2013–2076 and the complete retail
 line table byte for byte. Preserve all forbid cases, action resets, animation
-lookup/API, epitaph check and after-image manager accessor. The following
-leaf-pointer setup function keeps its prior file-scope source anchor. Native
-code and function attributes remain exact; only the compiler object's `.line`
-section changes.
+lookup/API, epitaph check and after-image manager accessor. Native code and
+function attributes remain exact; only the compiler object's `.line` section
+changes.
 
 `ccBoss03::OnThinkEpitaphWave` keeps `aws` on the opening-brace row and
 restores the gaps around its sound, damage and animation steps. All twenty-two
@@ -9441,8 +9440,15 @@ match.
 retail row addresses match.
 `ccBoss03::SetupLeafObjPtr` declares its three search results with comma declarators,
 since retail constructs them under one row (none at +0x30 or +0x44), and writes both
-clearing loops as two-line single-statement `for`s (no rows at +0xf8 or +0x1f4). All 28
-retail row addresses match.
+clearing loops as two-line single-statement `for`s (no rows at +0xf8 or +0x1f4).
+Group its remaining locals on that declaration row, join both lookup `else`
+clauses to their preceding braces, and pair the cached `leaf` assignment with
+the following light store. Recorded gaps reproduce all twenty-seven real rows
+at lines 2084–2157 and the complete retail line table byte for byte. Preserve
+search order, index lookup, pointer stores and result destruction. Its own
+2083 anchor replaces the obsolete forward 2028 anchor. Native code and
+function attributes remain exact; only the compiler object's `.line` section
+changes.
 `ccBoss03::CalcCamera` keeps its four camera-angle wraps on their guard lines (no rows at
 +0x94, +0xc8, +0x5f0 or +0x624) and cuddles the `else if` for the second laser phase
 (none at +0x3a0). All 88 retail row addresses match.
