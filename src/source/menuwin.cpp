@@ -1277,7 +1277,9 @@ ccFacePanel::ccFacePanel(ccLayer* layer)
     face->SetPrim(2, 0);
     face->layer = layer;
 
-    face->SetTex("xwin_f00", "TEX_xwin_f18", 1);
+
+
+    face->SetTex("xwin_f00", "TEX_xwin_f00", 1);
 
     face->SetTexPos(0, 0, 1);
 
@@ -1297,9 +1299,12 @@ void ccFacePanel::Draw(float x, float y, int a)
     char* name;
     int n0;
     float hsx;
-    int hp, mhp, sp, msp;
-    n0 = ccKanjiStrlen(saveData->spcParam[0].base.name);
+    int hp;
+    int mhp;
+    int sp;
+    int msp;
 
+    n0 = ccKanjiStrlen(saveData->GetSpcParam(0)->base.name);
     win->SetColor(7);
     win->SetAlpha(a);
 
@@ -1341,8 +1346,7 @@ void ccFacePanel::Draw(float x, float y, int a)
 
     win->SetTexPos(84, 128, 1);
     win->SetTexelSize(8, 8);
-
-    hp = mhp = saveData->spcParam[0].maxHP;
+    hp = mhp = saveData->GetSpcParam(0)->maxHP;
     n0 = hp * 56 / mhp;
     win->SetDrawSize(n0, 8.0f);
     win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (24.0f + y));
@@ -1356,7 +1360,7 @@ void ccFacePanel::Draw(float x, float y, int a)
         win->MakePacket(0, 1);
     }
 
-    sp = msp = saveData->spcParam[0].maxSP;
+    sp = msp = saveData->GetSpcParam(0)->maxSP;
     n0 = sp * 56 / msp;
     win->SetDrawSize(n0, 8.0f);
     win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (52.0f + y));

@@ -236,10 +236,8 @@ public:
         return itemList[n];
     }
 
-    ccSpcParam* GetSpcParam(int n)
-    {
-        return &spcParam[n];
-    }
+    // Mutation: out of line; ids from 18 index a second table
+    ccSpcParam* GetSpcParam(int n);
 
     int GetDrainEvolution()
     {
