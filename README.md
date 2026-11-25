@@ -143,7 +143,10 @@ retail exactly. All 16 native functions in the unit remain exact.
 All 13 owned `fobject.cpp` line tables and function attributes now match retail
 exactly, retaining all 13 native matches in the unit.
 
-All row addresses agree in 3,872 of 4,397 line tables. Of those, 2,957 also
+`ccThStaffRollLine::StopChar` reproduces all 15 real row addresses;
+13 rows have exact source coordinates, and two remain one line late.
+
+All row addresses agree in 3,873 of 4,397 line tables. Of those, 2,957 also
 reproduce every column and the spacing between source lines, and 2,935 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's

@@ -1024,6 +1024,7 @@ void ccThStaffRollLine::ClearLink()
     m_linkRoot = 0;
 }
 
+#line 1398
 void ccThStaffRollLine::StopChar(int n)
 {
     char* tbl;
@@ -1031,34 +1032,32 @@ void ccThStaffRollLine::StopChar(int n)
     int index;
     int exitNum;
 
+
+
+
+
+
     while (n--) {
-        tblNum = 44;
-        exitNum = tblNum;
+        tblNum = 44; exitNum = tblNum;
         tbl = StopFlgTbl();
-
         while (1) {
-            if (!exitNum--) {
-                break;
-            }
 
-            index = abs(rand() % 44);
-            if (tbl[index] == 1) {
-                continue;
-            }
+            if (exitNum--) {
 
-            goto set;
+                index = abs(rand() % 44);
+                if (tbl[index] == 1) { continue; }
+            } else
+                for (index = 0; index < 44; index++)
+                    if (tbl[index] == 0)
+                        break;
+            break;
         }
-
-        for (index = 0; index < 44; index++) {
-            if (tbl[index] == 0) {
-                break;
-            }
-        }
-    set:
         tbl[index] = 1;
+
     }
 }
 
+#line 1433
 void ccThStaffRollLine::Build()
 {
     char* buffer;

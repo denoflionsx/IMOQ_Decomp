@@ -7796,6 +7796,22 @@ remain intact. All 13 native functions match; raw changes are confined to
 subsequences each lose one match, while their exact-position counts each gain
 one; variable-owned metrics, definitions and reference graphs remain unchanged.
 
+`ccThStaffRollLine::StopChar` puts random selection in the positive
+`exitNum--` arm and the sequential fallback scan in its `else`, followed by
+a common loop exit. This removes the old random-loop-end row at +0x84
+without changing instructions. A direct `while (exitNum--)` rotates the
+loop and fails native matching; infinite `for` and `do` spellings retain
+the extra row. The random retry guard stays short, while the unbraced
+fallback loop keeps its `break` on the next line to retain the index-advance
+row. All 15 real row addresses now agree. Thirteen reproduce retail source
+coordinates exactly; the common loop end and selected-character store at
++0xbc and +0xc0 remain one line late (1424/1425 versus 1423/1424). The
+44-attempt limit, `abs(rand() % 44)`, first-free fallback, claim count, local
+names, types and scopes are preserved, and `Build` retains its prior source
+anchor. All 24 native functions and function attributes remain exact. Raw
+changes are confined to `.debug`, `.rel.debug` and `.line`; source-line
+recovery remains partial.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
