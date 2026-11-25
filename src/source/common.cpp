@@ -28,6 +28,7 @@
 #include "source/entctrl.h"
 #include "source/particle.h"
 #include "source/personal.h"
+#include "include_asm.h"
 
 class ccStoreCondition {
 public:
@@ -359,11 +360,11 @@ void ccChar::SetBaseParam(ccBossParamData* d, ccBossParam* b)
 void ccChar::CalcReal(int flag)
 {
     if (base->type & 7) {
-        ccSpcParam* b;
         ccEquipmentParam* eq;
         ccCharParamElement* elm;
         ccCharParamElement* real;
         ccCharParamElement* tune;
+        ccSpcParam* b;
 
         b = (ccSpcParam*)GetPersonality();
         elm = &b->elm;
@@ -929,36 +930,9 @@ void ccRestoreSpcCondition(ccChar* ch)
     }
 }
 
-void ccClearSpcCondition()
-{
-    int i;
-    int id;
-    ccSpcChar* ch;
-    ccCondition* con;
-    int df;
-    ccSpcConditionEffectOFF();
-
-    for (i = 0; i < 21; i++) {
-        id = ccSpcManager.CheckSpc(i);
-        if (id >= 0) {
-            ch = ccSpcManager.GetCharPtr(id);
-            if (ch) {
-                con = ch->GetCondition();
-                df = con->dead;
-
-                ch->ManualModeAI(1);
-                ch->ai->SetRemoteCmd(0);
-
-                ch->noDeathFlag = 1;
-
-                ccDeleteCmnd(ch);
-
-                ch->ClearCondition((ccSpcParam*)ch->personality);
-                con->dead = df;
-            }
-        }
-    }
-}
+#line 1311
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccClearSpcCondition__Fv);
+#line 1332
 
 int ccChar::CheckLevelUp()
 {
@@ -1132,14 +1106,13 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     }
 
     dmg = -1;
-    hit = h;
-    if (hit < 0) {
+    if (h < 0) {
         hit = rand() % 101;
-    }
-    else if (!hit) {
+    } else if (!h) {
         hit = 100;
     }
     else {
+        hit = h;
         h = -1;
     }
 
@@ -2998,10 +2971,10 @@ inline void ReduceErosion(ccSaveData* data, int erosion)
     }
 }
 
-inline void AddExperience(ccCharBaseParam* base, int exp)
+inline void AddExperience(ccChar* c, int exp)
 {
-    exp += base->exp;
-    base->exp = exp;
+    exp += c->base->exp;
+    c->base->exp = exp;
 }
 
 void ccExpDistributor(short lv)
@@ -3030,7 +3003,7 @@ void ccExpDistributor(short lv)
                 }
 
                 exp = expCalcTbl[10 + dlv];
-                AddExperience(pc->base, exp);
+                AddExperience(pc, exp);
                 sceVu0CopyVector(pos, pc->pos);
                 ccEntryFlyFontNewExp(19, exp, pos, pc);
             }
@@ -3039,7 +3012,7 @@ void ccExpDistributor(short lv)
             sp = saveData->GetSpcParam(i);
             if (sp->base.level < 99) {
                 int dlv;
-                int exp;
+                short exp;
 
                 dlv = lv - sp->base.level;
                 if (dlv < -10) {
