@@ -9534,7 +9534,13 @@ section changes.
 `ccBoss03Leaf::Order` plays an exploding leaf's two sound cues through the file-local
 `PlayLeafBurstSound` inline (the name is ours), since retail has no row at the second cue
 (+0x358). It sets the fade-out transparency and speed in place rather than through the
-class's `SetFadeOut` member, because retail starts a row at the speed store (+0x458). All 43 retail row addresses match.
+class's `SetFadeOut` member, because retail starts a row at the speed store
+(+0x458). Keep case 29's two locals on its opening row in their original order
+and scope. Recorded gaps reproduce all forty-two real rows at lines 4751–4831
+and the complete retail line table byte for byte. Preserve every order case,
+helper boundary, particle allocation/cleanup, marker state and fade arithmetic.
+All 75 compiler-only functions and function attributes remain exact; only the
+raw `.line` section changes.
 `ccBoss03Leaf::OnThinkCountDown` starts the boss's explosion through the file-local
 `StartBossExplosion` inline (the name is ours), because retail gives the whole block one
 row at its action test (+0x390, none from +0x3b8 through +0x470). The explode-alpha clamp

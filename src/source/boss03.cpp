@@ -3742,57 +3742,76 @@ static inline void PlayLeafBurstSound()
     ccSeOn(0x38);
 }
 
+#line 4750
 void ccBoss03Leaf::Order(int n)
 {
     orderNum = n;
+
     switch (n) {
     case 24:
         m_actCnt = 0;
         ChangeAction(19, 3, 4);
         Init();
+
+
         ccSeOn3DNote(0xA9, pos, 0x32);
+
+
         m_leafMarker.InitAtOnce();
         sceVu0CopyVector(m_leafMarker.m_pos, pos);
+
         setTransparency = transparency = 1.0f;
+
         break;
     case 25:
+
         StartCountDown();
         break;
     case 26:
+
         m_actCnt = 0;
         m_bExplode = 1;
         PrepareExplode();
         ChangeAction(21, 3, 4);
+
+
         PlayLeafBurstSound();
+
         break;
     case 27:
+
         if (m_charge && ccCheckParticleGenerator(m_charge)) {
             m_charge->ParticleKill();
             m_charge = 0;
         }
 
+
+
         m_leafMarker.SetForbid(1);
+
         OnExit();
         break;
     case 28:
+
         Init();
         m_transparency = 1.0f;
         m_transSpd = 1.0f / anm->GetAnmFrameMax();
         ChangeAction(23, 3, 4);
         break;
-    case 29: {
-        ccParticleForceFieldParam* ff;
-        sceVu0FVECTOR lpos;
+    case 29: { ccParticleForceFieldParam* ff; sceVu0FVECTOR lpos;
 
         ff = g_energyChargeForceField;
+
+
+
         if (m_charge && ccCheckParticleGenerator(m_charge)) {
             m_charge->ParticleKill();
         }
-
         m_objLeaf->GetWorldPos(lpos);
         m_charge = new ccParticleGenerator(&g_energyChargeGenerator[1], ff, ff + 3, 0, 0);
         sceVu0CopyVector(m_charge->pos, lpos);
         startParticleGenerator(m_charge);
+
         break;
     }
     case 30:
@@ -3802,6 +3821,9 @@ void ccBoss03Leaf::Order(int n)
         }
         break;
     }
+
+
+
 }
 
 #line 4833
