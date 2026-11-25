@@ -112,7 +112,10 @@ static unsigned short lastRnd;
 
 signed short ccRandS()
 {
-    lastRnd = (unsigned short)((lastRnd ^ 0x1100) - 0x6553) << 2 | (slong)((unsigned short)((lastRnd ^ 0x1100) - 0x6553) >> 14);
+    unsigned short rnd = lastRnd ^ 0x1100;
+
+    rnd -= 0x6553;
+    lastRnd = rnd << 2 | (slong)(rnd >> 14);
     return lastRnd;
 }
 
@@ -298,7 +301,7 @@ void ccSetDirc(float* ndp, float td, int param)
     deg0 = RAD2DEG(nd);
     deg1 = RAD2DEG(td);
 
-    deg0 = deg0 + ccGetDircChg(deg0, deg1, param);
+    deg0 += ccGetDircChg(deg0, deg1, param);
 
     *ndp = DEG2RAD(deg0);
 }
@@ -585,7 +588,8 @@ signed short RAD2DEG(float r)
 
     float t;
 
-    t = 32768.0f * (3.1415927f + r) / 3.1415927f - 32768.0f;
+    t = 3.1415927f + r;
+    t = 32768.0f * t / 3.1415927f - 32768.0f;
     result = t;
 
     return result;

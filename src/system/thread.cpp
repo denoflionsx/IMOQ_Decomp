@@ -3,6 +3,7 @@
 #include "string.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "include_asm.h"
 
 ccTscb* tscbCtrl;
 static ccTscb* tscbEnd;
@@ -92,6 +93,8 @@ ccTscb* ccStartThread(void (*func)(void*), int pri, int size)
     return tscb;
 }
 
+#pragma optimization_level 1
+#line 303
 void ccDeleteThread(ccTscb* tscb)
 {
     if (!(tscb->mask & 1)) {
@@ -193,6 +196,8 @@ void ccSleepNoSleepThread(int mask, int compel)
     }
 }
 
+#pragma optimization_level reset
+#line 488
 void ccWakeThread(ccTscb* tscb)
 {
     if (tscb->sleep) {
@@ -291,62 +296,8 @@ static inline int AdvanceDelete(ccTscb* tscb)
     return tscb->del;
 }
 
-void ccThControl(void*)
-{
-    ccTscb* tscb;
-    ccTscb* prev;
-    for (;;) {
-        SleepThread();
-
-        prev = tscbCtrl;
-        tscb = prev;
-        for (;;) {
-            prev = tscb;
-            if ((tscb = tscb->GetLink()) == 0) {
-                break;
-            }
-
-            if (tscb->sr) {
-                tscb->sr = 0;
-                StartThread(tscb->tid, tscb);
-            }
-            else {
-                if (AdvanceDelete(tscb) != 0) {
-                    if (tscb->del == 2) {
-                        if (tscb->funcI) {
-                            tscb->funcI(tscb->tmngI);
-                        }
-                    }
-                    else if (tscb->del >= 3) {
-                        prev->link = tscb->link;
-                        if (tscb == tscbEnd->link) {
-                            tscbEnd->link = prev;
-                        }
-                        if (tscb->func) {
-                            tscb->func(tscb->tmng);
-                        }
-
-                        delete tscb;
-
-                        tscb = prev;
-                    }
-                    continue;
-                }
-
-                if (tscb->mask & 8) {
-                    tscb->mask &= ~8;
-                    ResumeThread(tscb->tid);
-
-                    continue;
-                }
-
-                if (tscb->sleep == 0 && (tscb->mask & 0x20)) {
-                    WakeupThread(tscb->tid);
-                }
-            }
-        }
-    }
-}
+#line 657
+INCLUDE_ASM("asm/main/nonmatchings/system/thread", ccThControl__FPv);
 
 void ccThEndProcess(void*)
 {

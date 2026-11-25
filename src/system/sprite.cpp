@@ -11,6 +11,7 @@
 #include "system/system.h"
 #include "system/font.h"
 #include "system/sysdl.h"
+#include "include_asm.h"
 
 extern const ulong alphaBlendTbl[];
 
@@ -178,11 +179,7 @@ static inline ccDma* PacketTop(ccSprite* s, ccLayer* l)
         }
     }
 
-    if (s->ctrl & 8) {
-        return (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0);
-    }
-
-    return (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
+    return (s->ctrl & 8) ? (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0) : (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
 }
 
 static inline void SendTexTag(ccLayer* l, ccDma* t)
@@ -915,20 +912,6 @@ ccMask::~ccMask()
     }
 }
 
-static inline ccDma* PacketTopS(ccSprite* s, ccLayer* l)
-{
-    if (!s->packet) {
-        s->packet = (ccDma*)l->packetCtrl.GetWork((s->packetSize << 4) + 0x90);
-        if (!s->packet) {
-            goto fail;
-        }
-    }
-
-    return (s->ctrl & 8) ? (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0) : (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
-fail:
-    return 0;
-}
-
 static inline void SendIf(ccSprite* p)
 {
     if (p) {
@@ -936,17 +919,19 @@ static inline void SendIf(ccSprite* p)
     }
 }
 
-// Preserves the packet reloads
-#pragma optimization_level 1
+#line 1004
 void ccMask::SendPacketS()
 {
     SendIf(msp);
     if (!packetNum) {
-        (void)PacketTopS(this, LayerOf(this));
+        ccLayer* l = LayerOf(this);
+
+        if (!packet) {
+            packet = (ccDma*)l->packetCtrl.GetWork((packetSize << 4) + 0x90);
+        }
     }
     SendPacket();
 }
-#pragma optimization_level reset
 
 static inline void SetPosOf(ccSprite* s, float x, float y)
 {
@@ -969,21 +954,19 @@ static inline void SetCtrl(ccSprite* s, int on, int bit)
     }
 }
 
-void ccMask::MakePacketS(int code, int t)
+#line 1017
+INCLUDE_ASM("asm/main/nonmatchings/system/sprite", MakePacketS__6ccMaskFii);
+
+class ccSpriteZbuf {
+public:
+    /* 0x00 */ sceDmaTag nextTag;
+    /* 0x10 */ sceGifTag giftag;
+    /* 0x20 */ sceGsZbuf zbuf;
+    /* 0x28 */ slong zbufaddr;
+}; /* size 0x30 */
+
+// FAKEMATCH
+static void DroppedZbuf(ccSpriteZbuf* z)
 {
-    CopyTexTo(msp, this);
-    msp->SetDrawLayer(layer);
-    msp->SetTexPos(wu >> 4, wv >> 4, wi);
-    msp->SetTexelSize(su, (int)sy);
-    msp->SetDrawSize(sx, sy);
-    SetPosOf(msp, dx, dy);
-    msp->SetColor(ColorOf(this));
-    msp->SetAlpha((color[0][1] >> 32) & 0xFF);
-    msp->transp = transp;
-    msp->rot = rot;
-    msp->SetCenter(cx, cy);
-    SetCtrl(msp, ctrl & 0x10, 0x10);
-    SetCtrl(msp, ctrl & 0x20, 0x20);
-    SetCtrl(msp, ctrl & 0x40, 0x40);
-    msp->MakePacket(code, t);
+    z->zbufaddr = 0x4E;
 }
