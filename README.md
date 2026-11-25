@@ -181,14 +181,18 @@ retail exactly. All seventeen native functions remain exact.
 All eleven owned `mcard.cpp` line tables and function attributes match retail
 exactly. All eleven native functions remain exact.
 
-All row addresses agree in 4,190 of 4,397 line tables. Of those, 4,177 also
-reproduce every column and the spacing between source lines, and 4,168 match
+All 22 owned `audio.cpp` line tables match retail exactly. All 22 native
+functions remain exact; the existing `SimplePlayStream` local-register
+attribute difference remains.
+
+All row addresses agree in 4,191 of 4,397 line tables. Of those, 4,178 also
+reproduce every column and the spacing between source lines, and 4,169 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
 nested `if` blocks and separate assignments. Nine tables differ only in their absolute source lines, and thirteen more in
-line spacing. The other 207 lack 1,051 retail rows and have 67 extra rows.
+line spacing. The other 206 lack 1,050 retail rows and have 67 extra rows.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,

@@ -8179,6 +8179,24 @@ aggregate debug metric. Current totals are 4,168 byte-exact, 4,177
 relative-source and 4,190 row-address matches out of 4,397, with 1,051
 missing and 67 extra rows; all other aggregate metrics remain unchanged.
 
+`Audio_control::WriteStrList` loads the required movie volume into the
+recorded `BookLockFlg` local before comparing it with `ClearFlg`. The
+separate comparison recovers the missing `+0xd0` row. Its obsolete early
+zero assignment is removed; only `counter` retains a debug-only initializer.
+Grouped locals, a verified shared row for the display-limit guard and its
+`break`, and restored gaps reproduce all 46 real rows at lines 938–1033
+and the complete table exactly. Preserve iterator bounds, the selected
+movie pointer, unlocked comments, locked explanatory text, colour resets
+and final cursor draw. The following `WriteList` anchor remains unchanged.
+All 22 owned `audio.cpp` tables and native functions now match. Function
+attributes match for 21 of 22; the existing `SimplePlayStream::tsmStrm`
+register difference remains unchanged. Raw changes are confined to debug/
+line sections and normalized compiler-number suffixes in `.strtab`;
+the data audit passes. Only the line-table aggregate metrics change:
+4,169 tables are byte-exact, 4,178 reproduce relative source lines and
+4,191 reproduce row addresses out of 4,397. The remaining tables lack
+1,050 retail rows and contain 67 extra rows.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

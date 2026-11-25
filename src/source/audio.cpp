@@ -848,55 +848,87 @@ void Audio_control::SetLength(int MinMax, int Number)
 
     scrmask->MakePacket(0, 1);
 }
-#line 930
-
+#line 937
 void Audio_control::WriteStrList(int listNO, int MinMax)
 {
-    int counter;
-    int n = 0;
+    int counter, n = 0;
     int BookLockFlg;
+
+
+
     char colortitle[34] = "";
     char colorfrom[20] = "";
-    int csr;
-    StrData* strList;
-    StrData** theIterator;
-
-    counter = BookLockFlg = 0; // UNUSED: for DWARF
+    int csr; StrData* strList; StrData** theIterator; counter = 0; // UNUSED: for DWARF
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
+
+
+
+
+
+
     for (theIterator = StrList.begin() + MinMax; theIterator != StrList.end(); theIterator++) {
+
+
         strList = *theIterator;
-        if (StrNumList[n + MinMax] <= ClearFlg) {
+        BookLockFlg = StrNumList[n + MinMax];
+
+
+        if (BookLockFlg <= ClearFlg) {
+
             if (listNO == n + MinMax) {
+
                 strcat(colortitle, strList->name);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(colortitle);
                 csr = n * 17 + 10;
                 TempStr = strList;
+
+
+
+
+
+
+
                 Infokanji[2].SetPos(165.0f, 140.0f);
                 Infokanji[2].Disp(strList->comment);
+
                 Infokanji[3].SetPos(165.0f, 157.0f);
                 Infokanji[3].Disp(ccKanjiStrSeparate(strList->comment, 1));
+
             }
             else {
+
                 Strkanji[n].SetColor(7);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(strList->name);
             }
         }
         else {
+
             if (listNO == n + MinMax) {
+
                 strcat(colortitle, strList->name);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(colortitle);
                 csr = n * 17 + 10;
                 TempStr = strList;
+
+
+
+
+
+
+
                 Infokanji[2].SetPos(165.0f, 140.0f);
                 Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 7));
+
                 Infokanji[3].SetPos(165.0f, 157.0f);
                 Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 8));
+
             }
             else {
+
                 Strkanji[n].SetColor(0);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(strList->name);
@@ -905,12 +937,14 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
         }
 
         n++;
-        if (n == Numremit) {
-            break;
+        if (n == Numremit) { break;
         }
     }
 
+
+
     TimeAlphaCurDraw(20, csr + 1, 0);
+
 }
 
 #line 1035
