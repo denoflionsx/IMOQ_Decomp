@@ -7657,6 +7657,15 @@ and player-lock setup, flash timing, twelve-leaf scan and first-eligible-leaf
 return. Native code and function attributes remain exact; only the compiler
 object's `.line` section changes.
 
+`ccBoss03::PreDrawAnm` keeps the shock-loop index, scoped leaf pointer and
+two leaf-loop indices on their respective guard-opening rows. The shock
+count clamp is an unbraced two-line guard. Recorded gaps reproduce all
+forty-five real rows at lines 2339–2409 and the complete retail line table
+byte for byte. Preserve local scopes/order, animation APIs, unsigned interval
+countdown, shock stepping, both twelve-leaf loops and transparency helpers.
+Native code and function attributes remain exact; only the compiler object's
+`.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

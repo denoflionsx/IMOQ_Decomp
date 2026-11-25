@@ -1406,35 +1406,39 @@ void ccBoss03::OnFireEnd()
     bossBlur->SetAbgr(0x48808080);
 }
 
+#line 2338
 void ccBoss03::PreDrawAnm()
 {
     switch (actNum) {
     case 26:
+
         if (m_growInterval-- == 0 ? 1 : 0) {
             anmStatus = anm->AnimateForward();
             m_growInterval = 3;
         }
 
         anm->SetMatrix_PosRotZYX(pos, dirc);
+
         anm->SetLocalTp(1.0f);
+
         break;
     case 25:
+
         if (actProccess != 1) {
             anmStatus = anm->AnimateForward();
             anm->SetMatrix_PosRotZYX(pos, dirc);
         }
-
         if (actProccess == 2) {
             ccBoss03LaserShock* shock = m_laserShock;
 
-            if (anm->frameNow >= 100) {
-                int i;
+
+
+
+            if (anm->frameNow >= 100) { int i;
                 int cnt = (anm->frameNow - 100) / 15 * 2;
 
-                if (cnt > 11) {
+                if (cnt > 11)
                     cnt = 11;
-                }
-
                 for (i = 0; i < cnt + 1; i++) {
                     shock->SetDirc(dirc);
                     shock->Draw();
@@ -1442,42 +1446,38 @@ void ccBoss03::PreDrawAnm()
                 }
             }
         }
+
         break;
     default:
+
         anmStatus = anm->AnimateForward();
         anm->SetMatrix_PosRotZYX(pos, dirc);
         break;
     }
 
-    if (!CheckEpitaph() && actNum != 26) {
-        ccBoss03Leaf* leaf;
-
+    if (!CheckEpitaph() && actNum != 26) { ccBoss03Leaf* leaf;
         leaf = (ccBoss03Leaf*)slaveCtrl[0];
-        if (leaf->m_objLeaf) {
-            int i;
-
+        if (leaf->m_objLeaf) { int i;
             for (i = 0; i < 12; i++) {
                 if (leaf->m_bDrop) {
                     SetFrameTransparency(leaf->m_objLeaf, 0.0f);
                 }
-
                 leaf++;
             }
         }
 
         leaf = (ccBoss03Leaf*)slaveCtrl[0];
-        if (leaf->m_objLight) {
-            int i;
-
+        if (leaf->m_objLight) { int i;
             for (i = 0; i < 12; i++) {
                 if (leaf->m_bDrop) {
                     SetFrameTransparency(leaf->m_objLight, 0.0f);
                 }
-
                 leaf++;
             }
         }
+
     }
+
 }
 
 #line 2452
