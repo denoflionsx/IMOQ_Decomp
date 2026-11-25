@@ -8626,17 +8626,11 @@ void ccMenuCtrl::DataDrainSubMenu()
     }
 }
 
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+#line 9255
 // streamFlag bits 0..2 add the party actors
 void ccMenuCtrl::StreamMenu()
-{
-    int fn;
-    int sfcol;
-    int sfcnt;
-    int bgcol;
-    ccTscb* tsmStrm;
-    ccStream* ccs;
-    ccTscb* tsmTarget;
-
+{ int fn; int sfcol; int sfcnt; int bgcol; ccTscb* tsmStrm; ccStream* ccs; ccTscb* tsmTarget;
     fn = -1;
     if (!(streamFlag & 0x100)) {
         sfcol = 0x80000000;
@@ -8645,8 +8639,6 @@ void ccMenuCtrl::StreamMenu()
             sfcol = 0x80FFFFFF;
             sfcnt = 1;
         }
-
-#pragma stale_hascall(0, 0, 0, 1)
         fn = menuFade->EntryFade(sfcnt, 0, sfcol, 0.0f, 0.0f, 512.0f);
         do {
             Disp();
@@ -8654,16 +8646,26 @@ void ccMenuCtrl::StreamMenu()
         } while (menuFade->CheckFade(fn));
     }
 
+
+
+
     if (still == 1) {
         StillOff();
     }
-
     bgcol = ccSys->bgColor;
     ccSys->SetClearColor(0);
+
     ccBreathThread(2);
+
+
+
     tsmStrm = ccStartThread(ccThExecuteStream, 0x41, 0x800);
     tsmStrm->param[0] = streamNum;
+
     ccBreathThread(2);
+
+
+
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
     }
@@ -8677,6 +8679,8 @@ void ccMenuCtrl::StreamMenu()
     }
 
     ccBreathThread(2);
+
+
     tsmTarget = 0;
     if (streamFlag & 7) {
         tsmTarget = ccStartThread(ccThStrParty, 0x41, 0x800);
@@ -8686,22 +8690,27 @@ void ccMenuCtrl::StreamMenu()
     }
 
     for (;;) {
+
         if (tsmStrm->param[0] == -1) {
             break;
         }
-
         ccBreathThread(1);
     }
+
 
     if (tsmTarget) {
         ccDeleteThread(tsmTarget);
     }
 
+
     ccDeleteThread(tsmStrm);
+
     ccSys->SetClearColor(bgcol & 0xFFFFFF);
+
     ccWakeAllThread();
     menu = menuNext = -1; menuStatus = 3; bgStatus = 3; panelStatus = 1; panelAlpha = -24; cmndTargetFix = 0; firstTime = 0;
 }
+#line 9327
 
 // L1/R1 switch the member
 void ccMenuCtrl::StatusMenu()

@@ -380,81 +380,112 @@ void ccEnemyA::think()
     defaultThink();
 }
 
+#line 924
 void ccEnemyA::action()
 {
     int le;
     float ls;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     switch (actNum) {
     case 0:
         if (actCnt == 0) {
             anmNum = 6;
         }
-
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
 
         if (!(actCnt & 0xF)) {
+
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
-
         actFollow(targetDirc, 0.01f, 0.6f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
+
+
+
         if (actCnt == 0) {
             anmNum = 7;
         }
 
         if (targetFlag) {
+
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
+
+
         if (actCnt == 0) {
             anmNum = 7;
+
             optFlag0 = ccRand() & 1;
             optFlag1 = ccRand() & 1;
         }
 
+
+
+
+
+
         if (eneType == 0) {
+
             actEscape();
         }
         else {
+
+
+
             switch (eneType) {
             case 1:
                 if (!optFlag0) le = 0;
-                else {
-                    le = 2;
-                }
-
-                ls = 0.8f;
+                else { le = 2;
+                } ls = 0.8f;
                 break;
             case 2:
                 if (!optFlag0) le = 0;
-                else {
-                    le = 2;
-                }
-
-                ls = 0.6f;
+                else { le = 2;
+                } ls = 0.6f;
                 break;
             case 3:
-                if (!optFlag0) le = 1;
-                else {
-                    le = 2;
-                }
 
-                ls = 0.8f;
+                if (!optFlag0) le = 1;
+                else { le = 2;
+                } ls = 0.8f;
                 break;
             case 4:
+
+
+
+
+
+
                 le = 1;
                 ls = 1.0f;
                 break;
@@ -462,31 +493,38 @@ void ccEnemyA::action()
 
             actEscape(le, ls);
         }
+
         break;
     case 4:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
 
 #pragma stale_hascall(0, 1)
+
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
-        if (targetFlag) {
 #pragma stale_hascall(0, 0, 0, 1)
+
+        if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
+
+
         if (actCnt == 0) {
             atkCnt = 0;
-        }
-        else {
+
+
+        } else {
             atkCnt++;
             if (anmFlag) {
+
                 actionFlag = 1;
             }
         }
@@ -497,20 +535,26 @@ void ccEnemyA::action()
         }
         break;
     case 7:
+
+
         if (actCnt == 0) {
+
             anmNum = (ccRand() & 1) + 8;
         }
 
         if (anmFlag) {
+
             actionFlag = 1;
         }
-
 #pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+
+
         if (actCnt == 0) {
             anmNum = 10;
+
             speed = 0.0f;
         }
         break;
@@ -518,10 +562,13 @@ void ccEnemyA::action()
         break;
     }
 
+
+
+
+
     if (anmNum == 7) {
         moveFlag = 1;
-    }
-    else {
+    } else {
         moveFlag = 0;
     }
 }

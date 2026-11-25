@@ -52,10 +52,10 @@ inline void SetMapFrame(ccLayer* l)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
+#line 60
 ROOTTOWN05::ROOTTOWN05()
 {
-    int i;
-    int r;
+    int i; int r;
     int g;
     int b;
     sceVu0FVECTOR amb;
@@ -64,15 +64,25 @@ ROOTTOWN05::ROOTTOWN05()
     sceVu0FVECTOR pos = { 0.0f, 4200.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
-
     townCode = 4;
+
     cloudFlag = 0;
+
+
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
+
+
+
+
     mapw = 140;
     maph = 256;
     stepw = 2.0f;
     steph = 2.0f;
+
+
+
+
     if (saveData->crisis)
         ccs = ccStream::GetCCSAdrs("town05");
     else
@@ -81,14 +91,19 @@ ROOTTOWN05::ROOTTOWN05()
     r = 0x80;
     g = 0xC0;
     b = 0xF0;
+#pragma stale_hascall(0, 0, 0, 1, 1, 1)
+
+
     fogcolor = r | (g << 8) | (b << 16);
-#pragma stale_hascall(0, 1, 1, 1)
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
+
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 15; i++) {
         anmArray[i] = 0;
     }
@@ -97,18 +112,39 @@ ROOTTOWN05::ROOTTOWN05()
         modelArray[i] = new STATICMODEL(ccs, &RT_MODELTABLE05[i]);
     }
 
+
+
+
+
+
+
+
+
     bg = 0;
     cbg[0] = 0;
     cbg[1] = 0;
     cbg[2] = 0;
+
     bg2[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr5bac1", 0));
     bg2[0]->SetFogSw(0);
     bg2[1] = 0;
     bg2[2] = 0;
     bg2[3] = 0;
+
+
+
+
+
+
+
+
+
+
+
     map[0] = 0;
     map[1] = 0;
     map[2] = 0;
+
     map[0] = new ccMask(0x80, 0x20);
     map[0]->layer = worldman->mapLayer;
     map[0]->SetTex("town05", "TEX_sr5map1", 1);
@@ -118,14 +154,23 @@ ROOTTOWN05::ROOTTOWN05()
     map[2] = new ccMask(6, 6);
     map[2]->layer = worldman->mapLayer;
     map[2]->SetTex("xallow0", "TEX_xallow0", 1);
+
+
+
+
+
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
+
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr5bac1a", 0), 0);
     GetSubst(lgtAnm, town05Light[0].lightName);
     lgtAnm->AnimateForward();
+
     lightNum = 0;
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
+
     for (i = 0; i < sizeof(town05Light) / sizeof(LIGHT_INFO); i++) {
         switch (town05Light[i].type) {
         case 0:
@@ -144,17 +189,23 @@ ROOTTOWN05::ROOTTOWN05()
         }
     }
 
+
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+
     effccs = ccStream::GetCCSAdrs("town_z");
+
     LensFlare[0] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_2", 0), 1);
     LensFlare[1] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_3", 0), 1);
     LensFlare[2] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_4", 0), 1);
     LensFlare[3] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_5", 0), 1);
     LensFlare[4] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
+
+
 }
 
 #line 216

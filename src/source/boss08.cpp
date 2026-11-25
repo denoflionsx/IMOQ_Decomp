@@ -2235,42 +2235,48 @@ void ccBoss08Seed::OnThinkCountDown()
         }
     }
 }
-#line 197
+#pragma stale_hascall(0, 0, 1)
+#line 2713
 
 void ccBoss08Seed::OnThinkFire()
-{
-    ccEffectElement* eff;
-    ccBoss08* p;
-
+{ ccEffectElement* eff; ccBoss08* p;
     switch (actProccess) {
     case 0:
-#pragma stale_hascall(0, 1)
         m_effFlush = ccGetBossEffAdrs(ccBossEffFlushCreate(pos, 1000.0f, 0.0f));
+
         actProccess++;
+
         break;
     case 1:
+
         if (!m_effFlush->m_bEnabled) {
             m_effFlush = 0;
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
+
             eff = effExplode3(pos, moveVector, 1.0f, 0);
             ccSeOn3D(35, pos);
             if (eff != 0) {
-#pragma stale_hascall(0, 0, 1)
                 eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
             }
 
+
+
             p = (ccBoss08*)master;
             p->SendMessage(this, 0);
+
             actProccess++;
+
             EraseCmndTarget();
             OffBodyHit();
         }
+
         break;
     case 2:
+
         if (actCount++ == 15) {
             ccBossSkillDamage(this, pos, 31);
             OnExit();
-        }
-        break;
+        } break;
     }
 }
 

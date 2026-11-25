@@ -8638,62 +8638,77 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
     }
 
 }
-#line 3610
+#line 4314
 
 void DUNGEON::SetRoom(int lvl, int idx)
 {
-    int i;
-    int ret;
+    int i; int ret;
     sceVu0FVECTOR ambient;
     sceVu0FVECTOR amb = { 0.2f, 0.2f, 0.2f, 1.0f };
     ROOMDATA* roomdata;
     sceVu0FVECTOR p;
     sceVu0FVECTOR rot;
     sceVu0FVECTOR rpos;
-
     char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
     float blocksize = 750.0f;
 
+
+
+
+
+
+
+
+
+
+
     stillOpenDoor = 0;
     CloseStart = 0;
+
     if (directLight) {
         cc3d->lightGrp.DelGrp(directLight);
     }
 
+
+
+
+
+
+
     room[lvl][idx] = new ccAnm;
+
     if ((lakeFlag == 1 || symFlag == 1) && symFloor == lvl && symBlock == idx) {
+
         amb[0] = fogParam[fogIndex * 9 + 6] / 255.0f;
         amb[1] = fogParam[fogIndex * 9 + 7] / 255.0f;
         amb[2] = fogParam[fogIndex * 9 + 8] / 255.0f;
         cc3d->SetFog(fogParam[fogIndex * 9 + 3], fogParam[fogIndex * 9 + 4], 0.0f, fogParam[fogIndex * 9 + 5], fog);
         cc3d->SetAmbient(amb);
+
         if (symFlag == 1) {
             room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(symroom[type], 0), 0);
             ChangeDungeonClut(this, room[lvl][idx]);
             if (worldman->clutType == 3) { ChangeDungeonAnmClut(this, room[lvl][idx]); }
-
             if (worldman->clutType == 4) { ChangeDungeonAnmClut(this, room[lvl][idx]);
-            }
-        }
-        else {
+            } } else {
             room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(symroom[type], 0), 0);
             ChangeDungeonClut(this, room[lvl][idx]);
             if (worldman->clutType == 3) { ChangeDungeonAnmClut(this, room[lvl][idx]); }
-
             if (worldman->clutType == 4) { ChangeDungeonAnmClut(this, room[lvl][idx]);
             }
         }
-    }
-    else {
+    } else {
         ret = EventRoomType(edit, lvl, idx);
         switch (ret) {
         case 25:
+
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
+
             if (worldman->eventAreaNumber == 23) {
                 room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_3_1a", 0), 0);
                 room[lvl][idx]->AnimateForward();
@@ -8703,15 +8718,20 @@ void DUNGEON::SetRoom(int lvl, int idx)
                 room[lvl][idx]->AnimateForward();
                 directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se1_3lig1", false);
             }
-
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
+
+
+
             rotate[lvl][idx] = 0.0f;
+
+
             break;
         case 28:
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
@@ -8724,9 +8744,13 @@ void DUNGEON::SetRoom(int lvl, int idx)
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
-#pragma stale_hascall(0, 0, 0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
+
+
+
             rotate[lvl][idx] = 0.0f;
+
+
             break;
         case 26:
             roomdata = FindEditRoom(edit, lvl, idx);
@@ -8734,139 +8758,186 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 8) * blocksize;
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-
             rpos[2] = 0.0f;
+
+
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
+
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0), 0);
             room[lvl][idx]->AnimateForward();
             room[lvl][idx]->GetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
+
+
             rotate[lvl][idx] = 3.1415927f;
+
             break;
         case 29:
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-
-#pragma stale_hascall(0, 1)
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
+
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se2_2lig1", false);
+#pragma stale_hascall(1)
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
-#pragma stale_hascall(1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
+
+
+
             rotate[lvl][idx] = 0.0f;
+
+
             break;
         case 30:
+
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
+
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_1_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se3_1lig1", false);
+
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
+
+
+
             rotate[lvl][idx] = 0.0f;
+
+
             break;
         case 31:
+
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
+
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se3_3lig1", false);
+
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
+
+
+
             rotate[lvl][idx] = 0.0f;
+
+
             break;
         case 32:
+
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
+
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se4_2lig1", false);
+#pragma stale_hascall(0, 0, 0, 1)
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
-#pragma stale_hascall(0, 0, 0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
+
             rpos[0] = pos[lvl][idx][0];
             rpos[1] = pos[lvl][idx][1];
             rpos[2] = 0.0f;
+
             tree = new ccAnm;
             tree->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2lea", 0), 0);
             tree->SetTransMatrix(rpos);
             tree->AnimateForward();
+
             for (i = 0; i < 20; i++) {
                 leaf[i] = new LEAF(spccs, rpos);
             }
 
+
+
+
             rotate[lvl][idx] = 0.0f;
+
+
             break;
         case 33:
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-
-#pragma stale_hascall(0, 1)
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
+
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_6_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se4_6lig1", false);
+
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
+
+
+
+
             rotate[lvl][idx] = 0.0f;
+
+
             break;
         case 35:
+
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_5_2a", 0), 0);
             room[lvl][idx]->AnimateForward();
             room[lvl][idx]->GetAmbient(ambient);
-#pragma stale_hascall(0, 0, 0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
+
+
             rotate[lvl][idx] = 0.0f;
+
             break;
         default:
+
             amb[0] = fogParam[fogIndex * 9 + 6] / 255.0f;
             amb[1] = fogParam[fogIndex * 9 + 7] / 255.0f;
             amb[2] = fogParam[fogIndex * 9 + 8] / 255.0f;
             cc3d->SetFog(fogParam[fogIndex * 9 + 3], fogParam[fogIndex * 9 + 4], 0.0f, fogParam[fogIndex * 9 + 5], fog);
             cc3d->SetAmbient(amb);
-            room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(animIdx[lvl][idx].info[animIdx[lvl][idx].k].roomobj[animIdx[lvl][idx].r], 0), 0);
-            ChangeDungeonClut(this, room[lvl][idx]);
-            if (worldman->clutType == 3) { ChangeDungeonAnmClut(this, room[lvl][idx]); }
 
+            room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(animIdx[lvl][idx].info[animIdx[lvl][idx].k].roomobj[animIdx[lvl][idx].r], 0), 0);
+
+
+            ChangeDungeonClut(this, room[lvl][idx]);
+
+            if (worldman->clutType == 3) { ChangeDungeonAnmClut(this, room[lvl][idx]); }
             if (worldman->clutType == 4) { ChangeDungeonAnmClut(this, room[lvl][idx]);
             }
             break;
@@ -8874,36 +8945,49 @@ void DUNGEON::SetRoom(int lvl, int idx)
     }
 
     room[lvl][idx]->AnimateForward();
+
     p[0] = pos[lvl][idx][0];
     p[1] = pos[lvl][idx][1];
     p[2] = 0.0f;
     rot[0] = 0.0f;
     rot[1] = 0.0f;
     rot[2] = rotate[lvl][idx];
+
     room[lvl][idx]->SetMatrix_PosRotZYX(p, rot);
+
     room[lvl][idx]->HitEnable(1);
     room[lvl][idx]->SetHitMatrix();
+
+
+
     SetWater(lvl, idx);
     SetLight(lvl, idx);
     SetObject(lvl, idx);
     SetDoor(lvl, idx);
     SetAnmObject(lvl, idx);
+
+
     if ((type == 8 || type == 9) && (worldman->GetTime() == 2 || ishack == 3)) {
+
         for (i = 0; i < 5; i++) {
             delete firefly[i];
         }
 
+
         for (i = 0; i < 5; i++) {
             firefly[i] = new FIREFLY;
+
             rpos[0] = p[0] + fieldrand(1000);
             rpos[1] = p[1] + fieldrand(1000);
+
             rpos[2] = 0.0f;
             firefly[i]->SetBasePosition(rpos);
-            if (ishack == 3) { firefly[i]->Init(effccs, 600); }
-            else {
+
+            if (ishack == 3) { firefly[i]->Init(effccs, 600); } else {
                 firefly[i]->Init(effccs, "EFF_sfpfir_1", "EFF_sfpfir_2", 300); }
         }
     }
+
 }
 
 #line 4737

@@ -415,82 +415,161 @@ static inline int PadConnected(ccPad* p)
     return p->status == 0 ? 0 : 1;
 }
 
+#line 513
 void ccThMother(void* data)
-{
-    ccTscb* tsm;
-    ccTscb* evTscb;
-    int fn;
-    ccFont* fb;
-
+{ ccTscb* tsm; ccTscb* evTscb; int fn; ccFont* fb;
     tsm = (ccTscb*)data;
     tsm->name = "MOTHER";
     tsm->mask |= 3;
     SetDeleteFunc(tsm, ccThMotherDelete, 0);
+
+
     ccSetFileListCmn();
     ccLoadResourceFL();
+
+
     fontSetup();
+
+
     ccStartThread(ccSoundMain, 0x70, 0x1000);
     tsm->Breath(1);
+
     ccSndSysWait();
+
+
     ccSetFileListGcmn();
     ccLoadResourceFL();
+
+
     game = new ccGame;
+
+
     saveSys = new ccSaveSys;
     saveData = new ccSaveData;
+
+
     eventMng = new ccEvent;
     evTscb = ccStartThread(ccThEvent, 0x20, 0x1000);
     tsm->Breath(1);
 restart:
+
+
+
+
+
+
+
+
+
+
+
     ccAllSoundOff();
+
+
+
+
+
+
     SetStatus(0, game);
     FlipOn(game);
     ccDeleteAllThread();
     ccSys->SetClearColor(0);
     cc3d->Reset();
     tsm->Breath(2);
+
+
+
+
+
+
     font = fontDef;
     font->SetAlpha(0x80);
+
+
     scFadeDef->Init();
+
     ccSys->SetFrameRate(1);
+
+
     ccSetFileListGcmn();
     ccFileExistCheck(0);
+
+
+
+
+
     game->Init();
     saveData->Init(1);
     eventMng->Init();
+
+
+
+
+
+
+
+
     ccStartEvent(1, 0);
     game->ChangeRequest(2, 7);
     while (1) {
+
+
+
+
         switch (PopRequest(game)) {
         case 1:
             goto restart;
         case 2:
+
             ccSetupDemo();
+
+
+
             break;
         case 3:
+
             ccSetupDesktop();
+
+
+
             break;
         case 4:
+
             ccSetupToppage();
+
+
+
             break;
         case 5:
+
             ccSetupNewGame();
             break;
         case 6:
+
             ccSetupGameCtrl();
+
+
+
             break;
         case 0x1000:
+
             FlipOn(game);
             ccDeleteAllThread();
+
+
+
+
+
             break;
         default:
+
             if (eventMng->enablePhase >= 4) {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1, 1, 1)
                 if (!game->pauseFlag) {
                     if (PadConnected(&ccSys->pad[0]) == 0) {
                         FlipOff(game);
                         evTscb->mask &= ~2;
                         ccSleepThread(evTscb);
-
-#pragma stale_hascall(0, 0, 0, 0, 1, 1, 1)
                         fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);
                         while (1) {
                             game->fade->SendPacket();
@@ -510,11 +589,9 @@ restart:
                                     break;
                                 }
                             }
-
                             font = fb;
                             tsm->Breath(1);
                         }
-
                         game->fade->DeleteFade(fn);
                         WakeFlipOn(game);
                         ccWakeThread(evTscb);
@@ -525,7 +602,20 @@ restart:
             break;
         }
 
+
+
+
+
+
+
+
         tsm->Breath(1);
+
+
+
+
+
+
     }
 }
 

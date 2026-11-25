@@ -2350,11 +2350,12 @@ void ccPGuso::effect()
     }
 }
 
+#pragma stale_hascall(0, 0, 1)
+#line 2540
 void ccPGuso::moveCam()
 {
     switch (grow.level) {
     case 0:
-#pragma stale_hascall(0, 1)
         ccSetDist(camView, pos[0], 0.1f);
         ccSetDist(&camView[1], pos[1], 0.1f);
         ccSetDist(&camView[2], 50.0f + pos[2], 0.1f);
@@ -2370,9 +2371,9 @@ void ccPGuso::moveCam()
         ccSetDist(&camView[2], 80.0f + pos[2], 0.1f);
         break;
     }
-
     cameraSetView(camView, camID);
 }
+#line 2561
 
 // Which pig (0-2) the town's adult came from, or negative
 #line 2563

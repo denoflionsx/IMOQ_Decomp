@@ -807,11 +807,13 @@ void ccOpening_Control::SetVolCcs()
     SetStream(ccsc);
 }
 
+#line 831
 void ccOpening_Control::Init()
 {
     sceVu0FVECTOR tepos;
-
     m_ParoFLG = 0;
+
+
     m_Pushflg = 0;
     m_Pushcnt = 0;
     m_Alpha = 0.05f;
@@ -831,28 +833,47 @@ void ccOpening_Control::Init()
     m_Mask = 0;
     m_OptSW = 0;
     m_FlashFlg = 0;
+
     m_LogoAct = 0;
+
     m_StartMode = 2;
+
+
     m_A_BOOT = 0;
     m_Max_CurNO = 3;
+
+
     m_A_APP = new ccAnm[5];
     m_A_ICO = new ccAnm[5];
     m_A_BACK = new ccAnm[4];
     m_A_WIN = new ccAnm;
+
+
     m_A_ICO_D = new ccAnm[5];
     m_A_APP_D = new ccAnm[5];
+
     m_Camera = new ccAnm;
+
+
     m_APP_DataLoad = new DataLoad_Control;
     m_APP_BootMem = new BootMem_Control;
     m_APP_NextDataLoad = new NextDataLoad_Control;
-    m_NutLock = 1;
-    saveSys->StartReq(1);
-    m_Layer = new ccLayer(0x82, 0);
 
-#pragma stale_hascall(0, 1, 1, 1, 1, 1)
+    m_NutLock = 1;
+
+
+
+    saveSys->StartReq(1);
+#pragma stale_hascall(0, 0, 0, 1, 1, 1, 1, 1)
+
+    m_Layer = new ccLayer(0x82, 0);
     SetFrameOf(m_Layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+
+
+
     m_Cur = new ccMask(10, 0);
     m_Cur->layer = m_Layer;
+
     switch (m_NowVol) {
     case 1:
         m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
@@ -868,16 +889,31 @@ void ccOpening_Control::Init()
         break;
     }
 
+
+
+
+
     ZERO_VECTOR(m_Rot_ICO);
     ZERO_VECTOR(testPOS);
+
     sceVu0FVECTOR amb = { 0.4f, 0.4f, 0.4f, 1.0f };
+
     ZERO_VECTOR(tepos);
     tepos[0] = -8500.0f;
     tepos[2] = 6500.0f;
+
     m_O_light = new ccOmniLight;
     cc3d->AddLightGrp(m_O_light);
+
+
+
+
+
+
+
     ccSetColor(m_O_light->color, 0xFFFFFF, 1.0f);
     m_O_light->SetTransMatrix(tepos);
+
 }
 
 #line 939

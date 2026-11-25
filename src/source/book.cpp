@@ -769,39 +769,46 @@ static inline void InitScroll(SCROLL_INFO* s, int page_count, int all_count)
     s->pageTop = 0;
 }
 
+#line 1548
 BOOK::BOOK(int t)
 {
     int i;
-
     type = t;
+
     exit = 0;
+
     msgDispFlag = 0;
     sel = 0;
     scrollTop = 0;
     isSubWinOpen = 0;
     wait = 15;
+
     helpDisp = 1;
+
     keyWait = 0;
+
     cancelFlag = 0;
+
     bg = new ccMask(10, 10);
     bg->SetDrawLayer(ccMenu->menuLayer);
     bg->SetTex("str8800e", "TEX_x800bac1", 1);
+
     win = new ccMenuWindow();
     win->SetPrim(0x100, 0);
     win->SetDrawLayer(ccMenu->menuLayer);
     win->SetType(1);
+#pragma stale_hascall(0, 0, 0, 0, 1, 0, 1, 0, 0, 1)
     buttonLayer = new ccLayer(0xF3, 0);
-
-#pragma stale_hascall(0, 0, 1, 0, 1, 0, 0, 1)
     buttonLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
-
     button = new ccMenuWindow();
     button->SetPrim(0x100, 0);
     button->SetDrawLayer(buttonLayer);
     button->SetType(1);
+
     title = ccInitKanji(32, 2);
     title->OnCtrl(0x10);
     title->SetDrawLayer(ccMenu->menuLayer);
+
     for (i = 0; i < 140; i++) {
         msg[i] = ccInitKanji(16, 0);
         msg[i]->OnCtrl(0x10);
@@ -810,6 +817,8 @@ BOOK::BOOK(int t)
 
     SetCharInfo(charData);
     SetEnemyInfo(enemyData);
+
+
     switch (type) {
     case 2:
         selMax = 2;
@@ -824,7 +833,9 @@ BOOK::BOOK(int t)
         InitScroll(&scrollInfo, 9, 17);
         break;
     }
+
 }
+#line 1613
 
 // Three layout values per book type
 int BookOfs[24] = {
@@ -5144,40 +5155,52 @@ static inline void BookMain(BOOK* b)
     }
 }
 
+#line 5818
 // param[0]: book number; param[1]: progress for the item menu
 void ccThBook(void* data)
 {
-    ccTscb* tsm;
-    int streamNum;
-    ccScFade* fd;
-    int fn;
-    int bgcol;
-    ccTscb* tsmStrm;
-    ccStream* ccs;
-
+    ccTscb* tsm; int streamNum; ccScFade* fd; int fn; int bgcol; ccTscb* tsmStrm; ccStream* ccs;
     tsm = (ccTscb*)data;
     tsm->name = "BOOK";
+
+
     SetDeleteFunc(tsm, ccThBookDelete, 0);
+
     tsm->Breath(1);
+
+
     streamNum = tsm->param[0] + 112;
-    fd = ccMenu->GetMenuFade();
-
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
-    fn = fd->EntryFade(12, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
 
+    fd = ccMenu->GetMenuFade();
+    fn = fd->EntryFade(12, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
     while (fd->CheckFade(fn)) {
         ccBreathThread(1);
     }
 
+
     ccMenu->StillOff();
+
+
     tsm->param[1] = 2;
+
+
     bgcol = ccSys->bgColor;
     ccSys->SetClearColor(0);
+
     ccBreathThread(2);
+
+
     fd->DeleteFade(fn);
+
+
     tsmStrm = ccStartThread(ccThExecuteStream, 0x41, 0x800);
     tsmStrm->param[0] = streamNum;
+
     ccBreathThread(2);
+
+
+
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
     }
@@ -5185,6 +5208,10 @@ void ccThBook(void* data)
     while (!(ccs->state & 8)) {
         ccBreathThread(1);
     }
+
+
+
+
 
     if (tsm->param[0] > 0) {
         // Later books recolour the shared cover texture
@@ -5199,37 +5226,165 @@ void ccThBook(void* data)
             "CLT_x800bac1c7",
         };
         ccClutChunk* clut;
+
         ccStream* ccsc = ccStream::GetCCSAdrs("str8800e");
+
 
         clut = (ccClutChunk*)GetChunk(ccsc, clutname[tsm->param[0]]);
         ccMaterial* mat = (ccMaterial*)ccsc->GetSubstAdrsF("MAT_clut", 0);
-
         mat->tex.clutChunk = clut;
     }
 
     for (;;) {
+
+
+
+
         if (tsmStrm->param[0] == -1) {
             break;
         }
-
         ccBreathThread(1);
     }
 
+
     fd->EntryFlash(12, 0x80608080, 0.0f, 0.0f, 512.0f, 448.0f);
 
+
     ccDeleteThread(tsmStrm);
+
+
     ccSys->SetClearColor(bgcol & 0xFFFFFF);
+
+
     tsm->param[1] = 1;
+
+
     ccMenu->StillOn();
+
+
+
     book = new BOOK(tsm->GetParamValue(0));
     ccSeOn(0x62);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     while (!book->exit) {
         tsm->Breath(1);
         BookMain(book);
     }
-
     ccSeOn(0x13);
     tsm->param[1] = 0;
-    for (;;)
-        tsm->Breath(1);
+    for (;;) tsm->Breath(1);
 }

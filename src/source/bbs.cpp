@@ -121,26 +121,34 @@ ccThBBSCtrl::~ccThBBSCtrl()
     Release();
 }
 
+#line 163
 void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
-{
-    ccStream* lpStrm;
-    int i;
-
+{ ccStream* lpStrm; int i;
     Release();
+
     lpStrm = ccStream::GetCCSAdrs("xdttopen0");
+
+
     m_lpToppage = tc;
+
+
     m_ThreadPage.index = 0;
     m_MsgPage.index = 0;
+
+
     m_ThreadPage.m_sb.Init(62, 329, 18);
     m_MsgPage.m_sbHigh.Init(62, 133, 7);
     m_MsgPage.m_sbLow.Init(225, 165, 10);
-    m_lpLayer = new ccLayer(127, 0);
+#pragma stale_hascall(0, 0, 0, 0, 1, 0, 1, 0, 1)
 
-#pragma stale_hascall(0, 0, 1, 0, 1, 0, 1)
+    m_lpLayer = new ccLayer(127, 0);
     SetFrameOf(m_lpLayer, 0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f);
+
     m_maskBbs = new ccMask(0x60, 0);
     m_maskBbs->SetDrawLayer(m_lpLayer);
     m_maskBbs->SetTex("xdttopen0", "TEX_xdtbbsp1", 1);
+
+
     for (i = 0; i < 18; i++) {
         m_ThreadPage.m_kanjiTbl[i] = new ccKanji;
         m_ThreadPage.m_kanjiTbl[i]->SetDrawLayer(m_lpLayer);
@@ -158,21 +166,36 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     }
 
     m_MsgPage.m_kThread.layer = m_lpLayer;
+
+
     m_MsgPage.m_kNoMsg.layer = m_lpLayer;
+
+
     m_ThreadPage.m_Anm.SetAnm(lpStrm, "ANM_xdtbbsa1", 0);
     m_ThreadPage.m_Anm.AnimateForward();
     m_MsgPage.m_Anm.SetAnm(lpStrm, "ANM_xdtbbsa0", 0);
     m_MsgPage.m_Anm.AnimateForward();
+
+
     m_iDrawState = 0;
+
+
+
     for (i = 0; i < 63; i++) {
         m_ThreadTbl[i] = 0; }
-
     _CreateReadTable();
+
+
     InitWritingMsgPage();
+
+
     m_scrollMark.m_setMask = m_maskBbs;
     m_scrollMark.m_blinkInterval = 30; m_scrollMark.m_count = 0;
+
     m_exit = 0;
+
     m_initialized = 1;
+
 }
 
 #line 239

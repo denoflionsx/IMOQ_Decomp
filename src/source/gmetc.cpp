@@ -625,51 +625,96 @@ static inline void StepSpring(ccGimEtc* e)
     }
 }
 
+#line 831
 unsigned char ccGimEtc::ctrlFountain()
 {
-    int i;
-    sceVu0FVECTOR effPos;
-    sceVu0FVECTOR expPos;
-    sceVu0FVECTOR expSpd;
-    sceVu0FMATRIX lmat;
-    sceVu0FVECTOR lpos;
-
+    int i; sceVu0FVECTOR effPos; sceVu0FVECTOR expPos; sceVu0FVECTOR expSpd;
+    sceVu0FMATRIX lmat; sceVu0FVECTOR lpos;
     switch (actNum) {
     case 0:
+
+
         actCnt++;
+
+
         if (CheckStruck()) {
             actNum++;
             actCnt = 0;
         }
         break;
     case 1:
+
+
+
+
         switch (actCnt++) {
         case 0:
+
+
             ccSeOn(0x55);
+
+
             ccSeOn(0xD8);
             ccSeOn(0xD9);
             break;
         case 10:
+
+
+
             scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
             break;
         case 60:
+
+
+
             actNum++;
             actCnt = 0;
             break;
         }
+
+
+
         break;
     case 2:
+
+
+
         switch (actCnt++) {
         case 0:
+
+
+
+
             setTransparency = transparency = 0.0f;
             fadeFlag = 1;
             fadeCnt = 10;
+
+
+
             dirc[2] = DEG2RAD(RAD2DEG(plDirc) + 0x7FFF + 1);
+
+
             pos[2] = -400.0f;
+
+
+
             SetSpring(6.0f, 0.7f, 90.0f);
+
             radCnt = 0.0f;
+
+
             spiritFlag = 1;
+
+
             ccSeOn(0xD7);
+
+
+
+
+
+
+
             for (int i = 0; i < 2; i++) {
                 lgt[i]->farDownStart = 0.0f;
                 SetFarDown(lgt[i], 1500.0f);
@@ -684,6 +729,7 @@ unsigned char ccGimEtc::ctrlFountain()
             }
 
             lgtFlag = 0;
+
             break;
         case 90:
             actNum++;
@@ -691,36 +737,70 @@ unsigned char ccGimEtc::ctrlFountain()
             break;
         }
 
+
         radCnt += 0.0349065848f;
+
+
+
         ccSetDist(&pos[2], 150.0f + 230.0f * sinf(2.0f * radCnt), 0.1f);
+
+
         dirc[2] += 0.6f * sinf(radCnt);
         if (dirc[2] > 3.1415927f) { dirc[2] -= 6.2831855f; }
+
         break;
     case 3:
+
+
+
+
+
+
         switch (actCnt++) {
         case 0:
+
             bounceCnt = 1;
             break;
         }
 
+
+
+
+
+
         if (!springCnt) {
+
             if (!(ccRand() & 7)) {
+
+
+
                 SetSpring((ccRand() + 1) & 3, 0.2f, 60.0f);
             }
         }
 
 #pragma stale_hascall(0, 0, 1)
+
         ccSetDist(&pos[2], 150.0f, 0.1f);
         ccSetDirc(&dirc[2], plDirc, 0x80);
+
+
+
         if (CheckStruck()) {
             actNum++;
             actCnt = 0;
         }
         break;
     case 4:
+
+
+
         switch (actCnt++) {
         case 0:
+
             SetSpring(7.0f, 0.5f, 90.0f);
+
+
+
             break;
         case 30:
             actNum++;
@@ -729,10 +809,17 @@ unsigned char ccGimEtc::ctrlFountain()
         }
         break;
     case 5:
+
+
         switch (actCnt++) {
         case 0:
             break;
         }
+
+
+
+
+
 
         if (CheckStruck()) {
             actNum++;
@@ -740,16 +827,33 @@ unsigned char ccGimEtc::ctrlFountain()
         }
         break;
     case 6:
+
+
+
+
         if (actCnt++ == 0) {
+
             SetSpring(7.0f, 0.5f, 90.0f);
+
+
             ccSeOn(0x68);
         }
 
+
+
+
+
+
         if (actCnt < 30 && !(actCnt & 3)) {
+
             sceVu0CopyVector(effPos, vpos);
+
             effPos[2] += -100.0f + 10.0f * actCnt;
+
             effRemoveTrap(effPos, -1, -1);
         }
+
+
 
         if (actCnt < 31) {
             dirc[2] += 0.418879032f;
@@ -760,12 +864,20 @@ unsigned char ccGimEtc::ctrlFountain()
             actNum++;
             actCnt = 0;
         }
+
         break;
     case 7:
+
+
         switch (actCnt++) {
         case 0:
             break;
         }
+
+
+
+
+
 
         if (CheckStruck()) {
             actNum++;
@@ -773,9 +885,15 @@ unsigned char ccGimEtc::ctrlFountain()
         }
         break;
     case 8:
+
+
         switch (actCnt++) {
         case 0:
+
             SetSpring(7.0f, 0.5f, 90.0f);
+
+
+
             break;
         case 30:
             actNum++;
@@ -784,10 +902,17 @@ unsigned char ccGimEtc::ctrlFountain()
         }
         break;
     case 9:
+
+
         switch (actCnt++) {
         case 0:
             break;
         }
+
+
+
+
+
 
         if (CheckStruck()) {
             actNum++;
@@ -795,75 +920,156 @@ unsigned char ccGimEtc::ctrlFountain()
         }
         break;
     case 10:
+
+
         switch (actCnt++) {
         case 0:
+
             effsw = 0;
+
             SetSpring(3.0f, 0.9f, 180.0f);
             break;
         case 30:
+
             setTransparency = transparency = 1.0f;
             fadeFlag = 2;
             fadeCnt = 60;
+
+
+
             SetSpring(7.0f, 0.7f, 90.0f);
+
+
             ccSeOn(0xD7);
+
             break;
         case 90:
 #pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
             actNum++;
             actCnt = 0;
             break;
         }
 
+
+
         if (actCnt < 30) {
+
             ccSetDist(&pos[2], -200.0f, 0.02f);
         }
         else {
+
             ccSetDist(&pos[2], 1800.0f, 0.08f);
+
+
             bounceCnt = 0;
+
             ccSetDist(&scale0[0], 0.0f, 0.12f);
             ccSetDist(&scale0[1], 0.0f, 0.12f);
             ccSetDist(&scale0[2], 0.0f, 0.12f);
         }
 
+
         if (actCnt > 5 && actCnt < 60) {
+
             if ((actCnt & 3) == 2) {
                 effOpenBox(pos);
             }
         }
+
         break;
     case 11:
+
+
+
         saveData->SetFountain(worldman->wordparam->ID);
+
         deleteCmnd(1);
+
+
+
         delLight();
+
+
         return 1;
     }
 
+
+
+
+
+
+
+
+
+
     if (actNum < 10 && !(actCnt & 3)) {
+
         sceVu0UnitMatrix(lmat);
         sceVu0RotMatrixZ(lmat, lmat, ccRandF(3.1415927f));
+
         ZERO_VECTOR(expSpd);
         expSpd[0] = ccRandF(100.0f);
         sceVu0ApplyMatrix(expSpd, lmat, expSpd);
         sceVu0CopyVector(expPos, pos);
+
         expPos[0] += expSpd[0];
         expPos[1] += expSpd[1];
         expPos[2] = -50.0f;
 #pragma stale_hascall(0, 1)
+
+
+
         ccEnemyEffDustRing(expPos, 3.0f, 30.0f, 4, 35, 110);
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     sceVu0CopyVector(vpos, pos);
+#pragma stale_hascall(0, 0, 0, 1, 0, 1)
+
     if (actNum < 3 || actNum > 10) {
-#pragma stale_hascall(0, 1)
         ccSetDist(&windowOfs, 0.0f, 0.01f);
-    }
-    else {
-#pragma stale_hascall(0, 1)
+    } else {
         ccSetDist(&windowOfs, 150.0f, 0.04f);
     }
-
     vpos[2] += windowOfs;
+
+
     if (bounceCnt) {
         Bounce(this);
         vpos[2] += bounceOfs;
@@ -873,18 +1079,40 @@ unsigned char ccGimEtc::ctrlFountain()
         StepSpring(this);
     }
 
+
     scale[0] = scale0[0] * scale1[0];
     scale[1] = scale0[1] * scale1[1];
     scale[2] = scale0[2] * scale1[2];
+
+
+
     if (dispSW && spiritFlag) {
+
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
         if (dispSW) {
+
             anmFlag = anm->AnimateForward();
             anm->SetMatrix_PosRotZYXScale(vpos, dirc, scale);
+
+
+
+
+
             worldman->SetActiveLayer(6);
             anm->Draw();
             worldman->SetActiveLayer(0);
+
+
+
+
+
+
+
+
+
+
             for (i = 0; i < 2; i++) {
+
                 sceVu0CopyVector(lpos, vpos);
                 switch (i) {
                 case 0:
@@ -896,14 +1124,49 @@ unsigned char ccGimEtc::ctrlFountain()
                 }
 
                 lgt[i]->intensity = 0.5 + (1.0f + sinf(DEG2RAD(bounceDeg[3])));
+
+
+
+
+
+
+
+
+
+
                 SetFarDown(lgt[i], 1000.0f + 1000.0f * (1.0f + sinf(DEG2RAD(bounceDeg[3]))));
+
+
+
+
+
+
                 lgt[i]->SetTransMatrix(lpos);
+
                 cc3d->AddLightGrp(lgt[i]);
+
+
             }
 
             lgtFlag = 1;
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     return 0;
 }

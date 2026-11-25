@@ -136,16 +136,18 @@ void EVENTAREA02::ChangeBlock(int block)
     sceVu0FVECTOR amb;
 
     blk = block;
+
+
+
+
     for (i = 0; i < 50; i++) {
         delete modelArray[i];
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 25; i++) {
         delete anmArray[i];
         anmArray[i] = 0;
     }
-
     for (i = 0; i < 5; i++) {
         delete bg[i];
         bg[i] = 0;
@@ -161,34 +163,52 @@ void EVENTAREA02::ChangeBlock(int block)
     lgtAnm = 0;
     delete revAnm;
     revAnm = 0;
+
     if (block == 0) {
+
         cc3d->SetFog(250.0f, 7800.0f, 0.0f, 90.0f, 0x323232);
+
         modelNum = 4;
         anmNum = 0;
+
         for (i = 0; i < modelNum; i++) {
             modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE02[i]);
         }
-
         for (i = 0; i < anmNum; i++) {
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE02[i]);
         }
 
+
+
+
         bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_1", 0));
         bg[3]->SetFogSw(0);
+
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2wa1_1", 0));
         bg[2]->SetFogSw(0);
+
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2cl1_1", 0));
         bg[1]->SetFogSw(0);
+
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2cl2_1", 0));
         bg[0]->SetFogSw(0);
+
+
+
+
+
         lgtAnm = new ccAnm;
         lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
+
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_2bac1a", 0), 0);
         lgtAnm->GetSubstAdrsF(eventarea02Light[0].lightName, 0);
         lgtAnm->AnimateForward();
+
         lightNum = 0;
+
         lgtAnm->GetAmbient(amb);
         cc3d->SetAmbient(amb);
+
         for (i = 0; i < sizeof(eventarea02Light) / sizeof(LIGHT_INFO); i++) {
             switch (eventarea02Light[i].type) {
             case 0:
@@ -207,37 +227,53 @@ void EVENTAREA02::ChangeBlock(int block)
             }
         }
 
+
+
+
         bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
         objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
         floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+
         ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker02", 0);
         dmy->pos[3] = dmy->rot[2];
         worldman->SetStartPos(dmy->pos);
+#pragma stale_hascall(1, 0, 1)
     }
     else {
-#pragma stale_hascall(1, 0, 1)
         cc3d->SetFog(10000.0f, 15000.0f, 0.0f, 90.0f, 0x323232);
+
         modelNum = 7;
         anmNum = 1;
+
         for (i = 0; i < modelNum; i++) {
             modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE0202[i]);
         }
-
         for (i = 0; i < anmNum; i++) {
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE0202[i]);
         }
 
+
+
+
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_2", 0));
         bg[0]->SetFogSw(0);
+
+
+
+
         lgtAnm = new ccAnm;
         lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
+
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_2bac2a", 0), 0);
         lgtAnm->GetSubstAdrsF(eventarea0202Light[0].lightName, 0);
         lgtAnm->AnimateForward();
+
         lightNum = 0;
+
         lgtAnm->GetAmbient(amb);
         cc3d->SetAmbient(amb);
+
         for (i = 0; i < sizeof(eventarea0202Light) / sizeof(LIGHT_INFO); i++) {
             switch (eventarea0202Light[i].type) {
             case 0:
@@ -256,16 +292,23 @@ void EVENTAREA02::ChangeBlock(int block)
             }
         }
 
+
+
+
         bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
         objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
         floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+
         ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01_2", 0);
         dmy->pos[3] = dmy->rot[2];
         worldman->SetStartPos(dmy->pos);
+
         revAnm = new ccAnm;
         revAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_2la1a", 0), 0);
     }
+
+
 }
 
 #line 335

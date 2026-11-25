@@ -31,10 +31,10 @@ LIGHT_INFO eventarea03Light[1] = {
     { 0, "LGT_se2_1lig1" },
 };
 
+#line 44
 EVENTAREA03::EVENTAREA03()
 {
-    int i;
-    int r;
+    int i; int r;
     int g;
     int b;
     sceVu0FVECTOR amb;
@@ -44,41 +44,59 @@ EVENTAREA03::EVENTAREA03()
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     cnt = 0;
+
     flag = GetGateMark(saveData, game->server) & 0x800;
+
+
+
+
     ccs = ccStream::GetCCSAdrs("se2_1");
     r = 30;
     g = 30;
     b = 30;
+#pragma stale_hascall(0, 0, 0, 0, 1)
+
+
+
     unsigned int fogcolor = r | (g << 8) | (b << 16);
-#pragma stale_hascall(0, 0, 1)
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
+
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
-
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
 
     modelNum = 2;
     anmNum = 0;
+
     for (i = 0; i < modelNum; i++) {
         modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE03[i]);
     }
 
+
+
+
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
+
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_1_1a", 0), 0);
     GetSubst(lgtAnm, eventarea03Light[0].lightName);
     lgtAnm->AnimateForward();
+
     lightNum = 0;
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
+
     for (i = 0; i < sizeof(eventarea03Light) / sizeof(LIGHT_INFO); i++) {
         switch (eventarea03Light[i].type) {
         case 0:
@@ -97,9 +115,17 @@ EVENTAREA03::EVENTAREA03()
         }
     }
 
+
+
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = 0;
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+
+
+
+
+
     sceVu0FVECTOR tpos = { 0.0f, 0.0f, 0.0f, 1.0f };
     worldman->SetStartPos(tpos);
 }

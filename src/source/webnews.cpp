@@ -261,12 +261,17 @@ void Web_control::ResetWebNews()
 
 }
 
+#pragma stale_hascall(1)
+#line 278
 void Web_control::SetData(ccStream* ccsc, ccLayer* layer)
 {
     Layer = layer;
-#pragma stale_hascall(1)
     SetViewFrameAx(Layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f, 0.85714287f);
+
     PageBack = new ccAnm;
+
+
+
     PageBack->SetAnm(ccsc, "ANM_xddwebn0", 0);
     PageBack->AnimateForward();
 }

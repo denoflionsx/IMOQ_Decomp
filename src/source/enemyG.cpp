@@ -557,27 +557,40 @@ void ccEnemyG::action()
         }
     }
 }
-#line 953
+#line 983
 
 void ccEnemyG::moveEG()
 {
     int* ldircP;
     int ldirc;
 
+
+
+
+
+
     ldircP = (int*)&targetDirc;
     ldirc = *ldircP;
     ldirc &= 0xFFE00000;
+
+
     *ldircP = ldirc;
+
+
+
     switch (actNum) {
     case 0:
+
         if (targetFlag) {
+
+
             actFollow(targetDirc, 0.125f, 0.0f, 0.0f, 0.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
@@ -585,28 +598,38 @@ void ccEnemyG::moveEG()
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
         break;
     case 3:
-        if (targetFlag) {
 #pragma stale_hascall(1, 0, 1)
+        if (targetFlag) {
             actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
         }
         break;
     case 1:
+
+
         actEscape();
         break;
     case 4:
+
         actFollow(baseDirc, 0.04f, 0.5f * maxSpd, 0.03f, 1.0f);
         break;
     case 5:
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
-#pragma stale_hascall(0, 1)
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
+
         if (targetFlag) {
+
+
+
+
+
+
+
             actFollow(targetDirc, 0.125f, 0.0f, 0.08f, 0.0f);
         }
         break;
@@ -617,33 +640,38 @@ void ccEnemyG::moveEG()
     case 8:
 
 #pragma stale_hascall(0, 1)
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
         break;
     }
-}
 
+}
+#line 1018
+
+#line 1077
 void ccEnemyG::moveEGG()
 {
-    int le;
-    float ls;
+    int le; float ls;
     float dd;
-
     switch (actNum) {
     case 0:
-        if (targetFlag) {
 #pragma stale_hascall(0, 0, 1, 1)
+        if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1, 0, 1)
+
 
         switch (eneType) {
         case 5:
@@ -651,60 +679,71 @@ void ccEnemyG::moveEGG()
             actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 0.8f);
             break;
         case 6:
-#pragma stale_hascall(0, 1, 0, 1)
             actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.03f, 0.6f);
 
             break;
         }
         break;
     case 3:
-        if (targetFlag) {
 #pragma stale_hascall(0, 1)
+        if (targetFlag) {
             actFollow(targetDirc, 0.0625f, maxSpd, 0.3f, 1.0f);
         }
         break;
     case 1:
+
+
+
+
+
+
         if (actCnt == 0) {
             optFlag0 = ccRand() & 1;
         }
 
+
+
+
         switch (eneType) {
         case 5:
             if (!optFlag0) le = 0;
-            else {
-                le = 2;
-            }
-
-            ls = 0.8f;
+            else { le = 2;
+            } ls = 0.8f;
             break;
         case 6:
+
             if (!optFlag0) le = 0;
-            else {
-                le = 1;
+            else { le = 1;
             }
 
-            ls = 0.7f;
 
+            ls = 0.7f;
             break;
         }
 
         actEscape(le, ls);
+
+
         break;
     case 4:
 #pragma stale_hascall(0, 1, 1)
         actFollow(baseDirc, 0.04f, 0.6f * maxSpd, 0.3f, 1.0f);
         break;
     case 5:
+
         if (targetFlag) {
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
+
             actFollow(targetDirc, 0.05f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
-#pragma stale_hascall(0, 1)
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
+
         if (targetFlag) {
+
+
             actFollow(targetDirc, 0.05f, 0.0f, 0.3f, 0.0f);
         }
         break;
@@ -714,19 +753,37 @@ void ccEnemyG::moveEGG()
         break;
     case 8:
 #pragma stale_hascall(0, 1)
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+
     if (moveFlag == 1) {
         dd = fabs(ccPiLimit(mdirc[2] - dirc[2]));
         if (dd > 0.7853982f) {
             dd = 0.1f * (dd / 1.4137167f);
+
+
+
             ccSetRad(&dirc[2], mdirc[2], dd);
         }
     }
+
+
+
 }
 
 #line 1222
@@ -1451,103 +1508,220 @@ void ccEnemyG::thinkGold()
         break;
     }
 }
-#line 1764
+#line 1954
 
 void ccEnemyG::moveGold()
 {
+
+
     switch (actNum) {
     case 0:
+
         if (targetFlag) {
 #pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.125f, 0.0f, 0.2f, 1.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
+
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
         break;
     case 3:
-        if (targetFlag) {
 #pragma stale_hascall(0, 0, 1)
+        if (targetFlag) {
             actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
         }
         break;
     case 1:
+
         if (mycon->hold) {
             float lep;
             float ldg;
             float lcr;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             lep = goldParam[3] / 100.0f;
             switch (goldVolume) {
             case 1:
             case 2:
             default:
+
+
+
+
+
+
+
+
                 ldg = 2.5f;
+
                 if (lep > 2.5f) lep = 2.5f;
                 break;
             case 3:
             case 4:
+
+
+
+
+
+
                 ldg = 2.5f;
+
+
                 lcr = targetDist / 500.0f;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 if (lcr < 1.0f) {
+
+
+
                     ldg += lcr * lcr / 30.0f / goldEscCnt;
-                }
-                else {
+                } else {
                     ldg -= lcr / 30.0f * goldEscCnt;
                 }
 
+
+
                 lcr = 1.0f - lcr;
+
+
+
                 if (lcr < 0.7f) lcr = 0.7f;
+
+
 
                 crisisRate = lcr + ccRandF(0.1f);
                 break;
             }
 
             lep -= ldg;
+
             actEscapeGold(lep);
+
         }
         else {
             float lep;
 
+
+
+
+
+
             lep = goldParam[2] / 100.0f;
+
             actEscapeGold(lep);
         }
+
         break;
     case 4:
 
 #pragma stale_hascall(1, 0, 0, 1)
+
+
+
         actMove(baseDirc, 0.05f, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
+
+
+
+
+
+
+
+
+
         break;
     case 5:
+
+
+
+
+
         if (targetFlag) {
+
             actFollow(targetDirc, 0.125f, 0.0f, 0.05f, 1.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6: {
         float lep;
 
-        lep = goldParam[2] / 100.0f;
-        if (lep > 1.6f) lep = 1.6f;
 
+
+
+
+
+
+
+
+
+
+        lep = goldParam[2] / 100.0f;
+
+        if (lep > 1.6f) lep = 1.6f;
         lep -= 1.6f;
+
         actEscapeGold(lep);
+
         break;
     }
     case 7:
+
+
+
         if (mycon->paralysis || mycon->sleep || (mycon->hold && eventMng->puppetShow)) {
+
+
+
+
             ccSetDist(&speed, 0.0f, 0.5f);
         }
         else {
+
+
             switch (goldVolume) {
             case 1:
 #pragma stale_hascall(0, 1)
@@ -1555,33 +1729,156 @@ void ccEnemyG::moveGold()
                 break;
             case 2:
             default:
+
                 actEscapeGold(-0.8f);
                 break;
             case 3:
             case 4: {
                 float lep;
 
-                lep = goldParam[3] / 100.0f;
-                if (lep > 3.0f) lep = 3.0f;
 
+
+
+
+
+
+
+
+
+
+
+
+                lep = goldParam[3] / 100.0f;
+
+                if (lep > 3.0f) lep = 3.0f;
                 lep -= 1.5f;
+
+
                 crisisRate = 0.8f;
+
                 actEscapeGold(lep);
+
+
                 if (actCnt == 0) {
+
                     if (goldDisHold == 0) goldDisHold = 1;
                 }
                 break;
             }
             }
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         break;
     case 8:
+
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+#line 1894
 
 #pragma opt_lifetimes on
 #line 2333

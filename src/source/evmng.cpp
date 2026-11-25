@@ -6085,58 +6085,52 @@ void ccEvent::MenuClr()
 
     menuClrWait = 2;
 }
-#line 6476
+#line 7134
 
 void ccEvent::DispInfo(char* str0, char* str1, char* str2)
-{
-    int i;
-    ccLayer* msgLayer;
-
+{ int i; ccLayer* msgLayer;
     i = eventMng->enablePhase;
     if (i >= 4) {
         i = game->GetStatus();
         if (i == 2 || i == 3) {
             while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
+
                 ccBreathThread(1);
             }
-
             if (dtMenu->menu == -1) {
                 dtMenu->openReqNum = 7;
             }
-
             ccMsg->ChangeInfo(str0, str1, str2, 0, -1, -1);
+
             ccBreathThread(5);
             while (!ccMsg->Check(0)) {
                 ccBreathThread(1);
             }
-
             ccMsg->Close();
             SetExternFlag(dtMenu, 1);
         }
-        else {
-            while (ccMenu->CheckMenuType() != -1) {
+        else { while (ccMenu->CheckMenuType() != -1) {
                 ccBreathThread(1);
             }
-
             ccMsg->ChangeInfo(str0, str1, str2, 0, -1, -1);
+
             ccBreathThread(5);
             while (!ccMsg->Check(0)) {
                 ccBreathThread(1);
             }
-
             ccMsg->Close();
         }
-
         ccBreathThread(10);
         return;
     }
 
+#pragma stale_hascall(0, 0, 0, 1, 0, 0, 0, 0, 0, 1)
     msgLayer = new ccLayer(242, 0);
-#pragma stale_hascall(0, 1, 0, 0, 0, 0, 0, 1)
     msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     ccInitMenuWindow(msgLayer);
     ccMsg = new ccMessage;
     ccMsg->layer = msgLayer;
+
     ccMsg->ChangeInfo(str0, str1, str2, 0, -1, -1);
     for (i = 0; i < 10; i++) {
         ccBreathThread(1);
@@ -6158,11 +6152,11 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
         ccMsg->Disp();
         menuWin->Trans();
     }
-
     ccBreathThread(2);
     delete ccMsg;
     delete menuWin;
     delete msgLayer;
+
 }
 
 #line 7208
@@ -7362,19 +7356,17 @@ void ccStartEventConvert()
     saveData->eventFlag[grp] |= 0x4000000000000000L;
 }
 
+#line 8521
 void ccEventStream(int num, int mf)
-{
-    unsigned int bgcol;
-    ccTscb* tsmStrm;
-    ccStream* ccs;
-    ccEvMsgData* sm;
-    ccLayer* msgLayer;
-    ccMsgData m;
-
+{ unsigned int bgcol; ccTscb* tsmStrm; ccStream* ccs; ccEvMsgData* sm; ccLayer* msgLayer; ccMsgData m;
     bgcol = ccSys->bgColor;
     ccSys->SetClearColor(0);
+
     tsmStrm = ccStartThread(ccThExecuteStream, 33, 0x1000);
     tsmStrm->SetParam(0, num);
+
+
+
     while (!(ccs = ccGetStreamAdrs())) {
         ccBreathThread(1);
     }
@@ -7383,19 +7375,19 @@ void ccEventStream(int num, int mf)
         ccBreathThread(1);
     }
 
+
     sm = 0;
     if (mf) {
         if (saveData->parodyFlag) {
             sm = evStrMsgTblp[num];
-        }
-        else {
+        } else {
             sm = evStrMsgTbl[num];
         }
     }
 
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1)
     if (sm) {
         msgLayer = new ccLayer(242, 0);
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
         msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
         ccInitMenuWindow(msgLayer);
         ccMsg = new ccMessage;
@@ -7403,22 +7395,30 @@ void ccEventStream(int num, int mf)
     }
 
     for (;;) {
+
         if (tsmStrm->param[0] == -1) {
             if (sm) {
                 ccMsg->Close();
             }
-
             break;
         }
 
-        if (sm) {
-            int msg = ccGetStreamDemoMsg();
 
+        if (sm) {
+
+            int msg = ccGetStreamDemoMsg();
             if (msg == -1) {
                 ccMsg->Close();
             }
             else if (msg != -2) {
                 ccEvMsgData* smn = &sm[msg];
+
+
+
+
+
+
+
 
                 if (saveData->strWinMode || (smn->emode & 0x800)) {
                     m.emode = 512;
@@ -7428,16 +7428,18 @@ void ccEventStream(int num, int mf)
                     m.str[3] = ccKanjiStrSeparate(smn->str, 2);
                     ccMsg->Change(&m, smn->GetName(), -1, -1);
                 }
-            }
 
+            }
             ccLayer::active = msgLayer;
             ccMsg->Disp();
             menuWin->Trans();
         }
-
         ccBreathThread(1);
     }
+
+
     ccDeleteThread(tsmStrm);
+
     if (sm) {
         ccBreathThread(3);
         delete ccMsg;

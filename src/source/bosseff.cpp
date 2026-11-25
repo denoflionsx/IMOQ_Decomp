@@ -1522,34 +1522,40 @@ void ccBossEffLightningMissile::Spline()
     Pos[3] = 1.0f;
 }
 
+#line 2357
 ccBossEffExplode::ccBossEffExplode(float* p)
-{
-    ccStream* ccsc;
-    sceVu0FVECTOR offset;
-    ccParticleGenerator* gp;
-    ccParticleGenerator* gp2;
-
+{ ccStream* ccsc; sceVu0FVECTOR offset; ccParticleGenerator* gp; ccParticleGenerator* gp2;
     ccsc = ccStream::GetCCSAdrs("xeffect");
+
     sceVu0CopyVector(pos, p);
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex31lhit", 0);
     m_bEnabled = 1;
+
     cmpDome = new ccClump(ccsc, "CMP_ex31exp1");
     ClearVector(scale);
     transparency = 1.0f;
+
+
     ZeroVector(offset);
     offset[3] = 1.0f;
+
+
     gp = new ccParticleGenerator(&BurstSmokeGenerator[0], &BurstSmokeForceField[0], 0, 0, 0);
     sceVu0CopyVector(gp->pos, pos);
     sceVu0CopyVector(gp->offset, offset);
+
     startParticleGenerator(gp);
+
+
     gp2 = new ccParticleGenerator(&BurstSmokeGenerator[0], &BurstSmokeForceField[0], 0, 0, 0);
     sceVu0CopyVector(offset, pos);
     offset[2] += 50.0f;
     sceVu0CopyVector(gp2->pos, offset);
-    startParticleGenerator(gp2);
 #pragma stale_hascall(0, 1)
+    startParticleGenerator(gp2);
     ccEnemyEffDust(pos, 10, 5.0f);
+
 }
 
 #line 2392
@@ -3774,25 +3780,37 @@ void ccBossEffCinemaFade::Init(CinemaDataSet* Data)
 {
     int i;
 
+#pragma stale_hascall(0, 0, 1, 0, 0, 0, 0, 0, 1)
+
+
+
+
     m_layer = new ccLayer;
     m_layer->Init(241, sysLayer.view);
-#pragma stale_hascall(0, 1, 0, 0, 0, 0, 0, 1)
     m_layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     scfade = new ccScFade[2];
+
     for (i = 0; i < 2; i++) {
         scfade[i].Init();
         SetFadeLayer(&scfade[i], m_layer);
     }
 
+
     CinemaHight = 30;
+
     CinemaData.TopX = 0.0f;
     CinemaData.TopY = 0.0f;
+
     CinemaData.BotX = 0.0f;
     CinemaData.BotY = 354.0f;
+
+
     NowCinemaData.TopX = 0.0f;
     NowCinemaData.TopY = CinemaHight;
+
     NowCinemaData.BotX = 0.0f;
     NowCinemaData.BotY = -CinemaHight;
+
     m_bEnabled = 1;
 }
 
@@ -3816,12 +3834,11 @@ ccBossEffCinemaFade::~ccBossEffCinemaFade()
 
 void ccBossEffCinemaFade::Draw()
 {
-    ccMask* n;
-    int flg;
+    ccMask* n; int flg;
     int Color;
-
     if (m_drawNameFlag) {
         n = m_name;
+
         n->transp = m_texTransparency;
         n->SetTexPos(0, m_cinemaName->nameIndex * 20, 1);
         n->SetDrawSize(256.0f, 20.0f);
@@ -3832,56 +3849,60 @@ void ccBossEffCinemaFade::Draw()
     }
 
     flg = 0;
+
+
+
+
+
     Color = 0x80000000;
+
+
     switch (CineMode) {
     case 0:
+
         m_drawNameFlag = 0;
         break;
     case 1:
+#pragma stale_hascall(0, 0, 0, 1)
         flg = 1;
-
-#pragma stale_hascall(0, 0, 1)
         scfade[0].EntryFlash(flg, Color, 0.0f, CinemaData.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(flg, Color, 0.0f, CinemaData.BotY, 512.0f, CinemaHight);
+
         if (m_texTransparency < 1.0f) {
             float t = m_texTransparency;
-
             t += 0.06666667f;
             if (t >= 1.0f) { t = 1.0f;
-            }
-
-            m_texTransparency = t;
+            } m_texTransparency = t;
         }
         break;
     case 2:
+
         CineMode = 3;
         flg = 1;
         scfade[0].EntryFlash(flg, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
-
         scfade[1].EntryFlash(flg, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
         break;
     case 3:
+
+
+
         if (NowCinemaData.TopY) {
             NowCinemaData.TopY /= 1.5f;
             if (fabs(NowCinemaData.TopY) < 1.0) { NowCinemaData.TopY = 0.0f;
-            }
-
-            flg++;
+            } flg++;
         }
-
         tempDat.TopY = CinemaData.TopY - NowCinemaData.TopY;
+
         if (NowCinemaData.BotY) {
             NowCinemaData.BotY /= 1.5f;
             if (fabs(NowCinemaData.BotY) < 1.0) { NowCinemaData.BotY = 0.0f;
-            }
-
-            flg++;
+            } flg++;
         }
-
         tempDat.BotY = CinemaData.BotY - NowCinemaData.BotY;
 
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(1, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
+
         if (!flg) {
             CineMode = 1;
             NowCinemaData.TopY = CinemaHight;
@@ -3889,56 +3910,57 @@ void ccBossEffCinemaFade::Draw()
         }
         break;
     case 4:
+
         flg = 1;
         CineMode = 5;
+
         scfade[0].EntryFlash(flg, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(flg, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
+
         break;
     case 5:
+
+
         if (m_texTransparency > 0.0f) {
             float t = m_texTransparency;
-
             t -= 0.06666667f;
             if (t <= 0.0f) { t = 0.0f;
-            }
-
-            m_texTransparency = t;
+            } m_texTransparency = t;
         }
 
         if (NowCinemaData.TopY) {
             NowCinemaData.TopY /= 1.5f;
             if (fabs(NowCinemaData.TopY) < 1.0) { NowCinemaData.TopY = 0.0f;
-            }
-
-            flg++;
+            } flg++;
         }
-
         tempDat.TopY = CinemaData.TopY - (CinemaHight - NowCinemaData.TopY);
+
         if (NowCinemaData.BotY) {
             NowCinemaData.BotY /= 1.5f;
             if (fabs(NowCinemaData.BotY) < 1.0) { NowCinemaData.BotY = 0.0f;
-            }
-
-            flg++;
+            } flg++;
         }
-
         tempDat.BotY = CinemaData.BotY + (CinemaHight + NowCinemaData.BotY);
-
 #pragma stale_hascall(0, 0, 0, 1)
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(1, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
+
         if (!flg) {
             NowCinemaData.TopY = CinemaHight;
             NowCinemaData.BotY = -CinemaHight;
             CineMode = 0;
         }
+
         break;
     case 6:
+
         m_bEnabled = 0;
         break;
     }
 
+
     for (int i = 0; i < 2; i++) { scfade[i].SendPacket(); }
+
 }
 
 #line 5291
@@ -4520,15 +4542,16 @@ ccBossEffIceBreak::~ccBossEffIceBreak()
     if (m_gp) { m_gp->ParticleKill(); }
 }
 
+#pragma stale_hascall(0, 0, 0, 1, 0, 1)
 #line 5995
 void ccBossEffIceBreak::Draw()
 {
     switch (m_proccess) {
     case 0:
-#pragma stale_hascall(0, 0, 1, 0, 1)
         scFadeDef->EntryFlash(60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         m_count = 0;
         m_proccess++;
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1)
         break;
     case 1:
 
@@ -4555,8 +4578,8 @@ void ccBossEffIceBreak::Draw()
             sceVu0FVECTOR tpos, r, dirc; int i;
             sceVu0CopyVector(tpos, m_tPos);
             m_proccess++;
-#pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
 
             tpos[2] += 100.0f;
 
@@ -7607,15 +7630,14 @@ ccBossEffTeraLaser::~ccBossEffTeraLaser()
 }
 
 void ccBossEffTeraLaser::Draw()
-{
-    ccClump* cmpLaser;
-    sceVu0FMATRIX mat;
-    int count;
-
+{ ccClump* cmpLaser; sceVu0FMATRIX mat; int count;
     cmpLaser = m_cmpLaser;
+
     count = m_actCount++;
+
     switch (m_actProccess) {
     case 0:
+
         m_energyGrow->Draw();
         if (count >= 170) {
             sceVu0FVECTOR cp;
@@ -7623,44 +7645,63 @@ void ccBossEffTeraLaser::Draw()
             sceVu0FVECTOR posP;
 
             ccTransPosW2P(posP, m_pos);
+
             sceVu0CopyVector(&cp[0], posP);
             cp[0] += 200.0f;
             cp[1] -= 2400.0f;
             cp[2] += 30.0f;
             ccTransPosP2W(cp, cp);
+
             sceVu0CopyVector(vp, posP);
             vp[0] += 70.0f;
             vp[1] -= 2000.0f;
             ccTransPosP2W(vp, vp);
 #pragma stale_hascall(0, 0, 1, 0, 1)
+
+
+
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
             m_actCount = 0;
             ++m_actProccess;
         }
         break;
     case 1:
+
+
+
+
+
+
+
+
+
+
         if (count >= 15) {
+
             if (count < 46) {
                 sceVu0FVECTOR cp;
-
                 sceVu0CopyVector(cp, cmn_bossCam->CamPos);
                 cp[2] += 33.333332f;
+
                 if (cmn_bossCam->ResetFlg == 5) { sceVu0CopyVector(cmn_bossCam->CamPos, cp);
                 }
+
             } else if (count < 61) {
                 sceVu0FVECTOR oldPos;
                 sceVu0FVECTOR oldView;
                 sceVu0FVECTOR vp;
-
                 ccTransPosW2P(oldPos, m_camPos);
                 ccTransPosW2P(oldView, m_camView);
+
                 sceVu0CopyVector(vp, cmn_bossCam->CamView);
                 ccTransPosW2P(vp, vp);
+
                 vp[1] += (oldPos[1] - oldView[1]) / 15.0f;
                 ccTransPosP2W(vp, vp);
+
                 if (cmn_bossCam->ResetFlg == 5) { sceVu0CopyVector(cmn_bossCam->CamView, vp);
-                }
-            } else if (count >= 90) {
+                } } else if (count >= 90) {
                 sceVu0FVECTOR tpP;
                 sceVu0FVECTOR cpP;
                 sceVu0FVECTOR vpP;
@@ -7669,6 +7710,7 @@ void ccBossEffTeraLaser::Draw()
                 sceVu0CopyVector(vpP, cmn_bossCam->CamView);
                 ccTransPosW2P(cpP, cpP);
                 ccTransPosW2P(vpP, vpP);
+
                 ccTransPosW2P(tpP, m_targetPos);
                 sceVu0CopyVector(cpP, tpP);
                 cpP[1] -= 2500.0f;
@@ -7676,94 +7718,213 @@ void ccBossEffTeraLaser::Draw()
                 sceVu0CopyVector(vpP, tpP);
                 vpP[1] -= 2000.0f;
                 vpP[2] += 186.0f;
+
+
+
+
                 sceVu0CopyVector(m_pos, m_targetPos);
                 ClearVector(m_dirc);
                 m_dirc[0] = -1.5707964f;
+
                 ccTransPosP2W(cpP, cpP);
                 ccTransPosP2W(vpP, vpP);
                 cmn_bossCam->SetFreeCamPosView(cpP, vpP);
+
                 m_actCount = 0;
                 m_actProccess++;
             }
         }
+
         break;
     case 2:
-        if (count == 5) {
-            sceVu0FVECTOR d;
-            sceVu0FVECTOR param;
-            ccEffectElement* eff;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        if (count == 5) {
+            sceVu0FVECTOR d; sceVu0FVECTOR param; ccEffectElement* eff;
             ClearVector(d);
             param[0] = 0.0f;
             param[1] = 6.6666665f;
             param[2] = 1000.0f;
             param[3] = 1.0f;
             ccBossEffAutoSamonRingCreate(m_targetPos, d, param, 195);
+#pragma stale_hascall(0, 0, 0, 1, 1)
+
             eff = effExplode3(m_targetPos, d, 0.0f, 0);
             if (eff) {
-#pragma stale_hascall(0, 1, 1)
                 eff->SetScaleAnm(0.0f, 4.0f, 15.0f);
             }
-        } else if (count == 25) {
-            ccEffectElement* eff;
-            sceVu0FVECTOR v;
-            sceVu0FVECTOR p;
-            float d;
-            int i;
-
+        } else if (count == 25) { ccEffectElement* eff; sceVu0FVECTOR v; sceVu0FVECTOR p; float d; int i;
             ccBossEffExplodeCreate(m_targetPos);
+
+
+
+
             d = 0.0f;
             for (i = 0; i < 3; ++i) {
+
                 d += 2.0943952f;
                 if (d > 3.1415927f) { d -= 6.2831855f;
                 }
-
                 ClearVector(v);
+
+
                 ccTransPosW2P(p, m_targetPos);
+
                 p[0] += 500.0f * sinf(d);
                 p[1] += 500.0f * cosf(d);
                 ccTransPosP2W(p, p);
+
                 eff = effExplode3(p, v, 1.0f, 0);
                 eff->SetScaleAnm(4.0f, 10.0f, 15.0 * fabs(ccRandF(5.0f)));
             }
         } else if (count >= 40) {
-            if (count == 55) {
-                ccEffectElement* eff;
-                sceVu0FVECTOR v;
 
+            if (count == 55) { ccEffectElement* eff; sceVu0FVECTOR v;
                 ccBossEffExplode2Create(m_targetPos);
+
+
+
                 ClearVector(v);
                 eff = effExplode3(m_targetPos, v, 1.0f, 0);
                 eff->SetScaleAnm(4.0f, 10.0f, 15.0f);
             } else if (count == 85) { if (m_funcCB) {
                     m_funcCB(m_targetPos);
-                }
-            }
-
+                } }
             m_scale[0] -= 0.083333336f;
             if (m_scale[0] < 0.0f) {
                 m_scale[0] = 0.0f;
                 m_actCount = 0;
                 m_actProccess++;
             }
-
             m_scale[1] = m_scale[0];
         }
 
         {
             sceVu0FVECTOR posP;
 
+
             ccTransPosW2P(posP, m_targetPos);
             posP[2] += 2000.0f * m_scale[2];
         }
+
+
         break;
     case 3:
+
+
         if (count == 60) {
             m_bEnabled = 0;
-        }
-        break;
+        } break;
     }
-
     if (m_actProccess) {
         sceVu0UnitMatrix(mat);
         mat[0][0] = m_scale[0];
@@ -7774,9 +7935,14 @@ void ccBossEffTeraLaser::Draw()
         sceVu0RotMatrixY(mat, mat, m_dirc[1]);
         sceVu0RotMatrixZ(mat, mat, m_dirc[2]);
         sceVu0CopyVector(mat[3], m_pos);
+
         SetFrameMatrix(cmpLaser, mat);
         cmpLaser->Draw();
     }
+
+
+
+
 }
 
 #line 10367

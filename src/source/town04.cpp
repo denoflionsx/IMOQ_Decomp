@@ -76,10 +76,10 @@ inline void SetMapFrame(ccLayer* l)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
+#line 59
 ROOTTOWN04::ROOTTOWN04()
 {
-    int i;
-    int r;
+    int i; int r;
     int g;
     int b;
     sceVu0FVECTOR amb;
@@ -88,15 +88,24 @@ ROOTTOWN04::ROOTTOWN04()
     sceVu0FVECTOR pos = { 0.0f, 4200.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
-
     townCode = 3;
     cloudFlag = 0;
+
+
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
+
+
+
+
     mapw = 140;
     maph = 256;
     stepw = 0.8f;
     steph = 0.8f;
+
+
+
+
     if (saveData->crisis)
         ccs = ccStream::GetCCSAdrs("town04d");
     else
@@ -105,14 +114,20 @@ ROOTTOWN04::ROOTTOWN04()
     r = 0xFB;
     g = 0xF0;
     b = 0xC8;
+#pragma stale_hascall(0, 0, 0, 1, 1, 1)
+
+
+
     fogcolor = r | (g << 8) | (b << 16);
-#pragma stale_hascall(0, 1, 1, 1)
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 30.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
+
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 15; i++) {
         anmArray[i] = 0;
     }
@@ -120,15 +135,20 @@ ROOTTOWN04::ROOTTOWN04()
     for (i = 0; i < sizeof(RT_MODELTABLE04) / sizeof(STATIC_MODEL_INFO); i++) {
         modelArray[i] = new STATICMODEL(ccs, &RT_MODELTABLE04[i]);
     }
-
     for (i = 0; i < sizeof(RT_OBJTABLE04) / sizeof(STATIC_OBJ_INFO); i++) {
         anmArray[i] = new STATICOBJECT(ccs, &RT_OBJTABLE04[i]);
     }
+
+
+
+
+
 
     bg = 0;
     cbg[0] = 0;
     cbg[1] = 0;
     cbg[2] = 0;
+
     bg2[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4bac1", 0));
     bg2[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4clo1_1", 0));
     bg2[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4clo1_2", 0));
@@ -139,6 +159,9 @@ ROOTTOWN04::ROOTTOWN04()
     bg2[2]->SetFogSw(0);
     bg2[3]->SetFogSw(0);
     bg2[4]->SetFogSw(0);
+
+
+
     if (saveData->crisis) {
         cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4dat1_1", 0));
         cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4dat1_2", 0));
@@ -146,14 +169,15 @@ ROOTTOWN04::ROOTTOWN04()
         cbg[0]->SetFogSw(0);
         cbg[1]->SetFogSw(0);
         cbg[2]->SetFogSw(0);
+
         map[0] = new ccMask(0x80, 0x20);
         map[0]->layer = worldman->mapLayer;
         map[0]->SetTex("town04d", "TEX_sr4map1", 1);
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town04d", "TEX_sr4map1", 1);
-    }
-    else {
+
+    } else {
         map[0] = new ccMask(0x80, 0x20);
         map[0]->layer = worldman->mapLayer;
         map[0]->SetTex("town04", "TEX_sr4map1", 1);
@@ -161,18 +185,25 @@ ROOTTOWN04::ROOTTOWN04()
         map[1]->layer = fontLayer;
         map[1]->SetTex("town04", "TEX_sr4map1", 1);
     }
-
     map[2] = new ccMask(6, 6);
     map[2]->layer = worldman->mapLayer;
     map[2]->SetTex("xallow0", "TEX_xallow0", 1);
+
+
+
+
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
+
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr4bac1a", 0), 0);
     GetSubst(lgtAnm, town04Light[0].lightName);
     lgtAnm->AnimateForward();
+
     lightNum = 0;
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
+
     for (i = 0; i < sizeof(town04Light) / sizeof(LIGHT_INFO); i++) {
         switch (town04Light[i].type) {
         case 0:
@@ -191,16 +222,65 @@ ROOTTOWN04::ROOTTOWN04()
         }
     }
 
+
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+
     effccs = ccStream::GetCCSAdrs("town_z");
     for (i = 0; i < 25; i++) {
         cloud[i] = new CLOUD;
     }
 
     lensflare = new LENSFLARE(effccs);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 266

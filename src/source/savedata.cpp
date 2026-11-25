@@ -71,45 +71,65 @@ int SaveData_control::MainSaveData_control()
 
 }
 
+#line 76
 void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 {
     mask = new ccMask(10, 0);
     info = new ccMask(WID * HI, 0);
     icon = new ccMask(3, 0);
+
     Layer = TempLay;
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 1.0f, Layer);
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+
     infoLayer = new ccLayer(0x81, 0);
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f, infoLayer);
+
+
     CurLayer = new ccLayer(0x80, 0);
     CurLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 1.0f);
+
+
     menuWindow = new ccMenuWindow;
     menuWindow->SetPrim(0xC0, 0);
     menuWindow->SetDrawLayer(infoLayer);
+
+
+
     mask->SetDrawLayer(Layer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
     mask->SetTexPos(13, 0, 1);
     mask->SetSize(14, 11);
+
     info->SetDrawLayer(Layer);
     info->SetTex("xddesk01", "TEX_xddcurs1", 1);
     info->SetTexPos(13, 0, 1);
     info->SetSize(14, 11);
+
     icon->SetDrawLayer(infoLayer);
     icon->SetTex("xddesk01", "TEX_xddcurs1", 1);
     icon->SetTexPos(13, 0, 1);
     icon->SetSize(14, 11);
+
+
     Back = new ccAnm[3];
     Back[0].SetAnm(ccsc, "ANM_xddsel60", 0);
     Back[1].SetAnm(ccsc, "ANM_xddsel61", 0);
     Back[2].SetAnm(ccsc, "ANM_xddsel62", 0);
+
     Back[0].AnimateForward();
     Back[1].AnimateForward();
     Back[2].AnimateForward();
+
+
+
+
     kanji = new ccKanji[5];
     for (int m = 0; m < 5; m++) {
         kanji[m].SetDrawLayer(infoLayer);
         kanji[m].SetColor(7);
     }
+
 
     infokanji = new ccKanji[4];
     for (int m = 0; m < 4; m++) {
@@ -117,11 +137,14 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
         infokanji[m].SetColor(7);
     }
 
+
+
     diakanji = new ccKanji[2];
     for (int m = 0; m < 2; m++) {
         diakanji[m].SetDrawLayer(CurLayer);
         diakanji[m].SetColor(7);
     }
+
 }
 
 #line 154

@@ -814,7 +814,8 @@ void ccBoss04::OnThinkNeutral()
 
 
 }
-#line 1358
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
+#line 1518
 
 void ccBoss04::OnThinkDmg()
 {
@@ -822,8 +823,6 @@ void ccBoss04::OnThinkDmg()
         ChangeAction(12, 1, 4);
     else
         ChangeAction(0, 1, 4);
-
-#pragma stale_hascall(0, 1)
     SpdDown(0.0f, 5.0f);
 }
 

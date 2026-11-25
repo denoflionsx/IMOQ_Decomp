@@ -558,7 +558,7 @@ void ccEnemyU::action()
 
 
 }
-#line 1117
+#line 1184
 
 void ccEnemyU::moveEU()
 {
@@ -572,28 +572,40 @@ void ccEnemyU::moveEU()
     float ldd;
     float lsp;
     float lrd;
-
     ldircP = (int*)&targetDirc;
     ldirc = *ldircP;
+
     lrnd = ccRand() & 3;
+
+
     ldirc >>= lrnd + 18;
     ldirc <<= lrnd + 18;
+
     *ldircP = ldirc;
+
+
+
+
+
+
     switch (actNum) {
     case 0:
+#pragma stale_hascall(0, 0, 0, 1, 0, 1)
         if (targetFlag) {
-#pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
-#pragma stale_hascall(0, 1)
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1)
+
+
 
         switch (eneType) {
         case 0:
@@ -602,97 +614,138 @@ void ccEnemyU::moveEU()
             break;
         case 2:
         case 3:
-
-#pragma stale_hascall(1, 0, 0, 1)
             actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 0.8f);
             break;
         case 4:
         case 5:
         case 6:
-
-#pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.6f);
             break;
         }
 
         ccSetRad(&dirc[2], mdirc[2], 0.05f);
+
         break;
     case 3:
+
         if (targetFlag) {
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
     case 1:
+
+
+
+
+
+
         switch (eneType) {
         case 0:
         case 1:
         case 2:
+
+
             actEscape();
             break;
         case 3:
         case 4:
         case 5:
         case 6:
+
+
+
+
+
+
+
             if (actCnt == 0) {
                 optFlag0 = ccRand() & 1;
                 optFlag1 = ccRand() & 1;
             }
-
             if (optFlag0 == 0) {
+
                 le = 2;
                 ls = 0.8f;
+
+
+
+
+
+
+
+
                 if (actCnt == 0) {
+
                     lmd = mdirc[2];
                     ldd = dirc[2];
                     lsp = speed;
                     actEscape(le, ls);
+
+
                     if (mdirc[2] > lmd) {
                         lrd = 1.0f;
-                    }
-                    else {
+                    } else {
                         lrd = -1.0f;
                     }
 
                     mdirc[2] = lmd;
                     dirc[2] = ldd;
                     speed = lsp;
+
+
                     ldo = ccRandF(2.3561945f, 2.3561945f);
                     if (ldo < 0.0f) ldo *= -1.0f;
 
                     ldo *= lrd;
+
                     mdirc[2] = ccPiLimit(mdirc[2] + ldo);
                 }
+
             }
             else {
                 le = 1;
                 ls = 0.8f;
             }
-
             actEscape(le, ls);
             break;
         }
+
+
         break;
     case 4:
+
+
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
+
+
         if (targetFlag) {
 #pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
+
+
         if (targetFlag) {
+
+
+
+
+
             switch (eneId) {
             case 245:
                 if (atkCnt == 0) {
                     dirc[2] = mdirc[2] = targetDirc;
                 }
 
+
+
                 if (atkCnt < 32 && targetDist > tParam->atkRangeA) {
+
                     actFollow(targetDirc, 0.08f, 1.5f * maxSpd, 0.3f, 0.0f);
                 }
                 else {
@@ -705,30 +758,52 @@ void ccEnemyU::moveEU()
                 break;
             }
         }
+
         break;
     case 7:
+
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+
+
+
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
         break;
     }
 
+
+
+
+
+
     switch (eneId) {
     case 245:
         switch (actNum) {
         case 6:
+
+
+
+
             if (atkNum == 0 || atkNum == 1) {
+
                 radCnt = DEG2RAD(RAD2DEG(radCnt) + 0x123);
             }
             break;
         case 8:
         case 9:
+
+
+
             ccSetDist(&zoffs, 0.0f, 0.08f);
             break;
         default:
+
+
             radCnt = DEG2RAD(RAD2DEG(radCnt) + 0x248);
             zoffs = 80.0f + 30.0f * sinf(radCnt);
             break;

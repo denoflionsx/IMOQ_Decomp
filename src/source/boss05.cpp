@@ -1282,7 +1282,8 @@ void ccBoss05::OnThinkEscape()
         break;
     }
 }
-#line 2051
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
+#line 2081
 
 void ccBoss05::OnThinkDmg()
 {
@@ -1290,8 +1291,6 @@ void ccBoss05::OnThinkDmg()
         ChangeAction(12, 1, 4);
     else
         ChangeAction(0, 1, 4);
-
-#pragma stale_hascall(0, 1)
     SpdDown(0.0f, 5.0f);
 }
 

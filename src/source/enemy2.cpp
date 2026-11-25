@@ -312,7 +312,7 @@ void ccEnemy2::action()
 
 
 }
-#line 532
+#line 581
 
 void ccEnemy2::moveE2()
 {
@@ -320,38 +320,49 @@ void ccEnemy2::moveE2()
 
     switch (actNum) {
     case 0:
-        if (targetFlag) {
 #pragma stale_hascall(0, 0, 1, 1)
+        if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-
-#pragma stale_hascall(0, 0, 1, 1)
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
+
         if (targetFlag) {
 #pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
+
+
+
+
+
+
+
+
         switch (eneType) {
         case 0:
         case 1:
         case 3:
+
+
             if (actCnt == 0) {
+
                 optFlag0 = ccRand() & 1;
             }
 
             ls = 0.8f;
+
             switch (optFlag0) {
             case 0:
                 actEscape(0, ls);
@@ -362,37 +373,55 @@ void ccEnemy2::moveE2()
             }
             break;
         case 2:
+
+
+
             actEscape();
             break;
         }
+
+
+
+
+
         break;
     case 4:
 #pragma stale_hascall(0, 1, 1)
+
+
+
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-        if (targetFlag) {
 #pragma stale_hascall(1, 0, 0, 1)
+        if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
+
         if (targetFlag) {
+
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
+
         break;
     case 7:
+
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
         break;
     }
+
 }
 
 #line 695

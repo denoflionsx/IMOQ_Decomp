@@ -1652,23 +1652,22 @@ void ccBoss01::OnCrossAtk()
 
         ccSetDirc(&dirc[2], targetDirc, 0x100);
     } }
-#line 1933
+#line 1988
 
 void ccBoss01::OnWaveAtk()
-{
-    sceVu0FVECTOR v;
-
-    int aws;
-
+{ sceVu0FVECTOR v; int aws;
     switch (actProccess) {
     case 0:
         if (72 < actCount++) {
+
             m_anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
             actCount = 0;
             actProccess++;
             scFadeDef->EntryFlash(15, 0x80E0FFFF);
+
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
         }
+
 
         if (anm->frameNow == 10)
             ccSeOn3D(0xDF, pos);
@@ -1676,28 +1675,55 @@ void ccBoss01::OnWaveAtk()
             ccSeOn3D(0xE0, pos);
         break;
     case 1:
+
         if (actCount++ == 25) {
+
+
             ccBossSkillDamage(this, pos, 1);
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (bossCam) {
+
             v[0] = v[1] = 35.0f;
             v[2] = 35.0f;
             v[3] = 1.0f;
             bossCam->QuakeCam(v);
         }
 
+
         aws = m_anmw->AnimateForward();
         m_anmw->SetMatrix_PosRotZYX(pos, dirc);
         DrawParts(m_anmw, 0);
+
+
         if (anmStatus && aws) {
             ChangeNextPattern();
         }
         break;
     }
-
 #pragma stale_hascall(0, 1)
     SpdDown(0.0f, 5.0f);
+
 }
 
 #line 2061

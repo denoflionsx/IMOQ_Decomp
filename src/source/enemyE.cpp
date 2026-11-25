@@ -237,34 +237,44 @@ void ccEnemyE::think()
 
 }
 
+#line 635
 void ccEnemyE::action()
 {
+
+
+
     switch (actNum) {
     case 0:
         if (actCnt == 0) {
             anmNum = 6;
         }
-
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
 
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
+
+
+
+
+
+
+
+
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-
         switch (eneType) {
         case 0:
-
-#pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.03f, 1.0f);
             break;
         case 1:
@@ -272,30 +282,43 @@ void ccEnemyE::action()
             break;
         case 3:
         case 2:
+
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.5f);
             break;
         }
+
         break;
     case 3:
+
+
+
         if (actCnt == 0) {
             anmNum = 7;
         }
 
         if (targetFlag) {
+
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
+
         switch (eneType) {
         case 0:
         case 1:
         case 3:
+
             actEscape();
             break;
         case 2:
+
+
+
             if (actCnt == 0) {
+
                 optFlag0 = ccRand() & 1;
             }
+
 
             switch (optFlag0) {
             case 0:
@@ -309,35 +332,52 @@ void ccEnemyE::action()
         }
         break;
     case 4:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
 
+
+
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
+
+
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.2f);
         }
         break;
     case 6:
+
+
         if (actCnt == 0) {
             atkCnt = 0;
-        }
-        else {
+
+
+        } else {
             atkCnt++;
             if (anmFlag) {
+
                 actionFlag = 1;
             }
         }
 
+
         if (targetFlag) {
+
+
+
+
+
             switch (eneType) {
             case 0:
+
                 if (atkCnt < 32 && targetDist > 200.0f) {
+
+
                     actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
                 }
                 else {
@@ -346,29 +386,40 @@ void ccEnemyE::action()
                 }
                 break;
             case 1:
+
+
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             default:
 #pragma stale_hascall(0, 0, 1, 1)
+
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             }
         }
+
         break;
     case 7:
+
+
         if (actCnt == 0) {
+
             anmNum = (ccRand() & 1) + 8;
         }
 
         if (anmFlag) {
+
             actionFlag = 1;
         }
 
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+
+
         if (actCnt == 0) {
             anmNum = 10;
+
             speed = 0.0f;
         }
         break;
@@ -376,10 +427,14 @@ void ccEnemyE::action()
         break;
     }
 
+
+
+
+
+
     if (anmNum == 7) {
         moveFlag = 1;
-    }
-    else {
+    } else {
         moveFlag = 0;
     }
 }

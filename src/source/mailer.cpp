@@ -110,7 +110,8 @@ int MailList_control::MainMailer()
     return 0;
 }
 
-#line 88
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+#line 103
 MailList_control::MailList_control()
 {
     int n;
@@ -136,7 +137,6 @@ MailList_control::MailList_control()
     ResSen = 0;
     shiftRemit = 9;
     UpRemit = 4;
-#pragma stale_hascall(1)
     IconScale = 1.0f;
     IconSFlg = 1;
     NewMailNum = 0;
@@ -145,36 +145,62 @@ MailList_control::MailList_control()
     tmp_ResSen = 0;
     tmp_ResSentence = 0;
     Resetmail();
+
     laysize.x = 167.0f;
     laysize.y = 70.0f;
     laysize.wid = 318.0f;
     laysize.hi = 250.0f;
+
+
+
+
+
+
+
+
+
     scrsize.x = 5.0f;
     scrsize.y = 0.0f;
     scrsize.wid = 4.0f;
     scrsize.hi = 224.0f;
+
+
     resLayer = new ccLayer(128, 0);
     reskLayer = new ccLayer(129, 0);
+
+
     ressize.x = 90.0f;
     ressize.y = 230.0f;
     ressize.wid = 224.0f;
     ressize.hi = 72.0f;
+
     reLaysize.x = 90.0f;
     reLaysize.y = 270.0f;
     reLaysize.wid = 224.0f;
     reLaysize.hi = 80.0f;
+
     SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
     SetViewFrame(reskLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
+
+
+
     resmask = new ccMask(300, 0);
     resmask->layer = resLayer;
     resmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+
+
+
     InfoKanji = new ccKanji[1];
+
     for (n = 0; n < 1; n++) {
         InfoKanji[n].SetDrawLayer(resLayer);
         InfoKanji[n].SetColor(7);
     }
 
     MailnumKanji = new ccKanji;
+
+
+
     PhotName[0] = "CMP_xddphot01";
     PhotName[1] = "CMP_xddphot02";
     PhotName[2] = "CMP_xddphot03";
@@ -202,6 +228,7 @@ MailList_control::MailList_control()
     PhotName[24] = "CMP_xddphot25";
     PhotName[25] = "CMP_xddphot26";
     PhotName[26] = "CMP_xddphot27";
+
 }
 
 #line 223
@@ -239,20 +266,29 @@ MailList_control::~MailList_control()
     delete resmask;
 }
 
-#line 229
+#pragma stale_hascall(1, 1)
+#line 260
 void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
 {
     mask = mask1;
     kanjiLayer = layer;
-#pragma stale_hascall(1, 1)
     SetViewFrameAx(kanjiLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f, 0.85714287f);
+
+
     MailnumKanji->SetDrawLayer(kanjiLayer);
     MailnumKanji->SetColor(7);
+
+
     MailviewList = "ANM_xddphot0";
+
     Mailview = new ccAnm;
+
     Mailview->SetAnm(ccsc, MailviewList, 0);
     Mailview->AnimateForward();
+
     Tempstream = ccsc;
+
+
 }
 
 #line 286

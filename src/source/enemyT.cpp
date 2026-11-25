@@ -177,10 +177,18 @@ void ccEnemyT::think()
     defaultThink();
 }
 
+#line 333
 void ccEnemyT::action()
 {
+
+
+
     switch (actNum) {
     case 0:
+
+
+
+
         switch (eneType) {
         case 0:
             if (actCnt == 0) {
@@ -188,11 +196,11 @@ void ccEnemyT::action()
             }
             break;
         case 1:
+
             if (actCnt == 0) {
                 if (anmNumOld == 7) {
                     anmNum = 12;
-                }
-                else {
+                } else {
                     anmNum = 6;
                 }
             }
@@ -203,22 +211,25 @@ void ccEnemyT::action()
             break;
         }
 
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
-#pragma stale_hascall(0, 1)
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
+
         switch (eneType) {
         case 0:
+
             if (actCnt == 0) {
                 anmNum = 7;
             }
             break;
         case 1:
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1)
+
             if (actCnt == 0) {
                 if (anmNumOld != 7) {
                     anmNum = 11;
@@ -234,18 +245,21 @@ void ccEnemyT::action()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-
-#pragma stale_hascall(0, 1, 1, 1)
         actFollow(targetDirc, 0.1f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
+
+
         switch (eneType) {
         case 0:
+
             if (actCnt == 0) {
                 anmNum = 7;
             }
             break;
         case 1:
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1, 1)
+
             if (actCnt == 0) {
                 if (anmNumOld != 7) {
                     anmNum = 11;
@@ -259,18 +273,21 @@ void ccEnemyT::action()
         }
 
         if (targetFlag) {
-#pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
     case 1:
+
         switch (eneType) {
         case 0:
+
             if (actCnt == 0) {
                 anmNum = 7;
             }
             break;
         case 1:
+
+
             if (actCnt == 0) {
                 if (anmNumOld != 7) {
                     anmNum = 11;
@@ -281,24 +298,54 @@ void ccEnemyT::action()
                 anmNum = 7;
             }
 
+
+
+
+
+
+
+
             if (actCnt > 48) {
+
                 actNum = 5;
                 actCnt = 0;
+
+
                 return;
             }
             break;
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
         actEscape();
+
         break;
     case 4:
+
+
+
         switch (eneType) {
         case 0:
+
             if (actCnt == 0) {
                 anmNum = 7;
             }
             break;
         case 1:
+
+
             if (actCnt == 0) {
                 if (anmNumOld != 7) {
                     anmNum = 11;
@@ -314,10 +361,15 @@ void ccEnemyT::action()
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
+
+
+
+
         switch (eneType) {
         case 0:
             break;
         case 1:
+
             if (actCnt == 0) {
                 anmNum = 12;
             }
@@ -326,41 +378,49 @@ void ccEnemyT::action()
 
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
+        } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
+
         if (actCnt == 0) {
             atkCnt = 0;
-        }
-        else {
+
+
+        } else {
             atkCnt++;
             if (anmFlag) {
+
                 actionFlag = 1;
             }
         }
 
         if (targetFlag) {
+
+
+
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         }
+
         break;
     case 7:
+
         if (actCnt == 0) {
             anmNum = 8;
             actCnt++;
         }
-
         if (anmFlag) {
+
             actionFlag = 1;
         }
-
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+
         if (actCnt == 0) {
             anmNum = 10;
+
             speed = 0.0f;
         }
         break;
@@ -368,10 +428,45 @@ void ccEnemyT::action()
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (anmNum == 7) {
         moveFlag = 1;
-    }
-    else {
+    } else {
         moveFlag = 0;
     }
 }
