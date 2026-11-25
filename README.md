@@ -163,6 +163,10 @@ retail exactly, retaining all eight native matches.
 All 41 owned `boss08.cpp` line tables and function attributes match retail
 exactly. All 41 native functions remain exact.
 
+`ccScFade::SendPacket` reproduces all 104 retained real rows at their retail
+source coordinates. Its line-193 row starts four bytes late, at `+0x478`
+instead of `+0x474`; native code and function attributes remain exact.
+
 All row addresses agree in 4,090 of 4,397 line tables. Of those, 4,079 also
 reproduce every column and the spacing between source lines, and 4,057 match
 byte for byte. Bare `#line` directives between functions put those functions at

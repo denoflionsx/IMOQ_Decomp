@@ -46,78 +46,81 @@ inline ccDma* zzGetWork(ccDrawPacketCtrl* c, int size)
     return (ccDma*)c->GetWork(size);
 }
 
+#line 70
 void ccScFade::SendPacket()
 {
     struct S {
-        ccDma rgba;
-        ccDma v01;
-        ccDma v02;
-        ccDma v03;
-        ccDma v04;
-        sceVu0FVECTOR dv;
-        sceVu0FVECTOR sv;
-        sceVu0IVECTOR dvi;
-        sceVu0IVECTOR svi;
-        slong r;
-        slong g;
-        slong b;
-        slong a;
-        slong t0;
-        slong t1;
-    };
-    S* s;
-    ccLayer* l;
-    ccDma* p;
-    ccDma* pp;
-    int pn;
+        ccDma rgba, v01, v02, v03, v04;
+        sceVu0FVECTOR dv, sv;
+        sceVu0IVECTOR dvi, svi;
+        slong r, g, b, a, t0, t1;
+    }; S* s; ccLayer* l; ccDma* p; ccDma* pp; int pn;
+
 
     if (flipFlag == 0) {
+
         s = (S*)ccSpadAlloc(sizeof(S));
+
+
         l = layer; if (!l) {
             l = fontLayer;
         }
 
         p = 0;
         pp = 0;
+
         pn = 0;
+
         for (int i = 0; i < 4; i++) {
             ccScFadeElement* e = &elm[i];
-
             if (e->status & 1) {
                 pn++;
             }
         }
 
         if (pn) {
+
+
             pp = zzGetWork(&l->packetCtrl, (pn * 9 + 1) * 16 + 0x70);
             if (pp) {
                 p = pp + 8;
             }
 
+
+
+
+
+
+
             for (int i = 0; i < 4; i++) {
                 ccScFadeElement* e = &elm[i];
-
                 if (e->status & 1) {
+
                     if (p) {
                         s->t0 = e->col0 & 0xFF;
                         s->t1 = e->col1 & 0xFF;
                         s->r = (s->t1 - s->t0) * e->cnt / e->tcnt;
                         s->r = (s->r + s->t0) & 0xFF;
+
                         s->t0 = (e->col0 >> 8) & 0xFF;
                         s->t1 = (e->col1 >> 8) & 0xFF;
                         s->g = (s->t1 - s->t0) * e->cnt / e->tcnt;
                         s->g = (s->g + s->t0) & 0xFF;
+
                         s->t0 = (e->col0 >> 16) & 0xFF;
                         s->t1 = (e->col1 >> 16) & 0xFF;
                         s->b = (s->t1 - s->t0) * e->cnt / e->tcnt;
                         s->b = (s->b + s->t0) & 0xFF;
+
                         s->t0 = (e->col0 >> 24) & 0xFF;
                         s->t1 = (e->col1 >> 24) & 0xFF;
                         s->a = (s->t1 - s->t0) * e->cnt / e->tcnt;
                         s->a = (s->a + s->t0) & 0xFF;
+
                         s->rgba.ul128 = 0;
                         s->rgba.ul64[0] = (s->g << 32) | s->r;
                         s->rgba.ul64[1] = (s->a << 32) | s->b;
+
                         s->dv[0] = e->dx;
                         s->dv[1] = e->dy;
                         s->dv[2] = 0.0f;
@@ -128,27 +131,38 @@ void ccScFade::SendPacket()
                         s->sv[2] = 0.0f;
                         s->sv[3] = 1.0f;
                         sceVu0FTOI0Vector(s->svi, s->sv);
+
                         s->v01.ul128 = 0;
                         s->v01.ul32[0] = s->dvi[0];
                         s->v01.ul32[1] = s->dvi[1];
+
                         s->v02 = s->v01;
                         s->v02.ul32[1] += s->svi[1];
+
                         s->v03 = s->v01;
                         s->v03.ul32[0] += s->svi[0];
+
                         s->v04 = s->v01;
                         s->v04.ul32[0] += s->svi[0];
                         s->v04.ul32[1] += s->svi[1];
+
                         p[0].ul64[0] = ccFadeGIFtag[0];
                         p[0].ul64[1] = ccFadeGIFtag[1];
+
                         p[1] = s->rgba;
                         p[2] = s->v01;
+
                         p[3] = s->rgba;
                         p[4] = s->v02;
+
                         p[5] = s->rgba;
                         p[6] = s->v03;
+
                         p[7] = s->rgba;
                         p[8] = s->v04;
+
                         p += 9;
+
                     }
 
                     e->cnt++;
@@ -169,26 +183,51 @@ void ccScFade::SendPacket()
                             e->cnt = 0;
                             e->tcnt = e->tcnt2;
                             e->col0 = e->col1;
-                        }
-                        else {
+
+                        } else {
                             e->cnt = e->tcnt;
                         }
                     }
-                } }
-        }
 
+                } }
+
+        }
         ccSys->spadAdrs = (upointer)s;
+
+
+
         if (pp) {
+
+
+
+
+
+
+
+
+
+
             p = pp + 7;
+
+
+
+
             p->ul128 = 0;
+
+
             p->ul32[2] = 0x11000000;
             p->ul32[3] = (pn * 9) | 0x50000000;
+
+
             p[(pn - 1) * 9 + 1].ul64[0] |= 0x8000;
             p->ul64[0] = (((pn * 9 + 1) * sizeof(ccDma) + 15) >> 4) - 1 + 0x20000000; AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
+
+
             SetTag((ccScFadeTexDL*)pp);
             pp->ul64[0] = 0x20000006; AddPacketFront(&l->packetCtrl, &pp->dmaTag, &pp->dmaTag);
         }
     }
+
 }
 
 #line 255

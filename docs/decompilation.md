@@ -7992,6 +7992,19 @@ Only `.line` changes. The integrated line layouts raise project totals to
 4,057 byte-exact tables and 4,079 relative-source matches out of 4,397;
 all other aggregate metrics remain unchanged.
 
+`ccScFade::SendPacket` groups the local scratch structure's fields and root
+locals without changing their types, order or scopes, then restores the
+statement gaps. The final fade-stage `else` shares its preceding brace where
+the retained rows verify it. All 104 retained real rows reproduce retail
+source coordinates at lines 71–251, and the terminator is exact. The one
+remaining difference is source line 193: its hold-stage test starts at
++0x478 instead of retail's alignment `nop` at +0x474. An explicit `else`
+block, explicit nonzero test and commuted bit test leave this difference;
+retain the original condition. Preserve 64-bit signed color interpolation,
+vector transforms, quad/tag order, fade-state transitions, scratchpad restore
+and packet insertion APIs. All twelve native functions and target function
+attributes remain exact. Only `.line` changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
