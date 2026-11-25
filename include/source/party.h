@@ -30,6 +30,7 @@ public:
     void DelMember(int listNum);
     int CheckMemberID(int spcID);
     int CheckAnnihilation();
+    int GetAliveNum();
 }; /* size 0x1c */
 typedef char check_size_ccParty[sizeof(ccParty) == 0x1c ? 1 : -1];
 
@@ -39,6 +40,7 @@ int getPartyMenberID(int n);
 ccChar* getPartyMenberChar(int n);
 int getPartyMenberNum();
 unsigned char checkPartyAnnihilation();
+int getPartyAliveNum();
 int checkPartyMenberNum(int n);
 void resignParty(int spcID);
 
