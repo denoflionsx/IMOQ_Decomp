@@ -104,6 +104,8 @@ public:
     /* 0x136 */ unsigned char evVoiceFlag;
     /* 0x137 */ unsigned char sqReadyFlag;
     /* 0x138 */ unsigned char staffRollFlag;
+    /* 0x139 */ unsigned char fileLoadFlag;
+    /* 0x13A */ unsigned char fadeSetFlag;
     /* 0x13C */ int wavCode;
     /* 0x140 */ int voiceCmdBuf[2];
     /* 0x148 */ int testVelocity;
@@ -150,6 +152,7 @@ void ccPgBgmInit();
 void ccPgBgmEnd(int f);
 void ccSndMoviePlayer(int sw, int bgm);
 void ccSndChangeData(WaveData* wave, int old);
+void ccSndChangeBgmWav(int oldNum);
 void ccBgmStop();
 void tobjSeLoopStart(float* pos);
 void tobjSeLoop(float* pos, float alpha);
