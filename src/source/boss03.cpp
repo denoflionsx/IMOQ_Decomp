@@ -2192,10 +2192,9 @@ void ccBoss03::OnThinkEscape()
     dirc[2] = moveDirc;
 }
 
+#line 3321
 void ccBoss03::OnThinkWave()
-{
-    int aws;
-
+{ int aws;
     switch (actProccess) {
     case 0:
         if (actCount++ == 0)
@@ -2204,34 +2203,58 @@ void ccBoss03::OnThinkWave()
             ccSeOn3D(0xE0, pos);
 
         if (actCount == 35) {
+
             m_anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
             actCount = 0;
             ++actProccess;
             scFadeDef->EntryFlash(15, 0x80E0FFFF);
+
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
         }
+
+
         break;
     case 1:
+
         if (actCount++ == 25) {
+
             ccBossSkillDamage(this, pos, 12);
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
         m_anmw->frameSpd = 0x200;
+
         aws = m_anmw->AnimateForward();
         m_anmw->SetMatrix_PosRotZYX(pos, dirc);
+
         worldman->SetActiveLayer(3);
         m_anmw->Draw();
+
         worldman->SetActiveLayer(5);
+
+
         if (anmStatus && aws) {
             ChangeAction(0, 3, 4);
         }
         break;
     }
-
 #pragma stale_hascall(0, 1)
     SpdDown(0.0f, 5.0f);
 }
 
+#line 3361
 void ccBoss03::OnThinkLeafDrop()
 {
     int proccess;

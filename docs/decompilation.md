@@ -9394,9 +9394,12 @@ row at +0x200) and keeps its three angle wraps on their guard lines (none at +0x
 +0x674 or +0x6a8). All 114 retail row addresses match.
 `ccBoss03::OnThinkWave` uses two-line single-statement branches for its
 initial and frame-30 sound calls, as in the matched boss-four wave routines.
-All 26 retail row addresses match, preserving animation setup, frame-25 damage,
-draw-layer changes and the speed-down pragma. Relative source-line spacing
-still differs; native sections and type-order metrics remain unchanged.
+Keep `aws` on the opening-brace row and restore recorded gaps to reproduce
+all twenty-five real rows at lines 3322–3380 and the complete retail line
+table byte for byte. Preserve animation setup, frame-25 damage, draw-layer
+changes and the speed-down pragma. The following leaf-drop handler keeps
+its prior file-scope source anchor. Native code and function attributes
+remain exact; only the compiler object's `.line` section changes.
 `ccBoss03::OnThinkFall` uses a two-line single-statement leaf-reset loop.
 All 27 retail row addresses match, preserving the twelve-leaf count check,
 drop-flag clearing, camera change, player unlock and next-action selection.
