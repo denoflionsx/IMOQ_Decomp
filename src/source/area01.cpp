@@ -68,7 +68,10 @@ EVENTAREA01::EVENTAREA01()
         anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE01[i]);
     }
 
-    bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_1bg1", 0));
+
+
+
+    bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_1bg1"));
     bg[0]->SetFogSw(0);
 
     lgtAnm = new ccAnm;

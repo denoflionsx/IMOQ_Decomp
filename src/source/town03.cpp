@@ -438,19 +438,26 @@ ROOTTOWN03::ROOTTOWN03()
         modelArray[i] = new STATICMODEL(ccs, &RT_MODELTABLE03[i]);
     }
 
-    bg2[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3bac1", 0));
-    bg2[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3bac2", 0));
-    bg2[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3mou1", 0));
-    bg2[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3mou2", 0));
+
+
+
+
+
+
+
+    bg2[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3bac1"));
+    bg2[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3bac2"));
+    bg2[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3mou1"));
+    bg2[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3mou2"));
     bg2[0]->SetFogSw(0);
     bg2[1]->SetFogSw(0);
     bg2[2]->SetFogSw(0);
     bg2[3]->SetFogSw(0);
 
     if (saveData->crisis) {
-        cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3dat1_1", 0));
-        cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3dat1_2", 0));
-        cbg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3dat1_3", 0));
+        cbg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3dat1_1"));
+        cbg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3dat1_2"));
+        cbg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3dat1_3"));
         cbg[0]->SetFogSw(0);
         cbg[1]->SetFogSw(0);
         cbg[2]->SetFogSw(0);

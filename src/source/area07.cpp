@@ -165,7 +165,7 @@ void EVENTAREA07::ChangeBlock(int block)
         }
 
         for (i = 0; i < sizeof(EA_BGNAME07) / sizeof(char*); i++) {
-            bg[i] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(EA_BGNAME07[i], 0));
+            bg[i] = new ccClump((ccClumpChunk*)GetChunk(ccs, EA_BGNAME07[i]));
             bg[i]->SetFogSw(0);
         }
 

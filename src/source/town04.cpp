@@ -146,11 +146,11 @@ ROOTTOWN04::ROOTTOWN04()
     cbg[1] = 0;
     cbg[2] = 0;
 
-    bg2[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4bac1", 0));
-    bg2[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4clo1_1", 0));
-    bg2[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4clo1_2", 0));
-    bg2[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4clo2", 0));
-    bg2[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4sun1", 0));
+    bg2[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr4bac1"));
+    bg2[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr4clo1_1"));
+    bg2[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr4clo1_2"));
+    bg2[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr4clo2"));
+    bg2[4] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr4sun1"));
     bg2[0]->SetFogSw(0);
     bg2[1]->SetFogSw(0);
     bg2[2]->SetFogSw(0);
@@ -159,9 +159,9 @@ ROOTTOWN04::ROOTTOWN04()
 
     map[3] = 0;
     if (saveData->crisis) {
-        cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4dat1_1", 0));
-        cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4dat1_2", 0));
-        cbg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4dat1_3", 0));
+        cbg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr4dat1_1"));
+        cbg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr4dat1_2"));
+        cbg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr4dat1_3"));
         cbg[0]->SetFogSw(0);
         cbg[1]->SetFogSw(0);
         cbg[2]->SetFogSw(0);

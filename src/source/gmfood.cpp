@@ -126,7 +126,7 @@ ccGimFood::ccGimFood(ccEntry* ent)
 
     ccsc = lccsc = ent->ccsc;
 
-    clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
+    clump = lclump = new ccClump((ccClumpChunk*)GetChunk(lccsc, "CMP_trall"));
 
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);

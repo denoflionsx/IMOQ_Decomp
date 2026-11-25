@@ -536,7 +536,7 @@ ccMagicCircle::ccMagicCircle(ccEntry* ent)
 
     ccsc = ent->ccsc;
 
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmagcir0", 0));
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_xmagcir0"));
 
     clump->SetFogSw(0);
 

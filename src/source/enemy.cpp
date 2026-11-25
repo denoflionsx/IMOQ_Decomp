@@ -211,12 +211,6 @@ unsigned char ccEnemy::main()
     return 0;
 }
 
-typedef void (*ccNoteFunc)(ccAnmNote*);
-
-inline ccNoteFunc& NoteFunc(ccAnm* a)
-{
-    return a->funcNoteProcess;
-}
 
 void ccEnemy::initEnemyCCS(ccEntry* ent)
 {
@@ -226,7 +220,9 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anmTbl = ent->anm;
 
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+
+
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 
     ccEntryChangeCLUT(ent, clump);
 
@@ -236,13 +232,18 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, ent->anm[6]), 0);
 
-    NoteFunc(anm) = ccEnemyCheckNote;
+
+
+    anm->funcNoteProcess = ccEnemyCheckNote;
 
     bid = ccCheckMiddleBoss(eneId);
     if (bid >= 0) {
         ccsc2 = ent->ccsc2;
 
-        clump2 = new ccClump((ccClumpChunk*)ccsc2->GetChunkAdrsF("CMP_trall", 0));
+
+
+
+        clump2 = new ccClump((ccClumpChunk*)GetChunk(ccsc2, "CMP_trall"));
 
         anm2 = new ccAnm;
         anm2->ApplyClump(clump2, ccsc2);

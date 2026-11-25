@@ -352,7 +352,7 @@ void BIRD::Init(ccStream* ccs, char* name, int t)
 {
     type = t;
 
-    clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccs, name));
 
     step = 0.031415928f;
     rot = 3.1415927f;

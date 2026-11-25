@@ -164,16 +164,19 @@ void EVENTAREA02::ChangeBlock(int block)
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE02[i]);
         }
 
-        bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_1", 0));
+
+
+
+        bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2bg1_1"));
         bg[3]->SetFogSw(0);
 
-        bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2wa1_1", 0));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2wa1_1"));
         bg[2]->SetFogSw(0);
 
-        bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2cl1_1", 0));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2cl1_1"));
         bg[1]->SetFogSw(0);
 
-        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2cl2_1", 0));
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2cl2_1"));
         bg[0]->SetFogSw(0);
 
         lgtAnm = new ccAnm;
@@ -229,7 +232,10 @@ void EVENTAREA02::ChangeBlock(int block)
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE0202[i]);
         }
 
-        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_2", 0));
+
+
+
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2bg1_2"));
         bg[0]->SetFogSw(0);
 
         lgtAnm = new ccAnm;

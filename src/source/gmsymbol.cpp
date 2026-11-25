@@ -300,7 +300,7 @@ ccGimSymbol::ccGimSymbol(ccEntry* ent)
 
     ccsc = lccsc = ent->ccsc;
 
-    clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_xgsymbo0", 0));
+    clump = lclump = new ccClump((ccClumpChunk*)GetChunk(lccsc, "CMP_xgsymbo0"));
 
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);

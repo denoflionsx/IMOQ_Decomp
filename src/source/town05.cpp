@@ -145,7 +145,7 @@ ROOTTOWN05::ROOTTOWN05()
     cbg[1] = 0;
     cbg[2] = 0;
 
-    bg2[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr5bac1", 0));
+    bg2[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr5bac1"));
     bg2[0]->SetFogSw(0);
     bg2[1] = 0;
     bg2[2] = 0;
