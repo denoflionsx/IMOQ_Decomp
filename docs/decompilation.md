@@ -7775,6 +7775,23 @@ math, map sprite APIs and packet-submission order are preserved. The following
 UV and water helpers retain their prior source anchor. All 16 native functions
 remain exact, and only `.line` changes.
 
+`FOBJECT2::Draw` computes its recorded `x` and `y` locals as squared
+projected components, then takes `sqrt(x + y)`. This recovers both component
+rows with retail's multiply/load order; loading both coordinates before
+multiplication changes a register and scheduling. The clump hit-disable call
+shares its guard, the model alternative cuddles its preceding brace, and the
+model parameter setup uses the file's existing `SetDrawParam` inline, as the
+matched `FCOVER::Draw` does. These remove all nine extra rows. An explicit
+out-of-range return reproduces the branch row before the visible draw paths.
+The local `S` definition and grouped locals preserve their names, types,
+scopes and declaration order. All 39 real rows at lines 233–298, the full
+line table and function attributes now match retail exactly. Fade helpers,
+clump and animation APIs, scratchpad ownership, matrix setup and model draw
+remain intact. All 13 native functions match; raw changes are confined to
+`.debug`, `.rel.debug` and `.line`. Type-entry and full-definition order
+subsequences each lose one match, while their exact-position counts each gain
+one; variable-owned metrics, definitions and reference graphs remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

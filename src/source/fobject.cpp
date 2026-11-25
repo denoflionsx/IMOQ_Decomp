@@ -213,71 +213,72 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
     my = (int)(ypos / 600.0f);
 }
 
-#line 205
+#line 232
 void FOBJECT2::Draw()
-{
-    struct S {
+{   struct S {
         sceVu0FMATRIX local_world;
         ccDrawModelParam param;
-    };
-    float x;
-    float y;
-    float l;
-    sceVu0FVECTOR tmp;
-    S* s;
-
+    }; float x, y, l; sceVu0FVECTOR tmp; S* s;
     sceVu0CopyVector(tmp, wp);
     ccTransPosW2P(lp, tmp);
     ccTransPosP2W(tmp, lp);
+
     disp = 1;
-    l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
-    x = lp[0];
-    y = lp[1];
+
+
+
+    x = lp[0] * lp[0];
+    y = lp[1] * lp[1];
+    l = sqrt(x + y);
+
     if (l > 9600.0f) {
-        if (clump) {
-            clump->HitDisable();
+        if (clump) { clump->HitDisable(); }
+        disp = 0;
+        return;
+    }
+
+    pos[0] = tmp[0];
+    pos[1] = tmp[1];
+    pos[2] = tmp[2];
+    pos[3] = 1.0f;
+    rot[3] = 1.0f;
+
+    if (clump || anm) {
+
+        if (anm) {
+            anm->AnimateForward();
+            SetFade2(anm, l);
+            anm->SetMatrix_PosRotZYX(pos, rot);
+            anm->HitEnable();
+            anm->SetHitMatrix();
+            anm->Draw();
+        } else {
+            clump->SetTransparency(FadeValue2(l));
+            clump->SetMatrix_PosRotZYX(pos, rot);
+            clump->SetHitMatrix(clump);
+            clump->HitEnable();
+            clump->Draw();
         }
 
-        disp = 0;
-    }
-    else {
-        pos[0] = tmp[0];
-        pos[1] = tmp[1];
-        pos[2] = tmp[2];
-        pos[3] = 1.0f;
-        rot[3] = 1.0f;
-        if (clump || anm) {
-            if (anm) {
-                anm->AnimateForward();
-                SetFade2(anm, l);
-                anm->SetMatrix_PosRotZYX(pos, rot);
-                anm->HitEnable();
-                anm->SetHitMatrix();
-                anm->Draw();
-            }
-            else {
-                clump->SetTransparency(FadeValue2(l));
-                clump->SetMatrix_PosRotZYX(pos, rot);
-                clump->SetHitMatrix(clump);
-                clump->HitEnable();
-                clump->Draw();
-            }
-        }
-        else if (model) {
-            s = (S*)ccSpadAlloc(sizeof(S));
-            sceVu0UnitMatrix(s->local_world);
-            sceVu0TransMatrix(s->local_world, s->local_world, pos);
-            s->param.modifier = 0;
-            s->param.local_world = (float(*)[4][4])s->local_world;
-            s->param.layer = ccLayer::active;
-            s->param.view = s->param.layer->view;
-            s->param.env = ccDrawEnv::active;
-            s->param.transparency = 1.0f;
-            s->param.tex1 = *(ulong*)&s->param.env->tex1;
-            s->param.prim = 0x2C;
-            model->Draw(&s->param);
-            ccSys->spadAdrs = (upointer)s;
-        }
+    } else if (model) {
+
+
+
+
+
+        s = (S*)ccSpadAlloc(sizeof(S));
+
+
+        sceVu0UnitMatrix(s->local_world);
+        sceVu0TransMatrix(s->local_world, s->local_world, pos);
+
+
+        SetDrawParam(&s->param, s->local_world, 1.0f);
+
+
+        model->Draw(&s->param);
+
+        ccSys->spadAdrs = (upointer)s;
     }
 }
 
