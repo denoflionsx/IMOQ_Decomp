@@ -1690,56 +1690,82 @@ void ccBoss08_b::OnThinkDie()
     }
 }
 
-#line 2004
+#line 2183
 void ccBoss08_b::OnThinkMagic()
-{
-    sceVu0FVECTOR cp;
-    sceVu0FVECTOR vp;
-
+{ sceVu0FVECTOR cp; sceVu0FVECTOR vp;
     switch (actProccess) {
     case 0:
+
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             return;
         }
-
         CalcTargetInfo();
+
+
         EraseCmndTarget();
         LockPlayer(1);
+
+
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
+
+
+
+
         sceVu0CopyVector(vp, targetPos);
+
         GetOffsetPos(cp, targetPos, targetDirc, 1500.0f, 500.0f);
+
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
+
+
         actProccess++;
+
         break;
     case 1:
+
+
         if (actCount++ == 15) {
+
             ccItemSkillRequest(this, targetChar, 0xF4, 0);
+
             actCount = 0;
             actProccess++;
         }
+
         break;
     case 2:
+
+
         if (actCount++ == 150) {
             EndStageEffect(m_stageEff, 0x64000000, 15);
+
             actCount = 0;
             actProccess++;
         }
+
         break;
     case 3:
+
         if (actCount++ == 15) {
             UnlockPlayer();
             EntryCmndTarget();
+
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+
+
             bossCam->SetMode(6, 0.0f, 0, 0);
+
             ChangeNextPattern();
+
             actProccess++;
         }
         break;
     }
+
 }
 
 #line 2260

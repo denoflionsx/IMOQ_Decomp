@@ -7500,6 +7500,15 @@ movement/coordinate conversion order. Only `.line` changes in the raw
 object; type-order metrics and declaration mappings are unchanged. Replace
 the old draw-comment directive with 2567; element initialization stays at 2682.
 
+`ccBoss08_b::OnThinkMagic` keeps `cp` and `vp` on the opening-brace row,
+retaining their types and order. With recorded gaps, all 35 rows reproduce
+retail lines 2184–2258 byte for byte. Preserve target validation, skill
+request `0xF4`, postincremented frame tests, stage-effect transitions,
+event-layer switches, player/target locks and both camera modes. Only
+`.line` changes in the raw object; type-order metrics and declaration
+mappings are unchanged. Replace the old 2004 anchor with 2183; barrier setup
+stays at 2260.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
