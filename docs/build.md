@@ -133,7 +133,10 @@ matching load images. GNU-style `.map` files provide ROM offsets for the diff to
 ## Verifying a native layout shift
 
 Run the verifier from a checkout with a completed native build and the retail
-images in `iso`.
+images in `iso`. Mutation's retail ELF is stripped and keeps no relocation tables,
+so the verifier then takes the baseline link's relocations as the reference.
+The check covers relocated words only: a pointer that assembly data stores as a plain
+number does not move, so units still linked from assembly are not proven shiftable.
 
 ```sh
 python tools/verify_shift.py --delta 0x8000
