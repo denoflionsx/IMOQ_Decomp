@@ -897,43 +897,62 @@ void ccThStaffRollCtrl::_Fix()
 
 }
 
-#line 1010
+#line 1121
 void ccThStaffRollCtrl::_End()
 {
-    ccThStaffRollLine* line;
-    int tblNum;
-    float t;
-    float bgt;
-    int i;
-    ccMask* maskBG;
-
+    ccThStaffRollLine* line; int tblNum; float t, bgt; int i; ccMask* maskBG;
     tblNum = 19;
     t = m_transparency;
     bgt = m_bgTransparency;
+
     switch (m_proccess) {
     case 0:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         m_layer->SetFrame(0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
+
         if (m_count++ >= SR_BG_FIX_TIME) {
             m_ax -= 1.0f / SR_BG_FADEOUT_TIME;
             m_ay -= 1.0f / SR_BG_FADEOUT_TIME;
             if (m_ax < 0.0f) { m_ax = 0.0f; }
-
             if (m_ay < 0.0f) { m_ay = 0.0f; }
 
             t -= 1.0f / SR_BG_FADEOUT_TIME;
             if (t < 0.0f) {
+
                 ChangePage(m_pageIndex + 1);
                 return;
             }
-
             m_transparency = t;
+
             bgt -= 1.0f / SR_BG_FADEOUT_TIME;
             if (bgt < 0.0f) { bgt = 0.0f; }
-
             m_bgTransparency = bgt;
         }
         break;
     }
+
+
+
+
 
     line = m_lineTbl;
     while (tblNum--) {
@@ -949,6 +968,28 @@ void ccThStaffRollCtrl::_End()
         line++;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     maskBG = m_maskBG;
     maskBG->transp = m_bgTransparency;
     maskBG->SetTexPos(0, 0, 1);
@@ -957,6 +998,7 @@ void ccThStaffRollCtrl::_End()
     maskBG->SetPos(-256.0f, -192.0f);
     maskBG->MakePacket(0, 1);
     maskBG->SendPacket();
+
 }
 
 #line 1224
