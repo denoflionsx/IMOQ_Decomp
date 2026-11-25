@@ -95,7 +95,7 @@ static unsigned short particleThreadStrFlag;
 static unsigned short p2Num;
 
 float DEG2RAD(short d);
-int RAD2DEG(float r);
+short RAD2DEG(float r);
 int ccCheckCameraDeg(float* pos, short pdeg);
 
 static sceVu0FVECTOR oneVector = { 1.0f, 1.0f, 1.0f, 0.0f };
@@ -576,8 +576,7 @@ int ccParticleForceField::Calc(void* p)
             }
             tt[2] = 0.0f;
             p2->rotate[1] += param->rotate;
-            ss = RAD2DEG(atan2f(tt[1], tt[0]));
-            f1 = DEG2RAD(p2->rotate[1] + ss);
+            f1 = DEG2RAD(p2->rotate[1] + RAD2DEG(atan2f(tt[1], tt[0])));
             f2 = sqrtf(sceVu0InnerProduct(tt, tt));
             p2->offset[0] = tt[0] + f2 * cosf(f1);
             p2->offset[1] = tt[1] + f2 * sinf(f1);
@@ -741,7 +740,7 @@ int ccParticleForceField::Calc(void* p)
         if (param->force[0] < 0.0f) {
             if (p2->speed <= 0.0f) {
                 p2->speed = 0.0f;
-                *(u_long128*)p2->velocity = 0;
+                ZeroVector(p2->velocity);
                 return 1;
             }
         }
@@ -897,9 +896,15 @@ void* ccParticleGenerator::Generate()
 
     n = rand() >> 3;
 
-    if ((i = pTexMod) == -1) {
+
+    if (pTexMod == -1) {
         i = param->pTex;
     }
+    else {
+        i = pTexMod;
+    }
+
+
 
     pp->Setup(this, i, param->pPatRnd, distSW);
 
@@ -1604,7 +1609,7 @@ retry:
 
         pChar = new ccEff((ccEffChunk*)particleCcsAdrs[texture], 1);
 
-        static_cast<ccEff*>(pChar)->SetPrim(static_cast<ccEff*>(pChar)->GetPrim() & ~0x20U);
+        static_cast<ccEff*>(pChar)->SetPrim(static_cast<ccEff*>(pChar)->GetPrim() & ~(ulong)0x20);
 
         if (orgCLUT) {
             ((ccEff*)pChar)->tex.clutChunk = (ccClutChunk*)particleCcsAdrs[pTex];
