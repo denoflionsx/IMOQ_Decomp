@@ -24,6 +24,13 @@ MWCC_TOOLCHAINS = {
         'compiler_hash': '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8',
         'recomp': 'tools/toolchain/mwcps2-3.0.1-020123/recomp/mwccps2.exe',
     },
+    # Outbreak's game code: the March 2003 beta.
+    '3.0b38': {
+        'compiler': 'tools/toolchain/mwcps2-3.0b38-030307/mwccps2.exe',
+        'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b38-030307.tar.gz',
+        'archive_hash': 'db3d0606c77d4335d2ad884a1285a4bc3b9e68cdd6161dd46d6e2a2cd3313276',
+        'compiler_hash': 'acf1088553362dddef7eee2d269848b03208e29fd26caa441848e57b6299786a',
+    },
     '3.0': {
         'compiler': 'tools/toolchain/mwcps2-3.0-011126/mwccps2.exe',
         'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0-011126.tar.gz',
