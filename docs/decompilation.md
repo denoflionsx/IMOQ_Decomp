@@ -1147,7 +1147,14 @@ program relocation. MWLD discards it and its nine private labels while keeping
 the full microcode in `.vutext`. Both linked ELFs contain eight zero-valued
 `__start_.DVP.overlay..` symbols. Retail records four distinct filename hashes
 and the reconstruction records one. No relocation references these start symbols.
-The original filenames are unknown.
+The original filenames are unknown. The hash is `h = 2 * h + c` over the bytes of the
+name as given to the assembler, modulo 2^32 (`a` gives 97, `aa` 291, `abc` 683; our
+`src/system/ccInitDL.dsm` gives 910350099). All four retail hashes fit a `.dsm`
+suffix, but the hash collides so freely that a name chosen to fit would not be
+evidence of the original. Retail's counters and lines show a main file (rows at
+lines 10 and 31) that includes three others. The VU object's local symbols
+follow their names' hash order, so the overlay names also decide the positions
+of 32 other VU labels in the symbol table.
 
 The native linker merges the MIPS register usage masks from the EE objects.
 The kernel TLB exception handler uses `$k0`. Preserving the assembler's
@@ -11340,6 +11347,13 @@ Start or the configured cancel button skips the scene.
 color matrix. Declaring their 48-byte work area inside the function recovers
 all its relative line numbers. Both mipmap setters reproduce the complete
 retail tables, including their alternating source lines for bit-field writes.
+
+Writing an in-class function on one line, as retail's line tables show for the
+compiled accessors in `boss.h` and the other game headers, changes the heap
+layout behind the file type order: the type entries in retail order fell from
+9,770 to 9,561 (longest common subsequence per file) with those headers, while
+the 13 files in complete retail order stayed in order. Line tables are kept
+retail-shaped.
 
 ## The prefix header
 
