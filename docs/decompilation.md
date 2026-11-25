@@ -2890,6 +2890,19 @@ retail row addresses match, preserving target validation, messages, menu
 transitions and pause/resume APIs. Relative source-line spacing still differs.
 Only debug sections change and all other comparison metrics remain unchanged.
 
+`SetCharInfo` writes each item's ID, category and quantity sentinels directly
+in its three clearing loops. Removing the inferred `ClearItem` helper restores
+six missing rows. Each outer loop declares its `iln` local on the opening row;
+retail's next row starts the character lookup. With the recorded gaps and
+file-scope anchor, all 93 source rows at lines 523–673 and all 43 owned book
+line tables are byte-exact. All 43 native functions and their existing local
+attributes remain unchanged. The private-name block is regenerated with
+`tools/name_counter.py refresh`; the raw symbol table and all nondebug sections
+remain exact. Type-entry and full-definition subsequences each decrease by two,
+with seven fewer entries at their original indices; the variable-owned
+subsequence increases by one. Type definitions and reference graphs remain
+unchanged.
+
 `BOOK::PadControl01`, `PadControl02`, `PadControl06` and `PadControl07`
 join their second input branch to the preceding brace and keep the short
 wait-countdown action with its `else` branch. Each reproduces all sixteen

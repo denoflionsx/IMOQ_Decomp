@@ -2,23 +2,23 @@
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
 #pragma name_counter 900000
 #pragma name_counter 992 after 182
-#pragma name_counter 1587 after 521
-#pragma name_counter 1738 after 603
-#pragma name_counter 1831 after 682
-#pragma name_counter 1996 after 830
-#pragma name_counter 2130 after 931
-#pragma name_counter 2514 after 1220
-#pragma name_counter 2826 after 1454
-#pragma name_counter 2963 after 1572
-#pragma name_counter 900182 after 2759
-#pragma name_counter 4150 after 2805
-#pragma name_counter 900228 after 3120
-#pragma name_counter 4465 after 3121
-#pragma name_counter 4617 after 3254
-#pragma name_counter 5297 after 3844
-#pragma name_counter 900229 after 3884
-#pragma name_counter 5337 after 3893
-#pragma name_counter 5413 after 3953
+#pragma name_counter 1587 after 515
+#pragma name_counter 1738 after 597
+#pragma name_counter 1831 after 676
+#pragma name_counter 1996 after 824
+#pragma name_counter 2130 after 925
+#pragma name_counter 2514 after 1214
+#pragma name_counter 2826 after 1448
+#pragma name_counter 2963 after 1566
+#pragma name_counter 900182 after 2753
+#pragma name_counter 4150 after 2799
+#pragma name_counter 900228 after 3114
+#pragma name_counter 4465 after 3115
+#pragma name_counter 4617 after 3248
+#pragma name_counter 5297 after 3838
+#pragma name_counter 900229 after 3878
+#pragma name_counter 5337 after 3887
+#pragma name_counter 5413 after 3947
 #line 2
 #include "source/book.h"
 #include "source/desktop_flags.h"
@@ -407,13 +407,7 @@ static inline int IsNpcEntered(ccEntryCtrl* ctrl, int id)
     return 0;
 }
 
-static inline void ClearItem(ccItemList* item)
-{
-    item->id = -1;
-    item->category = -1;
-    item->num = -1;
-}
-
+#line 396
 static void SetEnemyInfo(ENEMYINFO* enemyinfo)
 {
     int i;
@@ -447,6 +441,7 @@ static ccItemList* GetTpcTradeList(int i)
 }
 
 // 17 party characters, 36 NPCs, 14 traders
+#line 522
 static void SetCharInfo(CHARINFO* charinfo)
 {
     ccSpcParam* spc;
@@ -455,11 +450,12 @@ static void SetCharInfo(CHARINFO* charinfo)
     int i;
     int j;
 
-    for (i = 1; i < 18; i++) {
-        int iln;
 
+    for (i = 1; i < 18; i++) { int iln;
         spc = ccGetCharParam(i);
+
         strcpy(charinfo->name, spc->base.name);
+
         charinfo->tradeNum = saveData->CheckTradeCount(4, i);
         if (charinfo->tradeNum == -1) {
             charinfo->tradeNum = 0;
@@ -467,38 +463,56 @@ static void SetCharInfo(CHARINFO* charinfo)
 
         if (charinfo->tradeNum > 9999) { charinfo->tradeNum = 9999;
         }
-
         charinfo->isOnline = IsSpcOnline(i);
+
         charinfo->isFriend = saveData->partyMemberFlag & (1 << i);
+
         if (charinfo->isFriend == 0 || charinfo->isFriend == -1) {
+
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
             strcpy(charinfo->name, hiddenName);
         }
 
+
         list = saveData->GetSpcTradeList(i - 1);
+
         iln = 0;
         for (j = 0; j < 16; j++) {
-            ClearItem(&charinfo->item[j]);
+            charinfo->item[j].id = -1;
+            charinfo->item[j].category = -1;
+            charinfo->item[j].num = -1;
             if (list[j].category >= 0 && list[j].id >= 0) {
                 memcpy(&charinfo->item[iln], &list[j], sizeof(ccItemList));
                 iln++;
             }
         }
 
+
+
         charinfo->partyTime = saveData->partyTime[i - 1] / 60;
+
         charinfo->present = saveData->spcPresent[i - 1];
+
+
         charinfo->friendship = spc->friendship;
+
+
+
+
         charinfo++;
     }
 
-    for (i = 0; i < 36; i++) {
-        int iln;
-
+    for (i = 0; i < 36; i++) { int iln;
         npc = ccGetNpcParam(i + 30);
+
         strcpy(charinfo->name, npc->base.name);
+
         charinfo->tradeNum = saveData->CheckTradeCount(8, i + 30);
+
+
         charinfo->isOnline = IsNpcOnline(i + 30);
+
         charinfo->isFriend = charinfo->tradeNum;
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
@@ -512,29 +526,39 @@ static void SetCharInfo(CHARINFO* charinfo)
         }
 
         list = saveData->GetNpcTradeList(i);
+
         iln = 0;
         for (j = 0; j < 16; j++) {
-            ClearItem(&charinfo->item[j]);
+            charinfo->item[j].id = -1;
+            charinfo->item[j].category = -1;
+            charinfo->item[j].num = -1;
             if (list[j].category >= 0 && list[j].id >= 0) {
                 memcpy(&charinfo->item[iln], &list[j], sizeof(ccItemList));
                 iln++;
             }
         }
 
+
         charinfo->partyTime = 0;
+
         charinfo->present = 0;
+
         charinfo->friendship = 0;
         charinfo++;
     }
 
-    for (i = 0; i < 14; i++) {
-        int iln;
-
+    for (i = 0; i < 14; i++) { int iln;
         npc = ccGetNpcParam(i + 66);
+
         strcpy(charinfo->name, npc->base.name);
+
         charinfo->tradeNum = saveData->CheckTradeCount(8, i + 66);
+
+
         charinfo->isOnline = IsNpcOnline(i + 66);
+
         charinfo->isFriend = charinfo->tradeNum;
+
         list = GetTpcTradeList(i);
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
@@ -546,9 +570,10 @@ static void SetCharInfo(CHARINFO* charinfo)
 
         if (charinfo->tradeNum > 9999) { charinfo->tradeNum = 9999;
         }
-
         for (j = 0; j < 16; j++) {
-            ClearItem(&charinfo->item[j]);
+            charinfo->item[j].id = -1;
+            charinfo->item[j].category = -1;
+            charinfo->item[j].num = -1;
         }
 
         iln = 0;
@@ -559,8 +584,12 @@ static void SetCharInfo(CHARINFO* charinfo)
             }
         }
 
+
+
         charinfo->partyTime = 0;
+
         charinfo->present = 0;
+
         charinfo->friendship = 0;
         charinfo++;
     }

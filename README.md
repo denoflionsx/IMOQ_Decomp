@@ -109,12 +109,12 @@ share a type reference, under the same comparison. Six files keep retail's 14
 unreferenced array types through locals of `DroppedArrays` stand-ins that the
 link removes. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,563 of 50,846 type entries
+references between entries. Across the 213 files, 9,561 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,535 of
-50,846 in order, with 1,553 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,533 of
+50,846 in order, with 1,546 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,138 of
+When each type is identified by the file variables that refer to it, 2,139 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,062 retail
@@ -209,14 +209,14 @@ inside the note-selection helper remain missing. `calcVel` reproduces all fourte
 retained rows and has no extra rows; its attenuation subtraction row remains missing.
 Fifty-two of the unit's 55 owned line tables are byte-exact.
 
-All row addresses agree in 4,194 of 4,397 line tables. Of those, 4,183 also
-reproduce every column and the spacing between source lines, and 4,179 match
+All row addresses agree in 4,195 of 4,397 line tables. Of those, 4,184 also
+reproduce every column and the spacing between source lines, and 4,180 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
 nested `if` blocks and separate assignments. Four tables differ only in their absolute source lines, and eleven more in
-line spacing. The other 203 lack 1,036 retail rows and have 63 extra rows.
+line spacing. The other 202 lack 1,030 retail rows and have 63 extra rows.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,
@@ -242,6 +242,10 @@ epilogue row at `+0x344`.
 rows; the frame-15 comparison row at `+0x878` remains missing.
 `ccPGuso::evoActChibi2` reproduces all 33 source-line/column pairs; one frame-test
 row starts at `+0x1E0` instead of retail's `+0x1E8`.
+All 43 owned `book.cpp` line tables now match retail byte for byte, including
+all 93 source rows in `SetCharInfo`. All 43 native functions remain exact;
+the existing `Disp03` and `Disp04` local-register differences remain.
+
 All eight Ryu Book displays reproduce every retail row address and column in
 order, covering 1,033 rows.
 All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
