@@ -451,9 +451,9 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             break;
         case 12: {
             int i;
-            ccSpcParam* spc;
             ccBattleAbility* bta;
             ccAttribute* atr;
+            ccSpcParam* spc;
             int sn;
             int un;
 
