@@ -71,6 +71,7 @@ public:
     /* 0x295E0 */ sceVu0FVECTOR QuakeVector;
     /* 0x295F0 */ int timeMode;
     /* 0x295F4 */ int BeamCount;
+    /* 0x295F8 */ unsigned char CinemaFlg;
     /* 0x29600 */ sceVu0FVECTOR SPoint;
     /* 0x29610 */ kyviaCore* SlaveCore;
     /* 0x29620 */ ENTRYAFTERIMAGE_T t;
@@ -169,6 +170,7 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
 
     AFcou = 0;
     AFtiming = 2;
+    CinemaFlg = 0;
 
     actAnmTbl = Kyvia01AnmTbl;
 
@@ -203,7 +205,6 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
 
     DiscAnm = ((EVENTAREAB8*)worldman->eventmap)->discAnm;
     coord = (ccCoord*)DiscAnm->GetSubstAdrsF("OBJ_dummy2_4", 0);
-#pragma stale_hascall(0, 0, 0, 1)
 
     InitBossCamera(450.0f, 1050.0f);
     CamRotX = 0.26f;
@@ -335,7 +336,6 @@ void ccBossKyvia01::Action()
             }
             break;
         case 50:
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
             if (anmStatus) {
                 bossCam->Xrot = CamRotX;
                 ChangeAction(0, 0, 4);
@@ -404,6 +404,9 @@ void ccBossKyvia01::Action()
 
         switch (actProccess) {
         case 0:
+            if (_g_bossEffManager) {
+                _g_bossEffManager->OnCinemaMode(-1);
+            }
             LockPlayer(0);
             actProccess++;
             sceVu0CopyVector(DedDmgVec, pos);
@@ -473,6 +476,9 @@ void ccBossKyvia01::Action()
 
             OnExit();
             UnlockPlayer();
+            if (_g_bossEffManager) {
+                _g_bossEffManager->OffCinemaMode();
+            }
             break;
         }
 
@@ -607,6 +613,26 @@ void ccBossKyvia01::Main()
         centerDist = ccGetDist(posP, centerPosP);
         centerDirc = ccGetDirc(posP, centerPosP);
 
+
+        if (stop) {
+            stopCount++;
+            if (stopCount > 60) {
+                stopCount = 0;
+                stop = 0;
+            }
+            moveSpd = 0.0f;
+        } else {
+            stopCount = 0;
+        }
+
+
+        Think();
+
+        Action();
+
+
+        Move();
+
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
@@ -628,27 +654,15 @@ void ccBossKyvia01::Main()
         else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
             ccMenu->forbid = 0;
             ccMenu->forbidChatExcept = 0;
-            bReserveForbidMenu = 0;
-            bReserveForbidChatExcept = 0;
-        }
-
-        if (stop) {
-            stopCount++;
-            if (stopCount > 60) {
-                stopCount = 0;
-                stop = 0;
+            bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
+            if (CinemaFlg) {
+                if (_g_bossEffManager) {
+                    _g_bossEffManager->OffCinemaMode();
+                }
+                CinemaFlg = 0;
             }
-            moveSpd = 0.0f;
-        }
-        else {
-            stopCount = 0;
         }
 
-        Think();
-
-        Action();
-
-        Move();
 
         if (bossCam && bossCamSW) {
             bossCam->CamMain();
@@ -710,17 +724,26 @@ void ccBossKyvia01::SwitchActionPattern()
 
     if (SlaveCore->kAtkFlg == 2) {
         if (!SlaveCore->CoreState) {
+            CinemaFlg = 1;
             switch (AtkPatMode) {
             case 1:
+                if (_g_bossEffManager) {
+                    _g_bossEffManager->OnCinemaMode(0x21);
+                }
                 ChangeAction(3, 0, 4);
                 AtkPatMode++;
                 break;
             case 2:
+                if (_g_bossEffManager) {
+                    _g_bossEffManager->OnCinemaMode(0x20);
+                }
                 ChangeAction(4, 0, 4);
                 AtkPatMode++;
-
                 break;
             case 3:
+                if (_g_bossEffManager) {
+                    _g_bossEffManager->OnCinemaMode(0x22);
+                }
                 ChangeAction(5, 0, 4);
                 AtkPatMode = 1;
                 break;
@@ -762,14 +785,9 @@ void ccBossKyvia01::SwitchDeadCheck()
 void ccBossKyvia01::CheckDiscMove()
 {
     int flg;
-    sceVu0FVECTOR tempDiscPos;
-    sceVu0FMATRIX offMat;
-    sceVu0FVECTOR offSet;
-    sceVu0FVECTOR offSet2;
-    sceVu0FVECTOR offPos;
-    float rotZZ;
-    coord->GetWorldPos(tempDiscPos);
-    sceVu0AddVector(DiscPos, tempDiscPos, pos);
+    sceVu0FMATRIX offMat; sceVu0FVECTOR offSet; sceVu0FVECTOR offSet2;
+    sceVu0FVECTOR offPos; float rotZZ;
+    sceVu0CopyVector(DiscPos, ((EVENTAREAB8*)worldman->eventmap)->discPrevPos);
 
     if (StFlg == 1) {
         flg = ((EVENTAREAB8*)worldman->eventmap)->IsMove();
@@ -1399,32 +1417,26 @@ void ccBossKyvia01::MegidFlame()
         }
         break;
     case 3:
+        if (ccMenu->CheckMenuType() == -1) {
+            ccMenu->RequestStreamMenu(0x30, 0);
+            if (bossCam) {
+                bossCam->SetMode(5, 0.0f, 0, 0);
+                sceVu0CopyVector(LOffset, pos);
+                LOffset[1] -= 350.0f;
+                LOffset[2] += 650.0f;
+                ClearVector(Atk_vec);
+                sceVu0UnitMatrix(Atk_mat);
+                Atk_vec[1] = -2600.0f;
+                sceVu0RotMatrixZ(Atk_mat, Atk_mat, ccRandF(0.4f));
+                sceVu0RotMatrixX(Atk_mat, Atk_mat, 0.2f);
+                sceVu0ApplyMatrix(vec, Atk_mat, Atk_vec);
+                sceVu0AddVector(vec, vec, LOffset);
+                vec[3] = 1.0f;
+                bossCam->SetFreeCamPosView(vec, LOffset);
+            }
 
-        ccMenu->RequestStreamMenu(0x30, 0);
-        if (bossCam) {
-            bossCam->SetMode(5, 0.0f, 0, 0);
-
-            sceVu0CopyVector(LOffset, pos);
-            LOffset[1] -= 350.0f;
-            LOffset[2] += 650.0f;
-
-            ClearVector(Atk_vec);
-            sceVu0UnitMatrix(Atk_mat);
-
-            Atk_vec[1] = -2600.0f;
-
-            sceVu0RotMatrixZ(Atk_mat, Atk_mat, ccRandF(0.4f));
-            sceVu0RotMatrixX(Atk_mat, Atk_mat, 0.2f);
-
-            sceVu0ApplyMatrix(vec, Atk_mat, Atk_vec);
-
-            sceVu0AddVector(vec, vec, LOffset);
-
-            vec[3] = 1.0f;
-
-            bossCam->SetFreeCamPosView(vec, LOffset);
+            actProccess++;
         }
-        actProccess++;
         break;
     case 4:
 
