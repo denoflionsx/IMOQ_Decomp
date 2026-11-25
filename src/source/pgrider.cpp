@@ -204,6 +204,7 @@ static void ccThPuccigusoDelete(void*)
     }
 }
 
+#line 196
 void ccPuccigusoStart(int num)
 {
     ccTscb* fTscb;
@@ -212,37 +213,78 @@ void ccPuccigusoStart(int num)
     int fd;
     ccFileList pcgsFileList;
 
-    if (game->area == 1 && !pgR) {
-        ccMenu->forbid = 1;
-        SetPanelStatus(ccMenu, 3);
-        pgRideFlag = 1;
-        pgR = 1;
-        pgDIN = 0;
-        camTypeLock = 1;
-        ccPgBgmInit();
-        fd = FadeScreen(10, 0, 0x80000000);
-        while (scFadeDef->CheckFade(fd)) { ccBreathThread(1); }
+    if (game->area == 1) {
 
-        ccSpcSleep();
-        for (i = 0; i < 5; i++) {
-            sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
-            if (sp && sp->partyFlag == 1) {
-                sp->bodyHit.HitDisable();
-                sp->ClearConditionEffect();
-            } }
 
-        pcgsFileList.category = 11;
-        pcgsFileList.name = puccigusoCharTbl[num];
-        ccLoadFLAddOne(&pcgsFileList);
-        fTscb = ccStartThread(ccThPucciguso, 0x31, 0x800);
-        fTscb->param[0] = num;
-        scFadeDef->ContinueFade(fd, 15, 0);
-        while (scFadeDef->CheckFade(fd)) { ccBreathThread(1); }
+        if (!pgR) {
 
-        scFadeDef->DeleteFade(fd);
-        camTypeLock = 0;
-        ccBgmPlay(0);
-    }
+
+
+            ccMenu->forbid = 1;
+            SetPanelStatus(ccMenu, 3);
+
+
+            pgRideFlag = 1;
+            pgR = 1;
+            pgDIN = 0;
+
+
+            camTypeLock = 1;
+
+
+
+
+
+            ccPgBgmInit();
+
+
+            fd = FadeScreen(10, 0, 0x80000000);
+            while (scFadeDef->CheckFade(fd)) { ccBreathThread(1); }
+
+
+            ccSpcSleep();
+
+
+            for (i = 0; i < 5; i++) {
+
+
+                sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
+                if (sp) {
+
+
+                    if (sp->partyFlag == 1) {
+
+
+                        sp->bodyHit.HitDisable();
+
+
+                        sp->ClearConditionEffect();
+
+
+
+
+                    } } }
+
+
+
+            pcgsFileList.category = 11;
+            pcgsFileList.name = puccigusoCharTbl[num];
+            ccLoadFLAddOne(&pcgsFileList);
+
+
+            fTscb = ccStartThread(ccThPucciguso, 0x31, 0x800);
+            fTscb->param[0] = num;
+
+
+            scFadeDef->ContinueFade(fd, 15, 0);
+            while (scFadeDef->CheckFade(fd)) { ccBreathThread(1); }
+            scFadeDef->DeleteFade(fd);
+
+
+            camTypeLock = 0;
+
+            ccBgmPlay(0);
+        } }
 }
 
 #line 279
@@ -710,9 +752,10 @@ int ccPucciguso::ControlMove()
         }
     }
 
-    if (checkCameraType() != 1 && pow) {
-        dirc[2] = DEG2RAD(deg);
-    }
+    if (checkCameraType() != 1) {
+        if (pow) {
+            dirc[2] = DEG2RAD(deg);
+        } }
 
     return 1;
 }

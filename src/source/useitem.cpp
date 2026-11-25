@@ -816,11 +816,12 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 ccSeOn(0x60);
                 dneFlag = 1;
                 ccDisableThEvent();
-                if (cp == plw.pw && plw.pw->CheckControlMode() == 0) {
-                    plw.pw->ManualModeAI(1);
-                    ccAISysMsgSend(6, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 1);
-                    ccAISysMsgSend(7, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 50);
-                }
+                if (cp == plw.pw) {
+                    if (plw.pw->CheckControlMode() == 0) {
+                        plw.pw->ManualModeAI(1);
+                        ccAISysMsgSend(6, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 1);
+                        ccAISysMsgSend(7, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 50);
+                    } }
 
                 for (i = 0; i < 3; i++) {
                     ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i); if (ch) {

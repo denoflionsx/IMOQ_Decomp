@@ -8606,7 +8606,8 @@ void ccEffect::MainStr()
         float SY_S = 0.4f; float SY_E = 2.0f;
         int fadeOutTime = 8;
 
-        scale[2] = scale[0] = SXZ_S + cnt * ((SXZ_E - SXZ_S) / lifeTime);
+        scale[0] = SXZ_S + cnt * ((SXZ_E - SXZ_S) / lifeTime);
+        scale[2] = scale[0];
         scale[1] = SY_S + cnt * ((SY_E - SY_S) / lifeTime);
         FadeOut(fadeOutTime, lifeTime);
         break;

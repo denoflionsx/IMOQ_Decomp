@@ -793,20 +793,21 @@ void ccFallElement::Main()
         {
             int DAMAGE[4] = { 0, 10, 20, 30 };
 
-            if (m_attr != 0x8 && (count == DAMAGE[0] + 5 || count == DAMAGE[1] + 5 || count == DAMAGE[2] + 5 || count == DAMAGE[3] + 5)) {
-                if (ccSkillEntryCheck(m_skillPtr)) {
-                    ccChar* creator;
-                    sceVu0FVECTOR tPos;
-                    int tType;
-                    int ID;
+            if (m_attr != 0x8) {
+                if (count == DAMAGE[0] + 5 || count == DAMAGE[1] + 5 || count == DAMAGE[2] + 5 || count == DAMAGE[3] + 5) {
+                    if (ccSkillEntryCheck(m_skillPtr)) {
+                        ccChar* creator;
+                        sceVu0FVECTOR tPos;
+                        int tType;
+                        int ID;
 
-                    creator = m_skillPtr->GetCreator();
-                    sceVu0CopyVector(tPos, m_skillPtr->tPos);
-                    tType = m_skillPtr->tType;
-                    ID = m_skillPtr->ID;
-                    ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
-                }
-            }
+                        creator = m_skillPtr->GetCreator();
+                        sceVu0CopyVector(tPos, m_skillPtr->tPos);
+                        tType = m_skillPtr->tType;
+                        ID = m_skillPtr->ID;
+                        ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
+                    }
+                } }
         }
 
         if (allEnd) {
@@ -2264,12 +2265,9 @@ void ccIceUpheavalMngrElement::Main()
 void ccIceUpheavalMngrElement::_Level3()
 {
     ELEMENT_T* elements = m_elements;
-    ccEffectElement* elm;
-    int fadeEnd;
-    int scaleEnd;
+    ccEffectElement* elm; int fadeEnd; int scaleEnd;
     int allEnd = fadeEnd = 1;
     int i;
-
     for (i = 0; i < 128; i++) {
         if (elements[i].status) {
             elm = elements[i].elm;
@@ -2278,9 +2276,9 @@ void ccIceUpheavalMngrElement::_Level3()
             scaleEnd = elm->AnimateScale();
             if (!fadeEnd || !scaleEnd) {
                 allEnd = 0;
-            }
-        }
+            } }
     }
+
 
     switch (m_proccess) {
     case 0:
@@ -2290,39 +2288,70 @@ void ccIceUpheavalMngrElement::_Level3()
         }
         break;
     case 1: {
+
+
         int GENERATE[4] = { 8, 16, 24, 32 };
         int DAMAGE[2] = { 12, 24 };
         int count = m_count++;
 
         if (count == GENERATE[0] || count == GENERATE[1] || count == GENERATE[2] || count == GENERATE[3]) {
+
+
+
+
             if (_Entry(32, 11) == -1) {
                 m_proccess++;
                 m_count = 0;
             }
 
+
+
             ccSeOn3DNote(0x38, m_tPos, 0x43);
+
+
             if (checkCameraShakeRange(m_tPos)) {
+
                 cameraShake(2, 2, 10, 2);
             }
+
 
             ccMenu->menuNoiz->SetNoizBs(20);
         }
 
-        if ((count == DAMAGE[0] || count == DAMAGE[1]) && ccSkillEntryCheck(m_skillPtr)) {
-            SkillDamage(m_skillPtr);
-        }
+
+        if (count == DAMAGE[0] || count == DAMAGE[1]) {
+
+
+            if (ccSkillEntryCheck(m_skillPtr)) {
+
+
+                SkillDamage(m_skillPtr);
+            } }
+
+
+
+
+
         break;
     }
     case 2:
         if (allEnd && m_count++ == 30) {
+
+
             ccSeOn3DNote(0x42, m_tPos, 0x30); ccSeOn3D(0x23, m_tPos);
+
             if (checkCameraShakeRange(m_tPos)) {
+
                 cameraShake(2, 2, 30, 0);
             }
 
             if (ccSkillEntryCheck(m_skillPtr)) {
+
+
                 SkillDamage(m_skillPtr);
             }
+
+
 
             Delete();
         }
@@ -4142,9 +4171,10 @@ void ccDarkSummonsElement::Main()
             EntryBat();
         }
 
-        if (m_batShockSE && m_count - m_proccess == 60) {
-            m_batShockSE = 0;
-        }
+        if (m_batShockSE) {
+            if (m_count - m_proccess == 60) {
+                m_batShockSE = 0;
+            } }
 
         m_count++;
         break;
@@ -5564,9 +5594,10 @@ void ccDarkHandElement::Draw()
         }
         break;
     case 1:
-        if (cnt > WAIT && AnimateFade()) {
-            m_delFlag = 1;
-        }
+        if (cnt > WAIT) {
+            if (AnimateFade()) {
+                m_delFlag = 1;
+            } }
         break;
     }
 }
@@ -6125,8 +6156,11 @@ void ccRingElement::SetModel(int Mode)
     switch (Mode) {
     case 0x20:
     case 0xA1:
+
+
         CMPSTR = "CMP_x030";
-        CLUTSTR = CLUT = "CLT_x030";
+        CLUT = "CLT_x030";
+        CLUTSTR = "CLT_x030";
         break;
     case 0xA2:
         CMPSTR = "CMP_x030";
@@ -6160,8 +6194,10 @@ void ccRingElement::SetModel(int Mode)
         break;
     case 0x21:
     case 0xA8:
+
         CMPSTR = "CMP_x031";
-        CLUTSTR = CLUT = "CLT_x031";
+        CLUT = "CLT_x031";
+        CLUTSTR = "CLT_x031";
         break;
     case 0xA9:
         CMPSTR = "CMP_x031";
@@ -6194,114 +6230,147 @@ void ccRingElement::SetModel(int Mode)
         CLUTSTR = "CLT_x031c6";
         break;
     case 0x22:
+
+
         CMPSTR = "CMP_x032";
         break;
     case 0x23:
     case 0xAF:
+
         CMPSTR = "CMP_x033";
-        CLUTSTR = CLUT = "CLT_x033";
+        CLUT = "CLT_x033";
+        CLUTSTR = "CLT_x033";
         break;
     case 0xB0:
+
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c1";
         break;
     case 0xB1:
+
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c2";
         break;
     case 0xB2:
+
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c3";
         break;
     case 0xB3:
+
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c4";
         break;
     case 0xB4:
+
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c5";
         break;
     case 0xB5:
+
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c6";
         break;
     case 0x2A:
     case 0xBE:
+
         CMPSTR = "CMP_x037";
-        CLUTSTR = CLUT = "CLT_x037";
+        CLUT = "CLT_x037";
+        CLUTSTR = "CLT_x037";
         break;
     case 0xBF:
+
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c1";
         break;
     case 0xC0:
+
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c2";
         break;
     case 0xC1:
+
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c3";
         break;
     case 0xC2:
+
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c4";
         break;
     case 0xC3:
+
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c5";
         break;
     case 0xC4:
+
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c6";
         break;
     case 0x2B:
     case 0xC5:
+
         CMPSTR = "CMP_x038";
-        CLUTSTR = CLUT = "CLT_x003";
+        CLUT = "CLT_x003";
+        CLUTSTR = "CLT_x003";
         break;
     case 0xC6:
+
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c1";
         break;
     case 0xC7:
+
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c2";
+
         break;
     case 0xC8:
+
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c3";
+
         break;
     case 0xC9:
+
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c4";
+
         break;
     case 0xCA:
+
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c5";
+
         break;
     case 0xCB:
+
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c6";
         break;
     }
+
+
+
 }
 
 #line 8975
@@ -6565,9 +6634,10 @@ void ccSoilUpheavalElement::Draw()
         }
         break;
     case 1:
-        if (cnt > WAIT && AnimateFade()) {
-            m_delFlag = 1;
-        }
+        if (cnt > WAIT) {
+            if (AnimateFade()) {
+                m_delFlag = 1;
+            } }
         break;
     }
 }
@@ -6648,9 +6718,10 @@ void ccTreeUpheavalElement::Draw()
         }
         break;
     case 1:
-        if (cnt > WAIT && AnimateFade()) {
-            m_delFlag = 1;
-        }
+        if (cnt > WAIT) {
+            if (AnimateFade()) {
+                m_delFlag = 1;
+            } }
         break;
     }
 }
@@ -7243,23 +7314,31 @@ void ccTornadeElement::_Level3()
         m_delFlag = 1;
     }
 
-    if (count == BLUR && checkCameraShakeRange(m_tPos)) {
-        ccMenu->menuNoiz->SetNoizBs(20); cameraShake(2, 2, 20, 2);
-    }
+    if (count == BLUR) {
+        if (checkCameraShakeRange(m_tPos)) {
+            ccMenu->menuNoiz->SetNoizBs(20); cameraShake(2, 2, 20, 2);
+        } }
 }
 
+#line 10256
 // _Level3 with four columns; only the last spawns smoke
 void ccTornadeElement::_Level4()
 {
+
+
+
     int START_1[4] = { 20, 25, 30, 35 };
     int START_2[4] = { 30, 35, 40, 45 };
     int BLUR = START_2[0] + 10;
+
     int TC1 = START_2[3] + 5; int TC2 = TC1 + 5; int TC3 = TC2 + 5;
     int TC4 = TC3 + 5; int TC5 = TC4 + 5; int TC6 = TC5 + 5;
     int TC7 = TC6 + 5; int TC8 = TC7 + 5; int TC9 = TC8 + 5;
+
+
+
     int count = m_count++;
-    sceVu0FVECTOR tPos;
-    sceVu0FVECTOR tPosP;
+    sceVu0FVECTOR tPos; sceVu0FVECTOR tPosP;
     int index = -1;
     ccChar* target = 0; ccChar* creator = 0;
 
@@ -7268,30 +7347,38 @@ void ccTornadeElement::_Level4()
         creator = m_skillPtr->GetCreator();
     }
 
+
+
     sceVu0CopyVector(tPos, m_tPos);
     ccTransPosW2P(tPosP, tPos);
+
     if (count == START_1[0]) { index = 0; }
     else if (count == START_1[1]) { index = 1; }
     else if (count == START_1[2]) { index = 2; }
     else if (count == START_1[3]) { index = 3;
     }
-
     if (index == 3) {
         sceVu0FVECTOR p;
 
         EntrySmoke(index, m_skillPtr->param, 3);
+
+
         sceVu0AddVector(p, tPos, m_offsets[m_index]);
         effSummonRingElement(p, m_dirc, 0xC3);
     }
 
+
+
+
     index = -1;
+
     if (count == START_2[0]) { index = 0; }
     else if (count == START_2[1]) { index = 1; }
     else if (count == START_2[2]) { index = 2; }
     else if (count == START_2[3]) { index = 3;
     }
-
     if (index >= 0) {
+
         int level = 2;
         int sndcode[4] = { 0x3A, 0x3B, 0x3C, 0x3D };
         sceVu0FVECTOR p;
@@ -7302,28 +7389,46 @@ void ccTornadeElement::_Level4()
         ccTransPosW2P(p, m_tPos);
         sceVu0AddVector(p, p, m_offsets[m_index]);
         ccTransPosP2W(p, p);
+
+
         ccSeOn3D(sndcode[level - 1], p);
+
+
+
         EntryRings(m_index++, m_skillPtr->param, level);
     }
 
     if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
+
+
+
+
         if (ccSkillEntryCheck(m_skillPtr)) {
+
             if (target && ccCheckTarget(target)) {
+
                 ccSkillDamage(creator, target, m_skillPtr);
-            }
-            else {
+
+            } else {
                 SkillDamage(creator, m_skillPtr);
             }
         }
     }
+
     else if (count > TC9) {
         m_delFlag = 1;
     }
 
-    if (count == BLUR && checkCameraShakeRange(m_tPos)) {
-        ccMenu->menuNoiz->SetNoizBs(20);
-        cameraShake(0, 2, 20, 2);
-    }
+    if (count == BLUR) {
+        if (checkCameraShakeRange(m_tPos)) {
+
+
+            ccMenu->menuNoiz->SetNoizBs(20);
+
+
+            cameraShake(0, 2, 20, 2);
+        } }
+
 }
 
 #line 10366

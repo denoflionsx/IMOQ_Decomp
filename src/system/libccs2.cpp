@@ -2192,79 +2192,126 @@ void ccStream::Decode_Eff()
 
 }
 
+#line 2972
 void ccStream::Decode_Hit()
 {
-    CCSTRM_HIT s[1];
-
-    class H {
-    public:
-        sceVu0FVECTOR v[3];
-        float xmin;
-        float ymin;
-        float zmin;
-        unsigned int color;
-        float xmax;
-        float ymax;
-        float zmax;
-    } h[1];
-    unsigned int vertexNum;
-    ccHitChunk* chunk;
-    HIT_MODEL* hitModel;
-    HIT_OBJECT* hitObject;
-    HIT_POLYGON* hitPolygon;
-    int i;
-    ccChunkIndex* index;
-    ccChunkIndex* modelIndex;
-
+    CCSTRM_HIT s[1]; class H { public:
+        sceVu0FVECTOR v[3]; float xmin; float ymin;
+        float zmin; unsigned int color;
+        float xmax; float ymax; float zmax;
+    } h[1]; unsigned int vertexNum;
+    ccHitChunk* chunk; HIT_MODEL* hitModel;
+    HIT_OBJECT* hitObject; HIT_POLYGON* hitPolygon;
+    int i; ccChunkIndex* index; ccChunkIndex* modelIndex;
     readBuff->ReadStruct(s, sizeof(s));
     index = GetChunkIndex(s->myID);
     modelIndex = GetChunkIndex(s->parentID);
+
+
+
+
+
+
+
+
     if (s->hmatNum) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         chunk = static_cast<ccHitChunk*>(ccMalloc(sizeof(ccHitChunk)));
+
+
+
         chunk->next = hitChunkRoot;
         hitChunkRoot = chunk;
+
+
         chunk->index = index;
         chunk->modelIndex = modelIndex;
+
+
         index->ccstag = 0xB00;
         index->chunk = chunk;
-        h->v[2][3] = h->v[1][3] = h->v[0][3] = 0.0f;
+
+
+        h->v[0][3] = 0.0f;
+        h->v[1][3] = 0.0f;
+        h->v[2][3] = 0.0f;
         h->xmin = h->ymin = h->zmin = 16777216.0f;
+
+
         h->xmax = h->ymax = h->zmax = -16777216.0f;
+
+
         s->totalVertexNum /= 3;
+
+
+
+
+
+
+
         hitModel = static_cast<HIT_MODEL*>(ccMalloc(sizeof(HIT_MODEL) + sizeof(HIT_OBJECT) + s->totalVertexNum * sizeof(HIT_POLYGON)));
         hitObject = reinterpret_cast<HIT_OBJECT*>(hitModel + 1);
         hitPolygon = reinterpret_cast<HIT_POLYGON*>(hitObject + 1);
+
+
+
+
+
+
+
         for (i = 0; i < s->hmatNum; i++) {
+
             vertexNum = readBuff->ReadU32();
             h->color = readBuff->ReadU32();
             vertexNum /= 3;
+
+
+
+
+
+
+
+
             for (int j = 0; j < vertexNum; j++) {
                 h->v[0][0] = readBuff->ReadFloat();
                 h->v[0][1] = readBuff->ReadFloat();
                 h->v[0][2] = readBuff->ReadFloat();
                 h->v[1][0] = readBuff->ReadFloat();
+
                 h->v[1][1] = readBuff->ReadFloat();
                 h->v[1][2] = readBuff->ReadFloat();
                 h->v[2][0] = readBuff->ReadFloat();
                 h->v[2][1] = readBuff->ReadFloat();
                 h->v[2][2] = readBuff->ReadFloat();
+
+
                 ccSetHitData(&hitPolygon[j], h->v, 3, h->color);
-                if (!(h->xmin <= hitPolygon[j].xmin)) { h->xmin = hitPolygon[j].xmin;
-                }
 
-                if (!(h->ymin <= hitPolygon[j].ymin)) { h->ymin = hitPolygon[j].ymin;
-                }
 
+                if (!(h->xmin <= hitPolygon[j].xmin)) { h->xmin = hitPolygon[j].xmin; }
+                if (!(h->ymin <= hitPolygon[j].ymin)) { h->ymin = hitPolygon[j].ymin; }
                 if (!(h->zmin <= hitPolygon[j].zmin)) { h->zmin = hitPolygon[j].zmin;
-                }
-
-                if (h->xmax < hitPolygon[j].xmax) { h->xmax = hitPolygon[j].xmax; }
-
+                } if (h->xmax < hitPolygon[j].xmax) { h->xmax = hitPolygon[j].xmax; }
                 if (h->ymax < hitPolygon[j].ymax) { h->ymax = hitPolygon[j].ymax; }
-
                 if (h->zmax < hitPolygon[j].zmax) { h->zmax = hitPolygon[j].zmax; }
             }
 
+
             for (int j = 0; j < vertexNum; j++) {
                 h->v[0][0] = readBuff->ReadFloat();
                 h->v[0][1] = readBuff->ReadFloat();
@@ -2276,11 +2323,11 @@ void ccStream::Decode_Hit()
                 h->v[2][1] = readBuff->ReadFloat();
                 h->v[2][2] = readBuff->ReadFloat();
             }
-
             hitPolygon += vertexNum;
         }
-
         chunk->hitModel = hitModel;
+
+
         hitObject->xmin = h->xmin;
         hitObject->ymin = h->ymin;
         hitObject->zmin = h->zmin;
@@ -2289,6 +2336,8 @@ void ccStream::Decode_Hit()
         hitObject->ymax = h->ymax;
         hitObject->zmax = h->zmax;
         hitObject->polygonNum = s->totalVertexNum;
+
+
         hitModel->xmin = h->xmin;
         hitModel->ymin = h->ymin;
         hitModel->zmin = h->zmin;
@@ -2298,6 +2347,7 @@ void ccStream::Decode_Hit()
         hitModel->zmax = h->zmax;
         hitModel->objectNum = 1;
     }
+
 }
 
 #line 3133

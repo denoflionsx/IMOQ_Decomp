@@ -824,15 +824,16 @@ void Desktop_control::DrawBack()
             }
         }
 
-        if (infoFlg < 200 && NewMail == 1) {
-            if (alpha < 128) {
-                alpha += 5;
-                if (alpha >= 128) { alpha = 128;
-                }
+        if (infoFlg < 200) {
+            if (NewMail == 1) {
+                if (alpha < 128) {
+                    alpha += 5;
+                    if (alpha >= 128) { alpha = 128;
+                    }
 
-                Mailer->SetA(Mailer->InfoKanji, alpha);
-            }
-        }
+                    Mailer->SetA(Mailer->InfoKanji, alpha);
+                }
+            } }
 
         infoFlg = Mailer->InfoWindow();
     }

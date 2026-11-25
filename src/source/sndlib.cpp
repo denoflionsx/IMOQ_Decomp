@@ -1398,15 +1398,27 @@ static void ccSndStreamBGM(int)
 
 }
 
+#line 1863
 void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
 {
     int sflag = sdata->size;
     int i;
-
     if (!ccSnd->moviePlayerFlag) {
+
         strPtr->strcode = code;
+
+
+
+
         if (param == 0) {
+
+
+
+
+
+
             if (sflag & 1) {
+
                 switch (code) {
                 case 0x8:
                 case 0x3A:
@@ -1415,7 +1427,9 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                     ccPortVolSet(2, hdSynPortVol[2]);
                     ccSndCmd3(0x130, 0);
                     sqStatus[1] = 1;
+
                     ccSqFade(0, 0, 30, 3);
+
                     break;
                 case 0x19:
                 case 0x1A:
@@ -1438,57 +1452,77 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                 case 0x75:
                 case 0x76:
                 case 0x77:
+
                     ccSqFade(0, 128, 30, 1);
                     break;
                 }
             }
+
         }
-        else if ((sflag & 2) && game->status != 7) {
-            switch (code) {
-            case 0x3:
-                ccSqPlayVol(0, 0); ccSqFade(0, 256, 30, 1);
-                break;
-            case 0x8:
-                ccSqStop(0);
-                ccSqStop(1);
-                break;
-            case 0x9:
-                break;
-            case 0xC:
-                ccSqPlay(1);
-                break;
-            case 0xD:
-                ccSnd->stageParam = 0;
-                for (i = 0; i < 8; i++) {
-                    if (ccSnd->loopID[i] != -1) {
-                        ccSeOffLoop(42, ccSnd->loopID[i]);
-                        return;
+
+        else if (sflag & 2) {
+            if (game->status != 7) {
+
+
+
+
+                switch (code) {
+                case 0x3:
+                    ccSqPlayVol(0, 0); ccSqFade(0, 256, 30, 1);
+                    break;
+                case 0x8:
+                    ccSqStop(0);
+                    ccSqStop(1);
+                    break;
+                case 0x9:
+                    break;
+                case 0xC:
+
+
+
+
+
+
+                    ccSqPlay(1);
+                    break;
+                case 0xD:
+                    ccSnd->stageParam = 0;
+
+                    for (i = 0; i < 8; i++) {
+                        if (ccSnd->loopID[i] != -1) {
+                            ccSeOffLoop(42, ccSnd->loopID[i]);
+                            return;
+                        }
                     }
+                    break;
+                case 0x19:
+                case 0x1A:
+                    ccSqPlayVol(0, 0); ccSqFade(0, 256, 30, 1);
+                    break;
+                case 0x6B:
+                    if (game->field == 16) {
+                        ccSqPlay(0);
+                        ccSqPlay(2);
+                    }
+                    break;
+                case 0x70:
+                case 0x71:
+                case 0x72:
+                case 0x73:
+                case 0x74:
+                case 0x75:
+                case 0x76:
+                case 0x77:
+
+                    ccSqFade(0, 256, 30, 1);
+                    break;
                 }
-                break;
-            case 0x19:
-            case 0x1A:
-                ccSqPlayVol(0, 0); ccSqFade(0, 256, 30, 1);
-                break;
-            case 0x6B:
-                if (game->field == 16) {
-                    ccSqPlay(0);
-                    ccSqPlay(2);
-                }
-                break;
-            case 0x70:
-            case 0x71:
-            case 0x72:
-            case 0x73:
-            case 0x74:
-            case 0x75:
-            case 0x76:
-            case 0x77:
-                ccSqFade(0, 256, 30, 1);
-                break;
-            }
-        }
+            } }
     }
+
+
+
+
 }
 
 #line 2125

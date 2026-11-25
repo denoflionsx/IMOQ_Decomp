@@ -437,33 +437,35 @@ void ccBoss05::CalcRealEx(int flag)
 
     ConditionBattleEffect();
     ccAddParamElement(&b->real, &b->temp, 0x7FFF, 0);
-    if (!flag && b->PPcount && b->PP >= 0) {
-        b->PPcount--;
-        if (b->PPcount <= 0) {
-            b->PPcount = 0;
-            b->PPrestore++;
-            if (b->PPrestore >= 2) {
-                b->PPrestore = 2;
-                b->PP = dt->maxPP * 3 / 4;
-            }
-            else {
-                b->PP = dt->maxPP / 2;
-            }
+    if (!flag) {
+        if (b->PPcount && b->PP >= 0) {
+            b->PPcount--;
+            if (b->PPcount <= 0) {
+                b->PPcount = 0;
+                b->PPrestore++;
+                if (b->PPrestore >= 2) {
+                    b->PPrestore = 2;
+                    b->PP = dt->maxPP * 3 / 4;
+                }
+                else {
+                    b->PP = dt->maxPP / 2;
+                }
 
-            siz = 2;
-            if (!base->id) { siz = 1;
+                siz = 2;
+                if (!base->id) { siz = 1;
+                }
+
+                effProtect(m_brotherP, 1, siz);
+                ccMenu->SetProtect(1, m_brotherP);
+                effProtect(m_brotherM, 1, siz);
+                ccMenu->SetProtect(1, m_brotherM);
             }
+        } }
 
-            effProtect(m_brotherP, 1, siz);
-            ccMenu->SetProtect(1, m_brotherP);
-            effProtect(m_brotherM, 1, siz);
-            ccMenu->SetProtect(1, m_brotherM);
-        }
-    }
-
-    if (!flag && game->area) {
-        DispConditionEffect();
-    }
+    if (!flag) {
+        if (game->area) {
+            DispConditionEffect();
+        } }
 }
 
 // Boss-local to world

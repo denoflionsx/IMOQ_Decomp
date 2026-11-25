@@ -514,6 +514,7 @@ ccPlayer::~ccPlayer()
 
 }
 
+#line 615
 void ccPlayer::Main()
 {
     sceVu0FVECTOR dc;
@@ -522,9 +523,15 @@ void ccPlayer::Main()
     float pow;
     int n;
 
+
+
+
+
+
     if (ai->sysMsg.id == -1) {
         ai->SysMsgEntry();
     }
+
 
     switch (weaponChangeSW) {
     case 1:
@@ -537,8 +544,15 @@ void ccPlayer::Main()
         break;
     }
 
+
+
+
     CalcReal(condition.dead);
+
+
     ResultOfConditions();
+
+
     if (CheckLevelUp() && actNum != 14) { effLevelUp(this);
     }
 
@@ -546,11 +560,17 @@ void ccPlayer::Main()
     }
 
     ZERO_VECTOR(movePos);
+
+
     if (actNum == 24 || actNum == 23) {
         GateHackingOut();
     }
     else {
+
+
         if (!ai->manualSW && worldman->GetTransMode()) {
+
+
             worldman->GetTransCenter(dc);
             W2PPos(dc, dc);
             sceVu0AddVector(posP, dc, diskOffset);
@@ -558,65 +578,126 @@ void ccPlayer::Main()
             P2WPos(pos, posP);
         }
 
-        if (condition.dead == 2 && cnt-- < 0) {
-            cnt = 0;
-            anmFlag = 1;
-            SetActNum(10);
-            SetActNumOld(10);
-            condition.dead = 3;
-            effOpenBox(pos);
-            effOpenBox(pos);
-        }
+
+        if (condition.dead == 2) {
+            if (cnt-- < 0) {
+
+                cnt = 0;
+                anmFlag = 1;
+                SetActNum(10);
+                SetActNumOld(10);
+                condition.dead = 3;
+
+
+                effOpenBox(pos);
+                effOpenBox(pos);
+            } }
+
+
+
+
+
+
+
 
         if (checkPartyAnnihilation()) {
             moveFlag = 0;
             runFlag = 0;
         } else if (ai->manualSW || condition.charm || condition.confusion) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             ai->Brains();
+
+
             if (condition.hold || condition.sleep || condition.paralysis) { moveFlag = 0;
             }
 
             if (moveFlag) {
                 if (runFlag) { pow = 100.0f; }
-                else {
-                    pow = 140.0f;
-                }
+                else { pow = 140.0f; }
             } else { pow = 0.0f;
             }
 
             ff = dirc[2];
+
+
             if (!runFlag) {
                 speedRate = pow / 140.0f;
                 sp = speedRate * (condition.speedValue * tsp);
-            }
-            else {
+            } else {
                 speedRate = pow / 100.0f;
                 sp = speedRate * (condition.speedValue * speed);
             }
 
             nowSpeed = sp;
+
+
             movePos[0] = sp * sinf(ff);
             movePos[1] = -sp * cosf(ff);
+
+
+
+
+
         }
         else {
+
+
+
+
+
+
+
+
+
+
             if (!progCtrlFlag && (condition.dead == 0 || condition.dead == 4 || condition.dead == 5)) {
+
+
+
+
+
+
+
+
+
                 ControlMove();
             }
 
+
             ai->targetFlag = 0;
+
+
             ai->ReadSysMsg2();
         }
 
+
+
         if (!progCtrlFlag) {
+
+
             n = HitCheck(movePos);
             if ((n & 3) == 3) {
                 stressMeter += 2;
                 if (stressMeter > 100) {
                     stressMeter = 50;
+
+
                     ccAISysMsgSend(0x10004, -1, CheckSysMsgID(), 0xFFFF, 0, 0);
                 }
-            }
-            else {
+            } else {
                 stressMeter -= 8;
                 if (stressMeter < 0) { stressMeter = 0;
                 }
@@ -625,43 +706,215 @@ void ccPlayer::Main()
 
         pos[0] += movePos[0];
         pos[1] += movePos[1];
+
+
         CollisionTest();
         hitAttribute = checkHitResultAttlibute();
+
+
+
+
+
         MapLoopAdjustPos();
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     CameraPosCalc();
+
+
     CameraPosSet();
+
+
+
     AnimCtrl();
+
+
     anm->SetMatrix_PosRotZYX(pos, dirc);
+
     plw.attack = attack;
     plw.pauseSW = pauseSW;
     sceVu0CopyVector(plw.camPos, activeCamPtr->pos);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (lostHeadFlag) {
         transparency = 0.0f; setTransparency = 0.0f;
-    }
-    else {
+    } else {
         setTransparency = transparency = cloak;
     }
+
 
     if (actNum == 24 || actNum == 23) {
         SetFrameTransparency(objHandL, ghoCamArmsT);
         SetFrameTransparency(objHandR, ghoCamArmsT);
     }
 
+
     if (dispSW) {
+
+
+
         if (Draw()) {
+
+
             if ((condition.dead == 0 || (ghostFlag == 1 && condition.dead == 4)) && actNum != 12 && actNum != 13 && actNum != 14 && actNum != 24) {
+
+
+
+
                 ArmsEffect();
-            }
-            else {
+            } else {
                 ClearArmsEffect();
             }
-        }
-        else {
+        } else {
             ClearArmsEffect();
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     if (!ai->manualSW && worldman->GetTransMode()) {
         worldman->GetTransCenter(diskOffset);
@@ -669,15 +922,61 @@ void ccPlayer::Main()
         diskOffset[3] = 1.0f;
     }
 
+
     condition.hold = 0;
+
+
     if (moveFlag) {
         stopCnt = 0;
     }
     else if (stopCnt < 0x7FFF) { stopCnt++;
     }
 
+
     cycle++;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+#line 779
 
 int ccPlayer::ControlMove()
 {
@@ -804,9 +1103,10 @@ int ccPlayer::ControlMove()
         break;
     }
 
-    if (checkCameraType() != 1 && pow) {
-        dirc[2] = DEG2RAD(deg);
-    }
+    if (checkCameraType() != 1) {
+        if (pow) {
+            dirc[2] = DEG2RAD(deg);
+        } }
 
     return 1;
 }
@@ -947,9 +1247,10 @@ void ccPlayer::AnimCtrl()
                     StartArmsEffect(skillID);
                     int st;
 
-                    if (!ai->manualSW && !condition.charm && !condition.confusion && ((st = ccSkillCheckType(skillID)) == 0 || st == 1)) {
-                        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, skillID), targetChar);
-                    }
+                    if (!ai->manualSW && !condition.charm && !condition.confusion) {
+                        if ((st = ccSkillCheckType(skillID)) == 0 || st == 1) {
+                            ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, skillID), targetChar);
+                        } }
                 }
                 else if (actNumOld != 24) {
                     SetActNum(24);
@@ -1403,9 +1704,11 @@ static void Influence(ccChar* p)
 
             ccHitMarkDisp(p, p->GetAffectPerson());
             pw->DamageActuate(p0);
-            if (pw->partyFlag && pw->actNum != 14 && ccMenu) {
-                ccMenu->SetPanelBure(0, 10);
-            }
+            if (pw->partyFlag) {
+                if (pw->actNum != 14) {
+                    if (ccMenu) {
+                        ccMenu->SetPanelBure(0, 10);
+                    } } }
 
             if (p->condition.dead) {
                 break;
@@ -2577,18 +2880,21 @@ int ccPlayer::Attack(ccChar* tp, int)
     if (skillID > 1) { return 1;
     }
 
-    if (cycle % 180 == 0 && !condition.confusion && !condition.charm && (CheckAction(6) || CheckAction(7)) && (ai->CheckSkillMask() & 3)) {
-        result = ai->SelectAttackSkill(tp);
-        if (result < 0) {
-            result = 1;
-        }
-        else {
-            if (result == 2) { itemUse = 1;
-            }
+    if (cycle % 180 == 0) {
+        if (!condition.confusion && !condition.charm) {
+            if (CheckAction(6) || CheckAction(7)) {
+                if (ai->CheckSkillMask() & 3) {
+                    result = ai->SelectAttackSkill(tp);
+                    if (result < 0) {
+                        result = 1;
+                    }
+                    else {
+                        if (result == 2) { itemUse = 1;
+                        }
 
-            result = SelectAttackSkillResult;
-        }
-    }
+                        result = SelectAttackSkillResult;
+                    }
+                } } } }
 
     targetChar = tp;
     dist = DistanceToTarget(targetChar);
@@ -2654,20 +2960,22 @@ counted:
 
 short DamActuTbl[3] = { 0x40, 0x80, 0xFF };
 
+#line 3915
 void ccPlayer::DamageActuate(int dmg)
 {
     int lv;
 
-    if (actNum != 14 && dmg > 0) {
-        if (dmg < 10) { lv = 0; }
-        else if (dmg < 100) { lv = 1; }
-        else {
-            lv = 2;
-        }
 
-        ccSys->pad[0].SetActuater(1, DamActuTbl[lv], 100);
-    }
-}
+
+    if (actNum != 14) {
+
+        if (dmg > 0) {
+            if (dmg < 10) { lv = 0; }
+            else if (dmg < 100) { lv = 1; }
+            else { lv = 2;
+            }
+            ccSys->pad[0].SetActuater(1, DamActuTbl[lv], 100);
+        } } }
 
 #line 3934
 void ccPlayer::AttackCancel()

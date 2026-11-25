@@ -488,38 +488,53 @@ static void ccDecodeThread(ccTscb* tsm)
     ((ccStreamLoadPlay*)tsm->param[0])->DecodeThread(tsm);
 }
 
+#line 630
 void ccStreamLoadPlay::DecodeThread(ccTscb* tsm)
 {
-    int i;
-    int onmem;
-    ccTscb* t;
-    unsigned int sceneFlag;
-    char name[32];
-    ccStream* ccsadrs;
-
-    t = 0; // UNUSED: for DWARF
+    int i; int onmem; ccTscb* t; unsigned int sceneFlag; char name[32]; ccStream* ccsadrs; t = 0; // UNUSED: for DWARF
     tsm->mask |= 0x10;
+
     onmem = 0;
+
     sceneFlag = 0;
+
+
+
     ccInitStreamDemoThread();
+
     while (decodeNum < ccsNum) {
+
         if (ccsTbl[decodeNum].type != -2) {
+
+
             ccsTbl[decodeNum].adrs = new ccStream(&reader);
             tsm->mask |= 4;
             ccsTbl[decodeNum].adrs->DecodeSetup();
             tsm->mask = tsm->mask & ~4U;
+
+
             if (onmem) {
+
                 while (!exitScene && !(ccsTbl[sceneNum].adrs->state & 0x20)) {
+
+
                     tsm->Breath(1);
                 }
             }
-
             onmem = 0;
+
         }
         else {
+
+
+
             strcpy((char*)name, ccsTbl[decodeNum].name);
+
+
             ccsTbl[decodeNum].adrs = ccStream::GetCCSAdrs(name);
             onmem = 1;
+
+
             if (gateHackTown != -1) {
                 ccLoadStreamOnMemDelete(onmTbl[gateHackTown]);
                 delete onmTbl[gateHackTown];
@@ -527,13 +542,17 @@ void ccStreamLoadPlay::DecodeThread(ccTscb* tsm)
             }
         }
 
+
+
         if (exitScene) {
             frameStart = 0;
+
             ccEndStreamDemoThread();
             ccsTbl[sceneNum].adrs->EndScene();
         }
         else if (sceneFlag & 4) {
             frameStart = 0;
+
             ccEndStreamDemoThread();
             ccsTbl[sceneNum].adrs->EndScene();
             while (!(ccsTbl[sceneNum].adrs->state & 0x20)) {
@@ -541,40 +560,62 @@ void ccStreamLoadPlay::DecodeThread(ccTscb* tsm)
             }
         }
 
+
+
         sceneFlag = !ccsTbl[decodeNum].type || decodeNum + 1 >= ccsNum ? 0 : 4;
         ccsTbl[decodeNum].adrs->InitScene(&sysLayer, 0);
         ccsTbl[decodeNum].adrs->PlayScene(pri + 1, 0, sceneFlag);
+
         ccSetStreamDemoThread(ccsTbl[decodeNum].adrs);
         sceneNum = decodeNum;
         exitScene = 0;
+
+
         ccDrawEnv::active = ccsTbl[decodeNum].adrs->drawEnv;
+
+
+
         frameStart = 1;
+
+
         pauseFlag = 0;
         canselFlag = 0;
         ccsadrs = ccsTbl[decodeNum].adrs;
         while (!(ccsadrs->state & 0x20)) {
-            if ((sceneFlag & 4) && (ccsadrs->state & 0x10)) {
-                ccsadrs->reader->EndReadBlock();
-                goto clean;
-            }
+
+
+
+            if (sceneFlag & 4) {
+                if (ccsadrs->state & 0x10) {
+                    ccsadrs->reader->EndReadBlock();
+                    goto clean;
+
+                } }
+
 
             if ((ccsTbl[decodeNum].type == -2 && pauseFlag) || canselFlag) {
+
+
                 ccsadrs->EndScene();
+
                 while (!(ccsadrs->state & 0x20)) { tsm->Breath(1); }
 
                 ccsadrs->reader->CancelReadBlock();
                 break;
             }
-
             tsm->Breath(1);
         }
 
         frameStart = 0;
         ccsadrs->reader->EndReadBlock();
+
         ccEndStreamDemoThread();
     clean:
+
+
         for (i = 0; i <= decodeNum; i++) {
             if (!ccsTbl[i].GetType()) {
+
                 delete ccsTbl[i].adrs;
                 ccsTbl[i].type = -3;
             } else if (ccsTbl[i].GetType() > 0) {
@@ -582,14 +623,17 @@ void ccStreamLoadPlay::DecodeThread(ccTscb* tsm)
             }
         }
 
+
+
+
         canselFlag = 0;
         decodeNum++;
     }
-
     tsm->Breath(1);
+
+
     tsm->param[1] = 1;
-    while (1) {
-        tsm->Breath(1); }
+    while (1) { tsm->Breath(1); }
 }
 
 #line 780

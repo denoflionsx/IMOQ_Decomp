@@ -758,7 +758,8 @@ void kyviaCore::Affect()
             affectType = 0;
             break;
         case 21:
-            maxHP = HP = mhp / 10;
+            HP = mhp / 10;
+            maxHP = mhp / 10;
             ((ccBossParam*)personality)->SetPP(-1);
             ((ccBossParam*)personality)->PPcount = 0;
             break;
@@ -1497,41 +1498,60 @@ void kyviaCore::CheckCountAtkTime()
 
     if (DmgCount < HP) { DmgCount = HP;
     } }
-#line 1913
+#line 1949
 
 void kyviaCore::CheckCountGomora()
 {
-    kyviaGomora* slv;
-    int i;
-
+    kyviaGomora* slv; int i;
     if (CoreState == 4 || Alpha < 1.0f) { return;
     }
 
+
     if (Gomorahold < 2 && GcuntRimit <= GomoraCount) {
+
+
         if (GomoraMeter < 5 && GsCount++ == GsRimit) {
             EntryGomora();
             StartGomora();
             GsCount = 0;
             GomoraMeter++;
             Gomorahold = 1;
+
         }
+
+
+
         else if (GomoraMeter >= 5) { Gomorahold = 2;
         }
     }
     else {
+
+
         GomoraCount++;
     }
 
-    if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
-        GomoraMeter = 0;
-        GomoraCount = 0;
-        NowDmgtime += 1200;
-        slv = (kyviaGomora*)slaveCtrl[0];
-        for (i = 0; i < 5; i++) {
-            slv->NextGList();
-            slv++;
-        }
-    }
+
+
+    if (Gomorahold == 2 && GomoraMeter) {
+        if (GetGomoraState(1)) {
+
+
+
+            GomoraMeter = 0;
+            GomoraCount = 0;
+
+            NowDmgtime += 1200;
+
+
+            slv = (kyviaGomora*)slaveCtrl[0];
+            for (i = 0; i < 5; i++) {
+                slv->NextGList();
+                slv++;
+            }
+
+
+        } }
+
 }
 
 #line 2005
@@ -1613,41 +1633,60 @@ void kyviaCore::CheckCountAtkTimeEX()
 
     if (DmgCount < HP) { DmgCount = HP;
     } }
-#line 1993
+#line 2084
 
 void kyviaCore::CheckCountGomoraEX()
 {
-    kyviaGomora* slv;
-    int i;
-
+    kyviaGomora* slv; int i;
     if (CoreState == 4 || Alpha < 1.0f) { return;
     }
 
+
     if (Gomorahold < 2 && GcuntRimit <= GomoraCount) {
+
+
         if (GomoraMeter < 5 && GsCount++ == GsRimit) {
             EntryGomora();
             StartGomora();
             GsCount = 0;
             GomoraMeter++;
             Gomorahold = 1;
+
         }
+
+
+
         else if (GomoraMeter >= 5) { Gomorahold = 2;
         }
     }
     else {
+
+
         GomoraCount++;
     }
 
-    if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
-        GomoraMeter = 0;
-        GomoraCount = 0;
-        NowDmgtime += 1200;
-        slv = (kyviaGomora*)slaveCtrl[0];
-        for (i = 0; i < 5; i++) {
-            slv->NextGList();
-            slv++;
-        }
-    }
+
+
+    if (Gomorahold == 2 && GomoraMeter) {
+        if (GetGomoraState(1)) {
+
+
+
+            GomoraMeter = 0;
+            GomoraCount = 0;
+
+            NowDmgtime += 1200;
+
+
+            slv = (kyviaGomora*)slaveCtrl[0];
+            for (i = 0; i < 5; i++) {
+                slv->NextGList();
+                slv++;
+            }
+
+
+        } }
+
 }
 
 #line 2140

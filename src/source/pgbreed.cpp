@@ -520,12 +520,15 @@ static void ccDestPGuso(ccEntryObj* obj)
 
 }
 
+#line 700
 unsigned char ccPGuso::main()
 {
     ccAnm* anmNow;
 
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
+
     switch (actNum) {
     case 0:
         switch (actProcess) {
@@ -543,12 +546,12 @@ unsigned char ccPGuso::main()
             if (anmNum) {
                 changeAnmPG(0, grow.level);
             }
-
             actProcess++;
             break;
         }
 
         ccSetDirc(&dirc[2], plDirc, 0x40);
+
         break;
     case 3:
         move();
@@ -560,22 +563,18 @@ unsigned char ccPGuso::main()
                 actNumOld = actNum;
                 break;
             }
-
             testDisp();
-        }
-        break;
+        } break;
     case 1:
         switch (actProcess) {
         case 0:
             if (actNum != actNumOld) {
                 changeAnmPG(0, grow.level);
             }
-
             actProcess++;
             actNumOld = actNum;
             break;
         }
-
         if (actCnt > 150) {
             actNum = 3;
             actProcess = 0;
@@ -583,9 +582,9 @@ unsigned char ccPGuso::main()
         }
         else {
             actCnt++;
-        }
-        break;
+        } break;
     case 4:
+
         testDisp();
         break;
     case 6:
@@ -603,11 +602,11 @@ unsigned char ccPGuso::main()
             else {
                 anmNow = anmB;
             }
-
             if (anmNow->frameNow == 110 || anmNow->frameNow == 115 || anmNow->frameNow == 120) {
+
+
                 burpEff();
             }
-
             if (anmNow->frameNow >= 130) {
                 actProcess = 3;
                 paramCalc();
@@ -638,6 +637,9 @@ unsigned char ccPGuso::main()
         return 0;
     }
 
+
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
         sceVu0AddVector(pos, pos, bodyHit.offset);
@@ -645,11 +647,20 @@ unsigned char ccPGuso::main()
         sceVu0CopyVector(bodyHit.pos, pos);
         bodyHitFlag = 1;
         bodyHitCnt++;
-    }
-    else {
+    } else {
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
+
+
+
+
+
+
+
+
+
+
 
     if (!evoflag) {
         worldman->SetActiveLayer(5);
@@ -667,9 +678,7 @@ unsigned char ccPGuso::main()
             anmB->SetMatrix_PosRotZYXScale(pos, dirc, scale);
             anmB->NoteProcess();
             if (hitAttribute & 0x40000) {
-                sceVu0FVECTOR amb;
-                sceVu0FVECTOR ambs;
-
+                sceVu0FVECTOR amb; sceVu0FVECTOR ambs;
                 ccDrawEnv::active->GetAmbient(amb);
                 ambs[0] = amb[0];
                 ambs[1] = amb[1];
@@ -679,29 +688,28 @@ unsigned char ccPGuso::main()
                 anmB->Draw();
                 worldman->AwakeDistantLight();
                 ccDrawEnv::active->SetAmbient(amb);
-            }
-            else {
+            } else {
                 anmB->Draw();
             }
+            if (foodMode) {
+                if (chatFlag) {
 
-            if (foodMode && chatFlag) {
-                if (!chatcnt && msgNum >= 3) {
-                    OpenChat(this, pgChatTbl[(msgNum - 3) / 2]);
-                }
+                    if (!chatcnt) {
+                        if (msgNum >= 3) {
+                            OpenChat(this, pgChatTbl[(msgNum - 3) / 2]);
+                        } }
 
-                chatcnt++;
-                if (chatcnt > 210) { chatcnt = 0;
-                }
-            }
+                    chatcnt++;
+                    if (chatcnt > 210) { chatcnt = 0;
+                    }
+                } }
             break;
         case 4:
             anmC->NoteProcess();
             anmC->AnimateForward();
             anmC->SetMatrix_PosRotZYXScale(pos, dirc, scale);
             if (hitAttribute & 0x40000) {
-                sceVu0FVECTOR amb;
-                sceVu0FVECTOR ambs;
-
+                sceVu0FVECTOR amb; sceVu0FVECTOR ambs;
                 ccDrawEnv::active->GetAmbient(amb);
                 ambs[0] = amb[0];
                 ambs[1] = amb[1];
@@ -711,21 +719,27 @@ unsigned char ccPGuso::main()
                 anmC->Draw();
                 worldman->AwakeDistantLight();
                 ccDrawEnv::active->SetAmbient(amb);
-            }
-            else {
+            } else {
                 anmC->Draw();
             }
             break;
         }
-
         worldman->SetActiveLayer(0);
     }
 
+
+
+
+
+
     if (evonum == 7 && grow.level == 4) {
+
+
+
         return 0;
     }
-
     return 0;
+
 }
 
 #line 923
@@ -1093,39 +1107,52 @@ void ccPGuso::evoActChibi2()
 
 }
 
-#line 1276
+#line 1283
 // Chick to middle form; camera circles, bodies cross-fade
 void ccPGuso::evoActPon1()
 {
     sceVu0FVECTOR pos1;
-    short deg;
-    sceVu0FVECTOR amb;
+    short deg; sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
-
     switch (evonum) {
     case 0:
+
         SetBaseParam(ccGetNpcParam(0x9C));
         inuID = 0x9C;
         anmTbl = pgAnmPtr[0];
         changeAnmPG(4, 0);
         evonum++;
+
         transrate[0] = transparency;
         transrate[1] = 0.0f;
         changeAnmPG(4, 2);
         evocnt = 11;
         evoflag = 1;
+
+
         ccVoiceRequest(-3, 0x25);
         break;
     case 1:
         if (anm->frameNow >= 60) {
+
             evonum = 3;
+
             grow.level = dmylevel = 2;
             changeAnmPG(0, dmylevel);
-            scale[0] = pgScale = 1.0f;
+            pgScale = 1.0f;
+            scale[0] = pgScale;
             scale[1] = pgScale;
             scale[2] = pgScale;
             *gSaveParam = grow;
             evocnt = 0;
+
+
+
+
+
+
+
+
             transrate[0] = 0.0f;
             transrate[1] = 1.0f;
         }
@@ -1133,22 +1160,24 @@ void ccPGuso::evoActPon1()
             if (anm->frameNow < 30) {
                 scale[1] += 0.01f;
                 scale[2] += 0.02f;
-            }
-            else {
+            } else {
                 scale[1] += 0.01f;
                 scale[2] -= 0.01f;
             }
+
+
 
             if (anm->frameNow > 35 && anm->frameNow % 3 == 0) {
                 evoEff();
             }
 
             if (anm->frameNow == 30) {
+
                 effEvolvePG(this);
-            }
-        }
+            } }
         break;
     case 2:
+
         if (camdist > 220.0f) {
             camdist -= 2.0f;
         }
@@ -1164,7 +1193,6 @@ void ccPGuso::evoActPon1()
         if (camView[2] < 140.0f) {
             camView[2] += 0.5f;
         }
-
         cameraSetView(camView, camID);
         sceVu0CopyVector(camPos, pos1);
         font->SetType(0);
@@ -1175,12 +1203,14 @@ void ccPGuso::evoActPon1()
             evonum++;
             grow.level = dmylevel = 2;
             changeAnmPG(0, dmylevel);
-            scale[0] = pgScale = 1.0f;
+            pgScale = 1.0f;
+            scale[0] = 1.0f;
             scale[1] = pgScale;
             scale[2] = pgScale;
             *gSaveParam = grow;
             evocnt = 0;
         }
+
         break;
     case 3:
         if (evocnt++ > 90) {
@@ -1196,6 +1226,7 @@ void ccPGuso::evoActPon1()
         ccSetDist(&camPos[1], camPosDef[discNum][1], 0.1f);
         ccSetDist(&camPos[2], camPosDef[discNum][2], 0.1f);
         cameraSetPos(camPos, camID);
+
         evoflag = 0;
         growthNum = 0;
         actProcess = 3;
@@ -1203,7 +1234,9 @@ void ccPGuso::evoActPon1()
         break;
     }
 
+
     worldman->SetActiveLayer(5);
+
     anm->AnimateForward();
     anm->SetMatrix_PosRotZYXScale(pos, dirc, scale);
     anm->NoteProcess();
@@ -1211,10 +1244,10 @@ void ccPGuso::evoActPon1()
     anmB->SetMatrix_PosRotZYX(pos, dirc);
     anmB->NoteProcess();
     switch (evonum) {
-    case 0:
-        Draw(); break;
+    case 0: Draw(); break;
     case 1:
         if (hitAttribute & 0x40000) {
+
             ccDrawEnv::active->GetAmbient(amb);
             ambs[0] = amb[0];
             ambs[1] = amb[1];
@@ -1228,11 +1261,9 @@ void ccPGuso::evoActPon1()
                 anmB->localtp = transrate[1];
                 anmB->Draw();
             }
-
             worldman->AwakeDistantLight();
             ccDrawEnv::active->SetAmbient(amb);
-        }
-        else {
+        } else {
             anm->localtp = transrate[0];
             anm->Draw();
             if (evocnt % 5 == 0) {
@@ -1252,9 +1283,12 @@ void ccPGuso::evoActPon1()
         anmB->Draw();
         break;
     }
-
     worldman->SetActiveLayer(0);
+
+
+
 }
+#line 1439
 
 // Young pig to full size; chicks skip here and cross-fade
 void ccPGuso::evoActPon2()
@@ -1296,7 +1330,8 @@ void ccPGuso::evoActPon2()
         if (anmNow->frameNow >= 60) {
             grow.level = dmylevel = 3;
             changeAnmPG(0, dmylevel);
-            scale[0] = pgScale = 1.2f;
+            pgScale = 1.2f;
+            scale[0] = pgScale;
             scale[1] = pgScale;
             scale[2] = pgScale;
             *gSaveParam = grow;
@@ -1334,7 +1369,8 @@ void ccPGuso::evoActPon2()
             evonum = 20;
             grow.level = dmylevel = 3;
             changeAnmPG(0, dmylevel);
-            scale[0] = pgScale = 1.2f;
+            pgScale = 1.2f;
+            scale[0] = 1.2f;
             scale[1] = pgScale;
             scale[2] = pgScale;
             *gSaveParam = grow;
@@ -1501,7 +1537,8 @@ void ccPGuso::evoActAdult()
         if (anmNow->frameNow >= 60) {
             grow.level = dmylevel = 4;
             changeAnmPG(0, dmylevel);
-            scale[0] = pgScale = 1.0f;
+            pgScale = 1.0f;
+            scale[0] = pgScale;
             scale[1] = pgScale;
             scale[2] = pgScale;
             evonum++;

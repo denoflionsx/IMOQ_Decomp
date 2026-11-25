@@ -188,6 +188,7 @@ static inline int OwnsIndex(ccStream* ccs, ccChunkIndex* idx)
     return idx >= ccs->chunkIndex && idx < &ccs->chunkIndex[ccs->chunkIndexNum] ? 1 : 0;
 }
 
+#line 859
 // Unbinds other streams' references first; index 0 is the stream
 ccStream::~ccStream()
 {
@@ -197,17 +198,16 @@ ccStream::~ccStream()
     void* chunk;
     void* subst;
     ccStream* now;
-
     for (ccs = ccscRoot; ccs != this; ccs = ccs->next) {
         if (!ccs) {
-            return;
-        }
-    }
+            return; } }
+
 
     if (layerChunkTbl) {
         delete layerChunkTbl;
         layerChunkTbl = 0;
     }
+
 
     if (dupFlag & 2) {
         delete reader;
@@ -215,25 +215,41 @@ ccStream::~ccStream()
         dupFlag &= ~2;
     }
 
+
     for (ccs = ccscRoot; ccs; ccs = ccs->next) {
+
+
         if (ccs != this) {
+
+
             chunkFlag = 0;
             for (i = 0; i < ccs->chunkIndexNum; i++) {
-                index = &ccs->chunkIndex[i];
-                if (index->path[0] == '#' && index->chunk && index->chunk != (ccChunkBasis*)4) {
-                    if (OwnsIndex(this, index->chunk->index)) {
-                        index->chunk = (ccChunkBasis*)4;
-                        index->ccstag = 0;
-                        chunkFlag = 1;
-                    }
-                }
-            }
 
+                index = &ccs->chunkIndex[i];
+
+                if (index->path[0] == '#') {
+
+
+                    if (index->chunk && index->chunk != (ccChunkBasis*)4) {
+
+
+
+                        if (OwnsIndex(this, index->chunk->index)) {
+                            index->chunk = (ccChunkBasis*)4;
+                            index->ccstag = 0;
+                            chunkFlag = 1;
+                        }
+                    } }
+
+            }
             ccs->chunkFlag |= chunkFlag;
         } }
 
+
+
     for (i = 1; i < chunkIndexNum; i++) {
         index = &chunkIndex[i];
+
         if (index->path[0] == '#') {
             index->chunk = 0;
             index->subst = 0;
@@ -244,131 +260,107 @@ ccStream::~ccStream()
         switch (index->ccstag) {
         case 0x1900:
             if (chunk) { delete (ccMorpherChunk*)chunk;
-            }
-
-            index->subst = 0;
+            } index->subst = 0;
             index->chunk = 0;
             break;
         case 0x600:
-            if (subst) { delete (ccLight*)subst;
-            }
-
+            if (subst) { delete (ccLight*)subst; }
             if (chunk) { DelLightChunk(chunk); }
-
             index->subst = 0;
             index->chunk = 0;
             break;
         case 0x500:
-            if (subst) { delete (ccCam*)subst;
-            }
-
+            if (subst) { delete (ccCam*)subst; }
             if (chunk) { DelCamChunk((ccCamChunk*)chunk); }
-
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x700:
             if (chunk) { delete (ccAnmChunk*)chunk; }
-
             index->chunk = 0;
             break;
         case 0x900:
-            if (subst) { delete (ccClump*)subst;
-            }
-
+            if (subst) { delete (ccClump*)subst; }
             if (chunk) { DelClumpChunk((ccClumpChunk*)chunk); }
-
             index->chunk = 0;
             index->subst = 0;
             break;
+
         case 0x1700:
             if (chunk) { delete (ccLayerChunk*)chunk;
-            }
-
-            index->chunk = 0;
+            } index->chunk = 0;
             index->subst = 0;
             break;
+
         case 0x1800:
             if (chunk) { delete (ccShadowChunk*)chunk;
-            }
-
-            index->chunk = 0;
+            } index->chunk = 0;
             index->subst = 0;
             break;
-        case 0x100:
-            if (chunk) { DelObjChunk((ccObjChunk*)chunk); }
 
+        case 0x100:
+
+            if (chunk) { DelObjChunk((ccObjChunk*)chunk); }
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0xA00:
+
             if (chunk) {
                 ccFree(chunk);
                 index->chunk = 0;
             }
-
             index->subst = 0;
             break;
         case 0xD00:
-            if (chunk) { DelPartChunk((ccPartChunk*)chunk); }
 
+            if (chunk) { DelPartChunk((ccPartChunk*)chunk); }
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0xE00:
             if (chunk) { DelEffChunk((ccEffChunk*)chunk); }
-
             index->subst = 0;
             index->chunk = 0;
             break;
         case 0xB00:
             if (chunk) { DelHitChunk((ccHitChunk*)chunk); }
-
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0xC00:
             if (chunk) { DelBboxChunk((ccBboxChunk*)chunk); }
-
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x800:
-            if (chunk) { DelModelChunk((ccModelChunk*)chunk); }
 
+            if (chunk) { DelModelChunk((ccModelChunk*)chunk); }
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x200:
-            if (subst) { delete (ccMaterial*)subst;
-            }
-
+            if (subst) { delete (ccMaterial*)subst; }
             if (chunk) { DelMaterialChunk((ccMaterialChunk*)chunk); }
-
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x300:
             if (chunk) { delete (ccTexChunk*)chunk; }
-
             index->chunk = 0;
             break;
         case 0x400:
             if (chunk) { delete (ccClutChunk*)chunk; }
-
             index->chunk = 0;
             break;
         case 0x1300:
             if (chunk) { ccFree(chunk);
-            }
-
-            index->chunk = 0;
+            } index->chunk = 0;
             break;
         case 0x1400:
-            if (chunk) { ccFree(chunk);
-            }
 
-            index->chunk = 0;
+            if (chunk) { ccFree(chunk);
+            } index->chunk = 0;
             break;
         case 0x1000:
             index->chunk = 0;
@@ -376,18 +368,31 @@ ccStream::~ccStream()
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
     ccFree(chunkIndex);
     ccFree(cpathIndex);
     ccFree(sceneSizeTbl);
     chunkIndex = 0;
     cpathIndex = 0;
     sceneSizeTbl = 0;
+
+
+
     if (ccscRoot) {
         if (ccscRoot == this) {
             ccscRoot = next;
         }
-        else {
-            for (now = ccscRoot; now->next; now = now->next) {
+        else { for (now = ccscRoot; now->next; now = now->next) {
                 if (now->next == this) {
                     now->next = now->next->next;
                     break;
@@ -1127,7 +1132,7 @@ void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
 
 
 }
-#line 2095
+#line 2610
 
 // Resolves external references (chunk == 4) by path, both ways
 void ccStream::CompleteIndexChunkAdrs()
@@ -1138,50 +1143,82 @@ void ccStream::CompleteIndexChunkAdrs()
     int j;
     unsigned int l_chunkIndexNum;
 
+
+
     for (ccs = ccscRoot; ccs; ccs = ccs->next) {
-        if (ccs != this && ccs->chunkFlag) {
-            chunkFlag = 0;
-            for (i = 0; i < ccs->chunkIndexNum; i++) {
-                index = &ccs->chunkIndex[i];
-                if ((spointer)index->chunk == 4) {
-                    for (j = 0; j < chunkIndexNum; j++) {
-                        if (ccCmpChunkPathName(index->path, index->name, &chunkIndex[j], 2)) {
-                            index->ccstag = chunkIndex[j].ccstag;
-                            index->chunk = chunkIndex[j].chunk;
-                            goto found;
+
+
+        if (ccs != this) {
+
+            if (ccs->chunkFlag) {
+
+
+                chunkFlag = 0;
+                for (i = 0; i < ccs->chunkIndexNum; i++) {
+
+
+                    index = &ccs->chunkIndex[i];
+
+                    if ((spointer)index->chunk == 4) {
+
+
+                        for (j = 0; j < chunkIndexNum; j++) {
+                            if (ccCmpChunkPathName(index->path, index->name, &chunkIndex[j], 2)) {
+
+                                index->ccstag = chunkIndex[j].ccstag;
+                                index->chunk = chunkIndex[j].chunk;
+                                goto found;
+                            }
                         }
+
+                        chunkFlag = 1;
                     }
-
-                    chunkFlag = 1;
+                found:;
                 }
-            found:;
-            }
+                ccs->chunkFlag = chunkFlag;
+            } } }
 
-            ccs->chunkFlag = chunkFlag;
-        } }
+
 
     chunkFlag = 0;
     l_chunkIndexNum = chunkIndexNum;
     for (i = 0; i < l_chunkIndexNum; i++) {
         index = &chunkIndex[i];
+
+
+
         if ((spointer)index->chunk == 4) {
+
+
             for (ccs = ccscRoot; ccs; ccs = ccs->next) {
+
                 if (ccs != this) {
+
                     for (j = 0; j < ccs->chunkIndexNum; j++) {
+
+
                         if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2)) {
+
                             index->ccstag = ccs->chunkIndex[j].ccstag;
                             index->chunk = ccs->chunkIndex[j].chunk;
+
+
+
+
+
+
                             goto resolved;
                         }
                     }
-                }
-            }
+                } }
 
             chunkFlag = 1;
         }
     resolved:;
     }
+
 }
+#line 2150
 
 // Unresolved links are (index << 2) | 1
 static inline void ResolveIndex(ccStream* ccs, unsigned int& index)
@@ -1314,9 +1351,10 @@ void ccStream::CompleteChunk()
                                 modelIndex = ((ccObjChunk*)objIndex->chunk)->modelIndex;
                                 if (modelIndex->chunk && (((ccModelChunk*)modelIndex->chunk)->type & 8)) {
                                     parentObjIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[clumpChunk->parentTbl[i]]);
-                                    if (parentObjIndex && parentObjIndex->ccstag == 0x100) {
-                                        ((ccObjChunk*)parentObjIndex->chunk)->shadowIndex = modelIndex;
-                                    }
+                                    if (parentObjIndex) {
+                                        if (parentObjIndex->ccstag == 0x100) {
+                                            ((ccObjChunk*)parentObjIndex->chunk)->shadowIndex = modelIndex;
+                                        } }
 
                                     clumpChunk->objNum--;
                                     for (j = i; j < clumpChunk->objNum; j++) {

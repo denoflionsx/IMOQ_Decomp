@@ -2106,16 +2106,27 @@ void WORLD_MAN::SetDungeonTexClut()
 
 }
 
+#line 2091
 void WORLD_MAN::GO(int f)
 {
+
+
     static int fogflag = 0;
     int i;
     EVENTAREA_INFO* info;
     int dseed;
 
+
+
+
+
+
     mapAlpha = 1.0f;
+
     dof->ox = 0.0f;
     dof2->ox = 0.0f;
+
+
     bgLayer[0] = new ccLayer(-100, sysLayer.view);
     bgLayer[0]->SetFrame(0, 0, 512, 384);
     bgLayer[1] = new ccLayer(-90, sysLayer.view);
@@ -2136,23 +2147,30 @@ void WORLD_MAN::GO(int f)
     bgLayer[8]->SetFrame(0, 0, 512, 384);
     bgLayer[9] = new ccLayer(-30, sysLayer.view);
     bgLayer[9]->SetFrame(0, 0, 512, 384);
+
+
     objLayer = new ccLayer(0, sysLayer.view);
     objLayer->SetFrame(0, 0, 512, 384);
+
     obj2Layer = new ccLayer(-10, sysLayer.view);
     obj2Layer->SetFrame(0, 0, 512, 384);
+
     floorLayer = new ccLayer(-20, sysLayer.view);
     floorLayer->SetFrame(0, 0, 512, 384);
+
     charLayer = new ccLayer(10, sysLayer.view);
     charLayer->SetFrame(0, 0, 512, 384);
+
     effLayer = new ccLayer(20, sysLayer.view);
     effLayer->SetFrame(0, 0, 512, 384);
+
     refLayer = new ccLayer(30, sysLayer.view);
     refLayer->SetFrame(0, 0, 512, 384);
+
     if (shadow) {
         delete shadow;
         shadow = 0;
     }
-
     if (shadow2) {
         delete shadow2;
         shadow2 = 0;
@@ -2160,7 +2178,13 @@ void WORLD_MAN::GO(int f)
 
     centerPos[0] = 0.0f;
     centerPos[1] = 0.0f;
+
     hackFlag = 2;
+
+
+
+
+
     if (saveData->crisis != 0) {
         hackFlag = 3;
     }
@@ -2168,16 +2192,20 @@ void WORLD_MAN::GO(int f)
     flag = f;
     if (f != 2) { switch (f) {
         case 0:
+
+
             for (i = 0; i < 4; i++) { entryFlag[i] = 0; }
 
             position[0] = 0.0f;
             position[1] = 0.0f;
             position[2] = 0.0f;
             position[3] = 0.0f;
+
             minx = -24000.0f;
             miny = -24000.0f;
             maxx = 24000.0f;
             maxy = 24000.0f;
+
             if (roottown == 0) {
                 switch (game->GetTown()) {
                 case 0:
@@ -2198,13 +2226,24 @@ void WORLD_MAN::GO(int f)
                 }
             }
 
+
+
             GateNum = 0;
+
             break;
         case 1:
+
             for (i = 1; i < 4; i++) { entryFlag[i] = 0; }
 
+
+
             eventAreaNumber = game->GetField();
+
             info = FindEventAreaInfo(eventAreaNumber);
+
+
+
+
             switch (fieldtype) {
             case 0:
                 defSE = 0x20F0;
@@ -2243,15 +2282,19 @@ void WORLD_MAN::GO(int f)
 
             if (game->GetField() == 0) {
                 seed = fieldSeed; randcnt = 0;
+
                 eventAreaFlag = 0;
+
                 position[0] = 0.0f;
                 position[1] = 0.0f;
                 position[2] = 0.0f;
                 position[3] = 0.0f;
+
                 minx = 0.0f;
                 miny = 0.0f;
                 maxx = 48000.0f;
                 maxy = 48000.0f;
+
                 if (world == 0) {
                     world = new WORLD();
                     world->SetHackFlag(hackFlag);
@@ -2259,21 +2302,32 @@ void WORLD_MAN::GO(int f)
                     world->Generate();
                 }
             }
+
             else if (info->model == 0) {
+
+
                 seed = fieldSeed; randcnt = 0;
+
+
+
                 eventAreaFlag = 0;
+
                 position[0] = 0.0f;
                 position[1] = 0.0f;
                 position[2] = 0.0f;
                 position[3] = 0.0f;
+
                 minx = 0.0f;
                 miny = 0.0f;
                 maxx = 48000.0f;
                 maxy = 48000.0f;
+
                 if (world == 0) {
                     world = new WORLD();
+
                     world->SetHackFlag(info->flag);
                     worldman->hackFlag = info->flag;
+
                     if (saveData->crisis != 0) {
                         world->SetHackFlag(3);
                         worldman->hackFlag = 3;
@@ -2282,17 +2336,21 @@ void WORLD_MAN::GO(int f)
                     world->Init();
                     world->Generate();
                 }
+
             }
             else {
                 eventAreaFlag = 1;
+
                 position[0] = 0.0f;
                 position[1] = 0.0f;
                 position[2] = 0.0f;
                 position[3] = 0.0f;
+
                 minx = -48000.0f;
                 miny = -48000.0f;
                 maxx = 48000.0f;
                 maxy = 48000.0f;
+
                 if (eventmap == 0) {
                     switch (eventAreaNumber) {
                     case 1:
@@ -2340,20 +2398,28 @@ void WORLD_MAN::GO(int f)
             }
             break;
         }
+
     }
     else {
+
+
+
         minx = 0.0f;
         miny = 0.0f;
         maxx = 60000.0f;
         maxy = 60000.0f;
+
         dungeonback = 0;
+
         info = FindEventAreaInfo(eventAreaNumber);
-        if ((eventAreaNumber != 0) && (info != 0)) {
-            worldman->hackFlag = info->flag;
-            if (saveData->crisis != 0) {
-                worldman->hackFlag = 3;
-            }
-        }
+        if (eventAreaNumber != 0) {
+            if (info != 0) {
+                worldman->hackFlag = info->flag;
+                if (saveData->crisis != 0) {
+                    worldman->hackFlag = 3;
+                }
+            } }
+
 
         if (dungeon[game->GetDungeon()] == 0) {
             seed = dungeonSeed[game->GetDungeon()]; randcnt = 0;
@@ -2361,11 +2427,16 @@ void WORLD_MAN::GO(int f)
             dungeon[game->GetDungeon()]->Generate();
             dungeon[game->GetDungeon()]->GetStartPosition(position);
         }
+
+
+
+
         else if (worldman->prevFlag != 0) {
             dungeon[game->GetDungeon()]->ClearRoom();
             dungeon[game->GetDungeon()]->SetRoom(worldman->prevFloor, worldman->prevBlock);
             worldman->prevFlag = 0;
         }
+
 
         if ((worldman->fieldtype == 4) && (game->GetDungeonPrev() == 1) && (lastRoom == game->GetBlock()) && (game->GetDungeon() == 0)) {
             dseed = seed;
@@ -2377,20 +2448,32 @@ void WORLD_MAN::GO(int f)
         }
     }
 
+
+
+
+
+
     shadow = new ccShadowPacket(objLayer->priority + 2, sysLayer.view);
     shadow->SetBuffer(896, 0, 256, 256);
     shadow->SetZBuffer(48, 960, 0);
+
+
     shadow->SetShift(14);
+
     shadow->SetAlpha(48);
+
     shadow2 = new ccShadowPacket(objLayer->priority + 2, sysLayer.view);
     shadow2->SetBuffer(896, 0, 128, 128);
     shadow2->SetZBuffer(48, 960, 0);
     shadow2->SetMulti(2);
     shadow2->SetShift(14);
     shadow2->SetAlpha(32);
+
     ccDrawEnv::active->SetShadowPacket(shadow);
     sceVu0CopyVector(ccDrawEnv::active->shadowVector, lightDirc);
+
 }
+#line 2375
 
 void WORLD_MAN::Draw()
 {
@@ -2486,6 +2569,7 @@ float WORLD_MAN::GetHeight(float x, float y)
     return 0.0f;
 }
 
+#line 2661
 void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
 {
     sceVu0FVECTOR pos;
@@ -2494,6 +2578,8 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
 
     switch (flag) {
     case 0:
+
+
         switch (game->GetTown()) {
         case 0:
             p[1] = 0.0f;
@@ -2527,20 +2613,19 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             break;
         }
 
+
         if (f0[0] != -1.0f) {
             f0[1] = 200.0f + p[1];
             f0[2] = 100.0f + p[2];
             f0[3] = p[3];
             f0[4] = p[4];
         }
-
         if (f1[0] != -1.0f) {
             f1[1] = p[1] - 200.0f;
             f1[2] = 100.0f + p[2];
             f1[3] = p[3];
             f1[4] = p[4];
         }
-
         if (f2[0] != -1.0f) {
             f2[1] = p[1];
             f2[2] = 300.0f + p[2];
@@ -2550,11 +2635,13 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
         break;
     case 1:
         if (game->GetField() != 0) {
+
             if (eventAreaFlag == 1) {
                 p[1] = eventStartPos[0];
                 p[2] = eventStartPos[1];
                 p[3] = eventStartPos[2];
                 p[4] = eventStartPos[3];
+
                 switch (game->GetField()) {
                 case 0x10:
                 case 0x42:
@@ -2564,75 +2651,67 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                         f0[3] = p[3];
                         f0[4] = p[4];
                     }
-
                     if (f1[0] != -1.0f) {
                         f1[1] = p[1] - 200.0f;
                         f1[2] = p[2] - 150.0f;
                         f1[3] = p[3];
                         f1[4] = p[4];
                     }
-
                     if (f2[0] != -1.0f) {
                         f2[1] = p[1];
                         f2[2] = 300.0f + p[2];
                         f2[3] = p[3];
                         f2[4] = p[4];
+
                         return;
-                    }
-                    break;
-                case 0xC:
+                    } break; case 0xC:
                     p[1] = 82.0f;
                     p[2] = -11122.0f;
                     p[3] = 910.0f;
                     p[4] = 3.1415927f;
+
                     if (f0[0] != -1.0f) {
                         f0[1] = -54.0f;
                         f0[2] = -11525.0f;
                         f0[3] = 910.0f;
                         f0[4] = p[4];
                     }
-
                     if (f1[0] != -1.0f) {
                         f1[1] = 256.0f;
                         f1[2] = -11519.0f;
                         f1[3] = 910.0f;
                         f1[4] = p[4];
                     }
-
                     if (f2[0] != -1.0f) {
                         f2[1] = p[1];
                         f2[2] = 300.0f + p[2];
                         f2[3] = p[3];
                         f2[4] = p[4];
+
                         return;
-                    }
-                    break;
-                default:
+                    } break; default:
                     if (f0[0] != -1.0f) {
                         f0[1] = 300.0f + p[1];
                         f0[2] = 150.0f + p[2];
                         f0[3] = p[3];
                         f0[4] = p[4];
                     }
-
                     if (f1[0] != -1.0f) {
                         f1[1] = p[1] - 300.0f;
                         f1[2] = 150.0f + p[2];
                         f1[3] = p[3];
                         f1[4] = p[4];
                     }
-
                     if (f2[0] != -1.0f) {
                         f2[1] = p[1];
                         f2[2] = 300.0f + p[2];
                         f2[3] = p[3];
                         f2[4] = p[4];
+
+
+
                         return;
-                    }
-                    break;
-                }
-            }
-            else {
+                    } break; } } else {
                 if (game->areaPrev == 2) {
                     switch (fieldtype) {
                     case 10:
@@ -2659,37 +2738,41 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                     position[0] = fieldStartPos[0];
                     position[1] = fieldStartPos[1];
                     position[2] = fieldStartPos[2];
+
+
+
                     position[3] = 0.0f;
                 }
+
+
+
 
                 p[1] = position[0];
                 p[2] = position[1];
                 p[3] = position[2];
                 p[4] = position[3];
+
                 if (f0[0] != -1.0f) {
                     f0[1] = 200.0f + p[1];
                     f0[2] = 100.0f + p[2];
                     f0[3] = p[3];
                     f0[4] = p[4];
                 }
-
                 if (f1[0] != -1.0f) {
                     f1[1] = p[1] - 200.0f;
                     f1[2] = 100.0f + p[2];
                     f1[3] = p[3];
                     f1[4] = p[4];
                 }
-
                 if (f2[0] != -1.0f) {
                     f2[1] = p[1];
                     f2[2] = 300.0f + p[2];
                     f2[3] = p[3];
                     f2[4] = p[4];
-                    return;
-                }
-            }
-        }
-        else {
+
+
+
+                    return; } } } else {
             if (game->areaPrev == 2) {
                 switch (fieldtype) {
                 case 10:
@@ -2711,8 +2794,7 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                     position[3] = 0.0f;
                     break;
                 }
-            }
-            else {
+            } else {
                 position[0] = fieldStartPos[0];
                 position[1] = fieldStartPos[1];
                 position[2] = fieldStartPos[2];
@@ -2723,34 +2805,35 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             p[2] = position[1];
             p[3] = position[2];
             p[4] = position[3];
+
             if (f0[0] != -1.0f) {
                 f0[1] = 200.0f + p[1];
                 f0[2] = 100.0f + p[2];
                 f0[3] = p[3];
                 f0[4] = p[4];
             }
-
             if (f1[0] != -1.0f) {
                 f1[1] = p[1] - 200.0f;
                 f1[2] = 100.0f + p[2];
                 f1[3] = p[3];
                 f1[4] = p[4];
             }
-
             if (f2[0] != -1.0f) {
                 f2[1] = p[1];
                 f2[2] = 300.0f + p[2];
                 f2[3] = p[3];
                 f2[4] = p[4];
+
+
+
                 return;
-            }
-        }
-        break;
+            } } break;
     case 2:
         p[1] = position[0];
         p[2] = position[1];
         p[3] = position[2];
-        rot[2] = p[4] = position[3];
+        p[4] = position[3];
+        rot[2] = p[4];
         if (f0[0] != -1.0f) {
             temp[0] = 300.0f;
             temp[1] = -150.0f;
@@ -2761,12 +2844,12 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             pos[0] += p[1];
             pos[1] += p[2];
             pos[2] += p[3];
+
             f0[1] = pos[0];
             f0[2] = pos[1];
             f0[3] = pos[2];
             f0[4] = p[4];
         }
-
         if (f1[0] != -1.0f) {
             temp[0] = -300.0f;
             temp[1] = -150.0f;
@@ -2777,12 +2860,12 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             pos[0] += p[1];
             pos[1] += p[2];
             pos[2] += p[3];
+
             f1[1] = pos[0];
             f1[2] = pos[1];
             f1[3] = pos[2];
             f1[4] = p[4];
         }
-
         if (f2[0] != -1.0f) {
             temp[0] = 0.0f;
             temp[1] = -300.0f;
@@ -2793,6 +2876,7 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             pos[0] += p[1];
             pos[1] += p[2];
             pos[2] += p[3];
+
             f2[1] = pos[0];
             f2[2] = pos[1];
             f2[3] = pos[2];
@@ -2800,6 +2884,8 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
         }
         break;
     }
+
+
 }
 
 #line 2978

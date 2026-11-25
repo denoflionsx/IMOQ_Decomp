@@ -531,7 +531,8 @@ void kyviaGomora::Affect()
             affectType = 0;
             break;
         case 21:
-            maxHP = HP = mhp / 10;
+            HP = mhp / 10;
+            maxHP = mhp / 10;
             ((ccBossParam*)personality)->SetPP(-1);
             ((ccBossParam*)personality)->PPcount = 0;
             break;

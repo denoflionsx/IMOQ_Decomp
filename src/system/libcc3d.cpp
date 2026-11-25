@@ -1730,15 +1730,16 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
     __int128* dp1;
     int i;
 
-    if ((dup & 0x2000) && material) {
-        data = material;
-        material = new ccMaterial(*(ccMaterial*)data);
-        if (dupFlag & 0x2000) {
-            delete (ccMaterial*)data;
-        }
+    if (dup & 0x2000) {
+        if (material) {
+            data = material;
+            material = new ccMaterial(*(ccMaterial*)data);
+            if (dupFlag & 0x2000) {
+                delete (ccMaterial*)data;
+            }
 
-        dupFlag |= 0x2000;
-    }
+            dupFlag |= 0x2000;
+        } }
 
     f = 0;
     if (type & 2) {
@@ -1746,71 +1747,77 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
     }
 
     if (type & 4) {
-        if ((dup & 0xF) && (data = csBoneData)) {
-            dp1 = (__int128*)ccMalloc(csBoneSize * 16);
-            dp0 = (__int128*)data;
+        if (dup & 0xF) {
+            if (data = csBoneData) {
+                dp1 = (__int128*)ccMalloc(csBoneSize * 16);
+                dp0 = (__int128*)data;
 
-            // Retail bug: copies the new, uninitialized buffer over the old
-            for (i = 0; i < csBoneSize; i++) { dp0[i] = dp1[i]; }
+                // Retail bug: copies the new, uninitialized buffer over the old
+                for (i = 0; i < csBoneSize; i++) { dp0[i] = dp1[i]; }
 
-            csBoneData = dp1;
-            if (dupFlag & 0xF) {
-                ccFree(data);
-            }
+                csBoneData = dp1;
+                if (dupFlag & 0xF) {
+                    ccFree(data);
+                }
 
-            dupFlag |= 0xF;
-        }
+                dupFlag |= 0xF;
+            } }
     }
     else {
-        if ((dup & 1) && (data = vertexData)) {
-            vertexData = ccModelDmaVertex_Duplicate((ccModelDmaVertex*)data, vertexNum);
-            if (dupFlag & 1) {
-                ccFree(data);
-            }
+        if (dup & 1) {
+            if (data = vertexData) {
+                vertexData = ccModelDmaVertex_Duplicate((ccModelDmaVertex*)data, vertexNum);
+                if (dupFlag & 1) {
+                    ccFree(data);
+                }
 
-            f = 1;
-            dupFlag |= 1;
-        }
+                f = 1;
+                dupFlag |= 1;
+            } }
 
-        if ((dup & 2) && (data = normalData)) {
-            normalData = ccModelDmaNormal_Duplicate((ccModelDmaNormal*)data, vertexNum);
-            if (dupFlag & 2) {
-                ccFree(data);
-            }
+        if (dup & 2) {
+            if (data = normalData) {
+                normalData = ccModelDmaNormal_Duplicate((ccModelDmaNormal*)data, vertexNum);
+                if (dupFlag & 2) {
+                    ccFree(data);
+                }
 
-            f = 1;
-            dupFlag |= 2;
-        }
+                f = 1;
+                dupFlag |= 2;
+            } }
 
-        if ((dup & 4) && (data = colorData)) {
-            colorData = ccModelDmaColor_Duplicate((ccModelDmaColor*)data, vertexNum);
-            if (dupFlag & 4) {
-                ccFree(data);
-            }
+        if (dup & 4) {
+            if (data = colorData) {
+                colorData = ccModelDmaColor_Duplicate((ccModelDmaColor*)data, vertexNum);
+                if (dupFlag & 4) {
+                    ccFree(data);
+                }
 
-            f = 1;
-            dupFlag |= 4;
-        }
+                f = 1;
+                dupFlag |= 4;
+            } }
 
-        if ((dup & 8) && (data = stData)) {
-            stData = ccModelDmaST_Duplicate((ccModelDmaST*)data, vertexNum);
-            if (dupFlag & 8) {
-                ccFree(data);
-            }
+        if (dup & 8) {
+            if (data = stData) {
+                stData = ccModelDmaST_Duplicate((ccModelDmaST*)data, vertexNum);
+                if (dupFlag & 8) {
+                    ccFree(data);
+                }
 
-            f = 1;
-            dupFlag |= 8;
-        }
+                f = 1;
+                dupFlag |= 8;
+            } }
 
-        if (f && dmaTagData) {
-            if (dupFlag & 0x100) {
-                ccFree(dmaTagData);
-            }
+        if (f) {
+            if (dmaTagData) {
+                if (dupFlag & 0x100) {
+                    ccFree(dmaTagData);
+                }
 
-            dmaTagData = (_sceDmaTag*)ccMalloc(dmaTagSize);
-            ccModelDmaData_SetDmaTag(this, type);
-            dupFlag |= 0x100;
-        }
+                dmaTagData = (_sceDmaTag*)ccMalloc(dmaTagSize);
+                ccModelDmaData_SetDmaTag(this, type);
+                dupFlag |= 0x100;
+            } }
     }
 }
 
@@ -2005,9 +2012,10 @@ void ccModel::Duplicate(unsigned int dup)
 {
     int i;
 
-    if ((dup & 0x20) && bbox) {
-        DuplicateBbox(this, bbox);
-    }
+    if (dup & 0x20) {
+        if (bbox) {
+            DuplicateBbox(this, bbox);
+        } }
 
     for (i = 0; i < mmatNum; i++) {
         mmat[i].Duplicate(dup, type);
@@ -4125,117 +4133,118 @@ void ccModel::Draw(ccDrawModelParam* param)
     unsigned int l_mmatNum;
     ccMmat* l_mmat;
 
-    if (mmatNum && !(param->transparency < 0.0078125f)) {
-        param->vertexScale = vertexScale; param->type = type; param->flag = flag; param->model = this;
-        sceVu0MulMatrix(param->local_screen, param->view->world_screen, *param->local_world);
-        bf = 2;
-        if (bbox) {
-            bf = CheckBBox(bbox, param);
-            if (!bf) {
+    if (mmatNum) {
+        if (!(param->transparency < 0.0078125f)) {
+            param->vertexScale = vertexScale; param->type = type; param->flag = flag; param->model = this;
+            sceVu0MulMatrix(param->local_screen, param->view->world_screen, *param->local_world);
+            bf = 2;
+            if (bbox) {
+                bf = CheckBBox(bbox, param);
+                if (!bf) {
+                    return;
+                }
+
+                sceVu0ApplyMatrix(param->center, param->local_screen, bbox->center);
+                param->center[0] /= param->center[3];
+                param->center[1] /= param->center[3];
+                param->center[2] /= param->center[3];
+                param->center[3] = 1.0f;
+            }
+            else {
+                param->center[0] = param->local_screen[0][3] / param->local_screen[3][3];
+                param->center[1] = param->local_screen[1][3] / param->local_screen[3][3];
+                param->center[2] = param->local_screen[2][3] / param->local_screen[3][3];
+                param->center[3] = 1.0f;
+            }
+
+            if (type & 7) {
+                param->env->SetLightMatrix(param->lightNormal, param->lightColor, (*param->local_world)[3]);
+                param->microCode = (bf == 1) ? (spointer)mc_DrawTriL >> 3 : (spointer)mc_DrawTriLC >> 3;
+            }
+            else {
+                param->microCode = (bf == 1) ? (spointer)mc_DrawTriFast >> 3 : (spointer)mc_DrawTriSFast >> 3;
+            }
+
+            param->alpha = *(ulong*)&alpha;
+            param->test = test;
+            param->flag = flag;
+            if (type & 4) {
+                DrawBoneType(param);
                 return;
             }
 
-            sceVu0ApplyMatrix(param->center, param->local_screen, bbox->center);
-            param->center[0] /= param->center[3];
-            param->center[1] /= param->center[3];
-            param->center[2] /= param->center[3];
-            param->center[3] = 1.0f;
-        }
-        else {
-            param->center[0] = param->local_screen[0][3] / param->local_screen[3][3];
-            param->center[1] = param->local_screen[1][3] / param->local_screen[3][3];
-            param->center[2] = param->local_screen[2][3] / param->local_screen[3][3];
-            param->center[3] = 1.0f;
-        }
+            l_mmatNum = mmatNum;
+            nmdl = 0;
+            l_mmat = mmat;
+            smdl = 0;
+            for (i = 0; i < l_mmatNum; i++, l_mmat++) {
+                nowMat = l_mmat->material;
+                param->t = nowMat->transparency * param->transparency;
+                if (param->t < 0.0078125f) {
+                    continue;
+                }
 
-        if (type & 7) {
-            param->env->SetLightMatrix(param->lightNormal, param->lightColor, (*param->local_world)[3]);
-            param->microCode = (bf == 1) ? (spointer)mc_DrawTriL >> 3 : (spointer)mc_DrawTriLC >> 3;
-        }
-        else {
-            param->microCode = (bf == 1) ? (spointer)mc_DrawTriFast >> 3 : (spointer)mc_DrawTriSFast >> 3;
-        }
+                param->material = nowMat;
+                param->rwflag = 0; param->dmaTagSize = l_mmat->dmaTagSize; param->dmaTagData = l_mmat->dmaTagData; param->vertexNum = l_mmat->vertexNum; param->vertexData = l_mmat->vertexData; param->normalData = l_mmat->normalData; param->colorData = l_mmat->colorData; param->stData = l_mmat->stData; param->mmat = l_mmat; param->mmatNum = i;
+                if (param->modifier) {
+                    param->modifier->Modify(param);
+                }
 
-        param->alpha = *(ulong*)&alpha;
-        param->test = test;
-        param->flag = flag;
-        if (type & 4) {
-            DrawBoneType(param);
-            return;
-        }
-
-        l_mmatNum = mmatNum;
-        nmdl = 0;
-        l_mmat = mmat;
-        smdl = 0;
-        for (i = 0; i < l_mmatNum; i++, l_mmat++) {
-            nowMat = l_mmat->material;
-            param->t = nowMat->transparency * param->transparency;
-            if (param->t < 0.0078125f) {
-                continue;
-            }
-
-            param->material = nowMat;
-            param->rwflag = 0; param->dmaTagSize = l_mmat->dmaTagSize; param->dmaTagData = l_mmat->dmaTagData; param->vertexNum = l_mmat->vertexNum; param->vertexData = l_mmat->vertexData; param->normalData = l_mmat->normalData; param->colorData = l_mmat->colorData; param->stData = l_mmat->stData; param->mmat = l_mmat; param->mmatNum = i;
-            if (param->modifier) {
-                param->modifier->Modify(param);
-            }
-
-            if (param->t < 0.9921875f || (param->flag & 0x20) || (nowMat->tex.texChunk ? nowMat->tex.texChunk->flag & 8 : 0)) {
-                if (!smdl) {
-                    smdl = ccSetMatrixPacket(param);
+                if (param->t < 0.9921875f || (param->flag & 0x20) || (nowMat->tex.texChunk ? nowMat->tex.texChunk->flag & 8 : 0)) {
                     if (!smdl) {
+                        smdl = ccSetMatrixPacket(param);
+                        if (!smdl) {
+                            return;
+                        }
+                    }
+
+                    mdlpk = ccSetModelPacket(param);
+                    if (!mdlpk) {
                         return;
                     }
-                }
 
-                mdlpk = ccSetModelPacket(param);
-                if (!mdlpk) {
-                    return;
-                }
+                    matpk = ccSetMaterialPacket(param);
+                    if (!matpk) {
+                        return;
+                    }
 
-                matpk = ccSetMaterialPacket(param);
-                if (!matpk) {
-                    return;
+                    AddPacketAfter(mdlpk, mdlpk, &smdl->d0.nextTag);
+                    AddPacketAfter(matpk, matpk, &smdl->d0.nextTag);
                 }
-
-                AddPacketAfter(mdlpk, mdlpk, &smdl->d0.nextTag);
-                AddPacketAfter(matpk, matpk, &smdl->d0.nextTag);
-            }
-            else {
-                param->t = 1.0f;
-                if (!nmdl) {
-                    nmdl = ccSetMatrixPacket(param);
+                else {
+                    param->t = 1.0f;
                     if (!nmdl) {
+                        nmdl = ccSetMatrixPacket(param);
+                        if (!nmdl) {
+                            return;
+                        }
+                    }
+
+                    mdlpk = ccSetModelPacket(param);
+                    if (!mdlpk) {
                         return;
                     }
-                }
 
-                mdlpk = ccSetModelPacket(param);
-                if (!mdlpk) {
-                    return;
-                }
+                    matpk = ccSetMaterialPacket(param);
+                    if (!matpk) {
+                        return;
+                    }
 
-                matpk = ccSetMaterialPacket(param);
-                if (!matpk) {
-                    return;
+                    AddPacketAfter(mdlpk, mdlpk, &nmdl->d0.nextTag);
+                    AddPacketAfter(matpk, matpk, &nmdl->d0.nextTag);
                 }
-
-                AddPacketAfter(mdlpk, mdlpk, &nmdl->d0.nextTag);
-                AddPacketAfter(matpk, matpk, &nmdl->d0.nextTag);
             }
-        }
 
-        if (smdl) {
-            LoadUseMaterials(this, param->layer, &smdl->d0.nextTag);
-            param->layer->sort.Add(param->center[2], &smdl->d0.nextTag, &smdl->d1.nextTag);
-        }
+            if (smdl) {
+                LoadUseMaterials(this, param->layer, &smdl->d0.nextTag);
+                param->layer->sort.Add(param->center[2], &smdl->d0.nextTag, &smdl->d1.nextTag);
+            }
 
-        if (nmdl) {
-            LoadUseMaterials(this, param->layer, &nmdl->d0.nextTag);
-            AddPacketFront(param->layer, &nmdl->d0.nextTag, &nmdl->d1.nextTag);
-        }
-    }
+            if (nmdl) {
+                LoadUseMaterials(this, param->layer, &nmdl->d0.nextTag);
+                AddPacketFront(param->layer, &nmdl->d0.nextTag, &nmdl->d1.nextTag);
+            }
+        } }
 }
 
 #line 6381

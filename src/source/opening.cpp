@@ -1195,9 +1195,10 @@ void ccOpening_Control::PlayOption()
         m_OptAct++;
         break;
     case 2:
-        if (dtMenu->CheckMenuType() == 1 && (ccSys->pad[0].push & saveData->assignPADcancel)) {
-            m_OptAct++;
-        }
+        if (dtMenu->CheckMenuType() == 1) {
+            if (ccSys->pad[0].push & saveData->assignPADcancel) {
+                m_OptAct++;
+            } }
         break;
     case 3:
         if (dtMenu->CheckMenuType() == -1) {
@@ -1209,7 +1210,8 @@ void ccOpening_Control::PlayOption()
         if (m_OptSW) {
             m_OptAct = 0;
             ChangeMainAct(5);
-            m_Transparency = m_Transparency_ico = 1.0f;
+            m_Transparency_ico = 1.0f;
+            m_Transparency = m_Transparency_ico;
             m_Mask |= 2;
         }
         break;

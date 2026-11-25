@@ -2025,85 +2025,110 @@ ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(sceVu0FVECTOR* POS, float r
 
 
 }
-#line 2825
+#line 2876
 
 void ccBossEffMeteoriteMissile::Draw()
 {
-    sceVu0FVECTOR PosP;
-    sceVu0FVECTOR TPosP;
-    sceVu0FVECTOR tempRot;
-    sceVu0FVECTOR Tscale;
-    int no;
-    float Spoint;
-    float Tpoint;
-    ccParticleGenerator* gp;
-    ccParticleGenerator* killgp;
-    ccParticleGenerator* killgp2;
-    ccParticleGenerator* killgp3;
-    sceVu0FVECTOR rot;
-    int v;
-    sceVu0FVECTOR dmy;
-
-    // Unused
-    Spoint = 1.0f;
-    Tpoint = 0.015f;
-    killgp3 = 0; // UNUSED: for DWARF
+    sceVu0FVECTOR PosP; sceVu0FVECTOR TPosP;
+    sceVu0FVECTOR tempRot; sceVu0FVECTOR Tscale; int no; float Spoint; float Tpoint;
+    ccParticleGenerator* gp; ccParticleGenerator* killgp;
+    ccParticleGenerator* killgp2; ccParticleGenerator* killgp3;
+    sceVu0FVECTOR rot; int v; sceVu0FVECTOR dmy; // Unused
+    Spoint = 1.0f; Tpoint = 0.015f; killgp3 = 0; // UNUSED: for DWARF
     ClearVector(PosP);
     ClearVector(TPosP);
     ClearVector(tempRot);
     ClearVector(Tscale);
+
     Tscale[0] = 3.0f;
     Tscale[1] = 3.0f;
     Tscale[2] = 3.0f;
+
+
+
     for (no = 0; no < INnum; no++) {
+
+
         if (!EnyFlg[no]) {
+
             Spline(NowPos[no], Start[no], Pos2[no], Pos3[no], End[no], Time[no]);
+
             sceVu0AddVector(NowPos[no], Pos, NowPos[no]);
+
             EffAnm[no].SetLocalTp(0.5f);
             EffAnm[no].SetMatrix_PosRotXYZScale(NowPos[no], tempRot, Tscale);
+
             EffAnm[no].Draw();
         }
 
+
+
+
+
         if (Time[no] > 0.984 && !EnyFlg[no]) {
+
+
+
             ClearVector(rot);
+
             cameraGetRot(rot, 2);
+
             v = 75;
+
+
+
             killgp = Pgptemp[no];
             killgp->ParticleDelete();
+
+
+
             killgp2 = Pgptemp2[no];
             killgp2->ParticleDelete();
+
+
+
+
             EnyFlg[no] = 1;
+
             ccSeOn3DNote(35, Pos, 60);
+
             if (no == 0) {
+
+
                 gp = new ccParticleGenerator(&BurstSmokeGenerator[8], &BurstSmokeForceField[11], &BurstSmokeForceField[12], &BurstSmokeForceField[13], 0);
                 sceVu0CopyVector(gp->pos, Pos);
                 if (gp) { gp->distSW = 0; }
-
                 startParticleGenerator(gp);
+
                 gp = new ccParticleGenerator(&BurstSmokeGenerator[9], &BurstSmokeForceField[11], &BurstSmokeForceField[12], &BurstSmokeForceField[14], 0);
                 sceVu0CopyVector(gp->pos, Pos);
                 if (gp) { gp->distSW = 0; }
-
                 startParticleGenerator(gp);
+
+
                 ClearVector(dmy);
                 dmy[2] = 120.0f;
+
                 gp = new ccParticleGenerator(&BurstSmokeGenerator[11], &BurstSmokeForceField[17], &BurstSmokeForceField[12], &BurstSmokeForceField[16], 0);
                 sceVu0AddVector(dmy, dmy, Pos);
                 sceVu0CopyVector(gp->pos, dmy);
-                if (gp) { gp->distSW = 0;
-                }
-
+                if (gp) { gp->distSW = 0; }
                 startParticleGenerator(gp);
+
                 rot[2] -= 3.1415927f;
                 rot[0] = 0.0f;
                 rot[1] = 0.0f;
                 if (rot[2] > 3.1415927f) { rot[2] -= 6.2831855f; }
-
                 if (rot[2] < -3.1415927f) { rot[2] += 6.2831855f; }
 
                 effSmokeRock(NowPos[no], rot, v, 0, 20, -1);
             }
         }
+
+
+
+
+
 
         if (EnyFlg[no]) {
             Enyint[no]++;
@@ -2111,24 +2136,25 @@ void ccBossEffMeteoriteMissile::Draw()
             }
         }
 
-        if (no == 0 && (Enyint[no] == 20 || Enyint[no] == 60)) {
-            if (m_cbFunc) { m_cbFunc(Pos);
-            }
-        }
 
+        if (no == 0) {
+            if (Enyint[no] == 20 || Enyint[no] == 60) {
+
+                if (m_cbFunc) { m_cbFunc(Pos);
+                }
+            } }
         Time[no] += t[no];
     }
+
 
     for (no = 0; no < INnum; no++) {
         if (EnyFlg[no] == 1) {
             if (Enyint[no] < 90) {
-                return;
-            }
-        }
-        else {
+                return; }
+        } else {
             return;
-        }
-    }
+        } }
+
 
     m_bEnabled = 0;
 }
@@ -3001,6 +3027,7 @@ void ccBossEffMagicalBall::Draw()
     }
 }
 
+#line 3953
 void ccBossEffMagicalBall::DrawPlasma()
 {
     int n;
@@ -3012,61 +3039,121 @@ void ccBossEffMagicalBall::DrawPlasma()
     sceVu0FMATRIX Mat;
     sceVu0FMATRIX Mat2;
     int nrot;
-
     SubScale[0] = 2.0f;
     SubScale[1] = 2.0f;
+
     SubScale[2] = 1.0f;
+
     ClearVector(Dammy);
     sceVu0UnitMatrix(Mat);
+
     for (n = 0; n < NUM; n++) {
+
+
+
         if (time[n] >= 0.0f) {
             if (time[n] > 1.0f) {
                 time[n] = 0.0f;
                 Mode[n]++;
+
             }
 
             // Retail: PlPos keeps its last value in the other states
+
             switch (Mode[n]) {
             case 1:
+
                 Spline(PlPos, SBpoint3[n], SBpoint3[n], SBpoint2[n], SBpoint1[n], time[n]);
+
                 break;
+
             case 2:
                 Spline(PlPos, SBpoint3[n], SBpoint2[n], SBpoint1[n], Dammy, time[n]);
+
+
                 break;
+
             case 3:
                 Spline(PlPos, SBpoint2[n], SBpoint1[n], Dammy, Dammy, time[n]);
+
+
                 break;
             case 4:
-                if (n != 0 && n % 3 == 0) {
-                    if (m_cbFunc) { m_cbFunc(Pos, 0);
-                    }
-                }
+
+
+
+                if (n != 0) {
+                    if (n % 3 == 0) {
+                        if (m_cbFunc) { m_cbFunc(Pos, 0);
+                        }
+                    } }
 
                 Mode[n] = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 SBpoint1[n][3] = 1.0f;
                 SBpoint2[n][3] = 1.0f;
                 SBpoint3[n][3] = 1.0f;
+
+
                 SetT[n] -= TempT[n];
                 break;
+
             }
+
+
+
 
             if (SetT[n] < 0.0f) { SetT[n] = 1.0f;
             }
-
             sceVu0CopyVector(PlPos2, PlPos);
             sceVu0UnitMatrix(Mat);
+
             sceVu0RotMatrixX(Mat, Mat, Rot[0]);
             sceVu0RotMatrixY(Mat, Mat, Rot[1]);
             sceVu0RotMatrixZ(Mat, Mat, Rot[2]);
+
+
+
             sceVu0RotMatrixX(Mat2, Mat, -3.1415927f);
+
             sceVu0ApplyMatrix(PlPos, Mat, PlPos);
             sceVu0ApplyMatrix(PlPos2, Mat2, PlPos2);
+
             sceVu0AddVector(PlaPos[n], Pos, PlPos);
             sceVu0AddVector(PlaPos2[n], Pos, PlPos2);
+
+
+
+
+
+
+
+
+
         }
 
         time[n] += 0.2f;
+
+
+
+
     }
+
 
     Count++;
     c = Count % 30;
@@ -3076,7 +3163,6 @@ void ccBossEffMagicalBall::DrawPlasma()
     for (nrot = 0; nrot < 3; nrot++) {
         Rot[nrot] += 0.03f;
         if (Rot[nrot] > 3.1415927f) { Rot[nrot] -= 6.2831855f; }
-
         if (Rot[nrot] < -3.1415927f) { Rot[nrot] += 6.2831855f; }
     }
 }

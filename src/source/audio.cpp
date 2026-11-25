@@ -1012,13 +1012,15 @@ void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
     }
 
     Listremit = Number - (MinMax + Numremit);
-    if (shiftRemit < listNO - MinMax && SW == 1 && Listremit > 0) {
-        MinMax++;
-    }
+    if (shiftRemit < listNO - MinMax) {
+        if (SW == 1 && Listremit > 0) {
+            MinMax++;
+        } }
 
-    if (SW == 2 && MinMax > 0 && listNO - UpRemit < MinMax) {
-        MinMax--;
-    }
+    if (SW == 2 && MinMax > 0) {
+        if (listNO - UpRemit < MinMax) {
+            MinMax--;
+        } }
 }
 
 // FAKEMATCH

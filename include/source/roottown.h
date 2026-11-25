@@ -11,7 +11,7 @@ class ccLight;
 class ccMask;
 class ccStream;
 
-#line 54
+#line 51
 class ROOTTOWN {
 public:
     /* 0x00 */ int townCode;

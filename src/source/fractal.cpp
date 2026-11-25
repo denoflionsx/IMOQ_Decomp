@@ -270,125 +270,131 @@ void FIREFLY::Init(ccStream* c, int l)
 
     blurMax = 16;
 }
-#line 309
+#line 376
 
 void FIREFLY::Move()
 {
-    int i;
-    int j;
-    int r;
-    float l;
+    int i; int j;
+    int r; float l;
     float x;
     float y;
     sceVu0FVECTOR lp;
     sceVu0FVECTOR vec;
-
     if (t < 1.0f) {
         t += 0.1f;
     }
 
+
+
+
+
+
+
+
+
+
+
     pos[0] = base[0] + pathX1->GetValue(1.0f);
     pos[1] = base[1] + pathY1->GetValue(1.0f);
     pos[2] = base[2] + pathZ1->GetValue(1.0f);
+
+
     sleep--;
     if (sleep == 0) {
         for (i = blurMax - 1; i > 0; i--) {
             sceVu0CopyVector(blurPos[i], blurPos[i - 1]);
         }
-
         sceVu0CopyVector(blurPos[0], oldPos);
         if (blurNum < blurMax) { blurNum++;
-        }
-
-        sleep = step;
+        } sleep = step;
     }
 
     sceVu0SubVector(vec, oldPos, pos);
     sceVu0CopyVector(oldPos, pos);
+
     anum++;
     if (anum >= 100) { anum = 0;
     }
-
     ccTransPosW2P(lp, pos);
+
     x = lp[0] * lp[0];
     y = lp[1] * lp[1];
     l = sqrt(x + y);
+
     if (l > 3000.0f) {
         t = 0.0f;
         base[0] = fieldrand(5000);
         base[1] = fieldrand(5000);
         base[0] -= 2500.0f;
         base[1] -= 2500.0f;
+
         ccTransPosP2W(base, base);
+
         if (worldman->GetFieldType() != 4) {
             base[2] = worldman->GetHeight(base[0], base[1]); }
-        else {
-            base[2] = 0.0f;
+        else { base[2] = 0.0f;
         }
     }
 
     if (hack == 0) {
-        if (sparkNum < 3 && fieldrand(100) > 80) {
-            for (i = 0; i < 3; i++) {
-                if (!spark[i]) {
-                    break;
-                }
-            }
+        if (sparkNum < 3) {
 
-            sparkNum++;
-            spark[i] = new FIREFLY2;
-            if (fieldrand(100) > 40) {
-                sceVu0Normalize(vec, vec);
-                r = fieldrand(100);
-                l = (float)r / 100.0f;
-                l -= 0.5f;
-                vec[0] += l;
-                r = fieldrand(100);
-                l = (float)r / 100.0f;
-                l -= 0.5f;
-                vec[1] += l;
-                r = fieldrand(100);
-                l = (float)r / 100.0f;
-                l -= 0.5f;
-                vec[2] += l;
-                if (worldman->GetFieldType() == 9) {
-                    spark[i]->Init(ccs, "EFF_sfzfir1", pos, vec); }
-                else {
-                    spark[i]->Init(ccs, "EFF_sfpfir_1", pos, vec);
-                }
+            if (fieldrand(100) > 80) {
+                for (i = 0; i < 3; i++) {
+                    if (!spark[i]) {
+                        break; } }
 
-                spark[i]->speed = 1.5f;
-                spark[i]->eff[0]->scaleX = 0.5f;
-                spark[i]->eff[0]->scaleY = 0.5f;
-            }
-            else {
-                for (j = 0; j < 3; j++) {
-                    r = fieldrand(200);
+                sparkNum++;
+                spark[i] = new FIREFLY2;
+
+                if (fieldrand(100) > 40) {
+                    sceVu0Normalize(vec, vec);
+                    r = fieldrand(100);
                     l = (float)r / 100.0f;
-                    l -= 1.0f;
-                    vec[j] = l;
+                    l -= 0.5f;
+                    vec[0] += l;
+                    r = fieldrand(100);
+                    l = (float)r / 100.0f;
+                    l -= 0.5f;
+                    vec[1] += l;
+                    r = fieldrand(100);
+                    l = (float)r / 100.0f;
+                    l -= 0.5f;
+                    vec[2] += l;
+                    if (worldman->GetFieldType() == 9) {
+                        spark[i]->Init(ccs, "EFF_sfzfir1", pos, vec); }
+                    else {
+                        spark[i]->Init(ccs, "EFF_sfpfir_1", pos, vec);
+                    }
+                    spark[i]->speed = 1.5f;
+                    spark[i]->eff[0]->scaleX = 0.5f;
+                    spark[i]->eff[0]->scaleY = 0.5f;
+                } else {
+                    for (j = 0; j < 3; j++) {
+                        r = fieldrand(200);
+                        l = (float)r / 100.0f;
+                        l -= 1.0f;
+                        vec[j] = l;
+                    }
+                    if (worldman->GetFieldType() == 9) {
+                        spark[i]->Init(ccs, "EFF_sfzfir1", pos, vec, fieldrand(5) + 15); }
+                    else {
+                        spark[i]->Init(ccs, "EFF_sfpfir_1", pos, vec, fieldrand(5) + 15);
+                    } spark[i]->speed = 5.0f;
+                    spark[i]->eff[0]->scaleX = 0.7f;
+                    spark[i]->eff[0]->scaleY = 0.7f;
                 }
+            } }
 
-                if (worldman->GetFieldType() == 9) {
-                    spark[i]->Init(ccs, "EFF_sfzfir1", pos, vec, fieldrand(5) + 15); }
-                else {
-                    spark[i]->Init(ccs, "EFF_sfpfir_1", pos, vec, fieldrand(5) + 15);
-                }
-
-                spark[i]->speed = 5.0f;
-                spark[i]->eff[0]->scaleX = 0.7f;
-                spark[i]->eff[0]->scaleY = 0.7f;
-            }
-        }
 
         if (sparkNum) {
             for (i = 0; i < 3; i++) {
                 if (spark[i]) {
+
                     spark[i]->Move();
                     if (spark[i]->eff[0]->scaleX == 0.7f) {
                         sceVu0AddVector(spark[i]->pos[0], pos, spark[i]->ofs);
                     }
-
                     if (spark[i]->life == 0) {
                         delete spark[i];
                         spark[i] = 0;
@@ -841,49 +847,50 @@ void FIREFLY2::Move()
     if (anum >= 100) { anum = 0;
     }
 
-    if (isSpark == 0 && sparkNum < 3 && fieldrand(100) > 60) {
-        for (i = 0; i < 3; i++) {
-            if (!spark[i]) {
-                break;
-            }
-        }
-
-        sparkNum++;
-        spark[i] = new FIREFLY2;
+    if (isSpark == 0 && sparkNum < 3) {
         if (fieldrand(100) > 60) {
-            r = fieldrand(100);
-            l = (float)r / 100.0f;
-            l -= 0.5f;
-            iVec[0] = -1.0f * vec[0];
-            iVec[1] = -1.0f * vec[1];
-            iVec[2] = -1.0f * vec[2];
-            iVec[0] += l;
-            r = fieldrand(100);
-            l = (float)r / 100.0f;
-            l -= 0.5f;
-            iVec[1] += l;
-            r = fieldrand(100);
-            l = (float)r / 100.0f;
-            l -= 0.5f;
-            iVec[2] += l;
-            spark[i]->Init(ccs, effname, pos[0], iVec);
-        }
-        else {
-            for (j = 0; j < 3; j++) {
-                r = fieldrand(200);
-                l = (float)r / 100.0f;
-                l -= 1.0f;
-                iVec[j] = l;
+            for (i = 0; i < 3; i++) {
+                if (!spark[i]) {
+                    break;
+                }
             }
 
-            spark[i]->Init(ccs, effname, pos[0], iVec, fieldrand(5) + 5);
-        }
+            sparkNum++;
+            spark[i] = new FIREFLY2;
+            if (fieldrand(100) > 60) {
+                r = fieldrand(100);
+                l = (float)r / 100.0f;
+                l -= 0.5f;
+                iVec[0] = -1.0f * vec[0];
+                iVec[1] = -1.0f * vec[1];
+                iVec[2] = -1.0f * vec[2];
+                iVec[0] += l;
+                r = fieldrand(100);
+                l = (float)r / 100.0f;
+                l -= 0.5f;
+                iVec[1] += l;
+                r = fieldrand(100);
+                l = (float)r / 100.0f;
+                l -= 0.5f;
+                iVec[2] += l;
+                spark[i]->Init(ccs, effname, pos[0], iVec);
+            }
+            else {
+                for (j = 0; j < 3; j++) {
+                    r = fieldrand(200);
+                    l = (float)r / 100.0f;
+                    l -= 1.0f;
+                    iVec[j] = l;
+                }
 
-        if (type == 1) { spark[i]->type = 1;
-        }
+                spark[i]->Init(ccs, effname, pos[0], iVec, fieldrand(5) + 5);
+            }
 
-        spark[i]->t = 0.2f;
-    }
+            if (type == 1) { spark[i]->type = 1;
+            }
+
+            spark[i]->t = 0.2f;
+        } }
 
     if (sparkNum) {
         for (i = 0; i < 3; i++) {

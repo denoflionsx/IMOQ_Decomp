@@ -344,19 +344,21 @@ int ccCharHit::CollisionDetection()
         }
 
         while (pp) {
-            if (pp != this && pp->hitSW && (mask & pp->type)) {
-                sceVu0SubVector(tp, pp->pos, pos);
-                dd = pp->radius + radius - sqrtf(sceVu0InnerProduct(tp, tp));
-                if (dd >= 0.0f) {
-                    sceVu0SubVector(tp, pos, pp->pos);
-                    sceVu0Normalize(tp, tp);
-                    sceVu0ScaleVector(tp, tp, dd);
-                    tp[3] = 0.0f;
-                    sceVu0AddVector(offset, offset, tp);
-                    result = 1;
-                    hitResultCharType |= pp->type;
-                }
-            }
+            if (pp != this) {
+                if (pp->hitSW) {
+                    if (mask & pp->type) {
+                        sceVu0SubVector(tp, pp->pos, pos);
+                        dd = pp->radius + radius - sqrtf(sceVu0InnerProduct(tp, tp));
+                        if (dd >= 0.0f) {
+                            sceVu0SubVector(tp, pos, pp->pos);
+                            sceVu0Normalize(tp, tp);
+                            sceVu0ScaleVector(tp, tp, dd);
+                            tp[3] = 0.0f;
+                            sceVu0AddVector(offset, offset, tp);
+                            result = 1;
+                            hitResultCharType |= pp->type;
+                        }
+                    } } }
 
             pp = pp->next;
         }

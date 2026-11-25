@@ -727,9 +727,11 @@ static void ccFileListLoad(void* data)
 
     cmp = 0;
     openNum = 0;
-    if (loadCheck() && tsm->param[1] == 0 && !ccLoadDispCheck()) {
-        ccLoadDispInit();
-    }
+    if (loadCheck()) {
+        if (tsm->param[1] == 0) {
+            if (!ccLoadDispCheck()) {
+                ccLoadDispInit();
+            } } }
 
     rb0 = new ccStreamReader;
     rb1 = new ccStreamReader;

@@ -1075,14 +1075,15 @@ static void ccSetupGameCtrl()
     }
 
     ccLoadResourceFL();
-    if (game->setupMode && strPtr) {
-        strPtr->ResetPause();
-        while (tscb->param[0] != -1) {
-            ccBreathThread(1);
-        }
+    if (game->setupMode) {
+        if (strPtr) {
+            strPtr->ResetPause();
+            while (tscb->param[0] != -1) {
+                ccBreathThread(1);
+            }
 
-        ccDeleteThread(tscb);
-    }
+            ccDeleteThread(tscb);
+        } }
 
     SetEnableReset(1, game);
     initHitCheck();
