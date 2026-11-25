@@ -333,7 +333,7 @@ ccBossKyvia04::ccBossKyvia04(int kLv)
 
     InitBossCamera(250.0f, 700.0f);
     CamRotX = 0.13f;
-    bossCam->Xrot = CamRotX;
+    bossCam->SetXrot(CamRotX);
     SetZrotControl(bossCam, 1);
 
     anmw = new ccAnm;
@@ -530,7 +530,6 @@ void ccBossKyvia04::Action()
             bossCam->QuakeCam(QuakeVector);
         }
 
-#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 2:
@@ -559,7 +558,6 @@ void ccBossKyvia04::Action()
             }
         }
 
-#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 3:
@@ -571,7 +569,6 @@ void ccBossKyvia04::Action()
         break;
     case 5:
         MegidFlame();
-#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 6:
@@ -811,6 +808,27 @@ void ccBossKyvia04::Main()
         centerDist = ccGetDist(posP, centerPosP);
         centerDirc = ccGetDirc(posP, centerPosP);
 
+
+        if (stop) {
+            stopCount++;
+            if (stopCount > 60) {
+                stopCount = 0;
+                stop = 0;
+            }
+            moveSpd = 0.0f;
+        } else {
+            stopCount = 0;
+        }
+
+
+        Think();
+
+        Action();
+
+
+        Move();
+
+
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
@@ -842,23 +860,9 @@ void ccBossKyvia04::Main()
             }
         }
 
-        if (stop) {
-            stopCount++;
-            if (stopCount > 60) {
-                stopCount = 0;
-                stop = 0;
-            }
-            moveSpd = 0.0f;
-        }
-        else {
-            stopCount = 0;
-        }
 
-        Think();
 
-        Action();
 
-        Move();
 
         if (bossCam && bossCamSW) {
             bossCam->CamMain();
@@ -1034,7 +1038,7 @@ void ccBossKyvia04::DeadCheck()
 {
     if (FightFlg && LiveFlg) {
         if (!RebirthFlg) {
-            if (SlaveCore->DeadCount == 4 && SlaveCore->DeadFlg) {
+            if (SlaveCore->GetDeadCount() == 4 && SlaveCore->DeadFlg) {
                 if (actNum != 24) {
                     ChangeAction(24, 0, 4);
                 }
@@ -1618,7 +1622,7 @@ void ccBossKyvia04::DeadKyviaAction()
             DedDmgVec[2] -= 1.0f;
             DedDmgVec[1] += 4.0f;
             bossCam->QuakeCam(QuakeVector);
-            if (SlaveCore->HP >= maxHP) {
+            if (SlaveCore->GetHP() >= maxHP) {
                 SlaveCore->HP = maxHP;
                 actProccess++;
                 actCount = 0;
@@ -2498,24 +2502,26 @@ void ccBossKyvia04::MegidFlame()
         }
         break;
     case 3:
-        ccMenu->RequestStreamMenu(0x6E, 0);
-        if (bossCam) {
-            bossCam->SetMode(5, 0.0f, 0, 0);
-            sceVu0CopyVector(LOffset, pos);
-            LOffset[1] -= 550.0f;
-            LOffset[2] += 1100.0f;
-            ClearVector(Atk_vec);
-            sceVu0UnitMatrix(Atk_mat);
-            Atk_vec[1] = -2800.0f;
-            sceVu0RotMatrixZ(Atk_mat, Atk_mat, ccRandF(0.4f));
-            sceVu0RotMatrixX(Atk_mat, Atk_mat, 0.2f);
-            sceVu0ApplyMatrix(vec, Atk_mat, Atk_vec);
-            sceVu0AddVector(vec, vec, LOffset);
-            vec[3] = 1.0f;
-            bossCam->SetFreeCamPosView(vec, LOffset);
-        }
+        if (ccMenu->CheckMenuType() == -1 && !checkPartyAnnihilation() && !compulsionGameOver) {
+            ccMenu->RequestStreamMenu(0x6E, 0);
+            if (bossCam) {
+                bossCam->SetMode(5, 0.0f, 0, 0);
+                sceVu0CopyVector(LOffset, pos);
+                LOffset[1] -= 550.0f;
+                LOffset[2] += 1100.0f;
+                ClearVector(Atk_vec);
+                sceVu0UnitMatrix(Atk_mat);
+                Atk_vec[1] = -2800.0f;
+                sceVu0RotMatrixZ(Atk_mat, Atk_mat, ccRandF(0.4f));
+                sceVu0RotMatrixX(Atk_mat, Atk_mat, 0.2f);
+                sceVu0ApplyMatrix(vec, Atk_mat, Atk_vec);
+                sceVu0AddVector(vec, vec, LOffset);
+                vec[3] = 1.0f;
+                bossCam->SetFreeCamPosView(vec, LOffset);
+            }
 
-        actProccess++;
+            actProccess++;
+        }
         break;
     case 4:
         actProccess++;
@@ -3068,7 +3074,7 @@ void ccBossKyvia04::BIGMegidFlame()
         actProccess++;
         break;
     case 30:
-        if (ccMenu->CheckMenuType() == -1) {
+        if (!checkPartyAnnihilation() && !compulsionGameOver && ccMenu->CheckMenuType() == -1) {
             ccMenu->RequestStreamMenu(0x6F, 0);
             actProccess++;
         }
@@ -3077,9 +3083,10 @@ void ccBossKyvia04::BIGMegidFlame()
 
         if (ccMenu->CheckMenuType() == -1) {
             actProccess++;
-#pragma stale_hascall(0, 0, 1, 0, 1)
 
-            scFadeDef->EntryFlash(50, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
+
+            scFadeDef->EntryFlash(50, 0x80FFFFFF);
 
             bossCam->SetMode(5, 0.0f, 0, 0);
 
