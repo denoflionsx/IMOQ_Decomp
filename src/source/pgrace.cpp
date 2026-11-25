@@ -227,7 +227,36 @@ char* D_006D8320[4] = { "", "ANM_xp_1st_a", "ANM_xp_2nd_a", "ANM_xp_3rd_a" };
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrace", __ct__10ccGusoRaceFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrace", __dt__10ccGusoRaceFv);
+ccGusoRace::~ccGusoRace()
+{
+    delete modelLayer;
+    delete hudLayer;
+    delete countAnm;
+    delete chnutAnm;
+    delete timeMask;
+    delete flagMask[0];
+    delete flagMask[1];
+    delete flagMask[2];
+    delete timeMask2[0];
+    delete timeMask2[1];
+    delete timeMask2[2];
+    if (cupAnm) {
+        delete cupAnm;
+    }
+
+    if (rankAnm) {
+        delete rankAnm;
+    }
+
+    // Retail tests outAnm and unk2C but deletes cupAnm and rankAnm again.
+    if (outAnm) {
+        delete cupAnm;
+    }
+
+    if (unk2C) {
+        delete rankAnm;
+    }
+}
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgrace", D_006D8330);
 

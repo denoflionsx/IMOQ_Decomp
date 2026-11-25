@@ -41,10 +41,39 @@ public:
     /* 0x2 */ short param[3];
 }; /* size 0x8 */
 
-// The running Grunty race. Only the members other code uses are recovered.
+class ccAnm;
+class ccLayer;
+class ccMask;
+class ccScFade;
+class ccStream;
+
+// The running Grunty race.
 class ccGusoRace {
 public:
-    /* 0x00 */ int unk0[25];
+    /* 0x00 */ int unk0;
+    /* 0x04 */ ccScFade* fade;
+    // Start countdown, from xp_text.
+    /* 0x08 */ ccAnm* countAnm;
+    /* 0x0C */ ccStream* countCcs;
+    // Result cup and placing from xp_cup, created at the goal.
+    /* 0x10 */ ccAnm* cupAnm;
+    /* 0x14 */ ccStream* cupCcs;
+    /* 0x18 */ ccAnm* rankAnm;
+    /* 0x1C */ ccStream* rankCcs;
+    /* 0x20 */ ccAnm* chnutAnm;
+    /* 0x24 */ ccStream* chnutCcs;
+    // ANM_xp_out_a from xp_text.
+    /* 0x28 */ ccAnm* outAnm;
+    /* 0x2C */ ccAnm* unk2C;
+    /* 0x30 */ ccStream* textCcs;
+    // HUD sprites from xp_text: race time, the three flag icons, three more times.
+    /* 0x34 */ ccMask* timeMask;
+    /* 0x38 */ ccMask* flagMask[3];
+    /* 0x44 */ ccMask* timeMask2[3];
+    /* 0x50 */ ccLayer* modelLayer;
+    /* 0x54 */ ccLayer* hudLayer;
+    // Copies of raceFlag at the start.
+    /* 0x58 */ ccRaceFlag* flag[3];
     // The course's ride tuning: speed limit, acceleration, and the movement
     // smoothing while steering and while stopping
     /* 0x64 */ float maxSpeed;
@@ -52,12 +81,38 @@ public:
     /* 0x6C */ float moveRate;
     /* 0x70 */ float stopRate;
     /* 0x74 */ int course;
-    /* 0x78 */ char unk78[0x26];
+    /* 0x78 */ int fadeNo;
+    // game->server when the race starts; indexes the per-course position tables.
+    /* 0x7C */ int server;
+    // 0 countdown, 1 running, 2 goal, 3 finished.
+    /* 0x80 */ int step;
+    /* 0x84 */ unsigned int goalStep;
+    /* 0x88 */ int cnt;
+    /* 0x8C */ short countCnt;
+    /* 0x8E */ short countNum;
+    /* 0x90 */ short time;
+    /* 0x92 */ short unk92;
+    /* 0x94 */ short unk94;
+    /* 0x96 */ short unk96;
+    // Camera scene of the opening and closing demos; 7 once the race is over.
+    /* 0x98 */ short sceneStep;
+    /* 0x9A */ char unk9A;
+    /* 0x9B */ char unk9B;
+    /* 0x9C */ char unk9C;
+    /* 0x9D */ char unk9D;
     /* 0x9E */ char flagNum;
     // Flags passed so far, by ccRaceFlag::no
-    /* 0x9F */ char flagOrder[8];
+    /* 0x9F */ char flagOrder[3];
+    // Placing, 1 to 3, after the goal.
+    /* 0xA2 */ char rank;
+    /* 0xA3 */ char unkA3;
+    /* 0xA4 */ unsigned char startFlag;
+    /* 0xA5 */ char overFlag;
+    // Set to run the race again.
+    /* 0xA6 */ unsigned char retryFlag;
     /* 0xA7 */ unsigned char endFlag;
-    /* 0xA8 */ int unkA8[2];
+    /* 0xA8 */ int unkA8;
+    /* 0xAC */ int lastCourse;
 
     ccGusoRace();
     ~ccGusoRace();
