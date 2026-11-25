@@ -32,7 +32,6 @@
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
 #include "source/vector.h"
-#include "include_asm.h"
 
 #define PI 3.1415927f
 
@@ -303,7 +302,131 @@ void ccPuccigusoStart(int num)
 }
 
 #line 279
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrider", ccPuccigusoExit__Fv);
+static void ccPuccigusoExit()
+{
+    ccSpcChar* sp;
+    int i; float angle;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR t;
+    int n;
+    int race;
+    int fd;
+    ccFileList pcgsFileList;
+
+    // Mutation: the Grunty race (in town) skips the fades and moves only the player
+    race = 0;
+    if (pgDIN == 0) {
+        if (game->area == 0) {
+            race = 1;
+        }
+        else if (game->area != 1) {
+            ccPgBgmEnd(1);
+            goto end;
+        }
+
+        camTypeLock = 1;
+
+
+        ccDeleteCmnd(pcgs);
+
+
+        pcgs->bodyHit.HitDisable();
+
+
+        if (!race) {
+            FadeScreen(fd, 10, 0, 0x80000000);
+            while (scFadeDef->CheckFade(fd)) {
+                pcgs->Main();
+                ccBreathThread(1);
+            }
+        }
+
+
+        sceVu0CopyVector(p, plw.pw->pos);
+        sceVu0CopyVector(d, plw.pw->dirc);
+
+
+        // A switch keeps retail's branch; MWCC turns the same if/else into a movz.
+        switch (race) {
+        default:
+            n = 1;
+            break;
+        case 0:
+            n = 5;
+            break;
+        }
+        for (i = 0; i < n; i++) {
+
+
+            sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
+            if (sp) {
+
+
+                if (sp->partyFlag == 1) {
+
+
+                    if (sp->condition.dead == 0) { sp->bodyHit.HitEnable(); }
+
+
+                    if (sp->base->id) {
+
+
+                        sceVu0CopyVector(sp->dirc, d);
+
+
+                        *(u_long128*)t = 0;
+                        angle = DEG2RAD(RAD2DEG(d[2]) + puccigusoAngleTbl[i]);
+                        t[0] += 150.0f * sinf(angle);
+                        t[1] -= 150.0f * cosf(angle);
+                        sceVu0AddVector(t, t, p);
+                        sceVu0CopyVector(sp->pos, t);
+                    } } }
+        }
+
+
+        ccSpcWakeup(race);
+
+
+        if (!race) {
+            SetPanelStatus(ccMenu, 1);
+
+
+            scFadeDef->ContinueFade(fd, 15, 0);
+            while (scFadeDef->CheckFade(fd)) {
+                ccBreathThread(1);
+            }
+            scFadeDef->DeleteFade(fd);
+
+
+            ccMenu->forbid = 0;
+
+            ccPgBgmEnd(0);
+        }
+    }
+    else {
+        ccPgBgmEnd(1);
+    }
+
+end:
+    i = pcgs->id;
+
+    delete pcgs;
+    pcgs = 0;
+
+
+
+    pcgsFileList.category = 11;
+    pcgsFileList.name = puccigusoCharTbl[i];
+    ccFileListDeleteOne(&pcgsFileList);
+
+
+    pgRideFlag = 0;
+    pgR = 0;
+
+
+    camTypeLock = 0;
+}
 
 ccPucciguso::ccPucciguso(int n)
 {
