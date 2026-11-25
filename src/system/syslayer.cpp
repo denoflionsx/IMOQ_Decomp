@@ -171,14 +171,19 @@ void ccRasterNoize::SetYH(int l_y, int l_h)
 {
     y = ScaleY(layer, l_y);
     h = ScaleY(layer, l_h);
-    if (h > 32) {
-        h = 32;
+    if (h > 32) h = 32;
+    // Mutation: keep the band inside the screen
+    if (y + h > ccSys->screenH) {
+        y = ccSys->screenH - h;
     }
 }
 
 void ccRasterNoize::SetY(int l_y)
 {
     y = ScaleY(layer, l_y);
+    if (y + h > ccSys->screenH) {
+        y = ccSys->screenH - h;
+    }
 }
 
 void ccRasterNoize::SetTex(unsigned int fx, unsigned int fy)
@@ -289,8 +294,15 @@ void ccRasterNoize::MakePacket()
         }
 
         AddLayerPacketFront(layer, &pk0->dtag0, &pk0->dtag0);
-        wpos[1] += y << 4;
-        wpos[3] = wpos[1] + 0x200;
+        // Mutation: near the screen bottom, take the 32 lines above the band
+        if (y + h + 32 < ccSys->screenH) {
+            wpos[1] = y << 4;
+            wpos[3] = (y + 32) << 4;
+        }
+        else {
+            wpos[1] = (y - 32) << 4;
+            wpos[3] = y << 4;
+        }
         ccMakePacketDrawBuffTrans(tbp0, 8, tpsm, 512, 32, wpos, layer);
     }
 }

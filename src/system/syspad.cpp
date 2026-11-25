@@ -362,16 +362,23 @@ void ccPad::Read()
     int pf;
     int nowid;
     if (connect != 0) {
-        if (connect != 0x50) {
-            p0 = 0;
-            pf = 0;
 
-            status = scePadGetState(port, slot);
-            switch (status) {
-            case 0:
-
-                connect = 1;
-                id = 0;
+    if (connect != 0 && connect != 0x50) {
+        p0 = 0;
+        pf = 0;
+        dircR = 0.0f;
+        dircL = 0.0f;
+        powR = 0;
+        powL = 0;
+        status = scePadGetState(port, slot);
+        switch (status) {
+        case 0:
+            connect = 1;
+            id = 0;
+            break;
+        case 6:
+        case 2:
+            if (scePadRead(port, slot, data) == 0) {
                 break;
             case 6:
             case 2:
