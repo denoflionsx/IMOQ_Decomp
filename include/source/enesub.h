@@ -101,9 +101,9 @@ public:
         return user;
     }
 
-    virtual void ctrl()
-    {
-    }
+
+
+    virtual void ctrl() { }
     /* 0x98: vtable pointer */
 }; /* size 0xa0 */
 #line 108

@@ -180,19 +180,15 @@ public:
     /* 0x18 */ float m_maxScale;
     /* 0x1C */ float m_scaleSpd;
 
-    ccBossEffAutoSamonRing(float* pos, float* dirc, float* param, int type)
-    {
-        float scale[4];
 
-        scale[0] = scale[1] = scale[2] = param[0];
-        scale[3] = 1.0f;
-        m_ring = new ccEffSamonRing(pos, dirc, scale, type);
-        m_ring->SetEnyFlg(1);
-        m_scale = param[0];
-        m_scaleSpd = param[1];
-        m_maxScale = param[2];
-        m_bEnabled = 1;
-    }
+
+
+
+
+
+
+
+    ccBossEffAutoSamonRing(float* pos, float* dirc, float* param, int type) { float scale[4]; scale[0] = scale[1] = scale[2] = param[0]; scale[3] = 1.0f; m_ring = new ccEffSamonRing(pos, dirc, scale, type); m_ring->SetEnyFlg(1); m_scale = param[0]; m_scaleSpd = param[1]; m_maxScale = param[2]; m_bEnabled = 1; }
 
     virtual void Draw();
     virtual ~ccBossEffAutoSamonRing();
@@ -1038,9 +1034,9 @@ typedef char check_size_ccBossEffDrain[sizeof(ccBossEffDrain) == 0x50 ? 1 : -1];
 class ccBossEffEruption : public ccIBossEff {
 public:
     ccBossEffEruption(float* pos, short tex);
-    virtual void Draw()
-    {
-    }
+
+
+    virtual void Draw() { }
 }; /* size 0x10 */
 #line 1042
 typedef char check_size_ccBossEffEruption[sizeof(ccBossEffEruption) == 0x10 ? 1 : -1];

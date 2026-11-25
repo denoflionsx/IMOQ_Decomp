@@ -937,10 +937,9 @@ public:
 
     ccThunderBoltElement(float* pos, int num, float range, int mode, ccEffThunderData* data);
     ~ccThunderBoltElement();
-    void Main()
-    {
-        Draw();
-    }
+#line 290
+    void Main() { Draw(); }
+#line 942
 
     void UnitPoint();
     void SetBreakPoint();
