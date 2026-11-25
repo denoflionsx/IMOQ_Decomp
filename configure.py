@@ -26,7 +26,7 @@ PATCHER = 'tools/buildtools/elf_patcher.py'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
 PREFIX = 'include/prefix.pch'
 # Settings by source directory: "dir/" covers its units; a unit key overrides.
-# MWCC 3.0.1 for the game, 3.0 for the runtime and MSL; `-sym off` where retail has no debug records.
+# MWCC 3.0b38 for the game and runtime, 3.0 for MSL; `-sym off` where retail has no debug records.
 MWCC_DEFAULT = dict(version='3.0b38', flags='-O2,p -inline auto,level=8', prefix=PREFIX)
 # Retail's data symbols: MWCC units drop external data the link stripped.
 # The retail ELF is stripped, so the located Mutation symbols stand in for its symbol table.
@@ -34,10 +34,12 @@ RETAIL_DATA = 'build/retail_data.txt'
 # Metrowerks duplicate-definition bindings by image section, as Infection's symbol table records them.
 MULTIDEFS = 'config/multidefs.txt'
 MWCC_UNITS = {
-    'mw/': dict(version='3.0', prefix=None, flags='-O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -sym off'),
+    # Outbreak links a runtime rebuilt with 3.0b38, at -O4 without short-loop padding.
+    'mw/': dict(version='3.0b38', prefix=None, flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -pragma "padloop off" -sym off'),
     'mw/MWRTTI': dict(flags='-Isrc/msl -O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
     'mw/ExceptionHandler': dict(flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
-    'mw/gcc_wrapper': dict(version='3.0.1', flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
+    'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
+    # Metrowerks built MSL against newlib 1.8's headers.
     'msl/': dict(version='3.0', prefix=None, flags='-Isrc/msl -O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
     'msl/iostream': dict(version='3.0.1'),
     'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
