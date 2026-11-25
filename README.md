@@ -20,11 +20,11 @@ load images match the USA release byte for byte.
 | Image | Matched source bytes | Total code bytes | Source matched |
 | --- | ---: | ---: | ---: |
 | Main | 928,092 | ~976,788 | ~95.0147% |
-| GCMN | 1,981,948 | ~2,014,924 | ~98.3634% |
+| GCMN | 1,989,660 | ~2,014,924 | ~98.7462% |
 | DEMO | 54,100 | 54,100 | 100% |
 | DESKTOP | 110,000 | 110,000 | 100% |
 | TOPPAGE | 16,596 | 16,596 | 100% |
-| **Total** | **3,090,736** | **~3,172,408** | **~97.4256%** |
+| **Total** | **3,098,448** | **~3,172,408** | **~97.6686%** |
 
 Code progress includes libraries and excludes assembly fallbacks, the native startup
 and SDK assembly, the VU microcode and the font images. Totals marked `~` count the
