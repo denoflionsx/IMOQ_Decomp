@@ -8,7 +8,7 @@
 #include "source/roottown.h"
 #include "source/snow.h"
 #include "source/sobj.h"
-#include "source/town06.h"
+#include "source/pgrace.h"
 #include "source/water.h"
 #include "source/world_man.h"
 #include "source/vector.h"

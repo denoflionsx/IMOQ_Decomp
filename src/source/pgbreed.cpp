@@ -13,7 +13,7 @@
 #include "source/player.h"
 #include "source/roottown.h"
 #include "source/sndlib.h"
-#include "source/town06.h"
+#include "source/pgrace.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"

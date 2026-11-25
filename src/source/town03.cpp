@@ -10,7 +10,7 @@
 #include "source/roottown.h"
 #include "source/sndlib.h"
 #include "source/sobj.h"
-#include "source/town06.h"
+#include "source/pgrace.h"
 #include "source/vector.h"
 #include "source/water.h"
 #include "source/world_man.h"

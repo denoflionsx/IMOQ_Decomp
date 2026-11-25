@@ -7,7 +7,7 @@
 #include "source/ccSaveData.h"
 #include "source/player.h"
 #include "source/sobj.h"
-#include "source/town06.h"
+#include "source/pgrace.h"
 #include "source/world_man.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
