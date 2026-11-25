@@ -95,6 +95,9 @@ int ocarinaUseFlag;
 int SelectAttackSkillResult;
 int SkillDamageValueAttributeCritical;
 int SkillDamageValueAttributeGuard;
+// Candidates of the last buff or debuff target search, latest first: five fellows or 32 enemies,
+// each list ended by a cleared entry
+static ccChar* unusedTargets[33];
 
 static inline void SetMoveRun(ccAI* a, int f)
 {
@@ -2015,10 +2018,126 @@ int ccAI::levelCheck()
 }
 
 // Nearest living enemy in caution range without sid
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchDebuffUnusedEnemy__4ccAIFi);
+ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
+{
+    class S {
+    public:
+        float dist;
+        float distm;
+        sceVu0FVECTOR posP0;
+        sceVu0FVECTOR posP1;
+        sceVu0FVECTOR posW0;
+        sceVu0FVECTOR posW1;
+        sceVu0FVECTOR posWS;
+    };
+    S* s;
+    ccChar* cmnd;
+    ccChar* ret;
+    float zOfst;
+    int i;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    ret = 0;
+    unusedTargets[0] = 0;
+    unusedTargets[32] = 0;
+    sceVu0CopyVector(s->posP0, bodyPtr->posP);
+    sceVu0CopyVector(s->posW0, bodyPtr->pos);
+    zOfst = 0.8f * bodyPtr->base->height; s->posW0[2] += zOfst;
+    s->distm = -1.0f;
+    cmnd = cmndEneRoot; if (cmnd) {
+        for (; cmnd; cmnd = cmnd->cmndLink) {
+            if (cmnd->condition.dead <= 1) {
+                // Dungeons also need line of sight
+                if (game->area == 2) {
+                    sceVu0CopyVector(s->posWS, s->posW0);
+                    sceVu0CopyVector(s->posW1, cmnd->pos);
+                    s->posW1[2] += 0.8f * bodyPtr->base->height;
+                    if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
+                        continue;
+                    }
+                }
+
+                if (!CheckTargetConditionBySkill(cmnd, sid)) {
+                    sceVu0CopyVector(s->posP1, cmnd->posP);
+                    sceVu0SubVector(s->posP1, s->posP1, s->posP0);
+                    s->posP1[2] = 0.0f;
+                    s->posP1[3] = 1.0f;
+                    s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
+                    if (s->dist < param->cautionRange) {
+                        if (s->distm >= s->dist || s->distm < 0.0f) {
+                            for (i = 31; i > 0; i--) {
+                                unusedTargets[i] = unusedTargets[i - 1];
+                            }
+
+                            unusedTargets[0] = cmnd;
+                            ret = cmnd;
+                            s->distm = s->dist;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    ccSys->spadAdrs = (upointer)s;
+    return ret;
+}
 
 // Nearest living ally in caution range without sid
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchBuffUnusedFellow__4ccAIFi);
+ccChar* ccAI::SearchBuffUnusedFellow(int sid)
+{
+    class S {
+    public:
+        float dist;
+        float distm;
+        sceVu0FVECTOR posP0;
+        sceVu0FVECTOR posP1;
+        sceVu0FVECTOR posW0;
+        sceVu0FVECTOR posW1;
+        sceVu0FVECTOR posWS;
+    };
+    S* s;
+    ccChar* cmnd;
+    ccChar* ret;
+    float zOfst;
+    int i;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    ret = 0;
+    unusedTargets[0] = 0;
+    unusedTargets[5] = 0;
+    sceVu0CopyVector(s->posP0, bodyPtr->posP);
+    sceVu0CopyVector(s->posW0, bodyPtr->pos);
+    zOfst = 0.8f * bodyPtr->base->height; s->posW0[2] += zOfst;
+    s->distm = -1.0f;
+    cmnd = cmndPcRoot; if (cmnd) {
+        for (; cmnd; cmnd = cmnd->cmndLink) {
+            if (!cmnd->condition.dead) {
+                if (!CheckTargetConditionBySkill(cmnd, sid)) {
+                    sceVu0CopyVector(s->posP1, cmnd->posP);
+                    sceVu0SubVector(s->posP1, s->posP1, s->posP0);
+                    s->posP1[2] = 0.0f;
+                    s->posP1[3] = 1.0f;
+                    s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
+                    if (s->dist < param->cautionRange) {
+                        if (s->distm >= s->dist || s->distm < 0.0f) {
+                            for (i = 4; i > 0; i--) {
+                                unusedTargets[i] = unusedTargets[i - 1];
+                            }
+
+                            unusedTargets[0] = cmnd;
+                            ret = cmnd;
+                            s->distm = s->dist;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    ccSys->spadAdrs = (upointer)s;
+    return ret;
+}
 
 int ccAI::CheckTarget(ccChar* tp)
 {
