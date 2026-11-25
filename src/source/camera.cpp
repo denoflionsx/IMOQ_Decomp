@@ -20,6 +20,9 @@
 #include "system/thread_cleanup.h"
 #include "source/spc.h"
 
+// Mutation: the PG-riding state from player.cpp.
+extern int pgRideFlag;
+
 class camShockForce {
 public:
     /* 0x00 */ int power : 4;
@@ -199,6 +202,27 @@ void cameraMain()
         }
         activeCamPtr->type = 3;
     }
+
+    if ((ccSys->pad[0].push & 1) && (ccMenu->CheckMenuType() == -1 || pgRideFlag) && camID == 1 && !eventMng->puppetShow && !camResetFlag && !camTypeLock) {
+        switch (activeCamPtr->type) {
+        case 1:
+            activeCamPtr->type = 3;
+            saveData->cameraMode = activeCamPtr->type;
+            break;
+        case 3:
+            tcam.rot2[0] = 0.0f;
+            tcam.rot2[2] = 0.0f;
+            activeCamPtr->type = 1;
+            saveData->cameraMode = activeCamPtr->type;
+            break;
+        }
+
+
+
+
+
+
+
 
     if (ccSys->pad[0].push & 1) {
         if (ccMenu->CheckMenuType() == -1 && camID == 1 && !eventMng->puppetShow && !camResetFlag && !camTypeLock) {
@@ -600,8 +624,7 @@ void cameraPosCalc(float* target, CAMERA* cam)
         sceVu0FVECTOR pp;
         *(u_long128*)mp = 0;
         sceVu0CopyVector(pp, cp);
-
-        if (ccModelHitCheckQZ(mp, pp, 25.0f, 1, 0) != -1.0f) {
+        if (ccModelHitCheckQZ(mp, pp, 25.0f, 4, 0) != -1.0f) {
             sceVu0AddVector(cp, cp, mp);
             cp[3] = 1.0f;
         }

@@ -19,12 +19,12 @@ load images match the USA release byte for byte.
 
 | Image | Matched source bytes | Total code bytes | Source matched |
 | --- | ---: | ---: | ---: |
-| Main | 272,180 | ~976,784 | ~27.8649% |
+| Main | 291,440 | ~976,784 | ~29.8367% |
 | GCMN | 132,020 | ~2,014,968 | ~6.5520% |
 | DEMO | 15,760 | ~54,100 | ~29.1312% |
-| DESKTOP | 0 | ~110,000 | 0% |
+| DESKTOP | 376 | ~110,000 | ~0.3418% |
 | TOPPAGE | 0 | ~16,596 | 0% |
-| **Total** | **419,960** | **~3,172,448** | **~13.2377%** |
+| **Total** | **439,596** | **~3,172,448** | **~13.8567%** |
 
 Code progress includes libraries and excludes assembly fallbacks, the native startup
 and SDK assembly, the VU microcode and the font images. Totals marked `~` count the
@@ -33,8 +33,9 @@ remaining Splat assembly, which still includes alignment padding.
 The retail ELF is stripped, so the layouts take their unit boundaries and symbol names
 from the Infection build: every Infection function and data input was located in the
 Mutation images by relocation-masked comparison, and the relocations of the matched code
-give the Mutation addresses of the symbols it references. 250 units compile unchanged
-from the Infection source; the others are linked from Splat assembly until ported.
+give the Mutation addresses of the symbols it references. Units identical in every section
+compile from the Infection source and ported units from their Mutation source; the others
+link from Splat assembly until ported.
 Assembly data still holds raw words where a pointer-like value cannot be bound to a symbol,
 so the current build is not yet shiftable.
 
