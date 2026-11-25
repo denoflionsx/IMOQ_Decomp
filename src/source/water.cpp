@@ -8,6 +8,9 @@
 
 #pragma optimization_level 4
 
+// Outbreak: the texture window width. Retail defines it after its users and loads it each time.
+extern const float waterWidth;
+
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
 {
@@ -63,10 +66,30 @@ void waterUVModifi(ccObj* obj)
 
             s->u = s->svec[0] / 16;
             s->v = s->svec[1] / 16;
-            s->u -= 1792.0f;
+            s->u -= 2048.0f - waterWidth / 2.0f;
             s->v -= 1824.0f;
+            if (s->u < 0.0f) {
+                s->u = 0.0f;
+            }
+            else if (s->u > waterWidth) {
+                s->u = waterWidth;
+            }
+            if (s->v < 0.0f) {
+                s->v = 0.0f;
+            }
+            else if (s->v > 448.0f) {
+                s->v = 448.0f;
+            }
 
-            s->u /= 512.0f;
+
+
+
+
+
+
+
+
+            s->u /= waterWidth;
             s->v /= 448.0f;
 
             s->stData[s->i].s = 256.0f * s->u;
@@ -142,10 +165,30 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
 
         s->u = s->svec[0] / 16;
         s->v = s->svec[1] / 16;
-        s->u -= 1792.0f;
+        s->u -= 2048.0f - waterWidth / 2.0f;
         s->v -= 1824.0f;
+        if (s->u < 0.0f) {
+            s->u = 0.0f;
+        }
+        else if (s->u > waterWidth) {
+            s->u = waterWidth;
+        }
+        if (s->v < 0.0f) {
+            s->v = 0.0f;
+        }
+        else if (s->v > 448.0f) {
+            s->v = 448.0f;
+        }
 
-        s->u /= 512.0f;
+
+
+
+
+
+
+
+
+        s->u /= waterWidth;
         s->v /= 448.0f;
 
         s->stData[s->i].s = 256.0f * s->u;
@@ -158,3 +201,5 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
     ccSys->spadAdrs = (upointer)s;
     return 1;
 }
+
+const float waterWidth = 512.0f;
