@@ -7403,6 +7403,14 @@ destructor dispatch unchanged. Only `.line` changes in the raw object;
 type-order metrics and declaration mappings are unchanged. The following thread comment retains its original logical line through a 93
 directive.
 
+`ccBoss08Root::PreDrawAnm` already has retail's five-row spacing. A bare
+77 directive before the root class places its in-class body at lines 90–94,
+reproducing the complete table byte for byte. A 53 directive after the class
+restores the following size check and all later declarations to their original
+logical lines. Keep the scale vector, animation-status store and scaled
+matrix call unchanged. Only `.line` changes in the raw object; all other
+aggregate metrics, including function attributes and type order, are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -28,6 +28,7 @@
 #include "stdlib.h"
 #include "source/boss08.h"
 
+#line 77
 class ccBoss08Root : public ccBoss {
 public:
     /* 0x29350 */ int m_quakeTime;
@@ -50,6 +51,7 @@ public:
     void Order(int order);
     ~ccBoss08Root();
 }; /* size 0x29360 */
+#line 53
 typedef char check_size_ccBoss08Root[sizeof(ccBoss08Root) == 0x29360 ? 1 : -1];
 
 class ccBoss08_b : public ccBoss {
