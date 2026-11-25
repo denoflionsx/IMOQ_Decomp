@@ -13,6 +13,7 @@
 #include "source/player.h"
 #include "source/roottown.h"
 #include "source/sndlib.h"
+#include "source/town06.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -20,6 +21,7 @@
 #include "system/font.h"
 #include "system/syshelper.h"
 #include "source/vector.h"
+#include "include_asm.h"
 
 static void ccDestPGuso(ccEntryObj* obj);
 static void dogAction(ccChar* p);
@@ -134,10 +136,22 @@ static sceVu0FVECTOR playerPos[4] = {
     { 1008.81f, -2881.62f, 0.0f, 1.0f },
 };
 static char* pgChatTbl[16] = {
-    "I wanna eat some Grunt Mints oink!", "I wanna eat Twilight Onions oink!", "I wanna eat Snaky Cactus oink!",    "I wanna eat Oh No Melon oink!",
-    "I wanna eat Cordyceps oink!",        "I wanna eat White Cherries oink!",  "I wanna eat Root Vegetables oink!", "I wanna eat La Pumpkins oink!",
-    "I wanna eat Mushrooms oink!",        "I wanna eat Mandragoras oink!",     "I wanna eat Piney Apples oink!",    "I wanna eat Immature Eggs oink!",
-    "I wanna eat Bear Cat Eggs oink!",    "I wanna eat Invisible Eggs oink!",  "I wanna eat Bloody Eggs oink!",     "I wanna eat Golden Eggs oink!",
+    "I wanna eat some Grunt Mints oink!",
+    "I wanna eat Twilight Onions oink!",
+    "I wanna eat Snakey Cactus oink!",
+    "I wanna eat Oh No Melon oink!",
+    "I wanna eat Cordyceps oink!",
+    "I wanna eat White Cherries oink!",
+    "I wanna eat Root Vegetables oink!",
+    "I wanna eat La Pumpkins oink!",
+    "I wanna eat Mushrooms oink!",
+    "I wanna eat Mandragoras oink!",
+    "I wanna eat Piney Apples oink!",
+    "I wanna eat Immature Eggs oink!",
+    "I wanna eat Bear Cat Eggs oink!",
+    "I wanna eat Invisible Eggs oink!",
+    "I wanna eat Bloody Eggs oink!",
+    "I wanna eat Golden Eggs oink!",
 };
 
 static ccPGuso* pgPtr;
@@ -149,6 +163,35 @@ static ccFileList chibiFileList[4] = {
     { -1, 0 },
 };
 
+// Mutation: the guso race's flag, text and cup
+static ccFileList raceFileList[4] = {
+    { 15, "xp_flag.ccs" },
+    { 15, "xp_text.ccs" },
+    { 15, "xp_cup.ccs" },
+    { -1, 0 },
+};
+
+// Race targets for adultMain: by course (from 1), then by runner (from 1)
+static sceVu0FVECTOR racePosTbl[5] = {
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 1525.75f, -5432.49f, 400.0f, 1.0f },
+    { 2244.13f, -4440.83f, 447.08f, 1.0f },
+    { 0.0f, -3214.27f, 329.0f, 1.0f },
+    { 216.64f, -3231.09f, 313.72f, 1.0f },
+};
+static sceVu0FVECTOR raceRunPosTbl[9] = {
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 3034.0f, 1636.14f, 400.0f, 1.0f },
+    { -2965.56f, -3460.84f, 183.36f, 1.0f },
+    { -1000.0f, 5064.22f, 400.0f, 1.0f },
+    { -2595.72f, -4231.71f, 400.0f, 1.0f },
+    { 5430.0f, 238.16f, 20.4f, 1.0f },
+    { -4586.52f, 7792.39f, 5.61f, 1.0f },
+    { -1148.31f, 622.57f, 172.48f, 1.0f },
+    { -1266.63f, -3182.56f, 408.67f, 1.0f },
+};
+
+#line 350
 void ccAddRequestFileListInu()
 {
     switch (game->town) {
@@ -159,21 +202,25 @@ void ccAddRequestFileListInu()
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod2.ccs");
         ccAddFileListName(11, "cdogbod3.ccs");
+        ccAddFileList(raceFileList);
         break;
     case 2:
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod4.ccs");
         ccAddFileListName(11, "cdogbod5.ccs");
+        ccAddFileList(raceFileList);
         break;
     case 3:
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod6.ccs");
         ccAddFileListName(11, "cdogbod7.ccs");
+        ccAddFileList(raceFileList);
         break;
     case 4:
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod8.ccs");
         ccAddFileListName(11, "cdogbod9.ccs");
+        ccAddFileList(raceFileList);
         break;
     }
 }
@@ -347,6 +394,16 @@ void ccRegisterInu()
         ccRegisterNpc(0x1C);
         break;
     }
+
+    ccInitGusoRace();
+    if (gp->type[0] && gp->type[1] && gp->type[2] && game->town) {
+        ccRegisterGimmick(0x2D);
+    }
+
+
+
+
+
 }
 
 ccChar* ccEntryChibiGuso(ccEntry* ent)
@@ -362,6 +419,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
 {
     ccEntryParam* lep;
     ccDummyPosChunk* dmy;
+    ccDummyPosRotChunk* start;
 
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
@@ -383,7 +441,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 65.0f;
     bodyHit.height = 60.0f;
-    bodyHit.type = 2;
+    bodyHit.type = 0x10;
 
     bodyHit.HitEnable();
 
@@ -442,8 +500,22 @@ ccPGuso::ccPGuso(ccEntry* ent)
             pgScale = 1.2f;
             break;
         }
-    }
-    else {
+
+    } else {
+        // Mutation: town gusos start at a marker of the adult course
+        markPos = markPosTbl[(game->town - 1) * 2 + 1];
+        if (inuID > 0x91) {
+            if ((inuID - 0x92) % 2 == 0) {
+                markPos += 1;
+            }
+            else {
+                markPos += 2;
+            }
+        }
+
+        start = (ccDummyPosRotChunk*)GetMarker(*markPos);
+        sceVu0CopyVector(pos, start->pos);
+        sceVu0CopyVector(dirc, start->rot);
         actNum = actNumOld = 9;
         pgScale = 1.0f;
     }
@@ -464,6 +536,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
     chatcnt = 0;
     chatFlag = 0;
     foodMode = 0;
+    spdeg = 0;
     switch (game->town) {
     case 1:
         discNum = 0;
@@ -619,6 +692,14 @@ unsigned char ccPGuso::main()
         return 0;
     }
 
+    if (actNum != 3 && actNum != 7) {
+        sceVu0FVECTOR tp;
+
+        ccTransPosW2M(tp, pos);
+        pos[2] = ccLandHitCheck(tp, 0x20000002);
+        hitAttribute = checkHitResultAttlibute();
+    }
+
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
         sceVu0AddVector(pos, pos, bodyHit.offset);
@@ -709,28 +790,8 @@ unsigned char ccPGuso::main()
     return 0;
 }
 
-void ccPGuso::adultMain()
-{
-    sceVu0CopyVector(bodyHit.pos, pos);
-    if (bodyHit.CollisionDetection()) {
-        sceVu0AddVector(pos, pos, bodyHit.offset);
-        sceVu0AddVector(posP, posP, bodyHit.offset);
-        sceVu0CopyVector(bodyHit.pos, pos);
-        bodyHitFlag = 1;
-        bodyHitCnt++;
-    }
-    else {
-        bodyHitFlag = 0;
-        bodyHitCnt = 0;
-    }
-
-    anm->NoteProcess();
-    anm->AnimateForward();
-    anm->SetMatrix_PosRotZYX(pos, dirc);
-    Draw();
-
-    worldman->SetActiveLayer(0);
-}
+#line 923
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", adultMain__7ccPGusoFv);
 
 // At a marker: rest, or skip ahead 1-3
 void ccPGuso::move()
@@ -1907,6 +1968,10 @@ void ccSetChibiGuso()
 
     if (gp->level == 4) {
         if (gp->type[0] && gp->type[1] && gp->type[2]) {
+            for (i = 0; i < 3; i++) {
+                ccSetRaceFlag(i);
+            }
+
             return;
         }
         gp->level = 0;
@@ -2104,8 +2169,10 @@ static void dogAction2(ccChar* p)
     case 14:
 
         inu->msgNum = 7;
+        inu->actProcess = 1;
         break;
     case 0:
+        inu->actProcess = 2;
         break;
     case 11:
         break;
