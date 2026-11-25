@@ -554,8 +554,8 @@ public:
         rn->Ctrl();
     }
 
-    // Mutation: Ctrl() in two parts, for str1040, which runs br between them;
-    // retail inlines br one level shallower than the shade
+    // FAKEMATCH: Ctrl() split around br only so str1040 inlines br one level
+    // shallower than the shade, which gives retail's saved registers
     void CtrlPre()
     {
         bs->Ctrl();
@@ -4062,6 +4062,7 @@ static void Func_str1040(ccTscb* tscb)
             }
         }
 
+        // FAKEMATCH: see ccStrEffectCtrl::CtrlPre
         ectrl->CtrlPre();
         ectrl->br->Ctrl();
         ectrl->CtrlPost();
