@@ -11010,7 +11010,7 @@ int ccAI::SelectAttackSkill(ccChar* tp)
         sp->limSP = sp->mSP;
     }
 
-    sl = saveData->GetSkillList(bodyPtr->base->id);
+    sl = SkillListOf(saveData, bodyPtr->base->id);
     if (CheckSkillMask() & 2) {
         for (i = 0; i < 20; i++) {
             sid = sl[i];
