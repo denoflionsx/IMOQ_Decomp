@@ -3105,11 +3105,10 @@ void ccSkill::UpheavalSystem()
 
     if (count == 0) {
         if (target && ccCheckTarget(target)) {
-            effMagicAttackSign(target, param->type & 0xFC);
+            sc = effMagicAttackSign(target, param->type & 0xFC); // UNUSED: for DWARF
         }
         else {
             endFlag = 1;
-
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
@@ -3121,30 +3120,25 @@ void ccSkill::UpheavalSystem()
             level = ID - 200;
             break;
         case 8:
-
             level = ID - 216;
             break;
         case 32:
-
             level = ID - 248;
             break;
         case 128:
-
             level = ID - 280;
             break;
         }
-    }
-    else if (count == START) {
+    } else if (count == START) {
         sceVu0FVECTOR pp;
         ccParticleGenerator* gp;
-        UpheavalGeneratorIndex(param->type & 0xFC, s1);
 
+        UpheavalGeneratorIndex(param->type & 0xFC, s1);
         if (level >= 3) {
             m_effElm = ccUpheavalElementGenerate(this, level);
         }
 
         gp = new ccParticleGenerator(&particleGeneratorTbl[s1], 0, 0, 0, 0);
-
         ZeroVector(pp);
         pp[2] = 40.0f;
         sceVu0CopyVector(gp->offset, pp);
@@ -3152,18 +3146,13 @@ void ccSkill::UpheavalSystem()
         startParticleGenerator(gp);
     }
 
-    if (level > 0 && (count == TC1 || count == TC1 + TS || count == TC1 + TS + TS || count == TC1 + TS + TS + TS)) {
-        s = (count - TC1) / 2 + 1;
-    }
-    if (level >= 2 && (count == TC2 || count == TC2 + TS || count == TC2 + TS + TS || count == TC2 + TS + TS + TS)) {
-        s = (count - TC2) / 2 + 5;
-    }
-    if (level >= 3 && (count == TC3 || count == TC3 + TS || count == TC3 + TS + TS || count == TC3 + TS + TS + TS)) {
-        s = (count - TC3) / 2 + 9;
-    }
-    if (level >= 4 && (count == TC4 || count == TC4 + TS || count == TC4 + TS + TS || count == TC4 + TS + TS + TS)) {
-        s = (count - TC4) / 2 + 13;
-    }
+    if (level > 0 && (count == TC1 || count == TC1 + TS || count == TC1 + TS + TS || count == TC1 + TS + TS + TS)) s = (count - TC1) / 2 + 1;
+
+    if (level >= 2 && (count == TC2 || count == TC2 + TS || count == TC2 + TS + TS || count == TC2 + TS + TS + TS)) s = (count - TC2) / 2 + 5;
+
+    if (level >= 3 && (count == TC3 || count == TC3 + TS || count == TC3 + TS + TS || count == TC3 + TS + TS + TS)) s = (count - TC3) / 2 + 9;
+
+    if (level >= 4 && (count == TC4 || count == TC4 + TS || count == TC4 + TS + TS || count == TC4 + TS + TS + TS)) s = (count - TC4) / 2 + 13;
 
     if (level < 3 && s) {
         ccEffect* eff;
@@ -3172,57 +3161,41 @@ void ccSkill::UpheavalSystem()
         float r;
         sceVu0FVECTOR pp;
         sceVu0FVECTOR rr;
-
         short pillarDegTbl[16] = { 0, -32768, 16384, -16384, 24576, -8192, 8192, -24576, -16384, 16384, 0, -32768, 8192, -24576, 24576, -8192 };
 
         switch (param->type & 0xFC) {
         case 4:
             p = s % 4 + 29;
-
             break;
         case 8:
-
             p = s % 4 + 33;
-
             break;
         case 32:
-
             p = s % 4 + 37;
-
             break;
         case 128:
-
             p = 41;
             break;
         }
 
         eff = ccNewEffect(p);
-
         if (eff) {
             eff->lifeTime = 80;
-
-            if (s < 5) {
-                r = 150.0f;
-            }
-            else if (s < 9) {
-                r = 200.0f;
-            }
-            else if (s < 13) {
-                r = 300.0f;
-            }
+            if (s < 5) { r = 150.0f; }
+            else if (s < 9) { r = 200.0f; }
+            else if (s < 13) { r = 300.0f; }
             else {
                 r = 400.0f;
             }
+
             d = DEG2RAD(pillarDegTbl[s - 1]);
             sceVu0CopyVector(pp, tStartPos);
             pp[0] += r * cosf(d);
             pp[1] += r * sinf(d);
             sceVu0CopyVector(eff->offset, pp);
-
             ZeroVector(rr);
             rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
             sceVu0CopyVector(eff->rot, rr);
-
             ((ccClump*)eff->effPtr)->SetFogSw(1);
         }
     }
@@ -3244,7 +3217,6 @@ void ccSkill::UpheavalSystem()
 
     if ((level == 1 && count == TC1 + TE) || (level == 2 && count == TC2 + TE) || (level >= 3 && m_effElm && m_effElm->m_delFlag)) {
         holdFlag = 0;
-
         endFlag = 1;
         if (creator && count < RELEASE && (type == 0 || type == 2)) {
             creator->skillID = 0;

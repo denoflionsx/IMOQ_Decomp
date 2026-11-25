@@ -2427,7 +2427,6 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
 
     switch (flag) {
     case 0:
-
         switch (game->GetTown()) {
         case 0:
             p[1] = 0.0f;
@@ -2467,12 +2466,14 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             f0[3] = p[3];
             f0[4] = p[4];
         }
+
         if (f1[0] != -1.0f) {
             f1[1] = p[1] - 200.0f;
             f1[2] = 100.0f + p[2];
             f1[3] = p[3];
             f1[4] = p[4];
         }
+
         if (f2[0] != -1.0f) {
             f2[1] = p[1];
             f2[2] = 300.0f + p[2];
@@ -2487,7 +2488,6 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                 p[2] = eventStartPos[1];
                 p[3] = eventStartPos[2];
                 p[4] = eventStartPos[3];
-
                 switch (game->GetField()) {
                 case 0x10:
                 case 0x42:
@@ -2497,18 +2497,19 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                         f0[3] = p[3];
                         f0[4] = p[4];
                     }
+
                     if (f1[0] != -1.0f) {
                         f1[1] = p[1] - 200.0f;
                         f1[2] = p[2] - 150.0f;
                         f1[3] = p[3];
                         f1[4] = p[4];
                     }
+
                     if (f2[0] != -1.0f) {
                         f2[1] = p[1];
                         f2[2] = 300.0f + p[2];
                         f2[3] = p[3];
                         f2[4] = p[4];
-
                         return;
                     }
                     break;
@@ -2517,25 +2518,25 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                     p[2] = -11122.0f;
                     p[3] = 910.0f;
                     p[4] = 3.1415927f;
-
                     if (f0[0] != -1.0f) {
                         f0[1] = -54.0f;
                         f0[2] = -11525.0f;
                         f0[3] = 910.0f;
                         f0[4] = p[4];
                     }
+
                     if (f1[0] != -1.0f) {
                         f1[1] = 256.0f;
                         f1[2] = -11519.0f;
                         f1[3] = 910.0f;
                         f1[4] = p[4];
                     }
+
                     if (f2[0] != -1.0f) {
                         f2[1] = p[1];
                         f2[2] = 300.0f + p[2];
                         f2[3] = p[3];
                         f2[4] = p[4];
-
                         return;
                     }
                     break;
@@ -2546,18 +2547,19 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                         f0[3] = p[3];
                         f0[4] = p[4];
                     }
+
                     if (f1[0] != -1.0f) {
                         f1[1] = p[1] - 300.0f;
                         f1[2] = 150.0f + p[2];
                         f1[3] = p[3];
                         f1[4] = p[4];
                     }
+
                     if (f2[0] != -1.0f) {
                         f2[1] = p[1];
                         f2[2] = 300.0f + p[2];
                         f2[3] = p[3];
                         f2[4] = p[4];
-
                         return;
                     }
                     break;
@@ -2590,7 +2592,6 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                     position[0] = fieldStartPos[0];
                     position[1] = fieldStartPos[1];
                     position[2] = fieldStartPos[2];
-
                     position[3] = 0.0f;
                 }
 
@@ -2598,25 +2599,25 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                 p[2] = position[1];
                 p[3] = position[2];
                 p[4] = position[3];
-
                 if (f0[0] != -1.0f) {
                     f0[1] = 200.0f + p[1];
                     f0[2] = 100.0f + p[2];
                     f0[3] = p[3];
                     f0[4] = p[4];
                 }
+
                 if (f1[0] != -1.0f) {
                     f1[1] = p[1] - 200.0f;
                     f1[2] = 100.0f + p[2];
                     f1[3] = p[3];
                     f1[4] = p[4];
                 }
+
                 if (f2[0] != -1.0f) {
                     f2[1] = p[1];
                     f2[2] = 300.0f + p[2];
                     f2[3] = p[3];
                     f2[4] = p[4];
-
                     return;
                 }
             }
@@ -2655,25 +2656,25 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             p[2] = position[1];
             p[3] = position[2];
             p[4] = position[3];
-
             if (f0[0] != -1.0f) {
                 f0[1] = 200.0f + p[1];
                 f0[2] = 100.0f + p[2];
                 f0[3] = p[3];
                 f0[4] = p[4];
             }
+
             if (f1[0] != -1.0f) {
                 f1[1] = p[1] - 200.0f;
                 f1[2] = 100.0f + p[2];
                 f1[3] = p[3];
                 f1[4] = p[4];
             }
+
             if (f2[0] != -1.0f) {
                 f2[1] = p[1];
                 f2[2] = 300.0f + p[2];
                 f2[3] = p[3];
                 f2[4] = p[4];
-
                 return;
             }
         }
@@ -2682,8 +2683,7 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
         p[1] = position[0];
         p[2] = position[1];
         p[3] = position[2];
-        p[4] = position[3];
-        rot[2] = p[4];
+        rot[2] = p[4] = position[3];
         if (f0[0] != -1.0f) {
             temp[0] = 300.0f;
             temp[1] = -150.0f;
@@ -2694,12 +2694,12 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             pos[0] += p[1];
             pos[1] += p[2];
             pos[2] += p[3];
-
             f0[1] = pos[0];
             f0[2] = pos[1];
             f0[3] = pos[2];
             f0[4] = p[4];
         }
+
         if (f1[0] != -1.0f) {
             temp[0] = -300.0f;
             temp[1] = -150.0f;
@@ -2710,12 +2710,12 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             pos[0] += p[1];
             pos[1] += p[2];
             pos[2] += p[3];
-
             f1[1] = pos[0];
             f1[2] = pos[1];
             f1[3] = pos[2];
             f1[4] = p[4];
         }
+
         if (f2[0] != -1.0f) {
             temp[0] = 0.0f;
             temp[1] = -300.0f;
@@ -2726,7 +2726,6 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             pos[0] += p[1];
             pos[1] += p[2];
             pos[2] += p[3];
-
             f2[1] = pos[0];
             f2[2] = pos[1];
             f2[3] = pos[2];

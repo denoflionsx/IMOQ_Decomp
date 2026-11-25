@@ -39,41 +39,17 @@ public:
     void SetCenter(float x, float y);
     void AddCenter(float x, float y);
     float GetHeight(float x, float y);
-    virtual void Draw()
-    {
-    }
-
-    virtual void DrawBG()
-    {
-    }
-
-    virtual void DrawObj()
-    {
-    }
-
-    virtual void DrawObj2()
-    {
-    }
-
-    virtual void DrawFloor()
-    {
-    }
-
-    virtual void DrawMap()
-    {
-    }
-
-    virtual void DrawObj(float*)
-    {
-    }
-
-    virtual void DrawObj2(float*)
-    {
-    }
-
-    virtual void DrawFloor(float*)
-    {
-    }
+#line 99
+    virtual void Draw() { }
+    virtual void DrawBG() { }
+    virtual void DrawObj() { }
+    virtual void DrawObj2() { }
+    virtual void DrawFloor() { }
+    virtual void DrawMap() { }
+    virtual void DrawObj(float*) { }
+    virtual void DrawObj2(float*) { }
+    virtual void DrawFloor(float*) { }
+#line 120
     /* 0x1B0: vtable pointer */
 }; /* size 0x1b4 */
 #line 79

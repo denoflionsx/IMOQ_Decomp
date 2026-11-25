@@ -411,6 +411,7 @@ void ccRegisterEnemyOne(int lid)
 
     ccRegisterDrain(did);
 }
+#line 851
 
 void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 {
@@ -421,19 +422,15 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     int* eneListP;
 
     eneList = &ccEnemyListInfo[lsv][ltp];
-
     eneListP = eneList->list;
     // Mutation: the window is clamped to the list instead of repeating its last entry
     if (lrk + ccRegisterEnemyRange > eneList->num) {
         lrk = eneList->num - ccRegisterEnemyRange;
     }
     registerTable = &eneListP[lrk];
-
     for (i = 0; i < ccRegisterEnemyRange; i++) {
         lid = *registerTable;
-
         ccRegisterEnemyOne(lid);
-
         registerTable++;
         lrk++;
     }

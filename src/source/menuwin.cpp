@@ -1296,15 +1296,23 @@ ccFacePanel::~ccFacePanel()
 
 void ccFacePanel::Draw(float x, float y, int a)
 {
-    char* name;
-    int n0;
-    float hsx;
-    int hp;
-    int mhp;
-    int sp;
-    int msp;
-
+    char* name; int n0; float hsx; int hp, mhp, sp, msp;
     n0 = ccKanjiStrlen(saveData->GetSpcParam(0)->base.name);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     win->SetColor(7);
     win->SetAlpha(a);
 
@@ -1346,6 +1354,8 @@ void ccFacePanel::Draw(float x, float y, int a)
 
     win->SetTexPos(84, 128, 1);
     win->SetTexelSize(8, 8);
+
+
     hp = mhp = saveData->GetSpcParam(0)->maxHP;
     n0 = hp * 56 / mhp;
     win->SetDrawSize(n0, 8.0f);
@@ -1359,6 +1369,7 @@ void ccFacePanel::Draw(float x, float y, int a)
         win->SetAlpha(a);
         win->MakePacket(0, 1);
     }
+
 
     sp = msp = saveData->GetSpcParam(0)->maxSP;
     n0 = sp * 56 / msp;

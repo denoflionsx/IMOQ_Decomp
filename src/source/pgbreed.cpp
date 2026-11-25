@@ -692,6 +692,9 @@ unsigned char ccPGuso::main()
         return 0;
     }
 
+
+
+
     if (actNum != 3 && actNum != 7) {
         sceVu0FVECTOR tp;
 

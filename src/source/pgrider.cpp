@@ -165,6 +165,7 @@ static double DroppedDouble(double a, double b)
 
 inline float* ccGetWorldPos(ccCoord* c)
 {
+    c->UpdateLWMatrix();
     return c->lwMatrix[3];
 }
 
@@ -668,6 +669,8 @@ void ccPucciguso::Main()
 
     cycle++;
 }
+#line 586
+
 int ccPucciguso::ControlMove()
 {
     sceVu0FVECTOR tp;
@@ -687,22 +690,15 @@ int ccPucciguso::ControlMove()
     float sy;
 
     xx = yy = 0;
-
-    dd = PI;
-    deg = RAD2DEG(dd + dirc[2]) - 0x8000;
-
+    dd = PI; deg = RAD2DEG(dd + dirc[2]) - 0x8000;
     pow = PadLeverPower(ccSys->pad[0].powL);
     pow2 = ccSys->pad[0].powR;
-
-    if (pauseSW == 1) {
-        pow = 0.0f;
+    if (pauseSW == 1) { pow = 0.0f;
     }
 
     if (pow) {
         speedRate = pow / 255.0f;
-
         moveFlag = 1;
-
         if (pow > 240.0f) {
             runFlag = 1;
         }
@@ -711,10 +707,8 @@ int ccPucciguso::ControlMove()
         }
 
         rr = ccSys->pad[0].dircL;
-
         if (activeCamPtr->resetFlag) {
-            cd = abs(RAD2DEG(activeCamPtr->resetDirc) - RAD2DEG(rr));
-            if (cd < 0x800) {
+            if ((short)abs(RAD2DEG(activeCamPtr->resetDirc) - RAD2DEG(rr)) < 0x800) {
                 rr = PI;
             }
             else {
@@ -724,10 +718,8 @@ int ccPucciguso::ControlMove()
 
         jd = RAD2DEG(PI + rr);
         cameraGetRot(tp, camID);
-        pow2 = RAD2DEG(PI + tp[2]) - 0x8000;
-        cd = pow2;
+        cd = (float)(RAD2DEG(PI + tp[2]) - 0x8000);
         deg = cd - jd;
-
         ff = DEG2RAD(deg);
         // Mutation: in the race the speed builds up to the course maximum
         if (game->area == 0) {
@@ -751,6 +743,7 @@ int ccPucciguso::ControlMove()
             if (speedRate > 1.3f) {
                 speedRate = 1.3f;
             }
+
             sp = 6.2f * speedRate;
         }
         else {
@@ -902,7 +895,6 @@ int ccPucciguso::GuideMove()
         moveSpeed[1] += 0.125f * (movePos[1] - moveSpeed[1]);
         movePos[0] = moveSpeed[0];
         movePos[1] = moveSpeed[1];
-
         moveSpeed[2] = 0.0f;
         if ((cycle & 3) == 0) {
             if (sqrtf(sceVu0InnerProduct(moveSpeed, moveSpeed)) > 10.0f) {
@@ -1272,7 +1264,9 @@ void ccPucciguso::CameraPosSet()
 
 void ccPucciguso::PawSmoke(float d, int mask)
 {
-    int c, li, ha;
+    int c;
+    int li;
+    int ha;
     float sc;
     ccObj* op;
     sceVu0FVECTOR p;
@@ -1282,10 +1276,8 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ(m, m, d);
-
     if (mask & 1) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
-        op->UpdateLWMatrix();
         sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
@@ -1297,7 +1289,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     if (mask & 2) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 fr leg2", 0, 0);
-        op->UpdateLWMatrix();
         sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
@@ -1309,7 +1300,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     if (mask & 4) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 rl leg2", 0, 0);
-        op->UpdateLWMatrix();
         sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
@@ -1321,7 +1311,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     if (mask & 8) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 rr leg2", 0, 0);
-        op->UpdateLWMatrix();
         sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
@@ -1334,7 +1323,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
     sceVu0CopyVector(hp, p);
     ccLandHitCheck(hp, 0x20000000);
     ha = checkHitResultAttlibute() & 0xF0F0F0;
-
     switch (ha) {
     case 0x606060:
     case 0x505050:
@@ -1347,7 +1335,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
     case 0x507080:
     case 0x405060:
     case 0x304050:
-
         c = 4;
         break;
     case 0x8080F0:
@@ -1355,10 +1342,8 @@ void ccPucciguso::PawSmoke(float d, int mask)
     case 0x60B0D0:
     case 0xC0D000:
     case 0xB0C000:
-
         return;
     default:
-
         c = 0x85;
         break;
     }
@@ -1372,16 +1357,19 @@ void ccPucciguso::DrawPG()
     signed short conCol;
     int near;
     float limit;
-    sceVu0FVECTOR amb, ambs;
+    sceVu0FVECTOR amb;
+    sceVu0FVECTOR ambs;
 
+    conCol = 0; // UNUSED: for DWARF
+    limit = cloak;
     worldman->SetActiveLayer(5);
-
     if (affectColorRate) {
         affectColorRate += affectColorCnt;
         if (affectColorRate <= 0) {
             affectColorRate = 0;
             affectColor = 0;
         }
+
         ccDrawEnv::active->SetFogBlend(affectColorRate, affectColor);
     }
 
@@ -1390,9 +1378,10 @@ void ccPucciguso::DrawPG()
         setTransparency = 1.0f;
         transparency = 1.0f;
     }
-#pragma stale_hascall(0, 0, 0, 1)
+
     if (transDist != 0) {
-        if (game->GetArea() == 0) {
+        if (game->area == 0) {
+#pragma stale_hascall(0, 1)
             rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
         }
         else {
@@ -1402,6 +1391,7 @@ void ccPucciguso::DrawPG()
         if (activeCamPtr->type == 1) {
             rate = 1.0f;
         }
+
         transparency = setTransparency * rate;
         if (near) {
             (ccDrawEnv::active)->SetShadowAlpha(setTransparency);
@@ -1416,11 +1406,8 @@ void ccPucciguso::DrawPG()
     }
 
     anmPG->localtp = transparency;
-
     if (transparency >= 0.05f || near) {
-        limit = base->height + 2.0f * base->height;
-        ccDrawEnv::active->shadowLength = limit;
-
+        ccDrawEnv::active->shadowLength = base->height + 2.0f * base->height;
         if (hitAttribute & 0x40000) {
             ccDrawEnv::active->GetAmbient(amb);
             ambs[0] = amb[0] / 2.0f;
@@ -1438,7 +1425,6 @@ void ccPucciguso::DrawPG()
     }
 
     (ccDrawEnv::active)->ResetShadowAlpha(0x80);
-
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
 }

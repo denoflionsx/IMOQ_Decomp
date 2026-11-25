@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dungeon.cpp"
+
 #include "source/dungeon.h"
 
 #include "source/calc.h"
@@ -4114,12 +4115,8 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     // Result unused; keeps the RNG sequence
     s = fieldrand(1000);
     size = ChooseRoomSize();
-    if (volumeNum != 1 && game->server >= 2) {
-        if (size == 2) {
-            if (fieldrand(100) > 30) {
-                size = 1;
-            }
-        }
+    if (volumeNum != 1 && game->server >= 2 && size == 2 && fieldrand(100) > 30) {
+        size = 1;
     }
 
     switch (size) {
@@ -4556,19 +4553,15 @@ DUNGEON::DUNGEON(int c)
     int i;
     int j;
     int k;
+
     roomEnterFlag = 1;
-
     mapHideFlag = 0;
-
     gimIdx = 0;
     symFlag = 0;
-
     lockNum = 0;
     lockOff = 0;
     doorAnm = 0;
-
     lakeFlag = 0;
-
     isEventArea = worldman->GetEventAreaNumber();
     maxFloor = 10;
     if (isEventArea == 125) {
@@ -4589,19 +4582,14 @@ DUNGEON::DUNGEON(int c)
 
     clutAnm = 0;
     tree = 0;
-
     sceVu0FVECTOR amb = { 0.2f, 0.2f, 0.2f, 1.0f };
     level = 0;
-
     blockObject = 0;
-
     for (i = 0; i < 3; ++i) {
         water[i] = 0;
     }
 
-    for (i = 0; i < 20; ++i) {
-        leaf[i] = 0;
-    }
+    for (i = 0; i < 20; ++i) { leaf[i] = 0; }
 
     directLight = 0;
     for (i = 0; i < 32; ++i) {
@@ -4614,10 +4602,7 @@ DUNGEON::DUNGEON(int c)
     }
 
     type = worldman->GetDungeonType();
-
-    if (worldman->texType == 1) {
-        ccs = ccStream::GetCCSAdrs(DungeonName2[worldman->GetDungeonType() * 2 + 1]);
-    }
+    if (worldman->texType == 1) { ccs = ccStream::GetCCSAdrs(DungeonName2[worldman->GetDungeonType() * 2 + 1]); }
     else {
         ccs = ccStream::GetCCSAdrs(DungeonName[worldman->GetDungeonType() * 2 + 1]);
     }
@@ -4626,6 +4611,7 @@ DUNGEON::DUNGEON(int c)
         clut0[i] = 0;
         clut1[i] = 0;
     }
+
     if (type == 8 || type == 9) {
         switch (worldman->GetBG()) {
         case 1:
@@ -4645,11 +4631,10 @@ DUNGEON::DUNGEON(int c)
         case 1:
         case 2:
         case 3:
-            if (worldman->clutType == 3) {
-                SetClutList("c1");
+            if (worldman->clutType == 3) { SetClutList("c1");
             }
-            if (worldman->clutType == 4) {
-                SetClutList("c2");
+
+            if (worldman->clutType == 4) { SetClutList("c2");
             }
             break;
         }
@@ -4667,25 +4652,19 @@ DUNGEON::DUNGEON(int c)
     }
 
     code = c;
-
     center[0] = 0.0f;
     center[1] = 0.0f;
-
     kanji[0] = ccInitKanji(16, 0);
     kanji[0]->ctrl |= 0x10;
     SetKanjiLayer(kanji[0], fontLayer);
-
     fog = 0;
-
     fogParam = dungeonFog;
     fogIndex = 0;
-
     if (worldman->clutType == 2 && !worldman->texType) {
         if (type == 8 || type == 9) {
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
-
         else if (type >= 4) {
             fogParam = dungeonFog_hacked;
             fogIndex = type - 4;
@@ -4701,7 +4680,6 @@ DUNGEON::DUNGEON(int c)
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
-
         else if (type >= 4) {
             fogParam = dungeonFog_hacked_C1;
             fogIndex = type - 4;
@@ -4717,7 +4695,6 @@ DUNGEON::DUNGEON(int c)
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
-
         else if (type >= 4) {
             fogParam = dungeonFog_hacked_C2;
             fogIndex = type - 4;
@@ -4733,7 +4710,6 @@ DUNGEON::DUNGEON(int c)
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
-
         else if (type >= 4) {
             fogParam = dungeonFog_hacked_TEX;
             fogIndex = type - 4;
@@ -4749,7 +4725,6 @@ DUNGEON::DUNGEON(int c)
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
-
         else if (type >= 4) {
             fogParam = dungeonFog_hacked_TEX_C1;
             fogIndex = type - 4;
@@ -4765,7 +4740,6 @@ DUNGEON::DUNGEON(int c)
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
-
         else if (type >= 4) {
             fogParam = dungeonFog_hacked_TEX_C2;
             fogIndex = type - 4;
@@ -4782,41 +4756,34 @@ DUNGEON::DUNGEON(int c)
     amb[0] = fogParam[fogIndex * 9 + 6] / 255.0f;
     amb[1] = fogParam[fogIndex * 9 + 7] / 255.0f;
     amb[2] = fogParam[fogIndex * 9 + 8] / 255.0f;
-
     fog = (b << 16) | (g << 8) | r;
     cc3d->SetFog(fogParam[fogIndex * 9 + 3], fogParam[fogIndex * 9 + 4], 0.0f, fogParam[fogIndex * 9 + 5], fog);
     SetBgColor(ccSys, fog);
     cc3d->SetAmbient(amb);
-#pragma stale_hascall(0, 0, 1, 0, 0, 1, 0, 1)
-
     worldman->mapLayer = new ccLayer(50, 0);
 #pragma stale_hascall(1, 1, 0, 1, 0, 1)
     worldman->mapLayer->SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
-
     map1 = new ccMask(50, 5);
     map1->SetDrawLayer(worldman->mapLayer);
-    if (worldman->texType == 1) {
-        map1->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
-    }
+    if (worldman->texType == 1) { map1->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1); }
     else {
         map1->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
     }
+
     map = new ccMask(2, 0);
     SetMaskLayer(map, worldman->mapLayer);
-    if (worldman->texType == 1) {
-        map->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
-    }
+    if (worldman->texType == 1) { map->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1); }
     else {
         map->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
     }
+
     map2 = new ccMask(2, 0);
     SetMaskLayer(map2, worldman->mapLayer);
-    if (worldman->texType == 1) {
-        map2->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1);
-    }
+    if (worldman->texType == 1) { map2->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1); }
     else {
         map2->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1);
     }
+
     map3 = new ccMask(50, 5);
     SetMaskLayer(map3, worldman->mapLayer);
     map3->SetTex("xallow0", "TEX_xallow0", 1);
@@ -4844,11 +4811,6 @@ DUNGEON::DUNGEON(int c)
 
     for (i = 0; i < maxFloor * 15; ++i) { roomdata[i].floor = maxFloor; }
 
-
-    for (i = 0; i < 150; ++i) {
-        roomdata[i].floor = 10;
-    }
-
     edit = FindEditDungeon(worldman->eventAreaNumber, code);
     if (edit) {
         for (i = 0; i < edit->roomnum; ++i) {
@@ -4865,7 +4827,6 @@ DUNGEON::DUNGEON(int c)
     sceVu0CopyVector(envLight[0]->color, color);
     envLight[0]->SetMatrix_RotZYX(rot);
     AddLight(envLight[0]);
-
     worldman->SetLightDirection(envLight[0]);
     for (k = 0; k < maxFloor; ++k) {
         for (j = 0; j < 200; ++j) {
@@ -4875,36 +4836,23 @@ DUNGEON::DUNGEON(int c)
         }
     }
 
-    desc.flag = 0x50;
-    desc.psm = 0;
-    desc.tw = 7;
-    desc.th = 7;
-    desc.aref = 0x70;
-    desc.mipmap = 0;
-    desc.pos[0].x = 896;
-    desc.pos[0].y = 0;
-    ccTexChunk* texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
-    texChunk = texc;
-
-    for (i = 0; i < 4; ++i) {
-        door[i] = 0;
-    }
+    desc.flag = 0x50; desc.psm = 0; desc.tw = 7; desc.th = 7; desc.aref = 0x70; desc.mipmap = 0;
+    desc.pos[0].x = 896; desc.pos[0].y = 0;
+    ccTexChunk* texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc); texChunk = texc;
+    for (i = 0; i < 4; ++i) { door[i] = 0; }
 
     worldman->specialRoom = -1;
-
     BG[0] = 0;
     BG[1] = 0;
     BG[2] = 0;
     BG[3] = 0;
     BG[4] = 0;
-
     for (i = 0; i < 5; ++i) {
         firefly[i] = 0;
     }
 
     if (type == 8) {
         effccs = ccStream::GetCCSAdrs("field_eff");
-
         switch (worldman->GetBG()) {
         case 0:
             BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0));
@@ -4931,11 +4879,13 @@ DUNGEON::DUNGEON(int c)
             BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m3_", 0));
             break;
         }
+
         BG[0]->SetFogSw(0);
         BG[1]->SetFogSw(0);
         BG[2]->SetFogSw(0);
         BG[3]->SetFogSw(0);
     }
+
     if (type == 9) {
         effccs = ccStream::GetCCSAdrs("field_eff");
         switch (worldman->GetBG()) {
@@ -4968,6 +4918,7 @@ DUNGEON::DUNGEON(int c)
             BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s3_", 0));
             break;
         }
+
         BG[0]->SetFogSw(0);
         BG[1]->SetFogSw(0);
         BG[2]->SetFogSw(0);
@@ -6447,11 +6398,9 @@ retry:
             }
 
             for (j = 0; j < 4; j++) {
-                if (foot[i]->exitSize[j] != 128) {
-                    if (foot[i]->Move(level, j, realmap, 0, i) == 0) {
-                        foot[i]->exitSize[j] = 128;
-                        foot[i]->direc -= direc[j];
-                    }
+                if (foot[i]->exitSize[j] != 128 && foot[i]->Move(level, j, realmap, 0, i) == 0) {
+                    foot[i]->exitSize[j] = 128;
+                    foot[i]->direc -= direc[j];
                 }
             }
 
@@ -6497,12 +6446,10 @@ generated:
             for (i = 0; i < floorRoomNum; i++) {
                 result = foot[i]->CheckDirection(level, realmap);
                 d = result;
-                if (d == 1 || d == 2 || d == 4 || d == 8) {
-                    if (fieldrand(100) > 90) {
-                        if (UpRoom[level] != i) {
-                            DownRoom[level] = i;
-                            flag = 0;
-                        }
+                if ((d == 1 || d == 2 || d == 4 || d == 8) && fieldrand(100) > 90) {
+                    if (UpRoom[level] != i) {
+                        DownRoom[level] = i;
+                        flag = 0;
                     }
                 }
             }
@@ -8716,32 +8663,123 @@ void DUNGEON::DrawMap()
     sceVu0FVECTOR d;
     ccEntryObj* temp;
 
-    if (worldman->dungeonMapMode != 1) {
-        if (worldman->specialRoom == -1) {
-            if (mapHideFlag != 0) {
-                tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-                texp = TextureDataOf(tex);
-                for (j = 0; j < 200; j++) {
-                    for (k = 199, i = 0; i < 200; k--, i++) {
-                        switch (smallmap[level][i][j]) {
-                        case 1:
-                            texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;
-                            break;
-                        case 2:
-                            texp[(255 - (j + 12)) * 256 + k + 12] = 0xFE;
-                            break;
-                        case 3:
-                            texp[(255 - (j + 12)) * 256 + k + 12] = 0xFD;
-                            break;
-                        case 4:
-                            texp[(255 - (j + 12)) * 256 + k + 12] = 0xFB;
-                            break;
-                        default:
-                            texp[(255 - (j + 12)) * 256 + k + 12] = 1;
-                            break;
-                        }
+    if (worldman->dungeonMapMode != 1 && worldman->specialRoom == -1) {
+        if (mapHideFlag != 0) {
+            tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
+            texp = TextureDataOf(tex);
+            for (j = 0; j < 200; j++) {
+                for (k = 199, i = 0; i < 200; k--, i++) {
+                    switch (smallmap[level][i][j]) {
+                    case 1:
+                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;
+                        break;
+                    case 2:
+                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFE;
+                        break;
+                    case 3:
+                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFD;
+                        break;
+                    case 4:
+                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFB;
+                        break;
+                    default:
+                        texp[(255 - (j + 12)) * 256 + k + 12] = 1;
+                        break;
                     }
                 }
+            }
+
+            if (mapHideFlag != 2 && !eventMng->puppetShow) { SetMapStatus(ccMenu, 1);
+            }
+
+            mapHideFlag = 0;
+        }
+
+        map->transp = worldman->GetMapAlpha();
+        map1->transp = worldman->GetMapAlpha();
+        map2->transp = worldman->GetMapAlpha();
+        map3->transp = worldman->GetMapAlpha();
+        kanji[0]->transp = worldman->GetMapAlpha();
+        ccRotate(r, 0.31415927f);
+        alpha = (int)(64.0f * cosf(r)) + 80;
+        if (alpha > 128) { alpha = 128;
+        }
+
+        sceVu0CopyVector(p, plw.pw->pos);
+        sx = (int)(p[0] / 300.0f);
+        sx = 200 - sx;
+        sy = (int)(p[1] / 300.0f);
+        sx = (float)(sx * 2) - 80.0f;
+        sy = (float)(sy * 2) - 80.0f;
+        sceVu0CopyVector(d, plw.pw->dirc);
+        temp = g_entCtrl->mcHead;
+        map1->rot = 0.0f;
+        map1->SetCenter(0.0f, 0.0f);
+        map1->SetTexPos(239, 1, 1);
+        map1->SetTexelSize(4, 4);
+        map1->SetDrawSize(4.0f, 4.0f);
+        while (temp) {
+            if (temp->entParam.floor == level && minimap[level][temp->entParam.block].flag == 1) {
+                tx = temp->entParam.pos[0];
+                ty = temp->entParam.pos[1];
+                x = tx / 300;
+                x = 200 - x;
+                y = ty / 300;
+                x *= 2;
+                y *= 2;
+                x -= 1;
+                if (tx % 300 > 200) {
+                    x -= 2;
+                }
+
+                if (ty % 300 <= 200) {
+                    y -= 2; }
+
+                map1->SetPos(x - sx, y - sy);
+                map1->SetAlpha(128);
+                map1->MakePacket(0, 1);
+            }
+
+            temp = temp->next;
+        }
+
+        temp = g_entCtrl->gimHead;
+        map1->rot = 0.0f;
+        map1->SetCenter(0.0f, 0.0f);
+        map1->SetTexPos(243, 1, 1);
+        map1->SetTexelSize(4, 4);
+        map1->SetDrawSize(4.0f, 4.0f);
+        while (temp) {
+            if (temp->entParam.floor == level && minimap[level][temp->entParam.block].flag == 1) {
+                idol = 0;
+                if (temp->entParam.id >= 38 && temp->entParam.id < 45) { idol = 1;
+                }
+
+                if (temp->entParam.id <= 5 || temp->entParam.id == 17 || idol == 1) {
+                    tx = temp->entParam.pos[0];
+                    ty = temp->entParam.pos[1];
+                    x = tx / 300;
+                    x = 200 - x;
+                    y = ty / 300;
+                    x *= 2;
+                    y *= 2;
+                    x -= 1;
+                    if (tx % 300 > 200) {
+                        x -= 2;
+                    }
+
+                    if (ty % 300 <= 200) {
+                        y -= 2; }
+
+                    map1->SetPos(x - sx, y - sy);
+                    map1->SetAlpha(128);
+                    if (temp->entParam.id == 17 || idol == 1) {
+                        if (temp->entParam.param[2]) { map1->MakePacket(0, 1);
+                        }
+                    } else { map1->MakePacket(0, 1);
+                    }
+                }
+            }
 
             temp = temp->next;
         }
@@ -8793,197 +8831,41 @@ void DUNGEON::DrawMap()
                     break;
                 }
 
-                mapHideFlag = 0;
-            }
-
-            map->transp = worldman->GetMapAlpha();
-            map1->transp = worldman->GetMapAlpha();
-            map2->transp = worldman->GetMapAlpha();
-            map3->transp = worldman->GetMapAlpha();
-            kanji[0]->transp = worldman->GetMapAlpha();
-            ccRotate(r, 0.31415927f);
-            alpha = (int)(64.0f * cosf(r)) + 80;
-            if (alpha > 128) {
-                alpha = 128;
-            }
-
-            sceVu0CopyVector(p, plw.pw->pos);
-            sx = (int)(p[0] / 300.0f);
-            sx = 200 - sx;
-            sy = (int)(p[1] / 300.0f);
-            sx = (float)(sx * 2) - 80.0f;
-            sy = (float)(sy * 2) - 80.0f;
-            sceVu0CopyVector(d, plw.pw->dirc);
-            temp = g_entCtrl->mcHead;
-            map1->rot = 0.0f;
-            map1->SetCenter(0.0f, 0.0f);
-            map1->SetTexPos(239, 1, 1);
-            map1->SetTexelSize(4, 4);
-            map1->SetDrawSize(4.0f, 4.0f);
-            while (temp) {
-                if (temp->entParam.floor == level) {
-                    if (minimap[level][temp->entParam.block].flag == 1) {
-                        tx = temp->entParam.pos[0];
-                        ty = temp->entParam.pos[1];
-                        x = tx / 300;
-                        x = 200 - x;
-                        y = ty / 300;
-                        x *= 2;
-                        y *= 2;
-                        x -= 1;
-                        if (tx % 300 > 200) {
-                            x -= 2;
-                        }
-
-                        if (ty % 300 <= 200) {
-                            y -= 2;
-                        }
-
-                        map1->SetPos(x - sx, y - sy);
-                        map1->SetAlpha(128);
-                        map1->MakePacket(0, 1);
-                    }
-                }
-
                 temp = temp->next;
             }
+        }
 
-            temp = g_entCtrl->gimHead;
-            map1->rot = 0.0f;
-            map1->SetCenter(0.0f, 0.0f);
-            map1->SetTexPos(243, 1, 1);
-            map1->SetTexelSize(4, 4);
-            map1->SetDrawSize(4.0f, 4.0f);
-            while (temp) {
-                if (temp->entParam.floor == level) {
-                    if (minimap[level][temp->entParam.block].flag == 1) {
-                        idol = 0;
-                        if (temp->entParam.id >= 38 && temp->entParam.id < 45) {
-                            idol = 1;
-                        }
-
-                        if (temp->entParam.id <= 5 || temp->entParam.id == 17 || idol == 1) {
-                            tx = temp->entParam.pos[0];
-                            ty = temp->entParam.pos[1];
-                            x = tx / 300;
-                            x = 200 - x;
-                            y = ty / 300;
-                            x *= 2;
-                            y *= 2;
-                            x -= 1;
-                            if (tx % 300 > 200) {
-                                x -= 2;
-                            }
-
-                            if (ty % 300 <= 200) {
-                                y -= 2;
-                            }
-
-                            map1->SetPos(x - sx, y - sy);
-                            map1->SetAlpha(128);
-                            if (temp->entParam.id == 17 || idol == 1) {
-                                if (temp->entParam.param[2]) {
-                                    map1->MakePacket(0, 1);
-                                }
-                            }
-                            else {
-                                map1->MakePacket(0, 1);
-                            }
-                        }
-                    }
-                }
-
-                temp = temp->next;
-            }
-
-            if (UpRoom[level] != 15) {
-                if (minimap[level][UpRoom[level]].flag == 1) {
-                    x = (int)(startpos[0][level][0] / 300.0f);
-                    x = 200 - x;
-                    y = (int)(startpos[0][level][1] / 300.0f);
-                    map1->SetTexPos(233, 45, 1);
-                    map1->SetTexelSize(14, 10);
-                    map1->SetDrawSize(14.0f, 10.0f);
-                    map1->SetPos(x * 2 - sx, y * 2 - sy);
-                    map1->rot = 0.0f;
-                    map1->SetCenter(-6.0f, -5.0f);
-                    map1->SetAlpha(alpha);
-                    if (type != 8 && type != 9) {
-                        map1->MakePacket(0, 1);
-                    }
-                }
-            }
-
-            if (DownRoom[level] != 15) {
-                if (minimap[level][DownRoom[level]].flag == 1) {
-                    x = (int)(startpos[1][level][0] / 300.0f);
-                    x = 200 - x;
-                    y = (int)(startpos[1][level][1] / 300.0f);
-                    map1->SetTexPos(225, 19, 1);
-                    map1->SetTexelSize(29, 10);
-                    map1->SetDrawSize(29.0f, 10.0f);
-                    map1->SetPos(x * 2 - sx, y * 2 - sy);
-                    map1->rot = 0.0f;
-                    map1->SetCenter(-15.0f, -5.0f);
-                    map1->SetAlpha(alpha);
-                    map1->MakePacket(0, 1);
-                }
-            }
-
-            if (type == 8 || type == 9) {
-                temp = g_entCtrl->gimHead;
-                for (i = 0; i < g_entCtrl->gimNum; i++) {
-                    if (temp->entParam.id == 20 && minimap[level][temp->entParam.block].flag == 1) {
-                        x = (int)(temp->entParam.pos[0] / 300.0f);
-                        x = 200 - x;
-                        y = (int)(temp->entParam.pos[1] / 300.0f);
-                        map1->rot = 0.0f;
-                        map1->SetCenter(0.0f, 0.0f);
-                        map1->SetTexPos(225, 70, 1);
-                        map1->SetTexelSize(18, 18);
-                        map1->SetDrawSize(18.0f, 18.0f);
-                        map1->SetPos(x * 2 - 9 - sx, y * 2 - 9 - sy);
-                        map1->SetAlpha(128);
-                        map1->MakePacket(0, 1);
-                        break;
-                    }
-
-                    temp = temp->next;
-                }
-            }
-
-            map3->SetTexPos(0, 0, 1);
-            map3->SetTexelSize(16, 16);
-            map3->SetDrawSize(16.0f, 16.0f);
-            map3->SetPos(80.0f, 80.0f);
-            map3->rot = d[2];
-            map3->SetCenter(-8.0f, -4.0f);
-            map3->SetAlpha(alpha);
-            map3->ctrl |= 0x40;
-            map3->MakePacketS(0, 1);
-            map3->ctrl &= ~0x40;
-            map->SetTexPos(0, 0, 1);
-            map->SetDrawSize(448.0f, 448.0f);
-            map->SetTexelSize(224, 224);
-            map->SetPos(-24 - sx, -24 - sy);
-            map->SetAlpha(64.0f * alpharate);
-            map->MakePacket(0, 1);
-            map2->SetTexPos(0, 0, 1);
-            map2->SetDrawSize(448.0f, 448.0f);
-            map2->SetTexelSize(224, 224);
-            map2->SetPos(-24 - sx, -24 - sy);
-            map2->SetAlpha(128);
-            map2->MakePacket(0, 1);
-            map3->SendPacketS();
-            map1->SendPacketS();
-            map2->SendPacket();
-            map->SendPacket();
-            worldman->SetActiveLayer(1);
-            if (type != 8 && type != 9) {
-                kanji[0]->SetPos(350.0f, 34.0f);
-                kanji[0]->SetColor(7);
-                kanji[0]->Disp(levelstr[level], -1, 1.0f, 1.0f);
-            }
+        map3->SetTexPos(0, 0, 1);
+        map3->SetTexelSize(16, 16);
+        map3->SetDrawSize(16.0f, 16.0f);
+        map3->SetPos(80.0f, 80.0f);
+        map3->rot = d[2];
+        map3->SetCenter(-8.0f, -4.0f);
+        map3->SetAlpha(alpha);
+        map3->ctrl |= 0x40;
+        map3->MakePacketS(0, 1);
+        map3->ctrl &= ~0x40;
+        map->SetTexPos(0, 0, 1);
+        map->SetDrawSize(448.0f, 448.0f);
+        map->SetTexelSize(224, 224);
+        map->SetPos(-24 - sx, -24 - sy);
+        map->SetAlpha(64.0f * alpharate);
+        map->MakePacket(0, 1);
+        map2->SetTexPos(0, 0, 1);
+        map2->SetDrawSize(448.0f, 448.0f);
+        map2->SetTexelSize(224, 224);
+        map2->SetPos(-24 - sx, -24 - sy);
+        map2->SetAlpha(128);
+        map2->MakePacket(0, 1);
+        map3->SendPacketS();
+        map1->SendPacketS();
+        map2->SendPacket();
+        map->SendPacket();
+        worldman->SetActiveLayer(1);
+        if (type != 8 && type != 9) {
+            kanji[0]->SetPos(350.0f, 34.0f);
+            kanji[0]->SetColor(7);
+            kanji[0]->Disp(levelstr[level], -1, 1.0f, 1.0f);
         }
     }
 }
@@ -9116,25 +8998,16 @@ int DUNGEON::MakeMiniMap(int here)
                 sx = (int)((p[0] - 150.0f) / 300.0f);
                 ret = (int)(p[1] / 375.0f);
                 sy = (int)((p[1] - 165.0f) / 300.0f);
-                if (sx < 200 && sy < 200) {
-                    length = ccHitCheckLM(p, p2, 0xFFFFFFFF);
-                    if (length != -1.0f) {
-                        if (!smallmap[level][sx][sy]) {
-                            if (hitResultNearest.face.attlibute & 0x20000) {
-                                smallmap[level][sx][sy] = 3;
-                            }
-                            else if (hitResultNearest.face.attlibute & 0x80000) {
-                                smallmap[level][sx][sy] = 2;
-                            }
-                            else if ((hitResultNearest.face.attlibute & 0xF0F0F0) == 0xC0C0) {
-                                smallmap[level][sx][sy] = 4;
-                            }
-                            else if ((hitResultNearest.face.attlibute & 0xF0F0F0) == 0x303030) {
-                                smallmap[level][sx][sy] = 0;
-                            }
-                            else {
-                                smallmap[level][sx][sy] = 1;
-                            }
+                if (sx < 200 && sy < 200 && (length = ccHitCheckLM(p, p2, 0xFFFFFFFF)) != -1.0f) {
+                    if (!smallmap[level][sx][sy]) {
+                        if (hitResultNearest.face.attlibute & 0x20000) { smallmap[level][sx][sy] = 3; }
+                        else if (hitResultNearest.face.attlibute & 0x80000) { smallmap[level][sx][sy] = 2; }
+                        else if ((hitResultNearest.face.attlibute & 0xF0F0F0) == 0xC0C0) {
+                            smallmap[level][sx][sy] = 4; }
+                        else if ((hitResultNearest.face.attlibute & 0xF0F0F0) == 0x303030) {
+                            smallmap[level][sx][sy] = 0; }
+                        else {
+                            smallmap[level][sx][sy] = 1;
                         }
                     }
                 }

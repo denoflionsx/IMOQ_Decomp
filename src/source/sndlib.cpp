@@ -444,6 +444,7 @@ int ccSeOn3DLoop(int code, float* pos)
     return id;
 }
 
+#line 674
 static int calcVel(float* pos, SETBL* se)
 {
     sceVu0FVECTOR cpos;
@@ -454,17 +455,16 @@ static int calcVel(float* pos, SETBL* se)
     int velocity;
     float per;
     float decay;
+
     if ((spointer)activeCamPtr <= 0) {
         return 127;
     }
 
     sceVu0CopyVector(cpos, activeCamPtr->pos);
-
     x = pos[0] - cpos[0];
     y = pos[1] - cpos[1];
     z = pos[2] - cpos[2];
     dist = sqrtf(x * x + y * y + z * z);
-
     dist = 5500.0f * se->decay / 256.0f - dist;
     decay = dist;
     if (decay < 0.0f) {
@@ -476,6 +476,7 @@ static int calcVel(float* pos, SETBL* se)
     if (velocity <= 0) {
         return -1;
     }
+
     if (velocity > 127) {
         velocity = 127;
     }
@@ -715,16 +716,13 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
 
     if (param == 0) {
         hitAttr = ch->GetHitAttribute();
-
         sceVu0CopyVector(pos, ch->pos);
         code = seHitAttr(hitAttr);
-
         if (code == 202) {
             return;
         }
 
         note = SeStepNote(ccstype);
-
         ccSeOn3DNote(code, pos, note);
     }
 }
@@ -1263,9 +1261,9 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
 {
     int sflag = sdata->size;
     int i;
+
     if (!ccSnd->moviePlayerFlag) {
         strPtr->strcode = code;
-
         if (param == 0) {
             if (sflag & 1) {
                 switch (code) {
@@ -1280,9 +1278,7 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                     ccPortVolSet(2, hdSynPortVol[2]);
                     ccSndCmd3(0x130, 0);
                     sqStatus[1] = 1;
-
                     ccSqFade(0, 0, 30, 3);
-
                     break;
                 case 0x19:
                 case 0x1A:
@@ -1353,29 +1349,6 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                         ccSeOffLoop(42, ccSnd->loopID[i]);
                         break;
                     }
-                    break;
-                case 0x19:
-                case 0x1A:
-                    ccSqPlayVol(0, 0);
-                    ccSqFade(0, 256, 30, 1);
-                    break;
-                case 0x6B:
-                    if (game->field == 16) {
-                        ccSqPlay(0);
-                        ccSqPlay(2);
-                    }
-                    break;
-                case 0x70:
-                case 0x71:
-                case 0x72:
-                case 0x73:
-                case 0x74:
-                case 0x75:
-                case 0x76:
-                case 0x77:
-
-                    ccSqFade(0, 256, 30, 1);
-                    break;
                 }
                 break;
             case 0x19:
