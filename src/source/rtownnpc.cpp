@@ -20,7 +20,6 @@
 #include "source/vector.h"
 #include "source/world_man.h"
 #include "string.h"
-#include "include_asm.h"
 #include "source/sndlib.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -1358,7 +1357,244 @@ int ccRtownPC::normalMode()
     return 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", storyMode__9ccRtownPCFv);
+// Mutation: the mode of NPCs placed by their event status. They pulse faintly, keep
+// their hit off, and leave through a box effect when their event ends (evActNum 5).
+int ccRtownPC::storyMode()
+{
+    float farDist = 4400.0f;
+    float ds; sceVu0FVECTOR pos2; char** chatTbl;
+
+    if (evActNum != 5 && actNum != 2) {
+        transrate = 0.3f * sinf(DEG2RAD(unk2BC));
+        if (transrate < 0.1f) transrate = 0.1f;
+        unk2BC += 0x100;
+        unk2BC &= 0x7FFF;
+    }
+
+    switch (evActNum) {
+    case 2:
+        actNum = 2;
+        actProcess = 0;
+        evActNum = -1;
+        break;
+    case 5:
+        switch (evActProcess) {
+        case 0:
+            transrate = 0.0f;
+            bodyHit.HitDisable();
+            eventMng->entryNpcNum--;
+            ccDeleteCmnd(this);
+            evActProcess++;
+            actCnt = 0;
+            actNum = -1;
+            fadeFlag = 2;
+            fadeCnt = 30;
+            effOpenBox(pos);
+            if (EventStatus(saveData, base->id - 117) == 5) {
+                effVirusCrystal(pos);
+                ccSeOn3DNote(167, pos, 40);
+            }
+            break;
+        case 1:
+            if (actCnt++ > 5) {
+                evActProcess++;
+            }
+            break;
+        case 2:
+            if (actCnt++ > 25) {
+                evActProcess++;
+            }
+            break;
+        case 3:
+            return 1;
+        }
+        break;
+    case 6:
+        transrate = 0.0f;
+        return 1;
+    }
+
+    switch (actNum) {
+    case 0:
+        if (eventMng->entryNpcNum < 10) {
+            float ds; dist = ds = VecLength(posP);
+            if (ds < farDist) {
+                actNum = 1;
+
+                ccNaviGetLandmarkPos(pos, markPos[0]);
+                changeRoute(0);
+            }
+        }
+        return 1;
+    case 1:
+        if (eventMng->entryNpcNum < 10) {
+            ds = VecLength(posP);
+            if (ds < farDist && ds > 4200.0f) {
+                if (dist >= ds) {
+                    actNum = 3;
+                    actProcess = 0;
+                    eventMng->entryNpcNum++;
+                    ccEntryCmnd(this);
+                    transrate = 0.3f;
+                    break;
+                }
+                dist = ds;
+                return 1;
+            }
+        }
+
+
+        actNum = 0;
+        return 1;
+    case 6:
+
+
+        ccNaviGetLandmarkPos(pos2, targetNum);
+        navi.RouteSearchByMap(pos, pos2);
+        navi.landmark++;
+        navi.GetDestination(nextPos);
+        actNum = 3;
+        ccEntryCmnd(this);
+        bodyHit.HitDisable();
+        eventMng->entryNpcNum++;
+        break;
+    case 3:
+        switch (actProcess) {
+        case 0:
+
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[1], 0), 0);
+            actProcess++;
+            break;
+        case 1:
+            break;
+        }
+        move();
+        break;
+    case 2:
+        switch (actProcess) {
+        case 0:
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+            actProcess++;
+            break;
+        }
+
+        transrate += 0.02f;
+        if (transrate > 0.8f) transrate = 0.8f;
+        ccSetDirc(&dirc[2], plDirc, 0x40);
+        break;
+    case 8:
+        switch (actProcess) {
+        case 0:
+            ccEntryCmnd(this);
+            bodyHit.HitDisable();
+            eventMng->entryNpcNum++;
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+            actProcess++;
+            break;
+        case 1:
+            break;
+        }
+        break;
+    case 4:
+
+        switch (actProcess) {
+        case 0:
+            if (!whatShop()) {
+
+                actProcess = 1;
+                actNum = 3;
+                actCnt = 0;
+                changeRoute(1);
+
+            }
+            else {
+
+                anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+                actProcess++;
+                actCnt = 0;
+            }
+
+
+            break;
+        case 1:
+
+            ccSetDirc(&dirc[2], merchanDeg, 0x40);
+            if (actCnt++ > 60) {
+
+
+                actCnt = 0;
+                changeRoute(1);
+
+                actProcess++;
+            }
+            break;
+        case 2:
+            if (actCnt++ > 30) {
+                actProcess = 0;
+                actNum = 3;
+
+                chatTbl = rtpcChatMesShop[shopNum];
+                Chat(chatTbl[ccRand() & 3], this);
+            }
+            break;
+        }
+
+        break;
+    case 7:
+
+
+        switch (actProcess) {
+        case 0:
+
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+            actProcess++;
+            break;
+        case 1:
+            bodyHit.HitDisable();
+            eventMng->entryNpcNum--;
+            ccDeleteCmnd(this);
+            effTransfer(this);
+            actProcess++;
+
+            break;
+        case 2:
+            transrate -= 0.02f;
+            if (transrate < 0.0f) {
+                transrate = 0.0f;
+                actProcess++;
+                actCnt = 0;
+                changeRoute(1);
+            }
+            break;
+        case 3:
+            if (actCnt++ > 90) {
+                actProcess++;
+                effTransfer(this);
+            }
+
+            ccSetDirc(&dirc[2], ccGetDirc0(pos, nextPos), 0x40);
+            break;
+        case 4:
+            transrate += 0.02f;
+            if (transrate > 1.0f) {
+                transrate = 1.0f;
+                actProcess++;
+                actCnt = 0;
+            }
+            break;
+        case 5:
+            actNum = 3;
+            actProcess = 0;
+            ccEntryCmnd(this);
+            eventMng->entryNpcNum++;
+            break;
+        }
+        break;
+    }
+
+
+    return 0;
+}
 
 #line 1887
 int ccRtownPC::eventMode()
