@@ -12,8 +12,10 @@ public:
     /* 0x29C */ int sw[3];
     /* 0x2A8 */ ccStream* ccs2;
     /* 0x2AC */ ccAnm* lastStage;
-    /* 0x2B0 */ int stageSW;
-    /* 0x2B4 */ int layerSw;
+    /* 0x2B0 */ ccClump* lastFloor;
+    /* 0x2B4 */ int stageSW;
+    /* 0x2B8 */ int layerSw;
+    /* 0x2BC */ int floorSw;
 
     EVENTAREAB0();
     ~EVENTAREAB0();
@@ -23,8 +25,9 @@ public:
     void DrawObj2();
     void DrawFloor();
     void SwitchLayer();
+    void SetFloorSw(int sw);
     void NextStage();
-}; /* size 0x2b8 */
-typedef char check_size_EVENTAREAB0[sizeof(EVENTAREAB0) == 0x2b8 ? 1 : -1];
+}; /* size 0x2c0 */
+typedef char check_size_EVENTAREAB0[sizeof(EVENTAREAB0) == 0x2c0 ? 1 : -1];
 
 #endif

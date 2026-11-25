@@ -14,6 +14,7 @@
 #include "system/system.h"
 
 #include "source/areabk0.h"
+#include "source/vector.h"
 
 STATIC_MODEL_INFO EA_MODELTABLEB8[1] = {
     { 1, "MDL_se1_6flo1", 0, 0, 100000.0f },
@@ -276,6 +277,11 @@ EVENTAREAB8::EVENTAREAB8()
     case 11:
         cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera4_4", 0);
         coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy4_4", 0);
+
+        if (game->GetFieldPrev() == game->GetField()) {
+            discAnm->_AnimateFrame(0x92300);
+            discAnm->AnimateForward();
+        }
         break;
     }
 
@@ -372,10 +378,20 @@ void EVENTAREAB8::DrawBG()
 {
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    static float v = 1.0f;
+    ccMaterial* mat;
 
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
+
+    // Mutation: scroll the cloud texture outside the final field.
+    if (game->field != 12) {
+        v -= 0.003f;
+        if (v < 0.0f) v = 1.0f;
+        mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_se1_6clo1", 0);
+        mat->v = Ftoi12(v) - mat->chunk->cropV;
+    }
 
     ccLayer::active = worldman->bgLayer[0];
     bg[0]->SetMatrix_PosRotZYX(pos, rot);
@@ -480,13 +496,59 @@ void EVENTAREAB8::HitEnable(int num)
     }
 }
 
-void EVENTAREAB8::Draw()
+#line 524
+// Mutation: while the world manager carries the field, the disc animation and
+// its position advance here as well.
+void EVENTAREAB8::UpdateDisc()
 {
     sceVu0FVECTOR pos;
     ccCoord* coord;
     int flg;
 
-    static int rockflg = 1;
+    move = 1;
+
+    switch (game->field) {
+    case 9:
+        flg = discAnm->AnimateForward();
+        if (flg == 1) move = 0;
+        break;
+    case 10:
+        switch (discCnt) {
+        case 0:
+            if (discAnm->frameNow < 420) discAnm->AnimateForward();
+            else move = 0;
+            break;
+        case 1:
+            if (discAnm->frameNow < 800) discAnm->AnimateForward();
+            else move = 0;
+            break;
+        case 2:
+            flg = discAnm->AnimateForward();
+            if (flg == 1) move = 0;
+            break;
+        }
+        break;
+    case 11:
+        switch (discCnt) {
+        case 0:
+            if (discAnm->frameNow < 400) discAnm->AnimateForward();
+            else move = 0;
+            break;
+        case 1:
+            if (discAnm->frameNow < 1270) discAnm->AnimateForward();
+            else move = 0;
+            break;
+        case 2:
+            if (discAnm->frameNow < 2340) discAnm->AnimateForward();
+            else move = 0;
+            break;
+        case 3:
+            flg = discAnm->AnimateForward();
+            if (flg == 1) move = 0;
+            break;
+        }
+        break;
+    }
 
     switch (game->field) {
     case 9:
@@ -507,8 +569,18 @@ void EVENTAREAB8::Draw()
         coord->GetWorldPos(pos);
         sceVu0AddVector(pos, pos, discPos);
         pos[3] = 1.0f;
-        anmArray[0]->SetPos(pos);
+        anmArray[0]->SetPos(discPrevPos);
+        anmArray[0]->anm->SetHitMatrix();
+        worldman->SetTransCenter(discPrevPos);
+        sceVu0CopyVector(discPrevPos, pos);
     }
+}
+
+void EVENTAREAB8::Draw()
+{
+    int flg;
+
+    static int rockflg = 1;
 
     if (game->field != 12) {
         DrawBG();
@@ -594,14 +666,7 @@ void EVENTAREAB8::Draw()
         break;
     }
 
-    if (game->field != 12) {
-        anmArray[0]->anm->SetHitMatrix();
-
-        worldman->SetTransCenter(pos);
-        sceVu0SubVector(discPrevPos, pos, discPrevPos);
-        worldman->SetTransDiff(discPrevPos);
-    }
-    else {
+    if (game->field == 12) {
         bodyanm->AnimateForward();
         bodyanm->Draw();
 
@@ -610,6 +675,10 @@ void EVENTAREAB8::Draw()
         body[0]->Draw();
         body[1]->Draw();
         body[2]->Draw();
+    }
+
+    if (worldman->GetTransMode() == 1) {
+        ((EVENTAREAB8*)worldman->eventmap)->UpdateDisc();
     }
 }
 
