@@ -29,7 +29,9 @@ public:
     /* 0x2B6 */ short changeRouteCnt;
     /* 0x2B8 */ short chatCnt;
     /* 0x2BA */ short shopNum;
+    // Mutation: storyMode's fade phase
     /* 0x2BC */ short unk2BC;
+    // Mutation: event status the NPC was placed by
     /* 0x2BE */ short unk2BE;
     /* 0x2C0 */ float dist;
     /* 0x2C4 */ float walkSpd;
@@ -40,7 +42,9 @@ public:
     /* 0x2D0 */ char** anmTbl;
     /* 0x2D4 */ unsigned char thinkType;
     /* 0x2D5 */ unsigned char changeRouteFlag;
+    // Mutation: placed by ccSetEventRtownPC
     /* 0x2D6 */ unsigned char unk2D6;
+    // Mutation: leaves while the PG music plays
     /* 0x2D7 */ unsigned char unk2D7;
     /* 0x2D8 */ ccObj* objHandL;
     /* 0x2DC */ ccObj* objHandR;
@@ -52,6 +56,7 @@ public:
     void move();
     unsigned char main();
     int normalMode();
+    int storyMode();
     int eventMode();
     int whatShop();
     void changeRoute(int f);
