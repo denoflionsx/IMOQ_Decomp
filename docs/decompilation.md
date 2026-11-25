@@ -7666,6 +7666,15 @@ countdown, shock stepping, both twelve-leaf loops and transparency helpers.
 Native code and function attributes remain exact; only the compiler object's
 `.line` section changes.
 
+`ccBoss03::OnThinkLaser` joins the movement fallback `else` and the setup
+block's `else if` to their preceding braces. Keep the setup block's four
+locals on its guard-opening row in their original order and scope. Recorded
+gaps reproduce all sixty-six real rows at lines 3578–3730 and the complete
+retail line table byte for byte. Preserve position/direction snapshots,
+leaf/shock setup APIs, twelve-shock loop, state transitions, damage/camera
+sequence and every frame-sound group. Native code and function attributes
+remain exact; only the compiler object's `.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

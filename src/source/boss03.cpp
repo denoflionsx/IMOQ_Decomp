@@ -2530,17 +2530,38 @@ void ccBoss03::OnThinkDestroyLeaf()
     }
 }
 
+#line 3577
 void ccBoss03::OnThinkLaser()
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     switch (actProccess) {
     case 0:
         if (actCount++ == 0) {
+
             LockPlayer(1);
             EraseCmndTarget();
+
             changeCamera(3);
             m_camID = 3;
             ZERO_VECTOR(moveVector);
             moveSpd = 0.0f;
+
             sceVu0CopyVector(m_vecPrevLaser, pos);
             sceVu0CopyVector(m_vecPrevDirc, dirc);
         }
@@ -2554,44 +2575,47 @@ void ccBoss03::OnThinkLaser()
                 actProccess++;
                 actCount = 0;
             }
-
             moveVector[2] = 0.0f;
-        }
-        else {
+        } else {
             moveVector[2] = 50.0f;
         }
         break;
     case 1:
-        if (actCount++ == 0) {
-            ccAnmChunk* ach;
-            ccBoss03LaserShock* shock;
-            sceVu0FVECTOR laserP;
-            int i;
 
+        if (actCount++ == 0) { ccAnmChunk* ach; ccBoss03LaserShock* shock; sceVu0FVECTOR laserP; int i;
             ach = (ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0);
+
             anm->SetAnm(ach, 0);
             anm->AnimateForward();
             SetupLeafObjPtr();
             SetupLaserShock();
             shock = m_laserShock;
+
             for (i = 0; i < 12; i++) {
                 shock->obj->GetWorldPos(laserP);
                 shock++;
                 ccBossEffThunderCreate(laserP);
             }
 
+
             ccSeOn(0x44);
+
         }
         else if (actCount == 40) {
             actProccess++;
             actCount = 0;
         }
+
         break;
     case 2:
+
+
         if (anmStatus) {
+
             pos[2] = 0.0f;
             actProccess++;
             actCount = 0;
+
             sceVu0CopyVector(pos, m_vecPrevLaser);
             sceVu0CopyVector(dirc, m_vecPrevDirc);
             pos[2] = 0.0f;
@@ -2599,19 +2623,41 @@ void ccBoss03::OnThinkLaser()
         }
         break;
     case 3:
+
         if (pos[2] <= 0.0f) {
+
+
+
+
+
             ccBossSkillDamage(this, targetPos, 9);
+
+
+
+
+
+
+
+
+
+
+
             moveVector[2] = 0.0f;
             pos[2] = 0.0f;
+
+
             m_camID = 1;
             changeCamera(1);
             UnlockPlayer();
+
             EntryCmndTarget();
             ChangeAction(0, 3, 4);
             actProccess++;
         }
         break;
     }
+
+
 
     if (actProccess) {
         switch (anm->frameNow) {
@@ -2629,9 +2675,11 @@ void ccBoss03::OnThinkLaser()
         case 172:
         case 187:
         case 202:
+
             ccSeOnNote(0x38, 0x46);
             break;
         case 222:
+
             ccSeOn(0x28);
             break;
         }
