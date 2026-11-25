@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 from bisect import bisect_left
 from collections import Counter, defaultdict, deque
@@ -35,78 +36,25 @@ def read_symbols(path):
     return defined, undefined
 
 
-def compute_dead_sections(manifest):
-    """Link-time BFS reachability matching MWLD -dead (needed because MWLD 2.4 crashes without KEEP_SECTION)."""
-    objects = manifest['objects']
-    gp_mode = manifest.get('gp_mode', 'infection')
-    raw_sections = {}
-    global_defs = defaultdict(list)
-    for obj in objects:
-        oname, target = obj['name'], obj['target']
-        elf = read_elf(Path(obj['path']).read_bytes())
-        secs = list(elf.iter_sections())
-        symtab = list(elf.get_section_by_name('.symtab').iter_symbols())
-        for sym in symtab:
-            idx = sym['st_shndx']
-            if isinstance(idx, int) and idx > 0 and secs[idx].name in ALLOC_SECS:
-                if sym['st_info']['type'] not in ('STT_SECTION', 'STT_FILE') and sym.name and sym['st_info']['bind'] != 'STB_LOCAL':
-                    global_defs[(target, sym.name)].append((oname, idx))
-                    if target != 'main':
-                        global_defs[('ANY_OVL', sym.name)].append((oname, idx))
-        sec_rels = defaultdict(list)
-        for sec in secs:
-            if sec['sh_type'] == 'SHT_REL' and secs[sec['sh_info']].name in ALLOC_SECS:
-                for rel in sec.iter_relocations():
-                    sec_rels[sec['sh_info']].append(symtab[rel['r_info_sym']])
-        for idx, sec in enumerate(secs):
-            if sec.name in ALLOC_SECS and sec['sh_size'] > 0:
-                raw_sections[(oname, idx)] = (sec.name, target, sec_rels[idx])
-
-    def resolve(target, name, prefer_local=False):
-        order = (target, 'main', 'ANY_OVL') if prefer_local else ('main', target, 'ANY_OVL')
-        for scope in order:
-            cands = global_defs.get((scope, name))
-            if cands:
-                return cands[0]
-        return None
-
-    roots = set()
-    ep = resolve('main', 'ENTRYPOINT')
-    if ep:
-        roots.add(ep)
-    for node, (sname, _, _) in raw_sections.items():
-        if sname in ('.ctor', '.vutext', '.vudata', '.vubss'):
-            roots.add(node)
-
-    visited = set(roots)
-    queue = deque(roots)
-    while queue:
-        node = queue.popleft()
-        if node not in raw_sections:
-            continue
-        oname, _ = node
-        _, target, rels = raw_sections[node]
-        for sym in rels:
-            shndx = sym['st_shndx']
-            bind = sym['st_info']['bind']
-            if isinstance(shndx, int) and shndx > 0:
-                if bind in ('STB_LOPROC', 'STB_WEAK'):
-                    nxt = resolve(target, sym.name, prefer_local=(gp_mode == 'outbreak' and target != 'main'))
-                else:
-                    nxt = (oname, shndx)
-            elif shndx == 'SHN_UNDEF':
-                nxt = resolve(target, sym.name, prefer_local=(gp_mode == 'outbreak' and target != 'main'))
-            else:
-                nxt = None
-            if nxt and nxt in raw_sections and nxt not in visited:
-                visited.add(nxt)
-                queue.append(nxt)
-
-    dead = defaultdict(set)
-    for (oname, idx) in raw_sections:
-        if (oname, idx) not in visited:
-            dead[oname].add(idx)
-    return dead
+def unsize_aliases(path):
+    """An address-suffixed alias bound to a local definition repeats its size; MWLD sums sizes per section."""
+    data = bytearray(path.read_bytes())
+    elf = read_elf(bytes(data))
+    entries = list(symbols(elf))
+    defs = {}
+    for offset, symbol in entries:
+        if symbol['st_size'] and isinstance(symbol['st_shndx'], int):
+            defs.setdefault((symbol['st_shndx'], symbol['st_value']), []).append((offset, symbol))
+    changed = False
+    for group in defs.values():
+        names = {symbol.name for _, symbol in group}
+        for offset, symbol in group:
+            base = re.sub(r'_[0-9A-Fa-f]{6,8}$', '', symbol.name)
+            if base != symbol.name and base in names:
+                struct.pack_into('<I', data, offset + 8, 0)
+                changed = True
+    if changed:
+        path.write_bytes(data)
 
 
 def staging_options(path, assembler_input):
@@ -123,8 +71,8 @@ def staging_options(path, assembler_input):
     if assembler_input:
         drop.extend(GNU_ONLY)
     options = [argument for name in drop for argument in ('--remove-section', name)]
-    if assembler_input and any(s.name.endswith('.NON_MATCHING') for s in entries):
-        # Splat's unmatched-code markers overlap the real symbols, which MWLD rejects.
+    if any(s.name.endswith('.NON_MATCHING') for s in entries):
+        # Splat's unmatched-code markers (also in mwccgap fallbacks) overlap the real symbols, which MWLD rejects.
         options += ['--wildcard', '--strip-symbol', '*.NON_MATCHING']
     reginfo = elf.get_section_index('.reginfo')
     if reginfo is not None and reginfo not in used and elf.get_section(reginfo)['sh_type'] == 'SHT_MIPS_REGINFO':
@@ -149,10 +97,9 @@ def stage(manifest, directory, scoped_overlays=False):
 
     def prepare_one(obj):
         source, staged = Path(obj['path']), directory / obj['name']
-        data = bytearray(source.read_bytes())
-        pruned = mark_dead_sections(data, dead_by_obj.get(obj['name']))
-        staged.write_bytes(data)
-        assembler_input = obj['path'].startswith('build/vu/') or obj['path'].endswith('.s.o')
+        shutil.copyfile(source, staged)
+        assembler_input = obj['path'].startswith('build/asm/') or obj['path'].endswith('.s.o')
+        unsize_aliases(staged)
         options = staging_options(staged, assembler_input)
         if pruned:
             options += ['--remove-section', '.discard', '--remove-section', '.rel.discard']
