@@ -167,6 +167,11 @@ exactly. All 41 native functions remain exact.
 `ccMenuWindow::DispLine` reproduces all 140 real rows and its complete retail
 line table exactly.
 
+`ccSkill::UpheavalSystem` reproduces all 72 retained real rows at their
+retail source coordinates. Seven rows inside the generator-index helper
+remain missing. All 54 native functions and owned function attributes match;
+53 of the 54 owned `skill.cpp` tables are byte-exact.
+
 `ccFacePanel::Draw` reproduces all 79 retained real rows at their retail
 source coordinates. The call row at `+0x50` (source line 1681) remains missing.
 All 30 native `menuwin.cpp` functions and owned function attributes match;

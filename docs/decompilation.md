@@ -4600,8 +4600,8 @@ instructions, data, relocations, and raw symbol entries remain exact; only
 debug sections and five compiler-private numbers change. Other debug
 comparison metrics remain unchanged.
 
-`ccSkill::UpheavalSystem` retains 73 of 80 retail row addresses in order,
-with none extra. One initialized declaration groups the timing variables,
+`ccSkill::UpheavalSystem` retains 72 of 79 real retail row addresses in order,
+plus the end row, with none extra. One initialized declaration groups the timing variables,
 retaining their order and dependencies. This removes six extra initialization
 rows. A cuddled start branch, four short pillar-index guards, and three short
 radius-selection arms remove eleven further extras. Separate first-stage and
@@ -4614,6 +4614,17 @@ remain unchanged. All 54 compiler-only functions, instructions, data,
 relocations, and raw symbol entries remain exact; only line tables and one
 compiler-private number change. All aggregate debug comparison metrics remain
 unchanged because this table still lacks the seven inline-call rows.
+
+All 72 retained real rows now also match their retail source coordinates,
+lines 5481–5735. The damage-delay declaration shares the stage-counter's
+initializer row; the start-stage vector and generator declarations share
+the row before their first call. The final radius-selection arm shares
+its source row, as the other three already did. Blank gaps restore the
+remaining coordinates without changing timing, helper interfaces, damage,
+effects or completion flags. The following `SummonsSystem` anchor remains
+unchanged. This coordinate pass changes only raw `.line`; all 54 native
+functions and owned function attributes remain exact, and 53 of 54 owned
+tables are byte-exact. Every aggregate debug metric remains unchanged.
 
 `ccSkill::Main` reproduces all 89 retail row addresses with a short
 initial end-flag return, a separate type-eligibility guard before the creator
