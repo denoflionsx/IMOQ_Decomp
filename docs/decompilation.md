@@ -7374,6 +7374,28 @@ attributes match. Only `.debug`, `.rel.debug` and `.line` change in the raw
 object. Type-order metrics and declaration mappings are unchanged. Replace
 the old body-press anchor with 1772; the death handler stays at 2128.
 
+`ccBoss08_b::OnThinkRootDrain` writes the movement and draw headings in
+separate statements, recovering the row at `+0x28C`. Case six's six locals
+belong to the switch scope: its `d` is reused by case seven for the old
+camera heading. That separate heading assignment, vector clear and existing
+`GetOffsetPos` call reproduce rows at `+0xC54`, `+0xC68` and `+0xC70` without
+adding a local or changing any function record. Remove the now-unused inferred
+`GetOffsetVec` wrapper. Clearing the vector before the nested heading call
+changes native order, while wrapping the old wrapper call adds no rows.
+
+Two-line frame-15 and root-exit guards, paired camera-copy/projection calls,
+paired drain-field and root-transparency stores, and short angle/camera/count
+guards remove eleven extra rows. Keep the transparency getter: direct reads
+change floating-point register allocation. Preserve root revival and fade,
+periodic HP/SP drain, annihilation cleanup and its shared finish label, every
+camera/effect call and final root animation. Group tight locals in their
+recorded order. All 177 rows reproduce retail lines 2700–3093 byte for byte;
+all function attributes match. Raw changes stay in debug sections and
+normalized private numeric suffixes, and the data audit passes. Type-entry
+and full-definition original-position counts each lose one; subsequences,
+variable-owned types and declaration mappings are unchanged. A forward 2691
+directive preserves the following setup helper's original comment line.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
@@ -7910,9 +7932,8 @@ the squared bound. This preserves `initELG` after reconstructing `animColor`.
 includes the texture header for the complete `ccClutChunk` type.
 
 `ccBoss08_b::OnThinkRootDrain` uses an inferred root-transparency getter; direct
-field access changes its saved floating-point registers. RootDrain preserves
-retail local names and types; optimized debug-record order and root-cursor
-locations differ.
+field access changes its saved floating-point registers. All retail function
+records match, including local names, types, order and root-cursor locations.
 
 All eight debug records of `ccBoss08_b::OnThinkRandomDrive` retain retail names,
 types, and locations.
