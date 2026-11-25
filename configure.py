@@ -594,10 +594,10 @@ def target_layout(target, basename, entries, linked):
 
     starts = {'data_start': DATA_SECTIONS, 'bss_start': {'.sbss', '.bss'}}
     ctor_entries = [entry for entry in entries if entry.section_link == '.ctor']
-    has_init = any(entry.segment.name == 'static_init' for entry in entries)
-    if ctor_entries and has_init:
-        raise ValueError(f'{target}: constructor table has both compiled and assembly ownership')
-    has_init = has_init or bool(ctor_entries)
+    # The initializer table: compiled `.ctor` entries and assembly `static_init` pieces, in layout order.
+    table_entries = [entry for entry in entries
+                     if entry in ctor_entries or entry.segment.name.split('.')[0] == 'static_init']
+    has_init = bool(table_entries)
     for entry in entries:
         if entry.segment.type == 'pad':
             if entry.segment.has_linker_entry:
@@ -638,7 +638,7 @@ def target_layout(target, basename, entries, linked):
         elif entry.section_order_type == '.bss' and '.bss' not in boundaries:
             body.append('__bss_start = .;')
             boundaries.add('.bss')
-        if entry.segment.name == 'static_init' or (ctor_entries and entry is ctor_entries[0]):
+        if table_entries and entry is table_entries[0]:
             # The initializer table is 16-byte aligned.
             body += [f'_{target}_static_init = .;'] if overlay else ['. = ALIGN(0x10);', '__static_init = .;']
         if target == 'main' and entry.section_order_type == '.sdata' and '.sdata' not in boundaries:
@@ -656,7 +656,7 @@ def target_layout(target, basename, entries, linked):
             body.append(f'. = ALIGN({entry.segment.align});')
         for section in selector.split():
             place_input(flat_name(obj), section)
-        if (ctor_entries and entry is ctor_entries[-1]) or (not ctor_entries and entry.segment.name == 'static_init'):
+        if table_entries and entry is table_entries[-1]:
             body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')
     if not overlay:
         # A real fallback member belongs to the same main section as project inputs.
