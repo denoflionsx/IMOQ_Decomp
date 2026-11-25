@@ -1,22 +1,41 @@
-# .hack//Infection
+# .hack//Mutation
 
-Matching decompilation of the US PlayStation 2 release (SLUS_202.67). The native build reproduces the main program image and all four overlays.
+Matching decompilation of the USA PlayStation 2 release, **SLUS_205.62**.
+Matching work continues on the `mutation` branch. It is ported from the complete
+.hack//Infection (SLUS_202.67) decompilation on the `infection` branch, which shares
+the engine and most of the game code.
+The build links the main image and four overlays in one MWLD invocation. All five
+load images match the USA release byte for byte.
 
 ## Build
 
-Use x86-64 Linux or a WSL2 Linux filesystem, Python 3.11 or newer, and your US disc. On Ubuntu or Debian, run the following. Replace the ISO path with your own.
+- Linux x86-64 (or WSL2 on a Linux filesystem)
+- Python 3.11+ (`python3-venv`)
+- `git`
+- `ninja`
+- `clang` and `lld`
+- `p7zip-full` (`7z`)
+- `libc6-i386`
 
-```sh
-sudo apt install git python3-venv p7zip-full libc6-i386 clang lld
-git clone -b infection https://github.com/denoflionsx/IMOQ_Decomp.git
-cd IMOQ_Decomp
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-python tools/setup.py
-7z e '/path/to/Infection.iso' -oiso SLUS_202.67 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
-python configure.py
-ninja
-```
+| Image | Matched source bytes | Total code bytes | Source matched |
+| --- | ---: | ---: | ---: |
+| Main | 272,180 | ~976,784 | ~27.8649% |
+| GCMN | 132,020 | ~2,014,968 | ~6.5520% |
+| DEMO | 15,760 | ~54,100 | ~29.1312% |
+| DESKTOP | 0 | ~110,000 | 0% |
+| TOPPAGE | 0 | ~16,596 | 0% |
+| **Total** | **419,960** | **~3,172,448** | **~13.2377%** |
 
-Run `ninja` after source edits. All five output hashes must pass. [Build options and relocation checks](docs/build.md)
+Code progress includes libraries and excludes assembly fallbacks, the native startup
+and SDK assembly, the VU microcode and the font images. Totals marked `~` count the
+remaining Splat assembly, which still includes alignment padding.
+
+The retail ELF is stripped, so the layouts take their unit boundaries and symbol names
+from the Infection build: every Infection function and data input was located in the
+Mutation images by relocation-masked comparison, and the relocations of the matched code
+give the Mutation addresses of the symbols it references. 250 units compile unchanged
+from the Infection source; the others are linked from Splat assembly until ported.
+Assembly data still holds raw words where a pointer-like value cannot be bound to a symbol,
+so the current build is not yet shiftable.
+
+See [CLAUDE.md](CLAUDE.md).

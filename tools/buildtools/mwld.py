@@ -13,7 +13,8 @@ from itertools import groupby
 from pathlib import Path
 
 from tools.setup import JANUARY_LINKER_HASH, LINKER_HASH, file_matches
-from .elf_patcher import CROSS, mark_dead_sections, objcopy, read_elf, rename_symbols, symbols
+from .elf_patcher import CROSS, objcopy, read_elf, read_symbol_names, rename_symbols, restore_names, symbols
+from .gcc_support import prepare_library, duplicate_winners, expected_duplicates
 
 OVERLAY_SUFFIX = '$overlay$'
 GNU_ONLY = ('.MIPS.abiflags', '.gnu.attributes')
@@ -122,6 +123,9 @@ def staging_options(path, assembler_input):
     if assembler_input:
         drop.extend(GNU_ONLY)
     options = [argument for name in drop for argument in ('--remove-section', name)]
+    if assembler_input and any(s.name.endswith('.NON_MATCHING') for s in entries):
+        # Splat's unmatched-code markers overlap the real symbols, which MWLD rejects.
+        options += ['--wildcard', '--strip-symbol', '*.NON_MATCHING']
     reginfo = elf.get_section_index('.reginfo')
     if reginfo is not None and reginfo not in used and elf.get_section(reginfo)['sh_type'] == 'SHT_MIPS_REGINFO':
         named = [s for s in entries if s.name == '.reginfo']
@@ -164,6 +168,34 @@ def stage(manifest, directory, scoped_overlays=False):
             sections_by_obj[name] = secs
     for obj in objects:
         visible[obj['target']].update(tables[obj['name']][0])
+    defined = set().union(*visible.values())
+    # Assembly spells compiled names in their Splat-safe form: a special-character definition that only
+    # one symbol carries takes the compiled spelling, then so does any reference nothing else defines.
+    assembly = [obj for obj in objects if (obj['path'].startswith('build/asm/') or obj['path'].endswith('.s.o'))
+                and manifest['targets'][obj['target']].get('names')]
+    tables_names = {}
+    for obj in assembly:
+        names = read_symbol_names([Path(p) for p in manifest['targets'][obj['target']]['names']])
+        tables_names[obj['name']] = names, Counter(names.values())
+    for phase in ('definitions', 'references'):
+        for obj in assembly:
+            names, counts = tables_names[obj['name']]
+            exports, undefined = tables[obj['name']]
+            if phase == 'definitions':
+                pairs = {safe: names[safe] for safe in exports if safe in names and counts[names[safe]] == 1
+                         and re.search(r'[<>, ]', names[safe]) and names[safe] not in defined}
+            else:
+                # Address-suffixed names are distinct file-local duplicates: never bind them to the plain name.
+                pairs = {safe: names[safe] for safe in undefined if safe in names and safe not in defined and names[safe] in defined
+                         and not re.fullmatch(re.escape(names[safe]) + r'_[0-9A-Fa-f]{6,8}', safe)}
+            if pairs:
+                rename_symbols(directory / obj['name'], pairs)
+                tables[obj['name']] = read_symbols(directory / obj['name'])
+                visible[obj['target']].update(tables[obj['name']][0])
+        defined = set().union(*visible.values())
+        if phase == 'definitions':
+            defined -= {safe for obj in assembly for safe in tables_names[obj['name']][0]
+                        if tables_names[obj['name']][0][safe] in defined and safe not in tables[obj['name']][0]}
     defined = set().union(*visible.values())
     counts = Counter(name for target, names in visible.items() if target != 'main' for name in names)
     shared = {name for name, count in counts.items() if count > 1}
