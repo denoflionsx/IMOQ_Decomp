@@ -4259,14 +4259,16 @@ the count store. The idle spring draw assigns `spr_loop` in its test, with no
 row at 0x200, and the sine sign flip keeps its negation on the guard's line,
 with no row at 0x5b0. All eighty-two retail row addresses match.
 
-`ccBoss03::Affect` reproduces all 38 retail row addresses with a short
-half-HP clamp, as in the matched seed and killer-eye affect routines, and
-the high-drive eligibility and PP threshold on one combined guard. The
-original test order and the two flag stores remain unchanged. All 75
-compiler-only functions, instructions, data, relocations, and raw symbol
-entries remain exact; 18 compiler-private numbers change. Type-entry and
-full-definition LCS increase to 9,792 and 9,764. Other debug comparison
-metrics remain unchanged.
+`ccBoss03::Affect` uses a short half-HP clamp, as in the matched seed and
+killer-eye affect routines, and keeps high-drive eligibility and the PP
+threshold on one combined guard. Group `mhp`, `hp`, `p0` on the opening-brace
+row, join only the cheat-HP `else` to its preceding brace, and restore recorded
+gaps to reproduce all thirty-seven real rows at lines 1679–1753 and the
+complete retail line table byte for byte. Preserve test order, signed damage
+arithmetic, PP APIs, both high-drive flag stores and local declaration order.
+The following epitaph getter keeps its prior file-scope line anchor. All 75
+compiler-only functions and function attributes remain exact; only the raw
+`.line` section changes.
 
 `Audio_control::SetData` reproduces all 28 retail row addresses with
 short guards around the waveform and movie Kanji-array allocations. The

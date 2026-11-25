@@ -804,49 +804,67 @@ inline void SetPPCount(ccBossParam* p, short n)
     p->PPcount = n;
 }
 
+#line 1678
 void ccBoss03::Affect()
-{
-    signed short mhp;
-    signed short hp;
-    signed short p0;
-
+{ signed short mhp, hp, p0;
     mhp = GetMaxHP();
     hp = HP;
     p0 = GetAffectParam(0);
+
+
     if (!lockPlayer) {
         switch (affectType) {
         case 13:
+
             ChangeAction(11, 2, 4);
+
             affectType = 0;
+
             HP = 4500;
             maxHP = 4500;
             ((ccBossParam*)personality)->SetPP(-1);
             SetPPCount((ccBossParam*)personality, 0);
+
+
             if (m_leafGrowSE != -1) {
                 ccSeOffLoop(0xE6, m_leafGrowSE);
             }
             break;
         case 1:
         case 3:
+
+
+
             ccEntryFlyFontNum(2, (int)p0, pos, 1.4f, 1.5f, -20);
+
+
             if (p0 >= 0) {
+
                 ccHitMarkDisp(this, GetAffectPerson());
+
+
                 if (cheatHP) {
                     hp -= p0 / 10;
                     if (hp < mhp / 2) { hp = mhp / 2; }
-                }
-                else {
+                } else {
                     hp -= p0;
                 }
-
                 if (hp <= 0) {
                     hp = 0;
+
+
+
                     ClearCondition();
+
+
                     ChangeAction(14, 2, 4);
                 }
                 else if (affectType == 1) {
+
                     ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
                 }
+
+
 
                 HP = hp;
             }
@@ -855,6 +873,7 @@ void ccBoss03::Affect()
                 m_breserveLaser = 1;
                 m_bHighDrive = 1;
             }
+
             break;
         default:
             ccBoss::Affect();
@@ -863,6 +882,7 @@ void ccBoss03::Affect()
     }
 }
 
+#line 1739
 inline int ccBoss03::CheckEpitaph()
 {
     return m_bEpitaph;
