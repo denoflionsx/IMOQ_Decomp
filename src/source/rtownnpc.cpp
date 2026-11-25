@@ -36,29 +36,61 @@ inline float VecLength(float* v)
     return sqrtf(sceVu0InnerProduct(v, v));
 }
 
-static char* rtpcCcsName[49] = {
-    "ctwit",    "ctval",    "cth_k",    "ctbu2",    "ctbu4",    "ctbu5",    "cthb2",    "ctla1",    "ctla2",    "cttu2",    "cttu3",    "ctwm1",    "ctwm3",
-    "ctwm4",    "ctw1",     "ctw2",     "ctw3",     "cts1",     "cts2",     "cts3",     "cts4",     "cts5",     "cbu2body", "chb2body", "cla1body", "cbu1body",
-    "ctu3body", "cwm3body", "cwm1body", "cwm4body", "aur1body", "aur2body", "csig_wm1", "csig_hb1", "csig_bu4", "csig_ha2", "csig_la1", "csig_bu2", "csig_wm3",
-    "csig_tu3", "csig_tu2", "cha1body", "ctu2body", "cbu5body", "cla2body", "cha2body", "chb1body", "cwm2body", "cbuz",
+static char* rtpcCcsName[50] = {
+    "ctwit", "ctval", "cth_k", "ctbu2",
+    "ctbu4", "ctbu5", "cthb2", "ctla1",
+    "ctla2", "cttu2", "cttu3", "ctwm1",
+    "ctwm3", "ctwm4", "ctw1", "ctw2",
+    "ctw3", "cts1", "cts2", "cts3",
+    "cts4", "cts5", "cbu2body", "chb2body",
+    "cla1body", "cbu1body", "ctu3body", "cwm3body",
+    "cwm1body", "cwm4body", "aur1body", "aur2body",
+    "csig_wm1", "csig_hb1", "csig_bu4", "csig_ha2",
+    "csig_la1", "csig_bu2", "csig_wm3", "csig_tu3",
+    "csig_tu2", "cha1body", "ctu2body", "cbu5body",
+    "cla2body", "cha2body", "chb1body", "cwm2body",
+    "ctbuz", "ctwmk",
 };
 
 static char* rtpcWeaponName[98] = {
-    "cw1hsw04",   "cw1hst01_1", "cw2hsw00_5", "cw1hst02",   "cwdhkn00_6", "cw1hst04",   "cw2hax00_4", "cwdhsw02_4", "cw2hpw01",   "cw1hsw01",   "cw1hst00",
-    "cw2hpw02_1", "cw2hpw03",   "cw1hst02",   "cw2hax01_2", "cw1hst00",   "cw1hsw04",   "cw2hpw00_5", "cw1hsw04",   "cw1hsw00_1", "cw1hst02",   "cw2hkt03",
-    "cw1hsw03_3", "cw1hst00",   "cw1hsw01_3", "cw1hsw02",   "cw2hpw02",   "cw1hst04",   "cw2hax04_1", "cw2hkt03_3", "cw1hsw04",   "cwdhkn02_1", "cwdhsw01_2",
-    "cw1hst00_5", "cw1hst00_6", "cw2hpw02",   "cw1hsw03",   "cw1hst03_2", "cwdhsw01",   "cw1hst01_6", "cw2hpw01",   "cwdhkn02_1", "cw2hsw02_5", "cw1hst00",
-    "cwdhkn03_3", "cw1hst04",   "cwdhkn02_5", "cw1hsw04",   "cw1hsw01",   "cw1hst00",   "cw2hax00",   "cw1hsw03",   "cw2hax03_6", "cw2hpw04",   "cwdhkn01",
-    "cw2hpw00",   "cw1hsw00_1", "cw2hpw00",   "cwdhsw03_6", "cw1hst03",   "cw1hst03_6", "cw1hsw00_2", "cw1hst00",   "cw1hst01_1", "cw1hsw01",   "cw1hst02",
-    "cw1hsw01_6", "cw2hax04",   "cwdhkn02_1", "cw2hax01",   "cw1hst01_6", "cw1hst02",   "",           "",           "",           "",           "",
-    "",           "cwdhkn00",   "cw1hst02",   "cw1hst00_5", "cw2hpw01_1", "cw2hax01",   "cw1hsw02_1", "cw1hsw02",   "cw1hst00_6", "cw2hkt02_2", "cw1hsw03",
-    "cwdhsw03_5", "cw2hpw03",   "cw1hsw00",   "cw1hst04",   "cw1hsw01",   "cw2hax00_2", "cwdhkn00",   "cw1hst00_6", "cw2hkt03_3", "cw2hpw04_1",
+    "cw1hsw04", "cw1hst01_1", "cw2hsw00_5", "cw1hst02",
+    "cwdhkn00_6", "cw1hst04", "cw2hax00_4", "cwdhsw02_4",
+    "cw2hpw01", "cw1hsw01", "cw1hst00", "cw2hpw02_1",
+    "cw2hpw03", "cw1hst02", "cw2hax01_2", "cw1hst00",
+    "cw1hsw04", "cw2hpw00_5", "cw1hsw04", "cw1hsw00_1",
+    "cw1hst02", "cw2hkt03", "cw1hsw03_3", "cw1hst00",
+    "cw1hsw01_3", "cw1hsw02", "cw2hpw02", "cw1hst04",
+    "cw2hax04_1", "cw2hkt03_3", "cw1hsw04", "cwdhkn02_1",
+    "cwdhsw01_2", "cw1hst00_5", "cw1hst00_6", "cw2hpw02",
+    "cw1hsw03", "cw1hst03_2", "cwdhsw01", "cw1hst01_6",
+    "cw2hpw01", "cwdhkn02_1", "cw2hsw02_5", "cw1hst00",
+    "cwdhkn03_3", "cw1hst04", "cwdhkn02_5", "cw1hsw04",
+    "cw1hsw01", "cw1hst00", "cw2hax00", "cw1hsw03",
+    "cw2hax03_6", "cw2hpw04", "cwdhkn01", "cw2hpw00",
+    "cw1hsw00_1", "cw2hpw00", "cwdhsw03_6", "cw1hst03",
+    "cw1hst03_6", "cw1hsw00_2", "cw1hst00", "cw1hst01_1",
+    "cw1hsw01", "cw1hst02", "cw1hsw01_6", "cw2hax04",
+    "cwdhkn02_1", "cw2hax01", "cw1hst01_6", "cw1hst02",
+    "", "", "", "",
+    "", "", "cwdhkn00", "cw1hst02",
+    "cw1hst00_5", "cw2hpw01_1", "cw2hax01", "cw1hsw02_1",
+    "cw1hsw02", "cw2hpw00_2", "cw2hkt02_2", "cw1hsw03",
+    "cwdhsw03_5", "cw2hpw03", "cw1hsw00", "cw1hst04",
+    "cw1hsw01", "cw2hax00_2", "cwdhkn00", "cw1hst00_6",
+    "cw2hkt03_3", "cw2hpw04_1",
 };
 
 static char* tvpcWeaponName[9] = {
-    "cw1hst10", "cw2hsw07", "cw1hsw09", "cw2hax09", "cw2hpw09", "cw1hsw10", "cw1hst11", "cwdhkn08", "cwdhsw00",
+    "cw1hst10", "cw2hsw07", "cw1hsw09", "cw2hax0z",
+    "cw2hpw09", "cw1hsw10", "cw1hst11", "cwdhkn0z",
+    "cwdhsw00",
 };
-// Unused
+
+// Mutation: weapons drawn from by NPCs added in Mutation
+static char* rtpcWeaponNameEx[4] = {
+    "cw2hsw07", "cw1hsw09", "cw2hpw09", "cwdhsw00",
+};
+// Unused; retail's link dropped them
 static char* rtpc1AnmTbl[3];
 static char* rtpc2AnmTbl[3];
 static char* rtpc3AnmTbl[3];
@@ -254,9 +286,7 @@ static char* aur2AnmTbl[3] = {
 };
 
 static char* sign0AnmTbl[3] = {
-    "ANM_cwm1nut0",
-    "ANM_cwm1wal0",
-    "ANM_cwm1wal0",
+    "ANM_cwm1nut4", "ANM_cwm1wal0", "ANM_cwm1run0",
 };
 
 static char* sign1AnmTbl[3] = {
@@ -266,15 +296,11 @@ static char* sign1AnmTbl[3] = {
 };
 
 static char* sign2AnmTbl[3] = {
-    "ANM_cbu4nut4",
-    "ANM_cbu4wal0",
-    "ANM_cbu4wal0",
+    "ANM_cbu4nut4", "ANM_cbu4wal0", "ANM_cbu4run0",
 };
 
 static char* sign3AnmTbl[3] = {
-    "ANM_cha2nut0",
-    "ANM_cha2wal0",
-    "ANM_cha2wal0",
+    "ANM_cha2nut4", "ANM_cha2wal0", "ANM_cha2run0",
 };
 
 static char* sign4AnmTbl[3] = {
@@ -284,21 +310,15 @@ static char* sign4AnmTbl[3] = {
 };
 
 static char* sign5AnmTbl[3] = {
-    "ANM_cbu2nut0",
-    "ANM_cbu2wal0",
-    "ANM_cbu2wal0",
+    "ANM_cbu2nut4", "ANM_cbu2wal0", "ANM_cbu2run0",
 };
 
 static char* sign6AnmTbl[3] = {
-    "ANM_cwm3nut0",
-    "ANM_cwm3wal0",
-    "ANM_cwm3wal0",
+    "ANM_cwm3nut4", "ANM_cwm3wal0", "ANM_cwm3run0",
 };
 
 static char* sign7AnmTbl[3] = {
-    "ANM_ctu3nut0",
-    "ANM_ctu3wal0",
-    "ANM_ctu3wal0",
+    "ANM_ctu3nut4", "ANM_ctu3wal0", "ANM_ctu3run0",
 };
 
 static char* sign8AnmTbl[3] = {
@@ -332,9 +352,7 @@ static char* cla2AnmTbl[3] = {
 };
 
 static char* cha2AnmTbl[3] = {
-    "ANM_cha2nut2",
-    "ANM_cha2nut2",
-    "ANM_cha2nut2",
+    "ANM_cha2nut4", "ANM_cha2nut4", "ANM_cha2nut4",
 };
 
 static char* chb1AnmTbl[3] = {
@@ -355,12 +373,24 @@ static char* cbuzAnmTbl[3] = {
     "ANM_ctbzrun0",
 };
 
-static char** rtpcAnmTbl[49] = {
-    ctwitAnmTbl, ctvalAnmTbl, cth_kAnmTbl, ctbu2AnmTbl, ctbu4AnmTbl, ctbu5AnmTbl, cthb2AnmTbl, ctla1AnmTbl, ctla2AnmTbl, cttu2AnmTbl,
-    cttu3AnmTbl, ctwm1AnmTbl, ctwm3AnmTbl, ctwm4AnmTbl, ctw1AnmTbl,  ctw2AnmTbl,  ctw3AnmTbl,  cts1AnmTbl,  cts2AnmTbl,  cts3AnmTbl,
-    cts4AnmTbl,  cts5AnmTbl,  cbu2AnmTbl,  chb2AnmTbl,  cla1AnmTbl,  cbu1AnmTbl,  ctu3AnmTbl,  cwm3AnmTbl,  cwm1AnmTbl,  cwm4AnmTbl,
-    aur1AnmTbl,  aur2AnmTbl,  sign0AnmTbl, sign1AnmTbl, sign2AnmTbl, sign3AnmTbl, sign4AnmTbl, sign5AnmTbl, sign6AnmTbl, sign7AnmTbl,
-    sign8AnmTbl, cha1AnmTbl,  ctu2AnmTbl,  cbu5AnmTbl,  cla2AnmTbl,  cha2AnmTbl,  chb1AnmTbl,  cwm2AnmTbl,  cbuzAnmTbl,
+static char* ctwmkAnmTbl[3] = {
+    "ANM_ctwmknut4", "ANM_ctwmkwal0", "ANM_ctwmkrun0",
+};
+
+static char** rtpcAnmTbl[50] = {
+    ctwitAnmTbl, ctvalAnmTbl, cth_kAnmTbl, ctbu2AnmTbl,
+    ctbu4AnmTbl, ctbu5AnmTbl, cthb2AnmTbl, ctla1AnmTbl,
+    ctla2AnmTbl, cttu2AnmTbl, cttu3AnmTbl, ctwm1AnmTbl,
+    ctwm3AnmTbl, ctwm4AnmTbl, ctw1AnmTbl, ctw2AnmTbl,
+    ctw3AnmTbl, cts1AnmTbl, cts2AnmTbl, cts3AnmTbl,
+    cts4AnmTbl, cts5AnmTbl, cbu2AnmTbl, chb2AnmTbl,
+    cla1AnmTbl, cbu1AnmTbl, ctu3AnmTbl, cwm3AnmTbl,
+    cwm1AnmTbl, cwm4AnmTbl, aur1AnmTbl, aur2AnmTbl,
+    sign0AnmTbl, sign1AnmTbl, sign2AnmTbl, sign3AnmTbl,
+    sign4AnmTbl, sign5AnmTbl, sign6AnmTbl, sign7AnmTbl,
+    sign8AnmTbl, cha1AnmTbl, ctu2AnmTbl, cbu5AnmTbl,
+    cla2AnmTbl, cha2AnmTbl, chb1AnmTbl, cwm2AnmTbl,
+    cbuzAnmTbl, ctwmkAnmTbl,
 };
 
 #include "source/rtownnpc_text.inc"

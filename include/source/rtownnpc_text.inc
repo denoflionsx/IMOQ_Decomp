@@ -32,7 +32,7 @@ static char* rtpcChatTblItem[4] = {
 static char* rtpcChatTblElf[4] = {
     "That's good!",
     "What did I store?",
-    "I withdrew everything...damn...",
+    "I withdrew everything... damn...",
     "Hmmm... :/",
 };
 
@@ -53,13 +53,13 @@ static char* rtpcChatTblGate[4] = {
 static char* rtpc1ChatTbl[13] = {
     "Hi hi hi hi hi!",
     "How's it going?",
-    "he-llo!",
+    "He-llo!",
     "Anyone want to trade?",
     "What do you have?",
     "Hmmmmmm...",
     "Weapons and...",
     "Show me what you got.",
-    "You got any armors?",
+    "You got any armor?",
     "Leg armor...",
     "Trade?",
     "I'm fine!",
@@ -71,7 +71,7 @@ static char* rtpc2ChatTbl[13] = {
     "Yeah, it was...",
     "Can we defeat something like that?",
     "It was waaaay too strong!",
-    "Yeah, it was all done in an instance!",
+    "Yeah, it was all done in an instant!",
     "May be we should attack differently?",
     "I guess we'll have to recover more frequently...",
     "Yeah...",
