@@ -140,11 +140,11 @@ one row within the party-member comparison remains missing.
 All eight owned `town01.cpp` line tables and function attributes now match
 retail exactly. All 16 native functions in the unit remain exact.
 
-`FOBJECT2::Draw` reproduces its complete retail line table and function attributes,
-retaining all 13 native matches in `fobject.cpp`.
+All 13 owned `fobject.cpp` line tables and function attributes now match retail
+exactly, retaining all 13 native matches in the unit.
 
-All row addresses agree in 3,872 of 4,397 line tables. Of those, 2,956 also
-reproduce every column and the spacing between source lines, and 2,934 match
+All row addresses agree in 3,872 of 4,397 line tables. Of those, 2,957 also
+reproduce every column and the spacing between source lines, and 2,935 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:

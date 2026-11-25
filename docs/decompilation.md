@@ -1736,10 +1736,14 @@ guard. All twenty retail row addresses match, preserving far-distance fading,
 transforms, draw parameters and scratchpad restoration. Relative source-line
 spacing still differs; native sections remain unchanged.
 
-`FCOVER::Draw` likewise keeps its near-distance opacity assignment with the
-guard. All sixteen retail row addresses match, preserving the outer distance
-cutoff, far-distance fade, draw parameters and scratchpad restoration. Relative
-source-line spacing still differs; only the line-table section changes.
+`FCOVER::Draw` keeps its near-distance opacity assignment with the guard.
+Its complete retail line table now matches byte for byte, including all 15
+real rows at lines 367–404 and the terminator. The local scratch structure
+and variable declarations share rows without changing names, types, field or
+variable order, or scopes. The outer distance cutoff, far-distance fade,
+`SetDrawParam` API and scratchpad restoration remain intact. All 13 owned
+`fobject.cpp` line tables and function attributes now match retail exactly,
+as do all 13 native functions. Only `.line` changes.
 
 `effSummonsElement` keeps its two special effect-ID assignments with their
 guards in the default switch branch. All twenty-nine retail row addresses

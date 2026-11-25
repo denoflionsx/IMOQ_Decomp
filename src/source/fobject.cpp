@@ -349,32 +349,42 @@ void FCOVER::SetPosition(int, int, int t, FIELD*, ccStream* ccs, char* name, flo
 
 }
 
+#line 366
 void FCOVER::Draw(float* p)
-{
-    struct S {
+{   struct S {
         sceVu0FMATRIX local_world;
-        ccDrawModelParam param;
-        float t;
-    };
-    sceVu0FVECTOR lp;
-    float l;
-    S* s;
-
+        ccDrawModelParam param; float t;
+    }; sceVu0FVECTOR lp; float l; S* s;
     if (model) {
+
         ccTransPosW2P(lp, p);
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
         if (l <= 7200.0f) {
+
+
+
+
+
+
+
             s = (S*)ccSpadAlloc(sizeof(S));
+
+
             sceVu0UnitMatrix(s->local_world);
             sceVu0TransMatrix(s->local_world, s->local_world, p);
+
             if (l < 6700.0f) { s->t = 1.0f; }
             else {
                 s->t = 7200.0f - l;
                 s->t /= 500.0f;
             }
 
+
             SetDrawParam(&s->param, s->local_world, s->t);
+
+
             model->Draw(&s->param);
+
             ccSys->spadAdrs = (upointer)s;
         }
     }
