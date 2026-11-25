@@ -63,6 +63,14 @@ inline void SetMapFrame(ccLayer* l)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
+// Mutation: the enlarged map covers the whole screen.
+inline void SetFullMapFrame(ccLayer* l)
+{
+#pragma stale_hascall(1, 1, 0, 1, 0, 1, 1, 1)
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+}
+
+#line 59
 ROOTTOWN04::ROOTTOWN04()
 {
     int i;
@@ -80,6 +88,10 @@ ROOTTOWN04::ROOTTOWN04()
 
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
+    mapBaseLayer = new ccLayer(40, 0);
+    SetMapFrame(mapBaseLayer);
+    fullMapLayer = new ccLayer(45, 0);
+    SetFullMapFrame(fullMapLayer);
 
     mapw = 140;
     maph = 256;
@@ -96,7 +108,7 @@ ROOTTOWN04::ROOTTOWN04()
     r = 0xFB;
     g = 0xF0;
     b = 0xC8;
-#pragma stale_hascall(0, 0, 0, 1, 1, 1)
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
 
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 30.0f, fogcolor);
@@ -132,6 +144,9 @@ ROOTTOWN04::ROOTTOWN04()
     bg2[3]->SetFogSw(0);
     bg2[4]->SetFogSw(0);
 
+
+
+    map[3] = 0;
     if (saveData->crisis) {
         cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4dat1_1", 0));
         cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr4dat1_2", 0));
@@ -141,19 +156,25 @@ ROOTTOWN04::ROOTTOWN04()
         cbg[2]->SetFogSw(0);
 
         map[0] = new ccMask(0x80, 0x20);
-        map[0]->layer = worldman->mapLayer;
+        map[0]->layer = mapBaseLayer;
         map[0]->SetTex("town04d", "TEX_sr4map1", 1);
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town04d", "TEX_sr4map1", 1);
-    }
-    else {
+        map[3] = new ccMask(0x80, 0x20);
+        map[3]->layer = fullMapLayer;
+        map[3]->SetTex("town04d", "TEX_sr4map1", 1);
+
+    } else {
         map[0] = new ccMask(0x80, 0x20);
-        map[0]->layer = worldman->mapLayer;
+        map[0]->layer = mapBaseLayer;
         map[0]->SetTex("town04", "TEX_sr4map1", 1);
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town04", "TEX_sr4map1", 1);
+        map[3] = new ccMask(0x80, 0x20);
+        map[3]->layer = fullMapLayer;
+        map[3]->SetTex("town04", "TEX_sr4map1", 1);
     }
     map[2] = new ccMask(6, 6);
     map[2]->layer = worldman->mapLayer;
@@ -213,6 +234,8 @@ ROOTTOWN04::~ROOTTOWN04()
     delete bg2[4];
 
     delete lensflare;
+    delete mapBaseLayer;
+    delete fullMapLayer;
 
     for (i = 0; i < 25; i++) {
         delete cloud[i];
@@ -278,7 +301,9 @@ void ROOTTOWN04::DrawBG()
         cbg[2]->Draw();
     }
 
-    worldman->SetActiveLayer(3);
+
+
+    ccLayer::active = worldman->bgLayer[5];
     bg2[1]->SetMatrix_PosRotZYX(pos, rot);
 
     bg2[1]->Draw();
