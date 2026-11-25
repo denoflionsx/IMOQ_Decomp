@@ -30,9 +30,7 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
         anm = new ccAnm;
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info->anmname, 0), 0);
     }
-    else {
-        clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(info->clumpname, 0));
-    }
+    else { clump = new ccClump((ccClumpChunk*)GetChunk(ccs, info->clumpname)); }
 
     if (info->posname) {
         switch (info->postype) {
@@ -78,9 +76,7 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
         anm->SetLightEnv(LIGHT_ENV_GLOBAL);
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info->anmname, 0), 0);
     }
-    else {
-        clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(info->clumpname, 0));
-    }
+    else { clump = new ccClump((ccClumpChunk*)GetChunk(ccs, info->clumpname)); }
 
     if (info->posname) {
         switch (info->postype) {
