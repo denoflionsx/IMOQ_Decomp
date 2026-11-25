@@ -134,9 +134,8 @@ void ccThToppageCtrl::_ChangeMode(int mode)
     else if (mode == 2) {
         cmnd = m_cmd;
         if (cmnd != 1) {
-            ccSoundFadeOut();
-        }
-        scFadeDef->EntryFlash2(30, 1, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+            ccSoundFadeOut(); }
+        scFadeDef->EntryFlash2(30, 1, 0x80000000);
     }
 }
 
