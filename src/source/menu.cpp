@@ -15013,38 +15013,31 @@ void ccMenuCtrl::FountainMenu3()
     }
 
 }
-#line 15545
+#line 15694
 
 // The spring only accepts equipment
 void ccMenuCtrl::FountainMenuDisp2()
-{
-    ccMenuList* ml;
-    char str[177];
-    int i;
-    ccItemList* il;
-    ccItemList* il0;
-    int my;
-    int dy;
-    int x;
-    int y;
-
-    il0 = 0; // UNUSED: for DWARF
-    x = 0; // UNUSED: for DWARF
-    ml = &menuList[menu];
+{ ccMenuList* ml; char str[177]; int i; ccItemList* il; ccItemList* il0; int my; int dy; int x; int y; il0 = 0; // UNUSED: for DWARF
+    x = 0; /* UNUSED: for DWARF */ ml = &menuList[menu];
 #pragma stale_hascall(1)
+
+
+
     menuWindow->SetPos(39.0f, 96.0f);
-    if (ml->my > ml->y) {
-        y = ml->y;
+    if (ml->my > ml->y) { y = ml->y;
         menuWindow->DispSquareSB(11, y, ml->dy, ml->my, 0, TitleOf(ml));
-    }
-    else {
+    } else {
         menuWindow->DispSquare(11, ml->y, TitleOf(ml));
     }
 
+
     str[0] = 0;
     il = saveData->GetItemList(0);
+
     my = 0;
     dy = 0;
+
+
     menuKanji->SetClm(16, 0, 0, 1);
     menuKanji->SetColor(7);
     font->SetType(1);
@@ -15052,11 +15045,24 @@ void ccMenuCtrl::FountainMenuDisp2()
     for (i = 0; i < 40; i++) {
         if (il->category == 6 || il->category == 7 || il->category == 8 || il->category == 9 || il->category == 0 || il->category == 1 || il->category == 2
             || il->category == 3 || il->category == 4 || il->category == 5) {
+
+
+
+
+
+
+
+
             if (ml->dy <= my) {
                 ccKanjiStrcat(str, ccGetItemName(il->category, il->id), 16);
                 if (dy == ml->select - ml->dy) {
+
+
                     menuWindow->DispSelectCursol(39.0f, dy * 20 + 112, 11, ml->select, alpha, 3);
                 }
+
+
+
 
                 font->SetAlpha(alpha);
                 font->SetPos(161.0f, dy * 20 + 114);
@@ -15069,12 +15075,10 @@ void ccMenuCtrl::FountainMenuDisp2()
                     break;
                 }
             }
-
             my++;
         }
         il++;
     }
-
     menuKanji->Extract(str);
 }
 
