@@ -941,7 +941,6 @@ static void Func_str0610(ccTscb* tscb);
 static void Func_str9001(ccTscb* tscb);
 static void Func_str9000(ccTscb* tscb);
 static void Func_str9203(ccTscb* tscb);
-// Mutation: still assembly, so not yet static
 static void Func_str0710(ccTscb* tscb);
 static void Func_str0770(ccTscb* tscb);
 static void Func_str0780(ccTscb* tscb);
@@ -949,6 +948,7 @@ static void Func_str0820(ccTscb* tscb);
 static void Func_str0821(ccTscb* tscb);
 static void Func_str0880(ccTscb* tscb);
 static void Func_str0932(ccTscb* tscb);
+// Mutation: still assembly, so not yet static
 void Func_str1040(ccTscb* tscb);
 static void Func_str1041(ccTscb* tscb);
 static void Func_str1050(ccTscb* tscb);
@@ -1048,20 +1048,25 @@ public:
         }
     }
 
-    // Centers the lines on (x, y); a line of n bytes is n / 2 characters
-    void Locate(int x, int y)
+    // Centers each line on x; a line of n bytes is n / 2 characters
+    void CenterX(int x)
     {
         int i;
-        int j;
-        int h;
 
         for (i = 0; i < lineNum; i++) {
             ml[i].xpos = x - fontDx * ml[i].mesNum / 2 / 2;
         }
+    }
+
+    // Centers the block of lines on y
+    void CenterY(int y)
+    {
+        int i;
+        int h;
 
         h = lineNum * fontDy / 2 / 2;
-        for (j = 0; j < lineNum; j++) {
-            ml[j].ypos = j * fontDy + y - h;
+        for (i = 0; i < lineNum; i++) {
+            ml[i].ypos = i * fontDy + y - h;
         }
     }
 
@@ -1083,7 +1088,6 @@ public:
     {
         int i;
 
-        Fade();
         if (alpha != 0.0f) {
             for (i = 0; i < lineNum; i++) {
                 ccStrMsgLine* l = &ml[i];
@@ -3493,7 +3497,8 @@ static void Func_str0710(ccTscb* tscb)
                     break;
                 case 700:
                     msg->SetMes(saveData->parodyFlag == 0 ? (char*)strMes0710 : (char*)strMes0710p);
-                    msg->Locate(256, 175);
+                    msg->CenterX(256);
+                    msg->CenterY(175);
                     msg->FadeIn();
                     break;
                 case 709:
@@ -3501,7 +3506,8 @@ static void Func_str0710(ccTscb* tscb)
                     break;
                 case 710:
                     msg1->SetMes(saveData->parodyFlag == 0 ? (char*)strMes0710_1 : (char*)strMes0710p_1);
-                    msg1->Locate(256, 175);
+                    msg1->CenterX(256);
+                    msg1->CenterY(175);
                     msg1->FadeIn();
                     break;
                 case 719:
@@ -3541,7 +3547,9 @@ static void Func_str0710(ccTscb* tscb)
 
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
+        msg->Fade();
         msg->Disp();
+        msg1->Fade();
         msg1->Disp();
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
