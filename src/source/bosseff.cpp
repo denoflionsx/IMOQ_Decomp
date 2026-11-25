@@ -739,6 +739,7 @@ void ccBossEffThunder::Draw()
     sceVu0AddVector(pos, pos, velocity);
 }
 
+#line 1492
 ccEffSamonRing::~ccEffSamonRing()
 { delete EffCmp; }
 
@@ -1048,8 +1049,10 @@ void ccEffSamonRing::Draw()
     EffCmp->Draw();
 }
 
+#line 1806
 void ccEffSamonRing::BurstScale(float* scale)
 { sceVu0CopyVector(Spoint, scale); }
+#line 1806
 
 void ccEffSamonRing::BurstTransparency(float trans)
 {
@@ -5009,7 +5012,6 @@ ccBossEffThunderStorm::ccBossEffThunderStorm(float* sp, float radius, int num)
 
     m_bEnabled = 1;
 }
-#line 6339
 
 #line 6344
 ccBossEffThunderStorm::~ccBossEffThunderStorm()
@@ -5937,7 +5939,6 @@ ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, ccBossEffSpik
 
     m_bEnabled = 1;
 }
-#line 7415
 
 #line 7445
 void ccBossEffSpikeRain::Draw()
@@ -6255,7 +6256,6 @@ void ccBossEffLightBallShock::Draw()
         }
     }
 }
-#line 7894
 
 #line 7899
 ccBossEffStarDustFlash::ccBossEffStarDustFlash(float* p, float* tp)
@@ -6349,7 +6349,6 @@ ccBossEffStarDustFlash::ccBossEffStarDustFlash(float* p, float* tp)
 
     m_bEnabled = 1;
 }
-#line 7963
 
 #line 7991
 ccBossEffStarDustFlash::~ccBossEffStarDustFlash()
@@ -6687,7 +6686,6 @@ void ccBossEffStarDustFlash::_CameraDown()
     if (rot > 3.1415927f) rot -= 6.2831855f;
     m_camRot = rot;
 }
-#line 8466
 
 #line 8477
 void ccBossEffStarDustFlash::_Fall()
@@ -6701,7 +6699,6 @@ void ccBossEffStarDustFlash::_Fall()
     v[0] = v[1] = v[2] = 50.0f; v[3] = 1.0f;
     cmn_bossCam->QuakeCam(v);
 }
-#line 8479
 
 #line 8490
 ccBossEffThunder3::ccBossEffThunder3(sceVu0FVECTOR* sp, sceVu0FVECTOR* ep, float scale, int life, int sync, int type)
@@ -7711,7 +7708,6 @@ void ccBossEffDrain::Draw()
         break;
     }
 }
-#line 9964
 
 #line 10004
 ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, float* tpos, ccBossEffTeraLaserCB funcCB)

@@ -338,7 +338,6 @@ void ccEffectElementManager::Main()
 
 
 }
-#line 911
 
 #line 1890
 // From s to e over t frames
@@ -416,7 +415,6 @@ void ccAnimateObject::SetScaleAnm(float* ss, float* es, float time)
 
         ClearVector(m_scaleAccel);
     } }
-#line 1958
 
 #line 1960
 int ccAnimateObject::AnimateScale()
@@ -459,7 +457,6 @@ int ccAnimateObject::AnimateScale()
 
     return allEnd;
 }
-#line 1997
 
 #line 2031
 int ccAnimateObject::AnimateSpeed()
@@ -501,7 +498,6 @@ int ccAnimateObject::AnimateSpeed()
 
     return 0;
 }
-#line 2035
 
 #line 2071
 int ccAnimateObject::AnimatePos()
@@ -548,7 +544,6 @@ int ccAnimateObject::AnimatePos()
     return 0;
 
 }
-#line 2074
 
 #line 2234
 // Level 2: spiral around the target; levels 3-4: random drops
@@ -761,6 +756,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
 #ifdef __MWERKS__
 inline
 #endif
+#line 974
 ccMoveElement::~ccMoveElement()
 { }
 
@@ -1814,7 +1810,6 @@ void ccConvergenceElement::Shock4(float* _pos)
     if (checkCameraShakeRange(m_tPos)) { ccMenu->menuNoiz->SetNoizBs(20); cameraShake(2, 2, 20, 2);
     }
 }
-#line 3767
 
 #line 3822
 // Magic circle, energy column, and the attribute's summon
@@ -3767,7 +3762,6 @@ void ccThunderSummonsElement::_EntryThunder(int num)
     effSkillBreakSE(m_tPos, 0x40);
     ccSeOn3D(0x29, m_tPos);
 }
-#line 5796
 
 #line 5857
 // Aims six main bolts at the target; rings the base
@@ -4381,7 +4375,6 @@ void ccDarkSummonsElement::EntryBall(int num)
 
     }
 }
-#line 6892
 
 #line 6905
 void ccDarkSummonsElement::EntryBat()
@@ -4474,7 +4467,6 @@ void ccDarkSummonsElement::EntryBat()
         m_batShockSE = 0;
     }
 }
-#line 6953
 
 #line 7022
 // Scatters rocks far above the target; they fall in pairs
@@ -6136,7 +6128,6 @@ void ccThunderElement::Draw()
 
     m_anmIndex = anmIndex;
 }
-#line 8639
 
 #line 8676
 ccIceElement::ccIceElement(int type)
@@ -7101,7 +7092,6 @@ void ccEnergyGrowElement::Draw()
     else if (m_life == 0 && allend) { m_delFlag = 1;
     }
 }
-#line 9873
 
 #line 9871
 // Starts n idle particles on the generation ring
@@ -7165,7 +7155,7 @@ void ccEnergyGrowElement::_Entry(int n)
         }
     }
 }
-#line 9934
+#line 1219
 
 inline void ccEnergyGrowElement::Main()
 { Draw(); }

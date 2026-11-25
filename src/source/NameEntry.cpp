@@ -214,7 +214,6 @@ void NameEntry_Control::MoveCur()
                 }
             } } }
 }
-#line 226
 
 #line 236
 void NameEntry_Control::NormalMoveCur()
@@ -1819,7 +1818,6 @@ void NameEntry_Control::JudgmentProcess()
         m_Play_Lock = 0;
     }
 }
-#line 1999
 
 #line 2063
 int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
@@ -2042,11 +2040,12 @@ void NameEntry_Control::CutInBlock(char* cblk, int point)
     strcpy(bufBlock, torken);
     sprintf(cblk, "%s%s%s#W%s", dummy, set, cbuf, bufBlock);
 }
-#line 2276
+#line 2284
 
 NameEntry_Control::NameEntry_Control()
 { Init(); }
 
+#line 2286
 NameEntry_Control::~NameEntry_Control()
 { Delete(); }
 
