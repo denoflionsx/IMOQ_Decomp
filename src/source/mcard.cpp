@@ -15,9 +15,9 @@
 
 static const char* mcDirName[4] = {
     "/BASLUS-20267DOTHACK",
-    "/BASLUS-00001DOTHACK",
-    "/BASLUS-00002DOTHACK",
-    "/BASLUS-00003DOTHACK",
+    "/BASLUS-20562DOTHACK",
+    "/BASLUS-20563DOTHACK",
+    "/BASLUS-20564DOTHACK",
 };
 
 // ".hack INFECTION" etc. in full-width Shift-JIS
@@ -34,8 +34,10 @@ static int iconBinTbl[12][2] = {
 };
 
 static const char* iconName[12] = {
-    "icon10.ico", "icon11.ico", "icon12.ico", "icon20.ico", "icon21.ico", "icon22.ico",
-    "icon30.ico", "icon31.ico", "icon32.ico", "icon40.ico", "icon41.ico", "icon42.ico",
+    "icon10.icn", "icon11.icn", "icon12.icn",
+    "icon20.icn", "icon21.icn", "icon22.icn",
+    "icon30.icn", "icon31.icn", "icon32.icn",
+    "icon40.icn", "icon41.icn", "icon42.icn",
 };
 
 static sceVu0IVECTOR bgcolor[4] = {
@@ -292,10 +294,9 @@ int ccMcard::MakeDir(int portNum, int slot)
         ccFree(buf);
     }
 
-    dummyData = (ccSaveData*)ccMalloc(sizeof(*dummyData));
-
+    dummyData = (ccSaveData*)ccMalloc(0x8D84);
     for (i = 0; i < 12; i++) {
-        ret = DataWrite(portNum, slot, i, dummyData, sizeof(*dummyData));
+        ret = DataWrite(portNum, slot, i, dummyData, 0x8D84);
         if (ret == 6) {
             ccFree(dummyData);
             return ret;
@@ -680,11 +681,9 @@ int ccMcard::CheckPort(int portNum, int slot)
                         totalB = (totalC - 1) / 2;
 
                         total = totalA + totalB + 2;
-                        if (total == 0x2AD) {
-                            return -1;
-                        }
+                        if (total == 0x2C2) { return -1; }
 
-                        if (info->free < 0x2AD - total) {
+                        if (info->free < 0x2C2 - total) {
                             return 3;
                         }
                         return -1;
@@ -707,7 +706,9 @@ int ccMcard::CheckPort(int portNum, int slot)
             }
         }
 
-        if (info->free < 0x2AD) {
+        if (info->free < 0x2C2) {
+
+
             return 3;
         }
 
@@ -720,7 +721,7 @@ int ccMcard::CheckPort(int portNum, int slot)
     if (dirNum == -2) {
         return 2;
     }
-    if (info->free < 0x2AD) {
+    if (info->free < 0x2C2) {
         return 3;
     }
 
