@@ -203,6 +203,11 @@ exactly. All 16 native functions remain exact.
 All 29 owned `camera.cpp` line tables and function attributes match retail
 exactly. All 29 native functions remain exact.
 
+All 55 native `sndlib.cpp` functions and their function attributes remain exact.
+Its `ccSeSetParamPC` now reproduces all twelve retained source rows; seven rows
+inside the note-selection helper remain missing. Fifty-two of the unit's 55
+owned line tables are byte-exact.
+
 All row addresses agree in 4,194 of 4,397 line tables. Of those, 4,183 also
 reproduce every column and the spacing between source lines, and 4,179 match
 byte for byte. Bare `#line` directives between functions put those functions at

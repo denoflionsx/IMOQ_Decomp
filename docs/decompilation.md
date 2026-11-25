@@ -15067,7 +15067,11 @@ retail's registers.
 `ccSeSetParamInu` auto-inlines `ccSeSetParamPC` and returns after the footstep
 path. `SeStepNote` is an inferred inline helper; its name is ours. Factoring
 note selection preserves the standalone PC function and permits auto-inlining
-without forcing compiler flags. `inuSeData` remains owned by GCMN; main's
+without forcing compiler flags. The twelve retained source rows in
+`ccSeSetParamPC` now agree with retail at lines 1067–1106. Seven rows inside
+note selection remain absent: placing the switch directly in the caller matches
+that function but prevents its required expansion in `ccSeSetParamInu`.
+`inuSeData` remains owned by GCMN; main's
 disassembly-only overlay declarations retain its retail name, along with
 the sound-effect, BGM and character-voice tables used by this unit.
 

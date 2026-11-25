@@ -765,6 +765,7 @@ inline char SeStepNote(int ccstype)
     }
 }
 
+#line 1066
 void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
 {
     ccCharBaseParam* bp = ch->base;
@@ -773,10 +774,14 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
     int code;
     char note;
 
+
     if (param == 0) {
+
         hitAttr = ch->GetHitAttribute();
+
         sceVu0CopyVector(pos, ch->pos);
         code = seHitAttr(hitAttr);
+
         if (code == 202) {
             note = 67;
             ccSeOn3DNote(code, pos, note);
@@ -784,7 +789,22 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
         }
 
         note = SeStepNote(ccstype);
+
+
+
+
+
+
+
+
+
+
+
+
+
         ccSeOn3DNote(code, pos, note);
+
+
     }
 }
 
