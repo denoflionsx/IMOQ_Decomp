@@ -7481,6 +7481,15 @@ store, all seven action mappings and base fallback using the original input
 index. Only `.line` changes in the raw object; type-order metrics and
 declaration mappings are unchanged. Action change stays at 1216.
 
+`ccBoss08_b::PreDrawAnm` keeps `banm` on its opening-brace row and the
+normal-animation guard unbraced, with its status assignment on the following
+line. The matrix call then occupies the next retail line. With recorded
+gaps, all twenty rows reproduce retail lines 1285–1335 byte for byte.
+Preserve the animation condition, barrier/flash checks, both scoped object
+lookups, frame-matrix and transparency helpers, early return and both draw
+calls. Only `.line` changes in the raw object; type-order metrics and
+declaration mappings are unchanged. The area check stays at 1336.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
