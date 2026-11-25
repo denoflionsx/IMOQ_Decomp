@@ -7687,6 +7687,16 @@ retail line tables byte-exact and every associated function attribute exact.
 Only the documented `CheckEpitaph` extra closing-brace row and `InitAtOnce`
 missing second pause-store row remain.
 
+`AIRSHIP::AIRSHIP` in `town03.cpp` now places all 26 retained real rows at
+retail lines 62–100. Its fourth marker lookup remains nested in the vector-copy
+call: assigning it to the recorded `dmy` local produces the missing row but
+adds a register move and fails native matching. Splitting the nested call
+across source lines preserves the native code but does not emit the missing
+row at +0x118 (line 92). The constructor retains that gap rather than changing
+its expression or inventing another local. The following `Move` keeps its prior
+source coordinates. The raw object changes only `.line`; function attributes
+and native code remain exact. This is a partial line-layout recovery.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

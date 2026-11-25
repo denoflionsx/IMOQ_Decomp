@@ -70,21 +70,28 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 61
 AIRSHIP::AIRSHIP(ccStream* ccs)
 {
     ccDummyPosChunk* dmy;
 
     smokeCnt = 0;
     smokeSleep = 1;
+
     isMove = 1;
     turn = 0;
     speed = 0.0f;
+
     point = 0;
+
     rot[0] = 0.0f;
     rot[1] = 0.0f;
     rot[2] = 0.0f;
+
     sleep = 0;
     sleep2 = 0;
+
+
     dmy = (ccDummyPosChunk*)ccs->GetChunkAdrsF("DMY_marker69", 0);
     sceVu0CopyVector(target[0], dmy->pos);
     sceVu0CopyVector(startPos, dmy->pos);
@@ -95,11 +102,17 @@ AIRSHIP::AIRSHIP(ccStream* ccs)
     dmy = (ccDummyPosChunk*)ccs->GetChunkAdrsF("DMY_marker71", 0);
     sceVu0CopyVector(target[2], dmy->pos);
     sceVu0CopyVector(target[3], ((ccDummyPosChunk*)ccs->GetChunkAdrsF("DMY_marker72", 0))->pos);
+
+
     sceVu0SubVector(dist, goalPos, pos);
+
     ship[0] = new ccAnm;
     ship[0]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr3shi01_a", 0), 0);
+
+
 }
 
+#line 104
 void AIRSHIP::Move()
 {
     sceVu0FMATRIX m;
