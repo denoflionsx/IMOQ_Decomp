@@ -5695,8 +5695,319 @@ void ccAI::SysMsgWithdrawal()
     ccAISysMsgWithdrawal(sysMsg.id);
 }
 
+
 // Returns the last skill or item result
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ReadSysMsg__4ccAIFv);
+int ccAI::ReadSysMsg()
+{
+    ccAISysMsg* m;
+    int n;
+    int of;
+    int result;
+    ccChar* sp;
+    ccChar* tp;
+    int sid;
+
+    of = 0; result = 0;
+    while (sysMsg.msgNum) {
+        m = &sysMsg.msgBuff[sysMsg.msgTop];
+        if (m->sender == sysMsg.id) { of = 1; }
+
+        sp = ccAISysMsgCheckEntryChar(m->sender);
+        switch (m->name & 0xFFFF0000) {
+        case 0x00000:
+            switch (m->name & 0xFFFF) {
+            case 6:
+                if (((ccSpcChar*)bodyPtr)->partyFlag && ((ccSpcChar*)bodyPtr)->CheckAction(5)) {
+                    ((ccSpcChar*)bodyPtr)->actNum = 1;
+                    if (!of) {
+                        ccAISysMsgSend(0x10002, -1, sysMsg.id, m->sender, 0, 0);
+                    }
+                }
+                break;
+            case 7:
+                if (((ccSpcChar*)bodyPtr)->partyFlag) {
+                    ((ccSpcChar*)bodyPtr)->TransferOut();
+                    if (!of) {
+                        ccAISysMsgSend(0x10002, -1, sysMsg.id, m->sender, 0, 0);
+                    }
+                }
+                break;
+            case 23:
+            case 24:
+                break;
+            }
+            break;
+        case 0x10000:
+            if (!ocarinaUseFlag) {
+                switch (m->name & 0xFFFF) {
+                case 1:
+                    ccAISysMsgSend(0x10003, -1, sysMsg.id, m->sender, 0, 0);
+                    break;
+                case 4:
+                    if (mode == 1 || mode == 2) {
+                        if (!of) {
+                            ChangeMode(6, 0);
+                            if (!navi.finishFlag) {
+                                navi.finishFlag = 1;
+                            }
+
+                            ccAISysMsgSend(0x10002, -1, sysMsg.id, m->sender, 0, 0);
+                        }
+                    }
+                    else {
+                        ccAISysMsgSend(0x10003, -1, sysMsg.id, m->sender, 0, 0);
+                    }
+                    break;
+                case 9:
+                    if (of) {
+                        ChatMessageLevelDown();
+                    }
+                    break;
+                case 10:
+                    if (of) {
+                        ChatMessageLevelUp();
+                    }
+                    else {
+                        ccAISysMsgSendP(0x1000B, -1, sysMsg.id, sysMsg.id, 0, 15, -1, m->pointer);
+                    }
+                    break;
+                case 11:
+                    ChatMessageGratsLevelUp((ccChar*)m->pointer);
+                    break;
+                case 12:
+                    if (of) {
+                        ccAISysMsgDeleteDelay(0x1000D, sysMsg.id, sysMsg.id);
+                        ccAISysMsgSendP(0x1000D, -1, sysMsg.id, sysMsg.id, 0, 60, -1, bodyPtr);
+                    }
+                    else {
+                        ChatMessageDeadOtherFellow(CharName((ccChar*)m->pointer));
+                    }
+                    break;
+                case 13:
+                    if (bodyPtr->condition.dead == 2 || bodyPtr->condition.dead == 3 || bodyPtr->condition.dead == 4) {
+                        if ((rand() >> 3) & 1) { ChatMessageGhostCondition(); }
+
+                        ccAISysMsgSendP(0x1000D, -1, sysMsg.id, sysMsg.id, 0, 90, -1, bodyPtr);
+                    }
+                    break;
+                case 14:
+                    ChatMessageQuitPucciguso();
+                    break;
+                case 15:
+                    if (!of && game->inBattle != 1) {
+                        ChatMessageOpenTrapBox();
+                    }
+                    break;
+                case 16:
+                    if (!of && game->inBattle != 1) {
+                        ChatMessageOpenTreasureBox();
+                    }
+                    break;
+                case 17:
+                    if (game->inBattle != 1) {
+                        ChatMessagePresentOtherFellow((ccChar*)m->pointer);
+                    }
+                    break;
+                case 18:
+                    if (CheckConditionMinus(bodyPtr, -3)) {
+                        if ((rand() >> 3) & 1) { ChatMessageTreatmentPlz();
+                        }
+
+                        ccAISysMsgSendP(0x10012, -1, m->sender, m->receiver, 0, 150, -1, m->pointer);
+                    }
+                    break;
+                case 19:
+                    if (goBackFlag) {
+                        ChatMessageWaitPlz();
+                        ccAISysMsgSendP(0x10013, -1, m->sender, m->receiver, 0, 300, -1, m->pointer);
+                    }
+                    break;
+                case 20:
+                    if (((ccSpcChar*)bodyPtr)->moveFlag && game->inBattle != 1) {
+                        // Always true: one-bit flag vs -1
+                        if (goBackFlag != -1) { ChatMessageWalkingTalk();
+                        }
+
+                        ccAISysMsgSendP(0x10014, -1, m->sender, m->receiver, 0, (rand() >> 3) % 3 * 11 + 300, -1, m->pointer);
+                    }
+                    break;
+                case 21:
+                    if (game->area) { if (((ccSpcChar*)bodyPtr)->CheckAction(1) && game->inBattle != 1) {
+                            if (GhostOf((ccSpcChar*)bodyPtr) == 0) { ChatMessageNeutral(); }
+
+                            ccAISysMsgSendP(0x10015, -1, m->sender, m->receiver, 0, (rand() >> 3) % 3 * 11 + 500, -1, m->pointer);
+                        }
+                    }
+                    break;
+                case 22:
+                    if (bodyPtr->HP < bodyPtr->GetMaxHP() / 3 && !(CheckSkillMask() & 4)) {
+                        if (GhostOf((ccSpcChar*)bodyPtr) == 0) { ChatMessageHealPlz(); }
+
+                        ccAISysMsgSendP(0x10016, -1, m->sender, m->receiver, 0, (rand() >> 3) % 3 * 11 + 500, -1, m->pointer);
+                    }
+                    break;
+                }
+            }
+            break;
+        case 0x20000:
+            if (!ocarinaUseFlag) {
+                n = m->name & 0xFFFF;
+                tp = ccAISysMsgCheckEntryChar(n);
+                if ((tp->condition.dead == 0 || tp->condition.dead == 5) && tp->HP != tp->GetMaxHP()) {
+                    result = UseSkill(SearchHealSkill(tp), tp);
+                    if (result == -1) {
+                        ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
+                    }
+                    else if (result == 1 && sysMsg.id != n) {
+                        ChatMessageHealStart();
+                    }
+                }
+            }
+            break;
+        case 0x30000:
+            if (!ocarinaUseFlag) {
+                n = m->name & 0xFFFF;
+                tp = ccAISysMsgCheckEntryChar(n);
+                if ((tp->condition.dead == 0 || tp->condition.dead == 5) && CheckConditionMinus(tp, -1)) {
+                    result = UseSkill(0xB2, tp);
+                    if (result == -1) {
+                        ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
+                    }
+                    else if (result == 1 && sysMsg.id != n) {
+                        ChatMessageCureStart();
+                    }
+                }
+            }
+            break;
+        case 0x40000:
+            if (!ocarinaUseFlag) {
+                n = m->name & 0xFFFF;
+                tp = ccAISysMsgCheckEntryChar(n);
+                if ((tp->condition.dead == 0 || tp->condition.dead == 5) && CheckConditionMinus(tp, -2)) {
+                    result = UseSkill(0xB3, tp);
+                    if (result == -1) {
+                        ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
+                    }
+                    else if (result == 1 && sysMsg.id != n) {
+                        ChatMessageCureStart();
+                    }
+                }
+            }
+            break;
+        case 0x50000:
+            if (!ocarinaUseFlag) {
+                n = m->name & 0xFFFF;
+                tp = ccAISysMsgCheckEntryChar(n);
+                if (tp->condition.dead == 2 || tp->condition.dead == 3 || tp->condition.dead == 4) {
+                    result = UseSkill(0xB4, tp);
+                    if (result == -1) {
+                        ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
+                    }
+                    else if (result == 1 && sysMsg.id != n) {
+                        ChatMessageResurrectStart();
+                    }
+                }
+            }
+            break;
+        case 0x60000:
+            if (!ocarinaUseFlag) {
+                tp = (ccChar*)m->pointer;
+                // Mutation: skip targets the skill cannot help
+                if (m->param == 0xB4) {
+                    if (tp->condition.dead != 2 && tp->condition.dead != 3 && tp->condition.dead != 4) {
+                        break;
+                    }
+                }
+                else if ((tp->condition.dead != 0 && tp->condition.dead != 5) || ((ccGetSkillParam(m->param)->type & 0x40000) && tp->HP == tp->GetMaxHP())
+                         || (m->param == 0xB2 && !CheckConditionMinus(tp, -1)) || (m->param == 0xB3 && !CheckConditionMinus(tp, -2))) {
+                    break;
+                }
+
+                result = UseSkill(m->param, tp);
+                if (result == -1) {
+                    ccAISysMsgSendP(m->name, m->state, m->sender, m->receiver, m->priority, 45, m->param, m->pointer);
+                }
+
+                if (chatCmd == 17 && game->inBattle != 1) {
+                    if (strategy == 3) {
+                        selfFlag = 1;
+                        skillMask = 4;
+                    }
+                    else {
+                        skillMask = 0;
+                    }
+
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+            break;
+        case 0x70000:
+            if (!ocarinaUseFlag) {
+                tp = (ccChar*)m->pointer;
+                if (ccGetItemParam(m->param)->skillID == 0xB4) {
+                    if (tp->condition.dead != 2 && tp->condition.dead != 3 && tp->condition.dead != 4) {
+                        break;
+                    }
+                }
+                else if ((tp->condition.dead != 0 && tp->condition.dead != 5)
+                         || ((sid = ccGetItemParam(m->param)->skillID) != -1 && (ccGetSkillParam(sid)->type & 0x40000) && tp->HP == tp->GetMaxHP())
+                         || (ccGetItemParam(m->param)->skillID == 0xB2 && !CheckConditionMinus(tp, -1))
+                         || (ccGetItemParam(m->param)->skillID == 0xB3 && !CheckConditionMinus(tp, -2))) {
+                    break;
+                }
+
+                result = UseItem(m->param, tp);
+                if (chatCmd == 17 && game->inBattle != 1) {
+                    if (strategy == 3) {
+                        selfFlag = 1;
+                        skillMask = 4;
+                    }
+                    else {
+                        skillMask = 0;
+                    }
+
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+            break;
+        case 0x80000:
+        case 0x90000:
+        case 0xA0000:
+        case 0xB0000:
+            if (!ocarinaUseFlag) {
+                n = m->name & 0xFFFF;
+                tp = ccAISysMsgCheckEntryChar(n);
+                if ((m->name & 0xFFFF0000) == 0xB0000) {
+                    if (tp->condition.dead != 2 && tp->condition.dead != 3 && tp->condition.dead != 4) {
+                        break;
+                    }
+                }
+                else if ((tp->condition.dead != 0 && tp->condition.dead != 5) || ((m->name & 0xFFFF0000) == 0x80000 && tp->HP == tp->GetMaxHP())
+                         || ((m->name & 0xFFFF0000) == 0x90000 && !CheckConditionMinus(tp, -1)) || ((m->name & 0xFFFF0000) == 0xA0000 && !CheckConditionMinus(tp, -2))) {
+                    break;
+                }
+
+                result = UseItem(m->param, tp);
+            }
+            break;
+        case 0xC0000:
+            break;
+        }
+
+        sysMsg.msgNum--;
+        if (sysMsg.msgTop == sysMsg.msgTail) {
+            if (++sysMsg.msgTail >= sysMsg.msgMax) { sysMsg.msgTail = 0;
+            }
+        }
+
+        if (++sysMsg.msgTop >= sysMsg.msgMax) { sysMsg.msgTop = 0;
+        }
+    }
+
+    return result;
+}
 
 // Drains the queue without acting
 #line 9558
@@ -8381,7 +8692,309 @@ void ccAI::ChatMessageNoMoreDebuff()
 #line 13399
 
 // Picks the target; returns 1 if the mode changed
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Reconnoiter__4ccAIFv);
+int ccAI::Reconnoiter()
+{ int result; ccSpcChar* bp; ccCondition* cp; ccChar* tt;
+    result = 0;
+
+
+    tt = 0;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+    cp = bp->GetCondition();
+
+
+    if (bp->partyFlag == 1 && !cp->charm && !cp->confusion) {
+
+
+        if (ocarinaUseFlag) {
+            tt = 0;
+
+
+        } else if (goBackFlag) {
+            tt = 0;
+
+
+
+        } else if (pgRideFlag == 1) {
+            tt = 0;
+
+
+
+        } else if (strategy == 0 || bp->condition.charm || bp->condition.confusion || strategy == 3) {
+
+
+
+
+
+
+            tt = SearchTarget(0xE0, 0);
+
+
+        } else if (strategy == 1) {
+
+
+            tt = (getPartyMenberChar(0))->GetTargetChar();
+
+
+            if (!ccCheckTarget(tt) || (tt->base->type & 0x0700000F) || (tt->condition.dead != 0 && tt->condition.dead != 1)) {
+
+
+
+                tt = SearchTarget(0xE0, 0);
+            }
+
+
+        } else if (strategy == 2) {
+
+
+            if (mode == 1 || mode == 3) {
+
+
+                if (((ccSpcChar*)getPartyMenberChar(0))->CheckAction(4)) {
+                    tt = 0;
+                }
+
+                else if (((ccSpcChar*)getPartyMenberChar(0))->stopCnt < 15) {
+                    tt = 0;
+                } else {
+                    tt = SearchTarget(0xE0, 0);
+                }
+
+
+
+            } else {
+                tt = SearchTarget(0xE0, 0);
+            }
+
+
+        } else if (strategy == 4) {
+
+
+            if (targetPtr != targetPtrAtkCmd || mode != 3) {
+
+
+
+                if (bp->skillID == 1) StopNormalAttack();
+
+
+                if (!bp->skillID) {
+                    followSW = 0;
+                    targetFlag = 1;
+                    targetPtr = targetPtrAtkCmd;
+
+
+                    if (bp->CheckAction(0)) bp->targetChar = targetPtr;
+
+
+
+
+                    ChangeMode(3, 0);
+                }
+            }
+
+            tt = targetPtr;
+        } else if (strategy == 6) {
+            tt = SearchTarget(0xE0, 0);
+        }
+
+    } else {
+
+
+        tt = SearchTarget(0xE0, 0);
+    }
+
+
+    if (tt) {
+
+
+
+
+
+
+        if (!bp->CheckAction(0)) return 0;
+
+
+        if (cp->charm || cp->confusion || bp->partyFlag == 0) {
+
+
+            bp->targetChar = tt;
+            targetPtr = tt;
+            targetFlag = 1;
+            followSW = 0;
+
+            navi.finishFlag = 1;
+
+            distTg = DistanceToTarget(tt);
+
+
+            if (mode != 3) {
+                ChangeMode(3, 0);
+                result = 1;
+            }
+
+            return result;
+        }
+
+
+        if (strategy == 1) {
+
+
+            bp->targetChar = tt;
+            targetPtr = tt;
+            targetFlag = 1;
+            followSW = 0;
+
+            navi.finishFlag = 1;
+
+            distTg = DistanceToTarget(tt);
+
+
+            if (mode != 3) {
+                ChangeMode(3, 0);
+                result = 1;
+
+
+                ChatMessageAttackTarget(0);
+            }
+
+
+        } else if (strategy == 3) {
+
+
+            bp->targetChar = tt;
+            targetPtr = tt;
+            targetFlag = 1;
+            distTg = DistanceToTarget(tt);
+
+        } else if (strategy == 6) {
+            bp->targetChar = tt;
+            targetPtr = tt;
+            targetFlag = 1;
+            distTg = DistanceToTarget(tt);
+
+        } else if (strategy == 4) {
+
+
+            bp->targetChar = tt;
+            targetPtr = tt;
+            targetFlag = 1;
+            distTg = DistanceToTarget(tt);
+
+
+        } else if (DistanceToTarget(tt) <= param->territory) {
+
+
+
+            if (mode != 3) {
+                ChangeMode(3, 0);
+                result = 1;
+
+
+                ChatMessageAttackTarget(tt);
+            }
+
+
+            bp->targetChar = tt;
+            targetPtr = tt;
+            targetFlag = 1;
+            followSW = 0;
+
+            navi.finishFlag = 1;
+
+            distTg = DistanceToTarget(tt);
+
+
+        } else if (mode == 2 && !(tt->base->type & 0xC0) && !(DistanceToTarget(tt) <= param->cautionRange)) {
+
+
+
+
+            bp->targetChar = 0;
+            targetPtr = 0;
+            targetFlag = 0;
+            followSW = 0;
+
+            navi.finishFlag = 1;
+
+
+
+            if (mode != 1) {
+                ChangeMode(1, 0);
+                result = 1;
+            }
+
+        } else {
+
+
+            bp->targetChar = tt;
+            targetPtr = tt;
+            targetFlag = 1;
+            followSW = 0;
+
+            navi.finishFlag = 1;
+
+            distTg = DistanceToTarget(tt);
+
+
+            if (tt->base->type & 0xC0) {
+
+
+                if (mode != 3) {
+                    ChangeMode(3, 0);
+                    result = 1;
+
+
+                    ChatMessageAttackTarget(0);
+                }
+            }
+
+            else if (mode != 2) {
+                ChangeMode(2, 0);
+                result = 1;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    } else if (mode != 1 && mode != 6 && mode != 4 && bp->CheckAction(0)) {
+
+
+
+
+        bp->targetChar = 0;
+        targetPtr = 0;
+        targetFlag = 0;
+        followSW = 0;
+
+        navi.finishFlag = 1;
+
+
+
+        if (mode != 1) {
+            ChangeMode(1, 0);
+            result = 1;
+        }
+    }
+
+    return result;
+}
 
 void ccAI::ChangeStrategyCMD(int n)
 {
@@ -8515,7 +9128,338 @@ static inline int UsableSkillNum(ccAI* ai, int stype)
 }
 
 // Returns 1 skill, 2 item, -1 none; choice in SelectAttackSkillResult
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SelectAttackSkill__4ccAIFP6ccChar);
+int ccAI::SelectAttackSkill(ccChar* tp)
+{
+    class SP {
+    public:
+        /* 0x00 */ int nDmg;
+        /* 0x04 */ int limSP;
+        /* 0x08 */ int tHP;
+        /* 0x0C */ int mobT;
+        /* 0x10 */ int mobM;
+        /* 0x14 */ int sw;
+        /* 0x18 */ int cDmg;
+        /* 0x1C */ int cSP;
+        /* 0x20 */ int cArea;
+        /* 0x24 */ int mSP;
+        /* 0x28 */ int cItem;
+        /* 0x2C */ int sDmg[4];
+        /* 0x3C */ int sSP[4];
+        /* 0x4C */ int sArea[4];
+        /* 0x5C */ int sSkill[4];
+        /* 0x6C */ int sItem[4];
+        /* 0x7C */ int agDmg;
+        /* 0x80 */ int agSP;
+        /* 0x84 */ int agSkill;
+        /* 0x88 */ int agItem;
+    }; /* size 0x8C */
+    SP* sp;
+    short* sl;
+    ccItemList* il;
+    int i;
+    int j;
+    int k;
+    int sid;
+    int result;
+    int max;
+    int rFlag;
+    int beFlag;
+
+    result = -1; rFlag = -1; beFlag = 0;
+    SelectAttackSkillResult = -1;
+    if (tp->base->type == 0) { return -1;
+    }
+
+    if (UsableSkillNum(this, 0) == 0 && UsableSkillNum(this, 1) == 0 && !CheckItemList2(8)) {
+        return -1;
+    }
+
+    sp = (SP*)ccSpadAlloc(sizeof(SP));
+    max = 4;
+    for (i = 0; i < max; i++) {
+        sp->sDmg[i] = 0;
+        sp->sSP[i] = 99999;
+        sp->sArea[i] = 0;
+        sp->sSkill[i] = -1;
+        sp->sItem[i] = -1;
+    }
+
+    sp->agDmg = 0;
+    sp->agSP = 99999;
+    sp->agSkill = -1;
+    sp->agItem = -1;
+
+    // Mutation: the chance (j) of a random pick falls as the target's level lead (i) grows
+    i = tp->base->level - bodyPtr->base->level;
+    if (i < -3) {
+        j = 42;
+    } else if (i > 3) {
+        j = 2;
+    } else {
+        switch (i) {
+        case -3:
+            j = 37;
+            break;
+        case -2:
+            j = 32;
+            break;
+        case -1:
+            j = 27;
+            break;
+        case 0:
+            j = 22;
+            break;
+        case 1:
+            j = 17;
+            break;
+        case 2:
+            j = 12;
+            break;
+        case 3:
+            j = 7;
+            break;
+        }
+    }
+
+    if ((rand() >> 3) % 100 < j) {
+        rFlag = (rand() >> 3) % 4 + 1;
+    }
+
+    if (CheckBossEntry(0)) { beFlag = 1;
+    }
+
+    if (beFlag && rFlag == 4) { rFlag = 1;
+    }
+
+    sp->tHP = tp->HP;
+    sp->tHP -= ccAISys->CalcEstimateDamage(tp, 5);
+    if (sp->tHP <= 0) {
+        goto out;
+    }
+
+    sp->mSP = bodyPtr->SP;
+    sp->nDmg = ccSkillDamageValue(bodyPtr, tp, 1);
+    if (sp->tHP < sp->nDmg * 3 && param->mercy && !firstTime && ((ccSpcParam*)bodyPtr->personality)->job != 5) {
+        goto out;
+    }
+
+    if (sp->mSP < param->savingSP * bodyPtr->GetMaxSP() / 100) {
+        if (sp->mSP < param->savingSP * bodyPtr->maxSP / 400) {
+            goto item;
+        }
+
+        sp->limSP = bodyPtr->GetMaxSP() * param->savingSP / 400;
+    }
+    else {
+        sp->limSP = sp->mSP;
+    }
+
+    sl = saveData->GetSkillList(bodyPtr->base->id);
+    if (CheckSkillMask() & 2) {
+        for (i = 0; i < 20; i++) {
+            sid = sl[i];
+            if (sid != -1 && ccSkillCheckType(sid) == 1 && (unsigned int)(sid - 2) > 2 && sid != 5) {
+                sp->cSP = ccGetSkillParam(sid)->cost;
+                if (sp->cSP <= sp->limSP) {
+                    sp->cDmg = ccSkillDamageValue(bodyPtr, tp, sid);
+                    for (j = 0; j < max; j++) {
+                        if (sp->cDmg < sp->sDmg[j]) {
+                            continue;
+                        }
+
+                        // Mutation: an empty slot takes a no-damage skill only if it is no costlier
+                        if (sp->sDmg[j] == 0) {
+                            if (sp->cDmg > 0 || (sp->cDmg == 0 && sp->cSP <= sp->sSP[j])) {
+                                goto insertMagic;
+                            }
+
+                            continue;
+                        } else if (sp->cSP > sp->sSP[j]) {
+                            goto ratioMagic;
+                        }
+                    insertMagic:
+                        if (((ccSpcParam*)bodyPtr->GetPersonality())->job == 5 || !param->mercy || sp->tHP >= sp->sDmg[j] || sp->tHP >= sp->cDmg || firstTime) {
+                            for (k = max - 1; k > j; k--) {
+                                sp->sDmg[k] = sp->sDmg[k - 1];
+                                sp->sSP[k] = sp->sSP[k - 1];
+                                sp->sSkill[k] = sp->sSkill[k - 1];
+                            }
+
+                            sp->sDmg[j] = sp->cDmg;
+                            sp->sSP[j] = sp->cSP;
+                            sp->sSkill[j] = sid;
+                            break;
+                        }
+
+                        continue;
+                    ratioMagic:
+                        {
+                            int dmm;
+                            int spm;
+
+                            dmm = sp->cDmg / sp->sDmg[j];
+                            spm = sp->cSP / sp->sSP[j];
+                            if (dmm >= spm) {
+                                goto insertMagic;
+                            }
+                        }
+                    }
+                }
+            } }
+    }
+
+    if (((ccSpcParam*)bodyPtr->personality)->job != 5 && (CheckSkillMask() & 1)) {
+        for (i = 0; i < 20; i++) {
+            sid = sl[i];
+            if (sid != -1 && ccSkillCheckType(sid) == 0) {
+                sp->cSP = ccGetSkillParam(sid)->cost;
+                if (sp->cSP <= sp->limSP) {
+                    sp->cDmg = ccSkillDamageValue(bodyPtr, tp, sid);
+                    for (j = 0; j < max; j++) {
+                        if (sp->cDmg < sp->sDmg[j]) {
+                            continue;
+                        }
+
+                        // Mutation: an empty slot takes a no-damage skill only if it is no costlier
+                        if (sp->sDmg[j] == 0) {
+                            if (sp->cDmg > 0 || (sp->cDmg == 0 && sp->cSP <= sp->sSP[j])) {
+                                goto insertPhysical;
+                            }
+
+                            continue;
+                        } else if (sp->cSP > sp->sSP[j]) {
+                            goto ratioPhysical;
+                        }
+                    insertPhysical:
+                        if (!param->mercy || sp->tHP >= sp->sDmg[j] || sp->tHP >= sp->cDmg || firstTime) {
+                            for (k = max - 1; k > j; k--) {
+                                sp->sDmg[k] = sp->sDmg[k - 1];
+                                sp->sSP[k] = sp->sSP[k - 1];
+                                sp->sSkill[k] = sp->sSkill[k - 1];
+                            }
+
+                            sp->sDmg[j] = sp->cDmg;
+                            sp->sSP[j] = sp->cSP;
+                            sp->sSkill[j] = sid;
+                            break;
+                        }
+
+                        continue;
+                    ratioPhysical:
+                        {
+                            int dmm;
+                            int spm;
+
+                            dmm = sp->cDmg / sp->sDmg[j];
+                            spm = sp->cSP / sp->sSP[j];
+                            if (dmm >= spm) {
+                                goto insertPhysical;
+                            }
+                        }
+                    }
+                }
+            } }
+    }
+item:
+    if (CheckSkillMask() & 2) {
+        il = saveData->GetItemList(bodyPtr->base->id);
+        for (i = 0; i < 40; i++) {
+            if (CheckUsableItem(il[i].category << 16) && il[i].id != -1) {
+                sp->cItem = (il[i].category << 16) | il[i].id;
+                sid = ccGetItemParam(sp->cItem)->skillID;
+                if (ccSkillCheckType(sid) == 1) {
+                    sp->cDmg = ccSkillDamageValue(bodyPtr, tp, sid);
+                    for (j = 0; j < max; j++) {
+                        if (sp->cDmg >= sp->sDmg[j] && (((ccSpcParam*)bodyPtr->personality)->job == 5 || !param->mercy || sp->tHP >= sp->sDmg[j] || sp->cDmg <= sp->tHP)) {
+                            for (k = max - 1; k > j; k--) {
+                                sp->sDmg[k] = sp->sDmg[k - 1];
+                                sp->sSP[k] = sp->sSP[k - 1];
+                                sp->sSkill[k] = sp->sSkill[k - 1];
+                                sp->sItem[k] = sp->sItem[k - 1];
+                            }
+
+                            sp->sDmg[j] = sp->cDmg;
+                            sp->sSP[k] = 0;
+                            sp->sSkill[k] = sid;
+                            sp->sItem[j] = sp->cItem;
+                            break;
+                        }
+                    }
+                }
+            } }
+    }
+
+    if (rFlag == 4) {
+        if (sp->agSkill == -1 && sp->agItem == -1) {
+            rFlag = (rand() >> 3) % 3 + 1;
+            goto pick;
+        }
+
+        if (sp->agSP == 0) {
+            sp->sw = 2;
+            SelectAttackSkillResult = sp->agItem;
+            result = sp->sw;
+        }
+        else {
+            sp->sw = 1;
+            SelectAttackSkillResult = sp->agSkill;
+            result = sp->sw;
+        }
+
+        goto done; } if (rFlag != -1) {
+    pick:
+        if (sp->sSkill[rFlag] != -1 || sp->sItem[rFlag] != -1) {
+            if (sp->sSP[rFlag] == 0) {
+                sp->sw = 2;
+                SelectAttackSkillResult = sp->sItem[rFlag];
+                result = sp->sw;
+            }
+            else {
+                sp->sw = 1;
+                SelectAttackSkillResult = sp->sSkill[rFlag];
+                result = sp->sw;
+            }
+
+            if (beFlag && sp->sDmg[rFlag] == 0) {
+                rFlag--;
+                if (rFlag > -1) {
+                    goto pick;
+                }
+
+                result = -2;
+            }
+
+            goto done;
+        }
+    }
+
+    if (static_cast<unsigned char>(firstTime) == 0 && sp->sDmg[0] <= 0) {
+        result = -2;
+    }
+
+    if (sp->sItem[0] != -1) {
+        sp->sw = 2;
+        SelectAttackSkillResult = sp->sItem[0];
+        if (result != -2) { result = sp->sw;
+        }
+    } else if (sp->sSkill[0] != -1) {
+        sp->sw = 1;
+        SelectAttackSkillResult = sp->sSkill[0];
+        if (result != -2) { result = sp->sw;
+        }
+    }
+    else {
+        result = -1;
+        sp->sw = 0;
+    }
+done:
+    if (result == -2) {
+        result = -1;
+    }
+out:
+    ccSys->spadAdrs = (upointer)sp;
+    return result;
+}
 
 int ccAI::CheckSkillMask()
 {
