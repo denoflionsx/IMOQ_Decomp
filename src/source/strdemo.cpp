@@ -570,30 +570,8 @@ public:
         }
     }
 
-    void Ctrl()
-    {
-        bs->Ctrl();
-        fd->Ctrl();
-        rn->Ctrl();
-        br->Ctrl();
-        sd->Ctrl();
-        if (bsn) {
-            bsn->Ctrl();
-        }
-    }
+    void Ctrl();
 }; /* size 0x20 */
-
-ccStrEffectCtrl::ccStrEffectCtrl(ccStream* stream)
-{
-    ccs = stream;
-    layer = new ccLayer(100, stream->defaultLayer->view);
-    rn = new ccRasterNoizeSDM_sc(ccs, layer);
-    fd = new ccScFade_sc(ccs, layer);
-    bs = new ccBufferSampling_sc(ccs, layer);
-    br = new ccBufferReverce_sc(ccs, layer);
-    sd = new ccBufferShade_sc(ccs, layer);
-    bsn = 0;
-}
 
 class ccEventObjTbl {
 public:
@@ -1103,6 +1081,13 @@ public:
         alphaEnd = 1.0f;
     }
 
+    void FadeIn(int frames)
+    {
+        alpha = 0.0f;
+        alphaAdd = 1.0f / frames;
+        alphaEnd = 1.0f;
+    }
+
     void FadeOut()
     {
         alpha = 1.0f;
@@ -1266,20 +1251,7 @@ public:
     /* 0x12 */ signed short msgf;
     /* 0x14 */ int color;
 
-    ccStrMsgEasy()
-    {
-        msgLayer = new ccLayer(1000, sysLayer.view);
-        msg[0] = new ccStrMsg;
-        msg[1] = new ccStrMsg;
-        msg[0]->SetLayer(msgLayer);
-        msg[0]->SetAlpha(0.0f);
-        msg[1]->SetLayer(msgLayer);
-        msg[1]->SetAlpha(0.0f);
-        msgCnt = 0;
-        msgf = 0;
-        msgTbl = 0;
-        color = 2;
-    }
+    ccStrMsgEasy(ccEvMsgData* tbl);
 
     ~ccStrMsgEasy()
     {
@@ -1288,16 +1260,8 @@ public:
         delete msgLayer;
     }
 
-    // Shows lines 0 to 3 of data in the current message
-    void SetMes(ccEvMsgData* data)
-    {
-        // FAKEMATCH: the cast puts the string ahead of the message in the call
-        msg[msgf]->SetMes((char*)data->str, 3);
-        msg[msgf]->CenterX(256);
-        msg[msgf]->CenterY(175);
-        msg[msgf]->FadeIn();
-        msg[msgf]->SetColor(color);
-    }
+    void SetMes(char* str, int frames);
+    void SetMes(ccEvMsgData* data, int frames);
 
     // Fades the current message out and switches to the other one
     void Next()
@@ -1314,6 +1278,63 @@ public:
         msg[1]->Disp();
     }
 }; /* size 0x18 */
+
+// Outbreak: the constructor and both SetMes are out of line.
+#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining them into the scripts
+ccStrMsgEasy::ccStrMsgEasy(ccEvMsgData* tbl)
+{
+    msgLayer = new ccLayer(1000, sysLayer.view);
+    msg[0] = new ccStrMsg;
+    msg[1] = new ccStrMsg;
+    msg[0]->SetLayer(msgLayer);
+    msg[0]->SetAlpha(0.0f);
+    msg[1]->SetLayer(msgLayer);
+    msg[1]->SetAlpha(0.0f);
+    msgCnt = 0;
+    msgf = 0;
+    msgTbl = tbl;
+    color = 2;
+}
+
+// Shows str, or else the next table message, fading in over frames
+void ccStrMsgEasy::SetMes(char* str, int frames)
+{
+    if (str) {
+        msg[msgf]->SetMes(str);
+    }
+    else {
+        if (!msgTbl) {
+            return;
+        }
+
+        msg[msgf]->SetMes((char*)msgTbl[msgCnt].str, 3);
+        msgCnt++;
+    }
+
+    msg[msgf]->CenterX(256);
+    msg[msgf]->CenterY(175);
+    msg[msgf]->FadeIn(frames);
+    msg[msgf]->SetColor(color);
+}
+
+// Shows lines 0 to 3 of data in the current message
+void ccStrMsgEasy::SetMes(ccEvMsgData* data, int frames)
+{
+    msg[msgf]->SetMes((char*)data->str, 3);
+    msg[msgf]->CenterX(256);
+    msg[msgf]->CenterY(175);
+    msg[msgf]->FadeIn(frames);
+    msg[msgf]->SetColor(color);
+}
+#pragma auto_inline reset
+
+// FAKEMATCH
+static void DroppedStrMsg(ccStrMsgEasy* e)
+{
+    e->msgLayer = &sysLayer;
+    e->msg[0] = new ccStrMsg;
+    e->color = ccSpriteColorTable[7];
+}
 
 static inline void SetEffLayerView(ccStream* ccs)
 {
@@ -1383,6 +1404,39 @@ static const BossSkillNameTbl bossSkillNameTbl[7] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 }, { "x03", "TEX_kbi_skl", 2 },
     { "x04", "TEX_kbi_skl", 2 },       { "x51", "TEX_gol_skl", 1 }, { "x71", "TEX_tal_skl", 1 },
 };
+
+// FAKEMATCH
+static ccLayer* DroppedLayer()
+{
+    return ccLayer::active;
+}
+
+// Outbreak: both are out of line, after the part classes.
+#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining them into the scripts
+ccStrEffectCtrl::ccStrEffectCtrl(ccStream* stream)
+{
+    ccs = stream;
+    layer = new ccLayer(100, stream->defaultLayer->view);
+    rn = new ccRasterNoizeSDM_sc(ccs, layer);
+    fd = new ccScFade_sc(ccs, layer);
+    bs = new ccBufferSampling_sc(ccs, layer);
+    br = new ccBufferReverce_sc(ccs, layer);
+    sd = new ccBufferShade_sc(ccs, layer);
+    bsn = 0;
+}
+
+void ccStrEffectCtrl::Ctrl()
+{
+    bs->Ctrl();
+    fd->Ctrl();
+    rn->Ctrl();
+    br->Ctrl();
+    sd->Ctrl();
+    if (bsn) {
+        bsn->Ctrl();
+    }
+}
+#pragma auto_inline reset
 
 static ccTscb* eventExTscb;
 static ccTscb* eventExTscb2;
@@ -3975,7 +4029,7 @@ static void Func_str1040(ccTscb* tscb)
     ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
     ccScFade_sc* fd = ectrl->fd;
     ccBufferShade_sc* sd = ectrl->sd;
-    ccStrMsgEasy* msg = new ccStrMsgEasy;
+    ccStrMsgEasy* msg = new ccStrMsgEasy(0);
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     unsigned int tim;
@@ -4024,16 +4078,16 @@ static void Func_str1040(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 700:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[16] : &strMsg1040p[16]);
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[16] : &strMsg1040p[16], 20);
                 break;
             case 710:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[17] : &strMsg1040p[17]);
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[17] : &strMsg1040p[17], 20);
                 break;
             case 720:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[18] : &strMsg1040p[18]);
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[18] : &strMsg1040p[18], 20);
                 break;
             case 730:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[19] : &strMsg1040p[19]);
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[19] : &strMsg1040p[19], 20);
                 break;
             case 709:
             case 719:
