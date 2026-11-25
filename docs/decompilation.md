@@ -7838,10 +7838,18 @@ The nineteen embedded line constructors, layer/frame APIs, line stride and
 positions, page counting, sampler and mask allocations, initial status/page,
 exit flag and integer timing calculations remain intact. All 24 owned
 `stfroll.cpp` tables now have exact row addresses and function attributes;
-13 tables are byte-exact. All 24 native functions match. Raw changes are
+14 tables are byte-exact. All 24 native functions match. Raw changes are
 confined to `.debug`, `.rel.debug` and `.line`. Type-entry and full-definition
 order subsequences each gain one match while their exact-position counts each
 lose one; all variable-owned and reference metrics remain unchanged.
+
+`ccThStaffRollLine::DrawBackShadow` groups its five locals in their recorded
+order and restores the statement gaps, including the final closing line.
+All 14 real rows at lines 1609–1676, the complete line table and function
+attributes now match retail exactly. `LinkRoot`, `BackShadowAlpha`, `Next`
+and kanji APIs remain intact, as do the half-alpha calculation, -261/+1
+position offsets, color 15, draw-before-color ordering and unused mask
+parameter. All 24 native functions remain exact, and only `.line` changes.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while

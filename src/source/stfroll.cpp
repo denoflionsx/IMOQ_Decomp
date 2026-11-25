@@ -1219,24 +1219,73 @@ void ccThStaffRollLine::Except()
     }
 }
 
+#line 1608
 void ccThStaffRollLine::DrawBackShadow(ccMask*)
 {
-    LINKELEMENT_T* link;
-    ccKanji* kanji;
-    int x;
-    int y;
-    float t;
-
+    LINKELEMENT_T* link; ccKanji* kanji; int x, y; float t;
     link = LinkRoot();
+
+
     t = 0.5f * BackShadowAlpha();
+
     while (link) {
         x = link->x;
         y = link->y;
         kanji = &link->kanjiBack;
+
         kanji->SetDrawPos(x - 261, y + 1);
         kanji->transp = t;
         kanji->Disp(link->convertBuffer, -1, 1.0f, 1.0f);
         kanji->SetColor(15);
+
         link = link->Next();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
