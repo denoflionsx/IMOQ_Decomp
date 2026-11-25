@@ -1221,65 +1221,104 @@ void normal2Angle(float* av, float* nv)
     sceVu0CopyVector(av, t);
 }
 
+#line 2345
 int ccHitResultGrouping()
 {
     struct SP {
         sceVu0FVECTOR t;
     };
     SP* sp;
-    int i;
-    int j;
-    int k;
+    int i, j, k;
     float f;
-    int result;
-    int hitNum;
+    int result, hitNum;
     sceVu0FVECTOR tp;
-
     result = 0;
+
+
+
+
     sp = (SP*)ccSpadAlloc(sizeof(SP));
+
     hitNum = hitResultNum; if (hitNum) {
+
+
         if (hitNum == 1) {
             hitResult[0].temp = 0;
             result = 1;
         }
         else {
+
+
+
+
+
             hitNum = hitNum < 32 ? hitNum : 32;
+
+
+
+
+
+
+
+
             for (i = 0; i < hitNum; i++) { hitResult[i].temp = -1; }
+
+
 
             for (i = 0; i < hitNum - 1; i++) {
                 if (hitResult[i].temp == -1) {
+
                     hitResult[i].temp = i;
                     result++;
+
+
                     for (j = i + 1; j < hitNum; j++) {
                         if (hitResult[j].temp == -1) {
+
+
+
+
+
                             sceVu0SubVector(tp, hitResult[i].face.nv, hitResult[j].face.nv);
-                            f = tp[3] = sceVu0InnerProduct(tp, tp);
+                            f = sceVu0InnerProduct(tp, tp);
+                            tp[3] = f;
                             if (f < 0.000001f) { hitResult[j].temp = i;
                             }
+
+
+
+
                         } }
                 } }
+
+
 
             if (hitResult[hitNum - 1].temp == -1) { hitResult[hitNum - 1].temp = hitNum - 1;
             }
 
+
+
             for (i = 0; i < hitNum - 1; i++) {
                 if (i == hitResult[i].temp) {
+
+
                     for (j = i + 1, k = i; j < hitNum; j++) {
                         if (hitResult[k].temp == hitResult[j].temp) {
+
+
                             if (hitResult[k].dist > hitResult[j].dist) {
                                 hitResult[k].temp = -1;
                                 k = j;
-                            }
-                            else {
+                            } else {
                                 hitResult[j].temp = -1;
                             }
-                        }
-                    }
+                        } }
                 } }
         }
     }
 
     ccSys->spadAdrs = (upointer)sp;
+
     return result;
 }
 

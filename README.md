@@ -217,18 +217,18 @@ All fourteen owned `sprite.cpp` line tables match retail byte for byte,
 including all 328 source rows in `ccSprite::MakePacketStr`. All fourteen
 native functions and their function attributes remain exact.
 
-Twenty-four of the 27 owned `libhit.cpp` line tables match retail byte for byte,
-including all 37 rows in `ccCharHit::CollisionDetection`. All 27 native functions
+Twenty-five of the 27 owned `libhit.cpp` line tables match retail byte for byte,
+including all 37 rows in `ccHitResultGrouping`. All 27 native functions
 and their function attributes remain exact.
 
-All row addresses agree in 4,199 of 4,397 line tables. Of those, 4,188 also
-reproduce every column and the spacing between source lines, and 4,185 match
+All row addresses agree in 4,200 of 4,397 line tables. Of those, 4,189 also
+reproduce every column and the spacing between source lines, and 4,186 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
 nested `if` blocks and separate assignments. Three tables differ only in their absolute source lines, and eleven more in
-line spacing. The other 198 lack 1,023 retail rows and have 63 extra rows.
+line spacing. The other 197 lack 1,022 retail rows and have 63 extra rows.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,

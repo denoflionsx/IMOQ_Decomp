@@ -6241,6 +6241,18 @@ sections change. The type-entry and variable-owned subsequences each decrease
 by one, with two fewer variable-owned entries at their original indices;
 all other aggregate debug metrics remain unchanged.
 
+`ccHitResultGrouping` first assigns the normal-difference inner product to
+`f`, then stores it in `tp[3]`. Splitting the chained assignment restores the
+vector-store row at `+0x164`. Same-type root declarations share lines while
+retaining order, and the distance-selection `else` shares its preceding brace.
+The enclosing group test and inner loop close on the same row. These forms
+and recorded gaps reproduce all 37 source rows at lines 2346–2443. Preserve
+the scratch allocation, group sentinel, 32-result cap, normal threshold and
+nearest-result selection. Twenty-five of 27 owned line tables, all 27 native
+functions and all function attributes are exact, and all five image hashes
+pass. Only line-table bytes change; all other aggregate debug metrics remain
+unchanged.
+
 `MailList_control::TempResDataDel` keeps each array deletion, pointer reset
 and `flg = 1` on the guard line. Separate actions add six source rows. The
 short guards and recorded gaps reproduce the complete five-row table at
