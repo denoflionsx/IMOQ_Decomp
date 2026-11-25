@@ -1046,24 +1046,33 @@ void ccThStaffRollLine::Init()
     memset(m_strFix, 0, 45);
 }
 
+#line 1356
 void ccThStaffRollLine::SetLink(ccSRData* data)
 {
-    LINKELEMENT_T* newElm;
-    LINKELEMENT_T* last;
-
+    LINKELEMENT_T* newElm; LINKELEMENT_T* last;
     newElm = new LINKELEMENT_T;
     newElm->data = data;
     newElm->next = 0;
     newElm->kanji.SetDrawLayer(Layer());
+
+
+
+
+
     newElm->kanji.kt = 3;
     newElm->kanjiBack.SetDrawLayer(Layer());
     newElm->kanjiBack.kt = 3;
+
+
+
+
+
     last = m_linkRoot;
     while (last && last->next)
         last = last->next;
 
-    if (last) { last->next = newElm; }
-    else
+
+    if (last) { last->next = newElm; } else
         m_linkRoot = newElm;
 }
 

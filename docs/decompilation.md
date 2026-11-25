@@ -7838,7 +7838,7 @@ The nineteen embedded line constructors, layer/frame APIs, line stride and
 positions, page counting, sampler and mask allocations, initial status/page,
 exit flag and integer timing calculations remain intact. All 24 owned
 `stfroll.cpp` tables now have exact row addresses and function attributes;
-16 tables are byte-exact. All 24 native functions match. Raw changes are
+17 tables are byte-exact. All 24 native functions match. Raw changes are
 confined to `.debug`, `.rel.debug` and `.line`. Type-entry and full-definition
 order subsequences each gain one match while their exact-position counts each
 lose one; all variable-owned and reference metrics remain unchanged.
@@ -8158,11 +8158,13 @@ and reading the short through a pointer to it keeps it in memory.
 `ccAnm::GetSubstAdrsF` retain byte masks that `!` omits. `_Random` also reads
 generated character bytes as unsigned before comparing ASCII format markers.
 
-`ccThStaffRollLine::SetLink` uses a two-line traversal and keeps the tail
-assignment with its guard, followed by a two-line root assignment. All fifteen
-retail row addresses match, preserving node construction, both kanji layer
-setters and list ordering. Relative source-line spacing still differs; only
-line-table sections change.
+`ccThStaffRollLine::SetLink` groups its two pointer declarations in recorded
+order, restores the statement gaps and places `else` with the short tail-append
+guard. All 14 real rows at lines 1357–1383, the complete line table and
+function attributes now match retail exactly. The 0x210-byte allocation,
+both embedded kanji constructions, layer setters, character type 3 and
+list ordering remain intact. All 24 native functions match; only `.line`
+changes. Seventeen of the unit's 24 owned tables are now byte-exact.
 
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain
