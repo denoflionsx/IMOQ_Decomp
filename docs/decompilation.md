@@ -7469,8 +7469,8 @@ rows reproduce retail lines 2517–2566 byte for byte. Preserve the random
 angle call before the search, first-free selection, both matrix sequences,
 endpoint/vector conversions and element activation/reset order. Only `.line`
 changes in the raw object; type-order metrics and declaration mappings are
-unchanged. Replace the old comment directive with 2515; a forward 2282
-directive preserves the following draw helper's comment line.
+unchanged. Replace the old comment directive with 2515; the following draw
+helper uses its own 2567 comment anchor.
 
 `ccBoss08_b::ExecPatternIndex` groups its four locals and existing unused
 `an` assignment on the opening-brace row, as the matched boss08_c dispatcher
@@ -7489,6 +7489,16 @@ Preserve the animation condition, barrier/flash checks, both scoped object
 lookups, frame-matrix and transparency helpers, early return and both draw
 calls. Only `.line` changes in the raw object; type-order metrics and
 declaration mappings are unchanged. The area check stays at 1336.
+
+`ccBoss08_b::_DrawElement` groups its fifteen locals and existing unused
+`eai` assignment into two rows, including the opening-brace row. Adjacent
+vector locals share a declaration without changing their types, order or
+scope. With recorded gaps, all 52 rows reproduce retail lines 2569–2666
+byte for byte. Preserve shadow setup, sixteen-element traversal, animation
+matrix/transparency writes, fade states, damage call, smoke cadence and
+movement/coordinate conversion order. Only `.line` changes in the raw
+object; type-order metrics and declaration mappings are unchanged. Replace
+the old draw-comment directive with 2567; element initialization stays at 2682.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
