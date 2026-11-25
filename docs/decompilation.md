@@ -7411,6 +7411,14 @@ logical lines. Keep the scale vector, animation-status store and scaled
 matrix call unchanged. Only `.line` changes in the raw object; all other
 aggregate metrics, including function attributes and type order, are unchanged.
 
+`ccBoss08_b::IsValidArea` keeps the inclusive bounds test's successful
+return on the following line without braces, immediately followed by the
+failure return. Two blank rows separate the four bound calculations from
+the test. All eight rows reproduce retail lines 1342–1351 byte for byte.
+Preserve the 2500-unit bounds, operand order, local types and declaration
+order. Only `.line` changes in the raw object; type-order metrics and
+declaration mappings are unchanged. The magic-camera anchor stays at 1353.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

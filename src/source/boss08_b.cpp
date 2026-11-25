@@ -810,21 +810,21 @@ void ccBoss08_b::PreDrawAnm()
     }
 }
 
+#line 1336
 int ccBoss08_b::IsValidArea(float* _posP)
 {
     float left;
     float right;
     float top;
     float bottom;
-
     left = centerPosP[0] - 2500.0f;
     right = 2500.0f + centerPosP[0];
     top = centerPosP[1] - 2500.0f;
     bottom = 2500.0f + centerPosP[1];
-    if (left <= _posP[0] && right >= _posP[0] && top <= _posP[1] && bottom >= _posP[1]) {
-        return 1;
-    }
 
+
+    if (left <= _posP[0] && right >= _posP[0] && top <= _posP[1] && bottom >= _posP[1])
+        return 1;
     return 0;
 }
 
