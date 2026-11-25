@@ -51,7 +51,7 @@ public:
     {
         layer = new ccLayer;
         layer->Init(0xFE, sysLayer.view);
-        layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+        layer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
         ZERO_VECTOR(pos);
         ZERO_VECTOR(dirc);
     }
@@ -75,7 +75,6 @@ public:
         worldman->SetActiveLayer(0);
         return aws;
     }
-#pragma stale_hascall(0, 0, 0, 0, 0, 1, 0, 1, 0, 1)
 }; /* size 0x140 */
 typedef char check_size_PRED_TEXT[sizeof(PRED_TEXT) == 0x140 ? 1 : -1];
 
@@ -1316,7 +1315,7 @@ int ccBoss04::OnIceBreak()
             }
 
             ccLayer* revLayer = new ccLayer(1, sysLayer.view);
-            revLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+            revLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
             m_predInfo.revLayer = revLayer;
 
             m_br = new ccBufferReverce;
@@ -1388,8 +1387,7 @@ int ccBoss04::OnThunderStorm()
 
             OffDraw();
 
-#pragma stale_hascall(0, 0, 1, 0, 1)
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF);
 
             sceVu0CopyVector(vp, targetPos);
             sceVu0CopyVector(d, dirc);
@@ -1443,6 +1441,7 @@ int ccBoss04::OnGroundQuake()
         offset[0] = 1000.0f;
         offset[2] = 100.0f;
 
+        vp[2] += 200.0f; // Outbreak: overwritten by the next line
         vp[2] = 0.0f;
         CalcAroundPos(cp, targetPos, centerDirc, 1000.0f, 500.0f);
         bossCam->SetFreeCamPosView(cp, vp);

@@ -439,6 +439,7 @@ void ccBoss07::SetDefMode(int d)
     }
     else if (d == 2) {
         SetBaseParam(ccGetBossParam(6), &param);
+        return;
     }
 }
 
@@ -1683,6 +1684,7 @@ void ccBoss07::OnThinkEpitaphWave()
 
             if (anmStatus && aws) {
                 ChangeNextPattern();
+                return;
             }
         }
         break;
