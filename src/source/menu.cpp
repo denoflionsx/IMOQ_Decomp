@@ -46,6 +46,8 @@
 #include "source/fetbl.h"
 #include "source/menumsg.h"
 #include "source/msgtbl.h"
+#include "source/strdemo.h"
+#include "source/strmsg.h"
 
 #include "system/fade.h"
 #include "system/font.h"
@@ -210,6 +212,11 @@ static inline void OpenTalk(ccEvMsgData* m, char* name)
 static inline void OpenTalk(ccMsgData* m, char* name)
 {
     ccMsg->Open(m, name, -1, -1);
+}
+
+static inline void ChangeTalk(ccMsgData* m, char* name)
+{
+    ccMsg->Change(m, name, -1, -1);
 }
 
 static inline void OpenEvMsg(ccEvMsgData* m, char* name, int grp, int msgnum)
@@ -1271,7 +1278,333 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
 }
 
 // Tinted against the second set when given
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ParameterDisp__10ccMenuCtrlFffP15ccBattleAbilityP15ccBattleAbilityP11ccAttributeP11ccAttributeP11ccToleranceP11ccTolerance);
+void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleAbility* bto, ccAttribute* atr, ccAttribute* ato, ccTolerance* tor, ccTolerance* too)
+{
+    int i; float xb; float yb; char str[177]; xb = 0.0f; // UNUSED: for DWARF
+    if (!bto) {
+        bto = btr;
+    }
+    if (!ato) {
+        ato = atr;
+    }
+    if (!too) {
+        too = tor;
+    }
+
+
+    x = 10.0f + x;
+    yb = 18.0f + y;
+
+
+
+
+
+    strcpy(str, statusMenuStr[1]);
+    settingKanji[1]->Extract(str);
+    settingKanji[1]->SetColor(17);
+    settingKanji[1]->SetAlpha(kanjiAlpha);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    settingKanji[1]->SetClm(16, 0, 0, 1);
+    settingKanji[1]->SetPos(x, y);
+    settingKanji[1]->MakePacket(0, 1);
+    settingKanji[1]->SetPos(80.0f + (46.0f + x), y);
+    settingKanji[1]->MakePacket(1, 1);
+    settingKanji[1]->SetPos(84.0f + (46.0f + (80.0f + (46.0f + x))), y);
+    settingKanji[1]->MakePacket(6, 1);
+
+
+    settingKanji[1]->SetColor(7);
+    settingKanji[1]->SetAlpha(kanjiAlpha);
+
+
+
+
+
+    for (i = 0; i < 4; i++) {
+        settingKanji[1]->SetPos(x - 1.0f, yb + 17.0f * i);
+        settingKanji[1]->MakePacket(i + 2, 1);
+    }
+
+    x += 48.0f;
+    font->SetAlpha(alpha);
+    font->SetColor(ccGetParamColor(btr->pAtk, bto->pAtk));
+    font->ccSprite::SetPos(x, yb);
+    i = btr->pAtk;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->pDef, bto->pDef));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    i = btr->pDef;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->pHit, bto->pHit));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    i = btr->pHit;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->pEva, bto->pEva));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    i = btr->pEva;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+
+
+    x += 78.0f;
+
+
+    for (i = 0; i < 4; i++) {
+        settingKanji[1]->SetPos(x - 1.0f, yb + 17.0f * i);
+        settingKanji[1]->MakePacket(i + 2, 1);
+    }
+
+    x += 48.0f;
+    font->SetColor(ccGetParamColor(btr->mAtk, bto->mAtk));
+    font->ccSprite::SetPos(x, yb);
+    i = btr->mAtk;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->mDef, bto->mDef));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    i = btr->mDef;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->mHit, bto->mHit));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    i = btr->mHit;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->mEva, bto->mEva));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    i = btr->mEva;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+
+
+
+
+    x += 82.0f;
+
+
+    itemIcon->SetTexPos(0, 320, 9);
+    itemIcon->SetSize(14, 16);
+
+    itemIcon->SetPos(x, yb);
+    itemIcon->MakePacket(0, 1);
+    itemIcon->SetPos(x, 17.0f + yb);
+    itemIcon->MakePacket(1, 1);
+    itemIcon->SetPos(x, 34.0f + yb);
+    itemIcon->MakePacket(2, 1);
+    itemIcon->SetPos(x, 51.0f + yb);
+    itemIcon->MakePacket(3, 1);
+
+    x += 8.0f;
+    font->SetColor(ccGetParamColor(atr->soil, ato->soil));
+    font->ccSprite::SetPos(x, yb);
+    i = atr->soil;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(atr->water, ato->water));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    i = atr->water;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(atr->fire, ato->fire));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    i = atr->fire;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(atr->wind, ato->wind));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    i = atr->wind;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+
+    x += 84.0f;
+
+    itemIcon->SetPos(x, yb);
+    itemIcon->MakePacket(4, 1);
+    itemIcon->SetPos(x, 17.0f + yb);
+    itemIcon->MakePacket(5, 1);
+
+    itemIcon->SetPos(x, 34.0f + yb);
+    itemIcon->MakePacket(6, 1);
+    itemIcon->SetPos(x, 51.0f + yb);
+    itemIcon->MakePacket(7, 1);
+
+    x += 8.0f;
+    font->SetColor(ccGetParamColor(atr->thunder, ato->thunder));
+    font->ccSprite::SetPos(x, yb);
+    i = atr->thunder;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(atr->dark, ato->dark));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    i = atr->dark;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+
+    font->SetColor(ccGetParamColor(tor->spirit, too->spirit));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    i = tor->spirit;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(tor->body, too->body));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    i = tor->body;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+
+}
 #line 3021
 
 // sklist: (skill, colour) pairs; eight per column
@@ -5548,7 +5881,140 @@ void ccMenuCtrl::DataDrainSubMenu()
 
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
 // streamFlag bits 0..2 add the party actors
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StreamMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::StreamMenu()
+{ int fn; int sfcol; int sfcnt; int bgcol; ccTscb* tsmStrm; ccStream* ccs; ccTscb* tsmTarget; ccEvMsgData* msg; int frame;
+    fn = -1;
+    if (!(streamFlag & 0x100)) {
+        sfcol = 0x80000000;
+        sfcnt = 12;
+        if (streamFlag & 0x200) {
+            sfcol = 0x80FFFFFF;
+            sfcnt = 1;
+        }
+        fn = menuFade->EntryFade(sfcnt, 0, sfcol, 0.0f, 0.0f, 512.0f);
+        do {
+            Disp();
+            ccBreathThread(1);
+        } while (menuFade->CheckFade(fn));
+    }
+    if (still == 1) {
+        StillOff();
+    }
+    bgcol = ccSys->bgColor;
+    ccSys->SetClearColor(0);
+    // Mutation: 0x200 keeps the menu layer drawn while the stream starts
+    if (streamFlag & 0x200) {
+        Disp();
+        ccBreathThread(1);
+        Disp();
+        ccBreathThread(1);
+    }
+    else {
+        ccBreathThread(2);
+    }
+    tsmStrm = ccStartThread(ccThExecuteStream, 0x41, 0x800);
+    tsmStrm->param[0] = streamNum;
+    if (streamFlag & 0x200) {
+        Disp();
+        ccBreathThread(1);
+        Disp();
+        ccBreathThread(1);
+    }
+    else {
+        ccBreathThread(2);
+    }
+    while ((ccs = ccGetStreamAdrs()) == 0) {
+        if (streamFlag & 0x200) {
+            Disp();
+        }
+        ccBreathThread(1);
+    }
+    while (!(ccs->state & 8)) {
+        if (streamFlag & 0x200) {
+            Disp();
+        }
+        ccBreathThread(1);
+    }
+    Disp();
+    ccBreathThread(1);
+    Disp();
+    ccBreathThread(1);
+    if (fn >= 0) {
+        menuFade->DeleteFade(fn);
+    }
+    tsmTarget = 0;
+    if (streamFlag & 7) {
+        tsmTarget = ccStartThread(ccThStrParty, 0x41, 0x800);
+        tsmTarget->param[0] = 1;
+        tsmTarget->param[1] = streamFlag;
+        tsmTarget->param[2] = (spointer)ccs;
+        tsmTarget->param[3] = streamNum;
+    }
+    // Mutation: subtitles from the stream's demo message track
+    if (saveData->parodyFlag) {
+        msg = evStrMsgTblp[streamNum];
+    }
+    else {
+        msg = evStrMsgTbl[streamNum];
+    }
+    for (;;) {
+        if (tsmStrm->param[0] == -1) {
+            if (msg) {
+                ccMsg->Close();
+            }
+            break;
+        }
+        frame = ccGetStreamFrame();
+        if (streamNum == 0x47 && frame == 450 && tsmTarget) {
+            tsmTarget->param[0] = 0;
+        }
+        if (streamNum == 0x6A && frame == 390) {
+            scFadeDef->EntryFlash3(1, 4, 1, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        }
+        if (streamNum == 0x67 && frame == 500) {
+            ccLayer::active = menuLayer;
+            ccMsg->Disp();
+            menuWin->Trans();
+            ccBreathThread(1);
+            ccLayer::active = menuLayer;
+            ccMsg->Disp();
+            menuWin->Trans();
+            ccBreathThread(1);
+            if (tsmTarget) {
+                tsmTarget->param[0] = 0;
+            }
+        }
+        if (msg) {
+            int n;
+            ccEvMsgData* em;
+            ccMsgData m;
+
+            n = ccGetStreamDemoMsg();
+            if (n == -1) {
+                ccMsg->Close();
+            } else if (n != -2) {
+                em = &msg[n];
+                m.emode = 0x200;
+                m.str[0] = 0;
+                m.str[1] = ccKanjiStrSeparate(em->str, 0);
+                m.str[2] = ccKanjiStrSeparate(em->str, 1);
+                m.str[3] = ccKanjiStrSeparate(em->str, 2);
+                ChangeTalk(&m, em->name);
+            }
+            ccLayer::active = menuLayer;
+            ccMsg->Disp();
+            menuWin->Trans();
+        }
+        ccBreathThread(1);
+    }
+    if (tsmTarget) {
+        ccDeleteThread(tsmTarget);
+    }
+    ccDeleteThread(tsmStrm);
+    ccSys->SetClearColor(bgcol & 0xFFFFFF);
+    ccWakeAllThread();
+    menu = menuNext = -1; menuStatus = 3; bgStatus = 3; panelStatus = 1; panelAlpha = -24; cmndTargetFix = 0; firstTime = 0;
+}
 #line 9327
 
 // L1/R1 switch the member
@@ -18501,7 +18967,142 @@ static inline int LayerReady(ccLayer* layer)
 }
 
 // param: [0] draw switch, [1] party slot bits, [2] scene stream
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThStrParty__FP6ccTscb);
+static void ccThStrParty(ccTscb* tscb)
+{
+    ccStrParty* wk;
+    int i;
+    int strFlag;
+    ccStream* strmccs;
+
+    wk = new ccStrParty;
+    for (i = 0; i < 3; i++) {
+        wk->cmp[i] = 0;
+        wk->anm[i] = 0;
+    }
+
+    tscb->mask |= 2;
+    tscb->name = "STR PARTY";
+    SetDeleteFunc(tscb, ccThStrPartyDelete, wk);
+    strFlag = tscb->GetParamValue(1);
+    strmccs = (ccStream*)tscb->GetParamValue(2);
+    while (!(strmccs->state & 8)) { tscb->Breath(1); }
+
+    {
+        int dn;
+        int i;
+        ccChar* ch;
+        ccStream* ccs;
+
+        dn = 0;
+        for (i = 0; i < 3; i++) {
+            if (strFlag & (1 << i)) {
+                ch = ccPartyManager.GetMemberChar(i);
+                if (ch) {
+                    ccs = ch->ccsc;
+                    wk->cmp[i] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_trall", 0));
+                    wk->anm[i] = new ccAnm;
+                    wk->anm[i]->ApplyClump(wk->cmp[i], ccs);
+                    wk->anm[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(spcAnmTbl[ch->base->id], 0), 0);
+                    wk->anm[i]->AnimateForward();
+                    wk->anm[i]->SetShadowSw(0);
+                    dn++;
+                }
+            }
+        }
+    }
+
+    for (;;) {
+        tscb->Breath(1);
+        if (!strPtr || !ccStream::GetCCSAdrs(strmccs) || !(strmccs->state & 0x40)) {
+            break;
+        }
+
+        if (strmccs->defaultLayer) {
+            if (!LayerReady(strmccs->defaultLayer)) {
+                continue;
+            }
+
+            ccLayer::active = strmccs->defaultLayer;
+        }
+
+        switch (tscb->param[0]) {
+        case 0:
+            break;
+        case 1: {
+            int pn;
+            int i;
+            ccObj* obj;
+
+            ccDrawEnv::active = strmccs->drawEnv;
+            pn = 0;
+            for (i = 0; i < 3; i++) {
+                if (wk->anm[i]) {
+                    obj = (ccObj*)strmccs->GetSubstAdrsF(spcDmyTbl[pn], 0);
+                    if (obj) {
+                        int frame;
+
+                        sceVu0CopyMatrix(wk->anm[i]->matrix, obj->matrix);
+                        frame = ccGetStreamFrame();
+                        // Mutation: stream 0x67 grows the party in from frame 70
+                        if (tscb->param[3] == 0x67) {
+                            float sz;
+                            sceVu0FMATRIX m;
+
+                            sz = frame;
+                            sz -= 70.0f;
+                            if (sz < 0.0f) {
+                                sz = 0.0f;
+                            }
+
+                            sz *= 2.0f;
+                            sz += 40.0f;
+                            if (!(sz < 100.0f)) {
+                                sz = 100.0f;
+                            }
+
+                            sceVu0UnitMatrix(m);
+                            m[0][0] = 1.0f;
+                            m[1][1] = 1.0f;
+                            m[2][2] = sz / 100.0f;
+                            sceVu0MulMatrix(wk->anm[i]->matrix, wk->anm[i]->matrix, m);
+                        }
+
+                        wk->anm[i]->AnimateForward();
+                        wk->anm[i]->UpdateLWMatrix();
+                        // and fades it out into fog from frame 410
+                        if (tscb->param[3] == 0x67) {
+                            float fog;
+
+                            fog = frame;
+                            fog -= 410.0f;
+                            if (fog < 0.0f) {
+                                fog = 0.0f;
+                            }
+
+                            if (!(fog <= 40.0f)) {
+                                fog = 40.0f;
+                            }
+
+                            fog = 80.0f - 2.0f * fog;
+                            ccDrawEnv::active->SetFogBlend(fog, 0x103090);
+                            wk->anm[i]->Draw();
+                            ccDrawEnv::active->ResetFogBlend();
+                        }
+                        else {
+                            wk->anm[i]->Draw();
+                        }
+                    }
+
+                    pn++;
+                }
+            }
+            break;
+        }
+        }
+    }
+
+    for (;;) { tscb->Breath(1); }
+}
 
 // FAKEMATCH
 static void DroppedText(char* text)
