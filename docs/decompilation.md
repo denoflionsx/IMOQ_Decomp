@@ -9286,8 +9286,10 @@ literals and 105 statics retail numbered with this compiler. Names that never re
 the linked image (labels, temporaries, dropped literals) keep counting, except where
 that would repeat a number: two objects with one name stop MWCC with an internal
 error in `ELFgen.c`, so 271 entries move such names to numbers from 900000 up. The
-code does not change. When a unit's names move after an edit, strip the blocks,
-trace again and regenerate them.
+code does not change. When a unit's names move after an edit,
+`python tools/name_counter.py check` lists it, and `python tools/name_counter.py
+refresh` strips every block, builds once with the trace, writes the blocks again
+and rebuilds.
 The symbol table follows the names: MWLD orders each input's locals by a name hash
 and the inputs in link order, so with the names and the input order of
 `configure.py`'s chains, 35,076 of 35,383 entries sit at their retail index.

@@ -1,5 +1,6 @@
 """Run MWCC with the same guest path lengths in every checkout."""
 import argparse
+import os
 import subprocess
 import tempfile
 from pathlib import Path, PureWindowsPath
@@ -11,7 +12,11 @@ def run(arguments, depfile=None):
     with tempfile.TemporaryDirectory(prefix='mwcc-', dir='/tmp') as temporary:
         for name in ('tools', 'include', 'src', 'build'):
             (Path(temporary) / name).symlink_to(Path(name).resolve(), target_is_directory=True)
-        subprocess.run(arguments, cwd=temporary, env={'MWCIncludes': 'include'}, check=True)
+        environment = {'MWCIncludes': 'include'}
+        # tools/name_counter.py traces the recomp's private names through the build.
+        if 'MWRECOMP_NAMES_TRACE' in os.environ:
+            environment['MWRECOMP_NAMES_TRACE'] = os.environ['MWRECOMP_NAMES_TRACE']
+        subprocess.run(arguments, cwd=temporary, env=environment, check=True)
         if depfile is not None:
             # MWCC writes the input on the first line and one absolute guest path per header.
             guest = PureWindowsPath('Z:' + temporary)
