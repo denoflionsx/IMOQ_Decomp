@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\strdemo.cpp"
 #include "source/boss.h"
+#include "source/ccSaveData.h"
 #include "source/effect.h"
 #include "source/menuwin.h"
 #include "source/message.h"
@@ -941,7 +942,7 @@ static void Func_str9001(ccTscb* tscb);
 static void Func_str9000(ccTscb* tscb);
 static void Func_str9203(ccTscb* tscb);
 // Mutation: still assembly, so not yet static
-void Func_str0710(ccTscb* tscb);
+static void Func_str0710(ccTscb* tscb);
 static void Func_str0770(ccTscb* tscb);
 static void Func_str0780(ccTscb* tscb);
 static void Func_str0820(ccTscb* tscb);
@@ -987,9 +988,112 @@ public:
     /* 0x290 */ int fontDx;
     /* 0x294 */ int fontDy;
 
+    ccStrMsg()
+    {
+        int i;
+
+        for (i = 0; i < 10; i++) {
+            ml[i].mes[0] = 0;
+        }
+
+        lineNum = 0;
+        alpha = 1.0f;
+        alphaAdd = 0.0f;
+        alphaEnd = 0.0f;
+        SetAlpha(1.0f);
+        SetType(2);
+        fontDx = 20;
+        fontDy = 24;
+    }
+
     void Fade();
     void SetMes(char* str);
     void SetMes(char* str, int last);
+
+    void SetAlpha(float a)
+    {
+        int i;
+
+        for (i = 0; i < 10; i++) {
+            ml[i].kanji->SetAlpha(128.0f * a);
+        }
+
+        alpha = a;
+    }
+
+    void SetType(int t)
+    {
+        int i;
+
+        for (i = 0; i < 10; i++) {
+            SetKanjiType(ml[i].kanji, t);
+        }
+    }
+
+    void SetLayer(ccLayer* layer)
+    {
+        int i;
+
+        for (i = 0; i < 10; i++) {
+            ::SetLayer(ml[i].kanji, layer);
+        }
+    }
+
+    void SetColor(int c)
+    {
+        int i;
+
+        for (i = 0; i < 10; i++) {
+            ml[i].kanji->SetColor(c);
+        }
+    }
+
+    // Centers the lines on (x, y); a line of n bytes is n / 2 characters
+    void Locate(int x, int y)
+    {
+        int i;
+        int j;
+        int h;
+
+        for (i = 0; i < lineNum; i++) {
+            ml[i].xpos = x - fontDx * ml[i].mesNum / 2 / 2;
+        }
+
+        h = lineNum * fontDy / 2 / 2;
+        for (j = 0; j < lineNum; j++) {
+            ml[j].ypos = j * fontDy + y - h;
+        }
+    }
+
+    void FadeIn()
+    {
+        alpha = 0.0f;
+        alphaAdd = 0.05f;
+        alphaEnd = 1.0f;
+    }
+
+    void FadeOut()
+    {
+        alpha = 1.0f;
+        alphaAdd = -0.05f;
+        alphaEnd = 0.0f;
+    }
+
+    void Disp()
+    {
+        int i;
+
+        Fade();
+        if (alpha != 0.0f) {
+            for (i = 0; i < lineNum; i++) {
+                ccStrMsgLine* l = &ml[i];
+
+                l->kanji->SetDrawPos(l->xpos, l->ypos);
+                // FAKEMATCH: the cast puts mes ahead of the kanji in the call
+                l->kanji->Disp((char*)l->mes);
+            }
+        }
+    }
 }; /* size 0x298 */
 
 ccStrMsgLine::ccStrMsgLine()
@@ -3272,10 +3376,11 @@ static void Func_str0610(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366D80);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366DB0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366DE0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366E10);
+// Mutation: str0710's closing lines, then their parody-mode versions
+static const char strMes0710[] = "We had come so far,\nbut we knew so little...";
+static const char strMes0710_1[] = "And now, the true battle is\nabout to begin...";
+static const char strMes0710p[] = "\x82\xA8\x82\xEA\x82\xBD\x82\xBF\x82\xCD\x81\x41\x89\xBD\x82\xE0\x82\xED\x82\xA9\x82\xC1\x82\xBF\x82\xE1\x82\xA2\x82\xC8\x82\xA9\x82\xC1\x82\xBD\x81\x42";
+static const char strMes0710p_1[] = "\x82\xDC\x82\x9F\x81\x41\x82\xBB\x82\xA4\x82\xA2\x82\xA4\x82\xB1\x82\xC6\x81\x63\x81\x63";
 
 // Mutation: the same objects as str0581
 static const ccEventObjTbl eventObjTbl_0710[6] = {
@@ -3283,8 +3388,185 @@ static const ccEventObjTbl eventObjTbl_0710[6] = {
     { 604, "EXT_t0", 0, &p0580_1 }, { 607, "OBJ_marker01", 0, &p0580_4 }, { 100000, 0, 0, 0 },
 };
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366E90);
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0710__FP6ccTscb);
+static void Func_str0710(ccTscb* tscb)
+{
+    ccStream* ccs;
+    ccStream* ccse;
+    ccEffChunk* smeff;
+    ccEventObj* evobj;
+    ccStrPartGrp* part;
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccScFade_sc* fd;
+    ccBufferSampling_sc* bs;
+    ccBufferReverce_sc* br;
+    ccBufferShade_sc* sd;
+    ccStrMsg* msg;
+    ccStrMsg* msg1;
+    ccLayer* msgLayer;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    ccs = (ccStream*)GetParam(tscb, 0);
+    ccs->defaultLayer[0].view->divZ = 3000.0f;
+    ccse = GetSceneStream("str0710e");
+    smeff = (ccEffChunk*)ccse->GetChunkAdrsF("EFF_x001", 0);
+    evobj = new ccEventObj(ccs, &eventObjTbl_0710[0]);
+    part = new ccStrPartGrp;
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    fd = ectrl->fd;
+    bs = ectrl->bs;
+    br = ectrl->br;
+    sd = ectrl->sd;
+    msg = new ccStrMsg;
+    msg1 = new ccStrMsg;
+    msgLayer = new ccLayer(1000, sysLayer.view);
+    msg->SetLayer(msgLayer);
+    msg->SetAlpha(0.0f);
+    msg->SetColor(2);
+    msg1->SetLayer(msgLayer);
+    msg1->SetAlpha(0.0f);
+    msg1->SetColor(2);
+    fd->Entry(1, 0x80000000, 0x80000000);
+    while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
+        switch (FrameNow(ccs)) {
+        case 1050:
+            bs->Enable(1.005f, 0.0f, 0x58808080);
+            break;
+        case 1155:
+            bs->flag = 0;
+            bs->execTime = 0;
+            bs->fadeTime = 0;
+        case 465:
+            sd->flag = 0;
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            if (eventExNoteParam >= 602 && eventExNoteParam < 611) {
+                if (evobj->SetObj(eventExNoteParam)) {
+                    switch (evobj->tbl->type) {
+                    case 0:
+                        ccEffPart0580::Create(part, smeff, evobj->GetCoord(), (ccEffPartParam0580*)evobj->GetObjParam());
+                        break;
+                    }
+                }
+            }
+            else {
+                switch (eventExNoteParam) {
+                case 55:
+                    sd->EnableDepth(2, 7, 250.0f, 1.0f, 64);
+                    bs->Enable(1.01f, 0.0f, 0x50808080);
+                    bs->z = 1000.0f;
+                    break;
+                case 56:
+                    sd->flag = 0;
+                    bs->flag = 0;
+                    bs->execTime = 0;
+                    bs->fadeTime = 0;
+                    break;
+                case 65:
+                    bs->Enable(1.005f, 0.0f, 0x40808080);
+                    bs->FadeIn(15);
+                    break;
+                case 800:
+                    fd->Entry(30, 0x80000000, 0);
+                    break;
+                case 999:
+                    fd->Entry(1, 0x80000000, 0x80000000);
+                    break;
+                case 900:
+                    fd->Entry(16, 0x80FFFFFF, 0xFFFFFF);
+                    break;
+                case 901:
+                case 902:
+                case 903:
+                case 904:
+                    fd->Entry(10, 0x80FFFFFF, 0xFFFFFF);
+                    break;
+                case 600:
+                    fd->Entry(20, 0, 0x40000000);
+                    break;
+                case 601:
+                    fd->Entry(20, 0x40000000, 0x80000000);
+                    break;
+                case 700:
+                    msg->SetMes(saveData->parodyFlag == 0 ? (char*)strMes0710 : (char*)strMes0710p);
+                    msg->Locate(256, 175);
+                    msg->FadeIn();
+                    break;
+                case 709:
+                    msg->FadeOut();
+                    break;
+                case 710:
+                    msg1->SetMes(saveData->parodyFlag == 0 ? (char*)strMes0710_1 : (char*)strMes0710p_1);
+                    msg1->Locate(256, 175);
+                    msg1->FadeIn();
+                    break;
+                case 719:
+                    msg1->FadeOut();
+                    break;
+                default:
+                    switch (eventExNoteParam % 10) {
+                    case 1:
+                        rn->Enable();
+                        break;
+                    case 2:
+                        rn->flag = 0;
+                        break;
+                    case 3:
+                        br->flag = 1;
+                        break;
+                    case 4:
+                        br->flag = 0;
+                        break;
+                    case 5:
+                        bs->Enable(1.02f, 0.0f, 0x40808080);
+                        break;
+                    case 6:
+                        bs->flag = 2;
+                        break;
+                    case 7:
+                        fd->Entry(1, 0xFFFFFF, 0x80FFFFFF);
+                        break;
+                    case 8:
+                        fd->Entry(1, 0x80FFFFFF, 0xFFFFFF);
+                        break;
+                    }
+                    break;
+                }
+            }
+        }
+
+        ccLayer::active = ccs->defaultLayer;
+        part->Ctrl();
+        msg->Disp();
+        msg1->Disp();
+        ectrl->bs->Ctrl();
+        ectrl->fd->Ctrl();
+        ectrl->rn->Ctrl();
+        ectrl->br->Ctrl();
+        ectrl->sd->Ctrl();
+        if (ectrl->bsn) {
+            ectrl->bsn->Ctrl();
+        }
+
+        tscb->Breath(1);
+    }
+
+    bs->flag = 0;
+    bs->execTime = 0;
+    bs->fadeTime = 0;
+    tscb->Breath(1);
+    delete msg;
+    delete msg1;
+    delete msgLayer;
+    delete part;
+    delete evobj;
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
 
 static void Func_str0770(ccTscb* tscb)
 {
