@@ -23,7 +23,6 @@
 #include "source/msgtbl.h"
 #include "source/itemtbl.h"
 #include "source/pgrace.h"
-#include "include_asm.h"
 
 short f_limitTbl[20] = {
     5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,
@@ -401,7 +400,503 @@ int ccSaveSys::CheckClearData()
 }
 
 #line 450
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", MainProccess__9ccSaveSysFv);
+void ccSaveSys::MainProccess()
+{ int chk; int ret; ccSaveDataInfo infoTemp[12]; ccSaveDataInfo* info; ccSaveData* sd; int vol; unsigned short sum0;
+    if (proccess == 0) {
+        return;
+    }
+    // Mutation: the game is paused around every memory card access
+    if (proccess == 16) {
+        SetPauseFlag(1, game);
+        BootCheckProccess();
+        SetPauseFlag(0, game);
+        return;
+    }
+
+    if (proccess == 2) {
+        return; }
+    if (result & 0x2000) { return; }
+    if (!(result & 0xFFF)) { return; }
+    if ((result & 0xFFF) == 1) {
+        return;
+    }
+    SetPauseFlag(1, game);
+    chk = ccMc->CheckPort(port, 0);
+    SetPauseFlag(0, game);
+    if (chk == 0) {
+        if (port == 0) {
+            result = 0x2005;
+        } else {
+            result = 0x2006;
+        }
+        proccess = 1;
+        return;
+    }
+
+    if (GetProccess() == 2) {
+        return; }
+    if (result & 0x2000) { return; }
+    if (!(result & 0xFFF)) { return; }
+    if ((result & 0xFFF) == 1) {
+        return; }
+    if (proccess == 1) {
+        return; }
+    if (!(result & 0x3000) && !(result & 0x8000)) {
+
+        if ((result & 0xFFF) != 0 && (result & 0xFFF) != 0x20 && (result & 0xFFF) != 0x21 && (result & 0xFFF) != 0x24 && (result & 0xFFF) != 0x25) {
+            if (chk >= 0) {
+
+                switch (chk) {
+                case 1:
+                    result = 0x2007;
+                    proccess = 1;
+                    return;
+                case 3:
+                    if (operate == 2) {
+                        break;
+                    }
+                    if (operate == 1) {
+
+                        switch (volumeNum) {
+                        default:
+                            result = 0x103B;
+                            break;
+                        case 2:
+                            result = 0x103C;
+                            break;
+                        case 3:
+                            result = 0x103D;
+                            break;
+                        case 4:
+                            result = 0x103E;
+                            break;
+                        }
+                        proccess = 1;
+                        return;
+                    }
+                    result = 0x2008;
+                    proccess = 1;
+                    return;
+                case 2:
+
+
+                    if (operate == 1 || operate == 2) {
+
+                        result = 0x103A;
+                        proccess = 1;
+                    } else {
+                        result = 0x100A;
+                        proccess = 1;
+                    }
+                    return;
+                case 4:
+                    if (operate == 2) {
+                        break;
+                    }
+                    if (operate == 1) {
+                        switch (volumeNum) {
+                        default:
+                            result = 0x103B;
+                            break;
+                        case 2:
+                            result = 0x103C;
+                            break;
+                        case 3:
+                            result = 0x103D;
+                            break;
+                        case 4:
+                            result = 0x103E;
+                            break;
+                        }
+                        proccess = 1;
+                        return;
+                    }
+
+                    switch (volumeNum) {
+                    default:
+                        result = 0x1032;
+                        break;
+                    case 2:
+                        result = 0x1034;
+                        break;
+                    case 3:
+                        result = 0x1036;
+                        break;
+                    case 4:
+                        result = 0x1038;
+                        break;
+                    }
+                    proccess = 1;
+                    return;
+                }
+            }
+        }
+    }
+
+
+
+
+    SetPauseFlag(1, game);
+    memset(infoTemp, -1, sizeof(infoTemp));
+
+
+
+
+    switch (proccess) {
+    case 3:
+
+
+        proccess = 1;
+
+
+        info = infoTemp;
+
+        if ((ret = ccMc->ReadSys(port, 0, info, sizeof(infoTemp), volumeNum)) == 5) {
+
+            if (operate == 1 || operate == 2) {
+
+                switch (volumeNum) {
+                default:
+                    result = 0x103B;
+                    break;
+                case 2:
+                    result = 0x103C;
+                    break;
+                case 3:
+                    result = 0x103D;
+                    break;
+                case 4:
+                    result = 0x103E;
+                    break;
+                }
+            } else {
+                switch (volumeNum) {
+                default:
+                    result = 0x1032;
+                    break;
+                case 2:
+                    result = 0x1034;
+                    break;
+                case 3:
+                    result = 0x1036;
+                    break;
+                case 4:
+                    result = 0x1038;
+                    break;
+                }
+            }
+        }
+        else if (saveSys->CheckRightInfo(info)) {
+
+            info = saveSys->GetInfo(0);
+            for (int i = 0; i < 12; i++) {
+                info[i] = infoTemp[i];
+            }
+            result = 1;
+        }
+        else {
+            result = 1;
+        }
+        break;
+    case 4:
+
+
+
+
+
+        proccess = 1;
+
+
+        info = infoTemp;
+        vol = volumeNum - 1;
+        if (vol <= 0 || vol > 3) {
+            vol = 1;
+        }
+
+
+
+        if ((ret = ccMc->ReadSys(port, 0, info, sizeof(infoTemp), vol)) == 5) {
+
+
+            if (operate == 1 || operate == 2) {
+
+                switch (vol) {
+                default:
+                    result = 0x103B;
+                    break;
+                case 2:
+                    result = 0x103C;
+                    break;
+                case 3:
+                    result = 0x103D;
+                    break;
+                case 4:
+                    result = 0x103E;
+                    break;
+                }
+            } else {
+                switch (vol) {
+                default:
+                    result = 0x1032;
+                    break;
+                case 2:
+                    result = 0x1034;
+                    break;
+                case 3:
+                    result = 0x1036;
+                    break;
+                case 4:
+                    result = 0x1038;
+                    break;
+                }
+            }
+        }
+        else if (saveSys->CheckRightInfo(info)) {
+
+            info = saveSys->GetInfoPrev(0);
+            for (int i = 0; i < 12; i++) {
+                info[i] = infoTemp[i];
+            }
+            result = 1;
+        }
+        else {
+            result = 1;
+        }
+        break;
+    case 6:
+
+
+
+
+
+        proccess = 1;
+
+
+        result = 0x8011;
+        break;
+    case 7:
+
+
+        proccess = 1;
+
+
+        result = 0x8012;
+        break;
+    case 8:
+
+
+        proccess = 1;
+
+        if (game) game->gameCntStop = 1;
+        if (port == 0) {
+            result = 0x10013;
+        } else {
+            result = 0x10014;
+        }
+
+        // Mutation: the file holds ccSaveDataEx after ccSaveData
+        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData) + sizeof(ccSaveDataEx));
+        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData) + sizeof(ccSaveDataEx), volumeNum)) == 5) {
+
+            result = 0x2018;
+        }
+        else {
+            unsigned short sum1;
+            int im;
+            int i;
+            info = saveSys->GetInfo(fileNum);
+            sum0 = 0;
+
+
+            for (i = 0; i < (int)(sizeof(ccSaveData) + sizeof(ccSaveDataEx)); i++) {
+                im = *(unsigned char*)((int)sd + i);
+                sum0 += im;
+            }
+            sum1 = info->sum; if (sum1 == sum0) {
+                *saveData = *sd;
+                *saveDataEx = *(ccSaveDataEx*)(sd + 1);
+                result = 0x2017;
+            }
+            else {
+                result = 0x203F;
+            }
+        }
+
+        ccFree(sd);
+        if (game) game->gameCntStop = 0;
+        break;
+    case 9:
+
+
+        proccess = 1;
+
+        if (game) game->gameCntStop = 1;
+        if (port == 0) {
+            result = 0x10013;
+        } else {
+            result = 0x10014;
+        }
+
+        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
+        vol = volumeNum - 1;
+        if (vol <= 0 || vol > 3) {
+            vol = 1;
+        }
+
+
+
+        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData), vol)) == 5) {
+
+            result = 0x2018;
+        }
+        else {
+            unsigned short sum1;
+            int im;
+            int i;
+            info = saveSys->GetInfoPrev(fileNum);
+            sum0 = 0;
+
+
+            for (i = 0; i < (int)sizeof(ccSaveData); i++) {
+                im = *(unsigned char*)((int)sd + i);
+                sum0 += im;
+            }
+            sum1 = info->sum; if (sum1 == sum0) {
+                *saveData = *sd;
+                result = 0x2017;
+            }
+            else {
+                result = 0x203F;
+            }
+        }
+
+        ccFree(sd);
+        if (game) game->gameCntStop = 0;
+        break;
+    case 11:
+
+
+        proccess = 1;
+
+
+        info = saveSys->GetInfo(fileNum);
+        if (info->status) {
+
+            if (info->clearFlag < volumeNum || info->clearFlag == saveData->clearFlag) {
+                result = 0x801F;
+            }
+            else {
+                switch (volumeNum) {
+                case 1:
+                    result = 0x102A;
+                    break;
+                case 2:
+                    result = 0x102C;
+                    break;
+                case 3:
+                    result = 0x102E;
+                    break;
+                case 4:
+                    result = 0x1030;
+                    break;
+                }
+            }
+        }
+        else {
+            result = 0x801E;
+        }
+        break;
+    case 12: case 13: {
+        unsigned short sum1;
+        int im; int i;
+        sum1 = 0; // UNUSED: for DWARF
+        proccess = 1;
+
+        if (game) game->gameCntStop = 1;
+        if (port == 0) {
+            result = 0x1001A;
+        } else {
+            result = 0x1001B;
+        }
+
+        // Mutation: ccSaveDataEx is written after ccSaveData
+        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData) + sizeof(ccSaveDataEx));
+        *sd = *saveData;
+        *(ccSaveDataEx*)(sd + 1) = *saveDataEx;
+
+        sum0 = 0;
+
+
+        for (i = 0; i < (int)(sizeof(ccSaveData) + sizeof(ccSaveDataEx)); i++) {
+            im = *(unsigned char*)((int)sd + i);
+            sum0 += im;
+        }
+
+
+        info = saveSys->GetInfo(fileNum);
+        info->status = 1;
+        info->level = saveData->GetSpcParam(0)->base.level;
+        strcpy(info->name, saveData->GetSpcParam(0)->base.name);
+        info->playtime = saveData->playTime;
+        info->clearFlag = saveData->clearFlag;
+        info->parodyFlag = saveData->parodyFlag;
+        info->sum = sum0;
+
+        info = saveSys->GetInfo(0);
+        if (ccMc->SaveSys(port, 0, info, sizeof(infoTemp)) == 6) {
+
+            result = 0x201D;
+        } else {
+            if (ccMc->DataWrite(port, 0, fileNum, sd, sizeof(ccSaveData) + sizeof(ccSaveDataEx)) == 6) {
+
+                result = 0x201D;
+            }
+            else {
+                result = 0x101C;
+            }
+        }
+        ccFree(sd);
+        if (game) game->gameCntStop = 0;
+        break;
+    }
+    case 14:
+
+        proccess = 1;
+
+        if (ccMc->Format(port, 0) == 8) {
+            result = 0x2023;
+        } else {
+            result = 0x1022;
+        }
+        break;
+    case 15: {
+        int mkdirres;
+
+        proccess = 1;
+
+        mkdirres = ccMc->MakeDir(port, 0);
+        if (mkdirres == 9 || mkdirres == 6) {
+
+            result = 0x2027;
+            break; }
+        InitInfo();
+        info = saveSys->GetInfo(0);
+        if (ccMc->SaveSys(port, 0, info, sizeof(infoTemp)) == 5) {
+
+            result = 0x2027;
+        }
+        else {
+            result = 0x1026;
+        }
+        break;
+    }
+    }
+    SetPauseFlag(0, game);
+
+
+
+
+}
 #line 904
 
 void ccSaveSys::NextProccess(int sel)
