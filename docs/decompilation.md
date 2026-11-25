@@ -7602,6 +7602,15 @@ post-incremented animation counter, interval/drop stores and sound-handle
 cleanup. Native code and function attributes remain exact; only the compiler
 object's `.line` section changes.
 
+`ccBoss03::OnThinkDataDrainAtk` keeps `pn` on the opening-brace row and
+restores the gaps around target acquisition, player locking and the menu
+request. All eighteen real rows at lines 2924–2957 reproduce the complete
+retail line table byte for byte. Preserve target/death rejection, party-ID
+lookup, the stream-menu API, affect 13 and unlock/action order. The following
+needle handler keeps its prior file-scope source anchor. Native code and
+function attributes remain exact; only the compiler object's `.line` section
+changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -1775,37 +1775,44 @@ void ccBoss03::OnThinkEpitaphWave()
     SpdDown(0.0f, 5.0f);
 }
 
+#line 2923
 void ccBoss03::OnThinkDataDrainAtk()
-{
-    int pn;
-
+{ int pn;
     switch (actProccess) {
     case 0:
+
+
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ChangeAction(0, 3, 4);
             break;
         }
-
         CalcTargetInfo();
+
         LockPlayer(0);
+
         pn = ccPartyManager.CheckMemberID(targetChar->base->id);
         ccMenu->RequestStreamMenu(46, 1 << pn);
+
         actProccess++;
+
         break;
     case 1:
+
+
         if (ccMenu->CheckMenuType() == -1) {
             if (ccCheckTarget(targetChar)) {
                 targetChar->EntryAffect(this, 13, 0, 0, 0);
             }
-
             UnlockPlayer();
+
             ChangeAction(0, 3, 4);
         }
         break;
     }
 }
 
+#line 2942
 void ccBoss03::OnThinkNeedle()
 {
     sceVu0FVECTOR npos;
