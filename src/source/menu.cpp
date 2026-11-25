@@ -22972,9 +22972,119 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RegistMenu__10ccMenuCtrlFv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RegistMenuDisp__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058F5D0);
+// End of registry list type's item ids
+static int ccGetRegistItemEnd(int type)
+{
+    int n;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058F6C0);
+    n = 0;
+    switch (type) {
+    case 0:
+        n = 83;
+        break;
+    case 1:
+        n = 77;
+        break;
+    case 2:
+        n = 97;
+        break;
+    case 3:
+        n = 76;
+        break;
+    case 4:
+        n = 74;
+        break;
+    case 5:
+        n = 77;
+        break;
+    case 6:
+        n = 69;
+        break;
+    case 7:
+        n = 68;
+        break;
+    case 8:
+        n = 67;
+        break;
+    case 9:
+        n = 68;
+        break;
+    case 11:
+        n = 72;
+        break;
+    case 14:
+        n = 22;
+        break;
+    case -2:
+        n = 27;
+        break;
+    case -3:
+        n = 16;
+        break;
+    case -4:
+        n = 12;
+        break;
+    }
+
+    return n;
+}
+
+// First item id of registry list type
+static int ccGetRegistItemStart(int type)
+{
+    int n;
+
+    n = 0;
+    switch (type) {
+    case 0:
+        n = 60;
+        break;
+    case 1:
+        n = 60;
+        break;
+    case 2:
+        n = 80;
+        break;
+    case 3:
+        n = 62;
+        break;
+    case 4:
+        n = 60;
+        break;
+    case 5:
+        n = 60;
+        break;
+    case 6:
+        n = 60;
+        break;
+    case 7:
+        n = 60;
+        break;
+    case 8:
+        n = 60;
+        break;
+    case 9:
+        n = 60;
+        break;
+    case 11:
+        n = 72;
+        break;
+    case 14:
+        n = 10;
+        break;
+    case -2:
+        n = 26;
+        break;
+    case -3:
+        n = 16;
+        break;
+    case -4:
+        n = 12;
+        break;
+    }
+
+    return n;
+}
 
 static short D_00682350[9] = { 60, 61, 62, 63, 64, 65, 66, 67, 68 };
 static short D_00682370[8] = { 60, 61, 62, 63, 64, 65, 66, 67 };
@@ -22989,7 +23099,83 @@ static short D_00682470[17] = { 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 
 static short D_006824A0[12] = { 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 };
 static short D_0038B204[1] = { 22 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058F7B0);
+// Whether id is on the registry list of type
+static int ccCheckRegistItem(int type, int id)
+{
+    short* list;
+    int num;
+    int ret;
+    int i;
+
+    list = 0;
+    num = 0;
+    ret = 0;
+    switch (type) {
+    case -4:
+        break;
+    case 0:
+        list = D_006823A0;
+        num = 23;
+        break;
+    case 1:
+        list = D_006823D0;
+        num = 17;
+        break;
+    case 2:
+        list = D_00682400;
+        num = 17;
+        break;
+    case 3:
+        list = D_00682430;
+        num = 14;
+        break;
+    case 4:
+        list = D_00682450;
+        num = 14;
+        break;
+    case 5:
+        list = D_00682470;
+        num = 17;
+        break;
+    case 6:
+        list = D_00682350;
+        num = 9;
+        break;
+    case 7:
+        list = D_00682370;
+        num = 8;
+        break;
+    case 8:
+        list = D_00682380;
+        num = 7;
+        break;
+    case 9:
+        list = D_00682390;
+        num = 8;
+        break;
+    case 14:
+        list = D_006824A0;
+        num = 12;
+        break;
+    case -2:
+        if (id < 24) {
+            list = D_0038B204;
+            num = 1;
+        }
+        break;
+    }
+
+    if (num) {
+        for (i = 0; i < num; i++) {
+            if (id == list[i]) {
+                ret = 1;
+                break;
+            }
+        }
+    }
+
+    return ret;
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058F930);
 
