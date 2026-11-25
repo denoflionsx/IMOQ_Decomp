@@ -1698,7 +1698,7 @@ int ccAI::CheckSkillList(int skillID)
     int i;
     short* sl;
 
-    sl = SkillListOf(saveData, bodyPtr->base->id);
+    sl = saveData->GetSkillList(bodyPtr->base->id);
 
     for (i = 0; i < 20; i++) {
         if (skillID == sl[i]) {
@@ -1718,7 +1718,7 @@ int ccAI::CheckSkillList2(int stype, int ttype)
 
 
 
-    sl = SkillListOf(saveData, bodyPtr->base->id);
+    sl = saveData->GetSkillList(bodyPtr->base->id);
 
     for (i = 0; i < 20; i++) {
         if (sl[i] != -1) {
@@ -1743,7 +1743,7 @@ int ccAI::CheckBuffSkillListNum()
 
 
 
-    sl = SkillListOf(saveData, bodyPtr->base->id);
+    sl = saveData->GetSkillList(bodyPtr->base->id);
 
     for (i = 0; i < 20; i++) {
         if ((j = sl[i]) != -1) {
@@ -1771,7 +1771,7 @@ int ccAI::CheckDebuffSkillListNum()
 
 
 
-    sl = SkillListOf(saveData, bodyPtr->base->id);
+    sl = saveData->GetSkillList(bodyPtr->base->id);
 
     for (i = 0; i < 20; i++) {
         if (sl[i] != -1) {
@@ -1799,7 +1799,7 @@ int ccAI::CheckHealHpSkill()
 
 
 
-    sl = SkillListOf(saveData, bodyPtr->base->id);
+    sl = saveData->GetSkillList(bodyPtr->base->id);
 
     for (i = 0; i < 20; i++) {
         if ((j = sl[i]) != -1) {
@@ -1858,7 +1858,7 @@ int ccAI::SearchHealSkill(ccChar* tp)
     nhp = tp->GetMaxHP() - tp->GetHP();
 
 
-    sl = SkillListOf(saveData, bodyPtr->base->id);
+    sl = saveData->GetSkillList(bodyPtr->base->id);
 
     for (i = 0; i < 20; i++) {
 
@@ -5487,12 +5487,12 @@ int ccAI::CheckTargetConditionBySkill(ccChar* tp, int sid)
 }
 
 // By skill or item, on the nearest enemy without sid
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DebuffForUnusedEnemy__4ccAIFi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DebuffForUnusedEnemy__4ccAIFii);
 
 #line 13951
 
 #line 13971
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", BuffForUnusedFellow__4ccAIFi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", BuffForUnusedFellow__4ccAIFii);
 
 #line 13989
 
@@ -5504,7 +5504,7 @@ static inline int UsableSkillNum(ccAI* ai, int stype)
     int result;
 
     result = 0;
-    sl = SkillListOf(saveData, ai->bodyPtr->base->id);
+    sl = saveData->GetSkillList(ai->bodyPtr->base->id);
     for (i = 0; i < 20; i++) {
         sid = sl[i];
         if (sid != -1 && ccSkillCheckType(sid) == stype && ccSkillCostCheck(ai->bodyPtr, sid)) {
@@ -6046,11 +6046,135 @@ void ccAI::RecordDamage(int dmg)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005C1AE0);
+// -1 if this body cannot act, 1 if it is alone or most of the party is down or badly hurt
+int ccAI::CheckPartyDanger()
+{
+    ccCondition* cd;
+    ccChar* p;
+    int i;
+    int unable;
+    int hurt;
+    int num;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005C1CC0);
+    cd = bodyPtr->GetCondition();
+    num = getPartyMenberNum();
+    if ((cd->dead != 0 && cd->dead != 5) || cd->sleep || cd->confusion || cd->charm || cd->paralysis) {
+        return -1;
+    }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005C2060);
+    if (getPartyAliveNum() != 1) {
+        for (i = 0, hurt = 0, unable = 0; i < 3; i++) {
+            if ((p = getPartyMenberChar(i)) && p != bodyPtr) {
+                cd = p->GetCondition();
+                if ((DeadOf(p) != 0 && DeadOf(p) != 5) || cd->sleep || cd->confusion || cd->charm || cd->paralysis) {
+                    unable++;
+                }
+
+                if (p->HP <= ((ccSpcChar*)p)->ai->maxDamage || p->HP <= p->maxHP / 10) {
+                    hurt++;
+                }
+            }
+        }
+
+        if (unable < num - 1 && hurt < num - 1) {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+// Tries the character's debuff priority list; 0 without debuff skills or items, -1 if none applied
+int ccAI::DebuffByPriority()
+{
+    int i;
+    int j;
+    int sid;
+    short* myTbl;
+    ccChar* bp;
+
+    bp = bodyPtr;
+    if (!CheckDebuffSkillListNum() && !SearchItemListByDebuff()) return 0;
+
+    myTbl = spcDebuffPriorityType[debuffTableIndex[bp->base->id]];
+
+    for (i = 0; i < 9; i++) {
+        sid = myTbl[i];
+
+        if (sid < 0) {
+            if (sid == -1) {
+                for (j = 0; j < 6; j++) {
+                    if (DebuffForUnusedEnemy(debuffSkillAbilityTable[j], 2)) {
+                        return 1;
+                    }
+                }
+            } else if (sid == -2) {
+                if (DebuffForUnusedEnemy(debuffSkillAttributeTable[worldman->GetFieldAttrb()], 2)) {
+                    return 1;
+                }
+
+                for (j = 0; j < 6; j++) {
+                    if (j != worldman->GetFieldAttrb()) {
+                        if (DebuffForUnusedEnemy(debuffSkillAttributeTable[j], 2)) {
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+        else if (DebuffForUnusedEnemy(sid, 2)) {
+            return 1;
+        }
+    }
+
+    return -1;
+}
+
+// Tries the character's buff priority list; 0 without buff skills or items, -1 if none applied
+int ccAI::BuffByPriority()
+{
+    int i;
+    int j;
+    int sid;
+    short* myTbl;
+    ccChar* bp;
+
+    bp = bodyPtr;
+    if (!CheckBuffSkillListNum() && !SearchItemListByBuff()) return 0;
+
+    myTbl = spcBuffPriorityType[buffTableIndex[bp->base->id]];
+
+    for (i = 0; i < 5; i++) {
+        sid = myTbl[i];
+
+        if (sid < 0) {
+            if (sid == -1) {
+                for (j = 0; j < 6; j++) {
+                    if (BuffForUnusedFellow(buffSkillAbilityTable[j], 2)) {
+                        return 1;
+                    }
+                }
+            } else if (sid == -2) {
+                if (BuffForUnusedFellow(buffSkillAttributeTable[worldman->GetFieldAttrb()], 2)) {
+                    return 1;
+                }
+
+                for (j = 0; j < 6; j++) {
+                    if (j != worldman->GetFieldAttrb()) {
+                        if (BuffForUnusedFellow(buffSkillAttributeTable[j], 2)) {
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+        else if (BuffForUnusedFellow(sid, 2)) {
+            return 1;
+        }
+    }
+
+    return -1;
+}
 
 void ccAI::InterruptTalk()
 {
@@ -6062,7 +6186,32 @@ void ccAI::InterruptTalk()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005C2380);
+// HP restored by a healing item's skill
+int itemHealPoint(int iid)
+{
+    int point;
+
+    point = 0;
+    switch (ccGetItemParam(iid)->skillID) {
+    case 150:
+    case 153:
+        point = 150;
+        break;
+    case 151:
+    case 154:
+        point = 400;
+        break;
+    case 152:
+    case 155:
+        point = 9999;
+        break;
+    case 295:
+        point = 800;
+        break;
+    }
+
+    return point;
+}
 
 #line 15840
 char* getAttributeStr(int atype, int sw)

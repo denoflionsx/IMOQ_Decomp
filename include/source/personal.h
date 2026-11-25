@@ -260,8 +260,8 @@ public:
     void ChangeStrategyCMD(int n);
     void ChangeStrategy(int n);
     int CheckTargetConditionBySkill(ccChar* tp, int sid);
-    int DebuffForUnusedEnemy(int sid);
-    int BuffForUnusedFellow(int sid);
+    int DebuffForUnusedEnemy(int sid, int mode);
+    int BuffForUnusedFellow(int sid, int mode);
     int SelectAttackSkill(ccChar* tp);
     int CheckSkillMask();
     ccChar* CheckSkillOtherSPC(int sid);
@@ -279,6 +279,9 @@ public:
     int CheckGoalBeaconPos(float* p);
     float CheckEyeLineToTarget(ccChar* tp);
     void RecordDamage(int dmg);
+    int CheckPartyDanger();
+    int DebuffByPriority();
+    int BuffByPriority();
     void InterruptTalk();
     void SetLevelOld(int level)
     {
@@ -487,6 +490,7 @@ int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);
 void ccAISysMsgWithdrawal(int id);
 void ccThAISystem(void* data);
 void ccThAISystemDelete(void*);
+int itemHealPoint(int iid);
 char* getAttributeStr(int atype, int sw);
 
 int ccAISysMsgDeleteDelay(unsigned int name, unsigned short receiver, unsigned short priority);
