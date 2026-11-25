@@ -870,33 +870,65 @@ void ccBoss08_b::OnMagicCamera(float* vp, float* d, float* offset, int id)
 
 }
 
+#line 1395
 void ccBoss08_b::OnThinkNeutral()
 {
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
     ccSetDirc(&dirc[2], targetDirc, 0x100);
+
+
+
+
+
     if (m_stopTime > 0) {
         if (m_stopCounter++ <= m_stopTime) {
             return;
         }
-
         m_stopTime = 0;
     } else if (m_stopTime == -1) {
         return;
-    }
-    else if (m_stopTime == -2) {
+    } else if (m_stopTime == -2) {
+
         if (skillID) {
             return;
         }
-
         m_stopTime = 0;
     }
 
+
     targetChar = SelectTarget(0, 999999.0f);
     if (ccCheckTarget(targetChar)) {
+
+
         CalcTargetInfo();
+
+
+
+
         ChangeNextPattern();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 1455

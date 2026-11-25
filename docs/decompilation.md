@@ -7445,6 +7445,14 @@ Only `.line` changes in the raw object; type-order metrics and declaration
 mappings are unchanged. Replace the thread comment's old forward directive with 570 and restore the following root-table getter's
 original logical line with a forward 108 directive.
 
+`ccBoss08_b::OnThinkNeutral` shares the `-2` stop-mode `else if` with the
+preceding closing brace. With recorded gaps and the 1395 anchor, all sixteen
+rows reproduce retail lines 1396–1453 byte for byte. Preserve movement
+clearing, heading adjustment, the postincremented stop counter, indefinite
+and skill waits, and target validation before pattern advancement. Only
+`.line` changes in the raw object; type-order metrics and declaration mappings
+are unchanged. The damage handler stays at 1455.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
