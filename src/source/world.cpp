@@ -1154,30 +1154,45 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
     }
 }
 
+#line 920
 void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
     sceVu0FVECTOR pos;
-    int x;
-    int y;
-    int i;
-    int circleX;
-    int circleY;
+    int x; int y;
+    int i; int circleX; int circleY;
     int posofs[18] = { 0, 0, -160, 0, 160, 0, 0, -160, 0, 160, -160, -160, 160, -160, -160, 160, 160, 160 };
+
+
+
+
+
+
+
+
+
+
+
+
 
     minimap->SetTexPos(185, 13, 1);
     minimap->SetSize(18, 18);
     minimap->SetAlpha(128);
+
     if (worldman->fieldMapMode == 1) {
+
         sceVu0CopyVector(pos, plw.pw->pos);
         x = pos[0] / 300.0f;
         y = pos[1] / 300.0f;
         subx = x;
+
+
         suby = 80 - y;
+
         x = fobj2[water]->wp[0] / 300.0f;
         x = 160 - x;
         y = fobj2[water]->wp[1] / 300.0f;
-        for (i = 0; i < 9; i++) {
-            // FAKEMATCH
+
+        for (i = 0; i < 9; i++) { // FAKEMATCH
             minimap->SetDrawPos(x + (int)(subx - 80) - 9 + posofs[i * 2], y + suby - 9 + posofs[i * 2 + 1]);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
@@ -1186,11 +1201,13 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
     else {
         circleX = MiniMapPos(79 - fobj2[water]->mx, xpos);
         circleY = MiniMapPos(fobj2[water]->my, ypos);
+
         minimap->SetDrawPos(circleX - subx - 9, circleY - suby - 9);
         minimap->SetCenter(0.0f, 0.0f);
         minimap->MakePacket(0, 1);
     }
 }
+#line 954
 
 void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
@@ -1621,18 +1638,22 @@ WORLD::~WORLD()
     Quit();
 }
 
+#line 1432
 void WORLD::Quit()
 {
     int i;
     int j;
-
     delete mirageWall;
+
     delete field;
+
     delete minimap;
     delete minimap2;
     delete kanji;
     delete eff2d;
+
     delete cmnEff;
+
     if (worldman->GetWeather() == 2 || worldman->GetWeather() == 3) {
         for (i = 0; i < 50; i++) {
             delete rain[i].eff;
@@ -1667,12 +1688,11 @@ void WORLD::Quit()
     for (i = 0; i < 200; i++) {
         if (fobj2[i] != 0) {
             delete fobj2[i];
-        }
-    }
-
+        } }
     delete waterSurface;
     delete waterSurface2;
     delete waterSurface3;
+
     for (i = 0; i < 5; i++) {
         delete BG[i];
     }
@@ -1680,11 +1700,13 @@ void WORLD::Quit()
     if (fieldType == 6) {
         delete BG[5];
     }
-
     delete tobj;
     delete bird;
+
     delete worldman->mapLayer;
+
     delete lgtAnm;
+
     if (worldman->GetTime() == 2 || isHacked == 3) {
         if (worldman->GetFieldType() != 9) {
             for (i = 0; i < 5; i++) {
@@ -1692,7 +1714,6 @@ void WORLD::Quit()
             }
         }
     }
-
     if (worldman->GetFieldType() == 9) {
         for (i = 0; i < 15; i++) {
             delete firefly2[i];
@@ -1700,7 +1721,13 @@ void WORLD::Quit()
     }
 
     delete lensflare;
+
+
+
+
+
     delete texChunk;
+
     if (worldman->GetWeather() == 4 || worldman->GetWeather() == 5) {
         for (i = 0; i < 200; i++) {
             delete snow[i];
@@ -1712,6 +1739,7 @@ void WORLD::Quit()
             delete snow[i];
         }
     }
+
 }
 
 #line 1539

@@ -186,21 +186,26 @@ void ccRasterNoize::SetY(int l_y)
     y = ScaleY(layer, l_y);
 }
 
+#line 61
 void ccRasterNoize::SetTex(unsigned int fx, unsigned int fy)
 {
+
     tpsm = ccSys->fbuffType;
     tbp0 = ccGetBuffAdrs(ccSys->fbuffType, fx, fy);
 }
+#line 55
 
+#line 78
 void ccRasterNoize::SetNoize(int max)
 {
     int i;
-
     max = Ftoi0(layer->view->layer_screen[0][0] * max);
+
     for (i = 0; i < h; i++) {
         ampli[i] = rand() % (max * 2) - max;
     }
 }
+#line 65
 
 static inline void InitDmaTag(sceDmaTag* tag, unsigned char id, unsigned short qwc)
 {

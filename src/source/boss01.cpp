@@ -369,62 +369,119 @@ void ccBoss01::Affect()
     }
 
 }
-#line 673
+#line 679
 
 void ccBoss01::Action()
 {
+
+
+
+
+
     switch (actNum) {
     case 11:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         cheatHP = 0;
+
+
+
+
+
         SetPatMode(2);
+
+
         ChangeAction(12, 3, 4);
         moveSpd = 0.0f;
+
         break;
     case 14:
+
+
+
+
+
+
+
+
+
+
+
         switch (actProccess) {
         case 0:
             moveSpd = 0.0f;
             ClearVector(moveVector);
+
+
             ccDeleteCmnd(this);
+
             m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
 #pragma stale_hascall(0, 1)
+
             m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
+
             actProccess++;
             break;
         case 1:
-            if (m_effDead && !m_effDead->m_bEnabled) {
-                m_effDead = 0;
-            }
 
+
+            if (m_effDead && !m_effDead->m_bEnabled) {
+                m_effDead = 0; }
             if (anmStatus && !m_effDead) {
                 actProccess++;
             }
+
             break;
         case 2:
+
+
+
+
+
+
             if (actCount++ >= 30) {
                 OnExit();
             }
             break;
         }
         break;
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 12:
+    case 0: case 1:
+    case 2: case 3:
+    case 4: case 5:
+    case 6: case 7:
+    case 8: case 12:
     case 13:
     case 15:
     case 16:
     case 17:
     case 18:
     case 20:
-    case 21:
-        break;
+    case 21: break;
     case 9:
     case 10:
     case 19:
@@ -624,29 +681,44 @@ void ccBoss01::DrawCross()
     m_lattice->Disp();
 }
 
+#line 1000
 int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
-{
-    int index;
-    int action;
-    int stopTime;
-    ccChar* target;
-    int id;
-
+{ int index; int action; int stopTime; ccChar* target; int id;
     index = _index;
     action = patTbl[index++];
+
     if (action == -1) {
         index = 1;
         _index = index;
         action = patTbl[0];
     }
 
+
     patNum = action;
+
     switch (action) {
     case 2:
+
         stopTime = patTbl[index++];
+
+
         SetStopTime(stopTime);
+
+
         if (stopTime == -1) {
+
+
+
+
+
+
+
+
+
+
+
             if (checkPartyAnnihilation() == 0) {
+
                 SetStopTime(30);
             }
         }
@@ -655,25 +727,36 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
             ChangeAction(0, 1, 4);
         else
             ChangeAction(12, 3, 4);
+
         break;
     case 1:
+
         if (!CheckEpitaph())
             ChangeAction(4, 3, 4);
         else
             ChangeAction(13, 3, 4);
+
         break;
     case 14:
+
         ChangeAction(3, 3, 4);
         break;
     case 15:
+
         ChangeAction(5, 3, 4);
         break;
     case 16:
+
         ChangeAction(6, 3, 4);
         break;
     case 9:
     case 11:
     case 10:
+
+
+
+
+
         if (action == 9 || action == 10) {
 #pragma stale_hascall(1)
             targetChar = SelectTarget(*(&patTbl[index++]), 999999.0f);
@@ -681,20 +764,20 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
 
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
             targetChar = SelectTarget(3, 999999.0f);
+
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
+
                 ExecPattern(2, 30, 0, 0);
                 return _index;
             }
         }
-
         CalcTargetInfo();
+
         if (action == 10) {
             int s[3] = { 0x9D, 0x9E, 0xA0 };
-
             id = s[abs(ccRand() % 3)];
             target = targetChar;
-        }
-        else {
+        } else {
             id = patTbl[index++];
             if (action == 9)
                 target = targetChar;
@@ -702,10 +785,15 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
                 target = this;
         }
 
+
         ccItemSkillRequest(this, target, id, 0);
+
+
         ExecPattern(2, -2, 0, 0);
+
         break;
     default:
+
         index = ccBoss::ExecPatternIndex(patTbl, _index);
         break;
     }
@@ -1214,26 +1302,37 @@ static inline void ClearRandDrive(RANDDRIVEINFO* rd)
     rd->speed = 0.0f;
 }
 
+#line 1642
 void ccBoss01::OnThinkRandDrive()
 {
-    float next;
-    sceVu0FMATRIX mat;
-    sceVu0FVECTOR offset;
-
+    float next; sceVu0FMATRIX mat; sceVu0FVECTOR offset;
     if (centerDist > 1000.0f) {
         ClearVector(moveVector);
+
         ExecPattern(5, 0, 0, 0);
         return;
     }
 
     switch (actProccess) {
     case 0:
+
+
         moveSpd = 0.0f;
+
         actProccess++;
+
         ClearRandDrive(&m_rdInfo);
+
+
+
         next = ccGetDirc(centerPosP, posP);
         m_rdInfo.nextDirc = next;
         m_rdInfo.speed = 10.0f;
+
+
+
+
+
         ClearVector(offset);
         offset[0] = 250.0f;
         sceVu0UnitMatrix(mat);
@@ -1242,63 +1341,92 @@ void ccBoss01::OnThinkRandDrive()
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(m_rdInfo.tposP, posP, offset);
         ccTransPosP2W(m_rdInfo.tpos, m_rdInfo.tpos);
+
         break;
     case 1:
+
+
         switch (m_rdInfo.proccessCnt) {
         case 0:
-            if (actCount++ == 25) {
-                float d;
 
-                actCount = 0;
+
+
+
+
+            if (actCount++ == 25) {
+                float d; actCount = 0;
+
                 d = m_rdInfo.nextDirc;
                 d += 2.6179941f;
                 if (d > 3.1415927f) d -= 6.2831855f;
-
                 if (d < -3.1415927f) d += 6.2831855f;
 
                 m_rdInfo.nextDirc = d;
                 ++m_rdInfo.proccessCnt;
                 m_rdInfo.speed = 50.0f;
             }
+
             break;
         case 1:
         case 2:
         case 3:
-            if (actCount++ == 30) {
-                float d;
 
+
+
+
+            if (actCount++ == 30) { float d;
                 d = m_rdInfo.nextDirc;
                 d += 2.0943952f;
                 if (d > 3.1415927f) d -= 6.2831855f;
-
                 actCount = 0;
                 m_rdInfo.nextDirc = d;
                 ++m_rdInfo.proccessCnt;
             }
+
             break;
         case 4:
+
+
             ClearVector(moveVector);
             ++actProccess;
             return;
         }
 
+
+
+
         ClearVector(offset);
         offset[0] = m_rdInfo.speed;
+
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, -1.5707964f);
         sceVu0RotMatrixZ(mat, mat, m_rdInfo.nextDirc);
         sceVu0ApplyMatrix(moveVector, mat, offset);
+
+
+
         if ((m_rdInfo.afterImgCnt++ & 3) == 0) {
             EntryAfterImage(&m_eai);
+
+
+
+
             if (m_rdInfo.afterImgCnt == 3) {
                 ccSeOn3D(0xE5, pos);
             }
         }
+
         break;
     case 2: {
+
+
         unsigned int rnd = ccRand() & 0xFF;
 
         if (rnd > 0x7F) {
+
+
+
+
             if (rnd < 0xF0) {
                 SpdDown(0.0f, 5.0f);
                 ChangeAction(4, 3, 4);
@@ -1311,7 +1439,6 @@ void ccBoss01::OnThinkRandDrive()
                 actCount = 0;
             }
         }
-
         UnlockPlayer();
         if (bossCam) bossCam->lock = 0;
         break;

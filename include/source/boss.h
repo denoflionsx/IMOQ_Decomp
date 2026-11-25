@@ -239,7 +239,7 @@ typedef char check_size_ccBossParamData[sizeof(ccBossParamData) == 0x68 ? 1 : -1
 
 ccBossParamData* ccGetBossParam(int id);
 
-#line 329
+#line 326
 class ccBoss : public ccChar {
 public:
     /* 0xE0 */ ccBossParam param;

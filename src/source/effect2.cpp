@@ -3153,16 +3153,14 @@ ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
         effSummonRingElement(sp, dirc, 0xA2);
     }
 }
-#line 5323
+#line 5419
 
 ccFireSummonElement::~ccFireSummonElement()
 {
     for (int i = 0; i < m_elmNum; i++)
         delete m_elements[i].elm;
-
     if (m_elmNum == 1) delete m_elements;
-    else
-        delete[] m_elements;
+    else delete[] m_elements;
 }
 
 #line 5428

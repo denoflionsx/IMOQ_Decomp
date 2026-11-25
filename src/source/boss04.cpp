@@ -2297,28 +2297,31 @@ void ccBoss04::OnThinkDashCenter()
     }
 
 }
-#line 3247
+#line 3360
 
 void ccBoss04::OnThinkDead()
 {
     switch (actProccess) {
     case 0:
+
         moveSpd = 0.0f;
         ZERO_VECTOR(moveVector);
+
         ccDeleteCmnd(this);
 #pragma stale_hascall(0, 1)
         m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
+
         actProccess++;
+
         break;
     case 1:
+
         if (m_effDead && !m_effDead->m_bEnabled) {
             m_effDead = 0;
         }
-
         if (anmStatus && !m_effDead) {
             OnExit();
-        }
-        break;
+        } break;
     }
 }
 

@@ -672,13 +672,12 @@ static void ccThMenuDelete(void* m)
 
 static void ccThMenuDeleteInstant(void* m)
 {
-    ccMenuCtrl* mc;
-
-    mc = (ccMenuCtrl*)m;
+    ccMenuCtrl* mc; mc = (ccMenuCtrl*)m;
     if (mc->still) {
         mc->StillOff();
     }
 }
+#line 356
 
 static inline void SetChatTex(ccChatMsg* c, ccSprite* s)
 {
@@ -849,11 +848,16 @@ ccMenuCtrl::ccMenuCtrl()
     InitMenuList();
 }
 
+#line 592
 ccMenuCtrl::~ccMenuCtrl()
 {
+
     ccDamUprStr::ResetAll();
+
+
     delete ccMsg;
     delete ccChat;
+
     delete menuNoiz;
     delete menuMask;
     delete menuDrain;
@@ -865,7 +869,6 @@ ccMenuCtrl::~ccMenuCtrl()
     for (int i = 0; i < 3; i++) {
         delete menuFace[i];
     }
-
     delete menuFace[3];
     delete menuFade;
     delete flyFont;
@@ -873,7 +876,6 @@ ccMenuCtrl::~ccMenuCtrl()
     for (int i = 0; i < 8; i++) {
         delete settingKanji[i];
     }
-
     delete nameKanjiPr;
     delete nameKanji;
     delete menuKanjiPr;
@@ -11638,43 +11640,38 @@ static void ccThControllerMenu(ccTscb* tscb)
     tscb->param[0] = 0;
     for (;;) tscb->Breath(1);
 }
-#line 12106
+#line 12118
 
 void ccMenuCtrl::ControllerMenuDisp()
 {
     ccMenuList* ml = &menuList[menu];
-    int sn;
-    float x;
-    float y;
-    int i;
-
+    int sn; float x;
+    float y; int i;
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
 #pragma stale_hascall(1)
+
     x = 39.0f;
     y = 56.0f;
     menuWindow->SetPos(x, y);
     menuWindow->DispSquare(ml->x, ml->y, TitleOf(ml));
+
     menuKanji->SetClm(16, 0, 0, 1);
     y += 16.0f;
     for (i = 0; i < ml->y; i++) {
-        if (ml->select == i) {
-            sn = ml->select;
+        if (ml->select == i) { sn = ml->select;
             menuWindow->DispSelectCursol(x, y + i * 20, ml->x, sn, alpha, 3);
-        }
-
-        // ml->index is the current layout
+        } // ml->index is the current layout
         if (ml->index == i) {
             menuKanji->SetColor(6);
-        }
-        else {
+        } else {
             menuKanji->SetColor(7);
         }
-
         menuKanji->SetAlpha(kanjiAlpha);
         menuKanji->SetPos(14.0f + x, y + i * 20);
         menuKanji->MakePacket(i, 1);
     }
+
 
     x = 88.0f;
     y = 168.0f;
@@ -11686,51 +11683,87 @@ void ccMenuCtrl::ControllerMenuDisp()
     menuMask->SetPos(x, y);
     menuMask->MakePacket(0, 1);
 
+
+
     x = 320.0f;
     y = 128.0f;
+
     menuWindow->SetColor(0);
     menuWindow->SetAlpha(alpha);
+
     menuWindow->SetType(1);
     menuWindow->SetPos(x, y);
     menuWindow->DispSquare(9, 4, 0);
+
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
+
     settingKanji[0]->Extract(ctrlMenuStrBtn);
     settingKanji[0]->SetClm(16, 0, 0, 1);
     settingKanji[0]->SetColor(7);
     settingKanji[0]->SetAlpha(alpha);
+
     menuWindow->SetType(2);
+
+
     x += 6.0f;
     y += 16.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x11, 1);
     settingKanji[0]->SetPos(16.0f + x, y);
     settingKanji[0]->MakePacket(0, 1);
+
+
     y += 20.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x12, 1);
     settingKanji[0]->SetPos(16.0f + x, y);
     settingKanji[0]->MakePacket(1, 1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     y += 20.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x10, 1);
     settingKanji[0]->SetPos(16.0f + x, y);
     settingKanji[0]->MakePacket(3, 1);
+
+
     y += 20.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x13, 1);
     settingKanji[0]->SetPos(16.0f + x, y);
     settingKanji[0]->MakePacket(2, 1);
 
+
     x = 179.0f;
     y = 300.0f;
+
     menuWindow->SetColor(0);
     menuWindow->SetAlpha(alpha);
+
     menuWindow->SetType(1);
     menuWindow->SetPos(x, y);
     menuWindow->DispSquare(10, 2, 0);
+
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
+
+
     menuWindow->SetType(2);
     x += 8.0f;
     y += 13.0f;
@@ -11738,62 +11771,84 @@ void ccMenuCtrl::ControllerMenuDisp()
     menuWindow->MakePacket(8, 1);
     settingKanji[0]->SetPos(22.0f + x, y - 6.0f);
     settingKanji[0]->MakePacket(4, 1);
+
     menuWindow->SetTexPos(0x70, 0xEC, 1);
     menuWindow->SetTexelSize(39, 12);
     menuWindow->SetDrawSize(39.0f, 12.0f);
     menuWindow->SetPos(6.0f + x, 10.0f + y);
     menuWindow->MakePacket(0, 1);
+
+
     menuWindow->SetType(2);
     y += 27.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(9, 1);
     settingKanji[0]->SetPos(22.0f + x, y - 6.0f);
     settingKanji[0]->MakePacket(5, 1);
+
     menuWindow->SetTexPos(0x40, 0xEC, 1);
     menuWindow->SetTexelSize(48, 12);
     menuWindow->SetDrawSize(48.0f, 12.0f);
     menuWindow->SetPos(6.0f + x, 10.0f + y);
     menuWindow->MakePacket(0, 1);
 
+
     x = 39.0f;
     y = 300.0f;
+
     menuWindow->SetColor(0);
     menuWindow->SetAlpha(alpha);
+
     menuWindow->SetType(1);
     menuWindow->SetPos(x, y);
     menuWindow->DispSquare(8, 2, 0);
+
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
+
     settingKanji[1]->Extract(ctrlMenuStrMov);
     settingKanji[1]->SetClm(16, 0, 0, 1);
     settingKanji[1]->SetColor(7);
     settingKanji[1]->SetAlpha(alpha);
+
+
     menuWindow->SetType(3);
+
     x += 8.0f;
     y += 16.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0, 1);
+
     x += 24.0f;
     settingKanji[1]->SetPos(x, y);
     settingKanji[1]->MakePacket(0, 1);
+
     y += 20.0f;
     settingKanji[1]->SetPos(x, y);
     settingKanji[1]->MakePacket(1, 1);
+
+
 
     settingKanji[2]->Extract(ctrlMenuStrCam);
     settingKanji[2]->SetClm(16, 0, 0, 1);
     settingKanji[2]->SetColor(7);
     settingKanji[2]->SetAlpha(alpha);
+
     x = 347.0f;
     y = 300.0f;
+
     menuWindow->SetType(1);
     menuWindow->SetPos(x, y);
     menuWindow->DispSquare(7, 2, 0);
+
+
     menuWindow->SetType(3);
+
     x += 12.0f;
     y += 16.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(1, 1);
+
     x += 24.0f;
     switch (GetCamType(saveData)) {
     case 0:
@@ -11814,10 +11869,14 @@ void ccMenuCtrl::ControllerMenuDisp()
 
     x = 165.0f;
     y = 56.0f;
+
     menuWindow->SetType(1);
     menuWindow->SetPos(x, y);
     menuWindow->DispSquare(20, 2, 0);
+
     menuWindow->SetType(2);
+
+
     x += 14.0f;
     y += 16.0f;
     menuWindow->SetPos(x, y);
@@ -11834,6 +11893,7 @@ void ccMenuCtrl::ControllerMenuDisp()
         settingKanji[2]->MakePacket(4, 1);
         break;
     }
+
 
     y += 20.0f;
     menuWindow->SetPos(x, y);
@@ -11853,6 +11913,9 @@ void ccMenuCtrl::ControllerMenuDisp()
 
     x = 323.0f;
     y = 56.0f;
+
+
+
     y += 16.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x24, 1);
@@ -11869,6 +11932,7 @@ void ccMenuCtrl::ControllerMenuDisp()
         settingKanji[2]->MakePacket(0, 1);
         break;
     }
+
 
     y += 20.0f;
     menuWindow->SetPos(x, y);
@@ -11887,6 +11951,7 @@ void ccMenuCtrl::ControllerMenuDisp()
     }
 
     // Arrows mark the camera type's buttons; ctrl 0x40/0x20 flip them
+
     menuWindow->SetType(1);
     switch (saveData->camType) {
     case 0:
@@ -11898,6 +11963,7 @@ void ccMenuCtrl::ControllerMenuDisp()
         menuWindow->SetPos(165.0f, 76.0f);
         menuWindow->MakePacket(0x20, 1);
         menuWindow->OffCtrl(0x20);
+
         x = 355.0f;
         y = 60.0f;
         menuWindow->SetPos(x, y);
@@ -11915,6 +11981,7 @@ void ccMenuCtrl::ControllerMenuDisp()
         menuWindow->SetPos(165.0f, 72.0f);
         menuWindow->MakePacket(0xE, 1);
         menuWindow->OffCtrl(0x20);
+
         x = 355.0f;
         y = 56.0f;
         menuWindow->SetPos(x, y);
@@ -11932,6 +11999,7 @@ void ccMenuCtrl::ControllerMenuDisp()
         menuWindow->SetPos(345.0f, 306.0f);
         menuWindow->MakePacket(0x20, 1);
         menuWindow->OffCtrl(0x20);
+
         x = 375.0f;
         y = 290.0f;
         menuWindow->SetPos(x, y);
@@ -11949,6 +12017,7 @@ void ccMenuCtrl::ControllerMenuDisp()
         menuWindow->SetPos(345.0f, 302.0f);
         menuWindow->MakePacket(0xE, 1);
         menuWindow->OffCtrl(0x20);
+
         x = 375.0f;
         y = 286.0f;
         menuWindow->SetPos(x, y);
@@ -11959,6 +12028,7 @@ void ccMenuCtrl::ControllerMenuDisp()
         break;
     }
 }
+#line 12426
 
 void ccMenuCtrl::VibrationMenu()
 {
@@ -12009,43 +12079,37 @@ void ccMenuCtrl::VibrationMenu()
     }
 }
 
+#line 12559
 void ccMenuCtrl::VibrationMenuDisp()
-{
-    ccMenuList* ml;
-    int n0;
-    int n1;
-    int n2;
-    int i;
-
+{ ccMenuList* ml; int n0; int n1; int n2; int i;
     ml = &menuList[menu];
     n0 = 214;
     n1 = 264;
     n2 = ml->x;
 #pragma stale_hascall(1)
+
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
+
+
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
         if (ml->select == i) {
             menuWindow->DispSelectCursol(200.0f, i * 20 + n1, n2, ml->select, alpha, 3);
-        }
-
-        // Colour 6 marks the current setting
+        } // Colour 6 marks the current setting
         if (i == 0) {
             if (saveData->vibration) {
                 menuKanji->SetColor(6);
-            }
-            else {
+            } else {
                 menuKanji->SetColor(7);
             }
         }
         else if (!saveData->vibration) {
             menuKanji->SetColor(6);
-        }
-        else {
+        } else {
             menuKanji->SetColor(7);
-        }
 
+        }
         menuKanji->SetAlpha(kanjiAlpha);
         menuKanji->SetPos(n0, i * 20 + n1);
         menuKanji->MakePacket(i, 1);
@@ -12479,45 +12543,38 @@ void ccMenuCtrl::DataDrainDemoMenu()
         break;
     } }
 }
-#line 13024
+#line 13044
 
 void ccMenuCtrl::DataDrainDemoMenuDisp()
-{
-    ccMenuList* ml;
-    int n0;
-    int n1;
-    int n2;
-    int i;
-
+{ ccMenuList* ml; int n0; int n1; int n2; int i;
     ml = &menuList[menu];
     n0 = 214;
     n1 = 264;
     n2 = ml->x;
 #pragma stale_hascall(1)
+
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
+
+
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
         if (ml->select == i) {
             menuWindow->DispSelectCursol(200.0f, i * 20 + n1, n2, ml->select, alpha, 3);
-        }
-
-        // Colour 6 marks the current setting
+        } // Colour 6 marks the current setting
         if (i == 0) {
             if (saveData->drainDemo) {
                 menuKanji->SetColor(6);
-            }
-            else {
+            } else {
                 menuKanji->SetColor(7);
             }
         }
         else if (!saveData->drainDemo) {
             menuKanji->SetColor(6);
-        }
-        else {
+        } else {
             menuKanji->SetColor(7);
-        }
 
+        }
         menuKanji->SetAlpha(kanjiAlpha);
         menuKanji->SetPos(n0, i * 20 + n1);
         menuKanji->MakePacket(i, 1);
@@ -12567,43 +12624,37 @@ void ccMenuCtrl::VoiceMenu()
     }
 }
 
+#line 13133
 void ccMenuCtrl::VoiceMenuDisp()
-{
-    ccMenuList* ml;
-    int n0;
-    int n1;
-    int n2;
-    int i;
-
+{ ccMenuList* ml; int n0; int n1; int n2; int i;
     ml = &menuList[menu];
     n0 = 214;
     n1 = 264;
     n2 = ml->x;
 #pragma stale_hascall(1)
+
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
+
+
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
         if (ml->select == i) {
             menuWindow->DispSelectCursol(200.0f, i * 20 + n1, n2, ml->select, alpha, 3);
-        }
-
-        // Colour 6 marks the current setting
+        } // Colour 6 marks the current setting
         if (i == 0) {
             if (saveData->voice == 1) {
                 menuKanji->SetColor(6);
-            }
-            else {
+            } else {
                 menuKanji->SetColor(7);
             }
         }
         else if (!saveData->voice) {
             menuKanji->SetColor(6);
-        }
-        else {
+        } else {
             menuKanji->SetColor(7);
-        }
 
+        }
         menuKanji->SetAlpha(kanjiAlpha);
         menuKanji->SetPos(n0, i * 20 + n1);
         menuKanji->MakePacket(i, 1);
@@ -12653,43 +12704,37 @@ void ccMenuCtrl::StrwinMenu()
     }
 }
 
+#line 13219
 void ccMenuCtrl::StrwinMenuDisp()
-{
-    ccMenuList* ml;
-    int n0;
-    int n1;
-    int n2;
-    int i;
-
+{ ccMenuList* ml; int n0; int n1; int n2; int i;
     ml = &menuList[menu];
     n0 = 214;
     n1 = 264;
     n2 = ml->x;
 #pragma stale_hascall(1)
+
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
+
+
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
         if (ml->select == i) {
             menuWindow->DispSelectCursol(200.0f, i * 20 + n1, n2, ml->select, alpha, 3);
-        }
-
-        // Colour 6 marks the current setting
+        } // Colour 6 marks the current setting
         if (i == 0) {
             if (saveData->strWinMode) {
                 menuKanji->SetColor(6);
-            }
-            else {
+            } else {
                 menuKanji->SetColor(7);
             }
         }
         else if (!saveData->strWinMode) {
             menuKanji->SetColor(6);
-        }
-        else {
+        } else {
             menuKanji->SetColor(7);
-        }
 
+        }
         menuKanji->SetAlpha(kanjiAlpha);
         menuKanji->SetPos(n0, i * 20 + n1);
         menuKanji->MakePacket(i, 1);
@@ -21568,25 +21613,22 @@ void ccMenuCtrl::GtListMenu()
     }
 }
 
+#line 22588
 // Marks gates already opened
 void ccMenuCtrl::GtListMenuDisp()
-{
-    ccMenuList* ml;
-    char str[177];
-    short gateList[64];
-    int my;
-    int i;
-    int dy;
-    int y;
-    EVENTAREA_INFO* info;
-
+{ ccMenuList* ml; char str[177]; short gateList[64]; int my; int i; int dy; int y; EVENTAREA_INFO* info;
     if (exceptionDisp == 4) {
         GtNewMenuDisp();
         return;
     }
 
     ml = &menuList[menu];
+
+
+
+
     my = 0;
+
     for (i = 0; i < 64; i++) {
         if (GateRow(saveData->gateOrderList, game->server)[i] >= 0) {
             gateList[my] = GateRow(saveData->gateOrderList, game->server)[i];
@@ -21597,28 +21639,31 @@ void ccMenuCtrl::GtListMenuDisp()
     font->SetType(1);
     font->ctrl |= 0x10;
 #pragma stale_hascall(1)
+
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
-    }
-    else {
+    } else {
         menuWindow->DispSquare(ml->x, ml->y, "WORD");
     }
-
     for (i = 0; i < my; i++) {
         if (i >= ml->dy) {
             dy = i - ml->dy;
-            if (dy >= ml->y) {
-                break;
-            }
-
+            if (dy >= ml->y) { break; }
             y = dy * 20 + 112;
             if (ml->select == i) {
                 menuWindow->DispSelectCursol(39.0f, y, ml->x, ml->select, alpha, 3);
             }
-
             settingKanji[dy]->SetColor(7);
             settingKanji[dy]->SetAlpha(alpha);
+
+
+
+
+
+
+
+
             strcpy(str, " ");
             strcat(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
             info = worldman->GetEventAreaInfo(gateList[i]);
@@ -21629,10 +21674,12 @@ void ccMenuCtrl::GtListMenuDisp()
             strcat(str, " ");
             strcat(str, info->wordC);
             strcat(str, "                ");
+
             settingKanji[dy]->SetAlpha(alpha);
             settingKanji[dy]->SetPos(67.0f, y);
             settingKanji[dy]->Disp(str);
             settingKanjiSend[dy] = 0;
+
             if (GateMark(saveData, game->server, gateList[i])) {
                 menuWindow->SetType(1);
                 menuWindow->SetColor(7);
@@ -21641,8 +21688,12 @@ void ccMenuCtrl::GtListMenuDisp()
                 menuWindow->MakePacket(28, 1);
             }
         }
+
+
+
     }
 }
+#line 22442
 
 // Record = w0 * 1000000 + w1 * 1000 + w2
 void ccMenuCtrl::GtRecordMenu()
@@ -21845,30 +21896,25 @@ void ccMenuCtrl::GtRecordMenu()
     }
 }
 
+#line 22911
 void ccMenuCtrl::GtRecordMenuDisp()
-{
-    ccMenuList* ml;
-    char str[177];
-    int y;
-    int i;
-    int wi;
-    int dy;
-    WORDPARAM* wp;
-
+{ ccMenuList* ml; char str[177]; int y; int i; int wi; int dy; WORDPARAM* wp;
     if (exceptionDisp == 4) {
         GtNewMenuDisp();
         return;
     }
 
     ml = &menuList[menu];
+
+
     font->SetType(1);
     font->ctrl |= 0x10;
 #pragma stale_hascall(1)
+
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
-    }
-    else {
+    } else {
         menuWindow->DispSquare(ml->x, ml->y, "WORD");
     }
 
@@ -21878,16 +21924,21 @@ void ccMenuCtrl::GtRecordMenuDisp()
         if (wi >= 0) {
             if (y >= ml->dy) {
                 dy = y - ml->dy;
-                if (dy >= ml->y) {
-                    break;
-                }
-
+                if (dy >= ml->y) { break; }
                 if (ml->select == y) {
                     menuWindow->DispSelectCursol(39.0f, dy * 20 + 112, ml->x, ml->select, alpha, 3);
                 }
-
                 settingKanji[dy]->SetColor(7);
                 strcpy(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
+
+
+
+
+
+
+
+
+
                 strcat(str, " ");
                 wp = worldman->GetWordParamPtr(wi / 1000000);
                 ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
@@ -21897,16 +21948,20 @@ void ccMenuCtrl::GtRecordMenuDisp()
                 strcat(str, " ");
                 wp = worldman->GetWordParamPtr(wi % 1000);
                 ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+
                 settingKanji[dy]->SetAlpha(alpha);
                 settingKanji[dy]->SetPos(53.0f, dy * 20 + 112);
                 settingKanji[dy]->Disp(str);
                 settingKanjiSend[dy] = 0;
             }
 
+
+
             y++;
         }
     }
 }
+#line 22706
 
 // Travel to another root town
 void ccMenuCtrl::GtTownMenu()

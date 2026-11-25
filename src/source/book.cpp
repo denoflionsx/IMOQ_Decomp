@@ -2241,10 +2241,13 @@ void BOOK::CheckItemGet01()
     }
 }
 
+#line 3222
 void BOOK::PadControl01()
 {
+
     if (!wait) {
         if (!msgDispFlag) {
+
             if (ccSys->pad[0].push & 0x4000) {
                 if (!sel) {
                     keyWait = 2;
@@ -2257,8 +2260,7 @@ void BOOK::PadControl01()
                     ccSeOn(0x11);
                     sel--;
                 }
-            }
-        }
+            } }
     } else wait--;
 }
 

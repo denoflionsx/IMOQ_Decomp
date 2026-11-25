@@ -2243,23 +2243,32 @@ ccBossEffThunderbolt::ccBossEffThunderbolt(float* vec, int SetTime, int Ran, sho
     hoge = 0;
 }
 
-#line 3128
+#line 3169
 void ccBossEffThunderbolt::UnitPoint()
 {
-    int i;
-    float B;
+    int i; float B;
     sceVu0FMATRIX mat;
-
     B = BottomRange / 10;
+
     Spot = new sceVu0FVECTOR[Num];
+
+
     for (i = 0; i < Num; i++) {
         sceVu0UnitMatrix(mat);
         ClearVector(Spot[i]);
+
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+
         Spot[i][1] = BottomRange - ccRandF(B);
+
         sceVu0ApplyMatrix(Spot[i], mat, Spot[i]);
         sceVu0AddVector(Spot[i], CenterPos, Spot[i]);
+
+
     }
+
+
+
 }
 
 #line 3199
@@ -3756,15 +3765,13 @@ inline CINEMASKILLNAME_T* CinemaSkillName(int skillID)
     return name;
 }
 
+#line 4817
 void ccBossEffCinemaFade::CinemaOn(int skillID)
-{
-    CINEMASKILLNAME_T* c;
-
+{ CINEMASKILLNAME_T* c;
     c = CinemaSkillName(skillID);
     if (c) {
         SetupSkillName(c);
     }
-
     CineMode = 2;
 }
 

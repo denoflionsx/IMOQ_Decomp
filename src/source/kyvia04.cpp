@@ -206,21 +206,32 @@ static void ccThKyvia04Delete(void* bs)
     delete (ccBossKyvia04*)bs;
 }
 
+#line 168
 void ccThKyvia04(ccTscb* tscb)
-{
-    ccBossKyvia04* bs;
-
+{ ccBossKyvia04* bs;
     tscb->name = "Kyvia04";
+
+
+
     bs = new ccBossKyvia04(4);
+
     SetDeleteFunc(tscb, ccThKyvia04Delete, bs);
+
+
     tscb->param[1] = (spointer)bs;
     do {
+
+
         tscb->Breath(1);
+
         bs->Main();
+
     } while (!bs->CheckExit());
+
+
+
     tscb->param[0] = 1;
-    for (;;)
-        tscb->Breath(1);
+    for (;;) tscb->Breath(1);
 }
 
 #line 204

@@ -663,17 +663,19 @@ static int DroppedCount()
     return ccSys->count;
 }
 
+#line 531
 void MoveTexture(MOVETEX* tex, ccStream* ccs)
 {
     ccMaterial* mat;
 
     tex->u += tex->u_step;
     tex->v += tex->v_step;
-    if (tex->u > 1.0f) { tex->u = 0.0f; }
 
+    if (tex->u > 1.0f) { tex->u = 0.0f; }
     if (tex->v > 1.0f) { tex->v = 0.0f; }
 
     mat = (ccMaterial*)ccs->GetSubstAdrsF(tex->matname, 0);
+
     mat->u = Ftoi12(tex->u) - mat->chunk->cropU;
     mat->v = Ftoi12(tex->v) - mat->chunk->cropV;
 }
@@ -3727,6 +3729,8 @@ void WORLD_MAN::SetABC()
 {
     EVENTAREA_INFO* code;
 
+
+
     if (eventAreaNumber > 12) {
         code = ccGetEventAreaInfo(eventAreaNumber);
         if (code) {
@@ -3737,7 +3741,9 @@ void WORLD_MAN::SetABC()
         }
     }
 }
+#line 3714
 
+#line 3721
 void WORLD_MAN::SetEventData()
 {
     EDITDUNGEON* now;
@@ -3747,8 +3753,11 @@ void WORLD_MAN::SetEventData()
     int i;
 
     now = GetEditDungeonPtr(eventAreaNumber);
+
     if (now) {
+
         if (game->GetArea() == 2 && now) {
+
             roomdata = now->roomname;
             for (i = 0; i < now->roomnum; i++) {
                 if (roomdata[i].eventFlag) {
@@ -3776,7 +3785,6 @@ void WORLD_MAN::SetEventData()
                         dirc = -1.57079632679489661923f;
                         break;
                     }
-
                     eventMng->SetEventPos(now->gimname[i].floor, now->gimname[i].index, now->gimname[i].kind, dirc, dmy);
                     break;
                 case 3:

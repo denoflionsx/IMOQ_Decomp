@@ -409,18 +409,22 @@ void ccEnemyC::moveEC()
     }
 }
 
+#line 704
 void ccEnemyC::moveECS()
 {
     float ldirc;
 
     switch (actNum) {
     case 0:
+
         if (targetFlag) {
 #pragma stale_hascall(0, 0, 1, 1)
+
             actSlide(targetDirc, 0.03f, 0.0f, 0.06f, 0.0f);
         }
         break;
     case 2:
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
@@ -429,79 +433,137 @@ void ccEnemyC::moveECS()
         actSlide(targetDirc, 0.03f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
+
         if (targetFlag) {
 #pragma stale_hascall(0, 1)
+
+
             actSlide(targetDirc, 0.09f, maxSpd, 0.28f, 1.0f);
         }
         break;
     case 1:
+
+
+
+
         if (actCnt == 0) {
+
             ccSeOn3D(0xB3, pos);
         }
 
         actEscape(2, 1.8f);
+
+
+
+
         break;
     case 4:
+
+
+
+
+
         actSlide(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
+
+
+
+
+
         if (actCnt == 0) {
+
+
             ldirc = 1.5707964f;
             ldirc *= speed / maxSpd;
+
+
             optFlag0 = ccRand() & 1;
+
             if (targetFlag) {
                 if (optFlag0) {
                     driftAngle = targetDirc + ldirc;
-                }
-                else {
+                } else {
                     driftAngle = targetDirc - ldirc;
                 }
-            }
-            else {
+            } else {
                 if (optFlag0) {
                     driftAngle = dirc[2] + ldirc;
-                }
-                else {
+                } else {
                     driftAngle = dirc[2] - ldirc;
                 }
             }
 
             if (driftAngle > 3.1415927f) driftAngle -= 6.2831855f;
-
             if (driftAngle < -3.1415927f) driftAngle += 6.2831855f;
         }
 
+
+
+
+
         ldirc = driftAngle;
+
+
+
+
+
+
+
+
+
+
         actMove(dirc[2], 0.0f, ldirc, 0.1f, 0.0f, 0.1f, 0.0f);
+
+
+
         if (actCnt == 0) {
+
             ccSeOn3D(0xB3, pos);
         }
-
         if (!(actCnt & 7)) {
+
+
             ccSeOn3D(0x24, pos);
         }
+
 
         if (speed < 5.0f) {
             speed = 0.0f;
             actNum = 0;
             actCnt = 0;
         }
+
         break;
     case 6:
+
         if (targetFlag) {
+
+
+
+
             actSlide(targetDirc, 0.24f, 0.0f, 0.3f, 0.0f);
         }
+
         break;
     case 7:
+
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+
+
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
         break;
     }
+
+
 }
+#line 726
 
 static sceVu0FVECTOR wheelPos[4] = {
     { 200.0f, -300.0f, 0.0f, 1.0f },

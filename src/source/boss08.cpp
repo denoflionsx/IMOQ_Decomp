@@ -2192,6 +2192,7 @@ inline void ccBoss08Seed::OnExit()
     m_gpCharge = 0;
 }
 
+#line 2665
 void ccBoss08Seed::OnThinkCountDown()
 {
     ccBoss08* boss = (ccBoss08*)GetMaster();
@@ -2199,10 +2200,12 @@ void ccBoss08Seed::OnThinkCountDown()
     sceVu0FVECTOR offset;
     sceVu0IVECTOR fp;
 
+
     ZERO_VECTOR(offset);
     sceVu0CopyVector(p, pos);
     offset[2] += 100.0f;
     if (ccCalcTagPos(p, fp, offset)) {
+
         font->SetType(1);
         font->SetColor(7);
         font->SetPos(fp[0], fp[1]);
@@ -2210,28 +2213,35 @@ void ccBoss08Seed::OnThinkCountDown()
         font->MakeSignedNum(2, (slong)((m_expCount + 29) / 30.0f));
     }
 
+
+
     if (!boss->m_pauseCntDownFlag) {
+
+
+
         if (m_expCount-- <= 0) {
+
             Order(5);
             return;
         }
 
-        if (TimeUp(&m_blinkTime)) {
-            sceVu0FVECTOR p;
-            int blinkInterval;
 
+        if (TimeUp(&m_blinkTime)) {
+            sceVu0FVECTOR p; int blinkInterval;
             sceVu0CopyVector(p, pos);
             p[2] += 50.0f;
             EntryAfterImageAnm(anm, p, dirc, &m_eai);
-            blinkInterval = m_expCount * 30 / 150;
-            if (blinkInterval < 10) {
-                blinkInterval = 10;
-            }
 
+            blinkInterval = m_expCount * 30 / 150;
+
+
+            if (blinkInterval < 10) {
+                blinkInterval = 10; }
             m_blinkTime = blinkInterval;
         }
     }
 }
+#line 197
 
 void ccBoss08Seed::OnThinkFire()
 {
@@ -2270,25 +2280,29 @@ void ccBoss08Seed::OnThinkFire()
     }
 }
 
+#line 2756
 void ccBoss08Seed::OnThinkDead()
-{
-    float t;
-
+{ float t;
     switch (actProccess) {
     case 0:
         ccDeleteCmnd(this);
         OffBodyHit();
+
         actProccess++;
+
         break;
     case 1:
+
+
         t = GetTransparency();
+
         t -= 0.033333335f;
         if (t < 0.0f) {
             t = 0.0f;
             OnExit();
         }
-
         SetTransparencyOf(this, t);
         break;
     }
+
 }

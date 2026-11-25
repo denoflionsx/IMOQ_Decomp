@@ -1651,6 +1651,7 @@ inline void AddSceneLight(ccOmniLight* light)
     cc3d->lightGrp.AddGrp(light);
 }
 
+#line 3068
 void ccEnemyL::setLight()
 {
     sceVu0FVECTOR lvec;
@@ -1659,35 +1660,73 @@ void ccEnemyL::setLight()
     int i;
 
     lgtDeg += (ccRandS() & 0x7F) + 1110;
+
     for (i = 0; i < 2; i++) {
+
+
+
+
         sceVu0CopyVector(lvec, dirc);
         sceVu0UnitMatrix(lmat);
         sceVu0RotMatrix(lmat, lmat, lvec);
+
         ZERO_VECTOR(lvec);
         switch (i) {
         case 0:
+
             lvec[0] = 180.0f;
             break;
         case 1:
+
             lvec[0] = -180.0f;
             break;
         }
-
         sceVu0ApplyMatrix(lvec, lmat, lvec);
+
+
+
         sceVu0CopyVector(lpos, bobj0->lwMatrix[3]);
 #pragma stale_hascall(0, 0, 1)
+
+
         lpos[0] += ccRandF(30.0f, 10.0f);
         lpos[1] += ccRandF(30.0f, 10.0f);
         lpos[2] += ccRandF(10.0f, 5.0f);
+
         ccTransPosFW2LW(lpos, lpos);
         sceVu0AddVector(lpos, lpos, lvec);
         lpos[3] = 1.0f;
-        lgt[i]->SetTransMatrix(lpos);
-        lgt[i]->intensity = 0.5f * (1.0f + sinf(DEG2RAD(lgtDeg)));
-        SetLightRange(lgt[i], 1000.0f + 1000.0f * (1.0f + sinf(DEG2RAD(lgtDeg))));
-        AddSceneLight(lgt[i]);
-    }
 
+
+        lgt[i]->SetTransMatrix(lpos);
+
+
+
+        lgt[i]->intensity = 0.5f * (1.0f + sinf(DEG2RAD(lgtDeg)));
+
+
+
+
+
+
+
+
+
+
+        SetLightRange(lgt[i], 1000.0f + 1000.0f * (1.0f + sinf(DEG2RAD(lgtDeg))));
+
+
+
+
+
+
+        AddSceneLight(lgt[i]);
+
+
+
+
+
+    }
     lgtFlag = 1;
 }
 
