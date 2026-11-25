@@ -7354,8 +7354,8 @@ consecutive retail rows while preserving the original two float flags. All
 72 rows reproduce retail lines 2372–2514 byte for byte; every function attribute
 matches. Only `.debug`, `.rel.debug` and `.line` change in the raw object;
 type-order metrics and declaration mappings are unchanged.
-Replace the old comment anchor with 2370 and restore the following element
-helper's original comment line with a forward 2235 directive.
+Replace the old comment anchor with 2370; the following element helper
+uses its own 2515 comment anchor.
 
 `ccBoss08_b::OnThinkBodyPress` separates the fade's transparency load from
 its subtraction, recovering the row at `+0x954`. Short ring-angle corrections,
@@ -7461,6 +7461,16 @@ conversion and final position/direction copies unchanged. Only `.line`
 changes in the raw object; type-order metrics and declaration mappings are
 unchanged. Replace the old forward comment directive with 3094; root entry
 stays at 3138.
+
+`ccBoss08_b::_EntryElement` groups its ten locals across two rows, including
+the opening-brace row, without changing types, order or scope. Keep the
+existing unused `n` assignment for its record. With recorded gaps, all 32
+rows reproduce retail lines 2517–2566 byte for byte. Preserve the random
+angle call before the search, first-free selection, both matrix sequences,
+endpoint/vector conversions and element activation/reset order. Only `.line`
+changes in the raw object; type-order metrics and declaration mappings are
+unchanged. Replace the old comment directive with 2515; a forward 2282
+directive preserves the following draw helper's comment line.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while

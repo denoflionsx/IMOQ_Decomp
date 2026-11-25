@@ -1935,54 +1935,61 @@ void ccBoss08_b::OnThinkRandomDrive()
     ccSetDirc(&dirc[2], moveDirc, 0x100);
 }
 
-#line 2235
+#line 2515
 // Spawns one body element at a random angle from the target
 void ccBoss08_b::_EntryElement()
-{
-    sceVu0FVECTOR tposP;
-    sceVu0FVECTOR sp;
-    sceVu0FVECTOR ep;
-    sceVu0FVECTOR v;
-    int i;
-    int n;
-    BODYELEMENT_T* tbl;
-    sceVu0FVECTOR offset;
-    sceVu0FMATRIX mat;
-    float d;
-
+{ sceVu0FVECTOR tposP; sceVu0FVECTOR sp; sceVu0FVECTOR ep; sceVu0FVECTOR v;
+    int i; int n; BODYELEMENT_T* tbl; sceVu0FVECTOR offset; sceVu0FMATRIX mat; float d;
     n = 0; // UNUSED: for DWARF
     tbl = m_elementTbl;
+
+
     d = ccRandF(3.1415927f);
+
+
     ccTransPosW2P(tposP, targetPos);
+
     for (i = 0; i < 16; i++) {
         if (tbl->status == 0) {
             tbl->status = 1;
+
+
             ZERO_VECTOR(offset);
             sceVu0UnitMatrix(mat);
+
             offset[0] = 1000.0f;
             sceVu0RotMatrixZ(mat, mat, d);
             sceVu0ApplyMatrix(offset, mat, offset);
+
+
             sceVu0AddVector(sp, tposP, offset);
+
             sceVu0SubVector(ep, tposP, offset);
+
             ZERO_VECTOR(offset);
             sceVu0UnitMatrix(mat);
             offset[0] = 133.33333f;
             sceVu0RotMatrixZ(mat, mat, ccGetDirc(sp, ep));
             sceVu0RotMatrixZ(mat, mat, -1.5707964f);
             sceVu0ApplyMatrix(v, mat, offset);
+
+
             ccTransPosP2W(tbl->sp, sp);
             ccTransPosP2W(tbl->ep, ep);
             sceVu0CopyVector(tbl->pos, tbl->sp);
             sceVu0CopyVector(tbl->v, v);
             tbl->pos[2] += 100.0f;
+
             tbl->transparency = 0.0f;
             tbl->count = 0;
+
             break;
         }
         tbl++;
     }
 }
 
+#line 2282
 // Also advances them; returns whether any were drawn
 int ccBoss08_b::_DrawElement()
 {
