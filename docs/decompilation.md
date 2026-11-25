@@ -15919,10 +15919,15 @@ change.
 +0x15c), its own file-local `SetWaterTexDesc` (name ours; retail's row at +0x774
 covers the six format stores through +0x7ac), the VRAM position pair on one
 line (row +0x7b0 covering +0x7bc) and `texChunk = texc = new ccTexChunk(...)`
-(row +0x7c4 covering the `texChunk` store at +0x800). All 112 retail row
-addresses match. `ROOTTOWN01::~ROOTTOWN01` writes its water-animation deletion
-loop on one line, with no rows at the delete (+0x3c) or the loop end (+0x54).
-All five retail row addresses match; only line-table sections change.
+(row +0x7c4 covering the `texChunk` store at +0x800). The complete table now
+matches byte for byte, including all 111 real rows at lines 118–302 and its
+terminator. Grouped integer declarations, and the fog-color and texture locals
+sharing a row, retain declaration order while fitting both initialized vectors.
+The map-texture alternative cuddles its verified preceding brace. Allocation,
+water and lighting APIs, ownership, literal-state pragmas and loop bounds are
+preserved. `ROOTTOWN01::~ROOTTOWN01` retains its prior deletion-loop layout.
+All eight owned `town01.cpp` line tables and function attributes now match
+retail exactly, as do all 16 native functions. Only `.line` changes.
 
 `ROOTTOWN03::ROOTTOWN03` uses the same layout: two-line crisis-stream branches
 (rows at the test +0x168 and the arms +0x178 and +0x198, none at the `b` at

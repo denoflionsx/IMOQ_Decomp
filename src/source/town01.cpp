@@ -124,43 +124,56 @@ static inline void SetWaterTexDesc(ccTexChunkDesc& d)
     d.mipmap = 0;
 }
 
+#line 117
 ROOTTOWN01::ROOTTOWN01()
 {
-    int i;
-    int r;
-    int g;
-    int b;
+    int i, r, g, b;
     ccObj* obj;
     sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
+
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-    unsigned int fogcolor;
-    ccTexChunk* texc;
-
+    unsigned int fogcolor; ccTexChunk* texc;
     townCode = 0;
+
+
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
+
+
+
+
     mapw = 140;
     maph = 256;
     stepw = 1.55f;
     steph = 1.6f;
+
+
+
+
     if (saveData->crisis)
         ccs = ccStream::GetCCSAdrs("town01d");
     else
         ccs = ccStream::GetCCSAdrs("town01");
-
     wat1 = ccStream::GetCCSAdrs("wat1");
     r = 0x70;
     g = 0x48;
     b = 0x14;
+
+
+
+
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, fogcolor);
+
+
+
+
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 15; i++) {
         anmArray[i] = 0;
     }
@@ -168,16 +181,20 @@ ROOTTOWN01::ROOTTOWN01()
     for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
         modelArray[i] = new STATICMODEL(ccs, &RT_MODELTABLE00[i]);
     }
-
     for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
         anmArray[i] = new STATICOBJECT(ccs, &RT_OBJTABLE00[i]);
     }
 
+
+
+
     bg = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1bac1", 0));
     bg->SetFogSw(0);
+
     cbg[0] = 0;
     cbg[1] = 0;
     cbg[2] = 0;
+
     if (saveData->crisis) {
         cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_1", 0));
         cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_2", 0));
@@ -187,33 +204,51 @@ ROOTTOWN01::ROOTTOWN01()
         cbg[2]->SetFogSw(0);
     }
 
+
+
+
+
+
+
+
     waterAnm[0] = new ccAnm;
     waterAnm[0]->SetAnm((ccAnmChunk*)GetChunk(wat1, wateranmname[0]), 0);
     waterAnm[0]->SetFogSw(0);
     obj = (ccObj*)waterAnm[0]->GetSubstAdrsF("OBJ_wat00", 0);
     obj->Duplicate(0x2008);
+
     waterAnm[1] = new ccAnm;
     waterAnm[1]->SetAnm((ccAnmChunk*)GetChunk(wat1, wateranmname[0]), 0);
     waterAnm[1]->SetFogSw(0);
     obj = (ccObj*)waterAnm[1]->GetSubstAdrsF("OBJ_wat00", 0);
     obj->Duplicate(0x2000);
+
     waterAnm[2] = new ccAnm;
     waterAnm[2]->SetAnm((ccAnmChunk*)GetChunk(wat1, wateranmname[0]), 0);
     waterAnm[2]->SetFogSw(0);
     obj = (ccObj*)waterAnm[2]->GetSubstAdrsF("OBJ_wat00", 0);
     obj->Duplicate(0x2000);
+
     waterAnm[0]->SetMatrix_PosRotZYX(pos, rot);
     waterAnm[0]->AnimateForward();
     waterAnm[1]->SetMatrix_PosRotZYX(pos, rot);
     waterAnm[1]->AnimateForward();
     waterAnm[2]->SetMatrix_PosRotZYX(pos, rot);
     waterAnm[2]->AnimateForward();
+
+
+
     SetWaterTexDesc(desc);
     desc.pos[0].x = 0x380; desc.pos[0].y = 0;
     texChunk = texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
     obj = (ccObj*)GetSubst(waterAnm[0], watername[0]);
     ChangeTexOf(obj, texChunk, 0);
     waterObj[0] = obj;
+
+
+
+
+
     if (saveData->crisis) {
         map[0] = new ccMask(0x80, 0x20);
         map[0]->layer = worldman->mapLayer;
@@ -221,8 +256,7 @@ ROOTTOWN01::ROOTTOWN01()
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town01d", "TEX_sr1map1", 1);
-    }
-    else {
+    } else {
         map[0] = new ccMask(0x80, 0x20);
         map[0]->layer = worldman->mapLayer;
         map[0]->SetTex("town01", "TEX_sr1map1", 1);
@@ -234,14 +268,22 @@ ROOTTOWN01::ROOTTOWN01()
     map[2] = new ccMask(6, 6);
     map[2]->layer = worldman->mapLayer;
     map[2]->SetTex("xallow0", "TEX_xallow0", 1);
+
+
+
+
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
+
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr1town1a", 0), 0);
     GetSubst(lgtAnm, town00Light[0].lightName);
     lgtAnm->AnimateForward();
+
     lightNum = 0;
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
+
     for (i = 0; i < sizeof(town00Light) / sizeof(LIGHT_INFO); i++) {
         switch (town00Light[i].type) {
         case 0:
@@ -260,10 +302,14 @@ ROOTTOWN01::ROOTTOWN01()
         }
     }
 
+
+
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+
 }
 
 #line 305

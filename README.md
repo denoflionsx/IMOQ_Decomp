@@ -137,11 +137,11 @@ All four owned `gmidol.cpp` line tables and function attributes now match retail
 `ccChatMsg::Disp` reproduces all 37 retained real rows with no extras;
 one row within the party-member comparison remains missing.
 
-`ROOTTOWN01::DrawObj2`, `DrawBG` and `DrawMap` reproduce their complete retail
-line tables and function attributes. All 16 native functions in the unit remain exact.
+All eight owned `town01.cpp` line tables and function attributes now match
+retail exactly. All 16 native functions in the unit remain exact.
 
-All row addresses agree in 3,871 of 4,397 line tables. Of those, 2,954 also
-reproduce every column and the spacing between source lines, and 2,932 match
+All row addresses agree in 3,871 of 4,397 line tables. Of those, 2,955 also
+reproduce every column and the spacing between source lines, and 2,933 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:
