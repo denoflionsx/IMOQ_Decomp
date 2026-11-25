@@ -231,7 +231,112 @@ static inline int SysMsgSend(int name, int p, int sender, int receiver, int prio
 }
 
 #line 376
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", __ct__4ccAIFi);
+ccAI::ccAI(int spcID)
+{
+
+
+    manualSW = 0;
+    followSW = 0;
+    targetFlag = 0;
+    talkFlag = 0;
+    runFlag = 0;
+    battleFlag = 0;
+    remoteFlag = 0;
+    goBackFlag = 0;
+    inviteFlag = 0;
+    firstTime = 0;
+    selfFlag = 0;
+    chatCmdFlag = 0;
+
+    strategy = strategyCMD = partyStrategy;
+    skillMask = 0;
+    chatRequest = 0;
+
+    mode = 0;
+    modeOld = 0;
+    count = rand() >> 3;
+
+    bodyPtr = 0;
+    targetPtr = 0;
+    targetPtrCCmd = 0;
+    targetPtrAtkCmd = 0;
+
+    chatText[0] = 0;
+
+    remoteCmd = 0;
+    chatCmd = -1;
+    chatCmdNew = -1;
+    chatCmdSkill = 0;
+    arrivalChatCnt = -1;
+    chatRequest = 0;
+
+
+    chatCmdTime = 0;
+
+
+    atkDellay = 0;
+
+    actType = 95;
+
+    actTime = 0;
+    actStep = 0;
+    actCnt = 0;
+
+    atkMsgCnt = (rand() >> 3) & 7;
+    dmgMsgCnt = ~atkMsgCnt & 7;
+
+    actDummy = 0;
+
+    actSkill = 1;
+    maxDamage = 0;
+    maxDamageCmd = 0;
+
+    lastMarker = 0;
+    noMoveCnt = 0;
+    gDeg = 0;
+    gRotSp = 0x40;
+
+    attackCycle = 0;
+    atkTargetCnt = 0;
+    detourCnt = 0;
+
+    Imprint(spcID);
+
+    navi.finishFlag = 1;
+
+    sysMsg.id = -1;
+
+    // Greet on arrival; not on field re-entry or gate hack
+    switch (game->area) {
+
+
+    case 2:
+        if (worldman->GetFieldType() != 4 || game->dungeon) {
+            break;
+        }
+
+
+    case 1:
+        if (!game->areaPrev) {
+            if (ccCheckGtHack()) {
+                arrivalChatCnt = -1;
+            } else {
+                arrivalChatCnt = 150;
+            }
+        }
+        break;
+
+    case 0:
+        arrivalChatCnt = 150;
+        break;
+
+    default:
+        arrivalChatCnt = -1;
+        break;
+    }
+
+
+}
 
 void ccAI::Imprint(int spcID)
 {
@@ -1090,7 +1195,36 @@ void ccAI::SetTargetPosDirc(float* tp)
 }
 
 #line 3835
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Greeting__4ccAIFP6ccChari);
+void ccAI::Greeting(ccChar* target, int n)
+{
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR tp;
+
+    talkFlag = 1;
+
+
+    sceVu0CopyVector(ap, bodyPtr->posP);
+    sceVu0CopyVector(tp, target->posP);
+    sceVu0SubVector(ap, tp, ap);
+    gDeg = RAD2DEG(atan2f(ap[0], -ap[1]));
+
+    ((ccSpcChar*)bodyPtr)->moveFlag = 0;
+    ((ccSpcChar*)bodyPtr)->runFlag = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 void ccAI::ManualMode()
 {
@@ -1206,7 +1340,122 @@ void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
 }
 
 // Escapes: #0 player, #1 name (player if null), #a/#b args
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageModify__4ccAIFPcPcPcPc);
+void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
+{ int n; char* mp; char* np;
+    n = 0;
+
+
+
+    mp = message;
+    np = chatText;
+
+    while (*mp) {
+        if (*mp == '#') {
+
+
+            if (mp[1] == '0') {
+                strcpy(np, getPartyMenberChar(0)->base->name);
+                while (*np) {
+
+
+                    np++;
+                    n++;
+
+
+
+
+                }
+                mp += 2;
+
+
+            } else if (mp[1] == '1') {
+                if (name) strcpy(np, name); else {
+                    strcpy(np, getPartyMenberChar(0)->base->name);
+                } while (*np) {
+
+
+                    np++;
+                    n++;
+
+
+
+
+                }
+                mp += 2;
+
+
+            } else if (mp[1] == 'a') {
+                if (arg1) strcpy(np, arg1);
+                else {
+                    strcpy(np, " ");
+                }
+
+
+
+                while (*np) {
+
+
+                    np++;
+                    n++;
+
+
+
+
+                }
+                mp += 2;
+
+
+            } else if (mp[1] == 'b') {
+                if (arg2) strcpy(np, arg2);
+                else {
+                    strcpy(np, " ");
+                }
+
+
+
+                while (*np) {
+
+
+                    np++;
+                    n++;
+
+
+
+
+                }
+                mp += 2;
+            } else {
+                mp += 2;
+            }
+
+
+        }
+        else {
+
+            *np = *mp;
+            mp++;
+            np++;
+            n++;
+        }
+
+
+
+
+
+
+
+
+        if (n >= 79) {
+            break;
+        }
+
+
+
+
+    }
+
+    *np = 0;
+}
 
 void ccAI::ChatMessageSender()
 {
@@ -1251,7 +1500,39 @@ void ccAI::ChatMessageSender()
 
 // Thanks the caster, or remarks on a status
 #line 5720
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AffectMessages__4ccAIFiP6ccChari);
+void ccAI::AffectMessages(int words, ccChar* pp, int sid)
+{
+
+    switch (words) {
+
+
+    case 7:
+    case 8:
+    case 16:
+        ChatMessageThanksHeal(pp, sid);
+        break;
+
+
+    case 20:
+        ChatMessageThanksResurrect(pp);
+        break;
+
+
+    case 17:
+        ChatMessageThanksBuff(pp);
+        break;
+
+
+
+    case 18:
+        ChatMessageConditionModify(sid);
+        break;
+
+    case 13:
+        ChatMessageConditionModify(sid);
+        break;
+    }
+}
 
 // On fields, breaks off if too far from the leader
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AttackTarget__4ccAIFP6ccChar);
@@ -2355,7 +2636,38 @@ int ccAI::CheckConditionMinus(ccChar* p, int n)
 
 // Heading d; -999 means current facing
 #line 8506
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckFrontObstacle__4ccAIFf);
+int ccAI::CheckFrontObstacle(float d)
+{
+    float dd;
+    sceVu0FVECTOR sp;
+    sceVu0FVECTOR ep;
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    sceVu0CopyVector(sp, bp->pos);
+    if (d == -999.0f) {
+        sceVu0CopyVector(ep, bp->dirc);
+    }
+    else { ep[2] = d; }
+
+    sp[2] += 99.0f;
+
+
+    dd = 1.5f * bp->bodyHit.radius;
+
+
+
+
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+
+    if (-1.0f != dd) { return 1; }
+    return 0;
+}
 
 float CFOFP = 2.5f;
 
@@ -2735,7 +3047,89 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ReadSysMsg__4ccAIFv);
 
 // Drains the queue without acting
 #line 9558
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ReadSysMsg2__4ccAIFv);
+int ccAI::ReadSysMsg2()
+{
+    ccAISysMsg* m; int of;
+    int result;
+    ccChar* sp;
+    result = 0;
+    of = 0;
+    while (sysMsg.msgNum) {
+
+
+        m = &sysMsg.msgBuff[sysMsg.msgTop];
+
+
+
+
+
+        if (m->sender == sysMsg.id) { of = 1; }
+
+        sp = ccAISysMsgCheckEntryChar(m->sender);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        sysMsg.msgNum--;
+        if (sysMsg.msgTop == sysMsg.msgTail) {
+            if (++sysMsg.msgTail >= sysMsg.msgMax) { sysMsg.msgTail = 0; }
+        }
+
+        if (++sysMsg.msgTop >= sysMsg.msgMax) { sysMsg.msgTop = 0; }
+    }
+
+    if (spcBattleCondition == 5) {
+        if (battleFlag) {
+            battleFlag = 0;
+        }
+
+        maxDamage = 0;
+    }
+
+    return result;
+}
 
 #line 9637
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", __ct__10ccAISystemFv);
@@ -5290,7 +5684,21 @@ float ccAI::CheckEyeLineToTarget(ccChar* tp)
     return d;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", RecordDamage__4ccAIFi);
+// Keeps the largest hit taken, capped at half the body's maximum HP
+void ccAI::RecordDamage(int dmg)
+{
+    if (bodyPtr->GetMaxHP() / 2 < dmg) {
+        dmg = bodyPtr->GetMaxHP() / 2;
+    }
+
+    if (maxDamage < dmg) {
+        maxDamage = dmg;
+    }
+
+    if (maxDamageCmd < dmg) {
+        maxDamageCmd = dmg;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005C1AE0);
 
@@ -5298,7 +5706,15 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005C1CC0);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005C2060);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", InterruptTalk__4ccAIFv);
+void ccAI::InterruptTalk()
+{
+    talkFlag = 0;
+    actTime = 90;
+    if (actType != 101) {
+        actTypeOld = actType;
+        actType = 101;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005C2380);
 
