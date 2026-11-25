@@ -499,6 +499,13 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
     }
 }
 
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
+
+#line 1226
 // Returns 1 when a decelerating particle stops
 int ccParticleForceField::Calc(void* p)
 {
