@@ -10,6 +10,7 @@
 #include "source/ccSaveData.h"
 #include "source/common.h"
 #include "source/enemy.h"
+#include "source/enetable.h"
 #include "source/entctrl.h"
 #include "source/event.h"
 #include "source/gamectrl.h"
@@ -1440,7 +1441,221 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandFulfilCheck__4cc
 #line 4171
 
 // State machine; restores party strategy after battle
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommand__4ccAIFv);
+void ccAI::ChatCommand()
+{
+    if (!((ccSpcChar*)bodyPtr)->SpcListNum) {
+        if (strategy != 0) strategy = 0;
+    }
+
+
+    if (chatCmdFlag == 2) {
+
+
+        if (((ccSpcChar*)bodyPtr)->CheckAction(0)) {
+            chatCmdFlag = 1;
+        }
+
+
+    } else if (chatCmdFlag == -2) {
+
+
+        if (!goBackFlag || distPl <= 1750.0f) {
+
+            goBackFlag = 0;
+
+
+
+
+
+            if (ChatCommandFulfilCheck()) {
+
+
+                chatCmd = chatCmdNew;
+
+                chatCmdTime = 0;
+                chatCmdFlag = 2;
+                ChatMessageChatCmdAccept(chatCmd);
+                navi.finishFlag = 1;
+
+                switch (chatCmd) {
+                case 3:
+                case 9:
+
+                    if (game->area != 0) {
+
+
+                        goBackFlag = 1;
+                    }
+                    break;
+                case 12:
+                case 19:
+                    break;
+                case 11:
+                    targetPtrAtkCmd = targetPtrCCmd;
+
+                    if (((ccSpcParam*)bodyPtr->personality)->job == 5) {
+
+                        skillMask = 2;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+
+
+    if (chatCmd != -1) {
+        switch (chatCmd) {
+        case 11:
+            if (ccCheckTarget(targetPtrCCmd) == 0 || targetPtrCCmd->condition.dead || (game->area != 2 && distPl > 3500.0f)) {
+
+
+                goto clear;
+            }
+            break;
+        case 5: {
+
+
+            if (chatCmdSkill == bodyPtr->GetSkillID() && bodyPtr->targetChar == targetPtrCCmd) {
+                goto clear;
+            }
+
+
+
+            if (bodyPtr->GetCondition()->confusion || bodyPtr->GetCondition()->charm) {
+
+
+
+                goto clear;
+            }
+            break;
+        }
+        case 3:
+        case 9:
+            if (game->area == 0) {
+                if (chatCmdTime > 899) {
+                    goto clear; } }
+            else if (game->inBattle != 1) {
+                goto clear; }
+            break;
+        case 16:
+        case 18:
+            break;
+        case 13:
+        case 14:
+        case 17:
+        case 4:
+        case 2:
+        case 1:
+
+
+
+
+
+
+            if (game->inBattle == 1) {
+                break; }
+            if (strategy != 3) skillMask = 0;
+clear:
+
+            chatCmd = -1;
+            chatCmdFlag = 0;
+            break;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+        chatCmdTime++;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if (spcBattleCondition == 3) {
+
+
+
+
+
+        if (strategy == 3) {
+
+            skillMask = 0;
+            selfFlag = 0;
+        }
+
+
+        ChangeStrategyCMD(partyStrategy);
+
+
+        if (strategy == 3) {
+
+
+            skillMask = 4;
+            selfFlag = 1;
+
+        }
+        else {
+
+
+            skillMask &= ~3;
+            selfFlag = 0;
+        }
+
+
+        if (chatCmd != 16 && chatCmd != 18) {
+
+
+            chatCmd = -1;
+            chatCmdFlag = 0;
+        }
+
+
+
+
+    } else if (spcBattleCondition == 1) {
+
+
+        if (strategy == 3) {
+
+            skillMask = 4;
+            selfFlag = 1;
+        }
+    }
+
+
+
+    if (spcBattleCondition == 5) {
+        if (battleFlag) {
+            ChatMessageVictory();
+            battleFlag = 0;
+        }
+
+        maxDamage = 0;
+        maxDamageCmd = 0;
+    }
+
+
+
+}
 
 #line 4317
 
@@ -2815,7 +3030,109 @@ void ccAI::AffectMessages(int words, ccChar* pp, int sid)
 }
 
 // On fields, breaks off if too far from the leader
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AttackTarget__4ccAIFP6ccChar);
+void ccAI::AttackTarget(ccChar* target)
+{
+    ccSpcChar* bp;
+    ccCondition* cd;
+    sceVu0FVECTOR a;
+
+    bp = (ccSpcChar*)bodyPtr;
+    cd = bp->GetCondition();
+
+
+    if (!bp->condition.confusion && !bp->condition.charm) {
+
+
+        if (targetPtr && (TypeOf(targetPtr) & 0x0700000F)) {
+            targetFlag = 0;
+            if (bp->skillID == 1) StopNormalAttack();
+            return;
+        }
+    }
+
+    else if (bp->condition.charm) {
+
+
+        if (targetPtr && (TypeOf(targetPtr) & 0xE0)) {
+            targetFlag = 0;
+            if (bp->skillID == 1) StopNormalAttack();
+            return;
+        }
+    }
+
+
+
+    if (bp->partyFlag == 1 && !cd->charm && !cd->confusion) {
+
+
+        if (goBackFlag) {
+            return;
+        }
+        if (!CheckBossEntry(0) && game->area == 1 && distPl > 3500.0f) {
+
+
+            goBackFlag = 1;
+
+
+            DeleteDelay(0x10013, sysMsg.id, sysMsg.id);
+
+
+            SysMsgSendP(0x10013, -1, sysMsg.id, sysMsg.id, 0, 40, -1, bp);
+
+
+            followSW = 1;
+            targetFlag = 0;
+            targetPtr = 0;
+
+
+            if (bp->CheckAction(0)) bp->targetChar = 0;
+
+
+
+            return;
+        }
+    }
+
+
+    if (!bp->condition.confusion && !bp->condition.charm && strategy == 6 && DistanceToTarget(target) <= 1900.0f) {
+        if (!navi.finishFlag) navi.finishFlag = 1;
+
+        if (bp->moveFlag) SetBodyMoveRun(bp, 0);
+    } else if (navi.finishFlag) {
+        FollowTarget(target);
+    } else {
+        FollowBeacon();
+
+
+        if (DistanceToTarget(target) <= 150.0f) {
+            navi.finishFlag = 1;
+
+
+        } else if (count % 90 == 0) {
+
+
+            sceVu0CopyVector(a, target->pos);
+            if (CheckGoalBeaconPos(a)) {
+                navi.finishFlag = 1;
+            }
+        }
+    }
+
+
+
+
+    if (bp->base->type & 1) {
+
+
+        ((ccPlayer*)bodyPtr)->Attack(target, strategy);
+
+
+    } else if (bp->base->type & 4) {
+
+
+        ((ccFellow*)bodyPtr)->Attack(target, strategy);
+    }
+}
 
 #line 5854
 ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
@@ -6795,7 +7112,101 @@ void ccAI::ChatMessageDamage(int dmg)
 }
 
 // Every third hit dealt
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttack__4ccAIFP6ccCharii);
+void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
+{
+    ccSpcChar* bp;
+    int fatal;
+    int small;
+    int max; int def;
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (dmg < 0) {
+        return; }
+    if (++atkMsgCnt > 2) atkMsgCnt = 0;
+
+
+    if (bp->partyFlag == 1) {
+
+
+
+
+        if (dmg == 0) {
+            def = getExdefense(tp, sid);
+
+            if (def & 1) {
+                ChatMessagePhysicalTolerance();
+                return;
+            }
+
+            if (def & 2) {
+                ChatMessageMagicalTolerance();
+                return;
+            }
+
+            if (def && atkMsgCnt >= 0) {
+                ChatMessageAttributeGuard(ccSkillAttributeCheck(sid));
+
+                atkMsgCnt = -3;
+                return;
+            }
+        }
+        if (atkMsgCnt == 0) {
+
+
+
+            max = tp->maxHP;
+            fatal = max / 3;
+            small = max / 100;
+            if (small <= 0) small = 1;
+
+
+            if (dmg > fatal) {
+                if ((rand() >> 3) & 1) {
+                    ChatMessage(attackFatalHitMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                }
+
+
+
+
+
+            } else if (dmg < small && max > 30) {
+
+
+                if (tp->base->type & 0xC0) {
+
+
+                    if (!((rand() >> 3) & 3)) {
+                        ChatMessage(attackSmallHitMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                    }
+
+
+
+
+
+                }
+
+                else if ((rand() >> 3) & 1) {
+                    ChatMessage(attackSmallHitMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                }
+
+
+
+
+
+
+            }
+
+            else if ((rand() >> 3) & 1) {
+                ChatMessage(attackHitMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+            }
+        }
+    }
+
+
+
+
+}
 
 #line 12730
 void ccAI::ChatMessageEquipOK()
@@ -8352,7 +8763,106 @@ char* getAttributeStr(int atype, int sw)
     return result;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005C24B0);
+// Bits of the target's special defenses that hold against the skill (-1: normal attack)
+int getExdefense(ccChar* tp, int sid)
+{
+    int result;
+    int type;
+    int charType;
+    int exdef;
+    ccAttribute* tat;
+    ccAttribute* tatElm;
+    ccBattleAbility* tbtElm;
+    ccBattleAbility* tbt;
+
+    result = 0;
+    if (ccCheckTarget(tp) == 0) {
+        return 0;
+    }
+
+    charType = TypeOf(tp);
+    if (charType & 0x60) {
+        tbt = &((ccEnemyParam*)tp->personality)->real.battleAbility;
+        tbtElm = &ccGetEnemyParam(tp->base->id)->elm.battleAbility;
+        tat = &((ccEnemyParam*)tp->personality)->real.attribute;
+        tatElm = &ccGetEnemyParam(tp->base->id)->elm.attribute;
+        exdef = ccGetEnemyParam(tp->base->id)->Exdefense;
+    } else if (charType & 0x80) {
+        tbt = &((ccBossParam*)tp->personality)->real.battleAbility;
+        tbtElm = &ccGetBossParam(tp->base->id)->elm.battleAbility;
+        tat = &((ccBossParam*)tp->personality)->real.attribute;
+        tatElm = &ccGetBossParam(tp->base->id)->elm.attribute;
+        exdef = ccGetBossParam(tp->base->id)->Exdefense;
+    }
+    else {
+        return 0;
+    }
+
+    if (sid == -1) {
+        if ((exdef & 1) && tbt->pDef >= tbtElm->pDef) {
+            result |= 1;
+        }
+        if ((exdef & 2) && tbt->mDef >= tbtElm->mDef) {
+            result |= 2;
+        }
+        if ((exdef & 0x4) && tat->soil >= tatElm->soil) {
+            result |= 0x4;
+        }
+        if ((exdef & 0x8) && tat->water >= tatElm->water) {
+            result |= 0x8;
+        }
+        if ((exdef & 0x10) && tat->fire >= tatElm->fire) {
+            result |= 0x10;
+        }
+        if ((exdef & 0x20) && tat->wind >= tatElm->wind) {
+            result |= 0x20;
+        }
+        if ((exdef & 0x40) && tat->thunder >= tatElm->thunder) {
+            result |= 0x40;
+        }
+        if ((exdef & 0x80) && tat->dark >= tatElm->dark) {
+            result |= 0x80;
+        }
+    } else {
+        type = ccGetSkillParam(sid)->type;
+        if (!(type & 0x70000) && ccCheckTarget(tp) && (tp->base->type & 0xE0)) {
+            if ((exdef & 1) && (type & 1) && tbt->pDef >= tbtElm->pDef) {
+                result |= 1;
+            }
+            if ((exdef & 2) && (type & 2) && tbt->mDef >= tbtElm->mDef) {
+                result |= 2;
+            }
+
+            if (sid < 2) {
+                return result;
+            }
+            if (ccSkillAttributeCheck(sid) == -1) {
+                return result;
+            }
+
+            if ((exdef & 0x4) && (type & 0x4) && tat->soil >= tatElm->soil) {
+                result |= 0x4;
+            }
+            if ((exdef & 0x8) && (type & 0x8) && tat->water >= tatElm->water) {
+                result |= 0x8;
+            }
+            if ((exdef & 0x10) && (type & 0x10) && tat->fire >= tatElm->fire) {
+                result |= 0x10;
+            }
+            if ((exdef & 0x20) && (type & 0x20) && tat->wind >= tatElm->wind) {
+                result |= 0x20;
+            }
+            if ((exdef & 0x40) && (type & 0x40) && tat->thunder >= tatElm->thunder) {
+                result |= 0x40;
+            }
+            if ((exdef & 0x80) && (type & 0x80) && tat->dark >= tatElm->dark) {
+                result |= 0x80;
+            }
+        }
+    }
+
+    return result;
+}
 
 #line 15852
 

@@ -498,6 +498,7 @@ void ccThAISystem(void* data);
 void ccThAISystemDelete(void*);
 int itemHealPoint(int iid);
 char* getAttributeStr(int atype, int sw);
+int getExdefense(ccChar* tp, int sid);
 
 int ccAISysMsgDeleteDelay(unsigned int name, unsigned short receiver, unsigned short priority);
 
