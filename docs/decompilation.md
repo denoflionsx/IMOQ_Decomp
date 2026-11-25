@@ -7920,6 +7920,20 @@ stop-rate timing, full-stop fallback and completion status remain intact.
 All 24 native functions match, and only `.line` changes. The unit's only
 remaining table difference is the two late `StopChar` source coordinates.
 
+`ccBoss06::OnThinkMagic` keeps the direction clear and yaw write on one
+row and each wait-time assignment with its switch-arm break. This removes
+four extra rows. Grouped root locals preserve their types and declaration
+order; the last case falls through the switch end without a redundant break.
+All 45 real rows at lines 2321–2407, the complete line table and function
+attributes now match retail exactly. Target validation, stage effects,
+player locks, camera helper, skill table, wait times and state transitions
+remain intact. All 29 native functions match, and only `.line` changes.
+With the upstream source layouts integrated, all 29 owned `boss06.cpp`
+line tables and function attributes now match retail exactly. The combined
+line-layout work raises byte-exact tables to 3,754/4,397 and relative-source
+matches to 3,768/4,397; all other aggregate metrics are unchanged except
+the additional exact row-address table from `OnThinkMagic`.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -150,12 +150,15 @@ All 24 owned `stfroll.cpp` line tables have exact row addresses, and all functio
 attributes match. Twenty-three tables are byte-exact, including the controller constructor,
 `ChangePage`, `DrawBackShadow` and `ccThStaffRoll`.
 
-All row addresses agree in 3,875 of 4,397 line tables. Of those, 2,969 also
-reproduce every column and the spacing between source lines, and 2,947 match
+All 29 owned `boss06.cpp` line tables and function attributes match retail
+exactly. All 29 native functions remain exact.
+
+All row addresses agree in 3,876 of 4,397 line tables. Of those, 3,768 also
+reproduce every column and the spacing between source lines, and 3,754 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
-removed comments and code. The other 22 differ only in their absolute source lines:
-21 are member functions defined inside class bodies in headers, and one is
+removed comments and code. The other 14 differ only in their absolute source lines:
+13 are member functions defined inside class bodies in headers, and one is
 MSL's `vector::at`.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.

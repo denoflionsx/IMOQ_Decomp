@@ -1906,46 +1906,57 @@ void ccBoss06::OnThinkDataDrainAtk()
     }
 
 }
-#line 2257
 
+#line 2320
 void ccBoss06::OnThinkMagic()
 {
-    int cnt;
-    sceVu0FVECTOR vp;
-    sceVu0FVECTOR d;
-    sceVu0FVECTOR offset;
-    float height;
-
+    int cnt; sceVu0FVECTOR vp, d, offset; float height;
     cnt = actCount++;
+
     switch (actProccess) {
     case 0:
+
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
+
+
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
         LockPlayer(1);
         EraseCmndTarget();
+
+
+
+
         height = 200.0f;
+
         sceVu0CopyVector(vp, targetPos);
         vp[2] = height;
-        ClearVector(d);
-        d[2] = targetDirc;
+        ClearVector(d); d[2] = targetDirc;
+
         ClearVector(offset);
         offset[0] = 1000.0f;
+
+
         MagicCamera(vp, d, offset);
+
         actProccess++;
+
         break;
     case 1:
+
+
         if (cnt == 15) {
             int tbl[4] = { 0xE4, 0xDC, 0xCC, 0x104 };
 
             m_skillID = tbl[abs(ccSys->count % 4)];
             ccItemSkillRequest(this, targetChar, m_skillID, 1);
+
             actCount = 0;
             actProccess++;
         }
@@ -1953,36 +1964,35 @@ void ccBoss06::OnThinkMagic()
     case 2: {
         int wt;
 
+
         switch (m_skillID) {
         case 0xE4:
-            wt = 90;
-            break;
+            wt = 90; break;
         case 0xDC:
-            wt = 120;
-            break;
+            wt = 120; break;
         case 0xCC:
-            wt = 150;
-            break;
+            wt = 150; break;
         case 0x104:
-            wt = 120;
-            break;
+            wt = 120; break;
         }
-
         if (cnt == wt) {
             EndStageEffect(m_stageEff, 0x64000000, 15);
             actCount = 0;
             actProccess++;
         }
+
         break;
     }
     case 3:
+
         if (cnt == 15) {
             EntryCmndTarget();
+
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             UnlockPlayer();
             changeCamera(2);
+
             ChangeNextPattern();
         }
-        break;
     }
 }
