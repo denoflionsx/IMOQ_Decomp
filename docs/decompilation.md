@@ -7838,7 +7838,7 @@ The nineteen embedded line constructors, layer/frame APIs, line stride and
 positions, page counting, sampler and mask allocations, initial status/page,
 exit flag and integer timing calculations remain intact. All 24 owned
 `stfroll.cpp` tables now have exact row addresses and function attributes;
-20 tables are byte-exact. All 24 native functions match. Raw changes are
+21 tables are byte-exact. All 24 native functions match. Raw changes are
 confined to `.debug`, `.rel.debug` and `.line`. Type-entry and full-definition
 order subsequences each gain one match while their exact-position counts each
 lose one; all variable-owned and reference metrics remain unchanged.
@@ -7894,6 +7894,14 @@ attributes match retail exactly. Both nineteen-line draw loops, background
 sprite APIs, status change and float fade/clamp calculations remain intact.
 The following `_End` keeps its prior source anchor. All 24 native functions
 match, and only `.line` changes.
+
+`ccThStaffRollLine::Build` groups its recorded locals in declaration order
+and restores the statement gaps. All 32 real rows at lines 1431–1505,
+the complete line table and function attributes now match retail exactly.
+The 46-byte conversion buffer, 44-character translation, centered/right/left
+alignment cases, 42-column clipping, linked-node positions and final
+stop-string copy remain intact. All 24 native functions match; only `.line`
+changes.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
@@ -8189,7 +8197,7 @@ guard. All 14 real rows at lines 1357–1383, the complete line table and
 function attributes now match retail exactly. The 0x210-byte allocation,
 both embedded kanji constructions, layer setters, character type 3 and
 list ordering remain intact. All 24 native functions match; only `.line`
-changes. Twenty of the unit's 24 owned tables are now byte-exact.
+changes. Twenty-one of the unit's 24 owned tables are now byte-exact.
 
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain

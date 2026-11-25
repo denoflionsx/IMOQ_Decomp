@@ -1169,33 +1169,43 @@ void ccThStaffRollLine::StopChar(int n)
     }
 }
 
-#line 1433
+#line 1430
 void ccThStaffRollLine::Build()
 {
-    char* buffer;
-    LINKELEMENT_T* link;
-    ccSRData* data;
-    int len;
-    int x;
-    int bytes;
-    int index;
-    char tmpBuffer[46];
-
+    char* buffer; LINKELEMENT_T* link; ccSRData* data; int len, x, bytes, index; char tmpBuffer[46];
     buffer = StrBuild();
     link = LinkRoot();
+
+
+
+
+
+
+
+
     memset(buffer, 0, 45);
-
     if (!link) { return; }
-
     {
         while (link) {
+
+
             memset(tmpBuffer, 0, 46);
+
             data = link->data;
+
             index = data->x;
+
+
             ccTransCode2Name((unsigned char*)tmpBuffer, (unsigned char*)data->str, 44);
             tmpBuffer[44] = 0;
             memset(link->convertBuffer, 0, 45);
+
+
+
+
             len = strlen(tmpBuffer);
+
+
             if (index == -1)
                 index = (41 - len) / 2;
             else if (index == -2)
@@ -1204,23 +1214,37 @@ void ccThStaffRollLine::Build()
                 index = 1;
             else if (index >= 42)
                 goto skip;
-
             bytes = len;
             if (index + bytes > 42) {
                 bytes = 42 - index;
             }
 
+
+
+
+
+
+
             memcpy(buffer + index, tmpBuffer, bytes);
+
+
             memcpy(link->convertBuffer, tmpBuffer, bytes);
+
         skip:
             x = index * 12; link->x = x;
             link->y = m_y;
+
+
             link = link->Next();
         }
 
         buffer[44] = 0;
+
+
         memcpy(m_strStop, buffer, 45);
     }
+
+
 }
 
 #line 1536
