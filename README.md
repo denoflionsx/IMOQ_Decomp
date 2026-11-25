@@ -124,6 +124,9 @@ book displays.
 `AIRSHIP::AIRSHIP` reproduces the source coordinates of all 26 retained real rows;
 one row between its fourth marker lookup and vector copy remains missing.
 
+`ccGimSymbol::setFire` reproduces all 21 retained real rows with no extra rows;
+one inner-loop exit row remains missing.
+
 All row addresses agree in 3,869 of 4,397 line tables. Of those, 2,949 also
 reproduce every column and the spacing between source lines, and 2,927 match
 byte for byte. Bare `#line` directives between functions put those functions at

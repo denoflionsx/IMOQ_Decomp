@@ -7697,6 +7697,17 @@ its expression or inventing another local. The following `Move` keeps its prior
 source coordinates. The raw object changes only `.line`; function attributes
 and native code remain exact. This is a partial line-layout recovery.
 
+`ccGimSymbol::setFire` groups its ordered zero stores on retail line 554,
+without chaining assignments across integer and floating-point fields: that
+chain changes native code. The outer loop keeps initialization in its `for`
+header and increments `j` explicitly after the inner scan, separating its
+increment and test rows. All 21 retained real rows now reproduce retail lines
+544–594, and seven extra initialization rows disappear. The inner-loop exit
+row at +0x16c (line 591) remains missing; an empty statement does not emit it.
+The local names, types, order and scopes, first-free-slot selection, random
+placement and vector APIs are preserved. Raw changes are confined to `.line`,
+with exact native code and function attributes. This remains a partial recovery.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

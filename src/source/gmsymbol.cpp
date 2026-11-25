@@ -431,40 +431,57 @@ void ccGimSymbol::deleteFire()
     fireFlag = 0;
 }
 
+#line 543
 void ccGimSymbol::setFire(int ftype, int fnum)
 {
     ccSymFire* fr;
-    int i;
-    int j;
-    sceVu0FMATRIX lmat;
-    sceVu0FVECTOR lvec;
-    sceVu0FVECTOR lpos;
+    int i, j;
+    sceVu0FMATRIX lmat; sceVu0FVECTOR lvec, lpos;
+    for (j = 0; j < fnum;) {
 
-    for (j = 0; j < fnum; j++) {
         for (i = 0; i < 40; i++) {
             fr = &symFire[i];
             if (fr->status == 0) {
-                fr->actNum = 0;
-                fr->actCnt = 0;
-                fr->speed = 0.0f;
-                fr->radCnt = 0.0f;
-                fr->anmFlag = 0;
-                fr->effAnmPat = 0;
-                ZERO_VECTOR(fr->eff->pos);
-                fr->eff->color = 0;
+
+                fr->actNum = 0; fr->actCnt = 0; fr->speed = 0.0f; fr->radCnt = 0.0f; fr->anmFlag = 0; fr->effAnmPat = 0; ZERO_VECTOR(fr->eff->pos); fr->eff->color = 0;
                 fr->status = ftype;
+
+
+
+
+
+
+
+
                 sceVu0CopyVector(lpos, effPos);
+
+
                 sceVu0UnitMatrix(lmat);
+
+
                 sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
+
                 ZERO_VECTOR(lvec);
+
+
                 lvec[0] += ccRandF(10.0f);
+
                 sceVu0ApplyMatrix(lvec, lmat, lvec);
                 sceVu0AddVector(lpos, lpos, lvec);
+
+
                 lpos[2] += ccRandF(10.0f);
+
+
                 sceVu0CopyVector(fr->eff->pos, lpos);
+
+
                 break;
             }
+
         }
+
+        j++;
     }
 }
 
