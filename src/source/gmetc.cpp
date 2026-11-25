@@ -701,6 +701,7 @@ unsigned char ccGimEtc::ctrlFountain()
             bounceCnt = 0;
 
             ccSetDist(&scale0[0], 0.0f, 0.12f);
+#pragma stale_hascall(0, 0, 1)
             ccSetDist(&scale0[1], 0.0f, 0.12f);
             ccSetDist(&scale0[2], 0.0f, 0.12f);
         }
