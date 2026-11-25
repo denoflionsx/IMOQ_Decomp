@@ -36,6 +36,7 @@
 #include "source/vector.h"
 #include "source/personal.h"
 #include "source/menumsg.h"
+#include "include_asm.h"
 
 inline void StopLattice(ccLattice* l)
 {
@@ -533,10 +534,10 @@ int ccSpcChar::CheckAction(int actType)
     switch (actType) {
     case 0:
 
-        if (!skillStatus) {
-            if (actNum < 7) {
-                return 1;
-            }
+
+        if (skillID <= 1 || !skillStatus) {
+
+            if (actNum < 7) return 1;
         }
         break;
     case 3:
@@ -1477,62 +1478,39 @@ inline void ResetArmsEffect(ccSpcChar* sp)
     }
 }
 
-void ccSPC::Wakeup()
+void ccSPC::Sleep(int playerOnly)
 {
     int i;
+    int num;
     int spcID;
-    ccSpcChar* sp;
+    ccSpcChar* pc;
 
-    for (i = 0; i < 5; i++) {
+    if (playerOnly == 0) {
+        num = 5;
+    }
+    else {
+        num = 1;
+    }
+
+    for (i = 0; i < num; i++) {
         spcID = registry[i].id;
         if (spcID != -1) {
-            sp = registry[i].charPtr;
-
-            if (sp->partyFlag == 1) {
-                sp->skillID = 0;
-                sp->skillStatus = 0;
-
-                sp->actNum = 0;
-                sp->actNumOld = -1;
-                sp->armsEffectSW = 0;
-                sp->restraintSW = 0;
-                sp->trajectorySW = 0;
-                sp->pauseSW = 0;
-
-                sp->moveFlag = 0;
-                sp->stopFlag = 1;
-                sp->runFlag = 0;
-
-                sp->ConditionAdjustment();
-
-                ResetArmsEffect(sp);
-
-                ccEntryCmnd(sp);
-
-                ccWakeThread(sp->tptr);
+            pc = registry[i].charPtr;
+            if (pc->partyFlag == 1) {
+                pc->moveFlag = 0;
+                pc->stopFlag = 1;
+                pc->runFlag = 0;
+                ccDeleteCmnd(pc);
+                ccSleepThread(pc->tptr);
             }
         }
     }
-
-    ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
 }
 
-void ccSPC::Sleep()
-{
-    int i;
-    ccSpcChar* pc;
+#line 2806
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Wakeup__5ccSPCFi);
+#line 2848
 
-    for (i = 0; i < 5; i++) {
-        if (registry[i].id != -1) {
-            pc = registry[i].charPtr;
-            pc->moveFlag = 0;
-            pc->stopFlag = 1;
-            pc->runFlag = 0;
-            ccDeleteCmnd(pc);
-            ccSleepThread(pc->tptr);
-        }
-    }
-}
 
 inline int InBattle()
 {
@@ -1623,14 +1601,18 @@ void rebootSpcManager()
     spcMotherFlag = 0;
 }
 
-void ccSpcSleep()
+#line 3289
+void ccSpcSleep(int playerOnly)
 {
-    ccSpcManager.Sleep();
+
+    ccSpcManager.Sleep(playerOnly);
 }
 
-void ccSpcWakeup()
+#line 3296
+void ccSpcWakeup(int playerOnly)
 {
-    ccSpcManager.Wakeup();
+
+    ccSpcManager.Wakeup(playerOnly);
 }
 
 void ccSpcConditionEffectON()
@@ -1867,6 +1849,30 @@ void ccAddRequestFileListSpc()
 
                 gateHackingOutID = 18;
                 break;
+            case 0x64:
+                gateHackingOutID = 19;
+                break;
+            case 0x65:
+                gateHackingOutID = 20;
+                break;
+            case 0x66:
+                gateHackingOutID = 21;
+                break;
+            case 0x67:
+                gateHackingOutID = 22;
+                break;
+            case 0x68:
+                gateHackingOutID = 23;
+                break;
+            case 0x69:
+                gateHackingOutID = 24;
+                break;
+            case 0x6A:
+                gateHackingOutID = 25;
+                break;
+            case 0x6C:
+                gateHackingOutID = 26;
+                break;
             default:
 
                 gateHackingOutID = -1;
@@ -1935,11 +1941,19 @@ void ccSpcCheckLevelUp()
     if (game->area == 0) {
         return;
     }
-    for (n = 1; n < 18; n++) {
+    for (n = 1; n < 21; n++) {
+
+
         if (saveData->IsPartyMember(n)) {
             if (CheckPartyMemberExp(saveData, n)) {
                 if (checkPartyMenberNum(n) == -1) {
-                    p = &saveData->spcParam[n];
+
+
+
+
+
+
+                    p = saveData->GetSpcParam(n);
                     tbl = &LevelUpParamTbl[p->base.id];
                     elm = &p->elm;
 

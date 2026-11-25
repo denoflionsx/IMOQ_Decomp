@@ -150,8 +150,8 @@ public:
     void SetParty();
     void Reboot();
     void DeleteNoPartyMember();
-    void Wakeup();
-    void Sleep();
+    void Wakeup(int playerOnly);
+    void Sleep(int playerOnly);
     ccSpcChar* GetCharPtr(int n)
     {
         return registry[n].charPtr;
