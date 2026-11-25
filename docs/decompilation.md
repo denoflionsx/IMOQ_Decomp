@@ -6213,6 +6213,21 @@ all fourteen native functions and all function attributes are exact, and all
 five image hashes pass. Type-entry and full-definition original-position
 counts each increase by one, as does the variable-owned type subsequence.
 
+`ccSprite::MakePacketStr` tests `flipFlag` and `fontTex` in separate short
+returns, restoring the font-texture row at `+0x3c`. The explicit layer read,
+null test and active-layer fallback restore rows at `+0x50` and `+0x58`, as in
+its matched `SendPacket` sibling. Keep the independent layer lookup inside
+`PacketTop`, scratch allocation and restoration, both string terminators,
+newline handling, shadow pass and both packet layouts. Short exit/continue
+guards, verified joined `else` clauses and recorded gaps reproduce all 328
+source rows at lines 321–797. Direct early returns remove the shared return
+label without changing native code. All fourteen sprite line tables, native
+functions and function attributes are now exact, and all five image hashes
+pass. Regenerating private-name positions leaves every nondebug section and
+the raw symbol table exact. Type-entry and full-definition subsequences each
+increase by one, while each original-position count decreases by one; all
+other aggregate debug metrics remain unchanged.
+
 `MailList_control::TempResDataDel` keeps each array deletion, pointer reset
 and `flg = 1` on the guard line. Separate actions add six source rows. The
 short guards and recorded gaps reproduce the complete five-row table at

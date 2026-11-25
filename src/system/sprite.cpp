@@ -2,7 +2,7 @@
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
 #pragma name_counter 900000
 #pragma name_counter 689 after 30
-#pragma name_counter 1089 after 273
+#pragma name_counter 1089 after 271
 #line 2
 #include "libvu0.h"
 #include "system/fade.h"
@@ -334,6 +334,7 @@ struct S {
 };
 typedef char check_size_S[sizeof(S) == 0x230 ? 1 : -1];
 
+#line 320
 void ccSprite::MakePacketStr(char* str, int t)
 {
     ccLayer* l;
@@ -343,17 +344,34 @@ void ccSprite::MakePacketStr(char* str, int t)
     int nl;
     int i;
 
-    if (flipFlag || !fontTex) {
-        goto ret;
+
+
+
+
+
+
+
+
+
+
+
+
+    if (flipFlag) return;
+    if (!fontTex) return;
+
+    l = layer;
+    if (!l) {
+        l = ccLayer::GetActive();
     }
 
-    l = LayerOf(this);
+
     p = PacketTop(this, LayerOf(this));
-    if (!p) {
-        goto ret;
-    }
+    if (!p) return;
+
 
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     if (ctrl & 1) {
         s->tex.ul128 = 0;
         s->tex.ul64[0] = *(ulong*)&tex0;
@@ -365,61 +383,74 @@ void ccSprite::MakePacketStr(char* str, int t)
         s->wi = wi;
     }
 
+
+
     if (ctrl & 2) {
         sceVu0UnitMatrix(s->m);
         sceVu0RotMatrixZ(s->m, s->m, -rot);
+
         s->nxv[0] = sx;
         s->nxv[1] = 0.0f;
         s->nxv[2] = 0.0f;
         s->nxv[3] = 1.0f;
         sceVu0ApplyMatrix(s->nxv, s->m, s->nxv);
+
         s->nyv[0] = 0.0f;
         s->nyv[1] = sy;
         s->nyv[2] = 0.0f;
         s->nyv[3] = 1.0f;
         sceVu0ApplyMatrix(s->nyv, s->m, s->nyv);
+
         s->dv[0] = cx;
         s->dv[1] = cy;
         s->dv[2] = 0.0f;
         s->dv[3] = 1.0f;
         sceVu0ApplyMatrix(s->dv, s->m, s->dv);
+
         s->dv[0] += dx;
         s->dv[1] += dy;
         s->dv[2] = 0.0f;
         s->dv[3] = 1.0f;
+
         s->bvf[0][0] = s->dv[0];
         s->bvf[0][1] = s->dv[1];
         s->bvf[1][0] = dx;
         s->bvf[1][1] = dy;
-    }
-    else {
+    } else {
         s->dv[0] = dx + cx;
         s->dv[1] = dy + cy;
         s->dv[2] = 0.0f;
         s->dv[3] = 1.0f;
         l->view->ApplyLayerScreenMatrix(s->dvi, s->dv);
+
         s->sv[0] = sx * l->view->layer_screen[0][0];
         s->sv[1] = sy * l->view->layer_screen[1][1];
         s->sv[2] = 0.0f;
         s->sv[3] = 1.0f;
         sceVu0FTOI0Vector(s->svi, s->sv);
+
         s->bvi = s->dvi[0];
         s->bvf[1][0] = dx;
     }
+
+
 
     a = (color[0][1] >> 32) & 0xFF;
     a = (ulong)((float)a * transp);
     s->trgba01.ul64[0] = color[0][0];
     s->trgba01.ul64[1] = (color[0][1] & 0xFF) | (a << 32);
+
     if (ctrl & 4) {
         a = (color[1][1] >> 32) & 0xFF;
         a = (ulong)((float)a * transp);
         s->trgba02.ul64[0] = color[1][0];
         s->trgba02.ul64[1] = (color[1][1] & 0xFF) | (a << 32);
+
         a = (color[2][1] >> 32) & 0xFF;
         a = (ulong)((float)a * transp);
         s->trgba03.ul64[0] = color[2][0];
         s->trgba03.ul64[1] = (color[2][1] & 0xFF) | (a << 32);
+
         a = (color[3][1] >> 32) & 0xFF;
         a = (ulong)((float)a * transp);
         s->trgba04.ul64[0] = color[3][0];
@@ -427,50 +458,45 @@ void ccSprite::MakePacketStr(char* str, int t)
     }
 
     if (ctrl & 0x10) {
+
         a = (color[0][1] >> 32) & 0xFF;
         a = (ulong)((float)a * transp);
         s->srgba01.ul64[0] = 0x10 | ((ulong)0x10 << 32);
         s->srgba01.ul64[1] = 0x10 | (a << 32);
+
         if (ctrl & 4) {
             a = (color[1][1] >> 32) & 0xFF;
             a = (ulong)((float)a * transp);
             s->srgba02.ul64[0] = 0x10 | ((ulong)0x10 << 32);
             s->srgba02.ul64[1] = 0x10 | (a << 32);
+
             a = (color[2][1] >> 32) & 0xFF;
             a = (ulong)((float)a * transp);
             s->srgba03.ul64[0] = 0x10 | ((ulong)0x10 << 32);
             s->srgba03.ul64[1] = 0x10 | (a << 32);
+
             a = (color[3][1] >> 32) & 0xFF;
             a = (ulong)((float)a * transp);
             s->srgba04.ul64[0] = 0x10 | ((ulong)0x10 << 32);
             s->srgba04.ul64[1] = 0x10 | (a << 32);
         }
     }
-
     while (1) {
+
+
         s->cdi = *str; str++;
         s->cdi &= 0xFF;
+
         nl = 0;
         if (!t) {
-            if (s->cdi == 0) {
-                break;
-            }
-
+            if (s->cdi == 0) break;
             if (s->cdi == 10) {
                 nl = 1;
             }
-
-            if (s->cdi <= 32 || s->cdi >= 0x80) {
-                goto advance;
-            }
-
+            if (s->cdi <= 32 || s->cdi >= 0x80) goto advance;
             s->cdi -= 32;
-        }
-        else {
-            if (s->cdi == 0xFF) {
-                break;
-            }
-
+        } else {
+            if (s->cdi == 0xFF) break;
             if (s->cdi == 0xFE) {
                 nl = 1;
             }
@@ -484,53 +510,43 @@ void ccSprite::MakePacketStr(char* str, int t)
                 s->dv[1] = s->bvf[0][1];
                 dx = s->bvf[1][0] + s->nyv[0];
                 dy = s->bvf[1][1] + s->nyv[1];
-            }
-            else {
+            } else {
                 s->dvi[0] = s->bvi;
                 s->dvi[1] += s->svi[1];
                 dx = s->bvf[1][0];
                 dy += sy;
             }
-
             continue;
         }
 
         for (i = 0; i < 2; i++) {
-            if (packetNum >= packetMax) {
-                goto end;
-            }
+            if (packetNum >= packetMax) goto end;
 
             if (i == 0) {
-                if (!(ctrl & 0x10)) {
-                    continue;
-                }
+                if (!(ctrl & 0x10)) continue;
 
                 if (ctrl & 2) {
                     s->dv[0] += l->view->layer_screen[0][0];
                     s->dv[1] += l->view->layer_screen[1][1];
-                }
-                else {
+                } else {
                     s->dvi[0] += l->view->layer_screen[0][0];
                     s->dvi[1] += l->view->layer_screen[1][1];
                 }
-
                 s->rgba01.ul128 = s->srgba01.ul128;
                 s->rgba02.ul128 = s->srgba02.ul128;
                 s->rgba03.ul128 = s->srgba03.ul128;
                 s->rgba04.ul128 = s->srgba04.ul128;
-            }
-            else {
+            } else {
                 if (ctrl & 0x10) {
+
                     if (ctrl & 2) {
                         s->dv[0] -= l->view->layer_screen[0][0];
                         s->dv[1] -= l->view->layer_screen[1][1];
-                    }
-                    else {
+                    } else {
                         s->dvi[0] -= l->view->layer_screen[0][0];
                         s->dvi[1] -= l->view->layer_screen[1][1];
                     }
                 }
-
                 s->rgba01.ul128 = s->trgba01.ul128;
                 s->rgba02.ul128 = s->trgba02.ul128;
                 s->rgba03.ul128 = s->trgba03.ul128;
@@ -542,13 +558,17 @@ void ccSprite::MakePacketStr(char* str, int t)
                     s->t01.ul128 = 0;
                     s->t01.ul32[0] = s->u * (s->cdi % s->wi) + s->wu;
                     s->t01.ul32[1] = s->inv - s->wv - s->v * (s->cdi / s->wi) - 1;
+
                     s->t02.ul128 = s->t01.ul128;
                     s->t02.ul32[1] -= s->v - 1;
+
                     s->t03.ul128 = s->t01.ul128;
                     s->t03.ul32[0] += s->u;
+
                     s->t04.ul128 = s->t01.ul128;
                     s->t04.ul32[0] += s->u;
                     s->t04.ul32[1] -= s->v - 1;
+
                     if (ctrl & 0x20) {
                         s->v01.ul128 = s->t01.ul128;
                         s->t01.ul128 = s->t03.ul128;
@@ -561,7 +581,6 @@ void ccSprite::MakePacketStr(char* str, int t)
                         s->t03.ul32[0]--;
                         s->t04.ul32[0]--;
                     }
-
                     if (ctrl & 0x40) {
                         s->v01.ul128 = s->t01.ul128;
                         s->t01.ul128 = s->t02.ul128;
@@ -572,68 +591,86 @@ void ccSprite::MakePacketStr(char* str, int t)
                     }
                 }
 
+
+
+
+
                 if (ctrl & 2) {
                     s->rlim = 0;
+
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->dv);
+
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+
                         s->rlim++;
                     }
-
                     s->v01.ul128 = 0;
                     s->v01.ul32[0] = s->dvi[0];
                     s->v01.ul32[1] = s->dvi[1];
+
                     s->sv[0] = s->dv[0] + s->nyv[0];
                     s->sv[1] = s->dv[1] + s->nyv[1];
                     s->sv[2] = 0.0f;
                     s->sv[3] = 1.0f;
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->sv);
+
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+
                         s->rlim++;
                     }
-
                     s->v02.ul128 = 0;
                     s->v02.ul32[0] = s->dvi[0];
                     s->v02.ul32[1] = s->dvi[1];
+
                     s->sv[0] = s->dv[0] + s->nxv[0];
                     s->sv[1] = s->dv[1] + s->nxv[1];
                     s->sv[2] = 0.0f;
                     s->sv[3] = 1.0f;
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->sv);
+
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+
                         s->rlim++;
                     }
-
                     s->v03.ul128 = 0;
                     s->v03.ul32[0] = s->dvi[0];
                     s->v03.ul32[1] = s->dvi[1];
+
                     s->sv[0] = s->nyv[0] + (s->dv[0] + s->nxv[0]);
                     s->sv[1] = s->nyv[1] + (s->dv[1] + s->nxv[1]);
                     s->sv[2] = 0.0f;
                     s->sv[3] = 1.0f;
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->sv);
+
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+
                         s->rlim++;
                     }
-
                     s->v04.ul128 = 0;
                     s->v04.ul32[0] = s->dvi[0];
                     s->v04.ul32[1] = s->dvi[1];
-                    if (s->rlim >= 4) {
-                        continue;
-                    }
-                }
-                else {
-                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
-                        continue;
-                    }
+
+                    if (s->rlim >= 4) continue;
+
+
+
+                } else {
+
+                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) continue;
+
+
+
 
                     s->v01.ul128 = 0;
                     s->v01.ul32[0] = s->dvi[0];
                     s->v01.ul32[1] = s->dvi[1];
+
                     s->v02.ul128 = s->v01.ul128;
                     s->v02.ul32[1] += s->svi[1];
+
                     s->v03.ul128 = s->v01.ul128;
                     s->v03.ul32[0] += s->svi[0];
+
                     s->v04.ul128 = s->v01.ul128;
                     s->v04.ul32[0] += s->svi[0];
                     s->v04.ul32[1] += s->svi[1];
@@ -641,37 +678,47 @@ void ccSprite::MakePacketStr(char* str, int t)
 
                 p[0].ul64[0] = tag[0];
                 p[0].ul64[1] = tag[1];
+
                 switch (type) {
                 case 1:
                     p[1].ul128 = s->tex.ul128;
                     p[2].ul128 = s->rgba01.ul128;
+
                     p[3].ul128 = s->t01.ul128;
                     p[4].ul128 = s->v01.ul128;
+
                     p[5].ul128 = s->t02.ul128;
                     p[6].ul128 = s->v02.ul128;
+
                     p[7].ul128 = s->t03.ul128;
                     p[8].ul128 = s->v03.ul128;
+
                     p[9].ul128 = s->t04.ul128;
                     p[10].ul128 = s->v04.ul128;
                     break;
                 case 2:
                 case 3:
                     p[1].ul128 = s->tex.ul128;
+
                     p[2].ul128 = s->rgba01.ul128;
                     p[3].ul128 = s->t01.ul128;
                     p[4].ul128 = s->v01.ul128;
+
                     p[5].ul128 = s->rgba02.ul128;
                     p[6].ul128 = s->t02.ul128;
                     p[7].ul128 = s->v02.ul128;
+
                     p[8].ul128 = s->rgba03.ul128;
                     p[9].ul128 = s->t03.ul128;
                     p[10].ul128 = s->v03.ul128;
+
                     p[11].ul128 = s->rgba04.ul128;
                     p[12].ul128 = s->t04.ul128;
                     p[13].ul128 = s->v04.ul128;
                     break;
                 case 5:
                     p[1].ul128 = s->rgba01.ul128;
+
                     p[2].ul128 = s->v01.ul128;
                     p[3].ul128 = s->v02.ul128;
                     p[4].ul128 = s->v03.ul128;
@@ -681,36 +728,43 @@ void ccSprite::MakePacketStr(char* str, int t)
                 case 7:
                     p[1].ul128 = s->rgba01.ul128;
                     p[2].ul128 = s->v01.ul128;
+
                     p[3].ul128 = s->rgba02.ul128;
                     p[4].ul128 = s->v02.ul128;
+
                     p[5].ul128 = s->rgba03.ul128;
                     p[6].ul128 = s->v03.ul128;
+
                     p[7].ul128 = s->rgba04.ul128;
                     p[8].ul128 = s->v04.ul128;
                     break;
                 }
-
                 packetNum++;
                 p += nreg + 1;
-            }
-            else {
-                if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
-                    continue;
-                }
+            } else {
+
+                if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) continue;
+
+
+
 
                 s->v01.ul128 = 0;
                 s->v01.ul32[0] = s->dvi[0];
                 s->v01.ul32[1] = s->dvi[1];
+
                 s->v02.ul128 = s->v01.ul128;
                 s->v02.ul32[0] += s->svi[0];
                 s->v02.ul32[1] += s->svi[1];
+
                 if (ctrl & 1) {
                     s->t01.ul128 = 0;
                     s->t01.ul32[0] = s->u * (s->cdi % s->wi) + s->wu;
                     s->t01.ul32[1] = s->inv - s->wv - s->v * (s->cdi / s->wi) - 1;
+
                     s->t02.ul128 = s->t01.ul128;
                     s->t02.ul32[0] += s->u;
                     s->t02.ul32[1] -= s->v - 1;
+
                     if (ctrl & 0x20) {
                         s->v03.ul32[0] = s->t01.ul32[0];
                         s->t01.ul32[0] = s->t02.ul32[0];
@@ -718,26 +772,28 @@ void ccSprite::MakePacketStr(char* str, int t)
                         s->t01.ul32[0]--;
                         s->t02.ul32[0]--;
                     }
-
                     if (ctrl & 0x40) {
                         s->v03.ul32[1] = s->t01.ul32[1];
                         s->t01.ul32[1] = s->t02.ul32[1];
                         s->t02.ul32[1] = s->v03.ul32[1];
                     }
 
+
+
                     p[0].ul128 = s->tex.ul128;
                     p[1].ul128 = s->rgba01.ul128;
+
                     p[2].ul128 = s->t01.ul128;
                     p[3].ul128 = s->v01.ul128;
+
                     p[4].ul128 = s->t02.ul128;
                     p[5].ul128 = s->v02.ul128;
-                }
-                else {
+                } else {
                     p[0].ul128 = s->rgba01.ul128;
+
                     p[1].ul128 = s->v01.ul128;
                     p[2].ul128 = s->v02.ul128;
                 }
-
                 packetNum++;
                 p += nreg;
             }
@@ -748,16 +804,14 @@ void ccSprite::MakePacketStr(char* str, int t)
             s->dv[1] += s->nxv[1];
             dx += s->nxv[0];
             dy += s->nxv[1];
-        }
-        else {
+        } else {
             s->dvi[0] += s->svi[0];
             dx += sx;
         }
     }
 end:
+
     ccSys->spadAdrs = (upointer)s;
-ret:
-    return;
 }
 
 #line 804
