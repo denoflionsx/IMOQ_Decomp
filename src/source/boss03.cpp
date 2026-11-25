@@ -1082,11 +1082,26 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
     return index;
 }
 
+#line 2012
 void ccBoss03::ChangeAction(short n, short forbid, int af)
-{
-    int chg;
-
+{ int chg;
     chg = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     switch (forbid) {
     case 0:
         if (!actForbid) {
@@ -1111,26 +1126,30 @@ void ccBoss03::ChangeAction(short n, short forbid, int af)
         actNum = n;
         actProccess = 0;
         actCount = 0;
+
         if (af && actNum != 25 && actAnmTbl[actNum]) {
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
-            if (!CheckEpitaph()) {
+            if (!CheckEpitaph())
                 SetupLeafObjPtr();
-            }
-
             if (actNum == 0) {
                 m_bIsNeutralAnm = 1;
             } else if (actNum == 12) {
-                if (m_bUseAfterImage) {
+
+                if (m_bUseAfterImage)
                     InitAfterImage(anm, m_aiMngr.GetMaxAfterImgs());
-                }
-            }
-            else {
+            } else {
                 m_bIsNeutralAnm = 0;
             }
         }
     }
+
+
+
+
+
 }
 
+#line 2028
 void ccBoss03::SetupLeafObjPtr()
 {
     ccSubstSearchResult res, res2, res3;

@@ -7611,6 +7611,16 @@ needle handler keeps its prior file-scope source anchor. Native code and
 function attributes remain exact; only the compiler object's `.line` section
 changes.
 
+`ccBoss03::ChangeAction` keeps `chg` on the opening-brace row, leaves its
+single leaf-pointer setup and after-image initialization calls under unbraced
+guards, and joins the final `else` with its preceding brace. Recorded gaps
+reproduce all thirty real rows at lines 2013–2076 and the complete retail
+line table byte for byte. Preserve all forbid cases, action resets, animation
+lookup/API, epitaph check and after-image manager accessor. The following
+leaf-pointer setup function keeps its prior file-scope source anchor. Native
+code and function attributes remain exact; only the compiler object's `.line`
+section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
