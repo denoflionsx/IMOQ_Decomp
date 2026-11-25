@@ -113,7 +113,7 @@ level-up, party-chat and both mail tables, emit every type in retail order with 
 references between entries. Across the 213 files, 9,561 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Comparing the full definitions of the types they reference gives 9,531 of
-50,846 in order, with 1,523 definitions at their original position in the file.
+50,846 in order, with 1,525 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,135 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -175,18 +175,17 @@ remain missing. Native code and function attributes remain exact.
 All 62 owned `enesub.cpp` line tables and function attributes match retail
 exactly. All 63 native functions remain exact.
 
-`ccPucciguso::DrawPG` and `ControlMove` reproduce their complete retail line
-tables and function attributes. Sixteen of the seventeen owned `pgrider.cpp` tables are byte-exact;
-all seventeen native functions and owned function attributes match.
+All seventeen owned `pgrider.cpp` line tables and function attributes match
+retail exactly. All seventeen native functions remain exact.
 
-All row addresses agree in 4,188 of 4,397 line tables. Of those, 4,175 also
-reproduce every column and the spacing between source lines, and 4,166 match
+All row addresses agree in 4,189 of 4,397 line tables. Of those, 4,176 also
+reproduce every column and the spacing between source lines, and 4,167 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
 nested `if` blocks and separate assignments. Nine tables differ only in their absolute source lines, and thirteen more in
-line spacing. The other 209 lack 1,056 retail rows and have 67 extra rows.
+line spacing. The other 208 lack 1,052 retail rows and have 67 extra rows.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,

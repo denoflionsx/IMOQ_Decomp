@@ -8139,6 +8139,23 @@ variable-owned exact positions. All 213 complete file type-reference graphs
 and structural multisets remain exact; native images, function attributes
 and all other aggregate metrics are unchanged.
 
+`ccPucciguso::PawSmoke` follows the matched `ccEffPawSmoke`: update each
+leg object's world matrix, then copy its world position. The file-local
+`ccGetWorldPos` getter now only returns the matrix's translation; all four
+callers explicitly perform the update. This recovers the four missing copy
+rows at `+0xa8`, `+0x1b8`, `+0x2c8` and `+0x3d8` without changing native
+instructions. Grouped integer locals and restored gaps reproduce all 53
+real rows at lines 1057–1157 and the complete table exactly. Preserve the
+four independent mask tests, front/rear lifetimes of 35/37, random velocity,
+terrain exclusions and final smoke parameters. The next helper after the
+getter and `DrawPG` retain their previous coordinates. All seventeen owned
+`pgrider.cpp` line tables, function attributes and native functions now match.
+Raw object changes are confined to `.debug`, `.rel.debug` and `.line`.
+Two more type entries and full definitions occupy their retail positions;
+all other aggregate metrics are unchanged except this line table. Project
+totals are 4,167 byte-exact, 4,176 relative-source and 4,189 row-address
+matches out of 4,397, with 1,052 missing and 67 extra rows remaining.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

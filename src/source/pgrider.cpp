@@ -132,9 +132,9 @@ static double DroppedDouble(double a, double b)
 
 inline float* ccGetWorldPos(ccCoord* c)
 {
-    c->UpdateLWMatrix();
     return c->lwMatrix[3];
 }
+
 
 inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
 {
@@ -997,11 +997,10 @@ void ccPucciguso::CameraPosSet()
     cameraSet();
 }
 
+#line 1056
 void ccPucciguso::PawSmoke(float d, int mask)
 {
-    int c;
-    int li;
-    int ha;
+    int c, li, ha;
     float sc;
     ccObj* op;
     sceVu0FVECTOR p;
@@ -1011,8 +1010,11 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ(m, m, d);
+
+
     if (mask & 1) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
+        op->UpdateLWMatrix();
         sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
@@ -1021,9 +1023,11 @@ void ccPucciguso::PawSmoke(float d, int mask)
         sc = 3.0f;
         li = 35;
     }
+
 
     if (mask & 2) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 fr leg2", 0, 0);
+        op->UpdateLWMatrix();
         sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
@@ -1033,8 +1037,10 @@ void ccPucciguso::PawSmoke(float d, int mask)
         li = 35;
     }
 
+
     if (mask & 4) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 rl leg2", 0, 0);
+        op->UpdateLWMatrix();
         sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
@@ -1044,8 +1050,10 @@ void ccPucciguso::PawSmoke(float d, int mask)
         li = 37;
     }
 
+
     if (mask & 8) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 rr leg2", 0, 0);
+        op->UpdateLWMatrix();
         sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
@@ -1054,10 +1062,13 @@ void ccPucciguso::PawSmoke(float d, int mask)
         sc = 3.0f;
         li = 37;
     }
+
 
     sceVu0CopyVector(hp, p);
     ccLandHitCheck(hp, 0x20000000);
     ha = checkHitResultAttlibute() & 0xF0F0F0;
+
+
     switch (ha) {
     case 0x606060:
     case 0x505050:
@@ -1070,6 +1081,7 @@ void ccPucciguso::PawSmoke(float d, int mask)
     case 0x507080:
     case 0x405060:
     case 0x304050:
+
         c = 4;
         break;
     case 0x8080F0:
@@ -1077,13 +1089,16 @@ void ccPucciguso::PawSmoke(float d, int mask)
     case 0x60B0D0:
     case 0xC0D000:
     case 0xB0C000:
+
         return;
     default:
+
         c = 0x85;
         break;
     }
 
     effSmoke(p, s, sc, li, c, 0x200, 0x20);
+
 }
 
 #line 1160
