@@ -996,26 +996,32 @@ ccThStaffRollLine::~ccThStaffRollLine()
     ClearLink();
 }
 
+#line 1302
 void ccThStaffRollLine::Draw(const char* str)
-{
-    ccKanji* kanji;
-    char* stopFlgTbl;
-    char* stopStrBuffer;
-    char* viewBuffer;
-    int i;
-
+{   ccKanji* kanji; char* stopFlgTbl; char* stopStrBuffer; char* viewBuffer; int i;
     kanji = m_kanji;
     stopFlgTbl = StopFlgTbl();
     stopStrBuffer = StrStop();
     viewBuffer = ViewBuffer();
+
+
+
+
     if (str) {
         memcpy(viewBuffer, str, 45);
+
+
+
+
         for (i = 0; i < 44; i++) {
             if (stopFlgTbl[i]) {
+
                 if (stopStrBuffer[i] != 0 && stopStrBuffer[i] != ' ') {
+
+
                     viewBuffer[i] = stopStrBuffer[i];
-                }
-                else {
+
+                } else {
                     stopStrBuffer[i] = str[i];
                     viewBuffer[i] = stopStrBuffer[i];
                 }
