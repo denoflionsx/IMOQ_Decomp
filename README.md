@@ -140,8 +140,11 @@ one row within the party-member comparison remains missing.
 `ROOTTOWN01::DrawObj2` reproduces its complete retail line table and function
 attributes, preserving all 16 native matches in the unit.
 
-All row addresses agree in 3,871 of 4,397 line tables. Of those, 2,952 also
-reproduce every column and the spacing between source lines, and 2,930 match
+`ROOTTOWN01::DrawBG` also reproduces its complete retail line table and
+function attributes, retaining both vector initializers and the static scroll state.
+
+All row addresses agree in 3,871 of 4,397 line tables. Of those, 2,953 also
+reproduce every column and the spacing between source lines, and 2,931 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:

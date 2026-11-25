@@ -2584,11 +2584,14 @@ test (+0x78, +0xe8). It writes the dead-zone shift as `if (x) a;` with
 reversal with its guard (+0x1f4). All 27 retail row addresses match; only
 line-table sections change.
 
-`ROOTTOWN01::DrawBG` keeps both UV-scroll resets with their guards.
-All thirty-two retail row addresses match, preserving static animation state,
-texture locking, material APIs, crisis gating and background-layer order. The
-other towns use the same UV-animation structure. Relative source-line spacing
-still differs; native sections and all other comparison metrics remain unchanged.
+`ROOTTOWN01::DrawBG` reproduces its complete retail line table byte for byte,
+including all 31 real rows at lines 317–361 and the terminator. The static
+scroll-array declaration shares the opening-brace row, preserving its order
+before the two initialized vectors and material pointer. Both UV-scroll resets
+remain with their guards, as in the sibling towns. Static animation state,
+texture locking, material APIs, crisis gating and background-layer order are
+unchanged. The following icon table retains its prior source anchor. Function
+attributes and all 16 native functions remain exact; only `.line` changes.
 
 `ROOTTOWN03::DrawBG` keeps both UV-scroll resets with their guards,
 matching the recovered layout in its town 01 sibling. All thirty-two retail

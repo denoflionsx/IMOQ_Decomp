@@ -278,33 +278,39 @@ ROOTTOWN01::~ROOTTOWN01()
 
 }
 
+#line 316
 void ROOTTOWN01::DrawBG()
-{
-    static float v[2] = { 0.0f, 0.0f };
+{   static float v[2] = { 0.0f, 0.0f };
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     ccMaterial* mat;
 
+
     v[0] += 0.01f;
     v[1] += 0.002f;
-    if (v[0] > 1.0f) v[0] = 0.0f;
 
+    if (v[0] > 1.0f) v[0] = 0.0f;
     if (v[1] > 1.0f) v[1] = 0.0f;
 
     bgTexGrp->LockBlt();
+
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
     bg->SetMatrix_PosRotZYX(pos, rot);
+
     bg->Draw();
+
     bgTexGrp->UnlockBlt();
     bgTexGrp->MakePacketLoadData(ccLayer::active);
+
     if (saveData->crisis) {
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sr1dat1_2", 0);
         mat->u = Ftoi12(v[1]) - mat->chunk->cropU;
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sr1dat1_3", 0);
         mat->u = Ftoi12(v[1]) - mat->chunk->cropU;
         mat->v = Ftoi12(v[1]) - mat->chunk->cropV;
+
         ccLayer::active = worldman->bgLayer[2];
         cbg[0]->SetMatrix_PosRotZYX(pos, rot);
         cbg[0]->Draw();
@@ -315,8 +321,12 @@ void ROOTTOWN01::DrawBG()
         cbg[2]->SetMatrix_PosRotZYX(pos, rot);
         cbg[2]->Draw();
     }
+
+
+
 }
 
+#line 355
 ICONPOS RT01ICONPOS[6] = {
     { 66, 31, 231, 120, -1, -1, -1, -1, 128 },
     { 53, 73, 231, 96, -1, -1, -1, -1, 128 },
