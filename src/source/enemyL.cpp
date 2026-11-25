@@ -654,7 +654,7 @@ void ccEnemyL::moveEL()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-#pragma stale_hascall(0, 1, 0, 1)
+#pragma stale_hascall(0, 1, 1, 1)
 
         actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 1.0f);
 
@@ -718,7 +718,7 @@ void ccEnemyL::moveEL2()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-#pragma stale_hascall(0, 0, 1, 0, 1, 0, 0, 1)
+#pragma stale_hascall(0, 0, 1, 1, 1, 0, 0, 1)
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
@@ -734,12 +734,12 @@ void ccEnemyL::moveEL2()
         break;
     case 4:
 
-#pragma stale_hascall(0, 0, 1)
+#pragma stale_hascall(0, 0, 1, 1)
 
         actFollow(baseDirc, 0.01f, 0.5f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
-#pragma stale_hascall(0, 0, 0, 1)
+#pragma stale_hascall(0, 0, 1, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
