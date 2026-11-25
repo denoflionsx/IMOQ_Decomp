@@ -201,7 +201,7 @@ void AIRSHIP::Move()
 
             effSmokeN(smokePos, pos2, (float)(fieldrand(3) + 3), fieldrand(40) + 40, 109, 0x200, 0x20);
 
-            ccSeOn3D(235, pos);
+            ccSeOn3D(257, pos);
 
             smokeSleep = fieldrand(8) + 6;
         }
@@ -343,6 +343,13 @@ inline void SetMapFrame(ccLayer* l)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
+// Mutation: the enlarged map covers the whole screen.
+inline void SetFullMapFrame(ccLayer* l)
+{
+#pragma stale_hascall(1, 0, 0, 0, 0, 0, 1, 1)
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+}
+
 // Describes the null texture the water surfaces draw through
 static inline void SetWaterTexDesc(ccTexChunkDesc& d)
 {
@@ -372,8 +379,14 @@ ROOTTOWN03::ROOTTOWN03()
 
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
+    mapBaseLayer = new ccLayer(40, 0);
+    SetMapFrame(mapBaseLayer);
+    fullMapLayer = new ccLayer(45, 0);
+    SetFullMapFrame(fullMapLayer);
     map[0] = 0;
     map[1] = 0;
+    map[2] = 0;
+    map[3] = 0;
     bg = 0;
     cbg[0] = 0;
     cbg[1] = 0;
@@ -431,19 +444,24 @@ ROOTTOWN03::ROOTTOWN03()
 
     if (saveData->crisis) {
         map[0] = new ccMask(0x80, 0x20);
-        map[0]->layer = worldman->mapLayer;
+        map[0]->layer = mapBaseLayer;
         map[0]->SetTex("town03d", "TEX_sr3map1", 1);
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town03d", "TEX_sr3map1", 1);
-    }
-    else {
+        map[3] = new ccMask(0x80, 0x20);
+        map[3]->layer = fullMapLayer;
+        map[3]->SetTex("town03d", "TEX_sr3map1", 1);
+    } else {
         map[0] = new ccMask(0x80, 0x20);
-        map[0]->layer = worldman->mapLayer;
+        map[0]->layer = mapBaseLayer;
         map[0]->SetTex("town03", "TEX_sr3map1", 1);
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town03", "TEX_sr3map1", 1);
+        map[3] = new ccMask(0x80, 0x20);
+        map[3]->layer = fullMapLayer;
+        map[3]->SetTex("town03", "TEX_sr3map1", 1);
     }
     map[2] = new ccMask(6, 6);
     map[2]->layer = worldman->mapLayer;
@@ -531,9 +549,9 @@ ROOTTOWN03::~ROOTTOWN03()
     delete bg2[2];
     delete bg2[3];
 
-    for (i = 0; i < 3; i++) {
-        delete waterAnm[i];
-    }
+    for (i = 0; i < 3; i++) delete waterAnm[i];
+    delete mapBaseLayer;
+    delete fullMapLayer;
 
     delete texChunk;
     delete town03Ship;
@@ -869,8 +887,7 @@ void ROOTTOWN03::Draw()
 
     worldman->SetActiveLayer(1);
 
-    SetUVOf(waterAnm[1], u, 0.0f, 2);
-    SetUVOf(waterAnm[2], 0.0f, u, 1);
+
 
     cameraGetPos(camPos, camID);
 
