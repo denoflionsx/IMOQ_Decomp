@@ -195,22 +195,30 @@ static void ccThBoss08bDelete(void* bs)
     delete (ccBoss08_b*)bs;
 }
 
-#line 93
+#line 570
 // Runs the second form until it exits
 void ccThBoss08b_Main(ccTscb* tscb)
-{
-    ccBoss08_b* bs_b;
-
+{ ccBoss08_b* bs_b;
     bs_b = new ccBoss08_b;
     SetDeleteFunc(tscb, ccThBoss08bDelete, bs_b);
+
     tscb->param[1] = (spointer)bs_b;
     do {
+
+
         tscb->Breath(1);
+
+
         bs_b->Main();
+
+
     } while (!bs_b->CheckExit());
+
+
     delete bs_b;
 }
 
+#line 108
 inline ccBoss08Root* ccBoss08_b::GetRootTbl()
 {
     return m_rootTbl;

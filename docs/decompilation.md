@@ -7400,8 +7400,8 @@ directive preserves the following setup helper's original comment line.
 `delete`. With the file-scope anchor at 565, all three rows reproduce retail
 lines 566–569 byte for byte. Keep the pointer's null check and virtual
 destructor dispatch unchanged. Only `.line` changes in the raw object;
-type-order metrics and declaration mappings are unchanged. The following thread comment retains its original logical line through a 93
-directive.
+type-order metrics and declaration mappings are unchanged. The following
+thread comment uses its own 570 anchor.
 
 `ccBoss08Root::PreDrawAnm` already has retail's five-row spacing. A bare
 77 directive before the root class places its in-class body at lines 90–94,
@@ -7435,6 +7435,15 @@ virtual `Main` call, positive timer guard, vector values and quake call.
 Only `.line` changes in the raw object; type-order metrics and declaration
 mappings are unchanged. Replace the old comment anchor with 218; the damage
 handler stays at 930.
+
+`ccThBoss08b_Main` keeps `bs_b` on the opening-brace row. Recorded gaps
+separate cleanup registration, the thread parameter store, breathing, boss
+update, exit test and final deletion. All nine rows reproduce retail lines
+572–590 byte for byte. Preserve allocation, constructor and destructor calls,
+the existing cleanup helper, thread parameter index and do/while structure.
+Only `.line` changes in the raw object; type-order metrics and declaration
+mappings are unchanged. Replace the thread comment's old forward directive with 570 and restore the following root-table getter's
+original logical line with a forward 108 directive.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
