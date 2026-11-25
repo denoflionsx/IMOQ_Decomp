@@ -9477,10 +9477,13 @@ on one line. All 33 retail row addresses match, preserving signed damage
 arithmetic, defeat handling, stop-timer restoration and pattern changes.
 Relative source-line spacing still differs; only line-table sections change.
 `ccBoss03Leaf::Affect` uses the same compact half-maximum HP clamp as the
-boss-six damage handler. All 25 retail row addresses match, preserving the
-player-lock gate, signed damage arithmetic, defeat and hit reactions, and HP
-storage. Relative source-line spacing still differs; only line-table sections
-change.
+boss-six damage handler. Its cheat-HP `else` shares the preceding brace; the
+later hit-reaction `else if` keeps its own row. Omit the redundant final-arm
+break and restore the recorded gaps to reproduce all twenty-four real rows
+at lines 4267–4325 and the complete retail line table byte for byte. Preserve
+the player-lock gate, signed damage arithmetic, defeat and hit reactions,
+HP storage and local declarations. Native code and function attributes remain
+exact; only the compiler object's `.line` section changes.
 `ccMenuCtrl::SkillDisp` uses an unbraced loop around its single valid-skill
 `if`. All 35 retail row addresses match, preserving colors, alpha, eight-row
 columns, the column limit and final text extraction. Native sections remain

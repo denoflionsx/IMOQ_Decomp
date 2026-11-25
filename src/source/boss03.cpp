@@ -2912,6 +2912,7 @@ void ccBoss03Leaf::PreDrawAnm()
     }
 }
 
+#line 4266
 void ccBoss03Leaf::Affect()
 {
     signed short mhp;
@@ -2919,37 +2920,56 @@ void ccBoss03Leaf::Affect()
     signed short p0;
 
     if (!lockPlayer) {
+
+
         mhp = GetMaxHP();
         hp = HP;
         p0 = GetAffectParam(0);
+
         switch (affectType) {
         case 1:
         case 3:
+
+
+
             ccEntryFlyFontNum(2, (int)p0, pos, 1.4f, 1.5f, -20);
+
+
             if (p0 >= 0) {
+
+
+
+
                 if (cheatHP) {
                     hp -= p0 / 10;
                     if (hp < mhp / 2) { hp = mhp / 2; }
-                }
-                else {
+                } else {
                     hp -= p0;
                 }
-
                 if (hp <= 0) {
                     hp = 0;
+
+
+
                     ClearCondition();
+
+
                     ChangeAction(14, 2, 4);
                 }
                 else if (affectType == 1) {
+
                     ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
                 }
 
+
+
                 HP = hp;
             }
+
             break;
         default:
+
             ccBoss::Affect();
-            break;
         }
     }
 }
