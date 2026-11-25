@@ -7765,6 +7765,16 @@ table and function attributes now match retail exactly. All 16 native
 functions match; raw changes are confined to `.line` and normalized compiler
 number suffixes in `.strtab`, and the data audit passes.
 
+`ROOTTOWN01::DrawMap` groups its vector, integer and float declarations
+without changing their recorded order, then restores the retail statement
+gaps and two verified cuddled alternatives. All 131 real rows at lines
+478–676, the full line table and function attributes now match retail exactly.
+The static rotation state stays after the initial scrolling calculations;
+player projection, icon caches, mirrored control bits, fade bounds, alpha
+math, map sprite APIs and packet-submission order are preserved. The following
+UV and water helpers retain their prior source anchor. All 16 native functions
+remain exact, and only `.line` changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

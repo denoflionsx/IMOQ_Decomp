@@ -451,18 +451,11 @@ void ROOTTOWN01::DrawFloor(float* camPos)
 
 }
 
+#line 477
 void ROOTTOWN01::DrawMap()
 {
-    sceVu0FVECTOR direc;
-    sceVu0FVECTOR pos;
-    int i;
-    int addy;
-    int cy;
-    float x;
-    float y;
-    int alpha;
-    int coveralpha;
-
+    sceVu0FVECTOR direc, pos;
+    int i, addy, cy; float x, y; int alpha, coveralpha;
     addy = 0;
     cy = (maph - 160) / 2;
 
@@ -492,6 +485,9 @@ void ROOTTOWN01::DrawMap()
     y /= 100.0f;
     y *= steph;
 
+
+
+
     if (cy) {
         addy = (int)y;
         if (addy > cy) {
@@ -503,6 +499,9 @@ void ROOTTOWN01::DrawMap()
         } else y = 0.0f;
     }
 
+
+
+
     map[0]->SetDrawSize(140.0f, 160.0f);
     map[0]->SetTexelSize(140, 160);
     map[0]->SetTexPos(0, cy + addy, 1);
@@ -511,6 +510,8 @@ void ROOTTOWN01::DrawMap()
     map[0]->SetAlpha(128);
     map[0]->MakePacket(0, 1);
 
+
+
     map[2]->SetTexPos(0, 0, 1);
     map[2]->SetTexelSize(16, 16);
     map[2]->SetDrawSize(16.0f, 16.0f);
@@ -518,11 +519,19 @@ void ROOTTOWN01::DrawMap()
     map[2]->rot = direc[2];
     map[2]->SetCenter(-8.0f, -10.0f);
     map[2]->SetAlpha(alpha);
+
     map[2]->MakePacketS(0, 1);
+
+
+
+
 
     map[1]->SetCenter(0.0f, 0.0f);
     for (i = 0; i < sizeof(RT01ICONPOS) / sizeof(ICONPOS); i++) {
         if (cy + addy < RT01ICONPOS[i].y) {
+
+
+
             map[1]->SetTexPos(0xA4, 0, 1);
             map[1]->SetTexelSize(54, 59);
             map[1]->SetDrawSize(54.0f, 59.0f);
@@ -537,10 +546,12 @@ void ROOTTOWN01::DrawMap()
                 RT01ICONPOS[i].tmpy = (int)(mapY + RT01ICONPOS[i].y - cy - addy - 59.0f);
                 map[1]->ctrl |= 0x20;
             }
-
             map[1]->SetAlpha(RT01ICONPOS[i].alpha);
             map[1]->MakePacket(0, 1);
             map[1]->ctrl &= ~0x20;
+
+
+
 
             map[1]->SetTexPos(RT01ICONPOS[i].u, RT01ICONPOS[i].v, 1);
             map[1]->SetDrawSize(25.0f, 24.0f);
@@ -555,7 +566,6 @@ void ROOTTOWN01::DrawMap()
                 RT01ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (mapX + RT01ICONPOS[i].x) - 54.0f));
                 RT01ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT01ICONPOS[i].y - cy - addy - 59.0f));
             }
-
             map[1]->SetAlpha(RT01ICONPOS[i].alpha);
             map[1]->MakePacket(0, 1);
 
@@ -563,9 +573,15 @@ void ROOTTOWN01::DrawMap()
                 RT01ICONPOS[i].alpha += 4;
                 if (RT01ICONPOS[i].alpha > 128) RT01ICONPOS[i].alpha = 128;
             }
+
         }
         else {
+
+
             if (RT01ICONPOS[i].alpha != 0 && RT01ICONPOS[i].tmpx != -1) {
+
+
+
                 map[1]->SetTexPos(0xA4, 0, 1);
                 map[1]->SetTexelSize(54, 59);
                 map[1]->SetDrawSize(54.0f, 59.0f);
@@ -574,13 +590,14 @@ void ROOTTOWN01::DrawMap()
                 map[1]->SetAlpha(RT01ICONPOS[i].alpha);
                 if (RT01ICONPOS[i].x > mapw / 2) {
                     map[1]->ctrl &= ~0x20;
-                }
-                else {
+                } else {
                     map[1]->ctrl |= 0x20;
                 }
-
                 map[1]->MakePacket(0, 1);
                 map[1]->ctrl &= ~0x20;
+
+
+
 
                 map[1]->SetTexPos(RT01ICONPOS[i].u, RT01ICONPOS[i].v, 1);
                 map[1]->SetDrawSize(25.0f, 24.0f);
@@ -592,12 +609,14 @@ void ROOTTOWN01::DrawMap()
 
                 RT01ICONPOS[i].alpha -= 4;
                 if (RT01ICONPOS[i].alpha < 0) RT01ICONPOS[i].alpha = 0;
-            }
-            else {
+            } else {
                 RT01ICONPOS[i].alpha = 0;
             }
         }
     }
+
+
+
 
     coveralpha = 128;
     map[0]->SetTexPos(0x8C, 0, 1);
@@ -610,9 +629,10 @@ void ROOTTOWN01::DrawMap()
     if (cy + addy <= 9) {
         coveralpha = ((cy + addy) << 7) / 10;
     }
-
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
+
+
 
     map[0]->SetTexPos(0x8C, 0, 1);
     map[0]->SetDrawSize(24.0f, 140.0f);
@@ -624,15 +644,16 @@ void ROOTTOWN01::DrawMap()
     if (addy > 38) {
         coveralpha = ((cy - addy) << 7) / 10;
     }
-
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
 
     map[2]->SendPacketS();
     map[0]->SendPacketS();
     map[1]->SendPacketS();
+
 }
 
+#line 644
 // Offsets are 0 to 1
 inline void SetUVOf(ccAnm* a, float u, float v, int n)
 {
