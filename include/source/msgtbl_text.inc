@@ -6343,7 +6343,7 @@ ccEvMsgData D_00667A50[2] = {
     { 0, 0, "There's nothing to talk about...\0\0\0" },
 };
 
-ccEvMsgData* D_00667A70[16] = {
+ccEvMsgData* spcMsg18[16] = {
     D_00667A50,
     D_00667A50,
     D_00667A50,
@@ -6367,7 +6367,7 @@ ccEvMsgData D_00667AB0[2] = {
     { 0, 0, "There is a path in the direction\0you desire - I'm sure.\0\0" },
 };
 
-ccEvMsgData* D_00667AD0[16] = {
+ccEvMsgData* spcMsg19[16] = {
     D_00667AB0,
     D_00667AB0,
     D_00667AB0,
@@ -6391,7 +6391,7 @@ ccEvMsgData D_00667B10[2] = {
     { 0, 0, "Let's go to the dungeon~\0\0\0" },
 };
 
-ccEvMsgData* D_00667B30[16] = {
+ccEvMsgData* spcMsg20[16] = {
     D_00667B10,
     D_00667B10,
     D_00667B10,
@@ -6429,9 +6429,9 @@ ccEvMsgData** spcMsgTbl[21] = {
     spcMsg15,
     spcMsg16,
     spcMsg17,
-    D_00667A70,
-    D_00667AD0,
-    D_00667B30,
+    spcMsg18,
+    spcMsg19,
+    spcMsg20,
 };
 
 ccEvMsgData spcMsgPartyIn10_1 = { 0x100, 0, "Right, let's go.\0\0\0" };
