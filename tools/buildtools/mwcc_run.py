@@ -14,11 +14,10 @@ def run(arguments, depfile=None):
         environment = {'MWCIncludes': 'include'}
         subprocess.run(arguments, cwd=temporary, env=environment, check=True)
         if depfile is not None:
-            if not (Path(temporary) / depfile).exists():
-                # MWCC 3.0b38 accepts -MD without writing the file; -M prints the same list.
-                listing = subprocess.run(['-M' if a == '-MD' else a for a in arguments], cwd=temporary, env=environment,
-                                         check=True, capture_output=True, text=True).stdout
-                (Path(temporary) / depfile).write_text(listing)
+            beside = Path(temporary) / Path(arguments[-1]).with_suffix('.d')
+            if not (Path(temporary) / depfile).exists() and beside.exists():
+                # MWCC 3.0b38 writes the file next to the source.
+                beside.replace(Path(temporary) / depfile)
             # MWCC writes the input on the first line and one absolute guest path per header.
             guest = PureWindowsPath('Z:' + temporary)
             headers = [PureWindowsPath(line.strip().removesuffix(' \\')) for line in (Path(temporary) / depfile).read_text().splitlines()[1:]]

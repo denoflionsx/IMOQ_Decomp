@@ -1,10 +1,45 @@
-# .hack//Mutation
+# .hack//Outbreak
 
-Matching decompilation of the US PlayStation 2 release (SLUS_205.62). The native build reproduces the main program image and all four overlays.
+Matching decompilation of the USA PlayStation 2 release, **SLUS_205.63**.
+Matching work continues on the `outbreak` branch. It is ported from the complete
+.hack//Mutation (SLUS_205.62) decompilation on the `mutation` branch, which shares the
+engine and most of the game code. Outbreak's game code was compiled with MWCC 3.0b38
+(March 2003) instead of Mutation's 3.0.1.
+The build links the main image and four overlays in one MWLD invocation. All five
+load images match the USA release byte for byte.
 
 ## Build
 
-Use x86-64 Linux or a WSL2 Linux filesystem, Python 3.11 or newer, and your US disc. On Ubuntu or Debian, run the following. Replace the ISO path with your own.
+- Linux x86-64 (or WSL2 on a Linux filesystem)
+- Python 3.11+ (`python3-venv`)
+- `git`
+- `ninja`
+- `clang` and `lld`
+- `p7zip-full` (`7z`)
+- `libc6-i386`
+
+| Image | Matched source bytes | Total code bytes | Source matched |
+| --- | ---: | ---: | ---: |
+| Main | 165,580 | ~941,784 | ~17.5815% |
+| GCMN | 89,008 | ~2,015,136 | ~4.4170% |
+| DEMO | 0 | ~55,288 | 0% |
+| DESKTOP | 0 | ~113,632 | 0% |
+| TOPPAGE | 0 | ~16,892 | 0% |
+| **Total** | **254,588** | **~3,142,732** | **~8.1008%** |
+
+```sh
+sudo apt install python3 python3-venv ninja-build git clang lld p7zip-full libc6-i386
+```
+
+The retail ELF is stripped, so the layouts take their unit boundaries and symbol names
+from a reference build: Mutation's source compiled with Outbreak's compiler. Every
+reference function and data input was located in the Outbreak images by
+relocation-masked comparison, and the relocations of the matched code give the Outbreak
+addresses of the symbols it references. Units identical in every section compile from
+the Mutation source and ported units from their Outbreak source; the others link from
+Splat assembly until ported.
+Assembly data still holds raw words where a pointer-like value cannot be bound to a symbol,
+so the current build is not yet shiftable.
 
 ```sh
 sudo apt install git python3-venv p7zip-full libc6-i386 clang lld
