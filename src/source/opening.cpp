@@ -131,8 +131,7 @@ int ccOpening_Control::Main()
 
 int ccOpening_Control::LogoMain()
 {
-    static const char openingFile[12] = "opening.pss";
-    int br;
+    static const char openingFile[13] = "opening2.pss"; int br;
     switch (m_LogoAct) {
     case 0:
         if (ccDecodeMpeg("logo_b.pss", 0) == 0) {
@@ -875,6 +874,21 @@ void ccOpening_Control::Delete()
     delete m_O_light;
 }
 
+// Mutation: the title menu gains a fourth entry from volume 2 on; clear is unused
+void ccOpening_Control::SetMaxCur(int clear)
+{
+    switch (m_NowVol) {
+    case 1:
+        break;
+    case 2:
+    case 3:
+    case 4:
+        m_Max_CurNO = 4;
+        break;
+    }
+}
+
+#line 995
 ccOpening_Control::ccOpening_Control()
 {
     m_NowVol = volumeNum;

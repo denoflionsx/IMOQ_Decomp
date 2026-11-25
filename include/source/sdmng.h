@@ -65,6 +65,7 @@ public:
     void InitInfo();
     int CheckRightInfo(ccSaveDataInfo* inf);
     void BootCheckProccess();
+    int CheckClearData();
     void MainProccess();
     ccSaveSys();
     void StartReq(int op);

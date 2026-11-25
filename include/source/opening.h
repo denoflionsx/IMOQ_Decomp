@@ -95,6 +95,7 @@ public:
     void SetVolCcs();
     void Init();
     void Delete();
+    void SetMaxCur(int clear);
     ccOpening_Control();
     ~ccOpening_Control();
     void PlayOpeningStream();
