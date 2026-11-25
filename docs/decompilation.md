@@ -7946,6 +7946,17 @@ remains the exception. After integrating the next upstream line layouts,
 project totals are 3,796/4,397 byte-exact tables, 3,810 relative-source matches
 and 3,877 exact row-address tables; all other aggregate metrics are unchanged.
 
+`BreakMirror::Mbreak` keeps all six angle-wrap assignments with their guards,
+the flag-zero arm with its guard and `else`, the fragment draw on its guard,
+and each completion-scan action on the row that retail records. The scan's
+flag read shares its early-exit guard row; the existing unused-clear
+`FAKEMATCH` remains labeled. These layouts remove nineteen extra rows.
+Restored gaps reproduce all 46 real rows at lines 251–363 and the complete
+line table exactly. Preserve the sixty-fragment physics, double-precision
+0.7 multiplier, matrix order, collision/bounce checks, bitwise visibility
+test and completion scan. All eight owned tables, function attributes and
+native functions now match retail exactly. Only `.line` changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

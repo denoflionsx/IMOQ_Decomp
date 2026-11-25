@@ -157,8 +157,11 @@ Thirty-one of the 32 owned `boss07.cpp` line tables are byte-exact, and all
 function attributes match. The spike callback retains two extra rows;
 all 32 native functions remain exact.
 
-All row addresses agree in 3,877 of 4,397 line tables. Of those, 3,810 also
-reproduce every column and the spacing between source lines, and 3,796 match
+All eight owned `BreakMirror.cpp` line tables and function attributes match
+retail exactly, retaining all eight native matches.
+
+All row addresses agree in 3,878 of 4,397 line tables. Of those, 3,811 also
+reproduce every column and the spacing between source lines, and 3,797 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 14 differ only in their absolute source lines:

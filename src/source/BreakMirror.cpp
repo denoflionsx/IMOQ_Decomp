@@ -186,15 +186,19 @@ void BreakMirror::SetData()
     f = 1;
 }
 
+#line 250
 void BreakMirror::Mbreak()
 {
     sceVu0FVECTOR pos;
     sceVu0FVECTOR tes;
     sceVu0FMATRIX Mat;
 
+
+
     sceVu0UnitMatrix(Mat);
     ZERO_VECTOR(pos);
     ZERO_VECTOR(tes);
+
     unsigned char Flg[60] = { 0 };
     unsigned char check;
     int i;
@@ -206,77 +210,96 @@ void BreakMirror::Mbreak()
     }
 
     for (i = 0; i < 60; i++) {
+
         ZERO_VECTOR(m_pos[i]);
+
+
+
+
+
         VX[i] = VX[i] + AX * dt;
         VZ[i] = VZ[i] + AZ * dt;
+
         X[i] += VX[i] * dt;
         Z[i] += VZ[i] * dt;
+
+
         m_pos[i][0] = X[i];
         m_pos[i][1] = 0.0f;
         m_pos[i][2] = Z[i];
+
+
+
         m_rot[i][0] += spin[i][0];
+
         m_rot[i][2] += spin[i][2];
-        if (m_rot[i][0] > 3.1415927f) {
-            m_rot[i][0] -= 6.2831855f;
-        }
 
-        if (m_rot[i][1] > 3.1415927f) {
-            m_rot[i][1] -= 6.2831855f;
-        }
 
-        if (m_rot[i][2] > 3.1415927f) {
-            m_rot[i][2] -= 6.2831855f;
-        }
+        if (m_rot[i][0] > 3.1415927f) { m_rot[i][0] -= 6.2831855f; }
+        if (m_rot[i][1] > 3.1415927f) { m_rot[i][1] -= 6.2831855f; }
+        if (m_rot[i][2] > 3.1415927f) { m_rot[i][2] -= 6.2831855f; }
 
-        if (m_rot[i][0] < -3.1415927f) {
-            m_rot[i][0] += 6.2831855f;
-        }
+        if (m_rot[i][0] < -3.1415927f) { m_rot[i][0] += 6.2831855f; }
+        if (m_rot[i][1] < -3.1415927f) { m_rot[i][1] += 6.2831855f; }
+        if (m_rot[i][2] < -3.1415927f) { m_rot[i][2] += 6.2831855f; }
 
-        if (m_rot[i][1] < -3.1415927f) {
-            m_rot[i][1] += 6.2831855f;
-        }
 
-        if (m_rot[i][2] < -3.1415927f) {
-            m_rot[i][2] += 6.2831855f;
-        }
+
+
+
+
 
         sceVu0RotMatrixZ(Mat, Mat, -1.5707964f);
+
         sceVu0RotMatrixZ(Mat, Mat, Zrot[i]);
+
         sceVu0ApplyMatrix(tes, Mat, m_pos[i]);
+
+
+
         sceVu0AddVector(tes, tes, Nut_Pos);
+
+
+
+
+
         if (tes[2] < 5.0f && VZ[i] < 0.0f) {
+
             hi = ccLandHitCheck(tes, 0x20000000);
+
             if (tes[2] < hi) {
+
+
                 VX[i] = 0.7 * VX[i];
                 VZ[i] = -bound * VZ[i];
                 tes[2] = hi;
+
+
+
+
+
+
+
+
             }
         }
 
-        Mirclump[i]->SetMatrix_PosRotZYX(tes, m_rot[i]);
-        if ((unsigned char)(20.0f > VX[i]) | (unsigned char)(tes[2] < -300.0f)) {
-            Flg[i] = 0;
-        }
-        else {
-            Flg[i] = 1;
-        }
 
-        if (Flg[i] == 1) {
-            SlaveMaster->DrawPartsClump(Mirclump[i]);
-        }
+
+        Mirclump[i]->SetMatrix_PosRotZYX(tes, m_rot[i]);
+
+
+        if ((unsigned char)(20.0f > VX[i]) | (unsigned char)(tes[2] < -300.0f)) { Flg[i] = 0; } else
+            Flg[i] = 1;
+
+        if (Flg[i] == 1) { SlaveMaster->DrawPartsClump(Mirclump[i]); }
     }
 
     for (i = 0; i < 60; i++) {
-        check = Flg[i];
-        if (check) {
-            check = 0; // FAKEMATCH
-            break;
-        }
-
-        if (i == 59 && check == 0) {
-            f = 2;
-        }
+        check = Flg[i]; if (check) { check = 0; break; } // FAKEMATCH
+        if (i == 59 && check == 0) { f = 2; }
     }
+
 }
 
 #line 368
