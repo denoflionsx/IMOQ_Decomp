@@ -501,15 +501,33 @@ float _ccHitCheckLM(float* sp, float* ep, unsigned int mask, int maskType)
 
 }
 
-#line 935
+#line 973
 static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int mask, ccModelHit* mhit)
 {
     sceVu0FMATRIX tempM;
 
+
+
+
+
+
+
+
+
+
     sceVu0SubVector(line->sp, sp, mhit->rm[3]);
     sceVu0SubVector(line->ep, ep, mhit->rm[3]);
     line->sp[3] = line->ep[3] = 1.0f;
+
+
     if (mhit->type) {
+
+
+
+
+
+
+
         sceVu0CopyMatrix(tempM, mhit->im);
         sceVu0CopyVector(tempM[3], FloatZeroPosition);
         sceVu0ApplyMatrix(line->sp, tempM, line->sp);
@@ -517,36 +535,37 @@ static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int ma
         line->sp[3] = line->ep[3] = 1.0f;
     }
 
+
+
     if (line->ep[0] > line->sp[0]) {
         line->xmin = line->sp[0];
         line->xmax = line->ep[0];
-    }
-    else {
+    } else {
         line->xmin = line->ep[0];
         line->xmax = line->sp[0];
     }
-
     if (line->ep[1] > line->sp[1]) {
         line->ymin = line->sp[1];
         line->ymax = line->ep[1];
-    }
-    else {
+    } else {
         line->ymin = line->ep[1];
         line->ymax = line->sp[1];
     }
-
     if (line->ep[2] > line->sp[2]) {
         line->zmin = line->sp[2];
         line->zmax = line->ep[2];
-    }
-    else {
+    } else {
         line->zmin = line->ep[2];
         line->zmax = line->sp[2];
     }
 
+
     sceVu0SubVector(line->dv, line->ep, line->sp);
     sceVu0Normalize(line->dv, line->dv);
+
+
     line->mask = mask;
+
 }
 
 #line 1101
@@ -586,6 +605,7 @@ static void prepareHitSphere(HIT_SPHERE* q, float* cp, float radius, unsigned in
 
 }
 
+#line 1135
 static void setNearest()
 {
     int i;
@@ -594,15 +614,30 @@ static void setNearest()
     float d;
 
     d = hitResult[0].dist;
+
+
+
+
+
+
     hitNum = hitResultNum < 32 ? hitResultNum : 32;
+
+
+
+
+
+
+
     for (i = 0, j = 0; i < hitNum; i++) {
+
         if (hitResult[i].dist <= d) {
             j = i;
             d = hitResult[i].dist;
-        }
-    }
+        } }
+
 
     hitResultNearest = hitResult[j];
+
 }
 
 #line 1165

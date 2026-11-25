@@ -69,6 +69,7 @@ int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index
     return 0;
 }
 
+#line 80
 void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
 {
     int i;
@@ -78,20 +79,15 @@ void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
     for (i = 0; i < sizeof(tmp.name); i++) {
         if (name[i] == '?' || name[i] == '*')
             f = 1;
-
-        if (name[i] == 0) {
-            break;
-        }
-
+        if (name[i] == 0) { break; }
         tmp.name[i] = name[i];
     }
-
     for (; i < sizeof(tmp.name); i++) {
         tmp.name[i] = 0;
     }
-
     tmp.flag = f != 0;
 }
+#line 99
 
 // ccstag 0xA00 marks an external-object index
 #line 119

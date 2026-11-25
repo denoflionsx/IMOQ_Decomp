@@ -301,27 +301,28 @@ void Acces_control::WallList()
 
 }
 
+#line 309
 void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
 {
     int TmpAlpha;
     int tp0;
-    int tp1;
-    int Sw;
-
+    int tp1; int Sw;
     if ((Sw = ccSys->GetFrameRate()) == 2) {
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
-    }
-    else {
+    } else {
         TmpAlpha = (ccSys->count * 5) % 0xA0;
         tp0 = 0x50;
         tp1 = 0xA0;
     }
 
+
     if (TmpAlpha >= tp0) {
         TmpAlpha = tp1 - TmpAlpha;
     }
+
+
 
     if (Modeflg) {
         mask->SetAlpha((int)(48.0f + TmpAlpha));
@@ -329,15 +330,20 @@ void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         mask->SetSize(13, 10);
     }
     else {
+
         mask->SetAlpha((int)(48.0f + TmpAlpha));
         mask->SetTexPos(13, 0, 1);
         mask->SetSize(14, 11);
     }
 
+
+
     mask->SetPos(x, y);
     mask->MakePacket(0, 1);
     mask->SendPacket();
+
     mask->SetAlpha(0x80);
+
 }
 
 #line 356
@@ -408,55 +414,77 @@ void Acces_control::CheckPhantomWall(WallData* Data)
 
 }
 
+#line 426
 int Acces_control::ChangeWall()
 {
     WallData* NewWall;
     ccStream* Backccsc;
 
+
     NewWall = wallList.at(listNO);
+
     switch (wallProccess) {
     case 0:
+
         if (NewWall->No != OldWall->No) {
             pushflg = 0; pushcnt = 0;
+
             tscb = ccStartThread(ccThWallLoad, 2, 0x800);
             tscb->param[0] = 0;
             tscb->SetParam(1, (spointer)NewWall->Wall);
             wallProccess++;
             break;
-        }
-
-        return 0;
+        } return 0;
     case 1:
+
+
         if (tscb->param[0]) {
             ccDeleteThread(tscb);
+
             Backccsc = ccStream::GetCCSAdrs(NewWall->name);
+
             ScrBack->SetAnm(Backccsc, NewWall->AnmName, 0);
             ScrBack->AnimateForward();
+
+
             SetWallpaper(saveData, NewWall->No);
+
+
             CheckPhantomWall(NewWall);
+
             wallProccess++;
         }
         break;
     case 2:
+
+
         ccFileListDeleteOne(OldWall->Wall);
+
         OldWall = NewWall;
+
         wallProccess = 0;
+
         return 0;
     }
 
+
+
     return 1;
 }
+#line 461
 
+#line 486
 void Acces_control::ccThWallLoad(void* tscbtemp)
 {
     ccTscb* tsm;
 
     tsm = (ccTscb*)tscbtemp;
+
     tsm->name = "WALL LOAD";
+
     ccLoadFLAddOne((ccFileList*)tsm->param[1]);
     tsm->param[0] = 1;
-    for (;;)
-        tsm->Breath(1);
+    for (;;) tsm->Breath(1);
 }
 
 #line 507
@@ -483,25 +511,25 @@ void Acces_control::PhantomDrawBack()
 
 }
 
+#line 534
 void Acces_control::SetLength()
 {
-    float h;
-    float T;
+    float h; float T;
     float Temp;
-    float x;
-    float y;
-    float moveY;
-    float Len;
-
+    float x; float y;
+    float moveY; float Len;
     moveY = (float)(WallNumber << 4);
     T = (float)(Numremit << 4) / moveY;
+
     h = scrsize.hi; Len = scrsize.hi * T;
     if (Len > scrsize.hi) { Len = scrsize.hi; }
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);
     scrmask->SetDrawSize(scrsize.wid, Len);
+
     x = laysize.wid - scrsize.wid;
+
     moveY = (float)(WallNumber - Numremit);
     Temp = (scrsize.hi - Len) / moveY;
     if (MinMax == WallNumber - Numremit) {
@@ -512,48 +540,84 @@ void Acces_control::SetLength()
     }
 
     scrmask->SetPos(x, y);
+
     scrmask->MakePacket(0, 1);
+
+
+
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);
     scrmask->SetDrawSize(laysize.wid - 21.0f, 2.0f);
-    scrmask->SetPos(12.0f, 135.0f);
-    scrmask->MakePacket(0, 1);
-}
 
+
+    scrmask->SetPos(12.0f, 135.0f);
+
+    scrmask->MakePacket(0, 1);
+
+}
+#line 566
+
+#line 584
 void Acces_control::WriteList()
-{
-    int counter;
+{ int counter;
     int n = counter = 0;
     char colortitle[34] = "";
     char colorfrom[20] = "";
-    int csr;
-    WallData** theIterator;
+    int csr; WallData** theIterator; csr = 0;
 
-    csr = 0;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
+
+
+
+
+
     for (theIterator = wallList.begin() + MinMax; theIterator != wallList.end(); theIterator++) {
+
+
         TempWall = *theIterator;
+
+
         if (listNO == n + MinMax) {
+
+
             strcat(colortitle, TempWall->title);
             kanji[n].SetPos(32.0f, n * 17 + 3);
             kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
+
             csr = n * 17 + 7;
+
+
+
+
+
+
+
+
+
+
+
             kanji[WallNumber].SetPos(18.0f, 165.0f);
             kanji[WallNumber].Disp(TempWall->comment, -1, 1.0f, 1.0f);
+
             (kanji + WallNumber)[1].SetPos(18.0f, 186.0f);
             (kanji + WallNumber)[1].Disp(ccKanjiStrSeparate(TempWall->comment, 1), -1, 1.0f, 1.0f);
+
         }
         else {
+
+
+
             kanji[n].SetPos(32.0f, n * 17 + 3);
             kanji[n].Disp(TempWall->title, -1, 1.0f, 1.0f);
         }
 
         n++;
         if (n == Numremit) {
-            break;
-        }
+            break; }
     }
+
+
 
     TimeAlphaCurDraw(20, csr + 3, 0);
 }

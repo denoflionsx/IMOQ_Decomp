@@ -11,6 +11,7 @@ class ccLight;
 class ccMask;
 class ccStream;
 
+#line 48
 class ROOTTOWN {
 public:
     /* 0x00 */ int townCode;
@@ -76,6 +77,7 @@ public:
     }
     /* 0x1AC: vtable pointer */
 }; /* size 0x1b0 */
+#line 79
 typedef char check_size_ROOTTOWN[sizeof(ROOTTOWN) == 0x1b0 ? 1 : -1];
 
 class ICONPOS {

@@ -223,14 +223,18 @@ void ccThKyvia04(ccTscb* tscb)
         tscb->Breath(1);
 }
 
+#line 204
 ccBossKyvia04::ccBossKyvia04(int kLv)
 {
     int n;
     ccDummyPosChunk* dmy;
     kyviaCore* slv;
     int i;
-
     SetBaseParam(ccGetBossParam(15), &param);
+
+
+
+
     StFlg = 1;
     timeMode = 1;
     bossCam = 0;
@@ -242,57 +246,116 @@ ccBossKyvia04::ccBossKyvia04(int kLv)
     DmgAnmFlg = 0;
     WallGpFlg = 1;
     FightFlg = 0;
+
     DiscLV = 1;
     DiscMaxLV = 4;
+
+
     CoreLvCount = 0;
+
+
     AFcou = 0;
     AFtiming = 2;
+
+
     actAnmTbl = Kyvia04AnmTbl;
+
+
     OffExit();
+
     OnDraw();
+
+
+
     OnCheatHP();
+
+
+
     ClearVector(dirc);
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 400.0f;
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
+
+
     ccsc = ccStream::GetCCSAdrs("x04");
+
+
     clump = 0;
+
+
+
+
+
+
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex04nut0", 0);
     ChangeAction(0, 0, 4);
+
+
+
+
     dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
     sceVu0CopyVector(dummypos, dmy->pos);
+
     ClearVector(pos);
+
+
     DiscAnm = ((EVENTAREAB8*)worldman->eventmap)->discAnm;
+
+
+
     InitBossCamera(250.0f, 700.0f);
     CamRotX = 0.13f;
     bossCam->Xrot = CamRotX;
     SetZrotControl(bossCam, 1);
+
     anmw = new ccAnm;
     anmw->SetAnm(ccsc, "ANM_ex0batc0", 0);
+
     transDist = 0;
+
     t.color = 0x525221;
     t.colorAlpha = 30.0f;
     t.colorSpd = 0.0f;
     t.maxFrame = 80.0f;
     t.transparency = 0.5f;
     t.transSpd = -0.02f;
+
+
+
     InitAfterImage(anmw, 40);
+
     InitStageEffect();
+
+
     DefaultARGB = 0x30808080;
     ExARGB = 0x70808080;
+
     bossBlur = &_g_bossEffManager->m_blur;
     bossBlur->Enable();
     bossBlur->SetScale(1.0f);
     bossBlur->SetAbgr(DefaultARGB);
+
+
+
+
+
+
+
     KYVIATHIS = this;
+
     slaveNum[0] = 1;
     slaveCtrl[0] = new kyviaCore[1];
     slv = (kyviaCore*)slaveCtrl[0];
+
     SlaveCore = slv;
+
     CORE_THIS = SlaveCore;
+
     for (i = 0; i < 1; i++) {
         SetDammyCam(slv, bossCam);
         slv->CoreInit(kLv);
@@ -304,9 +367,12 @@ ccBossKyvia04::ccBossKyvia04(int kLv)
     MaxHP = SlaveCore->maxHP;
     SwitchHp = MaxHP / 5;
     HpProccess = 0;
+
+
     QuakeVector[0] = 10.0f;
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
+
     for (n = 0; n < 4; n++) {
         DmgGp[n] = 0;
         WallGp[n] = 0;
@@ -316,46 +382,68 @@ ccBossKyvia04::ccBossKyvia04(int kLv)
     }
 
     // Per-floor core points and gate walls
+
+
     CoreAppearPos[0][0] = -576.0f;
     CoreAppearPos[0][1] = -9903.0f;
     CoreAppearPos[0][2] = 910.0f;
     CoreAppearPos[0][3] = 1.0f;
+
+
     CoreAppearPos[1][0] = -2975.0f;
     CoreAppearPos[1][1] = -7733.0f;
     CoreAppearPos[1][2] = 910.0f;
     CoreAppearPos[1][3] = 1.0f;
+
+
     CoreAppearPos[2][0] = -733.0f;
     CoreAppearPos[2][1] = -4163.0f;
     CoreAppearPos[2][2] = 900.0f;
     CoreAppearPos[2][3] = 1.0f;
+
+
     CoreAppearPos[3][0] = 145.0f;
     CoreAppearPos[3][1] = -2176.0f;
     CoreAppearPos[3][2] = 900.0f;
     CoreAppearPos[3][3] = 1.0f;
+
+
+
+
     WallPos[0][0] = -1633.0f;
     WallPos[0][1] = -9180.0f;
     WallPos[0][2] = 1000.0f;
     WallPos[0][3] = 1.0f;
+
     WallPos2[0][0] = -1205.0f;
     WallPos2[0][1] = -8812.0f;
     WallPos2[0][2] = 1000.0f;
     WallPos2[0][3] = 1.0f;
+
+
     WallPos[1][0] = -3061.0f;
     WallPos[1][1] = -6186.0f;
     WallPos[1][2] = 1000.0f;
     WallPos[1][3] = 1.0f;
+
     WallPos2[1][0] = -2593.0f;
     WallPos2[1][1] = -6346.0f;
     WallPos2[1][2] = 1000.0f;
     WallPos2[1][3] = 1.0f;
+
+
     WallPos[2][0] = -720.0f;
     WallPos[2][1] = -3601.0f;
     WallPos[2][2] = 1000.0f;
     WallPos[2][3] = 1.0f;
+
     WallPos2[2][0] = 16.0f;
     WallPos2[2][1] = -4126.0f;
     WallPos2[2][2] = 1000.0f;
     WallPos2[2][3] = 1.0f;
+
+
+
     DeadSetPos[0] = 7.0f;
     DeadSetPos[1] = -1545.0f;
     DeadSetPos[2] = 1000.0f;
@@ -1308,27 +1396,28 @@ void ccBossKyvia04::SwitchActionPattern()
 
 }
 
+#line 1635
 void ccBossKyvia04::SwitchDeadCheck()
 {
     if (SlaveCore->kAtkFlg == 2) {
         CheckDmgSmokeEff();
     }
     else if (SlaveCore->kAtkFlg == 1) {
+
         ChangeAction(1, 0, 4);
         SlaveCore->SetAtkFlag(3);
     }
     else if (SlaveCore->kAtkFlg == 3) {
         SlaveCore->SetAtkFlag(2);
     }
-    else if (SlaveCore->kDmgFlg == 4) {
-        // Always true
+    else if (SlaveCore->kDmgFlg == 4) { // Always true
         if (actNum != 2 || actNum != 1) {
             ChangeAction(2, 0, 4);
         }
-
         SlaveCore->kDmgFlg = 0;
     }
 }
+#line 1653
 
 // Next core at each core point; final form after the last
 void ccBossKyvia04::CheckDiscMove()
@@ -1479,27 +1568,31 @@ int ccBossKyvia04::KyviaScene()
     return 0;
 }
 
+#line 1854
 // New smoke generator per SwitchHp of HP lost
 int ccBossKyvia04::CheckDmgSmokeEff()
 {
-    int dmyProccess;
-    sceVu0FMATRIX mat;
-    sceVu0FVECTOR DmgOffset;
-    sceVu0FVECTOR dmy;
-
+    int dmyProccess; sceVu0FMATRIX mat; sceVu0FVECTOR DmgOffset; sceVu0FVECTOR dmy;
     dmyProccess = HpProccess + 1;
+
+
     if (DiscLV != DiscMaxLV) return -1;
 
+
     if (MaxHP - SwitchHp * dmyProccess >= SlaveCore->GetHP()) {
+
         if (DmgGp[HpProccess]) return -1;
     }
     else {
         return -1;
     }
 
+
+
     ClearVector(DmgOffset);
     ClearVector(dmy);
     sceVu0UnitMatrix(mat);
+
     dmy[1] = -1100.0f;
     DmgOffset[1] = -fabs(ccRandF(300.0f));
     sceVu0RotMatrixZ(mat, mat, fabs(ccRandF(3.1415927f)));
@@ -1509,10 +1602,19 @@ int ccBossKyvia04::CheckDmgSmokeEff()
     sceVu0AddVector(DmgOffset, DmgOffset, dmy);
     DmgGp[HpProccess] = new ccParticleGenerator(KyviaDmgGenerator, &KyviaDmgGeneratorForceField[4], &KyviaDmgGeneratorForceField[1], 0, 0);
     sceVu0CopyVector(DmgGp[HpProccess]->pos, DmgOffset);
+
+
     startParticleGenerator(DmgGp[HpProccess]);
+
+
+
+
+
     HpProccess++;
+
     return HpProccess;
 }
+#line 1837
 
 // Falls back to the first living party member
 #line 1901
@@ -3324,18 +3426,17 @@ void ccBossKyvia04::Slave()
 
 }
 
+#line 4026
 int ccBossKyvia04::EntrySlave(int sn, int on)
-{
-    int ret;
-    kyviaCore* slv;
-    int i;
-
+{ int ret; kyviaCore* slv; int i;
     ret = -1;
+
     slv = (kyviaCore*)slaveCtrl[sn];
     for (i = 0; i < slaveNum[sn]; i++) {
         if (slv->CheckExit()) {
             slv->OffExit();
             slv->Order(on);
+
             if (FightFlg) {
                 slv->KyviaExModeOn();
                 slv->SetEnterPos(CoreAppearPos[CoreLvCount]);
@@ -3346,9 +3447,9 @@ int ccBossKyvia04::EntrySlave(int sn, int on)
 
             CoreLvCount++;
             ret = slv->CheckSlaveID();
+
             break;
         }
-
         slv++;
     }
 

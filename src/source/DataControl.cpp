@@ -472,22 +472,17 @@ void Data_Control::LoadData()
 
 }
 
+#line 535
 void Data_Control::DispButton(int dx, int dy)
 {
-    float spd;
-    int bn;
-    float sp0;
-    float sp1;
-    int cc;
-    float x;
-    float y;
-
+    float spd; int bn;
+    float sp0; float sp1;
+    int cc; float x; float y;
     if (ccSys->GetFrameRate() == 2) {
         spd = ccSys->count % 24;
         sp0 = 12.0f;
         sp1 = 24.0f;
-    }
-    else {
+    } else {
         spd = ccSys->count % 48;
         sp0 = 24.0f;
         sp1 = 48.0f;
@@ -496,16 +491,17 @@ void Data_Control::DispButton(int dx, int dy)
     if (spd >= sp0) {
         spd = sp1 - spd;
     }
-
     spd = 16.0f + 112.0f * spd / sp0;
-    bn = spd;
-    cc = bn;
+    bn = spd; cc = bn;
     spd = 128.0f - cc;
     spd /= 600.0f;
     spd += 0.9f;
+
     spd = spd * 0.9;
+
     x = dx;
     y = dy;
+
     m_Cur->SetTexPos(28, 0, 1);
     m_Cur->SetSize(16, 16);
     m_Cur->SetPos(x, y);
@@ -515,50 +511,53 @@ void Data_Control::DispButton(int dx, int dy)
     m_Cur->SetCenter(0.0f, 0.0f);
     m_Cur->SendPacket();
 }
+#line 577
 
+#line 576
 void Data_Control::TimeAlphaCurDraw(int x, int y, int Modeflg)
 {
     int TmpAlpha;
-    int tp0;
-    int tp1;
-    int Sw;
-    int pn;
-
+    int tp0; int tp1;
+    int Sw; int pn;
     if ((Sw = ccSys->GetFrameRate()) == 2) {
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
-    }
-    else {
+    } else {
         TmpAlpha = (ccSys->count * 4) % 0xA0;
         tp0 = 0x50;
         tp1 = 0xA0;
     }
+
 
     if (TmpAlpha >= tp0) {
         TmpAlpha = tp1 - TmpAlpha;
     }
 
     if (Modeflg) {
+
+
+
         m_Cur->SetAlpha((int)(48.0f + TmpAlpha));
         m_Cur->SetTexPos(0, 0, 1);
         m_Cur->SetSize(13, 10);
     }
     else {
+
         pn = saveSys->GetResult();
         if (pn & 0x8000) { TmpAlpha = 0x50; }
-
         if (pn & 0x3000) { TmpAlpha = 0x50; }
 
         m_Cur->SetAlpha((int)(48.0f + TmpAlpha));
         m_Cur->SetTexPos(13, 0, 1);
         m_Cur->SetSize(14, 11);
     }
-
     m_Cur->SetPos(x, y);
     m_Cur->MakePacket(0, 1);
     m_Cur->SendPacket();
+
     m_Cur->SetAlpha(0x80);
+
 }
 
 #line 627
@@ -626,38 +625,55 @@ void Data_Control::InfoMessage(int pn, bool FLG)
 
 }
 
+#line 692
 void Data_Control::YesNoDialogue(int dialog, bool FLG)
 {
-    char ColStr[10] = "";
-    int Y;
-    int Y2;
 
+
+
+    char ColStr[10] = ""; int Y; int Y2;
     strcpy(ColStr, "#G");
+
     Y = 3; Y2 = 4;
+
+
     if (FLG) {
+
         Y = 5; Y2 = 6;
     }
 
     if (!dialog) {
         strcat(ColStr, STR_NO);
+
         m_KanjiDia[1].SetDrawPos(Info_X, Info_Y + Y * m_hi);
         m_KanjiDia[1].Disp(STR_YES, -1, 1.0f, 1.0f);
+
         m_KanjiDia[0].SetDrawPos(Info_X, Info_Y + Y2 * m_hi);
         m_KanjiDia[0].Disp(ColStr, -1, 1.0f, 1.0f);
+
+
         m_CurXY.X = Info_X - 12;
         m_CurXY.Y = Info_Y + Y2 * m_hi + 3;
     }
     else {
+
+
         strcat(ColStr, STR_YES);
+
         m_KanjiDia[1].SetDrawPos(Info_X, Info_Y + Y * m_hi);
         m_KanjiDia[1].Disp(ColStr, -1, 1.0f, 1.0f);
+
         m_KanjiDia[0].SetDrawPos(Info_X, Info_Y + Y2 * m_hi);
         m_KanjiDia[0].Disp(STR_NO, -1, 1.0f, 1.0f);
+
         m_CurXY.X = Info_X - 12;
         m_CurXY.Y = Info_Y + Y * m_hi + 3;
     }
 
+
     TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 1);
+
+
 }
 
 #line 744
@@ -698,83 +714,148 @@ void Data_Control::WriteDataList()
     }
 }
 
+#line 784
 void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
 {
+
     char LV[10] = "", H[10] = "", M[10] = "", S[10] = "", VOLNUM[10] = "";
     char NO[10] = "";
     char Str_LV[20] = "", Str_TIME[40] = "";
     char Str_Par[50] = "";
-    int DispFlg;
-    int playtime;
-    int hour;
-    int minute;
-    int second;
-    int n;
+    int DispFlg; int playtime; int hour; int minute; int second; int n; DispFlg = 1;
 
-    DispFlg = 1;
+
+
     playtime = infoState->playtime;
+
+
     hour = playtime / 216000;
+
+
     playtime -= hour * 216000;
+
+
+
     minute = playtime / 3600;
+
+
     playtime -= minute * 3600;
+
+
     second = playtime / 60;
+
+
+
+
+
     if (m_PrevFlg == 0) {
         if (infoState->clearFlag >= volumeNum) {
+
             dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
             dec2sjis(no + 1, NO, 2, 2);
+
+
+
             sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
+
+
             for (n = 0; n < 4; n++) m_KanjiPar[n].SetColor(6);
+
         } else if (infoState->parodyFlag) {
+
             dec2sjis(no + 1, NO, 2, 2);
             sprintf(Str_Par, "%s%s\x81\x40\x81\x40%s", STR_DATA, NO, STR_PARODY);
+
             for (n = 0; n < 4; n++) m_KanjiPar[n].SetColor(18);
-        }
-        else {
+        } else {
             dec2sjis(no + 1, NO, 2, 2);
+
+
+
             sprintf(Str_Par, "%s%s", STR_DATA, NO);
+
             for (n = 0; n < 4; n++) m_KanjiPar[n].SetColor(7);
         }
+
     }
+
+
     else if (infoState->clearFlag >= volumeNum - 1) {
+
         dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
         dec2sjis(no + 1, NO, 2, 2);
+
+
+
         sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
+
+
         for (n = 0; n < 4; n++) m_KanjiPar[n].SetColor(6);
+
     }
     else {
+
+
+
+
+
+
         DispFlg = 0;
     }
 
+
+
+
+
+
+
     if (infoState->status && DispFlg) {
+
+
         dec2sjis(infoState->level, LV, 2, 2);
         dec2sjis(hour, H, 3, 1);
         dec2sjis(minute, M, 2, 2);
         dec2sjis(second, S, 2, 2);
+
+
         strcpy(Str_LV, STR_LV);
         strcat(Str_LV, LV);
+
+
+
         sprintf(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
+
         m_KanjiPar[3].SetDrawPos(Par_X, Par_Y);
         m_KanjiPar[3].Disp(Str_Par, -1, 1.0f, 1.0f);
+
         SetPosII(&m_KanjiPar[0], Par_X, Par_Y + m_hi);
         m_KanjiPar[0].Disp(Str_LV, -1, 1.0f, 1.0f);
+
         SetPosII(&m_KanjiPar[1], Par_X, Par_Y + m_hi * 2);
         m_KanjiPar[1].Disp(infoState->name, -1, 1.0f, 1.0f);
+
         SetPosII(&m_KanjiPar[2], Par_X, Par_Y + m_hi * 3);
         m_KanjiPar[2].Disp(Str_TIME, -1, 1.0f, 1.0f);
+
     }
     else {
         for (n = 0; n < 4; n++) m_KanjiPar[n].SetColor(7);
 
         SetPosII(&m_KanjiPar[0], Par_X, Par_Y + m_hi);
+
         if (m_PrevFlg) {
+
             if (infoState->status) m_KanjiPar[0].Disp(STR_NOFLG_DETA, -1, 1.0f, 1.0f);
             else m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
+
         }
         else {
             m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
         }
     }
+
 }
+#line 858
 
 Data_Control::Data_Control()
 {

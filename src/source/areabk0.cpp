@@ -127,29 +127,28 @@ static void SetFloatRockParam(FLOATROCK* rock)
     }
 }
 
+#line 136
 EVENTAREAB8::EVENTAREAB8()
 {
-    int i;
-    int j;
-    int r;
-    int g;
+    int i; int j;
+    int r; int g;
     int b;
     sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-    unsigned int fogcolor;
-    ccDummyPosRotChunk* dmy;
-    sceVu0FVECTOR pos2;
-    ccCoord* coord;
-    sceVu0FVECTOR diff;
-
+    unsigned int fogcolor; ccDummyPosRotChunk* dmy; sceVu0FVECTOR pos2; ccCoord* coord; sceVu0FVECTOR diff;
     for (j = 0; j < 10; ++j)
         for (i = 0; i < 10; ++i)
             floatRockPos[i][j] = 0;
 
+
+
+
+
     ccs = ccStream::GetCCSAdrs("se1_6");
+
     if (game->field == 12) {
         bodyccs = ccStream::GetCCSAdrs("se4_9");
     }
@@ -158,26 +157,30 @@ EVENTAREAB8::EVENTAREAB8()
     g = 0;
     b = 0;
     fogcolor = r | (g << 8) | (b << 16);
+
+
     cc3d->SetFog(6000.0f, 20000.0f, 0.0f, 90.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
+
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
-
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
 
     modelNum = 1;
     anmNum = 1;
+
     for (i = 0; i < modelNum; i++) {
         modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLEB8[i]);
     }
-
     for (i = 0; i < anmNum; i++) {
         anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLEB8[i], 1);
     }
@@ -187,6 +190,8 @@ EVENTAREAB8::EVENTAREAB8()
         anmArray[0]->anm->SetHitMatrix();
     }
 
+
+
     bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6bac1", 0));
     bg[0]->SetFogSw(0);
     bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_1", 0));
@@ -195,7 +200,10 @@ EVENTAREAB8::EVENTAREAB8()
     bg[2]->SetFogSw(0);
     bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6moo1", 0));
     bg[3]->SetFogSw(0);
+
+
     discAnm = new ccAnm;
+
     switch (game->field) {
     case 9:
         discCnt = 2;
@@ -213,14 +221,22 @@ EVENTAREAB8::EVENTAREAB8()
 
     move = 1;
     discAnm->AnimateForward();
+
+
+
+
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
+
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_6bg1a", 0), 0);
     GetSubst(lgtAnm, eventareaB8Light[0].lightName);
     lgtAnm->AnimateForward();
+
     lightNum = 0;
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
+
     for (i = 0; i < sizeof(eventareaB8Light) / sizeof(LIGHT_INFO); i++) {
         switch (eventareaB8Light[i].type) {
         case 0:
@@ -239,13 +255,18 @@ EVENTAREAB8::EVENTAREAB8()
         }
     }
 
+
+
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+
+
+
     if (game->field != 12) {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
-    }
-    else {
+    } else {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
         sceVu0CopyVector(pos2, dmy->pos);
         pos2[0] = 82.0f;
@@ -254,19 +275,25 @@ EVENTAREAB8::EVENTAREAB8()
         pos2[3] = 3.1415927f;
     }
 
+
+
     sceVu0CopyVector(discPos, dmy->pos);
+
     if (game->field != 12) {
         worldman->SetTransMode(1);
     }
+
 
     switch (game->field) {
     case 9:
         cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera2_4", 0);
         coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy2_4", 0);
+
         if (game->GetFieldPrev() == game->GetField()) {
             discAnm->_AnimateFrame(0x1A300);
             discAnm->AnimateForward();
         }
+
         break;
     case 10:
         cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera3_3", 0);
@@ -279,43 +306,53 @@ EVENTAREAB8::EVENTAREAB8()
     }
 
     for (i = 0; i < 6; i++) body[i] = 0;
-
     bodyanm = 0;
+
     if (game->field != 12) {
         coord->GetWorldPos(pos);
         sceVu0AddVector(pos, pos, discPos);
         worldman->SetStartPos(pos);
-    }
-    else {
+    } else {
         worldman->SetStartPos(pos2);
+
+
         body[0] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit01", 0));
         body[1] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit02", 0));
         body[2] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit03", 0));
+
         pos2[0] = -1587.0f;
         pos2[1] = -9111.0f;
         pos2[2] = 0.0f;
         body[0]->SetTransMatrix(pos2);
+
         pos2[0] = -2919.8f;
         pos2[1] = -6224.6f;
         pos2[2] = 0.0f;
         body[1]->SetTransMatrix(pos2);
+
         pos2[0] = -390.7f;
         pos2[1] = -3812.4f;
         pos2[2] = 0.0f;
         body[2]->SetTransMatrix(pos2);
+
+
         body[0]->HitDisable();
         body[1]->HitDisable();
         body[2]->HitDisable();
         body[0]->HitEnable();
         body[1]->HitEnable();
         body[2]->HitEnable();
+
         body[0]->SetHitMatrix(body[0]->matrix);
         body[1]->SetHitMatrix(body[1]->matrix);
         body[2]->SetHitMatrix(body[2]->matrix);
+
         bodyanm = new ccAnm;
         bodyanm->SetAnm(bodyccs, "ANM_se4_7_1a", 0);
         bodyanm->HitEnable();
     }
+
+
 
     for (i = 0; i < 40; i++) {
         SetFloatRockParam(&rock[i]);
@@ -323,10 +360,10 @@ EVENTAREAB8::EVENTAREAB8()
     }
 
     effccs = ccStream::GetCCSAdrs("town_z");
+
     for (i = 0; i < 25; i++) {
         cloud[i] = 0;
     }
-
     for (i = 0; i < 25; i++) {
         cloud[i] = new CLOUD;
         cloud[i]->Init(effccs, 1);
@@ -334,7 +371,6 @@ EVENTAREAB8::EVENTAREAB8()
 
     if (game->field != 12) {
         sceVu0FVECTOR diff = { 0.0f, 0.0f, 0.0f, 0.0f };
-
         worldman->SetTransCenter(pos);
         worldman->SetTransDiff(diff);
         sceVu0CopyVector(discPrevPos, pos);
@@ -432,6 +468,7 @@ void EVENTAREAB8::DrawFloor()
     return;
 }
 
+#line 475
 void EVENTAREAB8::Move()
 {
     if (game->field != 9) {
@@ -439,11 +476,9 @@ void EVENTAREAB8::Move()
         if (game->field == 10) {
             if (discCnt == 3) discCnt = 2;
         }
-
         if (game->field == 11) {
             if (discCnt == 4) discCnt = 3;
-        }
-    }
+        } }
 }
 
 #line 486

@@ -883,6 +883,7 @@ static inline float GetBoundingBoxNearClip(const ccView* view)
     return view->bboxClipMin[3];
 }
 
+#line 2303
 void ccShadowModel::Draw(ccDrawModelParam* param)
 {
     ccShadowPacket* shd;
@@ -897,6 +898,13 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     ccLayer* layer;
     shdTransPacket* pk;
 
+
+
+
+
+
+
+
     if (!(shd = GetShadowPacket(ccDrawEnv::active))) {
         return;
     }
@@ -904,48 +912,111 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     if (!shd->type) {
         return;
     }
-
     if (!mmat->csBoneSize) {
         return;
     }
-
     alpha = ccDrawEnv::active->shadowAlpha;
-    if (alpha <= 0) {
-        return;
-    }
 
+    if (alpha <= 0) { return; }
     if (alpha > 0x80) {
+
+
+
+
         alpha = 0x80;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     s = static_cast<Spad01*>(ccSpadAlloc(sizeof(Spad01)));
+
+
+
+
+
 
     sceVu0UnitMatrix(s->m0);
     s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = 1.0f / vertexScale;
+
+
     sceVu0InversMatrix(s->m1, *param->local_world);
     s->m1[3][0] = s->m1[3][1] = s->m1[3][2] = 0.0f;
+
+
+
+
     sceVu0CopyVector(s->sv, ccDrawEnv::active->shadowVector);
     sceVu0ApplyMatrix(s->ln, s->m1, s->sv);
     sceVu0MulMatrix(s->m1, s->m1, s->m0);
     sceVu0ApplyMatrix(s->sv, s->m1, s->sv);
     if (shd->type == 3) {
         ClearVector(s->sv);
-    }
-    else {
+
+
+
+    } else {
         sceVu0ScaleVector(s->sv, s->sv, ccDrawEnv::active->shadowLength);
     }
-
     s->sv[3] = 0.0f;
+
+
+
     view = GetShadowView(shd);
     sceVu0MulMatrix(s->ls, view->world_screen, *param->local_world);
+
+
     sceVu0CopyVector(s->bbox[0], bbox->vertex[0]);
     sceVu0CopyVector(s->bbox[1], bbox->vertex[1]);
     sceVu0ScaleVector(s->bbox[2], s->ln, ccDrawEnv::active->shadowLength);
     bf = _ccCheckBoundingBoxEx(s->bbox, view, s->ls, (spointer)mc0_CheckBoundingBoxShadow >> 3);
     if (bf) {
+
         sceVu0UnitMatrix(s->m0);
         s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = vertexScale;
+
+
         sceVu0MulMatrix(s->ls, s->ls, s->m0);
+
+
+
+
+
+
+
+
+
+
         view->GetScreenClip(s->spos);
         w = (short)(1 << shd->buffTw);
         h = (short)(1 << shd->buffTh);
@@ -959,12 +1030,24 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
         s->m1[3][1] = (4096.0f - h) / 2.0f;
         sceVu0MulMatrix(s->m0, s->m1, s->m0);
         sceVu0MulMatrix(s->ls, s->m0, s->ls);
+
+
+
         sceVu0CopyMatrix(s->lc, s->ls);
         sceVu0UnitMatrix(s->cs);
+
+
+
+
         nc = GetBoundingBoxNearClip(view);
         if (nc < 8.0f) {
             nc = 8.0f;
         }
+
+
+
+
+
 
         s->clipXY[0] = 0.5f * (4096.0f - w);
         s->clipXY[1] = 0.5f * (4096.0f - h);
@@ -976,6 +1059,10 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
         s->clipZ[3] = 1.0f;
         sceVu0MulMatrix(s->m1, s->m0, view->view_screen);
         sceVu0ApplyMatrix(s->clipZ, s->m1, s->clipZ);
+
+
+
+
         s->shd = shd;
         switch (shd->type) {
         case 1:
@@ -998,9 +1085,18 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             break;
         }
 
+
+
+
+
+
+
+
+
         sceVu0OuterProduct(s->n, (*param->local_world)[0], (*param->local_world)[1]);
         f = sceVu0InnerProduct(s->n, (*param->local_world)[2]);
         if (f < 0.0f) {
+
             s->color2 = s->color0;
             s->color0 = s->color1;
             s->color1 = s->color2;
@@ -1009,8 +1105,93 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             s->alpha1 = s->alpha2;
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         layer = &shd->layer;
+
+
         if ((pk = AllocShadowTransferPacket(layer))) {
+
+
             SetDmaTag(&pk->d0.dmaTag, 0x10, 0x13);
             pk->d0.dmaTag.p[0] = 0x13000000;
             pk->d0.dmaTag.p[1] = 0x05000000;
@@ -1018,6 +1199,16 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.vifTag0[1] = 0;
             pk->d0.vifTag0[2] = 0;
             pk->d0.vifTag0[3] = 0x6C114184;
+
+
+
+
+
+
+
+
+
+
             pk->d0.up.clipXY0[0] = -1.0f * s->clipXY[0];
             pk->d0.up.clipXY0[1] = -1.0f * s->clipXY[1];
             pk->d0.up.clipXY0[2] = 0.0f;
@@ -1026,7 +1217,13 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.up.clipXY1[1] = s->clipXY[3];
             pk->d0.up.clipXY1[2] = 0.0f;
             pk->d0.up.clipXY1[3] = 1.0f;
+
+
             sceVu0CopyVector(pk->d0.up.clipZ, s->clipZ);
+
+
+
+
             pk->d0.up.clipMin[0] = 0.0f;
             pk->d0.up.clipMin[1] = 0.0f;
             pk->d0.up.clipMin[2] = 0.0f;
@@ -1035,6 +1232,17 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.up.clipMax[1] = 4095.75f;
             pk->d0.up.clipMax[2] = 0.0f;
             pk->d0.up.clipMax[3] = view->bboxClipMax[3];
+
+
+
+
+
+
+
+
+
+
+
             sceVu0CopyMatrix(pk->d0.up.local_screen, s->ls);
             pk->d0.up.gtag0[0] = 0x8002 | ((ulong)0x1122C000 << 32);
             pk->d0.up.gtag0[1] = 0xEEEEEEEEEEEEEEEE;
@@ -1043,23 +1251,44 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.up.color0 = s->color0;
             pk->d0.up.color1 = s->color1;
             pk->d0.up.color0a = pk->d0.up.color1a = 1;
+
             pk->d0.up.alpha0 = s->alpha0;
             pk->d0.up.alpha1 = s->alpha1;
             pk->d0.up.alpha0a = pk->d0.up.alpha1a = 0x43;
+
             sceVu0CopyVector(pk->d0.up.lightNormal, s->ln);
             sceVu0CopyVector(pk->d0.up.shadowVector, s->sv);
+
             pk->d0.vifTag1[0] = 0x14000000 | ((spointer)mc_DrawShadow1 >> 3);
             pk->d0.vifTag1[1] = 0;
             pk->d0.vifTag1[2] = 0;
             pk->d0.vifTag1[3] = 0;
+
+
             SetRefTag(&pk->d1.dmaTag, mmat->csBoneData, mmat->csBoneSize);
+
+
             SetDmaTag(&pk->d2.dmaTag, 0x20, 0);
+
+
             shd->AddPacket(alpha, pk, &pk->d2);
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
     ccSys->spadAdrs = (upointer)s;
 }
+#line 1063
 
 static inline void PrependShadowPacket(ccDrawPacketCtrl* ctrl, sceDmaTag* tag, ulong value)
 {
@@ -1170,6 +1399,7 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
 
 }
 
+#line 2839
 static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int flag, unsigned int mask)
 {
     tfb_Packet* pk;
@@ -1181,34 +1411,118 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     short h;
     short tbw0;
 
-    pk = (tfb_Packet*)zzGetWork(&layer->packetCtrl, sizeof(tfb_Packet) + sizeof(tfb_Gif01));
-    if (!pk) {
-        return;
-    }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    pk = (tfb_Packet*)zzGetWork(&layer->packetCtrl, sizeof(tfb_Packet) + sizeof(tfb_Gif01));
+
+    if (!pk) {
+        return; }
     PrependShadowPacket(&layer->packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000011);
+
+
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
+
+
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x51000010;
+
+
+
+
+
+
+
+
+
+
     if (!flag) {
         sbp0 = ccSys->fbuffAdrs[(ccSys->page + 1) & 1];
         spsm = ccSys->fbuffType;
-    }
-    else {
+    } else {
         sbp0 = ccSys->zbuffAdrs;
         spsm = ccSys->zbuffType;
     }
-
     sbw0 = ccSys->screenW < 64 ? 1 : ccSys->screenW / 64;
     layer->view->GetScreenClip(spos);
     layer->view->GetWindowPos(wpos);
+
+
+
+
     h = 1 << th;
     tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) / 64;
+
+
+
     ((ulong*)&pk->gif0.g0Tag)[1] = 0xEEEEEEEEEEEEEEEE;
     ((ulong*)&pk->gif0.g0Tag)[0] = 0x800F | ((ulong)0x118B4000 << 32);
+
+
+
+
+
+
+
+
+
     *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
     pk->gif0.g0.framea = 0x4D;
     *(ulong*)&pk->gif0.g0.zbuf = (slong)1 << 32;
@@ -1217,6 +1531,8 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->gif0.g0.fbaa = 0x4B;
     *(ulong*)&pk->gif0.g0.xyoffset = 0;
     pk->gif0.g0.xyoffseta = 0x19;
+
+
     *(ulong*)&pk->gif0.g0.tex1 = 0;
     pk->gif0.g0.tex1a = 0x15;
     *(ulong*)&pk->gif0.g0.clamp = 5;
@@ -1225,6 +1541,7 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->gif0.g0.rgbaqa = 1;
     *(ulong*)&pk->gif0.g0.test = 0x30000;
     pk->gif0.g0.testa = 0x48;
+
     *(ulong*)&pk->gif0.g1[0].texflush = 0;
     pk->gif0.g1[0].texflusha = 0x3F;
     *(ulong*)&pk->gif0.g1[0].tex0 = ((slong)sbp0 | ((slong)sbw0 << 14) | ((slong)spsm << 20)) | (0x64000000 | ((slong)6 << 32));
@@ -1239,7 +1556,10 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->gif0.g1[0].uv1a = 3;
     *(ulong*)&pk->gif0.g1[0].xyz1 = ((short)(1 << tw) << 4) | ((slong)(h << 4) << 16);
     pk->gif0.g1[0].xyz1a = 5;
+
+
 }
+#line 2894
 
 static inline void SetFillTag(sceGifTag* tag, int alpha)
 {
@@ -1296,56 +1616,142 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->gif0.g0.xyz1a = 5;
 }
 
+#line 3187
 void ccShadowPacket::TransShadowTex(int flag)
 {
-    static int zureTbl[10][2] = {
-        { 0, 0 }, { 16, 16 }, { -16, -16 }, { 0, 14 }, { -14, -8 }, { 14, -8 }, { 16, 16 }, { -16, 16 }, { 16, -16 }, { -16, -16 },
-    };
-    int ctrl;
-    BuffTransShdPacket* pk;
-    short w;
-    short h;
-    short tw;
-    short th;
-    short tbp0;
-    short tbw0;
-    sceVu0IVECTOR spos;
-    int i;
-    int zurex;
-    int zurey;
-    int num;
-
+    static int zureTbl[10][2] = { { 0, 0 }, { 16, 16 }, { -16, -16 }, { 0, 14 }, { -14, -8 }, { 14, -8 }, { 16, 16 }, { -16, 16 }, { 16, -16 }, { -16, -16 }, }; int ctrl; BuffTransShdPacket* pk; short w; short h; short tw; short th; short tbp0; short tbw0; sceVu0IVECTOR spos; int i; int zurex; int zurey; int num;
     num = type < 2 ? multi : 1;
     ctrl = shift;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     pk = (BuffTransShdPacket*)zzGetWork(&layer.packetCtrl, num * sizeof(BuffTransShdGif00_Sprite) + 0xB0);
     if (!pk) {
-        return;
-    }
-
+        return; }
     PrependShadowPacket(&layer.packetCtrl, reinterpret_cast<sceDmaTag*>(pk), (unsigned int)(((num * sizeof(BuffTransShdGif00_Sprite) + 0xBF) >> 4) + 0x1FFFFFFF));
+
+
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
+
+
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = ((num * sizeof(BuffTransShdGif00_Sprite) + 0x90) >> 4) | 0x51000000;
+
+
+
+
+
+
+
     w = 1 << buffTw;
     h = 1 << buffTh;
     tw = buffTw;
     th = buffTh;
+
     tbw0 = w < 64 ? 1 : w >> 6;
     tbp0 = buffAdrs;
     layer.view->GetScreenClip(spos);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     ((ulong*)&pk->gif0.f1Tag)[0] = ((num * sizeof(BuffTransShdGif00_Sprite) + 0x80) >> 4) | (0x8000 | ((ulong)0x10AB4000 << 32));
+
+
+
+
+
+
     ((ulong*)&pk->gif0.f1Tag)[1] = 0xEEEEEEEEEEEEEEEE;
+
+
     pk->gif0.f1.texflusha = 0x3F;
     pk->gif0.f1.texaa = 0x3B;
     pk->gif0.f1.tex0a = 6;
     pk->gif0.f1.tex1a = 0x14;
+
+
+
+
+
     pk->gif0.f1.testa = 0x47;
     pk->gif0.f1.zbufa = 0x4E;
+
+
     pk->gif0.f1.alphaa = 0x42;
     pk->gif0.f1.rgbaqa = 1;
+
+
     *(ulong*)&pk->gif0.f1.texflush = 0;
     *(ulong*)&pk->gif0.f1.texa = SCE_GS_SET_TEXA(alpha, 1, 0);
     if (type == 2 || type == 3) {
@@ -1353,6 +1759,7 @@ void ccShadowPacket::TransShadowTex(int flag)
         *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0x3F800000);
     }
     else if (!flag) {
+
         *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
         *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0, 0, 0, 0x80, 0x3F800000);
     }
@@ -1360,17 +1767,33 @@ void ccShadowPacket::TransShadowTex(int flag)
         *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 0, tw, th, 1, 0, 0, 0, 0, 0, 0);
         *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0, 0, 0, alpha, 0x3F800000);
     }
-
     *(ulong*)&pk->gif0.f1.tex1 = SCE_GS_SET_TEX1(0, 0, 1, 0, 0, 0, 0);
+
+
+
+
+
     *(ulong*)&pk->gif0.f1.test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
     *(ulong*)&pk->gif0.f1.zbuf = SCE_GS_SET_ZBUF(0, 0, 1);
+
+
     *(ulong*)&pk->gif0.f1.alpha = alphaBlendTbl[0];
+
+
     for (i = 0; i < num; i++) {
         pk->gif0.f1.sp[i].clampa = 8;
         pk->gif0.f1.sp[i].uv0a = 3;
         pk->gif0.f1.sp[i].xyz0a = 0xD;
         pk->gif0.f1.sp[i].uv1a = 3;
         pk->gif0.f1.sp[i].xyz1a = 5;
+
+
+
+
+
+
+
+
         zurex = zureTbl[i + num * (num - 1) / 2][0] * ctrl >> 4;
         zurey = zureTbl[i + num * (num - 1) / 2][1] * ctrl >> 4;
         *(ulong*)&pk->gif0.f1.sp[i].clamp = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
@@ -1378,7 +1801,15 @@ void ccShadowPacket::TransShadowTex(int flag)
         *(ulong*)&pk->gif0.f1.sp[i].xyz1 = SCE_GS_SET_XYZ(spos[2] + zurey, spos[3] + zurey, 0);
         *(ulong*)&pk->gif0.f1.sp[i].uv0 = SCE_GS_SET_UV(0, 0);
         *(ulong*)&pk->gif0.f1.sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
+
+
+
+
+
+
+
     }
+
 }
 
 #line 3386
@@ -1549,55 +1980,83 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
 
 }
 
+#line 3557
 void ccShadowPacket::SetShadowPacket()
 {
     Spad01* s;
-    ccShadowPacketList* pl;
-    int flag;
-
+    ccShadowPacketList* pl; int flag;
     if (!plistRoot) {
         return;
     }
-
     s = (Spad01*)ccSpadAlloc(sizeof(Spad01));
+
+
+
+
+
+
+
     if (type == 2 || type == 3) {
+
         TransShadowTex(0);
+
+
         for (pl = plistRoot; pl; pl = pl->next) {
             AddPacketFront(&layer.packetCtrl, pl->tags, pl->tage);
         }
 
+
         SetShadowGSReg(&layer, buffAdrs, zbuffAdrs, 0, buffTw, buffTh);
+
+
         FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0, -1, 0);
+
+
         TransFrameBuffer(&layer, zbuffAdrs, 0x30, buffTw, buffTh, 1, 0);
-        plistRoot = 0;
-    }
+        plistRoot = 0; }
     else {
+
+
         flag = plistNum < 2 && plistRoot->alpha == 0x80 ? 0 : 1;
+
+
+
         TransShadowTex(flag);
+
         for (pl = plistRoot; pl; pl = pl->next) {
             if (flag) {
+
                 FillShadowBuff(pl->alpha);
+
+
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, 2, 0xFF000000);
             }
             else {
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, 2, 0);
             }
 
+
             AddPacketFront(&layer.packetCtrl, pl->tags, pl->tage);
+
+
             SetShadowGSReg(&layer, buffAdrs, zbuffAdrs, 0, buffTw, buffTh);
+
+
             if (!pl->next) {
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x808080, -1, 0);
-            }
-            else {
+            } else {
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, -1, 0xFF000000);
             }
         }
 
-        TransFrameBuffer(&layer, zbuffAdrs, 0x30, buffTw, buffTh, 1, 0);
-        plistRoot = 0;
-    }
 
-    plistNum = 0;
+
+        TransFrameBuffer(&layer, zbuffAdrs, 0x30, buffTw, buffTh, 1, 0);
+
+
+
+        plistRoot = 0;
+    } plistNum = 0;
     ccSys->spadAdrs = (upointer)s;
 }
 

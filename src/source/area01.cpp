@@ -27,10 +27,10 @@ LIGHT_INFO eventarea01Light[11] = {
     { 1, "LGT_se1_1omn06" }, { 1, "LGT_se1_1omn07" }, { 1, "LGT_se1_1omn08" }, { 1, "LGT_se1_1omn09" }, { 1, "LGT_se1_1omn10" },
 };
 
+#line 53
 EVENTAREA01::EVENTAREA01()
 {
-    int i;
-    int r;
+    int i; int r;
     int g;
     int b;
     sceVu0FVECTOR amb;
@@ -39,45 +39,65 @@ EVENTAREA01::EVENTAREA01()
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
+
+
+
     ccs = ccStream::GetCCSAdrs("se1_1");
     r = 30;
     g = 30;
     b = 30;
+
+
+
+
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
+
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
-
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
 
     modelNum = 7;
     anmNum = 1;
+
     for (i = 0; i < modelNum; i++) {
         modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE01[i]);
     }
-
     for (i = 0; i < anmNum; i++) {
         anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE01[i]);
     }
 
+
+
+
     bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_1bg1", 0));
     bg[0]->SetFogSw(0);
+
+
+
+
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
+
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_1bac1a", 0), 0);
     GetSubst(lgtAnm, eventarea01Light[0].lightName);
     lgtAnm->AnimateForward();
+
     lightNum = 0;
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
+
     for (i = 0; i < sizeof(eventarea01Light) / sizeof(LIGHT_INFO); i++) {
         switch (eventarea01Light[i].type) {
         case 0:
@@ -96,16 +116,32 @@ EVENTAREA01::EVENTAREA01()
         }
     }
 
+
+
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+
     ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker_ev01", 0);
+
     dmy->pos[3] = dmy->rot[2];
     worldman->SetStartPos(dmy->pos);
+
+
+
+
     char* effPosName[7] = {
         "DMY_effpoint01", "DMY_effpoint02", "DMY_effpoint03", "DMY_effpoint04", "DMY_effpoint05", "DMY_effpoint06", "DMY_effpoint07",
     };
+
+
+
+
+
+
+
     for (i = 0; i < 7; i++) {
         eff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
         eff[i]->prim = (unsigned int)eff[i]->prim & ~0x20;
@@ -114,11 +150,12 @@ EVENTAREA01::EVENTAREA01()
         effLife2[i] = fieldrand(15) + 1;
     }
 
+
     for (i = 0; i < 7; i++) {
         ccDummyPosChunk* dmyPos = (ccDummyPosChunk*)GetChunk(ccs, effPosName[i]);
-
         sceVu0CopyVector(effPos[i], dmyPos->pos);
     }
+
 }
 
 #line 183

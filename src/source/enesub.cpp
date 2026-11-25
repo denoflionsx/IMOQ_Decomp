@@ -85,73 +85,87 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 109
 // Packed 8-bit HSV: V low, H high
 unsigned int hsv2rgb(unsigned int col)
 {
     sceVu0IVECTOR ivec;
     sceVu0FVECTOR fvec;
-    float p1;
-    float p2;
+    float p1; float p2;
     float p3;
-    float h;
-    float s;
-    float v;
+    float h; float s; float v;
     unsigned int dcol;
-    float f;
-    float i;
-
+    float f; float i;
     ivec[0] = col & 0xFF;
     ivec[1] = (col >> 8) & 0xFF;
     ivec[2] = (col >> 16) & 0xFF;
     ivec[3] = 0;
+
     sceVu0ITOF0Vector(fvec, ivec);
     sceVu0ScaleVector(fvec, fvec, 1.0f / 255.0f);
+
     h = fvec[2];
     s = fvec[1];
     v = fvec[0];
+
+
+
     h *= 6.0f;
     f = modff(h, &i);
     p1 = v * (1.0f - s);
     p2 = v * (1.0f - s * f);
     p3 = v * (1.0f - s * (1.0f - f));
+
     switch ((int)i) {
     case 0:
+
         fvec[0] = v;
         fvec[1] = p3;
         fvec[2] = p1;
         break;
     case 1:
+
         fvec[0] = p2;
         fvec[1] = v;
         fvec[2] = p1;
         break;
     case 2:
+
         fvec[0] = p1;
         fvec[1] = v;
         fvec[2] = p3;
         break;
     case 3:
+
         fvec[0] = p1;
         fvec[1] = p2;
         fvec[2] = v;
         break;
     case 4:
+
         fvec[0] = p3;
         fvec[1] = p1;
         fvec[2] = v;
         break;
     case 5:
+
         fvec[0] = v;
         fvec[1] = p1;
         fvec[2] = p2;
         break;
     }
 
+
+
     sceVu0ScaleVector(fvec, fvec, 255.0f);
     sceVu0FTOI0Vector(ivec, fvec);
+
     dcol = ivec[0] | ivec[1] << 8 | ivec[2] << 16;
     return dcol;
+
+
 }
+#line 155
 
 // FAKEMATCH
 static int DroppedBG()
@@ -159,47 +173,38 @@ static int DroppedBG()
     return worldman->GetBG();
 }
 
+#line 296
 // Retail bug: green and blue clamps write r
 unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
 {
-    int r0;
-    int g0;
-    int b0;
-    int a0;
-    int r1;
-    int g1;
-    int b1;
-    int a1;
-    int r;
-    int g;
-    int b;
-    int a;
-    float af;
-    unsigned int ret;
-
+    int r0; int g0;
+    int b0; int a0;
+    int r1; int g1;
+    int b1; int a1;
+    int r; int g;
+    int b; int a; float af; unsigned int ret;
     r0 = c0 & 0xFF;
     g0 = (c0 >> 8) & 0xFF;
     b0 = (c0 >> 16) & 0xFF;
     a0 = (c0 >> 24) & 0xFF;
+
     r1 = c1 & 0xFF;
     g1 = (c1 >> 8) & 0xFF;
     b1 = (c1 >> 16) & 0xFF;
     a1 = (c1 >> 24) & 0xFF;
+
     if (a0 < a1) {
         af = a1 - a0;
         af *= per;
         af += a0;
         a = af;
-    }
-    else {
+    } else {
         af = a0 - a1;
         af *= per;
         af += a1;
         a = af;
     }
-
     if (a < 0) a = 0;
-
     if (a > 255) a = 255;
 
     if (r0 < r1) {
@@ -207,16 +212,13 @@ unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
         af *= per;
         af += r0;
         r = af;
-    }
-    else {
+    } else {
         af = r0 - r1;
         af *= per;
         af += r1;
         r = af;
     }
-
     if (r < 0) r = 0;
-
     if (r > 255) r = 255;
 
     if (g0 < g1) {
@@ -224,16 +226,13 @@ unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
         af *= per;
         af += g0;
         g = af;
-    }
-    else {
+    } else {
         af = g0 - g1;
         af *= per;
         af += g1;
         g = af;
     }
-
     if (g < 0) r = 0;
-
     if (g > 255) r = 255;
 
     if (b0 < b1) {
@@ -241,55 +240,59 @@ unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
         af *= per;
         af += b0;
         b = af;
-    }
-    else {
+    } else {
         af = b0 - b1;
         af *= per;
         af += b1;
         b = af;
     }
-
     if (b < 0) r = 0;
-
     if (b > 255) r = 255;
 
     ret = (a << 24) | (b << 16) | (g << 8) | r;
     return ret;
 }
+#line 259
 
+#line 381
 // Scales saturation by (1.4 - per0); returns RGBA
 unsigned int ccFractionalHsv(unsigned int c0, float per0, float per1)
 {
-    int h;
-    int s;
-    int v;
-    int a;
-    float af;
+    int h; int s;
+    int v; int a; float af;
     unsigned int hsv;
     unsigned int col;
-
     v = c0 & 0xFF;
     s = (c0 >> 8) & 0xFF;
     h = (c0 >> 16) & 0xFF;
     a = (c0 >> 24) & 0xFF;
+
+
+
+
     af = s;
+
     af *= 1.4f - per0;
     s = af;
     if (s < 0) s = 0;
-
     if (s > 255) s = 255;
+
+
+
 
     af = a;
     af *= per1;
     a = af;
     if (a < 0) a = 0;
-
     if (a > 255) a = 255;
+
+
 
     hsv = (h << 16) | (s << 8) | v;
     col = (a << 24) | hsv2rgb(hsv);
     return col;
 }
+#line 293
 
 // Cubic Bezier
 #line 426
@@ -313,88 +316,147 @@ void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t)
     dp[3] = 1.0f;
 }
 
+#line 453
 // Hermite from p1 to p2; alpha is the tangent tension
 void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, float alpha)
-{
-    float t2;
-    float t3;
-    sceVu0FVECTOR m0;
-    sceVu0FVECTOR m1;
-    sceVu0FVECTOR b0;
-    sceVu0FVECTOR b1;
-    sceVu0FVECTOR b2;
-    sceVu0FVECTOR b3;
-    float lf;
-
+{ float t2; float t3; sceVu0FVECTOR m0; sceVu0FVECTOR m1; sceVu0FVECTOR b0; sceVu0FVECTOR b1; sceVu0FVECTOR b2; sceVu0FVECTOR b3; float lf;
     t2 = t * t;
     t3 = t2 * t;
+
+
+
+
+
+
     lf = (1.0f - alpha) / 2.0f;
+
+
     sceVu0SubVector(b0, p1, p0);
     sceVu0AddVector(b0, b0, p2);
     sceVu0SubVector(m0, b0, p1);
     m0[0] *= lf;
     m0[1] *= lf;
     m0[2] *= lf;
+
     sceVu0SubVector(b0, p2, p1);
     sceVu0AddVector(b0, b0, p3);
     sceVu0SubVector(m1, b0, p2);
     m1[0] *= lf;
     m1[1] *= lf;
     m1[2] *= lf;
+
+
     lf = 1.0f + (2.0f * t3 - 3.0f * t2);
     sceVu0CopyVector(b0, p1);
     b0[0] *= lf;
     b0[1] *= lf;
     b0[2] *= lf;
+
     lf = t + (t3 - 2.0f * t2);
     sceVu0CopyVector(b1, m0);
     b1[0] *= lf;
     b1[1] *= lf;
     b1[2] *= lf;
+
     lf = t3 - t2;
     sceVu0CopyVector(b2, m1);
     b2[0] *= lf;
     b2[1] *= lf;
     b2[2] *= lf;
+
     lf = -2.0f * t3 + 3.0f * t2;
     sceVu0CopyVector(b3, p2);
     b3[0] *= lf;
     b3[1] *= lf;
     b3[2] *= lf;
+
     sceVu0AddVector(dp, b0, b1);
     sceVu0AddVector(dp, dp, b2);
     sceVu0AddVector(dp, dp, b3);
     dp[3] = 1.0f;
 }
+#line 499
 
+#line 952
 void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
 {
     class S {
     public:
-        cczQW v1;
-        cczQW v2;
-        cczQW c1;
-        cczQW c2;
-    };
-    S* s;
+        cczQW v1; cczQW v2;
+        cczQW c1; cczQW c2;
+    }; S* s;
     unsigned int kick;
     cczEffDl* dl;
     cczEffDlVert* dlvt;
-
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
+
     sceVu0CopyVector(s->v1.fv, v1.fv);
     sceVu0CopyVector(s->v2.fv, v2.fv);
     sceVu0CopyVector(s->c1.fv, c1.fv);
     sceVu0CopyVector(s->c2.fv, c2.fv);
+
+
+
+
     sortZ += s->v1.ui32[2];
     sortZ += s->v2.ui32[2];
+
+
+
+
+
+
+
     if (s->v1.i32[2] < 0 || s->v2.i32[2] < 0) {
+
+
+
+
+
+
+
+
+
         k = 0;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if ((abs(s->v1.i32[0] - 0x8000) > 0x1600 && abs(s->v2.i32[0] - 0x8000) > 0x1600) || (abs(s->v1.i32[1] - 0x8000) > 0x1200 && abs(s->v2.i32[1] - 0x8000) > 0x1200)) {
+
+
+
+
+
+
         k = 0;
     }
+
+
+
+
+
+
+
+
 
     switch (k) {
     case 0:
@@ -406,21 +468,36 @@ void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
     }
 
     dl = (cczEffDl*)&packetTop[packetSize * flip];
+
+
+
     dlvt = dl->vert[packetNum];
+
     dlvt[0].rgbaq.ul128 = s->c1.ul128;
+
     dlvt[0].xyz2.i32[0] = s->v1.i32[0];
     dlvt[0].xyz2.i32[1] = s->v1.i32[1];
     dlvt[0].xyz2.i32[2] = s->v1.i32[2];
     dlvt[0].xyz2.ui32[3] = kick;
+
+
     dlvt = dl->vert[packetNum];
+
     dlvt[1].rgbaq.ul128 = s->c2.ul128;
+
     dlvt[1].xyz2.i32[0] = s->v2.i32[0];
     dlvt[1].xyz2.i32[1] = s->v2.i32[1];
     dlvt[1].xyz2.i32[2] = s->v2.i32[2];
     dlvt[1].xyz2.ui32[3] = kick;
+
+
+
     packetNum++;
+
+
     ccSys->spadAdrs = (upointer)s;
 }
+#line 554
 
 inline void AddSort(float z, cczQW* pack)
 {
@@ -432,43 +509,122 @@ static void CopyPrimitiveTagWord(cczQW& packet, const ulong (&tag)[2], int index
     packet.ul64[index] = tag[index];
 }
 
+#line 1077
 void ccPrimPacket::sendPacket(int sw)
 {
     cczQW* pack;
     unsigned int qwc;
 
     if (packetNum >= 2) {
+
+
         pack = &packetTop[packetSize * flip];
+
+
+
         qwc = ((packetNum * 4 + 6) * sizeof(cczQW) + 15) >> 4;
+
+
+
+
+
         pack[0].ul128 = 0;
+
+
         pack[0].ul64[0] = qwc - 1 + 0x20000000;
+
+
+
         pack[0].ui32[2] = 0x11000000;
+
         pack[0].ui32[3] = (packetNum * 4 + 5) | 0x50000000;
+
+
+
+
         pack[1].ul64[0] = cczEffGSprim[0];
         pack[1].ul64[1] = cczEffGSprim[1];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         pack[2].ul64[0] = cczEffGSprim[2];
         pack[2].ul64[1] = cczEffGSprim[3];
+
+
+
+
+
+
+
         cczEffGSprim[4] = ccSys->zbuf_1;
+
+
+
+
         pack[3].ul64[0] = cczEffGSprim[4];
         pack[3].ul64[1] = cczEffGSprim[5];
+
+
+
+
         pack[4].ul64[0] = cczEffGSprim[6];
         pack[4].ul64[1] = cczEffGSprim[7];
+
+
+
+
         switch (sw) {
         case 0:
+
             CopyPrimitiveTagWord(pack[5], cczGsPrimPoly, 0);
             CopyPrimitiveTagWord(pack[5], cczGsPrimPoly, 1);
             break;
         case 1:
+
             CopyPrimitiveTagWord(pack[5], cczGsPrimLine, 0);
             CopyPrimitiveTagWord(pack[5], cczGsPrimLine, 1);
             break;
         }
 
         pack[5].ui32[0] |= packetNum;
+
+
+
+
         sortZ /= 2.0f * packetNum;
+
+
         AddSort(sortZ, pack);
-    }
-}
+    } }
 
 #line 1239
 void ccPrimPart::setAlphaPart(float rate)
@@ -1304,20 +1460,24 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
     worldman->SetActiveLayer(0);
 }
 
+#line 2236
 void ccPrimRadiate::main()
 {
+
     if (radFlag) {
+
         ctrl();
+
         create();
+
         if (part) {
             disp(part);
         }
-
         if (partC) {
             disp(partC);
-        }
-    }
+        } }
 }
+#line 2248
 
 // Dust particle type from the ground attribute
 #line 2372
@@ -1547,27 +1707,39 @@ ccEnemyDustCtrl::~ccEnemyDustCtrl()
     }
 }
 
+#line 2766
 void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
 {
-    class S {
-    public:
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR vec;
-        sceVu0FMATRIX mat;
-    };
-    ccEnemy* ene;
-    ccEnemyDust* ldp;
-    ccEnemyDustInfo* info;
-    int i;
-    short fn;
-    short ft;
-    S* s;
-
+    class S { public:
+        sceVu0FVECTOR pos; sceVu0FVECTOR vec; sceVu0FMATRIX mat;
+    }; ccEnemy* ene; ccEnemyDust* ldp; ccEnemyDustInfo* info;
+    int i; short fn;
+    short ft; S* s;
     ene = (ccEnemy*)lobj;
+
+
     if (ene->dispSW) {
+
+
         for (i = 0, ldp = dsTop; i < dsNum; i++) {
             if (ldp) {
+
                 info = ldp->info;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 if (info->anmNum == 2 || info->anmNum == 3) {
                     if (ene->anmNum != 2 && ene->anmNum != 3) {
                         goto next;
@@ -1576,43 +1748,77 @@ void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
                     goto next;
                 }
 
+
+
+
+
+
+
                 ft = ene->frameNum;
+
                 if (ft < info->frame0 || ft > info->frame1) {
                     goto next;
                 }
-
                 if (info->blank == 0) {
-                    if (note == 0) {
-                        goto next;
-                    }
-                }
-                else if (info->frame0 != info->frame1) {
-                    fn = info->frame0 + (ft - info->frame0) / info->blank * info->blank;
-                    if (fn == ldp->frameNum) {
-                        goto next;
-                    }
 
-                    ldp->frameNum = fn;
+                    if (note == 0) {
+                        goto next; }
                 }
+
+                else if (info->frame0 != info->frame1) {
+
+
+
+
+                    fn = info->frame0 + (ft - info->frame0) / info->blank * info->blank;
+
+
+                    if (fn == ldp->frameNum) {
+                        goto next; }
+                    ldp->frameNum = fn;
+
+                }
+
+
+
+
+
+
+
+
+
+
 
                 s = (S*)ccSpadAlloc(sizeof(S));
+
+
                 sceVu0CopyVector(s->vec, ene->dirc);
                 sceVu0UnitMatrix(s->mat);
                 sceVu0RotMatrix(s->mat, s->mat, s->vec);
+
                 sceVu0CopyVector(s->vec, info->opos);
                 sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
+
                 sceVu0CopyVector(s->pos, ene->pos);
                 ccTransPosFW2LW(s->pos, s->pos);
                 sceVu0AddVector(s->pos, s->pos, s->vec);
                 s->pos[3] = 1.0f;
+
+
                 ccEnemyEffDustRing(s->pos, info->scale, info->radius, info->div, info->life, ene->eneSmoke);
+
+
+
+
                 ccSys->spadAdrs = (upointer)s;
             next:
+
+
+
                 ldp = ldp->next;
             }
         }
-    }
-}
+    } }
 
 #line 2896
 void ccPiLimit(float* rot)
@@ -2408,102 +2614,228 @@ ccPrimRadiate* entryBoxRadiate(ccChar* user)
     return pp;
 }
 
+#line 3973
 void ccGimBoxRad::ctrl()
-{
-    unsigned int hsv;
-    unsigned int col0;
-    unsigned int col1;
-
+{ unsigned int hsv; unsigned int col0; unsigned int col1;
     switch (actNum) {
     case 0:
+
+
+
+
+
+
+
+
+
         sceVu0CopyVector(pos, user->pos);
+
+
+
         rot[1] = -1.5707964f;
+
+
+
+
+
+
+
+
+
         hsv = 0x802AFFFF;
+
         col0 = ccFractionalHsv(hsv, 1.0f, 0.4f);
         col1 = ccFractionalHsv(hsv, 0.0f, 0.0f);
         setColorRadiate(col0, col1);
+
+
+
         center = 0.0f;
         bank = 0.0f;
+
         length = 80.0f;
         width = 60.0f;
+
+
         fzoom = 4.0f;
+
+
         dpLength = 0.1f;
         dpBank = 0.1f;
+
+
+
         actNum++;
         actCnt = 0;
+
         param[0] = 0.0f;
         param[1] = 0.0f;
         param[2] = pos[2];
     case 1:
+
+
+
+
         rot[0] += 0.18f;
         ccPiLimit(&rot[0]);
+
+
+
+
+
         alpha = 0.5f * sinf(param[0]);
+
+
         lgt->intensity = 3.0f * sinf(param[0]);
+
         setLight(pos);
+
+
+
+
+
+
+
+
         bank = 1.5707964f * sinf(param[1]);
+
         pos[2] = param[2] - 10.0f + 60.0f * cosf(param[1]);
+
+
+
+
         length = 30.0f + 60.0f * sinf(param[0]);
         width = 30.0f + 30.0f * sinf(param[0]);
         fzoom = 1.0f + 2.0f * sinf(param[0]);
         dpLength = 0.2f * sinf(param[0]);
         dpBank = 0.1f * sinf(param[0]);
+
+
+
+
+
+
+
+
         param[0] += 0.062831856f;
         param[1] += 0.031415928f;
+
+
+
+
         if (actCnt++ > 50) {
             actNum++;
             actCnt = 0;
         }
         break;
     case 2:
+
+
+
         radFlag = 0;
+
         delLight();
         break;
     }
 }
+#line 4017
 
+#line 4171
 void ccEnemyWeaponRad::ctrl()
-{
-    unsigned int hsv;
-    unsigned int col0;
-    unsigned int col1;
-
+{ unsigned int hsv; unsigned int col0; unsigned int col1;
     switch (actNum) {
     case 0:
+
+
+
+
+
+
+
+
+
         hsv = attrHsvTable[attr] | 0x80000000;
+
+
+
+
+
+
+
         col0 = ccFractionalHsv(hsv, 1.0f, 0.7f);
         col1 = ccFractionalHsv(hsv, 0.0f, 0.0f);
+
         setColorRadiate(col0, col1);
+
+
+
         length = 0.0f;
         fzoom = 0.0f;
+
+
         width = 6.2831855f / pnum;
+
+
+
         param[0] = 0.0f;
         param[1] = 0.0f;
+
         actCnt = 0;
         actNum++;
     case 1:
+
+
+
+
         rot[0] += 0.24f;
         ccPiLimit(&rot[0]);
+
+
+
+
+
         alpha = sinf(param[0]);
+
+
         if (lgt) {
+
+
             lgt->intensity = 1.5f * sinf(param[0]);
+
             setLight(pos);
         }
+
+
 
         length = 40.0f * sinf(param[0]);
         width = 20.0f * sinf(param[0]);
         fzoom = 10.0f * sinf(param[0]);
+
+
+
+
         param[0] += 3.1415927f / life;
+
+
+
         if (actCnt++ > life) {
             actNum++;
             actCnt = 0;
         }
         break;
     case 2:
+
+
+
         radFlag = 0;
+
+
         delLight();
         break;
     }
+
 }
+#line 4061
 
 static ccPrimRadInfo wpRadInfo[1] = { { 5, 8 } };
 
@@ -2604,24 +2936,34 @@ ccEnemyWeapon::~ccEnemyWeapon()
 
 }
 
+#line 4399
 void ccEnemyWeapon::init(int stype)
-{
-    ccEnemyCell* lc;
-    int i;
-
+{ ccEnemyCell* lc; int i;
     attr = stype;
+
+
     flashFlag = 0;
     flashType = 0;
     flashLife = 0;
+
+
+
+
+
+
     for (i = 0; i < cellNum; i++) {
         lc = &cell[i];
         initCell(lc);
     }
 
+
     cellActive = 0;
+
     head = tail = 0;
 }
+#line 4411
 
+#line 4460
 // Edge position along the blade's longest axis, 0 to 1
 void ccEnemyWeapon::setEdgeRate()
 {
@@ -2631,18 +2973,22 @@ void ccEnemyWeapon::setEdgeRate()
     float yl;
     float zl;
     float wl;
-    int i;
-    int ax;
-
+    int i; int ax;
     for (i = 0; i < 4; i++) {
         edgeRate[i] = 1.0f;
     }
 
+
+
     sceVu0CopyVector(lv0, info->pos[0]);
     sceVu0CopyVector(lv1, info->pos[edgeNum - 1]);
+
     xl = fabs(lv1[0] - lv0[0]);
     yl = fabs(lv1[1] - lv0[1]);
     zl = fabs(lv1[2] - lv0[2]);
+
+
+
     if (xl >= yl && xl >= zl) {
         wl = xl;
         ax = 0;
@@ -2657,12 +3003,13 @@ void ccEnemyWeapon::setEdgeRate()
         for (i = 0; i < edgeNum; i++) {
             edgeRate[i] = 1.0f / edgeNum * i;
         }
-
         return;
     }
 
+
     for (i = 0; i < edgeNum; i++) {
         sceVu0CopyVector(lv1, info->pos[i]);
+
         edgeRate[i] = fabs(lv1[ax] - lv0[ax]) / wl;
     }
 }
@@ -2733,32 +3080,38 @@ void ccEnemyWeapon::initCellColorHSV(ccEnemyCell* lc)
     }
 }
 
+#line 4640
 ccEnemyCell* ccEnemyWeapon::getNewCell()
 {
     ccEnemyCell* lc;
     int i;
 
+
     for (i = 0; i < cellNum; i++) {
         lc = &cell[i];
         if (!lc->life) {
-            break;
-        }
-
-        lc = 0;
+            break; } lc = 0;
     }
-
     if (lc) {
+
         cellActive++;
     }
+
     else if (tail) {
+
         lc = tail;
+
         lc->pre->next = 0;
+
         tail = lc->pre;
     }
 
+
     initCell(lc);
+
     return lc;
 }
+#line 4663
 
 inline ccEnemyCell* ccEnemyWeapon::insertCell(ccEnemyCell* lpre, ccEnemyCell* lnext, float t)
 {
@@ -2780,6 +3133,7 @@ inline ccEnemyCell* ccEnemyWeapon::insertCell(ccEnemyCell* lpre, ccEnemyCell* ln
     return icp;
 }
 
+#line 4724
 // Spline samples between the 2nd and 3rd newest cells
 void ccEnemyWeapon::interpolateCell()
 {
@@ -2794,42 +3148,153 @@ void ccEnemyWeapon::interpolateCell()
     float rate;
     int inum;
 
+
+
+
+
+
+
+
+
+
+
+
     lcp = head;
     for (i = 0; i < 4; i++) {
         lc[3 - i] = lcp;
         lcp = lcp->next;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     inum = info->inpNum + 1;
+
+
     lpre = lc[2];
     lnext = lc[1];
-    rate = 1.0f / inum;
-    for (i = 1; i < inum; i++) {
-        icp = insertCell(lpre, lnext, rate * i);
-        for (j = 0; j < edgeNum; j++) {
-            float* position[4];
 
+    rate = 1.0f / inum;
+
+    for (i = 1; i < inum; i++) {
+
+        icp = insertCell(lpre, lnext, rate * i);
+
+        for (j = 0; j < edgeNum; j++) { float* position[4];
             position[0] = lc[0]->vert[j].pos;
             position[1] = lc[1]->vert[j].pos;
             position[2] = lc[2]->vert[j].pos;
             position[3] = lc[3]->vert[j].pos;
 
+
+
+
             ccTransPosFW2LW(position[0], position[0]);
             ccTransPosFW2LW(position[1], position[1]);
             ccTransPosFW2LW(position[2], position[2]);
             ccTransPosFW2LW(position[3], position[3]);
+
+
             lvp = &icp->vert[j];
+
             if (type & 0x20) {
+
+
                 eneSplineB(lvp->pos, position[3], position[2], position[1], position[0], rate * i);
             }
             else {
                 eneSplineH(lvp->pos, position[3], position[2], position[1], position[0], rate * i, info->inpAlpha);
             }
+
+
+
         }
 
         lpre = icp;
     }
+
 }
+#line 4734
 
 inline unsigned int ccAlphaUp(unsigned int col)
 {
@@ -2857,61 +3322,93 @@ inline unsigned int ccAlphaUp(unsigned int col)
     return (a << 24) | (b << 16) | (g << 8) | r;
 }
 
+#line 4896
 void ccEnemyWeapon::makePacketCell(ccPrimVert* lv0, int k)
 {
     class S {
     public:
-        cczQW v1;
-        cczQW v2;
-        cczQW c1;
-        cczQW c2;
+        cczQW v1; cczQW v2;
+        cczQW c1; cczQW c2;
         sceVu0FVECTOR tp;
-    };
-    S* s;
-    ccPrimVert* lv1;
+    }; S* s; ccPrimVert* lv1;
     ccPrimVert* lv2;
     unsigned int kick;
-
     kick = 0; // UNUSED: for DWARF
     lv1 = 0; // UNUSED: for DWARF
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
+
     lv2 = lv0 + 1;
+
+
+
+
+
+
     if (lv0->calcFlag) {
         sceVu0CopyVector(s->v1.fv, (float*)lv0->pos2);
     }
     else {
+
+
+
         ccTransPosFW2LW(lv0->pos, lv0->pos);
         sceVu0CopyVector(s->tp, lv0->pos);
+
+
+
+
+
         sceVu0RotTransPers(s->v1.i32, ccLayer::active->view->world_screen, s->tp, 0);
+
         sceVu0CopyVector((float*)lv0->pos2, s->v1.fv);
+
         lv0->calcFlag = 1;
     }
 
     s->c1.ul128 = ccRgbaq(lv0->color);
+
+
+
     if (lv2->calcFlag) {
         sceVu0CopyVector(s->v2.fv, (float*)lv2->pos2);
     }
     else {
+
         ccTransPosFW2LW(lv2->pos, lv2->pos);
         sceVu0CopyVector(s->tp, lv2->pos);
+
         sceVu0RotTransPers(s->v2.i32, ccLayer::active->view->world_screen, s->tp, 0);
         sceVu0CopyVector((float*)lv2->pos2, s->v2.fv);
         lv2->calcFlag = 1;
     }
 
     s->c2.ul128 = ccRgbaq(lv2->color);
+
+
+
     if (type & 4) {
         packet.makePacket(s->v1, s->c1, s->v2, s->c2, k);
     }
 
+
     if (type & 8) {
+
+
         s->c1.ul128 = ccRgbaq(ccAlphaUp(lv0->color));
+
         s->c2.ul128 = ccRgbaq(ccAlphaUp(lv2->color));
+
+
+
         packetL.makePacket(s->v1, s->c1, s->v2, s->c2, k);
     }
 
+
     ccSys->spadAdrs = (upointer)s;
 }
+#line 4816
 
 // World matrix from objp and dmyp
 inline void ccEnemyWeapon::getMatrix(float (*mat)[4])
@@ -3133,23 +3630,32 @@ void ccEnemyWeapon::ctrlCell()
     }
 }
 
+#line 5255
 void ccEnemyWeapon::dispCell()
 {
-    ccEnemyCell* lc;
-    ccPrimVert* lv;
-    int i;
-    int j;
-    int pnum;
+    ccEnemyCell* lc; ccPrimVert* lv;
+    int i; int j; int pnum;
     ccEnemyCell* c_cell;
-    int c_edge;
-    int kick;
-
+    int c_edge; int kick;
     lc = 0; // UNUSED: for DWARF
     if (head != tail) {
+
+
+
+
+
+
+
+
+
+
         pnum = 0;
+
         for (i = 0; i < cellNum; i++) {
             c_cell = &cell[i];
+
             if (c_cell->life) {
+
                 for (j = 0; j < edgeNum - 1; j++) {
                     pnum++;
                 }
@@ -3161,70 +3667,159 @@ void ccEnemyWeapon::dispCell()
             }
         }
 
+
+
         if (type & 4) {
             if (packet.open(pnum) == false) {
-                return;
-            }
-        }
-
+                return; } }
         if (type & 8) {
             if (packetL.open(pnum) == false) {
                 return;
             }
         }
 
+
+
+
+
         worldman->SetActiveLayer(6);
+
+
+
+
+
+
+
+
+
         c_edge = 0;
         for (i = 0; i < edgeNum - 1; i++) {
+
             c_cell = head;
             for (j = 0; j < cellActive; j++) {
+
+
+
+
                 kick = j ? 1 : 0;
+
+
+
                 lv = &c_cell->vert[c_edge];
                 makePacketCell(lv, kick);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 c_cell = c_cell->next;
             }
             c_edge++;
         }
 
+
+
+
         if (type & 8) {
             packetL.sendPacket(1);
         }
-
         if (type & 4) {
             packet.sendPacket(0);
         }
 
-        worldman->SetActiveLayer(0);
-    }
-}
 
+        worldman->SetActiveLayer(0);
+    } }
+#line 5232
+
+#line 5417
 void ccEnemyWeapon::ctrlRadiate()
 {
-    ccEnemyCell llc;
-    ccPrimVert* lv;
-    sceVu0FVECTOR lpos;
-    sceVu0FMATRIX lmat;
-    int i;
-    ccPrimVert* lv0;
-    ccPrimVert* lv1;
-
+    ccEnemyCell llc; ccPrimVert* lv; sceVu0FVECTOR lpos; sceVu0FMATRIX lmat; int i; ccPrimVert* lv0; ccPrimVert* lv1;
     if (wpRadiate) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (flashType) {
+
             getMatrix(lmat);
+
+
             for (i = 0; i < edgeNum; i++) {
+
                 sceVu0CopyVector(lpos, info->pos[i]);
                 sceVu0ApplyMatrix(lpos, lmat, lpos);
+
                 lv = &llc.vert[i];
                 sceVu0CopyVector(lv->pos, lpos);
             }
 
             if (edgeNum < 2) {
+
                 lv0 = &llc.vert[edgeNum - 1];
                 sceVu0CopyVector(lpos, lv0->pos);
             }
             else {
                 lv0 = &llc.vert[edgeNum - 1];
                 lv1 = &llc.vert[edgeNum - 2];
+
                 sceVu0AddVector(lpos, lv0->pos, lv1->pos);
                 sceVu0ScaleVector(lpos, lpos, 0.5f);
                 lpos[3] = 1.0f;
@@ -3233,8 +3828,45 @@ void ccEnemyWeapon::ctrlRadiate()
             sceVu0CopyVector(wpRadiate->pos, lpos);
         }
 
+
+
         wpRadiate->main();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 5519

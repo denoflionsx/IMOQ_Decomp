@@ -1279,36 +1279,43 @@ void ccOpening_Control::SetStream(ccStream* ccs)
     SetActiveView(*m_Camera->cam);
 }
 
+#line 1462
 void ccOpening_Control::SetBootMemCard()
-{
-    sceVu0FVECTOR Pos;
-    sceVu0FVECTOR Rot;
-    sceVu0FVECTOR Sca;
-    int no;
-
+{ sceVu0FVECTOR Pos; sceVu0FVECTOR Rot; sceVu0FVECTOR Sca; int no;
     ccLayer::active = &sysLayer;
+
+
+
     ZERO_VECTOR(Pos);
     ZERO_VECTOR(Rot);
     ZERO_VECTOR(Sca);
+
     m_back[2] = "ANM_xdt_ne09";
     m_back[3] = "ANM_xdt_ou00";
+
     m_BootAct = 0;
     m_ErrFlg = 1;
+
     m_A_BOOT = new ccAnm;
+
     switch (m_NowVol) {
     case 1:
+
         m_back[0] = "ANM_xdt_ne01";
         m_back[1] = "ANM_xdt_ne00";
         break;
     case 2:
+
         m_back[0] = "ANM_xdt_ne11";
         m_back[1] = "ANM_xdt_ne10";
         break;
     case 3:
+
         m_back[0] = "ANM_xdt_ne21";
         m_back[1] = "ANM_xdt_ne20";
         break;
     case 4:
+
         m_back[0] = "ANM_xdt_ne31";
         m_back[1] = "ANM_xdt_ne30";
         break;
@@ -1317,17 +1324,21 @@ void ccOpening_Control::SetBootMemCard()
     Sca[0] = 1.0f;
     Sca[1] = 0.5f;
     Sca[2] = 1.0f;
+
     m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
     m_A_BACK[1].SetAnm(m_ccsc, m_back[1], 0);
     m_A_BACK[2].SetAnm(m_ccsc, m_back[2], 0);
     m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
     m_A_BOOT->SetAnm(m_ccsc, m_back[3], 0);
     m_A_BOOT->SetMatrix_PosRotXYZScale(Pos, Rot, Sca);
+
+
     for (no = 0; no < 30; no++) {
         m_A_BACK[3].AnimateForward();
         m_A_BOOT->AnimateForward();
     }
 }
+#line 1510
 
 void ccOpening_Control::SetNeutral()
 {

@@ -152,42 +152,50 @@ void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
         0.8f,
     };
 
+
     if (eventMng->puppetShow == 1) return;
 
     cameraGetPos(cpos, camID);
     if (ccCheckCameraDeg(cpos, 0x3000) || !flag) {
         dmy = (ccDummyPosChunk*)GetChunk(flare, target);
+
         if (!flag && !ccCheckCameraDeg(dmy->pos, 0x3000)) return;
 
         for (i = 0; i < 6; i++) {
             sceVu0CopyVector(lpos, dmy->pos);
+
             if (flag) {
                 ccTransPosP2W(lpos, lpos);
             }
-
             cameraGetPos(cpos, camID);
             if (checkCameraType() == 1) {
                 cameraGetRot2(crot, 1);
-            }
-            else {
+            } else {
                 cameraGetRot(crot, 1);
             }
+
+
+
 
             cameraGetView(viewPos, camID);
             viewPos[0] = 0.0f;
             viewPos[1] = -2500.0f;
             viewPos[2] = 0.0f;
+
             sceVu0UnitMatrix(m);
             sceVu0RotMatrix(m, m, crot);
             sceVu0ApplyMatrix(viewPos, m, viewPos);
             sceVu0AddVector(viewPos, viewPos, cpos);
             viewPos[2] += 500.0f;
+
             sceVu0SubVector(targetPos, lpos, viewPos);
             targetPos[0] *= -0.2f;
             targetPos[1] *= -0.2f;
             targetPos[2] = 0.0f;
+
             sceVu0AddVector(targetPos, targetPos, viewPos);
             targetPos[2] = -200.0f;
+
             sceVu0SubVector(cpos, targetPos, lpos);
             sceVu0ScaleVector(cpos, cpos, dist[i]);
             sceVu0AddVector(cpos, cpos, lpos);
@@ -195,18 +203,22 @@ void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
                 ccTransPosW2P(lpos, cpos);
                 ccTransPosP2W(cpos, lpos);
             }
-
             eff[i]->Draw(cpos, 0);
+
         }
+
     }
 }
+#line 199
 
+#line 211
 SNOW::SNOW(ccStream* ccs, int tp)
 {
-    int rd;
-    float r;
-
+    int rd; float r;
     type = tp;
+
+
+
     switch (type) {
     case 0:
         range = 50.0f;
@@ -215,8 +227,11 @@ SNOW::SNOW(ccStream* ccs, int tp)
     case 1:
         range = 360.0f;
         speed = 9.6f;
+
         range = 200.0f;
         speed = 4.0f;
+
+
         break;
     case 2:
     case 3:
@@ -226,6 +241,11 @@ SNOW::SNOW(ccStream* ccs, int tp)
         life = fieldrand(50) + 10;
         break;
     }
+
+
+
+
+
 
     if (type == 0 || type == 1) {
         r = fieldrand(100);
@@ -238,8 +258,7 @@ SNOW::SNOW(ccStream* ccs, int tp)
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfg8sno3", 0), 1);
             else
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfg8sno4", 0), 1);
-        }
-        else {
+        } else {
             if (r < 25.0f)
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfh8sno1", 0), 1);
             else if (r < 50.0f)
@@ -254,20 +273,20 @@ SNOW::SNOW(ccStream* ccs, int tp)
         rd = fieldrand(800);
         if (worldman->GetHeight(pos[0], pos[1] != -500.0f)) {
             pos[2] = rd + worldman->GetHeight(pos[0], pos[1]);
-        }
-        else {
+        } else {
             pos[2] = rd;
         }
 
         if (type == 1) {
             rd = fieldrand(40);
+
+
             direc[2] = -(rd + 10);
         }
-    }
-    else {
+
+    } else {
         if (type == 3) eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_o_spark_s0_", 0), 1);
         else eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfa8fir1", 0), 1);
-
         eff->scaleX = 0.5f;
         eff->scaleY = 0.5f;
         calcPos2(pos, direc, range, speed);
@@ -303,6 +322,7 @@ SNOW::~SNOW()
     delete eff;
 }
 
+#line 319
 void SNOW::Move()
 {
     int rd;
@@ -318,17 +338,14 @@ void SNOW::Move()
             lp[0] -= 2600.0f;
             ccTransPosP2W(pos, lp);
         }
-
         if (lp[0] < -1300.0f) {
             lp[0] += 2600.0f;
             ccTransPosP2W(pos, lp);
         }
-
         if (lp[1] > 1300.0f) {
             lp[1] -= 2600.0f;
             ccTransPosP2W(pos, lp);
         }
-
         if (lp[1] < -1300.0f) {
             lp[1] += 2600.0f;
             ccTransPosP2W(pos, lp);
@@ -341,17 +358,21 @@ void SNOW::Move()
     if (type == 0 || type == 1) {
         if (pos[2] < 0.0f) {
             calcPos(pos, direc, range, speed);
+
             if (type == 1) {
                 rd = fieldrand(40);
+
+
                 direc[2] = -(rd + 10);
             }
         }
-    }
-    else {
+
+    } else {
         life--;
         cnt--;
         if (cnt == 0) {
             cnt = fieldrand(10) + 3;
+
             r = fieldrand((int)range);
             r = (r - range / 2.0f) / 10.0f;
             direc[0] = r;
@@ -363,19 +384,16 @@ void SNOW::Move()
         if (life == 0) {
             if (type == 3) {
                 calcPos3(basePos, pos, direc, range, speed);
-            }
-            else {
+            } else {
                 calcPos2(pos, direc, range, speed);
             }
-
             if (type != 3) ccTransPosW2P(lp, pos);
-
             if (type != 3) ccTransPosP2W(eff->pos, lp);
             else sceVu0CopyVector(eff->pos, pos);
-
             life = fieldrand(60) + 20;
         }
     }
+
 }
 
 #line 391

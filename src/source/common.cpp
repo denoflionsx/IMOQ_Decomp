@@ -104,22 +104,69 @@ ccChar::~ccChar()
     if (conditionEffect) { delete conditionEffect; }
 }
 
+#line 265
 void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
 {
+
     if (ccCheckTarget(this) != 0) {
+
+
+
+
+
+
+
         if (!(base->type & 0xE0) || affectType != 13) {
+
+
             if (t == 5) {
                 condition.hold = 1;
                 return;
             }
-
             if (t != 6) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 if (affectFunc) {
                     affectPerson = ch;
                     affectType = t;
                     affectParam[0] = p0;
                     affectParam[1] = p1;
                     affectParam[2] = p2;
+
+
                     affectColor = 0;
                     switch (t) {
                     case 1:
@@ -128,17 +175,24 @@ void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
                     case 4:
                         affectColorCnt = -10;
                         affectColorRate = 70;
+
+
                         affectColor = 0xFF;
                         break;
                     case 7:
                     case 8:
                     case 9:
                     case 10:
+
                         affectColorCnt = -5;
                         affectColorRate = 65;
                         affectColor = 0xD0FF60;
                         break;
                     }
+
+
+
+
 
                     if (affectColor) {
                         conditionColor = 0;
@@ -148,12 +202,10 @@ void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
 
                     if (!(affectMask & (1 << t))) {
                         affectFunc(this);
-                    }
-                }
-            }
-        }
-    }
+                    } }
+            } } }
 }
+#line 312
 
 int ccChar::Draw()
 {
@@ -781,28 +833,35 @@ void ccChar::ConditionTimeCount()
     }
 }
 
+#line 1111
 void ccChar::ConditionBattleEffect()
 {
-    int t;
-    ccEquipment* eq;
-    ccEquipmentParam* eqp;
-
+    int t; ccEquipment* eq; ccEquipmentParam* eqp;
     condition.drainHP = 0;
     condition.drainSP = 0;
     condition.critical = 0;
     condition.dying = 0;
     condition.invincible = 0;
+
     t = GetType();
+
+
     if (t & 7) {
         eq = &((ccSpcParam*)personality)->equipment;
+
+
         eqp = ccGetEquipHeadParam(eq->head);
         ccSetBeffToCondition(&condition, &eqp->beff);
+
         eqp = ccGetEquipBodyParam(eq->body);
         ccSetBeffToCondition(&condition, &eqp->beff);
+
         eqp = ccGetEquipArmParam(eq->arm);
         ccSetBeffToCondition(&condition, &eqp->beff);
+
         eqp = ccGetEquipLegParam(eq->leg);
         ccSetBeffToCondition(&condition, &eqp->beff);
+
         switch (((ccSpcParam*)personality)->job) {
         case 0:
             eqp = ccGetEquipWeapon1Param(eq->weapon);
@@ -823,15 +882,16 @@ void ccChar::ConditionBattleEffect()
             eqp = ccGetEquipWeapon6Param(eq->weapon);
             break;
         }
-
         ccSetBeffToCondition(&condition, &eqp->beff);
+
+
     } else if (t & 0x60) {
         ccEnemyParamData* dt = ccGetEnemyParam(base->id);
-
         ccSetBeffToCondition(&condition, &dt->beff);
+
+
     } else if (t & 0x80) {
         ccBossParamData* dt = ccGetBossParam(base->id);
-
         ccSetBeffToCondition(&condition, &dt->beff);
     }
 }
@@ -965,69 +1025,73 @@ void ccRestoreSpcCondition(ccChar* ch)
 
 }
 
+#line 1311
 void ccClearSpcCondition()
 {
-    int i;
-    int id;
-    ccSpcChar* ch;
-    ccCondition* con;
-    int df;
-
+    int i; int id; ccSpcChar* ch; ccCondition* con; int df;
     ccSpcConditionEffectOFF();
+
     for (i = 0; i < 18; i++) {
         id = ccSpcManager.CheckSpc(i);
         if (id >= 0) {
             ch = ccSpcManager.GetCharPtr(id);
             if (ch) {
+
                 con = ch->GetCondition();
                 df = con->dead;
+
+
                 ch->ManualModeAI(1);
                 ch->ai->SetRemoteCmd(0);
+
+
                 ch->noDeathFlag = 1;
+
+
                 ccDeleteCmnd(ch);
+
+
                 ch->ClearCondition((ccSpcParam*)ch->personality);
                 con->dead = df;
             }
         }
     }
 }
+#line 1332
 
+#line 1347
 int ccChar::CheckLevelUp()
-{
-    int c;
-    ccLevelUpTbl* tbl;
-    ccSpcParam* p;
-    ccCharParamElement* elm;
-
+{ int c; ccLevelUpTbl* tbl; ccSpcParam* p; ccCharParamElement* elm;
     c = 0;
     tbl = &LevelUpParamTbl[base->id];
     p = (ccSpcParam*)personality;
     elm = &p->elm;
+
     while (base->exp - 999 > 0) {
         base->exp -= 1000;
         base->level++;
+
+
         ccAddBattleAbility(&elm->battleAbility, &tbl->battleAbility, 999, 0);
         ccAddAttribute(&elm->attribute, &tbl->attribute, 999, 0);
         ccAddTolerance(&elm->tolerance, &tbl->tolerance, 999, 0);
+
+
         p->maxHP += tbl->maxHP;
         p->maxSP += tbl->maxSP;
         if (p->maxHP <= 0) p->maxHP = 1;
-
         if (p->maxHP > 9999) p->maxHP = 9999;
-
         if (p->maxSP <= 0) p->maxSP = 1;
-
         if (p->maxSP > 999) p->maxSP = 999;
-
         maxHP = p->maxHP;
         maxSP = p->maxSP;
         HP += tbl->maxHP;
         SP += tbl->maxSP;
         if (HP > 9999) HP = 9999;
-
         if (SP > 999) SP = 999;
 
         c++;
+
         if (base->level >= 99) {
             base->level = 99;
             base->exp = 0;
@@ -1035,19 +1099,18 @@ int ccChar::CheckLevelUp()
         }
     }
 
+
+
+
+
     return c;
 }
+#line 1378
 
+#line 1396
 void ccChar::LevelDown()
 {
-    base->level--;
-    ccLevelUpTbl* tbl;
-    ccSpcParam* p;
-    ccCharParamElement* elm;
-    ccBattleAbility ba;
-    ccAttribute atr;
-    ccTolerance tol;
-
+    base->level--; ccLevelUpTbl* tbl; ccSpcParam* p; ccCharParamElement* elm; ccBattleAbility ba; ccAttribute atr; ccTolerance tol;
     if (base->level <= 0) {
         base->level = 1;
         return;
@@ -1056,6 +1119,9 @@ void ccChar::LevelDown()
     tbl = &LevelUpParamTbl[base->id];
     p = (ccSpcParam*)personality;
     elm = &p->elm;
+
+
+
     ba.pAtk = -tbl->battleAbility.pAtk;
     ba.pDef = -tbl->battleAbility.pDef;
     ba.pHit = -tbl->battleAbility.pHit;
@@ -1065,6 +1131,9 @@ void ccChar::LevelDown()
     ba.mHit = -tbl->battleAbility.mHit;
     ba.mEva = -tbl->battleAbility.mEva;
     ccAddBattleAbility(&elm->battleAbility, &ba, 999, 0);
+
+
+
     atr.soil = -tbl->attribute.soil;
     atr.water = -tbl->attribute.water;
     atr.fire = -tbl->attribute.fire;
@@ -1072,23 +1141,22 @@ void ccChar::LevelDown()
     atr.thunder = -tbl->attribute.thunder;
     atr.dark = -tbl->attribute.dark;
     ccAddAttribute(&elm->attribute, &atr, 999, 0);
+
+
+
     tol.spirit = -tbl->tolerance.spirit;
     tol.body = -tbl->tolerance.body;
     ccAddTolerance(&elm->tolerance, &tol, 999, 0);
+
     p->maxHP -= tbl->maxHP;
     p->maxSP -= tbl->maxSP;
     if (p->maxHP <= 0) p->maxHP = 1;
-
     if (p->maxHP > 9999) p->maxHP = 9999;
-
     if (p->maxSP <= 0) p->maxSP = 1;
-
     if (p->maxSP > 999) p->maxSP = 999;
-
     maxHP = p->maxHP;
     maxSP = p->maxSP;
     if (HP > p->maxHP) HP = p->maxHP;
-
     if (SP > p->maxSP) SP = p->maxSP;
 }
 
@@ -3055,13 +3123,10 @@ void ccHitMarkDisp(ccChar* v, ccChar* p)
     effHitPhoton(pos, rot);
 }
 
+#line 3348
 int ccCheckConditionSkillSuccess(ccChar* t, int s)
 {
-    int ret;
-    ccSkillParam* sk;
-    int charType;
-    ccTolerance* tot;
-
+    int ret; ccSkillParam* sk; int charType; ccTolerance* tot;
     if (ccCheckTarget(t) == 0) {
         return 0;
     }
@@ -3070,19 +3135,34 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
 
     // Unused
     sk = &skillTbl[s];
+
+
     charType = t->GetType();
+
     if (charType & 7) {
         tot = &((ccSpcParam*)t->personality)->real.tolerance;
     } else if (charType & 0x60) {
         tot = &((ccEnemyParam*)t->personality)->real.tolerance;
     } else if (charType & 0x80) {
         tot = &((ccBossParam*)t->personality)->real.tolerance;
-    }
-    else {
+    } else {
         return 0;
     }
 
+
     if ((unsigned int)(s - 156) <= 2 || (unsigned int)(s - 163) <= 2 || (unsigned int)(s - 169) <= 4 || s == 174) {
+
+
+
+
+
+
+
+
+
+
+
+
         if (tot->body >= 1000) {
             ret = 0;
         } else if (tot->body > rand() % 1000 + 100) {
@@ -3091,6 +3171,13 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     }
 
     if ((unsigned int)(s - 159) <= 3 || (unsigned int)(s - 166) <= 1 || s == 168) {
+
+
+
+
+
+
+
         if (tot->spirit >= 1000) {
             ret = 0;
         } else if (tot->spirit > rand() % 1000 + 100) {
@@ -3100,6 +3187,7 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
 
     return ret;
 }
+#line 3305
 
 void ccSetLevelParam(ccSpcParam* p, int lvs)
 {

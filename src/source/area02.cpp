@@ -268,48 +268,64 @@ void EVENTAREA02::ChangeBlock(int block)
     }
 }
 
+#line 335
 void EVENTAREA02::DrawLensFlare()
 {
-    int i;
-    sceVu0FVECTOR cpos;
+    int i; sceVu0FVECTOR cpos;
     sceVu0FVECTOR crot;
     sceVu0FVECTOR lpos;
-    ccDummyPosChunk* dmy;
-    sceVu0FMATRIX m;
+    ccDummyPosChunk* dmy; sceVu0FMATRIX m;
     sceVu0FVECTOR viewPos;
     sceVu0FVECTOR targetPos;
     float dist[6] = { 0.2f, 0.3f, 0.5f, 0.55f, 0.75f, 0.8f };
 
+
+
+
+
+
+
+
     dmy = (ccDummyPosChunk*)GetChunk(ccs, "DMY_se1_2lig1point");
+
     for (i = 0; i < 6; i++) {
         sceVu0CopyVector(lpos, dmy->pos);
+
         cameraGetPos(cpos, camID);
         if (checkCameraType() == 1) {
             cameraGetRot2(crot, 1);
-        }
-        else {
+        } else {
             cameraGetRot(crot, 1);
         }
+
+
 
         cameraGetView(viewPos, camID);
         viewPos[0] = 0.0f;
         viewPos[1] = -2500.0f;
         viewPos[2] = 0.0f;
+
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, crot);
         sceVu0ApplyMatrix(viewPos, m, viewPos);
         sceVu0AddVector(viewPos, viewPos, cpos);
         viewPos[2] += 500.0f;
+
         sceVu0SubVector(targetPos, lpos, viewPos);
         targetPos[0] *= -0.2f;
         targetPos[1] *= -0.2f;
         targetPos[2] = 0.0f;
+
         sceVu0AddVector(targetPos, targetPos, viewPos);
         targetPos[2] = -200.0f;
+
         sceVu0SubVector(cpos, targetPos, lpos);
         sceVu0ScaleVector(cpos, cpos, dist[i]);
         sceVu0AddVector(cpos, cpos, lpos);
+
+
         LensFlare[i]->Draw(cpos, 0);
+
     }
 }
 

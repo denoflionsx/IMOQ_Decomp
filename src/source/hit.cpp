@@ -144,43 +144,64 @@ float ccLandHitCheck(float* pos, unsigned int mask)
     return resultZ;
 }
 
+#line 157
 float ccLandHitCheck2(float* pos, float offsetZ, unsigned int mask)
 {
     struct SP {
         sceVu0FVECTOR s;
         sceVu0FVECTOR e;
         sceVu0FVECTOR mp;
-    };
-    float d;
-    float d2;
-    float z;
-    SP* sp;
-    float result;
-
+    }; float d; float d2;
+    float z; SP* sp; float result;
     result = 9900.0f;
+
     sp = (SP*)ccSpadAlloc(sizeof(SP));
+
     ccTransPosW2M(sp->mp, pos);
+
+
     sceVu0CopyVector(sp->s, sp->mp);
     sceVu0CopyVector(sp->e, sp->s);
     z = sp->e[2] += offsetZ;
+
+
+
+
+
+
     d = ccHitCheckLM2(sp->s, sp->e, mask);
+
+
     if (game->area == 1) {
         if (!worldman->CheckEventArea()) {
+
             d2 = ccSetGroundHeight(sp->mp[0], sp->mp[1]);
+
+
             if (d == -1.0f) {
+
+
                 if (!(d2 < z)) result = d2;
+
+
             }
+
+
             else if (!(d2 < z) && !(d2 <= sp->e[2])) result = d2;
+
+
             else if (!(sp->e[2] < z) && !(sp->e[2] <= d2)) result = sp->e[2];
+
 
             if (result != -1.0f) {
                 goto end;
             }
-        }
-    }
-
+        } }
     if (d != -1.0f && !(sp->e[2] < z)) result = sp->e[2];
 end:
+
     ccSys->spadAdrs = (upointer)sp;
+
+
     return result;
 }

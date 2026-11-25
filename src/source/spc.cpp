@@ -694,22 +694,29 @@ void ccSpcChar::StartArmsEffect(int sid)
 
 }
 
+#line 1335
 int ccSpcChar::CheckAction(int actType)
 {
     switch (actType) {
     case 0:
+
+
         if (!skillStatus) {
+
             if (actNum < 7) return 1;
         }
         break;
     case 3:
+
+
         if (skillID < 2) {
             if (actNum == 15 || actNum == 16) return 1;
-
             if (!skillStatus) {
+
+
+
                 if (actNum < 7) return 1;
-            }
-        }
+            } }
         break;
     case 6:
     case 7:
@@ -717,6 +724,7 @@ int ccSpcChar::CheckAction(int actType)
             if (actNum == 15 || actNum == 16) return 1;
 
             if (!skillStatus) {
+
                 if (actNum < 9) return 1;
             }
         }
@@ -724,26 +732,31 @@ int ccSpcChar::CheckAction(int actType)
     case 1:
         if (skillID < 2) {
             if (!skillStatus) {
+
                 if (actNum < 5) return 1;
-            }
-        }
+            } }
         break;
     case 2:
         if (actNum != 15 && actNum != 16 && actNum != 7 && actNum != 8 && actNum != 9) {
+
+
+
             return 1;
         }
         break;
     case 4:
+
         if (skillID < 2) {
             if (!skillStatus) {
+
                 if (actNum == 6 || actNum == 5) return 1;
-            }
-        }
+            } }
         break;
     case 5:
         if (actNum == 0) return 1;
         break;
     }
+
 
     return 0;
 }
@@ -959,41 +972,61 @@ inline float PlaneLength(float* p)
     return sqrtf(sceVu0InnerProduct(v, v));
 }
 
+#line 1684
 int ccSpcChar::HitCheck(float* movePos)
-{
-    int result;
-    int msk;
-    float dd;
-    float spd;
-    sceVu0FVECTOR ap;
-    sceVu0FVECTOR bp;
-    sceVu0FVECTOR hp1;
-    sceVu0FVECTOR hp2;
-
+{ int result; int msk; float dd; float spd; sceVu0FVECTOR ap; sceVu0FVECTOR bp; sceVu0FVECTOR hp1; sceVu0FVECTOR hp2;
     result = 0;
+
+
+
+
+
     sceVu0CopyVector(hp1, movePos);
     hp1[0] += pos[0];
     hp1[1] += pos[1];
     hp1[2] += pos[2];
     hp1[3] = 1.0f;
     hp1[2] = ccLandHitCheck(hp1, 0x20000001);
+
+
     sceVu0CopyVector(bodyHit.pos, hp1);
     bodyHit.radius = base->width + nowSpeed;
+
+
+
     if (!(base->type & 1) && game->area == 1 && !worldman->CheckEventArea()) {
+
+
+
+
+
+
+
+
+
+
         if (PlaneLength(posP) > 7000.0f) return result;
     }
+
 
     if (actNum == 14 || condition.dead == 4) {
         bodyHit.HitDisable();
     }
+
+
+
 
     if (CheckControlMode()) {
         msk = bodyHit.GetMask();
         bodyHit.mask = -8;
     }
 
+
     if (bodyHit.CollisionDetection()) {
+
+
         if (hitResultCharType & 2) result |= 1;
+
 
         sceVu0AddVector(hp1, movePos, bodyHit.offset);
         hp1[0] += pos[0];
@@ -1001,33 +1034,61 @@ int ccSpcChar::HitCheck(float* movePos)
         hp1[2] += pos[2];
         hp1[3] = 1.0f;
         hp1[2] = ccLandHitCheck(hp1, 0x20000001);
+
+
         sceVu0CopyVector(bodyHit.pos, hp1);
+
+
         if (bodyHit.CollisionDetection()) {
+
+
             if (hitResultCharType & 2) result |= 1;
+
 
             sceVu0AddVector(hp2, hp1, bodyHit.offset);
             hp2[2] = ccLandHitCheck(hp2, 0x20000001);
             hp2[3] = 1.0f;
+
+
             sceVu0AddVector(hp1, hp1, hp2);
             sceVu0ScaleVector(hp1, hp1, 0.5f);
             hp1[3] = 1.0f;
             hp1[2] = ccLandHitCheck(hp1, 0x20000001);
         }
 
+
         sceVu0CopyVector(ap, pos);
         sceVu0CopyVector(bp, hp1);
         ap[2] += bodyHit.height;
         bp[2] += bodyHit.height;
         dd = ccHitCheckLM2(ap, bp, 0x40000001);
+
+
         if (dd != -1.0f) {
+
+
             ZERO_VECTOR(movePos);
+
+
+
+
+
+
+
+
+
         }
         else {
+
             sceVu0SubVector(movePos, hp1, pos);
+
             sceVu0SubVector(ap, hp1, pos);
             ap[2] = 0.0f;
             ap[3] = sqrtf(sceVu0InnerProduct(ap, ap));
         }
+
+
+
 
         sceVu0CopyVector(ap, pos);
         sceVu0AddVector(bp, pos, movePos);
@@ -1035,27 +1096,44 @@ int ccSpcChar::HitCheck(float* movePos)
         bp[2] += bodyHit.height;
         bp[3] = 1.0f;
         dd = ccHitCheckLM2(ap, bp, 0x40000001);
+
+
         if (dd != -1.0f) {
             ZERO_VECTOR(movePos);
         }
+
+
+
+
+
 
         if (runFlag) spd = 8.0f;
         else spd = 1.0f;
 
         if (movePos[0] < spd && movePos[0] > -spd && movePos[1] < spd && movePos[1] > -spd) {
+
             result |= 2;
         }
     }
     else {
+
         sceVu0CopyVector(ap, pos);
         sceVu0CopyVector(bp, hp1);
         ap[2] += bodyHit.height;
         bp[2] += bodyHit.height;
         dd = ccHitCheckLM2(ap, bp, 0x40000001);
+
+
         if (dd != -1.0f) {
+
+
+
+
+
             ZERO_VECTOR(movePos);
         }
     }
+
 
     if (CheckControlMode()) bodyHit.mask = msk;
 
@@ -1376,14 +1454,19 @@ void ccSPC::DelSpc(int listNum)
     registryNum--;
 }
 
+#line 2300
 void ccSPC::DelBodyCcs(int spcID)
 {
+
+
     if (spcID >= 0) {
+
+
+
         spcTempFileList.category = 9;
         spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
         ccFileListDeleteOne(&spcTempFileList);
-    }
-}
+    } }
 
 #line 2314
 void ccSPC::DelWeaponCcs(int listNum, int weaponID)
@@ -1553,18 +1636,43 @@ inline ccStream* LoadWeaponCcs(ccSPCRegistry* rp, int weaponID)
     return ccStream::GetCCSAdrs(ep->ccsname);
 }
 
+#line 2481
 void ccSPC::ChangeWeapon(int listNum, int newWeaponID)
 {
     int oldWeapon;
     int reserveWeapon;
     ccSPCRegistry* rp;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     rp = &registry[listNum];
     oldWeapon = rp->equip.weapon;
     reserveWeapon = rp->reserveWeapon;
+
+
     if (reserveWeapon == -1) {
         if (oldWeapon == newWeaponID) return;
     }
+
+
+
     else if (oldWeapon == newWeaponID) {
         DelWeaponCcs(listNum, reserveWeapon);
         rp->equip.weapon = rp->oldWeapon;
@@ -1572,9 +1680,7 @@ void ccSPC::ChangeWeapon(int listNum, int newWeaponID)
         rp->oldWeapon = -1;
         rp->weaponNew = 0;
         rp->charPtr->weaponChangeSW = 0;
-        return;
-    }
-    else {
+        return; } else {
         if (reserveWeapon == newWeaponID) {
             return;
         }
@@ -1582,17 +1688,22 @@ void ccSPC::ChangeWeapon(int listNum, int newWeaponID)
         DelWeaponCcs(listNum, reserveWeapon);
     }
 
+
     rp->reserveWeapon = newWeaponID;
     if (rp->oldWeapon == -1) rp->oldWeapon = rp->equip.weapon;
-
     rp->equip.weapon = newWeaponID;
+
     if (rp->charPtr != 0) {
         rp->weaponNew = LoadWeaponCcs(rp, newWeaponID);
         rp->charPtr->weaponChangeSW = 1;
-    }
-    else {
+    } else {
         rp->weapon = LoadWeaponCcs(rp, newWeaponID);
     }
+
+
+
+
+
 }
 
 #line 2551
@@ -1647,43 +1758,64 @@ void ccSPC::SetParty()
     }
 }
 #pragma pop
+#line 2598
 void ccGetStartPositions(int f1, int f2, int f3)
 {
-    STPOS* sp = StartPos;
-    int i;
-    int n;
-    int spcID;
 
+
+
+
+    STPOS* sp = StartPos;
+    int i; int n;
+    int spcID;
     sp[0].type = 0.0f;
     sp[1].type = f1;
     sp[2].type = f2;
     sp[3].type = f3;
+
     worldman->SetCharPosition(reinterpret_cast<float*>(&sp[0]), reinterpret_cast<float*>(&sp[1]), reinterpret_cast<float*>(&sp[2]), reinterpret_cast<float*>(&sp[3]));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     sp[0].pos[0] = sp[0].xp;
     sp[0].pos[1] = sp[0].yp;
     sp[0].pos[2] = sp[0].zp;
     sp[0].pos[3] = 1.0f;
     *(u_long128*)sp[0].dirc = 0;
     sp[0].dirc[2] = sp[0].rot_z;
+
     for (i = 1; i < 5; i++) {
         spcID = ccSpcManager.registry[i].id;
         if (spcID == -1) continue;
-
         n = ccPartyManager.CheckMemberID(spcID);
         if (n == -1) {
+
             ZERO_VECTOR(sp[i].pos);
             *(u_long128*)sp[i].dirc = 0;
             continue;
         }
-
         sp[i].pos[0] = sp[n].xp;
         sp[i].pos[1] = sp[n].yp;
         sp[i].pos[2] = sp[n].zp;
         sp[i].pos[3] = 1.0f;
         *(u_long128*)sp[i].dirc = 0;
         sp[i].dirc[2] = sp[n].rot_z;
+
     }
 }
+#line 2634
 
 inline void LoadRegistry(ccSPC* manager, int listNum)
 {
@@ -1854,38 +1986,64 @@ inline void ResetArmsEffect(ccSpcChar* sp)
     }
 }
 
+#line 2806
 void ccSPC::Wakeup()
 {
     int i;
     int spcID;
     ccSpcChar* sp;
 
+
+
     for (i = 0; i < 5; i++) {
+
         spcID = registry[i].id;
         if (spcID != -1) {
+
+
             sp = registry[i].charPtr;
+
+
             if (sp->partyFlag == 1) {
+
+
                 sp->skillID = 0;
                 sp->skillStatus = 0;
+
+
                 sp->actNum = 0;
                 sp->actNumOld = -1;
                 sp->armsEffectSW = 0;
                 sp->restraintSW = 0;
                 sp->trajectorySW = 0;
                 sp->pauseSW = 0;
+
+
                 sp->moveFlag = 0;
                 sp->stopFlag = 1;
                 sp->runFlag = 0;
+
+
+
+
                 sp->ConditionAdjustment();
+
+
+
+
                 ResetArmsEffect(sp);
+
+
                 ccEntryCmnd(sp);
+
+
                 ccWakeThread(sp->tptr);
-            }
-        }
-    }
+            } } }
+
 
     ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
 }
+#line 2848
 
 void ccSPC::Sleep()
 {
@@ -1909,47 +2067,329 @@ inline int InBattle()
     return game->inBattle;
 }
 
+#line 2864
 void ccThSpc(void* data)
 {
-    ccTscb* tsm = (ccTscb*)data;
 
+
+
+
+
+
+
+
+
+
+    ccTscb* tsm = (ccTscb*)data;
     tsm->name = "SPC";
     SetDeleteFunc(tsm, ccThSpcDelete, 0);
+
     spcMotherFlag = 0;
+
+
     ccSpcConditionEffectON();
+
+
     ccSpcSetOperation();
+
+
     ccStartThread(ccThAISystem, 0x30, 0x800);
+
+
     SetPathFindingMap();
+
     spcCheckInBattleOld = InBattle();
     for (;;) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         ccSpcCheckLevelUp();
+
+
         ccSpcSetOperation();
+
+
         ccSpcShoutOperationName();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         switch (game->inBattle) {
         case 0:
             if (spcCheckInBattleOld == 2) spcBattleCondition = 5;
             else if (spcCheckInBattleOld == 0) spcBattleCondition = 0;
-            else {
-                spcBattleCondition = 0;
-            }
-            break;
+            else { spcBattleCondition = 0;
+            } break;
+
         case 1:
             if (spcCheckInBattleOld == 0) spcBattleCondition = 1;
             else if (spcCheckInBattleOld == 1) spcBattleCondition = 2;
-            else {
-                spcBattleCondition = 2;
-            }
-            break;
+            else { spcBattleCondition = 2;
+            } break;
+
         case 2:
             if (spcCheckInBattleOld == 1) spcBattleCondition = 3;
             else if (spcCheckInBattleOld == 2) spcBattleCondition = 4;
-            else {
-                spcBattleCondition = 4;
+            else { spcBattleCondition = 4;
             }
             break;
         }
 
         spcCheckInBattleOld = InBattle();
+
         tsm->Breath(1);
     }
 }
@@ -2040,6 +2480,7 @@ inline void LoadSpcEquipment(int spcID, int listNum)
 
 unsigned short inviteOffsetTbl[5] = { 0x0000, 0x2000, 0xE000, 0x4000, 0xA000 };
 
+#line 3335
 ccChar* inviteSpc(int spcID)
 {
     int listNum;
@@ -2047,11 +2488,16 @@ ccChar* inviteSpc(int spcID)
     ccSpcChar* sw;
     ccAI* ap;
 
+
     listNum = ccSpcManager.CheckSpc(spcID);
+
+
     if (listNum == -1) {
         if ((listNum = ccSpcManager.EntrySpc(spcID)) != -1) LoadSpcEquipment(spcID, listNum);
 
+
         if (listNum == -1) return 0;
+
 
         ccGetChgatePosDirc(StartPos[listNum].pos, StartPos[listNum].dirc);
         angle = DEG2RAD(RAD2DEG(StartPos[listNum].dirc[2]) + inviteOffsetTbl[listNum]);
@@ -2059,17 +2505,57 @@ ccChar* inviteSpc(int spcID)
         StartPos[listNum].pos[1] -= 150.0f * cosf(angle);
         StartPos[listNum].pos[3] = 1.0f;
         StartPos[listNum].dirc[2] = DEG2RAD(RAD2DEG(StartPos[listNum].dirc[2]) + 0x8000);
+
+
         ccSpcManager.registry[listNum].partyFlag = 1;
+
+
         sw = ccSpcStart[spcID & 0xFFFF](listNum, 0);
+
+
         ccSpcManager.registry[listNum].charPtr = sw;
+
+
         if ((spcID & 0xFFFF) != 0) {
+
             ap = new ccAI(spcID & 0xFFFF);
+
             AttachAI(sw, ap);
             ap->Invite();
         }
-    }
-    else {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    } else {
         ccSpcManager.registry[listNum].partyFlag = 1;
+
+
         sw = static_cast<ccSpcChar*>(ccSpcGetCharPtr(listNum));
         if (sw != 0) {
             if (sw->partyFlag == -2) {
@@ -2085,20 +2571,22 @@ ccChar* inviteSpc(int spcID)
 
     return sw;
 }
+#line 3402
 
+#line 3432
 void disbandSpc(int spcID)
 {
-    int listNum = ccSpcManager.CheckSpc(spcID);
-    ccSpcChar* sw;
-
+    int listNum = ccSpcManager.CheckSpc(spcID); ccSpcChar* sw;
     ccSpcManager.registry[listNum].partyFlag = 0;
+
     sw = ccSpcManager.GetCharPtr(listNum);
+
+
     if (sw) {
         if (sw->recallFlag) {
             sw->partyFlag = 6;
             sw->recallFlag = 0;
-        }
-        else {
+        } else {
             sw->partyFlag = 7;
         }
     }
@@ -2115,6 +2603,7 @@ void expulsionSpc(int listNum)
     if (partyCheck != -1) { ccPartyManager.DelMember(partyCheck); }
 }
 
+#line 3465
 void ccAddRequestFileListSpc()
 {
     int i;
@@ -2123,81 +2612,181 @@ void ccAddRequestFileListSpc()
     EVENTAREA_INFO* info;
     char tempName[20];
 
+
+
+
+
+
+
+
+
+
+
+
     for (i = 0; i < 5; i++) {
+
+
         spcID = ccSpcManager.GetSpcID(i);
         if (spcID != -1) {
+
+
+
+
             spcTempFileList.category = 9;
+
             spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
             ccAddFileListOne(&spcTempFileList);
+
+
             ccAddRequestFileListEquip(spcID);
-        }
-    }
+        } }
+
+
+
+
+
+
+
 
     if ((game->area == 1 || (worldman->GetFieldType() == 4 && game->dungeon == 0)) && game->areaPrev == 0) {
+
+
+
+
+
+
+
         info = worldman->GetEventAreaInfo();
+
+
         if (ccCheckGtHack()) {
+
+
+
+
+
+
+
+
+
+
             evn = game->field; switch (evn) {
             case 0x13:
                 gateHackingOutID = 0;
                 break;
             case 0x16:
+
                 gateHackingOutID = 1;
                 break;
             case 0x17:
+
                 gateHackingOutID = 2;
                 break;
             case 0x19:
+
                 gateHackingOutID = 3;
                 break;
             case 0x1B:
+
                 gateHackingOutID = 4;
                 break;
             case 0x10:
+
                 gateHackingOutID = 5;
                 break;
             case 0x2C:
+
+
                 gateHackingOutID = 6;
                 break;
             case 0x2D:
+
                 gateHackingOutID = 7;
                 break;
             case 0x2E:
+
                 gateHackingOutID = 8;
                 break;
             case 0x30:
+
                 gateHackingOutID = 9;
                 break;
             case 0x32:
+
                 gateHackingOutID = 10;
                 break;
             case 0x34:
+
                 gateHackingOutID = 11;
                 break;
             case 0x42:
+
                 gateHackingOutID = 12;
                 break;
             case 0x47:
+
+
                 gateHackingOutID = 13;
                 break;
             case 0x49:
+
                 gateHackingOutID = 14;
                 break;
             case 0x4A:
+
                 gateHackingOutID = 15;
                 break;
             case 0x4C:
+
                 gateHackingOutID = 16;
                 break;
             case 0x4D:
+
                 gateHackingOutID = 17;
                 break;
             case 0x5B:
+
                 gateHackingOutID = 18;
                 break;
             default:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 gateHackingOutID = -1;
                 break;
             }
+
 
             if (gateHackingOutID != -1) {
                 strcpy(tempName, "x");
@@ -2478,6 +3067,7 @@ void ccSpcMessageOpenTreasureBox()
     ccAISysMsgSend(0x10010, -1, PlayerMsgID(), 0xFFFF, 0, 30);
 }
 
+#line 3967
 void ccSpcMessagePresentOtherFellow(ccChar* target)
 {
     ccSpcChar* tp;
@@ -2488,16 +3078,18 @@ void ccSpcMessagePresentOtherFellow(ccChar* target)
     if (getPartyMenberNum() < 3) {
         return;
     }
-
     n = checkPartyMenberNum(target->base->id);
     if (n == -1) {
         return;
     }
-
     for (i = 0; i < 3; i++)
+
         if (i != 0 && i != n) {
+
             tp = (ccSpcChar*)getPartyMenberChar(i);
             m = MsgIDOf(tp);
+
+
             ccAISysMsgSendP(0x10011, -1, m, m, 0, 30, -1, target);
         }
 }

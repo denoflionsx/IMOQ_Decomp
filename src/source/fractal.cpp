@@ -18,52 +18,51 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#line 57
 void NSPLINE::PreCalc()
 {
-    int i;
-    int step;
-    float* localVal;
-    float r0;
-    float r1;
-    float r2;
-    float r3;
-
+    int i; int step; float* localVal;
+    float r0; float r1; float r2; float r3;
     step = size / (keyNum - 1);
     localVal = new float[keyNum + 2];
+
     nowFrame = 0;
     nowKey = 0;
+
     for (i = 0; i < keyNum; i++) {
         localVal[i] = path[i].val;
     }
-
     localVal[keyNum] = path[keyNum - 1].val;
     localVal[keyNum + 1] = path[keyNum - 1].val;
+
     for (i = 0; i < keyNum; i++) {
         path[i].frameno = step * i;
         if (i == 0) path[i].frameno = 0;
-
         if (i == keyNum - 1) path[i].frameno = size;
     }
 
     for (i = 0; i < keyNum; i++) {
+
+
         if (i < keyNum - 1) {
             path[i].framespan = path[i + 1].frameno - path[i].frameno;
         }
         else {
+
             path[i].framespan = 10.0f;
         }
     }
 
+
     for (i = 0; i < keyNum; i++) {
+
         r0 = localVal[i];
         r1 = localVal[i + 1];
         if (i == 0) {
             r2 = localVal[i + 1] - localVal[i];
-        }
-        else {
+        } else {
             r2 = (path[i].framespan * (localVal[i] - localVal[i - 1]) + path[i - 1].framespan * (localVal[i + 1] - localVal[i])) / (path[i - 1].framespan + path[i].framespan);
         }
-
         if (i == keyNum - 1) {
             r3 = localVal[i + 2] - localVal[i + 1];
         }
@@ -78,6 +77,7 @@ void NSPLINE::PreCalc()
     }
 
     delete[] localVal;
+
 }
 
 #line 142
@@ -139,13 +139,14 @@ void FIREFLY::SetBasePosition(float* p)
     sceVu0CopyVector(oldPos, base);
 }
 
+#line 244
 void FIREFLY::Init(ccStream* c, char* name, char* name2, int l)
 {
-    int i;
-    float scale;
-
+    int i; float scale;
     scale = 0.6f;
+
     ccs = c;
+
     eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF(name, 0), 1);
     eff->SetPrim(eff->GetPrim() & ~(ulong)0x20);
     for (i = 0; i < 16; i++) {
@@ -156,23 +157,26 @@ void FIREFLY::Init(ccStream* c, char* name, char* name2, int l)
         scale -= 0.04f;
     }
 
+
+
     pathX1 = new NSPLINE;
     pathX1->SetKeyNum(5);
     pathX1->SetSize(l);
+
     if (fieldrand(100) > 50) {
         pathX1->SetKey(0, 0.0f);
         pathX1->SetKey(1, 600.0f);
         pathX1->SetKey(2, 1200.0f);
         pathX1->SetKey(3, 600.0f);
         pathX1->SetKey(4, 0.0f);
-    }
-    else {
+    } else {
         pathX1->SetKey(0, 1200.0f);
         pathX1->SetKey(1, 600.0f);
         pathX1->SetKey(2, 0.0f);
         pathX1->SetKey(3, 600.0f);
         pathX1->SetKey(4, 1200.0f);
     }
+
 
     pathY1 = new NSPLINE;
     pathY1->SetSize(l);
@@ -188,10 +192,13 @@ void FIREFLY::Init(ccStream* c, char* name, char* name2, int l)
 
     pathY1->SetKey(pathY1->keyNum - 1, pathY1->path[0].val);
     pathZ1->SetKey(pathZ1->keyNum - 1, pathZ1->path[0].val);
+
     pathX1->PreCalc();
     pathY1->PreCalc();
     pathZ1->PreCalc();
+
 }
+#line 244
 
 void FIREFLY::Init(ccStream* c, int l)
 {
@@ -453,52 +460,50 @@ float FRACTAL2::getHeight(int x, int y)
     return height[x + y * size];
 }
 
+#line 568
 void FRACTAL2::InitNaturalSpline(tagNSPLINEDATA* data)
 {
-    int i;
-    int step;
-    float* localVal;
-    float r0;
-    float r1;
-    float r2;
-    float r3;
-
+    int i; int step; float* localVal; float r0; float r1; float r2; float r3;
     step = size / (keyNum - 1);
     localVal = new float[keyNum + 2];
+
     nowFrame = 0;
     nowKey = 0;
+
     for (i = 0; i < keyNum; i++) {
         localVal[i] = data[i].val;
     }
-
     localVal[keyNum] = data[keyNum - 1].val;
     localVal[keyNum + 1] = data[keyNum - 1].val;
+
     for (i = 0; i < keyNum; i++) {
         data[i].frameno = step * i;
         if (i == 0) data[i].frameno = 0;
-
         if (i == keyNum - 1) data[i].frameno = size;
     }
 
     for (i = 0; i < keyNum; i++) {
+
+
         if (i < keyNum - 1) {
             data[i].framespan = data[i + 1].frameno - data[i].frameno;
         }
         else {
+
             data[i].framespan = 10.0f;
         }
     }
 
+
     for (i = 0; i < keyNum; i++) {
+
         r0 = localVal[i];
         r1 = localVal[i + 1];
         if (i == 0) {
             r2 = localVal[i + 1] - localVal[i];
-        }
-        else {
+        } else {
             r2 = (data[i].framespan * (localVal[i] - localVal[i - 1]) + data[i - 1].framespan * (localVal[i + 1] - localVal[i])) / (data[i - 1].framespan + data[i].framespan);
         }
-
         if (i == keyNum - 1) {
             r3 = localVal[i + 2] - localVal[i + 1];
         }
@@ -514,6 +519,7 @@ void FRACTAL2::InitNaturalSpline(tagNSPLINEDATA* data)
 
     delete[] localVal;
 }
+#line 626
 
 static inline void UpdateKey(FRACTAL2* f, tagNSPLINEDATA* data)
 {
@@ -948,36 +954,36 @@ void FIREFLY2::Move()
     }
 }
 
+#line 1176
 void FIREFLY2::Draw()
 {
-    int i;
-    sceVu0FVECTOR lp;
-    sceVu0FVECTOR wp;
-    float x;
-    float y;
-    float l;
-
+    int i; sceVu0FVECTOR lp; sceVu0FVECTOR wp;
+    float x; float y; float l;
     if (isSpark == 0) {
         if (life < 100) { t = 0.1f * life; }
     }
 
     eff[0]->transparency = t;
     ccTransPosW2P(lp, pos[0]);
+
+
     x = lp[0] * lp[0];
     y = lp[1] * lp[1];
     l = sqrt(x + y);
-    if (l > 1000.0f) {
-        return;
-    }
 
+    if (l > 1000.0f) {
+        return; }
     ccTransPosP2W(wp, lp);
     eff[0]->Draw(wp, anum);
+
     if (sparkNum) {
         for (i = 0; i < 3; i++) {
             if (spark[i]) { spark[i]->Draw(); }
         }
     }
+
 }
+#line 1216
 
 class FRACTAL {
 public:

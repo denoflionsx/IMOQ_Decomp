@@ -276,19 +276,15 @@ static inline void FadeScreen(int& fn, int t, int c0, int c1)
     fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
+#line 367
 int ccGame::CheckSceneReplace()
 {
+
     if (CompArea() == 0) { return 1; }
-
     if (CompTown() == 0) { return 1; }
-
     if (CompField() == 0) { return 1; }
-
-    if (CompDungeon() == 0) {
-        return 1;
-    }
-
-    return 0;
+    if (CompDungeon() == 0) { return 1;
+    } return 0;
 }
 
 #line 377
@@ -331,6 +327,7 @@ int ccGame::CompDungeon()
     return ret;
 }
 
+#line 437
 void ccGame::SetInBattle(int n)
 {
     if (inBattleCnt <= 0) {
@@ -339,11 +336,16 @@ void ccGame::SetInBattle(int n)
             if (inBattle == 1 && n == 0) {
                 n = 2;
             }
-
             inBattle = n;
         }
-    }
-    else {
+
+
+
+
+
+
+
+    } else {
         inBattleCnt--;
     }
 }
@@ -391,13 +393,21 @@ void ccAddPlayTime()
     }
 }
 
+#line 493
 static void ccThMotherDelete(void* data)
 {
+
+
     delete game;
+
+
     delete saveData;
     delete saveSys;
+
+
     delete eventMng;
 }
+#line 495
 
 // In character cells
 static inline int PadConnected(ccPad* p)
@@ -519,43 +529,46 @@ restart:
     }
 }
 
+#line 722
 int ccLoadOverlay(int num, char* fn)
 {
-    int i;
-    ccTscb* tsm;
-    int ret;
-
-    i = 0; // UNUSED: for DWARF
+    int i; ccTscb* tsm; int ret; i = 0; // UNUSED: for DWARF
     tsm = ccStartThread(ccThLoadOverlay, 0x11, 0xC00);
     tsm->param[0] = num;
     tsm->param[1] = (spointer)fn;
     tsm->param[2] = 1;
     while (tsm->param[2]) {
         ccBreathThread(1);
-    }
 
+
+
+
+
+
+
+
+
+    }
     ret = tsm->GetParamValue(3);
     ccDeleteThread(tsm);
     return ret;
 }
+#line 635
 
+#line 750
 static void ccThLoadOverlay(ccTscb* tsm)
-{
-    int num;
-    char* fn;
-    int ret;
-
+{ int num; char* fn; int ret;
     num = tsm->param[0] - 1;
     fn = (char*)tsm->GetParamValue(1);
+
     tsm->name = "Overlay";
     tsm->mask |= 4;
     while (!(ret = mwLoadOverlay(fn, overlay_tbl[num]))) {
-    }
 
+    }
     tsm->param[3] = ret;
     tsm->param[2] = 0;
-    while (1)
-        tsm->Breath(1);
+    while (1) tsm->Breath(1);
 }
 
 #line 773
@@ -1017,20 +1030,19 @@ static void ccSetupGameCtrl()
     ccSndBgmCtrl();
 }
 
+#line 1335
 void ccThExecuteStream(ccTscb* tscb)
 {
     tscb->name = "EXECUTE STREAM";
     if (tscb->param[0] == 0x6B) {
         ccRequestLoadStreamGateHack(tscb->param[0], game->town, game->GetField());
-    }
-    else {
+    } else {
         ccRequestLoadStream(tscb->param[0]);
     }
-
     tscb->param[0] = -1;
-    while (1)
-        tscb->Breath(1);
+    while (1) tscb->Breath(1);
 }
+#line 1262
 
 static ccFileList cmnFileList[7] = {
     { 0, "XASC00.CCS" }, { 0, "XNOTE.CCS" }, { 0, "XDL_LOAD.CCS" }, { 0, "XDL_TIT.CCS" }, { 0, "XALLOW0.CCS" }, { 1, "XWINDOW.CCS" }, { -1, 0 },

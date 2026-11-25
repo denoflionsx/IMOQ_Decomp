@@ -139,28 +139,30 @@ void ccUngzip::SetBuffer(ccRingBufferTh* _rb, ccRingBufferTh* _wb)
     wb = _wb;
 }
 
+#line 296
 unsigned int ccUngzip::Decode(unsigned int)
 {
-    unsigned int orig_crc;
-    unsigned int orig_len;
-    int n;
-    unsigned char buf[16];
-    int res;
-
+    unsigned int orig_crc; unsigned int orig_len; int n;
+    unsigned char buf[16]; int res;
     bytes_out = 0;
     exit_code = 0;
     time_stamp = 0;
     crc = 0xFFFFFFFF;
+
+
     insize = rb->CheckReadBlock((char**)&inbuf);
     inptr = 0;
+
+
     if (wb->buffType != 2) {
         WSIZE = wb->blockSize;
+
         window = (unsigned char*)ccMalloc(WSIZE);
         wb->CheckWriteBlock((char**)&window2);
         outcnt = 0;
-    }
-    else {
+    } else {
         WSIZE = wb->blockSize;
+
         wb->CheckWriteBlock((char**)&window);
         window2 = 0;
         outcnt = 0;
@@ -168,11 +170,24 @@ unsigned int ccUngzip::Decode(unsigned int)
 
     GetMethod(0);
     if (method < 0) {
+
         ccHalt();
     }
 
+
+
+
+
+
+
+
+
+
     updcrc(0, 0);
+
+
     if (method == DEFLATED) {
+
         res = inflate();
         if (res == -1) {
             wb->EndWriteBlock();
@@ -184,13 +199,34 @@ unsigned int ccUngzip::Decode(unsigned int)
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
     for (n = 0; n < 8; n++) {
         buf[n] = get_byte();
     }
 
     orig_crc = buf[0] | (buf[1] << 8) | (buf[2] << 16) | (buf[3] << 24);
     orig_len = buf[4] | (buf[5] << 8) | (buf[6] << 16) | (buf[7] << 24);
+
+
     updcrc((unsigned char*)-1, 0);
+
+
+
+
+
+
+
     rb->EndReadBlock();
     wb->EndWriteBlock();
     ccFree(window);
@@ -215,6 +251,7 @@ unsigned int ccUngzip::updcrc(unsigned char* s, unsigned int n)
     return c ^ 0xFFFFFFFF;
 }
 
+#line 417
 int ccUngzip::GetMethod(int)
 {
     unsigned int stamp, len;
@@ -229,12 +266,37 @@ int ccUngzip::GetMethod(int)
         || (magic[0] == static_cast<const char*>(OLD_GZIP_MAGIC)[0]
             && magic[1] == static_cast<const char*>(OLD_GZIP_MAGIC)[0])) {
         method = get_byte();
+
         if (method != DEFLATED) {
+
+
             exit_code = 1;
             return -1;
         }
 
         flags = get_byte();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         stamp = get_byte();
         stamp = AppendGzipFieldByte(stamp, get_byte(), 8);
         stamp = AppendGzipFieldByte(stamp, get_byte(), 16);
@@ -243,48 +305,75 @@ int ccUngzip::GetMethod(int)
 
         (void)get_byte(); // Extra flags
         (void)get_byte(); // Originating operating system
+
+
+
         if ((flags & EXTRA_FIELD) != 0) {
             len = get_byte();
             len = AppendGzipFieldByte(len, get_byte(), 8);
+
+
+
+
             while (len--) { (void)get_byte(); }
         }
 
+
         if ((flags & ORIG_NAME) != 0) {
+
+
             do { c = get_byte(); } while (c != 0);
         }
 
+
         if ((flags & COMMENT) != 0) {
-            while (get_byte() != 0) {
-            }
+            while (get_byte() != 0) { }
         }
     }
 
+
+
+
+
+
     return method;
 }
+#line 460
 
+#line 515
 void ccUngzip::flush_window()
-{
-    unsigned int i;
-
-    if (outcnt == 0) {
-        return;
-    }
-
+{ unsigned int i;
+    if (outcnt == 0) { return; }
     updcrc(window, outcnt);
+
     if (window2) {
+
+
+
         for (i = 0; i < outcnt; i++) {
             window2[i] = window[i];
         }
 
+
+
+
+
         wb->SetWriteBlock(outcnt);
         bytes_out += (ulong)outcnt;
         outcnt = 0;
+
         WSIZE = wb->CheckWriteBlock((char**)&window2);
+
         if (WSIZE == 0) {
             ccHalt();
         }
-    }
-    else {
+
+
+
+
+
+
+    } else {
         window += outcnt;
         bytes_out += (ulong)outcnt;
         outcnt = 0;
@@ -492,6 +581,7 @@ int ccUngzip::huft_free(huft* t)
     return 0;
 }
 
+#line 919
 int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
 {
     unsigned int e;
@@ -504,17 +594,34 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
     unsigned int b;
     unsigned int k;
 
+
+
+
+
+
+
+
     b = bb;
     k = bk;
     w = wp;
 
+
     ml = mask_bits[bl];
     md = mask_bits[bd];
     for (;;) {
+
+
+
+
+
         NEEDBITS((unsigned int)bl)
         if ((e = (t = tl + ((unsigned int)b & ml))->e) > 16)
             do {
                 if (e == 99) {
+
+
+
+
                     return 1;
                 }
 
@@ -522,16 +629,31 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
                 e -= 16;
                 NEEDBITS(e)
             } while ((e = (t = t->v.t + ((unsigned int)b & mask_bits[e]))->e) > 16);
-
         DUMPBITS(t->b)
+
         if (e == 16) {
+
             slide[w++] = (unsigned char)t->v.n;
+
             if (w == WSIZE) {
+
+
+
+
+
+
                 flush_output(w);
+
+
+
+
+
                 w = 0;
             }
         }
         else {
+
+
             if (e == 15) {
                 break;
             }
@@ -540,50 +662,80 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
             n = t->v.n + ((unsigned int)b & mask_bits[e]);
             DUMPBITS(e);
 
+
             NEEDBITS((unsigned int)bd)
             if ((e = (t = td + ((unsigned int)b & md))->e) > 16)
                 do {
                     if (e == 99) {
+
+
+
                         return 1;
                     }
-
                     DUMPBITS(t->b)
                     e -= 16;
                     NEEDBITS(e)
                 } while ((e = (t = t->v.t + ((unsigned int)b & mask_bits[e]))->e) > 16);
-
             DUMPBITS(t->b)
             NEEDBITS(e)
             d = w - t->v.n - ((unsigned int)b & mask_bits[e]);
             DUMPBITS(e)
 
             do {
+
+
                 n -= (e = (e = WSIZE - ((d &= WSIZE - 1) > w ? d : w)) > n ? n : e);
+
                 if (w - d >= e) {
+
                     memcpy(slide + w, slide + d, e);
+
                     w += e;
                     d += e;
                 }
                 else {
+
                     do {
                         slide[w++] = slide[d++];
-                    } while (--e);
-                }
 
-                if (w == WSIZE) {
+
+                    } while (--e);
+                } if (w == WSIZE) {
+
+
+
+
+
+
                     flush_output(w);
+
+
+
+
+
                     w = 0;
                 }
             } while (n);
         }
+
+
     }
+
+
 
     wp = w;
     bb = b;
     bk = k;
+
+
+
+
+
     return 0;
 }
+#line 1004
 
+#line 1074
 int ccUngzip::inflate_stored()
 {
     // The stored block starts on the next byte boundary.
@@ -612,7 +764,11 @@ int ccUngzip::inflate_stored()
     DUMPBITS(16)
     NEEDBITS(16)
     if (n != (~b & 0xffff))
+
+
+
         return 1;
+
     DUMPBITS(16)
 
 
@@ -623,7 +779,16 @@ int ccUngzip::inflate_stored()
         slide[w++] = static_cast<unsigned char>(b);
         if (w == WSIZE)
         {
+
+
+
+
             flush_output(w);
+
+
+
+
+
             w = 0;
         }
         DUMPBITS(8)
@@ -634,6 +799,10 @@ int ccUngzip::inflate_stored()
     wp = w;
     bb = b;
     bk = k;
+
+
+
+
     return 0;
 }
 

@@ -568,30 +568,66 @@ void Web_control::WebMove()
 
 }
 
+#line 639
 void Web_control::WriteList()
-{
-    int counter;
+{ int counter;
     int n = counter = 0;
     char colortitle[34] = "";
     char colorfrom[20] = "";
-    HtmlData* Temphtml;
-    int csr;
-    HtmlData** theIterator;
-    float kh;
-
+    HtmlData* Temphtml; int csr; HtmlData** theIterator; float kh;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
+
+
+
+
+
+
     for (theIterator = htmllist.begin() + MinMax; theIterator != htmllist.end(); theIterator++) {
+
         Temphtml = *theIterator;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         kh = 16.5f * n;
         if (listNO == n + MinMax) {
+
+
             strcat(colortitle, Temphtml->title);
             kanji[n].OffCtrl(0x10);
             kanji[n].SetPos(44.0f, kh + 5.0f);
             kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
+
             csr = kh + 5.0f;
         }
         else {
+
+
             kanji[n].SetPos(44.0f, kh + 5.0f);
             kanji[n].Disp(Temphtml->title, -1, 1.0f, 1.0f);
         }
@@ -603,13 +639,23 @@ void Web_control::WriteList()
             mask->MakePacket(0, 1);
         }
 
+
+
+
+
         n++;
         if (n == Numremit) {
-            break;
-        }
+            break; }
     }
 
+
+
+
+
+
+
     TimeAlphaCurDraw(0, csr + 3, 0, 0);
+
 }
 
 #line 728
@@ -665,37 +711,34 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
 
 }
 
+#line 784
 void Web_control::SetLength()
 {
-    float h;
-    float T;
-    float Temp;
-    float x;
-    float y;
-    float moveY;
-    float Len;
-
+    float h; float T; float Temp;
+    float x; float y;
+    float moveY; float Len;
     Len = static_cast<float>(htmlnumber << 4);
     T = static_cast<float>(Numremit << 4) / Len;
-    h = scrsize.hi * T;
-    Temp = h;
+
+    h = scrsize.hi * T; Temp = h;
     if (h > scrsize.hi) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
     mask->SetDrawSize(scrsize.wid, Temp);
+
     x = laysize.wid - scrsize.wid - 1.0f;
     moveY = static_cast<float>(htmlnumber - Numremit);
     Len = (scrsize.hi - Temp) / moveY;
     if (listNO == htmlnumber - 1) {
-        y = scrsize.y + (scrsize.hi - Temp);
-    }
-    else {
+        y = scrsize.y + (scrsize.hi - Temp); } else {
         y = scrsize.y + Len * MinMax;
     }
 
     mask->SetPos(x, y);
+
     mask->MakePacket(0, 1);
+
 }
 
 #line 820
@@ -742,36 +785,37 @@ void Web_control::DrawPage()
     }
 }
 
-#line 839
+#line 866
 void Web_control::SetWebLength()
 {
-    float h;
-    float T;
-    float Temp;
-    float x;
-    float y;
-    float Len;
-    float breakRemit;
-    int moveY;
-
+    float h; float T; float Temp;
+    float x; float y; float Len; float breakRemit; int moveY;
     breakRemit = Len = 0.0f;
+
     Len = Html->hight / MovePoint * MovePoint;
     T = Div(MovePoint * (websize.hi / MovePoint), Len);
+
     h = scrweb.hi; Temp = scrweb.hi * T;
+
+
     if (Html->hight <= websize.hi) { Temp = scrweb.hi; }
 
     WebScrmask->SetTexPos(0, 23, 1);
     WebScrmask->SetTexelSize(7, 7);
     WebScrmask->SetDrawSize(scrweb.wid, Temp);
+
     x = scrweb.x - 1.0f;
     moveY = (Html->hight - websize.hi) / MovePoint;
     Len = (scrweb.hi - Temp) / moveY;
+
     if (Hi) { breakRemit = Hi / MovePoint; }
 
     if (Hi && Hi >= Html->hight - websize.hi) { y = scrweb.y + (scrweb.hi - Temp); }
     else { y = scrweb.y + Len * breakRemit; }
 
+
     WebScrmask->SetPos(x, y);
+
     WebScrmask->MakePacket(0, 1);
 }
 
@@ -840,16 +884,16 @@ int Web_control::setPage()
     return 0;
 }
 
+#line 972
 void Web_control::LoadHtml(ccTscb* tscb)
 {
     ccTscb* tsm;
-
     tsm = (ccTscb*)tscb;
+
     tsm->name = "PAGE LOAD";
     ccLoadFLAddOne((ccFileList*)tsm->param[1]);
     tsm->param[0] = 1;
-    for (;;)
-        tsm->Breath(1);
+    for (;;) tsm->Breath(1);
 }
 
 #line 986

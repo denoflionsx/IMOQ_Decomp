@@ -234,57 +234,76 @@ void ccEnemyB::think()
     defaultThink();
 }
 
+#line 699
 void ccEnemyB::action()
 {
+
+
     switch (actNum) {
     case 0:
+
         if (actCnt == 0) {
             anmNum = 6;
         }
         break;
     case 2:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 3:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 1:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 4:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 6:
+
+
+
+
         if (actCnt == 0) {
             atkCnt = 0;
-        }
-        else {
+
+
+        } else {
             atkCnt++;
             if (anmFlag) {
+
                 actionFlag = 1;
             }
         }
         break;
     case 7:
+
         if (actCnt == 0) {
+
             anmNum = (ccRand() & 1) + 8;
         }
-
         if (anmFlag) {
+
             actionFlag = 1;
         }
         break;
     case 8:
+
+
         if (actCnt == 0) {
             anmNum = 10;
+
             speed = 0.0f;
         }
         break;
@@ -292,14 +311,24 @@ void ccEnemyB::action()
         break;
     }
 
+
+
+
+
+
+
     moveEB();
+
+
+
+
     if (anmNum == 7) {
         moveFlag = 1;
-    }
-    else {
+    } else {
         moveFlag = 0;
     }
 }
+#line 762
 
 void ccEnemyB::moveEB()
 {

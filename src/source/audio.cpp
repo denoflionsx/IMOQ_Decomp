@@ -140,17 +140,10 @@ int Audio_control::MainAudio_control()
     return Accesmode;
 }
 
+#line 158
 Audio_control::Audio_control()
-{
-    int checkListNo;
-    int flg;
-    char* Null;
-
-    // Unused locals
-    Null = "NULL";
-    flg = 0;
-    checkListNo = 0;
-    NowNum = saveData->dtBgm;
+{ int checkListNo; int flg; char* Null; // Unused locals
+    Null = "NULL"; flg = 0; checkListNo = 0; NowNum = saveData->dtBgm;
     Strkanji = 0;
     kanji = 0;
     Infokanji = 0;
@@ -159,16 +152,20 @@ Audio_control::Audio_control()
     ScrLayer = 0;
     PreviewCount = -1;
     AccsMode = 1;
+
     StrNumber = 0;
     WaveNumber = 0;
+
     Tmpsize.x = 130.0f;
     Tmpsize.y = 131.0f;
     Tmpsize.wid = 155.0f;
     Tmpsize.hi = 153.0f;
+
     laysize.x = 130.0f;
     laysize.y = 131.0f;
     laysize.wid = 305.0f;
     laysize.hi = 153.0f;
+
     scrsize.x = 246.0f;
     scrsize.y = 8.0f;
     scrsize.hi = 138.0f;
@@ -178,7 +175,17 @@ Audio_control::Audio_control()
     shiftRemit = 7;
     UpRemit = 2;
     RepeatCount = 30;
+
     ResetData();
+
+
+
+
+
+
+
+
+
 }
 
 #line 205
@@ -524,16 +531,24 @@ void Audio_control::StartStream()
 
 }
 
+#line 667
 void Audio_control::SimplePlayStream(int num)
 {
     unsigned int bgcol;
-    ccTscb* tsmStrm;
-    ccStream* ccs;
-
+    ccTscb* tsmStrm; ccStream* ccs;
     bgcol = ccSys->bgColor;
     ccSys->SetClearColor(0);
+
+
     tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x21, 0x1000);
+
+
+
     tsmStrm->SetParam(0, num);
+
+
+
+
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
     }
@@ -542,16 +557,31 @@ void Audio_control::SimplePlayStream(int num)
         ccBreathThread(1);
     }
 
+
+
+
     for (;;) {
+
         if (tsmStrm->GetParamValue(0) == -1) {
             break;
         }
 
+
         ccBreathThread(1);
+
     }
 
+
+
+
+
     ccDeleteThread(tsmStrm);
+
+
     ccSys->SetClearColor(bgcol & 0xFFFFFF);
+
+
+
 }
 
 #line 722
@@ -570,32 +600,49 @@ void Audio_control::Wavelist()
     ChangeWeve();
 }
 
+#line 742
 void Audio_control::ChangeWeve()
-{
-    int NO;
-
+{ int NO;
     if (loadFlag == 1) {
         if (bgmLoad->GetParamValue(1) == 1) {
+
             ccDeleteThread(bgmLoad);
             loadFlag = 0;
+
+
+
             game->SetEnableResetFlag(1);
+
             return;
         }
-
         return;
     }
 
+
+
     if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
+
+
+
+
+
+
         NO = WaveList[listNO]->NO;
+
         if (NO != NowNum && loadFlag != 1) {
+
             bgmLoad = ccStartThread(BgmRead, 0x10, 0x800);
             bgmLoad->SetParam(0, reinterpret_cast<spointer>(&Wave[NO]));
             bgmLoad->SetParam(1, 0);
             bgmLoad->SetParam(2, NowNum);
             loadFlag = 1;
             NowNum = NO;
+
+
             SetDtBgm(saveData, NowNum);
+
+
             game->enableReset = 0;
         }
     }
@@ -603,29 +650,34 @@ void Audio_control::ChangeWeve()
         Accesmode = 2;
         ccSeOn(7);
     }
-}
 
+
+
+}
+#line 771
+
+#line 827
 void Audio_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
 {
     int TmpAlpha;
     int tp0;
-    int tp1;
-    int Sw;
-
+    int tp1; int Sw;
     if ((Sw = ccSys->GetFrameRate()) == 2) {
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
-    }
-    else {
+    } else {
         TmpAlpha = (ccSys->count * 5) % 0xA0;
         tp0 = 0x50;
         tp1 = 0xA0;
     }
 
+
     if (TmpAlpha >= tp0) {
         TmpAlpha = tp1 - TmpAlpha;
     }
+
+
 
     if (Modeflg) {
         mask->SetAlpha((int)(48.0f + TmpAlpha));
@@ -633,32 +685,40 @@ void Audio_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         mask->SetSize(13, 10);
     }
     else {
+
         mask->SetAlpha((int)(48.0f + TmpAlpha));
         mask->SetTexPos(13, 0, 1);
         mask->SetSize(14, 11);
     }
 
+
+
     mask->SetPos(x, y);
     mask->MakePacket(0, 1);
     mask->SendPacket();
+
     mask->SetAlpha(0x80);
+
 }
+#line 810
 
 inline void BgmChange(WaveData* w, int old)
 {
     ccSndChangeData(w, old);
 }
 
+#line 872
 static void BgmRead(void* data)
 {
     ccTscb* tsm;
 
+
     tsm = (ccTscb*)data;
     tsm->name = "LOAD_BGM";
+
     BgmChange((WaveData*)tsm->param[0], tsm->param[2]);
     tsm->param[1] = 1;
-    for (;;)
-        tsm->Breath(1);
+    for (;;) tsm->Breath(1);
 }
 
 #line 890
@@ -671,37 +731,36 @@ void Audio_control::DrawBack()
 
 }
 
+#line 903
 void Audio_control::SetLength(int MinMax, int Number)
 {
-    float h;
-    float T;
-    float Temp;
-    float x;
-    float y;
-    float moveY;
-    float Len;
-
+    float h; float T; float Temp;
+    float x; float y;
+    float moveY; float Len;
     h = (float)(Number << 4);
     T = (float)(Numremit << 4) / h;
+
     h = scrsize.hi; Len = h * T;
     if (Len > h) { Len = h; }
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);
     scrmask->SetDrawSize(scrsize.wid, Len);
+
     x = Tmpsize.wid - scrsize.wid - 3.0f;
+
     moveY = (float)(Number - Numremit);
     Temp = (scrsize.hi - Len) / moveY;
     if (listNO == Number - 1) {
-        y = scrsize.y + (scrsize.hi - Len);
-    }
-    else {
+        y = scrsize.y + (scrsize.hi - Len); } else {
         y = scrsize.y + Temp * MinMax;
     }
 
     scrmask->SetPos(x, y);
+
     scrmask->MakePacket(0, 1);
 }
+#line 930
 
 void Audio_control::WriteStrList(int listNO, int MinMax)
 {
@@ -766,42 +825,67 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
     TimeAlphaCurDraw(20, csr + 1, 0);
 }
 
+#line 1035
 void Audio_control::WriteList()
-{
-    int counter;
+{ int counter;
     int n = counter = 0;
     char colortitle[34] = "";
     char colorfrom[20] = "";
-    int csr;
-    WaveData** theIterator;
-
+    int csr; WaveData** theIterator;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
+
+
+
+
+
     for (theIterator = WaveList.begin() + MinMax; theIterator != WaveList.end(); theIterator++) {
+
+
         TempWave = *theIterator;
+
+
         if (listNO == n + MinMax) {
+
+
             strcat(colortitle, TempWave->title);
+
             kanji[n].SetPos(32.0f, n * 17 + 5);
             kanji[n].Disp(colortitle);
             csr = n * 17 + 10;
+
+
+
+
+
+
+
+
             Infokanji[2].SetPos(165.0f, 140.0f);
             Infokanji[2].Disp(TempWave->comment);
+
             Infokanji[3].SetPos(165.0f, 157.0f);
             Infokanji[3].Disp(ccKanjiStrSeparate(TempWave->comment, 1));
+
         }
         else {
+
+
+
             kanji[n].SetPos(32.0f, n * 17 + 5);
             kanji[n].Disp(TempWave->title);
         }
 
         n++;
         if (n == Numremit) {
-            break;
-        }
+            break; }
     }
 
+
     TimeAlphaCurDraw(20, csr + 1, 0);
+
 }
+#line 1030
 
 void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
 {

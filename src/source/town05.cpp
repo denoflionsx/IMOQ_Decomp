@@ -219,33 +219,87 @@ static void DrawLensFlare(ROOTTOWN05* town, char* target)
     }
 }
 
+#line 293
 void ROOTTOWN05::DrawBG()
-{
-    static float v[2] = { 0.0f, 0.0f };
+{ static float v[2] = { 0.0f, 0.0f };
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+
     static float v2 = 0.0f;
+
+
+
+
 
     v[0] += 0.01f;
     v[1] += 0.02f;
     v2 += 0.001f;
+
     if (v[0] > 1.0f) { v[0] = 0.0f; }
-
     if (v[1] > 1.0f) { v[1] = 0.0f; }
-
     if (v2 > 1.0f) { v2 = 0.0f; }
+
+
+
+
+
+
+
 
     pos[0] = cx;
     pos[1] = cy;
     pos[2] = 0.0f;
+
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
+
     ccLayer::active = worldman->bgLayer[0];
     bg2[0]->SetMatrix_PosRotZYX(pos, rot);
+
     bg2[0]->Draw();
     ccLayer::active = worldman->bgLayer[1];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+#line 304
 
 ICONPOS RT05ICONPOS[6] = {
     { 92, 215, 231, 120, -1, -1, -1, -1, 128 }, { 62, 82, 231, 96, -1, -1, -1, -1, 128 }, { 14, 66, 231, 48, -1, -1, -1, -1, 128 },
@@ -319,27 +373,18 @@ void ROOTTOWN05::DrawFloor()
 
 }
 
+#line 454
 void ROOTTOWN05::DrawMap()
 {
-    int bx1;
-    int bx2;
-    int by1;
-    int by2;
-    int px;
-    int py;
-    int alpha2;
-    sceVu0FVECTOR direc;
-    sceVu0FVECTOR pos;
-    int i;
-    int addy;
-    int cy;
-    float x;
-    float y;
-    int alpha;
-    int coveralpha;
-
+    int bx1; int bx2;
+    int by1; int by2;
+    int px; int py; int alpha2;
+    sceVu0FVECTOR direc; sceVu0FVECTOR pos;
+    int i; int addy; int cy; float x;
+    float y; int alpha; int coveralpha;
     addy = 0;
     cy = (maph - 160) / 2;
+
     static float r = 0.0f;
 
     if (worldman->townMapMode == 1) {
@@ -355,13 +400,22 @@ void ROOTTOWN05::DrawMap()
     map[0]->transp = worldman->GetMapAlpha();
     map[1]->transp = worldman->GetMapAlpha();
     map[2]->transp = worldman->GetMapAlpha();
+
     sceVu0CopyVector(direc, plw.pw->dirc);
     sceVu0CopyVector(pos, plw.pw->pos);
+
+
+
     x = pos[0] / 100.0f;
     x *= stepw;
+
     y = -1.0f * pos[1];
     y /= 100.0f;
     y *= steph;
+
+
+
+
     if (cy) {
         addy = (int)y;
         if (addy > cy) {
@@ -373,6 +427,9 @@ void ROOTTOWN05::DrawMap()
         } else y = 0.0f;
     }
 
+
+
+
     map[0]->SetDrawSize(140.0f, 160.0f);
     map[0]->SetTexelSize(140, 160);
     map[0]->SetTexPos(0, cy + addy, 1);
@@ -380,6 +437,9 @@ void ROOTTOWN05::DrawMap()
     map[0]->SetCenter(0.0f, 0.0f);
     map[0]->SetAlpha(128);
     map[0]->MakePacket(0, 1);
+
+
+
     map[2]->SetTexPos(0, 0, 1);
     map[2]->SetDrawSize(16.0f, 16.0f);
     map[2]->SetTexelSize(16, 16);
@@ -388,11 +448,19 @@ void ROOTTOWN05::DrawMap()
     map[2]->SetCenter(-8.0f, -10.0f);
     map[2]->SetAlpha(alpha);
     map[2]->MakePacketS(0, 1);
+
     IconX(px, x);
     py = (int)(128.0f + y - 14.0f);
+
+
+
+
     map[1]->SetCenter(0.0f, 0.0f);
     for (i = 0; i < sizeof(RT05ICONPOS) / sizeof(ICONPOS); i++) {
         if (cy + addy < RT05ICONPOS[i].y && RT05ICONPOS[i].y < cy + addy + 160) {
+
+
+
             map[1]->SetTexPos(0xA4, 0, 1);
             map[1]->SetTexelSize(54, 59);
             map[0]->SetCenter(-27.0f, -29.0f);
@@ -413,6 +481,8 @@ void ROOTTOWN05::DrawMap()
             by1 = RT05ICONPOS[i].tmpy + 10;
             bx2 = bx1 + 46;
             by2 = by1 + 35;
+
+
             if (bx1 + 8 <= px && bx2 >= px && by1 <= py && by2 >= py) {
                 alpha2 = 64;
             } else alpha2 = 128;
@@ -422,8 +492,12 @@ void ROOTTOWN05::DrawMap()
             else
                 map[1]->SetAlpha(alpha2);
 
+
             map[1]->MakePacket(0, 1);
             map[1]->ctrl &= ~0x20;
+
+
+
             map[1]->SetTexPos(RT05ICONPOS[i].u, RT05ICONPOS[i].v, 1);
             map[1]->SetDrawSize(25.0f, 24.0f);
             map[1]->SetTexelSize(25, 24);
@@ -447,14 +521,22 @@ void ROOTTOWN05::DrawMap()
             else
                 map[1]->SetAlpha(alpha2);
 
+
             map[1]->MakePacket(0, 1);
+
             if (RT05ICONPOS[i].alpha != 128) {
                 RT05ICONPOS[i].alpha += 4;
                 if (RT05ICONPOS[i].alpha > 128) RT05ICONPOS[i].alpha = 128;
             }
+
         }
         else {
+
+
             if (RT05ICONPOS[i].alpha != 0 && RT05ICONPOS[i].tmpx != -1) {
+
+
+
                 map[1]->SetTexPos(0xA4, 0, 1);
                 map[1]->SetTexelSize(54, 59);
                 map[1]->SetDrawSize(54.0f, 59.0f);
@@ -462,27 +544,33 @@ void ROOTTOWN05::DrawMap()
                 map[1]->SetAlpha(RT05ICONPOS[i].alpha);
                 if (RT05ICONPOS[i].x > mapw / 2) {
                     map[1]->ctrl &= ~0x20;
-                }
-                else {
+                } else {
                     map[1]->ctrl |= 0x20;
                 }
-
                 map[1]->MakePacket(0, 1);
                 map[1]->ctrl &= ~0x20;
+
+
+
+
                 map[1]->SetTexPos(RT05ICONPOS[i].u, RT05ICONPOS[i].v, 1);
                 map[1]->SetDrawSize(25.0f, 24.0f);
                 map[1]->SetTexelSize(25, 24);
                 map[1]->SetDrawPos(RT05ICONPOS[i].tmpx2, RT05ICONPOS[i].tmpy2);
                 map[1]->SetAlpha(RT05ICONPOS[i].alpha);
                 map[1]->MakePacket(0, 1);
+
                 RT05ICONPOS[i].alpha -= 4;
                 if (RT05ICONPOS[i].alpha < 0) RT05ICONPOS[i].alpha = 0;
-            }
-            else {
+            } else {
                 RT05ICONPOS[i].alpha = 0;
             }
         }
     }
+
+
+
+
 
     coveralpha = 128;
     map[0]->SetTexPos(0x8C, 0, 1);
@@ -491,12 +579,15 @@ void ROOTTOWN05::DrawMap()
     map[0]->SetPos(71.0f, 12.0f);
     map[0]->SetRotate(-1.5707964f);
     map[0]->SetCenter(-12.0f, -70.0f);
+
     if (cy + addy <= 9) {
         coveralpha = ((cy + addy) << 7) / 10;
     }
-
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
+
+
+
     map[0]->SetTexPos(0x8C, 0, 1);
     map[0]->SetDrawSize(24.0f, 140.0f);
     map[0]->SetTexelSize(24, 140);
@@ -507,12 +598,13 @@ void ROOTTOWN05::DrawMap()
     if (addy > 38) {
         coveralpha = ((cy - addy) << 7) / 10;
     }
-
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
+
     map[2]->SendPacketS();
     map[0]->SendPacketS();
     map[1]->SendPacketS();
+
 }
 
 #line 689

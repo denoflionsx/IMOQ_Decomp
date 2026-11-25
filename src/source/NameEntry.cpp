@@ -153,11 +153,15 @@ int NameEntry_Control::Main()
     return 0;
 }
 
+#line 196
 void NameEntry_Control::MoveCur()
 {
+
+
     m_SW = 0;
     Cur_SW = 0;
     m_XY = 0;
+
     if (m_Play_Lock != 1) {
         if (m_Move_Lock != 1) {
             if (m_Tlans_Act == 0) {
@@ -168,31 +172,34 @@ void NameEntry_Control::MoveCur()
                 case 1:
                 case 2:
                 case 3:
+
                     MenuMoveCUr();
                     break;
                 case 4:
+
                     DiaMoveCur();
                     break;
                 case 5:
+
                     InfoMoveCur();
                     break;
                 }
 
+
                 if (m_KanjiFlg == 1) {
                     EXMoveCur(m_XY, Cur_SW);
                 }
-            }
-        }
-    }
+            } } }
 }
+#line 226
 
+#line 236
 void NameEntry_Control::NormalMoveCur()
 {
-    unsigned char MenuFlg;
-    unsigned char PushFlg;
-
+    unsigned char MenuFlg; unsigned char PushFlg;
     MenuFlg = 0;
     PushFlg = 0;
+
     if (CurRepeat(0x1000)) {
         m_CurPos.Y--;
         m_XY = -1;
@@ -200,6 +207,7 @@ void NameEntry_Control::NormalMoveCur()
         PushFlg = 1;
         ccSeOn(6);
     }
+
     else if (CurRepeat(0x4000)) {
         m_CurPos.Y++;
         m_XY = 1;
@@ -207,6 +215,7 @@ void NameEntry_Control::NormalMoveCur()
         PushFlg = 1;
         ccSeOn(6);
     }
+
     else if (CurRepeat(0x8000)) {
         m_CurPos.X--;
         Cur_SW = 1;
@@ -214,6 +223,7 @@ void NameEntry_Control::NormalMoveCur()
         PushFlg = 1;
         ccSeOn(6);
     }
+
     else if (CurRepeat(0x2000)) {
         m_CurPos.X++;
         Cur_SW = 1;
@@ -221,18 +231,38 @@ void NameEntry_Control::NormalMoveCur()
         PushFlg = 1;
         ccSeOn(6);
     }
+
     else if (CurRepeat(saveData->assignPADok)) {
         m_SW = 1;
         PushFlg = 1;
         ccSeOn(4);
     }
+
     else if (CurRepeat(saveData->assignPADcancel)) {
         m_SW = -1;
         PushFlg = 1;
         ccSeOn(7);
     }
 
+
     if (PushFlg == 0 && m_KanjiFlg == 0) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (CurRepeat(0x800)) {
             m_CurPos.Y = m_Max.Y;
             m_CurAct = 3;
@@ -240,39 +270,60 @@ void NameEntry_Control::NormalMoveCur()
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (m_CurPos.Y > m_Max.Y) {
+
         if (m_KanjiFlg == 0) {
+
             if ((m_Max.X + 1) / 3 > m_CurPos.X) { m_CurAct = 1; }
             else if (m_CurPos.X < ((m_Max.X + 1) / 3) * 2) { m_CurAct = 2; }
-            else {
-                m_CurAct = 3;
+            else { m_CurAct = 3;
             }
-
             m_TmpCurAct = m_CurAct;
             m_TmpX = m_CurPos.X;
         }
     }
+
 
     if (m_CurPos.Y < m_Min.Y) {
+
         if (m_KanjiFlg == 0) {
+
             if ((m_Max.X + 1) / 3 > m_CurPos.X) { m_CurAct = 1; }
             else if (m_CurPos.X < ((m_Max.X + 1) / 3) * 2) { m_CurAct = 2; }
-            else {
-                m_CurAct = 3;
+            else { m_CurAct = 3;
             }
-
             m_TmpCurAct = m_CurAct;
             m_TmpX = m_CurPos.X;
         }
     }
 
-    if (m_CurPos.X > m_Max.X) { m_CurPos.X = m_Min.X; }
 
+    if (m_CurPos.X > m_Max.X) { m_CurPos.X = m_Min.X; }
     if (m_CurPos.X < m_Min.X) { m_CurPos.X = m_Max.X; }
 
-    if (m_NowMode < 0) { m_NowMode = 4; }
 
+    if (m_NowMode < 0) { m_NowMode = 4; }
     if (4 < m_NowMode) { m_NowMode = 0; }
+
 }
 
 #line 370
@@ -957,17 +1008,41 @@ void NameEntry_Control::AllTlans()
     }
 }
 
+#line 1042
 void NameEntry_Control::DrawWindow()
-{
-    int x;
-    int y;
-    float wid;
-    float hi;
-
+{ int x; int y; float wid; float hi;
     m_Windows->SetType(1);
     m_WinWaku->SetType(1);
+
+
     x = 240; y = 10;
     wid = 70.0f; hi = 16.0f;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     switch (m_NameAct) {
     case 1:
         x = m_NamePrevPos.X - 6;
@@ -976,6 +1051,7 @@ void NameEntry_Control::DrawWindow()
         hi = 16.0f;
         break;
     case 2:
+
         x = m_NamePrevPos.X - 6;
         y = m_NamePrevPos.Y + 41;
         wid = 160.0f;
@@ -983,22 +1059,58 @@ void NameEntry_Control::DrawWindow()
         break;
     }
 
+
     switch (m_WinAct) {
     case 0:
+
         m_Windows->SetDrawPos(m_InfoPos.X - 49, m_InfoPos.Y - 14);
         m_Windows->DispSquare(25, 2, 0);
         m_Windows->SetDrawPos(m_InfoPos.X + 140, m_InfoPos.Y + 40);
         m_Windows->DispPageCursol(0);
+
         break;
     case 1:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         m_Windows->SetDrawPos(m_NamePrevPos.X - 10, m_NamePrevPos.Y - 14);
         m_Windows->DispSquare(15, 4, 0);
+
+
         m_Windows->SetDrawPos(m_ListPos.X - 14, m_ListPos.Y - 14);
         m_Windows->DispSquare(27, 7, 0);
+
+
         m_Windows->SetDrawPos(m_MsgInfoPos.X - 14, m_MsgInfoPos.Y - 14);
         m_Windows->DispSquare(27, 2, 0);
+
+
         m_WinWaku->SetTexPos(0, 216, 4);
         m_WinWaku->SetTexelSize(16, 16);
+
         m_WinWaku->SetDrawPos(x, y);
         m_WinWaku->SetDrawSize(16.0f, 16.0f);
         m_WinWaku->MakePacket(0, 1);
@@ -1006,12 +1118,14 @@ void NameEntry_Control::DrawWindow()
         m_WinWaku->MakePacket(4, 1);
         m_WinWaku->SetDrawSize(16.0f, 16.0f);
         m_WinWaku->MakePacket(1, 1);
+
         m_WinWaku->SetDrawPos(x, y + 16);
         m_WinWaku->SetDrawSize(16.0f, 16.0f);
         m_WinWaku->MakePacket(2, 1);
         m_WinWaku->SetDrawPos((int)(x + 16 + wid), y + 16);
         m_WinWaku->SetDrawSize(16.0f, 16.0f);
         m_WinWaku->MakePacket(3, 1);
+
         m_WinWaku->SetDrawPos(x, y + 32);
         m_WinWaku->SetDrawSize(16.0f, 16.0f);
         m_WinWaku->MakePacket(6, 1);
@@ -1019,38 +1133,51 @@ void NameEntry_Control::DrawWindow()
         m_WinWaku->MakePacket(5, 1);
         m_WinWaku->SetDrawSize(16.0f, 16.0f);
         m_WinWaku->MakePacket(7, 1);
+
+
         m_Face->Draw(m_FacePos.X, m_FacePos.Y, m_Transparency);
+
+
         break;
     case 2:
+
         m_Windows->SetDrawPos(m_NamePos.X - 40, m_NamePos.Y - 14);
         m_Windows->DispSquare(10, 1, 0);
+
+
         m_Windows->SetDrawPos(m_AffPos.X - 14, m_AffPos.Y - 14);
         m_Windows->DispSquare(15, 2, 0);
+
         m_Windows->SetDrawPos(m_AffPos.X + 45, m_AffPos.Y + 60);
+
         m_Windows->DispSquare(6, 2, 0);
         if (m_dialog == 0) { m_Windows->DispSelectCursol(m_AffPos.X + 45, m_AffPos.Y + 92, 6, 0, m_Transparency, 3); }
-        else {
-            m_Windows->DispSelectCursol(m_AffPos.X + 45, m_AffPos.Y + 72, 6, 1, m_Transparency, 3);
+        else { m_Windows->DispSelectCursol(m_AffPos.X + 45, m_AffPos.Y + 72, 6, 1, m_Transparency, 3);
         }
         break;
     case 3:
+
         m_Windows->SetDrawPos(m_F_AffPos.X - 14, m_F_AffPos.Y - 14);
         m_Windows->DispSquare(17, 2, 0);
+
         m_Windows->SetDrawPos(m_NameInfoPos.X - 14, m_NameInfoPos.Y - 14);
         m_Windows->DispSquare(17, 5, 0);
+
         m_Windows->SetDrawPos(m_F_AffPos.X + 55, m_F_AffPos.Y + 60);
+
         m_Windows->DispSquare(6, 2, 0);
         if (m_dialog == 0) { m_Windows->DispSelectCursol(m_F_AffPos.X + 55, m_F_AffPos.Y + 92, 6, 0, m_Transparency, 3); }
-        else {
-            m_Windows->DispSelectCursol(m_F_AffPos.X + 55, m_F_AffPos.Y + 72, 6, 1, m_Transparency, 3);
+        else { m_Windows->DispSelectCursol(m_F_AffPos.X + 55, m_F_AffPos.Y + 72, 6, 1, m_Transparency, 3);
         }
         break;
     }
+
 
     m_WinWaku->SendPacket();
     m_Windows->SendPacket();
     menuWin->Trans();
 }
+#line 1148
 
 void NameEntry_Control::KanjiDraw()
 {
@@ -1529,24 +1656,39 @@ inline int NameCount(NameEntry_Control* entry, char* name)
     return num;
 }
 
+#line 1870
 void NameEntry_Control::JudgmentProcess()
-{
-    int ErrFlg;
-    NameBuf TempName;
-    int num;
-
+{ int ErrFlg; NameBuf TempName; int num;
     ErrFlg = 0;
+
     switch (m_CurAct) {
     case 2:
+
         if (m_SW == 1) {
             switch (m_NameAct) {
             case 0:
                 m_Err = 2;
                 break;
             case 1:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 m_Err = 2;
+
                 break;
             case 2:
+
                 m_TempMainAct = m_MainAct;
                 m_TmpWinAct = m_WinAct;
                 m_TmpNowMode = m_NowMode;
@@ -1559,63 +1701,120 @@ void NameEntry_Control::JudgmentProcess()
                 break;
             }
         }
+
         break;
     case 3:
+
         if (m_SW == 1) {
+
+
             if (m_NameNum > 0) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 switch (m_NameAct) {
                 case 1:
                     num = NameCount(this, m_SurName);
                     strncpy(TempName, m_SurName, num);
                     break;
                 case 2:
+
                     num = NameCount(this, m_GameName);
                     strncpy(TempName, m_GameName, num);
                     break;
                 }
-
                 TempName[num] = 0;
+
+
+
                 ErrFlg = CheckName(&TempName, m_NameAct);
+
+
+
                 if (ErrFlg == 2) { ErrFlg = 0; m_Err = 1; }
                 else if (ErrFlg != 1) {
+
+
                     m_TempMainAct = m_MainAct;
                     m_TmpWinAct = m_WinAct;
                     m_TmpNowMode = m_NowMode;
                     m_SW = 0;
-                    if (m_Play_Lock == 0) {
-                        if (m_NameAct == 2) { m_Tlans_Act = 1; }
-                        else {
-                            m_Tlans_Act = 3;
-                        }
 
-                        m_Play_Lock = 1;
-                    }
-                }
+                    if (m_Play_Lock == 0) {
+
+                        if (m_NameAct == 2) { m_Tlans_Act = 1; }
+                        else { m_Tlans_Act = 3;
+                        } m_Play_Lock = 1;
+                    } }
             }
             else {
+
                 m_Err = 1;
             }
         }
         break;
     }
 
+
+
+
+
     if (ErrFlg) { m_Err = 3; }
+
 
     if (m_Play_Lock == 1 && m_Tlans_Act == 3) {
         if (m_Q_Act == 0) { m_MainAct = 12; }
-
         if (m_Q_Act == 1) { m_MainAct = 14; }
-
         if (m_Q_Act == 2) { m_MainAct = 16; }
-
         m_Play_Lock = 0;
     }
 
+
     if (m_Play_Lock == 2 && m_Tlans_Act == 3) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (m_Q_Act == 2) {
+
             m_NameAct = 1;
             m_Q_Act = 1;
+
             m_StrMaxNum = 18;
+
             m_Windows->InitCursol(0);
             m_CurAct = 0;
             InitCurXY(m_CurPos);
@@ -1630,25 +1829,93 @@ void NameEntry_Control::JudgmentProcess()
             SetHira();
             break;
         case 1:
+
             SetKana();
             break;
         case 2:
+
             SetEigo();
             break;
         case 3:
+
             SetKigou();
             break;
         case 4:
+
             SetKanji();
             break;
         }
-
         m_Play_Lock = 0;
     }
 }
+#line 1999
 
+#line 2063
 int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     char* List[21] = {
         "mia",
         "orca",
@@ -1680,28 +1947,34 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
     strcpy(J_buf, *TmpName);
     strlwr(J_buf);
     name[0] = 0;
-    for (n = i = 0; n < sizeof(name) - 1; n++) {
-        if (J_buf[n] == 0) {
-            break;
-        }
 
+    for (n = i = 0; n < sizeof(name) - 1; n++) {
+        if (J_buf[n] == 0) { break; }
         if (J_buf[n] != ' ') {
             name[i++] = J_buf[n];
         }
     }
-
     name[i] = 0;
+
+
     if (name[0] == 0) { return 2; }
 
+
+
     if (NameAct == 2) {
+
+
+
         for (n = 0; n < 21; n++) {
             if (strcmp(name, List[n]) == 0) {
                 return 1;
             }
         }
-    }
 
+    }
     return 0;
+
+
 }
 
 #line 2190
@@ -1758,19 +2031,19 @@ void NameEntry_Control::SetBufBlock()
 
 }
 
+#line 2245
 void NameEntry_Control::CutInBlock(char* cblk, int point)
 {
-    int n;
-    int res;
+    int n; int res;
     char cbuf[3];
     char set[3] = "";
-    char* torken;
-    NameBlockL dummy;
+    char* torken; NameBlockL dummy;
     NameBlockL bufBlock;
-
     strcpy(set, "#G");
     strcpy(dummy, cblk);
+
     for (n = point * 2; n < m_dat->Wid; n += 2) {
+
         dummy[n] = 0;
         dummy[n + 1] = 0;
     }
@@ -1778,19 +2051,27 @@ void NameEntry_Control::CutInBlock(char* cblk, int point)
     cbuf[0] = cblk[point * 2];
     cbuf[1] = cblk[point * 2 + 1];
     cbuf[2] = 0;
+
+
     strcpy(m_cbuf, cbuf);
+
     res = strcmp(cbuf, "\x81\x40");
+
     if (m_dat->NullFlg) {
         if (res == 0) { strcpy(cbuf, "\x81\xA1"); }
-
         if (res == 0 && m_dat->ResetFlg && m_SW == 1) { m_SW = 0; }
     }
+
+
     else if (res == 0) { m_SW = 0; }
 
+
     torken = cblk + point * 2 + 2;
+
     strcpy(bufBlock, torken);
     sprintf(cblk, "%s%s%s#W%s", dummy, set, cbuf, bufBlock);
 }
+#line 2276
 
 NameEntry_Control::NameEntry_Control()
 {
@@ -2164,13 +2445,12 @@ void NameEntry_Control::ChangeACT()
 
 }
 
+#line 2764
 unsigned char NameEntry_Control::CurRepeat(unsigned int key)
 {
     if (ccSys->pad[0].push & key) {
         m_Pushflg = 1;
-        return 1;
-    }
-
+        return 1; }
     if (ccSys->pad[0].unpush & key) {
         m_RepeatCount = 0x1E;
         m_Pushflg = 0;
@@ -2763,25 +3043,28 @@ void NameEntry_Control::SetKanji()
 
 void NameEntry_Control::PlayKanji()
 {
+
     switch (m_KanjiAct) {
     case 0:
+
         if ((m_SW == 1) && (m_NameNum < m_StrMaxNum) && (m_CurAct == 0)) {
             SubSetKanji(0);
         }
         break;
     case 1:
+
+
         if (m_SW != 0) {
             SubSetKanji(1);
         }
         break;
     }
 
+
     if (m_NowMode != 4) {
         if (m_KanjiAct != 0) {
             SubSetKanji(1);
-        }
-
-        SetReserveACT();
+        } SetReserveACT();
     }
 }
 

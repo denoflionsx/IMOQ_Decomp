@@ -186,57 +186,76 @@ void ccEnemy2::think()
     defaultThink();
 }
 
+#line 452
 void ccEnemy2::action()
 {
+
+
     switch (actNum) {
     case 0:
+
         if (actCnt == 0) {
             anmNum = 6;
         }
         break;
     case 2:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 3:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 1:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 4:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 6:
+
+
+
+
         if (actCnt == 0) {
             atkCnt = 0;
-        }
-        else {
+
+
+        } else {
             atkCnt++;
             if (anmFlag) {
+
                 actionFlag = 1;
             }
         }
         break;
     case 7:
+
         if (actCnt == 0) {
+
             anmNum = (ccRand() & 1) + 8;
         }
-
         if (anmFlag) {
+
             actionFlag = 1;
         }
         break;
     case 8:
+
+
         if (actCnt == 0) {
             anmNum = 10;
+
             speed = 0.0f;
         }
         break;
@@ -244,31 +263,56 @@ void ccEnemy2::action()
         break;
     }
 
+
+
+
+
+
+
     moveE2();
+
+
+
+
     if (anmNum == 7) {
         moveFlag = 1;
-    }
-    else {
+    } else {
         moveFlag = 0;
     }
+
+
+
+
+
+
+
 
     switch (eneType) {
     case 0:
     case 1:
     case 3:
-        if (moveFlag == 1) {
-            float dd;
 
+
+
+        if (moveFlag == 1) { float dd;
             dd = fabs(ccPiLimit(mdirc[2] - dirc[2]));
+
             if (dd > 0.7853982f) {
+
                 dd = 0.1f * (dd / 1.4137167f);
+
                 ccSetDist(&speed, 0.0f, dd);
+
                 ccSetRad(&dirc[2], mdirc[2], dd);
             }
         }
         break;
     }
+
+
+
 }
+#line 532
 
 void ccEnemy2::moveE2()
 {

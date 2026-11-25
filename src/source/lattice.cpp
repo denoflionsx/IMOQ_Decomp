@@ -95,27 +95,27 @@ void ccLattice::ClearCnt()
     }
 }
 
+#line 193
 // FAKEMATCH: bound assignment
 void ccLattice::MakePacket(int x, int a, int b, int k)
 {
     struct S {
-        ccQW* pack;
-        ccQW v1;
-        ccQW v2;
-        ccQW c;
+        ccQW* pack; ccQW v1;
+        ccQW v2; ccQW c;
         sceVu0FVECTOR tp;
-    };
-    S* s;
-    int ptr;
-    int n;
+    }; S* s;
+    int ptr; int n;
     unsigned int kick;
-
     kick = 0;
+
+
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     if (vertex[x].calcFlag[a]) {
         sceVu0CopyVector(s->v1.fv, (float*)vertex[x].pos2[a]);
-    }
-    else {
+    } else {
         ccTransPosFW2LW(s->tp, vertex[x].pos[a]);
         sceVu0RotTransPers(s->v1.i32, ccLayer::active->view->world_screen, s->tp, 0);
         sceVu0CopyVector((float*)vertex[x].pos2[a], s->v1.fv);
@@ -125,8 +125,7 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
 
     if (vertex[x].calcFlag[b]) {
         sceVu0CopyVector(s->v2.fv, (float*)vertex[x].pos2[b]);
-    }
-    else {
+    } else {
         ccTransPosFW2LW(s->tp, vertex[x].pos[b]);
         sceVu0RotTransPers(s->v2.i32, ccLayer::active->view->world_screen, s->tp, 0);
         sceVu0CopyVector((float*)vertex[x].pos2[b], s->v2.fv);
@@ -134,7 +133,10 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
         sortZ += vertex[x].pos[b][2];
     }
 
+
     if (s->v1.ui32[2] > (unsigned)(ptr = -1) || s->v1.i32[2] < 0 || s->v2.i32[2] < 0) {
+
+
         kick = 0x8000;
     }
 
@@ -142,21 +144,27 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     s->v1.i32[1] -= 0x7200;
     s->v2.i32[0] -= 0x7000;
     s->v2.i32[1] -= 0x7200;
+
+
     if (abs(s->v1.i32[0]) > 0x2800 || abs(s->v1.i32[1]) > 0x2400 || abs(s->v2.i32[0]) > 0x2800 || abs(s->v2.i32[1]) > 0x2400) {
+
+
         kick = 0x8000;
     }
-
     if (vertex[x].cnt < 5) {
         n = alpha * vertex[x].cnt / 5;
     }
     else {
         n = alpha;
     }
-
     s->c.ul128 = *(u_long128*)latticeAttributeColorTable[color & 0xF];
     s->c.i32[3] = n;
+
+
     ptr = num * 4 + 6;
     s->pack = &packetTop[packetSize * flip];
+
+
     if (k) { kick = 0x8000; }
 
     s->pack[ptr].ul128 = s->c.ul128;
@@ -165,15 +173,21 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     s->pack[(int)(ptr + 1)].i32[1] = s->v1.i32[1] + 0x7200;
     s->pack[(int)(ptr + 1)].i32[2] = s->v1.i32[2];
     s->pack[(int)(ptr + 1)].ui32[3] = kick;
+
     s->pack[(int)(ptr + 2)].ul128 = s->c.ul128;
     s->pack[(int)(ptr + 3)].ul128 = 0;
     s->pack[(int)(ptr + 3)].i32[0] = s->v2.i32[0] + 0x7000;
     s->pack[(int)(ptr + 3)].i32[1] = s->v2.i32[1] + 0x7200;
     s->pack[(int)(ptr + 3)].i32[2] = s->v2.i32[2];
     s->pack[(int)(ptr + 3)].ui32[3] = kick;
+
+
     num++;
+
+
     ccSys->spadAdrs = (upointer)s;
 }
+#line 255
 
 inline void ccLattice::ClearCalcFlag()
 {
@@ -310,23 +324,25 @@ static inline void AllocPacket(ccLattice* l)
     l->packetTop = (ccQW*)ccMalloc(l->packetSize * 32);
 }
 
+#line 404
 void ccLattice::Disp()
 {
-    int i;
-    int j;
-    int x1;
-    int y1;
+    int i; int j;
+    int x1; int y1;
     int y2;
     ccLayer* alp;
-
     if (head != tail) {
+
         if (!packetTop) AllocPacket(this);
 
         alp = ccLayer::GetActive();
         worldman->SetActiveLayer(3);
+
+
         y1 = 0;
         MakePacket(head, y1, y1 + 1, 1);
         for (;;) {
+
             y2 = y1 + 1;
             x1 = head + 1;
             if (x1 >= 16) x1 = 0;
@@ -337,17 +353,21 @@ void ccLattice::Disp()
             }
 
             MakePacket(x1, y1, y2, 0);
+
             y1++;
             if (y1 >= maxY - 1) {
                 break;
             }
-
             MakePacket(head, y1, y1 + 1, 1);
         }
+
     }
 
     SendPacket();
+
     ccLayer::active = alp;
+
+
     for (i = 0, j = 0; i < 16; i++) {
         if (vertex[i].cnt > 0) {
             if (--vertex[i].cnt <= 0) {
@@ -355,13 +375,57 @@ void ccLattice::Disp()
                 j++;
                 if (--tail < 0) tail = 15;
             }
-        }
-        else {
+        } else {
             j++;
         }
     }
 
+
     if (j == 16 && head != tail) {
         tail = head;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

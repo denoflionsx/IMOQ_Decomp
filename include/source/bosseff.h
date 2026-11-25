@@ -20,6 +20,7 @@ typedef void (*ccBossEffRefrectionLaserCB)(ccChar*);
 typedef void (*ccBossEffSpikeRainCB)(ccChar*, float*, int);
 typedef void (*ccBossEffWaveCB)(ccAnm*, float*);
 
+#line 174
 class ccIBossEff {
 public:
     /* 0x00 */ unsigned char m_bEnabled;
@@ -39,6 +40,7 @@ public:
 
     static ccBossCam* cmn_bossCam;
 }; /* size 0x10 */
+#line 42
 typedef char check_size_ccIBossEff[sizeof(ccIBossEff) == 0x10 ? 1 : -1];
 
 class ccBossEffThunderbolt : public ccIBossEff {
@@ -1032,6 +1034,7 @@ public:
 }; /* size 0x50 */
 typedef char check_size_ccBossEffDrain[sizeof(ccBossEffDrain) == 0x50 ? 1 : -1];
 
+#line 316
 class ccBossEffEruption : public ccIBossEff {
 public:
     ccBossEffEruption(float* pos, short tex);
@@ -1039,6 +1042,7 @@ public:
     {
     }
 }; /* size 0x10 */
+#line 1042
 typedef char check_size_ccBossEffEruption[sizeof(ccBossEffEruption) == 0x10 ? 1 : -1];
 
 class ccBossEffMeteo2 : public ccIBossEff {

@@ -628,40 +628,76 @@ void ccEnemy::initEnemy(ccEntry* ent)
     eneRand = ccRand();
 }
 
+#line 743
 void ccEnemy::setAct(int act)
 {
     short actNumOld;
 
+
+
     actNumOld = actNum;
+
     switch (act) {
     case 6:
+
+
         if (selectAttack()) {
             actNum = 6;
         }
+
+
+
+
+
+
+
+
+
+
+
         else if (targetDist > tParam->atkRangeB) {
+
             actNum = 3;
-        }
-        else {
+        } else {
             actNum = 0;
         }
+
         break;
     case 1:
+
+
+
+
         if (eventMng->puppetShow) {
+
             if (!atkDellay && selectAttack()) {
                 actNum = 6;
-            }
-            else {
+            } else {
                 actNum = 0;
             }
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
         else if (raceId > 0 && !atkDellay && selectAttack()) {
             actNum = 6;
-        }
-        else {
+        } else {
             actNum = 1;
         }
+
         break;
     default:
+
         actNum = act;
         break;
     }
@@ -679,25 +715,47 @@ void ccEnemy::clearConditionEnemy()
 }
 
 #pragma dont_inline on
+#line 870
 void ccEnemy::checkCrisisRate()
 {
     if (0.0f != tParam->atkRangeA) {
+
+
         if (eventMng->puppetShow) {
             crisisRate = 0.0f;
         }
         else {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             crisisRate = targetDist / tParam->atkRangeA;
             if (crisisRate > 1.0f) { crisisRate = 1.0f; }
-
             if (crisisRate < 0.0f) { crisisRate = 0.0f; }
-
             crisisRate = 1.0f - crisisRate;
-            if (crisisRate < 0.1f) { crisisRate = 0.1f; }
 
+
+            if (crisisRate < 0.1f) { crisisRate = 0.1f; }
             if (crisisRate > 1.0f) { crisisRate = 0.99f; }
-        }
-    }
-}
+        } } }
+#line 855
 #pragma dont_inline reset
 
 inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
@@ -713,6 +771,7 @@ inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
     return 1;
 }
 
+#line 919
 // Updates base and target direction and distance
 void ccEnemy::checkEnemy()
 {
@@ -721,26 +780,63 @@ void ccEnemy::checkEnemy()
     ccChar* ltg;
     ccCharBaseParam* lbp;
 
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
+
     sceVu0CopyVector(mp, posP);
+
+
+
+
     ccTransPosW2P(tp, bpos);
+
     baseDirc = ccGetDirc(mp, tp);
     baseDist = ccGetDist(mp, tp) - bParam->width;
+
+
+
+
+
+
+
+
+
+
+
     if (targetFlag) {
+
+
+
+
+
+
+
+
+
+
         if (actNum == 6 && skillTarget && skillTarget != this) {
             ltg = skillTarget;
-        }
-        else {
+
+
+        } else {
             ltg = targetPtr;
         }
+
 
         if (checkSkillTarget(ltg) == 0) {
             clearTarget();
             return;
         }
 
+
+
+
+
         if (ltg == this) {
+
+
+
             if (!(actCnt & 4)) {
                 switch (ccCheckObjectSize(this)) {
                 case 4:
@@ -754,19 +850,79 @@ void ccEnemy::checkEnemy()
                     break;
                 }
             }
-
             targetDist = 0.0f;
             crisisRate = 0.5f;
+
+
+
+
+
+
+
             return;
         }
-
         sceVu0CopyVector(tp, ltg->posP);
         targetDirc = ccGetDirc(mp, tp);
         targetDist = ccGetDist(mp, tp);
+
         lbp = ltg->base;
         targetDist -= bParam->width + lbp->width;
+
+
+
         checkCrisisRate();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 1077
@@ -806,32 +962,34 @@ void ccEnemy::routineEnemy()
 
 }
 
+#line 1119
 // Returns 1 for affect 13 (drain)
 unsigned char ccEnemy::affectEnemy()
 {
-    signed short nhp;
-    signed short mhp;
-    signed short nsp;
-    signed short msp;
-    signed short afp;
-    sceVu0FVECTOR dpos;
-    ccChar* afc;
-    signed short lsid;
-    int lexd;
-    ccEnemyParamData* lep;
-    ccBattleAbility* tbt;
+    signed short nhp; signed short mhp;
+    signed short nsp; signed short msp; signed short afp;
+    sceVu0FVECTOR dpos; ccChar* afc;
+    signed short lsid; int lexd;
+    ccEnemyParamData* lep; ccBattleAbility* tbt;
     ccBattleAbility* tbtElm;
-
     nhp = HP;
     mhp = MaxHPOf(this);
     nsp = SP;
     msp = this->GetMaxSP();
     afp = Param0Of(this);
+
+
     switch (affectType) {
     case 13:
+
+
         return 1;
     case 7:
     case 9:
+
+
+
+
         nhp += afp;
         if (nhp > mhp) nhp = mhp;
 
@@ -840,21 +998,57 @@ unsigned char ccEnemy::affectEnemy()
         break;
     case 1:
     case 3:
+
+
+
+
+
+
         sceVu0CopyVector(dpos, pos);
         ccEntryFlyFontNew(2, afp, dpos, this, 1.0f, 1.0f);
+
+
         ccHitMarkDisp(this, GetAffectPerson());
+
+
+
+
+
+
+
         if (afp >= 0) {
+
+
+
+
+
             afc = GetAffectPerson();
             if (afc->base->type & 4) {
                 if (!((ccSpcChar*)afc)->partyFlag) {
+
+
                     afp = 0;
                 }
             }
 
+
+
+
+
+
             if (virusFlag) {
+
+
+
+
                 afp = (short)((int)afp / 10);
+
                 nhp -= afp;
+
                 if (nhp < mhp / 2) nhp = mhp / 2;
+
+
+
             }
             else {
                 nhp -= afp;
@@ -862,9 +1056,20 @@ unsigned char ccEnemy::affectEnemy()
             }
         }
 
+
+
+
+
+
+
+
+
         selectTarget();
+
         break;
     case 10:
+
+
         nsp += afp;
         if (nsp > msp) nsp = msp;
 
@@ -872,6 +1077,8 @@ unsigned char ccEnemy::affectEnemy()
         ccEntryFlyFontNew(5, afp, dpos, this, 1.0f, 1.0f);
         break;
     case 4:
+
+
         nsp -= afp;
         if (nsp < 0) nsp = 0;
 
@@ -879,7 +1086,11 @@ unsigned char ccEnemy::affectEnemy()
         ccEntryFlyFontNew(3, afp, dpos, this, 1.0f, 1.0f);
         break;
     case 20:
+
+
+
         if (mycon->dead == 2) {
+
             nhp = mhp;
             nsp = 0;
         }
@@ -889,24 +1100,62 @@ unsigned char ccEnemy::affectEnemy()
         break;
     }
 
+
+
     HP = nhp;
     SP = nsp;
+
+
+
+
+
+
+
+
+
+
+
+
+
     switch (affectType) {
     case 1:
+
+
+
         lep = ccGetEnemyParam(eneId);
+
         tbt = &eParam.real.battleAbility;
+
         tbtElm = &lep->elm.battleAbility;
+
         lexd = lep->Exdefense;
+
+
+
+
         lsid = affectParam[1];
+
         switch (ccSkillCheckType(lsid)) {
         case 0:
         default:
+
+
+
+
+
+
             if ((lexd & 1) && tbt->pDef >= tbtElm->pDef) {
+
                 effResistantShield(this, 0, -1);
             }
             break;
         case 1:
+
+
+
+
             if ((lexd & 2) && tbt->mDef >= tbtElm->mDef) {
+
                 effResistantShield(this, 1, -1);
             }
             break;
@@ -914,8 +1163,10 @@ unsigned char ccEnemy::affectEnemy()
         break;
     }
 
+
     return 0;
 }
+#line 1223
 
 // On collision, retries narrower and turned, then steers away
 void ccEnemy::moveEnemy()
@@ -1079,6 +1330,7 @@ void ccEnemy::moveEnemy()
     sceVu0CopyVector(bodyHit.pos, pos);
 }
 
+#line 1836
 // Animation speed in 1/256 frame units
 void ccEnemy::animEnemy()
 {
@@ -1086,59 +1338,174 @@ void ccEnemy::animEnemy()
     ccChunkName anmName2;
     float lspf;
     unsigned short lspd;
-    float lcr;
-    signed short lact;
-
+    float lcr; signed short lact;
     if (anmNumOld != anmNum) {
         strcpy((char*)anmName1, anmTbl[anmNum]);
+
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName1, 0), 0);
+
+
+
+
         if (ccs2Flag) {
+
             ccGetNameBossAnm(anmName1, anmName2);
             anm2->SetAnm((ccAnmChunk*)ccsc2->GetChunkAdrsF(anmName2, 0), 0);
         }
     }
 
+
+
+
+
+
+
+
+
+
+
     lspd = 256;
+
+
+
     if (1.0f != (lcr = tParam->anmSpd)) {
         switch (moveFlag) {
         case 0:
         default:
+
+
+
+
             if (!mycon->dead && actNum != 6) {
+
+
+
+
+
+
+
+
+
                 lspf = 256.0f * (1.0f + crisisRate);
                 lspd = lspf;
             }
             break;
         case 1:
+
+
+
+
+
+
+
             lspf = lcr * (256.0f * (speed / maxSpd));
             lspd = lspf;
             break;
         case 2:
+
+
+
+
+
+
+
+
+
+
+
+
+
             lact = actNum;
             actNum = 0;
+
             selectTarget(0);
+
+
             lcr = targetDist / 400.0f;
             if (lcr > 1.0f) lcr = 1.0f;
-
             if (lcr < 0.0f) lcr = 0.0f;
-
             lcr = 1.0f - lcr;
+
+
+
             lspf = 256.0f + 512.0f * lcr;
             lspd = lspf;
+
+
             actNum = lact;
+
             selectTarget();
             break;
         }
     }
 
+
+
     if (lspd < 64) lspd = 64;
+
 
     anm->frameSpd = lspd;
     if (ccs2Flag) {
         anm2->frameSpd = lspd;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     frameNum = anm->frameNow;
     anmFlag = anm->AnimateForward();
+
     noteEnemy();
     anmNumOld = anmNum;
     if (ccs2Flag) {
@@ -1265,58 +1632,180 @@ void ccEnemy::dispEnemy()
 
 }
 
+#line 2166
 void ccEnemy::defaultThink()
 {
+
+
+
+
+
+
     if (0.0f != tParam->atkRangeA && (actCnt & 3) == 1 && actNum != 6) {
+
+
+
+
+
+
+
+
+
+
+
+
         selectTarget(0);
         if (targetDist > tParam->atkRangeA) {
+
             selectTarget();
         }
     }
 
+
+
+
+
     switch (actNum) {
     case 0:
+
+
         actCnt++;
+
+
+
+
+
+
+
+
+
+
+
         if (mycon->paralysis || mycon->sleep || (mycon->hold && eventMng->puppetShow)) {
             break;
         }
 
+
+
+
+
         if (mycon->hold) {
+
             if (damageCnt && !atkDellay && targetFlag && targetDist < tParam->atkRangeC && raceId) {
+
+
+
+
+
+
+
+
+
+
                 setAct(6);
             }
+
+
+
+
+
+
+
+
+
+
             break;
         }
 
         if (targetFlag) {
+
             if (targetDist > tParam->atkRangeC) {
+
+
+
+
                 if (actCnt > 30) {
                     setAct(3);
                 }
+
+
+
+
+
+
             } else if (tParam->atkRangeA && targetDist < tParam->atkRangeA) {
+
                 setAct(1);
+
             }
+
             else if (!atkDellay) {
+
                 setAct(6);
             }
+
+
         }
+
         else if (selectTarget()) {
             setAct(3);
+
         }
+
+
+
+
         else if ((actCnt & 0x3F) == 0x3F) {
+
+
+
             if (ccRand() & 1) {
                 setAct(2);
             }
         }
+
+
+
+
         break;
     case 1:
+
+
         actCnt++;
+
+
         if (targetFlag) {
+
+
+
+
+
+
+
+
             if (targetDist > tParam->atkRangeB && actCnt > 16) {
+
+
+
+
+
                 if (!raceId) {
+
                     setAct(6);
                 }
+
+
+
+
+
                 else if (!atkDellay || lifeRate < 0.5f || (ccRand() & 1)) {
+
+
+
+
+
+
+
                     setAct(6);
                 }
                 else {
@@ -1325,133 +1814,364 @@ void ccEnemy::defaultThink()
                 }
             }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             if (actCnt > 240 || (actCnt > 90 && hitCnt > 90)) {
+
+
+
+
+
+
+
+
                 setAct(6);
+
                 if (actNum == 6) {
+
                     hitCnt = 0;
                 }
             }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             if (!atkDellay && raceId && actCnt > 16) {
                 if (!mycon->hold) {
+
+
+
+
+
+
+
+
+
                     if (selectAttack()) {
                         setAct(6);
                     }
                 }
+
                 else if (damageCnt) setAct(6);
             }
-        }
-        else {
+
+
+
+
+        } else {
             setAct(5);
         }
         break;
     case 2:
+
+
+
+
+
+
+
+
+
+
+
+
         actCnt++;
+
+
+
         if (!(actCnt & 0xFF)) {
             if (ccRand() & 3) {
                 setAct(5);
             }
         }
 
+
         if (selectTarget()) {
+
             setAct(3);
         }
         break;
     case 3:
+
+
         actCnt++;
+
+
         if (targetFlag) {
+
             if (targetDist < tParam->atkRangeB) {
+
                 setAct(5);
             }
-        }
-        else {
+
+
+        } else {
             setAct(5);
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (actCnt > 240) {
             if (!(ccRand() & 7)) {
+
                 setAct(5);
             }
         }
+
         break;
     case 4:
+
+
         actCnt++;
+
         if (baseDist > tParam->territory) {
+
+
             if (actCnt > 240) {
+
+
+
+
+
+
+
+
+
+
+
                 if (!(actCnt & 0x1F)) {
                     if (ccRand() & 1) {
+
                         setAct(5);
                     }
                 }
             }
-        }
-        else {
+
+        } else {
             setAct(5);
         }
         break;
     case 5:
+
+
         actCnt++;
+
+
         if (speed < 1.0f) {
             speed = 0.0f;
             setAct(0);
         }
         break;
     case 6:
+
+
+
+
         if (!actCnt) {
             actionFlag = 0;
         }
-
         actCnt++;
+
+
+
+
+
         if (atkNum == 4 || atkNum == 5) {
+
+
             if (ccSkillRangeCheck(skillParam, targetDist)) {
+
                 targetPtr->EntryAffect(this, 5, 0, 0, 0);
             }
         }
 
+
+
+
+
+
+
+
+
         if (actionFlag || actCnt > 240) {
             setAct(0);
             actionFlag = 0;
+
+
             setInterval();
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         break;
     case 7:
+
+
+
         if (!actCnt) {
             actionFlag = 0;
         }
-
         actCnt++;
+
+
+
         damageCnt++;
+
+
+
         if (actionFlag) {
+
+
+
+
+
+
             if (mycon->paralysis || mycon->sleep || (mycon->hold && eventMng->puppetShow)) {
+
+
+
                 setAct(0);
             }
+
+
+
+
+
+
+
+
+
+
+
             else if (0.0f != tParam->atkRangeA) {
                 if (!raceId || lifeRate < 0.5f || !(ccRand() & 3)) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                     selectTarget(ccRand() % 3);
+
+
+
                     setAct(1);
                 }
                 else {
                     setAct(0);
                 }
+
+
             }
+
             else if (!atkDellay && selectTarget()) {
                 setAct(6);
-            }
-            else {
+            } else {
                 setAct(0);
             }
 
+
+
+
+
+
+
+
+
+
+
             actionFlag = 0;
+
         } else if (actCnt > 240) {
+
             setAct(0);
         }
         break;
     case 8:
     case 9:
+
+
+
         actCnt++;
         break;
     }
 }
+#line 2333
 
 // Overrides the action for range, conditions, damage, death
 #line 2711
@@ -2004,13 +2724,20 @@ void ccEnemy::startSkill()
     }
 }
 
+#line 3273
 void ccEnemy::affectSkill()
 {
+
+
     if (checkSkillTarget(skillTarget) != 0) {
+
+
+
+
         if (ccSkillRangeCheck(skillParam, targetDist)) {
+
             ccSkillDamage(this, (ccChar*)skillTarget, skillParam, 0);
-        }
-    }
+        } }
 }
 
 #line 3291
@@ -2038,6 +2765,7 @@ void ccEnemy::clearSkillList()
     skillNum = 0;
 }
 
+#line 3321
 void ccEnemy::initSkillList()
 {
     int num;
@@ -2049,21 +2777,30 @@ void ccEnemy::initSkillList()
     ccSkillParam* spp;
 
     skillNum = 0;
+
     for (num = 0; num < 6; num++) {
+
+
+
         lanm = anmTbl[num];
-        if (*lanm) {
-            aflag = 1;
-        }
-        else {
+        if (*lanm) { aflag = 1; } else {
             aflag = 0;
         }
+
+
+
 
         switch (num) {
         case 0:
         case 1:
         case 4:
         case 5:
+
             sid = -1;
+
+
+
+
             switch (num) {
             case 0:
                 spp = &sParam->atc0;
@@ -2079,45 +2816,67 @@ void ccEnemy::initSkillList()
                 break;
             }
 
+
             if (spp->type == -1) {
                 sflag = 0;
-            }
-            else {
+            } else {
                 sflag = 1;
             }
             break;
+
+
         case 2:
+
+
+
+
+
+
+
             sid = sParam->mag0;
             spp = ccGetSkillParam(sid);
+
             if (!sid) {
                 sflag = 0;
-            }
-            else {
+            } else {
                 sflag = 1;
             }
             break;
         case 3:
+
+
+
+
+
+
+
             sid = sParam->mag1;
             spp = ccGetSkillParam(sid);
+
             if (!sid) {
                 sflag = 0;
-            }
-            else {
+            } else {
                 sflag = 1;
             }
             break;
         }
 
+
+
+
         if (aflag && sflag) {
             lst = &skillList[skillNum];
             lst->atkId = num;
+
             lst->skiId = sid;
             lst->skiParam = spp;
             skillNum++;
         }
     }
 
+
     setSkillRate();
+
 }
 
 #line 3456
@@ -2189,6 +2948,7 @@ void ccEnemy::setSkillRate()
     }
 }
 
+#line 3528
 // Returns the usable entry count
 int ccEnemy::checkSkillList()
 {
@@ -2199,69 +2959,158 @@ int ccEnemy::checkSkillList()
     int i;
     int lsnum;
 
+
     lsnum = 0;
+
     for (i = 0; i < skillNum; i++) {
+
+
         lst = &skillList[i];
         switch (lst->atkId) {
         case 0:
+
+
             sid = -1;
+
+
+
             spp = lst->skiParam;
+
+
+
             break;
         case 1:
             sid = -1;
+
             spp = lst->skiParam;
+
+
+
             break;
         case 2:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             sid = lst->skiId;
+
+
+
             spp = ccGetSkillParam(sid);
             break;
         case 3:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             sid = lst->skiId;
+
+
+
             spp = ccGetSkillParam(sid);
             break;
+
+
         case 4:
             sid = -1;
+
             spp = lst->skiParam;
+
+
+
             break;
         case 5:
             sid = -1;
+
             spp = lst->skiParam;
             break;
+
+
+
         }
 
+
+
+
+
         if (sid == 180) {
+
             lst->intFlag = 1;
+
             ltg = ccSearchNearPerson(this, 0x60, 2, spp->triggerRange);
+
+
+
+
+
+
             if (ltg) lst->rangeFlag = 1;
-            else {
-                lst->rangeFlag = 0;
+            else { lst->rangeFlag = 0;
             }
+
         } else if (spp->type & 0x40000) {
+
             lst->intFlag = 1;
+
             ltg = selectSkillTarget(sid, spp);
             if (ltg) lst->rangeFlag = 1;
-            else {
-                lst->rangeFlag = 0;
+            else { lst->rangeFlag = 0;
             }
+
         } else if (spp->type & 0x20000) {
+
             lst->intFlag = 0;
+
             ltg = selectSkillTarget(sid, spp);
             if (ltg) lst->rangeFlag = 1;
-            else {
-                lst->rangeFlag = 0;
+            else { lst->rangeFlag = 0;
             }
+
         } else if (spp->type & 0x10000) {
+
             lst->intFlag = 0;
+
             ltg = selectSkillTarget(sid, spp);
             if (ltg) lst->rangeFlag = 1;
-            else {
-                lst->rangeFlag = 0;
+            else { lst->rangeFlag = 0;
             }
+
         }
         else {
             lst->intFlag = 0;
+
+
             ltg = targetPtr;
             if (ccSkillRangeCheck(spp, targetDist)) {
+
                 lst->rangeFlag = 1;
             }
             else {
@@ -2269,18 +3118,25 @@ int ccEnemy::checkSkillList()
             }
         }
 
+
+
+
         if (ccSkillCostCheck(this, spp)) {
+
             lst->costFlag = 1;
         }
         else {
             lst->costFlag = 0;
         }
 
+
         if (lst->rangeFlag && lst->costFlag) {
+
             lst->atkFlag = 1;
             lst->skiId = sid;
             lst->skiParam = spp;
             lst->skiTarget = ltg;
+
             lsnum++;
         }
         else {
@@ -2330,26 +3186,38 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
     return ret;
 }
 
+#line 3781
 // Weakest enemy under half life, first eligible, or least tolerant PC
 ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
 {
-    ccChar* cmnd;
-    ccChar* ret;
-    float per;
-    float perMin;
-
+    ccChar* cmnd; ccChar* ret; float per; float perMin;
     ret = 0;
+
+
     perMin = -1.0f;
+
+
     if (sid == -1) return 0;
 
     ccTolerance* tot;
 
     if (spp->type & 0x40000) {
+
         cmnd = cmndEneRoot;
         while (cmnd) {
             if (checkSkillRange(cmnd, spp->triggerRange)) {
+
+
                 per = ((ccEnemy*)cmnd)->lifeRate;
+
+
+
+
+
+
+
                 if (per < 0.5f) {
+
                     if (perMin > per || perMin == -1.0f) {
                         ret = cmnd;
                         perMin = per;
@@ -2358,29 +3226,79 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
             }
             cmnd = cmnd->GetCmndLink();
         }
+
+
     } else if (spp->type & 0x10000) {
+
         cmnd = cmndEneRoot;
         while (cmnd) {
+
             if (checkSkillRange(cmnd, spp->triggerRange)) {
+
+
                 if (!ccCheckTargetConditionBySkill(cmnd, sid)) {
+
+
                     return cmnd;
                 }
+
+
+
+
+
+
+
+
+
+
             }
             cmnd = cmnd->GetCmndLink();
         }
+
+
     } else if (spp->type & 0x20000) {
+
         cmnd = cmndPcRoot;
         while (cmnd) {
             if (checkSkillRange(cmnd, spp->triggerRange)) {
+
+
                 if (!ccCheckTargetConditionBySkill(cmnd, sid)) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                     if (ccCheckConditionSkillSuccess(cmnd, sid)) {
+
+
+
+
+
+
+
+
                         if (((ccEntryObj*)cmnd)->ccs2Flag) {
+
+
                             per = 2000.0f;
                         }
                         else {
                             tot = &((ccSpcParam*)cmnd->personality)->real.tolerance;
+
+
                             per = tot->body + tot->spirit;
                         }
+
 
                         if (perMin > per || perMin == -1.0f) {
                             ret = cmnd;
@@ -2389,56 +3307,127 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
                     }
                 }
             }
+
+
+
+
+
+
+
+
+
+
             cmnd = cmnd->GetCmndLink();
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     return ret;
 }
+#line 3836
 
+#line 3958
 // Charm/confusion force the basic attack; interrupts first
 unsigned char ccEnemy::selectAttack()
 {
     ccEnemySkill* lst;
-    int i;
-    int lsnum;
+    int i; int lsnum;
     float lper;
     float lsp[6];
     float lpt;
     int lsi;
-
     if (mycon->paralysis || mycon->sleep) {
         return 0;
     }
 
+
+
+
     lsnum = checkSkillList();
+
+
+
+
+
     if (mycon->charm || mycon->confusion) {
         lst = &skillList[0];
+
         if (lst->atkFlag) {
+
             skillId = -1;
             skillParam = lst->skiParam;
+
             skillTarget = targetPtr;
             atkNum = anmNum = lst->atkId;
-        }
-        else {
+        } else {
             return 0;
         }
-
         return 1;
     }
 
+
+
     if (!lsnum) { return 0; }
+
+
+
 
     for (i = 0; i < skillNum; i++) {
         lst = &skillList[i];
+
+
         if (lst->intFlag && lst->atkFlag) {
             skillId = lst->skiId;
             skillParam = lst->skiParam;
             skillTarget = lst->skiTarget;
+
             atkNum = anmNum = lst->atkId;
             return 1;
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
 
     lpt = 0.0f;
     for (i = 0; i < skillNum; i++) {
@@ -2448,23 +3437,34 @@ unsigned char ccEnemy::selectAttack()
         }
     }
 
+
     for (i = 0; i < skillNum; i++) {
         lst = &skillList[i];
         if (lst->atkFlag) {
+
             lsp[i] = lst->percentage / lpt;
-        }
-        else {
+        } else {
             lsp[i] = 0.0f;
         }
     }
 
+
+
+
+
+
+
+
+
     lper = 0.5f + ccRandF(0.5f);
+
     lpt = 0.0f;
     for (lsi = 0; lsi < skillNum; lsi++) {
         if (lsp[lsi]) {
             lpt += lsp[lsi];
             if (lper < lpt) {
                 i = lsi;
+
                 goto found;
             }
         }
@@ -2472,16 +3472,58 @@ unsigned char ccEnemy::selectAttack()
 
     return 0;
 found:
+
     lst = &skillList[i];
+
     if (lst->atkFlag) {
+
         skillId = lst->skiId;
         skillParam = lst->skiParam;
         skillTarget = lst->skiTarget;
+
         atkNum = anmNum = lst->atkId;
         return 1;
     }
 
+
     return 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 4131
@@ -2515,6 +3557,7 @@ inline ccChar* NextPc(ccChar* c)
     return c->cmndLink;
 }
 
+#line 4173
 // lttype 0: nearest in view; 1: lowest HP; 2: lowest level
 unsigned char ccEnemy::selectTarget(int lttype)
 {
@@ -2534,8 +3577,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
         sceVu0FVECTOR ep;
         sceVu0FVECTOR mp;
         S1 s1[6];
-    };
-    S0* s0;
+    }; S0* s0;
     S1* sw;
     ccChar* tt;
     ccBattleAbility* tba;
@@ -2548,13 +3590,17 @@ unsigned char ccEnemy::selectTarget(int lttype)
     float fart;
     signed short min;
     signed short art;
-
     fart = 0.0f; // UNUSED: for DWARF
     tt = cmndPcRoot;
     pcnum = 0;
+
     alivenum = 0;
+
     while (tt) {
         tcon = &tt->condition;
+
+
+
         if (!tcon->dead) {
             alivenum++;
         }
@@ -2567,27 +3613,93 @@ unsigned char ccEnemy::selectTarget(int lttype)
         pcnum = 6;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
     if ((!alivenum || !pcnum) && !actNum) {
+
+
+
+
+
         clearTarget();
+
+
+
+
         clearConditionEnemy();
+
+
+
+
         if (!pgRideFlag) {
+
+
+
             actCnt = 1;
         }
 
         return 0;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (mycon->charm) {
         tt = ccSearchNearPerson(this, 0x60, 0, tParam->viewRange);
+
+
+
+
+
         if (tt) {
             targetFlag = 1;
             targetPtr = tt;
             return 1;
         }
     }
+
 
     if (mycon->confusion) {
         tt = ccSearchNearPerson(this, 0x63, 0, tParam->viewRange);
+
+
+
+
+
         if (tt) {
             targetFlag = 1;
             targetPtr = tt;
@@ -2595,21 +3707,51 @@ unsigned char ccEnemy::selectTarget(int lttype)
         }
     }
 
+
+
+
+
+
+
+
     s0 = (S0*)ccSpadAlloc(sizeof(S0));
+
+
+
     sceVu0CopyVector(s0->mp, pos);
+
+
+
     tt = cmndPcRoot;
     for (index = 0; index < pcnum; index++) {
         sw = &s0->s1[index];
+
         sceVu0CopyVector(s0->ep, tt->pos);
         sw->dist = ccGetDist(s0->mp, s0->ep);
         sw->hp = tt->HP;
+
+
         if (!tt->condition.dead && sw->dist < tParam->viewRange) {
+
+
+
+
+
+
             if (((ccEntryObj*)tt)->ccs2Flag && pcnum != 1) {
+
+
+
+
                 sw->dist = 0.0f;
             }
 
+
             sw->level = tt->base->level;
+
+
             tba = &((ccSpcParam*)tt->personality)->real.battleAbility;
+
             sw->patk = tba->pAtk;
             sw->pdef = tba->pDef;
             sw->matk = tba->mAtk;
@@ -2620,14 +3762,52 @@ unsigned char ccEnemy::selectTarget(int lttype)
         }
 
         tt = tt->cmndLink;
+
+
+
+
     }
 
+
+
+
     if (!lttype) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         fmin = tParam->viewRange;
         min_index = -1;
         for (index = 0; index < pcnum; index++) {
             sw = &s0->s1[index];
             if ((fart = sw->dist)) {
+
+
                 if (fart < fmin) {
                     fmin = fart;
                     min_index = index;
@@ -2636,10 +3816,20 @@ unsigned char ccEnemy::selectTarget(int lttype)
         }
     }
     else {
+
+
+
+
+
+
+
         min = 0x7FFF;
         min_index = -1;
+
+
         for (index = 0; index < pcnum; index++) {
             sw = &s0->s1[index];
+
             if (sw->dist) {
                 switch (lttype) {
                 case 0:
@@ -2652,38 +3842,81 @@ unsigned char ccEnemy::selectTarget(int lttype)
                     break;
                 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 if (art < min) {
                     min = art;
                     min_index = index;
                 }
             }
         }
+
     }
 
+
     if (min_index < 0) {
+
+
+
+
+
+
         tt = ccSearchNearPerson(this, 3, 0, tParam->viewRange);
+
+
+
+
+
         if (tt) {
             targetFlag = 1;
             targetPtr = tt;
         }
-    }
-    else {
+
+
+
+
+
+    } else {
         targetFlag = 1;
         tt = cmndPcRoot;
+
         for (index = 0; index < min_index; index++) {
+
             tt = tt->cmndLink;
         }
 
         targetPtr = tt;
     }
 
+
+
+
+
+
     ccSys->spadAdrs = (upointer)s0;
+
+
+
+
     if (targetFlag) {
+
         checkEnemy();
         return 1;
     }
-
     return 0;
+
 }
 
 #line 4537
@@ -2692,40 +3925,85 @@ unsigned char ccEnemy::selectTarget()
     return selectTarget(tParam->targetType);
 }
 
+#line 4556
 void ccEnemy::actMove(float targetMd, float paramMd, float targetDd, float paramDd, float targetSpd, float paramSpd, float paramReduce)
 {
     float rad0;
     float rad1;
     float radS;
 
+
+
     if (paramReduce) {
         rad0 = mdirc[2];
+
+
+
+
+
         rad1 = mdirc[2];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (paramMd < 0.0f) {
             ccSetRad(&rad1, targetMd, -0.3f);
-        }
-        else {
+        } else {
             ccSetRad(&rad1, targetMd, 0.3f);
         }
 
-        radS = rad1 - rad0;
-        if (radS > 3.1415927f) radS -= 6.2831855f;
 
+
+        radS = rad1 - rad0;
+
+
+        if (radS > 3.1415927f) radS -= 6.2831855f;
         if (radS < -3.1415927f) radS += 6.2831855f;
 
-        if (radS < 0.0f) radS = -radS;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        if (radS < 0.0f) radS = -radS;
         targetSpd -= targetSpd * (radS / (3.1415927f * paramReduce));
+
         if (targetSpd < 0.0f) targetSpd = 0.0f;
     }
+
 
     if (paramSpd) {
         ccSetDist(&speed, targetSpd, paramSpd);
     }
 
+
+
     if (paramMd) {
         ccSetRad(&mdirc[2], targetMd, paramMd);
     }
+
+
 
     if (paramDd) {
         ccSetRad(&dirc[2], targetDd, paramDd);

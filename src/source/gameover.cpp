@@ -39,56 +39,85 @@ static void ccThGameOverDelete(void* data)
     delete noiz;
 }
 
+#line 43
 void ccThGameOver(ccTscb* tscb)
 {
-    ccGameOverNoise* GOnoiz;
-    int br;
-    unsigned char MainSW;
-    int AnmSW;
-    int Wait;
-    ccAnm* over;
-    ccStream* ccsc;
-    ccLayer* OverLay;
-
+    ccGameOverNoise* GOnoiz; int br; unsigned char MainSW; int AnmSW; int Wait; ccAnm* over; ccStream* ccsc; ccLayer* OverLay;
     tscb->name = "GAME OVER";
+
+
+
+
     tscb->mask |= 3;
+
     GOnoiz = new ccGameOverNoise;
+
+
     SetDeleteFunc(tscb, ccThGameOverDelete, GOnoiz);
+
+
     for (br = 0; br < 180; br++) tscb->Breath(1);
+
 
     MainSW = 1;
     AnmSW = 0;
+
     while (MainSW) {
         tscb->Breath(1);
         MainSW = GOnoiz->Main();
     }
 
+
+
     tscb->param[0] = 1;
+
+
     while (tscb->param[0] < 2) {
         tscb->Breath(1);
     }
 
+
     for (Wait = 0; Wait < 40; Wait++) {
+
         tscb->Breath(1);
     }
 
+
+
+
     ccsc = ccStream::GetCCSAdrs("over");
+
+
     OverLay = new ccLayer(0x81, 0);
+
     over = new ccAnm;
     over->SetAnm(ccsc, "ANM_xdggame0", 0);
     over->SetFogSw(0);
     ccLayer::active = OverLay;
+
+
+
+
     while (!AnmSW) {
         tscb->Breath(1);
         AnmSW = over->AnimateForward();
         over->Draw();
     }
 
+
     delete over;
     delete OverLay;
+
+
+
+
     tscb->mask &= ~1;
     ccOpenGameOverMenu();
+
+
+
 }
+#line 92
 
 // FAKEMATCH
 static int DroppedCount()

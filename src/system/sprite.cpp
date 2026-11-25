@@ -846,18 +846,17 @@ static inline ulong Tex0Of(ccTexChunk* tc)
     return *(ulong*)&tc->tex0;
 }
 
+#line 919
 void ccSprite::SetTex(char* ccs, char* chunk, int tr)
-{
-    ccStream* ccsc;
-    ccTexChunk* tc;
-    ccClutChunk* cc;
-
+{ ccStream* ccsc; ccTexChunk* tc; ccClutChunk* cc;
     ccsc = ccStream::GetCCSAdrs(ccs);
     tc = (ccTexChunk*)ccsc->GetChunkAdrsF(chunk, 0);
     cc = 0;
+
     if (tc) {
         cc = ClutOf(tc->clutIndex);
         if (cc) {
+
             *(ulong*)&tex0 = Tex0Of(tc) | Tex0Of(cc);
             tex1 = tc->tex1;
         }
@@ -870,7 +869,6 @@ void ccSprite::SetTex(char* ccs, char* chunk, int tr)
         *(ulong*)&tex0 = 0;
         *(ulong*)&tex1 = 0;
     }
-
     if (tr) {
         texChunk = tc;
         clutChunk = cc;

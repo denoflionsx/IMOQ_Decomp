@@ -45,16 +45,16 @@ void ccThDfComp(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
+#line 67
 int ccDfComp::Main()
 {
     int EndCou;
-    int cou0;
-    int cou1;
+    int cou0; int cou1;
     float xs;
-    float xo;
-    int i;
-
+    float xo; int i;
     cou1 = m_n2; EndCou = cou1 - 15;
+
+
     if ((cou0 = m_n0) > 5) {
         if (m_n0 > EndCou) {
             m_n1 = (m_n2 - m_n0) * 96 / 15;
@@ -76,8 +76,25 @@ int ccDfComp::Main()
 
         m_dfInfo->SetColor(6);
         m_dfInfo->SetAlpha(m_n1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (m_n0 < 15) {
+
             m_scale += 0.06f;
+
             m_Y += 0.5f;
         }
 
@@ -87,13 +104,17 @@ int ccDfComp::Main()
         m_dfInfo->Scale(m_scale);
         m_dfInfo->SetPos(252.0f - xo + m_Sx, 110.0f - m_Y);
         m_dfInfo->MakePacket(0, 1);
+
         m_dfInfo->SetTexPos(0, m_Sy + 16, 1);
         m_dfInfo->SetSize(128, 15);
         m_dfInfo->SetCenter(-64.0f, -9.0f);
         m_dfInfo->Scale(m_scale);
         m_dfInfo->SetPos(260.0f + xo, 147.0f + m_Y);
         m_dfInfo->MakePacket(0, 1);
+
     }
+
+
     else if (cou0 == 0) {
         m_n0 = cou1;
         m_scale = 2.0f;
@@ -101,9 +122,13 @@ int ccDfComp::Main()
         return 0;
     }
 
+
     m_n0--;
     m_dfInfo->SendPacket();
+
     return 1;
+
+
 }
 
 #line 154

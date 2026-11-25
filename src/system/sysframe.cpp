@@ -295,22 +295,42 @@ signed short ccGetBuffAdrs(unsigned char type, short fx, short fy)
     return (fy / 32 + fx / 64 * 32) * 32 + btbl[(fy % 32) / dy * (64 / dx) + (fx % 64) / dx];
 }
 
+#line 375
 signed short ccGetPageAdrs(unsigned char type, short fx, short fy)
 {
     switch (type) {
     default:
-        ccHalt();
-        break;
-    case PSMCT32:
-    case PSMCT24:
-    case PSMZ32:
-    case PSMZ24:
-    case PSMCT16:
-    case PSMCT16S:
-    case PSMT8:
-    case PSMT4:
-        break;
-    }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        ccHalt();
+        break; case PSMCT32: case PSMCT24:
+    case PSMZ32: case PSMZ24: case PSMCT16:
+    case PSMCT16S: case PSMT8:
+    case PSMT4: break; }
     return fy / 32 + fx / 64 * 32;
 }

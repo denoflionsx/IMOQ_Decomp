@@ -135,22 +135,34 @@ static void ccThKyvia02Delete(void* bs)
     delete (ccBossKyvia02*)bs;
 }
 
+#line 257
 void ccThKyvia02(ccTscb* tscb)
-{
-    ccBossKyvia02* bs;
-
+{ ccBossKyvia02* bs;
     tscb->name = "Kyvia02";
+
+
+
     bs = new ccBossKyvia02(2);
+
     SetDeleteFunc(tscb, ccThKyvia02Delete, bs);
+
+
     tscb->param[1] = (spointer)bs;
     do {
+
+
         tscb->Breath(1);
+
         bs->Main();
+
     } while (!bs->CheckExit());
+
+
+
     tscb->param[0] = 1;
-    for (;;)
-        tscb->Breath(1);
+    for (;;) tscb->Breath(1);
 }
+#line 267
 
 ccBossKyvia02::ccBossKyvia02(int kLv)
 {
@@ -799,34 +811,46 @@ void ccBossKyvia02::SwitchActionPattern()
 
 }
 
+#line 1143
 void ccBossKyvia02::SwitchDeadCheck()
 {
     if (SlaveCore->kAtkFlg == 2) {
         CheckDmgSmokeEff();
     }
     else if (SlaveCore->kAtkFlg == 1) {
+
         ChangeAction(1, 0, 4);
         SlaveCore->SetAtkFlag(3);
     }
     else if (SlaveCore->kAtkFlg == 3) {
         SlaveCore->SetAtkFlag(2);
     }
-    else if (SlaveCore->kDmgFlg == 4) {
-        // Always true
+    else if (SlaveCore->kDmgFlg == 4) { // Always true
         if (actNum != 2 || actNum != 1) {
             ChangeAction(2, 0, 4);
         }
-
         SlaveCore->kDmgFlg = 0;
     }
 
+
     if (!LiveFlg) {
+
         if (!checkPartyAnnihilation() && !compulsionGameOver) {
+
+
+
+
             ccClearSpcCondition();
+
             ChangeAction(14, 2, 4);
         }
     }
+
+
+
+
 }
+#line 1168
 
 // Core down: disc to the next stage, then a new core
 void ccBossKyvia02::CheckDiscMove()
@@ -983,27 +1007,31 @@ void ccBossKyvia02::CheckDiscMove()
     }
 }
 
+#line 1365
 // New smoke generator per SwitchHp of HP lost
 int ccBossKyvia02::CheckDmgSmokeEff()
 {
-    int dmyProccess;
-    sceVu0FMATRIX mat;
-    sceVu0FVECTOR DmgOffset;
-    sceVu0FVECTOR dmy;
-
+    int dmyProccess; sceVu0FMATRIX mat; sceVu0FVECTOR DmgOffset; sceVu0FVECTOR dmy;
     dmyProccess = HpProccess + 1;
+
+
     if (DiscLV != DiscMaxLV) return -1;
 
+
     if (MaxHP - SwitchHp * dmyProccess >= SlaveCore->GetHP()) {
+
         if (DmgGp[HpProccess]) return -1;
     }
     else {
         return -1;
     }
 
+
+
     ClearVector(DmgOffset);
     ClearVector(dmy);
     sceVu0UnitMatrix(mat);
+
     dmy[1] = -300.0f;
     DmgOffset[1] = -fabs(ccRandF(300.0f));
     sceVu0RotMatrixZ(mat, mat, fabs(ccRandF(3.1415927f)));
@@ -1013,8 +1041,16 @@ int ccBossKyvia02::CheckDmgSmokeEff()
     sceVu0AddVector(DmgOffset, DmgOffset, dmy);
     DmgGp[HpProccess] = new ccParticleGenerator(KyviaDmgGenerator, &KyviaDmgGeneratorForceField[0], &KyviaDmgGeneratorForceField[1], 0, 0);
     sceVu0CopyVector(DmgGp[HpProccess]->pos, DmgOffset);
+
+
     startParticleGenerator(DmgGp[HpProccess]);
+
+
+
+
+
     HpProccess++;
+
     return HpProccess;
 }
 
@@ -2029,13 +2065,11 @@ void ccBossKyvia02::Slave()
 
 }
 
+#line 2527
 int ccBossKyvia02::EntrySlave(int sn, int on)
-{
-    int ret;
-    kyviaCore* slv;
-    int i;
-
+{ int ret; kyviaCore* slv; int i;
     ret = -1;
+
     slv = (kyviaCore*)slaveCtrl[sn];
     for (i = 0; i < slaveNum[sn]; i++) {
         if (slv->CheckExit()) {
@@ -2045,7 +2079,6 @@ int ccBossKyvia02::EntrySlave(int sn, int on)
             ret = slv->CheckSlaveID();
             break;
         }
-
         slv++;
     }
 

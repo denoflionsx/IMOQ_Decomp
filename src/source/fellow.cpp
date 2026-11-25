@@ -337,38 +337,73 @@ void ccFellow::Main()
     cycle++;
 }
 
+#line 629
 void ccFellow::Move()
 {
     float ff;
     float sp;
     float pow;
 
+
     ccTransPosW2P(posP, pos);
+
+
     if (condition.dead == 2 || condition.dead == 3) {
         return;
     }
 
     if (moveFlag) {
+
+
         if (skillStatus & 2) { ccSkillRequest(this, 0, 0); }
 
+
         pow = 1.0f;
+
     }
     else {
         pow = 0.0f;
     }
 
+
     ff = dirc[2];
     if (runFlag == 0) {
-        sp = 3.0f;
-    }
-    else {
+        sp = 3.0f; } else {
         sp = speed;
     }
 
+
     movePos[0] = pow * speedRate * (condition.speedValue * sp * sinf(ff));
     movePos[1] = pow * speedRate * (condition.speedValue * -sp * cosf(ff));
+
     nowSpeed = condition.speedValue * sp * (pow * speedRate);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+#line 376
 
 static inline short Param1Of(ccChar* character)
 {

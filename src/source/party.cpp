@@ -48,17 +48,27 @@ int ccParty::AddMember(int spcID)
     return -1;
 }
 
+#line 70
 void ccParty::DelMember(int listNum)
 {
+
+
+
     if (listNum > 0) {
+
+
         if (memberID[listNum] != -1) {
+
             memberChar[listNum] = 0;
+
+
             disbandSpc(memberID[listNum]);
+
+
+
             memberID[listNum] = -1;
             num--;
-        }
-    }
-}
+        } } }
 
 #line 108
 int ccParty::CheckMemberID(int spcID)

@@ -162,6 +162,7 @@ void ccMcPart::fade()
 
 }
 
+#line 292
 void ccMcPart::main()
 {
     sceVu0FVECTOR lvec;
@@ -169,169 +170,344 @@ void ccMcPart::main()
     sceVu0FMATRIX lmat;
     signed short deg;
 
+
+
     ccTransPosFW2LW(eff->pos, eff->pos);
+
     switch (status) {
     case 1:
+
+
+
+
         if (cnt == 0) {
             life = 120;
+
+
+
             eff->scaleX = eff->scaleY = 5.0f;
+
+
             sceVu0CopyMatrix(lmat, mat);
             lpos[0] = lmat[3][0];
             lpos[1] = lmat[3][1];
             lpos[2] = lmat[3][2];
             lpos[3] = 1.0f;
+
             sceVu0CopyVector(eff->pos, lpos);
+
+
             sceVu0UnitMatrix(lmat);
+
             sceVu0RotMatrixX(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0RotMatrixY(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
+
+
             sceVu0CopyMatrix(mat, lmat);
+
+
             rnd = ccRandF(0.2f);
             if (rnd < 0.0f) { rnd *= -1.0f; }
+
+
         }
         else {
             deg = RAD2DEG(radCnt);
             deg += 0x346;
+
             radCnt = DEG2RAD(deg);
+
+
+
+
             speed = 6.0f * sinf(radCnt);
+
             ZERO_VECTOR(lvec);
             lvec[0] = speed;
+
             sceVu0CopyMatrix(lmat, mat);
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
-            *(u_long128*)lvec = 0;
-            lvec[2] = 6.0f * sinf(DEG2RAD(cnt * 0x567));
-            sceVu0AddVector(eff->pos, eff->pos, lvec);
-            if (eff->scaleX > 1.0f) { eff->scaleX -= 0.04f; }
 
+
+
+            *(u_long128*)lvec = 0;
+
+
+
+
+
+
+
+
+
+            lvec[2] = 6.0f * sinf(DEG2RAD(cnt * 0x567));
+
+
+
+
+
+            sceVu0AddVector(eff->pos, eff->pos, lvec);
+
+
+            if (eff->scaleX > 1.0f) { eff->scaleX -= 0.04f; }
             if (eff->scaleY > 1.0f) { eff->scaleY -= 0.04f; }
         }
+
+
         break;
     case 2:
+
+
+
         if (cnt == 0) {
             life = 10;
+
+
             eff->scaleX = eff->scaleY = 5.0f;
+
+
             sceVu0CopyMatrix(lmat, mat);
             lpos[0] = lmat[3][0];
             lpos[1] = lmat[3][1];
             lpos[2] = lmat[3][2];
             lpos[3] = 1.0f;
+
+
             sceVu0UnitMatrix(lmat);
+
             sceVu0RotMatrixX(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0RotMatrixY(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
+
+
+
             ZERO_VECTOR(lvec);
             lvec[0] = 400.0f - 6.0f * mcActCnt + ccRandF(20.0f);
+
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(lpos, lpos, lvec);
+
+
             sceVu0CopyVector(eff->pos, lpos);
+
             sceVu0CopyMatrix(mat, lmat);
+
         }
         else {
+
             deg = RAD2DEG(radCnt);
+
+
+
             deg += 0x666;
+
+
             radCnt = DEG2RAD(deg);
+
+
+
+
+
+
+
+
             speed = 20.0f * (0.9f * sinf(radCnt));
+
             ZERO_VECTOR(lvec);
             lvec[0] = speed;
-            lvec[0] = -speed;
-            sceVu0CopyMatrix(lmat, mat);
-            speed = 0.072f * cosf(radCnt);
-            if (speed > 3.1415927f) { speed -= 6.2831855f; }
 
+
+
+            lvec[0] = -speed;
+
+
+            sceVu0CopyMatrix(lmat, mat);
+
+
+
+
+
+
+
+
+
+
+            speed = 0.072f * cosf(radCnt);
+
+
+
+            if (speed > 3.1415927f) { speed -= 6.2831855f; }
             if (speed < -3.1415927f) { speed += 6.2831855f; }
 
             sceVu0RotMatrixX(lmat, lmat, speed);
             sceVu0RotMatrixY(lmat, lmat, speed);
             sceVu0RotMatrixZ(lmat, lmat, speed);
+
+
             sceVu0CopyMatrix(mat, lmat);
+
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
-            if (eff->scaleX > 1.0f) { eff->scaleX -= 0.28f; }
 
+
+            if (eff->scaleX > 1.0f) { eff->scaleX -= 0.28f; }
             if (eff->scaleY > 1.0f) { eff->scaleY -= 0.28f; }
         }
+
+
         break;
     case 3:
+
+
+
         if (cnt == 0) {
             life = 30;
+
+
             eff->scaleX = eff->scaleY = 5.0f;
+
             speed = 30.0f;
+
+
             sceVu0CopyMatrix(lmat, mat);
             lpos[0] = lmat[3][0];
             lpos[1] = lmat[3][1];
             lpos[2] = lmat[3][2];
             lpos[3] = 1.0f;
+
             sceVu0CopyVector(eff->pos, lpos);
+
+
             sceVu0UnitMatrix(lmat);
+
             sceVu0RotMatrixX(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0RotMatrixY(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
+
             sceVu0CopyMatrix(mat, lmat);
+
+
         }
         else {
             deg = RAD2DEG(radCnt);
             deg += 0x246;
+
             radCnt = DEG2RAD(deg);
+
             speed -= sinf(radCnt);
+
+
+
             *(u_long128*)lvec = 0;
             lvec[0] = speed;
+
             sceVu0CopyMatrix(lmat, mat);
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
+
+
             *(u_long128*)lvec = 0;
             lvec[2] = -4.0f;
             sceVu0AddVector(eff->pos, eff->pos, lvec);
-            if (eff->scaleX > 2.0f) { eff->scaleX -= 0.06f; }
 
+
+            if (eff->scaleX > 2.0f) { eff->scaleX -= 0.06f; }
             if (eff->scaleY > 2.0f) { eff->scaleY -= 0.06f; }
         }
+
         break;
     case 4:
+
+
+
+
         if (cnt == 0) {
             life = 120;
+
             eff->scaleX = 5.0f;
             eff->scaleY = 5.0f;
+
             sceVu0CopyMatrix(lmat, mat);
             lpos[0] = lmat[3][0];
             lpos[1] = lmat[3][1];
             lpos[2] = lmat[3][2];
             lpos[3] = 1.0f;
             sceVu0CopyVector(eff->pos, lpos);
+
             sceVu0UnitMatrix(lmat);
+
             sceVu0RotMatrixX(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0RotMatrixY(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
+
             sceVu0CopyMatrix(mat, lmat);
-        }
-        else {
+
+
+
+
+
+
+
+        } else {
             deg = RAD2DEG(radCnt);
             deg += 0x2F6;
             radCnt = DEG2RAD(deg);
             speed = 8.0f * sinf(radCnt);
+
             ZERO_VECTOR(lvec);
             lvec[0] = speed;
+
+
+
+
             lvec[2] = ccRandF(1.2f);
+
             sceVu0CopyMatrix(lmat, mat);
             sceVu0ApplyMatrix(lvec, lmat, lvec);
-            sceVu0AddVector(eff->pos, eff->pos, lvec);
-            if (eff->scaleX > 1.0f) { eff->scaleX -= 0.03f; }
 
+
+
+
+
+
+            sceVu0AddVector(eff->pos, eff->pos, lvec);
+
+
+            if (eff->scaleX > 1.0f) { eff->scaleX -= 0.03f; }
             if (eff->scaleY > 1.0f) { eff->scaleY -= 0.03f; }
         }
         break;
     }
 
+
+
     fade();
+
+
+
     if (cnt++ > life) { anmFlag = 1; }
 
+
+
     effAnmPat++;
+
     if (effAnmPat >= eff->patNum) { effAnmPat = 0; }
+
+
+
 
     if (anmFlag == 1) {
         status = 0;
     }
+
+
+
+
+
 }
+#line 458
 
 inline void ccMcPart::Create(ccStream*& s)
 {

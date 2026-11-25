@@ -35,13 +35,13 @@ void BreakMirror::MainMirror()
 
 }
 
+#line 93
 void BreakMirror::SetStream(ccStream* Setccs, int ID)
-{
-    int n;
-    int i;
-
+{ int n; int i;
     n = 0;
+
     ccsc = Setccs;
+
     switch (ID) {
     case 0:
         CluName[0] = "CMP_ex21ef01";
@@ -51,6 +51,7 @@ void BreakMirror::SetStream(ccStream* Setccs, int ID)
         CluName[4] = "CMP_ex21ef05";
         break;
     case 1:
+
         CluName[0] = "CMP_ex21ef11";
         CluName[1] = "CMP_ex21ef12";
         CluName[2] = "CMP_ex21ef13";
@@ -58,6 +59,7 @@ void BreakMirror::SetStream(ccStream* Setccs, int ID)
         CluName[4] = "CMP_ex21ef15";
         break;
     case 2:
+
         CluName[0] = "CMP_ex21ef21";
         CluName[1] = "CMP_ex21ef22";
         CluName[2] = "CMP_ex21ef23";
@@ -66,12 +68,16 @@ void BreakMirror::SetStream(ccStream* Setccs, int ID)
         break;
     }
 
+
+
     for (i = 0; i < 60; i++) {
         if (n > 4) { n = 0; }
-
         Mirclump[i] = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF(CluName[n], 0));
+
         n++;
     }
+
+
 }
 
 #line 139

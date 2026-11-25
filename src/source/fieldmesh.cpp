@@ -64,36 +64,53 @@ static inline void SetParam(S* s, float t)
     s->param.prim = 0x2C;
 }
 
+#line 32
 void FIELD_MESH::draw()
 {
     sceVu0FVECTOR tmp;
     sceVu0FVECTOR lp;
-    float l;
-    S* s;
-
+    float l; S* s;
     sceVu0CopyVector(tmp, pos);
     ccTransPosW2P(lp, tmp);
     ccTransPosP2W(wp, lp);
+
     ofs_x = lp[0];
     ofs_y = lp[1];
+
     if (dispSW) {
+
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
         if (l < 8400.0f) {
+
+
+
+
+
+
             s = (S*)ccSpadAlloc(sizeof(S));
+
+
             sceVu0UnitMatrix(s->local_world);
             sceVu0TransMatrix(s->local_world, s->local_world, wp);
+
+
+
             if (l < 6700.0f) { s->t = 1.0f; }
             else {
                 s->t = 7200.0f - l;
                 s->t /= 500.0f;
             }
 
+
             SetParam(s, s->t);
+
+
             model->Draw(&s->param);
+
             ccSys->spadAdrs = (upointer)s;
-        }
-    }
+        } }
 }
+#line 81
 
 static inline void SetVertexHeightFirst(FIELD_MESH* m, ccModelDmaVertex* v, int x, int y)
 {

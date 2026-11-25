@@ -246,29 +246,37 @@ int ccSysMenu::MenuFunc()
     return 0;
 }
 
+#line 1230
 int ccSysSubMenu::MenuFunc()
 {
+
+
     DrawItemName(this);
     font->SetPos(this->x + 72, this->y);
     font->MakePacketStr(">", 0);
+
+
     if (!flag) {
+
         if (event & 0x2020) {
+
             flag = 1;
             if (event & 0x800) {
-                goto close;
-            }
-        }
-
+                goto close; } }
         return 0;
     }
 
+
+
     if (!ItemFunc(this->x + 80, this->y)) {
+
         if (event & 0x800) {
         close:
             flag = 0;
             activeItem = 0;
             return 0;
         }
+
         else if (event & 0x1000) {
             activeItem--;
             if (activeItem < 0) activeItem = itemMax - 1;
@@ -276,13 +284,11 @@ int ccSysSubMenu::MenuFunc()
         else if (event & 0x4000) {
             activeItem++;
             if (activeItem > itemMax - 1) {
-                activeItem = 0;
-            }
-        }
+                activeItem = 0; } }
         else if (event & 0x8000) {
             flag = 0;
         }
     }
-
     return 1;
+
 }

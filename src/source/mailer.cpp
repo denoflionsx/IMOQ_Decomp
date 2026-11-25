@@ -332,13 +332,13 @@ void MailList_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskD
 
 }
 
+#line 367
 unsigned char MailList_control::CurRepeat(unsigned int key)
 {
+
     if ((ccSys->pad[0].push & key) && dtMenu->CheckMenuType() == -1) {
         pushflg = 1;
-        return 1;
-    }
-
+        return 1; }
     if ((ccSys->pad[0].unpush & key) && dtMenu->CheckMenuType() == -1) {
         RepeatCount = 30;
         pushflg = 0;
@@ -684,24 +684,50 @@ unsigned char MailList_control::TempResDataDel()
 
 #line 790
 void MailList_control::WriteMail(int pos, ccMailData* mail)
-{
-    int remitpos;
-    int n;
-
+{ int remitpos; int n;
     remitpos = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     for (n = pos; n < mail->line; n++) {
+
         kMail[n].SetPos(8.0f, remitpos * 17 + 48);
         kMail[n].Disp(sentence[n]);
         remitpos++;
         if (Numremit == remitpos) {
-            break;
-        }
-    }
+            break; } }
+
+
+
 
     kMail[mail->line].SetPos(140.0f, 24.0f);
     kMail[mail->line].Disp(mail->title);
+
+
     (kMail + mail->line)[1].SetPos(22.0f, 24.0f);
     (kMail + mail->line)[1].Disp(mail->from);
+
+
+
     if (mail->mailFlg == 0) {
         mask->SetTexPos(0, 13, 1);
         mask->SetSize(13, 10);
@@ -715,6 +741,7 @@ void MailList_control::WriteMail(int pos, ccMailData* mail)
         mask->MakePacket(0, 1);
     }
 }
+#line 822
 
 void MailList_control::WriteTitle(int breakRemit)
 {
@@ -810,6 +837,7 @@ void MailList_control::WriteTitle(int breakRemit)
     TimeAlphaCurDraw(0, csr * 17 + 53, 0, 0);
 }
 
+#line 1037
 void MailList_control::PreviewMail(ccMailData* mail)
 {
     int breakRemit;
@@ -817,46 +845,75 @@ void MailList_control::PreviewMail(ccMailData* mail)
     int check;
 
     damymail = 0; // UNUSED: for DWARF
+
     switch (preMode) {
     case 5:
+
+
+
         SetMailData(mail);
+
+
+
         preMode = 6;
     case 6:
+
+
+
         MoveLine(PrePos, mail->line);
+
+
+
         breakRemit = PrePos;
+
         SetLength(PrePos, breakRemit, mail);
+
+
         WriteMail(PrePos, mail);
+
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
             preMode = 7;
             ccSeOn(7);
         }
         break;
     case 7:
+
         if (preMode == 7) {
+
             if (Redel < 3) {
                 SetLength(PrePos, 0, mail);
                 Redel++;
             }
             else {
+
                 SetLength(PrePos, 0, mail);
                 Redel = 0;
                 PrePos = 0;
+
+
+
+
+
                 check = saveData->GetMailStatus(mail->NO);
                 if (check != 5 && check != 6) {
                     saveData->mailList[mail->NO] = 4;
                 }
-
                 if (mail->mailFlg == 0) { NewMailNum--; }
-
                 mail->mailFlg = 1;
                 delete[] sentence;
                 delete[] kMail;
+
+
                 sentence = 0;
                 kMail = 0;
+
+
+
+
+
                 preMode = 5;
                 MailMode = 1;
-            }
-        }
+            } }
         break;
     }
 }
@@ -1481,104 +1538,100 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
 
 }
 
-#line 1803
+#line 1798
 void MailList_control::SetLength(int breakRemit)
 {
-    float h;
-    float T;
+    float h; float T;
     float Temp;
-    float x;
-    float y;
+    float x; float y;
     float moveY;
     float Len;
-
     Len = static_cast<float>(mailnumber << 4);
     T = static_cast<float>(Numremit << 4) / Len;
-    h = scrsize.hi * T;
-    Temp = h;
+
+    h = scrsize.hi * T; Temp = h;
     if (!(h <= scrsize.hi)) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
     mask->SetDrawSize(scrsize.wid, Temp);
+
     x = laysize.wid - scrsize.wid - 3.0f;
     moveY = static_cast<float>(mailnumber - Numremit);
     Len = (scrsize.hi - Temp) / moveY;
     if (mailNO == mailnumber - 1) {
-        y = 52.0f + (scrsize.hi - Temp);
-    }
-    else {
+        y = 52.0f + (scrsize.hi - Temp); } else {
         y = 52.0f + Len * breakRemit;
-    }
+    } mask->SetPos(x, y);
 
-    mask->SetPos(x, y);
     mask->MakePacket(0, 1);
-}
 
+}
+#line 1835
+
+#line 1830
 void MailList_control::SetLength(int pos, int breakRemit, ccMailData* mail)
 {
-    float h;
-    float T;
+    float h; float T;
     float Temp;
-    float x;
-    float y;
-    float moveY;
-    float Len;
-
+    float x; float y;
+    float moveY; float Len;
     Len = static_cast<float>(mail->line << 4);
     T = static_cast<float>(Numremit << 4) / Len;
-    h = scrsize.hi * T;
-    Temp = h;
+
+    h = scrsize.hi * T; Temp = h;
     if (!(h <= scrsize.hi)) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
     mask->SetDrawSize(scrsize.wid, Temp);
+
     x = laysize.wid - scrsize.wid - 3.0f;
     moveY = static_cast<float>(mail->line - Numremit);
     Len = (scrsize.hi - Temp) / moveY;
     if (pos + Numremit >= mail->line) {
-        y = 52.0f + (scrsize.hi - Temp);
-    }
-    else {
+        y = 52.0f + (scrsize.hi - Temp); } else {
         y = 52.0f + Len * breakRemit;
-    }
+    } mask->SetPos(x, y);
 
-    mask->SetPos(x, y);
     mask->MakePacket(0, 1);
-}
 
+
+
+}
+#line 1868
+
+#line 1864
 void MailList_control::SetLength(int pos, int breakRemit, ccReMailData* mail)
 {
-    float h;
-    float T;
+    float h; float T;
     float Temp;
-    float x;
-    float y;
-    float moveY;
-    float Len;
-
+    float x; float y;
+    float moveY; float Len;
     Len = static_cast<float>(mail->line << 4);
     T = static_cast<float>(Numremit << 4) / Len;
-    h = scrsize.hi * T;
-    Temp = h;
+
+    h = scrsize.hi * T; Temp = h;
     if (!(h <= scrsize.hi)) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
     mask->SetDrawSize(scrsize.wid, Temp);
+
     x = laysize.wid - scrsize.wid - 3.0f;
+
     moveY = static_cast<float>(mail->line - Numremit);
     Len = (scrsize.hi - Temp) / moveY;
     if (pos + Numremit >= mail->line) {
-        y = 52.0f + (scrsize.hi - Temp);
-    }
-    else {
+        y = 52.0f + (scrsize.hi - Temp); } else {
         y = 52.0f + Len * breakRemit;
     }
-
     mask->SetPos(x, y);
+
     mask->MakePacket(0, 1);
+
+
+
 }
 
 #line 1899

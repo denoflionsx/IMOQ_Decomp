@@ -146,25 +146,39 @@ void ccThToppageCtrl::_ChangeMode(int mode)
     m_mode = mode;
     m_actProccess = 0;
     m_actCount = 0;
+
+
     char* nameTbl[4] = { "ANM_xdttop1a", "ANM_xdttop2a", "ANM_xdttop3a", "ANM_xdttop4a" };
     ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0");
+
+
+
+
+
+
+
+
     m_anmNeutral->SetAnm(ccStream::GetCCSAdrs("xdttopen0"), nameTbl[volumeNum - 1], 0);
     int cmnd = 0;
+
+
+
     if (mode == 1) {
         if (m_bc->CheckNewMessage())
             m_bBBSNew = 1;
         else
             m_bBBSNew = 0;
     }
+
     else if (mode == 2) {
+
         cmnd = m_cmd;
         if (cmnd != 1) {
-            ccSoundFadeOut();
-        }
-
+            ccSoundFadeOut(); }
         scFadeDef->EntryFlash2(30, 1, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
     }
 }
+#line 217
 
 inline int ccThToppageCtrl::_GetCommand()
 {

@@ -87,42 +87,110 @@ ccGimRadiator::ccGimRadiator(ccPrimRadInfo* i, ccChar* u)
 static ccPrimRadInfo gimRadInfo[1] = { { 4, 0x20, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0 } };
 
 void ccGimRadiator::ctrl()
-{
-    unsigned int hsv;
-    unsigned int col0;
-    unsigned int col1;
-
+{ unsigned int hsv; unsigned int col0; unsigned int col1;
     switch (actNum) {
     case 0:
+
+
+
+
+
+
+
         actNum++;
         actCnt = 0;
+
         param[0] = 0.0f;
         param[1] = 0.0f;
         param[2] = pos[2];
     case 1:
+
+
+
+
+
+
         rot[0] += 0.18f;
         ccPiLimit(&rot[0]);
+
+
+
+
+
+
+
+
+
         alpha = sinf(param[0]);
+
+
         lgt->intensity = sinf(param[0]);
+
         setLight(pos);
+
+
+
+
+
+
+
+
         bank = 0.5f;
+
+
+
+
         length = 10.0f * sinf(param[0]) + 5.0f;
         width = 5.0f;
+
         center = 4.0f;
         fzoom = 0.0f;
+
         dpLength = 0.4f * sinf(param[0]);
         dpBank = 0.4f * sinf(param[0]);
+
+
+
+
         param[0] += 0.0628318563f;
         param[1] += 0.0314159282f;
+
         ccPiLimit(&param[0]);
         ccPiLimit(&param[1]);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         hsv = 0x4080FFFF;
+
+
         col0 = ccFractionalHsv(hsv, 0.5f, 1.0f);
         col1 = ccFractionalHsv(hsv, 0.0f, 0.0f);
         setColorRadiate(col0, col1);
+
+
         break;
     case 2:
+
+
+
         radFlag = 0;
+
         delLight();
         break;
     }

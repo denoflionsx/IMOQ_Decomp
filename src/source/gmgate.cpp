@@ -180,14 +180,14 @@ unsigned char ccChgate::main()
     return 0;
 }
 
+#line 236
 void ccChgate::gateAnm()
 {
     switch (gateSw) {
-    case 0:
-        break;
-    case 1:
+    case 0: break; case 1:
         anm1->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmgtcir2", 0), 0);
         gateSw++;
+
         seCnt = 0;
         break;
     case 2:
@@ -195,7 +195,6 @@ void ccChgate::gateAnm()
             anm1end = 0;
             gateSw++;
         }
-
         if (seCnt++ == 30) { ccSeOn3D(0x47, pos); }
         break;
     case 3:
@@ -216,6 +215,7 @@ void ccChgate::gateAnm()
         }
         break;
     }
+
 }
 
 #line 316

@@ -52,6 +52,7 @@ public:
 }; /* size 0x14 */
 typedef char check_size_ccPrimPacket[sizeof(ccPrimPacket) == 0x14 ? 1 : -1];
 
+#line 125
 class ccPrimRadiate {
 public:
     /* 0x00 bit 0 */ unsigned char radFlag : 1;
@@ -105,6 +106,7 @@ public:
     }
     /* 0x98: vtable pointer */
 }; /* size 0xa0 */
+#line 108
 typedef char check_size_ccPrimRadiate[sizeof(ccPrimRadiate) == 0xa0 ? 1 : -1];
 
 ccPrimRadiate* entryBoxRadiate(ccChar* user);

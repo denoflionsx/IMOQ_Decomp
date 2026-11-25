@@ -61,41 +61,52 @@ void ccPcmSound::Open()
     tscb->mask |= 0x40;
 }
 
+#line 460
 void ccPcmSound::StartPlay()
 {
+
     ResetPcmWriteCount();
 
+
+
     if (tscb) {
+
         tscb->param[1] |= PCM_START;
         SignalSema(pcmSema);
-    }
-}
+    } }
+#line 466
 
+#line 476
 void ccPcmSound::NextData()
 {
     int f;
-
     ResetPcmWriteCount();
 
+
+
     if (tscb) {
+
         f = DIntr();
         if (pcmBuffCntNext < 0) {
             pcmBuffCntNext = pcmBuffCnt;
         }
-
         RestoreInterrupts(f);
-    }
-}
+    } }
+#line 482
 
+#line 495
 void ccPcmSound::EndPlay()
 {
+
     ResetPcmWriteCount();
 
+
+
     if (tscb) {
+
         tscb->param[1] |= PCM_END;
         SignalSema(pcmSema);
-    }
-}
+    } }
 
 #line 521
 ccPcmSound::~ccPcmSound()
@@ -136,21 +147,23 @@ char* ccPcmSound::GetWriteBlock()
     return pcmBuff + pcmBuffWNum * 1024;
 }
 
+#line 569
 // Marks GetWriteBlock's block as filled
 void ccPcmSound::SetWriteBlock()
-{
-    int f;
-
+{ int f;
     if (tscb) {
+
+
         pcmSetData++;
+
+
         f = DIntr();
         pcmBuffWNum = (pcmBuffWNum + 1) % 256;
         pcmBuffCnt++;
         RestoreInterrupts(f);
-
         SignalSema(pcmSema);
-    }
-}
+    } }
+#line 581
 
 void ccPcmSound::PlayThread(ccTscb* tsm)
 {

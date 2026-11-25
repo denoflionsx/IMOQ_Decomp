@@ -11,46 +11,161 @@ ccCdvd* ccCd;
 static int err;
 static int cdsync;
 
+#line 30
 void ccCdInit()
 {
+
+
+
     sceSifInitRpc(0);
+
     sceCdInit(SCECdINIT);
+
     sceCdMmode(SCECdDVD);
     while (!sceSifRebootIop("cdrom0:\\IOPRP243.IMG;1")) {
-    }
 
-    while (!sceSifSyncIop()) {
+
+
+
+
+
+
+
+
+
+
+
+    } while (!sceSifSyncIop()) {
     }
 
     sceSifInitRpc(0);
     sceCdInit(SCECdINIT);
+
     sceCdMmode(SCECdDVD);
+
+
+
     sceFsReset();
+
+
+
     ccCd = new ccCdvd;
+
+
     ccCd->cdMode.trycount = 0;
     ccCd->SetSpindle(SCECdSpinNom);
     ccCd->cdMode.datapattern = SCECdSecS2048;
     while (!sceCdSearchFile(&ccCd->fpSound, "\\DATA\\SNDDATA.BIN;1")) {
-    }
 
+
+
+    }
     while (!sceCdSearchFile(&ccCd->fpData, "\\DATA\\DATA.BIN;1")) {
+
     }
 
     while (!sceCdSearchFile(&ccCd->fpStream[0], "\\STREAM\\STRCMN.BIN;1")) {
     }
 
     while (!sceCdSearchFile(&ccCd->fpStreamP[0], "\\STREAM\\STRCMNE.BIN;1")) {
+
+
+
     }
 
     while (!sceCdSearchFile(&ccCd->fpStream[1], "\\STREAM\\STR1.BIN;1")) {
+
+
+
+
+
+
     }
 
     while (!sceCdSearchFile(&ccCd->fpStreamP[1], "\\STREAM\\STR1E.BIN;1")) {
+
+
+
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     sceSifInitRpc(0);
     sceSifInitIopHeap();
     iop_buf = (upointer)sceSifAllocIopHeap(0x20000);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     sceSifInitRpc(0);
     ccLoadModule("sio2man.irx", 0, 0);
     ccLoadModule("padman.irx", 0, 0);
@@ -58,6 +173,8 @@ void ccCdInit()
     ccLoadModule("mcserv.irx", 0, 0);
     ccLoadModule("libsd.irx", 0, 0);
     ccLoadModule("sdrdrv.irx", 0, 0);
+
+
 }
 
 #line 197
@@ -468,24 +585,38 @@ int ccCdvd::ReadSt(unsigned int sectSize, void* buf)
 
 }
 
+#line 666
 void ccCdvd::StStart(unsigned int lsn)
 {
     int ret;
     int errCnt;
-
     errCnt = 0;
     for (;;) {
-        ret = sceCdStStart(lsn, &cdMode);
-        if (ret == 1) {
-            break;
-        }
 
+
+        ret = sceCdStStart(lsn, &cdMode);
+        if (ret == 1) { break; }
         ccBreathThread(1);
+
+
+
         errCnt++;
         if (errCnt > 300) { errCnt = 0; }
     }
 
+
+
+
+
+
+
+
+
+
+
     readlsn = lsn;
+
+
 }
 
 #line 700

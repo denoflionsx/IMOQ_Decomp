@@ -697,22 +697,25 @@ ccCoord::ccCoord()
     localtp = 1.0f;
 }
 
+#line 1219
 void ccCoord::SetMatrix_PosRotXYZScale(float* pos, float* rot, float* scale)
 {
-    class S {
-    public:
+    class S { public:
         sceVu0FMATRIX m1;
-    };
-    S* s;
-
+    }; S* s;
     s = (S*)ccSpadAlloc(sizeof(S));
+
     sceVu0UnitMatrix(s->m1);
     s->m1[0][0] = scale[0];
     s->m1[1][1] = scale[1];
     s->m1[2][2] = scale[2];
+
     sceVu0RotMatrixX(s->m1, s->m1, rot[0]);
     sceVu0RotMatrixY(s->m1, s->m1, rot[1]);
     sceVu0RotMatrixZ(s->m1, s->m1, rot[2]);
+
+
+
     sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
     ccSys->spadAdrs = (upointer)s;
@@ -975,20 +978,21 @@ void ccCam::Init(ccCamChunk* chunk)
     sceVu0UnitMatrix(matrix);
 }
 
+#line 1692
 void ccCam::SetMatrix_PosRotXYZDebug(float* pos, float* rot, sceVu0FVECTOR* debugMat)
 {
     class S {
     public:
         sceVu0FVECTOR v0;
         sceVu0FMATRIX m0;
-    };
-    S* s;
-
+    }; S* s;
     s = (S*)ccSpadAlloc(sizeof(S));
+
     sceVu0UnitMatrix(s->m0);
     sceVu0RotMatrixX(s->m0, s->m0, 3.1415927f);
-    if (debugMat) { sceVu0MulMatrix(s->m0, s->m0, debugMat); }
 
+
+    if (debugMat) { sceVu0MulMatrix(s->m0, s->m0, debugMat); }
     sceVu0RotMatrixX(s->m0, s->m0, rot[0]);
     sceVu0RotMatrixY(s->m0, s->m0, rot[1]);
     sceVu0RotMatrixZ(s->m0, s->m0, rot[2]);
@@ -999,6 +1003,7 @@ void ccCam::SetMatrix_PosRotXYZDebug(float* pos, float* rot, sceVu0FVECTOR* debu
     sceVu0TransMatrix(s->m0, s->m0, s->v0);
     sceVu0InversMatrix(s->m0, s->m0);
     sceVu0CopyMatrix(matrix, s->m0);
+
     ccSys->spadAdrs = (upointer)s;
 }
 
@@ -1041,35 +1046,34 @@ void ccCam::SetMatrix_PosRotXYZ(float* pos, float* rot)
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 1787
 void ccCam::SetMatrix_PosTarget(float* pos, float* view)
 {
     class S {
     public:
         sceVu0FVECTOR v0;
         sceVu0FVECTOR v1;
-    };
-    S* s;
-
+    }; S* s;
     s = (S*)ccSpadAlloc(sizeof(S));
-    sceVu0SubVector(s->v0, view, pos);
 
-    // Straight down needs a different up vector
+    sceVu0SubVector(s->v0, view, pos); // Straight down needs a different up vector
     if (s->v0[0] == 0.0f && s->v0[1] == 0.0f) {
+
         s->v1[0] = 1.0f;
         s->v1[1] = 0.0f;
         s->v1[2] = 0.0f;
         s->v1[3] = 0.0f;
-    }
-    else {
+    } else {
         s->v1[0] = 0.0f;
         s->v1[1] = 0.0f;
         s->v1[2] = -1.0f;
         s->v1[3] = 0.0f;
     }
-
     sceVu0CameraMatrix(matrix, pos, s->v0, s->v1);
+
     ccSys->spadAdrs = (upointer)s;
 }
+#line 1790
 
 class ccDebugCam {
 public:
@@ -1916,9 +1920,11 @@ inline void ccModel::SetBlendType(int type)
     }
 }
 
+#line 3232
 void ccModel::Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
 {
     int i;
+
 
     index = chunk->index;
     vertexScale = chunk->vertexScale;
@@ -1932,27 +1938,41 @@ void ccModel::Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneO
     useMatTbl = 0;
     dupFlag = 0;
     boneFlag = 0;
+
     flag = 0;
     test = 0x50000;
     SetBlendType(chunk->blendType);
+
+
     if (type & 6) {
         bbox = 0;
-    }
-    else {
+
+    } else {
         bbox = &chunk->bbox;
     }
+
 
     if (chunk->hitIndex) {
         hit = new ccModelHit;
         hit->data = ((ccHitChunk*)chunk->hitIndex->chunk)->hitModel;
-    }
-    else {
+
+    } else {
         hit = 0;
     }
+
+
+
+
+
+
+
+
+
 
     for (i = 0; i < mmatNum; i++) {
         mmat[i].Init(&chunk->mmat[i]);
     }
+
 
     SetUseMaterialTbl();
 }
@@ -2091,36 +2111,36 @@ void ccModel::SetUV(int u, int v, ccMaterialChunk* check, int mask)
     }
 }
 
+#line 3451
 void ccModel::SetUseMaterialTbl()
 {
-    class CreateTbl {
-    public:
-        /* 0x00 */ ccMaterial* mat;
-    }; /* size 0x4 */
-
-    CreateTbl* create;
-    ccMaterial* mat;
-    int matNum;
-    int i;
-    int j;
-
+    class CreateTbl { public: /* 0x00 */ ccMaterial* mat;
+    }; /* size 0x4 */ CreateTbl* create; ccMaterial* mat; int matNum; int i; int j;
     if (useMatTbl) delete[] useMatTbl;
 
+
+
+
+
+
     create = new CreateTbl[mmatNum];
+
+
     matNum = 0;
+
+
     for (i = 0; i < mmatNum; i++) {
         mat = mmat[i].material;
         if (mat) {
             for (j = 0; j < matNum; j++) {
-                if (create[j].mat == mat) {
-                    goto next;
-                }
-            }
 
+                if (create[j].mat == mat) {
+                    goto next; } }
             create[matNum++].mat = mat;
         }
     next:;
     }
+
 
     useMatNum = matNum;
     useMatTbl = 0;
@@ -2130,6 +2150,49 @@ void ccModel::SetUseMaterialTbl()
             useMatTbl[i] = create[i].mat;
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     delete[] create;
 }
@@ -2839,24 +2902,19 @@ void ccEffObj::DrawNoAnm()
     eff.Draw(lwMatrix[3], pat);
 }
 
-#line 4659
+#line 4680
 int ccEffObj::Animate(int frame)
 {
     if (pat == 0xFFFF) {
-        return -1;
-    }
-
+        return -1; }
     if (pat == 0xFFFE) {
         pat = frame - 1;
-    }
-    else {
+    } else {
         pat += frame;
     }
-
     if (pat >= eff.patNum) {
         pat = 0xFFFF;
     }
-
     return pat;
 }
 
@@ -3165,15 +3223,16 @@ void ccClump::SetHitMatrix(sceVu0FMATRIX lwMatrix)
     }
 }
 
+#line 5076
 // With result: collects every match and returns null
 ccCoord* ccClump::GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result)
 {
     ccSearchChunkName tmp;
-    int i;
-    ccChunkIndex* index;
-
+    int i; ccChunkIndex* index;
     ccSetSearchChunkName(tmp, name);
+
     for (i = 0; i < objNum; i++) {
+
         switch (objTbl[i]->ccstag) {
         case 0x100:
             index = ((ccObj*)objTbl[i])->index;
@@ -3187,23 +3246,24 @@ ccCoord* ccClump::GetObjAdrsF(const char* name, int f, ccSubstSearchResult* resu
         default:
             continue;
         }
-
         if (ccMatchIndex(tmp, index)) {
             if (result) {
                 result->SetTbl(objTbl[i], objTbl[i]->ccstag);
-            }
-            else {
+            } else {
                 return objTbl[i];
             }
         }
     }
 
     if (!result && !f) {
+
+
+
         ccHalt();
     }
-
     return 0;
 }
+#line 5112
 
 inline void ccModel::ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check)
 {
@@ -4277,28 +4337,35 @@ static inline float ccAbs(float x)
     return x < 0.0f ? -x : x;
 }
 
+#line 6606
 // General 4x4 inverse: Gauss-Jordan with partial pivoting
 void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
 {
-    sceVu0FMATRIX m1;
-    unsigned int r;
-    unsigned int c;
-    unsigned int cc;
-    unsigned int rowMax;
-    unsigned int row;
-    float tmp;
-
+    sceVu0FMATRIX m1; unsigned int r; unsigned int c;
+    unsigned int cc; unsigned int rowMax; unsigned int row; float tmp;
     sceVu0CopyMatrix(m1, m2);
     sceVu0UnitMatrix(m0);
+
+
+
+
+
+
+
+
     for (c = 0; c < 4; c++) {
         rowMax = c;
+
+
         for (r = c + 1; r < 4; r++) {
             if (ccAbs(m1[c][r]) > ccAbs(m1[c][rowMax])) { rowMax = r; }
         }
 
+
         if (m1[rowMax][c] == 0.0f) {
             sceVu0UnitMatrix(m0);
         }
+
 
         for (cc = 0; cc < 4; cc++) {
             tmp = m1[cc][c];
@@ -4309,11 +4376,14 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
             m0[cc][rowMax] = tmp;
         }
 
+
+
         tmp = 1.0f / m1[c][c];
         for (cc = 0; cc < 4; cc++) {
             m1[cc][c] *= tmp;
             m0[cc][c] *= tmp;
         }
+
 
         for (row = 0; row < 4; row++) {
             if (row != c) {
@@ -4324,8 +4394,10 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
                 }
             }
         }
+
     }
 }
+#line 6521
 
 // One VU1 packet: bone matrices, GS state, REFs to csBoneData
 void ccModel::DrawBoneType(ccDrawModelParam* param)

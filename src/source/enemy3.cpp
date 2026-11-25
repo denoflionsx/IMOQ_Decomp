@@ -185,57 +185,76 @@ void ccEnemy3::think()
     defaultThink();
 }
 
+#line 355
 void ccEnemy3::action()
 {
+
+
     switch (actNum) {
     case 0:
+
         if (actCnt == 0) {
             anmNum = 6;
         }
         break;
     case 2:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 3:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 1:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 4:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 6:
+
+
+
+
         if (actCnt == 0) {
             atkCnt = 0;
-        }
-        else {
+
+
+        } else {
             atkCnt++;
             if (anmFlag) {
+
                 actionFlag = 1;
             }
         }
         break;
     case 7:
+
         if (actCnt == 0) {
+
             anmNum = (ccRand() & 1) + 8;
         }
-
         if (anmFlag) {
+
             actionFlag = 1;
         }
         break;
     case 8:
+
+
         if (actCnt == 0) {
             anmNum = 10;
+
             speed = 0.0f;
         }
         break;
@@ -243,17 +262,35 @@ void ccEnemy3::action()
         break;
     }
 
+
+
+
+
+
+
     moveE3();
+
+
+
+
     if (anmNum == 7) {
         moveFlag = 1;
     }
+
+
+
     else if (anmNum == 2 || anmNum == 3) {
         moveFlag = 2;
-    }
-    else {
+    } else {
         moveFlag = 0;
     }
+
+
+
+
+
 }
+#line 421
 
 void ccEnemy3::moveE3()
 {

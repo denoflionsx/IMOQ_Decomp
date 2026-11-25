@@ -1262,27 +1262,42 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
     }
 }
 
+#line 1057
 void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
-    int circleX;
-    int circleY;
+    int circleX; int circleY;
     sceVu0FVECTOR pos;
-    int x;
-    int y;
-    int i;
+    int x; int y; int i;
     int posofs[18] = { 0, 0, -160, 0, 160, 0, 0, -160, 0, 160, -160, -160, 160, -160, -160, 160, 160, 160 };
+
+
+
+
+
+
+
+
+
+
+
 
     minimap->SetTexPos(FP_DUNGEON.x, FP_DUNGEON.y, 1);
     minimap->SetSize(FP_DUNGEON.w, FP_DUNGEON.h);
+
     if (worldman->fieldMapMode == 1) {
+
         sceVu0CopyVector(pos, plw.pw->pos);
         x = pos[0] / 300.0f;
         y = pos[1] / 300.0f;
         subx = x;
+
+
         suby = 80 - y;
+
         x = dx[0] * 2;
         x = 160 - x;
         y = dy[0] * 2;
+
         for (i = 0; i < 9; i++) {
             minimap->SetTexPos(FP_DUNGEON.x, FP_DUNGEON.y, 1);
             minimap->SetSize(FP_DUNGEON.w, FP_DUNGEON.h);
@@ -1290,22 +1305,25 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
             minimap->SetCenter(0.0f, 0.0f);
             minimap->SetAlpha(128);
             minimap->MakePacket(0, 1);
+
             minimap->SetTexPos(81, 65, 1);
             minimap->SetSize(12, 15);
             minimap->SetDrawPos(x + (int)(subx - 80) - 6 + posofs[i * 2], y + suby - 17 + posofs[i * 2 + 1]);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
         }
-    }
-    else {
+    } else {
         circleX = 79 - dx[0];
         circleY = dy[0];
         circleX = MiniMapPos(circleX, xpos);
         circleY = MiniMapPos(circleY, ypos);
+
         minimap->SetDrawPos(circleX - subx - FP_DUNGEON.ofsx, circleY - suby - FP_DUNGEON.ofsy);
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(128);
         minimap->MakePacket(0, 1);
+
+
         minimap->SetTexPos(81, 65, 1);
         minimap->SetSize(12, 15);
         minimap->SetDrawPos(circleX - subx - FP_DUNGEON.ofsx + 3, circleY - suby - FP_DUNGEON.ofsy - 8);
@@ -1313,21 +1331,27 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         minimap->SetAlpha(128);
         minimap->MakePacket(0, 1);
     }
-}
 
+}
+#line 1077
+
+#line 1130
 void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
     sceVu0FVECTOR pos;
     float x;
     float y;
-
     if (worldman->fieldMapMode == 1) {
+
         sceVu0CopyVector(pos, plw.pw->pos);
         x = pos[0] / 300.0f;
         y = pos[1] / 300.0f;
         subx = x;
         suby = y;
+
         suby = 80 - suby;
+
+
         minimap->SetTexPos(0, 0, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(80, 80);
@@ -1335,6 +1359,8 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(112.0f * rate);
         minimap->MakePacket(0, 1);
+
+
         minimap->SetTexPos(0, 0, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(80, 80);
@@ -1342,6 +1368,8 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(112.0f * rate);
         minimap->MakePacket(0, 1);
+
+
         minimap->SetTexPos(0, 0, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(80, 80);
@@ -1349,6 +1377,8 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(112.0f * rate);
         minimap->MakePacket(0, 1);
+
+
         minimap->SetTexPos(0, 0, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(80, 80);
@@ -1356,6 +1386,8 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(112.0f * rate);
         minimap->MakePacket(0, 1);
+
+
         minimap->SetTexPos(0, 0, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(80, 80);
@@ -1363,6 +1395,8 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(112.0f * rate);
         minimap->MakePacket(0, 1);
+
+
         minimap->SetTexPos(0, 0, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(80, 80);
@@ -1370,6 +1404,8 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(112.0f * rate);
         minimap->MakePacket(0, 1);
+
+
         minimap->SetTexPos(0, 0, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(80, 80);
@@ -1377,6 +1413,8 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(112.0f * rate);
         minimap->MakePacket(0, 1);
+
+
         minimap->SetTexPos(0, 0, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(80, 80);
@@ -1384,6 +1422,8 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(112.0f * rate);
         minimap->MakePacket(0, 1);
+
+
         minimap->SetTexPos(0, 0, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(80, 80);
@@ -1391,8 +1431,8 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(112.0f * rate);
         minimap->MakePacket(0, 1);
-    }
-    else {
+
+    } else {
         minimap->SetTexPos(0, 0, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(40, 40);
@@ -1400,17 +1440,21 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(112.0f * rate);
         minimap->MakePacket(0, 1);
+
         minimap->SetTexPos(40, 0, 1);
         minimap->SetDrawPos(xpos[1] - subx, ypos[0] - suby);
         minimap->MakePacket(0, 1);
+
         minimap->SetTexPos(0, 40, 1);
         minimap->SetDrawPos(xpos[0] - subx, ypos[1] - suby);
         minimap->MakePacket(0, 1);
+
         minimap->SetTexPos(40, 40, 1);
         minimap->SetDrawPos(xpos[1] - subx, ypos[1] - suby);
+
         minimap->MakePacket(0, 1);
-    }
-}
+    } }
+#line 1174
 
 static inline void MiniMapCellIndices(float x, float y, int& subx, int& suby)
 {
@@ -1670,6 +1714,7 @@ void WORLD::Quit()
     }
 }
 
+#line 1539
 void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight* light)
 {
     int i;
@@ -1681,41 +1726,47 @@ void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight
     ccModelDmaColor* colorData;
     ccModelDmaNormal* normalData;
     ccModelDmaVertex* vertexData;
-
     model = obj->model;
-    if (model == 0) {
-        return;
-    }
 
+    if (model == 0) {
+        return; }
     light->GetDirc(direc);
+
     for (mmat = model->mmat; mmat < model->mmat + model->mmatNum; mmat++) {
         colorData = mmat->colorData;
         normalData = mmat->normalData;
         vertexData = mmat->vertexData;
-        if (model->type & 6) {
-            continue;
-        }
 
+        if (model->type & 6) { continue; }
         for (i = 0; i < mmat->vertexNum; i++) {
             n[0] = normalData->x / 64.0f;
             n[1] = normalData->y / 64.0f;
             n[2] = normalData->z / 64.0f;
+
             if (n[0] == 0.0f && n[1] == 0.0f && n[2] == 1.0f) {
                 color[0] = 0.0f;
             }
-
             color[0] = colorData->r;
             color[1] = colorData->g;
             color[2] = colorData->b;
+
             Lambert(light->dirc, n, color, amb, light->GetColor());
+
+
+
             colorData->r = (int)color[0];
             colorData->g = (int)color[1];
             colorData->b = (int)color[2];
+
             colorData++;
             normalData++;
             vertexData++;
+
         }
+
+
     }
+
 }
 
 #line 1593
@@ -2092,40 +2143,46 @@ static inline int CheckMountSquare(FIELD* f, int x, int y, int half)
 // Up to 100 tries; even grid coordinates
 // FAKEMATCH
 #pragma opt_dead_assignments on
+#line 2050
 int WORLD::MakeHill(int size)
 {
-    int x;
-    int y;
-    int i;
-    int j;
-    FRACTAL2* fractal;
-    int cnt;
-
+    int x; int y; int i; int j;
+    FRACTAL2* fractal; int cnt;
     cnt = 0;
+
+
+
     FRACTAL2* terrain = new FRACTAL2(size); // FAKEMATCH: keeps allocation and assignment as separate statements
     (fractal = terrain)->Generate();
     do {
         x = fieldrand(80 - size);
         y = fieldrand(80 - size);
-        if (!CheckMountSquare(field, x / 2 * 2 / 2, y / 2 * 2 / 2, size / 2)) {
-            goto found;
-        }
 
-        cnt++;
+
+
+
+        if (!CheckMountSquare(field, x / 2 * 2 / 2, y / 2 * 2 / 2, size / 2)) {
+            goto found; } cnt++;
     } while (cnt != 100);
     delete fractal;
     return 0;
 found:
+
+
+
     for (i = 0; i < size; i++) {
         for (j = 0; j < size; j++) {
             field->SetHeight(i + EvenOf(x), j + EvenOf(y), fractal->getHeight(i, j));
+
             field->mnt[x / 2 * 2 / 2 + i / 2][y / 2 * 2 / 2 + j / 2] = 1;
         }
     }
 
     delete fractal;
+
     return 1;
 }
+#line 2097
 #pragma opt_dead_assignments reset
 
 void WORLD::Generate()
@@ -3737,37 +3794,34 @@ void WORLD::SetDungeonEnter(int index, FOBJECT_TABLE* tbl)
     }
 }
 
+#line 4019
 void WORLD::SetKeyObject(FOBJECT_TABLE* tbl, int loop)
 {
-    FOBJECT2* fp;
-    int i;
-    int x;
-    int y;
-    int cnt;
-    int idx;
-    FOBJECT_INFO_TABLE* ptr;
-
+    FOBJECT2* fp; int i; int x;
+    int y; int cnt; int idx; FOBJECT_INFO_TABLE* ptr;
     cnt = 0;
+
+
     for (i = 0; i < loop; i++) {
         ptr = tbl->p;
+
         idx = fieldrand(tbl->num);
         ptr += idx;
         while (1) {
             x = fieldrand(40 - ptr->w);
             y = fieldrand(40 - ptr->h);
+
             if ((ptr->flat & 2) || (ptr->flat & 4)) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
-                    break;
-                }
-            } else if (ptr->flat & 8) {
+                    break; } } else if (ptr->flat & 8) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckAreaHeight(x, y, ptr->w, ptr->h)
-                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
-                    break;
-                }
-            } else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) break;
+                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) { break; } } else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) break;
+
+
 
             cnt++;
             if (cnt == 300) {
+
                 return;
             }
         }
@@ -3782,6 +3836,7 @@ void WORLD::SetKeyObject(FOBJECT_TABLE* tbl, int loop)
         fp->idx = idx;
         fp->SetPosition2(x, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
         fp->wp[2] = GetHeight(fp->wp[0], fp->wp[1]);
+
         if (ptr->flat & 2) {
             fp->wp[2] = 0.0f;
         }
@@ -3790,82 +3845,88 @@ void WORLD::SetKeyObject(FOBJECT_TABLE* tbl, int loop)
         KeyObjNum++;
     }
 }
+#line 4048
 
+#line 4071
 void WORLD::SetSubObject(FOBJECT_TABLE* tbl, int loop)
 {
     FOBJECT2* fp;
-    int i;
-    int x;
-    int y;
-    int cnt;
-    int idx;
-    FOBJECT_INFO_TABLE* ptr;
-
+    int i; int x;
+    int y; int cnt; int idx; FOBJECT_INFO_TABLE* ptr;
     cnt = 0;
+
+
+
     for (i = 0; i < loop; i++) {
         ptr = tbl->p;
+
         idx = fieldrand(tbl->num);
         ptr += idx;
         while (1) {
             x = fieldrand(40 - ptr->w);
             y = fieldrand(40 - ptr->h);
+
             if ((ptr->flat & 2) || (ptr->flat & 4)) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
-                    break;
-                }
-            } else if (ptr->flat & 8) {
+                    break; } } else if (ptr->flat & 8) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckAreaHeight(x, y, ptr->w, ptr->h)
-                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
-                    break;
-                }
-            } else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) break;
+                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) { break; } } else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) break;
+
+
 
             cnt++;
             if (cnt == 300) {
+
                 return;
             }
         }
-
         if ((ptr->flat & 2) || (ptr->flat & 4)) {
             field->Hide(x, y, ptr->w, ptr->h);
             field->Flat(x, y, ptr->w * 3, ptr->h * 3);
         }
-
         fp = new FOBJECT2;
         fp->type = 2;
         fp->idx = idx;
         fp->SetPosition2(x, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
         fp->wp[2] = GetHeight(fp->wp[0], fp->wp[1]);
+
         if ((ptr->flat & 2) || (ptr->flat & 4)) {
             fp->wp[2] = 0.0f;
         }
 
         fobj2[KeyObjNum] = fp;
+
         KeyObjNum++;
     }
 }
+#line 4102
 
+#line 4124
 void WORLD::SetLake(FOBJECT_TABLE* tbl)
 {
     FOBJECT2* fp;
-    int i;
-    int j;
-    int x;
-    int y;
-    int cnt;
-    int idx;
+    int i; int j;
+    int x; int y;
+    int cnt; int idx;
     FOBJECT_INFO_TABLE* ptr;
-
     cnt = 0; // UNUSED: for DWARF
     ptr = tbl->p;
+
     idx = fieldrand(tbl->num);
     ptr += idx;
     do {
+
+
+
         x = fieldrand(37);
         y = fieldrand(37);
+
     } while (field->CheckMount(x, y, x + 3, y + 3) || field->CheckArea(x, y, x + 3, y + 3));
+
+
     field->Hide(x + 1, y + 1, 1, 1);
     field->Flat(x, y, 9, 9);
+
     for (j = y; j < y + 3; j++) {
         for (i = x; i < x + 3; i++) {
             field->check[i][j] = 1;
@@ -3877,8 +3938,14 @@ void WORLD::SetLake(FOBJECT_TABLE* tbl)
     fp->idx = idx;
     fp->SetPosition2(x + 1, y + 1, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
     fp->wp[2] = GetHeight(fp->wp[0], fp->wp[1]);
+
     fp->wp[2] = 0.0f;
+
     fobj2[KeyObjNum] = fp;
+
+
+
+
     water = KeyObjNum;
     waterSurface = new ccAnm;
     waterSurface->SetAnm((ccAnmChunk*)effccs->GetChunkAdrsF("ANM_sfwat1_1a", 0), 0);
@@ -3889,23 +3956,25 @@ void WORLD::SetLake(FOBJECT_TABLE* tbl)
     waterSurface3 = new ccAnm;
     waterSurface3->SetAnm((ccAnmChunk*)effccs->GetChunkAdrsF("ANM_sfwat1_1a", 0), 0);
     waterSurface3->SetTransMatrix(fp->wp);
+
     waterSurface->SetFogSw(0);
     waterSurface2->SetFogSw(0);
     waterSurface3->SetFogSw(0);
+
     KeyObjNum++;
 }
+#line 4152
 
+#line 4188
 void WORLD::SetBaseObject(FOBJECT_TABLE* tbl, int loop)
 {
     FOBJECT* fp;
-    int i;
-    int x;
-    int y;
-    int cnt;
-    int idx;
-    FOBJECT_INFO_TABLE* ptr;
-
+    int i; int x;
+    int y; int cnt; int idx; FOBJECT_INFO_TABLE* ptr;
     cnt = 0;
+
+
+
     for (i = 0; i < loop; i++) {
         ptr = tbl->p;
         idx = fieldrand(tbl->num);
@@ -3913,19 +3982,23 @@ void WORLD::SetBaseObject(FOBJECT_TABLE* tbl, int loop)
         while (1) {
             x = fieldrand(40 - ptr->w);
             y = fieldrand(40 - ptr->h);
+
             if ((ptr->flat & 2) || (ptr->flat & 4)) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
-                    break;
-                }
-            } else if (ptr->flat & 8) {
+                    break; } } else if (ptr->flat & 8) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckAreaHeight(x, y, ptr->w, ptr->h)
-                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
-                    break;
-                }
-            } else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) break;
+                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) { break; } } else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) break;
+
+
+
+
+
+
+
 
             cnt++;
             if (cnt == 300) {
+
                 return;
             }
         }
@@ -3940,25 +4013,27 @@ void WORLD::SetBaseObject(FOBJECT_TABLE* tbl, int loop)
         fp->idx = idx;
         fp->SetPosition2(x, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
         fp->wp[2] = GetHeight(fp->wp[0], fp->wp[1]);
+
         if (ptr->flat & 2) {
             fp->wp[2] = 0.0f;
         }
 
+
         fobj[x][y] = fp;
     }
 }
+#line 4205
 
+#line 4246
 void WORLD::SetTreeObject(FOBJECT_TABLE* tbl, int loop)
 {
     FOBJECT* fp;
-    int i;
-    int x;
-    int y;
-    int cnt;
-    int idx;
-    FOBJECT_INFO_TABLE* ptr;
-
+    int i; int x;
+    int y; int cnt; int idx; FOBJECT_INFO_TABLE* ptr;
     cnt = 0;
+
+
+
     for (i = 0; i < loop; i++) {
         ptr = tbl->p;
         idx = fieldrand(tbl->num);
@@ -3966,19 +4041,23 @@ void WORLD::SetTreeObject(FOBJECT_TABLE* tbl, int loop)
         while (1) {
             x = fieldrand(40 - ptr->w);
             y = fieldrand(40 - ptr->h);
+
             if ((ptr->flat & 2) || (ptr->flat & 4)) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
-                    break;
-                }
-            } else if (ptr->flat & 8) {
+                    break; } } else if (ptr->flat & 8) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckAreaHeight(x, y, ptr->w, ptr->h)
-                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
-                    break;
-                }
-            } else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) break;
+                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) { break; } } else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) break;
+
+
+
+
+
+
+
 
             cnt++;
             if (cnt == 300) {
+
                 return;
             }
         }
@@ -3993,43 +4072,52 @@ void WORLD::SetTreeObject(FOBJECT_TABLE* tbl, int loop)
         fp->idx = idx;
         fp->SetPosition2(x, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
         fp->wp[2] = GetHeight(fp->wp[0], fp->wp[1]);
+
         if (ptr->flat & 2) {
             fp->wp[2] = 0.0f;
         }
 
+
         fobj[x][y] = fp;
     }
 }
+#line 4258
 
+#line 4305
 void WORLD::SetTreeObject_B(FOBJECT_TABLE* tbl, int loop)
 {
-    FOBJECT* fp;
-    int i;
-    int j;
-    int x;
-    int y;
-    int cnt;
-    int len;
-    FOBJECT_INFO_TABLE* ptr;
-
+    FOBJECT* fp; int i; int j;
+    int x; int y;
+    int cnt; int len; FOBJECT_INFO_TABLE* ptr;
     cnt = 0;
+
+
+
     for (i = 0; i < loop; i++) {
+
         len = fieldrand(3) + 3;
         while (1) {
+
             x = fieldrand(40 - len);
             y = fieldrand(39);
             if (!field->CheckMount(x, y, x + len, y + 1) && !field->CheckArea(x, y, x + len, y + 1)) {
                 break;
             }
 
+
             cnt++;
             if (cnt == 300) {
+
                 return;
             }
         }
 
         field->Flat(x, y, len * 3, 3);
         field->Hide(x, y, len, 1);
+
+
+
+
         fp = new FOBJECT;
         fp->type = 4;
         fp->idx = fieldrand(2);
@@ -4038,6 +4126,10 @@ void WORLD::SetTreeObject_B(FOBJECT_TABLE* tbl, int loop)
         fp->SetPosition2(x, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
         fp->wp[2] = 0.0f;
         fobj[x][y] = fp;
+
+
+
+
         for (j = 0; j < len - 2; j++) {
             fp = new FOBJECT;
             fp->type = 4;
@@ -4048,6 +4140,8 @@ void WORLD::SetTreeObject_B(FOBJECT_TABLE* tbl, int loop)
             fp->wp[2] = 0.0f;
             fobj[x + j + 1][y] = fp;
         }
+
+
 
         fp = new FOBJECT;
         fp->type = 4;
@@ -4066,19 +4160,22 @@ void WORLD::SetHackFlag(int f)
     isHacked = f;
 }
 
+#line 4405
 void WORLD::DrawSteam(int flag)
-{
-    int i;
-    int size;
-    int cnt;
-    sceVu0FVECTOR pos2;
-    int x;
-    int y;
+{ int i; int size; int cnt; sceVu0FVECTOR pos2; int x; int y;
     static int life = 0;
     static int sleep = 0;
     static int num;
     static float step = 0.5f;
     static sceVu0FVECTOR pos;
+
+
+
+
+
+
+
+
 
     if (!flag) {
         sleep = 0;
@@ -4088,6 +4185,7 @@ void WORLD::DrawSteam(int flag)
     }
 
     if (!sleep) {
+
         if (!num) {
             x = fieldrand(2000) - 1000;
             y = fieldrand(2000) - 1000;
@@ -4096,10 +4194,12 @@ void WORLD::DrawSteam(int flag)
             ccTransPosP2W(pos, pos);
             pos[2] = GetHeight(pos[0], pos[1]) + 20.0f;
             pos[3] = 1.0f;
+
             ccSeOn3D(0x2B, pos);
         }
 
         sleep = fieldrand(4) + 3;
+
         cnt = fieldrand(5) + 2;
         for (i = 0; i < cnt; i++) {
             pos2[0] = fieldrand(50);
@@ -4123,6 +4223,7 @@ void WORLD::DrawSteam(int flag)
     }
 
     sleep--;
+
 }
 
 #line 4470

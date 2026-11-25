@@ -62,54 +62,82 @@ static void ccDestGimBox(ccEntryObj* obj)
     }
 }
 
+#line 162
 ccGimBox::ccGimBox(ccEntry* ent)
 {
-    ccEntryParam* lep;
-    sceVu0FVECTOR lposp;
+    ccEntryParam* lep; sceVu0FVECTOR lposp;
     ccCharBaseParam* bParam;
     ccStream* lccsc;
-    ccClump* lclump;
-    ccAnm* lanm;
+    ccClump* lclump; ccAnm* lanm;
     ccChunkName cmpName;
-    ccChunkName anmName;
-    ccCondition* mycon;
-
+    ccChunkName anmName; ccCondition* mycon;
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
+
+
     sceVu0CopyVector(pos, lep->pos);
     ccTransPosW2P(lposp, lep->pos);
     sceVu0CopyVector(posP, lposp);
     sceVu0CopyVector(dirc, lep->dirc);
+
+
+
     gimId = lep->id;
+
+
+
+
     SetBaseParam(ccGetGimmickParam(gimId));
     bParam = GetBaseParam();
+
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = bParam->width;
     bodyHit.height = bParam->height / 2.0f;
     bodyHit.type = bParam->type;
     bodyHit.SetHitSW(1);
+
+
+
     actNum = 0;
+
+
+
+
+
+
+
+
+
+
     switch (gimId) {
     case 0:
     case 1:
+
         strcpy(cmpName, "CMP_xgbbox00");
         strcpy(anmName, "ANM_xgbbox00");
         break;
     case 2:
     case 3:
+
         strcpy(cmpName, "CMP_xgbcont0");
         strcpy(anmName, "ANM_xgbcont0");
         break;
     case 4:
     case 5:
+
         strcpy(cmpName, "CMP_xgbbutt0");
         strcpy(anmName, "ANM_xgbbutt0");
         break;
     case 6:
+
         strcpy(cmpName, "CMP_xgvirus0");
         strcpy(anmName, "ANM_xgvirus0");
         break;
     case 7:
+
+
         strcpy(cmpName, "CMP_xgbcont0");
         strcpy(anmName, "ANM_xgbcont0");
         break;
@@ -143,19 +171,38 @@ ccGimBox::ccGimBox(ccEntry* ent)
         break;
     }
 
+
     ccsc = lccsc = ent->ccsc;
+
     clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF(cmpName, 0));
+
+
+
+
     ccEntryChangeCLUT(ent, lclump);
+
+
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
     lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF(anmName, 0), 0);
+
+
+
+
     switch (gimId) {
     case 1:
     case 3:
     case 5:
+
+
+
+
+
+
         switch (entParam.param[2]) {
         default:
         case -1:
+
             switch (ccRand() & 3) {
             case 0:
             case 1:
@@ -177,24 +224,55 @@ ccGimBox::ccGimBox(ccEntry* ent)
         break;
     }
 
+
+
+
     switch (entParam.param[2]) {
     case 0:
+
+
+
         skillID = 1;
+
+
+
+
         mycon = &condition;
         mycon->dying = 100;
+
         break;
     case 1:
+
+
         skillID = 0x9C;
         break;
     case 2:
+
+
         skillID = 0xA2;
         break;
     }
 
+
+
+
+
+
+
+
+
+
     setTransparency = transparency = 0.0f;
     fadeFlag = 1;
     fadeCnt = 10;
+
+
+
+
     boxRadiate = entryBoxRadiate(this);
+
+
+
     destFunc = ccDestGimBox;
 }
 

@@ -6009,74 +6009,137 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
     return 0;
 }
 
+#line 6979
 void ccEvent::MenuBan()
-{
-    int i;
-
+{ int i;
     puppetShow = 1;
+
+
     dneFlag = 1;
+
+
+
+
     normalCamID = checkCameraID();
+
+
     SetForbid(1, ccMenu);
     SetTargetForbid(1, ccMenu);
+
+
     SetPanelStatus(0, ccMenu);
     SetMapStatus(0, ccMenu);
+
+
     ccStoreSpcCondition();
+
+
+
     for (i = 0; i < 3; i++) {
         ccSpcChar* ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
-
         if (ch) {
+
+
             spcMode[i] = ch->ai->manualSW;
+
+
             ch->ManualModeAI(1);
             ch->ai->SetRemoteCmd(0);
         }
     }
 
     ccSpcConditionEffectOFF();
+
     for (i = 0; i < 5; i++) {
         ccSpcChar* ch = ccSpcManager.GetCharPtr(i);
-
         if (ch) {
+
             ccDeleteCmnd(ch);
+
             ch->ClearCondition((ccSpcParam*)ch->personality);
+
+
+
+
+
+
+
+
+
+
             ch->transDist = 0;
         }
     }
 }
+#line 6427
 
+#line 7044
 void ccEvent::MenuClr()
-{
-    int i;
-
+{ int i;
     puppetShow = 0;
+
+
     dneFlag = 0;
+
     SetForbid(0, ccMenu);
     SetTargetForbid(0, ccMenu);
     SetPanelStatus(1, ccMenu);
     SetMapStatus(1, ccMenu);
+
+
     for (i = 0; i < 5; i++) {
         ccSpcChar* ch = ccSpcManager.GetCharPtr(i);
-
         if (ch) {
+
+
+
             if (ch->actNum != 14) {
                 ccEntryCmnd(ch);
             }
 
             ccRestoreSpcCondition(ch);
+
+
             ch->ConditionAdjustment();
+
+
+
+
+
+
+
             ch->transDist = 1;
+
+
             ch->skillStatus = ch->skillID = 0;
         }
     }
 
+
     for (i = 0; i < 3; i++) {
         ccSpcChar* ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
-
         if (ch) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             if (game->area == 0) {
+
                 if (spcMode[i]) {
                     ch->ManualModeAI(1);
-                }
-                else {
+                } else {
                     ch->ai->manualSW = 0;
                 }
 
@@ -6085,12 +6148,20 @@ void ccEvent::MenuClr()
             else {
                 ch->ai->manualSW = 0;
             }
+
+
+
         }
     }
 
+
     ccSpcConditionEffectON();
+
+
+
     menuClrWait = 2;
 }
+#line 6476
 
 void ccEvent::DispInfo(char* str0, char* str1, char* str2)
 {
@@ -6359,26 +6430,17 @@ void ccEvent::DelAreaCode(ccEvAreaCode* e)
     }
 }
 
+#line 7401
 int ccEvent::CheckAreaCode(signed short c0, signed short c1, signed short c2)
-{
-    int ret;
-    int i;
-    ccEvAreaCode* t;
-    int ac;
-    int bc;
-    int cc;
-    int sv;
-    EVENTAREA_INFO* info;
-    WORDPARAM* a;
-    WORDPARAM* b;
-    WORDPARAM* c;
-
+{ int ret; int i; ccEvAreaCode* t; int ac; int bc; int cc; int sv; EVENTAREA_INFO* info; WORDPARAM* a; WORDPARAM* b; WORDPARAM* c;
     areaCodeSet[0] = c0;
     areaCodeSet[1] = c1;
     areaCodeSet[2] = c2;
     ret = 1;
+
     for (i = 0; i < 16; i++) {
         t = GetAreaCode(i);
+
         sv = cc = bc = ac = -1;
         if (t->code >= 0) {
             info = worldman->GetEventAreaInfo(t->code);
@@ -6393,15 +6455,20 @@ int ccEvent::CheckAreaCode(signed short c0, signed short c1, signed short c2)
 
         if (t->except == 0) {
             if (ac == c0 && bc == c1 && cc == c2 && sv == game->GetServer()) {
+
+
+
                 ret = 0;
             }
         } else if (t->except == 1) {
             if (ac != c0 || bc != c1 || cc != c2 || sv != game->GetServer()) {
+
+
+
                 ret = 0;
             }
         }
     }
-
     return ret;
 }
 
@@ -7084,44 +7151,67 @@ void ccEvent::CamzInpCtrl()
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 8038
 void ccEvent::CamzInpMain(ccEvCamz* lzp)
 {
     float lper0;
-    float lper1;
-    int lnum;
-    float f;
-    float i;
-
+    float lper1; int lnum;
+    float f; float i;
     struct S {
-        sceVu0FVECTOR p0;
-        sceVu0FVECTOR p1;
+        sceVu0FVECTOR p0; sceVu0FVECTOR p1;
         sceVu0FVECTOR p2;
         sceVu0FVECTOR p3;
-    };
-    S* s;
-
+    }; S* s;
     s = (S*)ccSpadAlloc(sizeof(S));
-    if (lzp->cnt < lzp->rate) lzp->cnt += 1.0f;
 
+
+    if (lzp->cnt < lzp->rate) lzp->cnt += 1.0f;
     lper0 = lzp->cnt / lzp->rate;
+
+
     lper1 = (lzp->inpNum - 1) * lper0;
     f = modff(lper1, &i);
+
     lnum = (int)i;
+
     switch (lzp->spdType) {
     case 4:
+
+
+
+
+
+
         lnum--;
+
+
         if (lnum < 0) lnum = 0;
 
         if (lnum > lzp->inpNum - 4) lnum = lzp->inpNum - 4;
 
+
         i = lnum;
         lper1 -= i;
         lper1 /= 3.0f;
+
         eneSplineB(lzp->now, lzp->inpPos[lnum], lzp->inpPos[lnum + 1], lzp->inpPos[lnum + 2], lzp->inpPos[lnum + 3], lper1);
+
+
+
+
+
+
+
         break;
     default:
     case 5:
         lnum--;
+
+
+
+
+
+
         if (lnum < 0) {
             lnum = 0;
 
@@ -7130,27 +7220,68 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
             sceVu0CopyVector(s->p1, lzp->inpPos[lnum]);
             sceVu0CopyVector(s->p2, lzp->inpPos[lnum + 1]);
             sceVu0CopyVector(s->p3, lzp->inpPos[lnum + 2]);
+
+
         } else if (lnum > lzp->inpNum - 4) {
+
             i = 1.0f + lnum;
             lper1 -= i;
+
             sceVu0CopyVector(s->p0, lzp->inpPos[lnum]);
             sceVu0CopyVector(s->p1, lzp->inpPos[lnum + 1]);
             sceVu0CopyVector(s->p2, lzp->inpPos[lnum + 2]);
             sceVu0SubVector(s->p3, lzp->inpPos[lnum + 1], lzp->inpPos[lnum + 2]);
             sceVu0AddVector(s->p3, s->p3, lzp->inpPos[lnum + 2]);
+
         }
         else {
+
             i = 1.0f + lnum;
             lper1 -= i;
+
             sceVu0CopyVector(s->p0, lzp->inpPos[lnum]);
             sceVu0CopyVector(s->p1, lzp->inpPos[lnum + 1]);
             sceVu0CopyVector(s->p2, lzp->inpPos[lnum + 2]);
             sceVu0CopyVector(s->p3, lzp->inpPos[lnum + 3]);
         }
-
         eneSplineH(lzp->now, s->p0, s->p1, s->p2, s->p3, lper1, lzp->inpAlpha);
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     ccSys->spadAdrs = (upointer)s;
 }
@@ -7460,24 +7591,36 @@ void ccEventStream(int num, int mf)
     ccSys->SetClearColor(bgcol & 0xFFFFFF);
 }
 
+#line 8626
 void ccThEvent(ccTscb* tscb)
 {
     tscb->name = "EVENT";
     tscb->mask |= 3;
     for (;;) {
+
+
+
+
+
+
+
         ClearOperateState(eventMng);
         ClearAreaCodeSet(eventMng);
         tscb->Breath(1);
+
+
         if (game->status == 5 && eventMng->enablePhase >= 4) {
+
+
             if (compulsionGameOver) {
                 continue;
             }
         }
-
         if (game->GetStatus() == 5 && !game->gameCntStop && eventMng->enablePhase >= 4) {
+
+
             for (int i = 1; i < 3; i++) {
                 int id = ccPartyManager.GetMemberID(i);
-
                 if (id > 0) {
                     UpdatePartyTime(saveData, id);
                     if (saveData->partyTime[id - 1] % 7560 == 0) {
@@ -7487,12 +7630,17 @@ void ccThEvent(ccTscb* tscb)
             }
         }
 
-        if (eventMng->enablePhase < 0) {
-            continue;
-        }
 
-        eventMng->actEvent = -1;
+        if (eventMng->enablePhase < 0) {
+            continue; } eventMng->actEvent = -1;
         int grp;
+
+
+
+
+
+
+
 
         if (volumeNum == 1) {
             for (grp = 0; grp < 50; grp++) {
@@ -7500,52 +7648,109 @@ void ccThEvent(ccTscb* tscb)
             }
         }
 
+
         for (grp = 50; grp < 100; grp++) {
             eventSub(grp);
         }
+
+
+
+
+
+
+
+
 
         for (grp = 150; grp < 200; grp++) {
             eventSub(grp);
         }
 
+
+
+
+
+
+
+
+
         for (grp = 250; grp < 300; grp++) {
             eventSub(grp);
         }
+
+
+
+
+
+
+
+
 
         for (grp = 350; grp < 400; grp++) {
             eventSub(grp);
         }
 
+
+
         if (!saveData->parodyFlag) {
             int m = 1;
-
             if ((saveData->eventFlag[100] & 0x4000000000000000L) && !(saveData->eventFlag[101] & 0x4000000000000000L)) {
+
+
                 m = 0;
             }
             else if ((saveData->eventFlag[200] & 0x4000000000000000L) && !(saveData->eventFlag[203] & 0x4000000000000000L)) {
+
+
                 m = 0;
             }
-
             if ((saveData->eventFlag[203] & 0x4000000000000000L) && !(saveData->eventFlag[308] & 0x4000000000000000L)) {
+
+
                 m = 2;
             }
-
             if (m) {
                 for (grp = 400; grp < 500; grp++)
+
                     if (grp < 407 || grp >= 411 || m != 2) {
+
                         eventSub(grp);
                     }
             }
         }
 
+
         switch (eventMng->enablePhase) {
         case 0:
+
+
+
+
+
+
+
+
+
+
+
+
             eventMng->enablePhase = 1;
             while (eventMng->enablePhase == 1) {
                 tscb->Breath(1);
             }
             break;
         case 2:
+
+
+
+
+
+
+
+
+
+
+
+
             eventMng->enablePhase = 3;
             while (eventMng->enablePhase == 3) {
                 tscb->Breath(1);
@@ -7555,53 +7760,72 @@ void ccThEvent(ccTscb* tscb)
             if (worldman->hackFlag == 3) {
                 if (ccMenu) ccMenu->interNoiz = 1;
             }
-
             SetEnablePhase(eventMng, 5);
             break;
         }
     }
 }
+#line 8699
 
+#line 8801
 static void eventSub(int grp)
 {
-    ccEvTbl* tbl;
-    signed short* eot;
-    int ev;
-
-    if (saveData->eventFlag[grp] & 0x4000000000000000L) {
-        return;
-    }
-
+    ccEvTbl* tbl; signed short* eot; int ev;
+    if (saveData->eventFlag[grp] & 0x4000000000000000L) { return; }
     if (saveData->eventFlag[grp] & 0x8000000000000000L) {
         return;
     }
-
     tbl = eventTbl[grp / 50];
     eot = tbl[grp % 50].tbl;
     if (!eot) {
         return;
     }
-
     if (!eventMng->CheckOpen(eot, grp, -1, 2)) {
         return;
     }
 
+
+
+
+
     eventMng->ClearCurrentOpen();
+
+
     ev = 0;
     for (; ev < 62; ev++) {
         // -1 terminates; the empty arm is intentional
         if (*eot != -1) {
-        }
-        else {
+        } else {
             break;
         }
 
         while (*eot == -2) {
+
             eot = eventMng->SetCurrentOpen(eot);
         }
 
+
         if (!(saveData->eventFlag[grp] & ((slong)1 << ev))) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             if (eventMng->CheckOpen(eot, grp, ev, 2)) {
+
+
+
+
                 eventMng->Execute(eot, grp, ev, 2);
             }
             else {
@@ -7613,46 +7837,48 @@ static void eventSub(int grp)
             eventMng->Execute(eot, grp, ev, 0);
         }
     }
+
+
+
+
+
+
+
 }
+#line 8752
 
+#line 8886
 void ccEventFlagSet(int grp)
-{
-    ccEvTbl* tbl;
-    signed short* eot;
-    int ev;
-
-    if (saveData->eventFlag[grp] & 0x4000000000000000L) {
-        return;
-    }
-
+{ ccEvTbl* tbl; signed short* eot; int ev;
+    if (saveData->eventFlag[grp] & 0x4000000000000000L) { return; }
     if (saveData->eventFlag[grp] & 0x8000000000000000L) {
-        return;
-    }
-
+        return; }
     tbl = eventTbl[grp / 50];
     eot = tbl[grp % 50].tbl;
     if (!eot) {
-        return;
-    }
-
+        return; }
     eventMng->CheckOpen(eot, grp, -1, 0);
     ev = 0;
     for (; ev < 62; ev++) {
         // -1 terminates; the empty arm is intentional
         if (*eot != -1) {
-        }
-        else {
+        } else {
             break;
         }
 
         while (*eot == -2) {
             eot = eventMng->SetCurrentOpen(eot);
         }
-
         eventMng->CheckOpen(eot, grp, ev, 0);
         eventMng->Execute(eot, grp, ev, 1);
     }
+
+
+
+
+
 }
+#line 8791
 
 void ccEntryEventMng()
 {
@@ -7943,17 +8169,25 @@ static void ccEntryRandomNpc()
     }
 }
 
+#line 9275
 void ccRegisterEventMng(int flag)
 {
+
     ccInitRegisterAll();
+
+
+
+
     if (flag) {
+
         ccRegisterRegularGimmick();
         return;
     }
 
+
+
     switch (game->field) {
-    case 1:
-    case 2:
+    case 1: case 2:
     case 3:
     case 4:
     case 5:
@@ -7969,11 +8203,9 @@ void ccRegisterEventMng(int flag)
     default:
     case 0: {
         int de = 0;
-
         for (int i = 0; i < 16; i++) {
             ccEvEntry* ent = eventMng->GetEntry(i);
             int t = ent->type;
-
             if (t != -1) {
                 if (t & 0x40) {
                     de = 1;
@@ -7981,7 +8213,6 @@ void ccRegisterEventMng(int flag)
                 }
             }
         }
-
         if (!de) {
             ccRegisterDifficultyEnemy();
         }
@@ -7991,16 +8222,15 @@ void ccRegisterEventMng(int flag)
 
     ccRegisterRegularGimmick();
     ccRegisterRegularNpc();
+
+
     for (int i = 0; i < 16; i++) {
         ccEvEntry* ent = eventMng->GetEntry(i);
         int t = ent->type;
-
         if (t != -1) {
             t = 1 << t;
-
             if (t & 7) {
                 int sn = ccSpcManager.EntrySpc(ent->code);
-
                 if (sn >= 0) {
                     ccSpcManager.registry[sn].bootParam = ent->param;
                 }
@@ -8009,6 +8239,26 @@ void ccRegisterEventMng(int flag)
                 int lid = ent->code;
 
                 ccRegisterEnemyOne(lid);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             }
             else if (t & 0x80) {
                 ccSetFileListBoss(ent->code);
@@ -8022,13 +8272,31 @@ void ccRegisterEventMng(int flag)
 
     for (int i = 0; i < 16; i++) {
         ccEvEntryMc* ent = eventMng->GetEntryMc(i);
-
-        if (ent->type != -1) {
-            int lid;
-
+        if (ent->type != -1) { int lid;
             if (ent->type == 0) {
                 lid = ent->code;
+
                 ccRegisterEnemyOne(lid);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             } else if (ent->type == 1) {
                 ccRegisterGimmick(ent->code);
             }
@@ -8036,8 +8304,29 @@ void ccRegisterEventMng(int flag)
     }
 
     AddRegistNpcNum(eventMng, ccSpcManager.registryNum);
+
+
     ccRegisterRandomNpc(eventMng->registNpcNum);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+#line 9364
 
 static void ccRegisterDifficultyEnemy()
 {

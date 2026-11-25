@@ -117,8 +117,10 @@ ccLoadDisp::~ccLoadDisp()
     loadDispFlag = 0;
 }
 
+#line 166
 ccTscb* ccLoadDispInit()
 {
+
     if (game != 0) {
         switch (game->area) {
         case 0:
@@ -132,7 +134,6 @@ ccTscb* ccLoadDispInit()
             if (game->areaPrev == 0) {
                 if (strPtr) return 0;
                 if (game->field == 8) return 0;
-
                 ld = new ccLoadDisp;
                 ld->loadType = 1;
                 ld->setupInit();
@@ -141,15 +142,15 @@ ccTscb* ccLoadDispInit()
             } else if (game->areaPrev == 2) {
                 ld = new ccLoadDisp;
                 ld->loadType = 2;
-            }
-            else {
+            } else {
                 return 0;
             }
             break;
         case 2:
             if (game->areaPrev == 0 && worldman->GetFieldType() == 4 && game->dungeon == 0) {
-                if (strPtr) return 0;
 
+
+                if (strPtr) return 0;
                 ld = new ccLoadDisp;
                 ld->loadType = 1;
                 ld->setupInit();
@@ -159,11 +160,11 @@ ccTscb* ccLoadDispInit()
             else {
                 ld = new ccLoadDisp;
                 ld->loadType = 2;
-            }
-            break;
+            } break;
         default:
             return 0;
         }
+
 
         return ccStartThread(ccLoadDispTh, 0x11, 0x1000);
     }
@@ -239,36 +240,52 @@ void ccLoadDisp::serverSetup()
 
 }
 
+#line 289
 void ccLoadDisp::fieldSetup()
 {
-    int i;
-    WORDPARAM* paramA;
-    char* strA;
-    WORDPARAM* paramB;
-    char* strB;
-    WORDPARAM* paramC;
-    char* strC;
-
+    int i; WORDPARAM* paramA; char* strA; WORDPARAM* paramB;
+    char* strB; WORDPARAM* paramC; char* strC;
     for (i = 0; i < 3; i++) {
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
     }
-
     paramA = worldman->GetWordParamPtr(worldman->A);
     strA = paramA->word;
     paramB = worldman->GetWordParamPtr(worldman->B);
     strB = paramB->word;
     paramC = worldman->GetWordParamPtr(worldman->C);
     strC = paramC->word;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     strcpy(dest1, strA);
     strcat(dest1, " ");
     strcat(dest1, strB);
     strcat(dest1, " ");
     strcat(dest1, strC);
     x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
+
     y1 = 182.0f;
+
     loadType = 1;
+
 }
 
 #line 335

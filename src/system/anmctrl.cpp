@@ -82,36 +82,45 @@ void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int
     }
 }
 
+#line 99
 // Keys are absolute; rest keys repeat the neighboring color
 void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
-    unsigned int i;
-    void* fix;
-    unsigned int time;
-    unsigned int val;
-    unsigned int tf;
-    ccAnmCtrlColorLiner* liner;
-    ccAnmCtrlColorLinerKey* key;
-
+    unsigned int i; void* fix; unsigned int time; unsigned int val; unsigned int tf;
+    ccAnmCtrlColorLiner* liner; ccAnmCtrlColorLinerKey* key;
     switch (flag & 7) {
     case 1:
         fix = dataPtr;
+
         *((unsigned int*&)dataPtr)++ = val = readPtr->ReadU32();
         return fix;
     case 2: {
         ccAnmCtrlColorLiner inputHeader;
         ccAnmCtrlColorLiner outputHeader;
 
+
+
+
+
+
+
+
+
         inputHeader.keyNum = readPtr->ReadU32();
         time = readPtr->ReadU32() << 8;
         val = readPtr->ReadU32();
         tf = time ? 1 : 0;
         liner = (ccAnmCtrlColorLiner*)ccMalloc((inputHeader.keyNum + tf + 1) * sizeof(ccAnmCtrlColorLinerKey) + sizeof(unsigned int));
+
+
+
+
         key = liner->keyTbl;
         outputHeader.keyNum = inputHeader.keyNum + tf;
         liner->keyTbl[0].time = 0;
         liner->keyTbl[0].val = val;
         key++;
+
         if (tf) {
             key->time = time;
             key->val = val;
@@ -128,9 +137,7 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         key->time = (frameMax << 8) - time;
         key->val = val;
         return liner;
-    }
-    }
-
+    } }
     return 0;
 }
 
@@ -213,42 +220,48 @@ void ccAnmCtrlFloat_Set(float& val, char*& work, unsigned int time, unsigned int
     }
 }
 
+#line 253
 // Keys become deltas in 24.8 frames, rest-padded at both ends
 void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
-    unsigned int i;
-    void* fix;
-    ccAnmCtrlFloatLiner* liner;
-    unsigned int time;
-    unsigned int tf;
-    float val;
-    ccAnmCtrlFloatLinerKey* key;
-
+    unsigned int i; void* fix; ccAnmCtrlFloatLiner* liner; unsigned int time;
+    unsigned int tf; float val; ccAnmCtrlFloatLinerKey* key;
     switch (flag & 7) {
     case 1:
         fix = dataPtr;
+
         *((float*&)dataPtr)++ = val = readPtr->ReadFloat();
         return fix;
     case 2: {
         ccAnmCtrlFloatLiner inputHeader;
-        inputHeader.keyNum = readPtr->ReadU32();
-        ccAnmCtrlFloatLiner outputHeader;
 
-        time = readPtr->ReadU32() << 8;
+
+
+
+
+
+
+
+
+        inputHeader.keyNum = readPtr->ReadU32();
+        ccAnmCtrlFloatLiner outputHeader; time = readPtr->ReadU32() << 8;
         val = readPtr->ReadFloat();
         tf = time ? 1 : 0;
         liner = (ccAnmCtrlFloatLiner*)ccMalloc((inputHeader.keyNum + tf + 1) * sizeof(ccAnmCtrlFloatLinerKey) + sizeof(unsigned int));
+
+
+
         key = liner->keyTbl;
         outputHeader.keyNum = inputHeader.keyNum + tf;
         liner->keyTbl[0].time = 0;
         liner->keyTbl[0].val = val;
         key++;
+
         if (tf) {
             key->time = time;
             key->val = 0.0f;
             key++;
         }
-
         for (i = 1; i < inputHeader.keyNum; i++) {
             time += key->time = (readPtr->ReadU32() << 8) - time;
             val += key->val = readPtr->ReadFloat() - val;
@@ -259,9 +272,7 @@ void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         key->time = (frameMax << 8) - time;
         key->val = 0.0f;
         return liner;
-    }
-    }
-
+    } }
     return 0;
 }
 
@@ -405,34 +416,43 @@ void ccAnmCtrlFVec3_Set(sceVu0FVECTOR* m1, char*& work, unsigned int time, unsig
     }
 }
 
+#line 462
 void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
-    unsigned int i;
-    void* fix;
-    ccAnmCtrlFVec3Liner* liner;
-    unsigned int time;
-    unsigned int tf;
-    ccAnmCtrlFVec3Fix value;
-    ccAnmCtrlFVec3LinerKey* key;
-
+    unsigned int i; void* fix; ccAnmCtrlFVec3Liner* liner;
+    unsigned int time; unsigned int tf;
+    ccAnmCtrlFVec3Fix value; ccAnmCtrlFVec3LinerKey* key;
     switch (flag & 7) {
     case 1:
         fix = dataPtr;
+
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
         return fix;
     case 2: {
         ccAnmCtrlFVec3Liner inputHeader;
-        inputHeader.keyNum = readPtr->ReadU32();
-        ccAnmCtrlFVec3Liner outputHeader;
 
-        time = readPtr->ReadU32() << 8;
+
+
+
+
+
+
+
+
+
+
+        inputHeader.keyNum = readPtr->ReadU32();
+        ccAnmCtrlFVec3Liner outputHeader; time = readPtr->ReadU32() << 8;
         value.x = readPtr->ReadFloat();
         value.y = readPtr->ReadFloat();
         value.z = readPtr->ReadFloat();
         tf = time ? 1 : 0;
         liner = (ccAnmCtrlFVec3Liner*)ccMalloc((inputHeader.keyNum + tf + 1) * sizeof(ccAnmCtrlFVec3LinerKey) + sizeof(unsigned int));
+
+
+
         key = liner->keyTbl;
         outputHeader.keyNum = inputHeader.keyNum + tf;
         liner->keyTbl[0].time = 0;
@@ -440,9 +460,12 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         liner->keyTbl[0].y = value.y;
         liner->keyTbl[0].z = value.z;
         key++;
+
         if (tf) {
             key->time = time;
             key->x = key->y = key->z = 0.0f;
+
+
             key++;
         }
 
@@ -457,10 +480,11 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         liner->keyNum = outputHeader.keyNum + (time < frameMax << 8 ? 1 : 0);
         key->time = (frameMax << 8) - time;
         key->x = key->y = key->z = 0.0f;
-        return liner;
-    }
-    }
 
+
+
+        return liner;
+    } }
     return 0;
 }
 
@@ -568,34 +592,43 @@ static inline float AngleRad(float deg)
     return 9.58738e-05f * t;
 }
 
+#line 653
 // Keys store the axis-angle step to the next key
 void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
-    unsigned int i;
-    unsigned int keyNum;
-    void* fix;
-    unsigned int t0;
-    unsigned int t1;
-    unsigned int tf;
-    ccAnmCtrlRotLiner* liner;
-    sceVu0FVECTOR rot;
-    sceVu0FMATRIX m0;
-    sceVu0FMATRIX m1;
-    sceVu0FMATRIX md;
-    sceVu0FVECTOR a;
-
+    unsigned int i; unsigned int keyNum; void* fix; unsigned int t0; unsigned int t1; unsigned int tf;
+    ccAnmCtrlRotLiner* liner; sceVu0FVECTOR rot; sceVu0FMATRIX m0; sceVu0FMATRIX m1; sceVu0FMATRIX md; sceVu0FVECTOR a;
     switch (flag & 7) {
     case 1:
         fix = dataPtr;
+
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
         return fix;
     case 2: {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         keyNum = readPtr->ReadU32() - 1;
         t1 = readPtr->ReadU32() << 8;
         tf = t1 ? 1 : 0;
         liner = (ccAnmCtrlRotLiner*)ccMalloc((keyNum + tf + 1) * sizeof(ccAnmCtrlRotLinerKey) + sizeof(ccAnmCtrlRotLiner));
+
+
+
         if (tf) {
             liner->keyTbl[0].time = t1;
             liner->keyTbl[0].axis[0] = 0.0f;
@@ -608,26 +641,33 @@ void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, uns
         rot[1] = AngleRad(readPtr->ReadFloat());
         rot[2] = AngleRad(readPtr->ReadFloat());
         rot[3] = 0.0f;
+
         sceVu0UnitMatrix(m0);
         sceVu0RotMatrix(m0, m0, rot);
         liner->keyNum = keyNum;
+
         sceVu0CopyMatrix(liner->mat, m0);
+
         for (i = tf; i < keyNum + tf; i++) {
             t0 = t1;
             t1 = readPtr->ReadU32() << 8;
             rot[0] = AngleRad(readPtr->ReadFloat());
             rot[1] = AngleRad(readPtr->ReadFloat());
             rot[2] = AngleRad(readPtr->ReadFloat());
+
             sceVu0UnitMatrix(m1);
             sceVu0RotMatrix(m1, m1, rot);
+
             sceVu0TransposeMatrix(md, m0);
             sceVu0MulMatrix(md, m1, md);
             m2a(a, md);
+
             liner->keyTbl[i].time = t1 - t0;
             liner->keyTbl[i].axis[0] = a[0];
             liner->keyTbl[i].axis[1] = a[1];
             liner->keyTbl[i].axis[2] = a[2];
             liner->keyTbl[i].axis[3] = a[3];
+
             sceVu0CopyMatrix(m0, m1);
         }
 
@@ -639,10 +679,7 @@ void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, uns
             liner->keyTbl[i].axis[2] = a[2];
             liner->keyTbl[i].axis[3] = a[3];
         }
-
         return liner;
-    }
-    }
-
+    } }
     return 0;
 }

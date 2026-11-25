@@ -296,6 +296,7 @@ void ccPad::Ctrl()
     }
 }
 
+#line 446
 void ccPad::SetActuater(int act0, int act1, int time)
 {
     int num;
@@ -303,34 +304,63 @@ void ccPad::SetActuater(int act0, int act1, int time)
     int j;
 
     if (actuaterSw) {
+
+
+
+
+
         time = (time * 3 + 25) / 50;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (connect == 0x40 && actFlag) {
+
+
             num = actCtrlNum;
+
+
+
+
             for (i = num; i > 0; i--) {
                 if (actCtrl[i].time <= time) {
                     for (j = i; j < num; j++) {
                         actCtrl[j] = actCtrl[j + 1];
                     }
-
                     num--;
-                }
-                else {
+                } else {
                     actCtrl[i].time = actCtrl[i].time - time;
                 }
             }
 
             if (num < 3) {
+
                 actCtrl[num].issue = 1;
                 num++;
+
+
                 actCtrl[num].time = time;
                 actCtrl[num].act0 = act0;
                 actCtrl[num].act1 = act1;
                 actCtrl[num].issue = 1;
                 actCtrlNum = num;
             }
-        }
-    }
+        } }
 }
+#line 349
 
 void ccPad::Read()
 {

@@ -177,12 +177,12 @@ static ccEntryObj* setMerchant(int npcId)
     return g_entCtrl->entryObject(&ep);
 }
 
+#line 239
 ccEntryObj* ccSetMerchant(int flag)
-{
-    ccEntryObj* e;
-
+{ ccEntryObj* e;
     e = 0;
     if (game->area == 0 && flag == 0) {
+
         switch (game->town) {
         case 0:
             setMerchant(0);
@@ -224,8 +224,7 @@ ccEntryObj* ccSetMerchant(int flag)
             e = setMerchant(28);
             break;
         }
-    }
-    else {
+    } else {
         switch (flag) {
         case 0x1D:
             e = setMerchant(0x1D);
@@ -235,7 +234,6 @@ ccEntryObj* ccSetMerchant(int flag)
             break;
         }
     }
-
     return e;
 }
 

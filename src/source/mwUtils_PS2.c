@@ -11,39 +11,112 @@ void mwInit(void)
     __initialize_cpp_rts(__static_init, __static_init_end, __exception_table_start__, __exception_table_end__);
 }
 
+#line 227
 // Returns bytes read; -1 error, 0 empty or unreadable
 int mwBload(char* pFilePath, void* pAddress)
 {
-    int rfd;
-    void* pBuffer;
-    int size;
-    int size2;
-    unsigned char argp[16];
-
+    int rfd; void* pBuffer;
+    int size; int size2; unsigned char argp[16];
     size = 0;
+
+
+
+
+
+
     rfd = sceOpen(pFilePath, SCE_RDONLY);
+
     if (rfd >= 0) {
+
         size = sceLseek(rfd, 0, SCE_SEEK_END);
         sceLseek(rfd, 0, SCE_SEEK_SET);
     }
 
     if (size > 0) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         size2 = size;
+
+
+
         *(unsigned char*)argp = 0x10;
         sceDevctl("cdrom0:", 0x4382, argp, 1, 0, 0);
         pBuffer = pAddress;
         size = sceRead(rfd, pBuffer, size);
         if (size >= 0 && size != size2) {
+
             size = -1;
         }
     }
 
+
+
     if (rfd >= 0) {
+
         sceClose(rfd);
     }
 
     return size;
 }
+#line 188
 
 typedef struct {
     /* 0x00 */ unsigned char identifier[3];

@@ -10654,6 +10654,7 @@ void DUNGEON::DrawWater()
 
 }
 
+#line 6999
 void DUNGEON::DrawBG(int here)
 {
     static float v = 0.0f;
@@ -10664,11 +10665,14 @@ void DUNGEON::DrawBG(int here)
     static sceVu0FVECTOR rot3 = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR scale;
     ccMaterial* mat;
-
     if (type == 8 || type == 9) {
+
         BGPos[0] = pos[level][here][0];
         BGPos[1] = pos[level][here][1];
         BGPos[2] = 0.0f;
+
+
+
         if (type == 8) {
             switch (worldman->GetBG()) {
             case 0:
@@ -10684,12 +10688,10 @@ void DUNGEON::DrawBG(int here)
                 mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sfp7bac4", 0);
                 break;
             }
-
             mat->v = Ftoi12(v) - mat->chunk->cropV;
             v += 0.003f;
             if (!(v <= 1.0f)) v -= 1.0f;
         }
-
         if (type == 9) {
             switch (worldman->GetBG()) {
             case 0:
@@ -10705,7 +10707,6 @@ void DUNGEON::DrawBG(int here)
                 mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sfp9dat4_3", 0);
                 break;
             }
-
             mat->v = Ftoi12(v) - mat->chunk->cropV;
             v += 0.003f;
             if (!(v <= 1.0f)) v -= 1.0f;
@@ -10726,22 +10727,26 @@ void DUNGEON::DrawBG(int here)
         ccLayer::active = worldman->bgLayer[0];
         BG[0]->SetMatrix_PosRotZYXScale(BGPos, rot, scale);
         BG[0]->Draw();
+
         ccLayer::active = worldman->bgLayer[1];
         BG[1]->SetMatrix_PosRotZYXScale(BGPos, rot, scale);
         BG[1]->Draw();
+
         ccLayer::active = worldman->bgLayer[2];
         BG[2]->SetMatrix_PosRotZYXScale(BGPos, rot2, scale);
         BG[2]->Draw();
+
         ccLayer::active = worldman->bgLayer[3];
         BG[3]->SetMatrix_PosRotZYXScale(BGPos, rot3, scale);
         BG[3]->Draw();
+
         if (type == 9) {
             ccLayer::active = worldman->bgLayer[4];
             BG[4]->SetMatrix_PosRotZYXScale(BGPos, rot2, scale);
             BG[4]->Draw();
-        }
-    }
+        } }
 }
+#line 7085
 
 static inline void MapBlockOf(int& bx, int& by, float y, float x)
 {

@@ -147,47 +147,70 @@ void kyviaCore::ResetData()
 }
 
 // Loads the level-kLv core and its five slaves
-#line 144
+#line 245
 void kyviaCore::CoreInit(signed short kLv)
 {
     kyviaGomora* slv;
     int i;
 
+
     SetCoreBaseParam(kLv, Myattribute);
+
     switch (kLv) {
     case 1:
+
         actAnmTbl = kyviaCoreAnmTbl;
+
         ccsc = ccStream::GetCCSAdrs("x01");
+
         DmgCount = maxHP;
+
         anm = new ccAnm;
         anm->SetAnm(ccsc, "ANM_ex0cnut0", 0);
         ChangeAction(0, 0, 4);
         break;
     case 2:
+
+
         actAnmTbl = kyviaCoreAnmTbl;
+
         ccsc = ccStream::GetCCSAdrs("x02");
+
         DmgCount = maxHP;
+
         anm = new ccAnm;
         anm->SetAnm(ccsc, "ANM_ex0cnut0", 0);
         ChangeAction(0, 0, 4);
         break;
     case 3:
+
+
         actAnmTbl = kyviaCoreAnmTbl;
+
         ccsc = ccStream::GetCCSAdrs("x03");
+
         DmgCount = maxHP;
+
         anm = new ccAnm;
         anm->SetAnm(ccsc, "ANM_ex0cnut0", 0);
         ChangeAction(0, 0, 4);
         break;
     case 4:
+
+
         actAnmTbl = kyviaCoreAnmTbl;
+
         ccsc = ccStream::GetCCSAdrs("x04");
+
         DmgCount = maxHP;
+
         anm = new ccAnm;
         anm->SetAnm(ccsc, "ANM_ex0cnut0", 0);
         ChangeAction(0, 0, 4);
         break;
     }
+
+
 
     slaveNum[0] = 5;
     slaveCtrl[0] = new kyviaGomora[5];
@@ -196,22 +219,30 @@ void kyviaCore::CoreInit(signed short kLv)
         slv->DammyBossCam = DammyBossCam;
         slv->GomoraInit(kLv);
         slv->SetMaster(this, i);
-        slv->state = 2;
-
-        // Retail quirk: tests the flag's address, not the flag
+        slv->state = 2; // Retail quirk: tests the flag's address, not the flag
         slv->LifeFlg = &GomoraFlg[i] != 0;
         slv++;
     }
+
+
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
+
+
+
+
+
     anmw = new ccAnm;
     anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+
+
     InitAfterImage(anm, 40);
 }
+#line 208
 
 // attribute picks one of the paired tables
 #line 366
@@ -795,34 +826,37 @@ void kyviaCore::ActionStart_K()
     }
 }
 
+#line 1063
 // Final form at DMY_marker01; converts every slave
 void kyviaCore::KyviaExModeOn()
 {
-    sceVu0FVECTOR OffSetPos;
-    sceVu0FVECTOR dummypos;
-    ccDummyPosChunk* dmy;
-    int i;
-    kyviaGomora* slv;
-    int sn;
-
+    sceVu0FVECTOR OffSetPos; sceVu0FVECTOR dummypos; ccDummyPosChunk* dmy; int i; kyviaGomora* slv; int sn;
     KyviaExFlg = 1;
     CoreState = 10;
+
     Alpha = 1.0f;
     OffDraw();
     ZERO_VECTOR(pos);
+
+
+
     ZERO_VECTOR(OffSetPos);
     ZERO_VECTOR(dummypos);
     OffSetPos[1] = -700.0f;
     OffSetPos[2] = 900.0f;
+
     dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
     sceVu0AddVector(dummypos, dummypos, OffSetPos);
     sceVu0CopyVector(pos, dummypos);
     ZERO_VECTOR(dirc);
     ChangeAction(0, 1, 4);
+
+
     GomoraKpos[0] = 190.0f;
     GomoraKpos[1] = -2154.0f;
     GomoraKpos[2] = 950.0f;
     GomoraKpos[3] = 1.0f;
+
     for (i = 0; i < 4; i++) {
         if (slaveNum[i]) {
             slv = (kyviaGomora*)slaveCtrl[i];
@@ -1713,34 +1747,35 @@ void kyviaCore::Slave()
     }
 }
 
+#line 2453
 int kyviaCore::EntrySlave(int sn, int on)
-{
-    int ret;
-    kyviaGomora* slv;
-    int i;
-
+{ int ret; kyviaGomora* slv; int i;
     ret = -1;
+
+
+
     slv = (kyviaGomora*)slaveCtrl[sn];
     for (i = 0; i < slaveNum[sn]; i++) {
         if (slv->CheckExit()) {
+
             if (!KyviaExFlg) {
                 slv->SetMasterPos(&pos);
             }
             else {
                 slv->SetMasterPos(&GomoraKpos);
             }
-
             slv->OffExit();
             slv->Order(on);
+
             ret = slv->CheckSlaveID();
             break;
         }
-
         slv++;
     }
 
     return ret;
 }
+#line 2476
 
 inline kyviaGomora* kyviaCore::GetGomoraTbl()
 {
@@ -1778,23 +1813,25 @@ void kyviaCore::StepAllGomoraList()
 // Returns how many slaves had not exited
 int kyviaCore::KillGomora()
 {
-    int DeadCou;
-    int i;
-    int voiceFlg;
-    kyviaGomora* slv;
-
+    int DeadCou; int i; int voiceFlg; kyviaGomora* slv;
     DeadCou = 0; voiceFlg = 1;
+
+
     GomoraCount = 0;
     Gomorahold = 0;
     GomoraMeter = 0;
+
     slv = (kyviaGomora*)slaveCtrl[0];
     for (i = 0; i < slaveNum[0]; i++) {
+
         if (!slv->CheckExit()) {
             if (slv->state != 2 && slv->state != 3) {
+
                 slv->HP = 0;
                 slv->ChangeAction(14, 2, 4);
                 slv->DeadVoiceFlg = 0;
                 if (voiceFlg) {
+
                     ccSeOn3DNote(0xC2, pos, 0x30);
                     voiceFlg = 0;
                 }
@@ -1802,12 +1839,12 @@ int kyviaCore::KillGomora()
 
             DeadCou++;
         }
-
         slv++;
     }
 
     return DeadCou;
 }
+#line 2544
 
 int kyviaCore::AtkGomora()
 {
@@ -1910,12 +1947,10 @@ void kyviaCore::EntryGomora()
 void kyviaCore::StartGomora()
 {
     kyviaGomora* slv;
-
     slv = (kyviaGomora*)slaveCtrl[0];
     if (slv[NowGomoraNum].GetAttribute() != 4) {
         slv[NowGomoraNum].Start();
-    }
-}
+    } }
 
 #line 2652
 int kyviaCore::CheckGomoraSkillAct(int ID)

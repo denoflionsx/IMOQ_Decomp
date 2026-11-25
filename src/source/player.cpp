@@ -2336,12 +2336,13 @@ void ccPlayer::GateHackingOut()
     }
 }
 
+#line 3636
 void ccPlayer::ResultOfConditions()
 {
     if (condition.sleep || condition.paralysis || condition.hold || condition.dead == 2 || condition.dead == 3)
         inactiveSW = 1;
-    else
-        inactiveSW = 0;
+    else inactiveSW = 0;
+
 }
 
 #line 3666

@@ -31,6 +31,7 @@ inline void sgenrand(ulong seed)
     mti = N;
 }
 
+#line 71
 static ulong genrand()
 {
     ulong y;
@@ -38,31 +39,31 @@ static ulong genrand()
     int kk;
 
     if (mti >= N) {
-        if (mti == N + 1) {
-            sgenrand(0x1100);
-        }
 
+
+
+        if (mti == N + 1) {
+
+            sgenrand(0x1100); }
         for (kk = 0; kk < N - M; kk++) {
             y = (mt[kk] & UPPER_MASK) | (mt[kk + 1] & LOWER_MASK);
             mt[kk] = mt[kk + M] ^ (y >> 1) ^ mag01[y & 0x1];
         }
-
         for (; kk < N - 1; kk++) {
             y = (mt[kk] & UPPER_MASK) | (mt[kk + 1] & LOWER_MASK);
             mt[kk] = mt[kk + (M - N)] ^ (y >> 1) ^ mag01[y & 0x1];
         }
-
         y = (mt[N - 1] & UPPER_MASK) | (mt[0] & LOWER_MASK);
         mt[N - 1] = mt[M - 1] ^ (y >> 1) ^ mag01[y & 0x1];
         mti = 0;
     }
-
     y = mt[mti++];
     y ^= y >> 11;
     y ^= (y << 7) & TEMPERING_MASK_B;
     y ^= (y << 15) & TEMPERING_MASK_C;
     y ^= y >> 18;
     return y;
+
 }
 
 #line 122
@@ -238,52 +239,63 @@ float ccGetDist3D(float* pos0, float* pos1)
     return dist;
 }
 
+#line 376
 signed short ccGetDircChg(short nd, short td, int param)
 {
-    slong d;
-    slong hd;
-    slong fd;
-    slong ld;
-    slong rd;
-
+    slong d; slong hd;
+    slong fd; slong ld; slong rd;
     if ((d = rd = td - nd) == 0) return 0;
-
     d &= 0xFFFF;
+
+
+
     d <<= 4;
     ld = d;
     fd = 0x100000;
+
+
+
+
+
+
+
+
+
+
+
+
     if (d > 0x80000) {
         d = fd - d;
         fd = 1;
-    }
-    else {
+    } else {
         fd = 0;
     }
-
     hd = d;
     switch (param & 0xF0000) {
     case 0:
+
+
         d /= param & 0xFFFF;
         if (d == 0) {
             d = 1;
-        }
-        break;
+        } break;
     case 1:
+
+
         if (d < 0x400) {
             d = 0;
-        }
-        else {
+        } else {
             d /= param & 0xFFFF;
             if (d == 0) {
                 d = 1;
-            }
-        }
+            } }
         break;
     case 2:
+
+
         if (d < 0x400) {
             d >>= 4;
-        }
-        else {
+        } else {
             d /= param & 0xFFFF;
             if (d == 0) {
                 d = 1;
@@ -292,9 +304,19 @@ signed short ccGetDircChg(short nd, short td, int param)
         break;
     }
 
+
+
+
+
+
+
+
     if (d > 0x6000) d = 0x6000;
 
+
+
     if (fd) d = -d;
+
 
     return d;
 }
@@ -330,6 +352,7 @@ void ccSetDirc(float* ndp, float td, int param)
     *ndp = DEG2RAD(deg0);
 }
 
+#line 499
 void ccSetRad(float* ndp, float td, float param)
 {
     float d;
@@ -345,68 +368,102 @@ void ccSetRad(float* ndp, float td, float param)
     ld = -3.1415927f;
     rd = 3.1415927f;
     nd = *ndp;
-    if (param > 1.0f) param = 1.0f;
 
+
+
+
+
+
+    if (param > 1.0f) param = 1.0f;
     if (param < -1.0f) param = -1.0f;
 
+
     if (param < 0.0f) {
+
+
+
+
+
+
+
+
+
+
+
         td += 3.1415927f;
         if (td > rd) td -= 6.2831855f;
-
         if (td < ld) td += 6.2831855f;
-
         param = -param;
+
         d = td - nd;
+
         if (d > hd) {
             d = fd - d;
             flg = 1;
         } else if (d < -hd) {
             d = fd + d;
             flg = 0;
-        }
-        else {
+        } else {
             flg = 0;
         }
-
         d *= param;
         if (flg) d = -d;
 
+
         td = nd + d;
         if (td > rd) td -= 6.2831855f;
-
         if (td < ld) td += 6.2831855f;
+
 
         param = 1.0f;
     }
 
-    if (nd < 0.0f) nd += 6.2831855f;
 
+
+    if (nd < 0.0f) nd += 6.2831855f;
     if (td < 0.0f) td += 6.2831855f;
 
+
+
+
+
+
     d = td - nd;
+
+
     if (d != 0.0f) {
+
+
         if (d > hd) {
+
             d = fd - d;
             flg = 1;
+
         } else if (d < -hd) {
+
             d = fd + d;
             flg = 0;
-        }
-        else {
+        } else {
             flg = 0;
         }
 
+
         d *= param;
+
+
+
         if (flg) d = -d;
 
-        nd = *ndp + d;
-        if (nd > rd) nd -= 6.2831855f;
 
+
+        nd = *ndp + d;
+
+
+        if (nd > rd) nd -= 6.2831855f;
         if (nd < ld) nd += 6.2831855f;
 
         *ndp = nd;
-    }
-}
+    } }
 
 #line 617
 void ccSetRadDisperse(float* nrp, float dsp)
@@ -420,18 +477,25 @@ void ccSetRadDisperse(float* nrp, float dsp)
     *nrp = nr;
 }
 
+#line 645
 void ccSetDist(float* ndp, float td, float param)
 {
     float nd;
     float d;
 
     nd = *ndp;
+
     if (d = td - *ndp) {
+
+
+
         d *= param;
+
+
+
         nd += d;
         *ndp = nd;
-    }
-}
+    } }
 
 #line 707
 float ccGetDircPL(float* pos)
@@ -465,6 +529,7 @@ float ccGetDircPL(float* pos)
 
 }
 
+#line 749
 int ccCheckCameraDeg(float* pos, short pdeg)
 {
     struct S {
@@ -476,27 +541,46 @@ int ccCheckCameraDeg(float* pos, short pdeg)
         signed short deg2;
         signed short degCam2;
         signed short cdeg;
-    };
-    int ret;
-    S* s;
-
+    }; int ret; S* s;
     s = (S*)ccSpadAlloc(sizeof(S));
+
     sceVu0CopyVector(s->pos, pos);
+
     sceVu0CopyVector(s->camPos, activeCamPtr->pos);
     sceVu0CopyVector(s->viewPos, activeCamPtr->view);
+
+
+
+
     ccTransPosW2P(s->camPos, s->camPos);
     ccTransPosW2P(s->viewPos, s->viewPos);
     ccTransPosW2P(s->pos, pos);
+
+
+
     s->deg = atan2f(s->pos[1] - s->camPos[1], s->pos[0] - s->camPos[0]);
+
+
+
     s->deg2 = RAD2DEG(s->deg);
+
+
     s->degCam = atan2f(s->viewPos[1] - s->camPos[1], s->viewPos[0] - s->camPos[0]);
+
+
     s->degCam2 = RAD2DEG(s->degCam);
+
+
     s->cdeg = pdeg + (s->deg2 - s->degCam2);
+
+
     if (s->cdeg > 0 && s->cdeg < pdeg * 2) ret = 1;
     else ret = 0;
 
+
     ccSys->spadAdrs = (upointer)s;
     return ret;
+
 }
 
 #line 806
@@ -515,16 +599,18 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
         float dist;
         float dist0;
         float dist1;
-    };
-    float trans;
+    }; float trans;
     S s0;
     S* s;
     signed short d;
-
     s = &s0;
+
     ccTransPosW2P(s->pos, pos);
     ccTransPosW2P(s->camPos, activeCamPtr->pos);
+
     s->dd = ccGetDist3D(s->pos, s->camPos);
+
+
     d = activeCamPtr->deg[1];
     s->dist0 = 0x2000 - d;
     s->dist0 /= 8192.0f;
@@ -539,26 +625,28 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
         near = 1;
         s->dist0 = 0.8f * s->dist;
         if (s->dd - s->dist0 <= 0.0f) {
-            return 0.0f;
-        }
 
+            return 0.0f; }
         trans = (s->dd - s->dist0) / (s->dist1 - s->dist0);
+
     } else if (farDist > 0.0f && s->dd > farDist) {
         near = 0;
         s->dist0 = s->dd - farDist;
         if (s->dist0 > farTrans) {
-            return 0.0f;
-        }
 
+            return 0.0f; }
         trans = (farTrans - s->dist0) / farTrans;
-    }
-    else {
+
+    } else {
         near = 0;
         trans = 1.0f;
     }
 
     return trans;
+
+
 }
+#line 865
 
 // MWCC emits out-of-line copies for the angle conversions used by other files.
 #ifdef __MWERKS__

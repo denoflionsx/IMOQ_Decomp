@@ -37,36 +37,42 @@ ccUprollStr::ccUprollStr()
     dispSw = 1;
 }
 
+#line 182
 void ccUprollStr::AddStr(const char* str, int fontColor, int fontType, float _sx, float _sy)
 {
-    ccUprollStrLine* oldl;
-    ccUprollStrLine* newl;
-    char* sp0;
-    char* spE;
-    int len;
-    int u;
-    int v;
-
+    ccUprollStrLine* oldl; ccUprollStrLine* newl; char* sp0;
+    char* spE; int len; int u; int v;
     oldl = &line[lineTop];
+
+
     lineTop = lineTop < 15 ? lineTop + 1 : 0;
     lineNum = lineNum < 16 ? lineNum + 1 : 16;
     newl = &line[lineTop];
+
+
     sp0 = newl->str;
     spE = newl->str + 15;
+
     for (; *str != 0 && sp0 < spE; sp0++, str++) {
         *sp0 = *str;
     }
-
     *sp0 = 0;
     len = sp0 - newl->str;
+
+
     newl->alphaCnt = 24;
     newl->alpha = 0x80;
     newl->color = fontColor;
     newl->ftype = fontType;
+
     font->SetType(fontType & 0xF);
+
     u = font->su; v = font->sv;
+
+
     u = (int)(_sx * (u << 4));
     v = (int)(_sy * (v << 4));
+
     newl->lx = -(len * u) / 2;
     newl->ly = 0;
     newl->sx = _sx;
@@ -75,40 +81,45 @@ void ccUprollStr::AddStr(const char* str, int fontColor, int fontType, float _sx
         oldl->addly = v + 16 - oldl->ly;
     }
 
+
+
     newl->addly = 0x120;
+
 }
+#line 202
 
+#line 234
 void ccUprollStr::Draw()
-{
-    int lnum;
-    ccUprollStrLine* now;
-    int lx;
-    int ly;
-    int i;
-    float sx;
-    float sy;
-
+{ int lnum; ccUprollStrLine* now; int lx; int ly; int i; float sx; float sy;
     lnum = lineNum;
     if (dispSw && lnum) {
         now = &line[lineTop];
+
+
         lx = x << 4;
         ly = y << 4;
         for (i = 0; i < lnum; i++) {
+
             font->SetType(now->ftype & 0xF);
             font->Scale(sx = now->sx, now->sy);
             font->ctrl |= 0x10;
             font->SetColor(now->color);
+
             sy = font->sy;
             font->SetPos((lx + now->lx) >> 4, ((ly -= now->ly) >> 4) - (int)sy);
             font->SetAlpha(now->alpha);
             font->MakePacketStr(now->str, 0);
+
+
             if (--now < line) {
                 now = &line[15];
             }
         }
     }
 }
+#line 233
 
+#line 258
 void ccUprollStr::Ctrl()
 {
     int lnum;
@@ -122,21 +133,30 @@ void ccUprollStr::Ctrl()
     lnum = lineNum;
     if (lnum) {
         now = &line[lineTop];
+
         ly = 0;
         displine = 0;
+
+
+
+
+
+
         for (i = 0; i < lnum; i++) {
+
             yd = now->addly;
             if (yd) {
                 yd >>= 2;
                 if (yd == 0) {
                     yd = 1;
                 }
-
                 now->ly += yd;
                 now->addly -= yd;
             }
-
             ly += now->ly;
+
+
+
             now->alphaCnt--;
             if (now->alphaCnt < -8) {
                 alpha = 0;
@@ -144,35 +164,36 @@ void ccUprollStr::Ctrl()
             else if (now->alphaCnt < 0) {
                 alpha = ((now->alphaCnt + 8) * 128) / 8;
                 displine = i + 1;
-            }
-            else {
+            } else {
                 alpha = 0x80;
                 displine = i + 1;
             }
 
+
             if (ly > 0xA00) {
                 break;
             }
-
             if (ly > 0x500) {
                 alpha -= ((ly - 0x500) * 8) / 80;
                 if (alpha < 0) {
                     alpha = 0;
-                }
-                else {
+                } else {
                     displine = i + 1;
                 }
             }
-
             now->alpha = alpha;
+
+
             if (--now < line) {
                 now = &line[15];
             }
         }
 
+
         lineNum = displine;
     }
 }
+#line 298
 
 ccList2 ccDamUprStr::root;
 
@@ -198,28 +219,19 @@ static inline ccDamUprStr* DamUprOf(ccList2* l)
     return (ccDamUprStr*)l;
 }
 
+#line 400
 void ccDamUprStr::CtrlAll()
 {
-    ccList2* nowl;
-    ccList2* nextl;
-    ccDamUprStr* damupr;
-    sceVu0FVECTOR vec;
-    sceVu0FVECTOR vec2;
-    sceVu0IVECTOR ivec;
-    unsigned int chtype;
-    int f;
-    int tpc;
-    int meterOfsY;
-    int n;
-    int n1;
-
+    ccList2* nowl; ccList2* nextl; ccDamUprStr* damupr;
+    sceVu0FVECTOR vec; sceVu0FVECTOR vec2; sceVu0IVECTOR ivec; unsigned int chtype;
+    int f; int tpc; int meterOfsY; int n; int n1;
     for (nowl = root.next; nowl != &root; nowl = nextl) {
+
         nextl = nowl->next;
         damupr = DamUprOf(nowl);
-        if (!damupr->ch) {
-            continue;
-        }
 
+
+        if (!damupr->ch) { continue; }
         if (ccCheckTarget(damupr->ch) == 0) {
             if (damupr->uproll.lineNum == 0) {
                 delete damupr;
@@ -228,24 +240,41 @@ void ccDamUprStr::CtrlAll()
             }
         }
         else {
+
+
+
+
             chtype = damupr->ch->base->type;
+
+
             meterOfsY = 0;
+
             if (chtype & 2) {
+
+
+
+
+
                 if (checkCameraID() == 1 && checkCameraType() == 1) {
                     n = checkPartyMenberNum(damupr->ch->base->id);
+
+
                     n1 = ccConditionIconNum(damupr->ch) + 4;
+
                     damupr->uproll.SetPos(n * 170 + 60, 360 - (n1 / 5) * 32);
+
                     damupr->uproll.dispSw = 1;
                     goto ctrl;
                 }
-
                 sceVu0CopyVector(vec, damupr->ch->pos);
-            }
-            else {
+
+            } else {
                 sceVu0CopyVector(vec, damupr->ch->pos);
                 vec[2] += 0.9f * damupr->ch->base->height;
                 meterOfsY = 16;
             }
+
+
 
             f = 0;
             ZERO_VECTOR(vec2);
@@ -253,39 +282,40 @@ void ccDamUprStr::CtrlAll()
             tpc = ccCalcTagPosChar(damupr->ch, ivec, vec2, 1);
             if (tpc == 1) {
                 ccCalcTagPos(vec, ivec, FZeroVector);
+
                 if (ivec[0] < 26) {
                     ivec[0] = 26;
                 } else if (ivec[0] > 486) {
                     ivec[0] = 486;
                 }
-
                 if (ivec[1] < 90) {
                     ivec[1] = 90;
                 } else if (ivec[1] > 436) {
                     ivec[1] = 436;
                 }
-
                 damupr->uproll.SetPos(ivec[0], ivec[1] + meterOfsY);
                 f = 1;
             }
-
             damupr->uproll.dispSw = f != 0;
         }
     ctrl:
         damupr->uproll.Ctrl();
     }
 }
+#line 479
 
+#line 486
 void ccDamUprStr::DrawAll()
 {
-    ccList2* nowl;
-    ccDamUprStr* damupr;
-
+    ccList2* nowl; ccDamUprStr* damupr;
     for (nowl = root.next; nowl != &root; nowl = nowl->next) {
         damupr = DamUprOf(nowl);
+
+
         damupr->uproll.Draw();
     }
 }
+#line 490
 
 static inline ccDamUprStr* Search(ccChar* ch)
 {

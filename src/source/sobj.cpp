@@ -201,49 +201,66 @@ static inline void SetStaticDrawParam(ccDrawModelParam* p, float (*lw)[4], int p
     p->prim = prim;
 }
 
+#line 184
 void STATICMODEL::Draw()
 {
     struct S {
-        sceVu0FMATRIX local_world;
-        ccDrawModelParam param;
-    };
-    sceVu0FVECTOR lp;
-    sceVu0FVECTOR camPos;
-    float l;
-    S* s;
-
+        sceVu0FMATRIX local_world; ccDrawModelParam param;
+    }; sceVu0FVECTOR lp; sceVu0FVECTOR camPos;
+    float l; S* s;
     cameraGetPos(camPos, camID);
     sceVu0SubVector(lp, camPos, pos);
     l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
+
+
+
+
+
+
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
     sceVu0UnitMatrix(s->local_world);
     sceVu0TransMatrix(s->local_world, s->local_world, pos);
-    SetStaticDrawParam(&s->param, s->local_world, 0x2C);
-    model->Draw(&s->param);
-    ccSys->spadAdrs = (upointer)s;
-}
 
+
+    SetStaticDrawParam(&s->param, s->local_world, 0x2C);
+
+    model->Draw(&s->param);
+
+    ccSys->spadAdrs = (upointer)s;
+
+}
+#line 218
+
+#line 214
 void STATICMODEL::DrawWithOutFog()
 {
-    struct S {
-        sceVu0FMATRIX local_world;
-        ccDrawModelParam param;
-    };
-    sceVu0FVECTOR lp;
-    float l;
-    S* s;
-
+    struct S { sceVu0FMATRIX local_world; ccDrawModelParam param; }; sceVu0FVECTOR lp; float l; S* s;
     ccTransPosW2P(lp, pos);
+
     l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
+
     if (l < clip || clip == 0.0f) {
+
+
+
+
+
         s = (S*)ccSpadAlloc(sizeof(S));
+
         sceVu0UnitMatrix(s->local_world);
         sceVu0TransMatrix(s->local_world, s->local_world, pos);
+
+
         SetStaticDrawParam(&s->param, s->local_world, 0xC);
+
         model->Draw(&s->param);
+
         ccSys->spadAdrs = (upointer)s;
     }
 }
+#line 240
 
 void STATICMODEL::SetPos(float* p)
 {

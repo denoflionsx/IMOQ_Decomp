@@ -209,23 +209,46 @@ static void ccThBoss05Delete(void* bs)
     delete (ccBoss05*)bs;
 }
 
+#line 714
 void ccThBoss05(ccTscb* tscb)
 {
     ccBoss05* bs;
 
     tscb->name = "BOSS05";
+
+
+
     bs = new ccBoss05;
+
+
     SetDeleteFunc(tscb, ccThBoss05Delete, bs);
+
+
     tscb->param[1] = (spointer)bs;
     do {
+
+
         tscb->Breath(1);
         font->SetType(0);
+
         bs->Main();
+
     } while (!bs->CheckExit());
+
+
+
+
+
+
+
+
+
+
+
     tscb->param[0] = 1;
-    for (;;)
-        tscb->Breath(1);
+    for (;;) tscb->Breath(1);
 }
+#line 725
 
 ccBoss05::ccBoss05()
 {
@@ -794,31 +817,102 @@ void ccBoss05::Think()
 
 void ccBoss05::OnThinkNeutral()
 {
+
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
+
+
     ccSetDirc(&dirc[2], targetDirc, 0x100);
+
+
+
+
+
+
     if (m_stopTime > 0) {
         if (m_stopCounter++ <= m_stopTime) {
             return;
         }
-
         m_stopTime = 0;
     } else if (m_stopTime == -1) {
-        return;
-    }
+        return; }
     else if (m_stopTime == -2) {
+
         if (skillID) {
             return;
         }
-
         m_stopTime = 0;
     }
 
+
     targetChar = SelectTarget(0, 999999.0f);
     if (ccCheckTarget(targetChar)) {
+
+
         CalcTargetInfo();
+
+
+
+
         ChangeNextPattern();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 1907
@@ -855,26 +949,30 @@ inline void SetBrotherPos(ccBoss05Brother* br, float* posB)
     sceVu0CopyVector(br->m_posB, posB);
 }
 
+#line 1932
 // Brothers flank the boss; event camera frames the death
 void ccBoss05::OnThinkDead()
-{
-    sceVu0FVECTOR posB;
-    float d;
-    sceVu0FMATRIX mat;
-    sceVu0FVECTOR vp;
-    sceVu0FVECTOR offset;
-    sceVu0FVECTOR dirc;
-
+{ sceVu0FVECTOR posB; float d; sceVu0FMATRIX mat; sceVu0FVECTOR vp; sceVu0FVECTOR offset; sceVu0FVECTOR dirc;
     switch (actProccess) {
     case 0:
+
+
         OffBodyHit();
+
+
+
         m_brotherP->Order(14);
         m_brotherM->Order(14);
 
+
+
+
         d = centerDirc;
+
+
+
         d = d + 1.5707964f;
         if (d > 3.1415927f) d -= 6.2831855f;
-
         ClearVector(posB);
         posB[0] = 300.0f;
         sceVu0UnitMatrix(mat);
@@ -882,9 +980,9 @@ void ccBoss05::OnThinkDead()
         sceVu0RotMatrixZ(mat, mat, d);
         sceVu0ApplyMatrix(posB, mat, posB);
         SetBrotherPos(m_brotherP, posB);
+
         d = centerDirc - 1.5707964f;
         if (d < -3.1415927f) d += 6.2831855f;
-
         ClearVector(posB);
         posB[0] = 300.0f;
         sceVu0UnitMatrix(mat);
@@ -892,6 +990,10 @@ void ccBoss05::OnThinkDead()
         sceVu0RotMatrixZ(mat, mat, d);
         sceVu0ApplyMatrix(posB, mat, posB);
         SetBrotherPos(m_brotherM, posB);
+
+
+
+
         ClearVector(dirc);
         ClearVector(offset);
         sceVu0CopyVector(vp, pos);
@@ -900,65 +1002,99 @@ void ccBoss05::OnThinkDead()
         vp[2] += 500.0f;
         dirc[2] = centerDirc;
         MagicCamera(vp, dirc, offset);
+
         actProccess++;
         break;
     case 1:
         break;
     }
-}
 
+
+
+
+
+
+}
+#line 1991
+
+#line 1997
 // Runs sideways from the target; turns back at the edge
 void ccBoss05::OnThinkEscape()
-{
-    int cnt;
-    float d;
-    float md;
-
+{ int cnt; float d; float md;
     cnt = actCount++;
+
+
+
+
+
     if (!(cnt & 0x1F)) {
+
+
+
+
         d = fabs(targetDirc - centerDirc);
         if (d < 1.5707964f)
             md = targetDirc - 1.5707964f;
         else
             md = 1.5707964f + targetDirc;
-
         // The original corrects d, not md, above pi
         if (md > 3.1415927f) d -= 6.2831855f;
         else if (md < -3.1415927f) md += 6.2831855f;
-
         actDirc[2] = md;
     }
+
 
     if (!IsValidArea(posP)) {
         actDirc[2] = centerDirc;
     }
 
+
     ccSetDirc(&moveDirc, actDirc[2], 0x100);
+
+
+
+
+
     switch (actProccess) {
     case 0:
+
+
+
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
+
         if (!IsValidArea(posP)) {
             moveDirc = centerDirc;
         }
 
         moveSpd = 100.0f;
+
         actProccess++;
+
         break;
     case 1:
+
+
         if (cnt >= 60) {
+
+
+
+
+
             moveSpd = 30.0f;
         }
 
         if (cnt == 300) {
+
             ChangeNextPattern();
             break;
         }
+
 
         if (stop || condition.hold) {
             moveSpd = 0.0f;
@@ -966,6 +1102,7 @@ void ccBoss05::OnThinkEscape()
         break;
     }
 }
+#line 2051
 
 void ccBoss05::OnThinkDmg()
 {
@@ -978,6 +1115,7 @@ void ccBoss05::OnThinkDmg()
     SpdDown(0.0f, 5.0f);
 }
 
+#line 2090
 // Brothers fade out while the boss curses the target
 void ccBoss05::OnThinkKerse()
 {
@@ -986,55 +1124,80 @@ void ccBoss05::OnThinkKerse()
     sceVu0FVECTOR camPosP;
     sceVu0FVECTOR talkPosP;
 
+
+
     switch (actProccess) {
     case 0:
+
+
         targetChar = SelectTarget(11, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
+
         LockPlayer(1);
+
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
         m_transparency = 1.0f;
         SetTransparencyOf(this, 1.0f);
+
+
+
+
         m_brotherP->EraseCmndTarget();
         m_brotherM->EraseCmndTarget();
+
+
+
+
         CalcEffectCameraPos(targetPos, 1500.0f, camPos);
         camPos[2] = 50.0f;
+
         sceVu0CopyVector(camView, targetPos);
         camView[2] = 200.0f;
         changeCamera(3);
         cameraSetPos(camPos, 3);
         cameraSetView(camView, 3);
+
+
         CalcEffectCameraPos(targetPos, -500.0f, m_talkPos);
         ccTransPosW2P(talkPosP, m_talkPos);
         ccTransPosW2P(camPosP, camPos);
         ClearVector(m_talkDirc);
         m_talkDirc[2] = ccGetDirc(talkPosP, camPosP);
+
         actProccess++;
+
         break;
     case 1: {
         float t;
 
+
         t = m_transparency;
         SetTransparencyOf(m_brotherP, t);
         SetTransparencyOf(m_brotherM, t);
+
         t -= 0.06666667f;
         if (t < 0.0f) {
+
             m_brotherP->OffDraw();
             m_brotherM->OffDraw();
+
             m_transparency = 1.0f;
             actProccess++;
         }
         else {
             m_transparency = t;
         }
+
         break;
     }
     case 2:
+
         if (anm->frameNow == 75) {
             ccSeOn(0xEA);
         }
@@ -1042,20 +1205,28 @@ void ccBoss05::OnThinkKerse()
             ccSeOnNote(0xBF, 50);
             ccSeOn(0xBF);
         }
-        else if (anm->frameNow >= 80) {
-            float t;
-            sceVu0FVECTOR tpos;
 
+        else if (anm->frameNow >= 80) {
+            float t; sceVu0FVECTOR tpos;
             t = m_transparency;
             t -= 0.033333335f;
+
             if (t < 0.0f) {
                 t = 0.0f;
+
+
+
                 sceVu0CopyVector(tpos, targetPos);
+
+
                 m_effAdrs = ccGetBossEffAdrs(ccBossEffFinalPhotonFlashCreate(tpos));
+
+
                 actCount = 0;
                 actProccess++;
                 m_transparency = 0.0f;
             }
+
 
             SetTransparencyOf(this, t);
             m_transparency = t;
@@ -1064,13 +1235,27 @@ void ccBoss05::OnThinkKerse()
         anmStatus = anm->AnimateForward();
         anm->SetMatrix_PosRotZYX(m_talkPos, m_talkDirc);
         Draw();
+
+
         break;
     case 3:
+
         if (actCount++ == 15) {
+
+
             ccBossSkillDamage(m_brotherM, targetPos, 19);
         }
 
+
+
+
+
+
+
+
+
         if (!m_effAdrs->m_bEnabled) {
+
             m_brotherP->OnDraw();
             m_brotherM->OnDraw();
             actCount = 0;
@@ -1086,31 +1271,46 @@ void ccBoss05::OnThinkKerse()
             t = 1.0f;
             actProccess++;
         }
-
         m_transparency = t;
+
         SetTransparencyOf(m_brotherP, t);
         SetTransparencyOf(m_brotherM, t);
+
         break;
     }
     case 5:
+
         if (actCount++ == 15) {
+
             EndStageEffect(m_stageEff, 0x80000000, 15);
             actCount = 0;
             actProccess++;
         }
+
         break;
     case 6:
+
         if (actCount++ == 15) {
+
+
+
             m_brotherP->EntryCmndTarget();
             m_brotherM->EntryCmndTarget();
+
+
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+
+
             changeCamera(2);
+
+
             UnlockPlayer();
             OffDraw();
             ChangeAction(0, 3, 4);
         }
         break;
     }
+
 }
 
 #line 2287
@@ -1212,38 +1412,46 @@ void ccBoss05::OnThinkMagic()
     }
 }
 
+#line 2407
 void ccBoss05::OnThinkDataDrainAtk()
-{
-    int pn;
-
+{ int pn;
     switch (actProccess) {
     case 0:
+
+
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
         LockPlayer(0);
         m_brotherP->EraseCmndTarget(); m_brotherM->EraseCmndTarget();
+
         pn = ccPartyManager.CheckMemberID(targetChar->base->id);
         ccMenu->RequestStreamMenu(72, 1 << pn);
+
         actProccess++;
+
         break;
     case 1:
+
         if (ccMenu->CheckMenuType() == -1) {
+
             if (ccCheckTarget(targetChar)) {
                 targetChar->EntryAffect(this, 13, 0, 0, 0);
             }
-
             UnlockPlayer();
             m_brotherP->EntryCmndTarget(); m_brotherM->EntryCmndTarget();
+
             ChangeNextPattern();
         }
         break;
     }
+
 }
+#line 2417
 
 // Dashes to dashPos; the brothers leave afterimages
 void ccBoss05::OnThinkDashCenter()
@@ -1292,24 +1500,49 @@ void ccBoss05::OnThinkDashCenter()
     }
 }
 
+#line 2506
 void ccBoss05::OnThinkTornade()
-{
-    sceVu0FVECTOR vp;
-    sceVu0FVECTOR offset;
-    sceVu0FVECTOR d;
-
+{ sceVu0FVECTOR vp; sceVu0FVECTOR offset; sceVu0FVECTOR d;
     switch (actProccess) {
     case 0:
+
+
+
         targetChar = SelectTarget(3, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
+
+
+
+
         LockPlayer(1);
+
+
+
+
+
+
         m_brotherP->EraseCmndTarget();
         m_brotherM->EraseCmndTarget();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         ClearVector(d);
         ClearVector(offset);
         sceVu0CopyVector(vp, targetPos);
@@ -1317,11 +1550,18 @@ void ccBoss05::OnThinkTornade()
         d[2] = targetDirc;
         offset[0] = 1500.0f;
         MagicCamera(vp, d, offset);
+
+
         actCount = 0;
         actProccess++;
         break;
     }
+
+
+
+
 }
+#line 2495
 
 // A brother charges a random skill, fired when the start effect ends
 void ccBoss05::OnThinkSkill()
@@ -1412,93 +1652,126 @@ void ccBoss05::OnThinkSkill()
     }
 }
 
+#line 2681
 void ccBoss05::OnThinkTalk()
-{
-    int pn;
-
+{ int pn;
     switch (actProccess) {
     case 0:
+
+
         targetChar = SelectTarget(2, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
+
         pn = ccPartyManager.CheckMemberID(targetChar->base->id);
+
+
+
         ccMenu->RequestStreamMenu(71, 1 << pn);
+
+
         LockPlayer(0);
         m_brotherP->EraseCmndTarget(); m_brotherM->EraseCmndTarget();
+
         actProccess++;
+
         break;
     case 1:
+
         if (ccMenu->CheckMenuType() == -1) {
+
             ccBossSkillDamage(m_brotherM, targetChar, 20);
+
+
+
+
+
+
+
+
             scFadeDef->EntryFlash(15, 0x80E0FFFF);
             UnlockPlayer();
             m_brotherP->EntryCmndTarget(); m_brotherM->EntryCmndTarget();
+
             ChangeNextPattern();
         }
         break;
     }
+
 }
+#line 2615
 
 static inline void CopyBrotherDirc(float* destination, ccBoss05Brother* brother)
 {
     sceVu0CopyVector(destination, brother->m_dircB);
 }
 
+#line 2732
 void ccBoss05::OnThinkWave()
-{
-    int cnt;
-    sceVu0FVECTOR v;
-    sceVu0FVECTOR bpos0;
-    sceVu0FVECTOR bpos1;
-    sceVu0FVECTOR bdirc0;
-    sceVu0FVECTOR bdirc1;
-
+{ int cnt; sceVu0FVECTOR v; sceVu0FVECTOR bpos0; sceVu0FVECTOR bpos1; sceVu0FVECTOR bdirc0; sceVu0FVECTOR bdirc1;
     cnt = actCount++;
     {
+
         if (((ccBossParam*)personality)->PPcount > 0) {
             ((ccBossParam*)personality)->PPcount++;
-        }
-    }
-
+        } }
     switch (actProccess) {
     case 0:
+
+
         m_brotherP->EraseCmndTarget();
         m_brotherM->EraseCmndTarget();
+
         m_brotherP->OffBodyHit();
         m_brotherM->OffBodyHit();
+
         actProccess++;
+
         break;
     case 1:
-        if (cnt < 115) {
-            break;
-        }
 
+
+        if (cnt < 115) {
+            break; }
         if (checkCameraShakeRange(pos)) {
+
+
             v[0] = 15.0f;
             v[1] = 15.0f;
             v[2] = 15.0f;
             v[3] = 1.0f;
+
             if (bossCam) {
                 bossCam->QuakeCam(v);
             }
         }
 
         if (cnt == 115) {
+
+
             scFadeDef->EntryFlash(15, 0x80E0FFFF);
+
+
+
             sceVu0CopyVector(bpos0, m_brotherP->pos);
             sceVu0CopyVector(bpos1, m_brotherM->pos);
             CopyBrotherDirc(bdirc0, m_brotherP);
             CopyBrotherDirc(bdirc1, m_brotherM);
+
             ccBossEffWaveShockCreate(bpos0, dirc, 1.0f);
             ccBossEffWaveShockCreate(bpos1, dirc, 1.0f);
         }
         break;
     }
+
+
+
 }
+#line 2672
 
 // Charges the target; brothers face the same way
 #line 2819
@@ -1555,82 +1828,186 @@ void ccBoss05::OnThinkChase()
     }
 }
 
+#line 2890
 void ccBoss05::OnThinkEpitaph()
 {
+
     int count = actCount++;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
     ccSetDirc(&dirc[2], targetDirc, 0x100);
+
+
+
+
     if (m_stopTime > 0) {
         if (m_stopCounter++ <= m_stopTime) {
             return;
         }
-
         m_stopTime = 0;
     } else if (m_stopTime == -1) {
-        return;
-    }
+        return; }
     else if (m_stopTime == -2) {
+
+
+
         if (skillID) {
             return;
         }
-
         m_stopTime = 0;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     targetChar = SelectTarget(0, 999999.0f);
     if (ccCheckTarget(targetChar)) {
+
+
         CalcTargetInfo();
+
+
+
+
         ChangeNextPattern();
     }
-}
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+#line 2902
+
+#line 2975
 void ccBoss05::OnThinkEpitaphWave()
 {
-    int cnt;
-    sceVu0FVECTOR v;
-    sceVu0FVECTOR bpos0;
-    sceVu0FVECTOR bpos1;
-    sceVu0FVECTOR bdirc0;
-    sceVu0FVECTOR bdirc1;
-
+    int cnt; sceVu0FVECTOR v; sceVu0FVECTOR bpos0; sceVu0FVECTOR bpos1; sceVu0FVECTOR bdirc0; sceVu0FVECTOR bdirc1;
     cnt = actCount++;
+
     switch (actProccess) {
     case 0:
+
+
         m_brotherP->EraseCmndTarget();
         m_brotherM->EraseCmndTarget();
+
         m_brotherP->OffBodyHit();
         m_brotherM->OffBodyHit();
+
         actProccess++;
+
         break;
     case 1:
-        if (cnt < 115) {
-            break;
-        }
 
+        if (cnt < 115) {
+            break; }
         if (checkCameraShakeRange(pos)) {
+
+
             v[0] = 15.0f;
             v[1] = 15.0f;
             v[2] = 15.0f;
             v[3] = 1.0f;
+
             if (bossCam) {
                 bossCam->QuakeCam(v);
             }
         }
-
         if (cnt == 115) {
+
+
             scFadeDef->EntryFlash(15, 0x80E0FFFF);
+
+
+
             sceVu0CopyVector(bpos0, m_brotherP->pos);
             sceVu0CopyVector(bpos1, m_brotherM->pos);
             CopyBrotherDirc(bdirc0, m_brotherP);
             CopyBrotherDirc(bdirc1, m_brotherM);
+
             ccBossEffWaveShockCreate(bpos0, dirc, 1.0f);
             ccBossEffWaveShockCreate(bpos1, dirc, 1.0f);
         }
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+#line 2948
 
 // Runs both brothers, facing the boss
 #line 3072
@@ -1959,28 +2336,59 @@ void ccBoss05Brother::Init(ccBoss05* _master, float* offset, int id)
     t->transSpd = (t->transparency - 1.0f) / t->maxFrame;
 }
 
+#line 3597
 // Moves in boss-local space, then converts to world
 void ccBoss05Brother::Move()
 {
-    float spdB;
-    float moveDircB;
-    sceVu0FMATRIX mat;
-    ccBoss05* parent;
-    float spd;
-
+    float spdB; float moveDircB; sceVu0FMATRIX mat; ccBoss05* parent; float spd;
     spdB = m_moveSpdB;
     moveDircB = m_moveDircB;
+
     parent = (ccBoss05*)master;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (0.0f != spdB) {
+
         m_posB[0] += spdB * sinf(moveDircB);
         m_posB[1] -= spdB * cosf(moveDircB);
     }
-
     sceVu0UnitMatrix(mat);
     sceVu0TransMatrix(mat, mat, m_moveVectorB);
     sceVu0ApplyMatrix(m_posB, mat, m_posB);
+
+
     parent->TransPosB2W(pos, m_posB);
+
+
+
+
+
     ccTransPosW2P(posP, pos);
+
+
     if (moveSpd != 0.0f) {
         spd = moveSpd;
         posP[0] += spd * sinf(moveDirc);
@@ -1988,7 +2396,34 @@ void ccBoss05Brother::Move()
     }
 
     sceVu0AddVector(posP, posP, moveVector);
+
+
     ccTransPosP2W(pos, posP);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (m_bTransInvOffset) {
         sceVu0SubVector(pos, pos, m_invOffset);
         sceVu0SubVector(posP, posP, m_invOffset);
@@ -2039,15 +2474,14 @@ void ccBoss05Brother::Think()
     }
 }
 
+#line 3743
 // Circles the boss, one degree per frame
 void ccBoss05Brother::OnThinkNeutral()
 {
-    float centerDirc;
-    sceVu0FVECTOR vm;
-    ccBoss05* parent;
-    sceVu0FMATRIX mat;
-
+    float centerDirc; sceVu0FVECTOR vm;
+    ccBoss05* parent; sceVu0FMATRIX mat;
     parent = (ccBoss05*)master;
+
     moveSpd = 0.0f;
     if (stop || condition.hold) {
         m_sendMsgFlag[3] = 1; m_parent->SendMessage(this, 3);
@@ -2055,22 +2489,34 @@ void ccBoss05Brother::OnThinkNeutral()
     else {
         sceVu0CopyVector(vm, parent->posP);
         centerDirc = ccGetDirc(posP, vm);
+
         ccSetDirc(&dirc[2], centerDirc, 0x100);
+
+
+
+
+
+
+
+
+
+
+
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, 0.017453292f);
         sceVu0ApplyMatrix(m_posB, mat, m_posB);
         m_posB[3] = 1.0f;
     }
 }
+#line 3767
 
+#line 3777
 void ccBoss05Brother::OnThinkEpitaph()
 {
-    float centerDirc;
-    sceVu0FVECTOR vm;
-    ccBoss05* parent;
-    sceVu0FMATRIX mat;
-
+    float centerDirc; sceVu0FVECTOR vm;
+    ccBoss05* parent; sceVu0FMATRIX mat;
     parent = (ccBoss05*)master;
+
     moveSpd = 0.0f;
     sceVu0CopyVector(vm, parent->posP);
     centerDirc = ccGetDirc(posP, vm);
@@ -2079,12 +2525,24 @@ void ccBoss05Brother::OnThinkEpitaph()
         m_sendMsgFlag[3] = 1; m_parent->SendMessage(this, 3);
     }
     else {
+
+
+
+
+
+
+
+
+
+
+
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, 0.017453292f);
         sceVu0ApplyMatrix(m_posB, mat, m_posB);
         m_posB[3] = 1.0f;
     }
 }
+#line 3790
 
 // Moves out, circles half a turn, casts the wave, returns
 void ccBoss05Brother::OnThinkEpitaphWave()

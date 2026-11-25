@@ -137,50 +137,58 @@ inline void ccResetViewFrameAll()
     }
 }
 
+#line 136
 static void DmacVIF1()
-{
-    unsigned int dStat;
-    unsigned int d1chcr;
-    unsigned int id;
-    unsigned int irq;
-    unsigned int asp;
-    ccDmaFuncTag* ft;
-
+{ unsigned int dStat; unsigned int d1chcr; unsigned int id; unsigned int irq; unsigned int asp; ccDmaFuncTag* ft;
     dStat = *D_STAT;
+
     if (dStat & 0x4000) {
         goto ret;
     }
+
+
 
     if (dStat & 0x2000) {
         goto ret;
     }
 
+
+
     if (dStat & 0x8000) {
         goto ret;
     }
+
+
 
     d1chcr = *D1_CHCR;
     id = (d1chcr >> 24) & 0x70;
     irq = (d1chcr >> 31) & 1;
     asp = (d1chcr >> 4) & 3;
+
     if (irq == 1) {
         return;
     }
+
+
 
     if (id == 0x50 && asp == 2) {
         return;
     }
 
+
+
     if (id == 0x60 && asp == 0) {
         return;
     }
 
-    if (id != 0x70 && id != 0) {
-        return;
-    }
 
+
+    if (id != 0x70 && id != 0) {
+        return; }
     ft = (ccDmaFuncTag*)(*D1_MADR - 0x10);
+
     if (ft->dmaTag.next == 0) {
+
         ccSys->vif1Pcount = *T0_COUNT;
         iDisableDmac(1);
         dma1trans = 0;
@@ -188,19 +196,34 @@ static void DmacVIF1()
         return;
     }
 
+
+
     if (ft->dmaTag2.p[0]) {
         ((void (*)(void*))ft->dmaTag2.p[0])((void*)ft->dmaTag2.p[1]);
     }
 
+
     *D1_QWC = 0;
     *D1_MADR = 0;
     *D1_TADR = DmaAddr(ft->dmaTag2.next);
+
     iFlushCache(0);
     *D1_CHCR = 0x145;
+
+
+
+
+
+
     ExitHandler();
     return;
 ret:
     return;
+
+
+
+
+
 }
 
 #line 253
@@ -233,39 +256,57 @@ static inline void InitDLSortBuff()
     ccDLSort::buffNow = ccDLSort::buffTop;
 }
 
+#line 892
 void InitCCSys()
 {
     unsigned int* data;
     int i;
 
+
+
+
+
     sceDevVif0Reset();
     sceDevVu0Reset();
     sceGsResetPath();
     sceDmaReset(1);
+
+
+
+
+
+
+
+
+
     sceSifInitRpc(0);
     sceSifInitIopHeap();
     sceSdRemoteInit();
+
+
     data = (unsigned int*)ccMalloc(0x40000);
     for (i = 0; i < 0x10000; i++) {
         data[i] = 0;
-    }
-
-    {
-        int i;
-        sceGsLoadImage gs_limage;
-
+    } { int i; sceGsLoadImage gs_limage;
         for (i = 0; i < 0x100000; i += 0x10000) {
+
             sceGsSetDefLoadImage(&gs_limage, i / 64, 4, 0, 0, 0, 256, 256);
             FlushCache(0);
             sceGsExecLoadImage(&gs_limage, (u_long128*)data);
             sceGsSyncPath(0, 0);
-        }
-    }
-
+        } }
     ccFree(data);
+
+
+
     ccAddDmacHandlers(); ccAddIntcHandlers();
+
+
     ccSys = new ccSystem;
     ccSys->Init();
+
+
+
     *T0_MODE = 0x83;
     *T0_COUNT = 0;
     ccSys->vif1Pcount = 0;
@@ -275,17 +316,54 @@ void InitCCSys()
     dma0 = sceDmaGetChan(0);
     dma0->chcr.TTE = 1;
     sceDmaSend(dma0, &mcVu0_Top);
+
+
+
+
+
+
+
     ccSys->sysPacket = new ccDrawPacket(0x300000);
+
+
     sysLayer.Init(0, 0);
     ccLayer::active = &sysLayer;
     ccSys->debugLayer.Init(0x7FFE, 0);
+
     ccSys->stillLayer.Init(0x7FFF, ccSys->debugLayer.view);
     ccRefrashDL();
+
+
+
     InitDLSortBuff();
+
+
+
     fontInit();
+
+
+
+
+
+
+
+
+
+
+
+
     cc3d = new ccDrawEnv;
     ccDrawEnv::active = cc3d;
+
+
+
+
+
+
+
+
 }
+#line 335
 
 static short interMode;
 
@@ -876,20 +954,19 @@ inline void SetFreeTop(ccFrameBuffer* fb, int adrs)
     fb->page.adrs = adrs;
 }
 
+#line 1722
 void ccSystem::SetScreenModeMain()
 {
-    int hf;
-    unsigned short fh;
-    int adrs;
-    unsigned int* clearBuff;
-    int i;
-    int tailAdrs;
-    sceGsLoadImage gs_limage;
-
+    int hf; unsigned short fh; int adrs; unsigned int* clearBuff;
+    int i; int tailAdrs; sceGsLoadImage gs_limage;
     hf = changeScreen_hf;
+
+
     if (changeScreen_h <= 256) {
         hf = 0;
     }
+
+
 
     harfMode = hf;
     screenW = changeScreen_w;
@@ -901,53 +978,93 @@ void ccSystem::SetScreenModeMain()
         fh >>= 1;
     }
 
+
+
     screenAspect = 4.0f / 3.0f * screenH / screenW;
     ccFBTex buffer;
+
+
+
     buffer.size = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
     fbuffAdrs[0] = 0;
     fbuffAdrs[1] = adrs = buffer.size; // FAKEMATCH: retains the first framebuffer address in the cursor
     adrs = ccGetFramePageNum(fbuffType, screenW, fh);
     buffer.adrs = adrs * 64;
+
+
     buffer.size = zbuffSw ? ccGetFramePageNum(fbuffType, screenW, fh) * 32 : 0;
     zbuffAdrs = buffer.adrs;
     buffer.adrs += buffer.size;
+
+
     buffer.size = sbuffSw ? ccGetFramePageNum(sbuffType, screenW, fh) * 32 : 0;
     sbuffAdrs = buffer.adrs;
     buffer.adrs += buffer.size;
+
+
     buffEndAdrs = buffer.adrs;
     SetFreeTop(&frameBuffer, buffer.adrs);
+
+
+
+
+
+
+
+
+
+
     if (changeScreen_h <= 256) {
         sceGsResetGraph(0, interMode = 0, 2, 1);
     }
     else if (!hf) {
         sceGsResetGraph(0, interMode = 1, 2, 0);
-    }
-    else {
+    } else {
         sceGsResetGraph(0, interMode = 1, 2, 1);
     }
 
+
+
     sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw == 0 ? 0 : 3, zbuffType, 1);
+
     if (!hf) {
         db.disp[0].dispfb.FBP = fbuffAdrs[1] >> 5;
         db.draw1.frame1.FBP = fbuffAdrs[1] >> 5;
         db.draw0.zbuf1.ZBP = db.draw1.zbuf1.ZBP = zbuffAdrs >> 5;
     }
 
+
     zbuf_1 = (ulong)(zbuffAdrs >> 5) | ((ulong)fbuffType << 24);
+
+
+
+
     db.disp[0].pmode.ALP = 0;
     db.disp[1].pmode.ALP = 0;
     FlushCache(0);
     SwapDoubleBuffer(page);
     sceGsSyncPath(0, 0);
+
     FlushCache(0);
     SwapDoubleBuffer(page ^ 1);
     sceGsSyncPath(0, 0);
+
+
+
+
+
+
+
+
     clearBuff = (unsigned int*)ccMalloc(0x2000);
+
     for (i = 0; i < 0x800; i++) {
         clearBuff[i] = 0;
     }
 
+
     tailAdrs = zbuffAdrs * 64;
+
     for (adrs = 0; adrs < tailAdrs; adrs += 0x800) {
         sceGsSetDefLoadImage(&gs_limage, adrs / 64, 1, 0, 0, 0, 64, 32);
         FlushCache(0);
@@ -955,7 +1072,12 @@ void ccSystem::SetScreenModeMain()
         sceGsSyncPath(0, 0);
     }
 
+
     ccFree(clearBuff);
+
+
+
+
     if (!hf) {
         db.disp[0].pmode.EN1 = 1;
         db.disp[1].pmode.EN1 = 1;
@@ -967,13 +1089,36 @@ void ccSystem::SetScreenModeMain()
         fsaaInfo[1].display1.DY = fsaaInfo[1].display1.DY + 1;
     }
 
+
     gsDisplayDx = db.disp[0].display.DX;
     gsDisplayDy = db.disp[0].display.DY;
+
     SetDisplayOffset(gsDisplayDxOffs, gsDisplayDyOffs);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     sceGsSyncVCallback((int (*)(int))VSyncCallBack);
+
+
     ccResetViewFrameAll();
+
+
     changeScreen_hf = -1;
 }
+#line 1838
 
 // FAKEMATCH
 static void DroppedSpad0()

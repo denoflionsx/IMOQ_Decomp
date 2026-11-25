@@ -93,13 +93,11 @@ inline void SetShadowPacket(ccDrawEnv* e, ccShadowPacket* p)
     e->shadowPacket = p;
 }
 
+#line 88
 void TOBJ::Draw()
 {
     ccSubstSearchResult result;
-    ccCoord* coord;
-    sceVu0FVECTOR dogPos;
-    sceVu0FVECTOR dogRot;
-
+    ccCoord* coord; sceVu0FVECTOR dogPos; sceVu0FVECTOR dogRot;
     if (sleep) return;
 
     anm->AnimateForward();
@@ -110,21 +108,20 @@ void TOBJ::Draw()
 
     if (type == 0) {
         anm->SetLocalTp(0.8f);
-    }
-    else {
+    } else {
         anm->SetLocalTp(1.0f);
     }
 
     if (life > 100 && alpha < 1.0f) {
         alpha += 0.01f;
+
         if (type == 0 || type == 2) {
             if (alpha > 0.8f) alpha = 0.8f;
-        }
-        else {
+        } else {
             if (alpha > 1.0f) alpha = 1.0f;
         }
-
         anm->localtp = alpha;
+
         if (type == 4) {
             dog[0]->localtp = alpha;
             dog[1]->localtp = alpha;
@@ -134,52 +131,75 @@ void TOBJ::Draw()
     if (life < 100) {
         alpha -= 0.01f;
         if (alpha < 0.0f) alpha = 0.0f;
-
         anm->localtp = alpha;
+
         if (type == 4) {
             dog[0]->localtp = alpha;
             dog[1]->localtp = alpha;
         }
     }
 
+
     if (type != 3) {
+
+
+
+
+
+
+
+
+
+
+
         anm->SetMatrix_PosRotZYX(pos, rot);
         if (type == 4) {
+
+
+
+
+
             dogRot[0] = rot[0];
             dogRot[1] = 0.0f;
             dogRot[2] = rot[2];
+
             result.num = 0;
             anm->GetSubstAdrs("OBJ_dummy_rei0", &result);
             coord = (ccCoord*)result.tbl[0].adrs;
             coord->GetWorldPos(dogPos);
             dog[0]->SetMatrix_PosRotZYX(dogPos, dogRot);
+
             result.num = 0;
             anm->GetSubstAdrs("OBJ_dummy_rei1", &result);
             coord = (ccCoord*)result.tbl[0].adrs;
             coord->GetWorldPos(dogPos);
             dog[1]->SetMatrix_PosRotZYX(dogPos, dogRot);
         }
-    }
-    else {
+    } else {
         rot[0] = 1.0471976f;
         rot[1] = 0.0f;
         rot[2] = 0.0f;
         anm->SetMatrix_PosRotZYX(pos, rot);
     }
 
+
     if ((type == 0 || type == 2 || type == 4) && alpha != 0.0f) {
         tobjSeLoop(pos, alpha);
     }
-
     if (clip == 0) {
         ccDrawEnv::active->shadowLength = 3.0f * pos[2];
         (ccDrawEnv::active)->SetShadowAlpha(alpha);
+
+
+
         SetShadowPacket(ccDrawEnv::active, worldman->shadow2);
         anm->Draw();
+
         if (type == 4) {
             dog[0]->Draw();
             dog[1]->Draw();
         }
+
 
         SetShadowPacket(ccDrawEnv::active, worldman->shadow);
     }

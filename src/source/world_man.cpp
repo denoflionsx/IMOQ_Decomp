@@ -732,10 +732,12 @@ WORLD_MAN::WORLD_MAN()
 
 }
 
-#line 543
+#line 614
 void WORLD_MAN::Quit()
 {
     int i;
+
+
 
     for (i = 0; i < 10; i++) {
         delete bgLayer[i];
@@ -754,18 +756,20 @@ void WORLD_MAN::Quit()
     charLayer = 0;
     delete refLayer;
     refLayer = 0;
+
     if (shadow) {
         delete shadow;
         shadow = 0;
     }
-
     if (shadow2) {
         delete shadow2;
         shadow2 = 0;
     }
 
+
     switch (game->GetArea()) {
     case 0:
+
         if (roottown) {
             switch (roottown->townCode) {
             case 0:
@@ -822,7 +826,6 @@ void WORLD_MAN::Quit()
             DeleteEvent();
             eventmap = 0;
         }
-
         for (i = 0; i < 3; i++) {
             delete dungeon[i];
             dungeon[i] = 0;
@@ -830,10 +833,10 @@ void WORLD_MAN::Quit()
         break;
     case 2:
         if (world) { delete world; }
-
         world = 0;
         DeleteEvent();
         eventmap = 0;
+
         if (roottown) {
             switch (roottown->townCode) {
             case 0:
@@ -853,12 +856,13 @@ void WORLD_MAN::Quit()
                 break;
             }
         }
-
         roottown = 0;
+
         if (!game->CompDungeon()) {
             delete dungeon[game->GetDungeonPrev()];
             dungeon[game->GetDungeonPrev()] = 0;
         }
+
         break;
     default:
         if (roottown) {
@@ -880,7 +884,6 @@ void WORLD_MAN::Quit()
                 break;
             }
         }
-
         roottown = 0;
         delete world;
         world = 0;
@@ -892,26 +895,51 @@ void WORLD_MAN::Quit()
         }
         break;
     }
-}
 
+
+}
+#line 703
+
+#line 782
 void WORLD_MAN::Init()
 {
     int err;
 
     mirageFlag = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     warpFlag = 0;
+
     hackFlag = 2;
+
     prevFlag = 0;
+
     eventAreaNumber = 0;
+
     townMapMode = 0;
     fieldMapMode = 0;
     dungeonMapMode = 0;
+
     position[0] = 0.0f;
     position[1] = 0.0f;
     position[2] = 0.0f;
     position[3] = 0.0f;
+
     seed = ccSys->count;
     for (;;) {
+
         SimGenerateCode(
             word_a1[fieldrand(sizeof(word_a1) / sizeof(WORDPARAM))].ID,
             word_b1[fieldrand(sizeof(word_b1) / sizeof(WORDPARAM))].ID,
@@ -922,20 +950,21 @@ void WORLD_MAN::Init()
             seed++;
             continue;
         }
-
         if (fieldtype != 4) {
-            break;
-        }
-    }
-
+            break; } }
     if (game->GetField()) {
         eventAreaNumber = game->GetField();
         SetABC();
     }
-
     randcnt = 0;
+
     SetDungeonTypeFromField();
+
+
+
+
 }
+#line 746
 
 static inline EVENTAREA_INFO* FindEventAreaInfo(int field)
 {
@@ -962,11 +991,16 @@ int WORLD_MAN::IsProtectArea()
     return 1;
 }
 
+#line 929
 void WORLD_MAN::SetDungeonTypeFromField()
 {
     EVENTAREA_INFO* info;
 
     info = FindEventAreaInfo(eventAreaNumber);
+
+
+
+
     if (eventAreaNumber == 0) {
         switch (fieldtype) {
         case 0:
@@ -1028,55 +1062,39 @@ void WORLD_MAN::SetDungeonTypeFromField()
             switch (fieldtype) {
             case 0:
                 if (info->flag == 3 || saveData->crisis) dungeonType[0] = 6;
-                else {
-                    dungeonType[0] = 2;
-                }
-                break;
+                else { dungeonType[0] = 2;
+                } break;
             case 1:
                 if (info->flag == 3 || saveData->crisis) dungeonType[0] = 5;
-                else {
-                    dungeonType[0] = 1;
-                }
-                break;
+                else { dungeonType[0] = 1;
+                } break;
             case 9:
                 if (info->flag == 3 || saveData->crisis) dungeonType[0] = 6;
-                else {
-                    dungeonType[0] = 2;
-                }
-                break;
+                else { dungeonType[0] = 2;
+                } break;
             case 2:
             case 3:
             case 8:
                 if (info->flag == 3 || saveData->crisis) dungeonType[0] = 7;
-                else {
-                    dungeonType[0] = 3;
-                }
-                break;
+                else { dungeonType[0] = 3;
+                } break;
             case 4:
                 if (info->flag == 3 || saveData->crisis) dungeonType[0] = 9;
-                else {
-                    dungeonType[0] = 8;
+                else { dungeonType[0] = 8;
                 }
-
                 if (info->flag == 3 || saveData->crisis) dungeonType[1] = 6;
-                else {
-                    dungeonType[1] = 2;
-                }
-                break;
+                else { dungeonType[1] = 2;
+                } break;
             case 5:
             case 6:
                 if (info->flag == 3 || saveData->crisis) dungeonType[0] = 5;
-                else {
-                    dungeonType[0] = 1;
-                }
-                break;
+                else { dungeonType[0] = 1;
+                } break;
             case 7:
             case 10:
                 if (info->flag == 3 || saveData->crisis) dungeonType[0] = 4;
-                else {
-                    dungeonType[0] = 0;
-                }
-                break;
+                else { dungeonType[0] = 0;
+                } break;
             default:
                 dungeonType[0] = 4;
                 break;
@@ -1084,6 +1102,8 @@ void WORLD_MAN::SetDungeonTypeFromField()
             break;
         }
     }
+
+
 }
 
 #line 1043
@@ -2368,19 +2388,22 @@ void WORLD_MAN::Draw()
     }
 }
 
+#line 2571
 void WORLD_MAN::SetCenter(float x, float y)
 {
+
     centerPos[0] = x;
     centerPos[1] = y;
+
     switch (flag) {
     case 0:
         roottown->SetCenter(x, y);
         break;
     case 1:
         if (game->field == 0) { world->SetCenter(x, y); }
+
         else if (eventAreaFlag == 1) { eventmap->SetCenter(x, y); }
-        else {
-            world->SetCenter(x, y);
+        else { world->SetCenter(x, y);
         }
         break;
     case 2:
@@ -2388,20 +2411,24 @@ void WORLD_MAN::SetCenter(float x, float y)
         break;
     }
 }
+#line 2427
 
+#line 2595
 void WORLD_MAN::AddCenter(float x, float y)
 {
+
     centerPos[0] += x;
     centerPos[1] += y;
+
     switch (flag) {
     case 0:
         roottown->AddCenter(x, y);
         break;
     case 1:
         if (game->field == 0) { world->AddCenter(x, y); }
+
         else if (eventAreaFlag == 1) { eventmap->AddCenter(x, y); }
-        else {
-            world->AddCenter(x, y);
+        else { world->AddCenter(x, y);
         }
         break;
     case 2:
@@ -2749,17 +2776,19 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
     }
 }
 
+#line 2978
 void WORLD_MAN::SetStartPos(float* pos)
 {
+
     switch (flag) {
     case 1:
         if (game->field != 0) {
             if (eventAreaFlag == 1) sceVu0CopyVector(eventStartPos, pos);
-            else
-                sceVu0CopyVector(fieldStartPos, pos);
+            else sceVu0CopyVector(fieldStartPos, pos);
         } else sceVu0CopyVector(fieldStartPos, pos);
         break;
     }
+
 }
 
 #line 2994
@@ -3547,54 +3576,39 @@ int WORLD_MAN::GetWordParamID(char* str)
 
     return -1;
 }
+#line 3568
 int WORLD_MAN::GetFieldAttrb()
 {
     switch (wordparam->fieldType) {
-
     case 0:
     case 1:
     case 2:
     case 3:
-
         return 2;
-    case 4:
-        if (wordparam->weather > 5) {
+    case 4: if (wordparam->weather > 5) {
             return 4;
-        }
-        else {
-            return 3;
-        }
-    case 5:
+        } else { return 3;
+        } case 5:
     case 6:
         return 1;
     case 7:
         return 0;
-    case 8:
-        if (wordparam->weather > 5) {
+    case 8: if (wordparam->weather > 5) {
             return 4;
-
-        }
-        else {
-            return 5;
-        }
-
-
-    case 9:
+        } else { return 5;
+        } case 9:
         if (wordparam->weather < 4) { return 3; }
-
         return wordparam->weather < 6 ? 1 : 4;
 
     case 10:
         if (wordparam->weather < 4) { return 3; }
-
-
-
         return wordparam->weather < 6 ? 5 : 4;
     default:
-        return 2;
 
-    }
-}
+
+
+        return 2;
+    } }
 
 #line 3601
 int WORLD_MAN::GetFood()
@@ -3780,6 +3794,7 @@ void WORLD_MAN::SetEventData()
     }
 }
 
+#line 3779
 int WORLD_MAN::ShowMap()
 {
     EVENTAREA_INFO* info;
@@ -3790,16 +3805,19 @@ int WORLD_MAN::ShowMap()
             info = FindEventAreaInfo(eventAreaNumber);
             if (info->model == 1) { return 1; }
         }
-
         world->ShowMap();
         return 1;
     case 2:
+
         return dungeon[game->GetDungeon()]->ShowMap();
     default:
         return 1;
     }
-}
 
+}
+#line 3790
+
+#line 3800
 void WORLD_MAN::ChangeMapMode()
 {
     switch (flag) {
@@ -3816,6 +3834,7 @@ void WORLD_MAN::ChangeMapMode()
         if (dungeonMapMode == 2) { dungeonMapMode = 0; }
         break;
     }
+
 }
 
 #line 3822
@@ -3888,27 +3907,26 @@ EVENTAREA_INFO* ccGetEventAreaInfo(int num)
     return ret;
 }
 
+#line 3886
 int ccCheckEventAreaNum(int A, int B, int C)
 {
     WORDPARAM* wA;
     WORDPARAM* wB;
     WORDPARAM* wC;
-    int ret;
-    int i;
-
+    int ret; int i;
     wA = worldman->GetWordParamPtr(A);
     wB = worldman->GetWordParamPtr(B);
     wC = worldman->GetWordParamPtr(C);
+
+
     for (i = 0; i < eventAreaInfoNum; i++) {
         if (eventAreaInfo[i].wordA) {
             if (eventAreaInfo[i].server == game->GetServer() && strcmp(eventAreaInfo[i].wordA, wA->word) == 0
-                && strcmp(eventAreaInfo[i].wordB, wB->word) == 0 && strcmp(eventAreaInfo[i].wordC, wC->word) == 0) {
-                ret = eventAreaInfo[i].code;
+                && strcmp(eventAreaInfo[i].wordB, wB->word) == 0 && strcmp(eventAreaInfo[i].wordC, wC->word) == 0) { ret = eventAreaInfo[i].code;
                 return ret;
             }
         }
     }
-
     return 0;
 }
 

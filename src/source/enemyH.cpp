@@ -264,57 +264,76 @@ void ccEnemyH::think()
     defaultThink();
 }
 
+#line 613
 void ccEnemyH::action()
 {
+
+
     switch (actNum) {
     case 0:
+
         if (actCnt == 0) {
             anmNum = 6;
         }
         break;
     case 2:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 3:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 1:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 4:
+
         if (actCnt == 0) {
             anmNum = 7;
         }
         break;
     case 6:
+
+
+
+
         if (actCnt == 0) {
             atkCnt = 0;
-        }
-        else {
+
+
+        } else {
             atkCnt++;
             if (anmFlag) {
+
                 actionFlag = 1;
             }
         }
         break;
     case 7:
+
         if (actCnt == 0) {
+
             anmNum = (ccRand() & 1) + 8;
         }
-
         if (anmFlag) {
+
             actionFlag = 1;
         }
         break;
     case 8:
+
+
         if (actCnt == 0) {
             anmNum = 10;
+
             speed = 0.0f;
         }
         break;
@@ -322,14 +341,25 @@ void ccEnemyH::action()
         break;
     }
 
+
+
+
+
+
+
     moveEH();
+
+
+
+
     if (anmNum == 7) {
         moveFlag = 1;
-    }
-    else {
+    } else {
         moveFlag = 0;
     }
+
 }
+#line 676
 
 void ccEnemyH::moveEH()
 {
@@ -412,21 +442,43 @@ void ccEnemyH::exclusive()
     }
 }
 
+#line 807
 void ccEnemyH::exclEHK()
 {
-    ccEnemyBrParam* bp;
-    int i;
-
+    ccEnemyBrParam* bp; int i;
     if (dispSW) {
+
+
+
+
+
+
+
+
+
         for (i = 0; i < 2; i++) {
             br[i]->ctrlBreath();
         }
 
+
+
         if (targetFlag && actNum == 6 && atkNum == 4) {
+
+
+
+
             bp = ehkBrParam;
+
+
+
+
+
+
+
             br[actCnt & 1]->setBreath(bp, this);
         }
     }
+
 }
 
 #line 848

@@ -372,45 +372,75 @@ void FIELD::CalcVertexColor(float* ambient, ccDistantLight* light)
         }
 }
 
+#line 559
 void FIELD::InitQuad()
 {
-    int i;
-    int j;
+    int i; int j;
     sceVu0FVECTOR ln;
-    float x1;
-    float y1;
-    float z1;
-    float x2;
-    float y2;
-    float z2;
+    float x1; float y1;
+    float z1; float x2;
+    float y2; float z2;
     float x3;
     float y3;
     float z3;
-
     for (j = 0; j < 80; j++) {
         for (i = 0; i < 80; i++) {
             quad[i][j].pos[0][0] = 600.0f * i;
             quad[i][j].pos[0][1] = 600.0f * j;
             quad[i][j].pos[0][2] = GetHeight(i, j);
+
+
+
+
+
+
+
+
             quad[i][j].pos[1][0] = 600.0f * (i + 1);
             quad[i][j].pos[1][1] = 600.0f * j;
             quad[i][j].pos[1][2] = GetHeight(i + 1, j);
+
+
+
+
+
+
+
+
             quad[i][j].pos[2][0] = 600.0f * i;
             quad[i][j].pos[2][1] = 600.0f * (j + 1);
             quad[i][j].pos[2][2] = GetHeight(i, j + 1);
+
+
+
+
+
+
+
+
             quad[i][j].pos[3][0] = 600.0f * (i + 1);
             quad[i][j].pos[3][1] = 600.0f * (j + 1);
             quad[i][j].pos[3][2] = GetHeight(i + 1, j + 1);
 
+
+
+
+
+
+
+
             x1 = quad[i][j].pos[2][0];
             y1 = quad[i][j].pos[2][1];
             z1 = quad[i][j].pos[2][2];
+
             x2 = quad[i][j].pos[0][0];
             y2 = quad[i][j].pos[0][1];
             z2 = quad[i][j].pos[0][2];
+
             x3 = quad[i][j].pos[3][0];
             y3 = quad[i][j].pos[3][1];
             z3 = quad[i][j].pos[3][2];
+
             ln[0] = (y2 - y1) * (z3 - z2) - (z2 - z1) * (y3 - y2);
             ln[1] = (z2 - z1) * (x3 - x2) - (x2 - x1) * (z3 - z2);
             ln[2] = (x2 - x1) * (y3 - y2) - (y2 - y1) * (x3 - x2);
@@ -420,22 +450,30 @@ void FIELD::InitQuad()
             x1 = quad[i][j].pos[1][0];
             y1 = quad[i][j].pos[1][1];
             z1 = quad[i][j].pos[1][2];
+
             x2 = quad[i][j].pos[3][0];
             y2 = quad[i][j].pos[3][1];
             z2 = quad[i][j].pos[3][2];
+
             x3 = quad[i][j].pos[2][0];
             y3 = quad[i][j].pos[2][1];
             z3 = quad[i][j].pos[2][2];
+
             ln[0] = (y2 - y1) * (z3 - z2) - (z2 - z1) * (y3 - y2);
             ln[1] = (z2 - z1) * (x3 - x2) - (x2 - x1) * (z3 - z2);
             ln[2] = (x2 - x1) * (y3 - y2) - (y2 - y1) * (x3 - x2);
             ln[3] = 1.0f;
             sceVu0Normalize(quad[i][j].face[1], ln);
+
         }
     }
 
+
+
+
     CalcQuadVertexNormal();
 }
+#line 619
 
 // Clamps a lit color component to the 0 to 255 range
 static inline void ClampColor(float& c)

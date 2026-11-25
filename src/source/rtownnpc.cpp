@@ -353,18 +353,16 @@ static char merchanNum[5][5] = {
 
 static class ccRtownPC* rtpcPtr;
 
+#line 974
 ccChar* ccSetRtownPC(int npcId, int marker)
 {
-    ccEntryParam ep;
-    char markPos2[4];
-    char* posptr;
-    int i;
-    char markNum;
-    ccChar* ret;
-
+    ccEntryParam ep; char markPos2[4]; char* posptr; int i; char markNum; ccChar* ret;
     ccEntryParamClear(&ep);
+
+
     ep.type = 2;
     ep.id = npcId;
+
     ep.area = game->GetArea();
     switch (game->area) {
     case 0:
@@ -377,27 +375,35 @@ ccChar* ccSetRtownPC(int npcId, int marker)
         ep.areaNum = game->dungeon;
         break;
     }
-
     ep.floor = game->floor;
     ep.block = game->block;
     ep.entRoot = -1;
+
     ep.param[0] = marker;
+
+
     if (ep.param[0] >= 0) {
+
+
+
         posptr = markPosTbl[marker];
         posptr += game->town * 4;
         for (i = 0; i < 4; i++, posptr++) {
             markPos2[i] = *posptr;
         }
-
         markNum = markPos2[0];
         ccNaviGetLandmarkPos(ep.pos, markNum);
     }
 
+
+
+
     ret = g_entCtrl->entryObject(&ep);
+
+
     if (ret) {
         ccDeleteCmnd(ret);
     }
-
     return ret;
 }
 
@@ -430,6 +436,7 @@ static void ccDestRtpc(ccEntryObj* obj);
 static void rtpcCheckNote(ccAnmNote* note);
 static void rTownNPCInfluence(ccChar* p);
 
+#line 1044
 ccRtownPC::ccRtownPC(ccEntry* ent)
 {
     int i;
@@ -437,20 +444,32 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     ccEntryParam* lep;
     char* posptr;
     unsigned short deg;
-
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
+
+
+
     sceVu0CopyVector(pos, lep->pos);
     sceVu0CopyVector(dirc, lep->dirc);
     sceVu0CopyVector(oldPos, pos);
+
+
+
     npcNum = lep->param[0];
+
+
     SetBaseParam(ccGetNpcParam(lep->id));
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 35.0f;
     bodyHit.height = 120.0f;
     bodyHit.type = 2;
     bodyHit.mask2 = 0x40000001;
+
+
     ccsc = ent->ccsc;
+
     for (i = 0; i < 49; i++) {
         if (strcmp(ccsc->ccsName, rtpcCcsName[i]) == 0) {
             ccsType = i;
@@ -458,15 +477,30 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         }
     }
 
+
     anmTbl = rtpcAnmTbl[ccsType];
+
+
+
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+
+
+
+
+
     changeTEX(ent, clump);
+
+
     anm = new ccAnm;
+
+
     anm->ApplyClump(clump, ccsc);
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[2], 0), 0);
     SetNoteFunc(anm, rtpcCheckNote);
+
     weaponR = 0;
     weaponL = 0;
+
     if (ccsType < 32) {
         switch (ccsType) {
         case 2:
@@ -477,17 +511,20 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             strcat(weaponName, RtpcWeapon(lep->id));
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
+
             break;
         case 9:
         case 10:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
             ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
+
             strcpy(weaponName, "MDL_");
             strcat(weaponName, RtpcWeapon(lep->id));
             strcat(weaponName, "l");
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
+
             strcpy(weaponName, "MDL_");
             strcat(weaponName, RtpcWeapon(lep->id));
             strcat(weaponName, "r");
@@ -495,9 +532,11 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             objHandR->SetModel(weaponR);
             break;
         default:
+
             if (lep->id >= 128) {
                 weaponR = 0;
             }
+
             else if (strcmp(RtpcWeapon(lep->id), "") == 0) {
                 weaponR = 0;
             }
@@ -509,21 +548,23 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
                 strcat(weaponName, RtpcWeapon(lep->id));
                 weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
                 objHandR->SetModel(weaponR);
-            }
-            break;
+            } break;
         }
     } else if (ccsType < 41) {
+
         switch (ccsType) {
         case 39:
         case 40:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
             ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
+
             strcpy(weaponName, "MDL_");
             strcat(weaponName, TvpcWeapon(lep->id));
             strcat(weaponName, "l");
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
+
             strcpy(weaponName, "MDL_");
             strcat(weaponName, TvpcWeapon(lep->id));
             strcat(weaponName, "r");
@@ -540,7 +581,9 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             objHandR->SetModel(weaponR);
             break;
         }
+
     } else if (ccsType == 48) {
+
         objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
         objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
         ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
@@ -548,13 +591,17 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         strcat(weaponName, RtpcWeapon(lep->id));
         weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
         objHandR->SetModel(weaponR);
-    }
-    else {
+
+    } else {
         weaponR = 0;
         weaponL = 0;
     }
 
+
     affectFunc = rTownNPCInfluence;
+
+
+
     actNum = 3;
     actProcess = 0;
     bodyHitFlag = 0;
@@ -566,50 +613,82 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     chatCnt = 0;
     shopNum = -1;
     transrate = 1.0f;
+
     evActProcess = 0;
+
     if (npcNum >= 0) {
+
+
+
         posptr = markPosTbl[npcNum];
         posptr += game->town * 4;
         for (i = 0; i < 4; i++, posptr++) {
             markPos[i] = *posptr;
         }
-
         targetNum = markPos[1];
         targetNumOld = targetNum;
         targetNumStart = markPos[0];
         if (targetNum != -1) {
+
+
+
+
+
             thinkType = 0;
             actNum = 6;
+
         }
         else {
             actNum = 5;
+
+
             deg = npcNum << 14;
             pos[0] += 200.0f * sinf(DEG2RAD(deg));
             pos[1] -= 200.0f * cosf(DEG2RAD(deg));
             ccNaviGetLandmarkPos(nextPos, markPos[0]);
             thinkType = 1;
+
             chatGp.gpID = markPos[2];
             chatGp.gpNum = markPos[3];
             rtpcChatCnt[chatGp.gpID] = 0;
             if (chatGp.gpNum == 0) {
+
                 chatMesRandTbl = rtpcChatMes[ccRand() & 3];
                 talkFlagChatPC = 0;
             }
         }
-
         thinkMode = 0;
         dirc[2] = ccGetDirc(pos, nextPos);
     }
     else {
         thinkMode = 1;
+
+
         evActNum = 2;
     }
 
+
+
+
+
+
+
     rtpcPtr = this;
+
+
+
+
+
+
+
     deleteCmnd(1);
+
     destFunc = ccDestRtpc;
+
     sceVu0CopyVector(entParam.pos, pos);
+
 }
+#line 1241
 
 static inline ccMaterialChunk* TexMaterial(ccStream* s)
 {
@@ -677,23 +756,20 @@ static void ccDestRtpc(ccEntryObj* obj)
 }
 
 void ccRtownPC::move()
-{
-    float ds;
-    float deg;
-    float pcdist;
-    unsigned short deg0;
-    unsigned short deg1;
-    char* words;
-    sceVu0FVECTOR tp;
-
+{ float ds; float deg; float pcdist; unsigned short deg0; unsigned short deg1; char* words; sceVu0FVECTOR tp;
     ds = ccGetDist3D(pos, nextPos);
     deg = ccGetDirc(pos, nextPos);
+
+
+
     deg0 = RAD2DEG(dirc[2]);
     deg1 = RAD2DEG(deg);
     deg0 += ccGetDircChg(deg0, deg1, 0x40);
     dirc[2] = DEG2RAD(deg0);
     if ((unsigned short)(deg1 - deg0 + 0x1000) < 0x2000) {
+
         if (ds > 100.0f && posCnt < 61) {
+
             if (bodyHitFlag && !changeRouteFlag) {
                 if (bodyHitCnt < 40) {
                     deg -= 0.5f;
@@ -703,37 +779,55 @@ void ccRtownPC::move()
                     bodyHitCnt = 0;
                 }
             }
-
             pos[0] += walkSpd * sinf(deg);
             pos[1] -= walkSpd * cosf(deg);
             if (chatCnt == 0) {
                 if (plDist < 100.0f) {
+
                     words = rtpcChatTbl[ccRand() & 3];
                     if (!eventMng->puppetShow) ccChat->OpenChat(this, words);
-
                     chatCnt = 1;
                 }
-            }
-            else {
+            } else {
                 chatCnt++;
                 if (chatCnt > 60) chatCnt = 0;
             }
+
         }
+
+
+
+
         else if (posCnt > 60) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             changeRoute(0);
             posCnt = 0;
-        }
-        else {
+        } else {
             navi.landmark++;
+
             if (navi.step <= navi.landmark) {
+
                 actNum = 4;
                 actProcess = 0;
                 posCnt = 0;
                 if (targetNum == 44 && game->town == 0) {
                     actNum = 7;
                 }
-            }
-            else {
+
+            } else {
                 navi.GetDestination(nextPos);
                 posCnt = 0;
                 pos[0] += walkSpd * sinf(deg);
@@ -742,27 +836,62 @@ void ccRtownPC::move()
         }
     }
 
+
+
+
+
+
     ccTransPosW2M(tp, pos);
     pos[2] = ccLandHitCheck(tp, 0x20000002);
     hitAttribute = checkHitResultAttlibute();
+
+
     if (posCnt == 60) {
+
+
+
+
+
+
+
+
+
+
+
         pcdist = ccGetDist3D(pos, oldPos);
+
         if (pcdist > 100.0f) {
             posCnt = 0;
             changeRouteCnt = 0;
             changeRouteFlag = 0;
         }
         else {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             returnRoute();
             posCnt = 0;
             changeRouteFlag = 1;
         }
     }
 
+
     if (posCnt == 0) {
         sceVu0CopyVector(oldPos, pos);
     }
-
     posCnt++;
     navi.DispNaviRoute(1);
 }
@@ -854,31 +983,26 @@ unsigned char ccRtownPC::main()
     return 0;
 }
 
+#line 1594
 int ccRtownPC::normalMode()
 {
     float farDist = 4400.0f;
-    float ds;
-    sceVu0FVECTOR pos2;
-    char** chatTbl;
-
+    float ds; sceVu0FVECTOR pos2; char** chatTbl;
     switch (actNum) {
     case 0:
         if (eventMng->entryNpcNum < 10) {
-            float ds;
-
-            dist = ds = VecLength(posP);
+            float ds; dist = ds = VecLength(posP);
             if (ds < farDist) {
                 actNum = 1;
+
                 ccNaviGetLandmarkPos(pos, markPos[0]);
                 changeRoute(0);
             }
         }
-
         return 1;
     case 1:
         if (eventMng->entryNpcNum < 10) {
             ds = VecLength(posP);
-
             if (ds < farDist && ds > 4200.0f) {
                 if (dist >= ds) {
                     actNum = 3;
@@ -889,15 +1013,17 @@ int ccRtownPC::normalMode()
                     transrate = 1.0f;
                     break;
                 }
-
                 dist = ds;
                 return 1;
             }
         }
 
+
         actNum = 0;
         return 1;
     case 6:
+
+
         ccNaviGetLandmarkPos(pos2, targetNum);
         navi.RouteSearchByMap(pos, pos2);
         navi.landmark++;
@@ -910,6 +1036,7 @@ int ccRtownPC::normalMode()
     case 3:
         switch (actProcess) {
         case 0:
+
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[2], 0), 0);
             actProcess++;
             break;
@@ -924,13 +1051,12 @@ int ccRtownPC::normalMode()
                 return 1;
             }
             break;
-        }
-        }
-
+        } }
         move();
         break;
     case 2:
         if (actProcess == 0) {
+
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
             actProcess++;
         }
@@ -938,25 +1064,60 @@ int ccRtownPC::normalMode()
         ccSetDirc(&dirc[2], plDirc, 0x40);
         break;
     case 4:
+
         switch (actProcess) {
         case 0:
             if (!whatShop()) {
+
                 actProcess = 1;
                 actNum = 3;
                 actCnt = 0;
+
+
+
+
+
+
+
+
+
+
+
                 changeRoute(1);
+
             }
             else {
+
                 anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
                 actProcess++;
                 actCnt = 0;
             }
+
+
             break;
         case 1:
+
             ccSetDirc(&dirc[2], merchanDeg, 0x40);
             if (actCnt++ > 60) {
+
+
                 actCnt = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 changeRoute(1);
+
                 actProcess++;
             }
             break;
@@ -964,29 +1125,36 @@ int ccRtownPC::normalMode()
             if (actCnt++ > 30) {
                 actProcess = 0;
                 actNum = 3;
+
                 chatTbl = rtpcChatMesShop[shopNum];
                 Chat(chatTbl[ccRand() & 3], this);
             }
             break;
         }
+
         break;
     case 5:
+
         if (!talkFlagChatPC) {
+
             switch (actProcess) {
             case 0:
                 bodyHit.HitEnable();
                 eventMng->entryNpcNum++;
                 ccEntryCmnd(this);
+
                 anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
                 actProcess++;
                 actCnt = 0;
                 rtpcChatNum = 0;
                 break;
             case 1:
+
                 if (plDist < farDist) {
                     ccSetDirc(&dirc[2], ccGetDirc0(pos, nextPos), 0x40);
                     if (chatGp.gpNum == 0) {
                         rtpcChatCnt[chatGp.gpID]++;
+
                         if (rtpcChatCnt[chatGp.gpID] > 240) {
                             rtpcChatCnt[chatGp.gpID] = 0;
                             actCnt = 0;
@@ -998,28 +1166,50 @@ int ccRtownPC::normalMode()
                             }
                         }
                     }
-
                     if (rtpcChatNum % 3 == chatGp.gpNum) {
+
+
                         if (actCnt == 0) {
+
                             Chat(chatMesRandTbl[rtpcChatNum], this);
                             actCnt = 1;
                         }
-                    }
-                    else {
+
+                    } else {
                         actCnt = 0;
                     }
                 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 break;
             case 2:
                 if (eventMng->entryNpcNum < 10) {
                     ds = VecLength(posP);
-
                     if (ds < farDist && ds > 4200.0f) {
                         if (dist >= ds) {
                             actProcess = 0;
                             break;
                         }
-
                         dist = ds;
                         return 1;
                     }
@@ -1029,8 +1219,11 @@ int ccRtownPC::normalMode()
         }
         break;
     case 7:
+
+
         switch (actProcess) {
         case 0:
+
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
             actProcess++;
             break;
@@ -1040,6 +1233,7 @@ int ccRtownPC::normalMode()
             ccDeleteCmnd(this);
             effTransfer(this);
             actProcess++;
+
             break;
         case 2:
             transrate -= 0.02f;
@@ -1077,23 +1271,29 @@ int ccRtownPC::normalMode()
         break;
     }
 
+
     return 0;
 }
+#line 1817
 
+#line 1887
 int ccRtownPC::eventMode()
 {
     // Unused
-    float farDist = 4400.0f;
-    float ds;
-    float deg;
-    unsigned short deg0;
-    unsigned short deg1;
-    sceVu0FVECTOR lpos;
-    sceVu0FVECTOR tp;
-
+    float farDist = 4400.0f; float ds; float deg; unsigned short deg0; unsigned short deg1;
+    sceVu0FVECTOR lpos; sceVu0FVECTOR tp;
     deg0 = RAD2DEG(dirc[2]);
+
+
     switch (evActNum) {
     default:
+
+
+
+
+
+
+
         switch (evActProcess) {
         case 0:
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
@@ -1108,14 +1308,25 @@ int ccRtownPC::eventMode()
         break;
     case -2:
     case -1:
+
+
+
+
+
+
+
         switch (evActProcess) {
         case 0:
+
             if (evActNum == -2) {
+
+
+
+
                 anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[1], 0), 0);
                 evActProcess = 1;
                 walkSpd = 3.5f;
-            }
-            else {
+            } else {
                 anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[2], 0), 0);
                 walkSpd = 10.5f;
                 evActProcess = 1;
@@ -1130,6 +1341,8 @@ int ccRtownPC::eventMode()
             pos[0] += walkSpd * sinf(deg);
             pos[1] -= walkSpd * cosf(deg);
             if (ds <= 80.0f) {
+
+
                 anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
                 evActProcess = 2;
             }
@@ -1140,13 +1353,21 @@ int ccRtownPC::eventMode()
         break;
     case 4:
     case 5:
+
+
         switch (evActProcess) {
         case 0:
+
+
             transrate = 1.0f;
+
             bodyHit.HitDisable();
             eventMng->entryNpcNum--;
             ccDeleteCmnd(this);
+
+
             effTransfer(this);
+
             evActProcess++;
             actCnt = 0;
             break;
@@ -1157,14 +1378,46 @@ int ccRtownPC::eventMode()
             }
 
             if (actCnt++ > 140) {
-                if (evActNum == 5) return 1;
 
+                if (evActNum == 5) return 1;
                 evActProcess++;
             }
             break;
         }
         break;
     case 3:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         switch (evActProcess) {
         case 0:
             transrate = 0.0f;
@@ -1187,37 +1440,97 @@ int ccRtownPC::eventMode()
         }
         break;
     case 6:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (evActProcess == 0) {
             bodyHit.HitDisable();
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
             transrate = 0.0f;
         }
+
         break;
     case 7:
         transrate = 1.0f;
+
+
+
         evActNum = 2;
         bodyHit.HitEnable();
         break;
     case -3:
+
+
         switch (entParam.id) {
         case 139:
+
+
+
+
+
+
             switch (evActProcess) {
             case 0:
                 transrate = 1.0f;
+
+
                 anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[5], 0), 0);
                 evActProcess++;
                 break;
             case 1:
+
                 anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[6], 0), 0);
                 evActProcess++;
             case 2:
+
                 ccSeOn(79);
+
                 effAfterDrain(this, 0);
+
+
+
+
+
+
                 ccSeOn(60);
+
                 sceVu0CopyVector(lpos, pos);
                 effVirusCrystal(lpos);
+
                 effRemoveTrap(lpos, 103, 121);
+
+
+
+
+
+
+
                 evActProcess++;
+
                 break;
             case 3:
                 transrate -= 0.02f;
@@ -1233,11 +1546,19 @@ int ccRtownPC::eventMode()
         break;
     }
 
+
+
+
+
+
+
     ccTransPosW2M(tp, pos);
     pos[2] = ccLandHitCheck(tp, 0x20000002);
     hitAttribute = checkHitResultAttlibute();
+
     return 0;
 }
+#line 1976
 
 inline int WORLD_MAN::GetTownType()
 {
@@ -1296,6 +1617,7 @@ void ccRtownPC::changeRoute(int changetype)
 
 }
 
+#line 2225
 void ccRtownPC::returnRoute()
 {
     sceVu0FVECTOR pos2;
@@ -1303,37 +1625,42 @@ void ccRtownPC::returnRoute()
     int markNum;
 
     navi.finishFlag = 1;
-    ccNaviGetLandmarkPos(pos2, targetNumStart);
 
-    // Previous-waypoint lookup is unused
+    ccNaviGetLandmarkPos(pos2, targetNumStart); // Previous-waypoint lookup is unused
     step = navi.landmark;
     if (step < 2) {
-        step = 2;
-    }
-
+        step = 2; }
     markNum = navi.route[step - 2];
     targetNum = targetNumStart;
     targetNumStart = targetNumOld;
     targetNumOld = targetNum;
     pos[3] = 1.0f;
     navi.RouteSearchByMap(pos, pos2);
+
     navi.landmark++;
+
     navi.GetDestination(nextPos);
+
+
 }
+#line 2247
 
+#line 2253
 static void rtpcCheckNote(ccAnmNote* note)
-{
-    ccCharBaseParam* bp;
-
+{ ccCharBaseParam* bp;
     switch (note->event) {
     case 1:
     case 2:
+
         bp = rtpcPtr->GetBaseParam(); // FAKEMATCH: unused; keeps bp and the rtpcPtr load row
 
         ccSeSetParamPC(note->param, rtpcPtr, rtpcPtr->ccsType);
+
         ccEffPawSmoke(rtpcPtr, rtpcPtr->walkSpd);
         break;
     }
+
+
 }
 
 #line 2289
@@ -1367,32 +1694,31 @@ static void rTownNPCInfluence(ccChar* p)
     }
 }
 
+#line 2322
 void ccAddRtpcWeapon(int id)
 {
+
     if (id >= 30) {
         if (id <= 137 || id >= 159) {
             char* ccs;
 
-            if (id < 128) {
-                id -= 30;
+
+            if (id < 128) { id -= 30;
                 ccs = rtpcWeaponName[id];
             } else if (id <= 137) {
                 return;
             }
             else if (id >= 159 && id < 168) {
-                id -= 159;
-                ccs = tvpcWeaponName[id];
-            }
-            else {
+                id -= 159; ccs = tvpcWeaponName[id];
+            } else {
                 return;
             }
-
             if (*ccs) {
                 ccAddFileListName(7, ccs);
             }
-        }
-    }
+        } }
 }
+#line 2345
 
 // FAKEMATCH
 static void DroppedDebugDisp()

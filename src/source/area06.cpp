@@ -46,22 +46,26 @@ static LIGHT_INFO eventarea06Light[1] = {
     { 0, "LGT_se3_5lig1" },
 };
 
+#line 75
 EVENTAREA06::EVENTAREA06()
 {
     int i;
     sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
+
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     ccDummyPosRotChunk* dmy;
-    int r;
-    int g;
-    int b;
-
+    int r; int g; int b;
     anmFlag = 0;
     cloudFlag = 0;
+
+
+
+
     ccs = ccStream::GetCCSAdrs("se3_5_1");
     effccs = ccStream::GetCCSAdrs("town_z");
+
     for (i = 0; i < 25; i++) {
         cloud[i] = 0;
     }
@@ -69,16 +73,15 @@ EVENTAREA06::EVENTAREA06()
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
-
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
 
     lgtAnm = 0;
+
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
@@ -87,44 +90,58 @@ EVENTAREA06::EVENTAREA06()
     r = 0x6D;
     g = 0x7A;
     b = 0xA7;
+
+
+
+
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(15000.0f, 35000.0f, 0.0f, 80.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
+
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
-
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
-
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
 
     modelNum = 3;
     anmNum = 21;
+
     for (i = 0; i < modelNum; i++) {
         modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE06[i]);
     }
-
     for (i = 0; i < anmNum; i++) {
         anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE06[i]);
     }
+
+
 
     for (i = 0; i < sizeof(EA_BGNAME06) / sizeof(char*); i++) {
         bg[i] = new ccClump((ccClumpChunk*)GetChunk(ccs, EA_BGNAME06[i]));
         bg[i]->SetFogSw(0);
     }
 
+
+
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
+
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se3_5_1a", 0), 0);
     GetSubst(lgtAnm, eventarea06Light[0].lightName);
     lgtAnm->AnimateForward();
+
     lightNum = 0;
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
+
     for (i = 0; i < sizeof(eventarea06Light) / sizeof(LIGHT_INFO); i++) {
         switch (eventarea06Light[i].type) {
         case 0:
@@ -143,14 +160,30 @@ EVENTAREA06::EVENTAREA06()
         }
     }
 
+
+
     if (game->areaPrev == 2) dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker02");
     else dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker01");
-
     dmy->pos[3] = dmy->rot[2];
+
+
+
+
+
     worldman->SetStartPos(dmy->pos);
+
     for (i = 0; i < 25; i++) {
         cloud[i] = new CLOUD;
     }
+
+
+
+
+
+
+
+
+
 }
 
 #line 214

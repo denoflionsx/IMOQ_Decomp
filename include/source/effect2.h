@@ -211,6 +211,7 @@ public:
 }; /* size 0x130 */
 typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
 
+#line 128
 class ccEffectElement : public ccAnimateObject {
 public:
     /* 0x130 */ ccSkill* m_skillPtr;
@@ -245,6 +246,7 @@ public:
     virtual void Main() = 0;
     virtual ~ccEffectElement() {}
 }; /* size 0x190 */
+#line 248
 typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
 
 // Owns the live effect elements; runs them each frame

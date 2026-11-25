@@ -63,26 +63,37 @@ ccTscb::ccTscb(int s)
 
 }
 
+#line 146
 void ccTscb::GoThread(void (*func)(void*), int pri)
 {
     ThreadParam* t;
-
     t = (ThreadParam*)ccSpadAlloc(sizeof(ThreadParam));
+
     entry = func;
     priority = pri;
+
     t->entry = func;
     t->initPriority = pri;
     t->stackSize = size;
     t->stack = stack;
     t->gpReg = &_gp;
     tid = CreateThread(t);
+
+
+
+
     ReferThreadStatus(GetThreadId(), t);
     if (t->currentPriority <= pri) {
         StartThread(tid, this);
-    }
-    else {
+
+
+    } else {
         sr = 1;
     }
+
+
+
+
 
     ccSys->spadAdrs = (upointer)t;
 }
@@ -474,16 +485,14 @@ static inline int AdvanceDelete(ccTscb* tscb)
     return tscb->del;
 }
 
+#line 657
 void ccThControl(void*)
 {
-    ccTscb* tscb;
-    ccTscb* prev;
-
-    for (;;) {
+    ccTscb* tscb; ccTscb* prev; for (;;) {
         SleepThread();
+
         prev = tscbCtrl;
-        tscb = prev;
-        for (;;) {
+        tscb = prev; for (;;) {
             prev = tscb;
             if ((tscb = tscb->GetLink()) == 0) {
                 break;
@@ -493,6 +502,7 @@ void ccThControl(void*)
                 tscb->sr = 0;
                 StartThread(tscb->tid, tscb);
             } else {
+
                 if (AdvanceDelete(tscb) != 0) {
                     if (tscb->del == 2) {
                         if (tscb->funcI) { tscb->funcI(tscb->tmngI); }
@@ -501,19 +511,30 @@ void ccThControl(void*)
                         if (tscb == tscbEnd->link) {
                             tscbEnd->link = prev;
                         }
-
                         if (tscb->func) { tscb->func(tscb->tmng); }
 
-                        delete tscb;
-                        tscb = prev;
-                    }
 
-                    continue;
+
+
+
+
+
+
+
+
+
+
+                        delete tscb;
+
+                        tscb = prev;
+                    } continue;
+
                 }
 
                 if (tscb->mask & 8) {
                     tscb->mask &= ~8;
                     ResumeThread(tscb->tid);
+
                     continue;
                 }
 
@@ -521,6 +542,10 @@ void ccThControl(void*)
                     WakeupThread(tscb->tid);
                 }
             }
+
+
+
+
         }
     }
 }
