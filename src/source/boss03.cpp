@@ -3501,24 +3501,28 @@ void ccLeafMark::Draw()
 {
 }
 
+#line 5116
 void ccLeafMark::InitAtOnce()
 {
-    if (!m_bInitAtOnce) {
-        ccParticleGeneratorParam* gp;
-        ccParticleForceFieldParam* ff;
-
+    if (!m_bInitAtOnce) { ccParticleGeneratorParam* gp; ccParticleForceFieldParam* ff;
         m_bInitAtOnce = 1;
+
         gp = g_leafMarkerGen;
         ff = g_leafMarkerFF;
+
         m_gpSmoke = new ccParticleGenerator(gp, ff++, ff, 0, 0);
         m_gpSmoke->SyncPos(m_pos);
         SetTexMod(m_gpSmoke, 0x66);
+
         m_gpSmoke2 = new ccParticleGenerator(gp, ff++, ff, 0, 0);
         m_gpSmoke2->gSyncFlag = 1;
         m_gpSmoke2->SyncPos(m_pos);
         SetTexMod(m_gpSmoke2, 0x66);
+
         startParticleGenerator(m_gpSmoke);
         startParticleGenerator(m_gpSmoke2);
+
         SetPause(1);
+
     }
 }

@@ -132,6 +132,8 @@ MSL's `vector::at`.
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,
 with every associated function attribute matching.
+`ccLeafMark::InitAtOnce` reproduces all 16 retained rows at their retail source
+lines; the second pause-store row at `+0x16C` remains missing.
 `loadCheck` reproduces every retail row's source line and column, with one
 extra outer-loop increment row at `+0xC8`.
 `tobjSeLoop` reproduces all 26 retained retail rows with no extra rows;

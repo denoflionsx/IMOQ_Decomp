@@ -7543,6 +7543,17 @@ counter increment/reset and reset call. Only `.line` changes in the raw
 object; function attributes, type-order metrics and declaration mappings
 are unchanged. The next pattern stays at 2267.
 
+`ccLeafMark::InitAtOnce` groups its two scoped parameter pointers with the
+initialization guard and restores the blank gaps between its particle steps.
+All 16 retained real rows now have their retail source lines at 5117–5139.
+The second pause-flag store still lacks its own row at `+0x16C` (line 5137).
+Keep the existing `SetPause(1)` boundary: replacing it with two direct field
+stores recovers that row but reallocates the pointer and mask registers,
+changing native code. Preserve the constructor argument order, post-incremented
+force-field pointers, synchronization and texture APIs, generator start order
+and recorded locals. `ccBoss03::CheckEpitaph` likewise retains the multiline
+getter; its closing brace adds a row at `+0xC` beyond retail's single real row.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
