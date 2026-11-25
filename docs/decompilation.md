@@ -6352,8 +6352,8 @@ as do all five image hashes; the raw object changes only in `.line`.
 conditional. Bracing that call gives the loop's following nop an extra row
 at `+0xe4`; the unbraced form retains the separate target-test and call rows.
 Pair the two reserve-menu reset stores on each path and use a short stage-draw
-guard to remove the other three extra rows. All 47 retail row addresses now
-match; relative source-line spacing still differs. Preserve the menu predicates,
+guard to remove the other three extra rows. Recorded gaps now reproduce the
+full retail line table byte for byte. Preserve the menu predicates,
 party loop, stop handling, virtual dispatch, animation path and final hold reset.
 All 54 compiler-only functions and the function attributes remain exact,
 as do all five image hashes; raw changes are confined to debug sections.
@@ -8878,9 +8878,9 @@ One fewer type entry retains its exact index; other type-order metrics are
 unchanged.
 
 `ccBoss02::SetCameraEyes` uses the same short independent wrap guards.
-All nine retail row addresses match, preserving the explicit upper comparison,
-camera rotation query and bounded direction update. Relative source-line
-spacing still differs; only line-table sections change.
+Its complete retail line table matches byte for byte, preserving the explicit
+upper comparison, camera rotation query and bounded direction update. Only
+line-table sections change.
 
 `ccBoss03::OnThinkWander` keeps its lower and upper direction wraps with
 their guards. All twenty-five retail row addresses match, preserving random
@@ -9003,10 +9003,11 @@ as in boss four. All 11 retail row addresses match, preserving allocation,
 deletion callback, thread parameters, virtual main/exit calls and one-frame
 waits. Relative source-line spacing still differs; only line-table sections
 change.
-`ccThBoss02` uses the same two-line final wait loop as boss one. All 11
-retail row addresses match, preserving allocation, deletion callback, thread
-parameters, virtual main/exit calls and one-frame waits. Relative source-line
-spacing still differs; only line-table sections change.
+`ccThBoss02` keeps its final wait loop unbraced. Its parameter store is the
+initializer of that loop, placing the store and following wait on consecutive
+retail rows. The complete line table matches byte for byte, preserving
+allocation, deletion callback, thread parameters, virtual main/exit calls and
+one-frame waits. Only line-table sections change.
 `ccThBoss03` uses the same two-line final wait loop as bosses one and two.
 All 11 retail row addresses match, preserving allocation, deletion callback,
 thread parameters, virtual main/exit calls and one-frame waits. Relative
@@ -14272,8 +14273,10 @@ relocations during fallback transplantation.
 
 ### Boss02 master, slaves, and effect callbacks
 
-`boss02` restores the master and slave class layouts at sizes `0x295C0` and
-`0x29410`. The master owns a three-element slave array. Its thread lifecycle
+`boss02` reproduces all 54 owned retail line tables byte for byte, with every
+associated function attribute matching. All 54 compiler-only functions match
+their native code. It restores the master and slave class layouts at sizes
+`0x295C0` and `0x29410`. The master owns a three-element slave array. Its thread lifecycle
 follows the reconstructed boss siblings; slave cleanup additionally owns the
 mirror and optional effect animation/clump. Fixed-array assignment in
 `GetPosRot` reproduces the native float loads and stores, unlike `memcpy` or
@@ -14293,14 +14296,17 @@ changes; its native code and function debug records remain exact.
 Blank gaps around the two epitaph states restore all 36 real rows at lines
 2994–3068, including their absolute source lines. The signed HP arithmetic,
 virtual action calls, state resets and early returns retain their existing
-order. The following `MagicSquare` keeps its previous file-scope line anchor
-until its own line layout is recovered.
+order. `MagicSquare` groups its first two vector locals with the opening brace
+and restores the gaps between its camera and effect steps. All 81 real rows
+at lines 3165–3317 reproduce the retail line table byte for byte, preserving
+the stage-effect handle conversions, by-reference cleanup, vector APIs and
+virtual action boundary. Its obsolete forward line anchor is removed.
 
 `ActionEnd` keeps its guarded updates with their conditions and pairs the
 completion flag with the action-start reset on one source line. `Checkstate`
 keeps its distance-based pattern adjustment with the guard. Both reproduce
-all 10 retail row addresses while preserving field types, store order and
-the existing `ResetData` call. Relative source-line spacing remains different.
+their complete retail line tables byte for byte while preserving field types,
+store order and the existing `ResetData` call.
 
 The master constructor uses `PAT_NUM` as the pattern-table bound. Its
 character-copy/parameter accessors and blur setters are inferred. The

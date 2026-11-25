@@ -121,8 +121,8 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,869 of 4,397 line tables. Of those, 2,917 also
-reproduce every column and the spacing between source lines, and 2,895 match
+All row addresses agree in 3,869 of 4,397 line tables. Of those, 2,918 also
+reproduce every column and the spacing between source lines, and 2,896 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:
@@ -130,6 +130,8 @@ removed comments and code. The other 22 differ only in their absolute source lin
 MSL's `vector::at`.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
+`boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,
+with every associated function attribute matching.
 `loadCheck` reproduces every retail row's source line and column, with one
 extra outer-loop increment row at `+0xC8`.
 `tobjSeLoop` reproduces all 26 retained retail rows with no extra rows;
