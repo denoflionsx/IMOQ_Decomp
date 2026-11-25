@@ -140,6 +140,7 @@ ccSpcChar* ccPlayerStart(int listNum, int cmd)
 void ccThPlayerDelete(void*)
 {
     delete plw.pw;
+    plw.pw = 0;
 }
 
 ccPlayer::ccPlayer(int listNum)
@@ -241,7 +242,11 @@ ccPlayer::ccPlayer(int listNum)
         if (game->areaPrev == 0) {
             info = worldman->GetEventAreaInfo();
 
-            if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
+
+
+            if (ccCheckGtHack() && gateHackingOutID != -1) {
+
+
                 ghoFlag = 1;
                 SetActNum(24);
 
@@ -1213,17 +1218,20 @@ void ccPlayer::AnimCtrl()
         int waitTime;
         int startTime;
         int endTime;
+        int anmEndTime;
         float t = 0.0f;
 
         if (worldman->warpFlag) {
             waitTime = 0;
             startTime = 20;
-            endTime = 40;
+            endTime = 50;
+            anmEndTime = 60;
         }
         else {
             waitTime = 30;
             startTime = 50;
             endTime = 70;
+            anmEndTime = 70;
         }
 
         if (actCnt == waitTime) {
@@ -1233,8 +1241,7 @@ void ccPlayer::AnimCtrl()
             else {
                 effTransfer(this);
             }
-        }
-        else if (actCnt > endTime) {
+        } else if (actCnt > anmEndTime) {
             anmFlag = 1;
 
             if (ghostFlag) {
@@ -1381,6 +1388,7 @@ static void Influence(ccChar* p)
                 hp = 0;
             }
 
+            plw.pw->ai->RecordDamage(p0);
             if (hp > 0 && p->affectType != 1) {
                 break;
             }
@@ -1679,21 +1687,41 @@ float ccSetGroundHeight(float x, float y)
 
 int ccTransPosW2M(float* m, float* w)
 {
+    if (!plw.pw) {
+        sceVu0CopyVector(m, w);
+        return 0;
+    }
+
     return plw.pw->W2MPos(m, w);
 }
 
 int ccTransPosW2P(float* p, float* w)
 {
+    if (!plw.pw) {
+        sceVu0CopyVector(p, w);
+        return 0;
+    }
+
     return plw.pw->W2PPos(p, w);
 }
 
 int ccTransPosP2W(float* w, float* p)
 {
+    if (!plw.pw) {
+        sceVu0CopyVector(w, p);
+        return 0;
+    }
+
     return plw.pw->P2WPos(w, p);
 }
 
 int ccTransPosFW2LW(float* lw, float* fw)
 {
+    if (!plw.pw) {
+        sceVu0CopyVector(lw, fw);
+        return 0;
+    }
+
     plw.pw->W2PPos(lw, fw);
     return plw.pw->P2WPos(lw, lw);
 }
