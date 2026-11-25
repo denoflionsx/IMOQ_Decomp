@@ -59,16 +59,17 @@ void ccThFellow14Delete(void*)
     int num;
     int del;
     int pf;
+    int recall;
     num = fw->SpcListNum;
-
+    del = fw->exitFlag; // FAKEMATCH: retail loads the 0xE1 flag byte before partyFlag; which flag is unknown
     pf = fw->partyFlag;
+    recall = fw->recallFlag;
 
     delete fw;
     fw = 0;
 
-    if ((del = pf) != 1) {
-        ccSpcManager.DelSpc(num);
-    }
+
+    if ((del = pf) != 1 && !recall) ccSpcManager.DelSpc(num);
 }
 
 ccFellow14::ccFellow14(int listNum)
