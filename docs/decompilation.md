@@ -8088,6 +8088,30 @@ counts by -2/-6 and variable-owned counts by -3/+6. Current line totals
 are 4,113 byte-exact, 4,135 relative-source and 4,148 row-address matches
 out of 4,397; the remaining tables lack 1,077 retail rows and have 118 extra.
 
+`ccPucciguso::DrawPG` uses the matched `ccBoss::Draw` layout: `GetArea`
+keeps the area load separate from the branch, and the recorded `limit`
+local holds the shadow length before its store. These recover both missing
+rows. The unused early `limit = cloak` assignment is removed. Grouped
+locals, verified cuddled `else` clauses and restored gaps reproduce all 44
+real rows at lines 1161–1234, the complete table and function attributes
+exactly. The literal-state directive precedes the distance guard with two
+additional clear states for its zero test and the area comparison. Preserve
+fog decay, camera overrides, distance fades, near-shadow alpha, half ambient,
+light sleep/wake order, draw calls and final environment resets. The following
+note helper retains its prior source anchor. All 17 native functions match;
+raw changes are confined to `.debug`, `.rel.debug` and `.line`. Fifteen of
+the unit's seventeen owned tables are byte-exact, with all function attributes
+matching. This function gains one exact-position type entry and one full
+definition; all other aggregate metrics are unchanged except its line table.
+The integrated upstream layouts each lose three exact-position entries and
+definitions. Current project totals are 4,118 byte-exact, 4,140 relative-source
+and 4,153 row-address matches out of 4,397; the remaining tables lack 1,059
+retail rows and have 118 extra. The subsequent upstream array stand-ins
+restore all 213 complete file type-reference graphs and structural multisets;
+type-entry and definition subsequences each gain one match and their exact
+positions each gain three. Line-table and other aggregate metrics remain
+unchanged by that integration.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
@@ -11765,7 +11789,8 @@ area through the existing `ccGame::GetArea` inline, whose expansion stays on the
 `if` row: retail has rows at the load (0x29c) and at the branch (0x2a4), and none
 at either call. The shadow length is computed into the recorded `limit` local
 before the store, matching retail's separate row at 0x41c. All 77 retail row
-addresses match. `ccChar::Draw` and `ccPucciguso::DrawPG` miss the same two rows.
+addresses match. `ccPucciguso::DrawPG` now uses the same accessor and recorded
+`limit` local, recovering both rows.
 
 `ccBoss::SelectTarget` counts the party in place: retail has rows at 0x28, 0x2c,
 0x34, 0x38 and 0x40 for the reset, loop jump, increment, advance and test.

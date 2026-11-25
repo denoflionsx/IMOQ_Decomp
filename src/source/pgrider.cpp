@@ -1062,63 +1062,63 @@ void ccPucciguso::PawSmoke(float d, int mask)
     effSmoke(p, s, sc, li, c, 0x200, 0x20);
 }
 
+#line 1160
 void ccPucciguso::DrawPG()
 {
-    float rate;
-    signed short conCol;
-    int near;
-    float limit;
-    sceVu0FVECTOR amb;
-    sceVu0FVECTOR ambs;
-
+    float rate; signed short conCol; int near; float limit;
+    sceVu0FVECTOR amb, ambs;
     conCol = 0; // UNUSED: for DWARF
-    limit = cloak;
+
     worldman->SetActiveLayer(5);
+
+
     if (affectColorRate) {
         affectColorRate += affectColorCnt;
         if (affectColorRate <= 0) {
             affectColorRate = 0;
             affectColor = 0;
         }
-
         ccDrawEnv::active->SetFogBlend(affectColorRate, affectColor);
     }
+
+
 
     near = 0;
     if (activeCamPtr->type == 1) {
         setTransparency = 1.0f;
         transparency = 1.0f;
     }
-
+#pragma stale_hascall(0, 0, 0, 1)
     if (transDist != 0) {
-        if (game->area == 0) {
-#pragma stale_hascall(0, 1)
+        if (game->GetArea() == 0) {
             rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
-        }
-        else {
+        } else {
             rate = ccGetCameraTransparency(pos, base->width, base->height, 7000.0f, 600.0f, near);
         }
 
         if (activeCamPtr->type == 1) { rate = 1.0f;
         }
-
         transparency = setTransparency * rate;
         if (near) {
             (ccDrawEnv::active)->SetShadowAlpha(setTransparency);
-        }
-        else {
+        } else {
             (ccDrawEnv::active)->SetShadowAlpha(transparency);
         }
-    }
-    else {
+    } else {
         transparency = setTransparency;
         (ccDrawEnv::active)->SetShadowAlpha(setTransparency);
     }
 
     anmPG->localtp = transparency;
+
     if (transparency >= 0.05f || near) {
-        ccDrawEnv::active->shadowLength = base->height + 2.0f * base->height;
+
+        limit = base->height + 2.0f * base->height;
+        ccDrawEnv::active->shadowLength = limit;
+
+
         if (hitAttribute & 0x40000) {
+
             ccDrawEnv::active->GetAmbient(amb);
             ambs[0] = amb[0] / 2.0f;
             ambs[1] = amb[1] / 2.0f;
@@ -1128,17 +1128,18 @@ void ccPucciguso::DrawPG()
             anmPG->Draw();
             worldman->AwakeDistantLight();
             ccDrawEnv::active->SetAmbient(amb);
-        }
-        else {
+        } else {
             anmPG->Draw();
         }
     }
 
     (ccDrawEnv::active)->ResetShadowAlpha(0x80);
+
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
 }
 
+#line 1177
 inline void ccPuccigusoNote(ccPucciguso* pg, ccAnmNote* note)
 {
     switch (note->event) {

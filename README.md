@@ -104,16 +104,16 @@ the comparison ignores type emission order and the compiler's numbering of
 anonymous types.
 
 All 26,494 named class, struct, union and enum definitions in the 213 game and
-engine files match, including repeated names, member types and layouts. Of those
+engine files match, including repeated names, member types and layouts. All 213
 files reproduce every file-scope type and variable, including which entries
 share a type reference, under the same comparison. Six files keep retail's 14
 unreferenced array types through locals of `DroppedArrays` stand-ins that the
 link removes. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,770 of 50,846 type entries
+references between entries. Across the 213 files, 9,771 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,736 of
-50,846 in order, with 1,509 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,737 of
+50,846 in order, with 1,510 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,223 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -175,15 +175,19 @@ remain missing. Native code and function attributes remain exact.
 All 62 owned `enesub.cpp` line tables and function attributes match retail
 exactly. All 63 native functions remain exact.
 
-All row addresses agree in 4,148 of 4,397 line tables. Of those, 4,135 also
-reproduce every column and the spacing between source lines, and 4,113 match
+`ccPucciguso::DrawPG` reproduces its complete retail line table and function
+attributes. Fifteen of the seventeen owned `pgrider.cpp` tables are byte-exact;
+all seventeen native functions and owned function attributes match.
+
+All row addresses agree in 4,153 of 4,397 line tables. Of those, 4,140 also
+reproduce every column and the spacing between source lines, and 4,118 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
 nested `if` blocks and separate assignments. 22 tables differ only in their
 absolute source lines, mostly member functions defined inside class bodies in
-headers, and 13 more in line spacing. The other 249 lack 1,077 retail
+headers, and 13 more in line spacing. The other 244 lack 1,059 retail
 rows and have 118 rows retail does not.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
