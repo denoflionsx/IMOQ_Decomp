@@ -192,26 +192,45 @@ inline void IdolDust(ccGimIdol* g, float scale, float radius)
     ccEnemyEffDustRing(g, p, scale, radius, 8, 0x1E, 0x84);
 }
 
+#line 285
 unsigned char ccGimIdol::main()
 {
+
+
     if (freezeFlag) {
         return 0;
     }
 
+
+
+
     boxRadiate->main();
+
+
+
+
+
     if (initFlag) {
         if (effsw == 1) {
             IdolEffect(this);
         }
-
         initFlag = 0;
     }
 
+
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
+
+
+
     switch (actNum) {
     case 0:
+
+
         actCnt++;
+
+
         if (affectFlag) {
             affectFlag = 0;
             switch (affectType) {
@@ -223,32 +242,70 @@ unsigned char ccGimIdol::main()
         }
         break;
     case 1:
+
+
         switch (actCnt++) {
         case 0:
+
             if (idolId == 6) {
+
+
                 ccSeOn3D(0xA4, pos);
+
+
+
+
                 effRemoveTrap(pos, -1, -1);
+
             }
             else {
+
                 ccSeOn3D(0x49, pos);
+
+
                 effOpenBox(pos);
+
+
+
                 boxRadiate->radFlag = 1;
             }
 
+
+
+
             deleteCmnd(1);
+
+
+
             g_entCtrl->deleteEventEntry(&entParam);
+
+
+
+
             entParam.param[2] = 0;
+
+
+
             ChangeAnm(idolAnimTbl[idolId][1]);
+
+
+
+
+
             anmFlag = 0;
             break;
         default:
+
             if (actCnt == 100) {
+
+
                 ccSeOn3D(0x38, pos);
+
+
                 effsw = 0;
             }
-
+#pragma stale_hascall(0, 0, 0, 1)
             if (actCnt > 100) {
-#pragma stale_hascall(0, 0, 1)
                 if (!(actCnt & 1)) IdolDust(this, 4.0f, 100.0f);
             }
 
@@ -260,16 +317,31 @@ unsigned char ccGimIdol::main()
         }
         break;
     case 2:
+
+
         switch (actCnt++) {
         case 0:
+
+
             ChangeAnm(idolAnimTbl[idolId][2]);
             break;
         }
         break;
     }
 
+
+
+
+
+
+
+
+
+
     anmFlag = anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
     Draw();
+
+
     return 0;
 }
