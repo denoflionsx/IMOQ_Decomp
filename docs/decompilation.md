@@ -7290,6 +7290,27 @@ the following action-change anchor stays at 2156. Type-entry and full-definition
 counts at their original position each gain one; subsequences and declaration
 mappings remain unchanged.
 
+`ccBoss08_c::OnThinkTeraLaser` pairs eye/master target-list updates and
+keeps each killer-eye transparency call and both boss transparency stores on
+one caller row. Short angle, camera-position/view and final camera guards,
+a paired X/Y scale assignment, and the shared frame-30 count/test row remove
+the other extra rows. The position-table copy loop has an unbraced body on
+the following line, removing its closing-brace row without collapsing the loop.
+Keep declaration types, order and scope: group tight case locals, and put
+all six final-camera vectors on their enclosing fade guard's opening row.
+The existing transparency helper and all camera/effect APIs stay unchanged.
+
+All 204 retained rows reproduce retail lines 1390–1830, including their columns
+and addresses. The frame-15 comparison row at `+0x878` (line 1635) remains
+missing. Wrapping the postincrement/comparison, reversing the comparison,
+and early `break` or `return` guards do not recover it. A separate increment
+and comparison against 16 changes native code, so retain the original
+postincrement test. Raw changes are confined to `.debug`, `.rel.debug` and
+`.line`; all function attributes remain exact. Type-entry and full-definition
+subsequences each gain two, while their original-position counts each lose
+one; variable-owned types and declaration mappings are unchanged. The next
+handler stays at 1832.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

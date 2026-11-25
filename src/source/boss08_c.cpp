@@ -992,41 +992,70 @@ static inline void SetKillerTransparency(ccBoss08_c* b, float t)
     }
 }
 
+#line 1389
 void ccBoss08_c::OnThinkTeraLaser()
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     switch (actProccess) {
     case 0: {
-        sceVu0FVECTOR p;
-        sceVu0FVECTOR d;
-        sceVu0FVECTOR offset;
+        sceVu0FVECTOR p; sceVu0FVECTOR d; sceVu0FVECTOR offset;
 
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             return;
         }
-
         CalcTargetInfo();
+
+
+
         sceVu0CopyVector(p, pos);
         sceVu0CopyVector(d, dirc);
         ZERO_VECTOR(offset);
         offset[0] = 3000.0f;
         offset[2] = 200.0f;
+
+
         OnMagicCamera(p, d, offset, 2);
         p[2] += 200.0f;
+
         LockPlayer(1);
-        EraseEyeTargets(this);
-        EraseCmndTarget();
+        EraseEyeTargets(this); EraseCmndTarget();
         OffBodyHit();
+
+
         OnPauseSlave();
+
+
         sceVu0CopyVector(m_oldPos, pos);
+
+
+
+
         actProccess++;
+
+
         break;
     }
     case 1: {
         float t;
         ccBoss08Eye* eye;
         int i;
+
 
         t = GetTransparency();
         t -= 0.033333335f;
@@ -1037,31 +1066,22 @@ void ccBoss08_c::OnThinkTeraLaser()
                 SetTransparencyOf(eye, t);
                 eye++;
             }
-
             {
-                ccBoss08KillerEye* killer;
-                int i;
-
+                ccBoss08KillerEye* killer; int i;
                 killer = GetKillerEyeTbl();
                 for (i = 0; i < 3; i++) {
                     ccDeleteCmnd(&killer[i]);
                     killer[i].OnExit();
                 }
             }
-
-            SetKillerTransparency(this, t);
-            transparency = t;
-            setTransparency = t;
+            SetKillerTransparency(this, t); transparency = t; setTransparency = t;
             actProccess++;
             break;
         }
 
-        SetKillerTransparency(this, t);
-        transparency = t;
-        setTransparency = t;
+        SetKillerTransparency(this, t); transparency = t; setTransparency = t;
         {
             int i;
-
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 t = eye->transparency;
@@ -1069,7 +1089,6 @@ void ccBoss08_c::OnThinkTeraLaser()
                 if (t <= 0.0f) {
                     t = 0.0f;
                 }
-
                 SetTransparencyOf(eye, t);
                 eye++;
             }
@@ -1077,11 +1096,16 @@ void ccBoss08_c::OnThinkTeraLaser()
         break;
     }
     case 2: {
-        sceVu0FVECTOR p;
-        sceVu0FVECTOR d;
-        sceVu0FVECTOR offset;
+        sceVu0FVECTOR p; sceVu0FVECTOR d; sceVu0FVECTOR offset;
+
+
+
+
 
         CalcTeraLaserPos();
+
+
+
         sceVu0CopyVector(p, targetPos);
         sceVu0CopyVector(d, dirc);
         ZERO_VECTOR(offset);
@@ -1089,23 +1113,25 @@ void ccBoss08_c::OnThinkTeraLaser()
         offset[2] = 200.0f;
         p[2] += 100.0f;
         OnMagicCamera(p, d, offset, 2);
+
         actProccess++;
+
         break;
     }
     case 3: {
         float t;
         ccBoss08Eye* eye;
         int i;
-
         eye = GetEyeTbl();
+
         for (i = 0; i < 16; i++) {
             t = eye->GetSetTransparency();
             t += 0.033333335f;
             if (!(t < 1.0f)) {
                 t = 1.0f;
             }
-
             SetTransparencyOf(eye, t);
+
             eye++;
         }
 
@@ -1114,22 +1140,23 @@ void ccBoss08_c::OnThinkTeraLaser()
             actCount = 0;
             actProccess++;
         }
+
         break;
     }
     case 4: {
-        sceVu0FVECTOR cp;
-        sceVu0FVECTOR cpP;
-        sceVu0FVECTOR vp;
-        sceVu0FVECTOR offset;
-        sceVu0FMATRIX m;
-        sceVu0FVECTOR targetPosP;
+        sceVu0FVECTOR cp; sceVu0FVECTOR cpP; sceVu0FVECTOR vp;
+        sceVu0FVECTOR offset; sceVu0FMATRIX m; sceVu0FVECTOR targetPosP;
 
         actDirc[2] += 0.044879895f;
-        if (actDirc[2] > 3.1415927f) {
-            actDirc[2] -= 6.2831855f;
-        }
+        if (actDirc[2] > 3.1415927f) actDirc[2] -= 6.2831855f;
+
+
+
+
 
         ccTransPosW2P(targetPosP, targetPos);
+
+
         ZERO_VECTOR(offset);
         offset[0] = 1000.0f;
         offset[2] = 100.0f;
@@ -1138,84 +1165,133 @@ void ccBoss08_c::OnThinkTeraLaser()
         sceVu0ApplyMatrix(offset, m, offset);
         sceVu0AddVector(cpP, targetPosP, offset);
         ccTransPosP2W(cp, cpP);
-        if (bossCam->ResetFlg == 5) {
-            sceVu0CopyVector(bossCam->CamPos, cp);
-        }
+        if (bossCam->ResetFlg == 5) sceVu0CopyVector(bossCam->CamPos, cp);
+
+
 
         sceVu0CopyVector(vp, targetPos);
         vp[2] += 100.0f;
-        if (bossCam->ResetFlg == 5) {
-            sceVu0CopyVector(bossCam->CamView, vp);
-        }
+
+
+
+
+
+
+
+
+
+
+        if (bossCam->ResetFlg == 5) sceVu0CopyVector(bossCam->CamView, vp);
+
+
 
         if (actCount++ == 90) {
             sceVu0FVECTOR cp;
             sceVu0FVECTOR vp;
             sceVu0FVECTOR rot;
-
             sceVu0CopyVector(cp, targetPos);
             cp[2] += 3000.0f;
+
+
             sceVu0CopyVector(vp, targetPos);
+
+
+
             bossCam->SetFreeCamPosView(cp, vp);
+
+
             cameraGetRot(rot, camID);
             rot[2] = 0.0f;
             cameraSetRot(rot, camID);
+
             actCount = 0;
             actProccess++;
         }
+
         break;
     }
     case 5: {
-        sceVu0FVECTOR posTbl[16];
-        ccBoss08Eye* eye;
-        int i;
-        int count;
+        sceVu0FVECTOR posTbl[16]; ccBoss08Eye* eye; int i; int count;
+        count = actCount++; if (count == 30) {
 
-        count = actCount++;
-        if (count == 30) {
             eye = GetEyeTbl();
-            for (i = 0; i < 16; i++) {
+
+            for (i = 0; i < 16; i++)
                 sceVu0CopyVector(posTbl[i], eye[i].pos);
-            }
 
             m_bossEff = ccBossEffLaserRainCreate2(targetPos, 500.0f, posTbl, 16);
+
+
             bossBlur->Enable();
             bossBlur->SetScale(1.05f);
+
+
             ZERO_VECTOR(m_camSpeed);
             m_camSpeed[2] = 500.0f;
+
             actCount = 0;
             actProccess++;
         }
         break;
     }
     case 6: {
-        sceVu0FVECTOR cp;
-        sceVu0FVECTOR cpP;
-        sceVu0FVECTOR vpP;
-        sceVu0FVECTOR offset;
-        sceVu0FMATRIX mat;
+        sceVu0FVECTOR cp; sceVu0FVECTOR cpP; sceVu0FVECTOR vpP;
+        sceVu0FVECTOR offset; sceVu0FMATRIX mat;
 
         if (actCount++ >= 15) {
+
+
             sceVu0CopyVector(cp, bossCam->CamPos);
             sceVu0AddVector(cp, cp, m_camSpeed);
-            if (bossCam->ResetFlg == 5) {
-                sceVu0CopyVector(bossCam->CamPos, cp);
-            }
+            if (bossCam->ResetFlg == 5) sceVu0CopyVector(bossCam->CamPos, cp);
 
             m_camSpeed[2] -= 10.0f;
             if (m_camSpeed[2] < 50.0f) {
                 m_camSpeed[2] = 0.0f;
+
                 bossBlur->Disable();
+
+
+
                 sceVu0CopyVector(cpP, bossCam->CamPos);
                 sceVu0CopyVector(vpP, bossCam->CamView);
                 ccTransPosW2P(cpP, cpP);
                 ccTransPosW2P(vpP, vpP);
+
                 ZERO_VECTOR(dirc);
                 dirc[1] = atan2f(cpP[2] - vpP[2], ccGetDist(cpP, vpP));
                 dirc[2] = ccGetDirc(cpP, vpP);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 cameraGetPos(pos, camID);
                 ccTransPosW2P(posP, pos);
                 posP[2] -= 2000.0f;
+
                 sceVu0UnitMatrix(mat);
                 sceVu0RotMatrixZ(mat, mat, dirc[2]);
                 sceVu0RotMatrixY(mat, mat, dirc[1]);
@@ -1223,75 +1299,98 @@ void ccBoss08_c::OnThinkTeraLaser()
                 sceVu0ApplyMatrix(offset, mat, m_eyeCenterOffset);
                 sceVu0SubVector(posP, posP, offset);
                 ccTransPosP2W(pos, posP);
+
+
                 sceVu0CopyVector(actPos, m_eyeCenterOffset);
+
+
+
                 actCount = 0;
                 actProccess++;
             }
         }
+
         break;
     }
     case 7: {
         float t;
 
         t = GetTransparency();
-        t += 0.033333335f;
-        if (!(t < 1.0f)) {
-            sceVu0FVECTOR cp;
-            sceVu0FVECTOR cpP;
-            sceVu0FVECTOR ep;
-            sceVu0FVECTOR epP;
-            sceVu0FVECTOR vp;
-            sceVu0FVECTOR vpP;
 
+        t += 0.033333335f;
+        if (!(t < 1.0f)) { sceVu0FVECTOR cp; sceVu0FVECTOR cpP; sceVu0FVECTOR ep; sceVu0FVECTOR epP; sceVu0FVECTOR vp; sceVu0FVECTOR vpP;
             t = 1.0f;
             actCount = 0;
             actProccess++;
+
+
+
+
+
+
             cameraGetPos(pos, camID);
             ccTransPosW2P(posP, pos);
             posP[2] -= 2000.0f;
             ccTransPosP2W(pos, posP);
+
             ZERO_VECTOR(dirc);
+
+
             sceVu0AddVector(epP, posP, actPos);
             ccTransPosP2W(ep, epP);
+
+
             sceVu0CopyVector(vpP, epP);
             vpP[1] += -1097.0f;
             vpP[2] += 313.0f;
             ccTransPosP2W(vp, vpP);
+
+
             sceVu0CopyVector(cpP, epP);
             cpP[1] += -1707.0f;
             cpP[2] += 600.0f;
             ccTransPosP2W(cp, cpP);
+
             bossCam->SetFreeCamPosView(cp, vp);
         }
 
-        SetKillerTransparency(this, t);
-        transparency = t;
-        setTransparency = t;
+
+        SetKillerTransparency(this, t); transparency = t; setTransparency = t;
+
         break;
     }
     case 8: {
-        int count;
-        sceVu0FVECTOR p;
-        sceVu0FVECTOR s;
-        ccBoss08Eye* eye;
-        int i;
-
+        int count; sceVu0FVECTOR p; sceVu0FVECTOR s; ccBoss08Eye* eye; int i;
         count = actCount++;
+
+
         ZERO_VECTOR(dirc);
+
         if (count == 0) {
+
             m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
         }
         else if (count == 15) {
+
+
             m_bossEff->m_bEnabled = 0;
+
+
+
+
+
             sceVu0ApplyMatrix(p, anm->lwMatrix, dmyEye->pos);
             ccTransPosW2P(p, p);
             p[1] -= 200.0f;
             ccTransPosP2W(p, p);
+
             ZERO_VECTOR(s);
-            s[1] = 5.0f;
-            s[0] = 5.0f;
+            s[1] = 5.0f; s[0] = 5.0f;
             s[2] = 1.5f;
+
             m_bossEff = ccBossEffTeraLaserCreate(p, dirc, s, targetPos, TeraLaserDamageCB);
+
+
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 eye[i].OffDraw();
@@ -1300,13 +1399,14 @@ void ccBoss08_c::OnThinkTeraLaser()
             actCount = 0;
             actProccess++;
         }
+
         break;
     }
     case 9:
-        if (m_bossEff && !m_bossEff->m_bEnabled) {
-            ccBoss08Eye* eye;
-            int i;
 
+
+        if (m_bossEff && !m_bossEff->m_bEnabled) {
+            ccBoss08Eye* eye; int i;
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 eye[i].OnDraw();
@@ -1316,20 +1416,24 @@ void ccBoss08_c::OnThinkTeraLaser()
             sceVu0CopyVector(pos, m_oldPos);
             OnBodyHit();
             ZERO_VECTOR(dirc);
-            if (bossCam) {
-                bossCam->SetMode(6, 0.0f, 0, 0);
-            }
-
+            if (bossCam) bossCam->SetMode(6, 0.0f, 0, 0);
             m_bossEff = 0;
             EndStageEffect(m_stageEff, 0x64000000, 15);
+
             UnlockPlayer();
-            EntryEyeTargets(this);
-            EntryCmndTarget();
+            EntryEyeTargets(this); EntryCmndTarget();
+
+
             OffPauseSlave();
+
             ChangeNextPattern();
         }
         break;
     }
+
+
+
+
 }
 
 #line 1832

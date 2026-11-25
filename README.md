@@ -109,10 +109,10 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,760 of 50,846 type entries
+references between entries. Across the 213 files, 9,762 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,731 of
-50,846 in order, with 1,524 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,733 of
+50,846 in order, with 1,523 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,225 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -142,6 +142,8 @@ source rows remain one line late around the flash compiler-state pragmas.
 condition-branch rows at `+0x50` and `+0xA8`.
 `ccBoss08Seed::Main` reproduces all 43 retained retail rows, with one extra
 epilogue row at `+0x344`.
+`ccBoss08_c::OnThinkTeraLaser` reproduces all 204 retained rows with no extra
+rows; the frame-15 comparison row at `+0x878` remains missing.
 `ccPGuso::evoActChibi2` reproduces all 33 source-line/column pairs; one frame-test
 row starts at `+0x1E0` instead of retail's `+0x1E8`.
 All eight Ryu Book displays reproduce every retail row address and column in
