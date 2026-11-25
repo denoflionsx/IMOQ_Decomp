@@ -54,6 +54,7 @@ void ccThDemo(void* data)
     open = new ccOpening_Control;
 
     open->SetVolCcs();
+    saveSys->StartReq(1);
 
     while (!flg) {
         tsm->Breath(1);
@@ -124,6 +125,7 @@ void ccThDemo(void* data)
     }
 
     ccSqFade(0, 0, 8, 3);
+    saveSys->EndReq();
 
     tsm->Breath(2);
 

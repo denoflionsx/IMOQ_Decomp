@@ -62,6 +62,22 @@ def align_small_data(data, minimum):
             struct.pack_into('<I', data, offset + 32, minimum)
 
 
+def local_symbols(data, assembly_references):
+    """Find file-local definitions referenced by linked assembly."""
+    names = []
+    elf = read_elf(data)
+    for _, symbol in symbols(elf):
+        if symbol['st_info']['bind'] != 'STB_LOCAL' or symbol['st_shndx'] == 'SHN_UNDEF':
+            continue
+        if isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.discard':
+            continue
+        kind, name = symbol['st_info']['type'], symbol.name
+        # MWCC pads static-initializer names with spaces; assembly spells them unpadded.
+        if kind in ('STT_FUNC', 'STT_OBJECT') and name.rstrip(' ') in assembly_references and not name.startswith('@'):
+            names.append(name)
+    return names
+
+
 def make_undefined(data, offset):
     struct.pack_into('<II', data, offset + 4, 0, 0)
     data[offset + 12] = STB_GLOBAL << 4

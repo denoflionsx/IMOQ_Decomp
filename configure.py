@@ -619,7 +619,9 @@ def target_layout(target, basename, entries, linked):
             vu_objects.append(flat_name(obj))
         if entry.section_order_type in ('.rodata', '.init') and entry.section_order_type not in boundaries:
             # Assembly pieces already sit at their retail addresses; a boundary there may be approximate.
-            if not obj.startswith('build/asm/'):
+            # Outbreak starts some sections off the 0x80 grid; keep the layout address there.
+            vram = entry.segment.vram_start
+            if not obj.startswith('build/asm/') and (not isinstance(vram, int) or vram % 0x80 == 0):
                 body.append('. = ALIGN(0x80);')
             boundaries.add(entry.section_order_type)
         if overlay:
