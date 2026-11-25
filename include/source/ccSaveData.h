@@ -138,8 +138,9 @@ public:
     /* 0x842D */ char mapMode[3];
     /* 0x8430 */ char strWinMode;
     /* 0x8431 */ char cameraMode;
-    /* 0x8432 */ ccGusoRaceRank raceRank[3][3];
-    /* 0x8456 */ char reserved[214];
+    /* 0x8432 */ ccGusoRaceRank raceRank[4][3];
+    /* 0x8462 */ char raceRankFlag[4][3];
+    /* 0x846E */ char reserved[190];
 
     void SetDefaultWord();
     void InitTradeItem();

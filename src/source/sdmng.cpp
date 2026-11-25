@@ -615,11 +615,348 @@ static char ccsNameList[21][32];
 static char spcNameList[20][24];
 
 #line 1189
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", Init__10ccSaveDataFi);
+void ccSaveData::Init(int flag)
+{
+    int i; int j;
+    ccItemList* il; short* sl;
+    GROWTH_PARAM* g;
+    plRealName[0] = 0;
+    il = plItemList;
+    for (j = 0; j < 99; j++) {
+        il->id = -1;
+        il->category = -1;
+        il->num = 0;
+        il++;
+    }
+    for (j = 0; j < 320; j++) {
+        impItemList[j] = 0;
+    }
+    for (i = 0; i < 21; i++) {
+        il = GetItemList(i);
+        for (j = 0; j < 40; j++) {
+            il->id = -1;
+            il->category = -1;
+            il->num = 0;
+            il++;
+        }
+        sl = GetSkillList(i);
+        for (j = 0; j < 20; j++) {
+            *sl = -1;
+            sl++;
+        }
+    }
+    partyMemberFlag = 0;
+    partyMemberCall = 0x3FFFE;
+    partyMemberExp = 0;
+    partyMemberSave = 0;
+    townMoveFlag = 1;
+    lastTown = 0;
+    assignPADaction = 0x40;
+    assignPADpersonal = 0x10;
+    assignPADchat = 0x80;
+    assignPADoption = 0x800;
+    assignPADmap = 0x100;
+    assignPADok = 0x40;
+    assignPADcancel = 0x20;
+    assignPADcamIn = 8;
+    assignPADcamOut = 2;
+    assignPADcamReset = 4;
+    assignPADcamMode = 1;
+    newGameFlag = 0;
+    if (!flag) {
+        camType = 0;
+        vibration = 1;
+        voice = 1;
+        screenX = 0;
+        screenY = 0;
+        mainVol = ccSnd->GetMainVol();
+        seVol = SeVolOf(ccSnd);
+        bgmVol = BgmVolOf(ccSnd);
+        output = ccSnd->GetOutputMode();
+        drainDemo = 1;
+    }
+    playTime = 0;
+    clearFlag = 0;
+    parodyFlag = 0;
+    for (i = 0; i < 5; i++) {
+        for (j = 0; j < 5; j++) {
+            gateList[i][j] = 0;
+            gateListMark[i][j] = 0;
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        for (j = 0; j < 64; j++) {
+            gateOrderList[i][j] = -1;
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        for (j = 0; j < 20; j++) {
+            gateRecord[i][j] = -1;
+        }
+    }
+    for (i = 0; i < 15; i++) {
+        wordList[i] = 0;
+    }
+    for (i = 0; i < 512; i++) {
+        eventFlag[i] = 0;
+    }
+    for (i = 0; i < 80; i++) {
+        eventStatus[i] = 0;
+    }
+    for (i = 0; i < 160; i++) {
+        for (j = 0; j < 6; j++) {
+            eventEntry[i][j] = -1;
+        }
+    }
+    dtWallpaper = ORIGINAL_WALL_1;
+    for (i = 0; i < 3; i++) {
+        dtWallpaperList[i] = 0;
+    }
+    dtBgm = MAX_WAVE_NUM;
+    for (i = 0; i < 3; i++) {
+        dtBgmList[i] = 0;
+    }
+    for (i = 0; i < 5; i++) {
+        dtStrList[i] = 0;
+    }
+    for (i = 0; i < 512; i++) {
+        mailList[i] = 0;
+        mailOrderList[i] = -1;
+    }
+    for (i = 0; i < 128; i++) {
+        webnewsList[i] = 0;
+    }
+    for (i = 0; i < 128; i++) {
+        for (j = 0; j < 48; j++) {
+            bbsList[i][j] = 0;
+        }
+    }
+    fountainNum = 0;
+    for (i = 0; i < 100; i++) {
+        fountainRecord[i] = -1;
+    }
+    for (i = 0; i < 32; i++) {
+        areaBan[i][0] = -1;
+        areaBan[i][1] = -1;
+        areaBan[i][2] = -1;
+        areaBan[i][3] = -1;
+    }
+    // Retail clears 32 entries; only five declared
+    for (i = 0; i < 32; i++) {
+        protectArea[i] = 0;
+    }
+    erosion = 0;
+    crisis = 0;
+    tactics = 7;
+    plcol = 0;
+    for (i = 0; i < 5; i++) {
+        g = &growth[i];
+        g->level = 0;
+        g->size = 0;
+        g->smell = 0;
+        g->crooked = 0;
+        g->cruel = 0;
+        g->iq = 0;
+        g->pure = 0;
+        g->type[0] = g->type[1] = g->type[2] = 0;
+        g->foodNum = -1;
+    }
+    for (i = 0; i < 21; i++) {
+        SetTalkNum(i, 0);
+    }
+    timeIdolRank = -1;
+    for (i = 0; i < 5; i++) {
+        for (j = 0; j < 2; j++) {
+            strcpy(timeIdolRankStr[i][j], timeIdolRankDefStr[i * 2 + j]);
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        hyProccess[i][0] = 0;
+        hyProccess[i][1] = 0;
+        hyProccess[i][2] = 0;
+        hyProccess[i][3] = 0;
+    }
+    hyItem = 0;
+    drainCount = 0;
+    drainEvolution = 0;
+    areaCount = 0;
+    circleCount = 0;
+    circleCompleteFieldCount = 0;
+    circleCompleteDungeonCount = 0;
+    for (i = 1; i < 21; i++) {
+        SetTradeCount(4, i, -1);
+    }
+    for (i = 30; i <= 65; i++) {
+        SetTradeCount(8, i, -1);
+    }
+    for (i = 66; i <= 79; i++) {
+        SetTradeCount(8, i, -1);
+    }
+    SetTradeCount(8, 181, -1);
+    SetTradeCount(8, 180, -1);
+    SetTradeCount(8, 182, -1);
+    SetTradeCount(8, 183, -1);
+    SetTradeCount(8, 121, -1);
+    SetTradeCount(8, 120, -1);
+    for (i = 0; i < 313; i++) {
+        enemyKillCount[i] = 0;
+        enemyKillArea[i][0] = -1;
+        enemyKillArea[i][1] = -1;
+        enemyKillArea[i][2] = -1;
+        enemyKillArea[i][3] = -1;
+    }
+    // Retail starts at 0, clearing the int before partyTime
+    for (i = 0; i < 20; i++) {
+        SetPartyTime(i, 0);
+    }
+    for (i = 0; i < 20; i++) {
+        SetSpcPresent(i, 0);
+    }
+    itemBoxCount = 0;
+    itemObjCount = 0;
+    symbolCount = 0;
+    for (i = 0; i < 20; i++) {
+        pucciFoodCount[i] = 0;
+    }
+    itemIdolCount = 0;
+    fountainCount[0] = 0;
+    fountainCount[1] = 0;
+    for (i = 0; i < 9; i++) {
+        inuCount[i] = 0;
+    }
+    mapMode[0] = 0;
+    mapMode[1] = 0;
+    mapMode[2] = 0;
+    if (!flag) {
+        strWinMode = 1;
+    }
+    cameraMode = 3;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            raceRank[i][j].time = 0;
+            raceRank[i][j].npcNum = 0;
+            raceRankFlag[i][j] = 0;
+        }
+    }
+    saveDataEx->ClearFlag();
+}
 #line 1429
 
 #line 1621
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", NewGame__10ccSaveDataFi);
+void ccSaveData::NewGame(int f)
+{
+    int i; int j; ccSpcParamData* s;
+    ccSpcParam* d;
+    ccCharBaseParam* base; char* nl;
+    for (i = 0; i < 21; i++) {
+
+
+
+        s = &charTbl[i];
+
+        d = GetSpcParam(i);
+
+
+        d->base = s->base;
+        d->maxHP = s->maxHP;
+        d->maxSP = s->maxSP;
+
+        d->elm = s->elm;
+        d->equipment = s->equipment;
+        d->velocity = s->velocity;
+        d->job = s->job;
+
+        d->friendship = s->friendship;
+        base = &d->base;
+
+
+
+
+        if (i == 0) {
+            nl = plName;
+        } else {
+            nl = spcNameList[i - 1];
+        }
+        if (base->name) {
+            for (j = 0; j < 20; j++) {
+                if (!(nl[j] = base->name[j])) {
+                    break; } }
+        } else {
+            nl[0] = 0;
+        }
+        base->name = nl;
+
+
+        nl = ccsNameList[i];
+        if (s->base.ccsname) {
+            for (j = 0; j < 32; j++) {
+                if (!(nl[j] = base->ccsname[j])) {
+                    break; } }
+        } else {
+            nl[0] = 0;
+        }
+        base->ccsname = nl;
+
+        if (!f && !i && parodyFlag) {
+
+            switch (volumeNum) {
+            default:
+                base->level = 20;
+                break;
+            case 2:
+                base->level = 50;
+                break;
+            case 3:
+                base->level = 70;
+                break;
+            case 4:
+                base->level = 90;
+                break;
+            }
+        }
+    }
+
+
+    ccResetPlayTime();
+
+
+    SetDefaultWord();
+
+
+    InitTradeItem();
+
+    // Mutation: a new game starts with one important item 5
+    if (!f) {
+        AddItem(0, 15, 5, 1);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    setCameraCtrlType(camType);
+
+
+    ccPad::actuaterSw = vibration;
+
+
+    ccSys->SetDisplayOffset(screenX, screenY);
+
+
+    SetSoundEnv();
+}
 #line 1509
 
 void ccSaveData::LoadGame()
@@ -664,7 +1001,41 @@ void ccSaveData::LoadGame()
 }
 
 #line 1788
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", ConvGame__10ccSaveDataFv);
+void ccSaveData::ConvGame()
+{
+    int i; int j; ccSpcParamData* s;
+    ccSpcParam* d;
+    ccItemList* il; short* sl;
+    for (i = 1; i < 21; i++) {
+        if (!(partyMemberFlag & (1 << i))) {
+            s = &charTbl[i];
+            d = GetSpcParam(i);
+            d->base = s->base;
+            d->maxHP = s->maxHP;
+            d->maxSP = s->maxSP;
+            d->elm = s->elm;
+            d->equipment = s->equipment;
+            d->velocity = s->velocity;
+            d->job = s->job;
+            d->friendship = s->friendship;
+            il = GetItemList(i);
+            for (j = 0; j < 40; j++) {
+                il->id = -1;
+                il->category = -1;
+                il->num = 0;
+                il++;
+            }
+            sl = GetSkillList(i);
+            for (j = 0; j < 20; j++) {
+                *sl = -1;
+                sl++;
+            }
+        }
+    }
+    LoadGame();
+    saveData->InitTradeItem();
+    newGameFlag = 2;
+}
 
 void ccSaveData::SetDefaultWord()
 {
@@ -841,7 +1212,99 @@ void ccSaveData::SetDefaultWord()
 }
 
 #line 2023
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", InitSpcParam__10ccSaveDataFv);
+void ccSaveData::InitSpcParam()
+{
+    int i; int j; ccItemList* il1;
+    ccSpcParam* spc; ccItemList* il;
+    if (newGameFlag == 0 || newGameFlag == 2) {
+        for (i = 1; i < 21; i++) {
+
+
+            if (newGameFlag == 0 || !(partyMemberFlag & (1 << i)) || i == 2) {
+
+
+                ChangeEquipment(i, ccGetJobWeaponCategory(GetSpcParam(i)->job), -1);
+                ChangeEquipment(i, 6, -1);
+                ChangeEquipment(i, 7, -1);
+                ChangeEquipment(i, 8, -1);
+                ChangeEquipment(i, 9, -1);
+
+
+                il1 = spcDefaultItemList[i];
+                spc = GetSpcParam(i); // unused
+                for (j = 0; j < 10; j++) {
+                    if (il1->category >= 0) {
+                        AddItem(i, il1->category, il1->id, il1->num);
+                    }
+                    il1++;
+                }
+            }
+        }
+    }
+
+    if (newGameFlag == 0) {
+        spc = GetSpcParam(0);
+
+        ChangeEquipment(0, ccGetJobWeaponCategory(spc->job), -1);
+        ChangeEquipment(0, 6, -1);
+        ChangeEquipment(0, 7, -1);
+        ChangeEquipment(0, 8, -1);
+        ChangeEquipment(0, 9, -1);
+
+
+
+
+
+        il = playerDefaultItemList;
+
+        for (i = 0; i < 24; i++) {
+            AddItem(0, il->category, il->id, il->num);
+            il++;
+        }
+
+
+        il = playerDefaultImportantItemList;
+
+        for (i = 0; i < 24; i++) {
+            AddItem(0, il->category, il->id, il->num);
+            il++;
+        }
+
+        if (parodyFlag) {
+
+            switch (volumeNum) {
+            default:
+                GetSpcParam(0)->base.level = 1;
+                ccSetLevelParam(GetSpcParam(0), 20);
+                break;
+            case 2:
+                GetSpcParam(0)->base.level = 30;
+                ccSetLevelParam(GetSpcParam(0), 50);
+                break;
+            case 3:
+                GetSpcParam(0)->base.level = 50;
+                ccSetLevelParam(GetSpcParam(0), 70);
+                break;
+            case 4:
+                GetSpcParam(0)->base.level = 70;
+                ccSetLevelParam(GetSpcParam(0), 90);
+                break;
+            }
+            AddItem(0, 15, 0, 50);
+            AddItem(0, 15, 1, 50);
+            AddItem(0, 15, 2, 50);
+            AddItem(0, 15, 3, 50);
+            AddItem(0, 15, 4, 50);
+            AddItem(0, 15, 5, 50);
+            AddItem(0, 15, 6, 50);
+            AddItem(0, 15, 7, 50);
+            AddItem(0, 15, 8, 50);
+            AddItem(0, 15, 9, 50);
+            AddItem(0, 15, 10, 50);
+            AddItem(0, 15, 11, 50);
+        }
+    }
+}
 
 void ccSaveData::SetSpcBaseMsg()
 {
@@ -856,15 +1319,293 @@ void ccSaveData::SetSpcBaseMsg()
 }
 
 #line 2134
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", SetSpcItemTown__10ccSaveDataFv);
+void ccSaveData::SetSpcItemTown()
+{
+    int i;
+    for (i = 1; i < 21; i++) {
+        if ((partyMemberFlag & (1 << i)) && (partyMemberCall & (1 << i))) {
+            int j; ccItemList* il; ccItemList* il0; ccItemList* il1; ccSpcParam* spc;
+            int mn; int dn; int vp; int vpn;
+            il0 = GetItemList(i);
+
+            il1 = spcDefaultItemList[i];
+            spc = GetSpcParam(i);
+
+
+            mn = 0;
+            il = il0;
+            for (j = 0; j < 40; j++) {
+                if (il->category >= 0) {
+                    mn++;
+                }
+
+                il++;
+            }
+
+
+            if (mn - 20 > 0) {
+                dn = 0;
+                while (mn - 20 > dn) {
+                    int j; vp = 9999999;
+                    vpn = -1;
+                    il = il0;
+                    for (j = 0; j < 40; j++, il++) {
+                        if (il->category >= 0) {
+
+                            if (il->category == 10 && il->id >= 0 && il->id <= 5) continue;
+
+
+
+                            if (il->category == 10 && il->id >= 18 && il->id <= 23) continue;
+
+
+
+                            if (il->category == 13 && il->id == 1) {
+                                continue;
+                            }
+
+                            if (i == 1) {
+                                if (il->category == 14 && il->id == 10) continue;
+                            }
+                            int vpr;
+
+                            vpr = ccGetItemPrice(il->category, il->id);
+                            if (vp >= vpr) {
+                                vp = vpr;
+                                vpn = j;
+                            }
+                        }
+                    }
+                    if (vpn >= 0) {
+
+
+                        il = saveData->GetItemList(i) + vpn;
+                        int pr;
+                        pr = spc->base.gold + il->num * vp / 2;
+                        if (pr > 9999999) pr = 9999999;
+                        spc->base.gold = pr;
+                        saveData->DelItem(i, il->category, il->id, il->num);
+                    } else { break; }
+                    dn++;
+                }
+            }
+
+
+            for (j = 0; j < 10; j++) {
+                if (il1->category >= 0) {
+                    int pr; int n; pr = 0;
+                    n = GetItemNum(i, il1->category, il1->id);
+                    if (n < il1->num) {
+                        pr = (il1->num - n) * ccGetItemPrice(il1->category, il1->id);
+                        AddItem(i, il1->category, il1->id, il1->num - n);
+                    }
+                    pr = spc->base.gold - pr;
+                    if (pr < 0) pr = 0;
+                    spc->base.gold = pr;
+                }
+                il1++;
+            }
+        }
+    }
+}
 #line 2230
 
 #line 2247
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", InitTradeItem__10ccSaveDataFv);
+void ccSaveData::InitTradeItem()
+{
+    ccItemList* il; ccTradeList* tl;
+    for (int i = 1; i < 21; i++) {
+        int j; il = GetSpcTradeList(i - 1);
+        tl = spcDefTradeList[i - 1];
+        for (j = 0; j < 16; j++) {
+            *il = tl->lst;
+            tl++;
+            il++;
+        }
+    }
+
+    for (int i = 0; i < 54; i++) {
+        int j;
+        if (i >= 48) {
+            il = saveDataEx->GetNpcTradeList(i - 48);
+            tl = npcDefTradeList[i];
+        }
+        else {
+            il = npcTradeList[i];
+            tl = npcDefTradeList[i];
+        }
+
+        for (j = 0; j < 16; j++) {
+            *il = tl->lst;
+            tl++;
+            il++;
+        }
+    }
+
+    for (int i = 0; i < 24; i++) { int j;
+        for (j = 0; j < 3; j++) { // Retail tests list 0 for all three
+            if (tpcTradeList[i][0][0].category >= 0) {
+                tpcTradeListSW[i][j] = 1;
+            } else {
+                tpcTradeListSW[i][j] = 0;
+            }
+        }
+    }
+}
 #line 2275
 
 #line 2283
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", SetTradeItemTown__10ccSaveDataFv);
+void ccSaveData::SetTradeItemTown()
+{
+    ccItemList* il; ccTradeList* tl; ccItemList* ilt;
+
+
+    for (int i = 1; i < 21; i++) {
+        int j; il = GetSpcTradeList(i - 1);
+        tl = spcDefTradeList[i - 1];
+        for (j = 0; j < 16; j++) {
+            if (tl->sw) {
+                *il = tl->lst;
+
+
+
+
+            }
+            tl++;
+            il++;
+        }
+    }
+
+    for (int i = 0; i < 54; i++) {
+        int j;
+        if (i >= 48) {
+            il = saveDataEx->GetNpcTradeList(i - 48);
+            tl = npcDefTradeList[i];
+        }
+        else {
+            il = npcTradeList[i];
+            tl = npcDefTradeList[i];
+        }
+
+        ilt = il;
+        for (j = 0; j < 15; j++) {
+            if (tl->sw) {
+                *il = tl->lst;
+
+
+
+
+            }
+            tl++;
+            il++;
+        }
+
+
+
+
+        if (rand() & 1) { int ca; int id; int im; short* fe; short* fe0; int j;
+            ca = rand() % 10;
+            id = 0;
+            im = 0;
+            fe = 0;
+            fe0 = 0;
+            switch (ca) {
+            case 0:
+                id = GetSpcParam(0)->equipment.weapon;
+                fe = feTbl1;
+                fe0 = feTbl1;
+                im = f_limitTbl[game->server + 10];
+                break;
+            case 1:
+                id = GetSpcParam(0)->equipment.weapon;
+                fe = feTbl2;
+                fe0 = feTbl1;
+                im = f_limitTbl[game->server + 10];
+                break;
+            case 3:
+                id = GetSpcParam(0)->equipment.weapon;
+                fe = feTbl4;
+                fe0 = feTbl1;
+                im = f_limitTbl[game->server + 10];
+                break;
+            case 4:
+                id = GetSpcParam(0)->equipment.weapon;
+                fe = feTbl5;
+                fe0 = feTbl1;
+                im = f_limitTbl[game->server + 10];
+                break;
+            case 5:
+                id = GetSpcParam(0)->equipment.weapon;
+                fe = feTbl6;
+                fe0 = feTbl1;
+                im = f_limitTbl[game->server + 10];
+                break;
+            case 2:
+                id = GetSpcParam(0)->equipment.weapon;
+                fe = feTbl3;
+                fe0 = feTbl1;
+                im = f_limitTbl[game->server + 15];
+                break;
+            case 6:
+                id = GetSpcParam(0)->equipment.head;
+                fe = feTblH;
+                fe0 = feTblH;
+                im = f_limitTbl[game->server + 10];
+                break;
+            case 7:
+                id = GetSpcParam(0)->equipment.body;
+                fe = feTblA;
+                fe0 = feTblA;
+                im = f_limitTbl[game->server + 10];
+                break;
+            case 8:
+                id = GetSpcParam(0)->equipment.arm;
+                fe = feTblG;
+                fe0 = feTblG;
+                im = f_limitTbl[game->server + 10];
+                break;
+            case 9:
+                id = GetSpcParam(0)->equipment.leg;
+                fe = feTblB;
+                fe0 = feTblB;
+                im = f_limitTbl[game->server + 10];
+                break;
+            }
+            if (im) {
+                for (j = 0; j < im; j++) {
+                    if (id == fe0[j]) {
+                        j += rand() % 4 - 1;
+                        if (j > im) {
+                            j = im;
+                        } else if (j < 0) {
+                            j = 0;
+                        }
+                        id = fe[j];
+                        im = 0;
+                        break;
+                    }
+                }
+                if (im == 0) {
+                    int j;
+                    im = 0;
+                    for (j = 0; j < 15; j++) {
+                        if (ilt->category == ca && ilt->id == id) {
+                            im++;
+                            break;
+                        }
+                        ilt++;
+                    }
+                    if (!im) {
+                        il->category = ca;
+                        il->id = id;
+                        il->num = 1;
+                    }
+                }
+            }
+        }
+
+    }
+}
 #line 2428
 
 int ccCheckSkillCount(ccEquipment* eq, int sn, ccSpcParam* d)
