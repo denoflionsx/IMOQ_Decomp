@@ -62,9 +62,157 @@ def align_small_data(data, minimum):
 
 
 def make_undefined(data, offset):
-    struct.pack_into('<II', data, offset + 4, 0, 0)
-    data[offset + 12] = STB_GLOBAL << 4
-    struct.pack_into('<H', data, offset + 14, 0)
+    struct.pack_into('<II', data, offset + 4, 0, 0)  # value, size
+    data[offset + 12] = STB_GLOBAL << 4  # STT_NOTYPE
+    struct.pack_into('<H', data, offset + 14, 0)  # SHN_UNDEF
+
+
+def extern_sections(data, names, data_literals=None):
+    """Undefine exported symbols of removed sections; bind each used file-local literal to the retail literal with its bytes.
+    Returns removed section names and {local: retail} bindings."""
+    elf = read_elf(data)
+    sections = list(elf.iter_sections())
+    targets = {index: section.name for index, section in enumerate(sections) if section.name in names}
+    used = set()
+    for section in sections:
+        if section['sh_type'] != 'SHT_REL' or section['sh_info'] in targets:
+            continue
+        source = sections[section['sh_info']]
+        if source['sh_flags'] & 2 and source.name not in ('.discard', '.ctor'):  # allocated sections that are linked
+            used.update(relocation['r_info_sym'] for relocation in section.iter_relocations())
+    owners = {}
+    for name, value in (data_literals or {}).items():
+        owners.setdefault(value, []).append(name)
+    missing, bound = [], {}
+    for index, (offset, symbol) in enumerate(symbols(elf)):
+        if symbol['st_shndx'] not in targets or symbol['st_info']['type'] == 'STT_SECTION':
+            continue
+        if symbol['st_info']['bind'] != 'STB_LOCAL':
+            make_undefined(data, offset)
+            continue
+        if index not in used:
+            continue
+        section = sections[symbol['st_shndx']]
+        value = section.data()[symbol['st_value']:symbol['st_value'] + symbol['st_size']]
+        candidates = owners.get(value, [])
+        if symbol.name.startswith('@') and len(candidates) == 1:
+            make_undefined(data, offset)
+            bound[symbol.name] = candidates[0]
+        else:
+            missing.append(symbol.name)
+    if missing:
+        raise ValueError(f'cannot discard sections defining file-local symbols: {missing}')
+    return sorted(set(targets.values())), bound
+
+
+def dropped_rodata(elf, dropped):
+    """Literal sections whose every user is discarded: a function, a vtable, or such a literal (type records)."""
+    users = {}
+    for section in elf.iter_sections():
+        if section['sh_type'] != 'SHT_REL':
+            continue
+        source = elf.get_section(section['sh_info'])
+        if not source['sh_flags'] & 2 or source.name in ('.ctor', '.discard'):
+            continue
+        symtab = elf.get_section(section['sh_link'])
+        for relocation in section.iter_relocations():
+            target = symtab.get_symbol(relocation['r_info_sym'])['st_shndx']
+            if isinstance(target, int) and elf.get_section(target).name == '.rodata':
+                users.setdefault(target, set()).add(section['sh_info'])
+    gone = set(dropped)
+    while True:
+        more = {index for index, sources in users.items() if index not in gone and sources <= gone}
+        if not more:
+            return gone
+        gone |= more
+
+
+def bind_literals(data, literals):
+    """Share identical compiler literals and fallbacks within a partial unit."""
+    elf = read_elf(data)
+    sections = list(elf.iter_sections())
+    entries = list(symbols(elf))
+    references, used, relocated = set(), set(), set()
+    for section in sections:
+        if section['sh_type'] != 'SHT_REL':
+            continue
+        source = sections[section['sh_info']]
+        if source.name == '.rodata':
+            relocated.add(section['sh_info'])
+        if not source['sh_flags'] & 2 or source.name in ('.discard', '.ctor'):
+            continue
+        table = elf.get_section(section['sh_link'])
+        for relocation in section.iter_relocations():
+            references.add(relocation['r_info_sym'])
+            used.add(table.get_symbol(relocation['r_info_sym'])['st_shndx'])
+    pooled = {}
+    for _, symbol in entries:
+        index = symbol['st_shndx']
+        if (symbol.name.startswith('@') and index in used and index not in relocated
+                and isinstance(index, int) and sections[index].name == '.rodata' and symbol['st_value'] == 0):
+            pooled.setdefault(sections[index].data(), set()).add(index)
+    placeholders = {symbol.name: symbol for _, symbol in entries if isinstance(symbol['st_shndx'], int)}
+    literal_counts = Counter(literals.values())
+    owners = {}
+    for name, symbol in placeholders.items():
+        index = symbol['st_shndx']
+        value = literals.get(name)
+        if (value and literal_counts[value] == 1 and value.endswith(b'\0') and all(32 <= byte < 127 for byte in value[:-1])
+                and index not in relocated and sections[index].name == '.rodata'
+                and symbol['st_value'] == 0 and symbol['st_size'] == sections[index]['sh_size']
+                and sections[index].data()[:len(value)] == value and not any(sections[index].data()[len(value):])):
+            owners.setdefault(value, set()).add(index)
+    folded = {}
+    for value, candidates in pooled.items():
+        targets = owners.get(value, set()) - candidates
+        if len(candidates) != 1 or len(targets) != 1:
+            continue
+        source, target = next(iter(candidates)), next(iter(targets))
+        if sections[target]['sh_addralign'] >= sections[source]['sh_addralign']:
+            folded[source] = target
+    if folded:
+        for offset, symbol in entries:
+            if symbol['st_shndx'] in folded:
+                # The placeholder's symbol spans the section; MWLD rejects overlapping sizes.
+                struct.pack_into('<I', data, offset + 8, 0)
+                struct.pack_into('<H', data, offset + 14, folded[symbol['st_shndx']])
+        rename_sections(data, dict.fromkeys(folded, '.discard'))
+        pooled = {value: {folded.get(index, index) for index in indices} for value, indices in pooled.items()}
+    bound = set()
+    for index, (offset, symbol) in enumerate(entries):
+        if index not in references or symbol['st_shndx'] != 'SHN_UNDEF' or symbol.name not in literals:
+            continue
+        value = literals[symbol.name]
+        matches = pooled.get(value, [])
+        if not matches and symbol.name in placeholders:
+            continue
+        if len(matches) != 1:
+            raise ValueError(f'{symbol.name}: expected one live compiler literal, found {len(matches)}')
+        # Unsized: the compiler literal's own symbol spans the section, and MWLD rejects overlapping sizes.
+        struct.pack_into('<II', data, offset + 4, 0, 0)
+        data[offset + 12] = (STB_GLOBAL << 4) | 1  # STT_OBJECT; objcopy localizes the alias below.
+        struct.pack_into('<H', data, offset + 14, next(iter(matches)))
+        bound.add(symbol.name)
+    return bound
+
+
+def bind_placeholders(data):
+    """Bind undefined references to same-named definitions; mwccgap leaves them undefined."""
+    elf = read_elf(data)
+    defined = {symbol.name: symbol for _, symbol in symbols(elf) if symbol.name and isinstance(symbol['st_shndx'], int)}
+    bound = set()
+    for offset, symbol in symbols(elf):
+        target = defined.get(symbol.name)
+        if symbol['st_shndx'] != 'SHN_UNDEF' or target is None:
+            continue
+        # Exported fallbacks resolve at link time; binding would localize them.
+        if target['st_info']['type'] == 'STT_FUNC' and target['st_info']['bind'] == 'STB_GLOBAL':
+            continue
+        struct.pack_into('<II', data, offset + 4, target['st_value'], target['st_size'])
+        data[offset + 12] = (STB_GLOBAL << 4) | 1  # STT_OBJECT; objcopy localizes the alias below.
+        struct.pack_into('<H', data, offset + 14, target['st_shndx'])
+        bound.add(symbol.name)
+    return bound
 
 
 def rename_sections(data, renamed):
