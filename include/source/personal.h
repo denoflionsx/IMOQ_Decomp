@@ -314,6 +314,11 @@ public:
     {
         return bodyPtr;
     }
+
+    unsigned char GetFirstTime()
+    {
+        return firstTime;
+    }
 }; /* size 0x260 */
 typedef char check_size_ccAI[sizeof(ccAI) == 0x260 ? 1 : -1];
 
