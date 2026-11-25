@@ -23746,6 +23746,10 @@ void ccMenuCtrl::RegistNpcMenu()
     }
 }
 
+static int ccGetRegistItemEnd(int type);
+static int ccCheckRegistItem(int type, int id);
+static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, int* max);
+
 static short D_006822E0[4][2] = { { 6, 0 }, { 4, 0 }, { 3, 0 }, { 2, 0 } };
 static int D_006822F0[4][6] = {
     { 0, 1, 2, 3, 4, 5 },
@@ -23756,7 +23760,157 @@ static int D_006822F0[4][6] = {
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RegistMenu__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RegistMenuDisp__10ccMenuCtrlFv);
+// Mutation: one page of a registry list; ids the player never had stay dark
+void ccMenuCtrl::RegistMenuDisp()
+{
+    ccMenuList* ml;
+    int x;
+    int n1;
+    char str[177];
+    int kn;
+    int ski;
+    int my;
+    int type;
+    int end;
+    int i;
+    int ca;
+    int id;
+    int y;
+
+    ml = &menuList[menu];
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(kanjiAlpha);
+    menuWindow->SetColor(7);
+    menuKanji->SetColor(7);
+    itemIcon->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuKanji->SetAlpha(kanjiAlpha);
+    itemIcon->SetAlpha(kanjiAlpha);
+    menuWindow->SetType(1);
+    itemIcon->SetTexPos(0, 288, 9);
+    itemIcon->SetSize(14, 16);
+#pragma stale_hascall(1)
+    menuWindow->SetPos(39.0f, 96.0f);
+    menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
+    if (ml->y < ml->my) {
+        menuWindow->SetPos(39.0f, 96.0f);
+        menuWindow->DispScrollBar(ml->x, ml->y, ml->dy, ml->my);
+    }
+
+    menuWindow->SetPos(55.0f, 64.0f);
+    menuWindow->DispButton(4);
+    x = (ml->x + 2) * 14 + 23; menuWindow->SetPos(x, 64.0f);
+    menuWindow->DispButton(6);
+    menuWindow->SetCenter(0.0f, 0.0f);
+    if (kanjiAlpha > 0) {
+        menuKanji->SetClm(16, 0, 0, 1);
+        x = (ml->page + 2) * 14 + 39; menuKanji->SetPos(x, 84.0f);
+        menuKanji->MakePacket(0, 1);
+        menuKanji->Extract(ccKanjiStrSeparate(registMenuSubTag[ml->index], ml->page));
+    }
+
+    n1 = ml->x;
+    if (ml->y < ml->my) {
+        n1--;
+    }
+
+    menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, n1, ml->select + (ml->page << 8), alpha, 3);
+    if (kanjiAlpha > 0) {
+        kn = 0;
+        ski = 0;
+        settingKanji[0]->SetClm(16, 0, 0, 1);
+        settingKanji[1]->SetClm(16, 0, 0, 1);
+        str[0] = 0;
+        my = 0;
+        type = D_006822F0[ml->index][ml->page];
+        end = ccGetRegistItemEnd(type);
+        for (i = 0; i < end; i++) {
+            if (ccCheckRegistItem(type, i)) {
+                continue;
+            }
+
+            if (ml->dy <= my) {
+                // Types 0 to 14 are item categories; the others map onto them
+                ca = type;
+                id = i;
+                switch (type) {
+                case -1:
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                case 10:
+                case 11:
+                case 12:
+                case 13:
+                case 14:
+                    break;
+                case -2:
+                    if (i < 24) {
+                        ca = 10;
+                    }
+                    else {
+                        ca = 13;
+                        id = i - 24;
+                    }
+                    break;
+                case -3:
+                    ca = 15;
+                    id = i + 26;
+                    break;
+                case -4:
+                    ca = 15;
+                    break;
+                }
+
+                ccKanjiStrcat(str, ccGetItemName(ca, id), 16);
+                if (!saveDataEx->CheckFlag(type, i)) {
+                    settingKanji[ski]->SetColor(0);
+                    itemIcon->SetColor(0);
+                }
+                else {
+                    settingKanji[ski]->SetColor(7);
+                    itemIcon->SetColor(7);
+                }
+
+                settingKanji[ski]->SetAlpha(kanjiAlpha);
+                itemIcon->SetAlpha(kanjiAlpha);
+                y = (kn + ski * 8) * 20 + 112;
+                if (ca != 15) {
+                    itemIcon->SetPos(51.0f, y);
+                    itemIcon->MakePacket(ccGetItemIcon(ca, id), 1);
+                }
+
+                settingKanji[ski]->SetPos(67.0f, y);
+                settingKanji[ski]->MakePacket(kn, 1);
+                kn++;
+                if (kn >= 8) {
+                    settingKanji[ski]->Extract(str);
+                    str[0] = 0;
+                    kn = 0;
+                    ski++;
+                }
+
+                if (ski > 0) {
+                    break;
+                }
+            }
+
+            my++;
+        }
+
+        if (kn) {
+            settingKanji[ski]->Extract(str);
+        }
+    }
+}
 
 // End of registry list type's item ids
 static int ccGetRegistItemEnd(int type)
