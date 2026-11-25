@@ -6573,7 +6573,80 @@ int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
 }
 
 #line 15278
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandHealPlz__4ccAIFv);
+int ccAI::ChatCommandHealPlz()
+{
+    int result = 0;
+
+
+
+
+    if (!(skillMask & 4)) return result;
+
+    if (!firstTime) {
+        if (count % 10 != 0) return 0;
+    }
+
+
+    ccChar* bp = bodyPtr;
+    ccCondition* cd = bp->GetCondition();
+    if (bp->condition.confusion || cd->sleep || cd->charm || cd->paralysis || cd->dead) return 0;
+
+
+    if (bp->skillID > 1) return result;
+
+    if (!((ccSpcChar*)bp)->CheckAction(6) && !((ccSpcChar*)bp)->CheckAction(7)) return 0;
+
+
+    if (CheckHealingSchedule()) return 0;
+
+
+
+    if (InBattle(game) == 1) {
+        result = HealPlzBattleMode();
+    }
+    else {
+
+
+
+        result = HealPlzNormalMode();
+    }
+
+
+    if (game->inBattle != 1 && CheckHealParty(100.0f) <= 0) {
+
+
+        if (strategy == 3) {
+            selfFlag = 1;
+            skillMask = 4;
+
+
+        }
+        else {
+            skillMask = 0;
+        }
+
+
+
+        if (chatCmd == 16) {
+
+
+            chatCmd = -1;
+            chatCmdFlag = 0;
+        }
+    }
+
+
+
+
+
+
+
+
+
+    if (firstTime) firstTime = 0;
+
+    return result;
+}
 
 // Returns 1 if it acts itself
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ResurrectSPC__4ccAIFi);
