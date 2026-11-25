@@ -112,9 +112,9 @@ level-up, party-chat and both mail tables, emit every type in retail order with 
 references between entries. Across the 213 files, 9,561 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Comparing the full definitions of the types they reference gives 9,533 of
-50,846 in order, with 1,546 definitions at their original position in the file.
+50,846 in order, with 1,547 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,139 of
+When each type is identified by the file variables that refer to it, 2,140 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,062 retail
@@ -213,14 +213,18 @@ All 34 owned `mother.cpp` line tables and function attributes now match retail
 exactly. All 34 native functions remain exact, including all 117 source rows in
 `ccSetupGameCtrl`.
 
-All row addresses agree in 4,196 of 4,397 line tables. Of those, 4,185 also
-reproduce every column and the spacing between source lines, and 4,181 match
+Thirteen of the fourteen owned `sprite.cpp` line tables match retail byte for
+byte, including all 29 source rows in `ccSprite::SendPacket`. All fourteen
+native functions and their function attributes remain exact.
+
+All row addresses agree in 4,197 of 4,397 line tables. Of those, 4,186 also
+reproduce every column and the spacing between source lines, and 4,182 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
 nested `if` blocks and separate assignments. Four tables differ only in their absolute source lines, and eleven more in
-line spacing. The other 201 lack 1,029 retail rows and have 63 extra rows.
+line spacing. The other 200 lack 1,027 retail rows and have 63 extra rows.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,

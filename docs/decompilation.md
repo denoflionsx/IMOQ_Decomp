@@ -6199,6 +6199,20 @@ remaining pointer resets. All 14 compiler-only functions and the function
 attributes remain exact, as do all five image hashes; raw changes are confined
 to debug sections.
 
+`ccSprite::SendPacket` reads `layer` into `l`, tests it, and obtains the active
+layer explicitly. Expanding the inferred `LayerOf` call restores rows at `+0x24`
+and `+0x2c`. A short flipped-sprite return keeps the final packet resets and
+function close on consecutive rows. The two root declarations share the opening
+brace row, and the second packet-count local shares its `else` row; their
+scopes and order remain intact. These forms and recorded gaps reproduce all
+29 source rows at lines 200–265. Preserve both DMA layouts, packet-control APIs,
+texture-tag submission, transform and resets. Private-name positions are
+regenerated with `tools/name_counter.py refresh`; all nondebug sections and
+the raw symbol table remain exact. Thirteen of fourteen owned line tables,
+all fourteen native functions and all function attributes are exact, and all
+five image hashes pass. Type-entry and full-definition original-position
+counts each increase by one, as does the variable-owned type subsequence.
+
 `MailList_control::TempResDataDel` keeps each array deletion, pointer reset
 and `flg = 1` on the guard line. Separate actions add six source rows. The
 short guards and recorded gaps reproduce the complete five-row table at

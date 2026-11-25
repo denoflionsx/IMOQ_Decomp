@@ -2,7 +2,7 @@
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
 #pragma name_counter 900000
 #pragma name_counter 689 after 30
-#pragma name_counter 1089 after 275
+#pragma name_counter 1089 after 273
 #line 2
 #include "libvu0.h"
 #include "system/fade.h"
@@ -210,47 +210,73 @@ static inline void SendTexTag(ccLayer* l, ccDma* t)
     AddPacketFront(&l->packetCtrl, &t->dmaTag, &t->dmaTag);
 }
 
+#line 199
 void ccSprite::SendPacket()
-{
-    ccLayer* l;
-    ccDma* p;
+{ ccLayer* l; ccDma* p;
+    if (flipFlag) return;
 
-    if (!flipFlag) {
-        l = LayerOf(this);
-        if (packetNum && packet) {
-            p = &packet[9];
-            p->ul128 = 0;
-            if (ctrl & 8) {
-                int pn;
-
-                pn = packetNum * (nreg + 1);
-                p->ul32[2] = 0x11000000;
-                p->ul32[3] = pn | 0x50000000;
-                ((ccDma*)((char*)p + (pn << 4) + 16 - ((nreg + 1) << 4)))->ul64[0] |= 0x8000;
-                p->ul64[0] = (unsigned int)(((unsigned int)(((pn + 1) << 4) + 15) >> 4) + 0x1FFFFFFF); AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
-            }
-            else {
-                int pn;
-
-                pn = packetNum * nreg;
-                p->ul32[2] = 0x11000000;
-                p->ul32[3] = (pn + 1) | 0x50000000;
-                p[1].ul64[0] = tag[0];
-                p[1].ul64[1] = tag[1];
-                p[1].ul32[0] |= packetNum;
-                p->ul64[0] = (unsigned int)(((unsigned int)(((pn + 2) << 4) + 15) >> 4) + 0x1FFFFFFF); AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
-            }
-        }
-
-        if (packet) {
-            SetTag((ccSpriteTex*)packet);
-            SendTexTag(l, packet);
-            Trans();
-        }
-
-        packetNum = 0;
-        packet = 0;
+    l = layer;
+    if (!l) {
+        l = ccLayer::GetActive();
     }
+
+
+
+    if (packetNum && packet) {
+
+
+
+
+
+
+
+
+
+
+        p = &packet[9];
+
+
+
+
+        p->ul128 = 0;
+
+        if (ctrl & 8) {
+            int pn;
+            pn = packetNum * (nreg + 1);
+
+
+            p->ul32[2] = 0x11000000;
+            p->ul32[3] = pn | 0x50000000;
+
+
+            ((ccDma*)((char*)p + (pn << 4) + 16 - ((nreg + 1) << 4)))->ul64[0] |= 0x8000;
+
+            p->ul64[0] = (unsigned int)(((unsigned int)(((pn + 1) << 4) + 15) >> 4) + 0x1FFFFFFF); AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
+        }
+        else { int pn;
+            pn = packetNum * nreg;
+
+
+            p->ul32[2] = 0x11000000;
+            p->ul32[3] = (pn + 1) | 0x50000000;
+
+
+            p[1].ul64[0] = tag[0];
+            p[1].ul64[1] = tag[1];
+            p[1].ul32[0] |= packetNum;
+            p->ul64[0] = (unsigned int)(((unsigned int)(((pn + 2) << 4) + 15) >> 4) + 0x1FFFFFFF); AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
+        }
+    }
+
+    if (packet) {
+
+        SetTag((ccSpriteTex*)packet);
+        SendTexTag(l, packet);
+        Trans();
+    }
+
+    packetNum = 0;
+    packet = 0;
 }
 
 #line 307
