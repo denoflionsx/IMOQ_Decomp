@@ -3768,9 +3768,7 @@ float WORLD::GetHeight(float xpos, float ypos)
 
 void WORLD::SetFood()
 {
-    int i;
-    int j;
-    int k;
+    int i; int j; unsigned int k;
     ccSubstSearchResult result;
     ccCoord* coord;
     sceVu0FVECTOR pos;
