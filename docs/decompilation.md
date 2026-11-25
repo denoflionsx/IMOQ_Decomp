@@ -7393,8 +7393,8 @@ recorded order. All 177 rows reproduce retail lines 2700–3093 byte for byte;
 all function attributes match. Raw changes stay in debug sections and
 normalized private numeric suffixes, and the data audit passes. Type-entry
 and full-definition original-position counts each lose one; subsequences,
-variable-owned types and declaration mappings are unchanged. A forward 2691
-directive preserves the following setup helper's original comment line.
+variable-owned types and declaration mappings are unchanged. The following
+setup helper uses its own 3094 comment anchor.
 
 `ccThBoss08bDelete` leaves one blank line between its opening brace and
 `delete`. With the file-scope anchor at 565, all three rows reproduce retail
@@ -7452,6 +7452,15 @@ clearing, heading adjustment, the postincremented stop counter, indefinite
 and skill waits, and target validation before pattern advancement. Only
 `.line` changes in the raw object; type-order metrics and declaration mappings
 are unchanged. The damage handler stays at 1455.
+
+`ccBoss08_b::SetupRoot` groups adjacent locals into five declaration rows,
+preserving their types, order and scope. With recorded gaps, all 22 rows
+reproduce retail lines 3096–3136 byte for byte. Keep the five-root spacing
+formula, random side-offset call, matrix rotation/application order, position
+conversion and final position/direction copies unchanged. Only `.line`
+changes in the raw object; type-order metrics and declaration mappings are
+unchanged. Replace the old forward comment directive with 3094; root entry
+stays at 3138.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while

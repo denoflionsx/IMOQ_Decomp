@@ -2479,37 +2479,46 @@ void ccBoss08_b::OnThinkRootDrain()
     }
 }
 
-#line 2691
+#line 3094
 // Spaces the roots toward the target with random side offsets
 void ccBoss08_b::SetupRoot()
 {
-    sceVu0FVECTOR tposP;
-    float dist;
-    sceVu0FMATRIX mat;
-    sceVu0FMATRIX mat2;
-    sceVu0FVECTOR offset;
-    sceVu0FVECTOR rndOffset;
+    sceVu0FVECTOR tposP; float dist;
+    sceVu0FMATRIX mat; sceVu0FMATRIX mat2;
+    sceVu0FVECTOR offset; sceVu0FVECTOR rndOffset;
     sceVu0FVECTOR rp;
-    ccBoss08Root* roots;
-    int i;
-
+    ccBoss08Root* roots; int i;
     ccTransPosW2P(tposP, targetPos);
     dist = ccGetDist(posP, tposP);
+
+
+
+
+
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixZ(mat, mat, -1.5707964f);
     sceVu0RotMatrixZ(mat, mat, targetDirc);
+
+
+
     sceVu0RotMatrixZ(mat2, mat, -1.5707964f);
+
+
     roots = GetRootTbl();
     for (i = 0; i < 5; i++) {
         ZERO_VECTOR(offset);
         offset[0] = dist * (i + 1) / 6.0f;
         sceVu0ApplyMatrix(offset, mat, offset);
+
+
         ZERO_VECTOR(rndOffset);
         rndOffset[0] = ccRandF(100.0f);
         sceVu0ApplyMatrix(rndOffset, mat2, rndOffset);
         sceVu0AddVector(offset, offset, rndOffset);
+
         sceVu0AddVector(rp, posP, offset);
         ccTransPosP2W(rp, rp);
+
         sceVu0CopyVector(roots[i].pos, rp);
         sceVu0CopyVector(roots[i].dirc, dirc);
     }
