@@ -410,13 +410,9 @@ void Data_Control::LoadData()
 
 void Data_Control::DispButton(int dx, int dy)
 {
-    float spd;
-    int bn;
-    float sp0;
-    float sp1;
-    int cc;
-    float x;
-    float y;
+    float spd; int bn;
+    float sp0; float sp1;
+    float x; float y;
     if (ccSys->GetFrameRate() == 2) {
         spd = ccSys->count % 24;
         sp0 = 12.0f;
@@ -433,8 +429,7 @@ void Data_Control::DispButton(int dx, int dy)
     }
     spd = 16.0f + 112.0f * spd / sp0;
     bn = spd;
-    cc = bn;
-    spd = 128.0f - cc;
+    spd = 128.0f - bn;
     spd /= 600.0f;
     spd += 0.9f;
 

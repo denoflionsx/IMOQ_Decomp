@@ -382,7 +382,17 @@ ccThStaffRollCtrl::~ccThStaffRollCtrl()
 
 void ccThStaffRollCtrl::Main()
 {
-    if (m_pageNum > m_pageIndex) {
+
+
+
+
+
+
+
+
+
+    if (m_pageIndex < m_pageNum) {
+
         ccLayer::active = m_layer;
 
         switch (m_status) {
@@ -501,7 +511,7 @@ void ccThStaffRollCtrl::BuildPage(int page)
             lineIndex = 18;
         }
 
-        m_lineTbl[lineIndex].SetLink(dataTbl);
+        lineTbl[lineIndex].SetLink(dataTbl);
 
         dataTbl++;
     }
@@ -908,9 +918,9 @@ void ccThStaffRollLine::StopChar(int n)
     int exitNum;
 
     while (n--) {
+        tbl = StopFlgTbl();
         tblNum = 44;
         exitNum = tblNum;
-        tbl = StopFlgTbl();
         while (1) {
             if (exitNum--) {
                 index = abs(rand() % 44);
