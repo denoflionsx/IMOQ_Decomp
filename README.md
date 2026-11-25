@@ -121,8 +121,8 @@ Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,868 of 4,397 line tables. Of those, 2,911 also
-reproduce every column and the spacing between source lines, and 2,889 match
+All row addresses agree in 3,869 of 4,397 line tables. Of those, 2,912 also
+reproduce every column and the spacing between source lines, and 2,890 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:
@@ -140,8 +140,6 @@ request-pointer and offset guards; source-line spacing still differs.
 only the status increment at `+0x20C` is one source line late.
 `ccBossEffIceBreak::Draw` reproduces all 36 retail row addresses; four
 source rows remain one line late around the flash compiler-state pragmas.
-`ccBoss02::EnemyAttack` retains all retail row addresses, with two extra
-condition-branch rows at `+0x50` and `+0xA8`.
 `ccBoss08Seed::Main` reproduces all 43 retained retail rows, with one extra
 epilogue row at `+0x344`.
 `ccBoss08_c::OnThinkTeraLaser` reproduces all 204 retained rows with no extra

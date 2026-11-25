@@ -5634,11 +5634,15 @@ APIs unchanged. All 77 compiler-only functions remain exact, and raw changes
 are confined to debug sections.
 
 `ccBoss02::EnemyAttack` keeps the random test nested inside the PP guard.
-Flattening the tests into one `&&` condition, even while preserving the unused
-byte flag and both values, changes native branches: the compiler-only function
-scores 96.61% and the GCMN checksum fails. The original nested form is restored
-byte for byte. Its extra source rows at `+0x50` and `+0xA8` remain unresolved;
-the combined condition inferred by m2c is not a native match.
+Both guard openings and the short true-flag assignment share one source row;
+the inner false assignment follows its unbraced `else`. This removes the
+extra rows at `+0x50` and `+0xA8` while preserving the original nested control
+flow and unused byte flag. All four rows reproduce retail lines 3356–3370
+byte for byte; only `.line` changes in the raw object. Function attributes,
+type-order metrics and declaration mappings are unchanged, and all 54
+compiler-only functions remain exact. The following attack anchor stays at 3372. Flattening the tests into one `&&` condition, even while
+preserving the flag and both values, changes native branches: that trial
+scores 96.61% and fails the GCMN checksum. Retain the nested form.
 
 `kyviaCore::InitData` and `ResetData` clear the five Gomora flags with an
 empty loop whose increment expression is `GomoraFlg[no++] = 0`. A separate

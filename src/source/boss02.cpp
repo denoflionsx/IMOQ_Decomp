@@ -2564,24 +2564,22 @@ int ccBoss02::MagicDamage(float*, int mode)
 
 }
 
-#line 3178
+#line 3355
 void ccBoss02::EnemyAttack()
 {
     unsigned char flg;
-
-    if (bdata->maxPP / 2 <= bparam->PP) {
-        if ((float)fabs((double)(ccRand() % 101)) < 30.0f) {
-            flg = 1;
-        }
-        else {
+    if (bdata->maxPP / 2 <= bparam->PP) { if ((float)fabs((double)(ccRand() % 101)) < 30.0f) flg = 1;
+        else
             flg = 0;
-        }
     }
     else {
         flg = 0;
     }
 
     ChangeAction(5, 3, 4);
+
+
+
 }
 
 #line 3372
