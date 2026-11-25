@@ -109,10 +109,10 @@ share a type reference, under the same comparison. Six files keep retail's 14
 unreferenced array types through locals of `DroppedArrays` stand-ins that the
 link removes. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,561 of 50,846 type entries
+references between entries. Across the 213 files, 9,562 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,535 of
-50,846 in order, with 1,546 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,534 of
+50,846 in order, with 1,547 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,139 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -218,7 +218,8 @@ including all 328 source rows in `ccSprite::MakePacketStr`. All fourteen
 native functions and their function attributes remain exact.
 
 Twenty-six of the 27 owned `libhit.cpp` line tables match retail byte for byte,
-including all 69 rows in `collisionLM`. All 27 native functions
+including all 69 rows in `collisionLM`. `collisionQM` reproduces all 141 retained
+rows with none extra; three edge-test rows remain missing. All 27 native functions
 and their function attributes remain exact.
 
 All row addresses agree in 4,201 of 4,397 line tables. Of those, 4,190 also
@@ -228,7 +229,7 @@ their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
 nested `if` blocks and separate assignments. Three tables differ only in their absolute source lines, and eleven more in
-line spacing. The other 196 lack 1,020 retail rows and have 63 extra rows.
+line spacing. The other 196 lack 1,018 retail rows and have 63 extra rows.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,

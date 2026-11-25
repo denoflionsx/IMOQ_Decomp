@@ -6267,6 +6267,22 @@ functions and all function attributes are exact, and all five image hashes
 pass. Only debug sections change. The full-definition type subsequence
 increases by one; all other aggregate debug metrics remain unchanged.
 
+`collisionQM` uses its matched `collisionLM` sibling's explicit single-object
+bounds bypass and shared polygon-advance path. These restore rows at `+0x130`
+and `+0xae4`. Every rejection path still advances `poly` before the loop
+increments `j`. Grouped declarations, verified short guards and joined branches,
+recorded gaps and a file-scope anchor align all 141 retained source rows at
+lines 1432–1819, with no extra rows. Three rows at `+0x4d4`, `+0x5ec` and `+0x734`
+remain missing from the edge zero-vector tests. Separate first-component loads
+into `de`, `t` or `ds` change float registers, so the matching compound tests
+remain. Preserve face, edge and vertex fallback order, closest-point selection,
+step/event flags, result saturation and scratch restoration. The following
+inline helper retains its prior source coordinates. All 27 native functions
+and function attributes remain exact, all five image hashes pass, and only
+debug sections change. The type-entry subsequence increases by one, the
+full-definition subsequence decreases by one, and both original-position counts
+increase by one; other aggregate debug metrics remain unchanged.
+
 `MailList_control::TempResDataDel` keeps each array deletion, pointer reset
 and `flg = 1` on the guard line. Separate actions add six source rows. The
 short guards and recorded gaps reproduce the complete five-row table at
