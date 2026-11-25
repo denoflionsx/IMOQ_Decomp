@@ -367,32 +367,62 @@ void ccThBoss03(ccTscb* tscb)
         tscb->Breath(1);
 }
 
-#line 846
+#line 878
 ccBoss03::ccBoss03()
 {
-    ccBoss03Leaf* slv;
-    int i;
-
+    ccBoss03Leaf* slv; int i;
     SetBaseParam(ccGetBossParam(2), &param);
+
+
     actAnmTbl = Boss03AnmTbl;
+
+
     OffExit();
+
     OnDraw();
+
     OnBodyHit();
+
     OnCheatHP();
+
+
+
+
+
     ((ccChar*)plw.pw)->GetPos(pos);
     ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
+
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
+
+
     ccsc = ccStream::GetCCSAdrs("x31");
+
+
     clump = 0;
+
+
     m_clumpx = 0;
+
+
     m_clumpw = 0;
+
+
+
     anm = new ccAnm;
+
+
+
     m_anmw = new ccAnm;
+
+
+
     m_actCnt = 0;
     m_growInterval = 0;
     m_bEpitaph = 0;
@@ -412,7 +442,13 @@ ccBoss03::ccBoss03()
     m_bReserveLeafDrop = 0;
     m_explodeLeafNum = 0;
     m_leafGrowSE = -1;
+
+
+
+
     m_bNoLeaf = 0;
+
+
     ccBoss03Leaf::cmn_ccsc = ccscEff;
     slaveNum[0] = 12;
     slaveCtrl[0] = new ccBoss03Leaf[12];
@@ -422,11 +458,23 @@ ccBoss03::ccBoss03()
         slv++;
     }
 
+
+
     ccEntryCmnd(this);
     ChangeAction(0, 3, 4);
     {
-        ENTRYAFTERIMAGE_T ai;
 
+
+
+
+
+
+
+
+
+
+
+        ENTRYAFTERIMAGE_T ai;
         ai.color = 0xFFFFFF;
         ai.colorAlpha = 100.0f;
         ai.colorSpd = 0.0f;
@@ -435,10 +483,8 @@ ccBoss03::ccBoss03()
         ai.transSpd = (ai.transparency - 1.0f) / ai.maxFrame;
         memcpy(&m_aiLaser, &ai, sizeof(ENTRYAFTERIMAGE_T));
     }
-
     {
         ENTRYAFTERIMAGE_T* t = &m_eai;
-
         t->maxFrame = 20.0f;
         t->color = -1;
         t->colorAlpha = 100.0f;
@@ -446,17 +492,22 @@ ccBoss03::ccBoss03()
         t->transparency = 1.0f;
         t->transSpd = -0.05f;
     }
-
     InitBossEffect(64);
     InitCenterPos();
     InitStageEffect();
     InitAfterImage(anm, 5);
+
+
     bossBlur->Enable();
     bossBlur->SetAbgr(0x48808080);
     bossBlur->SetScale(1.01f);
     m_blurRad = 0.0f;
     m_blurScale = 1.005f;
+
+
     SetPatternTbl(boss03EpitaphActTbl);
+
+
     m_bReserveLeafDrop = 1;
 }
 

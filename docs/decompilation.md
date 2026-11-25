@@ -7675,6 +7675,18 @@ leaf/shock setup APIs, twelve-shock loop, state transitions, damage/camera
 sequence and every frame-sound group. Native code and function attributes
 remain exact; only the compiler object's `.line` section changes.
 
+`ccBoss03::ccBoss03` places `slv` and `i` on one declaration row, preserving
+their order and scope. Recorded gaps reproduce all seventy-eight real rows
+at lines 879–1019 and the complete retail line table byte for byte. Preserve
+base/member construction, animation allocations, twelve-leaf allocation and
+master setup, scoped after-image initialization, state stores and boss APIs.
+Its own 878 anchor replaces the obsolete forward 846 anchor. All 75
+compiler-only functions and function attributes remain exact; only the raw
+`.line` section changes. A unit-wide comparison finds 73 of the 75 owned
+retail line tables byte-exact and every associated function attribute exact.
+Only the documented `CheckEpitaph` extra closing-brace row and `InitAtOnce`
+missing second pause-store row remain.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
@@ -9145,9 +9157,8 @@ completion-flag store initializes the `for` loop, and its single `Breath(1)`
 body occupies the next line. Recorded gaps reproduce all ten real rows at
 lines 836–866 and the complete retail line table byte for byte. Preserve
 allocation, deletion callback, thread parameters, virtual main/exit calls and
-one-frame waits. The following constructor keeps its prior file-scope source
-anchor until its own layout is recovered. Native code and function attributes
-remain exact; only the compiler object's `.line` section changes.
+one-frame waits. Native code and function attributes remain exact; only the
+compiler object's `.line` section changes.
 `ccThBoss04` uses a two-line single-statement loop for its final thread wait.
 All 12 retail row addresses match, preserving allocation, deletion callback,
 thread parameters, the main/exit loop and one-frame waits. Relative source-line
