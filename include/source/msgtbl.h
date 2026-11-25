@@ -18,5 +18,7 @@ extern ccEvMsgData* spcMsgPresent10[];
 extern ccEvMsgData* spcMsgPresent11[];
 extern ccEvMsgData pgEvoMsg[];
 extern ccEvMsgData kiteSelfTalk[];
+// Mutation: a grunty once three adults are raised and mail 324 has arrived
+extern ccEvMsgData pgAdultTalkMsg[];
 
 #endif

@@ -280,10 +280,8 @@ public:
         return impItemList;
     }
 
-    ccItemList* GetSpcTradeList(int n)
-    {
-        return spcTradeList[n];
-    }
+    // Mutation: out of line; ids from 18 index a second table
+    ccItemList* GetSpcTradeList(int n);
 
     int GetCircleCount()
     {
@@ -328,10 +326,10 @@ public:
         return webnewsList[id];
     }
 
-    ccItemList* GetNpcTradeList(int n)
-    {
-        return npcTradeList[n];
-    }
+    // Mutation: out of line, by character id; GetNpcTradeIndex picks the row, rows from 48 in a second table
+    ccItemList* GetNpcTradeList(int id);
+
+    int GetNpcTradeIndex(int id);
 
     int GetInuCount(int n)
     {
