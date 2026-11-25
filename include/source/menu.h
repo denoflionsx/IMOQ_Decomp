@@ -90,11 +90,13 @@ public:
     /* 0x10E */ signed short chatEquipStatus[2];
     /* 0x112 */ ccEquipment chatEquip[2];
     /* 0x12A */ signed short mailCnt;
-    /* 0x12C */ signed short protect[12];
-    /* 0x144 */ signed short protectCnt[12];
-    /* 0x15C */ ccChar* protectChar[12];
-    /* 0x18C */ int temp[8];
-    /* 0x1AC */ int drainItem[18];
+    // Mutation: adult grunties counted when the menu opens in town
+    /* 0x12C */ signed short pgAdultCnt;
+    /* 0x12E */ signed short protect[12];
+    /* 0x146 */ signed short protectCnt[12];
+    /* 0x160 */ ccChar* protectChar[12];
+    /* 0x190 */ int temp[8];
+    /* 0x1B0 */ int drainItem[17];
     /* 0x1F4 */ int drainItemCnt;
     /* 0x1F8 */ ccChar* subTarget[16];
     /* 0x238 */ ccChar* dummyTarget;
