@@ -7270,6 +7270,26 @@ double `fabs` thresholds, angle conversion calls and all three existing
 inferred inline APIs. Only `.line` changes in the raw object; the following
 body-press anchor stays at 3436.
 
+`ccBoss08_c::OnThinkLaser` keeps each fade's two transparency stores on
+one source row. Replacing the pair with `SetTransparencyOf` reverses the
+`addu` operands in both indexed eye-address calculations, so retain the
+explicit fields. Pair the eye/master target-list updates and use short fade
+clamps. The party-survivor guard retains its separate increment row without
+braces; the laser effect-pointer store and increment need separate rows.
+Group locals in their recorded order, including the outer laser-loop indices
+on its opening row, and share the completion test's `else` row. Preserve the
+existing unused blur assignment for its local record.
+
+The same function's flash guard and case label share a row. Moving its
+literal-state pragma before the case frees a row between `ParticleKill` and
+`EntryFlash`; prefix two clear flags for the newly covered case literal `4`
+and frame literal `60`, retaining the original flash flags. All 107 rows
+reproduce retail lines 1917–2150 byte for byte, and every function attribute
+matches. Only `.debug`, `.rel.debug` and `.line` change in the raw object;
+the following action-change anchor stays at 2156. Type-entry and full-definition
+counts at their original position each gain one; subsequences and declaration
+mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
