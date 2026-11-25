@@ -9026,10 +9026,14 @@ initializer of that loop, placing the store and following wait on consecutive
 retail rows. The complete line table matches byte for byte, preserving
 allocation, deletion callback, thread parameters, virtual main/exit calls and
 one-frame waits. Only line-table sections change.
-`ccThBoss03` uses the same two-line final wait loop as bosses one and two.
-All 11 retail row addresses match, preserving allocation, deletion callback,
-thread parameters, virtual main/exit calls and one-frame waits. Relative
-source-line spacing still differs; only line-table sections change.
+`ccThBoss03` uses the same final wait loop as matched `ccThBoss02`: the
+completion-flag store initializes the `for` loop, and its single `Breath(1)`
+body occupies the next line. Recorded gaps reproduce all ten real rows at
+lines 836–866 and the complete retail line table byte for byte. Preserve
+allocation, deletion callback, thread parameters, virtual main/exit calls and
+one-frame waits. The following constructor keeps its prior file-scope source
+anchor until its own layout is recovered. Native code and function attributes
+remain exact; only the compiler object's `.line` section changes.
 `ccThBoss04` uses a two-line single-statement loop for its final thread wait.
 All 12 retail row addresses match, preserving allocation, deletion callback,
 thread parameters, the main/exit loop and one-frame waits. Relative source-line

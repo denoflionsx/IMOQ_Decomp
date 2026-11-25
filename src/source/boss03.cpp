@@ -332,23 +332,42 @@ static void ccThBoss03Delete(void* bs)
 
 }
 
+#line 835
 void ccThBoss03(ccTscb* tscb)
 {
     ccBoss03* bs;
-
     tscb->name = "BOSS03";
+
+
+
+
     bs = new ccBoss03;
+
+
     SetDeleteFunc(tscb, ccThBoss03Delete, bs);
+
+
     tscb->param[1] = (spointer)bs;
     do {
+
+
+
         tscb->Breath(1);
+
+
         bs->Main();
+
+
     } while (!bs->CheckExit());
-    tscb->param[0] = 1;
-    for (;;)
+
+
+
+
+    for (tscb->param[0] = 1;;)
         tscb->Breath(1);
 }
 
+#line 846
 ccBoss03::ccBoss03()
 {
     ccBoss03Leaf* slv;
