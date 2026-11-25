@@ -44,7 +44,13 @@ public:
 // The running Grunty race. Only the members other code uses are recovered.
 class ccGusoRace {
 public:
-    /* 0x00 */ int unk0[29];
+    /* 0x00 */ int unk0[25];
+    // The course's ride tuning: speed limit, acceleration, and the movement
+    // smoothing while steering and while stopping
+    /* 0x64 */ float maxSpeed;
+    /* 0x68 */ float accel;
+    /* 0x6C */ float moveRate;
+    /* 0x70 */ float stopRate;
     /* 0x74 */ int course;
     /* 0x78 */ char unk78[0x26];
     /* 0x9E */ char flagNum;

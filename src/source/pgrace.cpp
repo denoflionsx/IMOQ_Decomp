@@ -264,7 +264,7 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrace", func_005FF3D0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrace", func_005FF520);
 
 // pgrider: whether a Grunty ride (pcgs) is still running.
-int ccCheckPucciguso();
+bool ccCheckPucciguso();
 
 static ccTscb* gusoRaceThread;
 ccGusoRace* gusoRace;
