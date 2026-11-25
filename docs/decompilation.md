@@ -7472,6 +7472,15 @@ changes in the raw object; type-order metrics and declaration mappings are
 unchanged. Replace the old comment directive with 2515; a forward 2282
 directive preserves the following draw helper's comment line.
 
+`ccBoss08_b::ExecPatternIndex` groups its four locals and existing unused
+`an` assignment on the opening-brace row, as the matched boss08_c dispatcher
+does. Keep the unused `af` assignment for its record too. With recorded gaps,
+all 28 rows reproduce retail lines 1159–1213 byte for byte. Preserve the
+postincremented table index, sentinel wrap, movement clear, pattern-number
+store, all seven action mappings and base fallback using the original input
+index. Only `.line` changes in the raw object; type-order metrics and
+declaration mappings are unchanged. Action change stays at 1216.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
