@@ -9386,10 +9386,12 @@ branch. All 23 retail row addresses match, preserving animation seeking and
 fallback, blend selection, entry copying and transform setup. Relative source-line
 spacing still differs; native sections and type-order metrics remain unchanged.
 `ccBoss03Leaf::OnThinkDrop` uses two-line single-statement branches for
-the parity-selected leaf animation. All 14 retail row addresses match,
-preserving countdown setup, drop positioning, dust and sound, marker state and
-command entry. Relative source-line spacing still differs; only line-table
-sections change.
+the parity-selected leaf animation. Keep `p` on the opening-brace row and
+restore recorded gaps to reproduce all thirteen real rows at lines 4544–4581
+and the complete retail line table byte for byte. Preserve countdown setup,
+drop positioning, dust and sound, marker state and command entry through
+their existing helpers. Native code and function attributes remain exact;
+only the compiler object's `.line` section changes.
 `ccBoss06::OnThinkTransfer` uses a two-line single-statement blur-disable
 branch. All 37 retail row addresses match, preserving fade transitions, the
 command-entry fallback, blur callback restoration and facing update. Relative

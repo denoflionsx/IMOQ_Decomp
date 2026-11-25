@@ -3246,24 +3246,45 @@ inline void ccBoss03Leaf::SetDropPos()
     sceVu0CopyVector(bodyHit.pos, pos);
 }
 
+#line 4543
 void ccBoss03Leaf::OnThinkDrop()
-{
-    sceVu0FVECTOR p;
-
+{ sceVu0FVECTOR p;
     if (anmStatus) {
+
+
+
         StartCountDown();
+
+
         SetDropPos();
+
+
         sceVu0CopyVector(p, pos);
+
+
         if (CheckSlaveID() & 1)
             anm->SetAnm(ccsc, "ANM_ex31lea1", 0);
         else
             anm->SetAnm(ccsc, "ANM_ex31lea0", 0);
 
+
         ccEnemyEffDust(p, 30, 4.0f);
+
+
+
+
+
+
+
         ccSeOn3DNote(0x38, pos, 0x48);
+
+
         m_leafMarker.SetForbid(0);
+
+
         ccEntryCmnd(this);
     }
+
 }
 
 #line 4583
