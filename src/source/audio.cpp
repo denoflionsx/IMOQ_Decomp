@@ -973,34 +973,37 @@ void Audio_control::WriteList()
     TimeAlphaCurDraw(20, csr + 1, 0);
 
 }
-#line 1030
+#line 1098
 
 void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
-{
-    int SW;
-    int Listremit;
-
+{ int SW; int Listremit;
     SW = 0;
+
+
     if (ccSys->pad[0].push & saveData->assignPADcancel) { pushflg = 0; pushcnt = 0;
     }
 
+
     if (!loadFlag) {
         if (KeyRepeat(0x1000)) {
+
             listNO--;
             SW = 2;
+
             if (listNO < 0) {
                 listNO = Number - 1;
                 MinMax = listNO - Numremit + 1;
                 if (MinMax < 0) { MinMax = 0;
-                }
-            }
-
+                } }
             ccSeOn(6);
+
         }
         else if (KeyRepeat(0x4000)) {
+
             listNO++;
             ccSeOn(6);
             SW = 1;
+
             if (listNO > Number - 1) {
                 listNO = 0;
                 MinMax = 0;
@@ -1008,20 +1011,101 @@ void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
         }
     }
     else {
+
+
         return;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     Listremit = Number - (MinMax + Numremit);
     if (shiftRemit < listNO - MinMax) {
-        if (SW == 1 && Listremit > 0) {
-            MinMax++;
+        if (SW == 1 && Listremit > 0) { MinMax++;
         } }
 
+
+
     if (SW == 2 && MinMax > 0) {
-        if (listNO - UpRemit < MinMax) {
-            MinMax--;
+        if (listNO - UpRemit < MinMax) { MinMax--;
         } }
+
+
 }
+#line 1076
 
 // FAKEMATCH
 static WaveData* DroppedWaveAt(Audio_control* ac, int n)

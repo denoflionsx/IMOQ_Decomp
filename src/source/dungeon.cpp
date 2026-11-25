@@ -5746,8 +5746,7 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     size = ChooseRoomSize();
     if (volumeNum != 1 && game->server >= 2) {
         if (size == 2) {
-            if (fieldrand(100) > 30) {
-                size = 1;
+            if (fieldrand(100) > 30) { size = 1;
             } } }
 
     switch (size) {
@@ -6169,36 +6168,45 @@ static inline void SetKanjiLayer(ccKanji* k, ccLayer* l)
     k->layer = l;
 }
 
+#line 1315
 DUNGEON::DUNGEON(int c)
 {
     int i;
     int j;
     int k;
-
     roomEnterFlag = 1;
+
     mapHideFlag = 0;
+
     gimIdx = 0;
     symFlag = 0;
+
     lockNum = 0;
     lockOff = 0;
     doorAnm = 0;
+
     lakeFlag = 0;
+
     isEventArea = worldman->GetEventAreaNumber();
+
     if (isEventArea) {
-        if (worldman->GetFieldType() == 4 && !c) {
-            isEventArea = 0;
+        if (worldman->GetFieldType() == 4 && !c) { isEventArea = 0;
         } }
 
     clutAnm = 0;
     tree = 0;
+
     sceVu0FVECTOR amb = { 0.2f, 0.2f, 0.2f, 1.0f };
     level = 0;
+
     blockObject = 0;
+
     for (i = 0; i < 3; ++i) {
         water[i] = 0;
     }
 
     for (i = 0; i < 20; ++i) { leaf[i] = 0; }
+
 
     directLight = 0;
     for (i = 0; i < 32; ++i) {
@@ -6206,21 +6214,23 @@ DUNGEON::DUNGEON(int c)
     }
 
     gimPos = new GIMPOS[750];
+
     for (i = 0; i < 750; ++i) {
         gimPos[i].type = -1;
     }
 
     type = worldman->GetDungeonType();
+
     if (worldman->texType == 1) { ccs = ccStream::GetCCSAdrs(DungeonName2[worldman->GetDungeonType() * 2 + 1]); }
-    else {
-        ccs = ccStream::GetCCSAdrs(DungeonName[worldman->GetDungeonType() * 2 + 1]);
+    else { ccs = ccStream::GetCCSAdrs(DungeonName[worldman->GetDungeonType() * 2 + 1]);
     }
+
+
 
     for (i = 0; i < 64; ++i) {
         clut0[i] = 0;
         clut1[i] = 0;
     }
-
     if (type == 8 || type == 9) {
         switch (worldman->GetBG()) {
         case 1:
@@ -6233,16 +6243,13 @@ DUNGEON::DUNGEON(int c)
             SetClutList("c3");
             break;
         }
-    }
-    else {
+    } else {
         switch (type) {
         case 0:
         case 1:
         case 2:
         case 3:
-            if (worldman->clutType == 3) { SetClutList("c1");
-            }
-
+            if (worldman->clutType == 3) { SetClutList("c1"); }
             if (worldman->clutType == 4) { SetClutList("c2");
             }
             break;
@@ -6250,31 +6257,40 @@ DUNGEON::DUNGEON(int c)
     }
 
     ishack = worldman->hackFlag;
+
     for (i = 0; i < 10; ++i) {
         object[i] = 0;
         anmobj[i] = 0;
         anmobj2[i] = 0;
     }
 
+
     code = c;
+
     center[0] = 0.0f;
     center[1] = 0.0f;
+
     kanji[0] = ccInitKanji(16, 0);
     kanji[0]->ctrl |= 0x10;
     SetKanjiLayer(kanji[0], fontLayer);
+
+
     fog = 0;
+
     fogParam = dungeonFog;
     fogIndex = 0;
+
     if (worldman->clutType == 2 && !worldman->texType) {
         if (type == 8 || type == 9) {
+
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
+
         else if (type >= 4) {
             fogParam = dungeonFog_hacked;
             fogIndex = type - 4;
-        }
-        else {
+        } else {
             fogParam = dungeonFog;
             fogIndex = type;
         }
@@ -6282,14 +6298,15 @@ DUNGEON::DUNGEON(int c)
 
     if (worldman->clutType == 3 && !worldman->texType) {
         if (type == 8 || type == 9) {
+
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
+
         else if (type >= 4) {
             fogParam = dungeonFog_hacked_C1;
             fogIndex = type - 4;
-        }
-        else {
+        } else {
             fogParam = dungeonFog_C1;
             fogIndex = type;
         }
@@ -6297,14 +6314,15 @@ DUNGEON::DUNGEON(int c)
 
     if (worldman->clutType == 4 && !worldman->texType) {
         if (type == 8 || type == 9) {
+
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
+
         else if (type >= 4) {
             fogParam = dungeonFog_hacked_C2;
             fogIndex = type - 4;
-        }
-        else {
+        } else {
             fogParam = dungeonFog_C2;
             fogIndex = type;
         }
@@ -6312,14 +6330,15 @@ DUNGEON::DUNGEON(int c)
 
     if (worldman->clutType == 2 && worldman->texType == 1) {
         if (type == 8 || type == 9) {
+
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
+
         else if (type >= 4) {
             fogParam = dungeonFog_hacked_TEX;
             fogIndex = type - 4;
-        }
-        else {
+        } else {
             fogParam = dungeonFog_TEX;
             fogIndex = type;
         }
@@ -6327,14 +6346,15 @@ DUNGEON::DUNGEON(int c)
 
     if (worldman->clutType == 3 && worldman->texType == 1) {
         if (type == 8 || type == 9) {
+
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
+
         else if (type >= 4) {
             fogParam = dungeonFog_hacked_TEX_C1;
             fogIndex = type - 4;
-        }
-        else {
+        } else {
             fogParam = dungeonFog_TEX_C1;
             fogIndex = type;
         }
@@ -6342,18 +6362,21 @@ DUNGEON::DUNGEON(int c)
 
     if (worldman->clutType == 4 && worldman->texType == 1) {
         if (type == 8 || type == 9) {
+
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
         }
+
         else if (type >= 4) {
             fogParam = dungeonFog_hacked_TEX_C2;
             fogIndex = type - 4;
-        }
-        else {
+        } else {
             fogParam = dungeonFog_TEX_C2;
             fogIndex = type;
         }
     }
+
+
 
     int r = fogParam[fogIndex * 9];
     int g = fogParam[fogIndex * 9 + 1];
@@ -6361,37 +6384,34 @@ DUNGEON::DUNGEON(int c)
     amb[0] = fogParam[fogIndex * 9 + 6] / 255.0f;
     amb[1] = fogParam[fogIndex * 9 + 7] / 255.0f;
     amb[2] = fogParam[fogIndex * 9 + 8] / 255.0f;
+
     fog = (b << 16) | (g << 8) | r;
     cc3d->SetFog(fogParam[fogIndex * 9 + 3], fogParam[fogIndex * 9 + 4], 0.0f, fogParam[fogIndex * 9 + 5], fog);
     SetBgColor(ccSys, fog);
     cc3d->SetAmbient(amb);
+#pragma stale_hascall(0, 0, 1, 0, 0, 1, 0, 1)
+
     worldman->mapLayer = new ccLayer(50, 0);
-#pragma stale_hascall(1, 0, 0, 1, 0, 1)
     worldman->mapLayer->SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+
+
     map1 = new ccMask(50, 5);
     map1->SetDrawLayer(worldman->mapLayer);
     if (worldman->texType == 1) { map1->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1); }
-    else {
-        map1->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
-    }
-
-    map = new ccMask(2, 0);
+    else { map1->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
+    } map = new ccMask(2, 0);
     SetMaskLayer(map, worldman->mapLayer);
     if (worldman->texType == 1) { map->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1); }
-    else {
-        map->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
-    }
-
-    map2 = new ccMask(2, 0);
+    else { map->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
+    } map2 = new ccMask(2, 0);
     SetMaskLayer(map2, worldman->mapLayer);
     if (worldman->texType == 1) { map2->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1); }
-    else {
-        map2->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1);
+    else { map2->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1);
     }
-
     map3 = new ccMask(50, 5);
     SetMaskLayer(map3, worldman->mapLayer);
     map3->SetTex("xallow0", "TEX_xallow0", 1);
+
     for (k = 0; k < 10; ++k) {
         UpRoom[k] = 15;
         DownRoom[k] = 15;
@@ -6415,11 +6435,15 @@ DUNGEON::DUNGEON(int c)
 
     for (i = 0; i < 150; ++i) { roomdata[i].floor = 10; }
 
+
+
     edit = FindEditDungeon(worldman->eventAreaNumber, code);
     if (edit) {
         for (i = 0; i < edit->roomnum; ++i) {
             memcpy(&roomdata[i], &edit->roomname[i], sizeof(ROOMDATA)); }
     }
+
+
 
     sceVu0FVECTOR color = { 0.7f, 0.7f, 0.7f, 0.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 0.0f };
@@ -6430,29 +6454,48 @@ DUNGEON::DUNGEON(int c)
     sceVu0CopyVector(envLight[0]->color, color);
     envLight[0]->SetMatrix_RotZYX(rot);
     AddLight(envLight[0]);
+
+
     worldman->SetLightDirection(envLight[0]);
+
     for (k = 0; k < 10; ++k) {
         for (j = 0; j < 200; ++j) {
             for (i = 0; i < 200; ++i) {
                 smallmap[k][i][j] = 0; } } }
 
+
+
     desc.flag = 0x50; desc.psm = 0; desc.tw = 7; desc.th = 7; desc.aref = 0x70; desc.mipmap = 0;
     desc.pos[0].x = 896; desc.pos[0].y = 0;
     ccTexChunk* texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc); texChunk = texc;
+
     for (i = 0; i < 4; ++i) { door[i] = 0; }
 
     worldman->specialRoom = -1;
+
+
+
+
+
+
+
+
+
     BG[0] = 0;
     BG[1] = 0;
     BG[2] = 0;
     BG[3] = 0;
     BG[4] = 0;
+
+
+
     for (i = 0; i < 5; ++i) {
         firefly[i] = 0;
     }
 
     if (type == 8) {
         effccs = ccStream::GetCCSAdrs("field_eff");
+
         switch (worldman->GetBG()) {
         case 0:
             BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0));
@@ -6479,13 +6522,11 @@ DUNGEON::DUNGEON(int c)
             BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m3_", 0));
             break;
         }
-
         BG[0]->SetFogSw(0);
         BG[1]->SetFogSw(0);
         BG[2]->SetFogSw(0);
         BG[3]->SetFogSw(0);
     }
-
     if (type == 9) {
         effccs = ccStream::GetCCSAdrs("field_eff");
         switch (worldman->GetBG()) {
@@ -6518,7 +6559,6 @@ DUNGEON::DUNGEON(int c)
             BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s3_", 0));
             break;
         }
-
         BG[0]->SetFogSw(0);
         BG[1]->SetFogSw(0);
         BG[2]->SetFogSw(0);

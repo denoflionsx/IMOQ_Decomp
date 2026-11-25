@@ -7540,10 +7540,8 @@ int ccAI::ReadSysMsg()
                 result = UseSkill(SearchHealSkill(tp), tp);
                 if (result == -1) {
                     ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
-                }
-                else if (result == 1) {
-                    if (sysMsg.id != n) {
-                        ChatMessageHealStart();
+                } else if (result == 1) {
+                    if (sysMsg.id != n) { ChatMessageHealStart();
                     } }
 
                 if (chatCmd == 16 && game->inBattle != 1) {

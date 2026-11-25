@@ -417,39 +417,66 @@ void ccChar::SetBaseParam(ccBossParamData* d, ccBossParam* b)
     condition.dead = 0;
 }
 
+#line 628
 void ccChar::CalcReal(int flag)
 {
-    if (base->type & 7) {
-        ccSpcParam* b;
-        ccEquipmentParam* eq;
-        ccCharParamElement* elm;
-        ccCharParamElement* real;
-        ccCharParamElement* tune;
 
+    if (base->type & 7) { ccSpcParam* b; ccEquipmentParam* eq; ccCharParamElement* elm; ccCharParamElement* real; ccCharParamElement* tune;
         b = (ccSpcParam*)GetPersonality();
+
         elm = &b->elm;
         real = &b->real;
         tune = &b->tune;
+
+
+
         b->real = b->elm;
+
+
+
         eq = &equipmentHeadTbl[b->equipment.head];
+
         *tune = eq->elm;
+
         eq = &equipmentBodyTbl[b->equipment.body];
+
         ccAddParamElement(tune, &eq->elm, 999, -999);
+
         eq = &equipmentLegTbl[b->equipment.leg];
+
         ccAddParamElement(tune, &eq->elm, 999, -999);
+
         eq = &equipmentArmTbl[b->equipment.arm];
+
         ccAddParamElement(tune, &eq->elm, 999, -999);
+
         eq = ccGetJobWeaponParam(b->job, b->equipment.weapon);
+
         ccAddParamElement(tune, &eq->elm, 999, -999);
+
+
+
         ccAddParamElement(real, &b->tune, 999, -999);
+
+
+
         maxHP = b->maxHP;
         maxSP = b->maxSP;
+
+
+
+
+
         if (!flag) {
             ConditionTimeCount();
         }
-
         ConditionBattleEffect();
+
+
         ccAddParamElement(&b->real, &b->temp, 999, -999);
+
+
+
     } else if (base->type & 0x60) {
         ccEnemyParamData* dt = ccGetEnemyParam(base->id);
         ccEnemyParam* b = (ccEnemyParam*)GetPersonality();
@@ -457,34 +484,49 @@ void ccChar::CalcReal(int flag)
         b->real = dt->elm;
         maxHP = dt->maxHP;
         maxSP = dt->maxSP;
+
+
         if (!flag) {
             ConditionTimeCount();
         }
-
         ConditionBattleEffect();
+
+
         ccAddParamElement(&b->real, &b->temp, 32767, 0);
+
+
         if (!flag) {
             if (b->PPcount) {
                 b->PPcount--;
                 if (b->PPcount <= 0) {
                     b->PPcount = 0;
                     b->PP = dt->maxPP / 2;
+
                     effProtect(this, 1, -1);
                     ccMenu->SetProtect(1, this);
                 }
             } }
+
+
+
     } else if (base->type & 0x80) {
         ccBossParamData* dt = ccGetBossParam(base->id);
         ccBossParam* b = (ccBossParam*)GetPersonality();
         int siz;
-
         b->real = dt->elm;
+
+
+
+
         if (!flag) {
             ConditionTimeCount();
         }
-
         ConditionBattleEffect();
+
+
         ccAddParamElement(&b->real, &b->temp, 32767, 0);
+
+
         if (!flag) {
             if (b->PPcount && b->PP >= 0) {
                 b->PPcount--;
@@ -494,24 +536,22 @@ void ccChar::CalcReal(int flag)
                     if (b->PPrestore >= 2) {
                         b->PPrestore = 2;
                         b->PP = dt->maxPP * 3 / 4;
-                    }
-                    else {
+                    } else {
                         b->PP = dt->maxPP / 2;
                     }
 
                     siz = 2;
                     if (base->id == 0) { siz = 1;
-                    }
-
-                    effProtect(this, 1, siz);
+                    } effProtect(this, 1, siz);
                     ccMenu->SetProtect(1, this);
                 }
             } }
     }
 
+
+
     if (flag <= 0) {
-        if (game->area) {
-            DispConditionEffect();
+        if (game->area) { DispConditionEffect();
         } }
 }
 

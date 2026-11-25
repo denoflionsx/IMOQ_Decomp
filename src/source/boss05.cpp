@@ -421,22 +421,27 @@ ccBoss05::~ccBoss05()
 
 }
 
+#line 941
 // PPcount expired: PP refills, brothers protected
 void ccBoss05::CalcRealEx(int flag)
-{
-    ccBossParamData* dt;
-    ccBossParam* b;
-    int siz;
-
+{ ccBossParamData* dt; ccBossParam* b; int siz;
     dt = ccGetBossParam(base->id);
     b = BossParamOf(this);
+
     b->real = dt->elm;
+
+
+
+
     if (!flag) {
         ConditionTimeCount();
     }
-
     ConditionBattleEffect();
+
+
     ccAddParamElement(&b->real, &b->temp, 0x7FFF, 0);
+
+
     if (!flag) {
         if (b->PPcount && b->PP >= 0) {
             b->PPcount--;
@@ -446,27 +451,29 @@ void ccBoss05::CalcRealEx(int flag)
                 if (b->PPrestore >= 2) {
                     b->PPrestore = 2;
                     b->PP = dt->maxPP * 3 / 4;
-                }
-                else {
+
+                } else {
                     b->PP = dt->maxPP / 2;
                 }
 
                 siz = 2;
                 if (!base->id) { siz = 1;
                 }
-
                 effProtect(m_brotherP, 1, siz);
                 ccMenu->SetProtect(1, m_brotherP);
+
                 effProtect(m_brotherM, 1, siz);
                 ccMenu->SetProtect(1, m_brotherM);
             }
         } }
 
+
+
     if (!flag) {
-        if (game->area) {
-            DispConditionEffect();
+        if (game->area) { DispConditionEffect();
         } }
 }
+#line 980
 
 // Boss-local to world
 #line 1206

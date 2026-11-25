@@ -628,8 +628,7 @@ void ccFellow::Influence()
         }
 
         if (partyFlag) {
-            if (ccMenu) {
-                ccMenu->SetPanelBure(checkPartyMenberNum(base->id), 10);
+            if (ccMenu) { ccMenu->SetPanelBure(checkPartyMenberNum(base->id), 10);
             } }
 
         if (affectType == 1) {

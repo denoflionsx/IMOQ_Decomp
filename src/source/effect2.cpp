@@ -5543,36 +5543,35 @@ ccDarkHandElement::~ccDarkHandElement()
 }
 
 void ccDarkHandElement::Draw()
-{
-    int cnt;
-    sceVu0FVECTOR offset;
-    int LIFTUP = 14;
-    int STOP = 17;
-    int WAIT = 60;
-    sceVu0FVECTOR spP;
-    ccAnm* hand;
-
+{ int cnt; sceVu0FVECTOR offset; int LIFTUP = 14; int STOP = 17; int WAIT = 60; sceVu0FVECTOR spP; ccAnm* hand;
     cnt = m_count++;
+
+
+
     hand = m_hand;
+
     ccTransPosW2P(spP, m_sp);
     sceVu0CopyVector(offset, m_offset);
+
     if (cnt == 0) {
         offset[2] = -500.0f;
         m_speed[0] = m_speed[1] = m_speed[2] = 45.0f;
+
     } else if (cnt < LIFTUP) {
         m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] - 1.1f;
         offset[2] += m_speed[0];
+
     } else if (cnt < STOP) {
         m_speed[0] = m_speed[1] = m_speed[2] = ElementSpeedX(this) * -0.5f;
         offset[2] += m_speed[0];
+
     } else if (cnt < WAIT) {
         if (cnt == STOP) {
             ccSeOn3D(0x38, m_pos);
         }
-
         m_speed[0] = m_speed[1] = m_speed[2] = -10.0f;
-    }
-    else {
+
+    } else {
         offset[2] += m_speed[0];
     }
 
@@ -5580,23 +5579,25 @@ void ccDarkHandElement::Draw()
     hand->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     hand->localtp = m_transparency;
     hand->Draw();
+
     sceVu0CopyVector(m_offset, offset);
     sceVu0AddVector(spP, spP, offset);
     ccTransPosP2W(m_pos, spP);
+
+
     switch (m_proccess) {
     case 0:
         if (cnt < LIFTUP) {
             AnimateFade();
-        }
-        else {
+        } else {
             SetFade(1.0f, 0.0f, 10.0f);
             m_proccess++;
         }
         break;
     case 1:
+
         if (cnt > WAIT) {
-            if (AnimateFade()) {
-                m_delFlag = 1;
+            if (AnimateFade()) { m_delFlag = 1;
             } }
         break;
     }
@@ -6586,57 +6587,68 @@ static inline void SoilBurst(ccSoilUpheavalElement* e)
     effSummonRingElement(e->m_sp, e->m_dirc, 0xCA);
 }
 
+#line 9199
 void ccSoilUpheavalElement::Draw()
 {
     ccClump* rock = &m_rock;
     int LIFTUP = 14; int STOP = 17; int WAIT = 27;
-    int cnt;
-    sceVu0FVECTOR offset;
-    sceVu0FVECTOR speed;
-    sceVu0FVECTOR spP;
+    int cnt; sceVu0FVECTOR offset; sceVu0FVECTOR speed; sceVu0FVECTOR spP; cnt = m_count++;
 
-    cnt = m_count++;
+
+
     rock->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     rock->SetTransparency(m_transparency);
     rock->Draw();
+
     sceVu0CopyVector(offset, m_offset);
     sceVu0CopyVector(speed, m_speed);
+
+
     if (cnt == 0) {
         offset[2] = -1170.0f;
         speed[0] = 100.0f;
+
+
     } else if (cnt < LIFTUP) {
         speed[0] += -1.1f;
         offset[2] += speed[0];
+
+
     } else if (cnt < STOP) {
         speed[0] = -0.5f * speed[0];
         offset[2] += speed[0];
+
+
     } else if (cnt < WAIT) {
         speed[0] = -10.0f;
-    }
-    else {
+
+
+    } else {
         offset[2] += speed[0];
     }
 
     sceVu0CopyVector(m_offset, offset);
     sceVu0CopyVector(m_speed, speed);
+
     ccTransPosW2P(spP, m_sp);
     sceVu0AddVector(spP, spP, offset);
     ccTransPosP2W(m_pos, spP);
+
+
     switch (m_proccess) {
     case 0:
         if (cnt < LIFTUP) {
             AnimateFade();
-        }
-        else {
+        } else {
             SoilBurst(this);
             SetFade(1.0f, 0.0f, 10.0f);
             m_proccess++;
         }
         break;
     case 1:
+
         if (cnt > WAIT) {
-            if (AnimateFade()) {
-                m_delFlag = 1;
+            if (AnimateFade()) { m_delFlag = 1;
             } }
         break;
     }
@@ -6667,60 +6679,73 @@ ccTreeUpheavalElement::~ccTreeUpheavalElement()
 void ccTreeUpheavalElement::Draw()
 {
     int LIFTUP = 14; int STOP = 17; int WAIT = 27;
-    int cnt;
-    sceVu0FVECTOR offset;
-    sceVu0FVECTOR speed;
-    sceVu0FVECTOR spP;
-    ccClump* tree;
-    sceVu0FVECTOR r;
+    int cnt; sceVu0FVECTOR offset; sceVu0FVECTOR speed; sceVu0FVECTOR spP; ccClump* tree; sceVu0FVECTOR r; cnt = m_count++;
 
-    cnt = m_count++;
+
     tree = &m_tree;
+
     tree->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     tree->SetTransparency(m_transparency);
     tree->Draw();
+
     sceVu0CopyVector(offset, m_offset);
     sceVu0CopyVector(speed, m_speed);
+
+
     if (cnt == 0) {
         offset[2] = -1170.0f;
         speed[0] = 100.0f;
+
+
     } else if (cnt < LIFTUP) {
         speed[0] += -1.1f;
         offset[2] += speed[0];
+
+
     } else if (cnt < STOP) {
         speed[0] = -0.5f * speed[0];
         offset[2] += speed[0];
+
+
     } else if (cnt < WAIT) {
         speed[0] = -10.0f;
-    }
-    else {
+
+
+    } else {
         offset[2] += speed[0];
     }
 
     sceVu0CopyVector(m_offset, offset);
     sceVu0CopyVector(m_speed, speed);
+
     ccTransPosW2P(spP, m_sp);
     sceVu0AddVector(spP, spP, offset);
     ccTransPosP2W(m_pos, spP);
+
+
     switch (m_proccess) {
     case 0:
         if (cnt < LIFTUP) {
             AnimateFade();
         }
         else {
+
             effUpheavalFragment(m_pos, r, 40.0f, 2, 2);
             effRadiateSomething2(m_pos, r, 45.0f, m_attr, 4);
+
+
             ClearVector(r);
             r[0] = DEG2RAD(-0x4000);
             effUpheavalFlash(m_pos, r, 40.0f, 6, 2);
+
             SetFade(1.0f, 0.0f, 10.0f);
             m_proccess++;
         }
         break;
     case 1:
+
         if (cnt > WAIT) {
-            if (AnimateFade()) {
-                m_delFlag = 1;
+            if (AnimateFade()) { m_delFlag = 1;
             } }
         break;
     }
@@ -7248,18 +7273,25 @@ inline void ccTornadeElement::EntrySmoke(int index, ccSkillParam* param, int lev
     effSkillTornadeSmoke(m_tPos, m_offsets[index], param->type & 0xFC, level);
 }
 
+#line 10150
 // Three smoke columns, rings, then nine strikes
 void ccTornadeElement::_Level3()
 {
+
+
+
     int START_1[4] = { 20, 25, 30, 35 };
     int START_2[4] = { 30, 35, 40, 45 };
     int BLUR = START_2[0] + 10;
+
     int TC1 = START_2[1] + 5; int TC2 = TC1 + 5; int TC3 = TC2 + 5;
     int TC4 = TC3 + 5; int TC5 = TC4 + 5; int TC6 = TC5 + 5;
     int TC7 = TC6 + 5; int TC8 = TC7 + 5; int TC9 = TC8 + 5;
+
+
+
     int count = m_count++;
-    sceVu0FVECTOR tPos;
-    sceVu0FVECTOR tPosP;
+    sceVu0FVECTOR tPos; sceVu0FVECTOR tPosP;
     int index = -1;
     ccChar* creator = 0; ccChar* target = 0;
 
@@ -7268,56 +7300,85 @@ void ccTornadeElement::_Level3()
         target = m_skillPtr->target;
     }
 
+
+
     sceVu0CopyVector(tPos, m_tPos);
     ccTransPosW2P(tPosP, tPos);
+
     if (count == START_1[0]) { index = 0; }
     else if (count == START_1[1]) { index = 1; }
     else if (count == START_1[2]) { index = 2;
     }
-
     if (index >= 0) {
         sceVu0FVECTOR p;
 
         effSkillTornadeSmoke(m_tPos, m_offsets[index], m_skillType & 0xFC, m_level);
+
+
         sceVu0AddVector(p, tPos, m_offsets[m_index]);
         effSummonRingElement(p, m_dirc, 0xC3);
     }
 
+
+
+
     index = -1;
+
     if (count == START_2[0]) { index = 0; }
     else if (count == START_2[1]) { index = 1; }
     else if (count == START_2[2]) { index = 2;
     }
-
     if (index >= 0) {
+
         int sndcode[4] = { 0x3A, 0x3B, 0x3C, 0x3D };
         sceVu0FVECTOR p;
+
 
         ccTransPosW2P(p, m_tPos);
         sceVu0AddVector(p, p, m_offsets[m_index]);
         ccTransPosP2W(p, p);
+
+
         ccSeOn3D(sndcode[m_level - 1], p);
+
+
+
         EntryRings(m_index++, m_skillPtr->param, 2);
     }
 
+
+
+
+
+
+
+
+
     if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
+
+
+
+
         if (ccSkillEntryCheck(m_skillPtr)) {
+
             if (target && ccCheckTarget(target)) {
+
                 ccSkillDamage(creator, target, m_skillPtr);
-            }
-            else {
+
+            } else {
                 SkillDamage(creator, m_skillPtr);
             }
         }
     }
+
     else if (count > TC9) {
         m_delFlag = 1;
     }
 
     if (count == BLUR) {
-        if (checkCameraShakeRange(m_tPos)) {
-            ccMenu->menuNoiz->SetNoizBs(20); cameraShake(2, 2, 20, 2);
+        if (checkCameraShakeRange(m_tPos)) { ccMenu->menuNoiz->SetNoizBs(20); cameraShake(2, 2, 20, 2);
         } }
+
 }
 
 #line 10256

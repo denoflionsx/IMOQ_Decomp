@@ -3436,33 +3436,33 @@ int ccMenuCtrl::CheckMenuType()
 
 }
 
+#line 3828
 // lim: bit 1 clamps row, bit 0 page; af restarts the help fade
 // Returns bit 0 = row moved, bit 1 = page moved
 int ccMenuCtrl::Select(int pn, int lim, int af)
-{
-    ccMenuList* ml;
-    int ret;
-    int msn;
-    int mpn;
-
+{ ccMenuList* ml; int ret; int msn; int mpn;
     ml = &menuList[menu];
     ret = 0;
+
+
+
     msn = ml->select;
     mpn = ml->page;
+
+
+
     if (ml->y > 0) {
         if (ccSys->pad[0].repeat & 0x1000) {
             ml->select--;
             if (ml->select < 0) {
                 if (lim & 2) {
                     ml->select = 0;
-                }
-                else {
+                } else {
                     ml->select = ml->y - 1;
                     ret = 1;
                     ccSeOn(17);
                 }
-            }
-            else {
+            } else {
                 ret = 1;
                 ccSeOn(17);
             }
@@ -3471,79 +3471,78 @@ int ccMenuCtrl::Select(int pn, int lim, int af)
             if (ml->select >= ml->y) {
                 if (lim & 2) {
                     ml->select = ml->y - 1;
-                }
-                else {
+                } else {
                     ml->select = 0;
                     ret = 1;
                     ccSeOn(17);
                 }
-            }
-            else {
+            } else {
                 ret = 1;
                 ccSeOn(17);
             }
         }
     }
 
+
     if (ml->select >= ml->y) { ml->select = ml->y - 1;
+    } if (ml->select < 0) { ml->select = 0;
     }
 
-    if (ml->select < 0) { ml->select = 0;
-    }
 
     if (af) {
-        if (msn != ml->select) {
-            SetKanjiAlpha(ccMsg, -32);
+        if (msn != ml->select) { SetKanjiAlpha(ccMsg, -32);
         } }
+
 
     if (pn < 2) { return ret;
     }
 
     if (ccSys->pad[0].repeat & 0x8004) {
+
         ml->page--;
         if (ml->page < 0) {
             if (lim & 1) {
                 ml->page = 0;
-            }
-            else {
+            } else {
                 ml->page = pn - 1;
                 kanjiAlpha = -24;
                 ret |= 2;
                 ccSeOn(17);
             }
-        }
-        else {
+        } else {
             kanjiAlpha = -24;
             ret |= 2;
             ccSeOn(17);
         }
     } else if (ccSys->pad[0].repeat & 0x2008) {
+
         ml->page++;
         if (ml->page >= pn) {
             if (lim & 1) {
                 ml->page = pn - 1;
-            }
-            else {
+            } else {
                 ml->page = 0;
                 kanjiAlpha = -24;
                 ret |= 2;
                 ccSeOn(17);
             }
-        }
-        else {
+        } else {
             kanjiAlpha = -24;
             ret |= 2;
             ccSeOn(17);
         }
     }
 
+
+
     if (af) {
-        if (mpn != ml->page) {
-            SetKanjiAlpha(ccMsg, -32);
+        if (mpn != ml->page) { SetKanjiAlpha(ccMsg, -32);
         } }
+
 
     return ret;
 }
+#line 3891
 
 // Scrolling Select; ofs keeps rows above the cursor visible
 int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
@@ -4257,75 +4256,77 @@ int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
 
     return ret;
 }
-#line 4724
+#line 4714
 
 // Overflow sells at half price: surplus over 99, or the cheapest stack
 void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
-{
-    int sid;
-    int pr;
-    int in;
-
+{ int sid; int pr; int in;
     sid = spc->base->id;
     pr = ccGetItemPrice(ca, id);
+
     in = saveData->GetItemNum(sid, ca, id);
     if (in && in + num > 99) {
+
         if (!game->area) {
             in = in + num - 99;
+
             pr = GetGold(spc) + pr * in / 2;
             if (pr > 9999999) { pr = 9999999;
-            }
-
-            SetGold(spc, pr);
+            } SetGold(spc, pr);
         }
-    }
-    else if (saveData->GetItemSlot(sid) < 0) {
+    } else if (saveData->GetItemSlot(sid) < 0) {
+
         if (saveData->GetItemNum(sid, ca, id) <= 0) {
+
             ccItemList* il = saveData->GetItemList(sid);
             int vp = 9999999;
-            int vpn;
-            int i;
+            int vpn; int i;
             int vpr;
-
             vp = pr;
+
             if (spc->base->id == 1 && ca == 14 && id == 10) {
                 vp = 9999999;
             }
-
             vpn = -1;
             for (i = 0; i < 40; i++, il++) {
+
                 if (il->category != 10 || il->id < 0 || il->id > 5) {
+
+
+
                     if (spc->base->id != 1 || il->category != 14 || il->id != 10) {
+
+
                         vpr = ccGetItemPrice(il->category, il->id);
                         if (vp >= vpr) {
                             vp = vpr;
                             vpn = i;
-                        }
-                    } }
+                        } } }
             }
-
             if (vpn < 0) {
+
                 vp = pr;
                 vpn = num;
                 num = 0;
-            }
-            else {
+            } else {
                 il = &saveData->GetItemList(sid)[vpn];
                 vpn = il->num;
                 saveData->DelItem(sid, il->category, il->id, il->num);
             }
 
             if (!game->area) {
+
                 pr = GetGold(spc) + vp * vpn / 2;
                 if (pr > 9999999) { pr = 9999999;
-                }
-
-                SetGold(spc, pr);
+                } SetGold(spc, pr);
             }
         } }
 
+
+
     saveData->AddItem(sid, ca, id, num);
 }
+#line 4791
 // FAKEMATCH: cursor reset mode parameter is provisional
 static void ApplyMenuChange(ccMenuCtrl* mc, int cursor_reset_mode)
 {
@@ -7436,8 +7437,7 @@ void ccMenuCtrl::TargetMenu()
                 int i;
 
                 for (i = 0; i < 3; i++) {
-                    cmnd = ccPartyManager.memberChar[i];
-                    if (cmnd) {
+                    cmnd = ccPartyManager.memberChar[i]; if (cmnd) {
                         if (cmnd->condition.dead == 0) {
                             ccKanjiStrcat(str, NameOf(cmnd), 16);
                             cmndList[cnum] = cmnd;
@@ -18432,8 +18432,7 @@ void ccMenuCtrl::BuyMenu()
             StillOff();
             bgStatus = 3;
             BackMenu();
-        }
-        else if (i == saveData->assignPADok) {
+        } else if (i == saveData->assignPADok) {
             if (*il >= 0) {
                 exceptionDisp = 2;
                 if (saveData->GetItemNum(0, *il >> 16, *il & 0xFFFF) >= 99) {

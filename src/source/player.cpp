@@ -976,60 +976,70 @@ void ccPlayer::Main()
 
 
 }
-#line 779
+#line 1080
 
 int ccPlayer::ControlMove()
 {
     sceVu0FVECTOR tp;
-    float rr;
-    float ff;
-    float sp;
-    float dd;
-    float pow;
-    signed short xx;
-    signed short yy;
-    signed short jd;
-    signed short cd;
-    signed short deg;
-
+    float rr; float ff;
+    float sp; float dd;
+    float pow; signed short xx;
+    signed short yy; signed short jd;
+    signed short cd; signed short deg;
     if (condition.hold || condition.sleep || condition.paralysis) {
+
+
         moveFlag = 0;
+
         return 0;
     }
 
     xx = yy = 0;
+
     dd = 3.1415927f; deg = RAD2DEG(dd + dirc[2]) - 0x8000;
+
+
     pow = PadLeverPower(ccSys->pad[0].powL);
+
+
     if (inactiveSW == 1) { pow = 0.0f;
     }
-
     nowSpeed = 0.0f;
+
     switch (ctrlType) {
     case 0:
         speedRate = pow / 255.0f;
+
         if (skillID >= 2 || (skillID == 1 && attack == 1)) { break; } if (skillID == 0 && (pauseSW || restraintSW)) {
             break;
         }
 
         if (pow) {
+
+
             if (skillStatus & 2) { ccSkillRequest(this, 0, 0);
             }
-
             moveFlag = 1;
+
+
+
             if (pow > 230.0f) {
                 runFlag = 1;
-            }
-            else {
+            } else {
                 runFlag = 0;
             }
 
+
             rr = ccSys->pad[0].dircL;
+
+
             if (activeCamPtr->resetFlag) {
+
                 cd = RAD2DEG(activeCamPtr->resetDirc) - RAD2DEG(rr);
+
                 if (cd > -2048 && cd < 2048) {
                     rr = 3.1415927f;
-                }
-                else {
+                } else {
                     activeCamPtr->resetFlag = 0;
                 }
             }
@@ -1039,29 +1049,76 @@ int ccPlayer::ControlMove()
             cd = RAD2DEG(tp[2]);
             deg = cd - jd;
             ff = DEG2RAD(deg);
+
+
             if (!runFlag) {
                 speedRate = pow / 140.0f;
-                if (speedRate > 1.3f) { speedRate = 1.3f;
-                }
-
+                if (speedRate > 1.3f) { speedRate = 1.3f; }
                 sp = speedRate * (condition.speedValue * tsp);
-            }
-            else {
+            } else {
                 sp = speedRate * (condition.speedValue * speed);
             }
 
             nowSpeed = sp;
+
+
             movePos[0] = sp * sinf(ff);
             movePos[1] = -sp * cosf(ff);
-        }
-        else {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        } else {
             moveFlag = 0;
         }
         break;
     case 1:
+
+
         if (skillID >= 2 || (skillID == 0 && (pauseSW || restraintSW))) {
             break;
         }
+
 
         if (pow) {
             sceVu0FVECTOR stick;
@@ -1074,39 +1131,224 @@ int ccPlayer::ControlMove()
             moveFlag = 1;
             rr = ccSys->pad[0].dircL;
             stick[0] = sinf(rr);
+
             if (fabs(stick[0]) < 0.4f) {
                 stick[0] = 0.0f;
             }
             else if (stick[0] < 0.0f) { stick[0] = 5.0f * (0.4f + stick[0]) * pow; }
-            else {
-                stick[0] = 5.0f * (stick[0] - 0.4f) * pow;
+            else { stick[0] = 5.0f * (stick[0] - 0.4f) * pow;
             }
 
+
             sp = pow * (stick[1] = -cosf(rr)); // FAKEMATCH: the forward component is consumed in the assignment
+
+
+
+
+
+
+
+
+
             speedRate = fabs(sp) / 255.0f;
+
             deg += (short)stick[0];
             ff = DEG2RAD(deg);
+
+
+
+
+
+
             movePos[0] = condition.speedValue * speed * (sp / 255.0f * sinf(ff));
             movePos[1] = condition.speedValue * -speed * (sp / 255.0f * cosf(ff));
             pos[0] += condition.speedValue * speed * (sp / 255.0f * sinf(ff));
             pos[1] -= condition.speedValue * speed * (sp / 255.0f * cosf(ff));
-        }
-        else {
+        } else {
             moveFlag = 0;
         }
         break;
     default:
+
         movePos[0] = condition.speedValue * -speed * (pow * sinf(ccSys->pad[0].dircL));
         movePos[1] = condition.speedValue * -speed * (pow * cosf(ccSys->pad[0].dircL));
+
         pos[0] -= condition.speedValue * speed * (pow * sinf(ccSys->pad[0].dircL));
         pos[1] -= condition.speedValue * speed * (pow * cosf(ccSys->pad[0].dircL));
         break;
     }
 
+
+
+
     if (checkCameraType() != 1) {
-        if (pow) {
-            dirc[2] = DEG2RAD(deg);
+        if (pow) { dirc[2] = DEG2RAD(deg);
         } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     return 1;
 }
@@ -1905,38 +2147,66 @@ void ccPlayer::SetTargetDist()
     }
 }
 
+#line 2267
 static void Influence(ccChar* p)
 {
     ccPlayer* pw = (ccPlayer*)p;
     ccCondition* cd;
-    short hp = p->GetHP();
-    short sp = p->GetSP();
-    short p0;
-    sceVu0FVECTOR pos;
 
+
+
+
+
+
+
+
+
+
+
+
+
+    short hp = p->GetHP();
+    short sp = p->GetSP(); short p0; sceVu0FVECTOR pos;
     sceVu0CopyVector(pos, p->pos);
     cd = p->GetCondition();
     p0 = p->GetAffectParam(0);
+
+
     if (AffectTypeOf(p)) { switch (p->affectType) {
         case 1:
         case 3:
+
+
+
+
             ccEntryFlyFontNew(2, p0, pos, p);
+
+
+
+
+
+
+
             if (p0 == -1) {
                 break;
             }
-
             ccHitMarkDisp(p, p->GetAffectPerson());
+
+
             pw->DamageActuate(p0);
+
+
             if (pw->partyFlag) {
                 if (pw->actNum != 14) {
-                    if (ccMenu) {
-                        ccMenu->SetPanelBure(0, 10);
+
+                    if (ccMenu) { ccMenu->SetPanelBure(0, 10);
                     } } }
+
+
 
             if (p->condition.dead) {
                 break;
             }
-
             hp -= p0;
             if (hp < 0) { hp = 0;
             }
@@ -1945,12 +2215,24 @@ static void Influence(ccChar* p)
                 break;
             }
 
+
+
+
+
+
             if (ccSkillCheck(p) == 1) {
                 ccSkillRequest(p, 0, 0);
             }
 
+
+
+
             if (hp > 0 || (hp == 0 && p->base->exp > 999)) {
 react:
+
+
+
+
                 if (pw->actNum < 7 && p->affectType == 1) {
                     pw->SetActNum((short)(((rand() >> 3) & 1) + 7));
                     pw->restraintSW = 1;
@@ -1958,13 +2240,22 @@ react:
                     pw->moveFlag = 0;
                     pw->trajectorySW = 0;
                 }
+
+
+
+
+
+
                 break;
             }
+
+
+
+
 
             if (pw->noDeathFlag) {
                 goto react;
             }
-
             pw->SetActNum(9);
             pw->restraintSW = 1;
             pw->stopFlag = 1;
@@ -1978,75 +2269,155 @@ react:
             pw->bodyHit.HitDisable();
             p->ClearCondition((ccSpcParam*)p->personality);
             sp = 0;
+
+
             p->ClearConditionEffect();
+
+
             ccAISysMsgSendP(0x1000C, -1, pw->CheckSysMsgID(), 0xFFFF, 0, 30, -1, p);
+
+
+
             break;
         case 2:
         case 4:
+
+
+
+
+
             ccEntryFlyFontNew(3, p0, pos, p);
+
+
+
+
+
+
+
             if (p0 != -1) {
+
+
                 ccHitMarkDisp(p, p->GetAffectPerson());
+
+
                 if (!p->condition.dead) {
+
+
                     sp -= p0;
                     if (sp < 0) { sp = 0;
-                    }
-                }
-            }
+                    } } }
             break;
         case 7:
         case 9:
+
+
+
+
             if (p->condition.dead) { p0 = -1;
             }
 
             ccEntryFlyFontNew(20, p0, pos, p);
+
+
             if (p0 != -1) {
+
+
                 hp += p0;
                 if (hp > p->GetMaxHP()) { hp = p->GetMaxHP();
-                }
-            }
+                } }
             break;
         case 8:
         case 10:
+
+
+
+
             if (p->condition.dead) { p0 = -1;
             }
 
             ccEntryFlyFontNew(5, p0, pos, p);
+
+
             if (p0 != -1) {
+
+
                 sp += p0;
                 if (sp > p->GetMaxSP()) { sp = p->maxSP;
-                }
-            }
+                } }
             break;
         case 20:
+
+
+
+
             if (DeadStateOf(p) && p->condition.dead != 5) {
+
+
                 if (pw->actNum == 9 || pw->actNum == 10) {
+
+
                     pw->SetActNum(2);
                 }
 
+
                 p->skillID = 0;
                 p->skillStatus = 0;
+
                 cd->dead = 5;
                 pw->bodyHit.HitEnable();
                 pw->cnt = 0;
                 pw->cloak = 0;
             }
+
+
             break;
         case 13:
+
+
+
+
             effAfterDrain(p, 0);
+
+
             effDrainCtrl(p->GetAffectPerson(), p, 0, 5, 3);
+
+
             effDrainCtrl(p->GetAffectPerson(), p, 1, 5, 3);
+
+
             cd->poison = 5400;
+
+
+
             cd->paralysis = 450;
             p->conditionNum = 1;
+
+
             cd->sleep = 450;
+
+
+
             cd->confusion = 300;
+
+
+
             cd->charm = 300;
+
+
+
             cd->speed = 900;
             cd->speedValue = 0.5f;
+
+
+
             cd->curse = 5400;
+
+
+
             if (hp > p->GetMaxHP() / 2) {
                 hp = p->GetMaxHP() / 2;
             }
+
 
             if (sp > p->GetMaxSP() / 2) {
                 sp = p->maxSP / 2;
@@ -2055,17 +2426,30 @@ react:
         }
     }
 
-    if (pw->noDeathFlag) {
-        if (p->HP < hp) { p->HP = hp;
-        }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if (pw->noDeathFlag) {
+
+        if (p->HP < hp) { p->HP = hp; }
         if (p->SP < sp) { p->SP = sp;
-        }
-    }
+        } }
     else {
         p->HP = hp;
         p->SP = sp;
     }
+
 }
 
 #line 2588

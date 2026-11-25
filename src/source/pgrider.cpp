@@ -753,8 +753,7 @@ int ccPucciguso::ControlMove()
     }
 
     if (checkCameraType() != 1) {
-        if (pow) {
-            dirc[2] = DEG2RAD(deg);
+        if (pow) { dirc[2] = DEG2RAD(deg);
         } }
 
     return 1;

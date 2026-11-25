@@ -1279,52 +1279,74 @@ static inline ccChunkBasis* LoadedChunk(ccChunkIndex* index)
     return 0;
 }
 
+#line 2745
 void ccStream::CompleteChunk()
 {
-    int i;
-    int j;
-    ccHitChunk* hitChunk;
-    ccBboxChunk* bboxChunk;
-    ccBboxChunk* next;
+    int i; int j; ccHitChunk* hitChunk;
+    ccBboxChunk* bboxChunk; ccBboxChunk* next;
     ccChunkIndex* objIndex;
-    ccClumpChunk* clumpChunk;
-    ccStream* ccs;
-    ccChunkIndex* modelIndex;
-    ccChunkIndex* parentObjIndex;
-    int checkFlag;
-    int n;
-    ccModelChunk* model;
-
+    ccClumpChunk* clumpChunk; ccStream* ccs;
+    ccChunkIndex* modelIndex; ccChunkIndex* parentObjIndex;
+    int checkFlag; int n; ccModelChunk* model;
     for (hitChunk = hitChunkRoot; hitChunk; hitChunk = hitChunk->next) {
+
+
         if (LoadedChunk(hitChunk->modelIndex)) {
             ((ccModelChunk*)LoadedChunk(hitChunk->modelIndex))->hitIndex = hitChunk->index;
         }
     }
 
+
+
+
     for (bboxChunk = bboxChunkRoot; bboxChunk; bboxChunk = next) {
+
+
         if (LoadedChunk(bboxChunk->modelIndex)) {
+
             ((ccModelChunk*)LoadedChunk(bboxChunk->modelIndex))->bbox = bboxChunk->bbox;
         }
 
+
         next = bboxChunk->next;
+
         bboxChunk->index->chunk = 0;
         ccFree(bboxChunk);
     }
-
     bboxChunkRoot = 0;
+
+
+
+
+
+
+
+
+
+
+
     for (clumpChunk = clumpChunkRoot; clumpChunk; clumpChunk = clumpChunk->next) {
+
+
         clumpChunk->parentTbl = (signed short*)ccMalloc(clumpChunk->objNum * sizeof(signed short));
+
         for (i = 0; i < clumpChunk->objNum; i++) {
+
+
             objIndex = clumpChunk->objIndexTbl[i];
+
+
             if (objIndex->ccstag == 0x100) {
                 ccChunkBasis* chunk = LoadedChunk(((ccObjChunk*)objIndex->chunk)->modelIndex);
                 if (chunk) {
                     if (static_cast<ccModelChunk*>(chunk)->type & 6) {
+
                         static_cast<ccModelChunk*>(chunk)->objIndexTbl = clumpChunk->objIndexTbl;
                         static_cast<ccModelChunk*>(chunk)->objIndexNum = clumpChunk->objNum;
                     }
                 }
             }
+
 
             for (j = 0; j < clumpChunk->objNum; j++) {
                 if (((ccCoordChunk*)objIndex->chunk)->parentIndex == clumpChunk->objIndexTbl[j]) {
@@ -1332,7 +1354,6 @@ void ccStream::CompleteChunk()
                     goto found;
                 }
             }
-
             j = -1;
         found:
             clumpChunk->parentTbl[i] = j;
@@ -1340,30 +1361,49 @@ void ccStream::CompleteChunk()
     }
 
     // Clump shadow models move to their parent's shadow
+
+
+
+
+
     for (ccs = ccscRoot; ccs; ccs = ccs->next) {
+
+
         if (ccs->shadowChunkFlag) {
+
+
             for (clumpChunk = ccs->clumpChunkRoot; clumpChunk; clumpChunk = clumpChunk->next) {
+
+
                 if (clumpChunk->shadowCheckFlag) {
                     checkFlag = 0;
+
+
                     for (i = 0; i < clumpChunk->objNum; i++) {
+
+
+
                         objIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[i]); if (objIndex) {
+
                             if (objIndex->ccstag == 0x100) {
                                 modelIndex = ((ccObjChunk*)objIndex->chunk)->modelIndex;
                                 if (modelIndex->chunk && (((ccModelChunk*)modelIndex->chunk)->type & 8)) {
-                                    parentObjIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[clumpChunk->parentTbl[i]]);
-                                    if (parentObjIndex) {
+
+
+
+                                    parentObjIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[clumpChunk->parentTbl[i]]); if (parentObjIndex) {
                                         if (parentObjIndex->ccstag == 0x100) {
                                             ((ccObjChunk*)parentObjIndex->chunk)->shadowIndex = modelIndex;
+
                                         } }
 
                                     clumpChunk->objNum--;
                                     for (j = i; j < clumpChunk->objNum; j++) {
-                                        n = clumpChunk->parentTbl[j + 1]; if (i <= n) { n--; }
 
+                                        n = clumpChunk->parentTbl[j + 1]; if (i <= n) { n--; }
                                         clumpChunk->parentTbl[j] = n;
                                         clumpChunk->objIndexTbl[j] = clumpChunk->objIndexTbl[j + 1];
                                     }
-
                                     i--;
                                 }
                             }
@@ -1372,15 +1412,32 @@ void ccStream::CompleteChunk()
                             checkFlag = 1;
                         }
                     }
-
                     clumpChunk->shadowCheckFlag = checkFlag;
                 }
             }
         } }
 
+
+
+
+
+
     for (model = modelChunkRoot; model; model = model->next) {
+
     }
+
+
+
+
+
+
+
+
+
+
+
 }
+#line 2852
 
 inline void ccStream::CompleteSubst()
 {

@@ -1746,8 +1746,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     num = g_entCtrl->gimNum;
                     break;
                 case 7:
-                    if (bossEntry == eos->code) {
-                        if (bossTscb) {
+                    if (bossEntry == eos->code) { if (bossTscb) {
                             if (bossTscb->GetParamValue(0) == 0) {
                                 onum1++;
                             } }
@@ -1797,8 +1796,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     num = g_entCtrl->gimNum;
                     break;
                 case 7:
-                    if (bossEntry == eos->code) {
-                        if (bossTscb) {
+                    if (bossEntry == eos->code) { if (bossTscb) {
                             if (bossTscb->GetParamValue(0) != 0) {
                                 onum1++;
                             } }
@@ -2805,8 +2803,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     if (CheckPartyMemberSave(saveData, eos->code)) {
                         saveData->NewMail(eos->msg);
                     } }
-            }
-            else if (lv > 0) {
+            } else if (lv > 0) {
                 if (CheckPartyMemberSave(saveData, eos->code)) {
                     saveData->ReadNewMail(eos->msg);
                 } }

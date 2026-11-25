@@ -825,8 +825,7 @@ void Desktop_control::DrawBack()
         }
 
         if (infoFlg < 200) {
-            if (NewMail == 1) {
-                if (alpha < 128) {
+            if (NewMail == 1) { if (alpha < 128) {
                     alpha += 5;
                     if (alpha >= 128) { alpha = 128;
                     }

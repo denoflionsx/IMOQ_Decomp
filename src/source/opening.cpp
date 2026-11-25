@@ -1183,30 +1183,33 @@ void ccOpening_Control::PlayDataLoad()
 
 }
 
+#line 1233
 void ccOpening_Control::PlayOption()
 {
+
     switch (m_OptAct) {
     case 0:
         if (m_OptSW) { m_OptAct = 1;
-        }
-        break;
+        } break;
     case 1:
         dtMenu->openReqNum = 1;
         m_OptAct++;
         break;
     case 2:
+
         if (dtMenu->CheckMenuType() == 1) {
-            if (ccSys->pad[0].push & saveData->assignPADcancel) {
-                m_OptAct++;
+            if (ccSys->pad[0].push & saveData->assignPADcancel) { m_OptAct++;
             } }
         break;
     case 3:
+
         if (dtMenu->CheckMenuType() == -1) {
             m_OptAct++;
             SetOption(1);
         }
         break;
     case 4:
+
         if (m_OptSW) {
             m_OptAct = 0;
             ChangeMainAct(5);
