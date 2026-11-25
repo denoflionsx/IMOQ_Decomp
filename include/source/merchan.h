@@ -22,6 +22,7 @@ public:
     unsigned char main();
     void breederAct();
     int sysopeAct();
+    int eventAct();
 
     void ChangeAnm(char* name)
     {
