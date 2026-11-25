@@ -3079,6 +3079,24 @@ VOICE_DATA voiceHerubaTbl[] = {
     { 0x0, 0 },
 };
 
+VOICE_DATA voiceSpc18Tbl[] = {
+    { 0x0, 104336 },
+    { 0x19800, 104336 },
+    { 0x0, 0 },
+};
+
+VOICE_DATA voiceSpc19Tbl[] = {
+    { 0x0, 133354 },
+    { 0x21000, 79740 },
+    { 0x0, 0 },
+};
+
+VOICE_DATA voiceSpc20Tbl[] = {
+    { 0x0, 82080 },
+    { 0x14800, 96444 },
+    { 0x0, 0 },
+};
+
 VOICE_DATA voiceKiteTblE[] = {
     { 0x0, 98208 },
     { 0x18000, 89278 },
@@ -6154,12 +6172,6 @@ VOICE_DATA voiceHerubaTblE[] = {
     { 0xBC5800, 92158 },
     { 0xBDC000, 112318 },
     { 0xBF7800, 110200 },
-    { 0x0, 0 },
-};
-
-VOICE_DATA bgmWavTbl[] = {
-    { 0x0, 16941056 },
-    { 0x1028000, 46073124 },
     { 0x0, 0 },
 };
 
