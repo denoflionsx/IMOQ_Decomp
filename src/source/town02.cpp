@@ -47,6 +47,13 @@ inline void SetMapFrame(ccLayer* l)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
+// Mutation: the enlarged map covers the whole screen.
+inline void SetFullMapFrame(ccLayer* l)
+{
+#pragma stale_hascall(1, 1, 0, 1, 0, 1, 1, 1)
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+}
+
 STATIC_MODEL_INFO RT_MODELTABLE02[20] = {
     { 1, "MDL_floor_01", 2, "DMY_floor_01pos", 100000.0f }, { 1, "MDL_floor_02", 2, "DMY_floor_02pos", 100000.0f },
     { 1, "MDL_floor_03", 2, "DMY_floor_03pos", 100000.0f }, { 1, "MDL_floor_04", 2, "DMY_floor_04pos", 100000.0f },
@@ -102,6 +109,10 @@ ROOTTOWN02::ROOTTOWN02()
 
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
+    mapBaseLayer = new ccLayer(40, 0);
+    SetMapFrame(mapBaseLayer);
+    fullMapLayer = new ccLayer(45, 0);
+    SetFullMapFrame(fullMapLayer);
 
     mapw = 140;
     maph = 256;
@@ -118,7 +129,7 @@ ROOTTOWN02::ROOTTOWN02()
     r = 0x80;
     g = 0xC0;
     b = 0xF0;
-#pragma stale_hascall(0, 0, 0, 1, 1, 1)
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
 
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
@@ -161,26 +172,32 @@ ROOTTOWN02::ROOTTOWN02()
         cbg[2]->SetFogSw(0);
     }
 
+    map[3] = 0;
     if (saveData->crisis) {
         map[0] = new ccMask(0x80, 0x20);
-        map[0]->layer = worldman->mapLayer;
+        map[0]->layer = mapBaseLayer;
         map[0]->SetTex("town02d", "TEX_sr2map1", 1);
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town02d", "TEX_sr2map1", 1);
-    }
-    else {
+        map[3] = new ccMask(0x80, 0x20);
+        map[3]->layer = fullMapLayer;
+        map[3]->SetTex("town02d", "TEX_sr2map1", 1);
+    } else {
         map[0] = new ccMask(0x80, 0x20);
-        map[0]->layer = worldman->mapLayer;
+        map[0]->layer = mapBaseLayer;
         map[0]->SetTex("town02", "TEX_sr2map1", 1);
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town02", "TEX_sr2map1", 1);
+        map[3] = new ccMask(0x80, 0x20);
+        map[3]->layer = fullMapLayer;
+        map[3]->SetTex("town02", "TEX_sr2map1", 1);
     }
 
     map[2] = new ccMask(6, 6);
 
-    map[2]->layer = fontLayer;
+    map[2]->layer = worldman->mapLayer;
     map[2]->SetTex("xallow0", "TEX_xallow0", 1);
 
     lgtAnm = new ccAnm;
@@ -274,6 +291,8 @@ ROOTTOWN02::~ROOTTOWN02()
     delete bg2[3];
 
     delete lensflare;
+    delete mapBaseLayer;
+    delete fullMapLayer;
 
     for (i = 0; i < 25; i++) {
         delete cloud[i];
@@ -337,7 +356,7 @@ void ROOTTOWN02::DrawBG()
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
-    worldman->SetActiveLayer(3);
+    worldman->SetActiveLayer(7);
     bg2[1]->SetMatrix_PosRotZYX(pos, rot);
 
     bg2[1]->Draw();
