@@ -37,7 +37,7 @@ native link. All 2,050,832 bytes match both the compiler outputs and the retail
 images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,834 bytes, and `errno` occupies another
 four bytes of COMMON storage. All 577 storage symbols match retail in address,
-size field, binding and type. The compiler numbers differ on 144 private names.
+size field, binding and type. The compiler numbers differ on 143 private names.
 Among other named object symbols in the load images, 5,090 match in name,
 address, size, binding, type and visibility. A further 24 differ only in their
 compiler-assigned numbers. No other named object attributes differ.
@@ -69,9 +69,9 @@ calls its own copy.
 The twelve newlib string and memory routines also reproduce all 78 local branch
 labels at their retail addresses. Four of those objects also match the complete
 SDK 2.4.2 archive members, totaling 7,558 bytes. The retail ELF and the January build each
-contain 969 named untyped symbols in allocated sections. Of these, 960 match
+contain 969 named untyped symbols in allocated sections. Of these, 961 match
 in image, address, size, name, binding and visibility. Eight VU source
-locations and one SDK local account for the remaining names.
+locations account for the remaining names.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 Six also have their original compiler numbers, including all four exception-handler
@@ -113,7 +113,7 @@ level-up, party-chat and both mail tables, emit every type in retail order with 
 references between entries. Across the 213 files, 9,562 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Comparing the full definitions of the types they reference gives 9,532 of
-50,846 in order, with 1,523 definitions at their original position in the file.
+50,846 in order, with 1,525 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,135 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -185,14 +185,17 @@ All 22 owned `audio.cpp` line tables match retail exactly. All 22 native
 functions remain exact; the existing `SimplePlayStream` local-register
 attribute difference remains.
 
-All row addresses agree in 4,191 of 4,397 line tables. Of those, 4,178 also
-reproduce every column and the spacing between source lines, and 4,169 match
+All 16 owned `filelib.cpp` line tables and function attributes match retail
+exactly. All 16 native functions remain exact.
+
+All row addresses agree in 4,192 of 4,397 line tables. Of those, 4,179 also
+reproduce every column and the spacing between source lines, and 4,170 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
 nested `if` blocks and separate assignments. Nine tables differ only in their absolute source lines, and thirteen more in
-line spacing. The other 206 lack 1,050 retail rows and have 67 extra rows.
+line spacing. The other 205 lack 1,045 retail rows and have 67 extra rows.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,

@@ -8208,6 +8208,31 @@ the data audit passes. Only the line-table aggregate metrics change:
 4,191 reproduce row addresses out of 4,397. The remaining tables lack
 1,050 retail rows and contain 67 extra rows.
 
+`ccFileListLoad` creates its reader and decompressor threads through the
+existing `ccStartThread(void (*)(ccTscb*), ...)` overload, then explicitly
+clears each thread's parameters 0 and 1. The typed overload keeps the
+recorded `tsm0` and `tsm1` locations in `$v0`; direct calls with callback
+casts move those records to `$s4` and `$s7`, despite identical code. The
+inferred `StartIdleThread` wrapper is removed. The explicit stores recover
+four missing rows at `+0x63c`, `+0x640`, `+0x660` and `+0x664`. The
+recorded `openfile` local holds the direct category path before `strcpy`,
+recovering `+0x82c`; its obsolete early null assignment is removed.
+Grouped locals, verified shared guard/branch rows and restored gaps
+reproduce all 168 real rows at lines 858–1236 and the complete table.
+The terminal acknowledgement store shares a row with the following loop
+opener. Preserve category and offset sorting, cached stream reuse, direct
+file and CD paths, reader/decompressor handshakes, cleanup order and the
+terminal polling loops. `searchFname` retains its existing anchor. All 16
+owned `filelib.cpp` tables, function attributes and native functions now
+match. Raw object changes are confined to debug/line sections and
+normalized compiler-number suffixes in `.strtab`; the data audit passes.
+Two more type entries and full definitions occupy their retail positions.
+The integrated SDK fix restores one named untyped symbol and reduces
+storage symbols with differing compiler numbers from 144 to 143. Totals
+are 4,170 byte-exact, 4,179 relative-source and 4,192 row-address tables
+out of 4,397, with 1,045 missing and 67 extra rows. All other aggregate
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
