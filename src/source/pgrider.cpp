@@ -203,6 +203,15 @@ void ccPuccigusoStart(int num)
     ccFileList pcgsFileList;
 
     if (game->area == 1) {
+
+        ccSpcSleep(0);
+        for (i = 0; i < 5; i++) {
+            sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
+            if (sp && sp->partyFlag == 1) {
+                sp->bodyHit.HitDisable();
+                sp->ClearConditionEffect();
+            } }
+
         if (!pgR) {
             ccMenu->forbid = 1;
             SetPanelStatus(ccMenu, 3);
@@ -305,7 +314,8 @@ static void ccPuccigusoExit()
                 }
             }
 
-            ccSpcWakeup();
+
+            ccSpcWakeup(0);
 
             SetPanelStatus(ccMenu, 1);
 
