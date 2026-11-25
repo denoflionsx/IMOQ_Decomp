@@ -1319,12 +1319,345 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CurePoisonCurseSPC__4ccAIFi
 #line 4738
 
 // Table: -1 ability group, -2 attribute group; returns 1 if scheduled
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandDeBuffPlz__4ccAIFv);
+int ccAI::ChatCommandDeBuffPlz()
+{
+    int i;
+    int j;
+    int si;
+    int sid;
+    int debuffSkillMax;
+    short* myTbl;
+    ccCondition* cd;
+    ccChar* bp;
+
+    if (!(skillMask & 8)) return 0;
+
+
+    if (!firstTime) {
+
+
+        if (count % 35 != 0) return 0;
+    }
+
+
+
+    bp = bodyPtr;
+    cd = bp->GetCondition();
+    if (bp->condition.confusion || cd->sleep || cd->charm || cd->paralysis || cd->dead) return 0;
+
+
+    if (bp->skillID > 1) return 0;
+
+    if (!((ccSpcChar*)bp)->CheckAction(6) && !((ccSpcChar*)bp)->CheckAction(7)) return 0;
+
+
+    if (CheckSchedule()) return 0;
+
+
+    if (!(debuffSkillMax = CheckDebuffSkillListNum()) && !SearchItemListByDebuff()) return 0;
+
+
+    myTbl = spcDebuffPriorityType[debuffTableIndex[bp->base->id]];
+
+
+    for (i = 0; i < 9; i++) {
+
+        sid = myTbl[i];
+
+
+        if (sid < 0) {
+
+
+            if (sid == -1) {
+
+                for (j = 0; j < 6; j++) {
+                    if (DebuffForUnusedEnemy(debuffSkillAbilityTable[j], 0)) {
+
+
+                        if (firstTime) {
+
+
+                            firstTime = 0;
+                        }
+                        return 1;
+                    }
+                }
+
+
+            } else if (sid == -2) {
+
+
+                if (DebuffForUnusedEnemy(debuffSkillAttributeTable[si = worldman->GetFieldAttrb()], 0)) {
+
+
+
+                    if (firstTime) {
+
+
+                        firstTime = 0;
+                    }
+
+                    return 1;
+                }
+
+
+                for (j = 0; j < 6; j++)
+
+
+                    if (j != worldman->GetFieldAttrb()) {
+
+                        if (DebuffForUnusedEnemy(debuffSkillAttributeTable[j], 0)) {
+
+
+                            if (firstTime) {
+
+
+                                firstTime = 0;
+                            }
+                            return 1;
+                        }
+                    }
+            }
+
+        }
+
+        else if (DebuffForUnusedEnemy(sid, 0)) {
+
+
+            if (firstTime) {
+
+
+                firstTime = 0;
+            }
+            return 1;
+
+        }
+    }
+
+
+    if (game->inBattle != 1) {
+        if (DebuffByPriority() != -1) return 0;
+
+        if (strategy == 3) {
+            selfFlag = 1;
+            skillMask = 4;
+
+
+        }
+        else {
+            skillMask = 0;
+        }
+
+
+        if (chatCmd == 17) {
+
+
+            chatCmd = -1;
+            chatCmdFlag = 0;
+
+
+
+            if (firstTime) firstTime = 0;
+        }
+
+        ChatMessageNoMoreDebuff();
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    return 0;
+}
 
 #line 4828
 
 // Also closes the command on success
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandBuffPlz__4ccAIFv);
+int ccAI::ChatCommandBuffPlz()
+{
+    int i; int j; int si; int sid; int buffSkillMax;
+    int result; short* myTbl; ccCondition* cd; ccChar* bp;
+    result = 0;
+
+
+
+
+
+
+
+
+    if (!(skillMask & 16)) return 0;
+
+
+    if (!firstTime) {
+
+
+        if (count % 35 != 0) return 0;
+    }
+
+
+
+    bp = bodyPtr;
+    cd = bp->GetCondition();
+    if (bp->condition.confusion || cd->sleep || cd->charm || cd->paralysis || cd->dead) return 0;
+
+
+    if (bp->skillID > 1) return 0;
+
+    if (!((ccSpcChar*)bp)->CheckAction(6) && !((ccSpcChar*)bp)->CheckAction(7)) return 0;
+
+
+    if (CheckSchedule()) return 0;
+
+
+    if (!(buffSkillMax = CheckBuffSkillListNum()) && !SearchItemListByBuff()) return 0;
+
+
+    myTbl = spcBuffPriorityType[buffTableIndex[bp->base->id]];
+
+
+    for (i = 0; i < 5; i++) {
+
+        sid = myTbl[i];
+
+
+        if (sid < 0) {
+
+
+            if (sid == -1) {
+
+                for (j = 0; j < 6; j++) {
+                    if (BuffForUnusedFellow(buffSkillAbilityTable[j], 0)) {
+
+
+                        if (firstTime) {
+
+
+                            firstTime = 0;
+                        }
+
+                        result = 1;
+                        goto done;
+                    }
+                }
+
+
+            } else if (sid == -2) {
+
+
+                if (BuffForUnusedFellow(buffSkillAttributeTable[si = worldman->GetFieldAttrb()], 0)) {
+
+
+
+                    if (firstTime) {
+
+
+                        firstTime = 0;
+                    }
+
+                    result = 1;
+                    goto done;
+
+
+
+                }
+
+
+                for (j = 0; j < 6; j++)
+
+
+                    if (j != worldman->GetFieldAttrb()) {
+
+                        if (BuffForUnusedFellow(buffSkillAttributeTable[j], 0)) {
+
+
+                            if (firstTime) {
+
+
+                                firstTime = 0;
+                            }
+
+                            result = 1;
+                            goto done;
+                        }
+                    }
+            }
+
+        }
+
+
+        else if (BuffForUnusedFellow(sid, 0)) {
+
+
+            if (firstTime) {
+
+
+                firstTime = 0;
+            }
+
+            result = 1;
+            goto done;
+
+        }
+    }
+
+    if (game->inBattle != 1) {
+        if (BuffByPriority() != -1) return 0;
+
+        if (ccAISysMsgSearchBuff(sysMsg.id, 37)) return 0;
+
+        if (strategy == 3) {
+            selfFlag = 1;
+            skillMask = 4;
+
+
+        }
+        else {
+            skillMask = 0;
+        }
+
+
+        if (chatCmd == 18) {
+
+
+            chatCmd = -1;
+            chatCmdFlag = 0;
+        }
+
+        ChatMessageNoMoreBuff();
+    }
+
+done:
+    if (firstTime) firstTime = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    return result;
+}
 
 #line 4923
 
