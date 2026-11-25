@@ -308,7 +308,8 @@ int ccMcard::MakeDir(int portNum, int slot)
     }
 
     ccFree(dummyData);
-    ret = SaveSys(portNum, slot, saveSys->info, sizeof(saveSys->info));
+    saveSys->InitInfo();
+    ret = SaveSys(portNum, slot, saveSys, 0x150);
     if (ret == 6) {
         return ret;
     }
@@ -541,10 +542,9 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
         if (fd >= 0) {
             sceMcRead(fd, buf, size);
 
-            while (sceMcSync(1, 0, &result) == 0) {
-                ccBreathThread(1);
-            }
-            if (result < 0) {
+            while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
+            if (result < size) {
+
                 errorCheck(0, result);
                 errCode = -1;
             }
@@ -685,11 +685,9 @@ int ccMcard::CheckPort(int portNum, int slot)
                         totalB = (totalC - 1) / 2;
 
                         total = totalA + totalB + 2;
-                        if (total == 0x2C2) {
-                            return -1;
-                        }
+                        if (total == 0x2AA) { return -1; }
 
-                        if (info->free < 0x2C2 - total) {
+                        if (info->free < 0x2AA - total) {
                             return 3;
                         }
                         return -1;
@@ -712,7 +710,9 @@ int ccMcard::CheckPort(int portNum, int slot)
             }
         }
 
-        if (info->free < 0x2C2) {
+        if (info->free < 0x2AA) {
+
+
             return 3;
         }
 
@@ -725,7 +725,7 @@ int ccMcard::CheckPort(int portNum, int slot)
     if (dirNum == -2) {
         return 2;
     }
-    if (info->free < 0x2C2) {
+    if (info->free < 0x2AA) {
         return 3;
     }
 
