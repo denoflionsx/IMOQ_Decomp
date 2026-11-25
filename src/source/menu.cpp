@@ -12743,8 +12743,97 @@ void ccMenuCtrl::SpcMenu()
 }
 #line 13340
 
-// Town PCs: IDs 66..79 trade, 30..65 only chat
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PcMenu__10ccMenuCtrlFv);
+// Town PCs: IDs 66..79 trade; 30..65, 120, 121 and 180..183 only chat
+void ccMenuCtrl::PcMenu()
+{ ccMenuList* ml; int tf; ccCharBaseParam* base; ccEvMsgData** msgp; ccEvMsgData* msg; int i;
+    ml = &menuList[menu];
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        ExtractListNames(this);
+        tf = 0;
+        base = cmndTarget->GetBaseParam();
+        if (firstTime) {
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
+                msg = (ccEvMsgData*)base->msg;
+
+                if (base->id >= 66 && base->id < 80) {
+                    msgp = (ccEvMsgData**)msg; msg = msgp[0];
+                    tf = 1;
+                    talkTradeFlag = 0;
+                } else if ((base->id >= 30 && base->id <= 65) || base->id == 181 || base->id == 180 || base->id == 182 || base->id == 183
+                           || base->id == 121 || base->id == 120) {
+                    talkNum = rand() % 3;
+                    talkLoopCnt = 0;
+                    msgp = (ccEvMsgData**)msg; msg = msgp[0];
+                    ml->y = 2;
+                }
+                else {
+                    talkNum = 1;
+                    ml->y = 1;
+                }
+                OpenTalk(msg, cmndTarget->base->name);
+            }
+            ml->select = 0;
+
+
+            if (CheckTradeCount(cmndTarget->base->type, cmndTarget->base->id) < 0) {
+                AddTradeCount(cmndTarget->base->type, cmndTarget->base->id);
+            }
+        }
+        i = base->id; if (i >= 66 && i < 80) {
+            if (tf) {
+                tf = rand() % 3;
+            } else {
+                tf = talkNum;
+                if (tf < 0) { tf = 0; }
+                if (tf > 2) { tf = 2;
+                } }
+            talkNum = -1;
+
+            for (i = 0; i < 3; i++) {
+                if (TpcTradeSW(saveData, base->id - 66, tf)) {
+                    talkNum = tf;
+                    break;
+                }
+                tf++;
+                if (tf > 2) { tf = 0; }
+            }
+            ml->y = 2;
+        }
+        proccess++;
+        break;
+    case 1: { int i;
+        Select(0, 0, 0);
+
+        if (!ccCheckTarget(cmndTarget) || game->inBattle) {
+            CloseMenu();
+            ccMsg->Close();
+            break;
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+            CloseMenu();
+            ccMsg->Close();
+        } else if (i == saveData->assignPADok) {
+            if (ml->select) {
+                ccChangeCmndTarget(0);
+            }
+            ChangeMenu();
+            ccMsg->Close();
+        }
+        break;
+    } }
+}
 
 // Closes on talk end, lost target, or battle
 void ccMenuCtrl::NpcMenu()
@@ -12983,7 +13072,117 @@ void ccMenuCtrl::FairyshopMenu()
 }
 
 // Grunty breeder: trade or one of three lessons
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreederMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::BreederMenu()
+{ ccMenuList* ml; char str[177]; short* dt; ccCharBaseParam* base; ccEvMsgData** msg; int i;
+    ml = &menuList[menu];
+
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        str[0] = 0;
+        dt = ml->data;
+        ccKanjiStrcat(str, NextListName(dt), 16);
+        // Mutation: with the Flag Race open the breeder offers its entry and records
+        if (pgAdultCnt < 3 || saveData->mailList[324] < 3) {
+            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 0), 16);
+            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 1), 16);
+            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 2), 16);
+            ml->y = 4;
+        }
+        else {
+            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 3), 16);
+            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 4), 16);
+            ml->y = 3;
+        }
+        menuKanji->Extract(str);
+        if (firstTime) {
+            base = cmndTarget->GetBaseParam();
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
+                msg = (ccEvMsgData**)base->msg;
+                OpenTalk(msg[game->server], cmndTarget->base->name);
+            }
+            ml->select = 0;
+        }
+
+        if (saveData->GetItemNum(0, 15, 49) <= 0) {
+
+            talkNum = 1;
+        }
+        else {
+            talkNum = 3;
+        }
+        mapStatus = 3;
+        SetMerchantCamera();
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+
+        if (!cmndTarget) {
+            changeCamera(1);
+            mapStatus = 1;
+            CloseMenu();
+            ccMsg->Close();
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+            changeCamera(1);
+            mapStatus = 1;
+            CloseMenu();
+            ccMsg->Close();
+        } else if (i == saveData->assignPADok) {
+            if (ml->select != 0) {
+                if (pgAdultCnt < 3 || saveData->mailList[324] < 3) {
+                    menuStatus = 3;
+                    proccess++;
+                } else if (ml->select == 1) {
+                    ChangeMenu(88);
+                    ccMsg->Close();
+                }
+                else {
+                    ChangeMenu(89);
+                    ccMsg->Close();
+                }
+            } else {
+                ChangeMenu();
+                ccMsg->Close();
+            }
+        }
+        break;
+    case 2:
+        if (ccCheckTarget(cmndTarget)) {
+            cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
+            if (game->town == 1) {
+                OpenTalk(breedTeachMsgTbl[ml->select - 1], cmndTarget->base->name);
+            } else {
+                OpenTalk(breedTeachMsgTbl2[ml->select - 1], cmndTarget->base->name);
+            }
+        } else {
+            changeCamera(1);
+            mapStatus = 1;
+            CloseMenu();
+            ccMsg->Close();
+        }
+        proccess++;
+        break;
+    case 3:
+        if (ccMsg->Check(1)) {
+            menuStatus = 1;
+            proccess = 0;
+            firstTime = 0;
+        }
+        break;
+    }
+}
 #line 13809
 
 // A full stack loses the item; no free slot offers a swap
