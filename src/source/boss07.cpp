@@ -1360,41 +1360,51 @@ void ccBoss07::OnThinkDashCenter()
     }
 
 }
-#line 1717
 
+#line 1768
 void ccBoss07::OnThinkMagic()
 {
-    int cnt;
-    sceVu0FVECTOR vp;
-    sceVu0FVECTOR cp;
-
+    int cnt; sceVu0FVECTOR vp, cp;
     cnt = actCount++;
+
     switch (actProccess) {
     case 0:
+
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
             ExecPattern(2, -1, 0, 0);
             break;
         }
-
         CalcTargetInfo();
+
+
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
         LockPlayer(1);
         EraseCmndTarget();
+
+
+
+
         sceVu0CopyVector(vp, targetPos);
         vp[2] = 200.0f;
         MagicCamPos(cp, targetPos, targetDirc);
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
+
         actProccess++;
+
         break;
     case 1:
+
+
+
         if (cnt == 75) {
             int tbl[2] = { 0x114, 0x11C };
 
             m_skillID = tbl[1];
             ccItemSkillRequest(this, targetChar, m_skillID, 1);
+
             actCount = 0;
             actProccess++;
         }
@@ -1402,11 +1412,11 @@ void ccBoss07::OnThinkMagic()
     case 2: {
         int wt;
 
+
         switch (m_skillID) {
         case 0x114:
         case 0x10C:
-            wt = 120;
-            break;
+            wt = 120; break;
         default:
             wt = 240;
             break;
@@ -1414,32 +1424,35 @@ void ccBoss07::OnThinkMagic()
 
         if (bossCam && cnt >= 100 && cnt <= 160) {
             sceVu0FVECTOR v;
-
             v[0] = 35.0f;
             v[1] = 35.0f;
             v[2] = 35.0f;
             v[3] = 1.0f;
             bossCam->QuakeCam(v);
+
             if ((cnt - 100) % 20 == 0) {
+
                 ccMenu->menuNoiz->SetNoizBs(20);
             }
         }
 
         if (cnt == wt) {
             EndStageEffect(m_stageEff, 0x64000000, 15);
+
             actProccess++;
             actCount = 0;
         }
         break;
     }
     case 3:
+
         if (cnt == 15) {
+
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+
             EntryCmndTarget();
             UnlockPlayer();
-            if (bossCam) {
-                bossCam->SetMode(6, 0.0f, 0, 0);
-            }
+            if (bossCam) { bossCam->SetMode(6, 0.0f, 0, 0); }
 
             ChangeNextPattern();
         }

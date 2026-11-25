@@ -153,8 +153,12 @@ attributes match. Twenty-three tables are byte-exact, including the controller c
 All 29 owned `boss06.cpp` line tables and function attributes match retail
 exactly. All 29 native functions remain exact.
 
-All row addresses agree in 3,876 of 4,397 line tables. Of those, 3,768 also
-reproduce every column and the spacing between source lines, and 3,754 match
+Thirty-one of the 32 owned `boss07.cpp` line tables are byte-exact, and all
+function attributes match. The spike callback retains two extra rows;
+all 32 native functions remain exact.
+
+All row addresses agree in 3,877 of 4,397 line tables. Of those, 3,810 also
+reproduce every column and the spacing between source lines, and 3,796 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 14 differ only in their absolute source lines:

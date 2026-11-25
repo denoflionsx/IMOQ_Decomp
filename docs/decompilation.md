@@ -7934,6 +7934,18 @@ line-layout work raises byte-exact tables to 3,754/4,397 and relative-source
 matches to 3,768/4,397; all other aggregate metrics are unchanged except
 the additional exact row-address table from `OnThinkMagic`.
 
+`ccBoss07::OnThinkMagic` keeps the 120-frame assignment with its switch-arm
+break and the final camera-mode call on its short guard row. These remove
+two extra rows. Grouped root locals and restored statement gaps reproduce
+all 49 real rows at lines 1769–1864, the complete line table and function
+attributes exactly. Target validation, stage effects, player locks, camera
+helpers, skill table, quake/noise timing and state transitions remain intact.
+All 32 native functions match, and only `.line` changes. Thirty-one of the
+unit's 32 owned line tables are byte-exact; the documented spike callback
+remains the exception. After integrating the next upstream line layouts,
+project totals are 3,796/4,397 byte-exact tables, 3,810 relative-source matches
+and 3,877 exact row-address tables; all other aggregate metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
