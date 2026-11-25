@@ -2330,6 +2330,7 @@ void ccEnemyBrPart::anim()
     }
 }
 
+#line 3420
 void ccEnemyBrPart::move()
 {
     class S {
@@ -2338,51 +2339,83 @@ void ccEnemyBrPart::move()
         sceVu0FVECTOR t;
         sceVu0FVECTOR pos;
     };
-    float hrw;
-    float hrf;
-    S* s;
-    float lrad;
-    float lrate;
-    sceVu0FVECTOR lpp;
+    float hrw, hrf; S* s; float lrad, lrate; sceVu0FVECTOR lpp;
+
+
 
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
+
     switch (actNum) {
     case 1:
+
+
+
+
+
         if (actCnt == 0) {
             lrad = 1.5707964f * rate;
+
             lrad -= 0.7853982f;
             ccPiLimit(&lrad);
             lrate = cosf(lrad);
+
             velocity[0] *= lrate;
         }
+
+
+
+
+
+
+
+
+
 
         velocity[0] += velocity[0] * bparam->param1[0];
         velocity[1] += velocity[1] * bparam->param1[1];
         velocity[2] += velocity[2] * bparam->param1[2];
         break;
     case 2:
+
+
         velocity[0] += bparam->param2[0] * (unsigned int)actCnt;
         velocity[1] += bparam->param2[1] * (unsigned int)actCnt;
         velocity[2] += bparam->param2[2] * (unsigned int)actCnt;
         break;
     }
 
+
+
     if (velocity[0] < 0.0f) { velocity[0] = 0.0f;
     }
-
     sceVu0UnitMatrix(s->m);
     sceVu0RotMatrix(s->m, s->m, mdirc);
+
     sceVu0CopyVector(s->t, velocity);
     sceVu0ApplyMatrix(s->t, s->m, s->t);
+
     sceVu0AddVector(s->pos, eff->pos, s->t);
+
+
+
     actCnt++;
+
+
+
     if (!wallFlag) {
+
+
+
         hrw = ccHitCheckLM2(eff->pos, s->pos, 0x40000000);
         if (hrw == -1.0f) {
             wallFlag = 0;
         }
         else {
             wallFlag = 1;
+
+
             if (actNum == 1) {
                 actNum = 2;
                 actCnt = 0;
@@ -2392,33 +2425,95 @@ void ccEnemyBrPart::move()
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
     hrf = ccLandHitCheck(s->pos, 0x20000002);
+
+
+
     if (hrf != s->pos[2]) {
+
         hrf += 15.0f * eff->scaleY;
     }
 
+
     if (s->pos[2] < hrf) {
         landFlag = 1;
+
         if (actNum == 1) {
             actNum = 2;
             actCnt = 0;
         }
     }
 
+
     if (landFlag) {
+
         s->pos[2] = hrf;
     }
 
-    if ((landFlag || wallFlag) && actCnt < 7 && (actCnt & 1)) {
-        explode();
+
+
+
+
+
+    if (landFlag || wallFlag) {
+
+
+        if (actCnt < 7 && (actCnt & 1)) {
+            explode();
+        }
     }
 
+
+
+
+
+
+
     sceVu0SubVector(s->t, s->pos, eff->pos);
+
+
+
     mov2rot(s->t, mdirc, mdirc);
+
+
+
+
+
+
+
+
+
+
+
     sceVu0CopyVector(eff->pos, s->pos);
+
+
     ccSys->spadAdrs = (upointer)s;
+
+
+
+
+
+
+
+
     ccTransPosW2P(lpp, eff->pos);
     ccTransPosP2W(eff->pos, lpp);
+
+
+
 }
 
 #line 3606

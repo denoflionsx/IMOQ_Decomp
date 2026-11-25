@@ -8053,6 +8053,19 @@ snapshot iteration count, decrement/clamp order and head/tail updates. All
 private `.strtab` suffixes; the complete data audit passes. Sixty of the
 unit's 62 owned tables are byte-exact; all owned function attributes match.
 
+`ccEnemyBrPart::move` nests the age/parity guard beneath the land/wall
+collision guard, recovering the missing +0x428 row without changing
+instructions. Grouped root locals preserve names, types, scope and
+declaration order; restored gaps and a file-scope 3420 anchor reproduce
+all 53 real rows at lines 3421–3603, the complete line table and function
+attributes exactly. Preserve both velocity modes, unsigned counter
+conversions, collision masks, landing height, bitfield/action updates,
+explosion cadence, direction conversion, scratchpad restore and position
+round trip. All 63 native functions match. Raw changes are limited to
+`.line` and numeric private `.strtab` suffixes; the complete data audit
+passes. Sixty-one of the unit's 62 owned tables are byte-exact, and all
+owned function attributes match.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
