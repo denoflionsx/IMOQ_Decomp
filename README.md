@@ -160,12 +160,11 @@ all 32 native functions remain exact.
 All eight owned `BreakMirror.cpp` line tables and function attributes match
 retail exactly, retaining all eight native matches.
 
-Forty of the 41 owned `boss08.cpp` line tables are byte-exact, and all
-function attributes match. `ccBoss08Seed::OnThinkFire` remains; all 41
-native functions match.
+All 41 owned `boss08.cpp` line tables and function attributes match retail
+exactly. All 41 native functions remain exact.
 
-All row addresses agree in 4,090 of 4,397 line tables. Of those, 4,004 also
-reproduce every column and the spacing between source lines, and 3,982 match
+All row addresses agree in 4,090 of 4,397 line tables. Of those, 4,079 also
+reproduce every column and the spacing between source lines, and 4,057 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:

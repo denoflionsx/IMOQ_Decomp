@@ -7966,14 +7966,31 @@ switch without a redundant break. All 40 real rows at lines 1117–1186,
 the complete line table and function attributes match retail exactly.
 Animation, fog blend, blink bounds and timing, vibration modes, position and
 scale APIs remain intact. All 41 native functions match; only `.line`
-changes. After upstream integration, forty of the unit's 41 owned tables
-are byte-exact; `ccBoss08Seed::OnThinkFire` remains.
+changes. Together with the completed `OnThinkFire` layout, all 41 owned
+tables are byte-exact.
 The integrated upstream layouts change type-entry and full-definition order
 subsequence counts by +1/+4, and their exact-position counts by -8/-9.
 Variable-owned types gain one order match and five exact positions; all other
 aggregate metrics remain unchanged except the line-table counts. Current
 line totals are 3,982 byte-exact, 4,004 relative-source and 4,090 row-address
 matches out of 4,397.
+
+`ccBoss08Seed::OnThinkFire` moves the first literal-state directive to
+file scope, clearing the intervening case-zero literal before the flush
+arguments. The scale-animation directive precedes `effExplode3`; six clear
+states preserve the intervening explosion arguments, sound ID, null test
+and scale values before the set state on 15.0f. This frees the adjacent
+null-test and scale-call rows without changing literal evaluation order.
+Grouped locals and restored gaps reproduce all 21 real rows at lines
+2715–2754, the complete line table and function attributes exactly. The
+last case keeps its break with the preceding guard close. Flush lifetime,
+explosion, sound, message, hit/target removal, damage and exit APIs remain
+intact. All 41 owned `boss08.cpp` tables, function attributes and native
+functions now match retail exactly. Upstream landed the equivalent literal
+masks and layout during verification; that source version is retained.
+Only `.line` changes. The integrated line layouts raise project totals to
+4,057 byte-exact tables and 4,079 relative-source matches out of 4,397;
+all other aggregate metrics remain unchanged.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
