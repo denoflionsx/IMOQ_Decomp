@@ -1027,29 +1027,34 @@ void ccBoss03::Slave()
     }
 }
 
-#line 1905
+#line 1903
 int ccBoss03::ExecPatternIndex(int* tbl, int _index)
-{
-    int index;
-    int action;
-    ccChar* target;
-    int id;
-
+{ int index; int action; ccChar* target; int id;
     index = _index;
     action = tbl[index++];
+
     if (action == -1) {
         index = 1;
         _index = index;
         action = tbl[0];
     }
 
+
+
+
+
+
+
     patNum = action;
+
     switch (action) {
     case 2:
         SetStopTime(tbl[index++]);
         ChangeAction(12, 3, 4);
+
         break;
     case 1:
+
         if (CheckEpitaph())
             ChangeAction(13, 3, 4);
         else {
@@ -1059,6 +1064,11 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
     case 9:
     case 11:
     case 10:
+
+
+
+
+
         if (action == 9 || action == 10) {
 #pragma stale_hascall(1)
             targetChar = SelectTarget(patTbl[index++], 999999.0f);
@@ -1066,23 +1076,21 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
 
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             targetChar = SelectTarget(3, 999999.0f);
+
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+
                 ExecPattern(2, 30, 0, 0);
                 return _index;
             }
         }
-
         CalcTargetInfo();
+
         if (action == 10) {
             int s[3] = { 0x9D, 0x9E, 0xA0 };
-
             id = s[abs(ccRand() % 3)];
             target = this;
-        }
-        else {
+        } else {
             id = patTbl[index++];
-
-            // Both arms equal
             if (action == 9) {
                 target = this;
             }
@@ -1090,11 +1098,15 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
                 target = this;
             }
         }
-
         ccItemSkillCompel(target, targetChar, id, 1);
+
+
+
         ExecPattern(2, -2, 0, 0);
+
         break;
     default:
+
         index = ccBoss::ExecPatternIndex(tbl, _index);
         break;
     }

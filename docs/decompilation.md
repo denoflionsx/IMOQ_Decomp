@@ -4123,12 +4123,17 @@ second pointer branch. Only the raw line-table section changes. All 74
 compiler-only functions remain exact, and other debug comparison metrics
 remain unchanged.
 
-`ccBoss03::ExecPatternIndex` reproduces all 37 retail row addresses with
-`index = 1;` followed by `_index = index;`, and an unbraced first arm in
-the epitaph action branch. The chained reset omits the parameter-copy row;
-sharing the `else` line with the first arm's closing brace still retains the
-extra branch row. All 75 compiler-only functions remain exact, and only debug
-sections change. Other debug comparison metrics remain unchanged.
+`ccBoss03::ExecPatternIndex` keeps `index = 1;` followed by `_index = index;`
+and an unbraced first arm in the epitaph action branch. The chained reset
+omits the parameter-copy row; bracing that first action arm adds a branch row.
+Group the four top-level locals on the opening-brace row, join the skill-ID
+selection `else` to its preceding brace, and restore recorded gaps to reproduce
+all thirty-six real rows at lines 1904–1987 and the complete retail line table
+byte for byte. Preserve sentinel/index handling, target retries, scoped skill
+array, equal target assignments, literal-state pragma and dispatch APIs. Its
+own 1903 anchor replaces the obsolete forward 1905 anchor. All 75 compiler-only
+functions and function attributes remain exact; only the raw `.line` section
+changes.
 
 `ccBoss08Seed::Affect` reproduces all 37 retail row addresses with the
 non-drain guard enclosing separate action-forbid and player-lock returns,
@@ -7580,9 +7585,8 @@ remain exact; raw object changes are confined to debug sections.
 changing their order or scope. Consecutive loop and call rows reproduce all
 twelve real rows at lines 1888–1901 and the complete retail line table byte
 for byte. Preserve the four slave groups, per-group count reloads, `0x29810`
-leaf stride and virtual exit/draw/main calls. The following pattern dispatcher
-keeps its prior file-scope line anchor. Native code and function attributes
-remain exact; only the compiler object's `.line` section changes.
+leaf stride and virtual exit/draw/main calls. Native code and function attributes remain
+exact; only the compiler object's `.line` section changes.
 
 `ccBoss03::OnThinkEpitaph` joins its `m_stopTime == -2` arm to the preceding
 brace, as in the matched boss wait handlers. Recorded gaps reproduce all
