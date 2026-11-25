@@ -6253,6 +6253,20 @@ functions and all function attributes are exact, and all five image hashes
 pass. Only line-table bytes change; all other aggregate debug metrics remain
 unchanged.
 
+`collisionLM` bypasses object bounds explicitly for a single-object model;
+otherwise a failed bounds test advances to the next object. This restores the
+bounds row at `+0x130`. Rejection paths advance to a shared polygon label,
+where `poly` increments before the `for` loop advances `j`; separate increments
+restore the row at `+0x5c4`. Keep every rejection path advancing the polygon.
+Same-type declarations, verified short guards and joined branches, recorded
+gaps and a file-scope anchor reproduce all 69 rows at lines 1219–1423.
+The following `collisionQM` retains its prior source coordinates. Preserve mask
+semantics, geometric tests, result saturation, transformed normals and scratch
+restoration. Twenty-six of 27 owned hit-library line tables, all 27 native
+functions and all function attributes are exact, and all five image hashes
+pass. Only debug sections change. The full-definition type subsequence
+increases by one; all other aggregate debug metrics remain unchanged.
+
 `MailList_control::TempResDataDel` keeps each array deletion, pointer reset
 and `flg = 1` on the guard line. Separate actions add six source rows. The
 short guards and recorded gaps reproduce the complete five-row table at

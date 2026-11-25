@@ -823,6 +823,7 @@ unsigned int checkHitResultAttlibute()
 
 }
 
+#line 1218
 float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
 {
     struct SP {
@@ -830,126 +831,207 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
         sceVu0FVECTOR op;
         sceVu0FVECTOR tv;
     };
-    SP* sp;
-    HIT_MODEL* model;
-    HIT_OBJECT* obj;
-    HIT_POLYGON* poly;
-    HIT_RESULT* hr;
-    int i;
-    int j;
-    int hitCnt;
-    float ds;
-    float de;
-    float dist;
-    float distMin;
+    SP* sp; HIT_MODEL* model; HIT_OBJECT* obj; HIT_POLYGON* poly; HIT_RESULT* hr;
+    int i, j, hitCnt;
+    float ds, de, dist, distMin;
 
     hitCnt = 0;
     distMin = 999999.0f;
+
+
+
+
+
+
+
     sp = (SP*)ccSpadAlloc(sizeof(SP));
     model = mhit->data;
+
+
     if (line->xmin <= model->xmax && line->xmax >= model->xmin && line->ymin <= model->ymax && line->ymax >= model->ymin && line->zmin <= model->zmax && line->zmax >= model->zmin) {
+
+
+
+
+
+
+
         obj = (HIT_OBJECT*)(model + 1);
+
         for (i = 0; i < model->objectNum; i++) {
+
+
             if (mhit->hitObjMask & (1 << i)) {
-                if (model->objectNum == 1
-                    || (line->xmin <= obj->xmax && line->xmax >= obj->xmin && line->ymin <= obj->ymax && line->ymax >= obj->ymin && line->zmin <= obj->zmax
-                        && line->zmax >= obj->zmin)) {
-                    poly = (HIT_POLYGON*)(obj + 1);
-                    for (j = 0; j < obj->polygonNum; poly++, j++) {
-                        if (maskType == 0) {
-                            if (!(line->mask & poly->attlibute)) {
-                                continue;
-                            }
-                        }
-                        else {
-                            if ((line->mask & poly->attlibute) != line->mask) {
-                                continue;
-                            }
-                        }
 
-                        if (!(line->xmin <= poly->xmax && line->xmax >= poly->xmin && line->ymin <= poly->ymax && line->ymax >= poly->ymin && line->zmin <= poly->zmax
-                              && line->zmax >= poly->zmin)) {
-                            continue;
-                        }
 
-                        ds = poly->d + sceVu0InnerProduct(poly->nv, line->sp);
-                        de = poly->d + sceVu0InnerProduct(poly->nv, line->ep);
-                        if (ds < 0.0f) { continue; } if (!(ds < 0.0f || de <= 0.0f)) {
-                            continue;
-                        }
+                if (model->objectNum != 1) {
 
-                        de = sceVu0InnerProduct(poly->nv, line->dv);
-                        if (0.0f == de) {
-                            continue;
-                        }
 
-                        sceVu0OuterProduct(sp->op, poly->dv1, line->dv);
-                        sceVu0SubVector(sp->rv, line->sp, poly->vp1);
-                        if (sceVu0InnerProduct(sp->op, sp->rv) < -0.001f) {
-                            continue;
-                        }
-
-                        sceVu0OuterProduct(sp->op, poly->dv2, line->dv);
-                        sceVu0SubVector(sp->rv, line->sp, poly->vp2);
-                        if (sceVu0InnerProduct(sp->op, sp->rv) < -0.001f) {
-                            continue;
-                        }
-
-                        sceVu0OuterProduct(sp->op, poly->dv3, line->dv);
-                        sceVu0SubVector(sp->rv, line->sp, poly->vp3);
-                        if (sceVu0InnerProduct(sp->op, sp->rv) < -0.001f) {
-                            continue;
-                        }
-
-                        if (hitResultNum >= 32) { hr = &hitResult[31]; }
-                        else {
-                            hr = &hitResult[hitResultNum];
-                        }
-
-                        sceVu0ScaleVector(sp->tv, line->dv, -1.0f * ds);
-                        sceVu0DivVector(sp->tv, sp->tv, de);
-                        dist = sqrtf(sceVu0InnerProduct(sp->tv, sp->tv));
-                        hr->dist = dist;
-                        sceVu0AddVector(sp->tv, line->sp, sp->tv);
-                        sp->tv[3] = 1.0f;
-                        sceVu0ApplyMatrix(hr->cp, mhit->rm, sp->tv);
-                        hr->cp[3] = 1.0f;
-                        sceVu0ApplyMatrix(hr->nv, mhit->rm, poly->nv);
-                        sceVu0SubVector(hr->nv, hr->nv, mhit->rm[3]);
-                        sceVu0Normalize(hr->nv, hr->nv);
-                        hr->nv[3] = 1.0f;
-                        hr->model = mhit;
-                        hr->face.objectNum = i;
-                        hr->face.polygonNum = j;
-                        hr->face.attlibute = poly->attlibute;
-                        sceVu0CopyVector(hr->face.nv, poly->nv);
-                        if (dist < distMin) {
-                            distMin = dist;
-                            if (hitResultNum >= 32) { hitResultPtr = 31; }
-                            else {
-                                hitResultPtr = hitResultNum;
-                            }
-                        }
-
-                        hitResultNum++;
-                        hitCnt++;
+                    if (!(line->xmin <= obj->xmax && line->xmax >= obj->xmin && line->ymin <= obj->ymax && line->ymax >= obj->ymin && line->zmin <= obj->zmax
+                          && line->zmax >= obj->zmin)) {
+                        goto nextObject;
                     }
                 }
-            }
 
+
+
+                poly = (HIT_POLYGON*)(obj + 1);
+
+                for (j = 0; j < obj->polygonNum; j++) {
+
+
+                    if (maskType == 0) {
+                        if (!(line->mask & poly->attlibute)) goto nextPolygon;
+                    } else {
+                        if ((line->mask & poly->attlibute) != line->mask) goto nextPolygon;
+                    }
+
+
+                    if (!(line->xmin <= poly->xmax && line->xmax >= poly->xmin && line->ymin <= poly->ymax && line->ymax >= poly->ymin && line->zmin <= poly->zmax
+                          && line->zmax >= poly->zmin)) {
+                        goto nextPolygon;
+                    }
+
+
+
+
+
+
+
+                    ds = poly->d + sceVu0InnerProduct(poly->nv, line->sp);
+                    de = poly->d + sceVu0InnerProduct(poly->nv, line->ep);
+
+
+
+                    if (ds < 0.0f) { goto nextPolygon; } if (!(ds < 0.0f || de <= 0.0f)) goto nextPolygon;
+
+
+                    de = sceVu0InnerProduct(poly->nv, line->dv);
+
+
+                    if (0.0f == de) goto nextPolygon;
+
+
+
+
+
+
+                    sceVu0OuterProduct(sp->op, poly->dv1, line->dv);
+
+
+                    sceVu0SubVector(sp->rv, line->sp, poly->vp1);
+
+
+
+
+
+
+                    if (sceVu0InnerProduct(sp->op, sp->rv) < -0.001f) goto nextPolygon;
+
+
+
+
+                    sceVu0OuterProduct(sp->op, poly->dv2, line->dv);
+
+
+                    sceVu0SubVector(sp->rv, line->sp, poly->vp2);
+
+
+
+
+
+
+                    if (sceVu0InnerProduct(sp->op, sp->rv) < -0.001f) goto nextPolygon;
+
+
+
+
+                    sceVu0OuterProduct(sp->op, poly->dv3, line->dv);
+
+
+                    sceVu0SubVector(sp->rv, line->sp, poly->vp3);
+
+
+
+
+
+
+                    if (sceVu0InnerProduct(sp->op, sp->rv) < -0.001f) goto nextPolygon;
+
+
+
+
+                    if (hitResultNum >= 32) { hr = &hitResult[31]; } else {
+                        hr = &hitResult[hitResultNum];
+                    }
+
+                    sceVu0ScaleVector(sp->tv, line->dv, -1.0f * ds);
+                    sceVu0DivVector(sp->tv, sp->tv, de);
+                    dist = sqrtf(sceVu0InnerProduct(sp->tv, sp->tv));
+                    hr->dist = dist;
+
+
+                    sceVu0AddVector(sp->tv, line->sp, sp->tv);
+
+
+                    sp->tv[3] = 1.0f;
+                    sceVu0ApplyMatrix(hr->cp, mhit->rm, sp->tv);
+                    hr->cp[3] = 1.0f;
+
+
+                    sceVu0ApplyMatrix(hr->nv, mhit->rm, poly->nv);
+                    sceVu0SubVector(hr->nv, hr->nv, mhit->rm[3]);
+                    sceVu0Normalize(hr->nv, hr->nv);
+                    hr->nv[3] = 1.0f;
+
+
+                    hr->model = mhit;
+
+
+                    hr->face.objectNum = i;
+                    hr->face.polygonNum = j;
+                    hr->face.attlibute = poly->attlibute;
+                    sceVu0CopyVector(hr->face.nv, poly->nv);
+
+
+                    if (dist < distMin) {
+                        distMin = dist;
+
+
+                        if (hitResultNum >= 32) { hitResultPtr = 31; } else {
+                            hitResultPtr = hitResultNum;
+                        } }
+
+
+                    hitResultNum++;
+                    hitCnt++;
+                nextPolygon:
+
+                    poly++;
+                }
+            }
+        nextObject:
             obj = (HIT_OBJECT*)((char*)obj + (obj->polygonNum * sizeof(HIT_POLYGON) + sizeof(HIT_OBJECT)));
         }
 
         if (hitCnt) {
+
             ccSys->spadAdrs = (upointer)sp;
+
+
+
+
+
+
             return distMin;
         }
     }
-
     ccSys->spadAdrs = (upointer)sp;
+
     return -1.0f;
 }
 
+#line 1339
 float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
 {
     struct SP {
