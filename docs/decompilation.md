@@ -8112,6 +8112,33 @@ type-entry and definition subsequences each gain one match and their exact
 positions each gain three. Line-table and other aggregate metrics remain
 unchanged by that integration.
 
+`ccPucciguso::ControlMove` separates the camera-reset angle's absolute
+value from its short comparison through the recorded `cd` local, following
+the matched player movement routine's assignment-before-test structure.
+The camera-relative angle also passes through the recorded float `pow2`
+before narrowing to `cd`. These recover the missing rows at `+0x1b8` and
+`+0x248`. Reusing `dd` for that conversion changes the first angle call's
+floating-point operands; reusing `rr` adds a move. Keep the separate float
+conversion rather than replacing it with integer arithmetic. The final
+`pow` guard shares its direction assignment's row, also recovered upstream,
+and removes the extra `+0x4cc` row. Grouped locals, four verified cuddled
+`else` clauses and restored gaps reproduce all 54 real rows at lines
+680–792, the complete table and function attributes exactly. The following
+`PadLeverPower` anchor remains unchanged. All 17 native functions match;
+raw changes are confined to `.debug`, `.rel.debug` and `.line`. Sixteen of
+the unit's seventeen owned tables are now byte-exact, with all owned
+function attributes matching. Before integrating upstream layouts, this
+change gains one exact-position type entry and full definition; all other
+aggregate metrics are unchanged except its line table. The integrated header
+layouts, shared-row statements and dungeon visibility test bring the project
+to 4,166 byte-exact, 4,175 relative-source and 4,188 row-address matches out
+of 4,397, with 1,056 missing and 67 extra rows. Those upstream changes lose
+210 type-entry, 206 full-definition and 88 variable-owned subsequence matches,
+while gaining 14 exact-position entries and 12 definitions and losing 46
+variable-owned exact positions. All 213 complete file type-reference graphs
+and structural multisets remain exact; native images, function attributes
+and all other aggregate metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

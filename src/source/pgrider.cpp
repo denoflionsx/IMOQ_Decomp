@@ -668,83 +668,105 @@ void ccPucciguso::Main()
 
     cycle++;
 }
-#line 586
-
+#line 679
 int ccPucciguso::ControlMove()
 {
     sceVu0FVECTOR tp;
-    float rr;
-    float ff;
-    float sp;
-    float dd;
-    float pow;
-    float pow2;
-    signed short xx;
-    signed short yy;
-    signed short jd;
-    signed short cd;
-    signed short deg;
-
+    float rr, ff, sp, dd, pow, pow2;
+    signed short xx, yy, jd, cd, deg;
     xx = yy = 0;
+
+
+
     dd = PI; deg = RAD2DEG(dd + dirc[2]) - 0x8000;
+
+
     pow = PadLeverPower(ccSys->pad[0].powL);
     pow2 = ccSys->pad[0].powR;
+
+
     if (pauseSW == 1) { pow = 0.0f;
     }
-
     nowSpeed = 0.0f;
+
     if (pow) {
         speedRate = pow / 255.0f;
+
         moveFlag = 1;
+
+
         if (pow > 240.0f) {
             runFlag = 1;
-        }
-        else {
+        } else {
             runFlag = 0;
         }
 
         rr = ccSys->pad[0].dircL;
+
+
         if (activeCamPtr->resetFlag) {
-            if ((short)abs(RAD2DEG(activeCamPtr->resetDirc) - RAD2DEG(rr)) < 0x800) {
+            cd = abs(RAD2DEG(activeCamPtr->resetDirc) - RAD2DEG(rr));
+            if (cd < 0x800) {
                 rr = PI;
-            }
-            else {
+            } else {
                 activeCamPtr->resetFlag = 0;
             }
         }
 
         jd = RAD2DEG(PI + rr);
         cameraGetRot(tp, camID);
-        cd = (float)(RAD2DEG(PI + tp[2]) - 0x8000);
+        pow2 = RAD2DEG(PI + tp[2]) - 0x8000;
+        cd = pow2;
         deg = cd - jd;
+
         ff = DEG2RAD(deg);
+
+
         if (!runFlag) {
             speedRate = pow / 140.0f;
             if (speedRate > 1.3f) { speedRate = 1.3f;
             }
-
             sp = 6.2f * speedRate;
-        }
-        else {
+        } else {
             sp = speed * speedRate;
         }
 
+
+
+
+
+
+
+
         nowSpeed = sp;
+
+
         movePos[0] = sp * sinf(ff);
         movePos[1] = -sp * cosf(ff);
         moveSpeed[0] += 0.08f * (movePos[0] - moveSpeed[0]);
         moveSpeed[1] += 0.08f * (movePos[1] - moveSpeed[1]);
         movePos[0] = moveSpeed[0];
         movePos[1] = moveSpeed[1];
-    }
-    else {
+
+
+
+
+
+    } else {
         moveFlag = 0;
+
+
         movePos[0] = 0.0f;
         movePos[1] = 0.0f;
         moveSpeed[0] += 0.125f * (movePos[0] - moveSpeed[0]);
         moveSpeed[1] += 0.125f * (movePos[1] - moveSpeed[1]);
         movePos[0] = moveSpeed[0];
         movePos[1] = moveSpeed[1];
+
+
+
+
+
         moveSpeed[2] = 0.0f;
         if ((cycle & 3) == 0) { if (sqrtf(sceVu0InnerProduct(moveSpeed, moveSpeed)) > 10.0f) {
                 PawSmoke(DEG2RAD(RAD2DEG(atan2(moveSpeed[1], moveSpeed[0])) + 0x4000), 15);
@@ -752,9 +774,12 @@ int ccPucciguso::ControlMove()
         }
     }
 
+
+
     if (checkCameraType() != 1) {
         if (pow) { dirc[2] = DEG2RAD(deg);
-        } }
+        }
+    }
 
     return 1;
 }
