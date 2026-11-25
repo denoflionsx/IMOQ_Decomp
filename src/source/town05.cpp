@@ -56,6 +56,15 @@ static inline unsigned char InMapY(float y)
     return y > mapY;
 }
 
+// Mutation: mirrors a facility icon left of the map center, except during a
+// Grunty race
+static inline void FlipIcon(ccMask*& icon)
+{
+    if (!ccCheckGusoRace()) {
+        icon->ctrl |= 0x20;
+    }
+}
+
 // Player marker x, in screen pixels
 static inline void IconX(int& px, float x)
 {
@@ -461,9 +470,7 @@ void ROOTTOWN05::DrawMap()
                 map[1]->SetPos(6.0f + (mapX + RT05ICONPOS[i].x) - 54.0f, mapY + RT05ICONPOS[i].y - cy - addy - 59.0f);
                 RT05ICONPOS[i].tmpx = (int)(6.0f + (mapX + RT05ICONPOS[i].x) - 54.0f);
                 RT05ICONPOS[i].tmpy = (int)(mapY + RT05ICONPOS[i].y - cy - addy - 59.0f);
-                if (!ccCheckGusoRace()) {
-                    map[1]->ctrl |= 0x20;
-                }
+                FlipIcon(map[1]);
             }
 
             bx1 = RT05ICONPOS[i].tmpx;
