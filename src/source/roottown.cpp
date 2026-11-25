@@ -39,6 +39,8 @@ ROOTTOWN::~ROOTTOWN()
     delete map[0];
     delete map[1];
     delete map[2];
+    delete map[3];
+
 }
 
 void ROOTTOWN::SetCenter(float x, float y)

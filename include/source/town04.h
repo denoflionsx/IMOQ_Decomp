@@ -10,10 +10,10 @@ class LENSFLARE;
 
 class ROOTTOWN04 : public ROOTTOWN {
 public:
-    /* 0x1B0 */ LENSFLARE* lensflare;
-    /* 0x1B4 */ ccStream* effccs;
-    /* 0x1B8 */ CLOUD* cloud[25];
-    /* 0x21C */ ccClump* bg2[5];
+    /* 0x1B4 */ LENSFLARE* lensflare;
+    /* 0x1B8 */ ccStream* effccs;
+    /* 0x1BC */ CLOUD* cloud[25];
+    /* 0x220 */ ccClump* bg2[5];
 
     ROOTTOWN04();
     ~ROOTTOWN04();
@@ -23,7 +23,7 @@ public:
     void DrawObj2();
     void DrawFloor();
     void DrawMap();
-}; /* size 0x230 */
-typedef char check_size_ROOTTOWN04[sizeof(ROOTTOWN04) == 0x230 ? 1 : -1];
+}; /* size 0x234 */
+typedef char check_size_ROOTTOWN04[sizeof(ROOTTOWN04) == 0x234 ? 1 : -1];
 
 #endif
