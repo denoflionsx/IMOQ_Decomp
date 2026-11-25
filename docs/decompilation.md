@@ -725,11 +725,15 @@ game linker places each data contribution on an eight-byte boundary.
 In `tlbfunc.c` the debug handler array, syscall table and three TLB entry arrays
 appear with the routines that use them.
 
-The 29,624-byte `filestub.o` differs from the SDK member in three bytes.
-EE GCC names a local pointer in `sceIoctl` `ip0.58`, where the archive has
-`ip0.55`. Its name occurs once in the ELF string table and twice in ECOFF
-debug data. The receive pointer in `sceFsInit` has its original name
-`rcv_adr.30` when the no-wait predicate precedes its first caller, `sceLseek`.
+EE GCC 2.9 names a function-local static `name.N` from a counter that every
+function definition advances by three, inline or not; prototypes and macros
+leave it alone. The archive's `ip0.55` in `sceIoctl` therefore counts seven
+definitions after `sceFsInit`'s `rcv_adr.30`, one fewer than an inline no-wait
+helper gives. The test is a macro: a statement expression that copies the
+mode into an `unsigned short`, compiling to the same code as the inline did,
+where a plain cast changes `sceLseek`'s register allocation. The 29,624-byte
+`filestub.o` then has the SDK member's names in its ELF string table and its
+ECOFF debug data.
 EE GCC units have no assembly fallbacks.
 Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
 `.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.

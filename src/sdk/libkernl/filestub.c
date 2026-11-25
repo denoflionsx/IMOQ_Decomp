@@ -665,10 +665,8 @@ int sceClose(int fd)
     return 0;
 }
 
-static inline int isNowait(unsigned short mode)
-{
-    return mode & SCE_NOWAIT;
-}
+// A macro: a function definition here would advance the static-name counter (ip0.55).
+#define isNowait(mode) ({ unsigned short m_ = (mode); m_ & SCE_NOWAIT; })
 
 int sceLseek(int fd, int offset, int whence)
 {
