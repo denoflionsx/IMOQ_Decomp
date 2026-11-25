@@ -2188,10 +2188,50 @@ void ccAI::ChatMessageStandbyAccept()
 
 // Row in the per-character message tables
 #line 11604
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", MessageIndex__4ccAIFv);
+int ccAI::MessageIndex()
+{
+    int result;
+
+    result = bodyPtr->base->id;
+
+
+    if (result == 1 && saveData->GetTalkNum(1)) {
+        result = 18;
+    }
+
+    return result;
+}
 
 #line 11621
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAccept__4ccAIFv);
+void ccAI::ChatMessageAccept()
+{
+    ccSpcChar* bp;
+    int m;
+    int n;
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+
+        if ((rand() >> 3) & 7) {
+
+
+            m = (rand() >> 3) % 100;
+            if (m < 60) n = 0;
+            else if (m < 90) n = 1;
+            else { n = 2; }
+
+            ChatMessage(chatCmdAcceptMessages[MessageIndex()][n], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 void ccAI::ChatMessageUseSkillAccept()
 {
@@ -2248,140 +2288,1308 @@ void ccAI::ChatMessageDebuffAccept()
 }
 
 #line 11766
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageHealStart__4ccAIFv);
+void ccAI::ChatMessageHealStart()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+
+        if ((rand() >> 3) & 7) {
+            ChatMessage(chatCmdHealStartMessages[MessageIndex()], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 #line 11791
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageCureStart__4ccAIFv);
+void ccAI::ChatMessageCureStart()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+
+        if ((rand() >> 3) & 7) {
+            ChatMessage(chatCmdCureStartMessages[MessageIndex()], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 #line 11816
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageResurrectStart__4ccAIFv);
+void ccAI::ChatMessageResurrectStart()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+
+        if ((rand() >> 3) & 7) {
+            ChatMessage(chatCmdResurrectStartMessages[MessageIndex()], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 #line 11841
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageOOM__4ccAIFv);
+void ccAI::ChatMessageOOM()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(shortOfSpMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 11863
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageCanNot__4ccAIFv);
+void ccAI::ChatMessageCanNot()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(chatCmdNothingDenyMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 11885
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNoBattleModeDeny__4ccAIFv);
+void ccAI::ChatMessageNoBattleModeDeny()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(chatCmdNoBattleModeDenyMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 11907
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageGhost__4ccAIFv);
+void ccAI::ChatMessageGhost()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+
+        if ((rand() >> 3) & 7) {
+            ChatMessage(chatCmdGhostDenyMessages[MessageIndex()], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 #line 11932
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageConditionMinus__4ccAIFv);
+void ccAI::ChatMessageConditionMinus()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(conditionRedMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 11954
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageThanksHeal__4ccAIFP6ccChari);
+void ccAI::ChatMessageThanksHeal(ccChar* tp, int hp)
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+
+        if ((rand() >> 3) & 7) {
+            ChatMessage(thxHealMessages[MessageIndex()], tp->base->name, 0, 0);
+        }
+    }
+
+
+
+
+
+    if (hp > bp->HP / 2 || (CheckSkillMask() & 4)) {
+
+
+        DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
+    }
+}
 
 #line 11986
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageThanksResurrect__4ccAIFP6ccChar);
+void ccAI::ChatMessageThanksResurrect(ccChar* tp)
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(thxResurrectMessages[MessageIndex()], tp->base->name, 0, 0);
+    }
+
+
+
+}
 
 #line 12008
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageThanksBuff__4ccAIFP6ccChar);
+void ccAI::ChatMessageThanksBuff(ccChar* tp)
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(thxBuffMessages[MessageIndex()], tp->base->name, 0, 0);
+    }
+
+
+
+}
 
 #line 12030
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageUseOcarina__4ccAIFv);
+void ccAI::ChatMessageUseOcarina()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(chatCmdUseOcarinaMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 12052
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNoOcarinaDeny__4ccAIFv);
+void ccAI::ChatMessageNoOcarinaDeny()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(chatCmdNoOcarinaDenyMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 12074
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDisableOcarinaDeny__4ccAIFv);
+void ccAI::ChatMessageDisableOcarinaDeny()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(chatCmdDisableOcarinaDenyMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 12096
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEnteredField__4ccAIFv);
+void ccAI::ChatMessageEnteredField()
+{
+    ccSpcChar* bp;
+    int m;
+    int n;
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+
+        if ((rand() >> 3) & 7) {
+
+
+            m = (rand() >> 3) % 100;
+            if (m < 60) n = 0;
+            else if (m < 90) n = 1;
+            else { n = 2; }
+
+            ChatMessage(enteredFieldMessages[MessageIndex()][n], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 #line 12129
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageVictory__4ccAIFv);
+void ccAI::ChatMessageVictory()
+{
+    ccSpcChar* bp;
+    int m;
+    int n;
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+
+        if (!((rand() >> 3) & 3)) {
+
+
+            m = (rand() >> 3) % 100;
+            if (m < 60) n = 0;
+            else if (m < 90) n = 1;
+            else { n = 2; }
+
+            ChatMessage(victoryMessages[MessageIndex()][n], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 // Idle chatter outside battle
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNeutral__4ccAIFv);
+void ccAI::ChatMessageNeutral()
+{
+    ccSpcChar* bp;
+    ccSpcChar* tp;
+    int i; int m;
+    int n;
+    int pn;
+    if (game->inBattle || manualSW) return;
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (!game->inBattle && bp->partyFlag == 1) {
+
+
+        if (bp->HP < bp->GetMaxHP() / 3 && !(CheckSkillMask() & 4)) {
+
+
+            if (!SearchMsg(0x10000, sysMsg.id)) {
+
+                ccAISysMsgSendP(0x10016, -1, sysMsg.id, MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+            }
+        } else if (bp->HP > bp->HP / 2 || (CheckSkillMask() & 4)) {
+
+
+            DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
+        }
+
+
+        if ((rand() >> 3) & 7) {
+
+
+            switch (bp->base->id) {
+            case 11:
+
+
+                if (!((rand() >> 3) & 1)) { break; }
+                pn = getPartyMenberNum();
+                m = checkPartyMenberNum(11);
+
+                if (pn <= 2) {
+                    tp = (ccSpcChar*)getPartyMenberChar(0);
+                } else {
+                    i = 0;
+                    do {
+                        n = (rand() >> 3) % pn;
+                        if (++i > 4) {
+                            goto giveup11; } } while (m == n);
+                    goto found11;
+giveup11: n = 0;
+found11:
+                    tp = (ccSpcChar*)getPartyMenberChar(n);
+                }
+
+
+                if (LevelOf(bp) + 1 < LevelOf(tp)) {
+
+
+                    ChatMessageFellowIsHighLevel(CharName(tp));
+
+
+                    if (bp->CheckAction(1)) {
+                        sceVu0FVECTOR r;
+
+                        sceVu0CopyVector(r, bp->dirc);
+                        r[2] = DirectionOfTarget(tp);
+                        sceVu0CopyVector(bp->dirc, r);
+                    }
+                    return;
+                }
+                break;
+            case 12:
+
+
+
+                if (!((rand() >> 3) & 1)) {
+                    break;
+                }
+                pn = getPartyMenberNum();
+                m = checkPartyMenberNum(12);
+
+                if (pn <= 2) {
+                    tp = (ccSpcChar*)getPartyMenberChar(0);
+                } else {
+                    i = 0;
+                    do {
+                        n = (rand() >> 3) % pn;
+                        if (++i > 4) {
+                            goto giveup12; } } while (m == n);
+                    goto found12;
+giveup12: n = 0;
+found12:
+                    tp = (ccSpcChar*)getPartyMenberChar(n);
+                }
+                int mep;
+                int tep;
+                mep = ccGetEquipParam(((ccSpcParam*)bp->personality)->job, ((ccSpcParam*)bp->personality)->equipment.weapon)->price;
+                tep = ccGetEquipParam(((ccSpcParam*)tp->personality)->job, ((ccSpcParam*)tp->personality)->equipment.weapon)->price;
+
+
+                if (mep < tep) {
+
+
+                    ChatMessageBetterWeapon(CharName(tp));
+
+
+                    if (bp->CheckAction(1)) {
+                        sceVu0FVECTOR r;
+
+                        sceVu0CopyVector(r, bp->dirc);
+                        r[2] = DirectionOfTarget(tp);
+                        sceVu0CopyVector(bp->dirc, r);
+                    }
+                    return;
+                }
+
+                if (tep < mep) {
+
+
+                    ChatMessageWorseWeaponMessages(CharName(tp));
+
+
+                    if (bp->CheckAction(1)) {
+                        sceVu0FVECTOR r;
+
+                        sceVu0CopyVector(r, bp->dirc);
+                        r[2] = DirectionOfTarget(tp);
+                        sceVu0CopyVector(bp->dirc, r);
+                    }
+                    return;
+                }
+                break;
+            }
+
+
+
+            m = (rand() >> 3) % 100;
+            if (m < 60) n = 0;
+            else if (m < 90) n = 1;
+            else { n = 2;
+            }
+
+            ChatMessage(neutralMessages[MessageIndex()][n], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 #line 12316
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageHealPlz__4ccAIFv);
+void ccAI::ChatMessageHealPlz()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(healPlzMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 12338
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageTreatmentPlz__4ccAIFv);
+void ccAI::ChatMessageTreatmentPlz()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(treatmentPlzMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 12360
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageResurrectPlz__4ccAIFv);
+void ccAI::ChatMessageResurrectPlz()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(resurrectPlzMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+
+
+    DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
+}
 
 #line 12385
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageReencounter__4ccAIFv);
+void ccAI::ChatMessageReencounter()
+{
+    ccSpcChar* bp;
+    int m;
+    int n;
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+
+
+
+        m = (rand() >> 3) % 100;
+        if (m < 60) n = 0;
+        else if (m < 90) n = 1;
+        else { n = 2; }
+
+        ChatMessage(reencounterMessages[MessageIndex()][n], 0, 0, 0);
+    }
+
+
+
+
+}
 
 #line 12417
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEnteredTown__4ccAIFv);
+void ccAI::ChatMessageEnteredTown()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        switch (game->server) {
+
+        case 0:
+            ChatMessage(arriveDeltaMessages[MessageIndex()], 0, 0, 0);
+
+
+
+            break;
+
+        case 1:
+            ChatMessage(arriveThetaMessages[MessageIndex()], 0, 0, 0);
+
+
+
+            break;
+
+        case 2:
+            ChatMessage(arriveLambdaMessages[MessageIndex()], 0, 0, 0);
+
+
+
+            break;
+
+        case 3:
+            ChatMessage(arriveSigmaMessages[MessageIndex()], 0, 0, 0);
+
+
+
+            break;
+
+        case 4:
+            ChatMessage(arriveOmegaMessages[MessageIndex()], 0, 0, 0);
+            break;
+        }
+    }
+
+
+
+}
 
 #line 12472
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageChatCmdAccept__4ccAIFi);
+void ccAI::ChatMessageChatCmdAccept(int cmd)
+{
+
+
+    switch (cmd) {
+    case 4:
+    case 10:
+        ChatMessageStandbyAccept();
+        break;
+
+    case 17:
+        ChatMessageDebuffAccept();
+        break;
+
+    case 18:
+        ChatMessageBuffAccept();
+        break;
+
+    case 0:
+    case 13:
+    case 14:
+        ChatMessageUseSkillAccept();
+        break;
+
+    case 15:
+        ChatMessageNotUseSkillAccept();
+        break;
+
+    case 16:
+        ChatMessageHealPlzAccept();
+        break;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    case 5:
+        ChatMessageSkillAccept();
+        break;
+
+    case 11:
+        ChatMessageAssignAccept();
+        break;
+
+
+    case 1:
+    case 2:
+    case 3:
+    case 7:
+    case 8:
+    case 9:
+    default:
+        ChatMessageAccept();
+        break;
+    }
+}
 
 // Every third hit; low HP queues note 0x10016, light hits cancel
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDamage__4ccAIFi);
+void ccAI::ChatMessageDamage(int dmg)
+{
+    ccSpcChar* bp;
+    int fatal;
+    int small;
+    int max;
+    bp = (ccSpcChar*)bodyPtr;
+
+    if (++dmgMsgCnt > 2) dmgMsgCnt = 0;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        if (dmgMsgCnt == 0) {
+
+
+
+            max = bp->maxHP;
+            fatal = max / 3;
+            small = max / 100;
+            if (small <= 0) small = 1;
+
+
+            if (dmg > fatal) {
+                if ((rand() >> 3) & 1) {
+                    ChatMessage(fatalDamagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                }
+
+
+
+
+
+            } else if (dmg < small && max > 30) {
+                if ((rand() >> 3) & 1) {
+                    ChatMessage(smallDamagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                }
+
+
+
+
+
+            }
+
+            else if (dmg > 9 && ((rand() >> 3) & 1)) {
+                ChatMessage(damagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+            }
+        }
+    }
+
+
+
+
+
+
+
+    max = bp->maxHP; if (bp->HP - dmg < max / 3 && !(CheckSkillMask() & 4)) {
+
+
+        if (!SearchMsg(0x10000, sysMsg.id)) {
+
+            ccAISysMsgSendP(0x10016, -1, sysMsg.id, MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+        }
+    } else if (bp->HP - dmg > bp->HP / 2 || (CheckSkillMask() & 4)) {
+
+
+        DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
+    }
+}
 
 // Every third hit dealt
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttack__4ccAIFP6ccCharii);
 
 #line 12730
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEquipOK__4ccAIFv);
+void ccAI::ChatMessageEquipOK()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(changeEquipOkMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 12752
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEquipNOT__4ccAIFi);
+void ccAI::ChatMessageEquipNOT(int stat)
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        if (stat == 1) {
+            ChatMessage(changeEquipNotSkillMessages[MessageIndex()], 0, 0, 0);
+
+
+
+        } else {
+            ChatMessage(changeEquipNotEtcMessages[MessageIndex()], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 #line 12781
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttributeCritical__4ccAIFv);
+void ccAI::ChatMessageAttributeCritical()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(attributeCriticalMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 12803
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttributeGuard__4ccAIFi);
+void ccAI::ChatMessageAttributeGuard(int atype)
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(attributeGuardMessages[MessageIndex()], 0, getAttributeStr(atype, 0), 0);
+    }
+
+
+
+}
 
 #line 12825
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttributeFollow__4ccAIFi);
+void ccAI::ChatMessageAttributeFollow(int atype)
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(attributeFollowMessages[MessageIndex()], 0, getAttributeStr(atype, 0), getAttributeStr(atype, 1));
+    }
+
+
+
+}
 
 #line 12847
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageHealPlzAccept__4ccAIFv);
+void ccAI::ChatMessageHealPlzAccept()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(chatCmdHealPlzAcceptMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 12869
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageSkillAccept__4ccAIFv);
+void ccAI::ChatMessageSkillAccept()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(chatCmdSkillAcceptMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 12891
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAssignAccept__4ccAIFv);
+void ccAI::ChatMessageAssignAccept()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(chatCmdAssignAcceptMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 // Restarts the delayed 0x10012 note to itself
 #line 12913
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageConditionModify__4ccAIFi);
+void ccAI::ChatMessageConditionModify(int sid)
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        switch (sid) {
+
+        case 156:
+        case 162:
+            ChatMessage(poisonCurseMessages[MessageIndex()], 0, 0, 0);
+
+
+
+
+            DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
+
+            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
+            break;
+
+        case 157:
+        case 160:
+            ChatMessage(paralysisSleepMessages[MessageIndex()], 0, 0, 0);
+
+
+
+
+            DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
+
+            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
+            break;
+
+        case 159:
+        case 161:
+            ChatMessage(charmConfusionMessages[MessageIndex()], 0, 0, 0);
+
+
+
+
+            DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
+
+            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
+            break;
+
+
+
+
+
+
+        default:
+            DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
+
+            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
+            break;
+        }
+    }
+
+}
 
 #line 12981
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageWaitPlz__4ccAIFv);
+void ccAI::ChatMessageWaitPlz()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+        if ((rand() >> 3) & 1) {
+
+
+            ChatMessage(waitPlzMessages[MessageIndex()], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 #line 13006
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageGhostCondition__4ccAIFv);
+void ccAI::ChatMessageGhostCondition()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(ghostConditionMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 13028
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageLevelDown__4ccAIFv);
+void ccAI::ChatMessageLevelDown()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(levelDownMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 13050
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageLevelUp__4ccAIFv);
+void ccAI::ChatMessageLevelUp()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(levelUpMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 13072
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessagePresentOtherFellow__4ccAIFP6ccChar);
+void ccAI::ChatMessagePresentOtherFellow(ccChar* tp)
+{
+    ccSpcChar* bp;
+    sceVu0FVECTOR r;
+
+
+    if (ccCheckTarget(tp) != 0) {
+
+
+        bp = (ccSpcChar*)bodyPtr;
+
+
+        if (bp->partyFlag == 1) {
+
+            if ((rand() >> 3) & 1) {
+
+
+                ChatMessage(presentOtherFellowMessages[MessageIndex()], tp->base->name, 0, 0);
+
+
+
+
+                if (bp->CheckAction(1)) {
+
+
+                    sceVu0CopyVector(r, bp->dirc);
+                    r[2] = DirectionOfTarget(getPartyMenberChar(0));
+                    sceVu0CopyVector(bp->dirc, r);
+                }
+            }
+        } }
+}
 
 #line 13108
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDeadOtherFellow__4ccAIFPc);
+void ccAI::ChatMessageDeadOtherFellow(char* tname)
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(deadOtherFellowMessages[MessageIndex()], tname, 0, 0);
+    }
+
+
+
+}
 
 #line 13130
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageOpenTrapBox__4ccAIFv);
+void ccAI::ChatMessageOpenTrapBox()
+{
+    ccSpcChar* bp;
+    sceVu0FVECTOR r;
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(openTrapBoxMessages[MessageIndex()], 0, 0, 0);
+
+
+
+
+        if (bp->CheckAction(1)) {
+
+
+            sceVu0CopyVector(r, bp->dirc);
+            r[2] = DirectionOfTarget(getPartyMenberChar(0));
+            sceVu0CopyVector(bp->dirc, r);
+        }
+    }
+}
 
 #line 13160
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageQuitPucciguso__4ccAIFv);
+void ccAI::ChatMessageQuitPucciguso()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+        if ((rand() >> 3) & 1) {
+
+
+            ChatMessage(quitPuccigusoMessages[MessageIndex()], 0, 0, 0);
+        }
+    }
+
+
+
+}
 
 #line 13185
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageConditionModifyEnemy__4ccAIFv);
+void ccAI::ChatMessageConditionModifyEnemy()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(conditionModifyEnemyMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 #line 13207
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageOpenTreasureBox__4ccAIFv);
+void ccAI::ChatMessageOpenTreasureBox()
+{
+    ccSpcChar* bp;
+    sceVu0FVECTOR r;
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+        if ((rand() >> 3) % 3 == 0) {
+
+
+            ChatMessage(openTreasureBoxMessages[MessageIndex()], 0, 0, 0);
+
+
+
+
+            if (bp->CheckAction(1)) {
+
+
+                sceVu0CopyVector(r, bp->dirc);
+                r[2] = DirectionOfTarget(getPartyMenberChar(0));
+                sceVu0CopyVector(bp->dirc, r);
+            }
+        }
+    }
+}
 
 #line 13240
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageALotOfEnemy__4ccAIFv);
+void ccAI::ChatMessageALotOfEnemy()
+{
+    ccSpcChar* bp;
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(aLotOfEnemyMessages[MessageIndex()], 0, 0, 0);
+    }
+
+
+
+}
 
 void ccAI::ChatMessageBetterWeapon(char* tname)
 {
@@ -2423,10 +3631,73 @@ void ccAI::ChatMessageFellowIsHighLevel(char* tname)
 }
 
 #line 13339
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageGratsLevelUp__4ccAIFP6ccChar);
+void ccAI::ChatMessageGratsLevelUp(ccChar* tp)
+{
+    ccSpcChar* bp;
+    sceVu0FVECTOR r;
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+
+        ChatMessage(gratsLevelUpMessages[MessageIndex()], tp->base->name, 0, 0);
+
+
+
+
+        if (bp->CheckAction(1)) {
+
+
+            sceVu0CopyVector(r, bp->dirc);
+            r[2] = DirectionOfTarget(tp);
+            sceVu0CopyVector(bp->dirc, r);
+        }
+    }
+}
 
 #line 13369
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageWalkingTalk__4ccAIFv);
+void ccAI::ChatMessageWalkingTalk()
+{ int i; int tt; int mn; int pn; ccSpcChar* bp;
+    i = 0;
+
+
+
+
+    bp = (ccSpcChar*)bodyPtr;
+
+
+    if (bp->partyFlag == 1) {
+
+        pn = getPartyMenberNum();
+        mn = checkPartyMenberNum(bp->base->id);
+
+
+        if (pn <= 2) {
+            tt = 0;
+
+
+        } else { // Pick another member; give up after five draws
+            do {
+                tt = (rand() >> 3) % pn;
+                if (++i > 4) {
+                    goto giveup; } } while (tt == mn);
+            goto found;
+giveup:
+
+            tt = 0;
+found:;
+        }
+
+
+        ChatMessage(walkingTalkMessages[MessageIndex()][(rand() >> 3) % 3], CharName(getPartyMenberChar(tt)), 0, 0);
+    }
+
+
+
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", func_005BB760);
 

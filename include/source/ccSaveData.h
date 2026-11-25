@@ -168,6 +168,7 @@ public:
     void SetGateList(int t, int n);
     void SetGateRecord(int t, int n);
     int CheckFountain(int w);
+    int GetTalkNum(int id);
     int CheckAreaBan(int field, int dungeon, int floor, int block);
     void SetAreaBan(int field, int dungeon, int floor, int block);
     void ClearAreaBan(int field, int dungeon, int floor, int block);
@@ -312,11 +313,6 @@ public:
     char GetMapMode(int n)
     {
         return mapMode[n];
-    }
-
-    int GetTalkNum(int id)
-    {
-        return talkNum[id];
     }
 
     int GetTactics()
