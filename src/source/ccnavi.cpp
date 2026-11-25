@@ -13,6 +13,7 @@
 #include "system/libhit.h"
 #include "system/syshelper.h"
 #include "system/sysmem.h"
+#include "include_asm.h"
 
 typedef u128 u_long128;
 
@@ -652,7 +653,7 @@ float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
     CC_HALT()
 found:
 
-    while (b != m[j + a]) {
+    while (b != static_cast<int>(m[j + a])) {
         sceVu0SubVector(tp, naviMapPtr[static_cast<int>(m[j + a])].pos, naviMapPtr[static_cast<int>(m[j + a + 1])].pos);
         dn += sqrtf(sceVu0InnerProduct(tp, tp));
         a++;
@@ -1225,7 +1226,7 @@ void ccNavi::CheckBeaconPos(float* p, int n)
 {
     sceVu0FVECTOR b;
 
-    *(u_long128*)b = 0;
+    ZeroVector(b);
     b[0] = beacon.pos[route[n]].x;
     b[1] = beacon.pos[route[n]].y;
     worldman->Get3DPos(p, b);
@@ -1236,7 +1237,7 @@ void ccNavi::CheckBeaconPos(float* p, int n)
 
 void ccNavi::CheckBeaconPos2D(float* p, int n)
 {
-    *(u_long128*)p = 0;
+    ZeroVector(p);
     p[0] = beacon.pos[route[n]].x;
     p[1] = beacon.pos[route[n]].y;
 }
@@ -1299,35 +1300,4 @@ static inline int NaviBitSum(int b8, int b4, int b2, int b1)
     return b1 + (b2 + (b8 + b4));
 }
 
-void SetPathFindingMap()
-{
-    int a;
-    int x;
-    int y;
-    unsigned char* t;
-    sceVu0IVECTOR mm;
-
-    if (game->GetArea() == 2) {
-        worldman->Get2DMapInfo(mm);
-        t = worldman->Get2DMapPtr();
-        if (t) {
-            for (x = mm[0]; x < mm[0] + mm[2]; x++) {
-                for (y = mm[1]; y < mm[1] + mm[2]; y++) {
-                    buf[y + (x << 8)] = 0;
-                }
-            }
-
-            for (x = mm[0]; x < mm[0] + mm[2]; x++) {
-                for (y = mm[1]; y < mm[1] + mm[2]; y++) {
-                    if ((a = t[y + (x << 8)]) != 0) {
-                        if (a != 4) {
-                            buf[y + (x << 8)] = NaviBitSum(NaviBit3(t, x, y), NaviBit2(t, x, y), NaviBit1(t, x, y), NaviBit0(t, x, y));
-                        }
-                    }
-                }
-            }
-
-            bufFlag = 1;
-        }
-    }
-}
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", SetPathFindingMap__Fv);
