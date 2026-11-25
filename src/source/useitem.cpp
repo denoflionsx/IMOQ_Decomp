@@ -48,9 +48,9 @@ char* epitaphStr00p[2] = {
     "#R\x95\xAA\x8A\x84\x82\xA0\x82\xE8\0",
 };
 char* epitaphStr01[1] = {
-    "#R\x8Ew\x82\xAA\x8C\x8E\x82\xF0\x8E\xA6\x82\xB5\x82\xC6\x82\xAB\0"
-    "#R\x8B\xF0\x82\xA9\x82\xC8\x82\xE9\x8E\xD2\0"
-    "#R\x8Ew\x90\xE6\x82\xF0\x8C\xA9\x82\xF1\0",
+    "#RWhen the finger points to the\0"
+    "#Ryonder moon,\0"
+    "#RThe fool will not look at the fingertip.\0",
 };
 char* epitaphStr01p[1] = {
     "#R\x8Ew\x82\xAA\x8C\x8E\x82\xF0\x8E\xA6\x82\xB5\x82\xC6\x82\xAB\0"
@@ -177,31 +177,17 @@ char* epitaphStr10p[3] = {
     "\0",
 };
 char* epitaphStr11[4] = {
-    "#R\x82\xC7\x82\xA4\x82\xB5\x82\xC4\x82\xE0\x81"
-    "c\x81"
-    "c\0"
-    "#R\x83\x82\x83\x8B\x83K\x83i\x82\xC6\x98"
-    "b\x82\xB5\x8D\x87\x82\xA4\x95K\x97v\x82\xAA\x82\xA0\x82\xE9\x81"
-    "B\0"
+    "#RI must...\0"
+    "#Rspeak with Morganna.\0"
     "\0",
-    "#R\x94\xDE\x8F\x97\x82\xCC\x82\xC6\x82\xB1\x82\xEB\x82\xC9\x8Ds\x82\xAD\x82\xC9\x82\xCD\x81"
-    "A\0"
-    "#R\x90\xB6\x90g\x82\xCC\x90g\x91\xCC\x82\xAA\x8E\xD7\x96\x82\x82\xC9\x82\xC8\x82\xE9\x81"
-    "B\0"
+    "#RTo go where she is...\0"
+    "#Rthe living flesh poses a hindrance.\0"
     "\0",
-    "#R\x82\xBE\x82\xC6\x82\xB5\x82\xC4\x82\xE0\x81"
-    "A\x8Ds\x82\xA9\x82\xC8\x82\xAD\x82\xC4\x82\xCD\x81"
-    "B\0"
-    "#R\x8E\x84\x82\xBD\x82\xBF\x82\xCC\x83"
-    "A\x83"
-    "E\x83\x89\x82\xCC\x82\xBD\x82\xDF\x82\xC9\x81"
-    "B\0"
+    "#RBut I must...\0"
+    "#RI must go. For our Aura.\0"
     "\0",
-    "#R\x83G\x83}\x81"
-    "A\x8E\x84\x82\xC9\x82\xA0\x82\xC6\x8F\xAD\x82\xB5\x82\xCC\x97"
-    "E\x8B"
-    "C\x82\xF0\x81\\\x81\\\0"
-    "\0"
+    "#REmma, please give me a little more\0"
+    "#Rcourage.\0"
     "\0",
 };
 char* epitaphStr11p[4] = {
@@ -231,85 +217,45 @@ char* epitaphStr11p[4] = {
     "\0",
 };
 char* epitaphStrM0[3] = {
-    "#R\x83\x8D\x83O\x83"
-    "A\x83"
-    "E\x83g\x82\xC5\x82\xAB\x82\xC8\x82\xA2\x82\xF1\x82\xB6\x82\xE1\x82\xC8\x82\xAD\x82\xC4\0"
-    "#R\x82\xB5\x82\xC8\x82\xAD\x82\xC4\x82\xA2\x82\xA2\x82\xF1\x82\xBE\x82\xC6\x8Ev\x82\xA6\x82\xCE\0"
-    "#R\x81\\\x81\\\x81\\\x82\xC7\x82\xC1\x82\xC4\x82\xB1\x82\xC6\x82\xC8\x82\xA2\0",
-    "#R\x82\xBE\x82\xC1\x82\xC4\x81"
-    "c\0"
-    "#R\x82\xA0\x82\xCC\x83N\x83\\\x82\xDD\x82\xBD\x82\xA2\x82\xC8\x90\xA2\x8A"
-    "E\x82\xC9\x8B"
-    "A\x82\xE7\x82\xC8\x82\xAD\x82\xC4\0"
-    "#R\x82\xA2\x82\xA2\x82\xF1\x82\xBE\x82\xA9\x82\xE7\x81"
-    "B\0",
-    "#R\x82\xB1\x82\xEA\x82\xCD\x82\xB1\x82\xEA\x82\xC5\x88\xAB\x82\xAD\x82\xC8\x82\xA2\x81"
-    "B\0"
+    "#RInstead of dwelling on the fact that\0"
+    "#RI can't log out, just think that I\0"
+    "#Rdon't have to.\0",
+    "#RAfter all, now I don't have to\0"
+    "#Rreturn to that ludicrous world.\0"
+    "#R\0",
+    "#RI like it this way... it's not so bad.\0"
     "\0"
     "\0",
 };
 char* epitaphStrM1[3] = {
-    "#R\x83L\x81[\x81@\x83I\x83u\x81@\x83U\x81@\x83g\x83\x8F\x83"
-    "C\x83\x89\x83"
-    "C\x83g\x81"
-    "c\0"
-    "#R\x82\xA0\x82\xF1\x82\xBD\x81h\x82\xA0\x82\xEA\x81h\x82\xAA\x97~\x82\xB5\x82\xA2\x82\xF1\x82\xC5\x82\xB5\x82\xE5\x81H\0"
+    "#RThe Key of the Twilight...\0"
+    "#RYou want that, am I correct?\0"
     "\0",
-    "#R\x83I\x83\x8C\x94\xAD\x8C\xA9\x8E\xD2\x82\xC9\x82\xC8\x82\xE8\x82\xBD\x82\xA2\x82\xBE\x82\xAF\x81"
-    "B\0"
-    "#R\x83"
-    "A\x83"
-    "C\x83"
-    "e\x83\x80\x82\xBB\x82\xCC\x82\xE0\x82\xCC\x82\xC9\x8B\xBB\x96\xA1\x82\xC8\x82\xA2\x81"
-    "B\0"
-    "\0",
-    "#R\x82\xBE\x82\xA9\x82\xE7\x81"
-    "A\x82\xA0\x82\xB0\x82\xE9\0"
-    "#R\x82\xC5\x82\xE0\x81"
-    "c\x81"
-    "B\0"
+    "#RI just want to find it before\0"
+    "#Ranyone else.\0"
+    "#RI have no interest in the item itself.\0",
+    "#RSo, I'll give it to you.\0"
+    "#RBut...\0"
     "\0",
 };
 char* epitaphStrM2[3] = {
-    "#R\x81"
-    "c\x8E\x84\x82\xBD\x82\xBF\x82\xCD\x96\xA2\x82\xBE\x81"
-    "A\x91\xE5\x82\xAB\x82\xC8\x97\xAC\x82\xEA\x82\xCC\x8C\xB9\x82\xE0\x81"
-    "A\0"
-    "#R\x8Ds\x82\xAB\x92\x85\x82\xAD\x90\xE6\x82\xE0\x92m\x82\xE7\x82\xB8\x82\xC9\x82\xA2\x82\xDC\x82\xB7\x81"
-    "B\0"
+    "#R...We don't even have an idea of where\0"
+    "#Rthis large flow is coming from or why.\0"
     "\0",
-    "#R\x82\xC5\x82\xE0\x81"
-    "A\0"
-    "#R\x82\xB1\x82\xCC\x93r\x95\xFB\x82\xE0\x82\xC8\x82\xA2\x97\xAC\x82\xEA\x82\xC9\x8B"
-    "C\x82\xC3\x82\xA2\x82\xC4\0"
-    "#R\x82\xA2\x82\xE9\x8E\xD2\x82\xCD\x81"
-    "A\x82\xA2\x82\xE9\x82\xCC\x82\xC5\x82\xB7\x82\xCB\x81"
-    "c\x81"
-    "B\0",
-    "#R\x81"
-    "c\x82\xA8\x82\xBB\x82\xE7\x82\xAD\x82\xCD\x81"
-    "A\x83t\x83"
-    "B\x83"
-    "A\x83i\x82\xCC\x96\x96\xE5\xE1\x82\xBD\x82\xE9\0"
-    "#R\x91\x93\x93V\x82\xCC\x83o\x83\x8B\x83\x80\x83\x93\x83N\x81"
-    "A\x91\x93\x8A"
-    "C\x82\xCC\x83I\x83\x8B\x83J\x82\xCC\0"
-    "#R\x82\xA8\x93\xF1\x90l\x82\xE0\x81"
-    "c\x81"
-    "B\0",
+    "#RBut there are many who have noticed it...\0"
+    "\0"
+    "\0",
+    "#RI'm afraid that the Descendants of Fianna -\0"
+    "#RBalmung of the Azure Sky and\0"
+    "#ROrca of the Azure Sea have...\0",
 };
 char* epitaphStrM3[2] = {
-    "#R\x82\xB7\x82\xD7\x82\xC4\x82\xF0\x95\xA2\x82\xB7\x8C\xAE\x82\xC5\x81"
-    "A\x82\xB1\x82\xCC\x90\xA2\x8A"
-    "E\x82\xC9\0"
-    "#R\x83\x8A\x83Z\x83"
-    "b\x83g\x82\xF0\x82\xA9\x82\xAF\x82\xE6\x82\xA4\x82\xC6\x82\xB7\x82\xE9\x90_\x81"
-    "c\0"
+    "#RThe key to overturning everything,\0"
+    "#Ra god that tries to reset this world...\0"
     "\0",
-    "#R\x8C\x99\x82\xA2\x82\xBE\x82\xC8\x81"
-    "B\0"
-    "#R\x89\xB4\x82\xCD\x82\xBB\x82\xF1\x82\xC8\x90_\x97l\x82\xCC\x95\xD0\x96_\x82\xF0\x82\xA9\x82\xC2\x82\xAE\x82\xC2\x82\xE0\x82\xE8\x82\xCD\0"
-    "#R\x82\xC8\x82\xA2\x81I\0",
+    "#RI don't like it.\0"
+    "#RI have no intention of being the right-hand\0"
+    "#Rman for such a god!\0",
 };
 
 void ccPuccigusoStart(int num);
@@ -408,6 +354,10 @@ int ccCheckSkillUseful(int sid)
                     sceVu0CopyVector(pos, cmnd->pos);
                     if (ccCheckCameraDeg(pos, 0x1400)) {
                         if (sid == 2 || sid == 3 || sid == 4 || sid == 5) {
+                            if (saveData->eventStatus[40]) {
+                                cmnd = cmnd->cmndSort;
+                                continue;
+                            }
                             if (cmnd->base->type & 0x60) {
                                 ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
                                 if (ep->PPcount == 0) {
@@ -444,6 +394,11 @@ inline void SetBgStatus(ccMenuCtrl* m, short st)
     m->bgStatus = st;
 }
 
+inline void SetWordsOffFlag(ccSound* snd, unsigned char flag)
+{
+    snd->wordsOffFlag = flag;
+}
+
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
 {
     int category;
@@ -466,20 +421,11 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             if (ccCheckTarget(tp)) {
                 switch (id) {
                 case 21:
-                case 22: {
-                    int i;
+                case 22:
                     effHeal(tp, 1);
                     tp->EntryAffect(cp, 7, tp->GetMaxHP(), 0, 0);
-
-                    ccMenu->CloseMenuDisp();
-                    for (i = 0; i < 10; i++) {
-                        ccMenu->Disp();
-                        ccBreathThread(1);
-                    }
-
                     tp->EntryAffect(cp, 8, tp->GetMaxSP(), 0, 0);
                     break;
-                }
                 case 20:
                     tp->EntryAffect(cp, 8, tp->GetMaxSP(), 0, 0);
 
@@ -804,6 +750,10 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             case 30:
 
                 spc->maxHP += 30;
+                if (spc->maxHP > 9999) {
+                    spc->maxHP = 9999;
+                }
+
                 sn = tp->HP;
                 sn += 30;
                 if (sn > 9999) {
@@ -816,6 +766,10 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             case 31:
 
                 spc->maxSP += 15;
+                if (spc->maxSP > 999) {
+                    spc->maxSP = 999;
+                }
+
                 sn = tp->SP;
                 sn += 15;
                 if (sn > 999) {
@@ -828,6 +782,10 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             case 32:
 
                 spc->maxHP += 10;
+                if (spc->maxHP > 9999) {
+                    spc->maxHP = 9999;
+                }
+
                 sn = tp->HP;
                 sn += 10;
                 if (sn > 9999) {
@@ -840,6 +798,10 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             case 33:
 
                 spc->maxSP += 5;
+                if (spc->maxSP > 999) {
+                    spc->maxSP = 999;
+                }
+
                 sn = tp->SP;
                 sn += 5;
                 if (sn > 999) {
@@ -932,13 +894,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     }
                 }
 
-                for (i = 0; i < 3; i++) {
-                    ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
-                    if (ch) {
-                        ch->noDeathFlag = 1;
-                    }
-                }
-
+                worldman->warpFlag = 0;
                 ccMenu->ChangeMenu(0x56);
                 break;
             }
@@ -979,6 +935,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 int ndf;
                 int i;
 
+                SetWordsOffFlag(ccSnd, 1);
                 ndf = plw.pw->noDeathFlag;
                 plw.pw->noDeathFlag = 1;
                 ccMenu->CloseMenuDisp();
