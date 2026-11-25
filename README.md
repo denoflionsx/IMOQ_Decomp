@@ -37,10 +37,9 @@ native link. All 2,050,832 bytes match both the compiler outputs and the retail
 images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,834 bytes, and `errno` occupies another
 four bytes of COMMON storage. All 577 storage symbols match retail in address,
-size field, binding and type. The compiler numbers differ on 143 private names.
-Among other named object symbols in the load images, 5,090 match in name,
-address, size, binding, type and visibility. A further 24 differ only in their
-compiler-assigned numbers. No other named object attributes differ.
+size field, binding and type. One private compiler number differs.
+All 5,114 other named object symbols in the load images match in name,
+address, size, binding, type and visibility.
 Run `python tools/verify_data.py --list` after a native
 build to see the remaining names and attributes.
 
@@ -74,8 +73,8 @@ in image, address, size, name, binding and visibility. Eight VU source
 locations account for the remaining names.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
-Six also have their original compiler numbers, including all four exception-handler
-switch tables and the RTTI strings `std::exception` and `exception`. With the
+23,097 also have their original compiler numbers. The remaining seven literal-name
+differences belong to the January iostream profile. With the
 original librarian, all nine reconstructed Metrowerks runtime objects reproduce
 their complete period archive members, totaling 49,496 bytes. These include both
 exception handlers, RTTI, the array routines and the static initializer and
@@ -110,12 +109,12 @@ share a type reference, under the same comparison. Six files keep retail's 14
 unreferenced array types through locals of `DroppedArrays` stand-ins that the
 link removes. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,564 of 50,846 type entries
+references between entries. Across the 213 files, 9,563 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,534 of
-50,846 in order, with 1,523 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,535 of
+50,846 in order, with 1,553 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,135 of
+When each type is identified by the file variables that refer to it, 2,138 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,062 retail
@@ -201,14 +200,17 @@ attribute difference remains.
 All 16 owned `filelib.cpp` line tables and function attributes match retail
 exactly. All 16 native functions remain exact.
 
-All row addresses agree in 4,193 of 4,397 line tables. Of those, 4,180 also
-reproduce every column and the spacing between source lines, and 4,171 match
+All 29 owned `camera.cpp` line tables and function attributes match retail
+exactly. All 29 native functions remain exact.
+
+All row addresses agree in 4,194 of 4,397 line tables. Of those, 4,183 also
+reproduce every column and the spacing between source lines, and 4,179 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
-nested `if` blocks and separate assignments. Nine tables differ only in their absolute source lines, and thirteen more in
-line spacing. The other 204 lack 1,038 retail rows and have 67 extra rows.
+nested `if` blocks and separate assignments. Four tables differ only in their absolute source lines, and eleven more in
+line spacing. The other 203 lack 1,036 retail rows and have 67 extra rows.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,

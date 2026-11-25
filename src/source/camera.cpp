@@ -939,6 +939,7 @@ void cameraSetManual(float* target)
 static void avoidObstacle(float* np, float* tp, float* cp, CAMERA* cam);
 
 #pragma global_optimizer off
+#line 1030
 void cameraPosCalc(float* target, CAMERA* cam)
 {
     sceVu0FVECTOR dist;
@@ -952,30 +953,92 @@ void cameraPosCalc(float* target, CAMERA* cam)
     sceVu0FVECTOR temp;
     float deg0;
     float deg1;
-
     if (!checkPartyAnnihilation()) {
+
+
         if (camResetFlag != 1) {
+
+
             if (activeCamPtr->type == 2) {
                 ccTransPosW2P(cp, cam->pos);
                 ccTransPosP2W(cam->pos, cp);
+
+
+
+
+
+
+
                 sceVu0SubVector(temp, cam->pos, target);
                 temp[3] = 1.0f;
                 cam->dist = sqrtf(sceVu0InnerProduct(temp, temp));
+
+
                 deg1 = temp[2];
                 temp[2] = 0.0f;
-                cam->rot[0] = atan2f(deg1, sqrtf(sceVu0InnerProduct(temp, temp)));
+                dm = sqrtf(sceVu0InnerProduct(temp, temp));
+                cam->rot[0] = atan2f(deg1, dm);
                 deg0 = atan2f(temp[0], -1.0f * temp[1]); cam->rot[2] = DEG2RAD(RAD2DEG(deg0) + 0x7FFF + 1);
+
+
                 cam->deg[1] = RAD2DEG(cam->rot[0]);
                 cam->deg[0] = RAD2DEG(cam->rot[2]);
+
                 goto end;
             }
 
-            cam->dist += checkCameraDistModValue();
-            if (cam->dist < 280.0f) { cam->dist = 280.0f;
-            }
 
+
+            cam->dist += checkCameraDistModValue();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            if (cam->dist < 280.0f) cam->dist = 280.0f;
             if (cam->dist > 1950.0f) { cam->dist = 1950.0f;
             }
+
 
             if (!(ccSys->pad[0].direct & 0xF000) && !ccSys->pad[0].powL) {
                 activeCamPtr->resetFlag = 0;
@@ -984,13 +1047,17 @@ void cameraPosCalc(float* target, CAMERA* cam)
             if (camCtrlType) {
                 short pow;
 
+
+
+
                 pow = 2.0f * sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
+
                 if (pow) {
-                    if (!camRevLR) { pow = -pow;
-                    }
+                    if (!camRevLR) pow = -pow;
                 }
                 else {
                     if (ccSys->pad[0].direct & 8) {
+
                         if (ccSys->pad[0].pow[9] > 10) {
                             pow = (ccSys->pad[0].pow[9] - 10) * 2 + 0x180;
                         } else if (!ccSys->pad[0].pow[9]) {
@@ -1006,79 +1073,97 @@ void cameraPosCalc(float* target, CAMERA* cam)
                         }
                     }
 
-                    if (camRevLR) { pow = -pow;
-                    }
+                    if (camRevLR) pow = -pow;
                 }
 
                 cam->deg[0] += pow;
+
+
                 cam->deg[1] = 0x5E8;
+
             }
             else {
                 short pow;
-
                 pow = 2.0f * sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
-                if (camRevLR) { pow = -pow;
-                }
-
+                if (camRevLR) pow = -pow;
                 cam->deg[0] -= pow;
                 pow = 2.0f * cosf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
-                if (camRevUD) { pow = -pow;
-                }
-
+                if (camRevUD) pow = -pow;
                 cam->deg[1] -= pow;
             }
 
+
             if (cam->deg[1] < 0x7FFF && cam->deg[1] > 0x1FFF) { cam->deg[1] = 0x1FFF;
             }
-
             dd = 1950.0f;
             df = (dd - cam->dist) / (dd - 280.0f);
             if (cam->deg[1] < (cofst = 896.0f - 896.0f * df)) { cam->deg[1] = cofst;
             }
-
             cam->rot[2] = DEG2RAD(cam->deg[0]);
             cam->rot[0] = DEG2RAD(cam->deg[1]);
         } }
 
+
     df = cam->rot[0];
     dist[2] = cam->dist * sinf(df);
+
     dd = cam->dist * cosf(df);
     df = DEG2RAD(RAD2DEG(cam->rot[2]) + 0x7FFF + 1);
     dist[0] = dd * sinf(df);
     dist[1] = -1.0f * dd * cosf(df);
     dist[3] = 0.0f;
+
+
     sceVu0AddVector(cp, target, dist);
+
+
     if (game->area == 1) { avoidObstacle(cp, target, cp, cam);
     }
 
     sceVu0CopyVector(ap, target);
     sceVu0CopyVector(bp, cp);
-    if (ccHitCheckLM(ap, bp, 4) != -1.0f) {
+    dm = ccHitCheckLM(ap, bp, 4);
+    if (dm != -1.0f) {
         sceVu0SubVector(ap, bp, target);
         sceVu0Normalize(ap, ap);
-        dm = hitResultNearest.dist - 10.0f;
-        if (dm < 0.1f) { dm = 0.1f;
-        }
-
-        sceVu0ScaleVector(ap, ap, dm);
+        cofst = hitResultNearest.dist - 10.0f;
+        if (cofst < 0.1f) cofst = 0.1f;
+        sceVu0ScaleVector(ap, ap, cofst);
         sceVu0AddVector(cp, target, ap);
     }
+
 
     if (game->area == 0) {
         sceVu0FVECTOR mp;
         sceVu0FVECTOR pp;
-
         *(u_long128*)mp = 0;
         sceVu0CopyVector(pp, cp);
+
         if (ccModelHitCheckQZ(mp, pp, 25.0f, 1, 0) != -1.0f) {
             sceVu0AddVector(cp, cp, mp);
             cp[3] = 1.0f;
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
     sceVu0CopyVector(cam->pos, cp);
 end:
+
+
     sceVu0CopyVector(cam->view, target);
+
 }
 #pragma global_optimizer reset
 

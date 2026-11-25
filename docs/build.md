@@ -65,6 +65,8 @@ help. Set `MWCCPS2_RECOMP` to build from an existing checkout. The build enables
   says otherwise.
 - `name_counter`: `#pragma name_counter N [after K]` states the number of a
   private name (`@N`, `name$N`), counted from the pragma in the order names are taken.
+  Set `MWRECOMP_NAMES_TRACE=1` when recompiling a unit to print its name sequence;
+  the compiler runner forwards this optional flag to the guest.
 
 See [decompilation.md](decompilation.md#file-names-and-stale-memory).
 

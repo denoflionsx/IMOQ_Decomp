@@ -8281,6 +8281,42 @@ multisets remain exact. Current totals are 4,171 byte-exact, 4,180
 relative-source and 4,193 row-address matches out of 4,397, with 1,038
 missing and 67 extra rows. All other aggregate metrics remain unchanged.
 
+`cameraPosCalc` uses the recorded `dm` local for the planar-distance
+result before the tilt `atan2f`, recovering `+0xd4`, and for the collision
+query before its no-hit test, recovering `+0x644`. The collision correction
+from `hitResultNearest.dist - 10.0f`, its `0.1f` clamp and the vector scale
+use the recorded `cofst` local. Keeping both the query and correction in
+`dm` changes the later floating-register choices and adds a move; using
+`cofst` for the query also adds a move. No new locals are introduced.
+Verified short guards and restored gaps reproduce all 81 real rows at
+lines 1031–1254 and the complete table exactly. Preserve the annihilation/
+reset guards, manual view path, distance and pitch limits, both control
+modes and reversals, obstacle checks and final position/view copies.
+The optimizer region and following `cameraSetEyeLevel` anchor remain
+unchanged. All 29 owned `camera.cpp` tables, function attributes and native
+functions match. Against the updated compiler's baseline, raw changes are
+confined to `.debug`, `.rel.debug` and `.line`.
+
+The integrated private-name controls require a fresh compiler baseline.
+The upstream `tools/name_counter.py` utility and trace forwarding are used
+for the final audit. The refreshed schedules restore 21 shifted literal
+names from earlier source edits: `filelib`'s last run
+moves from `after 533` to `after 527`, and each of `menuwin`'s nine mapped runs
+moves five names earlier. The seven remaining literal-name differences in
+this build belong to the January iostream profile. The data audit verifies
+23,097 matching literal numbers, one differing storage-symbol number and
+all 5,114 other named load-image object symbols. All payloads, addresses,
+bindings and types remain exact. With the subsequent upstream layouts,
+current totals are 4,179 byte-exact, 4,183 relative-source and 4,194
+row-address matches out of 4,397, with 1,036 missing and 67 extra rows.
+All 213 complete file graphs and structural multisets remain exact. The
+integrated type-order totals are 9,563 entry and 9,535 full-definition
+subsequence matches, with 1,559 entries and 1,553 definitions in their
+retail positions; variable-owned types have 2,138 subsequence matches and
+469 exact positions. Relocation target symbol attributes match at
+125,718 of 125,833 sites in this December-linker build. All other aggregate
+debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
