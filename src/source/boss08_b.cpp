@@ -418,82 +418,129 @@ inline void ccBoss08_b::Slave()
     }
 }
 
+#line 930
 void ccBoss08_b::Affect()
 {
-    signed short hp;
-    signed short mhp;
+    signed short hp; signed short mhp;
     signed short p0;
+    if (!(actNum == 22 && (affectType == 7 || affectType == 9))) {
 
-    if ((actNum == 22 && (affectType == 7 || affectType == 9)) || (actForbid != 2 && !lockPlayer)) {
-        hp = HP;
-        mhp = MaxHPOf(this);
-        p0 = Param0Of(this);
-        switch (affectType) {
-        case 1:
-        case 3:
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
-            if (m_bBarriar) {
-                m_lifeCounter--;
-                if (m_lifeCounter <= 0) {
-                    ChangeAction(14, 2, 4);
-                    break;
-                }
 
-                HitBarrier();
+
+        if (actForbid == 2) {
+            return;
+        }
+
+
+        if (lockPlayer)
+            return;
+    }
+    hp = HP;
+    mhp = MaxHPOf(this);
+    p0 = Param0Of(this);
+
+
+    switch (affectType) {
+    case 1:
+    case 3:
+
+
+
+        ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+
+
+
+        if (m_bBarriar) {
+
+            m_lifeCounter--;
+            if (m_lifeCounter <= 0) {
+
+                ChangeAction(14, 2, 4);
                 break;
             }
 
-            if (p0 < 0) {
-                break;
-            }
+            HitBarrier();
+
+        } else if (p0 >= 0) {
 
             ccHitMarkDisp(this, GetAffectPerson());
+
+
             hp -= p0;
+
             if (hp > 0) {
-                if (!m_patMode && hp <= mhp / 2) {
-                    SetPatternMode(1);
+                if (!m_patMode) {
+                    if (hp <= mhp / 2) {
+
+                        SetPatternMode(1);
+                    }
                 }
 
                 if (hp <= mhp / 5) {
+
+
+
                     m_reserveSetupBarrier = 1;
+
+
+
                     m_lifeCounter = 50;
                 }
             }
 
-            HP = hp;
-            break;
-        case 7:
-        case 9:
-            ccEntryFlyFontNum(20, p0, pos, 1.4f, 1.5f, -20);
-            hp += p0;
-            if (hp > mhp) {
-                hp = mhp;
-            }
 
             HP = hp;
-            break;
-        case 13:
-            ChangeAction(11, 2, 4);
-            affectType = 0;
-            maxHP = HP = mhp / 10;
-            ((ccBossParam*)personality)->SetPP(-1);
-            ((ccBossParam*)personality)->PPcount = 0;
-            break;
-        case 5:
-            stop = 1;
-            break;
-        case 6:
-            stop = 0;
-            break;
-        case 2:
-        case 4:
-        case 8:
-        case 10:
-        case 20:
-        case 0:
-            break;
         }
+
+        break;
+    case 7:
+    case 9:
+
+
+
+
+        ccEntryFlyFontNum(20, p0, pos, 1.4f, 1.5f, -20);
+
+
+        hp += p0;
+        if (hp > mhp) hp = mhp;
+
+
+        HP = hp;
+        break;
+    case 13:
+
+
+
+
+        ChangeAction(11, 2, 4);
+
+        affectType = 0;
+
+        HP = mhp / 10;
+        maxHP = mhp / 10;
+        ((ccBossParam*)personality)->SetPP(-1);
+        ((ccBossParam*)personality)->PPcount = 0;
+
+        break;
+    case 5:
+
+
+        stop = 1;
+        break;
+    case 6:
+
+        stop = 0;
+        break;
+    case 2:
+    case 4:
+    case 8:
+    case 10:
+    case 20:
+    case 0:
+        break;
     }
+
 }
 
 #line 1054

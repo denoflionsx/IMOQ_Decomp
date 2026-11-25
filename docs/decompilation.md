@@ -7323,6 +7323,24 @@ Only `.line` and normalized private numeric suffixes change in the raw object;
 the data audit passes. Type-order metrics are unchanged. The next handler
 stays at 1534.
 
+`ccBoss08_b::Affect` keeps the action-22 healing exception ahead of separate
+action-lock and player-lock early returns, recovering rows at `+0x4C` and
+`+0x5C`. As in the matched boss08 and killer-eye handlers, the half-HP test
+has its own block inside the pattern-mode guard, and the healing cap uses
+a short guard. The barrier's closing brace shares the nonnegative-damage
+`else if`, removing its extra branch row at `+0x1FC`. Preserve the fatal
+barrier action, hit animation/sound, font calls and the low-HP barrier reserve.
+
+Assign `mhp / 10` independently to `HP` and `maxHP`: this recovers the second
+store's row at `+0x384` with the original instruction sequence. Reading `HP`
+back for the second store adds a load; the old chained assignment loses the
+row. Group the first two local declarations and keep the player-lock return
+unbraced on its following line, preserving local types and order. All 43 rows
+reproduce retail lines 931–1052 byte for byte, and all function attributes
+match. Raw changes stay in debug sections and normalized private numeric
+suffixes; the data audit passes. Type-order metrics and declaration mappings
+are unchanged. The following think anchor stays at 1054.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
