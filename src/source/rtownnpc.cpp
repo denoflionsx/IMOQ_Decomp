@@ -460,19 +460,19 @@ ccChar* ccSetRtownPC(int npcId, int marker)
     ep.id = npcId;
 
     ep.area = game->GetArea();
-    switch (game->area) {
+    switch (game->GetArea()) {
     case 0:
-        ep.areaNum = game->town;
+        ep.areaNum = game->GetTown();
         break;
     case 1:
-        ep.areaNum = game->field;
+        ep.areaNum = game->GetField();
         break;
     case 2:
-        ep.areaNum = game->dungeon;
+        ep.areaNum = game->GetDungeon();
         break;
     }
-    ep.floor = game->floor;
-    ep.block = game->block;
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
     ep.entRoot = -1;
 
     ep.param[0] = marker;
@@ -507,14 +507,8 @@ static inline unsigned int TvpcNo(int id)
 // from status 5 on at a dummy of the town stream, whose rotation dummies 0 to 2 also set.
 ccChar* ccSetEventRtownPC(int npcId)
 {
-    ccEntryParam ep;
-    char markPos2[4];
-    char* posptr;
-    int i;
-    int status;
-    ccChar* ret;
-    char* name;
-    ccDummyPosRotChunk* dmy;
+    ccEntryParam ep; char markPos2[4]; char* posptr; int status; int i; ccChar* ret;
+    char* name; ccDummyPosRotChunk* dmy;
     ccEntryParamClear(&ep);
 
     ep.type = 2;
@@ -563,19 +557,19 @@ ccChar* ccEntryRtownPC(ccEntry* ent)
     return rtpc;
 }
 
-inline char* RtpcWeapon(int id)
+inline char*& RtpcWeapon(int id)
 {
     id -= 30;
     return rtpcWeaponName[id];
 }
 
-inline char* TvpcWeapon(int id)
+inline char*& TvpcWeapon(int id)
 {
     id -= 159;
     return tvpcWeaponName[id];
 }
 
-inline char* RtpcWeaponEx(int id)
+inline char*& RtpcWeaponEx(int id)
 {
     id -= 180;
     return rtpcWeaponNameEx[id];
@@ -630,7 +624,9 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
 
     anmTbl = rtpcAnmTbl[ccsType];
 
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+
+
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 
     changeTEX(ent, clump);
 
@@ -787,10 +783,13 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     evActProcess = 0;
 
     if (npcNum >= 0) {
-        posptr = markPosTbl[npcNum];
-        posptr += game->town * 4;
-        for (i = 0; i < 4; i++, posptr++) {
-            markPos[i] = *posptr;
+        char* ptr;
+
+
+        ptr = markPosTbl[npcNum];
+        ptr += game->town * 4;
+        for (i = 0; i < 4; i++, ptr++) {
+            markPos[i] = *ptr;
         }
         targetNum = markPos[1];
         targetNumOld = targetNum;
