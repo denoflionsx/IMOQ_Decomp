@@ -1,5 +1,15 @@
 # Building
 
+Work on the `infection` branch. For an existing checkout whose local branch
+is still named `main`, update its name and tracking:
+
+```sh
+git branch -m main infection
+git fetch origin
+git branch -u origin/infection infection
+git remote set-head origin -a
+```
+
 Use Linux x86-64 or WSL and Python 3.12+. The pinned PS2 binutils binaries
 require glibc 2.38 or newer. asm-differ also needs GNU MIPS objdump 2.42 or newer.
 The default iostream build needs 32-bit Wine and `wineserver` on the path.

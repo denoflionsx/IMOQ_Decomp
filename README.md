@@ -1,6 +1,7 @@
 # .hack//Infection
 
 Matching decompilation of the USA PlayStation 2 release, **SLUS_202.67**.
+Matching work continues on the `infection` branch.
 The build links the main image and four overlays in one MWLD invocation. All five
 load images and their Metrowerks function catalogs match the USA release byte for byte.
 

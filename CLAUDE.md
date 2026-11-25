@@ -23,7 +23,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Follow [PaRappa 2](https://github.com/parappadev/parappa2)'s standard of plausible source reconstruction and minimal custom tooling.
 - Before committing, update README's matched code bytes and percentages for main, each overlay, and the total.
 - Prefer batching matches and related cleanup by translation unit; verify and commit the combined changes.
-- Work on `main`. Fetch and integrate upstream before committing, then push each commit immediately.
+- Work on `infection`. Fetch and integrate upstream before committing, then push each commit immediately.
 
 ## Repository layout
 
