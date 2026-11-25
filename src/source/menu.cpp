@@ -473,15 +473,6 @@ static inline void AddFoodCount(ccSaveData* s, int id)
     }
 }
 
-// Total value of gifts given to member id
-static inline void AddSpcPresent(ccSaveData* s, int id, int g)
-{
-    s->spcPresent[id - 1] += g;
-    if (s->spcPresent[id - 1] > 9999999) {
-        s->spcPresent[id - 1] = 9999999;
-    }
-}
-
 static inline int CheckWord(ccSaveData* s, int id)
 {
     return s->wordList[id / 32] & (1 << (id % 32));
@@ -18044,10 +18035,497 @@ void ccMenuCtrl::TradeMenuDisp()
 }
 
 #line 18476
+// Friendship thresholds for a gift value: equipment upgrades, then other items
 static int D_00682100[8] = { -2000, 0, 500, 1000, 100, 1500, 3000, 6000 };
 
 // The gift's trade value sets the friendship gained and the reply
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PresentMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::PresentMenu()
+{ ccMenuList* ml; ccItemList itlist[40]; ccMsgData m; ccItemList* il; int x; int i;
+    ml = &menuList[menu];
+
+
+
+
+    switch (proccess) {
+    case 0:
+        if (!still) {
+            ccSleepAllThread();
+            StillOn();
+        }
+
+        exceptionDisp = 1;
+        bgStatus = 1;
+        ml->pageNum = 5;
+
+
+        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
+        } if (ml->page < 0) { ml->page = 0; }
+        SetItemList(0, ml->page, itlist, 1);
+
+        proccess++;
+        break;
+    case 1:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+        }
+        SetItemList(0, ml->page, itlist, 1);
+        il = &itlist[ml->select];
+
+        if (ccSys->pad[0].push & 0x10) {
+
+            if (il->category >= 0 && il->category < 10) {
+                ccSeOn(18);
+                itemNum = (il->category << 16) | il->id;
+                ChangeMenu(64);
+                break;
+            }
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 10;
+        } else if (i == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (il->category >= 0) {
+                exceptionDisp = 2;
+                waitCount = 1;
+                proccess++;
+            }
+        }
+
+        m.emode = 0x100;
+        SetItemHelp(&m, il->category, il->id);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 2: {
+        int mn;
+
+        SetItemList(0, ml->page, itlist, 0);
+        il = &itlist[ml->select];
+        mn = il->num;
+        if (ccSys->pad[0].repeat & 0x1000) {
+            waitCount++;
+            if (waitCount > mn) {
+                waitCount = mn;
+            } else {
+                ccSeOn(17);
+            }
+        } else if (ccSys->pad[0].repeat & 0x4000) {
+            waitCount--;
+            if (waitCount <= 0) {
+                waitCount = 1;
+            } else {
+                ccSeOn(17);
+            }
+        } else if (ccSys->pad[0].repeat & 0x8000) {
+            if (waitCount < mn) {
+                waitCount += 10;
+                ccSeOn(17);
+                if (waitCount > mn) {
+                    waitCount = mn;
+                }
+            } else {
+                waitCount = mn;
+            }
+        } else if (ccSys->pad[0].repeat & 0x2000) {
+            if (waitCount > 1) {
+                waitCount -= 10;
+                ccSeOn(17);
+                if (waitCount <= 0) {
+                    waitCount = 1;
+                }
+            } else {
+                waitCount = 1;
+            }
+        }
+
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            exceptionDisp = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        } else if (i == saveData->assignPADok) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+
+        m.emode = 0x100;
+        m.str[0] = 0;
+        m.str[1] = ccKanjiStrSeparate(presentMenuHelp[0], 0);
+        m.str[2] = ccKanjiStrSeparate(presentMenuHelp[0], 1);
+        m.str[3] = ccKanjiStrSeparate(presentMenuHelp[0], 2);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    }
+    case 3:
+
+        if (menuStatus == 0) { char str[41]; char strN[33];
+            SetItemList(0, ml->page, itlist, 0);
+            il = &itlist[ml->select];
+
+
+
+
+
+
+
+
+
+
+
+            strcpy(str, ccKanjiStrSeparate(presentMenuHelp[1], 0));
+            dec2sjis(waitCount, strN, 16, 0);
+            strcat(str, strN);
+            strcat(str, " #G");
+            strcat(str, ccGetItemName(il->category, il->id));
+            strcat(str, "#W.");
+
+            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+
+            exceptionDisp = 0;
+            menuStatus = 1;
+            ml->disp = 11;
+            ml->sx = ml->x;
+            ml->sy = ml->y;
+            ml->x = 6;
+            ml->y = 2;
+            ml->index = ml->select;
+            ml->select = 0;
+            SetKanji(menuKanji, dialogDefault);
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 4:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuStatus = 3;
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        } else if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            if (ml->select == 1) {
+                proccess++;
+            } else {
+                temp[0] = waitCount;
+                SetItemList(0, ml->page, itlist, 0);
+                il = &itlist[ml->index];
+
+
+                itemNum = (il->category << 16) | (unsigned short)il->id;
+
+                bgStatus = 3;
+                if (game->area == 0) {
+                    ccWakeAllThread();
+                    Disp();
+                    ccBreathThread(1);
+                    StillOff();
+                }
+                proccess += 2;
+            }
+        }
+        break;
+    case 5:
+        if (menuStatus == 0) {
+            ml->select = ml->index;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            ml->disp = 4;
+            exceptionDisp = 1;
+            menuStatus = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        }
+        break;
+    case 6:
+        if (menuStatus == 0) { int price; int fs; int voiceOfs; ccEvMsgData* m;
+            int ca;
+            int id;
+            ccSpcParam* sp;
+            int* th;
+            ccItemList* tl;
+            ccItemList* list;
+            int e;
+            int max;
+            int eq;
+            int p;
+
+            ml->select = ml->index;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            ml->disp = 4;
+
+            ca = itemNum >> 16;
+            id = itemNum & 0xFFFF;
+            sp = (ccSpcParam*)cmndTargetPrev->personality;
+            price = ccGetItemPrice(ca, id);
+            price *= ccGetItemTradeRate(spcTradeRateTbl2[CharacterIDOf(cmndTargetPrev) - 1], ca, id);
+            price /= 10;
+            th = D_00682100;
+
+            // Mutation: a listed item is worth 50000 unless the member holds or wears one;
+            // equipment counts only by how much it beats the member's best of that kind
+            tl = spcTradeLimitList[CharacterIDOf(cmndTargetPrev) - 1];
+            for (i = 0; i < 16; tl++, i++) {
+                if (tl->category == ca && tl->id == id) {
+                    if (ca >= 0 && ca < 10) {
+                        list = saveData->GetItemList(CharacterIDOf(cmndTargetPrev));
+                        for (i = 0; i < 40; list++, i++) {
+                            if (list->category == ca && list->id == id) {
+                                list = 0;
+                                break;
+                            }
+                        }
+                        if (list) {
+                            e = 0;
+                            switch (ca) {
+                            case 0:
+                            case 1:
+                            case 2:
+                            case 3:
+                            case 4:
+                            case 5:
+                                e = sp->equipment.weapon;
+                                break;
+                            case 6:
+                                e = sp->equipment.head;
+                                break;
+                            case 7:
+                                e = sp->equipment.body;
+                                break;
+                            case 8:
+                                e = sp->equipment.arm;
+                                break;
+                            case 9:
+                                e = sp->equipment.leg;
+                                break;
+                            }
+                            if (e != id) {
+                                ca = -1;
+                                price = 50000;
+                            }
+                        }
+                    } else {
+                        ca = -1;
+                        price = 50000;
+                    }
+                    break;
+                }
+            }
+
+            if (ca >= 0 && ca < 10) {
+                max = 0;
+                eq = 0;
+                if (ca >= 0 && ca < 6) {
+                    switch (sp->job) {
+                    case 0:
+                        ca = 0;
+                        break;
+                    case 1:
+                        ca = 1;
+                        break;
+                    case 2:
+                        ca = 2;
+                        break;
+                    case 3:
+                        ca = 3;
+                        break;
+                    case 4:
+                        ca = 4;
+                        break;
+                    case 5:
+                        ca = 5;
+                        break;
+                    }
+                }
+                list = saveData->GetItemList(CharacterIDOf(cmndTargetPrev));
+                for (i = 0; i < 40; list++, i++) {
+                    if (list->category == ca && list->id >= 0) {
+                        p = ccGetItemPrice(ca, list->id);
+                        if (max < p) {
+                            max = p;
+                            id = list->id;
+                        }
+                    }
+                }
+                switch (ca) {
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                    eq = sp->equipment.weapon;
+                    break;
+                case 6:
+                    eq = sp->equipment.head;
+                    break;
+                case 7:
+                    eq = sp->equipment.body;
+                    break;
+                case 8:
+                    eq = sp->equipment.arm;
+                    break;
+                case 9:
+                    eq = sp->equipment.leg;
+                    break;
+                }
+                p = ccGetItemPrice(ca, eq);
+                if (max < p) {
+                    max = p;
+                    id = eq;
+                }
+                max *= ccGetItemTradeRate(spcTradeRateTbl2[CharacterIDOf(cmndTargetPrev) - 1], ca, id);
+                price -= max / 10;
+            } else {
+                th += 4;
+            }
+
+            fs = 0;
+            voiceOfs = 0;
+
+            if (saveData->GetTalkNum(CharacterIDOf(cmndTargetPrev)) == 0) {
+                m = spcMsgPresent10[cmndTargetPrev->base->id];
+            } else {
+                m = spcMsgPresent11[cmndTargetPrev->base->id];
+            }
+            if (price < th[0]) {
+                fs = 1;
+            } else if (price < th[1]) {
+                m += 1;
+                fs = 10;
+                voiceOfs = 1;
+            } else if (price < th[2]) {
+                m += 2;
+                fs = 20;
+                voiceOfs = 2;
+
+            } else if (price < th[3]) {
+                m += 3;
+                fs = 50;
+                voiceOfs = 3;
+
+            } else {
+                m += 4;
+                fs = 100;
+                voiceOfs = 4;
+            }
+            saveData->AddFriendship(CharacterIDOf(cmndTargetPrev), fs);
+            OpenEvMsg(m, cmndTargetPrev->base->name, -32, voiceOfs + cmndTargetPrev->base->id * 5);
+            proccess++;
+        }
+        break;
+    case 7:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            if (!still) {
+                ccSleepAllThread();
+                StillOn();
+            }
+
+            bgStatus = 1;
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 8:
+
+
+        if (waitCount++ > 8) {
+            char str[64];
+
+            // Mutation: the gift is handed over once the reply has closed
+            SetItemList(0, ml->page, itlist, 0);
+            il = &itlist[ml->index];
+            saveData->AddSpcPresent(CharacterIDOf(cmndTargetPrev), temp[0] * ccGetItemPrice(il->category, il->id));
+            trapNum = AddSpcItem(cmndTargetPrev, il->category, il->id, temp[0], 1);
+            saveData->DelItem(0, il->category, il->id, temp[0]);
+
+
+
+            strcpy(str, cmndTargetPrev->base->name);
+            strcat(str, ccKanjiStrSeparate(presentMenuHelp[3 + trapNum], 0));
+
+            strcat(str, "#G");
+            strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+            strcat(str, "#W.");
+            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+
+
+            if (trapNum == 2) {
+                ccSeOn(92);
+            }
+            proccess++;
+        }
+        break;
+    case 9:
+
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            bgStatus = 3;
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+
+            cmndTargetFix = 0;
+            if (cmndTargetPrev) {
+                cmndTargetPrev->EntryAffect(plw.pw, 0, 0, 0, 0);
+
+                ccSpcMessagePresentOtherFellow(cmndTargetPrev);
+            }
+            CloseMenu();
+        }
+        break;
+    case 10:
+
+
+
+        ccChangeCmndTarget(cmndTargetPrev);
+        if (mode == 1 && still == 1) {
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+        }
+        bgStatus = 3;
+        BackMenu();
+        break;
+    case 20:
+
+
+        ccMsg->OpenInfo(ccKanjiStrSeparate(presentMenuHelp[2], 0), 0, 0, 0, -1, -1);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 21:
+        if (waitCount++ > 15) {
+            proccess++;
+        }
+        break;
+    case 22:
+        if (CancelPush()) {
+            ccMsg->Close();
+            proccess = 10;
+        }
+        break;
+    }
+}
 
 // ThrowItemMenuDisp, labelled for giving
 void ccMenuCtrl::PresentMenuDisp()
