@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\book.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 992 after 182
 #pragma name_counter 1587 after 521
 #pragma name_counter 1738 after 603
@@ -9,10 +10,13 @@
 #pragma name_counter 2514 after 1220
 #pragma name_counter 2826 after 1454
 #pragma name_counter 2963 after 1572
+#pragma name_counter 900182 after 2759
 #pragma name_counter 4150 after 2805
+#pragma name_counter 900228 after 3120
 #pragma name_counter 4465 after 3121
 #pragma name_counter 4617 after 3254
 #pragma name_counter 5297 after 3844
+#pragma name_counter 900229 after 3884
 #pragma name_counter 5337 after 3893
 #pragma name_counter 5413 after 3953
 #line 2

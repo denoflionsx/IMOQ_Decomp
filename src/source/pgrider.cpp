@@ -1,6 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\pgrider.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 971 after 128
+#pragma name_counter 900128 after 160
 #pragma name_counter 1003 after 166
 #pragma name_counter 1167 after 285
 #pragma name_counter 1451 after 524

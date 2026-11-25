@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 985 after 22
 #pragma name_counter 1556 after 228
 #pragma name_counter 1786 after 434

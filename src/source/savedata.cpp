@@ -1,9 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\savedata.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 962 after 38
 #pragma name_counter 985 after 60
 #pragma name_counter 1033 after 101
 #pragma name_counter 1169 after 234
+#pragma name_counter 900038 after 364
 #pragma name_counter 1299 after 369
 #pragma name_counter 1375 after 441
 #pragma name_counter 1606 after 662

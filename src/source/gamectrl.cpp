@@ -1,7 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gamectrl.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 1485 after 543
 #pragma name_counter 2495 after 1373
+#pragma name_counter 900543 after 1567
 #pragma name_counter 2689 after 1671
 #pragma name_counter 2983 after 1884
 #line 2

@@ -1,19 +1,25 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\opening.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 985 after 55
 #pragma name_counter 1073 after 120
 #pragma name_counter 1091 after 124
+#pragma name_counter 900055 after 137
 #pragma name_counter 1104 after 151
 #pragma name_counter 1691 after 595
 #pragma name_counter 1721 after 621
 #pragma name_counter 1758 after 637
+#pragma name_counter 900069 after 656
 #pragma name_counter 1777 after 658
 #pragma name_counter 1821 after 692
 #pragma name_counter 2159 after 995
 #pragma name_counter 2190 after 1022
 #pragma name_counter 2306 after 1108
+#pragma name_counter 900071 after 1232
 #pragma name_counter 2430 after 1234
+#pragma name_counter 900073 after 1366
 #pragma name_counter 2562 after 1368
+#pragma name_counter 900075 after 1458
 #pragma name_counter 2652 after 1460
 #line 2
 #include "source/DataControl.h"

@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs2.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 1198 after 242
 #pragma name_counter 1294 after 335
 #pragma name_counter 2303 after 1311

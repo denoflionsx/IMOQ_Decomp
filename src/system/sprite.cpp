@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\sprite.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 689 after 30
 #pragma name_counter 1089 after 275
 #line 2

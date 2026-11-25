@@ -1,8 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town05.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 937 after 93
+#pragma name_counter 900093 after 130
 #pragma name_counter 974 after 137
 #pragma name_counter 1189 after 325
+#pragma name_counter 900100 after 378
 #pragma name_counter 1244 after 385
 #pragma name_counter 1242 after 386
 #pragma name_counter 1245 after 388

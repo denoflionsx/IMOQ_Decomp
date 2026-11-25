@@ -1,8 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 986 after 26
 #pragma name_counter 1320 after 348
 #pragma name_counter 1727 after 724
+#pragma name_counter 900026 after 922
 #pragma name_counter 1925 after 926
 #pragma name_counter 2369 after 1341
 #pragma name_counter 2566 after 1486

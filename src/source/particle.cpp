@@ -1,6 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\particle.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 832 after 156
+#pragma name_counter 900156 after 391
 #pragma name_counter 1067 after 397
 #pragma name_counter 1233 after 507
 #pragma name_counter 1292 after 535

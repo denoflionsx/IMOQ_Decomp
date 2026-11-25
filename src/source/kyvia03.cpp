@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia03.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 1028 after 150
 #pragma name_counter 1128 after 224
 #pragma name_counter 1863 after 802

@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\desktopMode.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 985 after 22
 #pragma name_counter 1562 after 277
 #pragma name_counter 1695 after 391

@@ -1,15 +1,18 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dungeon.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 987 after 291
 #pragma name_counter 2020 after 1166
 #pragma name_counter 2767 after 1752
 #pragma name_counter 2917 after 1875
 #pragma name_counter 3158 after 2092
+#pragma name_counter 900291 after 2287
 #pragma name_counter 3353 after 2303
 #pragma name_counter 3642 after 2536
 #pragma name_counter 3793 after 2671
 #pragma name_counter 4116 after 2986
 #pragma name_counter 4161 after 3028
+#pragma name_counter 900307 after 3294
 #pragma name_counter 4427 after 3296
 #pragma name_counter 4523 after 3337
 #pragma name_counter 4817 after 3609
@@ -20,20 +23,24 @@
 #pragma name_counter 5756 after 4270
 #pragma name_counter 6859 after 5105
 #pragma name_counter 7078 after 5306
+#pragma name_counter 900309 after 5322
 #pragma name_counter 7094 after 5325
 #pragma name_counter 7305 after 5483
 #pragma name_counter 7340 after 5510
 #pragma name_counter 7486 after 5609
 #pragma name_counter 7605 after 5690
 #pragma name_counter 7704 after 5784
+#pragma name_counter 900312 after 5822
 #pragma name_counter 7742 after 5835
 #pragma name_counter 8234 after 6285
+#pragma name_counter 900325 after 6289
 #pragma name_counter 8238 after 6294
 #pragma name_counter 8557 after 6531
 #pragma name_counter 8658 after 6619
 #pragma name_counter 8862 after 6778
 #pragma name_counter 8917 after 6828
 #pragma name_counter 9002 after 6877
+#pragma name_counter 900330 after 6888
 #pragma name_counter 9013 after 6891
 #pragma name_counter 9178 after 7028
 #line 2

@@ -1,8 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\acces.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 985 after 35
 #pragma name_counter 1432 after 145
 #pragma name_counter 1594 after 275
+#pragma name_counter 900035 after 381
 #pragma name_counter 1700 after 390
 #pragma name_counter 1765 after 447
 #pragma name_counter 1851 after 524

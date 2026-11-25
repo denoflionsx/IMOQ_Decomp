@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 1326 after 367
 #pragma name_counter 1506 after 519
 #pragma name_counter 1566 after 570
@@ -48,6 +49,7 @@
 #pragma name_counter 7633 after 5109
 #pragma name_counter 7852 after 5249
 #pragma name_counter 8230 after 5567
+#pragma name_counter 900367 after 5680
 #pragma name_counter 8343 after 5768
 #line 2
 #include "source/effect2.h"

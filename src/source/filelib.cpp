@@ -1,11 +1,12 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\filelib.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
 #pragma name_counter 748
+#pragma name_counter 900000 after 37
 #pragma name_counter 785 after 41
 #pragma name_counter 958 after 149
 #pragma name_counter 1193 after 309
 #pragma name_counter 1215 after 324
-#pragma name_counter 1431 after 533
+#pragma name_counter 1431 after 527
 #line 2
 #include "cchalt.h"
 #include "libcdvd.h"

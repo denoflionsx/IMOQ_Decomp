@@ -1,6 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\loaddisp.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 980 after 32
+#pragma name_counter 900032 after 78
 #pragma name_counter 1026 after 207
 #pragma name_counter 1236 after 233
 #pragma name_counter 1296 after 289

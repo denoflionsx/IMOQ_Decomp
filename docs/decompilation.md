@@ -9280,10 +9280,14 @@ each game and engine unit begins with a block that states retail's numbers:
 source order: a function's literals are named when its body is compiled. Each
 number starts a run; the bare `#line 2` keeps the unit's line numbers. The blocks
 were generated from a build with `MWRECOMP_NAMES_TRACE=1` (each name's place and
-number) by mapping every linked `@N` and `name$N` to retail's at the same address:
-1,010 entries in 176 units, which name all 23,097 literals and 105 statics retail
-numbered with this compiler. The code does not change. A unit edited later keeps
-its block; if its names move, regenerate the block from a new trace.
+number) of a tree without the blocks, by mapping every linked `@N` and `name$N` to
+retail's at the same address: 1,281 entries in 177 units, which name all 23,097
+literals and 105 statics retail numbered with this compiler. Names that never reach
+the linked image (labels, temporaries, dropped literals) keep counting, except where
+that would repeat a number: two objects with one name stop MWCC with an internal
+error in `ELFgen.c`, so 271 entries move such names to numbers from 900000 up. The
+code does not change. When a unit's names move after an edit, strip the blocks,
+trace again and regenerate them.
 The symbol table follows the names: MWLD orders each input's locals by a name hash
 and the inputs in link order, so with the names and the input order of
 `configure.py`'s chains, 35,076 of 35,383 entries sit at their retail index.

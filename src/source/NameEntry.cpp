@@ -1,14 +1,18 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\NameEntry.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 962 after 28
 #pragma name_counter 985 after 50
 #pragma name_counter 1069 after 109
 #pragma name_counter 1272 after 310
+#pragma name_counter 900028 after 320
 #pragma name_counter 1282 after 340
 #pragma name_counter 1312 after 341
+#pragma name_counter 900048 after 418
 #pragma name_counter 1389 after 428
 #pragma name_counter 1581 after 619
 #pragma name_counter 1831 after 725
+#pragma name_counter 900058 after 1192
 #pragma name_counter 2298 after 1287
 #pragma name_counter 2374 after 1362
 #pragma name_counter 2645 after 1630

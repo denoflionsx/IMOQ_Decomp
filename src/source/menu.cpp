@@ -1,9 +1,12 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\menu.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 1053 after 343
+#pragma name_counter 900343 after 693
 #pragma name_counter 1403 after 893
 #pragma name_counter 3233 after 2513
 #pragma name_counter 3454 after 2670
+#pragma name_counter 900543 after 2939
 #pragma name_counter 3723 after 2941
 #pragma name_counter 4694 after 3779
 #pragma name_counter 4991 after 4067

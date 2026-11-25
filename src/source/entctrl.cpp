@@ -1,7 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\entctrl.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 1204 after 310
+#pragma name_counter 900310 after 319
 #pragma name_counter 1213 after 322
+#pragma name_counter 900313 after 725
 #pragma name_counter 1616 after 732
 #pragma name_counter 1781 after 885
 #pragma name_counter 2384 after 1404

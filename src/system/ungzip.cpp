@@ -1,7 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\ungzip.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 681 after 18
 #pragma name_counter 880 after 203
+#pragma name_counter 900018 after 858
 #pragma name_counter 1535 after 876
 #line 2
 // Adapted from gzip 1.2.4; inflate by Mark Adler (public domain).

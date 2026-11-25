@@ -1,6 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\bosseff.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 1030 after 175
+#pragma name_counter 900175 after 212
 #pragma name_counter 1067 after 226
 #pragma name_counter 1174 after 292
 #pragma name_counter 1514 after 493
@@ -30,6 +32,7 @@
 #pragma name_counter 4677 after 3090
 #pragma name_counter 4775 after 3174
 #pragma name_counter 4887 after 3267
+#pragma name_counter 900189 after 3335
 #pragma name_counter 4955 after 3341
 #pragma name_counter 5121 after 3407
 #pragma name_counter 5206 after 3487

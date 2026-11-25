@@ -1,9 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\sndlib.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 1993 after 819
 #pragma name_counter 2270 after 1051
 #pragma name_counter 2774 after 1511
 #pragma name_counter 2802 after 1528
+#pragma name_counter 900819 after 1715
 #pragma name_counter 2989 after 1718
 #pragma name_counter 3024 after 1743
 #pragma name_counter 3099 after 1816

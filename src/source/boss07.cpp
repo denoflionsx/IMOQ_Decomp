@@ -1,12 +1,15 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss07.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 1038 after 191
 #pragma name_counter 1076 after 223
 #pragma name_counter 1118 after 252
+#pragma name_counter 900191 after 312
 #pragma name_counter 1178 after 313
 #pragma name_counter 1201 after 328
 #pragma name_counter 1372 after 458
 #pragma name_counter 1502 after 564
+#pragma name_counter 900192 after 579
 #pragma name_counter 1517 after 580
 #pragma name_counter 1568 after 626
 #pragma name_counter 1795 after 803

@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mailer.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 962 after 28
 #pragma name_counter 985 after 50
 #pragma name_counter 1545 after 247
@@ -7,6 +8,7 @@
 #pragma name_counter 1733 after 397
 #pragma name_counter 2227 after 783
 #pragma name_counter 2252 after 807
+#pragma name_counter 900028 after 881
 #pragma name_counter 2326 after 898
 #pragma name_counter 2601 after 1170
 #line 2

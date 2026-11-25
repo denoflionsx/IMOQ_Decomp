@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dtmenu.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 984 after 43
 #pragma name_counter 1540 after 511
 #pragma name_counter 1719 after 652

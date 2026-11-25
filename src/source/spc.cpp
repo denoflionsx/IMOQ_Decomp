@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\spc.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 946 after 105
 #pragma name_counter 1002 after 106
 #pragma name_counter 1271 after 308
@@ -10,6 +11,7 @@
 #pragma name_counter 1796 after 702
 #pragma name_counter 1953 after 808
 #pragma name_counter 2190 after 1028
+#pragma name_counter 900105 after 1074
 #pragma name_counter 2236 after 1081
 #pragma name_counter 2498 after 1296
 #pragma name_counter 2540 after 1313

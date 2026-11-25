@@ -1,6 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\areabk0.cpp"
 // The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
 #pragma name_counter 803 after 12
+#pragma name_counter 900012 after 86
 #pragma name_counter 877 after 87
 #pragma name_counter 1232 after 312
 #pragma name_counter 1398 after 442
