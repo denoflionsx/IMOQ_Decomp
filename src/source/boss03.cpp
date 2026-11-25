@@ -2263,20 +2263,29 @@ void ccBoss03::OnThinkLeafCountDown()
     }
 }
 
+#line 3494
 void ccBoss03::OnThinkLeafGrow()
 {
+
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
+
+
+
+
+
     if (actCount == 1) {
         ccBoss03Leaf* leaf;
         int i;
-
         SetupLeafObjPtr();
+
+
         leaf = (ccBoss03Leaf*)slaveCtrl[0];
         for (i = 0; i < 12; i++) {
             leaf->Order(29);
             leaf++;
         }
+
 
         m_leafGrowSE = ccSeOn3DLoop(0xE6, pos);
     }
@@ -2285,21 +2294,22 @@ void ccBoss03::OnThinkLeafGrow()
         m_growInterval = 0;
     }
 
-    if (anmStatus) {
-        ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
-        int i;
 
+    if (anmStatus) {
+        ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0]; int i;
         for (i = 0; i < 12; i++) {
             leaf->Order(30);
             leaf++;
         }
 
         m_bDropping = 0;
-        if (m_leafGrowSE != -1) {
-            ccSeOffLoop(0xE6, m_leafGrowSE);
-        }
 
+
+
+        if (m_leafGrowSE != -1)
+            ccSeOffLoop(0xE6, m_leafGrowSE);
         m_leafGrowSE = -1;
+
         ChangeAction(0, 3, 4);
     }
 }

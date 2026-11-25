@@ -7593,6 +7593,15 @@ the nested effect-pointer/enabled tests, transparency store order, fade API
 and virtual exit guard. Native code and function attributes remain exact;
 only the compiler object's `.line` section changes.
 
+`ccBoss03::OnThinkLeafGrow` places its second block's `leaf` and `i`
+declarations on one row, preserving their order and scope, and leaves the
+single sound-stop call under an unbraced guard. Recorded gaps reproduce all
+twenty-five real rows at lines 3495–3542 and the complete retail line table
+byte for byte. Preserve both twelve-leaf loops, virtual orders 29/30, the
+post-incremented animation counter, interval/drop stores and sound-handle
+cleanup. Native code and function attributes remain exact; only the compiler
+object's `.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
