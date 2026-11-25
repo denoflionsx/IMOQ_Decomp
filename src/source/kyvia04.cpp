@@ -1,4 +1,13 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia04.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1032 after 165
+#pragma name_counter 1067 after 196
+#pragma name_counter 1138 after 244
+#pragma name_counter 2370 after 1163
+#pragma name_counter 2718 after 1486
+#pragma name_counter 2815 after 1567
+#pragma name_counter 2912 after 1644
+#line 2
 #include "libvu0.h"
 #include "source/areabk0.h"
 #include "source/boss.h"

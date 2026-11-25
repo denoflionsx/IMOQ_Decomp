@@ -1,4 +1,14 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss02.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1037 after 187
+#pragma name_counter 1132 after 265
+#pragma name_counter 1294 after 412
+#pragma name_counter 1569 after 625
+#pragma name_counter 1815 after 858
+#pragma name_counter 2020 after 1028
+#pragma name_counter 2547 after 1447
+#pragma name_counter 2702 after 1572
+#line 2
 #include "source/boss02.h"
 
 #include "source/bosscam.h"

@@ -1,4 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mcard.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 936 after 5
+#pragma name_counter 1142 after 194
+#pragma name_counter 1171 after 483
+#pragma name_counter 1468 after 484
+#line 2
 #include "source/mcard.h"
 
 #include "source/mother.h"

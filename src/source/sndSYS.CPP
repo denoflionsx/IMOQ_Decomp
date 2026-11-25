@@ -1,4 +1,13 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\sndSYS.CPP"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 996 after 22
+#pragma name_counter 1398 after 150
+#pragma name_counter 1449 after 199
+#pragma name_counter 1778 after 480
+#pragma name_counter 1943 after 603
+#pragma name_counter 2030 after 659
+#pragma name_counter 2243 after 850
+#line 2
 #include "eekernel.h"
 #include "libsdr.h"
 #include "modmsin.h"

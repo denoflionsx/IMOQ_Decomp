@@ -1,4 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmfood.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 897 after 116
+#line 2
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"

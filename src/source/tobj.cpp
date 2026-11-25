@@ -1,4 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\tobj.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 831 after 137
+#pragma name_counter 973 after 245
+#pragma name_counter 1046 after 306
+#pragma name_counter 1083 after 342
+#line 2
 #include "source/tobj.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"

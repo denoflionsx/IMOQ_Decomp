@@ -1,4 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmbox.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 963 after 167
+#pragma name_counter 1007 after 204
+#pragma name_counter 1204 after 371
+#line 2
 #include "libvu0.h"
 #include "string.h"
 #include "source/calc.h"

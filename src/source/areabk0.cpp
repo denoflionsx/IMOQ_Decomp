@@ -1,4 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\areabk0.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 803 after 12
+#pragma name_counter 877 after 87
+#pragma name_counter 1232 after 312
+#pragma name_counter 1398 after 442
+#pragma name_counter 1552 after 550
+#line 2
 #include "eetypes.h"
 #include "source/eventarea.h"
 #include "source/calc.h"

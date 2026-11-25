@@ -1,4 +1,15 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mother.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1014 after 22
+#pragma name_counter 1489 after 238
+#pragma name_counter 1784 after 499
+#pragma name_counter 1820 after 533
+#pragma name_counter 1861 after 560
+#pragma name_counter 1925 after 599
+#pragma name_counter 1985 after 638
+#pragma name_counter 2032 after 668
+#pragma name_counter 2410 after 984
+#line 2
 #include "source/namemsg.h"
 #include "source/calc.h"
 #include "source/dtmenu.h"

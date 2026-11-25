@@ -1,4 +1,15 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\menuwin.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1328 after 395
+#pragma name_counter 1332 after 411
+#pragma name_counter 1347 after 428
+#pragma name_counter 1380 after 467
+#pragma name_counter 1408 after 481
+#pragma name_counter 1664 after 710
+#pragma name_counter 1794 after 827
+#pragma name_counter 2094 after 1014
+#pragma name_counter 2275 after 1177
+#line 2
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
 #include "source/menuwin.h"

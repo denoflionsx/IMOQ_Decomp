@@ -768,7 +768,11 @@ def linker_input_order(layouts, objects):
     chains += [['build/src/source/LvUpPar.cpp.o', 'build/src/source/dfcomplete.cpp.o'],
                ['build/src/system/ungzip.cpp.o', 'build/src/system/ccInitDL.dsm.o', 'build/src/system/cdvd.cpp.o'],
                ['build/src/sdk/libsdr/sceSdRemoteInit.c.o', 'build/src/sdk/libsdr/_sce_sdr_gDMA0CB.c.o', 'build/src/sdk/libm/__ieee754_atan2.c.o'],
-               ['build/src/sdk/libgcc/__thenan_df.c.o', 'build/src/sdk/libgcc/dptoul.c.o', 'build/src/sdk/libcdvd/CB_DelayTh.c.o']]
+               ['build/src/sdk/libgcc/__thenan_df.c.o', 'build/src/sdk/libgcc/dptoul.c.o', 'build/src/sdk/libcdvd/CB_DelayTh.c.o'],
+               # The font microcode objects have only section symbols: four follow effect, two calc.
+               ['build/src/source/effect.cpp.o', 'build/asm/main/data/vu/kf14x16.s.o', 'build/asm/main/data/vu/kf20x20.s.o',
+                'build/asm/main/data/vu/kfa20x20.s.o', 'build/asm/main/data/vu/kfa14x16.s.o', 'build/src/source/calc.cpp.o',
+                'build/asm/main/data/vu/ef12x20.s.o', 'build/asm/main/data/vu/ef8x16.s.o']]
     predecessors = {path: set() for path in objects}
     for chain in chains:
         previous = {}

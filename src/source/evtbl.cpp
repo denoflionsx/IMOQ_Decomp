@@ -1,4 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\evtbl.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1014
+#line 2
 #include "source/event.h"
 
 // Event scripts and names by area set (M main, S sub) and server

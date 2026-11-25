@@ -1,4 +1,14 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1552 after 378
+#pragma name_counter 1861 after 568
+#pragma name_counter 3123 after 1291
+#pragma name_counter 5428 after 2653
+#pragma name_counter 5996 after 3037
+#pragma name_counter 6025 after 3052
+#pragma name_counter 6726 after 3416
+#pragma name_counter 6892 after 3506
+#line 2
 
 #include "system/libcc3d.h"
 #include "system/sysdl.h"

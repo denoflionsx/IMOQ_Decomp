@@ -1,4 +1,15 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\acces.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 985 after 35
+#pragma name_counter 1432 after 145
+#pragma name_counter 1594 after 275
+#pragma name_counter 1700 after 390
+#pragma name_counter 1765 after 447
+#pragma name_counter 1851 after 524
+#pragma name_counter 1934 after 589
+#pragma name_counter 1983 after 635
+#pragma name_counter 2049 after 686
+#line 2
 #include "source/acces.h"
 #include "source/namemsg.h"
 #include "msl_vector.h"

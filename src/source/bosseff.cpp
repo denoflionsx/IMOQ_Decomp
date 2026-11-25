@@ -1,4 +1,48 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\bosseff.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1030 after 175
+#pragma name_counter 1067 after 226
+#pragma name_counter 1174 after 292
+#pragma name_counter 1514 after 493
+#pragma name_counter 1596 after 570
+#pragma name_counter 1735 after 696
+#pragma name_counter 1796 after 751
+#pragma name_counter 1965 after 897
+#pragma name_counter 2076 after 980
+#pragma name_counter 2166 after 1057
+#pragma name_counter 2516 after 1347
+#pragma name_counter 2599 after 1424
+#pragma name_counter 2815 after 1615
+#pragma name_counter 2817 after 1616
+#pragma name_counter 3211 after 1974
+#pragma name_counter 3481 after 2164
+#pragma name_counter 3641 after 2309
+#pragma name_counter 3747 after 2365
+#pragma name_counter 3866 after 2422
+#pragma name_counter 4050 after 2569
+#pragma name_counter 4085 after 2603
+#pragma name_counter 4154 after 2660
+#pragma name_counter 4187 after 2680
+#pragma name_counter 4388 after 2865
+#pragma name_counter 4478 after 2910
+#pragma name_counter 4533 after 2964
+#pragma name_counter 4562 after 2990
+#pragma name_counter 4677 after 3090
+#pragma name_counter 4775 after 3174
+#pragma name_counter 4887 after 3267
+#pragma name_counter 4955 after 3341
+#pragma name_counter 5121 after 3407
+#pragma name_counter 5206 after 3487
+#pragma name_counter 5267 after 3542
+#pragma name_counter 5337 after 3602
+#pragma name_counter 5358 after 3616
+#pragma name_counter 5646 after 3830
+#pragma name_counter 5881 after 3953
+#pragma name_counter 5950 after 4003
+#pragma name_counter 6060 after 4091
+#pragma name_counter 6654 after 4618
+#pragma name_counter 6721 after 4683
+#line 2
 
 #include "math.h"
 #include "source/bosscam.h"

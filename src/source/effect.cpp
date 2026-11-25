@@ -1,4 +1,25 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1013 after 213
+#pragma name_counter 1130 after 319
+#pragma name_counter 1226 after 387
+#pragma name_counter 1383 after 505
+#pragma name_counter 1450 after 579
+#pragma name_counter 1616 after 689
+#pragma name_counter 1810 after 892
+#pragma name_counter 1881 after 962
+#pragma name_counter 2357 after 1436
+#pragma name_counter 2584 after 1670
+#pragma name_counter 3115 after 2090
+#pragma name_counter 3408 after 2358
+#pragma name_counter 3494 after 2420
+#pragma name_counter 3524 after 2448
+#pragma name_counter 3555 after 2476
+#pragma name_counter 3610 after 2516
+#pragma name_counter 3966 after 2775
+#pragma name_counter 6449 after 4648
+#pragma name_counter 6651 after 4834
+#line 2
 #include "source/effect.h"
 #include "cchalt.h"
 #include "libvu0.h"

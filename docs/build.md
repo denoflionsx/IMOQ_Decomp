@@ -53,7 +53,7 @@ extension build: the pinned exe with its additions merged in, and otherwise the
 original's code. Setup clones the recomp at `RECOMP_COMMIT` (you need access to
 that repository), builds it with clang and lld, and stamps the result. LLVM 23.1.5
 produced a working wrapper. One build with LLVM 14 exited before printing compiler
-help. Set `MWCCPS2_RECOMP` to build from an existing checkout. The build enables two
+help. Set `MWCCPS2_RECOMP` to build from an existing checkout. The build enables three
 (`RECOMP_ENVIRONMENT`):
 
 - `line_path`: the path in a file's first line, `#line 2 "<path>"`, is the file's
@@ -63,6 +63,8 @@ help. Set `MWCCPS2_RECOMP` to build from an existing checkout. The build enables
   in reused memory, which decides the order constant arguments are loaded in.
   Setup also sets `MWRECOMP_HASCALL=off`: such memory reads clear unless a pragma
   says otherwise.
+- `name_counter`: `#pragma name_counter N [after K]` states the number of a
+  private name (`@N`, `name$N`), counted from the pragma in the order names are taken.
 
 See [decompilation.md](decompilation.md#file-names-and-stale-memory).
 

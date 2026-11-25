@@ -1,4 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\cdvd.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 717 after 42
+#pragma name_counter 781 after 87
+#line 2
 #include "libcdvd.h"
 #include "sifrpc.h"
 #include "string.h"

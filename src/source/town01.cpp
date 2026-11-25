@@ -1,4 +1,14 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town01.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 937 after 99
+#pragma name_counter 1030 after 182
+#pragma name_counter 1303 after 435
+#pragma name_counter 1334 after 471
+#pragma name_counter 1332 after 472
+#pragma name_counter 1378 after 499
+#pragma name_counter 1560 after 679
+#pragma name_counter 1841 after 912
+#line 2
 #include "source/town01.h"
 
 #include "source/calc.h"

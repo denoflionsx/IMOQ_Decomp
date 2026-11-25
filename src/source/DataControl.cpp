@@ -1,4 +1,15 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\DataControl.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 962 after 5
+#pragma name_counter 985 after 27
+#pragma name_counter 1075 after 101
+#pragma name_counter 1114 after 137
+#pragma name_counter 1271 after 259
+#pragma name_counter 1424 after 399
+#pragma name_counter 1468 after 439
+#pragma name_counter 1492 after 462
+#pragma name_counter 1611 after 576
+#line 2
 #include "source/DataControl.h"
 #include "stdio.h"
 #include "string.h"

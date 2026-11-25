@@ -1,4 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmsymbol.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 991 after 224
+#pragma name_counter 1021 after 243
+#line 2
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"

@@ -1,4 +1,17 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\evmng.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1061 after 331
+#pragma name_counter 1106 after 352
+#pragma name_counter 1237 after 476
+#pragma name_counter 2148 after 1347
+#pragma name_counter 5293 after 4202
+#pragma name_counter 6117 after 4971
+#pragma name_counter 6230 after 5080
+#pragma name_counter 6283 after 5126
+#pragma name_counter 6765 after 5433
+#pragma name_counter 7202 after 5820
+#pragma name_counter 7307 after 5896
+#line 2
 #include "source/evmng.h"
 #include "cchalt.h"
 #include "source/common.h"

@@ -1,4 +1,14 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\sndlib.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1993 after 819
+#pragma name_counter 2270 after 1051
+#pragma name_counter 2774 after 1511
+#pragma name_counter 2802 after 1528
+#pragma name_counter 2989 after 1718
+#pragma name_counter 3024 after 1743
+#pragma name_counter 3099 after 1816
+#pragma name_counter 3522 after 2236
+#line 2
 #include "source/sndlib.h"
 #include "source/evWav1.h"
 #include "source/evWav2.h"

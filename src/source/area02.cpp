@@ -1,4 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area02.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 835 after 12
+#pragma name_counter 966 after 108
+#pragma name_counter 1244 after 264
+#pragma name_counter 1364 after 365
+#line 2
 #include "eetypes.h"
 #include "source/camera.h"
 #include "source/event.h"

@@ -1,4 +1,12 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1022 after 144
+#pragma name_counter 1318 after 340
+#pragma name_counter 1577 after 559
+#pragma name_counter 1740 after 699
+#pragma name_counter 2063 after 975
+#pragma name_counter 2096 after 1002
+#line 2
 #include "source/boss.h"
 
 #include "libvu0.h"

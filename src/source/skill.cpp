@@ -1,4 +1,16 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\skill.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1039 after 207
+#pragma name_counter 1168 after 311
+#pragma name_counter 1384 after 479
+#pragma name_counter 1752 after 772
+#pragma name_counter 1862 after 797
+#pragma name_counter 1973 after 900
+#pragma name_counter 3161 after 1872
+#pragma name_counter 3328 after 1987
+#pragma name_counter 3501 after 2136
+#pragma name_counter 3876 after 2466
+#line 2
 #include "source/skill.h"
 
 #include "source/skillparam.h"

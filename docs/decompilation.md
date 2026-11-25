@@ -9259,6 +9259,35 @@ build and reducing to the ones the unit's object needs (310 lists in 75 files).
 found, and under it padding and neutral spellings steer the byte again. No unit
 uses them.
 
+**`#pragma name_counter`** states the numbers of the compiler's private names. MWCC
+names literals, aggregate images, labels and temporaries `@N`, and function-local
+statics `name$N`, from one counter per file, and every unnamed type, in-class
+destructor, inline body and compiled function moves it. Our headers create far
+fewer names than the original ones: every pure table unit started at `@314`, retail's
+at `@663` (`spcchat`) to `@1019` (`mailtbl`), and inside units the difference
+changed 799 times. Those numbers are the only record of the missing content, so
+each game and engine unit begins with a block that states retail's numbers:
+
+```cpp
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\menuwin.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1328 after 395
+#pragma name_counter 1332 after 411
+#line 2
+```
+
+`after K` counts names from the pragma in the order the compiler takes them, not
+source order: a function's literals are named when its body is compiled. Each
+number starts a run; the bare `#line 2` keeps the unit's line numbers. The blocks
+were generated from a build with `MWRECOMP_NAMES_TRACE=1` (each name's place and
+number) by mapping every linked `@N` and `name$N` to retail's at the same address:
+1,010 entries in 176 units, which name all 23,097 literals and 105 statics retail
+numbered with this compiler. The code does not change. A unit edited later keeps
+its block; if its names move, regenerate the block from a new trace.
+The symbol table follows the names: MWLD orders each input's locals by a name hash
+and the inputs in link order, so with the names and the input order of
+`configure.py`'s chains, 35,076 of 35,383 entries sit at their retail index.
+
 A name for a constant argument does not record anything retail had: `boss05` and
 `kyviaGomora` passed `sSlowdownRate`, and `boss04` named the screen size, where
 lists now stand ahead of the literals.

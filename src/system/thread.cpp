@@ -1,4 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\thread.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 663
+#line 2
 #include "eekernel.h"
 #include "string.h"
 #include "system/system.h"

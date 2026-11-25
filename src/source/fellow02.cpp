@@ -1,4 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow02.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 766 after 85
+#pragma name_counter 798 after 115
+#line 2
 #include "source/fellow.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"

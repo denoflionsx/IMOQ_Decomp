@@ -1,4 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\merchan.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 965 after 120
+#pragma name_counter 1084 after 194
+#pragma name_counter 1182 after 269
+#line 2
 #include "source/merchan.h"
 
 #include "source/calc.h"

@@ -1,4 +1,20 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\pgbreed.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 968 after 113
+#pragma name_counter 1016 after 159
+#pragma name_counter 1041 after 183
+#pragma name_counter 1072 after 212
+#pragma name_counter 1327 after 431
+#pragma name_counter 1434 after 530
+#pragma name_counter 1783 after 876
+#pragma name_counter 1899 after 967
+#pragma name_counter 2011 after 1069
+#pragma name_counter 2143 after 1145
+#pragma name_counter 2321 after 1271
+#pragma name_counter 2348 after 1294
+#pragma name_counter 2417 after 1345
+#pragma name_counter 2472 after 1391
+#line 2
 #include "math.h"
 #include "stdlib.h"
 #include "source/calc.h"

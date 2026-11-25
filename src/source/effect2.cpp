@@ -1,4 +1,55 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1326 after 367
+#pragma name_counter 1506 after 519
+#pragma name_counter 1566 after 570
+#pragma name_counter 1665 after 646
+#pragma name_counter 1732 after 701
+#pragma name_counter 2498 after 1298
+#pragma name_counter 2703 after 1462
+#pragma name_counter 3197 after 1875
+#pragma name_counter 3289 after 1954
+#pragma name_counter 3472 after 2071
+#pragma name_counter 3524 after 2117
+#pragma name_counter 3643 after 2207
+#pragma name_counter 3811 after 2348
+#pragma name_counter 3928 after 2441
+#pragma name_counter 4191 after 2660
+#pragma name_counter 4381 after 2835
+#pragma name_counter 4522 after 2949
+#pragma name_counter 4670 after 3069
+#pragma name_counter 4839 after 3226
+#pragma name_counter 5107 after 3442
+#pragma name_counter 5172 after 3486
+#pragma name_counter 5323 after 3588
+#pragma name_counter 5409 after 3653
+#pragma name_counter 5487 after 3701
+#pragma name_counter 5565 after 3751
+#pragma name_counter 5600 after 3783
+#pragma name_counter 5715 after 3860
+#pragma name_counter 5745 after 3882
+#pragma name_counter 5857 after 3960
+#pragma name_counter 5925 after 4011
+#pragma name_counter 5975 after 4054
+#pragma name_counter 6169 after 4183
+#pragma name_counter 6385 after 4330
+#pragma name_counter 6408 after 4350
+#pragma name_counter 6519 after 4432
+#pragma name_counter 6628 after 4516
+#pragma name_counter 6727 after 4582
+#pragma name_counter 6758 after 4609
+#pragma name_counter 6827 after 4658
+#pragma name_counter 6873 after 4700
+#pragma name_counter 6924 after 4732
+#pragma name_counter 7077 after 4865
+#pragma name_counter 7533 after 5018
+#pragma name_counter 7559 after 5042
+#pragma name_counter 7602 after 5079
+#pragma name_counter 7633 after 5109
+#pragma name_counter 7852 after 5249
+#pragma name_counter 8230 after 5567
+#pragma name_counter 8343 after 5768
+#line 2
 #include "source/effect2.h"
 
 #include "source/particle.h"

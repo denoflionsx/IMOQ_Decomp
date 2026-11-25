@@ -1,4 +1,19 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 986 after 26
+#pragma name_counter 1320 after 348
+#pragma name_counter 1727 after 724
+#pragma name_counter 1925 after 926
+#pragma name_counter 2369 after 1341
+#pragma name_counter 2566 after 1486
+#pragma name_counter 2679 after 1597
+#pragma name_counter 3174 after 2068
+#pragma name_counter 3299 after 2136
+#pragma name_counter 3512 after 2320
+#pragma name_counter 4103 after 2892
+#pragma name_counter 4154 after 2939
+#pragma name_counter 4396 after 3152
+#line 2
 #include "source/world_man.h"
 
 #include "source/eventarea.h"

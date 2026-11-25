@@ -1,4 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\camera.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 988 after 158
+#line 2
 #include "source/camera.h"
 #include "libvu0.h"
 #include "math.h"

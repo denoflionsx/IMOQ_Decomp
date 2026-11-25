@@ -1,4 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\useitem.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 981 after 158
+#pragma name_counter 1551 after 638
+#line 2
 #include "string.h"
 #include "source/personal.h"
 #include "source/boss.h"

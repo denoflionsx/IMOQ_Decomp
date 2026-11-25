@@ -1,4 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\ccnavi.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 741 after 24
+#pragma name_counter 774 after 43
+#line 2
 #include "cchalt.h"
 #include "math.h"
 #include "stdio.h"

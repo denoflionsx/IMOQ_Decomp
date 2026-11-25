@@ -1,4 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\BreakMirror.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1037 after 64
+#pragma name_counter 1124 after 149
+#line 2
 #include "math.h"
 #include "stdlib.h"
 #include "source/BreakMirror.h"

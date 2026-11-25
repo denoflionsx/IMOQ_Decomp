@@ -1,4 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 985 after 22
+#pragma name_counter 1556 after 228
+#pragma name_counter 1786 after 434
+#pragma name_counter 1844 after 488
+#pragma name_counter 2002 after 635
+#line 2
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"

@@ -1,4 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyS.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 966 after 8
+#pragma name_counter 1035 after 120
+#pragma name_counter 1079 after 165
+#line 2
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "system/libccs2.h"

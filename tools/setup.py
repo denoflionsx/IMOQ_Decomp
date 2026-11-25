@@ -84,10 +84,10 @@ MW_ASSEMBLER = str(Path(MWCC_TOOLCHAINS['3.0.1']['compiler']).with_name('asm_r59
 MW_ASSEMBLER_HASH = '0553857c9391ba6f550c846869d1b7491c5c13c72e12812d75d59fe54d4316fb'
 # The extensions: debug records take file names from `#line`; `#pragma stale_hascall` is obeyed.
 RECOMP_URL = 'https://github.com/denoflionsx/mwccps2-recomp.git'
-RECOMP_COMMIT = 'ec7042c4bdc5d481eb6f1e1e2c95e2c08e5102cf'
+RECOMP_COMMIT = '59ab403e3bb18fcb63f47d577abcb7e068e66cb7'
 RECOMP_ROOT = 'tools/toolchain/mwccps2-recomp'
 # Stale hascall bytes read as clear unless a `#pragma stale_hascall` says otherwise.
-RECOMP_ENVIRONMENT = 'MWRECOMP_EXT=line_path,stale_hascall\nMWRECOMP_HASCALL=off\n'
+RECOMP_ENVIRONMENT = 'MWRECOMP_EXT=line_path,stale_hascall,name_counter\nMWRECOMP_HASCALL=off\n'
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
 LINKER_HASH = '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737'

@@ -1,4 +1,14 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\sdmng.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 998 after 5
+#pragma name_counter 1060 after 66
+#pragma name_counter 1816 after 783
+#pragma name_counter 1894 after 853
+#pragma name_counter 2736 after 1500
+#pragma name_counter 3218 after 1969
+#pragma name_counter 3478 after 2214
+#pragma name_counter 3679 after 2390
+#line 2
 #include "source/sdmng.h"
 #include "source/ccSaveData.h"
 #include "source/gamectrl.h"

@@ -1,4 +1,25 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\strdemo.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1876 after 390
+#pragma name_counter 2153 after 442
+#pragma name_counter 2448 after 691
+#pragma name_counter 2730 after 940
+#pragma name_counter 3383 after 1526
+#pragma name_counter 3874 after 1732
+#pragma name_counter 4159 after 1974
+#pragma name_counter 4176 after 1989
+#pragma name_counter 4704 after 2454
+#pragma name_counter 4953 after 2671
+#pragma name_counter 5614 after 3251
+#pragma name_counter 5820 after 3406
+#pragma name_counter 6704 after 4144
+#pragma name_counter 6738 after 4172
+#pragma name_counter 7164 after 4545
+#pragma name_counter 7632 after 4945
+#pragma name_counter 8680 after 5856
+#pragma name_counter 8926 after 6067
+#pragma name_counter 10113 after 6324
+#line 2
 #include "source/boss.h"
 #include "source/effect.h"
 #include "source/menuwin.h"

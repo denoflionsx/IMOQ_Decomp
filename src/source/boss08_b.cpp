@@ -1,4 +1,14 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08_b.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1033 after 152
+#pragma name_counter 1026 after 156
+#pragma name_counter 1051 after 163
+#pragma name_counter 1184 after 271
+#pragma name_counter 1471 after 509
+#pragma name_counter 1858 after 816
+#pragma name_counter 2101 after 986
+#pragma name_counter 2319 after 1157
+#line 2
 #include "source/eventarea.h"
 #include "source/boss.h"
 #include "source/bosscam.h"

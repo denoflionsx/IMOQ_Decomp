@@ -1,4 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaGomora.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1030 after 128
+#pragma name_counter 1141 after 207
+#pragma name_counter 1429 after 458
+#pragma name_counter 1635 after 636
+#line 2
 #include "source/kyviaGomora.h"
 #include "source/kyviaCore.h"
 #include "source/calc.h"

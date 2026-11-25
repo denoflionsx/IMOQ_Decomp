@@ -1,4 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\stream.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1047 after 48
+#pragma name_counter 1078 after 54
+#pragma name_counter 1079 after 64
+#pragma name_counter 1578 after 479
+#pragma name_counter 1595 after 494
+#line 2
 #include "source/stream.h"
 #include "cchalt.h"
 #include "string.h"

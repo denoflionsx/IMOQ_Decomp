@@ -1,4 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dfcomplete.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 959 after 63
+#pragma name_counter 1066 after 157
+#line 2
 #include "source/dfcomplete.h"
 #include "source/menu.h"
 #include "source/mother.h"

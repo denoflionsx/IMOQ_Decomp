@@ -1,4 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enesub.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 864 after 127
+#pragma name_counter 1847 after 932
+#pragma name_counter 2553 after 1516
+#pragma name_counter 2652 after 1613
+#line 2
 #include "source/enesub.h"
 #include "libdma.h"
 #include "math.h"

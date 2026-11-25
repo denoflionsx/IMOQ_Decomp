@@ -1,4 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\snow.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 953 after 213
+#pragma name_counter 1142 after 376
+#pragma name_counter 1333 after 550
+#pragma name_counter 1379 after 597
+#pragma name_counter 1414 after 631
+#line 2
 #include "source/snow.h"
 
 #include "source/calc.h"

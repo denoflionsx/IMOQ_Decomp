@@ -1,4 +1,39 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\world.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 969 after 97
+#pragma name_counter 1059 after 185
+#pragma name_counter 1155 after 279
+#pragma name_counter 1251 after 373
+#pragma name_counter 1349 after 469
+#pragma name_counter 1386 after 504
+#pragma name_counter 1518 after 634
+#pragma name_counter 1756 after 870
+#pragma name_counter 1806 after 918
+#pragma name_counter 2068 after 1178
+#pragma name_counter 2241 after 1348
+#pragma name_counter 2619 after 1654
+#pragma name_counter 2683 after 1707
+#pragma name_counter 2774 after 1788
+#pragma name_counter 3072 after 2056
+#pragma name_counter 3476 after 2392
+#pragma name_counter 3488 after 2411
+#pragma name_counter 4114 after 2887
+#pragma name_counter 4173 after 2968
+#pragma name_counter 4499 after 3240
+#pragma name_counter 4519 after 3268
+#pragma name_counter 4727 after 3447
+#pragma name_counter 4829 after 3548
+#pragma name_counter 4930 after 3643
+#pragma name_counter 4968 after 3689
+#pragma name_counter 5134 after 3821
+#pragma name_counter 5158 after 3844
+#pragma name_counter 5327 after 3999
+#pragma name_counter 5460 after 4121
+#pragma name_counter 5612 after 4252
+#pragma name_counter 5639 after 4269
+#pragma name_counter 5810 after 4390
+#pragma name_counter 5941 after 4512
+#line 2
 #include "source/calc.h"
 #include "source/entctrl.h"
 #include "source/field.h"

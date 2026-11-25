@@ -67,7 +67,6 @@ static int _icmd_bind = -1;
 static int _sf_bind = -1;
 static int _scmd_dr_bind = -1;
 static int _scmd_bind = -1;
-static int _it_bind = -1;
 
 extern volatile int sceCdCbfunc_num;
 extern volatile int sceCdCbfunc_number;
@@ -534,6 +533,8 @@ int _sceCd_scmd_prechk(int cmd)
 
     return 1;
 }
+
+static int _it_bind = -1;
 
 int sceCdInit(int mode)
 {

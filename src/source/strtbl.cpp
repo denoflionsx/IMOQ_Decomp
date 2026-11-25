@@ -1,4 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\strtbl.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 736
+#pragma name_counter 877 after 140
+#pragma name_counter 942 after 204
+#line 2
 #include "source/strtbl.h"
 
 #include "source/strtbl_files.inc"

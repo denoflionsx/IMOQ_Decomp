@@ -1,4 +1,17 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\audio.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 978 after 16
+#pragma name_counter 985 after 22
+#pragma name_counter 1498 after 200
+#pragma name_counter 1556 after 248
+#pragma name_counter 1837 after 447
+#pragma name_counter 1961 after 542
+#pragma name_counter 2030 after 613
+#pragma name_counter 2132 after 698
+#pragma name_counter 2370 after 887
+#pragma name_counter 2413 after 926
+#pragma name_counter 2518 after 1022
+#line 2
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"

@@ -1,4 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mpeg.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1010 after 24
+#pragma name_counter 1105 after 117
+#pragma name_counter 1190 after 153
+#pragma name_counter 1412 after 358
+#pragma name_counter 1880 after 745
+#line 2
 #include "source/ccSaveData.h"
 #include "source/sndlib.h"
 

@@ -1,4 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmcircle.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1094 after 260
+#pragma name_counter 1229 after 281
+#pragma name_counter 1399 after 408
+#line 2
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"

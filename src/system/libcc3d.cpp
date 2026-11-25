@@ -1,4 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libcc3d.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1034 after 335
+#pragma name_counter 2039 after 753
+#pragma name_counter 3922 after 2011
+#pragma name_counter 5149 after 2772
+#pragma name_counter 6556 after 4030
+#line 2
 #define LIBCC3D_IMPL
 
 #include "cchalt.h"

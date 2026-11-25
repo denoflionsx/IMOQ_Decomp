@@ -1,4 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\calc.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 752 after 87
+#line 2
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"

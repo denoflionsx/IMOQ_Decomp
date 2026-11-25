@@ -1,4 +1,58 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\menu.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1053 after 343
+#pragma name_counter 1403 after 893
+#pragma name_counter 3233 after 2513
+#pragma name_counter 3454 after 2670
+#pragma name_counter 3723 after 2941
+#pragma name_counter 4694 after 3779
+#pragma name_counter 4991 after 4067
+#pragma name_counter 5229 after 4292
+#pragma name_counter 6287 after 5257
+#pragma name_counter 7961 after 6708
+#pragma name_counter 9330 after 7775
+#pragma name_counter 9662 after 8072
+#pragma name_counter 9903 after 8292
+#pragma name_counter 10227 after 8607
+#pragma name_counter 10455 after 8815
+#pragma name_counter 10477 after 8835
+#pragma name_counter 11300 after 9570
+#pragma name_counter 11701 after 9919
+#pragma name_counter 11714 after 9930
+#pragma name_counter 12317 after 10499
+#pragma name_counter 13687 after 11677
+#pragma name_counter 13738 after 11714
+#pragma name_counter 13904 after 11865
+#pragma name_counter 14109 after 12044
+#pragma name_counter 14325 after 12223
+#pragma name_counter 14442 after 12321
+#pragma name_counter 14872 after 12710
+#pragma name_counter 15433 after 13187
+#pragma name_counter 15656 after 13390
+#pragma name_counter 16180 after 13882
+#pragma name_counter 18294 after 15761
+#pragma name_counter 18608 after 16035
+#pragma name_counter 19316 after 16670
+#pragma name_counter 19489 after 16830
+#pragma name_counter 19735 after 17063
+#pragma name_counter 20392 after 17674
+#pragma name_counter 20704 after 17968
+#pragma name_counter 21514 after 18729
+#pragma name_counter 21684 after 18882
+#pragma name_counter 21792 after 18971
+#pragma name_counter 21960 after 19120
+#pragma name_counter 22152 after 19276
+#pragma name_counter 22201 after 19319
+#pragma name_counter 22353 after 19461
+#pragma name_counter 22587 after 19626
+#pragma name_counter 22800 after 19834
+#pragma name_counter 22816 after 19848
+#pragma name_counter 23124 after 20124
+#pragma name_counter 23455 after 20436
+#pragma name_counter 23783 after 20731
+#pragma name_counter 23855 after 20795
+#pragma name_counter 23995 after 20918
+#line 2
 #include "source/menu.h"
 #include "source/dtmenu.h"
 #include "source/menuwin.h"

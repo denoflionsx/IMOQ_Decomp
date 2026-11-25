@@ -1,4 +1,16 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town02.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 937 after 106
+#pragma name_counter 988 after 160
+#pragma name_counter 1300 after 439
+#pragma name_counter 1340 after 490
+#pragma name_counter 1346 after 494
+#pragma name_counter 1344 after 495
+#pragma name_counter 1347 after 497
+#pragma name_counter 1420 after 542
+#pragma name_counter 1488 after 601
+#pragma name_counter 1777 after 838
+#line 2
 #include "source/town02.h"
 
 #include "source/camera.h"

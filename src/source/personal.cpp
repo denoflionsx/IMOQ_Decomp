@@ -1,4 +1,33 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\personal.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 936 after 153
+#pragma name_counter 944 after 160
+#pragma name_counter 1390 after 605
+#pragma name_counter 1751 after 905
+#pragma name_counter 2137 after 1206
+#pragma name_counter 2783 after 1582
+#pragma name_counter 3726 after 2386
+#pragma name_counter 4686 after 2887
+#pragma name_counter 4887 after 3043
+#pragma name_counter 4959 after 3057
+#pragma name_counter 5071 after 3158
+#pragma name_counter 5147 after 3225
+#pragma name_counter 5218 after 3292
+#pragma name_counter 5265 after 3333
+#pragma name_counter 5308 after 3370
+#pragma name_counter 5351 after 3407
+#pragma name_counter 5511 after 3545
+#pragma name_counter 6018 after 3755
+#pragma name_counter 6418 after 4072
+#pragma name_counter 6918 after 4435
+#pragma name_counter 8603 after 5604
+#pragma name_counter 9210 after 6060
+#pragma name_counter 10088 after 6707
+#pragma name_counter 10222 after 6827
+#pragma name_counter 10571 after 7130
+#pragma name_counter 10799 after 7332
+#pragma name_counter 11285 after 7767
+#line 2
 #include "source/personal.h"
 
 #include "source/evmng.h"

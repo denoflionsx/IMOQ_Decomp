@@ -1,4 +1,12 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\common.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 997 after 194
+#pragma name_counter 1087 after 271
+#pragma name_counter 1429 after 598
+#pragma name_counter 2869 after 1845
+#pragma name_counter 2945 after 1901
+#pragma name_counter 2975 after 1919
+#line 2
 
 #include "stdlib.h"
 #include "math.h"

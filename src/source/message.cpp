@@ -1,4 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\message.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 1322 after 383
+#line 2
 #include "libvu0.h"
 #include "string.h"
 #include "source/ccSaveData.h"
