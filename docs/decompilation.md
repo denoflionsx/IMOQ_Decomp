@@ -9538,8 +9538,13 @@ class's `SetFadeOut` member, because retail starts a row at the speed store (+0x
 `ccBoss03Leaf::OnThinkCountDown` starts the boss's explosion through the file-local
 `StartBossExplosion` inline (the name is ours), because retail gives the whole block one
 row at its action test (+0x390, none from +0x3b8 through +0x470). The explode-alpha clamp
-is a two-line single-statement `if`/`else if` (no row at +0x324). All 52 retail row
-addresses match.
+is a two-line single-statement `if`/`else if` (no row at +0x324). Join the
+blink fallback `else` to its preceding brace and leave the base-alpha clamp
+under an unbraced two-line guard. Recorded gaps reproduce all fifty-one real
+rows at lines 4592–4702 and the complete retail line table byte for byte.
+Preserve local declarations, blink/fade arithmetic, explosion helper, signed
+font-counter conversion and marker APIs. All 75 compiler-only functions and
+function attributes remain exact; only the raw `.line` section changes.
 `LENSFLARE::Draw` combines the flag and camera-angle early-return guards,
 preserving short-circuit evaluation. All 43 retail row addresses match; native
 bytes, relocations and symbol attributes remain unchanged. The compiler renumbers
