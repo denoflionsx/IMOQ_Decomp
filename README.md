@@ -205,8 +205,9 @@ exactly. All 29 native functions remain exact.
 
 All 55 native `sndlib.cpp` functions and their function attributes remain exact.
 Its `ccSeSetParamPC` now reproduces all twelve retained source rows; seven rows
-inside the note-selection helper remain missing. Fifty-two of the unit's 55
-owned line tables are byte-exact.
+inside the note-selection helper remain missing. `calcVel` reproduces all fourteen
+retained rows and has no extra rows; its attenuation subtraction row remains missing.
+Fifty-two of the unit's 55 owned line tables are byte-exact.
 
 All row addresses agree in 4,194 of 4,397 line tables. Of those, 4,183 also
 reproduce every column and the spacing between source lines, and 4,179 match
@@ -215,7 +216,7 @@ their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. Statements that share a retail row share a line, and
 conditions and chained assignments that span several retail rows are written as
 nested `if` blocks and separate assignments. Four tables differ only in their absolute source lines, and eleven more in
-line spacing. The other 203 lack 1,036 retail rows and have 67 extra rows.
+line spacing. The other 203 lack 1,036 retail rows and have 63 extra rows.
 `boss08_b.cpp` reproduces all 38 retail line tables byte for byte, with every
 associated function attribute matching.
 `boss02.cpp` likewise reproduces all 54 owned retail line tables byte for byte,

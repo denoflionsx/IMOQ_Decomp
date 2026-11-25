@@ -15075,6 +15075,13 @@ that function but prevents its required expansion in `ccSeSetParamInu`.
 disassembly-only overlay declarations retain its retail name, along with
 the sound-effect, BGM and character-voice tables used by this unit.
 
+`calcVel` reproduces its fourteen retained source rows at lines 642–672,
+including short guards, without the four extra rows from their expanded forms.
+The attenuation subtraction at offset `0xac`, source line 663, remains absent.
+Assigning the attenuation range to `decay` before subtracting `dist` restores
+that row but changes a floating-point register and its debug attribute; the
+matching expression and retail local attributes remain intact.
+
 Event voice tables use the volume's event-number origin, such as
 `evVoiceDataVol2M[evNum - 100]`. Retail address folding can make the disassembly
 label the adjusted table base as an unrelated nearby object. Recover the

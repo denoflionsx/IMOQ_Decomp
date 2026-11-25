@@ -495,7 +495,7 @@ int ccSeOn3DLoop(int code, float* pos)
     return id;
 }
 
-#line 674
+#line 641
 static int calcVel(float* pos, SETBL* se)
 {
     sceVu0FVECTOR cpos;
@@ -504,33 +504,27 @@ static int calcVel(float* pos, SETBL* se)
     float y;
     float z;
     int velocity;
-    float per;
-    float decay;
-
-    if ((spointer)activeCamPtr <= 0) {
-        return 127;
-    }
+    float per; float decay;
+    if ((spointer)activeCamPtr <= 0) return 127;
 
     sceVu0CopyVector(cpos, activeCamPtr->pos);
+
     x = pos[0] - cpos[0];
     y = pos[1] - cpos[1];
     z = pos[2] - cpos[2];
     dist = sqrtf(x * x + y * y + z * z);
+
+
+
+
     dist = 5500.0f * se->decay / 256.0f - dist;
     decay = dist;
-    if (decay < 0.0f) {
-        decay = 0.0f;
-    }
+    if (decay < 0.0f) decay = 0.0f;
 
     per = decay / 10.0f;
     velocity = se->velocity * per / 100.0f;
-    if (velocity <= 0) {
-        return -1;
-    }
-
-    if (velocity > 127) {
-        velocity = 127;
-    }
+    if (velocity <= 0) return -1;
+    if (velocity > 127) velocity = 127;
 
     return velocity;
 }
