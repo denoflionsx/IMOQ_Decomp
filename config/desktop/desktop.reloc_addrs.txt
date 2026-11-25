@@ -1,2 +1,6 @@
+// Packed values in data that read as addresses in evtbl and evmsg.
+rom:0x3F4C4 reloc:MIPS_NONE symbol:none
+rom:0x5FEDC reloc:MIPS_NONE symbol:none
+rom:0x64B7C reloc:MIPS_NONE symbol:none
 // Shift-JIS string bytes that read as an address in savedata.
 rom:0x5A2CC reloc:MIPS_NONE symbol:none
