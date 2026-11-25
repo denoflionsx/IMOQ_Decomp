@@ -39,6 +39,13 @@ static inline float BottomRowY(float hi, int y)
     return hi - 8.0f + y;
 }
 
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
+
+#line 31
 int MailList_control::MainMailer()
 {
     int replyflg;
@@ -194,6 +201,9 @@ MailList_control::MailList_control()
     PhotName[24] = "CMP_xddphot25";
     PhotName[25] = "CMP_xddphot26";
     PhotName[26] = "CMP_xddphot27";
+    PhotName[27] = "CMP_xddphot28";
+    PhotName[28] = "CMP_xddphot29";
+    PhotName[29] = "CMP_xddphot30";
 }
 
 MailList_control::~MailList_control()
@@ -224,12 +234,13 @@ MailList_control::~MailList_control()
         delete[] kMail;
     }
 
-    if (ResSentence) {
-        delete[] ResSentence;
-    }
-    if (ResSen) {
-        delete[] ResSen;
-    }
+
+    if (reskanji) { delete[] reskanji; }
+    if (sentence) { delete[] sentence; }
+    if (kMail) { delete[] kMail; }
+
+    if (ResSentence) { delete[] ResSentence; ResSentence = 0; }
+    if (ResSen) { delete[] ResSen; ResSen = 0; }
 
     TempResDataDel();
 
@@ -240,7 +251,8 @@ MailList_control::~MailList_control()
     delete resmask;
 }
 
-#pragma stale_hascall(1, 1)
+#pragma stale_hascall(0, 1)
+#line 260
 void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
 {
     mask = mask1;
@@ -465,7 +477,9 @@ int MailList_control::AddMailList()
 
     parodyFlag = saveData->parodyFlag;
 
-    for (no = 0; no < 326; no++) {
+
+    for (no = 0; no < 375; no++) {
+
         mn = saveData->GetMailOrder(no);
 
         if (mn < 0) {
@@ -825,8 +839,10 @@ void MailList_control::ReplyMail(ccMailData* mail)
 
         SetMailData(mail);
         alpha = 0;
+        if (ResSentence) { delete[] ResSentence; ResSentence = 0; }
+        if (ResSen) { delete[] ResSen; ResSen = 0; }
+        PreResMode = 16;
 
-#pragma stale_hascall(1)
         SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
 
     case 6:
