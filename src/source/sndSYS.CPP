@@ -182,8 +182,8 @@ ccSound::ccSound()
     moviePlayerFlag = 0;
     staffRollFlag = 0;
     voiceCmdBuf[0] = voiceCmdBuf[1] = -1;
-    fileLoadFlag = 0;
-    fadeSetFlag = 0;
+    wordsOffFlag = 0;
+    pgBgmFlag = 0;
 }
 
 static inline void SetOutputMode(ccSound* s, int m)
@@ -812,7 +812,7 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
-        ccSnd->fadeSetFlag = 0;
+        ccSnd->pgBgmFlag = 0;
         break;
     case 1:
         sqData = sqDataDesktop;
