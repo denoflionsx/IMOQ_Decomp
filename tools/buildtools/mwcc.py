@@ -36,6 +36,7 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('flags', nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    args.source = args.source.resolve().relative_to(Path.cwd())
     profile = next((p for p in MWCC_TOOLCHAINS.values() if args.compiler in (p['compiler'], p.get('recomp'), p.get('patched'))), None)
     if profile is None or not compiler_matches(Path(args.compiler), profile):
         parser.exit(1, 'MWCC checksum mismatch; run tools/setup.py\n')

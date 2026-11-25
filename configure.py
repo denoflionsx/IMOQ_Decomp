@@ -12,8 +12,14 @@ from functools import cache
 from pathlib import Path
 
 import ninja_syntax
-from tools.buildtools.elf_patcher import CROSS, read_elf
-from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS, compiler_path
+from rabbitizer import TrinaryValue
+import spimdisasm
+from splat.scripts import split
+from splat.util import symbols
+from tools.buildtools.elf_patcher import CROSS, read_elf, read_symbol_names, restore_names, symbols as elf_symbols
+from tools.buildtools.mwcc import source_lines
+from tools.buildtools.gcc_support import SECTIONS as GCC_SECTIONS, PREFIX as GCC_PREFIX
+from tools.setup import compiler_path, GCC_SUPPORT_LIBRARY, DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS
 
 TARGETS = {
     'main': 'SLUS_205.63', 'gcmn': 'GCMN.PRG', 'demo': 'DEMO.PRG',
@@ -148,11 +154,329 @@ def current_gcc_flags(unit, source, settings):
     return [flag for flag in shlex.split(settings.get('flags', '')) if flag.startswith('-D')]
 
 
-def modern_layout(layout, by_target):
-    shared = [f'{name} = 0x{value:X};' for name, value in sorted(layout['symbols'].items())]
-    text = '.text .text.*'
-    data = '.rodata .rodata.* .data .data.* .sdata .sdata.* .vutext .vudata'
-    bss = '.sbss .sbss.* .bss .bss.* COMMON'
+@cache
+def symbol_names(target):
+    return read_symbol_names(symbol_name_files(target))
+
+
+def rodata_literals(rodata_section, target, image):
+    """{name: hex bytes} of the '@' literals in a rodata section."""
+    literals = {}
+    if rodata_section is not None:
+        for symbol in rodata_section.symbolList:
+            name = symbol.getNameUnquoted()
+            if not symbol_names(target).get(name, name).startswith('@'):
+                continue
+            value = image[symbol.vromStart:symbol.vromEnd]
+            size = symbol.contextSym.userDeclaredSize
+            if size is not None:
+                value = image[symbol.vromStart:symbol.vromStart + size]
+            elif symbol.isString() and b'\0' in value:
+                end = value.index(0) + 1
+                if not any(value[end:]):
+                    value = value[:end]
+            literals[name] = value.hex()
+    return literals
+
+
+def split_function_assembly(segment, target, image, link_objects):
+    directory = Path('asm', target, 'nonmatchings', segment.name)
+    directory.mkdir(parents=True, exist_ok=True)
+    rodata = segment.siblings.get('.rodata')
+    if (rodata is not None and segment.type in ('c', 'cpp')
+            and str(Path('build', str(rodata.asm_out_path()) + '.o')) in link_objects):
+        rodata = None
+    rodata_section = rodata.spim_section.get_section() if rodata is not None else None
+    literals = rodata_literals(rodata_section, target, image)
+    entries = spimdisasm.mips.FunctionRodataEntry.getAllEntriesFromSections(segment.spim_section.get_section(), rodata_section)
+    # Explicit string padding for mwccgap placeholders.
+    string_guesser = spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL
+    spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL = 0
+    try:
+        for entry in entries:
+            if entry.function is not None:
+                for instruction in entry.function.instructions:
+                    instruction.flag_r5900UseDollar = TrinaryValue.TRUE
+                path = directory / (entry.function.getNameUnquoted() + '.s')
+                file = StringIO()
+                file.write('.set noat\n.set noreorder\n')
+                # Alignment is relative to this file.
+                parents = {}
+                for symbol in entry.rodataSyms + entry.lateRodataSyms:
+                    parent = symbol.parent
+                    if parent is not None and id(parent) not in parents:
+                        parents[id(parent)] = (parent, parent.vram)
+                        parent.vram = symbol.vram
+                try:
+                    entry.writeToFile(file)
+                finally:
+                    for parent, vram in parents.values():
+                        parent.vram = vram
+                write_file(path, file.getvalue())
+            else:
+                for symbol in entry.rodataSyms + entry.lateRodataSyms:
+                    path = directory / (symbol.getNameUnquoted() + '.s')
+                    alignment = symbol.contextSym.getAlignment()
+                    if alignment is None:
+                        alignment = min(16, symbol.vram & -symbol.vram) if symbol.vram else 1
+                    write_file(path, f'.section .rodata\n.align {alignment.bit_length() - 1}\n' + symbol.disassemble())
+    finally:
+        spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL = string_guesser
+    return literals
+
+
+def split_data_assembly(segment, target):
+    directory = Path('asm', target, 'nonmatchings', segment.name)
+    directory.mkdir(parents=True, exist_ok=True)
+    section = segment.get_linker_section_linksection()
+    string_guesser = spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL
+    spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL = 0
+    try:
+        for symbol in segment.spim_section.get_section().symbolList:
+            alignment = symbol.contextSym.getAlignment()
+            if alignment is None:
+                alignment = min(16, symbol.vram & -symbol.vram) if symbol.vram else 1
+            path = directory / (symbol.getNameUnquoted() + '.s')
+            write_file(path, f'.section {section}\n.align {alignment.bit_length() - 1}\n' + strip_zero_pads(symbol.disassemble()))
+    finally:
+        spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL = string_guesser
+
+
+# One symbol per mwccgap placeholder: drop Splat's folded zero pads.
+ZERO_PAD = re.compile(r'\nnonmatching (D_\w+)\n\n/\* Automatically generated and unreferenced pad \*/\n'
+                      r'dlabel \1\n((?:[^\n]*\.(?:byte|short|word|space) 0x0+\n)+)enddlabel \1\n')
+
+
+def strip_zero_pads(text):
+    return ZERO_PAD.sub('\n', text)
+
+
+def build_target(ninja, target, basename, entries):
+    groups = {id(entry.segment.get_most_parent()): entry.segment.get_most_parent() for entry in entries}
+    segments = [segment for group in groups.values() for segment in group.subsegments]
+    linked = {segment.name: 'S' if segment.type == 'gas' else segment.type for segment in segments if segment.type in ('c', 'cpp', 'gas')}
+    # Retail aligned `.S` objects beyond their `.align`.
+    text_align = {segment.name: segment.align for segment in segments if segment.type == 'gas' and segment.align}
+    link_objects = {str(entry.object_path) for entry in entries if entry.object_path is not None}
+
+    data = Path('iso', basename + ('.rom' if target == 'main' else '')).read_bytes()
+    pieces, code_units, literals, data_literals = [], [], {}, {}
+    for seg in segments:
+        if seg.type == 'o' and Path(seg.name).parts[0] == 'src' and not seg.section.startswith('.text'):
+            # Compiled section placed by another image, e.g. overlay small data in main.
+            unit = str(Path(seg.name).relative_to('src').with_suffix(''))
+            pieces.append(dict(unit=unit, path=None, section=seg.section, asmsection=seg.section, compiled=True))
+        if seg.type in ('o', 'pad'):
+            continue
+        kind, unit = seg.type, seg.name
+        if kind in ('asm', 'c', 'cpp', 'hasm', 'gas'):
+            if not unit.endswith('.sinit'):
+                code_units.append(unit)
+            path = seg.asm_out_path() if kind == 'hasm' else Path(f'asm/{target}/{unit}.s')
+            if kind in ('asm', 'c', 'cpp') and source_path(unit) is not None:
+                literals[unit] = split_function_assembly(seg, target, data, link_objects)
+                # Compiled code may use literals kept by assembly-owned rodata.
+                rodata = seg.siblings.get('.rodata')
+                if kind in ('c', 'cpp') and rodata is not None and rodata.type == 'rodata':
+                    data_literals[unit] = rodata_literals(rodata.spim_section.get_section(), target, data)
+        elif hasattr(seg, 'asm_out_path'):
+            path = seg.asm_out_path()
+        else:
+            path = seg.out_path()
+        section = seg.get_linker_section_linksection()
+        if section in ('.data', '.bss', '.sdata', '.sbss') and source_path(unit) is not None:
+            split_data_assembly(seg, target)
+        obj = Path('build', str(path) + '.o')
+        if str(obj) in link_objects and kind == 'vutext':
+            ninja.build(str(obj), 'dvp_as', str(path), implicit=[DVP_ASSEMBLER])
+        elif kind == 'hasm' and unit == 'source/crt0':
+            ninja.build(str(obj), 'mw_as', str(path), implicit=[WIBO, MW_ASSEMBLER, 'tools/buildtools/mw_as.py'])
+        elif str(obj) in link_objects:
+            alignment = seg.align or (min(16, seg.vram_start & -seg.vram_start) if seg.vram_start else 1)
+            align = ' '.join(f'--align-section={s}:{alignment if s == section else 1}'
+                             for s in ('.text', '.data', '.rodata', '.init', '.vtables', '.sdata', '.sbss', '.bss'))
+            dependencies = [CROSS + 'as', 'include/macro.inc', 'include/gte_macros.inc']
+            if kind.endswith('bin'):
+                dependencies.append(str(seg.bin_path()))
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            ninja.build(str(obj), 'ee_as', str(path), implicit=dependencies, variables={'align': align})
+        mwsection = '.init' if unit.endswith('.sinit') else '.vtables' if unit.endswith('.vt') else section
+        owner = unit.removesuffix('.sinit').removesuffix('.vt')
+        pieces.append(dict(unit=owner, path=path, section=mwsection, asmsection=section, compiled=kind.startswith('.')))
+
+    names = symbol_names(target)
+    refs, defs = set(), set()
+    for piece in pieces:
+        if piece['path'] is None:
+            continue
+        # Extraction-only references add no assembly linkage.
+        if str(Path('build', str(piece['path']) + '.o')) not in link_objects:
+            continue
+        assembly = piece['path'].read_text()
+        refs.update(re.findall(r'(?:\.word\s+|%(?:hi|lo|gp_rel)\()([A-Za-z_.$][\w.$]*)', assembly))
+        defs.update(asm_labels(piece['path']))
+    refs_path = f'build/{target}/asm_refs.txt'
+    write_file(refs_path, ''.join(name + '\n' for name in sorted(refs - defs)))
+    main_names = declared_symbols('main')
+    safe_names = declared_symbols(target)
+    duplicate_names = {re.sub(r'_[0-9A-F]{6,8}$', '', n) for n in safe_names if re.search(r'_[0-9A-F]{6,8}$', n)} & safe_names
+    source_dependencies = sorted({WIBO, CROSS + 'as', CROSS + 'objcopy',
+                                  'tools/buildtools/mwcc.py', 'tools/buildtools/mwcc_run.py', 'tools/setup.py', PATCHER,
+                                  *map(str, symbol_name_files(target)),
+                                  *map(str, Path('tools/mwccgap/mwccgap').glob('*.py'))})
+    return dict(target=target, basename=basename, entries=entries, linked=linked, link_objects=link_objects,
+                pieces=pieces, code_units=code_units, names=names, refs_path=refs_path, main_names=main_names,
+                duplicate_names=duplicate_names, source_dependencies=source_dependencies, literals=literals, data_literals=data_literals,
+                text_align=text_align)
+
+
+def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
+    """Compile edges for one image's units."""
+    target, entries, linked, pieces = image['target'], image['entries'], image['linked'], image['pieces']
+    names, refs_path = image['names'], image['refs_path']
+    commands = []
+    padding = [piece['unit'] for piece in pieces if piece['unit'].startswith('padding/')]
+    for unit in dict.fromkeys([*image['code_units'], *linked, *padding]):
+        src = source_path(unit)
+        report = dict(name=f'{target}/{unit}', target_path=f'obj/{target}/{unit}.o',
+                      metadata=dict(complete=False, progress_categories=[target]))
+        if unit in image['code_units']:
+            objdiff_units.append((report, [Path(f'asm/{target}/{unit}.s')]))
+        elif unit in padding or (src and src.suffix.lower() in ('.c', '.cpp')):
+            # Initializer code has its own comparison outside the data totals.
+            assembly = [piece['path'] for piece in pieces if piece['unit'] == unit and piece['path']
+                        and piece['section'] in DATA_SECTIONS and piece['section'] != '.init']
+            if assembly:
+                category = 'linker-padding' if unit in padding else 'data-only'
+                report['metadata']['progress_categories'].append(category)
+                objdiff_units.append((report, list(dict.fromkeys(assembly))))
+        if src is None:
+            if unit in linked:
+                raise ValueError(f'{unit}: linked source unit has no source file')
+            continue
+        if src.suffix == '.s':
+            # Native assembly, linked by Splat.
+            report['metadata']['source_path'] = str(src)
+            continue
+        if unit not in linked:
+            # Infection source awaiting its Mutation port: the layout still links assembly.
+            continue
+        is_c = src.suffix.lower() == '.c'
+        is_gas = src.suffix == '.S'
+        gcc = unit_settings(GCC_UNITS, unit)
+        if not is_gas:
+            commands.append({'directory': str(Path.cwd()), 'file': str(src),
+                             'arguments': ['clang' if is_c else 'clang++', '-m32', '-std=gnu89' if is_c else '-std=c++98',
+                                           '-Iinclude', '-Isrc',
+                                           *current_gcc_flags(unit, src, gcc),
+                                           '-fsyntax-only', str(src)]})
+        sources = set()
+        has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', ''.join(source_lines(src, sources)), re.M) is not None
+        obj = f'build/{target}/src/{unit}{src.suffix}.o'
+        raw = str(Path(obj).with_suffix('.raw.o'))
+        report['metadata'].update(complete=not has_assembly, source_path=str(src))
+        report['base_path'] = obj
+        dependencies = image['source_dependencies'].copy()
+        variables = {'raw': raw}
+        if gcc:
+            if src.suffix not in ('.c', '.S'):
+                raise ValueError(f'{unit}: EE GCC requires a C or preprocessed assembly unit')
+            if has_assembly:
+                raise ValueError(f'{unit}: EE GCC units have no assembly fallbacks')
+            rule = 'ee_gcc'
+            profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['compiler']]
+            assembler_profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['assembler']]
+            variables['libgcc_layout'] = '--libgcc-layout ' + gcc['libgcc_layout'] if gcc.get('libgcc_layout') else ''
+            if gcc.get('libgcc_layout'):
+                dependencies += ['tools/buildtools/ee_libgcc.py']
+                if gcc['libgcc_layout'] != 'integer':
+                    dependencies += [str(src.with_name('fp-bit.h'))]
+            source_dir = '--source-directory' if gcc.get('source_directory') else ''
+            if is_gas and gcc.get('assembly_layout') == 'newlib':
+                source_dir = '--newlib-layout'
+            variables.update(flags=gcc.get('assembly_flags', '') if is_gas else gcc['flags'], gcc=profile['compiler'], gcc_cpp=profile['cpp'],
+                             gcc_as=assembler_profile['assembler'], gcc_as_cpu=gcc['assembler_cpu'],
+                             source_dir=source_dir)
+            dependencies += [profile['compiler'], profile['cpp'], assembler_profile['assembler'], 'tools/buildtools/ee_gcc.py', 'tools/buildtools/mwcc_run.py']
+        else:
+            rule = 'mwcc'
+            mwcc = unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)
+            profile = MWCC_TOOLCHAINS[mwcc['version']]
+            compiler = compiler_path(profile)
+            flags = mwcc['flags']
+            if mwcc['prefix']:
+                flags += f' -prefix {prefix_output(mwcc["prefix"])}'
+                dependencies.append(prefix_output(mwcc['prefix']))
+            variables.update(flags=flags, compiler=compiler,
+                             msl_layout='--msl-layout' if mwcc.get('sdk_layout') else '',
+                             names=' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target)))
+            dependencies += [compiler]
+            if mwcc.get('sdk_layout'):
+                dependencies += ['tools/buildtools/mwcc_msl.py', str(Path(compiler).with_name('LMGR326B.dll'))]
+        owned = owned_sections[unit]
+        keep = f'build/{target}/keep/{unit}.txt'
+        code = Path(f'asm/{target}/{unit}.s')
+        functions = re.findall(r'^glabel (\S+)', code.read_text(), re.M) if code.exists() else []
+        link = f'build/src/{unit}.{linked[unit]}.o'
+        text_entries = [entry.section_link for entry in entries
+                        if str(entry.object_path) == link and entry.section_link.startswith('.text.')]
+        # Fallbacks keep address-suffixed names.
+        keep_names = (list(dict.fromkeys([names.get(function, function) for function in functions] + functions))
+                      + sorted(name for kept in retail_names[unit].values() for name in kept))
+        write_file(keep, ''.join(name + '\n' for name in keep_names))
+        keep_local = f'build/{target}/keep/{unit}.local.txt'
+        if target == 'main':
+            local_names = {name for piece in pieces if piece['unit'] != unit and piece['asmsection'] != '.text'
+                           and piece['path'] is not None for name in asm_labels(piece['path'])} | image['duplicate_names']
+        else:
+            local_names = image['main_names'] | image['duplicate_names']
+        write_file(keep_local, ''.join(name + '\n' for name in sorted(local_names)))
+        extern = ' '.join('--extern-section ' + section for section in sorted(DATA_SECTIONS - owned))
+        dependencies += [keep, keep_local, refs_path]
+        outputs = [link]
+        # GCC links the normalized object, MWCC the raw one.
+        link_input = obj if gcc else raw
+        literals = ''
+        if has_assembly:
+            # mwccgap recompiles with placeholders and transplants fallbacks.
+            link_input = f'build/{target}/{src}.asm.o'
+            variables['assembly'] = f'--asm-output {link_input}'
+            outputs += [link_input, str(Path(link_input).with_suffix('.raw.o'))]
+            if image['literals'].get(unit):
+                literal_path = f'build/{target}/keep/{unit}.literals.txt'
+                write_file(literal_path, ''.join(f'{name} {value}\n' for name, value in image['literals'][unit].items()))
+                dependencies.append(literal_path)
+                literals = f'--literals {literal_path} '
+        if image['data_literals'].get(unit):
+            data_literal_path = f'build/{target}/keep/{unit}.data_literals.txt'
+            write_file(data_literal_path, ''.join(f'{name} {value}\n' for name, value in image['data_literals'][unit].items()))
+            dependencies.append(data_literal_path)
+            literals += f'--data-literals {data_literal_path} '
+        # Separate text entries reorder functions.
+        order = ''
+        if len(text_entries) > 1:
+            order_path = f'build/{target}/keep/{unit}.order.txt'
+            write_file(order_path, ''.join(names.get(name, name) + '\n' for selector in text_entries
+                                           for name in (part.removeprefix('.text.') for part in selector.split())))
+            dependencies.append(order_path)
+            order = f'--order {order_path} '
+        text_align = f'--text-align {image["text_align"][unit]} ' if unit in image['text_align'] else ''
+        ctors = '--keep-ctors ' if '.ctor' in owned else ''
+        sbss = '--strip-sbss ' if '.sbss' in retail_names[unit] else ''
+        strip = '' if gcc else f'--strip-data {RETAIL_DATA} '
+        if not gcc:
+            dependencies.append(RETAIL_DATA)
+        variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{sbss}{strip}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
+            f'--keep-local-names {keep_local} {link_input} {link}')
+        dependencies += [str(path) for path in sorted(sources - {src})]
+        ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
+    return commands
+
+
+def modern_layout(by_target):
+    """GNU ld script for the modern link: main at retail's address, the overlays sharing a load address after it."""
+    shared = [re.sub(r'\s*//.*$', '', line).strip() for line in Path('config/undefined_syms.txt').read_text().splitlines() if '=' in line]
+    text, data, bss = '.text .text.*', '.rodata .rodata.* .data .data.* .sdata .sdata.* .vutext .vudata', '.sbss .sbss.* .bss .bss.* COMMON'
     init = '.init_array .init_array.* .ctors .ctors.*'
     iostream = 'build/modern/src/msl/iostream.cpp.o'
     gc_objects = {iostream, 'build/modern/src/mw/MWRTTI.cpp.o', 'build/modern/src/mw/NMWException.cpp.o',
@@ -546,10 +870,18 @@ def configure(noclean, objdiff, modern, linker_profile=None):
                    description='MWCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc --precompile {WIBO} $compiler $in $out {BASE_FLAGS} $flags -lang c++',
                    description='MWCC PCH $in', depfile='$out.d', deps='gcc')
-        ninja.rule('ee_gcc', '$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
-                             '--assembler-cpu $gcc_as_cpu $source_dir $libgcc_layout --source $in --output $out -- $flags && $python -m tools.buildtools.elf_patcher $patch $out',
-                   description='EE GCC $in', depfile='$out.d', deps='gcc')
-        ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {linker} --wibo {WIBO} $in', description='MWLD $out')
+        profile = MWCC_TOOLCHAINS[MWCC_DEFAULT['version']]
+        prefix_compiler = compiler_path(profile)
+        prefixes = {settings['prefix'] for settings in (MWCC_DEFAULT, *MWCC_UNITS.values()) if settings.get('prefix')}
+        for prefix in sorted(prefixes):
+            # Retail has catalogs for ordinary functions, including source-header inlines, but none for prefix inlines.
+            ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, 'tools/buildtools/mwcc_run.py'],
+                        variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags'] + ' -pragma "cats off"'})
+        gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
+                       '--assembler-cpu $gcc_as_cpu $source_dir $libgcc_layout --source $in --output $out --raw $raw -- $flags $link_command')
+        ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')
+        ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {linker} --wibo {WIBO} '
+                   '$in', description='MWLD $out')
         ninja.rule('sha1sum', 'sha1sum -c $in && touch $out', description='CHECK $in')
 
         prefix_compiler = compiler_path(MWCC_TOOLCHAINS[MWCC_DEFAULT['version']])

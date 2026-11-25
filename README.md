@@ -3,8 +3,9 @@
 Matching decompilation of the USA PlayStation 2 release, **SLUS_205.63**.
 Matching work continues on the `outbreak` branch. It is ported from the complete
 .hack//Mutation (SLUS_205.62) decompilation on the `mutation` branch, which shares the
-engine and most of the game code. Outbreak's game code was compiled with MWCC 3.0b38
-(March 2003) instead of Mutation's 3.0.1.
+engine and most of the game code. Outbreak's game code was compiled with a build of
+MWCC 3.0b38 (March 2003) instead of Mutation's 3.0.1; setup patches the public 3.0b38
+to load 64-bit constants as retail's build did (see the decompilation notes).
 The build links the main image and four overlays in one MWLD invocation. All five
 load images match the USA release byte for byte.
 

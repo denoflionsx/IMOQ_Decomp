@@ -30,6 +30,17 @@ MWCC_TOOLCHAINS = {
         'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b38-030307.tar.gz',
         'archive_hash': 'db3d0606c77d4335d2ad884a1285a4bc3b9e68cdd6161dd46d6e2a2cd3313276',
         'compiler_hash': 'acf1088553362dddef7eee2d269848b03208e29fd26caa441848e57b6299786a',
+        # What compiles: retail's build loads 64-bit constants the way 020926 does. 3.0b38's loader adds
+        # a sign-extended short form, a pcpyld after every 128-bit-path constant and a 16-byte type
+        # shortcut; these jumps restore the older loader (see docs/decompilation.md).
+        'patched': 'tools/toolchain/mwcps2-3.0b38-030307/patched/mwccps2.exe',
+        'patched_hash': 'd530144fc609c2e6924675ffcc1575bdb346c76b8d2db148831788688d4655ce',
+        'patches': [
+            (0xA068E, '7440', '9090'),
+            (0xA06DE, '7447', '9090'),
+            (0xA07B1, '85ed752b83', 'e990000000'),
+            (0xA088A, '751a', 'eb39'),
+        ],
     },
     '3.0': {
         'compiler': 'tools/toolchain/mwcps2-3.0-011126/mwccps2.exe',
@@ -114,10 +125,12 @@ def file_matches(path, expected):
 
 
 def compiler_path(profile):
+    """The executable that compiles for a profile: the recomp or patched build when it has one."""
     return profile.get('recomp') or profile.get('patched') or profile['compiler']
 
 
 def compiler_matches(path, profile):
+    """The pinned compiler, the patched build, or the recomp build that setup stamped."""
     if str(path) == profile.get('patched'):
         return file_matches(path, profile['patched_hash'])
     if str(path) != profile.get('recomp'):
@@ -150,6 +163,27 @@ def build_recomp(profile):
                    env=environment, check=True)
     (exe.parent / 'mwrecomp.env').write_text(RECOMP_ENVIRONMENT)
     stamp.write_text(f'{wanted} {hashlib.sha256(exe.read_bytes()).hexdigest()}\n')
+
+
+def build_patched(profile):
+    """Copy the compiler's directory and apply the profile's byte patches to the copy."""
+    exe = Path(profile['patched'])
+    if file_matches(exe, profile['patched_hash']):
+        return
+    original = Path(profile['compiler'])
+    exe.parent.mkdir(parents=True, exist_ok=True)
+    for path in original.parent.iterdir():
+        if path.is_file():
+            shutil.copyfile(path, exe.parent / path.name)
+    data = bytearray(original.read_bytes())
+    for offset, old, new in profile['patches']:
+        old, new = bytes.fromhex(old), bytes.fromhex(new)
+        if data[offset:offset + len(old)] != old:
+            raise ValueError(f'{original}: unexpected bytes at {offset:#x}')
+        data[offset:offset + len(new)] = new
+    exe.write_bytes(data)
+    if not file_matches(exe, profile['patched_hash']):
+        raise ValueError(f'{exe}: patched checksum mismatch')
 
 
 def download(url, expected):
@@ -207,6 +241,9 @@ def main():
     for profile in MWCC_TOOLCHAINS.values():
         if 'recomp' in profile:
             build_recomp(profile)
+        if 'patched' in profile:
+            build_patched(profile)
+    install_file(Path(GCC_SUPPORT_LIBRARY), GCC_296_FRONTENDS + 'libgcc.a', GCC_SUPPORT_LIBRARY_HASH, executable=False)
     for version, profile in GCC_TOOLCHAINS.items():
         if 'frontend_url' in profile:
             for tool in ('compiler', 'cpp'):
