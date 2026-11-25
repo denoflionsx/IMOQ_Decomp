@@ -187,6 +187,11 @@ ROOTTOWN01::ROOTTOWN01()
     ChangeTexOf(obj, texChunk, 0);
     waterObj[0] = obj;
 
+
+
+
+
+    map[3] = 0;
     if (saveData->crisis) {
         map[0] = new ccMask(0x80, 0x20);
         map[0]->layer = worldman->mapLayer;
