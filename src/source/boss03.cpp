@@ -1865,33 +1865,47 @@ void ccBoss03::OnThinkNeedle()
     }
 }
 
+#line 3037
 void ccBoss03::OnThinkDie()
-{
-    int fadeEnd;
-
+{ int fadeEnd;
     switch (actProccess) {
     case 0:
+
         ccDeleteCmnd(this);
+
         moveSpd = 0.0f;
         ZERO_VECTOR(moveVector);
+
+
         m_effDead = BeginDeadEffect(2500.0f, 2500.0f);
+
         m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
+
         actProccess++;
+
         break;
     case 1:
+
+
         if (m_effDead) {
             if (!m_effDead->m_bEnabled) {
                 m_effDead = 0;
                 actProccess++;
             }
         }
+
         break;
     case 2:
+
+
+
+
         setTransparency = transparency = m_animateDead.m_transparency;
         fadeEnd = m_animateDead.AnimateFade();
         if (fadeEnd) OnExit();
         break;
     }
+
 }
 
 #line 3079

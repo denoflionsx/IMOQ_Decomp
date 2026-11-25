@@ -7586,6 +7586,13 @@ wait comparison, `-1` and `-2` paths, skill wait and virtual target/pattern
 calls. Native code and function attributes remain exact; only the compiler
 object's `.line` section changes.
 
+`ccBoss03::OnThinkDie` keeps `fadeEnd` on the opening-brace row and restores
+the gaps around its effect and fade steps. All eighteen real rows at lines
+3038–3077 reproduce the complete retail line table byte for byte. Preserve
+the nested effect-pointer/enabled tests, transparency store order, fade API
+and virtual exit guard. Native code and function attributes remain exact;
+only the compiler object's `.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
