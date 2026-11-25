@@ -94,12 +94,12 @@ public:
     /* 0x144 */ signed short protectCnt[12];
     /* 0x15C */ ccChar* protectChar[12];
     /* 0x18C */ int temp[8];
-    /* 0x1AC */ int drainItem[17];
-    /* 0x1F0 */ int drainItemCnt;
-    /* 0x1F4 */ ccChar* subTarget[16];
-    /* 0x234 */ ccChar* dummyTarget;
-    /* 0x238 */ int itemNum;
-    /* 0x23C */ int trapNum;
+    /* 0x1AC */ int drainItem[18];
+    /* 0x1F4 */ int drainItemCnt;
+    /* 0x1F8 */ ccChar* subTarget[16];
+    /* 0x238 */ ccChar* dummyTarget;
+    /* 0x23C */ int itemNum;
+    /* 0x240 */ int trapNum;
 
     ccMenuCtrl();
     ~ccMenuCtrl();
@@ -280,8 +280,8 @@ public:
     {
         return menuFade;
     }
-}; /* size 0x240 */
-typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x240 ? 1 : -1];
+}; /* size 0x244 */
+typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x244 ? 1 : -1];
 
 extern ccMenuCtrl* ccMenu;
 
