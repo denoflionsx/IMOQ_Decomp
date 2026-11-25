@@ -170,7 +170,7 @@ ccSRData g_srDataMove[] = {
     { 0, 5, "      Movie Design" },
     { 0, 7, "           Jet Graphics   Kouki Inoue" },
     { 0, 11, "      Art Design" },
-    { 0, 13, "                ARCHAIA   Yasuhi Otsuka" },
+    { 0, 13, "                ARCHAIA   Yasushi Otsuka" },
 };
 
 ccSRData g_srDataCC_Plan_Graphic[] = {
@@ -217,13 +217,14 @@ ccSRData g_srDataCC_Sound[] = {
 
 ccSRData g_srDataUsStaff[] = {
     { 0, 2, "   US Staff" },
-    { 0, 5, "   Executive Producer  Ken Nakata" },
-    { 0, 6, "   Producer            Naruo Uchida" },
-    { 0, 8, "   Localization        Minako Takahashi" },
-    { 0, 9, "                       Rika Maruya" },
-    { 0, 10, "                       Roy Brewer" },
-    { 0, 12, "   Debugging           Jeremy Johnson" },
-    { 0, 13, "                       Chong Pak" },
+    { 0, 4, "   Executive Producer  Ken Nakata" },
+    { 0, 5, "   Producer            Naruo Uchida" },
+    { 0, 7, "   Localization        Minako Takahashi" },
+    { 0, 8, "                       Rika Maruya" },
+    { 0, 9, "                       Roy Brewer" },
+    { 0, 11, "   Debugging   Mark \"Emerson\" Chadwick" },
+    { 0, 12, "               Cameron \"Zeede\" Chien" },
+    { 0, 13, "               Jeremy \"Shinohara\" Johnson" },
     { 0, 15, "   Special Thanks to   Charles McCarter" },
     { 0, 16, "                       PCB Productions" },
 };

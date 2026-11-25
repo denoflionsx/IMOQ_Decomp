@@ -111,10 +111,11 @@ char* chatActionStr[1] = {
 
 char* skillMenuTag = "Attack          \0Magic           \0Recovery        \0Strengthen      \0Weaken          \0Data Drain      \0";
 
-char* skillMenuHelp[3] = {
+char* skillMenuHelp[4] = {
     "You cannot use Skills in towns.\0\0\0",
     "Not enough SP.\0\0\0",
-    "I promised.\0I can't use it.\0\0Cannot use Data Drain.\0\0\0",
+    "I promised.\0I can't use it.\0\0",
+    "Cannot use Data Drain.\0\0\0",
 };
 
 char* itemMenuTag = "Items           \0Scrolls         \0Books           \0Treasure        \0Equipment       \0Key Items       \0";
@@ -215,7 +216,7 @@ char* partyMenuWarn[5] = {
 
 char* partyInMenuInfo[2] = {
     "Add \0 to your party.\0\0",
-    "Calling party member.\0Please standby.\0\0",
+    "Calling party member.\0Please stand by.\0\0",
 };
 
 char* partyOutMenuInfo[2] = {
@@ -253,7 +254,7 @@ char* timeIdolRankDefStr[10] = {
     "00:02:54",
     "Highlander",
     "00:03:38",
-    "NOG",
+    "NOG\0",
     "00:04:45",
 };
 
@@ -284,7 +285,7 @@ char* fountainMenuHelp[29] = {
     "You'll have to go to a spring\0in a stronger server.\0\0",
     "In consolation, take this...\0\0\0",
     "See you later, alligator...\0\0\0",
-    "All right!\0This item is way better\0than before.\0",
+    "All right! This item is way better\0than before.\0",
     "Looks like it changed into\0something better.\0\0",
     "Hmm... did this item get\0weaker?\0\0",
 };
@@ -308,10 +309,10 @@ char* tradeMenuHelp[7] = {
     "Please select an item from the \0item list presented by the trader.\0\0",
     "Select item(s) to trade with.\0You can trade if the word \0\"Approve\" lights up.\0",
     "Trade under these conditions?\0\0\0",
-    "There is no item to trade.\0\0\0",
+    "There are no items to trade.\0\0\0",
     "You cannot trade because you \0will exceed item type limit of 40.\0\0",
     "You cannot trade because you \0will exceed the limit of 99 \0items of the same type.\0",
-    "Select number to give.\0\0\0",
+    "Sorry, I'm all out of items.\0\0\0",
 };
 
 char* presentMenuHelp[6] = {
@@ -402,7 +403,7 @@ char* gtTownMenuHelp[5] = {
     "Warp to \x83\xA2 Server's root town,\0Aqua Capital Mac Anu.\0\0",
     "Warp to \x83\xA6 Server's root town,\0Highland City Dun Loireag.\0\0",
     "Warp to \x83\xA9 Server's root town,\0Cultural City Carmina Gadelica.\0\0",
-    "Warp to \x83\xB0 Server's root town,\0Aerial City Fort Ouph\0\0",
+    "Warp to \x83\xB0 Server's root town,\0Aerial City Fort Ouph.\0\0",
     "Warp to \x83\xB6 Server's root town,\0Relic City Lia Fail.\0\0",
 };
 
@@ -421,7 +422,7 @@ char* deadInfo = "Cannot be used while dead.\0\0";
 
 char* showMapInfo = "Fairies are investigating the map.\0\0";
 
-char* statusUpStr = "increased by \0 decreased by \0Physical Attack \0Physical Defense \0Physical Accuracy \0Physical Evasion \0Magical Attack \0Magical Defense \0Magical Accuracy \0Magical Evasion \0Earth Element \0Water Element \0Fire Element \0Wood Element \0Thunder Element \0Darkness Element \0HP \0SP \0";
+char* statusUpStr = "increased by \0decreased by \0Physical Attack \0Physical Defense \0Physical Accuracy \0Physical Evasion \0Magical Attack \0Magical Defense \0Magical Accuracy \0Magical Evasion \0Earth Element \0Water Element \0Fire Element \0Wood Element \0Thunder Element \0Darkness Element \0HP \0SP \0";
 
 char* trapDischargeStr = "Disarmed trap.\0\0";
 
@@ -461,7 +462,7 @@ char* dialogContinue = "Continue        Quit            ";
 
 char* raceMenuStr[4] = {
     "Rankings        1st Place       2nd Place       3rd Place       ",
-    ":",
+    ":\0\0\0",
     "Speed           Acceleration    Turning         ",
     "\x81~ \x81\xA2 \x81\x9B %9%A        ",
 };
@@ -470,14 +471,14 @@ char* registMenuTag = "Weapons         Armors          Items           Key Items
 
 char* registMenuHelp[4] = {
     "There are no items you can\0register.\0\0",
-    "Items were registered to the\0list from your possession.\0\0",
-    "Items were registered to the\0list from Elf's Haven.\0\0",
+    " items were registered to the\0list from your possession.\0\0",
+    " items were registered to the\0list from Elf's Haven.\0\0",
     "Number of items registered:\0#Y more items need to be registered\0to complete the list.\0",
 };
 
 char* registMenuSubTag[4] = {
     "Twin Blade      \0Blademaster     \0Heavy Blade     \0Heavy Axeman    \0Long Arm        \0Wavemaster      ",
-    "Head            \0Body            \0Hand            \0Hand            \0                \0                ",
+    "Head            \0Body            \0Hand            \0Leg             \0                \0                ",
     "Items           \0Scrolls         \0Treasure        \0                \0                \0                ",
     "Grunty Food     \0Virus Core      \0                \0                \0                \0                ",
 };
@@ -496,7 +497,7 @@ char* gateWordListMsg[133] = {
     "Dummy\0\0\0",
     "Dummy\0\0\0",
     "Dummy\0\0\0",
-    "Dummy\0\0\0",
+    "Use this keyword to warp directly\0to Net Slum.\0\0\0",
     "Area revealed by Orca.\0For beginners.\0\0",
     "Area revealed by BlackRose.\0Very suspicious...\0\0",
     "Area written in e-mail from\0ROY@BANDAI. Unlock the mystery\0behind the Aerial Fleet!\0",
@@ -529,8 +530,8 @@ char* gateWordListMsg[133] = {
     "Keyword in an anonymous e-mail.\0Might get information about \0comatose players...\0",
     "Area posted on the Board where\0the girl like figure was\0witnessed.\0",
     "New protected area posted on\0the Board.\0\0",
-    "Area requested by Lios to\0investigate.\0Data pollution is spreading.\0",
-    "Area written in Aura's e-mail.\0Is this where she is...?\0\0",
+    "Area to investigate, as requested\0by Lios. Data pollution is\0advancing.\0",
+    "Area written in Aura's e-mail.\0Is this where she is?\0\0",
     "Area written in e-mail from Linda.\0Balmung headed there while\0investigating Orca's tracks.\0",
     "According to 01,  Wiseman, who has\0knowledge about the Epitaph of\0Twilight is in this area.\0",
     "Area where Spark Sword is hidden.\0Trade it with Wiseman for info on\0Epitaph of Twilight.\0",
@@ -566,14 +567,14 @@ char* gateWordListMsg[133] = {
     "Area challenged by the Golden\0Goblin to play tag.\0Thirteenth Round\0",
     "Area challenged by the Golden\0Goblin to play tag.\0Fourteenth Round\0",
     "Area challenged by the Golden\0Goblin to play tag.\0Fifteenth Round\0",
-    "Area invited to by Nuke.\0\0\0",
+    "Area invited to by Nuke Usagimaru.\0\0\0",
     "Keyword from a post on the Board.\0Necrotic Eye that Marlo is looking\0for seems to be here.\0",
     "Area in Rachel's item delivery\0mail. The client is waiting in\0the dungeon.\0",
     "Area revealed by Piros.\0Rare item is found if you cast\0a spell in the dungeon...\0",
     "Area invited to by Gardenia.\0\0\0",
-    "Area invited to by Sanjuro.\0Master Sword Quiz Dungeon is\0located.\0",
+    "Area invited to by Sanjuro.\0Master Sword Quiz Dungeon is\0located there.\0",
     "Area invited to by Moonstone.\0Moon Knife is hidden here.\0\0",
-    "Keyword in a post on the Board.\0Ryoko Terashima is waiting for\0help.\0",
+    "Keyword in a post on the Board.\0Terajima Ryoko is waiting for\0help.\0",
     "Area written in e-mail from\0MIN@BANDAI. Unlock the mystery\0of the Floating Creature!\0",
     "There might be a hidden item.\0\0\0",
     "There might be a hidden item.\0\0\0",
@@ -585,13 +586,13 @@ char* gateWordListMsg[133] = {
     "There might be a hidden item.\0\0\0",
     "Area requested by Lios to\0investigate.\0\0",
     "Area revealed by Spiritas, an\0inhabitant of Net Slum.\0There is a mysterious room.\0",
-    "According to Wiseman's plan, area\0designated to defeat the \"Wave\"\0using the vaccine program.\0",
+    "According to Wiseman's plan, area\0designated to defeat the Wave\0using the vaccine program.\0",
     "Area revealed by Jinn, an\0inhabitant of Net Slum.\0\0",
     "Area revealed by Sconk, an\0inhabitant of Net Slum.\0\0",
-    "Area revealed by Culhwh, an\0inhabitant of Net Slum.\0\0",
+    "Area revealed by Culhwch, an\0inhabitant of Net Slum.\0\0",
     "Area revealed by Dorin, an\0inhabitant of Net Slum.\0\0",
-    "According to Helba, sudden surge\0in data is confirmed in this area.\0\0",
-    "Area revealed by Tartarga, an\0inhabitant of Net Slum.\0Wandering AI Harald headed here.\0",
+    "According to Helba, a sudden surge\0in data is confirmed in this area.\0\0",
+    "Area revealed by Tartarga, an\0inhabitant of Net Slum. Wandering AI\0Harald headed here.\0",
     "Area challenged by the Golden\0Goblin to play tag.\0Sixteenth Round\0",
     "Area challenged by the Golden\0Goblin to play tag.\0Seventeenth Round\0",
     "Area challenged by the Golden\0Goblin to play tag.\0Eighteenth Round\0",
@@ -607,7 +608,7 @@ char* gateWordListMsg[133] = {
     "Keyword on the Board.\0A red wand is witnessed here.\0\0",
     "Keyword on the Board.\0A player is calling for Subaru.\0Will she appear?\0",
     "Area invited by Terajima Ryoko.\0There is an interesting item.\0\0",
-    "Area invited by both BlackRose\0and Terajima Ryoko.\0I have a bad feeling about this...\0",
+    "Area invited by both BlackRose\0and Terajima Ryoko. I have a bad feeling\0about this...\0",
     "Keyword from Aura's mail.\0A new life is about to be born in\0this area.\0",
     "Dummy Message\0\0\0",
     "Dummy Message\0\0\0",

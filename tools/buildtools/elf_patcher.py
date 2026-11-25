@@ -342,8 +342,13 @@ def main():
         arguments += ['--set-section-alignment', f'.text={args.text_align}']
     for section in removed:
         arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
-    if arguments:
-        objcopy(args.path, arguments)
+    # 3.0b38 pads static initializer names (`__sinit_MediaTbl.cpp   `) with spaces; assembly spells them unpadded.
+    padded = sorted({symbol.name for _, symbol in symbols(read_elf(data)) if symbol.name != symbol.name.rstrip(' ')})
+    if padded:
+        objcopy(args.output, [argument for name in padded for argument in ('--redefine-sym', f'{name}={name.rstrip(" ")}')])
+        data = bytearray(args.output.read_bytes())
+    arguments += [argument for name in local_symbols(data, assembly_references) for argument in ('--globalize-symbol', name)]
+    objcopy(args.output, arguments)
 
 
 if __name__ == '__main__':
