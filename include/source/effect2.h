@@ -184,7 +184,8 @@ public:
         ZERO_VECTOR(m_accel);
         ZERO_VECTOR(m_startSpeed);
         ZERO_VECTOR(m_endSpeed);
-        m_transparency = m_scale[0] = m_scale[1] = m_scale[2] = m_scale[3] = 1.0f;
+        m_scale[0] = m_scale[1] = m_scale[2] = m_scale[3] = 1.0f;
+        m_transparency = 1.0f;
         m_fadeFlag = 0;
         m_scaleFlag = 0;
         m_startFade = 0.0f;
@@ -230,19 +231,7 @@ public:
     /* 0x180 */ sceVu0FVECTOR* m_syncPos;
     /* 0x184 */ sceVu0FVECTOR* m_syncDirc;
 
-    ccEffectElement()
-    {
-        m_delFlag = m_endFlag = 0;
-        m_level = 1;
-        m_target = 0;
-        m_life = -1;
-        m_proccess = m_count = m_attr = 0;
-        memset(m_status, 0, sizeof(m_status));
-        m_syncDirc = m_syncPos = 0;
-        m_proccess = m_count = 0;
-        m_skillPtr = 0;
-        ZERO_VECTOR(m_accel);
-    }
+    ccEffectElement();
 
     virtual void Main() = 0;
     virtual ~ccEffectElement()

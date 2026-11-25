@@ -653,6 +653,25 @@ inline
 {
 }
 
+// Outbreak: the constructor is out of line, after its first caller.
+#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining it into the later constructors
+#line 145
+ccEffectElement::ccEffectElement()
+{
+    m_delFlag = m_endFlag = 0;
+    m_level = 1;
+    m_target = 0;
+    m_life = -1;
+    m_proccess = m_count = m_attr = 0;
+    memset(m_status, 0, sizeof(m_status));
+    m_syncDirc = m_syncPos = 0;
+    m_proccess = m_count = 0;
+    m_skillPtr = 0;
+    ZERO_VECTOR(m_accel);
+}
+#pragma auto_inline reset
+
+#line 2440
 ccFallElement::~ccFallElement()
 {
     for (int i = 0; i < m_elmNum; i++) {
