@@ -65,20 +65,36 @@ static void ccThBoss02Delete(void* bs)
     delete (ccBoss02*)bs;
 }
 
+#line 289
 void ccThBoss02(ccTscb* tscb)
-{
-    ccBoss02* bs;
-
+{ ccBoss02* bs;
     tscb->name = "BOSS02";
+
+
+
     bs = new ccBoss02;
+
     SetDeleteFunc(tscb, ccThBoss02Delete, bs);
+
+
+
     tscb->param[1] = (spointer)bs;
     do {
+
+
         tscb->Breath(1);
+
         bs->Main();
+
+
+
     } while (!bs->CheckExit());
-    tscb->param[0] = 1;
-    for (;;)
+
+
+
+
+
+    for (tscb->param[0] = 1;;)
         tscb->Breath(1);
 }
 

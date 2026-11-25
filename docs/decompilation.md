@@ -7524,6 +7524,15 @@ byte, and every associated function attribute matches. The unit's forty
 compiler-only functions remain exact. All other aggregate metrics, including
 type-order subsequences and declaration mappings, are unchanged.
 
+`ccThBoss02` keeps `bs` on the opening-brace row. Its final completion-flag
+write is the infinite breathing loop's initializer, placing the flag store
+and `Breath` on consecutive retail rows without collapsing the loop body.
+With recorded gaps, all ten rows reproduce retail lines 290–318 byte for
+byte. Preserve the thread name, allocation/constructor, cleanup callback,
+parameter-one store, boss update/exit loop and permanent breathing loop.
+Only `.line` changes in the raw object; function attributes, type-order
+metrics and declaration mappings are unchanged. Construction stays at 336.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
