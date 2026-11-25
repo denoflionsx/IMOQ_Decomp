@@ -8041,6 +8041,18 @@ match. Raw changes are limited to `.line` and numeric private `.strtab`
 suffixes; the complete data audit passes. Fifty-nine of the unit's 62 owned
 tables are byte-exact, with every owned function attribute matching.
 
+`ccEnemyWeapon::ctrlCell` separates the external-object flag guard from
+the `user && info` test. This recovers the missing +0x38 row while preserving
+lookup and branch order. The alpha clamp stays on its guard row; the two
+list-unlink `else` clauses share preceding braces where the retail rows
+verify them. Restored gaps and a file-scope 5108 anchor reproduce all 35
+real rows at lines 5109–5249, the complete line table and function attributes
+exactly. Preserve unsigned lifetime/alpha conversions, packed color writes,
+snapshot iteration count, decrement/clamp order and head/tail updates. All
+63 native functions match. Raw changes are limited to `.line` and numeric
+private `.strtab` suffixes; the complete data audit passes. Sixty of the
+unit's 62 owned tables are byte-exact; all owned function attributes match.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

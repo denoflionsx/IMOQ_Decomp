@@ -3636,6 +3636,7 @@ void ccEnemyWeapon::setCell()
 
 }
 
+#line 5108
 void ccEnemyWeapon::ctrlCell()
 {
     ccEnemyCell* lc;
@@ -3646,19 +3647,53 @@ void ccEnemyWeapon::ctrlCell()
     unsigned int ai;
     float af;
 
-    if (extObjFlag && user && info) {
-        objp = (ccObj*)user->anm->GetSubstAdrsF(info->objName, false);
+
+
+
+
+
+    if (extObjFlag) {
+
+        if (user && info) {
+            objp = (ccObj*)user->anm->GetSubstAdrsF(info->objName, false);
+        }
     }
+
+
+
+
+
+
 
     ac = cellActive;
     lc = head;
     for (i = 0; i < ac; i++) {
+
+
+
+
+
+
+
+
+
+
+
         lc->alpha -= 0.4f / (unsigned int)info->life;
-        if (lc->alpha < 0.0f) { lc->alpha = 0.0f;
-        }
+
+        if (lc->alpha < 0.0f) { lc->alpha = 0.0f; }
+
+
+
+
+
+
+
+
 
         for (j = 0; j < edgeNum; j++) {
             lv = &lc->vert[j];
+
             ai = lv->color >> 24;
             af = ai;
             af *= lc->alpha;
@@ -3667,31 +3702,82 @@ void ccEnemyWeapon::ctrlCell()
             lv->color |= ai << 24;
         }
 
+
+
         lc->life--;
         if (lc->life <= 0) {
             lc->life = 0;
+
+
             cellActive--;
+
+
+
             if (lc->pre == 0) {
                 if (lc->next) { lc->next->pre = 0; }
-
                 head = lc->next;
-            }
-            else {
+            } else {
                 lc->pre->next = lc->next;
             }
 
             if (lc->next == 0) {
                 if (lc->pre) { lc->pre->next = 0; }
-
                 tail = lc->pre;
-            }
-            else {
+            } else {
                 lc->next->pre = lc->pre;
             }
         }
 
+
+
         lc = lc->next;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 5255
