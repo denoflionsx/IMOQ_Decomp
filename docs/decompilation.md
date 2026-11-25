@@ -8248,6 +8248,28 @@ changes in the raw object. All 30 native functions and owned function
 attributes match; 28 of the 30 owned tables are byte-exact. Every aggregate
 debug metric remains unchanged.
 
+`ccMenuWindow::DispLine` writes the label's digit, uppercase-letter and
+fallback packet branches in the caller instead of the inferred
+`PutLabelChar` helper. Explicit `char` conversions preserve that helper's
+signed-character interface without introducing a new caller local. This
+recovers the seven missing rows at `+0xfc`, `+0x110`, `+0x118`, `+0x130`,
+`+0x144`, `+0x150` and `+0x164`; the unused helper is removed. The label's
+zero guard shares its `break` row. Verified cuddled `else` clauses and
+shared `continue`/closing-brace rows, together with restored gaps,
+reproduce all 140 real rows at lines 243–466 and the complete table.
+Preserve label mapping, the signed `-1` tile terminator, skip/stretch
+counts, texture/scale selection and row advances. The following tab-row
+helper retains its prior source coordinate. All 30 native functions and
+owned function attributes remain exact; 29 of 30 owned tables are now
+byte-exact, with only the documented face-panel call row still missing.
+Raw object changes are confined to debug/line sections and normalized
+compiler-number suffixes in `.strtab`; the data audit passes. Type-entry
+and full-definition subsequences each gain two matches, while both lose
+two exact-position matches. All 213 complete file graphs and structural
+multisets remain exact. Current totals are 4,171 byte-exact, 4,180
+relative-source and 4,193 row-address matches out of 4,397, with 1,038
+missing and 67 extra rows. All other aggregate metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

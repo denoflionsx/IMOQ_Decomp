@@ -200,32 +200,24 @@ void ccMenuWindow::SetType(int t)
     }
 }
 
-inline void PutLabelChar(ccMenuWindow* w, char c)
-{
-    if (c >= '0' && c <= '9') {
-        w->MakePacket(c - 20, 1);
-    }
-    else if (c >= 'A' && c <= 'Z') {
-        w->MakePacket(c - 'A', 1);
-    }
-    else {
-        w->MakePacket(38, 1);
-    }
-}
-
+#line 240
 // Tile codes end in -1; skip (0) and stretch codes take a count
 // Row 0: str is a label; row 5: str is a width
 void ccMenuWindow::DispLine(int cn, int len, char* str)
 {
     char code;
     int w;
+
     float x = dx;
     float y = dy;
     int cnt;
 
     switch (cn) {
     case 0:
+
+
         SetType(0);
+
         dx -= 6.0f;
         dy -= 8.0f;
         MakePacket(26, 1);
@@ -233,82 +225,102 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
         cnt = 0;
         if (str) {
             for (;;) {
-                if ((w = *str++) == 0) {
-                    break;
+                if ((w = *str++) == 0) break;
+                if ((char)w >= '0' && (char)w <= '9') {
+                    MakePacket((char)w - 20, 1);
                 }
-
-                PutLabelChar(this, w);
+                else if ((char)w >= 'A' && (char)w <= 'Z') {
+                    MakePacket((char)w - 'A', 1);
+                } else {
+                    MakePacket(38, 1);
+                }
                 cnt++;
             }
         }
 
+
+
+
+
+
+
         MakePacket(38, 1);
         MakePacket(27, 1);
+
         SetPos(x, y);
         SetType(1);
         break;
     case 5:
+
+
+
+
         SetTexelSize(14, 16);
         SetTexPos(176, 84, 4);
+
         SetScale(su, sv);
         MakePacket(1, 1);
+
         SetScale(su * (spointer)str, sv);
         MakePacket(2, 1);
+
         SetScale(su, sv);
         MakePacket(3, 1);
+
         SetPos(x, dy + sv);
+
         SetScale(su, sv);
         MakePacket(4, 1);
+
         SetScale(su * (spointer)str, sv);
         MakePacket(5, 1);
+
         SetScale(su, sv);
         MakePacket(6, 1);
+
         SetPos(x, dy + sv);
+
         SetType(1);
         break;
     case 6:
         for (;;) {
+
+
             code = *str++;
             if (code == -1) {
                 break;
             }
-
             if (code == 0) {
                 w = *str++;
                 dx += su * w;
-                continue;
-            }
-
+                continue; }
             if (code >= 110) {
                 SetTexPos(176, 68, 5);
                 SetTexelSize(14, 16);
             } else if (code >= 100) {
                 SetTexPos(176, 48, 5);
                 SetTexelSize(14, 20);
-            }
-            else {
+            } else {
                 SetTexPos(0, 0, 18);
                 SetTexelSize(14, 16);
             }
-
             if (code == 'f' || code == 'p') {
                 w = *str++;
                 SetScale(su * w, sv);
             } else if (code == 6) {
                 w = *str++;
                 SetScale(su * w, sv);
-            }
-            else {
+            } else {
                 SetScale(su, sv);
             }
-
             if (code >= 110) {
                 code -= 110;
             } else if (code >= 100) {
                 code -= 100;
             }
-
             MakePacket(code, 1);
+
+
         }
 
         SetPos(x, y + sv);
@@ -316,104 +328,100 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
         break;
     case 1:
         for (;;) {
+
+
             code = *str++;
             if (code == -1) {
                 break;
             }
-
             if (code == 0) {
                 w = *str++;
                 dx += su * w;
-                continue;
-            }
-
+                continue; }
             if (code == 6) {
                 w = *str++;
                 SetScale(su * w, sv);
-            }
-            else {
+            } else {
                 SetScale(su, sv);
             }
-
             MakePacket(code, 1);
+
+
         }
 
         SetPos(x, y + sv);
         break;
     case 2:
         for (;;) {
+
             code = *str++;
             if (code == -1) {
                 break;
             }
-
             if (code == 0) {
                 w = *str++;
                 dx += su * w;
-                continue;
-            }
-
+                continue; }
             if (code == 7) {
                 w = *str++;
                 SetScale(su * w, sv);
-            }
-            else {
+            } else {
                 SetScale(su, sv);
             }
-
             MakePacket(code, 1);
+
+
         }
 
         SetPos(x, y + sv);
         break;
     case 3:
+
+
         len = sv + (len - 1) * 20;
         for (;;) {
+
             code = *str++;
             if (code == -1) {
                 break;
             }
-
             if (code == 0) {
                 w = *str++;
                 dx += su * w;
-                continue;
-            }
-
+                continue; }
             if (code == 1) {
                 w = *str++;
                 SetScale(su * w, len);
-            }
-            else {
+            } else {
                 SetScale(su, len);
             }
-
             MakePacket(code, 1);
+
+
         }
 
         SetPos(x, y + len);
         break;
     case 4:
         for (;;) {
+
             code = *str++;
             if (code == -1) {
                 break;
             }
-
             if (code == 0) {
                 w = *str++;
                 dx += su * w;
                 continue; }
-
             if (code == 21) {
                 w = *str++;
                 SetScale(su * w, sv);
-            }
-            else {
+            } else {
                 SetScale(su, sv);
             }
-
             MakePacket(code, 1);
+
+
         }
 
         SetPos(x, y + sv);
@@ -421,6 +429,7 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
     }
 }
 
+#line 460
 // FAKEMATCH. The original interface for terminating a tab row is unknown.
 static void EndTabRow(char (&tiles)[32], int end)
 {
