@@ -164,6 +164,11 @@ retail exactly, retaining all eight native matches.
 All 41 owned `boss08.cpp` line tables and function attributes match retail
 exactly. All 41 native functions remain exact.
 
+`ccFacePanel::Draw` reproduces all 79 retained real rows at their retail
+source coordinates. The call row at `+0x50` (source line 1681) remains missing.
+All 30 native `menuwin.cpp` functions and owned function attributes match;
+28 of its 30 owned line tables are byte-exact.
+
 `ccScFade::SendPacket` reproduces all 104 retained real rows at their retail
 source coordinates. Its line-193 row starts four bytes late, at `+0x478`
 instead of `+0x474`; native code and function attributes remain exact.

@@ -1399,24 +1399,37 @@ ccFacePanel::~ccFacePanel()
     delete face;
 }
 
+#line 1677
 void ccFacePanel::Draw(float x, float y, int a)
 {
-    char* name;
-    int n0;
-    float hsx;
-    int hp;
-    int mhp;
-    int sp;
-    int msp;
-
+    char* name; int n0; float hsx; int hp, mhp, sp, msp;
     n0 = ccKanjiStrlen(saveData->spcParam[0].base.name);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     win->SetColor(7);
     win->SetAlpha(a);
+
     win->SetPos(x, y);
     win->DispTarget(8, 1);
+
+
     hsx = 74.0f + x;
     win->SetTexPos(68, 128, 2);
     win->SetTexelSize(8, 16);
+
     win->SetDrawSize(8.0f, 25.0f);
     win->ctrl |= 0x20;
     win->SetPos(hsx, 6.0f + (24.0f + y));
@@ -1424,17 +1437,21 @@ void ccFacePanel::Draw(float x, float y, int a)
     win->SetPos(10.0f + hsx, 6.0f + (52.0f + y));
     win->MakePacket(1, 1);
     win->ctrl &= ~0x20;
+
     win->SetDrawSize(80.0f, 25.0f);
     win->SetPos(8.0f + hsx, 6.0f + (24.0f + y));
     win->MakePacket(0, 1);
     win->SetDrawSize(60.0f, 25.0f);
     win->SetPos(8.0f + (10.0f + hsx), 6.0f + (52.0f + y));
     win->MakePacket(0, 1);
+
     win->SetDrawSize(8.0f, 25.0f);
     win->SetPos(80.0f + (8.0f + hsx), 6.0f + (24.0f + y));
     win->MakePacket(1, 1);
     win->SetPos(60.0f + (8.0f + (10.0f + hsx)), 6.0f + (52.0f + y));
     win->MakePacket(1, 1);
+
+
     win->SetTexPos(0, 128, 1);
     win->SetDrawSize(84.0f, 16.0f);
     win->SetTexelSize(84, 16);
@@ -1442,8 +1459,12 @@ void ccFacePanel::Draw(float x, float y, int a)
     win->MakePacket(0, 1);
     win->SetPos(6.0f + hsx, 52.0f + y);
     win->MakePacket(1, 1);
+
+
     win->SetTexPos(84, 128, 1);
     win->SetTexelSize(8, 8);
+
+
     hp = mhp = saveData->spcParam[0].maxHP;
     n0 = hp * 56 / mhp;
     win->SetDrawSize(n0, 8.0f);
@@ -1458,6 +1479,7 @@ void ccFacePanel::Draw(float x, float y, int a)
         win->MakePacket(0, 1);
     }
 
+
     sp = msp = saveData->spcParam[0].maxSP;
     n0 = sp * 56 / msp;
     win->SetDrawSize(n0, 8.0f);
@@ -1471,27 +1493,58 @@ void ccFacePanel::Draw(float x, float y, int a)
         win->SetAlpha(a);
         win->MakePacket(0, 1);
     }
-
     win->SetColor(7);
+
     font->SetType(2);
     font->SetColor(22);
     font->SetAlpha(a);
+
+
+
+
+
+
+
+
+
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 38.0f + y);
+
+
+
     name = "---/---"; font->MakePacketStr(name, 0);
+
     font->SetColor(22);
     font->SetAlpha(a);
+
+
+
+
+
+
+
+
+
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 66.0f + y);
+
+
+
     name = "---/---"; font->MakePacketStr(name, 0);
+
+
     face->SetColor(7);
     face->SetAlpha(a);
     face->SetPos(x, y);
     face->SetTexelSize(96, 96);
     face->SetDrawSize(96.0f, 96.0f);
     face->MakePacket(0, 1);
+
+
+
     win->SendPacket();
     face->SendPacket();
 }
 
+#line 1770
 // FAKEMATCH: locals of dropped code; retail keeps their array types
 static void DroppedArrays()
 {

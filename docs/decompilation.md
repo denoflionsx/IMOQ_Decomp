@@ -8233,6 +8233,21 @@ are 4,170 byte-exact, 4,179 relative-source and 4,192 row-address tables
 out of 4,397, with 1,045 missing and 67 extra rows. All other aggregate
 metrics remain unchanged.
 
+`ccFacePanel::Draw` reproduces all 79 retained real rows at their retail
+source coordinates, lines 1678–1819, with the missing call row at `+0x50`
+(source line 1681) still unresolved. Grouped locals and restored gaps keep
+the name-length query, frame geometry, capacity bars, alpha/colour stores,
+placeholder strings and packet order unchanged. The following dropped-array
+helper retains its prior source coordinate. Assigning the player name to
+`name` before the length call recovers the row but loads it into `$a1` and
+adds a move to `$a0`, yielding 99.8125% native similarity. Using
+`GetSpcParam(0)` for that assignment still fails native matching. A wrapped
+call and a direct call through the getter preserve native code but do not
+recover the row. The original direct expression is retained. Only `.line`
+changes in the raw object. All 30 native functions and owned function
+attributes match; 28 of the 30 owned tables are byte-exact. Every aggregate
+debug metric remains unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
