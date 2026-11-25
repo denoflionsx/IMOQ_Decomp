@@ -14278,10 +14278,12 @@ interleaved element assignments.
 `Affect` shares the base boss's inferred HP/affect accessors and PP setter.
 Its fly-font calls omit the unit-scale defaults, as in player and fellow code.
 
-`CheckRange` keeps its out-of-bounds flag assignment with the guard. All ten
-retail row addresses match, preserving double-precision absolute values and
-range additions, float comparisons and the byte result. Relative source-line
-spacing remains different; only line-table sections change.
+`CheckRange` keeps its out-of-bounds flag assignment with the guard and groups
+its four float declarations. All nine real rows at lines 2845–2861, including
+their absolute source lines, reproduce the retail line table byte for byte.
+Double-precision absolute values and range additions, float comparisons and
+the byte result remain intact. Only the compiler object's `.line` section
+changes; its native code and function debug records remain exact.
 
 `ActionEnd` keeps its guarded updates with their conditions and pairs the
 completion flag with the action-start reset on one source line. `Checkstate`

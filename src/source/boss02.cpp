@@ -2241,21 +2241,24 @@ void ccBoss02::Checkstate()
 
 }
 
+#line 2844
 unsigned char ccBoss02::CheckRange(float* pos)
 {
     unsigned char PosFlg = 0;
-    float PX;
-    float PY;
-    float MaxX;
-    float MaxY;
+    float PX, PY, MaxX, MaxY;
 
     PX = fabs((double)pos[0]);
     PY = fabs((double)pos[1]);
+
     MaxX = (double)MAXRangeX + fabs((double)vecCenter[0]);
     MaxY = (double)MAXRangeY + fabs((double)vecCenter[1]);
+
+
     if (!(PX <= MaxX) || !(PY <= MaxY)) { PosFlg = 1; }
 
+
     return PosFlg;
+
 }
 
 #line 2865
