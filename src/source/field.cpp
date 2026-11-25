@@ -159,6 +159,7 @@ static inline void SetMeshHeight(FIELD* field, ccModel* model, ccModelDmaVertex*
     model->bbox->vertex[1][2] = max;
 }
 
+#line 292
 void FIELD::SetSmallMESH(int x, int y, ccModel* model)
 {
     ccMmat* mat;
@@ -166,11 +167,47 @@ void FIELD::SetSmallMESH(int x, int y, ccModel* model)
     ccModelDmaNormal* normalData;
     ccModelDmaColor* colorData;
 
+
     mat = model->mmat;
     vertexData = mat->vertexData;
     normalData = mat->normalData;
     colorData = mat->colorData;
+
     SetMeshHeight(this, model, vertexData, colorData, x, y);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 342

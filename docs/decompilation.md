@@ -8005,6 +8005,18 @@ vector transforms, quad/tag order, fade-state transitions, scratchpad restore
 and packet insertion APIs. All twelve native functions and target function
 attributes remain exact. Only `.line` changes.
 
+`FIELD::SetSmallMESH` retains its recorded `mat`, `vertexData`, `normalData`
+and `colorData` locals and the matched mesh-height helpers. Restored gaps
+and a file-scope 292 anchor reproduce all six retained real rows at retail
+lines 293–340, plus the terminator, without extra rows. Sixteen rows remain
+missing inside the helper expansions: the bounds initialization, six
+vertex/color updates and final bounding-box stores. Retail records no
+additional caller temporaries for those helpers, so preserve the boundaries
+until their source form is established. The typed pseudocode confirms the
+six coordinate pairs, asymmetric wrapping, vertex-scale conversion, color
+reads and min/max bounding-box updates. All nineteen native functions and
+target function attributes remain exact; only `.line` changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
