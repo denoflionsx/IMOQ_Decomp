@@ -4100,62 +4100,76 @@ void ccEnemyWeaponCtrl::ctrl(ccEntryObj* lobj)
 
 }
 
+#line 5697
 void ccEnemyWeaponCtrl::note(ccEntryObj* lobj, ccAnmNote* note)
 {
     ccEnemy* ene;
     ccEnemyWeapon* lwp;
-    int afw;
-    int sw;
-    int i;
-
+    int afw, sw, i;
     sw = 0;
+
+
+
     ene = (ccEnemy*)lobj;
+
+
+
+
     switch (ene->atkNum) {
     case 0:
     case 1:
     case 4:
     case 5:
-        if (note->event == 0x8005) { sw = 1;
-        }
+
+        if (note->event == 0x8005) { sw = 1; }
         break;
     case 2:
     case 3:
-        if (note->event == 0x8003) { sw = 2;
-        }
+
+        if (note->event == 0x8003) { sw = 2; }
         break;
     }
-
     switch (sw) {
     case 1:
-        afw = note->param;
-        if (afw < 1) { afw = 1;
-        }
 
-        if (afw > wpNum) { afw = wpNum;
-        }
+
+
+        afw = note->param;
+
+        if (afw < 1) { afw = 1; }
+        if (afw > wpNum) { afw = wpNum; }
 
         for (i = 0, lwp = wpTop; i < afw - 1; i++) {
             lwp = lwp->next;
         }
 
-        if (lwp && lwp->checkWeapon(ene->actNum, ene->atkNum)) {
-            lwp->flashFlag = 1; lwp->flashType = 0; lwp->flashLife = 20;
+        if (lwp) {
+
+            if (lwp->checkWeapon(ene->actNum, ene->atkNum)) {
+
+                lwp->flashFlag = 1; lwp->flashType = 0; lwp->flashLife = 20;
+            }
         }
         break;
     case 2:
+
+
         for (i = 0, lwp = wpTop; i < wpNum; i++) {
             if (lwp) {
                 if (lwp->checkWeapon(ene->actNum, ene->atkNum)) {
+
                     lwp->flashFlag = 1; lwp->flashType = 1; lwp->flashLife = 80;
                 }
-
                 lwp = lwp->next;
             }
         }
         break;
     }
+
+
 }
 
+#line 5750
 // FAKEMATCH
 static void DroppedApply(float* p)
 {

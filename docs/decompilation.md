@@ -8029,6 +8029,18 @@ remain intact. All 63 native functions match; raw changes are confined to
 match and two exact positions, and full definitions gain one exact position;
 all other type-order, variable-owned and reference metrics are unchanged.
 
+`ccEnemyWeaponCtrl::note` separates the single-weapon null guard from its
+`checkWeapon` call, following the all-weapons path. This recovers the missing
++0xfc row without changing instructions. Short event/clamp guards, grouped
+integer locals and restored gaps reproduce all 25 real rows at lines
+5698–5763, the complete line table and function attributes exactly. The
+following dropped helper retains its old source anchor. Preserve event IDs,
+attack groups, one-based weapon selection, pointer walks, check arguments,
+bitfield write order and 20/80-frame flash lifetimes. All 63 native functions
+match. Raw changes are limited to `.line` and numeric private `.strtab`
+suffixes; the complete data audit passes. Fifty-nine of the unit's 62 owned
+tables are byte-exact, with every owned function attribute matching.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

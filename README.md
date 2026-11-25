@@ -172,11 +172,11 @@ source coordinates; sixteen rows inside the mesh-height helper expansions
 remain missing. Native code and function attributes remain exact.
 
 `ccEnemyBrPart::init` reproduces its complete retail line table and function
-attributes. Fifty-eight of the 62 owned `enesub.cpp` tables are byte-exact;
+attributes. Fifty-nine of the 62 owned `enesub.cpp` tables are byte-exact;
 all 63 native functions and all owned function attributes match.
 
-All row addresses agree in 4,091 of 4,397 line tables. Of those, 4,080 also
-reproduce every column and the spacing between source lines, and 4,058 match
+All row addresses agree in 4,092 of 4,397 line tables. Of those, 4,081 also
+reproduce every column and the spacing between source lines, and 4,059 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:
