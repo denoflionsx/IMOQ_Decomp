@@ -155,7 +155,7 @@ ccEvMsgData* breedTeachMsgTbl2[3] = {
     breedTeachMsg2,
 };
 
-ccEvMsgData D_00660B40[6] = {
+ccEvMsgData pgAdultTalkMsg[6] = {
     { 0x1, 0, "The rules of the Flag Race are\0simple. Ride on your Grunty and\0get the 3 flags in the town.\0" },
     { 0x1, 0, "The basic controls of riding your\0Grunty do not change. Quit the\0race by pushing the \x81\x9B button.\0" },
     { 0x1, 0, "Flags are not in order, so you may\0grab them in any order.\0\0" },
