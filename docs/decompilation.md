@@ -7750,6 +7750,18 @@ font and sprite APIs and final packet submission remain intact. All 25 native
 functions match; the raw object changes only `.line`. This remains a partial
 line-table recovery.
 
+`ROOTTOWN01::DrawObj2` uses short conditional draws in the two clipped
+model paths, as the matched `DrawObj` does, and in the animated-object path.
+The unclipped path puts its two exclusion tests and draw in the file-local
+`DrawVisibleObj2` inline; the name is ours. Retail covers that path with one
+row, without separate continue, draw and closing rows. Both float predicates,
+the unsigned 25/26 range test, model IDs, loop bounds, rendering order and
+texture-group lock/unlock/upload APIs are preserved. Cuddled alternatives
+follow their verified rows. All 18 real rows at lines 407–435, the full line
+table and function attributes now match retail exactly. All 16 native
+functions match; raw changes are confined to `.line` and normalized compiler
+number suffixes in `.strtab`, and the data audit passes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

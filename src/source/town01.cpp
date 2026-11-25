@@ -370,47 +370,49 @@ void ROOTTOWN01::DrawObj(float* camPos)
 
 }
 
+inline void DrawVisibleObj2(STATICMODEL* model, int i, float* camPos)
+{
+    if (camPos[1] > 2600.0f && (i == 12 || (unsigned int)(i - 25) <= 1)) {
+        return;
+    }
+
+    if (camPos[0] < -3000.0f && camPos[1] < -3200.0f && (i == 21 || i == 25 || i == 28)) {
+        return;
+    }
+
+    model->Draw();
+}
+
+#line 406
 void ROOTTOWN01::DrawObj2(float* camPos)
 {
     int i;
 
+
     objTexGrp2->LockBlt();
+
     for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 3) {
             if (clip[0]) {
-                if (i != 18 && i != 20 && i != 21 && i != 23 && i != 25 && i != 26) {
-                    modelArray[i]->Draw();
-                }
-            }
-            else if (clip[1]) {
-                if (i != 18 && i != 20 && i != 21 && i != 27 && i != 28) {
-                    modelArray[i]->Draw();
-                }
-            }
-            else {
-                if (camPos[1] > 2600.0f && (i == 12 || (unsigned int)(i - 25) <= 1)) {
-                    continue;
-                }
-
-                if (camPos[0] < -3000.0f && camPos[1] < -3200.0f && (i == 21 || i == 25 || i == 28)) {
-                    continue;
-                }
-
-                modelArray[i]->Draw();
+                if (i != 18 && i != 20 && i != 21 && i != 23 && i != 25 && i != 26) modelArray[i]->Draw();
+            } else if (clip[1]) {
+                if (i != 18 && i != 20 && i != 21 && i != 27 && i != 28) modelArray[i]->Draw();
+            } else {
+                DrawVisibleObj2(modelArray[i], i, camPos);
             }
         }
-    }
 
+
+    }
     for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
         if (anmArray[i]->type == 3) {
-            if (!(camPos[0] < -3000.0f && camPos[1] < -3200.0f)) {
-                anmArray[i]->Draw();
-            }
+            if (!(camPos[0] < -3000.0f && camPos[1] < -3200.0f)) anmArray[i]->Draw();
         }
     }
 
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
 #line 437
