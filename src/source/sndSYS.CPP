@@ -1255,6 +1255,7 @@ void ccSound::bgmChange()
                             if (playtype != 2) {
                                 ccSqFade(0, 0x100, 30, 1);
                             }
+                            return;
                         }
                     }
                 }
