@@ -9435,8 +9435,7 @@ initial and frame-30 sound calls, as in the matched boss-four wave routines.
 Keep `aws` on the opening-brace row and restore recorded gaps to reproduce
 all twenty-five real rows at lines 3322–3380 and the complete retail line
 table byte for byte. Preserve animation setup, frame-25 damage, draw-layer
-changes and the speed-down pragma. The following leaf-drop handler keeps
-its prior file-scope source anchor. Native code and function attributes
+changes and the speed-down pragma. Native code and function attributes
 remain exact; only the compiler object's `.line` section changes.
 `ccBoss03::OnThinkFall` uses a two-line single-statement leaf-reset loop.
 All 27 retail row addresses match, preserving the twelve-leaf count check,
@@ -9495,7 +9494,16 @@ leaf count's remainder in `ln` before testing them, because retail starts rows a
 stores and both tests (+0x84 and +0x90, +0x38c and +0x3a8). Every sixth leaf's action
 change and the fifth leaf's target choice form a two-line single-statement `if` and an
 `else if` (no row at +0x3d8), and the laser-or-drop choice is a two-line single-statement
-`if`/`else` (none at +0x344). All 40 retail row addresses match.
+`if`/`else` (none at +0x344). Keep `proccess` on the function's opening row
+and `num`, `ln` on their guard-opening row, and join the orbit fallback `else`
+to its preceding brace. Recorded gaps reproduce all thirty-nine real rows
+at lines 3383–3478 and the complete retail line table byte for byte. Move
+the speed pragma before the function: it still covers exactly the two speed
+literals. The function's own 3382 anchor replaces its forward 3361 anchor;
+the following dropped-leaf helper keeps its prior line anchor. Preserve orbit
+arithmetic, leaf-entry API, PP decisions, skill selection and local scopes.
+All 75 compiler-only functions and function attributes remain exact; only
+the raw `.line` section changes.
 `ccBoss03Leaf::ccBoss03Leaf` clears the blink scale lanes in one chained assignment and
 the blink transparency in the next statement, as retail's row at +0x5a4 shows. It sets the
 after-image start scales in one chain and the end scales on one line (row at +0x610, none

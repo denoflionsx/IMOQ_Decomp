@@ -2333,18 +2333,28 @@ void ccBoss03::OnThinkWave()
     SpdDown(0.0f, 5.0f);
 }
 
-#line 3361
-void ccBoss03::OnThinkLeafDrop()
-{
-    int proccess;
-
 #pragma stale_hascall(0, 1)
+#line 3382
+void ccBoss03::OnThinkLeafDrop()
+{ int proccess;
     SpdUp(10.0f, 10.0f);
+
+
+
     m_bDropping = 1;
+
     ccSetDirc(&dirc[2], moveDirc, 0x100);
+
+
+
+
     if (stop || condition.hold) {
+
+
         moveSpd = 0.0f;
         ZERO_VECTOR(moveVector);
+
+
         proccess = actProccess++;
         if (proccess > 60) {
             ChangeAction(4, 3, 4);
@@ -2352,35 +2362,50 @@ void ccBoss03::OnThinkLeafDrop()
         }
     }
 
+
     if (centerDist > 1490.0f) {
+
+
         moveDirc = 1.5707964f + centerDirc - 0.17453294f;
         ccSetDirc(&dirc[2], moveDirc, 0x100);
+
         return;
     }
 
     if (centerDist < 1480.0f) {
+
+
         moveDirc = 1.5707964f + centerDirc + 1.5707964f * (1.0f - centerDist / 1500.0f);
-    }
-    else {
+    } else {
         moveDirc = 1.5707964f + centerDirc;
     }
 
-    if (m_actCnt++ >= 60) {
-        int num;
-        int ln;
-
+    if (m_actCnt++ >= 60) { int num; int ln;
         m_actCnt = 0;
+
+
         if ((num = EntryLeaf(24)) == -1) {
+
             m_actCnt = 0;
             m_bNoLeaf = 1;
+
+
+
+
+
+
+
             if (GetPP() > GetMaxPP() >> 2)
                 m_breserveLaser = 1;
             else
                 m_bReserveLeafDrop = 1;
-
             ChangeAction(0, 3, 4);
             return;
         }
+
+
+
+
 
         ln = abs(num % 6);
         if (ln == 0)
@@ -2392,12 +2417,23 @@ void ccBoss03::OnThinkLeafDrop()
             if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
                 ccItemSkillCompel(this, targetChar, skillID[abs(ccRand() % 3)], 0);
             }
-
             ChangeAction(22, 3, 4);
         }
     }
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 3425
 static inline void OrderDroppedLeaves(ccBoss03* b, int order)
 {
     ccBoss03Leaf* leaf = (ccBoss03Leaf*)b->slaveCtrl[0];
