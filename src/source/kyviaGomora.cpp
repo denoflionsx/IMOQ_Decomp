@@ -173,7 +173,7 @@ void kyviaGomora::GomoraInit(int kLv)
 
         ccsc = ccStream::GetCCSAdrs("x03");
 
-        MasterList = AllGomoraList_1[0];
+        MasterList = AllGomoraList_3[0];
         KyviaLV = kLv;
         break;
     case 4:
@@ -208,6 +208,10 @@ int kyviaGomora::GetAttribute()
     signed short* List;
 
     List = MasterList[NowListNum];
+    if (!List) {
+        NowListNum = 0;
+        List = MasterList[NowListNum];
+    }
     return List[slaveID];
 }
 
@@ -903,6 +907,12 @@ void kyviaGomora::ListStepUp(int num)
     case 2:
         if (AllGomoraList_2[num]) {
             MasterList = AllGomoraList_2[num];
+        }
+        break;
+
+    case 3:
+        if (AllGomoraList_3[num]) {
+            MasterList = AllGomoraList_3[num];
         }
         break;
 
