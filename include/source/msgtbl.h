@@ -23,5 +23,7 @@ extern ccEvMsgData pgAdultTalkMsg[];
 // Mutation: the Flag Race desk
 extern ccEvMsgData raceEntryMsg[];
 extern ccEvMsgData* raceResultMsgTbl[];
+// Mutation: completing the item registry
+extern ccEvMsgData registCompleteMsg[];
 
 #endif

@@ -7759,7 +7759,7 @@ ccEvMsgData* D_00669D70[5] = {
     D_00669D40,
 };
 
-ccEvMsgData D_00669D90[3] = {
+ccEvMsgData registCompleteMsg[3] = {
     { 0x1, 0, "Congratulations! You have\0completed the Item Completion\0Challenge!!\0" },
     { 0x1, 0, "It was a long... and difficult\0path. Thank you for your effort.\0\0" },
     { 0, 0, "CC Corp would like to give you\0this special item as a show of\0thanks.\0" },
