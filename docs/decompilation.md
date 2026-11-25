@@ -7419,6 +7419,14 @@ Preserve the 2500-unit bounds, operand order, local types and declaration
 order. Only `.line` changes in the raw object; type-order metrics and
 declaration mappings are unchanged. The magic-camera anchor stays at 1353.
 
+`ccBoss08_b::_InitElement` keeps `tbl`, `i` and `a` on its opening-brace
+row, retaining their types, order and scope. Recorded gaps precede the loop,
+status reset and pointer advance. All ten rows reproduce retail lines
+2683–2697 byte for byte. Preserve the sixteen-element loop and the existing
+animation setup/advance calls. Only `.line` changes in the raw object;
+type-order metrics and declaration mappings are unchanged. The root-drain
+anchor stays at 2699.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

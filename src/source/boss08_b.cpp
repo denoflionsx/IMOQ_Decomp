@@ -2025,18 +2025,20 @@ int ccBoss08_b::_DrawElement()
     return bDraw;
 }
 
+#line 2682
 void ccBoss08_b::_InitElement()
-{
-    BODYELEMENT_T* tbl;
-    int i;
-    ccAnm* a;
-
+{ BODYELEMENT_T* tbl; int i; ccAnm* a;
     tbl = m_elementTbl;
+
+
+
     for (i = 0; i < 16; i++) {
         a = &tbl->anm;
         a->SetAnm(anm->anmChunk, 0);
         a->AnimateForward();
+
         tbl->status = 0;
+
         tbl++;
     }
 }
