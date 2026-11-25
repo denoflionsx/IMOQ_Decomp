@@ -14,6 +14,7 @@
 #include "source/camera.h"
 
 #include "source/area03.h"
+#include "source/menu.h"
 #include "source/menuwin.h"
 #include "source/msgtbl.h"
 
@@ -51,7 +52,7 @@ EVENTAREA03::EVENTAREA03()
     r = 30;
     g = 30;
     b = 30;
-#pragma stale_hascall(0, 0, 0, 0, 1)
+#pragma stale_hascall(0, 0, 0, 1, 1)
 
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
@@ -199,7 +200,7 @@ void EVENTAREA03::Draw()
         }
 
         if (cnt == 140) {
-            ccMsg->Open(kiteSelfTalk, 0, -1, -1);
+            ccMsg->Open(kiteSelfTalk, kiteSelfTalk->GetName(), -1, -1);
             cnt++;
         }
         if (cnt == 141) {
@@ -219,4 +220,30 @@ void EVENTAREA03::Draw()
             modelArray[i]->Draw();
         }
     }
+}
+
+EVENTAREA03B::EVENTAREA03B()
+{
+    int i;
+
+    for (i = 0; i < 50; i++) {
+        modelArray[i] = 0;
+    }
+    for (i = 0; i < 25; i++) {
+        anmArray[i] = 0;
+    }
+    lgtAnm = 0;
+    lightNum = 0;
+    for (i = 0; i < 6; i++) {
+        bg[i] = 0;
+    }
+}
+
+EVENTAREA03B::~EVENTAREA03B()
+{
+}
+
+void EVENTAREA03B::Draw()
+{
+    SetPanelStatus(3, ccMenu);
 }
