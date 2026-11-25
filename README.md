@@ -105,10 +105,10 @@ anonymous types.
 
 All 26,494 named class, struct, union and enum definitions in the 213 game and
 engine files match, including repeated names, member types and layouts. Of those
-files, 207 reproduce every file-scope type and variable, including which entries
-share a type reference, under the same comparison. The other six are short
-by 14 unreferenced array entries. Every remaining declaration and reference in
-those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
+files reproduce every file-scope type and variable, including which entries
+share a type reference, under the same comparison. Six files keep retail's 14
+unreferenced array types through locals of `DroppedArrays` stand-ins that the
+link removes. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
 references between entries. Across the 213 files, 9,770 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.

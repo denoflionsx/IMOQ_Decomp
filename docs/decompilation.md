@@ -1078,11 +1078,10 @@ selects its original compilation unit. The December linker emits input object
 filenames in those records.
 
 With the January linker, the retail `.debug` section contains 13,319,143 bytes
-and the reconstruction contains 13,318,708. Fourteen unreferenced array entries
-account for 517 missing bytes. Four belong to `system.cpp`, six to `fractal.cpp`
-and one each to `libccs2.cpp`, `menuwin.cpp`, `effect.cpp` and `effect2.cpp`.
-The extra `message` locals in `BOOK::Disp03` and `BOOK::Disp04` add 41 bytes
-each. Every other compilation unit has the retail record count and byte length.
+and the reconstruction contains 13,319,225. The extra `message` locals in
+`BOOK::Disp03` and `BOOK::Disp04` add 41 bytes each. Every compilation unit has
+the retail record count; 64 file units differ from retail by four bytes in
+the four-byte padding entries between their records, which follow type order.
 
 The link copy preserves compiler-local functions unless linked assembly refers to
 them by name. This restores the retail binding of 331 function symbols across the
@@ -11963,8 +11962,8 @@ clump constructor wrapper recovers the final `char[12]`. Both interfaces are
 provisional. The file now reproduces every file-scope declaration and its
 reference targets independently of emission order.
 
-The six remaining files lack 14 retail array entries. No type or variable in
-the linked retail debug data references those entries:
+Six files had 14 retail array entries that no type or variable in the linked
+retail debug data references:
 
 | File | Unreferenced retail arrays |
 | --- | --- |
@@ -11982,7 +11981,11 @@ link-copy adapter removed their function, its symbol and its private debug
 unit, retaining all three array types. Unused array typedefs, `sizeof`-only
 declarations and unused array-parameter prototypes emitted no extra entries
 in separate probes. This establishes a possible origin for the missing types;
-their original declarations remain unknown.
+their original declarations remain unknown. Each of the six files now ends with a
+`// FAKEMATCH` `DroppedArrays` stand-in whose array locals pass their addresses
+to `SyncDCache`, so each records its array type; the link removes the function and
+keeps the types. All 213 game and engine files then reproduce retail's complete
+type multiset and reference graph.
 
 `NSPLINE::PreCalc` and `FRACTAL2::InitNaturalSpline` set the first spline key
 to frame zero and the last key to the requested size. In each function retail

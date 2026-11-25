@@ -8821,3 +8821,11 @@ int effDelAttributeGuardEntry(ccChar* tp)
 
     return -1;
 }
+
+// FAKEMATCH: locals of dropped code; retail keeps their array types
+static void DroppedArrays()
+{
+    int a0[5];
+
+    SyncDCache(a0, a0);
+}

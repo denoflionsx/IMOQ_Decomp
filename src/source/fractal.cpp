@@ -982,3 +982,21 @@ static void DroppedFractal(FRACTAL* f, float h)
     f->xy[0][0] = h;
     f->K[0] = h;
 }
+
+// FAKEMATCH: locals of dropped code; retail keeps their array types
+static void DroppedArrays()
+{
+    int a0[3];
+    int a1[3];
+    int a2[3];
+    int a3[3];
+    float a4[3];
+    float a5[3];
+
+    SyncDCache(a0, a0);
+    SyncDCache(a1, a1);
+    SyncDCache(a2, a2);
+    SyncDCache(a3, a3);
+    SyncDCache(a4, a4);
+    SyncDCache(a5, a5);
+}

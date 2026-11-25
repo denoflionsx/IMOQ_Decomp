@@ -8140,3 +8140,11 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
 
     return eff;
 }
+
+// FAKEMATCH: locals of dropped code; retail keeps their array types
+static void DroppedArrays()
+{
+    short a0[4];
+
+    SyncDCache(a0, a0);
+}

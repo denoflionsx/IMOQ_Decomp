@@ -5187,3 +5187,11 @@ static void DroppedBones(ccBoneData* bd)
     s->sv[0] = *bd;
     ccSys->spadAdrs = (upointer)s;
 }
+
+// FAKEMATCH: locals of dropped code; retail keeps their array types
+static void DroppedArrays()
+{
+    short a0[64];
+
+    SyncDCache(a0, a0);
+}

@@ -1491,3 +1491,11 @@ void ccFacePanel::Draw(float x, float y, int a)
     win->SendPacket();
     face->SendPacket();
 }
+
+// FAKEMATCH: locals of dropped code; retail keeps their array types
+static void DroppedArrays()
+{
+    char a0[3];
+
+    SyncDCache(a0, a0);
+}

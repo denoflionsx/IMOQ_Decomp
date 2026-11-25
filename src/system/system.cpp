@@ -1134,3 +1134,17 @@ static void DroppedSpad0()
     s->m0[0][0] = 0.0f;
     ccSys->spadAdrs = (upointer)s;
 }
+
+// FAKEMATCH: locals of dropped code; retail keeps their array types
+static void DroppedArrays()
+{
+    char a0[256];
+    char* a1[3];
+    _sceDmaTag* a2[4];
+    _sceDmaTag* a3[6];
+
+    SyncDCache(a0, a0);
+    SyncDCache(a1, a1);
+    SyncDCache(a2, a2);
+    SyncDCache(a3, a3);
+}
