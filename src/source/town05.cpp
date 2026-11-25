@@ -1,6 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town05.cpp"
 #include "libvu0.h"
 #include "math.h"
+#include "stdio.h"
+#include "string.h"
 #include "source/camera.h"
 #include "source/ccSaveData.h"
 #include "source/player.h"
@@ -52,6 +54,14 @@ inline void SetMapFrame(ccLayer* l)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
+// Mutation: the enlarged map covers the whole screen.
+inline void SetFullMapFrame(ccLayer* l)
+{
+#pragma stale_hascall(1, 1, 0, 1, 0, 1, 1, 1)
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+}
+
+#line 60
 ROOTTOWN05::ROOTTOWN05()
 {
     int i;
@@ -64,12 +74,17 @@ ROOTTOWN05::ROOTTOWN05()
     sceVu0FVECTOR pos = { 0.0f, 4200.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
+    char name[32];
     townCode = 4;
 
     cloudFlag = 0;
 
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
+    mapBaseLayer = new ccLayer(40, 0);
+    SetMapFrame(mapBaseLayer);
+    fullMapLayer = new ccLayer(45, 0);
+    SetFullMapFrame(fullMapLayer);
 
     mapw = 140;
     maph = 256;
@@ -86,7 +101,7 @@ ROOTTOWN05::ROOTTOWN05()
     r = 0x80;
     g = 0xC0;
     b = 0xF0;
-#pragma stale_hascall(0, 0, 0, 1, 1, 1)
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
 
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
@@ -117,9 +132,10 @@ ROOTTOWN05::ROOTTOWN05()
     map[0] = 0;
     map[1] = 0;
     map[2] = 0;
+    map[3] = 0;
 
     map[0] = new ccMask(0x80, 0x20);
-    map[0]->layer = worldman->mapLayer;
+    map[0]->layer = mapBaseLayer;
     map[0]->SetTex("town05", "TEX_sr5map1", 1);
     map[1] = new ccMask(0x80, 0x20);
     map[1]->layer = fontLayer;
@@ -127,6 +143,9 @@ ROOTTOWN05::ROOTTOWN05()
     map[2] = new ccMask(6, 6);
     map[2]->layer = worldman->mapLayer;
     map[2]->SetTex("xallow0", "TEX_xallow0", 1);
+    map[3] = new ccMask(6, 6);
+    map[3]->layer = fullMapLayer;
+    map[3]->SetTex("town05", "TEX_sr5map1", 1);
 
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -171,6 +190,22 @@ ROOTTOWN05::ROOTTOWN05()
     LensFlare[3] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_5", 0), 1);
     LensFlare[4] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
+
+    // Mutation: each omni light point flickers on its own timer.
+    for (i = 0; i < 19; i++) {
+        omniEff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
+        omniEff[i]->prim = (unsigned int)omniEff[i]->prim & ~0x20;
+        omniFrame[i] = fieldrand(omniEff[i]->patNum);
+        omniWait[i] = fieldrand(100) + 30;
+        omniCnt[i] = fieldrand(15) + 1;
+    }
+    for (i = 0; i < 19; i++) {
+        memset(name, 0, sizeof(name));
+        sprintf(name, "DMY_omnpoint%.2d", i + 1);
+        sceVu0CopyVector(omniPos[i], ((ccDummyPosChunk*)ccs->GetChunkAdrsF(name, 0))->pos);
+    }
+
+
 }
 
 ROOTTOWN05::~ROOTTOWN05()
@@ -182,9 +217,11 @@ ROOTTOWN05::~ROOTTOWN05()
     delete bg2[2];
     delete bg2[3];
 
-    for (i = 0; i < 6; i++) {
-        delete LensFlare[i];
-    }
+    for (i = 0; i < 6; i++) delete LensFlare[i];
+
+    delete mapBaseLayer;
+    delete fullMapLayer;
+    for (i = 0; i < 19; i++) delete omniEff[i];
 }
 
 void ROOTTOWN05::DrawBG()
@@ -522,6 +559,23 @@ void ROOTTOWN05::Draw()
     for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 0) {
             modelArray[i]->Draw();
+        }
+    }
+
+    worldman->SetActiveLayer(3);
+    for (i = 0; i < 19; i++) {
+        if (omniWait[i] == 0) {
+            omniEff[i]->Draw(omniPos[i], fieldrand(omniEff[i]->patNum));
+            omniCnt[i]--;
+            if (omniCnt[i] == 0) {
+                omniWait[i] = fieldrand(100) + 30;
+                omniCnt[i] = fieldrand(15) + 1;
+            }
+        } else {
+            omniWait[i]--;
+            omniEff[i]->Draw(omniPos[i], omniFrame[i]);
+            omniFrame[i]++;
+            if (omniFrame[i] == omniEff[i]->patNum) omniFrame[i] = 0;
         }
     }
 
