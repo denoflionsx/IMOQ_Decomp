@@ -8,8 +8,8 @@
 
 #pragma optimization_level 4
 
-// Outbreak: the texture window width. Retail defines it after its users and loads it each time.
-extern const float waterWidth;
+// Outbreak: the texture window width. Its integer initializer keeps it a loaded object, not a folded literal.
+const float waterWidth = 512;
 
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
@@ -201,5 +201,3 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
     ccSys->spadAdrs = (upointer)s;
     return 1;
 }
-
-const float waterWidth = 512.0f;
