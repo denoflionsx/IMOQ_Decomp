@@ -403,19 +403,18 @@ void ccBoss08_b::Main()
     condition.hold = 0;
 }
 
-#line 788
+#line 218
 // Runs the roots; quake timers shake the camera
 inline void ccBoss08_b::Slave()
-{
-    ccBoss08Root* roots;
-    int i;
-    sceVu0FVECTOR v;
-
+{ ccBoss08Root* roots; int i; sceVu0FVECTOR v;
     roots = m_rootTbl;
     for (i = 0; i < 5; i++) {
         roots->Main();
         if (roots->m_quakeTime > 0) {
             roots->m_quakeTime--;
+
+
+
             v[0] = v[1] = 30.0f;
             bossCam->QuakeCam(v);
         }

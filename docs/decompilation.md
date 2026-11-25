@@ -7427,6 +7427,15 @@ animation setup/advance calls. Only `.line` changes in the raw object;
 type-order metrics and declaration mappings are unchanged. The root-drain
 anchor stays at 2699.
 
+`ccBoss08_b::Slave` groups `roots`, `i` and `v` on the opening-brace row,
+retaining their types, order and scope. Three blank lines separate the
+quake-timer decrement from the paired quake-vector stores. All twelve rows
+reproduce retail lines 220–234 byte for byte. Preserve the five-root loop,
+virtual `Main` call, positive timer guard, vector values and quake call.
+Only `.line` changes in the raw object; type-order metrics and declaration
+mappings are unchanged. Replace the old comment anchor with 218; the damage
+handler stays at 930.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
