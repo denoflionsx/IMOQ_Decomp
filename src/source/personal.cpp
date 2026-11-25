@@ -8907,7 +8907,88 @@ int ccAI::ChatCommandHealPlz()
 }
 
 // Returns 1 if it acts itself
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ResurrectSPC__4ccAIFi);
+int ccAI::ResurrectSPC(int danger)
+{
+    int i; int nm;
+    int sid;
+    int iid;
+    ccSpcChar* op;
+    ccSpcChar* tp;
+    ccCondition* cd;
+    if (selfFlag) return 0;
+
+    iid = SearchItemListBySkill(180);
+    sid = CheckSkillList(180) && ccSkillCostCheck(bodyPtr, 180) ? 1 : 0;
+
+    if (iid == -1 && !sid) return 0;
+
+    for (i = 0; i < 3; i++)
+        if (getPartyMenberID(i) != CharacterIDOf(bodyPtr)) {
+            tp = (ccSpcChar*)getPartyMenberChar(i);
+            if (tp && tp->partyFlag > 0) {
+                cd = &tp->condition;
+                if (cd->dead != 0 && cd->dead != 5) {
+                    if (!CheckSolution(0x50000, tp)) {
+                        if (!danger) {
+                            if (sid == 1) {
+                                SysMsgFromMeToMe(0x50000, tp, GetFirstTime() ? 30 : 1, 0, 0);
+
+                                if (firstTime) firstTime = 0;
+                                return 1;
+                            }
+
+                            if (iid != -1) {
+                                if (game->inBattle != 1) {
+                                    op = (ccSpcChar*)CheckSkillOtherSPC(180);
+                                    if (op) {
+                                        if (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1)) {
+                                            nm = tp->CheckSysMsgID();
+                                            if (checkSkillOtherSPCFlag != -1) nm |= 0xB0000;
+                                            else { nm |= 0x50000; }
+                                            ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, GetFirstTime() ? 30 : 1, checkSkillOtherSPCFlag, 0);
+                                            continue;
+                                        }
+                                    }
+                                }
+
+                                SysMsgFromMeToMe(0xB0000, tp, GetFirstTime() ? 30 : 1, iid, 0);
+
+                                if (firstTime) firstTime = 0;
+                                return 1;
+                            }
+                        } else {
+                            if (iid != -1) {
+                                if (game->inBattle != 1) {
+                                    op = (ccSpcChar*)CheckSkillOtherSPC(180);
+                                    if (op) {
+                                        if (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1)) {
+                                            nm = tp->CheckSysMsgID();
+                                            if (checkSkillOtherSPCFlag != -1) nm |= 0xB0000;
+                                            else { nm |= 0x50000; }
+                                            ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, GetFirstTime() ? 30 : 1, checkSkillOtherSPCFlag, 0);
+                                            continue;
+                                        }
+                                    }
+                                }
+
+                                SysMsgFromMeToMe(0xB0000, tp, GetFirstTime() ? 30 : 1, iid, 0);
+
+                                if (firstTime) firstTime = 0;
+                                return 1;
+                            } else if (sid == 1) {
+                                SysMsgFromMeToMe(0x50000, tp, GetFirstTime() ? 30 : 1, 0, 0);
+
+                                if (firstTime) firstTime = 0;
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    return 0;
+}
 
 #line 15405
 
