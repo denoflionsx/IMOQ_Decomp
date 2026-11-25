@@ -32,7 +32,7 @@ ccSRData g_srDataRadioActor[] = {
     { 0, 9, "                     Masumi Asano" },
     { 0, 10, "    Orca             Kirk Thornton" },
     { 0, 11, "                     Yasunori Masutani" },
-    { 0, 12, "    Balmung          Doug Erholtz" },
+    { 0, 12, "    Balmung          Crispin Freeman" },
     { 0, 13, "                     Nobuyuki Hiyama" },
     { 0, 14, "    Helba            Mary McGlynn" },
     { 0, 15, "                     Yumi Touma" },
@@ -85,19 +85,46 @@ ccSRData g_srDataRadioActor4[] = {
 };
 
 ccSRData g_srDataRadioActor5[] = {
-    { 0, 3, "    CAST" },
-    { 0, 5, "    Michelle Ruff      Dan Lorge" },
-    { 0, 6, "    Kirk Baily         Bill Timoney" },
-    { 0, 7, "    Dan Warren         Rebecca Forstadt" },
-    { 0, 8, "    Eddie Frierson     Jameson Price" },
-    { 0, 9, "    Tina Carlisi       Mike Forest" },
-    { 0, 10, "    Barbara Nickell    Greg Fitzpatrick" },
-    { 0, 11, "    Matt Laborteaux    Mike Soritch" },
-    { 0, 12, "    Peter Doyle        Annette Culp" },
+    { 0, 2, "    CAST" },
+    { 0, 4, "    Michelle Ruff      Dan Lorge" },
+    { 0, 5, "    Kirk Baily         Bill Timoney" },
+    { 0, 6, "    Dan Warren         Rebecca Forstadt" },
+    { 0, 7, "    Eddie Frierson     Jameson Price" },
+    { 0, 8, "    Tina Carlisi       Mike Forest" },
+    { 0, 9, "    Barbara Nickell    Greg Fitzpatrick" },
+    { 0, 10, "    Matt Laborteaux    Mike Soritch" },
+    { 0, 11, "    Peter Doyle        Annette Culp" },
+    { 0, 12, "    Sy Prescott        Doug Erholtz" },
     { 0, 14, "    Tomoyuki Kouno     Kan Tanaka" },
     { 0, 15, "    Takayuki Yamaguchi Takahiro Sakurai" },
     { 0, 16, "    Yuuko Kaida        Kyouko Tsuruno" },
     { 0, 17, "    Rie Kanda          Gabriel Judek" },
+};
+
+ccSRData g_srDataRadioActor6[] = {
+    { 0, 3, "    CAST" },
+    { 0, 6, "    Tsukasa          Brianne Siddal" },
+    { 0, 7, "                     Mitsuki Saiga" },
+    { 0, 8, "    Mimiru           Amanda Winn Lee" },
+    { 0, 9, "                     Megumi Toyoguchi" },
+    { 0, 10, "    Bear             Paul Mercier" },
+    { 0, 11, "                     Kazuhiro Nakata" },
+    { 0, 12, "    Subaru           Kim Mai Guest" },
+    { 0, 13, "                     Kaori Nazuka" },
+    { 0, 14, "    BT               Donna Rawlins" },
+    { 0, 15, "                     Akiko Hiramatsu" },
+};
+
+ccSRData g_srDataRadioActor7[] = {
+    { 0, 3, "    CAST" },
+    { 0, 6, "    Silver Knight    Douglas Rye" },
+    { 0, 7, "                     Isshin Chiba" },
+    { 0, 8, "    Sora             Dave Wittenberg" },
+    { 0, 9, "                     Hiroshi Yanaka" },
+    { 0, 10, "    Crim             Lex Lang" },
+    { 0, 11, "                     Shinichiro Miki" },
+    { 0, 12, "    A-20             Sandy Fox" },
+    { 0, 13, "                     Atsuko Enomoto" },
 };
 
 ccSRData g_srDataJpRec[] = {
@@ -195,11 +222,10 @@ ccSRData g_srDataUsStaff[] = {
     { 0, 8, "   Localization        Minako Takahashi" },
     { 0, 9, "                       Rika Maruya" },
     { 0, 10, "                       Roy Brewer" },
-    { 0, 11, "                       Marlon Okazaki" },
-    { 0, 13, "                  KLS  Sachiko Kiyosue" },
+    { 0, 12, "   Debugging           Jeremy Johnson" },
+    { 0, 13, "                       Chong Pak" },
     { 0, 15, "   Special Thanks to   Charles McCarter" },
-    { 0, 16, "                       Shu Takahara" },
-    { 0, 17, "                       Ken Fukaki" },
+    { 0, 16, "                       PCB Productions" },
 };
 
 ccSRData g_srDataWebDesign[] = {
@@ -264,23 +290,25 @@ ccSRData g_srDataTobeContinued[] = {
 // Unused
 ccSRData g_srDataHomePage[1];
 
-ccSRDataGrp g_srDataGrp[29] = {
+ccSRDataGrp g_srDataGrp[31] = {
     { 0, 1, "TEX_xdsbac00" },
     { g_srDataCharacterDesign, sizeof(g_srDataCharacterDesign) / sizeof(ccSRData), "TEX_xdsbac01" },
     { g_srDataScriptEditor, sizeof(g_srDataScriptEditor) / sizeof(ccSRData), "TEX_xdsbac02" },
     { g_srDataScenario, sizeof(g_srDataScenario) / sizeof(ccSRData), "TEX_xdsbac03" },
     { g_srDataRadioActor, sizeof(g_srDataRadioActor) / sizeof(ccSRData), "TEX_xdsbac04" },
-    { g_srDataRadioActor2, sizeof(g_srDataRadioActor2) / sizeof(ccSRData), "TEX_xdsbac05" },
+    { g_srDataRadioActor2, sizeof(g_srDataRadioActor2) / sizeof(ccSRData), "TEX_xdsbac26" },
     { g_srDataRadioActor3, sizeof(g_srDataRadioActor3) / sizeof(ccSRData), "TEX_xdsbac06" },
-    { g_srDataRadioActor4, sizeof(g_srDataRadioActor4) / sizeof(ccSRData), "TEX_xdsbac07" },
-    { g_srDataRadioActor5, sizeof(g_srDataRadioActor5) / sizeof(ccSRData), "TEX_xdsbac26" },
+    { g_srDataRadioActor4, sizeof(g_srDataRadioActor4) / sizeof(ccSRData), "TEX_xdsbac05" },
+    { g_srDataRadioActor6, sizeof(g_srDataRadioActor6) / sizeof(ccSRData), "TEX_xdsbac27" },
+    { g_srDataRadioActor7, sizeof(g_srDataRadioActor7) / sizeof(ccSRData), "TEX_xdsbac28" },
+    { g_srDataRadioActor5, sizeof(g_srDataRadioActor5) / sizeof(ccSRData), "TEX_xdsbac07" },
     { g_srDataJpRec, sizeof(g_srDataJpRec) / sizeof(ccSRData), "TEX_xdsbac08" },
     { g_srDataUsRec, sizeof(g_srDataUsRec) / sizeof(ccSRData), "TEX_xdsbac09" },
     { g_srDataUsRec2, sizeof(g_srDataUsRec2) / sizeof(ccSRData), "TEX_xdsbac10" },
     { g_srDataMove, sizeof(g_srDataMove) / sizeof(ccSRData), "TEX_xdsbac11" },
     { g_srDataCC_Plan_Graphic, sizeof(g_srDataCC_Plan_Graphic) / sizeof(ccSRData), "TEX_xdsbac12" },
     { g_srDataCC_Graphic2, sizeof(g_srDataCC_Graphic2) / sizeof(ccSRData), "TEX_xdsbac13" },
-    { g_srDataCC_Program, sizeof(g_srDataCC_Program) / sizeof(ccSRData), "TEX_xdsbac14" },
+    { g_srDataCC_Program, sizeof(g_srDataCC_Program) / sizeof(ccSRData), "TEX_xdsbac29" },
     { g_srDataCC_Sound, sizeof(g_srDataCC_Sound) / sizeof(ccSRData), "TEX_xdsbac15" },
     { g_srDataUsStaff, sizeof(g_srDataUsStaff) / sizeof(ccSRData), "TEX_xdsbac16" },
     { g_srDataWebDesign, sizeof(g_srDataWebDesign) / sizeof(ccSRData), "TEX_xdsbac17" },
