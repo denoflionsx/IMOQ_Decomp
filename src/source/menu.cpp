@@ -22954,11 +22954,85 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRaceMenu__10ccMenuCtrlFv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRaceMenuDisp__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRecordMenu__10ccMenuCtrlFv);
+// Mutation: the Flag Race records stay up until a button is pressed
+void ccMenuCtrl::GusoRecordMenu()
+{
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 1;
+        ccChangeCmndTarget(0);
+        proccess++;
+        break;
+    case 1:
+        if (OkCancelPush()) {
+            ccChangeCmndTarget(cmndTargetPrev);
+            ccSeOn(19);
+            BackMenu();
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRecordMenuDisp__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RegistNpcMenu__10ccMenuCtrlFv);
+// Mutation: the registry keeper; talk, or open the item registry
+void ccMenuCtrl::RegistNpcMenu()
+{ ccMenuList* ml; ccCharBaseParam* base; ccEvMsgData** msgp; ccEvMsgData* msg; int i;
+    ml = &menuList[menu];
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        ExtractListNames(this);
+        if (firstTime) {
+            base = cmndTarget->GetBaseParam();
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
+                msgp = (ccEvMsgData**)base->msg;
+                msg = msgp[game->server];
+                OpenTalk(msg, cmndTarget->base->name);
+            }
+            ml->select = 0;
+        }
+        talkNum = 1;
+        mapStatus = 3;
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+
+        if (!ccCheckTarget(cmndTarget)) {
+            mapStatus = 1;
+            CloseMenu();
+            ccMsg->Close();
+            break;
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+            mapStatus = 1;
+            CloseMenu();
+            ccMsg->Close();
+        } else if (i == saveData->assignPADok) {
+            if (ml->select) {
+                if (!still) {
+                    ccSleepAllThread();
+                    StillOn();
+                }
+                ccChangeCmndTarget(0);
+            }
+            ChangeMenu();
+            ccMsg->Close();
+        }
+        break;
+    }
+}
 
 static short D_006822E0[4][2] = { { 6, 0 }, { 4, 0 }, { 3, 0 }, { 2, 0 } };
 static int D_006822F0[4][6] = {
