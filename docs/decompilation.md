@@ -7396,6 +7396,13 @@ and full-definition original-position counts each lose one; subsequences,
 variable-owned types and declaration mappings are unchanged. A forward 2691
 directive preserves the following setup helper's original comment line.
 
+`ccThBoss08bDelete` leaves one blank line between its opening brace and
+`delete`. With the file-scope anchor at 565, all three rows reproduce retail
+lines 566–569 byte for byte. Keep the pointer's null check and virtual
+destructor dispatch unchanged. Only `.line` changes in the raw object;
+type-order metrics and declaration mappings are unchanged. The following thread comment retains its original logical line through a 93
+directive.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

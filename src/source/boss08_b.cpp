@@ -186,11 +186,14 @@ static const char* boss08WaveBarriar;
 
 static const char* boss08DmgBarriar = "ANM_ex8bdmg0";
 
+#line 565
 static void ccThBoss08bDelete(void* bs)
 {
+
     delete (ccBoss08_b*)bs;
 }
 
+#line 93
 // Runs the second form until it exits
 void ccThBoss08b_Main(ccTscb* tscb)
 {
