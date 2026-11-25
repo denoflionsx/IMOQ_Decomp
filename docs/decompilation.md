@@ -7630,6 +7630,16 @@ continues to cover only the final speed call's two literals. Native code
 and function attributes remain exact; only the compiler object's `.line`
 section changes.
 
+`ccBoss03::OnThinkNeedle` groups its vector/float declarations in their
+original order, with the first two vectors on the opening-brace row and
+`mr` retaining its position between vector groups. Omit the redundant final
+switch-arm break and restore recorded gaps to reproduce all thirty-five
+real rows at lines 2960–3035 and the complete retail line table byte for
+byte. Preserve matrix/vector APIs, target fallback, both post-incremented
+counters, projectile arguments and the recorded unused vector setup. Native
+code and function attributes remain exact; only the compiler object's `.line`
+section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -1845,31 +1845,30 @@ void ccBoss03::OnThinkDataDrainAtk()
 }
 
 #line 2942
+#line 2959
 void ccBoss03::OnThinkNeedle()
-{
-    sceVu0FVECTOR npos;
-    sceVu0FVECTOR nposP;
+{ sceVu0FVECTOR npos, nposP;
     sceVu0FMATRIX mr;
-    sceVu0FVECTOR ep;
-    sceVu0FVECTOR epr;
-    sceVu0FVECTOR pr;
-    sceVu0FVECTOR tpos;
-    float v;
-    float vr;
-
+    sceVu0FVECTOR ep, epr, pr, tpos;
+    float v, vr;
     sceVu0UnitMatrix(mr);
+
     npos[0] = 0.0f;
     npos[1] = -465.0f;
     npos[2] = 200.0f;
     npos[3] = 1.0f;
+
     sceVu0TransMatrix(mr, mr, npos);
     sceVu0RotMatrixZ(mr, mr, dirc[2]);
     sceVu0TransMatrix(mr, mr, posP);
     ZERO_VECTOR(nposP);
     sceVu0ApplyMatrix(nposP, mr, nposP);
+
     ccTransPosP2W(npos, nposP);
+
     switch (actProccess) {
     case 0:
+
         if (ccCheckTarget(targetChar) == 0) {
             targetChar = SelectTarget(0, 999999.0f);
             if (!targetChar) {
@@ -1877,30 +1876,51 @@ void ccBoss03::OnThinkNeedle()
                 break;
             }
         }
-
         actProccess++;
+
         break;
     case 1:
+
         if (actCount++ > 20) {
+
+
+
             sceVu0CopyVector(tpos, targetPos);
             sceVu0CopyVector(ep, tpos);
             ZERO_VECTOR(pr);
             ZERO_VECTOR(epr);
             epr[0] = 500.0f;
+
+
+
             ccBossEffNeedleCreate(npos, 0.0f, v = 50.0f, vr = 0.3f, 0x80, 3, 15, 15);
             actProccess++;
             actCount = 0;
         }
         break;
     case 2:
+
         if (actCount++ == 2) {
+
             ccBossSkillDamage(this, npos, 11);
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         if (actCount >= 35) {
             ChangeAction(0, 3, 4);
         }
-        break;
     }
 }
 
