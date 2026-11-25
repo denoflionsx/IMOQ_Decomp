@@ -36,7 +36,6 @@
 #include "source/vector.h"
 #include "source/personal.h"
 #include "source/menumsg.h"
-#include "include_asm.h"
 
 inline void StopLattice(ccLattice* l)
 {
@@ -1508,7 +1507,63 @@ void ccSPC::Sleep(int playerOnly)
 }
 
 #line 2806
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Wakeup__5ccSPCFi);
+void ccSPC::Wakeup(int playerOnly)
+{
+    int i;
+    int num;
+    int spcID;
+    ccSpcChar* sp;
+
+    if (playerOnly == 0) {
+        num = 5;
+    }
+    else {
+        num = 1;
+    }
+
+    // The early continue matters: with Infection's nested test, MWCC's optimizer keeps the
+    // dead case labels of ResetArmsEffect's switch and no longer turns num into a movn.
+    for (i = 0; i < num; i++) {
+        spcID = registry[i].id;
+        if (spcID == -1) {
+            continue;
+        }
+
+        sp = registry[i].charPtr;
+        if (sp->partyFlag == 1) {
+            sp->skillID = 0;
+            sp->skillStatus = 0;
+
+            if (game->area == 0) {
+                sp->actNum = 2;
+            }
+            else {
+                sp->actNum = 0;
+            }
+            sp->actNumOld = -1;
+            sp->armsEffectSW = 0;
+            sp->restraintSW = 0;
+            sp->trajectorySW = 0;
+            sp->pauseSW = 0;
+
+            sp->moveFlag = 0;
+            sp->stopFlag = 1;
+            sp->runFlag = 0;
+
+            sp->ConditionAdjustment();
+
+            ResetArmsEffect(sp);
+
+            ccEntryCmnd(sp);
+
+            ccWakeThread(sp->tptr);
+        }
+    }
+
+    if (!playerOnly) {
+        ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
+    }
+}
 #line 2848
 
 
