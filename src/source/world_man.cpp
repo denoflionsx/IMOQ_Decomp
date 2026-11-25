@@ -916,7 +916,140 @@ int WORLD_MAN::IsProtectArea()
 }
 
 #line 929
-INCLUDE_ASM("asm/main/nonmatchings/source/world_man", SetDungeonTypeFromField__9WORLD_MANFv);
+void WORLD_MAN::SetDungeonTypeFromField()
+{
+    EVENTAREA_INFO* info;
+
+    info = FindEventAreaInfo(eventAreaNumber);
+
+
+
+
+    // Mutation: event flag 314.62 gives event areas their unhacked dungeons
+    if (eventAreaNumber == 0 || (saveData->eventFlag[314] & 0x4000000000000000L)) {
+        if (eventAreaNumber == 21 || eventAreaNumber == 18 || eventAreaNumber == 16 || eventAreaNumber == 66 || eventAreaNumber == 91 || eventAreaNumber == 120) {
+            switch (eventAreaNumber) {
+            case 21:
+                dungeonType[0] = 2;
+                break;
+            case 18:
+                dungeonType[0] = 0;
+                break;
+            case 16:
+            case 91:
+                dungeonType[0] = 3;
+                break;
+            case 66:
+                dungeonType[0] = 1;
+                break;
+            case 120:
+                dungeonType[0] = 3;
+                break;
+            }
+        }
+        else switch (fieldtype) {
+        case 0:
+            dungeonType[0] = 2;
+            break;
+        case 1:
+            dungeonType[0] = 1;
+            break;
+        case 2:
+        case 3:
+            dungeonType[0] = 3;
+            break;
+        case 4:
+            dungeonType[0] = 8;
+            dungeonType[1] = 2;
+            break;
+        case 5:
+        case 6:
+            dungeonType[0] = 1;
+            break;
+        case 7:
+            dungeonType[0] = 0;
+            break;
+        case 8:
+            dungeonType[0] = 3;
+            break;
+        case 9:
+            dungeonType[0] = 2;
+            break;
+        case 10:
+            dungeonType[0] = 0;
+            break;
+        default:
+            dungeonType[0] = 0;
+            break;
+        }
+    }
+    else {
+        switch (eventAreaNumber) {
+        case -1:
+            break;
+        case 21:
+            dungeonType[0] = 6;
+            break;
+        case 18:
+            dungeonType[0] = 4;
+            break;
+        case 16:
+        case 91:
+            dungeonType[0] = 7;
+            break;
+        case 66:
+            dungeonType[0] = 5;
+            break;
+        case 120:
+            dungeonType[0] = 3;
+            break;
+        default:
+            switch (fieldtype) {
+            case 0:
+                if (info->flag == 3) dungeonType[0] = 6;
+                else { dungeonType[0] = 2;
+                } break;
+            case 1:
+                if (info->flag == 3) dungeonType[0] = 5;
+                else { dungeonType[0] = 1;
+                } break;
+            case 9:
+                if (info->flag == 3) dungeonType[0] = 6;
+                else { dungeonType[0] = 2;
+                } break;
+            case 2:
+            case 3:
+            case 8:
+                if (info->flag == 3) dungeonType[0] = 7;
+                else { dungeonType[0] = 3;
+                } break;
+            case 4:
+                if (info->flag == 3) dungeonType[0] = 9;
+                else { dungeonType[0] = 8;
+                }
+                if (info->flag == 3) dungeonType[1] = 6;
+                else { dungeonType[1] = 2;
+                } break;
+            case 5:
+            case 6:
+                if (info->flag == 3) dungeonType[0] = 5;
+                else { dungeonType[0] = 1;
+                } break;
+            case 7:
+            case 10:
+                if (info->flag == 3) dungeonType[0] = 4;
+                else { dungeonType[0] = 0;
+                } break;
+            default:
+                dungeonType[0] = 4;
+                break;
+            }
+            break;
+        }
+    }
+
+
+}
 
 EVENTAREA_INFO* WORLD_MAN::GetEventAreaInfo()
 {
@@ -940,7 +1073,167 @@ static inline EVENTAREACCS* FindEventAreaCCS(int code)
 }
 
 #line 1054
-INCLUDE_ASM("asm/main/nonmatchings/source/world_man", RequestCCS__9WORLD_MANFi);
+void WORLD_MAN::RequestCCS(int f)
+{
+    EVENTAREA_INFO* info;
+    EVENTAREACCS* evarea;
+
+
+
+    ccAddFileListName(0, "xallow0.ccs");
+
+    switch (f) {
+    case 0:
+
+        if (saveData->crisis) {
+            ccAddFileListName(15, TownDCCS[game->GetTown()]);
+        } else {
+            ccAddFileListName(15, TownCCS[game->GetTown()]);
+        }
+
+
+
+
+        switch (game->GetTown()) {
+        case 0:
+            ccAddFileListName(15, "WAT1.CCS");
+            break;
+        case 1:
+        case 4:
+            ccAddFileListName(15, "town_z.CCS");
+            break;
+        case 3:
+            ccAddFileListName(15, "town_z.CCS");
+            break;
+        }
+
+        break;
+    case 1:
+        eventAreaNumber = game->GetField();
+        info = FindEventAreaInfo(eventAreaNumber);
+
+        if (game->GetField()) {
+
+            if (info->model == 0) {
+                if (info->flag == 3 && !(saveData->eventFlag[314] & 0x4000000000000000L)) {
+
+                    FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
+
+                    ccAddFileListName(16, FIELDINFO2[fieldtype].ccsname);
+                    ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
+                } else {
+                    ccAddFileListName(16, FIELDINFO[fieldtype].ccsname);
+
+                    // Mutation: the crisis keeps the normal field under the hacked sky
+                    if (saveData->crisis) {
+                        FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
+                        ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
+                    } else {
+                        FIELDINFO[fieldtype].backname[4] = bgnum + '1';
+                        ccAddFileListName(16, FIELDINFO[fieldtype].backname);
+                    }
+                }
+
+                if (game->GetServer() == 0 || game->GetServer() == 1 || game->GetServer() == 2 || game->GetServer() == 3 || game->GetServer() == 4) {
+                    ccAddFileListName(16, tobjName[game->GetServer()]);
+                } ccAddFileListName(16, "field_eff.CCS");
+
+                if (fieldtype == 0 || fieldtype == 1 || fieldtype == 2 || fieldtype == 3) {
+                    ccAddFileListName(16, "sfzair1.CCS");
+                }
+            }
+            else {
+                evarea = FindEventAreaCCS(eventAreaNumber);
+                ccAddFileListName(18, evarea->ccsname);
+
+                if (eventAreaNumber == 8) {
+                    ccAddFileListName(18, "se4_8.CCS");
+                }
+                if (eventAreaNumber == 12) {
+                    ccAddFileListName(18, "se4_9.CCS");
+                }
+                ccAddFileListName(15, "town_z.CCS");
+            }
+
+        }
+        else {
+            if (worldman->hackFlag != 3) {
+                ccAddFileListName(16, FIELDINFO[fieldtype].ccsname);
+                FIELDINFO[fieldtype].backname[4] = bgnum + '1';
+                FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
+                if (saveData->crisis) {
+                    ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
+                } else {
+                    ccAddFileListName(16, FIELDINFO[fieldtype].backname);
+                }
+            } else {
+                FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
+                ccAddFileListName(16, FIELDINFO2[fieldtype].ccsname);
+                ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
+            }
+            if (game->GetServer() == 0 || game->GetServer() == 1 || game->GetServer() == 2 || game->GetServer() == 3 || game->GetServer() == 4) {
+                ccAddFileListName(16, tobjName[game->GetServer()]);
+            }
+            ccAddFileListName(16, "field_eff.CCS");
+
+            if (fieldtype == 0 || fieldtype == 1 || fieldtype == 2 || fieldtype == 3) {
+                ccAddFileListName(16, "sfzair1.CCS");
+            } }
+        break;
+    case 2:
+
+
+        SetDungeonTexClut();
+
+
+
+
+
+
+        if (texType == 1) { ccAddFileListName(17, DungeonName2[dungeonType[game->GetDungeon()] * 2]); }
+        else { ccAddFileListName(17, DungeonName[dungeonType[game->GetDungeon()] * 2]);
+        }
+        if (dungeonType[game->GetDungeon()] == 8 || dungeonType[game->GetDungeon()] == 9) {
+            ccAddFileListName(16, "field_eff.CCS");
+        }
+
+
+
+
+        switch (eventAreaNumber) {
+        case 16:
+            ccAddFileListName(18, "se1_7_2.ccs");
+            break;
+        case 91:
+            ccAddFileListName(18, "se3_5_2.ccs");
+            break;
+        case 23:
+            ccAddFileListName(18, "se1_3.ccs");
+            break;
+        case 25:
+            ccAddFileListName(18, "se1_4.ccs");
+            break;
+        case 71:
+            ccAddFileListName(18, "se3_1.ccs");
+            break;
+        case 77:
+            ccAddFileListName(18, "se3_3.ccs");
+            break;
+        case 101:
+            ccAddFileListName(18, "se4_2.ccs");
+            break;
+        case 48:
+
+
+
+            if (game->GetDungeon() == 1) { ccAddFileListName(18, "se2_2.ccs");
+            }
+            break;
+        }
+        break;
+    }
+
+}
 #line 1193
 
 void WORLD_MAN::RoomSelect(int floor, int block)
@@ -956,7 +1249,147 @@ void WORLD_MAN::RoomSelect(int floor, int block)
 }
 
 #line 1219
-INCLUDE_ASM("asm/main/nonmatchings/source/world_man", Enter__9WORLD_MANFPf);
+void WORLD_MAN::Enter(float* pos)
+{
+    EVENTAREA_INFO* info;
+    int n;
+    warpFlag = 0;
+
+    switch (flag) {
+    case 0:
+        break;
+    case 1:
+
+
+
+
+        eventAreaNumber = game->GetField();
+        info = FindEventAreaInfo(eventAreaNumber);
+
+        if (game->GetField()) {
+
+
+            if (info->model == 1) {
+                switch (eventAreaNumber) {
+                case 15:
+                    if (game->GetBlock() == 0 || game->GetBlock() == -1) {
+                        ((EVENTAREA02*)eventmap)->ChangeBlock(1);
+                        game->ChangeScene(-2, -2, -2, -2, -2, 1);
+                    } else {
+                        ((EVENTAREA02*)eventmap)->ChangeBlock(0);
+                        game->ChangeScene(-2, -2, -2, -2, -2, 0);
+                    }
+                    break;
+                case 16:
+                case 91:
+                    if (game->GetBlock() == 0 || game->GetBlock() == -1) {
+                        game->ChangeArea(2, 0);
+                    } else {
+                        ((EVENTAREA07*)eventmap)->ChangeBlock(0);
+                        game->ChangeScene(-2, -2, -2, -2, -2, 0);
+                    }
+                    break;
+                case 66:
+                    game->ChangeArea(2, 0);
+                    break;
+                case 67:
+                    break;
+                }
+            }
+            else {
+                position[0] = 0.0f;
+                position[1] = 0.0f;
+                position[2] = 0.0f;
+                position[3] = 0.0f;
+                game->ChangeArea(2, 0);
+            }
+        }
+        else {
+            position[0] = 0.0f;
+            position[1] = 0.0f;
+            position[2] = 0.0f;
+            position[3] = 0.0f;
+            game->ChangeArea(2, 0);
+        }
+        break;
+    case 2:
+
+
+
+        n = dungeon[game->GetDungeon()]->GotoNextRoom(position, pos);
+
+        if (n == -100) {
+            break;
+        }
+        if (n != 15 && n != -1 && n != -255) {
+            game->ChangeScene(-2, -2, -2, -2, -2, n);
+        } else { if (n == 15) {
+
+                if (game->GetFloor() == 0) {
+                    if (fieldtype != 4) {
+                        if (eventAreaNumber) { game->ChangeArea(1, eventAreaNumber); }
+                        else { game->ChangeArea(1, 0);
+                        } }
+                    else {
+                        entryFlag[game->GetDungeon() + 1] = 0;
+                        game->ChangeScene(2, -2, -2, 0, 0, GetLastRoom());
+                    }
+                } else {
+                    dungeon[game->GetDungeon()]->level--;
+                    game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), dungeon[game->GetDungeon()]->GetDownRoom());
+                }
+            } else if (n == -1) {
+
+                if (fieldtype != 4) {
+                    dungeon[game->GetDungeon()]->level++;
+                    game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), 0);
+                }
+                else {
+                    switch (game->GetDungeon()) {
+                    case 0:
+
+                        entryFlag[game->GetDungeon() + 1] = 0;
+                        lastRoom = game->GetBlock();
+                        game->ChangeScene(2, -2, -2, 1, 0, 0);
+                        break;
+                    case 1:
+                        dungeon[game->GetDungeon()]->level++;
+                        game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), 0);
+                        break;
+                    }
+                }
+            } else if (n == -255) {
+                switch (eventAreaNumber) {
+                case 27:
+                    game->ChangeArea(1, 1);
+                    // Fall through
+                case 46: game->ChangeArea(1, 2);
+                    break;
+                case 73:
+                    game->ChangeArea(1, 4);
+                    break;
+                case 47:
+
+
+
+                    if (volumeNum == 2) {
+                        game->ChangeArea(1, 9); }
+                    else {
+                        game->ChangeArea(1, 10);
+                    } break;
+                case 108:
+                    game->ChangeArea(1, 12);
+                    break;
+                case 66:
+                    game->ChangeArea(1, 67);
+                    break;
+                }
+            }
+        }
+        break;
+    }
+
+}
 
 void WORLD_MAN::GoField()
 {
@@ -2165,7 +2598,10 @@ void WORLD_MAN::Get3DPos(float* pos3d, float* pos2d)
     return;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/world_man", Get2DMapPtr__9WORLD_MANFv);
+unsigned char* WORLD_MAN::Get2DMapPtr()
+{
+    return dungeon[game->dungeon]->smallmap[dungeon[game->dungeon]->level][0];
+}
 
 void WORLD_MAN::Get2DMapInfo(int* data)
 {
