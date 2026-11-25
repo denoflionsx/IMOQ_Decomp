@@ -7554,6 +7554,13 @@ force-field pointers, synchronization and texture APIs, generator start order
 and recorded locals. `ccBoss03::CheckEpitaph` likewise retains the multiline
 getter; its closing brace adds a row at `+0xC` beyond retail's single real row.
 
+`ccBoss03Leaf::ChangeAction` leaves the single animation replacement under
+an unbraced guard and resets `anmStatus` on the next source line. The six
+real rows at lines 4834–4839 then reproduce the complete retail line table
+byte for byte. Preserve the qualified base action call, short parameters,
+chunk lookup and animation API. Native code and function attributes remain
+exact; only the compiler object's `.line` section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

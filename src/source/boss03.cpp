@@ -3274,13 +3274,12 @@ void ccBoss03Leaf::Order(int n)
     }
 }
 
+#line 4833
 void ccBoss03Leaf::ChangeAction(short act, short forbid, int af)
 {
     ccBoss::ChangeAction(act, forbid, af);
-    if (af && actNum == 21) {
+    if (af && actNum == 21)
         anm->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_ex31exp1", 0), 0);
-    }
-
     anmStatus = 0;
 }
 
