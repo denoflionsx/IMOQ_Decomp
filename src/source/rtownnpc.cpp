@@ -3,6 +3,7 @@
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
+#include "source/ccSaveData.h"
 #include "source/ccnavi.h"
 #include "source/common.h"
 #include "source/entctrl.h"
@@ -16,8 +17,10 @@
 #include "source/mother.h"
 #include "source/player.h"
 #include "source/roottown.h"
+#include "source/vector.h"
 #include "source/world_man.h"
 #include "string.h"
+#include "include_asm.h"
 #include "source/sndlib.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -411,22 +414,22 @@ static char** rtpcChatMes[4] = {
     rtpc4ChatTbl,
 };
 
-static const char markerTbl1[5][4] = { { 38, -1, 0, 0 }, { 65, 69, 70, 71 }, { 44, -1, 0, 0 }, { 90, 10, 98, 100 }, { 24, 26, 29, 28 } };
-static const char markerTbl2[5][4] = { { 38, -1, 0, 1 }, { 1, 68, 69, 72 }, { 44, -1, 0, 1 }, { 70, 36, 28, 20 }, { 24, 26, 29, 28 } };
-static const char markerTbl3[5][4] = { { 38, -1, 0, 2 }, { 26, 71, 37, 69 }, { 44, -1, 0, 2 }, { 7, 2, 10, 113 }, { 24, 26, 29, 28 } };
-static const char markerTbl4[5][4] = { { 43, 48, 43, 49 }, { 18, 70, 68, 69 }, { 52, 51, 16, 11 }, { 60, 114, 28, 36 }, { 24, 26, 29, 28 } };
-static const char markerTbl5[5][4] = { { 13, 49, 50, 47 }, { 38, 57, 68, 72 }, { 57, 16, 1, 6 }, { 40, 36, 28, 36 }, { 24, 26, 29, 28 } };
-static const char markerTbl6[5][4] = { { 15, 46, 48, 46 }, { 31, 70, 71, 72 }, { 12, 11, 6, 16 }, { 56, 79, 75, 99 }, { 24, 26, 29, 28 } };
-static const char markerTbl7[5][4] = { { 37, 49, 48, 49 }, { 15, 25, 40, 13 }, { 61, 6, 11, 51 }, { 25, 119, 10, 114 }, { 24, 26, 29, 28 } };
-static const char markerTbl8[5][4] = { { 17, 50, 48, 49 }, { 36, 68, 72, 69 }, { 20, 26, 51, 11 }, { 2, 7, 114, 10 }, { 24, 26, 29, 28 } };
-static const char markerTbl9[5][4] = { { 16, 47, 48, 49 }, { 66, 37, 49, 69 }, { 24, 11, 16, 1 }, { 85, 1, 36, 114 }, { 24, 26, 29, 28 } };
-static const char markerTbl10[5][4] = { { 11, 49, 48, 49 }, { 22, 69, 72, 71 }, { 56, 1, 51, 53 }, { 14, 1, 10, 1 }, { 24, 26, 29, 28 } };
-static const char markerTbl11[5][4] = { { 42, 48, 46, 49 }, { 20, 70, 69, 68 }, { 32, 39, 25, 45 }, { 18, 10, 26, 103 }, { 24, 26, 29, 28 } };
-static const char markerTbl12[5][4] = { { 1, 50, 48, 46 }, { 3, 72, 70, 69 }, { 39, 25, 37, 32 }, { 110, 96, 59, 101 }, { 24, 26, 29, 28 } };
-static const char markerTbl13[5][4] = { { 2, 47, 48, 50 }, { 47, 69, 70, 68 }, { 36, 6, 51, 11 }, { 117, 88, 13, 116 }, { 24, 26, 29, 28 } };
-static const char markerTbl14[5][4] = { { 27, 46, 48, 49 }, { 53, 71, 72, 69 }, { 17, 16, 6, 1 }, { 41, 36, 29, 108 }, { 24, 26, 29, 28 } };
-static const char markerTbl15[5][4] = { { 29, 45, 36, 50 }, { 42, 72, 71, 70 }, { 4, 16, 11, 6 }, { 8, 3, 8, 3 }, { 24, 26, 29, 28 } };
-static const char markerTbl16[5][4] = { { 45, 38, 46, 49 }, { 16, 69, 72, 71 }, { 21, 1, 51, 16 }, { 55, 73, 97, 110 }, { 24, 26, 29, 28 } };
+static const char markerTbl1[5][4] = { { 38, -1, 0, 0 }, { 65, 69, 70, 71 }, { 46, 11, 6, 16 }, { 90, 10, 98, 100 }, { 11, 12, 14, 19 } };
+static const char markerTbl2[5][4] = { { 38, -1, 0, 1 }, { 1, 68, 69, 72 }, { 10, 1, 11, 51 }, { 70, 36, 28, 20 }, { 20, 38, 40, 27 } };
+static const char markerTbl3[5][4] = { { 38, -1, 0, 2 }, { 26, 71, 37, 69 }, { 12, 6, 51, 11 }, { 7, 2, 10, 113 }, { 41, 45, 38, 23 } };
+static const char markerTbl4[5][4] = { { 43, 48, 43, 49 }, { 18, 70, 68, 69 }, { 52, 51, 16, 11 }, { 60, 114, 28, 36 }, { 24, 9, 11, 20 } };
+static const char markerTbl5[5][4] = { { 13, 49, 50, 47 }, { 38, 57, 68, 72 }, { 57, 16, 1, 6 }, { 40, 36, 28, 36 }, { 37, 24, 12, 14 } };
+static const char markerTbl6[5][4] = { { 15, 46, 48, 46 }, { 31, 70, 71, 72 }, { 12, 11, 6, 16 }, { 56, 79, 75, 99 }, { 28, 42, 19, 14 } };
+static const char markerTbl7[5][4] = { { 37, 49, 48, 49 }, { 15, 25, 40, 13 }, { 61, 6, 11, 51 }, { 25, 119, 10, 114 }, { 16, 19, 22, 34 } };
+static const char markerTbl8[5][4] = { { 17, 50, 48, 49 }, { 36, 68, 72, 69 }, { 20, 26, 51, 11 }, { 2, 7, 114, 10 }, { 45, 12, 22, 20 } };
+static const char markerTbl9[5][4] = { { 16, 47, 48, 49 }, { 66, 37, 49, 69 }, { 24, 11, 16, 1 }, { 85, 1, 36, 114 }, { 23, 4, 23, 4 } };
+static const char markerTbl10[5][4] = { { 11, 49, 48, 49 }, { 22, 69, 72, 71 }, { 56, 1, 51, 53 }, { 14, 1, 10, 1 }, { 17, 40, 17, 40 } };
+static const char markerTbl11[5][4] = { { 42, 48, 46, 49 }, { 20, 70, 69, 68 }, { 32, 39, 25, 45 }, { 18, 10, 26, 103 }, { 29, 26, 29, 26 } };
+static const char markerTbl12[5][4] = { { 1, 50, 48, 46 }, { 3, 72, 70, 69 }, { 39, 25, 37, 32 }, { 110, 96, 59, 101 }, { 31, 22, 12, 14 } };
+static const char markerTbl13[5][4] = { { 2, 47, 48, 50 }, { 47, 69, 70, 68 }, { 36, 6, 51, 11 }, { 117, 88, 13, 116 }, { 39, 19, 22, 12 } };
+static const char markerTbl14[5][4] = { { 27, 46, 48, 49 }, { 53, 71, 72, 69 }, { 17, 16, 6, 1 }, { 41, 36, 29, 108 }, { 41, 14, 17, 20 } };
+static const char markerTbl15[5][4] = { { 29, 45, 36, 50 }, { 42, 72, 71, 70 }, { 4, 16, 11, 6 }, { 8, 3, 8, 3 }, { 36, 27, 39, 17 } };
+static const char markerTbl16[5][4] = { { 45, 38, 46, 49 }, { 16, 69, 72, 71 }, { 21, 1, 51, 16 }, { 55, 73, 97, 110 }, { 32, 14, 12, 21 } };
 
 static char* markPosTbl[16] = {
     (char*)markerTbl1, (char*)markerTbl2,  (char*)markerTbl3,  (char*)markerTbl4,  (char*)markerTbl5,  (char*)markerTbl6,  (char*)markerTbl7,  (char*)markerTbl8,
@@ -434,7 +437,32 @@ static char* markPosTbl[16] = {
 };
 
 static char merchanNum[5][5] = {
-    { 48, 49, 46, 47, 50 }, { 70, 68, 72, 71, 69 }, { 11, 1, 6, 16, 51 }, { 27, 36, 1, 10, 114 }, { 48, 49, 46, 47, 50 },
+    { 48, 49, 46, 47, 50 },
+    { 70, 68, 72, 71, 69 },
+    { 11, 1, 6, 16, 51 },
+    { 27, 36, 1, 10, 114 },
+    { 19, 14, 12, 22, 34 },
+};
+
+// Mutation: landmarks of NPCs 159 to 167, one row per event status; from status 5 on
+// the first entry indexes tvpcDummyName instead.
+static const char tvpcMarkerTbl1[6][4] = { { 33, 28, 33, 28 }, { 27, 29, 27, 29 }, { 45, 34, 45, 34 }, { 20, 25, 20, 25 }, { 16, 12, 16, 12 }, { 1, 1, 1, 1 } };
+static const char tvpcMarkerTbl2[6][4] = { { 33, 28, 33, 28 }, { 25, 26, 25, 26 }, { 61, 21, 61, 21 }, { 22, 23, 22, 23 }, { 13, 16, 13, 16 }, { 0, 0, 0, 0 } };
+static const char tvpcMarkerTbl3[6][4] = { { 18, 20, 18, 20 }, { 34, 35, 34, 35 }, { 13, 14, 13, 14 }, { 95, 98, 95, 98 }, { 54, 27, 54, 27 }, { 1, 1, 1, 1 } };
+static const char tvpcMarkerTbl4[6][4] = { { 18, 19, 18, 19 }, { 29, 23, 29, 23 }, { 20, 19, 20, 19 }, { 3, 56, 102, 94 }, { 9, 58, 57, 60 }, { 4, -1, -1, -1 } };
+static const char tvpcMarkerTbl5[6][4] = { { 18, 19, 18, 19 }, { 75, 72, 75, 72 }, { 12, 13, 12, 13 }, { 26, 62, 26, 62 }, { 53, 54, 53, 4 }, { 1, 1, 1, 1 } };
+static const char tvpcMarkerTbl6[6][4] = { { 17, 36, 17, 36 }, { 35, 34, 35, 34 }, { 2, 3, 2, 3 }, { 93, 90, 93, 90 }, { 20, 19, 20, 19 }, { 3, -1, -1, -1 } };
+static const char tvpcMarkerTbl7[6][4] = { { 9, 8, 9, 8 }, { 30, 34, 30, 34 }, { 2, 73, 2, 73 }, { 8, 59, 8, 59 }, { 3, 7, 3, 7 }, { 0, 0, 0, 0 } };
+static const char tvpcMarkerTbl8[6][4] = { { 85, 87, 85, 87 }, { 60, 3, 60, 3 }, { 36, 38, 36, 38 }, { 82, 84, 82, 84 }, { 57, 60, 57, 60 }, { 0, 0, 0, 0 } };
+static const char tvpcMarkerTbl9[6][4] = { { 25, 26, 25, 26 }, { 35, 28, 35, 28 }, { 104, 107, 104, 107 }, { 39, 26, 39, 26 }, { 2, 9, 2, 9 }, { 2, 2, 2, 2 } };
+
+static char* tvpcMarkPosTbl[9] = {
+    (char*)tvpcMarkerTbl1, (char*)tvpcMarkerTbl2, (char*)tvpcMarkerTbl3, (char*)tvpcMarkerTbl4, (char*)tvpcMarkerTbl5,
+    (char*)tvpcMarkerTbl6, (char*)tvpcMarkerTbl7, (char*)tvpcMarkerTbl8, (char*)tvpcMarkerTbl9,
+};
+
+static char* tvpcDummyName[5] = {
+    "DMY_marker_ev20", "DMY_marker_ev21", "DMY_marker_ev22", "DMY_marker23", "DMY_marker29",
 };
 
 static class ccRtownPC* rtpcPtr;
@@ -469,6 +497,8 @@ ccChar* ccSetRtownPC(int npcId, int marker)
     ep.entRoot = -1;
 
     ep.param[0] = marker;
+    ep.param[1] = 0;
+    ep.param[2] = 0;
 
     if (ep.param[0] >= 0) {
         posptr = markPosTbl[marker];
@@ -488,6 +518,61 @@ ccChar* ccSetRtownPC(int npcId, int marker)
     return ret;
 }
 
+// Mutation: index of NPCs 159 to 167 in the tvpc tables
+static inline unsigned int TvpcNo(int id)
+{
+    return id - 159;
+}
+
+// Mutation: places one of NPCs 159 to 167 by its event status: at a town landmark, or
+// from status 5 on at a dummy of the town stream, whose rotation dummies 0 to 2 also set.
+ccChar* ccSetEventRtownPC(int npcId)
+{
+    ccEntryParam ep; char markPos2[4]; char* posptr; int i; int status; ccChar* ret;
+    char* name; ccDummyPosRotChunk* dmy;
+    ccEntryParamClear(&ep);
+
+    ep.type = 2;
+    ep.id = npcId;
+    ep.area = game->GetArea();
+    ep.areaNum = game->GetTown();
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
+    ep.entRoot = -1;
+    ep.param[0] = -1;
+
+    posptr = tvpcMarkPosTbl[TvpcNo(npcId)];
+    status = saveData->eventStatus[npcId - 117];
+    ep.param[1] = 1;
+    ep.param[2] = status;
+    posptr += status * 4;
+    for (i = 0; i < 4; i++, posptr++) {
+        markPos2[i] = *posptr;
+    }
+
+    if (status < 5) {
+        ccNaviGetLandmarkPos(ep.pos, markPos2[0]);
+    }
+    else {
+        name = tvpcDummyName[markPos2[0]];
+        dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
+        sceVu0CopyVector(ep.pos, dmy->pos);
+        if (markPos2[0] < 3) {
+            sceVu0CopyVector(ep.dirc, dmy->rot);
+        }
+        else {
+            ClearVector(ep.dirc);
+        }
+    }
+
+    ret = g_entCtrl->entryObject(&ep);
+    if (ret) {
+        ccDeleteCmnd(ret);
+    }
+    return ret;
+}
+
+#line 1033
 ccChar* ccEntryRtownPC(ccEntry* ent)
 {
     ccRtownPC* rtpc = new ccRtownPC(ent);
@@ -506,6 +591,12 @@ inline char* TvpcWeapon(int id)
     return tvpcWeaponName[id];
 }
 
+inline char* RtpcWeaponEx(int id)
+{
+    id -= 180;
+    return rtpcWeaponNameEx[id];
+}
+
 inline void SetNoteFunc(ccAnm* a, void (*f)(ccAnmNote*))
 {
     a->funcNoteProcess = f;
@@ -520,9 +611,11 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
 {
     int i;
     char weaponName[64];
+    char weaponFile[64];
     ccEntryParam* lep;
     char* posptr;
     unsigned short deg;
+    int j;
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
 
@@ -531,18 +624,20 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     sceVu0CopyVector(oldPos, pos);
 
     npcNum = lep->param[0];
+    unk2D6 = lep->param[1] != 0;
+    unk2BE = lep->param[2];
 
     SetBaseParam(ccGetNpcParam(lep->id));
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 35.0f;
     bodyHit.height = 120.0f;
-    bodyHit.type = 2;
+    bodyHit.type = 8;
     bodyHit.mask2 = 0x40000001;
 
     ccsc = ent->ccsc;
 
-    for (i = 0; i < 49; i++) {
+    for (i = 0; i < 50; i++) {
         if (strcmp(ccsc->ccsName, rtpcCcsName[i]) == 0) {
             ccsType = i;
             break;
@@ -614,23 +709,39 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             }
             break;
         }
-    }
-    else if (ccsType < 41) {
+    } else if (ccsType < 41) {
+        // Mutation: weapons 180 on come from rtpcWeaponNameEx.
+        if (lep->id < 180) {
+            strcpy(weaponFile, TvpcWeapon(lep->id));
+        }
+        else {
+            strcpy(weaponFile, RtpcWeaponEx(lep->id));
+        }
+
         switch (ccsType) {
+        case 35:
+            objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
+            objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
+            ccsWeapon = ccStream::GetCCSAdrs(weaponFile);
+            strcpy(weaponName, "MDL_");
+            strcat(weaponName, weaponFile);
+            weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+            objHandL->SetModel(weaponL);
+            break;
         case 39:
         case 40:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-            ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
+            ccsWeapon = ccStream::GetCCSAdrs(weaponFile);
 
             strcpy(weaponName, "MDL_");
-            strcat(weaponName, TvpcWeapon(lep->id));
+            strcat(weaponName, weaponFile);
             strcat(weaponName, "l");
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
 
             strcpy(weaponName, "MDL_");
-            strcat(weaponName, TvpcWeapon(lep->id));
+            strcat(weaponName, weaponFile);
             strcat(weaponName, "r");
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandR->SetModel(weaponR);
@@ -638,15 +749,16 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         default:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-            ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
+            ccsWeapon = ccStream::GetCCSAdrs(weaponFile);
             strcpy(weaponName, "MDL_");
-            strcat(weaponName, TvpcWeapon(lep->id));
+            strcat(weaponName, weaponFile);
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandR->SetModel(weaponR);
             break;
         }
-    }
-    else if (ccsType == 48) {
+
+    } else if (ccsType == 48 || ccsType == 49) {
+
         objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
         objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
         ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
@@ -669,10 +781,24 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     posCnt = 0;
     changeRouteCnt = 0;
     changeRouteFlag = 0;
-    walkSpd = 10.5f;
     chatCnt = 0;
     shopNum = -1;
-    transrate = 1.0f;
+    unk2BC = 0;
+    // Mutation: NPCs placed by their event status walk slowly and start faint.
+    if (ccsType >= 32 && ccsType < 41) {
+        if (unk2D6) {
+            transrate = 0.3f;
+            walkSpd = 3.5f;
+        }
+        else {
+            walkSpd = 10.5f;
+            transrate = 1.0f;
+        }
+    }
+    else {
+        walkSpd = 10.5f;
+        transrate = 1.0f;
+    }
 
     evActProcess = 0;
 
@@ -708,11 +834,40 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         }
         thinkMode = 0;
         dirc[2] = ccGetDirc(pos, nextPos);
+        // Mutation: the even-numbered NPCs from marker 4 on leave while the PG music plays.
+        unk2D7 = 0;
+        if (npcNum > 2 && npcNum % 2 == 0) {
+            unk2D7 = 1;
+        }
     }
-    else {
+    else if (!unk2D6) {
         thinkMode = 1;
 
         evActNum = 2;
+    }
+    else {
+        if (EventStatus(saveData, lep->id - 117) < 5) {
+            posptr = tvpcMarkPosTbl[TvpcNo(lep->id)];
+            posptr += unk2BE * 4;
+            for (j = 0; j < 4; j++, posptr++) {
+                markPos[j] = *posptr;
+            }
+            targetNum = markPos[1];
+            targetNumOld = targetNum;
+            targetNumStart = markPos[0];
+            thinkMode = 0;
+            actNum = 6;
+            thinkType = 0;
+            evActNum = -1;
+        }
+        else {
+            thinkMode = 0;
+            actNum = 8;
+            thinkType = 0;
+            evActNum = -1;
+        }
+        bodyHit.SetHitSW(0);
+        bodyHit.HitDisable();
     }
 
     rtpcPtr = this;
@@ -798,7 +953,8 @@ void ccRtownPC::move()
             pos[0] += walkSpd * sinf(deg);
             pos[1] -= walkSpd * cosf(deg);
             if (chatCnt == 0) {
-                if (plDist < 100.0f) {
+                if (plDist < 100.0f && !unk2D6) {
+
                     words = rtpcChatTbl[ccRand() & 3];
                     if (!eventMng->puppetShow) {
                         ccChat->OpenChat(this, words);
@@ -869,34 +1025,51 @@ unsigned char ccRtownPC::main()
     ccTransPosW2P(posP, pos);
 
     if (!thinkMode) {
-        if (normalMode()) {
-            return 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Mutation: NPCs placed by their event status keep to their own mode.
+        if (unk2D6) {
+            if (storyMode()) { return 0; }
         }
-    }
-    else if (eventMode()) {
-        return 0;
+        else if (normalMode()) { return 0; }
     }
 
-    if (plDist < 300.0f) {
-        bodyHit.mask2 = 0x40000001;
-    }
-    else {
-        bodyHit.mask2 = 1;
-    }
-
-    sceVu0CopyVector(bodyHit.pos, pos);
-    if (bodyHit.CollisionDetection()) {
-        if (!thinkMode) {
-            sceVu0AddVector(pos, pos, bodyHit.offset);
-            sceVu0AddVector(posP, posP, bodyHit.offset);
-            sceVu0CopyVector(bodyHit.pos, pos);
+    if (!unk2D6) {
+        if (plDist < 300.0f) {
+            bodyHit.mask2 = 0x40000001;
+        } else {
+            bodyHit.mask2 = 1;
         }
-        bodyHitFlag = 1;
-        bodyHitCnt++;
-    }
-    else {
-        bodyHitFlag = 0;
-        bodyHitCnt = 0;
+
+
+        sceVu0CopyVector(bodyHit.pos, pos);
+        if (bodyHit.CollisionDetection()) {
+
+            if (!thinkMode) {
+                sceVu0AddVector(pos, pos, bodyHit.offset);
+                sceVu0AddVector(posP, posP, bodyHit.offset);
+                sceVu0CopyVector(bodyHit.pos, pos);
+            }
+            bodyHitFlag = 1;
+            bodyHitCnt++;
+        } else {
+            bodyHitFlag = 0;
+            bodyHitCnt = 0;
+        }
     }
 
     if (ccCheckCameraDeg(pos, 0x3000)) {
@@ -905,8 +1078,18 @@ unsigned char ccRtownPC::main()
         rtpcPtr = this;
         anm->NoteProcess();
 
-        setTransparency = transparency = transrate;
-        Draw();
+
+
+        if (!unk2D6) {
+            setTransparency = transparency = transrate;
+            Draw();
+        }
+        else {
+            if (evActNum != 5) {
+                setTransparency = transparency = transrate;
+            }
+            Draw();
+        }
     }
 
     return 0;
@@ -983,6 +1166,11 @@ int ccRtownPC::normalMode()
         }
         }
         move();
+        // Mutation: some NPCs leave while the PG music plays (case 9).
+        if (ccSnd->pgBgmFlag && unk2D7) {
+            actNum = 9;
+            actProcess = 0;
+        }
         break;
     case 2:
         if (actProcess == 0) {
@@ -1146,11 +1334,33 @@ int ccRtownPC::normalMode()
             break;
         }
         break;
+    case 9:
+        switch (actProcess) {
+        case 0:
+            bodyHit.HitDisable();
+            eventMng->entryNpcNum--;
+            ccDeleteCmnd(this);
+            actProcess++;
+            break;
+        case 1:
+            if (!ccSnd->pgBgmFlag) {
+                actNum = 3;
+                actProcess = 0;
+                ccEntryCmnd(this);
+                bodyHit.HitEnable();
+                eventMng->entryNpcNum++;
+            }
+            return 1;
+        }
+        break;
     }
 
     return 0;
 }
 
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", storyMode__9ccRtownPCFv);
+
+#line 1887
 int ccRtownPC::eventMode()
 {
     // Unused
@@ -1251,6 +1461,8 @@ int ccRtownPC::eventMode()
             transrate = 0.0f;
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
             evActProcess++;
+            // Mutation: the NPC appears with a transfer effect.
+            effTransfer(this);
             break;
         case 1:
             transrate += 0.02f;
@@ -1432,9 +1644,13 @@ static void rtpcCheckNote(ccAnmNote* note)
     case 1:
     case 2:
 
-        ccSeSetParamPC(note->param, rtpcPtr, rtpcPtr->ccsType);
+        bp = rtpcPtr->GetBaseParam(); // FAKEMATCH: unused; keeps bp and the rtpcPtr load row
 
-        ccEffPawSmoke(rtpcPtr, rtpcPtr->walkSpd);
+        if (!rtpcPtr->unk2D6) {
+            ccSeSetParamPC(note->param, rtpcPtr, rtpcPtr->ccsType);
+
+            ccEffPawSmoke(rtpcPtr, rtpcPtr->walkSpd);
+        }
         break;
     }
 }
@@ -1473,7 +1689,7 @@ static void rTownNPCInfluence(ccChar* p)
 void ccAddRtpcWeapon(int id)
 {
     if (id >= 30) {
-        if (id <= 137 || id >= 159) {
+        if ((id <= 137 || id >= 159) && (id <= 167 || id >= 180)) {
             char* ccs;
 
             if (id < 128) {
@@ -1484,10 +1700,12 @@ void ccAddRtpcWeapon(int id)
                 return;
             }
             else if (id >= 159 && id < 168) {
-                id -= 159;
-                ccs = tvpcWeaponName[id];
+                id -= 159; ccs = tvpcWeaponName[id];
             }
-            else {
+            // Mutation: weapons 180 to 183
+            else if (id >= 180 && id < 184) {
+                id -= 180; ccs = rtpcWeaponNameEx[id];
+            } else {
                 return;
             }
             if (*ccs) {
