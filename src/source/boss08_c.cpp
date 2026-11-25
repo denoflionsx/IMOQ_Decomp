@@ -34,9 +34,11 @@ public:
     /* 0x29350 */ int m_pauseFlag;
     /* 0x29354 */ ccIBossEff* m_bossEff;
     /* 0x29360 */ ENTRYAFTERIMAGE_T m_eai;
-    /* 0x293B0 */ unsigned short m_rotSpeed[4];
-    /* 0x293C0 */ sceVu0FVECTOR m_unk293C0;
-    /* 0x293D0 */ sceVu0FVECTOR m_unk293D0;
+    /* 0x293B0 */ sceVu0FVECTOR m_rotSpeed;
+    // Mutation: the body press's return flight
+    /* 0x293C0 */ float m_pressSpd;
+    /* 0x293C4 */ float m_pressAccel;
+    /* 0x293D0 */ sceVu0FVECTOR m_homePos;
 
     ccBoss08KillerEye();
     void Affect();
@@ -164,7 +166,7 @@ public:
     void SetupSlave();
     void EntryKiller(int n);
     void CalcTeraLaserPos();
-    void SetupRefrectLaserPos();
+    void SetupRefrectLaserPos(float spd, int time);
     void ResetRefrectLaserPos();
     void CalcLaserTurningPoints(ccChar** chTbl, int* ptNum);
     ccBoss08KillerEye* GetKillerEyeTbl();
@@ -196,6 +198,7 @@ inline void DriftPos(float* cp, float* tpos, float d)
 }
 
 // Along rotation r at speed v, with random spin
+// Mutation: the velocity is actPos and the spin a backward pitch in radians; rnd went unused.
 inline void LaunchEye(ccBoss08KillerEye* s, float* r, float v)
 {
     int rnd = rand() >> 3;
@@ -209,9 +212,9 @@ inline void LaunchEye(ccBoss08KillerEye* s, float* r, float v)
     sceVu0RotMatrixY(m, m, -r[1]);
     sceVu0RotMatrixZ(m, m, r[2]);
     sceVu0ApplyMatrix(d, m, d);
-    sceVu0ScaleVector(s->moveVector, d, v);
-    s->m_rotSpeed[0] = (rnd >> 4) & 0xF000;
-    s->m_rotSpeed[2] = (rnd >> 8) & 0xF000;
+    sceVu0ScaleVector(s->actPos, d, v);
+    ZERO_VECTOR(s->m_rotSpeed);
+    s->m_rotSpeed[0] = (1.5707964f + fabs(ccRandF(1.5707964f))) / -10.0;
 }
 
 // Mutation: command-target registration also toggles the menu cursor.
@@ -855,7 +858,99 @@ void ccBoss08_c::OnThinkDataDrain()
 }
 
 #line 1253
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkEntryEye__10ccBoss08_cFv);
+// Summons the killer eyes while the camera circles
+void ccBoss08_c::OnThinkEntryEye()
+{ int count;
+    count = actCount++;
+
+    switch (actProccess) {
+    case 0: {
+        sceVu0FVECTOR cp;
+        sceVu0FVECTOR vp;
+        float d;
+        sceVu0FVECTOR ep;
+
+
+
+
+        LockPlayer(1);
+        EraseEyeTargets(this); HideCommandTarget(this);
+
+        dirc[2] = centerDirc;
+
+
+
+
+
+        d = dirc[2] - 0.7853982f;
+        if (d < -3.1415927f) d += 6.2831855f;
+        else if (d > 3.1415927f) d -= 6.2831855f;
+
+        sceVu0ApplyMatrix(vp, anm->lwMatrix, dmyEye->pos);
+        GetOffsetPos(cp, vp, d, 1500.0f, -100.0f);
+
+        bossCam->SetMode(5, 0.0f, 0, 0);
+        bossCam->SetFreeCamPosView(cp, vp);
+
+
+
+        sceVu0ApplyMatrix(ep, anm->lwMatrix, dmyEye->pos);
+        ccBossEffGenerateEyeCreate(ep);
+        EntryKiller(3);
+        ccSeOnNote(48, 48);
+
+        actCount = 0;
+        actProccess++;
+
+        break;
+    }
+    case 1: { sceVu0FVECTOR cp; sceVu0FVECTOR vp; float d; sceVu0FVECTOR v;
+        if (count == 120) {
+            ccSeOnNote(57, 63);
+        }
+        if (count >= 90) {
+
+            if (count == 90) {
+
+
+
+
+                d = dirc[2] - 0.5235988f;
+                if (d < -3.1415927f) d += 6.2831855f;
+
+                // Mutation: the view centres off the boss along the arena axis
+                sceVu0CopyVector(vp, pos);
+                GetOffsetPos(vp, vp, centerDirc, 1300.0f, 200.0f);
+                GetOffsetPos(cp, pos, d, 3000.0f, 300.0f);
+                bossCam->SetFreeCamPosView(cp, vp);
+
+            } else if (count == 220) {
+                actProccess++;
+                actCount = 0;
+                break;
+            }
+
+
+
+            sceVu0CopyVector(cp, bossCam->CamPos);
+            ZERO_VECTOR(v);
+            GetOffsetPos(v, v, dirc[2], 6.6666665f, 0.0f);
+            sceVu0AddVector(cp, cp, v);
+            if (bossCam->ResetFlg == 5) sceVu0CopyVector(bossCam->CamPos, cp);
+        }
+        break;
+    }
+    case 2:
+        UnlockPlayer();
+        EntryEyeTargets(this); ShowCommandTarget(this);
+
+        bossCam->SetMode(6, 0.0f, 0, 0);
+
+        ChangeNextPattern();
+        break;
+    }
+
+}
 
 void ccBoss08_c::OnThinkWave()
 {
@@ -1200,11 +1295,124 @@ void ccBoss08_c::CalcTeraLaserPos()
 }
 
 #line 2449
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", D_0061B0B0);
+// Rings of 3, 5 and 8 facing away; actPos keeps old positions
+// Mutation: the eyes gather behind the target and fly out to the rings in time frames, starting at spd
+void ccBoss08_c::SetupRefrectLaserPos(float spd, int time)
+{
+    sceVu0FVECTOR tpos;
+    sceVu0FVECTOR tposP;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX mat;
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", D_0061B0C0);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", SetupRefrectLaserPos__10ccBoss08_cFv);
+
+
+
+
+
+    ccBoss08Eye* eye = GetEyeTbl();
+    float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
+    float HD[4] = { 1000.0f, 2000.0f, 1000.0f, 250.0f };
+    float rot;
+    float BR;
+    int i;
+
+    for (int i = 0; i < 16; i++) {
+        sceVu0CopyVector(eye[i].actPos, eye[i].pos);
+    }
+
+    sceVu0CopyVector(tpos, targetPos);
+    ccTransPosW2P(tposP, tpos);
+
+
+    BR = targetDirc - 3.1415927f;
+    if (BR < -3.1415927f) BR += 6.2831855f;
+
+
+    rot = BR - 1.5707964f;
+    if (rot < -3.1415927f) rot += 6.2831855f;
+    for (int i = 0; i < 3; i++) {
+        ZERO_VECTOR(offset);
+        sceVu0UnitMatrix(mat);
+        offset[0] = RT[0];
+        offset[2] = HD[1];
+        sceVu0RotMatrixZ(mat, mat, rot);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(p, tposP, offset);
+
+        ccTransPosP2W(p, p);
+        sceVu0CopyVector(eye[i].m_flyTo, p);
+
+        rot += 1.5707964f;
+        if (rot > 3.1415927f) rot -= 6.2831855f;
+    }
+
+
+    rot = BR - 1.5707964f;
+    if (rot < -3.1415927f) rot += 6.2831855f;
+    for (int i = 3; i < 8; i++) {
+        ZERO_VECTOR(offset);
+        sceVu0UnitMatrix(mat);
+        offset[0] = RT[1];
+        offset[2] = HD[2];
+        sceVu0RotMatrixZ(mat, mat, rot);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(p, tposP, offset);
+
+        ccTransPosP2W(p, p);
+        sceVu0CopyVector(eye[i].m_flyTo, p);
+
+        rot += 0.7853982f;
+        if (rot > 3.1415927f) rot -= 6.2831855f;
+    }
+
+
+    sceVu0CopyVector(p, tpos);
+    rot = BR - 1.5707964f;
+    if (rot < -3.1415927f) rot += 6.2831855f;
+    for (i = 8; i < 16; i++) {
+        ZERO_VECTOR(offset);
+        sceVu0UnitMatrix(mat);
+        offset[0] = RT[2];
+        offset[2] = HD[3];
+        sceVu0RotMatrixZ(mat, mat, rot);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(p, tposP, offset);
+
+        ccTransPosP2W(p, p);
+        sceVu0CopyVector(eye[i].m_flyTo, p);
+
+        rot += 0.44879895f;
+        if (rot > 3.1415927f) rot -= 6.2831855f;
+    }
+
+    {
+        sceVu0FVECTOR from;
+        sceVu0FVECTOR toP;
+        float t;
+        float dist;
+
+        GetOffsetPos(from, targetPos, targetDirc, -1500.0f, 200.0f);
+        for (int i = 0; i < 16; i++) {
+            sceVu0CopyVector(eye[i].pos, from);
+            ccTransPosW2P(eye[i].posP, from);
+            sceVu0CopyVector(eye[i].m_flyFrom, from);
+        }
+
+        // Constant acceleration that covers the distance in time frames
+        t = time;
+        for (int i = 0; i < 16; i++) {
+            ccTransPosW2P(toP, eye[i].m_flyTo);
+            dist = ccGetDist3D(toP, eye[i].posP);
+            eye[i].m_flySpd = spd;
+            eye[i].m_flyAccel = 2.0f * ((dist - spd * t) / (t * t));
+        }
+    }
+}
 
 // Retail bug: eye never advances, so only the first is reset
 void ccBoss08_c::ResetRefrectLaserPos()
@@ -1812,12 +2020,267 @@ static inline void BeginKillerEyePattern(ccBoss08KillerEye* eye)
 }
 
 #line 3323
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", D_0061B178);
+// Fades in beside the boss, is flung out and bounces to rest
+void ccBoss08KillerEye::OnThinkGenerate()
+{
+    int count; float t;
+    count = actCount++;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkGenerate__17ccBoss08KillerEyeFv);
+
+    switch (actProccess) {
+    case 0:
+        ClearVector(moveVector);
+        if (count < 91) {
+
+            t = GetTransparency();
+            t += 0.011111111f;
+            if (t >= 1.0f) t = 1.0f;
+
+
+            ClearVector(moveVector);
+            DriftPos(moveVector, moveVector, dirc[2]);
+
+            setTransparency = transparency = t;
+
+        } else if (count == 120) {
+
+
+            float oddsTbl[3] = { -1.0f, 0.0f, 1.0f }; float d; float odds; sceVu0FVECTOR r;
+            odds = oddsTbl[slaveID % 3];
+            d = dirc[2] - 1.5707964f + 0.5235988f * odds;
+            if (d > 3.1415927f) d -= 6.2831855f;
+            else if (d < -3.1415927f) d += 6.2831855f;
+
+
+            ZERO_VECTOR(r); r[2] = d;
+            LaunchEye(this, r, 30.0f);
+
+            actProccess++;
+            actCount = 0;
+        }
+
+        break;
+    case 1: {
+        int i;
+
+        sceVu0AddVector(posP, posP, actPos);
+        ccTransPosP2W(pos, posP);
+        if (actPos[2] < -3.0) {
+            if (pos[2] < 70.0f) {
+                pos[2] = 70.0f;
+                sceVu0ScaleVector(m_rotSpeed, m_rotSpeed, 0.8f);
+                if (CheckSlaveID() == 0) {
+                    ccSeOnNote(56, 85);
+                }
+
+                actPos[0] *= 0.8f;
+                actPos[1] *= 0.8f;
+                actPos[2] *= -0.7f;
+
+                if (fabs(actPos[0]) < 4.0) actPos[0] = 0.0f;
+                if (fabs(actPos[1]) < 4.0) actPos[1] = 0.0f;
+                if (fabs(actPos[2]) < 16.0) {
+
+                    ClearVector(moveVector);
+
+
+                    actCount = 0;
+                    actProccess++;
+
+                    break;
+                }
+            }
+        }
+        actPos[2] -= 4.0f;
+        sceVu0AddVector(dirc, dirc, m_rotSpeed);
+        for (i = 0; i < 3; i++) {
+            if (dirc[i] < -3.1415927f) dirc[i] += 6.2831855f;
+            else if (dirc[i] > 3.1415927f) dirc[i] -= 6.2831855f;
+        }
+
+        break;
+    }
+    case 2:
+
+        if (count >= 30) {
+            ccSetDirc(&dirc[2], targetDirc, 256);
+            ccSetDirc(&dirc[0], atan2f(posP[2] - targetPosP[2], ccGetDist(posP, targetPosP)), 256);
+            ccSetDist(&pos[2], 200.0f, 0.05f);
+            if (count >= 90) {
+                BeginKillerEyePattern(this); OnDraw(); OffExit(); OnBodyHit(); ccEntryCmnd(this); HP = maxHP;
+            }
+        }
+        break;
+    }
+}
 
 #line 3436
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkBodyPress__17ccBoss08KillerEyeFv);
+// Mutation: closes in, backs off, dives onto the target, then flies home decelerating
+void ccBoss08KillerEye::OnThinkBodyPress()
+{
+    int count;
+    count = actCount++;
+
+    switch (actProccess) {
+    case 0:
+
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            targetChar = SelectTarget(0, 999999.0f);
+            if (!targetChar) {
+                ChangeNextPattern();
+                break;
+            }
+            CalcTargetInfo();
+        }
+
+        EraseCmndTarget();
+        OffBodyHit();
+
+        ccSeOn3D(63, pos);
+        anm->SetAnm(anm->anmChunk, 0);
+        anm->AnimateForward();
+
+        actCount = 0;
+        actProccess++;
+
+        break;
+    case 1:
+        targetChar->EntryAffect(this, 5, 0, 0, 0);
+        if (targetDist > 400.0f) {
+            moveDirc = targetDirc;
+            moveSpd = 200.0f;
+            break;
+        }
+
+        sceVu0CopyVector(m_homePos, pos);
+        moveSpd = 0.0f;
+        m_pressSpd = 50.0f;
+        actCount = 0;
+        actProccess++;
+        break;
+    case 2: {
+        sceVu0FMATRIX mat; sceVu0FVECTOR tposP; sceVu0FVECTOR v; float rx; float rz;
+
+        targetChar->EntryAffect(this, 5, 0, 0, 0);
+        if (count < 16) {
+            // Backs away from the target, slowing down; rx and rz go unused
+            ccTransPosW2P(tposP, targetPos);
+            ZERO_VECTOR(v); v[0] = m_pressSpd;
+            rx = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
+            rz = ccGetDirc(posP, tposP);
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixY(mat, mat, atan2f(tposP[2] - posP[2], ccGetDist(tposP, posP)));
+            sceVu0RotMatrixZ(mat, mat, ccGetDirc(tposP, posP));
+            sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+            sceVu0ApplyMatrix(v, mat, v);
+
+            m_pressSpd += -4.4444447f;
+            if (m_pressSpd < 0.0f) m_pressSpd = 0.0f;
+
+            sceVu0AddVector(posP, posP, v);
+            ccTransPosP2W(pos, posP);
+            ccSetDirc(&dirc[2], targetDirc, 0x200);
+            break;
+        }
+
+        ccSeOn3D(63, pos);
+        actCount = 0;
+        actProccess++;
+        break;
+    }
+    case 3: {
+        sceVu0FMATRIX mat; sceVu0FVECTOR tposP; sceVu0FVECTOR v; sceVu0FVECTOR tpos; float rx; float rz;
+
+        targetChar->EntryAffect(this, 5, 0, 0, 0);
+
+        // Aims at the target's middle; actPos keeps the impact point
+        sceVu0CopyVector(tpos, targetPos);
+        if (targetChar) {
+            tpos[2] += 0.5f * targetChar->base->height;
+        }
+        sceVu0CopyVector(actPos, tpos);
+        ccTransPosW2P(tposP, tpos);
+
+        ZERO_VECTOR(v); v[0] = 100.0f;
+        rx = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
+        rz = ccGetDirc(posP, tposP);
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixY(mat, mat, rx);
+        sceVu0RotMatrixZ(mat, mat, rz);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0ApplyMatrix(v, mat, v);
+        sceVu0AddVector(posP, posP, v);
+        ccTransPosP2W(pos, posP);
+
+        if (pos[2] <= tpos[2]) {
+
+            sceVu0CopyVector(pos, tpos);
+            sceVu0CopyVector(posP, tposP);
+
+
+            ccBossSkillDamage(this, targetChar, 60);
+            ZERO_VECTOR(v);
+
+
+            ccSeOn3D(170, pos);
+            ccSetDirc(&dirc[2], targetDirc, 0x200);
+
+            actCount = 0;
+            actProccess++;
+        }
+
+        break;
+    }
+    case 4:
+        if (count >= 15) {
+            sceVu0FVECTOR homeP; sceVu0FVECTOR hitP; float dist;
+
+            // Return speed falls linearly so the flight home takes 15 frames
+            ccTransPosW2P(homeP, m_homePos);
+            ccTransPosW2P(hitP, actPos);
+            dist = ccGetDist3D(homeP, hitP);
+            m_pressSpd = 50.0f;
+            m_pressAccel = 2.0f * ((dist - 50.0f * 15.0f) / (15.0f * 15.0f));
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 5: {
+        sceVu0FVECTOR hitP; sceVu0FVECTOR homeP; sceVu0FMATRIX mat; sceVu0FVECTOR v; float rx; float rz;
+
+        targetChar->EntryAffect(this, 5, 0, 0, 0);
+        if (count & 1) {
+            EntryAfterImage(&m_eai);
+        }
+
+        ccTransPosW2P(hitP, actPos);
+        ccTransPosW2P(homeP, m_homePos);
+        rx = atan2f(posP[2] - homeP[2], ccGetDist(posP, homeP));
+        rz = ccGetDirc(posP, homeP);
+        ZERO_VECTOR(v); v[0] = m_pressSpd;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixY(mat, mat, rx);
+        sceVu0RotMatrixZ(mat, mat, rz);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0ApplyMatrix(v, mat, v);
+        sceVu0AddVector(posP, posP, v);
+        ccTransPosP2W(pos, posP);
+
+        m_pressSpd += m_pressAccel;
+        if (fabs(m_pressSpd) < 10.0) {
+            sceVu0CopyVector(pos, m_homePos);
+            ccTransPosW2P(posP, pos);
+
+            EntryCmndTarget();
+            OnBodyHit();
+
+            ChangeNextPattern();
+        }
+        ccSetDirc(&dirc[2], targetDirc, 0x200);
+        break;
+    }
+    }
+}
 
 void ccBoss08KillerEye::OnThinkDead()
 {
