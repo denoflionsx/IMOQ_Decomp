@@ -134,6 +134,9 @@ its remaining NPC dispatch row starts four bytes early.
 attributes using the same base-parameter API sequence as the matched symbol constructor.
 All four owned `gmidol.cpp` line tables and function attributes now match retail exactly.
 
+`ccChatMsg::Disp` reproduces all 37 retained real rows with no extras;
+one row within the party-member comparison remains missing.
+
 All row addresses agree in 3,870 of 4,397 line tables. Of those, 2,951 also
 reproduce every column and the spacing between source lines, and 2,929 match
 byte for byte. Bare `#line` directives between functions put those functions at

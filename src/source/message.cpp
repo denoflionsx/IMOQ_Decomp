@@ -799,68 +799,67 @@ ccChatMsg::~ccChatMsg()
     delete window;
 }
 
+#line 899
 void ccChatMsg::Disp(int t)
 {
     sceVu0IVECTOR hv;
-    sceVu0FVECTOR pos;
-    unsigned int df;
-
+    sceVu0FVECTOR pos; unsigned int df;
     sceVu0CopyVector(pos, FZeroVector);
-    window->SetDrawLayer(layer);
-    df = 0;
-    {
-        int i;
 
-        for (i = 0; i < 4; i++) {
-            if (cf[i] > 0 && !t) {
+    window->SetDrawLayer(layer);
+
+    df = 0;
+    for (int i = 0; i < 4; i++) {
+        if (cf[i] > 0) {
+            if (!t) {
                 cf[i]--;
             }
+        }
+        if (cf[i] > 0) {
+            if (ccCheckTarget(chatChar[i])) {
+                pos[2] = 0.9f * chatChar[i]->base->height;
+                if (ccCalcTagPosChar(chatChar[i], hv, pos, 0)) {
 
-            if (cf[i] > 0) {
-                if (ccCheckTarget(chatChar[i])) {
-                    pos[2] = 0.9f * chatChar[i]->base->height;
-                    if (ccCalcTagPosChar(chatChar[i], hv, pos, 0)) {
-                        scope[i][0] = hv[0] - cn[i] / 3;
-                        scope[i][1] = hv[1] - 16;
-                        scope[i][2] = cn[i];
-                        df |= 1 << i;
-                    }
+
+
+
+
+                    scope[i][0] = hv[0] - cn[i] / 3;
+                    scope[i][1] = hv[1] - 16;
+                    scope[i][2] = cn[i];
+
+                    df |= 1 << i;
                 }
-                else {
-                    cf[i] = 0;
-                }
+            } else {
+                cf[i] = 0;
             }
         }
     }
 
     CheckScope();
-    {
-        int i;
-        int col;
-        int a;
 
-        for (i = 0; i < 4; i++) {
+    for (int i = 0, col, a; i < 4; i++) {
+        if (df & (1 << i)) {
             col = 1;
-            if (df & (col << i)) {
-                if (chatChar[i] == ccPartyManager.GetMemberChar(0)) {
-                    col = 0x12;
-                }
+            if (chatChar[i] == ccPartyManager.GetMemberChar(0)) { col = 0x12; }
 
-                a = 72;
-                if (cf[i] < 10) {
-                    a = cf[i] * 72 / 10;
-                }
 
-                DrawWindow(scope[i][0], scope[i][1], cn[i], col, a);
-                chat[i]->SetDrawLayer(layer);
-                chat[i]->SetDrawPos(scope[i][0], scope[i][1]);
-                chat[i]->SetColor(7);
-                chat[i]->SetAlpha(a * 128 / 72);
-                chat[i]->Disp(data[i], -1, 1.0f, 1.0f);
+
+
+            a = 72;
+            if (cf[i] < 10) {
+                a = cf[i] * 72 / 10;
             }
+            DrawWindow(scope[i][0], scope[i][1], cn[i], col, a);
+
+            chat[i]->SetDrawLayer(layer);
+            chat[i]->SetDrawPos(scope[i][0], scope[i][1]);
+            chat[i]->SetColor(7);
+            chat[i]->SetAlpha(a * 128 / 72);
+
+            chat[i]->Disp(data[i], -1, 1.0f, 1.0f);
         }
     }
-
     window->SendPacket();
 }
 

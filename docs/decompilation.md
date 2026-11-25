@@ -7736,6 +7736,20 @@ declarations remain intact. The following helper keeps its old source anchor.
 All four native functions match; raw changes are limited to `.line` and
 normalized compiler-number suffixes in `.strtab`.
 
+`ccChatMsg::Disp` nests the timer-active and unpaused guards, recovering
+the separate pause-test row. Its draw loop tests a literal mask, initializes
+`col` only for an active message, and keeps the party-color assignment with
+its guard. Both extra rows disappear. Loop-initializer declarations retain
+the two recorded lexical scopes and local declaration order; function
+attributes remain exact. All 37 retained real rows reproduce retail lines
+900–960, with only the party-comparison row at +0x1a8 (line 943) missing.
+Moving `col` outside the draw guard adds a row; reversing the party getter
+comparison changes a branch operand and fails native matching. Character
+validation, projected positions, scope adjustment, party lookup, alpha math,
+font and sprite APIs and final packet submission remain intact. All 25 native
+functions match; the raw object changes only `.line`. This remains a partial
+line-table recovery.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
