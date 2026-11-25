@@ -471,42 +471,46 @@ ccBoss03::~ccBoss03()
 
 }
 
+#line 1082
 void ccBoss03::CalcCamera()
-{
-    sceVu0FVECTOR vecPos;
-    sceVu0FMATRIX mat;
-    sceVu0FVECTOR vec;
-    float rad;
-    sceVu0FVECTOR vecView;
-
+{ sceVu0FVECTOR vecPos; sceVu0FMATRIX mat; sceVu0FVECTOR vec; float rad; sceVu0FVECTOR vecView;
     if (m_camID != 3) {
         return;
     }
 
+
     rad = 5.759587f + dirc[2];
+
+
     switch (actNum) {
     case 27:
-        if (!(rad <= 3.1415927f)) rad -= 6.2831855f;
 
+
+        if (!(rad <= 3.1415927f)) rad -= 6.2831855f;
         if (rad < -3.1415927f) rad += 6.2831855f;
 
         vec[0] = -pos[0];
         vec[1] = -pos[1];
         vec[2] = -pos[2];
         vec[3] = 1.0f;
+
         sceVu0UnitMatrix(mat);
         sceVu0TransMatrix(mat, mat, vec);
         sceVu0RotMatrixY(mat, mat, 0.2617994f);
         sceVu0RotMatrixZ(mat, mat, rad);
         sceVu0TransMatrix(mat, mat, pos);
+
         sceVu0CopyVector(vecPos, pos);
         sceVu0CopyVector(vecView, pos);
+
         vecPos[0] += 1.0f;
         vecPos[1] += 1.0f;
         vecPos[2] += 1500.0f;
+
         sceVu0ApplyMatrix(vecPos, mat, vecPos);
         cameraSetPos(vecPos, 3);
         cameraSetView(vecView, 3);
+
         break;
     case 28: {
         sceVu0FVECTOR cp;
@@ -514,21 +518,36 @@ void ccBoss03::CalcCamera()
         sceVu0FVECTOR offset;
         sceVu0FMATRIX mat;
 
+
+
         ZERO_VECTOR(offset);
         sceVu0UnitMatrix(mat);
+
         offset[0] = 2000.0f;
         sceVu0RotMatrixZ(mat, mat, -1.5707964f);
         sceVu0RotMatrixZ(mat, mat, targetDirc);
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(cp, pos, offset);
+
         cp[2] = 100.0f;
         sceVu0CopyVector(cv, pos);
+
+
         cameraSetPos(cp, 3);
         cameraSetView(cv, 3);
+
+
         break;
     case 25:
+
         if (actProccess == 0) {
+
+
+
+
             dirc[2] = centerDirc;
+
+
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixZ(mat, mat, dirc[2]);
             sceVu0CopyVector(vecPos, pos);
@@ -540,21 +559,32 @@ void ccBoss03::CalcCamera()
             sceVu0AddVector(vecPos, vecPos, pos);
             cameraSetPos(vecPos, 3);
             cameraSetView(pos, 3);
+
         } else if (actProccess == 2) {
+
+
             if (anm->frameNow < 135 && actCount++ == 15) {
                 actCount = 0;
+
+
             }
             else if (anm->frameNow == 135) {
-                ccChar* pc;
-                sceVu0FVECTOR vecView;
-
+                ccChar* pc; sceVu0FVECTOR vecView;
                 sceVu0CopyVector(m_vecPrevLaser, pos);
+
+
+
                 pc = cmndPcRoot;
                 sceVu0CopyVector(vecPos, pc->pos);
                 pos[0] = vecPos[0];
                 pos[1] = vecPos[1];
+
+
                 ccSetDirc(&dirc[2], centerDirc, 0x100);
+
                 m_camID = 3;
+
+
                 sceVu0UnitMatrix(mat);
                 sceVu0RotMatrixZ(mat, mat, dirc[2]);
                 sceVu0CopyVector(vecPos, pos);
@@ -565,28 +595,40 @@ void ccBoss03::CalcCamera()
                 sceVu0ApplyMatrix(vecPos, mat, vecPos);
                 sceVu0AddVector(vecPos, vecPos, pos);
                 cameraSetPos(vecPos, 3);
+
+
+
                 sceVu0CopyVector(vecView, pos);
                 vecView[2] = 10.0f;
                 cameraSetView(vecView, 3);
                 m_camCount = 0;
+
+
+
+
+
                 m_laserFlash = scFadeDef->EntryFlash3(80, 80, 20, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             }
 
+
             int r = ccRand();
-
-            if (anm->frameNow >= 150) {
-                float dr;
-                sceVu0FVECTOR vt;
-
+            if (anm->frameNow >= 150) { float dr; sceVu0FVECTOR vt;
                 m_camCount++;
-                dr = ccRandF();
-                if (dr < -3.1415927f) dr += 6.2831855f;
 
+                dr = ccRandF();
+
+
+
+                if (dr < -3.1415927f) dr += 6.2831855f;
                 if (!(dr <= 3.1415927f)) dr -= 6.2831855f;
+
 
                 sceVu0CopyVector(vt, pos);
                 vt[2] = 10.0f;
+
+
                 vt[2] += 100.0f * sinf(dr);
+
                 cameraSetView(vt, 3);
             }
         }

@@ -9478,7 +9478,14 @@ function attributes remain exact; only the compiler object's `.line` section
 changes.
 `ccBoss03::CalcCamera` keeps its four camera-angle wraps on their guard lines (no rows at
 +0x94, +0xc8, +0x5f0 or +0x624) and cuddles the `else if` for the second laser phase
-(none at +0x3a0). All 88 retail row addresses match.
+(none at +0x3a0). Keep the five top-level locals on the opening-brace row,
+pair the nested player pointer and shadowed view declaration, and place the
+jitter locals on their guard-opening row. Recorded gaps reproduce all
+eighty-seven real rows at lines 1083–1245 and the complete retail line table
+byte for byte. Preserve both shadowed matrix/view scopes, transform order,
+random calls, player tracking and camera/flash APIs. All 75 compiler-only
+functions and function attributes remain exact; only the raw `.line` section
+changes.
 `ccBoss03::SetupLaserShock` keeps its action guard's return on the guard line (no row at
 +0x6c) and writes the suffix-to-index tests as two-line single-statement `else if`
 branches, so no jump has a row of its own (+0xe4 through +0x29c). The final `else` stays
