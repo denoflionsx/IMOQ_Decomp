@@ -1442,7 +1442,61 @@ void ccBoss07::OnThinkTransfer()
 }
 
 #line 2208
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkChase__8ccBoss07Fv);
+void ccBoss07::OnThinkChase()
+{ int cnt; int targetDead;
+    switch (actProccess) {
+    case 0:
+
+
+        targetChar = SelectTarget(3, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+
+        moveDirc = targetDirc;
+        moveSpd = 100.0f;
+
+        HideCommandTarget(this);
+
+        actProccess++;
+
+        break;
+    case 1:
+
+
+        cnt = actCount++;
+
+
+        if ((cnt & 3) == 0) {
+            EntryAfterImage(0);
+            if (cnt == 0) { ccSeOn3DNote(0x39, pos, 0x37); }
+        }
+
+
+        targetDead = 0;
+        if (!ccCheckTarget(targetChar) || targetChar->GetCondition()->dead) {
+            targetDead = 1;
+        }
+
+        if (targetDist <= 150.0f || cnt >= 150 || !IsValidArea(posP) || targetDead) {
+            actProccess++;
+            ShowCommandTarget(this);
+            ChangeNextPattern();
+            return;
+        }
+        if (!IsValidArea(posP)) {
+            ShowCommandTarget(this);
+            ExecPattern(6, 500, 0, 0);
+            return;
+        }
+        moveDirc = targetDirc;
+        dirc[2] = moveDirc;
+        break;
+    }
+
+}
 #line 2198
 
 void ccBoss07::OnThinkEscape()
