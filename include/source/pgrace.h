@@ -41,6 +41,25 @@ public:
     /* 0x2 */ short param[3];
 }; /* size 0x8 */
 
+// A race time, converted from frames at 30 per second.
+class ccGusoRaceTime {
+public:
+    /* 0x0 */ char hour;
+    /* 0x1 */ char min;
+    /* 0x2 */ char sec;
+    // Hundredths of a second
+    /* 0x3 */ char frac;
+}; /* size 0x4 */
+
+// The ride tuning of a race, copied to ccGusoRace.
+class ccGusoRaceTune {
+public:
+    /* 0x0 */ float maxSpeed;
+    /* 0x4 */ float accel;
+    /* 0x8 */ float moveRate;
+    /* 0xC */ float stopRate;
+}; /* size 0x10 */
+
 class ccAnm;
 class ccLayer;
 class ccMask;
@@ -62,9 +81,9 @@ public:
     /* 0x1C */ ccStream* rankCcs;
     /* 0x20 */ ccAnm* chnutAnm;
     /* 0x24 */ ccStream* chnutCcs;
-    // ANM_xp_out_a from xp_text.
+    // ANM_xp_out_a and ANM_xp_over_a from xp_text.
     /* 0x28 */ ccAnm* outAnm;
-    /* 0x2C */ ccAnm* unk2C;
+    /* 0x2C */ ccAnm* overAnm;
     /* 0x30 */ ccStream* textCcs;
     // HUD sprites from xp_text: race time, the three flag icons, three more times.
     /* 0x34 */ ccMask* timeMask;
@@ -90,24 +109,23 @@ public:
     /* 0x88 */ int cnt;
     /* 0x8C */ short countCnt;
     /* 0x8E */ short countNum;
+    // Race time in frames, at most 18000.
     /* 0x90 */ short time;
-    /* 0x92 */ short unk92;
-    /* 0x94 */ short unk94;
-    /* 0x96 */ short unk96;
+    // The race time at each flag passed.
+    /* 0x92 */ short splitTime[3];
     // Camera scene of the opening and closing demos; 7 once the race is over.
     /* 0x98 */ short sceneStep;
-    /* 0x9A */ char unk9A;
-    /* 0x9B */ char unk9B;
-    /* 0x9C */ char unk9C;
-    /* 0x9D */ char unk9D;
+    /* 0x9A */ ccGusoRaceTime dispTime;
     /* 0x9E */ char flagNum;
     // Flags passed so far, by ccRaceFlag::no
     /* 0x9F */ char flagOrder[3];
     // Placing, 1 to 3, after the goal.
     /* 0xA2 */ char rank;
-    /* 0xA3 */ char unkA3;
+    // 1 once the race stops (every flag passed or the time limit), 2 once the
+    // result has been shown.
+    /* 0xA3 */ char finishFlag;
     /* 0xA4 */ unsigned char startFlag;
-    /* 0xA5 */ char overFlag;
+    /* 0xA5 */ unsigned char overFlag;
     // Set to run the race again.
     /* 0xA6 */ unsigned char retryFlag;
     /* 0xA7 */ unsigned char endFlag;
@@ -116,7 +134,24 @@ public:
 
     ccGusoRace();
     ~ccGusoRace();
+    void StartRace();
+    void OpeningDemo();
+    void CountDown();
     void Main();
+    void Goal();
+    void SetResult();
+    void TimeOver();
+    void DrawTime();
+    ccGusoRaceTime ConvTime(short t);
+    void Retry();
+
+    void SetTune(ccGusoRaceTune* t)
+    {
+        maxSpeed = t->maxSpeed;
+        accel = t->accel;
+        moveRate = t->moveRate;
+        stopRate = t->stopRate;
+    }
 }; /* size 0xb0 */
 typedef char check_size_ccGusoRace[sizeof(ccGusoRace) == 0xB0 ? 1 : -1];
 
