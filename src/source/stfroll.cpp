@@ -923,12 +923,11 @@ void ccThStaffRollCtrl::_End()
     maskBG->SendPacket();
 }
 
+#line 1224
 void ccThStaffRollCtrl::_BGOnly()
-{
-    float t;
-    ccMask* maskBG;
-
+{   float t; ccMask* maskBG;
     t = m_bgTransparency;
+
     switch (m_proccess) {
     case 0:
         t += 1.0f / SR_ONLYBG_FADEIN_TIME;
@@ -938,36 +937,41 @@ void ccThStaffRollCtrl::_BGOnly()
         }
         break;
     case 1:
+
         if (m_count++ == SR_ONLYBG_FIX_TIME) {
             m_proccess++;
         }
         break;
     case 2:
+
         t -= 1.0f / SR_ONLYBG_FADEOUT_TIME;
         if (t < 0.0f) {
+
             ChangePage(m_pageIndex + 1);
             return;
         }
         break;
     }
 
-    maskBG = m_maskBG;
 
+
+    maskBG = m_maskBG;
     maskBG->transp = m_bgTransparency;
     maskBG->SetTexPos(0, 0, 1);
+
     if (m_pageIndex == PageNum() - 1) {
         maskBG->SetTexelSize(512, 20);
         maskBG->SetPos(-256.0f, -7.0f);
         maskBG->SetDrawSize(512.0f, 20.0f);
-    }
-    else {
+    } else {
         maskBG->SetTexelSize(512, 512);
         maskBG->SetPos(-256.0f, -192.0f);
         maskBG->SetDrawSize(512.0f, 384.0f);
     }
-
     maskBG->MakePacket(0, 1);
     maskBG->SendPacket();
+
+
     m_bgTransparency = t;
 }
 
