@@ -64,7 +64,7 @@ public:
 extern ccRaceFlag* raceFlag[3];
 
 void ccSetRaceFlag(int no);
-ccChar* ccEntryRaceFlag(ccEntry* ent);
+ccChar* ccEntryPgFlag(ccEntry* ent);
 
 void ccThGusoRace(ccTscb* tsm);
 unsigned char ccCheckGusoRaceEnd();
