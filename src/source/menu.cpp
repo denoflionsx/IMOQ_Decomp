@@ -23963,7 +23963,118 @@ static int ccCheckRegistItem(int type, int id)
     return ret;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0058F930);
+// Mutation: flags the type's items that the player carries or keeps in the item box, counting
+// the newly flagged ones, then counts the type's flagged and flaggable ids
+static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, int* max)
+{
+    int i;
+    int id;
+    ccItemList* il;
+    int end;
+
+    i = 0;
+    end = ccGetRegistItemEnd(type);
+    if (end <= 0) {
+        return;
+    }
+
+    if (type == -2) {
+        il = saveData->GetItemList(0);
+        for (; i < 40; i++) {
+            if (il->category == 10 && il->id >= 0 && !ccCheckRegistItem(type, il->id) && !saveDataEx->CheckFlag(type, il->id)) {
+                (*newNum)++;
+                saveDataEx->SetFlag(type, il->id);
+            }
+
+            if (il->category == 13 && il->id >= 0) {
+                id = il->id + 24;
+                if (!ccCheckRegistItem(type, id) && !saveDataEx->CheckFlag(type, id)) {
+                    (*newNum)++;
+                    saveDataEx->SetFlag(type, id);
+                }
+            }
+
+            il++;
+        }
+
+        il = saveData->plItemList;
+        for (i = 0; i < 99; i++) {
+            if (il->category == 10 && il->id >= 0 && !ccCheckRegistItem(type, il->id) && !saveDataEx->CheckFlag(type, il->id)) {
+                (*newBoxNum)++;
+                saveDataEx->SetFlag(type, il->id);
+            }
+
+            if (il->category == 13 && il->id >= 0) {
+                id = il->id + 24;
+                if (!ccCheckRegistItem(type, id) && !saveDataEx->CheckFlag(type, id)) {
+                    (*newBoxNum)++;
+                    saveDataEx->SetFlag(type, id);
+                }
+            }
+
+            il++;
+        }
+    } else if (type == -3) {
+        char* imp;
+
+        imp = saveData->GetImpItemList();
+        imp += 26;
+        for (i = 26; i <= 41; i++) {
+            if (*imp > 0) {
+                id = i - 26;
+                if (!saveDataEx->CheckFlag(type, id)) {
+                    (*newNum)++;
+                    saveDataEx->SetFlag(type, id);
+                }
+            }
+
+            imp++;
+        }
+    } else if (type == -4) {
+        char* imp;
+
+        imp = saveData->impItemList;
+        for (; i <= 11; i++) {
+            if (*imp > 0 && !saveDataEx->CheckFlag(type, i)) {
+                (*newNum)++;
+                saveDataEx->SetFlag(type, i);
+            }
+
+            imp++;
+        }
+    }
+    else {
+        il = saveData->GetItemList(0);
+        for (; i < 40; i++) {
+            if (il->category == type && il->id >= 0 && !ccCheckRegistItem(type, il->id) && !saveDataEx->CheckFlag(type, il->id)) {
+                (*newNum)++;
+                saveDataEx->SetFlag(type, il->id);
+            }
+
+            il++;
+        }
+
+        il = saveData->plItemList;
+        for (i = 0; i < 99; i++) {
+            if (il->category == type && il->id >= 0 && !ccCheckRegistItem(type, il->id) && !saveDataEx->CheckFlag(type, il->id)) {
+                (*newBoxNum)++;
+                saveDataEx->SetFlag(type, il->id);
+            }
+
+            il++;
+        }
+    }
+
+    for (i = 0; i < end; i++) {
+        if (!ccCheckRegistItem(type, i)) {
+            if (saveDataEx->CheckFlag(type, i)) {
+                (*num)++;
+            }
+
+            (*max)++;
+        }
+    }
+}
 
 // Stream and clump names per character; row 21: alternate player
 static char* menuFaceCcsList[44] = {
