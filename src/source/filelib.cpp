@@ -752,8 +752,7 @@ static void ccFileListLoad(void* data)
                     if (i == sceneFileListNum - 1 || sceneFileList[i].category == 19) {
                         sceClose(fd);
                         openNum--;
-                    }
-                    else if (sceneFileList[i].category != sceneFileList[i + 1].category) {
+                    } else if (sceneFileList[i].category != sceneFileList[i + 1].category) {
                         sceClose(fd);
                         openNum--;
                     }
@@ -840,8 +839,7 @@ static void ccFileListLoad(void* data)
     }
 
     sceneFileListNumOld = sceneFileListNum;
-    category = openNum;
-    if (category) {
+    category = openNum; if (category) {
         tsm->param[2] = 1;
         while (1) {
             tsm->Breath(1);
@@ -850,8 +848,7 @@ static void ccFileListLoad(void* data)
     else {
         tsm->param[0] = 0;
         while (1) {
-            tsm->Breath(1);
-        }
+            tsm->Breath(1); }
     }
 }
 
@@ -982,7 +979,7 @@ static int loadCheck()
 
 
             return 1;
-        }
-    }
+        } }
+
     return 0;
 }

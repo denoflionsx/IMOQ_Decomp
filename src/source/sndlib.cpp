@@ -1267,36 +1267,49 @@ void bgmChurch()
 
 
 }
-#line 1712
+#line 1743
 
 void bgmBreed()
 {
     sceVu0FVECTOR ppos;
     float dist;
     ccDummyPosRotChunk* dmy;
-
     if (ccSnd->free[3] == 0) {
+
+
         dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant6", 0);
         sceVu0CopyVector(ccSnd->freeVec, dmy->pos);
         ccSnd->free[3] = 1;
     }
-
     sceVu0CopyVector(ppos, plw.pw->pos);
+
+
     dist = ccGetDist(ccSnd->freeVec, ppos);
+
     if (ccSnd->free[0] == 0) {
+
         if (dist < 1000.0f) {
-            ccSqFade(0, 0, 30, 3);
-            ccSqPlayVol(1, 0);
-            ccSqFade(1, 256, 30, 1);
+
+
+            ccSqFade(0, 0, 30, 3); ccSqPlayVol(1, 0); ccSqFade(1, 256, 30, 1);
             ccSnd->free[0] = 1;
         }
+
     }
+
     else if (!(dist <= 1200.0f)) {
-        ccSqFade(1, 0, 30, 3);
-        ccSqPlayVol(0, 0);
-        ccSqFade(0, 256, 30, 1);
+
+
+        ccSqFade(1, 0, 30, 3); ccSqPlayVol(0, 0); ccSqFade(0, 256, 30, 1);
         ccSnd->free[0] = 0;
     }
+
+
+
+
+
+
+
 }
 
 #line 1789
@@ -1433,8 +1446,7 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
         else if ((sflag & 2) && game->status != 7) {
             switch (code) {
             case 0x3:
-                ccSqPlayVol(0, 0);
-                ccSqFade(0, 256, 30, 1);
+                ccSqPlayVol(0, 0); ccSqFade(0, 256, 30, 1);
                 break;
             case 0x8:
                 ccSqStop(0);
@@ -1456,8 +1468,7 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                 break;
             case 0x19:
             case 0x1A:
-                ccSqPlayVol(0, 0);
-                ccSqFade(0, 256, 30, 1);
+                ccSqPlayVol(0, 0); ccSqFade(0, 256, 30, 1);
                 break;
             case 0x6B:
                 if (game->field == 16) {

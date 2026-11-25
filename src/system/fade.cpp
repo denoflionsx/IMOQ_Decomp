@@ -73,8 +73,7 @@ void ccScFade::SendPacket()
 
     if (flipFlag == 0) {
         s = (S*)ccSpadAlloc(sizeof(S));
-        l = layer;
-        if (!l) {
+        l = layer; if (!l) {
             l = fontLayer;
         }
 
@@ -164,8 +163,7 @@ void ccScFade::SendPacket()
                             e->tcnt = e->tcnt1;
                             e->col0 = e->col1;
                             e->col1 &= 0xFFFFFF;
-                        }
-                        else if (e->status & 8) {
+                        } else if (e->status & 8) {
                             e->status &= ~8;
                             e->status |= 4;
                             e->cnt = 0;
@@ -176,8 +174,7 @@ void ccScFade::SendPacket()
                             e->cnt = e->tcnt;
                         }
                     }
-                }
-            }
+                } }
         }
 
         ccSys->spadAdrs = (upointer)s;
@@ -187,11 +184,9 @@ void ccScFade::SendPacket()
             p->ul32[2] = 0x11000000;
             p->ul32[3] = (pn * 9) | 0x50000000;
             p[(pn - 1) * 9 + 1].ul64[0] |= 0x8000;
-            p->ul64[0] = (((pn * 9 + 1) * sizeof(ccDma) + 15) >> 4) - 1 + 0x20000000;
-            AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
+            p->ul64[0] = (((pn * 9 + 1) * sizeof(ccDma) + 15) >> 4) - 1 + 0x20000000; AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
             SetTag((ccScFadeTexDL*)pp);
-            pp->ul64[0] = 0x20000006;
-            AddPacketFront(&l->packetCtrl, &pp->dmaTag, &pp->dmaTag);
+            pp->ul64[0] = 0x20000006; AddPacketFront(&l->packetCtrl, &pp->dmaTag, &pp->dmaTag);
         }
     }
 }

@@ -767,9 +767,7 @@ void ccBoss08::PreDrawAnm()
             m_blinkInterval = 30.0f * m_blinkCount / m_blinkTime;
         }
 
-        blink = --m_blinkCount;
-        if (blink < 0) {
-            m_blinkCount = 0;
+        blink = --m_blinkCount; if (blink < 0) { m_blinkCount = 0;
         }
 
         m_baseBlend += 80.0f / m_blinkTime;
@@ -787,14 +785,11 @@ void ccBoss08::PreDrawAnm()
             m_vibeChanged = 0;
             break;
         case 1:
-            ms = 1.5f;
-            break;
+            ms = 1.5f; break;
         case 2:
-            ms = 2.0f;
-            break;
+            ms = 2.0f; break;
         case 3:
-            ms = 2.5f;
-            break;
+            ms = 2.5f; break;
         default:
             ccHalt();
             break;
@@ -807,12 +802,10 @@ void ccBoss08::PreDrawAnm()
     }
 
     sceVu0AddVector(p, m_vibeOffset, pos);
-    if (m_scale > 1.0f) {
-        p[2] -= 100.0f * m_scale;
+    if (m_scale > 1.0f) { p[2] -= 100.0f * m_scale;
     }
 
-    s[0] = s[1] = s[2] = m_scale;
-    s[3] = 1.0f;
+    s[0] = s[1] = s[2] = m_scale; s[3] = 1.0f;
     anm->SetMatrix_PosRotZYXScale(p, dirc, s);
 }
 
@@ -1982,8 +1975,7 @@ void ccBoss08Seed::Main()
     Slave();
 
 
-    condition.hold = 0;
-}
+    condition.hold = 0; }
 
 #line 2441
 void ccBoss08Seed::PreDrawAnm()

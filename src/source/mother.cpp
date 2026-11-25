@@ -1003,8 +1003,7 @@ static void ccSetupGameCtrl()
     ccStartThread(ccThFieldDisp, 0x60, 0x1000);
     ccStartThread(ccThCamera, 0x28, 0x800);
     ccStartThread(ccThSpc, 0x30, 0x800);
-    if (area) {
-        ccStartThread(ccThSkill, 0x52, 0x1000);
+    if (area) { ccStartThread(ccThSkill, 0x52, 0x1000);
     }
 
     ccStartThread(ccThEffect, 0x50, 0x1000);

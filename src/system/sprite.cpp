@@ -222,8 +222,7 @@ void ccSprite::SendPacket()
                 p->ul32[2] = 0x11000000;
                 p->ul32[3] = pn | 0x50000000;
                 ((ccDma*)((char*)p + (pn << 4) + 16 - ((nreg + 1) << 4)))->ul64[0] |= 0x8000;
-                p->ul64[0] = (unsigned int)(((unsigned int)(((pn + 1) << 4) + 15) >> 4) + 0x1FFFFFFF);
-                AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
+                p->ul64[0] = (unsigned int)(((unsigned int)(((pn + 1) << 4) + 15) >> 4) + 0x1FFFFFFF); AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
             }
             else {
                 int pn;
@@ -234,8 +233,7 @@ void ccSprite::SendPacket()
                 p[1].ul64[0] = tag[0];
                 p[1].ul64[1] = tag[1];
                 p[1].ul32[0] |= packetNum;
-                p->ul64[0] = (unsigned int)(((unsigned int)(((pn + 2) << 4) + 15) >> 4) + 0x1FFFFFFF);
-                AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
+                p->ul64[0] = (unsigned int)(((unsigned int)(((pn + 2) << 4) + 15) >> 4) + 0x1FFFFFFF); AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
             }
         }
 
@@ -419,8 +417,7 @@ void ccSprite::MakePacketStr(char* str, int t)
     }
 
     while (1) {
-        s->cdi = *str;
-        str++;
+        s->cdi = *str; str++;
         s->cdi &= 0xFF;
         nl = 0;
         if (!t) {

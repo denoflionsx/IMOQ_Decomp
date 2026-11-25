@@ -331,8 +331,7 @@ void cameraMain()
     }
 
     if ((camCtrlType == 0 && (ccSys->pad[0].push & 4)) || (camCtrlType == 1 && (ccSys->pad[0].push & 2))) {
-        check = 1;
-    }
+        check = 1; }
     else {
         check = 0;
     }
@@ -350,37 +349,30 @@ reset:
     if (activeCamPtr->type == 3 && camResetFlag == 1) {
         dv = memDircZ - tcam.deg[0];
         if (abs(dv) > 0x5000) {
-            if (dv > 0) {
-                dv = 0x5000;
-            }
+            if (dv > 0) { dv = 0x5000; }
             else {
                 dv = -0x5000;
             }
         }
 
         if (abs(dv) <= 127) {
-            if (dv > 0) {
-                dv = 0x80;
-            }
+            if (dv > 0) { dv = 0x80; }
             else {
                 dv = -0x80;
             }
         }
 
         tcam.deg[0] += (short)(dv >> 2);
-        if (abs(memDircZ - tcam.deg[0]) <= 32) {
-            tcam.deg[0] = memDircZ;
+        if (abs(memDircZ - tcam.deg[0]) <= 32) { tcam.deg[0] = memDircZ;
         }
 
-        if (abs(0x5E8 - tcam.deg[1]) <= 127) {
-            tcam.deg[1] = 0x5E8;
+        if (abs(0x5E8 - tcam.deg[1]) <= 127) { tcam.deg[1] = 0x5E8;
         }
 
         tcam.deg[1] += (short)((0x5E8 - tcam.deg[1]) >> 2);
         tcam.rot[2] = DEG2RAD(tcam.deg[0]);
         tcam.rot[0] = DEG2RAD(tcam.deg[1]);
-        if (fabs(camResetDist - tcam.dist) < 4.0) {
-            tcam.dist = camResetDist;
+        if (fabs(camResetDist - tcam.dist) < 4.0) { tcam.dist = camResetDist;
         }
 
         tcam.dist += 0.25f * (camResetDist - tcam.dist);
@@ -721,20 +713,17 @@ void cameraPosCalc(float* target, CAMERA* cam)
             deg1 = temp[2];
             temp[2] = 0.0f;
             cam->rot[0] = atan2f(deg1, sqrtf(sceVu0InnerProduct(temp, temp)));
-            deg0 = atan2f(temp[0], -1.0f * temp[1]);
-            cam->rot[2] = DEG2RAD(RAD2DEG(deg0) + 0x7FFF + 1);
+            deg0 = atan2f(temp[0], -1.0f * temp[1]); cam->rot[2] = DEG2RAD(RAD2DEG(deg0) + 0x7FFF + 1);
             cam->deg[1] = RAD2DEG(cam->rot[0]);
             cam->deg[0] = RAD2DEG(cam->rot[2]);
             goto end;
         }
 
         cam->dist += checkCameraDistModValue();
-        if (cam->dist < 280.0f) {
-            cam->dist = 280.0f;
+        if (cam->dist < 280.0f) { cam->dist = 280.0f;
         }
 
-        if (cam->dist > 1950.0f) {
-            cam->dist = 1950.0f;
+        if (cam->dist > 1950.0f) { cam->dist = 1950.0f;
         }
 
         if (!(ccSys->pad[0].direct & 0xF000) && !ccSys->pad[0].powL) {
@@ -746,16 +735,14 @@ void cameraPosCalc(float* target, CAMERA* cam)
 
             pow = 2.0f * sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
             if (pow) {
-                if (!camRevLR) {
-                    pow = -pow;
+                if (!camRevLR) { pow = -pow;
                 }
             }
             else {
                 if (ccSys->pad[0].direct & 8) {
                     if (ccSys->pad[0].pow[9] > 10) {
                         pow = (ccSys->pad[0].pow[9] - 10) * 2 + 0x180;
-                    }
-                    else if (!ccSys->pad[0].pow[9]) {
+                    } else if (!ccSys->pad[0].pow[9]) {
                         pow = 500;
                     }
                 }
@@ -763,14 +750,12 @@ void cameraPosCalc(float* target, CAMERA* cam)
                 if (ccSys->pad[0].direct & 4) {
                     if (ccSys->pad[0].pow[8] > 10) {
                         pow = -0x180 - (ccSys->pad[0].pow[8] - 10) * 2;
-                    }
-                    else if (!ccSys->pad[0].pow[8]) {
+                    } else if (!ccSys->pad[0].pow[8]) {
                         pow = -500;
                     }
                 }
 
-                if (camRevLR) {
-                    pow = -pow;
+                if (camRevLR) { pow = -pow;
                 }
             }
 
@@ -781,27 +766,23 @@ void cameraPosCalc(float* target, CAMERA* cam)
             short pow;
 
             pow = 2.0f * sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
-            if (camRevLR) {
-                pow = -pow;
+            if (camRevLR) { pow = -pow;
             }
 
             cam->deg[0] -= pow;
             pow = 2.0f * cosf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
-            if (camRevUD) {
-                pow = -pow;
+            if (camRevUD) { pow = -pow;
             }
 
             cam->deg[1] -= pow;
         }
 
-        if (cam->deg[1] < 0x7FFF && cam->deg[1] > 0x1FFF) {
-            cam->deg[1] = 0x1FFF;
+        if (cam->deg[1] < 0x7FFF && cam->deg[1] > 0x1FFF) { cam->deg[1] = 0x1FFF;
         }
 
         dd = 1950.0f;
         df = (dd - cam->dist) / (dd - 280.0f);
-        if (cam->deg[1] < (cofst = 896.0f - 896.0f * df)) {
-            cam->deg[1] = cofst;
+        if (cam->deg[1] < (cofst = 896.0f - 896.0f * df)) { cam->deg[1] = cofst;
         }
 
         cam->rot[2] = DEG2RAD(cam->deg[0]);
@@ -816,8 +797,7 @@ void cameraPosCalc(float* target, CAMERA* cam)
     dist[1] = -1.0f * dd * cosf(df);
     dist[3] = 0.0f;
     sceVu0AddVector(cp, target, dist);
-    if (game->area == 1) {
-        avoidObstacle(cp, target, cp, cam);
+    if (game->area == 1) { avoidObstacle(cp, target, cp, cam);
     }
 
     sceVu0CopyVector(ap, target);
@@ -826,8 +806,7 @@ void cameraPosCalc(float* target, CAMERA* cam)
         sceVu0SubVector(ap, bp, target);
         sceVu0Normalize(ap, ap);
         dm = hitResultNearest.dist - 10.0f;
-        if (dm < 0.1f) {
-            dm = 0.1f;
+        if (dm < 0.1f) { dm = 0.1f;
         }
 
         sceVu0ScaleVector(ap, ap, dm);
@@ -853,27 +832,58 @@ end:
 #pragma global_optimizer reset
 
 #pragma global_optimizer off
+#line 1263
 void cameraSetEyeLevel(float* pos, float* rot)
 {
     sceVu0FVECTOR view;
-    float dd;
-    float r0;
-    float r2;
-    float rateUD;
+    float dd; float r0;
+    float r2; float rateUD;
     short deg[4];
     short pow;
-
     if (camID == 1) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (!eventMng->puppetShow) {
+
             deg[0] = RAD2DEG(rot[2]);
             deg[1] = RAD2DEG(rot[0]);
+
+
+
+
+
+
+
+
+
+
+
+
             pow = 2.5f * sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
+
+
+
             if (!pow) {
+
+
                 if (ccSys->pad[0].direct & 8) {
+
                     if (ccSys->pad[0].pow[9] > 10) {
                         pow = -384.0 - 1.5 * (ccSys->pad[0].pow[9] - 10);
-                    }
-                    else if (!ccSys->pad[0].pow[9]) {
+                    } else if (!ccSys->pad[0].pow[9]) {
                         pow = -500;
                     }
                 }
@@ -881,52 +891,89 @@ void cameraSetEyeLevel(float* pos, float* rot)
                 if (ccSys->pad[0].direct & 4) {
                     if (ccSys->pad[0].pow[8] > 10) {
                         pow = 384.0 + 1.5 * (ccSys->pad[0].pow[8] - 10);
-                    }
-                    else if (!ccSys->pad[0].pow[8]) {
+                    } else if (!ccSys->pad[0].pow[8]) {
                         pow = 500;
                     }
                 }
             }
 
             deg[0] += pow;
+
+
+
+
+
+
+
+
+
+
+
             rateUD = 1.0f;
+
             deg[1] = deg[1] + (int)(rateUD * cosf(ccSys->pad[0].dircR) * ccSys->pad[0].powR);
-            if (deg[1] < 0x7FFF && deg[1] > 0x1F00) {
-                deg[1] = 0x1F00;
+
+
+
+            if (deg[1] < 0x7FFF && deg[1] > 0x1F00) { deg[1] = 0x1F00; }
+            if (deg[1] > -0x7FFF && deg[1] < -0x1F00) { deg[1] = -0x1F00;
             }
 
-            if (deg[1] > -0x7FFF && deg[1] < -0x1F00) {
-                deg[1] = -0x1F00;
-            }
+
+
+
+
 
             rot[2] = DEG2RAD(deg[0]);
             rot[0] = DEG2RAD(deg[1]);
             rot[1] = 0.0f;
         }
 
+
+
+
+
         sceVu0CopyVector(view, pos);
+
+
+
+
+
+
+
+
+
         r0 = rot[0];
         r2 = rot[2];
+
         *(u_long128*)tcam.rot3 = 0;
         tcam.rot3[0] = r0;
         tcam.rot3[2] = r2;
+
         *(u_long128*)tcam.rot = 0;
         tcam.rot[0] = r0;
         tcam.rot[2] = r2;
+
         tcam.rot2[2] = r2;
         tcam.deg[0] = deg[0];
         tcam.deg[1] = 0x5E8;
         tcam.dist = camResetDist;
+
+
         view[2] += 280.0f * sinf(r0);
         dd = 280.0f * cosf(r0);
+
         view[0] += dd * sinf(r2);
         view[1] -= dd * cosf(r2);
+
+
         sceVu0CopyVector(tcam.pos, pos);
         sceVu0CopyVector(tcam.view, view);
-    }
-}
+    } }
+#line 1242
 #pragma global_optimizer reset
 
+#line 1469
 static void avoidObstacle(float* np, float* tp, float* cp, CAMERA* cam)
 {
     int i;
@@ -941,49 +988,128 @@ static void avoidObstacle(float* np, float* tp, float* cp, CAMERA* cam)
     sceVu0FVECTOR check;
     sceVu0FVECTOR mp;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     deg = cam->deg[0];
-    if (deg >= 0x8000) {
-        deg += 0x7FFF + 1;
-    }
+    if (deg >= 0x8000) { deg += 0x7FFF + 1; }
+    if (deg > 0x4000) { deg = deg - 0x4000; }
+    if (deg > 0x2000) { deg = 0x4000 - deg;
+    } angle = DEG2RAD(deg);
 
-    if (deg > 0x4000) {
-        deg = deg - 0x4000;
-    }
 
-    if (deg > 0x2000) {
-        deg = 0x4000 - deg;
-    }
 
-    angle = DEG2RAD(deg);
     stepXY = 300.0f / cosf(angle);
+
+
     sceVu0SubVector(offset, cp, tp);
     offset[3] = 1.0f;
     dist = sqrtf(sceVu0InnerProduct(offset, offset));
     offset[2] = 0.0f;
     distXY = sqrtf(sceVu0InnerProduct(offset, offset));
     sceVu0Normalize(offset, offset);
+
+
     if (distXY < stepXY) {
         stepXY = 300.0f / cosf(angle);
         stepXY = stepXY / 4.0f;
     }
 
+
+
+
+
+
+
+
+
     sceVu0ScaleVector(offset, offset, stepXY);
+
+
     offset[2] = stepXY * tanf(cam->rot[0]);
     offset[3] = 1.0f;
-    step = sqrtf(sceVu0InnerProduct(offset, offset));
-    n = dist / step;
-    if (fmodf(dist, step) < step / 4.0f) {
-        n--;
-    }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    step = sqrtf(sceVu0InnerProduct(offset, offset));
+
+
+    n = dist / step;
+
+
+
+
+
+
+
+
+    if (fmodf(dist, step) < step / 4.0f) { n--;
+    }
     sceVu0AddVector(check, tp, offset);
     check[3] = 1.0f;
+
+
     if (n) {
         for (i = 0; i < n; i++) {
             ccTransPosW2M(mp, check);
             mp[2] = ccSetGroundHeight(mp[0], mp[1]);
+
+
+
+
+
+
+
+
             if (mp[2] > check[2] - 50.0f) {
                 check[2] = 50.0f + mp[2];
+
+
+
+
+
+
+
+
                 goto hit;
             }
 
@@ -995,16 +1121,31 @@ static void avoidObstacle(float* np, float* tp, float* cp, CAMERA* cam)
         check[3] = 1.0f;
         ccTransPosW2M(mp, check);
         mp[2] = ccSetGroundHeight(mp[0], mp[1]);
+
+
+
+
+
+
+
+
         if (mp[2] > check[2] - 50.0f) {
             check[2] = 50.0f + mp[2];
             goto hit;
-        }
-    }
+        } }
     else {
         sceVu0CopyVector(check, cp);
         check[3] = 1.0f;
         ccTransPosW2M(mp, check);
         mp[2] = ccSetGroundHeight(mp[0], mp[1]);
+
+
+
+
+
+
+
+
         if (mp[2] > check[2] - 50.0f) {
             check[2] = 50.0f + mp[2];
             goto hit;
@@ -1014,8 +1155,10 @@ static void avoidObstacle(float* np, float* tp, float* cp, CAMERA* cam)
     sceVu0CopyVector(np, cp);
     return;
 hit:
+
     sceVu0CopyVector(np, check);
 }
+#line 1329
 
 static inline void SetCamAngle(CAMERA* c, float dist, short d0, short d1)
 {
@@ -1059,9 +1202,7 @@ void cameraShockAbsorber()
     int r;
     short os;
 
-    p = -1;
-    t = -1;
-    r = -1;
+    p = -1; t = -1; r = -1;
     for (i = 0; i < 8; i++) {
         if (sfList[i].power != -1 && sfList[i].power > p && sfList[i].time > t) {
             p = sfList[i].power;

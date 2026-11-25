@@ -690,8 +690,7 @@ unsigned char ccPGuso::main()
                 }
 
                 chatcnt++;
-                if (chatcnt > 210) {
-                    chatcnt = 0;
+                if (chatcnt > 210) { chatcnt = 0;
                 }
             }
             break;
@@ -899,27 +898,19 @@ void ccPGuso::paramCalc()
         break;
     case 1:
         gp = &adultGusoParam[0];
-        for (i = 0; i < 4; i++) {
-            pgSize[i] = pgSizeParam[0][i];
-        }
+        for (i = 0; i < 4; i++) { pgSize[i] = pgSizeParam[0][i]; }
         break;
     case 2:
         gp = &adultGusoParam[1];
-        for (i = 0; i < 4; i++) {
-            pgSize[i] = pgSizeParam[1][i];
-        }
+        for (i = 0; i < 4; i++) { pgSize[i] = pgSizeParam[1][i]; }
         break;
     case 3:
         gp = &adultGusoParam[2];
-        for (i = 0; i < 4; i++) {
-            pgSize[i] = pgSizeParam[2][i];
-        }
+        for (i = 0; i < 4; i++) { pgSize[i] = pgSizeParam[2][i]; }
         break;
     case 4:
         gp = &adultGusoParam[3];
-        for (i = 0; i < 4; i++) {
-            pgSize[i] = pgSizeParam[3][i];
-        }
+        for (i = 0; i < 4; i++) { pgSize[i] = pgSizeParam[3][i]; }
         break;
     }
 
@@ -936,24 +927,21 @@ void ccPGuso::paramCalc()
             evocnt = 0;
             actProcess = 2;
         }
-    }
-    else if (grow.size >= pgSize[1] && grow.size < pgSize[2]) {
+    } else if (grow.size >= pgSize[1] && grow.size < pgSize[2]) {
         if (grow.level < 2) {
             evolevel = 2;
             evonum = 0;
             evocnt = 0;
             actProcess = 2;
         }
-    }
-    else if (grow.size >= pgSize[2] && grow.size < pgSize[3]) {
+    } else if (grow.size >= pgSize[2] && grow.size < pgSize[3]) {
         if (grow.level < 3) {
             evolevel = 3;
             evonum = 0;
             evocnt = 0;
             actProcess = 2;
         }
-    }
-    else if (grow.size >= pgSize[3]) {
+    } else if (grow.size >= pgSize[3]) {
         JudgeGrowth(gp, judge);
         judge[5] = 0;
         for (i = 0; i < 5; i++) {
@@ -1181,9 +1169,7 @@ void ccPGuso::evoActPon1()
         sceVu0CopyVector(camPos, pos1);
         font->SetType(0);
         font->SetColor(7);
-        font->SetLocate(4.0f, 13.0f);
-        font->MakePacketStr((char*)"DEG  :", 0);
-        font->MakeNum(4, 4, deg);
+        font->SetLocate(4.0f, 13.0f); font->MakePacketStr((char*)"DEG  :", 0); font->MakeNum(4, 4, deg);
         evocnt++;
         if (evocnt > 128) {
             evonum++;
@@ -1226,8 +1212,7 @@ void ccPGuso::evoActPon1()
     anmB->NoteProcess();
     switch (evonum) {
     case 0:
-        Draw();
-        break;
+        Draw(); break;
     case 1:
         if (hitAttribute & 0x40000) {
             ccDrawEnv::active->GetAmbient(amb);
@@ -1394,8 +1379,7 @@ void ccPGuso::evoActPon2()
         anmB->NoteProcess();
         switch (evonum) {
         case 0:
-            Draw();
-            break;
+            Draw(); break;
         case 10:
             if (hitAttribute & 0x40000) {
                 ccDrawEnv::active->GetAmbient(amb);
@@ -1464,8 +1448,7 @@ void ccPGuso::evoActAdult()
         evocnt = 0;
         break;
     case 1:
-        if (evocnt == 30) {
-            growthNum = 2;
+        if (evocnt == 30) { growthNum = 2;
         }
 
         if (evocnt > 120) {
@@ -1480,29 +1463,21 @@ void ccPGuso::evoActAdult()
 
             switch (localID) {
             case 0:
-                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x17);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x17); break;
             case 1:
-                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x14);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x14); break;
             case 2:
-                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x17);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x17); break;
             case 3:
-                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x15);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x15); break;
             case 4:
-                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x19);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x19); break;
             case 5:
-                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x17);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x17); break;
             case 6:
-                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x15);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x15); break;
             case 7:
-                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x15);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x15); break;
             case 8:
                 ccVoiceRequest(ccCheckVoiceGrp(0x99), 0x1A);
                 break;
@@ -1606,29 +1581,21 @@ void ccPGuso::evoActAdult()
             changeAnmPG(1, grow.level);
             switch (localID) {
             case 0:
-                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x14);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x14); break;
             case 1:
-                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x11);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x11); break;
             case 2:
-                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x13);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x13); break;
             case 3:
-                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x11);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x11); break;
             case 4:
-                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x12);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x12); break;
             case 5:
-                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x13);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x13); break;
             case 6:
-                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x11);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x11); break;
             case 7:
-                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x11);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x11); break;
             case 8:
                 ccVoiceRequest(ccCheckVoiceGrp(0x99), 0x16);
                 break;
@@ -1652,8 +1619,7 @@ void ccPGuso::evoActAdult()
             scale[1] -= 0.1f;
             if (scale[1] < 0.0f) {
                 scale[1] = 0.0f;
-                if (evocnt % 4 == 0) {
-                    pgDead();
+                if (evocnt % 4 == 0) { pgDead();
                 }
             }
         }
@@ -1661,29 +1627,21 @@ void ccPGuso::evoActAdult()
         if (evocnt == 50) {
             switch (localID) {
             case 0:
-                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x1A);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x1A); break;
             case 1:
-                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x17);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x17); break;
             case 2:
-                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x19);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x19); break;
             case 3:
-                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x17);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x17); break;
             case 4:
-                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x1B);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x1B); break;
             case 5:
-                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x19);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x19); break;
             case 6:
-                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x17);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x17); break;
             case 7:
-                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x17);
-                break;
+                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x17); break;
             case 8:
                 ccVoiceRequest(ccCheckVoiceGrp(0x99), 0x1C);
                 break;

@@ -133,57 +133,83 @@ int ccOpening_Control::Main()
     return 0;
 }
 
+#line 100
 int ccOpening_Control::LogoMain()
 {
-    static const char openingFile[12] = "opening.pss";
-    int br;
-
+    static const char openingFile[12] = "opening.pss"; int br;
     switch (m_LogoAct) {
     case 0:
         if (ccDecodeMpeg("logo_b.pss", 0) == 0) {
             m_LogoAct = 1;
-        }
-        else {
+        } else {
             m_LogoAct = 4;
         }
         break;
     case 1:
+
         if (ccDecodeMpeg("logo_c.pss", 0) == 0) {
             m_LogoAct = 2;
-        }
-        else {
+        } else {
             m_LogoAct = 4;
         }
         break;
     case 2:
+
         if (ccDecodeMpeg("logo_h.pss", 0) == 0) {
             m_LogoAct = 3;
-        }
-        else {
+        } else {
             m_LogoAct = 4;
         }
         break;
     case 3:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (ccDecodeMpeg((char*)openingFile, 1) == 0) {
             m_LogoAct = 4;
-        }
-        else {
+        } else {
             m_LogoAct = 4;
         }
         break;
     case 4:
+
         ccSetMainVol(saveData->mainVol);
         ccSqPlay(0);
         m_LogoAct = 0;
         return 1;
     }
 
-    if (m_LogoAct == 4) {
-        for (br = 0; br < 60; br++) {
-            ccBreathThread(1);
-        }
-    }
 
+    if (m_LogoAct == 4) { for (br = 0; br < 60; br++) { ccBreathThread(1); }
+    }
     return 0;
 }
 
@@ -215,23 +241,27 @@ void ccOpening_Control::MOVEcount()
     }
 }
 
+#line 208
 void ccOpening_Control::AllAnimate()
-{
-    int n;
-    int Max;
-
+{ int n; int Max;
     Max = 0;
+
+
     m_A_BACK[0].AnimateForward();
     m_A_BACK[1].AnimateForward();
     m_A_BACK[2].AnimateForward();
+
     m_A_APP[0].AnimateForward();
     m_A_APP[1].AnimateForward();
     m_A_APP[2].AnimateForward();
+
     m_A_ICO[0].AnimateForward();
     m_A_ICO[1].AnimateForward();
     m_A_ICO[2].AnimateForward();
+
     switch (m_NowVol) {
     case 1:
+
         if (m_ParoFLG) {
             m_A_ICO[3].AnimateForward();
             m_A_APP[3].AnimateForward();
@@ -240,8 +270,10 @@ void ccOpening_Control::AllAnimate()
         else {
             Max = 3;
         }
+
         break;
     case 2:
+
         m_A_ICO[3].AnimateForward();
         m_A_APP[3].AnimateForward();
         if (m_ParoFLG) {
@@ -254,6 +286,8 @@ void ccOpening_Control::AllAnimate()
         }
         break;
     case 3:
+
+
         m_A_ICO[3].AnimateForward();
         m_A_APP[3].AnimateForward();
         if (m_ParoFLG) {
@@ -264,8 +298,11 @@ void ccOpening_Control::AllAnimate()
         else {
             Max = 4;
         }
+
         break;
     case 4:
+
+
         m_A_ICO[3].AnimateForward();
         m_A_APP[3].AnimateForward();
         if (m_ParoFLG) {
@@ -279,17 +316,30 @@ void ccOpening_Control::AllAnimate()
         break;
     }
 
+
+
     switch (m_MainAct) {
     case 3:
         break;
     case 4:
     case 5:
+
         m_Ne_SW = m_A_BACK[3].AnimateForward();
         break;
     case 7:
+
+
+
+
+
         for (n = 0; n < Max; n++) {
             m_A_ICO_D[n].AnimateForward();
+
+
+
+
         }
+
 
         for (n = 0; n < Max; n++) {
             m_A_APP_D[n].AnimateForward();
@@ -297,25 +347,28 @@ void ccOpening_Control::AllAnimate()
             m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
         }
 
-        if (m_DatAct == 0) {
-            if (m_MainAct == 7) {
-                m_Dat_SW = m_A_WIN->AnimateForward();
-            }
 
-            m_A_BACK[3].AnimateForward();
+
+        if (m_DatAct == 0) {
+
+            if (m_MainAct == 7) { m_Dat_SW = m_A_WIN->AnimateForward();
+            } m_A_BACK[3].AnimateForward();
         }
         else if (m_DatAct == 3) {
-            if (m_MainAct == 7) {
-                m_A_WIN->AnimateForward();
-            }
 
-            m_Dat_SW = m_A_BACK[3].AnimateForward();
+            if (m_MainAct == 7) { m_A_WIN->AnimateForward();
+            } m_Dat_SW = m_A_BACK[3].AnimateForward();
         }
         break;
     case 9:
+
+
         for (n = 0; n < Max; n++) {
             m_A_ICO_D[n].AnimateForward();
+
+
         }
+
 
         for (n = 0; n < Max; n++) {
             m_A_APP_D[n].AnimateForward();
@@ -323,25 +376,31 @@ void ccOpening_Control::AllAnimate()
             m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
         }
 
-        if (m_OptAct == 0) {
-            if (m_MainAct == 9) {
-                m_OptSW = m_A_WIN->AnimateForward();
-            }
 
-            m_A_BACK[3].AnimateForward();
+
+
+
+        if (m_OptAct == 0) {
+
+            if (m_MainAct == 9) { m_OptSW = m_A_WIN->AnimateForward();
+            } m_A_BACK[3].AnimateForward();
         }
         else if (m_OptAct == 4) {
-            if (m_MainAct == 9) {
-                m_A_WIN->AnimateForward();
-            }
 
-            m_OptSW = m_A_BACK[3].AnimateForward();
+            if (m_MainAct == 9) { m_A_WIN->AnimateForward();
+            } m_OptSW = m_A_BACK[3].AnimateForward();
         }
         break;
     case 11:
+
+
+
         for (n = 0; n < Max; n++) {
             m_A_ICO_D[n].AnimateForward();
+
+
         }
+
 
         for (n = 0; n < Max; n++) {
             m_A_APP_D[n].AnimateForward();
@@ -349,284 +408,294 @@ void ccOpening_Control::AllAnimate()
             m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
         }
 
-        if (m_NextAct == 0) {
-            if (m_MainAct == 11) {
-                m_NextSW = m_A_WIN->AnimateForward();
-            }
 
-            m_A_BACK[3].AnimateForward();
+
+        if (m_NextAct == 0) {
+
+            if (m_MainAct == 11) { m_NextSW = m_A_WIN->AnimateForward();
+            } m_A_BACK[3].AnimateForward();
         }
         else if (m_NextAct == 3) {
-            if (m_MainAct == 11) {
-                m_A_WIN->AnimateForward();
-            }
 
-            m_NextSW = m_A_BACK[3].AnimateForward();
+            if (m_MainAct == 11) { m_A_WIN->AnimateForward();
+            } m_NextSW = m_A_BACK[3].AnimateForward();
         }
         break;
     case 13:
+
         m_Ne_SW = m_A_BACK[3].AnimateForward();
         break;
     }
 
+
     m_Rot_ICO[1] -= 0.03f;
-    if (m_Rot_ICO[1] > 3.1415927f) {
-        m_Rot_ICO[1] -= 6.2831855f;
-    }
 
-    if (m_Rot_ICO[1] < -3.1415927f) {
-        m_Rot_ICO[1] += 6.2831855f;
+    if (m_Rot_ICO[1] > 3.1415927f) { m_Rot_ICO[1] -= 6.2831855f; }
+    if (m_Rot_ICO[1] < -3.1415927f) { m_Rot_ICO[1] += 6.2831855f;
     }
-
     for (n = 0; n < Max; n++) {
         m_coord[n]->GetWorldPos(m_ico_Dvec[n]);
         m_A_ICO[n].SetMatrix_PosRotXYZ(m_ico_Dvec[n], m_Rot_ICO);
-    }
-}
 
+    }
+
+
+}
+#line 367
+
+#line 410
 void ccOpening_Control::AllTransparency()
 {
+
+
+
+
+
     switch (m_MainAct) {
     case 3:
         break;
     case 5:
         break;
     case 7:
+
+
+
         if (m_DatAct == 0) {
             m_Transparency -= m_Alpha;
-            if (m_Transparency < 0.0f) {
-                m_Transparency = 0.0f;
-            }
-
-            m_Transparency_ico = m_Transparency;
+            if (m_Transparency < 0.0f) { m_Transparency = 0.0f;
+            } m_Transparency_ico = m_Transparency;
         }
         else if (m_Trans_Wait++ >= 30 && m_DatAct == 3) {
-            m_Transparency_ico += m_Alpha;
-            if (m_Transparency_ico > 1.0f) {
-                m_Transparency_ico = 1.0f;
-            }
 
-            m_Transparency += m_Alpha;
-            if (m_Transparency > 1.0f) {
-                m_Transparency = 1.0f;
+            m_Transparency_ico += m_Alpha;
+            if (m_Transparency_ico > 1.0f) { m_Transparency_ico = 1.0f;
+            } m_Transparency += m_Alpha;
+            if (m_Transparency > 1.0f) { m_Transparency = 1.0f;
             }
         }
-
         m_A_ICO[0].localtp = m_Transparency_ico;
         m_A_ICO[2].localtp = m_Transparency_ico;
+
+
         m_A_APP[0].localtp = m_Transparency;
         m_A_APP[2].localtp = m_Transparency;
+
+
+
         break;
     case 9:
+
+
         if (m_OptAct == 0) {
             m_Transparency -= m_Alpha;
-            if (m_Transparency < 0.0f) {
-                m_Transparency = 0.0f;
-            }
-
-            m_Transparency_ico = m_Transparency;
+            if (m_Transparency < 0.0f) { m_Transparency = 0.0f;
+            } m_Transparency_ico = m_Transparency;
         }
         else if (m_OptAct == 2) {
             if (dtMenu->CheckMenuType() == 1) {
                 m_Transparency_win += 2.0f * m_Alpha;
-                if (m_Transparency_win > 1.0f) {
-                    m_Transparency_win = 1.0f;
-                }
-            }
+                if (m_Transparency_win > 1.0f) { m_Transparency_win = 1.0f;
+                } }
             else {
                 m_Transparency_win -= 2.0f * m_Alpha;
-                if (m_Transparency_win < 0.0f) {
-                    m_Transparency_win = 0.0f;
-                }
-            }
+                if (m_Transparency_win < 0.0f) { m_Transparency_win = 0.0f;
+                } }
         }
         else if (m_Trans_Wait++ >= 30 && m_OptAct == 4) {
+
             m_Transparency_ico += m_Alpha;
-            if (m_Transparency_ico > 1.0f) {
-                m_Transparency_ico = 1.0f;
+            if (m_Transparency_ico > 1.0f) { m_Transparency_ico = 1.0f;
+            } m_Transparency += m_Alpha;
+            if (m_Transparency > 1.0f) { m_Transparency = 1.0f;
             }
-
-            m_Transparency += m_Alpha;
-            if (m_Transparency > 1.0f) {
-                m_Transparency = 1.0f;
-            }
-
             m_Transparency_win = 1.0f;
         }
 
         m_A_ICO[0].localtp = m_Transparency_ico;
         m_A_ICO[1].localtp = m_Transparency_ico;
+
         m_A_WIN->localtp = m_Transparency_win;
+
         m_A_APP[0].localtp = m_Transparency;
         m_A_APP[1].localtp = m_Transparency;
         break;
     case 11:
+
         if (m_NextAct == 0) {
             m_Transparency -= m_Alpha;
-            if (m_Transparency < 0.0f) {
-                m_Transparency = 0.0f;
-            }
-
-            m_Transparency_ico = m_Transparency;
+            if (m_Transparency < 0.0f) { m_Transparency = 0.0f;
+            } m_Transparency_ico = m_Transparency;
         }
         else if (m_Trans_Wait++ >= 30 && m_NextAct == 3) {
-            m_Transparency_ico += m_Alpha;
-            if (m_Transparency_ico > 1.0f) {
-                m_Transparency_ico = 1.0f;
-            }
 
-            m_Transparency += m_Alpha;
-            if (m_Transparency > 1.0f) {
-                m_Transparency = 1.0f;
+            m_Transparency_ico += m_Alpha;
+            if (m_Transparency_ico > 1.0f) { m_Transparency_ico = 1.0f;
+            } m_Transparency += m_Alpha;
+            if (m_Transparency > 1.0f) { m_Transparency = 1.0f;
             }
         }
-
         m_A_ICO[0].localtp = m_Transparency_ico;
         m_A_ICO[1].localtp = m_Transparency_ico;
         m_A_ICO[2].localtp = m_Transparency_ico;
+
+
         m_A_APP[0].localtp = m_Transparency;
         m_A_APP[1].localtp = m_Transparency;
         m_A_APP[2].localtp = m_Transparency;
         break;
     }
 
+
+
+
     switch (m_NowVol) {
     case 1:
+
         if (m_ParoFLG) {
             m_A_ICO[3].localtp = m_Transparency_ico;
             m_A_APP[3].localtp = m_Transparency;
         }
         break;
     case 2:
+
         if (m_MainAct != 11) {
             m_A_ICO[3].localtp = m_Transparency_ico;
             m_A_APP[3].localtp = m_Transparency;
         }
-
         if (m_ParoFLG) {
             m_A_ICO[4].localtp = m_Transparency_ico;
             m_A_APP[4].localtp = m_Transparency;
         }
         break;
     case 3:
+
         if (m_MainAct != 11) {
             m_A_ICO[3].localtp = m_Transparency_ico;
             m_A_APP[3].localtp = m_Transparency;
         }
-
         if (m_ParoFLG) {
             m_A_ICO[4].localtp = m_Transparency_ico;
             m_A_APP[4].localtp = m_Transparency;
         }
         break;
     case 4:
+
         if (m_MainAct != 11) {
             m_A_ICO[3].localtp = m_Transparency_ico;
             m_A_APP[3].localtp = m_Transparency;
         }
-
         if (m_ParoFLG) {
             m_A_ICO[4].localtp = m_Transparency_ico;
             m_A_APP[4].localtp = m_Transparency;
         }
         break;
     }
-}
 
+}
+#line 505
+
+#line 562
 void ccOpening_Control::AllDraw()
 {
     ccLayer::active = &sysLayer;
+
     m_A_BACK[0].Draw();
     m_A_BACK[1].Draw();
     m_A_BACK[2].Draw();
+
     m_A_APP[0].Draw();
     m_A_APP[1].Draw();
     m_A_APP[2].Draw();
+
+
     m_A_ICO[0].Draw();
     m_A_ICO[1].Draw();
     m_A_ICO[2].Draw();
+
     switch (m_NowVol) {
     case 1:
-        if (m_ParoFLG) {
-            m_A_ICO[3].Draw();
-        }
 
-        if (m_ParoFLG) {
-            m_A_APP[3].Draw();
-        }
-        break;
+        if (m_ParoFLG) { m_A_ICO[3].Draw(); }
+        if (m_ParoFLG) { m_A_APP[3].Draw();
+        } break;
     case 2:
+
         m_A_ICO[3].Draw();
         m_A_APP[3].Draw();
-        if (m_ParoFLG) {
-            m_A_ICO[4].Draw();
-        }
-
-        if (m_ParoFLG) {
-            m_A_APP[4].Draw();
-        }
-        break;
+        if (m_ParoFLG) { m_A_ICO[4].Draw(); }
+        if (m_ParoFLG) { m_A_APP[4].Draw();
+        } break;
     case 3:
+
         m_A_ICO[3].Draw();
         m_A_APP[3].Draw();
-        if (m_ParoFLG) {
-            m_A_ICO[4].Draw();
-        }
-
-        if (m_ParoFLG) {
-            m_A_APP[4].Draw();
-        }
-        break;
+        if (m_ParoFLG) { m_A_ICO[4].Draw(); }
+        if (m_ParoFLG) { m_A_APP[4].Draw();
+        } break;
     case 4:
+
         m_A_ICO[3].Draw();
         m_A_APP[3].Draw();
-        if (m_ParoFLG) {
-            m_A_ICO[4].Draw();
-        }
-
-        if (m_ParoFLG) {
-            m_A_APP[4].Draw();
+        if (m_ParoFLG) { m_A_ICO[4].Draw(); }
+        if (m_ParoFLG) { m_A_APP[4].Draw();
         }
         break;
     }
-
     switch (m_MainAct) {
     case 2:
     case 3:
         break;
     case 4:
     case 5:
+
+
+
+
         m_A_BACK[3].Draw();
+
+
         break;
     case 6:
     case 7:
+
+
         m_A_BACK[3].Draw();
-        if (m_MainAct == 7) {
-            m_A_WIN->Draw();
-        }
-        break;
+
+
+
+
+        if (m_MainAct == 7) { m_A_WIN->Draw();
+        } break;
     case 8:
     case 9:
+
         m_A_BACK[3].Draw();
-        if (m_MainAct == 9) {
-            m_A_WIN->Draw();
-        }
-        break;
+
+
+        if (m_MainAct == 9) { m_A_WIN->Draw();
+        } break;
     case 10:
     case 11:
+
+
         m_A_BACK[3].Draw();
-        if (m_MainAct == 11) {
-            m_A_WIN->Draw();
-        }
-        break;
+
+
+        if (m_MainAct == 11) { m_A_WIN->Draw();
+        } break;
     case 12:
     case 13:
+
         m_A_BACK[3].Draw();
         break;
     case 15:
+
         m_A_BACK[3].Draw();
         break;
     }
+
+
+
 }
 
 #line 673
@@ -1082,8 +1151,7 @@ void ccOpening_Control::PlayOption()
 {
     switch (m_OptAct) {
     case 0:
-        if (m_OptSW) {
-            m_OptAct = 1;
+        if (m_OptSW) { m_OptAct = 1;
         }
         break;
     case 1:
@@ -1196,26 +1264,33 @@ void ccOpening_Control::MoveCurNut()
 
 }
 
-#line 1354
+#line 1358
 void ccOpening_Control::SwitchCur(int cur)
 {
+
+
     switch (m_NowVol) {
     case 1:
+
         switch (cur) {
         case 0:
+
             m_A_APP[0].SetAnm(m_ccsc, m_menu_Sel[0], 0);
             m_A_APP[1].SetAnm(m_ccsc, m_menu[1], 0);
+
             break;
         case 1:
+
             m_A_APP[0].SetAnm(m_ccsc, m_menu[0], 0);
             m_A_APP[1].SetAnm(m_ccsc, m_menu_Sel[1], 0);
             m_A_APP[2].SetAnm(m_ccsc, m_menu[2], 0);
+
             break;
         case 2:
+
             m_A_APP[1].SetAnm(m_ccsc, m_menu[1], 0);
             m_A_APP[2].SetAnm(m_ccsc, m_menu_Sel[2], 0);
-            if (m_ParoFLG) {
-                m_A_APP[3].SetAnm(m_ccsc, m_menu[3], 0);
+            if (m_ParoFLG) { m_A_APP[3].SetAnm(m_ccsc, m_menu[3], 0);
             }
             break;
         case 3:
@@ -1224,39 +1299,51 @@ void ccOpening_Control::SwitchCur(int cur)
             m_A_APP[3].SetAnm(m_ccsc, m_menu_Sel[3], 0);
             break;
         }
+
+
         break;
     case 2:
     case 3:
     case 4:
+
         switch (cur) {
         case 0:
+
             m_A_APP[0].SetAnm(m_ccsc, m_menu_Sel[0], 0);
             m_A_APP[1].SetAnm(m_ccsc, m_menu[1], 0);
             break;
         case 1:
+
             m_A_APP[0].SetAnm(m_ccsc, m_menu[0], 0);
             m_A_APP[1].SetAnm(m_ccsc, m_menu_Sel[1], 0);
             m_A_APP[2].SetAnm(m_ccsc, m_menu[2], 0);
+
             break;
         case 2:
+
             m_A_APP[1].SetAnm(m_ccsc, m_menu[1], 0);
             m_A_APP[2].SetAnm(m_ccsc, m_menu_Sel[2], 0);
             m_A_APP[3].SetAnm(m_ccsc, m_menu[3], 0);
+
             break;
         case 3:
             m_A_APP[2].SetAnm(m_ccsc, m_menu[2], 0);
             m_A_APP[3].SetAnm(m_ccsc, m_menu_Sel[3], 0);
-            if (m_ParoFLG) {
-                m_A_APP[4].SetAnm(m_ccsc, m_menu[4], 0);
+            if (m_ParoFLG) { m_A_APP[4].SetAnm(m_ccsc, m_menu[4], 0);
             }
             break;
         case 4:
+
             m_A_APP[3].SetAnm(m_ccsc, m_menu[3], 0);
             m_A_APP[4].SetAnm(m_ccsc, m_menu_Sel[4], 0);
             break;
         }
         break;
     }
+
+
+
+
 }
 
 #line 1440
@@ -1338,41 +1425,55 @@ void ccOpening_Control::SetBootMemCard()
         m_A_BOOT->AnimateForward();
     }
 }
-#line 1510
+#line 1522
 
 void ccOpening_Control::SetNeutral()
 {
     char* TestChar[5];
-    int n;
-    int MaxNum;
-    int StartSel;
+    int n; int MaxNum; int StartSel;
     sceVu0FVECTOR Dummy;
-
     MaxNum = 3;
+
+
     StartSel = 1;
+
+
     ZERO_VECTOR(Dummy);
     m_menu[0] = "ANM_xdt_ne02";
     m_menu[1] = "ANM_xdt_ne03";
     m_menu[2] = "ANM_xdt_ne04";
+
     m_menu_Sel[0] = "ANM_xdt_ch00";
     m_menu_Sel[1] = "ANM_xdt_ch01";
     m_menu_Sel[2] = "ANM_xdt_ch02";
+
     m_ico[0] = "ANM_xdt_ic00";
     m_ico[1] = "ANM_xdt_ic01";
     m_ico[2] = "ANM_xdt_ic02";
+
     m_ico_D[0] = "ANM_xdt_dn00";
     m_ico_D[1] = "ANM_xdt_dn01";
     m_ico_D[2] = "ANM_xdt_dn02";
+
     TestChar[0] = "OBJ_dam_ico_00_";
     TestChar[1] = "OBJ_dam_ico_10_";
     TestChar[2] = "OBJ_dam_ico_20_";
+
     m_back[2] = "ANM_xdt_ne09";
     m_back[3] = "ANM_xdt_ou00";
+
+
+
     m_DemoCount = 0;
+
+
     switch (m_NowVol) {
     case 1:
+
+
         m_back[0] = "ANM_xdt_ne01";
         m_back[1] = "ANM_xdt_ne00";
+
         m_menu[3] = "ANM_xdt_ne05";
         m_menu[4] = 0;
         m_menu_Sel[3] = "ANM_xdt_ch03";
@@ -1383,13 +1484,13 @@ void ccOpening_Control::SetNeutral()
         m_ico_D[4] = 0;
         TestChar[3] = "OBJ_dam_ico_30_";
         TestChar[4] = "OBJ_dam_ico_40_";
-        if (m_ParoFLG) {
-            MaxNum = 4;
-        }
-        break;
+        if (m_ParoFLG) { MaxNum = 4;
+        } break;
     case 2:
+
         m_back[0] = "ANM_xdt_ne11";
         m_back[1] = "ANM_xdt_ne10";
+
         m_menu[3] = "ANM_xdt_ne06";
         m_menu[4] = "ANM_xdt_ne15";
         m_menu_Sel[3] = "ANM_xdt_ch04";
@@ -1400,16 +1501,14 @@ void ccOpening_Control::SetNeutral()
         m_ico_D[4] = "ANM_xdt_dn13";
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        else {
-            MaxNum = 4;
-        }
-        break;
+        if (m_ParoFLG) { MaxNum = 5; }
+        else { MaxNum = 4;
+        } break;
     case 3:
+
         m_back[0] = "ANM_xdt_ne21";
         m_back[1] = "ANM_xdt_ne20";
+
         m_menu[3] = "ANM_xdt_ne06";
         m_menu[4] = "ANM_xdt_ne15";
         m_menu_Sel[3] = "ANM_xdt_ch04";
@@ -1420,16 +1519,14 @@ void ccOpening_Control::SetNeutral()
         m_ico_D[4] = "ANM_xdt_dn13";
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        else {
-            MaxNum = 4;
-        }
-        break;
+        if (m_ParoFLG) { MaxNum = 5; }
+        else { MaxNum = 4;
+        } break;
     case 4:
+
         m_back[0] = "ANM_xdt_ne31";
         m_back[1] = "ANM_xdt_ne30";
+
         m_menu[3] = "ANM_xdt_ne06";
         m_menu[4] = "ANM_xdt_ne15";
         m_menu_Sel[3] = "ANM_xdt_ch04";
@@ -1440,45 +1537,55 @@ void ccOpening_Control::SetNeutral()
         m_ico_D[4] = "ANM_xdt_dn13";
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        else {
-            MaxNum = 4;
+        if (m_ParoFLG) { MaxNum = 5; }
+        else { MaxNum = 4;
         }
         break;
     }
 
     m_MainAct = 3;
+
     m_A_ICO[0].localtp = m_Transparency_ico;
     m_A_ICO[2].localtp = m_Transparency_ico;
+
     m_A_APP[0].localtp = m_Transparency;
     m_A_APP[2].localtp = m_Transparency;
+
+
+
+
+
     if (m_NutLock) {
         m_A_BACK[1].SetAnm(m_ccsc, m_back[1], 0);
         m_A_BACK[2].SetAnm(m_ccsc, m_back[2], 0);
+
         for (n = 0; n < MaxNum; n++) {
             m_A_ICO[n].SetAnm(m_ccsc, m_ico[n], 0);
         }
 
+
+
         m_NutLock = 0;
     }
 
+
     m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
     m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+
     for (n = 0; n < MaxNum; n++) {
         m_A_APP[n].SetTransMatrix(Dummy);
-        if (m_Nut_CurNo != n) {
-            m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
-        }
-        else {
-            m_A_APP[n].SetAnm(m_ccsc, m_menu_Sel[n], 0);
-        }
+        if (m_Nut_CurNo != n) { m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0); }
+        else { m_A_APP[n].SetAnm(m_ccsc, m_menu_Sel[n], 0);
+        } }
+
+    if (m_ParoFLG) { m_A_APP[MaxNum - 1].SetAnm(m_ccsc, m_menu[MaxNum - 1], 0);
     }
 
-    if (m_ParoFLG) {
-        m_A_APP[MaxNum - 1].SetAnm(m_ccsc, m_menu[MaxNum - 1], 0);
-    }
+
+
+
+
+
 
     for (n = 0; n < MaxNum; n++) {
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
@@ -1488,8 +1595,12 @@ void ccOpening_Control::SetNeutral()
         m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
+
+
+
     switch (m_NowVol) {
     case 1:
+
         switch (m_Nut_CurNo) {
         case 0:
             m_A_APP[0]._AnimateFrame(0x1E00);
@@ -1509,6 +1620,7 @@ void ccOpening_Control::SetNeutral()
     case 2:
     case 3:
     case 4:
+
         switch (m_Nut_CurNo) {
         case 0:
             m_A_APP[0]._AnimateFrame(0x1E00);
@@ -1528,6 +1640,9 @@ void ccOpening_Control::SetNeutral()
         }
         break;
     }
+
+
+
 }
 
 #line 1742
@@ -1550,60 +1665,86 @@ void ccOpening_Control::SetNewGame()
 
 void ccOpening_Control::SetDataLoad()
 {
-    char* TestChar[5];
-    char* TestChar2[5];
-    int MaxNum;
-    int n;
-
+    char* TestChar[5]; char* TestChar2[5]; int MaxNum; int n;
     MaxNum = 4;
+
+
+
     m_Trans_Wait = 0;
+
+
     switch (m_DatAct) {
     case 0:
+
+
         m_MainAct = 7;
+
         m_ico_D[0] = "ANM_xdt_do08";
         m_ico_D[1] = "ANM_xdt_do00";
         m_ico_D[2] = "ANM_xdt_do01";
+
+
         m_menu_D[0] = "ANM_xdt_do09";
         m_menu_D[1] = "ANM_xdt_do04";
         m_menu_D[2] = "ANM_xdt_do05";
+
+
         m_window[0] = "ANM_xdt_op01";
+
         break;
     case 1:
+
         m_ico_D[0] = "ANM_xdt_dc08";
         m_ico_D[1] = "ANM_xdt_dc00";
         m_ico_D[2] = "ANM_xdt_dc01";
+
+
         m_menu_D[0] = "ANM_xdt_dc09";
         m_menu_D[1] = "ANM_xdt_dc04";
         m_menu_D[2] = "ANM_xdt_dc05";
+
+
         m_window[0] = "ANM_xdt_cl01";
         break;
     }
+
 
     m_menu[0] = "ANM_xdt_de05";
     m_menu[1] = "ANM_xdt_de01";
     m_menu[2] = "ANM_xdt_de12";
+
+
     TestChar[0] = "OBJ_dam_ico_00_";
     TestChar[1] = "OBJ_dam_ico_10_";
     TestChar[2] = "OBJ_dam_ico_20_";
+
     TestChar2[0] = "OBJ_dam_men_00_";
     TestChar2[1] = "OBJ_dam_men_10_";
     TestChar2[2] = "OBJ_dam_men_20_";
+
     switch (m_NowVol) {
     case 1:
+
+
         switch (m_DatAct) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do02";
             m_ico_D[4] = 0;
+
             m_menu_D[3] = "ANM_xdt_do06";
             m_menu_D[4] = 0;
+
             m_back[0] = "ANM_xdt_op00";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc02";
             m_ico_D[4] = 0;
+
             m_menu_D[3] = "ANM_xdt_dc06";
             m_menu_D[4] = 0;
+
             m_back[0] = "ANM_xdt_cl00";
             m_back[3] = "ANM_xdt_cl03";
             break;
@@ -1611,62 +1752,75 @@ void ccOpening_Control::SetDataLoad()
 
         m_menu[3] = "ANM_xdt_de06";
         m_menu[4] = 0;
+
         TestChar[3] = "OBJ_dam_ico_30_";
         TestChar[4] = "OBJ_dam_ico_40_";
+
         TestChar2[3] = "OBJ_dam_men_30_";
         TestChar2[4] = "OBJ_dam_men_40_";
-        if (m_ParoFLG) {
-            MaxNum = 4;
-        }
-        else {
-            MaxNum = 3;
-        }
-        break;
+
+
+        if (m_ParoFLG) { MaxNum = 4; }
+        else { MaxNum = 3;
+        } break;
     case 2:
+
+
         switch (m_DatAct) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do03";
             m_ico_D[4] = "ANM_xdt_do12";
+
             m_menu_D[3] = "ANM_xdt_do07";
             m_menu_D[4] = "ANM_xdt_do16";
+
             m_back[0] = "ANM_xdt_op10";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc03";
             m_ico_D[4] = "ANM_xdt_dc12";
+
             m_menu_D[3] = "ANM_xdt_dc07";
             m_menu_D[4] = "ANM_xdt_dc16";
+
             m_back[0] = "ANM_xdt_cl10";
             m_back[3] = "ANM_xdt_cl03";
             break;
         }
-
         m_menu[3] = "ANM_xdt_de14";
         m_menu[4] = "ANM_xdt_de06";
+
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
+
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 3:
         switch (m_DatAct) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do03";
             m_ico_D[4] = "ANM_xdt_do12";
+
             m_menu_D[3] = "ANM_xdt_do07";
             m_menu_D[4] = "ANM_xdt_do16";
+
             m_back[0] = "ANM_xdt_op20";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc03";
             m_ico_D[4] = "ANM_xdt_dc12";
+
             m_menu_D[3] = "ANM_xdt_dc07";
             m_menu_D[4] = "ANM_xdt_dc16";
+
             m_back[0] = "ANM_xdt_cl20";
             m_back[3] = "ANM_xdt_cl03";
             break;
@@ -1674,53 +1828,68 @@ void ccOpening_Control::SetDataLoad()
 
         m_menu[3] = "ANM_xdt_de14";
         m_menu[4] = "ANM_xdt_de06";
+
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
+
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 4:
         switch (m_DatAct) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do03";
             m_ico_D[4] = "ANM_xdt_do12";
+
             m_menu_D[3] = "ANM_xdt_do07";
             m_menu_D[4] = "ANM_xdt_do16";
+
             m_back[0] = "ANM_xdt_op30";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc03";
             m_ico_D[4] = "ANM_xdt_dc12";
+
             m_menu_D[3] = "ANM_xdt_dc07";
             m_menu_D[4] = "ANM_xdt_dc16";
+
             m_back[0] = "ANM_xdt_cl30";
             m_back[3] = "ANM_xdt_cl03";
             break;
         }
 
+
         m_menu[3] = "ANM_xdt_de14";
         m_menu[4] = "ANM_xdt_de06";
+
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
+
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
+
+
+        if (m_ParoFLG) { MaxNum = 5;
         }
         break;
     }
 
     m_A_WIN->SetAnm(m_ccsc, m_window[0], 0);
-    for (n = 0; n < MaxNum; n++) {
-        m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
-    }
+
+
+    for (n = 0; n < MaxNum; n++) { m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0); }
+
 
     m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
     m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+
+
+
     for (n = 0; n < MaxNum; n++) {
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
         m_A_ICO_D[n].AnimateForward();
@@ -1729,6 +1898,7 @@ void ccOpening_Control::SetDataLoad()
         m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
+
     for (n = 0; n < MaxNum; n++) {
         m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
         m_A_APP_D[n].AnimateForward();
@@ -1736,65 +1906,93 @@ void ccOpening_Control::SetDataLoad()
         m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
         m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
     }
-}
 
+}
+#line 1941
+
+#line 2006
 void ccOpening_Control::SetOption(int mode)
 {
-    char* TestChar[5];
-    char* TestChar2[5];
-    int MaxNum;
-    int n;
-
+    char* TestChar[5]; char* TestChar2[5];
+    int MaxNum; int n;
     MaxNum = 4;
+
+
+
     m_Trans_Wait = 0;
     m_OptSW = 0;
+
     switch (mode) {
     case 0:
+
+
         m_MainAct = 9;
+
         m_ico_D[0] = "ANM_xdt_do08";
         m_ico_D[1] = "ANM_xdt_do00";
         m_ico_D[2] = "ANM_xdt_do01";
+
+
         m_menu_D[0] = "ANM_xdt_do09";
         m_menu_D[1] = "ANM_xdt_do04";
         m_menu_D[2] = "ANM_xdt_do05";
+
+
         m_window[0] = "ANM_xdt_op02";
+
         break;
     case 1:
+
         m_ico_D[0] = "ANM_xdt_dc08";
         m_ico_D[1] = "ANM_xdt_dc00";
         m_ico_D[2] = "ANM_xdt_dc01";
+
+
         m_menu_D[0] = "ANM_xdt_dc09";
         m_menu_D[1] = "ANM_xdt_dc04";
         m_menu_D[2] = "ANM_xdt_dc05";
+
+
         m_window[0] = "ANM_xdt_cl02";
         break;
     }
 
+
     m_menu[0] = "ANM_xdt_de05";
     m_menu[1] = "ANM_xdt_de11";
     m_menu[2] = "ANM_xdt_de02";
+
     TestChar[0] = "OBJ_dam_ico_00_";
     TestChar[1] = "OBJ_dam_ico_10_";
     TestChar[2] = "OBJ_dam_ico_20_";
+
     TestChar2[0] = "OBJ_dam_men_00_";
     TestChar2[1] = "OBJ_dam_men_10_";
     TestChar2[2] = "OBJ_dam_men_20_";
+
     switch (m_NowVol) {
     case 1:
+
+
         switch (mode) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do02";
             m_ico_D[4] = 0;
+
             m_menu_D[3] = "ANM_xdt_do06";
             m_menu_D[4] = 0;
+
             m_back[0] = "ANM_xdt_op00";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc02";
             m_ico_D[4] = 0;
+
             m_menu_D[3] = "ANM_xdt_dc06";
             m_menu_D[4] = 0;
+
             m_back[0] = "ANM_xdt_cl00";
             m_back[3] = "ANM_xdt_cl03";
             break;
@@ -1802,62 +2000,75 @@ void ccOpening_Control::SetOption(int mode)
 
         m_menu[3] = "ANM_xdt_de06";
         m_menu[4] = 0;
+
         TestChar[3] = "OBJ_dam_ico_30_";
         TestChar[4] = "OBJ_dam_ico_40_";
+
         TestChar2[3] = "OBJ_dam_men_30_";
         TestChar2[4] = "OBJ_dam_men_40_";
-        if (m_ParoFLG) {
-            MaxNum = 4;
-        }
-        else {
-            MaxNum = 3;
-        }
-        break;
+
+
+        if (m_ParoFLG) { MaxNum = 4; }
+        else { MaxNum = 3;
+        } break;
     case 2:
+
+
         switch (mode) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do03";
             m_ico_D[4] = "ANM_xdt_do12";
+
             m_menu_D[3] = "ANM_xdt_do07";
             m_menu_D[4] = "ANM_xdt_do16";
+
             m_back[0] = "ANM_xdt_op10";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc03";
             m_ico_D[4] = "ANM_xdt_dc12";
+
             m_menu_D[3] = "ANM_xdt_dc07";
             m_menu_D[4] = "ANM_xdt_dc16";
+
             m_back[0] = "ANM_xdt_cl10";
             m_back[3] = "ANM_xdt_cl03";
             break;
         }
-
         m_menu[3] = "ANM_xdt_de14";
         m_menu[4] = "ANM_xdt_de06";
+
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
+
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 3:
         switch (mode) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do03";
             m_ico_D[4] = "ANM_xdt_do12";
+
             m_menu_D[3] = "ANM_xdt_do07";
             m_menu_D[4] = "ANM_xdt_do16";
+
             m_back[0] = "ANM_xdt_op20";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc03";
             m_ico_D[4] = "ANM_xdt_dc12";
+
             m_menu_D[3] = "ANM_xdt_dc07";
             m_menu_D[4] = "ANM_xdt_dc16";
+
             m_back[0] = "ANM_xdt_cl20";
             m_back[3] = "ANM_xdt_cl03";
             break;
@@ -1865,53 +2076,67 @@ void ccOpening_Control::SetOption(int mode)
 
         m_menu[3] = "ANM_xdt_de14";
         m_menu[4] = "ANM_xdt_de06";
+
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
+
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 4:
         switch (mode) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do03";
             m_ico_D[4] = "ANM_xdt_do12";
+
             m_menu_D[3] = "ANM_xdt_do07";
             m_menu_D[4] = "ANM_xdt_do16";
+
             m_back[0] = "ANM_xdt_op30";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc03";
             m_ico_D[4] = "ANM_xdt_dc12";
+
             m_menu_D[3] = "ANM_xdt_dc07";
             m_menu_D[4] = "ANM_xdt_dc16";
+
             m_back[0] = "ANM_xdt_cl30";
             m_back[3] = "ANM_xdt_cl03";
             break;
         }
 
+
         m_menu[3] = "ANM_xdt_de14";
         m_menu[4] = "ANM_xdt_de06";
+
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
+
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
+
+
+        if (m_ParoFLG) { MaxNum = 5;
         }
         break;
     }
 
     m_A_WIN->SetAnm(m_ccsc, m_window[0], 0);
-    for (n = 0; n < MaxNum; n++) {
-        m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
-    }
+
+
+    for (n = 0; n < MaxNum; n++) { m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0); }
+
 
     m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
     m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+
+
     for (n = 0; n < MaxNum; n++) {
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
         m_A_ICO_D[n].AnimateForward();
@@ -1920,6 +2145,7 @@ void ccOpening_Control::SetOption(int mode)
         m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
+
     for (n = 0; n < MaxNum; n++) {
         m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
         m_A_APP_D[n].AnimateForward();
@@ -1927,65 +2153,94 @@ void ccOpening_Control::SetOption(int mode)
         m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
         m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
     }
-}
 
+
+}
+#line 2125
+
+#line 2253
 void ccOpening_Control::SetNextData(int mode)
 {
-    char* TestChar[5];
-    char* TestChar2[5];
-    int MaxNum;
-    int n;
-
+    char* TestChar[5]; char* TestChar2[5];
+    int MaxNum; int n;
     MaxNum = 4;
+
+
+
     m_Trans_Wait = 0;
     m_OptSW = 0;
+
     switch (mode) {
     case 0:
+
+
         m_MainAct = 11;
+
         m_ico_D[0] = "ANM_xdt_do08";
         m_ico_D[1] = "ANM_xdt_do00";
         m_ico_D[2] = "ANM_xdt_do01";
+
+
         m_menu_D[0] = "ANM_xdt_do09";
         m_menu_D[1] = "ANM_xdt_do04";
         m_menu_D[2] = "ANM_xdt_do05";
+
+
         m_window[0] = "ANM_xdt_op01";
+
         break;
     case 1:
+
         m_ico_D[0] = "ANM_xdt_dc08";
         m_ico_D[1] = "ANM_xdt_dc00";
         m_ico_D[2] = "ANM_xdt_dc01";
+
+
         m_menu_D[0] = "ANM_xdt_dc09";
         m_menu_D[1] = "ANM_xdt_dc04";
         m_menu_D[2] = "ANM_xdt_dc05";
+
+
         m_window[0] = "ANM_xdt_cl01";
         break;
     }
 
+
     m_menu[0] = "ANM_xdt_de05";
     m_menu[1] = "ANM_xdt_de11";
     m_menu[2] = "ANM_xdt_de12";
+
     TestChar[0] = "OBJ_dam_ico_00_";
     TestChar[1] = "OBJ_dam_ico_10_";
     TestChar[2] = "OBJ_dam_ico_20_";
+
     TestChar2[0] = "OBJ_dam_men_00_";
     TestChar2[1] = "OBJ_dam_men_10_";
     TestChar2[2] = "OBJ_dam_men_20_";
+
     switch (m_NowVol) {
     case 1:
+
+
         switch (mode) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do02";
             m_ico_D[4] = 0;
+
             m_menu_D[3] = "ANM_xdt_do06";
             m_menu_D[4] = 0;
+
             m_back[0] = "ANM_xdt_op00";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc02";
             m_ico_D[4] = 0;
+
             m_menu_D[3] = "ANM_xdt_dc06";
             m_menu_D[4] = 0;
+
             m_back[0] = "ANM_xdt_cl00";
             m_back[3] = "ANM_xdt_cl03";
             break;
@@ -1993,62 +2248,75 @@ void ccOpening_Control::SetNextData(int mode)
 
         m_menu[3] = "ANM_xdt_de06";
         m_menu[4] = 0;
+
         TestChar[3] = "OBJ_dam_ico_30_";
         TestChar[4] = "OBJ_dam_ico_40_";
+
         TestChar2[3] = "OBJ_dam_men_30_";
         TestChar2[4] = "OBJ_dam_men_40_";
-        if (m_ParoFLG) {
-            MaxNum = 4;
-        }
-        else {
-            MaxNum = 3;
-        }
-        break;
+
+
+        if (m_ParoFLG) { MaxNum = 4; }
+        else { MaxNum = 3;
+        } break;
     case 2:
+
+
         switch (mode) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do03";
             m_ico_D[4] = "ANM_xdt_do12";
+
             m_menu_D[3] = "ANM_xdt_do07";
             m_menu_D[4] = "ANM_xdt_do16";
+
             m_back[0] = "ANM_xdt_op10";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc03";
             m_ico_D[4] = "ANM_xdt_dc12";
+
             m_menu_D[3] = "ANM_xdt_dc07";
             m_menu_D[4] = "ANM_xdt_dc16";
+
             m_back[0] = "ANM_xdt_cl10";
             m_back[3] = "ANM_xdt_cl03";
             break;
         }
-
         m_menu[3] = "ANM_xdt_de04";
         m_menu[4] = "ANM_xdt_de06";
+
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
+
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 3:
         switch (mode) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do03";
             m_ico_D[4] = "ANM_xdt_do12";
+
             m_menu_D[3] = "ANM_xdt_do07";
             m_menu_D[4] = "ANM_xdt_do16";
+
             m_back[0] = "ANM_xdt_op20";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc03";
             m_ico_D[4] = "ANM_xdt_dc12";
+
             m_menu_D[3] = "ANM_xdt_dc07";
             m_menu_D[4] = "ANM_xdt_dc16";
+
             m_back[0] = "ANM_xdt_cl20";
             m_back[3] = "ANM_xdt_cl03";
             break;
@@ -2056,53 +2324,67 @@ void ccOpening_Control::SetNextData(int mode)
 
         m_menu[3] = "ANM_xdt_de04";
         m_menu[4] = "ANM_xdt_de06";
+
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
+
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 4:
         switch (mode) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do03";
             m_ico_D[4] = "ANM_xdt_do12";
+
             m_menu_D[3] = "ANM_xdt_do07";
             m_menu_D[4] = "ANM_xdt_do16";
+
             m_back[0] = "ANM_xdt_op30";
             m_back[3] = "ANM_xdt_op03";
             break;
         case 1:
+
             m_ico_D[3] = "ANM_xdt_dc03";
             m_ico_D[4] = "ANM_xdt_dc12";
+
             m_menu_D[3] = "ANM_xdt_dc07";
             m_menu_D[4] = "ANM_xdt_dc16";
+
             m_back[0] = "ANM_xdt_cl30";
             m_back[3] = "ANM_xdt_cl03";
             break;
         }
 
+
         m_menu[3] = "ANM_xdt_de04";
         m_menu[4] = "ANM_xdt_de06";
+
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
+
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
+
+
+        if (m_ParoFLG) { MaxNum = 5;
         }
         break;
     }
 
     m_A_WIN->SetAnm(m_ccsc, m_window[0], 0);
-    for (n = 0; n < MaxNum; n++) {
-        m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
-    }
+
+
+    for (n = 0; n < MaxNum; n++) { m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0); }
+
 
     m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
     m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+
+
     for (n = 0; n < MaxNum; n++) {
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
         m_A_ICO_D[n].AnimateForward();
@@ -2111,6 +2393,7 @@ void ccOpening_Control::SetNextData(int mode)
         m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
+
     for (n = 0; n < MaxNum; n++) {
         m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
         m_A_APP_D[n].AnimateForward();
@@ -2118,6 +2401,9 @@ void ccOpening_Control::SetNextData(int mode)
         m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
         m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
     }
+
+
+
 }
 
 #line 2502

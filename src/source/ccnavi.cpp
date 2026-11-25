@@ -562,62 +562,135 @@ void ccNavi::SetRouteOptimize(unsigned char* rt, float*, float*)
 
 }
 
+#line 1330
 unsigned char* ccNavi::SearchRouteMainLineLink(unsigned char* rt, int startJCT, int goalJCT)
-{
-    int i;
-    int j;
-    int ln1;
-    int ln2;
-    int ml;
-    int findIT;
-    float dn;
-    float dd;
-
+{ int i; int j; int ln1; int ln2; int ml; int findIT; float dn; float dd;
     findIT = 0;
     dn = 50000.0f;
+
+
+
     jctLink[0] = 0;
     ccNaviNearestRoute[0] = 0;
     searchDepth = 0;
+
     for (i = 0; i < landMarkNum; i++) {
         for (j = 0; j < landMarkNum; j++) {
             linkCheckMatrix[i][j] = 0;
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     for (i = 0; i < 4; i++) {
         ln1 = naviMapPtr[startJCT].line[i];
         if (ln1 < 0) {
-            break;
-        }
-
-        ml = ln1;
+            break; } ml = ln1;
         linkCheckFlag = 0;
+
+
+
+
+
+
+
+
+
+
+
         for (j = 0; j < 4; j++) {
             ln2 = naviMapPtr[goalJCT].line[j];
             if (ln2 < 0) {
                 break;
             }
 
+
+
+
+
+
+
             linkCheckFlag |= 1 << ml;
+
+
+
+
+
+
+
+
+
+
             ccNaviTempRoute[0] = 0;
             dd = CheckMainLineLink(ccNaviTempRoute, ml, ln2, startJCT, goalJCT, 1);
+
+
             if (ccNaviTempRoute[0]) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 if (dn > dd) {
                     int t;
-
                     dn = dd;
-                    for (t = 0; t < 16; t++) {
-                        ccNaviNearestRoute[t] = ccNaviTempRoute[t];
-                    }
+                    for (t = 0; t < 16; t++) { ccNaviNearestRoute[t] = ccNaviTempRoute[t]; }
                 }
 
                 findIT++;
+
+
+
+
+
+
+
+
+
             }
         }
     }
 
     {
         int t;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         for (t = 0; t < ccNaviNearestRoute[0]; t++) {
             jctLink[0]++;
@@ -627,40 +700,69 @@ unsigned char* ccNavi::SearchRouteMainLineLink(unsigned char* rt, int startJCT, 
 
     jctLink[0]++;
     jctLink[jctLink[0]] = startJCT;
+
+
+
+
+
+
     return SetRouteMainLineLink(rt, jctLink);
 }
+#line 1392
 
+#line 1561
 float ccNavi::CheckMainLineLink(unsigned char* path, int sml, int gml, int sjct, int gjct, int sw)
 {
-    int a;
-    int s;
-    int p;
-    unsigned char* nearest;
+    int a; int s; int p; unsigned char* nearest;
     unsigned char* temp;
-    float dn;
-    float dd;
-    unsigned char* m;
+    float dn; float dd; unsigned char* m;
     unsigned int linkCheckFlagOrg;
-
     dn = 50000.0f;
+
+
+
+
     if (++searchDepth > 4) {
+
+
+
         searchDepth--;
         return -1.0f;
     }
 
+
+
+
+
+
     if (sml == gml) {
         if (sjct == gjct) {
+
             dn = 0.0f;
+
+
             path[0]++;
             path[path[0]] = gjct;
         }
         else {
             dn = CheckDistMainLine(sml, sjct, gjct);
+
+
             path[0]++;
             path[path[0]] = gjct;
+
+
             path[0]++;
             path[path[0]] = sjct;
         }
+
+
+
+
+
+
+
+
 
         searchDepth--;
         return dn;
@@ -668,33 +770,89 @@ float ccNavi::CheckMainLineLink(unsigned char* path, int sml, int gml, int sjct,
 
     nearest = (unsigned char*)ccMalloc(16);
     temp = (unsigned char*)ccMalloc(16);
+
+
     if (sw) {
+
         nearest[0] = 0;
+
+
         m = naviMainLineTbl[sml];
+
+
+
+
+
+
+
+
+
         for (a = 0; a < m[2]; a++) {
             s = m[a * 2 + 3];
             p = m[a * 2 + 4];
-            if (!(linkCheckFlag & (1 << s))) {
-                if (s != gml) {
-                    linkCheckFlag |= 1 << s;
-                }
 
-                linkCheckFlagOrg = linkCheckFlag;
+
+            if (!(linkCheckFlag & (1 << s))) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+                if (s != gml) { linkCheckFlag |= 1 << s;
+                } linkCheckFlagOrg = linkCheckFlag;
+
+
+
+
+
+
+
+
+
                 temp[0] = 0;
                 dd = CheckMainLineLink(temp, s, gml, p, gjct, 1);
-                linkCheckFlag = linkCheckFlagOrg;
-                if (temp[0]) {
-                    if (dn > dd) {
-                        int t;
 
-                        dn = dd;
-                        for (t = 0; t < 16; t++) {
-                            nearest[t] = temp[t];
-                        }
+                linkCheckFlag = linkCheckFlagOrg;
+
+                if (temp[0]) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    if (dn > dd) {
+                        int t; dn = dd;
+                        for (t = 0; t < 16; t++) { nearest[t] = temp[t]; }
                     }
                 }
-            }
-        }
+
+
+
+
+
+
+
+
+            } }
+
 
         if (nearest[0]) {
             int t;
@@ -704,15 +862,27 @@ float ccNavi::CheckMainLineLink(unsigned char* path, int sml, int gml, int sjct,
                 path[path[0]] = nearest[t + 1];
             }
 
+
             path[0]++;
             path[path[0]] = sjct;
+
+
             dn += CheckDistMainLine(sml, sjct, nearest[nearest[0]]);
         }
     }
 
+
+
+
+
+
+
+
+
     ccFree(nearest);
     ccFree(temp);
     searchDepth--;
+
     return dn;
 }
 

@@ -403,8 +403,7 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             if (code == 0) {
                 w = *str++;
                 dx += su * w;
-                continue;
-            }
+                continue; }
 
             if (code == 21) {
                 w = *str++;
@@ -1122,102 +1121,83 @@ void ccMenuWindow::DispTarget(int sn, int df)
     }
 
 }
-#line 1199
+#line 1295
 
 void ccMenuWindow::DispPageCursol(int f)
 {
     SetType(1);
+
     pageCursolAlpha += pageCursolAlphaCnt;
     if (pageCursolAlpha <= 0) {
         if (ccSys->GetFrameRate() == 2) {
             pageCursolAlphaCnt = 16;
-        }
-        else {
+        } else {
             pageCursolAlphaCnt = 8;
         }
-
         pageCursolAlpha = 0;
     } else if (pageCursolAlpha >= 128) {
         if (ccSys->GetFrameRate() == 2) {
             pageCursolAlphaCnt = -8;
-        }
-        else {
+        } else {
             pageCursolAlphaCnt = -4;
         }
-
         pageCursolAlpha = 128;
     }
 
     if (!f) {
         float cux = 20.0f * pageCursolAlpha / 128.0f;
         float cuy = 6.0f * pageCursolAlpha / 128.0f;
-
         SetType(1);
         SetAlpha(pageCursolAlpha);
         SetDrawSize(cux, 20.0f);
         SetPos(dx - cux / 2.0f, dy + cuy);
         MakePacket(24, 1);
-    }
-    else {
-        float xspd;
-        float yspd;
-        float x;
-        float y;
-
+    } else { float xspd; float yspd; float x; float y;
         SetType(0);
         SetAlpha(pageCursolAlpha);
+
         xspd = 1.0 + 0.2f * pageCursolAlpha / 128.0f;
         yspd = 1.0 + 0.1f * pageCursolAlpha / 128.0f;
+
         x = dx;
         y = dy;
+
         SetPos(x, y);
         SetCenter(-27.0f, -8.0f);
         SetDrawSize(9.0f, 16.0f);
-        sx *= xspd;
-        sy *= yspd;
-        cx *= xspd;
-        cy *= yspd;
+        sx *= xspd; sy *= yspd; cx *= xspd; cy *= yspd;
         MakePacket(26, 1);
+
         SetPos(x, y);
         SetCenter(-18.0f, -8.0f);
         SetDrawSize(9.0f, 16.0f);
-        sx *= xspd;
-        sy *= yspd;
-        cx *= xspd;
-        cy *= yspd;
+        sx *= xspd; sy *= yspd; cx *= xspd; cy *= yspd;
         MakePacket(22, 1);
+
         SetPos(x, y);
         SetCenter(-9.0f, -8.0f);
         SetDrawSize(9.0f, 16.0f);
-        sx *= xspd;
-        sy *= yspd;
-        cx *= xspd;
-        cy *= yspd;
+        sx *= xspd; sy *= yspd; cx *= xspd; cy *= yspd;
         MakePacket(0, 1);
+
         SetPos(x, y);
         SetCenter(0.0f, -8.0f);
         SetDrawSize(9.0f, 16.0f);
-        sx *= xspd;
-        sy *= yspd;
-        cx *= xspd;
-        cy *= yspd;
+        sx *= xspd; sy *= yspd; cx *= xspd; cy *= yspd;
         MakePacket(8, 1);
+
         SetPos(x, y);
         SetCenter(9.0f, -8.0f);
         SetDrawSize(9.0f, 16.0f);
-        sx *= xspd;
-        sy *= yspd;
-        cx *= xspd;
-        cy *= yspd;
+        sx *= xspd; sy *= yspd; cx *= xspd; cy *= yspd;
         MakePacket(19, 1);
+
         SetPos(x, y);
         SetCenter(18.0f, -8.0f);
         SetDrawSize(9.0f, 16.0f);
-        sx *= xspd;
-        sy *= yspd;
-        cx *= xspd;
-        cy *= yspd;
+        sx *= xspd; sy *= yspd; cx *= xspd; cy *= yspd;
         MakePacket(27, 1);
+
         SetCenter(0.0f, 0.0f);
     }
 }
@@ -1497,13 +1477,11 @@ void ccFacePanel::Draw(float x, float y, int a)
     font->SetColor(22);
     font->SetAlpha(a);
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 38.0f + y);
-    name = "---/---";
-    font->MakePacketStr(name, 0);
+    name = "---/---"; font->MakePacketStr(name, 0);
     font->SetColor(22);
     font->SetAlpha(a);
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 66.0f + y);
-    name = "---/---";
-    font->MakePacketStr(name, 0);
+    name = "---/---"; font->MakePacketStr(name, 0);
     face->SetColor(7);
     face->SetAlpha(a);
     face->SetPos(x, y);

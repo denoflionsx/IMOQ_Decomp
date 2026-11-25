@@ -444,8 +444,7 @@ static void SetCharInfo(CHARINFO* charinfo)
             charinfo->tradeNum = 0;
         }
 
-        if (charinfo->tradeNum > 9999) {
-            charinfo->tradeNum = 9999;
+        if (charinfo->tradeNum > 9999) { charinfo->tradeNum = 9999;
         }
 
         charinfo->isOnline = IsSpcOnline(i);
@@ -482,15 +481,13 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo->isFriend = charinfo->tradeNum;
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
-        }
-        else if (charinfo->isFriend == -1) {
+        } else if (charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
             strcpy(charinfo->name, hiddenName);
         }
 
-        if (charinfo->tradeNum > 9999) {
-            charinfo->tradeNum = 9999;
+        if (charinfo->tradeNum > 9999) { charinfo->tradeNum = 9999;
         }
 
         list = saveData->GetNpcTradeList(i);
@@ -520,15 +517,13 @@ static void SetCharInfo(CHARINFO* charinfo)
         list = GetTpcTradeList(i);
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
-        }
-        else if (charinfo->isFriend == -1) {
+        } else if (charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
             strcpy(charinfo->name, hiddenName);
         }
 
-        if (charinfo->tradeNum > 9999) {
-            charinfo->tradeNum = 9999;
+        if (charinfo->tradeNum > 9999) { charinfo->tradeNum = 9999;
         }
 
         for (j = 0; j < 16; j++) {
@@ -2832,12 +2827,16 @@ static inline int PrevFood(int n)
     return -1;
 }
 
+#line 3646
 void BOOK::PadControl08()
 {
     int i;
 
+
+
     switch (isSubWinOpen) {
     case 0:
+
         if (!wait) {
             if (ccSys->pad[0].push & 0x4000) {
                 if (sel != 1) {
@@ -2850,7 +2849,6 @@ void BOOK::PadControl08()
                     sel--;
                 }
             }
-
             if (ccSys->pad[0].push & saveData->assignPADok) {
                 if (!sel) {
                     ccSeOn(0x10);
@@ -2864,6 +2862,7 @@ void BOOK::PadControl08()
                     sel = 0;
                     win->InitCursol(0);
                     InitScroll(&scrollInfo, 8, 16);
+
                     ccSeOn(0x10);
                     BookOfs[type * 3] = 40;
                     BookOfs[type * 3 + 1] = 17;
@@ -2872,11 +2871,8 @@ void BOOK::PadControl08()
                     wait = 15;
                 }
             }
-        }
-        else {
-            wait--;
-        }
-        break;
+        } else { wait--;
+        } break;
     case 1:
         if (!wait) {
             if (ccSys->pad[0].push & saveData->assignPADcancel) {
@@ -2887,17 +2883,23 @@ void BOOK::PadControl08()
                 BookOfs[type * 3 + 1] = 12;
                 BookOfs[type * 3 + 2] = 4;
                 isSubWinOpen = 0;
+
                 cancelFlag = 1;
                 keyWait = 0;
             }
-        }
-        else {
-            wait--;
-        }
-        break;
+        } else { wait--;
+        } break;
     case 2:
+
         if (!wait) {
+
             if (!sel) {
+
+
+
+
+
+
                 if (ccSys->pad[0].push & saveData->assignPADcancel) {
                     sel = 0;
                     win->InitCursol(0);
@@ -2908,24 +2910,22 @@ void BOOK::PadControl08()
                     isSubWinOpen = 0;
                     cancelFlag = 1;
                     keyWait = 0;
-                    return;
-                }
-
-                if (ccSys->pad[0].repeat & 0x4000) {
+                    return; } if (ccSys->pad[0].repeat & 0x4000) {
                     if (sel != 1) {
                         keyWait = 2;
                         ccSeOn(0x11);
                         sel++;
+
                         if (sel == 1) {
                             i = NextFood(scrollInfo.allIndex);
                             if (i == -1) {
                                 sel--;
                                 return;
                             }
-
                             ScrollTo(&scrollInfo, i);
                         }
                     }
+
                 } else if (ccSys->pad[0].direct & 0x1000) {
                     if (sel) {
                         keyWait = 2;
@@ -2935,6 +2935,9 @@ void BOOK::PadControl08()
                 }
             }
             else {
+
+
+
                 if (ccSys->pad[0].push & saveData->assignPADcancel) {
                     sel = 1;
                     ccSeOn(0x13);
@@ -2943,12 +2946,10 @@ void BOOK::PadControl08()
                     BookOfs[type * 3 + 2] = 4;
                     isSubWinOpen = 0;
                     win->InitCursol(0);
+
                     cancelFlag = 1;
                     keyWait = 0;
-                    return;
-                }
-
-                if (ccSys->pad[0].repeat & 0x4000) {
+                    return; } if (ccSys->pad[0].repeat & 0x4000) {
                     i = NextFood(scrollInfo.allIndex + 1);
                     keyWait = 2;
                     ccSeOn(0x11);
@@ -2961,20 +2962,67 @@ void BOOK::PadControl08()
                     if (i != -1) {
                         ScrollTo(&scrollInfo, i);
                         keyWait = 2;
-                        return;
-                    }
-
+                        return; }
                     keyWait = 2;
                     ScrollTo(&scrollInfo, 0);
                     sel--;
                 }
             }
-        }
-        else {
-            wait--;
+
+        } else { wait--;
         }
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #line 3844

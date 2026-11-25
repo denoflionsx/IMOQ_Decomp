@@ -437,25 +437,49 @@ inline void ccRegisterDrain(int did)
     ccRegisterDrainTbl[ccRegisterDrainNum++] = did;
 }
 
+#line 869
 void ccRegisterEnemyOne(int lid)
 {
     int mid;
     int did;
 
-    ccSetEntryExist(lid);
-    ccRegisterEnemyTbl[ccRegisterEnemyNum++] = lid;
+    ccSetEntryExist(lid); ccRegisterEnemyTbl[ccRegisterEnemyNum++] = lid;
+
+
     mid = ccCheckMiddleBoss(lid);
     if (mid >= 0) {
+
         mid = ccGetDrainId(lid);
         ccRegisterDrain(mid);
+
+
         did = ccGetDrainId(mid);
-    }
-    else {
+    } else {
         did = ccGetDrainId(lid);
     }
 
+
     ccRegisterDrain(did);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+#line 851
 
 void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 {
@@ -954,6 +978,7 @@ void ccEntryObj::deleteCmnd(int flg)
     }
 }
 
+#line 1792
 void ccEntryCtrl::initEntryCCS()
 {
     ccEntry* ent;
@@ -961,43 +986,72 @@ void ccEntryCtrl::initEntryCCS()
 
     ccChunkName ccsName;
 
+
+
     for (i = 0; i < 0x12F; i++) {
         ent = &enemyTbl[i].entry;
         if (ent->exist) {
             int ctype;
 
+
+
             ccGetNameCCS(ent->fileList.name, ccsName);
+
+
             ent->ccsc = ccStream::GetCCSAdrs(ccsName);
+
+
+
+
+
             ccFileList bossFileList = { 13, "EUGX.CCS" };
+
+
+
             ctype = enemyTbl[i].param.base.type;
             if (ctype == 0x40) {
                 ccChunkName ccsName;
 
-                bossFileList.category = ent->fileList.category;
-                ccGetNameBossCCS(ent->fileList.name, bossFileList.name);
-                bossFileList.category = ent->fileList.category;
+
+
+                bossFileList.category = ent->fileList.category; ccGetNameBossCCS(ent->fileList.name, bossFileList.name); bossFileList.category = ent->fileList.category;
+
+
                 ccGetNameCCS(bossFileList.name, ccsName);
+
                 ent->ccsc2 = ccStream::GetCCSAdrs(ccsName);
             }
+
+
+
         }
     }
+
 
     for (i = 0; i < 0x2D; i++) {
         ent = &gimmickTbl[i].entry;
         if (ent->exist) {
+
             ccGetNameCCS(ent->fileList.name, ccsName);
+
+
             ent->ccsc = ccStream::GetCCSAdrs(ccsName);
         }
     }
 
+
     for (i = 0; i < 0xAF; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
+
             ccGetNameCCS(ent->fileList.name, ccsName);
+
+
             ent->ccsc = ccStream::GetCCSAdrs(ccsName);
         }
     }
 }
+#line 1780
 
 ccEntryList g_entryList = { 0 };
 
@@ -2146,17 +2200,42 @@ void ccEntryCtrl::deleteAllNpc()
     }
 }
 
+#line 4121
 void ccThEntryCtrl(void* data)
 {
     ccTscb* tsm;
     ccEntryCtrl* entc;
 
+
+
     tsm = (ccTscb*)data;
     tsm->name = "ENTRY";
+
     tsm->mask |= 0x10;
+
+
+
+
+
+
+
+
+
     entc = new ccEntryCtrl;
+
     g_entCtrl = entc;
+
+
+
+
+
+
+
+
     SetDeleteFunc(tsm, ccThEntryCtrlDelete, entc);
+
+
+
     entc->area = game->area;
     switch (entc->area) {
     case 0:
@@ -2169,35 +2248,96 @@ void ccThEntryCtrl(void* data)
         entc->areaNum = game->dungeon;
         break;
     }
-
     entc->floor = game->floor;
     entc->block = game->block;
+
+
+
     if (g_entryList.flag) {
+
         entc->restoreEntry();
     }
     else {
+
         g_entryList.flag = 1;
     }
 
+
+
     entc->initEntryCCS();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     switch (entc->area) {
     case 0:
         break;
     case 1:
     case 2:
+
+
+
+
         worldman->EntryGimmick();
         break;
     }
 
+
     ccEntryEventMng();
     while (1) {
+
+
+
         tsm->Breath(1);
-        entc->routineEnemy();
-        entc->routineMagicCircle();
-        entc->routineGimmick();
-        entc->routineNpc();
+        entc->routineEnemy(); entc->routineMagicCircle(); entc->routineGimmick(); entc->routineNpc();
     }
 }
+#line 3507
 
 // Keeps event-placed enemies
 inline void ccDeleteFieldEnemy(ccEntryCtrl* entc)
@@ -2239,38 +2379,80 @@ inline void ccDeleteFieldGimmick(ccEntryCtrl* entc)
     }
 }
 
+#line 4261
 void ccThEntryCtrlDelete(void* t)
 {
     ccEntryCtrl* entc;
     int gameSta;
-
     entc = (ccEntryCtrl*)t;
+
+
+
+
+
     gameSta = game->GetStatus();
+
+
     if (game->CheckSceneReplace() || gameSta != 5) {
+
+
+
+
+
+
+
+
         entc->deleteAllObject();
     }
     else {
-        ccDeleteFieldEnemy(entc);
-        ccDeleteFieldGimmick(entc);
-        entc->deleteAllNpc();
+
+
+
+
+
+        ccDeleteFieldEnemy(entc); ccDeleteFieldGimmick(entc); entc->deleteAllNpc();
     }
 
-    g_entryList.enNum = entc->enNum;
-    g_entryList.enHead = entc->enHead;
-    g_entryList.enFoot = entc->enFoot;
-    g_entryList.mcNum = entc->mcNum;
-    g_entryList.mcHead = entc->mcHead;
-    g_entryList.mcFoot = entc->mcFoot;
-    g_entryList.gimNum = entc->gimNum;
-    g_entryList.gimHead = entc->gimHead;
-    g_entryList.gimFoot = entc->gimFoot;
-    g_entryList.npcNum = entc->npcNum;
-    g_entryList.npcHead = entc->npcHead;
-    g_entryList.npcFoot = entc->npcFoot;
-    if (entc) {
-        delete entc;
-    }
-}
+
+
+
+    g_entryList.enNum = entc->enNum; g_entryList.enHead = entc->enHead; g_entryList.enFoot = entc->enFoot; g_entryList.mcNum = entc->mcNum; g_entryList.mcHead = entc->mcHead; g_entryList.mcFoot = entc->mcFoot; g_entryList.gimNum = entc->gimNum; g_entryList.gimHead = entc->gimHead; g_entryList.gimFoot = entc->gimFoot; g_entryList.npcNum = entc->npcNum; g_entryList.npcHead = entc->npcHead; g_entryList.npcFoot = entc->npcFoot;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if (entc) { delete entc;
+    } }
+#line 3566
 
 inline int ccLayerDrawable(ccLayer* layer)
 {
@@ -2352,9 +2534,7 @@ void ccThDrainEnemy(void* data)
     wk->anmd->AnimateForward();
     wk->anmd->SetShadowSw(0);
     strmccs = (ccStream*)ThreadParam(data, 2);
-    while (!(strmccs->state & 8)) {
-        tsm->Breath(1);
-    }
+    while (!(strmccs->state & 8)) { tsm->Breath(1); }
 
     while (1) {
         tsm->Breath(1);
@@ -2397,8 +2577,7 @@ void ccThDrainEnemy(void* data)
     }
 end:
     while (1) {
-        tsm->Breath(1);
-    }
+        tsm->Breath(1); }
 }
 
 #line 4546

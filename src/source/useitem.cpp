@@ -823,8 +823,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 }
 
                 for (i = 0; i < 3; i++) {
-                    ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
-                    if (ch) {
+                    ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i); if (ch) {
                         ch->noDeathFlag = 1;
                     }
                 }
@@ -896,8 +895,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
 
                 ccSeOn(0x51);
                 ccClearConditionAllEnemy();
-                if (pn < 0 || pn > 8) {
-                    pn = 0;
+                if (pn < 0 || pn > 8) { pn = 0;
                 }
 
                 ccPuccigusoStart(pn);

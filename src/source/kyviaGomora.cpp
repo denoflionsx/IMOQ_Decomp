@@ -263,6 +263,7 @@ int kyviaGomora::GetAttribute()
     return List[slaveID];
 }
 
+#line 371
 // Set up by attribute; starts at the core or a departure path
 int kyviaGomora::StartInit()
 {
@@ -274,6 +275,7 @@ int kyviaGomora::StartInit()
     CharFlg = 0; // UNUSED: for DWARF
     GomoraList = MasterList[NowListNum];
     MyAttribute = GomoraList[slaveID];
+
     switch (MyAttribute) {
     case 0:
         if (KyviaLV == 1) {
@@ -281,19 +283,16 @@ int kyviaGomora::StartInit()
             AtkWait = 270;
             ripusNUM = 200;
         }
-
         if (KyviaLV == 2) {
             SetBaseParam(ccGetBossParam(0x14), &param);
             AtkWait = 390;
             ripusNUM = 400;
         }
-
         if (KyviaLV == 3) {
             SetBaseParam(ccGetBossParam(0x18), &param);
             AtkWait = 360;
             ripusNUM = 600;
         }
-
         if (KyviaLV == 4) {
             SetBaseParam(ccGetBossParam(0x1C), &param);
             AtkWait = 360;
@@ -303,131 +302,137 @@ int kyviaGomora::StartInit()
         AtkTime = AtkWait;
         break;
     case 1:
-        if (KyviaLV == 1) {
-            SetBaseParam(ccGetBossParam(0x11), &param);
-        }
 
-        if (KyviaLV == 2) {
-            SetBaseParam(ccGetBossParam(0x15), &param);
-        }
-
-        if (KyviaLV == 3) {
-            SetBaseParam(ccGetBossParam(0x19), &param);
-        }
-
-        if (KyviaLV == 4) {
-            SetBaseParam(ccGetBossParam(0x1D), &param);
-        }
-
-        AtkWait = 270;
+        if (KyviaLV == 1) { SetBaseParam(ccGetBossParam(0x11), &param); }
+        if (KyviaLV == 2) { SetBaseParam(ccGetBossParam(0x15), &param); }
+        if (KyviaLV == 3) { SetBaseParam(ccGetBossParam(0x19), &param); }
+        if (KyviaLV == 4) { SetBaseParam(ccGetBossParam(0x1D), &param);
+        } AtkWait = 270;
         AtkTime = AtkWait;
         break;
     case 2:
-        if (KyviaLV == 1) {
-            SetBaseParam(ccGetBossParam(0x12), &param);
-        }
 
-        if (KyviaLV == 2) {
-            SetBaseParam(ccGetBossParam(0x16), &param);
-        }
-
-        if (KyviaLV == 3) {
-            SetBaseParam(ccGetBossParam(0x1A), &param);
-        }
-
-        if (KyviaLV == 4) {
-            SetBaseParam(ccGetBossParam(0x1E), &param);
-        }
-
-        AtkWait = 600;
+        if (KyviaLV == 1) { SetBaseParam(ccGetBossParam(0x12), &param); }
+        if (KyviaLV == 2) { SetBaseParam(ccGetBossParam(0x16), &param); }
+        if (KyviaLV == 3) { SetBaseParam(ccGetBossParam(0x1A), &param); }
+        if (KyviaLV == 4) { SetBaseParam(ccGetBossParam(0x1E), &param);
+        } AtkWait = 600;
         AtkTime = AtkWait;
         break;
     case 3:
-        if (KyviaLV == 1) {
-            SetBaseParam(ccGetBossParam(0x13), &param);
-        }
 
-        if (KyviaLV == 2) {
-            SetBaseParam(ccGetBossParam(0x17), &param);
-        }
-
-        if (KyviaLV == 3) {
-            SetBaseParam(ccGetBossParam(0x1B), &param);
-        }
-
-        if (KyviaLV == 4) {
-            SetBaseParam(ccGetBossParam(0x1F), &param);
-        }
-
-        AtkWait = 150;
+        if (KyviaLV == 1) { SetBaseParam(ccGetBossParam(0x13), &param); }
+        if (KyviaLV == 2) { SetBaseParam(ccGetBossParam(0x17), &param); }
+        if (KyviaLV == 3) { SetBaseParam(ccGetBossParam(0x1B), &param); }
+        if (KyviaLV == 4) { SetBaseParam(ccGetBossParam(0x1F), &param);
+        } AtkWait = 150;
         AtkTime = AtkWait;
         break;
     case 4:
+
         ResetData();
+
         OnExit();
         return 0;
     }
 
+
+
     OnDraw();
-    n = 1;
-    state = 1;
+    n = 1; state = 1;
+
+
+
+
     targetChar = RndTarget();
+
     ChangeAction(0, 1, 4);
+
+
+
+
+
     ZERO_VECTOR(DmyPos);
     DmyPos[2] = 200.0f;
     sceVu0CopyVector(pos, *CorePos);
+
     sceVu0AddVector(DmyPos, pos, DmyPos);
+
+
+
+
+
     InitAfterImage(anm, 40);
+
+
+
     if (KyviaExFlg) {
         sceVu0FMATRIX mat;
         sceVu0FVECTOR OffSetPos;
         float Z;
-
         Z = ccRandF(1.5f);
         sceVu0UnitMatrix(mat);
+
         ZERO_VECTOR(OffSetPos);
         sceVu0RotMatrixZ(mat, mat, Z);
+
+
         OffSetPos[1] = 50.0 + fabs(ccRandF(100.0f));
         OffSetPos[0] = 0.0f;
         sceVu0ApplyMatrix(OffSetPos, mat, OffSetPos);
         sceVu0AddVector(pos, pos, OffSetPos);
+
         pos[2] += ccRandF(50.0f);
+
         sceVu0CopyVector(DiscPos, pos);
     }
     else {
         sceVu0FMATRIX mat;
         float Zrot;
         ccParticleGenerator* gp;
-
         flg = abs(ccRand() % 2);
-        if (flg) {
-            n = -n;
+
+        if (flg) { n = -n;
         }
 
         Zrot = ccRandF(1.5f);
         sceVu0UnitMatrix(mat);
+
+
         sceVu0CopyVector(DpVec1, *CorePos);
+
         ZERO_VECTOR(Departure);
         sceVu0RotMatrixZ(mat, mat, Zrot);
+
         Departure[2] = 50.0 + fabs(ccRandF(100.0f));
         Departure[0] = 0.0f;
         sceVu0ApplyMatrix(DpVec2, mat, Departure);
         sceVu0AddVector(DpVec2, DpVec2, *CorePos);
+
         Departure[2] = 100.0 + fabs(ccRandF(100.0f));
         Departure[0] = 0.0f;
         sceVu0ApplyMatrix(DpVec3, mat, Departure);
         sceVu0AddVector(DpVec3, DpVec3, *CorePos);
+
         Departure[2] = fabs(ccRandF(50.0f));
         Departure[0] = n * 200;
         sceVu0ApplyMatrix(DpVec4, mat, Departure);
         sceVu0AddVector(DpVec4, DpVec4, *CorePos);
+
+
+
+
+
         gp = new ccParticleGenerator(&GomoraGenerator[5], &GomoraGeneratorForceField[6], &GomoraGeneratorForceField[5], 0, 0);
         sceVu0CopyVector(gp->pos, DmyPos);
+
         startParticleGenerator(gp);
         gp = new ccParticleGenerator(&GomoraGenerator[6], &GomoraGeneratorForceField[7], &GomoraGeneratorForceField[5], 0, 0);
         sceVu0CopyVector(gp->pos, DmyPos);
+
         startParticleGenerator(gp);
     }
+
 
     timeMode = 1;
     return 1;
@@ -493,8 +498,7 @@ void kyviaGomora::Affect()
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
                     hp -= p0 / 10;
-                    if (hp < mhp / 2) {
-                        hp = mhp / 2;
+                    if (hp < mhp / 2) { hp = mhp / 2;
                     }
                 }
                 else {
@@ -517,8 +521,7 @@ void kyviaGomora::Affect()
         case 9:
             ccEntryFlyFontNew(20, (int)p0, pos, this, 1.0f, 1.0f);
             hp += p0;
-            if (hp > mhp) {
-                hp = mhp;
+            if (hp > mhp) { hp = mhp;
             }
 
             HP = hp;
@@ -598,16 +601,13 @@ void kyviaGomora::Action()
         SpdDown(0.0f, 5.0f);
         break;
     case 3:
-        if (actProccess) {
-            dirc[1] -= 0.3f;
+        if (actProccess) { dirc[1] -= 0.3f;
         }
 
-        if (dirc[1] > 3.1415927f) {
-            dirc[1] -= 6.2831855f;
+        if (dirc[1] > 3.1415927f) { dirc[1] -= 6.2831855f;
         }
 
-        if (dirc[1] < -3.1415927f) {
-            dirc[1] += 6.2831855f;
+        if (dirc[1] < -3.1415927f) { dirc[1] += 6.2831855f;
         }
 
         if (actProccess >= 2 && ccCheckTarget(targetChar)) {
@@ -694,8 +694,7 @@ void kyviaGomora::Action()
                 }
                 break;
             case 4:
-                if (actCount++ < 21) {
-                    DammyBossCam->QuakeCam(QuakeVector);
+                if (actCount++ < 21) { DammyBossCam->QuakeCam(QuakeVector);
                 }
 
                 MoveSpline(AtkVec5, AtkVec5, AtkVec6, AtkVec7, 0.0f);
@@ -717,8 +716,7 @@ void kyviaGomora::Action()
                 break;
             }
 
-            if (Enyint) {
-                time += 0.12f;
+            if (Enyint) { time += 0.12f;
             }
             break;
         }
@@ -726,16 +724,13 @@ void kyviaGomora::Action()
     case 4:
         SpdDown(0.0f, 5.0f);
         dirc[1] -= 0.16f;
-        if (dirc[1] > 3.1415927f) {
-            dirc[1] -= 6.2831855f;
+        if (dirc[1] > 3.1415927f) { dirc[1] -= 6.2831855f;
         }
 
-        if (dirc[1] < -3.1415927f) {
-            dirc[1] += 6.2831855f;
+        if (dirc[1] < -3.1415927f) { dirc[1] += 6.2831855f;
         }
 
-        if (anmStatus) {
-            ChangeAction(0, 0, 4);
+        if (anmStatus) { ChangeAction(0, 0, 4);
         }
         break;
     case 5:
@@ -754,8 +749,7 @@ void kyviaGomora::Action()
         case 0:
             ccDeleteCmnd(this);
             bodyHit.HitDisable();
-            if (MyAuraGp) {
-                MyAuraGp->ParticleKill();
+            if (MyAuraGp) { MyAuraGp->ParticleKill();
             }
 
             LifeFlg = 0;
@@ -765,8 +759,7 @@ void kyviaGomora::Action()
             sceVu0CopyVector(gp->pos, DeadVec);
             startParticleGenerator(gp);
             state = 3;
-            if (DeadVoiceFlg) {
-                ccSeOn3DNote(0xC2, pos, 0x30);
+            if (DeadVoiceFlg) { ccSeOn3DNote(0xC2, pos, 0x30);
             }
             break;
         case 1:
@@ -792,41 +785,54 @@ void kyviaGomora::Action()
     }
 }
 
+#line 1063
 void kyviaGomora::Main()
-{
-    ccChar* ch;
-    int i;
-
+{ ccChar* ch; int i;
     if (!exit) {
+
+
         CalcReal(0);
+
+
         CalcTargetInfo();
+
+
         ccTransPosW2P(centerPosP, centerPos);
         centerDist = ccGetDist(posP, centerPosP);
         centerDirc = ccGetDirc(posP, centerPosP);
+
+
         if (lockPlayer) {
+
+
+
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
-                    ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
-                }
+                    ch->EntryAffect(this, 5, 0x7FFF, 0, 0); }
             }
+
+
+
+
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
                 ccMenu->SetMenuForbid(1);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
-
-                bReserveForbidMenu = 0;
-                bReserveForbidChatExcept = 0;
+                bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
             }
+
         }
+
         else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
             ccMenu->forbid = 0;
             ccMenu->forbidChatExcept = 0;
-            bReserveForbidMenu = 0;
-            bReserveForbidChatExcept = 0;
+            bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
         }
+
+
 
         if (stop) {
             stopCount++;
@@ -834,32 +840,40 @@ void kyviaGomora::Main()
                 stopCount = 0;
                 stop = 0;
             }
-
             moveSpd = 0.0f;
-        }
-        else {
+        } else {
             stopCount = 0;
         }
 
+
+
         FadeGomora();
+
+
         Think();
+
+
         Action();
+
+
         Move();
+
+
         if (bossCam) {
             bossCam->CamMain();
         }
 
-        if (stageSW) {
-            DrawStageEffect();
-        }
-
-        if (drawSW) {
+        if (stageSW) { DrawStageEffect();
+        } if (drawSW) {
             PreDrawAnm();
             setTransparency = transparency = Alpha;
             Draw();
+
             DrawAfterImages();
         }
     }
+
+
 }
 
 #line 1153
@@ -976,90 +990,96 @@ void kyviaGomora::ListStepUp(int num)
     }
 }
 
+#line 1415
 void kyviaGomora::Think()
 {
     int flg;
     int Dpflg;
 
+
+
     AFcou++;
-    if (AFcou > AFtiming) {
-        AFcou = 0;
+    if (AFcou > AFtiming) { AFcou = 0;
     }
-
     if (StFlg == 1) {
+
         dirc[1] -= 0.3f;
-        if (dirc[1] > 3.1415927f) {
-            dirc[1] -= 6.2831855f;
+        if (dirc[1] > 3.1415927f) { dirc[1] -= 6.2831855f; }
+        if (dirc[1] < -3.1415927f) { dirc[1] += 6.2831855f;
         }
-
-        if (dirc[1] < -3.1415927f) {
-            dirc[1] += 6.2831855f;
-        }
-
         switch (DpCou) {
         case 0:
+
+
             flg = StartInit();
             ccSeOn3DNote(0xC1, pos, 0x38);
-            if (flg) {
-                DpCou = 1;
-            }
-            break;
+            if (flg) { DpCou = 1;
+            } break;
         case 1:
-            Alpha += 0.02f;
-            if (Alpha >= 1.0f) {
-                Alpha = 1.0f;
-            }
 
+
+            Alpha += 0.02f;
+            if (Alpha >= 1.0f) { Alpha = 1.0f;
+            }
             Dpflg = DepartureMove();
+
             if (Dpflg) {
                 DpCou = 2;
             }
+
             break;
         case 2:
+
+
+
+            StFlg = 0; SetSpPoint(); state = 0; Alpha = 1.0f; LifeFlg = 1; bodyHit.radius = base->width; bodyHit.height = base->height; bodyHit.type = 0x80; bodyHit.mask = 0x80; bodyHit.mask2 = 0; bodyHit.HitEnable(); ccEntryCmnd(this); DpCou = 3; timeCount = 0.005f + fabs(ccRandF(0.005f));
             StFlg = 0;
-            SetSpPoint();
-            state = 0;
-            Alpha = 1.0f;
-            LifeFlg = 1;
-            bodyHit.radius = base->width;
-            bodyHit.height = base->height;
-            bodyHit.type = 0x80;
-            bodyHit.mask = 0x80;
-            bodyHit.mask2 = 0;
-            bodyHit.HitEnable();
-            ccEntryCmnd(this);
-            DpCou = 3;
-            timeCount = 0.005f + fabs(ccRandF(0.005f));
-            StFlg = 0;
+
             TmpAtkFlg = 0;
             break;
         }
-
         return;
     }
 
     CheckCountAtkTime();
+
+
+
+
+
+
+
     dirc[1] -= 0.08f;
-    if (dirc[1] > 3.1415927f) {
-        dirc[1] -= 6.2831855f;
+    if (dirc[1] > 3.1415927f) { dirc[1] -= 6.2831855f; }
+    if (dirc[1] < -3.1415927f) { dirc[1] += 6.2831855f;
     }
-
-    if (dirc[1] < -3.1415927f) {
-        dirc[1] += 6.2831855f;
-    }
-
     switch (actNum) {
     case 0:
+
+
+
+
+
+
+
         if (ccCheckTarget(targetChar) && !condition.hold && skillStatus <= 0) {
+
+
             if (!endFlg) {
                 ActionEnd();
             }
+
             else if (endFlg == 1) {
+
                 ActionDecision();
             }
 
+
             MoveGomora();
+
+
             SwitchActionPattern();
+
         }
         else {
             StopMoveCount++;
@@ -1070,8 +1090,18 @@ void kyviaGomora::Think()
     case 2:
         break;
     case 3:
-        if (AFcou == AFtiming) {
-            EntryAfterImage(&t);
+
+
+
+
+
+
+
+
+
+
+
+        if (AFcou == AFtiming) { EntryAfterImage(&t);
         }
         break;
     case 4:
@@ -1082,11 +1112,41 @@ void kyviaGomora::Think()
     case 14:
         break;
     default:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         ChangeAction(0, 0, 4);
         break;
     }
 
+
     condition.hold = 0;
+
+
+
+
 }
 
 #line 1576
@@ -1461,6 +1521,7 @@ void kyviaGomora::MoveSpline(float* point1, float* point2, float* point3, float*
 
 }
 
+#line 2003
 // Random point near DiscPos, then one of four offset patterns
 void kyviaGomora::SetSpPoint()
 {
@@ -1469,53 +1530,58 @@ void kyviaGomora::SetSpPoint()
     sceVu0FVECTOR SetP;
     sceVu0FVECTOR RndVector;
     sceVu0FMATRIX InitMat;
-    int Xmove;
-    int Ymove;
-    int Xmove2;
-    int Ymove2;
-    int Xmove3;
-    int Ymove3;
-
+    int Xmove; int Ymove;
+    int Xmove2; int Ymove2;
+    int Xmove3; int Ymove3;
     ZERO_VECTOR(RndVector);
     sceVu0UnitMatrix(InitMat);
     ZERO_VECTOR(InitPos);
     ZERO_VECTOR(SetP);
+
+
     InitPos[1] = fabs(ccRandF(350.0f)) + fabs(ccRandF(150.0f));
+
     sceVu0ApplyMatrix(InitPos, InitMat, InitPos);
     sceVu0AddVector(NewPos, InitPos, DiscPos);
+
+
     sceVu0CopyVector(SpVec1, pos);
     sceVu0CopyVector(SpVec2, NewPos);
     sceVu0CopyVector(SpVec3, NewPos);
     sceVu0CopyVector(SpVec4, NewPos);
+
+
+
+
+
+
+
+
     MovePattern = abs(ccRand() % 4);
+
+
+
     switch (MovePattern) {
     case 0:
+
         switch (KyviaLV) {
         case 4:
             if (KyviaStep == 1) {
-                Xmove = 650;
-                Ymove = 100;
-                Xmove2 = 650;
-                Ymove2 = 200;
-                Xmove3 = 350;
-                Ymove3 = 100;
+                Xmove = 650; Ymove = 100;
+                Xmove2 = 650; Ymove2 = 200;
+                Xmove3 = 350; Ymove3 = 100;
             }
             else {
-                Xmove = 450;
-                Ymove = 500;
-                Xmove2 = 450;
-                Ymove2 = 650;
-                Xmove3 = 300;
-                Ymove3 = 350;
+                Xmove = 450; Ymove = 500;
+                Xmove2 = 450; Ymove2 = 650;
+                Xmove3 = 300; Ymove3 = 350;
             }
             break;
         default:
-            Xmove = 650;
-            Ymove = 100;
-            Xmove2 = 650;
-            Ymove2 = 500;
-            Xmove3 = 250;
-            Ymove3 = 300;
+
+            Xmove = 650; Ymove = 100;
+            Xmove2 = 650; Ymove2 = 500;
+            Xmove3 = 250; Ymove3 = 300;
             break;
         }
 
@@ -1523,38 +1589,36 @@ void kyviaGomora::SetSpPoint()
         SetP[1] = fabs(ccRandF(Ymove));
         SetP[2] = fabs(ccRandF(10.0f));
         sceVu0AddVector(SpVec2, SpVec2, SetP);
+
         SetP[0] = -100.0 + -1.0 * fabs(ccRandF(Xmove2));
         SetP[1] = -100.0 + -1.0 * fabs(ccRandF(Ymove2));
         SetP[2] = fabs(ccRandF(20.0f));
         sceVu0AddVector(SpVec3, SpVec3, SetP);
+
         SetP[0] = fabs(ccRandF(Xmove3));
         SetP[1] = fabs(ccRandF(Ymove3));
         SetP[2] = fabs(ccRandF(10.0f));
         sceVu0AddVector(SpVec4, SpVec4, SetP);
         break;
     case 1:
+
         switch (KyviaLV) {
         case 4:
             if (KyviaStep == 1) {
-                Xmove = 250;
-                Ymove = 400;
-                Xmove2 = 450;
-                Ymove2 = 200;
+                Xmove = 250; Ymove = 400;
+                Xmove2 = 450; Ymove2 = 200;
                 Xmove3 = 650;
             }
             else {
-                Xmove = 350;
-                Ymove = 600;
-                Xmove2 = 450;
-                Ymove2 = 450;
+                Xmove = 350; Ymove = 600;
+                Xmove2 = 450; Ymove2 = 450;
                 Xmove3 = 300;
             }
             break;
         default:
-            Xmove = 650;
-            Ymove = 500;
-            Xmove2 = 650;
-            Ymove2 = 100;
+
+            Xmove = 650; Ymove = 500;
+            Xmove2 = 650; Ymove2 = 100;
             Xmove3 = 650;
             break;
         }
@@ -1563,42 +1627,38 @@ void kyviaGomora::SetSpPoint()
         SetP[1] = -1.0 * fabs(ccRandF(Ymove)) - 100.0;
         SetP[2] = fabs(ccRandF(30.0f));
         sceVu0AddVector(SpVec2, SpVec2, SetP);
+
         SetP[0] = 100.0 + fabs(ccRandF(Xmove2));
         SetP[1] = 50.0 + fabs(ccRandF(Ymove2));
         SetP[2] = fabs(ccRandF(20.0f));
         sceVu0AddVector(SpVec3, SpVec3, SetP);
+
         SetP[0] = -100.0 + -1.0 * fabs(ccRandF(Xmove3));
         SetP[1] = -150.0 + -1.0 * fabs(ccRandF(Ymove2));
         SetP[2] = fabs(ccRandF(10.0f));
         sceVu0AddVector(SpVec4, SpVec4, SetP);
         break;
     case 2:
+
+
         switch (KyviaLV) {
         case 4:
             if (KyviaStep == 1) {
-                Xmove = 550;
-                Ymove = 400;
-                Xmove2 = 350;
-                Ymove2 = 200;
-                Xmove3 = 750;
-                Ymove3 = 500;
+                Xmove = 550; Ymove = 400;
+                Xmove2 = 350; Ymove2 = 200;
+                Xmove3 = 750; Ymove3 = 500;
             }
             else {
-                Xmove = 350;
-                Ymove = 600;
-                Xmove2 = 250;
-                Ymove2 = 450;
-                Xmove3 = 300;
-                Ymove3 = 550;
+                Xmove = 350; Ymove = 600;
+                Xmove2 = 250; Ymove2 = 450;
+                Xmove3 = 300; Ymove3 = 550;
             }
             break;
         default:
-            Xmove = 300;
-            Ymove = 700;
-            Xmove2 = 350;
-            Ymove2 = 230;
-            Xmove3 = 350;
-            Ymove3 = 300;
+
+            Xmove = 300; Ymove = 700;
+            Xmove2 = 350; Ymove2 = 230;
+            Xmove3 = 350; Ymove3 = 300;
             break;
         }
 
@@ -1606,42 +1666,38 @@ void kyviaGomora::SetSpPoint()
         SetP[1] = -1.0 * fabs(ccRandF(Ymove));
         SetP[2] = fabs(ccRandF(20.0f));
         sceVu0AddVector(SpVec2, SpVec2, SetP);
+
         SetP[0] = fabs(ccRandF(Xmove2));
         SetP[1] = fabs(ccRandF(Ymove2));
         SetP[2] = fabs(ccRandF(10.0f));
         sceVu0AddVector(SpVec3, SpVec3, SetP);
+
         SetP[0] = -100.0 + -1.0 * fabs(ccRandF(Xmove3));
         SetP[1] = -250.0 + -1.0 * fabs(ccRandF(Ymove3));
         SetP[2] = fabs(ccRandF(30.0f));
         sceVu0AddVector(SpVec4, SpVec4, SetP);
         break;
     case 3:
+
+
         switch (KyviaLV) {
         case 4:
             if (KyviaStep == 1) {
-                Xmove = 550;
-                Ymove = 400;
-                Xmove2 = 350;
-                Ymove2 = 400;
-                Xmove3 = 450;
-                Ymove3 = 400;
+                Xmove = 550; Ymove = 400;
+                Xmove2 = 350; Ymove2 = 400;
+                Xmove3 = 450; Ymove3 = 400;
             }
             else {
-                Xmove = 450;
-                Ymove = 600;
-                Xmove2 = 250;
-                Ymove2 = 450;
-                Xmove3 = 100;
-                Ymove3 = 550;
+                Xmove = 450; Ymove = 600;
+                Xmove2 = 250; Ymove2 = 450;
+                Xmove3 = 100; Ymove3 = 550;
             }
             break;
         default:
-            Xmove = 300;
-            Ymove = 200;
-            Xmove2 = 250;
-            Ymove2 = 400;
-            Xmove3 = 250;
-            Ymove3 = 200;
+
+            Xmove = 300; Ymove = 200;
+            Xmove2 = 250; Ymove2 = 400;
+            Xmove3 = 250; Ymove3 = 200;
             break;
         }
 
@@ -1649,17 +1705,23 @@ void kyviaGomora::SetSpPoint()
         SetP[1] = fabs(ccRandF(Ymove));
         SetP[2] = fabs(ccRandF(30.0f));
         sceVu0AddVector(SpVec2, SpVec2, SetP);
+
         SetP[0] = -100.0 + -1.0 * fabs(ccRandF(Xmove2));
         SetP[1] = -250.0 + -1.0 * fabs(ccRandF(Ymove2));
         SetP[2] = fabs(ccRandF(40.0f));
         sceVu0AddVector(SpVec3, SpVec3, SetP);
+
         SetP[0] = fabs(ccRandF(Xmove3));
         SetP[1] = fabs(ccRandF(Ymove3));
         SetP[2] = fabs(ccRandF(30.0f));
         sceVu0AddVector(SpVec4, SpVec4, SetP);
         break;
     }
+
+
+
 }
+#line 2170
 
 // Attack path from the current position to AtkTarPos
 #line 2203

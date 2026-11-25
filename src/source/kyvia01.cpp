@@ -318,8 +318,7 @@ void ccBossKyvia01::Action()
             break;
         }
 
-        if (DmgAnmFlg) {
-            bossCam->QuakeCam(QuakeVector);
+        if (DmgAnmFlg) { bossCam->QuakeCam(QuakeVector);
         }
 
 #pragma stale_hascall(0, 1)
@@ -342,12 +341,9 @@ void ccBossKyvia01::Action()
 
         affectColorCnt = -10;
         if (anmStatus) {
-            affectColorFix = 0;
-            affectColor = 0;
-            affectColorRate = 0;
+            affectColorFix = 0; affectColor = 0; affectColorRate = 0;
             ChangeAction(0, 0, 4);
-            if (SlaveCore->kDmgFlg == 4) {
-                SlaveCore->kDmgFlg = 0;
+            if (SlaveCore->kDmgFlg == 4) { SlaveCore->kDmgFlg = 0;
             }
         }
 
@@ -389,20 +385,16 @@ void ccBossKyvia01::Action()
             break;
         case 1:
             if (actCount++ == 60) {
-                if (DmgGp[0]) {
-                    DmgGp[0]->ParticleKill();
+                if (DmgGp[0]) { DmgGp[0]->ParticleKill();
                 }
 
-                if (DmgGp[1]) {
-                    DmgGp[1]->ParticleKill();
+                if (DmgGp[1]) { DmgGp[1]->ParticleKill();
                 }
 
-                if (DmgGp[2]) {
-                    DmgGp[2]->ParticleKill();
+                if (DmgGp[2]) { DmgGp[2]->ParticleKill();
                 }
 
-                if (DmgGp[3]) {
-                    DmgGp[3]->ParticleKill();
+                if (DmgGp[3]) { DmgGp[3]->ParticleKill();
                 }
             }
 
@@ -428,8 +420,7 @@ void ccBossKyvia01::Action()
             }
             break;
         case 2:
-            if (DeadGp) {
-                DeadGp->ParticleKill();
+            if (DeadGp) { DeadGp->ParticleKill();
             }
 
             DeadGp = 0;
@@ -1034,23 +1025,17 @@ void ccBossKyvia01::HandAtk()
         }
         break;
     case 1:
-        if (SlaveCore->CoreState == 6) {
-            actProccess++;
+        if (SlaveCore->CoreState == 6) { actProccess++;
         }
         break;
     case 2:
-        if (bossCam) {
-            bossCam->SetMode(3, 3100.0f, 0, 0);
+        if (bossCam) { bossCam->SetMode(3, 3100.0f, 0, 0);
         }
 
         actProccess++;
         break;
     case 3:
-        if (bossCam) {
-            if (!bossCam->ResetFlg) {
-                actProccess++;
-            }
-        }
+        if (bossCam) { if (!bossCam->ResetFlg) { actProccess++; } }
         else {
             actProccess++;
         }
@@ -1067,12 +1052,10 @@ void ccBossKyvia01::HandAtk()
         tesDIRC[0] = 0.0f;
         tesDIRC[1] = 0.0f;
         tesDIRC[2] -= 3.1415927f;
-        if (tesDIRC[2] > 3.1415927f) {
-            tesDIRC[2] -= 6.2831855f;
+        if (tesDIRC[2] > 3.1415927f) { tesDIRC[2] -= 6.2831855f;
         }
 
-        if (tesDIRC[2] < -3.1415927f) {
-            tesDIRC[2] += 6.2831855f;
+        if (tesDIRC[2] < -3.1415927f) { tesDIRC[2] += 6.2831855f;
         }
 
         sceVu0AddVector(tesPOS, tesPOS, tmpPOS);
@@ -1089,19 +1072,16 @@ void ccBossKyvia01::HandAtk()
         ccSeOn3DNote(0x28, pos, 60);
         break;
     case 5:
-        if (AFcou == AFtiming) {
-            EntryAfterImageAnm(anmw, tesPOS, tesDIRC, &t);
+        if (AFcou == AFtiming) { EntryAfterImageAnm(anmw, tesPOS, tesDIRC, &t);
         }
 
         QuakeVector[0] = 20.0f;
         QuakeVector[1] = 30.0f;
         QuakeVector[2] = 40.0f;
-        if (anmw->frameNow == 20) {
-            ccSeOn3DNote(0xCE, SndPOS_R, 0x44);
+        if (anmw->frameNow == 20) { ccSeOn3DNote(0xCE, SndPOS_R, 0x44);
         }
 
-        if (anmw->frameNow == 12) {
-            ccSeOn3DNote(0xCE, SndPOS_L, 0x44);
+        if (anmw->frameNow == 12) { ccSeOn3DNote(0xCE, SndPOS_L, 0x44);
         }
 
         view = anmw->AnimateForward();
@@ -1118,13 +1098,11 @@ void ccBossKyvia01::HandAtk()
             ccSeOn3D(0x28, DiscPos);
         }
 
-        if (bossCam) {
-            bossCam->QuakeCam(QuakeVector);
+        if (bossCam) { bossCam->QuakeCam(QuakeVector);
         }
 
         if (view) {
-            if (bossCam) {
-                bossCam->SetMode(4, 0.0f, 0, 0);
+            if (bossCam) { bossCam->SetMode(4, 0.0f, 0, 0);
             }
 
             SlaveCore->SetCoreState(7);
@@ -1217,9 +1195,7 @@ void ccBossKyvia01::LightAtk()
         switch (3 - charNum) {
         case 1:
             Rnd = ccRand() % 2;
-            if (Rnd) {
-                sceVu0CopyVector(LChar[2], LChar[0]);
-            }
+            if (Rnd) { sceVu0CopyVector(LChar[2], LChar[0]); }
             else {
                 sceVu0CopyVector(LChar[2], LChar[1]);
             }
@@ -1276,14 +1252,12 @@ void ccBossKyvia01::LightAtk()
         }
         break;
     case 5:
-        if (actCount++ < 10) {
-            bossCam->QuakeCam(QuakeVector);
+        if (actCount++ < 10) { bossCam->QuakeCam(QuakeVector);
         }
 
         if (Btime > 1.0f) {
             timeMode++;
-            if (timeMode == 3) {
-                AddTime = 2.0f * AddTime;
+            if (timeMode == 3) { AddTime = 2.0f * AddTime;
             }
 
             Btime = 0.0f;
@@ -1324,13 +1298,10 @@ void ccBossKyvia01::LightAtk()
         case 4:
             timeMode = 1;
             for (i = 0; i < 3; i++) {
-                if (Bgp[i]) {
-                    Bgp[i]->ParticleKill();
+                if (Bgp[i]) { Bgp[i]->ParticleKill();
                 }
 
-                if (Bgp2[i]) {
-                    Bgp2[i]->ParticleKill();
-                }
+                if (Bgp2[i]) { Bgp2[i]->ParticleKill(); }
 
                 ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && ch->HP > 0) {
@@ -1362,8 +1333,7 @@ void ccBossKyvia01::LightAtk()
         break;
     case 7:
         bossCam->QuakeCam(QuakeVector);
-        if (actCount++ == 30) {
-            actProccess++;
+        if (actCount++ == 30) { actProccess++;
         }
         break;
     case 8:
@@ -1396,8 +1366,7 @@ void ccBossKyvia01::MegidFlame()
     case 1:
         if (SlaveCore->CoreState == 6) {
             actProccess++;
-            if (bossCam) {
-                bossCam->SetMode(3, 2500.0f, 0, 0);
+            if (bossCam) { bossCam->SetMode(3, 2500.0f, 0, 0);
             }
 
             bossBlur->Enable();
@@ -1447,8 +1416,7 @@ void ccBossKyvia01::MegidFlame()
         actCount = 0;
         break;
     case 6:
-        if (actCount == 5) {
-            ccSeOn3DNote(0x39, DiscPos, 60);
+        if (actCount == 5) { ccSeOn3DNote(0x39, DiscPos, 60);
         }
 
         if (actCount == 20) {
@@ -1456,12 +1424,10 @@ void ccBossKyvia01::MegidFlame()
             ccSeOn3DNote(0x38, DiscPos, 50);
         }
 
-        if (actCount == 40) {
-            ccSeOn3DNote(0x28, DiscPos, 60);
+        if (actCount == 40) { ccSeOn3DNote(0x28, DiscPos, 60);
         }
 
-        if (actCount == 60) {
-            ccSeOn3DNote(0x28, DiscPos, 60);
+        if (actCount == 60) { ccSeOn3DNote(0x28, DiscPos, 60);
         }
 
         if (actCount++ == 100) {
@@ -1471,11 +1437,7 @@ void ccBossKyvia01::MegidFlame()
         break;
     case 7:
         SlaveCore->SetCoreState(7);
-        if (bossCam) {
-            bossCam->SetMode(4, 0.0f, 0, 0);
-        }
-
-        actProccess++;
+        if (bossCam) { bossCam->SetMode(4, 0.0f, 0, 0); } actProccess++;
         break;
     case 8:
         if (bossCam) {

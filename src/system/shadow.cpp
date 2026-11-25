@@ -504,34 +504,33 @@ inline void ShortToIVector(int* dst, ccShortVector3* v)
     dst[3] = 1;
 }
 
+#line 310
 static int SetShadowNormal2(Spad00* s)
 {
     int i;
     float f;
 
-    s->iv2[0] = s->iv2[0] - s->iv1[0];
-    s->iv2[1] = s->iv2[1] - s->iv1[1];
-    s->iv2[2] = s->iv2[2] - s->iv1[2];
-    s->iv2[3] = s->iv2[3] - s->iv1[3];
-    s->iv3[0] = s->iv3[0] - s->iv1[0];
-    s->iv3[1] = s->iv3[1] - s->iv1[1];
-    s->iv3[2] = s->iv3[2] - s->iv1[2];
-    s->iv3[3] = s->iv3[3] - s->iv1[3];
-    s->in[0] = s->iv2[0] - s->iv3[0];
-    s->in[1] = s->iv2[1] - s->iv3[1];
-    s->in[2] = s->iv2[2] - s->iv3[2];
-    s->in[3] = s->iv2[3] - s->iv3[3];
-    OuterProductIVector(s->in, s->in, s->iv3);
-    s->in[3] = 1;
+
+
+    s->iv2[0] = s->iv2[0] - s->iv1[0]; s->iv2[1] = s->iv2[1] - s->iv1[1]; s->iv2[2] = s->iv2[2] - s->iv1[2]; s->iv2[3] = s->iv2[3] - s->iv1[3];
+    s->iv3[0] = s->iv3[0] - s->iv1[0]; s->iv3[1] = s->iv3[1] - s->iv1[1]; s->iv3[2] = s->iv3[2] - s->iv1[2]; s->iv3[3] = s->iv3[3] - s->iv1[3];
+    s->in[0] = s->iv2[0] - s->iv3[0]; s->in[1] = s->iv2[1] - s->iv3[1]; s->in[2] = s->iv2[2] - s->iv3[2]; s->in[3] = s->iv2[3] - s->iv3[3];
+
+    OuterProductIVector(s->in, s->in, s->iv3); s->in[3] = 1;
+
+
+
+
+
     sceVu0ITOF0Vector(s->v1, s->in);
     sceVu0Normalize(s->v1, s->v1);
     for (i = 0; i < s->nNum; i++) {
         sceVu0ITOF0Vector(s->v2, s->inTbl[i]);
         sceVu0Normalize(s->v2, s->v2);
-        f = sceVu0InnerProduct(s->v1, s->v2);
-
-        // Reuse nearly parallel normals
+        f = sceVu0InnerProduct(s->v1, s->v2); // Reuse nearly parallel normals
         if (f > 0.99609375f) {
+
+
             return i;
         }
     }
@@ -542,28 +541,64 @@ static int SetShadowNormal2(Spad00* s)
     s->nTbl[s->nNum][3] = 0.0f;
     return s->nNum++;
 }
+#line 535
 
+#line 347
 static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
 {
     int i;
-
     ShortToIVector(s->iv1, &s->vTbl[s->id1].vec);
     ShortToIVector(s->iv2, &s->vTbl[s->id2].vec);
     ShortToIVector(s->iv3, &s->vTbl[s->id3].vec);
-    s->iv2[0] = s->iv2[0] - s->iv1[0];
-    s->iv2[1] = s->iv2[1] - s->iv1[1];
-    s->iv2[2] = s->iv2[2] - s->iv1[2];
-    s->iv2[3] = s->iv2[3] - s->iv1[3];
-    s->iv3[0] = s->iv3[0] - s->iv1[0];
-    s->iv3[1] = s->iv3[1] - s->iv1[1];
-    s->iv3[2] = s->iv3[2] - s->iv1[2];
-    s->iv3[3] = s->iv3[3] - s->iv1[3];
+    s->iv2[0] = s->iv2[0] - s->iv1[0]; s->iv2[1] = s->iv2[1] - s->iv1[1]; s->iv2[2] = s->iv2[2] - s->iv1[2]; s->iv2[3] = s->iv2[3] - s->iv1[3];
+    s->iv3[0] = s->iv3[0] - s->iv1[0]; s->iv3[1] = s->iv3[1] - s->iv1[1]; s->iv3[2] = s->iv3[2] - s->iv1[2]; s->iv3[3] = s->iv3[3] - s->iv1[3];
+
     for (i = 0; i < s->wNum; i++) {
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (s->wTbl[i].flag == 0 && s->id1 == s->wTbl[i].id2 && s->id2 == s->wTbl[i].id1) {
+
+
+
+
+
+
             if (nNum == s->wTbl[i].idn1) {
+
+
+
+
+
+
+
                 s->nf2++;
+
+
+
+
+
+
+
+
+
+
+
+
+
                 if (i == s->wNum - 1) {
                     s->wNum--;
+
                 }
                 else {
                     s->wNum--;
@@ -573,25 +608,103 @@ static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
                 return;
             }
 
+
             CopyIVector(s->in1, s->inTbl[s->wTbl[i].idn1]);
+
+
             if ((slong)s->in1[0] * (slong)s->iv3[0] + (slong)s->in1[1] * (slong)s->iv3[1] + (slong)s->in1[2] * (slong)s->iv3[2] < 0) {
                 s->nf0++;
-                OuterProductIVector12(s->in1, s->in1, s->in);
-                s->in1[3] = 1;
+
+
+
+                OuterProductIVector12(s->in1, s->in1, s->in); s->in1[3] = 1;
+
+
                 s->wTbl[i].idn2 = s->wTbl[i].idn1;
                 s->wTbl[i].idn1 = nNum;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 return;
             }
             else {
                 s->nf1++;
-                OuterProductIVector12(s->in1, s->in, s->in1);
-                s->in1[3] = 1;
+
+
+
+                OuterProductIVector12(s->in1, s->in, s->in1); s->in1[3] = 1;
+
+
+
                 s->wTbl[i].idn2 = s->wTbl[i].idn1;
                 s->wTbl[i].idn1 = nNum;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 return;
             }
         }
     }
+
 
     s->wTbl[s->wNum].flag = 0;
     s->wTbl[s->wNum].id1 = s->id1;
@@ -600,6 +713,7 @@ static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
     s->wTbl[s->wNum].idn2 = -1 - nNum;
     s->wNum++;
 }
+#line 585
 
 int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* readBuff, ccVertexMinMum& vmm)
 {
@@ -634,8 +748,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     mmat->dmaTagData = 0;
     vNum = readBuff->ReadS32();
     iNum = readBuff->ReadS32();
-    if (vNum == 0) {
-        return 1;
+    if (vNum == 0) { return 1;
     }
 
     s = new Spad00;
@@ -654,32 +767,17 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     s->wTbl = new ccShadowWork[vNum * 3];
     s->inTbl = new int[pNum][4];
     for (i = 0; i < s->vNum; i++) {
-        x = readBuff->ReadS16();
-        s->vTbl[i].vec.x = x;
-        y = readBuff->ReadS16();
-        s->vTbl[i].vec.y = y;
-        z = readBuff->ReadS16();
-        s->vTbl[i].vec.z = z;
-        if (x < vmm.minx) {
-            vmm.minx = x;
-        }
-        else if (x > vmm.maxx) {
-            vmm.maxx = x;
-        }
+        x = readBuff->ReadS16(); s->vTbl[i].vec.x = x;
+        y = readBuff->ReadS16(); s->vTbl[i].vec.y = y;
+        z = readBuff->ReadS16(); s->vTbl[i].vec.z = z;
+        if (x < vmm.minx) { vmm.minx = x; }
+        else if (x > vmm.maxx) { vmm.maxx = x; }
 
-        if (y < vmm.miny) {
-            vmm.miny = y;
-        }
-        else if (y > vmm.maxy) {
-            vmm.maxy = y;
-        }
+        if (y < vmm.miny) { vmm.miny = y; }
+        else if (y > vmm.maxy) { vmm.maxy = y; }
 
-        if (z < vmm.minz) {
-            vmm.minz = z;
-        }
-        else if (z > vmm.maxz) {
-            vmm.maxz = z;
-        }
+        if (z < vmm.minz) { vmm.minz = z; }
+        else if (z > vmm.maxz) { vmm.maxz = z; }
     }
 
     readBuff->ReadPadding(4);
@@ -698,18 +796,9 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
         s->pTbl[i].id2 = id2;
         s->pTbl[i].id3 = id3;
         s->pTbl[i].nid = nid;
-        s->id1 = id1;
-        s->id2 = id2;
-        s->id3 = id3;
-        SetShadowWork2(s, nid, index);
-        s->id1 = id2;
-        s->id2 = id3;
-        s->id3 = id1;
-        SetShadowWork2(s, nid, index);
-        s->id1 = id3;
-        s->id2 = id1;
-        s->id3 = id2;
-        SetShadowWork2(s, nid, index);
+        s->id1 = id1; s->id2 = id2; s->id3 = id3; SetShadowWork2(s, nid, index);
+        s->id1 = id2; s->id2 = id3; s->id3 = id1; SetShadowWork2(s, nid, index);
+        s->id1 = id3; s->id2 = id1; s->id3 = id2; SetShadowWork2(s, nid, index);
     }
 
     delete[] s->inTbl;
@@ -798,9 +887,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
                 pd->nid = s->pTbl[i].nid + 0x212;
                 pd->d1 = 0;
                 pd->d2 = 0;
-                pd++;
-                i++;
-            }
+                pd++; i++; }
 
             v2 = (sdpVif2*)pd;
             v2->vif[0] = 0x10000000;
@@ -841,9 +928,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
                     sd->v2 = s->vTbl[s->wTbl[i].id2].vec;
                     sd->idn1 = s->wTbl[i].idn1 + 0x212;
                     sd->idn2 = s->wTbl[i].idn2 + 0x212;
-                    sd++;
-                    i++;
-                }
+                    sd++; i++; }
 
                 sv2 = (sdsVif2*)sd;
                 sv2->vif[0] = 0x10000000;
@@ -1583,8 +1668,7 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
         return;
     }
 
-    *(ulong*)&pk->nextTag = 0x2000000C;
-    AddPacketFront(&layer->packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
+    *(ulong*)&pk->nextTag = 0x2000000C; AddPacketFront(&layer->packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;

@@ -377,14 +377,12 @@ int ccConditionIconNum(ccChar* cmnd)
 
         bta = &sprm->temp.battleAbility;
         atr = &sprm->temp.attribute;
-    }
-    else if (IsType(cmnd, 0x60)) {
+    } else if (IsType(cmnd, 0x60)) {
         ccEnemyParam* eprm = EnemyParamOf(cmnd);
 
         bta = &eprm->temp.battleAbility;
         atr = &eprm->temp.attribute;
-    }
-    else if (IsType(cmnd, 0x80)) {
+    } else if (IsType(cmnd, 0x80)) {
         ccBossParam* bprm = BossParamOf(cmnd);
 
         bta = &bprm->temp.battleAbility;

@@ -1176,34 +1176,27 @@ void ccSetColor(float* vec, unsigned int col, float rate)
         p3 = v * (1.0f + s * h - s);
         switch (i / 256) {
         case 0:
-            vec[0] = v;
-            vec[1] = p3;
+            vec[0] = v; vec[1] = p3;
             vec[2] = p1;
             break;
         case 1:
-            vec[0] = p2;
-            vec[1] = v;
+            vec[0] = p2; vec[1] = v;
             vec[2] = p1;
             break;
         case 2:
-            vec[0] = p1;
-            vec[1] = v;
+            vec[0] = p1; vec[1] = v;
             vec[2] = p3;
             break;
         case 3:
-            vec[0] = p1;
-            vec[1] = p2;
+            vec[0] = p1; vec[1] = p2;
             vec[2] = v;
             break;
         case 4:
-            vec[0] = p3;
-            vec[1] = p1;
+            vec[0] = p3; vec[1] = p1;
             vec[2] = v;
             break;
         case 5:
-            vec[0] = v;
-            vec[1] = p1;
-            vec[2] = p2;
+            vec[0] = v; vec[1] = p1; vec[2] = p2;
             break;
         }
     }
@@ -1341,8 +1334,7 @@ void ccDistantLight::Init(ccLightChunk* c)
 
 int ccDistantLight::CheckRange(ccLightSetInfo* setInfo, float* pos)
 {
-    if (intensity <= 0.0078125f) {
-        return 0;
+    if (intensity <= 0.0078125f) { return 0;
     }
 
     CalcDirc();
@@ -1370,41 +1362,28 @@ void ccDirectLight::Init(ccLightChunk* c)
     fallOff = 2000.0f;
 }
 
+#line 2518
 int ccDirectLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
 {
-    class S {
-    public:
-        /* 0x00 */ sceVu0FVECTOR pos;
-    };
-    S* s;
-    float rr;
-    float v;
-
-    if (intensity <= 0.0078125f) {
-        return 0;
+    class S { public: /* 0x00 */ sceVu0FVECTOR pos; }; S* s; float rr; float v;
+    if (intensity <= 0.0078125f) { return 0;
     }
 
+
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     if (matCalcSW) {
-        if (matCalcSW) {
-            matCalcSW = 1;
-            if (parent == 0) {
-                sceVu0CopyMatrix(lwMatrix, ccCoord::matrix);
-                sceVu0InversMatrix(invertMatrix, lwMatrix);
-            }
-            else {
-                _SetLWMatrix();
-                sceVu0InversMatrix(invertMatrix, lwMatrix);
+        if (matCalcSW) { matCalcSW = 1; if (parent == 0) { sceVu0CopyMatrix(lwMatrix, ccCoord::matrix); sceVu0InversMatrix(invertMatrix, lwMatrix); } else { _SetLWMatrix(); sceVu0InversMatrix(invertMatrix, lwMatrix);
             }
         }
     }
-
     sceVu0ApplyMatrix(s->pos, invertMatrix, checkPos);
-    s->pos[2] = -s->pos[2];
-    if (s->pos[2] < 0.0f) {
-        goto out;
-    }
 
+
+    s->pos[2] = -s->pos[2];
+    if (s->pos[2] < 0.0f) { goto out; }
     if (farDownEnd != 0.0f && s->pos[2] > farDownEnd) {
         goto out;
     }
@@ -1415,26 +1394,25 @@ int ccDirectLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
     }
 
     if (farDownEnd != 0.0f && s->pos[2] > farDownStart) {
+
         v = intensity * (farDownEnd - s->pos[2]) / (farDownEnd - farDownStart);
-    }
-    else {
+    } else {
         v = intensity;
     }
+
 
     rr = sqrtf(rr);
     if (rr > hotSpot) {
         v = v * (fallOff - rr) / (fallOff - hotSpot);
     }
-
     if (v <= 0.0078125f) {
-        goto out;
-    }
-
+        goto out; }
     sceVu0ApplyMatrix(setInfo->normal, lwMatrix, lightVector);
     sceVu0ScaleVector(setInfo->color, color, v);
     ccSys->spadAdrs = (upointer)s;
     return 1;
 out:
+
     ccSys->spadAdrs = (upointer)s;
     return 0;
 }
@@ -1452,78 +1430,57 @@ void ccSpotLight::Init(ccLightChunk* c)
     fallOff = 2000.0f;
 }
 
+#line 2597
 int ccSpotLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
-{
-    class S {
-    public:
-        /* 0x00 */ sceVu0FVECTOR pos;
-    };
-    S* s;
-    float r;
-
-    if (intensity <= 0.0078125f) {
-        return 0;
+{ class S { public: /* 0x00 */ sceVu0FVECTOR pos; }; S* s; float r;
+    if (intensity <= 0.0078125f) { return 0;
     }
 
+
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     if (matCalcSW) {
-        if (matCalcSW) {
-            matCalcSW = 1;
-            if (parent == 0) {
-                sceVu0CopyMatrix(lwMatrix, ccCoord::matrix);
-                sceVu0InversMatrix(invertMatrix, lwMatrix);
-            }
-            else {
-                _SetLWMatrix();
-                sceVu0InversMatrix(invertMatrix, lwMatrix);
+        if (matCalcSW) { matCalcSW = 1; if (parent == 0) { sceVu0CopyMatrix(lwMatrix, ccCoord::matrix); sceVu0InversMatrix(invertMatrix, lwMatrix); } else { _SetLWMatrix(); sceVu0InversMatrix(invertMatrix, lwMatrix);
             }
         }
     }
-
     sceVu0ApplyMatrix(s->pos, invertMatrix, checkPos);
-    s->pos[2] = -s->pos[2];
-    if (s->pos[2] < 0.0f) {
-        goto out;
-    }
 
+
+    s->pos[2] = -s->pos[2];
+    if (s->pos[2] < 0.0f) { goto out; }
     if (farDownEnd != 0.0f && s->pos[2] > farDownEnd) {
         goto out;
     }
 
     r = sqrtf(s->pos[0] * s->pos[0] + s->pos[1] * s->pos[1]);
-
-    float fallOffR;
-
-    fallOffR = fallOffTan * s->pos[2];
+    float fallOffR; fallOffR = fallOffTan * s->pos[2];
     if (r > fallOffR) {
         goto out;
     }
-
     float v;
-
     if (farDownEnd != 0.0f && s->pos[2] > farDownStart) {
+
         v = intensity * (farDownEnd - s->pos[2]) / (farDownEnd - farDownStart);
-    }
-    else {
+    } else {
         v = intensity;
     }
-
     float hotSpotR;
 
     hotSpotR = hotSpotTan * s->pos[2];
     if (r > hotSpotR) {
         v = v * (fallOffR - r) / (fallOffR - hotSpotR);
     }
-
     if (v <= 0.0078125f) {
-        goto out;
-    }
-
+        goto out; }
     sceVu0ApplyMatrix(setInfo->normal, lwMatrix, lightVector);
     sceVu0ScaleVector(setInfo->color, color, v);
     ccSys->spadAdrs = (upointer)s;
     return 1;
 out:
+
     ccSys->spadAdrs = (upointer)s;
     return 0;
 }
@@ -1539,65 +1496,58 @@ void ccOmniLight::Init(ccLightChunk* c)
 
 }
 
+#line 2675
 int ccOmniLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
 {
-    class S {
-    public:
-        /* 0x00 */ sceVu0FVECTOR pos;
-        /* 0x10 */ sceVu0FVECTOR pos2;
-    };
-    S* s;
-    float v;
-    float r;
-
-    if (intensity <= 0.0078125f) {
-        return 0;
+    class S { public: /* 0x00 */ sceVu0FVECTOR pos; /* 0x10 */ sceVu0FVECTOR pos2; }; S* s; float v; float r;
+    if (intensity <= 0.0078125f) { return 0;
     }
 
+
+
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
     if (matCalcSW) {
-        if (matCalcSW) {
-            matCalcSW = 1;
-            if (parent == 0) {
-                sceVu0CopyMatrix(lwMatrix, matrix);
-            }
-            else {
-                _SetLWMatrix();
+        if (matCalcSW) { matCalcSW = 1; if (parent == 0) { sceVu0CopyMatrix(lwMatrix, matrix); } else { _SetLWMatrix();
             }
         }
     }
-
     sceVu0SubVector(s->pos, checkPos, lwMatrix[3]);
+
+
+
     sceVu0MulVector(s->pos2, s->pos, s->pos);
     r = s->pos2[0] + s->pos2[1] + s->pos2[2];
     if (farDownEnd != 0.0f) {
+
         if (r > farDownEnd2) {
             goto out;
         }
-
         r = sqrtf(r);
         if (r > farDownStart) {
             v = intensity * (farDownEnd - r) / (farDownEnd - farDownStart);
             if (v <= 0.0078125f) {
-                goto out;
-            }
-        }
+                goto out; } }
         else {
-            v = intensity;
-        }
+            v = intensity; }
     }
     else {
         v = intensity;
     }
+
 
     sceVu0Normalize(setInfo->normal, s->pos);
     sceVu0ScaleVector(setInfo->color, color, v);
     ccSys->spadAdrs = (upointer)s;
     return 1;
 out:
+
     ccSys->spadAdrs = (upointer)s;
     return 0;
 }
+#line 2722
 
 inline void ccTex::Set(ccTexChunk* t)
 {
@@ -1642,8 +1592,7 @@ void ccMaterial::Init(ccMaterialChunk* chunk)
             tex.Set((ccTexChunk*)chunk->texIndex->chunk);
         }
         else {
-            tex.texChunk = 0;
-            tex.clutChunk = 0;
+            tex.texChunk = 0; tex.clutChunk = 0;
             tex.dupFlag = 0;
         }
     }
@@ -1652,9 +1601,7 @@ void ccMaterial::Init(ccMaterialChunk* chunk)
         u = 0;
         v = 0;
         transparency = 1.0f;
-        tex.texChunk = 0;
-        tex.clutChunk = 0;
-        tex.dupFlag = 0;
+        tex.texChunk = 0; tex.clutChunk = 0; tex.dupFlag = 0;
     }
 }
 
@@ -1804,9 +1751,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
             dp0 = (__int128*)data;
 
             // Retail bug: copies the new, uninitialized buffer over the old
-            for (i = 0; i < csBoneSize; i++) {
-                dp0[i] = dp1[i];
-            }
+            for (i = 0; i < csBoneSize; i++) { dp0[i] = dp1[i]; }
 
             csBoneData = dp1;
             if (dupFlag & 0xF) {
@@ -2703,82 +2648,112 @@ static inline float ClipMaxDepth(ccView* view)
     return view->bboxClipMax[3];
 }
 
+#line 4372
 // Camera-facing sprite via the VU1 effect microprogram
 void ccEff::Draw(unsigned short patNum)
 {
-    class S {
-    public:
-        /* 0x00 */ sceVu0FMATRIX m0;
-        /* 0x40 */ float z;
-    };
-    int t;
-    unsigned int uv;
-    S* s;
-    ccLayer* layer;
-    ccView* view;
-    ccEffPac0* dl;
-
+    class S { public: /* 0x00 */ sceVu0FMATRIX m0; /* 0x40 */ float z; }; int t; unsigned int uv; S* s; ccLayer* layer; ccView* view; ccEffPac0* dl;
     t = Ftoi0(transparency * (int)pat[patNum].transparency) >> 5;
-    if (t < 0) {
-        return;
-    }
-
-    if (t > 255) {
-        t = 255;
+    if (t < 0) { return; }
+    if (t > 255) { t = 255;
     }
 
     uv = *(unsigned int*)&pat[patNum].u;
+
+
+
+
+
+
     s = (S*)ccSpadAlloc(sizeof(S));
+
     layer = ccLayer::active;
     view = layer->view;
+
+
     sceVu0UnitMatrix(s->m0);
     s->m0[0][0] = scaleX;
     s->m0[1][1] = scaleY;
-    if (rotate) {
-        sceVu0RotMatrixZ(s->m0, s->m0, rotate);
-    }
-
-    sceVu0MulMatrix(s->m0, view->fview, s->m0);
+    if (rotate) { sceVu0RotMatrixZ(s->m0, s->m0, rotate);
+    } sceVu0MulMatrix(s->m0, view->fview, s->m0);
     sceVu0TransMatrix(s->m0, s->m0, pos);
     sceVu0MulMatrix(s->m0, view->world_screen, s->m0);
 
+
     if (!(s->m0[3][3] < ClipMinDepth(view)) && s->m0[3][3] <= ClipMaxDepth(view)) {
+
+
+
         dl = (ccEffPac0*)zzGetWork(&layer->packetCtrl, sizeof(ccEffPac0));
         if (dl) {
             *(u_long128*)&dl->nextTag1 = 0;
             dl->nextTag1.id = 0x20;
             dl->nextTag1.next = &dl->nextTag2;
+
             *(u_long128*)&dl->nextTag2 = 0;
             dl->nextTag2.id = 0x20;
             dl->nextTag2.qwc = 0x19;
             dl->nextTag2.p[0] = 0x05000000;
             dl->nextTag2.p[1] = 0x01000404;
+
+
+
+
+
             tex.MakePacketLoadData(layer, &dl->nextTag1);
 
+
             if (t < 0x1000 || (flag & 0x20) || (tex.texChunk ? tex.texChunk->flag & 8 : 0)) {
+
+
+
+
                 layer->sort.Add(s->m0[3][2] / s->m0[3][3], &dl->nextTag1, &dl->nextTag2);
             }
             else {
+
+
+
+
+
                 AddPacketFront(&layer->packetCtrl, &dl->nextTag1, &dl->nextTag2);
             }
+
+
+
+
+
+
+
+
+
+
 
             dl->vif0[0] = 0x20000000;
             dl->vif0[1] = 0x50505050;
             dl->vif0[2] = 0x13000000;
             dl->vif0[3] = 0x6C124000;
+
             sceVu0CopyMatrix(dl->matrix, s->m0);
             dl->fogInfo[0] = ccDrawEnv::active->fMin;
             dl->fogInfo[1] = ccDrawEnv::active->fMax;
             dl->fogInfo[2] = ccDrawEnv::active->fogB;
             dl->fogInfo[3] = ccDrawEnv::active->fogA;
-            ulong gif0Tbl[2] = { 0xA000000000000001, 0xEEEEEEEEEEEEEEEE };
-            ulong gif1Tbl[2] = { 0, 0x000000052525252A };
-            ulong test1;
-            int aref;
 
-            gif1Tbl[0] = 1 | 0x8000 | ((slong)1 << 46) | ((ulong)prim << 47) | ((slong)9 << 60);
+            ulong gif0Tbl[2] = { 0xA000000000000001, 0xEEEEEEEEEEEEEEEE };
+
+
+
+            ulong gif1Tbl[2] = { 0, 0x000000052525252A }; ulong test1; int aref; gif1Tbl[0] = 1 | 0x8000 | ((slong)1 << 46) | ((ulong)prim << 47) | ((slong)9 << 60);
+
+
+
+
             *(u_long128*)&dl->gtag0 = *(u_long128*)gif0Tbl;
+
+
             if (!(flag & 0x20)) {
+
                 aref = tex.texChunk ? (tex.texChunk->aref * t) >> 7 : 0;
                 test1 = test | ((slong)aref << 4);
             }
@@ -2788,27 +2763,35 @@ void ccEff::Draw(unsigned short patNum)
 
             *(ulong*)&dl->alpha = *(ulong*)&alpha;
             dl->alphaAdrs = 0x42;
+
+
+
+
+
+
+
             if (test1 & 0x10000) {
                 *(ulong*)&dl->test = test1;
                 dl->testAdrs = 0x47;
                 *(ulong*)&dl->zbuf = ccSys->zbuf_1;
                 dl->zbufAdrs = 0x4E;
-            }
-            else {
+            } else {
                 *(ulong*)&dl->test = (test1 & ~(slong)0x70000) | 0x30000;
                 dl->testAdrs = 0x47;
                 *(ulong*)&dl->zbuf = ccSys->zbuf_1 | ((slong)1 << 32);
                 dl->zbufAdrs = 0x4E;
             }
 
+
+
+
             if (tex.texChunk) {
+
                 if (tex.clutChunk) {
                     *(ulong*)&dl->tex0 = *(ulong*)&tex.texChunk->tex0 | *(ulong*)&tex.clutChunk->tex0;
-                }
-                else {
+                } else {
                     *(ulong*)&dl->tex0 = *(ulong*)&tex.texChunk->tex0;
                 }
-
                 dl->tex0Adrs = 6;
                 *(ulong*)&dl->tex1 = *(ulong*)&tex.texChunk->tex1 | *(ulong*)&ccDrawEnv::active->tex1;
                 dl->tex1Adrs = 0x14;
@@ -2827,14 +2810,17 @@ void ccEff::Draw(unsigned short patNum)
                 *(ulong*)&dl->clamp = 0;
                 dl->clampAdrs = 8;
             }
-
             *(ulong*)&dl->texflush = 0;
             dl->texflushAdrs = 0x3F;
             *(ulong*)&dl->rgbaq = (unsigned int)((color & 0xFFFFFF) | (t << 24)) | ((slong)0x3F800000 << 32);
             dl->rgbaqAdrs = 1;
             *(ulong*)&dl->fogcol = ccDrawEnv::active->fogColor;
             dl->fogcolAdrs = 0x3D;
+
             *(u_long128*)&dl->gtag1 = *(u_long128*)gif1Tbl;
+
+
+
             dl->vif1[0] = 0x05000001;
             dl->vif1[1] = 0x30000000;
             dl->vif1[2] = uv & 0xFFFF;
@@ -2847,17 +2833,26 @@ void ccEff::Draw(unsigned short patNum)
             dl->uv1 = wh & 0xFFFF;
             dl->uv2 = wh & 0xFFFF0000;
             dl->uv3 = wh;
+
+
             dl->vif2[0] = 0;
             dl->vif2[1] = 0x74044024;
+
             dl->x0 = dl->x2 = x0;
+
             dl->x1 = dl->x3 = x1;
+
             dl->y0 = dl->y1 = y0;
+
             dl->y2 = dl->y3 = y1;
+
+
+
+
             dl->vif3[0] = 0;
             dl->vif3[1] = ((spointer)mc_DrawEff >> 3) | 0x14000000;
         }
     }
-
     ccSys->spadAdrs = (upointer)s;
 }
 
@@ -3816,8 +3811,7 @@ _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
 
     if (!param->dmaTagData) {
         param->dmaTagData = (_sceDmaTag*)param->layer->packetCtrl.GetWork(ccModelDmaTag_GetUseSize(param->vertexNum, param->type));
-        if (!param->dmaTagData) {
-            return 0;
+        if (!param->dmaTagData) { return 0;
         }
 
         ccModelDmaTag_SetTag(param->dmaTagData, param->vertexNum, param->type);
@@ -3880,12 +3874,8 @@ static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
         s = (S*)ccSpadAlloc(sizeof(S));
         view = param->layer->view;
         env = param->env;
-        *(u_long128*)&pk->d0.nextTag = 0;
-        pk->d0.nextTag.id = 0x20;
-        pk->d0.nextTag.qwc = 0x15;
-        *(u_long128*)&pk->d1.nextTag = 0;
-        pk->d1.nextTag.id = 0x20;
-        pk->d1.nextTag.qwc = 0;
+        *(u_long128*)&pk->d0.nextTag = 0; pk->d0.nextTag.id = 0x20; pk->d0.nextTag.qwc = 0x15;
+        *(u_long128*)&pk->d1.nextTag = 0; pk->d1.nextTag.id = 0x20; pk->d1.nextTag.qwc = 0;
         AddPacketAfter(&pk->d1.nextTag, &pk->d1.nextTag, &pk->d0.nextTag);
         pk->d0.nextTag.p[0] = 0x11000000;
         pk->d0.nextTag.p[1] = 0x50000002;
@@ -3902,8 +3892,7 @@ static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
         sceVu0MulMatrix(pk->d0.localScreen, view->world_screen, s->m1);
         if (param->type & 1) {
             sceVu0MulMatrix(pk->d0.localLight, param->lightNormal, *param->local_world);
-            pk->d0.localLight[0][3] = pk->d0.localLight[1][3] = pk->d0.localLight[2][3] = 0.0f;
-            pk->d0.localLight[3][0] = pk->d0.localLight[3][1] = pk->d0.localLight[3][2] = 0.0f;
+            pk->d0.localLight[0][3] = pk->d0.localLight[1][3] = pk->d0.localLight[2][3] = 0.0f; pk->d0.localLight[3][0] = pk->d0.localLight[3][1] = pk->d0.localLight[3][2] = 0.0f;
             sceVu0CopyMatrix(pk->d0.lightColor, param->lightColor);
         }
 
@@ -3919,8 +3908,7 @@ static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
         }
         else {
             ccSetFogBlendColor(fog, fogCol, param->local_screen[3][3], (int)param->prim & 0x20);
-            pk->d0.fogB = 0.0f;
-            pk->d0.fogA = 0.0f;
+            pk->d0.fogB = 0.0f; pk->d0.fogA = 0.0f;
             pk->d0.fogMin = pk->d0.fogMax = fog;
             pk->d0.gtagData[0][0] = fogCol;
             param->prim |= 0x20;
@@ -3952,9 +3940,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
 
     pk = (ccModel_MaterialPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_MaterialPacket));
     if (pk) {
-        *(u_long128*)&pk->nextTag = 0;
-        pk->nextTag.id = 0x20;
-        pk->nextTag.qwc = 0xC;
+        *(u_long128*)&pk->nextTag = 0; pk->nextTag.id = 0x20; pk->nextTag.qwc = 0xC;
         pk->nextTag.p[0] = 0x11000000;
         pk->nextTag.p[1] = 0x50000009;
         pk->gtag0[0] = 8 | 0x8000 | ((slong)1 << 60);
@@ -4140,10 +4126,7 @@ void ccModel::Draw(ccDrawModelParam* param)
     ccMmat* l_mmat;
 
     if (mmatNum && !(param->transparency < 0.0078125f)) {
-        param->vertexScale = vertexScale;
-        param->type = type;
-        param->flag = flag;
-        param->model = this;
+        param->vertexScale = vertexScale; param->type = type; param->flag = flag; param->model = this;
         sceVu0MulMatrix(param->local_screen, param->view->world_screen, *param->local_world);
         bf = 2;
         if (bbox) {
@@ -4193,16 +4176,7 @@ void ccModel::Draw(ccDrawModelParam* param)
             }
 
             param->material = nowMat;
-            param->rwflag = 0;
-            param->dmaTagSize = l_mmat->dmaTagSize;
-            param->dmaTagData = l_mmat->dmaTagData;
-            param->vertexNum = l_mmat->vertexNum;
-            param->vertexData = l_mmat->vertexData;
-            param->normalData = l_mmat->normalData;
-            param->colorData = l_mmat->colorData;
-            param->stData = l_mmat->stData;
-            param->mmat = l_mmat;
-            param->mmatNum = i;
+            param->rwflag = 0; param->dmaTagSize = l_mmat->dmaTagSize; param->dmaTagData = l_mmat->dmaTagData; param->vertexNum = l_mmat->vertexNum; param->vertexData = l_mmat->vertexData; param->normalData = l_mmat->normalData; param->colorData = l_mmat->colorData; param->stData = l_mmat->stData; param->mmat = l_mmat; param->mmatNum = i;
             if (param->modifier) {
                 param->modifier->Modify(param);
             }
@@ -4264,40 +4238,58 @@ void ccModel::Draw(ccDrawModelParam* param)
     }
 }
 
+#line 6381
 void ccObj::Draw(float tp)
 {
-    unsigned int f;
-    ccDrawModelParam* param;
-
+    unsigned int f; ccDrawModelParam* param;
     UpdateLWMatrix();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     tp *= (flag & 1) ? _GetTransparency() : worldtp;
     f = 0;
+
+
     if (model && dispSW == 3 && tp > 1.0f / 128.0f) {
+
+
         f |= 1;
     }
-
     if (shadow && shadowSW) {
+
         f |= 2;
     }
 
     if (f) {
+
         param = (ccDrawModelParam*)ccSpadAlloc(sizeof(ccDrawModelParam));
-        param->modifier = modifier;
-        param->local_world = (float(*)[4][4])lwMatrix;
-        param->layer = ccLayer::active;
-        param->view = param->layer->view;
-        param->env = ccDrawEnv::active;
-        param->transparency = tp;
-        param->tex1 = *(ulong*)&param->env->tex1;
-        param->prim = ((ulong)fogSW << 5) | 0xC | ((ulong)aa1SW << 7);
+        param->modifier = modifier; param->local_world = (float(*)[4][4])lwMatrix; param->layer = ccLayer::active; param->view = param->layer->view; param->env = ccDrawEnv::active; param->transparency = tp; param->tex1 = *(ulong*)&param->env->tex1; param->prim = ((ulong)fogSW << 5) | 0xC | ((ulong)aa1SW << 7);
+
+
         if (f & 1) {
+
             model->Draw(param);
         }
-
         if (f & 2) {
+
             shadow->Draw(param);
         }
-
         ccSys->spadAdrs = (upointer)param;
     }
 }
@@ -4431,8 +4423,7 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
     mat = mmat->material; // UNUSED: for DWARF
     param->t = mmat->material->transparency * param->transparency;
     sceVu0MulMatrix(s->localLight, param->lightNormal, *param->local_world);
-    s->localLight[0][3] = s->localLight[1][3] = s->localLight[2][3] = 0.0f;
-    s->localLight[3][0] = s->localLight[3][1] = s->localLight[3][2] = 0.0f;
+    s->localLight[0][3] = s->localLight[1][3] = s->localLight[2][3] = 0.0f; s->localLight[3][0] = s->localLight[3][1] = s->localLight[3][2] = 0.0f;
     dp->ul128 = 0;
     dp->dmaTag.qwc = qwc0 - 1;
     dp->dmaTag.id = 0x10;

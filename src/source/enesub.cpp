@@ -2345,8 +2345,7 @@ void ccEnemyBrPart::move()
         break;
     }
 
-    if (velocity[0] < 0.0f) {
-        velocity[0] = 0.0f;
+    if (velocity[0] < 0.0f) { velocity[0] = 0.0f;
     }
 
     sceVu0UnitMatrix(s->m);
@@ -2533,6 +2532,7 @@ void ccEnemyBreath::initBreath(ccEnemyBrInfo* bi)
     }
 }
 
+#line 3771
 void ccEnemyBreath::ctrlBreath()
 {
     ccEnemyBrPart* bp;
@@ -2540,19 +2540,66 @@ void ccEnemyBreath::ctrlBreath()
 
     for (i = 0, bp = bpart; i < 64; i++) {
         if (bp->status) {
-            bp->move();
-            bp->anim();
-            worldman->SetActiveLayer(3);
-            bp->eff->Draw(bp->effAnmPat);
-            worldman->SetActiveLayer(0);
-            if (bp->decLife()) {
-                breathNum--;
-            }
-        }
 
+            bp->move(); bp->anim(); worldman->SetActiveLayer(3); bp->eff->Draw(bp->effAnmPat); worldman->SetActiveLayer(0); if (bp->decLife()) { breathNum--;
+            } }
         bp = bp->next;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+#line 3783
 
 void ccEnemyBreath::entryPart(ccEnemyBrParam* pa)
 {
@@ -3585,8 +3632,7 @@ void ccEnemyWeapon::ctrlCell()
     lc = head;
     for (i = 0; i < ac; i++) {
         lc->alpha -= 0.4f / (unsigned int)info->life;
-        if (lc->alpha < 0.0f) {
-            lc->alpha = 0.0f;
+        if (lc->alpha < 0.0f) { lc->alpha = 0.0f;
         }
 
         for (j = 0; j < edgeNum; j++) {
@@ -3604,9 +3650,7 @@ void ccEnemyWeapon::ctrlCell()
             lc->life = 0;
             cellActive--;
             if (lc->pre == 0) {
-                if (lc->next) {
-                    lc->next->pre = 0;
-                }
+                if (lc->next) { lc->next->pre = 0; }
 
                 head = lc->next;
             }
@@ -3615,9 +3659,7 @@ void ccEnemyWeapon::ctrlCell()
             }
 
             if (lc->next == 0) {
-                if (lc->pre) {
-                    lc->pre->next = 0;
-                }
+                if (lc->pre) { lc->pre->next = 0; }
 
                 tail = lc->pre;
             }
@@ -4051,14 +4093,12 @@ void ccEnemyWeaponCtrl::note(ccEntryObj* lobj, ccAnmNote* note)
     case 1:
     case 4:
     case 5:
-        if (note->event == 0x8005) {
-            sw = 1;
+        if (note->event == 0x8005) { sw = 1;
         }
         break;
     case 2:
     case 3:
-        if (note->event == 0x8003) {
-            sw = 2;
+        if (note->event == 0x8003) { sw = 2;
         }
         break;
     }
@@ -4066,12 +4106,10 @@ void ccEnemyWeaponCtrl::note(ccEntryObj* lobj, ccAnmNote* note)
     switch (sw) {
     case 1:
         afw = note->param;
-        if (afw < 1) {
-            afw = 1;
+        if (afw < 1) { afw = 1;
         }
 
-        if (afw > wpNum) {
-            afw = wpNum;
+        if (afw > wpNum) { afw = wpNum;
         }
 
         for (i = 0, lwp = wpTop; i < afw - 1; i++) {
@@ -4079,18 +4117,14 @@ void ccEnemyWeaponCtrl::note(ccEntryObj* lobj, ccAnmNote* note)
         }
 
         if (lwp && lwp->checkWeapon(ene->actNum, ene->atkNum)) {
-            lwp->flashFlag = 1;
-            lwp->flashType = 0;
-            lwp->flashLife = 20;
+            lwp->flashFlag = 1; lwp->flashType = 0; lwp->flashLife = 20;
         }
         break;
     case 2:
         for (i = 0, lwp = wpTop; i < wpNum; i++) {
             if (lwp) {
                 if (lwp->checkWeapon(ene->actNum, ene->atkNum)) {
-                    lwp->flashFlag = 1;
-                    lwp->flashType = 1;
-                    lwp->flashLife = 80;
+                    lwp->flashFlag = 1; lwp->flashType = 1; lwp->flashLife = 80;
                 }
 
                 lwp = lwp->next;

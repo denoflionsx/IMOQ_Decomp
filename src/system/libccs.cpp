@@ -230,8 +230,7 @@ ccStream::~ccStream()
             }
 
             ccs->chunkFlag |= chunkFlag;
-        }
-    }
+        } }
 
     for (i = 1; i < chunkIndexNum; i++) {
         index = &chunkIndex[i];
@@ -244,76 +243,60 @@ ccStream::~ccStream()
         subst = index->subst;
         switch (index->ccstag) {
         case 0x1900:
-            if (chunk) {
-                delete (ccMorpherChunk*)chunk;
+            if (chunk) { delete (ccMorpherChunk*)chunk;
             }
 
             index->subst = 0;
             index->chunk = 0;
             break;
         case 0x600:
-            if (subst) {
-                delete (ccLight*)subst;
+            if (subst) { delete (ccLight*)subst;
             }
 
-            if (chunk) {
-                DelLightChunk(chunk);
-            }
+            if (chunk) { DelLightChunk(chunk); }
 
             index->subst = 0;
             index->chunk = 0;
             break;
         case 0x500:
-            if (subst) {
-                delete (ccCam*)subst;
+            if (subst) { delete (ccCam*)subst;
             }
 
-            if (chunk) {
-                DelCamChunk((ccCamChunk*)chunk);
-            }
+            if (chunk) { DelCamChunk((ccCamChunk*)chunk); }
 
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x700:
-            if (chunk) {
-                delete (ccAnmChunk*)chunk;
-            }
+            if (chunk) { delete (ccAnmChunk*)chunk; }
 
             index->chunk = 0;
             break;
         case 0x900:
-            if (subst) {
-                delete (ccClump*)subst;
+            if (subst) { delete (ccClump*)subst;
             }
 
-            if (chunk) {
-                DelClumpChunk((ccClumpChunk*)chunk);
-            }
+            if (chunk) { DelClumpChunk((ccClumpChunk*)chunk); }
 
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x1700:
-            if (chunk) {
-                delete (ccLayerChunk*)chunk;
+            if (chunk) { delete (ccLayerChunk*)chunk;
             }
 
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x1800:
-            if (chunk) {
-                delete (ccShadowChunk*)chunk;
+            if (chunk) { delete (ccShadowChunk*)chunk;
             }
 
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x100:
-            if (chunk) {
-                DelObjChunk((ccObjChunk*)chunk);
-            }
+            if (chunk) { DelObjChunk((ccObjChunk*)chunk); }
 
             index->chunk = 0;
             index->subst = 0;
@@ -327,81 +310,62 @@ ccStream::~ccStream()
             index->subst = 0;
             break;
         case 0xD00:
-            if (chunk) {
-                DelPartChunk((ccPartChunk*)chunk);
-            }
+            if (chunk) { DelPartChunk((ccPartChunk*)chunk); }
 
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0xE00:
-            if (chunk) {
-                DelEffChunk((ccEffChunk*)chunk);
-            }
+            if (chunk) { DelEffChunk((ccEffChunk*)chunk); }
 
             index->subst = 0;
             index->chunk = 0;
             break;
         case 0xB00:
-            if (chunk) {
-                DelHitChunk((ccHitChunk*)chunk);
-            }
+            if (chunk) { DelHitChunk((ccHitChunk*)chunk); }
 
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0xC00:
-            if (chunk) {
-                DelBboxChunk((ccBboxChunk*)chunk);
-            }
+            if (chunk) { DelBboxChunk((ccBboxChunk*)chunk); }
 
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x800:
-            if (chunk) {
-                DelModelChunk((ccModelChunk*)chunk);
-            }
+            if (chunk) { DelModelChunk((ccModelChunk*)chunk); }
 
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x200:
-            if (subst) {
-                delete (ccMaterial*)subst;
+            if (subst) { delete (ccMaterial*)subst;
             }
 
-            if (chunk) {
-                DelMaterialChunk((ccMaterialChunk*)chunk);
-            }
+            if (chunk) { DelMaterialChunk((ccMaterialChunk*)chunk); }
 
             index->chunk = 0;
             index->subst = 0;
             break;
         case 0x300:
-            if (chunk) {
-                delete (ccTexChunk*)chunk;
-            }
+            if (chunk) { delete (ccTexChunk*)chunk; }
 
             index->chunk = 0;
             break;
         case 0x400:
-            if (chunk) {
-                delete (ccClutChunk*)chunk;
-            }
+            if (chunk) { delete (ccClutChunk*)chunk; }
 
             index->chunk = 0;
             break;
         case 0x1300:
-            if (chunk) {
-                ccFree(chunk);
+            if (chunk) { ccFree(chunk);
             }
 
             index->chunk = 0;
             break;
         case 0x1400:
-            if (chunk) {
-                ccFree(chunk);
+            if (chunk) { ccFree(chunk);
             }
 
             index->chunk = 0;
@@ -439,20 +403,13 @@ void ccStream::DelBboxChunk(ccBboxChunk* chunk)
     ccFree(chunk);
 }
 
+#line 1095
 void ccStream::DelModelChunk(ccModelChunk* modelChunk)
 {
     ccMmatChunk* mmatChunk;
 
     for (mmatChunk = modelChunk->mmat; mmatChunk < &modelChunk->mmat[modelChunk->mmatNum]; mmatChunk++) {
-        ccFree(mmatChunk->csBoneData);
-        ccFree(mmatChunk->stData);
-        ccFree(mmatChunk->colorData);
-        ccFree(mmatChunk->normalData);
-        ccFree(mmatChunk->vertexData);
-        ccFree(mmatChunk->dmaTagData);
-        ccFree(mmatChunk->offsetTbl);
-        ccFree(mmatChunk->boneData);
-        ccFree(mmatChunk->bone2Id);
+        ccFree(mmatChunk->csBoneData); ccFree(mmatChunk->stData); ccFree(mmatChunk->colorData); ccFree(mmatChunk->normalData); ccFree(mmatChunk->vertexData); ccFree(mmatChunk->dmaTagData); ccFree(mmatChunk->offsetTbl); ccFree(mmatChunk->boneData); ccFree(mmatChunk->bone2Id);
     }
 
     ccFree(modelChunk);
@@ -662,121 +619,65 @@ static inline unsigned int CopyU32(ccStreamReader* readPtr, unsigned char*& data
     return *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
 }
 
+#line 1507
 // Flag word: each clear bit means a value follows
 static void ConvALCNum_Obj(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     unsigned int flag;
-    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
 
-    *((unsigned int*&)dataPtr)++ = alc;
+    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32()); *((unsigned int*&)dataPtr)++ = alc;
     flag = CopyU32(readPtr, dataPtr);
-    if (!(flag & 0x2)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
+    if (!(flag & 0x2)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x4)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x8)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x10)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x20)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x40)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x80)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x100)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x200)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x400)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x800)) { *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
+    } }
+#line 1351
 
-    if (!(flag & 0x4)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x8)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x10)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x20)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x40)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x80)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x100)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x200)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x400)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x800)) {
-        *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
-    }
-}
-
+#line 1527
 // Object-style flag word: position, target, roll, lens
 static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     unsigned int flag;
-    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
 
-    *((unsigned int*&)dataPtr)++ = alc;
+    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32()); *((unsigned int*&)dataPtr)++ = alc;
     flag = CopyU32(readPtr, dataPtr);
-    if (!(flag & 0x2)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
+    if (!(flag & 0x2)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x4)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x8)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x10)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x20)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x40)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x80)) { *((float*&)dataPtr)++ = readPtr->ReadFloat(); }
+    if (!(flag & 0x100)) { *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    } }
+#line 1382
 
-    if (!(flag & 0x4)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x8)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x10)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x20)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x40)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x80)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-
-    if (!(flag & 0x100)) {
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
-    }
-}
-
+#line 1643
 // Groups of 16-bit vertex triples, each padded to a word
 static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
-    unsigned int i;
-    unsigned int j;
+    unsigned int i; unsigned int j;
     unsigned int n;
     unsigned int m;
-    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
-
-    *((unsigned int*&)dataPtr)++ = alc;
+    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32()); *((unsigned int*&)dataPtr)++ = alc;
     n = CopyU32(readPtr, dataPtr);
     for (i = 0; i < n; i++) {
+
         m = CopyU32(readPtr, dataPtr);
         for (j = 0; j < m; j++) {
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
         }
-
-        readPtr->ReadPadding(4);
-        dataPtr = (unsigned char*)(((upointer)dataPtr + 3) & ~3);
+        readPtr->ReadPadding(4); dataPtr = (unsigned char*)(((upointer)dataPtr + 3) & ~3);
     }
 }
 
@@ -1257,8 +1158,7 @@ void ccStream::CompleteIndexChunkAdrs()
             }
 
             ccs->chunkFlag = chunkFlag;
-        }
-    }
+        } }
 
     chunkFlag = 0;
     l_chunkIndexNum = chunkIndexNum;
@@ -1409,8 +1309,7 @@ void ccStream::CompleteChunk()
                 if (clumpChunk->shadowCheckFlag) {
                     checkFlag = 0;
                     for (i = 0; i < clumpChunk->objNum; i++) {
-                        objIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[i]);
-                        if (objIndex) {
+                        objIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[i]); if (objIndex) {
                             if (objIndex->ccstag == 0x100) {
                                 modelIndex = ((ccObjChunk*)objIndex->chunk)->modelIndex;
                                 if (modelIndex->chunk && (((ccModelChunk*)modelIndex->chunk)->type & 8)) {
@@ -1421,10 +1320,7 @@ void ccStream::CompleteChunk()
 
                                     clumpChunk->objNum--;
                                     for (j = i; j < clumpChunk->objNum; j++) {
-                                        n = clumpChunk->parentTbl[j + 1];
-                                        if (i <= n) {
-                                            n--;
-                                        }
+                                        n = clumpChunk->parentTbl[j + 1]; if (i <= n) { n--; }
 
                                         clumpChunk->parentTbl[j] = n;
                                         clumpChunk->objIndexTbl[j] = clumpChunk->objIndexTbl[j + 1];
@@ -1442,8 +1338,7 @@ void ccStream::CompleteChunk()
                     clumpChunk->shadowCheckFlag = checkFlag;
                 }
             }
-        }
-    }
+        } }
 
     for (model = modelChunkRoot; model; model = model->next) {
     }
@@ -2196,9 +2091,7 @@ void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
             goto end;
         }
 
-        if (func) {
-            ((void (*)(ccStream*))func)(this);
-        }
+        if (func) { ((void (*)(ccStream*))func)(this); }
 
         NoteProcess();
         DrawScene();

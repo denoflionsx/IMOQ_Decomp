@@ -221,9 +221,7 @@ void ccPuccigusoStart(int num)
         camTypeLock = 1;
         ccPgBgmInit();
         fd = FadeScreen(10, 0, 0x80000000);
-        while (scFadeDef->CheckFade(fd)) {
-            ccBreathThread(1);
-        }
+        while (scFadeDef->CheckFade(fd)) { ccBreathThread(1); }
 
         ccSpcSleep();
         for (i = 0; i < 5; i++) {
@@ -231,8 +229,7 @@ void ccPuccigusoStart(int num)
             if (sp && sp->partyFlag == 1) {
                 sp->bodyHit.HitDisable();
                 sp->ClearConditionEffect();
-            }
-        }
+            } }
 
         pcgsFileList.category = 11;
         pcgsFileList.name = puccigusoCharTbl[num];
@@ -240,9 +237,7 @@ void ccPuccigusoStart(int num)
         fTscb = ccStartThread(ccThPucciguso, 0x31, 0x800);
         fTscb->param[0] = num;
         scFadeDef->ContinueFade(fd, 15, 0);
-        while (scFadeDef->CheckFade(fd)) {
-            ccBreathThread(1);
-        }
+        while (scFadeDef->CheckFade(fd)) { ccBreathThread(1); }
 
         scFadeDef->DeleteFade(fd);
         camTypeLock = 0;
@@ -649,12 +644,10 @@ int ccPucciguso::ControlMove()
     signed short deg;
 
     xx = yy = 0;
-    dd = PI;
-    deg = RAD2DEG(dd + dirc[2]) - 0x8000;
+    dd = PI; deg = RAD2DEG(dd + dirc[2]) - 0x8000;
     pow = PadLeverPower(ccSys->pad[0].powL);
     pow2 = ccSys->pad[0].powR;
-    if (pauseSW == 1) {
-        pow = 0.0f;
+    if (pauseSW == 1) { pow = 0.0f;
     }
 
     nowSpeed = 0.0f;
@@ -685,8 +678,7 @@ int ccPucciguso::ControlMove()
         ff = DEG2RAD(deg);
         if (!runFlag) {
             speedRate = pow / 140.0f;
-            if (speedRate > 1.3f) {
-                speedRate = 1.3f;
+            if (speedRate > 1.3f) { speedRate = 1.3f;
             }
 
             sp = 6.2f * speedRate;
@@ -712,8 +704,7 @@ int ccPucciguso::ControlMove()
         movePos[0] = moveSpeed[0];
         movePos[1] = moveSpeed[1];
         moveSpeed[2] = 0.0f;
-        if ((cycle & 3) == 0) {
-            if (sqrtf(sceVu0InnerProduct(moveSpeed, moveSpeed)) > 10.0f) {
+        if ((cycle & 3) == 0) { if (sqrtf(sceVu0InnerProduct(moveSpeed, moveSpeed)) > 10.0f) {
                 PawSmoke(DEG2RAD(RAD2DEG(atan2(moveSpeed[1], moveSpeed[0])) + 0x4000), 15);
             }
         }
@@ -1065,8 +1056,7 @@ void ccPucciguso::DrawPG()
             rate = ccGetCameraTransparency(pos, base->width, base->height, 7000.0f, 600.0f, near);
         }
 
-        if (activeCamPtr->type == 1) {
-            rate = 1.0f;
+        if (activeCamPtr->type == 1) { rate = 1.0f;
         }
 
         transparency = setTransparency * rate;

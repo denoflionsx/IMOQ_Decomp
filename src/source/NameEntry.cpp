@@ -869,12 +869,17 @@ void NameEntry_Control::SelName()
 
 }
 
+#line 918
 void NameEntry_Control::AllTlans()
 {
     int n;
 
     switch (m_Tlans_Act) {
     case 2:
+
+
+
+
         m_Transparency = 0;
         m_Tlans_Act = 6;
         m_Move_Lock = 1;
@@ -884,23 +889,22 @@ void NameEntry_Control::AllTlans()
         m_Move_Lock = 1;
         break;
     case 5:
-        if (m_WinAct == 0) {
-            m_Transparency = 128;
-            m_Tlans_Act = 3;
-        }
-        else {
-            m_Transparency -= m_SubTrans;
-        }
 
+
+        if (m_WinAct == 0) { m_Transparency = 128; m_Tlans_Act = 3; }
+        else { m_Transparency -= m_SubTrans;
+        }
         if (m_Transparency < 0) {
             m_Transparency = 0;
             m_Tlans_Act = 3;
         }
         break;
     case 3:
+
         m_Tlans_Act = 6;
         break;
     case 6:
+
         m_Transparency += m_SubTrans;
         if (128 < m_Transparency) {
             m_Transparency = 128;
@@ -908,16 +912,21 @@ void NameEntry_Control::AllTlans()
         }
         break;
     case 4:
+
         m_Tlans_Act = 9;
         break;
     case 9:
+
         m_Move_Lock = 0;
         m_Tlans_Act = 0;
         break;
     }
 
+
+
     switch (m_WinAct) {
     case 0:
+
         for (n = 0; n < 4; n++) {
             m_Info[n].SetAlpha(m_Transparency);
         }
@@ -925,17 +934,13 @@ void NameEntry_Control::AllTlans()
         m_Windows->SetAlpha(m_Transparency);
         return;
     case 1:
-        for (n = 0; n < 4; n++) {
-            m_Info[n].SetAlpha(m_Transparency);
-        }
 
+        for (n = 0; n < 4; n++) { m_Info[n].SetAlpha(m_Transparency); }
         m_menu->SetAlpha(m_Transparency);
         m_kanjiName->SetAlpha(m_Transparency);
         m_EnterEnd->SetAlpha(m_Transparency);
         m_KanjiInfo->SetAlpha(m_Transparency);
-        for (n = 0; n < 6; n++) {
-            m_NamePrev[n].SetAlpha(m_Transparency);
-        }
+        for (n = 0; n < 6; n++) { m_NamePrev[n].SetAlpha(m_Transparency); }
 
         if (m_List) {
             for (n = 0; n < 18; n++) {
@@ -943,48 +948,30 @@ void NameEntry_Control::AllTlans()
             }
         }
 
-        if (m_winFlg) {
-            m_winTrans += m_SubTrans >> 1;
-            if (128 < m_winTrans) {
-                m_winTrans = 128;
-                m_winFlg = 0;
-            }
-        }
-        else {
-            m_winTrans -= m_SubTrans >> 1;
-            if (m_winTrans < 0.0f) {
-                m_winTrans = 0;
-                m_winFlg = 1;
-            }
-        }
 
-        if (m_Transparency < 128) {
-            m_WinWaku->SetAlpha(m_Transparency);
-            m_winTrans = 128;
+        if (m_winFlg) { m_winTrans += m_SubTrans >> 1; if (128 < m_winTrans) { m_winTrans = 128; m_winFlg = 0; } }
+        else { m_winTrans -= m_SubTrans >> 1; if (m_winTrans < 0.0f) { m_winTrans = 0; m_winFlg = 1;
+            } }
+        if (m_Transparency < 128) { m_WinWaku->SetAlpha(m_Transparency); m_winTrans = 128; }
+        else { m_WinWaku->SetAlpha(m_winTrans);
         }
-        else {
-            m_WinWaku->SetAlpha(m_winTrans);
-        }
-
         m_Windows->SetAlpha(m_Transparency);
         return;
     case 2:
+
         m_menu->SetAlpha(m_Transparency);
         m_kanjiName->SetAlpha(m_Transparency);
         m_EnterEnd->SetAlpha(m_Transparency);
-        for (n = 0; n < 4; n++) {
-            m_Info[n].SetAlpha(m_Transparency);
-        }
+        for (n = 0; n < 4; n++) { m_Info[n].SetAlpha(m_Transparency); }
 
         if (m_List) {
-            for (n = 0; n < 18; n++) {
-                m_List[n].SetAlpha(m_Transparency);
-            }
+            for (n = 0; n < 18; n++) { m_List[n].SetAlpha(m_Transparency); }
         }
-
         m_Windows->SetAlpha(m_Transparency);
         return;
     case 3:
+
+
         m_menu->SetAlpha(m_Transparency);
         m_kanjiName->SetAlpha(m_Transparency);
         m_EnterEnd->SetAlpha(m_Transparency);
@@ -993,19 +980,16 @@ void NameEntry_Control::AllTlans()
             m_NameInfo[n].SetAlpha(m_Transparency);
         }
 
-        for (n = 0; n < 2; n++) {
-            m_RealName[n].SetAlpha(m_Transparency);
-        }
+        for (n = 0; n < 2; n++) { m_RealName[n].SetAlpha(m_Transparency); }
 
         if (m_List) {
-            for (n = 0; n < 18; n++) {
-                m_List[n].SetAlpha(m_Transparency);
-            }
+            for (n = 0; n < 18; n++) { m_List[n].SetAlpha(m_Transparency); }
         }
-
         m_Windows->SetAlpha(m_Transparency);
         return;
     }
+
+
 }
 
 #line 1042
@@ -1201,13 +1185,8 @@ void NameEntry_Control::KanjiDraw()
         "Default        One Back        #GEnter#W",
     };
 
-    pointX = 0;
-    pointY = 0;
-    NameFlg = 0;
-    MenuFlg = 0;
-    EntEndFlg = 0;
-    MsgFlg = 0;
-    AffName = 0;
+    pointX = 0; pointY = 0;
+    NameFlg = 0; MenuFlg = 0; EntEndFlg = 0; MsgFlg = 0; AffName = 0;
     switch (m_MainAct) {
     case 12:
     case 14:
@@ -1221,9 +1200,7 @@ void NameEntry_Control::KanjiDraw()
 
     switch (DmyMain) {
     case 3:
-        NameFlg = 1;
-        EntEndFlg = 1;
-        MsgFlg = 1;
+        NameFlg = 1; EntEndFlg = 1; MsgFlg = 1;
         if (ReserveACT == -1) {
             for (n = 0; n < 18; n++) {
                 pointX = n / 6;
@@ -1234,13 +1211,11 @@ void NameEntry_Control::KanjiDraw()
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
-                    strcpy(TempList, HiraBlock[n]);
-                }
+                    strcpy(TempList, HiraBlock[n]); }
 
                 m_List[n].Disp(TempList);
                 pointY++;
-                if (pointY > 5) {
-                    pointY = 0;
+                if (pointY > 5) { pointY = 0;
                 }
             }
         }
@@ -1254,21 +1229,17 @@ void NameEntry_Control::KanjiDraw()
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
-                    strcpy(TempList, HiraBlock[n]);
-                }
+                    strcpy(TempList, HiraBlock[n]); }
 
                 m_DamyList[n].Disp(TempList);
                 pointY++;
-                if (pointY > 5) {
-                    pointY = 0;
+                if (pointY > 5) { pointY = 0;
                 }
             }
         }
         break;
     case 5:
-        NameFlg = 1;
-        EntEndFlg = 1;
-        MsgFlg = 1;
+        NameFlg = 1; EntEndFlg = 1; MsgFlg = 1;
         if (ReserveACT == -1) {
             for (n = 0; n < 18; n++) {
                 pointX = n / 6;
@@ -1279,13 +1250,11 @@ void NameEntry_Control::KanjiDraw()
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
-                    strcpy(TempList, KanaBlock[n]);
-                }
+                    strcpy(TempList, KanaBlock[n]); }
 
                 m_List[n].Disp(TempList);
                 pointY++;
-                if (pointY > 5) {
-                    pointY = 0;
+                if (pointY > 5) { pointY = 0;
                 }
             }
         }
@@ -1299,21 +1268,17 @@ void NameEntry_Control::KanjiDraw()
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
-                    strcpy(TempList, KanaBlock[n]);
-                }
+                    strcpy(TempList, KanaBlock[n]); }
 
                 m_DamyList[n].Disp(TempList);
                 pointY++;
-                if (pointY > 5) {
-                    pointY = 0;
+                if (pointY > 5) { pointY = 0;
                 }
             }
         }
         break;
     case 7:
-        NameFlg = 1;
-        EntEndFlg = 1;
-        MsgFlg = 1;
+        NameFlg = 1; EntEndFlg = 1; MsgFlg = 1;
         mlist = ReserveACT == -1 ? m_List : m_DamyList;
 
         for (n = 0; n < 18; n++) {
@@ -1330,15 +1295,11 @@ void NameEntry_Control::KanjiDraw()
 
             mlist[n].Disp(TempList);
             pointX++;
-            if (pointX > 2) {
-                pointX = 0;
-            }
+            if (pointX > 2) { pointX = 0; }
         }
         break;
     case 9:
-        NameFlg = 1;
-        EntEndFlg = 1;
-        MsgFlg = 1;
+        NameFlg = 1; EntEndFlg = 1; MsgFlg = 1;
         if (ReserveACT == -1) {
             for (n = 0; n < 15; n++) {
                 m_List[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * (n / 3));
@@ -1348,13 +1309,11 @@ void NameEntry_Control::KanjiDraw()
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * (n / 3) - 10;
                 }
                 else {
-                    strcpy(TempList, KigouBlock[n]);
-                }
+                    strcpy(TempList, KigouBlock[n]); }
 
                 m_List[n].Disp(TempList);
                 pointX++;
-                if (pointX > 2) {
-                    pointX = 0;
+                if (pointX > 2) { pointX = 0;
                 }
             }
         }
@@ -1367,22 +1326,18 @@ void NameEntry_Control::KanjiDraw()
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * (n / 3) - 10;
                 }
                 else {
-                    strcpy(TempList, KigouBlock[n]);
-                }
+                    strcpy(TempList, KigouBlock[n]); }
 
                 m_DamyList[n].Disp(TempList);
                 pointX++;
-                if (pointX > 2) {
-                    pointX = 0;
+                if (pointX > 2) { pointX = 0;
                 }
             }
         }
         break;
     case 11:
         if (m_KanjiFlg == 0) {
-            NameFlg = 1;
-            EntEndFlg = 1;
-            MsgFlg = 1;
+            NameFlg = 1; EntEndFlg = 1; MsgFlg = 1;
             if (ReserveACT == -1) {
                 for (n = 0; n < 10; n++) {
                     pointX = n / 5;
@@ -1393,13 +1348,11 @@ void NameEntry_Control::KanjiDraw()
                         m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                     }
                     else {
-                        strcpy(TempList, KanjiBlock[n]);
-                    }
+                        strcpy(TempList, KanjiBlock[n]); }
 
                     m_List[n].Disp(TempList);
                     pointY++;
-                    if (pointY > 4) {
-                        pointY = 0;
+                    if (pointY > 4) { pointY = 0;
                     }
                 }
             }
@@ -1413,13 +1366,11 @@ void NameEntry_Control::KanjiDraw()
                         m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                     }
                     else {
-                        strcpy(TempList, KanjiBlock[n]);
-                    }
+                        strcpy(TempList, KanjiBlock[n]); }
 
                     m_DamyList[n].Disp(TempList);
                     pointY++;
-                    if (pointY > 4) {
-                        pointY = 0;
+                    if (pointY > 4) { pointY = 0;
                     }
                 }
             }
@@ -1428,9 +1379,7 @@ void NameEntry_Control::KanjiDraw()
             m_KanjiInfo->Disp(STR_WARNING);
         }
         else {
-            NameFlg = 1;
-            EntEndFlg = 0;
-            MsgFlg = 1;
+            NameFlg = 1; EntEndFlg = 0; MsgFlg = 1;
             for (n = 0; n < 6; n++) {
                 if (m_MaxLine <= n + m_BreakNum) {
                     break;
@@ -1444,8 +1393,7 @@ void NameEntry_Control::KanjiDraw()
                         m_DispCurPos.Y = m_ListPos.Y + m_hi * n - 10;
                     }
                     else {
-                        strcpy(TempList, KanjiCodeBlock[n + m_BreakNum]);
-                    }
+                        strcpy(TempList, KanjiCodeBlock[n + m_BreakNum]); }
 
                     m_KanjiList[n].Disp(TempList);
                 }
@@ -2074,14 +2022,10 @@ void NameEntry_Control::CutInBlock(char* cblk, int point)
 #line 2276
 
 NameEntry_Control::NameEntry_Control()
-{
-    Init();
-}
+{ Init(); }
 
 NameEntry_Control::~NameEntry_Control()
-{
-    Delete();
-}
+{ Delete(); }
 
 #line 2291
 void NameEntry_Control::Init()

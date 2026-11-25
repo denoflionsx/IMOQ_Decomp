@@ -110,6 +110,7 @@ void initHitCheck1()
     ccModelHitTail = 0;
 }
 
+#line 149
 float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, float* pn)
 {
     sceVu0FVECTOR lv;
@@ -120,44 +121,88 @@ float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, floa
     float de;
     float pd;
 
+
+
+
+
+
+
+
+
+
+
+
+
     sceVu0SubVector(lv, le, ls);
     sceVu0Normalize(lv, lv);
+
+
     pd = -1.0f * sceVu0InnerProduct(pn, pv1);
+
+
+
+
     ds = pd + sceVu0InnerProduct(pn, ls);
     de = pd + sceVu0InnerProduct(pn, le);
-    if (ds < 0.0f) {
+
+
+
+    if (ds < 0.0f) { goto fail; } if (!(ds < 0.0f || de <= 0.0f)) {
         goto fail;
     }
-
-    if (!(ds < 0.0f || de <= 0.0f)) {
-        goto fail;
-    }
-
     de = sceVu0InnerProduct(pn, lv);
+
+
     if (0.0f == de) {
         goto fail;
     }
 
+
+
+
     sceVu0SubVector(tv, pv2, pv1);
+
+
     sceVu0OuterProduct(op, tv, lv);
+
+
     sceVu0SubVector(rv, ls, pv1);
     sceVu0Normalize(rv, rv);
+
+
+
     if (sceVu0InnerProduct(op, rv) < -0.001f) {
         goto fail;
     }
+
 
     sceVu0SubVector(tv, pv3, pv2);
+
+
     sceVu0OuterProduct(op, tv, lv);
+
+
     sceVu0SubVector(rv, ls, pv2);
     sceVu0Normalize(rv, rv);
+
+
+
     if (sceVu0InnerProduct(op, rv) < -0.001f) {
         goto fail;
     }
 
+
     sceVu0SubVector(tv, pv1, pv3);
+
+
     sceVu0OuterProduct(op, tv, lv);
+
+
     sceVu0SubVector(rv, ls, pv3);
     sceVu0Normalize(rv, rv);
+
+
+
     if (sceVu0InnerProduct(op, rv) < -0.001f) {
         goto fail;
     }
@@ -165,10 +210,32 @@ float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, floa
     sceVu0ScaleVector(tv, lv, -1.0f * ds);
     sceVu0DivVector(tv, tv, de);
     de = sqrtf(sceVu0InnerProduct(tv, tv));
+
+
     sceVu0AddVector(le, ls, tv);
     le[3] = 1.0f;
+
+
+
+
+
+
+
+
+
+
     return de;
 fail:
+
+
+
+
+
+
+
+
+
+
     return -1.0f;
 }
 
@@ -739,11 +806,7 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
 
                         ds = poly->d + sceVu0InnerProduct(poly->nv, line->sp);
                         de = poly->d + sceVu0InnerProduct(poly->nv, line->ep);
-                        if (ds < 0.0f) {
-                            continue;
-                        }
-
-                        if (!(ds < 0.0f || de <= 0.0f)) {
+                        if (ds < 0.0f) { continue; } if (!(ds < 0.0f || de <= 0.0f)) {
                             continue;
                         }
 
@@ -770,9 +833,7 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
                             continue;
                         }
 
-                        if (hitResultNum >= 32) {
-                            hr = &hitResult[31];
-                        }
+                        if (hitResultNum >= 32) { hr = &hitResult[31]; }
                         else {
                             hr = &hitResult[hitResultNum];
                         }
@@ -796,9 +857,7 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
                         sceVu0CopyVector(hr->face.nv, poly->nv);
                         if (dist < distMin) {
                             distMin = dist;
-                            if (hitResultNum >= 32) {
-                                hitResultPtr = 31;
-                            }
+                            if (hitResultNum >= 32) { hitResultPtr = 31; }
                             else {
                                 hitResultPtr = hitResultNum;
                             }
@@ -911,8 +970,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
 
                         step = 2;
                         if (0.0f != poly->dv1[0] || 0.0f != poly->dv1[1] || 0.0f != poly->dv1[2]) {
-                            de = sceVu0InnerProduct(poly->dv1, q->cp);
-                            t = de - sceVu0InnerProduct(poly->vp1, poly->dv1);
+                            de = sceVu0InnerProduct(poly->dv1, q->cp); t = de - sceVu0InnerProduct(poly->vp1, poly->dv1);
                             if (t >= 0.0f && t <= poly->dvs[0]) {
                                 sceVu0ScaleVector(sp->hp, poly->dv1, t);
                                 sceVu0AddVector(sp->hp, sp->hp, poly->vp1);
@@ -927,8 +985,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                         }
 
                         if (0.0f != poly->dv2[0] || 0.0f != poly->dv2[1] || 0.0f != poly->dv2[2]) {
-                            de = sceVu0InnerProduct(poly->dv2, q->cp);
-                            t = de - sceVu0InnerProduct(poly->vp2, poly->dv2);
+                            de = sceVu0InnerProduct(poly->dv2, q->cp); t = de - sceVu0InnerProduct(poly->vp2, poly->dv2);
                             if (t >= 0.0f && t <= poly->dvs[1]) {
                                 sceVu0ScaleVector(sp->rv, poly->dv2, t);
                                 sceVu0AddVector(sp->rv, sp->rv, poly->vp2);
@@ -947,8 +1004,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                         }
 
                         if (0.0f != poly->dv3[0] || 0.0f != poly->dv3[1] || 0.0f != poly->dv3[2]) {
-                            de = sceVu0InnerProduct(poly->dv3, q->cp);
-                            t = de - sceVu0InnerProduct(poly->vp3, poly->dv3);
+                            de = sceVu0InnerProduct(poly->dv3, q->cp); t = de - sceVu0InnerProduct(poly->vp3, poly->dv3);
                             if (t >= 0.0f && t <= poly->dvs[2]) {
                                 sceVu0ScaleVector(sp->rv, poly->dv3, t);
                                 sceVu0AddVector(sp->rv, sp->rv, poly->vp3);
@@ -957,9 +1013,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                                 de = sceVu0InnerProduct(sp->tv, sp->tv);
                                 if (de <= q->r2) {
                                     de = sqrtf(de);
-                                    if (evFlag && !(de <= dist)) {
-                                        goto hit;
-                                    }
+                                    if (evFlag && !(de <= dist)) { goto hit; }
 
                                     sceVu0CopyVector(sp->hp, sp->rv);
                                     dist = de;
@@ -992,9 +1046,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
 
                             sceVu0SubVector(sp->tv, poly->vp3, q->cp);
                             de = sceVu0InnerProduct(sp->tv, sp->tv);
-                            if (de > q->r2 && !evFlag) {
-                                continue;
-                            }
+                            if (de > q->r2 && !evFlag) { continue; }
 
                             de = sqrtf(de);
                             if (!evFlag || de <= dist) {
@@ -1004,9 +1056,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                             }
                         }
                     hit:
-                        if (hitResultNum >= 32) {
-                            hr = &hitResult[31];
-                        }
+                        if (hitResultNum >= 32) { hr = &hitResult[31]; }
                         else {
                             hr = &hitResult[hitResultNum];
                         }
@@ -1028,9 +1078,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                         sceVu0CopyVector(hr->face.nv, poly->nv);
                         if (dist < distMin) {
                             distMin = dist;
-                            if (hitResultNum >= 32) {
-                                hitResultPtr = 31;
-                            }
+                            if (hitResultNum >= 32) { hitResultPtr = 31; }
                             else {
                                 hitResultPtr = hitResultNum;
                             }
@@ -1121,17 +1169,14 @@ int ccHitResultGrouping()
 
     result = 0;
     sp = (SP*)ccSpadAlloc(sizeof(SP));
-    hitNum = hitResultNum;
-    if (hitNum) {
+    hitNum = hitResultNum; if (hitNum) {
         if (hitNum == 1) {
             hitResult[0].temp = 0;
             result = 1;
         }
         else {
             hitNum = hitNum < 32 ? hitNum : 32;
-            for (i = 0; i < hitNum; i++) {
-                hitResult[i].temp = -1;
-            }
+            for (i = 0; i < hitNum; i++) { hitResult[i].temp = -1; }
 
             for (i = 0; i < hitNum - 1; i++) {
                 if (hitResult[i].temp == -1) {
@@ -1141,16 +1186,12 @@ int ccHitResultGrouping()
                         if (hitResult[j].temp == -1) {
                             sceVu0SubVector(tp, hitResult[i].face.nv, hitResult[j].face.nv);
                             f = tp[3] = sceVu0InnerProduct(tp, tp);
-                            if (f < 0.000001f) {
-                                hitResult[j].temp = i;
+                            if (f < 0.000001f) { hitResult[j].temp = i;
                             }
-                        }
-                    }
-                }
-            }
+                        } }
+                } }
 
-            if (hitResult[hitNum - 1].temp == -1) {
-                hitResult[hitNum - 1].temp = hitNum - 1;
+            if (hitResult[hitNum - 1].temp == -1) { hitResult[hitNum - 1].temp = hitNum - 1;
             }
 
             for (i = 0; i < hitNum - 1; i++) {
@@ -1166,8 +1207,7 @@ int ccHitResultGrouping()
                             }
                         }
                     }
-                }
-            }
+                } }
         }
     }
 

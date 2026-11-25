@@ -235,9 +235,7 @@ ccBossKyvia02::ccBossKyvia02(int kLv)
     SlaveCore = slv;
     CORE_THIS = SlaveCore;
     for (i = 0; i < 1; i++) {
-        if (bossCam) {
-            slv->DammyBossCam = bossCam;
-        }
+        if (bossCam) { slv->DammyBossCam = bossCam; }
 
         slv->CoreInit(kLv);
         slv->SetMaster(this, i);
@@ -251,9 +249,7 @@ ccBossKyvia02::ccBossKyvia02(int kLv)
     QuakeVector[0] = 10.0f;
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
-    for (n = 0; n < 4; n++) {
-        DmgGp[n] = 0;
-    }
+    for (n = 0; n < 4; n++) { DmgGp[n] = 0; }
 }
 
 #line 460
@@ -334,8 +330,7 @@ void ccBossKyvia02::Action()
             break;
         }
 
-        if (DmgAnmFlg) {
-            bossCam->QuakeCam(QuakeVector);
+        if (DmgAnmFlg) { bossCam->QuakeCam(QuakeVector);
         }
 
         SpdDown(0.0f, 5.0f);
@@ -357,12 +352,9 @@ void ccBossKyvia02::Action()
 
         affectColorCnt = -10;
         if (anmStatus) {
-            affectColorFix = 0;
-            affectColor = 0;
-            affectColorRate = 0;
+            affectColorFix = 0; affectColor = 0; affectColorRate = 0;
             ChangeAction(0, 0, 4);
-            if (SlaveCore->kDmgFlg == 4) {
-                SlaveCore->kDmgFlg = 0;
+            if (SlaveCore->kDmgFlg == 4) { SlaveCore->kDmgFlg = 0;
             }
         }
 
@@ -412,20 +404,16 @@ void ccBossKyvia02::Action()
             break;
         case 1:
             if (actCount++ == 60) {
-                if (DmgGp[0]) {
-                    DmgGp[0]->ParticleKill();
+                if (DmgGp[0]) { DmgGp[0]->ParticleKill();
                 }
 
-                if (DmgGp[1]) {
-                    DmgGp[1]->ParticleKill();
+                if (DmgGp[1]) { DmgGp[1]->ParticleKill();
                 }
 
-                if (DmgGp[2]) {
-                    DmgGp[2]->ParticleKill();
+                if (DmgGp[2]) { DmgGp[2]->ParticleKill();
                 }
 
-                if (DmgGp[3]) {
-                    DmgGp[3]->ParticleKill();
+                if (DmgGp[3]) { DmgGp[3]->ParticleKill();
                 }
             }
 
@@ -455,8 +443,7 @@ void ccBossKyvia02::Action()
             }
             break;
         case 2:
-            if (DeadGp) {
-                DeadGp->ParticleKill();
+            if (DeadGp) { DeadGp->ParticleKill();
             }
 
             DeadGp = 0;
@@ -562,41 +549,53 @@ void ccBossKyvia02::DeadKyviaCam()
 
 }
 
+#line 823
 void ccBossKyvia02::Main()
-{
-    ccChar* ch;
-    int i;
-
+{ ccChar* ch; int i;
     if (!exit) {
+
+
         CalcReal(0);
+
+
         CalcTargetInfo();
+
+
         ccTransPosW2P(centerPosP, centerPos);
         centerDist = ccGetDist(posP, centerPosP);
         centerDirc = ccGetDirc(posP, centerPosP);
+
+
         if (lockPlayer) {
+
+
+
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
-                    ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
-                }
+                    ch->EntryAffect(this, 5, 0x7FFF, 0, 0); }
             }
+
+
+
+
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
                 ccMenu->SetMenuForbid(1);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
-
-                bReserveForbidMenu = 0;
-                bReserveForbidChatExcept = 0;
+                bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
             }
+
         }
+
         else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
             ccMenu->forbid = 0;
             ccMenu->forbidChatExcept = 0;
-            bReserveForbidMenu = 0;
-            bReserveForbidChatExcept = 0;
+            bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
         }
+
 
         if (stop) {
             stopCount++;
@@ -604,37 +603,37 @@ void ccBossKyvia02::Main()
                 stopCount = 0;
                 stop = 0;
             }
-
             moveSpd = 0.0f;
-        }
-        else {
+        } else {
             stopCount = 0;
         }
 
+
         Think();
+
         Action();
+
+
         Move();
+
+
         if (bossCam && bossCamSW) {
             bossCam->CamMain();
         }
 
-        if (stageSW) {
-            DrawStageEffect();
-        }
-
-        if (drawSW) {
+        if (stageSW) { DrawStageEffect();
+        } if (drawSW) {
             PreDrawAnm();
             Draw();
+
             DrawAfterImages();
         }
 
-        if (effSW) {
-            DrawBossEffect();
+        if (effSW) { DrawBossEffect();
         }
 
         Slave();
-    }
-}
+    } }
 
 #line 964
 void ccBossKyvia02::Think()
@@ -850,7 +849,7 @@ void ccBossKyvia02::SwitchDeadCheck()
 
 
 }
-#line 1168
+#line 1182
 
 // Core down: disc to the next stage, then a new core
 void ccBossKyvia02::CheckDiscMove()
@@ -860,31 +859,32 @@ void ccBossKyvia02::CheckDiscMove()
 
     coord->GetWorldPos(tempDiscPos);
     sceVu0AddVector(DiscPos, tempDiscPos, pos);
+
     if (StFlg == 1) {
         flg = ((EVENTAREAB8*)worldman->eventmap)->IsMove();
         if (!flg) {
+
             if (WaitDiscCount == 0) {
                 bossBlur->Enable();
                 bossBlur->SetScale(1.05f);
                 bossBlur->SetAbgr(ExARGB);
+
                 QuakeVector[0] = 20.0f;
                 QuakeVector[1] = 20.0f;
                 QuakeVector[2] = 20.0f;
                 ccSeOn3DNote(0x38, DiscPos, 60);
+
+
                 bossCam->SetMode(6, 0.0f, 0, 0);
                 bossCam->SetInitLockFlag(1);
                 DiscExFlg = 1;
             }
-
             WaitDiscCount++;
+
             if (WaitDiscCount < 21) {
-                if (bossCam) {
-                    bossCam->QuakeCam(QuakeVector);
-                }
-
-                bossBlur->SetScale(1.03f);
+                if (bossCam) { bossCam->QuakeCam(QuakeVector);
+                } bossBlur->SetScale(1.03f);
             }
-
             if (WaitDiscCount == 21) {
                 bossBlur->SetAbgr(DefaultARGB);
             }
@@ -898,87 +898,107 @@ void ccBossKyvia02::CheckDiscMove()
                 WaitDiscCount = 0;
                 EntrySlave(0, 1);
                 bossBlur->SetScale(1.0f);
+
                 MaxHP = SlaveCore->maxHP;
                 SwitchHp = MaxHP / 7;
             }
-        }
-        else {
-            sceVu0FMATRIX offMat;
-            sceVu0FVECTOR offSet;
-            sceVu0FVECTOR offSet2;
-            sceVu0FVECTOR offPos;
-            float rotZZ;
 
+        }
+        else { sceVu0FMATRIX offMat;
+            sceVu0FVECTOR offSet; sceVu0FVECTOR offSet2;
+            sceVu0FVECTOR offPos; float rotZZ;
             if (DiscExFlg) {
                 bossCam->SetMode(5, 0.0f, 0, 0);
                 DiscExFlg = 0;
             }
 
+
+
+
             sceVu0CopyVector(offPos, DiscPos);
+
+
+
             ClearVector(offSet);
             ClearVector(offSet2);
             sceVu0UnitMatrix(offMat);
+
             offSet[1] = 1500.0f;
             offSet[2] = 500.0f;
             offSet2[2] = 150.0f;
+
             rotZZ = ccGetDirc(offPos, pos);
+
+
             sceVu0RotMatrixZ(offMat, offMat, rotZZ);
             sceVu0ApplyMatrix(offSet, offMat, offSet);
             sceVu0AddVector(offSet, offSet, offPos);
             sceVu0AddVector(offSet2, offSet2, offPos);
+
             bossCam->SetFreeCamPosView(offSet, offSet2);
+
             if (actNum == 0) {
                 unsigned int nowFrame;
-
                 nowFrame = anm->GetAnmFrameNow();
-                if (nowFrame == 20 || nowFrame == 60) {
-                    ccSeOn3D(0xE8, DiscPos);
+                if (nowFrame == 20 || nowFrame == 60) { ccSeOn3D(0xE8, DiscPos);
                 }
-            }
-        }
+            } }
     }
+
+
     else if (SlaveCore->DeadFlg) {
+
         if (DiscLV < DiscMaxLV) {
             WaitDiscCount++;
             switch (WaitDiscCount) {
             case 1:
+
                 QuakeVector[0] = 20.0f;
                 QuakeVector[1] = 20.0f;
                 QuakeVector[2] = 20.0f;
+
                 bossBlur->SetAbgr(ExARGB);
                 LockPlayer(0);
                 break;
-            case 20: {
-                sceVu0FMATRIX offMat;
-                sceVu0FVECTOR offSet;
-                sceVu0FVECTOR offSet2;
-                sceVu0FVECTOR offPos;
-                float rotZZ;
-
+            case 20: { sceVu0FMATRIX offMat; sceVu0FVECTOR offSet; sceVu0FVECTOR offSet2;
+                sceVu0FVECTOR offPos; float rotZZ;
                 if (DiscExFlg) {
                     bossCam->SetMode(5, 0.0f, 0, 0);
                     DiscExFlg = 0;
                 }
 
+
+
+
                 sceVu0CopyVector(offPos, DiscPos);
+
+
+
                 ClearVector(offSet);
                 ClearVector(offSet2);
                 sceVu0UnitMatrix(offMat);
+
                 offSet[1] = 1500.0f;
                 offSet[2] = 500.0f;
                 offSet2[2] = 150.0f;
+
                 rotZZ = ccGetDirc(offPos, pos);
+
+
                 sceVu0RotMatrixZ(offMat, offMat, rotZZ);
                 sceVu0ApplyMatrix(offSet, offMat, offSet);
                 sceVu0AddVector(offSet, offSet, offPos);
                 sceVu0AddVector(offSet2, offSet2, offPos);
+
                 bossCam->SetFreeCamPosView(offSet, offSet2);
                 break;
             }
             case 40:
+
                 bossBlur->SetAbgr(0x50808080);
                 break;
             case 60:
+
                 UnlockPlayer();
                 StFlg = 1;
                 DiscLV++;
@@ -986,25 +1006,31 @@ void ccBossKyvia02::CheckDiscMove()
                 ((EVENTAREAB8*)worldman->eventmap)->Move();
                 bossBlur->SetAbgr(DefaultARGB);
                 ccSeOn3DNote(0x38, DiscPos, 60);
+
+
                 AtkPatMode = 1;
+
                 break;
             default:
                 if (WaitDiscCount > 40) {
-                    if (bossCam) {
-                        bossCam->QuakeCam(QuakeVector);
-                    }
-
-                    if (WaitDiscCount % 6 == 0) {
-                        ccSeOn3DNote(0x38, DiscPos, 60);
+                    if (bossCam) { bossCam->QuakeCam(QuakeVector); }
+                    if (WaitDiscCount % 6 == 0) { ccSeOn3DNote(0x38, DiscPos, 60);
                     }
                 }
                 break;
             }
         }
+
+
         else if (LiveFlg) {
             LiveFlg = 0;
         }
     }
+
+
+
+
+
 }
 
 #line 1365
@@ -1141,14 +1167,11 @@ void ccBossKyvia02::HandAtk()
         }
         break;
     case 1:
-        if (SlaveCore->CoreState == 6) {
-            actProccess++;
+        if (SlaveCore->CoreState == 6) { actProccess++;
         }
         break;
     case 2:
-        if (DiscLV != DiscMaxLV) {
-            bossCam->SetMode(3, 4500.0f, 0, 0);
-        }
+        if (DiscLV != DiscMaxLV) { bossCam->SetMode(3, 4500.0f, 0, 0); }
         else {
             bossCam->SetMode(3, 3500.0f, 0, 0);
         }
@@ -1156,11 +1179,7 @@ void ccBossKyvia02::HandAtk()
         actProccess++;
         break;
     case 3:
-        if (bossCam) {
-            if (!bossCam->ResetFlg) {
-                actProccess++;
-            }
-        }
+        if (bossCam) { if (!bossCam->ResetFlg) { actProccess++; } }
         else {
             actProccess++;
         }
@@ -1177,12 +1196,10 @@ void ccBossKyvia02::HandAtk()
         tesDIRC[0] = 0.0f;
         tesDIRC[1] = 0.0f;
         tesDIRC[2] -= 3.1415927f;
-        if (tesDIRC[2] > 3.1415927f) {
-            tesDIRC[2] -= 6.2831855f;
+        if (tesDIRC[2] > 3.1415927f) { tesDIRC[2] -= 6.2831855f;
         }
 
-        if (tesDIRC[2] < -3.1415927f) {
-            tesDIRC[2] += 6.2831855f;
+        if (tesDIRC[2] < -3.1415927f) { tesDIRC[2] += 6.2831855f;
         }
 
         sceVu0AddVector(tesPOS, tesPOS, tmpPOS);
@@ -1199,8 +1216,7 @@ void ccBossKyvia02::HandAtk()
         ccSeOn3DNote(0x28, pos, 60);
         break;
     case 5:
-        if (AFcou == AFtiming) {
-            EntryAfterImageAnm(anmw, tesPOS, tesDIRC, &t);
+        if (AFcou == AFtiming) { EntryAfterImageAnm(anmw, tesPOS, tesDIRC, &t);
         }
 
         if (DiscLV != DiscMaxLV) {
@@ -1214,12 +1230,10 @@ void ccBossKyvia02::HandAtk()
             QuakeVector[2] = 40.0f;
         }
 
-        if (anmw->frameNow == 20) {
-            ccSeOn3DNote(0xCE, SndPOS_R, 0x44);
+        if (anmw->frameNow == 20) { ccSeOn3DNote(0xCE, SndPOS_R, 0x44);
         }
 
-        if (anmw->frameNow == 12) {
-            ccSeOn3DNote(0xCE, SndPOS_L, 0x44);
+        if (anmw->frameNow == 12) { ccSeOn3DNote(0xCE, SndPOS_L, 0x44);
         }
 
         view = anmw->AnimateForward();
@@ -1235,13 +1249,11 @@ void ccBossKyvia02::HandAtk()
             ccSeOn3DNote(0x38, DiscPos, 0x48);
         }
 
-        if (bossCam) {
-            bossCam->QuakeCam(QuakeVector);
+        if (bossCam) { bossCam->QuakeCam(QuakeVector);
         }
 
         if (view) {
-            if (bossCam) {
-                bossCam->SetMode(4, 0.0f, 0, 0);
+            if (bossCam) { bossCam->SetMode(4, 0.0f, 0, 0);
             }
 
             SlaveCore->SetCoreState(7);
@@ -1334,9 +1346,7 @@ void ccBossKyvia02::LightAtk()
         switch (3 - charNum) {
         case 1:
             Rnd = ccRand() % 2;
-            if (Rnd) {
-                sceVu0CopyVector(LChar[2], LChar[0]);
-            }
+            if (Rnd) { sceVu0CopyVector(LChar[2], LChar[0]); }
             else {
                 sceVu0CopyVector(LChar[2], LChar[1]);
             }
@@ -1393,14 +1403,12 @@ void ccBossKyvia02::LightAtk()
         }
         break;
     case 5:
-        if (actCount++ < 10) {
-            bossCam->QuakeCam(QuakeVector);
+        if (actCount++ < 10) { bossCam->QuakeCam(QuakeVector);
         }
 
         if (Btime > 1.0f) {
             timeMode++;
-            if (timeMode == 3) {
-                AddTime = 2.0f * AddTime;
+            if (timeMode == 3) { AddTime = 2.0f * AddTime;
             }
 
             Btime = 0.0f;
@@ -1444,13 +1452,9 @@ void ccBossKyvia02::LightAtk()
             QuakeVector[1] = 50.0f;
             QuakeVector[2] = 100.0f;
             for (i = 0; i < 3; i++) {
-                if (Bgp[i]) {
-                    Bgp[i]->ParticleKill();
-                }
+                if (Bgp[i]) { Bgp[i]->ParticleKill(); }
 
-                if (Bgp2[i]) {
-                    Bgp2[i]->ParticleKill();
-                }
+                if (Bgp2[i]) { Bgp2[i]->ParticleKill(); }
 
                 ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && ch->HP > 0) {
@@ -1482,8 +1486,7 @@ void ccBossKyvia02::LightAtk()
         break;
     case 7:
         bossCam->QuakeCam(QuakeVector);
-        if (actCount++ == 30) {
-            actProccess++;
+        if (actCount++ == 30) { actProccess++;
         }
         break;
     case 8:
@@ -1516,8 +1519,7 @@ void ccBossKyvia02::MegidFlame()
     case 1:
         if (SlaveCore->CoreState == 6) {
             actProccess++;
-            if (bossCam) {
-                bossCam->SetMode(3, 2500.0f, 0, 0);
+            if (bossCam) { bossCam->SetMode(3, 2500.0f, 0, 0);
             }
 
             bossBlur->Enable();
@@ -1567,8 +1569,7 @@ void ccBossKyvia02::MegidFlame()
         actCount = 0;
         break;
     case 6:
-        if (actCount == 5) {
-            ccSeOn3DNote(0x39, DiscPos, 60);
+        if (actCount == 5) { ccSeOn3DNote(0x39, DiscPos, 60);
         }
 
         if (actCount == 20) {
@@ -1595,11 +1596,7 @@ void ccBossKyvia02::MegidFlame()
         break;
     case 7:
         SlaveCore->SetCoreState(7);
-        if (bossCam) {
-            bossCam->SetMode(4, 0.0f, 0, 0);
-        }
-
-        actProccess++;
+        if (bossCam) { bossCam->SetMode(4, 0.0f, 0, 0); } actProccess++;
         break;
     case 8:
         if (bossCam) {
@@ -1716,9 +1713,7 @@ void ccBossKyvia02::ThunderboltAtk()
             }
             else {
                 actProccess = 2;
-                if (DiscLV != DiscMaxLV) {
-                    bossCam->SetMode(3, 4000.0f, 0, 0);
-                }
+                if (DiscLV != DiscMaxLV) { bossCam->SetMode(3, 4000.0f, 0, 0); }
                 else {
                     bossCam->SetMode(3, 3000.0f, 0, 0);
                 }
@@ -1787,9 +1782,7 @@ void ccBossKyvia02::ThunderboltAtk()
                         MissileSmokeGenerator[17].pGenRate = 20.0f;
                         Gp = new ccParticleGenerator(&MissileSmokeGenerator[17], &MissileSmokeForceField[9], 0, 0, 0);
                         sceVu0CopyVector(Gp->pos, boltpos);
-                        if (Gp) {
-                            Gp->distSW = 0;
-                        }
+                        if (Gp) { Gp->distSW = 0; }
 
                         startParticleGenerator(Gp);
                     }
@@ -1840,27 +1833,21 @@ void ccBossKyvia02::ThunderboltAtk()
         }
 
         bossCam->QuakeCam(QuakeVector);
-        if (actCount++ == ThunderTime) {
-            actProccess = 4;
-            actCount = 0;
+        if (actCount++ == ThunderTime) { actProccess = 4; actCount = 0;
         }
         break;
     case 4:
-        if (actCount++ == 30) {
-            actProccess = 7;
-            actCount = 0;
+        if (actCount++ == 30) { actProccess = 7; actCount = 0;
         }
         break;
     case 7:
         SlaveCore->SetCoreState(7);
         if (ThunderType == 2) {
-            if (bossCam) {
-                bossCam->SetMode(6, 0.0f, 0, 0);
+            if (bossCam) { bossCam->SetMode(6, 0.0f, 0, 0);
             }
         }
         else {
-            if (bossCam) {
-                bossCam->SetMode(4, 0.0f, 0, 0);
+            if (bossCam) { bossCam->SetMode(4, 0.0f, 0, 0);
             }
         }
 
@@ -1886,151 +1873,47 @@ void ccBossKyvia02::ThunderboltAtk()
     }
 }
 
+#line 2447
 // Per-type strike schedule; the last lands at ThunderTime
 void ccBossKyvia02::ThunderDmg()
 {
+
     switch (ThunderType) {
     case 0:
-        if (actCount == 10) {
-            scFadeDef->EntryFlash(10, 0x50FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
-
-        if (actCount == 25) {
-            scFadeDef->EntryFlash(10, 0x60FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
-
-        if (actCount == 30) {
-            scFadeDef->EntryFlash(15, 0x30FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
-
-        if (actCount == 50) {
-            scFadeDef->EntryFlash(10, 0x50FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
-
-        if (actCount == 78) {
-            scFadeDef->EntryFlash(5, 0x60FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
-
-        if (actCount == ThunderTime) {
-            scFadeDef->EntryFlash(10, 0x08FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOnNote(0x23, 0x2D);
-        }
-        break;
+        if (actCount == 10) { scFadeDef->EntryFlash(10, 0x50FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == 25) { scFadeDef->EntryFlash(10, 0x60FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == 30) { scFadeDef->EntryFlash(15, 0x30FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == 50) { scFadeDef->EntryFlash(10, 0x50FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOn(0x44); ccSeOnNote(0x27, 0x41);
+        } if (actCount == 78) { scFadeDef->EntryFlash(5, 0x60FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOn(0x44); ccSeOnNote(0x27, 0x41);
+        } if (actCount == ThunderTime) { scFadeDef->EntryFlash(10, 0x08FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOnNote(0x23, 0x2D);
+        } break;
     case 1:
-        if (actCount == 5) {
-            scFadeDef->EntryFlash(10, 0x50FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
-
-        if (actCount == 20) {
-            scFadeDef->EntryFlash(10, 0x60FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
-
-        if (actCount == 40) {
-            scFadeDef->EntryFlash(15, 0x30FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
-
-        if (actCount == 55) {
-            scFadeDef->EntryFlash(10, 0x50FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
-
-        if (actCount == 80) {
-            scFadeDef->EntryFlash(5, 0x60FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
-            ccSeOn(0x44);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
-
-        if (actCount == ThunderTime) {
-            scFadeDef->EntryFlash(10, 0x08FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
-            ccSeOn(0x44);
-            ccSeOnNote(0x23, 0x2D);
-        }
-        break;
+        if (actCount == 5) { scFadeDef->EntryFlash(10, 0x50FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == 20) { scFadeDef->EntryFlash(10, 0x60FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == 40) { scFadeDef->EntryFlash(15, 0x30FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == 55) { scFadeDef->EntryFlash(10, 0x50FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOn(0x44); ccSeOnNote(0x27, 0x41);
+        } if (actCount == 80) { scFadeDef->EntryFlash(5, 0x60FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2E); ccSeOn(0x44); ccSeOn(0x44); ccSeOnNote(0x27, 0x41);
+        } if (actCount == ThunderTime) { scFadeDef->EntryFlash(10, 0x08FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2E); ccSeOn(0x44); ccSeOnNote(0x23, 0x2D);
+        } break;
     case 2:
-        if (actCount == 25) {
-            scFadeDef->EntryFlash(10, 0x50FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
 
-        if (actCount == 50) {
-            scFadeDef->EntryFlash(10, 0x60FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
 
-        if (actCount == 75) {
-            scFadeDef->EntryFlash(15, 0x30FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
 
-        if (actCount == 80) {
-            scFadeDef->EntryFlash(10, 0x50FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
 
-        if (actCount == 90) {
-            scFadeDef->EntryFlash(5, 0x60FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
-            ccSeOn(0x44);
-            ccSeOnNote(0x27, 0x41);
-        }
 
-        if (actCount == ThunderTime) {
-            scFadeDef->EntryFlash(10, 0x08FFFFFF);
-            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
-            ccSeOn(0x44);
-            ccSeOnNote(0x23, 0x2D);
+
+
+        if (actCount == 25) { scFadeDef->EntryFlash(10, 0x50FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == 50) { scFadeDef->EntryFlash(10, 0x60FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2D); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == 75) { scFadeDef->EntryFlash(15, 0x30FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2E); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == 80) { scFadeDef->EntryFlash(10, 0x50FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2E); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == 90) { scFadeDef->EntryFlash(5, 0x60FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2E); ccSeOn(0x44); ccSeOnNote(0x27, 0x41); }
+        if (actCount == ThunderTime) { scFadeDef->EntryFlash(10, 0x08FFFFFF); ccBossSkillDamage(CORE_THIS, pos, 0x2E); ccSeOn(0x44); ccSeOnNote(0x23, 0x2D);
         }
         break;
     }
 }
+#line 2288
 
 // Returns 1 when the sequence ends
 #line 2488

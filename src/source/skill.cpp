@@ -4391,90 +4391,131 @@ void ccSkill::UpheavalSystem()
     }
 }
 
+#line 5740
 void ccSkill::SummonsSystem()
-{
-    int START = 30;
+{ int START = 30;
     int DAMAGE = 52, END = 62;
     int sp = 0, FREE = 150;
     sceVu0FVECTOR vp;
     int s;
 
     if (ID == 289) {
+
         DAMAGE = FREE;
+
         END = 190;
     }
 
+
     if (ID == 290) {
+
         DAMAGE = 115;
         END = 125;
     }
 
+
+
     if (count == 0) {
+
+
         if (target && ccCheckTarget(target)) {
+
+
             ccSeOn3D(62, tPos);
+
+
+
             effMagicAttackSign(target, param->type & 0xFC);
         }
         else {
+
             endFlag = 1;
+
+
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
         }
 
+
         switch (param->type & 0xFC) {
         case 4:
             level = ID - 204;
             break;
         case 8:
+
             level = ID - 220;
             break;
         case 16:
+
             level = ID - 236;
             break;
         case 32:
+
             level = ID - 252;
             break;
         case 64:
+
             level = ID - 268;
             break;
         case 128:
+
             level = ID - 284;
             break;
         default:
+
             if (ID >= 291) { level = ID - 290; }
-            else {
-                level = 1;
+            else { level = 1;
             }
             break;
         }
+
+
     } else if (count == START) {
+
+
         ccSeOn3D(62, tPos);
+
+
         if (ID == 289) sp = 1;
 
+
         if (ID == 290) {
+
+
             sp = 2;
             sceVu0CopyVector(vp, tPos);
+
             if (ccCheckTarget(target)) {
                 vp[2] += 0.5f * target->base->height;
             }
-
             effSBLockon(vp);
         }
 
+
         effSummonsRing(cPos, param->type & 0xFC, level, sp);
+
+
         effSummonsElement(cPos, cHeight, cDirc[2], param->type & 0xFC, sp);
+
+
         if (ID == 289) {
             s = 0;
+
             if (ccCheckTarget(target)) {
+
+
                 switch (ccCheckObjectSize(target)) {
                 case 4:
                     s = 0;
                     break;
                 case 3:
+
                     s = 1;
                     break;
                 case 1:
+
                     s = 2;
                     break;
                 }
@@ -4483,71 +4524,110 @@ void ccSkill::SummonsSystem()
             effTCDrillMissile(cPos, tPos, s);
         }
 
+
         if (level >= 3 && ID != 289 && ID != 290) {
             m_effElm = ccSummonsElementGenerate(this, param->type & 0xFC, level);
         }
     }
 
+
+
+
+
+
+
+
+
     if (ID != 289 && ID != 290) {
+
+
         if (count == DAMAGE) {
+
             ccSeOn3D(35, cPos);
             switch (param->type & 0xFC) {
             case 4:
-                ccSeOn3D(56, cPos);
-                break;
+                ccSeOn3D(56, cPos); break;
             case 8:
-                ccSeOn3DNote(66, cPos, 48);
-                break;
+                ccSeOn3DNote(66, cPos, 48); break;
             case 128:
                 ccSeOn3D(69, cPos);
                 break;
             }
         }
-
         if (level >= 3) {
             if (m_effElm) {
                 if (m_effElm->m_delFlag) {
+
+
+
+
+
+
+
                     holdFlag = 0;
+
+
                     if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
                         creator->skillID = 0;
                         creator->skillStatus = 0;
                     }
+
 
                     endFlag = 1;
                 }
             }
         }
         else {
+
+
             if (count == DAMAGE) {
+
                 ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
+
                 if (checkCameraShakeRange(cPos)) {
+
                     if (level == 1) { cameraShake(0, 2, 20, 0); }
-                    else {
-                        cameraShake(2, 2, 30, 2);
+                    else { cameraShake(2, 2, 30, 2);
                     }
 
                     ccMenu->menuNoiz->SetNoizBs(20);
                 }
             }
 
+
             if (count == END) {
+
+
                 holdFlag = 0;
+
+
                 endFlag = 1;
+
+
                 if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
                     creator->skillID = 0;
                     creator->skillStatus = 0;
                 }
             }
         }
+
     }
     else {
+
         if (count == DAMAGE) {
             ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
         }
 
+
         if (count == END) {
+
+
             holdFlag = 0;
+
+
             endFlag = 1;
+
+
             if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;

@@ -1131,20 +1131,27 @@ static inline EVENTAREACCS* FindEventAreaCCS(int code)
     return 0;
 }
 
+#line 1054
 void WORLD_MAN::RequestCCS(int f)
 {
     EVENTAREA_INFO* info;
     EVENTAREACCS* evarea;
 
+
+
     ccAddFileListName(0, "xallow0.ccs");
+
     switch (f) {
     case 0:
+
         if (saveData->crisis) {
             ccAddFileListName(15, TownDCCS[game->GetTown()]);
-        }
-        else {
+        } else {
             ccAddFileListName(15, TownCCS[game->GetTown()]);
         }
+
+
+
 
         switch (game->GetTown()) {
         case 0:
@@ -1158,28 +1165,32 @@ void WORLD_MAN::RequestCCS(int f)
             ccAddFileListName(15, "town_z.CCS");
             break;
         }
+
         break;
     case 1:
         eventAreaNumber = game->GetField();
         info = FindEventAreaInfo(eventAreaNumber);
+
         if (game->GetField()) {
+
             if (info->model == 0) {
                 if (info->flag == 3 || saveData->crisis) {
+
                     FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
+
                     ccAddFileListName(16, FIELDINFO2[fieldtype].ccsname);
                     ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
-                }
-                else {
+                } else {
                     ccAddFileListName(16, FIELDINFO[fieldtype].ccsname);
+
                     FIELDINFO[fieldtype].backname[4] = bgnum + '1';
                     ccAddFileListName(16, FIELDINFO[fieldtype].backname);
                 }
 
                 if (game->GetServer() == 0 || game->GetServer() == 1 || game->GetServer() == 2 || game->GetServer() == 3 || game->GetServer() == 4) {
                     ccAddFileListName(16, tobjName[game->GetServer()]);
-                }
+                } ccAddFileListName(16, "field_eff.CCS");
 
-                ccAddFileListName(16, "field_eff.CCS");
                 if (fieldtype == 0 || fieldtype == 1 || fieldtype == 2 || fieldtype == 3) {
                     ccAddFileListName(16, "sfzair1.CCS");
                 }
@@ -1187,51 +1198,55 @@ void WORLD_MAN::RequestCCS(int f)
             else {
                 evarea = FindEventAreaCCS(eventAreaNumber);
                 ccAddFileListName(18, evarea->ccsname);
+
                 if (eventAreaNumber == 8) {
                     ccAddFileListName(18, "se4_8.CCS");
                 }
-
                 if (eventAreaNumber == 12) {
                     ccAddFileListName(18, "se4_9.CCS");
                 }
-
                 ccAddFileListName(15, "town_z.CCS");
             }
+
         }
         else {
             if (worldman->hackFlag != 3) {
                 ccAddFileListName(16, FIELDINFO[fieldtype].ccsname);
                 FIELDINFO[fieldtype].backname[4] = bgnum + '1';
                 ccAddFileListName(16, FIELDINFO[fieldtype].backname);
-            }
-            else {
+            } else {
                 FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
                 ccAddFileListName(16, FIELDINFO2[fieldtype].ccsname);
                 ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
             }
-
             if (game->GetServer() == 0 || game->GetServer() == 1 || game->GetServer() == 2 || game->GetServer() == 3 || game->GetServer() == 4) {
                 ccAddFileListName(16, tobjName[game->GetServer()]);
             }
-
             ccAddFileListName(16, "field_eff.CCS");
+
             if (fieldtype == 0 || fieldtype == 1 || fieldtype == 2 || fieldtype == 3) {
                 ccAddFileListName(16, "sfzair1.CCS");
-            }
-        }
+            } }
         break;
     case 2:
-        SetDungeonTexClut();
-        if (texType == 1) {
-            ccAddFileListName(17, DungeonName2[dungeonType[game->GetDungeon()] * 2]);
-        }
-        else {
-            ccAddFileListName(17, DungeonName[dungeonType[game->GetDungeon()] * 2]);
-        }
 
+
+        SetDungeonTexClut();
+
+
+
+
+
+
+        if (texType == 1) { ccAddFileListName(17, DungeonName2[dungeonType[game->GetDungeon()] * 2]); }
+        else { ccAddFileListName(17, DungeonName[dungeonType[game->GetDungeon()] * 2]);
+        }
         if (dungeonType[game->GetDungeon()] == 8 || dungeonType[game->GetDungeon()] == 9) {
             ccAddFileListName(16, "field_eff.CCS");
         }
+
+
+
 
         switch (eventAreaNumber) {
         case 16:
@@ -1256,14 +1271,18 @@ void WORLD_MAN::RequestCCS(int f)
             ccAddFileListName(18, "se4_2.ccs");
             break;
         case 48:
-            if (game->GetDungeon() == 1) {
-                ccAddFileListName(18, "se2_2.ccs");
+
+
+
+            if (game->GetDungeon() == 1) { ccAddFileListName(18, "se2_2.ccs");
             }
             break;
         }
         break;
     }
+
 }
+#line 1193
 
 void WORLD_MAN::RoomSelect(int floor, int block)
 {
@@ -1277,27 +1296,34 @@ void WORLD_MAN::RoomSelect(int floor, int block)
     game->ChangeScene(-2, -2, -2, -2, floor, block);
 }
 
+#line 1219
 void WORLD_MAN::Enter(float* pos)
 {
     EVENTAREA_INFO* info;
     int n;
-
     warpFlag = 0;
+
     switch (flag) {
     case 0:
         break;
     case 1:
+
+
+
+
         eventAreaNumber = game->GetField();
         info = FindEventAreaInfo(eventAreaNumber);
+
         if (game->GetField()) {
+
+
             if (info->model == 1) {
                 switch (eventAreaNumber) {
                 case 15:
                     if (game->GetBlock() == 0 || game->GetBlock() == -1) {
                         ((EVENTAREA02*)eventmap)->ChangeBlock(1);
                         game->ChangeScene(-2, -2, -2, -2, -2, 1);
-                    }
-                    else {
+                    } else {
                         ((EVENTAREA02*)eventmap)->ChangeBlock(0);
                         game->ChangeScene(-2, -2, -2, -2, -2, 0);
                     }
@@ -1306,8 +1332,7 @@ void WORLD_MAN::Enter(float* pos)
                 case 91:
                     if (game->GetBlock() == 0 || game->GetBlock() == -1) {
                         game->ChangeArea(2, 0);
-                    }
-                    else {
+                    } else {
                         ((EVENTAREA07*)eventmap)->ChangeBlock(0);
                         game->ChangeScene(-2, -2, -2, -2, -2, 0);
                     }
@@ -1336,36 +1361,33 @@ void WORLD_MAN::Enter(float* pos)
         }
         break;
     case 2:
+
+
+
         n = dungeon[game->GetDungeon()]->GotoNextRoom(position, pos);
+
         if (n == -100) {
             break;
         }
-
         if (n != 15 && n != -1 && n != -255) {
             game->ChangeScene(-2, -2, -2, -2, -2, n);
-        }
-        else {
-            if (n == 15) {
+        } else { if (n == 15) {
+
                 if (game->GetFloor() == 0) {
                     if (fieldtype != 4) {
-                        if (eventAreaNumber) {
-                            game->ChangeArea(1, eventAreaNumber);
-                        }
-                        else {
-                            game->ChangeArea(1, 0);
-                        }
-                    }
+                        if (eventAreaNumber) { game->ChangeArea(1, eventAreaNumber); }
+                        else { game->ChangeArea(1, 0);
+                        } }
                     else {
                         entryFlag[game->GetDungeon() + 1] = 0;
                         game->ChangeScene(2, -2, -2, 0, 0, GetLastRoom());
                     }
-                }
-                else {
+                } else {
                     dungeon[game->GetDungeon()]->level--;
                     game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), dungeon[game->GetDungeon()]->GetDownRoom());
                 }
-            }
-            else if (n == -1) {
+            } else if (n == -1) {
+
                 if (fieldtype != 4) {
                     dungeon[game->GetDungeon()]->level++;
                     game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), 0);
@@ -1373,6 +1395,7 @@ void WORLD_MAN::Enter(float* pos)
                 else {
                     switch (game->GetDungeon()) {
                     case 0:
+
                         entryFlag[game->GetDungeon() + 1] = 0;
                         lastRoom = game->GetBlock();
                         game->ChangeScene(2, -2, -2, 1, 0, 0);
@@ -1383,27 +1406,25 @@ void WORLD_MAN::Enter(float* pos)
                         break;
                     }
                 }
-            }
-            else if (n == -255) {
+            } else if (n == -255) {
                 switch (eventAreaNumber) {
                 case 27:
                     game->ChangeArea(1, 1);
-
                     // Fall through
-                case 46:
-                    game->ChangeArea(1, 2);
+                case 46: game->ChangeArea(1, 2);
                     break;
                 case 73:
                     game->ChangeArea(1, 4);
                     break;
                 case 47:
+
+
+
                     if (volumeNum == 2) {
-                        game->ChangeArea(1, 9);
-                    }
+                        game->ChangeArea(1, 9); }
                     else {
                         game->ChangeArea(1, 10);
-                    }
-                    break;
+                    } break;
                 case 108:
                     game->ChangeArea(1, 9);
                     break;
@@ -1415,6 +1436,7 @@ void WORLD_MAN::Enter(float* pos)
         }
         break;
     }
+
 }
 
 #line 1363
@@ -1528,44 +1550,47 @@ static inline int CheckWeather(int fieldType, int weather)
     return weather;
 }
 
+#line 1462
 // Keywords seed the rolls; keyword parameters, then event areas override
 void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
 {
-    int i;
-    int j;
-    int root;
+    int i; int j; int root;
     WORDPARAM* paramsort[3];
-    WORDPARAM* words[3];
-    WORDPARAM* tmp;
+    WORDPARAM* words[3]; WORDPARAM* tmp;
     WORDPARAM tmpparam[3];
     EVENTAREA_INFO* areaInfo;
-
     A = w0;
     B = w1;
     C = w2;
+
     words[0] = GetWordParamPtr(0, 0, w0);
     words[1] = GetWordParamPtr(0, 1, w1);
     words[2] = GetWordParamPtr(0, 2, w2);
+
     seed = root = w0 * 1000000 + w1 * 1000 + w2;
+
     fieldSeed = fieldrand(0xFFFFFFFE);
     dungeonSeed[0] = fieldrand(0xFFFFFFFE);
     dungeonSeed[1] = fieldrand(0xFFFFFFFE);
     dungeonSeed[2] = fieldrand(0xFFFFFFFE);
+
+
     paramsort[0] = words[0];
     paramsort[1] = words[1];
     paramsort[2] = words[2];
+
+
+
     for (i = 1; i < 3; i++) {
         for (j = i - 1; j >= 0; j--) {
             if (paramsort[j]->pri > paramsort[j + 1]->pri) {
                 tmp = paramsort[j];
                 paramsort[j] = paramsort[j + 1];
                 paramsort[j + 1] = tmp;
-            }
-            else {
-                break;
-            }
+            } else { break; }
         }
     }
+
 
     wordparam->fieldType = fieldrand(11);
     wordparam->weather = CheckWeather(wordparam->fieldType, fieldrand(10));
@@ -1576,66 +1601,75 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     wordparam->enemyOfs = fieldrand(20) - 9;
     wordparam->itemOfs = fieldrand(20) - 9;
     wordparam->circleOfs = fieldrand(3);
-    for (i = 0; i < 3; i++) {
-        memcpy(&tmpparam[i], paramsort[i], sizeof(WORDPARAM));
-    }
+
+
+    for (i = 0; i < 3; i++) { memcpy(&tmpparam[i], paramsort[i], sizeof(WORDPARAM)); }
 
     CopyWordParam(&tmpparam[0], &tmpparam[1]);
     CopyWordParam(&tmpparam[0], &tmpparam[2]);
+
     CopyWordParam(wordparam, &tmpparam[0]);
+
+
+
     eventAreaNumber = ccCheckEventAreaNum(w0, w1, w2);
+
+
+
     if (eventAreaNumber) {
         areaInfo = ccGetEventAreaInfo(eventAreaNumber);
-        if (areaInfo->circle != 0xFF) {
-            wordparam->circleOfs = areaInfo->circle;
+        if (areaInfo->circle != 0xFF) { wordparam->circleOfs = areaInfo->circle;
+        }
+        if (areaInfo->enemy != 0xFF) { wordparam->enemyOfs = areaInfo->enemy;
+        } if (areaInfo->item != 0xFF) { wordparam->itemOfs = areaInfo->item;
         }
 
-        if (areaInfo->enemy != 0xFF) {
-            wordparam->enemyOfs = areaInfo->enemy;
+        if (areaInfo->type != 0xFF) { wordparam->fieldType = areaInfo->type; }
+        if (areaInfo->bgnum != 0xFF) { wordparam->weather = areaInfo->bgnum;
         }
 
-        if (areaInfo->item != 0xFF) {
-            wordparam->itemOfs = areaInfo->item;
-        }
 
-        if (areaInfo->type != 0xFF) {
-            wordparam->fieldType = areaInfo->type;
-        }
-
-        if (areaInfo->bgnum != 0xFF) {
-            wordparam->weather = areaInfo->bgnum;
-        }
 
         if (eventAreaNumber == 71 && (saveData->eventFlag[217] & ((slong)1 << 62))) {
             wordparam->enemyOfs = 119;
             wordparam->itemOfs = 119;
         }
-
         if (eventAreaNumber == 47 && volumeNum >= 3) {
             wordparam->enemyOfs = 78;
             wordparam->itemOfs = 122;
         }
     }
 
+
+
     wordparam->weather = CheckWeather(wordparam->fieldType, wordparam->weather);
     fieldtype = wordparam->fieldType;
     bgnum = wordparam->weather;
     dungeonType[0] = 0;
+
     SetDungeonTypeFromField();
+
     wordparam->ID = root;
+
+
     if (A == 131) {
         timeSym = 1;
-    }
-    else {
-        timeSym = 0;
+    } else { timeSym = 0;
     }
 
-    if (wordparam->dungeonSize > 10) {
-        wordparam->dungeonSize = 1;
-    }
 
+
+    if (wordparam->dungeonSize > 10) { wordparam->dungeonSize = 1; }
     dungeonLevelNum = dungeonData[wordparam->dungeonSize].levelMax;
     dungeonRoomNum = dungeonData[wordparam->dungeonSize].roomMax;
+
+
+
+
+
+
+
+
 }
 
 #line 1585
@@ -2132,12 +2166,9 @@ void WORLD_MAN::GO(int f)
     }
 
     flag = f;
-    if (f != 2) {
-        switch (f) {
+    if (f != 2) { switch (f) {
         case 0:
-            for (i = 0; i < 4; i++) {
-                entryFlag[i] = 0;
-            }
+            for (i = 0; i < 4; i++) { entryFlag[i] = 0; }
 
             position[0] = 0.0f;
             position[1] = 0.0f;
@@ -2170,9 +2201,7 @@ void WORLD_MAN::GO(int f)
             GateNum = 0;
             break;
         case 1:
-            for (i = 1; i < 4; i++) {
-                entryFlag[i] = 0;
-            }
+            for (i = 1; i < 4; i++) { entryFlag[i] = 0; }
 
             eventAreaNumber = game->GetField();
             info = FindEventAreaInfo(eventAreaNumber);
@@ -2213,8 +2242,7 @@ void WORLD_MAN::GO(int f)
             }
 
             if (game->GetField() == 0) {
-                seed = fieldSeed;
-                randcnt = 0;
+                seed = fieldSeed; randcnt = 0;
                 eventAreaFlag = 0;
                 position[0] = 0.0f;
                 position[1] = 0.0f;
@@ -2232,8 +2260,7 @@ void WORLD_MAN::GO(int f)
                 }
             }
             else if (info->model == 0) {
-                seed = fieldSeed;
-                randcnt = 0;
+                seed = fieldSeed; randcnt = 0;
                 eventAreaFlag = 0;
                 position[0] = 0.0f;
                 position[1] = 0.0f;
@@ -2329,8 +2356,7 @@ void WORLD_MAN::GO(int f)
         }
 
         if (dungeon[game->GetDungeon()] == 0) {
-            seed = dungeonSeed[game->GetDungeon()];
-            randcnt = 0;
+            seed = dungeonSeed[game->GetDungeon()]; randcnt = 0;
             dungeon[game->GetDungeon()] = new DUNGEON(game->GetDungeon());
             dungeon[game->GetDungeon()]->Generate();
             dungeon[game->GetDungeon()]->GetStartPosition(position);
@@ -2346,8 +2372,7 @@ void WORLD_MAN::GO(int f)
             sceVu0CopyVector(position, dungeon[0]->startpos[1][0]);
             dungeon[game->GetDungeon()]->ClearRoom();
             dungeon[game->GetDungeon()]->SetRoom(0, lastRoom);
-            seed = dseed;
-            randcnt = 0;
+            seed = dseed; randcnt = 0;
             dungeonback = 1;
         }
     }
@@ -2464,8 +2489,7 @@ float WORLD_MAN::GetHeight(float x, float y)
 void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
 {
     sceVu0FVECTOR pos;
-    sceVu0FVECTOR temp = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR temp = { 0.0f, 0.0f, 0.0f, 1.0f }; sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FMATRIX m;
 
     switch (flag) {
@@ -2958,6 +2982,7 @@ void WORLD_MAN::Get2DMapInfo(int* data)
     return;
 }
 
+#line 3167
 WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
 {
     WORDPARAM* res;
@@ -2979,12 +3004,8 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
         num = sizeof(word_c1) / sizeof(WORDPARAM);
         break;
     }
-
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
 
     switch (part) {
@@ -3001,13 +3022,9 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
         num = sizeof(word_c2) / sizeof(WORDPARAM);
         break;
     }
-
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
+        if (id == top[i].ID) { res = &top[i]; return res;
+        } }
 
     switch (part) {
     case 0:
@@ -3023,13 +3040,9 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
         num = sizeof(word_c3) / sizeof(WORDPARAM);
         break;
     }
-
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
+        if (id == top[i].ID) { res = &top[i]; return res;
+        } }
 
     switch (part) {
     case 0:
@@ -3045,17 +3058,15 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
         num = sizeof(word_c4) / sizeof(WORDPARAM);
         break;
     }
-
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
+        if (id == top[i].ID) { res = &top[i]; return res;
+        } }
 
     return 0;
 }
+#line 3251
 
+#line 3245
 WORDPARAM* WORLD_MAN::GetWordParamPtr(int id)
 {
     WORDPARAM* res;
@@ -3066,152 +3077,98 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int id)
     top = word_a1;
     num = sizeof(word_a1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-
+        if (id == top[i].ID) { res = &top[i]; return res;
+        } }
     top = word_b1;
     num = sizeof(word_b1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
-
     top = word_c1;
     num = sizeof(word_c1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
 
     top = word_a2;
     num = sizeof(word_a2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
-
     top = word_b2;
     num = sizeof(word_b2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
-
     top = word_c2;
     num = sizeof(word_c2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
 
     top = word_a3;
     num = sizeof(word_a3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
-
     top = word_b3;
     num = sizeof(word_b3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
-
     top = word_c3;
     num = sizeof(word_c3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
 
     top = word_a4;
     num = sizeof(word_a4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
-
     top = word_b4;
     num = sizeof(word_b4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
-
     top = word_c4;
     num = sizeof(word_c4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
+        if (id == top[i].ID) { res = &top[i]; return res; }
     }
 
     return 0;
 }
+#line 3334
 
+#line 3318
 WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
 {
-    WORDPARAM* res;
-    WORDPARAM* top;
-    int i;
-    int num;
-    EVENTAREA_INFO* info;
-
+    WORDPARAM* res; WORDPARAM* top;
+    int i; int num; EVENTAREA_INFO* info;
     info = FindEventAreaInfo(evcode);
+
     switch (part) {
     case 0:
         top = word_a1;
         num = sizeof(word_a1) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordA) == 0) {
-                res = &top[i];
-                return res;
-            }
-        }
+            if (strcmp(top[i].word, info->wordA) == 0) { res = &top[i]; return res;
+            } }
         break;
     case 1:
         top = word_b1;
         num = sizeof(word_b1) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordB) == 0) {
-                res = &top[i];
-                return res;
-            }
+            if (strcmp(top[i].word, info->wordB) == 0) { res = &top[i]; return res; }
         }
         break;
     case 2:
         top = word_c1;
         num = sizeof(word_c1) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordC) == 0) {
-                res = &top[i];
-                return res;
-            }
+            if (strcmp(top[i].word, info->wordC) == 0) { res = &top[i]; return res; }
         }
         break;
     }
@@ -3221,30 +3178,21 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
         top = word_a2;
         num = sizeof(word_a2) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordA) == 0) {
-                res = &top[i];
-                return res;
-            }
-        }
+            if (strcmp(top[i].word, info->wordA) == 0) { res = &top[i]; return res;
+            } }
         break;
     case 1:
         top = word_b2;
         num = sizeof(word_b2) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordB) == 0) {
-                res = &top[i];
-                return res;
-            }
+            if (strcmp(top[i].word, info->wordB) == 0) { res = &top[i]; return res; }
         }
         break;
     case 2:
         top = word_c2;
         num = sizeof(word_c2) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordC) == 0) {
-                res = &top[i];
-                return res;
-            }
+            if (strcmp(top[i].word, info->wordC) == 0) { res = &top[i]; return res; }
         }
         break;
     }
@@ -3254,30 +3202,21 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
         top = word_a3;
         num = sizeof(word_a3) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordA) == 0) {
-                res = &top[i];
-                return res;
-            }
-        }
+            if (strcmp(top[i].word, info->wordA) == 0) { res = &top[i]; return res;
+            } }
         break;
     case 1:
         top = word_b3;
         num = sizeof(word_b3) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordB) == 0) {
-                res = &top[i];
-                return res;
-            }
+            if (strcmp(top[i].word, info->wordB) == 0) { res = &top[i]; return res; }
         }
         break;
     case 2:
         top = word_c3;
         num = sizeof(word_c3) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordC) == 0) {
-                res = &top[i];
-                return res;
-            }
+            if (strcmp(top[i].word, info->wordC) == 0) { res = &top[i]; return res; }
         }
         break;
     }
@@ -3287,34 +3226,30 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
         top = word_a4;
         num = sizeof(word_a4) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordA) == 0) {
-                return &top[i];
-            }
-        }
+            if (strcmp(top[i].word, info->wordA) == 0) { return &top[i];
+            } }
         break;
     case 1:
         top = word_b4;
         num = sizeof(word_b4) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordB) == 0) {
-                return &top[i];
-            }
+            if (strcmp(top[i].word, info->wordB) == 0) { return &top[i]; }
         }
         break;
     case 2:
         top = word_c4;
         num = sizeof(word_c4) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordC) == 0) {
-                return &top[i];
-            }
+            if (strcmp(top[i].word, info->wordC) == 0) { return &top[i]; }
         }
         break;
     }
 
     return 0;
 }
+#line 3446
 
+#line 3420
 int WORLD_MAN::GetWordParamPart(int id)
 {
     WORDPARAM* res; // Unused
@@ -3325,256 +3260,140 @@ int WORLD_MAN::GetWordParamPart(int id)
     top = word_a1;
     num = sizeof(word_a1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 0;
-        }
+        if (id == top[i].ID) { res = &top[i]; return 0; }
     }
-
     top = word_b1;
     num = sizeof(word_b1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 1;
-        }
-    }
-
+        if (id == top[i].ID) { res = &top[i]; return 1;
+        } }
     top = word_c1;
     num = sizeof(word_c1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 2;
-        }
-    }
+        if (id == top[i].ID) { res = &top[i]; return 2;
+        } }
 
     top = word_a2;
     num = sizeof(word_a2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 0;
-        }
-    }
-
+        if (id == top[i].ID) { res = &top[i]; return 0;
+        } }
     top = word_b2;
     num = sizeof(word_b2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 1;
-        }
-    }
-
+        if (id == top[i].ID) { res = &top[i]; return 1;
+        } }
     top = word_c2;
     num = sizeof(word_c2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 2;
-        }
-    }
+        if (id == top[i].ID) { res = &top[i]; return 2;
+        } }
 
     top = word_a3;
     num = sizeof(word_a3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 0;
-        }
-    }
-
+        if (id == top[i].ID) { res = &top[i]; return 0;
+        } }
     top = word_b3;
     num = sizeof(word_b3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 1;
-        }
-    }
-
+        if (id == top[i].ID) { res = &top[i]; return 1;
+        } }
     top = word_c3;
     num = sizeof(word_c3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 2;
-        }
-    }
+        if (id == top[i].ID) { res = &top[i]; return 2;
+        } }
 
     top = word_a4;
     num = sizeof(word_a4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 0;
-        }
-    }
-
+        if (id == top[i].ID) { res = &top[i]; return 0;
+        } }
     top = word_b4;
     num = sizeof(word_b4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 1;
-        }
-    }
-
+        if (id == top[i].ID) { res = &top[i]; return 1;
+        } }
     top = word_c4;
     num = sizeof(word_c4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return 2;
-        }
-    }
+        if (id == top[i].ID) { res = &top[i]; return 2;
+        } }
 
     return -1;
 }
+#line 3539
 
+#line 3493
 int WORLD_MAN::GetWordParamID(char* str)
 {
     WORDPARAM* res;
     WORDPARAM* top;
-    int i;
-    int num;
-
+    int i; int num;
     top = word_a1;
     num = sizeof(word_a1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
-
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
     top = word_b1;
     num = sizeof(word_b1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
-
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
     top = word_c1;
     num = sizeof(word_c1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
 
     top = word_a2;
     num = sizeof(word_a2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
-
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
     top = word_b2;
     num = sizeof(word_b2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
-
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
     top = word_c2;
     num = sizeof(word_c2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
 
     top = word_a3;
     num = sizeof(word_a3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        res = &top[i];
-
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
-
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
     top = word_b3;
     num = sizeof(word_b3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-
-        }
-
-    }
-
-
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
     top = word_c3;
     num = sizeof(word_c3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
 
     top = word_a4;
     num = sizeof(word_a4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
-
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
     top = word_b4;
     num = sizeof(word_b4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
     top = word_c4;
     num = sizeof(word_c4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i];
-        if (strcmp(res->word, str) == 0) {
-            return top[i].ID;
-        }
-    }
+        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
+        } }
 
     return -1;
 }

@@ -111,23 +111,18 @@ FIREFLY::FIREFLY()
     blurMax = 8;
 }
 
-#line 110
+#line 171
 FIREFLY::~FIREFLY()
 {
     int i;
 
     delete eff;
-    for (i = 0; i < 3; i++) {
-        delete spark[i];
-    }
-
-    for (i = 0; i < 16; i++) {
-        delete blur[i];
-    }
-
+    for (i = 0; i < 3; i++) { delete spark[i]; }
+    for (i = 0; i < 16; i++) { delete blur[i]; }
     delete pathX1;
     delete pathY1;
     delete pathZ1;
+
 }
 
 #line 183
@@ -198,43 +193,49 @@ void FIREFLY::Init(ccStream* c, char* name, char* name2, int l)
     pathZ1->PreCalc();
 
 }
-#line 244
+#line 301
 
 void FIREFLY::Init(ccStream* c, int l)
 {
-    int i;
-    float scale;
-    float tp;
-
-    // Unused
+    int i; float scale; float tp; // Unused
     scale = 0.6f;
     tp = 1.0f;
+
     hack = 1;
+
     ccs = c;
+
     eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfzdigi0", 0), 1);
     eff->SetPrim(eff->GetPrim() & ~(ulong)0x20);
+
     eff->scaleX = 2.4f;
     eff->scaleY = 2.4f;
+
     sleep = 6;
+
     for (i = 0; i < 16; i++) {
         blur[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfzdigi1", 0), 1);
         blur[i]->scaleX = 2.4f;
         blur[i]->scaleY = 2.4f;
         blur[i]->SetPrim(blur[i]->GetPrim() & ~0x20);
+
         tp -= 0.04f;
+
     }
+
+
 
     pathX1 = new NSPLINE;
     pathX1->SetKeyNum(5);
     pathX1->SetSize(l);
+
     if (fieldrand(100) > 50) {
         pathX1->SetKey(0, 0.0f);
         pathX1->SetKey(1, 600.0f);
         pathX1->SetKey(2, 1200.0f);
         pathX1->SetKey(3, 600.0f);
         pathX1->SetKey(4, 0.0f);
-    }
-    else {
+    } else {
         pathX1->SetKey(0, 1200.0f);
         pathX1->SetKey(1, 600.0f);
         pathX1->SetKey(2, 0.0f);
@@ -242,30 +243,34 @@ void FIREFLY::Init(ccStream* c, int l)
         pathX1->SetKey(4, 1200.0f);
     }
 
+
     pathY1 = new NSPLINE;
     pathY1->SetSize(l);
     for (i = 0; i < pathY1->keyNum; i++) {
-        tp = fieldrand(1200);
-        pathY1->SetKey(i, tp);
+        tp = fieldrand(1200); pathY1->SetKey(i, tp);
     }
 
     pathZ1 = new NSPLINE;
     pathZ1->SetSize(l);
     for (i = 0; i < pathZ1->keyNum; i++) {
-        tp = fieldrand(350);
-        pathZ1->SetKey(i, tp);
+        tp = fieldrand(350); pathZ1->SetKey(i, tp);
     }
 
     pathY1->SetKey(pathY1->keyNum - 1, pathY1->path[0].val);
     pathZ1->SetKey(pathZ1->keyNum - 1, pathZ1->path[0].val);
+
     pathX1->PreCalc();
     pathY1->PreCalc();
     pathZ1->PreCalc();
+
     alpha = 0;
     dirc = 0;
+
     step = 6;
+
     blurMax = 16;
 }
+#line 309
 
 void FIREFLY::Move()
 {
@@ -292,8 +297,7 @@ void FIREFLY::Move()
         }
 
         sceVu0CopyVector(blurPos[0], oldPos);
-        if (blurNum < blurMax) {
-            blurNum++;
+        if (blurNum < blurMax) { blurNum++;
         }
 
         sleep = step;
@@ -302,8 +306,7 @@ void FIREFLY::Move()
     sceVu0SubVector(vec, oldPos, pos);
     sceVu0CopyVector(oldPos, pos);
     anum++;
-    if (anum >= 100) {
-        anum = 0;
+    if (anum >= 100) { anum = 0;
     }
 
     ccTransPosW2P(lp, pos);
@@ -318,8 +321,7 @@ void FIREFLY::Move()
         base[1] -= 2500.0f;
         ccTransPosP2W(base, base);
         if (worldman->GetFieldType() != 4) {
-            base[2] = worldman->GetHeight(base[0], base[1]);
-        }
+            base[2] = worldman->GetHeight(base[0], base[1]); }
         else {
             base[2] = 0.0f;
         }
@@ -350,8 +352,7 @@ void FIREFLY::Move()
                 l -= 0.5f;
                 vec[2] += l;
                 if (worldman->GetFieldType() == 9) {
-                    spark[i]->Init(ccs, "EFF_sfzfir1", pos, vec);
-                }
+                    spark[i]->Init(ccs, "EFF_sfzfir1", pos, vec); }
                 else {
                     spark[i]->Init(ccs, "EFF_sfpfir_1", pos, vec);
                 }
@@ -369,8 +370,7 @@ void FIREFLY::Move()
                 }
 
                 if (worldman->GetFieldType() == 9) {
-                    spark[i]->Init(ccs, "EFF_sfzfir1", pos, vec, fieldrand(5) + 15);
-                }
+                    spark[i]->Init(ccs, "EFF_sfzfir1", pos, vec, fieldrand(5) + 15); }
                 else {
                     spark[i]->Init(ccs, "EFF_sfpfir_1", pos, vec, fieldrand(5) + 15);
                 }
@@ -400,39 +400,33 @@ void FIREFLY::Move()
     }
 }
 
+#line 511
 void FIREFLY::Draw()
 {
     int i;
 
     if (base[2] != -500.0f) {
         eff->transparency = t;
+
         ccTransPosW2P(pos, pos);
         ccTransPosP2W(pos, pos);
-        if (hack == 1) {
-            eff->Draw(pos, 0);
-        }
-        else {
-            eff->Draw(pos, anum);
-        }
 
+        if (hack == 1) { eff->Draw(pos, 0); }
+        else { eff->Draw(pos, anum);
+        }
         for (i = 0; i < blurNum; i++) {
             ccTransPosW2P(blurPos[i], blurPos[i]);
             ccTransPosP2W(blurPos[i], blurPos[i]);
-            if (hack == 1) {
-                blur[i]->Draw(blurPos[i], fieldrand(15));
-            }
-            else {
-                blur[i]->Draw(blurPos[i], anum);
-            }
+            if (hack == 1) { blur[i]->Draw(blurPos[i], fieldrand(15)); }
+            else { blur[i]->Draw(blurPos[i], anum); }
         }
 
         if (sparkNum) {
             for (i = 0; i < 3; i++) {
-                if (spark[i]) {
-                    spark[i]->Draw();
-                }
+                if (spark[i]) { spark[i]->Draw(); }
             }
         }
+
     }
 }
 
@@ -542,38 +536,29 @@ static inline float NextValue(FRACTAL2* f, tagNSPLINEDATA* data)
     return t3 * data[f->nowKey].a + t2 * data[f->nowKey].b + t * data[f->nowKey].c + data[f->nowKey].d;
 }
 
+#line 645
 void FRACTAL2::Generate()
 {
-    int i;
-    int j;
-    float* val;
-    float vv;
-
-    val = new float[size * keyNum];
-
-    // vv tracks the lowest clamped height; never read
+    int i; int j; float* val; float vv;
+    val = new float[size * keyNum]; // vv tracks the lowest clamped height; never read
     vv = 100.0f;
+
+
+
     for (j = 0; j < keyNum; j++) {
         for (i = 0; i < keyNum; i++) {
-            if (i == 0 || i == keyNum - 1 || j == 0 || j == keyNum - 1) {
-                splineData[i].val = fieldrand(min);
-            }
-            else {
-                splineData[i].val = fieldrand(max);
-            }
+            if (i == 0 || i == keyNum - 1 || j == 0 || j == keyNum - 1) { splineData[i].val = fieldrand(min); }
+            else { splineData[i].val = fieldrand(max); }
         }
-
         InitNaturalSpline(splineData);
         for (i = 0; i < size; i++) {
             val[i + j * size] = NextValue(this, splineData);
         }
     }
 
-    for (j = 0; j < size; j++) {
-        for (i = 0; i < keyNum; i++) {
-            splineData[i].val = val[j + i * size];
-        }
 
+    for (j = 0; j < size; j++) {
+        for (i = 0; i < keyNum; i++) { splineData[i].val = val[j + i * size]; }
         InitNaturalSpline(splineData);
         UpdateKey(this, splineData);
         for (i = 0; i < size; i++) {
@@ -582,11 +567,13 @@ void FRACTAL2::Generate()
                 if (vv > height[i + j * size]) {
                     vv = height[i + j * size];
                 }
-
                 height[i + j * size] = 0.0f;
             }
         }
     }
+
+
+
 
     delete[] val;
 }
@@ -625,15 +612,12 @@ FIREFLY2::FIREFLY2()
 
 }
 
-#line 723
+#line 875
 FIREFLY2::~FIREFLY2()
 {
     int i;
-
     delete eff[0];
-    for (i = 0; i < 3; i++) {
-        delete spark[i];
-    }
+    for (i = 0; i < 3; i++) { delete spark[i]; }
 }
 
 #line 881
@@ -807,8 +791,7 @@ void FIREFLY2::Move()
         x = lp[0] * lp[0];
         y = lp[1] * lp[1];
         l = sqrt(x + y);
-        if (l > 1000.0f) {
-            return;
+        if (l > 1000.0f) { return;
         }
         break;
     case 1:
@@ -830,8 +813,7 @@ void FIREFLY2::Move()
         if (life > 100) {
             if (t < 1.0f) {
                 t += 0.1f;
-                if (t > 1.0f) {
-                    t = 1.0f;
+                if (t > 1.0f) { t = 1.0f;
                 }
             }
         }
@@ -843,8 +825,7 @@ void FIREFLY2::Move()
     else {
         if (t < 1.0f) {
             t += 0.1f;
-            if (t > 1.0f) {
-                t = 1.0f;
+            if (t > 1.0f) { t = 1.0f;
             }
         }
     }
@@ -857,8 +838,7 @@ void FIREFLY2::Move()
     ofs[1] += vec[1] * speed;
     ofs[2] += vec[2] * speed;
     anum++;
-    if (anum >= 100) {
-        anum = 0;
+    if (anum >= 100) { anum = 0;
     }
 
     if (isSpark == 0 && sparkNum < 3 && fieldrand(100) > 60) {
@@ -899,8 +879,7 @@ void FIREFLY2::Move()
             spark[i]->Init(ccs, effname, pos[0], iVec, fieldrand(5) + 5);
         }
 
-        if (type == 1) {
-            spark[i]->type = 1;
+        if (type == 1) { spark[i]->type = 1;
         }
 
         spark[i]->t = 0.2f;
@@ -943,8 +922,7 @@ void FIREFLY2::Move()
 
         if (life == 0) {
             if (type == 0) {
-                SetBasePosition(lp);
-            }
+                SetBasePosition(lp); }
             else {
                 SetBasePosition2(lp);
             }
