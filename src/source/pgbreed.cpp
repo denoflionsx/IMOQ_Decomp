@@ -6,6 +6,7 @@
 #include "source/effect.h"
 #include "source/entctrl.h"
 #include "source/filelib.h"
+#include "source/gamectrl.h"
 #include "source/hit.h"
 #include "source/message.h"
 #include "source/mother.h"
@@ -21,7 +22,6 @@
 #include "system/font.h"
 #include "system/syshelper.h"
 #include "source/vector.h"
-#include "include_asm.h"
 
 static void ccDestPGuso(ccEntryObj* obj);
 static void dogAction(ccChar* p);
@@ -791,7 +791,118 @@ unsigned char ccPGuso::main()
 }
 
 #line 923
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", adultMain__7ccPGusoFv);
+void ccPGuso::adultMain()
+{
+    ccDummyPosRotChunk* dmy;
+    float ds;
+    float deg;
+    float d0;
+    float d1;
+    unsigned short deg0;
+    unsigned short deg1;
+    sceVu0FVECTOR tp;
+
+    // Mutation: the course's host Grunty walks to the start while the race sets up
+    if (ccCheckGusoRace()) {
+        if (gusoRace->course == inuID - 0x91) {
+            switch (gusoRace->sceneStep) {
+            case 0:
+                break;
+            case 1:
+                sceVu0CopyVector(tp, pos);
+                tp[2] += 100.0f;
+                cameraSetView(tp, camID);
+                break;
+            case 2:
+                bodyHit.HitDisable();
+                ccDeleteCmnd(this);
+                gusoRace->sceneStep++;
+                actCnt = 0;
+                localID = gusoRace->course;
+                break;
+            case 3:
+                if (actCnt++ > 5) {
+                    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[1], 0), 0);
+                    gusoRace->sceneStep++;
+                    actCnt = 0;
+                }
+                break;
+            case 4:
+                if (actCnt++ > 90) {
+                    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[2], 0), 0);
+                    gusoRace->sceneStep++;
+                    actCnt = 0;
+                    if (localID) {
+                        sceVu0CopyVector(nextPos, raceRunPosTbl[localID]);
+                    }
+                    else {
+                        sceVu0CopyVector(nextPos, racePosTbl[gusoRace->server]);
+                    }
+                }
+                break;
+            case 5:
+                spdeg = 0;
+                ds = ccGetDist3D(pos, nextPos);
+                deg = ccGetDirc(pos, nextPos);
+                deg0 = RAD2DEG(dirc[2]);
+                deg1 = RAD2DEG(deg);
+                deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
+                dirc[2] = DEG2RAD(deg0);
+                pos[0] += 12.0f * sinf(deg);
+                pos[1] -= 12.0f * cosf(deg);
+                sceVu0CopyVector(tp, pos);
+                tp[2] += 100.0f;
+                cameraSetView(tp, camID);
+                break;
+            case 6:
+                return;
+            case 7:
+                bodyHit.HitEnable();
+                ccEntryCmnd(this);
+                dmy = (ccDummyPosRotChunk*)GetMarker(*markPos);
+                sceVu0CopyVector(pos, dmy->pos);
+                sceVu0CopyVector(dirc, dmy->rot);
+                anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+                break;
+            }
+        }
+    }
+    else {
+        switch (actProcess) {
+        case 1:
+            ccSetDirc(&dirc[2], plDirc, 0x40);
+            break;
+        case 2:
+            // Turn back to the marker's facing
+            dmy = (ccDummyPosRotChunk*)GetMarker(*markPos);
+            d0 = RAD2DEG(dmy->rot[2]);
+            d1 = RAD2DEG(dirc[2]);
+            d0 = ccGetDircChg(d1, d0, 0x80);
+            dirc[2] = DEG2RAD(d1 + d0);
+            if (d0 == 0.0f) {
+                actProcess = 0;
+            }
+            break;
+        }
+    }
+
+    sceVu0CopyVector(bodyHit.pos, pos);
+    if (bodyHit.CollisionDetection()) {
+        bodyHitFlag = 1;
+        bodyHitCnt++;
+    }
+    else {
+        bodyHitFlag = 0;
+        bodyHitCnt = 0;
+    }
+
+    anm->NoteProcess();
+    anm->AnimateForward();
+    anm->SetMatrix_PosRotZYX(pos, dirc);
+    Draw();
+
+    worldman->SetActiveLayer(0);
+}
 
 // At a marker: rest, or skip ahead 1-3
 void ccPGuso::move()
