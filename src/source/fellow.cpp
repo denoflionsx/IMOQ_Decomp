@@ -123,7 +123,7 @@ void ccFellow::Initialize(char** mtbl)
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = ((ccSpcParam*)personality)->base.width;
-    bodyHit.height = ((ccSpcParam*)personality)->base.height / 2.0f;
+    bodyHit.height = ((ccSpcParam*)personality)->base.height / 1.66f;
     bodyHit.type = 6;
     bodyHit.mask2 = 0x40000001;
 
@@ -147,7 +147,10 @@ void ccFellow::Initialize(char** mtbl)
         if (!game->areaPrev) {
             info = worldman->GetEventAreaInfo();
 
-            if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
+
+
+            if (ccCheckGtHack() && gateHackingOutID != -1) {
+
                 dispSW = 0;
 
                 dispWait = 0x41;
@@ -446,6 +449,7 @@ void ccFellow::Influence()
             hp = 0;
         }
 
+        ai->RecordDamage(p0);
         if (condition.dead) {
             break;
         }
@@ -624,9 +628,13 @@ void ccFellow::Influence()
         if (sp > this->GetMaxSP() / 2) {
             sp = this->GetMaxSP() / 2;
         }
+
+        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
+            ai->AffectMessages(affectType, affectPerson, Param1Of(this));
+        }
         break;
     case 0:
-        ai->talkFlag = 0;
+        ai->InterruptTalk();
         break;
     }
 
@@ -1311,7 +1319,7 @@ int ccFellow::UseSkill(int sid, ccChar* tp)
 }
 
 // Normal attack, or an AI-chosen skill or item
-int ccFellow::Attack(ccChar* tp, int)
+int ccFellow::Attack(ccChar* tp, int strategy)
 {
     int n;
     int a;
@@ -1325,18 +1333,14 @@ int ccFellow::Attack(ccChar* tp, int)
         return 1;
     }
 
-    if (ai->firstTime || !(cycle % 180)) {
-        if (!condition.confusion && !condition.charm) {
-            if (CheckAction(6) || CheckAction(7)) {
-                if (ai->CheckSkillMask() & 3) {
-                    result = ai->SelectAttackSkill(tp);
-                    if (result < 0) {
-                        result = 1;
-                    }
-                    else {
-                        if (result == 2) {
-                            itemUse = 1;
-                        }
+    if ((ai->firstTime || !(strategy == 6 ? cycle % 120 : cycle % 180)) && !condition.confusion && !condition.charm && (CheckAction(6) || CheckAction(7)) && (ai->CheckSkillMask() & 3)) {
+        result = ai->SelectAttackSkill(tp);
+        if (result < 0) {
+            result = 1;
+        }
+        else {
+            if (result == 2) { itemUse = 1;
+            }
 
                         result = SelectAttackSkillResult;
                     }
