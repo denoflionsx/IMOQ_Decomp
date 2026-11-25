@@ -2220,14 +2220,13 @@ inline void ccSetBreathAxis(float (*lmat)[4], int axis)
         break;
     }
 
-    lmat[3][2] = 0.0f;
-    lmat[3][1] = 0.0f;
-    lmat[3][0] = 0.0f;
 }
 
+#line 3309
 void ccEnemyBrPart::init(sceVu0FVECTOR* lmat, ccEnemyBrParam* pa)
 {
     sceVu0FVECTOR lpos;
+
 
     status = 1;
     actNum = 1;
@@ -2235,20 +2234,43 @@ void ccEnemyBrPart::init(sceVu0FVECTOR* lmat, ccEnemyBrParam* pa)
     landFlag = 0;
     wallFlag = 0;
     effAnmPat = 0;
+
+
     bparam = pa;
+
+
     life = pa->life;
     velocity[0] = pa->param0[0];
     velocity[1] = pa->param0[1];
     velocity[2] = pa->param0[2];
     velocity[3] = 0.0f;
     eff->scaleX = eff->scaleY = pa->param0[3];
+
+
+
+
+
+
+
     transparency = 0.0f;
     eff->transparency = transparency;
+
     eff->rotate = 0.0f;
+
+
+
     ZERO_VECTOR(lpos);
     sceVu0CopyVector(lpos, lmat[3]);
+
     sceVu0CopyVector(eff->pos, lpos);
+
+
     ccSetBreathAxis(lmat, binfo->axis);
+
+
+    lmat[3][2] = 0.0f; lmat[3][1] = 0.0f; lmat[3][0] = 0.0f;
+
+
     ccSetMat2Rot(lmat, mdirc);
 }
 

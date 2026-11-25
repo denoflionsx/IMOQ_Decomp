@@ -8017,6 +8017,18 @@ six coordinate pairs, asymmetric wrapping, vertex-scale conversion, color
 reads and min/max bounding-box updates. All nineteen native functions and
 target function attributes remain exact; only `.line` changes.
 
+`ccEnemyBrPart::init` clears the matrix translation immediately after the
+axis helper call, rather than inside that helper. The three ordered stores
+share one caller row, recovering the missing +0x160 row. `ccSetBreathAxis`
+has no other caller. Restored gaps and a file-scope 3309 anchor reproduce
+all 24 real rows at lines 3310–3358, the complete line table and function
+attributes exactly. Status, bitfield resets, life/velocity initialization,
+chained scale stores, transparency/rotation, position copies and matrix APIs
+remain intact. All 63 native functions match; raw changes are confined to
+`.debug`, `.rel.debug` and `.line`. Type-entry order gains one subsequence
+match and two exact positions, and full definitions gain one exact position;
+all other type-order, variable-owned and reference metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

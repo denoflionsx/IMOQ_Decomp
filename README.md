@@ -109,10 +109,10 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,763 of 50,846 type entries
+references between entries. Across the 213 files, 9,764 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Comparing the full definitions of the types they reference gives 9,737 of
-50,846 in order, with 1,514 definitions at their original position in the file.
+50,846 in order, with 1,515 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,226 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -171,8 +171,12 @@ instead of `+0x474`; native code and function attributes remain exact.
 source coordinates; sixteen rows inside the mesh-height helper expansions
 remain missing. Native code and function attributes remain exact.
 
-All row addresses agree in 4,090 of 4,397 line tables. Of those, 4,079 also
-reproduce every column and the spacing between source lines, and 4,057 match
+`ccEnemyBrPart::init` reproduces its complete retail line table and function
+attributes. Fifty-eight of the 62 owned `enesub.cpp` tables are byte-exact;
+all 63 native functions and all owned function attributes match.
+
+All row addresses agree in 4,091 of 4,397 line tables. Of those, 4,080 also
+reproduce every column and the spacing between source lines, and 4,058 match
 byte for byte. Bare `#line` directives between functions put those functions at
 their retail source lines, and blank lines inside bodies stand in for retail's
 removed comments and code. The other 22 differ only in their absolute source lines:
