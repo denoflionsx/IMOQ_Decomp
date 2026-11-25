@@ -763,8 +763,12 @@ def linker_input_order(layouts, objects):
     chains = [chain for layout in layouts for chain in layout['section_inputs'].values()]
     # These objects share no ordinary section. The CU order places LvUpPar first in GCMN,
     # and the VU relocations put ccInitDL between ungzip and cdvd in main.
+    # Retail's symbol table lists each input's local symbols in input order: libsdr's data-only
+    # callback object follows sceSdRemoteInit, and dptoul follows __thenan_df.
     chains += [['build/src/source/LvUpPar.cpp.o', 'build/src/source/dfcomplete.cpp.o'],
-               ['build/src/system/ungzip.cpp.o', 'build/src/system/ccInitDL.dsm.o', 'build/src/system/cdvd.cpp.o']]
+               ['build/src/system/ungzip.cpp.o', 'build/src/system/ccInitDL.dsm.o', 'build/src/system/cdvd.cpp.o'],
+               ['build/src/sdk/libsdr/sceSdRemoteInit.c.o', 'build/src/sdk/libsdr/_sce_sdr_gDMA0CB.c.o', 'build/src/sdk/libm/__ieee754_atan2.c.o'],
+               ['build/src/sdk/libgcc/__thenan_df.c.o', 'build/src/sdk/libgcc/dptoul.c.o', 'build/src/sdk/libcdvd/CB_DelayTh.c.o']]
     predecessors = {path: set() for path in objects}
     for chain in chains:
         previous = {}
