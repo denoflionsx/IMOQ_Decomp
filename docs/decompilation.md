@@ -7509,6 +7509,17 @@ event-layer switches, player/target locks and both camera modes. Only
 mappings are unchanged. Replace the old 2004 anchor with 2183; barrier setup
 stays at 2260.
 
+`ccBoss08_b::ccBoss08_b` retains its body and declaration scopes; recorded
+blank gaps and a 592 anchor reproduce all sixty rows at retail lines 593–705.
+Preserve base/member construction, all three after-image initializations,
+root/body-element array construction, resource allocation/setup order,
+body-hit setup, camera/effect initialization, pattern selection and root
+master assignment. Only `.line` changes in the raw object; destruction stays
+at 707. All 38 retail line tables owned by `boss08_b.cpp` now match byte for
+byte, and every associated function attribute matches. The unit's forty
+compiler-only functions remain exact. All other aggregate metrics, including
+type-order subsequences and declaration mappings, are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

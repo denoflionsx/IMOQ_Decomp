@@ -224,44 +224,82 @@ inline ccBoss08Root* ccBoss08_b::GetRootTbl()
     return m_rootTbl;
 }
 
+#line 592
 ccBoss08_b::ccBoss08_b()
 {
     ENTRYAFTERIMAGE_T* t;
-
     SetBaseParam(ccGetBossParam(8), &param);
+
+
     actAnmTbl = boss08bAnmTbl;
+
+
     OffExit();
+
     OnDraw();
+
     OnBodyHit();
+
     OnCheatHP();
+
+
+
+
+
     ((ccChar*)plw.pw)->GetPos(pos);
     ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     pos[2] += 10.0f;
+
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
+
+
     ccsc = ccStream::GetCCSAdrs("x81");
+
+
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall2", 0));
+
+
+
+
+
+
     anm = new ccAnm;
     anm->ApplyClump(clump, ccsc);
+
+
     anmw = new ccAnm;
     anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+
+
+
     m_anmRootL = new ccAnm;
     m_anmRootL->SetAnm(ccsc, "ANM_ex8natc4", 0);
+
+
     m_cmpBarrier = new ccObj;
     m_cmpBarrier->Init((ccObjChunk*)ccsc->GetChunkAdrsF("OBJ_ex8bria", 0), 0, 0);
     m_anmBarrier = new ccAnm;
     m_anmBarrier->SetAnm(ccsc, (char*)boss08DmgBarriar, 0);
+
+
     ChangeAction(0, 0, 4);
+
+
     ccEntryCmnd(this);
+
     InitCenterPos();
     InitAfterImage(anm, 30);
+
     InitStageEffect();
     InitBossCamera(200.0f, 1000.0f);
     bossBlur->Enable();
+
     _InitElement();
     m_bBarriar = 0;
     m_reserveSetupBarrier = 0;
@@ -269,7 +307,6 @@ ccBoss08_b::ccBoss08_b()
     m_barriarAnmStatus = 0;
     {
         ENTRYAFTERIMAGE_T& eai = m_eaiRD;
-
         eai.maxFrame = 20.0f;
         eai.color = 0x505000;
         eai.colorAlpha = 100.0f;
@@ -277,7 +314,6 @@ ccBoss08_b::ccBoss08_b()
         eai.transparency = 1.0f;
         eai.transSpd = -0.05f;
     }
-
     t = &m_eaiBodyPress;
     t->maxFrame = 60.0f;
     t->color = -1;
@@ -285,11 +321,23 @@ ccBoss08_b::ccBoss08_b()
     t->colorAlpha = 0.0f;
     t->transparency = 0.0f;
     t->transSpd = 0.05f;
+
+
     SetPatternMode(0);
+
+
     ccBoss08Root* roots = GetRootTbl();
     for (int i = 0; i < 5; i++) {
         roots[i].SetMaster(this, i);
     }
+
+
+
+
+
+
+
+
 }
 
 #line 707
