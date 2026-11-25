@@ -254,7 +254,7 @@ char* timeIdolRankDefStr[10] = {
     "00:02:54",
     "Highlander",
     "00:03:38",
-    "NOG\0",
+    "NOG",
     "00:04:45",
 };
 
@@ -462,7 +462,7 @@ char* dialogContinue = "Continue        Quit            ";
 
 char* raceMenuStr[4] = {
     "Rankings        1st Place       2nd Place       3rd Place       ",
-    ":\0\0\0",
+    ":",
     "Speed           Acceleration    Turning         ",
     "\x81~ \x81\xA2 \x81\x9B %9%A        ",
 };
