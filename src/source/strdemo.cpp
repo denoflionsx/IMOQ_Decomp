@@ -19,8 +19,10 @@
 #include "system/thread.h"
 
 #include "cchalt.h"
+#include "math.h"
 #include "stdlib.h"
 #include "string.h"
+#include "include_asm.h"
 
 static inline spointer GetParam(ccTscb* t, int i)
 {
@@ -900,6 +902,24 @@ static void Func_str0581(ccTscb* tscb);
 static void Func_str0610(ccTscb* tscb);
 static void Func_str9001(ccTscb* tscb);
 static void Func_str9000(ccTscb* tscb);
+// Mutation: still assembly, so not yet static
+void Func_str9203(ccTscb* tscb);
+void Func_str0710(ccTscb* tscb);
+void Func_str0770(ccTscb* tscb);
+void Func_str0780(ccTscb* tscb);
+void Func_str0820(ccTscb* tscb);
+void Func_str0821(ccTscb* tscb);
+void Func_str0880(ccTscb* tscb);
+void Func_str0932(ccTscb* tscb);
+void Func_str1040(ccTscb* tscb);
+void Func_str1041(ccTscb* tscb);
+void Func_str1050(ccTscb* tscb);
+void Func_str1070(ccTscb* tscb);
+void Func_str1090(ccTscb* tscb);
+void Func_str9204(ccTscb* tscb);
+void Func_str3010(ccTscb* tscb);
+void Func_str9902(ccTscb* tscb);
+void Func_str9903(ccTscb* tscb);
 
 static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
                                          190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
@@ -916,15 +936,8 @@ public:
     /* 0x38 */ int xpos;
     /* 0x3C */ int ypos;
 
-    ccStrMsgLine()
-    {
-        kanji = 0;
-    }
-
-    ~ccStrMsgLine()
-    {
-        delete kanji;
-    }
+    ccStrMsgLine();
+    ~ccStrMsgLine();
 }; /* size 0x40 */
 
 class ccStrMsg {
@@ -936,7 +949,142 @@ public:
     /* 0x28C */ int lineNum;
     /* 0x290 */ int fontDx;
     /* 0x294 */ int fontDy;
+
+    void Fade();
+    void SetMes(char* str);
+    void SetMes(char* str, int last);
 }; /* size 0x298 */
+
+ccStrMsgLine::ccStrMsgLine()
+{
+    kanji = new ccKanji(3, 8);
+    mes[0] = 0;
+    mesNum = 0;
+    xpos = 0;
+    ypos = 0;
+    kanji->SetColor(7);
+    kanji->SetAlpha(128);
+}
+
+ccStrMsgLine::~ccStrMsgLine()
+{
+    delete kanji;
+    kanji = 0;
+    mes[0] = 0;
+    mesNum = 0;
+}
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
+
+// Steps alpha toward alphaEnd and applies it to every line
+void ccStrMsg::Fade()
+{
+    int i;
+
+    if (alphaAdd != 0.0f) {
+        alpha += alphaAdd;
+        if (alphaAdd < 0.0f) {
+            if (alpha < alphaEnd) {
+                alpha = alphaEnd;
+                alphaAdd = 0.0f;
+            }
+        }
+        else if (alpha > alphaEnd) {
+            alpha = alphaEnd;
+            alphaAdd = 0.0f;
+        }
+
+        for (i = 0; i < lineNum; i++) {
+            ml[i].kanji->SetAlpha(128.0f * alpha);
+        }
+    }
+}
+
+// Splits str at newlines into up to 10 lines of at most 40 bytes
+void ccStrMsg::SetMes(char* str)
+{
+    int i;
+    int len;
+    int j;
+    char* s;
+
+    for (i = 0; i < lineNum; i++) {
+        ml[i].mes[0] = 0;
+    }
+    lineNum = 0;
+
+    for (i = 0; i < 10; i++) {
+        s = str;
+        for (len = 0; *str != '\n' && *str != 0; str++, len++) {
+        }
+
+        if (len > 40) {
+            len = 40;
+        }
+
+        for (j = 0; j < len; j++) {
+            ml[i].mes[j] = s[j];
+        }
+
+        ml[i].mes[j] = 0;
+        ml[i].mesNum = len;
+        ml[i].xpos = 0;
+        ml[i].ypos = fontDy * i;
+        if (*str == 0) {
+            lineNum = i + 1;
+            return;
+        }
+
+        str++;
+    }
+
+    lineNum = i;
+}
+
+// Takes NUL-separated lines up to line index last
+void ccStrMsg::SetMes(char* str, int last)
+{
+    int i;
+    int len;
+    int j;
+    char* s;
+
+    for (i = 0; i < lineNum; i++) {
+        ml[i].mes[0] = 0;
+    }
+    lineNum = 0;
+
+    for (i = 0; i < 10; i++) {
+        s = str;
+        for (len = 0; *str != 0; str++, len++) {
+        }
+
+        if (len > 40) {
+            len = 40;
+        }
+
+        for (j = 0; j < len; j++) {
+            ml[i].mes[j] = s[j];
+        }
+
+        ml[i].mes[j] = 0;
+        ml[i].mesNum = len;
+        ml[i].xpos = 0;
+        ml[i].ypos = fontDy * i;
+        if (i >= last) {
+            lineNum = i + 1;
+            return;
+        }
+
+        str++;
+    }
+
+    lineNum = i;
+}
 
 class ccStrMsgEasy {
 public:
@@ -1012,9 +1160,10 @@ static void DroppedPartCalls(ccStrPart* part, ccPartCreate* create)
 }
 #pragma dont_inline reset
 
-static const BossSkillNameTbl bossSkillNameTbl[6] = {
+static const BossSkillNameTbl bossSkillNameTbl[7] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
     { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
+    { "x71", "TEX_tal_skl", 1 },
 };
 
 static ccTscb* eventExTscb;
@@ -1434,6 +1583,9 @@ static void Func_str9000(ccTscb* tscb)
     }
 }
 
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9203__FP6ccTscb);
+
+#line 2538
 static void Func_str7100(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
@@ -2451,7 +2603,6 @@ static void Func_str0581(ccTscb* tscb)
         ccs->drawEnv->SetFog(str0581Fog[0], str0581Fog[1], 0);
         switch (ccs->frameNow) {
         case 1050:
-#pragma stale_hascall(0, 1)
             bs->Enable(1.005f, 0.0f, 0x58808080);
             break;
         case 1155:
@@ -3039,7 +3190,204 @@ static void Func_str0610(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-static const demoFuncTbl StreamDemoFuncTbl[23] = {
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366D80);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366DB0);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366DE0);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366E10);
+
+// Mutation: the same objects as str0581
+static const ccEventObjTbl eventObjTbl_0710[6] = {
+    { 0, "EXT_t0", 2, &p0580_0 },   { 602, "EXT_t0", 0, &p0580_1 },       { 603, "EXT_t0", 0, &p0580_1 },
+    { 604, "EXT_t0", 0, &p0580_1 }, { 607, "OBJ_marker01", 0, &p0580_4 }, { 100000, 0, 0, 0 },
+};
+
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366E90);
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0710__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0770__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0780__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0820__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0821__FP6ccTscb);
+
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00366ED0);
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0880__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0932__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str1040__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str1041__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str1050__FP6ccTscb);
+
+class ccObjPartParam1070 {
+public:
+    /* 0x00 */ float radius;
+    /* 0x04 */ float radius2;
+    /* 0x08 */ float ang;
+    /* 0x0C */ float ang2;
+    /* 0x10 */ float angSpd;
+    /* 0x14 */ float angSpd2;
+    /* 0x18 */ float zpos;
+    /* 0x1C */ float zpos2;
+    /* 0x20 */ float zspd;
+    /* 0x24 */ float zspd2;
+    /* 0x28 */ float yrot;
+    /* 0x2C */ float yrot2;
+    /* 0x30 */ float zrot;
+    /* 0x34 */ float zrot2;
+    /* 0x38 */ ccPartCreateParam create;
+}; /* size 0x44 */
+
+// A part circling the stream origin at radius, angle ang turning by angSpd
+class ccObjPart1070 : public ccStrPart {
+public:
+    /* 0x10 */ ccObj obj;
+    /* 0xC0 */ sceVu0FVECTOR pos;
+    /* 0xD0 */ sceVu0FVECTOR spd;
+    /* 0xE0 */ sceVu0FVECTOR rot;
+    /* 0xF0 */ sceVu0FVECTOR rotspd;
+    /* 0x100 */ sceVu0FVECTOR scale;
+    /* 0x110 */ float ang;
+    /* 0x114 */ float angSpd;
+    /* 0x118 */ float radius;
+
+    virtual ~ccObjPart1070()
+    { }
+
+    virtual int Ctrl();
+}; /* size 0x120 */
+typedef char check_size_ccObjPart1070[sizeof(ccObjPart1070) == 0x120 ? 1 : -1];
+
+class ccObjPartCreate1070 : public ccPartCreate {
+public:
+    /* 0x30 */ ccStrPartGrp* grp;
+    /* 0x34 */ ccObjChunk** chunk;
+    /* 0x38 */ ccCoord* coord;
+    /* 0x3C */ ccObjPartParam1070* param;
+    /* 0x40 */ ccObj* obj;
+
+    virtual ~ccObjPartCreate1070()
+    { }
+
+    virtual int Ctrl();
+}; /* size 0x44 */
+typedef char check_size_ccObjPartCreate1070[sizeof(ccObjPartCreate1070) == 0x44 ? 1 : -1];
+
+class ccPartScale1070 {
+public:
+    /* 0x00 */ int no;
+    /* 0x04 */ float scale;
+}; /* size 0x8 */
+
+int ccObjPart1070::Ctrl()
+{
+    sceVu0FVECTOR v;
+
+    ccRotate(ang, angSpd);
+    v[0] = radius * sinf(ang);
+    v[1] = radius * cosf(ang);
+    v[2] = v[3] = 0.0f;
+    sceVu0AddVector(pos, pos, spd);
+    ccRotate(rot[1], rotspd[1]);
+    ccRotate(rot[2], rotspd[2]);
+    sceVu0AddVector(v, v, pos);
+    obj.SetMatrix_PosRotXYZScale(v, rot, scale);
+    if (pos[2] > 200.0f && !obj.CheckBoundingBox()) {
+        return 1;
+    }
+
+    obj.Draw(1.0f);
+    return 0;
+}
+
+// Object number and scale of each part
+static const ccPartScale1070 partScaleTbl1070[10] = {
+    { 4, 1.5f }, { 5, 0.8f }, { 4, 1.2f }, { 2, 0.6f }, { 4, 0.9f }, { 4, 0.6f }, { 1, 0.4f }, { 0, 0.2f }, { 2, 1.0f }, { 1, 0.7f },
+};
+
+int ccObjPartCreate1070::Ctrl()
+{
+    class S {
+    public:
+        sceVu0FMATRIX m0;
+        sceVu0FVECTOR v0;
+        sceVu0FVECTOR v1;
+        sceVu0FVECTOR v2;
+    };
+    int i;
+    int num;
+    S* s;
+    ccObjPart1070* op;
+    float a;
+    int rnum;
+
+    if (param) {
+        num = Birth();
+        for (i = 0; i < num; i++) {
+            s = (S*)ccSpadAlloc(sizeof(S));
+            op = new ccObjPart1070;
+            op->Link(&grp->root);
+            op->radius = param->radius + StrRandF(param->radius2);
+            a = param->ang + StrRandF(param->ang2) - 180.0f;
+            if (a > 180.0f) {
+                a -= 360.0f;
+            }
+            a *= 0.017453292f;
+            op->ang = a;
+            op->angSpd = (3.1415927f * (param->angSpd + StrRandF(param->angSpd2))) / 180.0f;
+            ClearVector(s->v0);
+            s->v0[2] = param->zpos + StrRandF(param->zpos2);
+            sceVu0CopyVector(op->pos, s->v0);
+            ZeroVector(s->v0);
+            s->v0[2] = param->zspd + StrRandF(param->zspd2);
+            sceVu0CopyVector(op->spd, s->v0);
+
+            ZeroVector(s->v0);
+            ZeroVector(s->v1);
+            s->v0[0] = (3.1415927f * (-180.0f + StrRandF(360.0f))) / 180.0f;
+            s->v0[1] = (3.1415927f * (-180.0f + StrRandF(360.0f))) / 180.0f;
+            s->v1[0] = (3.1415927f * (param->yrot + StrRandF(param->yrot2))) / 180.0f;
+            s->v1[1] = (3.1415927f * (param->zrot + StrRandF(param->zrot2))) / 180.0f;
+            sceVu0CopyVector(op->rot, s->v0);
+            sceVu0CopyVector(op->rotspd, s->v1);
+
+            rnum = StrRand(10);
+            s->v0[0] = s->v0[1] = s->v0[2] = partScaleTbl1070[rnum].scale;
+            sceVu0CopyVector(op->scale, s->v0);
+            op->obj.Init(chunk[partScaleTbl1070[rnum].no], 0, 0);
+            ccSys->spadAdrs = (upointer)s;
+        }
+    }
+    time++; return time < timeEnd ? 0 : 1;
+}
+
+static ccObjPartParam1070 p1070 = { 2900.0f, 1000.0f, -15.0f, 10.0f, 0.0f, 0.0f, 0.0f, 500.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
+static ccObjPartParam1070 p1070_1 = { 2900.0f, 1000.0f, -15.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 2048, 0, 300 } };
+static ccObjPartParam1070 p1070_2 = { 4000.0f, 2200.0f, 20.0f, 10.0f, 0.0f, 0.0f, 0.0f, 500.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
+static ccObjPartParam1070 p1070_3 = { 4000.0f, 2200.0f, 20.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 2048, 0, 200 } };
+static ccObjPartParam1070 p1070_4 = { 3000.0f, 2000.0f, 150.0f, 120.0f, 0.0f, 1.0f, 1000.0f, 2000.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
+static ccObjPartParam1070 p1070_5 = { 3000.0f, 2000.0f, 120.0f, 120.0f, 0.0f, 1.0f, 500.0f, 1000.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 3072, 0, 200 } };
+static ccObjPartParam1070 p1070_6 = { 1000.0f, 4000.0f, 15.0f, 200.0f, 0.0f, 1.0f, 0.0f, 3000.0f, 10.0f, 30.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 262144, 0, 1 } };
+static char* partObjName1070[7] = { "OBJ_xpart00", "OBJ_xpart01", "OBJ_xpart02", "OBJ_xpart03", "OBJ_xpart04", "OBJ_xpart05", 0 };
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str1070__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str1090__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9204__FP6ccTscb);
+
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", D_00367050);
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str3010__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9902__FP6ccTscb);
+
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9903__FP6ccTscb);
+
+static const demoFuncTbl StreamDemoFuncTbl[53] = {
     { "str7100", Func_str7100 },
     { "str8000", Func_str8000 },
     { "str8800", Func_str8800 },
@@ -3062,6 +3410,36 @@ static const demoFuncTbl StreamDemoFuncTbl[23] = {
     { "str9101", Func_str9001 },
     { "str9104", Func_str9000 },
     { "str9102", Func_str8000 },
+    { "str0710", Func_str0710 },
+    { "str0770", Func_str0770 },
+    { "str0780", Func_str0780 },
+    { "str0820", Func_str0820 },
+    { "str0821", Func_str0821 },
+    { "str0880", Func_str0880 },
+    { "str0885", Func_str0880 },
+    { "str0932", Func_str0932 },
+    { "str1040", Func_str1040 },
+    { "str1041", Func_str1041 },
+    { "str1050", Func_str1050 },
+    { "str1070", Func_str1070 },
+    { "str1090", Func_str1090 },
+    { "str9204", Func_str9204 },
+    { "str9205", Func_str9204 },
+    { "str9206", Func_str9204 },
+    { "str9201", Func_str9001 },
+    { "str9301", Func_str9001 },
+    { "str9202", Func_str8000 },
+    { "str9302", Func_str8000 },
+    { "str9203", Func_str9203 },
+    { "str9303", Func_str9203 },
+    { "str9207", Func_str9000 },
+    { "str9304", Func_str9000 },
+    { "str9902", Func_str9902 },
+    { "str9903", Func_str9903 },
+    { "str3010", Func_str3010 },
+    { "str3020", Func_str3010 },
+    { "str3030", Func_str3010 },
+    { "str3040", Func_str3010 },
     { "", 0 },
 };
 
