@@ -8156,6 +8156,29 @@ all other aggregate metrics are unchanged except this line table. Project
 totals are 4,167 byte-exact, 4,176 relative-source and 4,189 row-address
 matches out of 4,397, with 1,052 missing and 67 extra rows remaining.
 
+`ccMcard::MakeDir` writes the twelve-entry `saveSys->info` array through
+its recorded `ccSaveDataInfo* info` local before calling `SaveSys`. The
+array occupies `0x150` bytes, exactly the saved size; it begins at offset
+zero, so passing the array preserves the former call's address. Separating
+that load from the call recovers the missing `+0x7b4` row. The obsolete
+early null assignment to `info` is removed; `dummyBuf` and `errCode`
+retain their debug-only initializers with the corresponding annotation.
+Grouped locals, three verified cuddled `else` clauses and restored gaps
+place the directory creation, icon metadata, three icon-file transfers,
+twelve dummy saves and final info-array save at their retail coordinates.
+Preserve the SDK polling loops, error cleanup, 2 KiB sector arithmetic
+and existing card-error results. The following `DataWrite` anchor remains
+unchanged. All 84 real rows at lines 294–529 and the complete table are
+exact. All eleven owned `mcard.cpp` tables, function attributes and native
+functions now match. Raw object changes are confined to debug/line sections
+and normalized compiler-number suffixes in `.strtab`; the data audit passes.
+Type-entry and full-definition subsequences each gain one match, while both
+lose two exact-position matches. All 213 complete file graphs and structural
+multisets remain exact. The integrated SDK linker-input order changes no
+aggregate debug metric. Current totals are 4,168 byte-exact, 4,177
+relative-source and 4,190 row-address matches out of 4,397, with 1,051
+missing and 67 extra rows; all other aggregate metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
