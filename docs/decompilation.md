@@ -7311,6 +7311,18 @@ subsequences each gain two, while their original-position counts each lose
 one; variable-owned types and declaration mappings are unchanged. The next
 handler stays at 1832.
 
+`ccBoss08_b::OnThinkEscape` follows the matched boss06/boss08 escape
+handlers: assign the absolute heading difference to `d`, then test it,
+recovering the comparison row at `+0x60`. Unbraced two-line heading-choice
+arms and short wrap corrections remove four extra rows. Preserve the upper
+wrap's original write to `d` instead of `md`, the 30-unit movement speed,
+area checks, frame-300 exit and final heading. Group `cnt`, `d` and `md` on
+the opening-brace row in their original order. All 31 rows reproduce retail
+lines 1461–1532 byte for byte, with every function attribute unchanged.
+Only `.line` and normalized private numeric suffixes change in the raw object;
+the data audit passes. Type-order metrics are unchanged. The next handler
+stays at 1534.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

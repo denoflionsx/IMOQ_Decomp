@@ -846,59 +846,71 @@ void ccBoss08_b::OnThinkDmg()
     ChangeAction(0, 1, 0);
 }
 
+#line 1460
 void ccBoss08_b::OnThinkEscape()
-{
-    int cnt;
-    float d;
-    float md;
-
+{ int cnt; float d; float md;
     cnt = actCount++;
+
     moveSpd = 30.0f;
+
+
+
     if (!(cnt & 0x1F)) {
-        d = targetDirc - centerDirc;
-        if ((float)fabs(d) < 1.5707964f) {
+
+
+
+
+        d = fabs(targetDirc - centerDirc);
+        if (d < 1.5707964f)
             md = targetDirc - 1.5707964f;
-        }
-        else {
+        else
             md = 1.5707964f + targetDirc;
-        }
-
         // The original corrects d, not md, above pi
-        if (md > 3.1415927f) {
-            d -= 6.2831855f;
-        }
-        else if (md < -3.1415927f) {
-            md += 6.2831855f;
-        }
-
+        if (md > 3.1415927f) d -= 6.2831855f;
+        else if (md < -3.1415927f) md += 6.2831855f;
         actDirc[2] = md;
     }
 
+
     ccSetDirc(&moveDirc, actDirc[2], 0x100);
+
+
     if (!IsValidArea(posP)) {
         actDirc[2] = centerDirc;
     }
 
+
+
+
     switch (actProccess) {
     case 0:
+
+
+
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             ExecPattern(2, -1, 0, 0);
             return;
         }
-
         CalcTargetInfo();
+
+
         if (!IsValidArea(posP)) {
             moveDirc = centerDirc;
         }
-
         actProccess++;
+
         break;
     case 1:
+
+
+
         if (cnt == 300) {
+
             ChangeNextPattern();
             return;
         }
+
 
         if (stop || condition.hold) {
             moveSpd = 0.0f;
