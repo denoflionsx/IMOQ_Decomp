@@ -1,0 +1,2 @@
+// Shift-JIS string bytes that read as an address in savedata.
+rom:0x5A2CC reloc:MIPS_NONE symbol:none

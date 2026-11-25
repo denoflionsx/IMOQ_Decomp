@@ -1,0 +1,2 @@
+// Shift-JIS string bytes that read as an address in bbs.
+rom:0x2243C reloc:MIPS_NONE symbol:none
