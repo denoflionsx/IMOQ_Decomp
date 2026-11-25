@@ -364,6 +364,8 @@ extern ccTradeList npcDefTradeList[][16];
 extern signed short npcTradeRateTbl[][14];
 extern ccTradeList spcDefTradeList[][16];
 extern signed short spcTradeRateTbl[][14];
+extern signed short spcTradeRateTbl2[][14];
+extern ccItemList spcTradeLimitList[][16];
 
 inline ccSaveData* SaveOf()
 {
