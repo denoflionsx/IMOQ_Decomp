@@ -28,6 +28,7 @@ extern VOICE_DATA voiceRyoukoTbl[];
 extern VOICE_DATA voiceBlackTbl[];
 extern VOICE_DATA voiceMistTbl[];
 extern VOICE_DATA voiceHerubaTbl[];
+// Mutation: Japanese voices for SPCs 18 to 20
 extern VOICE_DATA voiceSpc18Tbl[];
 extern VOICE_DATA voiceSpc19Tbl[];
 extern VOICE_DATA voiceSpc20Tbl[];

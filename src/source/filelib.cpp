@@ -601,7 +601,7 @@ static void ccFileListLoad(void* data)
 
         // Mutation: flag the load for the sound system
         if (ccSnd) {
-            ccSnd->fileLoadFlag = 1;
+            ccSnd->wordsOffFlag = 1;
         }
     }
 
@@ -742,7 +742,7 @@ static void ccFileListLoad(void* data)
     }
     else {
         if (ccSnd) {
-            ccSnd->fileLoadFlag = 0;
+            ccSnd->wordsOffFlag = 0;
         }
 
         tsm->param[0] = 0;

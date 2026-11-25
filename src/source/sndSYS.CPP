@@ -1326,7 +1326,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
 
     // Mutation: wave 0x33 plays as a streamed BGM wave
     if (wave->NO == 0x33) {
-        ccSndChangeBgmWav(oldNum);
+        ccSndWavInterlude(oldNum);
         return;
     }
 

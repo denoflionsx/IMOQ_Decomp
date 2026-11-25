@@ -869,7 +869,7 @@ VOICE_DATA fidhellVoiceTblE[4] = {
 
 // Mutation: English lines in bank file 0x14 that replace party lines 3-5, talk lines 2-3 and
 // present lines 5-9 while spc 1's flag is set.
-VOICE_DATA altVoiceTblE[10] = {
+VOICE_DATA miaVoiceTblE[10] = {
     { 0x00000000, 0x00024400 },
     { 0x00024800, 0x00049000 },
     { 0x0006D800, 0x000AE400 },

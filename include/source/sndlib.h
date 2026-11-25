@@ -104,8 +104,8 @@ public:
     /* 0x136 */ unsigned char evVoiceFlag;
     /* 0x137 */ unsigned char sqReadyFlag;
     /* 0x138 */ unsigned char staffRollFlag;
-    /* 0x139 */ unsigned char fileLoadFlag;
-    /* 0x13A */ unsigned char fadeSetFlag;
+    /* 0x139 */ unsigned char wordsOffFlag; // Mutation
+    /* 0x13A */ unsigned char pgBgmFlag; // Mutation
     /* 0x13C */ int wavCode;
     /* 0x140 */ int voiceCmdBuf[2];
     /* 0x148 */ int testVelocity;
@@ -143,6 +143,7 @@ void ccSetMainVol(int vol);
 void ccSqPlay(int sqId);
 void ccSqStop(int sqId);
 void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw);
+void ccSqPlayFade(int sqId, unsigned short per, int t);
 void ccSeOn(int code);
 void ccSetInputVol(int vol);
 void ccEvVoiceRequest(int grp, int num);
@@ -151,8 +152,8 @@ void ccBgmPlay(int code);
 void ccPgBgmInit();
 void ccPgBgmEnd(int f);
 void ccSndMoviePlayer(int sw, int bgm);
+void ccSndWavInterlude(int playNum);
 void ccSndChangeData(WaveData* wave, int old);
-void ccSndChangeBgmWav(int oldNum);
 void ccBgmStop();
 void tobjSeLoopStart(float* pos);
 void tobjSeLoop(float* pos, float alpha);
