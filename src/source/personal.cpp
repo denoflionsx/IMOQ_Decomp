@@ -6481,7 +6481,150 @@ int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
 
 // Returns 0 when normal behaviour continues
 #line 11146
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandExecute__4ccAIFv);
+int ccAI::ChatCommandExecute()
+{
+    ccChar* tp;
+    ccSpcChar* bp;
+    ccCondition* cp;
+    if (chatCmdFlag != 2 && chatCmdFlag != 1) return 0;
+    bp = (ccSpcChar*)bodyPtr;
+    cp = bp->GetCondition();
+    if (bp->partyFlag != 1) return 0;
+    if (mode == 7) return 0;
+    if (cp->confusion || cp->sleep || cp->charm || cp->hold || cp->paralysis) return 0;
+    if (goBackFlag) return 0;
+    switch (chatCmd) {
+    case 11:
+        if (targetPtr != targetPtrAtkCmd || mode != 3) {
+            if (bp->skillID == 1) StopNormalAttack();
+            if (!bp->skillID) {
+                targetFlag = 1;
+                targetPtr = targetPtrAtkCmd;
+                if (bp->CheckAction(0)) bp->targetChar = targetPtr;
+                ChangeMode(3, 0);
+            }
+        }
+        break;
+    case 2:
+    case 8:
+        tp = (getPartyMenberChar(0))->GetTargetChar();
+        if (ccCheckTarget(tp) && (TypeOf(tp) & 0xE0) && tp->condition.dead <= 1 && targetPtr != tp) {
+            if (bp->skillID == 1) StopNormalAttack();
+            if (!bp->skillID) {
+                targetFlag = 0;
+                targetPtr = 0;
+            }
+        }
+        break;
+    case 4:
+    case 10:
+        if (game->inBattle == 1) {
+            if (bp->skillID == 1) StopNormalAttack();
+            if ((!followSW || !goBackFlag) && mode != 6) {
+                targetFlag = 0;
+                followSW = 0;
+                targetPtr = 0;
+                bp->moveFlag = 0;
+                bp->runFlag = 0;
+            }
+            if (mode != 1 && mode != 2 && mode != 6) {
+                ChangeMode(1, 0);
+            }
+        }
+        return 0;
+    case 14:
+        // Strategy 6 holds position in battle
+        if (game->inBattle == 1 && strategy == 6) {
+            if (bp->skillID == 1) StopNormalAttack();
+
+            if ((!followSW || !goBackFlag) && mode != 4) {
+                targetFlag = 0;
+                followSW = 0;
+                targetPtr = 0;
+                bp->moveFlag = 0;
+                bp->runFlag = 0;
+            }
+
+            if (mode != 4) {
+                ChangeMode(4, 0);
+            }
+            return 0;
+        }
+        break;
+    case 5:
+        if (mode != 5) {
+            if (bp->skillID == 1) StopNormalAttack();
+            if (!bp->skillID) {
+                ChangeMode(5, 0);
+                navi.finishFlag = 1;
+                targetFlag = 1;
+                targetPtr = targetPtrCCmd;
+                if (bp->CheckAction(0)) bp->targetChar = targetPtr;
+                targetPtrCCmd = 0;
+            }
+        }
+        else {
+            if (targetPtrCCmd && targetPtr != targetPtrCCmd) {
+                navi.finishFlag = 1;
+                targetFlag = 1;
+                targetPtr = targetPtrCCmd;
+                if (bp->CheckAction(0)) bp->targetChar = targetPtr;
+                targetPtrCCmd = 0;
+            }
+            if (ccCheckTarget(targetPtr) == 0) {
+                navi.finishFlag = 1;
+                targetFlag = 0;
+                targetPtr = 0;
+                if (bp->CheckAction(0)) bp->targetChar = 0;
+                chatCmd = -1;
+                chatCmdFlag = 0;
+                ChangeMode(1, 0);
+            }
+        }
+        break;
+    case 99:
+        if (bp->skillID == 1) StopNormalAttack();
+        if (!bp->skillID) {
+            if (UseItem(chatCmdItem, targetPtrCCmd)) {
+                if (firstTime) {
+                    firstTime = 0;
+                }
+                targetPtrCCmd = 0;
+                return 0;
+            }
+        }
+        break;
+    case 19:
+        // Ocarina, unless another member is using it
+        if (ocarinaUseFlag) goto rejectOcarina;
+        if (eventMng->puppetShow == 1) goto rejectOcarina;
+        if (ccAISys->SearchHistoryMessage(7, 90)) goto rejectOcarina;
+        if (ccAISys->SearchQueued(7)) goto rejectOcarina;
+        if (bp->skillID == 1) StopNormalAttack();
+        if (ccMenu->CheckMenuType() == -1 && !bp->skillID && bp->CheckAction(0)) {
+            ccUseItemRequest(bodyPtr, bodyPtr, 0xD0001, 0);
+            if (!ConsumeItemList(0xD0001)) {
+                ChatMessageLastItem(0xD0001);
+            } else {
+                ChatMessageUseOcarina();
+            }
+            if (!plw.pw->ai->manualSW) plw.pw->ManualModeAI(0);
+            ccAISysMsgSend(6, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), 0xFFFF, 0, 1);
+            ccAISysMsgSend(7, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), 0xFFFF, 0, 50);
+            ocarinaUseFlag = bodyPtr->base->id;
+            chatCmd = -1;
+            chatCmdFlag = 0;
+            return 0;
+        }
+        break;
+rejectOcarina:
+        chatCmd = -1;
+        chatCmdFlag = 0;
+        break;
+    }
+    return 1;
+}
+
 
 // Returns the kind of line, 0 for none
 int ccAI::ChatMessageAttackTarget(ccChar* tp)
