@@ -13,7 +13,6 @@
 #include "system/libhit.h"
 #include "system/syshelper.h"
 #include "system/sysmem.h"
-#include "include_asm.h"
 
 typedef u128 u_long128;
 
@@ -1249,7 +1248,8 @@ static inline int NaviBit0(unsigned char* t, int x, int y)
         return 0;
     }
 
-    if (t[(y - 1) + (x << 8)] != 0 && t[(y - 1) + (x << 8)] != 4) {
+    unsigned char* p = (t + y) + (x << 8);
+    if (p[-1] != 0 && p[-1] != 4) {
         return 1;
     }
 
@@ -1262,7 +1262,9 @@ static inline int NaviBit1(unsigned char* t, int x, int y)
         return 0;
     }
 
-    if (t[y + (x << 8) + 256] != 0 && t[y + (x << 8) + 256] != 4) {
+    // FAKEMATCH: integer base avoids CSE with t[y + x * 256] while keeping 0x100(t2) offset
+    unsigned char* p = (unsigned char*)((x << 8) + (y + (int)t));
+    if (p[256] != 0 && p[256] != 4) {
         return 2;
     }
 
@@ -1275,7 +1277,9 @@ static inline int NaviBit2(unsigned char* t, int x, int y)
         return 0;
     }
 
-    if (t[(y + 1) + (x << 8)] != 0 && t[(y + 1) + (x << 8)] != 4) {
+    // FAKEMATCH: integer base avoids CSE with t[y + x * 256] while keeping 1(t2) offset
+    unsigned char* p = (unsigned char*)((x << 8) + (y + (int)t));
+    if (p[1] != 0 && p[1] != 4) {
         return 4;
     }
 
@@ -1288,7 +1292,9 @@ static inline int NaviBit3(unsigned char* t, int x, int y)
         return 0;
     }
 
-    if (t[y + (x << 8) - 256] != 0 && t[y + (x << 8) - 256] != 4) {
+    // FAKEMATCH: integer base avoids CSE with t[y + x * 256] while keeping -0x100(t2) offset
+    unsigned char* p = (unsigned char*)((x << 8) + (y + (int)t));
+    if (p[-256] != 0 && p[-256] != 4) {
         return 8;
     }
 
@@ -1300,4 +1306,35 @@ static inline int NaviBitSum(int b8, int b4, int b2, int b1)
     return b1 + (b2 + (b8 + b4));
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", SetPathFindingMap__Fv);
+void SetPathFindingMap()
+{
+    int a;
+    int x;
+    int y;
+    unsigned char* t;
+    sceVu0IVECTOR mm;
+
+    if (game->GetArea() == 2) {
+        worldman->Get2DMapInfo(mm);
+        t = worldman->Get2DMapPtr();
+        if (t) {
+            for (x = mm[0]; x < mm[0] + mm[2]; x++) {
+                for (y = mm[1]; y < mm[1] + mm[2]; y++) {
+                    buf[y + (x << 8)] = 0;
+                }
+            }
+
+            for (x = mm[0]; x < mm[0] + mm[2]; x++) {
+                for (y = mm[1]; y < mm[1] + mm[2]; y++) {
+                    if ((a = t[y + x * 256]) != 0) {
+                        if (a != 4) {
+                            buf[y + (x << 8)] = NaviBitSum(NaviBit3(t, x, y), NaviBit2(t, x, y), NaviBit1(t, x, y), NaviBit0(t, x, y));
+                        }
+                    }
+                }
+            }
+
+            bufFlag = 1;
+        }
+    }
+}
