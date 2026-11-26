@@ -1799,7 +1799,109 @@ static void Func_str9001(ccTscb* tscb)
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9000__FP6ccTscb);
+static inline void SetWideFrame(ccView* view, float w, float h, float h2, const float& sy)
+{
+    float y = 30.0f;
+    view->SetFrame(0.0f, y, w, h2, w / 2.0f, h / 2.0f - y, 1.0f, sy);
+}
+
+static void Func_str9000(ccTscb* tscb)
+{
+    ccStream* ccs; ccView* view;
+    ccStrEffectCtrl* ectrl; ccRasterNoizeSDM_sc* rn;
+    ccs = (ccStream*)GetParam(tscb, 0);
+#pragma stale_hascall(1, 0, 0, 1, 1)
+
+    view = ccs->defaultLayer->view;
+    {
+        float h = D_0035FF70;
+        float w = D_0035FF78;
+        float h2 = h - 60.0f;
+        float sy = h2 / h;
+        SetWideFrame(view, w, h, h2, sy);
+    }
+#pragma stale_hascall(0, 1)
+
+    ccs->drawEnv->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, 0x1E1E1E);
+
+
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    ccScFade_sc* fd = ectrl->fd;
+    ccBufferSampling_sc* bs = ectrl->bs;
+    ccBufferReverce_sc* br = ectrl->br;
+
+    ectrl->bsn = new BossSkillName(D_0035E470);
+    ccAnmNote* eventExNote; unsigned int eventExNoteParam;
+    while (GetParam(tscb, 1) == 0) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+
+
+
+            switch (eventExNoteParam) {
+            default:
+                switch (eventExNoteParam % 10) {
+                case 1:
+                    rn->Enable();
+                    break;
+                case 2:
+                    rn->flag = 0;
+                    break;
+                case 3:
+                    br->flag = 1;
+                    break;
+                case 4:
+                    br->flag = 0;
+                    break;
+                case 5:
+                    bs->Enable(1.01f, 0.0f, 0x50808080);
+                    bs->FadeIn(15);
+                    break;
+                case 6:
+                    bs->flag = 2;
+                    break;
+                case 7:
+                    fd->Entry(1, 0xFFFFFF, 0x80FFFFFF);
+                    break;
+                case 8:
+                    fd->Entry(1, 0x80FFFFFF, 0xFFFFFF);
+                    break;
+                }
+                break;
+            case 989:
+                fd->Entry(4, 0xFFFFFF, 0x80FFFFFF);
+                break;
+            case 910:
+
+                fd->Entry(12, 0x80FFFFFF, 0xFFFFFF);
+                break;
+            case 999: {
+
+
+                unsigned int tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
+                break;
+            } }
+        }
+
+
+        ectrl->Ctrl();
+
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
+
+    view->SetFrame(0.0f, 0.0f, D_0035FF78, D_0035FF70, D_0035FF78 / 2.0f, D_0035FF70 / 2.0f, 1.0f, 1.0f);
+
+
+    delete ectrl;
+
+
+    ccDeleteThread(tscb);
+    for (;;) tscb->Breath(1);
+}
 #line 2339
 
 static void Func_str9203(ccTscb* tscb)
@@ -4355,7 +4457,69 @@ static void Func_str1090(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9204__FP6ccTscb);
+static void Func_str9204(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccView* view;
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccBufferSampling_sc* bs;
+    ccBufferReverce_sc* br;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    SetEffLayerView(ccs);
+    view = ccs->defaultLayer->view;
+#pragma stale_hascall(1, 0, 1, 1, 1)
+    {
+        float h = D_0035FF70;
+        float w = D_0035FF78;
+        float h2 = h - 60.0f;
+        float sy = h2 / h;
+        SetWideFrame(view, w, h, h2, sy);
+    }
+#pragma stale_hascall(1, 1)
+    ccs->drawEnv->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, 0x1E1E1E);
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    bs = ectrl->bs;
+    br = ectrl->br;
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 1:
+                rn->Enable();
+                break;
+            case 2:
+                rn->flag = 0;
+                break;
+            case 3:
+                br->flag = 1;
+                break;
+            case 4:
+                br->flag = 0;
+                break;
+            case 5:
+#pragma stale_hascall(1)
+                bs->Enable(1.01f, 0.0f, 0x58808080);
+                bs->FadeIn(60);
+                break;
+            case 6:
+                bs->flag = 2;
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+#pragma stale_hascall(0, 0, 0, 1)
+    view->SetFrame(0.0f, 0.0f, D_0035FF78, D_0035FF70, D_0035FF78 / 2.0f, D_0035FF70 / 2.0f, 1.0f, 1.0f);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
 
 static const sceVu0FVECTOR hitRot3010[2] = { { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f } };
 static void Func_str3010(ccTscb* tscb)
@@ -5114,9 +5278,106 @@ void Func_str1620(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9504__FP6ccTscb);
+static void Func_str9504(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    if (strEffLayer) {
+        strEffLayer->view = ccs->defaultLayer[0].view;
+    }
+    ccView* view = ccs->defaultLayer[0].view;
+    {
+        float h = D_0035FF70;
+        float w = D_0035FF78;
+        float h2 = h - 60.0f;
+        float sy = h2 / h;
+        SetWideFrame(view, w, h, h2, sy);
+    }
+    ccs->drawEnv->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, 0x1E1E1E);
+    ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
+    ccScFade_sc* fd = ectrl->fd;
+    ccBufferSampling_sc* bs = ectrl->bs;
+    ectrl->bsn = new BossSkillName(&D_0035E470[5]);
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+    while (!GetParam(tscb, 1)) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam))) {
+            switch (eventExNoteParam) {
+            case 5:
+                bs->Enable(1.01f, 0.0f, 0x48808080);
+                break;
+            case 6:
+                bs->flag = 0; bs->execTime = 0; bs->fadeTime = 0;
+                break;
+            case 999:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
+                break;
+            }
+        }
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+    tscb->Breath(1);
+    view->SetFrame(0.0f, 0.0f, D_0035FF78, D_0035FF70, D_0035FF78 / 2.0f, D_0035FF70 / 2.0f, 1.0f, 1.0f);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
 
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9902__FP6ccTscb);
+static void Func_str9902(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccView* view;
+    ccStrEffectCtrl* ectrl;
+    ccBufferSampling_sc* bs;
+    int ccsnum;
+
+    SetEffLayerView(ccs);
+    view = ccs->defaultLayer->view;
+#pragma stale_hascall(1, 0, 1, 1, 1)
+    {
+        float h = D_0035FF70;
+        float w = D_0035FF78;
+        float h2 = h - 60.0f;
+        float sy = h2 / h;
+        SetWideFrame(view, w, h, h2, sy);
+    }
+    ectrl = new ccStrEffectCtrl(ccs);
+    bs = ectrl->bs;
+    ccsnum = ccs->ccsName[5] - '0';
+    ectrl->bsn = new BossSkillName(&D_0035E470[ccsnum + 1]);
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 13:
+            bs->Enable(1.001f, 0.0f, 0x60808080);
+            break;
+        case 23:
+            bs->FadeIn(40);
+            bs->flag = 2;
+            break;
+        case 45:
+            bs->flag = 0;
+            bs->execTime = 0;
+            bs->fadeTime = 0;
+            break;
+        case 194:
+#pragma stale_hascall(1)
+            bs->Enable(1.001f, 0.0f, 0x58808080);
+            bs->FadeIn(40);
+            bs->flag = 2;
+            break;
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+#pragma stale_hascall(1, 1, 1, 0, 1, 1)
+    view->SetFrame(0.0f, 0.0f, D_0035FF78, D_0035FF70, D_0035FF78 / 2.0f, D_0035FF70 / 2.0f, 1.0f, 1.0f);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
 
 static void Func_str9903(ccTscb* tscb)
 {
