@@ -100,6 +100,10 @@ void ccThBoss02(ccTscb* tscb)
     }
 }
 
+#line 336
+// FAKEMATCH: preserve v0/v1 load order in MWCC 3.0b38
+static inline void SetBlurAbgr(ccBossBlur* b, unsigned int c) { b->m_abgr = c; }
+
 ccBoss02::ccBoss02()
 {
     int i;
@@ -214,7 +218,7 @@ ccBoss02::ccBoss02()
 
     bossBlur = &_g_bossEffManager->m_blur;
     bossBlur->Enable();
-    bossBlur->m_abgr = DefaultARGB;
+    SetBlurAbgr(bossBlur, DefaultARGB);
     bossBlur->SetScale(1.01f);
     bossBlur->SetRot(0.02f);
 
@@ -364,20 +368,19 @@ void ccBoss02::Action()
         case 0:
             anm->frameSpd = 0xF00;
             actProccess++;
-            bossBlur->m_abgr = ExARGB;
+            SetBlurAbgr(bossBlur, ExARGB);
             return;
         case 1:
 
             if (actCount++ < 121) {
                 if (anmStatus) {
-                    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
-                    dirCou = RandDir();
-                    ccSeOn3DNote(195, pos, dirCou + 67);
+                    { const char* anmName = actAnmTbl[actNum]; anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName, 0), 0); }
+                    dirCou = RandDir(); ccSeOn3DNote(195, pos, dirCou + 67);
                 }
 
                 break;
             }
-            bossBlur->m_abgr = DefaultARGB;
+            SetBlurAbgr(bossBlur, DefaultARGB);
             anm->frameSpd = 256;
             actProccess++;
             ChangeAction(0, 0, 4);
@@ -1664,15 +1667,14 @@ void ccBoss02::Pattern10()
 
     RotPoint = 8.0f;
     APoint = 0.02f;
-    Zrot = 0.0f;
-
     switch (EscapeActCou) {
     case 0:
 
-        moveSpd = Zrot;
-        moveDirc = Zrot;
+
+        moveSpd = 0.0f;
+        moveDirc = 0.0f;
         Rot = dirc[2];
-        SubRot = Zrot;
+        SubRot = 0.0f;
         EnyFlg = 0;
         Alpha = 1.0f;
         EscapeActCou = 1;
@@ -1853,6 +1855,10 @@ void ccBoss02::Pattern11(int dist)
     SpdUp(250.0f, 5.0f);
 }
 
+#line 2642
+// FAKEMATCH: preserve add.s operand order in MWCC 3.0b38
+static inline float AddF(float a, float b) { return a + b; }
+
 void ccBoss02::SkillAttack()
 {
     int Skilltype;
@@ -1867,10 +1873,8 @@ void ccBoss02::SkillAttack()
         return;
     }
     if (cou++ == 90) {
-        if (_g_bossEffManager) {
-            _g_bossEffManager->OffCinemaMode();
-        }
-        bossBlur->m_abgr = DefaultARGB;
+        if (_g_bossEffManager) _g_bossEffManager->OffCinemaMode();
+        SetBlurAbgr(bossBlur, DefaultARGB);
         bossCam->SetMode(6, 0.0f, 0, 0);
         bossCam->Xrot = 0.0f;
         UnlockPlayer();
@@ -1937,10 +1941,9 @@ void ccBoss02::SkillAttack()
 
             return;
         }
-    }
-    else {
-        bossCam->Xrot = 0.01f + bossCam->Xrot;
-    }
+    } else { bossCam->Xrot = AddF(0.01f, bossCam->Xrot); }
+
+
 }
 
 void ccBoss02::DataDrainAtk()
@@ -2049,7 +2052,7 @@ void ccBoss02::ParticularCount()
     case 14:
     case 15:
         cou++;
-        return;
+        break;
     }
 }
 
@@ -2083,8 +2086,8 @@ void ccBoss02::CharALLHold()
 
 void ccBoss02::CharRangeHold()
 {
-    int i;
     int range;
+    int i;
 
     range = SkAtk->targetRange;
     for (i = 0; i < 3; i++) {
@@ -2187,7 +2190,7 @@ void ccBoss02::MagicSquare()
 
         cou = 1;
         EnyFlg = 0;
-        bossBlur->m_abgr = ExARGB;
+        SetBlurAbgr(bossBlur, ExARGB);
 
         CamDist = ccGetDist(CamPos, pos);
         break;
@@ -2215,7 +2218,8 @@ void ccBoss02::MagicSquare()
     case 2:
 
         if (EnyFlg == 0) {
-            bossBlur->m_abgr = DefaultARGB;
+
+            SetBlurAbgr(bossBlur, DefaultARGB);
             HideCommandTarget(this);
             Enyint = abs(ccRand() % 3);
             switch (Enyint) {
@@ -2404,7 +2408,7 @@ void ccBoss02::AllAttack()
         }
 #pragma stale_hascall(0, 0, 0, 1, 0, 1)
         if (actCount == 3) {
-            scFadeDef->EntryFlash(30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(30, 0x80FFFFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             EnyFlg = 0;
         }
@@ -2478,13 +2482,13 @@ void ccBoss02::IceAttack()
     ClearVector(Vec[2]);
     ClearVector(Vec[3]);
 
-    Y = dirc[2] + ccRandF(0.2f);
 
-    if (!(Y <= 3.1415927f)) {
-        Y -= 6.2831855f;
-    }
-    if (Y < -3.1415927f) {
-        Y += 6.2831855f;
+    Rot = dirc[2] + ccRandF(0.2f);
+
+
+    if (!(Rot <= 3.1415927f)) { Rot -= 6.2831855f; }
+    if (Rot < -3.1415927f) {
+        Rot += 6.2831855f;
     }
 
     sceVu0CopyVector(Vec[0], pos);
@@ -2492,13 +2496,9 @@ void ccBoss02::IceAttack()
     for (n = 0; n < 3; n++) {
         sceVu0UnitMatrix(Mat);
 
-        Y = (ccRand() % 5) * 100 + 1200;
-        Y = abs(Y);
-        Vec[1][0] = Y;
+        Vec[1][0] = abs((float)((ccRand() % 5) * 100 + 1200));
 
-        Z = (ccRand() % 6) * 100;
-        Z = abs(Z);
-        Vec[2][0] = Z;
+        Vec[2][0] = abs((float)((ccRand() % 6) * 100));
 
         Y = (ccRand() % 5) * 100;
         Y = abs(Y);
@@ -2584,13 +2584,9 @@ void ccBoss02::ThunderAttack()
     for (n = 0; n < 3; n++) {
         sceVu0UnitMatrix(Mat);
 
-        Y = (ccRand() % 5) * 100 + 1200;
-        Y = abs(Y);
-        Vec[1][0] = Y;
+        Vec[1][0] = abs((float)((ccRand() % 5) * 100 + 1200));
 
-        Z = (ccRand() % 6) * 100;
-        Z = abs(Z);
-        Vec[2][0] = Z;
+        Vec[2][0] = abs((float)((ccRand() % 6) * 100));
 
         Y = (ccRand() % 5) * 100;
         Y = abs(Y);
@@ -2673,13 +2669,9 @@ void ccBoss02::BlazeAttack()
     for (n = 0; n < 3; n++) {
         sceVu0UnitMatrix(Mat);
 
-        Y = (ccRand() % 5) * 100 + 1200;
-        Y = abs(Y);
-        Vec[1][0] = Y;
+        Vec[1][0] = abs((float)((ccRand() % 5) * 100 + 1200));
 
-        Z = (ccRand() % 6) * 100;
-        Z = abs(Z);
-        Vec[2][0] = Z;
+        Vec[2][0] = abs((float)((ccRand() % 6) * 100));
 
         Y = (ccRand() % 5) * 100;
         Y = abs(Y);
@@ -2858,7 +2850,7 @@ void ccBoss02Slave::EnemyAttackStream(int ID)
 
     case 2:
         OpenBossMenuStream(ccMenu, 41);
-        return;
+        break;
     }
 }
 
@@ -2965,7 +2957,7 @@ void ccBoss02Slave::SetStartPosition()
 
         sceVu0CopyVector(Pos, pos);
         Pos[2] += 150.0f;
-        return;
+        break;
     }
 }
 
@@ -3073,7 +3065,7 @@ void ccBoss02Slave::Think()
                 actAnmTbl = 0;
             }
         }
-        return;
+        break;
     }
 }
 
