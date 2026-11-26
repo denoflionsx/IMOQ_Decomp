@@ -395,7 +395,8 @@ void Audio_control::AddStrList()
 
 #line 453
 static const char* _KeepAudioStrings(int i) { return i == 0 ? STR_STR_MODE : (i == 1 ? STR_SND_MODE : "#G"); }
-#ifdef NON_MATCHING
+static inline signed char ClearFlagOf(ccSaveData* s) { return s->clearFlag; }
+
 int Audio_control::SelectMode()
 {
     char colortitle[30] = "";
@@ -471,8 +472,7 @@ int Audio_control::SelectMode()
 
         TimeAlphaCurDraw(21, 100, 0);
 
-        int cf = saveData->clearFlag;
-        if (volumeNum <= cf) {
+        if (ClearFlagOf(saveData) >= volumeNum) {
 
 
 
@@ -514,9 +514,7 @@ int Audio_control::SelectMode()
     return Mode;
 }
 
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SelectMode__13Audio_controlFv);
-#endif
+
 
 #line 616
 void Audio_control::Strlist()
