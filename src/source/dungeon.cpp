@@ -8046,7 +8046,6 @@ enter:
         { int _align = level ? 1 : 2; (void)_align; } \
     }
 
-#ifdef NON_MATCHING
 void DUNGEON::DrawMap()
 {
     static float r = 0.0f;
@@ -8070,8 +8069,8 @@ void DUNGEON::DrawMap()
 
     if (worldman->dungeonMapMode != 1 && worldman->specialRoom == -1) {
         if (mapHideFlag != 0) {
-            tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-            if (tex->bltData) { texp = (unsigned char*)tex->bltData->dataAdrs; } else { texp = 0; }
+            tex = (ccTexChunk*)ccs->GetChunkAdrsF(D_0073A590, 0);
+            SET_TEXTURE_DATA(texp, tex)
             for (j = 0; j < 200; j++) {
                 for (k = 199, i = 0; i < 200; k--, i++) {
                     switch (smallmap[level][i][j]) {
@@ -8283,14 +8282,6 @@ void DUNGEON::DrawMap()
         }
     }
 }
-#else
-extern "C" {
-    float D_003866B4 = 0.7f;
-    float D_00387070;
-    float D_006CA7D0[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-}
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", DrawMap__7DUNGEONFv);
-#endif
 
 void DUNGEON::MoveDoor(int here)
 {

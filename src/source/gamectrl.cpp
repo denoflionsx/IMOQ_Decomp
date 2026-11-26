@@ -695,7 +695,6 @@ inline ccSpcChar* SpcCharOf(ccChar* c)
 }
 
 #line 985
-#ifdef NON_MATCHING
 // Enemies, objects, then party; f widens the arc; 2 cycles
 ccChar* ccSelectTarget(int f)
 { ccCondition* con; ccChar* ct1[8]; ccChar* ct2[8]; int i; ccChar* cmnd; int ci1; int ci2; int tr; int cset; int fn; ccSpcChar* spc; int cia; int cn;
@@ -716,7 +715,7 @@ ccChar* ccSelectTarget(int f)
                         cset = 1;
                         if (cmnd->base->type & 0x700000F) {
 
-                            if (game->inBattle) {
+                            if (InBattle(game) != 0) {
                                 cset = 0;
                             }
 
@@ -843,9 +842,7 @@ ccChar* ccSelectTarget(int f)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSelectTarget__Fi);
-#endif
+
 #line 822
 
 // Returns 1 in range and arc, 2 in the wider battle arc
