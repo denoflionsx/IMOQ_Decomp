@@ -23711,7 +23711,521 @@ static short D_00680E70[5] = { 55, 51, 52, 53, 54 };
 
 // The Flag Race desk. Entry costs 100GP; then a rival Grunty is chosen, the race
 // runs with a pause menu, and the result pays out a prize, the first first place a wallpaper
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRaceMenu__10ccMenuCtrlFv);
+static inline void AddRacePrizeCount(int course, int rank)
+{
+    saveData->raceRankFlag[course - 1][rank - 1]++;
+}
+
+// FAKEMATCH: orders game->server load before saveData load for GusoRaceMenu
+static inline int RacePrizeCountOrdered(ccGame* g, int rank)
+{
+    ccSaveData* s;
+    int course;
+    course = *(int volatile*)&g->server;
+    s = *(ccSaveData* volatile*)&saveData;
+    return s->raceRankFlag[course - 1][rank - 1];
+}
+
+// FAKEMATCH: orders game->server load before saveData load while keeping caller rank in $a1
+static inline int RacePrizeCountOrderedRef(ccGame* g, ccSaveData*& s, int rank)
+{
+    int course = *(int volatile*)&g->server;
+    s = *(ccSaveData* volatile*)&saveData;
+    return s->raceRankFlag[course - 1][rank - 1];
+}
+
+void ccMenuCtrl::GusoRaceMenu()
+{
+    ccMenuList* ml;
+    int i;
+    int pad;
+    ccMsgData m;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        ml->disp = 4;
+        menuStatus = 0;
+        OpenTalk(raceEntryMsg, CharBaseName(cmndTarget));
+        proccess++;
+        break;
+    case 1:
+        if (ccMsg->Check(1)) {
+            ccChangeCmndTarget(0);
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 2:
+        if (waitCount++ >= 6) {
+            ml->x = 6;
+            ml->y = 2;
+            ml->my = ml->y;
+            ml->disp = 11;
+            menuStatus = 1;
+            exceptionDisp = 0;
+            ml->select = 0;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            SetKanji(menuKanji, dialogDefault);
+            OpenInfo1(ccKanjiStrSeparate(raceMenuHelp[0], 0));
+            proccess++;
+        }
+        break;
+    case 3:
+        Select(0, 0, 0);
+        pad = OkCancelPush();
+        if ((pad == saveData->assignPADok && ml->select == 1) || pad == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            waitCount = 0;
+            proccess += 2;
+        } else if (pad == saveData->assignPADok && ml->select == 0) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            int gold;
+            ccChar* pw; // FAKEMATCH: keeps plw.pw in $a0 and gold in $a1 without CSE on pw->base
+            pw = *(ccChar* volatile*)&plw.pw;
+            gold = pw->base->gold;
+            if (gold >= 100) {
+                gold -= 100;
+                if (gold > 9999999) {
+                    gold = 9999999;
+                }
+                (*(ccCharBaseParam* volatile*)&pw->base)->gold = gold;
+                proccess++;
+                break;
+            }
+
+            waitCount = 1;
+            proccess += 2;
+        }
+        break;
+    case 4:
+        if (!menuStatus) {
+            ml->select = 0;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 10;
+        }
+        break;
+    case 5:
+        if (!menuStatus) {
+            ccChangeCmndTarget(cmndTargetPrev);
+            m.emode = 0;
+            m.str[0] = 0;
+            m.str[1] = ccKanjiStrSeparate(raceMenuHelp[waitCount + 1], 0);
+            m.str[2] = ccKanjiStrSeparate(raceMenuHelp[waitCount + 1], 1);
+            m.str[3] = ccKanjiStrSeparate(raceMenuHelp[waitCount + 1], 2);
+            OpenTalk(&m, CharBaseName(cmndTarget));
+            proccess++;
+        }
+        break;
+    case 6:
+        if (ccMsg->Check(0)) {
+            BackMenu();
+        }
+        break;
+    case 10:
+        ml->x = 24;
+        ml->y = 3;
+        ml->my = ml->y;
+        if (ml->select < 0) {
+            ml->select = 0;
+        }
+
+        if (ml->select >= ml->y) {
+            ml->select = ml->y - 1;
+        }
+
+        menuStatus = 1;
+        ml->disp = 4;
+        exceptionDisp = 1;
+        ccChangeCmndTarget(0);
+        proccess++;
+        break;
+    case 11:
+        Select(0, 0, 0);
+        if (OkPush()) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            proccess++;
+            break;
+        }
+
+        m.emode = 0x100;
+        m.str[0] = 0;
+        m.str[1] = ccKanjiStrSeparate(raceMenuHelp[3], 0);
+        m.str[2] = 0;
+        m.str[3] = 0;
+        DispTalk(&m, CharBaseName(cmndTargetPrev));
+        break;
+    case 12:
+        if (!menuStatus) {
+            ml->page = ml->select;
+            ml->select = 0;
+            ml->x = 6;
+            ml->y = 2;
+            ml->my = ml->y;
+            ml->disp = 11;
+            menuStatus = 1;
+            exceptionDisp = 0;
+            SetKanji(menuKanji, dialogDefault);
+            OpenInfo1(ccKanjiStrSeparate(raceMenuHelp[4], 0));
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 13:
+        Select(0, 0, 0);
+        pad = OkCancelPush();
+        if ((pad == saveData->assignPADok && ml->select == 1) || pad == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            proccess++;
+        } else if (pad == saveData->assignPADok && ml->select == 0) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            cmndTargetPrev->EntryAffect(plw.pw, 0, 0, 0, 0);
+            proccess = 20;
+        }
+        break;
+    case 14:
+        if (!menuStatus) {
+            ml->select = ml->page;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 10;
+        }
+        break;
+    case 20:
+        ccStartGusoRace(ccGetGusoRaceRival(game->server)[ml->page].npcNum - 145);
+        proccess++;
+        break;
+    case 21:
+        if (gusoRace) {
+            if (gusoRace->finishFlag == 2 || gusoRace->finishFlag == 3) {
+                proccess = 30;
+                break;
+            }
+
+            if (gusoRace->startFlag && CancelPush()) {
+                ccSleepAllThread();
+                StillOn();
+                bgStatus = 1;
+                ml->select = 0;
+                proccess++;
+            }
+        }
+        break;
+    case 22:
+        menuStatus = 1;
+        ml->x = 8;
+        ml->y = 2;
+        ml->my = ml->y;
+        SetKanji(menuKanji, dialogContinue);
+        OpenInfo1(ccKanjiStrSeparate(raceMenuHelp[5], 0));
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        proccess++;
+        break;
+    case 23:
+        Select(0, 0, 0);
+        pad = OkCancelPush();
+        if ((pad == saveData->assignPADok && ml->select == 0) || pad == saveData->assignPADcancel) {
+            menuStatus = 3;
+            bgStatus = 3;
+            ccMsg->Close();
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            proccess++;
+        } else if (pad == saveData->assignPADok && ml->select == 1) {
+            ml->page = ml->select;
+            ccMsg->Close();
+            menuStatus = 3;
+            proccess += 2;
+        }
+        break;
+    case 24:
+        if (!menuStatus) {
+            proccess = 21;
+        }
+        break;
+    case 25:
+        if (!menuStatus) {
+            menuStatus = 1;
+            ml->x = 6;
+            ml->y = 2;
+            ml->my = ml->y;
+            ml->select = 1;
+            SetKanji(menuKanji, dialogDefault);
+            OpenInfo1(ccKanjiStrSeparate(raceMenuHelp[6], 0));
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 26:
+        Select(0, 0, 0);
+        pad = OkCancelPush();
+        if ((pad == saveData->assignPADok && ml->select == 1) || pad == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            proccess++;
+        } else if (pad == saveData->assignPADok && ml->select == 0) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            bgStatus = 3;
+            ccMsg->Close();
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            gusoRace->startFlag = 0;
+            gusoRace->finishFlag = 1;
+            proccess += 2;
+        }
+        break;
+    case 27:
+        if (!menuStatus) {
+            ml->select = ml->page;
+            proccess = 22;
+        }
+        break;
+    case 28:
+        if (gusoRace->finishFlag == 2 || gusoRace->finishFlag == 3) {
+            proccess = 40;
+        }
+        break;
+    case 30: {
+        char str[48];
+        char num[8];
+        int t;
+        int n;
+
+        // Times count 30 per second
+        str[0] = 0;
+        t = gusoRace->time;
+        n = t / 1800;
+        dec2sjis(n, num, 2, 2);
+        strcat(str, num);
+        strcat(str, ccKanjiStrSeparate(raceMenuHelp[7], 1));
+        t -= n * 1800;
+        n = t / 30;
+        dec2sjis(n, num, 2, 2);
+        strcat(str, num);
+        strcat(str, ccKanjiStrSeparate(raceMenuHelp[7], 2));
+        t -= n * 30;
+        dec2sjis(t * 100 / 30, num, 2, 2);
+        strcat(str, num);
+        strcat(str, ccKanjiStrSeparate(raceMenuHelp[7], 3));
+        m.emode = 0;
+        m.str[0] = 0;
+        m.str[1] = ccKanjiStrSeparate(raceMenuHelp[7], 0);
+        m.str[2] = str;
+        m.str[3] = 0;
+        OpenTalk(&m, CharBaseName(cmndTargetPrev));
+        proccess++;
+        break;
+    }
+    case 31:
+        if (ccMsg->Check(0)) {
+            if (gusoRace->rank > 0 && gusoRace->rank < 4) {
+                menuStatus = 1;
+                ml->disp = 4;
+                exceptionDisp = 2;
+                proccess++;
+                break;
+            }
+
+            proccess = 40;
+        }
+        break;
+    case 32:
+        if (OkCancelPush()) {
+            menuStatus = 3;
+            proccess = 40;
+        }
+        break;
+    case 40:
+        i = gusoRace->rank;
+        if (i == 1 && !RacePrizeCountOrdered(game, i)) {
+            i = 8;
+        }
+
+        ChangeEvMsg(raceResultMsgTbl[i], CharBaseName(cmndTargetPrev), -1, -1);
+        proccess++;
+        break;
+    case 41:
+        if (ccMsg->Check(1)) {
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 42:
+        if (waitCount++ > 6) {
+            ccSaveData* s42; // FAKEMATCH: keeps rank in $a1 and saveData in $a3/$a2
+            ccSaveData* s43;
+            char rank = gusoRace->rank;
+
+            if (rank == 1 && !RacePrizeCountOrderedRef(game, s42, rank)) {
+                proccess = 50;
+                break;
+            }
+
+            if (rank <= 0 || rank >= 4 || RacePrizeCountOrderedRef(game, s43, rank) < 3) {
+                proccess += 2;
+                break;
+            }
+
+            ChangeEvMsg(raceResultMsgTbl[5], CharBaseName(cmndTargetPrev), -1, -1);
+            proccess++;
+        }
+        break;
+    case 43:
+        if (ccMsg->Check(1)) {
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 44:
+        if (waitCount++ > 6) {
+            int rank = gusoRace->rank;
+            ccItemList* il;
+
+            gusoRace->overFlag = 1;
+            ccMenu->SetMenuForbid(1);
+            ccSleepAllThread();
+            StillOn();
+            bgStatus = 1;
+            // FAKEMATCH: the overload that reads saveData itself; retail colours this check apart from the others
+            if (rank <= 0 || rank >= 4 || RacePrizeCount(game->server, rank) < 3) {
+                il = &D_00680DD0[game->server - 1][rank];
+                itemNum = il->category << 16 | il->id;
+                if (rank > 0 && rank < 4) {
+                    AddRacePrizeCount(game->GetServer(), rank);
+                }
+            }
+            else {
+                il = &D_00680E20[game->server - 1][rank];
+                itemNum = il->category << 16 | il->id;
+            }
+
+            ChangeMenu(29);
+        }
+        break;
+    case 50: {
+        char str[64];
+        char num[8];
+
+        ccSleepAllThread();
+        StillOn();
+        bgStatus = 1;
+        strcpy(str, bookWallPaperAdd);
+        dec2sjis(D_00680E70[game->server], num, 3, 0);
+        strcat(str, num);
+        OpenInfo2(str, bookItemAddMsg);
+        ccSeOn(74);
+        SetWallFlag(saveData, D_00680E70[game->server] - 1);
+        proccess++;
+        break;
+    }
+    case 51:
+        if (ccMsg->Check(0)) {
+            bgStatus = 3;
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 52:
+        if (waitCount++ > 6) {
+            proccess++;
+        }
+        break;
+    case 53:
+        waitCount = 0;
+        for (i = 1; i <= 4; i++) {
+            if (saveData->raceRankFlag[i - 1][0] > 0) {
+                waitCount++;
+            }
+        }
+
+        if (waitCount >= 3) {
+            ChangeEvMsg(raceResultMsgTbl[7], CharBaseName(cmndTargetPrev), -1, -1);
+            waitCount = 0;
+            proccess++;
+            break;
+        }
+
+        proccess = 60;
+        break;
+    case 54:
+        if (ccMsg->Check(1)) {
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 55:
+        if (waitCount++ > 6) {
+            char str[56];
+            char num[8];
+
+            ccSleepAllThread();
+            StillOn();
+            bgStatus = 1;
+            strcpy(str, bookWallPaperAdd);
+            dec2sjis(D_00680E70[0], num, 3, 0);
+            strcat(str, num);
+            OpenInfo2(str, bookItemAddMsg);
+            ccSeOn(74);
+            SetWallFlag(saveData, D_00680E70[0] - 1);
+            proccess++;
+        }
+        break;
+    case 56:
+        if (ccMsg->Check(0)) {
+            bgStatus = 3;
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 57:
+        if (waitCount++ > 6) {
+            proccess = 60;
+        }
+        break;
+    case 60:
+        ChangeEvMsg(raceResultMsgTbl[6], CharBaseName(cmndTargetPrev), -1, -1);
+        waitCount = 0;
+        proccess = 43;
+        break;
+    }
+}
+
 
 // Mutation: the Flag Race course list beside each course's three rivals and their placings
 void ccMenuCtrl::GusoRaceMenuDisp()
