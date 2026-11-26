@@ -204,7 +204,9 @@ void ccMcPart::main()
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
-            *(u_long128*)lvec = 0;
+
+
+            ZeroVector(lvec);
 
             lvec[2] = 6.0f * sinf(DEG2RAD(cnt * 0x567));
 
@@ -324,14 +326,17 @@ void ccMcPart::main()
 
             speed -= sinf(radCnt);
 
-            *(u_long128*)lvec = 0;
+
+
+            ZeroVector(lvec);
             lvec[0] = speed;
 
             sceVu0CopyMatrix(lmat, mat);
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
-            *(u_long128*)lvec = 0;
+
+            ZeroVector(lvec);
             lvec[2] = -4.0f;
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
@@ -410,7 +415,7 @@ void ccMcPart::main()
     }
 }
 
-inline void ccMcPart::Create(ccStream*& s)
+void ccMcPart::Create(ccStream*& s)
 {
     status = 0;
     eff = new ccEff((ccEffChunk*)s->GetChunkAdrsF("EFF_xmagpat1", 0), 0);
