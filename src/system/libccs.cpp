@@ -1879,8 +1879,8 @@ static int xx;
 int drawScene;
 inline void ccStreamDrawLayerList::OffFlip()
 {
-    ccLayer* l;
     ccStreamDrawLayer* dl;
+    ccLayer* l;
 
     for (dl = root; dl; dl = dl->next) {
         l = dl->layer;
@@ -1892,8 +1892,8 @@ inline void ccStreamDrawLayerList::OffFlip()
 
 inline void ccStreamDrawLayerList::OnFlip()
 {
-    ccLayer* l;
     ccStreamDrawLayer* dl;
+    ccLayer* l;
 
     for (dl = root; dl; dl = dl->next) {
         l = dl->layer;
@@ -1924,7 +1924,52 @@ inline void ccStream::DrawScene()
 }
 
 // flag bits: 0 loop, 1 print status, 2 hold last frame
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", PlaySceneMain__8ccStreamFP6ccTscbPvUi);
+void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
+{
+    if (state & 0x80) {
+        ccPcmSound::active->StartPlay();
+    }
+
+    do {
+    top:
+        if (!(state & 0x10)) {
+            drawLayerList->OffFlip();
+            DecodeFrameSection();
+            drawLayerList->OnFlip();
+        }
+
+        tscb->Breath(1);
+        if (ctrl & 0x10) {
+            ctrl &= ~0x10;
+            goto end;
+        }
+
+        if (func) { ((void (*)(ccStream*))func)(this); }
+
+        NoteProcess();
+        DrawScene();
+        if (flag & 2) {
+            PrtDebugStatus(0, 26);
+        }
+
+        if (!(state & 0x10)) {
+            goto top;
+        }
+
+        if (flag & 1) {
+            ResetScene();
+            goto top;
+        }
+
+        if (!(flag & 4)) {
+            break;
+        }
+    } while (flag & 4);
+    tscb->Breath(2);
+end:
+    DelSceneObject();
+    state |= 0x20;
+}
 
 void ccStream::EndScene()
 {

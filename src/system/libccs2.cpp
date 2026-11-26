@@ -2070,8 +2070,50 @@ void ccStream::Decode_Texture()
 }
 
 #line 3811
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Pcm__8ccStreamFv);
+void ccStream::Decode_Pcm()
+{
+    class S {
+    public:
+        CCSTRM_PCM setPcm;
+    } s;
+    ccPcmSound* pcm;
+    int i;
+    int j;
 
+    readBuff->ReadStruct(&s, sizeof(s));
+    state |= 0x80;
+    pcm = ccPcmSound::GetActive();
+    if (pcm && s.setPcm.voice != pcm->voice) {
+        for (int k = 0; k < s.setPcm.dataNum * s.setPcm.dataSize; k++) {
+            readBuff->ReadU32();
+        }
+        return;
+    }
+
+    if (pcm) {
+        pcm->NextData();
+        pcmTransStream = this;
+    }
+
+    for (i = 0; i < s.setPcm.dataNum; i++) {
+        unsigned int* adrs = 0;
+        if (pcm) {
+            adrs = (unsigned int*)pcm->GetWriteBlock();
+        }
+        if (adrs) {
+            for (j = 0; j < s.setPcm.dataSize; j++) {
+                *adrs++ = readBuff->ReadU32();
+            }
+            pcm->SetWriteBlock();
+        }
+        else {
+            for (j = 0; j < s.setPcm.dataSize; j++) {
+                readBuff->ReadU32();
+            }
+        }
+    }
+}
+#line 3880
 void ccStream::DecodeFrameSection()
 {
     unsigned int nowf;
