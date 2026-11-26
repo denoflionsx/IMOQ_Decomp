@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\book.cpp"
 #include "source/book.h"
 #include "source/desktop_flags.h"
@@ -2404,12 +2403,13 @@ void BOOK::PadControl08()
 }
 
 // Ryu Book II: magic portal counts
-#ifdef NON_MATCHING
 void BOOK::Disp02()
 {
     int x;
     int y;
-    int num;
+    int num0;
+    int num1;
+    int num2;
     char s0[128];
     char s1[128];
     char help[128];
@@ -2434,9 +2434,15 @@ void BOOK::Disp02()
         curY = y;
     }
 
-    num = saveData->GetCircleCount();
+    num0 = saveData->GetCircleCount();
 
-    checkValue[0] = CheckBookLimit(0, num);
+
+
+
+
+
+
+    checkValue[0] = CheckBookLimit(0, num0);
 
     msg[1]->SetDrawPos(x, y);
     if (countOver) {
@@ -2455,7 +2461,7 @@ void BOOK::Disp02()
     else {
         msg[1]->SetColor(7);
     }
-    sprintf(s0, D_006D9760, num);
+    sprintf(s0, D_006D9760, num0);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
@@ -2471,7 +2477,7 @@ void BOOK::Disp02()
         if (sel == 0) {
             if (!countOver) {
 
-                sprintf(s0, D_006D9768, num);
+                sprintf(s0, D_006D9768, num0);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -2492,9 +2498,15 @@ void BOOK::Disp02()
         curX = x;
         curY = y + 20;
     }
-    num = saveData->circleCompleteFieldCount;
+    num1 = saveData->circleCompleteFieldCount;
 
-    checkValue[1] = CheckBookLimit(1, num);
+
+
+
+
+
+
+    checkValue[1] = CheckBookLimit(1, num1);
 
     msg[3]->SetDrawPos(x, y + 20);
     if (countOver) {
@@ -2509,7 +2521,7 @@ void BOOK::Disp02()
 
 
 
-    sprintf(s0, D_006D9760, num);
+    sprintf(s0, D_006D9760, num1);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[4], 1);
@@ -2528,7 +2540,7 @@ void BOOK::Disp02()
         if (sel == 1) {
             if (!countOver) {
 
-                sprintf(s0, D_006D9768, num);
+                sprintf(s0, D_006D9768, num1);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -2549,9 +2561,15 @@ void BOOK::Disp02()
         curX = x;
         curY = y + 40;
     }
-    num = saveData->circleCompleteDungeonCount;
+    num2 = saveData->circleCompleteDungeonCount;
 
-    checkValue[2] = CheckBookLimit(2, num);
+
+
+
+
+
+
+    checkValue[2] = CheckBookLimit(2, num2);
 
     msg[5]->SetDrawPos(x, y + 40);
     if (countOver) {
@@ -2566,7 +2584,7 @@ void BOOK::Disp02()
 
 
 
-    sprintf(s0, D_006D9760, num);
+    sprintf(s0, D_006D9760, num2);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[6], 1);
@@ -2585,7 +2603,7 @@ void BOOK::Disp02()
         if (sel == 2) {
             if (!countOver) {
 
-                sprintf(s0, D_006D9768, num);
+                sprintf(s0, D_006D9768, num2);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -2602,9 +2620,7 @@ void BOOK::Disp02()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp02__4BOOKFv);
-#endif
+
 #line 3969
 
 static inline int CountChar(CHARINFO* data)
@@ -3486,12 +3502,13 @@ void BOOK::Disp05()
 }
 
 // Ryu Book VI: treasure, object and idol counts
-#ifdef NON_MATCHING
 void BOOK::Disp06()
 {
     int x;
     int y;
-    int num;
+    int num0;
+    int num1;
+    int num2;
     char s0[128];
     char s1[128];
     char help[128];
@@ -3515,9 +3532,15 @@ void BOOK::Disp06()
         curX = x;
         curY = y;
     }
-    num = saveData->GetItemBoxCount();
+    num0 = saveData->GetItemBoxCount();
 
-    checkValue[0] = CheckBookLimit(0, num);
+
+
+
+
+
+
+    checkValue[0] = CheckBookLimit(0, num0);
 
     if (countOver) {
         msg[1]->SetColor(18);
@@ -3534,7 +3557,7 @@ void BOOK::Disp06()
     else {
         msg[2]->SetColor(7);
     }
-    sprintf(s0, D_006D9760, num);
+    sprintf(s0, D_006D9760, num0);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
@@ -3553,7 +3576,7 @@ void BOOK::Disp06()
         if (sel == 0) {
             if (!countOver) {
 
-                sprintf(s0, D_006D9768, num);
+                sprintf(s0, D_006D9768, num0);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -3575,9 +3598,15 @@ void BOOK::Disp06()
         curY = y + 20;
     }
 
-    num = saveData->itemObjCount;
+    num1 = saveData->itemObjCount;
 
-    checkValue[1] = CheckBookLimit(1, num);
+
+
+
+
+
+
+    checkValue[1] = CheckBookLimit(1, num1);
     msg[3]->SetDrawPos(x, y + 20);
     if (countOver) {
         msg[3]->SetColor(18);
@@ -3588,7 +3617,7 @@ void BOOK::Disp06()
     msg[3]->Disp(bookBreakCnt);
 
 
-    sprintf(s0, D_006D9760, num);
+    sprintf(s0, D_006D9760, num1);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[4], 1);
@@ -3609,7 +3638,7 @@ void BOOK::Disp06()
         if (sel == 1) {
             if (!countOver) {
 
-                sprintf(s0, D_006D9768, num);
+                sprintf(s0, D_006D9768, num1);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -3631,9 +3660,16 @@ void BOOK::Disp06()
         curY = y + 40;
     }
 
-    num = saveData->itemIdolCount;
 
-    checkValue[2] = CheckBookLimit(2, num);
+    num2 = saveData->itemIdolCount;
+
+
+
+
+
+
+
+    checkValue[2] = CheckBookLimit(2, num2);
     msg[5]->SetDrawPos(x, y + 40);
     if (countOver) {
         msg[5]->SetColor(18);
@@ -3644,7 +3680,7 @@ void BOOK::Disp06()
     msg[5]->Disp(bookIdolCnt);
 
 
-    sprintf(s0, D_006D9760, num);
+    sprintf(s0, D_006D9760, num2);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[6], 1);
@@ -3664,7 +3700,7 @@ void BOOK::Disp06()
         if (sel == 2) {
             if (!countOver) {
 
-                sprintf(s0, D_006D9768, num);
+                sprintf(s0, D_006D9768, num2);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -3681,9 +3717,7 @@ void BOOK::Disp06()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp06__4BOOKFv);
-#endif
+
 #line 4850
 
 // Ryu Book VII: fountain visits and symbols
