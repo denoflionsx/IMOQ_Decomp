@@ -1027,10 +1027,99 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
 }
 
 #line 3187
-int D_003080F0[10][2] = {
-    { 0, 0 }, { 16, 16 }, { -16, -16 }, { 0, 14 }, { -14, -8 }, { 14, -8 }, { 16, 16 }, { -16, 16 }, { 16, -16 }, { -16, -16 }
-};
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", TransShadowTex__14ccShadowPacketFi);
+void ccShadowPacket::TransShadowTex(int flag)
+{
+    static int zureTbl[10][2] = {
+        { 0, 0 }, { 16, 16 }, { -16, -16 }, { 0, 14 }, { -14, -8 }, { 14, -8 }, { 16, 16 }, { -16, 16 }, { 16, -16 }, { -16, -16 },
+    };
+    int num;
+    int ctrl;
+    BuffTransShdPacket* pk;
+    short w;
+    short h;
+    short tw;
+    short th;
+    short tbp0;
+    short tbw0;
+    sceVu0IVECTOR spos;
+    int i;
+    int base;
+    int zurex;
+    int zurey;
+
+    num = type < 2 ? multi : 1;
+    ctrl = shift;
+
+    pk = (BuffTransShdPacket*)zzGetWork(&layer.packetCtrl, num * sizeof(BuffTransShdGif00_Sprite) + 0xB0);
+    if (pk) {
+        PrependShadowPacket(&layer.packetCtrl, reinterpret_cast<sceDmaTag*>(pk), (unsigned int)(((num * sizeof(BuffTransShdGif00_Sprite) + 0xBF) >> 4) + 0x1FFFFFFF));
+
+        pk->nextTag.p[0] = 0;
+        pk->nextTag.p[1] = 0;
+
+        pk->vif0Tag[0] = 0;
+        pk->vif0Tag[1] = 0;
+        pk->vif0Tag[2] = 0x13000000;
+        pk->vif0Tag[3] = ((num * sizeof(BuffTransShdGif00_Sprite) + 0x90) >> 4) | 0x51000000;
+
+        w = 1 << buffTw;
+        h = 1 << buffTh;
+        tw = buffTw;
+        th = buffTh;
+
+        tbw0 = w < 64 ? 1 : w >> 6;
+        tbp0 = buffAdrs;
+        layer.view->GetScreenClip(spos);
+
+        ((ulong*)&pk->gif0.f1Tag)[0] = ((num * sizeof(BuffTransShdGif00_Sprite) + 0x80) >> 4) | (0x8000 | ((ulong)0x10AB4000 << 32));
+        ((ulong*)&pk->gif0.f1Tag)[1] = 0xEEEEEEEEEEEEEEEE;
+
+        pk->gif0.f1.texflusha = 0x3F;
+        pk->gif0.f1.texaa = 0x3B;
+        pk->gif0.f1.tex0a = 6;
+        pk->gif0.f1.tex1a = 0x14;
+        pk->gif0.f1.testa = 0x47;
+        pk->gif0.f1.zbufa = 0x4E;
+        pk->gif0.f1.alphaa = 0x42;
+        pk->gif0.f1.rgbaqa = 1;
+
+        *(ulong*)&pk->gif0.f1.texflush = 0;
+        *(ulong*)&pk->gif0.f1.texa = SCE_GS_SET_TEXA(alpha, 1, 0);
+        if (type == 2 || type == 3) {
+            *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
+            *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0x3F800000);
+        }
+        else if (!flag) {
+            *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
+            *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0, 0, 0, 0x80, 0x3F800000);
+        }
+        else {
+            *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 0, tw, th, 1, 0, 0, 0, 0, 0, 0);
+            *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0, 0, 0, alpha, 0x3F800000);
+        }
+        *(ulong*)&pk->gif0.f1.tex1 = SCE_GS_SET_TEX1(0, 0, 1, 0, 0, 0, 0);
+        *(ulong*)&pk->gif0.f1.test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
+        *(ulong*)&pk->gif0.f1.zbuf = SCE_GS_SET_ZBUF(0, 0, 1);
+        *(ulong*)&pk->gif0.f1.alpha = alphaBlendTbl[0];
+
+        for (i = 0; i < num; i++) {
+            pk->gif0.f1.sp[i].clampa = 8;
+            pk->gif0.f1.sp[i].uv0a = 3;
+            pk->gif0.f1.sp[i].xyz0a = 0xD;
+            pk->gif0.f1.sp[i].uv1a = 3;
+            pk->gif0.f1.sp[i].xyz1a = 5;
+
+            base = num * (num - 1) / 2;
+            zurex = zureTbl[i + base][0] * ctrl >> 4;
+            zurey = zureTbl[i + base][1] * ctrl >> 4;
+            *(ulong*)&pk->gif0.f1.sp[i].clamp = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
+            *(ulong*)&pk->gif0.f1.sp[i].xyz0 = SCE_GS_SET_XYZ(spos[0] + zurex, spos[1] + zurex, 0);
+            *(ulong*)&pk->gif0.f1.sp[i].xyz1 = SCE_GS_SET_XYZ(spos[2] + zurey, spos[3] + zurey, 0);
+            *(ulong*)&pk->gif0.f1.sp[i].uv0 = SCE_GS_SET_UV(0, 0);
+            *(ulong*)&pk->gif0.f1.sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
+        }
+    }
+}
 
 void ccShadowPacket::FillShadowBuff(unsigned char alpha)
 {
