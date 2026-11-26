@@ -534,7 +534,7 @@ void Audio_control::StartStream()
 {
     if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         if (StrNumList[listNO] <= ClearFlg) {
-            if (!saveData->voice && StrNumList[listNO] < 3) {
+            if (!saveData->voice && StrNumList[listNO] < 4) {
                 ccTscb* tsm = ccStartThread(ccThStrLock, 2, 0x800);
                 tsm->mask |= 2;
                 dtMenu->openReqNum = 7;
@@ -793,7 +793,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
             if (listNO == n + MinMax) {
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].SetColor(20);
-                if (!saveData->voice && BookLockFlg < 3) {
+                if (!saveData->voice && BookLockFlg < 4) {
                     Strkanji[n].SetColor(12);
                 }
                 Strkanji[n].Disp(strList->name);
@@ -809,7 +809,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
             }
             else {
                 Strkanji[n].SetColor(7);
-                if (!saveData->voice && BookLockFlg < 3) {
+                if (!saveData->voice && BookLockFlg < 4) {
                     Strkanji[n].SetColor(0);
                 }
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);

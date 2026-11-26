@@ -58,6 +58,6 @@ WaveData Wave[53] = {
     { "BGM 49", 1, -1, 4, "Bonus Track\0Cat Tank", 48 },
     { "BGM 50", 1, -1, 5, "Bonus Track\0.hack", 49 },
     { "Original 01", 1, -1, 0, "Desktop\0ALTIMIT Default", 50 },
-    { "BGM 51", -1, -1, -1, "'yasashii yoake'\0by See-Saw", 51 },
+    { "BGM 51", -1, -1, -1, "Yasashii Yoake\0by See-Saw", 51 },
     { DESKTOP_MEDIA_END, -1, -1, -1, "\0", 0 },
 };
