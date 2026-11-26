@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dungeon.cpp"
 
 #include "source/dungeon.h"
@@ -277,25 +276,6 @@ static inline ROOMDATA* FindEditRoom(EDITDUNGEON* edit, int floor, int block)
 static inline int ToDigit(int n)
 {
     return n + '0';
-}
-
-// Flag: type in the high half, number in the low byte
-static inline int ItemCodeFromGimmickFlag(int flag)
-{
-    int c0;
-    int c1;
-    int type;
-    int num;
-
-    type = flag >> 16;
-    num = flag & 0xFF;
-    c0 = num - num % 100;
-    c0 = c0 / 100 + '0';
-    c1 = num - num % 10;
-    c1 = c1 / 10 + '0';
-    num %= 10;
-    num = ToDigit(num);
-    return ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | num);
 }
 
 // Edit ID: type in the high half, number below; num receives the number
@@ -5144,7 +5124,6 @@ void DUNGEON::SetIDOL()
     }
 }
 
-#ifdef NON_MATCHING
 void DUNGEON::SetItemBox()
 {
     int i;
@@ -5267,17 +5246,19 @@ void DUNGEON::SetItemBox()
                 if (edit->gimname[i].flag) {
                     int c0;
                     int c1;
+                    int c2;
                     int type;
-                    int num;
-                    num = edit->gimname[i].flag & 0xFF;
-                    c0 = num - num % 100;
+
+                    c0 = edit->gimname[i].flag & 0xFF;
+                    c0 -= c0 % 100;
                     c0 = c0 / 100 + '0';
-                    c1 = num - num % 10;
+                    c1 = edit->gimname[i].flag & 0xFF;
+                    c1 -= c1 % 10;
                     c1 = c1 / 10 + '0';
-                    num %= 10;
-                    num = ToDigit(num);
+                    c2 = edit->gimname[i].flag & 0xFF;
+                    c2 = ToDigit(c2 % 10);
                     type = edit->gimname[i].flag >> 16;
-                    param.param[1] = ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | num);
+                    param.param[1] = ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | c2);
                 }
 
                 param.param[0] = gimIdx;
@@ -5332,12 +5313,6 @@ void DUNGEON::SetItemBox()
 
     worldman->dungeonback = 0;
 }
-#else
-extern "C" {
-    int D_006CA230[56] = { 6, 1, 0, 0, 17, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 0, 0, 0 };
-}
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetItemBox__7DUNGEONFv);
-#endif
 
 void DUNGEON::SetMagicCircle()
 {
