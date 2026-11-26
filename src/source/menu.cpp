@@ -1053,27 +1053,77 @@ static inline int NoizRand()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Disp__10ccMenuCtrlFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B3D0);
+#pragma dont_inline on
+extern "C" {
+void func_0053B3D0(ccSprite* s, float x, float y)
+{
+    s->dx = x;
+    s->dy = y;
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B3E0);
+void func_0053B3E0(ccSprite* s, ulong col)
+{
+    s->color[3][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
+    s->color[3][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B420);
+void func_0053B420(ccSprite* s, ulong col)
+{
+    s->color[2][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
+    s->color[2][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B460);
+void func_0053B460(ccSprite* s, ulong col)
+{
+    s->color[1][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
+    s->color[1][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B4A0);
+void func_0053B4A0(ccSprite* s, int a)
+{
+    s->color[3][1] = (s->color[3][1] & 0xFF) | ((ulong)a << 32);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B4C0);
+void func_0053B4C0(ccSprite* s, int a)
+{
+    s->color[2][1] = (s->color[2][1] & 0xFF) | ((ulong)a << 32);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B4E0);
+void func_0053B4E0(ccSprite* s, int a)
+{
+    s->color[1][1] = (s->color[1][1] & 0xFF) | ((ulong)a << 32);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B500);
+void func_0053B500(ccSprite* s, int a)
+{
+    s->color[0][1] = (s->color[0][1] & 0xFF) | ((ulong)a << 32);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B520);
+void func_0053B520(ccSprite* s, ulong c0, ulong c1, ulong c2, ulong c3)
+{
+    s->color[0][0] = (c0 & 0xFF) | ((c0 & 0xFF00) << 24);
+    s->color[0][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c0 & 0xFF0000) >> 16);
+    s->color[1][0] = (c1 & 0xFF) | ((c1 & 0xFF00) << 24);
+    s->color[1][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c1 & 0xFF0000) >> 16);
+    s->color[2][0] = (c2 & 0xFF) | ((c2 & 0xFF00) << 24);
+    s->color[2][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c2 & 0xFF0000) >> 16);
+    s->color[3][0] = (c3 & 0xFF) | ((c3 & 0xFF00) << 24);
+    s->color[3][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c3 & 0xFF0000) >> 16);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B5F0);
+void func_0053B5F0(ccSprite* s, ulong col)
+{
+    s->color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
+    s->color[0][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", func_0053B630);
+void func_0053B630(ccSprite* s, int x, int y)
+{
+    s->dx = x;
+    s->dy = y;
+}
+}
+#pragma dont_inline reset
 
 void ccMenuCtrl::SetPanelBure(int id, short bure)
 {
