@@ -92,7 +92,7 @@ public:
     /* 0x080 */ sceVu0FVECTOR anmRot;
     /* 0x090 */ sceVu0FMATRIX workMat;
     /* 0x0D0 */ ccParticleGenerator* bgGen[2];
-    /* 0x0D8 */ ccParticleGenerator* unkD8[10];
+    /* 0x0D8 */ ccParticleGenerator* reservedGen[10];
     /* 0x100 */ int creditIdx;
     /* 0x104 */ int kanjiNum;
     /* 0x108 */ unsigned char exitFlag;
@@ -141,7 +141,7 @@ public:
 }; /* size 0x150 */
 typedef char check_size_StfRoll4Ctrl[sizeof(StfRoll4Ctrl) == 0x150 ? 1 : -1];
 
-ccParticleGeneratorParam D_005CED90[11] = {
+ccParticleGeneratorParam stfRoll4GenParam[11] = {
     { 0, 0, 5, 1, 1, 1, 0, 150, 1.0f, 90, 190, 0, 16384, 0.0f, 5.0f, 0.1f, 0.1f, 0.0f, -32768, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 0, 5, 1, 1, 1, 0, 155, 1.0f, 30, 195, 0, 16384, 0.0f, 10.0f, 0.1f, 0.5f, 0.0f, -32768, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 1, 0, 1, 1, 0, 0, -1, 300.0f, 180, 104, 0, 12288, 1.5f, 2.0f, 0.6f, 0.0f, 0.2f, 0, 0, 256, 16, { -1, -1, -1, -1 } },
@@ -155,34 +155,27 @@ ccParticleGeneratorParam D_005CED90[11] = {
     { 0, 2, 1, 1, 0, 1, 0, -1, 20.0f, 120, 101, 0, 0, 0.2f, 20.0f, 0.1f, 0.1f, 0.0f, 0, 0, 144, 16, { -1, -1, -1, -1 } },
 };
 
-ccParticleForceFieldParam D_005CF000[11] = {
-    { 0, 0, 6, 0, 0.0f, { 1.0f, 1.8f, 180.0f, 1.0f } },
-    { 0, 0, 13, 0, 0.0f, { 1.0f, 0.0f, 0.0f, 1.0f } },
-    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.5f, 1.0f } },
-    { 0, 0, 6, 0, 0.0f, { 3.0f, 0.1f, 120.0f, 1.0f } },
-    { 0, 0, 6, 0, 0.0f, { 0.5f, 1.0f, 180.0f, 1.0f } },
-    { 0, 0, 3, 0, 0.0f, { 0.01f, 0.0f, 0.01f, 1.0f } },
-    { 0, 0, 6, 0, 0.0f, { 5.0f, 7.5f, 120.0f, 1.0f } },
-    { 0, 0, 6, 0, 0.0f, { 0.1f, 0.1f, 180.0f, 1.0f } },
-    { 0, 0, 2, 512, 0.0f, { 0.01f, 0.0f, 0.08f, 1.0f } },
-    { 0, 0, 6, 0, 0.0f, { 0.5f, 0.1f, 120.0f, 1.0f } },
-    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.01f, 1.0f } },
+ccParticleForceFieldParam stfRoll4FfParam[11] = {
+    { 0, 0, 6, 0, 0.0f, { 1.0f, 1.8f, 180.0f, 1.0f } }, { 0, 0, 13, 0, 0.0f, { 1.0f, 0.0f, 0.0f, 1.0f } },  { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.5f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 3.0f, 0.1f, 120.0f, 1.0f } }, { 0, 0, 6, 0, 0.0f, { 0.5f, 1.0f, 180.0f, 1.0f } }, { 0, 0, 3, 0, 0.0f, { 0.01f, 0.0f, 0.01f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 5.0f, 7.5f, 120.0f, 1.0f } }, { 0, 0, 6, 0, 0.0f, { 0.1f, 0.1f, 180.0f, 1.0f } }, { 0, 0, 2, 512, 0.0f, { 0.01f, 0.0f, 0.08f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 0.5f, 0.1f, 120.0f, 1.0f } }, { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.01f, 1.0f } },
 };
 
 // FAKEMATCH
 #pragma inline_depth(1)
-void func_004F0730(void* data)
+void ccThStaffRoll4Delete(void* data)
 {
     delete (StfRoll4Ctrl*)data;
 }
 #pragma inline_depth(8)
 
-void func_004F0950(void* data)
+void ccThStaffRoll4(void* data)
 {
     ccTscb* tscb = (ccTscb*)data;
     tscb->name = "STFROLL_VOL4";
     StfRoll4Ctrl* ctrl = new StfRoll4Ctrl;
-    tscb->func = func_004F0730;
+    tscb->func = ccThStaffRoll4Delete;
     tscb->tmng = ctrl;
     tscb->param[1] = (spointer)ctrl;
     ctrl->Init(0);
@@ -196,9 +189,9 @@ void func_004F0950(void* data)
     }
 }
 
-extern "C" void func_004F0A30()
+extern "C" void ccStartStaffRoll4()
 {
-    ccTscb* tscb = ccStartThread(func_004F0950, 0x42, 0x1000);
+    ccTscb* tscb = ccStartThread(ccThStaffRoll4, 0x42, 0x1000);
     tscb->param[0] = 0;
     while (tscb->param[0] == 0) {
         ccBreathThread(1);
@@ -240,7 +233,7 @@ void StfRoll4Ctrl::Reset()
         bgGen[i] = 0;
     }
     for (i = 0; i < 10; i++) {
-        unkD8[i] = 0;
+        reservedGen[i] = 0;
     }
     ClearVector(anmPos);
     ClearVector(anmRot);
@@ -314,7 +307,7 @@ void StfRoll4Ctrl::Init(int mode)
             SetKanjiType(&kanji[i], 4);
             kanji[i].SetDrawLayer(textLayer);
             kanji[i].SetColor(7);
-            PushCredit(&D_005CF1C0[creditIdx]);
+            PushCredit(&stfRoll4Credits[creditIdx]);
         }
         changeCamera(3);
         camPos[1] = -350.0f;
@@ -349,7 +342,7 @@ void StfRoll4Ctrl::Init(int mode)
         fadeAlpha = 0.0f;
         holdTimer = 240;
         creditList.clear();
-        PushCredit(&D_005CFC20[0]);
+        PushCredit(&stfRoll4EndMsg[0]);
         break;
 
     case 3:
@@ -471,7 +464,7 @@ void StfRoll4Ctrl::ParticleAdd()
                 StfRoll4Spline* sp = new StfRoll4Spline;
                 sp->Init();
                 SetSplineRoute(sp, 0);
-                ccParticleGenerator* gp = new ccParticleGenerator(&D_005CED90[6], 0, 0, 0, 0);
+                ccParticleGenerator* gp = new ccParticleGenerator(&stfRoll4GenParam[6], 0, 0, 0, 0);
                 gp->SyncPos(sp->curPos);
                 startParticleGenerator(gp);
                 sp->SetMainGen(gp);
@@ -561,10 +554,10 @@ void StfRoll4Ctrl::EffectUpdate()
             switch (sceneTimer) {
             case 1:
                 pos[2] = -200.0f;
-                bgGen[0] = new ccParticleGenerator(&D_005CED90[2], 0, 0, 0, 0);
+                bgGen[0] = new ccParticleGenerator(&stfRoll4GenParam[2], 0, 0, 0, 0);
                 sceVu0CopyVector(bgGen[0]->pos, pos);
                 startParticleGenerator(bgGen[0]);
-                bgGen[1] = new ccParticleGenerator(&D_005CED90[3], 0, 0, 0, 0);
+                bgGen[1] = new ccParticleGenerator(&stfRoll4GenParam[3], 0, 0, 0, 0);
                 sceVu0CopyVector(bgGen[1]->pos, pos);
                 startParticleGenerator(bgGen[1]);
                 break;
@@ -578,36 +571,34 @@ void StfRoll4Ctrl::EffectUpdate()
                 sceneTimer++;
             }
             switch (sceneTimer) {
-            case 1:
-                {
-                    StfRoll4Spline* sp = new StfRoll4Spline;
-                    sp->Init();
-                    sp->SetSpeed(0.002f);
-                    SetSplineRoute(sp, 1);
+            case 1: {
+                StfRoll4Spline* sp = new StfRoll4Spline;
+                sp->Init();
+                sp->SetSpeed(0.002f);
+                SetSplineRoute(sp, 1);
 
-                    gp = new ccParticleGenerator(&D_005CED90[7], &D_005CF000[4], &D_005CF000[5], 0, 0);
-                    gp->SyncPos(sp->curPos);
-                    startParticleGenerator(gp);
-                    sp->SetMainGen(gp);
+                gp = new ccParticleGenerator(&stfRoll4GenParam[7], &stfRoll4FfParam[4], &stfRoll4FfParam[5], 0, 0);
+                gp->SyncPos(sp->curPos);
+                startParticleGenerator(gp);
+                sp->SetMainGen(gp);
 
-                    gp = new ccParticleGenerator(&D_005CED90[6], &D_005CF000[6], 0, 0, 0);
-                    gp->SyncPos(sp->curPos);
-                    startParticleGenerator(gp);
-                    sp->AddSubGen(gp);
-                    sp->SetWaitCnt(-60);
-                    splineList.push_back(sp);
+                gp = new ccParticleGenerator(&stfRoll4GenParam[6], &stfRoll4FfParam[6], 0, 0, 0);
+                gp->SyncPos(sp->curPos);
+                startParticleGenerator(gp);
+                sp->AddSubGen(gp);
+                sp->SetWaitCnt(-60);
+                splineList.push_back(sp);
 
-                    pos[2] = -60.0f;
-                    gp = new ccParticleGenerator(&D_005CED90[4], &D_005CF000[3], 0, 0, 0);
-                    gp->SyncPos(sp->curPos);
-                    startParticleGenerator(gp);
+                pos[2] = -60.0f;
+                gp = new ccParticleGenerator(&stfRoll4GenParam[4], &stfRoll4FfParam[3], 0, 0, 0);
+                gp->SyncPos(sp->curPos);
+                startParticleGenerator(gp);
 
-                    pos[2] -= 10.0f;
-                    gp = new ccParticleGenerator(&D_005CED90[5], &D_005CF000[3], 0, 0, 0);
-                    gp->SyncPos(sp->curPos);
-                    startParticleGenerator(gp);
-                }
-                break;
+                pos[2] -= 10.0f;
+                gp = new ccParticleGenerator(&stfRoll4GenParam[5], &stfRoll4FfParam[3], 0, 0, 0);
+                gp->SyncPos(sp->curPos);
+                startParticleGenerator(gp);
+            } break;
             }
         }
         break;
@@ -618,37 +609,35 @@ void StfRoll4Ctrl::EffectUpdate()
     case 3:
         switch (sceneTimer) {
         case 0:
-            gp = new ccParticleGenerator(&D_005CED90[8], &D_005CF000[8], 0, 0, 0);
+            gp = new ccParticleGenerator(&stfRoll4GenParam[8], &stfRoll4FfParam[8], 0, 0, 0);
             sceVu0CopyVector(gp->pos, anmPos);
             startParticleGenerator(gp);
 
             pos[1] = -20.0f;
-            gp = new ccParticleGenerator(&D_005CED90[9], &D_005CF000[9], 0, 0, 0);
+            gp = new ccParticleGenerator(&stfRoll4GenParam[9], &stfRoll4FfParam[9], 0, 0, 0);
             sceVu0AddVector(pos, pos, anmPos);
             sceVu0CopyVector(gp->pos, pos);
             startParticleGenerator(gp);
             break;
 
-        case 2:
-            {
-                StfRoll4Spline* sp = new StfRoll4Spline;
-                sp->Init();
-                sp->SetSpeed(0.005f);
-                sp->SetWaitCnt(-60);
-                SetSplineRoute(sp, 2);
+        case 2: {
+            StfRoll4Spline* sp = new StfRoll4Spline;
+            sp->Init();
+            sp->SetSpeed(0.005f);
+            sp->SetWaitCnt(-60);
+            SetSplineRoute(sp, 2);
 
-                gp = new ccParticleGenerator(&D_005CED90[7], &D_005CF000[4], &D_005CF000[5], 0, 0);
-                gp->SyncPos(sp->curPos);
-                startParticleGenerator(gp);
-                sp->SetMainGen(gp);
+            gp = new ccParticleGenerator(&stfRoll4GenParam[7], &stfRoll4FfParam[4], &stfRoll4FfParam[5], 0, 0);
+            gp->SyncPos(sp->curPos);
+            startParticleGenerator(gp);
+            sp->SetMainGen(gp);
 
-                gp = new ccParticleGenerator(&D_005CED90[6], &D_005CF000[6], 0, 0, 0);
-                gp->SyncPos(sp->curPos);
-                startParticleGenerator(gp);
-                sp->AddSubGen(gp);
-                splineList.push_back(sp);
-            }
-            break;
+            gp = new ccParticleGenerator(&stfRoll4GenParam[6], &stfRoll4FfParam[6], 0, 0, 0);
+            gp->SyncPos(sp->curPos);
+            startParticleGenerator(gp);
+            sp->AddSubGen(gp);
+            splineList.push_back(sp);
+        } break;
         }
         if (sceneTimer < 31) {
             sceneTimer++;
@@ -666,7 +655,7 @@ void StfRoll4Ctrl::EffectUpdate()
             bookSpline->SetSpeed(0.004f);
             SetSplineRoute(bookSpline, 3);
 
-            gp = new ccParticleGenerator(&D_005CED90[10], &D_005CF000[0], &D_005CF000[10], 0, 0);
+            gp = new ccParticleGenerator(&stfRoll4GenParam[10], &stfRoll4FfParam[0], &stfRoll4FfParam[10], 0, 0);
             gp->SyncPos(bookSpline->curPos);
             startParticleGenerator(gp);
             bookSpline->SetMainGen(gp);
@@ -989,7 +978,7 @@ void StfRoll4Ctrl::PhaseCheck()
                 else if ((*it)->y < -fontHeight) {
                     creditIdx++;
                     PopCredit();
-                    PushCredit(&D_005CF1C0[creditIdx]);
+                    PushCredit(&stfRoll4Credits[creditIdx]);
                 }
             }
             break;
@@ -1008,7 +997,7 @@ void StfRoll4Ctrl::PhaseCheck()
                 holdTimer = 240;
                 logoDelay = 180;
                 PopCredit();
-                PushCredit(&D_005CFC20[creditIdx]);
+                PushCredit(&stfRoll4EndMsg[creditIdx]);
                 logoMask->SetTex("ending", "TEX_hack_url", 1);
                 if (creditEnd != 0) {
                     Init(3);

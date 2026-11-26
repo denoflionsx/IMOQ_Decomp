@@ -3,7 +3,6 @@
 #ifndef STFROLL_H
 #define STFROLL_H
 
-void ccThStaffRoll(void* data);
-extern "C" void func_004F0A30();
+extern "C" void ccStartStaffRoll4();
 
 #endif

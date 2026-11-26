@@ -18,25 +18,19 @@ static char* fellowAnimTbl[22] = {
 
 void ccThFellow19Delete(void*);
 
-#line 63
 void ccThFellow19(void* data)
 {
     ccTscb* tsm;
     int cmd;
 
-
-    tsm = (ccTscb*)data; cmd = tsm->param[0];
+    tsm = (ccTscb*)data;
+    cmd = tsm->param[0];
     tsm->name = "SPC_19";
     SetDeleteFunc(tsm, ccThFellow19Delete, 0);
 
-
-
-
     fw->tptr = tsm;
     for (;;) {
-
         tsm->Breath(1);
-
 
         if (fw->exitFlag) {
             break;
@@ -44,17 +38,13 @@ void ccThFellow19(void* data)
         fw->Main();
     }
 
-
     expulsionSpc(fw->SpcListNum);
-
 
     ccDeleteThread(tsm);
 }
 
-#line 99
 ccSpcChar* ccFellow19Start(int listNum, int cmd)
 {
-
     ccTscb* fTscb;
 
     fw = new ccFellow19(listNum);
@@ -64,7 +54,6 @@ ccSpcChar* ccFellow19Start(int listNum, int cmd)
     return fw;
 }
 
-#line 115
 void ccThFellow19Delete(void*)
 {
     int num;
@@ -72,29 +61,23 @@ void ccThFellow19Delete(void*)
     int pf;
     int recall;
     num = fw->SpcListNum;
-    del = fw->exitFlag; // FAKEMATCH: retail loads the 0xE1 flag byte before partyFlag; which flag is unknown
+    del = fw->exitFlag; // FAKEMATCH: forces byte 0xE1 load before partyFlag
     pf = fw->partyFlag;
     recall = fw->recallFlag;
 
     delete fw;
     fw = 0;
 
-
-    if ((del = pf) != 1 && !recall) ccSpcManager.DelSpc(num);
+    if ((del = pf) != 1 && !recall) {
+        ccSpcManager.DelSpc(num);
+    }
 }
 
-#line 135
 ccFellow19::ccFellow19(int listNum)
 {
-
-
-
     SetBaseParam(ccGetCharParam(19));
-
 
     SpcListNum = listNum;
 
-
     Initialize((char**)fellowAnimTbl);
-
 }

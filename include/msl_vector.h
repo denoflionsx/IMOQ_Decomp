@@ -86,8 +86,9 @@ public:
     T* allocate(unsigned int n)
     {
         T* p = static_cast<T*>(::operator new(n * sizeof(T)));
-        if (!p)
+        if (!p) {
             __msl_error("Memory allocation failure");
+        }
         return p;
     }
 
@@ -165,14 +166,12 @@ public:
     }
 };
 
-template <class C, class T>
-inline bool operator==(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, T>& y)
+template <class C, class T> inline bool operator==(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, T>& y)
 {
     return x.base() == y.base();
 }
 
-template <class C, class T>
-inline bool operator!=(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, T>& y)
+template <class C, class T> inline bool operator!=(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, T>& y)
 {
     return !(x == y);
 }
@@ -257,7 +256,6 @@ public:
     T* erase(T* position);
 }; /* size 0xc */
 
-#line 414
 template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned int n)
 {
     if (n >= size_)
@@ -303,16 +301,18 @@ template <class T, class Allocator> T* __vector_pod<T, Allocator>::erase(T* posi
 {
     T* e = end();
     unsigned int n = static_cast<unsigned int>(e - position) - 1;
-    if (n > 0)
+    if (n > 0) {
         __msl_copy(position + 1, e, position);
+    }
     --size_;
     return position;
 }
 
 template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
 {
-    if (n == 0)
+    if (n == 0) {
         return;
+    }
     const unsigned int m = max_size();
     if (n > m || size_ > m - n)
 #ifndef _MSL_NO_EXCEPTIONS
@@ -324,10 +324,12 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         T* e = end();
         unsigned int t1 = static_cast<unsigned int>(e - position);
         const T* xp = &x;
-        if (e - (t1 - n) <= xp && xp < e)
+        if (e - (t1 - n) <= xp && xp < e) {
             xp += n;
-        if (t1 > 0)
+        }
+        if (t1 > 0) {
             __msl_copy_backward(position, e, e + n);
+        }
         __msl_fill_n(position, n, *xp);
         size_ += n;
     }
@@ -338,10 +340,12 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         unsigned int newcap = cap();
         newcap = newcap ? newcap : 1;
         while (newsize > newcap) {
-            if (newcap < m / 2)
+            if (newcap < m / 2) {
                 newcap *= 2;
-            else
+            }
+            else {
                 newcap = m;
+            }
         }
         data() = alloc().allocate(newcap);
         __msl_fill_n(data() + pos, n, x);
@@ -444,16 +448,18 @@ template <class T, class Allocator> T* __vector_deleter<T, Allocator>::erase(T* 
 {
     T* e = end();
     unsigned int n = static_cast<unsigned int>(e - position) - 1;
-    if (n > 0)
+    if (n > 0) {
         __msl_copy(position + 1, e, position);
+    }
     --size_;
     return position;
 }
 
 template <class T, class Allocator> void __vector_deleter<T, Allocator>::insert(T* position, unsigned int n, const T& x)
 {
-    if (n == 0)
+    if (n == 0) {
         return;
+    }
     const unsigned int m = max_size();
     if (n > m || size_ > m - n)
 #ifndef _MSL_NO_EXCEPTIONS
@@ -479,8 +485,9 @@ template <class T, class Allocator> void __vector_deleter<T, Allocator>::insert(
             for (T* j = e; i < e; ++i, ++j, ++size_) {
                 alloc().construct(j, *i);
             }
-            if (e - (t1 - n) <= xp && xp < e)
+            if (e - (t1 - n) <= xp && xp < e) {
                 xp += n;
+            }
             __msl_copy_backward(position, position + (t1 - n), e);
         }
         __msl_fill_n(position, n, *xp);
@@ -491,10 +498,12 @@ template <class T, class Allocator> void __vector_deleter<T, Allocator>::insert(
         unsigned int newcap = cap();
         newcap = newcap ? newcap : 1;
         while (newsize > newcap) {
-            if (newcap < m / 2)
+            if (newcap < m / 2) {
                 newcap *= 2;
-            else
+            }
+            else {
                 newcap = m;
+            }
         }
         tmp.data() = tmp.alloc().allocate(newcap);
         tmp.cap() = newcap;
@@ -531,7 +540,6 @@ template <class T, class Allocator> __vector_deleter<T, Allocator>::~__vector_de
         alloc().deallocate(data_, cap());
     }
 }
-#line 102
 
 template <class T, bool is_pod = Metrowerks::is_POD<T>::value> class __vector_imp;
 
@@ -578,8 +586,7 @@ public:
     }
 }; /* size 0xc */
 
-template <class T>
-class __vector_imp<T, false> : private __vector_deleter<T, allocator<T> > {
+template <class T> class __vector_imp<T, false> : private __vector_deleter<T, allocator<T> > {
 public:
     using __vector_deleter<T, allocator<T> >::size_;
     using __vector_deleter<T, allocator<T> >::begin;

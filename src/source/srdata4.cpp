@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\srdata4.cpp"
 #include "source/srdata4.h"
 
-StfRoll4Text D_005CF1C0[221] = {
+StfRoll4Text stfRoll4Credits[221] = {
     { 0.0f, 400.0f, "       Japan Recording" },
     { 0.0f, 400.0f, " " },
     { 0.0f, 400.0f, "       Song (Chorus)" },
@@ -225,7 +225,7 @@ StfRoll4Text D_005CF1C0[221] = {
     { -1.0f, -1.0f, 0 },
 };
 
-StfRoll4Text D_005CFC20[3] = {
+StfRoll4Text stfRoll4EndMsg[3] = {
     { 0.0f, 200.0f, "                Project .hack" },
     { 0.0f, 200.0f, "\x81\x40           \x81\x40www.dothack.com" },
     { -1.0f, -1.0f, 0 },

@@ -2048,7 +2048,7 @@ char* noMoreDebuffMessages[SpcChatRowCount] = {
     "Diss izza on Lee we ken ink ski L I hav.",
 };
 
-// Mutation: the Peco Grunty guide's lines, one per breed
+// The Peco Grunty guide's lines, one per breed
 
 char* pgSearchMessages[9] = {
     "Mon ami! I smell #a this way!",

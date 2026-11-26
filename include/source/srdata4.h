@@ -8,7 +8,7 @@ struct StfRoll4Text {
     /* 0x8 */ char* str;
 }; /* size 0xc */
 
-extern StfRoll4Text D_005CF1C0[221];
-extern StfRoll4Text D_005CFC20[3];
+extern StfRoll4Text stfRoll4Credits[221];
+extern StfRoll4Text stfRoll4EndMsg[3];
 
 #endif
