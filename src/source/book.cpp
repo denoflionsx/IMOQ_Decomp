@@ -234,12 +234,14 @@ static int IsSpcOnline(int id)
     return ccSpcManager.CheckSpc(id);
 }
 
-static int IsNpcOnline(int id)
+static inline int IsNpcOnline(int id)
 {
-    ccEntryCtrl* ctrl = g_entCtrl;
-    ccEntryObj* obj = ctrl->npcHead;
-    int i = 0;
-    while (i < ctrl->npcNum) {
+    int i;
+    ccEntryObj* obj;
+
+    obj = g_entCtrl->npcHead;
+    i = 0;
+    while (i < g_entCtrl->npcNum) {
         if (obj->entParam.id == id) {
             return 1;
         }
@@ -255,7 +257,6 @@ static ccItemList* GetTpcTradeList(int i)
 }
 
 // 20 party characters, 36 NPCs, 14 traders and six more NPCs
-#ifdef NON_MATCHING
 static void SetCharInfo(CHARINFO* charinfo)
 {
     ccSpcParam* spc;
@@ -436,10 +437,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo++;
     }
 }
-#else
-void SetCharInfo(CHARINFO* charinfo);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", SetCharInfo__FP8CHARINFO);
-#endif
+
 
 // Four digits, leading zeros blanked
 static void itoa(char* s0, int num)
