@@ -5,6 +5,7 @@
 #include "source/sndlib.h"
 #include "source/stream.h"
 #include "source/world_man.h"
+#include "system/fade.h"
 #include "system/font.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -41,17 +42,7 @@ public:
     /* 0x198 */ float y3;
     /* 0x19C */ int loadDispFlag;
 
-    ccLoadDisp()
-    {
-        loadLayer = new ccLayer(0xFF, 0);
-        backLayer = new ccLayer(0xFF, 0);
-        back = ccStream::GetCCSAdrs("xdl_load");
-        backAnm = new ccAnm;
-        backAnm->SetAnm((ccAnmChunk*)back->GetChunkAdrsF("ANM_xdl_lod1", 0), 0);
-        backAnm->SetFogSw(0);
-        alpha = 0;
-        loadDispFlag = 1;
-    }
+    ccLoadDisp();
 
     ~ccLoadDisp();
     void setupInit();
@@ -80,6 +71,19 @@ inline void SetKt(ccKanji* k, int kt)
 #include "source/loaddisp_text.inc"
 
 static ccLoadDisp* ld;
+
+#line 129
+ccLoadDisp::ccLoadDisp()
+{
+    loadLayer = new ccLayer(0xFF, 0);
+    backLayer = new ccLayer(0xFF, 0);
+    back = ccStream::GetCCSAdrs("xdl_load");
+    backAnm = new ccAnm;
+    backAnm->SetAnm((ccAnmChunk*)back->GetChunkAdrsF("ANM_xdl_lod1", 0), 0);
+    backAnm->SetFogSw(0);
+    alpha = 0;
+    loadDispFlag = 1;
+}
 
 ccLoadDisp::~ccLoadDisp()
 {
@@ -202,9 +206,9 @@ void ccLoadDisp::townSetup()
     strcpy(dest2, townNameTbl[towntype + 1]);
 
     x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
-    y1 = 168.0f;
+    y1 = SCREEN_H / 2.0f - 24.0f;
     x2 = 256.0f - ccKanjiStrWidth(dest2, 2) / 2.0f;
-    y2 = 196.0f;
+    y2 = SCREEN_H / 2.0f + 4.0f;
 
     loadType = 0;
 }
@@ -251,9 +255,9 @@ void ccLoadDisp::fieldSetup()
     strcat(dest1, strB);
     strcat(dest1, " ");
     strcat(dest1, strC);
-    x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
+    x1 = SCREEN_W / 2.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
 
-    y1 = 182.0f;
+    y1 = SCREEN_H / 2.0f - 10.0f;
 
     loadType = 1;
 }
@@ -295,7 +299,7 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetTexPos(0, 0, 1);
         wakuMask->SetDrawSize(256.0f, 128.0f);
         wakuMask->SetTexelSize(0x100, 0x80);
-        wakuMask->SetPos(256.0f, 192.0f);
+        wakuMask->SetPos(SCREEN_W / 2.0f, SCREEN_H / 2.0f);
         wakuMask->SetCenter(-200.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
         wakuMask->SetAlpha(alpha);
@@ -304,7 +308,7 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetTexPos(0, 0x80, 1);
         wakuMask->SetDrawSize(144.0f, 128.0f);
         wakuMask->SetTexelSize(0x90, 0x80);
-        wakuMask->SetPos(256.0f, 192.0f);
+        wakuMask->SetPos(SCREEN_W / 2.0f, SCREEN_H / 2.0f);
         wakuMask->SetCenter(56.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
         wakuMask->SetAlpha(alpha);
