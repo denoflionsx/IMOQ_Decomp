@@ -36,11 +36,13 @@ The retail ELF is stripped, so the layouts take their unit boundaries and symbol
 from a reference build: Mutation's source compiled with Outbreak's compiler. Every
 reference function and data input was located in the Outbreak images by
 relocation-masked comparison, and the relocations of the matched code give the Outbreak
-addresses of the symbols it references. Units identical in every section compile from
-the Mutation source and ported units from their Outbreak source; the others link from
-Splat assembly until ported.
-Assembly data still holds raw words where a pointer-like value cannot be bound to a symbol,
-so the current build is not yet shiftable.
+addresses of the symbols it references. All code, data, rodata, bss, sdata, sbss, vtables, and constructors compile from C/C++
+source with zero remaining non-dotted assembly segments; only five `INCLUDE_ASM`
+functions remain (`Func_str7100` and `Func_str0710` in `main/source/strdemo`,
+`DUNGEON::SetItemBox` in `gcmn/source/dungeon`, and `ccMenuCtrl::GtListMenuDisp` and
+`ccMenuCtrl::GtRecordMenuDisp` in `gcmn/source/menu`) due to MWCC 3.0b38 vs.
+unreleased-retail register-allocation differences. Both `tools/verify_shift.py --delta 0x8000`
+and `tools/verify_shift.py --base 0x108000` pass across all five images.
 
 ```sh
 sudo apt install git python3-venv p7zip-full libc6-i386 clang lld
