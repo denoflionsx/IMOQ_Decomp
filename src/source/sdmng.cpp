@@ -415,7 +415,6 @@ int ccSaveSys::CheckClearData()
 }
 
 #line 450
-#if 0
 void ccSaveSys::MainProccess()
 {
     int chk;
@@ -448,9 +447,7 @@ void ccSaveSys::MainProccess()
     if ((result & 0xFFF) == 1) {
         return;
     }
-    SetPauseFlag(1, game);
     chk = ccMc->CheckPort(port, 0);
-    SetPauseFlag(0, game);
     if (chk == 0) {
         if (port == 0) {
             result = 0x2005;
@@ -565,7 +562,9 @@ void ccSaveSys::MainProccess()
         }
     }
 
-    SetPauseFlag(1, game);
+
+
+
     memset(infoTemp, -1, sizeof(infoTemp));
 
     switch (proccess) {
@@ -738,21 +737,31 @@ void ccSaveSys::MainProccess()
             result = 0x10014;
         }
 
-        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
+        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData) + sizeof(ccSaveDataEx));
         vol = volumeNum - 1;
         if (vol <= 0 || vol > 3) {
             vol = 1;
         }
 
-        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData), vol)) == 5) {
+
+
+        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData) + sizeof(ccSaveDataEx), vol)) == 5) {
+
             result = 0x2018;
         }
         else {
             info = saveSys->GetInfoPrev(fileNum);
-            SlotChecksum(sum0, sd, sizeof(ccSaveData));
-            unsigned short sum1 = info->sum;
+            sum0 = 0;
+
+
+            for (i = 0; i < (int)(sizeof(ccSaveData) + sizeof(ccSaveDataEx)); i++) {
+                im = *(unsigned char*)((spointer)sd + i);
+                sum0 += im;
+            }
+            sum1 = info->sum;
             if (sum1 == sum0) {
                 *saveData = *sd;
+                *saveDataEx = *(ccSaveDataEx*)(sd + 1);
                 result = 0x2017;
             }
             else {
@@ -861,24 +870,16 @@ void ccSaveSys::MainProccess()
         mkdirres = ccMc->MakeDir(port, 0);
         if (mkdirres == 9 || mkdirres == 6) {
             result = 0x2027;
-            break;
-        }
-        InitInfo();
-        info = saveSys->GetInfo(0);
-        if (ccMc->SaveSys(port, 0, info, sizeof(infoTemp)) == 5) {
-            result = 0x2027;
-        }
-        else {
-            result = 0x1026;
-        }
+            break; }
+        result = 0x1026;
         break;
     }
     }
-    SetPauseFlag(0, game);
+
+
+
+
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", MainProccess__9ccSaveSysFv);
-#endif
 #line 904
 
 void ccSaveSys::NextProccess(int sel)
