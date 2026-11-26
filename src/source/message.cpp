@@ -11,6 +11,7 @@
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/system.h"
+#include "include_asm.h"
 
 ccMessage* ccMsg;
 
@@ -301,63 +302,8 @@ void ccMessage::CloseInstant()
     windowStatus = 0;
 }
 
-void ccMessage::SetMsg(ccMsgData* m, char* n)
-{
-    signed short clm;
-    int i;
-    strCnt = 0;
-    if (m->emode & 0x100) {
-        clm = -1;
-        strLine = 4;
-    }
-    else {
-        clm = 0;
-        if (n || m->str[0]) {
-            strLine = 1;
-        }
-        else {
-            strLine = 0;
-        }
-    }
-
-    data = m;
-    msg.emode = m->emode;
-    msg.chain = m->chain;
-    name = n;
-    for (i = 0; i < 4; i++) {
-        if (m->str[i]) {
-            sf[i] = ccKanjiStrlen(m->str[i]);
-            strClm[i] = clm;
-
-            if (sf[i] < 73) {
-                CopyMessageString(this, i, m->str[i]);
-            }
-            else {
-                sf[i] = 0;
-                msg.str[i] = 0;
-            }
-        }
-        else if (i == 0 && name) {
-            sf[i] = ccKanjiStrlen(name);
-            strClm[i] = -1;
-
-            if (sf[i] < 73) {
-                CopyMessageString(this, i, name);
-            }
-            else {
-                sf[i] = 0;
-                msg.str[i] = 0;
-            }
-        }
-        else {
-            sf[i] = 0;
-            strClm[i] = 0;
-            msg.str[i] = 0;
-        }
-    }
-
-    cursol = 0;
-}
+#line 334
+INCLUDE_ASM("asm/main/nonmatchings/source/message", SetMsg__9ccMessageFP9ccMsgDataPc);
 
 void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
 {
@@ -813,64 +759,8 @@ ccChatMsg::~ccChatMsg()
     delete window;
 }
 
-void ccChatMsg::Disp(int t)
-{
-    sceVu0IVECTOR hv;
-    sceVu0FVECTOR pos;
-    unsigned int df;
-    sceVu0CopyVector(pos, FZeroVector);
-
-    window->SetDrawLayer(layer);
-
-    df = 0;
-    for (int i = 0; i < 4; i++) {
-        if (cf[i] > 0) {
-            if (!t) {
-                cf[i]--;
-            }
-        }
-        if (cf[i] > 0) {
-            if (ccCheckTarget(chatChar[i])) {
-                pos[2] = 0.9f * chatChar[i]->base->height;
-                if (ccCalcTagPosChar(chatChar[i], hv, pos, 0)) {
-                    scope[i][0] = hv[0] - cn[i] / 3;
-                    scope[i][1] = hv[1] - 16;
-                    scope[i][2] = cn[i];
-
-                    df |= 1 << i;
-                }
-            }
-            else {
-                cf[i] = 0;
-            }
-        }
-    }
-
-    CheckScope();
-
-    for (int i = 0, col, a; i < 4; i++) {
-        if (df & (1 << i)) {
-            col = 1;
-            if (chatChar[i] == ccPartyManager.GetMemberChar(0)) {
-                col = 0x12;
-            }
-
-            a = 72;
-            if (cf[i] < 10) {
-                a = cf[i] * 72 / 10;
-            }
-            DrawWindow(scope[i][0], scope[i][1], cn[i], col, a);
-
-            chat[i]->SetDrawLayer(layer);
-            chat[i]->SetDrawPos(scope[i][0], scope[i][1]);
-            chat[i]->SetColor(7);
-            chat[i]->SetAlpha(a * 128 / 72);
-
-            chat[i]->Disp(data[i], -1, 1.0f, 1.0f);
-        }
-    }
-    window->SendPacket();
-}
+#line 899
+INCLUDE_ASM("asm/main/nonmatchings/source/message", Disp__9ccChatMsgFi);
 
 void ccChatMsg::CheckScope()
 {
