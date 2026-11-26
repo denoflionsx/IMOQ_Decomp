@@ -8332,7 +8332,6 @@ void ccAI::ChatMessageVictory()
 }
 
 // Idle chatter outside battle
-#ifdef NON_MATCHING
 void ccAI::ChatMessageNeutral()
 {
     ccSpcChar* bp;
@@ -8373,12 +8372,12 @@ void ccAI::ChatMessageNeutral()
                 }
                 else {
                     i = 0;
-                    do {
+                    for (;;) {
                         n = (rand() >> 3) % pn;
-                        if (++i > 4) {
-                            goto giveup11;
-                        }
-                    } while (m == n);
+                        if (++i > 4) goto giveup11;
+                        if (m == n) continue;
+                        break;
+                    }
                     goto found11;
                 giveup11:
                     n = 0;
@@ -8386,7 +8385,10 @@ void ccAI::ChatMessageNeutral()
                     tp = (ccSpcChar*)getPartyMenberChar(n);
                 }
 
-                if (LevelOf(bp) + 1 < LevelOf(tp)) {
+
+                if (LevelOf(tp) > LevelOf(bp) + 1) {
+
+
                     ChatMessageFellowIsHighLevel(CharName(tp));
 
                     if (bp->CheckAction(1)) {
@@ -8412,12 +8414,12 @@ void ccAI::ChatMessageNeutral()
                 }
                 else {
                     i = 0;
-                    do {
+                    for (;;) {
                         n = (rand() >> 3) % pn;
-                        if (++i > 4) {
-                            goto giveup12;
-                        }
-                    } while (m == n);
+                        if (++i > 4) goto giveup12;
+                        if (m == n) continue;
+                        break;
+                    }
                     goto found12;
                 giveup12:
                     n = 0;
@@ -8472,9 +8474,6 @@ void ccAI::ChatMessageNeutral()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNeutral__4ccAIFv);
-#endif
 
 void ccAI::ChatMessageHealPlz()
 {
@@ -9097,7 +9096,6 @@ void ccAI::ChatMessageGratsLevelUp(ccChar* tp)
 }
 
 #line 13369
-#ifdef NON_MATCHING
 void ccAI::ChatMessageWalkingTalk()
 {
     int i;
@@ -9115,17 +9113,17 @@ void ccAI::ChatMessageWalkingTalk()
 
         if (pn <= 2) {
             tt = 0;
-        }
-        else { // Pick another member; give up after five draws
-            do {
-                tt = (rand() >> 3) % pn;
-                if (++i > 4) {
-                    goto giveup;
-                }
-            } while (tt == mn);
-            goto found;
-        giveup:
 
+
+        } else { // Pick another member; give up after five draws
+            for (;;) {
+                tt = (rand() >> 3) % pn;
+                if (++i > 4) goto giveup;
+                if (tt == mn) continue;
+                break;
+            }
+            goto found;
+giveup:
             tt = 0;
         found:;
         }
@@ -9133,9 +9131,6 @@ void ccAI::ChatMessageWalkingTalk()
         ChatMessage(walkingTalkMessages[MessageIndex()][(rand() >> 3) % 3], CharName(getPartyMenberChar(tt)), 0, 0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageWalkingTalk__4ccAIFv);
-#endif
 
 void ccAI::ChatMessagePhysicalTolerance()
 {
