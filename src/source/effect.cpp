@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect.cpp"
 #include "source/effect.h"
 #include "cchalt.h"
@@ -355,9 +356,7 @@ ccEffectTbl effectStrTbl[4] = {
     { "particle", "CMP_x032", 0 },
     { 0, 0, 6 },
 };
-// Unused
-static ccFileList effectFileList[12];
-static ccFileList effectFileList2[12];
+// Unused; retail's link dropped them
 ccParticleForceFieldParam ccpffpSmoke1 = { 1, 0, 6, 0, 0.0f, { 0.5f, 20.0f, 900.0f, 1.0f } };
 ccParticleForceFieldParam ccpffpSmoke2 = { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.02f, 1.0f } };
 ccParticleForceFieldParam ccpffpSmoke3 = { 1, 0, 11, 0xFFD0, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } };
@@ -412,6 +411,8 @@ ccParticleForceFieldParam hitPhotonDummyF2 = { 1, 0, 6, 0, 0.0f, { 4.0f, 1.0f, 3
 ccParticleGenerator hitPhotonDummyG(0, 0, 0, 0, 0);
 ccParticleGenerator hitPhotonDummyStrG(0, 0, 0, 0, 0);
 
+#line 981
+#pragma auto_inline off
 void ccSetQuaternion(float* q, float* v, float w)
 {
     sceVu0FVECTOR t;
@@ -420,8 +421,11 @@ void ccSetQuaternion(float* q, float* v, float w)
     t[3] = cos(0.5f * w);
     sceVu0CopyVector(q, t);
 }
+#pragma auto_inline reset
 
 // Shortest-arc rotation from b to a
+#if 0
+#pragma auto_inline off
 int ccQuaternionArc(float* q, float* a, float* b)
 {
     float axis[4];
@@ -448,12 +452,20 @@ int ccQuaternionArc(float* q, float* a, float* b)
 
     return 0;
 }
+#pragma auto_inline reset
+#else
+int ccQuaternionArc(float* q, float* a, float* b);
+INCLUDE_ASM("asm/main/nonmatchings/source/effect", ccQuaternionArc__FPfPfPf);
+#endif
 
+#pragma auto_inline off
 float ccQuaternionAngle(float* q)
 {
     return 2.0f * acosf(q[3]);
 }
+#pragma auto_inline reset
 
+#pragma auto_inline off
 void ccQuaternionAxis(float* v, float* q)
 {
     float t[4];
@@ -462,6 +474,7 @@ void ccQuaternionAxis(float* v, float* q)
     t[3] = 1.0f;
     sceVu0CopyVector(v, t);
 }
+#pragma auto_inline reset
 
 const int QX = 0;
 const int QY = 1;
@@ -469,6 +482,7 @@ const int QZ = 2;
 const int QW = 3;
 
 // Commas keep it within the 14-statement auto-inline limit
+#pragma auto_inline off
 void ccQuaternionToMatrix(sceVu0FVECTOR* m, float* q)
 {
     float norm;
@@ -493,6 +507,7 @@ void ccQuaternionToMatrix(sceVu0FVECTOR* m, float* q)
     m[0][1] = xy - wz, m[1][1] = 1.0f - (xx + zz), m[2][1] = yz + wx;
     m[0][2] = xz + wy, m[1][2] = yz - wx, m[2][2] = 1.0f - (xx + yy);
 }
+#pragma auto_inline reset
 
 // FAKEMATCH: the original placement of this effect helper is unknown.
 static int PawSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out)
@@ -643,7 +658,7 @@ ccEffectCtrl::ccEffectCtrl(int sw)
         }
 
         effSBL = new ccLayer(60, sysLayer.view);
-        effSBL->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+        effSBL->SetFrame(0, 0, SCREEN_W, SCREEN_H);
     }
 
     ccpfSmoke1.param = &ccpffpSmoke1;
@@ -669,6 +684,8 @@ ccEffectCtrl::ccEffectCtrl(int sw)
     }
 }
 
+
+#line 1384
 ccEffectCtrl::~ccEffectCtrl()
 {
     int i;
@@ -802,10 +819,12 @@ ccEffect* ccNewEffect(int e)
     return effc->NewEffect(e, 0);
 }
 
+#pragma auto_inline off
 ccEffect2* ccNewEffect2(int e)
 {
     return effc->NewEffect2(e);
 }
+#pragma auto_inline reset
 
 #line 1792
 void ccEffect::InitEffect(int effectID, int sw)
@@ -871,7 +890,7 @@ void ccEffect::InitEffect(int effectID, int sw)
     case 4:
     case 5:
         effPtr = new ccEff((ccEffChunk*)cp->adrs[effectID], 1);
-        static_cast<ccEff*>(effPtr)->SetPrim(static_cast<ccEff*>(effPtr)->GetPrim() & ~(ulong)0x20);
+        static_cast<ccEff*>(effPtr)->prim = static_cast<ccEff*>(effPtr)->GetPrim() & ~(ulong)0x20;
         break;
     case 1:
 
@@ -905,6 +924,7 @@ static inline void EffHalt()
 static float effSR = 0.8f;
 static float panelCamDist = 1000.0f;
 
+float* ccEffTargetPos(ccChar* t);
 void ccEffect::Main()
 {
     class S {
@@ -1475,10 +1495,8 @@ void ccEffect::Main()
         float TRANS_Z[2][4] = { { 50.0f, 60.0f, 70.0f, 80.0f }, { 93.75f, 112.5f, 131.25f, 150.0f } };
         short ROT_Z[2] = { 0x4000, -0x4000 };
 
-        anmCnt = cnt;
-        if (anmCnt > anmTime) {
-            anmCnt = anmTime;
-        }
+        if (cnt > anmTime) { anmCnt = anmTime; }
+        else { anmCnt = cnt; }
 
         if (temp[0].i) {
             sceVu0AddVector(pos, posT, offset);
@@ -1533,10 +1551,8 @@ void ccEffect::Main()
         };
         short ROT_Z[4] = { 0x4000, -0x4000, 0x4000, -0x4000 };
 
-        anmCnt = cnt;
-        if (anmCnt > anmTime) {
-            anmCnt = anmTime;
-        }
+        if (cnt > anmTime) { anmCnt = anmTime; }
+        else { anmCnt = cnt; }
 
         if (temp[0].i) {
             sceVu0AddVector(pos, posT, offset);
@@ -1607,7 +1623,7 @@ void ccEffect::Main()
                     sceVu0Normalize(speed, speed);
                 }
                 else {
-                    *(u_long128*)speed = 0;
+                    ZeroVector(speed);
                 }
             }
         }
@@ -1618,9 +1634,8 @@ void ccEffect::Main()
                 if (cnt >= downTime - 13) {
                     speed[2] *= effSR;
                 }
-            }
-            else if (cnt == downTime) {
-                *(u_long128*)speed = 0;
+            } else if (cnt == downTime) {
+                ZeroVector(speed);
             }
         }
         else {
@@ -1733,7 +1748,7 @@ void ccEffect::Main()
             int vibrateCycle = 5;
             float vibrateOffset;
 
-            os0 = temp[0].s[0];
+            os0 = (short)temp[0].i;
             temp[0].i += 0x10000 / vibrateCycle;
             os1 = temp[0].s[0];
             vibrateOffset = velocity * sinf(DEG2RAD(os1));
@@ -1781,7 +1796,7 @@ void ccEffect::Main()
             int vibrateCycle = 5;
             float vibrateOffset;
 
-            os0 = temp[0].s[0];
+            os0 = (short)temp[0].i;
             temp[0].i += 0x10000 / vibrateCycle;
             os1 = temp[0].s[0];
             vibrateOffset = velocity * sinf(DEG2RAD(os1));
@@ -1827,7 +1842,7 @@ void ccEffect::Main()
             int vibrateCycle = 5;
             float vibrateOffset;
 
-            os0 = temp[0].s[0];
+            os0 = (short)temp[0].i;
             temp[0].i += 0x10000 / vibrateCycle;
             os1 = temp[0].s[0];
             vibrateOffset = velocity * sinf(DEG2RAD(os1));
@@ -1879,7 +1894,7 @@ void ccEffect::Main()
                 }
                 else {
                     sceVu0Normalize(v, v);
-                    ccQuaternionArc(q, v, rot);
+                    ccQuaternionArc(q, rot, v);
                     deg = ccQuaternionAngle(q);
                     ccQuaternionAxis(v, q);
                     dd = RAD2DEG(deg);
@@ -1887,7 +1902,8 @@ void ccEffect::Main()
                         dd = temp[0].s[0];
                     }
 
-                    ccSetQuaternion(q, v, DEG2RAD(dd));
+                    deg = DEG2RAD(dd);
+                    ccSetQuaternion(q, v, deg);
                     ccQuaternionToMatrix(m, q);
                     sceVu0ApplyMatrix(rot, m, rot);
                     sceVu0Normalize(rot, rot);
@@ -2525,7 +2541,7 @@ void ccEffect::Main()
             ccThunderBoltElement* bep;
 
             pos[2] = temp[0].f;
-            eff2 = effc->NewEffect2(0);
+            eff2 = ccNewEffect2(0);
             bep = new ccThunderBoltElement(pos, 1, 1.0f, 1, &skillThunderEff);
             eff2->effPtr = bep;
             ccSeOn3D(0x29, pos);
@@ -2558,7 +2574,7 @@ void ccEffect::Main()
                 ZeroVector(pp);
                 pp[2] = temp[1].f;
                 gp = new ccParticleGenerator(&particleGeneratorTbl[222], 0, 0, 0, 0);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 sceVu0CopyVector(gp->offset, pp);
                 startParticleGenerator(gp);
             }
@@ -2566,7 +2582,7 @@ void ccEffect::Main()
                 ZeroVector(pp);
                 pp[2] = temp[1].f;
                 gp = new ccParticleGenerator(&particleGeneratorTbl[223], 0, 0, 0, 0);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 sceVu0CopyVector(gp->offset, pp);
                 startParticleGenerator(gp);
             }
@@ -2574,16 +2590,16 @@ void ccEffect::Main()
                 ZeroVector(pp);
                 pp[2] = temp[1].f;
                 gp = new ccParticleGenerator(&particleGeneratorTbl[224], 0, 0, 0, 0);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 sceVu0CopyVector(gp->offset, pp);
                 startParticleGenerator(gp);
             }
             else if (cnt == 40) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[225], 0, 0, 0, 0);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 startParticleGenerator(gp);
                 gp = new ccParticleGenerator(&particleGeneratorTbl[226], 0, 0, 0, 0);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 startParticleGenerator(gp);
             }
             else if (cnt == 50) {
@@ -2623,7 +2639,7 @@ void ccEffect::Main()
             ZeroVector(pp);
             pp[2] = temp[0].f;
             gp = new ccParticleGenerator(&particleGeneratorTbl[82], 0, 0, 0, 0);
-            gp->SyncPos(PosOf(targetPtr));
+            gp->SyncPos(ccEffTargetPos(targetPtr));
             sceVu0CopyVector(gp->offset, pp);
             startParticleGenerator(gp);
         }
@@ -2637,7 +2653,7 @@ void ccEffect::Main()
             ZeroVector(pp);
             pp[2] = temp[0].f;
             gp = new ccParticleGenerator(&particleGeneratorTbl[82], 0, 0, 0, 0);
-            gp->SyncPos(PosOf(targetPtr));
+            gp->SyncPos(ccEffTargetPos(targetPtr));
             sceVu0CopyVector(gp->offset, pp);
             startParticleGenerator(gp);
         }
@@ -2662,13 +2678,13 @@ void ccEffect::Main()
                 ZeroVector(pp);
                 pp[2] = temp[0].f;
                 sceVu0CopyVector(gp->offset, pp);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 startParticleGenerator(gp);
                 gp = new ccParticleGenerator(&particleGeneratorTbl[pgt2[-id - 1]], 0, 0, 0, 0);
                 ZeroVector(pp);
                 pp[2] = temp[0].f;
                 sceVu0CopyVector(gp->offset, pp);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 startParticleGenerator(gp);
                 break;
             case 55:
@@ -2676,7 +2692,7 @@ void ccEffect::Main()
                 ZeroVector(pp);
                 pp[2] = temp[0].f;
                 sceVu0CopyVector(gp->offset, pp);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 startParticleGenerator(gp);
                 break;
             case 30:
@@ -2684,7 +2700,7 @@ void ccEffect::Main()
                 ZeroVector(pp);
                 pp[2] = temp[0].f;
                 sceVu0CopyVector(gp->offset, pp);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 startParticleGenerator(gp);
                 break;
             }
@@ -2743,13 +2759,13 @@ void ccEffect::Main()
             ZeroVector(pos);
             pos[2] = 0.5f * targetPtr->base->height;
             sceVu0CopyVector(gp->offset, pos);
-            gp->SyncPos(PosOf(targetPtr));
+            gp->SyncPos(ccEffTargetPos(targetPtr));
             startParticleGenerator(gp);
             gp = new ccParticleGenerator(&particleGeneratorTbl[127], 0, 0, 0, 0);
             ZeroVector(pos);
             pos[2] = 0.5f * targetPtr->base->height;
             sceVu0CopyVector(gp->offset, pos);
-            gp->SyncPos(PosOf(targetPtr));
+            gp->SyncPos(ccEffTargetPos(targetPtr));
             startParticleGenerator(gp);
             break;
         case 30:
@@ -2757,7 +2773,7 @@ void ccEffect::Main()
             ZeroVector(pos);
             pos[2] = 0.5f * targetPtr->base->height;
             sceVu0CopyVector(gp->offset, pos);
-            gp->SyncPos(PosOf(targetPtr));
+            gp->SyncPos(ccEffTargetPos(targetPtr));
             startParticleGenerator(gp);
             break;
         }
@@ -3117,7 +3133,7 @@ void ccEffect::Main()
             tp[3] = 1.0f;
             ccTransPosP2W(tp, tp);
             for (; i != 0; i--) {
-                eff2 = effc->NewEffect2(1);
+                eff2 = ccNewEffect2(1);
                 bep = new ccThunderBoltElement(tp, 1, 250.0f, abs(ccRand() & 7) + 1, &skillThunderEff2);
                 eff2->effPtr = bep;
             }
@@ -3228,13 +3244,13 @@ void ccEffect::Main()
 
             if (cnt == 4) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[214], 0, 0, 0, 0);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 gp->pTexMod = tableAbilityUpS3[checkEffAbilityColor(param)];
                 startParticleGenerator(gp);
             }
             else if (cnt == 10) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[215], 0, 0, 0, 0);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 gp->pTexMod = tableAbilityUpS4[checkEffAbilityColor(param)];
                 startParticleGenerator(gp);
             }
@@ -3254,11 +3270,11 @@ void ccEffect::Main()
 
             if ((cnt - 30) % 45 == 0) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[212], 0, 0, 0, 0);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 gp->pTexMod = tableAbilityUpS1[checkEffAbilityColor(param)];
                 startParticleGenerator(gp);
                 gp = new ccParticleGenerator(&particleGeneratorTbl[213], 0, 0, 0, 0);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 ZeroVector(p);
                 p[2] += 50.0f;
                 sceVu0CopyVector(gp->offset, p);
@@ -3267,7 +3283,7 @@ void ccEffect::Main()
             }
             else if ((cnt - 30) % 45 == 20) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[214], 0, 0, 0, 0);
-                gp->SyncPos(PosOf(targetPtr));
+                gp->SyncPos(ccEffTargetPos(targetPtr));
                 gp->pTexMod = tableAbilityUpS3[checkEffAbilityColor(param)];
                 startParticleGenerator(gp);
             }
@@ -3282,15 +3298,15 @@ void ccEffect::Main()
             sceVu0FVECTOR p;
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[220], 0, 0, 0, 0);
-            gp->SyncPos(PosOf(targetPtr));
+            gp->SyncPos(ccEffTargetPos(targetPtr));
             gp->pTexMod = tableAbilityDownS1[checkEffAbilityColor(param)];
             startParticleGenerator(gp);
             gp = new ccParticleGenerator(&particleGeneratorTbl[221], 0, 0, 0, 0);
-            gp->SyncPos(PosOf(targetPtr));
+            gp->SyncPos(ccEffTargetPos(targetPtr));
             gp->pTexMod = tableAbilityDownS2[checkEffAbilityColor(param)];
             startParticleGenerator(gp);
             gp = new ccParticleGenerator(&particleGeneratorTbl[219], 0, 0, 0, 0);
-            gp->SyncPos(PosOf(targetPtr));
+            gp->SyncPos(ccEffTargetPos(targetPtr));
             ZeroVector(p);
             p[2] += 50.0f;
             sceVu0CopyVector(gp->offset, p);
@@ -3429,10 +3445,12 @@ end:
 }
 
 // Outbreak: Main reads target positions through this call
+#pragma auto_inline off
 float* ccEffTargetPos(ccChar* t)
 {
     return t->pos;
 }
+#pragma auto_inline reset
 
 #line 5469
 void ccEffect::FadeIn(int fadeInTime, int tt)
@@ -5111,7 +5129,7 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
             if (atr == 0 || atr == 1) static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
 
 
-            if (atr == 2) static_cast<ccEff*>(eff->effPtr)->SetPrim((static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~(ulong)0x20) | 0x20);
+            if (atr == 2) static_cast<ccEff*>(eff->effPtr)->prim = (static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~(ulong)0x20) | 0x20;
         }
     }
 
@@ -7127,7 +7145,7 @@ ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
 
 
 
-            tex->SetPrim((tex->GetPrim() & ~(ulong)0x20) | 0x20);
+            tex->prim = (tex->GetPrim() & ~(ulong)0x20) | 0x20;
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
 
@@ -7660,6 +7678,8 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
     return eff;
 }
 
+#line 11658
+
 static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* layerPtr)
 {
     ccEffect* eff;
@@ -7691,6 +7711,7 @@ static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* laye
     return eff;
 }
 
+#pragma auto_inline reset
 void ccEffect::MainStr()
 {
     class S {
