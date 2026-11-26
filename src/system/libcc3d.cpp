@@ -1862,7 +1862,21 @@ void ccModel::SetUseMaterialTbl()
 }
 
 #line 3571
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__7ccModelF20CC_RENDER_STATE_TYPEi);
+void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
+{
+    switch (state) {
+    case CCRS_ZENABLE:
+        test = ((ulong)test & ~(ulong)0x10000) | ((slong)value << 16);
+        break;
+    case CCRS_ZWRITEENABLE:
+        if (!value) {
+            test = ((ulong)test & ~(ulong)0x300F) | 0x1001;
+        } else {
+            test = ((ulong)test & ~(ulong)0x300F) | 0x100B;
+        }
+        return;
+    }
+}
 
 void ccMorpher::SetTarget(ccModel* model, float rate, int num)
 {
@@ -2161,7 +2175,10 @@ void ccObj::SetModel(ccModel* model)
 }
 
 #line 4183
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccObjF20CC_RENDER_STATE_TYPEi);
+void ccObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
+{
+    if (model) { model->SetRenderState(state, value); }
+}
 
 void ccPart::Init(ccPartChunk* chunk)
 {
@@ -2892,7 +2909,7 @@ void ccClump::ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check)
 
 inline int FogPrim(int prim, int sw)
 {
-    return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
+    return ((slong)prim & ~(ulong)0x20) | ((slong)sw << 5);
 }
 
 #line 5253

@@ -838,6 +838,7 @@ ccShadowPacket* ccShadowPacket::root;
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetShadowGSReg__14ccShadowPacketFP7ccLayersssUcUc);
 
 #line 2839
+static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int flag, unsigned int mask);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", TransFrameBuffer__FP7ccLayerssUcUcUiUi);
 #line 2894
 
@@ -852,7 +853,50 @@ static inline void SetFillTag(sceGifTag* tag, int alpha)
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", FillTexBuffer__FP7ccLayerssUcUcUiiUi);
+static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int color, int alpha, unsigned int mask)
+{
+    ftb_Packet* pk;
+    short w0;
+    short h;
+    short tbw0;
+
+    pk = (ftb_Packet*)layer->packetCtrl.GetWork(sizeof(ftb_Packet));
+    if (!pk) {
+        return;
+    }
+
+    *(ulong*)&pk->nextTag = 0x2000000C; AddPacketFront(&layer->packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
+    pk->nextTag.p[0] = 0;
+    pk->nextTag.p[1] = 0;
+    pk->vif0Tag[0] = 0;
+    pk->vif0Tag[1] = 0;
+    pk->vif0Tag[2] = 0x13000000;
+    pk->vif0Tag[3] = 0x5100000B;
+    h = 1 << th;
+    w0 = 1 << tw;
+    tbw0 = w0 < 64 ? 1 : w0 >> 6;
+    SetFillTag(&pk->gif0.g0Tag, alpha);
+    *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
+    pk->gif0.g0.framea = 0x4D;
+    *(ulong*)&pk->gif0.g0.xyoffset = 0;
+    pk->gif0.g0.xyoffseta = 0x19;
+    *(ulong*)&pk->gif0.g0.fba = 0;
+    pk->gif0.g0.fbaa = 0x4B;
+    *(ulong*)&pk->gif0.g0.test = 0x30000;
+    pk->gif0.g0.testa = 0x48;
+    *(ulong*)&pk->gif0.g0.zbuf = (slong)1 << 32;
+    pk->gif0.g0.zbufa = 0x4F;
+    *(ulong*)&pk->gif0.g0.alpha = alpha == -1 ? 0 : alphaBlendTbl[alpha];
+    pk->gif0.g0.alphaa = 0x43;
+    *(ulong*)&pk->gif0.g0.rgbaq = color | ((ulong)0x3F800000 << 32);
+    pk->gif0.g0.rgbaqa = 1;
+    *(ulong*)&pk->gif0.g0.scissor = ((slong)(w0 - 1) << 16) | ((slong)(h - 1) << 48);
+    pk->gif0.g0.scissora = 0x41;
+    *(ulong*)&pk->gif0.g0.xyz0 = 0;
+    pk->gif0.g0.xyz0a = 0xD;
+    *(ulong*)&pk->gif0.g0.xyz1 = (w0 << 4) | ((slong)(h << 4) << 16);
+    pk->gif0.g0.xyz1a = 5;
+}
 
 #line 3187
 int D_003080F0[10][2] = {
@@ -937,7 +981,56 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
 }
 
 #line 3557
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetShadowPacket__14ccShadowPacketFv);
+void ccShadowPacket::SetShadowPacket()
+{
+    Spad01* s;
+    ccShadowPacketList* pl; int flag;
+    if (!plistRoot) {
+        return;
+    }
+    s = (Spad01*)ccSpadAlloc(sizeof(Spad01));
+
+    if (type == 2 || type == 3) {
+        TransShadowTex(0);
+
+        for (pl = plistRoot; pl; pl = pl->next) {
+            AddPacketFront(&layer.packetCtrl, pl->tags, pl->tage);
+        }
+
+        SetShadowGSReg(&layer, buffAdrs, zbuffAdrs, 0, buffTw, buffTh);
+        FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0, -1, 0);
+        TransFrameBuffer(&layer, zbuffAdrs, 0x30, buffTw, buffTh, 1, 0);
+    }
+    else {
+        flag = plistNum < 2 && plistRoot->alpha == 0x80 ? 0 : 1;
+
+        TransShadowTex(flag);
+
+        for (pl = plistRoot; pl; pl = pl->next) {
+            if (flag) {
+                FillShadowBuff(pl->alpha);
+                FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, 2, 0xFF000000);
+            }
+            else {
+                FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, 2, 0);
+            }
+
+            AddPacketFront(&layer.packetCtrl, pl->tags, pl->tage);
+            SetShadowGSReg(&layer, buffAdrs, zbuffAdrs, 0, buffTw, buffTh);
+
+            if (!pl->next) {
+                FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x808080, -1, 0);
+            } else {
+                FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, -1, 0xFF000000);
+            }
+        }
+
+        TransFrameBuffer(&layer, zbuffAdrs, 0x30, buffTw, buffTh, 1, 0);
+    }
+    plistRoot = 0;
+    plistNum = 0;
+    ccSys->spadAdrs = (upointer)s;
+}
 
 void ccShadowPacket::SetShadowPacketAll()
 {
