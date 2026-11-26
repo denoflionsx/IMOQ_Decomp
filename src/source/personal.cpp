@@ -5252,22 +5252,16 @@ int ccAI::CheckDebuffSkillListNum()
 }
 
 // Most HP its own skills can heal now
-#ifdef NON_MATCHING
 int ccAI::CheckHealHpSkill()
 {
-    int i;
-    int j;
-    int sid;
-    int chp;
-    int result;
-    short* sl;
+    int i; int sid; int chp; int result; short* sl;
     result = 0;
 
     sl = saveData->GetSkillList(bodyPtr->base->id);
 
     for (i = 0; i < 20; i++) {
-        if ((j = sl[i]) != -1) {
-            sid = SkillAt(sl, i);
+        if (sl[i] != -1) {
+            sid = sl[i];
 
             if ((unsigned int)(sid - 150) <= 4 || sid == 155) {
                 if (ccSkillCostCheck(bodyPtr, sid)) {
@@ -5298,9 +5292,6 @@ int ccAI::CheckHealHpSkill()
 
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealHpSkill__4ccAIFv);
-#endif
 
 // Need bits: 1 revive, 2 heal, 4/8 cures
 // Returns 2 all, 1 some, 0 none, -1 no SP, -2 no need
@@ -10934,19 +10925,16 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckPartyDanger__4ccAIFv);
 #endif
 
 // Tries the character's debuff priority list; 0 without debuff skills or items, -1 if none applied
-#ifdef NON_MATCHING
 int ccAI::DebuffByPriority()
 {
     int i;
     int j;
     int sid;
     short* myTbl;
-    ccChar* bp;
+    ccSpcChar* bp;
 
-    bp = bodyPtr;
-    if (!CheckDebuffSkillListNum() && !SearchItemListByDebuff()) {
-        return 0;
-    }
+    bp = (ccSpcChar*)bodyPtr;
+    if (!CheckDebuffSkillListNum() && !SearchItemListByDebuff()) return 0;
 
     myTbl = spcDebuffPriorityType[debuffTableIndex[bp->base->id]];
 
@@ -10982,24 +10970,18 @@ int ccAI::DebuffByPriority()
 
     return -1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DebuffByPriority__4ccAIFv);
-#endif
 
 // Tries the character's buff priority list; 0 without buff skills or items, -1 if none applied
-#ifdef NON_MATCHING
 int ccAI::BuffByPriority()
 {
     int i;
     int j;
     int sid;
     short* myTbl;
-    ccChar* bp;
+    ccSpcChar* bp;
 
-    bp = bodyPtr;
-    if (!CheckBuffSkillListNum() && !SearchItemListByBuff()) {
-        return 0;
-    }
+    bp = (ccSpcChar*)bodyPtr;
+    if (!CheckBuffSkillListNum() && !SearchItemListByBuff()) return 0;
 
     myTbl = spcBuffPriorityType[buffTableIndex[bp->base->id]];
 
@@ -11035,9 +11017,6 @@ int ccAI::BuffByPriority()
 
     return -1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", BuffByPriority__4ccAIFv);
-#endif
 
 void ccAI::InterruptTalk()
 {
