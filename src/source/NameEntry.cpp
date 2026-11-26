@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\NameEntry.cpp"
 #include "source/NameEntry.h"
 #include "source/NameCodeTbl.h"
@@ -955,6 +956,31 @@ void NameEntry_Control::DrawWindow()
     menuWin->Trans();
 }
 
+#ifndef NON_MATCHING
+static char* D_0043EC70[4] = {
+    "Default        One Back        Enter",
+    "#GDefault#W        One Back        Enter",
+    "Default        #GOne Back#W        Enter",
+    "Default        One Back        #GEnter#W",
+};
+static const void* _KeepKanjiDrawSyms(int i)
+{
+    switch (i) {
+    case 0: return D_0043EC70;
+    case 1: return STR_AFFIRMATION2;
+    case 2: return STR_ALLNAME_RESET;
+    case 3: return STR_ENTER2;
+    case 4: return STR_ENTRY_GAME_NAME;
+    case 5: return STR_ENTRY_NAME;
+    case 6: return STR_NO_J;
+    case 7: return STR_WARNING;
+    case 8: return STR_YES_J;
+    default: return 0;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
 void NameEntry_Control::KanjiDraw()
 {
     int n;
@@ -977,21 +1003,14 @@ void NameEntry_Control::KanjiDraw()
         "Default        One Back        #GEnter#W",
     };
 
-    pointX = 0;
-    pointY = 0;
-    NameFlg = 0;
-    MenuFlg = 0;
-    EntEndFlg = 0;
-    MsgFlg = 0;
-    AffName = 0;
+    pointX = 0; pointY = 0;
+    NameFlg = 0; MenuFlg = 0; EntEndFlg = 0; MsgFlg = 0; AffName = 0;
+    DmyMain = m_MainAct;
     switch (m_MainAct) {
     case 12:
     case 14:
     case 16:
         DmyMain = m_TempMainAct;
-        break;
-    default:
-        DmyMain = m_MainAct;
         break;
     }
 
@@ -1394,6 +1413,11 @@ void NameEntry_Control::KanjiDraw()
     }
 }
 
+#line 1845
+#else
+INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", KanjiDraw__17NameEntry_ControlFv);
+#endif
+
 void NameEntry_Control::DrawCur()
 {
     if (m_WinAct == 1) {
@@ -1412,7 +1436,7 @@ void NameEntry_Control::DrawCur()
     }
 }
 
-inline int NameCount(NameEntry_Control* entry, char* name)
+static inline int NameCount(NameEntry_Control* entry, char* name)
 {
     int num;
     char* cbuf;
