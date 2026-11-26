@@ -659,14 +659,14 @@ int vblankHandler()
             if (oddeven == 0 && tag->status == 2) {
                 ccSys->SwapDoubleBuffer(0);
                 sceGsSyncPath(0, 0);
-                sceDmaSend(dmaGif_loadimage, tag->v[0]);
+                sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[0]);
                 tag->status = 1;
             }
 
             else if (oddeven == 1 && tag->status == 1) {
                 ccSys->SwapDoubleBuffer(1);
                 sceGsSyncPath(0, 0);
-                sceDmaSend(dmaGif_loadimage, tag->v[1]);
+                sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[1]);
                 tag->status = 0;
                 isFrameEnd = 1;
             }
