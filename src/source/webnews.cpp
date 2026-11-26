@@ -1,12 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 985 after 22
-#pragma name_counter 1556 after 228
-#pragma name_counter 1786 after 434
-#pragma name_counter 1844 after 488
-#pragma name_counter 2002 after 635
-#line 2
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"
@@ -52,47 +44,38 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
-#line 28
 int Web_control::MainWebNews()
 {
     switch (Webmode) {
-
-
-
     case 0:
         if (htmllist.size() == 0) {
-            if (ccSys->pad[0].push & saveData->assignPADcancel) { Webmode = 4; }
+            if (ccSys->pad[0].push & saveData->assignPADcancel) {
+                Webmode = 4;
+            }
             return 0;
         }
         WebDataSet();
 
         break;
 
-
-
     case 1:
         Html = WebList();
         break;
 
-
-
     case 2:
         HtmlDataSet();
 
-
-
     case 3:
         if (Webmode == 3) {
-
             DrawPage();
         }
         break;
 
-
-
     case 4:
         if (KillFlg == 0) {
-            if (htmllist.size()) { SetLength(); }
+            if (htmllist.size()) {
+                SetLength();
+            }
             KillFlg++;
             break;
         }
@@ -102,16 +85,11 @@ int Web_control::MainWebNews()
         return -1;
     }
 
-
-
-
     return Webmode;
 }
 
-#line 88
 Web_control::Web_control()
 {
-
     ChangeFlg = 0;
     HtmlProccess = 0;
     htmlnumber = 0;
@@ -138,17 +116,13 @@ Web_control::Web_control()
     scrsize.hi = 181.0f;
     scrsize.wid = 7.0f;
 
-
     websize.x = 118.0f;
     websize.y = 140.0f;
     websize.hi = 206.0f;
     websize.wid = 376.0f;
 
-
     WebFlg = 0;
     NewWebNum = 0;
-
-
 
     scrweb.x = 358.0f;
     scrweb.y = 12.0f;
@@ -157,45 +131,31 @@ Web_control::Web_control()
     RepeatCount = 30;
 
     ResetWebNews();
-
-
-
-
-
-
-
-
 }
 
-#line 150
 Web_control::~Web_control()
 {
-
     if (kanji) {
-
-
-
-
-        delete[] kanji; kanji = 0;
+        delete[] kanji;
+        kanji = 0;
     }
 
     if (mask) {
-
-
-
-
         delete mask;
     }
 
-    if (PageBack) { delete PageBack; }
+    if (PageBack) {
+        delete PageBack;
+    }
 
-
-
-    if (WebMask) { delete WebMask; }
-    if (WebScrmask) { delete WebScrmask; }
+    if (WebMask) {
+        delete WebMask;
+    }
+    if (WebScrmask) {
+        delete WebScrmask;
+    }
 }
 
-#line 192
 void Web_control::AddHtmlList()
 {
     int Flg;
@@ -203,16 +163,11 @@ void Web_control::AddHtmlList()
 
     checkListNo = 0;
     for (;;) {
-
-
-        if (strncmp(HtmlTbl[checkListNo].title, "NULL", 5) == 0) { break; }
+        if (strncmp(HtmlTbl[checkListNo].title, "NULL", 5) == 0) {
+            break;
+        }
 
         Flg = saveData->webnewsList[checkListNo];
-
-
-
-
-
 
         if (Flg) {
             switch (Flg) {
@@ -226,44 +181,31 @@ void Web_control::AddHtmlList()
                 WebFlg = 1;
                 NewWebNum++;
                 break;
-
-
             }
-            htmllist.push_back(&HtmlTbl[checkListNo]); htmlnumber = htmllist.size();
+            htmllist.push_back(&HtmlTbl[checkListNo]);
+            htmlnumber = htmllist.size();
         }
 
         checkListNo++;
     }
-
-
-
-
-
 }
 
-#line 240
 void Web_control::ResetWebNews()
 {
-
     if (kanji) {
-
-
-
-
-
-        delete[] kanji; kanji = 0;
+        delete[] kanji;
+        kanji = 0;
     }
 
-    if (PageBack) { delete PageBack; PageBack = 0; }
+    if (PageBack) {
+        delete PageBack;
+        PageBack = 0;
+    }
 
     if (mask) {
-
-
-
-
-        delete mask; mask = 0;
+        delete mask;
+        mask = 0;
     }
-
 
     Webmode = 0;
     PreMode = 0;
@@ -272,11 +214,8 @@ void Web_control::ResetWebNews()
     Hi = 0;
     MinMax = 0;
     KillFlg = 0;
-
 }
 
-#pragma stale_hascall(1)
-#line 278
 void Web_control::SetData(ccStream* ccsc, ccLayer* layer)
 {
     Layer = layer;
@@ -284,30 +223,18 @@ void Web_control::SetData(ccStream* ccsc, ccLayer* layer)
 
     PageBack = new ccAnm;
 
-
-
     PageBack->SetAnm(ccsc, "ANM_xddwebn0", 0);
     PageBack->AnimateForward();
 }
 
-#line 294
 void Web_control::WebDataSet()
 {
     int m;
     Webmode = 1;
     subkill = 0;
     if (htmlnumber) {
-
-
-
-
-
         kanji = new ccKanji[htmlnumber];
     }
-
-
-
-
 
     mask = new ccMask(20, 0);
     mask->SetDrawLayer(Layer);
@@ -315,41 +242,28 @@ void Web_control::WebDataSet()
     mask->SetTexPos(0, 55, 1);
     mask->SetSize(9, 25);
 
-
-
-
-
-
     for (m = 0; m < htmlnumber; m++) {
         kanji[m].SetDrawLayer(Layer);
-
-
 
         kanji[m].SetColor(7);
 
         kanji[m].OffCtrl(0x10);
     }
-
 }
 
-#line 341
 HtmlData* Web_control::WebList()
 {
     HtmlData* tempHtml = 0;
 
-
-
     MoveCur();
-
 
     SetLength();
 
-
     WriteList();
 
-
-
-    if (ccSys->pad[0].push & saveData->assignPADcancel) { Webmode = 4; }
+    if (ccSys->pad[0].push & saveData->assignPADcancel) {
+        Webmode = 4;
+    }
     else if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
         tempHtml = htmllist.at(listNO);
@@ -358,65 +272,51 @@ HtmlData* Web_control::WebList()
     }
 
     return tempHtml;
-
 }
 
-#line 370
 void Web_control::HtmlDataSet()
 {
     int Flg;
 
     SetLength();
 
-
     WriteList();
-
-
 
     Flg = setPage();
     if (Flg == 1) {
-
-
-
-
-
         Webmode = 3;
         pushcnt = pushflg = 0;
         game->enableReset = 1;
     }
 }
 
-#line 399
 void Web_control::DrawBack()
 {
-
     if (Webmode == 3) {
-
         if (WebMask) {
             WebMask->SendPacket();
             WebScrmask->SendPacket();
         }
     }
 
-    if (mask) { mask->SendPacket(); }
-
-
+    if (mask) {
+        mask->SendPacket();
+    }
 }
 
-#line 446
 void Web_control::MoveCur()
 {
     int Listremit;
     int SW;
     SW = 0;
 
-
-    if (ccSys->pad[0].push & saveData->assignPADcancel) { pushflg = 0; pushcnt = 0; RepeatCount = 30; }
-
-
+    if (ccSys->pad[0].push & saveData->assignPADcancel) {
+        pushflg = 0;
+        pushcnt = 0;
+        RepeatCount = 30;
+    }
 
     if (KeyRepeat(0x1000)) {
-
         ccSeOn(6);
         listNO--;
         SW = 2;
@@ -424,11 +324,12 @@ void Web_control::MoveCur()
         if (listNO < 0) {
             listNO = htmlnumber - 1;
             MinMax = listNO - Numremit + 1;
-            if (MinMax < 0) { MinMax = 0; }
+            if (MinMax < 0) {
+                MinMax = 0;
+            }
         }
     }
     else if (KeyRepeat(0x4000)) {
-
         listNO++;
         ccSeOn(6);
         SW = 1;
@@ -439,204 +340,100 @@ void Web_control::MoveCur()
         }
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     Listremit = htmlnumber - (MinMax + Numremit);
     if (shiftRemit < listNO - MinMax) {
-        if (SW == 1 && Listremit > 0) { MinMax++; }
+        if (SW == 1 && Listremit > 0) {
+            MinMax++;
+        }
     }
-
-
-
-
-
-
-
-
-
-
 
     if (SW == 2 && MinMax > 0) {
-        if (listNO - UpRemit < MinMax) { MinMax--; }
+        if (listNO - UpRemit < MinMax) {
+            MinMax--;
+        }
     }
 }
 
-#line 571
 void Web_control::WebMove()
 {
+    if (ccSys->pad[0].push & saveData->assignPADcancel) {
+        pushflg = 0;
+        pushcnt = 0;
+    }
 
-    if (ccSys->pad[0].push & saveData->assignPADcancel) { pushflg = 0; pushcnt = 0; }
+    if (ccSys->pad[0].direct & 0x1000) {
+        pushflg = -1;
+    }
+    else if (ccSys->pad[0].direct & 0x4000) {
+        pushflg = 1;
+    }
 
-
-    if (ccSys->pad[0].direct & 0x1000) { pushflg = -1; }
-    else if (ccSys->pad[0].direct & 0x4000) { pushflg = 1; }
-
-    if (pushflg == -1 && !(ccSys->pad[0].direct & 0x1000)) { pushflg = 0; pushcnt = 0; }
-    else if (pushflg == 1 && !(ccSys->pad[0].direct & 0x4000)) { pushflg = 0; pushcnt = 0; }
-
-
-
-
+    if (pushflg == -1 && !(ccSys->pad[0].direct & 0x1000)) {
+        pushflg = 0;
+        pushcnt = 0;
+    }
+    else if (pushflg == 1 && !(ccSys->pad[0].direct & 0x4000)) {
+        pushflg = 0;
+        pushcnt = 0;
+    }
 
     if (pushflg == -1) {
-
         pushcnt++;
 
         if (pushcnt >= 4) {
             pushcnt = 2;
             Hi -= MovePoint;
-
         }
 
         else if (pushcnt == 1) {
             Hi -= MovePoint;
         }
 
-        if (0 > Hi) { Hi = 0; }
+        if (0 > Hi) {
+            Hi = 0;
+        }
     }
-
-
 
     if (pushflg == 1) {
-
         pushcnt++;
 
         if (pushcnt >= 4) {
             pushcnt = 2;
             Hi += MovePoint;
-
-
         }
 
         else if (pushcnt == 1) {
             Hi += MovePoint;
         }
 
-        if (Hi >= Html->hight - websize.hi) { Hi = Html->hight - websize.hi; }
+        if (Hi >= Html->hight - websize.hi) {
+            Hi = Html->hight - websize.hi;
+        }
     }
 
-
-
-
-    if (Html->hight <= websize.hi) { Hi = 0; }
-
+    if (Html->hight <= websize.hi) {
+        Hi = 0;
+    }
 }
 
-#line 639
 void Web_control::WriteList()
-{ int counter;
+{
+    int counter;
     int n = counter = 0;
     char colortitle[64] = "";
     char colorfrom[20] = "";
-    HtmlData* Temphtml; int csr; std::vector<HtmlData*>::iterator theIterator; float kh;
+    HtmlData* Temphtml;
+    int csr;
+    std::vector<HtmlData*>::iterator theIterator;
+    float kh;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 
-
-
-
-
-
     for (theIterator = htmllist.begin() + MinMax; theIterator != htmllist.end(); theIterator++) {
-
         Temphtml = *theIterator;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         kh = 16.5f * n;
         if (listNO == n + MinMax) {
-
-
             strcat(colortitle, Temphtml->title);
             kanji[n].OffCtrl(0x10);
             kanji[n].SetPos(44.0f, kh + 5.0f);
@@ -645,8 +442,6 @@ void Web_control::WriteList()
             csr = kh + 5.0f;
         }
         else {
-
-
             kanji[n].SetPos(44.0f, kh + 5.0f);
             kanji[n].Disp(Temphtml->title, -1, 1.0f, 1.0f);
         }
@@ -658,26 +453,15 @@ void Web_control::WriteList()
             mask->MakePacket(0, 1);
         }
 
-
-
-
-
         n++;
         if (n == Numremit) {
-            break; }
+            break;
+        }
     }
 
-
-
-
-
-
-
     TimeAlphaCurDraw(0, csr + 3, 0, 0);
-
 }
 
-#line 728
 void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
 {
     int TmpAlpha;
@@ -686,38 +470,34 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
     int Sw;
     ccMask* TempMask;
 
-
-    if (MaskData) TempMask = MaskData;
-    else TempMask = mask;
-
+    if (MaskData) {
+        TempMask = MaskData;
+    }
+    else {
+        TempMask = mask;
+    }
 
     if ((Sw = ccSys->GetFrameRate()) == 2) {
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
-    } else {
+    }
+    else {
         TmpAlpha = (ccSys->count * 5) % 0xA0;
         tp0 = 0x50;
         tp1 = 0xA0;
     }
-
 
     if (TmpAlpha >= tp0) {
         TmpAlpha = tp1 - TmpAlpha;
     }
 
     if (Modeflg) {
-
-
-
         TempMask->SetAlpha((int)(48.0f + TmpAlpha));
         TempMask->SetTexPos(0, 0, 1);
         TempMask->SetSize(13, 10);
     }
     else {
-
-
-
         TempMask->SetAlpha((int)(48.0f + TmpAlpha));
         TempMask->SetTexPos(13, 0, 1);
         TempMask->SetSize(14, 11);
@@ -727,19 +507,24 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
     TempMask->SendPacket();
 
     TempMask->SetAlpha(0x80);
-
 }
 
-#line 784
 void Web_control::SetLength()
 {
-    float h; float T; float Temp;
-    float x; float y;
-    float moveY; float Len;
+    float h;
+    float T;
+    float Temp;
+    float x;
+    float y;
+    float moveY;
+    float Len;
     T = static_cast<float>(Numremit << 4) / static_cast<float>(htmlnumber << 4);
 
-    h = scrsize.hi * T; Temp = h;
-    if (h > scrsize.hi) { Temp = scrsize.hi; }
+    h = scrsize.hi * T;
+    Temp = h;
+    if (h > scrsize.hi) {
+        Temp = scrsize.hi;
+    }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
@@ -749,23 +534,20 @@ void Web_control::SetLength()
     moveY = static_cast<float>(htmlnumber - Numremit);
     Len = (scrsize.hi - Temp) / moveY;
     if (listNO == htmlnumber - 1) {
-        y = scrsize.y + (scrsize.hi - Temp); } else {
+        y = scrsize.y + (scrsize.hi - Temp);
+    }
+    else {
         y = scrsize.y + Len * MinMax;
     }
 
     mask->SetPos(x, y);
 
     mask->MakePacket(0, 1);
-
 }
 
-#line 820
 void Web_control::DrawPage()
 {
-
-
     switch (PreMode) {
-
     case 0:
         SetWeb();
 
@@ -775,10 +557,7 @@ void Web_control::DrawPage()
             ccSeOn(7);
         }
 
-
-
         WebMove();
-
 
         PreviwWeb();
 
@@ -786,28 +565,27 @@ void Web_control::DrawPage()
 
         break;
 
-
     case 3:
-        if (subkill == 0) { subkill++; break; }
-
-
-
-
-
+        if (subkill == 0) {
+            subkill++;
+            break;
+        }
 
         DeleteWeb();
         break;
-
-
-
     }
 }
 
-#line 866
 void Web_control::SetWebLength()
 {
-    float h; float T; float Temp;
-    float x; float y; float Len; float breakRemit; int moveY;
+    float h;
+    float T;
+    float Temp;
+    float x;
+    float y;
+    float Len;
+    float breakRemit;
+    int moveY;
     breakRemit = Len = 0.0f;
 
     int mp = MovePoint;
@@ -815,7 +593,9 @@ void Web_control::SetWebLength()
     T = mp * (wh / mp) / (float)(Html->hight / mp * mp);
     Temp = scrweb.hi * T;
 
-    if (Html->hight <= wh) { Temp = scrweb.hi; }
+    if (Html->hight <= wh) {
+        Temp = scrweb.hi;
+    }
 
     WebScrmask->SetTexPos(0, 23, 1);
     WebScrmask->SetTexelSize(7, 7);
@@ -825,16 +605,21 @@ void Web_control::SetWebLength()
     moveY = (Html->hight - websize.hi) / MovePoint;
     Len = (scrweb.hi - Temp) / moveY;
 
-    if (Hi) { breakRemit = Hi / MovePoint; }
+    if (Hi) {
+        breakRemit = Hi / MovePoint;
+    }
 
-    if (Hi && Hi >= Html->hight - websize.hi) { y = scrweb.y + (scrweb.hi - Temp); }
-    else { y = scrweb.y + Len * breakRemit; }
+    if (Hi && Hi >= Html->hight - websize.hi) {
+        y = scrweb.y + (scrweb.hi - Temp);
+    }
+    else {
+        y = scrweb.y + Len * breakRemit;
+    }
 
     WebScrmask->SetPos(x, y);
 
     WebScrmask->MakePacket(0, 1);
 }
-#line 903
 void Web_control::SetWeb()
 {
     if (delflg) {
@@ -847,27 +632,15 @@ void Web_control::SetWeb()
         delflg = 0;
     }
 
-
     PreMode = 1;
-
-
 }
 
-#line 924
 int Web_control::setPage()
 {
     switch (HtmlProccess) {
-
-
     case 0:
         WebMask = new ccMask(1, 0);
         WebScrmask = new ccMask(1, 0);
-
-
-
-
-
-
 
         tscb = ccStartThread(LoadHtml, 2, 0x800);
         tscb->param[0] = 0;
@@ -881,13 +654,6 @@ int Web_control::setPage()
 
     case 1:
         if (tscb->param[0]) {
-
-
-
-
-
-
-
             ccDeleteThread(tscb);
             WebMask->SetDrawLayer(Layer);
             WebMask->SetTex(Html->ccsName, Html->chunk, 1);
@@ -899,7 +665,6 @@ int Web_control::setPage()
     return 0;
 }
 
-#line 972
 void Web_control::LoadHtml(ccTscb* tscb)
 {
     ccTscb* tsm;
@@ -908,17 +673,18 @@ void Web_control::LoadHtml(ccTscb* tscb)
     tsm->name = "PAGE LOAD";
     ccLoadFLAddOne((ccFileList*)tsm->param[1]);
     tsm->param[0] = 1;
-    for (;;) tsm->Breath(1);
+    for (;;) {
+        tsm->Breath(1);
+    }
 }
 
-#line 986
 void Web_control::DeleteWeb()
 {
-
-    if (Html->flg == 0) { NewWebNum--; }
+    if (Html->flg == 0) {
+        NewWebNum--;
+    }
 
     Html->flg = 1;
-
 
     SetNewsState(saveData, Html->No, 3);
 
@@ -926,12 +692,10 @@ void Web_control::DeleteWeb()
     PreMode = 0;
     SetViewFrame(Layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
 
-
     ccFileListDeleteOne(Html->html);
 
     delete WebMask;
     delete WebScrmask;
-
 
     WebMask = 0;
     WebScrmask = 0;
@@ -940,15 +704,12 @@ void Web_control::DeleteWeb()
     Hi = 0;
 }
 
-#line 1017
 void Web_control::PreviwWeb()
 {
-
     WebMask->SetTexPos(0, Hi, 1);
     WebMask->SetDrawSize(websize.wid - 23.0f, websize.hi);
     WebMask->SetTexelSize(websize.wid - 23.0f, websize.hi);
 
     WebMask->SetPos(0.0f, 0.0f);
     WebMask->MakePacket(0, 1);
-
 }

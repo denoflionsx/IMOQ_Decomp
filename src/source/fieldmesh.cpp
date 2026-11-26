@@ -15,7 +15,6 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
-#line 9
 FIELD_MESH::FIELD_MESH()
 {
     disp = 1;
@@ -27,19 +26,18 @@ FIELD_MESH::FIELD_MESH()
     return;
 }
 
-#line 19
 FIELD_MESH::~FIELD_MESH()
 {
-    if (model) { delete model; }
+    if (model) {
+        delete model;
+    }
 }
 
-#line 23
 void FIELD_MESH::SetParent(FIELD* p)
 {
     parent = p;
 }
 
-#line 27
 void FIELD_MESH::SetClump(ccStream* ccs, char* name)
 {
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF(name, 0));
@@ -64,12 +62,12 @@ static inline void SetParam(S* s, float t)
     s->param.prim = 0x2C;
 }
 
-#line 32
 void FIELD_MESH::draw()
 {
     sceVu0FVECTOR tmp;
     sceVu0FVECTOR lp;
-    float l; S* s;
+    float l;
+    S* s;
     sceVu0CopyVector(tmp, pos);
     ccTransPosW2P(lp, tmp);
     ccTransPosP2W(wp, lp);
@@ -78,39 +76,29 @@ void FIELD_MESH::draw()
     ofs_y = lp[1];
 
     if (dispSW) {
-
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
         if (l < 8400.0f) {
-
-
-
-
-
-
             s = (S*)ccSpadAlloc(sizeof(S));
-
 
             sceVu0UnitMatrix(s->local_world);
             sceVu0TransMatrix(s->local_world, s->local_world, wp);
 
-
-
-            if (l < 6700.0f) { s->t = 1.0f; }
+            if (l < 6700.0f) {
+                s->t = 1.0f;
+            }
             else {
                 s->t = 7200.0f - l;
                 s->t /= 500.0f;
             }
 
-
             SetParam(s, s->t);
-
 
             model->Draw(&s->param);
 
             ccSys->spadAdrs = (upointer)s;
-        } }
+        }
+    }
 }
-#line 81
 
 static inline void SetVertexHeight(FIELD_MESH* m, ccModelDmaVertex* v, int x, int y)
 {
@@ -141,7 +129,6 @@ static inline void SetVertexColor(FIELD_MESH* m, ccModelDmaColor* c, int x, int 
 
 // FAKEMATCH
 #pragma optimization_level 1
-#line 100
 void FIELD_MESH::SetMESH2(int x, int y, int, int)
 {
     ccMmat* mat;
@@ -149,28 +136,13 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     ccModelDmaNormal* normalData;
     ccModelDmaColor* colorData;
 
-
-
     mat = model->mmat;
     vertexData = mat->vertexData;
     normalData = mat->normalData;
     colorData = mat->colorData;
 
-
-
-
-
-
     minz = 5000.0f;
     maxz = -5000.0f;
-
-
-
-
-
-
-
-
 
     SetVertexHeight(this, &vertexData[0], (x << 1), (y << 1) + 1);
     SetVertexHeight(this, &vertexData[1], (x << 1), (y << 1));
@@ -178,7 +150,6 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     SetVertexColor(this, &colorData[0], (x << 1), (y << 1) + 1);
     SetVertexColor(this, &colorData[1], (x << 1), (y << 1));
     SetVertexColor(this, &colorData[2], (x << 1) + 1, (y << 1) + 1);
-
 
     SetVertexHeight(this, &vertexData[3], (x << 1) + 1, (y << 1));
     SetVertexHeight(this, &vertexData[4], (x << 1) + 1, (y << 1) + 1);
@@ -200,7 +171,6 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     SetVertexColor(this, &colorData[9], (x << 1) + 2, (y << 1));
     SetVertexColor(this, &colorData[10], (x << 1) + 2, (y << 1) + 1);
     SetVertexColor(this, &colorData[11], (x << 1) + 1, (y << 1));
-
 
     SetVertexHeight(this, &vertexData[12], (x << 1), (y << 1) + 2);
     SetVertexHeight(this, &vertexData[13], (x << 1), (y << 1) + 1);
@@ -230,46 +200,10 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     SetVertexColor(this, &colorData[22], (x << 1) + 2, (y << 1) + 2);
     SetVertexColor(this, &colorData[23], (x << 1) + 1, (y << 1) + 1);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     model->bbox->center[2] = (minz + maxz) / 2.0f;
-
-
-
-
-
-
-
-
-
-
 
     model->bbox->vertex[0][2] = minz;
     model->bbox->vertex[1][2] = maxz;
-
 }
 
 #pragma optimization_level reset
@@ -286,27 +220,8 @@ static inline void PlaceMesh(FIELD_MESH* m, int x, int y, float dx, float dy)
     m->SetMESH2(x, y, 2, 2);
 }
 
-#line 341
 void FIELD_MESH::RelocateMesh(int x, int y)
 {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     mx = x;
     my = y;
 
@@ -314,5 +229,4 @@ void FIELD_MESH::RelocateMesh(int x, int y)
     pos[1] = 600.0f + 1200.0f * y;
 
     PlaceMesh(this, mx, my, 0.0f, 0.0f);
-
 }

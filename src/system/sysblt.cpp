@@ -21,7 +21,6 @@ inline void AddPacketAfter(sceDmaTag* tag, sceDmaTag* head, sceDmaTag* tail)
     tag->next = head;
 }
 
-#line 38
 void ccBltData::Init(unsigned char type, unsigned char psm, unsigned short w, unsigned short h)
 {
     unsigned short bw;
@@ -36,16 +35,8 @@ void ccBltData::Init(unsigned char type, unsigned char psm, unsigned short w, un
     dupFlag = 1;
     *(ulong*)&bitbltbuf = ((ulong)bw << 16) | ((ulong)psm << 24) | ((ulong)bw << 48) | ((ulong)psm << 56);
     *(ulong*)&trxreg = (ulong)w | ((ulong)h << 32);
-
-
-
-
-
-
-
 }
 
-#line 123
 void ccBltData::MakePacketLoadDataSub(ccLayer* layer, int num, _sceDmaTag* tag)
 {
     int i;
@@ -59,7 +50,6 @@ void ccBltData::MakePacketLoadDataSub(ccLayer* layer, sceDmaTag* tag)
     ccLoadImageDL* dl;
     dl = (ccLoadImageDL*)layer->packetCtrl.GetWork(sizeof(ccLoadImageDL));
     if (dl) {
-
         *(u_long128*)&dl->dmaTag0 = 0;
         dl->dmaTag0.qwc = 6;
         dl->dmaTag0.id = 0x10;
@@ -98,16 +88,15 @@ void ccBltData::MakePacketLoadDataSub(ccLayer* layer, sceDmaTag* tag)
         *(u_long128*)&dl->dmaTag2 = 0;
         dl->dmaTag2.id = 0x20;
 
-
         if (tag) {
             AddPacketAfter(tag, &dl->dmaTag0, &dl->dmaTag2);
-        } else {
+        }
+        else {
             AddPacketFront(&layer->packetCtrl, &dl->dmaTag0, &dl->dmaTag2);
         }
     }
 }
 
-#line 187
 void ccBltData::LoadData()
 {
     sceGsLoadImage gsLdImage;
@@ -117,27 +106,22 @@ void ccBltData::LoadData()
     sceGsSyncPath(0, 0);
 }
 
-#line 211
 void ccBltData::SetDataAdrs(u_long128* dataAdrs)
 {
-
     if (dupFlag) {
         ccFree(this->dataAdrs);
-
     }
 
     dupFlag = 0;
     this->dataAdrs = dataAdrs;
 }
 
-#line 238
 ccBltGrp::ccBltGrp()
 {
     infoRoot = 0;
     infoEnd = 0;
 }
 
-#line 247
 ccBltGrp::~ccBltGrp()
 {
     ccBltData* now;
@@ -148,7 +132,6 @@ ccBltGrp::~ccBltGrp()
     }
 }
 
-#line 291
 void ccBltGrp::SetBuffAdrs(short adrs)
 {
     ccBltData* now;
@@ -159,77 +142,73 @@ void ccBltGrp::SetBuffAdrs(short adrs)
     }
 }
 
-#line 306
 void ccBltGrp::AddBltInfo(ccBltData* blt)
 {
     if (!infoRoot) {
         infoRoot = blt;
     }
-    else { infoEnd->next = blt; }
+    else {
+        infoEnd->next = blt;
+    }
 
     infoEnd = blt;
     blt->next = 0;
 }
 
-#line 424
 void ccBltGrp::AddLoadImageDL(ccLayer* layer)
 {
     ccBltData* blt;
     ccLoadImageDL* dl;
-
-
-
 
     FlushCache(0);
 
     blt = infoRoot;
     if (blt) {
         do {
-        dl = (ccLoadImageDL*)layer->packetCtrl.GetWork(sizeof(ccLoadImageDL));
+            dl = (ccLoadImageDL*)layer->packetCtrl.GetWork(sizeof(ccLoadImageDL));
 
-        if (dl) {
+            if (dl) {
+                *(u_long128*)&dl->dmaTag0 = 0;
+                dl->dmaTag0.qwc = 6;
+                dl->dmaTag0.id = 0x10;
 
-            *(u_long128*)&dl->dmaTag0 = 0;
-            dl->dmaTag0.qwc = 6;
-            dl->dmaTag0.id = 0x10;
+                dl->dmaTag0.p[0] = 0x13000000;
+                dl->dmaTag0.p[1] = 0x51000006;
 
-            dl->dmaTag0.p[0] = 0x13000000;
-            dl->dmaTag0.p[1] = 0x51000006;
+                *(u_long128*)&dl->gifTag0 = 0;
+                dl->gifTag0.NLOOP = 4;
+                dl->gifTag0.EOP = 1;
+                dl->gifTag0.NREG = 1;
+                dl->gifTag0.REGS0 = 14;
 
-            *(u_long128*)&dl->gifTag0 = 0;
-            dl->gifTag0.NLOOP = 4;
-            dl->gifTag0.EOP = 1;
-            dl->gifTag0.NREG = 1;
-            dl->gifTag0.REGS0 = 14;
+                *(ulong*)&dl->bitbltbuf = *(ulong*)&blt->bitbltbuf & 0xFFFFFFFF00000000UL;
+                dl->bitbltbufAdrs = 0x50;
 
-            *(ulong*)&dl->bitbltbuf = *(ulong*)&blt->bitbltbuf & 0xFFFFFFFF00000000UL;
-            dl->bitbltbufAdrs = 0x50;
+                *(ulong*)&dl->trxpos = 0;
+                dl->trxposAdrs = 0x51;
 
-            *(ulong*)&dl->trxpos = 0;
-            dl->trxposAdrs = 0x51;
+                *(ulong*)&dl->trxreg = *(ulong*)&blt->trxreg;
+                dl->trxregAdrs = 0x52;
 
-            *(ulong*)&dl->trxreg = *(ulong*)&blt->trxreg;
-            dl->trxregAdrs = 0x52;
+                *(ulong*)&dl->trxdir = 0;
+                dl->trxdirAdrs = 0x53;
 
-            *(ulong*)&dl->trxdir = 0;
-            dl->trxdirAdrs = 0x53;
+                *(u_long128*)&dl->gifTag1 = 0;
+                dl->gifTag1.NLOOP = blt->dataSize;
+                dl->gifTag1.EOP = 1;
+                dl->gifTag1.FLG = 2;
 
-            *(u_long128*)&dl->gifTag1 = 0;
-            dl->gifTag1.NLOOP = blt->dataSize;
-            dl->gifTag1.EOP = 1;
-            dl->gifTag1.FLG = 2;
+                *(u_long128*)&dl->dmaTag1 = 0;
+                dl->dmaTag1.qwc = blt->dataSize;
+                dl->dmaTag1.next = (sceDmaTag*)blt->dataAdrs;
+                dl->dmaTag1.id = 0x30;
+                dl->dmaTag1.p[1] = blt->dataSize | 0x51000000;
 
-            *(u_long128*)&dl->dmaTag1 = 0;
-            dl->dmaTag1.qwc = blt->dataSize;
-            dl->dmaTag1.next = (sceDmaTag*)blt->dataAdrs;
-            dl->dmaTag1.id = 0x30;
-            dl->dmaTag1.p[1] = blt->dataSize | 0x51000000;
+                *(u_long128*)&dl->dmaTag2 = 0;
+                dl->dmaTag2.id = 0x20;
 
-            *(u_long128*)&dl->dmaTag2 = 0;
-            dl->dmaTag2.id = 0x20;
-
-            AddPacketFront(&layer->packetCtrl, &dl->dmaTag0, &dl->dmaTag2);
-        }
+                AddPacketFront(&layer->packetCtrl, &dl->dmaTag0, &dl->dmaTag2);
+            }
         } while ((blt = blt->next) != 0);
     }
 }

@@ -1,11 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\tobj.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 831 after 137
-#pragma name_counter 973 after 245
-#pragma name_counter 1046 after 306
-#pragma name_counter 1083 after 342
-#line 2
 #include "source/tobj.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -18,21 +11,23 @@
 #include "math.h"
 
 // FAKEMATCH
-static double DroppedDouble(double a, double b) {
+static double DroppedDouble(double a, double b)
+{
     return a + b;
 }
 
-TOBJ::TOBJ() {
+TOBJ::TOBJ()
+{
     anm = 0;
 }
 
-TOBJ::~TOBJ() {
+TOBJ::~TOBJ()
+{
     delete anm;
     delete dog[0];
     delete dog[1];
 }
 
-#line 27
 void TOBJ::Init(ccStream* ccsp, char* name, int t)
 {
     int tmp;
@@ -70,7 +65,8 @@ void TOBJ::Init(ccStream* ccsp, char* name, int t)
     if (type != 3) {
         pos[0] = fieldrand(12000);
         pos[1] = fieldrand(12000);
-    } else {
+    }
+    else {
         pos[0] = fieldrand(5000);
         pos[1] = fieldrand(5000);
 
@@ -91,8 +87,9 @@ void TOBJ::Init(ccStream* ccsp, char* name, int t)
         life = 1;
     }
 
-
-    if (type == 0 || type == 2) { tobjSeLoopStart(pos); }
+    if (type == 0 || type == 2) {
+        tobjSeLoopStart(pos);
+    }
 }
 
 inline void SetShadowPacket(ccDrawEnv* e, ccShadowPacket* p)
@@ -100,12 +97,15 @@ inline void SetShadowPacket(ccDrawEnv* e, ccShadowPacket* p)
     e->shadowPacket = p;
 }
 
-#line 88
 void TOBJ::Draw()
 {
     ccSubstSearchResult result;
-    ccCoord* coord; sceVu0FVECTOR dogPos; sceVu0FVECTOR dogRot;
-    if (sleep) return;
+    ccCoord* coord;
+    sceVu0FVECTOR dogPos;
+    sceVu0FVECTOR dogRot;
+    if (sleep) {
+        return;
+    }
 
     anm->AnimateForward();
     if (type == 4) {
@@ -115,7 +115,8 @@ void TOBJ::Draw()
 
     if (type == 0) {
         anm->SetLocalTp(0.8f);
-    } else {
+    }
+    else {
         anm->SetLocalTp(1.0f);
     }
 
@@ -123,9 +124,14 @@ void TOBJ::Draw()
         alpha += 0.01f;
 
         if (type == 0 || type == 2) {
-            if (alpha > 0.8f) alpha = 0.8f;
-        } else {
-            if (alpha > 1.0f) alpha = 1.0f;
+            if (alpha > 0.8f) {
+                alpha = 0.8f;
+            }
+        }
+        else {
+            if (alpha > 1.0f) {
+                alpha = 1.0f;
+            }
         }
         anm->localtp = alpha;
 
@@ -137,7 +143,9 @@ void TOBJ::Draw()
 
     if (life < 100) {
         alpha -= 0.01f;
-        if (alpha < 0.0f) alpha = 0.0f;
+        if (alpha < 0.0f) {
+            alpha = 0.0f;
+        }
         anm->localtp = alpha;
 
         if (type == 4) {
@@ -146,26 +154,9 @@ void TOBJ::Draw()
         }
     }
 
-
     if (type != 3) {
-
-
-
-
-
-
-
-
-
-
-
         anm->SetMatrix_PosRotZYX(pos, rot);
         if (type == 4) {
-
-
-
-
-
             dogRot[0] = rot[0];
             dogRot[1] = 0.0f;
             dogRot[2] = rot[2];
@@ -182,13 +173,13 @@ void TOBJ::Draw()
             coord->GetWorldPos(dogPos);
             dog[1]->SetMatrix_PosRotZYX(dogPos, dogRot);
         }
-    } else {
+    }
+    else {
         rot[0] = 1.0471976f;
         rot[1] = 0.0f;
         rot[2] = 0.0f;
         anm->SetMatrix_PosRotZYX(pos, rot);
     }
-
 
     if ((type == 0 || type == 2 || type == 4) && alpha != 0.0f) {
         tobjSeLoop(pos, alpha);
@@ -196,8 +187,6 @@ void TOBJ::Draw()
     if (clip == 0) {
         ccDrawEnv::active->shadowLength = 3.0f * pos[2];
         (ccDrawEnv::active)->SetShadowAlpha(alpha);
-
-
 
         SetShadowPacket(ccDrawEnv::active, worldman->shadow2);
         anm->Draw();
@@ -207,21 +196,20 @@ void TOBJ::Draw()
             dog[1]->Draw();
         }
 
-
         SetShadowPacket(ccDrawEnv::active, worldman->shadow);
     }
 }
 
-#line 198
 void TOBJ::Move()
 {
     ccMaterial* mat;
     int tmp;
     sceVu0FVECTOR add = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR lp; float h;
-    sceVu0FVECTOR tp; static float u = 0.0f;
+    sceVu0FVECTOR lp;
+    float h;
+    sceVu0FVECTOR tp;
+    static float u = 0.0f;
     static float v = 0.0f;
-
 
     if (sleep) {
         sleep--;
@@ -229,9 +217,6 @@ void TOBJ::Move()
     }
 
     switch (type) {
-
-
-
     case 0:
     case 2:
     case 4:
@@ -245,16 +230,19 @@ void TOBJ::Move()
         ccTransPosP2W(pos, lp);
 
         clip = 0;
-        if (sqrt(lp[0] * lp[0] + lp[1] * lp[1]) > 19200.0) clip = 1;
+        if (sqrt(lp[0] * lp[0] + lp[1] * lp[1]) > 19200.0) {
+            clip = 1;
+        }
 
         h = worldman->GetHeight(pos[0], pos[1]);
-        if (h > 0.0f) pos[2] = 2400.0f + h;
-        else pos[2] = 2400.0f;
+        if (h > 0.0f) {
+            pos[2] = 2400.0f + h;
+        }
+        else {
+            pos[2] = 2400.0f;
+        }
 
         break;
-
-
-
 
     case 1:
         clip = 0;
@@ -262,20 +250,27 @@ void TOBJ::Move()
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sft2clo1", 0);
         mat->v = Ftoi12(u) - mat->chunk->cropV;
         u += 0.003f;
-        if (u > 1.0f) u -= 1.0f;
+        if (u > 1.0f) {
+            u -= 1.0f;
+        }
 
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sft2clo2", 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
         v += 0.0015f;
-        if (v > 1.0f) v -= 1.0f;
+        if (v > 1.0f) {
+            v -= 1.0f;
+        }
 
         ccTransPosW2P(lp, pos);
         ccTransPosP2W(pos, lp);
 
-
         h = worldman->GetHeight(pos[0], pos[1]);
-        if (h > 0.0f) pos[2] = 4000.0f + h;
-        else pos[2] = 4000.0f;
+        if (h > 0.0f) {
+            pos[2] = 4000.0f + h;
+        }
+        else {
+            pos[2] = 4000.0f;
+        }
 
         break;
     case 3:
@@ -284,39 +279,15 @@ void TOBJ::Move()
         ccTransPosW2P(lp, pos);
         ccTransPosP2W(pos, lp);
 
-
         h = worldman->GetHeight(pos[0], pos[1]);
-        if (h > 0.0f) pos[2] = 6000.0f + h;
-        else pos[2] = 6000.0f;
+        if (h > 0.0f) {
+            pos[2] = 6000.0f + h;
+        }
+        else {
+            pos[2] = 6000.0f;
+        }
         break;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     life--;
     if (life == 0) {
@@ -334,10 +305,13 @@ void TOBJ::Move()
         tmp = fieldrand(15000) - 7500;
         pos[1] = pos[1] + tmp;
 
-
         h = worldman->GetHeight(pos[0], pos[1]);
-        if (h > 0.0f) pos[2] = 2400.0f + h;
-        else pos[2] = 2400.0f;
+        if (h > 0.0f) {
+            pos[2] = 2400.0f + h;
+        }
+        else {
+            pos[2] = 2400.0f;
+        }
 
         if (type == 1) {
             pos[2] += 1600.0f;
@@ -351,10 +325,7 @@ void TOBJ::Move()
             tp[1] = pos[2];
         }
 
-
-
         if (type == 3) {
-
             sceVu0CopyVector(pos, plw.pw->pos);
 
             tmp = fieldrand(4000);
@@ -363,28 +334,22 @@ void TOBJ::Move()
             pos[1] = pos[1] + (tmp - 2000.0f);
         }
 
-
         sleep = fieldrand(100) + 30;
     }
-
 }
 
-#line 360
 BIRD::BIRD()
 {
     clump = 0;
 }
 
-#line 364
 BIRD::~BIRD()
 {
     delete clump;
 }
 
-#line 368
 void BIRD::Init(ccStream* ccs, char* name, int t)
 {
-
     type = t;
 
     clump = new ccClump((ccClumpChunk*)GetChunk(ccs, name));
@@ -401,7 +366,6 @@ void BIRD::Init(ccStream* ccs, char* name, int t)
     pos[0] = startpos[0];
     pos[1] = startpos[1];
     pos[2] = startpos[2];
-
 }
 
 void BIRD::SetPos(float x, float y)
@@ -410,27 +374,21 @@ void BIRD::SetPos(float x, float y)
     startpos[1] = y;
     pos[0] = startpos[0];
     pos[1] = startpos[1];
-
 }
 
-#line 401
 void BIRD::Draw()
 {
     clump->Draw();
 }
 
-#line 405
 void BIRD::Move()
 {
     int x;
     int y;
 
-
     sceVu0FVECTOR add = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot2 = { 0.0f, 0.0f, 0.0f, 0.0f };
     sceVu0FVECTOR lp;
-
-
 
     x = 20.0f * sinf(rot);
     y = -20.0f * cosf(rot);
@@ -443,15 +401,10 @@ void BIRD::Move()
 
     sceVu0AddVector(pos, pos, add);
 
-
-
-
-
     clip = 0;
-    if (sqrt(lp[0] * lp[0] + lp[1] + lp[1]) > 9600.0) { clip = 1; }
-
-
-
+    if (sqrt(lp[0] * lp[0] + lp[1] + lp[1]) > 9600.0) {
+        clip = 1;
+    }
 
     rot2[2] = rot;
     clump->SetMatrix_PosRotZYX(pos, rot2);
@@ -465,8 +418,8 @@ void BIRD::Move()
             pos[1] = startpos[1];
             pos[2] = startpos[2];
         }
-
-    } else {
+    }
+    else {
         if (rot <= -3.1415927f) {
             rot -= step;
             step = 0.031415928f;
@@ -476,26 +429,4 @@ void BIRD::Move()
             pos[2] = startpos[2];
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

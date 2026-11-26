@@ -2,7 +2,7 @@
 // Staff roll lines (x, y, text) and pages
 // The link dropped two pages' lines; their pointers are null
 
-// Unused; retail's link dropped it
+// Unused
 ccSRData g_srDataTop[1];
 
 ccSRData g_srDataCharacterDesign[] = {
@@ -288,7 +288,7 @@ ccSRData g_srDataTobeContinued[] = {
     { -2, 17, "To be continued..." },
 };
 
-// Unused; retail's link dropped it
+// Unused
 ccSRData g_srDataHomePage[1];
 
 ccSRDataGrp g_srDataGrp[31] = {

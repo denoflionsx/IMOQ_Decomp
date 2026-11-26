@@ -504,23 +504,26 @@ inline void ShortToIVector(int* dst, ccShortVector3* v)
     dst[3] = 1;
 }
 
-#line 310
 static int SetShadowNormal2(Spad00* s)
 {
     int i;
     float f;
 
+    s->iv2[0] = s->iv2[0] - s->iv1[0];
+    s->iv2[1] = s->iv2[1] - s->iv1[1];
+    s->iv2[2] = s->iv2[2] - s->iv1[2];
+    s->iv2[3] = s->iv2[3] - s->iv1[3];
+    s->iv3[0] = s->iv3[0] - s->iv1[0];
+    s->iv3[1] = s->iv3[1] - s->iv1[1];
+    s->iv3[2] = s->iv3[2] - s->iv1[2];
+    s->iv3[3] = s->iv3[3] - s->iv1[3];
+    s->in[0] = s->iv2[0] - s->iv3[0];
+    s->in[1] = s->iv2[1] - s->iv3[1];
+    s->in[2] = s->iv2[2] - s->iv3[2];
+    s->in[3] = s->iv2[3] - s->iv3[3];
 
-
-    s->iv2[0] = s->iv2[0] - s->iv1[0]; s->iv2[1] = s->iv2[1] - s->iv1[1]; s->iv2[2] = s->iv2[2] - s->iv1[2]; s->iv2[3] = s->iv2[3] - s->iv1[3];
-    s->iv3[0] = s->iv3[0] - s->iv1[0]; s->iv3[1] = s->iv3[1] - s->iv1[1]; s->iv3[2] = s->iv3[2] - s->iv1[2]; s->iv3[3] = s->iv3[3] - s->iv1[3];
-    s->in[0] = s->iv2[0] - s->iv3[0]; s->in[1] = s->iv2[1] - s->iv3[1]; s->in[2] = s->iv2[2] - s->iv3[2]; s->in[3] = s->iv2[3] - s->iv3[3];
-
-    OuterProductIVector(s->in, s->in, s->iv3); s->in[3] = 1;
-
-
-
-
+    OuterProductIVector(s->in, s->in, s->iv3);
+    s->in[3] = 1;
 
     sceVu0ITOF0Vector(s->v1, s->in);
     sceVu0Normalize(s->v1, s->v1);
@@ -529,8 +532,6 @@ static int SetShadowNormal2(Spad00* s)
         sceVu0Normalize(s->v2, s->v2);
         f = sceVu0InnerProduct(s->v1, s->v2); // Reuse nearly parallel normals
         if (f > 0.99609375f) {
-
-
             return i;
         }
     }
@@ -541,64 +542,29 @@ static int SetShadowNormal2(Spad00* s)
     s->nTbl[s->nNum][3] = 0.0f;
     return s->nNum++;
 }
-#line 535
 
-#line 347
 static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
 {
     int i;
     ShortToIVector(s->iv1, &s->vTbl[s->id1].vec);
     ShortToIVector(s->iv2, &s->vTbl[s->id2].vec);
     ShortToIVector(s->iv3, &s->vTbl[s->id3].vec);
-    s->iv2[0] = s->iv2[0] - s->iv1[0]; s->iv2[1] = s->iv2[1] - s->iv1[1]; s->iv2[2] = s->iv2[2] - s->iv1[2]; s->iv2[3] = s->iv2[3] - s->iv1[3];
-    s->iv3[0] = s->iv3[0] - s->iv1[0]; s->iv3[1] = s->iv3[1] - s->iv1[1]; s->iv3[2] = s->iv3[2] - s->iv1[2]; s->iv3[3] = s->iv3[3] - s->iv1[3];
+    s->iv2[0] = s->iv2[0] - s->iv1[0];
+    s->iv2[1] = s->iv2[1] - s->iv1[1];
+    s->iv2[2] = s->iv2[2] - s->iv1[2];
+    s->iv2[3] = s->iv2[3] - s->iv1[3];
+    s->iv3[0] = s->iv3[0] - s->iv1[0];
+    s->iv3[1] = s->iv3[1] - s->iv1[1];
+    s->iv3[2] = s->iv3[2] - s->iv1[2];
+    s->iv3[3] = s->iv3[3] - s->iv1[3];
 
     for (i = 0; i < s->wNum; i++) {
-
-
-
-
-
-
-
-
-
-
-
-
-
         if (s->wTbl[i].flag == 0 && s->id1 == s->wTbl[i].id2 && s->id2 == s->wTbl[i].id1) {
-
-
-
-
-
-
             if (nNum == s->wTbl[i].idn1) {
-
-
-
-
-
-
-
                 s->nf2++;
-
-
-
-
-
-
-
-
-
-
-
-
 
                 if (i == s->wNum - 1) {
                     s->wNum--;
-
                 }
                 else {
                     s->wNum--;
@@ -608,103 +574,32 @@ static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
                 return;
             }
 
-
             CopyIVector(s->in1, s->inTbl[s->wTbl[i].idn1]);
-
 
             if ((slong)s->in1[0] * (slong)s->iv3[0] + (slong)s->in1[1] * (slong)s->iv3[1] + (slong)s->in1[2] * (slong)s->iv3[2] < 0) {
                 s->nf0++;
 
-
-
-                OuterProductIVector12(s->in1, s->in1, s->in); s->in1[3] = 1;
-
+                OuterProductIVector12(s->in1, s->in1, s->in);
+                s->in1[3] = 1;
 
                 s->wTbl[i].idn2 = s->wTbl[i].idn1;
                 s->wTbl[i].idn1 = nNum;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
                 return;
             }
             else {
                 s->nf1++;
 
-
-
-                OuterProductIVector12(s->in1, s->in, s->in1); s->in1[3] = 1;
-
-
+                OuterProductIVector12(s->in1, s->in, s->in1);
+                s->in1[3] = 1;
 
                 s->wTbl[i].idn2 = s->wTbl[i].idn1;
                 s->wTbl[i].idn1 = nNum;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
                 return;
             }
         }
     }
-
 
     s->wTbl[s->wNum].flag = 0;
     s->wTbl[s->wNum].id1 = s->id1;
@@ -713,7 +608,6 @@ static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
     s->wTbl[s->wNum].idn2 = -1 - nNum;
     s->wNum++;
 }
-#line 585
 
 int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* readBuff, ccVertexMinMum& vmm)
 {
@@ -748,7 +642,8 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     mmat->dmaTagData = 0;
     vNum = readBuff->ReadS32();
     iNum = readBuff->ReadS32();
-    if (vNum == 0) { return 1;
+    if (vNum == 0) {
+        return 1;
     }
 
     s = new Spad00;
@@ -767,17 +662,32 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     s->wTbl = new ccShadowWork[vNum * 3];
     s->inTbl = new int[pNum][4];
     for (i = 0; i < s->vNum; i++) {
-        x = readBuff->ReadS16(); s->vTbl[i].vec.x = x;
-        y = readBuff->ReadS16(); s->vTbl[i].vec.y = y;
-        z = readBuff->ReadS16(); s->vTbl[i].vec.z = z;
-        if (x < vmm.minx) { vmm.minx = x; }
-        else if (x > vmm.maxx) { vmm.maxx = x; }
+        x = readBuff->ReadS16();
+        s->vTbl[i].vec.x = x;
+        y = readBuff->ReadS16();
+        s->vTbl[i].vec.y = y;
+        z = readBuff->ReadS16();
+        s->vTbl[i].vec.z = z;
+        if (x < vmm.minx) {
+            vmm.minx = x;
+        }
+        else if (x > vmm.maxx) {
+            vmm.maxx = x;
+        }
 
-        if (y < vmm.miny) { vmm.miny = y; }
-        else if (y > vmm.maxy) { vmm.maxy = y; }
+        if (y < vmm.miny) {
+            vmm.miny = y;
+        }
+        else if (y > vmm.maxy) {
+            vmm.maxy = y;
+        }
 
-        if (z < vmm.minz) { vmm.minz = z; }
-        else if (z > vmm.maxz) { vmm.maxz = z; }
+        if (z < vmm.minz) {
+            vmm.minz = z;
+        }
+        else if (z > vmm.maxz) {
+            vmm.maxz = z;
+        }
     }
 
     readBuff->ReadPadding(4);
@@ -796,9 +706,18 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
         s->pTbl[i].id2 = id2;
         s->pTbl[i].id3 = id3;
         s->pTbl[i].nid = nid;
-        s->id1 = id1; s->id2 = id2; s->id3 = id3; SetShadowWork2(s, nid, index);
-        s->id1 = id2; s->id2 = id3; s->id3 = id1; SetShadowWork2(s, nid, index);
-        s->id1 = id3; s->id2 = id1; s->id3 = id2; SetShadowWork2(s, nid, index);
+        s->id1 = id1;
+        s->id2 = id2;
+        s->id3 = id3;
+        SetShadowWork2(s, nid, index);
+        s->id1 = id2;
+        s->id2 = id3;
+        s->id3 = id1;
+        SetShadowWork2(s, nid, index);
+        s->id1 = id3;
+        s->id2 = id1;
+        s->id3 = id2;
+        SetShadowWork2(s, nid, index);
     }
 
     delete[] s->inTbl;
@@ -887,7 +806,9 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
                 pd->nid = s->pTbl[i].nid + 0x212;
                 pd->d1 = 0;
                 pd->d2 = 0;
-                pd++; i++; }
+                pd++;
+                i++;
+            }
 
             v2 = (sdpVif2*)pd;
             v2->vif[0] = 0x10000000;
@@ -927,7 +848,9 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
                     sd->v2 = s->vTbl[s->wTbl[i].id2].vec;
                     sd->idn1 = s->wTbl[i].idn1 + 0x212;
                     sd->idn2 = s->wTbl[i].idn2 + 0x212;
-                    sd++; i++; }
+                    sd++;
+                    i++;
+                }
 
                 sv2 = (sdsVif2*)sd;
                 sv2->vif[0] = 0x10000000;
@@ -967,7 +890,6 @@ static inline float GetBoundingBoxNearClip(const ccView* view)
     return view->bboxClipMin[3];
 }
 
-#line 2303
 void ccShadowModel::Draw(ccDrawModelParam* param)
 {
     ccShadowPacket* shd;
@@ -982,13 +904,6 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     ccLayer* layer;
     shdTransPacket* pk;
 
-
-
-
-
-
-
-
     if (!(shd = GetShadowPacket(ccDrawEnv::active))) {
         return;
     }
@@ -1001,64 +916,20 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     }
     alpha = ccDrawEnv::active->shadowAlpha;
 
-    if (alpha <= 0) { return; }
+    if (alpha <= 0) {
+        return;
+    }
     if (alpha > 0x80) {
-
-
-
-
         alpha = 0x80;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     s = static_cast<Spad01*>(ccSpadAlloc(sizeof(Spad01)));
-
-
-
-
-
 
     sceVu0UnitMatrix(s->m0);
     s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = 1.0f / vertexScale;
 
-
     sceVu0InversMatrix(s->m1, *param->local_world);
     s->m1[3][0] = s->m1[3][1] = s->m1[3][2] = 0.0f;
-
-
-
 
     sceVu0CopyVector(s->sv, ccDrawEnv::active->shadowVector);
     sceVu0ApplyMatrix(s->ln, s->m1, s->sv);
@@ -1066,40 +937,24 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     sceVu0ApplyMatrix(s->sv, s->m1, s->sv);
     if (shd->type == 3) {
         ClearVector(s->sv);
-
-
-
-    } else {
+    }
+    else {
         sceVu0ScaleVector(s->sv, s->sv, ccDrawEnv::active->shadowLength);
     }
     s->sv[3] = 0.0f;
 
-
-
     view = GetShadowView(shd);
     sceVu0MulMatrix(s->ls, view->world_screen, *param->local_world);
-
 
     sceVu0CopyVector(s->bbox[0], bbox->vertex[0]);
     sceVu0CopyVector(s->bbox[1], bbox->vertex[1]);
     sceVu0ScaleVector(s->bbox[2], s->ln, ccDrawEnv::active->shadowLength);
     bf = _ccCheckBoundingBoxEx(s->bbox, view, s->ls, (spointer)mc0_CheckBoundingBoxShadow >> 3);
     if (bf) {
-
         sceVu0UnitMatrix(s->m0);
         s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = vertexScale;
 
-
         sceVu0MulMatrix(s->ls, s->ls, s->m0);
-
-
-
-
-
-
-
-
-
 
         view->GetScreenClip(s->spos);
         w = (short)(1 << shd->buffTw);
@@ -1115,23 +970,13 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
         sceVu0MulMatrix(s->m0, s->m1, s->m0);
         sceVu0MulMatrix(s->ls, s->m0, s->ls);
 
-
-
         sceVu0CopyMatrix(s->lc, s->ls);
         sceVu0UnitMatrix(s->cs);
-
-
-
 
         nc = GetBoundingBoxNearClip(view);
         if (nc < 8.0f) {
             nc = 8.0f;
         }
-
-
-
-
-
 
         s->clipXY[0] = 0.5f * (4096.0f - w);
         s->clipXY[1] = 0.5f * (4096.0f - h);
@@ -1143,9 +988,6 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
         s->clipZ[3] = 1.0f;
         sceVu0MulMatrix(s->m1, s->m0, view->view_screen);
         sceVu0ApplyMatrix(s->clipZ, s->m1, s->clipZ);
-
-
-
 
         s->shd = shd;
         switch (shd->type) {
@@ -1169,18 +1011,9 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             break;
         }
 
-
-
-
-
-
-
-
-
         sceVu0OuterProduct(s->n, (*param->local_world)[0], (*param->local_world)[1]);
         f = sceVu0InnerProduct(s->n, (*param->local_world)[2]);
         if (f < 0.0f) {
-
             s->color2 = s->color0;
             s->color0 = s->color1;
             s->color1 = s->color2;
@@ -1189,93 +1022,9 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             s->alpha1 = s->alpha2;
         }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         layer = &shd->layer;
 
-
         if ((pk = AllocShadowTransferPacket(layer))) {
-
-
             SetDmaTag(&pk->d0.dmaTag, 0x10, 0x13);
             pk->d0.dmaTag.p[0] = 0x13000000;
             pk->d0.dmaTag.p[1] = 0x05000000;
@@ -1283,15 +1032,6 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.vifTag0[1] = 0;
             pk->d0.vifTag0[2] = 0;
             pk->d0.vifTag0[3] = 0x6C114184;
-
-
-
-
-
-
-
-
-
 
             pk->d0.up.clipXY0[0] = -1.0f * s->clipXY[0];
             pk->d0.up.clipXY0[1] = -1.0f * s->clipXY[1];
@@ -1302,11 +1042,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.up.clipXY1[2] = 0.0f;
             pk->d0.up.clipXY1[3] = 1.0f;
 
-
             sceVu0CopyVector(pk->d0.up.clipZ, s->clipZ);
-
-
-
 
             pk->d0.up.clipMin[0] = 0.0f;
             pk->d0.up.clipMin[1] = 0.0f;
@@ -1316,16 +1052,6 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.up.clipMax[1] = 4095.75f;
             pk->d0.up.clipMax[2] = 0.0f;
             pk->d0.up.clipMax[3] = view->bboxClipMax[3];
-
-
-
-
-
-
-
-
-
-
 
             sceVu0CopyMatrix(pk->d0.up.local_screen, s->ls);
             pk->d0.up.gtag0[0] = 0x8002 | ((ulong)0x1122C000 << 32);
@@ -1348,31 +1074,16 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.vifTag1[2] = 0;
             pk->d0.vifTag1[3] = 0;
 
-
             SetRefTag(&pk->d1.dmaTag, mmat->csBoneData, mmat->csBoneSize);
 
-
             SetDmaTag(&pk->d2.dmaTag, 0x20, 0);
-
 
             shd->AddPacket(alpha, pk, &pk->d2);
         }
     }
 
-
-
-
-
-
-
-
-
-
-
-
     ccSys->spadAdrs = (upointer)s;
 }
-#line 1063
 
 static inline void PrependShadowPacket(ccDrawPacketCtrl* ctrl, sceDmaTag* tag, ulong value)
 {
@@ -1382,7 +1093,6 @@ static inline void PrependShadowPacket(ccDrawPacketCtrl* ctrl, sceDmaTag* tag, u
 
 ccShadowPacket* ccShadowPacket::root;
 
-#line 2724
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
 {
     gss_Packet* pk;
@@ -1392,7 +1102,9 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
 
     pk = (gss_Packet*)layer->packetCtrl.GetWork(sizeof(gss_Packet));
 
-    if (!pk) { return; }
+    if (!pk) {
+        return;
+    }
 
     PrependShadowPacket(&layer->packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000009);
 
@@ -1414,7 +1126,9 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     if (type == 2 || type == 3) {
         *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24);
     }
-    else { *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)0xFF000000 << 32); }
+    else {
+        *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)0xFF000000 << 32);
+    }
 
     pk->gif0.g0.framea = 0x4D;
     *(ulong*)&pk->gif0.g0.zbuf = (slong)(zbp0 / 32) | (0x30000000 | ((slong)1 << 32));
@@ -1431,7 +1145,6 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     pk->gif0.g0.testa = 0x48;
 }
 
-#line 2839
 // The sampling helper in syslayer.cpp; retail adds the page offset in a second step
 static inline short FBuffAdrs(ccSystem* sys, int n)
 {
@@ -1454,7 +1167,8 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk = (tfb_Packet*)zzGetWork(&layer->packetCtrl, sizeof(tfb_Packet) + sizeof(tfb_Gif01));
 
     if (!pk) {
-        return; }
+        return;
+    }
     PrependShadowPacket(&layer->packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000011);
 
     pk->nextTag.p[0] = 0;
@@ -1468,7 +1182,8 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     if (!flag) {
         sbp0 = FBuffAdrs(ccSys, 0);
         spsm = ccSys->fbuffType;
-    } else {
+    }
+    else {
         sbp0 = ccSys->zbuffAdrs;
         spsm = ccSys->zbuffType;
     }
@@ -1516,7 +1231,6 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     *(ulong*)&pk->gif0.g1[0].xyz1 = (w0 << 4) | ((slong)(h << 4) << 16);
     pk->gif0.g1[0].xyz1a = 5;
 }
-#line 2894
 
 static inline void SetFillTag(sceGifTag* tag, int alpha)
 {
@@ -1541,7 +1255,8 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
         return;
     }
 
-    *(ulong*)&pk->nextTag = 0x2000000C; AddPacketFront(&layer->packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
+    *(ulong*)&pk->nextTag = 0x2000000C;
+    AddPacketFront(&layer->packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;
@@ -1574,7 +1289,6 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->gif0.g0.xyz1a = 5;
 }
 
-#line 3187
 void ccShadowPacket::TransShadowTex(int flag)
 {
     static int zureTbl[10][2] = {
@@ -1669,7 +1383,6 @@ void ccShadowPacket::TransShadowTex(int flag)
     }
 }
 
-#line 3386
 void ccShadowPacket::FillShadowBuff(unsigned char alpha)
 {
     fsb_Packet* pk;
@@ -1681,78 +1394,20 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     int i;
     short tbw0;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     pk = (fsb_Packet*)layer.packetCtrl.GetWork(sizeof(fsb_Packet) + sizeof(fsb_Gif00_Sprite));
-    if (!pk) { return; }
+    if (!pk) {
+        return;
+    }
 
     PrependShadowPacket(&layer.packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000012);
 
-
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
-
 
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x51000011;
-
-
-
-
-
-
-
 
     w = 1 << buffTw;
     h = 1 << buffTh;
@@ -1761,33 +1416,8 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     tbw0 = w < 64 ? 1 : w >> 6;
     tbp0 = buffAdrs;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     ((ulong*)&pk->gif0.f1Tag)[1] = 0xEEEEEEEEEEEEEEEE;
     ((ulong*)&pk->gif0.f1Tag)[0] = 0x8010 | ((ulong)0x118B4000 << 32);
-
-
-
-
-
-
-
 
     pk->gif0.f1.framea = 0x4D;
     pk->gif0.f1.zbufa = 0x4F;
@@ -1802,7 +1432,6 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     pk->gif0.f1.alphaa = 0x43;
     pk->gif0.f1.rgbaqa = 1;
 
-
     *(ulong*)&pk->gif0.f1.frame = SCE_GS_SET_FRAME(tbp0 >> 5, tbw0, 0, 0);
     *(ulong*)&pk->gif0.f1.zbuf = SCE_GS_SET_ZBUF(0, 0x30, 1);
     *(ulong*)&pk->gif0.f1.xyoffset = SCE_GS_SET_XYOFFSET(0, 0);
@@ -1813,16 +1442,10 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
     *(ulong*)&pk->gif0.f1.tex1 = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0);
 
-
-
-
-
     *(ulong*)&pk->gif0.f1.test = SCE_GS_SET_TEST(1, 5, alpha, 0, 0, 0, 1, 1);
-
 
     *(ulong*)&pk->gif0.f1.alpha = alphaBlendTbl[0];
     *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0x3F800000);
-
 
     for (i = 0; i < 1; i++) {
         pk->gif0.f1.sp[i].uv0a = 3;
@@ -1834,14 +1457,13 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
         *(ulong*)&pk->gif0.f1.sp[i].uv0 = SCE_GS_SET_UV(0, 0);
         *(ulong*)&pk->gif0.f1.sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
     }
-
 }
 
-#line 3557
 void ccShadowPacket::SetShadowPacket()
 {
     Spad01* s;
-    ccShadowPacketList* pl; int flag;
+    ccShadowPacketList* pl;
+    int flag;
     if (!plistRoot) {
         return;
     }
@@ -1877,7 +1499,8 @@ void ccShadowPacket::SetShadowPacket()
 
             if (!pl->next) {
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x808080, -1, 0);
-            } else {
+            }
+            else {
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, -1, 0xFF000000);
             }
         }
@@ -1889,51 +1512,15 @@ void ccShadowPacket::SetShadowPacket()
     ccSys->spadAdrs = (upointer)s;
 }
 
-#line 3641
 void ccShadowPacket::SetShadowPacketAll()
 {
     ccShadowPacket* shd;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     for (shd = root; shd; shd = shd->next) {
         shd->SetShadowPacket();
-
-
-
-
-
     }
 }
 
-#line 3697
 ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
 {
     ccShadowPacketList* ptbl;
@@ -1942,21 +1529,17 @@ ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
     ptbl2 = 0;
     for (ptbl = plistRoot; ptbl; ptbl = ptbl->next) {
         if (ptbl->alpha == alpha) {
-
             return ptbl;
         }
         if (alpha < ptbl->alpha) {
-
             ptbl2 = ptbl;
         }
     }
 
     if (plistNum < 15) {
-
         plistTbl[plistNum].alpha = alpha;
         plistTbl[plistNum].tage = 0;
         if (!ptbl2) {
-
             plistTbl[plistNum].next = plistRoot;
             plistRoot = &plistTbl[plistNum];
         }
@@ -1967,24 +1550,18 @@ ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
         return &plistTbl[plistNum++];
     }
 
-
     if (!ptbl2) {
-
         return plistRoot;
     }
 
     if (ptbl2->next) {
-
         if (ptbl2->next->alpha - alpha > alpha - ptbl2->alpha) {
             return ptbl2->next;
         }
     }
     return ptbl2;
-
-
 }
 
-#line 3758
 void ccShadowPacket::AddPacket(int alpha, void* tag1, void* tag2)
 {
     ccShadowPacketList* plist;
@@ -1992,13 +1569,13 @@ void ccShadowPacket::AddPacket(int alpha, void* tag1, void* tag2)
     if (plist->tage) {
         AddPacketAfter((sceDmaTag*)tag1, (sceDmaTag*)tag2, plist->tage);
         plist->tage = (sceDmaTag*)tag2;
-    } else {
+    }
+    else {
         plist->tags = (sceDmaTag*)tag1;
         plist->tage = (sceDmaTag*)tag2;
     }
 }
 
-#line 3780
 ccShadowPacket::ccShadowPacket(short pri, ccView* view)
     : layer(pri, view)
 {
@@ -2033,7 +1610,6 @@ ccShadowPacket::ccShadowPacket(ccShadowChunk* chunk, ccView* view)
     zbuffAdrs = ccGetPageAdrs(0x30, chunk->zbuffx, chunk->zbuffy) << 5;
 }
 
-#line 3817
 ccShadowPacket::~ccShadowPacket()
 {
     ccShadowPacket* old;
@@ -2043,9 +1619,9 @@ ccShadowPacket::~ccShadowPacket()
         if (shd == this) {
             if (old) {
                 old->next = shd->next;
-            } else {
+            }
+            else {
                 root = shd->next;
-
             }
             break;
         }
@@ -2056,8 +1632,10 @@ void ccShadowPacket::SetBuffer(int x, int y, int w, int h)
 {
     buffAdrs = ccGetBuffAdrs(0, x, y);
     int tw, th;
-    for (tw = 0; (w >> tw) > 1; tw++) { }
-    for (th = 0; (h >> th) > 1; th++) { }
+    for (tw = 0; (w >> tw) > 1; tw++) {
+    }
+    for (th = 0; (h >> th) > 1; th++) {
+    }
     buffTw = tw;
     buffTh = th;
 }

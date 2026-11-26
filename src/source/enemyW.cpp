@@ -194,7 +194,6 @@ void ccEnemyW::action()
 {
     switch (actNum) {
     case 0:
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
         if (actCnt == 0) {
             anmNum = 6;
         }
@@ -216,8 +215,6 @@ void ccEnemyW::action()
             ccSetRadDisperse(&targetDirc, 3.1415927f);
         }
 
-#pragma stale_hascall(1, 0, 1, 1)
-
         actFollow(targetDirc, 0.004f, 0.5f * maxSpd, 0.06f, 1.0f);
 
         break;
@@ -228,7 +225,6 @@ void ccEnemyW::action()
             anmNum = 7;
         }
 
-#pragma stale_hascall(0, 0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.02f, maxSpd, 0.02f, 1.0f);
         }
@@ -251,7 +247,6 @@ void ccEnemyW::action()
             anmNum = 7;
         }
 
-#pragma stale_hascall(1, 1, 0, 1)
         actFollow(baseDirc, 0.06f, 0.8f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
@@ -280,7 +275,6 @@ void ccEnemyW::action()
             case 0:
             case 1:
                 if (atkNum == 0) {
-#pragma stale_hascall(1, 1, 1, 1, 0, 0, 0, 1)
                     actFollow(targetDirc, 0.08f, 1.2f * maxSpd, 0.2f, 1.0f);
                 }
                 else {

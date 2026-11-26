@@ -140,7 +140,7 @@ public:
         return kAtkFlg;
     }
 
-    // Outbreak: kyvia04 reads the core count through a getter.
+    // Kyvia04 reads the core count through a getter.
     int GetDeadCount()
     {
         return DeadCount;

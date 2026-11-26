@@ -13,7 +13,6 @@
 #include "system/system.h"
 #include "source/boss.h"
 
-#line 139
 ccUprollStr::ccUprollStr()
 {
     int i;
@@ -37,18 +36,20 @@ ccUprollStr::ccUprollStr()
     dispSw = 1;
 }
 
-#line 182
 void ccUprollStr::AddStr(const char* str, int fontColor, int fontType, float _sx, float _sy)
 {
-    ccUprollStrLine* oldl; ccUprollStrLine* newl; char* sp0;
-    char* spE; int len; int u; int v;
+    ccUprollStrLine* oldl;
+    ccUprollStrLine* newl;
+    char* sp0;
+    char* spE;
+    int len;
+    int u;
+    int v;
     oldl = &line[lineTop];
-
 
     lineTop = lineTop < 15 ? lineTop + 1 : 0;
     lineNum = lineNum < 16 ? lineNum + 1 : 16;
     newl = &line[lineTop];
-
 
     sp0 = newl->str;
     spE = newl->str + 15;
@@ -59,7 +60,6 @@ void ccUprollStr::AddStr(const char* str, int fontColor, int fontType, float _sx
     *sp0 = 0;
     len = sp0 - newl->str;
 
-
     newl->alphaCnt = 24;
     newl->alpha = 0x80;
     newl->color = fontColor;
@@ -67,8 +67,8 @@ void ccUprollStr::AddStr(const char* str, int fontColor, int fontType, float _sx
 
     font->SetType(fontType & 0xF);
 
-    u = font->su; v = font->sv;
-
+    u = font->su;
+    v = font->sv;
 
     u = (int)(_sx * (u << 4));
     v = (int)(_sy * (v << 4));
@@ -81,25 +81,25 @@ void ccUprollStr::AddStr(const char* str, int fontColor, int fontType, float _sx
         oldl->addly = v + 16 - oldl->ly;
     }
 
-
-
     newl->addly = 0x120;
-
 }
-#line 202
 
-#line 234
 void ccUprollStr::Draw()
-{ int lnum; ccUprollStrLine* now; int lx; int ly; int i; float sx; float sy;
+{
+    int lnum;
+    ccUprollStrLine* now;
+    int lx;
+    int ly;
+    int i;
+    float sx;
+    float sy;
     lnum = lineNum;
     if (dispSw && lnum) {
         now = &line[lineTop];
 
-
         lx = x << 4;
         ly = y << 4;
         for (i = 0; i < lnum; i++) {
-
             font->SetType(now->ftype & 0xF);
             font->Scale(sx = now->sx, now->sy);
             font->ctrl |= 0x10;
@@ -110,16 +110,13 @@ void ccUprollStr::Draw()
             font->SetAlpha(now->alpha);
             font->MakePacketStr(now->str, 0);
 
-
             if (--now < line) {
                 now = &line[15];
             }
         }
     }
 }
-#line 233
 
-#line 258
 void ccUprollStr::Ctrl()
 {
     int lnum;
@@ -137,13 +134,7 @@ void ccUprollStr::Ctrl()
         ly = 0;
         displine = 0;
 
-
-
-
-
-
         for (i = 0; i < lnum; i++) {
-
             yd = now->addly;
             if (yd) {
                 yd >>= 2;
@@ -155,8 +146,6 @@ void ccUprollStr::Ctrl()
             }
             ly += now->ly;
 
-
-
             now->alphaCnt--;
             if (now->alphaCnt < -8) {
                 alpha = 0;
@@ -164,11 +153,11 @@ void ccUprollStr::Ctrl()
             else if (now->alphaCnt < 0) {
                 alpha = ((now->alphaCnt + 8) * 128) / 8;
                 displine = i + 1;
-            } else {
+            }
+            else {
                 alpha = 0x80;
                 displine = i + 1;
             }
-
 
             if (ly > 0xA00) {
                 break;
@@ -177,23 +166,21 @@ void ccUprollStr::Ctrl()
                 alpha -= ((ly - 0x500) * 8) / 80;
                 if (alpha < 0) {
                     alpha = 0;
-                } else {
+                }
+                else {
                     displine = i + 1;
                 }
             }
             now->alpha = alpha;
-
 
             if (--now < line) {
                 now = &line[15];
             }
         }
 
-
         lineNum = displine;
     }
 }
-#line 298
 
 ccList2 ccDamUprStr::root;
 
@@ -203,7 +190,6 @@ ccDamUprStr::ccDamUprStr()
     ch = 0;
 }
 
-#line 387
 void ccDamUprStr::ResetAll()
 {
     ccList2* nowl;
@@ -219,19 +205,27 @@ static inline ccDamUprStr* DamUprOf(ccList2* l)
     return (ccDamUprStr*)l;
 }
 
-#line 400
 void ccDamUprStr::CtrlAll()
 {
-    ccList2* nowl; ccList2* nextl; ccDamUprStr* damupr;
-    sceVu0FVECTOR vec; sceVu0FVECTOR vec2; sceVu0IVECTOR ivec; unsigned int chtype;
-    int f; int tpc; int meterOfsY; int n; int n1;
+    ccList2* nowl;
+    ccList2* nextl;
+    ccDamUprStr* damupr;
+    sceVu0FVECTOR vec;
+    sceVu0FVECTOR vec2;
+    sceVu0IVECTOR ivec;
+    unsigned int chtype;
+    int f;
+    int tpc;
+    int meterOfsY;
+    int n;
+    int n1;
     for (nowl = root.next; nowl != &root; nowl = nextl) {
-
         nextl = nowl->next;
         damupr = DamUprOf(nowl);
 
-
-        if (!damupr->ch) { continue; }
+        if (!damupr->ch) {
+            continue;
+        }
         if (ccCheckTarget(damupr->ch) == 0) {
             if (damupr->uproll.lineNum == 0) {
                 delete damupr;
@@ -240,24 +234,13 @@ void ccDamUprStr::CtrlAll()
             }
         }
         else {
-
-
-
-
             chtype = damupr->ch->base->type;
-
 
             meterOfsY = 0;
 
             if (chtype & 2) {
-
-
-
-
-
                 if (checkCameraID() == 1 && checkCameraType() == 1) {
                     n = checkPartyMenberNum(damupr->ch->base->id);
-
 
                     n1 = ccConditionIconNum(damupr->ch) + 4;
 
@@ -267,14 +250,12 @@ void ccDamUprStr::CtrlAll()
                     goto ctrl;
                 }
                 sceVu0CopyVector(vec, damupr->ch->pos);
-
-            } else {
+            }
+            else {
                 sceVu0CopyVector(vec, damupr->ch->pos);
                 vec[2] += 0.9f * damupr->ch->base->height;
                 meterOfsY = 16;
             }
-
-
 
             f = 0;
             ZERO_VECTOR(vec2);
@@ -285,12 +266,14 @@ void ccDamUprStr::CtrlAll()
 
                 if (ivec[0] < 26) {
                     ivec[0] = 26;
-                } else if (ivec[0] > 486) {
+                }
+                else if (ivec[0] > 486) {
                     ivec[0] = 486;
                 }
                 if (ivec[1] < 90) {
                     ivec[1] = 90;
-                } else if (ivec[1] > 436) {
+                }
+                else if (ivec[1] > 436) {
                     ivec[1] = 436;
                 }
                 damupr->uproll.SetPos(ivec[0], ivec[1] + meterOfsY);
@@ -302,20 +285,17 @@ void ccDamUprStr::CtrlAll()
         damupr->uproll.Ctrl();
     }
 }
-#line 479
 
-#line 486
 void ccDamUprStr::DrawAll()
 {
-    ccList2* nowl; ccDamUprStr* damupr;
+    ccList2* nowl;
+    ccDamUprStr* damupr;
     for (nowl = root.next; nowl != &root; nowl = nowl->next) {
         damupr = DamUprOf(nowl);
-
 
         damupr->uproll.Draw();
     }
 }
-#line 490
 
 static inline ccDamUprStr* Search(ccChar* ch)
 {
@@ -330,7 +310,6 @@ static inline ccDamUprStr* Search(ccChar* ch)
     return 0;
 }
 
-#line 516
 ccDamUprStr* ccDamUprStr::AddStr(const char* str, int col, int ftype, ccChar* ch, float sx, float sy)
 {
     ccDamUprStr* damupr;
@@ -377,12 +356,14 @@ int ccConditionIconNum(ccChar* cmnd)
 
         bta = &sprm->temp.battleAbility;
         atr = &sprm->temp.attribute;
-    } else if (IsType(cmnd, 0x60)) {
+    }
+    else if (IsType(cmnd, 0x60)) {
         ccEnemyParam* eprm = EnemyParamOf(cmnd);
 
         bta = &eprm->temp.battleAbility;
         atr = &eprm->temp.attribute;
-    } else if (IsType(cmnd, 0x80)) {
+    }
+    else if (IsType(cmnd, 0x80)) {
         ccBossParam* bprm = BossParamOf(cmnd);
 
         bta = &bprm->temp.battleAbility;
@@ -392,32 +373,152 @@ int ccConditionIconNum(ccChar* cmnd)
     for (int i = 0; i < 21; i++) {
         n1 = -1;
         switch (i) {
-        case 0: if (con->poison) n1 = 0; break;
-        case 1: if (con->curse) n1 = 6; break;
-        case 2: if (con->paralysis) n1 = 1; break;
-        case 3: if (con->sleep) n1 = 5; break;
-        case 4: if (con->confusion) n1 = 4; break;
-        case 5: if (con->charm) n1 = 3; break;
-        case 6:
-            if (con->speed) {
-                if (con->speedValue < 1.0f) n1 = 2;
-                else if (con->speedValue > 1.0f) n1 = 22;
+        case 0:
+            if (con->poison) {
+                n1 = 0;
             }
             break;
-        case 7: if (bta->pAtk < 0) n1 = 7; else if (bta->pAtk > 0) n1 = 23; break;
-        case 8: if (bta->pDef < 0) n1 = 8; else if (bta->pDef > 0) n1 = 24; break;
-        case 9: if (bta->pHit < 0) n1 = 9; else if (bta->pHit > 0) n1 = 25; break;
-        case 10: if (bta->mAtk < 0) n1 = 10; else if (bta->mAtk > 0) n1 = 26; break;
-        case 11: if (bta->mDef < 0) n1 = 11; else if (bta->mDef > 0) n1 = 27; break;
-        case 12: if (bta->mHit < 0) n1 = 12; else if (bta->mHit > 0) n1 = 28; break;
-        case 13: if (atr->soil < 0) n1 = 13; else if (atr->soil > 0) n1 = 29; break;
-        case 14: if (atr->water < 0) n1 = 14; else if (atr->water > 0) n1 = 30; break;
-        case 15: if (atr->fire < 0) n1 = 15; else if (atr->fire > 0) n1 = 31; break;
-        case 16: if (atr->wind < 0) n1 = 16; else if (atr->wind > 0) n1 = 32; break;
-        case 17: if (atr->thunder < 0) n1 = 17; else if (atr->thunder > 0) n1 = 33; break;
-        case 18: if (atr->dark < 0) n1 = 18; else if (atr->dark > 0) n1 = 34; break;
-        case 19: if (con->regeneHP) n1 = 20; break;
-        case 20: if (con->regeneSP) n1 = 21; break;
+        case 1:
+            if (con->curse) {
+                n1 = 6;
+            }
+            break;
+        case 2:
+            if (con->paralysis) {
+                n1 = 1;
+            }
+            break;
+        case 3:
+            if (con->sleep) {
+                n1 = 5;
+            }
+            break;
+        case 4:
+            if (con->confusion) {
+                n1 = 4;
+            }
+            break;
+        case 5:
+            if (con->charm) {
+                n1 = 3;
+            }
+            break;
+        case 6:
+            if (con->speed) {
+                if (con->speedValue < 1.0f) {
+                    n1 = 2;
+                }
+                else if (con->speedValue > 1.0f) {
+                    n1 = 22;
+                }
+            }
+            break;
+        case 7:
+            if (bta->pAtk < 0) {
+                n1 = 7;
+            }
+            else if (bta->pAtk > 0) {
+                n1 = 23;
+            }
+            break;
+        case 8:
+            if (bta->pDef < 0) {
+                n1 = 8;
+            }
+            else if (bta->pDef > 0) {
+                n1 = 24;
+            }
+            break;
+        case 9:
+            if (bta->pHit < 0) {
+                n1 = 9;
+            }
+            else if (bta->pHit > 0) {
+                n1 = 25;
+            }
+            break;
+        case 10:
+            if (bta->mAtk < 0) {
+                n1 = 10;
+            }
+            else if (bta->mAtk > 0) {
+                n1 = 26;
+            }
+            break;
+        case 11:
+            if (bta->mDef < 0) {
+                n1 = 11;
+            }
+            else if (bta->mDef > 0) {
+                n1 = 27;
+            }
+            break;
+        case 12:
+            if (bta->mHit < 0) {
+                n1 = 12;
+            }
+            else if (bta->mHit > 0) {
+                n1 = 28;
+            }
+            break;
+        case 13:
+            if (atr->soil < 0) {
+                n1 = 13;
+            }
+            else if (atr->soil > 0) {
+                n1 = 29;
+            }
+            break;
+        case 14:
+            if (atr->water < 0) {
+                n1 = 14;
+            }
+            else if (atr->water > 0) {
+                n1 = 30;
+            }
+            break;
+        case 15:
+            if (atr->fire < 0) {
+                n1 = 15;
+            }
+            else if (atr->fire > 0) {
+                n1 = 31;
+            }
+            break;
+        case 16:
+            if (atr->wind < 0) {
+                n1 = 16;
+            }
+            else if (atr->wind > 0) {
+                n1 = 32;
+            }
+            break;
+        case 17:
+            if (atr->thunder < 0) {
+                n1 = 17;
+            }
+            else if (atr->thunder > 0) {
+                n1 = 33;
+            }
+            break;
+        case 18:
+            if (atr->dark < 0) {
+                n1 = 18;
+            }
+            else if (atr->dark > 0) {
+                n1 = 34;
+            }
+            break;
+        case 19:
+            if (con->regeneHP) {
+                n1 = 20;
+            }
+            break;
+        case 20:
+            if (con->regeneSP) {
+                n1 = 21;
+            }
+            break;
         }
         if (n1 != -1) {
             n0++;

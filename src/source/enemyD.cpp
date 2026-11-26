@@ -356,7 +356,6 @@ void ccEnemyD::moveED()
 {
     switch (actNum) {
     case 0:
-#pragma stale_hascall(0, 0, 1, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -365,14 +364,12 @@ void ccEnemyD::moveED()
         }
         break;
     case 2:
-#pragma stale_hascall(0, 0, 0, 0, 1, 1)
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
-#pragma stale_hascall(0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
@@ -383,12 +380,10 @@ void ccEnemyD::moveED()
 
         break;
     case 4:
-#pragma stale_hascall(0, 0, 1, 1)
 
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#pragma stale_hascall(0, 1, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
@@ -401,7 +396,6 @@ void ccEnemyD::moveED()
         if (targetFlag) {
             switch (eneId) {
             case 89:
-#pragma stale_hascall(0, 0, 1, 0, 1, 0, 0, 0, 1)
 
                 if (atkCnt < 48 && targetDist > 200.0f) {
                     actFollow(targetDirc, 0.08f, 30.0f, 0.3f, 0.0f);
@@ -411,7 +405,6 @@ void ccEnemyD::moveED()
                 }
                 break;
             default:
-#pragma stale_hascall(0, 0, 1)
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             }
@@ -437,7 +430,6 @@ void ccEnemyD::moveEDD()
 
     switch (actNum) {
     case 0:
-#pragma stale_hascall(0, 0, 1, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -446,14 +438,12 @@ void ccEnemyD::moveEDD()
         }
         break;
     case 2:
-#pragma stale_hascall(0, 0, 0, 0, 1, 1)
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
         actFollow(targetDirc, 0.004f, 0.6f * maxSpd, 0.2f, 1.0f);
         break;
     case 3:
-#pragma stale_hascall(0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.0625f, maxSpd, 0.3f, 1.0f);
         }
@@ -481,7 +471,6 @@ void ccEnemyD::moveEDD()
         actFollow(baseDirc, 0.04f, 0.6f * maxSpd, 0.3f, 1.0f);
         break;
     case 5:
-#pragma stale_hascall(1, 0, 0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         }
@@ -524,7 +513,6 @@ void ccEnemyD::exclusive()
         case 8:
         case 9:
 
-#pragma stale_hascall(0, 1)
             ccSetDist(&zoffs, -50.0f, 0.08f);
             break;
 

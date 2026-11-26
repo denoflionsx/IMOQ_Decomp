@@ -52,7 +52,7 @@ public:
 }; /* size 0x70 */
 typedef char check_size_ccScFadeTexDL[sizeof(ccScFadeTexDL) == 0x70 ? 1 : -1];
 
-// Outbreak: with integer initializers MWCC does not fold these, so a unit that uses one
+// With integer initializers MWCC does not fold these, so a unit that uses one
 // loads its own copy from .rodata.
 static const float SCREEN_W = 512;
 static const float SCREEN_H = 384;

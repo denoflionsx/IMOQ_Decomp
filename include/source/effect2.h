@@ -96,7 +96,7 @@ public:
     /* 0x50 */ float cHeight;
     /* 0x54 */ short acFlag;
     /* 0x60 */ sceVu0FVECTOR tPos;
-    // Mutation: target position at the start, kept for the tornado
+    // Target position at the start, kept for the tornado
     /* 0x70 */ sceVu0FVECTOR tStartPos;
     /* 0x80 */ ccChar* creator;
     /* 0x84 */ ccChar* target;
@@ -195,7 +195,10 @@ public:
         m_fadeAccel = 0.0f;
     }
 
-    void SetTransparency(float t) { m_transparency = t; }
+    void SetTransparency(float t)
+    {
+        m_transparency = t;
+    }
     void SetFade(float s, float e, float t);
     void SetScale(float s)
     {
@@ -215,7 +218,6 @@ public:
 }; /* size 0x130 */
 typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
 
-#line 128
 class ccEffectElement : public ccAnimateObject {
 public:
     /* 0x130 */ ccSkill* m_skillPtr;
@@ -233,10 +235,22 @@ public:
     /* 0x180 */ sceVu0FVECTOR* m_syncPos;
     /* 0x184 */ sceVu0FVECTOR* m_syncDirc;
 
-    void SetSyncPos(sceVu0FVECTOR* p) { m_syncPos = p; }
-    void SetSyncDirc(sceVu0FVECTOR* d) { m_syncDirc = d; }
-    void SetSkill(ccSkill* s) { m_skillPtr = s; }
-    static inline void ZeroAccel(float* v) { ZERO_VECTOR(v); }
+    void SetSyncPos(sceVu0FVECTOR* p)
+    {
+        m_syncPos = p;
+    }
+    void SetSyncDirc(sceVu0FVECTOR* d)
+    {
+        m_syncDirc = d;
+    }
+    void SetSkill(ccSkill* s)
+    {
+        m_skillPtr = s;
+    }
+    static inline void ZeroAccel(float* v)
+    {
+        ZERO_VECTOR(v);
+    }
 
     ccEffectElement()
     {
@@ -254,9 +268,10 @@ public:
     }
 
     virtual void Main() = 0;
-    virtual ~ccEffectElement() {}
+    virtual ~ccEffectElement()
+    {
+    }
 }; /* size 0x190 */
-#line 248
 typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
 
 // Owns the live effect elements; runs them each frame
@@ -327,7 +342,9 @@ public:
 
     inline void Main();
 
-    ~ccMoveElement() {}
+    ~ccMoveElement()
+    {
+    }
 }; /* size 0x5A0 */
 #ifdef __MWERKS__
 typedef char check_size_ccMoveElement[sizeof(ccMoveElement) == 0x5A0 ? 1 : -1];
@@ -947,9 +964,10 @@ public:
 
     ccThunderBoltElement(float* pos, int num, float range, int mode, ccEffThunderData* data);
     ~ccThunderBoltElement();
-#line 290
-    void Main() { Draw(); }
-#line 942
+    void Main()
+    {
+        Draw();
+    }
 
     void UnitPoint();
     void SetBreakPoint();

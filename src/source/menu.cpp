@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\menu.cpp"
 #include "source/menu.h"
-extern "C" const unsigned char D_00720F48[8];
+extern "C" const unsigned char menuSlashStr[8];
 extern const char anmXdhfram1[];
 #include "source/dtmenu.h"
 #include "source/menuwin.h"
@@ -144,7 +144,7 @@ static void ccThStrPartyDelete(void* t);
 // Static: the main image has a function of the same name
 static void ccThControllerMenu(ccTscb* tsm);
 
-// Mutation: scePadGetState's result; 0 is a disconnected pad
+// scePadGetState's result; 0 is a disconnected pad
 static inline int PadConnected(ccPad* pad)
 {
     int ret = pad->status == 0 ? 0 : 1;
@@ -308,9 +308,8 @@ static inline void ChangeInfo2(char* m0, char* m1)
     ccMsg->ChangeInfo(m0, m1, 0, 0, -1, -1);
 }
 
-// Outbreak loads the status and buff durations (frames) and the condition icon size from
-// 8-byte-spaced read-only objects, and computes the face panel row at startup.
-// FAKEMATCH: one-element arrays and aligned(8) stand in until the compiler build is known.
+// Status/buff durations (frames) and condition icon size; face panel row computed at startup.
+// FAKEMATCH: forces 8-byte-spaced read-only objects in MWCC 3.0b38.
 static const short poisonTime[1] __attribute__((aligned(8))) = { 5400 };
 static const short paralysisTime[1] __attribute__((aligned(8))) = { 450 };
 static const short charmTime[1] __attribute__((aligned(8))) = { 300 };
@@ -343,7 +342,7 @@ static short defGateMenu[8] = { 6, 9, 5, 57, 58, 59, 60, 61 };
 static short defNorainuMenu[4] = { 6, 9, 1, 47 };
 static short defOtonainuMenu[5] = { 6, 9, 2, 47, 48 };
 static short defInuMenu[5] = { 6, 9, 2, 47, 56 };
-// Unused; retail's link dropped it
+// Unused
 static short defTargetMenu[3] = { 4, 9, 0 };
 static short defDialogMenu[5] = { 11, 6, 2, -1, -1 };
 static short defNothingMenu[3] = { 4, 0, 0 };
@@ -451,20 +450,15 @@ static ccMenuElement menuElementData[93] = {
 };
 // Side-effect ids per erosion band (erosion / 25); picked at random
 static int dataDrainErosionTbl[5][16] = {
-    { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 23 },
-    { 0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 21, 22, 24 },
-    { 0, 7, 8, 9, 10, 11, 12, 14, 15, 16, 15, 20, 19, 21, 22, 25 },
-    { 0, 8, 12, 15, 19, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 28 },
+    { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 23 },           { 0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 21, 22, 24 },
+    { 0, 7, 8, 9, 10, 11, 12, 14, 15, 16, 15, 20, 19, 21, 22, 25 },    { 0, 8, 12, 15, 19, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 28 },
     { 0, 14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 27, 28, 28, 29, 30 },
 };
 // Gauge colours per erosion band (erosion / 17): two pulsing RGB pairs
 static int virusCol[6][4][3] = {
-    { { 0, 192, 255 }, { 0, 128, 255 }, { 0, 160, 255 }, { 0, 160, 255 } },
-    { { 0, 255, 32 }, { 0, 255, 128 }, { 0, 255, 64 }, { 0, 255, 96 } },
-    { { 96, 255, 0 }, { 0, 255, 64 }, { 32, 255, 32 }, { 32, 255, 32 } },
-    { { 255, 64, 0 }, { 96, 255, 0 }, { 160, 128, 0 }, { 128, 160, 0 } },
-    { { 255, 32, 0 }, { 255, 192, 0 }, { 255, 128, 0 }, { 255, 160, 0 } },
-    { { 255, 0, 0 }, { 255, 64, 0 }, { 255, 0, 0 }, { 255, 32, 0 } },
+    { { 0, 192, 255 }, { 0, 128, 255 }, { 0, 160, 255 }, { 0, 160, 255 } }, { { 0, 255, 32 }, { 0, 255, 128 }, { 0, 255, 64 }, { 0, 255, 96 } },
+    { { 96, 255, 0 }, { 0, 255, 64 }, { 32, 255, 32 }, { 32, 255, 32 } },   { { 255, 64, 0 }, { 96, 255, 0 }, { 160, 128, 0 }, { 128, 160, 0 } },
+    { { 255, 32, 0 }, { 255, 192, 0 }, { 255, 128, 0 }, { 255, 160, 0 } },  { { 255, 0, 0 }, { 255, 64, 0 }, { 255, 0, 0 }, { 255, 32, 0 } },
 };
 
 static ccFileList flGtHackMenu = { 5, "XDHHACK.CCS" };
@@ -633,13 +627,13 @@ static inline int GateRecord(ccSaveData* s, int server, int n)
     return s->gateRecord[server][n];
 }
 
-// Mutation: the three Flag Race times of a course, counted from 1
+// The three Flag Race times of a course, counted from 1
 static inline ccGusoRaceRank* RaceRecord(ccSaveData* s, int course)
 {
     return s->raceRank[course - 1];
 }
 
-// Mutation: how often a course's prize for a placing has been given; both count from 1
+// How often a course's prize for a placing has been given; both count from 1
 static inline int RacePrizeCount(ccSaveData* s, int course, int rank)
 {
     return s->raceRankFlag[course - 1][rank - 1];
@@ -754,7 +748,6 @@ static inline void ExtractListNames(ccMenuCtrl* m)
 static void ccThMenuDelete(void* m);
 static void ccThMenuDeleteInstant(void* m);
 
-#line 340
 static void ccThMenuDelete(void* m)
 {
     delete (ccMenuCtrl*)m;
@@ -764,12 +757,12 @@ static void ccThMenuDelete(void* m)
 
 static void ccThMenuDeleteInstant(void* m)
 {
-    ccMenuCtrl* mc; mc = (ccMenuCtrl*)m;
+    ccMenuCtrl* mc;
+    mc = (ccMenuCtrl*)m;
     if (mc->still) {
         mc->StillOff();
     }
 }
-#line 356
 
 static inline void SetChatTex(ccChatMsg* c, ccSprite* s)
 {
@@ -899,7 +892,8 @@ ccMenuCtrl::ccMenuCtrl()
         menuFace[i] = new ccSprite;
         menuFace[i]->SetPrim(2, 0);
         menuFace[i]->SetDrawLayer(menuLayer);
-        str = ccCheckMenuFaceNameParty(i); if (str) {
+        str = ccCheckMenuFaceNameParty(i);
+        if (str) {
             menuFace[i]->SetTex(str[0], str[1], 1);
         }
 
@@ -949,12 +943,9 @@ ccMenuCtrl::ccMenuCtrl()
     idolUse = 0;
 }
 
-#line 592
 ccMenuCtrl::~ccMenuCtrl()
 {
-
     ccDamUprStr::ResetAll();
-
 
     delete ccMsg;
     delete ccChat;
@@ -990,7 +981,6 @@ ccMenuCtrl::~ccMenuCtrl()
     delete menuLayer;
 }
 
-#line 633
 void ccMenuCtrl::InitMenuList()
 {
     int i;
@@ -1000,7 +990,6 @@ void ccMenuCtrl::InitMenuList()
     }
 }
 
-#line 577
 // Added to a hit party panel as its flash fades
 static const unsigned int panelFlashTbl[5] = { 0x2A2A2A, 0x3F3F3F, 0x545454, 0x696969, 0x7F7F7F };
 // Every corner takes corner 0's alpha
@@ -1063,21 +1052,28 @@ static inline int NoizRand()
 }
 
 extern "C" {
-void func_0053B3D0(ccSprite* s, float x, float y);
-void func_0053B3E0(ccSprite* s, ulong col);
-void func_0053B420(ccSprite* s, ulong col);
-void func_0053B460(ccSprite* s, ulong col);
-void func_0053B4A0(ccSprite* s, int a);
-void func_0053B4C0(ccSprite* s, int a);
-void func_0053B4E0(ccSprite* s, int a);
-void func_0053B500(ccSprite* s, int a);
-void func_0053B520(ccSprite* s, ulong c0, ulong c1, ulong c2, ulong c3);
-void func_0053B5F0(ccSprite* s, ulong col);
-void func_0053B630(ccSprite* s, int x, int y);
+void SetSpritePosF(ccSprite* s, float x, float y);
+void SetSpriteColor3(ccSprite* s, ulong col);
+void SetSpriteColor2(ccSprite* s, ulong col);
+void SetSpriteColor1(ccSprite* s, ulong col);
+void SetSpriteAlpha3(ccSprite* s, int a);
+void SetSpriteAlpha2(ccSprite* s, int a);
+void SetSpriteAlpha1(ccSprite* s, int a);
+void SetSpriteAlpha0(ccSprite* s, int a);
+void SetSpriteColors(ccSprite* s, ulong c0, ulong c1, ulong c2, ulong c3);
+void SetSpriteColor0(ccSprite* s, ulong col);
+void SetSpritePosI(ccSprite* s, int x, int y);
 }
 
-static inline void SetFontAlpha(ccSprite* s, int a) { ulong c = s->color[0][1] & 0xFF; s->color[0][1] = c | ((ulong)a << 32); }
-static inline ccCharBaseParam* BaseOfChar(ccChar* c) { return c->base; }
+static inline void SetFontAlpha(ccSprite* s, int a)
+{
+    ulong c = s->color[0][1] & 0xFF;
+    s->color[0][1] = c | ((ulong)a << 32);
+}
+static inline ccCharBaseParam* BaseOfChar(ccChar* c)
+{
+    return c->base;
+}
 static inline ccSprite* SpriteOf(ccSprite* s)
 {
     ccSprite* p = s;
@@ -1086,19 +1082,19 @@ static inline ccSprite* SpriteOf(ccSprite* s)
 
 static inline void SetAlpha4Out(int a, ccSprite* s)
 {
-    func_0053B500(s, a);
-    func_0053B4E0(s, a);
-    func_0053B4C0(s, a);
-    func_0053B4A0(s, a);
+    SetSpriteAlpha0(s, a);
+    SetSpriteAlpha1(s, a);
+    SetSpriteAlpha2(s, a);
+    SetSpriteAlpha3(s, a);
 }
 
 static inline void SetColor4Split(ulong c0, ulong c1, ulong c2, ulong c3, ccSprite* s)
 {
     ccSprite* sp = s;
-    func_0053B5F0(sp, c0);
-    func_0053B460(sp, c1);
-    func_0053B420(sp, c2);
-    func_0053B3E0(sp, c3);
+    SetSpriteColor0(sp, c0);
+    SetSpriteColor1(sp, c1);
+    SetSpriteColor2(sp, c2);
+    SetSpriteColor3(sp, c3);
 }
 // FAKEMATCH: load drainAlpha before menuDrain to match retail regalloc
 static inline void DrainAlpha4Out2(ccMenuCtrl* m)
@@ -1110,8 +1106,11 @@ static inline void DrainAlpha4Out2(ccMenuCtrl* m)
     SetAlpha4Out(a, sp);
 }
 
-static inline int EvStatusOf(ccEvent* e) { return e->status; }
-extern "C" const unsigned char D_00720F48[8] = "/";
+static inline int EvStatusOf(ccEvent* e)
+{
+    return e->status;
+}
+extern "C" const unsigned char menuSlashStr[8] = "/";
 void ccMenuCtrl::Disp()
 {
     ccMenuList* ml;
@@ -1153,7 +1152,8 @@ void ccMenuCtrl::Disp()
     if (ccCheckTarget(cmndTarget) == 0) {
         if (ccCheckTarget(cmndTargetPrev) == 1) {
             cmndt = cmndTargetPrev;
-        } else if (dummyTarget) {
+        }
+        else if (dummyTarget) {
             cmndt = dummyTarget;
         }
     }
@@ -1217,7 +1217,7 @@ void ccMenuCtrl::Disp()
             n0 = 53;
             n1 = 112;
             n2 = ml->x;
-            func_0053B630(menuWindow, 39, 96);
+            SetSpritePosI(menuWindow, 39, 96);
             if (ml->my > ml->y) {
                 menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, TitleOf(ml));
             }
@@ -1228,16 +1228,17 @@ void ccMenuCtrl::Disp()
         case 6:
             if (cmndt) {
                 if (cmndt->base->type & 7) {
-                    func_0053B630(menuWindow, 39, 129);
+                    SetSpritePosI(menuWindow, 39, 129);
                     n0 = ml->y + 1;
                     n1 = 169;
-                } else if (cmndt->base->type & 0xE0) {
-                    func_0053B630(menuWindow, 39, 129);
+                }
+                else if (cmndt->base->type & 0xE0) {
+                    SetSpritePosI(menuWindow, 39, 129);
                     n0 = ml->y;
                     n1 = 149;
                 }
                 else {
-                    func_0053B630(menuWindow, 39, 114);
+                    SetSpritePosI(menuWindow, 39, 114);
                     n0 = ml->y;
                     n1 = 130;
                 }
@@ -1257,11 +1258,10 @@ void ccMenuCtrl::Disp()
             n0 = 39;
             n1 = 112;
             n2 = ml->x;
-#pragma stale_hascall(1)
-            func_0053B630(menuWindow, 39, 96);
+            SetSpritePosI(menuWindow, 39, 96);
             menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
             if (ml->y < ml->my) {
-                func_0053B630(menuWindow, 39, 96);
+                SetSpritePosI(menuWindow, 39, 96);
                 menuWindow->DispScrollBar(ml->x, ml->y, ml->dy, ml->my);
             }
 
@@ -1269,21 +1269,21 @@ void ccMenuCtrl::Disp()
             menuWindow->DispButton(4);
             menuWindow->SetDrawPos((ml->x + 2) * 14 + 23, 64);
             menuWindow->DispButton(6);
-            func_0053B5F0(menuWindow, ccSpriteColorTable[7]);
+            SetSpriteColor0(menuWindow, ccSpriteColorTable[7]);
             menuWindow->SetAlpha(alpha);
             menuWindow->SetCenter(0.0f, 0.0f);
             menuKanji->SetClm(16, 0, 0, 1);
-            func_0053B5F0(menuKanji, ccSpriteColorTable[7]);
+            SetSpriteColor0(menuKanji, ccSpriteColorTable[7]);
             menuKanji->SetAlpha(kanjiAlpha);
             // FAKEMATCH: evaluate menuKanji before arg1 (as member-call this) for out-of-line SetDrawPos
-            func_0053B630(*(ccSprite* volatile*)&menuKanji, (ml->page + 2) * 14 + 39, 84);
+            SetSpritePosI(*(ccSprite* volatile*)&menuKanji, (ml->page + 2) * 14 + 39, 84);
             menuKanji->MakePacket(0, 1);
             menuWindow->DispSelectCursol(39.0f, ml->select * 20 + 112, n2, ml->select + (ml->page << 8), alpha, 3);
             break;
         case 11:
             n0 = 256 - (ml->x + 2) * 7;
             n1 = 248;
-            func_0053B630(menuWindow, n0, 248);
+            SetSpritePosI(menuWindow, n0, 248);
             menuWindow->DispSquare(ml->x, ml->y, 0);
             n0 += 14;
             n1 += 16;
@@ -1304,18 +1304,18 @@ void ccMenuCtrl::Disp()
                 }
 
                 if (reverseHead & (1 << i)) {
-                    func_0053B5F0(menuKanji, ccSpriteColorTable[0]);
+                    SetSpriteColor0(menuKanji, ccSpriteColorTable[0]);
                 }
                 else {
-                    func_0053B5F0(menuKanji, ccSpriteColorTable[7]);
+                    SetSpriteColor0(menuKanji, ccSpriteColorTable[7]);
                 }
 
                 menuKanji->SetAlpha(kanjiAlpha);
                 if (ml->disp == 8 || ml->disp == 10) {
-                    func_0053B630(menuKanji, n0 + 14, n1 + i * 20);
+                    SetSpritePosI(menuKanji, n0 + 14, n1 + i * 20);
                 }
                 else {
-                    func_0053B630(menuKanji, n0, n1 + i * 20);
+                    SetSpritePosI(menuKanji, n0, n1 + i * 20);
                 }
 
                 menuKanji->MakePacket(i, 1);
@@ -1348,7 +1348,7 @@ void ccMenuCtrl::Disp()
 
     if (bgAlpha) {
         // FAKEMATCH: evaluate menuBg before arg1 (as member-call this) for out-of-line SetColor
-        func_0053B5F0(*(ccSprite* volatile*)&menuBg, ccSpriteColorTable[bgCol]);
+        SetSpriteColor0(*(ccSprite* volatile*)&menuBg, ccSpriteColorTable[bgCol]);
         menuBg->SetAlpha(bgAlpha);
         for (i = 0; i < 8; i++) {
             menuBg->SetDrawPos((i % 4) * 128, (i / 4) * 224);
@@ -1411,14 +1411,14 @@ void ccMenuCtrl::Disp()
         menuDrain->SetTexPos(0x50, 0, 1);
         menuDrain->SetDrawSize(144.0f, 208.0f);
         menuDrain->SetTexelSize(48, 144);
-        func_0053B520(menuDrain, ccSpriteColorTable[0], ccSpriteColorTable[0], ccSpriteColorTable[0], ccSpriteColorTable[0]);
+        SetSpriteColors(menuDrain, ccSpriteColorTable[0], ccSpriteColorTable[0], ccSpriteColorTable[0], ccSpriteColorTable[0]);
         DrainAlpha4Out2(this);
         menuDrain->SetPos(344.0f, 56.0f);
         menuDrain->MakePacket(0, 1);
         menuDrain->SetTexPos(0, 0x90, 1);
         menuDrain->SetDrawSize(128.0f, 32.0f);
         menuDrain->SetTexelSize(128, 32);
-        func_0053B520(menuDrain, ccSpriteColorTable[2], ccSpriteColorTable[2], ccSpriteColorTable[2], ccSpriteColorTable[2]);
+        SetSpriteColors(menuDrain, ccSpriteColorTable[2], ccSpriteColorTable[2], ccSpriteColorTable[2], ccSpriteColorTable[2]);
         DrainAlpha4Out2(this);
         menuDrain->SetPos(352.0f, 64.0f);
         menuDrain->MakePacket(0, 1);
@@ -1438,7 +1438,7 @@ void ccMenuCtrl::Disp()
             spd = 1.0f + cnt / 40.0f;
             menuDrain->Scale(spd);
             menuDrain->SetPos(416.0f, 280.0f);
-            func_0053B520(menuDrain, ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7]);
+            SetSpriteColors(menuDrain, ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7]);
             a = drainAlpha / 3;
             a += drainAlpha * cnt * 2 / 36;
             SetAlpha4Out(a, menuDrain);
@@ -1510,9 +1510,11 @@ void ccMenuCtrl::Disp()
         n0 = TypeOf(cmndt);
         if (n0 & 0x1F001F1F) {
             ccKanjiStrcat(nameStr, helpStr[0], 16);
-        } else if (n0 & 0xE0) {
+        }
+        else if (n0 & 0xE0) {
             ccKanjiStrcat(nameStr, helpStr[1], 16);
-        } else if (n0 & 0x30000) {
+        }
+        else if (n0 & 0x30000) {
             ccKanjiStrcat(nameStr, helpStr[3], 16);
         }
         else {
@@ -1555,7 +1557,8 @@ void ccMenuCtrl::Disp()
                 tbtElm = &ccGetEnemyParam(cmndt->base->id)->elm.battleAbility;
                 tat = &((ccEnemyParam*)cmndt->personality)->real.attribute;
                 tatElm = &ccGetEnemyParam(cmndt->base->id)->elm.attribute;
-            } else if (cmndt->base->type & 0x80) {
+            }
+            else if (cmndt->base->type & 0x80) {
                 n0 = ccGetBossParam(cmndt->base->id)->Exdefense;
                 tbt = BossAbility(cmndt);
                 tbtElm = &ccGetBossParam(cmndt->base->id)->elm.battleAbility;
@@ -1569,42 +1572,50 @@ void ccMenuCtrl::Disp()
                     if (tbt->pDef < tbtElm->pDef) {
                         exDefX = 0x100;
                     }
-                } else if (n0 & 1) {
+                }
+                else if (n0 & 1) {
                     strDef = ccKanjiStrSeparate(kyviaStatusStr, 0);
                     if (tbt->pDef < tbtElm->pDef) {
                         exDefX = 1;
                     }
-                } else if (n0 & 2) {
+                }
+                else if (n0 & 2) {
                     strDef = ccKanjiStrSeparate(kyviaStatusStr, 1);
                     if (tbt->mDef < tbtElm->mDef) {
                         exDefX = 2;
                     }
-                } else if (n0 & 4) {
+                }
+                else if (n0 & 4) {
                     strDef = ccKanjiStrSeparate(kyviaStatusStr, 2);
                     if (tat->soil < tatElm->soil) {
                         exDefX = 4;
                     }
-                } else if (n0 & 8) {
+                }
+                else if (n0 & 8) {
                     strDef = ccKanjiStrSeparate(kyviaStatusStr, 3);
                     if (tat->water < tatElm->water) {
                         exDefX = 8;
                     }
-                } else if (n0 & 0x10) {
+                }
+                else if (n0 & 0x10) {
                     strDef = ccKanjiStrSeparate(kyviaStatusStr, 4);
                     if (tat->fire < tatElm->fire) {
                         exDefX = 0x10;
                     }
-                } else if (n0 & 0x20) {
+                }
+                else if (n0 & 0x20) {
                     strDef = ccKanjiStrSeparate(kyviaStatusStr, 5);
                     if (tat->wind < tatElm->wind) {
                         exDefX = 0x20;
                     }
-                } else if (n0 & 0x40) {
+                }
+                else if (n0 & 0x40) {
                     strDef = ccKanjiStrSeparate(kyviaStatusStr, 6);
                     if (tat->thunder < tatElm->thunder) {
                         exDefX = 0x40;
                     }
-                } else if (n0 & 0x80) {
+                }
+                else if (n0 & 0x80) {
                     strDef = ccKanjiStrSeparate(kyviaStatusStr, 7);
                     if (tat->dark < tatElm->dark) {
                         exDefX = 0x80;
@@ -1630,12 +1641,13 @@ void ccMenuCtrl::Disp()
                 float spd;
 
                 if (n0 & 0xE0) {
-                    func_0053B5F0(targetCursol, ccSpriteColorTable[2]);
-                } else if (n0 & 0x1F001F1F) {
-                    func_0053B5F0(targetCursol, ccSpriteColorTable[17]);
+                    SetSpriteColor0(targetCursol, ccSpriteColorTable[2]);
+                }
+                else if (n0 & 0x1F001F1F) {
+                    SetSpriteColor0(targetCursol, ccSpriteColorTable[17]);
                 }
                 else {
-                    func_0053B5F0(targetCursol, ccSpriteColorTable[6]);
+                    SetSpriteColor0(targetCursol, ccSpriteColorTable[6]);
                 }
 
                 if (plAttack && (n0 & 0xE0) && CheckMenuType() == -1) {
@@ -1657,7 +1669,8 @@ void ccMenuCtrl::Disp()
                 n1 = 31 - cursolAlpha;
                 if (cursolAlpha < 8) {
                     n2 = cursolAlpha * 16;
-                } else if (cursolAlpha > 11) {
+                }
+                else if (cursolAlpha > 11) {
                     n2 = (31 - cursolAlpha) * 6;
                 }
                 else {
@@ -1682,13 +1695,15 @@ void ccMenuCtrl::Disp()
                 if (ccCalcTagPosChar(cmndt, hv, pos, 0)) {
                     if (hv[0] < 16) {
                         hv[0] = 16;
-                    } else if (hv[0] > 496) {
+                    }
+                    else if (hv[0] > 496) {
                         hv[0] = 496;
                     }
 
                     if (hv[1] < 16) {
                         hv[1] = 16;
-                    } else if (hv[1] > 440) {
+                    }
+                    else if (hv[1] > 440) {
                         hv[1] = 440;
                     }
 
@@ -1697,13 +1712,13 @@ void ccMenuCtrl::Disp()
                     targetCursol->SetDrawSize(14.0f, 16.0f);
                     targetCursol->SetCenter(0.0f, 0.0f);
                     targetCursol->SetRotate(0.0f);
-                    func_0053B630(SpriteOf(targetCursol), hv[0] - 14 - n1, hv[1] - 16 - n1);
+                    SetSpritePosI(SpriteOf(targetCursol), hv[0] - 14 - n1, hv[1] - 16 - n1);
                     targetCursol->MakePacket(3, 1);
-                    func_0053B630(SpriteOf(targetCursol), hv[0] + n1, hv[1] - 16 - n1);
+                    SetSpritePosI(SpriteOf(targetCursol), hv[0] + n1, hv[1] - 16 - n1);
                     targetCursol->MakePacket(0, 1);
-                    func_0053B630(SpriteOf(targetCursol), hv[0] - 14 - n1, hv[1] + n1);
+                    SetSpritePosI(SpriteOf(targetCursol), hv[0] - 14 - n1, hv[1] + n1);
                     targetCursol->MakePacket(2, 1);
-                    func_0053B630(SpriteOf(targetCursol), hv[0] + n1, hv[1] + n1);
+                    SetSpritePosI(SpriteOf(targetCursol), hv[0] + n1, hv[1] + n1);
                     targetCursol->MakePacket(1, 1);
                     if (plAttack && (n0 & 0xE0) && CheckMenuType() == -1) {
                         spd = 32.0f - spd;
@@ -1715,7 +1730,7 @@ void ccMenuCtrl::Disp()
                         targetCursol->SetCenter(-36.0f, -16.0f);
                         targetCursol->SetRotate(0.0f);
                         targetCursol->Scale(spd);
-                        func_0053B630(targetCursol, hv[0], hv[1]);
+                        SetSpritePosI(targetCursol, hv[0], hv[1]);
                         targetCursol->MakePacket(0, 1);
                     }
                     else {
@@ -1725,7 +1740,7 @@ void ccMenuCtrl::Disp()
                         targetCursol->SetCenter(-16.0f, -16.0f);
                         targetCursol->SetRotate(0.7853982f);
                         targetCursol->Scale(spd);
-                        func_0053B630(targetCursol, hv[0], hv[1]);
+                        SetSpritePosI(targetCursol, hv[0], hv[1]);
                         targetCursol->MakePacket(0, 1);
                     }
                 }
@@ -1743,17 +1758,19 @@ void ccMenuCtrl::Disp()
                         if (ccCalcTagPosChar(subTarget[i], hv, pos, 0)) {
                             if (hv[0] < 0) {
                                 hv[0] = 0;
-                            } else if (hv[0] > 512) {
+                            }
+                            else if (hv[0] > 512) {
                                 hv[0] = 512;
                             }
 
                             if (hv[1] < 16) {
                                 hv[1] = 16;
-                            } else if (hv[1] > 448) {
+                            }
+                            else if (hv[1] > 448) {
                                 hv[1] = 448;
                             }
 
-                            func_0053B630(targetCursol, hv[0], hv[1]);
+                            SetSpritePosI(targetCursol, hv[0], hv[1]);
                             targetCursol->MakePacket(0, 1);
                         }
                     }
@@ -1784,32 +1801,35 @@ void ccMenuCtrl::Disp()
     }
 
     if (targetAlpha) {
-        func_0053B5F0(menuWindow, ccSpriteColorTable[7]);
+        SetSpriteColor0(menuWindow, ccSpriteColorTable[7]);
         menuWindow->SetAlpha(targetAlpha);
         menuWindow->SetPos(35.0f, 96.0f);
         menuWindow->DispTarget(ccKanjiStrlen(cmndt->base->name), 0);
-        func_0053B5F0(nameKanji, ccSpriteColorTable[7]);
+        SetSpriteColor0(nameKanji, ccSpriteColorTable[7]);
         nameKanji->SetAlpha(targetAlpha);
-        func_0053B630(nameKanji, 60, 102);
+        SetSpritePosI(nameKanji, 60, 102);
         nameKanji->MakePacket(0, 1);
         if (CheckMenuType() == -1 && !plAttack && !ccSkillCheck(plw.pw) && (plw.pw->restraintSW == 0 & !dummyTarget)) {
             if (cmndt->base->type & 6) {
                 menuWindow->SetPos(47.0f, 176.0f);
-                func_0053B630(nameKanji, 59, 170);
-            } else if (cmndt->base->type & 0xE0) {
+                SetSpritePosI(nameKanji, 59, 170);
+            }
+            else if (cmndt->base->type & 0xE0) {
                 menuWindow->SetPos(47.0f, 156.0f);
-                func_0053B630(nameKanji, 59, 150);
+                SetSpritePosI(nameKanji, 59, 150);
             }
             else {
                 menuWindow->SetPos(47.0f, 132.0f);
-                func_0053B630(nameKanji, 59, 126);
+                SetSpritePosI(nameKanji, 59, 126);
             }
 
             if (saveData->assignPADaction & 0x10) {
                 menuWindow->DispButton(1);
-            } else if (saveData->assignPADaction & 0x80) {
+            }
+            else if (saveData->assignPADaction & 0x80) {
                 menuWindow->DispButton(2);
-            } else if (saveData->assignPADaction & 0x40) {
+            }
+            else if (saveData->assignPADaction & 0x40) {
                 menuWindow->DispButton(3);
             }
             else {
@@ -1824,29 +1844,29 @@ void ccMenuCtrl::Disp()
             int mhp;
             int an;
 
-            func_0053B5F0(menuWindow, ccSpriteColorTable[7]);
+            SetSpriteColor0(menuWindow, ccSpriteColorTable[7]);
             menuWindow->SetAlpha(targetAlpha);
             menuWindow->SetTexPos(0, 0x80, 1);
             menuWindow->SetSize(84, 16);
-            func_0053B630(menuWindow, 59, 120);
+            SetSpritePosI(menuWindow, 59, 120);
             menuWindow->MakePacket(0, 1);
             menuWindow->SetTexPos(0x54, 0x80, 1);
             menuWindow->SetTexelSize(8, 8);
             n1 = cmndt->GetHP() * 56 / cmndt->GetMaxHP();
             menuWindow->SetDrawSize(n1, 8.0f);
-            func_0053B630(menuWindow, 85, 124);
+            SetSpritePosI(menuWindow, 85, 124);
             menuWindow->SetColor((ulong)0x80508030);
             menuWindow->SetAlpha(targetAlpha);
             menuWindow->MakePacket(0, 1);
             if (n1 != 56) {
                 menuWindow->SetDrawSize(56 - n1, 8.0f);
-                func_0053B5F0(menuWindow, ccSpriteColorTable[18]);
+                SetSpriteColor0(menuWindow, ccSpriteColorTable[18]);
                 menuWindow->SetAlpha(targetAlpha);
                 menuWindow->MakePacket(0, 1);
             }
 
             font->SetType(2);
-            func_0053B5F0(font, ccSpriteColorTable[22]);
+            SetSpriteColor0(font, ccSpriteColorTable[22]);
             SetFontAlpha(font, targetAlpha);
             if (cmndt->maxHP > 9999) {
                 mhp = cmndt->HP % 10000;
@@ -1860,7 +1880,7 @@ void ccMenuCtrl::Disp()
                 str[4] = 0;
                 font->ccSprite::SetPos(55.0f, 132.0f);
                 font->MakePacketStr((char*)str, 0);
-                font->MakePacketStr((char*)(char*)D_00720F48, 0);
+                font->MakePacketStr((char*)menuSlashStr, 0);
                 mhp = cmndt->maxHP % 10000;
                 str[0] = cheatHpStr[mhp / 1000];
                 mhp %= 1000;
@@ -1875,7 +1895,8 @@ void ccMenuCtrl::Disp()
             else {
                 if (cmndt->maxHP > 999) {
                     n1 = 4;
-                } else if (cmndt->maxHP > 99) {
+                }
+                else if (cmndt->maxHP > 99) {
                     n1 = 3;
                 }
                 else {
@@ -1884,35 +1905,36 @@ void ccMenuCtrl::Disp()
 
                 font->SetDrawPos(75 - (n1 - 2) * 10, 132);
                 font->MakeNum(0, n1, cmndt->HP);
-                font->MakePacketStr((char*)(char*)D_00720F48, 0);
+                font->MakePacketStr((char*)menuSlashStr, 0);
                 font->MakeNum(0, n1, cmndt->maxHP);
             }
 
             if (cmndt->base->type & 7) {
-                func_0053B5F0(menuWindow, ccSpriteColorTable[7]);
+                SetSpriteColor0(menuWindow, ccSpriteColorTable[7]);
                 menuWindow->SetAlpha(targetAlpha);
                 menuWindow->SetTexPos(0, 0x80, 1);
                 menuWindow->SetSize(84, 16);
-                func_0053B630(menuWindow, 59, 142);
+                SetSpritePosI(menuWindow, 59, 142);
                 menuWindow->MakePacket(1, 1);
                 menuWindow->SetTexPos(0x54, 0x80, 1);
                 menuWindow->SetTexelSize(8, 8);
                 n1 = cmndt->GetSP() * 56 / cmndt->GetMaxSP();
                 menuWindow->SetDrawSize(n1, 8.0f);
-                func_0053B630(menuWindow, 85, 146);
+                SetSpritePosI(menuWindow, 85, 146);
                 menuWindow->SetColor((ulong)0x80805030);
                 menuWindow->SetAlpha(targetAlpha);
                 menuWindow->MakePacket(0, 1);
                 if (n1 != 56) {
                     menuWindow->SetDrawSize(56 - n1, 8.0f);
-                    func_0053B5F0(menuWindow, ccSpriteColorTable[18]);
+                    SetSpriteColor0(menuWindow, ccSpriteColorTable[18]);
                     menuWindow->SetAlpha(targetAlpha);
                     menuWindow->MakePacket(0, 1);
                 }
 
                 if (cmndt->maxSP > 999) {
                     n1 = 4;
-                } else if (cmndt->maxSP > 99) {
+                }
+                else if (cmndt->maxSP > 99) {
                     n1 = 3;
                 }
                 else {
@@ -1921,38 +1943,41 @@ void ccMenuCtrl::Disp()
 
                 font->SetDrawPos(75 - (n1 - 2) * 10, 154);
                 font->MakeNum(0, n1, cmndt->SP);
-                font->MakePacketStr((char*)(char*)D_00720F48, 0);
+                font->MakePacketStr((char*)menuSlashStr, 0);
                 font->MakeNum(0, n1, cmndt->maxSP);
-            } else if (cmndt->base->type & 0xE0) {
+            }
+            else if (cmndt->base->type & 0xE0) {
                 an = cmndt->CheckCharAttribute(0);
                 if (an >= 0) {
                     itemIcon->SetTexPos(0x38, 0x150, 4);
                     itemIcon->SetTexelSize(18, 20);
                     itemIcon->SetDrawSize(18.0f, 20.0f);
-                    func_0053B5F0(itemIcon, ccSpriteColorTable[7]);
+                    SetSpriteColor0(itemIcon, ccSpriteColorTable[7]);
                     itemIcon->SetAlpha(targetAlpha);
-                    func_0053B630(itemIcon, 37, 122);
+                    SetSpritePosI(itemIcon, 37, 122);
                     itemIcon->MakePacket(an - 2, 1);
                 }
             }
 
-            func_0053B5F0(menuWindow, ccSpriteColorTable[7]);
+            SetSpriteColor0(menuWindow, ccSpriteColorTable[7]);
             ConditionIconDisp(cmndt, 39.0f, 63.0f, targetAlpha);
             if (game->area && cmndt) {
                 n0 = cmndt->base->id;
                 if (((cmndt->base->type & 0x80) && ccGetBossParam(n0)->Exdefense) || ((cmndt->base->type & 0x60) && ccGetEnemyParam(n0)->Exdefense)) {
                     int an2;
-                    func_0053B5F0(nameKanji, ccSpriteColorTable[23]);
+                    SetSpriteColor0(nameKanji, ccSpriteColorTable[23]);
                     if (cursolAlpha < 4) {
                         an2 = cursolAlpha * 32;
-                    } else if (cursolAlpha > 23) {
+                    }
+                    else if (cursolAlpha > 23) {
                         an2 = (31 - cursolAlpha) * 16;
                     }
                     else {
                         an2 = 128;
                     }
 
-                    if (targetAlpha < an2) { an2 = targetAlpha;
+                    if (targetAlpha < an2) {
+                        an2 = targetAlpha;
                     }
 
                     nameKanji->SetAlpha(an2);
@@ -1963,26 +1988,33 @@ void ccMenuCtrl::Disp()
                         itemIcon->SetTexelSize(72, 16);
                         if (exDefX & 1) {
                             itemIcon->SetDrawSize(88.0f, 16.0f);
-                        } else if (exDefX & 2) {
+                        }
+                        else if (exDefX & 2) {
                             itemIcon->SetDrawSize(68.0f, 16.0f);
-                        } else if (exDefX & 4) {
+                        }
+                        else if (exDefX & 4) {
                             itemIcon->SetDrawSize(72.0f, 16.0f);
-                        } else if (exDefX & 8) {
+                        }
+                        else if (exDefX & 8) {
                             itemIcon->SetDrawSize(72.0f, 16.0f);
-                        } else if (exDefX & 0x10) {
+                        }
+                        else if (exDefX & 0x10) {
                             itemIcon->SetDrawSize(60.0f, 16.0f);
-                        } else if (exDefX & 0x20) {
+                        }
+                        else if (exDefX & 0x20) {
                             itemIcon->SetDrawSize(64.0f, 16.0f);
-                        } else if (exDefX & 0x40) {
+                        }
+                        else if (exDefX & 0x40) {
                             itemIcon->SetDrawSize(86.0f, 16.0f);
-                        } else if (exDefX & 0x80) {
+                        }
+                        else if (exDefX & 0x80) {
                             itemIcon->SetDrawSize(94.0f, 16.0f);
                         }
                         else {
                             itemIcon->SetDrawSize(72.0f, 16.0f);
                         }
 
-                        func_0053B5F0(itemIcon, ccSpriteColorTable[7]);
+                        SetSpriteColor0(itemIcon, ccSpriteColorTable[7]);
                         itemIcon->SetAlpha(targetAlpha);
                         itemIcon->SetPos(145.0f, 122.0f);
                         itemIcon->MakePacket(0, 1);
@@ -2040,9 +2072,9 @@ void ccMenuCtrl::Disp()
         int ofsy;
         int flash;
 
-        func_0053B5F0(nameKanji, ccSpriteColorTable[7]);
+        SetSpriteColor0(nameKanji, ccSpriteColorTable[7]);
         nameKanji->SetAlpha(panelAlpha);
-        func_0053B5F0(nameKanjiPr, ccSpriteColorTable[7]);
+        SetSpriteColor0(nameKanjiPr, ccSpriteColorTable[7]);
         nameKanjiPr->SetAlpha(panelAlpha);
         font->SetType(2);
         alertSE = 0;
@@ -2058,7 +2090,8 @@ void ccMenuCtrl::Disp()
                     }
 
                     fcol = n1 << 8 | 0x80 | n1 << 16;
-                } else if (ccGetNowMaxColor(cmnd->GetHP(), cmnd->GetMaxHP()) == 2) {
+                }
+                else if (ccGetNowMaxColor(cmnd->GetHP(), cmnd->GetMaxHP()) == 2) {
                     n1 = ccSys->count % 28;
                     if (n1 == 0 && !alertSE) {
                         alertSE = 1;
@@ -2077,7 +2110,8 @@ void ccMenuCtrl::Disp()
                 bure = 0;
                 if (ofsy != 0) {
                     bure = ofsy < 16 ? ofsy : 16;
-                    if (ofsy & 1) { bure = -bure;
+                    if (ofsy & 1) {
+                        bure = -bure;
                     }
                 }
 
@@ -2102,7 +2136,7 @@ void ccMenuCtrl::Disp()
 
         font = flyFont;
         font->SetType(2);
-        func_0053B5F0(font, ccSpriteColorTable[2]);
+        SetSpriteColor0(font, ccSpriteColorTable[2]);
         ela = (int)ccSys->count % 30;
         if (ela > 15) {
             ela = 30 - ela;
@@ -2129,7 +2163,8 @@ void ccMenuCtrl::Disp()
             }
 
             for (i = 11; i >= 0; i--) {
-                cmnd = cslist[i]; if (cmnd) {
+                cmnd = cslist[i];
+                if (cmnd) {
                     sceVu0CopyVector(posE, FZeroVector);
                     posE[2] = 160.0f;
                     tpc = ccCalcTagPosChar(cmnd, hvE, posE, 1);
@@ -2143,13 +2178,15 @@ void ccMenuCtrl::Disp()
                         ccCalcTagPos(pos, hvE, posE);
                         if (hvE[0] < 26) {
                             hvE[0] = 26;
-                        } else if (hvE[0] > 486) {
+                        }
+                        else if (hvE[0] > 486) {
                             hvE[0] = 486;
                         }
 
                         if (hvE[1] < 90) {
                             hvE[1] = 90;
-                        } else if (hvE[1] > 436) {
+                        }
+                        else if (hvE[1] > 436) {
                             hvE[1] = 436;
                         }
 
@@ -2175,7 +2212,7 @@ void ccMenuCtrl::Disp()
                         eneLife->MakePacket(0, 1);
                         if (n0 != 50) {
                             eneLife->SetDrawSize(50 - n0, 6.0f);
-                            func_0053B5F0(eneLife, ccSpriteColorTable[18]);
+                            SetSpriteColor0(eneLife, ccSpriteColorTable[18]);
                             eneLife->SetAlpha(a * 4 / 5);
                             eneLife->MakePacket(0, 1);
                         }
@@ -2184,7 +2221,8 @@ void ccMenuCtrl::Disp()
                             ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
 
                             pcnt = ep->PPcount;
-                        } else if (cmnd->base->type & 0x80) {
+                        }
+                        else if (cmnd->base->type & 0x80) {
                             ccBossParam* ep = (ccBossParam*)cmnd->personality;
 
                             pcnt = ep->PPcount;
@@ -2197,16 +2235,17 @@ void ccMenuCtrl::Disp()
                             ccCalcTagPos(pos, hvE, posE);
                             if (hvE[1] < 94) {
                                 hvE[1] = 94;
-                            } else if (hvE[1] > 436) {
+                            }
+                            else if (hvE[1] > 436) {
                                 hvE[1] = 436;
                             }
 
                             menuProtect->SetTexPos(0, 0xC0, 1);
                             menuProtect->SetDrawSize(96.0f, 32.0f);
                             menuProtect->SetTexelSize(128, 40);
-                            func_0053B520(menuProtect, ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7]);
+                            SetSpriteColors(menuProtect, ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7]);
                             SetAlpha4Out(a, menuProtect);
-                            func_0053B630(SpriteOf(menuProtect), hvE[0] - 48, hvE[1] + 8);
+                            SetSpritePosI(SpriteOf(menuProtect), hvE[0] - 48, hvE[1] + 8);
                             menuProtect->MakePacket(0, 1);
                         }
                     }
@@ -2224,13 +2263,15 @@ void ccMenuCtrl::Disp()
 
                         if (hvE[0] < 36) {
                             hvE[0] = 36;
-                        } else if (hvE[0] > 476) {
+                        }
+                        else if (hvE[0] > 476) {
                             hvE[0] = 476;
                         }
 
                         if (hvE[1] < 4) {
                             hvE[1] = 4;
-                        } else if (hvE[1] > 336) {
+                        }
+                        else if (hvE[1] > 336) {
                             hvE[1] = 336;
                         }
 
@@ -2240,7 +2281,7 @@ void ccMenuCtrl::Disp()
                         eneLife->SetTexelSize(24, 24);
                         SetScale(eneLife, 68.0f, 24.0f);
                         eneLife->SetDrawPos(hvE[0] - 33, hvE[1] - 6);
-                        func_0053B5F0(eneLife, ccSpriteColorTable[2]);
+                        SetSpriteColor0(eneLife, ccSpriteColorTable[2]);
                         eneLife->SetAlpha(80);
                         eneLife->MakePacket(0, 1);
                     }
@@ -2281,16 +2322,17 @@ void ccMenuCtrl::Disp()
 
                         if (hv[1] < 94) {
                             hv[1] = 94;
-                        } else if (hv[1] > 436) {
+                        }
+                        else if (hv[1] > 436) {
                             hv[1] = 436;
                         }
 
                         menuProtect->SetTexPos(0x80, 0, 1);
                         menuProtect->SetDrawSize(128.0f, 40.0f);
                         menuProtect->SetTexelSize(128, 40);
-                        func_0053B5F0(menuProtect, ccSpriteColorTable[7]);
+                        SetSpriteColor0(menuProtect, ccSpriteColorTable[7]);
                         menuProtect->SetAlpha(a);
-                        func_0053B630(SpriteOf(menuProtect), hv[0] - 64, hv[1] + 8);
+                        SetSpritePosI(SpriteOf(menuProtect), hv[0] - 64, hv[1] + 8);
                         menuProtect->MakePacket(protect[i], 1);
                     }
                 }
@@ -2311,86 +2353,95 @@ void ccMenuCtrl::Disp()
         }
     }
 
-    if (InBattle(game) && !forbid) { ccEvent* e = eventMng; int st = EvStatusOf(e); if (!st && e->bossEntry < 0) {
-        n0 = game->inBattleCnt; if (n0) {
-            if (n0 > 15) {
-                float xs;
-                float xo;
+    if (InBattle(game) && !forbid) {
+        ccEvent* e = eventMng;
+        int st = EvStatusOf(e);
+        if (!st && e->bossEntry < 0) {
+            n0 = game->inBattleCnt;
+            if (n0) {
+                if (n0 > 15) {
+                    float xs;
+                    float xo;
 
-                if (n0 > 45) {
-                    n1 = (60 - n0) * 96 / 15;
-                } else if (n0 > 25) {
-                    n1 = 96;
-                }
-                else {
-                    n1 = (n0 - 15) * 96 / 10;
-                }
-
-                if (n0 == 1) {
-                    battleCnt = 0;
-                }
-
-                xs = 0.0f;
-                xo = 0.0f;
-                if (n0 > 45) {
-                    xs = 0.5f;
-                    for (i = 0; i < n0 - 45; i++) {
-                        xs += xs / 2.75f;
-                        xo += xs;
+                    if (n0 > 45) {
+                        n1 = (60 - n0) * 96 / 15;
                     }
-                }
+                    else if (n0 > 25) {
+                        n1 = 96;
+                    }
+                    else {
+                        n1 = (n0 - 15) * 96 / 10;
+                    }
 
-                if (game->inBattle == 1) {
-                    func_0053B5F0(eneLife, ccSpriteColorTable[2]);
-                    i = 0;
-                } else if (game->inBattle == 2) {
-                    func_0053B5F0(eneLife, ccSpriteColorTable[17]);
-                    i = 1;
-                }
+                    if (n0 == 1) {
+                        battleCnt = 0;
+                    }
 
-                eneLife->SetAlpha(n1);
+                    xs = 0.0f;
+                    xo = 0.0f;
+                    if (n0 > 45) {
+                        xs = 0.5f;
+                        for (i = 0; i < n0 - 45; i++) {
+                            xs += xs / 2.75f;
+                            xo += xs;
+                        }
+                    }
+
+                    if (game->inBattle == 1) {
+                        SetSpriteColor0(eneLife, ccSpriteColorTable[2]);
+                        i = 0;
+                    }
+                    else if (game->inBattle == 2) {
+                        SetSpriteColor0(eneLife, ccSpriteColorTable[17]);
+                        i = 1;
+                    }
+
+                    eneLife->SetAlpha(n1);
+                    eneLife->SetTexPos(0, 0xA0, 1);
+                    eneLife->SetSize(144, 32);
+                    eneLife->SetCenter(-92.0f, -8.0f);
+                    ScaleXY(eneLife, 1.8f, 2.0f);
+                    SetSpritePosF(eneLife, 256.0f - xo, 176.0f);
+                    eneLife->MakePacket(0, 1);
+                    eneLife->SetTexPos(0x90, 0xA0, 2);
+                    eneLife->SetSize(48, 32);
+                    eneLife->SetCenter(52.0f, -8.0f);
+                    ScaleXY(eneLife, 1.8f, 2.0f);
+                    SetSpritePosF(eneLife, 256.0f - xo, 176.0f);
+                    eneLife->MakePacket(i, 1);
+                    SetSpriteColor0(eneLife, ccSpriteColorTable[7]);
+                    eneLife->SetCenter(0.0f, 0.0f);
+                }
+            }
+            else if (game->inBattle == 1) {
+                SetSpriteColor0(eneLife, ccSpriteColorTable[2]);
+                eneLife->SetAlpha(bc);
                 eneLife->SetTexPos(0, 0xA0, 1);
-                eneLife->SetSize(144, 32);
-                eneLife->SetCenter(-92.0f, -8.0f);
-                ScaleXY(eneLife, 1.8f, 2.0f);
-                func_0053B3D0(eneLife, 256.0f - xo, 176.0f);
+                eneLife->SetSize(192, 32);
+                eneLife->SetCenter(-92.0f, -16.0f);
+                eneLife->Scale(1.0f);
+                SetSpritePosF(SpriteOf(eneLife), 128.0f - 256.0f * battleCnt / 48.0f, 16.0f);
                 eneLife->MakePacket(0, 1);
-                eneLife->SetTexPos(0x90, 0xA0, 2);
-                eneLife->SetSize(48, 32);
-                eneLife->SetCenter(52.0f, -8.0f);
-                ScaleXY(eneLife, 1.8f, 2.0f);
-                func_0053B3D0(eneLife, 256.0f - xo, 176.0f);
-                eneLife->MakePacket(i, 1);
-                func_0053B5F0(eneLife, ccSpriteColorTable[7]);
+                SetSpritePosF(SpriteOf(eneLife), 384.0f - 256.0f * battleCnt / 48.0f, 16.0f);
+                eneLife->MakePacket(0, 1);
+                SetSpritePosF(SpriteOf(eneLife), 640.0f - 256.0f * battleCnt / 48.0f, 16.0f);
+                eneLife->MakePacket(0, 1);
+                SetSpriteColor0(eneLife, ccSpriteColorTable[7]);
                 eneLife->SetCenter(0.0f, 0.0f);
             }
         }
-        else if (game->inBattle == 1) {
-            func_0053B5F0(eneLife, ccSpriteColorTable[2]);
-            eneLife->SetAlpha(bc);
-            eneLife->SetTexPos(0, 0xA0, 1);
-            eneLife->SetSize(192, 32);
-            eneLife->SetCenter(-92.0f, -16.0f);
-            eneLife->Scale(1.0f);
-            func_0053B3D0(SpriteOf(eneLife), 128.0f - 256.0f * battleCnt / 48.0f, 16.0f);
-            eneLife->MakePacket(0, 1);
-            func_0053B3D0(SpriteOf(eneLife), 384.0f - 256.0f * battleCnt / 48.0f, 16.0f);
-            eneLife->MakePacket(0, 1);
-            func_0053B3D0(SpriteOf(eneLife), 640.0f - 256.0f * battleCnt / 48.0f, 16.0f);
-            eneLife->MakePacket(0, 1);
-            func_0053B5F0(eneLife, ccSpriteColorTable[7]);
-            eneLife->SetCenter(0.0f, 0.0f);
-        }
-    }
     }
 
     if (CheckMenuType() == -1 && !game->area && !forbid) {
         n1 = 0;
         for (i = 0; i < 512; i++) {
-            { char m = saveData->mailList[i]; if (m == 1 || m == 2) {
-                n1++;
-                break;
-            } }
+            {
+                char m = saveData->mailList[i];
+                if (m == 1 || m == 2) {
+                    n1++;
+                    break;
+                }
+            }
         }
 
         if (n1) {
@@ -2405,7 +2456,7 @@ void ccMenuCtrl::Disp()
                 int a;
 
                 menuWindow->SetType(1);
-                func_0053B5F0(menuWindow, ccSpriteColorTable[5]);
+                SetSpriteColor0(menuWindow, ccSpriteColorTable[5]);
                 a = ccSys->count % 30;
                 if (a >= 15) {
                     a = 30 - a;
@@ -2417,7 +2468,7 @@ void ccMenuCtrl::Disp()
                 menuWindow->SetPos(16.0f, 16.0f);
                 menuWindow->MakePacket(30, 1);
                 menuWindow->MakePacket(31, 1);
-                func_0053B5F0(nameKanji, ccSpriteColorTable[5]);
+                SetSpriteColor0(nameKanji, ccSpriteColorTable[5]);
                 nameKanji->SetAlpha(a);
                 nameKanji->SetPos(44.0f, 16.0f);
                 nameKanji->MakePacket(6, 1);
@@ -2469,7 +2520,8 @@ void ccMenuCtrl::Disp()
         if (interNoiz == 2) {
             menuNoiz->SetNoiz(12, 12, 12);
             interNoiz = 0;
-        } else if (interNoiz == 3) {
+        }
+        else if (interNoiz == 3) {
             if (!(ccSys->count & 0x3F) && (!(ccSys->count & 0x7F) || (rand() & 1))) {
                 int r;
                 int g;
@@ -2478,11 +2530,13 @@ void ccMenuCtrl::Disp()
                 g = rand() % 10 + 15;
                 menuNoiz->SetNoiz(r, g, NoizRand());
             }
-        } else if (interNoiz == 4) {
+        }
+        else if (interNoiz == 4) {
             if (!(ccSys->count & 0xF)) {
                 menuNoiz->SetNoiz(255, 255, 255);
             }
-        } else if (interNoiz == 5) {
+        }
+        else if (interNoiz == 5) {
             if (!(ccSys->count & 0x1F)) {
                 if (!(ccSys->count & 0x5F) || !(rand() & 3)) {
                     int r;
@@ -2508,7 +2562,8 @@ void ccMenuCtrl::Disp()
                 int a = rand() % 9 + 4;
                 menuNoiz->SetNoiz(a, a, a);
             }
-        } else if (menu != 66 && menu != 62) {
+        }
+        else if (menu != 66 && menu != 62) {
             menuNoiz->SetNoiz(0, 0, 0);
         }
     }
@@ -2519,51 +2574,51 @@ void ccMenuCtrl::Disp()
 
 #pragma dont_inline on
 extern "C" {
-void func_0053B3D0(ccSprite* s, float x, float y)
+void SetSpritePosF(ccSprite* s, float x, float y)
 {
     s->dx = x;
     s->dy = y;
 }
 
-void func_0053B3E0(ccSprite* s, ulong col)
+void SetSpriteColor3(ccSprite* s, ulong col)
 {
     s->color[3][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
     s->color[3][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
 }
 
-void func_0053B420(ccSprite* s, ulong col)
+void SetSpriteColor2(ccSprite* s, ulong col)
 {
     s->color[2][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
     s->color[2][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
 }
 
-void func_0053B460(ccSprite* s, ulong col)
+void SetSpriteColor1(ccSprite* s, ulong col)
 {
     s->color[1][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
     s->color[1][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
 }
 
-void func_0053B4A0(ccSprite* s, int a)
+void SetSpriteAlpha3(ccSprite* s, int a)
 {
     s->color[3][1] = (s->color[3][1] & 0xFF) | ((ulong)a << 32);
 }
 
-void func_0053B4C0(ccSprite* s, int a)
+void SetSpriteAlpha2(ccSprite* s, int a)
 {
     s->color[2][1] = (s->color[2][1] & 0xFF) | ((ulong)a << 32);
 }
 
-void func_0053B4E0(ccSprite* s, int a)
+void SetSpriteAlpha1(ccSprite* s, int a)
 {
     s->color[1][1] = (s->color[1][1] & 0xFF) | ((ulong)a << 32);
 }
 
-void func_0053B500(ccSprite* s, int a)
+void SetSpriteAlpha0(ccSprite* s, int a)
 {
     s->color[0][1] = (s->color[0][1] & 0xFF) | ((ulong)a << 32);
 }
 
-void func_0053B520(ccSprite* s, ulong c0, ulong c1, ulong c2, ulong c3)
+void SetSpriteColors(ccSprite* s, ulong c0, ulong c1, ulong c2, ulong c3)
 {
     s->color[0][0] = (c0 & 0xFF) | ((c0 & 0xFF00) << 24);
     s->color[0][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c0 & 0xFF0000) >> 16);
@@ -2575,13 +2630,13 @@ void func_0053B520(ccSprite* s, ulong c0, ulong c1, ulong c2, ulong c3)
     s->color[3][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c3 & 0xFF0000) >> 16);
 }
 
-void func_0053B5F0(ccSprite* s, ulong col)
+void SetSpriteColor0(ccSprite* s, ulong col)
 {
     s->color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
     s->color[0][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
 }
 
-void func_0053B630(ccSprite* s, int x, int y)
+void SetSpritePosI(ccSprite* s, int x, int y)
 {
     s->dx = x;
     s->dy = y;
@@ -2589,22 +2644,16 @@ void func_0053B630(ccSprite* s, int x, int y)
 }
 #pragma dont_inline reset
 
-#line 2512
 void ccMenuCtrl::SetPanelBure(int id, short bure)
 {
     if (id >= 0 && id < 3) {
         panelBure[id] = bure;
     }
 
-
-
-
-
     panelFlash[id] = 4;
 }
 
 // Menus with their own display routine
-#line 2528
 void ccMenuCtrl::ExceptionDisp()
 {
     switch (menu) {
@@ -2772,11 +2821,13 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
         sprm = (ccSpcParam*)cmnd->GetPersonality();
         bta = &sprm->temp.battleAbility;
         atr = &sprm->temp.attribute;
-    } else if (n0 & 0x60) {
+    }
+    else if (n0 & 0x60) {
         eprm = (ccEnemyParam*)cmnd->GetPersonality();
         bta = &eprm->temp.battleAbility;
         atr = &eprm->temp.attribute;
-    } else if (n0 & 0x80) {
+    }
+    else if (n0 & 0x80) {
         bprm = (ccBossParam*)cmnd->GetPersonality();
         bta = &bprm->temp.battleAbility;
         atr = &bprm->temp.attribute;
@@ -2889,27 +2940,31 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     font->SetAlpha(a);
     if (mhp > 999) {
         n0 = 4;
-    } else if (mhp > 99) {
+    }
+    else if (mhp > 99) {
         n0 = 3;
-    } else {
+    }
+    else {
         n0 = 2;
     }
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 38.0f + y);
     font->MakeNum(0, n0, hp);
-    font->MakePacketStr((char*)D_00720F48, 0);
+    font->MakePacketStr((char*)menuSlashStr, 0);
     font->MakeNum(0, n0, mhp);
     font->SetColor(ccGetNowMaxColor(sp, msp));
     font->SetAlpha(a);
     if (msp > 999) {
         n0 = 4;
-    } else if (msp > 99) {
+    }
+    else if (msp > 99) {
         n0 = 3;
-    } else {
+    }
+    else {
         n0 = 2;
     }
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 66.0f + y);
     font->MakeNum(0, n0, sp);
-    font->MakePacketStr((char*)D_00720F48, 0);
+    font->MakePacketStr((char*)menuSlashStr, 0);
     font->MakeNum(0, n0, msp);
     menuFace[cnum]->SetColor((ulong)(fcol + fcol2));
     menuFace[cnum]->SetAlpha(a);
@@ -2918,10 +2973,14 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     menuFace[cnum]->SetDrawSize(96.0f, 96.0f);
     menuFace[cnum]->MakePacket(0, 1);
 }
-#line 2986
 // Class, level, EXP and GP; wf draws the frame
 void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
-{ ccSpcParam* p; ccCharBaseParam* b; char str[177]; int clm; int n;
+{
+    ccSpcParam* p;
+    ccCharBaseParam* b;
+    char str[177];
+    int clm;
+    int n;
     p = ccGetCharParam(cnum);
     b = &p->base;
 
@@ -2929,7 +2988,6 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
     font->SetColor(7);
     font->SetAlpha(alpha);
     font->ctrl |= 0x10;
-
 
     strcpy(str, statusMenuStr[0]);
     ccKanjiStrcat(str, ccKanjiStrSeparate(statusClassStr, p->job), 16);
@@ -2946,18 +3004,16 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
     x += 10.0f;
     y += 8.0f;
 
-
-
     settingKanji[0]->SetPos(x, y);
     settingKanji[0]->MakePacket(0, 1);
     font->ccSprite::SetPos(52.0f + x, y);
     if (b->level >= 10) {
         clm = 2;
-    } else {
+    }
+    else {
         clm = 1;
     }
     font->MakeNum(0, clm, b->level);
-
 
     y += 17.0f;
     settingKanji[0]->SetPos(x, y);
@@ -2965,14 +3021,15 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
     font->ccSprite::SetPos(52.0f + x, y);
     if (b->exp >= 100) {
         clm = 3;
-    } else if (b->exp >= 10) {
+    }
+    else if (b->exp >= 10) {
         clm = 2;
-    } else {
+    }
+    else {
         clm = 1;
     }
     font->MakeNum(0, clm, b->exp);
     font->MakePacketStr((char*)"/1000", 0);
-
 
     y += 17.0f;
     settingKanji[0]->SetPos(x, y);
@@ -2989,24 +3046,22 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
     font->MakeNum(0, clm, b->gold);
     font->MakePacketStr((char*)"GP", 0);
 
-
     y += 17.0f;
     settingKanji[0]->SetPos(x, y);
     settingKanji[0]->MakePacket(3, 1);
-
-
 
     settingKanji[0]->SetPos(56.0f + x, y);
 
     settingKanji[0]->MakePacket(4, 1);
 }
-#line 2899
 
-#line 3071
 // Tinted against the second set when given
 void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleAbility* bto, ccAttribute* atr, ccAttribute* ato, ccTolerance* tor, ccTolerance* too)
 {
-    int i; float xb; float yb; char str[177]; xb = 0.0f; // UNUSED: for DWARF
+    int i;
+    float xb;
+    float yb;
+    char str[177];
     if (!bto) {
         bto = btr;
     }
@@ -3017,136 +3072,14 @@ void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleA
         too = tor;
     }
 
-
-    xb = 10.0f + x; x = xb;
+    xb = 10.0f + x;
+    x = xb;
     yb = 18.0f + y;
-
-
-
-
 
     strcpy(str, statusMenuStr[1]);
     settingKanji[1]->Extract(str);
     settingKanji[1]->SetColor(17);
     settingKanji[1]->SetAlpha(kanjiAlpha);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     settingKanji[1]->SetClm(16, 0, 0, 1);
     settingKanji[1]->SetPos(x, y);
@@ -3156,13 +3089,8 @@ void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleA
     settingKanji[1]->SetPos(84.0f + (46.0f + (80.0f + (46.0f + x))), y);
     settingKanji[1]->MakePacket(6, 1);
 
-
     settingKanji[1]->SetColor(7);
     settingKanji[1]->SetAlpha(kanjiAlpha);
-
-
-
-
 
     y = yb;
     for (i = 0; i < 4; i++) {
@@ -3201,9 +3129,7 @@ void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleA
     }
     font->MakeSignedNum(3, i / 10);
 
-
     x += 78.0f;
-
 
     y = yb;
     for (i = 0; i < 4; i++) {
@@ -3241,11 +3167,7 @@ void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleA
     }
     font->MakeSignedNum(3, i / 10);
 
-
-
-
     x += 82.0f;
-
 
     itemIcon->SetTexPos(0, 320, 9);
     itemIcon->SetSize(14, 16);
@@ -3331,12 +3253,9 @@ void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleA
         i -= 9;
     }
     font->MakeSignedNum(3, i / 10);
-
 }
-#line 3021
 
 // sklist: (skill, colour) pairs; eight per column
-#line 3341
 void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
 {
     char str[177];
@@ -3345,7 +3264,6 @@ void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
     int i;
 
     x += 10.0f;
-
 
     strcpy(str, statusMenuStr[2]);
     settingKanji[2]->Extract(str);
@@ -3356,7 +3274,6 @@ void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
     settingKanji[2]->SetPos(x, y);
     settingKanji[2]->MakePacket(0, 1);
 
-
     y += 18.0f;
 
     kn = 0;
@@ -3364,10 +3281,8 @@ void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
     settingKanji[3]->SetClm(16, 0, 0, 1);
     settingKanji[4]->SetClm(16, 0, 0, 1);
     str[0] = 0;
-    for (i = 0; i < 20; i++)
+    for (i = 0; i < 20; i++) {
         if (sklist[i * 2] >= 0) {
-
-
             ccKanjiStrcat(str, ccGetSkillParam(sklist[i * 2])->name, 16);
             settingKanji[ski]->SetColor(sklist[i * 2 + 1]);
             settingKanji[ski]->SetAlpha(kanjiAlpha);
@@ -3385,15 +3300,19 @@ void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
                 break;
             }
         }
+    }
     if (kn) {
         settingKanji[ski]->Extract(str);
     }
 }
 
-#line 3396
 // Either condition may be null
 void ccMenuCtrl::BeffDisp(float x, float y, ccCondition* cono, ccCondition* con)
-{ ccBattleEffect bef; ccBattleEffect* befp; ccBattleEffect befo; ccBattleEffect* befop;
+{
+    ccBattleEffect bef;
+    ccBattleEffect* befp;
+    ccBattleEffect befo;
+    ccBattleEffect* befop;
     befp = 0;
     befop = 0;
 
@@ -3417,9 +3336,7 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccCondition* cono, ccCondition* con)
 
     BeffDisp(x, y, befop, befp);
 }
-#line 3424
 
-#line 3422
 // Old-only effects draw as lost, new-only as gained
 void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect* con)
 {
@@ -3427,10 +3344,7 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect
     int kn;
     int col;
 
-
     x += 10.0f;
-
-
 
     strcpy(str, statusMenuStr[3]);
     settingKanji[5]->SetColor(17);
@@ -3446,18 +3360,17 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect
     kn = 0;
 
     if ((con && con->drainHP) || cono->drainHP) {
-
-
-
         ccKanjiStrcat(str, ccKanjiStrSeparate(statusBeffStr[0], 3), 16);
 
         if (cono->drainHP) {
             if (!con || con->drainHP) {
                 col = 7;
-            } else {
+            }
+            else {
                 col = 23;
             }
-        } else {
+        }
+        else {
             col = 20;
         }
         settingKanji[5]->SetColor(col);
@@ -3467,18 +3380,17 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect
         kn++;
     }
     if ((con && con->drainSP) || cono->drainSP) {
-
-
-
         ccKanjiStrcat(str, ccKanjiStrSeparate(statusBeffStr[1], 3), 16);
 
         if (cono->drainSP) {
             if (!con || con->drainSP) {
                 col = 7;
-            } else {
+            }
+            else {
                 col = 23;
             }
-        } else {
+        }
+        else {
             col = 20;
         }
         settingKanji[5]->SetColor(col);
@@ -3488,18 +3400,17 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect
         kn++;
     }
     if ((con && con->critical) || cono->critical) {
-
-
-
         ccKanjiStrcat(str, ccKanjiStrSeparate(statusBeffStr[2], 3), 16);
 
         if (cono->critical) {
             if (!con || con->critical) {
                 col = 7;
-            } else {
+            }
+            else {
                 col = 23;
             }
-        } else {
+        }
+        else {
             col = 20;
         }
         settingKanji[5]->SetColor(col);
@@ -3509,18 +3420,17 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect
         kn++;
     }
     if ((con && con->dying) || cono->dying) {
-
-
-
         ccKanjiStrcat(str, ccKanjiStrSeparate(statusBeffStr[3], 3), 16);
 
         if (cono->dying) {
             if (!con || con->dying) {
                 col = 7;
-            } else {
+            }
+            else {
                 col = 23;
             }
-        } else {
+        }
+        else {
             col = 20;
         }
         settingKanji[5]->SetColor(col);
@@ -3530,18 +3440,17 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect
         kn++;
     }
     if ((con && con->invincible) || cono->invincible) {
-
-
-
         ccKanjiStrcat(str, ccKanjiStrSeparate(statusBeffStr[4], 3), 16);
 
         if (cono->invincible) {
             if (!con || con->invincible) {
                 col = 7;
-            } else {
+            }
+            else {
                 col = 23;
             }
-        } else {
+        }
+        else {
             col = 20;
         }
         settingKanji[5]->SetColor(col);
@@ -3554,7 +3463,6 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect
     settingKanji[5]->Extract(str);
 }
 
-#line 3559
 void ccMenuCtrl::StillOff()
 {
     still = 0;
@@ -3563,7 +3471,6 @@ void ccMenuCtrl::StillOff()
 }
 
 // Freezes the scene behind the menu
-#line 3569
 void ccMenuCtrl::StillOn()
 {
     still = 1;
@@ -3574,7 +3481,6 @@ void ccMenuCtrl::StillOn()
     DecFlip(game->layer);
 }
 
-#line 3583
 void ccMenuCtrl::OpenMenu(int t)
 {
     openReqNum = -1;
@@ -3592,11 +3498,6 @@ void ccMenuCtrl::OpenMenu(int t)
         StillOn();
     }
     if (t != 75 && t != 78 && t != 80 && t != 83 && t != 84 && t != 85) {
-
-
-
-
-
         ccSeOn(16);
     }
 
@@ -3605,7 +3506,6 @@ void ccMenuCtrl::OpenMenu(int t)
 }
 
 // OpenMenu without the window animation
-#line 3615
 void ccMenuCtrl::OpenMenuNWD(int t)
 {
     openReqNum = -1;
@@ -3626,7 +3526,6 @@ void ccMenuCtrl::OpenMenuNWD(int t)
     menuWindowPr->InitCursol(0);
 }
 
-#line 3638
 void ccMenuCtrl::CloseMenu()
 {
     menuNext = -1;
@@ -3637,14 +3536,14 @@ void ccMenuCtrl::CloseMenu()
         Disp();
         ccBreathThread(1);
         StillOff();
-    } else {
+    }
+    else {
         Disp();
         ccBreathThread(1);
     }
     firstTime = 0;
 }
 
-#line 3672
 void ccMenuCtrl::CloseMenuDisp()
 {
     menuStatus = 3;
@@ -3656,16 +3555,17 @@ void ccMenuCtrl::CloseMenuDisp()
         Disp();
         ccBreathThread(1);
         StillOff();
-    } else {
+    }
+    else {
         Disp();
         ccBreathThread(1);
     }
 }
 
-#line 3691
 // Opens the selected entry; closes if the event forbids it
 void ccMenuCtrl::ChangeMenu()
-{ int ev;
+{
+    int ev;
     menuNext = SelectedEntry(&menuList[menu]);
 
     ev = -1;
@@ -3682,7 +3582,8 @@ void ccMenuCtrl::ChangeMenu()
         }
         menuStatus = 3;
         firstTime = 0;
-    } else {
+    }
+    else {
         CloseMenu();
     }
 
@@ -3690,7 +3591,6 @@ void ccMenuCtrl::ChangeMenu()
     menuWindowPr->InitCursol(1);
 }
 
-#line 3721
 void ccMenuCtrl::ChangeMenu(int m)
 {
     menuNext = m;
@@ -3706,13 +3606,10 @@ void ccMenuCtrl::ChangeMenu(int m)
     menuWindowPr->InitCursol(1);
 }
 
-
 // 92 means a menu change is pending
-#line 3779
 int ccMenuCtrl::CheckMenuType()
 {
     return menu != menuNext ? 92 : menu;
-
 }
 
 // lim: bit 1 clamps row, bit 0 page; af restarts the help fade
@@ -3745,7 +3642,8 @@ int ccMenuCtrl::Select(int pn, int lim, int af)
                 ret = 1;
                 ccSeOn(17);
             }
-        } else if (ccSys->pad[0].repeat & 0x4000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
             ml->select++;
             if (ml->select >= ml->y) {
                 if (lim & 2) {
@@ -3764,17 +3662,20 @@ int ccMenuCtrl::Select(int pn, int lim, int af)
         }
     }
 
-    if (ml->select >= ml->y) { ml->select = ml->y - 1;
+    if (ml->select >= ml->y) {
+        ml->select = ml->y - 1;
     }
 
-    if (ml->select < 0) { ml->select = 0;
+    if (ml->select < 0) {
+        ml->select = 0;
     }
 
     if (af && msn != ml->select) {
         SetKanjiAlpha(ccMsg, -32);
     }
 
-    if (pn < 2) { return ret;
+    if (pn < 2) {
+        return ret;
     }
 
     if (ccSys->pad[0].repeat & 0x8004) {
@@ -3795,7 +3696,8 @@ int ccMenuCtrl::Select(int pn, int lim, int af)
             ret |= 2;
             ccSeOn(17);
         }
-    } else if (ccSys->pad[0].repeat & 0x2008) {
+    }
+    else if (ccSys->pad[0].repeat & 0x2008) {
         ml->page++;
         if (ml->page >= pn) {
             if (lim & 1) {
@@ -3839,7 +3741,8 @@ int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
         ret = 1;
         ml->select--;
         ccSeOn(17);
-    } else if (ccSys->pad[0].repeat & 0x4000) {
+    }
+    else if (ccSys->pad[0].repeat & 0x4000) {
         ret = 1;
         ml->select++;
         ccSeOn(17);
@@ -3852,7 +3755,8 @@ int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
         else {
             ml->select = ml->my - 1;
         }
-    } else if (ml->select >= ml->my) {
+    }
+    else if (ml->select >= ml->my) {
         if (lim & 2) {
             ml->select = ml->my - 1;
         }
@@ -3868,21 +3772,25 @@ int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
 
     if (sel < ml->dy) {
         ml->dy = sel;
-    } else if (sel >= ml->dy + ml->y) {
+    }
+    else if (sel >= ml->dy + ml->y) {
         ml->dy = sel - (ml->y - 1);
     }
 
-    if (msn != ml->select) { SetKanjiAlpha(ccMsg, -32);
+    if (msn != ml->select) {
+        SetKanjiAlpha(ccMsg, -32);
     }
 
-    if (pn < 2) { return ret;
+    if (pn < 2) {
+        return ret;
     }
 
     if (ccSys->pad[0].repeat & 0x8004) {
         ret |= 2;
         ml->page--;
         ccSeOn(17);
-    } else if (ccSys->pad[0].repeat & 0x2008) {
+    }
+    else if (ccSys->pad[0].repeat & 0x2008) {
         ret |= 2;
         ml->page++;
         ccSeOn(17);
@@ -3895,7 +3803,8 @@ int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
         else {
             ml->page = pn - 1;
         }
-    } else if (ml->page >= pn) {
+    }
+    else if (ml->page >= pn) {
         if (lim & 1) {
             ml->page = pn - 1;
         }
@@ -3904,7 +3813,8 @@ int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
         }
     }
 
-    if (mpn != ml->page) { SetKanjiAlpha(ccMsg, -32);
+    if (mpn != ml->page) {
+        SetKanjiAlpha(ccMsg, -32);
     }
 
     return ret;
@@ -3912,7 +3822,6 @@ int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
 
 // lim: bit 0 clamps x, bit 1 clamps y
 // Returns bit 0 = vertical move, bit 1 = horizontal move
-#line 4030
 int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys)
 {
     ccMenuList* ml = &menuList[menu];
@@ -3924,18 +3833,21 @@ int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys
         if (ml->sy > y1) {
             if (lim & 2) {
                 ml->sy = y1;
-            } else {
+            }
+            else {
                 ml->sy = y0;
             }
         }
-    } else if (ccSys->pad[0].repeat & 0x1000) {
+    }
+    else if (ccSys->pad[0].repeat & 0x1000) {
         ret = 1;
         ccSeOn(17);
         ml->sy -= ys;
         if (ml->sy < y0) {
             if (lim & 2) {
                 ml->sy = y0;
-            } else {
+            }
+            else {
                 ml->sy = y1;
             }
         }
@@ -3947,18 +3859,21 @@ int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys
         if (ml->sx > x1) {
             if (lim & 1) {
                 ml->sx = x1;
-            } else {
+            }
+            else {
                 ml->sx = x0;
             }
         }
-    } else if (ccSys->pad[0].repeat & 0x8000) {
+    }
+    else if (ccSys->pad[0].repeat & 0x8000) {
         ret |= 2;
         ccSeOn(17);
         ml->sx -= xs;
         if (ml->sx < x0) {
             if (lim & 1) {
                 ml->sx = x0;
-            } else {
+            }
+            else {
                 ml->sx = x1;
             }
         }
@@ -3966,9 +3881,10 @@ int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys
     return ret;
 }
 
-#line 4123
 void ccMenuCtrl::SetMenuFace(int code)
-{ int num; char** strC;
+{
+    int num;
+    char** strC;
     num = ccPartyManager.CheckMemberID(code);
     if (num != -1) {
         strC = ccCheckMenuFaceName(code);
@@ -3977,23 +3893,22 @@ void ccMenuCtrl::SetMenuFace(int code)
         }
     }
 }
-#line 4096
 
-#line 4137
 // Breeders use a fixed camera per server
 void ccMenuCtrl::SetMerchantCamera()
 {
-    class S { public:
-        sceVu0FVECTOR pos; sceVu0FVECTOR view;
-        sceVu0FVECTOR dirc; sceVu0FMATRIX m;
-    }; S* s;
+    class S {
+    public:
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR view;
+        sceVu0FVECTOR dirc;
+        sceVu0FMATRIX m;
+    };
+    S* s;
     s = (S*)ccSpadAlloc(sizeof(S));
 
     changeCamera(3);
     if (cmndTarget->GetType() & 0x08000000) {
-
-
-
         cameraSetView(breederCamView[game->server - 1], camID);
         cameraSetPos(breederCamPos[game->server - 1], camID);
         cameraGetRot(s->dirc, camID);
@@ -4009,7 +3924,8 @@ void ccMenuCtrl::SetMerchantCamera()
         s->dirc[2] -= 1.3707963f;
         if (s->dirc[2] < -3.1415927f) {
             s->dirc[2] += 6.2831855f;
-        } else if (s->dirc[2] > 3.1415927f) {
+        }
+        else if (s->dirc[2] > 3.1415927f) {
             s->dirc[2] -= 6.2831855f;
         }
         s->pos[0] = 500.0f;
@@ -4029,7 +3945,6 @@ void ccMenuCtrl::SetMerchantCamera()
 
     ccSys->spadAdrs = (upointer)s;
 }
-#line 4147
 
 // 240 behind the player, turned 12 degrees aside
 void ccMenuCtrl::SetFountainCamera()
@@ -4050,7 +3965,8 @@ void ccMenuCtrl::SetFountainCamera()
     s->view[2] += 100.0f;
     if (s->view[2] < 0.0f) {
         s->view[2] = 0.0f;
-    } else if (s->view[2] > 800.0f) {
+    }
+    else if (s->view[2] > 800.0f) {
         s->view[2] = 800.0f;
     }
 
@@ -4075,7 +3991,6 @@ void ccMenuCtrl::SetFountainCamera()
 }
 
 // Protect marker pn on c for 60 frames
-#line 4231
 void ccMenuCtrl::SetProtect(int pn, ccChar* c)
 {
     int i;
@@ -4092,17 +4007,19 @@ void ccMenuCtrl::SetProtect(int pn, ccChar* c)
     }
 }
 
-#line 4274
 // ca: 0 physical, 1 magic, 2 recovery, 3 buff, 4 debuff, 5 data drain
 void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
-{ short* sl; ccSkillParam* skp; int sn;
+{
+    short* sl;
+    ccSkillParam* skp;
+    int sn;
     sl = saveData->GetSkillList(sid);
 
     sn = 0;
 
-
     if (ca == 5) {
-        int i; int de;
+        int i;
+        int de;
         for (i = 0; i < 20; i++) {
             sklist[i] = -1;
             if (sl[i] >= 2 && sl[i] < 6) {
@@ -4128,8 +4045,9 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
                 sn++;
             }
         }
-
-    } else { int i;
+    }
+    else {
+        int i;
         for (i = 0; i < 20; i++) {
             sklist[i] = -1;
             if (sl[i] >= 0) {
@@ -4145,10 +4063,6 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
                 case 1:
 
                     if ((skp->type & 2) && !(skp->type & 0x10000) && !(skp->type & 0x20000) && !(skp->type & 0x40000) && (sl[i] < 2 || sl[i] > 5)) {
-
-
-
-
                         sklist[sn] = sl[i];
                         sn++;
                     }
@@ -4156,7 +4070,6 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
                 case 2:
 
                     if ((skp->type & 0x40000) || (sl[i] >= 178 && sl[i] < 181)) {
-
                         sklist[sn] = sl[i];
                         sn++;
                     }
@@ -4164,7 +4077,6 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
                 case 3:
 
                     if ((skp->type & 0x10000) && (sl[i] < 178 || sl[i] > 180)) {
-
                         sklist[sn] = sl[i];
                         sn++;
                     }
@@ -4181,7 +4093,9 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
         }
     }
 
-    if (flag) { ccMenuList* ml; int sel;
+    if (flag) {
+        ccMenuList* ml;
+        int sel;
         ml = &menuList[menu];
         ml->my = sn;
         if (ml->my <= 0) {
@@ -4197,15 +4111,14 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
         ml->select = ml->dy + sel;
         if (ml->select > ml->my - 1) {
             ml->select = ml->my - 1;
-        } else if (ml->select < 0) {
+        }
+        else if (ml->select < 0) {
             ml->select = 0;
         }
     }
 }
-#line 4357
 
 // ca selects usable items, one equipment category, or all equipment
-#line 4387
 void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
 {
     int caTbl[5] = { -1, 11, 12, 14, -2 };
@@ -4229,7 +4142,8 @@ void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
                 itlist[in] = il[i];
                 in++;
             }
-        } else if (ca == -2) {
+        }
+        else if (ca == -2) {
             if (il[i].category >= 0 && il[i].category < 10) {
                 itlist[in] = il[i];
                 in++;
@@ -4238,7 +4152,6 @@ void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
         else if (ca == il[i].category) {
             itlist[in] = il[i];
             in++;
-
         }
     }
     if (flag) {
@@ -4257,14 +4170,14 @@ void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
         ml->select = ml->dy + sel;
         if (ml->select > ml->my - 1) {
             ml->select = ml->my - 1;
-        } else if (ml->select < 0) {
+        }
+        else if (ml->select < 0) {
             ml->select = 0;
         }
     }
 }
 
 // Key items are category 15, numbered by slot
-#line 4441
 void ccMenuCtrl::SetImportantItemList(int ca, ccItemList* itlist, int flag)
 {
     char* il;
@@ -4285,7 +4198,6 @@ void ccMenuCtrl::SetImportantItemList(int ca, ccItemList* itlist, int flag)
             case 0:
 
                 if ((i >= 42 && i <= 73) || i >= 281) {
-
                     itlist[in].category = 15;
                     itlist[in].id = i;
                     itlist[in].num = il[i];
@@ -4338,14 +4250,14 @@ void ccMenuCtrl::SetImportantItemList(int ca, ccItemList* itlist, int flag)
         ml->select = ml->dy + sel;
         if (ml->select > ml->my - 1) {
             ml->select = ml->my - 1;
-        } else if (ml->select < 0) {
+        }
+        else if (ml->select < 0) {
             ml->select = 0;
         }
     }
 }
 
 // SetItemList for the shared storage
-#line 4524
 void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
 {
     int caTbl[5] = { -1, 11, 12, 14, -2 };
@@ -4369,7 +4281,8 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
                 itlist[in] = il[i];
                 in++;
             }
-        } else if (ca == -2) {
+        }
+        else if (ca == -2) {
             if (il[i].category >= 0 && il[i].category < 10) {
                 itlist[in] = il[i];
                 in++;
@@ -4378,7 +4291,6 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
         else if (ca == il[i].category) {
             itlist[in] = il[i];
             in++;
-
         }
     }
     if (flag) {
@@ -4397,19 +4309,26 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
         ml->select = ml->dy + sel;
         if (ml->select > ml->my - 1) {
             ml->select = ml->my - 1;
-        } else if (ml->select < 0) {
+        }
+        else if (ml->select < 0) {
             ml->select = 0;
         }
     }
 }
 
-#line 4584
 // Returns 2: scroll used, 1: equipped. tf plays the equip change
 int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
-{ int ret; int sid; int i; int cao; int ido; int numo; int elv; ccEquipment* eq;
+{
+    int ret;
+    int sid;
+    int i;
+    int cao;
+    int ido;
+    int numo;
+    int elv;
+    ccEquipment* eq;
     ret = 0;
     sid = spc->base->id;
-
 
     if (ca == 12) {
         for (i = 0; i < num; i++) {
@@ -4422,33 +4341,43 @@ int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
     ido = -1;
     numo = 1;
 
-
     if (ca < 10) {
-
         elv = -1;
         if (ca < 6) {
-
             switch (((ccSpcParam*)spc->personality)->job) {
             case 0:
-                if (ca == 0) { elv = 0;
-                } break;
+                if (ca == 0) {
+                    elv = 0;
+                }
+                break;
             case 1:
-                if (ca == 1) { elv = 0;
-                } break;
+                if (ca == 1) {
+                    elv = 0;
+                }
+                break;
             case 2:
-                if (ca == 2) { elv = 0;
-                } break;
+                if (ca == 2) {
+                    elv = 0;
+                }
+                break;
             case 3:
-                if (ca == 3) { elv = 0;
-                } break;
+                if (ca == 3) {
+                    elv = 0;
+                }
+                break;
             case 4:
-                if (ca == 4) { elv = 0;
-                } break;
+                if (ca == 4) {
+                    elv = 0;
+                }
+                break;
             case 5:
-                if (ca == 5) { elv = 0;
-                } break;
+                if (ca == 5) {
+                    elv = 0;
+                }
+                break;
             }
-        } else {
+        }
+        else {
             switch (((ccSpcParam*)spc->personality)->job) {
             case 0:
                 elv = 2;
@@ -4467,7 +4396,6 @@ int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
             }
         }
         if (elv >= ccGetEquipParam(ca, id)->level) {
-
             eq = &((ccSpcParam*)spc->personality)->equipment;
             switch (ca) {
             case 6:
@@ -4519,7 +4447,8 @@ int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
                     ca = -1;
                     id = -1;
                 }
-            } else {
+            }
+            else {
                 cao = -1;
                 ido = -1;
             }
@@ -4534,7 +4463,6 @@ int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
 
     return ret;
 }
-#line 4724
 
 // Overflow sells at half price: surplus over 99, or the cheapest stack
 void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
@@ -4550,7 +4478,8 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
         if (!game->area) {
             in = in + num - 99;
             pr = GetGold(spc) + pr * in / 2;
-            if (pr > 9999999) { pr = 9999999;
+            if (pr > 9999999) {
+                pr = 9999999;
             }
 
             SetGold(spc, pr);
@@ -4592,7 +4521,8 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
 
         if (!game->area) {
             pr = GetGold(spc) + vp * vpn / 2;
-            if (pr > 9999999) { pr = 9999999;
+            if (pr > 9999999) {
+                pr = 9999999;
             }
 
             SetGold(spc, pr);
@@ -4601,71 +4531,59 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
 
     saveData->AddItem(sid, ca, id, num);
 }
-// FAKEMATCH: cursor reset mode parameter is provisional
-static inline void ApplyMenuChange(ccMenuCtrl* mc, int cursor_reset_mode)
-{
-    if (!mc->menuStatus) {
-        mc->menu = mc->menuNext;
-        if (mc->menu != -1) {
-            mc->menuStatus = 1;
-            mc->reverseHead = 0;
-        }
-        else {
-            if (!mc->forbid || mc->forbidChatExcept) {
-                mc->panelStatus = 1;
-            }
-
-            cmndTargetFix = 0;
-        }
-    }
-
-    mc->menuWindow->InitCursol(cursor_reset_mode);
-    mc->menuWindowPr->InitCursol(cursor_reset_mode);
-}
-
-#line 4811
 // Owns ccMenu; opens requested menus and draws each frame
 void ccThMenu(void* data)
-{ ccTscb* tsmMenu; ccPlayer* pl; int n;
+{
+    ccTscb* tsmMenu;
+    ccPlayer* pl;
+    int n;
     tsmMenu = static_cast<ccTscb*>(data);
     tsmMenu->name = "MENU";
     tsmMenu->mask |= 2;
-
 
     ccMenu = new ccMenuCtrl();
     SetDeleteFunc(tsmMenu, ccThMenuDelete, ccMenu);
     SetInstantFunc(tsmMenu, ccThMenuDeleteInstant, ccMenu);
     do {
-
-
         tsmMenu->Breath(1);
-        pl = static_cast<ccPlayer*>(ccPartyManager.memberChar[0]); } while (!pl);
+        pl = static_cast<ccPlayer*>(ccPartyManager.memberChar[0]);
+    } while (!pl);
     for (;;) {
-
-
         tsmMenu->Breath(1);
 
-
-
-        n = ccMenu->openReqNum; if (n >= 0) {
+        n = ccMenu->openReqNum;
+        if (n >= 0) {
             if (n & 0x1000) {
                 ccMenu->OpenMenuNWD(n & 0xFFF);
-            } else {
+            }
+            else {
                 ccMenu->OpenMenu(n);
             }
         }
 
         n = ccMenu->CheckMenuType();
         if (n == 92) {
+            ccMenuCtrl* mc = ccMenu;
 
-            ApplyMenuChange(ccMenu, 1);
+            if (!mc->menuStatus) {
+                mc->menu = mc->menuNext;
+                if (mc->menu != -1) {
+                    mc->menuStatus = 1;
+                    mc->reverseHead = 0;
+                }
+                else {
+                    if (!mc->forbid || mc->forbidChatExcept) {
+                        mc->panelStatus = 1;
+                    }
+                    cmndTargetFix = 0;
+                }
+            }
+            mc->menuWindow->InitCursol(1);
+            mc->menuWindowPr->InitCursol(1);
         }
         else if (n == -1) {
             ccMenu->idolUse = 0;
         }
-
-
-
 
         switch (ccMenu->CheckMenuType()) {
         case -1:
@@ -4673,8 +4591,6 @@ void ccThMenu(void* data)
             break;
         case 0:
         case 1:
-
-
 
         case 2:
             ccMenu->SystemMenu();
@@ -4699,7 +4615,6 @@ void ccThMenu(void* data)
             break;
         case 8:
 
-
             ccMenu->StatusMenu();
             break;
         case 9:
@@ -4715,7 +4630,6 @@ void ccThMenu(void* data)
             ccMenu->SystemMenu();
             break;
         case 13:
-
 
             ccMenu->ControllerMenu();
             break;
@@ -4741,7 +4655,6 @@ void ccThMenu(void* data)
             ccMenu->StrwinMenu();
             break;
         case 21:
-
 
             ccMenu->SpcMenu();
             break;
@@ -4819,7 +4732,6 @@ void ccThMenu(void* data)
             break;
         case 47:
 
-
             ccMenu->TalkMenu();
             break;
         case 48:
@@ -4869,14 +4781,12 @@ void ccThMenu(void* data)
             break;
         case 63:
 
-
             ccMenu->EquipmentMenu();
             break;
         case 64:
             ccMenu->EquipStatusMenu();
             break;
         case 65:
-
 
             ccMenu->TargetMenu();
             break;
@@ -4891,7 +4801,6 @@ void ccThMenu(void* data)
             break;
         case 68:
 
-
             ccMenu->PartyInMenu();
             break;
         case 69:
@@ -4902,7 +4811,6 @@ void ccThMenu(void* data)
             break;
         case 71:
 
-
             ccMenu->ChatMenu1();
             break;
         case 72:
@@ -4912,7 +4820,6 @@ void ccThMenu(void* data)
             ccMenu->ChatMenu3();
             break;
         case 75:
-
 
             ccMenu->PersonalMenuT();
             break;
@@ -4947,12 +4854,10 @@ void ccThMenu(void* data)
             ccMenu->ItemBoxMenuT();
             break;
 
-
         case 86:
             ccMenu->TransFieldMenu();
             break;
         case 87:
-
 
             ccMenu->AreaInfoMenu();
             break;
@@ -4970,12 +4875,9 @@ void ccThMenu(void* data)
             break;
         }
 
-
-
         ccMenu->Disp();
     }
 }
-#line 5112
 
 // Root lists: personal, party command, item, option
 void ccMenuCtrl::SystemMenu()
@@ -5011,16 +4913,18 @@ void ccMenuCtrl::SystemMenu()
                 reverseHead |= 7;
             }
 
-            // Mutation: row 6 is unavailable in fields 8 and 13
+            // Row 6 is unavailable in fields 8 and 13
             if (game->field == 8 || game->field == 13) {
                 reverseHead |= 0x40;
             }
         }
 
-        if (ml->select >= ml->y) { ml->select = ml->y - 1;
+        if (ml->select >= ml->y) {
+            ml->select = ml->y - 1;
         }
 
-        if (ml->select < 0) { ml->select = 0;
+        if (ml->select < 0) {
+            ml->select = 0;
         }
 
         proccess++;
@@ -5040,7 +4944,8 @@ void ccMenuCtrl::SystemMenu()
             else {
                 BackMenu();
             }
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (menu != 12) {
                 if ((ml->select == 0 || ml->select == 1 || ml->select == 2) && plw.pw->condition.dead) {
                     menuStatus = 3;
@@ -5094,7 +4999,8 @@ void ccMenuCtrl::SystemMenu()
         case 1:
             if (sel == 6) {
                 sel = 9;
-            } else if (sel >= 7) {
+            }
+            else if (sel >= 7) {
                 sel = 7;
             }
 
@@ -5152,12 +5058,14 @@ static inline void ClampMenuIndex(short& index, const short& count)
     }
 }
 
-#line 5325
 // Town chat handles greetings. Field chat handles orders and strategy.
 void ccMenuCtrl::ChatMenu()
-{ ccMenuList* ml; int i; char str[64]; ccSpcChar* cmnd;
+{
+    ccMenuList* ml;
+    int i;
+    char str[64];
+    ccSpcChar* cmnd;
     ml = &menuList[menu];
-
 
     cmnd = 0;
 
@@ -5168,12 +5076,12 @@ void ccMenuCtrl::ChatMenu()
         bgStatus = 1;
 
         if ((ml->y = ccPartyManager.GetNum()) < 2) {
-
             menuStatus = 3;
             ml->disp = 4;
             OpenInfo2(ccKanjiStrSeparate(partyMenuWarn[1], 0), ccKanjiStrSeparate(partyMenuWarn[1], 1));
             proccess = 50;
-        } else {
+        }
+        else {
             if (game->area == 0) {
                 menuStatus = 1;
                 ml->disp = 9;
@@ -5186,18 +5094,18 @@ void ccMenuCtrl::ChatMenu()
                 ml->dy = 0;
                 exceptionDisp = 1;
                 proccess = 10;
-            } else {
+            }
+            else {
                 menuStatus = 1;
                 ml->disp = 9;
                 ml->pageNum = 3;
                 ml->x = 12;
                 if (game->area != 2 || (game->area == 2 && (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9)) || game->inBattle
                     || !eventMng->CheckOperate(14, 1)) {
-
-
                     ml->y = 7;
                     ml->my = 7;
-                } else {
+                }
+                else {
                     ml->y = 8;
                     ml->my = 8;
                 }
@@ -5207,9 +5115,6 @@ void ccMenuCtrl::ChatMenu()
                 proccess = 20;
             }
             if (firstTime) {
-
-
-
                 for (i = 1; i < 3; i++) {
                     chatEquipStatus[i - 1] = -1;
                     if ((cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i)))) {
@@ -5220,10 +5125,9 @@ void ccMenuCtrl::ChatMenu()
         }
         break;
     case 10: {
-        ccEquipment* eq; int y;
+        ccEquipment* eq;
+        int y;
         i = ml->page;
-
-
 
         Select(2, 0, 1);
 
@@ -5237,7 +5141,8 @@ void ccMenuCtrl::ChatMenu()
         case 1:
             if (ccPartyManager.GetNum() < 3) {
                 ml->my = 1;
-            } else {
+            }
+            else {
                 ml->my = 2;
             }
             if (ml->select >= ml->my) {
@@ -5247,20 +5152,17 @@ void ccMenuCtrl::ChatMenu()
         }
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
-
             for (i = 1; i < 3; i++) {
                 if (chatEquipStatus[i - 1] >= 0) {
                     if ((cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i)))) {
                         if (!chatEquipStatus[i - 1]) {
                             eq = &SpcParamOf(cmnd)->equipment;
-                            if (chatEquip[i - 1].weapon != eq->weapon || chatEquip[i - 1].head != eq->head
-                                || chatEquip[i - 1].body != eq->body || chatEquip[i - 1].arm != eq->arm || chatEquip[i - 1].leg != eq->leg) {
-
-
-
+                            if (chatEquip[i - 1].weapon != eq->weapon || chatEquip[i - 1].head != eq->head || chatEquip[i - 1].body != eq->body
+                                || chatEquip[i - 1].arm != eq->arm || chatEquip[i - 1].leg != eq->leg) {
                                 cmnd->ChangeEquipReport(chatEquipStatus[i - 1]);
                             }
-                        } else {
+                        }
+                        else {
                             cmnd->ChangeEquipReport(chatEquipStatus[i - 1]);
                         }
                     }
@@ -5268,7 +5170,8 @@ void ccMenuCtrl::ChatMenu()
             }
 
             CloseMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             switch (ml->page) {
             case 0:
                 for (i = 1; i < 3; i++) {
@@ -5299,8 +5202,10 @@ void ccMenuCtrl::ChatMenu()
             }
         }
         break;
-    } case 20: {
-        ccEquipment* eq; int y;
+    }
+    case 20: {
+        ccEquipment* eq;
+        int y;
         i = ml->page;
         SelectScr(3, 0, 0);
         if (i != ml->page) {
@@ -5319,7 +5224,8 @@ void ccMenuCtrl::ChatMenu()
         case 2:
             if (ccPartyManager.GetNum() < 3) {
                 ml->my = 1;
-            } else {
+            }
+            else {
                 ml->my = 2;
             }
             if (ml->select >= ml->my) {
@@ -5329,20 +5235,17 @@ void ccMenuCtrl::ChatMenu()
         }
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
-
             for (i = 1; i < 3; i++) {
                 if (chatEquipStatus[i - 1] >= 0) {
                     if ((cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i)))) {
                         if (!chatEquipStatus[i - 1]) {
                             eq = &SpcParamOf(cmnd)->equipment;
-                            if (chatEquip[i - 1].weapon != eq->weapon || chatEquip[i - 1].head != eq->head
-                                || chatEquip[i - 1].body != eq->body || chatEquip[i - 1].arm != eq->arm || chatEquip[i - 1].leg != eq->leg) {
-
-
-
+                            if (chatEquip[i - 1].weapon != eq->weapon || chatEquip[i - 1].head != eq->head || chatEquip[i - 1].body != eq->body
+                                || chatEquip[i - 1].arm != eq->arm || chatEquip[i - 1].leg != eq->leg) {
                                 cmnd->ChangeEquipReport(chatEquipStatus[i - 1]);
                             }
-                        } else {
+                        }
+                        else {
                             cmnd->ChangeEquipReport(chatEquipStatus[i - 1]);
                         }
                     }
@@ -5350,7 +5253,8 @@ void ccMenuCtrl::ChatMenu()
             }
 
             CloseMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             switch (ml->page) {
             case 0:
 
@@ -5411,9 +5315,10 @@ void ccMenuCtrl::ChatMenu()
         break;
     }
 
-
     if (proccess < 50) {
-        char* strH; ccMsgData m; i = 0;
+        char* strH;
+        ccMsgData m;
+        i = 0;
         switch (exceptionDisp) {
         case 1:
             switch (ml->page) {
@@ -5449,19 +5354,22 @@ void ccMenuCtrl::ChatMenu()
         ccMsg->DispMsg(&m, 0);
     }
 }
-#line 5595
 
-#line 5624
 // Pages: skill orders, tactics, members
 void ccMenuCtrl::ChatMenuDisp()
-{ ccMenuList* ml; char str[177]; int y; int i;
+{
+    ccMenuList* ml;
+    char str[177];
+    int y;
+    int i;
     ml = &menuList[menu];
 
     y = 0;
     i = 0;
 
     if (kanjiAlpha <= 0) {
-        return; }
+        return;
+    }
     switch (exceptionDisp) {
     case 1:
 
@@ -5472,7 +5380,8 @@ void ccMenuCtrl::ChatMenuDisp()
             for (i = 0; i < 2; i++) {
                 if (reverseHead & (1 << i)) {
                     settingKanji[i]->SetColor(0);
-                } else {
+                }
+                else {
                     settingKanji[i]->SetColor(7);
                 }
                 settingKanji[i]->SetAlpha(kanjiAlpha);
@@ -5481,7 +5390,8 @@ void ccMenuCtrl::ChatMenuDisp()
                 settingKanjiSend[i] = 0;
             }
             break;
-        case 1: { ccChar* cmnd;
+        case 1: {
+            ccChar* cmnd;
             for (i = 1; i < 3; i++) {
                 cmnd = ccPartyManager.GetMemberChar(i);
                 if (cmnd) {
@@ -5490,7 +5400,8 @@ void ccMenuCtrl::ChatMenuDisp()
                     settingKanji[y]->Extract(str);
                     if (reverseHead & (1 << y)) {
                         settingKanji[y]->SetColor(0);
-                    } else {
+                    }
+                    else {
                         settingKanji[y]->SetColor(7);
                     }
                     settingKanji[y]->SetAlpha(kanjiAlpha);
@@ -5501,25 +5412,26 @@ void ccMenuCtrl::ChatMenuDisp()
                 }
             }
             break;
-        } }
+        }
+        }
         break;
     case 2:
 
         menuKanji->Extract(ccKanjiStrSeparate(chatMenuTag, ml->page));
 
         switch (ml->page) {
-        case 0: int mn;
+        case 0:
+            int mn;
             mn = 8;
-            if (game->area != 2 || (game->area == 2 && (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9)) || game->inBattle || !eventMng->CheckOperate(14, 1)) {
-
-
-
+            if (game->area != 2 || (game->area == 2 && (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9)) || game->inBattle
+                || !eventMng->CheckOperate(14, 1)) {
                 mn = 7;
             }
             for (i = 0; i < mn; i++) {
                 if (reverseHead & (1 << i)) {
                     settingKanji[y]->SetColor(0);
-                } else {
+                }
+                else {
                     settingKanji[y]->SetColor(7);
                 }
                 settingKanji[y]->SetAlpha(kanjiAlpha);
@@ -5536,9 +5448,9 @@ void ccMenuCtrl::ChatMenuDisp()
                 }
                 else if (btInChatAct[i] == saveData->GetTactics()) {
                     settingKanji[y]->SetColor(6);
-                } else {
+                }
+                else {
                     settingKanji[y]->SetColor(7);
-
                 }
                 settingKanji[y]->SetAlpha(kanjiAlpha);
                 settingKanji[y]->SetPos(53.0f, y * 20 + 112);
@@ -5547,7 +5459,8 @@ void ccMenuCtrl::ChatMenuDisp()
                 y++;
             }
             break;
-        case 2: { ccChar* cmnd;
+        case 2: {
+            ccChar* cmnd;
             for (i = 1; i < 3; i++) {
                 cmnd = ccPartyManager.GetMemberChar(i);
                 if (cmnd) {
@@ -5556,7 +5469,8 @@ void ccMenuCtrl::ChatMenuDisp()
                     settingKanji[y]->Extract(str);
                     if (reverseHead & (1 << y)) {
                         settingKanji[y]->SetColor(0);
-                    } else {
+                    }
+                    else {
                         settingKanji[y]->SetColor(7);
                     }
                     settingKanji[y]->SetAlpha(kanjiAlpha);
@@ -5567,20 +5481,25 @@ void ccMenuCtrl::ChatMenuDisp()
                 }
             }
             break;
-        } } break;
+        }
+        }
+        break;
     }
 }
-#line 5747
 
 // Orders for the chosen party member
 void ccMenuCtrl::ChatMenu1()
-{ ccMenuList* ml; char str[64]; int i; ccSpcChar* cmnd;
+{
+    ccMenuList* ml;
+    char str[64];
+    int i;
+    ccSpcChar* cmnd;
     ml = &menuList[menu];
 
-
-
     cmnd = 0;
-    int y; int pn; y = 0;
+    int y;
+    int pn;
+    y = 0;
     pn = -1;
     for (i = 1; i < 3; i++) {
         cmnd = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
@@ -5610,7 +5529,8 @@ void ccMenuCtrl::ChatMenu1()
             if (cmnd->CheckChangeEquip()) {
                 reverseHead |= 1;
             }
-        } else if (game->inBattle) {
+        }
+        else if (game->inBattle) {
             ccKanjiStrcat(str, ccKanjiStrSeparate(chatMenuStr, 13), 16);
             ccKanjiStrcat(str, ccKanjiStrSeparate(chatMenuStr, 18), 16);
             ccKanjiStrcat(str, ccKanjiStrSeparate(chatMenuStr, 1), 16);
@@ -5622,11 +5542,11 @@ void ccMenuCtrl::ChatMenu1()
                 reverseHead |= 0xD;
             }
 
-
             if (cmnd->CheckChangeEquip()) {
                 reverseHead |= 2;
             }
-        } else {
+        }
+        else {
             ccKanjiStrcat(str, ccKanjiStrSeparate(chatMenuStr, 13), 16);
             ccKanjiStrcat(str, ccKanjiStrSeparate(chatMenuStr, 18), 16);
             ccKanjiStrcat(str, ccKanjiStrSeparate(chatMenuStr, 1), 16);
@@ -5641,25 +5561,30 @@ void ccMenuCtrl::ChatMenu1()
         }
         menuKanji->Extract(str);
 
-        if (ml->select >= ml->y) { ml->select = ml->y - 1;
-        } if (ml->select < 0) { ml->select = 0;
-        } proccess++;
+        if (ml->select >= ml->y) {
+            ml->select = ml->y - 1;
+        }
+        if (ml->select < 0) {
+            ml->select = 0;
+        }
+        proccess++;
         break;
     case 1:
 
-
-
         Select(0, 0, 1);
-
 
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (game->GetArea() == 0) {
-                if (ml->select == 0) { { int chk;
+                if (ml->select == 0) {
+                    {
+                        int chk;
                         chk = cmnd->CheckChangeEquip();
-                        if (pn >= 0) { chatEquipStatus[pn] = chk;
+                        if (pn >= 0) {
+                            chatEquipStatus[pn] = chk;
                         }
                         if (chk == 7) {
                             menuStatus = 3;
@@ -5673,7 +5598,9 @@ void ccMenuCtrl::ChatMenu1()
                             proccess = 10;
                             break;
                         }
-                    } } }
+                    }
+                }
+            }
             else if (game->inBattle) {
                 if (ml->select == 0 || ml->select == 2 || ml->select == 3) {
                     if (cmnd->condition.dead) {
@@ -5681,35 +5608,14 @@ void ccMenuCtrl::ChatMenu1()
                         waitCount = 0;
                         proccess = 10;
                         return;
-                    } }
-                else if (ml->select == 1) { { int chk;
+                    }
+                }
+                else if (ml->select == 1) {
+                    {
+                        int chk;
                         chk = cmnd->CheckChangeEquip();
-                        if (pn >= 0) { chatEquipStatus[pn] = chk;
-                        }
-                        if (chk == 7) {
-                            menuStatus = 3;
-                            waitCount = 1;
-                            proccess = 10;
-                            return;
-                        }
-                        if (chk) {
-                            menuStatus = 3;
-                            waitCount = 2;
-                            proccess = 10;
-                            return;
-                        }
-                    } } }
-            else {
-                if (ml->select == 0 || ml->select == 2) {
-                    if (cmnd->condition.dead) {
-                        menuStatus = 3;
-                        waitCount = 0;
-                        proccess = 10;
-                        return;
-                    } }
-                else if (ml->select == 1) { { int chk;
-                        chk = cmnd->CheckChangeEquip();
-                        if (pn >= 0) { chatEquipStatus[pn] = chk;
+                        if (pn >= 0) {
+                            chatEquipStatus[pn] = chk;
                         }
                         if (chk == 7) {
                             menuStatus = 3;
@@ -5724,10 +5630,43 @@ void ccMenuCtrl::ChatMenu1()
                             return;
                         }
                     }
-                } }
+                }
+            }
+            else {
+                if (ml->select == 0 || ml->select == 2) {
+                    if (cmnd->condition.dead) {
+                        menuStatus = 3;
+                        waitCount = 0;
+                        proccess = 10;
+                        return;
+                    }
+                }
+                else if (ml->select == 1) {
+                    {
+                        int chk;
+                        chk = cmnd->CheckChangeEquip();
+                        if (pn >= 0) {
+                            chatEquipStatus[pn] = chk;
+                        }
+                        if (chk == 7) {
+                            menuStatus = 3;
+                            waitCount = 1;
+                            proccess = 10;
+                            return;
+                        }
+                        if (chk) {
+                            menuStatus = 3;
+                            waitCount = 2;
+                            proccess = 10;
+                            return;
+                        }
+                    }
+                }
+            }
             if (game->GetArea() == 0) {
                 chatAction = 20;
-            } else if (game->inBattle) {
+            }
+            else if (game->inBattle) {
                 switch (ml->select) {
                 case 0:
                     chatAction = 5;
@@ -5748,7 +5687,8 @@ void ccMenuCtrl::ChatMenu1()
                     chatAction = 4;
                     break;
                 }
-            } else {
+            }
+            else {
                 switch (ml->select) {
                 case 0:
                     chatAction = 5;
@@ -5763,14 +5703,16 @@ void ccMenuCtrl::ChatMenu1()
             }
 
             chatSkill = -1;
-            int y; y = 0;
+            int y;
+            y = 0;
             switch (chatAction) {
             case 11:
                 menuList[73].select = 0;
                 menuList[73].dy = 0;
                 ChangeMenu(73);
                 break;
-            case 16: { ccChar* cmnd;
+            case 16: {
+                ccChar* cmnd;
                 str[0] = 0;
                 for (i = 1; i < 3; i++) {
                     cmnd = ccPartyManager.GetMemberChar(i);
@@ -5788,7 +5730,9 @@ void ccMenuCtrl::ChatMenu1()
                 OpenChat(plw.pw, str);
                 CloseMenu();
                 break;
-            } case 3: { ccChar* cmnd;
+            }
+            case 3: {
+                ccChar* cmnd;
                 str[0] = 0;
                 for (i = 1; i < 3; i++) {
                     cmnd = ccPartyManager.GetMemberChar(i);
@@ -5806,7 +5750,9 @@ void ccMenuCtrl::ChatMenu1()
                 OpenChat(plw.pw, str);
                 CloseMenu();
                 break;
-            } case 4: { ccChar* cmnd;
+            }
+            case 4: {
+                ccChar* cmnd;
                 str[0] = 0;
                 for (i = 1; i < 3; i++) {
                     cmnd = ccPartyManager.GetMemberChar(i);
@@ -5824,12 +5770,14 @@ void ccMenuCtrl::ChatMenu1()
                 OpenChat(plw.pw, str);
                 CloseMenu();
                 break;
-            } case 5:
+            }
+            case 5:
                 menuList[72].select = 0;
                 menuList[72].dy = 0;
                 ChangeMenu(72);
                 break;
-            case 20: { ccChar* cmnd;
+            case 20: {
+                ccChar* cmnd;
                 for (i = 1; i < 3; i++) {
                     cmnd = ccPartyManager.GetMemberChar(i);
                     if (cmnd) {
@@ -5850,7 +5798,8 @@ void ccMenuCtrl::ChatMenu1()
         i = 0;
         if (game->GetArea() == 0) {
             i = 17;
-        } else if (game->inBattle) {
+        }
+        else if (game->inBattle) {
             i += ml->select + 10;
             switch (ml->select) {
             case 0:
@@ -5872,7 +5821,8 @@ void ccMenuCtrl::ChatMenu1()
                 i = 11;
                 break;
             }
-        } else {
+        }
+        else {
             switch (ml->select) {
             case 0:
                 i = 13;
@@ -5883,8 +5833,10 @@ void ccMenuCtrl::ChatMenu1()
             case 2:
                 i = 18;
                 break;
-            } }
-        char* strc; ccMsgData m;
+            }
+        }
+        char* strc;
+        ccMsgData m;
         strc = chatMenuHelp[i];
 
         m.emode = 0x100;
@@ -5898,7 +5850,8 @@ void ccMenuCtrl::ChatMenu1()
         if (menuStatus == 0) {
             if (waitCount == 0) {
                 ccMsg->OpenInfo(ccKanjiStrSeparate(deadInfo, 0), 0, 0, 0, -1, -1);
-            } else {
+            }
+            else {
                 OpenInfo2(ccKanjiStrSeparate(chatMenuWarn[waitCount], 0), ccKanjiStrSeparate(chatMenuWarn[waitCount], 1));
             }
             proccess++;
@@ -5919,12 +5872,17 @@ void ccMenuCtrl::ChatMenu1()
     }
 }
 
-#line 6100
 // Picks the skill a member is ordered to use
 void ccMenuCtrl::ChatMenu2()
-{ ccMenuList* ml; short sl[20]; int i; int y; ccChar* cmnd; short* sl0; int x;
+{
+    ccMenuList* ml;
+    short sl[20];
+    int i;
+    int y;
+    ccChar* cmnd;
+    short* sl0;
+    int x;
     ml = &menuList[menu];
-
 
     y = 0;
     cmnd = 0;
@@ -5954,14 +5912,19 @@ void ccMenuCtrl::ChatMenu2()
         if (y <= 0) {
             OpenInfo1(chatMenuWarn[0]);
             proccess = 11;
-            break; }
+            break;
+        }
         exceptionDisp = 1;
         ml->pageNum = 5;
         menuStatus = 1;
         bgStatus = 1;
 
-        if (ml->page >= ml->pageNum) ml->page = ml->pageNum - 1;
-        if (ml->page < 0) ml->page = 0;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
         SetSkillList(cmnd->base->id, ml->page, sl, 1);
         proccess++;
 
@@ -5975,23 +5938,28 @@ void ccMenuCtrl::ChatMenu2()
         }
 
         SetSkillList(cmnd->base->id, ml->page, sl, 1);
-        { int i;
+        {
+            int i;
             i = OkCancelPush();
             if (i == saveData->assignPADcancel) {
                 BackMenu();
-                break; }
+                break;
+            }
             if (i == saveData->assignPADok) {
                 if (sl[ml->select] >= 0) {
                     if (ccGetSkillParam(sl[ml->select])->cost > cmnd->GetSP()) {
                         menuStatus = 3;
                         waitCount = 1;
                         proccess = 10;
-                    } else {
+                    }
+                    else {
                         chatSkill = sl[ml->select];
                         ChangeMenu(73);
                         break;
                     }
-                } } }
+                }
+            }
+        }
         ccMsgData m;
         ccSkillParam* skp;
         m.emode = 0x100;
@@ -6001,7 +5969,8 @@ void ccMenuCtrl::ChatMenu2()
             m.str[1] = ccKanjiStrSeparate(skp->str, 0);
             m.str[2] = ccKanjiStrSeparate(skp->str, 1);
             m.str[3] = ccKanjiStrSeparate(skp->str, 2);
-        } else {
+        }
+        else {
             m.str[0] = 0;
             m.str[1] = 0;
             m.str[2] = 0;
@@ -6031,7 +6000,6 @@ void ccMenuCtrl::ChatMenu2()
         break;
     }
 }
-#line 6272
 
 // Picks the order's target; area skills fill subTarget
 void ccMenuCtrl::ChatMenu3()
@@ -6074,11 +6042,13 @@ void ccMenuCtrl::ChatMenu3()
 
     if (chatSkill >= 0 && (ccGetSkillParam(chatSkill)->targetType & 3)) {
         for (i = 0; i < 3; i++) {
-            ccChar* c = ccPartyManager.memberChar[i]; if (c) {
+            ccChar* c = ccPartyManager.memberChar[i];
+            if (c) {
                 // Skill 180 revives: it lists only the dead
                 con = c->GetCondition();
                 if (chatSkill == 180) {
-                    if (con->dead == 0 || con->dead == 5) { continue;
+                    if (con->dead == 0 || con->dead == 5) {
+                        continue;
                     }
                 }
                 else if (con->dead != 0) {
@@ -6146,13 +6116,15 @@ void ccMenuCtrl::ChatMenu3()
 
         menuKanji->Extract(str);
         SelectScr(0, 0, 0);
-        cmndt = clist[ml->select]; ccChangeCmndTarget(cmndt);
+        cmndt = clist[ml->select];
+        ccChangeCmndTarget(cmndt);
         spm = ccGetSkillParam(chatSkill);
         if (spm->type & 0x6000) {
             sceVu0CopyVector(pos0, cmndTarget->posP);
             if (cmndTarget->base->type & 6) {
                 cmndc = cmndPcRoot;
-            } else if (cmndTarget->base->type & 0xE0) {
+            }
+            else if (cmndTarget->base->type & 0xE0) {
                 cmndc = cmndEneRoot;
             }
             else {
@@ -6182,7 +6154,8 @@ void ccMenuCtrl::ChatMenu3()
             ccChangeCmndTarget(0);
             bgStatus = 1;
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             str[0] = 0;
             if (cmnd) {
                 ((ccSpcChar*)cmnd)->RequestChatCmd(chatAction, clist[ml->select], chatSkill);
@@ -6278,10 +6251,12 @@ void ccMenuCtrl::SkillMenu()
         }
 
         bgStatus = 1;
-        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
         }
 
-        if (ml->page < 0) { ml->page = 0;
+        if (ml->page < 0) {
+            ml->page = 0;
         }
 
         SetSkillList(0, ml->page, sl, 1);
@@ -6326,7 +6301,8 @@ void ccMenuCtrl::SkillMenu()
                     break;
                 }
 
-                if ((sl[ml->select] == 2 || sl[ml->select] == 3 || sl[ml->select] == 4 || sl[ml->select] == 5) && (!eventMng->CheckOperate(17, 0) || saveData->eventStatus[40])) {
+                if ((sl[ml->select] == 2 || sl[ml->select] == 3 || sl[ml->select] == 4 || sl[ml->select] == 5)
+                    && (!eventMng->CheckOperate(17, 0) || saveData->eventStatus[40])) {
                     menuStatus = 3;
                     drainStatus = 3;
                     if (volumeNum >= 4) {
@@ -6436,7 +6412,6 @@ void ccMenuCtrl::SkillMenuDisp()
     char str[177];
     int my;
 
-    n0 = 0; // UNUSED: for DWARF
     menuWindow->SetType(1);
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
@@ -6455,7 +6430,6 @@ void ccMenuCtrl::SkillMenuDisp()
     menuKanji->SetAlpha(kanjiAlpha);
     settingKanji[0]->SetAlpha(kanjiAlpha);
     font->SetAlpha(kanjiAlpha);
-#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
     if (ml->y < ml->my) {
@@ -6559,12 +6533,19 @@ void ccMenuCtrl::SkillMenuDisp()
     }
 }
 
-#line 6748
 // Sprite Ocarina (13, 1) leaves the dungeon after a confirmation
 void ccMenuCtrl::ItemMenu()
-{ ccMenuList* ml; ccItemList itlist[40]; int x; ccItemList* il; int i; int useful; int in; ccMsgData m; char* strT;
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    int x;
+    ccItemList* il;
+    int i;
+    int useful;
+    int in;
+    ccMsgData m;
+    char* strT;
     ml = &menuList[menu];
-
 
     switch (proccess) {
     case 0:
@@ -6574,8 +6555,12 @@ void ccMenuCtrl::ItemMenu()
         bgStatus = 1;
         ml->pageNum = 5;
 
-        if (ml->page >= ml->pageNum) ml->page = ml->pageNum - 1;
-        if (ml->page < 0) ml->page = 0;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
         SetItemList(0, ml->page, itlist, 1);
         proccess++;
         break;
@@ -6590,7 +6575,6 @@ void ccMenuCtrl::ItemMenu()
         il = &itlist[ml->select];
 
         if (ccSys->pad[0].push & 0x10) {
-
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
@@ -6601,12 +6585,12 @@ void ccMenuCtrl::ItemMenu()
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             BackMenu();
-            break; }
+            break;
+        }
         if (i == saveData->assignPADok) {
             useful = ccCheckItemUseful(il->category, il->id);
 
             if (il->category >= 0) {
-
                 if (!useful) {
                     menuStatus = 3;
                     waitCount = 0;
@@ -6615,17 +6599,14 @@ void ccMenuCtrl::ItemMenu()
                 }
 
                 if (game->area == 0 && il->category != 12 && (il->category != 15 || !useful)) {
-
                     menuStatus = 3;
                     waitCount = 1;
                     proccess++;
-
                 }
                 else if (useful == 2) {
                     menuStatus = 3;
 
                     if (il->category == 13 && il->id == 1) {
-
                         if (game->area != 2) {
                             waitCount = 3;
                             proccess++;
@@ -6662,7 +6643,8 @@ void ccMenuCtrl::ItemMenu()
                     if (il->category != 13 || il->id != 1) {
                         CloseMenu();
                     }
-                    break; }
+                    break;
+                }
                 else if (useful == 1) {
                     ChangeMenu(65);
                     break;
@@ -6670,23 +6652,18 @@ void ccMenuCtrl::ItemMenu()
             }
         }
 
-
-
         m.emode = 0x100;
         SetItemHelp(&m, il->category, il->id);
         ccMsg->DispMsg(&m, 0);
         break;
     case 2:
 
-
         if (!menuStatus) {
-
-
-
             strT = ccKanjiStrSeparate(itemMenuHelp[waitCount], 1);
             if (strT[0] == 0) {
                 ccMsg->OpenInfo(ccKanjiStrSeparate(itemMenuHelp[waitCount], 0), 0, 0, 0, -1, -1);
-            } else {
+            }
+            else {
                 ccMsg->OpenInfo(ccKanjiStrSeparate(itemMenuHelp[waitCount], 0), strT, 0, 0, -1, -1);
             }
 
@@ -6708,8 +6685,6 @@ void ccMenuCtrl::ItemMenu()
         }
         break;
     case 10:
-
-
 
         if (!menuStatus) {
             ccMsg->OpenInfo(ccKanjiStrSeparate(itemMenuHelp[9], 0), 0, 0, 0, -1, -1);
@@ -6738,14 +6713,16 @@ void ccMenuCtrl::ItemMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess += 2;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             if (ml->select == 1) {
                 menuStatus = 3;
                 proccess += 2;
-            } else {
+            }
+            else {
                 menuStatus = 3;
                 proccess++;
             }
@@ -6775,7 +6752,6 @@ void ccMenuCtrl::ItemMenu()
         break;
     }
 }
-#line 7023
 
 static inline int ItemCode(int category, int id)
 {
@@ -6796,7 +6772,8 @@ void ccMenuCtrl::ItemMenuDisp()
 
         y = 0;
         for (i = 0; i < 3; i++) {
-            cmnd = ccPartyManager.GetMemberChar(i); if (cmnd) {
+            cmnd = ccPartyManager.GetMemberChar(i);
+            if (cmnd) {
                 if (y == temp[0]) {
                     break;
                 }
@@ -6830,7 +6807,7 @@ void ccMenuCtrl::ItemMenuDisp()
 
         font->SetPos(87, 56);
         font->MakeNum(0, 2, in);
-        font->MakePacketStr((char*)(char*)D_00720F48, 0);
+        font->MakePacketStr((char*)menuSlashStr, 0);
         font->MakeNum(0, 2, 40);
         if (cmnd == plw.pw) {
             int ins;
@@ -6846,7 +6823,7 @@ void ccMenuCtrl::ItemMenuDisp()
 
             font->SetPos(159, 56);
             font->MakeNum(0, 2, ins);
-            font->MakePacketStr((char*)(char*)D_00720F48, 0);
+            font->MakePacketStr((char*)menuSlashStr, 0);
             font->MakeNum(0, 2, 99);
         }
     }
@@ -6860,7 +6837,6 @@ void ccMenuCtrl::ItemMenuDisp()
     char str[177];
     int my;
 
-    n0 = 0; // UNUSED: for DWARF
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
         menuKanji->SetColor(7);
@@ -6884,7 +6860,6 @@ void ccMenuCtrl::ItemMenuDisp()
     menuWindow->SetType(1);
     itemIcon->SetTexPos(0, 288, 9);
     itemIcon->SetSize(14, 16);
-#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
     if (ml->y < ml->my) {
@@ -6937,7 +6912,8 @@ void ccMenuCtrl::ItemMenuDisp()
                     useful = ccCheckItemUseful(il->category, il->id);
                     if (!useful) {
                         rh |= 1;
-                    } else if (game->area == 0 && il->category != 12 && (il->category != 15 || !useful)) {
+                    }
+                    else if (game->area == 0 && il->category != 12 && (il->category != 15 || !useful)) {
                         rh |= 1;
                     }
                     else if (useful == 2) {
@@ -6945,9 +6921,11 @@ void ccMenuCtrl::ItemMenuDisp()
                         if (il->category == 13 && il->id == 1) {
                             if (game->area != 2) {
                                 rh |= 1;
-                            } else if (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9) {
+                            }
+                            else if (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9) {
                                 rh |= 1;
-                            } else if (game->inBattle) {
+                            }
+                            else if (game->inBattle) {
                                 rh |= 1;
                             }
 
@@ -6955,7 +6933,8 @@ void ccMenuCtrl::ItemMenuDisp()
                                 rh |= 1;
                             }
                         }
-                    } else if (useful == 1) {
+                    }
+                    else if (useful == 1) {
                         rh |= 1;
                         if (il->category == 13 && il->id == 0) {
                             // Needs a target in view and in range
@@ -6971,7 +6950,8 @@ void ccMenuCtrl::ItemMenuDisp()
                                     }
                                 }
                             }
-                        } else if (il->category == 10 && il->id >= 18) {
+                        }
+                        else if (il->category == 10 && il->id >= 18) {
                             rh &= ~1;
                         }
                         else {
@@ -6998,7 +6978,8 @@ void ccMenuCtrl::ItemMenuDisp()
                     settingKanji[ski]->SetAlpha(kanjiAlpha);
                     itemIcon->SetAlpha(kanjiAlpha);
                     font->SetAlpha(kanjiAlpha);
-                } else if (menu == 55 || menu == 54) {
+                }
+                else if (menu == 55 || menu == 54) {
                     if (reverseHead & (1 << (i - ml->dy))) {
                         if (exceptionDisp == 1) {
                             settingKanji[ski]->SetColor(0);
@@ -7087,17 +7068,20 @@ void ccMenuCtrl::ImportantItemMenu()
         bgStatus = 1;
         if (!saveData->plcol) {
             ml->pageNum = 2;
-        } else if (saveData->parodyFlag) {
+        }
+        else if (saveData->parodyFlag) {
             ml->pageNum = 3;
         }
         else {
             ml->pageNum = 4;
         }
 
-        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
         }
 
-        if (ml->page < 0) { ml->page = 0;
+        if (ml->page < 0) {
+            ml->page = 0;
         }
 
         SetImportantItemList(ml->page, itlist, 1);
@@ -7136,7 +7120,7 @@ void ccMenuCtrl::ImportantItemMenu()
                 else if (useful == 2) {
                     menuStatus = 3;
                     if (il->category == 15 && il->id == 49) {
-                        // Mutation: fields 66, 67 and 91 refuse the flute too
+                        // Fields 66, 67 and 91 refuse the flute too
                         int field = game->field;
 
                         if (game->area == 1 && (field == 13 || field == 66 || field == 67 || field == 91)) {
@@ -7199,8 +7183,9 @@ void ccMenuCtrl::ImportantItemMenu()
             UseItemSelf(in);
             if (il->category == 15 && il->id == 49) {
                 CloseMenu();
-                break; } if (il->category == 15 && il->id >= 273 && il->id < 281) {
-#pragma stale_hascall(0, 0, 0, 0, 1, 0, 1)
+                break;
+            }
+            if (il->category == 15 && il->id >= 273 && il->id < 281) {
                 plw.pw->pauseSW = 1;
                 fn = menuFade->EntryFade(1, 0x80000000, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
                 ccMsg->CloseInstant();
@@ -7236,7 +7221,7 @@ void ccMenuCtrl::ImportantItemMenu()
             int pn;
             int n;
 
-            // Mutation: list the grunties that can be called and let the player pick one
+            // List the grunties that can be called and let the player pick one
             n = 0;
             str[0] = 0;
             for (kind = 0; kind < 3; kind++) {
@@ -7397,12 +7382,10 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     int rh;
     int useful;
 
-    n0 = 0; // UNUSED: for DWARF
     ml = &menuList[menu];
     menuWindow->SetAlpha(alpha);
     menuWindow->SetType(1);
 
-#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
     if (ml->y < ml->my) {
@@ -7449,7 +7432,8 @@ void ccMenuCtrl::ImportantItemMenuDisp()
                 useful = ccCheckItemUseful(il->category, il->id);
                 if (!useful) {
                     rh |= 1;
-                } else if (game->area == 0 && il->category != 12 && (il->category != 15 || !useful)) {
+                }
+                else if (game->area == 0 && il->category != 12 && (il->category != 15 || !useful)) {
                     rh |= 1;
                 }
                 else if (useful == 2) {
@@ -7459,9 +7443,11 @@ void ccMenuCtrl::ImportantItemMenuDisp()
                     if (il->category == 15 && il->id == 49) {
                         if (game->inBattle) {
                             rh |= 1;
-                        } else if (game->area != 1) {
+                        }
+                        else if (game->area != 1) {
                             rh |= 1;
-                        } else if (game->area == 1 && (game->field == 13 || game->field == 66 || game->field == 67 || game->field == 91)) {
+                        }
+                        else if (game->area == 1 && (game->field == 13 || game->field == 66 || game->field == 67 || game->field == 91)) {
                             rh |= 1;
                         }
                     }
@@ -7511,13 +7497,18 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     }
 }
 
-#line 7617
 void ccMenuCtrl::ThrowItemMenu()
-{ ccMenuList* ml; ccItemList itlist[40]; ccMsgData m; ccItemList* il; int x; int i; int mn; char str[41]; char strN[33];
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    ccMsgData m;
+    ccItemList* il;
+    int x;
+    int i;
+    int mn;
+    char str[41];
+    char strN[33];
     ml = &menuList[menu];
-
-
-
 
     switch (proccess) {
     case 0:
@@ -7527,8 +7518,12 @@ void ccMenuCtrl::ThrowItemMenu()
         bgStatus = 1;
         ml->pageNum = 5;
 
-        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
-        } if (ml->page < 0) { ml->page = 0; }
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
         SetItemList(0, ml->page, itlist, 1);
         proccess++;
         break;
@@ -7543,7 +7538,6 @@ void ccMenuCtrl::ThrowItemMenu()
         il = &itlist[ml->select];
 
         if (ccSys->pad[0].push & 0x10) {
-
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
@@ -7556,7 +7550,8 @@ void ccMenuCtrl::ThrowItemMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             BackMenu();
-            break; }
+            break;
+        }
         if (i == saveData->assignPADok) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -7573,7 +7568,6 @@ void ccMenuCtrl::ThrowItemMenu()
         break;
     case 2:
 
-
         SetItemList(0, ml->page, itlist, 0);
         il = &itlist[ml->select];
         mn = il->num;
@@ -7581,34 +7575,41 @@ void ccMenuCtrl::ThrowItemMenu()
             waitCount++;
             if (waitCount > mn) {
                 waitCount = mn;
-            } else {
+            }
+            else {
                 ccSeOn(17);
             }
-        } else if (ccSys->pad[0].repeat & 0x4000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
             waitCount--;
             if (waitCount <= 0) {
                 waitCount = 1;
-            } else {
+            }
+            else {
                 ccSeOn(17);
             }
-        } else if (ccSys->pad[0].repeat & 0x8000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x8000) {
             if (waitCount < mn) {
                 waitCount += 10;
                 ccSeOn(17);
                 if (waitCount > mn) {
                     waitCount = mn;
                 }
-            } else {
+            }
+            else {
                 waitCount = mn;
             }
-        } else if (ccSys->pad[0].repeat & 0x2000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
             if (waitCount > 1) {
                 waitCount -= 10;
                 ccSeOn(17);
                 if (waitCount <= 0) {
                     waitCount = 1;
                 }
-            } else {
+            }
+            else {
                 waitCount = 1;
             }
         }
@@ -7619,7 +7620,8 @@ void ccMenuCtrl::ThrowItemMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess = 1;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuStatus = 3;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -7635,20 +7637,9 @@ void ccMenuCtrl::ThrowItemMenu()
         break;
     case 3:
 
-
         if (!menuStatus) {
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
-
-
-
-
-
-
-
-
-
-
 
             str[0] = 0;
             strcat(str, ccKanjiStrSeparate(itemMenuHelp[7], 0));
@@ -7684,14 +7675,16 @@ void ccMenuCtrl::ThrowItemMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             if (ml->select == 1) {
                 menuStatus = 3;
                 proccess++;
-            } else {
+            }
+            else {
                 SetItemList(0, ml->page, itlist, 0);
                 il = &itlist[ml->index];
                 saveData->DelItem(0, il->category, il->id, waitCount);
@@ -7717,13 +7710,14 @@ void ccMenuCtrl::ThrowItemMenu()
     }
 }
 
-#line 7824
 void ccMenuCtrl::ThrowItemMenuDisp()
-{ ccMenuList* ml; int x; int y;
+{
+    ccMenuList* ml;
+    int x;
+    int y;
     ml = &menuList[menu];
 
     ItemMenuDisp();
-
 
     if (exceptionDisp == 2) {
         x = ml->x * 14 + 87;
@@ -7746,7 +7740,6 @@ void ccMenuCtrl::ThrowItemMenuDisp()
         font->MakeNum(0, 2, waitCount);
     }
 }
-#line 7935
 
 static inline float& WidthOf(ccCharBaseParam* base)
 {
@@ -7852,7 +7845,8 @@ void ccMenuCtrl::TargetMenu()
             tr = spm->triggerRange;
             if (tt & 3) {
                 for (i = 0; i < 3; i++) {
-                    cmnd = ccPartyManager.memberChar[i]; if (cmnd) {
+                    cmnd = ccPartyManager.memberChar[i];
+                    if (cmnd) {
                         if (sid == 180) {
                             if (cmnd->condition.dead == 0 || cmnd->condition.dead == 5) {
                                 continue;
@@ -7880,7 +7874,8 @@ void ccMenuCtrl::TargetMenu()
 
                 if (cmnd->cmndDist <= tr + cmnd->base->width && (tt & cmnd->base->type) && !(cmnd->base->type & 3) && cmnd->condition.dead == 0) {
                     sceVu0CopyVector(pos, cmnd->pos);
-                    i = ccCheckCameraDeg(pos, 0x1400); if (i) {
+                    i = ccCheckCameraDeg(pos, 0x1400);
+                    if (i) {
                         if ((sid == 2 || sid == 3 || sid == 4 || sid == 5)) {
                             if (cmnd->base->type & 0x60) {
                                 ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
@@ -7952,7 +7947,8 @@ void ccMenuCtrl::TargetMenu()
                 sceVu0CopyVector(pos0, cmndt->posP);
                 if (cmndTarget->base->type & 6) {
                     cmnd = cmndPcRoot;
-                } else if (cmndTarget->base->type & 0xE0) {
+                }
+                else if (cmndTarget->base->type & 0xE0) {
                     cmnd = cmndEneRoot;
                 }
                 else {
@@ -8033,7 +8029,9 @@ void ccMenuCtrl::TargetMenu()
                 ccChangeCmndTarget(0);
                 drainStatus = 3;
                 BackMenu();
-                goto targetReturn; } else if (i == saveData->assignPADok) {
+                goto targetReturn;
+            }
+            else if (i == saveData->assignPADok) {
                 drainStatus = 3;
             }
             else {
@@ -8058,7 +8056,8 @@ void ccMenuCtrl::TargetMenu()
 
                 ccMenu->plAttack = 0;
                 sp = plw.pw->SP - spm->cost;
-                if (sp < 0) { sp = 0;
+                if (sp < 0) {
+                    sp = 0;
                 }
 
                 plw.pw->SP = sp;
@@ -8215,19 +8214,26 @@ void ccMenuCtrl::DataDrainMenu()
                 r = CharBaseIdNoCSE(cmndTarget);
                 if (r == 0) {
                     sn = 18;
-                } else if (r == 1) {
+                }
+                else if (r == 1) {
                     sn = 37;
-                } else if (r == 2) {
+                }
+                else if (r == 2) {
                     sn = 44;
-                } else if (r == 3) {
+                }
+                else if (r == 3) {
                     sn = 67;
-                } else if (r == 4) {
+                }
+                else if (r == 4) {
                     sn = 69;
-                } else if (r == 5) {
+                }
+                else if (r == 5) {
                     sn = 96;
-                } else if (r == 6) {
+                }
+                else if (r == 6) {
                     sn = 100;
-                } else if (r == 7) {
+                }
+                else if (r == 7) {
                     sn = 106;
                 }
                 else {
@@ -8266,7 +8272,8 @@ void ccMenuCtrl::DataDrainMenu()
                 if (sn == 0) {
                     if (fn == 229) {
                         tsmEne->param[1] = 3;
-                    } else if (fn == 30) {
+                    }
+                    else if (fn == 30) {
                         tsmEne->param[1] = 1;
                     }
                 }
@@ -8322,13 +8329,15 @@ void ccMenuCtrl::DataDrainMenu()
             drainItemCnt++;
             if (fn >= 96) {
                 drainItem[0] = ed->item[2];
-            } else if (fn >= 50) {
+            }
+            else if (fn >= 50) {
                 drainItem[0] = ed->item[1];
             }
             else {
                 drainItem[0] = ed->item[0];
             }
-        } else if (cmndTarget->base->type & 0x80) {
+        }
+        else if (cmndTarget->base->type & 0x80) {
             ccBossParamData* ed;
 
             ed = ccGetBossParam(CharBaseIdNoCSE(cmndTarget));
@@ -8381,13 +8390,15 @@ void ccMenuCtrl::DataDrainMenu()
                             drainItemCnt++;
                             if (fn >= 96) {
                                 drainItem[sn + 1] = ed->item[0];
-                            } else if (fn >= 50) {
+                            }
+                            else if (fn >= 50) {
                                 drainItem[sn + 1] = ed->item[1];
                             }
                             else {
                                 drainItem[sn + 1] = ed->item[2];
                             }
-                        } else if (cmnd->base->type & 0x80) {
+                        }
+                        else if (cmnd->base->type & 0x80) {
                             ccBossParamData* ed;
 
                             ed = ccGetBossParam(cmnd->base->id);
@@ -8446,7 +8457,8 @@ void ccMenuCtrl::DataDrainMenu()
             ccSleepAllThread();
             StillOn();
             proccess++;
-        } else if (waitCount % 8 == 0) {
+        }
+        else if (waitCount % 8 == 0) {
             int r;
 
             r = rand() % 4 + 3;
@@ -8932,7 +8944,9 @@ void ccMenuCtrl::DataDrainMenu()
             ccSleepAllThread();
             StillOn();
             proccess++;
-            break; } if (waitCount == 30) {
+            break;
+        }
+        if (waitCount == 30) {
             menuNoiz->SetNoiz(3, 3, 3);
             if (ml->page) {
                 sceVu0FVECTOR pos;
@@ -8941,7 +8955,8 @@ void ccMenuCtrl::DataDrainMenu()
                 sceVu0CopyVector(pos, plw.pw->pos);
                 ccEntryFlyFontNewLevelDown(23, pos, plw.pw);
             }
-        } else if (waitCount == 10 || waitCount == 18 || waitCount == 45) {
+        }
+        else if (waitCount == 10 || waitCount == 18 || waitCount == 45) {
             int r;
 
             r = rand() % 5 + 5;
@@ -8977,55 +8992,65 @@ void ccMenuCtrl::DataDrainMenu()
                 saveData->drainEvolution++;
                 dn = 1;
             }
-        } else if (dc >= 20 && de == 1) {
+        }
+        else if (dc >= 20 && de == 1) {
             if (!saveData->parodyFlag) {
                 saveData->AddItem(0, 15, 274, 1);
                 saveData->drainEvolution++;
                 dn = 2;
             }
-        } else if (dc >= 30 && de == 2) {
+        }
+        else if (dc >= 30 && de == 2) {
             if (!saveData->parodyFlag) {
                 saveData->AddItem(0, 15, 275, 1);
                 saveData->drainEvolution++;
                 dn = 3;
             }
-        } else if (dc >= 40 && de == 3) {
+        }
+        else if (dc >= 40 && de == 3) {
             if (!saveData->parodyFlag) {
                 saveData->AddItem(0, 15, 276, 1);
                 saveData->drainEvolution++;
                 dn = 4;
             }
-        } else if (dc >= 50 && de == 4) {
+        }
+        else if (dc >= 50 && de == 4) {
             if (!saveData->parodyFlag) {
                 saveData->AddItem(0, 15, 277, 1);
                 saveData->drainEvolution++;
                 dn = 5;
             }
-        } else if (dc >= 60 && de == 5) {
+        }
+        else if (dc >= 60 && de == 5) {
             if (!saveData->parodyFlag) {
                 saveData->AddItem(0, 15, 278, 1);
                 saveData->drainEvolution++;
                 dn = 6;
             }
-        } else if (dc >= 70 && de == 6) {
+        }
+        else if (dc >= 70 && de == 6) {
             if (!saveData->parodyFlag) {
                 saveData->AddItem(0, 15, 279, 1);
                 saveData->drainEvolution++;
                 dn = 7;
             }
-        } else if (dc >= 80 && de == 7) {
+        }
+        else if (dc >= 80 && de == 7) {
             if (!saveData->parodyFlag) {
                 saveData->AddItem(0, 15, 280, 1);
                 saveData->drainEvolution++;
                 dn = 8;
             }
-        } else if (dc >= 80 && de == 8 && volumeNum >= 2) {
+        }
+        else if (dc >= 80 && de == 8 && volumeNum >= 2) {
             saveData->drainEvolution++;
             dn = 9;
-        } else if (dc >= 160 && de == 9 && volumeNum >= 3) {
+        }
+        else if (dc >= 160 && de == 9 && volumeNum >= 3) {
             saveData->drainEvolution++;
             dn = 10;
-        } else if (dc >= 240 && de == 10 && volumeNum >= 4) {
+        }
+        else if (dc >= 240 && de == 10 && volumeNum >= 4) {
             saveData->drainEvolution++;
             dn = 11;
         }
@@ -9066,22 +9091,30 @@ void ccMenuCtrl::DataDrainMenu()
     }
 }
 
-#line 9240
 void ccMenuCtrl::DataDrainSubMenu()
 {
     if (drainItemCnt) {
         drainItemCnt--;
         itemNum = drainItem[drainItemCnt];
         ChangeMenu(29);
-    } else {
+    }
+    else {
         CloseMenu();
     }
 }
 
-#line 9255
 // streamFlag bits 0..2 add the party actors
 void ccMenuCtrl::StreamMenu()
-{ int fn; int sfcol; int sfcnt; int bgcol; ccTscb* tsmStrm; ccStream* ccs; ccTscb* tsmTarget; ccEvMsgData* msg; int frame;
+{
+    int fn;
+    int sfcol;
+    int sfcnt;
+    int bgcol;
+    ccTscb* tsmStrm;
+    ccStream* ccs;
+    ccTscb* tsmTarget;
+    ccEvMsgData* msg;
+    int frame;
     fn = -1;
     if (!(streamFlag & 0x100)) {
         sfcol = 0x80000000;
@@ -9101,7 +9134,7 @@ void ccMenuCtrl::StreamMenu()
     }
     bgcol = ccSys->bgColor;
     ccSys->SetClearColor(0);
-    // Mutation: 0x200 keeps the menu layer drawn while the stream starts
+    // 0x200 keeps the menu layer drawn while the stream starts
     if (streamFlag & 0x200) {
         Disp();
         ccBreathThread(1);
@@ -9149,7 +9182,7 @@ void ccMenuCtrl::StreamMenu()
         tsmTarget->param[2] = (spointer)ccs;
         tsmTarget->param[3] = streamNum;
     }
-    // Mutation: subtitles from the stream's demo message track
+    // Subtitles from the stream's demo message track
     if (saveData->parodyFlag) {
         msg = evStrMsgTblp[streamNum];
     }
@@ -9191,7 +9224,8 @@ void ccMenuCtrl::StreamMenu()
             n = ccGetStreamDemoMsg();
             if (n == -1) {
                 ccMsg->Close();
-            } else if (n != -2) {
+            }
+            else if (n != -2) {
                 em = &msg[n];
                 m.emode = 0x200;
                 m.str[0] = 0;
@@ -9212,9 +9246,14 @@ void ccMenuCtrl::StreamMenu()
     ccDeleteThread(tsmStrm);
     ccSys->SetClearColor(bgcol & 0xFFFFFF);
     ccWakeAllThread();
-    menu = menuNext = -1; menuStatus = 3; bgStatus = 3; panelStatus = 1; panelAlpha = -24; cmndTargetFix = 0; firstTime = 0;
+    menu = menuNext = -1;
+    menuStatus = 3;
+    bgStatus = 3;
+    panelStatus = 1;
+    panelAlpha = -24;
+    cmndTargetFix = 0;
+    firstTime = 0;
 }
-#line 9327
 
 // L1/R1 switch the member
 void ccMenuCtrl::StatusMenu()
@@ -9231,7 +9270,8 @@ void ccMenuCtrl::StatusMenu()
     cmnd = 0;
     y = 0;
     for (i = 0; i < 3; i++) {
-        cmnd = ccPartyManager.GetMemberChar(i); if (cmnd) {
+        cmnd = ccPartyManager.GetMemberChar(i);
+        if (cmnd) {
             if (y == ml->page) {
                 break;
             }
@@ -9259,7 +9299,8 @@ void ccMenuCtrl::StatusMenu()
                 ml->page--;
                 cf++;
                 ccSeOn(17);
-            } else if (ccSys->pad[0].repeat & 8) {
+            }
+            else if (ccSys->pad[0].repeat & 8) {
                 ml->page++;
                 cf++;
                 ccSeOn(17);
@@ -9267,13 +9308,15 @@ void ccMenuCtrl::StatusMenu()
 
             if (ml->page < 0) {
                 ml->page = pn - 1;
-            } else if (ml->page >= pn) {
+            }
+            else if (ml->page >= pn) {
                 ml->page = 0;
             }
 
             y = 0;
             for (i = 0; i < 3; i++) {
-                cmnd = ccPartyManager.GetMemberChar(i); if (cmnd) {
+                cmnd = ccPartyManager.GetMemberChar(i);
+                if (cmnd) {
                     if (y == ml->page) {
                         break;
                     }
@@ -9295,7 +9338,8 @@ void ccMenuCtrl::StatusMenu()
                 }
 
                 cf++;
-            } else if (ccSys->pad[0].repeat & 0x1000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
                 ml->sy--;
                 if (ml->sy < 0) {
                     ml->sy = 0;
@@ -9304,7 +9348,8 @@ void ccMenuCtrl::StatusMenu()
                     ccSeOn(17);
                     cf++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x4000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
                 ccSeOn(17);
                 ml->sy++;
                 if (ml->sy > 4) {
@@ -9313,7 +9358,8 @@ void ccMenuCtrl::StatusMenu()
 
                 cf++;
             }
-        } else if (ml->sx > 0 && ml->sy < 8) {
+        }
+        else if (ml->sx > 0 && ml->sy < 8) {
             if (ccSys->pad[0].repeat & 0x2000) {
                 ml->sx++;
                 if (ml->sx > 2) {
@@ -9323,7 +9369,8 @@ void ccMenuCtrl::StatusMenu()
                     ccSeOn(17);
                     cf++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x8000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x8000) {
                 ml->sx--;
                 ccSeOn(17);
                 if (ml->sx <= 0) {
@@ -9332,7 +9379,8 @@ void ccMenuCtrl::StatusMenu()
                 }
 
                 cf++;
-            } else if (ccSys->pad[0].repeat & 0x1000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
                 ml->sy--;
                 if (ml->sy < 0) {
                     ml->sy = 0;
@@ -9341,12 +9389,14 @@ void ccMenuCtrl::StatusMenu()
                     ccSeOn(17);
                     cf++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x4000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
                 ccSeOn(17);
                 ml->sy++;
                 cf++;
             }
-        } else if (ml->sx > 0 && ml->sy < 11) {
+        }
+        else if (ml->sx > 0 && ml->sy < 11) {
             if (ccSys->pad[0].repeat & 0x2000) {
                 ml->sx++;
                 if (ml->sx > 2) {
@@ -9356,7 +9406,8 @@ void ccMenuCtrl::StatusMenu()
                     ccSeOn(17);
                     cf++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x8000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x8000) {
                 ccSeOn(17);
                 ml->sx--;
                 if (ml->sx <= 0) {
@@ -9365,11 +9416,13 @@ void ccMenuCtrl::StatusMenu()
                 }
 
                 cf++;
-            } else if (ccSys->pad[0].repeat & 0x1000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
                 ccSeOn(17);
                 ml->sy--;
                 cf++;
-            } else if (ccSys->pad[0].repeat & 0x4000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
                 ccSeOn(17);
                 ml->sy++;
                 if (ml->sy > 10) {
@@ -9379,7 +9432,8 @@ void ccMenuCtrl::StatusMenu()
 
                 cf++;
             }
-        } else if (ml->sy >= 11) {
+        }
+        else if (ml->sy >= 11) {
             if (ccSys->pad[0].repeat & 0x2000) {
                 ml->sx++;
                 if (ml->sx > 3) {
@@ -9389,7 +9443,8 @@ void ccMenuCtrl::StatusMenu()
                     ccSeOn(17);
                     cf++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x8000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x8000) {
                 ml->sx--;
                 if (ml->sx < 0) {
                     ml->sx = 0;
@@ -9398,7 +9453,8 @@ void ccMenuCtrl::StatusMenu()
                     ccSeOn(17);
                     cf++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x1000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
                 ccSeOn(17);
                 ml->sy--;
                 if (ml->sy < 11) {
@@ -9413,7 +9469,8 @@ void ccMenuCtrl::StatusMenu()
                 }
 
                 cf++;
-            } else if (ccSys->pad[0].repeat & 0x4000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
                 ml->sy++;
                 if (ml->sy > 14) {
                     ml->sy = 14;
@@ -9516,7 +9573,8 @@ void ccMenuCtrl::StatusMenu()
                         spm = ccGetSkillParam(cf);
                         str = spm->str;
                     }
-                } else if (ml->sy < 11) {
+                }
+                else if (ml->sy < 11) {
                     // Effects are packed: count active ones up to the cursor
                     int i;
                     ccCondition* con;
@@ -9584,11 +9642,24 @@ void ccMenuCtrl::StatusMenu()
     }
 }
 
-#line 9682
 // ml->page is the party member
 void ccMenuCtrl::StatusMenuDisp()
 {
-    ccMenuList* ml; char str[177]; int i; int cnum; int x; int y; int n0; int n1; ccChar* cmnd; ccSpcParam* b; ccEquipment* equip; ccEquipmentParam* eqp; int w; short sklist[40]; short* sl;
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    int cnum;
+    int x;
+    int y;
+    int n0;
+    int n1;
+    ccChar* cmnd;
+    ccSpcParam* b;
+    ccEquipment* equip;
+    ccEquipmentParam* eqp;
+    int w;
+    short sklist[40];
+    short* sl;
     ml = &menuList[menu];
 
     y = 0;
@@ -9608,13 +9679,6 @@ void ccMenuCtrl::StatusMenuDisp()
     }
 
     b = SpcParamOf(static_cast<ccSpcChar*>(cmnd));
-
-
-
-
-
-
-
 
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
@@ -9639,10 +9703,6 @@ void ccMenuCtrl::StatusMenuDisp()
     n0 = 40;
     n1 = 80;
 
-
-
-
-
     font->SetType(1);
     font->SetColor(7);
     font->SetAlpha(alpha);
@@ -9651,15 +9711,7 @@ void ccMenuCtrl::StatusMenuDisp()
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
 
-
     LevelDisp(n0, n1, b->base.id, 0);
-
-
-
-
-
-
-
 
     equip = &b->equipment;
 
@@ -9687,31 +9739,36 @@ void ccMenuCtrl::StatusMenuDisp()
             break;
         }
         ccKanjiStrcat(str, eqp->name, 16);
-    } else {
+    }
+    else {
         ccKanjiStrcat(str, 0, 16);
     }
     if (equip->head != -1) {
         eqp = ccGetEquipHeadParam(equip->head);
         ccKanjiStrcat(str, eqp->name, 16);
-    } else {
+    }
+    else {
         ccKanjiStrcat(str, 0, 16);
     }
     if (equip->body != -1) {
         eqp = ccGetEquipBodyParam(equip->body);
         ccKanjiStrcat(str, eqp->name, 16);
-    } else {
+    }
+    else {
         ccKanjiStrcat(str, 0, 16);
     }
     if (equip->arm != -1) {
         eqp = ccGetEquipArmParam(equip->arm);
         ccKanjiStrcat(str, eqp->name, 16);
-    } else {
+    }
+    else {
         ccKanjiStrcat(str, 0, 16);
     }
     if (equip->leg != -1) {
         eqp = ccGetEquipLegParam(equip->leg);
         ccKanjiStrcat(str, eqp->name, 16);
-    } else {
+    }
+    else {
         ccKanjiStrcat(str, 0, 16);
     }
     settingKanji[6]->Extract(str);
@@ -9729,8 +9786,6 @@ void ccMenuCtrl::StatusMenuDisp()
         settingKanji[6]->SetPos(66.0f, i * 17 + 180);
         settingKanji[6]->MakePacket(i + 1, 1);
     }
-
-
 
     itemIcon->SetTexPos(0, 288, 9);
     itemIcon->SetSize(14, 16);
@@ -9757,17 +9812,6 @@ void ccMenuCtrl::StatusMenuDisp()
         break;
     }
 
-
-
-
-
-
-
-
-
-
-
-
     itemIcon->SetPos(50.0f, 178.0f);
     itemIcon->MakePacket(w, 1);
     itemIcon->SetPos(50.0f, 195.0f);
@@ -9779,13 +9823,6 @@ void ccMenuCtrl::StatusMenuDisp()
     itemIcon->SetPos(50.0f, 246.0f);
     itemIcon->MakePacket(13, 1);
 
-
-
-
-
-
-
-
     sl = saveData->GetSkillList(cmnd->base->id);
     for (i = 0; i < 20; i++) {
         sklist[i * 2] = sl[i];
@@ -9793,15 +9830,9 @@ void ccMenuCtrl::StatusMenuDisp()
     }
     SkillDisp(220.0f, 30.0f, sklist);
 
-
-
-
-
     BeffDisp(220.0f, 196.0f, &cmnd->condition, 0);
 
-
     ParameterDisp(40.0f, 270.0f, &b->real.battleAbility, 0, &b->real.attribute, 0, &b->real.tolerance, 0);
-
 
     x = 256;
     y = 8;
@@ -9815,9 +9846,7 @@ void ccMenuCtrl::StatusMenuDisp()
     settingKanji[7]->SetPos(270.0f, 8.0f);
     settingKanji[7]->MakePacket(0, 1);
 
-
     if (ccPartyManager.num > 1) {
-
         y = 200;
         menuWindow->SetPos(24.0f, 200.0f);
         menuWindow->DispButton(4);
@@ -9831,29 +9860,28 @@ void ccMenuCtrl::StatusMenuDisp()
         menuWindow->DispButton(12);
     }
 
-
     if (ml->sx == 0 && ml->sy < 5) {
-
         x = 40;
         y = ml->sy * 17 + 179;
         n0 = 10;
-    } else if (ml->sx > 0 && ml->sy < 8) {
-
+    }
+    else if (ml->sx > 0 && ml->sy < 8) {
         x = (ml->sx - 1) * 126 + 221;
         y = ml->sy * 17 + 47;
         n0 = 7;
-    } else if (ml->sx > 0 && ml->sy < 11) {
-
+    }
+    else if (ml->sx > 0 && ml->sy < 11) {
         x = (ml->sx - 1) * 126 + 221;
         y = (ml->sy - 8) * 17 + 213;
         n0 = 7;
-    } else if (ml->sy >= 11) {
-
+    }
+    else if (ml->sy >= 11) {
         if (ml->sx >= 2) {
             x = (ml->sx - 2) * 90 + 292;
             y = (ml->sy - 11) * 17 + 287;
             n0 = 4;
-        } else {
+        }
+        else {
             x = ml->sx * 126 + 40;
             y = (ml->sy - 11) * 17 + 287;
             n0 = 6;
@@ -9861,7 +9889,6 @@ void ccMenuCtrl::StatusMenuDisp()
     }
     menuWindow->DispSelectCursol(x, y, n0, ml->sy + ml->sx * 10, alpha, 3);
 }
-#line 9957
 
 static inline void SetThreadParam(ccTscb* t, int n, int v)
 {
@@ -9972,7 +9999,8 @@ void ccMenuCtrl::EquipmentMenu()
             }
 
             cf++;
-        } else if (ccSys->pad[0].push & 4) {
+        }
+        else if (ccSys->pad[0].push & 4) {
             ccSeOn(17);
             ml->page--;
             if (ml->page < 0) {
@@ -10029,7 +10057,8 @@ void ccMenuCtrl::EquipmentMenu()
                 ml->sy = 0;
                 ccSeOn(17);
                 cf++;
-            } else if (ccSys->pad[0].repeat & 0x4000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
                 if (ml->my > 0) {
                     ml->index = 1;
                     ml->select = 0;
@@ -10052,12 +10081,14 @@ void ccMenuCtrl::EquipmentMenu()
                 ml->sy = 0;
                 ccSeOn(17);
                 cf++;
-            } else if (ml->select == 0 && (ccSys->pad[0].repeat & 0x1000)) {
+            }
+            else if (ml->select == 0 && (ccSys->pad[0].repeat & 0x1000)) {
                 ml->index = 0;
                 ml->select = -1;
                 ccSeOn(17);
                 cf++;
-            } else if (ml->select >= ml->my - 1 && (ccSys->pad[0].repeat & 0x4000)) {
+            }
+            else if (ml->select >= ml->my - 1 && (ccSys->pad[0].repeat & 0x4000)) {
                 ml->index = 2;
                 ml->sx = 0;
                 ml->sy = 11;
@@ -10079,7 +10110,8 @@ void ccMenuCtrl::EquipmentMenu()
                         ccSeOn(17);
                         cf++;
                     }
-                } else if (ccSys->pad[0].repeat & 0x8000) {
+                }
+                else if (ccSys->pad[0].repeat & 0x8000) {
                     ml->sx--;
                     ccSeOn(17);
                     if (ml->sx <= 0) {
@@ -10093,7 +10125,8 @@ void ccMenuCtrl::EquipmentMenu()
                     }
 
                     cf++;
-                } else if (ccSys->pad[0].repeat & 0x1000) {
+                }
+                else if (ccSys->pad[0].repeat & 0x1000) {
                     ml->sy--;
                     if (ml->sy < 0) {
                         ml->sy = 0;
@@ -10102,12 +10135,14 @@ void ccMenuCtrl::EquipmentMenu()
                         ccSeOn(17);
                         cf++;
                     }
-                } else if (ccSys->pad[0].repeat & 0x4000) {
+                }
+                else if (ccSys->pad[0].repeat & 0x4000) {
                     ccSeOn(17);
                     ml->sy++;
                     cf++;
                 }
-            } else if (ml->sx > 0 && ml->sy < 11) {
+            }
+            else if (ml->sx > 0 && ml->sy < 11) {
                 if (ccSys->pad[0].repeat & 0x2000) {
                     ml->sx++;
                     if (ml->sx > 2) {
@@ -10117,7 +10152,8 @@ void ccMenuCtrl::EquipmentMenu()
                         ccSeOn(17);
                         cf++;
                     }
-                } else if (ccSys->pad[0].repeat & 0x8000) {
+                }
+                else if (ccSys->pad[0].repeat & 0x8000) {
                     ml->sx--;
                     ccSeOn(17);
                     if (ml->sx <= 0) {
@@ -10131,11 +10167,13 @@ void ccMenuCtrl::EquipmentMenu()
                     }
 
                     cf++;
-                } else if (ccSys->pad[0].repeat & 0x1000) {
+                }
+                else if (ccSys->pad[0].repeat & 0x1000) {
                     ccSeOn(17);
                     ml->sy--;
                     cf++;
-                } else if (ccSys->pad[0].repeat & 0x4000) {
+                }
+                else if (ccSys->pad[0].repeat & 0x4000) {
                     ccSeOn(17);
                     ml->sy++;
                     if (ml->sy > 10) {
@@ -10145,7 +10183,8 @@ void ccMenuCtrl::EquipmentMenu()
 
                     cf++;
                 }
-            } else if (ml->sy >= 11) {
+            }
+            else if (ml->sy >= 11) {
                 if (ccSys->pad[0].repeat & 0x2000) {
                     ml->sx++;
                     if (ml->sx > 3) {
@@ -10155,7 +10194,8 @@ void ccMenuCtrl::EquipmentMenu()
                         ccSeOn(17);
                         cf++;
                     }
-                } else if (ccSys->pad[0].repeat & 0x8000) {
+                }
+                else if (ccSys->pad[0].repeat & 0x8000) {
                     ml->sx--;
                     if (ml->sx < 0) {
                         ml->sx = 0;
@@ -10164,7 +10204,8 @@ void ccMenuCtrl::EquipmentMenu()
                         ccSeOn(17);
                         cf++;
                     }
-                } else if (ccSys->pad[0].repeat & 0x1000) {
+                }
+                else if (ccSys->pad[0].repeat & 0x1000) {
                     ccSeOn(17);
                     ml->sy--;
                     if (ml->sy < 11) {
@@ -10185,7 +10226,8 @@ void ccMenuCtrl::EquipmentMenu()
                     }
 
                     cf++;
-                } else if (ccSys->pad[0].repeat & 0x4000) {
+                }
+                else if (ccSys->pad[0].repeat & 0x4000) {
                     ml->sy++;
                     if (ml->sy > 14) {
                         ml->sy = 14;
@@ -10203,7 +10245,8 @@ void ccMenuCtrl::EquipmentMenu()
             ccSeOn(19);
             ccMsg->Close();
             BackMenu();
-        } else if (ccSys->pad[0].push & saveData->assignPADok) {
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
             if (ml->index == 1 && eid[ml->select] >= 0) {
                 ccSeOn(18);
                 if (saveData->GetItemNum(equipSpcNum, ca, id) >= 99) {
@@ -10235,10 +10278,13 @@ void ccMenuCtrl::EquipmentMenu()
                     proccess++;
                 }
             }
-        } else if (ccSys->pad[0].push & 0x10) {
+        }
+        else if (ccSys->pad[0].push & 0x10) {
             if (ml->index == 0) {
                 itemNum = (ca << 16) | id;
-                goto info; } if (ml->index == 1) {
+                goto info;
+            }
+            if (ml->index == 1) {
                 itemNum = (ca << 16) | eid[ml->select];
             info:
                 ccMsg->Close();
@@ -10302,7 +10348,8 @@ void ccMenuCtrl::EquipmentMenu()
                     spm = ccGetSkillParam(id);
                     str = spm->str;
                 }
-            } else if (ml->sy < 11) {
+            }
+            else if (ml->sy < 11) {
                 int y;
                 ccCondition* cono;
 
@@ -10345,7 +10392,8 @@ void ccMenuCtrl::EquipmentMenu()
                     str = statusBeffStr[4];
                 }
             }
-        } else if (ml->index < 2) {
+        }
+        else if (ml->index < 2) {
             str = statusMenuHelp[4][ml->index];
         }
 
@@ -10483,7 +10531,8 @@ void ccMenuCtrl::EquipmentMenuDisp()
     itemIcon->SetTexPos(0, 288, 9);
     itemIcon->SetSize(14, 16);
     itemIcon->SetPos(50.0f, 48.0f);
-    n1 = ccGetItemIcon(ca, id); itemIcon->MakePacket(n1, 1);
+    n1 = ccGetItemIcon(ca, id);
+    itemIcon->MakePacket(n1, 1);
     settingKanji[6]->Extract(str);
     if (ml->y < ml->my) {
         menuWindow->SetType(1);
@@ -10511,7 +10560,8 @@ void ccMenuCtrl::EquipmentMenuDisp()
             menuKanji->MakePacket(num, 1);
             itemIcon->SetAlpha(alpha);
             itemIcon->SetPos(50.0f, num * 19 + 104);
-            n1 = ccGetItemIcon(ca, eid[i]); itemIcon->MakePacket(n1, 1);
+            n1 = ccGetItemIcon(ca, eid[i]);
+            itemIcon->MakePacket(n1, 1);
             ++num;
         }
 
@@ -10547,11 +10597,13 @@ void ccMenuCtrl::EquipmentMenuDisp()
             x = (ml->sx - 1) * 126 + 221;
             y = ml->sy * 17 + 47;
             n0 = 7;
-        } else if (ml->sx > 0 && ml->sy < 11) {
+        }
+        else if (ml->sx > 0 && ml->sy < 11) {
             x = (ml->sx - 1) * 126 + 221;
             y = (ml->sy - 8) * 17 + 213;
             n0 = 7;
-        } else if (ml->sy >= 11) {
+        }
+        else if (ml->sy >= 11) {
             if (ml->sx >= 2) {
                 x = (ml->sx - 2) * 90 + 292;
                 y = (ml->sy - 11) * 17 + 287;
@@ -10577,44 +10629,42 @@ void ccMenuCtrl::EquipmentMenuDisp()
     menuWindow->DispButton(12);
 }
 
-#line 10719
 static void ccThEquipMenu(ccTscb* tscb)
 {
-
     tscb->mask |= 2;
     tscb->name = "EQUIP CHANGE";
 
     ccSpcManager.ChangeEquip(tscb->GetParamValue(1), tscb->GetParamValue(2), tscb->GetParamValue(3));
     tscb->param[0] = 0;
-    for (;;) tscb->Breath(1);
+    for (;;) {
+        tscb->Breath(1);
+    }
 }
-#line 10707
 
-#line 10734
 // Equip preview; skl gets (skill, colour) pairs: kept, lost, gained
 static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElement* real, short* sklist, int ca, int sid)
 {
-
-
     ccSpcParam* b = saveData->GetSpcParam(spcNum);
-
 
     ccEquipment eq = b->equipment;
 
-
     short* sl = saveData->GetSkillList(spcNum);
-    short sln[20]; int ix; int i; int sn;
-    ix = 0; // UNUSED: for DWARF
+    short sln[20];
+    int ix;
+    int i;
+    int sn;
     for (i = 0; i < 20; i++) {
         sln[i] = sl[i];
         sklist[i * 2] = -1;
     }
     ccChangeEquipment(&eq, sln, ca, sid, b);
 
-    sn = 0; { int i; int j;
+    sn = 0;
+    {
+        int i;
+        int j;
         for (i = 0; i < 20; i++) {
             if (sl[i] > 0) {
-
                 sklist[sn * 2] = sl[i];
                 sklist[sn * 2 + 1] = 23;
                 for (j = 0; j < 20; j++) {
@@ -10628,7 +10678,12 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
                     break;
                 }
             }
-        } } { int i; int df; int j;
+        }
+    }
+    {
+        int i;
+        int df;
+        int j;
         for (i = 0; i < 20; i++) {
             if (sln[i] > 0) {
                 df = 0;
@@ -10639,7 +10694,6 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
                     }
                 }
                 if (!df) {
-
                     sklist[sn * 2] = sln[i];
                     sklist[sn * 2 + 1] = 20;
                     sn++;
@@ -10693,12 +10747,7 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
     }
     ccSetBeffToCondition(con, &eqp->beff);
 
-
     *real = b->elm;
-
-
-
-
 
     eqp = ccGetEquipHeadParam(eq.head);
     tune = eqp->elm;
@@ -10734,13 +10783,10 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
     }
     ccAddParamElement(&tune, &eqp->elm, 999, -999);
 
-
     ccAddParamElement(real, &tune, 999, -999);
-
 
     ccAddParamElement(real, &b->temp, 999, -999);
 }
-#line 10850
 
 // Equipment detail page
 void ccMenuCtrl::EquipStatusMenu()
@@ -10769,12 +10815,14 @@ void ccMenuCtrl::EquipStatusMenu()
                 ml->sy = 0;
                 ccSeOn(17);
                 i++;
-            } else if (ccSys->pad[0].repeat & 0x4000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
                 ccSeOn(17);
                 ml->sy = 6;
                 i++;
             }
-        } else if (ml->sx > 0 && ml->sy < 3) {
+        }
+        else if (ml->sx > 0 && ml->sy < 3) {
             if (ccSys->pad[0].repeat & 0x2000) {
                 ml->sx++;
                 if (ml->sx > 2) {
@@ -10784,7 +10832,8 @@ void ccMenuCtrl::EquipStatusMenu()
                     ccSeOn(17);
                     i++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x8000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x8000) {
                 ml->sx--;
                 if (ml->sx <= 0) {
                     ml->sx = 0;
@@ -10793,7 +10842,8 @@ void ccMenuCtrl::EquipStatusMenu()
 
                 ccSeOn(17);
                 i++;
-            } else if (ccSys->pad[0].repeat & 0x1000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
                 ml->sy--;
                 if (ml->sy < 0) {
                     ml->sy = 0;
@@ -10802,12 +10852,14 @@ void ccMenuCtrl::EquipStatusMenu()
                     ccSeOn(17);
                     i++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x4000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
                 ccSeOn(17);
                 ml->sy++;
                 i++;
             }
-        } else if (ml->sx > 0 && ml->sy < 6) {
+        }
+        else if (ml->sx > 0 && ml->sy < 6) {
             if (ccSys->pad[0].repeat & 0x2000) {
                 ml->sx++;
                 if (ml->sx > 2) {
@@ -10817,7 +10869,8 @@ void ccMenuCtrl::EquipStatusMenu()
                     ccSeOn(17);
                     i++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x8000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x8000) {
                 ml->sx--;
                 if (ml->sx <= 0) {
                     ml->sx = 0;
@@ -10826,11 +10879,13 @@ void ccMenuCtrl::EquipStatusMenu()
 
                 ccSeOn(17);
                 i++;
-            } else if (ccSys->pad[0].repeat & 0x1000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
                 ccSeOn(17);
                 ml->sy--;
                 i++;
-            } else if (ccSys->pad[0].repeat & 0x4000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
                 ccSeOn(17);
                 ml->sy++;
                 if (ml->sy > 5) {
@@ -10840,7 +10895,8 @@ void ccMenuCtrl::EquipStatusMenu()
 
                 i++;
             }
-        } else if (ml->sy >= 6) {
+        }
+        else if (ml->sy >= 6) {
             if (ccSys->pad[0].repeat & 0x2000) {
                 ml->sx++;
                 if (ml->sx > 3) {
@@ -10850,7 +10906,8 @@ void ccMenuCtrl::EquipStatusMenu()
                     ccSeOn(17);
                     i++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x8000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x8000) {
                 ml->sx--;
                 if (ml->sx < 0) {
                     ml->sx = 0;
@@ -10859,7 +10916,8 @@ void ccMenuCtrl::EquipStatusMenu()
                     ccSeOn(17);
                     i++;
                 }
-            } else if (ccSys->pad[0].repeat & 0x1000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
                 ccSeOn(17);
                 ml->sy--;
                 if (ml->sy < 6) {
@@ -10874,7 +10932,8 @@ void ccMenuCtrl::EquipStatusMenu()
                 }
 
                 i++;
-            } else if (ccSys->pad[0].repeat & 0x4000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
                 ml->sy++;
                 if (ml->sy > 9) {
                     ml->sy = 9;
@@ -10911,7 +10970,8 @@ void ccMenuCtrl::EquipStatusMenu()
                             str = spm->str;
                         }
                     }
-                } else if (ml->sy < 6) {
+                }
+                else if (ml->sy < 6) {
                     ccEquipmentParam* e;
                     ccBattleEffect* con;
 
@@ -10974,18 +11034,23 @@ void ccMenuCtrl::EquipStatusMenu()
     }
 }
 
-#line 11115
 void ccMenuCtrl::EquipStatusMenuDisp()
 {
-    ccMenuList* ml; char str[177]; int i; int x; int y; int n0; int n1; ccEquipmentParam* eqp; short sklist[40]; short* sl;
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    int x;
+    int y;
+    int n0;
+    int n1;
+    ccEquipmentParam* eqp;
+    short sklist[40];
+    short* sl;
     ml = &menuList[menu];
 
-
-
-
-
     menuWindow->SetColor(7);
-    n1 = alpha; menuWindow->SetAlpha(n1);
+    n1 = alpha;
+    menuWindow->SetAlpha(n1);
 
     menuWindow->SetPos(39.0f, 58.0f);
     menuWindow->DispSquare(29, 12, 0);
@@ -10993,7 +11058,6 @@ void ccMenuCtrl::EquipStatusMenuDisp()
     menuWindow->DispLineV(6);
     menuWindow->SetPos(46.0f, 217.0f);
     menuWindow->DispLineH(28);
-
 
     menuWindow->SetPos(228.0f, 139.0f);
     menuWindow->DispLineH(15);
@@ -11003,7 +11067,6 @@ void ccMenuCtrl::EquipStatusMenuDisp()
 
     n0 = 40;
 
-
     font->SetType(1);
     font->SetColor(7);
     font->SetAlpha(alpha);
@@ -11011,14 +11074,6 @@ void ccMenuCtrl::EquipStatusMenuDisp()
     menuWindow->SetType(1);
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
-
-
-
-
-
-
-
-
 
     eqp = ccGetEquipParam(itemNum);
 
@@ -11037,26 +11092,15 @@ void ccMenuCtrl::EquipStatusMenuDisp()
     settingKanji[6]->SetColor(7);
     settingKanji[6]->SetAlpha(alpha);
 
-
     settingKanji[6]->SetPos(66.0f, 90.0f);
     settingKanji[6]->MakePacket(1, 1);
-
-
 
     itemIcon->SetTexPos(0, 288, 9);
     itemIcon->SetSize(14, 16);
 
-
-
-
     itemIcon->SetPos(50.0f, 88.0f);
 
     itemIcon->MakePacket(ccGetItemIcon(itemNum >> 16, itemNum & 0xFFFF), 1);
-
-
-
-
-
 
     sl = eqp->skillID;
     for (i = 0; i < 20; i++) {
@@ -11068,38 +11112,34 @@ void ccMenuCtrl::EquipStatusMenuDisp()
     sklist[4] = sl[2];
     SkillDisp(220.0f, 72.0f, sklist);
 
-
-
     x = 220;
     y = 153;
     BeffDisp(x, y, &eqp->beff, 0);
 
-
     ParameterDisp(40.0f, 227.0f, &eqp->elm.battleAbility, 0, &eqp->elm.attribute, 0, &eqp->elm.tolerance, 0);
 
-
     if (ml->sx == 0 && ml->sy == 0) {
-
         x = 40;
         y = 89;
         n0 = 10;
-    } else if (ml->sx > 0 && ml->sy < 3) {
-
+    }
+    else if (ml->sx > 0 && ml->sy < 3) {
         x = (ml->sx - 1) * 126 + 221;
         y = ml->sy * 17 + 89;
         n0 = 7;
-    } else if (ml->sx > 0 && ml->sy < 6) {
-
+    }
+    else if (ml->sx > 0 && ml->sy < 6) {
         x = (ml->sx - 1) * 126 + 221;
         y = (ml->sy - 3) * 17 + 170;
         n0 = 7;
-    } else if (ml->sy >= 6) {
-
+    }
+    else if (ml->sy >= 6) {
         if (ml->sx >= 2) {
             x = (ml->sx - 2) * 90 + 292;
             y = (ml->sy - 6) * 17 + 244;
             n0 = 4;
-        } else {
+        }
+        else {
             x = ml->sx * 126 + 40;
             y = (ml->sy - 6) * 17 + 244;
             n0 = 6;
@@ -11108,9 +11148,13 @@ void ccMenuCtrl::EquipStatusMenuDisp()
     menuWindow->DispSelectCursol(x, y, n0, ml->sy + ml->sx * 10, alpha, 3);
 }
 
-#line 11256
 void ccMenuCtrl::PartyMenu()
-{ ccMenuList* ml; int pn; int i; char* strh; ccMsgData m;
+{
+    ccMenuList* ml;
+    int pn;
+    int i;
+    char* strh;
+    ccMsgData m;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -11119,12 +11163,14 @@ void ccMenuCtrl::PartyMenu()
             ml->disp = 4;
             OpenInfo1(partyMenuWarn[0]);
             proccess = 10;
-        } else {
+        }
+        else {
             pn = ccPartyManager.GetNum();
             if (pn < 2) {
                 reverseHead &= ~1;
                 reverseHead |= 6;
-            } else if (pn == 3) {
+            }
+            else if (pn == 3) {
                 reverseHead |= 1;
                 reverseHead &= ~6;
             }
@@ -11138,14 +11184,13 @@ void ccMenuCtrl::PartyMenu()
         break;
     case 1:
 
-
-
         Select(0, 0, 1);
 
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ChangeMenu();
         }
         break;
@@ -11158,8 +11203,6 @@ void ccMenuCtrl::PartyMenu()
         break;
     }
 
-
-
     if (proccess < 2) {
         strh = partyMenuHelp[ml->select];
 
@@ -11171,7 +11214,6 @@ void ccMenuCtrl::PartyMenu()
         ccMsg->DispMsg(&m, 0);
     }
 }
-#line 11257
 
 // Refused if unreachable or no free slot; joins via ccThPartyAdd
 void ccMenuCtrl::PartyInMenu()
@@ -11246,7 +11288,8 @@ void ccMenuCtrl::PartyInMenu()
         if (i == saveData->assignPADcancel) {
             panelStatus = 3;
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuStatus = 3;
             panelStatus = 3;
             ml->index = ml->select;
@@ -11285,7 +11328,8 @@ void ccMenuCtrl::PartyInMenu()
             menuWindowPr->InitCursol(1);
             ccMsg->Close();
             proccess++;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuStatus = 3;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -11298,9 +11342,11 @@ void ccMenuCtrl::PartyInMenu()
             panelStatus = 3;
             if (!CanCall(saveData, faceNum)) {
                 proccess = 20;
-            } else if (ccSpcManager.registryNum < 5) {
+            }
+            else if (ccSpcManager.registryNum < 5) {
                 proccess = 30;
-            } else if (ccSpcManager.CheckSpc(faceNum) < 0) {
+            }
+            else if (ccSpcManager.CheckSpc(faceNum) < 0) {
                 proccess = 20;
             }
             else {
@@ -11389,7 +11435,8 @@ void ccMenuCtrl::PartyInMenu()
     case 32:
         if (waitCount == 40) {
             ccMsg->Close();
-        } else if (waitCount > 50) {
+        }
+        else if (waitCount > 50) {
             // Not yet in a character slot: first-meeting greeting
             if (temp[0] == 0) {
                 if (!saveData->GetTalkNum(faceNum)) {
@@ -11419,13 +11466,17 @@ void ccMenuCtrl::PartyInMenu()
     }
 }
 
-#line 11590
 void ccMenuCtrl::PartyInMenuDisp()
-{ ccMenuList* ml; char str[177]; int i; int cnum; int x; int y; char** strT; ccSpcParam* spc;
+{
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    int cnum;
+    int x;
+    int y;
+    char** strT;
+    ccSpcParam* spc;
     ml = &menuList[menu];
-
-
-
 
     str[0] = 0;
     y = 0;
@@ -11442,8 +11493,6 @@ void ccMenuCtrl::PartyInMenuDisp()
     }
     menuKanji->Extract(str);
 
-
-
     if ((strT = ccCheckMenuFaceName(faceNum))) {
         menuFace[3]->SetTex(strT[0], strT[1], 1);
     }
@@ -11452,15 +11501,10 @@ void ccMenuCtrl::PartyInMenuDisp()
     font->SetColor(22);
     font->SetAlpha(alpha);
 
-
-
-
     spc = ccGetCharParam(cnum = faceNum);
     x = 220;
     y = 96;
     FacePanelDisp(x, y, alpha, 3, faceNum, spc->maxHP, spc->maxHP, spc->maxSP, spc->maxSP, 0x80808080, 0);
-
-
 
     font->SetType(1);
     font->SetColor(7);
@@ -11472,12 +11516,11 @@ void ccMenuCtrl::PartyInMenuDisp()
     y = 192;
     LevelDisp(x, y, faceNum, 1);
 }
-#line 11559
 
-#line 11647
 #pragma opt_propagation off
 static void ccThPartyAdd(ccTscb* tscb)
-{ int id;
+{
+    int id;
     tscb->mask |= 0x12;
 
     tscb->name = "PARTY ADD";
@@ -11486,31 +11529,30 @@ static void ccThPartyAdd(ccTscb* tscb)
     ccPartyManager.AddMember(id);
     ccSleepNoSleepThread(3, 0);
 
-
-
-
     tscb->param[0] = 0;
-    for (;;) tscb->Breath(1);
+    for (;;) {
+        tscb->Breath(1);
+    }
 }
 #pragma opt_propagation reset
-#line 11573
 
-#line 11670
 void ccMenuCtrl::PartyOutMenu()
-{ ccMenuList* ml; char str[177]; int i; int y; int id;
+{
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    int y;
+    int id;
     ml = &menuList[menu];
-
-
-
 
     switch (proccess) {
     case 0:
         ml->disp = 4;
         if (ccPartyManager.num < 2) {
-
             OpenInfo2(ccKanjiStrSeparate(partyMenuWarn[1], 0), ccKanjiStrSeparate(partyMenuWarn[1], 1));
             proccess = 10;
-        } else {
+        }
+        else {
             ml->index = 0;
             proccess++;
         }
@@ -11538,7 +11580,8 @@ void ccMenuCtrl::PartyOutMenu()
         if (i == saveData->assignPADcancel) {
             panelStatus = 3;
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             y = 0;
             for (i = 1; i < 3; i++) {
                 if (ccPartyManager.memberID[i] != -1) {
@@ -11569,9 +11612,6 @@ void ccMenuCtrl::PartyOutMenu()
         ml->select = 0;
         SetKanji(menuKanji, dialogDefault);
 
-
-
-
         strcpy(str, ccKanjiStrSeparate(partyOutMenuInfo[0], 0));
         strcat(str, CharBaseName(ccPartyManager.memberChar[ml->page]));
         strcat(str, ccKanjiStrSeparate(partyOutMenuInfo[0], 1));
@@ -11591,14 +11631,16 @@ void ccMenuCtrl::PartyOutMenu()
             menuWindowPr->InitCursol(1);
             ccMsg->Close();
             proccess++;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuStatus = 3;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             ccMsg->Close();
             if (ml->select == 1) {
                 proccess++;
-            } else {
+            }
+            else {
                 panelStatus = 3;
                 proccess = 20;
             }
@@ -11614,7 +11656,6 @@ void ccMenuCtrl::PartyOutMenu()
         break;
     case 10:
 
-
         if (ccMsg->Check(0)) {
             ccMsg->Close();
             BackMenu();
@@ -11622,13 +11663,13 @@ void ccMenuCtrl::PartyOutMenu()
         break;
     case 20:
 
-
         if (!menuStatus) {
             ml->x = 9;
             id = ccPartyManager.GetMemberID(ml->page);
             if (!saveData->GetTalkNum(id)) {
                 OpenEvMsg(spcMsgPartyOut10[id], ccGetCharParam(id)->base.name, -30, id * 3 + 2);
-            } else {
+            }
+            else {
                 OpenEvMsg(spcMsgPartyOut11[id], ccGetCharParam(id)->base.name, -30, id * 3 + 2);
             }
             proccess++;
@@ -11642,21 +11683,23 @@ void ccMenuCtrl::PartyOutMenu()
         break;
     }
 }
-#line 11717
 
-#line 11823
 void ccMenuCtrl::PartyDisbandMenu()
-{ ccMenuList* ml; int i; ccChar* cmnd; ccCharBaseParam* b;
+{
+    ccMenuList* ml;
+    int i;
+    ccChar* cmnd;
+    ccCharBaseParam* b;
     ml = &menuList[menu];
 
     switch (proccess) {
     case 0:
         ml->disp = 4;
         if (ccPartyManager.num < 2) {
-
             OpenInfo2(ccKanjiStrSeparate(partyMenuWarn[1], 0), ccKanjiStrSeparate(partyMenuWarn[1], 1));
             proccess = 10;
-        } else {
+        }
+        else {
             panelStatus = 1;
             ml->disp = 11;
             OpenInfo1(ccKanjiStrSeparate(partyOutMenuInfo[1], 0));
@@ -11675,14 +11718,16 @@ void ccMenuCtrl::PartyDisbandMenu()
             if (ml->select == 1) {
                 panelStatus = 3;
                 BackMenu();
-            } else {
+            }
+            else {
                 menuStatus = 3;
                 panelStatus = 3;
                 menuWindow->InitCursol(1);
                 menuWindowPr->InitCursol(1);
                 proccess = 20;
             }
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             panelStatus = 3;
             BackMenu();
@@ -11690,14 +11735,12 @@ void ccMenuCtrl::PartyDisbandMenu()
         break;
     case 10:
 
-
         if (ccMsg->Check(0)) {
             ccMsg->Close();
             BackMenu();
         }
         break;
     case 20:
-
 
         if (menuStatus == 0) {
             ml->x = 9;
@@ -11708,17 +11751,20 @@ void ccMenuCtrl::PartyDisbandMenu()
     case 21:
         if (ml->index > 2) {
             CloseMenu();
-        } else {
+        }
+        else {
             cmnd = ccPartyManager.GetMemberChar(ml->index);
             if (cmnd) {
                 b = cmnd->GetBaseParam();
                 if (!saveData->GetTalkNum(b->id)) {
                     OpenEvMsg(spcMsgPartyOut10[b->id], b->name, -30, b->id * 3 + 2);
-                } else {
+                }
+                else {
                     OpenEvMsg(spcMsgPartyOut11[b->id], b->name, -30, b->id * 3 + 2);
                 }
                 proccess++;
-            } else {
+            }
+            else {
                 ml->index++;
             }
         }
@@ -11732,13 +11778,12 @@ void ccMenuCtrl::PartyDisbandMenu()
         break;
     }
 }
-#line 11809
 
-#line 11916
 // Return to town; refused in battle
 void ccMenuCtrl::GateoutMenu()
 {
-    ccMenuList* ml; int i;
+    ccMenuList* ml;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -11747,7 +11792,8 @@ void ccMenuCtrl::GateoutMenu()
             ml->disp = 4;
             OpenInfo1(inBattleMenuWarn);
             proccess = 10;
-        } else {
+        }
+        else {
             ml->disp = 11;
             OpenInfo1(gateoutMenuInfo);
             SetKanji(menuKanji, dialogDefault);
@@ -11764,24 +11810,27 @@ void ccMenuCtrl::GateoutMenu()
             ccMsg->Close();
             if (ml->select == 1) {
                 BackMenu();
-            } else {
+            }
+            else {
                 menuStatus = 3;
                 fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
                 menuWindow->InitCursol(1);
                 menuWindowPr->InitCursol(1);
                 proccess++;
             }
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             BackMenu();
         }
         break;
     case 2:
         if (!menuFade->CheckFade(fade)) {
-
             CloseMenu();
             i = game->town;
-            if (i < 0) i = 0;
+            if (i < 0) {
+                i = 0;
+            }
             ccSpcManager.DeleteNoPartyMember();
             game->ChangeArea(0, i);
         }
@@ -11796,7 +11845,6 @@ void ccMenuCtrl::GateoutMenu()
     }
 }
 
-#line 11983
 void ccMenuCtrl::LogoutMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -11817,21 +11865,22 @@ void ccMenuCtrl::LogoutMenu()
             ccMsg->Close();
             if (ml->select == 1) {
                 BackMenu();
-            } else {
+            }
+            else {
                 menuStatus = 3;
                 fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
                 menuWindow->InitCursol(1);
                 menuWindowPr->InitCursol(1);
                 proccess++;
             }
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             BackMenu();
         }
         break;
     case 2:
         if (!menuFade->CheckFade(fade)) {
-
             CloseMenu();
             game->ChangeRequest(4, 7);
         }
@@ -11839,10 +11888,13 @@ void ccMenuCtrl::LogoutMenu()
     }
 }
 
-#line 12030
 // Camera control type; the diagram loads on its own thread
 void ccMenuCtrl::ControllerMenu()
-{ ccMenuList* ml; ccStream* ccs; char* str; int i;
+{
+    ccMenuList* ml;
+    ccStream* ccs;
+    char* str;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -11859,7 +11911,6 @@ void ccMenuCtrl::ControllerMenu()
         tscb = ccStartThread(ccThControllerMenu, 0x22, 0x800);
         tscb->SetParam(0, 1);
         for (;;) {
-
             if (!tscb->param[0]) {
                 ccDeleteThread(tscb);
                 break;
@@ -11873,7 +11924,6 @@ void ccMenuCtrl::ControllerMenu()
 
         menuStatus = 1;
         exceptionDisp = 1;
-
 
         str = ctrlMenuHelp[ml->index];
         ChangeInfo2(ccKanjiStrSeparate(str, 0), ccKanjiStrSeparate(str, 1));
@@ -11889,8 +11939,10 @@ void ccMenuCtrl::ControllerMenu()
             ccMsg->Close();
             menuStatus = 3;
             proccess++;
-        } else if (i == saveData->assignPADok) {
-            char* str; ml->index = ml->select;
+        }
+        else if (i == saveData->assignPADok) {
+            char* str;
+            ml->index = ml->select;
             SetCamType(saveData, ml->select);
             setCameraCtrlType(ml->select);
 
@@ -11912,9 +11964,7 @@ void ccMenuCtrl::ControllerMenu()
         break;
     }
 }
-#line 12096
 
-#line 12106
 static void ccThControllerMenu(ccTscb* tscb)
 {
     tscb->mask |= 2;
@@ -11922,18 +11972,20 @@ static void ccThControllerMenu(ccTscb* tscb)
 
     ccLoadFLAddOne(&flContMenu);
     tscb->param[0] = 0;
-    for (;;) tscb->Breath(1);
+    for (;;) {
+        tscb->Breath(1);
+    }
 }
-#line 12118
 
 void ccMenuCtrl::ControllerMenuDisp()
 {
     ccMenuList* ml = &menuList[menu];
-    int sn; float x;
-    float y; int i;
+    int sn;
+    float x;
+    float y;
+    int i;
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
-#pragma stale_hascall(1)
 
     x = 39.0f;
     y = 56.0f;
@@ -11943,19 +11995,20 @@ void ccMenuCtrl::ControllerMenuDisp()
     menuKanji->SetClm(16, 0, 0, 1);
     y += 16.0f;
     for (i = 0; i < ml->y; i++) {
-        if (ml->select == i) { sn = ml->select;
+        if (ml->select == i) {
+            sn = ml->select;
             menuWindow->DispSelectCursol(x, y + i * 20, ml->x, sn, alpha, 3);
         } // ml->index is the current layout
         if (ml->index == i) {
             menuKanji->SetColor(6);
-        } else {
+        }
+        else {
             menuKanji->SetColor(7);
         }
         menuKanji->SetAlpha(kanjiAlpha);
         menuKanji->SetPos(14.0f + x, y + i * 20);
         menuKanji->MakePacket(i, 1);
     }
-
 
     x = 88.0f;
     y = 168.0f;
@@ -11966,8 +12019,6 @@ void ccMenuCtrl::ControllerMenuDisp()
     menuMask->SetDrawSize(256.0f, 128.0f);
     menuMask->SetPos(x, y);
     menuMask->MakePacket(0, 1);
-
-
 
     x = 320.0f;
     y = 128.0f;
@@ -11989,7 +12040,6 @@ void ccMenuCtrl::ControllerMenuDisp()
 
     menuWindow->SetType(2);
 
-
     x += 6.0f;
     y += 16.0f;
     menuWindow->SetPos(x, y);
@@ -11997,28 +12047,11 @@ void ccMenuCtrl::ControllerMenuDisp()
     settingKanji[0]->SetPos(16.0f + x, y);
     settingKanji[0]->MakePacket(0, 1);
 
-
     y += 20.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x12, 1);
     settingKanji[0]->SetPos(16.0f + x, y);
     settingKanji[0]->MakePacket(1, 1);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     y += 20.0f;
     menuWindow->SetPos(x, y);
@@ -12026,13 +12059,11 @@ void ccMenuCtrl::ControllerMenuDisp()
     settingKanji[0]->SetPos(16.0f + x, y);
     settingKanji[0]->MakePacket(3, 1);
 
-
     y += 20.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x13, 1);
     settingKanji[0]->SetPos(16.0f + x, y);
     settingKanji[0]->MakePacket(2, 1);
-
 
     x = 179.0f;
     y = 300.0f;
@@ -12046,7 +12077,6 @@ void ccMenuCtrl::ControllerMenuDisp()
 
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
-
 
     menuWindow->SetType(2);
     x += 8.0f;
@@ -12062,7 +12092,6 @@ void ccMenuCtrl::ControllerMenuDisp()
     menuWindow->SetPos(6.0f + x, 10.0f + y);
     menuWindow->MakePacket(0, 1);
 
-
     menuWindow->SetType(2);
     y += 27.0f;
     menuWindow->SetPos(x, y);
@@ -12075,7 +12104,6 @@ void ccMenuCtrl::ControllerMenuDisp()
     menuWindow->SetDrawSize(48.0f, 12.0f);
     menuWindow->SetPos(6.0f + x, 10.0f + y);
     menuWindow->MakePacket(0, 1);
-
 
     x = 39.0f;
     y = 300.0f;
@@ -12095,7 +12123,6 @@ void ccMenuCtrl::ControllerMenuDisp()
     settingKanji[1]->SetColor(7);
     settingKanji[1]->SetAlpha(alpha);
 
-
     menuWindow->SetType(3);
 
     x += 8.0f;
@@ -12111,8 +12138,6 @@ void ccMenuCtrl::ControllerMenuDisp()
     settingKanji[1]->SetPos(x, y);
     settingKanji[1]->MakePacket(1, 1);
 
-
-
     settingKanji[2]->Extract(ctrlMenuStrCam);
     settingKanji[2]->SetClm(16, 0, 0, 1);
     settingKanji[2]->SetColor(7);
@@ -12124,7 +12149,6 @@ void ccMenuCtrl::ControllerMenuDisp()
     menuWindow->SetType(1);
     menuWindow->SetPos(x, y);
     menuWindow->DispSquare(7, 2, 0);
-
 
     menuWindow->SetType(3);
 
@@ -12160,7 +12184,6 @@ void ccMenuCtrl::ControllerMenuDisp()
 
     menuWindow->SetType(2);
 
-
     x += 14.0f;
     y += 16.0f;
     menuWindow->SetPos(x, y);
@@ -12177,7 +12200,6 @@ void ccMenuCtrl::ControllerMenuDisp()
         settingKanji[2]->MakePacket(4, 1);
         break;
     }
-
 
     y += 20.0f;
     menuWindow->SetPos(x, y);
@@ -12198,8 +12220,6 @@ void ccMenuCtrl::ControllerMenuDisp()
     x = 323.0f;
     y = 56.0f;
 
-
-
     y += 16.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x24, 1);
@@ -12216,7 +12236,6 @@ void ccMenuCtrl::ControllerMenuDisp()
         settingKanji[2]->MakePacket(0, 1);
         break;
     }
-
 
     y += 20.0f;
     menuWindow->SetPos(x, y);
@@ -12312,7 +12331,6 @@ void ccMenuCtrl::ControllerMenuDisp()
         break;
     }
 }
-#line 12426
 
 void ccMenuCtrl::VibrationMenu()
 {
@@ -12343,7 +12361,8 @@ void ccMenuCtrl::VibrationMenu()
         if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select == 0) {
                 ccPad::actuaterSw = saveData->vibration = 1;
                 ccSys->pad[0].SetActuater(1, 160, 200);
@@ -12362,18 +12381,20 @@ void ccMenuCtrl::VibrationMenu()
     }
 }
 
-#line 12559
 void ccMenuCtrl::VibrationMenuDisp()
-{ ccMenuList* ml; int n0; int n1; int n2; int i;
+{
+    ccMenuList* ml;
+    int n0;
+    int n1;
+    int n2;
+    int i;
     ml = &menuList[menu];
     n0 = 214;
     n1 = 264;
     n2 = ml->x;
-#pragma stale_hascall(1)
 
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
-
 
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
@@ -12383,15 +12404,16 @@ void ccMenuCtrl::VibrationMenuDisp()
         if (i == 0) {
             if (saveData->vibration) {
                 menuKanji->SetColor(6);
-            } else {
+            }
+            else {
                 menuKanji->SetColor(7);
             }
         }
         else if (!saveData->vibration) {
             menuKanji->SetColor(6);
-        } else {
+        }
+        else {
             menuKanji->SetColor(7);
-
         }
         menuKanji->SetAlpha(kanjiAlpha);
         menuKanji->SetPos(n0, i * 20 + n1);
@@ -12399,10 +12421,11 @@ void ccMenuCtrl::VibrationMenuDisp()
     }
 }
 
-#line 12601
 // sx/sy hold the screen offset biased by (48, 16)
 void ccMenuCtrl::ScreenMenu()
-{ ccMenuList* ml; int i;
+{
+    ccMenuList* ml;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -12425,16 +12448,17 @@ void ccMenuCtrl::ScreenMenu()
         i = CancelPush();
         if (i == saveData->assignPADcancel) {
             BackMenu();
-        } break;
+        }
+        break;
     }
 }
-#line 12548
 
-#line 12633
 void ccMenuCtrl::ScreenMenuDisp()
 {
     ccMenuList* ml = &menuList[menu];
-    int a; float x; float y;
+    int a;
+    float x;
+    float y;
     menuWindow->SetType(1);
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
@@ -12465,8 +12489,6 @@ void ccMenuCtrl::ScreenMenuDisp()
     menuWindowA->SetTexPos(0x54, 0x81, 1);
     menuWindowA->SetTexelSize(1, 1);
     menuWindowA->SetCenter(0.0f, 0.0f);
-
-
 
     menuWindowA->SetDrawSize(10.0f, 80.0f);
     menuWindowA->SetPos(0.0f, 0.0f);
@@ -12506,7 +12528,6 @@ void ccMenuCtrl::ScreenMenuDisp()
     menuWindowA->SetPos(432.0f, 438.0f);
     menuWindowA->MakePacket(0, 1);
 
-
     x = 251.0f;
     y = 112.0f;
     menuWindowA->SetDrawSize(10.0f, 48.0f);
@@ -12531,10 +12552,8 @@ void ccMenuCtrl::ScreenMenuDisp()
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
 }
-#line 12638
 
 // Volumes: 0..32 in temp[], 0..256 saved; temp[3] is output 0..1
-#line 12740
 void ccMenuCtrl::SoundMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -12561,10 +12580,12 @@ void ccMenuCtrl::SoundMenu()
                 }
                 ccSeOn(17);
                 sel++;
-            } else {
+            }
+            else {
                 temp[ml->select] = 0;
             }
-        } else if (ccSys->pad[0].repeat & 0x2000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
             m = 0;
             switch (ml->select) {
             case 0:
@@ -12584,7 +12605,8 @@ void ccMenuCtrl::SoundMenu()
                 temp[ml->select]++;
                 ccSeOn(17);
                 sel++;
-            } else {
+            }
+            else {
                 temp[ml->select] = m;
             }
         }
@@ -12593,7 +12615,6 @@ void ccMenuCtrl::SoundMenu()
         if (i == saveData->assignPADcancel) {
             BackMenu();
         }
-
 
         if (sel) {
             saveData->mainVol = temp[0] * 256 / 32;
@@ -12606,16 +12627,16 @@ void ccMenuCtrl::SoundMenu()
     }
 }
 
-#line 12814
 void ccMenuCtrl::SoundMenuDisp()
-{ ccMenuList* ml; float n0; float n1;
+{
+    ccMenuList* ml;
+    float n0;
+    float n1;
     ml = &menuList[menu];
-
 
     menuWindow->SetType(1);
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
-
 
     n0 = 152.0f;
     n1 = 96.0f;
@@ -12629,7 +12650,6 @@ void ccMenuCtrl::SoundMenuDisp()
     menuKanji->SetColor(7);
     menuKanji->SetAlpha(alpha);
 
-
     n1 += 20.0f;
     menuWindow->SetPos(12.0f + n0, 16.0f + n1);
     menuWindow->DispSlideBar(8, temp[0], 32);
@@ -12639,8 +12659,6 @@ void ccMenuCtrl::SoundMenuDisp()
         menuWindow->DispSelectCursol(n0 - 14.0f, n1, 12, ml->select, alpha, 3);
     }
     menuKanji->MakePacket(0, 1);
-
-
 
     n1 += 50.0f;
     menuWindow->SetPos(12.0f + n0, 16.0f + n1);
@@ -12652,7 +12670,6 @@ void ccMenuCtrl::SoundMenuDisp()
     }
     menuKanji->MakePacket(1, 1);
 
-
     n1 += 50.0f;
     menuWindow->SetPos(12.0f + n0, 16.0f + n1);
     menuWindow->DispSlideBar(8, temp[2], 32);
@@ -12663,24 +12680,21 @@ void ccMenuCtrl::SoundMenuDisp()
     }
     menuKanji->MakePacket(2, 1);
 
-
     n1 += 48.0f;
     menuKanji->SetPos(n0, n1);
-
-
 
     menuKanji->SetColor(7);
 
     menuKanji->SetAlpha(alpha);
     menuKanji->MakePacket(3, 1);
 
-
     if (saveData->output == 0) {
         menuKanji->SetColor(6);
         if (ml->select == 3) {
             menuWindow->DispSelectCursol(12.0f + n0 - 14.0f, 16.0f + n1, 4, ml->select + saveData->output, alpha, 3);
         }
-    } else {
+    }
+    else {
         menuKanji->SetColor(7);
     }
     menuKanji->SetAlpha(alpha);
@@ -12691,17 +12705,16 @@ void ccMenuCtrl::SoundMenuDisp()
         if (ml->select == 3) {
             menuWindow->DispSelectCursol(72.0f + (12.0f + n0) - 14.0f, 16.0f + n1, 4, ml->select + saveData->output, alpha, 3);
         }
-    } else {
+    }
+    else {
         menuKanji->SetColor(7);
     }
     menuKanji->SetAlpha(alpha);
     menuKanji->SetPos(72.0f + (12.0f + n0), 16.0f + n1);
     menuKanji->MakePacket(5, 1);
 }
-#line 12889
 
 // Returns to the title after two confirmations
-#line 12912
 void ccMenuCtrl::ResetMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -12724,11 +12737,13 @@ void ccMenuCtrl::ResetMenu()
             ccMsg->Close();
             if (ml->select == 1) {
                 BackMenu();
-            } else {
+            }
+            else {
                 menuStatus = 3;
                 proccess++;
             }
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             BackMenu();
         }
@@ -12751,12 +12766,13 @@ void ccMenuCtrl::ResetMenu()
             ccMsg->Close();
             if (ml->select == 1) {
                 BackMenu();
-            } else {
+            }
+            else {
                 game->ChangeRequest(1, 7);
                 proccess++;
             }
-
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             BackMenu();
         }
@@ -12764,25 +12780,18 @@ void ccMenuCtrl::ResetMenu()
     }
 }
 
-#line 12980
 void ccMenuCtrl::DataDrainDemoMenu()
-{ ccMenuList* ml;
+{
+    ccMenuList* ml;
     ml = &menuList[menu];
 
-
     switch (proccess) {
-    case 0: { int r;
+    case 0: {
+        int r;
         SetKanji(menuKanji, dialogOnOff);
         ml->select = saveData->drainDemo ? 0 : 1;
         ml->x = 6;
         ml->y = 2;
-
-
-
-
-
-
-
 
         r = 0;
         if (!saveData->drainDemo) {
@@ -12792,28 +12801,23 @@ void ccMenuCtrl::DataDrainDemoMenu()
 
         exceptionDisp = 1;
         proccess++;
-    } case 1: {
+    }
+    case 1: {
         int i;
         Select(0, 0, 0);
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             int r;
-
-
-
-
-
-
-
-
 
             if (ml->select == 0) {
                 saveData->drainDemo = 1;
                 r = 0;
-            } else {
+            }
+            else {
                 saveData->drainDemo = 0;
                 r = 1;
             }
@@ -12823,21 +12827,24 @@ void ccMenuCtrl::DataDrainDemoMenu()
             menuWindowPr->InitCursol(1);
         }
         break;
-    } }
+    }
+    }
 }
-#line 13044
 
 void ccMenuCtrl::DataDrainDemoMenuDisp()
-{ ccMenuList* ml; int n0; int n1; int n2; int i;
+{
+    ccMenuList* ml;
+    int n0;
+    int n1;
+    int n2;
+    int i;
     ml = &menuList[menu];
     n0 = 214;
     n1 = 264;
     n2 = ml->x;
-#pragma stale_hascall(1)
 
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
-
 
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
@@ -12847,15 +12854,16 @@ void ccMenuCtrl::DataDrainDemoMenuDisp()
         if (i == 0) {
             if (saveData->drainDemo) {
                 menuKanji->SetColor(6);
-            } else {
+            }
+            else {
                 menuKanji->SetColor(7);
             }
         }
         else if (!saveData->drainDemo) {
             menuKanji->SetColor(6);
-        } else {
+        }
+        else {
             menuKanji->SetColor(7);
-
         }
         menuKanji->SetAlpha(kanjiAlpha);
         menuKanji->SetPos(n0, i * 20 + n1);
@@ -12863,7 +12871,6 @@ void ccMenuCtrl::DataDrainDemoMenuDisp()
     }
 }
 
-#line 13088
 void ccMenuCtrl::VoiceMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -12877,7 +12884,8 @@ void ccMenuCtrl::VoiceMenu()
         ml->y = 2;
         if (saveData->voice == 1) {
             str = ccKanjiStrSeparate(voiceMenuInfo[0], 0);
-        } else {
+        }
+        else {
             str = ccKanjiStrSeparate(voiceMenuInfo[1], 0);
         }
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
@@ -12890,11 +12898,13 @@ void ccMenuCtrl::VoiceMenu()
         if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select == 0) {
                 saveData->voice = 1;
                 str = ccKanjiStrSeparate(voiceMenuInfo[0], 0);
-            } else {
+            }
+            else {
                 saveData->voice = 0;
                 str = ccKanjiStrSeparate(voiceMenuInfo[1], 0);
             }
@@ -12906,18 +12916,20 @@ void ccMenuCtrl::VoiceMenu()
     }
 }
 
-#line 13133
 void ccMenuCtrl::VoiceMenuDisp()
-{ ccMenuList* ml; int n0; int n1; int n2; int i;
+{
+    ccMenuList* ml;
+    int n0;
+    int n1;
+    int n2;
+    int i;
     ml = &menuList[menu];
     n0 = 214;
     n1 = 264;
     n2 = ml->x;
-#pragma stale_hascall(1)
 
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
-
 
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
@@ -12927,15 +12939,16 @@ void ccMenuCtrl::VoiceMenuDisp()
         if (i == 0) {
             if (saveData->voice == 1) {
                 menuKanji->SetColor(6);
-            } else {
+            }
+            else {
                 menuKanji->SetColor(7);
             }
         }
         else if (!saveData->voice) {
             menuKanji->SetColor(6);
-        } else {
+        }
+        else {
             menuKanji->SetColor(7);
-
         }
         menuKanji->SetAlpha(kanjiAlpha);
         menuKanji->SetPos(n0, i * 20 + n1);
@@ -12943,7 +12956,6 @@ void ccMenuCtrl::VoiceMenuDisp()
     }
 }
 
-#line 13174
 void ccMenuCtrl::StrwinMenu()
 {
     ccMenuList* ml = &menuList[menu];
@@ -12957,7 +12969,8 @@ void ccMenuCtrl::StrwinMenu()
         ml->y = 2;
         if (saveData->strWinMode) {
             str = ccKanjiStrSeparate(strwinMenuInfo[0], 0);
-        } else {
+        }
+        else {
             str = ccKanjiStrSeparate(strwinMenuInfo[1], 0);
         }
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
@@ -12970,11 +12983,13 @@ void ccMenuCtrl::StrwinMenu()
         if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select == 0) {
                 saveData->strWinMode = 1;
                 str = ccKanjiStrSeparate(strwinMenuInfo[0], 0);
-            } else {
+            }
+            else {
                 saveData->strWinMode = 0;
                 str = ccKanjiStrSeparate(strwinMenuInfo[1], 0);
             }
@@ -12986,18 +13001,20 @@ void ccMenuCtrl::StrwinMenu()
     }
 }
 
-#line 13219
 void ccMenuCtrl::StrwinMenuDisp()
-{ ccMenuList* ml; int n0; int n1; int n2; int i;
+{
+    ccMenuList* ml;
+    int n0;
+    int n1;
+    int n2;
+    int i;
     ml = &menuList[menu];
     n0 = 214;
     n1 = 264;
     n2 = ml->x;
-#pragma stale_hascall(1)
 
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
-
 
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
@@ -13007,15 +13024,16 @@ void ccMenuCtrl::StrwinMenuDisp()
         if (i == 0) {
             if (saveData->strWinMode) {
                 menuKanji->SetColor(6);
-            } else {
+            }
+            else {
                 menuKanji->SetColor(7);
             }
         }
         else if (!saveData->strWinMode) {
             menuKanji->SetColor(6);
-        } else {
+        }
+        else {
             menuKanji->SetColor(7);
-
         }
         menuKanji->SetAlpha(kanjiAlpha);
         menuKanji->SetPos(n0, i * 20 + n1);
@@ -13023,10 +13041,14 @@ void ccMenuCtrl::StrwinMenuDisp()
     }
 }
 
-#line 13260
 // Player-character talk; the first opens their trade record
 void ccMenuCtrl::SpcMenu()
-{ ccMenuList* ml; ccCharBaseParam* base; ccEvMsgData** msgp; ccEvMsgData* msg; int i;
+{
+    ccMenuList* ml;
+    ccCharBaseParam* base;
+    ccEvMsgData** msgp;
+    ccEvMsgData* msg;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -13052,12 +13074,6 @@ void ccMenuCtrl::SpcMenu()
             }
         }
 
-
-
-
-
-
-
         talkNum = 1;
         proccess++;
         break;
@@ -13070,8 +13086,6 @@ void ccMenuCtrl::SpcMenu()
             break;
         }
         if (game->inBattle) {
-
-
             cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
             CloseMenu();
             ccMsg->Close();
@@ -13084,12 +13098,11 @@ void ccMenuCtrl::SpcMenu()
                 cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
             }
 
-
             CloseMenu();
             ccMsg->Close();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccEvVoiceStop();
-
 
             if (ml->select) {
                 ccChangeCmndTarget(0);
@@ -13100,11 +13113,16 @@ void ccMenuCtrl::SpcMenu()
         break;
     }
 }
-#line 13340
 
 // Town PCs: IDs 66..79 trade; 30..65, 120, 121 and 180..183 only chat
 void ccMenuCtrl::PcMenu()
-{ ccMenuList* ml; int tf; ccCharBaseParam* base; ccEvMsgData** msgp; ccEvMsgData* msg; int i;
+{
+    ccMenuList* ml;
+    int tf;
+    ccCharBaseParam* base;
+    ccEvMsgData** msgp;
+    ccEvMsgData* msg;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -13123,14 +13141,17 @@ void ccMenuCtrl::PcMenu()
                 msg = (ccEvMsgData*)base->msg;
 
                 if (base->id >= 66 && base->id < 80) {
-                    msgp = (ccEvMsgData**)msg; msg = msgp[0];
+                    msgp = (ccEvMsgData**)msg;
+                    msg = msgp[0];
                     tf = 1;
                     talkTradeFlag = 0;
-                } else if ((base->id >= 30 && base->id <= 65) || base->id == 181 || base->id == 180 || base->id == 182 || base->id == 183
-                           || base->id == 121 || base->id == 120) {
+                }
+                else if ((base->id >= 30 && base->id <= 65) || base->id == 181 || base->id == 180 || base->id == 182 || base->id == 183 || base->id == 121
+                         || base->id == 120) {
                     talkNum = rand() % 3;
                     talkLoopCnt = 0;
-                    msgp = (ccEvMsgData**)msg; msg = msgp[0];
+                    msgp = (ccEvMsgData**)msg;
+                    msg = msgp[0];
                     ml->y = 2;
                 }
                 else {
@@ -13141,19 +13162,24 @@ void ccMenuCtrl::PcMenu()
             }
             ml->select = 0;
 
-
             if (CheckTradeCount(CharBaseType(cmndTarget), CharBaseIdNoCSE(cmndTarget)) < 0) {
                 AddTradeCount(CharBaseType(cmndTarget), CharBaseIdNoCSE(cmndTarget));
             }
         }
-        i = base->id; if (i >= 66 && i < 80) {
+        i = base->id;
+        if (i >= 66 && i < 80) {
             if (tf) {
                 tf = rand() % 3;
-            } else {
+            }
+            else {
                 tf = talkNum;
-                if (tf < 0) { tf = 0; }
-                if (tf > 2) { tf = 2;
-                } }
+                if (tf < 0) {
+                    tf = 0;
+                }
+                if (tf > 2) {
+                    tf = 2;
+                }
+            }
             talkNum = -1;
 
             for (i = 0; i < 3; i++) {
@@ -13162,13 +13188,16 @@ void ccMenuCtrl::PcMenu()
                     break;
                 }
                 tf++;
-                if (tf > 2) { tf = 0; }
+                if (tf > 2) {
+                    tf = 0;
+                }
             }
             ml->y = 2;
         }
         proccess++;
         break;
-    case 1: { int i;
+    case 1: {
+        int i;
         Select(0, 0, 0);
 
         if (!ccCheckTarget(cmndTarget) || game->inBattle) {
@@ -13183,7 +13212,8 @@ void ccMenuCtrl::PcMenu()
             }
             CloseMenu();
             ccMsg->Close();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select) {
                 ccChangeCmndTarget(0);
             }
@@ -13191,13 +13221,15 @@ void ccMenuCtrl::PcMenu()
             ccMsg->Close();
         }
         break;
-    } }
+    }
+    }
 }
 
-#line 13436
 // Closes on talk end, lost target, or battle
 void ccMenuCtrl::NpcMenu()
-{ ccCharBaseParam* base; ccEvMsgData* msg;
+{
+    ccCharBaseParam* base;
+    ccEvMsgData* msg;
     switch (proccess) {
     case 0:
         if (ccCheckTarget(cmndTarget)) {
@@ -13206,10 +13238,12 @@ void ccMenuCtrl::NpcMenu()
                 cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
                 msg = (ccEvMsgData*)base->msg;
                 OpenTalk(msg, CharBaseName(cmndTarget));
-            } else {
+            }
+            else {
                 CloseMenu();
             }
-        } else {
+        }
+        else {
             CloseMenu();
         }
         proccess++;
@@ -13226,11 +13260,14 @@ void ccMenuCtrl::NpcMenu()
         break;
     }
 }
-#line 13488
 
-#line 13474
 void ccMenuCtrl::VenderMenu()
-{ ccMenuList* ml; ccCharBaseParam* base; ccEvMsgData** msgp; ccEvMsgData* msg; int i;
+{
+    ccMenuList* ml;
+    ccCharBaseParam* base;
+    ccEvMsgData** msgp;
+    ccEvMsgData* msg;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -13274,7 +13311,8 @@ void ccMenuCtrl::VenderMenu()
             mapStatus = 1;
             CloseMenu();
             ccMsg->Close();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select) {
                 if (!still) {
                     ccSleepAllThread();
@@ -13290,11 +13328,14 @@ void ccMenuCtrl::VenderMenu()
         break;
     }
 }
-#line 13560
 
-#line 13542
 void ccMenuCtrl::RecorderMenu()
-{ ccMenuList* ml; ccCharBaseParam* base; ccEvMsgData** msgp; ccEvMsgData* msg; int i;
+{
+    ccMenuList* ml;
+    ccCharBaseParam* base;
+    ccEvMsgData** msgp;
+    ccEvMsgData* msg;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -13338,7 +13379,8 @@ void ccMenuCtrl::RecorderMenu()
             mapStatus = 1;
             CloseMenu();
             ccMsg->Close();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select) {
                 if (!still) {
                     ccSleepAllThread();
@@ -13352,11 +13394,14 @@ void ccMenuCtrl::RecorderMenu()
         break;
     }
 }
-#line 13631
 
-#line 13608
 void ccMenuCtrl::FairyshopMenu()
-{ ccMenuList* ml; ccCharBaseParam* base; ccEvMsgData** msgp; ccEvMsgData* msg; int i;
+{
+    ccMenuList* ml;
+    ccCharBaseParam* base;
+    ccEvMsgData** msgp;
+    ccEvMsgData* msg;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -13400,7 +13445,8 @@ void ccMenuCtrl::FairyshopMenu()
             mapStatus = 1;
             CloseMenu();
             ccMsg->Close();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select) {
                 if (!still) {
                     ccSleepAllThread();
@@ -13414,14 +13460,17 @@ void ccMenuCtrl::FairyshopMenu()
         break;
     }
 }
-#line 13702
 
-#line 13673
 // Grunty breeder: trade or one of three lessons
 void ccMenuCtrl::BreederMenu()
-{ ccMenuList* ml; char str[177]; short* dt; ccCharBaseParam* base; ccEvMsgData** msg; int i;
+{
+    ccMenuList* ml;
+    char str[177];
+    short* dt;
+    ccCharBaseParam* base;
+    ccEvMsgData** msg;
+    int i;
     ml = &menuList[menu];
-
 
     switch (proccess) {
     case 0:
@@ -13433,7 +13482,7 @@ void ccMenuCtrl::BreederMenu()
         str[0] = 0;
         dt = ml->data;
         ccKanjiStrcat(str, NextListName(dt), 16);
-        // Mutation: with the Flag Race open the breeder offers its entry and records
+        // With the Flag Race open the breeder offers its entry and records
         if (pgAdultCnt < 3 || saveData->mailList[324] < 3) {
             ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 0), 16);
             ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 1), 16);
@@ -13457,7 +13506,6 @@ void ccMenuCtrl::BreederMenu()
         }
 
         if (saveData->GetItemNum(0, 15, 49) <= 0) {
-
             talkNum = 1;
         }
         else {
@@ -13485,12 +13533,14 @@ void ccMenuCtrl::BreederMenu()
             mapStatus = 1;
             CloseMenu();
             ccMsg->Close();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select != 0) {
                 if (pgAdultCnt < 3 || saveData->mailList[324] < 3) {
                     menuStatus = 3;
                     proccess++;
-                } else if (ml->select == 1) {
+                }
+                else if (ml->select == 1) {
                     ChangeMenu(88);
                     ccMsg->Close();
                 }
@@ -13498,7 +13548,8 @@ void ccMenuCtrl::BreederMenu()
                     ChangeMenu(89);
                     ccMsg->Close();
                 }
-            } else {
+            }
+            else {
                 ChangeMenu();
                 ccMsg->Close();
             }
@@ -13509,10 +13560,12 @@ void ccMenuCtrl::BreederMenu()
             cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
             if (game->town == 1) {
                 OpenTalk(breedTeachMsgTbl[ml->select - 1], CharBaseName(cmndTarget));
-            } else {
+            }
+            else {
                 OpenTalk(breedTeachMsgTbl2[ml->select - 1], CharBaseName(cmndTarget));
             }
-        } else {
+        }
+        else {
             changeCamera(1);
             mapStatus = 1;
             CloseMenu();
@@ -13529,9 +13582,7 @@ void ccMenuCtrl::BreederMenu()
         break;
     }
 }
-#line 13809
 
-#line 13773
 // A full stack loses the item; no free slot offers a swap
 void ccMenuCtrl::GetItemMenu()
 {
@@ -13542,21 +13593,13 @@ void ccMenuCtrl::GetItemMenu()
     char* imp;
     int num;
 
-    il = 0; // UNUSED: for DWARF
     ml = &menuList[menu]; // Unused
     mlPrev = &menuList[ml->prev];
-
-
 
     switch (proccess) {
     case 0:
         ml->disp = 4;
         menuStatus = 0;
-
-
-
-
-
 
         strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 0));
         strcat(str[0], "#G");
@@ -13565,7 +13608,8 @@ void ccMenuCtrl::GetItemMenu()
 
         if ((itemNum >> 16) != 15) {
             ccMsg->OpenInfo(str[0], 0, 0, 0, -1, -1);
-        } else {
+        }
+        else {
             ccMsg->OpenInfo(str[0], ccKanjiStrSeparate(getItemMenuStr, 8), 0, 0, -1, -1);
         }
         ccSeOn(74);
@@ -13587,18 +13631,17 @@ void ccMenuCtrl::GetItemMenu()
         if ((itemNum >> 16) == 15) {
             imp = saveData->GetImpItemList();
             if (imp[itemNum & 0xFFFF] >= 99) {
-
                 proccess = 10;
                 break;
-            } }
+            }
+        }
         else {
             num = saveData->GetItemNum(0, itemNum >> 16, itemNum & 0xFFFF);
             if (num >= 99) {
-
                 proccess = 10;
-                break; }
+                break;
+            }
             if (num <= 0 && saveData->GetItemSlot(0) < 0) {
-
                 proccess = 20;
                 break;
             }
@@ -13614,7 +13657,8 @@ void ccMenuCtrl::GetItemMenu()
             if (waitCount++ > 6) {
                 BackMenu();
             }
-        } else {
+        }
+        else {
             CloseMenu();
             if (ml->prev == 84) {
                 panelStatus = 3;
@@ -13628,13 +13672,6 @@ void ccMenuCtrl::GetItemMenu()
         }
         break;
     case 10:
-
-
-
-
-
-
-
 
         strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 1));
         strcat(str[0], "#G");
@@ -13654,12 +13691,6 @@ void ccMenuCtrl::GetItemMenu()
         break;
     case 12:
         if (ccMsg->Check(0)) {
-
-
-
-
-
-
             strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
             strcat(str[0], "#G");
             strcat(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
@@ -13687,7 +13718,8 @@ void ccMenuCtrl::GetItemMenu()
             if (waitCount++ > 6) {
                 BackMenu();
             }
-        } else {
+        }
+        else {
             CloseMenu();
             if (ml->prev == -1) {
                 panelStatus = 3;
@@ -13698,9 +13730,6 @@ void ccMenuCtrl::GetItemMenu()
         }
         break;
     case 20:
-
-
-
 
         menuStatus = 1;
         ml->disp = 11;
@@ -13724,21 +13753,13 @@ void ccMenuCtrl::GetItemMenu()
                 proccess++;
             }
             else {
-
                 ccMsg->Close();
                 trapNum = itemNum;
                 ChangeMenu(30);
-            } } break;
+            }
+        }
+        break;
     case 22:
-
-
-
-
-
-
-
-
-
 
         strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
         strcat(str[0], "#G");
@@ -13766,7 +13787,8 @@ void ccMenuCtrl::GetItemMenu()
             if (waitCount++ > 6) {
                 BackMenu();
             }
-        } else {
+        }
+        else {
             CloseMenu();
             if (ml->prev == -1) {
                 panelStatus = 3;
@@ -13778,17 +13800,17 @@ void ccMenuCtrl::GetItemMenu()
         break;
     }
 }
-#line 14023
 
-#line 14022
 // item < 0 rolls from the table that type selects
 int ccMenuCtrl::AreaItem(int in, int ltype)
-{ int ofs; int* il; EVENTAREA_INFO* info; WORDPARAM* wp;
+{
+    int ofs;
+    int* il;
+    EVENTAREA_INFO* info;
+    WORDPARAM* wp;
     ofs = 0;
 
     if (in < 0) {
-
-
         switch (ltype) {
         case 0:
             il = ItemBoxList[AreaListIndex(game->server)];
@@ -13812,7 +13834,6 @@ int ccMenuCtrl::AreaItem(int in, int ltype)
         }
 
         if (game->field) {
-
             info = worldman->GetEventAreaInfo();
             ofs += info->item;
         }
@@ -13823,32 +13844,41 @@ int ccMenuCtrl::AreaItem(int in, int ltype)
         }
         ofs += game->floor + 1;
         ofs += rand() % 5;
-        if (ofs > 129) { ofs = 129; }
+        if (ofs > 129) {
+            ofs = 129;
+        }
         il += ofs;
         in = *il;
     }
 
     return in;
 }
-#line 14078
 
 // Bag full: discard a stack to take the item in trapNum
 void ccMenuCtrl::ReplaceItemMenu()
-{ ccMenuList* ml; ccMenuList* mlPrev; ccItemList itlist[40]; ccItemList* il; char str[2][51]; int i; int x; ccMsgData m;
+{
+    ccMenuList* ml;
+    ccMenuList* mlPrev;
+    ccItemList itlist[40];
+    ccItemList* il;
+    char str[2][51];
+    int i;
+    int x;
+    ccMsgData m;
     ml = &menuList[menu];
     mlPrev = &menuList[ml->prev];
-
-
-
-
 
     switch (proccess) {
     case 0:
         exceptionDisp = 1;
         ml->pageNum = 5;
 
-        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
-        } if (ml->page < 0) { ml->page = 0; }
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
         SetItemList(0, ml->page, itlist, 1);
         proccess++;
         break;
@@ -13864,7 +13894,6 @@ void ccMenuCtrl::ReplaceItemMenu()
         il = &itlist[ml->select];
 
         if (ccSys->pad[0].push & 0x10) {
-
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
@@ -13878,7 +13907,8 @@ void ccMenuCtrl::ReplaceItemMenu()
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
             proccess = 10;
-            break; }
+            break;
+        }
         if (i == saveData->assignPADok) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -13896,19 +13926,9 @@ void ccMenuCtrl::ReplaceItemMenu()
         break;
     case 2:
 
-
-
         if (menuStatus == 0) {
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
-
-
-
-
-
-
-
-
 
             strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 11));
             strcat(str[0], "#G");
@@ -13946,7 +13966,8 @@ void ccMenuCtrl::ReplaceItemMenu()
             menuStatus = 3;
             ccMsg->Close();
             proccess++;
-        } else if ((i == saveData->assignPADok && ml->select == 1) || i == saveData->assignPADcancel) {
+        }
+        else if ((i == saveData->assignPADok && ml->select == 1) || i == saveData->assignPADcancel) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
@@ -13956,7 +13977,6 @@ void ccMenuCtrl::ReplaceItemMenu()
         break;
     case 4:
 
-
         if (menuStatus == 0) {
             ml->disp = 4;
             ml->select = waitCount;
@@ -13965,13 +13985,6 @@ void ccMenuCtrl::ReplaceItemMenu()
 
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
-
-
-
-
-
-
-
 
             strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 5));
             strcat(str[0], "#G");
@@ -14003,7 +14016,8 @@ void ccMenuCtrl::ReplaceItemMenu()
         if (waitCount++ > 8) {
             if (mlPrev->prev == 67) {
                 ChangeMenu(67);
-            } else {
+            }
+            else {
                 CloseMenu();
                 if (mlPrev->prev == -1) {
                     panelStatus = 3;
@@ -14016,7 +14030,6 @@ void ccMenuCtrl::ReplaceItemMenu()
         }
         break;
     case 100:
-
 
         if (menuStatus == 0) {
             menuStatus = 1;
@@ -14031,16 +14044,8 @@ void ccMenuCtrl::ReplaceItemMenu()
         break;
     case 10:
 
-
-
-
         if (menuStatus == 0) {
             SetItemList(0, ml->page, itlist, 0);
-
-
-
-
-
 
             strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 10));
             strcat(str[0], "#G");
@@ -14075,7 +14080,8 @@ void ccMenuCtrl::ReplaceItemMenu()
             menuStatus = 3;
             ccMsg->Close();
             proccess++;
-        } else if ((i == saveData->assignPADok && ml->select == 1) || i == saveData->assignPADcancel) {
+        }
+        else if ((i == saveData->assignPADok && ml->select == 1) || i == saveData->assignPADcancel) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
@@ -14085,18 +14091,11 @@ void ccMenuCtrl::ReplaceItemMenu()
         break;
     case 12:
 
-
         if (menuStatus == 0) {
             ml->disp = 4;
             ml->select = waitCount;
             ml->x = ml->sx;
             ml->y = ml->sy;
-
-
-
-
-
-
 
             strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
             strcat(str[0], "#G");
@@ -14124,7 +14123,8 @@ void ccMenuCtrl::ReplaceItemMenu()
         if (waitCount++ > 8) {
             if (mlPrev->prev == 67) {
                 ChangeMenu(67);
-            } else {
+            }
+            else {
                 CloseMenu();
                 if (mlPrev->prev == -1) {
                     panelStatus = 3;
@@ -14136,13 +14136,17 @@ void ccMenuCtrl::ReplaceItemMenu()
     }
 }
 
-#line 14387
 // temp[0] picks the party member; Triangle opens equipment details
 void ccMenuCtrl::ItemStatusMenu()
-{ ccMenuList* ml; ccItemList itlist[40]; int y; ccChar* cmnd; int i; int x; ccItemList* il;
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    int y;
+    ccChar* cmnd;
+    int i;
+    int x;
+    ccItemList* il;
     ml = &menuList[menu];
-
-
 
     y = 0;
     cmnd = 0;
@@ -14165,8 +14169,12 @@ void ccMenuCtrl::ItemStatusMenu()
         bgStatus = 1;
         ml->pageNum = 5;
 
-        if (ml->page >= ml->pageNum) ml->page = ml->pageNum - 1;
-        if (ml->page < 0) ml->page = 0;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
 
         SetItemList(cmnd->base->id, ml->page, itlist, 1);
         proccess++;
@@ -14182,13 +14190,14 @@ void ccMenuCtrl::ItemStatusMenu()
         il = &itlist[ml->select];
 
         if (ccSys->pad[0].push & 0x10) {
-
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
                 ChangeMenu(64);
                 break;
-            } } {
+            }
+        }
+        {
             int i;
             i = OkCancelPush();
             if (i == saveData->assignPADcancel) {
@@ -14203,13 +14212,13 @@ void ccMenuCtrl::ItemStatusMenu()
         break;
     }
 }
-#line 14417
 
-#line 14457
 void ccMenuCtrl::ItemStatusMenuDisp()
-{ int y; int fn; ccChar* cmnd;
+{
+    int y;
+    int fn;
+    ccChar* cmnd;
     ItemMenuDisp();
-
 
     y = 0;
 
@@ -14233,12 +14242,11 @@ void ccMenuCtrl::ItemStatusMenuDisp()
     nameKanji->SetPos(112.0f, 33.0f);
     nameKanji->MakePacket(fn + 2, 1);
 }
-#line 14446
 
-#line 14490
 // trapNum set, or 1 in 8, rolls from the danger list
 void ccMenuCtrl::ItemBoxMenu()
-{ ccEntryParam* ent;
+{
+    ccEntryParam* ent;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -14271,7 +14279,6 @@ void ccMenuCtrl::ItemBoxMenu()
         }
 
         if (trapNum >= 0 || !(rand() & 7)) {
-
             itemNum = AreaItem(itemNum, 1);
         }
         else {
@@ -14285,11 +14292,11 @@ void ccMenuCtrl::ItemBoxMenu()
         break;
     }
 }
-#line 14494
 
-#line 14548
 void ccMenuCtrl::TrapBoxMenu()
-{ ccEntryParam* ent; int tn;
+{
+    ccEntryParam* ent;
+    int tn;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -14315,7 +14322,8 @@ void ccMenuCtrl::TrapBoxMenu()
             }
             if (trapNum == -1) {
                 proccess = 6;
-            } else {
+            }
+            else {
                 proccess++;
             }
         }
@@ -14340,7 +14348,8 @@ void ccMenuCtrl::TrapBoxMenu()
             OpenInfo2(ccKanjiStrSeparate(getTrapMenuStr, 0), ccKanjiStrSeparate(getTrapMenuStr, tn));
             waitCount = 0;
             proccess++;
-        } break;
+        }
+        break;
     case 3:
         if (waitCount++ > 8) {
             proccess++;
@@ -14366,12 +14375,12 @@ void ccMenuCtrl::TrapBoxMenu()
         break;
     }
 }
-#line 14580
 
-#line 14632
 // Reports the skill effect the symbol grants
 void ccMenuCtrl::SymbolMenu()
-{ char str[39]; ccSkillParam* sk;
+{
+    char str[39];
+    ccSkillParam* sk;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -14399,9 +14408,6 @@ void ccMenuCtrl::SymbolMenu()
 
         sk = ccGetSkillParam(trapNum);
 
-
-
-
         strcpy(str, getSkillMenuStr);
         strcat(str, sk->name);
         strcat(str, "#W!");
@@ -14417,8 +14423,6 @@ void ccMenuCtrl::SymbolMenu()
         break;
     case 4:
         if (ccMsg->Check(0)) {
-
-
             AddSymbolCount(saveData);
             ccMsg->Close();
             CloseMenu();
@@ -14426,12 +14430,11 @@ void ccMenuCtrl::SymbolMenu()
         break;
     }
 }
-#line 14635
 
-#line 14695
 // Collects the target's virus core
 void ccMenuCtrl::VirusMenu()
-{ ccEntryParam* ent;
+{
+    ccEntryParam* ent;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -14464,12 +14467,11 @@ void ccMenuCtrl::VirusMenu()
         break;
     }
 }
-#line 14676
 
-#line 14736
 // Breaks the object; 1 in 3 yields an area item
 void ccMenuCtrl::ItemObjMenu()
-{ ccEntryParam* ent;
+{
+    ccEntryParam* ent;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -14502,12 +14504,12 @@ void ccMenuCtrl::ItemObjMenu()
         }
         ccChangeCmndTarget(0);
 
-
         AddItemObjCount(saveData);
         if (rand() % 3 == 0) {
             waitCount = 0;
             proccess++;
-        } else {
+        }
+        else {
             cmndTargetFix = 0;
             CloseMenu();
         }
@@ -14526,11 +14528,11 @@ void ccMenuCtrl::ItemObjMenu()
         break;
     }
 }
-#line 14740
 
-#line 14803
 void ccMenuCtrl::TrapObjMenu()
-{ ccEntryParam* ent; int tn;
+{
+    ccEntryParam* ent;
+    int tn;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -14576,7 +14578,8 @@ void ccMenuCtrl::TrapObjMenu()
             }
             if (trapNum == -1) {
                 proccess = 4;
-            } else {
+            }
+            else {
                 proccess++;
             }
         }
@@ -14601,7 +14604,8 @@ void ccMenuCtrl::TrapObjMenu()
             OpenInfo2(ccKanjiStrSeparate(getTrapMenuStr, 0), ccKanjiStrSeparate(getTrapMenuStr, tn));
             waitCount = 0;
             proccess++;
-        } break;
+        }
+        break;
     case 6:
         if (waitCount++ > 10) {
             proccess++;
@@ -14621,12 +14625,11 @@ void ccMenuCtrl::TrapObjMenu()
         break;
     }
 }
-#line 14841
 
-#line 14901
 // Three items, shown by the data drain sub menu
 void ccMenuCtrl::ItemIdolMenu()
-{ ccEntryParam* ent;
+{
+    ccEntryParam* ent;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -14666,15 +14669,24 @@ void ccMenuCtrl::ItemIdolMenu()
         break;
     }
 }
-#line 14884
 
 // Time-ranking prizes, first place first; category << 16 | ID
 static int timeIdolItem[5] = { 0x00000040, 0x00090042, 0x00080041, 0x00070042, 0x00060043 };
 
-#line 14956
 // Dungeon clear time; prizes for a new ranking
 void ccMenuCtrl::TimeIdolMenu()
-{ int t; int th; int tm; int ts; char strT[20]; char strTemp[33]; int ro; int r; int i; char str[3][64]; ccMsgData m;
+{
+    int t;
+    int th;
+    int tm;
+    int ts;
+    char strT[20];
+    char strTemp[33];
+    int ro;
+    int r;
+    int i;
+    char str[3][64];
+    ccMsgData m;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -14700,10 +14712,11 @@ void ccMenuCtrl::TimeIdolMenu()
 
         t = game->GetGameCnt(2);
         th = t / 216000;
-        if (th > 99) th = 99;
+        if (th > 99) {
+            th = 99;
+        }
         tm = t % 216000 / 3600;
         ts = t % 3600 / 60;
-
 
         dec2sjis(th, strTemp, 2, 2);
         strcpy(strT, strTemp);
@@ -14714,15 +14727,13 @@ void ccMenuCtrl::TimeIdolMenu()
         dec2sjis(ts, strTemp, 2, 2);
         strcat(strT, strTemp);
 
-
         ro = saveData->GetTimeIdolRank();
-        if (ro < 0) ro = 5;
-
+        if (ro < 0) {
+            ro = 5;
+        }
 
         r = saveData->CheckTimeIdolRankIn(t);
         if (r >= 0) {
-
-
             if (r < ro) {
                 // One prize per place gained
                 t = 2;
@@ -14738,7 +14749,6 @@ void ccMenuCtrl::TimeIdolMenu()
                 drainItemCnt = 1;
                 drainItem[0] = 0xB0036;
                 if (r == ro) {
-
                     saveData->SetTimeIdolRank(r, saveData->plName, strT);
                 }
                 proccess++;
@@ -14751,30 +14761,20 @@ void ccMenuCtrl::TimeIdolMenu()
             proccess++;
         }
 
-
-
         strcpy(str[0], ccKanjiStrSeparate(timeIdolMenuHelp[3], 0));
         strcat(str[0], strT);
         if (t == 2) {
-
-
-
-
-
-
             strcpy(str[1], ccKanjiStrSeparate(timeIdolMenuHelp[t], 0));
             strcat(str[1], ccKanjiStrSeparate(timeIdolMenuStr, r));
             strcat(str[1], ccKanjiStrSeparate(timeIdolMenuHelp[t], 1));
 
             strcpy(str[2], ccKanjiStrSeparate(timeIdolMenuHelp[t], 1));
             strcpy(str[2], ccKanjiStrSeparate(timeIdolMenuStr, r + 5));
-
-        } else {
+        }
+        else {
             strcpy(str[1], ccKanjiStrSeparate(timeIdolMenuHelp[t], 0));
             strcpy(str[2], ccKanjiStrSeparate(timeIdolMenuHelp[t], 1));
         }
-
-
 
         m.emode = 0x100;
         m.str[0] = 0;
@@ -14792,12 +14792,13 @@ void ccMenuCtrl::TimeIdolMenu()
         break;
     }
 }
-#line 15003
 
-#line 15082
 // Asks whether to throw an item in
 void ccMenuCtrl::FountainMenu()
-{ ccMenuList* ml; char* strH; int i;
+{
+    ccMenuList* ml;
+    char* strH;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -14806,8 +14807,6 @@ void ccMenuCtrl::FountainMenu()
         bgStatus = 1;
         cmndTargetFix = 1;
         ccChangeCmndTarget(0);
-
-
 
         strH = fountainMenuHelp[0];
         OpenInfo3(ccKanjiStrSeparate(strH, 0), ccKanjiStrSeparate(strH, 1), ccKanjiStrSeparate(strH, 2), -20, 0);
@@ -14828,10 +14827,12 @@ void ccMenuCtrl::FountainMenu()
             if (ml->select == 1) {
                 cmndTargetFix = 0;
                 CloseMenu();
-            } else {
+            }
+            else {
                 ChangeMenu(41);
             }
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -14842,7 +14843,6 @@ void ccMenuCtrl::FountainMenu()
         break;
     }
 }
-#line 15049
 
 // Picks the equipment to throw in
 void ccMenuCtrl::FountainMenu2()
@@ -14906,7 +14906,8 @@ void ccMenuCtrl::FountainMenu2()
             menuWindowPr->InitCursol(1);
             cmndTargetFix = 0;
             CloseMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             itemNum = (il->category << 16) | il->id;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -14947,7 +14948,8 @@ void ccMenuCtrl::FountainMenu3()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -15191,7 +15193,8 @@ void ccMenuCtrl::FountainMenu3()
                     ccEntryCmnd(ch);
                     ccRestoreSpcCondition(ch);
                     ch->ConditionAdjustment();
-                    ch->skillID = 0; ch->skillStatus = 0;
+                    ch->skillID = 0;
+                    ch->skillStatus = 0;
                     ch->ai->manualSW = 0;
                     if (ch != plw.pw && ch->condition.dead == 0) {
                         ch->cloak = 1.0f;
@@ -15259,7 +15262,8 @@ void ccMenuCtrl::FountainMenu3()
                     if (ca < 6) {
                         if (worldman->GetBG() == 0 || worldman->GetBG() == 3) {
                             inp = 2;
-                        } else if (worldman->GetBG() == 1 || worldman->GetBG() == 2) {
+                        }
+                        else if (worldman->GetBG() == 1 || worldman->GetBG() == 2) {
                             inp = 1;
                         }
                         else {
@@ -15268,7 +15272,8 @@ void ccMenuCtrl::FountainMenu3()
                     }
                     else if (worldman->GetBG() == 0 || worldman->GetBG() == 3) {
                         inp = -1;
-                    } else if (worldman->GetBG() == 1 || worldman->GetBG() == 2) {
+                    }
+                    else if (worldman->GetBG() == 1 || worldman->GetBG() == 2) {
                         inp = 1;
                     }
                     else {
@@ -15278,7 +15283,8 @@ void ccMenuCtrl::FountainMenu3()
                     inx += inp;
                     if (inx < 0) {
                         inx = 0;
-                    } else if (inx > f_limitTbl[elv]) {
+                    }
+                    else if (inx > f_limitTbl[elv]) {
                         inx = f_limitTbl[elv];
                     }
 
@@ -15288,7 +15294,8 @@ void ccMenuCtrl::FountainMenu3()
                     if (inp >= 2) {
                         inp = 26;
                         ccSeOn(92);
-                    } else if (inp == 1) {
+                    }
+                    else if (inp == 1) {
                         inp = 27;
                         ccSeOn(91);
                     }
@@ -15352,10 +15359,7 @@ void ccMenuCtrl::FountainMenuDisp2()
     int x;
     int y;
 
-    il0 = 0; // UNUSED: for DWARF
-    x = 0; // UNUSED: for DWARF
     ml = &menuList[menu];
-#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
         y = ml->y;
@@ -15402,16 +15406,17 @@ void ccMenuCtrl::FountainMenuDisp2()
     menuKanji->Extract(str);
 }
 
-#line 15765
 // Spirit's name tag; area level 4+ uses the second name set
 void ccMenuCtrl::FountainMenuDisp3()
-{ int elv; char* strN; char str[32];
+{
+    int elv;
+    char* strN;
+    char str[32];
     elv = game->server;
     if (worldman->wordparam->areaLevel > 3) {
         elv += 5;
     }
     strN = ccKanjiStrSeparate(fountainNameStr, elv);
-
 
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
@@ -15427,12 +15432,11 @@ void ccMenuCtrl::FountainMenuDisp3()
     settingKanji[0]->SetPos(60.0f, 101.0f);
     settingKanji[0]->MakePacket(0, 1);
 }
-#line 15641
 
-#line 15795
 // Grunty food: item 0xF0000 | (object ID + 4)
 void ccMenuCtrl::FoodMenu()
-{ int gid;
+{
+    int gid;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -15467,12 +15471,14 @@ void ccMenuCtrl::FoodMenu()
         break;
     }
 }
-#line 15683
 
-#line 15838
 // Wild grunty: one of three random lines
 void ccMenuCtrl::NorainuMenu()
-{ ccMenuList* ml; ccCharBaseParam* base; ccEvMsgData* msg; int i;
+{
+    ccMenuList* ml;
+    ccCharBaseParam* base;
+    ccEvMsgData* msg;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -15494,7 +15500,9 @@ void ccMenuCtrl::NorainuMenu()
         }
 
         talkNum = ccRand() & 3;
-        if (talkNum > 2) talkNum = 0;
+        if (talkNum > 2) {
+            talkNum = 0;
+        }
         talkNum++;
         talkNum = talkNum * 2 - 1;
         proccess++;
@@ -15515,7 +15523,8 @@ void ccMenuCtrl::NorainuMenu()
             CloseMenu();
             ccMsg->Close();
             ccEvVoiceStop();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select) {
                 if (!still) {
                     ccSleepAllThread();
@@ -15530,12 +15539,15 @@ void ccMenuCtrl::NorainuMenu()
         break;
     }
 }
-#line 15754
 
-#line 15904
 // Grown grunty; msgNum picks its line
 void ccMenuCtrl::OtonainuMenu()
-{ ccMenuList* ml; ccPGuso* pg; ccCharBaseParam* base; ccEvMsgData* msg; int i;
+{
+    ccMenuList* ml;
+    ccPGuso* pg;
+    ccCharBaseParam* base;
+    ccEvMsgData* msg;
+    int i;
     ml = &menuList[menu];
     pg = (ccPGuso*)cmndTarget;
 
@@ -15576,7 +15588,8 @@ void ccMenuCtrl::OtonainuMenu()
             ccEvVoiceStop();
             CloseMenu();
             ccMsg->Close();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select) {
                 if (!still) {
                     ccSleepAllThread();
@@ -15591,12 +15604,13 @@ void ccMenuCtrl::OtonainuMenu()
         break;
     }
 }
-#line 15824
 
-#line 15968
 // Raised grunty: talk, or feed if food is carried
 void ccMenuCtrl::InuMenu()
-{ ccMenuList* ml; ccCharBaseParam* base; ccEvMsgData* msg;
+{
+    ccMenuList* ml;
+    ccCharBaseParam* base;
+    ccEvMsgData* msg;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -15616,7 +15630,8 @@ void ccMenuCtrl::InuMenu()
             cursolOff = 1;
             ccChangeCmndTarget(0);
             proccess++;
-        } else {
+        }
+        else {
             proccess = 4;
         }
         break;
@@ -15632,7 +15647,8 @@ void ccMenuCtrl::InuMenu()
         break;
     case 3:
         if (!menuFade->CheckFade(fade)) {
-            ccPGuso* pg; menuFade->DeleteFade(fade);
+            ccPGuso* pg;
+            menuFade->DeleteFade(fade);
 
             ccChangeCmndTarget(cmndTargetPrev);
 
@@ -15646,14 +15662,16 @@ void ccMenuCtrl::InuMenu()
             proccess++;
         }
         break;
-    case 4: { ccPGuso* pg;
+    case 4: {
+        ccPGuso* pg;
         exceptionDisp = 1;
         menuStatus = 1;
         proccess++;
         pg = (ccPGuso*)cmndTarget;
         pg->foodMode = 0;
         break;
-    } case 5: {
+    }
+    case 5: {
         int i;
         Select(0, 0, 0);
 
@@ -15663,7 +15681,8 @@ void ccMenuCtrl::InuMenu()
             ccMsg->Close();
             menuStatus = 3;
             proccess = 20;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccEvVoiceStop();
             ccMsg->Close();
             if (ml->select == 0) {
@@ -15672,7 +15691,10 @@ void ccMenuCtrl::InuMenu()
                 pg = (ccPGuso*)cmndTarget;
                 talkNum = pg->msgNum;
             }
-            else { char* imp; int n; ccPGuso* pg; // Food is key items 26..41
+            else {
+                char* imp;
+                int n;
+                ccPGuso* pg; // Food is key items 26..41
                 imp = saveData->GetImpItemList();
                 n = 0;
                 for (i = 26; i < 42; i++) {
@@ -15722,7 +15744,6 @@ void ccMenuCtrl::InuMenu()
         break;
     case 20:
 
-
         fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
         proccess++;
         break;
@@ -15747,13 +15768,12 @@ void ccMenuCtrl::InuMenu()
         break;
     }
 }
-#line 15993
 
 // This town's grunty status panel
-#line 16125
 void ccMenuCtrl::InuMenuDisp()
 {
-    ccMenuList* ml; int i;
+    ccMenuList* ml;
+    int i;
     int x, y;
     GROWTH_PARAM* g;
     // Unused
@@ -15763,8 +15783,6 @@ void ccMenuCtrl::InuMenuDisp()
     menuWindow->SetPos(336.0f, 36.0f);
     menuWindow->DispSquare(9, 6, "STATUS");
 
-
-
     settingKanji[0]->SetColor(7);
     settingKanji[0]->SetAlpha(alpha);
     settingKanji[0]->SetClm(16, 0, 0, 1);
@@ -15773,8 +15791,6 @@ void ccMenuCtrl::InuMenuDisp()
         settingKanji[0]->SetPos(350.0f, i * 20 + 52);
         settingKanji[0]->MakePacket(i, 1);
     }
-
-
 
     g = saveData->GetGrowth(game->town);
     font->SetType(1);
@@ -15794,16 +15810,22 @@ void ccMenuCtrl::InuMenuDisp()
     font->MakeSignedNum(3, g->pure);
 }
 
-#line 16172
 // Feeds the grunty; evolving may give a Grunty Flute
 void ccMenuCtrl::BreedingMenu()
-{ ccMenuList* ml; char str[145]; int i; int my; ccPGuso* pg; char* imp; int mn; char strn[33]; ccCharBaseParam* base; ccEvMsgData* msg;
+{
+    ccMenuList* ml;
+    char str[145];
+    int i;
+    int my;
+    ccPGuso* pg;
+    char* imp;
+    int mn;
+    char strn[33];
+    ccCharBaseParam* base;
+    ccEvMsgData* msg;
     ml = &menuList[menu];
 
-
     pg = (ccPGuso*)cmndTargetPrev;
-
-
 
     switch (proccess) {
     case 0:
@@ -15825,7 +15847,8 @@ void ccMenuCtrl::BreedingMenu()
             }
             exceptionDisp = 1;
             proccess++;
-        } else {
+        }
+        else {
             ccChangeCmndTarget(cmndTargetPrev);
             BackMenu();
         }
@@ -15838,7 +15861,8 @@ void ccMenuCtrl::BreedingMenu()
             menuWindowPr->InitCursol(1);
             ccChangeCmndTarget(cmndTargetPrev);
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             exceptionDisp = 2;
             waitCount = 1;
             menuWindow->InitCursol(1);
@@ -15847,7 +15871,6 @@ void ccMenuCtrl::BreedingMenu()
         }
         break;
     case 2:
-
 
         imp = saveData->GetImpItemList();
         my = 0;
@@ -15866,34 +15889,41 @@ void ccMenuCtrl::BreedingMenu()
             waitCount++;
             if (waitCount > mn) {
                 waitCount = mn;
-            } else {
+            }
+            else {
                 ccSeOn(17);
             }
-        } else if (ccSys->pad[0].repeat & 0x4000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
             waitCount--;
             if (waitCount <= 0) {
                 waitCount = 1;
-            } else {
+            }
+            else {
                 ccSeOn(17);
             }
-        } else if (ccSys->pad[0].repeat & 0x8000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x8000) {
             if (waitCount < mn) {
                 waitCount += 10;
                 ccSeOn(17);
                 if (waitCount > mn) {
                     waitCount = mn;
                 }
-            } else {
+            }
+            else {
                 waitCount = mn;
             }
-        } else if (ccSys->pad[0].repeat & 0x2000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
             if (waitCount > 1) {
                 waitCount -= 10;
                 ccSeOn(17);
                 if (waitCount <= 0) {
                     waitCount = 1;
                 }
-            } else {
+            }
+            else {
                 waitCount = 1;
             }
         }
@@ -15904,7 +15934,8 @@ void ccMenuCtrl::BreedingMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess = 1;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuStatus = 3;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -15914,15 +15945,6 @@ void ccMenuCtrl::BreedingMenu()
     case 3:
 
         if (menuStatus == 0) {
-
-
-
-
-
-
-
-
-
             strcpy(str, ccKanjiStrSeparate(breedingMenuHelp[1], 0));
 
             dec2sjis(waitCount, strn, 16, 0);
@@ -15955,7 +15977,8 @@ void ccMenuCtrl::BreedingMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             if (ml->select == 0) {
                 pg->EntryAffect(plw.pw, 19, (itemNum & 0xFFFF) - 26, waitCount, 0);
@@ -15982,11 +16005,10 @@ void ccMenuCtrl::BreedingMenu()
                 menuWindow->InitCursol(1);
                 menuWindowPr->InitCursol(1);
                 proccess = 0;
-            } }
+            }
+        }
         break;
     case 10:
-
-
 
         switch (pg->growthNum) {
         case 0:
@@ -15997,9 +16019,11 @@ void ccMenuCtrl::BreedingMenu()
         case 2:
             if (waitCount == 0) {
                 OpenEvMsg(&pgEvoMsg[0], 0, -1, -1);
-            } else if (waitCount == 60) {
+            }
+            else if (waitCount == 60) {
                 ChangeEvMsg(&pgEvoMsg[1], 0, -1, -1);
-            } else if (waitCount == 120) {
+            }
+            else if (waitCount == 120) {
                 ccMsg->Close();
             }
             waitCount++;
@@ -16029,11 +16053,9 @@ void ccMenuCtrl::BreedingMenu()
         if (ccMsg->Check(1)) {
             ml->index = 1;
             if (pg->exist) {
-
                 proccess++;
             }
             else if (saveData->GetItemNum(0, 15, 49) > 0) {
-
                 proccess = 20;
             }
             else {
@@ -16056,13 +16078,7 @@ void ccMenuCtrl::BreedingMenu()
         break;
     case 14:
 
-
         if (waitCount++ > 8) {
-
-
-
-
-
             strcpy(str, ccKanjiStrSeparate(getItemMenuStr, 0));
             strcat(str, "#G");
             strcat(str, ccGetItemName(15, 49));
@@ -16087,7 +16103,7 @@ void ccMenuCtrl::BreedingMenu()
         break;
     case 20:
         fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
-        // Mutation: three adult grunties send mail 324 from volume 2 on
+        // Three adult grunties send mail 324 from volume 2 on
         if (volumeNum >= 2 && !saveData->mailList[324]) {
             int n;
             int j;
@@ -16122,32 +16138,54 @@ void ccMenuCtrl::BreedingMenu()
             if (!ml->index) {
                 ccChangeCmndTarget(cmndTargetPrev);
                 BackMenu();
-            } else {
+            }
+            else {
                 pg->EntryAffect(plw.pw, 0, 0, 0, 0);
                 mapStatus = 1;
                 cursolOff = 0;
-                menuNext = -1; menuStatus = 3; bgStatus = 3; if (still == 1) { ccWakeAllThread(); Disp(); ccBreathThread(1); StillOff(); } else { Disp(); ccBreathThread(1); } firstTime = 0;
+                menuNext = -1;
+                menuStatus = 3;
+                bgStatus = 3;
+                if (still == 1) {
+                    ccWakeAllThread();
+                    Disp();
+                    ccBreathThread(1);
+                    StillOff();
+                }
+                else {
+                    Disp();
+                    ccBreathThread(1);
+                }
+                firstTime = 0;
             }
         }
         break;
     }
 }
-#line 16477
 
-#line 16497
 // Preview: green where a parameter rises, red where it falls
 void ccMenuCtrl::BreedingMenuDisp()
-{ ccMenuList* ml; char str[177]; int i; char* imp; int impi; int my; int dy; int x; int y; int df; GROWTH_PARAM* g; FOOD_PARAM* f;
+{
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    char* imp;
+    int impi;
+    int my;
+    int dy;
+    int x;
+    int y;
+    int df;
+    GROWTH_PARAM* g;
+    FOOD_PARAM* f;
     ml = &menuList[menu];
-
-
-
 
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
         menuKanji->SetColor(7);
         font->SetColor(7);
-    } else {
+    }
+    else {
         menuWindow->SetColor(0);
         menuKanji->SetColor(0);
         font->SetColor(0);
@@ -16157,11 +16195,11 @@ void ccMenuCtrl::BreedingMenuDisp()
     menuKanji->SetClm(16, 0, 0, 1);
     font->SetAlpha(alpha);
     font->SetType(1);
-#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 36.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(11, ml->y, ml->dy, ml->my, 0, TitleOf(ml));
-    } else {
+    }
+    else {
         menuWindow->DispSquare(11, ml->y, TitleOf(ml));
     }
 
@@ -16171,14 +16209,15 @@ void ccMenuCtrl::BreedingMenuDisp()
     my = 0;
     dy = 0;
 
-
     for (i = 26; i < 42; i++) {
         if (imp[i] > 0) {
             if (my >= ml->dy) {
                 ccKanjiStrcat(str, ccGetItemName(15, i), 16);
                 if (dy == ml->select - ml->dy) {
                     df = 3;
-                    if (exceptionDisp == 2) { df = 2; }
+                    if (exceptionDisp == 2) {
+                        df = 2;
+                    }
                     menuWindow->DispSelectCursol(39.0f, dy * 20 + 52, 11, dy, alpha, df);
                     impi = i;
                 }
@@ -16196,15 +16235,10 @@ void ccMenuCtrl::BreedingMenuDisp()
     }
     menuKanji->Extract(str);
 
-
-
-
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
     menuWindow->SetPos(336.0f, 36.0f);
     menuWindow->DispSquare(9, 6, "STATUS");
-
-
 
     settingKanji[0]->SetColor(7);
     settingKanji[0]->SetAlpha(alpha);
@@ -16215,17 +16249,16 @@ void ccMenuCtrl::BreedingMenuDisp()
         settingKanji[0]->MakePacket(i, 1);
     }
 
-
-
-
     g = saveData->GetGrowth(game->server);
     if (exceptionDisp == 2) {
         f = &foodTbl[impi - 26];
         if (f->size < 0) {
             font->SetColor(23);
-        } else if (f->size > 0) {
+        }
+        else if (f->size > 0) {
             font->SetColor(20);
-        } else {
+        }
+        else {
             font->SetColor(7);
         }
         font->SetAlpha(alpha);
@@ -16234,9 +16267,11 @@ void ccMenuCtrl::BreedingMenuDisp()
 
         if (f->smell < 0) {
             font->SetColor(23);
-        } else if (f->smell > 0) {
+        }
+        else if (f->smell > 0) {
             font->SetColor(20);
-        } else {
+        }
+        else {
             font->SetColor(7);
         }
         font->SetAlpha(alpha);
@@ -16245,9 +16280,11 @@ void ccMenuCtrl::BreedingMenuDisp()
 
         if (f->crooked < 0) {
             font->SetColor(23);
-        } else if (f->crooked > 0) {
+        }
+        else if (f->crooked > 0) {
             font->SetColor(20);
-        } else {
+        }
+        else {
             font->SetColor(7);
         }
         font->SetAlpha(alpha);
@@ -16256,9 +16293,11 @@ void ccMenuCtrl::BreedingMenuDisp()
 
         if (f->cruel < 0) {
             font->SetColor(23);
-        } else if (f->cruel > 0) {
+        }
+        else if (f->cruel > 0) {
             font->SetColor(20);
-        } else {
+        }
+        else {
             font->SetColor(7);
         }
         font->SetAlpha(alpha);
@@ -16267,9 +16306,11 @@ void ccMenuCtrl::BreedingMenuDisp()
 
         if (f->iq < 0) {
             font->SetColor(23);
-        } else if (f->iq > 0) {
+        }
+        else if (f->iq > 0) {
             font->SetColor(20);
-        } else {
+        }
+        else {
             font->SetColor(7);
         }
         font->SetAlpha(alpha);
@@ -16278,15 +16319,18 @@ void ccMenuCtrl::BreedingMenuDisp()
 
         if (f->pure < 0) {
             font->SetColor(23);
-        } else if (f->pure > 0) {
+        }
+        else if (f->pure > 0) {
             font->SetColor(20);
-        } else {
+        }
+        else {
             font->SetColor(7);
         }
         font->SetAlpha(alpha);
         font->SetPos(434.0f, 152.0f);
         font->MakeSignedNum(3, g->pure + f->pure * waitCount);
-    } else {
+    }
+    else {
         font->SetColor(7);
         font->SetAlpha(alpha);
         font->SetPos(434.0f, 52.0f);
@@ -16303,7 +16347,6 @@ void ccMenuCtrl::BreedingMenuDisp()
         font->MakeSignedNum(3, g->pure);
     }
 
-
     if (exceptionDisp == 2) {
         x = 257;
         y = (ml->select - ml->dy) * 20 + 54;
@@ -16319,12 +16362,20 @@ void ccMenuCtrl::BreedingMenuDisp()
         font->MakeNum(0, 2, waitCount);
     }
 }
-#line 16672
 
-#line 16687
 // Opens the chosen line; traders describe an offer instead
 void ccMenuCtrl::TalkMenu()
-{ ccCharBaseParam* base; ccEvMsgData** msgp; ccEvMsgData* msg; int tf; int i; ccItemList* il; char str[3][62]; char strN[33]; int ln; int mn;
+{
+    ccCharBaseParam* base;
+    ccEvMsgData** msgp;
+    ccEvMsgData* msg;
+    int tf;
+    int i;
+    ccItemList* il;
+    char str[3][62];
+    char strN[33];
+    int ln;
+    int mn;
     switch (proccess) {
     case 0:
         if (ccCheckTarget(cmndTarget)) {
@@ -16336,14 +16387,17 @@ void ccMenuCtrl::TalkMenu()
                 if (base->type & 4) {
                     msg = &msgp[saveData->GetTalkNum(base->id)][talkNum];
                     OpenEvMsg(msg, CharBaseName(cmndTarget), -31, base->id * 2 + 1);
-                } else if (base->type & 8) {
+                }
+                else if (base->type & 8) {
                     if (base->id >= 66 && base->id < 80) {
                         if (!talkTradeFlag) { // Next list that still has stock
                             tf = talkNum;
                             talkNum = -1;
                             for (i = 0; i < 3; i++) {
                                 tf++;
-                                if (tf > 2) { tf = 0; }
+                                if (tf > 2) {
+                                    tf = 0;
+                                }
                                 if (TpcTradeSW(saveData, base->id - 66, tf)) {
                                     talkNum = tf;
                                     break;
@@ -16355,74 +16409,13 @@ void ccMenuCtrl::TalkMenu()
                             talkTradeFlag = 0;
                             il = tpcTradeList[base->id - 66][talkNum];
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                             ln = 0;
                             str[0][0] = 0;
                             str[1][0] = 0;
                             str[2][0] = 0;
-                            mn = 0; { int i;
+                            mn = 0;
+                            {
+                                int i;
                                 for (i = 1; i < 3; i++) {
                                     if (il[i].category >= 0) {
                                         mn++;
@@ -16437,17 +16430,16 @@ void ccMenuCtrl::TalkMenu()
                             strcat(str[ln], ccKanjiStrSeparate(tpcTalkStr, 1));
                             ln++;
 
-
                             dec2sjis(il[1].num, strN, 16, 0);
                             strcpy(str[ln], strN);
                             strcat(str[ln], " #G");
                             strcat(str[ln], ccGetItemName(il[1].category, il[1].id));
                             if (mn == 1) {
                                 strcat(str[ln], "#W.");
-                            } else {
+                            }
+                            else {
                                 strcat(str[ln], "#W, ");
                             }
-
 
                             if (mn >= 2) {
                                 dec2sjis(il[2].num, strN, 16, 0);
@@ -16457,12 +16449,12 @@ void ccMenuCtrl::TalkMenu()
 
                                 if (mn == 2) {
                                     strcat(str[ln], "#W.");
-                                } else {
+                                }
+                                else {
                                     strcat(str[ln], "#W,");
                                 }
                                 ln++;
                             }
-
 
                             if (mn == 3) {
                                 dec2sjis(il[3].num, strN, 16, 0);
@@ -16474,7 +16466,6 @@ void ccMenuCtrl::TalkMenu()
 
                             ccMsgData m;
 
-
                             m.emode = 0;
                             m.str[0] = 0;
                             m.str[1] = str[0];
@@ -16482,7 +16473,8 @@ void ccMenuCtrl::TalkMenu()
                             m.str[3] = str[2];
                             OpenTalk(&m, CharBaseName(cmndTarget));
                         }
-                        else { ccMsgData m;
+                        else {
+                            ccMsgData m;
                             m.emode = 0;
                             m.str[0] = 0;
                             m.str[1] = ccKanjiStrSeparate(tradeMenuHelp[6], 0);
@@ -16490,18 +16482,23 @@ void ccMenuCtrl::TalkMenu()
                             m.str[3] = ccKanjiStrSeparate(tradeMenuHelp[6], 2);
                             OpenTalk(&m, CharBaseName(cmndTarget));
                         }
-                    } else { int tn;
+                    }
+                    else {
+                        int tn;
                         tn = 1;
                         if (talkLoopCnt < 3) {
                             tn = talkNum + (saveData->GetTalkNum(0) + 1) * 3;
                             talkLoopCnt++;
                             talkNum++;
-                            if (talkNum > 2) { talkNum = 0;
-                            } }
+                            if (talkNum > 2) {
+                                talkNum = 0;
+                            }
+                        }
                         msg = msgp[tn];
                         OpenTalk(msg, CharBaseName(cmndTarget));
                     }
-                } else if (base->type & 0x18001F00) {
+                }
+                else if (base->type & 0x18001F00) {
                     if (base->type & 0x08000000) {
                         if (pgAdultCnt < 3 || saveData->mailList[324] < 3) {
                             msg = &msgp[game->server][talkNum];
@@ -16514,14 +16511,17 @@ void ccMenuCtrl::TalkMenu()
                         msg = &msgp[game->server][talkNum];
                     }
                     OpenTalk(msg, CharBaseName(cmndTarget));
-                } else {
+                }
+                else {
                     msg = &((ccEvMsgData*)msgp)[talkNum];
                     OpenEvMsg(msg, CharBaseName(cmndTarget), ccCheckVoiceGrp(base->id), talkNum);
                 }
-            } else {
+            }
+            else {
                 BackMenu();
             }
-        } else {
+        }
+        else {
             CloseMenu();
         }
         proccess++;
@@ -16538,7 +16538,6 @@ void ccMenuCtrl::TalkMenu()
         break;
     }
 }
-#line 16839
 
 // Saved trade lists; town traders 66..79 have three fixed deals
 void ccMenuCtrl::TradeMenu()
@@ -16577,7 +16576,8 @@ void ccMenuCtrl::TradeMenu()
         base = BaseOf(cmndTargetPrev);
         if (base->type & 4) {
             tsil = saveData->GetSpcTradeList(base->id - 1);
-        } else if (base->type & 0x02000018) {
+        }
+        else if (base->type & 0x02000018) {
             if (base->id >= 66 && base->id < 80) {
                 tsil = tpcTradeList[base->id - 66][0];
                 tf = 1;
@@ -16617,7 +16617,9 @@ void ccMenuCtrl::TradeMenu()
         ml->disp = 4;
         if (isn == 0) {
             proccess = 20;
-            break; } if (tsn == 0) {
+            break;
+        }
+        if (tsn == 0) {
             proccess = 30;
             break;
         }
@@ -16707,7 +16709,8 @@ void ccMenuCtrl::TradeMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess = 100;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             drainItem[0] = (il->category << 16) | (il->id & 0xFFFF);
@@ -16827,7 +16830,8 @@ void ccMenuCtrl::TradeSubMenu()
         base = BaseOf(cmndTargetPrev);
         if (base->type & 4) {
             tsil = saveData->GetSpcTradeList(base->id - 1);
-        } else if (base->type & 0x02000018) {
+        }
+        else if (base->type & 0x02000018) {
             if (base->id >= 66 && base->id < 80) {
                 tsil = tpcTradeList[base->id - 66][0];
                 tf = 1;
@@ -16944,14 +16948,16 @@ void ccMenuCtrl::TradeSubMenu()
                     drainItem[1] = -1;
                     temp[1] = 0;
                 }
-            } else if (drainItem[2] == in) {
+            }
+            else if (drainItem[2] == in) {
                 cf = 1;
                 temp[2]--;
                 if (temp[2] <= 0) {
                     drainItem[2] = -1;
                     temp[2] = 0;
                 }
-            } else if (drainItem[3] == in) {
+            }
+            else if (drainItem[3] == in) {
                 cf = 1;
                 temp[3]--;
                 if (temp[3] <= 0) {
@@ -16969,7 +16975,8 @@ void ccMenuCtrl::TradeSubMenu()
                 menuWindowPr->InitCursol(1);
                 ccSeOn(19);
             }
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             int cf;
 
             cf = 0;
@@ -16994,7 +17001,8 @@ void ccMenuCtrl::TradeSubMenu()
                                 break;
                             }
                         }
-                    } }
+                    }
+                }
 
                 if (n >= 3) {
                     if (ccSys->pad[0].push & saveData->assignPADok) {
@@ -17067,13 +17075,15 @@ void ccMenuCtrl::TradeSubMenu()
                         rate2 = ccGetItemTradeRate(spcTradeRateTbl[base->id - 1], drainItem[2] >> 16, drainItem[2] & 0xFFFF);
                         rate3 = ccGetItemTradeRate(spcTradeRateTbl[base->id - 1], drainItem[3] >> 16, drainItem[3] & 0xFFFF);
                         fs = ((ccSpcParam*)cmndTargetPrev->personality)->friendship / 200;
-                        if (fs > 5) { fs = 5;
+                        if (fs > 5) {
+                            fs = 5;
                         }
 
                         rate1 += fs;
                         rate2 += fs;
                         rate3 += fs;
-                    } else if (base->type & 0x02000018) {
+                    }
+                    else if (base->type & 0x02000018) {
                         id = saveData->GetNpcTradeIndex(base->id);
 
                         rate0 = ccGetItemTradeRate(npcTradeRateTbl[id], drainItem[0] >> 16, drainItem[0] & 0xFFFF);
@@ -17114,25 +17124,30 @@ void ccMenuCtrl::TradeSubMenu()
                         temp[1]++;
                         cf++;
                     }
-                } else if (drainItem[2] == in) {
+                }
+                else if (drainItem[2] == in) {
                     if (temp[2] < il->num) {
                         temp[2]++;
                         cf++;
                     }
-                } else if (drainItem[3] == in) {
+                }
+                else if (drainItem[3] == in) {
                     if (temp[3] < il->num) {
                         temp[3]++;
                         cf++;
                     }
-                } else if (drainItem[1] == -1) {
+                }
+                else if (drainItem[1] == -1) {
                     drainItem[1] = in;
                     temp[1] = 1;
                     cf++;
-                } else if (drainItem[2] == -1) {
+                }
+                else if (drainItem[2] == -1) {
                     drainItem[2] = in;
                     temp[2] = 1;
                     cf++;
-                } else if (drainItem[3] == -1) {
+                }
+                else if (drainItem[3] == -1) {
                     drainItem[3] = in;
                     temp[3] = 1;
                     cf++;
@@ -17180,7 +17195,8 @@ void ccMenuCtrl::TradeSubMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess = 100;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -17242,7 +17258,8 @@ void ccMenuCtrl::TradeSubMenu()
                 base = BaseOf(cmndTargetPrev);
                 if (base->type & 4) {
                     saveData->DelSpcTradeList(base->id - 1, ts[temp[4]]);
-                } else if (base->type & 0x02000018) {
+                }
+                else if (base->type & 0x02000018) {
                     if (!tf) {
                         saveData->DelNpcTradeList(base->id, ts[temp[4]]);
                     }
@@ -17469,7 +17486,6 @@ void ccMenuCtrl::TradeSubMenu()
     }
 }
 
-
 // Deal rating: 0..4 marks from prices, trade rates and friendship
 void ccMenuCtrl::TradeMenuDisp()
 {
@@ -17516,7 +17532,8 @@ void ccMenuCtrl::TradeMenuDisp()
             base = cmndTargetPrev->base;
             if (base->type & 4) {
                 tsil = saveData->GetSpcTradeList(base->id - 1);
-            } else if (base->type & 0x02000018) {
+            }
+            else if (base->type & 0x02000018) {
                 if (base->id >= 66 && base->id < 80) {
                     tsil = tpcTradeList[base->id - 66][0];
                     tf = 1;
@@ -17734,7 +17751,8 @@ void ccMenuCtrl::TradeMenuDisp()
                             break;
                         }
                     }
-                } }
+                }
+            }
 
             if (n >= 3) {
                 pr0 = 4;
@@ -17794,13 +17812,15 @@ void ccMenuCtrl::TradeMenuDisp()
                     rate2 = ccGetItemTradeRate(spcTradeRateTbl[base->id - 1], drainItem[2] >> 16, drainItem[2] & 0xFFFF);
                     rate3 = ccGetItemTradeRate(spcTradeRateTbl[base->id - 1], drainItem[3] >> 16, drainItem[3] & 0xFFFF);
                     fs = ((ccSpcParam*)cmndTargetPrev->personality)->friendship / 200;
-                    if (fs > 5) { fs = 5;
+                    if (fs > 5) {
+                        fs = 5;
                     }
 
                     rate1 += fs;
                     rate2 += fs;
                     rate3 += fs;
-                } else if (base->type & 0x02000018) {
+                }
+                else if (base->type & 0x02000018) {
                     id = saveData->GetNpcTradeIndex(base->id);
 
                     rate0 = ccGetItemTradeRate(npcTradeRateTbl[id], drainItem[0] >> 16, drainItem[0] & 0xFFFF);
@@ -18000,9 +18020,11 @@ void ccMenuCtrl::TradeMenuDisp()
                         in = (il->category << 16) | (unsigned short)il->id;
                         if (drainItem[1] == in) {
                             in = il->num - temp[1];
-                        } else if (drainItem[2] == in) {
+                        }
+                        else if (drainItem[2] == in) {
                             in = il->num - temp[2];
-                        } else if (drainItem[3] == in) {
+                        }
+                        else if (drainItem[3] == in) {
                             in = il->num - temp[3];
                         }
                         else {
@@ -18031,18 +18053,20 @@ void ccMenuCtrl::TradeMenuDisp()
     }
 }
 
-#line 18476
 // Friendship thresholds for a gift value: equipment upgrades, then other items
-static int D_00680CA0[8] = { -3000, 0, 600, 1300, 100, 2000, 4000, 8000 };
+static int presentFriendThreshold[8] = { -3000, 0, 600, 1300, 100, 2000, 4000, 8000 };
 
 // The gift's trade value sets the friendship gained and the reply
 #pragma opt_loop_invariants on
 void ccMenuCtrl::PresentMenu()
-{ ccMenuList* ml; ccItemList itlist[40]; ccMsgData m; ccItemList* il; int x; int i;
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    ccMsgData m;
+    ccItemList* il;
+    int x;
+    int i;
     ml = &menuList[menu];
-
-
-
 
     switch (proccess) {
     case 0:
@@ -18055,9 +18079,12 @@ void ccMenuCtrl::PresentMenu()
         bgStatus = 1;
         ml->pageNum = 5;
 
-
-        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
-        } if (ml->page < 0) { ml->page = 0; }
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
         SetItemList(0, ml->page, itlist, 1);
 
         proccess++;
@@ -18072,7 +18099,6 @@ void ccMenuCtrl::PresentMenu()
         il = &itlist[ml->select];
 
         if (ccSys->pad[0].push & 0x10) {
-
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
@@ -18085,7 +18111,8 @@ void ccMenuCtrl::PresentMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess = 10;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             if (il->category >= 0) {
@@ -18109,34 +18136,41 @@ void ccMenuCtrl::PresentMenu()
             waitCount++;
             if (waitCount > mn) {
                 waitCount = mn;
-            } else {
+            }
+            else {
                 ccSeOn(17);
             }
-        } else if (ccSys->pad[0].repeat & 0x4000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
             waitCount--;
             if (waitCount <= 0) {
                 waitCount = 1;
-            } else {
+            }
+            else {
                 ccSeOn(17);
             }
-        } else if (ccSys->pad[0].repeat & 0x8000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x8000) {
             if (waitCount < mn) {
                 waitCount += 10;
                 ccSeOn(17);
                 if (waitCount > mn) {
                     waitCount = mn;
                 }
-            } else {
+            }
+            else {
                 waitCount = mn;
             }
-        } else if (ccSys->pad[0].repeat & 0x2000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
             if (waitCount > 1) {
                 waitCount -= 10;
                 ccSeOn(17);
                 if (waitCount <= 0) {
                     waitCount = 1;
                 }
-            } else {
+            }
+            else {
                 waitCount = 1;
             }
         }
@@ -18147,7 +18181,8 @@ void ccMenuCtrl::PresentMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess = 1;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuStatus = 3;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -18164,19 +18199,11 @@ void ccMenuCtrl::PresentMenu()
     }
     case 3:
 
-        if (menuStatus == 0) { char str[41]; char strN[33];
+        if (menuStatus == 0) {
+            char str[41];
+            char strN[33];
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
-
-
-
-
-
-
-
-
-
-
 
             strcpy(str, ccKanjiStrSeparate(presentMenuHelp[1], 0));
             dec2sjis(waitCount, strN, 16, 0);
@@ -18211,18 +18238,19 @@ void ccMenuCtrl::PresentMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
             if (ml->select == 1) {
                 proccess++;
-            } else {
+            }
+            else {
                 temp[0] = waitCount;
                 SetItemList(0, ml->page, itlist, 0);
                 il = &itlist[ml->index];
-
 
                 itemNum = (il->category << 16) | (unsigned short)il->id;
 
@@ -18251,7 +18279,11 @@ void ccMenuCtrl::PresentMenu()
         }
         break;
     case 6:
-        if (menuStatus == 0) { int price; int fs; int voiceOfs; ccEvMsgData* m;
+        if (menuStatus == 0) {
+            int price;
+            int fs;
+            int voiceOfs;
+            ccEvMsgData* m;
             int ca;
             int id;
             ccSpcParam* sp;
@@ -18274,9 +18306,9 @@ void ccMenuCtrl::PresentMenu()
             price = ccGetItemPrice(ca, id);
             price *= ccGetItemTradeRate(spcTradeRateTbl2[CharacterIDOf(cmndTargetPrev) - 1], ca, id);
             price /= 10;
-            th = D_00680CA0;
+            th = presentFriendThreshold;
 
-            // Mutation: a listed item is worth 50000 unless the member holds or wears one;
+            // A listed item is worth 50000 unless the member holds or wears one;
             // equipment counts only by how much it beats the member's best of that kind
             tl = spcTradeLimitList[CharacterIDOf(cmndTargetPrev) - 1];
             for (i = 0; i < 16; tl++, i++) {
@@ -18318,7 +18350,8 @@ void ccMenuCtrl::PresentMenu()
                                 price = 50000;
                             }
                         }
-                    } else {
+                    }
+                    else {
                         ca = -1;
                         price = 50000;
                     }
@@ -18390,7 +18423,8 @@ void ccMenuCtrl::PresentMenu()
                 }
                 max *= ccGetItemTradeRate(spcTradeRateTbl2[CharacterIDOf(cmndTargetPrev) - 1], ca, id);
                 price -= max / 10;
-            } else {
+            }
+            else {
                 th += 4;
             }
 
@@ -18399,26 +18433,29 @@ void ccMenuCtrl::PresentMenu()
 
             if (saveData->GetTalkNum(CharacterIDOf(cmndTargetPrev)) == 0) {
                 m = spcMsgPresent10[cmndTargetPrev->base->id];
-            } else {
+            }
+            else {
                 m = spcMsgPresent11[cmndTargetPrev->base->id];
             }
             if (price < th[0]) {
                 fs = 1;
-            } else if (price < th[1]) {
+            }
+            else if (price < th[1]) {
                 m += 1;
                 fs = 10;
                 voiceOfs = 1;
-            } else if (price < th[2]) {
+            }
+            else if (price < th[2]) {
                 m += 2;
                 fs = 20;
                 voiceOfs = 2;
-
-            } else if (price < th[3]) {
+            }
+            else if (price < th[3]) {
                 m += 3;
                 fs = 50;
                 voiceOfs = 3;
-
-            } else {
+            }
+            else {
                 m += 4;
                 fs = 100;
                 voiceOfs = 4;
@@ -18443,18 +18480,15 @@ void ccMenuCtrl::PresentMenu()
         break;
     case 8:
 
-
         if (waitCount++ > 8) {
             char str[64];
 
-            // Mutation: the gift is handed over once the reply has closed
+            // The gift is handed over once the reply has closed
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->index];
             saveData->AddSpcPresent(CharacterIDOf(cmndTargetPrev), temp[0] * ccGetItemPrice(il->category, il->id));
             trapNum = AddSpcItem(cmndTargetPrev, il->category, il->id, temp[0], 1);
             saveData->DelItem(0, il->category, il->id, temp[0]);
-
-
 
             strcpy(str, CharBaseName(cmndTargetPrev));
             strcat(str, ccKanjiStrSeparate(presentMenuHelp[3 + trapNum], 0));
@@ -18463,7 +18497,6 @@ void ccMenuCtrl::PresentMenu()
             strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
             strcat(str, "#W.");
             ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
-
 
             if (trapNum == 2) {
                 ccSeOn(92);
@@ -18492,8 +18525,6 @@ void ccMenuCtrl::PresentMenu()
         break;
     case 10:
 
-
-
         ccChangeCmndTarget(cmndTargetPrev);
         if (mode == 1 && still == 1) {
             ccWakeAllThread();
@@ -18505,7 +18536,6 @@ void ccMenuCtrl::PresentMenu()
         BackMenu();
         break;
     case 20:
-
 
         ccMsg->OpenInfo(ccKanjiStrSeparate(presentMenuHelp[2], 0), 0, 0, 0, -1, -1);
         waitCount = 0;
@@ -18526,14 +18556,15 @@ void ccMenuCtrl::PresentMenu()
 }
 #pragma opt_loop_invariants reset
 
-#line 18844
 // ThrowItemMenuDisp, labelled for giving
 void ccMenuCtrl::PresentMenuDisp()
-{ ccMenuList* ml; int x; int y;
+{
+    ccMenuList* ml;
+    int x;
+    int y;
     ml = &menuList[menu];
 
     ItemMenuDisp();
-
 
     if (exceptionDisp == 2) {
         x = ml->x * 14 + 87;
@@ -18556,7 +18587,6 @@ void ccMenuCtrl::PresentMenuDisp()
         font->MakeNum(0, 2, waitCount);
     }
 }
-#line 18815
 
 // Sells at half price
 void ccMenuCtrl::SellMenu()
@@ -18577,10 +18607,12 @@ void ccMenuCtrl::SellMenu()
         exceptionDisp = 1;
         bgStatus = 1;
         ml->pageNum = 5;
-        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
         }
 
-        if (ml->page < 0) { ml->page = 0;
+        if (ml->page < 0) {
+            ml->page = 0;
         }
 
         SetItemList(0, ml->page, itlist, 1);
@@ -18644,7 +18676,8 @@ void ccMenuCtrl::SellMenu()
             else {
                 ccSeOn(17);
             }
-        } else if (ccSys->pad[0].repeat & 0x4000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
             waitCount--;
             if (waitCount <= 0) {
                 waitCount = 1;
@@ -18652,7 +18685,8 @@ void ccMenuCtrl::SellMenu()
             else {
                 ccSeOn(17);
             }
-        } else if (ccSys->pad[0].repeat & 0x8000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x8000) {
             if (waitCount < mn) {
                 waitCount += 10;
                 ccSeOn(17);
@@ -18663,7 +18697,8 @@ void ccMenuCtrl::SellMenu()
             else {
                 waitCount = mn;
             }
-        } else if (ccSys->pad[0].repeat & 0x2000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
             if (waitCount > 1) {
                 waitCount -= 10;
                 ccSeOn(17);
@@ -18682,7 +18717,8 @@ void ccMenuCtrl::SellMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess = 1;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuStatus = 3;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -18707,7 +18743,8 @@ void ccMenuCtrl::SellMenu()
             strcat(str, ccGetItemName(il->category, il->id));
             strcat(str, ccKanjiStrSeparate(sellMenuHelp[1], 1));
             i = waitCount * (ccGetItemPrice(il->category, il->id) / 2);
-            if (i > 9999999) { i = 9999999;
+            if (i > 9999999) {
+                i = 9999999;
             }
 
             dec2sjis(i, strN, 16, 0);
@@ -18738,7 +18775,8 @@ void ccMenuCtrl::SellMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -18750,7 +18788,10 @@ void ccMenuCtrl::SellMenu()
                 SetItemList(0, ml->page, itlist, 0);
                 il = &itlist[ml->index];
                 mn = plw.pw->base->gold;
-                { int g = mn + waitCount * (ccGetItemPrice(il) / 2); SetGold(plw.pw, g); }
+                {
+                    int g = mn + waitCount * (ccGetItemPrice(il) / 2);
+                    SetGold(plw.pw, g);
+                }
                 saveData->DelItem(0, il->category, il->id, waitCount);
                 menuStatus = 3;
                 proccess++;
@@ -18773,23 +18814,20 @@ void ccMenuCtrl::SellMenu()
     }
 }
 
-#line 19110
 void ccMenuCtrl::SellMenuDisp()
-{ ccMenuList* ml; ccItemList itlist[40]; ccItemList* il; int n0; int n1; int pr;
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    ccItemList* il;
+    int n0;
+    int n1;
+    int pr;
     ItemMenuDisp();
 
     ml = &menuList[menu];
 
-
-
     SetItemList(0, ml->page, itlist, 0);
     il = &itlist[ml->select];
-
-
-
-
-
-
 
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
@@ -18808,7 +18846,6 @@ void ccMenuCtrl::SellMenuDisp()
     font->MakeNum(0, 7, plw.pw->base->gold);
     font->MakePacketStr((char*)"GP", 0);
 
-
     if (exceptionDisp == 2) {
         n0 = ml->x * 14 + 87;
         n1 = (ml->select - ml->dy) * 20 + 112;
@@ -18820,14 +18857,14 @@ void ccMenuCtrl::SellMenuDisp()
 
         font->SetPos(n0 + 8, n1);
         pr = waitCount * (ccGetItemPrice(il->category, il->id) / 2);
-        if (pr > 9999999) { pr = 9999999; }
+        if (pr > 9999999) {
+            pr = 9999999;
+        }
         font->MakeNum(0, 7, pr);
         font->MakePacketStr((char*)"GP", 0);
 
         font->SetPos(n0 + 134, n1);
         font->MakeNum(0, 2, waitCount);
-
-
 
         menuWindow->SetPos(n0, n1 + 32);
         menuWindow->DispSquareW2(7, 2, 0, 0);
@@ -18839,7 +18876,6 @@ void ccMenuCtrl::SellMenuDisp()
         font->MakeNum(0, 2, il->num);
     }
 }
-#line 19093
 
 // Shop kind comes from the previous menu
 void ccMenuCtrl::BuyMenu()
@@ -18971,7 +19007,8 @@ void ccMenuCtrl::BuyMenu()
                 else {
                     ccSeOn(17);
                 }
-            } else if (ccSys->pad[0].repeat & 0x4000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
                 waitCount--;
                 if (waitCount <= 0) {
                     waitCount = 1;
@@ -18979,7 +19016,8 @@ void ccMenuCtrl::BuyMenu()
                 else {
                     ccSeOn(17);
                 }
-            } else if (ccSys->pad[0].repeat & 0x8000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x8000) {
                 if (waitCount < mn) {
                     waitCount += 10;
                     ccSeOn(17);
@@ -18990,7 +19028,8 @@ void ccMenuCtrl::BuyMenu()
                 else {
                     waitCount = mn;
                 }
-            } else if (ccSys->pad[0].repeat & 0x2000) {
+            }
+            else if (ccSys->pad[0].repeat & 0x2000) {
                 if (waitCount > 1) {
                     waitCount -= 10;
                     ccSeOn(17);
@@ -19019,13 +19058,18 @@ void ccMenuCtrl::BuyMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
-            gold = GetGold(plw.pw); if (gold < waitCount * ccGetItemPrice(*il >> 16, *il & 0xFFFF)) {
+            gold = GetGold(plw.pw);
+            if (gold < waitCount * ccGetItemPrice(*il >> 16, *il & 0xFFFF)) {
                 temp[0] = 2;
                 proccess = 10;
-                break; } if (saveData->GetItemSlot(0) < 0 && saveData->GetItemNum(0, *il >> 16, *il & 0xFFFF) <= 0) {
+                break;
+            }
+            if (saveData->GetItemSlot(0) < 0 && saveData->GetItemNum(0, *il >> 16, *il & 0xFFFF) <= 0) {
                 temp[0] = 3;
                 proccess = 10;
-                break; } if (mn <= 0) {
+                break;
+            }
+            if (mn <= 0) {
                 temp[0] = 4;
                 proccess = 10;
                 break;
@@ -19052,7 +19096,8 @@ void ccMenuCtrl::BuyMenu()
             strcat(str, ccGetItemName(*il >> 16, *il & 0xFFFF));
             strcat(str, ccKanjiStrSeparate(buyMenuHelp[1], 1));
             i = waitCount * ccGetItemPrice(*il >> 16, *il & 0xFFFF);
-            if (i > 9999999) { i = 9999999;
+            if (i > 9999999) {
+                i = 9999999;
             }
 
             dec2sjis(i, strN, 16, 0);
@@ -19082,7 +19127,8 @@ void ccMenuCtrl::BuyMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -19167,7 +19213,7 @@ void ccMenuCtrl::BuyMenuDisp()
 
         font->SetPos(87, 56);
         font->MakeNum(0, 2, in);
-        font->MakePacketStr((char*)D_00720F48, 0);
+        font->MakePacketStr((char*)menuSlashStr, 0);
         font->MakeNum(0, 2, 40);
         {
             int ins;
@@ -19183,7 +19229,7 @@ void ccMenuCtrl::BuyMenuDisp()
 
             font->SetPos(159, 56);
             font->MakeNum(0, 2, ins);
-            font->MakePacketStr((char*)D_00720F48, 0);
+            font->MakePacketStr((char*)menuSlashStr, 0);
             font->MakeNum(0, 2, 99);
         }
     }
@@ -19259,7 +19305,8 @@ void ccMenuCtrl::BuyMenuDisp()
     menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, x, ml->select + (ml->page << 8), alpha, df);
     if (mlPrev->index & 0x100) {
         i = 4;
-    } else if (mlPrev->index & 0x800) {
+    }
+    else if (mlPrev->index & 0x800) {
         i = 1;
     }
     else {
@@ -19330,7 +19377,8 @@ void ccMenuCtrl::BuyMenuDisp()
             font->SetColor(22);
         }
 
-        if (i > 9999999) { i = 9999999;
+        if (i > 9999999) {
+            i = 9999999;
         }
 
         font->SetAlpha(alpha);
@@ -19358,7 +19406,6 @@ static inline void ClearEmptyLine(char*& line)
     }
 }
 
-#line 19686
 // Saving; card work runs in saveSys and reports through result
 void ccMenuCtrl::RecordMenu()
 {
@@ -19379,13 +19426,10 @@ void ccMenuCtrl::RecordMenu()
         proccess++;
     case 1:
 
-
         if (menuStatus == 0 && waitCount == 0) {
             exceptionDisp = 1;
             menuStatus = 1;
             ml->disp = 4;
-
-
 
             ml->x = 11;
 
@@ -19408,7 +19452,8 @@ void ccMenuCtrl::RecordMenu()
             ml->select = 0;
             waitCount = 10;
             proccess++;
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             menuWindow->InitCursol(1);
             proccess = 100;
         }
@@ -19420,10 +19465,8 @@ void ccMenuCtrl::RecordMenu()
         break;
     case 4:
 
-
         if (menuStatus == 0 && waitCount == 0) {
             exceptionDisp = 0;
-
 
             ml->disp = 4;
             ml->x = 27;
@@ -19436,14 +19479,9 @@ void ccMenuCtrl::RecordMenu()
         break;
     case 5:
 
-
-
         if (saveSys->result == 0x19) {
-
-
             exceptionDisp = 2;
             menuStatus = 1;
-
 
             ml->select = ml->page;
             Select(0, 0, 0);
@@ -19458,14 +19496,15 @@ void ccMenuCtrl::RecordMenu()
                 ml->select = 0;
                 waitCount = 10;
                 proccess++;
-
-            } else if (i == saveData->assignPADcancel) {
+            }
+            else if (i == saveData->assignPADcancel) {
                 menuWindow->InitCursol(1);
 
                 menuStatus = 3;
                 waitCount = 10;
                 proccess = 1;
-            } }
+            }
+        }
         break;
     case 6:
         if (saveSys->result == 1) {
@@ -19481,9 +19520,6 @@ void ccMenuCtrl::RecordMenu()
         }
         break;
     case 100:
-
-
-
 
         saveSys->EndReq();
         menuStatus = 3;
@@ -19506,17 +19542,25 @@ void ccMenuCtrl::RecordMenu()
 
     if (waitCount > 0) {
         waitCount--;
-    } else {
+    }
+    else {
         waitCount = 0;
     }
 
     if (proccess && (int)proccess < 100) {
-        int pn; int pns; int i; char* str; char* str0; char* str1; char* str2; char* str3; ccMsgData m;
+        int pn;
+        int pns;
+        int i;
+        char* str;
+        char* str0;
+        char* str1;
+        char* str2;
+        char* str3;
+        ccMsgData m;
         pn = saveSys->GetResult();
         pns = pn & 0xFFF;
 
         if (pns == 0) {
-
             if (proccess != 1) {
                 saveSys->NextProccess(0);
                 menuStatus = 3;
@@ -19525,17 +19569,12 @@ void ccMenuCtrl::RecordMenu()
             }
         }
 
-
-
-
-
         if (pns == 2) {
             saveSys->LoadInfoReq(ml->index);
         }
 
         // Keep the full previous result so each error sounds once.
         if (pns == 0x1C) {
-
             if (pn != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -19543,8 +19582,8 @@ void ccMenuCtrl::RecordMenu()
                     waitCount = 0;
                 }
             }
-        } else if (pns == 0x26) {
-
+        }
+        else if (pns == 0x26) {
             if (pn != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -19552,8 +19591,8 @@ void ccMenuCtrl::RecordMenu()
                     waitCount = 0;
                 }
             }
-        } else if (pns == 0x22) {
-
+        }
+        else if (pns == 0x22) {
             if (pn != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -19563,17 +19602,10 @@ void ccMenuCtrl::RecordMenu()
             }
         }
         else if (pns == 0 || pns == 0x1D || pns == 0x18 || pns == 0x27 || pns == 0x23) {
-
-
-
-
-
             if (pn != ml->sx) {
                 waitCount = 10;
             }
         }
-
-
 
         if ((pns = pn & 0x3000) != 0) {
             if (menuStatus != 0 && menuStatus != 3) {
@@ -19590,7 +19622,6 @@ void ccMenuCtrl::RecordMenu()
         }
 
         if (pn & 0x8000) {
-
             if (menuStatus == 0 && waitCount == 0) {
                 exceptionDisp = 0;
                 menuStatus = 1;
@@ -19603,7 +19634,6 @@ void ccMenuCtrl::RecordMenu()
             }
 
             if (waitCount == 0) {
-
                 Select(0, 0, 0);
 
                 i = OkCancelPush();
@@ -19611,7 +19641,8 @@ void ccMenuCtrl::RecordMenu()
                     saveSys->NextProccess(1 - ml->select);
                     menuStatus = 3;
                     waitCount = 10;
-                } else if (i == saveData->assignPADcancel) {
+                }
+                else if (i == saveData->assignPADcancel) {
                     saveSys->NextProccess(0);
                     menuStatus = 3;
                     waitCount = 10;
@@ -19620,13 +19651,10 @@ void ccMenuCtrl::RecordMenu()
         }
         ml->sx = pn;
 
-
         if (waitCount == 0) {
             str = saveSys->GetMessage(pn);
             if (str) {
-
                 if (pn & 0x1B000) {
-
                     str0 = ccKanjiStrSeparate(str, 0);
                     str1 = ccKanjiStrSeparate(str, 1);
                     str2 = ccKanjiStrSeparate(str, 2);
@@ -19638,11 +19666,12 @@ void ccMenuCtrl::RecordMenu()
                     ccMsg->DispInfo(str0, str1, str2, str3);
                     if (pn & 0x3000) {
                         SetCursol(ccMsg, 1);
-                    } else if (!(pn & 0x8000)) {
+                    }
+                    else if (!(pn & 0x8000)) {
                         SetCursol(ccMsg, 3);
                     }
-                } else if (menuStatus) {
-
+                }
+                else if (menuStatus) {
                     m.emode = 0x100;
                     m.str[0] = 0;
                     m.str[1] = ccKanjiStrSeparate(str, 0);
@@ -19654,17 +19683,22 @@ void ccMenuCtrl::RecordMenu()
         }
     }
 }
-#line 19872
 
-#line 19976
 // exceptionDisp: 1 lists card slots, 2 lists files
 void ccMenuCtrl::RecordMenuDisp()
-{ ccMenuList* ml; int i; char str[177]; int n0; int n1; int sk; ccSaveDataInfo* info; int pt; int hour; int minute; int sec;
+{
+    ccMenuList* ml;
+    int i;
+    char str[177];
+    int n0;
+    int n1;
+    int sk;
+    ccSaveDataInfo* info;
+    int pt;
+    int hour;
+    int minute;
+    int sec;
     ml = &menuList[menu];
-
-
-
-
 
     menuKanji->Extract(recordMenuStr);
     menuKanji->SetClm(16, 0, 0, 1);
@@ -19674,24 +19708,13 @@ void ccMenuCtrl::RecordMenuDisp()
     switch (exceptionDisp) {
     case 1:
 
-
-
-
         menuWindow->SetType(1);
         menuWindow->SetColor(7);
         menuWindow->SetAlpha(alpha);
         menuWindow->SetPos(39.0f, 96.0f);
         menuWindow->DispSquare(ml->x, ml->y, 0);
 
-
         for (i = 0; i < ml->y; i++) {
-
-
-
-
-
-
-
             if (ml->index == i) {
                 menuWindow->DispSelectCursol(39.0f, i * 20 + 112, 11, ml->index, alpha, 3);
             }
@@ -19699,11 +19722,9 @@ void ccMenuCtrl::RecordMenuDisp()
             menuKanji->MakePacket(4, 1);
             menuKanji->SetPos(149.0f, i * 20 + 112);
             menuKanji->MakePacket(i, 1);
-
         }
         break;
     case 2:
-
 
         n0 = 256 - (ml->x + 2) * 14 / 2;
 
@@ -19720,26 +19741,25 @@ void ccMenuCtrl::RecordMenuDisp()
             if (i % 8 == 0) {
                 str[0] = 0;
                 settingKanji[sk]->SetClm(16, 0, 0, 1);
-            } n1 = i % 8;
+            }
+            n1 = i % 8;
             if (ml->page == i) {
                 menuWindow->DispSelectCursol(n0, i * 20 + 80, ml->x, ml->page, alpha, 3);
             }
 
             info = saveSys->GetInfo(i);
 
-
-
-
-
             if (info->clearFlag >= volumeNum) {
                 menuKanji->SetColor(6);
                 settingKanji[sk]->SetColor(6);
                 font->SetColor(6);
-            } else if (info->parodyFlag) {
+            }
+            else if (info->parodyFlag) {
                 menuKanji->SetColor(18);
                 settingKanji[sk]->SetColor(18);
                 font->SetColor(18);
-            } else {
+            }
+            else {
                 menuKanji->SetColor(7);
                 settingKanji[sk]->SetColor(7);
                 font->SetColor(7);
@@ -19754,7 +19774,8 @@ void ccMenuCtrl::RecordMenuDisp()
             if (i < 9) {
                 font->MakeNum(0, 1, 0);
                 font->MakeNum(0, 1, i + 1);
-            } else {
+            }
+            else {
                 font->MakeNum(0, 2, i + 1);
             }
             font->MakePacketStr((char*)":", 0);
@@ -19768,7 +19789,8 @@ void ccMenuCtrl::RecordMenuDisp()
                 if (info->level < 10) {
                     font->MakeNum(0, 1, 0);
                     font->MakeNum(0, 1, info->level);
-                } else {
+                }
+                else {
                     font->MakeNum(0, 2, info->level);
                 }
                 font->SetPos(n0 + 282, i * 20 + 80); // Play time is frames at 60/s; adding 100 forces a leading zero
@@ -19779,8 +19801,6 @@ void ccMenuCtrl::RecordMenuDisp()
                     minute = pt / 3600;
                     pt -= minute * 3600;
                     sec = pt / 60;
-
-
 
                     if (minute < 10) {
                         minute += 100;
@@ -19793,13 +19813,12 @@ void ccMenuCtrl::RecordMenuDisp()
                     font->MakeNum(0, 2, minute);
                     font->MakePacketStr((char*)":", 0);
                     font->MakeNum(0, 2, sec);
-                } else {
+                }
+                else {
                     font->MakePacketStr((char*)"999:59:59", 0);
                 }
             }
             else {
-
-
                 ccKanjiStrcat(str, recordMenuStr + 32, 16);
 
                 settingKanji[sk]->SetPos(n0 + 95, i * 20 + 80);
@@ -19816,15 +19835,16 @@ void ccMenuCtrl::RecordMenuDisp()
         break;
     }
 }
-#line 20143
 
 // Stack cap 99; rows that cannot be deposited set reverseHead bits
 void ccMenuCtrl::ItemDepositMenu()
-{ ccMenuList* ml; ccItemList itlist[40]; ccMsgData m; ccItemList* il; int x;
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    ccMsgData m;
+    ccItemList* il;
+    int x;
     ml = &menuList[menu];
-
-
-
 
     switch (proccess) {
     case 0:
@@ -19833,8 +19853,12 @@ void ccMenuCtrl::ItemDepositMenu()
         bgStatus = 1;
         ml->pageNum = 5;
 
-        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
-        } if (ml->page < 0) { ml->page = 0; }
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
         SetItemList(0, ml->page, itlist, 1);
         proccess++;
         break;
@@ -19847,14 +19871,12 @@ void ccMenuCtrl::ItemDepositMenu()
         SetItemList(0, ml->page, itlist, 1);
         il = &itlist[ml->select];
 
-
         reverseHead = 0;
         for (int i = ml->dy; i < ml->y + ml->dy; i++) {
             if (itlist[i].category >= 0 && itlist[i].id >= 0 && itlist[i].num > 0) {
                 int in;
                 in = saveData->GetPlItemNum(itlist[i].category, itlist[i].id);
                 if (in > 0) {
-
                     if (in >= 99) {
                         reverseHead |= 1 << (i - ml->dy);
                     }
@@ -19864,17 +19886,16 @@ void ccMenuCtrl::ItemDepositMenu()
                     reverseHead |= 1 << (i - ml->dy);
                 }
             }
-
         }
 
         if (ccSys->pad[0].push & 0x10) {
-
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
                 ChangeMenu(64);
                 break;
-            } }
+            }
+        }
         int i;
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
@@ -19888,20 +19909,19 @@ void ccMenuCtrl::ItemDepositMenu()
 
             bgStatus = 3;
             BackMenu();
-            break; }
+            break;
+        }
         if (i == saveData->assignPADok) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             if (il->id >= 0 && il->num > 0) {
                 if (saveData->GetPlItemSlot() < 0 && saveData->GetPlItemNum(il->category, il->id) <= 0) {
-
-
                     menuStatus = 3;
                     waitCount = 2;
                     proccess = 10;
-                    break; }
+                    break;
+                }
                 if (saveData->GetPlItemNum(il->category, il->id) >= 99) {
-
                     menuStatus = 3;
                     waitCount = 3;
                     proccess = 10;
@@ -19912,7 +19932,6 @@ void ccMenuCtrl::ItemDepositMenu()
                 proccess++;
             }
         }
-
 
         m.emode = 0x100;
         SetItemHelp(&m, il->category, il->id);
@@ -19932,34 +19951,41 @@ void ccMenuCtrl::ItemDepositMenu()
             if (waitCount < mn) {
                 ccSeOn(17);
                 waitCount++;
-            } else {
+            }
+            else {
                 waitCount = mn;
             }
-        } else if (ccSys->pad[0].repeat & 0x4000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
             if (waitCount > 1) {
                 ccSeOn(17);
                 waitCount--;
-            } else {
+            }
+            else {
                 waitCount = 1;
             }
-        } else if (ccSys->pad[0].repeat & 0x8000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x8000) {
             if (waitCount < mn) {
                 waitCount += 10;
                 ccSeOn(17);
                 if (waitCount > mn) {
                     waitCount = mn;
                 }
-            } else {
+            }
+            else {
                 waitCount = mn;
             }
-        } else if (ccSys->pad[0].repeat & 0x2000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
             if (waitCount > 1) {
                 waitCount -= 10;
                 ccSeOn(17);
                 if (waitCount <= 0) {
                     waitCount = 1;
                 }
-            } else {
+            }
+            else {
                 waitCount = 1;
             }
         }
@@ -19970,13 +19996,13 @@ void ccMenuCtrl::ItemDepositMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess = 1;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuStatus = 3;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
         }
-
 
         m.emode = 0x100;
         m.str[0] = 0;
@@ -19987,21 +20013,11 @@ void ccMenuCtrl::ItemDepositMenu()
         break;
     case 3:
 
-
-        if (!menuStatus) { char str[41]; char strN[33];
+        if (!menuStatus) {
+            char str[41];
+            char strN[33];
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
-
-
-
-
-
-
-
-
-
-
-
 
             strcpy(str, ccKanjiStrSeparate(itemDepositMenuHelp[1], 0));
             dec2sjis(waitCount, strN, 16, 0);
@@ -20037,24 +20053,26 @@ void ccMenuCtrl::ItemDepositMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             if (ml->select == 1) {
                 menuStatus = 3;
                 proccess++;
-            } else {
+            }
+            else {
                 SetItemList(0, ml->page, itlist, 0);
                 il = &itlist[ml->index];
                 saveData->AddPlItem(il->category, il->id, waitCount);
                 saveData->DelItem(0, il->category, il->id, waitCount);
                 menuStatus = 3;
                 proccess++;
-            } } break;
+            }
+        }
+        break;
     case 5:
-
-
 
         if (!menuStatus) {
             ml->select = ml->index;
@@ -20070,15 +20088,9 @@ void ccMenuCtrl::ItemDepositMenu()
         break;
     case 10:
 
-
-        if (!menuStatus) { char* strw;
+        if (!menuStatus) {
+            char* strw;
             strw = itemDepositMenuHelp[waitCount];
-
-
-
-
-
-
 
             OpenInfo2(ccKanjiStrSeparate(strw, 0), ccKanjiStrSeparate(strw, 1));
 
@@ -20100,18 +20112,19 @@ void ccMenuCtrl::ItemDepositMenu()
     }
 }
 
-#line 20430
 void ccMenuCtrl::ItemDepositMenuDisp()
-{ ccMenuList* ml; ccItemList itlist[40]; ccItemList* il; int x; int y;
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    ccItemList* il;
+    int x;
+    int y;
     ItemMenuDisp();
 
     ml = &menuList[menu];
 
-
-
     SetItemList(0, ml->page, itlist, 0);
     il = &itlist[ml->select];
-
 
     if (exceptionDisp == 2) {
         x = ml->x * 14 + 87;
@@ -20122,7 +20135,6 @@ void ccMenuCtrl::ItemDepositMenuDisp()
         menuKanjiPr->SetClm(16, 0, 0, 1);
         menuKanjiPr->SetColor(7);
         menuKanjiPr->SetAlpha(alpha);
-
 
         menuWindowPr->SetPos(x, y - 16);
         menuWindowPr->DispSquareW2(7, 2, 1, 0);
@@ -20141,16 +20153,12 @@ void ccMenuCtrl::ItemDepositMenuDisp()
         font->SetColor(7);
         font->SetAlpha(alpha);
 
-
-
         menuWindowPr->SetPos(x, y + 32);
         menuWindowPr->DispSquareW2(7, 2, 0, 0);
         menuKanjiPr->SetPos(x + 12, y + 40);
         menuKanjiPr->MakePacket(4, 1);
         font->SetPos(x + 136, y + 40);
         font->MakeNum(0, 2, saveData->GetPlItemNum(il->category, il->id));
-
-
 
         menuWindowPr->SetPos(x, y + 64);
         menuWindowPr->DispSquareW2(7, 2, 0, 0);
@@ -20160,15 +20168,16 @@ void ccMenuCtrl::ItemDepositMenuDisp()
         font->MakeNum(0, 2, il->num);
     }
 }
-#line 20496
 
 // Withdraws from storage; same limits as depositing
 void ccMenuCtrl::ItemDrawMenu()
-{ ccMenuList* ml; ccItemList itlist[99]; ccMsgData m; ccItemList* il; int x;
+{
+    ccMenuList* ml;
+    ccItemList itlist[99];
+    ccMsgData m;
+    ccItemList* il;
+    int x;
     ml = &menuList[menu];
-
-
-
 
     switch (proccess) {
     case 0:
@@ -20177,8 +20186,12 @@ void ccMenuCtrl::ItemDrawMenu()
         bgStatus = 1;
         ml->pageNum = 5;
 
-        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
-        } if (ml->page < 0) { ml->page = 0; }
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
         SetPlItemList(ml->page, itlist, 1);
         proccess++;
         break;
@@ -20191,14 +20204,12 @@ void ccMenuCtrl::ItemDrawMenu()
         SetPlItemList(ml->page, itlist, 1);
         il = &itlist[ml->select];
 
-
         reverseHead = 0;
         for (int i = ml->dy; i < ml->y + ml->dy; i++) {
             if (itlist[i].category >= 0 && itlist[i].id >= 0 && itlist[i].num > 0) {
                 int in;
                 in = saveData->GetItemNum(0, itlist[i].category, itlist[i].id);
                 if (in > 0) {
-
                     if (in >= 99) {
                         reverseHead |= 1 << (i - ml->dy);
                     }
@@ -20207,18 +20218,17 @@ void ccMenuCtrl::ItemDrawMenu()
                 else if (saveData->GetItemSlot(0) < 0) {
                     reverseHead |= 1 << (i - ml->dy);
                 }
-
             }
         }
 
         if (ccSys->pad[0].push & 0x10) {
-
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
                 ChangeMenu(64);
                 break;
-            } }
+            }
+        }
         int i;
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
@@ -20232,20 +20242,19 @@ void ccMenuCtrl::ItemDrawMenu()
 
             bgStatus = 3;
             BackMenu();
-            break; }
+            break;
+        }
         if (i == saveData->assignPADok) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             if (il->id >= 0 && il->num > 0) {
                 if (saveData->GetItemSlot(0) < 0 && saveData->GetItemNum(0, il->category, il->id) <= 0) {
-
-
                     menuStatus = 3;
                     waitCount = 2;
                     proccess = 10;
-                    break; }
+                    break;
+                }
                 if (saveData->GetItemNum(0, il->category, il->id) >= 99) {
-
                     menuStatus = 3;
                     waitCount = 3;
                     proccess = 10;
@@ -20256,7 +20265,6 @@ void ccMenuCtrl::ItemDrawMenu()
                 proccess++;
             }
         }
-
 
         m.emode = 0x100;
         SetItemHelp(&m, il->category, il->id);
@@ -20276,34 +20284,41 @@ void ccMenuCtrl::ItemDrawMenu()
             if (waitCount < mn) {
                 ccSeOn(17);
                 waitCount++;
-            } else {
+            }
+            else {
                 waitCount = mn;
             }
-        } else if (ccSys->pad[0].repeat & 0x4000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
             if (waitCount > 1) {
                 ccSeOn(17);
                 waitCount--;
-            } else {
+            }
+            else {
                 waitCount = 1;
             }
-        } else if (ccSys->pad[0].repeat & 0x8000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x8000) {
             if (waitCount < mn) {
                 waitCount += 10;
                 ccSeOn(17);
                 if (waitCount > mn) {
                     waitCount = mn;
                 }
-            } else {
+            }
+            else {
                 waitCount = mn;
             }
-        } else if (ccSys->pad[0].repeat & 0x2000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
             if (waitCount > 1) {
                 ccSeOn(17);
                 waitCount -= 10;
                 if (waitCount <= 0) {
                     waitCount = 1;
                 }
-            } else {
+            }
+            else {
                 waitCount = 1;
             }
         }
@@ -20314,13 +20329,13 @@ void ccMenuCtrl::ItemDrawMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess = 1;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuStatus = 3;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
         }
-
 
         m.emode = 0x100;
         m.str[0] = 0;
@@ -20331,21 +20346,11 @@ void ccMenuCtrl::ItemDrawMenu()
         break;
     case 3:
 
-
-        if (!menuStatus) { char str[41]; char strN[33];
+        if (!menuStatus) {
+            char str[41];
+            char strN[33];
             SetPlItemList(ml->page, itlist, 0);
             il = &itlist[ml->select];
-
-
-
-
-
-
-
-
-
-
-
 
             strcpy(str, ccKanjiStrSeparate(itemDrawMenuHelp[1], 0));
             dec2sjis(waitCount, strN, 16, 0);
@@ -20380,14 +20385,16 @@ void ccMenuCtrl::ItemDrawMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             if (ml->select == 1) {
                 menuStatus = 3;
                 proccess++;
-            } else {
+            }
+            else {
                 SetPlItemList(ml->page, itlist, 0);
                 il = &itlist[ml->index];
                 saveData->AddItem(0, il->category, il->id, waitCount);
@@ -20412,9 +20419,8 @@ void ccMenuCtrl::ItemDrawMenu()
         break;
     case 10:
 
-
-
-        if (!menuStatus) { char* strw;
+        if (!menuStatus) {
+            char* strw;
             strw = itemDrawMenuHelp[waitCount];
             OpenInfo3(ccKanjiStrSeparate(strw, 0), ccKanjiStrSeparate(strw, 1), ccKanjiStrSeparate(strw, 2), -1, -1);
             proccess++;
@@ -20434,7 +20440,6 @@ void ccMenuCtrl::ItemDrawMenu()
         break;
     }
 }
-#line 20622
 
 // Two columns of eight; reverseHead bits dim uncarriable items
 void ccMenuCtrl::ItemDrawMenuDisp()
@@ -20460,7 +20465,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
 
         font->SetPos(87, 56);
         font->MakeNum(0, 2, in);
-        font->MakePacketStr((char*)(char*)D_00720F48, 0);
+        font->MakePacketStr((char*)menuSlashStr, 0);
         font->MakeNum(0, 2, 40);
         {
             int ins;
@@ -20476,7 +20481,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
 
             font->SetPos(159, 56);
             font->MakeNum(0, 2, ins);
-            font->MakePacketStr((char*)(char*)D_00720F48, 0);
+            font->MakePacketStr((char*)menuSlashStr, 0);
             font->MakeNum(0, 2, 99);
         }
     }
@@ -20491,7 +20496,6 @@ void ccMenuCtrl::ItemDrawMenuDisp()
     char str[177];
     int my;
 
-    n0 = 0; // UNUSED: for DWARF
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
         menuKanji->SetColor(7);
@@ -20515,7 +20519,6 @@ void ccMenuCtrl::ItemDrawMenuDisp()
     menuWindow->SetType(1);
     itemIcon->SetTexPos(0, 288, 9);
     itemIcon->SetSize(14, 16);
-#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
     if (ml->y < ml->my) {
@@ -20660,12 +20663,10 @@ void ccMenuCtrl::ItemDrawMenuDisp()
 }
 
 // Chaos Gate; greys out entries with nothing to show
-#line 21001
 void ccMenuCtrl::GateMenu()
 {
     ccMenuList* ml = &menuList[menu];
     int i, y;
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1)
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -20709,7 +20710,6 @@ void ccMenuCtrl::GateMenu()
         break;
     case 1:
         Select(0, 0, 0);
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1)
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             if (ccCheckTarget(cmndTarget)) {
@@ -20718,7 +20718,8 @@ void ccMenuCtrl::GateMenu()
             }
             cmndTargetFix = 0;
             CloseMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccChangeCmndTarget(0);
 
             if (ml->select != 4 || eventMng->CheckOperate(16, 0)) {
@@ -20744,7 +20745,7 @@ void ccMenuCtrl::GateMenu()
     ccMsg->DispMsg(&m, 0);
 }
 
-// Mutation: event areas the gates refuse once event 40 has run
+// Event areas the gates refuse once event 40 has run
 static int gtClosedAreaTbl[16] = { 101, 92, 93, 94, 95, 96, 97, 98, 99, 118, 119, 123, 108, 16, 66, 91 };
 static int gtClosedAreaNum = 16;
 
@@ -20884,7 +20885,8 @@ void ccMenuCtrl::GtRandomMenu()
             else {
                 proccess = 20;
             }
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -20903,7 +20905,7 @@ void ccMenuCtrl::GtRandomMenu()
         }
 
         if (worldman->GetEventAreaNumber()) {
-            // Mutation: some event areas are closed once event 40 has run
+            // Some event areas are closed once event 40 has run
             if (GtClosedArea(worldman->GetEventAreaNumber())) {
                 proccess = 30;
                 break;
@@ -21065,7 +21067,8 @@ void ccMenuCtrl::GtNewMenu()
             }
 
             proccess++;
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             kanjiAlpha = -24;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -21122,7 +21125,8 @@ void ccMenuCtrl::GtNewMenu()
             }
 
             proccess++;
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             kanjiAlpha = -24;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -21178,7 +21182,8 @@ void ccMenuCtrl::GtNewMenu()
             }
 
             proccess++;
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             kanjiAlpha = -24;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -21224,7 +21229,8 @@ void ccMenuCtrl::GtNewMenu()
             else {
                 proccess = 5;
             }
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             kanjiAlpha = -24;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -21246,7 +21252,7 @@ void ccMenuCtrl::GtNewMenu()
         if (worldman->GetEventAreaNumber()) {
             EVENTAREA_INFO* info;
 
-            // Mutation: some event areas are closed once event 40 has run
+            // Some event areas are closed once event 40 has run
             if (GtClosedArea(worldman->GetEventAreaNumber())) {
                 proccess = 30;
                 break;
@@ -21287,8 +21293,8 @@ void ccMenuCtrl::GtNewMenu()
 
             ccSpcManager.DeleteNoPartyMember();
             fn = worldman->GetEventAreaNumber();
-            if (fn == 0 || fn == 36 || fn == 37 || fn == 38 || fn == 68 || fn == 69 || fn == 70 || fn == 92 || fn == 93 || fn == 94 || fn == 95
-                || fn == 96 || fn == 97 || fn == 98 || fn == 99 || fn == 118 || fn == 119) {
+            if (fn == 0 || fn == 36 || fn == 37 || fn == 38 || fn == 68 || fn == 69 || fn == 70 || fn == 92 || fn == 93 || fn == 94 || fn == 95 || fn == 96 || fn == 97
+                || fn == 98 || fn == 99 || fn == 118 || fn == 119) {
                 saveData->SetGateRecord(game->GetServer(), temp[0] * 1000000 + temp[1] * 1000 + temp[2]);
             }
 
@@ -21341,12 +21347,12 @@ void ccMenuCtrl::GtNewMenu()
     }
 }
 
-#line 21749
 // Colour of word n by how many other chosen words exceed it
 static int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n)
 {
     int col[3] = { 2, 4, 17 };
-    int i; i = 0;
+    int i;
+    i = 0;
 
     switch (n) {
     case 0:
@@ -21376,10 +21382,9 @@ static int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n
     }
     return col[i];
 }
-#line 21638
 
 // Markers coloured by rank against the other two words
-extern "C" const char D_007216C8[] = "WORD";
+extern "C" const char menuWordTitleStr[] = "WORD";
 void ccMenuCtrl::GtNewMenuDisp()
 {
     ccMenuList* ml;
@@ -21419,10 +21424,10 @@ void ccMenuCtrl::GtNewMenuDisp()
         y = yb + 112;
         menuWindow->SetPos(39.0f, y);
         if (ml->my > ml->y) {
-            menuWindow->DispSquareSB(8, 8, ml->dy, ml->my, 0, (char*)D_007216C8);
+            menuWindow->DispSquareSB(8, 8, ml->dy, ml->my, 0, (char*)menuWordTitleStr);
         }
         else {
-            menuWindow->DispSquare(8, 8, (char*)D_007216C8);
+            menuWindow->DispSquare(8, 8, (char*)menuWordTitleStr);
         }
 
         menuKanji->SetClm(16, 0, 0, 1);
@@ -21524,11 +21529,13 @@ void ccMenuCtrl::GtNewMenuDisp()
             else {
                 info = worldman->GetEventAreaInfo();
                 if (info->enemy != 0xFF) {
-            ltp = info->enemy;
-        } else {
-            ltp = wpm->enemyOfs + ((wpm->areaLevel - 1) * 25 + 10);
-        }
-                if (ltp < 0) { ltp = 0;
+                    ltp = info->enemy;
+                }
+                else {
+                    ltp = wpm->enemyOfs + ((wpm->areaLevel - 1) * 25 + 10);
+                }
+                if (ltp < 0) {
+                    ltp = 0;
                 }
 
                 lv = 6;
@@ -21636,7 +21643,8 @@ void ccMenuCtrl::GtNewMenuDisp()
     settingKanji[3]->kt = 0;
     if (exceptionDisp > 0) {
         wi = exceptionDisp == 1 ? wn : temp[0];
-        wp = worldman->GetWordParamPtr(wi); if (wp) {
+        wp = worldman->GetWordParamPtr(wi);
+        if (wp) {
             x = 104;
             settingKanji[0]->SetPos(104.0f, y + 2);
             settingKanji[0]->SetColor(7);
@@ -21649,7 +21657,8 @@ void ccMenuCtrl::GtNewMenuDisp()
 
     if (exceptionDisp >= 2) {
         wi = exceptionDisp == 2 ? wn : temp[1];
-        wp = worldman->GetWordParamPtr(wi); if (wp) {
+        wp = worldman->GetWordParamPtr(wi);
+        if (wp) {
             x += 112;
             settingKanji[1]->SetPos(x, y + 2);
             settingKanji[1]->SetColor(7);
@@ -21662,7 +21671,8 @@ void ccMenuCtrl::GtNewMenuDisp()
 
     if (exceptionDisp >= 3) {
         wi = exceptionDisp == 3 ? wn : temp[2];
-        wp = worldman->GetWordParamPtr(wi); if (wp) {
+        wp = worldman->GetWordParamPtr(wi);
+        if (wp) {
             settingKanji[2]->SetPos(x + 112, y + 2);
             settingKanji[2]->SetColor(7);
             settingKanji[2]->SetAlpha(alpha);
@@ -21769,7 +21779,7 @@ void ccMenuCtrl::GtNewMenuDisp()
             int ds1;
             int ds2;
 
-            // Mutation: an unset dungeon size is 0; the ranking still skips 255
+            // An unset dungeon size is 0; the ranking still skips 255
             ds0 = twp[0]->dungeonSize;
             ds1 = twp[1]->dungeonSize;
             ds2 = twp[2]->dungeonSize;
@@ -21927,7 +21937,6 @@ void ccMenuCtrl::GtNewMenuDisp()
     }
 }
 
-
 // Gate from the order list; protected areas hack first
 void ccMenuCtrl::GtListMenu()
 {
@@ -21990,7 +21999,8 @@ void ccMenuCtrl::GtListMenu()
             bgStatus = 3;
             ccChangeCmndTarget(cmndTargetPrev);
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
@@ -22046,7 +22056,8 @@ void ccMenuCtrl::GtListMenu()
                 menuStatus = 3;
                 proccess++;
             }
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -22073,7 +22084,7 @@ void ccMenuCtrl::GtListMenu()
         if (worldman->GetEventAreaNumber()) {
             EVENTAREA_INFO* info;
 
-            // Mutation: some event areas are closed once event 40 has run
+            // Some event areas are closed once event 40 has run
             if (GtClosedArea(worldman->GetEventAreaNumber())) {
                 proccess = 30;
                 break;
@@ -22155,7 +22166,6 @@ void ccMenuCtrl::GtListMenu()
     }
 }
 
-#line 22588
 // Marks gates already opened
 void ccMenuCtrl::GtListMenuDisp()
 {
@@ -22185,14 +22195,13 @@ void ccMenuCtrl::GtListMenuDisp()
 
     font->SetType(1);
     font->ctrl |= 0x10;
-#pragma stale_hascall(1)
 
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
-        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, (char*)D_007216C8);
+        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, (char*)menuWordTitleStr);
     }
     else {
-        menuWindow->DispSquare(ml->x, ml->y, (char*)D_007216C8);
+        menuWindow->DispSquare(ml->x, ml->y, (char*)menuWordTitleStr);
     }
     for (i = 0; i < my; i++) {
         if (i >= ml->dy) {
@@ -22235,7 +22244,6 @@ void ccMenuCtrl::GtListMenuDisp()
         }
     }
 }
-#line 22442
 
 // Record = w0 * 1000000 + w1 * 1000 + w2
 void ccMenuCtrl::GtRecordMenu()
@@ -22295,7 +22303,8 @@ void ccMenuCtrl::GtRecordMenu()
             bgStatus = 3;
             ccChangeCmndTarget(cmndTargetPrev);
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
@@ -22357,7 +22366,8 @@ void ccMenuCtrl::GtRecordMenu()
                 menuStatus = 3;
                 proccess++;
             }
-        } else if (i == saveData->assignPADcancel) {
+        }
+        else if (i == saveData->assignPADcancel) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -22386,7 +22396,7 @@ void ccMenuCtrl::GtRecordMenu()
         if (worldman->GetEventAreaNumber()) {
             EVENTAREA_INFO* info;
 
-            // Mutation: some event areas are closed once event 40 has run
+            // Some event areas are closed once event 40 has run
             if (GtClosedArea(worldman->GetEventAreaNumber())) {
                 proccess = 30;
                 break;
@@ -22468,7 +22478,6 @@ void ccMenuCtrl::GtRecordMenu()
     }
 }
 
-#line 22911
 void ccMenuCtrl::GtRecordMenuDisp()
 {
     ccMenuList* ml;
@@ -22488,14 +22497,13 @@ void ccMenuCtrl::GtRecordMenuDisp()
 
     font->SetType(1);
     font->ctrl |= 0x10;
-#pragma stale_hascall(1)
 
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
-        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, (char*)D_007216C8);
+        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, (char*)menuWordTitleStr);
     }
     else {
-        menuWindow->DispSquare(ml->x, ml->y, (char*)D_007216C8);
+        menuWindow->DispSquare(ml->x, ml->y, (char*)menuWordTitleStr);
     }
 
     y = 0;
@@ -22535,7 +22543,6 @@ void ccMenuCtrl::GtRecordMenuDisp()
         }
     }
 }
-#line 22706
 
 // Travel to another root town
 void ccMenuCtrl::GtTownMenu()
@@ -22616,7 +22623,8 @@ void ccMenuCtrl::GtTownMenu()
             bgStatus = 3;
             ccChangeCmndTarget(cmndTargetPrev);
             BackMenu();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
@@ -22662,7 +22670,8 @@ void ccMenuCtrl::GtTownMenu()
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
             proccess++;
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -22715,7 +22724,6 @@ void ccMenuCtrl::GtTownMenu()
 }
 
 // Marks towns with an unread gate word
-#line 23168
 void ccMenuCtrl::GtTownMenuDisp()
 {
     int i;
@@ -22747,58 +22755,16 @@ void ccMenuCtrl::GtTownMenuDisp()
 }
 
 static char* hackCrystalOn[16] = {
-    "OBJ_xdhon05",
-    "OBJ_xdhon06",
-    "OBJ_xdhon07",
-    "OBJ_xdhon08",
-    "OBJ_xdhon09",
-    "OBJ_xdhon10",
-    "OBJ_xdhon11",
-    "OBJ_xdhon12",
-    "OBJ_xdhon13",
-    "OBJ_xdhon14",
-    "OBJ_xdhon15",
-    "OBJ_xdhon16",
-    "OBJ_xdhon01",
-    "OBJ_xdhon02",
-    "OBJ_xdhon03",
-    "OBJ_xdhon04",
+    "OBJ_xdhon05", "OBJ_xdhon06", "OBJ_xdhon07", "OBJ_xdhon08", "OBJ_xdhon09", "OBJ_xdhon10", "OBJ_xdhon11", "OBJ_xdhon12",
+    "OBJ_xdhon13", "OBJ_xdhon14", "OBJ_xdhon15", "OBJ_xdhon16", "OBJ_xdhon01", "OBJ_xdhon02", "OBJ_xdhon03", "OBJ_xdhon04",
 };
 static char* hackCrystalOnF[16] = {
-    "OBJ_xdhon05f",
-    "OBJ_xdhon06f",
-    "OBJ_xdhon07f",
-    "OBJ_xdhon08f",
-    "OBJ_xdhon09f",
-    "OBJ_xdhon10f",
-    "OBJ_xdhon11f",
-    "OBJ_xdhon12f",
-    "OBJ_xdhon13f",
-    "OBJ_xdhon14f",
-    "OBJ_xdhon15f",
-    "OBJ_xdhon16f",
-    "OBJ_xdhon01f",
-    "OBJ_xdhon02f",
-    "OBJ_xdhon03f",
-    "OBJ_xdhon04f",
+    "OBJ_xdhon05f", "OBJ_xdhon06f", "OBJ_xdhon07f", "OBJ_xdhon08f", "OBJ_xdhon09f", "OBJ_xdhon10f", "OBJ_xdhon11f", "OBJ_xdhon12f",
+    "OBJ_xdhon13f", "OBJ_xdhon14f", "OBJ_xdhon15f", "OBJ_xdhon16f", "OBJ_xdhon01f", "OBJ_xdhon02f", "OBJ_xdhon03f", "OBJ_xdhon04f",
 };
 static char* hackCrystalOff[16] = {
-    "OBJ_xdhoff05",
-    "OBJ_xdhoff06",
-    "OBJ_xdhoff07",
-    "OBJ_xdhoff08",
-    "OBJ_xdhoff09",
-    "OBJ_xdhoff10",
-    "OBJ_xdhoff11",
-    "OBJ_xdhoff12",
-    "OBJ_xdhoff13",
-    "OBJ_xdhoff14",
-    "OBJ_xdhoff15",
-    "OBJ_xdhoff16",
-    "OBJ_xdhoff01",
-    "OBJ_xdhoff02",
-    "OBJ_xdhoff03",
-    "OBJ_xdhoff04",
+    "OBJ_xdhoff05", "OBJ_xdhoff06", "OBJ_xdhoff07", "OBJ_xdhoff08", "OBJ_xdhoff09", "OBJ_xdhoff10", "OBJ_xdhoff11", "OBJ_xdhoff12",
+    "OBJ_xdhoff13", "OBJ_xdhoff14", "OBJ_xdhoff15", "OBJ_xdhoff16", "OBJ_xdhoff01", "OBJ_xdhoff02", "OBJ_xdhoff03", "OBJ_xdhoff04",
 };
 // Hides crystals beyond each core's protect count
 ccHackMenu::ccHackMenu(ccStream* c)
@@ -22899,7 +22865,8 @@ void ccHackMenu::Draw()
         p2 = p2 * select + selectCnt * p2 / 10.0f;
         if (p2 > 3.1415927f) {
             p2 = p2 - 3.1415927f - 3.1415927f;
-        } else if (p2 < -3.1415927f) {
+        }
+        else if (p2 < -3.1415927f) {
             p2 = 3.1415927f + (3.1415927f + p2);
         }
 
@@ -22918,7 +22885,8 @@ void ccHackMenu::Draw()
                     obj->dispSW = 0;
                     obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOnF[ix], 0);
                     obj->dispSW = 0;
-                } else if (i < setNum[s]) {
+                }
+                else if (i < setNum[s]) {
                     obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOff[ix], 0);
                     obj->dispSW = 0;
                     obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOn[ix], 0);
@@ -22993,13 +22961,16 @@ void ccHackMenu::Draw()
                     if (info->protect[1] && info->protect[0] == i) {
                         req = info->protect[1];
                         num1 = num0 - setNum[0];
-                    } else if (info->protect[3] && info->protect[2] == i) {
+                    }
+                    else if (info->protect[3] && info->protect[2] == i) {
                         req = info->protect[3];
                         num1 = num0 - setNum[1];
-                    } else if (info->protect[5] && info->protect[4] == i) {
+                    }
+                    else if (info->protect[5] && info->protect[4] == i) {
                         req = info->protect[5];
                         num1 = num0 - setNum[2];
-                    } else if (info->protect[7] && info->protect[6] == i) {
+                    }
+                    else if (info->protect[7] && info->protect[6] == i) {
                         req = info->protect[7];
                         num1 = num0 - setNum[3];
                     }
@@ -23076,7 +23047,8 @@ int ccHackMenu::Select()
     int num1;
 
     ret = 0;
-    if (!eventMng->CheckOperate(15, 0)) { return 0;
+    if (!eventMng->CheckOperate(15, 0)) {
+        return 0;
     }
 
     info = worldman->GetEventAreaInfo();
@@ -23089,9 +23061,11 @@ int ccHackMenu::Select()
             else {
                 ccSeOn(220);
             }
-        } else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADcancel) {
             ret = saveData->assignPADcancel;
-        } else if (ccSys->pad[0].repeat & 0x8000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x8000) {
             ccSeOn(221);
             selectOld = select;
             select++;
@@ -23100,7 +23074,8 @@ int ccHackMenu::Select()
             }
 
             selectCnt = -10;
-        } else if (ccSys->pad[0].repeat & 0x2000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
             ccSeOn(221);
             selectOld = select;
             select--;
@@ -23109,7 +23084,8 @@ int ccHackMenu::Select()
             }
 
             selectCnt = 10;
-        } else if (ccSys->pad[0].repeat & 0x1000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x1000) {
             num0 = saveData->GetItemNum(0, 15, info->protect[select * 2]);
             num0 -= setNum[select];
             if (num0 > 0) {
@@ -23122,7 +23098,8 @@ int ccHackMenu::Select()
                     ccSeOn(219);
                 }
             }
-        } else if (ccSys->pad[0].repeat & 0x4000) {
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
             setNum[select]--;
             if (setNum[select] < 0) {
                 setNum[select] = 0;
@@ -23167,9 +23144,9 @@ void ccMenuCtrl::GtHackMenu()
         waitCount++;
         if (waitCount < 25) {
             DispInfo2(ccKanjiStrSeparate(gtHackInfo, 0), ccKanjiStrSeparate(gtHackInfo, 1));
-        } else if (waitCount > 30) {
+        }
+        else if (waitCount > 30) {
             waitCount = 0;
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
             menuFade->EntryFlash2(2, 8, 0x1C4040FF, 0.0f, 0.0f, SCREEN_W, 448.0f);
             ccSeOn(20);
             temp[4]++;
@@ -23194,7 +23171,6 @@ void ccMenuCtrl::GtHackMenu()
             }
 
             if (waitCount == 45) {
-#pragma stale_hascall(0, 0, 0, 1, 0, 0, 1)
                 fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
             }
 
@@ -23228,7 +23204,6 @@ void ccMenuCtrl::GtHackMenu()
             ccBreathThread(1);
         }
 
-#pragma stale_hascall(0, 0, 0, 0, 1, 1)
         menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, SCREEN_W, 448.0f);
         ccs = ccStream::GetCCSAdrs("xdhhack");
         hm = new ccHackMenu(ccs);
@@ -23273,7 +23248,9 @@ void ccMenuCtrl::GtHackMenu()
 
         fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
         menuStatus = 3;
-        hm->frame = 1; hm->frameAnm->SetAnm(hm->ccs, (char*)anmXdhfram1, 0); hm->frameAnm->SetFogSw(0);
+        hm->frame = 1;
+        hm->frameAnm->SetAnm(hm->ccs, (char*)anmXdhfram1, 0);
+        hm->frameAnm->SetFogSw(0);
         hm->fontStatus = 3;
         for (;;) {
             if (!menuFade->CheckFade(fade)) {
@@ -23319,7 +23296,20 @@ void ccMenuCtrl::GtHackMenu()
             ccBreathThread(1);
             Disp();
             ccBreathThread(1);
-            menuNext = -1; menuStatus = 3; bgStatus = 3; if (still == 1) { ccWakeAllThread(); Disp(); ccBreathThread(1); StillOff(); } else { Disp(); ccBreathThread(1); } firstTime = 0;
+            menuNext = -1;
+            menuStatus = 3;
+            bgStatus = 3;
+            if (still == 1) {
+                ccWakeAllThread();
+                Disp();
+                ccBreathThread(1);
+                StillOff();
+            }
+            else {
+                Disp();
+                ccBreathThread(1);
+            }
+            firstTime = 0;
             return;
         }
 
@@ -23351,7 +23341,6 @@ void ccMenuCtrl::GtHackMenu()
     }
 }
 
-#line 23891
 static void ccThGtHackMenu(ccTscb* tscb)
 {
     tscb->mask |= 2;
@@ -23359,74 +23348,17 @@ static void ccThGtHackMenu(ccTscb* tscb)
 
     ccLoadFLAddOne(&flGtHackMenu);
     tscb->param[0] = 0;
-    for (;;) tscb->Breath(1);
+    for (;;) {
+        tscb->Breath(1);
+    }
 }
-#line 23840
 
 // Button legend only
-#line 23904
 void ccMenuCtrl::GtHackMenuDisp()
 {
     float x;
     float y;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    y = x = 0.0f; // UNUSED: for DWARF
     menuKanji->kt = 0;
     menuKanji->Extract(gtHackStr);
     menuKanji->SetClm(12, 0, 0, 1);
@@ -23471,14 +23403,11 @@ void ccMenuCtrl::GtHackMenuDisp()
     menuWindow->SetPos(41.0f, 413.0f);
     menuWindow->MakePacket(23, 1);
 
-
     menuWindow->SetPos(296.0f, 402.0f);
     menuWindow->MakePacket(19, 1);
 
-
     menuWindow->SetPos(400.0f, 402.0f);
     menuWindow->MakePacket(16, 1);
-
 }
 
 // Tutorial: only the seventh entry is accepted
@@ -23581,20 +23510,20 @@ void ccMenuCtrl::PartyMenuT()
     }
 }
 
-#line 24133
 // Tutorial: invites the first companion
 void ccMenuCtrl::PartyInMenuT()
-{ ccMenuList* ml; ccEvMsgData* em; char str[145];
+{
+    ccMenuList* ml;
+    ccEvMsgData* em;
+    char str[145];
     ml = &menuList[menu];
 
     if (saveData->parodyFlag) {
         em = evMsgTblM1p[2];
-    } else {
+    }
+    else {
         em = evMsgTblM1[2];
     }
-
-
-
 
     switch (proccess) {
     case 0:
@@ -23610,7 +23539,6 @@ void ccMenuCtrl::PartyInMenuT()
         waitCount = 0;
         faceNum = 2;
 
-
         OpenEvMsg(EvMsgAt(em, 15), em[15].name, 2, 15);
 
         proccess++;
@@ -23621,7 +23549,8 @@ void ccMenuCtrl::PartyInMenuT()
                 em = &em[waitCount + 15];
                 ChangeEvMsg(em, em->name, 2, waitCount + 15);
                 proccess++;
-            } else {
+            }
+            else {
                 em = &em[waitCount + 15];
                 ChangeEvMsg(em, em->name, 2, waitCount + 15);
             }
@@ -23656,9 +23585,6 @@ void ccMenuCtrl::PartyInMenuT()
         reverseHead = 2;
         SetKanji(menuKanji, dialogDefault);
 
-
-
-
         strcpy(str, ccKanjiStrSeparate(partyInMenuInfo[0], 0));
         strcat(str, saveData->GetSpcParam(faceNum)->base.name);
         strcat(str, ccKanjiStrSeparate(partyInMenuInfo[0], 1));
@@ -23674,7 +23600,8 @@ void ccMenuCtrl::PartyInMenuT()
         if (ccSys->pad[0].push & saveData->assignPADok) {
             if (ml->select == 1) {
                 ccSeOn(20);
-            } else {
+            }
+            else {
                 ccMsg->Close();
                 ccSeOn(18);
                 menuStatus = 3;
@@ -23683,7 +23610,6 @@ void ccMenuCtrl::PartyInMenuT()
         }
         break;
     case 10:
-
 
         if (!menuStatus) {
             ml->x = 9;
@@ -23708,7 +23634,8 @@ void ccMenuCtrl::PartyInMenuT()
             if (waitCount < 30) {
                 waitCount++;
             }
-        } else {
+        }
+        else {
             ccMsg->Close();
             CloseMenu();
         }
@@ -23716,8 +23643,8 @@ void ccMenuCtrl::PartyInMenuT()
     case 12:
         if (waitCount == 30) {
             ccMsg->Close();
-        } else if (waitCount > 40) {
-
+        }
+        else if (waitCount > 40) {
             OpenEvMsg(EvMsgAt(em, 19), em[19].name, 2, 19);
             proccess++;
         }
@@ -23757,7 +23684,6 @@ void ccMenuCtrl::PartyInMenuT()
         break;
     }
 }
-#line 24288
 
 void ccMenuCtrl::GateMenuT()
 {
@@ -23798,7 +23724,6 @@ void ccMenuCtrl::GateMenuT()
             ccEvVoiceStop();
             ccSeOn(16);
             cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
-#pragma stale_hascall(0, 0, 0, 1, 0, 1)
             menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, SCREEN_W, 448.0f);
             menuStatus = 1;
             ExtractListNames(this);
@@ -24287,11 +24212,13 @@ void ccMenuCtrl::TargetMenuT()
 
     ml->y = 0;
     for (i = 0; i < 3; i++) {
-        cmnd = ccPartyManager.GetMemberChar(i); if (cmnd) {
+        cmnd = ccPartyManager.GetMemberChar(i);
+        if (cmnd) {
             ccKanjiStrcat(str, CharName(cmnd), 16);
             cmndList[ml->y] = cmnd;
             ml->y++;
-        } }
+        }
+    }
 
     menuKanji->Extract(str);
     switch (proccess) {
@@ -24529,7 +24456,6 @@ void ccMenuCtrl::ItemBoxMenuT()
     }
 }
 
-#line 25207
 void ccMenuCtrl::TransFieldMenu()
 {
     switch (proccess) {
@@ -24550,24 +24476,20 @@ void ccMenuCtrl::TransFieldMenu()
         if (waitCount++ > 120) {
             waitCount = 120;
             if (!checkPartyAnnihilation() && !compulsionGameOver) {
-
-
                 CloseMenu();
 
                 worldman->GoField();
-            } }
+            }
+        }
         break;
     }
 }
 
-#line 25243
 void ccOpenGameOverMenu()
 {
     game->ChangeRequest(1, 7);
-
 }
 
-#line 25255
 void ccMenuCtrl::AreaInfoMenu()
 {
     switch (proccess) {
@@ -24587,21 +24509,21 @@ void ccMenuCtrl::AreaInfoMenu()
     }
 }
 
-static ccItemList D_00680DD0[4][5] = {
+static ccItemList gusoRaceFirstPrize[4][5] = {
     { { 0, 13, 1 }, { 30, 12, 1 }, { 31, 12, 1 }, { 59, 11, 1 }, { 56, 11, 1 } },
     { { 0, 13, 1 }, { 30, 12, 1 }, { 31, 12, 1 }, { 20, 10, 1 }, { 2, 13, 1 } },
     { { 0, 13, 1 }, { 30, 12, 1 }, { 31, 12, 1 }, { 59, 11, 1 }, { 54, 11, 1 } },
     { { 0, 13, 1 }, { 30, 12, 1 }, { 31, 12, 1 }, { 20, 10, 1 }, { 55, 11, 1 } },
 };
-static ccItemList D_00680E20[4][5] = {
+static ccItemList gusoRaceRepeatPrize[4][5] = {
     { { 0, 13, 1 }, { 4, 14, 1 }, { 3, 14, 1 }, { 2, 14, 1 }, { 56, 11, 1 } },
     { { 0, 13, 1 }, { 66, 11, 1 }, { 61, 11, 1 }, { 57, 11, 1 }, { 2, 13, 1 } },
     { { 0, 13, 1 }, { 68, 11, 1 }, { 63, 11, 1 }, { 58, 11, 1 }, { 54, 11, 1 } },
     { { 0, 13, 1 }, { 70, 11, 1 }, { 65, 11, 1 }, { 59, 11, 1 }, { 55, 11, 1 } },
 };
-static short D_00680E70[5] = { 55, 51, 52, 53, 54 };
+static short gusoRaceWallTbl[5] = { 55, 51, 52, 53, 54 };
 
-// Mutation: the Flag Race desk. Entry costs 100GP; then a rival Grunty is chosen, the race
+// The Flag Race desk. Entry costs 100GP; then a rival Grunty is chosen, the race
 // runs with a pause menu, and the result pays out a prize, the first first place a wallpaper
 static inline void AddRacePrizeCount(int course, int rank)
 {
@@ -24674,7 +24596,8 @@ void ccMenuCtrl::GusoRaceMenu()
             menuStatus = 3;
             waitCount = 0;
             proccess += 2;
-        } else if (pad == saveData->assignPADok && ml->select == 0) {
+        }
+        else if (pad == saveData->assignPADok && ml->select == 0) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -24783,7 +24706,8 @@ void ccMenuCtrl::GusoRaceMenu()
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
             proccess++;
-        } else if (pad == saveData->assignPADok && ml->select == 0) {
+        }
+        else if (pad == saveData->assignPADok && ml->select == 0) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -24843,7 +24767,8 @@ void ccMenuCtrl::GusoRaceMenu()
             ccBreathThread(1);
             StillOff();
             proccess++;
-        } else if (pad == saveData->assignPADok && ml->select == 1) {
+        }
+        else if (pad == saveData->assignPADok && ml->select == 1) {
             ml->page = ml->select;
             ccMsg->Close();
             menuStatus = 3;
@@ -24878,7 +24803,8 @@ void ccMenuCtrl::GusoRaceMenu()
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
             proccess++;
-        } else if (pad == saveData->assignPADok && ml->select == 0) {
+        }
+        else if (pad == saveData->assignPADok && ml->select == 0) {
             ccMsg->Close();
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
@@ -25008,14 +24934,14 @@ void ccMenuCtrl::GusoRaceMenu()
             bgStatus = 1;
             // FAKEMATCH: the overload that reads saveData itself; retail colours this check apart from the others
             if (rank <= 0 || rank >= 4 || RacePrizeCount(game->server, rank) < 3) {
-                il = &D_00680DD0[game->server - 1][rank];
+                il = &gusoRaceFirstPrize[game->server - 1][rank];
                 itemNum = il->category << 16 | il->id;
                 if (rank > 0 && rank < 4) {
                     AddRacePrizeCount(game->GetServer(), rank);
                 }
             }
             else {
-                il = &D_00680E20[game->server - 1][rank];
+                il = &gusoRaceRepeatPrize[game->server - 1][rank];
                 itemNum = il->category << 16 | il->id;
             }
 
@@ -25030,11 +24956,11 @@ void ccMenuCtrl::GusoRaceMenu()
         StillOn();
         bgStatus = 1;
         strcpy(str, bookWallPaperAdd);
-        dec2sjis(D_00680E70[game->server], num, 3, 0);
+        dec2sjis(gusoRaceWallTbl[game->server], num, 3, 0);
         strcat(str, num);
         OpenInfo2(str, bookItemAddMsg);
         ccSeOn(74);
-        SetWallFlag(saveData, D_00680E70[game->server] - 1);
+        SetWallFlag(saveData, gusoRaceWallTbl[game->server] - 1);
         proccess++;
         break;
     }
@@ -25086,11 +25012,11 @@ void ccMenuCtrl::GusoRaceMenu()
             StillOn();
             bgStatus = 1;
             strcpy(str, bookWallPaperAdd);
-            dec2sjis(D_00680E70[0], num, 3, 0);
+            dec2sjis(gusoRaceWallTbl[0], num, 3, 0);
             strcat(str, num);
             OpenInfo2(str, bookItemAddMsg);
             ccSeOn(74);
-            SetWallFlag(saveData, D_00680E70[0] - 1);
+            SetWallFlag(saveData, gusoRaceWallTbl[0] - 1);
             proccess++;
         }
         break;
@@ -25118,8 +25044,7 @@ void ccMenuCtrl::GusoRaceMenu()
     }
 }
 
-
-// Mutation: the Flag Race course list beside each course's three rivals and their placings
+// The Flag Race course list beside each course's three rivals and their placings
 void ccMenuCtrl::GusoRaceMenuDisp()
 {
     ccMenuList* ml;
@@ -25162,7 +25087,8 @@ void ccMenuCtrl::GusoRaceMenuDisp()
             ccKanjiStrcat(str, ccGetNpcParam(rv[i].npcNum)->base.name, 16);
             if (rv[i].param[0] == 3) {
                 ox = x + 21;
-            } else if (rv[i].param[0] == 0) {
+            }
+            else if (rv[i].param[0] == 0) {
                 ox = x + 24;
             }
             else {
@@ -25172,7 +25098,8 @@ void ccMenuCtrl::GusoRaceMenuDisp()
             settingKanji[1]->MakePacket(rv[i].param[0], 1);
             if (rv[i].param[1] == 3) {
                 ox = x + 21;
-            } else if (rv[i].param[0] == 0) {
+            }
+            else if (rv[i].param[0] == 0) {
                 ox = x + 24;
             }
             else {
@@ -25182,7 +25109,8 @@ void ccMenuCtrl::GusoRaceMenuDisp()
             settingKanji[1]->MakePacket(rv[i].param[1], 1);
             if (rv[i].param[2] == 3) {
                 ox = x + 21;
-            } else if (rv[i].param[0] == 0) {
+            }
+            else if (rv[i].param[0] == 0) {
                 ox = x + 24;
             }
             else {
@@ -25203,7 +25131,7 @@ void ccMenuCtrl::GusoRaceMenuDisp()
     }
 }
 
-// Mutation: the Flag Race records stay up until a button is pressed
+// The Flag Race records stay up until a button is pressed
 void ccMenuCtrl::GusoRecordMenu()
 {
     switch (proccess) {
@@ -25222,7 +25150,7 @@ void ccMenuCtrl::GusoRecordMenu()
     }
 }
 
-// Mutation: the current course's best three Flag Race times, filled up with the default
+// The current course's best three Flag Race times, filled up with the default
 // rankings; the line just set blinks after a race
 void ccMenuCtrl::GusoRecordMenuDisp()
 {
@@ -25337,9 +25265,14 @@ void ccMenuCtrl::GusoRecordMenuDisp()
     }
 }
 
-// Mutation: the registry keeper; talk, or open the item registry
+// The registry keeper; talk, or open the item registry
 void ccMenuCtrl::RegistNpcMenu()
-{ ccMenuList* ml; ccCharBaseParam* base; ccEvMsgData** msgp; ccEvMsgData* msg; int i;
+{
+    ccMenuList* ml;
+    ccCharBaseParam* base;
+    ccEvMsgData** msgp;
+    ccEvMsgData* msg;
+    int i;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -25381,7 +25314,8 @@ void ccMenuCtrl::RegistNpcMenu()
             mapStatus = 1;
             CloseMenu();
             ccMsg->Close();
-        } else if (i == saveData->assignPADok) {
+        }
+        else if (i == saveData->assignPADok) {
             if (ml->select) {
                 if (!still) {
                     ccSleepAllThread();
@@ -25401,15 +25335,15 @@ static int ccGetRegistItemStart(int type);
 static int ccCheckRegistItem(int type, int id);
 static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, int* max);
 
-static int D_00680E80[4] = { 6, 4, 3, 2 };
-static int D_00680E90[4][6] = {
+static int registPageNum[4] = { 6, 4, 3, 2 };
+static int registCategoryTbl[4][6] = {
     { 0, 1, 2, 3, 4, 5 },
     { 6, 7, 8, 9, -1, -1 },
     { -2, 11, 14, -1, -1, -1 },
     { -3, -4, -1, -1, -1, -1 },
 };
 
-// Mutation: the item registry. Opening it flags everything the player holds, reports the new
+// The item registry. Opening it flags everything the player holds, reports the new
 // entries, and completing it once gives a wallpaper, a BGM and seven movies
 void ccMenuCtrl::RegistMenu()
 {
@@ -25734,11 +25668,11 @@ void ccMenuCtrl::RegistMenu()
         exceptionDisp = 1;
         ml->disp = 4;
         menuStatus = 1;
-        ml->pageNum = D_00680E80[ml->index];
+        ml->pageNum = registPageNum[ml->index];
         ml->page = 0;
         ml->x = 15;
         ml->y = 8;
-        ml->my = ccGetRegistItemStart(D_00680E90[ml->index][ml->page]);
+        ml->my = ccGetRegistItemStart(registCategoryTbl[ml->index][ml->page]);
         ml->select = 0;
         ml->dy = 0;
         menuWindow->InitCursol(1);
@@ -25753,7 +25687,7 @@ void ccMenuCtrl::RegistMenu()
         }
 
         x = ml->select - ml->dy;
-        ml->my = ccGetRegistItemStart(D_00680E90[ml->index][ml->page]);
+        ml->my = ccGetRegistItemStart(registCategoryTbl[ml->index][ml->page]);
         if (ml->dy > ml->my - ml->y) {
             ml->dy = ml->my - ml->y;
             ml->select = ml->dy + x;
@@ -25774,7 +25708,7 @@ void ccMenuCtrl::RegistMenu()
     }
 }
 
-// Mutation: one page of a registry list; ids the player never had stay dark
+// One page of a registry list; ids the player never had stay dark
 void ccMenuCtrl::RegistMenuDisp()
 {
     ccMenuList* ml;
@@ -25804,7 +25738,6 @@ void ccMenuCtrl::RegistMenuDisp()
     menuWindow->SetType(1);
     itemIcon->SetTexPos(0, 288, 9);
     itemIcon->SetSize(14, 16);
-#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
     if (ml->y < ml->my) {
@@ -25837,7 +25770,7 @@ void ccMenuCtrl::RegistMenuDisp()
         settingKanji[1]->SetClm(16, 0, 0, 1);
         str[0] = 0;
         my = 0;
-        type = D_00680E90[ml->index][ml->page];
+        type = registCategoryTbl[ml->index][ml->page];
         end = ccGetRegistItemEnd(type);
         for (i = 0; i < end; i++) {
             if (ccCheckRegistItem(type, i)) {
@@ -26040,18 +25973,18 @@ static int ccGetRegistItemStart(int type)
     return n;
 }
 
-static short D_00680EF0[9] = { 60, 61, 62, 63, 64, 65, 66, 67, 68 };
-static short D_00680F10[8] = { 60, 61, 62, 63, 64, 65, 66, 67 };
-static short D_00680F20[7] = { 60, 61, 62, 63, 64, 65, 66 };
-static short D_00680F30[8] = { 60, 61, 62, 63, 64, 65, 66, 67 };
-static short D_00680F40[23] = { 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 };
-static short D_00680F70[17] = { 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76 };
-static short D_00680FA0[17] = { 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96 };
-static short D_00680FD0[14] = { 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75 };
-static short D_00680FF0[14] = { 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73 };
-static short D_00681010[17] = { 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76 };
-static short D_00681040[12] = { 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 };
-static short D_0038654C[1] = { 22 };
+static short registExcludeHead[9] = { 60, 61, 62, 63, 64, 65, 66, 67, 68 };
+static short registExcludeArmor[8] = { 60, 61, 62, 63, 64, 65, 66, 67 };
+static short registExcludeHand[7] = { 60, 61, 62, 63, 64, 65, 66 };
+static short registExcludeFoot[8] = { 60, 61, 62, 63, 64, 65, 66, 67 };
+static short registExcludeTwinBlade[23] = { 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 };
+static short registExcludeBlade[17] = { 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76 };
+static short registExcludeHeavyBlade[17] = { 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96 };
+static short registExcludeHeavyAxe[14] = { 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75 };
+static short registExcludeLongArm[14] = { 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73 };
+static short registExcludeRod[17] = { 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76 };
+static short registExcludeScroll[12] = { 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 };
+static short registExcludeItem[1] = { 22 };
 
 // Whether id is on the registry list of type
 static int ccCheckRegistItem(int type, int id)
@@ -26068,52 +26001,52 @@ static int ccCheckRegistItem(int type, int id)
     case -4:
         break;
     case 0:
-        list = D_00680F40;
+        list = registExcludeTwinBlade;
         num = 23;
         break;
     case 1:
-        list = D_00680F70;
+        list = registExcludeBlade;
         num = 17;
         break;
     case 2:
-        list = D_00680FA0;
+        list = registExcludeHeavyBlade;
         num = 17;
         break;
     case 3:
-        list = D_00680FD0;
+        list = registExcludeHeavyAxe;
         num = 14;
         break;
     case 4:
-        list = D_00680FF0;
+        list = registExcludeLongArm;
         num = 14;
         break;
     case 5:
-        list = D_00681010;
+        list = registExcludeRod;
         num = 17;
         break;
     case 6:
-        list = D_00680EF0;
+        list = registExcludeHead;
         num = 9;
         break;
     case 7:
-        list = D_00680F10;
+        list = registExcludeArmor;
         num = 8;
         break;
     case 8:
-        list = D_00680F20;
+        list = registExcludeHand;
         num = 7;
         break;
     case 9:
-        list = D_00680F30;
+        list = registExcludeFoot;
         num = 8;
         break;
     case 14:
-        list = D_00681040;
+        list = registExcludeScroll;
         num = 12;
         break;
     case -2:
         if (id < 24) {
-            list = D_0038654C;
+            list = registExcludeItem;
             num = 1;
         }
         break;
@@ -26131,7 +26064,7 @@ static int ccCheckRegistItem(int type, int id)
     return ret;
 }
 
-// Mutation: flags the type's items that the player carries or keeps in the item box, counting
+// Flags the type's items that the player carries or keeps in the item box, counting
 // the newly flagged ones, then counts the type's flagged and flaggable ids
 static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, int* max)
 {
@@ -26181,7 +26114,8 @@ static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, 
 
             il++;
         }
-    } else if (type == -3) {
+    }
+    else if (type == -3) {
         char* imp;
 
         imp = saveData->GetImpItemList();
@@ -26197,7 +26131,8 @@ static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, 
 
             imp++;
         }
-    } else if (type == -4) {
+    }
+    else if (type == -4) {
         char* imp;
 
         imp = saveData->impItemList;
@@ -26245,38 +26180,21 @@ static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, 
 
 // Stream and clump names per character; row 21: alternate player
 static char* menuFaceCcsList[44] = {
-    "xwin_f00", "TEX_xwin_f00",
-    "xwin_f00", "TEX_xwin_f01",
-    "xwin_f00", "TEX_xwin_f02",
-    "xwin_f00", "TEX_xwin_f03",
-    "xwin_f00", "TEX_xwin_f04",
-    "xwin_f00", "TEX_xwin_f05",
-    "xwin_f00", "TEX_xwin_f06",
-    "xwin_f00", "TEX_xwin_f07",
-    "xwin_f00", "TEX_xwin_f08",
-    "xwin_f00", "TEX_xwin_f09",
-    "xwin_f00", "TEX_xwin_f10",
-    "xwin_f00", "TEX_xwin_f11",
-    "xwin_f00", "TEX_xwin_f12",
-    "xwin_f00", "TEX_xwin_f13",
-    "xwin_f00", "TEX_xwin_f14",
-    "xwin_f00", "TEX_xwin_f15",
-    "xwin_f00", "TEX_xwin_f16",
-    "xwin_f00", "TEX_xwin_f17",
-    "xwin_f00", "TEX_xwin_f19",
-    "xwin_f00", "TEX_xwin_f20",
-    "xwin_f00", "TEX_xwin_f21",
-    "xwin_f00", "TEX_xwin_f18",
+    "xwin_f00",     "TEX_xwin_f00", "xwin_f00",     "TEX_xwin_f01", "xwin_f00",     "TEX_xwin_f02", "xwin_f00",     "TEX_xwin_f03", "xwin_f00",
+    "TEX_xwin_f04", "xwin_f00",     "TEX_xwin_f05", "xwin_f00",     "TEX_xwin_f06", "xwin_f00",     "TEX_xwin_f07", "xwin_f00",     "TEX_xwin_f08",
+    "xwin_f00",     "TEX_xwin_f09", "xwin_f00",     "TEX_xwin_f10", "xwin_f00",     "TEX_xwin_f11", "xwin_f00",     "TEX_xwin_f12", "xwin_f00",
+    "TEX_xwin_f13", "xwin_f00",     "TEX_xwin_f14", "xwin_f00",     "TEX_xwin_f15", "xwin_f00",     "TEX_xwin_f16", "xwin_f00",     "TEX_xwin_f17",
+    "xwin_f00",     "TEX_xwin_f19", "xwin_f00",     "TEX_xwin_f20", "xwin_f00",     "TEX_xwin_f21", "xwin_f00",     "TEX_xwin_f18",
 };
 // Character 0 uses row 21 until the player colour is chosen
-#line 25310
 static char** ccCheckMenuFaceName(int num)
 {
-    if (num == 0 && !saveData->plcol) { num = 21; }
+    if (num == 0 && !saveData->plcol) {
+        num = 21;
+    }
     return &menuFaceCcsList[num * 2];
 }
 
-#line 25314
 static char** ccCheckMenuFaceNameParty(int num)
 {
     int id;
@@ -26286,31 +26204,38 @@ static char** ccCheckMenuFaceNameParty(int num)
         return 0;
     }
 
-    if (id == 0 && !saveData->plcol) { id = 21; }
+    if (id == 0 && !saveData->plcol) {
+        id = 21;
+    }
     return &menuFaceCcsList[id * 2];
 }
 
 // Colour of a stat against its base
-#line 25333
 int ccGetParamColor(int n0, int n1)
 {
     int col;
 
-    if (n0 > 990) { n0 = 990; }
-    if (n1 > 990) { n1 = 990; }
+    if (n0 > 990) {
+        n0 = 990;
+    }
+    if (n1 > 990) {
+        n1 = 990;
+    }
 
     if (n0 > n1) {
         col = 20;
-    } else if (n0 < n1) {
+    }
+    else if (n0 < n1) {
         col = 23;
     }
-    else { col = 7; }
+    else {
+        col = 7;
+    }
 
     return col;
 }
 
 // Gauge colour by fill percentage
-#line 25354
 int ccGetNowMaxColor(int n, int m)
 {
     int col;
@@ -26319,38 +26244,23 @@ int ccGetNowMaxColor(int n, int m)
 
     if (n < 20) {
         col = 2;
-    } else if (n < 40) {
+    }
+    else if (n < 40) {
         col = 23;
-    } else if (n < 60) {
+    }
+    else if (n < 60) {
         col = 6;
-    } else {
+    }
+    else {
         col = 22;
     }
     return col;
 }
 
 static char* spcAnmTbl[21] = {
-    "ANM_ctu1nut2",
-    "ANM_cbu3nut2",
-    "ANM_cbu4nut2",
-    "ANM_cbu2nut2",
-    "ANM_chb2nut2",
-    "ANM_cla1nut2",
-    "ANM_cbu1nut2",
-    "ANM_ctu3nut2",
-    "ANM_cha1nut2",
-    "ANM_cwm3nut2",
-    "ANM_cwm1nut2",
-    "ANM_ctu2nut2",
-    "ANM_cbu5nut2",
-    "ANM_cla2nut2",
-    "ANM_cha2nut2",
-    "ANM_chb1nut2",
-    "ANM_cwm4nut2",
-    "ANM_cwm2nut2",
-    "ANM_cwm5nut2",
-    "ANM_cha3nut2",
-    "ANM_ctu4nut2",
+    "ANM_ctu1nut2", "ANM_cbu3nut2", "ANM_cbu4nut2", "ANM_cbu2nut2", "ANM_chb2nut2", "ANM_cla1nut2", "ANM_cbu1nut2",
+    "ANM_ctu3nut2", "ANM_cha1nut2", "ANM_cwm3nut2", "ANM_cwm1nut2", "ANM_ctu2nut2", "ANM_cbu5nut2", "ANM_cla2nut2",
+    "ANM_cha2nut2", "ANM_chb1nut2", "ANM_cwm4nut2", "ANM_cwm2nut2", "ANM_cwm5nut2", "ANM_cha3nut2", "ANM_ctu4nut2",
 };
 static char* spcDmyTbl[3] = {
     "OBJ_dmy_spc0",
@@ -26358,9 +26268,10 @@ static char* spcDmyTbl[3] = {
     "OBJ_dmy_spc2",
 };
 
-#line 25421
 static void ccThStrPartyDelete(void* t)
-{ ccStrParty* wk; int i;
+{
+    ccStrParty* wk;
+    int i;
     wk = (ccStrParty*)t;
 
     for (i = 0; i < 3; i++) {
@@ -26369,7 +26280,6 @@ static void ccThStrPartyDelete(void* t)
     }
     delete wk;
 }
-#line 25411
 
 static inline int LayerReady(ccLayer* layer)
 {
@@ -26400,7 +26310,9 @@ static void ccThStrParty(ccTscb* tscb)
     SetDeleteFunc(tscb, ccThStrPartyDelete, wk);
     strFlag = tscb->GetParamValue(1);
     strmccs = (ccStream*)tscb->GetParamValue(2);
-    while (!(strmccs->state & 8)) { tscb->Breath(1); }
+    while (!(strmccs->state & 8)) {
+        tscb->Breath(1);
+    }
 
     {
         int dn;
@@ -26458,7 +26370,7 @@ static void ccThStrParty(ccTscb* tscb)
 
                         sceVu0CopyMatrix(wk->anm[i]->matrix, obj->matrix);
                         frame = ccGetStreamFrame();
-                        // Mutation: stream 0x67 grows the party in from frame 70
+                        // Stream 0x67 grows the party in from frame 70
                         if (tscb->param[3] == 0x67) {
                             float sz;
                             sceVu0FMATRIX m;
@@ -26516,7 +26428,9 @@ static void ccThStrParty(ccTscb* tscb)
         }
     }
 
-    for (;;) { tscb->Breath(1); }
+    for (;;) {
+        tscb->Breath(1);
+    }
 }
 
 const char anmXdhfram1[] = "ANM_xdhfram1";

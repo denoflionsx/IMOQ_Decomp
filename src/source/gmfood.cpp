@@ -1,8 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmfood.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 897 after 116
-#line 2
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
@@ -67,17 +63,14 @@ const ccChunkName foodAnimTbl[16][1] = {
 
 static void ccDestGimFood(ccEntryObj* obj);
 
-#line 149
 ccChar* ccEntryGimFood(ccEntry* ent)
 {
-
     ccGimFood* gw;
 
     gw = new ccGimFood(ent);
     return gw;
 }
 
-#line 166
 static void ccDestGimFood(ccEntryObj* obj)
 {
     ccGimFood* gw;
@@ -85,7 +78,6 @@ static void ccDestGimFood(ccEntryObj* obj)
     gw = (ccGimFood*)obj;
 }
 
-#line 176
 ccGimFood::ccGimFood(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -97,54 +89,33 @@ ccGimFood::ccGimFood(ccEntry* ent)
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
 
-
     sceVu0CopyVector(pos, lep->pos);
     ccTransPosW2P(lposp, lep->pos);
     sceVu0CopyVector(posP, lposp);
     sceVu0CopyVector(dirc, lep->dirc);
 
-
-
     gimId = lep->id;
     foodId = gimId - 0x16;
 
-
-
-
     SetBaseParam(ccGetGimmickParam(gimId));
-
-
 
     actNum = 0;
 
-
-
     scale[0] = scale[1] = scale[2] = scale[3] = 1.0f;
-
-
-
 
     deg[0] = 0;
     deg[1] = 0;
     deg[2] = 0;
 
-
     initDirc = dirc[2];
-
 
     springCnt = springDec = springZoom = 0.0f;
 
-
-
-
     rollCnt = rollStab = rollDump = 0;
-
 
     ZERO_VECTOR(roll);
 
     perceive = 0;
-
-
 
     bParam = GetBaseParam();
 
@@ -154,99 +125,38 @@ ccGimFood::ccGimFood(ccEntry* ent)
     bodyHit.type = bParam->type;
     bodyHit.SetHitSW(1);
 
-
-
-
-
-
-
-
-
     ccsc = lccsc = ent->ccsc;
 
     clump = lclump = new ccClump((ccClumpChunk*)GetChunk(lccsc, "CMP_trall"));
-
-
 
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
     lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF(foodAnimTbl[foodId][0], 0), 0);
 
-
-
-
-
     destFunc = ccDestGimFood;
 }
 
-#line 351
 void ccGimFood::actRolling()
 {
     int yrollEnd;
     yrollEnd = 0;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     if (fabs(roll[1]) < 0.01f) {
         roll[1] = ccGetDircChgF(dirc[1], 0.0f, rollStab);
         if (fabs(roll[1]) < 0.01f) {
             yrollEnd = 1;
         }
-    } else {
+    }
+    else {
         dirc[1] += roll[1];
-        if (dirc[1] > 3.1415927f) { dirc[1] -= 6.2831855f; }
-        if (dirc[1] < -3.1415927f) { dirc[1] += 6.2831855f; }
+        if (dirc[1] > 3.1415927f) {
+            dirc[1] -= 6.2831855f;
+        }
+        if (dirc[1] < -3.1415927f) {
+            dirc[1] += 6.2831855f;
+        }
         ccSetDirc(&roll[1], 0.0f, rollDump);
     }
-
-
-
-
-
-
-
-
-
-
-
 
     if (yrollEnd) {
         dirc[0] = dirc[1] = roll[0] = roll[1] = 0.0f;
@@ -254,37 +164,24 @@ void ccGimFood::actRolling()
         rollCnt = 0;
     }
 }
-#line 294
 
-#line 429
 unsigned char ccGimFood::main()
 {
-    float spr_zoom; int spr_time; int spr_loop;
-    float rol_disp; int rol_lsf; int rol_ldf; float lcv;
+    float spr_zoom;
+    int spr_time;
+    int spr_loop;
+    float rol_disp;
+    int rol_lsf;
+    int rol_ldf;
+    float lcv;
     if (freezeFlag) {
         return 0;
     }
 
-
-
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
     if (plDist > 1000.0f) {
-
         ccSetDirc(&dirc[2], initDirc, 0x80);
 
         ccSetDirc(&dirc[2], DEG2RAD(RAD2DEG(plDirc) + 0x8000), 0x80);
@@ -293,67 +190,55 @@ unsigned char ccGimFood::main()
     }
     else {
         if (!perceive) {
-
             rollCnt = 0;
             springCnt = 0.0f;
 
-
-
-
             ccVoicePgFood(foodId);
         }
-
 
         ccSetDirc(&dirc[2], plDirc, 0x80);
         perceive = 1;
     }
 
-
-
     if (springCnt) {
         StepSpring();
-    } else {
+    }
+    else {
         switch (perceive) {
         case 0:
 
             if (!(spr_loop = ccRand() & 3)) {
-
-
-
                 spr_time = ccRand() & 3;
-                springCnt = spr_time; spr_zoom = 0.2f; springZoom = spr_zoom / springCnt; springDec = springCnt / 90.0f;
+                springCnt = spr_time;
+                spr_zoom = 0.2f;
+                springZoom = spr_zoom / springCnt;
+                springDec = springCnt / 90.0f;
             }
             break;
         case 1:
-
-
 
             if (actNum != 2 && !compulsionGameOver) {
                 ccSeOn3D(0xA4, pos);
             }
 
-
-
-
-
             spr_time = ccRand() & 7;
-            springCnt = spr_time; spr_zoom = 0.3f; springZoom = spr_zoom / springCnt; springDec = springCnt / 30.0f;
+            springCnt = spr_time;
+            spr_zoom = 0.3f;
+            springZoom = spr_zoom / springCnt;
+            springDec = springCnt / 30.0f;
             break;
         }
     }
 
-
-
     if (rollCnt) {
         actRolling();
-    } else {
+    }
+    else {
         switch (perceive) {
         case 0:
 
             if (!(ccRand() & 3)) {
-
                 rol_disp = 0.7853982f;
-
 
                 rol_lsf = 0x80;
                 rol_ldf = 0x100;
@@ -370,16 +255,8 @@ unsigned char ccGimFood::main()
         }
     }
 
-
-
-
-
-
-
     switch (actNum) {
     case 0:
-
-
 
         switch (actCnt++) {
         case 0:
@@ -387,13 +264,11 @@ unsigned char ccGimFood::main()
             break;
         }
 
-
         if (affectFlag) {
             affectFlag = 0;
 
             switch (affectType) {
             case 11:
-
 
                 actNum = 1;
                 actCnt = 0;
@@ -403,13 +278,11 @@ unsigned char ccGimFood::main()
         break;
     case 1:
 
-
         switch (actCnt++) {
         case 0:
 
             deleteCmnd(1);
             ccSeOn3DNote(0xB3, pos, 0x46);
-
 
             break;
         case 20:
@@ -421,45 +294,29 @@ unsigned char ccGimFood::main()
         break;
     case 2:
 
-
         switch (actCnt++) {
         case 0:
 
             effOpenBox(pos);
             ccSeOn3D(0x4D, pos);
 
-
             fadeFlag = 2;
             fadeCnt = 30;
-
 
             deg[2] = 0;
             deg[3] = 0;
         default:
 
-
-
-
-
-
-
-
             rollCnt = 0;
             springCnt = 0.0f;
 
-
             deg[2] += 0x2345;
             lcv = sinf(DEG2RAD(deg[2]));
-            if (lcv < 0.0f) { lcv *= -1.0f; }
+            if (lcv < 0.0f) {
+                lcv *= -1.0f;
+            }
 
             scale[2] = 0.5f + 0.02f * actCnt + lcv * (0.01f * actCnt);
-
-
-
-
-
-
-
 
             break;
         case 30:
@@ -469,32 +326,15 @@ unsigned char ccGimFood::main()
         break;
     }
 
-
-
     if (dispSW) {
-
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
         if (dispSW) {
-
-
             anmFlag = anm->AnimateForward();
 
             anm->SetMatrix_PosRotZYXScale(pos, dirc, scale);
             Draw();
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
 
     return 0;
 }

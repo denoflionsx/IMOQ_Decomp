@@ -19,7 +19,7 @@ public:
     /* 0x14 */ signed short pcmBuffMax;
     /* 0x16 */ signed short thPri;
     /* 0x18 */ int pcmErr0; // Writes refused (ring full)
-    /* 0x1C */ int voice; // Outbreak: the save data voice setting given to Open
+    /* 0x1C */ int voice; // Save data voice setting given to Open
 
     ccPcmSound()
     {

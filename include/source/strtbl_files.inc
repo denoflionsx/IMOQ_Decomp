@@ -1084,4 +1084,3 @@ STREAMDATA str_strdummy_31CDA0[3] = {
     { "strdummy", 0x0, 3852, -1, 0, 40980 },
     { 0, 0x0, 0, 0, 0, 0 },
 };
-

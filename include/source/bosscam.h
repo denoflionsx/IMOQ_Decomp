@@ -30,7 +30,7 @@ public:
     /* 0x0D0 */ int Range;
     /* 0x0D4 */ int HiRange;
     /* 0x0D8 */ float MaxRenge;
-    // Mutation: CamMain raises CamPos by this height, scaled by 1 - Renp.
+    // CamMain raises CamPos by this height, scaled by 1 - Renp.
     /* 0x0DC */ float ZOffset;
     /* 0x0E0 */ float Xrot;
     /* 0x0E4 */ signed short deg;
@@ -70,7 +70,7 @@ public:
         return Xrot;
     }
 
-    // Outbreak: the kyvia constructors set the camera pitch through a setter.
+    // The kyvia constructors set the camera pitch through a setter.
     void SetXrot(float x)
     {
         Xrot = x;
@@ -86,7 +86,7 @@ public:
         ZrotControlFlg = f;
     }
 
-    // Mutation: inferred setter; it evaluates the camera before the range.
+    // Inferred setter; it evaluates the camera before the range.
     void SetMaxRenge(float r)
     {
         MaxRenge = r;

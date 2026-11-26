@@ -306,7 +306,10 @@ inline void* ccSpadAlloc(int size)
     return p;
 }
 
-static inline char* ccSysMenuDash() { return "----"; }
+static inline char* ccSysMenuDash()
+{
+    return "----";
+}
 
 inline ccSysMenuItem::ccSysMenuItem()
 {

@@ -542,4 +542,3 @@ ccEvMsgData strMsg_31E570[13] = {
     { 0, "Terajima Ryoko", "Thank you so very much!\0\0\0" },
     { 0, "Terajima Ryoko", "Even in a game, I cause trouble\0for other people.\0\0" },
 };
-

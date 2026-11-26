@@ -5,11 +5,10 @@
 
 float clipx = 320.0f;
 float clipy = 240.0f;
-// Unused; retail's link dropped it
+// Unused
 float SinCosTbl[1025];
 
 // Compares 30 of 32 bytes; ignores the last two
-#line 9
 int ccCmpChunkName(const char* name1, const char* name2)
 {
     if (*(const u64*)(name1 + 0) == *(const u64*)(name2 + 0) && *(const u64*)(name1 + 8) == *(const u64*)(name2 + 8)
@@ -23,7 +22,6 @@ int ccCmpChunkName(const char* name1, const char* name2)
 }
 
 // flag: 0 full word, 1 bytes 1-3, 2 exclude '#', 3 require '#'
-#line 31
 int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index, int flag)
 {
     char* s1;
@@ -31,12 +29,11 @@ int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index
     if (ccCmpChunkName(cname, index->name)) {
         s1 = index->path;
 
-
-
-
         switch (flag) {
         case 0:
-            if (*(u32*)cpath != *(u32*)s1) { return 0; }
+            if (*(u32*)cpath != *(u32*)s1) {
+                return 0;
+            }
             break;
 
         case 1:
@@ -46,22 +43,17 @@ int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index
             break;
         case 2:
             if (s1[0] == '#' || ((u8*)cpath)[1] != ((u8*)s1)[1] || ((u16*)cpath)[1] != ((u16*)s1)[1]) {
-
                 return 0;
             }
             break;
         case 3:
             if (s1[0] != '#' || ((u8*)cpath)[1] != ((u8*)s1)[1] || ((u16*)cpath)[1] != ((u16*)s1)[1]) {
-
                 return 0;
             }
             break;
         }
 
         if (((u32*)cpath)[1] == ((u32*)s1)[1] && ((u64*)cpath)[1] == ((u64*)s1)[1] && ((u64*)cpath)[2] == ((u64*)s1)[2] && ((u64*)cpath)[3] == ((u64*)s1)[3]) {
-
-
-
             return 1;
         }
     }
@@ -69,7 +61,6 @@ int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index
     return 0;
 }
 
-#line 80
 void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
 {
     int i;
@@ -77,9 +68,12 @@ void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
 
     f = 0;
     for (i = 0; i < sizeof(tmp.name); i++) {
-        if (name[i] == '?' || name[i] == '*')
+        if (name[i] == '?' || name[i] == '*') {
             f = 1;
-        if (name[i] == 0) { break; }
+        }
+        if (name[i] == 0) {
+            break;
+        }
         tmp.name[i] = name[i];
     }
     for (; i < sizeof(tmp.name); i++) {
@@ -87,20 +81,15 @@ void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
     }
     tmp.flag = f != 0;
 }
-#line 99
 
 // ccstag 0xA00 marks an external-object index
-#line 119
 ccChunkIndex* ccGetExternalIndex(const ccChunkIndex* index)
 {
     ccCoordChunk* coordChunk;
 
     while (index->ccstag == 0xA00) {
-
         coordChunk = (ccCoordChunk*)((ccExtObjChunk*)index->chunk)->objIndex->chunk;
         if (coordChunk == 0 || coordChunk == (ccCoordChunk*)4) {
-
-
             return 0;
         }
         index = coordChunk->index;
@@ -109,40 +98,28 @@ ccChunkIndex* ccGetExternalIndex(const ccChunkIndex* index)
 }
 
 // A '#' path refers to another CCS file's index
-#line 152
 ccChunkIndex* ccGetExternalCCSIndex(const ccChunkIndex* index)
 {
     return index->path[0] == '#' ? index->chunk->index : (ccChunkIndex*)index;
-
-
 }
 
 // EXT names match external indices; others resolve first
-#line 163
 ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* index)
 {
     int f;
 
     if (match.name[0] == 'E' && match.name[1] == 'X' && match.name[2] == 'T') {
-
-
-
         if (index->ccstag != 0xA00) {
-
             return 0;
         }
     }
     else {
-
         if ((index = ccGetExternalIndex(index)) == 0) {
             return 0;
         }
     }
 
-
-
     if (match.flag) {
-
         f = ccMatchStr(index->name, match.name);
     }
     else {
@@ -151,10 +128,11 @@ ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* i
     return f ? (ccChunkIndex*)index : 0;
 }
 
-#line 380
 void ccChunkSearchResult::Reset(unsigned short tSize)
 {
-    if (tbl) { delete[] tbl; }
+    if (tbl) {
+        delete[] tbl;
+    }
 
     if (tSize == 0) {
         tSize = 64;
@@ -164,26 +142,23 @@ void ccChunkSearchResult::Reset(unsigned short tSize)
     num = 0;
 }
 
-#line 395
 void ccChunkSearchResult::SetTbl(ccChunkBasis* data)
 {
     int i;
     ccChunkSearchTbl* newTbl;
 
     for (i = 0; i < num; i++) {
-        if (tbl[i].adrs == data) return;
+        if (tbl[i].adrs == data) {
+            return;
+        }
     }
 
-
     if (num == tblSize) {
-
         if (tblSize >= 0x8000) {
-
             ccHalt();
         }
 
         tblSize *= 2;
-
 
         newTbl = new ccChunkSearchTbl[tblSize];
         for (i = 0; i < num; i++) {
@@ -195,10 +170,11 @@ void ccChunkSearchResult::SetTbl(ccChunkBasis* data)
     tbl[num++].adrs = data;
 }
 
-#line 447
 void ccSubstSearchResult::Reset(unsigned short tSize)
 {
-    if (tbl) { delete[] tbl; }
+    if (tbl) {
+        delete[] tbl;
+    }
 
     if (tSize == 0) {
         tSize = 64;
@@ -208,26 +184,23 @@ void ccSubstSearchResult::Reset(unsigned short tSize)
     num = 0;
 }
 
-#line 462
 void ccSubstSearchResult::SetTbl(void* data, unsigned short ccstag)
 {
     int i;
     ccSubstSearchTbl* newTbl;
 
     for (i = 0; i < num; i++) {
-        if (tbl[i].adrs == data) return;
+        if (tbl[i].adrs == data) {
+            return;
+        }
     }
 
-
     if (num == tblSize) {
-
         if (tblSize >= 0x8000) {
-
             ccHalt();
         }
 
         tblSize *= 2;
-
 
         newTbl = new ccSubstSearchTbl[tblSize];
         for (i = 0; i < num; i++) {
@@ -240,7 +213,6 @@ void ccSubstSearchResult::SetTbl(void* data, unsigned short ccstag)
     tbl[num++].ccstag = ccstag;
 }
 
-#line 448
 void ccSetViewScreenClipMatrix(
     sceVu0FMATRIX m,
     sceVu0FMATRIX mc,
@@ -298,19 +270,20 @@ void ccSetViewScreenClipMatrix(
     mcs[3][3] = 1.0f;
 }
 
-#line 676
 void ccRotate(float& rot, float rad)
 {
     rot += rad;
     if (rad > 0.0f) {
-        if (rot > 3.14159265f) { rot -= 6.2831853f; }
+        if (rot > 3.14159265f) {
+            rot -= 6.2831853f;
+        }
     }
-    else if (rot < -3.14159265f) { rot += 6.2831853f; }
-
+    else if (rot < -3.14159265f) {
+        rot += 6.2831853f;
+    }
 }
 
 // Retail quirk: tests *sp == '?', not *p0
-#line 907
 static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
 {
     char* c0;
@@ -327,19 +300,22 @@ static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
             return c0;
         }
     mismatch:
-        if (!f) { return 0; }
+        if (!f) {
+            return 0;
+        }
     }
     return 0;
 }
 
 // Pattern p0: '*' any run, '?' any character
-#line 939
 int ccMatchStr(const char* sp, const char* p0)
 {
     int f;
     char* p1;
 
-    if (*p0 == 0) return 1;
+    if (*p0 == 0) {
+        return 1;
+    }
     f = 0;
 
     for (;;) {
@@ -354,7 +330,8 @@ int ccMatchStr(const char* sp, const char* p0)
             p0++;
             continue;
         }
-        for (p1 = (char*)p0; *p1 != 0 && *p1 != '*'; p1++) { }
+        for (p1 = (char*)p0; *p1 != 0 && *p1 != '*'; p1++) {
+        }
         if ((sp = ccMatchStr2(sp, p0, p1, f)) == 0) {
             return 0;
         }

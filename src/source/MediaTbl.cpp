@@ -1,9 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\MediaTbl.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 985 after 22
-#pragma name_counter 1369 after 43
-#line 2
 #include "source/namemsg.h"
 #include "source/desktop_media.h"
 #include "source/MediaTbl.h"
