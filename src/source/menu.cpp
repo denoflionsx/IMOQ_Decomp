@@ -214,6 +214,18 @@ static inline int CharBaseId(ccChar* c)
     return id;
 }
 
+static inline int CharBaseType(ccChar* c)
+{
+    int t = c->base->type;
+    return t;
+}
+
+static inline int Low16(int v)
+{
+    int r = v & 0xFFFF;
+    return r;
+}
+
 static inline int CharBaseIdNoCSE(ccChar* c) // FAKEMATCH
 {
     return (*(ccCharBaseParam* volatile*)&c->base)->id;
@@ -1977,7 +1989,54 @@ void ccMenuCtrl::SetMenuFace(int code)
 }
 
 // Breeders use a fixed camera per server
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetMerchantCamera__10ccMenuCtrlFv);
+void ccMenuCtrl::SetMerchantCamera()
+{
+    class S { public:
+        sceVu0FVECTOR pos; sceVu0FVECTOR view;
+        sceVu0FVECTOR dirc; sceVu0FMATRIX m;
+    }; S* s;
+    s = (S*)ccSpadAlloc(sizeof(S));
+
+    changeCamera(3);
+    if (cmndTarget->GetType() & 0x08000000) {
+
+
+
+        cameraSetView(breederCamView[game->server - 1], camID);
+        cameraSetPos(breederCamPos[game->server - 1], camID);
+        cameraGetRot(s->dirc, camID);
+        cameraSetRot(s->dirc, camID);
+    }
+    else {
+        sceVu0CopyVector(s->view, cmndTarget->pos);
+        s->view[2] += 100.0f;
+        cameraSetView(s->view, camID);
+
+        sceVu0CopyVector(s->dirc, cmndTarget->dirc);
+        s->dirc[1] -= 0.1308997f;
+        s->dirc[2] -= 1.3707963f;
+        if (s->dirc[2] < -3.1415927f) {
+            s->dirc[2] += 6.2831855f;
+        } else if (s->dirc[2] > 3.1415927f) {
+            s->dirc[2] -= 6.2831855f;
+        }
+        s->pos[0] = 500.0f;
+        s->pos[1] = 0.0f;
+        s->pos[2] = 0.0f;
+        s->pos[3] = 1.0f;
+        sceVu0UnitMatrix(s->m);
+        sceVu0RotMatrixX(s->m, s->m, s->dirc[0]);
+        sceVu0RotMatrixY(s->m, s->m, s->dirc[1]);
+        sceVu0RotMatrixZ(s->m, s->m, s->dirc[2]);
+        sceVu0ApplyMatrix(s->pos, s->m, s->pos);
+        sceVu0AddVector(s->pos, s->pos, s->view);
+        cameraSetPos(s->pos, camID);
+        cameraGetRot(s->dirc, camID);
+        cameraSetRot(s->dirc, camID);
+    }
+
+    ccSys->spadAdrs = (upointer)s;
+}
 #line 4147
 
 // 240 behind the player, turned 12 degrees aside
@@ -10290,7 +10349,81 @@ void ccMenuCtrl::StrwinMenuDisp()
 }
 
 // Player-character talk; the first opens their trade record
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SpcMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::SpcMenu()
+{ ccMenuList* ml; ccCharBaseParam* base; ccEvMsgData** msgp; ccEvMsgData* msg; int i;
+    ml = &menuList[menu];
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        ExtractListNames(this);
+        if (firstTime) {
+            base = cmndTarget->GetBaseParam();
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
+                msgp = (ccEvMsgData**)base->msg;
+                msg = msgp[saveData->GetTalkNum(base->id)];
+                OpenEvMsg(msg, CharBaseName(cmndTarget), -31, base->id * 2);
+            }
+            ml->select = 0;
+
+            if (saveData->CheckTradeCount(CharBaseType(cmndTarget), CharBaseIdNoCSE(cmndTarget)) < 0) {
+                saveData->AddTradeCount(CharBaseType(cmndTarget), CharBaseIdNoCSE(cmndTarget));
+            }
+        }
+
+
+
+
+
+
+
+        talkNum = 1;
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+
+        if (!ccCheckTarget(cmndTarget)) {
+            CloseMenu();
+            ccMsg->Close();
+            break;
+        }
+        if (game->inBattle) {
+
+
+            cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            CloseMenu();
+            ccMsg->Close();
+            break;
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccEvVoiceStop();
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+
+
+            CloseMenu();
+            ccMsg->Close();
+        } else if (i == saveData->assignPADok) {
+            ccEvVoiceStop();
+
+
+            if (ml->select) {
+                ccChangeCmndTarget(0);
+            }
+            ChangeMenu();
+            ccMsg->Close();
+        }
+        break;
+    }
+}
 #line 13340
 
 // Town PCs: IDs 66..79 trade; 30..65, 120, 121 and 180..183 only chat
@@ -12521,7 +12654,42 @@ void ccMenuCtrl::FountainMenuDisp3()
 #line 15641
 
 // Grunty food: item 0xF0000 | (object ID + 4)
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FoodMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::FoodMenu()
+{ int gid;
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        itemNum = -1;
+        if (cmndTarget) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+            gid = cmndTarget->base->id;
+            itemNum = ((gid + 4) & 0xFFFF) | 0xF0000;
+        }
+        ccChangeCmndTarget(0);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 20) {
+            if (!still) {
+                bgStatus = 1;
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            proccess++;
+        }
+        break;
+    case 2:
+        if (itemNum < 0) {
+            itemNum = 0xF001A;
+        }
+
+        AddFoodCount(saveData, Low16(itemNum));
+        ChangeMenu(29);
+        break;
+    }
+}
 #line 15683
 
 // Wild grunty: one of three random lines
@@ -13881,7 +14049,219 @@ void ccMenuCtrl::PresentMenuDisp()
 #line 18815
 
 // Sells at half price
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SellMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::SellMenu()
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    ccMsgData m;
+    ccItemList* il;
+    int x;
+    int i;
+    int mn;
+    char str[65];
+    char strN[33];
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 1;
+        bgStatus = 1;
+        ml->pageNum = 5;
+        if (ml->page >= ml->pageNum) { ml->page = ml->pageNum - 1;
+        }
+
+        if (ml->page < 0) { ml->page = 0;
+        }
+
+        SetItemList(0, ml->page, itlist, 1);
+        proccess++;
+        break;
+    case 1:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+        }
+
+        SetItemList(0, ml->page, itlist, 1);
+        il = &itlist[ml->select];
+        if (ccSys->pad[0].push & 0x10) {
+            if (il->category >= 0 && il->category < 10) {
+                ccSeOn(18);
+                itemNum = (il->category << 16) | il->id;
+                ChangeMenu(64);
+                break;
+            }
+        }
+
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            ccChangeCmndTarget(cmndTargetPrev);
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            bgStatus = 3;
+            BackMenu();
+            break;
+        }
+
+        if (i == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (il->category >= 0) {
+                exceptionDisp = 2;
+                waitCount = 1;
+                proccess++;
+            }
+        }
+
+        m.emode = 0x100;
+        SetItemHelp(&m, il->category, il->id);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 2:
+        SetItemList(0, ml->page, itlist, 0);
+        il = &itlist[ml->select];
+        mn = il->num;
+        if (ccSys->pad[0].repeat & 0x1000) {
+            waitCount++;
+            if (waitCount > mn) {
+                waitCount = mn;
+            }
+            else {
+                ccSeOn(17);
+            }
+        } else if (ccSys->pad[0].repeat & 0x4000) {
+            waitCount--;
+            if (waitCount <= 0) {
+                waitCount = 1;
+            }
+            else {
+                ccSeOn(17);
+            }
+        } else if (ccSys->pad[0].repeat & 0x8000) {
+            if (waitCount < mn) {
+                waitCount += 10;
+                ccSeOn(17);
+                if (waitCount > mn) {
+                    waitCount = mn;
+                }
+            }
+            else {
+                waitCount = mn;
+            }
+        } else if (ccSys->pad[0].repeat & 0x2000) {
+            if (waitCount > 1) {
+                waitCount -= 10;
+                ccSeOn(17);
+                if (waitCount <= 0) {
+                    waitCount = 1;
+                }
+            }
+            else {
+                waitCount = 1;
+            }
+        }
+
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            exceptionDisp = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        } else if (i == saveData->assignPADok) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+
+        m.emode = 0x100;
+        m.str[0] = 0;
+        m.str[1] = ccKanjiStrSeparate(sellMenuHelp[0], 0);
+        m.str[2] = ccKanjiStrSeparate(sellMenuHelp[0], 1);
+        m.str[3] = ccKanjiStrSeparate(sellMenuHelp[0], 2);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 3:
+        if (!menuStatus) {
+            SetItemList(0, ml->page, itlist, 0);
+            il = &itlist[ml->select];
+            strcpy(str, ccKanjiStrSeparate(sellMenuHelp[1], 0));
+            dec2sjis(waitCount, strN, 16, 0);
+            strcat(str, strN);
+            strcat(str, " #G");
+            strcat(str, ccGetItemName(il->category, il->id));
+            strcat(str, ccKanjiStrSeparate(sellMenuHelp[1], 1));
+            i = waitCount * (ccGetItemPrice(il->category, il->id) / 2);
+            if (i > 9999999) { i = 9999999;
+            }
+
+            dec2sjis(i, strN, 16, 0);
+            strcat(str, strN);
+            strcat(str, ccKanjiStrSeparate(sellMenuHelp[1], 2));
+            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+            exceptionDisp = 0;
+            menuStatus = 1;
+            ml->disp = 11;
+            ml->sx = ml->x;
+            ml->sy = ml->y;
+            ml->x = 6;
+            ml->y = 2;
+            ml->index = ml->select;
+            ml->select = 0;
+            SetKanji(menuKanji, dialogDefault);
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 4:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuStatus = 3;
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        } else if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (ml->select == 1) {
+                menuStatus = 3;
+                proccess++;
+            }
+            else {
+                SetItemList(0, ml->page, itlist, 0);
+                il = &itlist[ml->index];
+                mn = plw.pw->base->gold;
+                { int g = mn + waitCount * (ccGetItemPrice(il) / 2); SetGold(plw.pw, g); }
+                saveData->DelItem(0, il->category, il->id, waitCount);
+                menuStatus = 3;
+                proccess++;
+            }
+        }
+        break;
+    case 5:
+        if (!menuStatus) {
+            ml->select = ml->index;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            ml->disp = 4;
+            exceptionDisp = 1;
+            menuStatus = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        }
+        break;
+    }
+}
 
 #line 19110
 void ccMenuCtrl::SellMenuDisp()
@@ -13952,7 +14332,303 @@ void ccMenuCtrl::SellMenuDisp()
 #line 19093
 
 // Shop kind comes from the previous menu
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BuyMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::BuyMenu()
+{
+    ccMenuList* ml;
+    ccMenuList* mlPrev;
+    ccMsgData m;
+    int* il;
+
+    ml = &menuList[menu];
+    mlPrev = &menuList[ml->prev];
+    if (mlPrev->index & 0x100) {
+        il = equipShopItemList[game->server];
+    }
+    else if (mlPrev->index & 0x800) {
+        il = magicShopItemList[game->server];
+    }
+    else {
+        il = itemShopItemList[game->server];
+    }
+
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 1;
+        ml->disp = 4;
+        menuStatus = 1;
+        bgStatus = 1;
+        ml->x = 18;
+        ml->my = 0;
+        {
+            int i;
+
+            for (i = 0; i < ShopStockSlots; i++) {
+                if (il[i] >= 0) {
+                    ml->my++;
+                }
+                else {
+                    break;
+                }
+            }
+        }
+
+        ml->y = 8;
+        if (ml->my > 8) {
+            if (ml->dy > ml->my - 8) {
+                ml->dy = ml->my - 8;
+            }
+        }
+        else {
+            ml->dy = 0;
+        }
+
+        if (ml->select > ml->my - 1) {
+            ml->select = ml->my - 1;
+        }
+
+        proccess++;
+    case 1:
+        int i;
+
+        SelectScr(0, 0, 0);
+        il = &il[ml->select];
+        if (ccSys->pad[0].push & 0x10) {
+            if ((*il >> 16) >= 0 && (*il >> 16) < 10) {
+                ccSeOn(18);
+                itemNum = *il;
+                ChangeMenu(64);
+                break;
+            }
+        }
+
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccChangeCmndTarget(cmndTargetPrev);
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            bgStatus = 3;
+            BackMenu();
+        }
+        else if (i == saveData->assignPADok && *il >= 0) {
+            exceptionDisp = 2;
+            if (saveData->GetItemNum(0, *il >> 16, *il & 0xFFFF) >= 99) {
+                waitCount = 0;
+            }
+            else {
+                waitCount = 1;
+            }
+
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+
+        m.emode = 0x100;
+        if (*il >= 0) {
+            char* str;
+
+            str = ccGetItemComment(*il >> 16, *il & 0xFFFF);
+            m.str[0] = ccGetItemName(*il >> 16, *il & 0xFFFF);
+            m.str[1] = ccKanjiStrSeparate(str, 0);
+            m.str[2] = ccKanjiStrSeparate(str, 1);
+            m.str[3] = ccKanjiStrSeparate(str, 2);
+        }
+        else {
+            m.str[0] = 0;
+            m.str[1] = 0;
+            m.str[2] = 0;
+            m.str[3] = 0;
+        }
+
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 2:
+        int mn;
+        char str[65];
+        char strN[33];
+        int gold;
+
+        il = &il[ml->select];
+        mn = 99 - saveData->GetItemNum(0, *il >> 16, *il & 0xFFFF);
+        if (mn > 0) {
+            if (ccSys->pad[0].repeat & 0x1000) {
+                waitCount++;
+                if (waitCount > mn) {
+                    waitCount = mn;
+                }
+                else {
+                    ccSeOn(17);
+                }
+            } else if (ccSys->pad[0].repeat & 0x4000) {
+                waitCount--;
+                if (waitCount <= 0) {
+                    waitCount = 1;
+                }
+                else {
+                    ccSeOn(17);
+                }
+            } else if (ccSys->pad[0].repeat & 0x8000) {
+                if (waitCount < mn) {
+                    waitCount += 10;
+                    ccSeOn(17);
+                    if (waitCount > mn) {
+                        waitCount = mn;
+                    }
+                }
+                else {
+                    waitCount = mn;
+                }
+            } else if (ccSys->pad[0].repeat & 0x2000) {
+                if (waitCount > 1) {
+                    waitCount -= 10;
+                    ccSeOn(17);
+                    if (waitCount <= 0) {
+                        waitCount = 1;
+                    }
+                }
+                else {
+                    waitCount = 1;
+                }
+            }
+        }
+        else {
+            waitCount = 0;
+        }
+
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 0;
+            break;
+        }
+
+        if (i == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            gold = GetGold(plw.pw); if (gold < waitCount * ccGetItemPrice(*il >> 16, *il & 0xFFFF)) {
+                temp[0] = 2;
+                proccess = 10;
+                break; } if (saveData->GetItemSlot(0) < 0 && saveData->GetItemNum(0, *il >> 16, *il & 0xFFFF) <= 0) {
+                temp[0] = 3;
+                proccess = 10;
+                break; } if (mn <= 0) {
+                temp[0] = 4;
+                proccess = 10;
+                break;
+            }
+
+            proccess++;
+            break;
+        }
+
+        m.emode = 0x100;
+        m.str[0] = 0;
+        m.str[1] = ccKanjiStrSeparate(buyMenuHelp[0], 0);
+        m.str[2] = ccKanjiStrSeparate(buyMenuHelp[0], 1);
+        m.str[3] = ccKanjiStrSeparate(buyMenuHelp[0], 2);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 3:
+        if (!menuStatus) {
+            il = &il[ml->select];
+            strcpy(str, ccKanjiStrSeparate(buyMenuHelp[1], 0));
+            dec2sjis(waitCount, strN, 16, 0);
+            strcat(str, strN);
+            strcat(str, " #G");
+            strcat(str, ccGetItemName(*il >> 16, *il & 0xFFFF));
+            strcat(str, ccKanjiStrSeparate(buyMenuHelp[1], 1));
+            i = waitCount * ccGetItemPrice(*il >> 16, *il & 0xFFFF);
+            if (i > 9999999) { i = 9999999;
+            }
+
+            dec2sjis(i, strN, 16, 0);
+            strcat(str, strN);
+            strcat(str, ccKanjiStrSeparate(buyMenuHelp[1], 2));
+            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+            exceptionDisp = 0;
+            menuStatus = 1;
+            ml->disp = 11;
+            ml->x = 6;
+            ml->y = 2;
+            ml->index = ml->select;
+            ml->select = 0;
+            SetKanji(menuKanji, dialogDefault);
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 4:
+        il = &il[ml->index];
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuStatus = 3;
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        } else if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (ml->select == 1) {
+                menuStatus = 3;
+                proccess++;
+            }
+            else {
+                {
+                    int mn2 = plw.pw->base->gold;
+                    int g = mn2 - waitCount * ccGetItemPrice(*il >> 16, *il & 0xFFFF);
+                    SetGold(plw.pw, g);
+                }
+                saveData->AddItem(0, *il >> 16, *il & 0xFFFF, waitCount);
+                menuStatus = 3;
+                proccess++;
+            }
+        }
+        break;
+    case 5:
+        if (!menuStatus) {
+            ml->select = ml->index;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 0;
+        }
+        break;
+    case 10:
+        if (!menuStatus) {
+            if (temp[0] == 2) {
+                ccMsg->OpenInfo(ccKanjiStrSeparate(buyMenuHelp[temp[0]], 0), 0, 0, 0, -1, -1);
+            }
+            else {
+                char* strw;
+
+                strw = buyMenuHelp[temp[0]];
+                OpenInfo3(ccKanjiStrSeparate(strw, 0), ccKanjiStrSeparate(strw, 1), ccKanjiStrSeparate(strw, 2), -1, -1);
+            }
+
+            proccess++;
+        }
+        break;
+    case 11:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 12:
+        if (waitCount++ > 7) {
+            proccess = 0;
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BuyMenuDisp__10ccMenuCtrlFv);
 
