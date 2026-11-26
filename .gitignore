@@ -6,28 +6,13 @@ iso/
 # Generated
 .venv/
 build/
-asm/
 assets/
 build.ninja
 .ninja_*
 __pycache__/
+compile_commands.json
 
 # Downloaded tools
 tools/bin/
 tools/toolchain/
-tools/objdiff/
-tools/diff/
-tools/ccc/
-tools/mwccgap/
 tools/binutils/
-obj/
-expected/
-dump/
-progress/
-compile_commands.json
-permuter_settings.toml
-.splat_cache*
-*.ld
-objdiff.json
-docs/dwarf/
-game.bin

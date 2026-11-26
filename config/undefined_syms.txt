@@ -1,5 +1,0 @@
-// EE process startup defaults. -1 lets the kernel select stack and heap bounds.
-// The linker script defines _end.
-_stack_size = 0x00008000; // absolute:True
-_stack = 0xFFFFFFFF; // absolute:True
-_heap_size = 0xFFFFFFFF; // absolute:True

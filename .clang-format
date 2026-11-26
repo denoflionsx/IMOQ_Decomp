@@ -26,4 +26,4 @@ SortUsingDeclarations: Never
 ReflowComments: false
 BreakStringLiterals: false
 FixNamespaceComments: false
-MaxEmptyLinesToKeep: 400
+MaxEmptyLinesToKeep: 1

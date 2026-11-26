@@ -22,7 +22,6 @@ MWCC_TOOLCHAINS = {
         'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1-020123.tar.gz',
         'archive_hash': '72d823d85943c92ca13378e93d56ac1870298ccbfda0ef8a2efb9650692e968c',
         'compiler_hash': '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8',
-        # What compiles: the same exe with mwccps2-recomp's extensions merged in.
         'recomp': 'tools/toolchain/mwcps2-3.0.1-020123/recomp/mwccps2.exe',
     },
     '3.0': {
@@ -32,8 +31,6 @@ MWCC_TOOLCHAINS = {
         'compiler_hash': '0e16a5d6205101f840f85c02664f21cd63b39a0dec2dff417b3a61b4477f0e00',
     },
 }
-GCC_SUPPORT_LIBRARY = 'tools/toolchain/ee-gcc2.96-support/libgcc.a'
-GCC_SUPPORT_LIBRARY_HASH = 'ed2c63351ed9516907875ef8ef16c15503cd6ae5b844a6f3641a003ef06ca7a2'
 GCC_TOOLCHAINS = {
     '2.96': {
         'cpp_defines': ['__GNUC__=2', '__GNUC_MINOR__=96', '__GNUC_PATCHLEVEL__=0'],
@@ -82,42 +79,22 @@ GCC_TOOLCHAINS = {
 }
 MW_ASSEMBLER = str(Path(MWCC_TOOLCHAINS['3.0.1']['compiler']).with_name('asm_r5900_elf.exe'))
 MW_ASSEMBLER_HASH = '0553857c9391ba6f550c846869d1b7491c5c13c72e12812d75d59fe54d4316fb'
-# The extensions: debug records take file names from `#line`; `#pragma stale_hascall` is obeyed.
 RECOMP_URL = 'https://github.com/denoflionsx/mwccps2-recomp.git'
 RECOMP_COMMIT = '59ab403e3bb18fcb63f47d577abcb7e068e66cb7'
 RECOMP_ROOT = 'tools/toolchain/mwccps2-recomp'
-# Stale hascall bytes read as clear unless a `#pragma stale_hascall` says otherwise.
 RECOMP_ENVIRONMENT = 'MWRECOMP_EXT=line_path,stale_hascall,name_counter\nMWRECOMP_HASCALL=off\n'
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
+LINKER_ARCHIVE_HASH = '0ebe09436b4163c3a109b0431517281501d2de1bd5a0b049d33057710a943e3e'
 LINKER_HASH = '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737'
 JANUARY_LINKER = 'tools/toolchain/mwldps2-3.0.1-020115/mwldps2.exe'
 JANUARY_LINKER_HASH = '4bb045bef33563885cdf6e996d1da57acedc815200b6a31978afd57938a07fca'
-# The SDK's VU assembler, as parappa2 ships it; it runs on the DTL-S13010 package's loader.
 DVP_ASSEMBLER = 'tools/toolchain/ee-gcc2.9-dtls13010/bin/ee-dvp-as'
-DIFF_URL = 'https://raw.githubusercontent.com/simonlindholm/asm-differ/0dd09af8f8008f1f880327cf0aca3b26d2562ea2/'
-DTK_URL = 'https://raw.githubusercontent.com/encounter/decomp-toolkit/v1.8.4/'
 FILES = [
-    ('tools/bin/dtk', 'https://github.com/encounter/decomp-toolkit/releases/download/v1.8.4/dtk-linux-x86_64',
-     '7c86b1994401bde0cad1d308e6c04cccb65e85453ccc5062ac12baab3b03d320'),
-    ('tools/bin/dtk.LICENSE-MIT', DTK_URL + 'LICENSE-MIT',
-     '544ffe9befaefa6b59ab1fdde58789069ba7c1b65432bdea273a16b2117909b7'),
-    ('tools/bin/dtk.LICENSE-APACHE', DTK_URL + 'LICENSE-APACHE',
-     'fd363f1eb5135402a2e66f4a6173e6eff06daabe79d150acd7c669d33b985b4e'),
     ('tools/bin/binutils.tar.gz', 'https://github.com/decompals/binutils-mips-ps2-decompals/releases/download/v0.10/binutils-mips-ps2-decompals-linux-x86-64.tar.gz',
      '9fe31ea3ee1a37536f9f0e2e12c668e7c3cb99e59f5154bd2f1fc4762473094c'),
-    ('tools/bin/mwccgap.tar.gz', 'https://codeload.github.com/mkst/mwccgap/tar.gz/147598b36b198f267e80adbe04dd5804d070dbb3',
-     '8f369a064ac417af40f17cc51956ea1cbb5e8f8f85a31e3130499eca7fa2d634'),
     ('tools/toolchain/wibo', 'https://github.com/decompals/wibo/releases/download/1.2.0/wibo-x86_64',
      '13f86a2d618f0dbe67179d349625345eabf9b46450295cb4c904e49f6aff85af'),
-    ('tools/objdiff/objdiff-cli', 'https://github.com/encounter/objdiff/releases/download/v3.8.3/objdiff-cli-linux-x86_64',
-     'e823ae932a56c68dcd86b68d12f2268c953e0c027402162c8a6dfa6a00d65008'),
-    ('tools/objdiff/objdiff-cli.LICENSE', REFERENCE + 'tools/objdiff/objdiff-cli.LICENSE',
-     '7505194d6b1d6168f2a4a1082843f8c1636f0bdd357baa21ed1de575f318a6d6'),
-    ('tools/diff/diff.py', DIFF_URL + 'diff.py',
-     '10b8b1f21fba9ffe4294ecf21dc67d14a41473d9ec3ebf0bb60a6d50955d3873'),
-    ('tools/diff/LICENSE', DIFF_URL + 'LICENSE',
-     '88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd'),
     (DVP_ASSEMBLER, REFERENCE + 'tools/toolchain/ee-gcc29/bin/ee-dvp-as',
      '56207e4adb2723fbad10d5c55d1787a842b90deb590d0eb3c204118a2d167ecd'),
     (DVP_ASSEMBLER + '.bin', REFERENCE + 'tools/toolchain/ee-gcc29/bin/ee-dvp-as.bin',
@@ -129,8 +106,13 @@ def file_matches(path, expected):
     return path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected
 
 
+def compiler_path(profile):
+    return profile.get('recomp') or profile.get('patched') or profile['compiler']
+
+
 def compiler_matches(path, profile):
-    """The pinned compiler, or the recomp build that setup stamped."""
+    if str(path) == profile.get('patched'):
+        return file_matches(path, profile['patched_hash'])
     if str(path) != profile.get('recomp'):
         return file_matches(path, profile['compiler_hash'])
     stamp = path.with_suffix('.stamp')
@@ -140,8 +122,6 @@ def compiler_matches(path, profile):
 
 
 def build_recomp(profile):
-    """Merge the recomp's extensions into a copy of the compiler. MWCCPS2_RECOMP names a checkout to
-    build from instead of the pinned commit."""
     exe = Path(profile['recomp'])
     stamp = exe.with_suffix('.stamp')
     source = os.environ.get('MWCCPS2_RECOMP')
@@ -206,10 +186,7 @@ def main():
                 for version, profile in MWCC_TOOLCHAINS.items()]
     package = MWCC_TOOLCHAINS['3.0.1']
     packages.append((MW_ASSEMBLER, package['url'], package['archive_hash'], MW_ASSEMBLER_HASH, 'MW R5900 assembler'))
-    packages.append(
-        (LINKER, LINKER_URL,
-         '0ebe09436b4163c3a109b0431517281501d2de1bd5a0b049d33057710a943e3e', LINKER_HASH, 'MWLD 2.4')
-    )
+    packages.append((LINKER, LINKER_URL, LINKER_ARCHIVE_HASH, LINKER_HASH, 'MWLD 2.4'))
     for executable, url, package_hash, expected, label in packages:
         path = Path(executable)
         if not file_matches(path, expected):
@@ -223,7 +200,6 @@ def main():
     for profile in MWCC_TOOLCHAINS.values():
         if 'recomp' in profile:
             build_recomp(profile)
-    install_file(Path(GCC_SUPPORT_LIBRARY), GCC_296_FRONTENDS + 'libgcc.a', GCC_SUPPORT_LIBRARY_HASH, executable=False)
     for version, profile in GCC_TOOLCHAINS.items():
         if 'frontend_url' in profile:
             for tool in ('compiler', 'cpp'):
@@ -240,14 +216,7 @@ def main():
                 raise ValueError(f'EE GCC {version} executable checksum mismatch')
     for name, url, expected in FILES:
         path = Path(name)
-        install_file(path, url, expected, path.name in ('wibo', 'objdiff-cli', 'dtk', 'ee-dvp-as', 'ee-dvp-as.bin'))
-    with tarfile.open('tools/bin/mwccgap.tar.gz') as archive:
-        members = []
-        for member in archive.getmembers():
-            member.name = member.name.partition('/')[2]
-            if member.isfile() and (member.name.startswith('mwccgap/') or member.name in ('mwccgap.py', 'LICENSE', 'README.md')):
-                members.append(member)
-        extract_changed(archive, 'tools/mwccgap', members)
+        install_file(path, url, expected, path.name in ('wibo', 'ee-dvp-as', 'ee-dvp-as.bin'))
     with tarfile.open('tools/bin/binutils.tar.gz') as archive:
         extract_changed(archive, 'tools/binutils')
     print('Tools ready.')
