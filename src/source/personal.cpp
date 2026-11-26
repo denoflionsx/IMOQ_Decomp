@@ -161,7 +161,7 @@ static inline int HpUnderRate(ccAI* a, ccChar* tp, float rate)
         return 0;
     }
 
-    if ((int)(rate * tp->maxHP / 100.0f) > tp->HP) {
+    if (tp->HP < (int)(rate * tp->maxHP / 100.0f)) {
         result = 1;
     }
 
@@ -329,6 +329,7 @@ void ccAI::Imprint(int spcID)
 }
 
 // Per-frame AI update; result unset unless alive or a ghost
+#ifdef NON_MATCHING
 int ccAI::Brains()
 {
     int result;
@@ -426,6 +427,9 @@ skip:
 
     return result;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Brains__4ccAIFv);
+#endif
 
 static inline int UseCommandSkill(ccAI* ai)
 {
@@ -911,6 +915,7 @@ int ccAI::ActInField()
 }
 
 // Beacon route until near the leader, then follow
+#ifdef NON_MATCHING
 int ccAI::ActInDungeon()
 {
     ccChar* tt;
@@ -1441,6 +1446,9 @@ int ccAI::ActInDungeon()
 
     return 0;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInDungeon__4ccAIFv);
+#endif
 
 int ccAI::ActInTown()
 {
@@ -2793,6 +2801,8 @@ void ccAI::SetGoalPos(float* v, int t)
     sceVu0CopyVector(gPos, v);
 }
 
+#line 3930
+#ifdef NON_MATCHING
 void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
 {
     ccCondition* cp;
@@ -2935,6 +2945,9 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
     targetPtrCCmd = tp;
     chatCmdFlag = 6;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", RequestChatCmd__4ccAIFiP6ccChari);
+#endif
 
 // Refuses with a line; acknowledge-only commands just close
 int ccAI::ChatCommandFulfilCheck()
@@ -3111,6 +3124,7 @@ cancel:
 }
 
 // State machine; restores party strategy after battle
+#ifdef NON_MATCHING
 void ccAI::ChatCommand()
 {
     if (!((ccSpcChar*)bodyPtr)->SpcListNum) {
@@ -3252,6 +3266,9 @@ void ccAI::ChatCommand()
         maxDamageCmd = 0;
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommand__4ccAIFv);
+#endif
 
 // Returns 1 if it acts itself; sid 0 means any curable
 int ccAI::CureSPC(ccChar* target, int sid)
@@ -4406,11 +4423,71 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
     while (*mp) {
         if (*mp == '#') {
             if (mp[1] == '0') {
-                strcpy(np, getPartyMenberChar(0)->base->name);
+                { char* p0 = getPartyMenberChar(0)->base->name; strcpy(np, p0); }
                 while (*np) {
                     np++;
                     n++;
                 }
+                mp += 2;
+
+
+            } else if (mp[1] == '1') {
+                if (name) strcpy(np, name); else {
+                    { char* p0 = getPartyMenberChar(0)->base->name; strcpy(np, p0); }
+                } while (*np) {
+
+
+                    np++;
+                    n++;
+
+
+
+
+                }
+                mp += 2;
+
+
+            } else if (mp[1] == 'a') {
+                if (arg1) strcpy(np, arg1);
+                else {
+                    strcpy(np, " ");
+                }
+
+
+
+                while (*np) {
+
+
+                    np++;
+                    n++;
+
+
+
+
+                }
+                mp += 2;
+
+
+            } else if (mp[1] == 'b') {
+                if (arg2) strcpy(np, arg2);
+                else {
+                    strcpy(np, " ");
+                }
+
+
+
+                while (*np) {
+
+
+                    np++;
+                    n++;
+
+
+
+
+                }
+                mp += 2;
+            } else {
                 mp += 2;
             }
             else if (mp[1] == '1') {
@@ -4941,11 +5018,14 @@ int ccAI::levelCheck()
     ccSpcChar* bp = (ccSpcChar*)bodyPtr;
 
     if (!manualSW && bp->actNum != 14) {
-        if (bp->base->level < levelOld) {
+
+
+        if (levelOld > bp->base->level) {
             ccAISysMsgSendP(0x10009, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
             result = -1;
-        }
-        else if (levelOld < bp->base->level) {
+
+
+        } else if (bp->base->level > levelOld) {
             ccAISysMsgSendP(0x1000A, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
             result = 1;
         }
@@ -5169,6 +5249,7 @@ int ccAI::CheckDebuffSkillListNum()
 }
 
 // Most HP its own skills can heal now
+#ifdef NON_MATCHING
 int ccAI::CheckHealHpSkill()
 {
     int i;
@@ -5214,6 +5295,9 @@ int ccAI::CheckHealHpSkill()
 
     return result;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealHpSkill__4ccAIFv);
+#endif
 
 // Need bits: 1 revive, 2 heal, 4/8 cures
 // Returns 2 all, 1 some, 0 none, -1 no SP, -2 no need
@@ -5585,6 +5669,7 @@ int ccAI::ConsumeItemList(int itemID)
 }
 
 // Returns an item casting skill n, or -1
+#ifdef NON_MATCHING
 int ccAI::SearchItemListBySkill(int n)
 {
     ccItemList* il;
@@ -5608,6 +5693,9 @@ int ccAI::SearchItemListBySkill(int n)
 
     return -1;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListBySkill__4ccAIFi);
+#endif
 
 // Sized for n missing HP; falls back to the last healing item
 int ccAI::SearchItemListByHeal(int n)
@@ -5839,6 +5927,7 @@ int ccAI::UseSkill(int sid, ccChar* target)
 }
 
 // Returns 1 if the caller must follow up
+#ifdef NON_MATCHING
 int ccAI::UseItem(int iid, ccChar* target)
 {
     int i;
@@ -5940,6 +6029,9 @@ int ccAI::UseItem(int iid, ccChar* target)
 
     return result;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", UseItem__4ccAIFiP6ccChar);
+#endif
 
 // Unless f, announces the change to its own queue
 void ccAI::ChangeMode(int n, int f)
@@ -7031,6 +7123,7 @@ static inline ccAI* FindMessageSender(ccAISystem* system, int sender, int& slot)
 }
 
 // Receiver 0xFFFF broadcasts; -1 if not due or sender gone
+#ifdef NON_MATCHING
 int ccAISystem::SendMessage(ccAISysMsg* m)
 {
     int i;
@@ -7096,6 +7189,10 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
 
     return result;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SendMessage__10ccAISystemFP10ccAISysMsg);
+#endif
+#line 9771
 
 // Searches the last t ticks; -1 searches all
 ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
@@ -7654,6 +7751,8 @@ int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
 }
 
 // Returns 0 when normal behaviour continues
+#line 11146
+#ifdef NON_MATCHING
 int ccAI::ChatCommandExecute()
 {
     ccChar* tp;
@@ -7840,6 +7939,9 @@ int ccAI::ChatCommandExecute()
     }
     return 1;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandExecute__4ccAIFv);
+#endif
 
 // Returns the kind of line, 0 for none
 int ccAI::ChatMessageAttackTarget(ccChar* tp)
@@ -7962,6 +8064,7 @@ void ccAI::ChatMessageAccept()
     }
 }
 
+#pragma auto_inline off
 void ccAI::ChatMessageUseSkillAccept()
 {
     ccSpcChar* bp;
@@ -7985,6 +8088,7 @@ void ccAI::ChatMessageUseSkillAccept()
         }
     }
 }
+#pragma auto_inline reset
 
 void ccAI::ChatMessageNotUseSkillAccept()
 {
@@ -8237,6 +8341,7 @@ void ccAI::ChatMessageVictory()
 }
 
 // Idle chatter outside battle
+#ifdef NON_MATCHING
 void ccAI::ChatMessageNeutral()
 {
     ccSpcChar* bp;
@@ -8375,6 +8480,9 @@ void ccAI::ChatMessageNeutral()
         }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNeutral__4ccAIFv);
+#endif
 
 void ccAI::ChatMessageHealPlz()
 {
@@ -8521,6 +8629,7 @@ void ccAI::ChatMessageChatCmdAccept(int cmd)
 }
 
 // Every third hit; low HP queues note 0x10016, light hits cancel
+#ifdef NON_MATCHING
 void ccAI::ChatMessageDamage(int dmg)
 {
     ccSpcChar* bp;
@@ -8569,6 +8678,9 @@ void ccAI::ChatMessageDamage(int dmg)
         DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDamage__4ccAIFi);
+#endif
 
 // Every third hit dealt
 void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
@@ -8734,6 +8846,8 @@ void ccAI::ChatMessageAssignAccept()
 }
 
 // Restarts the delayed 0x10012 note to itself
+#line 12913
+#ifdef NON_MATCHING
 void ccAI::ChatMessageConditionModify(int sid)
 {
     ccSpcChar* bp;
@@ -8777,6 +8891,9 @@ void ccAI::ChatMessageConditionModify(int sid)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageConditionModify__4ccAIFi);
+#endif
 
 void ccAI::ChatMessageWaitPlz()
 {
@@ -8987,6 +9104,8 @@ void ccAI::ChatMessageGratsLevelUp(ccChar* tp)
     }
 }
 
+#line 13369
+#ifdef NON_MATCHING
 void ccAI::ChatMessageWalkingTalk()
 {
     int i;
@@ -9022,6 +9141,9 @@ void ccAI::ChatMessageWalkingTalk()
         ChatMessage(walkingTalkMessages[MessageIndex()][(rand() >> 3) % 3], CharName(getPartyMenberChar(tt)), 0, 0);
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageWalkingTalk__4ccAIFv);
+#endif
 
 void ccAI::ChatMessagePhysicalTolerance()
 {
@@ -9088,6 +9210,7 @@ void ccAI::ChatMessageNoMoreDebuff()
 }
 
 // Picks the target; returns 1 if the mode changed
+#ifdef NON_MATCHING
 int ccAI::Reconnoiter()
 {
     int result;
@@ -9296,6 +9419,9 @@ int ccAI::Reconnoiter()
 
     return result;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Reconnoiter__4ccAIFv);
+#endif
 
 void ccAI::ChangeStrategyCMD(int n)
 {
@@ -9316,6 +9442,7 @@ int ccAI::CheckTargetConditionBySkill(ccChar* tp, int sid)
 }
 
 // By skill or item, on the nearest enemy without sid
+#ifdef NON_MATCHING
 int ccAI::DebuffForUnusedEnemy(int sid, int mode)
 {
     int si;
@@ -9383,7 +9510,14 @@ int ccAI::DebuffForUnusedEnemy(int sid, int mode)
 
     return 0;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DebuffForUnusedEnemy__4ccAIFii);
+#endif
 
+#line 13951
+
+#line 13971
+#ifdef NON_MATCHING
 int ccAI::BuffForUnusedFellow(int sid, int mode)
 {
     int si;
@@ -9451,6 +9585,9 @@ int ccAI::BuffForUnusedFellow(int sid, int mode)
 
     return 0;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", BuffForUnusedFellow__4ccAIFii);
+#endif
 
 static inline int UsableSkillNum(ccAI* ai, int stype)
 {
@@ -9472,6 +9609,7 @@ static inline int UsableSkillNum(ccAI* ai, int stype)
 }
 
 // Returns 1 skill, 2 item, -1 none; choice in SelectAttackSkillResult
+#ifdef NON_MATCHING
 int ccAI::SelectAttackSkill(ccChar* tp)
 {
     class SP {
@@ -9820,6 +9958,9 @@ out:
     ccSys->spadAdrs = (upointer)sp;
     return result;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SelectAttackSkill__4ccAIFP6ccChar);
+#endif
 
 int ccAI::CheckSkillMask()
 {
@@ -9995,6 +10136,7 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
 }
 
 // Another member who can use sid, by skill or item
+#ifdef NON_MATCHING
 ccChar* ccAI::CheckSkillOtherSPC(int sid)
 {
     ccSpcChar* tp;
@@ -10065,6 +10207,9 @@ ccChar* ccAI::CheckSkillOtherSPC(int sid)
 
     return 0;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillOtherSPC__4ccAIFi);
+#endif
 
 // Another member who can heal hp, by skill or item
 ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
@@ -10326,6 +10471,7 @@ int ccAI::ChatCommandHealPlz()
 }
 
 // Returns 1 if it acts itself
+#ifdef NON_MATCHING
 int ccAI::ResurrectSPC(int danger)
 {
     int i;
@@ -10450,6 +10596,9 @@ int ccAI::ResurrectSPC(int danger)
 
     return 0;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ResurrectSPC__4ccAIFi);
+#endif
 
 // Null target: lowest HP under rate%; 1 if it acts itself
 int ccAI::HealSPC(ccChar* target, float rate, int danger)
@@ -10744,6 +10893,8 @@ int ccAI::CheckGoalBeaconPos(float* p)
     return 0;
 }
 
+#line 15822
+#ifdef NON_MATCHING
 float ccAI::CheckEyeLineToTarget(ccChar* tp)
 {
     sceVu0FVECTOR a;
@@ -10758,6 +10909,9 @@ float ccAI::CheckEyeLineToTarget(ccChar* tp)
 
     return d;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckEyeLineToTarget__4ccAIFP6ccChar);
+#endif
 
 // Keeps the largest hit taken, capped at half the body's maximum HP
 void ccAI::RecordDamage(int dmg)
@@ -10776,6 +10930,7 @@ void ccAI::RecordDamage(int dmg)
 }
 
 // -1 if this body cannot act, 1 if it is alone or most of the party is down or badly hurt
+#ifdef NON_MATCHING
 int ccAI::CheckPartyDanger()
 {
     ccCondition* cd;
@@ -10812,8 +10967,12 @@ int ccAI::CheckPartyDanger()
 
     return 1;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckPartyDanger__4ccAIFv);
+#endif
 
 // Tries the character's debuff priority list; 0 without debuff skills or items, -1 if none applied
+#ifdef NON_MATCHING
 int ccAI::DebuffByPriority()
 {
     int i;
@@ -10861,8 +11020,12 @@ int ccAI::DebuffByPriority()
 
     return -1;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DebuffByPriority__4ccAIFv);
+#endif
 
 // Tries the character's buff priority list; 0 without buff skills or items, -1 if none applied
+#ifdef NON_MATCHING
 int ccAI::BuffByPriority()
 {
     int i;
@@ -10910,6 +11073,9 @@ int ccAI::BuffByPriority()
 
     return -1;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", BuffByPriority__4ccAIFv);
+#endif
 
 void ccAI::InterruptTalk()
 {
@@ -10954,24 +11120,18 @@ char* getAttributeStr(int atype, int sw)
     char* result;
 
     i = atype;
-    if (i < 2) {
-        i = 0;
-    }
-    else if (i > 7) {
-        i = 1;
-    }
+    if (i < 2) { i = 0; }
+    else if (i > 7) { i = 1; }
+    else { i = atype; }
 
-    if (sw) {
-        result = attributeStrTbl2[i];
-    }
-    else {
-        result = attributeStrTbl[i];
-    }
+    if (sw) result = attributeStrTbl2[i];
+    else result = attributeStrTbl[i];
 
     return result;
 }
 
 // Bits of the target's special defenses that hold against the skill (-1: normal attack)
+#ifdef NON_MATCHING
 int getExdefense(ccChar* tp, int sid)
 {
     int result;
@@ -11072,4 +11232,57 @@ int getExdefense(ccChar* tp, int sid)
     }
 
     return result;
+}
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", getExdefense__FP6ccChari);
+#endif
+
+#line 15852
+
+// FAKEMATCH
+static int DroppedEnemyHP(ccEnemy* e)
+{
+    return e->HP;
+}
+
+// FAKEMATCH
+static void DroppedDist(float* p0, float* p1, float* out)
+{
+    struct S {
+        float dist;
+        float distm;
+        sceVu0FVECTOR posP0;
+        sceVu0FVECTOR posP1;
+        sceVu0FVECTOR posW0;
+        sceVu0FVECTOR posW1;
+        sceVu0FVECTOR posWS;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0SubVector(s->posWS, p1, p0);
+    s->dist = sceVu0InnerProduct(s->posWS, s->posWS);
+    *out = s->dist;
+    ccSys->spadAdrs = (upointer)s;
+}
+
+// FAKEMATCH
+static void DroppedDist2(float* p0, float* p1, float* out)
+{
+    struct S {
+        float dist;
+        float distm;
+        sceVu0FVECTOR posP0;
+        sceVu0FVECTOR posP1;
+        sceVu0FVECTOR posW0;
+        sceVu0FVECTOR posW1;
+        sceVu0FVECTOR posWS;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0SubVector(s->posWS, p1, p0);
+    s->dist = sceVu0InnerProduct(s->posWS, s->posWS);
+    *out = s->dist;
+    ccSys->spadAdrs = (upointer)s;
 }
