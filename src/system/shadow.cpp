@@ -609,7 +609,237 @@ static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
     s->wNum++;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum);
+int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* readBuff, ccVertexMinMum& vmm)
+{
+    int vNum;
+    int iNum;
+    Spad00* s;
+    int i;
+    int pNum;
+    int size;
+    __int128* data;
+    short x;
+    short y;
+    short z;
+    int id1;
+    int id2;
+    int id3;
+    int nid;
+    int cnt;
+    int j;
+    void* dp;
+    sdnVif0* nv0;
+
+    sceVu0FVECTOR* nd;
+
+    mmat->vertexData = 0;
+    mmat->normalData = 0;
+    mmat->colorData = 0;
+    mmat->stData = 0;
+    mmat->offsetTbl = 0;
+    mmat->boneData = 0;
+    mmat->bone2Id = 0;
+    mmat->dmaTagData = 0;
+    vNum = readBuff->ReadS32();
+    iNum = readBuff->ReadS32();
+    if (vNum == 0) { return 1;
+    }
+
+    s = new Spad00;
+    s->error = 0;
+    s->idmax = 0;
+    s->iNum = iNum;
+    s->vNum = vNum;
+    s->wNum = 0;
+    s->nNum = 0;
+    pNum = cnt = iNum / 3;
+    size = iNum * 32;
+    data = new __int128[size / 16];
+    s->pTbl = new ccShadowPolyWork[pNum];
+    s->nTbl = new float[pNum][4];
+    s->vTbl = new ccShadowVertWork[vNum];
+    s->wTbl = new ccShadowWork[vNum * 3];
+    s->inTbl = new int[pNum][4];
+    for (i = 0; i < s->vNum; i++) {
+        x = readBuff->ReadS16(); s->vTbl[i].vec.x = x;
+        y = readBuff->ReadS16(); s->vTbl[i].vec.y = y;
+        z = readBuff->ReadS16(); s->vTbl[i].vec.z = z;
+        if (x < vmm.minx) { vmm.minx = x; }
+        else if (x > vmm.maxx) { vmm.maxx = x; }
+
+        if (y < vmm.miny) { vmm.miny = y; }
+        else if (y > vmm.maxy) { vmm.maxy = y; }
+
+        if (z < vmm.minz) { vmm.minz = z; }
+        else if (z > vmm.maxz) { vmm.maxz = z; }
+    }
+
+    readBuff->ReadPadding(4);
+    s->nf0 = 0;
+    s->nf1 = 0;
+    s->nf2 = 0;
+    for (i = 0; i < cnt; i++) {
+        id1 = readBuff->ReadS32();
+        id2 = readBuff->ReadS32();
+        id3 = readBuff->ReadS32();
+        ShortToIVector(s->iv1, &s->vTbl[id1].vec);
+        ShortToIVector(s->iv2, &s->vTbl[id2].vec);
+        ShortToIVector(s->iv3, &s->vTbl[id3].vec);
+        nid = SetShadowNormal2(s);
+        s->pTbl[i].id1 = id1;
+        s->pTbl[i].id2 = id2;
+        s->pTbl[i].id3 = id3;
+        s->pTbl[i].nid = nid;
+        s->id1 = id1; s->id2 = id2; s->id3 = id3; SetShadowWork2(s, nid, index);
+        s->id1 = id2; s->id2 = id3; s->id3 = id1; SetShadowWork2(s, nid, index);
+        s->id1 = id3; s->id2 = id1; s->id3 = id2; SetShadowWork2(s, nid, index);
+    }
+
+    delete[] s->inTbl;
+    if (s->nf1 > s->nf0) {
+        s->error = 1;
+    }
+
+    if (s->nNum > 494) {
+        s->error = 1;
+    }
+
+    if (s->wNum == 0) {
+        s->error = 1;
+    }
+
+    if (s->error) {
+        ccPrtChunkName(index);
+        delete[] data;
+        delete[] s->wTbl;
+        delete[] s->vTbl;
+        delete[] s->nTbl;
+        delete[] s->pTbl;
+        mmat->csBoneData = 0;
+        mmat->csBoneSize = 0;
+        delete s;
+        return 1;
+    }
+
+    delete[] data;
+    size = sizeof(sdnVif0) + s->nNum * sizeof(sceVu0FVECTOR);
+    size += sizeof(sdpVif0) + (pNum + 23) / 24 * sizeof(sdpVif1) + pNum * sizeof(ccShadowDmaPoly) + (pNum + 23) / 24 * sizeof(sdpVif2);
+    size += sizeof(sdsVif0) + (s->wNum + 23) / 24 * sizeof(sdsVif1) + s->wNum * sizeof(ccShadowDmaSide) + (s->wNum + 23) / 24 * sizeof(sdsVif2);
+    dp = ccMalloc(size);
+    mmat->csBoneData = dp;
+    mmat->csBoneSize = size;
+    mmat->dmaTagSize = s->nNum;
+    nv0 = (sdnVif0*)dp;
+    nv0->vif[0] = 0;
+    nv0->vif[1] = 0;
+    nv0->vif[2] = 0;
+    nv0->vif[3] = (s->nNum << 16) | 0x6C000212;
+    nd = (float(*)[4])(nv0 + 1);
+    for (i = 0; i < s->nNum; i++) {
+        ARRAY_ASSIGN(nd[i], s->nTbl[i]);
+    }
+
+    {
+        sdpVif0* v0;
+        int unum;
+        sdpVif1* v1;
+        ccShadowDmaPoly* pd;
+        sdpVif2* v2;
+        sdsVif0* sv0;
+
+        v0 = (sdpVif0*)&nd[i];
+        v0->vif[0] = 0x10000000;
+        v0->vif[1] = 0x17000000;
+        v0->vif[2] = 0x3000000;
+        v0->vif[3] = 0x20000C2;
+        v0->vif[4] = 0x30000000;
+        v0->vif[5] = 0;
+        v0->vif[6] = 0;
+        v0->vif[7] = 0;
+        v0->vif[8] = 0x3F800000;
+        v0->vif[9] = 0x20000000;
+        v0->vif[10] = 0x404000;
+        v0->vif[11] = 0x1000303;
+        v1 = (sdpVif1*)(v0 + 1);
+        for (i = 0; i < pNum;) {
+            unum = pNum - i;
+            if (unum > 24) {
+                unum = 24;
+            }
+
+            v1->vif[0] = 0x11000000;
+            v1->vif[1] = 0x6C01C000;
+            *(ulong*)&v1->vif[2] = unum | 0x5121C00000008000;
+            *(ulong*)&v1->vif[4] = 0x555EE;
+            v1->vif[6] = 0;
+            v1->vif[7] = ((unum * 3) << 16) | 0x7D008001;
+            pd = (ccShadowDmaPoly*)(v1 + 1);
+            for (j = 0; j < unum; j++) {
+                pd->v1 = s->vTbl[s->pTbl[i].id1].vec;
+                pd->v2 = s->vTbl[s->pTbl[i].id2].vec;
+                pd->v3 = s->vTbl[s->pTbl[i].id3].vec;
+                pd->nid = s->pTbl[i].nid + 0x212;
+                pd->d1 = 0;
+                pd->d2 = 0;
+                pd++; i++; }
+
+            v2 = (sdpVif2*)pd;
+            v2->vif[0] = 0x10000000;
+            v2->vif[1] = 0x14000000 | ((spointer)mc_DrawShadow2 >> 3);
+            v2->vif[2] = 0;
+            v2->vif[3] = 0;
+            v1 = (sdpVif1*)(v2 + 1);
+        }
+
+        sv0 = static_cast<sdsVif0*>(dp = v1);
+        {
+            int unum;
+            sdsVif1* sv1;
+            ccShadowDmaSide* sd;
+            sdsVif2* sv2;
+
+            sv0->vif[0] = 0x11000000;
+            sv0->vif[1] = 0x1000404;
+            sv0->vif[2] = 0x3000000;
+            sv0->vif[3] = 0x20000C2;
+            sv1 = (sdsVif1*)(sv0 + 1);
+            for (i = 0; i < s->wNum;) {
+                unum = s->wNum - i;
+                if (unum > 24) {
+                    unum = 24;
+                }
+
+                sv1->vif[0] = 0x11000000;
+                sv1->vif[1] = 0x6C01C000;
+                *(ulong*)&sv1->vif[2] = unum | 0x6122400000008000;
+                *(ulong*)&sv1->vif[4] = 0x5555EE;
+                sv1->vif[6] = 0;
+                sv1->vif[7] = ((unum * 2) << 16) | 0x6D008001;
+                sd = (ccShadowDmaSide*)(sv1 + 1);
+                for (j = 0; j < unum; j++) {
+                    sd->v1 = s->vTbl[s->wTbl[i].id1].vec;
+                    sd->v2 = s->vTbl[s->wTbl[i].id2].vec;
+                    sd->idn1 = s->wTbl[i].idn1 + 0x212;
+                    sd->idn2 = s->wTbl[i].idn2 + 0x212;
+                    sd++; i++; }
+
+                sv2 = (sdsVif2*)sd;
+                sv2->vif[0] = 0x10000000;
+                sv2->vif[1] = 0x14000000 | ((spointer)mc_DrawShadow3 >> 3);
+                sv2->vif[2] = 0;
+                sv2->vif[3] = 0;
+                sv1 = static_cast<sdsVif1*>(dp = sv2 + 1);
+            }
+        }
+    }
+
+    delete[] s->wTbl;
+    delete[] s->vTbl;
+    delete[] s->nTbl;
+    delete[] s->pTbl;
+    delete s;
+    return 0;
+}
 
 static inline ccShadowPacket* GetShadowPacket(const ccDrawEnv* env)
 {
