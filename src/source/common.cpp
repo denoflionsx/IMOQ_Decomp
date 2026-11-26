@@ -931,7 +931,39 @@ void ccRestoreSpcCondition(ccChar* ch)
 }
 
 #line 1311
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccClearSpcCondition__Fv);
+#pragma opt_propagation off
+void ccClearSpcCondition()
+{
+    int i; int id; int df; ccSpcChar* ch; ccCondition* con;
+    ccSpcConditionEffectOFF();
+
+    for (i = 0; i < 21; i++) {
+        id = ccSpcManager.CheckSpc(i);
+        if (id >= 0) {
+            ch = ccSpcManager.GetCharPtr(id);
+            if (ch) {
+
+                con = ch->GetCondition();
+                df = con->dead;
+
+
+                ch->ManualModeAI(1);
+                ch->ai->SetRemoteCmd(0);
+
+
+                ch->noDeathFlag = 1;
+
+
+                ccDeleteCmnd(ch);
+
+
+                ch->ClearCondition((ccSpcParam*)ch->personality);
+                con->dead = df;
+            }
+        }
+    }
+}
+#pragma opt_propagation on
 #line 1332
 
 int ccChar::CheckLevelUp()
