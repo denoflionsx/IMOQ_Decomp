@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gamectrl.cpp"
 #include "source/gamectrl.h"
 #include "math.h"
@@ -20,6 +21,7 @@
 #include "source/world_man.h"
 #include "source/entctrl.h"
 #include "source/sndlib.h"
+#include "system/fade.h"
 #include "system/system.h"
 #include "system/font.h"
 #include "system/sprite.h"
@@ -63,7 +65,7 @@ static int ccCheckTargetRange(ccChar* cmnd);
 static int Int2StrFF(char* str, int r, int k);
 
 static void ccSortCmnd(ccChar* cmnd);
-static ccChar* ccSelectTarget(int f);
+ccChar* ccSelectTarget(int f);
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim);
 
 // FAKEMATCH
@@ -692,22 +694,11 @@ inline ccSpcChar* SpcCharOf(ccChar* c)
     return (ccSpcChar*)c;
 }
 
+#line 985
+#ifdef NON_MATCHING
 // Enemies, objects, then party; f widens the arc; 2 cycles
-static ccChar* ccSelectTarget(int f)
-{
-    ccCondition* con;
-    ccChar* ct1[8];
-    ccChar* ct2[8];
-    int i;
-    ccChar* cmnd;
-    int ci1;
-    int ci2;
-    int tr;
-    int cset;
-    int fn;
-    ccSpcChar* spc;
-    int cia;
-    int cn;
+ccChar* ccSelectTarget(int f)
+{ ccCondition* con; ccChar* ct1[8]; ccChar* ct2[8]; int i; ccChar* cmnd; int ci1; int ci2; int tr; int cset; int fn; ccSpcChar* spc; int cia; int cn;
     if (ccCheckTarget(plw.pw)) {
         con = plw.pw->GetCondition();
         if (!con->dead && !con->sleep && !con->confusion && !con->charm && !con->paralysis) {
@@ -723,13 +714,13 @@ static ccChar* ccSelectTarget(int f)
                     tr = ccCheckTargetRange(cmnd);
                     if (tr) {
                         cset = 1;
-                        if ((fn = TypeOf(cmnd)) & 0x700000F) {
+                        if (cmnd->base->type & 0x700000F) {
+
                             if (game->inBattle) {
                                 cset = 0;
                             }
 
-                            cn = game->field;
-                            if (cn > 0 && cn < 13) {
+                            if (game->field > 0 && game->field < 13) {
                                 cset = 0;
                             }
 
@@ -737,20 +728,19 @@ static ccChar* ccSelectTarget(int f)
                                 cset = 0;
                             }
 
-                            if (fn & 4) {
+                            if (cmnd->base->type & 4) {
                                 spc = SpcCharOf(cmnd);
 
                                 if (spc->actNum == 12 || spc->actNum == 13 || spc->actNum == 14) {
                                     cset = 0;
                                 }
                             }
-                        }
-                        else if (fn & 0xE0) {
+                        } else if (cmnd->base->type & 0xE0) {
                             // FAKEMATCH
                             cset = 1;
-                        }
-                        else if (fn) {
-                            if (!InBattle(game) || f < 2) {
+                        } else if (cmnd->base->type) {
+
+                            if (!game->inBattle || f < 2) {
                                 cset = 1;
                             }
                         }
@@ -769,13 +759,12 @@ static ccChar* ccSelectTarget(int f)
                 cmnd = cmnd->cmndSort;
             }
 
-            cn = ci1 + ci2;
-            if (f == 2 && cn) {
+            { int sum = ci1 + ci2;
+            if (f == 2 && sum) {
+
                 cmndTargetPriNum++;
-                if (cmndTargetPriNum >= cn) {
-                    cmndTargetPriNum = 0;
-                }
-            }
+                if (cmndTargetPriNum >= sum) cmndTargetPriNum = 0;
+            } }
 
             cia = 0;
             {
@@ -854,9 +843,13 @@ static ccChar* ccSelectTarget(int f)
     }
     return 0;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSelectTarget__Fi);
+#endif
+#line 822
 
 // Returns 1 in range and arc, 2 in the wider battle arc
-#pragma opt_lifetimes on
+#line 1135
 static int ccCheckTargetRange(ccChar* cmnd)
 {
     int ret;
@@ -888,10 +881,10 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 }
             }
 
-            if ((rd = cmnd->GetCmndDist()) <= 60.0f + plbase->width + base->width) {
+            if (cmnd->cmndDist <= 60.0f + plbase->width + base->width) {
                 ret = 1;
-            }
-            else if (rd <= base->width + (ds + plbase->width)) {
+            } else if (cmnd->cmndDist <= base->width + (ds + plbase->width)) {
+
                 sceVu0CopyVector(dircPl, pl->dirc);
                 dirc = 1.5707964f + (cmnd->cmndDirc - dircPl[2]);
                 if (dirc > 3.1415927f) {
@@ -956,7 +949,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
 
     return ret;
 }
-#pragma opt_lifetimes reset
+#line 921
 
 void ccEntryCmnd(ccChar* cmnd)
 {
@@ -1436,7 +1429,8 @@ int ccCalcTagPos(sceVu0FVECTOR& pos, sceVu0IVECTOR& hv, float* ofs)
     sceVu0RotTransPers(hv, sysLayer.view->world_screen, pos, 0);
 
     if ((unsigned int)hv[2] < 0xFFFFFFF && hv[2] > 0) {
-        hv[0] = hv[0] - 28672.0f;
+
+        hv[0] -= (2048.0f - SCREEN_W / 2.0f) * 16.0f;
         hv[0] /= 16;
         hv[1] -= 0x8000;
         hv[1] += 0xE00;
