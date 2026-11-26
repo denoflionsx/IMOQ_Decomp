@@ -1,6 +1,6 @@
-# .hack//Mutation
+# .hack//Outbreak
 
-Matching decompilation of the USA PlayStation 2 release, **SLUS_205.62**.
+Matching decompilation of the USA PlayStation 2 release, **SLUS_205.63**.
 
 ## Build
 
@@ -8,27 +8,37 @@ Matching decompilation of the USA PlayStation 2 release, **SLUS_205.62**.
 - Python 3.11+ (`python3-venv`)
 - `git`
 - `ninja`
-- `clang` and `lld`
 - `p7zip-full` (`7z`)
 - `libc6-i386`
 
 ### Linux Dependencies
 
 ```sh
-sudo apt install python3 python3-venv ninja-build git clang lld p7zip-full libc6-i386
+sudo apt install python3 python3-venv ninja-build git p7zip-full libc6-i386
 ```
 
 ### Clone the repository
 
 ```sh
-sudo apt install git python3-venv p7zip-full libc6-i386 clang lld
-git clone -b mutation https://github.com/denoflionsx/IMOQ_Decomp.git
+git clone -b outbreak https://github.com/denoflionsx/IMOQ_Decomp.git
 cd IMOQ_Decomp
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
+```
+
+### Prepare
+
+Download the pinned toolchain, then extract `SLUS_205.63`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, and `TOPPAGE.PRG` from your USA disc ISO into `iso/`:
+
+```sh
 python tools/setup.py
-7z e '/path/to/Mutation.iso' -oiso SLUS_205.62 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
+7z e '/path/to/Dot Hack Part 3 - Outbreak (USA).iso' -oiso SLUS_205.63 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
+```
+
+### Build
+
+```sh
 python configure.py
 ninja
 ```

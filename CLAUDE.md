@@ -1,22 +1,22 @@
 # Contributing
 
-100%-matched, shiftable PS2 decompilation of .hack//Mutation (USA, `SLUS_205.62`) on branch `mutation`, derived from `infection`. Shared changes land on `infection` first and cascade `infection -> mutation -> outbreak -> quarantine`. See [docs/build.md](docs/build.md).
+100%-matched, shiftable PS2 decompilation of .hack//Outbreak (USA, `SLUS_205.63`) on branch `outbreak`, derived from `mutation`. Shared changes land on `infection` first and cascade `infection -> mutation -> outbreak -> quarantine`. See [docs/build.md](docs/build.md).
 
 ## Core rules
 
 - Check `git status` before editing and preserve unrelated work. Keep tool binaries, `iso/` files, and generated outputs out of Git.
-- Run `ninja` before and after edits; all five retail image SHA-1s (`SLUS_205.62`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) must pass `OK`. Do not add test suites or patch generated build artifacts.
+- Run `ninja` before and after edits; all five retail image SHA-1s (`SLUS_205.63`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) must pass `OK`. Do not add test suites or patch generated build artifacts.
 - Preserve shiftability: keep all pointers relocatable, derive boundaries from linked symbols, and never hardcode VRAM addresses. Verify structural or layout changes with `python tools/verify_shift.py --delta 0x8000` and `python tools/verify_shift.py --base 0x108000`.
 - Preserve the optional modern GCC build (`python configure.py --modern && ninja modern`): use `include/types.h` (`slong`/`ulong`, `spointer`/`upointer`, `ssize`/`usize`, `u128`, `ARRAY_ASSIGN`), guard MWCC-only asm and layout assertions with `#ifdef __MWERKS__`, and guard GCC 2 constraints with `__GNUC__ < 3`.
 - Keep every unit compiled from source; do not reintroduce assembly fallbacks or `INCLUDE_ASM`.
 - Preserve retail-evidenced names, types, scope, and declaration/VRAM order. Never replace struct or class field access with raw pointer arithmetic.
-- Keep line-1 `#line 2 "<path>"` on MWCC sources and headers (required for checkout-path-invariant codegen). Do not add bare `#line N`, `#pragma name_counter`, artificial blank-line padding, or DWARF-only stubs.
-- `#pragma stale_hascall(...)` records retail's uninitialized-literal state (not a `FAKEMATCH`). Label every non-natural matching construct (`DroppedDouble`, layout/rodata anchors, dead initializers, volatile tricks) with `// FAKEMATCH` (brief reason if non-obvious), and remove it whenever a natural match is found.
+- Keep line-1 `#line 2 "<path>"` on MWCC sources and headers (for clean ancestry diffs and stable DWARF/`__sinit_` names). Do not add bare `#line N`, `#pragma name_counter`, `#pragma stale_hascall`, artificial blank-line padding, or DWARF-only stubs.
+- Label every non-natural matching construct (`DroppedDouble`, layout/rodata anchors, function-level optimizer pragmas, dead initializers, volatile tricks) with `// FAKEMATCH` (brief reason if non-obvious), and remove it whenever a natural match is found.
 
 ## Repository layout
 
 - `config/layout.toml`, `config/iso.sha1`, `config/rom.sha1`: target unit order, font assets, startup symbols, alignment/order overrides, and checksums.
-- `src/`, `include/`: game (`source/`, `system/`), Metrowerks runtime and MSL (`mw/`, `msl/`), Sony SDK/newlib/libgcc (`sdk/`), modern runtime stub (`modern/`), and Sony SDK 2.4.3 EE headers.
+- `src/`, `include/`: game (`source/`, `system/`), Metrowerks runtime (`mw/`), Sony SDK/newlib/libgcc (`sdk/`), modern runtime stub (`modern/`), and Sony SDK 2.4.3 EE headers.
 - `configure.py`, `tools/setup.py`, `tools/buildtools/`, `tools/verify_shift.py`: build generation, pinned toolchain setup, compiler/linker wrappers, and shift verifier.
 - `iso/`, `assets/`, `build/`: local retail inputs and generated outputs (ignored by Git).
 
