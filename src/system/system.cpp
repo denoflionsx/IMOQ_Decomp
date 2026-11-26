@@ -1,4 +1,3 @@
-#include <include_asm.h>
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
