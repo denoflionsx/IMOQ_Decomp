@@ -22150,7 +22150,85 @@ void ccMenuCtrl::GtListMenu()
 }
 
 // Marks gates already opened
+#ifdef NON_MATCHING
+void ccMenuCtrl::GtListMenuDisp()
+{
+    ccMenuList* ml;
+    char str[177];
+    short gateList[64];
+    int my;
+    int dy;
+    int i;
+    int y;
+    EVENTAREA_INFO* info;
+
+    if (exceptionDisp == 4) {
+        GtNewMenuDisp();
+        return;
+    }
+
+    ml = &menuList[menu];
+    my = 0;
+
+    for (i = 0; i < 64; i++) {
+        if (saveData->gateOrderList[game->GetServer()][i] >= 0) {
+            gateList[my] = saveData->gateOrderList[game->GetServer()][i];
+            my++;
+        }
+    }
+
+    font->SetType(1);
+    font->ctrl |= 0x10;
+#pragma stale_hascall(1)
+
+    menuWindow->SetPos(39.0f, 96.0f);
+    if (ml->my > ml->y) {
+        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
+    } else {
+        menuWindow->DispSquare(ml->x, ml->y, "WORD");
+    }
+    for (i = 0; i < my; i++) {
+        if (i >= ml->dy) {
+            dy = i - ml->dy;
+            if (dy >= ml->y) {
+                break;
+            }
+            y = dy * 20 + 112;
+            if (ml->select == i) {
+                menuWindow->DispSelectCursol(39.0f, y, ml->x, ml->select, alpha, 3);
+            }
+            settingKanji[dy]->SetColor(7);
+            settingKanji[dy]->SetAlpha(alpha);
+
+            strcpy(str, " ");
+            strcat(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
+            info = worldman->GetEventAreaInfo(gateList[i]);
+            strcat(str, " ");
+            strcat(str, info->wordA);
+            strcat(str, " ");
+            strcat(str, info->wordB);
+            strcat(str, " ");
+            strcat(str, info->wordC);
+            strcat(str, "                ");
+
+            settingKanji[dy]->SetAlpha(alpha);
+            settingKanji[dy]->SetPos(67.0f, y);
+            settingKanji[dy]->Disp(str);
+            settingKanjiSend[dy] = 0;
+
+            if (GateMark(saveData, game->GetServer(), gateList[i])) {
+                menuWindow->SetType(1);
+                menuWindow->SetColor(7);
+                menuWindow->SetAlpha(alpha);
+                menuWindow->SetPos(53.0f, y);
+                menuWindow->MakePacket(28, 1);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenuDisp__10ccMenuCtrlFv);
+#endif
 #line 22442
 
 // Record = w0 * 1000000 + w1 * 1000 + w2
@@ -22385,7 +22463,73 @@ void ccMenuCtrl::GtRecordMenu()
 }
 
 #line 22911
+#ifdef NON_MATCHING
+void ccMenuCtrl::GtRecordMenuDisp()
+{
+    ccMenuList* ml;
+    char str[177];
+    int y;
+    int i;
+    int wi;
+    int dy;
+    WORDPARAM* wp;
+
+    if (exceptionDisp == 4) {
+        GtNewMenuDisp();
+        return;
+    }
+
+    ml = &menuList[menu];
+
+    font->SetType(1);
+    font->ctrl |= 0x10;
+#pragma stale_hascall(1)
+
+    menuWindow->SetPos(39.0f, 96.0f);
+    if (ml->my > ml->y) {
+        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
+    } else {
+        menuWindow->DispSquare(ml->x, ml->y, "WORD");
+    }
+
+    y = 0;
+    for (i = 0; i < 20; i++) {
+        wi = saveData->gateRecord[game->GetServer()][i];
+        if (wi >= 0) {
+            if (y >= ml->dy) {
+                dy = y - ml->dy;
+                if (dy >= ml->y) {
+                    break;
+                }
+                if (ml->select == y) {
+                    menuWindow->DispSelectCursol(39.0f, dy * 20 + 112, ml->x, ml->select, alpha, 3);
+                }
+                settingKanji[dy]->SetColor(7);
+                strcpy(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
+
+                strcat(str, " ");
+                wp = worldman->GetWordParamPtr(wi / 1000000);
+                ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+                strcat(str, " ");
+                wp = worldman->GetWordParamPtr(wi % 1000000 / 1000);
+                ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+                strcat(str, " ");
+                wp = worldman->GetWordParamPtr(wi % 1000);
+                ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+
+                settingKanji[dy]->SetAlpha(alpha);
+                settingKanji[dy]->SetPos(53.0f, dy * 20 + 112);
+                settingKanji[dy]->Disp(str);
+                settingKanjiSend[dy] = 0;
+            }
+
+            y++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRecordMenuDisp__10ccMenuCtrlFv);
+#endif
 #line 22706
 
 // Travel to another root town

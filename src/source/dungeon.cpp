@@ -5265,14 +5265,18 @@ void DUNGEON::SetItemBox()
                 }
 
                 if (edit->gimname[i].flag) {
-                    int num = edit->gimname[i].flag & 0xFF;
-                    int c0 = num - num % 100;
+                    int c0;
+                    int c1;
+                    int type;
+                    int num;
+                    num = edit->gimname[i].flag & 0xFF;
+                    c0 = num - num % 100;
                     c0 = c0 / 100 + '0';
-                    int c1 = num - num % 10;
+                    c1 = num - num % 10;
                     c1 = c1 / 10 + '0';
                     num %= 10;
                     num = ToDigit(num);
-                    int type = edit->gimname[i].flag >> 16;
+                    type = edit->gimname[i].flag >> 16;
                     param.param[1] = ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | num);
                 }
 

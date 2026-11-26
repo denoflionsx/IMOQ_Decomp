@@ -1952,7 +1952,56 @@ static void Func_str9203(ccTscb* tscb)
 }
 
 #line 2538
+#ifdef NON_MATCHING
+static void Func_str7100(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
+    ccRasterNoizeSDM_sc* rn = ectrl->rn;
+    ccScFade_sc* fd = ectrl->fd;
+    ccBufferSampling_sc* bs = ectrl->bs;
+    ccBufferReverce_sc* br = ectrl->br;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    while (!GetParam(tscb, 1)) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam))) {
+            switch (eventExNoteParam % 10) {
+            case 5:
+                bs->Enable(1.015f, 0.0f, 0x50808080);
+                break;
+            case 6:
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                break;
+            case 3:
+                br->flag = 1;
+                break;
+            case 4:
+                br->flag = 0;
+                break;
+            case 1:
+                rn->Enable();
+                break;
+            case 2:
+                rn->flag = 0;
+                break;
+            }
+        }
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str7100__FP6ccTscb);
+#endif
 
 #line 2606
 #line 2606
@@ -3553,7 +3602,185 @@ const ccEventObjTbl D_0035F7A0[6] = {
     { 604, "EXT_t0", 0, &p0580_1 }, { 607, "OBJ_marker01", 0, &p0580_4 }, { 100000, 0, 0, 0 },
 };
 
+#ifdef NON_MATCHING
+static void Func_str0710(ccTscb* tscb)
+{
+    ccStream* ccs;
+    ccStream* ccse;
+    ccEffChunk* smeff;
+    ccEventObj* evobj;
+    ccStrPartGrp* part;
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccScFade_sc* fd;
+    ccBufferSampling_sc* bs;
+    ccBufferReverce_sc* br;
+    ccBufferShade_sc* sd;
+    ccStrMsg* msg;
+    ccStrMsg* msg1;
+    ccLayer* msgLayer;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    ccs = (ccStream*)GetParam(tscb, 0);
+    ccs->defaultLayer[0].view->divZ = 3000.0f;
+    ccse = GetSceneStream("str0710e");
+    smeff = (ccEffChunk*)ccse->GetChunkAdrsF("EFF_x001", 0);
+    evobj = new ccEventObj(ccs, &D_0035F7A0[0]);
+    part = new ccStrPartGrp;
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    fd = ectrl->fd;
+    bs = ectrl->bs;
+    br = ectrl->br;
+    sd = ectrl->sd;
+    msg = new ccStrMsg;
+    msg1 = new ccStrMsg;
+    msgLayer = new ccLayer(1000, sysLayer.view);
+    msg->SetLayer(msgLayer);
+    msg->SetAlpha(0.0f);
+    msg->SetColor(2);
+    msg1->SetLayer(msgLayer);
+    msg1->SetAlpha(0.0f);
+    msg1->SetColor(2);
+    fd->Entry(1, 0x80000000, 0x80000000);
+    while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
+        switch (FrameNow(ccs)) {
+        case 1050:
+            bs->Enable(1.005f, 0.0f, 0x58808080);
+            break;
+        case 1155:
+            bs->flag = 0;
+            bs->execTime = 0;
+            bs->fadeTime = 0;
+        case 465:
+            sd->flag = 0;
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            if (eventExNoteParam >= 602 && eventExNoteParam < 611) {
+                if (evobj->SetObj(eventExNoteParam)) {
+                    switch (evobj->tbl->type) {
+                    case 0:
+                        ccEffPart0580::Create(part, smeff, evobj->GetCoord(), (ccEffPartParam0580*)evobj->GetObjParam());
+                        break;
+                    }
+                }
+            } else {
+                switch (eventExNoteParam) {
+                case 55:
+                    sd->EnableDepth(2, 7, 250.0f, 1.0f, 64);
+                    bs->Enable(1.01f, 0.0f, 0x50808080);
+                    bs->z = 1000.0f;
+                    break;
+                case 56:
+                    sd->flag = 0;
+                    bs->flag = 0;
+                    bs->execTime = 0;
+                    bs->fadeTime = 0;
+                    break;
+                case 65:
+                    bs->Enable(1.005f, 0.0f, 0x40808080);
+                    bs->FadeIn(15);
+                    break;
+                case 800:
+                    fd->Entry(30, 0x80000000, 0);
+                    break;
+                case 999:
+                    fd->Entry(1, 0x80000000, 0x80000000);
+                    break;
+                case 900:
+                    fd->Entry(16, 0x80FFFFFF, 0xFFFFFF);
+                    break;
+                case 901:
+                case 902:
+                case 903:
+                case 904:
+                    fd->Entry(10, 0x80FFFFFF, 0xFFFFFF);
+                    break;
+                case 600:
+                    fd->Entry(20, 0, 0x40000000);
+                    break;
+                case 601:
+                    fd->Entry(20, 0x40000000, 0x80000000);
+                    break;
+                case 700:
+                    msg->SetMes(saveData->parodyFlag == 0 ? (char*)D_0035F6F0 : (char*)D_0035F750);
+                    msg->CenterX(256);
+                    msg->CenterY(175);
+                    msg->FadeIn();
+                    break;
+                case 709:
+                    msg->FadeOut();
+                    break;
+                case 710:
+                    msg1->SetMes(saveData->parodyFlag == 0 ? (char*)D_0035F720 : (char*)D_0035F780);
+                    msg1->CenterX(256);
+                    msg1->CenterY(175);
+                    msg1->FadeIn();
+                    break;
+                case 719:
+                    msg1->FadeOut();
+                    break;
+                default:
+                    switch (eventExNoteParam % 10) {
+                    case 1:
+                        rn->Enable();
+                        break;
+                    case 2:
+                        rn->flag = 0;
+                        break;
+                    case 3:
+                        br->flag = 1;
+                        break;
+                    case 4:
+                        br->flag = 0;
+                        break;
+                    case 5:
+                        bs->Enable(1.02f, 0.0f, 0x40808080);
+                        break;
+                    case 6:
+                        bs->flag = 2;
+                        break;
+                    case 7:
+                        fd->Entry(1, 0xFFFFFF, 0x80FFFFFF);
+                        break;
+                    case 8:
+                        fd->Entry(1, 0x80FFFFFF, 0xFFFFFF);
+                        break;
+                    }
+                    break;
+                }
+            }
+        }
+
+        ccLayer::active = ccs->defaultLayer;
+        part->Ctrl();
+        msg->Fade();
+        msg->Disp();
+        msg1->Fade();
+        msg1->Disp();
+        ectrl->Ctrl();
+
+        tscb->Breath(1);
+    }
+
+    bs->flag = 0;
+    bs->execTime = 0;
+    bs->fadeTime = 0;
+    tscb->Breath(1);
+    delete msg;
+    delete msg1;
+    delete msgLayer;
+    delete part;
+    delete evobj;
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0710__FP6ccTscb);
+#endif
 
 static void Func_str0770(ccTscb* tscb)
 {
