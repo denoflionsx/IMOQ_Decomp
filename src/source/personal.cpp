@@ -10883,7 +10883,6 @@ void ccAI::RecordDamage(int dmg)
 }
 
 // -1 if this body cannot act, 1 if it is alone or most of the party is down or badly hurt
-#ifdef NON_MATCHING
 int ccAI::CheckPartyDanger()
 {
     ccCondition* cd;
@@ -10907,7 +10906,8 @@ int ccAI::CheckPartyDanger()
                     unable++;
                 }
 
-                if (p->HP <= ((ccSpcChar*)p)->ai->maxDamage || p->HP <= p->maxHP / 10) {
+                int hp;
+                if (((ccSpcChar*)p)->ai->maxDamage >= (hp = p->HP) || hp <= p->maxHP / 10) {
                     hurt++;
                 }
             }
@@ -10920,9 +10920,6 @@ int ccAI::CheckPartyDanger()
 
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckPartyDanger__4ccAIFv);
-#endif
 
 // Tries the character's debuff priority list; 0 without debuff skills or items, -1 if none applied
 int ccAI::DebuffByPriority()
