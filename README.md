@@ -21,12 +21,12 @@ load images match the USA release byte for byte.
 
 | Image | Matched source bytes | Total code bytes | Source matched |
 | --- | ---: | ---: | ---: |
-| Main | 934,604 | ~941,788 | ~99.2372% |
+| Main | 935,564 | ~941,792 | ~99.3387% |
 | GCMN | 2,018,444 | ~2,023,356 | ~99.7572% |
 | DEMO | 55,292 | 55,292 | 100% |
 | DESKTOP | 113,624 | 113,624 | 100% |
 | TOPPAGE | 16,896 | 16,896 | 100% |
-| **Total** | **3,138,860** | **~3,150,956** | **~99.6161%** |
+| **Total** | **3,139,820** | **~3,150,960** | **~99.6465%** |
 
 ```sh
 sudo apt install python3 python3-venv ninja-build git clang lld p7zip-full libc6-i386
@@ -36,12 +36,12 @@ The retail ELF is stripped, so the layouts take their unit boundaries and symbol
 from a reference build: Mutation's source compiled with Outbreak's compiler. Every
 reference function and data input was located in the Outbreak images by
 relocation-masked comparison, and the relocations of the matched code give the Outbreak
-addresses of the symbols it references. All code, data, rodata, bss, sdata, sbss, vtables, and constructors compile from C/C++
-source with zero remaining non-dotted assembly segments; only five `INCLUDE_ASM`
-functions remain (`Func_str7100` and `Func_str0710` in `main/source/strdemo`,
+addresses of the symbols it references. C/C++ supplies the data, rodata, bss, sdata,
+sbss, vtables, and constructors. Four functions still use `INCLUDE_ASM`
+(`Func_str0710` in `main/source/strdemo`,
 `DUNGEON::SetItemBox` in `gcmn/source/dungeon`, and `ccMenuCtrl::GtListMenuDisp` and
-`ccMenuCtrl::GtRecordMenuDisp` in `gcmn/source/menu`) due to MWCC 3.0b38 vs.
-unreleased-retail register-allocation differences. Both `tools/verify_shift.py --delta 0x8000`
+`ccMenuCtrl::GtRecordMenuDisp` in `gcmn/source/menu`). Their C++ drafts still
+differ from retail in register allocation. Both `tools/verify_shift.py --delta 0x8000`
 and `tools/verify_shift.py --base 0x108000` pass across all five images.
 
 ```sh

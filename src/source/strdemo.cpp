@@ -1952,7 +1952,6 @@ static void Func_str9203(ccTscb* tscb)
 }
 
 #line 2538
-#ifdef NON_MATCHING
 static void Func_str7100(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
@@ -1966,26 +1965,31 @@ static void Func_str7100(ccTscb* tscb)
 
     while (!GetParam(tscb, 1)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam))) {
-            switch (eventExNoteParam % 10) {
-            case 5:
-                bs->Enable(1.015f, 0.0f, 0x50808080);
-                break;
-            case 6:
-                bs->flag = 0;
-                bs->execTime = 0;
-                bs->fadeTime = 0;
-                break;
-            case 3:
-                br->flag = 1;
-                break;
-            case 4:
-                br->flag = 0;
-                break;
-            case 1:
-                rn->Enable();
-                break;
-            case 2:
-                rn->flag = 0;
+            // FAKEMATCH: the full-note switch gives the event loop its retail register allocation.
+            switch (eventExNoteParam) {
+            default:
+                switch (eventExNoteParam % 10) {
+                case 5:
+                    bs->Enable(1.015f, 0.0f, 0x50808080);
+                    break;
+                case 6:
+                    bs->flag = 0;
+                    bs->execTime = 0;
+                    bs->fadeTime = 0;
+                    break;
+                case 3:
+                    br->flag = 1;
+                    break;
+                case 4:
+                    br->flag = 0;
+                    break;
+                case 1:
+                    rn->Enable();
+                    break;
+                case 2:
+                    rn->flag = 0;
+                    break;
+                }
                 break;
             }
         }
@@ -1999,9 +2003,6 @@ static void Func_str7100(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str7100__FP6ccTscb);
-#endif
 
 #line 2606
 #line 2606
