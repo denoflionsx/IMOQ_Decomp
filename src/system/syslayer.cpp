@@ -143,6 +143,22 @@ inline void LinkTag(sceDmaTag* t, sceDmaTag* next)
     t->next = next;
 }
 
+inline void AddPacketFrontTail(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
+{
+    _sceDmaTag* t = tail;
+    if (c->useGrp->dtag0) {
+        if ((1 << (t->id >> 4)) & 0x39) {
+            t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
+        }
+        t->next = c->useGrp->dtag0;
+        c->useGrp->dtag0 = head;
+    }
+    else {
+        c->useGrp->dtag0 = head;
+        c->useGrp->dtag1 = t;
+    }
+}
+
 inline void AddLayerPacketFront(ccLayer* layer, sceDmaTag* head, sceDmaTag* tail)
 {
     if (layer->packetCtrl.useGrp->dtag0) {
@@ -414,23 +430,18 @@ inline ccView::ccView()
     ClearVector(bboxClipMin);
     ClearVector(bboxClipMax);
     bboxClipMax[0] = bboxClipMax[1] = 4095.0f;
-    bboxClipMin[3] = 32.0f;
-    clipMin[3] = 32.0f;
-    bboxClipMax[3] = 1048576.0f;
-    clipMax[3] = 1048576.0f;
+    clipMin[3] = bboxClipMin[3] = 32.0f;
+    clipMax[3] = bboxClipMax[3] = 1048576.0f;
     divZ = 1000.0f;
-    bboxClipMin[3] = 8.0f;
-    clipMin[3] = 8.0f;
-    bboxClipMax[3] = 1048576.0f;
-    clipMax[3] = 1048576.0f;
+    clipMin[3] = bboxClipMin[3] = 8.0f;
+    clipMax[3] = bboxClipMax[3] = 1048576.0f;
     divZ = 1000.0f;
     frot = 0.0f;
     fcx = 0.0f;
     fcy = 0.0f;
     zmin = 1.0f;
     zmax = 268435456.0f;
-#pragma stale_hascall(0, 0, 1)
-    SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
+    SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
     next = root;
     root = this;
 }
@@ -505,10 +516,19 @@ inline short FBuffAdrs(ccSystem* sys, int n)
 }
 
 #line 516
-INCLUDE_ASM("asm/main/nonmatchings/system/system", iFuncBuffSampling0__FP9bsPacket0);
+static void iFuncBuffSampling0(bsPacket0* pk0)
+{
+    int page = *(slong*)&pk0->bs0.texflush + 1;
+    *(ulong*)&pk0->bs0.tex0 = (slong)FBuffAdrs(ccSys, page) | 0x264020000UL;
+}
 
 #line 519
-INCLUDE_ASM("asm/main/nonmatchings/system/system", iFuncBuffSampling1__FP9bsPacket1);
+static void iFuncBuffSampling1(bsPacket1* pk1)
+{
+    ulong tbp = FBuffAdrs(ccSys, *(slong*)&pk1->bs1.texflush + 1);
+    *(ulong*)&pk1->bs1.tex0 = tbp | 0x264020000UL;
+    *(ulong*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
+}
 
 static inline void SetDmaCallback(ccDmaFuncTag* tag, void (*callback)(void*), void* data)
 {
@@ -521,7 +541,6 @@ static inline void SetDmaCallback(ccDmaFuncTag* tag, void (*callback)(void*), vo
 
 #line 530
 INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacket__16ccBufferSamplingFP7ccLayer);
-#line 796
 
 ccDLSortNode* ccDLSort::buffTop;
 ccDLSortNode* ccDLSort::buffNow;
@@ -586,7 +605,42 @@ ccLayer* ccLayer::active;
 ccLayer sysLayer;
 
 #line 1277
-INCLUDE_ASM("asm/main/nonmatchings/system/system", Init__7ccLayerFsP6ccView);
+void ccLayer::Init(short pri, ccView* view)
+{
+
+    if (view) {
+        this->view = view;
+        viewFlag = 0;
+    } else {
+        this->view = new ccView;
+        viewFlag = 1;
+    }
+
+    priority = pri;
+    flipFlag = 0;
+
+
+
+
+    Add();
+
+
+
+
+
+
+
+
+
+    page = 1;
+
+
+    Refresh();
+
+
+
+
+}
 
 ccLayer::~ccLayer()
 {
@@ -758,4 +812,104 @@ static inline ulong Tex0Of(ccTexChunk* tc)
 }
 
 #line 1822
-INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacketDrawBuffTrans__7ccLayerFP10ccTexChunk);
+void ccLayer::MakePacketDrawBuffTrans(ccTexChunk* texChunk)
+{
+    BuffTransPacket* pk;
+    sceGsTex0 tex0; int wpos[4];
+    pk = (BuffTransPacket*)GetWorkSub(sizeof(BuffTransPacket), packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
+    if (pk) {
+
+        InitDmaTag(&pk->d0.nextTag, 0x20, 0x10);
+
+        AddPacketFront(&packetCtrl, &pk->d0.nextTag, &pk->d0.nextTag);
+
+
+        SetDmaCallback(&pk->df, reinterpret_cast<void (*)(void*)>(iFuncDrawBuffTrans), pk);
+
+        AddPacketFrontTail(&packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
+
+
+        pk->d0.nextTag.p[0] = 0;
+        pk->d0.nextTag.p[1] = 0;
+
+
+        pk->d0.vif0Tag[0] = 0;
+        pk->d0.vif0Tag[1] = 0;
+        pk->d0.vif0Tag[2] = 0x13000000;
+        pk->d0.vif0Tag[3] = 0x5100000F;
+
+
+        ((ulong*)&pk->d0.vif0.gif0Tag)[1] = 0xEEEEEEEEEEEEEEEEUL;
+        *(ulong*)&pk->d0.vif0.gif0Tag = 0xE18B400000008001UL;
+
+
+
+
+
+
+
+
+
+        *(ulong*)&tex0 = Tex0Of(texChunk);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        *(ulong*)&pk->d0.vif0.gif0.frame = (slong)((int)tex0.TBP0 / 32) | ((ulong)tex0.TBW << 16) | ((ulong)tex0.PSM << 24);
+        pk->d0.vif0.gif0.framea = 0x4D;
+        *(ulong*)&pk->d0.vif0.gif0.scissor = ((slong)(texChunk->w - 1) << 16) | ((slong)(texChunk->h - 1) << 48);
+        pk->d0.vif0.gif0.scissora = 0x41;
+        *(ulong*)&pk->d0.vif0.gif0.xyoffset = 0;
+        pk->d0.vif0.gif0.xyoffseta = 0x19;
+
+
+
+
+
+
+        *(ulong*)&pk->d0.vif0.gif0.test = 0x30000;
+        pk->d0.vif0.gif0.testa = 0x48;
+        *(ulong*)&pk->d0.vif0.gif0.zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
+        pk->d0.vif0.gif0.zbufa = 0x4F;
+
+
+        *(ulong*)&pk->d0.vif0.gif0.tex0 = (slong)FBuffAdrs(ccSys, 0) | 0x20000 | ((slong)ccSys->fbuffType << 20) | (0x64000000 | ((slong)2 << 32));
+        pk->d0.vif0.gif0.tex0a = 0x7;
+        *(ulong*)&pk->d0.vif0.gif0.tex1 = 0;
+        pk->d0.vif0.gif0.tex1a = 0x15;
+        *(ulong*)&pk->d0.vif0.gif0.clamp = 5;
+        pk->d0.vif0.gif0.clampa = 0x9;
+        *(ulong*)&pk->d0.vif0.gif0.texflush = 0;
+        pk->d0.vif0.gif0.texflusha = 0x3F;
+
+
+        view->GetWindowPos(wpos);
+        *(ulong*)&pk->d0.vif0.gif0.rgbaq = 0x3F80000080808080UL;
+        pk->d0.vif0.gif0.rgbaqa = 0x1;
+        *(ulong*)&pk->d0.vif0.gif0.uv0 = (slong)wpos[0] | ((slong)wpos[1] << 16);
+        pk->d0.vif0.gif0.uv0a = 0x3;
+        *(ulong*)&pk->d0.vif0.gif0.xyz0 = 0;
+        pk->d0.vif0.gif0.xyz0a = 0xD;
+        *(ulong*)&pk->d0.vif0.gif0.uv1 = (slong)wpos[2] | ((slong)wpos[3] << 16);
+        pk->d0.vif0.gif0.uv1a = 0x3;
+        *(ulong*)&pk->d0.vif0.gif0.xyz1 = (slong)(texChunk->w << 4) | ((slong)(texChunk->h << 4) << 16);
+        pk->d0.vif0.gif0.xyz1a = 0x5;
+    }
+
+
+
+
+}

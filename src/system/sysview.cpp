@@ -64,7 +64,47 @@ inline ulong ccScissor(ulong x0, ulong x1, ulong y0, ulong y1)
 }
 
 #line 221
-INCLUDE_ASM("asm/main/nonmatchings/system/system", SetFrame__6ccViewFffffffff);
+void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, float ax, float ay)
+{
+
+
+    this->cx = cx;
+    this->cy = cy;
+    this->x = x;
+    this->y = y;
+    this->w = w;
+    this->h = h;
+
+
+    x *= (float)ccSys->screenW / SCREEN_W;
+    w *= (float)ccSys->screenW / SCREEN_W;
+    cx *= (float)ccSys->screenW / SCREEN_W;
+    y *= (float)ccSys->screenH / SCREEN_H;
+    h *= (float)ccSys->screenH / SCREEN_H;
+    cy *= (float)ccSys->screenH / SCREEN_H;
+
+
+
+
+
+
+    *(ulong*)&scissor = ccScissor((ulong)(0.5f + x), (ulong)(0.5f + x + w) - 1, (ulong)(0.5f + y), (ulong)(0.5f + y + h) - 1);
+
+
+    x += 2048.0f - ccSys->screenW / 2;
+    y += 2048.0f - ccSys->screenH / 2;
+    scx = x + cx;
+    scy = y + cy;
+
+
+    bboxClipMin[0] = (unsigned int)(0.5f + x);
+    bboxClipMin[1] = (unsigned int)(0.5f + y);
+    bboxClipMax[0] = (unsigned int)(0.5f + (x + w));
+    bboxClipMax[1] = (unsigned int)(0.5f + (y + h));
+
+
+    SetAspect(ax, ay);
+}
 
 inline void SetLayerScreen(ccView* v)
 {
