@@ -20732,7 +20732,7 @@ static int ccGetRegistItemStart(int type);
 static int ccCheckRegistItem(int type, int id);
 static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, int* max);
 
-static short D_00680E80[4][2] = { { 6, 0 }, { 4, 0 }, { 3, 0 }, { 2, 0 } };
+static int D_00680E80[4] = { 6, 4, 3, 2 };
 static int D_00680E90[4][6] = {
     { 0, 1, 2, 3, 4, 5 },
     { 6, 7, 8, 9, -1, -1 },
@@ -20742,7 +20742,368 @@ static int D_00680E90[4][6] = {
 
 // The item registry. Opening it flags everything the player holds, reports the new
 // entries, and completing it once gives a wallpaper, a BGM and seven movies
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RegistMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::RegistMenu()
+{
+    ccMenuList* ml;
+    int i;
+    int x;
+    ccEquipment* eq;
+    int id;
+    int type;
+    char str[2][80];
+    ccMsgData m;
+    char num[8];
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        ml->disp = 4;
+        menuStatus = 3;
+        bgStatus = 1;
+        ml->select = 0;
+        ml->index = 0;
+        itemNum = 0;
+        trapNum = 0;
+        temp[0] = 0;
+        temp[1] = 0;
+        ccUpdateRegistItem(0, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(1, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(2, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(3, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(4, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(5, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(6, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(7, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(8, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(9, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(11, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(14, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(-2, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(-3, &itemNum, &trapNum, &temp[0], &temp[1]);
+        ccUpdateRegistItem(-4, &itemNum, &trapNum, &temp[0], &temp[1]);
+
+        // Kite's equipment counts as held
+        eq = &saveData->GetSpcParam(0)->equipment;
+        type = 0;
+        id = eq->weapon;
+        if (!ccCheckRegistItem(type, id) && !saveDataEx->CheckFlag(type, id)) {
+            itemNum++;
+            temp[0]++;
+            saveDataEx->SetFlag(type, id);
+        }
+
+        type = 6;
+        id = eq->head;
+        if (!ccCheckRegistItem(type, id) && !saveDataEx->CheckFlag(type, id)) {
+            itemNum++;
+            temp[0]++;
+            saveDataEx->SetFlag(type, id);
+        }
+
+        type = 7;
+        id = eq->body;
+        if (!ccCheckRegistItem(type, id) && !saveDataEx->CheckFlag(type, id)) {
+            itemNum++;
+            temp[0]++;
+            saveDataEx->SetFlag(type, id);
+        }
+
+        type = 8;
+        id = eq->arm;
+        if (!ccCheckRegistItem(type, id) && !saveDataEx->CheckFlag(type, id)) {
+            itemNum++;
+            temp[0]++;
+            saveDataEx->SetFlag(type, id);
+        }
+
+        type = 9;
+        id = eq->leg;
+        if (!ccCheckRegistItem(type, id) && !saveDataEx->CheckFlag(type, id)) {
+            itemNum++;
+            temp[0]++;
+            saveDataEx->SetFlag(type, id);
+        }
+
+        if (!itemNum && !trapNum) {
+            if (temp[0] >= temp[1]) {
+                proccess = 40;
+                break;
+            }
+
+            OpenInfo2(ccKanjiStrSeparate(registMenuHelp[0], 0), ccKanjiStrSeparate(registMenuHelp[0], 1));
+            proccess++;
+            break;
+        }
+
+        proccess += 3;
+        break;
+    case 1:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 2:
+        if (waitCount++ > 6) {
+            proccess = 40;
+        }
+        break;
+    case 3:
+        if (itemNum) {
+            dec2sjis(itemNum, num, 2, 0);
+            strcpy(str[0], num);
+            strcat(str[0], ccKanjiStrSeparate(registMenuHelp[1], 0));
+            OpenInfo2(str[0], ccKanjiStrSeparate(registMenuHelp[1], 1));
+            proccess++;
+            break;
+        }
+
+        proccess += 3;
+        break;
+    case 4:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 5:
+        if (waitCount++ > 6) {
+            proccess++;
+        }
+        break;
+    case 6:
+        if (trapNum) {
+            dec2sjis(trapNum, num, 2, 0);
+            strcpy(str[0], num);
+            strcat(str[0], ccKanjiStrSeparate(registMenuHelp[2], 0));
+            OpenInfo2(str[0], ccKanjiStrSeparate(registMenuHelp[2], 1));
+            proccess++;
+            break;
+        }
+
+        proccess = 10;
+        break;
+    case 7:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 8:
+        if (waitCount++ > 6) {
+            proccess = 10;
+        }
+        break;
+    case 10:
+        if (temp[0] < temp[1]) {
+            proccess = 40;
+            break;
+        }
+
+        ccChangeCmndTarget(cmndTargetPrev);
+        bgStatus = 3;
+        ccWakeAllThread();
+        Disp();
+        ccBreathThread(1);
+        StillOff();
+        waitCount = 0;
+        proccess++;
+        break;
+    case 11:
+        if (waitCount++ > 6) {
+            OpenTalk(registCompleteMsg, CharBaseName(cmndTarget));
+            proccess++;
+        }
+        break;
+    case 12:
+        if (ccMsg->Check(1)) {
+            ccMsg->Close();
+            ccChangeCmndTarget(0);
+            bgStatus = 1;
+            ccSleepAllThread();
+            StillOn();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 13:
+        if (waitCount++ > 6) {
+            strcpy(str[0], bookWallPaperAdd);
+            dec2sjis(56, num, 3, 0);
+            strcat(str[0], num);
+            OpenInfo2(str[0], bookItemAddMsg);
+            ccSeOn(74);
+            SetWallFlag(saveData, 55);
+            proccess++;
+        }
+        break;
+    case 14:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 15:
+        if (waitCount++ > 6) {
+            strcpy(str[0], bookBgmAdd);
+            dec2sjis(51, num, 3, 0);
+            strcat(str[0], num);
+            ChangeInfo2(str[0], bookItemAddMsg);
+            ccSeOn(74);
+            SetBgmFlag(saveData, 51);
+            proccess++;
+        }
+        break;
+    case 16:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            temp[2] = 0;
+            proccess++;
+        }
+        break;
+    case 17:
+        if (waitCount++ > 6) {
+            strcpy(str[0], bookMovieAdd);
+            dec2sjis(temp[2] + 90, num, 3, 0);
+            strcat(str[0], num);
+            ChangeInfo2(str[0], bookItemAddMsg);
+            ccSeOn(74);
+            SetStrFlag(saveData, temp[2] + 89);
+            proccess++;
+        }
+        break;
+    case 18:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            if (temp[2] >= 6) {
+                saveData->eventStatus[52] = 0;
+                bgStatus = 3;
+                ccWakeAllThread();
+                Disp();
+                ccBreathThread(1);
+                StillOff();
+                waitCount = 0;
+                proccess++;
+                break;
+            }
+
+            waitCount = 0;
+            temp[2]++;
+            proccess--;
+        }
+        break;
+    case 19:
+        if (waitCount++ > 90) {
+            mapStatus = 1;
+            CloseMenu();
+        }
+        break;
+    case 40:
+        ml->disp = 7;
+        menuStatus = 1;
+        ml->x = 9;
+        ml->my = 4;
+        ml->y = 4;
+        ml->select = ml->index;
+        SetKanji(menuKanji, registMenuTag);
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        proccess++;
+        break;
+    case 41:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+
+        if (i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            ccChangeCmndTarget(cmndTargetPrev);
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            bgStatus = 3;
+            BackMenu();
+            break;
+        }
+
+        if (i == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            waitCount = 0;
+            proccess++;
+            break;
+        }
+
+        strcpy(str[0], ccKanjiStrSeparate(registMenuHelp[3], 0));
+        dec2sjis(temp[0], num, 3, 0);
+        strcat(str[0], num);
+        dec2sjis(temp[1] - temp[0], num, 3, 0);
+        strcpy(str[1], num);
+        strcat(str[1], ccKanjiStrSeparate(registMenuHelp[3], 1));
+        m.emode = 0x100;
+        m.str[0] = 0;
+        m.str[1] = str[0];
+        m.str[2] = str[1];
+        m.str[3] = ccKanjiStrSeparate(registMenuHelp[3], 2);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 42:
+        if (waitCount++ > 6) {
+            ml->index = ml->select;
+            ml->select = 0;
+            proccess = 50;
+        }
+        break;
+    case 50:
+        exceptionDisp = 1;
+        ml->disp = 4;
+        menuStatus = 1;
+        ml->pageNum = D_00680E80[ml->index];
+        ml->page = 0;
+        ml->x = 15;
+        ml->y = 8;
+        ml->my = ccGetRegistItemStart(D_00680E90[ml->index][ml->page]);
+        ml->select = 0;
+        ml->dy = 0;
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        proccess++;
+        break;
+    case 51:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+        }
+
+        x = ml->select - ml->dy;
+        ml->my = ccGetRegistItemStart(D_00680E90[ml->index][ml->page]);
+        if (ml->dy > ml->my - ml->y) {
+            ml->dy = ml->my - ml->y;
+            ml->select = ml->dy + x;
+        }
+
+        i = CancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuStatus = 3;
+            proccess++;
+        }
+        break;
+    case 52:
+        if (!menuStatus) {
+            exceptionDisp = 0;
+            proccess = 40;
+        }
+        break;
+    }
+}
 
 // Mutation: one page of a registry list; ids the player never had stay dark
 void ccMenuCtrl::RegistMenuDisp()
