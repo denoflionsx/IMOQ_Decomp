@@ -21,12 +21,12 @@ load images match the USA release byte for byte.
 
 | Image | Matched source bytes | Total code bytes | Source matched |
 | --- | ---: | ---: | ---: |
-| Main | 897,456 | ~941,800 | ~95.2916% |
+| Main | 908,592 | ~941,800 | ~96.4740% |
 | GCMN | 1,883,916 | ~2,023,364 | ~93.1081% |
 | DEMO | 55,292 | 55,292 | 100% |
 | DESKTOP | 104,824 | ~113,624 | ~92.2552% |
 | TOPPAGE | 16,896 | 16,896 | 100% |
-| **Total** | **2,958,384** | **~3,150,976** | **~93.8879%** |
+| **Total** | **2,969,520** | **~3,150,976** | **~94.2413%** |
 
 ```sh
 sudo apt install python3 python3-venv ninja-build git clang lld p7zip-full libc6-i386
