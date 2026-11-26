@@ -417,10 +417,7 @@ void ccBoss08_b::Main()
 
 // Runs the roots; quake timers shake the camera
 inline void ccBoss08_b::Slave()
-{
-    int i;
-    ccBoss08Root* roots;
-    sceVu0FVECTOR v;
+{ ccBoss08Root* roots; int i; sceVu0FVECTOR v;
     roots = m_rootTbl;
     for (i = 0; i < 5; i++) {
         roots->Main();
@@ -458,7 +455,11 @@ void ccBoss08_b::Affect()
     case 3:
         // The barrier absorbs the damage it shows as zero
         if (m_bBarriar) {
-            ccEntryFlyFontNew(2, (signed short)((p0 != -1) ? 0 : p0), pos, this, 1.0f, 1.0f);
+            signed short dmg = p0;
+            if (dmg != -1) {
+                dmg = 0;
+            }
+            ccEntryFlyFontNew(2, dmg, pos, this, 1.0f, 1.0f);
         }
         else {
             ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
@@ -714,7 +715,7 @@ void ccBoss08_b::PreDrawAnm()
     unsigned char banm;
     banm = actNum == 4 && actProccess != 0;
 
-    if (!banm) {
+    if (!(banm & 0xFF))
         anmStatus = anm->AnimateForward();
     }
     anm->SetMatrix_PosRotZYX(pos, dirc);
@@ -1944,7 +1945,7 @@ int ccBoss08_b::_DrawElement()
     sceVu0CopyVector(tpos, targetPos);
     ccTransPosW2P(tposP, tpos);
 
-    ccDrawEnv::active->shadowPacket = worldman->shadow;
+    ccDrawEnv::active->SetShadowPacket(worldman->shadow);
     ccDrawEnv::active->shadowLength = 3.0f * base->height;
     ccDrawEnv::active->shadowAlpha = 0;
 
