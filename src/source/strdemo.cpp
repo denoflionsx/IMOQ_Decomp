@@ -876,7 +876,7 @@ public:
     {
         ClearVector(pos);
         ClearVector(spd);
-        *(u_long128*)acl = 0;
+        ZeroVector(acl);
         patNow = 0;
         patNum = 0;
         xscale = 1.0f;
@@ -1720,7 +1720,45 @@ static void Func_str8800(ccTscb* tscb)
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9001sub__FUiP15ccStrEffectCtrlP8ccStream);
+static void Func_str9001sub(unsigned int eventExNoteParam, ccStrEffectCtrl* ectrl, ccStream* ccs)
+{ unsigned int tim;
+    switch (eventExNoteParam) {
+    default:
+        switch (eventExNoteParam % 10) {
+        case 0: break; case 1:
+            ectrl->rn->Enable();
+            break;
+        case 2:
+            ectrl->rn->SetFlag(0);
+            break;
+        case 3:
+            ectrl->br->SetFlag(1);
+            break;
+        case 4:
+            ectrl->br->SetFlag(0);
+            break;
+        case 5:
+            ectrl->bs->Enable(1.0f, 0.0f, 0x48808080);
+            ectrl->bs->FadeIn(60);
+            break;
+        case 6:
+            ectrl->bs->SetFlag(2);
+            break;
+        case 7:
+            ectrl->fd->Entry(1, 0xFFFFFF, 0x80FFFFFF);
+            break;
+        case 8:
+            ectrl->fd->Entry(1, 0x80FFFFFF, 0xFFFFFF);
+            break;
+        }
+        break;
+    case 999:
+        tim = FrameEnd(ccs) - FrameNow(ccs);
+        ectrl->fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
+        break;
+    }
+
+}
 void Func_str9001sub(unsigned int eventExNoteParam, ccStrEffectCtrl* ectrl, ccStream* ccs);
 
 static void Func_str9001(ccTscb* tscb)
@@ -2387,7 +2425,50 @@ int ccEffPart0580::Ctrl()
 }
 
 #line 3345
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Create__13ccEffPart0580FP12ccStrPartGrpP10ccEffChunkP7ccCoordP18ccEffPartParam0580);
+void ccEffPart0580::Create(ccStrPartGrp* grp, ccEffChunk* chunk, ccCoord* coord, ccEffPartParam0580* param)
+{ class S { public: sceVu0FMATRIX m0; sceVu0FVECTOR v0; }; S* s; int num; int i; ccEffPart0580* pt; float opa;
+    if (coord && param) {
+
+
+
+
+        s = (S*)ccSpadAlloc(sizeof(S));
+
+
+        num = param->birthNum + StrRand(param->birthNum2);
+        for (i = 0; i < num; i++) {
+
+            pt = new ccEffPart0580;
+            pt->next = grp->root.next; pt->back = &grp->root; grp->root.next->back = pt; grp->root.next = pt;
+
+            coord->UpdateLWMatrix();
+
+            ZeroVector(s->v0);
+            sceVu0UnitMatrix(s->m0);
+            opa = (3.1415927f * ((StrRandF(param->offsetPosA)) - 180.0f)) / 180.0f;
+            sceVu0RotMatrixZ(s->m0, s->m0, opa);
+            s->v0[0] = StrRandF(param->offsetPosR);
+            sceVu0ApplyMatrix(s->v0, s->m0, s->v0);
+            sceVu0AddVector(s->v0, s->v0, coord->lwMatrix[3]);
+            s->v0[2] += param->offsetPosZ + StrRandF(param->offsetPosZ2);
+
+            pt->eff.Init(chunk, 1);
+            sceVu0CopyVector(pt->pos, s->v0);
+            sceVu0CopyVector(pt->spd, param->spd);
+            sceVu0CopyVector(pt->acl, param->acl);
+            pt->xscale = param->xscale;
+            pt->yscale = param->yscale;
+            pt->xscaleSpd = param->xscaleSpd;
+            pt->yscaleSpd = param->yscaleSpd;
+            pt->tr = param->tr;
+            pt->trSpd = param->trSpd;
+            pt->patNow = rand() % 4;
+            pt->patNum = chunk->patNum;
+            pt->eff.color = param->color;
+        }
+        ccSys->spadAdrs = (upointer)s;
+    }
+}
 #line 3380
 
 static ccEffPartParam0580 p0580 = {
