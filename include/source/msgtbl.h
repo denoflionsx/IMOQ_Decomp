@@ -18,12 +18,12 @@ extern ccEvMsgData* spcMsgPresent10[];
 extern ccEvMsgData* spcMsgPresent11[];
 extern ccEvMsgData pgEvoMsg[];
 extern ccEvMsgData kiteSelfTalk[];
-// Mutation: a grunty once three adults are raised and mail 324 has arrived
+// A grunty once three adults are raised and mail 324 has arrived
 extern ccEvMsgData pgAdultTalkMsg[];
-// Mutation: the Flag Race desk
+// The Flag Race desk
 extern ccEvMsgData raceEntryMsg[];
 extern ccEvMsgData* raceResultMsgTbl[];
-// Mutation: completing the item registry
+// Completing the item registry
 extern ccEvMsgData registCompleteMsg[];
 
 #endif

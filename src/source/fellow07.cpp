@@ -1,9 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow07.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 766 after 85
-#pragma name_counter 798 after 115
-#line 2
 #include "source/fellow.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
@@ -23,25 +18,19 @@ static char* fellowAnimTbl[22] = {
 
 void ccThFellow07Delete(void*);
 
-#line 62
 void ccThFellow07(void* data)
 {
     ccTscb* tsm;
     int cmd;
 
-
-    tsm = (ccTscb*)data; cmd = tsm->param[0];
+    tsm = (ccTscb*)data;
+    cmd = tsm->param[0];
     tsm->name = "SPC_07";
     SetDeleteFunc(tsm, ccThFellow07Delete, 0);
 
-
-
-
     fw->tptr = tsm;
     for (;;) {
-
         tsm->Breath(1);
-
 
         if (fw->exitFlag) {
             break;
@@ -49,17 +38,13 @@ void ccThFellow07(void* data)
         fw->Main();
     }
 
-
     expulsionSpc(fw->SpcListNum);
-
 
     ccDeleteThread(tsm);
 }
 
-#line 98
 ccSpcChar* ccFellow07Start(int listNum, int cmd)
 {
-
     ccTscb* fTscb;
 
     fw = new ccFellow07(listNum);
@@ -69,37 +54,31 @@ ccSpcChar* ccFellow07Start(int listNum, int cmd)
     return fw;
 }
 
-#line 114
 void ccThFellow07Delete(void*)
 {
     int num;
     int del;
     int pf;
     int recall;
+
     num = fw->SpcListNum;
-    del = fw->exitFlag; // FAKEMATCH: retail loads the 0xE1 flag byte before partyFlag; which flag is unknown
+    del = fw->exitFlag; // FAKEMATCH: forces byte 0xE1 load before partyFlag
     pf = fw->partyFlag;
     recall = fw->recallFlag;
 
     delete fw;
     fw = 0;
 
-
-    if ((del = pf) != 1 && !recall) ccSpcManager.DelSpc(num);
+    if ((del = pf) != 1 && !recall) {
+        ccSpcManager.DelSpc(num);
+    }
 }
 
-#line 134
 ccFellow07::ccFellow07(int listNum)
 {
-
-
-
     SetBaseParam(ccGetCharParam(7));
-
 
     SpcListNum = listNum;
 
-
     Initialize((char**)fellowAnimTbl);
-
 }

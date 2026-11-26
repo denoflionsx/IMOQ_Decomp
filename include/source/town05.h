@@ -10,7 +10,7 @@ class ccEff;
 
 class ROOTTOWN05 : public ROOTTOWN {
 public:
-    // Mutation: flickering effects at the town's omni light points
+    // Flickering effects at the town's omni light points
     /* 0x1B4 */ ccEff* omniEff[19];
     /* 0x200 */ sceVu0FVECTOR omniPos[19];
     /* 0x330 */ int omniFrame[19];

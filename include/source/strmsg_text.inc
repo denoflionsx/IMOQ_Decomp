@@ -459,7 +459,7 @@ ccEvMsgData strMsg8807[4] = {
     { 0, "\x83N\x83\x8A\x83\x80", "\x82\xA8\x91O\x82\xCD\x93\xAE\x82\xAD\x82\xC8\x82\xC1\x81I\0\0\0" },
 };
 
-// Unused; retail's link dropped them
+// Unused
 ccEvMsgData strMsg1200[3];
 ccEvMsgData strMsg1430a[3];
 ccEvMsgData strMsg1200p[3];

@@ -29,10 +29,10 @@ public:
     /* 0x2B6 */ short changeRouteCnt;
     /* 0x2B8 */ short chatCnt;
     /* 0x2BA */ short shopNum;
-    // Mutation: storyMode's fade phase
-    /* 0x2BC */ short unk2BC;
-    // Mutation: event status the NPC was placed by
-    /* 0x2BE */ short unk2BE;
+    // storyMode's fade phase
+    /* 0x2BC */ short storyFadePhase;
+    // Event status the NPC was placed by
+    /* 0x2BE */ short eventStatus;
     /* 0x2C0 */ float dist;
     /* 0x2C4 */ float walkSpd;
     /* 0x2C8 */ char markPos[4];
@@ -42,10 +42,10 @@ public:
     /* 0x2D0 */ char** anmTbl;
     /* 0x2D4 */ unsigned char thinkType;
     /* 0x2D5 */ unsigned char changeRouteFlag;
-    // Mutation: placed by ccSetEventRtownPC
-    /* 0x2D6 */ unsigned char unk2D6;
-    // Mutation: leaves while the PG music plays
-    /* 0x2D7 */ unsigned char unk2D7;
+    // Placed by ccSetEventRtownPC
+    /* 0x2D6 */ unsigned char eventNpcFlag;
+    // Leaves while the PG music plays
+    /* 0x2D7 */ unsigned char pgBgmLeaveFlag;
     /* 0x2D8 */ ccObj* objHandL;
     /* 0x2DC */ ccObj* objHandR;
     /* 0x2E0 */ ccModel* weaponL;
@@ -65,7 +65,7 @@ public:
 
 void ccAddRtpcWeapon(int id);
 ccChar* ccSetRtownPC(int npcId, int marker);
-// Mutation: enters an event NPC at the position its event status selects
+// Enters an event NPC at the position its event status selects
 ccChar* ccSetEventRtownPC(int npcId);
 
 #endif

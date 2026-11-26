@@ -35,7 +35,7 @@ public:
 }; /* size 0x18 */
 typedef char check_size_GROWTH_PARAM[sizeof(GROWTH_PARAM) == 0x18 ? 1 : -1];
 
-// Mutation: a best time of a Grunty race course
+// A best time of a Grunty race course
 class ccGusoRaceRank {
 public:
     /* 0x0 */ signed short time; // Frames at 30 Hz. Zero selects the course default.
@@ -225,13 +225,13 @@ public:
         return partyMemberFlag & (1 << n);
     }
 
-    // Mutation: out of line; ids from 18 index a second table
+    // Out of line; ids from 18 index a second table
     ccItemList* GetItemList(int n);
 
-    // Mutation: out of line; ids from 18 index a second table
+    // Out of line; ids from 18 index a second table
     short* GetSkillList(int n);
 
-    // Mutation: out of line; ids from 18 index a second table
+    // Out of line; ids from 18 index a second table
     ccSpcParam* GetSpcParam(int n);
 
     int GetDrainEvolution()
@@ -274,7 +274,7 @@ public:
         return impItemList;
     }
 
-    // Mutation: out of line; ids from 18 index a second table
+    // Out of line; ids from 18 index a second table
     ccItemList* GetSpcTradeList(int n);
 
     int GetCircleCount()
@@ -307,13 +307,13 @@ public:
         return mapMode[n];
     }
 
-    // Mutation: out of line; ids from 18 index a second table
+    // Out of line; ids from 18 index a second table
     int GetTalkNum(int id);
 
-    // Mutation: out of line; ids from 18 index a second table
+    // Out of line; ids from 18 index a second table
     int GetPartyTime(int id);
 
-    // Mutation: evmng's party-time update moved here; ids from 18 index a second table
+    // Evmng's party-time update moved here; ids from 18 index a second table
     void UpdatePartyTime(int id);
 
     int GetTactics()
@@ -326,12 +326,12 @@ public:
         return webnewsList[id];
     }
 
-    // Mutation: out of line, by character id; GetNpcTradeIndex picks the row, rows from 48 in a second table
+    // Out of line, by character id; GetNpcTradeIndex picks the row, rows from 48 in a second table
     ccItemList* GetNpcTradeList(int id);
 
     int GetNpcTradeIndex(int id);
 
-    // Mutation: presents by character id; ids from 18 index a second table
+    // Presents by character id; ids from 18 index a second table
     int GetSpcPresent(int id);
 
     int GetInuCount(int n)
@@ -349,7 +349,7 @@ public:
         return pucciFoodCount[n];
     }
 
-    // Mutation: party members 18 to 20 and six new NPCs live in ccSaveDataEx
+    // Party members 18 to 20 and six new NPCs live in ccSaveDataEx
     void SetTradeCount(int charType, int id, int n);
     int SetGusoRaceRecord(int course, short time, short no);
     void SetTalkNum(int id, int n);
@@ -366,7 +366,7 @@ inline void SetWordFlag(ccSaveData* data, int id)
 
 extern ccSaveData* saveData;
 
-// Mutation: what ccSaveData holds for party members 0 to 17, for members 18 to 20
+// What ccSaveData holds for party members 0 to 17, for members 18 to 20
 class ccSaveDataEx {
 public:
     /* 0x000 */ ccItemList itemList[3][40];

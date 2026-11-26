@@ -157,7 +157,7 @@ public:
     /* 0x424 */ GIMPOS* gimPos;
     /* 0x428 */ int directNum;
     /* 0x42C */ int mapHideFlag;
-    // Mutation: up to 15 floors; the per-floor tables are allocated for maxFloor floors
+    // Up to 15 floors; the per-floor tables are allocated for maxFloor floors
     /* 0x430 */ int maxFloor;
     /* 0x434 */ MAP_INFO (*realmap)[80][80];
     /* 0x438 */ ccAnm* room[15][15];

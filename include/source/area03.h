@@ -20,7 +20,7 @@ public:
 }; /* size 0x1cc */
 typedef char check_size_EVENTAREA03[sizeof(EVENTAREA03) == 0x1cc ? 1 : -1];
 
-// Mutation: event room 0x7E. It loads no scenery; drawing only sets the menu panel status.
+// Event room 0x7E. It loads no scenery; drawing only sets the menu panel status.
 class EVENTAREA03B : public EVENTAREA {
 public:
     EVENTAREA03B();

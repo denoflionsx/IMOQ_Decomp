@@ -80,7 +80,7 @@ public:
     /* 0x514C */ int curY;
     /* 0x5150 */ int selMax;
     /* 0x5154 */ int cancelFlag;
-    // Mutation: set while book 8 shows its first reward message
+    // Set while book 8 shows its first reward message
     /* 0x5158 */ int rewardMsgFlag;
     /* 0x515C */ int exit;
 

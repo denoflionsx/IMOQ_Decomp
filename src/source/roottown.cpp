@@ -30,7 +30,9 @@ ROOTTOWN::~ROOTTOWN()
     delete lgtAnm;
 
     delete bg;
-    for (i = 0; i < 3; i++) { delete cbg[i]; }
+    for (i = 0; i < 3; i++) {
+        delete cbg[i];
+    }
 
     delete worldman->mapLayer;
 
@@ -38,16 +40,17 @@ ROOTTOWN::~ROOTTOWN()
     delete map[1];
     delete map[2];
     delete map[3];
-
 }
 
 void ROOTTOWN::SetCenter(float x, float y)
 {
-    cx = x; cy = y;
+    cx = x;
+    cy = y;
 }
 void ROOTTOWN::AddCenter(float x, float y)
 {
-    cx += x; cy += y;
+    cx += x;
+    cy += y;
 }
 float ROOTTOWN::GetHeight(float, float)
 {

@@ -76,13 +76,13 @@ extern ccEvMsgData kusoWoodMsg[];
 extern ccEvMsgData chibiMsg[];
 extern ccEvMsgData chibiMsgB[];
 
-// Mutation: town message tables of the later story characters and of a new merchant
-extern ccEvMsgData* D_00669580[];
-extern ccEvMsgData* D_00669700[];
-extern ccEvMsgData* D_00669880[];
-extern ccEvMsgData* D_006699E0[];
-extern ccEvMsgData* D_00669B30[];
-extern ccEvMsgData* D_00669C80[];
-extern ccEvMsgData* D_00669D70[sMerchantServerCount];
+// Town message tables of the later story characters and of a new merchant
+extern ccEvMsgData* bearMsg[];
+extern ccEvMsgData* mimiruMsg[];
+extern ccEvMsgData* crimMsg[];
+extern ccEvMsgData* a20Msg[];
+extern ccEvMsgData* kazMsg[];
+extern ccEvMsgData* siegMsg[];
+extern ccEvMsgData* registMsg[sMerchantServerCount];
 
 #endif

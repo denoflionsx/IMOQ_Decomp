@@ -520,7 +520,7 @@ STREAMDATA str9903TblE[4] = {
     { 0, 0x0, 0, 0, 0, 0 },
 };
 
-// Unused; retail's link dropped it
+// Unused
 STREAMDATA str3001TblE[3];
 
 STREAMDATA str3010TblE[4] = {
@@ -551,7 +551,7 @@ STREAMDATA str3040TblE[4] = {
     { 0, 0x0, 0, 0, 0, 0 },
 };
 
-// Unused; retail's link dropped them
+// Unused
 STREAMDATA str3110TblE[3];
 STREAMDATA str3111TblE[3];
 STREAMDATA str3200TblE[3];

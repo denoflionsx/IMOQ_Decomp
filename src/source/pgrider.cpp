@@ -43,7 +43,7 @@ public:
     /* 0xE0 bit 3 */ unsigned char stopFlag : 1;
     /* 0xE0 bit 4 */ unsigned char runFlag : 1;
     /* 0xE0 bit 5 */ unsigned char lostHeadFlag : 1;
-    // Mutation: a search waits for the rider to stop, then guides to the target.
+    // A search waits for the rider to stop, then guides to the target.
     // Nothing sets the flag in retail.
     /* 0xE0 bit 6 */ unsigned char searchFlag : 1;
     // Set while chatMsg waits to be shown.
@@ -147,7 +147,7 @@ static char puccigusoAnimTblPG[7][21] = {
 
 unsigned short puccigusoAngleTbl[5] = { 0x0000, 0x6000, 0xA000, 0x7000, 0x9000 };
 
-// Mutation: what each Grunty searches for, a Search type
+// What each Grunty searches for, a Search type
 static int puccigusoSearchTbl[9] = { 0, 1, 2, 1, 2, 1, 2, 1, 2 };
 
 // Arrival distance by Search type
@@ -189,18 +189,17 @@ static inline void FadeScreen(int& fd, int t, int c0, int c1)
     fd = scFadeDef->EntryFade(t, c0, c1, x, y, 512.0f, 384.0f);
 }
 
-#line 147
 static void ccThPucciguso(ccTscb* tsm)
 {
-    int num; int cnt;
+    int num;
+    int cnt;
     tsm->name = "PUCCIGUSO";
     SetDeleteFunc(tsm, ccThPuccigusoDelete, 0);
     num = tsm->GetParamValue(0);
 
-
     pcgs = new ccPucciguso(num);
 
-    // Mutation: a race ride starts paused
+    // A race ride starts paused
     if (tsm->GetParamValue(1)) {
         pcgs->pauseSW = 1;
     }
@@ -213,7 +212,6 @@ static void ccThPucciguso(ccTscb* tsm)
     }
 
     while (1) {
-
         pcgs->Main();
         tsm->Breath(1);
 
@@ -234,7 +232,6 @@ static void ccThPucciguso(ccTscb* tsm)
     ccSnd->wordsOffFlag = 0;
     ccDeleteThread(tsm);
 }
-#line 186
 
 static void ccThPuccigusoDelete(void*)
 {
@@ -253,7 +250,7 @@ void ccPuccigusoStart(int num)
     int fd;
     ccFileList pcgsFileList;
 
-    // Mutation: in town the ride is the Grunty race, which keeps the party asleep
+    // In town the ride is the Grunty race, which keeps the party asleep
     race = 0;
     if (game->area == 0) {
         race = 1;
@@ -269,7 +266,9 @@ void ccPuccigusoStart(int num)
         if (!race) {
             ccPgBgmInit();
             fd = FadeScreen(10, 0, 0x80000000);
-            while (scFadeDef->CheckFade(fd)) { ccBreathThread(1); }
+            while (scFadeDef->CheckFade(fd)) {
+                ccBreathThread(1);
+            }
         }
 
         ccSpcSleep(race);
@@ -284,7 +283,8 @@ void ccPuccigusoStart(int num)
             if (sp && sp->partyFlag == 1) {
                 sp->bodyHit.HitDisable();
                 sp->ClearConditionEffect();
-            } }
+            }
+        }
 
         pcgsFileList.category = 11;
         pcgsFileList.name = puccigusoCharTbl[num];
@@ -294,7 +294,9 @@ void ccPuccigusoStart(int num)
         fTscb->param[1] = race;
         if (!race) {
             scFadeDef->ContinueFade(fd, 15, 0);
-            while (scFadeDef->CheckFade(fd)) { ccBreathThread(1); }
+            while (scFadeDef->CheckFade(fd)) {
+                ccBreathThread(1);
+            }
 
             scFadeDef->DeleteFade(fd);
         }
@@ -305,11 +307,11 @@ void ccPuccigusoStart(int num)
     }
 }
 
-#line 279
 static void ccPuccigusoExit()
 {
     ccSpcChar* sp;
-    int i; float angle;
+    int i;
+    float angle;
     sceVu0FVECTOR p;
     sceVu0FVECTOR d;
     sceVu0FVECTOR t;
@@ -318,7 +320,7 @@ static void ccPuccigusoExit()
     int fd;
     ccFileList pcgsFileList;
 
-    // Mutation: the Grunty race (in town) skips the fades and moves only the player
+    // The Grunty race (in town) skips the fades and moves only the player
     race = 0;
     if (pgDIN == 0) {
         if (game->area == 0) {
@@ -331,12 +333,9 @@ static void ccPuccigusoExit()
 
         camTypeLock = 1;
 
-
         ccDeleteCmnd(pcgs);
 
-
         pcgs->bodyHit.HitDisable();
-
 
         if (!race) {
             FadeScreen(fd, 10, 0, 0x80000000);
@@ -346,10 +345,8 @@ static void ccPuccigusoExit()
             }
         }
 
-
         sceVu0CopyVector(p, plw.pw->pos);
         sceVu0CopyVector(d, plw.pw->dirc);
-
 
         // A switch keeps retail's branch; MWCC turns the same if/else into a movz.
         switch (race) {
@@ -361,23 +358,15 @@ static void ccPuccigusoExit()
             break;
         }
         for (i = 0; i < n; i++) {
-
-
             sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
             if (sp) {
-
-
                 if (sp->partyFlag == 1) {
-
-
-                    if (sp->condition.dead == 0) { sp->bodyHit.HitEnable(); }
-
+                    if (sp->condition.dead == 0) {
+                        sp->bodyHit.HitEnable();
+                    }
 
                     if (sp->base->id) {
-
-
                         sceVu0CopyVector(sp->dirc, d);
-
 
                         *(u_long128*)t = 0;
                         angle = DEG2RAD(RAD2DEG(d[2]) + puccigusoAngleTbl[i]);
@@ -385,23 +374,21 @@ static void ccPuccigusoExit()
                         t[1] -= 150.0f * cosf(angle);
                         sceVu0AddVector(t, t, p);
                         sceVu0CopyVector(sp->pos, t);
-                    } } }
+                    }
+                }
+            }
         }
-
 
         ccSpcWakeup(race);
 
-
         if (!race) {
             SetPanelStatus(ccMenu, 1);
-
 
             scFadeDef->ContinueFade(fd, 15, 0);
             while (scFadeDef->CheckFade(fd)) {
                 ccBreathThread(1);
             }
             scFadeDef->DeleteFade(fd);
-
 
             ccMenu->forbid = 0;
 
@@ -418,21 +405,16 @@ end:
     delete pcgs;
     pcgs = 0;
 
-
-
     pcgsFileList.category = 11;
     pcgsFileList.name = puccigusoCharTbl[i];
     ccFileListDeleteOne(&pcgsFileList);
 
-
     pgRideFlag = 0;
     pgR = 0;
-
 
     camTypeLock = 0;
 }
 
-#line 399
 ccPucciguso::ccPucciguso(int n)
 {
     int aid;
@@ -474,12 +456,10 @@ ccPucciguso::ccPucciguso(int n)
     cnt = 0;
     cycle = rand() >> 3;
 
-
     aid = id > 0 ? id + 1 : id;
     for (i = 0; i < 7; i++) {
         puccigusoAnimTblPG[i][7] = aid + '0';
     }
-
 
     sceVu0CopyVector(posP, FZeroPosition);
     SetPos(plw.pw);
@@ -489,7 +469,6 @@ ccPucciguso::ccPucciguso(int n)
     ZERO_VECTOR(moveSpeed);
     ZERO_VECTOR(targetPos);
 
-
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 100.0f;
     bodyHit.height = bodyHit.radius + 25.0f;
@@ -497,56 +476,43 @@ ccPucciguso::ccPucciguso(int n)
     bodyHit.mask2 = 0x40000001;
     bodyHit.SetHitSW(1);
 
-
     ccsc = ccStream::GetCCSAdrs("ctu1body");
     ccscPG = ccStream::GetCCSAdrs(puccigusoCharTbl[id]);
-
-
-
 
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
     clumpPG = new ccClump((ccClumpChunk*)ccscPG->GetChunkAdrsF("CMP_trall", 0));
 
-
     anm = new ccAnm;
     anmPG = new ccAnm;
-
-
-
 
     anm->ApplyClump(clump, ccsc);
     anmPG->ApplyClump(clumpPG, ccscPG);
 
-
     actNum = 2;
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(puccigusoAnimTbl[actNum], 0), 0);
     anmPG->SetAnm((ccAnmChunk*)ccscPG->GetChunkAdrsF(puccigusoAnimTblPG[actNum], 0), 0);
-
 
     SetNoteProcess(anmPG, ccPuccigusoCheckNote);
 
     ccEntryCmnd(this);
 }
 
-#line 482
 ccPucciguso::~ccPucciguso()
 {
-
     bodyHit.~ccCharHit();
     delete anm;
     delete clump;
 
-
     delete anmPG;
     delete clumpPG;
-
 }
 
-#line 496
 void ccPucciguso::Main()
 {
-    float dd; sceVu0FVECTOR ap;
-    sceVu0FVECTOR bp; sceVu0FVECTOR hp1;
+    float dd;
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR bp;
+    sceVu0FVECTOR hp1;
     sceVu0FVECTOR hp2;
     int race;
 
@@ -557,9 +523,7 @@ void ccPucciguso::Main()
 
     pauseSW = plw.pauseSW;
 
-
     ZERO_VECTOR(movePos);
-
 
     if (guideMode) {
         GuideMove();
@@ -568,7 +532,6 @@ void ccPucciguso::Main()
         ControlMove();
     }
 
-
     sceVu0CopyVector(hp1, movePos);
     hp1[0] += pos[0];
     hp1[1] += pos[1];
@@ -576,10 +539,9 @@ void ccPucciguso::Main()
     hp1[3] = 1.0f;
     hp1[2] = ccLandHitCheck(hp1, 0x20000001);
 
-
     sceVu0CopyVector(bodyHit.pos, hp1);
 
-    // Mutation: race Grunties collide by their width
+    // Race Grunties collide by their width
     if (race) {
         bodyHit.radius = 0.7f * base->width;
         bodyHit.height = bodyHit.radius + 19.0f;
@@ -589,17 +551,13 @@ void ccPucciguso::Main()
         bodyHit.radius = nowSpeed + 100.0f;
     }
 
-
     if (bodyHit.CollisionDetection()) {
-
-
         sceVu0AddVector(hp1, movePos, bodyHit.offset);
         hp1[0] += pos[0];
         hp1[1] += pos[1];
         hp1[2] += pos[2];
         hp1[3] = 1.0f;
         hp1[2] = ccLandHitCheck(hp1, 0x20000001);
-
 
         sceVu0CopyVector(bodyHit.pos, hp1);
 
@@ -608,14 +566,10 @@ void ccPucciguso::Main()
             bodyHit.height = bodyHit.radius + 19.0f;
         }
 
-
         if (bodyHit.CollisionDetection()) {
-
-
             sceVu0AddVector(hp2, hp1, bodyHit.offset);
             hp2[2] = ccLandHitCheck(hp2, 0x20000001);
             hp2[3] = 1.0f;
-
 
             sceVu0AddVector(hp1, hp1, hp2);
             sceVu0ScaleVector(hp1, hp1, 0.5f);
@@ -623,13 +577,11 @@ void ccPucciguso::Main()
             hp1[2] = ccLandHitCheck(hp1, 0x20000001);
         }
 
-
         sceVu0CopyVector(ap, pos);
         sceVu0CopyVector(bp, hp1);
         ap[2] += bodyHit.height;
         bp[2] += bodyHit.height;
         dd = ccHitCheckLM2(ap, bp, 0x40000001);
-
 
         if (dd != -1.0f) {
             ZERO_VECTOR(movePos);
@@ -638,7 +590,7 @@ void ccPucciguso::Main()
             sceVu0SubVector(movePos, hp1, pos);
         }
 
-        // Mutation: check the pushed-out move against the walls as well
+        // Check the pushed-out move against the walls as well
         sceVu0CopyVector(ap, pos);
         sceVu0AddVector(bp, pos, movePos);
         ap[2] += bodyHit.height;
@@ -650,68 +602,53 @@ void ccPucciguso::Main()
         }
     }
     else {
-
         sceVu0CopyVector(ap, pos);
         sceVu0CopyVector(bp, hp1);
         ap[2] += bodyHit.height;
         bp[2] += bodyHit.height;
         dd = ccHitCheckLM2(ap, bp, 0x40000001);
 
-
         if (dd != -1.0f) {
-
-
             ZERO_VECTOR(movePos);
         }
     }
 
-
     pos[0] += movePos[0];
     pos[1] += movePos[1];
-
 
     CollisionTest();
     hitAttribute = checkHitResultAttlibute();
 
-
     MapLoopAdjustPos();
-
 
     anm->SetMatrix_PosRotZYX(pos, dirc);
     anmPG->SetMatrix_PosRotZYX(pos, dirc);
-
 
     sceVu0CopyVector(plw.pw->pos, pos);
     sceVu0CopyVector(plw.pw->dirc, dirc);
     plw.pauseSW = pauseSW;
 
-
     CameraPosCalc();
 
-
     CameraPosSet();
-
 
     AnimCtrl();
 
     sceVu0CopyVector(plw.camPos, activeCamPtr->pos);
 
-
     if (lostHeadFlag) {
         SetTransparencyOf(this, 0.0f);
-    } else {
+    }
+    else {
         SetTransparencyOf(this, cloak);
     }
-
 
     Draw();
     DrawPG();
     OpenChatMsg();
 
-
     cycle++;
 }
-#line 586
 
 int ccPucciguso::ControlMove()
 {
@@ -732,10 +669,12 @@ int ccPucciguso::ControlMove()
     float sy;
 
     xx = yy = 0;
-    dd = PI; deg = RAD2DEG(dd + dirc[2]) - 0x8000;
+    dd = PI;
+    deg = RAD2DEG(dd + dirc[2]) - 0x8000;
     pow = PadLeverPower(ccSys->pad[0].powL);
     pow2 = ccSys->pad[0].powR;
-    if (pauseSW == 1) { pow = 0.0f;
+    if (pauseSW == 1) {
+        pow = 0.0f;
     }
 
     if (pow) {
@@ -763,11 +702,12 @@ int ccPucciguso::ControlMove()
         cd = (float)(RAD2DEG(PI + tp[2]) - 0x8000);
         deg = cd - jd;
         ff = DEG2RAD(deg);
-        // Mutation: in the race the speed builds up to the course maximum
+        // In the race the speed builds up to the course maximum
         if (game->area == 0) {
             if (!runFlag) {
                 speedRate = pow / 140.0f;
-                if (speedRate > 1.3f) { speedRate = 1.3f;
+                if (speedRate > 1.3f) {
+                    speedRate = 1.3f;
                 }
 
                 sp = nowSpeed + 6.2f * speedRate * gusoRace->accel;
@@ -782,7 +722,8 @@ int ccPucciguso::ControlMove()
         }
         else if (!runFlag) {
             speedRate = pow / 140.0f;
-            if (speedRate > 1.3f) { speedRate = 1.3f;
+            if (speedRate > 1.3f) {
+                speedRate = 1.3f;
             }
 
             sp = 6.2f * speedRate;
@@ -850,7 +791,8 @@ int ccPucciguso::ControlMove()
         }
 
         moveSpeed[2] = 0.0f;
-        if ((cycle & 3) == 0) { if (sqrtf(sceVu0InnerProduct(moveSpeed, moveSpeed)) > 10.0f) {
+        if ((cycle & 3) == 0) {
+            if (sqrtf(sceVu0InnerProduct(moveSpeed, moveSpeed)) > 10.0f) {
                 PawSmoke(DEG2RAD(RAD2DEG(atan2(moveSpeed[1], moveSpeed[0])) + 0x4000), 15);
             }
         }
@@ -937,7 +879,8 @@ int ccPucciguso::GuideMove()
         movePos[0] = moveSpeed[0];
         movePos[1] = moveSpeed[1];
         moveSpeed[2] = 0.0f;
-        if ((cycle & 3) == 0) { if (sqrtf(sceVu0InnerProduct(moveSpeed, moveSpeed)) > 10.0f) {
+        if ((cycle & 3) == 0) {
+            if (sqrtf(sceVu0InnerProduct(moveSpeed, moveSpeed)) > 10.0f) {
                 PawSmoke(DEG2RAD(RAD2DEG(atan2(moveSpeed[1], moveSpeed[0])) + 0x4000), 15);
             }
         }
@@ -1117,7 +1060,6 @@ int ccPucciguso::SearchCircle()
     return ret;
 }
 
-#line 796
 float ccPucciguso::PadLeverPower(float p)
 {
     signed short jd;
@@ -1128,21 +1070,20 @@ float ccPucciguso::PadLeverPower(float p)
 
     if (jd < 0x40) {
         cd = 0;
-    } else if (jd < 0x80) {
+    }
+    else if (jd < 0x80) {
         cd = (jd - 0x40) * 3 / 2 + 0x20;
-    } else if (jd >= 0x80) {
+    }
+    else if (jd >= 0x80) {
         cd = (int)jd;
     }
 
     return cd;
 }
 
-#line 816
 void ccPucciguso::AnimCtrl()
 {
     float rate;
-
-
 
     if (actNum < 4) {
         if (++reactCnt > 450) {
@@ -1158,14 +1099,13 @@ void ccPucciguso::AnimCtrl()
                 break;
             }
         }
-    } else {
+    }
+    else {
         reactCnt = 0;
     }
 
-
     if (anmFlag) {
         switch (actNum) {
-
         case 1:
             actNum = 2;
             break;
@@ -1176,46 +1116,42 @@ void ccPucciguso::AnimCtrl()
         }
     }
 
-
-
     if (stopFlag == 1 && moveFlag == 1) {
         stopFlag = 0;
-        // Mutation: race Grunties start running
+        // Race Grunties start running
         if (game->area == 0) {
             actNum = 5;
         }
         else {
             actNum = 6;
         }
-
-
-    } else if (stopFlag == 0 && moveFlag == 0) {
+    }
+    else if (stopFlag == 0 && moveFlag == 0) {
         stopFlag = 1;
         if (actNum == 6 || actNum == 5) {
             actNum = 2;
         }
     }
 
-
     if (!stopFlag && moveFlag == 1) {
         if (runFlag == 1 && actNum == 6) {
             actNum = 5;
-        } else if (runFlag == 0 && actNum == 5 && game->area) {
+        }
+        else if (runFlag == 0 && actNum == 5 && game->area) {
             actNum = 6;
         }
     }
-
 
     if (actNumOld != actNum) {
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(puccigusoAnimTbl[actNum], 0), 0);
         anmPG->SetAnm((ccAnmChunk*)ccscPG->GetChunkAdrsF(puccigusoAnimTblPG[actNum], 0), 0);
     }
 
-
     if (actNum == 6) {
         anm->frameSpd = 2.0f * (256.0f * speedRate);
         anmPG->frameSpd = 2.0f * (256.0f * speedRate);
-    } else if (actNum == 5) {
+    }
+    else if (actNum == 5) {
         if (game->area == 0) {
             rate = 2.0f;
         }
@@ -1225,107 +1161,72 @@ void ccPucciguso::AnimCtrl()
 
         anm->frameSpd = 256.0f * speedRate * rate;
         anmPG->frameSpd = 256.0f * speedRate * rate;
-    } else {
+    }
+    else {
         anm->frameSpd = 0x100;
         anmPG->frameSpd = 0x100;
     }
 
-
     anmFlag = anm->AnimateForward();
     anmFlag = anmPG->AnimateForward();
 
-
     anmPG->NoteProcess();
 
-
     actNumOld = actNum;
-
 }
 
-#line 907
 void ccPucciguso::CollisionTest()
 {
-
-
     posP[2] = pos[2] = ccLandHitCheck(pos, 0x20000001);
 
     if (game->area && !dneFlag && hitResultNum) {
         if (hitResultNearest.face.attlibute & 0x80000) {
-
             pgR = 0;
             pgDIN = 1;
-
 
             worldman->Enter(pos);
         }
     }
-
-
-
 }
 
-#line 930
 void ccPucciguso::MapLoopAdjustPos()
 {
-
-
-
     worldman->AddCenter(movePos[0], movePos[1]);
 
-
-    if (ccTransPosW2M(pos, pos)) { CollisionTest(); }
+    if (ccTransPosW2M(pos, pos)) {
+        CollisionTest();
+    }
 }
 
-#line 943
 void ccPucciguso::CameraPosCalc()
 {
     float CamOffset;
-
-
 
     CamOffset = posView[2]; // Unused
     sceVu0CopyVector(posView, pos);
     posView[2] += 190.0f;
     posView[3] = 1.0f;
 
-
-
-
-
-
-
-
     sceVu0CopyVector(posEye, pos);
     posEye[2] += 250.0f;
     posEye[3] = 1.0f;
 
-
-
     angle[2] = dirc[2];
 }
 
-#line 972
 void ccPucciguso::CameraPosSet()
 {
-
-
     switch (activeCamPtr->type) {
-
     case 1:
         cameraSetEyeLevel(posEye, angle);
-
-
-
-
-
 
         if (checkCameraID() == 1) {
             lostHeadFlag = 1;
             dirc[2] = angle[2];
-        } else {
+        }
+        else {
             lostHeadFlag = 0;
         }
-
 
         break;
 
@@ -1442,7 +1343,6 @@ void ccPucciguso::DrawPG()
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
 
-    conCol = 0; // UNUSED: for DWARF
     limit = cloak;
     worldman->SetActiveLayer(5);
     if (affectColorRate) {
@@ -1470,7 +1370,8 @@ void ccPucciguso::DrawPG()
             rate = ccGetCameraTransparency(pos, base->width, base->height, 7000.0f, 600.0f, near);
         }
 
-        if (activeCamPtr->type == 1) { rate = 1.0f;
+        if (activeCamPtr->type == 1) {
+            rate = 1.0f;
         }
 
         transparency = setTransparency * rate;
@@ -1588,10 +1489,8 @@ inline void ccPuccigusoNote(ccPucciguso* pg, ccAnmNote* note)
     }
 }
 
-#line 1237
 static void ccPuccigusoCheckNote(ccAnmNote* note)
 {
-
     ccPuccigusoNote(pcgs, note);
 }
 
@@ -1604,7 +1503,7 @@ inline int IsRiding()
     return 0;
 }
 
-// Mutation: the Grunty race polls the ride and moves it to the start line
+// The Grunty race polls the ride and moves it to the start line
 bool ccCheckPucciguso()
 {
     return IsRiding();

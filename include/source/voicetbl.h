@@ -45,7 +45,7 @@ extern VOICE_DATA inu1VoiceTblE[];
 extern VOICE_DATA inu2VoiceTblE[];
 extern VOICE_DATA inu3VoiceTblE[];
 extern VOICE_DATA fidhellVoiceTblE[];
-// Mutation: Mia's English lines (MIAE.BIN) for some party, talk and present voices
+// Mia's English lines (MIAE.BIN) for some party, talk and present voices
 extern VOICE_DATA miaVoiceTblE[];
 
 #endif

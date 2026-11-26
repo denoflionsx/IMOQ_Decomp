@@ -86,10 +86,9 @@ asm void mwOverlayNotifyToDebugger(const void* pAddress)
 // clang-format on
 #else
 // The debugger identifies newly loaded code at this call.
-__attribute__((noinline))
-void mwOverlayNotifyToDebugger(const void* pAddress)
+__attribute__((noinline)) void mwOverlayNotifyToDebugger(const void* pAddress)
 {
-    __asm__ volatile ("" : : "r"(pAddress) : "memory");
+    __asm__ volatile("" : : "r"(pAddress) : "memory");
 }
 #endif
 #endif

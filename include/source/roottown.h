@@ -11,7 +11,6 @@ class ccLight;
 class ccMask;
 class ccStream;
 
-#line 57
 class ROOTTOWN {
 public:
     /* 0x00 */ int townCode;
@@ -40,23 +39,37 @@ public:
     void SetCenter(float x, float y);
     void AddCenter(float x, float y);
     float GetHeight(float x, float y);
-#line 99
-    virtual void Draw() { }
-    virtual void DrawBG() { }
-    virtual void DrawObj() { }
-    virtual void DrawObj2() { }
-    virtual void DrawFloor() { }
-    virtual void DrawMap() { }
-    virtual void DrawObj(float*) { }
-    virtual void DrawObj2(float*) { }
-    virtual void DrawFloor(float*) { }
-#line 120
+    virtual void Draw()
+    {
+    }
+    virtual void DrawBG()
+    {
+    }
+    virtual void DrawObj()
+    {
+    }
+    virtual void DrawObj2()
+    {
+    }
+    virtual void DrawFloor()
+    {
+    }
+    virtual void DrawMap()
+    {
+    }
+    virtual void DrawObj(float*)
+    {
+    }
+    virtual void DrawObj2(float*)
+    {
+    }
+    virtual void DrawFloor(float*)
+    {
+    }
     /* 0x1B0: vtable pointer */
 }; /* size 0x1b4 */
-#line 79
 typedef char check_size_ROOTTOWN[sizeof(ROOTTOWN) == 0x1b4 ? 1 : -1];
 
-#line 105
 class ICONPOS {
 public:
     /* 0x00 */ int x;
@@ -69,7 +82,6 @@ public:
     /* 0x1C */ int tmpy2;
     /* 0x20 */ int alpha;
 }; /* size 0x24 */
-#line 93
 typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
 
 #endif

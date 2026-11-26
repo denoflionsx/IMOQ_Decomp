@@ -417,158 +417,56 @@ char* lroom_obj_infoA3[6] = { "ANM_sd1l3n00", "ANM_sd1l3n01", "ANM_sd1l3n30", "A
 char* lroom_obj_infoA4[6] = { "ANM_sd1l4n00", "ANM_sd1l4n01", "ANM_sd1l4n30", "ANM_sd1l4n40", "ANM_sd1l4n50", "ANM_sd1l4n60" };
 char* lroom_obj_infoA0_2[7] = { "ANM_sd1l0n00", "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n31", "ANM_sd1l0n40", "ANM_sd1l0n50", "ANM_sd1l0n60" };
 char* lroom_obj_infoA1_2[10] = {
-    "ANM_sd1l1n00",
-    "ANM_sd1l1n01",
-    "ANM_sd1l1n30",
-    "ANM_sd1l1n31",
-    "ANM_sd1l1n40",
-    "ANM_sd1l1n50",
-    "ANM_sd1l1n60",
-    "ANM_sd1l1n01",
-    "ANM_sd1l1n30",
-    "ANM_sd1l1n31",
+    "ANM_sd1l1n00", "ANM_sd1l1n01", "ANM_sd1l1n30", "ANM_sd1l1n31", "ANM_sd1l1n40", "ANM_sd1l1n50", "ANM_sd1l1n60", "ANM_sd1l1n01", "ANM_sd1l1n30", "ANM_sd1l1n31",
 };
 char* lroom_obj_infoA2_2[11] = {
-    "ANM_sd1l2n00",
-    "ANM_sd1l2n01",
-    "ANM_sd1l2n30",
-    "ANM_sd1l2n31",
-    "ANM_sd1l2n40",
-    "ANM_sd1l2n50",
-    "ANM_sd1l2n60",
-    "ANM_sd1l2n30",
-    "ANM_sd1l2n31",
-    "ANM_sd1l2n30",
-    "ANM_sd1l2n31",
+    "ANM_sd1l2n00", "ANM_sd1l2n01", "ANM_sd1l2n30", "ANM_sd1l2n31", "ANM_sd1l2n40", "ANM_sd1l2n50",
+    "ANM_sd1l2n60", "ANM_sd1l2n30", "ANM_sd1l2n31", "ANM_sd1l2n30", "ANM_sd1l2n31",
 };
 char* lroom_obj_infoA3_2[11] = {
-    "ANM_sd1l3n00",
-    "ANM_sd1l3n01",
-    "ANM_sd1l3n30",
-    "ANM_sd1l3n40",
-    "ANM_sd1l3n50",
-    "ANM_sd1l3n60",
-    "ANM_sd1l3n00",
-    "ANM_sd1l3n30",
-    "ANM_sd1l3n40",
-    "ANM_sd1l3n50",
-    "ANM_sd1l3n60",
+    "ANM_sd1l3n00", "ANM_sd1l3n01", "ANM_sd1l3n30", "ANM_sd1l3n40", "ANM_sd1l3n50", "ANM_sd1l3n60",
+    "ANM_sd1l3n00", "ANM_sd1l3n30", "ANM_sd1l3n40", "ANM_sd1l3n50", "ANM_sd1l3n60",
 };
 char* lroom_obj_infoA4_2[10] = {
-    "ANM_sd1l4n00",
-    "ANM_sd1l4n01",
-    "ANM_sd1l4n30",
-    "ANM_sd1l4n40",
-    "ANM_sd1l4n50",
-    "ANM_sd1l4n60",
-    "ANM_sd1l4n00",
-    "ANM_sd1l4n40",
-    "ANM_sd1l4n50",
-    "ANM_sd1l4n60",
+    "ANM_sd1l4n00", "ANM_sd1l4n01", "ANM_sd1l4n30", "ANM_sd1l4n40", "ANM_sd1l4n50", "ANM_sd1l4n60", "ANM_sd1l4n00", "ANM_sd1l4n40", "ANM_sd1l4n50", "ANM_sd1l4n60",
 };
 
 char* lroom_obj_infoA5[1] = { "ANM_sd1l5n00" };
 char* lroom_obj_infoA6[1] = { "ANM_sd1l6n00" };
 
 ROOM_INFO sroom_infoA[23] = {
-    { sroom_obj_infoA0, 5, 1, 3.1415927f },
-    { sroom_obj_infoA0, 5, 2, 0.0f },
-    { sroom_obj_infoA0, 5, 8, -1.5707964f },
-    { sroom_obj_infoA0, 5, 4, 1.5707964f },
-    { sroom_obj_infoA1, 5, 3, 0.0f },
-    { sroom_obj_infoA1, 5, 12, 1.5707964f },
-    { sroom_obj_infoA2, 5, 9, -1.5707964f },
-    { sroom_obj_infoA2, 5, 10, 0.0f },
-    { sroom_obj_infoA2, 5, 6, 1.5707964f },
-    { sroom_obj_infoA2, 5, 5, 3.1415927f },
-    { sroom_obj_infoA3, 4, 11, 0.0f },
-    { sroom_obj_infoA3, 4, 14, 1.5707964f },
-    { sroom_obj_infoA3, 4, 7, 3.1415927f },
-    { sroom_obj_infoA3, 4, 13, -1.5707964f },
-    { sroom_obj_infoA4, 4, 15, 0.0f },
-    { sroom_obj_infoA5, 1, 17, 3.1415927f },
-    { sroom_obj_infoA5, 1, 18, 0.0f },
-    { sroom_obj_infoA5, 1, 24, -1.5707964f },
-    { sroom_obj_infoA5, 1, 20, 1.5707964f },
-    { sroom_obj_infoA6, 1, 33, 3.1415927f },
-    { sroom_obj_infoA6, 1, 34, 0.0f },
-    { sroom_obj_infoA6, 1, 40, -1.5707964f },
-    { sroom_obj_infoA6, 1, 36, 1.5707964f },
+    { sroom_obj_infoA0, 5, 1, 3.1415927f }, { sroom_obj_infoA0, 5, 2, 0.0f },         { sroom_obj_infoA0, 5, 8, -1.5707964f }, { sroom_obj_infoA0, 5, 4, 1.5707964f },
+    { sroom_obj_infoA1, 5, 3, 0.0f },       { sroom_obj_infoA1, 5, 12, 1.5707964f },  { sroom_obj_infoA2, 5, 9, -1.5707964f }, { sroom_obj_infoA2, 5, 10, 0.0f },
+    { sroom_obj_infoA2, 5, 6, 1.5707964f }, { sroom_obj_infoA2, 5, 5, 3.1415927f },   { sroom_obj_infoA3, 4, 11, 0.0f },       { sroom_obj_infoA3, 4, 14, 1.5707964f },
+    { sroom_obj_infoA3, 4, 7, 3.1415927f }, { sroom_obj_infoA3, 4, 13, -1.5707964f }, { sroom_obj_infoA4, 4, 15, 0.0f },       { sroom_obj_infoA5, 1, 17, 3.1415927f },
+    { sroom_obj_infoA5, 1, 18, 0.0f },      { sroom_obj_infoA5, 1, 24, -1.5707964f }, { sroom_obj_infoA5, 1, 20, 1.5707964f }, { sroom_obj_infoA6, 1, 33, 3.1415927f },
+    { sroom_obj_infoA6, 1, 34, 0.0f },      { sroom_obj_infoA6, 1, 40, -1.5707964f }, { sroom_obj_infoA6, 1, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoA[23] = {
-    { mroom_obj_infoA0, 6, 1, 3.1415927f },
-    { mroom_obj_infoA0, 6, 2, 0.0f },
-    { mroom_obj_infoA0, 6, 8, -1.5707964f },
-    { mroom_obj_infoA0, 6, 4, 1.5707964f },
-    { mroom_obj_infoA1, 8, 3, 0.0f },
-    { mroom_obj_infoA1, 8, 12, 1.5707964f },
-    { mroom_obj_infoA2, 8, 9, -1.5707964f },
-    { mroom_obj_infoA2, 8, 10, 0.0f },
-    { mroom_obj_infoA2, 8, 6, 1.5707964f },
-    { mroom_obj_infoA2, 8, 5, 3.1415927f },
-    { mroom_obj_infoA3, 7, 11, 0.0f },
-    { mroom_obj_infoA3, 7, 14, 1.5707964f },
-    { mroom_obj_infoA3, 7, 7, 3.1415927f },
-    { mroom_obj_infoA3, 7, 13, -1.5707964f },
-    { mroom_obj_infoA4, 7, 15, 0.0f },
-    { mroom_obj_infoA5, 1, 17, 3.1415927f },
-    { mroom_obj_infoA5, 1, 18, 0.0f },
-    { mroom_obj_infoA5, 1, 24, -1.5707964f },
-    { mroom_obj_infoA5, 1, 20, 1.5707964f },
-    { mroom_obj_infoA6, 1, 33, 3.1415927f },
-    { mroom_obj_infoA6, 1, 34, 0.0f },
-    { mroom_obj_infoA6, 1, 40, -1.5707964f },
-    { mroom_obj_infoA6, 1, 36, 1.5707964f },
+    { mroom_obj_infoA0, 6, 1, 3.1415927f }, { mroom_obj_infoA0, 6, 2, 0.0f },         { mroom_obj_infoA0, 6, 8, -1.5707964f }, { mroom_obj_infoA0, 6, 4, 1.5707964f },
+    { mroom_obj_infoA1, 8, 3, 0.0f },       { mroom_obj_infoA1, 8, 12, 1.5707964f },  { mroom_obj_infoA2, 8, 9, -1.5707964f }, { mroom_obj_infoA2, 8, 10, 0.0f },
+    { mroom_obj_infoA2, 8, 6, 1.5707964f }, { mroom_obj_infoA2, 8, 5, 3.1415927f },   { mroom_obj_infoA3, 7, 11, 0.0f },       { mroom_obj_infoA3, 7, 14, 1.5707964f },
+    { mroom_obj_infoA3, 7, 7, 3.1415927f }, { mroom_obj_infoA3, 7, 13, -1.5707964f }, { mroom_obj_infoA4, 7, 15, 0.0f },       { mroom_obj_infoA5, 1, 17, 3.1415927f },
+    { mroom_obj_infoA5, 1, 18, 0.0f },      { mroom_obj_infoA5, 1, 24, -1.5707964f }, { mroom_obj_infoA5, 1, 20, 1.5707964f }, { mroom_obj_infoA6, 1, 33, 3.1415927f },
+    { mroom_obj_infoA6, 1, 34, 0.0f },      { mroom_obj_infoA6, 1, 40, -1.5707964f }, { mroom_obj_infoA6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoA[23] = {
-    { lroom_obj_infoA0, 7, 1, 3.1415927f },
-    { lroom_obj_infoA0, 7, 2, 0.0f },
-    { lroom_obj_infoA0, 7, 8, -1.5707964f },
-    { lroom_obj_infoA0, 7, 4, 1.5707964f },
-    { lroom_obj_infoA1, 7, 3, 0.0f },
-    { lroom_obj_infoA1, 7, 12, 1.5707964f },
-    { lroom_obj_infoA2, 7, 9, -1.5707964f },
-    { lroom_obj_infoA2, 7, 10, 0.0f },
-    { lroom_obj_infoA2, 7, 6, 1.5707964f },
-    { lroom_obj_infoA2, 7, 5, 3.1415927f },
-    { lroom_obj_infoA3, 6, 11, 0.0f },
-    { lroom_obj_infoA3, 6, 14, 1.5707964f },
-    { lroom_obj_infoA3, 6, 7, 3.1415927f },
-    { lroom_obj_infoA3, 6, 13, -1.5707964f },
-    { lroom_obj_infoA4, 6, 15, 0.0f },
-    { lroom_obj_infoA5, 1, 17, 3.1415927f },
-    { lroom_obj_infoA5, 1, 18, 0.0f },
-    { lroom_obj_infoA5, 1, 24, -1.5707964f },
-    { lroom_obj_infoA5, 1, 20, 1.5707964f },
-    { lroom_obj_infoA6, 1, 33, 3.1415927f },
-    { lroom_obj_infoA6, 1, 34, 0.0f },
-    { lroom_obj_infoA6, 1, 40, -1.5707964f },
-    { lroom_obj_infoA6, 1, 36, 1.5707964f },
+    { lroom_obj_infoA0, 7, 1, 3.1415927f }, { lroom_obj_infoA0, 7, 2, 0.0f },         { lroom_obj_infoA0, 7, 8, -1.5707964f }, { lroom_obj_infoA0, 7, 4, 1.5707964f },
+    { lroom_obj_infoA1, 7, 3, 0.0f },       { lroom_obj_infoA1, 7, 12, 1.5707964f },  { lroom_obj_infoA2, 7, 9, -1.5707964f }, { lroom_obj_infoA2, 7, 10, 0.0f },
+    { lroom_obj_infoA2, 7, 6, 1.5707964f }, { lroom_obj_infoA2, 7, 5, 3.1415927f },   { lroom_obj_infoA3, 6, 11, 0.0f },       { lroom_obj_infoA3, 6, 14, 1.5707964f },
+    { lroom_obj_infoA3, 6, 7, 3.1415927f }, { lroom_obj_infoA3, 6, 13, -1.5707964f }, { lroom_obj_infoA4, 6, 15, 0.0f },       { lroom_obj_infoA5, 1, 17, 3.1415927f },
+    { lroom_obj_infoA5, 1, 18, 0.0f },      { lroom_obj_infoA5, 1, 24, -1.5707964f }, { lroom_obj_infoA5, 1, 20, 1.5707964f }, { lroom_obj_infoA6, 1, 33, 3.1415927f },
+    { lroom_obj_infoA6, 1, 34, 0.0f },      { lroom_obj_infoA6, 1, 40, -1.5707964f }, { lroom_obj_infoA6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoA_2[23] = {
-    { lroom_obj_infoA0_2, 7, 1, 3.1415927f },
-    { lroom_obj_infoA0_2, 7, 2, 0.0f },
-    { lroom_obj_infoA0_2, 7, 8, -1.5707964f },
-    { lroom_obj_infoA0_2, 7, 4, 1.5707964f },
-    { lroom_obj_infoA1_2, 10, 3, 0.0f },
-    { lroom_obj_infoA1_2, 10, 12, 1.5707964f },
-    { lroom_obj_infoA2_2, 11, 9, -1.5707964f },
-    { lroom_obj_infoA2_2, 11, 10, 0.0f },
-    { lroom_obj_infoA2_2, 11, 6, 1.5707964f },
-    { lroom_obj_infoA2_2, 11, 5, 3.1415927f },
-    { lroom_obj_infoA3_2, 11, 11, 0.0f },
-    { lroom_obj_infoA3_2, 11, 14, 1.5707964f },
-    { lroom_obj_infoA3_2, 11, 7, 3.1415927f },
-    { lroom_obj_infoA3_2, 11, 13, -1.5707964f },
-    { lroom_obj_infoA4_2, 10, 15, 0.0f },
-    { lroom_obj_infoA5, 1, 17, 3.1415927f },
-    { lroom_obj_infoA5, 1, 18, 0.0f },
-    { lroom_obj_infoA5, 1, 24, -1.5707964f },
-    { lroom_obj_infoA5, 1, 20, 1.5707964f },
-    { lroom_obj_infoA6, 1, 33, 3.1415927f },
-    { lroom_obj_infoA6, 1, 34, 0.0f },
-    { lroom_obj_infoA6, 1, 40, -1.5707964f },
-    { lroom_obj_infoA6, 1, 36, 1.5707964f },
+    { lroom_obj_infoA0_2, 7, 1, 3.1415927f },   { lroom_obj_infoA0_2, 7, 2, 0.0f },          { lroom_obj_infoA0_2, 7, 8, -1.5707964f },
+    { lroom_obj_infoA0_2, 7, 4, 1.5707964f },   { lroom_obj_infoA1_2, 10, 3, 0.0f },         { lroom_obj_infoA1_2, 10, 12, 1.5707964f },
+    { lroom_obj_infoA2_2, 11, 9, -1.5707964f }, { lroom_obj_infoA2_2, 11, 10, 0.0f },        { lroom_obj_infoA2_2, 11, 6, 1.5707964f },
+    { lroom_obj_infoA2_2, 11, 5, 3.1415927f },  { lroom_obj_infoA3_2, 11, 11, 0.0f },        { lroom_obj_infoA3_2, 11, 14, 1.5707964f },
+    { lroom_obj_infoA3_2, 11, 7, 3.1415927f },  { lroom_obj_infoA3_2, 11, 13, -1.5707964f }, { lroom_obj_infoA4_2, 10, 15, 0.0f },
+    { lroom_obj_infoA5, 1, 17, 3.1415927f },    { lroom_obj_infoA5, 1, 18, 0.0f },           { lroom_obj_infoA5, 1, 24, -1.5707964f },
+    { lroom_obj_infoA5, 1, 20, 1.5707964f },    { lroom_obj_infoA6, 1, 33, 3.1415927f },     { lroom_obj_infoA6, 1, 34, 0.0f },
+    { lroom_obj_infoA6, 1, 40, -1.5707964f },   { lroom_obj_infoA6, 1, 36, 1.5707964f },
 };
 char* sroom_obj_infoB0[5] = { "ANM_sd2s0n00", "ANM_sd2s0n01", "ANM_sd2s0n30", "ANM_sd2s0n31", "ANM_sd2s0n40" };
 char* sroom_obj_infoB1[5] = { "ANM_sd2s1n00", "ANM_sd2s1n30", "ANM_sd2s1n40", "ANM_sd2s1n50", "ANM_sd2s1n80" };
@@ -591,177 +489,60 @@ char* lroom_obj_infoB3[6] = { "ANM_sd2l3n00", "ANM_sd2l3n01", "ANM_sd2l3n02", "A
 char* lroom_obj_infoB4[6] = { "ANM_sd2l4n00", "ANM_sd2l4n01", "ANM_sd2l4n02", "ANM_sd2l4n30", "ANM_sd2l4n40", "ANM_sd2l4n50" };
 
 char* lroom_obj_infoB0_2[12] = {
-    "ANM_sd2l0n00",
-    "ANM_sd2l0n01",
-    "ANM_sd2l0n20",
-    "ANM_sd2l0n30",
-    "ANM_sd2l0n31",
-    "ANM_sd2l0n40",
-    "ANM_sd2l0n50",
-    "ANM_sd2l0n20",
-    "ANM_sd2l0n30",
-    "ANM_sd2l0n31",
-    "ANM_sd2l0n40",
-    "ANM_sd2l0n50",
+    "ANM_sd2l0n00", "ANM_sd2l0n01", "ANM_sd2l0n20", "ANM_sd2l0n30", "ANM_sd2l0n31", "ANM_sd2l0n40",
+    "ANM_sd2l0n50", "ANM_sd2l0n20", "ANM_sd2l0n30", "ANM_sd2l0n31", "ANM_sd2l0n40", "ANM_sd2l0n50",
 };
 char* lroom_obj_infoB1_2[10] = {
-    "ANM_sd2l1n00",
-    "ANM_sd2l1n01",
-    "ANM_sd2l1n02",
-    "ANM_sd2l1n30",
-    "ANM_sd2l1n31",
-    "ANM_sd2l1n40",
-    "ANM_sd2l1n50",
-    "ANM_sd2l1n01",
-    "ANM_sd2l1n30",
-    "ANM_sd2l1n31",
+    "ANM_sd2l1n00", "ANM_sd2l1n01", "ANM_sd2l1n02", "ANM_sd2l1n30", "ANM_sd2l1n31", "ANM_sd2l1n40", "ANM_sd2l1n50", "ANM_sd2l1n01", "ANM_sd2l1n30", "ANM_sd2l1n31",
 };
 char* lroom_obj_infoB2_2[16] = {
-    "ANM_sd2l2n00",
-    "ANM_sd2l2n01",
-    "ANM_sd2l2n02",
-    "ANM_sd2l2n30",
-    "ANM_sd2l2n31",
-    "ANM_sd2l2n40",
-    "ANM_sd2l2n50",
-    "ANM_sd2l2n00",
-    "ANM_sd2l2n02",
-    "ANM_sd2l2n30",
-    "ANM_sd2l2n31",
-    "ANM_sd2l2n40",
-    "ANM_sd2l2n50",
-    "ANM_sd2l2n02",
-    "ANM_sd2l2n30",
-    "ANM_sd2l2n31",
+    "ANM_sd2l2n00", "ANM_sd2l2n01", "ANM_sd2l2n02", "ANM_sd2l2n30", "ANM_sd2l2n31", "ANM_sd2l2n40", "ANM_sd2l2n50", "ANM_sd2l2n00",
+    "ANM_sd2l2n02", "ANM_sd2l2n30", "ANM_sd2l2n31", "ANM_sd2l2n40", "ANM_sd2l2n50", "ANM_sd2l2n02", "ANM_sd2l2n30", "ANM_sd2l2n31",
 };
 char* lroom_obj_infoB3_2[11] = {
-    "ANM_sd2l3n00",
-    "ANM_sd2l3n01",
-    "ANM_sd2l3n02",
-    "ANM_sd2l3n30",
-    "ANM_sd2l3n40",
-    "ANM_sd2l3n50",
-    "ANM_sd2l3n00",
-    "ANM_sd2l3n02",
-    "ANM_sd2l3n30",
-    "ANM_sd2l3n40",
-    "ANM_sd2l3n50",
+    "ANM_sd2l3n00", "ANM_sd2l3n01", "ANM_sd2l3n02", "ANM_sd2l3n30", "ANM_sd2l3n40", "ANM_sd2l3n50",
+    "ANM_sd2l3n00", "ANM_sd2l3n02", "ANM_sd2l3n30", "ANM_sd2l3n40", "ANM_sd2l3n50",
 };
 char* lroom_obj_infoB4_2[10] = {
-    "ANM_sd2l4n00",
-    "ANM_sd2l4n01",
-    "ANM_sd2l4n02",
-    "ANM_sd2l4n30",
-    "ANM_sd2l4n40",
-    "ANM_sd2l4n50",
-    "ANM_sd2l4n00",
-    "ANM_sd2l4n02",
-    "ANM_sd2l4n40",
-    "ANM_sd2l4n50",
+    "ANM_sd2l4n00", "ANM_sd2l4n01", "ANM_sd2l4n02", "ANM_sd2l4n30", "ANM_sd2l4n40", "ANM_sd2l4n50", "ANM_sd2l4n00", "ANM_sd2l4n02", "ANM_sd2l4n40", "ANM_sd2l4n50",
 };
 
 char* lroom_obj_infoB5[1] = { "ANM_sd2l5n00" };
 char* lroom_obj_infoB6[1] = { "ANM_sd2l6n00" };
 
 ROOM_INFO sroom_infoB[23] = {
-    { sroom_obj_infoB0, 5, 1, 3.1415927f },
-    { sroom_obj_infoB0, 5, 2, 0.0f },
-    { sroom_obj_infoB0, 5, 8, -1.5707964f },
-    { sroom_obj_infoB0, 5, 4, 1.5707964f },
-    { sroom_obj_infoB1, 5, 3, 0.0f },
-    { sroom_obj_infoB1, 5, 12, 1.5707964f },
-    { sroom_obj_infoB2, 5, 9, -1.5707964f },
-    { sroom_obj_infoB2, 5, 10, 0.0f },
-    { sroom_obj_infoB2, 5, 6, 1.5707964f },
-    { sroom_obj_infoB2, 5, 5, 3.1415927f },
-    { sroom_obj_infoB3, 4, 11, 0.0f },
-    { sroom_obj_infoB3, 4, 14, 1.5707964f },
-    { sroom_obj_infoB3, 4, 7, 3.1415927f },
-    { sroom_obj_infoB3, 4, 13, -1.5707964f },
-    { sroom_obj_infoB4, 4, 15, 0.0f },
-    { sroom_obj_infoB5, 1, 17, 3.1415927f },
-    { sroom_obj_infoB5, 1, 18, 0.0f },
-    { sroom_obj_infoB5, 1, 24, -1.5707964f },
-    { sroom_obj_infoB5, 1, 20, 1.5707964f },
-    { sroom_obj_infoB6, 1, 33, 3.1415927f },
-    { sroom_obj_infoB6, 1, 34, 0.0f },
-    { sroom_obj_infoB6, 1, 40, -1.5707964f },
-    { sroom_obj_infoB6, 1, 36, 1.5707964f },
+    { sroom_obj_infoB0, 5, 1, 3.1415927f }, { sroom_obj_infoB0, 5, 2, 0.0f },         { sroom_obj_infoB0, 5, 8, -1.5707964f }, { sroom_obj_infoB0, 5, 4, 1.5707964f },
+    { sroom_obj_infoB1, 5, 3, 0.0f },       { sroom_obj_infoB1, 5, 12, 1.5707964f },  { sroom_obj_infoB2, 5, 9, -1.5707964f }, { sroom_obj_infoB2, 5, 10, 0.0f },
+    { sroom_obj_infoB2, 5, 6, 1.5707964f }, { sroom_obj_infoB2, 5, 5, 3.1415927f },   { sroom_obj_infoB3, 4, 11, 0.0f },       { sroom_obj_infoB3, 4, 14, 1.5707964f },
+    { sroom_obj_infoB3, 4, 7, 3.1415927f }, { sroom_obj_infoB3, 4, 13, -1.5707964f }, { sroom_obj_infoB4, 4, 15, 0.0f },       { sroom_obj_infoB5, 1, 17, 3.1415927f },
+    { sroom_obj_infoB5, 1, 18, 0.0f },      { sroom_obj_infoB5, 1, 24, -1.5707964f }, { sroom_obj_infoB5, 1, 20, 1.5707964f }, { sroom_obj_infoB6, 1, 33, 3.1415927f },
+    { sroom_obj_infoB6, 1, 34, 0.0f },      { sroom_obj_infoB6, 1, 40, -1.5707964f }, { sroom_obj_infoB6, 1, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoB[23] = {
-    { mroom_obj_infoB0, 6, 1, 3.1415927f },
-    { mroom_obj_infoB0, 6, 2, 0.0f },
-    { mroom_obj_infoB0, 6, 8, -1.5707964f },
-    { mroom_obj_infoB0, 6, 4, 1.5707964f },
-    { mroom_obj_infoB1, 8, 3, 0.0f },
-    { mroom_obj_infoB1, 8, 12, 1.5707964f },
-    { mroom_obj_infoB2, 8, 9, -1.5707964f },
-    { mroom_obj_infoB2, 8, 10, 0.0f },
-    { mroom_obj_infoB2, 8, 6, 1.5707964f },
-    { mroom_obj_infoB2, 8, 5, 3.1415927f },
-    { mroom_obj_infoB3, 7, 11, 0.0f },
-    { mroom_obj_infoB3, 7, 14, 1.5707964f },
-    { mroom_obj_infoB3, 7, 7, 3.1415927f },
-    { mroom_obj_infoB3, 7, 13, -1.5707964f },
-    { mroom_obj_infoB4, 7, 15, 0.0f },
-    { mroom_obj_infoB5, 1, 17, 3.1415927f },
-    { mroom_obj_infoB5, 1, 18, 0.0f },
-    { mroom_obj_infoB5, 1, 24, -1.5707964f },
-    { mroom_obj_infoB5, 1, 20, 1.5707964f },
-    { mroom_obj_infoB6, 1, 33, 3.1415927f },
-    { mroom_obj_infoB6, 1, 34, 0.0f },
-    { mroom_obj_infoB6, 1, 40, -1.5707964f },
-    { mroom_obj_infoB6, 1, 36, 1.5707964f },
+    { mroom_obj_infoB0, 6, 1, 3.1415927f }, { mroom_obj_infoB0, 6, 2, 0.0f },         { mroom_obj_infoB0, 6, 8, -1.5707964f }, { mroom_obj_infoB0, 6, 4, 1.5707964f },
+    { mroom_obj_infoB1, 8, 3, 0.0f },       { mroom_obj_infoB1, 8, 12, 1.5707964f },  { mroom_obj_infoB2, 8, 9, -1.5707964f }, { mroom_obj_infoB2, 8, 10, 0.0f },
+    { mroom_obj_infoB2, 8, 6, 1.5707964f }, { mroom_obj_infoB2, 8, 5, 3.1415927f },   { mroom_obj_infoB3, 7, 11, 0.0f },       { mroom_obj_infoB3, 7, 14, 1.5707964f },
+    { mroom_obj_infoB3, 7, 7, 3.1415927f }, { mroom_obj_infoB3, 7, 13, -1.5707964f }, { mroom_obj_infoB4, 7, 15, 0.0f },       { mroom_obj_infoB5, 1, 17, 3.1415927f },
+    { mroom_obj_infoB5, 1, 18, 0.0f },      { mroom_obj_infoB5, 1, 24, -1.5707964f }, { mroom_obj_infoB5, 1, 20, 1.5707964f }, { mroom_obj_infoB6, 1, 33, 3.1415927f },
+    { mroom_obj_infoB6, 1, 34, 0.0f },      { mroom_obj_infoB6, 1, 40, -1.5707964f }, { mroom_obj_infoB6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoB[23] = {
-    { lroom_obj_infoB0, 7, 1, 3.1415927f },
-    { lroom_obj_infoB0, 7, 2, 0.0f },
-    { lroom_obj_infoB0, 7, 8, -1.5707964f },
-    { lroom_obj_infoB0, 7, 4, 1.5707964f },
-    { lroom_obj_infoB1, 7, 3, 0.0f },
-    { lroom_obj_infoB1, 7, 12, 1.5707964f },
-    { lroom_obj_infoB2, 7, 9, -1.5707964f },
-    { lroom_obj_infoB2, 7, 10, 0.0f },
-    { lroom_obj_infoB2, 7, 6, 1.5707964f },
-    { lroom_obj_infoB2, 7, 5, 3.1415927f },
-    { lroom_obj_infoB3, 6, 11, 0.0f },
-    { lroom_obj_infoB3, 6, 14, 1.5707964f },
-    { lroom_obj_infoB3, 6, 7, 3.1415927f },
-    { lroom_obj_infoB3, 6, 13, -1.5707964f },
-    { lroom_obj_infoB4, 6, 15, 0.0f },
-    { lroom_obj_infoB5, 1, 17, 3.1415927f },
-    { lroom_obj_infoB5, 1, 18, 0.0f },
-    { lroom_obj_infoB5, 1, 24, -1.5707964f },
-    { lroom_obj_infoB5, 1, 20, 1.5707964f },
-    { lroom_obj_infoB6, 1, 33, 3.1415927f },
-    { lroom_obj_infoB6, 1, 34, 0.0f },
-    { lroom_obj_infoB6, 1, 40, -1.5707964f },
-    { lroom_obj_infoB6, 1, 36, 1.5707964f },
+    { lroom_obj_infoB0, 7, 1, 3.1415927f }, { lroom_obj_infoB0, 7, 2, 0.0f },         { lroom_obj_infoB0, 7, 8, -1.5707964f }, { lroom_obj_infoB0, 7, 4, 1.5707964f },
+    { lroom_obj_infoB1, 7, 3, 0.0f },       { lroom_obj_infoB1, 7, 12, 1.5707964f },  { lroom_obj_infoB2, 7, 9, -1.5707964f }, { lroom_obj_infoB2, 7, 10, 0.0f },
+    { lroom_obj_infoB2, 7, 6, 1.5707964f }, { lroom_obj_infoB2, 7, 5, 3.1415927f },   { lroom_obj_infoB3, 6, 11, 0.0f },       { lroom_obj_infoB3, 6, 14, 1.5707964f },
+    { lroom_obj_infoB3, 6, 7, 3.1415927f }, { lroom_obj_infoB3, 6, 13, -1.5707964f }, { lroom_obj_infoB4, 6, 15, 0.0f },       { lroom_obj_infoB5, 1, 17, 3.1415927f },
+    { lroom_obj_infoB5, 1, 18, 0.0f },      { lroom_obj_infoB5, 1, 24, -1.5707964f }, { lroom_obj_infoB5, 1, 20, 1.5707964f }, { lroom_obj_infoB6, 1, 33, 3.1415927f },
+    { lroom_obj_infoB6, 1, 34, 0.0f },      { lroom_obj_infoB6, 1, 40, -1.5707964f }, { lroom_obj_infoB6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoB_2[23] = {
-    { lroom_obj_infoB0_2, 12, 1, 3.1415927f },
-    { lroom_obj_infoB0_2, 12, 2, 0.0f },
-    { lroom_obj_infoB0_2, 12, 8, -1.5707964f },
-    { lroom_obj_infoB0_2, 12, 4, 1.5707964f },
-    { lroom_obj_infoB1_2, 10, 3, 0.0f },
-    { lroom_obj_infoB1_2, 10, 12, 1.5707964f },
-    { lroom_obj_infoB2_2, 16, 9, -1.5707964f },
-    { lroom_obj_infoB2_2, 16, 10, 0.0f },
-    { lroom_obj_infoB2_2, 16, 6, 1.5707964f },
-    { lroom_obj_infoB2_2, 16, 5, 3.1415927f },
-    { lroom_obj_infoB3_2, 11, 11, 0.0f },
-    { lroom_obj_infoB3_2, 11, 14, 1.5707964f },
-    { lroom_obj_infoB3_2, 11, 7, 3.1415927f },
-    { lroom_obj_infoB3_2, 11, 13, -1.5707964f },
-    { lroom_obj_infoB4_2, 10, 15, 0.0f },
-    { lroom_obj_infoB5, 1, 17, 3.1415927f },
-    { lroom_obj_infoB5, 1, 18, 0.0f },
-    { lroom_obj_infoB5, 1, 24, -1.5707964f },
-    { lroom_obj_infoB5, 1, 20, 1.5707964f },
-    { lroom_obj_infoB6, 1, 33, 3.1415927f },
-    { lroom_obj_infoB6, 1, 34, 0.0f },
-    { lroom_obj_infoB6, 1, 40, -1.5707964f },
-    { lroom_obj_infoB6, 1, 36, 1.5707964f },
+    { lroom_obj_infoB0_2, 12, 1, 3.1415927f },  { lroom_obj_infoB0_2, 12, 2, 0.0f },         { lroom_obj_infoB0_2, 12, 8, -1.5707964f },
+    { lroom_obj_infoB0_2, 12, 4, 1.5707964f },  { lroom_obj_infoB1_2, 10, 3, 0.0f },         { lroom_obj_infoB1_2, 10, 12, 1.5707964f },
+    { lroom_obj_infoB2_2, 16, 9, -1.5707964f }, { lroom_obj_infoB2_2, 16, 10, 0.0f },        { lroom_obj_infoB2_2, 16, 6, 1.5707964f },
+    { lroom_obj_infoB2_2, 16, 5, 3.1415927f },  { lroom_obj_infoB3_2, 11, 11, 0.0f },        { lroom_obj_infoB3_2, 11, 14, 1.5707964f },
+    { lroom_obj_infoB3_2, 11, 7, 3.1415927f },  { lroom_obj_infoB3_2, 11, 13, -1.5707964f }, { lroom_obj_infoB4_2, 10, 15, 0.0f },
+    { lroom_obj_infoB5, 1, 17, 3.1415927f },    { lroom_obj_infoB5, 1, 18, 0.0f },           { lroom_obj_infoB5, 1, 24, -1.5707964f },
+    { lroom_obj_infoB5, 1, 20, 1.5707964f },    { lroom_obj_infoB6, 1, 33, 3.1415927f },     { lroom_obj_infoB6, 1, 34, 0.0f },
+    { lroom_obj_infoB6, 1, 40, -1.5707964f },   { lroom_obj_infoB6, 1, 36, 1.5707964f },
 };
 char* sroom_obj_infoC0[5] = { "ANM_sd3s0n00", "ANM_sd3s0n01", "ANM_sd3s0n30", "ANM_sd3s0n40", "ANM_sd3s0n80" };
 char* sroom_obj_infoC1[5] = { "ANM_sd3s1n00", "ANM_sd3s1n01", "ANM_sd3s1n30", "ANM_sd3s1n40", "ANM_sd3s1n80" };
@@ -784,174 +565,60 @@ char* lroom_obj_infoC3[6] = { "ANM_sd3l3n00", "ANM_sd3l3n01", "ANM_sd3l3n30", "A
 char* lroom_obj_infoC4[6] = { "ANM_sd3l4n00", "ANM_sd3l4n01", "ANM_sd3l4n30", "ANM_sd3l4n40", "ANM_sd3l4n50", "ANM_sd3l4n60" };
 
 char* lroom_obj_infoC0_2[12] = {
-    "ANM_sd3l0n00",
-    "ANM_sd3l0n01",
-    "ANM_sd3l0n30",
-    "ANM_sd3l0n40",
-    "ANM_sd3l0n41",
-    "ANM_sd3l0n50",
-    "ANM_sd3l0n60",
-    "ANM_sd3l0n01",
-    "ANM_sd3l0n30",
-    "ANM_sd3l0n40",
-    "ANM_sd3l0n41",
-    "ANM_sd3l0n50",
+    "ANM_sd3l0n00", "ANM_sd3l0n01", "ANM_sd3l0n30", "ANM_sd3l0n40", "ANM_sd3l0n41", "ANM_sd3l0n50",
+    "ANM_sd3l0n60", "ANM_sd3l0n01", "ANM_sd3l0n30", "ANM_sd3l0n40", "ANM_sd3l0n41", "ANM_sd3l0n50",
 };
 char* lroom_obj_infoC1_2[10] = {
-    "ANM_sd3l1n00",
-    "ANM_sd3l1n01",
-    "ANM_sd3l1n30",
-    "ANM_sd3l1n31",
-    "ANM_sd3l1n40",
-    "ANM_sd3l1n50",
-    "ANM_sd3l1n60",
-    "ANM_sd3l1n01",
-    "ANM_sd3l1n30",
-    "ANM_sd3l1n31",
+    "ANM_sd3l1n00", "ANM_sd3l1n01", "ANM_sd3l1n30", "ANM_sd3l1n31", "ANM_sd3l1n40", "ANM_sd3l1n50", "ANM_sd3l1n60", "ANM_sd3l1n01", "ANM_sd3l1n30", "ANM_sd3l1n31",
 };
 char* lroom_obj_infoC2_2[13] = {
-    "ANM_sd3l2n00",
-    "ANM_sd3l2n01",
-    "ANM_sd3l2n30",
-    "ANM_sd3l2n40",
-    "ANM_sd3l2n41",
-    "ANM_sd3l2n50",
-    "ANM_sd3l2n60",
-    "ANM_sd3l2n00",
-    "ANM_sd3l2n30",
-    "ANM_sd3l2n40",
-    "ANM_sd3l2n41",
-    "ANM_sd3l2n50",
-    "ANM_sd3l2n60",
+    "ANM_sd3l2n00", "ANM_sd3l2n01", "ANM_sd3l2n30", "ANM_sd3l2n40", "ANM_sd3l2n41", "ANM_sd3l2n50", "ANM_sd3l2n60",
+    "ANM_sd3l2n00", "ANM_sd3l2n30", "ANM_sd3l2n40", "ANM_sd3l2n41", "ANM_sd3l2n50", "ANM_sd3l2n60",
 };
 char* lroom_obj_infoC3_2[11] = {
-    "ANM_sd3l3n00",
-    "ANM_sd3l3n01",
-    "ANM_sd3l3n30",
-    "ANM_sd3l3n40",
-    "ANM_sd3l3n50",
-    "ANM_sd3l3n60",
-    "ANM_sd3l3n00",
-    "ANM_sd3l3n30",
-    "ANM_sd3l3n40",
-    "ANM_sd3l3n50",
-    "ANM_sd3l3n60",
+    "ANM_sd3l3n00", "ANM_sd3l3n01", "ANM_sd3l3n30", "ANM_sd3l3n40", "ANM_sd3l3n50", "ANM_sd3l3n60",
+    "ANM_sd3l3n00", "ANM_sd3l3n30", "ANM_sd3l3n40", "ANM_sd3l3n50", "ANM_sd3l3n60",
 };
 char* lroom_obj_infoC4_2[10] = {
-    "ANM_sd3l4n00",
-    "ANM_sd3l4n01",
-    "ANM_sd3l4n30",
-    "ANM_sd3l4n40",
-    "ANM_sd3l4n50",
-    "ANM_sd3l4n60",
-    "ANM_sd3l4n00",
-    "ANM_sd3l4n40",
-    "ANM_sd3l4n50",
-    "ANM_sd3l4n60",
+    "ANM_sd3l4n00", "ANM_sd3l4n01", "ANM_sd3l4n30", "ANM_sd3l4n40", "ANM_sd3l4n50", "ANM_sd3l4n60", "ANM_sd3l4n00", "ANM_sd3l4n40", "ANM_sd3l4n50", "ANM_sd3l4n60",
 };
 
 char* lroom_obj_infoC5[1] = { "ANM_sd3l5n00" };
 char* lroom_obj_infoC6[1] = { "ANM_sd3l6n00" };
 
 ROOM_INFO sroom_infoC[23] = {
-    { sroom_obj_infoC0, 5, 1, 3.1415927f },
-    { sroom_obj_infoC0, 5, 2, 0.0f },
-    { sroom_obj_infoC0, 5, 8, -1.5707964f },
-    { sroom_obj_infoC0, 5, 4, 1.5707964f },
-    { sroom_obj_infoC1, 5, 3, 0.0f },
-    { sroom_obj_infoC1, 5, 12, 1.5707964f },
-    { sroom_obj_infoC2, 5, 9, -1.5707964f },
-    { sroom_obj_infoC2, 5, 10, 0.0f },
-    { sroom_obj_infoC2, 5, 6, 1.5707964f },
-    { sroom_obj_infoC2, 5, 5, 3.1415927f },
-    { sroom_obj_infoC3, 4, 11, 0.0f },
-    { sroom_obj_infoC3, 4, 14, 1.5707964f },
-    { sroom_obj_infoC3, 4, 7, 3.1415927f },
-    { sroom_obj_infoC3, 4, 13, -1.5707964f },
-    { sroom_obj_infoC4, 4, 15, 0.0f },
-    { sroom_obj_infoC5, 1, 17, 3.1415927f },
-    { sroom_obj_infoC5, 1, 18, 0.0f },
-    { sroom_obj_infoC5, 1, 24, -1.5707964f },
-    { sroom_obj_infoC5, 1, 20, 1.5707964f },
-    { sroom_obj_infoC6, 1, 33, 3.1415927f },
-    { sroom_obj_infoC6, 1, 34, 0.0f },
-    { sroom_obj_infoC6, 1, 40, -1.5707964f },
-    { sroom_obj_infoC6, 1, 36, 1.5707964f },
+    { sroom_obj_infoC0, 5, 1, 3.1415927f }, { sroom_obj_infoC0, 5, 2, 0.0f },         { sroom_obj_infoC0, 5, 8, -1.5707964f }, { sroom_obj_infoC0, 5, 4, 1.5707964f },
+    { sroom_obj_infoC1, 5, 3, 0.0f },       { sroom_obj_infoC1, 5, 12, 1.5707964f },  { sroom_obj_infoC2, 5, 9, -1.5707964f }, { sroom_obj_infoC2, 5, 10, 0.0f },
+    { sroom_obj_infoC2, 5, 6, 1.5707964f }, { sroom_obj_infoC2, 5, 5, 3.1415927f },   { sroom_obj_infoC3, 4, 11, 0.0f },       { sroom_obj_infoC3, 4, 14, 1.5707964f },
+    { sroom_obj_infoC3, 4, 7, 3.1415927f }, { sroom_obj_infoC3, 4, 13, -1.5707964f }, { sroom_obj_infoC4, 4, 15, 0.0f },       { sroom_obj_infoC5, 1, 17, 3.1415927f },
+    { sroom_obj_infoC5, 1, 18, 0.0f },      { sroom_obj_infoC5, 1, 24, -1.5707964f }, { sroom_obj_infoC5, 1, 20, 1.5707964f }, { sroom_obj_infoC6, 1, 33, 3.1415927f },
+    { sroom_obj_infoC6, 1, 34, 0.0f },      { sroom_obj_infoC6, 1, 40, -1.5707964f }, { sroom_obj_infoC6, 1, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoC[23] = {
-    { mroom_obj_infoC0, 7, 1, 3.1415927f },
-    { mroom_obj_infoC0, 7, 2, 0.0f },
-    { mroom_obj_infoC0, 7, 8, -1.5707964f },
-    { mroom_obj_infoC0, 7, 4, 1.5707964f },
-    { mroom_obj_infoC1, 8, 3, 0.0f },
-    { mroom_obj_infoC1, 8, 12, 1.5707964f },
-    { mroom_obj_infoC2, 8, 9, -1.5707964f },
-    { mroom_obj_infoC2, 8, 10, 0.0f },
-    { mroom_obj_infoC2, 8, 6, 1.5707964f },
-    { mroom_obj_infoC2, 8, 5, 3.1415927f },
-    { mroom_obj_infoC3, 7, 11, 0.0f },
-    { mroom_obj_infoC3, 7, 14, 1.5707964f },
-    { mroom_obj_infoC3, 7, 7, 3.1415927f },
-    { mroom_obj_infoC3, 7, 13, -1.5707964f },
-    { mroom_obj_infoC4, 7, 15, 0.0f },
-    { mroom_obj_infoC5, 1, 17, 3.1415927f },
-    { mroom_obj_infoC5, 1, 18, 0.0f },
-    { mroom_obj_infoC5, 1, 24, -1.5707964f },
-    { mroom_obj_infoC5, 1, 20, 1.5707964f },
-    { mroom_obj_infoC6, 1, 33, 3.1415927f },
-    { mroom_obj_infoC6, 1, 34, 0.0f },
-    { mroom_obj_infoC6, 1, 40, -1.5707964f },
-    { mroom_obj_infoC6, 1, 36, 1.5707964f },
+    { mroom_obj_infoC0, 7, 1, 3.1415927f }, { mroom_obj_infoC0, 7, 2, 0.0f },         { mroom_obj_infoC0, 7, 8, -1.5707964f }, { mroom_obj_infoC0, 7, 4, 1.5707964f },
+    { mroom_obj_infoC1, 8, 3, 0.0f },       { mroom_obj_infoC1, 8, 12, 1.5707964f },  { mroom_obj_infoC2, 8, 9, -1.5707964f }, { mroom_obj_infoC2, 8, 10, 0.0f },
+    { mroom_obj_infoC2, 8, 6, 1.5707964f }, { mroom_obj_infoC2, 8, 5, 3.1415927f },   { mroom_obj_infoC3, 7, 11, 0.0f },       { mroom_obj_infoC3, 7, 14, 1.5707964f },
+    { mroom_obj_infoC3, 7, 7, 3.1415927f }, { mroom_obj_infoC3, 7, 13, -1.5707964f }, { mroom_obj_infoC4, 7, 15, 0.0f },       { mroom_obj_infoC5, 1, 17, 3.1415927f },
+    { mroom_obj_infoC5, 1, 18, 0.0f },      { mroom_obj_infoC5, 1, 24, -1.5707964f }, { mroom_obj_infoC5, 1, 20, 1.5707964f }, { mroom_obj_infoC6, 1, 33, 3.1415927f },
+    { mroom_obj_infoC6, 1, 34, 0.0f },      { mroom_obj_infoC6, 1, 40, -1.5707964f }, { mroom_obj_infoC6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoC[23] = {
-    { lroom_obj_infoC0, 7, 1, 3.1415927f },
-    { lroom_obj_infoC0, 7, 2, 0.0f },
-    { lroom_obj_infoC0, 7, 8, -1.5707964f },
-    { lroom_obj_infoC0, 7, 4, 1.5707964f },
-    { lroom_obj_infoC1, 7, 3, 0.0f },
-    { lroom_obj_infoC1, 7, 12, 1.5707964f },
-    { lroom_obj_infoC2, 7, 9, -1.5707964f },
-    { lroom_obj_infoC2, 7, 10, 0.0f },
-    { lroom_obj_infoC2, 7, 6, 1.5707964f },
-    { lroom_obj_infoC2, 7, 5, 3.1415927f },
-    { lroom_obj_infoC3, 6, 11, 0.0f },
-    { lroom_obj_infoC3, 6, 14, 1.5707964f },
-    { lroom_obj_infoC3, 6, 7, 3.1415927f },
-    { lroom_obj_infoC3, 6, 13, -1.5707964f },
-    { lroom_obj_infoC4, 6, 15, 0.0f },
-    { lroom_obj_infoC5, 1, 17, 3.1415927f },
-    { lroom_obj_infoC5, 1, 18, 0.0f },
-    { lroom_obj_infoC5, 1, 24, -1.5707964f },
-    { lroom_obj_infoC5, 1, 20, 1.5707964f },
-    { lroom_obj_infoC6, 1, 33, 3.1415927f },
-    { lroom_obj_infoC6, 1, 34, 0.0f },
-    { lroom_obj_infoC6, 1, 40, -1.5707964f },
-    { lroom_obj_infoC6, 1, 36, 1.5707964f },
+    { lroom_obj_infoC0, 7, 1, 3.1415927f }, { lroom_obj_infoC0, 7, 2, 0.0f },         { lroom_obj_infoC0, 7, 8, -1.5707964f }, { lroom_obj_infoC0, 7, 4, 1.5707964f },
+    { lroom_obj_infoC1, 7, 3, 0.0f },       { lroom_obj_infoC1, 7, 12, 1.5707964f },  { lroom_obj_infoC2, 7, 9, -1.5707964f }, { lroom_obj_infoC2, 7, 10, 0.0f },
+    { lroom_obj_infoC2, 7, 6, 1.5707964f }, { lroom_obj_infoC2, 7, 5, 3.1415927f },   { lroom_obj_infoC3, 6, 11, 0.0f },       { lroom_obj_infoC3, 6, 14, 1.5707964f },
+    { lroom_obj_infoC3, 6, 7, 3.1415927f }, { lroom_obj_infoC3, 6, 13, -1.5707964f }, { lroom_obj_infoC4, 6, 15, 0.0f },       { lroom_obj_infoC5, 1, 17, 3.1415927f },
+    { lroom_obj_infoC5, 1, 18, 0.0f },      { lroom_obj_infoC5, 1, 24, -1.5707964f }, { lroom_obj_infoC5, 1, 20, 1.5707964f }, { lroom_obj_infoC6, 1, 33, 3.1415927f },
+    { lroom_obj_infoC6, 1, 34, 0.0f },      { lroom_obj_infoC6, 1, 40, -1.5707964f }, { lroom_obj_infoC6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoC_2[23] = {
-    { lroom_obj_infoC0_2, 12, 1, 3.1415927f },
-    { lroom_obj_infoC0_2, 12, 2, 0.0f },
-    { lroom_obj_infoC0_2, 12, 8, -1.5707964f },
-    { lroom_obj_infoC0_2, 12, 4, 1.5707964f },
-    { lroom_obj_infoC1_2, 10, 3, 0.0f },
-    { lroom_obj_infoC1_2, 10, 12, 1.5707964f },
-    { lroom_obj_infoC2_2, 13, 9, -1.5707964f },
-    { lroom_obj_infoC2_2, 13, 10, 0.0f },
-    { lroom_obj_infoC2_2, 13, 6, 1.5707964f },
-    { lroom_obj_infoC2_2, 13, 5, 3.1415927f },
-    { lroom_obj_infoC3_2, 11, 11, 0.0f },
-    { lroom_obj_infoC3_2, 11, 14, 1.5707964f },
-    { lroom_obj_infoC3_2, 11, 7, 3.1415927f },
-    { lroom_obj_infoC3_2, 11, 13, -1.5707964f },
-    { lroom_obj_infoC4_2, 10, 15, 0.0f },
-    { lroom_obj_infoC5, 1, 17, 3.1415927f },
-    { lroom_obj_infoC5, 1, 18, 0.0f },
-    { lroom_obj_infoC5, 1, 24, -1.5707964f },
-    { lroom_obj_infoC5, 1, 20, 1.5707964f },
-    { lroom_obj_infoC6, 1, 33, 3.1415927f },
-    { lroom_obj_infoC6, 1, 34, 0.0f },
-    { lroom_obj_infoC6, 1, 40, -1.5707964f },
-    { lroom_obj_infoC6, 1, 36, 1.5707964f },
+    { lroom_obj_infoC0_2, 12, 1, 3.1415927f },  { lroom_obj_infoC0_2, 12, 2, 0.0f },         { lroom_obj_infoC0_2, 12, 8, -1.5707964f },
+    { lroom_obj_infoC0_2, 12, 4, 1.5707964f },  { lroom_obj_infoC1_2, 10, 3, 0.0f },         { lroom_obj_infoC1_2, 10, 12, 1.5707964f },
+    { lroom_obj_infoC2_2, 13, 9, -1.5707964f }, { lroom_obj_infoC2_2, 13, 10, 0.0f },        { lroom_obj_infoC2_2, 13, 6, 1.5707964f },
+    { lroom_obj_infoC2_2, 13, 5, 3.1415927f },  { lroom_obj_infoC3_2, 11, 11, 0.0f },        { lroom_obj_infoC3_2, 11, 14, 1.5707964f },
+    { lroom_obj_infoC3_2, 11, 7, 3.1415927f },  { lroom_obj_infoC3_2, 11, 13, -1.5707964f }, { lroom_obj_infoC4_2, 10, 15, 0.0f },
+    { lroom_obj_infoC5, 1, 17, 3.1415927f },    { lroom_obj_infoC5, 1, 18, 0.0f },           { lroom_obj_infoC5, 1, 24, -1.5707964f },
+    { lroom_obj_infoC5, 1, 20, 1.5707964f },    { lroom_obj_infoC6, 1, 33, 3.1415927f },     { lroom_obj_infoC6, 1, 34, 0.0f },
+    { lroom_obj_infoC6, 1, 40, -1.5707964f },   { lroom_obj_infoC6, 1, 36, 1.5707964f },
 };
 char* sroom_obj_infoX0[6] = { "ANM_sd4s0n00", "ANM_sd4s0n01", "ANM_sd4s0n02", "ANM_sd4s0n03", "ANM_sd4s0n04", "ANM_sd4s0n05" };
 char* sroom_obj_infoX1[2] = { "ANM_sd4s1n00", "ANM_sd4s1n01" };
@@ -975,79 +642,28 @@ char* lroom_obj_infoX4[3] = { "ANM_sd4l4n00", "ANM_sd4l4n30", "ANM_sd4l4n31" };
 char* lroom_obj_infoX5[1] = { "ANM_sd4l0n00" };
 char* lroom_obj_infoX6[1] = { "ANM_sd4l6n00" };
 ROOM_INFO sroom_infoX[23] = {
-    { sroom_obj_infoX0, 6, 1, 3.1415927f },
-    { sroom_obj_infoX0, 6, 2, 0.0f },
-    { sroom_obj_infoX0, 6, 8, -1.5707964f },
-    { sroom_obj_infoX0, 6, 4, 1.5707964f },
-    { sroom_obj_infoX1, 2, 3, 0.0f },
-    { sroom_obj_infoX1, 2, 12, 1.5707964f },
-    { sroom_obj_infoX2, 2, 9, -1.5707964f },
-    { sroom_obj_infoX2, 2, 10, 0.0f },
-    { sroom_obj_infoX2, 2, 6, 1.5707964f },
-    { sroom_obj_infoX2, 2, 5, 3.1415927f },
-    { sroom_obj_infoX3, 2, 11, 0.0f },
-    { sroom_obj_infoX3, 2, 14, 1.5707964f },
-    { sroom_obj_infoX3, 2, 7, 3.1415927f },
-    { sroom_obj_infoX3, 2, 13, -1.5707964f },
-    { sroom_obj_infoX4, 2, 15, 0.0f },
-    { sroom_obj_infoX5, 1, 17, 3.1415927f },
-    { sroom_obj_infoX5, 1, 18, 0.0f },
-    { sroom_obj_infoX5, 1, 24, -1.5707964f },
-    { sroom_obj_infoX5, 1, 20, 1.5707964f },
-    { sroom_obj_infoX6, 1, 33, 3.1415927f },
-    { sroom_obj_infoX6, 1, 34, 0.0f },
-    { sroom_obj_infoX6, 1, 40, -1.5707964f },
-    { sroom_obj_infoX6, 1, 36, 1.5707964f },
+    { sroom_obj_infoX0, 6, 1, 3.1415927f }, { sroom_obj_infoX0, 6, 2, 0.0f },         { sroom_obj_infoX0, 6, 8, -1.5707964f }, { sroom_obj_infoX0, 6, 4, 1.5707964f },
+    { sroom_obj_infoX1, 2, 3, 0.0f },       { sroom_obj_infoX1, 2, 12, 1.5707964f },  { sroom_obj_infoX2, 2, 9, -1.5707964f }, { sroom_obj_infoX2, 2, 10, 0.0f },
+    { sroom_obj_infoX2, 2, 6, 1.5707964f }, { sroom_obj_infoX2, 2, 5, 3.1415927f },   { sroom_obj_infoX3, 2, 11, 0.0f },       { sroom_obj_infoX3, 2, 14, 1.5707964f },
+    { sroom_obj_infoX3, 2, 7, 3.1415927f }, { sroom_obj_infoX3, 2, 13, -1.5707964f }, { sroom_obj_infoX4, 2, 15, 0.0f },       { sroom_obj_infoX5, 1, 17, 3.1415927f },
+    { sroom_obj_infoX5, 1, 18, 0.0f },      { sroom_obj_infoX5, 1, 24, -1.5707964f }, { sroom_obj_infoX5, 1, 20, 1.5707964f }, { sroom_obj_infoX6, 1, 33, 3.1415927f },
+    { sroom_obj_infoX6, 1, 34, 0.0f },      { sroom_obj_infoX6, 1, 40, -1.5707964f }, { sroom_obj_infoX6, 1, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoX[23] = {
-    { mroom_obj_infoX0, 4, 1, 3.1415927f },
-    { mroom_obj_infoX0, 4, 2, 0.0f },
-    { mroom_obj_infoX0, 4, 8, -1.5707964f },
-    { mroom_obj_infoX0, 4, 4, 1.5707964f },
-    { mroom_obj_infoX1, 3, 3, 0.0f },
-    { mroom_obj_infoX1, 3, 12, 1.5707964f },
-    { mroom_obj_infoX2, 3, 9, -1.5707964f },
-    { mroom_obj_infoX2, 3, 10, 0.0f },
-    { mroom_obj_infoX2, 3, 6, 1.5707964f },
-    { mroom_obj_infoX2, 3, 5, 3.1415927f },
-    { mroom_obj_infoX3, 3, 11, 0.0f },
-    { mroom_obj_infoX3, 3, 14, 1.5707964f },
-    { mroom_obj_infoX3, 3, 7, 3.1415927f },
-    { mroom_obj_infoX3, 3, 13, -1.5707964f },
-    { mroom_obj_infoX4, 3, 15, 0.0f },
-    { mroom_obj_infoX5, 1, 17, 3.1415927f },
-    { mroom_obj_infoX5, 1, 18, 0.0f },
-    { mroom_obj_infoX5, 1, 24, -1.5707964f },
-    { mroom_obj_infoX5, 1, 20, 1.5707964f },
-    { mroom_obj_infoX6, 1, 33, 3.1415927f },
-    { mroom_obj_infoX6, 1, 34, 0.0f },
-    { mroom_obj_infoX6, 1, 40, -1.5707964f },
-    { mroom_obj_infoX6, 1, 36, 1.5707964f },
+    { mroom_obj_infoX0, 4, 1, 3.1415927f }, { mroom_obj_infoX0, 4, 2, 0.0f },         { mroom_obj_infoX0, 4, 8, -1.5707964f }, { mroom_obj_infoX0, 4, 4, 1.5707964f },
+    { mroom_obj_infoX1, 3, 3, 0.0f },       { mroom_obj_infoX1, 3, 12, 1.5707964f },  { mroom_obj_infoX2, 3, 9, -1.5707964f }, { mroom_obj_infoX2, 3, 10, 0.0f },
+    { mroom_obj_infoX2, 3, 6, 1.5707964f }, { mroom_obj_infoX2, 3, 5, 3.1415927f },   { mroom_obj_infoX3, 3, 11, 0.0f },       { mroom_obj_infoX3, 3, 14, 1.5707964f },
+    { mroom_obj_infoX3, 3, 7, 3.1415927f }, { mroom_obj_infoX3, 3, 13, -1.5707964f }, { mroom_obj_infoX4, 3, 15, 0.0f },       { mroom_obj_infoX5, 1, 17, 3.1415927f },
+    { mroom_obj_infoX5, 1, 18, 0.0f },      { mroom_obj_infoX5, 1, 24, -1.5707964f }, { mroom_obj_infoX5, 1, 20, 1.5707964f }, { mroom_obj_infoX6, 1, 33, 3.1415927f },
+    { mroom_obj_infoX6, 1, 34, 0.0f },      { mroom_obj_infoX6, 1, 40, -1.5707964f }, { mroom_obj_infoX6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoX[23] = {
-    { lroom_obj_infoX0, 4, 1, 3.1415927f },
-    { lroom_obj_infoX0, 4, 2, 0.0f },
-    { lroom_obj_infoX0, 4, 8, -1.5707964f },
-    { lroom_obj_infoX0, 4, 4, 1.5707964f },
-    { lroom_obj_infoX1, 3, 3, 0.0f },
-    { lroom_obj_infoX1, 3, 12, 1.5707964f },
-    { lroom_obj_infoX2, 3, 9, -1.5707964f },
-    { lroom_obj_infoX2, 3, 10, 0.0f },
-    { lroom_obj_infoX2, 3, 6, 1.5707964f },
-    { lroom_obj_infoX2, 3, 5, 3.1415927f },
-    { lroom_obj_infoX3, 3, 11, 0.0f },
-    { lroom_obj_infoX3, 3, 14, 1.5707964f },
-    { lroom_obj_infoX3, 3, 7, 3.1415927f },
-    { lroom_obj_infoX3, 3, 13, -1.5707964f },
-    { lroom_obj_infoX4, 3, 15, 0.0f },
-    { lroom_obj_infoX5, 1, 17, 3.1415927f },
-    { lroom_obj_infoX5, 1, 18, 0.0f },
-    { lroom_obj_infoX5, 1, 24, -1.5707964f },
-    { lroom_obj_infoX5, 1, 20, 1.5707964f },
-    { lroom_obj_infoX6, 1, 33, 3.1415927f },
-    { lroom_obj_infoX6, 1, 34, 0.0f },
-    { lroom_obj_infoX6, 1, 40, -1.5707964f },
-    { lroom_obj_infoX6, 1, 36, 1.5707964f },
+    { lroom_obj_infoX0, 4, 1, 3.1415927f }, { lroom_obj_infoX0, 4, 2, 0.0f },         { lroom_obj_infoX0, 4, 8, -1.5707964f }, { lroom_obj_infoX0, 4, 4, 1.5707964f },
+    { lroom_obj_infoX1, 3, 3, 0.0f },       { lroom_obj_infoX1, 3, 12, 1.5707964f },  { lroom_obj_infoX2, 3, 9, -1.5707964f }, { lroom_obj_infoX2, 3, 10, 0.0f },
+    { lroom_obj_infoX2, 3, 6, 1.5707964f }, { lroom_obj_infoX2, 3, 5, 3.1415927f },   { lroom_obj_infoX3, 3, 11, 0.0f },       { lroom_obj_infoX3, 3, 14, 1.5707964f },
+    { lroom_obj_infoX3, 3, 7, 3.1415927f }, { lroom_obj_infoX3, 3, 13, -1.5707964f }, { lroom_obj_infoX4, 3, 15, 0.0f },       { lroom_obj_infoX5, 1, 17, 3.1415927f },
+    { lroom_obj_infoX5, 1, 18, 0.0f },      { lroom_obj_infoX5, 1, 24, -1.5707964f }, { lroom_obj_infoX5, 1, 20, 1.5707964f }, { lroom_obj_infoX6, 1, 33, 3.1415927f },
+    { lroom_obj_infoX6, 1, 34, 0.0f },      { lroom_obj_infoX6, 1, 40, -1.5707964f }, { lroom_obj_infoX6, 1, 36, 1.5707964f },
 };
 char* sroom_obj_info40[5] = { "ANM_sd5s0n00", "ANM_sd5s0n01", "ANM_sd5s0n30", "ANM_sd5s0n40", "ANM_sd5s0n80" };
 char* sroom_obj_info41[5] = { "ANM_sd5s1n00", "ANM_sd5s1n01", "ANM_sd5s1n30", "ANM_sd5s1n40", "ANM_sd5s1n80" };
@@ -1070,174 +686,60 @@ char* lroom_obj_info43[6] = { "ANM_sd5l3n00", "ANM_sd5l3n01", "ANM_sd5l3n30", "A
 char* lroom_obj_info44[6] = { "ANM_sd5l4n00", "ANM_sd5l4n01", "ANM_sd5l4n30", "ANM_sd5l4n31", "ANM_sd5l4n40", "ANM_sd5l4n70" };
 
 char* lroom_obj_info40_2[12] = {
-    "ANM_sd5l0n00",
-    "ANM_sd5l0n01",
-    "ANM_sd5l0n30",
-    "ANM_sd5l0n31",
-    "ANM_sd5l0n40",
-    "ANM_sd5l0n41",
-    "ANM_sd5l0n70",
-    "ANM_sd5l0n01",
-    "ANM_sd5l0n30",
-    "ANM_sd5l0n31",
-    "ANM_sd5l0n40",
-    "ANM_sd5l0n41",
+    "ANM_sd5l0n00", "ANM_sd5l0n01", "ANM_sd5l0n30", "ANM_sd5l0n31", "ANM_sd5l0n40", "ANM_sd5l0n41",
+    "ANM_sd5l0n70", "ANM_sd5l0n01", "ANM_sd5l0n30", "ANM_sd5l0n31", "ANM_sd5l0n40", "ANM_sd5l0n41",
 };
 char* lroom_obj_info41_2[10] = {
-    "ANM_sd5l1n00",
-    "ANM_sd5l1n01",
-    "ANM_sd5l1n30",
-    "ANM_sd5l1n31",
-    "ANM_sd5l1n40",
-    "ANM_sd5l1n41",
-    "ANM_sd5l1n70",
-    "ANM_sd5l1n01",
-    "ANM_sd5l1n31",
-    "ANM_sd5l1n41",
+    "ANM_sd5l1n00", "ANM_sd5l1n01", "ANM_sd5l1n30", "ANM_sd5l1n31", "ANM_sd5l1n40", "ANM_sd5l1n41", "ANM_sd5l1n70", "ANM_sd5l1n01", "ANM_sd5l1n31", "ANM_sd5l1n41",
 };
 char* lroom_obj_info42_2[13] = {
-    "ANM_sd5l2n00",
-    "ANM_sd5l2n01",
-    "ANM_sd5l2n30",
-    "ANM_sd5l2n31",
-    "ANM_sd5l2n40",
-    "ANM_sd5l2n41",
-    "ANM_sd5l2n70",
-    "ANM_sd5l2n00",
-    "ANM_sd5l2n30",
-    "ANM_sd5l2n31",
-    "ANM_sd5l2n40",
-    "ANM_sd5l2n41",
-    "ANM_sd5l2n70",
+    "ANM_sd5l2n00", "ANM_sd5l2n01", "ANM_sd5l2n30", "ANM_sd5l2n31", "ANM_sd5l2n40", "ANM_sd5l2n41", "ANM_sd5l2n70",
+    "ANM_sd5l2n00", "ANM_sd5l2n30", "ANM_sd5l2n31", "ANM_sd5l2n40", "ANM_sd5l2n41", "ANM_sd5l2n70",
 };
 char* lroom_obj_info43_2[11] = {
-    "ANM_sd5l3n00",
-    "ANM_sd5l3n01",
-    "ANM_sd5l3n30",
-    "ANM_sd5l3n31",
-    "ANM_sd5l3n40",
-    "ANM_sd5l3n70",
-    "ANM_sd5l3n00",
-    "ANM_sd5l3n30",
-    "ANM_sd5l3n31",
-    "ANM_sd5l3n40",
-    "ANM_sd5l3n70",
+    "ANM_sd5l3n00", "ANM_sd5l3n01", "ANM_sd5l3n30", "ANM_sd5l3n31", "ANM_sd5l3n40", "ANM_sd5l3n70",
+    "ANM_sd5l3n00", "ANM_sd5l3n30", "ANM_sd5l3n31", "ANM_sd5l3n40", "ANM_sd5l3n70",
 };
 char* lroom_obj_info44_2[10] = {
-    "ANM_sd5l4n00",
-    "ANM_sd5l4n01",
-    "ANM_sd5l4n30",
-    "ANM_sd5l4n31",
-    "ANM_sd5l4n40",
-    "ANM_sd5l4n70",
-    "ANM_sd5l4n00",
-    "ANM_sd5l4n30",
-    "ANM_sd5l4n40",
-    "ANM_sd5l4n70",
+    "ANM_sd5l4n00", "ANM_sd5l4n01", "ANM_sd5l4n30", "ANM_sd5l4n31", "ANM_sd5l4n40", "ANM_sd5l4n70", "ANM_sd5l4n00", "ANM_sd5l4n30", "ANM_sd5l4n40", "ANM_sd5l4n70",
 };
 
 char* lroom_obj_info45[1] = { "ANM_sd5l5n00" };
 char* lroom_obj_info46[1] = { "ANM_sd5l6n00" };
 
 ROOM_INFO sroom_info4[23] = {
-    { sroom_obj_info40, 5, 1, 3.1415927f },
-    { sroom_obj_info40, 5, 2, 0.0f },
-    { sroom_obj_info40, 5, 8, -1.5707964f },
-    { sroom_obj_info40, 5, 4, 1.5707964f },
-    { sroom_obj_info41, 5, 3, 0.0f },
-    { sroom_obj_info41, 5, 12, 1.5707964f },
-    { sroom_obj_info42, 5, 9, -1.5707964f },
-    { sroom_obj_info42, 5, 10, 0.0f },
-    { sroom_obj_info42, 5, 6, 1.5707964f },
-    { sroom_obj_info42, 5, 5, 3.1415927f },
-    { sroom_obj_info43, 4, 11, 0.0f },
-    { sroom_obj_info43, 4, 14, 1.5707964f },
-    { sroom_obj_info43, 4, 7, 3.1415927f },
-    { sroom_obj_info43, 4, 13, -1.5707964f },
-    { sroom_obj_info44, 4, 15, 0.0f },
-    { sroom_obj_info45, 1, 17, 3.1415927f },
-    { sroom_obj_info45, 1, 18, 0.0f },
-    { sroom_obj_info45, 1, 24, -1.5707964f },
-    { sroom_obj_info45, 1, 20, 1.5707964f },
-    { sroom_obj_info46, 1, 33, 3.1415927f },
-    { sroom_obj_info46, 1, 34, 0.0f },
-    { sroom_obj_info46, 1, 40, -1.5707964f },
-    { sroom_obj_info46, 1, 36, 1.5707964f },
+    { sroom_obj_info40, 5, 1, 3.1415927f }, { sroom_obj_info40, 5, 2, 0.0f },         { sroom_obj_info40, 5, 8, -1.5707964f }, { sroom_obj_info40, 5, 4, 1.5707964f },
+    { sroom_obj_info41, 5, 3, 0.0f },       { sroom_obj_info41, 5, 12, 1.5707964f },  { sroom_obj_info42, 5, 9, -1.5707964f }, { sroom_obj_info42, 5, 10, 0.0f },
+    { sroom_obj_info42, 5, 6, 1.5707964f }, { sroom_obj_info42, 5, 5, 3.1415927f },   { sroom_obj_info43, 4, 11, 0.0f },       { sroom_obj_info43, 4, 14, 1.5707964f },
+    { sroom_obj_info43, 4, 7, 3.1415927f }, { sroom_obj_info43, 4, 13, -1.5707964f }, { sroom_obj_info44, 4, 15, 0.0f },       { sroom_obj_info45, 1, 17, 3.1415927f },
+    { sroom_obj_info45, 1, 18, 0.0f },      { sroom_obj_info45, 1, 24, -1.5707964f }, { sroom_obj_info45, 1, 20, 1.5707964f }, { sroom_obj_info46, 1, 33, 3.1415927f },
+    { sroom_obj_info46, 1, 34, 0.0f },      { sroom_obj_info46, 1, 40, -1.5707964f }, { sroom_obj_info46, 1, 36, 1.5707964f },
 };
 ROOM_INFO mroom_info4[23] = {
-    { mroom_obj_info40, 7, 1, 3.1415927f },
-    { mroom_obj_info40, 7, 2, 0.0f },
-    { mroom_obj_info40, 7, 8, -1.5707964f },
-    { mroom_obj_info40, 7, 4, 1.5707964f },
-    { mroom_obj_info41, 8, 3, 0.0f },
-    { mroom_obj_info41, 8, 12, 1.5707964f },
-    { mroom_obj_info42, 8, 9, -1.5707964f },
-    { mroom_obj_info42, 8, 10, 0.0f },
-    { mroom_obj_info42, 8, 6, 1.5707964f },
-    { mroom_obj_info42, 8, 5, 3.1415927f },
-    { mroom_obj_info43, 7, 11, 0.0f },
-    { mroom_obj_info43, 7, 14, 1.5707964f },
-    { mroom_obj_info43, 7, 7, 3.1415927f },
-    { mroom_obj_info43, 7, 13, -1.5707964f },
-    { mroom_obj_info44, 7, 15, 0.0f },
-    { mroom_obj_info45, 1, 17, 3.1415927f },
-    { mroom_obj_info45, 1, 18, 0.0f },
-    { mroom_obj_info45, 1, 24, -1.5707964f },
-    { mroom_obj_info45, 1, 20, 1.5707964f },
-    { mroom_obj_info46, 1, 33, 3.1415927f },
-    { mroom_obj_info46, 1, 34, 0.0f },
-    { mroom_obj_info46, 1, 40, -1.5707964f },
-    { mroom_obj_info46, 1, 36, 1.5707964f },
+    { mroom_obj_info40, 7, 1, 3.1415927f }, { mroom_obj_info40, 7, 2, 0.0f },         { mroom_obj_info40, 7, 8, -1.5707964f }, { mroom_obj_info40, 7, 4, 1.5707964f },
+    { mroom_obj_info41, 8, 3, 0.0f },       { mroom_obj_info41, 8, 12, 1.5707964f },  { mroom_obj_info42, 8, 9, -1.5707964f }, { mroom_obj_info42, 8, 10, 0.0f },
+    { mroom_obj_info42, 8, 6, 1.5707964f }, { mroom_obj_info42, 8, 5, 3.1415927f },   { mroom_obj_info43, 7, 11, 0.0f },       { mroom_obj_info43, 7, 14, 1.5707964f },
+    { mroom_obj_info43, 7, 7, 3.1415927f }, { mroom_obj_info43, 7, 13, -1.5707964f }, { mroom_obj_info44, 7, 15, 0.0f },       { mroom_obj_info45, 1, 17, 3.1415927f },
+    { mroom_obj_info45, 1, 18, 0.0f },      { mroom_obj_info45, 1, 24, -1.5707964f }, { mroom_obj_info45, 1, 20, 1.5707964f }, { mroom_obj_info46, 1, 33, 3.1415927f },
+    { mroom_obj_info46, 1, 34, 0.0f },      { mroom_obj_info46, 1, 40, -1.5707964f }, { mroom_obj_info46, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_info4[23] = {
-    { lroom_obj_info40, 7, 1, 3.1415927f },
-    { lroom_obj_info40, 7, 2, 0.0f },
-    { lroom_obj_info40, 7, 8, -1.5707964f },
-    { lroom_obj_info40, 7, 4, 1.5707964f },
-    { lroom_obj_info41, 7, 3, 0.0f },
-    { lroom_obj_info41, 7, 12, 1.5707964f },
-    { lroom_obj_info42, 7, 9, -1.5707964f },
-    { lroom_obj_info42, 7, 10, 0.0f },
-    { lroom_obj_info42, 7, 6, 1.5707964f },
-    { lroom_obj_info42, 7, 5, 3.1415927f },
-    { lroom_obj_info43, 6, 11, 0.0f },
-    { lroom_obj_info43, 6, 14, 1.5707964f },
-    { lroom_obj_info43, 6, 7, 3.1415927f },
-    { lroom_obj_info43, 6, 13, -1.5707964f },
-    { lroom_obj_info44, 6, 15, 0.0f },
-    { lroom_obj_info45, 1, 17, 3.1415927f },
-    { lroom_obj_info45, 1, 18, 0.0f },
-    { lroom_obj_info45, 1, 24, -1.5707964f },
-    { lroom_obj_info45, 1, 20, 1.5707964f },
-    { lroom_obj_info46, 1, 33, 3.1415927f },
-    { lroom_obj_info46, 1, 34, 0.0f },
-    { lroom_obj_info46, 1, 40, -1.5707964f },
-    { lroom_obj_info46, 1, 36, 1.5707964f },
+    { lroom_obj_info40, 7, 1, 3.1415927f }, { lroom_obj_info40, 7, 2, 0.0f },         { lroom_obj_info40, 7, 8, -1.5707964f }, { lroom_obj_info40, 7, 4, 1.5707964f },
+    { lroom_obj_info41, 7, 3, 0.0f },       { lroom_obj_info41, 7, 12, 1.5707964f },  { lroom_obj_info42, 7, 9, -1.5707964f }, { lroom_obj_info42, 7, 10, 0.0f },
+    { lroom_obj_info42, 7, 6, 1.5707964f }, { lroom_obj_info42, 7, 5, 3.1415927f },   { lroom_obj_info43, 6, 11, 0.0f },       { lroom_obj_info43, 6, 14, 1.5707964f },
+    { lroom_obj_info43, 6, 7, 3.1415927f }, { lroom_obj_info43, 6, 13, -1.5707964f }, { lroom_obj_info44, 6, 15, 0.0f },       { lroom_obj_info45, 1, 17, 3.1415927f },
+    { lroom_obj_info45, 1, 18, 0.0f },      { lroom_obj_info45, 1, 24, -1.5707964f }, { lroom_obj_info45, 1, 20, 1.5707964f }, { lroom_obj_info46, 1, 33, 3.1415927f },
+    { lroom_obj_info46, 1, 34, 0.0f },      { lroom_obj_info46, 1, 40, -1.5707964f }, { lroom_obj_info46, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_info4_2[23] = {
-    { lroom_obj_info40_2, 12, 1, 3.1415927f },
-    { lroom_obj_info40_2, 12, 2, 0.0f },
-    { lroom_obj_info40_2, 12, 8, -1.5707964f },
-    { lroom_obj_info40_2, 12, 4, 1.5707964f },
-    { lroom_obj_info41_2, 10, 3, 0.0f },
-    { lroom_obj_info41_2, 10, 12, 1.5707964f },
-    { lroom_obj_info42_2, 13, 9, -1.5707964f },
-    { lroom_obj_info42_2, 13, 10, 0.0f },
-    { lroom_obj_info42_2, 13, 6, 1.5707964f },
-    { lroom_obj_info42_2, 13, 5, 3.1415927f },
-    { lroom_obj_info43_2, 11, 11, 0.0f },
-    { lroom_obj_info43_2, 11, 14, 1.5707964f },
-    { lroom_obj_info43_2, 11, 7, 3.1415927f },
-    { lroom_obj_info43_2, 11, 13, -1.5707964f },
-    { lroom_obj_info44_2, 10, 15, 0.0f },
-    { lroom_obj_info45, 1, 17, 3.1415927f },
-    { lroom_obj_info45, 1, 18, 0.0f },
-    { lroom_obj_info45, 1, 24, -1.5707964f },
-    { lroom_obj_info45, 1, 20, 1.5707964f },
-    { lroom_obj_info46, 1, 33, 3.1415927f },
-    { lroom_obj_info46, 1, 34, 0.0f },
-    { lroom_obj_info46, 1, 40, -1.5707964f },
-    { lroom_obj_info46, 1, 36, 1.5707964f },
+    { lroom_obj_info40_2, 12, 1, 3.1415927f },  { lroom_obj_info40_2, 12, 2, 0.0f },         { lroom_obj_info40_2, 12, 8, -1.5707964f },
+    { lroom_obj_info40_2, 12, 4, 1.5707964f },  { lroom_obj_info41_2, 10, 3, 0.0f },         { lroom_obj_info41_2, 10, 12, 1.5707964f },
+    { lroom_obj_info42_2, 13, 9, -1.5707964f }, { lroom_obj_info42_2, 13, 10, 0.0f },        { lroom_obj_info42_2, 13, 6, 1.5707964f },
+    { lroom_obj_info42_2, 13, 5, 3.1415927f },  { lroom_obj_info43_2, 11, 11, 0.0f },        { lroom_obj_info43_2, 11, 14, 1.5707964f },
+    { lroom_obj_info43_2, 11, 7, 3.1415927f },  { lroom_obj_info43_2, 11, 13, -1.5707964f }, { lroom_obj_info44_2, 10, 15, 0.0f },
+    { lroom_obj_info45, 1, 17, 3.1415927f },    { lroom_obj_info45, 1, 18, 0.0f },           { lroom_obj_info45, 1, 24, -1.5707964f },
+    { lroom_obj_info45, 1, 20, 1.5707964f },    { lroom_obj_info46, 1, 33, 3.1415927f },     { lroom_obj_info46, 1, 34, 0.0f },
+    { lroom_obj_info46, 1, 40, -1.5707964f },   { lroom_obj_info46, 1, 36, 1.5707964f },
 };
 char* sroom_obj_infoE0[6] = { "ANM_sd1s0n00", "ANM_sd1s0n60", "ANM_sd1s0n00", "ANM_sd1s0n00", "ANM_sd1s0n00", "ANM_sd1s0n00" };
 char* sroom_obj_infoE1[6] = { "ANM_sd1s1n00", "ANM_sd1s1n50", "ANM_sd1s1n30", "ANM_sd1s1n60", "ANM_sd1s1n00", "ANM_sd1s1n00" };
@@ -1261,79 +763,28 @@ char* lroom_obj_infoE4[6] = { "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00", "A
 char* lroom_obj_infoE5[6] = { "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00" };
 char* lroom_obj_infoE6[6] = { "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00" };
 ROOM_INFO sroom_infoE0[23] = {
-    { sroom_obj_infoE0, 6, 1, 3.1415927f },
-    { sroom_obj_infoE0, 6, 2, 0.0f },
-    { sroom_obj_infoE0, 6, 8, -1.5707964f },
-    { sroom_obj_infoE0, 6, 4, 1.5707964f },
-    { sroom_obj_infoE1, 6, 3, 0.0f },
-    { sroom_obj_infoE1, 6, 12, 1.5707964f },
-    { sroom_obj_infoE2, 6, 9, -1.5707964f },
-    { sroom_obj_infoE2, 6, 10, 0.0f },
-    { sroom_obj_infoE2, 6, 6, 1.5707964f },
-    { sroom_obj_infoE2, 6, 5, 3.1415927f },
-    { sroom_obj_infoE3, 6, 11, 0.0f },
-    { sroom_obj_infoE3, 6, 14, 1.5707964f },
-    { sroom_obj_infoE3, 6, 7, 3.1415927f },
-    { sroom_obj_infoE3, 6, 13, -1.5707964f },
-    { sroom_obj_infoE4, 6, 15, 0.0f },
-    { sroom_obj_infoE5, 6, 17, 3.1415927f },
-    { sroom_obj_infoE5, 6, 18, 0.0f },
-    { sroom_obj_infoE5, 6, 24, -1.5707964f },
-    { sroom_obj_infoE5, 6, 20, 1.5707964f },
-    { sroom_obj_infoE6, 6, 33, 3.1415927f },
-    { sroom_obj_infoE6, 6, 34, 0.0f },
-    { sroom_obj_infoE6, 6, 40, -1.5707964f },
-    { sroom_obj_infoE6, 6, 36, 1.5707964f },
+    { sroom_obj_infoE0, 6, 1, 3.1415927f }, { sroom_obj_infoE0, 6, 2, 0.0f },         { sroom_obj_infoE0, 6, 8, -1.5707964f }, { sroom_obj_infoE0, 6, 4, 1.5707964f },
+    { sroom_obj_infoE1, 6, 3, 0.0f },       { sroom_obj_infoE1, 6, 12, 1.5707964f },  { sroom_obj_infoE2, 6, 9, -1.5707964f }, { sroom_obj_infoE2, 6, 10, 0.0f },
+    { sroom_obj_infoE2, 6, 6, 1.5707964f }, { sroom_obj_infoE2, 6, 5, 3.1415927f },   { sroom_obj_infoE3, 6, 11, 0.0f },       { sroom_obj_infoE3, 6, 14, 1.5707964f },
+    { sroom_obj_infoE3, 6, 7, 3.1415927f }, { sroom_obj_infoE3, 6, 13, -1.5707964f }, { sroom_obj_infoE4, 6, 15, 0.0f },       { sroom_obj_infoE5, 6, 17, 3.1415927f },
+    { sroom_obj_infoE5, 6, 18, 0.0f },      { sroom_obj_infoE5, 6, 24, -1.5707964f }, { sroom_obj_infoE5, 6, 20, 1.5707964f }, { sroom_obj_infoE6, 6, 33, 3.1415927f },
+    { sroom_obj_infoE6, 6, 34, 0.0f },      { sroom_obj_infoE6, 6, 40, -1.5707964f }, { sroom_obj_infoE6, 6, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoE0[23] = {
-    { mroom_obj_infoE0, 6, 1, 3.1415927f },
-    { mroom_obj_infoE0, 6, 2, 0.0f },
-    { mroom_obj_infoE0, 6, 8, -1.5707964f },
-    { mroom_obj_infoE0, 6, 4, 1.5707964f },
-    { mroom_obj_infoE1, 6, 3, 0.0f },
-    { mroom_obj_infoE1, 6, 12, 1.5707964f },
-    { mroom_obj_infoE2, 6, 9, -1.5707964f },
-    { mroom_obj_infoE2, 6, 10, 0.0f },
-    { mroom_obj_infoE2, 6, 6, 1.5707964f },
-    { mroom_obj_infoE2, 6, 5, 3.1415927f },
-    { mroom_obj_infoE3, 6, 11, 0.0f },
-    { mroom_obj_infoE3, 6, 14, 1.5707964f },
-    { mroom_obj_infoE3, 6, 7, 3.1415927f },
-    { mroom_obj_infoE3, 6, 13, -1.5707964f },
-    { mroom_obj_infoE4, 6, 15, 0.0f },
-    { mroom_obj_infoE5, 6, 17, 3.1415927f },
-    { mroom_obj_infoE5, 6, 18, 0.0f },
-    { mroom_obj_infoE5, 6, 24, -1.5707964f },
-    { mroom_obj_infoE5, 6, 20, 1.5707964f },
-    { mroom_obj_infoE6, 6, 33, 3.1415927f },
-    { mroom_obj_infoE6, 6, 34, 0.0f },
-    { mroom_obj_infoE6, 6, 40, -1.5707964f },
-    { mroom_obj_infoE6, 6, 36, 1.5707964f },
+    { mroom_obj_infoE0, 6, 1, 3.1415927f }, { mroom_obj_infoE0, 6, 2, 0.0f },         { mroom_obj_infoE0, 6, 8, -1.5707964f }, { mroom_obj_infoE0, 6, 4, 1.5707964f },
+    { mroom_obj_infoE1, 6, 3, 0.0f },       { mroom_obj_infoE1, 6, 12, 1.5707964f },  { mroom_obj_infoE2, 6, 9, -1.5707964f }, { mroom_obj_infoE2, 6, 10, 0.0f },
+    { mroom_obj_infoE2, 6, 6, 1.5707964f }, { mroom_obj_infoE2, 6, 5, 3.1415927f },   { mroom_obj_infoE3, 6, 11, 0.0f },       { mroom_obj_infoE3, 6, 14, 1.5707964f },
+    { mroom_obj_infoE3, 6, 7, 3.1415927f }, { mroom_obj_infoE3, 6, 13, -1.5707964f }, { mroom_obj_infoE4, 6, 15, 0.0f },       { mroom_obj_infoE5, 6, 17, 3.1415927f },
+    { mroom_obj_infoE5, 6, 18, 0.0f },      { mroom_obj_infoE5, 6, 24, -1.5707964f }, { mroom_obj_infoE5, 6, 20, 1.5707964f }, { mroom_obj_infoE6, 6, 33, 3.1415927f },
+    { mroom_obj_infoE6, 6, 34, 0.0f },      { mroom_obj_infoE6, 6, 40, -1.5707964f }, { mroom_obj_infoE6, 6, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoE0[23] = {
-    { lroom_obj_infoE0, 6, 1, 3.1415927f },
-    { lroom_obj_infoE0, 6, 2, 0.0f },
-    { lroom_obj_infoE0, 6, 8, -1.5707964f },
-    { lroom_obj_infoE0, 6, 4, 1.5707964f },
-    { lroom_obj_infoE1, 6, 3, 0.0f },
-    { lroom_obj_infoE1, 6, 12, 1.5707964f },
-    { lroom_obj_infoE2, 6, 9, -1.5707964f },
-    { lroom_obj_infoE2, 6, 10, 0.0f },
-    { lroom_obj_infoE2, 6, 6, 1.5707964f },
-    { lroom_obj_infoE2, 6, 5, 3.1415927f },
-    { lroom_obj_infoE3, 6, 11, 0.0f },
-    { lroom_obj_infoE3, 6, 14, 1.5707964f },
-    { lroom_obj_infoE3, 6, 7, 3.1415927f },
-    { lroom_obj_infoE3, 6, 13, -1.5707964f },
-    { lroom_obj_infoE4, 6, 15, 0.0f },
-    { lroom_obj_infoE5, 6, 17, 3.1415927f },
-    { lroom_obj_infoE5, 6, 18, 0.0f },
-    { lroom_obj_infoE5, 6, 24, -1.5707964f },
-    { lroom_obj_infoE5, 6, 20, 1.5707964f },
-    { lroom_obj_infoE6, 6, 33, 3.1415927f },
-    { lroom_obj_infoE6, 6, 34, 0.0f },
-    { lroom_obj_infoE6, 6, 40, -1.5707964f },
-    { lroom_obj_infoE6, 6, 36, 1.5707964f },
+    { lroom_obj_infoE0, 6, 1, 3.1415927f }, { lroom_obj_infoE0, 6, 2, 0.0f },         { lroom_obj_infoE0, 6, 8, -1.5707964f }, { lroom_obj_infoE0, 6, 4, 1.5707964f },
+    { lroom_obj_infoE1, 6, 3, 0.0f },       { lroom_obj_infoE1, 6, 12, 1.5707964f },  { lroom_obj_infoE2, 6, 9, -1.5707964f }, { lroom_obj_infoE2, 6, 10, 0.0f },
+    { lroom_obj_infoE2, 6, 6, 1.5707964f }, { lroom_obj_infoE2, 6, 5, 3.1415927f },   { lroom_obj_infoE3, 6, 11, 0.0f },       { lroom_obj_infoE3, 6, 14, 1.5707964f },
+    { lroom_obj_infoE3, 6, 7, 3.1415927f }, { lroom_obj_infoE3, 6, 13, -1.5707964f }, { lroom_obj_infoE4, 6, 15, 0.0f },       { lroom_obj_infoE5, 6, 17, 3.1415927f },
+    { lroom_obj_infoE5, 6, 18, 0.0f },      { lroom_obj_infoE5, 6, 24, -1.5707964f }, { lroom_obj_infoE5, 6, 20, 1.5707964f }, { lroom_obj_infoE6, 6, 33, 3.1415927f },
+    { lroom_obj_infoE6, 6, 34, 0.0f },      { lroom_obj_infoE6, 6, 40, -1.5707964f }, { lroom_obj_infoE6, 6, 36, 1.5707964f },
 };
 char* sroom_obj_infoE01[6] = { "ANM_sd2s0n00", "ANM_sd2s0n30", "ANM_sd2s0n40", "ANM_sd2s0n00", "ANM_sd2s0n00", "ANM_sd2s0n00" };
 char* sroom_obj_infoE11[6] = { "ANM_sd2s1n00", "ANM_sd2s1n30", "ANM_sd2s1n50", "ANM_sd2s1n00", "ANM_sd2s1n00", "ANM_sd2s1n00" };
@@ -1357,79 +808,34 @@ char* lroom_obj_infoE41[6] = { "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00", "
 char* lroom_obj_infoE51[6] = { "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00" };
 char* lroom_obj_infoE61[6] = { "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00" };
 ROOM_INFO sroom_infoE1[23] = {
-    { sroom_obj_infoE01, 6, 1, 3.1415927f },
-    { sroom_obj_infoE01, 6, 2, 0.0f },
-    { sroom_obj_infoE01, 6, 8, -1.5707964f },
-    { sroom_obj_infoE01, 6, 4, 1.5707964f },
-    { sroom_obj_infoE11, 6, 3, 0.0f },
-    { sroom_obj_infoE11, 6, 12, 1.5707964f },
-    { sroom_obj_infoE21, 6, 9, -1.5707964f },
-    { sroom_obj_infoE21, 6, 10, 0.0f },
-    { sroom_obj_infoE21, 6, 6, 1.5707964f },
-    { sroom_obj_infoE21, 6, 5, 3.1415927f },
-    { sroom_obj_infoE31, 6, 11, 0.0f },
-    { sroom_obj_infoE31, 6, 14, 1.5707964f },
-    { sroom_obj_infoE31, 6, 7, 3.1415927f },
-    { sroom_obj_infoE31, 6, 13, -1.5707964f },
-    { sroom_obj_infoE41, 6, 15, 0.0f },
-    { sroom_obj_infoE51, 3, 17, 3.1415927f },
-    { sroom_obj_infoE51, 3, 18, 0.0f },
-    { sroom_obj_infoE51, 3, 24, -1.5707964f },
-    { sroom_obj_infoE51, 3, 20, 1.5707964f },
-    { sroom_obj_infoE61, 3, 33, 3.1415927f },
-    { sroom_obj_infoE61, 3, 34, 0.0f },
-    { sroom_obj_infoE61, 3, 40, -1.5707964f },
-    { sroom_obj_infoE61, 3, 36, 1.5707964f },
+    { sroom_obj_infoE01, 6, 1, 3.1415927f },   { sroom_obj_infoE01, 6, 2, 0.0f },         { sroom_obj_infoE01, 6, 8, -1.5707964f },
+    { sroom_obj_infoE01, 6, 4, 1.5707964f },   { sroom_obj_infoE11, 6, 3, 0.0f },         { sroom_obj_infoE11, 6, 12, 1.5707964f },
+    { sroom_obj_infoE21, 6, 9, -1.5707964f },  { sroom_obj_infoE21, 6, 10, 0.0f },        { sroom_obj_infoE21, 6, 6, 1.5707964f },
+    { sroom_obj_infoE21, 6, 5, 3.1415927f },   { sroom_obj_infoE31, 6, 11, 0.0f },        { sroom_obj_infoE31, 6, 14, 1.5707964f },
+    { sroom_obj_infoE31, 6, 7, 3.1415927f },   { sroom_obj_infoE31, 6, 13, -1.5707964f }, { sroom_obj_infoE41, 6, 15, 0.0f },
+    { sroom_obj_infoE51, 3, 17, 3.1415927f },  { sroom_obj_infoE51, 3, 18, 0.0f },        { sroom_obj_infoE51, 3, 24, -1.5707964f },
+    { sroom_obj_infoE51, 3, 20, 1.5707964f },  { sroom_obj_infoE61, 3, 33, 3.1415927f },  { sroom_obj_infoE61, 3, 34, 0.0f },
+    { sroom_obj_infoE61, 3, 40, -1.5707964f }, { sroom_obj_infoE61, 3, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoE1[23] = {
-    { mroom_obj_infoE01, 6, 1, 3.1415927f },
-    { mroom_obj_infoE01, 6, 2, 0.0f },
-    { mroom_obj_infoE01, 6, 8, -1.5707964f },
-    { mroom_obj_infoE01, 6, 4, 1.5707964f },
-    { mroom_obj_infoE11, 6, 3, 0.0f },
-    { mroom_obj_infoE11, 6, 12, 1.5707964f },
-    { mroom_obj_infoE21, 6, 9, -1.5707964f },
-    { mroom_obj_infoE21, 6, 10, 0.0f },
-    { mroom_obj_infoE21, 6, 6, 1.5707964f },
-    { mroom_obj_infoE21, 6, 5, 3.1415927f },
-    { mroom_obj_infoE31, 6, 11, 0.0f },
-    { mroom_obj_infoE31, 6, 14, 1.5707964f },
-    { mroom_obj_infoE31, 6, 7, 3.1415927f },
-    { mroom_obj_infoE31, 6, 13, -1.5707964f },
-    { mroom_obj_infoE41, 6, 15, 0.0f },
-    { mroom_obj_infoE51, 6, 17, 3.1415927f },
-    { mroom_obj_infoE51, 6, 18, 0.0f },
-    { mroom_obj_infoE51, 6, 24, -1.5707964f },
-    { mroom_obj_infoE51, 6, 20, 1.5707964f },
-    { mroom_obj_infoE61, 6, 33, 3.1415927f },
-    { mroom_obj_infoE61, 6, 34, 0.0f },
-    { mroom_obj_infoE61, 6, 40, -1.5707964f },
-    { mroom_obj_infoE61, 6, 36, 1.5707964f },
+    { mroom_obj_infoE01, 6, 1, 3.1415927f },   { mroom_obj_infoE01, 6, 2, 0.0f },         { mroom_obj_infoE01, 6, 8, -1.5707964f },
+    { mroom_obj_infoE01, 6, 4, 1.5707964f },   { mroom_obj_infoE11, 6, 3, 0.0f },         { mroom_obj_infoE11, 6, 12, 1.5707964f },
+    { mroom_obj_infoE21, 6, 9, -1.5707964f },  { mroom_obj_infoE21, 6, 10, 0.0f },        { mroom_obj_infoE21, 6, 6, 1.5707964f },
+    { mroom_obj_infoE21, 6, 5, 3.1415927f },   { mroom_obj_infoE31, 6, 11, 0.0f },        { mroom_obj_infoE31, 6, 14, 1.5707964f },
+    { mroom_obj_infoE31, 6, 7, 3.1415927f },   { mroom_obj_infoE31, 6, 13, -1.5707964f }, { mroom_obj_infoE41, 6, 15, 0.0f },
+    { mroom_obj_infoE51, 6, 17, 3.1415927f },  { mroom_obj_infoE51, 6, 18, 0.0f },        { mroom_obj_infoE51, 6, 24, -1.5707964f },
+    { mroom_obj_infoE51, 6, 20, 1.5707964f },  { mroom_obj_infoE61, 6, 33, 3.1415927f },  { mroom_obj_infoE61, 6, 34, 0.0f },
+    { mroom_obj_infoE61, 6, 40, -1.5707964f }, { mroom_obj_infoE61, 6, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoE1[23] = {
-    { lroom_obj_infoE01, 6, 1, 3.1415927f },
-    { lroom_obj_infoE01, 6, 2, 0.0f },
-    { lroom_obj_infoE01, 6, 8, -1.5707964f },
-    { lroom_obj_infoE01, 6, 4, 1.5707964f },
-    { lroom_obj_infoE11, 6, 3, 0.0f },
-    { lroom_obj_infoE11, 6, 12, 1.5707964f },
-    { lroom_obj_infoE21, 6, 9, -1.5707964f },
-    { lroom_obj_infoE21, 6, 10, 0.0f },
-    { lroom_obj_infoE21, 6, 6, 1.5707964f },
-    { lroom_obj_infoE21, 6, 5, 3.1415927f },
-    { lroom_obj_infoE31, 6, 11, 0.0f },
-    { lroom_obj_infoE31, 6, 14, 1.5707964f },
-    { lroom_obj_infoE31, 6, 7, 3.1415927f },
-    { lroom_obj_infoE31, 6, 13, -1.5707964f },
-    { lroom_obj_infoE41, 6, 15, 0.0f },
-    { lroom_obj_infoE51, 6, 17, 3.1415927f },
-    { lroom_obj_infoE51, 6, 18, 0.0f },
-    { lroom_obj_infoE51, 6, 24, -1.5707964f },
-    { lroom_obj_infoE51, 6, 20, 1.5707964f },
-    { lroom_obj_infoE61, 6, 33, 3.1415927f },
-    { lroom_obj_infoE61, 6, 34, 0.0f },
-    { lroom_obj_infoE61, 6, 40, -1.5707964f },
-    { lroom_obj_infoE61, 6, 36, 1.5707964f },
+    { lroom_obj_infoE01, 6, 1, 3.1415927f },   { lroom_obj_infoE01, 6, 2, 0.0f },         { lroom_obj_infoE01, 6, 8, -1.5707964f },
+    { lroom_obj_infoE01, 6, 4, 1.5707964f },   { lroom_obj_infoE11, 6, 3, 0.0f },         { lroom_obj_infoE11, 6, 12, 1.5707964f },
+    { lroom_obj_infoE21, 6, 9, -1.5707964f },  { lroom_obj_infoE21, 6, 10, 0.0f },        { lroom_obj_infoE21, 6, 6, 1.5707964f },
+    { lroom_obj_infoE21, 6, 5, 3.1415927f },   { lroom_obj_infoE31, 6, 11, 0.0f },        { lroom_obj_infoE31, 6, 14, 1.5707964f },
+    { lroom_obj_infoE31, 6, 7, 3.1415927f },   { lroom_obj_infoE31, 6, 13, -1.5707964f }, { lroom_obj_infoE41, 6, 15, 0.0f },
+    { lroom_obj_infoE51, 6, 17, 3.1415927f },  { lroom_obj_infoE51, 6, 18, 0.0f },        { lroom_obj_infoE51, 6, 24, -1.5707964f },
+    { lroom_obj_infoE51, 6, 20, 1.5707964f },  { lroom_obj_infoE61, 6, 33, 3.1415927f },  { lroom_obj_infoE61, 6, 34, 0.0f },
+    { lroom_obj_infoE61, 6, 40, -1.5707964f }, { lroom_obj_infoE61, 6, 36, 1.5707964f },
 };
 char* sroom_obj_infoE02[6] = { "ANM_sd3s0n00", "ANM_sd3s0n40", "ANM_sd3s0n00", "ANM_sd3s0n00", "ANM_sd3s0n00", "ANM_sd3s0n00" };
 char* sroom_obj_infoE12[6] = { "ANM_sd3s1n00", "ANM_sd3s1n01", "ANM_sd3s1n00", "ANM_sd3s1n00", "ANM_sd3s1n00", "ANM_sd3s1n00" };
@@ -1453,79 +859,34 @@ char* lroom_obj_infoE42[6] = { "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00", "
 char* lroom_obj_infoE52[6] = { "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00" };
 char* lroom_obj_infoE62[6] = { "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00" };
 ROOM_INFO sroom_infoE2[23] = {
-    { sroom_obj_infoE02, 6, 1, 3.1415927f },
-    { sroom_obj_infoE02, 6, 2, 0.0f },
-    { sroom_obj_infoE02, 6, 8, -1.5707964f },
-    { sroom_obj_infoE02, 6, 4, 1.5707964f },
-    { sroom_obj_infoE12, 6, 3, 0.0f },
-    { sroom_obj_infoE12, 6, 12, 1.5707964f },
-    { sroom_obj_infoE22, 6, 9, -1.5707964f },
-    { sroom_obj_infoE22, 6, 10, 0.0f },
-    { sroom_obj_infoE22, 6, 6, 1.5707964f },
-    { sroom_obj_infoE22, 6, 5, 3.1415927f },
-    { sroom_obj_infoE32, 6, 11, 0.0f },
-    { sroom_obj_infoE32, 6, 14, 1.5707964f },
-    { sroom_obj_infoE32, 6, 7, 3.1415927f },
-    { sroom_obj_infoE32, 6, 13, -1.5707964f },
-    { sroom_obj_infoE42, 6, 15, 0.0f },
-    { sroom_obj_infoE52, 6, 17, 3.1415927f },
-    { sroom_obj_infoE52, 6, 18, 0.0f },
-    { sroom_obj_infoE52, 6, 24, -1.5707964f },
-    { sroom_obj_infoE52, 6, 20, 1.5707964f },
-    { sroom_obj_infoE62, 6, 33, 3.1415927f },
-    { sroom_obj_infoE62, 6, 34, 0.0f },
-    { sroom_obj_infoE62, 6, 40, -1.5707964f },
-    { sroom_obj_infoE62, 6, 36, 1.5707964f },
+    { sroom_obj_infoE02, 6, 1, 3.1415927f },   { sroom_obj_infoE02, 6, 2, 0.0f },         { sroom_obj_infoE02, 6, 8, -1.5707964f },
+    { sroom_obj_infoE02, 6, 4, 1.5707964f },   { sroom_obj_infoE12, 6, 3, 0.0f },         { sroom_obj_infoE12, 6, 12, 1.5707964f },
+    { sroom_obj_infoE22, 6, 9, -1.5707964f },  { sroom_obj_infoE22, 6, 10, 0.0f },        { sroom_obj_infoE22, 6, 6, 1.5707964f },
+    { sroom_obj_infoE22, 6, 5, 3.1415927f },   { sroom_obj_infoE32, 6, 11, 0.0f },        { sroom_obj_infoE32, 6, 14, 1.5707964f },
+    { sroom_obj_infoE32, 6, 7, 3.1415927f },   { sroom_obj_infoE32, 6, 13, -1.5707964f }, { sroom_obj_infoE42, 6, 15, 0.0f },
+    { sroom_obj_infoE52, 6, 17, 3.1415927f },  { sroom_obj_infoE52, 6, 18, 0.0f },        { sroom_obj_infoE52, 6, 24, -1.5707964f },
+    { sroom_obj_infoE52, 6, 20, 1.5707964f },  { sroom_obj_infoE62, 6, 33, 3.1415927f },  { sroom_obj_infoE62, 6, 34, 0.0f },
+    { sroom_obj_infoE62, 6, 40, -1.5707964f }, { sroom_obj_infoE62, 6, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoE2[23] = {
-    { mroom_obj_infoE02, 6, 1, 3.1415927f },
-    { mroom_obj_infoE02, 6, 2, 0.0f },
-    { mroom_obj_infoE02, 6, 8, -1.5707964f },
-    { mroom_obj_infoE02, 6, 4, 1.5707964f },
-    { mroom_obj_infoE12, 6, 3, 0.0f },
-    { mroom_obj_infoE12, 6, 12, 1.5707964f },
-    { mroom_obj_infoE22, 6, 9, -1.5707964f },
-    { mroom_obj_infoE22, 6, 10, 0.0f },
-    { mroom_obj_infoE22, 6, 6, 1.5707964f },
-    { mroom_obj_infoE22, 6, 5, 3.1415927f },
-    { mroom_obj_infoE32, 6, 11, 0.0f },
-    { mroom_obj_infoE32, 6, 14, 1.5707964f },
-    { mroom_obj_infoE32, 6, 7, 3.1415927f },
-    { mroom_obj_infoE32, 6, 13, -1.5707964f },
-    { mroom_obj_infoE42, 6, 15, 0.0f },
-    { mroom_obj_infoE52, 6, 17, 3.1415927f },
-    { mroom_obj_infoE52, 6, 18, 0.0f },
-    { mroom_obj_infoE52, 6, 24, -1.5707964f },
-    { mroom_obj_infoE52, 6, 20, 1.5707964f },
-    { mroom_obj_infoE62, 6, 33, 3.1415927f },
-    { mroom_obj_infoE62, 6, 34, 0.0f },
-    { mroom_obj_infoE62, 6, 40, -1.5707964f },
-    { mroom_obj_infoE62, 6, 36, 1.5707964f },
+    { mroom_obj_infoE02, 6, 1, 3.1415927f },   { mroom_obj_infoE02, 6, 2, 0.0f },         { mroom_obj_infoE02, 6, 8, -1.5707964f },
+    { mroom_obj_infoE02, 6, 4, 1.5707964f },   { mroom_obj_infoE12, 6, 3, 0.0f },         { mroom_obj_infoE12, 6, 12, 1.5707964f },
+    { mroom_obj_infoE22, 6, 9, -1.5707964f },  { mroom_obj_infoE22, 6, 10, 0.0f },        { mroom_obj_infoE22, 6, 6, 1.5707964f },
+    { mroom_obj_infoE22, 6, 5, 3.1415927f },   { mroom_obj_infoE32, 6, 11, 0.0f },        { mroom_obj_infoE32, 6, 14, 1.5707964f },
+    { mroom_obj_infoE32, 6, 7, 3.1415927f },   { mroom_obj_infoE32, 6, 13, -1.5707964f }, { mroom_obj_infoE42, 6, 15, 0.0f },
+    { mroom_obj_infoE52, 6, 17, 3.1415927f },  { mroom_obj_infoE52, 6, 18, 0.0f },        { mroom_obj_infoE52, 6, 24, -1.5707964f },
+    { mroom_obj_infoE52, 6, 20, 1.5707964f },  { mroom_obj_infoE62, 6, 33, 3.1415927f },  { mroom_obj_infoE62, 6, 34, 0.0f },
+    { mroom_obj_infoE62, 6, 40, -1.5707964f }, { mroom_obj_infoE62, 6, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoE2[23] = {
-    { lroom_obj_infoE02, 6, 1, 3.1415927f },
-    { lroom_obj_infoE02, 6, 2, 0.0f },
-    { lroom_obj_infoE02, 6, 8, -1.5707964f },
-    { lroom_obj_infoE02, 6, 4, 1.5707964f },
-    { lroom_obj_infoE12, 6, 3, 0.0f },
-    { lroom_obj_infoE12, 6, 12, 1.5707964f },
-    { lroom_obj_infoE22, 6, 9, -1.5707964f },
-    { lroom_obj_infoE22, 6, 10, 0.0f },
-    { lroom_obj_infoE22, 6, 6, 1.5707964f },
-    { lroom_obj_infoE22, 6, 5, 3.1415927f },
-    { lroom_obj_infoE32, 6, 11, 0.0f },
-    { lroom_obj_infoE32, 6, 14, 1.5707964f },
-    { lroom_obj_infoE32, 6, 7, 3.1415927f },
-    { lroom_obj_infoE32, 6, 13, -1.5707964f },
-    { lroom_obj_infoE42, 6, 15, 0.0f },
-    { lroom_obj_infoE52, 6, 17, 3.1415927f },
-    { lroom_obj_infoE52, 6, 18, 0.0f },
-    { lroom_obj_infoE52, 6, 24, -1.5707964f },
-    { lroom_obj_infoE52, 6, 20, 1.5707964f },
-    { lroom_obj_infoE62, 6, 33, 3.1415927f },
-    { lroom_obj_infoE62, 6, 34, 0.0f },
-    { lroom_obj_infoE62, 6, 40, -1.5707964f },
-    { lroom_obj_infoE62, 6, 36, 1.5707964f },
+    { lroom_obj_infoE02, 6, 1, 3.1415927f },   { lroom_obj_infoE02, 6, 2, 0.0f },         { lroom_obj_infoE02, 6, 8, -1.5707964f },
+    { lroom_obj_infoE02, 6, 4, 1.5707964f },   { lroom_obj_infoE12, 6, 3, 0.0f },         { lroom_obj_infoE12, 6, 12, 1.5707964f },
+    { lroom_obj_infoE22, 6, 9, -1.5707964f },  { lroom_obj_infoE22, 6, 10, 0.0f },        { lroom_obj_infoE22, 6, 6, 1.5707964f },
+    { lroom_obj_infoE22, 6, 5, 3.1415927f },   { lroom_obj_infoE32, 6, 11, 0.0f },        { lroom_obj_infoE32, 6, 14, 1.5707964f },
+    { lroom_obj_infoE32, 6, 7, 3.1415927f },   { lroom_obj_infoE32, 6, 13, -1.5707964f }, { lroom_obj_infoE42, 6, 15, 0.0f },
+    { lroom_obj_infoE52, 6, 17, 3.1415927f },  { lroom_obj_infoE52, 6, 18, 0.0f },        { lroom_obj_infoE52, 6, 24, -1.5707964f },
+    { lroom_obj_infoE52, 6, 20, 1.5707964f },  { lroom_obj_infoE62, 6, 33, 3.1415927f },  { lroom_obj_infoE62, 6, 34, 0.0f },
+    { lroom_obj_infoE62, 6, 40, -1.5707964f }, { lroom_obj_infoE62, 6, 36, 1.5707964f },
 };
 char* sroom_obj_infoE04[6] = { "ANM_sd5s0n00", "ANM_sd5s0n01", "ANM_sd5s0n40", "ANM_sd5s0n00", "ANM_sd5s0n00", "ANM_sd5s0n00" };
 char* sroom_obj_infoE14[6] = { "ANM_sd5s1n00", "ANM_sd5s1n30", "ANM_sd5s1n40", "ANM_sd5s1n00", "ANM_sd5s1n00", "ANM_sd5s1n00" };
@@ -1549,79 +910,34 @@ char* lroom_obj_infoE44[6] = { "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00", "
 char* lroom_obj_infoE54[6] = { "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00" };
 char* lroom_obj_infoE64[6] = { "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00" };
 ROOM_INFO sroom_infoE4[23] = {
-    { sroom_obj_infoE04, 6, 1, 3.1415927f },
-    { sroom_obj_infoE04, 6, 2, 0.0f },
-    { sroom_obj_infoE04, 6, 8, -1.5707964f },
-    { sroom_obj_infoE04, 6, 4, 1.5707964f },
-    { sroom_obj_infoE14, 6, 3, 0.0f },
-    { sroom_obj_infoE14, 6, 12, 1.5707964f },
-    { sroom_obj_infoE24, 6, 9, -1.5707964f },
-    { sroom_obj_infoE24, 6, 10, 0.0f },
-    { sroom_obj_infoE24, 6, 6, 1.5707964f },
-    { sroom_obj_infoE24, 6, 5, 3.1415927f },
-    { sroom_obj_infoE34, 6, 11, 0.0f },
-    { sroom_obj_infoE34, 6, 14, 1.5707964f },
-    { sroom_obj_infoE34, 6, 7, 3.1415927f },
-    { sroom_obj_infoE34, 6, 13, -1.5707964f },
-    { sroom_obj_infoE44, 6, 15, 0.0f },
-    { sroom_obj_infoE54, 6, 17, 3.1415927f },
-    { sroom_obj_infoE54, 6, 18, 0.0f },
-    { sroom_obj_infoE54, 6, 24, -1.5707964f },
-    { sroom_obj_infoE54, 6, 20, 1.5707964f },
-    { sroom_obj_infoE64, 6, 33, 3.1415927f },
-    { sroom_obj_infoE64, 6, 34, 0.0f },
-    { sroom_obj_infoE64, 6, 40, -1.5707964f },
-    { sroom_obj_infoE64, 6, 36, 1.5707964f },
+    { sroom_obj_infoE04, 6, 1, 3.1415927f },   { sroom_obj_infoE04, 6, 2, 0.0f },         { sroom_obj_infoE04, 6, 8, -1.5707964f },
+    { sroom_obj_infoE04, 6, 4, 1.5707964f },   { sroom_obj_infoE14, 6, 3, 0.0f },         { sroom_obj_infoE14, 6, 12, 1.5707964f },
+    { sroom_obj_infoE24, 6, 9, -1.5707964f },  { sroom_obj_infoE24, 6, 10, 0.0f },        { sroom_obj_infoE24, 6, 6, 1.5707964f },
+    { sroom_obj_infoE24, 6, 5, 3.1415927f },   { sroom_obj_infoE34, 6, 11, 0.0f },        { sroom_obj_infoE34, 6, 14, 1.5707964f },
+    { sroom_obj_infoE34, 6, 7, 3.1415927f },   { sroom_obj_infoE34, 6, 13, -1.5707964f }, { sroom_obj_infoE44, 6, 15, 0.0f },
+    { sroom_obj_infoE54, 6, 17, 3.1415927f },  { sroom_obj_infoE54, 6, 18, 0.0f },        { sroom_obj_infoE54, 6, 24, -1.5707964f },
+    { sroom_obj_infoE54, 6, 20, 1.5707964f },  { sroom_obj_infoE64, 6, 33, 3.1415927f },  { sroom_obj_infoE64, 6, 34, 0.0f },
+    { sroom_obj_infoE64, 6, 40, -1.5707964f }, { sroom_obj_infoE64, 6, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoE4[23] = {
-    { mroom_obj_infoE04, 6, 1, 3.1415927f },
-    { mroom_obj_infoE04, 6, 2, 0.0f },
-    { mroom_obj_infoE04, 6, 8, -1.5707964f },
-    { mroom_obj_infoE04, 6, 4, 1.5707964f },
-    { mroom_obj_infoE14, 6, 3, 0.0f },
-    { mroom_obj_infoE14, 6, 12, 1.5707964f },
-    { mroom_obj_infoE24, 6, 9, -1.5707964f },
-    { mroom_obj_infoE24, 6, 10, 0.0f },
-    { mroom_obj_infoE24, 6, 6, 1.5707964f },
-    { mroom_obj_infoE24, 6, 5, 3.1415927f },
-    { mroom_obj_infoE34, 6, 11, 0.0f },
-    { mroom_obj_infoE34, 6, 14, 1.5707964f },
-    { mroom_obj_infoE34, 6, 7, 3.1415927f },
-    { mroom_obj_infoE34, 6, 13, -1.5707964f },
-    { mroom_obj_infoE44, 6, 15, 0.0f },
-    { mroom_obj_infoE54, 6, 17, 3.1415927f },
-    { mroom_obj_infoE54, 6, 18, 0.0f },
-    { mroom_obj_infoE54, 6, 24, -1.5707964f },
-    { mroom_obj_infoE54, 6, 20, 1.5707964f },
-    { mroom_obj_infoE64, 6, 33, 3.1415927f },
-    { mroom_obj_infoE64, 6, 34, 0.0f },
-    { mroom_obj_infoE64, 6, 40, -1.5707964f },
-    { mroom_obj_infoE64, 6, 36, 1.5707964f },
+    { mroom_obj_infoE04, 6, 1, 3.1415927f },   { mroom_obj_infoE04, 6, 2, 0.0f },         { mroom_obj_infoE04, 6, 8, -1.5707964f },
+    { mroom_obj_infoE04, 6, 4, 1.5707964f },   { mroom_obj_infoE14, 6, 3, 0.0f },         { mroom_obj_infoE14, 6, 12, 1.5707964f },
+    { mroom_obj_infoE24, 6, 9, -1.5707964f },  { mroom_obj_infoE24, 6, 10, 0.0f },        { mroom_obj_infoE24, 6, 6, 1.5707964f },
+    { mroom_obj_infoE24, 6, 5, 3.1415927f },   { mroom_obj_infoE34, 6, 11, 0.0f },        { mroom_obj_infoE34, 6, 14, 1.5707964f },
+    { mroom_obj_infoE34, 6, 7, 3.1415927f },   { mroom_obj_infoE34, 6, 13, -1.5707964f }, { mroom_obj_infoE44, 6, 15, 0.0f },
+    { mroom_obj_infoE54, 6, 17, 3.1415927f },  { mroom_obj_infoE54, 6, 18, 0.0f },        { mroom_obj_infoE54, 6, 24, -1.5707964f },
+    { mroom_obj_infoE54, 6, 20, 1.5707964f },  { mroom_obj_infoE64, 6, 33, 3.1415927f },  { mroom_obj_infoE64, 6, 34, 0.0f },
+    { mroom_obj_infoE64, 6, 40, -1.5707964f }, { mroom_obj_infoE64, 6, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoE4[23] = {
-    { lroom_obj_infoE04, 6, 1, 3.1415927f },
-    { lroom_obj_infoE04, 6, 2, 0.0f },
-    { lroom_obj_infoE04, 6, 8, -1.5707964f },
-    { lroom_obj_infoE04, 6, 4, 1.5707964f },
-    { lroom_obj_infoE14, 6, 3, 0.0f },
-    { lroom_obj_infoE14, 6, 12, 1.5707964f },
-    { lroom_obj_infoE24, 6, 9, -1.5707964f },
-    { lroom_obj_infoE24, 6, 10, 0.0f },
-    { lroom_obj_infoE24, 6, 6, 1.5707964f },
-    { lroom_obj_infoE24, 6, 5, 3.1415927f },
-    { lroom_obj_infoE34, 6, 11, 0.0f },
-    { lroom_obj_infoE34, 6, 14, 1.5707964f },
-    { lroom_obj_infoE34, 6, 7, 3.1415927f },
-    { lroom_obj_infoE34, 6, 13, -1.5707964f },
-    { lroom_obj_infoE44, 6, 15, 0.0f },
-    { lroom_obj_infoE54, 6, 17, 3.1415927f },
-    { lroom_obj_infoE54, 6, 18, 0.0f },
-    { lroom_obj_infoE54, 6, 24, -1.5707964f },
-    { lroom_obj_infoE54, 6, 20, 1.5707964f },
-    { lroom_obj_infoE64, 6, 33, 3.1415927f },
-    { lroom_obj_infoE64, 6, 34, 0.0f },
-    { lroom_obj_infoE64, 6, 40, -1.5707964f },
-    { lroom_obj_infoE64, 6, 36, 1.5707964f },
+    { lroom_obj_infoE04, 6, 1, 3.1415927f },   { lroom_obj_infoE04, 6, 2, 0.0f },         { lroom_obj_infoE04, 6, 8, -1.5707964f },
+    { lroom_obj_infoE04, 6, 4, 1.5707964f },   { lroom_obj_infoE14, 6, 3, 0.0f },         { lroom_obj_infoE14, 6, 12, 1.5707964f },
+    { lroom_obj_infoE24, 6, 9, -1.5707964f },  { lroom_obj_infoE24, 6, 10, 0.0f },        { lroom_obj_infoE24, 6, 6, 1.5707964f },
+    { lroom_obj_infoE24, 6, 5, 3.1415927f },   { lroom_obj_infoE34, 6, 11, 0.0f },        { lroom_obj_infoE34, 6, 14, 1.5707964f },
+    { lroom_obj_infoE34, 6, 7, 3.1415927f },   { lroom_obj_infoE34, 6, 13, -1.5707964f }, { lroom_obj_infoE44, 6, 15, 0.0f },
+    { lroom_obj_infoE54, 6, 17, 3.1415927f },  { lroom_obj_infoE54, 6, 18, 0.0f },        { lroom_obj_infoE54, 6, 24, -1.5707964f },
+    { lroom_obj_infoE54, 6, 20, 1.5707964f },  { lroom_obj_infoE64, 6, 33, 3.1415927f },  { lroom_obj_infoE64, 6, 34, 0.0f },
+    { lroom_obj_infoE64, 6, 40, -1.5707964f }, { lroom_obj_infoE64, 6, 36, 1.5707964f },
 };
 
 class DUNGEON_ATTRB {
@@ -1631,906 +947,491 @@ public:
 }; /* size 0x8 */
 typedef char check_size_DUNGEON_ATTRB[sizeof(DUNGEON_ATTRB) == 0x8 ? 1 : -1];
 
-// Unused; retail's link dropped them
+// Unused
 DUNGEON_ATTRB D0001;
 ROOMDATA D0001_room[10] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 12, 10, 0, 2, 0, 0, 1, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
-    { 0, 2, 8, 16, 0, 0, 0, 0, 6, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 0, 3, 28, 14, 0, 1, 0, 0, 2, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 0, 4, 30, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 0, 18, 22, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 18, 14, 0, 1, 0, 0, 3, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
-    { 1, 2, 26, 14, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 3, 10, 14, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 4, 18, 6, 14, 1, 0, 1, 5, 2, 0, 0, 0, 0, 20, 1, 20, 20, 3211265 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 12, 10, 0, 2, 0, 0, 1, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
+    { 0, 2, 8, 16, 0, 0, 0, 0, 6, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 0, 3, 28, 14, 0, 1, 0, 0, 2, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 0, 4, 30, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 }, { 1, 0, 18, 22, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 18, 14, 0, 1, 0, 0, 3, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },     { 1, 2, 26, 14, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 3, 10, 14, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },   { 1, 4, 18, 6, 14, 1, 0, 1, 5, 2, 0, 0, 0, 0, 20, 1, 20, 20, 3211265 },
 };
 GIMMICKDATA D0001_gim[15] = {
-    { 0, 2, 7500, 13500, 0, 0, 4456504, 2 },
-    { 0, 4, 24046, 9000, 2, 4, 0, 0 },
-    { 0, 0, 15093, 21046, 0, 0, 5373957, 1 },
-    { 1, 1, 16640, 13171, 2, 3, 0, 1 },
-    { 1, 1, 16640, 13453, 2, 0, 0, 0 },
-    { 1, 1, 16921, 13734, 2, 1, 0, 0 },
-    { 1, 1, 16500, 13781, 2, 2, 0, 0 },
-    { 0, 0, 14765, 21046, 3, 1, 0, 1 },
-    { 1, 2, 22875, 13546, 2, 5, 0, 0 },
-    { 1, 3, 10500, 13734, 2, 6, 0, 0 },
-    { 1, 0, 16640, 19828, 2, 7, 0, 0 },
-    { 1, 2, 22546, 13546, 0, 0, 5373957, 0 },
-    { 1, 3, 10171, 13500, 0, 0, 5373953, 0 },
-    { 1, 3, 11906, 13500, 1, 0, 0, 0 },
-    { 1, 2, 21093, 13500, 1, 0, 0, 0 },
+    { 0, 2, 7500, 13500, 0, 0, 4456504, 2 },  { 0, 4, 24046, 9000, 2, 4, 0, 0 },  { 0, 0, 15093, 21046, 0, 0, 5373957, 1 }, { 1, 1, 16640, 13171, 2, 3, 0, 1 },
+    { 1, 1, 16640, 13453, 2, 0, 0, 0 },       { 1, 1, 16921, 13734, 2, 1, 0, 0 }, { 1, 1, 16500, 13781, 2, 2, 0, 0 },       { 0, 0, 14765, 21046, 3, 1, 0, 1 },
+    { 1, 2, 22875, 13546, 2, 5, 0, 0 },       { 1, 3, 10500, 13734, 2, 6, 0, 0 }, { 1, 0, 16640, 19828, 2, 7, 0, 0 },       { 1, 2, 22546, 13546, 0, 0, 5373957, 0 },
+    { 1, 3, 10171, 13500, 0, 0, 5373953, 0 }, { 1, 3, 11906, 13500, 1, 0, 0, 0 }, { 1, 2, 21093, 13500, 1, 0, 0, 0 },
 };
 DUNGEON_ATTRB D0021;
 ROOMDATA D0021_room[20] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },
-    { 0, 2, 24, 18, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 1, 3, 0 },
-    { 0, 3, 32, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 4, 20, 2, 0, 2, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 5, 20, 0 },
-    { 0, 5, 12, 6, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 0, 29, 8, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 1, 21, 6, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
-    { 1, 2, 17, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 1, 0 },
-    { 1, 3, 17, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
-    { 1, 4, 15, 16, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 6, 0 },
-    { 1, 5, 11, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 6, 23, 16, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 4, 20, 0 },
-    { 1, 7, 25, 24, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 2, 0, 28, 12, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 1, 26, 16, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
-    { 2, 2, 18, 16, 5, 1, 0, 0, 2, 12, 0, 0, 0, 0, 20, 20, 3, 1, 0 },
-    { 2, 3, 10, 16, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 5, 20, 2, 0 },
-    { 2, 4, 10, 8, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 5, 10, 24, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },
+    { 0, 2, 24, 18, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 1, 3, 0 },    { 0, 3, 32, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 4, 20, 2, 0, 2, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 5, 20, 0 },     { 0, 5, 12, 6, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 0, 29, 8, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },  { 1, 1, 21, 6, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
+    { 1, 2, 17, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 1, 0 },    { 1, 3, 17, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
+    { 1, 4, 15, 16, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 6, 0 },    { 1, 5, 11, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 6, 23, 16, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 4, 20, 0 },    { 1, 7, 25, 24, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 0, 28, 12, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 }, { 2, 1, 26, 16, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
+    { 2, 2, 18, 16, 5, 1, 0, 0, 2, 12, 0, 0, 0, 0, 20, 20, 3, 1, 0 },   { 2, 3, 10, 16, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 5, 20, 2, 0 },
+    { 2, 4, 10, 8, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },    { 2, 5, 10, 24, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0021_gim[10] = {
-    { 0, 3, 25500, 16593, 0, 0, 0, 3 },
-    { 1, 5, 9750, 15046, 0, 0, 0, 2 },
-    { 0, 5, 12046, 7359, 3, 4, 0, 2 },
-    { 2, 2, 16546, 15000, 2, 3, 0, 0 },
-    { 0, 0, 15093, 20953, 2, 0, 0, 1 },
-    { 2, 2, 18468, 14953, 2, 1, 0, 2 },
-    { 2, 2, 16218, 15000, 2, 2, 0, 2 },
-    { 2, 2, 17484, 13968, 2, 4, 0, 3 },
-    { 2, 2, 17671, 15796, 2, 5, 0, 3 },
-    { 2, 1, 19875, 15046, 3, 6, 0, 0 },
+    { 0, 3, 25500, 16593, 0, 0, 0, 3 }, { 1, 5, 9750, 15046, 0, 0, 0, 2 },  { 0, 5, 12046, 7359, 3, 4, 0, 2 },  { 2, 2, 16546, 15000, 2, 3, 0, 0 },
+    { 0, 0, 15093, 20953, 2, 0, 0, 1 }, { 2, 2, 18468, 14953, 2, 1, 0, 2 }, { 2, 2, 16218, 15000, 2, 2, 0, 2 }, { 2, 2, 17484, 13968, 2, 4, 0, 3 },
+    { 2, 2, 17671, 15796, 2, 5, 0, 3 }, { 2, 1, 19875, 15046, 3, 6, 0, 0 },
 };
 DUNGEON_ATTRB D0031;
 ROOMDATA D0031_room[38] = {
-    { 0, 0, 19, 6, 12, 0, 0, 0, 1, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 0, 1, 17, 10, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
-    { 0, 2, 25, 12, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 6, 3, 1, 20, 0 },
-    { 0, 3, 25, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
-    { 0, 4, 23, 20, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 5, 20, 0 },
-    { 0, 5, 19, 22, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 0, 6, 25, 8, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 0, 20, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 1, 4, 18, 1, 2, 1, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 0, 0 },
-    { 1, 2, 8, 10, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
-    { 1, 3, 8, 2, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 6, 0 },
-    { 1, 4, 16, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 1, 5, 4, 12, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 6, 16, 4, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 2, 0, 16, 6, 12, 0, 0, 0, 2, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 1, 20, 6, 3, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 0, 20, 0 },
-    { 2, 2, 18, 10, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 3, 20, 0 },
-    { 2, 3, 10, 10, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 4, 20, 2, 0 },
-    { 2, 4, 10, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 5, 0 },
-    { 2, 5, 18, 20, 3, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 4, 20, 0 },
-    { 2, 6, 18, 24, 12, 0, 0, 0, 0, 33, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 2, 7, 12, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 3, 0, 18, 16, 12, 0, 0, 0, 3, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 3, 1, 18, 20, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
-    { 3, 2, 22, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 3, 3, 22, 10, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 5, 20, 0 },
-    { 3, 5, 18, 12, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },
-    { 3, 6, 14, 12, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },
-    { 3, 7, 14, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 6, 8, 20, 20, 0 },
-    { 3, 8, 14, 20, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 4, 0, 18, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 4, 1, 16, 20, 5, 1, 0, 0, 4, 3, 0, 0, 0, 0, 2, 5, 20, 20, 0 },
-    { 4, 2, 16, 12, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 7, 0 },
-    { 4, 3, 14, 28, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 4, 4, 22, 28, 2, 0, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 4, 5, 18, 28, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 1, 0, 3, 4, 0 },
-    { 4, 6, 8, 12, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 4, 7, 24, 12, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 0, 19, 6, 12, 0, 0, 0, 1, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },  { 0, 1, 17, 10, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
+    { 0, 2, 25, 12, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 6, 3, 1, 20, 0 },     { 0, 3, 25, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
+    { 0, 4, 23, 20, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 5, 20, 0 },    { 0, 5, 19, 22, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 0, 6, 25, 8, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },    { 1, 0, 20, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 4, 18, 1, 2, 1, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 0, 0 },     { 1, 2, 8, 10, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 1, 3, 8, 2, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 6, 0 },     { 1, 4, 16, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 5, 4, 12, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },    { 1, 6, 16, 4, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 0, 16, 6, 12, 0, 0, 0, 2, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },  { 2, 1, 20, 6, 3, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 0, 20, 0 },
+    { 2, 2, 18, 10, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 3, 20, 0 },    { 2, 3, 10, 10, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 4, 20, 2, 0 },
+    { 2, 4, 10, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 5, 0 },    { 2, 5, 18, 20, 3, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 4, 20, 0 },
+    { 2, 6, 18, 24, 12, 0, 0, 0, 0, 33, 0, 0, 0, 0, 5, 20, 20, 20, 0 }, { 2, 7, 12, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 3, 0, 18, 16, 12, 0, 0, 0, 3, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 }, { 3, 1, 18, 20, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
+    { 3, 2, 22, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },    { 3, 3, 22, 10, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 5, 20, 0 },
+    { 3, 5, 18, 12, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },   { 3, 6, 14, 12, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },
+    { 3, 7, 14, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 6, 8, 20, 20, 0 },    { 3, 8, 14, 20, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 4, 0, 18, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 5, 20, 20, 20, 0 }, { 4, 1, 16, 20, 5, 1, 0, 0, 4, 3, 0, 0, 0, 0, 2, 5, 20, 20, 0 },
+    { 4, 2, 16, 12, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 7, 0 },    { 4, 3, 14, 28, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 4, 4, 22, 28, 2, 0, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },   { 4, 5, 18, 28, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 1, 0, 3, 4, 0 },
+    { 4, 6, 8, 12, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },    { 4, 7, 24, 12, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
 };
 GIMMICKDATA D0031_gim[10] = {
-    { 4, 1, 15000, 18421, 2, 2, 0, 0 },
-    { 4, 5, 15000, 21421, 3, 6, 0, 0 },
-    { 4, 1, 15000, 17625, 2, 3, 0, 1 },
-    { 2, 7, 10546, 6234, 0, 0, 0, 1 },
-    { 4, 3, 12000, 22500, 0, 0, 0, 2 },
-    { 1, 4, 13500, 10500, 0, 0, 0, 3 },
-    { 4, 1, 14718, 17578, 2, 4, 0, 1 },
-    { 4, 1, 15000, 16218, 2, 1, 0, 1 },
-    { 0, 0, 15796, 5953, 2, 0, 0, 0 },
-    { 0, 2, 20250, 10500, 3, 4, 0, 3 },
+    { 4, 1, 15000, 18421, 2, 2, 0, 0 }, { 4, 5, 15000, 21421, 3, 6, 0, 0 }, { 4, 1, 15000, 17625, 2, 3, 0, 1 }, { 2, 7, 10546, 6234, 0, 0, 0, 1 },
+    { 4, 3, 12000, 22500, 0, 0, 0, 2 }, { 1, 4, 13500, 10500, 0, 0, 0, 3 }, { 4, 1, 14718, 17578, 2, 4, 0, 1 }, { 4, 1, 15000, 16218, 2, 1, 0, 1 },
+    { 0, 0, 15796, 5953, 2, 0, 0, 0 },  { 0, 2, 20250, 10500, 3, 4, 0, 3 },
 };
 DUNGEON_ATTRB D0041;
 ROOMDATA D0041_room[17] = {
-    { 0, 0, 17, 33, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 15, 25, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 17, 21, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 0, 4, 17, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 15, 13, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
-    { 1, 3, 15, 5, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 1, 4, 23, 9, 2, 2, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 1, 5, 11, 15, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
-    { 1, 6, 17, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 7, 3, 13, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 14, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 2, 3, 16, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
+    { 0, 0, 17, 33, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 15, 25, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 17, 21, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },    { 0, 4, 17, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 21, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 13, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },     { 1, 3, 15, 5, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 1, 4, 23, 9, 2, 2, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },    { 1, 5, 11, 15, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
+    { 1, 6, 17, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },  { 1, 7, 3, 13, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 22, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 2, 3, 16, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
     { 2, 4, 24, 6, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
 };
 GIMMICKDATA D0041_gim[5] = {
-    { 2, 2, 15093, 12656, 2, 0, 0, 1 },
-    { 2, 1, 15093, 16875, 3, 6, 0, 0 },
-    { 2, 2, 15046, 15093, 2, 1, 0, 0 },
-    { 2, 2, 15234, 14109, 2, 2, 0, 1 },
-    { 2, 2, 14625, 13781, 2, 3, 0, 1 },
+    { 2, 2, 15093, 12656, 2, 0, 0, 1 }, { 2, 1, 15093, 16875, 3, 6, 0, 0 }, { 2, 2, 15046, 15093, 2, 1, 0, 0 },
+    { 2, 2, 15234, 14109, 2, 2, 0, 1 }, { 2, 2, 14625, 13781, 2, 3, 0, 1 },
 };
 DUNGEON_ATTRB D0051;
 ROOMDATA D0051_room[35] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 18, 22, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
-    { 0, 2, 14, 22, 2, 0, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 0, 3, 16, 14, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 1, 20, 20, 0 },
-    { 0, 4, 10, 22, 2, 0, 2, 0, 0, 11, 0, 0, 0, 0, 7, 9, 20, 2, 0 },
-    { 0, 5, 22, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
-    { 0, 6, 26, 22, 2, 0, 2, 0, 0, 7, 0, 0, 0, 0, 8, 11, 5, 20, 0 },
-    { 0, 7, 8, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 13, 4, 20, 20, 0 },
-    { 0, 8, 24, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 12, 6, 20, 20, 0 },
-    { 0, 9, 10, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 0, 10, 16, 6, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 13, 12, 0 },
-    { 0, 11, 26, 26, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 0, 12, 24, 6, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 10, 20, 0 },
-    { 0, 13, 8, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 10, 0 },
-    { 1, 0, 26, 18, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 1, 1, 18, 22, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 7, 20, 3, 2, 0 },
-    { 1, 2, 22, 22, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },
-    { 1, 3, 14, 22, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
-    { 1, 4, 26, 22, 1, 0, 1, 0, 0, 7, 0, 0, 0, 0, 0, 9, 2, 20, 0 },
-    { 1, 5, 10, 22, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 6, 8, 20, 3, 0 },
-    { 1, 6, 10, 18, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 1, 7, 16, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 1, 20, 20, 0 },
-    { 1, 8, 8, 26, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 1, 9, 24, 26, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 1, 10, 16, 6, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 12, 11, 0 },
-    { 1, 11, 24, 6, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 13, 20, 10, 20, 0 },
-    { 1, 12, 8, 6, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 14, 20, 20, 10, 0 },
-    { 1, 13, 26, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
-    { 1, 14, 10, 2, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 12, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 0, 2, 20, 0 },
-    { 2, 2, 12, 24, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 1, 0 },
-    { 2, 3, 8, 24, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
-    { 2, 4, 6, 16, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 18, 22, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 0, 2, 14, 22, 2, 0, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },    { 0, 3, 16, 14, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 1, 20, 20, 0 },
+    { 0, 4, 10, 22, 2, 0, 2, 0, 0, 11, 0, 0, 0, 0, 7, 9, 20, 2, 0 },     { 0, 5, 22, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 0, 6, 26, 22, 2, 0, 2, 0, 0, 7, 0, 0, 0, 0, 8, 11, 5, 20, 0 },     { 0, 7, 8, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 13, 4, 20, 20, 0 },
+    { 0, 8, 24, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 12, 6, 20, 20, 0 },    { 0, 9, 10, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 0, 10, 16, 6, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 13, 12, 0 },   { 0, 11, 26, 26, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 0, 12, 24, 6, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 10, 20, 0 },    { 0, 13, 8, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 10, 0 },
+    { 1, 0, 26, 18, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 4, 20, 20, 0 },  { 1, 1, 18, 22, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 7, 20, 3, 2, 0 },
+    { 1, 2, 22, 22, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },    { 1, 3, 14, 22, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 1, 4, 26, 22, 1, 0, 1, 0, 0, 7, 0, 0, 0, 0, 0, 9, 2, 20, 0 },      { 1, 5, 10, 22, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 6, 8, 20, 3, 0 },
+    { 1, 6, 10, 18, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },    { 1, 7, 16, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 1, 20, 20, 0 },
+    { 1, 8, 8, 26, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },     { 1, 9, 24, 26, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 10, 16, 6, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 12, 11, 0 },   { 1, 11, 24, 6, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 13, 20, 10, 20, 0 },
+    { 1, 12, 8, 6, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 14, 20, 20, 10, 0 },    { 1, 13, 26, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
+    { 1, 14, 10, 2, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 12, 20, 20, 0 }, { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 0, 2, 20, 0 },     { 2, 2, 12, 24, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 1, 0 },
+    { 2, 3, 8, 24, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },      { 2, 4, 6, 16, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
     { 2, 5, 6, 8, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
 };
 GIMMICKDATA D0051_gim[5] = {
-    { 0, 9, 9000, 21046, 0, 0, 0, 0 },
-    { 0, 5, 17953, 18000, 3, 4, 0, 2 },
-    { 1, 13, 21000, 3093, 0, 0, 0, 0 },
-    { 1, 6, 8953, 15187, 0, 0, 0, 1 },
-    { 1, 1, 15000, 18750, 3, 4, 0, 0 },
+    { 0, 9, 9000, 21046, 0, 0, 0, 0 }, { 0, 5, 17953, 18000, 3, 4, 0, 2 }, { 1, 13, 21000, 3093, 0, 0, 0, 0 },
+    { 1, 6, 8953, 15187, 0, 0, 0, 1 }, { 1, 1, 15000, 18750, 3, 4, 0, 0 },
 };
 DUNGEON_ATTRB D0061;
 ROOMDATA D0061_room[22] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 4, 0 },
-    { 0, 2, 16, 10, 4, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 11, 5, 0 },
-    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 24, 18, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 0, 5, 24, 10, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 4, 2, 9, 0 },
-    { 0, 6, 8, 18, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 1, 0 },
-    { 0, 7, 10, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 0, 8, 24, 2, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 10, 0 },
-    { 0, 9, 32, 12, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 0, 10, 32, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
-    { 0, 11, 12, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 0, 11, 23, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 0, 20, 0 },
-    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 2, 0, 20, 5, 0 },
-    { 2, 2, 16, 14, 5, 1, 0, 0, 2, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
-    { 2, 3, 8, 14, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
-    { 2, 4, 8, 6, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 5, 24, 22, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 4, 0 },
+    { 0, 2, 16, 10, 4, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 11, 5, 0 },    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 24, 18, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 0, 5, 24, 10, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 4, 2, 9, 0 },
+    { 0, 6, 8, 18, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 1, 0 },    { 0, 7, 10, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 0, 8, 24, 2, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 10, 0 },   { 0, 9, 32, 12, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 0, 10, 32, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },   { 0, 11, 12, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 0, 11, 23, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 }, { 1, 1, 15, 21, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 0, 20, 0 },
+    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 22, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 2, 0, 20, 5, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 2, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },    { 2, 3, 8, 14, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
+    { 2, 4, 8, 6, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },    { 2, 5, 24, 22, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
 };
 GIMMICKDATA D0061_gim[10] = {
-    { 2, 2, 15187, 12093, 2, 1, 0, 1 },
-    { 2, 2, 14671, 12468, 2, 0, 0, 0 },
-    { 2, 2, 15281, 14343, 2, 2, 0, 0 },
-    { 2, 2, 14953, 14390, 2, 3, 0, 0 },
-    { 2, 2, 15421, 14625, 2, 4, 0, 0 },
-    { 0, 3, 14953, 6046, 0, 0, 0, 1 },
-    { 0, 7, 9000, 21046, 0, 0, 0, 0 },
-    { 2, 1, 15046, 16875, 3, 6, 0, 0 },
-    { 2, 2, 15234, 12562, 2, 5, 0, 0 },
-    { 2, 2, 14953, 12750, 2, 6, 0, 0 },
+    { 2, 2, 15187, 12093, 2, 1, 0, 1 }, { 2, 2, 14671, 12468, 2, 0, 0, 0 }, { 2, 2, 15281, 14343, 2, 2, 0, 0 }, { 2, 2, 14953, 14390, 2, 3, 0, 0 },
+    { 2, 2, 15421, 14625, 2, 4, 0, 0 }, { 0, 3, 14953, 6046, 0, 0, 0, 1 },  { 0, 7, 9000, 21046, 0, 0, 0, 0 },  { 2, 1, 15046, 16875, 3, 6, 0, 0 },
+    { 2, 2, 15234, 12562, 2, 5, 0, 0 }, { 2, 2, 14953, 12750, 2, 6, 0, 0 },
 };
 DUNGEON_ATTRB D0071;
 ROOMDATA D0071_room[17] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 12, 10, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
-    { 0, 2, 28, 16, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 0, 3, 8, 16, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 0, 27, 15, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 4, 20, 0 },
-    { 1, 2, 15, 13, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 3, 0 },
-    { 1, 3, 23, 15, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
-    { 1, 4, 11, 23, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
-    { 1, 5, 7, 23, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 2, 0, 28, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 2, 1, 16, 22, 7, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 3, 0 },
-    { 2, 2, 16, 14, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 2, 3, 24, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 0, 0 },
-    { 2, 4, 16, 6, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 5, 0 },
-    { 2, 5, 24, 6, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 12, 10, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 0, 2, 28, 16, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 0, 3, 8, 16, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 0, 27, 15, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 }, { 1, 1, 15, 21, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 4, 20, 0 },
+    { 1, 2, 15, 13, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 3, 0 },   { 1, 3, 23, 15, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
+    { 1, 4, 11, 23, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },   { 1, 5, 7, 23, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 2, 0, 28, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 }, { 2, 1, 16, 22, 7, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 3, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },    { 2, 3, 24, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 0, 0 },
+    { 2, 4, 16, 6, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 5, 0 },     { 2, 5, 24, 6, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
     { 2, 6, 8, 6, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
 };
 GIMMICKDATA D0071_gim[5] = {
-    { 2, 2, 14859, 13031, 2, 0, 0, 1 },
-    { 2, 2, 15234, 13921, 2, 1, 0, 0 },
-    { 2, 2, 15562, 14062, 2, 2, 0, 0 },
-    { 2, 2, 14953, 14015, 2, 3, 0, 0 },
-    { 2, 1, 15093, 16875, 3, 6, 0, 0 },
+    { 2, 2, 14859, 13031, 2, 0, 0, 1 }, { 2, 2, 15234, 13921, 2, 1, 0, 0 }, { 2, 2, 15562, 14062, 2, 2, 0, 0 },
+    { 2, 2, 14953, 14015, 2, 3, 0, 0 }, { 2, 1, 15093, 16875, 3, 6, 0, 0 },
 };
 DUNGEON_ATTRB D0081;
 ROOMDATA D0081_room[16] = {
-    { 0, 0, 24, 2, 6, 0, 0, 0, 2, 18, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 0, 1, 22, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
-    { 0, 2, 24, 26, 7, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 3, 18, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 0, 4, 24, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
-    { 0, 5, 22, 6, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 0, 4, 3, 6, 0 },
-    { 0, 6, 30, 8, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 1, 0, 13, 6, 6, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 1, 13, 10, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
-    { 1, 2, 17, 8, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 3, 1, 20, 0 },
-    { 1, 3, 13, 16, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 1, 4, 19, 4, 7, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 0, 20, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 18, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
-    { 2, 2, 14, 3, 25, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 3, 20, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
+    { 0, 0, 24, 2, 6, 0, 0, 0, 2, 18, 0, 0, 0, 0, 20, 5, 20, 20, 0 },   { 0, 1, 22, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 0, 2, 24, 26, 7, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 3, 18, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 0, 4, 24, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },    { 0, 5, 22, 6, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 0, 4, 3, 6, 0 },
+    { 0, 6, 30, 8, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },    { 1, 0, 13, 6, 6, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 1, 13, 10, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },    { 1, 2, 17, 8, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 3, 1, 20, 0 },
+    { 1, 3, 13, 16, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },   { 1, 4, 19, 4, 7, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 0, 20, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 18, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 2, 2, 14, 3, 25, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },   { 2, 3, 20, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
 };
 GIMMICKDATA D0081_gim[2] = { { 0, 3, 14953, 7453, 0, 0, 0, 2 }, { 2, 3, 16500, 14718, 3, 6, 0, 0 } };
 DUNGEON_ATTRB D0091;
 ROOMDATA D0091_room[26] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 7, 4, 0 },
-    { 0, 2, 16, 10, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 6, 20, 0 },
-    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 24, 18, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 0, 5, 24, 10, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 0, 6, 8, 10, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
-    { 0, 7, 8, 18, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 17, 25, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 4, 0 },
-    { 1, 2, 15, 13, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 3, 6, 20, 20, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 21, 25, 2, 0, 2, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 10, 0 },
-    { 1, 5, 21, 21, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
-    { 1, 6, 17, 21, 2, 0, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 7, 5, 0 },
-    { 1, 7, 13, 21, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
-    { 1, 8, 13, 25, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 1, 0 },
-    { 1, 9, 5, 23, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 11, 20, 20, 8, 0 },
-    { 1, 10, 25, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 12, 20, 4, 20, 0 },
-    { 1, 11, 7, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
-    { 1, 12, 27, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },
-    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 3, 8, 22, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 4, 24, 22, 1, 1, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 7, 4, 0 },
+    { 0, 2, 16, 10, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 6, 20, 0 },    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 24, 18, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 0, 5, 24, 10, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 6, 8, 10, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },    { 0, 7, 8, 18, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 17, 25, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 4, 0 },
+    { 1, 2, 15, 13, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 3, 6, 20, 20, 0 },    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 21, 25, 2, 0, 2, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 10, 0 },   { 1, 5, 21, 21, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
+    { 1, 6, 17, 21, 2, 0, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 7, 5, 0 },    { 1, 7, 13, 21, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 1, 8, 13, 25, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 1, 0 },   { 1, 9, 5, 23, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 11, 20, 20, 8, 0 },
+    { 1, 10, 25, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 12, 20, 4, 20, 0 },  { 1, 11, 7, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 1, 12, 27, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 10, 20, 20, 0 }, { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },     { 2, 2, 16, 14, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 8, 22, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },   { 2, 4, 24, 22, 1, 1, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
 };
 GIMMICKDATA D0091_gim[5] = {
-    { 1, 2, 14203, 14390, 2, 0, 0, 1 },
-    { 1, 12, 21750, 15750, 0, 0, 0, 1 },
-    { 1, 11, 6750, 15843, 0, 0, 0, 1 },
-    { 1, 7, 11203, 17250, 0, 0, 0, 0 },
-    { 1, 1, 14203, 19875, 3, 4, 0, 1 },
+    { 1, 2, 14203, 14390, 2, 0, 0, 1 }, { 1, 12, 21750, 15750, 0, 0, 0, 1 }, { 1, 11, 6750, 15843, 0, 0, 0, 1 },
+    { 1, 7, 11203, 17250, 0, 0, 0, 0 }, { 1, 1, 14203, 19875, 3, 4, 0, 1 },
 };
 DUNGEON_ATTRB D0101;
 ROOMDATA D0101_room[27] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 2, 0, 9, 4, 0 },
-    { 0, 2, 16, 10, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 5, 0 },
-    { 0, 3, 16, 2, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 2, 8, 7, 0 },
-    { 0, 4, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 0, 5, 24, 10, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 7, 4, 2, 20, 0 },
-    { 0, 6, 12, 12, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 0, 7, 24, 2, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
-    { 0, 8, 8, 2, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 0, 9, 8, 18, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 0, 23, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 1, 15, 22, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 4, 5, 0, 0 },
-    { 1, 2, 17, 18, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 6, 1, 20, 20, 0 },
-    { 1, 3, 17, 10, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 11, 6, 8, 7, 0 },
-    { 1, 4, 17, 30, 2, 0, 2, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 5, 11, 24, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 6, 17, 14, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
-    { 1, 7, 21, 8, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 10, 20, 3, 20, 0 },
-    { 1, 8, 9, 8, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 3, 0 },
-    { 1, 9, 11, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 1, 10, 23, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 11, 17, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 0, 12, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 12, 28, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 3, 0 },
-    { 2, 2, 12, 6, 25, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 3, 16, 26, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 2, 0, 9, 4, 0 },
+    { 0, 2, 16, 10, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 5, 0 },   { 0, 3, 16, 2, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 2, 8, 7, 0 },
+    { 0, 4, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 0, 5, 24, 10, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 7, 4, 2, 20, 0 },
+    { 0, 6, 12, 12, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 2, 0 }, { 0, 7, 24, 2, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
+    { 0, 8, 8, 2, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },     { 0, 9, 8, 18, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 0, 23, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 1, 1, 15, 22, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 4, 5, 0, 0 },
+    { 1, 2, 17, 18, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 6, 1, 20, 20, 0 },    { 1, 3, 17, 10, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 11, 6, 8, 7, 0 },
+    { 1, 4, 17, 30, 2, 0, 2, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 1, 5, 11, 24, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 6, 17, 14, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },    { 1, 7, 21, 8, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 10, 20, 3, 20, 0 },
+    { 1, 8, 9, 8, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 3, 0 },      { 1, 9, 11, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 1, 10, 23, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },   { 1, 11, 17, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 0, 12, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 12, 28, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 3, 0 },
+    { 2, 2, 12, 6, 25, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },   { 2, 3, 16, 26, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
     { 2, 5, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },
 };
 GIMMICKDATA D0101_gim[6] = {
-    { 1, 9, 9750, 4546, 0, 0, 0, 1 },
-    { 1, 11, 14203, 6046, 0, 0, 0, 0 },
-    { 1, 5, 9750, 19500, 0, 0, 0, 0 },
-    { 1, 10, 18703, 4218, 0, 0, 0, 0 },
-    { 1, 10, 18703, 5109, 0, 0, 0, 0 },
-    { 2, 5, 15093, 17015, 3, 6, 0, 0 },
+    { 1, 9, 9750, 4546, 0, 0, 0, 1 },   { 1, 11, 14203, 6046, 0, 0, 0, 0 }, { 1, 5, 9750, 19500, 0, 0, 0, 0 },
+    { 1, 10, 18703, 4218, 0, 0, 0, 0 }, { 1, 10, 18703, 5109, 0, 0, 0, 0 }, { 2, 5, 15093, 17015, 3, 6, 0, 0 },
 };
 DUNGEON_ATTRB D0111;
 ROOMDATA D0111_room[21] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 6, 0 },
-    { 0, 4, 8, 10, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 0, 5, 24, 10, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 0, 6, 24, 18, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 5, 7, 1, 20, 0 },
-    { 0, 7, 24, 26, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 0, 8, 8, 18, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 4, 9, 20, 1, 0 },
-    { 0, 9, 8, 26, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 1, 0, 15, 21, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 1, 1, 23, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 11, 0 },
-    { 1, 2, 15, 13, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 3, 0, 4, 1, 0 },
-    { 1, 3, 17, 9, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 7, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 2, 0 },
-    { 1, 9, 3, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 11, 31, 15, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 0, 12, 24, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 0, 4, 0 },
-    { 2, 2, 16, 14, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 3, 18, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 4, 24, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 16, 18, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 6, 0 },
+    { 0, 4, 8, 10, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },     { 0, 5, 24, 10, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 0, 6, 24, 18, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 5, 7, 1, 20, 0 },      { 0, 7, 24, 26, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 0, 8, 8, 18, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 4, 9, 20, 1, 0 },      { 0, 9, 8, 26, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 1, 0, 15, 21, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },  { 1, 1, 23, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 11, 0 },
+    { 1, 2, 15, 13, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 3, 0, 4, 1, 0 },      { 1, 3, 17, 9, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 7, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 2, 0 },     { 1, 9, 3, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 11, 31, 15, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 2, 0, 12, 24, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 0, 4, 0 },      { 2, 2, 16, 14, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 18, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },    { 2, 4, 24, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
     { 2, 5, 28, 22, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
 };
 GIMMICKDATA D0111_gim[6] = {
-    { 2, 2, 14343, 13406, 2, 0, 0, 2 },
-    { 2, 2, 15140, 13406, 2, 1, 0, 3 },
-    { 2, 2, 15375, 13968, 2, 2, 0, 3 },
-    { 2, 2, 15890, 12984, 2, 3, 0, 3 },
-    { 1, 9, 3703, 12796, 0, 0, 0, 2 },
-    { 2, 3, 15046, 24046, 0, 0, 0, 0 },
+    { 2, 2, 14343, 13406, 2, 0, 0, 2 }, { 2, 2, 15140, 13406, 2, 1, 0, 3 }, { 2, 2, 15375, 13968, 2, 2, 0, 3 },
+    { 2, 2, 15890, 12984, 2, 3, 0, 3 }, { 1, 9, 3703, 12796, 0, 0, 0, 2 },  { 2, 3, 15046, 24046, 0, 0, 0, 0 },
 };
 DUNGEON_ATTRB D0121;
 ROOMDATA D0121_room[41] = {
-    { 0, 0, 17, 33, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 15, 25, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
-    { 0, 2, 15, 17, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 0, 3, 25, 21, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 0, 4, 23, 25, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 0, 5, 7, 25, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 0, 6, 9, 21, 3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 1, 0, 17, 21, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 1, 1, 11, 15, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 2, 0 },
-    { 1, 2, 15, 13, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 0, 1, 4, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 23, 15, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
-    { 1, 5, 7, 15, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 1, 0 },
-    { 1, 6, 27, 15, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 7, 4, 20, 0 },
-    { 1, 7, 25, 19, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 1, 8, 5, 19, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 5, 0 },
-    { 2, 2, 16, 14, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 9, 0 },
-    { 2, 3, 32, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
-    { 2, 4, 8, 22, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 2, 5, 24, 22, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },
-    { 2, 6, 8, 14, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 4, 20, 2, 0 },
-    { 2, 7, 4, 8, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
-    { 2, 8, 8, 6, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 7, 20, 0 },
-    { 2, 9, 24, 14, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 10, 5, 2, 20, 0 },
-    { 2, 10, 24, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 3, 0 },
-    { 3, 0, 23, 26, 12, 0, 0, 0, 5, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 3, 1, 15, 24, 7, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 0, 0 },
-    { 3, 2, 15, 16, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 5, 0 },
-    { 3, 3, 7, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 4, 20, 2, 0 },
-    { 3, 4, 7, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 1, 0 },
-    { 3, 5, 23, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 2, 20, 0 },
-    { 3, 6, 25, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 3, 8, 23, 8, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 5, 9, 20, 0 },
-    { 3, 9, 15, 8, 7, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 2, 10, 8, 0 },
-    { 3, 10, 7, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 9, 0 },
-    { 4, 0, 16, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 4, 1, 14, 25, 0, 1, 0, 0, 6, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 4, 2, 14, 17, 0, 1, 0, 0, 7, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 0, 0, 17, 33, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 15, 25, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 15, 17, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },   { 0, 3, 25, 21, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 4, 23, 25, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },    { 0, 5, 7, 25, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 0, 6, 9, 21, 3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },    { 1, 0, 17, 21, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 1, 11, 15, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 2, 0 },   { 1, 2, 15, 13, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 0, 1, 4, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },  { 1, 4, 23, 15, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
+    { 1, 5, 7, 15, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 1, 0 },    { 1, 6, 27, 15, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 7, 4, 20, 0 },
+    { 1, 7, 25, 19, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },   { 1, 8, 5, 19, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 22, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 5, 0 },
+    { 2, 2, 16, 14, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 9, 0 },   { 2, 3, 32, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
+    { 2, 4, 8, 22, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },    { 2, 5, 24, 22, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },
+    { 2, 6, 8, 14, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 4, 20, 2, 0 },     { 2, 7, 4, 8, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
+    { 2, 8, 8, 6, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 7, 20, 0 },      { 2, 9, 24, 14, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 10, 5, 2, 20, 0 },
+    { 2, 10, 24, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 3, 0 },   { 3, 0, 23, 26, 12, 0, 0, 0, 5, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 3, 1, 15, 24, 7, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 0, 0 },   { 3, 2, 15, 16, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 5, 0 },
+    { 3, 3, 7, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 4, 20, 2, 0 },    { 3, 4, 7, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 1, 0 },
+    { 3, 5, 23, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 2, 20, 0 },    { 3, 6, 25, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 3, 8, 23, 8, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 5, 9, 20, 0 },      { 3, 9, 15, 8, 7, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 2, 10, 8, 0 },
+    { 3, 10, 7, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 9, 0 },    { 4, 0, 16, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 14, 25, 0, 1, 0, 0, 6, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 4, 2, 14, 17, 0, 1, 0, 0, 7, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
     { 4, 3, 10, 1, 16, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
 };
 GIMMICKDATA D0121_gim[1] = { { 4, 2, 13500, 13312, 3, 6, 0, 0 } };
 DUNGEON_ATTRB D0151;
 ROOMDATA D0151_room[56] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 7, 0 },
-    { 0, 2, 16, 10, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 0, 4, 12, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
-    { 0, 5, 4, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 4, 0 },
-    { 0, 6, 6, 14, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 0, 7, 24, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 8, 0 },
-    { 0, 8, 28, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 7, 20, 0 },
-    { 0, 9, 30, 14, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 1, 0, 9, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 4, 5, 0 },
-    { 1, 2, 15, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 7, 21, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 9, 0, 20, 1, 0 },
-    { 1, 5, 23, 21, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 7, 6, 1, 20, 0 },
-    { 1, 6, 25, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 1, 7, 23, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },
-    { 1, 8, 23, 5, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 9, 7, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 4, 20, 20, 0 },
-    { 1, 10, 7, 5, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 12, 6, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 3, 4, 0 },
-    { 2, 3, 4, 10, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 2, 0 },
-    { 2, 4, 28, 10, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 2, 20, 0 },
-    { 2, 5, 4, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 9, 20, 20, 0 },
-    { 2, 6, 28, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 7, 20, 20, 0 },
-    { 2, 7, 28, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 8, 20, 0 },
-    { 2, 8, 24, 28, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
-    { 2, 9, 4, 26, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 10, 0 },
-    { 2, 10, 12, 28, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
-    { 3, 0, 5, 30, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 1, 9, 28, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
-    { 3, 2, 17, 28, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },
-    { 3, 3, 25, 28, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
-    { 3, 4, 25, 20, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
-    { 3, 5, 21, 4, 0, 2, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
-    { 3, 6, 5, 4, 0, 2, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },
-    { 3, 7, 9, 20, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 9, 8, 0 },
-    { 3, 8, 17, 22, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
-    { 3, 9, 5, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
-    { 4, 0, 9, 22, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 4, 1, 21, 20, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 12, 0 },
-    { 4, 2, 13, 20, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 0, 20, 0 },
-    { 4, 3, 21, 28, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 14, 0 },
-    { 4, 4, 21, 12, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 10, 0 },
-    { 4, 5, 23, 8, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
-    { 4, 6, 19, 8, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 5, 0 },
-    { 4, 7, 15, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 6, 0 },
-    { 4, 8, 13, 12, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 4, 9, 13, 28, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 3, 0 },
-    { 4, 10, 29, 14, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 11, 4, 20, 0 },
-    { 4, 11, 29, 18, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 12, 20, 20, 0 },
-    { 4, 12, 29, 22, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 11, 13, 1, 20, 0 },
-    { 4, 13, 29, 26, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 12, 14, 20, 20, 0 },
-    { 4, 14, 29, 30, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 13, 20, 3, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 7, 0 },
+    { 0, 2, 16, 10, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },    { 0, 4, 12, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 0, 5, 4, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 4, 0 },      { 0, 6, 6, 14, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 7, 24, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 8, 0 },    { 0, 8, 28, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 7, 20, 0 },
+    { 0, 9, 30, 14, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },  { 1, 0, 9, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 4, 5, 0 },     { 1, 2, 15, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },   { 1, 4, 7, 21, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 9, 0, 20, 1, 0 },
+    { 1, 5, 23, 21, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 7, 6, 1, 20, 0 },      { 1, 6, 25, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 1, 7, 23, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },     { 1, 8, 23, 5, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 9, 7, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 4, 20, 20, 0 },     { 1, 10, 7, 5, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 2, 1, 16, 22, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 12, 6, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 3, 4, 0 },      { 2, 3, 4, 10, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 2, 0 },
+    { 2, 4, 28, 10, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 2, 20, 0 },     { 2, 5, 4, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 9, 20, 20, 0 },
+    { 2, 6, 28, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 7, 20, 20, 0 },     { 2, 7, 28, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 8, 20, 0 },
+    { 2, 8, 24, 28, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },    { 2, 9, 4, 26, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 10, 0 },
+    { 2, 10, 12, 28, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 9, 20, 0 }, { 3, 0, 5, 30, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 9, 28, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },     { 3, 2, 17, 28, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },
+    { 3, 3, 25, 28, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },     { 3, 4, 25, 20, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
+    { 3, 5, 21, 4, 0, 2, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },      { 3, 6, 5, 4, 0, 2, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },
+    { 3, 7, 9, 20, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 9, 8, 0 },      { 3, 8, 17, 22, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 3, 9, 5, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },     { 4, 0, 9, 22, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 4, 1, 21, 20, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 12, 0 },   { 4, 2, 13, 20, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 0, 20, 0 },
+    { 4, 3, 21, 28, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 14, 0 },   { 4, 4, 21, 12, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 10, 0 },
+    { 4, 5, 23, 8, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },      { 4, 6, 19, 8, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 5, 0 },
+    { 4, 7, 15, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 6, 0 },     { 4, 8, 13, 12, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 4, 9, 13, 28, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 3, 0 },     { 4, 10, 29, 14, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 11, 4, 20, 0 },
+    { 4, 11, 29, 18, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 12, 20, 20, 0 },  { 4, 12, 29, 22, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 11, 13, 1, 20, 0 },
+    { 4, 13, 29, 26, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 12, 14, 20, 20, 0 },  { 4, 14, 29, 30, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 13, 20, 3, 20, 0 },
 };
 GIMMICKDATA D0151_gim[5] = {
-    { 1, 6, 20250, 23390, 0, 0, 0, 0 },
-    { 0, 6, 6000, 12234, 0, 0, 0, 1 },
-    { 2, 8, 19546, 22500, 0, 0, 0, 3 },
-    { 3, 9, 5250, 18000, 0, 0, 0, 2 },
-    { 4, 7, 12750, 7593, 0, 0, 5767169, 0 },
+    { 1, 6, 20250, 23390, 0, 0, 0, 0 }, { 0, 6, 6000, 12234, 0, 0, 0, 1 },       { 2, 8, 19546, 22500, 0, 0, 0, 3 },
+    { 3, 9, 5250, 18000, 0, 0, 0, 2 },  { 4, 7, 12750, 7593, 0, 0, 5767169, 0 },
 };
 DUNGEON_ATTRB D0161;
 ROOMDATA D0161_room[21] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
-    { 0, 2, 12, 2, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 6, 0 },
-    { 0, 3, 32, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 0, 4, 24, 18, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },
-    { 0, 5, 8, 18, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 1, 0 },
-    { 0, 6, 28, 8, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 7, 8, 8, 3, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 0, 14, 4, 20, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 1, 0, 22, 28, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 1, 26, 26, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 2, 20, 0, 20, 0 },
-    { 1, 2, 28, 22, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 26, 14, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 2, 4, 20, 0 },
-    { 1, 4, 18, 14, 3, 1, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 6, 3, 0 },
-    { 1, 5, 20, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 1, 6, 2, 10, 1, 2, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
-    { 2, 2, 16, 14, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 3, 24, 22, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 12, 2, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 6, 0 },     { 0, 3, 32, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 4, 24, 18, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },   { 0, 5, 8, 18, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 1, 0 },
+    { 0, 6, 28, 8, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 2, 20, 0 },  { 0, 7, 8, 8, 3, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 14, 4, 20, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },   { 1, 0, 22, 28, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 26, 26, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 2, 20, 0, 20, 0 },    { 1, 2, 28, 22, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 26, 14, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 2, 4, 20, 0 },    { 1, 4, 18, 14, 3, 1, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 6, 3, 0 },
+    { 1, 5, 20, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 }, { 1, 6, 2, 10, 1, 2, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 22, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },   { 2, 3, 24, 22, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
     { 2, 4, 8, 22, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
 };
 GIMMICKDATA D0161_gim[5] = {
-    { 2, 2, 15375, 14531, 2, 1, 0, 3 },
-    { 2, 2, 14531, 14484, 2, 0, 0, 2 },
-    { 2, 2, 14953, 14859, 2, 2, 0, 0 },
-    { 2, 2, 14953, 14250, 2, 3, 0, 1 },
-    { 0, 3, 25500, 16500, 0, 0, 0, 3 },
+    { 2, 2, 15375, 14531, 2, 1, 0, 3 }, { 2, 2, 14531, 14484, 2, 0, 0, 2 }, { 2, 2, 14953, 14859, 2, 2, 0, 0 },
+    { 2, 2, 14953, 14250, 2, 3, 0, 1 }, { 0, 3, 25500, 16500, 0, 0, 0, 3 },
 };
 DUNGEON_ATTRB D0171;
 ROOMDATA D0171_room[45] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 5, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
-    { 0, 2, 16, 10, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 0, 3, 30, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 0, 4, 24, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },
-    { 0, 5, 12, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 1, 0 },
-    { 0, 6, 28, 18, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 10, 3, 4, 20, 0 },
-    { 0, 7, 4, 18, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 8, 9, 20, 5, 0 },
-    { 0, 8, 4, 10, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 13, 0 },
-    { 0, 9, 6, 26, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 0, 10, 28, 10, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 6, 11, 20, 0 },
-    { 0, 11, 24, 12, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
-    { 0, 13, 12, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
-    { 1, 0, 11, 15, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 7, 13, 20, 0 },
-    { 1, 1, 15, 21, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 2, 20, 4, 5, 0 },
-    { 1, 2, 17, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 4, 11, 23, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
-    { 1, 5, 23, 23, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
-    { 1, 6, 23, 19, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },
-    { 1, 7, 11, 19, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },
-    { 1, 8, 7, 19, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 13, 20, 20, 7, 0 },
-    { 1, 9, 27, 19, 2, 0, 2, 0, 0, 5, 0, 0, 0, 0, 10, 20, 6, 20, 0 },
-    { 1, 10, 27, 15, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 9, 11, 20, 0 },
-    { 1, 11, 23, 15, 0, 0, 0, 0, 2, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
-    { 1, 13, 7, 15, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 0, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
-    { 2, 3, 18, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 4, 24, 14, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 7, 2, 20, 0 },
-    { 2, 5, 8, 14, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },
-    { 2, 6, 10, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 2, 7, 26, 22, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 3, 0, 16, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 25, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 7, 3, 0 },
-    { 3, 2, 14, 13, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 3, 3, 20, 25, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 1, 8, 0 },
-    { 3, 4, 20, 21, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },
-    { 3, 5, 16, 21, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 6, 4, 0 },
-    { 3, 6, 12, 21, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 5, 0 },
-    { 3, 7, 12, 25, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 8, 24, 23, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 10, 11, 3, 20, 0 },
-    { 3, 9, 4, 19, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
-    { 3, 10, 26, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 5, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 16, 10, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },   { 0, 3, 30, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 0, 4, 24, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },   { 0, 5, 12, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 1, 0 },
+    { 0, 6, 28, 18, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 10, 3, 4, 20, 0 },    { 0, 7, 4, 18, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 8, 9, 20, 5, 0 },
+    { 0, 8, 4, 10, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 13, 0 },   { 0, 9, 6, 26, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 0, 10, 28, 10, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 6, 11, 20, 0 },  { 0, 11, 24, 12, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+    { 0, 13, 12, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },  { 1, 0, 11, 15, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 7, 13, 20, 0 },
+    { 1, 1, 15, 21, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 2, 20, 4, 5, 0 },    { 1, 2, 17, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 4, 11, 23, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },    { 1, 5, 23, 23, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 1, 6, 23, 19, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },   { 1, 7, 11, 19, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },
+    { 1, 8, 7, 19, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 13, 20, 20, 7, 0 },    { 1, 9, 27, 19, 2, 0, 2, 0, 0, 5, 0, 0, 0, 0, 10, 20, 6, 20, 0 },
+    { 1, 10, 27, 15, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 9, 11, 20, 0 },  { 1, 11, 23, 15, 0, 0, 0, 0, 2, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+    { 1, 13, 7, 15, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 0, 0 },   { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 2, 3, 18, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 }, { 2, 4, 24, 14, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 7, 2, 20, 0 },
+    { 2, 5, 8, 14, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },    { 2, 6, 10, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 2, 7, 26, 22, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },   { 3, 0, 16, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 25, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 7, 3, 0 },    { 3, 2, 14, 13, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 3, 3, 20, 25, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 1, 8, 0 },    { 3, 4, 20, 21, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },
+    { 3, 5, 16, 21, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 6, 4, 0 },    { 3, 6, 12, 21, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 5, 0 },
+    { 3, 7, 12, 25, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },   { 3, 8, 24, 23, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 10, 11, 3, 20, 0 },
+    { 3, 9, 4, 19, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },   { 3, 10, 26, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
     { 3, 11, 26, 31, 0, 0, 0, 0, 4, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0171_gim[10] = {
-    { 0, 9, 6000, 20718, 0, 0, 0, 0 },
-    { 0, 9, 6000, 21187, 0, 0, 0, 0 },
-    { 3, 11, 21000, 24890, 0, 0, 4522041, 0 },
-    { 0, 9, 6000, 21562, 0, 0, 4522038, 0 },
-    { 1, 11, 18750, 12843, 0, 0, 4522039, 2 },
-    { 2, 6, 9000, 18093, 0, 0, 0, 0 },
-    { 3, 10, 21046, 15890, 0, 0, 0, 1 },
-    { 0, 13, 10500, 10500, 0, 0, 0, 0 },
-    { 3, 7, 10453, 20250, 0, 0, 0, 2 },
+    { 0, 9, 6000, 20718, 0, 0, 0, 0 },        { 0, 9, 6000, 21187, 0, 0, 0, 0 },         { 3, 11, 21000, 24890, 0, 0, 4522041, 0 },
+    { 0, 9, 6000, 21562, 0, 0, 4522038, 0 },  { 1, 11, 18750, 12843, 0, 0, 4522039, 2 }, { 2, 6, 9000, 18093, 0, 0, 0, 0 },
+    { 3, 10, 21046, 15890, 0, 0, 0, 1 },      { 0, 13, 10500, 10500, 0, 0, 0, 0 },       { 3, 7, 10453, 20250, 0, 0, 0, 2 },
     { 2, 7, 21046, 18093, 0, 0, 4522040, 0 },
 };
 DUNGEON_ATTRB D0181;
 ROOMDATA D0181_room[21] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 12, 10, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 18, 6, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
-    { 0, 3, 22, 6, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
-    { 0, 4, 14, 6, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
-    { 0, 5, 26, 6, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 0, 6, 10, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 0, 10, 26, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 1, 14, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 3, 0 },
-    { 1, 2, 22, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 4, 0 },
-    { 1, 3, 18, 26, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 2, 0 },
-    { 1, 4, 26, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 1, 5, 12, 10, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
-    { 1, 6, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
-    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 3, 24, 22, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 2, 4, 8, 22, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 2, 5, 24, 14, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 3, 20, 20, 3342416 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 12, 10, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 18, 6, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },     { 0, 3, 22, 6, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
+    { 0, 4, 14, 6, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },    { 0, 5, 26, 6, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 6, 10, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },    { 1, 0, 10, 26, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 14, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 3, 0 },   { 1, 2, 22, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 4, 0 },
+    { 1, 3, 18, 26, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 2, 0 },    { 1, 4, 26, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 5, 12, 10, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },    { 1, 6, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 22, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },   { 2, 3, 24, 22, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 2, 4, 8, 22, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },     { 2, 5, 24, 14, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 3, 20, 20, 3342416 },
     { 2, 6, 8, 14, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
 };
 GIMMICKDATA D0181_gim[9] = {
-    { 0, 0, 15000, 21328, 2, 0, 0, 1 },
-    { 2, 5, 21000, 14578, 2, 1, 0, 0 },
-    { 0, 0, 15000, 21609, 2, 4, 0, 0 },
-    { 0, 0, 15375, 21468, 2, 6, 0, 0 },
-    { 0, 0, 14625, 21515, 2, 5, 0, 0 },
-    { 2, 5, 21328, 14625, 2, 2, 0, 0 },
-    { 2, 5, 20718, 14625, 2, 3, 0, 0 },
-    { 1, 4, 20953, 21000, 0, 0, 0, 3 },
-    { 0, 6, 9046, 6046, 0, 0, 0, 2 },
+    { 0, 0, 15000, 21328, 2, 0, 0, 1 }, { 2, 5, 21000, 14578, 2, 1, 0, 0 }, { 0, 0, 15000, 21609, 2, 4, 0, 0 },
+    { 0, 0, 15375, 21468, 2, 6, 0, 0 }, { 0, 0, 14625, 21515, 2, 5, 0, 0 }, { 2, 5, 21328, 14625, 2, 2, 0, 0 },
+    { 2, 5, 20718, 14625, 2, 3, 0, 0 }, { 1, 4, 20953, 21000, 0, 0, 0, 3 }, { 0, 6, 9046, 6046, 0, 0, 0, 2 },
 };
 DUNGEON_ATTRB D0201;
 ROOMDATA D0201_room[42] = {
-    { 0, 0, 16, 26, 12, 1, 0, 0, 1, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 0, 1, 18, 18, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 2, 4, 5, 6, 0 },
-    { 0, 2, 16, 10, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 7, 8, 0 },
-    { 0, 3, 18, 6, 13, 0, 0, 0, 2, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 18, 22, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 1, 0, 20, 20, 0 },
-    { 0, 5, 14, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 1, 0 },
-    { 0, 6, 22, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 9, 0 },
-    { 0, 7, 12, 12, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 2, 0 },
-    { 0, 8, 24, 12, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 12, 0 },
-    { 0, 9, 26, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
-    { 0, 10, 10, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 0, 11, 8, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
-    { 0, 12, 28, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
-    { 1, 0, 19, 23, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 1, 1, 15, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
-    { 1, 2, 19, 19, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 1, 7, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 3, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 1, 4, 17, 13, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 5, 20, 0 },
-    { 1, 5, 9, 11, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 4, 0 },
-    { 1, 6, 11, 19, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 5, 8, 20, 1, 0 },
-    { 1, 7, 23, 17, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 1, 8, 9, 23, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 11, 9, 0 },
-    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 4, 0 },
-    { 2, 3, 18, 10, 13, 0, 0, 0, 4, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 4, 24, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 10, 0 },
-    { 2, 5, 12, 16, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
-    { 2, 6, 4, 14, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 12, 20, 5, 0 },
-    { 2, 7, 28, 24, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 9, 20, 0 },
-    { 2, 8, 28, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 10, 7, 20, 20, 0 },
-    { 2, 9, 24, 24, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 7, 0 },
-    { 2, 10, 28, 16, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 8, 4, 20, 0 },
-    { 2, 11, 12, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 12, 1, 0 },
-    { 2, 12, 4, 22, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 11, 0 },
-    { 3, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 15, 21, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
-    { 3, 2, 15, 13, 0, 1, 0, 0, 5, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 3, 3, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
-    { 3, 4, 11, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
-    { 3, 5, 27, 21, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 3, 6, 3, 21, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 0, 0, 16, 26, 12, 1, 0, 0, 1, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 }, { 0, 1, 18, 18, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 2, 4, 5, 6, 0 },
+    { 0, 2, 16, 10, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 7, 8, 0 },     { 0, 3, 18, 6, 13, 0, 0, 0, 2, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 18, 22, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 1, 0, 20, 20, 0 },    { 0, 5, 14, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 1, 0 },
+    { 0, 6, 22, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 9, 0 },   { 0, 7, 12, 12, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 2, 0 },
+    { 0, 8, 24, 12, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 12, 0 },  { 0, 9, 26, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 0, 10, 10, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },  { 0, 11, 8, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 0, 12, 28, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },  { 1, 0, 19, 23, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 1, 15, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },   { 1, 2, 19, 19, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 1, 7, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 3, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },  { 1, 4, 17, 13, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 5, 20, 0 },
+    { 1, 5, 9, 11, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 4, 0 },    { 1, 6, 11, 19, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 5, 8, 20, 1, 0 },
+    { 1, 7, 23, 17, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },   { 1, 8, 9, 23, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 22, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 11, 9, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 4, 0 },    { 2, 3, 18, 10, 13, 0, 0, 0, 4, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 24, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 10, 0 },  { 2, 5, 12, 16, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
+    { 2, 6, 4, 14, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 12, 20, 5, 0 },   { 2, 7, 28, 24, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 9, 20, 0 },
+    { 2, 8, 28, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 10, 7, 20, 20, 0 },   { 2, 9, 24, 24, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 7, 0 },
+    { 2, 10, 28, 16, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 8, 4, 20, 0 },   { 2, 11, 12, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 12, 1, 0 },
+    { 2, 12, 4, 22, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 11, 0 },   { 3, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 15, 21, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },     { 3, 2, 15, 13, 0, 1, 0, 0, 5, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 3, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },   { 3, 4, 11, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+    { 3, 5, 27, 21, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },  { 3, 6, 3, 21, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
 };
 GIMMICKDATA D0201_gim[18] = {
-    { 0, 0, 15093, 24421, 2, 0, 0, 1 },
-    { 0, 0, 15093, 23859, 2, 1, 0, 1 },
-    { 0, 0, 15421, 24093, 2, 2, 0, 1 },
-    { 0, 3, 15000, 5953, 2, 4, 0, 1 },
-    { 1, 3, 14343, 8437, 2, 5, 0, 1 },
-    { 2, 3, 15046, 9046, 2, 6, 0, 1 },
-    { 3, 2, 14250, 13500, 2, 7, 0, 0 },
-    { 3, 2, 14156, 13031, 2, 14, 0, 1 },
-    { 3, 2, 14625, 13546, 2, 8, 0, 0 },
-    { 3, 2, 13968, 13546, 2, 9, 0, 0 },
-    { 3, 2, 14296, 14250, 2, 10, 0, 0 },
-    { 3, 2, 14625, 14296, 2, 11, 0, 0 },
-    { 3, 2, 13968, 14296, 2, 12, 0, 0 },
-    { 3, 2, 14531, 14625, 2, 13, 0, 0 },
-    { 0, 0, 14765, 24093, 2, 3, 0, 1 },
-    { 0, 3, 15000, 6703, 2, 15, 0, 0 },
-    { 0, 3, 15375, 6609, 2, 16, 0, 0 },
-    { 0, 3, 14578, 6656, 2, 17, 0, 0 },
+    { 0, 0, 15093, 24421, 2, 0, 0, 1 },  { 0, 0, 15093, 23859, 2, 1, 0, 1 },  { 0, 0, 15421, 24093, 2, 2, 0, 1 },  { 0, 3, 15000, 5953, 2, 4, 0, 1 },
+    { 1, 3, 14343, 8437, 2, 5, 0, 1 },   { 2, 3, 15046, 9046, 2, 6, 0, 1 },   { 3, 2, 14250, 13500, 2, 7, 0, 0 },  { 3, 2, 14156, 13031, 2, 14, 0, 1 },
+    { 3, 2, 14625, 13546, 2, 8, 0, 0 },  { 3, 2, 13968, 13546, 2, 9, 0, 0 },  { 3, 2, 14296, 14250, 2, 10, 0, 0 }, { 3, 2, 14625, 14296, 2, 11, 0, 0 },
+    { 3, 2, 13968, 14296, 2, 12, 0, 0 }, { 3, 2, 14531, 14625, 2, 13, 0, 0 }, { 0, 0, 14765, 24093, 2, 3, 0, 1 },  { 0, 3, 15000, 6703, 2, 15, 0, 0 },
+    { 0, 3, 15375, 6609, 2, 16, 0, 0 },  { 0, 3, 14578, 6656, 2, 17, 0, 0 },
 };
 DUNGEON_ATTRB D0211;
 ROOMDATA D0211_room[26] = {
-    { 0, 0, 17, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 15, 24, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 17, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 0, 3, 15, 12, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 2, 5, 8, 0 },
-    { 0, 4, 17, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 0, 5, 11, 14, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 0, 8, 23, 14, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
-    { 1, 2, 23, 21, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
-    { 1, 4, 7, 21, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 1, 5, 23, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
-    { 1, 6, 7, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
-    { 1, 7, 25, 9, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 5, 8, 20, 0 },
-    { 1, 8, 21, 9, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 7, 0 },
-    { 1, 9, 9, 9, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 10, 0 },
-    { 1, 10, 13, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
-    { 2, 0, 24, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 1, 16, 22, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 3, 4, 0, 0 },
-    { 2, 2, 16, 14, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 6, 7, 0 },
-    { 2, 3, 18, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 4, 12, 24, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 5, 16, 6, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 2, 20, 20, 5570564 },
-    { 2, 6, 8, 14, 3, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 2, 7, 24, 14, 3, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 0, 17, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 15, 24, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 17, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 0, 3, 15, 12, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 2, 5, 8, 0 },
+    { 0, 4, 17, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },  { 0, 5, 11, 14, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 0, 8, 23, 14, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },   { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },    { 1, 2, 23, 21, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },  { 1, 4, 7, 21, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 1, 5, 23, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },    { 1, 6, 7, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 1, 7, 25, 9, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 5, 8, 20, 0 },     { 1, 8, 21, 9, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 7, 0 },
+    { 1, 9, 9, 9, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 10, 0 },    { 1, 10, 13, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
+    { 2, 0, 24, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 2, 1, 16, 22, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 3, 4, 0, 0 },
+    { 2, 2, 16, 14, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 6, 7, 0 },     { 2, 3, 18, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 4, 12, 24, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },   { 2, 5, 16, 6, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 2, 20, 20, 5570564 },
+    { 2, 6, 8, 14, 3, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },    { 2, 7, 24, 14, 3, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
 };
 GIMMICKDATA D0211_gim[5] = {
-    { 1, 10, 11203, 8250, 0, 0, 0, 3 },
-    { 2, 3, 15000, 24000, 0, 0, 0, 0 },
-    { 2, 5, 15328, 8578, 2, 1, 0, 0 },
-    { 2, 5, 14625, 8578, 2, 2, 0, 0 },
-    { 2, 5, 14953, 8531, 2, 0, 0, 0 },
+    { 1, 10, 11203, 8250, 0, 0, 0, 3 }, { 2, 3, 15000, 24000, 0, 0, 0, 0 }, { 2, 5, 15328, 8578, 2, 1, 0, 0 },
+    { 2, 5, 14625, 8578, 2, 2, 0, 0 },  { 2, 5, 14953, 8531, 2, 0, 0, 0 },
 };
 DUNGEON_ATTRB D0221;
 ROOMDATA D0221_room[21] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
-    { 0, 2, 24, 18, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 6, 1, 20, 0 },
-    { 0, 3, 8, 18, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },
-    { 0, 4, 12, 2, 1, 2, 1, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 0, 5, 10, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 0, 6, 26, 26, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 1, 0, 17, 9, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 1, 15, 21, 4, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 4, 3, 0 },
-    { 1, 2, 15, 13, 4, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 20, 20, 0 },
-    { 1, 3, 23, 17, 2, 2, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 1, 4, 11, 23, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
-    { 1, 5, 29, 13, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 6, 3, 21, 4, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 4, 0 },
-    { 1, 7, 5, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 4, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 12, 6, 1, 2, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
-    { 2, 3, 28, 10, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
-    { 2, 4, 4, 10, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 0, 1, 16, 18, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
+    { 0, 2, 24, 18, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 6, 1, 20, 0 },        { 0, 3, 8, 18, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },
+    { 0, 4, 12, 2, 1, 2, 1, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },        { 0, 5, 10, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 0, 6, 26, 26, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 2, 20, 20, 20, 0 },     { 1, 0, 17, 9, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 1, 15, 21, 4, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 4, 3, 0 },        { 1, 2, 15, 13, 4, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 20, 20, 0 },
+    { 1, 3, 23, 17, 2, 2, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },        { 1, 4, 11, 23, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+    { 1, 5, 29, 13, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },       { 1, 6, 3, 21, 4, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 4, 0 },
+    { 1, 7, 5, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },      { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 4, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },        { 2, 2, 12, 6, 1, 2, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
+    { 2, 3, 28, 10, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },        { 2, 4, 4, 10, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
     { 2, 5, 28, 2, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 3, 20, 20, 3211324 },
 };
 GIMMICKDATA D0221_gim[11] = {
-    { 0, 0, 15093, 20343, 2, 0, 0, 1 },
-    { 1, 5, 23250, 11671, 0, 0, 0, 1 },
-    { 2, 5, 24046, 5531, 2, 4, 0, 0 },
-    { 1, 5, 23250, 10921, 0, 0, 0, 1 },
-    { 0, 5, 9000, 20578, 0, 0, 0, 0 },
-    { 0, 5, 9046, 21187, 0, 0, 0, 0 },
-    { 0, 0, 15046, 20671, 2, 1, 0, 0 },
-    { 0, 0, 15515, 20484, 2, 2, 0, 0 },
-    { 0, 0, 14671, 20390, 2, 3, 0, 0 },
-    { 2, 5, 23718, 5437, 2, 6, 0, 0 },
-    { 2, 5, 24375, 5437, 2, 5, 0, 0 },
+    { 0, 0, 15093, 20343, 2, 0, 0, 1 }, { 1, 5, 23250, 11671, 0, 0, 0, 1 }, { 2, 5, 24046, 5531, 2, 4, 0, 0 },  { 1, 5, 23250, 10921, 0, 0, 0, 1 },
+    { 0, 5, 9000, 20578, 0, 0, 0, 0 },  { 0, 5, 9046, 21187, 0, 0, 0, 0 },  { 0, 0, 15046, 20671, 2, 1, 0, 0 }, { 0, 0, 15515, 20484, 2, 2, 0, 0 },
+    { 0, 0, 14671, 20390, 2, 3, 0, 0 }, { 2, 5, 23718, 5437, 2, 6, 0, 0 },  { 2, 5, 24375, 5437, 2, 5, 0, 0 },
 };
 DUNGEON_ATTRB D0241;
 ROOMDATA D0241_room[18] = {
-    { 0, 0, 16, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 16, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 2, 20, 0 },
-    { 0, 2, 6, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 9, 10, 1, 0 },
-    { 0, 3, 22, 16, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 4, 20, 7, 0 },
-    { 0, 4, 22, 24, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 0, 5, 22, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 6, 20, 0 },
-    { 0, 6, 14, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 1, 8, 5, 0 },
-    { 0, 7, 30, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 0, 8, 6, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 6, 0 },
-    { 0, 9, 6, 24, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 0, 10, 2, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 0, 20, 1, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 1, 20, 9, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 0, 3, 2, 20, 0 },
-    { 1, 2, 12, 9, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
-    { 1, 3, 16, 17, 26, 2, 0, 1, 1, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 4, 4, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 6, 5, 20, 2, 0 },
-    { 1, 5, 6, 17, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 1, 6, 6, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 0, 16, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 16, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 2, 20, 0 },
+    { 0, 2, 6, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 9, 10, 1, 0 },     { 0, 3, 22, 16, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 4, 20, 7, 0 },
+    { 0, 4, 22, 24, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 }, { 0, 5, 22, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 6, 20, 0 },
+    { 0, 6, 14, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 1, 8, 5, 0 },     { 0, 7, 30, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 8, 6, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 6, 0 },     { 0, 9, 6, 24, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 0, 10, 2, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },   { 1, 0, 20, 1, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 1, 20, 9, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 0, 3, 2, 20, 0 },      { 1, 2, 12, 9, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
+    { 1, 3, 16, 17, 26, 2, 0, 1, 1, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 1, 4, 4, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 6, 5, 20, 2, 0 },
+    { 1, 5, 6, 17, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },    { 1, 6, 6, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
 };
 GIMMICKDATA D0241_gim[6] = {
-    { 0, 10, 3000, 15046, 0, 0, 0, 2 },
-    { 0, 7, 23953, 15093, 0, 0, 0, 3 },
-    { 1, 1, 18046, 12375, 3, 6, 0, 0 },
-    { 1, 5, 6000, 14296, 0, 0, 0, 0 },
-    { 1, 6, 6000, 5250, 0, 0, 0, 1 },
-    { 1, 3, 18000, 18562, 2, 0, 0, 0 },
+    { 0, 10, 3000, 15046, 0, 0, 0, 2 }, { 0, 7, 23953, 15093, 0, 0, 0, 3 }, { 1, 1, 18046, 12375, 3, 6, 0, 0 },
+    { 1, 5, 6000, 14296, 0, 0, 0, 0 },  { 1, 6, 6000, 5250, 0, 0, 0, 1 },   { 1, 3, 18000, 18562, 2, 0, 0, 0 },
 };
 DUNGEON_ATTRB D0251;
 ROOMDATA D0251_room[33] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 5, 0 },
-    { 0, 2, 16, 10, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 7, 20, 0 },
-    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 8, 18, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
-    { 0, 5, 24, 18, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
-    { 0, 6, 24, 10, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 0, 7, 8, 10, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 2, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 0, 20, 20, 0 },
-    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 4, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 23, 13, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 8, 2, 7, 0 },
-    { 1, 5, 7, 13, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 12, 6, 2, 0 },
-    { 1, 6, 3, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 1, 7, 31, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 1, 8, 25, 21, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 1, 9, 17, 21, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 2, 1, 11, 10, 0 },
-    { 1, 10, 21, 21, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
-    { 1, 11, 13, 21, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 12, 9, 0 },
-    { 1, 12, 9, 21, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 11, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 9, 1, 3, 4, 64 },
-    { 2, 3, 8, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 6, 12, 2, 0 },
-    { 2, 4, 24, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 7, 5, 2, 11, 0 },
-    { 2, 5, 26, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 2, 6, 10, 22, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 2, 7, 26, 10, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 8, 10, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 9, 16, 6, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 4259904 },
-    { 2, 11, 32, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 0, 1, 16, 18, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 5, 0 },
+    { 0, 2, 16, 10, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 7, 20, 0 },        { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 8, 18, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },         { 0, 5, 24, 18, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 0, 6, 24, 10, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },       { 0, 7, 8, 10, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 2, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 1, 1, 17, 25, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 0, 20, 20, 0 },
+    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 4, 0 },        { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 23, 13, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 8, 2, 7, 0 },        { 1, 5, 7, 13, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 12, 6, 2, 0 },
+    { 1, 6, 3, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },        { 1, 7, 31, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 1, 8, 25, 21, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },       { 1, 9, 17, 21, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 2, 1, 11, 10, 0 },
+    { 1, 10, 21, 21, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },      { 1, 11, 13, 21, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 12, 9, 0 },
+    { 1, 12, 9, 21, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 11, 0 },       { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },        { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 9, 1, 3, 4, 64 },
+    { 2, 3, 8, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 6, 12, 2, 0 },         { 2, 4, 24, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 7, 5, 2, 11, 0 },
+    { 2, 5, 26, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },       { 2, 6, 10, 22, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 7, 26, 10, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },       { 2, 8, 10, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 9, 16, 6, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 4259904 }, { 2, 11, 32, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
     { 2, 12, 4, 16, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
 };
 GIMMICKDATA D0251_gim[6] = {
-    { 2, 5, 21000, 18187, 0, 0, 65, 0 },
-    { 2, 8, 9000, 9046, 0, 0, 3211329, 1 },
-    { 1, 8, 20250, 18000, 0, 0, 0, 0 },
-    { 1, 8, 20250, 17390, 0, 0, 0, 0 },
-    { 1, 8, 20203, 16828, 0, 0, 0, 0 },
-    { 1, 6, 3703, 12796, 0, 0, 0, 2 },
+    { 2, 5, 21000, 18187, 0, 0, 65, 0 }, { 2, 8, 9000, 9046, 0, 0, 3211329, 1 }, { 1, 8, 20250, 18000, 0, 0, 0, 0 },
+    { 1, 8, 20250, 17390, 0, 0, 0, 0 },  { 1, 8, 20203, 16828, 0, 0, 0, 0 },     { 1, 6, 3703, 12796, 0, 0, 0, 2 },
 };
 DUNGEON_ATTRB D0261;
 ROOMDATA D0261_room[31] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 12, 10, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 2, 0 },
-    { 0, 2, 28, 16, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 5, 3, 1, 20, 0 },
-    { 0, 3, 28, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 0, 4, 8, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 0, 5, 28, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 6, 8, 16, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 4, 7, 20, 1, 0 },
-    { 0, 7, 8, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 4, 0 },
-    { 1, 2, 9, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 1, 4, 23, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 1, 5, 23, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
-    { 1, 6, 7, 21, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 10, 20, 1, 0 },
-    { 1, 7, 7, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
-    { 1, 8, 7, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 7, 20, 20, 0 },
-    { 1, 9, 23, 5, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 1, 10, 9, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 11, 12, 0 },
-    { 2, 2, 16, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 3, 4, 68 },
-    { 2, 3, 12, 16, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 2, 4, 24, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 2, 5, 18, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 2, 6, 18, 6, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 9, 7, 0 },
-    { 2, 7, 22, 6, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 8, 0 },
-    { 2, 8, 26, 4, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 5505045 },
-    { 2, 9, 14, 6, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 6, 0 },
-    { 2, 10, 6, 4, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 2, 11, 8, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 0, 1, 12, 10, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 2, 0 },
+    { 0, 2, 28, 16, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 5, 3, 1, 20, 0 },         { 0, 3, 28, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 0, 4, 8, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },        { 0, 5, 28, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 6, 8, 16, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 4, 7, 20, 1, 0 },         { 0, 7, 8, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 1, 1, 15, 21, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 4, 0 },
+    { 1, 2, 9, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },       { 1, 4, 23, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 1, 5, 23, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },        { 1, 6, 7, 21, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 10, 20, 1, 0 },
+    { 1, 7, 7, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },         { 1, 8, 7, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 7, 20, 20, 0 },
+    { 1, 9, 23, 5, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },        { 1, 10, 9, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 2, 1, 16, 22, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 11, 12, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 3, 4, 68 },        { 2, 3, 12, 16, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 2, 4, 24, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },       { 2, 5, 18, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 2, 6, 18, 6, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 9, 7, 0 },         { 2, 7, 22, 6, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 8, 0 },
+    { 2, 8, 26, 4, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 5505045 }, { 2, 9, 14, 6, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 6, 0 },
+    { 2, 10, 6, 4, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },        { 2, 11, 8, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
     { 2, 12, 24, 22, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
 };
 GIMMICKDATA D0261_gim[2] = { { 2, 3, 10453, 13500, 0, 0, 0, 2 }, { 0, 7, 7546, 16593, 0, 0, 0, 0 } };
 DUNGEON_ATTRB D0271;
 ROOMDATA D0271_room[34] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 16, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 10, 4, 0 },
-    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 7, 6, 0 },
-    { 0, 4, 24, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 12, 0 },
-    { 0, 5, 18, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
-    { 0, 6, 22, 6, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 0, 7, 14, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 0, 10, 12, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 2, 0 },
-    { 0, 11, 4, 14, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 14, 20, 10, 0 },
-    { 0, 12, 28, 14, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 4, 20, 0 },
-    { 0, 13, 28, 22, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 12, 20, 20, 20, 0 },
-    { 0, 14, 4, 22, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 11, 20, 20, 20, 0 },
-    { 1, 0, 13, 25, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 9, 0, 2, 0 },
-    { 1, 2, 21, 25, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 3, 17, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 1, 4, 17, 17, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 6, 5, 0 },
-    { 1, 5, 21, 15, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 7, 0 },
-    { 1, 6, 9, 15, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 4, 0 },
-    { 1, 7, 29, 17, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 1, 8, 5, 17, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
-    { 1, 9, 17, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 0, 14, 30, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 5, 7, 0 },
-    { 2, 2, 16, 14, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 4718656 },
-    { 2, 3, 18, 30, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 0, 4, 0 },
-    { 2, 4, 22, 30, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 2, 5, 8, 22, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 2, 6, 8, 14, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 5, 20, 2, 0 },
-    { 2, 7, 24, 22, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
-    { 2, 8, 24, 14, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 7, 20, 20, 0 },
-    { 2, 9, 26, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 2, 10, 10, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 16, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 10, 4, 0 },    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 7, 6, 0 },
+    { 0, 4, 24, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 12, 0 },  { 0, 5, 18, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
+    { 0, 6, 22, 6, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },    { 0, 7, 14, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 0, 10, 12, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 2, 0 }, { 0, 11, 4, 14, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 14, 20, 10, 0 },
+    { 0, 12, 28, 14, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 4, 20, 0 },  { 0, 13, 28, 22, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 12, 20, 20, 20, 0 },
+    { 0, 14, 4, 22, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 11, 20, 20, 20, 0 },  { 1, 0, 13, 25, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 9, 0, 2, 0 },     { 1, 2, 21, 25, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 3, 17, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },    { 1, 4, 17, 17, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 6, 5, 0 },
+    { 1, 5, 21, 15, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 7, 0 },   { 1, 6, 9, 15, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 4, 0 },
+    { 1, 7, 29, 17, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 5, 20, 0 }, { 1, 8, 5, 17, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 1, 9, 17, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 2, 0, 14, 30, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 5, 7, 0 },    { 2, 2, 16, 14, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 4718656 },
+    { 2, 3, 18, 30, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 0, 4, 0 },    { 2, 4, 22, 30, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 5, 8, 22, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },     { 2, 6, 8, 14, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 5, 20, 2, 0 },
+    { 2, 7, 24, 22, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },    { 2, 8, 24, 14, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 7, 20, 20, 0 },
+    { 2, 9, 26, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },   { 2, 10, 10, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
 };
 GIMMICKDATA D0271_gim[4] = {
     { 2, 9, 21000, 8531, 0, 0, 3211330, 1 },
@@ -2540,798 +1441,410 @@ GIMMICKDATA D0271_gim[4] = {
 };
 DUNGEON_ATTRB D0291;
 ROOMDATA D0291_room[28] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 8, 0, 2, 4, 0 },
-    { 0, 2, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 0, 3, 28, 14, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 10, 13, 5, 20, 0 },
-    { 0, 4, 24, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 0, 5, 24, 16, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 3, 0 },
-    { 0, 6, 12, 16, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 7, 20, 0 },
-    { 0, 7, 4, 14, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 11, 12, 20, 6, 0 },
-    { 0, 8, 18, 14, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 9, 1, 20, 20, 0 },
-    { 0, 9, 16, 6, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 0, 10, 30, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 0, 11, 6, 10, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 0, 12, 6, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 0, 13, 30, 22, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 1, 0, 25, 17, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 5, 4, 0 },
-    { 1, 2, 15, 13, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 23, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 1, 20, 0 },
-    { 1, 5, 7, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
-    { 1, 7, 9, 17, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 0, 18, 22, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 14, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
-    { 2, 2, 24, 6, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
-    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 4, 2, 0 },
-    { 2, 4, 8, 6, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 3, 0 },
-    { 2, 5, 24, 14, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 1, 20, 0 },
-    { 2, 6, 8, 14, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 8, 0, 2, 4, 0 },
+    { 0, 2, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },    { 0, 3, 28, 14, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 10, 13, 5, 20, 0 },
+    { 0, 4, 24, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 0, 5, 24, 16, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 3, 0 },
+    { 0, 6, 12, 16, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 7, 20, 0 },    { 0, 7, 4, 14, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 11, 12, 20, 6, 0 },
+    { 0, 8, 18, 14, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 9, 1, 20, 20, 0 },    { 0, 9, 16, 6, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 10, 30, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },  { 0, 11, 6, 10, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 0, 12, 6, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },   { 0, 13, 30, 22, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 1, 0, 25, 17, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 4, 20, 20, 0 }, { 1, 1, 15, 21, 3, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 5, 4, 0 },
+    { 1, 2, 15, 13, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 23, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 1, 20, 0 },    { 1, 5, 7, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 1, 7, 9, 17, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },    { 2, 0, 18, 22, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 14, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },    { 2, 2, 24, 6, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 4, 2, 0 },     { 2, 4, 8, 6, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 3, 0 },
+    { 2, 5, 24, 14, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 1, 20, 0 },   { 2, 6, 8, 14, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
 };
 GIMMICKDATA D0291_gim[16] = {
-    { 1, 0, 20859, 14203, 0, 0, 4456450, 1 },
-    { 2, 3, 15046, 6890, 2, 0, 0, 0 },
-    { 2, 3, 15234, 8062, 2, 1, 0, 1 },
-    { 2, 3, 14765, 7734, 2, 2, 0, 1 },
-    { 2, 3, 15093, 8812, 2, 3, 0, 0 },
-    { 2, 1, 15140, 10921, 3, 6, 0, 0 },
-    { 0, 12, 6000, 18140, 0, 0, 0, 0 },
-    { 0, 10, 24000, 8953, 0, 0, 0, 1 },
-    { 0, 13, 24796, 17906, 0, 0, 4456450, 0 },
-    { 0, 13, 24046, 18093, 0, 0, 4456487, 0 },
-    { 1, 0, 19875, 14203, 0, 0, 4456451, 1 },
-    { 1, 0, 20296, 14203, 0, 0, 4456487, 1 },
-    { 2, 0, 15703, 17906, 0, 0, 4456450, 1 },
-    { 2, 0, 14343, 17906, 0, 0, 4456451, 1 },
-    { 2, 0, 15093, 17906, 0, 0, 4456487, 1 },
+    { 1, 0, 20859, 14203, 0, 0, 4456450, 1 },  { 2, 3, 15046, 6890, 2, 0, 0, 0 },        { 2, 3, 15234, 8062, 2, 1, 0, 1 },
+    { 2, 3, 14765, 7734, 2, 2, 0, 1 },         { 2, 3, 15093, 8812, 2, 3, 0, 0 },        { 2, 1, 15140, 10921, 3, 6, 0, 0 },
+    { 0, 12, 6000, 18140, 0, 0, 0, 0 },        { 0, 10, 24000, 8953, 0, 0, 0, 1 },       { 0, 13, 24796, 17906, 0, 0, 4456450, 0 },
+    { 0, 13, 24046, 18093, 0, 0, 4456487, 0 }, { 1, 0, 19875, 14203, 0, 0, 4456451, 1 }, { 1, 0, 20296, 14203, 0, 0, 4456487, 1 },
+    { 2, 0, 15703, 17906, 0, 0, 4456450, 1 },  { 2, 0, 14343, 17906, 0, 0, 4456451, 1 }, { 2, 0, 15093, 17906, 0, 0, 4456487, 1 },
     { 0, 13, 23296, 17953, 0, 0, 4456451, 0 },
 };
 DUNGEON_ATTRB D0301;
 ROOMDATA D0301_room[23] = {
-    { 0, 0, 18, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
-    { 0, 2, 12, 8, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 0, 3, 18, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 24, 24, 3, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 0, 5, 8, 24, 3, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },
-    { 1, 2, 17, 17, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 7, 1, 20, 20, 0 },
-    { 1, 3, 11, 23, 3, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
-    { 1, 4, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
-    { 1, 5, 27, 21, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 8, 20, 4, 20, 0 },
-    { 1, 6, 3, 21, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 3, 0 },
-    { 1, 7, 15, 9, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 8, 29, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 1, 9, 5, 17, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 2, 0, 26, 22, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 2, 1, 16, 14, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 2, 0 },
-    { 2, 2, 24, 14, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 0, 1, 20, 0 },
-    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 4, 6, 0 },
-    { 2, 4, 8, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 3, 0 },
-    { 2, 5, 8, 14, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 0, 0, 18, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 12, 8, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },     { 0, 3, 18, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 24, 24, 3, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 0, 5, 8, 24, 3, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 21, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },
+    { 1, 2, 17, 17, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 7, 1, 20, 20, 0 },    { 1, 3, 11, 23, 3, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+    { 1, 4, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },   { 1, 5, 27, 21, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 8, 20, 4, 20, 0 },
+    { 1, 6, 3, 21, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 3, 0 },     { 1, 7, 15, 9, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 8, 29, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 }, { 1, 9, 5, 17, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 0, 26, 22, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 }, { 2, 1, 16, 14, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 2, 0 },
+    { 2, 2, 24, 14, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 0, 1, 20, 0 },    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 4, 6, 0 },
+    { 2, 4, 8, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 3, 0 },     { 2, 5, 8, 14, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
     { 2, 6, 24, 6, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
 };
 GIMMICKDATA D0301_gim[15] = {
-    { 1, 9, 5250, 14296, 0, 0, 0, 1 },
-    { 2, 3, 14953, 8718, 2, 0, 0, 0 },
-    { 2, 3, 15468, 7687, 2, 1, 0, 1 },
-    { 2, 3, 15609, 8578, 2, 2, 0, 0 },
-    { 2, 3, 16218, 9187, 2, 3, 0, 0 },
-    { 2, 3, 15140, 9234, 2, 4, 0, 0 },
-    { 0, 0, 15656, 25546, 0, 0, 4456450, 1 },
-    { 0, 0, 15000, 25406, 0, 0, 4456485, 1 },
-    { 0, 0, 14343, 25546, 0, 0, 4456450, 0 },
-    { 1, 0, 14671, 23343, 0, 0, 4456485, 1 },
-    { 1, 0, 13781, 23343, 0, 0, 4456485, 1 },
-    { 2, 0, 21562, 17578, 0, 0, 4456450, 1 },
-    { 2, 0, 20343, 17578, 0, 0, 4456450, 1 },
-    { 2, 0, 21562, 18375, 0, 0, 4456485, 1 },
-    { 2, 1, 15093, 11015, 3, 6, 0, 0 },
+    { 1, 9, 5250, 14296, 0, 0, 0, 1 },        { 2, 3, 14953, 8718, 2, 0, 0, 0 },        { 2, 3, 15468, 7687, 2, 1, 0, 1 },
+    { 2, 3, 15609, 8578, 2, 2, 0, 0 },        { 2, 3, 16218, 9187, 2, 3, 0, 0 },        { 2, 3, 15140, 9234, 2, 4, 0, 0 },
+    { 0, 0, 15656, 25546, 0, 0, 4456450, 1 }, { 0, 0, 15000, 25406, 0, 0, 4456485, 1 }, { 0, 0, 14343, 25546, 0, 0, 4456450, 0 },
+    { 1, 0, 14671, 23343, 0, 0, 4456485, 1 }, { 1, 0, 13781, 23343, 0, 0, 4456485, 1 }, { 2, 0, 21562, 17578, 0, 0, 4456450, 1 },
+    { 2, 0, 20343, 17578, 0, 0, 4456450, 1 }, { 2, 0, 21562, 18375, 0, 0, 4456485, 1 }, { 2, 1, 15093, 11015, 3, 6, 0, 0 },
 };
 DUNGEON_ATTRB D0311;
 ROOMDATA D0311_room[25] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 18, 14, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 6, 1, 3, 4, 0 },
-    { 0, 3, 14, 14, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
-    { 0, 4, 22, 14, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
-    { 0, 5, 22, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 0, 6, 18, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 7, 14, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 15, 13, 7, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
-    { 1, 3, 23, 13, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },
-    { 1, 4, 7, 13, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
-    { 1, 5, 15, 5, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 8, 20, 7, 6, 0 },
-    { 1, 6, 23, 5, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },
-    { 1, 7, 7, 5, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 5, 0 },
-    { 1, 8, 17, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 0, 32, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 2, 1, 16, 18, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 9, 20, 20, 0 },
-    { 2, 3, 16, 6, 17, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 4, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 2, 6, 24, 26, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 9, 20, 0 },
-    { 2, 7, 24, 18, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
-    { 2, 8, 32, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 7, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 18, 14, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 6, 1, 3, 4, 0 },     { 0, 3, 14, 14, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
+    { 0, 4, 22, 14, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },    { 0, 5, 22, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 6, 18, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },   { 0, 7, 14, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 21, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 13, 7, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },    { 1, 3, 23, 13, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },
+    { 1, 4, 7, 13, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },     { 1, 5, 15, 5, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 8, 20, 7, 6, 0 },
+    { 1, 6, 23, 5, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },     { 1, 7, 7, 5, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 5, 0 },
+    { 1, 8, 17, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },  { 2, 0, 32, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 2, 1, 16, 18, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 9, 20, 20, 0 },    { 2, 3, 16, 6, 17, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 4, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 2, 6, 24, 26, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 9, 20, 0 },
+    { 2, 7, 24, 18, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },   { 2, 8, 32, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 7, 20, 0 },
     { 2, 9, 16, 26, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 1, 20, 20, 6, 0 },
 };
 GIMMICKDATA D0311_gim[13] = {
-    { 0, 7, 12656, 8437, 0, 0, 4456457, 1 },
-    { 2, 4, 15000, 10921, 3, 6, 0, 0 },
-    { 0, 7, 11390, 8390, 0, 0, 4456457, 1 },
-    { 0, 7, 12000, 8859, 0, 0, 4456474, 1 },
-    { 0, 5, 17953, 9046, 0, 0, 0, 1 },
-    { 0, 6, 14953, 8953, 3, 4, 0, 1 },
-    { 2, 0, 24890, 19875, 0, 0, 4456457, 2 },
-    { 1, 0, 14250, 23250, 0, 0, 4456474, 1 },
-    { 1, 0, 15000, 23156, 0, 0, 4456487, 1 },
-    { 2, 0, 26203, 18984, 0, 0, 4456487, 3 },
-    { 2, 0, 24890, 18937, 0, 0, 4456474, 2 },
-    { 2, 0, 26156, 19921, 0, 0, 4456474, 3 },
+    { 0, 7, 12656, 8437, 0, 0, 4456457, 1 },  { 2, 4, 15000, 10921, 3, 6, 0, 0 },       { 0, 7, 11390, 8390, 0, 0, 4456457, 1 },
+    { 0, 7, 12000, 8859, 0, 0, 4456474, 1 },  { 0, 5, 17953, 9046, 0, 0, 0, 1 },        { 0, 6, 14953, 8953, 3, 4, 0, 1 },
+    { 2, 0, 24890, 19875, 0, 0, 4456457, 2 }, { 1, 0, 14250, 23250, 0, 0, 4456474, 1 }, { 1, 0, 15000, 23156, 0, 0, 4456487, 1 },
+    { 2, 0, 26203, 18984, 0, 0, 4456487, 3 }, { 2, 0, 24890, 18937, 0, 0, 4456474, 2 }, { 2, 0, 26156, 19921, 0, 0, 4456474, 3 },
     { 1, 0, 13500, 23156, 0, 0, 4456474, 1 },
 };
 DUNGEON_ATTRB D0321;
 ROOMDATA D0321_room[29] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
-    { 0, 2, 16, 10, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 0, 4, 24, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 6, 1, 11, 0 },
-    { 0, 5, 8, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 7, 13, 1, 0 },
-    { 0, 6, 24, 26, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 8, 0 },
-    { 0, 7, 8, 26, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 9, 20, 0 },
-    { 0, 8, 32, 28, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
-    { 0, 9, 4, 28, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 12, 20, 20, 7, 0 },
-    { 0, 10, 32, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 11, 20, 20, 20, 0 },
-    { 0, 11, 32, 20, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 10, 4, 20, 0 },
-    { 0, 12, 4, 24, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
-    { 0, 13, 4, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 5, 1, 0, 0, 1, 15, 0, 0, 0, 0, 2, 0, 4, 6, 0 },
-    { 1, 2, 15, 13, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 10, 11, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 11, 23, 7, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
-    { 1, 5, 3, 21, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 4, 0 },
-    { 1, 6, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 7, 0 },
-    { 1, 7, 27, 21, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 6, 20, 0 },
-    { 1, 8, 27, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 9, 3, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 1, 10, 11, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 11, 23, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 2, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 14, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 16, 10, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },   { 0, 4, 24, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 6, 1, 11, 0 },
+    { 0, 5, 8, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 7, 13, 1, 0 },    { 0, 6, 24, 26, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 8, 0 },
+    { 0, 7, 8, 26, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 9, 20, 0 },     { 0, 8, 32, 28, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 0, 9, 4, 28, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 12, 20, 20, 7, 0 },    { 0, 10, 32, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 11, 20, 20, 20, 0 },
+    { 0, 11, 32, 20, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 10, 4, 20, 0 },  { 0, 12, 4, 24, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 0, 13, 4, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },   { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 5, 1, 0, 0, 1, 15, 0, 0, 0, 0, 2, 0, 4, 6, 0 },     { 1, 2, 15, 13, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 10, 11, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },  { 1, 4, 11, 23, 7, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 1, 5, 3, 21, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 4, 0 },     { 1, 6, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 7, 0 },
+    { 1, 7, 27, 21, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 6, 20, 0 },    { 1, 8, 27, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 9, 3, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },    { 1, 10, 11, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 11, 23, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },  { 2, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 2, 2, 16, 14, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
     { 2, 3, 16, 6, 24, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
 };
 GIMMICKDATA D0321_gim[25] = {
-    { 0, 12, 4781, 19359, 0, 0, 4456469, 1 },
-    { 1, 1, 14250, 19125, 2, 0, 0, 1 },
-    { 1, 1, 14343, 19640, 2, 1, 0, 0 },
-    { 1, 1, 14062, 20531, 2, 2, 0, 0 },
-    { 2, 2, 15000, 11015, 3, 6, 0, 1 },
-    { 2, 2, 15046, 12750, 2, 3, 0, 1 },
-    { 2, 2, 15140, 14343, 2, 4, 0, 0 },
-    { 2, 2, 15515, 15046, 2, 5, 0, 0 },
-    { 2, 2, 14859, 14953, 2, 6, 0, 0 },
-    { 2, 2, 13125, 15375, 2, 10, 0, 0 },
-    { 2, 2, 13640, 13921, 2, 7, 0, 3 },
-    { 2, 2, 13218, 13875, 2, 8, 0, 2 },
-    { 2, 2, 13640, 14343, 2, 9, 0, 0 },
-    { 0, 12, 4218, 19359, 0, 0, 4456469, 1 },
-    { 1, 0, 13687, 22875, 0, 0, 4456485, 1 },
-    { 1, 0, 13734, 23718, 0, 0, 4456469, 1 },
-    { 1, 0, 14953, 23671, 0, 0, 4456469, 1 },
-    { 1, 0, 14859, 22781, 0, 0, 4456485, 1 },
-    { 2, 0, 15421, 20578, 0, 0, 4456469, 1 },
-    { 2, 0, 14625, 20578, 0, 0, 4456485, 1 },
-    { 0, 8, 25546, 22593, 0, 0, 0, 3 },
-    { 0, 10, 25500, 19546, 0, 0, 0, 0 },
-    { 0, 13, 4453, 16546, 0, 0, 0, 2 },
-    { 2, 0, 15046, 21468, 0, 0, 4456485, 1 },
+    { 0, 12, 4781, 19359, 0, 0, 4456469, 1 }, { 1, 1, 14250, 19125, 2, 0, 0, 1 },       { 1, 1, 14343, 19640, 2, 1, 0, 0 },
+    { 1, 1, 14062, 20531, 2, 2, 0, 0 },       { 2, 2, 15000, 11015, 3, 6, 0, 1 },       { 2, 2, 15046, 12750, 2, 3, 0, 1 },
+    { 2, 2, 15140, 14343, 2, 4, 0, 0 },       { 2, 2, 15515, 15046, 2, 5, 0, 0 },       { 2, 2, 14859, 14953, 2, 6, 0, 0 },
+    { 2, 2, 13125, 15375, 2, 10, 0, 0 },      { 2, 2, 13640, 13921, 2, 7, 0, 3 },       { 2, 2, 13218, 13875, 2, 8, 0, 2 },
+    { 2, 2, 13640, 14343, 2, 9, 0, 0 },       { 0, 12, 4218, 19359, 0, 0, 4456469, 1 }, { 1, 0, 13687, 22875, 0, 0, 4456485, 1 },
+    { 1, 0, 13734, 23718, 0, 0, 4456469, 1 }, { 1, 0, 14953, 23671, 0, 0, 4456469, 1 }, { 1, 0, 14859, 22781, 0, 0, 4456485, 1 },
+    { 2, 0, 15421, 20578, 0, 0, 4456469, 1 }, { 2, 0, 14625, 20578, 0, 0, 4456485, 1 }, { 0, 8, 25546, 22593, 0, 0, 0, 3 },
+    { 0, 10, 25500, 19546, 0, 0, 0, 0 },      { 0, 13, 4453, 16546, 0, 0, 0, 2 },       { 2, 0, 15046, 21468, 0, 0, 4456485, 1 },
     { 1, 11, 18703, 12703, 3, 4, 0, 3 },
 };
 DUNGEON_ATTRB D0331;
 ROOMDATA D0331_room[21] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
-    { 0, 2, 16, 10, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 24, 18, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 7, 0 },
-    { 0, 5, 8, 18, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
-    { 0, 6, 4, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 0, 7, 32, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 15, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 15, 5, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 5, 0 },
-    { 1, 4, 7, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },
-    { 1, 5, 23, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 7, 0 },
-    { 1, 6, 3, 7, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 7, 31, 7, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 2, 0, 24, 28, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 1, 16, 26, 4, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 0, 0 },
-    { 2, 2, 20, 2, 29, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 3, 24, 18, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 2, 20, 4, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 16, 10, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 24, 18, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 7, 0 },   { 0, 5, 8, 18, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+    { 0, 6, 4, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },    { 0, 7, 32, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 21, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 1, 3, 15, 5, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 5, 0 },
+    { 1, 4, 7, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },     { 1, 5, 23, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 7, 0 },
+    { 1, 6, 3, 7, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },   { 1, 7, 31, 7, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 2, 0, 24, 28, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 2, 1, 16, 26, 4, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 0, 0 },
+    { 2, 2, 20, 2, 29, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },   { 2, 3, 24, 18, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 2, 20, 4, 20, 0 },
     { 2, 4, 16, 18, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 3, 0 },
 };
 GIMMICKDATA D0331_gim[12] = {
-    { 2, 3, 21046, 13921, 3, 6, 0, 0 },
-    { 0, 3, 15421, 5859, 0, 0, 4456485, 1 },
-    { 0, 3, 14578, 5859, 0, 0, 4456480, 1 },
-    { 2, 0, 19265, 21796, 0, 0, 4456485, 2 },
-    { 0, 7, 25453, 16546, 3, 4, 0, 3 },
-    { 0, 6, 4453, 16593, 0, 0, 0, 2 },
-    { 1, 0, 14625, 22781, 0, 0, 4456485, 1 },
-    { 1, 0, 13828, 22828, 0, 0, 4456480, 1 },
-    { 1, 0, 14625, 23671, 0, 0, 4456457, 1 },
-    { 1, 0, 13875, 23625, 0, 0, 4456457, 1 },
-    { 2, 0, 19218, 23156, 0, 0, 4456457, 2 },
-    { 2, 0, 19406, 22453, 0, 0, 4456480, 2 },
+    { 2, 3, 21046, 13921, 3, 6, 0, 0 },       { 0, 3, 15421, 5859, 0, 0, 4456485, 1 },  { 0, 3, 14578, 5859, 0, 0, 4456480, 1 },
+    { 2, 0, 19265, 21796, 0, 0, 4456485, 2 }, { 0, 7, 25453, 16546, 3, 4, 0, 3 },       { 0, 6, 4453, 16593, 0, 0, 0, 2 },
+    { 1, 0, 14625, 22781, 0, 0, 4456485, 1 }, { 1, 0, 13828, 22828, 0, 0, 4456480, 1 }, { 1, 0, 14625, 23671, 0, 0, 4456457, 1 },
+    { 1, 0, 13875, 23625, 0, 0, 4456457, 1 }, { 2, 0, 19218, 23156, 0, 0, 4456457, 2 }, { 2, 0, 19406, 22453, 0, 0, 4456480, 2 },
 };
 DUNGEON_ATTRB D0341;
 ROOMDATA D0341_room[35] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
-    { 0, 2, 24, 10, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 0, 3, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 1, 20, 0 },
-    { 0, 4, 8, 18, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 0, 6, 8, 10, 7, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 10, 20, 0 },
-    { 0, 7, 24, 2, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 2, 8, 20, 0 },
-    { 0, 8, 16, 2, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 7, 0 },
-    { 0, 9, 8, 2, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
-    { 0, 10, 4, 12, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 11, 12, 20, 6, 0 },
-    { 0, 11, 4, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
-    { 0, 12, 4, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 0, 20, 2, 0 },
-    { 1, 2, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },
-    { 1, 3, 7, 5, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 8, 0 },
-    { 1, 4, 27, 21, 3, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 5, 2, 20, 0 },
-    { 1, 5, 29, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 1, 6, 29, 17, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 1, 7, 15, 13, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 9, 20, 0 },
-    { 1, 8, 15, 5, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 7, 3, 10, 0 },
-    { 1, 9, 7, 13, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 7, 0 },
-    { 1, 10, 23, 5, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 11, 12, 8, 20, 0 },
-    { 1, 11, 25, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
-    { 1, 12, 25, 13, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 14, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
-    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 4, 24, 16, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
-    { 2, 5, 12, 16, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
-    { 2, 6, 28, 14, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 2, 7, 4, 14, 7, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 9, 20, 5, 0 },
-    { 2, 8, 6, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
+    { 0, 2, 24, 10, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },    { 0, 3, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 1, 20, 0 },
+    { 0, 4, 8, 18, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 0, 6, 8, 10, 7, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 10, 20, 0 },
+    { 0, 7, 24, 2, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 2, 8, 20, 0 },     { 0, 8, 16, 2, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 7, 0 },
+    { 0, 9, 8, 2, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },     { 0, 10, 4, 12, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 11, 12, 20, 6, 0 },
+    { 0, 11, 4, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 }, { 0, 12, 4, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 21, 3, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 0, 20, 2, 0 },
+    { 1, 2, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },   { 1, 3, 7, 5, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 8, 0 },
+    { 1, 4, 27, 21, 3, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 5, 2, 20, 0 },     { 1, 5, 29, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 6, 29, 17, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },   { 1, 7, 15, 13, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 9, 20, 0 },
+    { 1, 8, 15, 5, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 7, 3, 10, 0 },    { 1, 9, 7, 13, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 7, 0 },
+    { 1, 10, 23, 5, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 11, 12, 8, 20, 0 },   { 1, 11, 25, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 1, 12, 25, 13, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 }, { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 2, 2, 16, 14, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },    { 2, 4, 24, 16, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
+    { 2, 5, 12, 16, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },   { 2, 6, 28, 14, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 2, 7, 4, 14, 7, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 9, 20, 5, 0 },     { 2, 8, 6, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
     { 2, 9, 6, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0341_gim[16] = {
-    { 0, 12, 4546, 13500, 0, 0, 0, 0 },
-    { 2, 3, 15046, 6843, 2, 0, 0, 1 },
-    { 2, 3, 15281, 7125, 2, 1, 0, 0 },
-    { 2, 3, 14859, 7125, 2, 2, 0, 0 },
-    { 2, 3, 15046, 7453, 2, 3, 0, 0 },
-    { 0, 11, 5203, 7125, 0, 0, 4456487, 3 },
-    { 1, 6, 23203, 14484, 0, 0, 0, 0 },
-    { 2, 8, 6000, 9000, 0, 0, 0, 0 },
-    { 0, 11, 3843, 7125, 0, 0, 4456462, 2 },
-    { 0, 11, 5203, 8062, 0, 0, 4456463, 3 },
-    { 1, 0, 14671, 22687, 0, 0, 4456462, 1 },
-    { 1, 0, 13781, 22734, 0, 0, 4456463, 1 },
-    { 1, 0, 13828, 23625, 0, 0, 4456487, 1 },
-    { 2, 0, 15609, 23484, 0, 0, 4456462, 1 },
-    { 2, 0, 14343, 23484, 0, 0, 4456463, 1 },
+    { 0, 12, 4546, 13500, 0, 0, 0, 0 },       { 2, 3, 15046, 6843, 2, 0, 0, 1 },        { 2, 3, 15281, 7125, 2, 1, 0, 0 },
+    { 2, 3, 14859, 7125, 2, 2, 0, 0 },        { 2, 3, 15046, 7453, 2, 3, 0, 0 },        { 0, 11, 5203, 7125, 0, 0, 4456487, 3 },
+    { 1, 6, 23203, 14484, 0, 0, 0, 0 },       { 2, 8, 6000, 9000, 0, 0, 0, 0 },         { 0, 11, 3843, 7125, 0, 0, 4456462, 2 },
+    { 0, 11, 5203, 8062, 0, 0, 4456463, 3 },  { 1, 0, 14671, 22687, 0, 0, 4456462, 1 }, { 1, 0, 13781, 22734, 0, 0, 4456463, 1 },
+    { 1, 0, 13828, 23625, 0, 0, 4456487, 1 }, { 2, 0, 15609, 23484, 0, 0, 4456462, 1 }, { 2, 0, 14343, 23484, 0, 0, 4456463, 1 },
     { 2, 0, 15609, 24375, 0, 0, 4456487, 1 },
 };
 DUNGEON_ATTRB D0351;
 ROOMDATA D0351_room[32] = {
-    { 0, 0, 17, 9, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 17, 5, 2, 0, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
-    { 0, 2, 13, 5, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
-    { 0, 3, 21, 5, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
-    { 0, 4, 5, 3, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },
-    { 0, 5, 25, 3, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 8, 3, 20, 0 },
-    { 0, 6, 7, 11, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 12, 20, 20, 0 },
-    { 0, 8, 27, 11, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 5, 10, 20, 20, 0 },
-    { 0, 10, 25, 15, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 8, 11, 20, 20, 0 },
-    { 0, 11, 25, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 14, 20, 0 },
-    { 0, 12, 5, 15, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 6, 13, 20, 20, 0 },
-    { 0, 13, 5, 23, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 12, 20, 20, 20, 0 },
-    { 0, 14, 21, 25, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 11, 0 },
-    { 1, 0, 31, 11, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
-    { 1, 1, 17, 5, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 2, 0 },
-    { 1, 2, 21, 5, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },
-    { 1, 4, 25, 3, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 2, 20, 0 },
-    { 1, 6, 27, 11, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 0, 0 },
-    { 1, 8, 15, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 9, 10, 20, 20, 0 },
-    { 1, 9, 17, 9, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 8, 20, 20, 0 },
-    { 1, 10, 15, 21, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 8, 11, 20, 20, 0 },
-    { 1, 11, 17, 29, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 12, 0 },
-    { 1, 12, 21, 29, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 13, 0 },
-    { 1, 13, 25, 27, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 14, 20, 12, 20, 0 },
-    { 1, 14, 27, 23, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 13, 20, 20, 0 },
-    { 2, 0, 18, 22, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 2, 1, 24, 14, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 2, 2, 16, 14, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
-    { 2, 3, 16, 6, 0, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
-    { 2, 4, 24, 6, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
-    { 2, 5, 8, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 3, 0 },
-    { 2, 6, 8, 14, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 0, 0, 17, 9, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },    { 0, 1, 17, 5, 2, 0, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
+    { 0, 2, 13, 5, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },      { 0, 3, 21, 5, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 0, 4, 5, 3, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },       { 0, 5, 25, 3, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 8, 3, 20, 0 },
+    { 0, 6, 7, 11, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 12, 20, 20, 0 },      { 0, 8, 27, 11, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 5, 10, 20, 20, 0 },
+    { 0, 10, 25, 15, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 8, 11, 20, 20, 0 },    { 0, 11, 25, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 14, 20, 0 },
+    { 0, 12, 5, 15, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 6, 13, 20, 20, 0 },     { 0, 13, 5, 23, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 12, 20, 20, 20, 0 },
+    { 0, 14, 21, 25, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 11, 0 }, { 1, 0, 31, 11, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 1, 1, 17, 5, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 2, 0 },      { 1, 2, 21, 5, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },
+    { 1, 4, 25, 3, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 2, 20, 0 },       { 1, 6, 27, 11, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 0, 0 },
+    { 1, 8, 15, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 9, 10, 20, 20, 0 },     { 1, 9, 17, 9, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 8, 20, 20, 0 },
+    { 1, 10, 15, 21, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 8, 11, 20, 20, 0 },    { 1, 11, 17, 29, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 12, 0 },
+    { 1, 12, 21, 29, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 13, 0 },  { 1, 13, 25, 27, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 14, 20, 12, 20, 0 },
+    { 1, 14, 27, 23, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 13, 20, 20, 0 }, { 2, 0, 18, 22, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 2, 1, 24, 14, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },    { 2, 2, 16, 14, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 2, 3, 16, 6, 0, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },       { 2, 4, 24, 6, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
+    { 2, 5, 8, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 3, 0 },       { 2, 6, 8, 14, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0351_gim[9] = {
-    { 2, 0, 15375, 17953, 0, 0, 4456450, 0 },
-    { 2, 3, 15187, 7171, 2, 0, 0, 1 },
-    { 2, 0, 14484, 17953, 0, 0, 4456450, 0 },
-    { 0, 14, 17156, 19687, 0, 0, 4456450, 2 },
-    { 0, 14, 17203, 20953, 0, 0, 4456485, 2 },
-    { 1, 0, 25312, 9140, 0, 0, 4456485, 2 },
-    { 1, 0, 24281, 9234, 0, 0, 4456450, 2 },
-    { 1, 0, 25312, 10453, 0, 0, 4456485, 2 },
-    { 1, 0, 24234, 10406, 0, 0, 4456450, 2 },
+    { 2, 0, 15375, 17953, 0, 0, 4456450, 0 },  { 2, 3, 15187, 7171, 2, 0, 0, 1 },         { 2, 0, 14484, 17953, 0, 0, 4456450, 0 },
+    { 0, 14, 17156, 19687, 0, 0, 4456450, 2 }, { 0, 14, 17203, 20953, 0, 0, 4456485, 2 }, { 1, 0, 25312, 9140, 0, 0, 4456485, 2 },
+    { 1, 0, 24281, 9234, 0, 0, 4456450, 2 },   { 1, 0, 25312, 10453, 0, 0, 4456485, 2 },  { 1, 0, 24234, 10406, 0, 0, 4456450, 2 },
 };
 DUNGEON_ATTRB D0361;
 ROOMDATA D0361_room[31] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 18, 14, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 0, 4, 18, 10, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 3, 2, 5, 6, 0 },
-    { 0, 5, 10, 8, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 4, 0 },
-    { 0, 6, 22, 8, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 8, 0 },
-    { 0, 7, 6, 10, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 5, 0 },
-    { 0, 8, 30, 10, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 6, 20, 0 },
-    { 0, 9, 30, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 0, 10, 6, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 5, 4, 0 },
-    { 1, 2, 7, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 5, 20, 20, 0 },
-    { 1, 3, 7, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },
-    { 1, 4, 23, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
-    { 1, 5, 7, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 1, 0 },
-    { 1, 6, 23, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 4, 20, 20, 0 },
-    { 1, 7, 23, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
-    { 1, 8, 25, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 9, 9, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 4, 0 },
-    { 2, 2, 16, 14, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 6, 0 },
-    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 4, 24, 22, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 1, 20, 0 },
-    { 2, 5, 8, 14, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
-    { 2, 6, 24, 14, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 2, 7, 8, 22, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 8, 20, 1, 0 },
-    { 2, 8, 10, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 18, 14, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 4, 18, 10, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 3, 2, 5, 6, 0 },     { 0, 5, 10, 8, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 4, 0 },
+    { 0, 6, 22, 8, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 8, 0 },    { 0, 7, 6, 10, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 5, 0 },
+    { 0, 8, 30, 10, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 6, 20, 0 },    { 0, 9, 30, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 10, 6, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },  { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 5, 4, 0 },    { 1, 2, 7, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 5, 20, 20, 0 },
+    { 1, 3, 7, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },      { 1, 4, 23, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 1, 5, 7, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 1, 0 },     { 1, 6, 23, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 4, 20, 20, 0 },
+    { 1, 7, 23, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },     { 1, 8, 25, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 9, 9, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },     { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 4, 0 },     { 2, 2, 16, 14, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 6, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },    { 2, 4, 24, 22, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 1, 20, 0 },
+    { 2, 5, 8, 14, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },    { 2, 6, 24, 14, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 2, 7, 8, 22, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 8, 20, 1, 0 },     { 2, 8, 10, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
     { 2, 9, 26, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0361_gim[18] = {
-    { 0, 9, 24046, 6046, 0, 0, 0, 0 },
-    { 2, 3, 15000, 8109, 2, 0, 0, 1 },
-    { 2, 3, 15375, 8906, 2, 1, 0, 0 },
-    { 2, 3, 14531, 8906, 2, 2, 0, 0 },
-    { 2, 3, 15000, 9375, 2, 3, 0, 0 },
-    { 2, 3, 14906, 7218, 2, 4, 0, 1 },
-    { 2, 8, 9000, 24046, 0, 0, 0, 0 },
-    { 2, 9, 21000, 24000, 3, 4, 0, 0 },
-    { 0, 10, 6703, 5812, 0, 0, 4456480, 1 },
-    { 0, 10, 5296, 5859, 0, 0, 4456480, 1 },
-    { 1, 0, 14859, 22828, 0, 0, 4456456, 1 },
-    { 1, 0, 13734, 22781, 0, 0, 4456456, 1 },
-    { 1, 0, 14859, 23812, 0, 0, 4456481, 1 },
-    { 0, 3, 15000, 5906, 3, 4, 0, 1 },
-    { 1, 0, 13687, 23718, 0, 0, 4456481, 1 },
-    { 2, 0, 15750, 23531, 0, 0, 4456456, 1 },
-    { 2, 0, 14296, 23484, 0, 0, 4456481, 1 },
-    { 2, 0, 15046, 24093, 0, 0, 4456480, 1 },
+    { 0, 9, 24046, 6046, 0, 0, 0, 0 },        { 2, 3, 15000, 8109, 2, 0, 0, 1 },        { 2, 3, 15375, 8906, 2, 1, 0, 0 },
+    { 2, 3, 14531, 8906, 2, 2, 0, 0 },        { 2, 3, 15000, 9375, 2, 3, 0, 0 },        { 2, 3, 14906, 7218, 2, 4, 0, 1 },
+    { 2, 8, 9000, 24046, 0, 0, 0, 0 },        { 2, 9, 21000, 24000, 3, 4, 0, 0 },       { 0, 10, 6703, 5812, 0, 0, 4456480, 1 },
+    { 0, 10, 5296, 5859, 0, 0, 4456480, 1 },  { 1, 0, 14859, 22828, 0, 0, 4456456, 1 }, { 1, 0, 13734, 22781, 0, 0, 4456456, 1 },
+    { 1, 0, 14859, 23812, 0, 0, 4456481, 1 }, { 0, 3, 15000, 5906, 3, 4, 0, 1 },        { 1, 0, 13687, 23718, 0, 0, 4456481, 1 },
+    { 2, 0, 15750, 23531, 0, 0, 4456456, 1 }, { 2, 0, 14296, 23484, 0, 0, 4456481, 1 }, { 2, 0, 15046, 24093, 0, 0, 4456480, 1 },
 };
 DUNGEON_ATTRB D0371;
 ROOMDATA D0371_room[53] = {
-    { 0, 0, 17, 31, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 17, 27, 0, 0, 0, 0, 3, 15, 5, 0, 5, 1, 4, 0, 3, 2, 0 },
-    { 0, 2, 21, 27, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 0, 3, 13, 27, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 0, 4, 17, 23, 0, 0, 0, 0, 0, 15, 2, 5, 5, 5, 5, 1, 6, 7, 0 },
-    { 0, 5, 17, 19, 0, 0, 0, 0, 0, 15, 5, 3, 5, 5, 10, 4, 8, 9, 0 },
-    { 0, 6, 13, 23, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 0, 7, 21, 23, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 0, 8, 13, 19, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 0, 9, 21, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 0, 10, 17, 15, 0, 0, 0, 0, 0, 15, 5, 5, 4, 5, 13, 5, 11, 12, 0 },
-    { 0, 11, 13, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
-    { 0, 12, 21, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
-    { 0, 13, 17, 11, 0, 0, 0, 0, 0, 3, 0, 5, 0, 0, 14, 10, 20, 20, 0 },
-    { 0, 14, 17, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 13, 20, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },
-    { 1, 2, 23, 21, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 1, 3, 23, 13, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 9, 2, 4, 20, 0 },
-    { 1, 4, 15, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
-    { 1, 5, 7, 13, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 7, 6, 20, 4, 0 },
-    { 1, 6, 7, 21, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 1, 7, 7, 5, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 5, 10, 8, 0 },
-    { 1, 8, 15, 5, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
-    { 1, 9, 23, 5, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 11, 0 },
-    { 1, 10, 3, 7, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
-    { 1, 11, 31, 7, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
-    { 2, 0, 31, 18, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 1, 23, 16, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 0, 0 },
-    { 2, 2, 19, 0, 1, 2, 1, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
-    { 2, 3, 3, 0, 2, 2, 2, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 2, 0 },
-    { 2, 4, 7, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 5, 9, 20, 0 },
-    { 2, 5, 7, 24, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 10, 6, 0 },
-    { 2, 6, 15, 24, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 7, 0 },
-    { 2, 7, 23, 24, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 8, 0 },
-    { 2, 8, 31, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
-    { 2, 9, 3, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 2, 10, 3, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 3, 0, 4, 16, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 1, 8, 14, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
-    { 3, 2, 16, 14, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 3, 0 },
-    { 3, 3, 24, 14, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 6, 2, 9, 0 },
-    { 3, 4, 16, 22, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 8, 7, 6, 0 },
-    { 3, 5, 16, 6, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 3, 6, 24, 22, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 4, 20, 0 },
-    { 3, 7, 8, 22, 1, 1, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 3, 8, 18, 30, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 3, 9, 32, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 4, 0, 18, 1, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 4, 1, 16, 25, 0, 1, 0, 0, 2, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 4, 2, 18, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 4, 3, 16, 5, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 20, 20, 0 },
+    { 0, 0, 17, 31, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 17, 27, 0, 0, 0, 0, 3, 15, 5, 0, 5, 1, 4, 0, 3, 2, 0 },
+    { 0, 2, 21, 27, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },    { 0, 3, 13, 27, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 4, 17, 23, 0, 0, 0, 0, 0, 15, 2, 5, 5, 5, 5, 1, 6, 7, 0 },      { 0, 5, 17, 19, 0, 0, 0, 0, 0, 15, 5, 3, 5, 5, 10, 4, 8, 9, 0 },
+    { 0, 6, 13, 23, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },    { 0, 7, 21, 23, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 8, 13, 19, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },    { 0, 9, 21, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 0, 10, 17, 15, 0, 0, 0, 0, 0, 15, 5, 5, 4, 5, 13, 5, 11, 12, 0 },  { 0, 11, 13, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+    { 0, 12, 21, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },  { 0, 13, 17, 11, 0, 0, 0, 0, 0, 3, 0, 5, 0, 0, 14, 10, 20, 20, 0 },
+    { 0, 14, 17, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 13, 20, 20, 0 }, { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },    { 1, 2, 23, 21, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 1, 3, 23, 13, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 9, 2, 4, 20, 0 },      { 1, 4, 15, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
+    { 1, 5, 7, 13, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 7, 6, 20, 4, 0 },      { 1, 6, 7, 21, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 1, 7, 7, 5, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 5, 10, 8, 0 },      { 1, 8, 15, 5, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 1, 9, 23, 5, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 11, 0 },    { 1, 10, 3, 7, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 1, 11, 31, 7, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },    { 2, 0, 31, 18, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 1, 23, 16, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 0, 0 },     { 2, 2, 19, 0, 1, 2, 1, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
+    { 2, 3, 3, 0, 2, 2, 2, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 2, 0 },      { 2, 4, 7, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 5, 9, 20, 0 },
+    { 2, 5, 7, 24, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 10, 6, 0 },     { 2, 6, 15, 24, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 7, 0 },
+    { 2, 7, 23, 24, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 8, 0 },    { 2, 8, 31, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 2, 9, 3, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },     { 2, 10, 3, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 3, 0, 4, 16, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },   { 3, 1, 8, 14, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
+    { 3, 2, 16, 14, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 3, 0 },     { 3, 3, 24, 14, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 6, 2, 9, 0 },
+    { 3, 4, 16, 22, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 8, 7, 6, 0 },     { 3, 5, 16, 6, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 3, 6, 24, 22, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 4, 20, 0 },     { 3, 7, 8, 22, 1, 1, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 3, 8, 18, 30, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },  { 3, 9, 32, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 4, 0, 18, 1, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 3, 20, 20, 0 },   { 4, 1, 16, 25, 0, 1, 0, 0, 2, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 4, 2, 18, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },     { 4, 3, 16, 5, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 20, 20, 0 },
     { 4, 4, 16, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
 };
 GIMMICKDATA D0371_gim[26] = {
-    { 0, 4, 14250, 18703, 3, 7, 0, 0 },
-    { 0, 5, 14343, 15796, 3, 8, 0, 0 },
-    { 0, 10, 14343, 12703, 3, 9, 0, 0 },
-    { 0, 13, 14296, 9703, 3, 10, 0, 0 },
-    { 0, 1, 14296, 21796, 3, 11, 0, 0 },
-    { 0, 14, 14906, 7218, 0, 0, 4456451, 0 },
-    { 4, 2, 15000, 18281, 3, 6, 0, 0 },
-    { 1, 11, 25218, 6796, 0, 0, 0, 3 },
-    { 1, 11, 24703, 6796, 0, 0, 0, 3 },
-    { 1, 11, 24187, 6796, 0, 0, 0, 3 },
-    { 2, 10, 3750, 21000, 0, 0, 0, 2 },
-    { 3, 9, 25500, 13546, 3, 4, 0, 0 },
-    { 0, 14, 13546, 7125, 0, 0, 4456451, 0 },
-    { 0, 14, 13593, 6140, 0, 0, 4456450, 0 },
-    { 0, 14, 14859, 6234, 0, 0, 4456450, 0 },
-    { 1, 0, 15000, 23203, 0, 0, 4456457, 0 },
-    { 1, 0, 13593, 23156, 0, 0, 4456457, 0 },
-    { 2, 0, 24703, 14390, 0, 0, 4456450, 2 },
-    { 2, 0, 24796, 15656, 0, 0, 4456451, 2 },
-    { 3, 0, 4218, 12890, 0, 0, 4456450, 3 },
-    { 3, 0, 4265, 14062, 0, 0, 4456451, 3 },
-    { 3, 0, 5109, 14109, 0, 0, 4456457, 3 },
-    { 3, 0, 4968, 12843, 0, 0, 4456457, 3 },
-    { 4, 0, 15515, 2015, 0, 0, 4456457, 0 },
-    { 4, 0, 14531, 2015, 0, 0, 4456450, 0 },
-    { 4, 0, 15562, 2812, 0, 0, 4456451, 0 },
+    { 0, 4, 14250, 18703, 3, 7, 0, 0 },       { 0, 5, 14343, 15796, 3, 8, 0, 0 },       { 0, 10, 14343, 12703, 3, 9, 0, 0 },
+    { 0, 13, 14296, 9703, 3, 10, 0, 0 },      { 0, 1, 14296, 21796, 3, 11, 0, 0 },      { 0, 14, 14906, 7218, 0, 0, 4456451, 0 },
+    { 4, 2, 15000, 18281, 3, 6, 0, 0 },       { 1, 11, 25218, 6796, 0, 0, 0, 3 },       { 1, 11, 24703, 6796, 0, 0, 0, 3 },
+    { 1, 11, 24187, 6796, 0, 0, 0, 3 },       { 2, 10, 3750, 21000, 0, 0, 0, 2 },       { 3, 9, 25500, 13546, 3, 4, 0, 0 },
+    { 0, 14, 13546, 7125, 0, 0, 4456451, 0 }, { 0, 14, 13593, 6140, 0, 0, 4456450, 0 }, { 0, 14, 14859, 6234, 0, 0, 4456450, 0 },
+    { 1, 0, 15000, 23203, 0, 0, 4456457, 0 }, { 1, 0, 13593, 23156, 0, 0, 4456457, 0 }, { 2, 0, 24703, 14390, 0, 0, 4456450, 2 },
+    { 2, 0, 24796, 15656, 0, 0, 4456451, 2 }, { 3, 0, 4218, 12890, 0, 0, 4456450, 3 },  { 3, 0, 4265, 14062, 0, 0, 4456451, 3 },
+    { 3, 0, 5109, 14109, 0, 0, 4456457, 3 },  { 3, 0, 4968, 12843, 0, 0, 4456457, 3 },  { 4, 0, 15515, 2015, 0, 0, 4456457, 0 },
+    { 4, 0, 14531, 2015, 0, 0, 4456450, 0 },  { 4, 0, 15562, 2812, 0, 0, 4456451, 0 },
 };
 DUNGEON_ATTRB D0391;
 ROOMDATA D0391_room[34] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 16, 10, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 5, 0 },
-    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 8, 10, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 7, 20, 8, 2, 0 },
-    { 0, 5, 24, 10, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 2, 11, 0 },
-    { 0, 6, 26, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 0, 7, 10, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 0, 8, 4, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 0, 11, 32, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 1, 0, 23, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 14, 20, 13, 4, 0 },
-    { 1, 2, 15, 13, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 3, 14, 20, 20, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 21, 23, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 0, 1, 20, 0 },
-    { 1, 5, 23, 19, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 9, 0 },
-    { 1, 6, 7, 19, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 7, 0 },
-    { 1, 7, 11, 19, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 6, 20, 0 },
-    { 1, 8, 25, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
-    { 1, 9, 27, 19, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 5, 20, 0 },
-    { 1, 10, 5, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 1, 11, 11, 31, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 13, 20, 20, 20, 0 },
-    { 1, 13, 9, 23, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 11, 20, 1, 0 },
-    { 1, 14, 17, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
-    { 2, 0, 26, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 2, 1, 22, 22, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 7, 0 },
-    { 2, 2, 18, 14, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 4, 0 },
-    { 2, 3, 16, 6, 5, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 4, 22, 14, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },
-    { 2, 5, 22, 18, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 11, 6, 0 },
-    { 2, 6, 26, 18, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 5, 20, 0 },
-    { 2, 7, 26, 22, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 6, 0, 1, 20, 0 },
-    { 2, 10, 18, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 11, 18, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 16, 10, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 5, 0 },     { 0, 3, 18, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 8, 10, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 7, 20, 8, 2, 0 },     { 0, 5, 24, 10, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 2, 11, 0 },
+    { 0, 6, 26, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },  { 0, 7, 10, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 8, 4, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },    { 0, 11, 32, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 1, 0, 23, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 }, { 1, 1, 17, 25, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 14, 20, 13, 4, 0 },
+    { 1, 2, 15, 13, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 3, 14, 20, 20, 0 },   { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 21, 23, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 0, 1, 20, 0 },     { 1, 5, 23, 19, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 9, 0 },
+    { 1, 6, 7, 19, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 7, 0 },    { 1, 7, 11, 19, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 6, 20, 0 },
+    { 1, 8, 25, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },   { 1, 9, 27, 19, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 5, 20, 0 },
+    { 1, 10, 5, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },   { 1, 11, 11, 31, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 13, 20, 20, 20, 0 },
+    { 1, 13, 9, 23, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 11, 20, 1, 0 },   { 1, 14, 17, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
+    { 2, 0, 26, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 7, 20, 20, 20, 0 }, { 2, 1, 22, 22, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 7, 0 },
+    { 2, 2, 18, 14, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 4, 0 },    { 2, 3, 16, 6, 5, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 22, 14, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },    { 2, 5, 22, 18, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 11, 6, 0 },
+    { 2, 6, 26, 18, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 5, 20, 0 },    { 2, 7, 26, 22, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 6, 0, 1, 20, 0 },
+    { 2, 10, 18, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },  { 2, 11, 18, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
 };
 GIMMICKDATA D0391_gim[12] = {
-    { 2, 11, 15328, 14953, 0, 0, 0, 0 },
-    { 2, 3, 15093, 7500, 2, 0, 0, 0 },
-    { 2, 3, 15046, 7968, 2, 1, 0, 0 },
-    { 2, 3, 15046, 8343, 2, 2, 0, 0 },
-    { 2, 3, 15375, 8203, 2, 3, 0, 0 },
-    { 2, 3, 14718, 8203, 2, 4, 0, 0 },
-    { 2, 11, 14625, 14953, 0, 0, 0, 0 },
-    { 1, 2, 14343, 12796, 2, 12, 0, 1 },
-    { 2, 10, 15000, 18093, 0, 0, 0, 0 },
-    { 1, 11, 9750, 24750, 0, 0, 0, 0 },
-    { 0, 7, 9046, 6046, 0, 0, 0, 1 },
-    { 0, 11, 25500, 10546, 0, 0, 0, 3 },
+    { 2, 11, 15328, 14953, 0, 0, 0, 0 }, { 2, 3, 15093, 7500, 2, 0, 0, 0 },  { 2, 3, 15046, 7968, 2, 1, 0, 0 },   { 2, 3, 15046, 8343, 2, 2, 0, 0 },
+    { 2, 3, 15375, 8203, 2, 3, 0, 0 },   { 2, 3, 14718, 8203, 2, 4, 0, 0 },  { 2, 11, 14625, 14953, 0, 0, 0, 0 }, { 1, 2, 14343, 12796, 2, 12, 0, 1 },
+    { 2, 10, 15000, 18093, 0, 0, 0, 0 }, { 1, 11, 9750, 24750, 0, 0, 0, 0 }, { 0, 7, 9046, 6046, 0, 0, 0, 1 },    { 0, 11, 25500, 10546, 0, 0, 0, 3 },
 };
 DUNGEON_ATTRB D0401;
 ROOMDATA D0401_room[28] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 0, 4, 18, 10, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 2, 6, 5, 0 },
-    { 0, 5, 22, 8, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 0, 6, 10, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 7, 2, 0 },
-    { 1, 2, 23, 23, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 4, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
-    { 1, 4, 27, 23, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 12, 2, 20, 0 },
-    { 1, 5, 23, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 1, 6, 21, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 11, 20, 0 },
-    { 1, 7, 11, 23, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 9, 20, 8, 1, 0 },
-    { 1, 8, 7, 23, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 13, 20, 7, 0 },
-    { 1, 9, 11, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 7, 20, 20, 0 },
-    { 1, 10, 9, 11, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 11, 0 },
-    { 1, 11, 17, 13, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 10, 6, 0 },
-    { 1, 12, 25, 27, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 1, 13, 5, 27, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 2, 0, 10, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 6, 5, 0 },
-    { 2, 2, 18, 18, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 2, 3, 16, 6, 5, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 4, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
-    { 2, 5, 24, 22, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 6, 8, 22, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 1, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 4, 18, 10, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 2, 6, 5, 0 },     { 0, 5, 22, 8, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 6, 10, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 7, 2, 0 },    { 1, 2, 23, 23, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 4, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 }, { 1, 4, 27, 23, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 12, 2, 20, 0 },
+    { 1, 5, 23, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },    { 1, 6, 21, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 11, 20, 0 },
+    { 1, 7, 11, 23, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 9, 20, 8, 1, 0 },    { 1, 8, 7, 23, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 13, 20, 7, 0 },
+    { 1, 9, 11, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 7, 20, 20, 0 },   { 1, 10, 9, 11, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 11, 0 },
+    { 1, 11, 17, 13, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 10, 6, 0 },  { 1, 12, 25, 27, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 13, 5, 27, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },   { 2, 0, 10, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 6, 5, 0 },    { 2, 2, 18, 18, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },    { 2, 4, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
+    { 2, 5, 24, 22, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },  { 2, 6, 8, 22, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 1, 0 },
 };
 GIMMICKDATA D0401_gim[10] = {
-    { 0, 1, 15234, 17343, 2, 2, 0, 0 },
-    { 0, 1, 15000, 17062, 2, 0, 0, 0 },
-    { 0, 1, 14812, 17390, 2, 1, 0, 0 },
-    { 0, 1, 15000, 18421, 2, 9, 0, 0 },
-    { 2, 3, 15093, 8437, 2, 3, 0, 0 },
-    { 2, 3, 15000, 6984, 2, 4, 0, 1 },
-    { 2, 3, 15093, 7781, 2, 5, 0, 1 },
-    { 2, 3, 15093, 8718, 2, 6, 0, 0 },
-    { 2, 3, 15796, 9140, 2, 7, 0, 0 },
-    { 2, 3, 14531, 9140, 2, 8, 0, 0 },
+    { 0, 1, 15234, 17343, 2, 2, 0, 0 }, { 0, 1, 15000, 17062, 2, 0, 0, 0 }, { 0, 1, 14812, 17390, 2, 1, 0, 0 }, { 0, 1, 15000, 18421, 2, 9, 0, 0 },
+    { 2, 3, 15093, 8437, 2, 3, 0, 0 },  { 2, 3, 15000, 6984, 2, 4, 0, 1 },  { 2, 3, 15093, 7781, 2, 5, 0, 1 },  { 2, 3, 15093, 8718, 2, 6, 0, 0 },
+    { 2, 3, 15796, 9140, 2, 7, 0, 0 },  { 2, 3, 14531, 9140, 2, 8, 0, 0 },
 };
 DUNGEON_ATTRB D0411;
 ROOMDATA D0411_room[30] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 11, 0, 20, 20, 0 },
-    { 0, 2, 14, 10, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 9, 12, 20, 8, 0 },
-    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 0, 4, 22, 14, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 11, 6, 0 },
-    { 0, 5, 22, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 4, 8, 20, 0 },
-    { 0, 6, 26, 12, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 0, 7, 22, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 0, 8, 18, 10, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },
-    { 0, 9, 14, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 11, 18, 14, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 12, 4, 0 },
-    { 0, 12, 14, 14, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 13, 11, 0 },
-    { 0, 13, 6, 12, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 12, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 9, 10, 0 },
-    { 1, 2, 15, 13, 0, 1, 0, 0, 2, 3, 0, 0, 0, 0, 3, 4, 20, 20, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 17, 21, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 5, 20, 0 },
-    { 1, 5, 13, 21, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 9, 6, 4, 0 },
-    { 1, 6, 5, 19, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 1, 7, 21, 21, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 8, 0 },
-    { 1, 8, 25, 19, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
-    { 1, 9, 13, 25, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 1, 10, 21, 25, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 1, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
-    { 2, 3, 16, 6, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 4, 24, 14, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 2, 5, 8, 14, 14, 1, 0, 0, 3, 8, 0, 0, 0, 0, 20, 20, 20, 2, 4522050 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 11, 0, 20, 20, 0 },
+    { 0, 2, 14, 10, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 9, 12, 20, 8, 0 },   { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 4, 22, 14, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 11, 6, 0 },   { 0, 5, 22, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 4, 8, 20, 0 },
+    { 0, 6, 26, 12, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },   { 0, 7, 22, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 8, 18, 10, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },    { 0, 9, 14, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 11, 18, 14, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 12, 4, 0 },  { 0, 12, 14, 14, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 13, 11, 0 },
+    { 0, 13, 6, 12, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 12, 0 },  { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 9, 10, 0 },   { 1, 2, 15, 13, 0, 1, 0, 0, 2, 3, 0, 0, 0, 0, 3, 4, 20, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },  { 1, 4, 17, 21, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 5, 20, 0 },
+    { 1, 5, 13, 21, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 9, 6, 4, 0 },    { 1, 6, 5, 19, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 7, 21, 21, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 8, 0 },  { 1, 8, 25, 19, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 1, 9, 13, 25, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },    { 1, 10, 21, 25, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 1, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },     { 2, 3, 16, 6, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 24, 14, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },   { 2, 5, 8, 14, 14, 1, 0, 0, 3, 8, 0, 0, 0, 0, 20, 20, 20, 2, 4522050 },
 };
 GIMMICKDATA D0411_gim[12] = {
-    { 0, 1, 14812, 15140, 2, 10, 0, 1 },
-    { 0, 1, 15421, 15890, 2, 1, 0, 3 },
-    { 0, 1, 14718, 15890, 2, 2, 0, 2 },
-    { 0, 1, 15375, 16546, 2, 3, 0, 3 },
-    { 0, 1, 14718, 16500, 2, 4, 0, 2 },
-    { 0, 1, 15093, 16125, 2, 0, 0, 0 },
-    { 1, 2, 14343, 12750, 2, 5, 0, 1 },
-    { 2, 5, 10406, 13078, 2, 6, 0, 3 },
-    { 0, 1, 15468, 15093, 2, 11, 0, 1 },
-    { 0, 7, 18093, 6046, 0, 0, 0, 1 },
-    { 2, 5, 10312, 13406, 2, 7, 0, 3 },
-    { 2, 5, 10406, 13781, 2, 8, 0, 3 },
+    { 0, 1, 14812, 15140, 2, 10, 0, 1 }, { 0, 1, 15421, 15890, 2, 1, 0, 3 }, { 0, 1, 14718, 15890, 2, 2, 0, 2 }, { 0, 1, 15375, 16546, 2, 3, 0, 3 },
+    { 0, 1, 14718, 16500, 2, 4, 0, 2 },  { 0, 1, 15093, 16125, 2, 0, 0, 0 }, { 1, 2, 14343, 12750, 2, 5, 0, 1 }, { 2, 5, 10406, 13078, 2, 6, 0, 3 },
+    { 0, 1, 15468, 15093, 2, 11, 0, 1 }, { 0, 7, 18093, 6046, 0, 0, 0, 1 },  { 2, 5, 10312, 13406, 2, 7, 0, 3 }, { 2, 5, 10406, 13781, 2, 8, 0, 3 },
 };
 DUNGEON_ATTRB D0421;
 ROOMDATA D0421_room[18] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 12, 10, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
-    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 5, 20, 0 },
-    { 1, 2, 15, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 15, 5, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 4, 20, 0 },
-    { 1, 4, 11, 7, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 7, 3, 0 },
-    { 1, 5, 11, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 1, 0 },
-    { 1, 7, 3, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 9, 20, 20, 0 },
-    { 1, 8, 3, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 5, 0 },
-    { 1, 9, 3, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 8, 20, 20, 0 },
-    { 1, 10, 5, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 12, 14, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 2, 4, 0 },
-    { 2, 2, 4, 18, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 4, 28, 18, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 12, 10, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },  { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 5, 20, 0 },     { 1, 2, 15, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 5, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 4, 20, 0 },     { 1, 4, 11, 7, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 7, 3, 0 },
+    { 1, 5, 11, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 1, 0 },   { 1, 7, 3, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 9, 20, 20, 0 },
+    { 1, 8, 3, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 5, 0 },     { 1, 9, 3, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 8, 20, 20, 0 },
+    { 1, 10, 5, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },  { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 12, 14, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 2, 4, 0 },     { 2, 2, 4, 18, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },    { 2, 4, 28, 18, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
 };
 GIMMICKDATA D0421_gim[14] = {
-    { 1, 4, 9703, 6796, 0, 0, 0, 2 },
-    { 2, 3, 15000, 6937, 2, 0, 0, 1 },
-    { 2, 3, 15000, 7500, 2, 1, 0, 0 },
-    { 2, 3, 15515, 7734, 2, 2, 0, 0 },
-    { 2, 3, 14671, 7687, 2, 3, 0, 0 },
-    { 0, 3, 15750, 5625, 0, 0, 4456451, 3 },
-    { 0, 3, 14296, 5625, 0, 0, 4456450, 2 },
-    { 0, 3, 15750, 6468, 0, 0, 4456487, 3 },
-    { 1, 0, 14718, 23296, 0, 0, 4456450, 1 },
-    { 1, 0, 13828, 23250, 0, 0, 4456451, 1 },
-    { 2, 0, 15609, 23578, 0, 0, 4456487, 3 },
-    { 2, 0, 15609, 24562, 0, 0, 4456451, 3 },
-    { 2, 0, 14437, 23625, 0, 0, 4456487, 2 },
-    { 2, 0, 14437, 24562, 0, 0, 4456450, 2 },
+    { 1, 4, 9703, 6796, 0, 0, 0, 2 },         { 2, 3, 15000, 6937, 2, 0, 0, 1 },        { 2, 3, 15000, 7500, 2, 1, 0, 0 },
+    { 2, 3, 15515, 7734, 2, 2, 0, 0 },        { 2, 3, 14671, 7687, 2, 3, 0, 0 },        { 0, 3, 15750, 5625, 0, 0, 4456451, 3 },
+    { 0, 3, 14296, 5625, 0, 0, 4456450, 2 },  { 0, 3, 15750, 6468, 0, 0, 4456487, 3 },  { 1, 0, 14718, 23296, 0, 0, 4456450, 1 },
+    { 1, 0, 13828, 23250, 0, 0, 4456451, 1 }, { 2, 0, 15609, 23578, 0, 0, 4456487, 3 }, { 2, 0, 15609, 24562, 0, 0, 4456451, 3 },
+    { 2, 0, 14437, 23625, 0, 0, 4456487, 2 }, { 2, 0, 14437, 24562, 0, 0, 4456450, 2 },
 };
 DUNGEON_ATTRB D0431;
 ROOMDATA D0431_room[25] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 5, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 18, 14, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 1, 5, 6, 0 },
-    { 0, 3, 8, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 0, 4, 18, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 5, 14, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 2, 0 },
-    { 0, 6, 22, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 7, 0 },
-    { 0, 7, 26, 12, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 6, 20, 0 },
-    { 0, 8, 6, 12, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 5, 0 },
-    { 0, 9, 28, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
-    { 1, 2, 15, 13, 0, 1, 0, 0, 3, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 23, 23, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 1, 20, 0 },
-    { 1, 5, 11, 23, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 1, 6, 11, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
-    { 1, 7, 11, 15, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 1, 10, 23, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 4, 20, 20, 0 },
-    { 1, 11, 23, 15, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 1, 4, 20, 0 },
-    { 2, 3, 16, 6, 0, 1, 0, 0, 4, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 5, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 18, 14, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 1, 5, 6, 0 },     { 0, 3, 8, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 4, 18, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },   { 0, 5, 14, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 2, 0 },
+    { 0, 6, 22, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 7, 0 },   { 0, 7, 26, 12, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 6, 20, 0 },
+    { 0, 8, 6, 12, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 5, 0 },     { 0, 9, 28, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 21, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 1, 2, 15, 13, 0, 1, 0, 0, 3, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 23, 23, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 1, 20, 0 },   { 1, 5, 11, 23, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 1, 6, 11, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },    { 1, 7, 11, 15, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 1, 10, 23, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 4, 20, 20, 0 },  { 1, 11, 23, 15, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 22, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 1, 4, 20, 0 },     { 2, 3, 16, 6, 0, 1, 0, 0, 4, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
     { 2, 4, 8, 14, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
 };
 GIMMICKDATA D0431_gim[8] = {
-    { 2, 3, 15046, 9468, 2, 2, 0, 0 },
-    { 1, 2, 14296, 12890, 2, 1, 0, 1 },
-    { 2, 3, 15093, 7687, 2, 0, 0, 1 },
-    { 2, 3, 15375, 9562, 2, 3, 0, 0 },
-    { 2, 3, 14671, 9562, 2, 4, 0, 0 },
-    { 2, 3, 14718, 7828, 2, 5, 0, 0 },
-    { 2, 3, 15468, 7828, 2, 6, 0, 0 },
-    { 0, 9, 22500, 7453, 0, 0, 0, 1 },
+    { 2, 3, 15046, 9468, 2, 2, 0, 0 }, { 1, 2, 14296, 12890, 2, 1, 0, 1 }, { 2, 3, 15093, 7687, 2, 0, 0, 1 }, { 2, 3, 15375, 9562, 2, 3, 0, 0 },
+    { 2, 3, 14671, 9562, 2, 4, 0, 0 }, { 2, 3, 14718, 7828, 2, 5, 0, 0 },  { 2, 3, 15468, 7828, 2, 6, 0, 0 }, { 0, 9, 22500, 7453, 0, 0, 0, 1 },
 };
 DUNGEON_ATTRB D0441;
 ROOMDATA D0441_room[29] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 6, 0 },
-    { 0, 4, 12, 20, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },
-    { 0, 5, 12, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 9, 20, 20, 0 },
-    { 0, 6, 24, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 1, 20, 0 },
-    { 0, 7, 24, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 8, 20, 20, 0 },
-    { 0, 8, 22, 28, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 10, 20, 0 },
-    { 0, 9, 10, 28, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 0, 10, 18, 30, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
-    { 1, 0, 23, 23, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 0, 0 },
-    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
-    { 1, 3, 23, 15, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
-    { 1, 4, 23, 11, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 9, 0 },
-    { 1, 5, 11, 15, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },
-    { 1, 6, 11, 11, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 10, 20, 0 },
-    { 1, 9, 27, 11, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 12, 4, 20, 0 },
-    { 1, 10, 7, 11, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 11, 20, 6, 0 },
-    { 1, 11, 7, 15, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
-    { 1, 12, 27, 15, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
-    { 2, 0, 8, 8, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 2, 18, 14, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 7, 4, 6, 0 },
-    { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 4522266 },
-    { 2, 4, 14, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 2, 0 },
-    { 2, 5, 6, 12, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 4, 0 },
-    { 2, 6, 22, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 8, 0 },
-    { 2, 7, 18, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 2, 8, 26, 12, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 6, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 0, 1, 16, 18, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 6, 0 },
+    { 0, 4, 12, 20, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },       { 0, 5, 12, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 9, 20, 20, 0 },
+    { 0, 6, 24, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 1, 20, 0 },        { 0, 7, 24, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 8, 20, 20, 0 },
+    { 0, 8, 22, 28, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 10, 20, 0 },       { 0, 9, 10, 28, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 0, 10, 18, 30, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },    { 1, 0, 23, 23, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 0, 0 },        { 1, 2, 15, 13, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
+    { 1, 3, 23, 15, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },        { 1, 4, 23, 11, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 9, 0 },
+    { 1, 5, 11, 15, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },        { 1, 6, 11, 11, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 10, 20, 0 },
+    { 1, 9, 27, 11, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 12, 4, 20, 0 },       { 1, 10, 7, 11, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 11, 20, 6, 0 },
+    { 1, 11, 7, 15, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },      { 1, 12, 27, 15, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
+    { 2, 0, 8, 8, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 5, 20, 20, 0 },       { 2, 2, 18, 14, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 7, 4, 6, 0 },
+    { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 4522266 }, { 2, 4, 14, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 2, 0 },
+    { 2, 5, 6, 12, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 4, 0 },         { 2, 6, 22, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 8, 0 },
+    { 2, 7, 18, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },       { 2, 8, 26, 12, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 6, 20, 0 },
     { 2, 9, 28, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
 };
 GIMMICKDATA D0441_gim[7] = {
-    { 1, 11, 6750, 12187, 0, 0, 0, 0 },
-    { 2, 3, 15093, 9609, 2, 0, 0, 1 },
-    { 2, 3, 15421, 9656, 2, 1, 0, 3 },
-    { 2, 3, 14765, 9656, 2, 2, 0, 2 },
-    { 1, 11, 6750, 12843, 0, 0, 0, 0 },
-    { 1, 11, 6750, 13453, 0, 0, 0, 0 },
-    { 2, 9, 22500, 7593, 0, 0, 0, 1 },
+    { 1, 11, 6750, 12187, 0, 0, 0, 0 }, { 2, 3, 15093, 9609, 2, 0, 0, 1 },  { 2, 3, 15421, 9656, 2, 1, 0, 3 }, { 2, 3, 14765, 9656, 2, 2, 0, 2 },
+    { 1, 11, 6750, 12843, 0, 0, 0, 0 }, { 1, 11, 6750, 13453, 0, 0, 0, 0 }, { 2, 9, 22500, 7593, 0, 0, 0, 1 },
 };
 DUNGEON_ATTRB D0451;
 ROOMDATA D0451_room[29] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 12, 10, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 16, 2, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
-    { 0, 3, 24, 2, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
-    { 0, 4, 8, 2, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
-    { 0, 5, 32, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 0, 7, 4, 4, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 4, 0 },
-    { 0, 8, 4, 8, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 1, 0, 17, 9, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 1, 15, 13, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 5, 0 },
-    { 1, 2, 31, 3, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
-    { 1, 3, 3, 7, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
-    { 1, 4, 7, 13, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 1, 0 },
-    { 1, 5, 23, 13, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
-    { 1, 8, 23, 5, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 11, 0 },
-    { 1, 10, 7, 5, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 3, 20, 0 },
-    { 1, 11, 31, 7, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 7, 0 },
-    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 10, 0 },
-    { 2, 3, 16, 6, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 4, 12, 24, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 2, 5, 12, 16, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },
-    { 2, 6, 12, 20, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 5, 4, 8, 20, 0 },
-    { 2, 7, 24, 24, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },
-    { 2, 8, 4, 18, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
-    { 2, 9, 24, 20, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 10, 7, 20, 11, 0 },
-    { 2, 10, 24, 16, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 2, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 12, 10, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 16, 2, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },     { 0, 3, 24, 2, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
+    { 0, 4, 8, 2, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },     { 0, 5, 32, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 7, 4, 4, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 4, 0 },     { 0, 8, 4, 8, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 1, 0, 17, 9, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },  { 1, 1, 15, 13, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 5, 0 },
+    { 1, 2, 31, 3, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 }, { 1, 3, 3, 7, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+    { 1, 4, 7, 13, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 1, 0 },    { 1, 5, 23, 13, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 1, 8, 23, 5, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 11, 0 },   { 1, 10, 7, 5, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 3, 20, 0 },
+    { 1, 11, 31, 7, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 7, 0 },    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 10, 0 },
+    { 2, 3, 16, 6, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },    { 2, 4, 12, 24, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 2, 5, 12, 16, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },   { 2, 6, 12, 20, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 5, 4, 8, 20, 0 },
+    { 2, 7, 24, 24, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },    { 2, 8, 4, 18, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 2, 9, 24, 20, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 10, 7, 20, 11, 0 },  { 2, 10, 24, 16, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 2, 20, 0 },
     { 2, 11, 28, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
 };
 GIMMICKDATA D0451_gim[7] = {
-    { 2, 3, 15000, 8015, 2, 1, 0, 0 },
-    { 2, 3, 15000, 7593, 2, 0, 0, 1 },
-    { 2, 3, 15609, 8859, 2, 2, 0, 0 },
-    { 2, 3, 14390, 8953, 2, 3, 0, 0 },
-    { 0, 5, 25500, 4453, 0, 0, 0, 3 },
-    { 1, 3, 3703, 6750, 0, 0, 0, 2 },
-    { 2, 11, 22546, 16593, 0, 0, 0, 3 },
+    { 2, 3, 15000, 8015, 2, 1, 0, 0 }, { 2, 3, 15000, 7593, 2, 0, 0, 1 }, { 2, 3, 15609, 8859, 2, 2, 0, 0 },   { 2, 3, 14390, 8953, 2, 3, 0, 0 },
+    { 0, 5, 25500, 4453, 0, 0, 0, 3 }, { 1, 3, 3703, 6750, 0, 0, 0, 2 },  { 2, 11, 22546, 16593, 0, 0, 0, 3 },
 };
 DUNGEON_ATTRB D0461;
 ROOMDATA D0461_room[23] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
-    { 0, 2, 16, 10, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 0, 4, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
-    { 0, 5, 8, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 0, 6, 10, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
-    { 0, 7, 8, 6, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 0, 8, 26, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
-    { 0, 9, 24, 6, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 1, 0, 15, 29, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 3, 0 },
-    { 1, 2, 11, 9, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 3, 21, 25, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 5, 13, 25, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 0, 12, 24, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 0, 20, 0 },
-    { 2, 2, 18, 18, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 1, 5, 6, 0 },
-    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 4, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
-    { 2, 5, 14, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 2, 0 },
-    { 2, 6, 22, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 7, 0 },
-    { 2, 7, 26, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 16, 10, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },   { 0, 4, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 0, 5, 8, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },     { 0, 6, 10, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
+    { 0, 7, 8, 6, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },   { 0, 8, 26, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 0, 9, 24, 6, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },    { 1, 0, 15, 29, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 3, 0 },     { 1, 2, 11, 9, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 3, 21, 25, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 1, 5, 13, 25, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 0, 12, 24, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 }, { 2, 1, 16, 22, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 0, 20, 0 },
+    { 2, 2, 18, 18, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 1, 5, 6, 0 },     { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 4, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },    { 2, 5, 14, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 2, 0 },
+    { 2, 6, 22, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 7, 0 },   { 2, 7, 26, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
     { 2, 9, 6, 16, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
 };
 GIMMICKDATA D0461_gim[4] = {
@@ -3342,439 +1855,237 @@ GIMMICKDATA D0461_gim[4] = {
 };
 DUNGEON_ATTRB D0471;
 ROOMDATA D0471_room[30] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },
-    { 0, 2, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 0, 3, 16, 10, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 1, 7, 5, 0 },
-    { 0, 4, 24, 2, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 6, 20, 0 },
-    { 0, 5, 24, 10, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
-    { 0, 6, 16, 2, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 4, 0 },
-    { 0, 7, 8, 10, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 9, 20, 3, 0 },
-    { 0, 8, 10, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 0, 9, 10, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 21, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 4, 0 },
-    { 1, 2, 15, 13, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 3, 20, 7, 10, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 23, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
-    { 1, 5, 27, 21, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 6, 13, 4, 20, 0 },
-    { 1, 6, 27, 13, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 12, 5, 10, 20, 0 },
-    { 1, 7, 11, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 8, 11, 23, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },
-    { 1, 9, 11, 19, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 8, 11, 20, 0 },
-    { 1, 10, 23, 15, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
-    { 1, 11, 3, 17, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 1, 12, 29, 9, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 1, 13, 29, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 2, 0, 12, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 2, 1, 18, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 2, 0 },
-    { 2, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 2, 3, 18, 4, 34, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 4, 10, 24, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 1, 0 },
-    { 2, 5, 24, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },
+    { 0, 2, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 0, 3, 16, 10, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 1, 7, 5, 0 },
+    { 0, 4, 24, 2, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 6, 20, 0 },     { 0, 5, 24, 10, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 0, 6, 16, 2, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 4, 0 },    { 0, 7, 8, 10, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 9, 20, 3, 0 },
+    { 0, 8, 10, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },  { 0, 9, 10, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 21, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 4, 0 },
+    { 1, 2, 15, 13, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 3, 20, 7, 10, 0 },   { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 23, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },   { 1, 5, 27, 21, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 6, 13, 4, 20, 0 },
+    { 1, 6, 27, 13, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 12, 5, 10, 20, 0 },   { 1, 7, 11, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 8, 11, 23, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },    { 1, 9, 11, 19, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 8, 11, 20, 0 },
+    { 1, 10, 23, 15, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },  { 1, 11, 3, 17, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 1, 12, 29, 9, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },   { 1, 13, 29, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 2, 0, 12, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 }, { 2, 1, 18, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 2, 0 },
+    { 2, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 2, 3, 18, 4, 34, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 4, 10, 24, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 1, 0 },   { 2, 5, 24, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
 };
 GIMMICKDATA D0471_gim[6] = {
-    { 2, 5, 19546, 15421, 3, 6, 0, 0 },
-    { 1, 12, 23296, 8250, 0, 0, 0, 1 },
-    { 0, 9, 9000, 15093, 0, 0, 0, 0 },
-    { 2, 3, 19687, 7921, 2, 0, 0, 1 },
-    { 1, 13, 23296, 23343, 0, 0, 0, 0 },
-    { 1, 7, 9703, 12796, 0, 0, 0, 2 },
+    { 2, 5, 19546, 15421, 3, 6, 0, 0 }, { 1, 12, 23296, 8250, 0, 0, 0, 1 },  { 0, 9, 9000, 15093, 0, 0, 0, 0 },
+    { 2, 3, 19687, 7921, 2, 0, 0, 1 },  { 1, 13, 23296, 23343, 0, 0, 0, 0 }, { 1, 7, 9703, 12796, 0, 0, 0, 2 },
 };
 DUNGEON_ATTRB D0481;
 ROOMDATA D0481_room[25] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
-    { 0, 2, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 0, 3, 16, 10, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 5, 0 },
-    { 0, 4, 8, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 1, 0 },
-    { 0, 5, 24, 10, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 3, 20, 0 },
-    { 0, 8, 8, 10, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 0, 9, 16, 2, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 0, 16, 26, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 16, 18, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 11, 4, 0 },
-    { 1, 2, 10, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 8, 20, 0 },
-    { 1, 3, 24, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 4, 20, 20, 0 },
-    { 1, 4, 24, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 1, 5, 22, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 6, 20, 0 },
-    { 1, 6, 18, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
-    { 1, 8, 6, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 10, 12, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 11, 20, 20, 0 },
-    { 1, 11, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 1, 0 },
-    { 2, 0, 24, 16, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 0, 0 },
-    { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 5505035 },
-    { 2, 4, 12, 16, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 5, 6, 20, 2, 0 },
-    { 2, 5, 12, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 0, 2, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 0, 3, 16, 10, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 5, 0 },
+    { 0, 4, 8, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 1, 0 },     { 0, 5, 24, 10, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 3, 20, 0 },
+    { 0, 8, 8, 10, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },    { 0, 9, 16, 2, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 16, 26, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 16, 18, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 11, 4, 0 },
+    { 1, 2, 10, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 8, 20, 0 },    { 1, 3, 24, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 4, 20, 20, 0 },
+    { 1, 4, 24, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },    { 1, 5, 22, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 6, 20, 0 },
+    { 1, 6, 18, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 2, 5, 0 },  { 1, 8, 6, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 10, 12, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 11, 20, 20, 0 },  { 1, 11, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 1, 0 },
+    { 2, 0, 24, 16, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 }, { 2, 1, 16, 22, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 0, 0 },     { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 5505035 },
+    { 2, 4, 12, 16, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 5, 6, 20, 2, 0 },    { 2, 5, 12, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
     { 2, 6, 12, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0481_gim[3] = { { 2, 5, 10453, 10500, 0, 0, 3211331, 1 }, { 2, 6, 10453, 16546, 0, 0, 0, 0 }, { 1, 8, 5953, 9046, 0, 0, 0, 2 } };
 DUNGEON_ATTRB D0491;
 ROOMDATA D0491_room[25] = {
-    { 0, 0, 18, 9, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 1, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
-    { 0, 2, 24, 3, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
-    { 0, 3, 12, 3, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
-    { 0, 4, 4, 1, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 3, 0 },
-    { 0, 5, 28, 1, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 2, 20, 0 },
-    { 0, 6, 30, 9, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 7, 20, 20, 0 },
-    { 0, 7, 28, 13, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 9, 20, 0 },
-    { 0, 8, 6, 9, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 10, 20, 20, 0 },
-    { 0, 9, 20, 13, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
-    { 0, 10, 4, 13, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 11, 0 },
-    { 0, 11, 12, 13, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
-    { 1, 0, 23, 21, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 4, 5, 0, 0 },
-    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 17, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 5, 7, 21, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
-    { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 5570585 },
-    { 2, 4, 24, 14, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 2, 5, 8, 14, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
+    { 0, 0, 18, 9, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 16, 1, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 0, 2, 24, 3, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },    { 0, 3, 12, 3, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
+    { 0, 4, 4, 1, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 3, 0 },     { 0, 5, 28, 1, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 2, 20, 0 },
+    { 0, 6, 30, 9, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 7, 20, 20, 0 },     { 0, 7, 28, 13, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 9, 20, 0 },
+    { 0, 8, 6, 9, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 10, 20, 20, 0 },     { 0, 9, 20, 13, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 0, 10, 4, 13, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 11, 0 },   { 0, 11, 12, 13, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
+    { 1, 0, 23, 21, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 1, 1, 15, 21, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 4, 5, 0, 0 },
+    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 17, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 1, 5, 7, 21, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },     { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 5570585 },
+    { 2, 4, 24, 14, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },   { 2, 5, 8, 14, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
     { 2, 7, 4, 16, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
 };
 GIMMICKDATA D0491_gim[2] = { { 1, 4, 14250, 23250, 3, 4, 0, 0 }, { 2, 7, 4500, 13593, 0, 0, 0, 2 } };
 DUNGEON_ATTRB D0501;
 ROOMDATA D0501_room[26] = {
-    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 18, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 7, 0 },
-    { 0, 4, 12, 20, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
-    { 0, 5, 8, 20, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 10, 6, 20, 4, 0 },
-    { 0, 6, 6, 24, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 0, 7, 24, 20, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 8, 0 },
-    { 0, 8, 28, 20, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 11, 9, 7, 20, 0 },
-    { 0, 9, 26, 24, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 0, 10, 6, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 13, 5, 20, 20, 0 },
-    { 0, 11, 26, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 12, 8, 20, 20, 0 },
-    { 0, 12, 28, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
-    { 0, 13, 8, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
-    { 1, 0, 17, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 1, 1, 21, 19, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 2, 20, 0 },
-    { 1, 2, 17, 21, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 1, 0 },
-    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 1, 5, 17, 13, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 8, 0 },
-    { 1, 6, 9, 19, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 2, 0 },
-    { 1, 8, 21, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 5, 20, 0 },
-    { 1, 9, 9, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 5, 0 },
-    { 2, 2, 16, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 4718657 },
-    { 2, 4, 8, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 5, 24, 22, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 18, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 7, 0 },
+    { 0, 4, 12, 20, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },   { 0, 5, 8, 20, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 10, 6, 20, 4, 0 },
+    { 0, 6, 6, 24, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },    { 0, 7, 24, 20, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 8, 0 },
+    { 0, 8, 28, 20, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 11, 9, 7, 20, 0 },    { 0, 9, 26, 24, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 0, 10, 6, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 13, 5, 20, 20, 0 },   { 0, 11, 26, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 12, 8, 20, 20, 0 },
+    { 0, 12, 28, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 11, 20, 20, 0 },  { 0, 13, 8, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 1, 0, 17, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 }, { 1, 1, 21, 19, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 2, 20, 0 },
+    { 1, 2, 17, 21, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 1, 0 },    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 5, 17, 13, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 8, 0 },    { 1, 6, 9, 19, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 2, 0 },
+    { 1, 8, 21, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 5, 20, 0 },    { 1, 9, 9, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 22, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 5, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 4718657 },
+    { 2, 4, 8, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 2, 5, 24, 22, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
 };
 GIMMICKDATA D0501_gim[2] = { { 0, 12, 22546, 7031, 0, 0, 0, 0 }, { 0, 12, 22546, 7875, 0, 0, 0, 0 } };
 DUNGEON_ATTRB D0511;
 ROOMDATA D0511_room[33] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 28, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 14, 20, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
-    { 0, 3, 10, 4, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 0, 4, 22, 22, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 5, 10, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 0, 6, 16, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 17, 20, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 5, 1, 4, 3, 0 },
-    { 1, 3, 21, 20, 2, 0, 2, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },
-    { 1, 4, 13, 20, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
-    { 1, 5, 17, 16, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 6, 21, 16, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 3, 20, 20, 0 },
-    { 1, 7, 13, 16, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 4, 20, 20, 0 },
-    { 1, 8, 17, 12, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 11, 20, 10, 9, 0 },
-    { 1, 9, 21, 12, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 6, 8, 20, 0 },
-    { 1, 10, 13, 12, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 8, 0 },
-    { 1, 11, 17, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 2, 0, 17, 33, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 15, 25, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 2, 0 },
-    { 2, 2, 23, 25, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 2, 3, 23, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
-    { 2, 4, 23, 9, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },
-    { 2, 5, 15, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 9, 20, 4, 0 },
-    { 2, 6, 7, 25, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
-    { 2, 7, 7, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
-    { 2, 8, 7, 9, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 2, 9, 17, 17, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 2, 10, 17, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 3, 0, 18, 31, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 23, 5, 1, 0, 0, 5, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 28, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 20, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },     { 0, 3, 10, 4, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 0, 4, 22, 22, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },   { 0, 5, 10, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 6, 16, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },  { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 1, 2, 17, 20, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 5, 1, 4, 3, 0 },
+    { 1, 3, 21, 20, 2, 0, 2, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },    { 1, 4, 13, 20, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
+    { 1, 5, 17, 16, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },   { 1, 6, 21, 16, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 3, 20, 20, 0 },
+    { 1, 7, 13, 16, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 4, 20, 20, 0 },   { 1, 8, 17, 12, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 11, 20, 10, 9, 0 },
+    { 1, 9, 21, 12, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 6, 8, 20, 0 },    { 1, 10, 13, 12, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 8, 0 },
+    { 1, 11, 17, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 }, { 2, 0, 17, 33, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 15, 25, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 2, 0 },    { 2, 2, 23, 25, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 2, 3, 23, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },    { 2, 4, 23, 9, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },
+    { 2, 5, 15, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 9, 20, 4, 0 },    { 2, 6, 7, 25, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 2, 7, 7, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },     { 2, 8, 7, 9, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 2, 9, 17, 17, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },   { 2, 10, 17, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 3, 0, 18, 31, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 3, 1, 16, 23, 5, 1, 0, 0, 5, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
     { 3, 2, 12, 7, 30, 2, 0, 1, 6, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
 };
 GIMMICKDATA D0511_gim[10] = {
-    { 3, 1, 15093, 22125, 2, 1, 0, 0 },
-    { 3, 1, 15421, 21046, 2, 0, 0, 0 },
-    { 3, 1, 15234, 20015, 2, 2, 0, 1 },
-    { 3, 1, 15515, 18796, 2, 3, 0, 3 },
-    { 3, 1, 14859, 18796, 2, 4, 0, 2 },
-    { 3, 1, 15093, 17671, 3, 6, 0, 0 },
-    { 0, 5, 8953, 18000, 3, 30, 0, 0 },
-    { 1, 5, 14203, 13593, 3, 31, 0, 0 },
-    { 2, 9, 14250, 14250, 3, 32, 0, 0 },
-    { 0, 4, 17953, 17906, 0, 0, 0, 3 },
+    { 3, 1, 15093, 22125, 2, 1, 0, 0 },  { 3, 1, 15421, 21046, 2, 0, 0, 0 }, { 3, 1, 15234, 20015, 2, 2, 0, 1 }, { 3, 1, 15515, 18796, 2, 3, 0, 3 },
+    { 3, 1, 14859, 18796, 2, 4, 0, 2 },  { 3, 1, 15093, 17671, 3, 6, 0, 0 }, { 0, 5, 8953, 18000, 3, 30, 0, 0 }, { 1, 5, 14203, 13593, 3, 31, 0, 0 },
+    { 2, 9, 14250, 14250, 3, 32, 0, 0 }, { 0, 4, 17953, 17906, 0, 0, 0, 3 },
 };
 DUNGEON_ATTRB D0521;
 ROOMDATA D0521_room[25] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
-    { 0, 2, 16, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 0, 3, 22, 20, 1, 2, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 0, 4, 10, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 8, 3, 0 },
-    { 1, 2, 17, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 3, 23, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 1, 4, 23, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
-    { 1, 5, 23, 8, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
-    { 1, 6, 15, 8, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 10, 5, 0 },
-    { 1, 7, 17, 16, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 1, 8, 7, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },
-    { 1, 9, 7, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 10, 8, 20, 20, 0 },
-    { 1, 10, 7, 8, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 6, 0 },
-    { 2, 0, 18, 19, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 2, 1, 8, 3, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 2, 16, 3, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 3, 8, 11, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 1, 7, 20, 4, 0 },
-    { 2, 4, 16, 11, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 5, 0 },
-    { 2, 5, 24, 11, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 6, 8, 4, 20, 0 },
-    { 2, 6, 24, 3, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 7, 10, 19, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 0, 2, 16, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 }, { 0, 3, 22, 20, 1, 2, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 4, 10, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },   { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 8, 3, 0 },     { 1, 2, 17, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 3, 23, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },    { 1, 4, 23, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
+    { 1, 5, 23, 8, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },     { 1, 6, 15, 8, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 10, 5, 0 },
+    { 1, 7, 17, 16, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 }, { 1, 8, 7, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },
+    { 1, 9, 7, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 10, 8, 20, 20, 0 },    { 1, 10, 7, 8, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 6, 0 },
+    { 2, 0, 18, 19, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 }, { 2, 1, 8, 3, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 2, 16, 3, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },    { 2, 3, 8, 11, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 1, 7, 20, 4, 0 },
+    { 2, 4, 16, 11, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 5, 0 },     { 2, 5, 24, 11, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 6, 8, 4, 20, 0 },
+    { 2, 6, 24, 3, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },    { 2, 7, 10, 19, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
     { 2, 8, 26, 19, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0521_gim[8] = {
-    { 2, 2, 15093, 5906, 2, 0, 0, 0 },
-    { 2, 2, 15375, 6328, 2, 1, 0, 0 },
-    { 2, 2, 14906, 6328, 2, 2, 0, 0 },
-    { 2, 2, 15093, 4687, 2, 3, 0, 1 },
-    { 2, 4, 15187, 8671, 3, 6, 0, 0 },
-    { 1, 2, 14203, 16453, 3, 32, 0, 0 },
-    { 0, 4, 8906, 21046, 3, 31, 0, 0 },
-    { 2, 8, 21000, 15796, 3, 30, 0, 0 },
+    { 2, 2, 15093, 5906, 2, 0, 0, 0 }, { 2, 2, 15375, 6328, 2, 1, 0, 0 },   { 2, 2, 14906, 6328, 2, 2, 0, 0 },  { 2, 2, 15093, 4687, 2, 3, 0, 1 },
+    { 2, 4, 15187, 8671, 3, 6, 0, 0 }, { 1, 2, 14203, 16453, 3, 32, 0, 0 }, { 0, 4, 8906, 21046, 3, 31, 0, 0 }, { 2, 8, 21000, 15796, 3, 30, 0, 0 },
 };
 DUNGEON_ATTRB D0531;
 ROOMDATA D0531_room[38] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 7, 0 },
-    { 0, 2, 14, 8, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 9, 20, 5, 8, 0 },
-    { 0, 3, 6, 24, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 0, 4, 22, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 7, 10, 6, 0 },
-    { 0, 5, 6, 8, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 0, 6, 30, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 0, 7, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 0, 8, 22, 8, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 4, 2, 20, 0 },
-    { 0, 9, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 10, 18, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 17, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 17, 16, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
-    { 1, 4, 21, 14, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 6, 10, 3, 20, 0 },
-    { 1, 5, 9, 14, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 8, 7, 20, 3, 0 },
-    { 1, 6, 21, 6, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 9, 20, 0 },
-    { 1, 7, 11, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 1, 8, 9, 6, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },
-    { 1, 9, 17, 8, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 6, 0 },
-    { 1, 10, 23, 22, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 2, 0, 17, 17, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 1, 15, 21, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 9, 20, 20, 0 },
-    { 2, 2, 23, 21, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 8, 20, 20, 0 },
-    { 2, 3, 7, 21, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 5, 10, 20, 20, 0 },
-    { 2, 4, 23, 13, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 2, 5, 7, 13, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 2, 6, 25, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 7, 9, 9, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 8, 23, 29, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 9, 20, 0 },
-    { 2, 9, 15, 29, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 10, 8, 0 },
-    { 2, 10, 7, 29, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 9, 0 },
-    { 3, 0, 11, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 3, 1, 17, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
-    { 3, 2, 11, 6, 19, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 3, 3, 11, 28, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 4, 0 },
-    { 3, 4, 15, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 3, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 7, 0 },
+    { 0, 2, 14, 8, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 9, 20, 5, 8, 0 },     { 0, 3, 6, 24, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 4, 22, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 7, 10, 6, 0 },    { 0, 5, 6, 8, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 6, 30, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },   { 0, 7, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 0, 8, 22, 8, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 4, 2, 20, 0 },     { 0, 9, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 10, 18, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },  { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 1, 2, 17, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 17, 16, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },    { 1, 4, 21, 14, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 6, 10, 3, 20, 0 },
+    { 1, 5, 9, 14, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 8, 7, 20, 3, 0 },     { 1, 6, 21, 6, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 9, 20, 0 },
+    { 1, 7, 11, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },   { 1, 8, 9, 6, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },
+    { 1, 9, 17, 8, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 6, 0 },    { 1, 10, 23, 22, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 2, 0, 17, 17, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 }, { 2, 1, 15, 21, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 9, 20, 20, 0 },
+    { 2, 2, 23, 21, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 8, 20, 20, 0 },    { 2, 3, 7, 21, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 5, 10, 20, 20, 0 },
+    { 2, 4, 23, 13, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },    { 2, 5, 7, 13, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 2, 6, 25, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },  { 2, 7, 9, 9, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 8, 23, 29, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 9, 20, 0 },    { 2, 9, 15, 29, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 10, 8, 0 },
+    { 2, 10, 7, 29, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 9, 0 },    { 3, 0, 11, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 3, 1, 17, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },    { 3, 2, 11, 6, 19, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 3, 11, 28, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 4, 0 },   { 3, 4, 15, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 3, 20, 0 },
 };
 GIMMICKDATA D0531_gim[7] = {
-    { 3, 2, 14296, 11109, 2, 0, 0, 0 },
-    { 3, 2, 14718, 11531, 2, 0, 0, 0 },
-    { 3, 2, 14109, 11484, 2, 0, 0, 0 },
-    { 0, 10, 14953, 15000, 3, 32, 0, 0 },
-    { 3, 1, 14250, 16968, 3, 6, 0, 0 },
-    { 1, 7, 9750, 18093, 3, 30, 0, 0 },
-    { 2, 7, 8250, 8250, 3, 31, 0, 0 },
+    { 3, 2, 14296, 11109, 2, 0, 0, 0 }, { 3, 2, 14718, 11531, 2, 0, 0, 0 }, { 3, 2, 14109, 11484, 2, 0, 0, 0 }, { 0, 10, 14953, 15000, 3, 32, 0, 0 },
+    { 3, 1, 14250, 16968, 3, 6, 0, 0 }, { 1, 7, 9750, 18093, 3, 30, 0, 0 }, { 2, 7, 8250, 8250, 3, 31, 0, 0 },
 };
 DUNGEON_ATTRB D0541;
 ROOMDATA D0541_room[28] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },
-    { 0, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 0, 3, 22, 16, 7, 1, 0, 0, 0, 7, 0, 0, 0, 0, 10, 2, 4, 20, 0 },
-    { 0, 4, 14, 16, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
-    { 0, 5, 6, 16, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 6, 9, 20, 4, 0 },
-    { 0, 6, 6, 8, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 7, 0 },
-    { 0, 7, 14, 8, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 6, 20, 0 },
-    { 0, 8, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 0, 9, 8, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 0, 10, 24, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 15, 16, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 3, 0 },
-    { 1, 3, 23, 16, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
-    { 1, 4, 33, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 1, 5, 23, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },
-    { 1, 6, 31, 8, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 7, 5, 20, 0 },
-    { 1, 7, 33, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 2, 0, 18, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 2, 1, 16, 11, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 6, 0 },
-    { 2, 2, 16, 3, 5, 1, 0, 0, 2, 6, 0, 0, 0, 0, 20, 1, 5, 20, 0 },
-    { 2, 3, 16, 19, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 1, 0, 8, 4, 0 },
-    { 2, 4, 24, 19, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 3, 20, 0 },
-    { 2, 5, 8, 3, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
-    { 2, 6, 24, 11, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 4, 1, 20, 0 },
-    { 2, 7, 8, 11, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 2, 8, 12, 21, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },
+    { 0, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },    { 0, 3, 22, 16, 7, 1, 0, 0, 0, 7, 0, 0, 0, 0, 10, 2, 4, 20, 0 },
+    { 0, 4, 14, 16, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 1, 5, 3, 0 },    { 0, 5, 6, 16, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 6, 9, 20, 4, 0 },
+    { 0, 6, 6, 8, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 7, 0 },     { 0, 7, 14, 8, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 6, 20, 0 },
+    { 0, 8, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },  { 0, 9, 8, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 0, 10, 24, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },  { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 1, 2, 15, 16, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 3, 0 },
+    { 1, 3, 23, 16, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },    { 1, 4, 33, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 1, 5, 23, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },    { 1, 6, 31, 8, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 7, 5, 20, 0 },
+    { 1, 7, 33, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },   { 2, 0, 18, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 6, 0 },    { 2, 2, 16, 3, 5, 1, 0, 0, 2, 6, 0, 0, 0, 0, 20, 1, 5, 20, 0 },
+    { 2, 3, 16, 19, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 1, 0, 8, 4, 0 },     { 2, 4, 24, 19, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 3, 20, 0 },
+    { 2, 5, 8, 3, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },     { 2, 6, 24, 11, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 4, 1, 20, 0 },
+    { 2, 7, 8, 11, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 1, 0 },    { 2, 8, 12, 21, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
 };
 GIMMICKDATA D0541_gim[13] = {
-    { 2, 2, 15281, 6140, 2, 4, 0, 0 },
-    { 2, 2, 15656, 6375, 2, 5, 0, 0 },
-    { 2, 2, 15000, 6328, 2, 6, 0, 0 },
-    { 2, 2, 15234, 4593, 2, 7, 0, 1 },
-    { 0, 0, 13546, 25171, 2, 3, 0, 1 },
-    { 0, 0, 13546, 25734, 2, 0, 0, 0 },
-    { 0, 0, 13875, 26062, 2, 1, 0, 0 },
-    { 0, 0, 13406, 26062, 2, 2, 0, 0 },
-    { 2, 2, 15328, 5390, 2, 8, 0, 1 },
-    { 0, 9, 7500, 19593, 3, 30, 0, 0 },
-    { 2, 1, 15093, 8671, 3, 6, 0, 0 },
-    { 1, 7, 26296, 13406, 3, 32, 0, 0 },
+    { 2, 2, 15281, 6140, 2, 4, 0, 0 },   { 2, 2, 15656, 6375, 2, 5, 0, 0 },  { 2, 2, 15000, 6328, 2, 6, 0, 0 },  { 2, 2, 15234, 4593, 2, 7, 0, 1 },
+    { 0, 0, 13546, 25171, 2, 3, 0, 1 },  { 0, 0, 13546, 25734, 2, 0, 0, 0 }, { 0, 0, 13875, 26062, 2, 1, 0, 0 }, { 0, 0, 13406, 26062, 2, 2, 0, 0 },
+    { 2, 2, 15328, 5390, 2, 8, 0, 1 },   { 0, 9, 7500, 19593, 3, 30, 0, 0 }, { 2, 1, 15093, 8671, 3, 6, 0, 0 },  { 1, 7, 26296, 13406, 3, 32, 0, 0 },
     { 2, 8, 10406, 17296, 3, 31, 0, 0 },
 };
 DUNGEON_ATTRB D0551;
 ROOMDATA D0551_room[42] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
-    { 0, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 0, 3, 6, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 0, 4, 24, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 5, 8, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 4, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 2, 0 },
-    { 1, 2, 23, 24, 4, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 1, 4, 0 },
-    { 1, 3, 25, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 2, 20, 20, 0 },
-    { 1, 4, 31, 26, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 13, 20, 2, 20, 0 },
-    { 1, 6, 7, 24, 4, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
-    { 1, 7, 9, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
-    { 1, 8, 7, 12, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 11, 25, 16, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 3, 12, 20, 0 },
-    { 1, 12, 17, 14, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 11, 0 },
-    { 1, 13, 31, 22, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 0, 19, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 17, 23, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 7, 0, 2, 3, 0 },
-    { 2, 2, 13, 25, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
-    { 2, 3, 25, 25, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
-    { 2, 4, 23, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 2, 5, 5, 23, 4, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 2, 6, 25, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 3, 20, 20, 0 },
-    { 2, 7, 19, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 8, 1, 20, 20, 0 },
-    { 2, 8, 19, 15, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 7, 9, 20, 0 },
-    { 2, 9, 15, 15, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 8, 0 },
-    { 2, 10, 7, 13, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 3, 0, 23, 24, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 3, 1, 19, 26, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 2, 20, 3, 0, 0 },
-    { 3, 2, 19, 22, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 3, 3, 11, 24, 1, 1, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 4, 0, 18, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 4, 1, 18, 23, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
-    { 4, 2, 16, 15, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 7, 1, 20, 20, 0 },
-    { 4, 3, 22, 23, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 4, 4, 14, 23, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 4, 7, 18, 11, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 9, 8, 0 },
-    { 4, 8, 22, 11, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 11, 0 },
-    { 4, 9, 14, 11, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 7, 0 },
-    { 4, 10, 6, 9, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 4, 11, 26, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 14, 24, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 0, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },     { 0, 3, 6, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 0, 4, 24, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },    { 0, 5, 8, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 1, 1, 15, 24, 4, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 2, 0 },
+    { 1, 2, 23, 24, 4, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 1, 4, 0 },     { 1, 3, 25, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 2, 20, 20, 0 },
+    { 1, 4, 31, 26, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 13, 20, 2, 20, 0 },    { 1, 6, 7, 24, 4, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 1, 7, 9, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },      { 1, 8, 7, 12, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 11, 25, 16, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 3, 12, 20, 0 },   { 1, 12, 17, 14, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 11, 0 },
+    { 1, 13, 31, 22, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 }, { 2, 0, 19, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 17, 23, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 7, 0, 2, 3, 0 },      { 2, 2, 13, 25, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 2, 3, 25, 25, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },     { 2, 4, 23, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 5, 5, 23, 4, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },     { 2, 6, 25, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 3, 20, 20, 0 },
+    { 2, 7, 19, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 8, 1, 20, 20, 0 },     { 2, 8, 19, 15, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 7, 9, 20, 0 },
+    { 2, 9, 15, 15, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 8, 0 },   { 2, 10, 7, 13, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 3, 0, 23, 24, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },  { 3, 1, 19, 26, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 2, 20, 3, 0, 0 },
+    { 3, 2, 19, 22, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },  { 3, 3, 11, 24, 1, 1, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 4, 0, 18, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 4, 1, 18, 23, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 4, 2, 16, 15, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 7, 1, 20, 20, 0 },     { 4, 3, 22, 23, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 4, 4, 14, 23, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 4, 7, 18, 11, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 9, 8, 0 },
+    { 4, 8, 22, 11, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 11, 0 },   { 4, 9, 14, 11, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 7, 0 },
+    { 4, 10, 6, 9, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },     { 4, 11, 26, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
 };
 GIMMICKDATA D0551_gim[8] = {
-    { 4, 2, 15093, 15187, 2, 0, 0, 0 },
-    { 4, 2, 15468, 15515, 2, 1, 0, 0 },
-    { 4, 2, 14859, 15468, 2, 2, 0, 0 },
-    { 4, 2, 15187, 13171, 2, 3, 0, 1 },
-    { 4, 2, 13687, 13968, 2, 4, 0, 0 },
-    { 0, 4, 19453, 16500, 0, 0, 0, 1 },
-    { 4, 1, 15000, 17671, 3, 6, 0, 0 },
-    { 4, 2, 15093, 16171, 2, 5, 0, 0 },
+    { 4, 2, 15093, 15187, 2, 0, 0, 0 }, { 4, 2, 15468, 15515, 2, 1, 0, 0 }, { 4, 2, 14859, 15468, 2, 2, 0, 0 }, { 4, 2, 15187, 13171, 2, 3, 0, 1 },
+    { 4, 2, 13687, 13968, 2, 4, 0, 0 }, { 0, 4, 19453, 16500, 0, 0, 0, 1 }, { 4, 1, 15000, 17671, 3, 6, 0, 0 }, { 4, 2, 15093, 16171, 2, 5, 0, 0 },
 };
 DUNGEON_ATTRB D0561;
 ROOMDATA D0561_room[29] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 14, 16, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 5, 0 },
-    { 0, 3, 14, 8, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 4, 0 },
-    { 0, 4, 22, 8, 4, 1, 0, 0, 0, 7, 0, 0, 0, 0, 8, 5, 3, 20, 0 },
-    { 0, 5, 22, 16, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
-    { 0, 6, 6, 16, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
-    { 0, 7, 6, 8, 4, 1, 0, 0, 0, 11, 0, 0, 0, 0, 9, 6, 20, 3, 0 },
-    { 0, 8, 24, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 0, 9, 8, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 15, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 7, 3, 0 },
-    { 1, 3, 23, 16, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
-    { 1, 4, 25, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 5, 15, 8, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
-    { 1, 6, 9, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 7, 7, 16, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },
-    { 1, 8, 15, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 0, 14, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
-    { 2, 1, 16, 11, 4, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },
-    { 2, 2, 16, 3, 5, 1, 0, 0, 1, 6, 0, 0, 0, 0, 20, 1, 6, 20, 0 },
-    { 2, 3, 18, 19, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 9, 4, 0 },
-    { 2, 4, 22, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 2, 6, 8, 3, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
-    { 2, 7, 8, 11, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 2, 9, 14, 19, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 3, 0 },
-    { 2, 10, 12, 23, 4, 1, 0, 0, 0, 7, 0, 0, 0, 0, 9, 0, 13, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 16, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 5, 0 },    { 0, 3, 14, 8, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 4, 0 },
+    { 0, 4, 22, 8, 4, 1, 0, 0, 0, 7, 0, 0, 0, 0, 8, 5, 3, 20, 0 },      { 0, 5, 22, 16, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
+    { 0, 6, 6, 16, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },     { 0, 7, 6, 8, 4, 1, 0, 0, 0, 11, 0, 0, 0, 0, 9, 6, 20, 3, 0 },
+    { 0, 8, 24, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },    { 0, 9, 8, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 24, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 7, 3, 0 },     { 1, 3, 23, 16, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
+    { 1, 4, 25, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 }, { 1, 5, 15, 8, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
+    { 1, 6, 9, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },    { 1, 7, 7, 16, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },
+    { 1, 8, 15, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },    { 2, 0, 14, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 4, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },    { 2, 2, 16, 3, 5, 1, 0, 0, 1, 6, 0, 0, 0, 0, 20, 1, 6, 20, 0 },
+    { 2, 3, 18, 19, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 9, 4, 0 },    { 2, 4, 22, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 6, 8, 3, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },     { 2, 7, 8, 11, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 9, 14, 19, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 3, 0 },  { 2, 10, 12, 23, 4, 1, 0, 0, 0, 7, 0, 0, 0, 0, 9, 0, 13, 20, 0 },
     { 2, 13, 4, 23, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
 };
 GIMMICKDATA D0561_gim[5] = {
-    { 2, 2, 15140, 5156, 2, 0, 0, 1 },
-    { 0, 8, 19453, 4500, 3, 32, 0, 0 },
-    { 2, 1, 15046, 8625, 3, 6, 0, 0 },
-    { 1, 6, 8296, 10453, 3, 31, 0, 0 },
-    { 2, 4, 17953, 15750, 3, 30, 0, 0 },
+    { 2, 2, 15140, 5156, 2, 0, 0, 1 },  { 0, 8, 19453, 4500, 3, 32, 0, 0 },  { 2, 1, 15046, 8625, 3, 6, 0, 0 },
+    { 1, 6, 8296, 10453, 3, 31, 0, 0 }, { 2, 4, 17953, 15750, 3, 30, 0, 0 },
 };
 DUNGEON_ATTRB D0571;
 ROOMDATA D0571_room[28] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
-    { 0, 2, 14, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 0, 3, 14, 8, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 22, 24, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },
-    { 0, 5, 6, 24, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 1, 0 },
-    { 0, 6, 30, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 0, 7, 2, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 1, 0, 3, 18, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 1, 15, 24, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
-    { 1, 2, 15, 16, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 5, 0 },
-    { 1, 3, 15, 8, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 7, 16, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
-    { 1, 5, 23, 16, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 7, 0 },
-    { 1, 6, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 7, 31, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 2, 0, 17, 4, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 1, 15, 24, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 7, 6, 0 },
-    { 2, 2, 15, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 2, 3, 15, 8, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 0, 2, 4, 5, 0 },
-    { 2, 4, 7, 8, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 2, 5, 23, 8, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 2, 6, 23, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 7, 11, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 0, 12, 27, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 3, 1, 18, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },
-    { 3, 2, 12, 5, 31, 2, 0, 1, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 3, 3, 16, 25, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 0, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 14, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 0, 3, 14, 8, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 22, 24, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },   { 0, 5, 6, 24, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 1, 0 },
+    { 0, 6, 30, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 }, { 0, 7, 2, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 0, 3, 18, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 4, 0 },  { 1, 1, 15, 24, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
+    { 1, 2, 15, 16, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 5, 0 },     { 1, 3, 15, 8, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 7, 16, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },    { 1, 5, 23, 16, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 7, 0 },
+    { 1, 6, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 7, 31, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 2, 0, 17, 4, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 3, 20, 20, 0 },  { 2, 1, 15, 24, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 7, 6, 0 },
+    { 2, 2, 15, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 2, 3, 15, 8, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 0, 2, 4, 5, 0 },
+    { 2, 4, 7, 8, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },     { 2, 5, 23, 8, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 6, 23, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 2, 7, 11, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 0, 12, 27, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 }, { 3, 1, 18, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },
+    { 3, 2, 12, 5, 31, 2, 0, 1, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },   { 3, 3, 16, 25, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 0, 20, 0 },
 };
 GIMMICKDATA D0571_gim[4] = {
     { 3, 1, 15000, 16218, 3, 6, 0, 0 },
@@ -3784,133 +2095,73 @@ GIMMICKDATA D0571_gim[4] = {
 };
 DUNGEON_ATTRB D0591;
 ROOMDATA D0591_room[26] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 0, 20, 2, 0 },
-    { 0, 2, 22, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },
-    { 0, 3, 26, 26, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
-    { 0, 4, 24, 18, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 0, 5, 20, 6, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 11, 20, 0 },
-    { 0, 6, 18, 14, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
-    { 0, 7, 10, 12, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 9, 20, 6, 0 },
-    { 0, 8, 16, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 9, 20, 0 },
-    { 0, 9, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 8, 0 },
-    { 0, 10, 12, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 11, 0 },
-    { 0, 11, 16, 8, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 5, 0 },
-    { 1, 0, 11, 26, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 9, 0, 3, 0 },
-    { 1, 2, 17, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 3, 23, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 9, 17, 32, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 0, 18, 23, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 2, 3, 20, 11, 0 },
-    { 2, 2, 16, 3, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 3, 18, 19, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 1, 0, 5, 20, 0 },
-    { 2, 5, 14, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },
-    { 2, 6, 6, 17, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 2, 9, 26, 17, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
-    { 2, 10, 28, 13, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 11, 20, 0 },
-    { 2, 11, 24, 13, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 10, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 0, 20, 2, 0 },
+    { 0, 2, 22, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },   { 0, 3, 26, 26, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
+    { 0, 4, 24, 18, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },   { 0, 5, 20, 6, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 11, 20, 0 },
+    { 0, 6, 18, 14, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 7, 20, 0 }, { 0, 7, 10, 12, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 9, 20, 6, 0 },
+    { 0, 8, 16, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 9, 20, 0 },    { 0, 9, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 8, 0 },
+    { 0, 10, 12, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 11, 0 },  { 0, 11, 16, 8, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 5, 0 },
+    { 1, 0, 11, 26, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 }, { 1, 1, 15, 24, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 9, 0, 3, 0 },
+    { 1, 2, 17, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 }, { 1, 3, 23, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 9, 17, 32, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 2, 0, 18, 23, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 2, 3, 20, 11, 0 },   { 2, 2, 16, 3, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 18, 19, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 1, 0, 5, 20, 0 },     { 2, 5, 14, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },
+    { 2, 6, 6, 17, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },    { 2, 9, 26, 17, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
+    { 2, 10, 28, 13, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 11, 20, 0 },  { 2, 11, 24, 13, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 10, 0 },
 };
 GIMMICKDATA D0591_gim[6] = {
-    { 2, 2, 15046, 6187, 2, 0, 0, 0 },
-    { 2, 2, 15375, 6328, 2, 1, 0, 0 },
-    { 2, 2, 14765, 6375, 2, 2, 0, 0 },
-    { 2, 2, 15140, 4031, 2, 3, 0, 1 },
-    { 2, 2, 15234, 4453, 2, 4, 0, 0 },
-    { 2, 2, 14906, 4453, 2, 5, 0, 0 },
+    { 2, 2, 15046, 6187, 2, 0, 0, 0 }, { 2, 2, 15375, 6328, 2, 1, 0, 0 }, { 2, 2, 14765, 6375, 2, 2, 0, 0 },
+    { 2, 2, 15140, 4031, 2, 3, 0, 1 }, { 2, 2, 15234, 4453, 2, 4, 0, 0 }, { 2, 2, 14906, 4453, 2, 5, 0, 0 },
 };
 DUNGEON_ATTRB D0601;
 ROOMDATA D0601_room[21] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 14, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
-    { 0, 3, 14, 8, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 7, 6, 0 },
-    { 0, 4, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 5, 10, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 0, 6, 22, 10, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 0, 7, 10, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 1, 0, 12, 15, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 1, 18, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
-    { 1, 2, 16, 13, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 1, 0, 3, 0 },
-    { 1, 3, 24, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 1, 4, 18, 9, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 2, 20, 20, 0 },
-    { 1, 5, 16, 1, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 1, 6, 16, 25, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 0, 16, 27, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 2, 3, 20, 5, 0 },
-    { 2, 2, 16, 3, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 3, 16, 19, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 1, 0, 4, 20, 0 },
-    { 2, 4, 8, 19, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },     { 0, 3, 14, 8, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 7, 6, 0 },
+    { 0, 4, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },   { 0, 5, 10, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 6, 22, 10, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 }, { 0, 7, 10, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 1, 0, 12, 15, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 2, 0 }, { 1, 1, 18, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
+    { 1, 2, 16, 13, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 1, 0, 3, 0 },     { 1, 3, 24, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 4, 18, 9, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 2, 20, 20, 0 },     { 1, 5, 16, 1, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 6, 16, 25, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 2, 0, 16, 27, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 2, 3, 20, 5, 0 },    { 2, 2, 16, 3, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 16, 19, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 1, 0, 4, 20, 0 },     { 2, 4, 8, 19, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
     { 2, 5, 24, 11, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
 };
 GIMMICKDATA D0601_gim[9] = {
-    { 2, 2, 15000, 6093, 2, 0, 0, 0 },
-    { 2, 2, 15562, 6234, 2, 1, 0, 0 },
-    { 2, 2, 14671, 6234, 2, 2, 0, 0 },
-    { 2, 2, 15093, 4687, 2, 3, 0, 1 },
-    { 2, 2, 15234, 7734, 2, 7, 0, 0 },
-    { 2, 2, 14859, 7734, 2, 8, 0, 0 },
-    { 2, 2, 15421, 6656, 2, 4, 0, 3 },
-    { 2, 2, 15093, 6703, 2, 5, 0, 2 },
-    { 2, 2, 14531, 6703, 2, 6, 0, 2 },
+    { 2, 2, 15000, 6093, 2, 0, 0, 0 }, { 2, 2, 15562, 6234, 2, 1, 0, 0 }, { 2, 2, 14671, 6234, 2, 2, 0, 0 },
+    { 2, 2, 15093, 4687, 2, 3, 0, 1 }, { 2, 2, 15234, 7734, 2, 7, 0, 0 }, { 2, 2, 14859, 7734, 2, 8, 0, 0 },
+    { 2, 2, 15421, 6656, 2, 4, 0, 3 }, { 2, 2, 15093, 6703, 2, 5, 0, 2 }, { 2, 2, 14531, 6703, 2, 6, 0, 2 },
 };
 DUNGEON_ATTRB D0611;
 ROOMDATA D0611_room[24] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 16, 20, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
-    { 0, 3, 20, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
-    { 0, 4, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },
-    { 0, 5, 18, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 0, 6, 10, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 4, 20, 20, 0 },
-    { 0, 7, 20, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 0, 8, 12, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 17, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 15, 12, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 6, 2, 5, 4, 0 },
-    { 1, 4, 23, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 7, 0 },
-    { 1, 5, 11, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 3, 0 },
-    { 1, 6, 17, 8, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 3, 20, 20, 0 },
-    { 1, 7, 27, 12, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 1, 8, 3, 12, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 1, 9, 15, 0, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 2, 0, 24, 11, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 4, 0, 0 },
-    { 2, 2, 16, 3, 0, 1, 0, 0, 4, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 3, 18, 19, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 4, 8, 11, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 16, 20, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },    { 0, 3, 20, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
+    { 0, 4, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },    { 0, 5, 18, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 0, 6, 10, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 4, 20, 20, 0 },    { 0, 7, 20, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 8, 12, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 1, 2, 17, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 12, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 6, 2, 5, 4, 0 },     { 1, 4, 23, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 7, 0 },
+    { 1, 5, 11, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 3, 0 },   { 1, 6, 17, 8, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 3, 20, 20, 0 },
+    { 1, 7, 27, 12, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },   { 1, 8, 3, 12, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 9, 15, 0, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },    { 2, 0, 24, 11, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 4, 0, 0 },     { 2, 2, 16, 3, 0, 1, 0, 0, 4, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 18, 19, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 2, 4, 8, 11, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
 };
 GIMMICKDATA D0611_gim[8] = {
-    { 0, 1, 13546, 18984, 2, 0, 0, 1 },
-    { 1, 1, 14203, 19078, 2, 1, 0, 1 },
-    { 2, 2, 14953, 5859, 2, 9, 0, 0 },
-    { 2, 2, 15421, 5953, 2, 10, 0, 0 },
-    { 2, 2, 14671, 5953, 2, 11, 0, 0 },
-    { 2, 2, 14953, 5296, 2, 8, 0, 1 },
-    { 0, 8, 10453, 7500, 0, 0, 0, 1 },
-    { 2, 3, 15046, 15750, 0, 0, 0, 0 },
+    { 0, 1, 13546, 18984, 2, 0, 0, 1 }, { 1, 1, 14203, 19078, 2, 1, 0, 1 }, { 2, 2, 14953, 5859, 2, 9, 0, 0 }, { 2, 2, 15421, 5953, 2, 10, 0, 0 },
+    { 2, 2, 14671, 5953, 2, 11, 0, 0 }, { 2, 2, 14953, 5296, 2, 8, 0, 1 },  { 0, 8, 10453, 7500, 0, 0, 0, 1 }, { 2, 3, 15046, 15750, 0, 0, 0, 0 },
 };
 DUNGEON_ATTRB D0621;
 ROOMDATA D0621_room[19] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 10, 16, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 3, 0 },
-    { 0, 2, 16, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 0, 3, 26, 20, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 0, 6, 2, 20, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 0, 7, 24, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 0, 4, 0 },
-    { 1, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 15, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 5, 0 },
-    { 1, 4, 23, 24, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 5, 23, 8, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 1, 6, 7, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 2, 0, 6, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 2, 1, 26, 17, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
-    { 2, 2, 16, 3, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 3, 14, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 4, 0 },
-    { 2, 4, 18, 19, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 3, 8, 0 },
-    { 2, 5, 16, 11, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 10, 16, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 3, 0 },
+    { 0, 2, 16, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },   { 0, 3, 26, 20, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 6, 2, 20, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 1, 0, 7, 24, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 0, 4, 0 },    { 1, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 5, 0 },     { 1, 4, 23, 24, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 5, 23, 8, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },  { 1, 6, 7, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 0, 6, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },  { 2, 1, 26, 17, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 2, 2, 16, 3, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },    { 2, 3, 14, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 4, 0 },
+    { 2, 4, 18, 19, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 3, 8, 0 },    { 2, 5, 16, 11, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
     { 2, 8, 22, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
 };
 GIMMICKDATA D0621_gim[4] = {
@@ -3921,24 +2172,15 @@ GIMMICKDATA D0621_gim[4] = {
 };
 DUNGEON_ATTRB D0631;
 ROOMDATA D0631_room[19] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
-    { 0, 2, 24, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 0, 3, 14, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 6, 0 },
-    { 0, 4, 8, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 0, 5, 6, 16, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 3, 0 },
-    { 0, 6, 22, 16, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 3, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 15, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
-    { 1, 3, 23, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
-    { 1, 4, 19, 0, 0, 2, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 7, 0 },
-    { 1, 5, 7, 16, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 7, 35, 6, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 2, 0, 12, 21, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },
-    { 2, 2, 16, 3, 14, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 5570572 },
-    { 2, 3, 16, 19, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 0, 4, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 0, 1, 14, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 0, 2, 24, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },     { 0, 3, 14, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 6, 0 },
+    { 0, 4, 8, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },        { 0, 5, 6, 16, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 3, 0 },
+    { 0, 6, 22, 16, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 3, 20, 0 },        { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },        { 1, 2, 15, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
+    { 1, 3, 23, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },        { 1, 4, 19, 0, 0, 2, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 7, 0 },
+    { 1, 5, 7, 16, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },        { 1, 7, 35, 6, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 2, 0, 12, 21, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },     { 2, 1, 16, 11, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },
+    { 2, 2, 16, 3, 14, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 5570572 }, { 2, 3, 16, 19, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 0, 4, 0 },
     { 2, 4, 24, 21, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
 };
 GIMMICKDATA D0631_gim[4] = {
@@ -3949,153 +2191,83 @@ GIMMICKDATA D0631_gim[4] = {
 };
 DUNGEON_ATTRB D0641;
 ROOMDATA D0641_room[27] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 28, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 5, 0 },
-    { 0, 2, 16, 24, 0, 0, 0, 0, 2, 15, 10, 0, 10, 1, 7, 1, 4, 3, 0 },
-    { 0, 3, 20, 24, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },
-    { 0, 4, 12, 24, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },
-    { 0, 5, 20, 28, 0, 0, 0, 0, 0, 5, 10, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 0, 6, 12, 28, 0, 0, 0, 0, 0, 9, 10, 0, 0, 0, 4, 20, 20, 1, 0 },
-    { 0, 7, 16, 20, 0, 0, 0, 0, 3, 15, 0, 0, 10, 10, 10, 2, 9, 8, 0 },
-    { 0, 8, 20, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
-    { 0, 9, 12, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
-    { 0, 10, 14, 12, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },
-    { 0, 11, 16, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
-    { 1, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 18, 18, 0, 0, 0, 0, 4, 15, 9, 0, 2, 9, 5, 1, 3, 4, 0 },
-    { 1, 3, 14, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 4, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 1, 5, 18, 14, 0, 0, 0, 0, 5, 15, 9, 0, 3, 9, 8, 2, 7, 6, 0 },
-    { 1, 6, 22, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 1, 7, 14, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 1, 8, 18, 10, 0, 0, 0, 0, 6, 15, 0, 0, 9, 9, 11, 5, 9, 10, 0 },
-    { 1, 9, 14, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
-    { 1, 10, 22, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
-    { 1, 11, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 2, 0, 18, 19, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 11, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 0, 1, 16, 28, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 5, 0 },
+    { 0, 2, 16, 24, 0, 0, 0, 0, 2, 15, 10, 0, 10, 1, 7, 1, 4, 3, 0 },       { 0, 3, 20, 24, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },
+    { 0, 4, 12, 24, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },       { 0, 5, 20, 28, 0, 0, 0, 0, 0, 5, 10, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 0, 6, 12, 28, 0, 0, 0, 0, 0, 9, 10, 0, 0, 0, 4, 20, 20, 1, 0 },       { 0, 7, 16, 20, 0, 0, 0, 0, 3, 15, 0, 0, 10, 10, 10, 2, 9, 8, 0 },
+    { 0, 8, 20, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },       { 0, 9, 12, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 0, 10, 14, 12, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },      { 0, 11, 16, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 1, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 1, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 18, 18, 0, 0, 0, 0, 4, 15, 9, 0, 2, 9, 5, 1, 3, 4, 0 },         { 1, 3, 14, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 4, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },       { 1, 5, 18, 14, 0, 0, 0, 0, 5, 15, 9, 0, 3, 9, 8, 2, 7, 6, 0 },
+    { 1, 6, 22, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },       { 1, 7, 14, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 8, 18, 10, 0, 0, 0, 0, 6, 15, 0, 0, 9, 9, 11, 5, 9, 10, 0 },       { 1, 9, 14, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
+    { 1, 10, 22, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },      { 1, 11, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 2, 0, 18, 19, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 2, 1, 16, 11, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
     { 2, 2, 16, 3, 14, 1, 0, 0, 7, 2, 0, 0, 0, 0, 20, 1, 20, 20, 4522267 },
 };
 GIMMICKDATA D0641_gim[14] = {
-    { 0, 2, 13546, 19546, 2, 0, 0, 1 },
-    { 0, 7, 13546, 16500, 2, 1, 0, 1 },
-    { 0, 0, 13546, 25500, 2, 8, 0, 1 },
-    { 0, 7, 13593, 17343, 3, 7, 0, 0 },
-    { 0, 1, 13546, 23109, 3, 16, 0, 0 },
-    { 1, 2, 14953, 15093, 2, 2, 0, 1 },
-    { 1, 5, 14953, 12000, 2, 3, 0, 1 },
-    { 1, 8, 14953, 9000, 2, 4, 0, 1 },
-    { 1, 5, 15000, 12750, 3, 8, 0, 0 },
-    { 1, 8, 14906, 9750, 3, 9, 0, 0 },
-    { 1, 1, 15093, 21609, 3, 15, 0, 0 },
-    { 2, 2, 15093, 7312, 2, 6, 0, 0 },
-    { 2, 2, 14765, 7500, 2, 7, 0, 0 },
-    { 2, 2, 15000, 6890, 2, 5, 0, 1 },
+    { 0, 2, 13546, 19546, 2, 0, 0, 1 },  { 0, 7, 13546, 16500, 2, 1, 0, 1 }, { 0, 0, 13546, 25500, 2, 8, 0, 1 },  { 0, 7, 13593, 17343, 3, 7, 0, 0 },
+    { 0, 1, 13546, 23109, 3, 16, 0, 0 }, { 1, 2, 14953, 15093, 2, 2, 0, 1 }, { 1, 5, 14953, 12000, 2, 3, 0, 1 },  { 1, 8, 14953, 9000, 2, 4, 0, 1 },
+    { 1, 5, 15000, 12750, 3, 8, 0, 0 },  { 1, 8, 14906, 9750, 3, 9, 0, 0 },  { 1, 1, 15093, 21609, 3, 15, 0, 0 }, { 2, 2, 15093, 7312, 2, 6, 0, 0 },
+    { 2, 2, 14765, 7500, 2, 7, 0, 0 },   { 2, 2, 15000, 6890, 2, 5, 0, 1 },
 };
 DUNGEON_ATTRB D0651;
 ROOMDATA D0651_room[22] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 11, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
-    { 0, 3, 22, 24, 11, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
-    { 0, 4, 6, 24, 11, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
-    { 0, 5, 30, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 0, 6, 2, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 0, 11, 26, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 0, 2, 0 },
-    { 1, 2, 23, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 3, 15, 16, 6, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 1, 4, 15, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 6, 5, 0 },
-    { 1, 5, 23, 10, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 7, 0 },
-    { 1, 6, 11, 10, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 4, 0 },
-    { 1, 7, 27, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 5, 20, 0 },
-    { 1, 8, 3, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 6, 0 },
-    { 1, 9, 27, 16, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 1, 10, 3, 16, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 2, 0, 16, 19, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
-    { 2, 2, 16, 3, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 1, 20, 20, 4522268 },
-    { 2, 3, 24, 13, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 4, 12, 13, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 11, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
+    { 0, 3, 22, 24, 11, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },  { 0, 4, 6, 24, 11, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+    { 0, 5, 30, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 }, { 0, 6, 2, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 0, 11, 26, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 }, { 1, 1, 15, 24, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 0, 2, 0 },
+    { 1, 2, 23, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 1, 3, 15, 16, 6, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 1, 4, 15, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 6, 5, 0 },     { 1, 5, 23, 10, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 7, 0 },
+    { 1, 6, 11, 10, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 4, 0 },   { 1, 7, 27, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 5, 20, 0 },
+    { 1, 8, 3, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 6, 0 },    { 1, 9, 27, 16, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 1, 10, 3, 16, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },   { 2, 0, 16, 19, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },     { 2, 2, 16, 3, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 1, 20, 20, 4522268 },
+    { 2, 3, 24, 13, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 2, 4, 12, 13, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
 };
 GIMMICKDATA D0651_gim[6] = {
-    { 2, 2, 14953, 6843, 2, 0, 0, 1 },
-    { 2, 2, 15187, 7218, 2, 1, 0, 0 },
-    { 2, 2, 14765, 7312, 2, 2, 0, 0 },
-    { 0, 6, 2953, 21000, 0, 0, 0, 2 },
-    { 2, 4, 10406, 11250, 0, 0, 0, 2 },
-    { 2, 3, 19500, 11296, 0, 0, 0, 3 },
+    { 2, 2, 14953, 6843, 2, 0, 0, 1 }, { 2, 2, 15187, 7218, 2, 1, 0, 0 },  { 2, 2, 14765, 7312, 2, 2, 0, 0 },
+    { 0, 6, 2953, 21000, 0, 0, 0, 2 }, { 2, 4, 10406, 11250, 0, 0, 0, 2 }, { 2, 3, 19500, 11296, 0, 0, 0, 3 },
 };
 DUNGEON_ATTRB D0661;
 ROOMDATA D0661_room[40] = {
-    { 0, 0, 17, 29, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 15, 21, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 17, 17, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 6, 1, 20, 9, 0 },
-    { 0, 3, 25, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 0, 4, 7, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 12, 10, 20, 6, 0 },
-    { 0, 5, 23, 9, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 11, 6, 20, 0 },
-    { 0, 6, 15, 9, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 5, 0 },
-    { 0, 8, 13, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 2, 0 },
-    { 0, 9, 21, 17, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 11, 0 },
-    { 0, 10, 9, 17, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 8, 0 },
-    { 0, 11, 25, 17, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 9, 20, 0 },
-    { 0, 12, 9, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 1, 0, 19, 21, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 1, 1, 19, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 2, 17, 9, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 1, 5, 4, 3, 0 },
-    { 1, 3, 25, 9, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 1, 4, 9, 9, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 5, 19, 17, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 11, 15, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
-    { 2, 2, 27, 19, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 2, 3, 3, 19, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
-    { 2, 4, 5, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 2, 5, 29, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 2, 6, 27, 7, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 8, 20, 0 },
-    { 2, 7, 3, 7, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 9, 0 },
-    { 2, 8, 19, 7, 13, 1, 0, 0, 2, 40, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
-    { 2, 9, 11, 7, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
-    { 3, 0, 24, 28, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 3, 1, 16, 28, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 2, 0, 0 },
-    { 3, 2, 8, 28, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 3, 12, 12, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 3, 4, 18, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 4, 0, 19, 20, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 4, 1, 17, 12, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },
-    { 4, 2, 17, 4, 0, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 4, 3, 13, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
-    { 4, 4, 25, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },
-    { 4, 5, 5, 12, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 4, 6, 29, 12, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 0, 17, 29, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 15, 21, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 17, 17, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 6, 1, 20, 9, 0 },    { 0, 3, 25, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 4, 7, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 12, 10, 20, 6, 0 },    { 0, 5, 23, 9, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 11, 6, 20, 0 },
+    { 0, 6, 15, 9, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 5, 0 },     { 0, 8, 13, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 2, 0 },
+    { 0, 9, 21, 17, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 11, 0 },  { 0, 10, 9, 17, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 8, 0 },
+    { 0, 11, 25, 17, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 9, 20, 0 },   { 0, 12, 9, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 0, 19, 21, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 5, 20, 20, 20, 0 }, { 1, 1, 19, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 2, 17, 9, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 1, 5, 4, 3, 0 },      { 1, 3, 25, 9, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 4, 9, 9, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },     { 1, 5, 19, 17, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 11, 15, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 2, 2, 27, 19, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 2, 3, 3, 19, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 2, 4, 5, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },     { 2, 5, 29, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 2, 6, 27, 7, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 8, 20, 0 },     { 2, 7, 3, 7, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 9, 0 },
+    { 2, 8, 19, 7, 13, 1, 0, 0, 2, 40, 0, 0, 0, 0, 20, 20, 20, 6, 0 },  { 2, 9, 11, 7, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 3, 0, 24, 28, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 3, 1, 16, 28, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 2, 0, 0 },
+    { 3, 2, 8, 28, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 3, 3, 12, 12, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 3, 4, 18, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },  { 4, 0, 19, 20, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 17, 12, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },     { 4, 2, 17, 4, 0, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 4, 3, 13, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },   { 4, 4, 25, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },
+    { 4, 5, 5, 12, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },    { 4, 6, 29, 12, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
 };
 GIMMICKDATA D0661_gim[3] = { { 0, 0, 14250, 22640, 2, 0, 0, 1 }, { 2, 8, 15281, 8250, 2, 1, 0, 2 }, { 4, 2, 15796, 5625, 2, 2, 0, 1 } };
 DUNGEON_ATTRB D0671;
 ROOMDATA D0671_room[25] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 14, 16, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
-    { 0, 3, 6, 16, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 5, 4, 20, 2, 0 },
-    { 0, 4, 8, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 0, 5, 8, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 15, 16, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 3, 0 },
-    { 1, 3, 23, 16, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 4, 5, 2, 20, 0 },
-    { 1, 4, 25, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 5, 25, 24, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 2, 0, 17, 4, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 1, 13, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 2, 11, 20, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 1, 20, 9, 6, 0 },
-    { 2, 3, 15, 8, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 0, 20, 5, 4, 0 },
-    { 2, 4, 23, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 3, 20, 0 },
-    { 2, 5, 11, 10, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 3, 0 },
-    { 2, 6, 19, 16, 1, 2, 1, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
-    { 2, 7, 3, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 5, 0 },
-    { 2, 8, 5, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 7, 9, 20, 20, 0 },
-    { 2, 9, 3, 20, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
-    { 3, 0, 18, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 21, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 16, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },    { 0, 3, 6, 16, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 5, 4, 20, 2, 0 },
+    { 0, 4, 8, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },    { 0, 5, 8, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 16, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 3, 0 },   { 1, 3, 23, 16, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 4, 5, 2, 20, 0 },
+    { 1, 4, 25, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },   { 1, 5, 25, 24, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 0, 17, 4, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 3, 20, 20, 0 },  { 2, 1, 13, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 2, 11, 20, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 1, 20, 9, 6, 0 },    { 2, 3, 15, 8, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 0, 20, 5, 4, 0 },
+    { 2, 4, 23, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 3, 20, 0 },     { 2, 5, 11, 10, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 3, 0 },
+    { 2, 6, 19, 16, 1, 2, 1, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },    { 2, 7, 3, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 5, 0 },
+    { 2, 8, 5, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 7, 9, 20, 20, 0 },     { 2, 9, 3, 20, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
+    { 3, 0, 18, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 3, 1, 16, 21, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
     { 3, 2, 12, 5, 35, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
 };
 GIMMICKDATA D0671_gim[4] = {
@@ -4106,624 +2278,337 @@ GIMMICKDATA D0671_gim[4] = {
 };
 DUNGEON_ATTRB D0681;
 ROOMDATA D0681_room[42] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 0, 4, 20, 0 },
-    { 0, 2, 8, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 10, 5, 7, 6, 0 },
-    { 0, 3, 16, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 1, 20, 20, 0 },
-    { 0, 4, 10, 26, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 0, 5, 10, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
-    { 0, 6, 16, 16, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 2, 20, 0 },
-    { 0, 7, 4, 16, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
-    { 0, 8, 4, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 7, 20, 20, 0 },
-    { 0, 9, 2, 4, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 12, 8, 20, 11, 0 },
-    { 0, 10, 10, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 2, 20, 20, 0 },
-    { 0, 11, 10, 6, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 9, 20, 0 },
-    { 0, 12, 4, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 3, 0, 20, 2, 0 },
-    { 1, 2, 23, 26, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 1, 3, 17, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 1, 4, 17, 16, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },
-    { 1, 5, 23, 22, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 6, 21, 14, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 7, 20, 4, 9, 0 },
-    { 1, 7, 23, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
-    { 1, 8, 23, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 9, 29, 16, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 6, 20, 0 },
-    { 1, 10, 29, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 9, 20, 20, 0 },
-    { 1, 11, 27, 4, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 12, 10, 20, 20, 0 },
-    { 1, 12, 29, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
-    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 18, 19, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 6, 0 },
-    { 2, 3, 16, 11, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
-    { 2, 4, 18, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 5, 14, 19, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 2, 6, 22, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 5, 3, 0 },
-    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 5505036 },
-    { 3, 3, 24, 17, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 3, 4, 24, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 3, 5, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 3, 6, 8, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 5, 20, 2, 0 },
-    { 3, 7, 26, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 3, 8, 10, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 0, 4, 20, 0 },
+    { 0, 2, 8, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 10, 5, 7, 6, 0 },     { 0, 3, 16, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 1, 20, 20, 0 },
+    { 0, 4, 10, 26, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },    { 0, 5, 10, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
+    { 0, 6, 16, 16, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 2, 20, 0 },    { 0, 7, 4, 16, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
+    { 0, 8, 4, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 7, 20, 20, 0 },     { 0, 9, 2, 4, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 12, 8, 20, 11, 0 },
+    { 0, 10, 10, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 2, 20, 20, 0 },  { 0, 11, 10, 6, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 9, 20, 0 },
+    { 0, 12, 4, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },  { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 3, 0, 20, 2, 0 },    { 1, 2, 23, 26, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 1, 3, 17, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },    { 1, 4, 17, 16, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },
+    { 1, 5, 23, 22, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },   { 1, 6, 21, 14, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 7, 20, 4, 9, 0 },
+    { 1, 7, 23, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },    { 1, 8, 23, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 9, 29, 16, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 6, 20, 0 },   { 1, 10, 29, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 9, 20, 20, 0 },
+    { 1, 11, 27, 4, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 12, 10, 20, 20, 0 },  { 1, 12, 29, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
+    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 18, 19, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 6, 0 },     { 2, 3, 16, 11, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 2, 4, 18, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },  { 2, 5, 14, 19, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 2, 6, 22, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },   { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 5, 3, 0 },    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 5505036 },
+    { 3, 3, 24, 17, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },    { 3, 4, 24, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 3, 5, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },     { 3, 6, 8, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 5, 20, 2, 0 },
+    { 3, 7, 26, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },    { 3, 8, 10, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
 };
 GIMMICKDATA D0681_gim[5] = {
-    { 3, 7, 21046, 5296, 0, 0, 4718658, 1 },
-    { 2, 6, 18046, 15703, 0, 0, 0, 3 },
-    { 2, 5, 11906, 15750, 0, 0, 0, 2 },
-    { 1, 5, 18703, 17953, 0, 0, 0, 1 },
-    { 1, 8, 18703, 6000, 0, 0, 0, 1 },
+    { 3, 7, 21046, 5296, 0, 0, 4718658, 1 }, { 2, 6, 18046, 15703, 0, 0, 0, 3 }, { 2, 5, 11906, 15750, 0, 0, 0, 2 },
+    { 1, 5, 18703, 17953, 0, 0, 0, 1 },      { 1, 8, 18703, 6000, 0, 0, 0, 1 },
 };
 DUNGEON_ATTRB D0691;
 ROOMDATA D0691_room[36] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 10, 16, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 9, 0 },
-    { 0, 2, 10, 0, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 3, 0 },
-    { 0, 3, 26, 6, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 6, 6, 6, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
-    { 0, 7, 6, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 0, 8, 6, 2, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 0, 9, 26, 22, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 17, 28, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
-    { 1, 2, 21, 26, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 1, 3, 9, 26, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 1, 4, 23, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 2, 20, 20, 0 },
-    { 1, 5, 11, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
-    { 1, 6, 9, 14, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 8, 0 },
-    { 1, 8, 17, 16, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 13, 20, 6, 10, 0 },
-    { 1, 10, 21, 14, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },
-    { 1, 13, 17, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 23, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
-    { 2, 2, 24, 23, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 3, 8, 23, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 4, 12, 7, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 5, 0 },
-    { 2, 5, 28, 13, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 2, 6, 8, 13, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 3, 0, 4, 11, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 10, 3, 4, 0 },
-    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 5505037 },
-    { 3, 3, 8, 17, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 3, 4, 24, 17, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
-    { 3, 5, 8, 9, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 3, 0, 2, 0 },
-    { 3, 6, 8, 1, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 7, 0 },
-    { 3, 7, 16, 1, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 6, 20, 0 },
-    { 3, 8, 24, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
-    { 3, 9, 24, 1, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 3, 10, 18, 25, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 10, 16, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 9, 0 },
+    { 0, 2, 10, 0, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 3, 0 },     { 0, 3, 26, 6, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 6, 6, 6, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },      { 0, 7, 6, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 8, 6, 2, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },   { 0, 9, 26, 22, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 17, 28, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 1, 2, 21, 26, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },    { 1, 3, 9, 26, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 1, 4, 23, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 2, 20, 20, 0 },   { 1, 5, 11, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
+    { 1, 6, 9, 14, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 8, 0 },    { 1, 8, 17, 16, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 13, 20, 6, 10, 0 },
+    { 1, 10, 21, 14, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },   { 1, 13, 17, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 23, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
+    { 2, 2, 24, 23, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 2, 3, 8, 23, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 4, 12, 7, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 5, 0 },     { 2, 5, 28, 13, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 2, 6, 8, 13, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },    { 3, 0, 4, 11, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 10, 3, 4, 0 },   { 3, 2, 16, 9, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 5505037 },
+    { 3, 3, 8, 17, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },     { 3, 4, 24, 17, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 3, 5, 8, 9, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 3, 0, 2, 0 },        { 3, 6, 8, 1, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 7, 0 },
+    { 3, 7, 16, 1, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 6, 20, 0 },     { 3, 8, 24, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 3, 9, 24, 1, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },    { 3, 10, 18, 25, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0691_gim[5] = {
-    { 0, 1, 19500, 16921, 3, 0, 0, 0 },
-    { 3, 10, 15000, 20250, 0, 0, 4259905, 0 },
-    { 0, 9, 21046, 18000, 0, 0, 0, 3 },
-    { 0, 3, 21000, 6046, 0, 0, 0, 3 },
-    { 2, 6, 7406, 11296, 0, 0, 0, 2 },
+    { 0, 1, 19500, 16921, 3, 0, 0, 0 }, { 3, 10, 15000, 20250, 0, 0, 4259905, 0 }, { 0, 9, 21046, 18000, 0, 0, 0, 3 },
+    { 0, 3, 21000, 6046, 0, 0, 0, 3 },  { 2, 6, 7406, 11296, 0, 0, 0, 2 },
 };
 DUNGEON_ATTRB D0701;
 ROOMDATA D0701_room[34] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
-    { 0, 2, 6, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 0, 3, 22, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 0, 4, 18, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
-    { 0, 5, 2, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
-    { 0, 6, 22, 0, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 7, 20, 0 },
-    { 0, 7, 18, 2, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
-    { 0, 8, 6, 0, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },
-    { 0, 9, 14, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
-    { 1, 0, 21, 28, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 1, 17, 28, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 2, 0, 0 },
-    { 1, 2, 13, 28, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 3, 15, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 1, 4, 17, 16, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 8, 5, 0 },
-    { 1, 5, 21, 16, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 4, 20, 0 },
-    { 1, 6, 21, 12, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 7, 0 },
-    { 1, 7, 25, 10, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
-    { 1, 8, 13, 16, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 4, 0 },
-    { 1, 9, 13, 12, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 10, 20, 0 },
-    { 1, 10, 5, 10, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 2, 0, 3, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 1, 11, 13, 0, 2, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 0, 2, 0 },
-    { 2, 2, 27, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 3, 15, 5, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 4, 0 },
-    { 2, 4, 23, 5, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 2, 5, 7, 5, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 3, 0, 8, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 6, 0, 3, 0 },
-    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 5505038 },
-    { 3, 3, 24, 17, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 5, 1, 20, 0 },
-    { 3, 4, 26, 13, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 3, 5, 26, 25, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 3, 6, 16, 25, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
+    { 0, 2, 6, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },     { 0, 3, 22, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 0, 4, 18, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },     { 0, 5, 2, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
+    { 0, 6, 22, 0, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 7, 20, 0 },     { 0, 7, 18, 2, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 0, 8, 6, 0, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },     { 0, 9, 14, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 1, 0, 21, 28, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 1, 1, 17, 28, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 2, 0, 0 },
+    { 1, 2, 13, 28, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },   { 1, 3, 15, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 1, 4, 17, 16, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 8, 5, 0 },    { 1, 5, 21, 16, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 4, 20, 0 },
+    { 1, 6, 21, 12, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 7, 0 },   { 1, 7, 25, 10, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 1, 8, 13, 16, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 4, 0 },    { 1, 9, 13, 12, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 10, 20, 0 },
+    { 1, 10, 5, 10, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },   { 2, 0, 3, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 1, 11, 13, 0, 2, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 0, 2, 0 },    { 2, 2, 27, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 3, 15, 5, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 4, 0 },     { 2, 4, 23, 5, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 5, 7, 5, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },     { 3, 0, 8, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 6, 0, 3, 0 },     { 3, 2, 16, 9, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 5505038 },
+    { 3, 3, 24, 17, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 5, 1, 20, 0 },     { 3, 4, 26, 13, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 3, 5, 26, 25, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },   { 3, 6, 16, 25, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0701_gim[3] = { { 0, 9, 11906, 3000, 0, 0, 0, 3 }, { 3, 5, 21000, 20296, 0, 0, 0, 0 }, { 3, 4, 21000, 11343, 0, 0, 4653120, 1 } };
 DUNGEON_ATTRB D0711;
 ROOMDATA D0711_room[38] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 5, 0 },
-    { 0, 2, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 7, 6, 0 },
-    { 0, 3, 14, 8, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 10, 2, 8, 9, 0 },
-    { 0, 4, 10, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 0, 5, 22, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 0, 6, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 7, 10, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 0, 8, 10, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 0, 9, 22, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 0, 10, 16, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 0, 31, 16, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 1, 15, 10, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 5, 6, 2, 0, 0 },
-    { 1, 2, 7, 14, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 3, 4, 20, 1, 0 },
-    { 1, 3, 9, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 4, 9, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 1, 5, 19, 2, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 6, 19, 26, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 18, 27, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
-    { 2, 2, 22, 25, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 3, 10, 25, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 4, 18, 23, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
-    { 2, 5, 18, 19, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 8, 4, 7, 6, 0 },
-    { 2, 6, 22, 19, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 2, 7, 14, 19, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 2, 8, 18, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 5, 20, 20, 0 },
-    { 2, 9, 18, 11, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 14, 8, 11, 10, 0 },
-    { 2, 10, 22, 11, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 12, 0 },
-    { 2, 11, 14, 11, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 13, 9, 0 },
-    { 2, 12, 26, 9, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
-    { 2, 13, 6, 9, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 11, 0 },
-    { 2, 14, 18, 7, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
-    { 3, 0, 12, 19, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 4, 0, 3, 0 },
-    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 5505039 },
-    { 3, 3, 24, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 3, 4, 16, 25, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 5, 0 },
+    { 0, 2, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 7, 6, 0 },     { 0, 3, 14, 8, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 10, 2, 8, 9, 0 },
+    { 0, 4, 10, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },   { 0, 5, 22, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 6, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },   { 0, 7, 10, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 8, 10, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 3, 0 }, { 0, 9, 22, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 10, 16, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },   { 1, 0, 31, 16, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 15, 10, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 5, 6, 2, 0, 0 },     { 1, 2, 7, 14, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 3, 4, 20, 1, 0 },
+    { 1, 3, 9, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },  { 1, 4, 9, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 5, 19, 2, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },    { 1, 6, 19, 26, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 18, 27, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
+    { 2, 2, 22, 25, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 2, 3, 10, 25, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 4, 18, 23, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },    { 2, 5, 18, 19, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 8, 4, 7, 6, 0 },
+    { 2, 6, 22, 19, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 5, 20, 0 }, { 2, 7, 14, 19, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 2, 8, 18, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 5, 20, 20, 0 },    { 2, 9, 18, 11, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 14, 8, 11, 10, 0 },
+    { 2, 10, 22, 11, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 12, 0 }, { 2, 11, 14, 11, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 13, 9, 0 },
+    { 2, 12, 26, 9, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },  { 2, 13, 6, 9, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 11, 0 },
+    { 2, 14, 18, 7, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },   { 3, 0, 12, 19, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 4, 0, 3, 0 },     { 3, 2, 16, 9, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 5505039 },
+    { 3, 3, 24, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 3, 4, 16, 25, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0711_gim[6] = {
-    { 0, 5, 18000, 21000, 0, 0, 0, 3 },
-    { 0, 7, 9000, 15046, 0, 0, 0, 2 },
-    { 0, 9, 18000, 9000, 0, 0, 0, 3 },
-    { 3, 3, 19546, 15843, 0, 0, 4325441, 3 },
-    { 2, 14, 15000, 6796, 0, 0, 0, 1 },
-    { 2, 7, 11859, 15890, 0, 0, 0, 2 },
+    { 0, 5, 18000, 21000, 0, 0, 0, 3 },       { 0, 7, 9000, 15046, 0, 0, 0, 2 },  { 0, 9, 18000, 9000, 0, 0, 0, 3 },
+    { 3, 3, 19546, 15843, 0, 0, 4325441, 3 }, { 2, 14, 15000, 6796, 0, 0, 0, 1 }, { 2, 7, 11859, 15890, 0, 0, 0, 2 },
 };
 DUNGEON_ATTRB D0721;
 ROOMDATA D0721_room[31] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 10, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 0, 3, 14, 0, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 0, 15, 28, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 11, 12, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
-    { 1, 2, 27, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 3, 3, 16, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 4, 15, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 0, 28, 18, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 1, 20, 18, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 2, 4, 20, 0, 0 },
-    { 2, 2, 20, 10, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
-    { 2, 3, 12, 10, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 9, 2, 0 },
-    { 2, 4, 20, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 5, 20, 0 },
-    { 2, 5, 12, 26, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 8, 4, 0 },
-    { 2, 6, 14, 22, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 7, 14, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 2, 8, 8, 28, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 12, 20, 20, 5, 0 },
-    { 2, 9, 8, 12, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 3, 0 },
-    { 2, 10, 8, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
-    { 2, 12, 8, 24, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 3, 0, 24, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 22, 19, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 0, 10, 20, 0 },
-    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 5505040 },
-    { 3, 3, 24, 11, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 3, 4, 24, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 3, 5, 12, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 6, 20, 20, 0 },
-    { 3, 6, 10, 19, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 9, 20, 10, 0 },
-    { 3, 7, 12, 11, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 2, 0 },
-    { 3, 9, 12, 27, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 10, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },     { 0, 3, 14, 0, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 0, 15, 28, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 11, 12, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
+    { 1, 2, 27, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 1, 3, 3, 16, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 4, 15, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },    { 2, 0, 28, 18, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 1, 20, 18, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 2, 4, 20, 0, 0 },    { 2, 2, 20, 10, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
+    { 2, 3, 12, 10, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 9, 2, 0 },    { 2, 4, 20, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 5, 20, 0 },
+    { 2, 5, 12, 26, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 8, 4, 0 },    { 2, 6, 14, 22, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 7, 14, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },   { 2, 8, 8, 28, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 12, 20, 20, 5, 0 },
+    { 2, 9, 8, 12, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 3, 0 },   { 2, 10, 8, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
+    { 2, 12, 8, 24, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 }, { 3, 0, 24, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 22, 19, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 0, 10, 20, 0 },    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 5505040 },
+    { 3, 3, 24, 11, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },   { 3, 4, 24, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 3, 5, 12, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 6, 20, 20, 0 },    { 3, 6, 10, 19, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 9, 20, 10, 0 },
+    { 3, 7, 12, 11, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 2, 0 },   { 3, 9, 12, 27, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
     { 3, 10, 18, 21, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
 };
 GIMMICKDATA D0721_gim[3] = { { 2, 10, 7453, 13593, 0, 0, 0, 0 }, { 2, 7, 12000, 14953, 3, 4, 0, 0 }, { 3, 3, 19453, 9890, 0, 0, 3211327, 1 } };
 DUNGEON_ATTRB D0731;
 ROOMDATA D0731_room[34] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 6, 0 },
-    { 0, 2, 10, 8, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 4, 3, 0 },
-    { 0, 3, 26, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 4, 6, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 0, 5, 14, 0, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 6, 22, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 0, 7, 10, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 0, 7, 8, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 5, 20, 20, 2, 0 },
-    { 1, 1, 11, 16, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
-    { 1, 2, 15, 8, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 15, 0, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
-    { 1, 4, 23, 0, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 3, 20, 0 },
-    { 1, 5, 7, 0, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 3, 0 },
-    { 1, 6, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 7, 23, 8, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
-    { 2, 0, 18, 14, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 1, 16, 18, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 0, 2, 6, 5, 0 },
-    { 2, 2, 16, 26, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 1, 20, 20, 7, 0 },
-    { 2, 3, 24, 24, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 10, 0 },
-    { 2, 4, 12, 24, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 6, 8, 9, 20, 0 },
-    { 2, 5, 24, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 6, 12, 20, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 1, 0 },
-    { 2, 7, 24, 28, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },
-    { 2, 8, 12, 28, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
-    { 2, 9, 4, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 2, 10, 28, 22, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 3, 0, 8, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 4, 0 },
-    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 5505041 },
-    { 3, 3, 20, 27, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
-    { 3, 4, 24, 17, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 6, 1, 20, 0 },
-    { 3, 5, 24, 9, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 2, 20, 0 },
-    { 3, 6, 24, 25, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 3, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 14, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 6, 0 },
+    { 0, 2, 10, 8, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 4, 3, 0 },       { 0, 3, 26, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 4, 6, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },     { 0, 5, 14, 0, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 6, 22, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },    { 0, 7, 10, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 0, 7, 8, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 5, 20, 20, 2, 0 },     { 1, 1, 11, 16, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
+    { 1, 2, 15, 8, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },      { 1, 3, 15, 0, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
+    { 1, 4, 23, 0, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 3, 20, 0 },      { 1, 5, 7, 0, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 3, 0 },
+    { 1, 6, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 1, 7, 23, 8, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
+    { 2, 0, 18, 14, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },  { 2, 1, 16, 18, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 0, 2, 6, 5, 0 },
+    { 2, 2, 16, 26, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 1, 20, 20, 7, 0 },     { 2, 3, 24, 24, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 10, 0 },
+    { 2, 4, 12, 24, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 6, 8, 9, 20, 0 },      { 2, 5, 24, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 6, 12, 20, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 1, 0 },    { 2, 7, 24, 28, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },
+    { 2, 8, 12, 28, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 2, 0 },     { 2, 9, 4, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 2, 10, 28, 22, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 }, { 3, 0, 8, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 4, 0 },    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 5505041 },
+    { 3, 3, 20, 27, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },    { 3, 4, 24, 17, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 6, 1, 20, 0 },
+    { 3, 5, 24, 9, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 2, 20, 0 },      { 3, 6, 24, 25, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 3, 20, 0 },
 };
 GIMMICKDATA D0731_gim[5] = {
-    { 3, 3, 16546, 21890, 0, 0, 3211332, 2 },
-    { 2, 5, 19453, 16546, 0, 0, 0, 3 },
-    { 2, 8, 10500, 22640, 0, 0, 0, 0 },
-    { 0, 3, 21046, 12093, 0, 0, 0, 3 },
-    { 0, 7, 8906, 21046, 3, 4, 0, 2 },
+    { 3, 3, 16546, 21890, 0, 0, 3211332, 2 }, { 2, 5, 19453, 16546, 0, 0, 0, 3 }, { 2, 8, 10500, 22640, 0, 0, 0, 0 },
+    { 0, 3, 21046, 12093, 0, 0, 0, 3 },       { 0, 7, 8906, 21046, 3, 4, 0, 2 },
 };
 DUNGEON_ATTRB D0741;
 ROOMDATA D0741_room[38] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 12, 2, 0 },
-    { 0, 2, 22, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 13, 20, 1, 20, 0 },
-    { 0, 3, 18, 18, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 13, 0 },
-    { 0, 4, 22, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 5, 20, 0 },
-    { 0, 5, 14, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 4, 0 },
-    { 0, 6, 6, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 11, 20, 5, 0 },
-    { 0, 7, 14, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 11, 20, 0 },
-    { 0, 11, 6, 16, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 12, 20, 7, 0 },
-    { 0, 12, 6, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 11, 20, 20, 1, 0 },
-    { 0, 13, 22, 16, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 2, 3, 20, 0 },
-    { 1, 0, 25, 28, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 1, 1, 17, 28, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
-    { 1, 2, 21, 28, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 1, 0, 0 },
-    { 1, 3, 21, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },
-    { 1, 4, 17, 24, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 1, 5, 13, 24, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 7, 6, 20, 4, 0 },
-    { 1, 6, 13, 28, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 1, 7, 13, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 10, 20, 0 },
-    { 1, 8, 17, 20, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 1, 9, 21, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 8, 20, 0 },
-    { 1, 10, 9, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
-    { 2, 0, 25, 18, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 1, 17, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 4, 2, 0, 0 },
-    { 2, 2, 13, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 3, 19, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
-    { 2, 4, 19, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 6, 20, 20, 0 },
-    { 2, 5, 17, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 6, 17, 28, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 3, 0, 16, 1, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 3, 1, 16, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 2, 20, 20, 0 },
-    { 3, 2, 16, 17, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 4, 3, 0 },
-    { 3, 3, 24, 17, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },
-    { 3, 4, 8, 17, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
-    { 3, 5, 24, 25, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 5505042 },
-    { 3, 6, 16, 27, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
-    { 3, 7, 8, 25, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 8, 6, 0 },
-    { 3, 8, 4, 27, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },      { 0, 1, 14, 24, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 12, 2, 0 },
+    { 0, 2, 22, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 13, 20, 1, 20, 0 },        { 0, 3, 18, 18, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 13, 0 },
+    { 0, 4, 22, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 5, 20, 0 },         { 0, 5, 14, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 4, 0 },
+    { 0, 6, 6, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 11, 20, 5, 0 },          { 0, 7, 14, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 11, 20, 0 },
+    { 0, 11, 6, 16, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 12, 20, 7, 0 },       { 0, 12, 6, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 11, 20, 20, 1, 0 },
+    { 0, 13, 22, 16, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 2, 3, 20, 0 },         { 1, 0, 25, 28, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 1, 17, 28, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },        { 1, 2, 21, 28, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 1, 0, 0 },
+    { 1, 3, 21, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },         { 1, 4, 17, 24, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 1, 5, 13, 24, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 7, 6, 20, 4, 0 },         { 1, 6, 13, 28, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 1, 7, 13, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 10, 20, 0 },        { 1, 8, 17, 20, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 1, 9, 21, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 8, 20, 0 },         { 1, 10, 9, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 2, 0, 25, 18, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },      { 2, 1, 17, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 4, 2, 0, 0 },
+    { 2, 2, 13, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },        { 2, 3, 19, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
+    { 2, 4, 19, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 6, 20, 20, 0 },         { 2, 5, 17, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 6, 17, 28, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },      { 3, 0, 16, 1, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 1, 16, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 2, 20, 20, 0 },          { 3, 2, 16, 17, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 4, 3, 0 },
+    { 3, 3, 24, 17, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },         { 3, 4, 8, 17, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
+    { 3, 5, 24, 25, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 5505042 }, { 3, 6, 16, 27, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 3, 7, 8, 25, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 8, 6, 0 },          { 3, 8, 4, 27, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
 };
 GIMMICKDATA D0741_gim[5] = {
-    { 3, 8, 4546, 21843, 0, 0, 3211333, 2 },
-    { 3, 6, 13546, 21843, 0, 0, 0, 3 },
-    { 0, 7, 11906, 15046, 0, 0, 0, 3 },
-    { 1, 10, 8156, 16500, 0, 0, 0, 2 },
-    { 1, 4, 14156, 19546, 0, 0, 0, 3 },
+    { 3, 8, 4546, 21843, 0, 0, 3211333, 2 }, { 3, 6, 13546, 21843, 0, 0, 0, 3 }, { 0, 7, 11906, 15046, 0, 0, 0, 3 },
+    { 1, 10, 8156, 16500, 0, 0, 0, 2 },      { 1, 4, 14156, 19546, 0, 0, 0, 3 },
 };
 DUNGEON_ATTRB D0751;
 ROOMDATA D0751_room[39] = {
-    { 0, 0, 20, 24, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 18, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
-    { 0, 2, 10, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 9, 20, 1, 0 },
-    { 0, 3, 26, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 11, 1, 20, 0 },
-    { 0, 4, 12, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 0, 5, 28, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 0, 6, 10, 4, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 8, 0 },
-    { 0, 7, 26, 4, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 10, 20, 0 },
-    { 0, 8, 18, 6, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
-    { 0, 9, 12, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 0, 10, 22, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
-    { 0, 11, 28, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 1, 0, 11, 18, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 3, 9, 0 },
-    { 1, 1, 17, 8, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 10, 12, 8, 0 },
-    { 1, 2, 23, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 11, 0 },
-    { 1, 3, 3, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 6, 20, 20, 0 },
-    { 1, 4, 29, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 13, 11, 20, 20, 0 },
-    { 1, 5, 5, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 14, 3, 20, 20, 0 },
-    { 1, 6, 5, 24, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 1, 7, 29, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 11, 20, 20, 20, 0 },
-    { 1, 8, 21, 6, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 13, 0 },
-    { 1, 9, 15, 16, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 10, 20, 0, 2, 0 },
-    { 1, 10, 17, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 9, 20, 20, 0 },
-    { 1, 11, 27, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 7, 2, 20, 0 },
-    { 1, 12, 9, 6, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 1, 0 },
-    { 1, 13, 29, 8, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },
-    { 1, 14, 5, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 12, 0 },
-    { 2, 0, 18, 13, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 1, 18, 17, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 3, 0 },
-    { 2, 2, 24, 11, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 3, 22, 15, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 1, 20, 0 },
-    { 2, 4, 10, 15, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 2, 5, 12, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 3, 20, 0 },
-    { 3, 3, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
-    { 3, 4, 8, 9, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 8, 3, 20, 20, 0 },
-    { 3, 7, 16, 1, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 5505043 },
+    { 0, 0, 20, 24, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 18, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
+    { 0, 2, 10, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 9, 20, 1, 0 },    { 0, 3, 26, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 11, 1, 20, 0 },
+    { 0, 4, 12, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },    { 0, 5, 28, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 0, 6, 10, 4, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 8, 0 },    { 0, 7, 26, 4, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 10, 20, 0 },
+    { 0, 8, 18, 6, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },  { 0, 9, 12, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 0, 10, 22, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },   { 0, 11, 28, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 1, 0, 11, 18, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 3, 9, 0 },  { 1, 1, 17, 8, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 10, 12, 8, 0 },
+    { 1, 2, 23, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 11, 0 },  { 1, 3, 3, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 6, 20, 20, 0 },
+    { 1, 4, 29, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 13, 11, 20, 20, 0 },  { 1, 5, 5, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 14, 3, 20, 20, 0 },
+    { 1, 6, 5, 24, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },  { 1, 7, 29, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 11, 20, 20, 20, 0 },
+    { 1, 8, 21, 6, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 13, 0 },   { 1, 9, 15, 16, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 10, 20, 0, 2, 0 },
+    { 1, 10, 17, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 9, 20, 20, 0 },   { 1, 11, 27, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 7, 2, 20, 0 },
+    { 1, 12, 9, 6, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 1, 0 },   { 1, 13, 29, 8, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },
+    { 1, 14, 5, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 12, 0 },   { 2, 0, 18, 13, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 18, 17, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 3, 0 },    { 2, 2, 24, 11, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 3, 22, 15, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 1, 20, 0 },    { 2, 4, 10, 15, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 2, 5, 12, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 }, { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 3, 20, 0 },    { 3, 3, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 3, 4, 8, 9, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 8, 3, 20, 20, 0 },      { 3, 7, 16, 1, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 5505043 },
     { 3, 8, 8, 1, 0, 1, 0, 0, 3, 10, 0, 0, 0, 0, 20, 4, 20, 7, 0 },
 };
 GIMMICKDATA D0751_gim[7] = {
-    { 0, 10, 17953, 6000, 0, 0, 0, 2 },
-    { 3, 4, 9140, 9656, 2, 1, 0, 0 },
-    { 0, 0, 16546, 19218, 2, 0, 0, 1 },
-    { 3, 4, 8484, 10218, 2, 2, 0, 0 },
-    { 0, 9, 10406, 19640, 0, 0, 0, 0 },
-    { 1, 7, 23296, 19640, 0, 0, 0, 0 },
-    { 2, 2, 19500, 9703, 0, 0, 0, 1 },
+    { 0, 10, 17953, 6000, 0, 0, 0, 2 }, { 3, 4, 9140, 9656, 2, 1, 0, 0 },   { 0, 0, 16546, 19218, 2, 0, 0, 1 }, { 3, 4, 8484, 10218, 2, 2, 0, 0 },
+    { 0, 9, 10406, 19640, 0, 0, 0, 0 }, { 1, 7, 23296, 19640, 0, 0, 0, 0 }, { 2, 2, 19500, 9703, 0, 0, 0, 1 },
 };
 DUNGEON_ATTRB D0761;
 ROOMDATA D0761_room[36] = {
-    { 0, 0, 16, 28, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 0, 1, 22, 14, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
-    { 0, 2, 16, 24, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 7, 0, 4, 3, 0 },
-    { 0, 3, 20, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
-    { 0, 4, 12, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 2, 0 },
-    { 0, 5, 24, 22, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 3, 20, 0 },
-    { 0, 6, 14, 12, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 9, 1, 0 },
-    { 0, 7, 16, 20, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 0, 8, 4, 22, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 11, 20, 4, 0 },
-    { 0, 9, 10, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
-    { 0, 10, 26, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 0, 11, 6, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 1, 0, 5, 20, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 1, 1, 17, 28, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 8, 20, 3, 2, 0 },
-    { 1, 2, 21, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 1, 20, 0 },
-    { 1, 3, 9, 26, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 1, 5, 9, 18, 3, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 3, 0, 20, 0 },
-    { 1, 6, 5, 2, 1, 2, 1, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },
-    { 1, 7, 23, 22, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 8, 17, 24, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 9, 21, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
-    { 2, 0, 18, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 2, 1, 8, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 2, 2, 18, 23, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
-    { 2, 3, 22, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
-    { 2, 4, 14, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
-    { 2, 5, 22, 5, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 10, 6, 20, 20, 0 },
-    { 2, 6, 26, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 3, 20, 0 },
-    { 2, 7, 6, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 4, 0 },
-    { 2, 8, 2, 5, 2, 2, 2, 0, 0, 3, 0, 0, 0, 0, 1, 7, 20, 20, 0 },
-    { 2, 10, 28, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 3, 2, 16, 9, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 4, 3, 19 },
-    { 3, 3, 24, 9, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 3, 4, 8, 9, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 0, 16, 28, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 }, { 0, 1, 22, 14, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 0, 2, 16, 24, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 7, 0, 4, 3, 0 },     { 0, 3, 20, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
+    { 0, 4, 12, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 2, 0 },   { 0, 5, 24, 22, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 3, 20, 0 },
+    { 0, 6, 14, 12, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 9, 1, 0 },    { 0, 7, 16, 20, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 0, 8, 4, 22, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 11, 20, 4, 0 },   { 0, 9, 10, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 0, 10, 26, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },  { 0, 11, 6, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 1, 0, 5, 20, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 5, 0 },  { 1, 1, 17, 28, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 8, 20, 3, 2, 0 },
+    { 1, 2, 21, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 1, 20, 0 },    { 1, 3, 9, 26, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 1, 5, 9, 18, 3, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 3, 0, 20, 0 },      { 1, 6, 5, 2, 1, 2, 1, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },
+    { 1, 7, 23, 22, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },   { 1, 8, 17, 24, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 9, 21, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },    { 2, 0, 18, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 2, 1, 8, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },   { 2, 2, 18, 23, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
+    { 2, 3, 22, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },   { 2, 4, 14, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
+    { 2, 5, 22, 5, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 10, 6, 20, 20, 0 },    { 2, 6, 26, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 3, 20, 0 },
+    { 2, 7, 6, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 4, 0 },     { 2, 8, 2, 5, 2, 2, 2, 0, 0, 3, 0, 0, 0, 0, 1, 7, 20, 20, 0 },
+    { 2, 10, 28, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },   { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 3, 2, 16, 9, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 4, 3, 19 },
+    { 3, 3, 24, 9, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },    { 3, 4, 8, 9, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
 };
 GIMMICKDATA D0761_gim[7] = {
-    { 0, 11, 5953, 24046, 3, 33, 0, 0 },
-    { 3, 2, 15093, 9468, 2, 0, 0, 1 },
-    { 3, 1, 15140, 13125, 3, 6, 0, 0 },
-    { 1, 9, 17250, 7546, 3, 34, 0, 0 },
-    { 2, 10, 22453, 2203, 3, 35, 0, 0 },
-    { 0, 9, 8953, 12000, 0, 0, 0, 2 },
-    { 1, 7, 18750, 17953, 0, 0, 0, 1 },
+    { 0, 11, 5953, 24046, 3, 33, 0, 0 }, { 3, 2, 15093, 9468, 2, 0, 0, 1 }, { 3, 1, 15140, 13125, 3, 6, 0, 0 }, { 1, 9, 17250, 7546, 3, 34, 0, 0 },
+    { 2, 10, 22453, 2203, 3, 35, 0, 0 }, { 0, 9, 8953, 12000, 0, 0, 0, 2 }, { 1, 7, 18750, 17953, 0, 0, 0, 1 },
 };
 DUNGEON_ATTRB D0771;
 ROOMDATA D0771_room[42] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 7, 0 },
-    { 0, 2, 28, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
-    { 0, 3, 4, 16, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 0, 4, 10, 26, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 0, 5, 10, 22, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
-    { 0, 6, 2, 20, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 5, 0 },
-    { 0, 7, 22, 26, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
-    { 0, 8, 22, 22, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 9, 0 },
-    { 0, 9, 26, 20, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 15, 16, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
-    { 1, 3, 23, 16, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 7, 20, 2, 6, 0 },
-    { 1, 4, 7, 16, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 8, 5, 2, 0 },
-    { 1, 5, 3, 18, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 6, 31, 18, 2, 0, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 1, 7, 25, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 1, 8, 9, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 2, 0, 32, 25, 12, 0, 0, 0, 3, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 2, 1, 16, 23, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 2, 0 },
-    { 2, 2, 24, 23, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 4, 20, 1, 0, 0 },
-    { 2, 3, 8, 23, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 5, 20, 8, 1, 0 },
-    { 2, 4, 24, 15, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
-    { 2, 5, 8, 15, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
-    { 2, 6, 10, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 7, 26, 11, 2, 0, 2, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 8, 4, 25, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 3, 0, 18, 30, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 22, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },
-    { 3, 2, 18, 18, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
-    { 3, 3, 8, 22, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 1, 0 },
-    { 3, 4, 24, 22, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },
-    { 3, 5, 16, 10, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 7, 6, 0 },
-    { 3, 6, 24, 10, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 3, 7, 8, 10, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 3, 8, 10, 18, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 3, 9, 26, 18, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 4, 0, 24, 30, 12, 0, 0, 0, 5, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 4, 1, 18, 24, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 3, 0 },
-    { 4, 2, 2, 18, 32, 2, 0, 0, 6, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 4, 3, 22, 22, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 1, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 7, 0 },
+    { 0, 2, 28, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 }, { 0, 3, 4, 16, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 0, 4, 10, 26, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },    { 0, 5, 10, 22, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
+    { 0, 6, 2, 20, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 5, 0 },     { 0, 7, 22, 26, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 0, 8, 22, 22, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 9, 0 },   { 0, 9, 26, 20, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 16, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },    { 1, 3, 23, 16, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 7, 20, 2, 6, 0 },
+    { 1, 4, 7, 16, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 8, 5, 2, 0 },     { 1, 5, 3, 18, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 6, 31, 18, 2, 0, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },   { 1, 7, 25, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 8, 9, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },    { 2, 0, 32, 25, 12, 0, 0, 0, 3, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 2, 1, 16, 23, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 2, 0 },   { 2, 2, 24, 23, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 4, 20, 1, 0, 0 },
+    { 2, 3, 8, 23, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 5, 20, 8, 1, 0 },     { 2, 4, 24, 15, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
+    { 2, 5, 8, 15, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },     { 2, 6, 10, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 7, 26, 11, 2, 0, 2, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },   { 2, 8, 4, 25, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 3, 0, 18, 30, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 3, 1, 16, 22, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },
+    { 3, 2, 18, 18, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },    { 3, 3, 8, 22, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 1, 0 },
+    { 3, 4, 24, 22, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },    { 3, 5, 16, 10, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 7, 6, 0 },
+    { 3, 6, 24, 10, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },   { 3, 7, 8, 10, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 3, 8, 10, 18, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 }, { 3, 9, 26, 18, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 4, 0, 24, 30, 12, 0, 0, 0, 5, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 }, { 4, 1, 18, 24, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 3, 0 },
+    { 4, 2, 2, 18, 32, 2, 0, 0, 6, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },   { 4, 3, 22, 22, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 1, 20, 0 },
 };
 GIMMICKDATA D0771_gim[7] = {
-    { 0, 3, 4453, 13453, 3, 27, 0, 0 },
-    { 1, 7, 20296, 10500, 3, 28, 0, 0 },
-    { 2, 7, 20953, 9750, 3, 29, 0, 0 },
-    { 1, 8, 8296, 19546, 0, 0, 0, 0 },
-    { 2, 8, 4546, 20296, 0, 0, 0, 2 },
-    { 3, 9, 21093, 14906, 3, 4, 0, 1 },
-    { 4, 1, 13968, 19500, 3, 6, 0, 0 },
+    { 0, 3, 4453, 13453, 3, 27, 0, 0 }, { 1, 7, 20296, 10500, 3, 28, 0, 0 }, { 2, 7, 20953, 9750, 3, 29, 0, 0 }, { 1, 8, 8296, 19546, 0, 0, 0, 0 },
+    { 2, 8, 4546, 20296, 0, 0, 0, 2 },  { 3, 9, 21093, 14906, 3, 4, 0, 1 },  { 4, 1, 13968, 19500, 3, 6, 0, 0 },
 };
 DUNGEON_ATTRB D0781;
 ROOMDATA D0781_room[37] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 3, 0 },
-    { 0, 2, 16, 20, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 8, 1, 12, 6, 0 },
-    { 0, 3, 22, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
-    { 0, 4, 24, 18, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 5, 20, 20, 0 },
-    { 0, 5, 26, 26, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 4, 20, 3, 20, 0 },
-    { 0, 6, 20, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 7, 10, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 1, 0 },
-    { 0, 8, 14, 12, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 9, 6, 26, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 11, 20, 20, 7, 0 },
-    { 0, 10, 26, 14, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 0, 11, 4, 18, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 13, 9, 20, 12, 0 },
-    { 0, 12, 12, 20, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 2, 0 },
-    { 0, 13, 6, 14, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
-    { 1, 2, 23, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 1, 3, 7, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 1, 4, 19, 8, 13, 2, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 1, 5, 9, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 0, 10, 20, 12, 2, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 12, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 5, 1, 4, 3, 0 },
-    { 2, 3, 20, 10, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },
-    { 2, 4, 8, 10, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
-    { 2, 5, 16, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 2, 6, 22, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 7, 10, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 3, 0, 18, 25, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 17, 2, 1, 2, 0, 4, 15, 0, 0, 0, 0, 2, 0, 3, 5, 0 },
-    { 3, 2, 16, 9, 5, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 19 },
-    { 3, 3, 12, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
-    { 3, 4, 4, 17, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 3, 0 },
-    { 3, 5, 24, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },
-    { 3, 6, 28, 17, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 5, 20, 0 },
-    { 3, 7, 28, 25, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 14, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 3, 0 },
+    { 0, 2, 16, 20, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 8, 1, 12, 6, 0 },     { 0, 3, 22, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 0, 4, 24, 18, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 5, 20, 20, 0 },    { 0, 5, 26, 26, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 4, 20, 3, 20, 0 },
+    { 0, 6, 20, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },    { 0, 7, 10, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 1, 0 },
+    { 0, 8, 14, 12, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },    { 0, 9, 6, 26, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 11, 20, 20, 7, 0 },
+    { 0, 10, 26, 14, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 }, { 0, 11, 4, 18, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 13, 9, 20, 12, 0 },
+    { 0, 12, 12, 20, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 2, 0 },  { 0, 13, 6, 14, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 1, 1, 15, 24, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 1, 2, 23, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },     { 1, 3, 7, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 1, 4, 19, 8, 13, 2, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },   { 1, 5, 9, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 0, 10, 20, 12, 2, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 2, 1, 16, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 12, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 5, 1, 4, 3, 0 },      { 2, 3, 20, 10, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },
+    { 2, 4, 8, 10, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },      { 2, 5, 16, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 6, 22, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },   { 2, 7, 10, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 3, 0, 18, 25, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 3, 1, 16, 17, 2, 1, 2, 0, 4, 15, 0, 0, 0, 0, 2, 0, 3, 5, 0 },
+    { 3, 2, 16, 9, 5, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 19 },    { 3, 3, 12, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
+    { 3, 4, 4, 17, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 3, 0 },     { 3, 5, 24, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },
+    { 3, 6, 28, 17, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 5, 20, 0 },     { 3, 7, 28, 25, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
     { 3, 8, 4, 25, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
 };
 GIMMICKDATA D0781_gim[5] = {
-    { 0, 13, 6000, 12046, 3, 34, 0, 0 },
-    { 0, 6, 16500, 16546, 3, 4, 0, 3 },
-    { 1, 5, 8250, 16546, 3, 33, 0, 0 },
-    { 2, 7, 9000, 6000, 3, 35, 0, 0 },
-    { 2, 5, 13546, 7500, 0, 0, 0, 1 },
+    { 0, 13, 6000, 12046, 3, 34, 0, 0 }, { 0, 6, 16500, 16546, 3, 4, 0, 3 }, { 1, 5, 8250, 16546, 3, 33, 0, 0 },
+    { 2, 7, 9000, 6000, 3, 35, 0, 0 },   { 2, 5, 13546, 7500, 0, 0, 0, 1 },
 };
 DUNGEON_ATTRB D0791;
 ROOMDATA D0791_room[54] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 10, 8, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
-    { 0, 3, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 26, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 5, 6, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 4, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 3, 20, 0 },
-    { 1, 2, 23, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 13, 6, 20, 20, 0 },
-    { 1, 3, 11, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
-    { 1, 4, 7, 26, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 3, 0 },
-    { 1, 5, 5, 18, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 7, 0 },
-    { 1, 6, 21, 14, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 1, 7, 13, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 5, 20, 0 },
-    { 1, 8, 13, 16, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 9, 7, 20, 10, 0 },
-    { 1, 9, 11, 8, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 8, 20, 20, 0 },
-    { 1, 10, 17, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
-    { 1, 11, 13, 4, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 12, 0 },
-    { 1, 12, 17, 4, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 13, 0 },
-    { 1, 13, 21, 2, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 12, 20, 0 },
-    { 2, 0, 10, 4, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 2, 1, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 7, 20, 20, 0 },
-    { 2, 2, 16, 14, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
-    { 2, 3, 24, 16, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 2, 9, 0 },
-    { 2, 4, 24, 12, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 8, 3, 20, 20, 0 },
-    { 2, 5, 12, 16, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 10, 2, 0 },
-    { 2, 6, 12, 12, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 5, 20, 20, 0 },
-    { 2, 7, 16, 26, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 8, 22, 4, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 9, 28, 14, 4, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 2, 10, 4, 14, 4, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 3, 0, 24, 0, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
-    { 3, 1, 10, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 3, 2, 22, 24, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 6, 0 },
-    { 3, 3, 18, 24, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 11, 8, 4, 2, 0 },
-    { 3, 4, 14, 24, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 3, 0 },
-    { 3, 5, 10, 24, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 1, 20, 20, 4, 0 },
-    { 3, 6, 26, 24, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 7, 20, 2, 20, 0 },
-    { 3, 7, 26, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 3, 8, 18, 28, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 3, 9, 16, 8, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 11, 14, 10, 0 },
-    { 3, 10, 24, 8, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 9, 20, 0 },
-    { 3, 11, 16, 16, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 3, 20, 20, 0 },
-    { 3, 12, 8, 0, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 14, 20, 20, 0 },
-    { 3, 14, 8, 8, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 12, 20, 20, 9, 0 },
-    { 4, 0, 18, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 4, 1, 16, 16, 0, 1, 0, 0, 3, 15, 0, 0, 0, 0, 2, 0, 6, 3, 0 },
-    { 4, 2, 16, 8, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 9, 10, 0 },
-    { 4, 3, 24, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 4, 4, 28, 8, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 3276872 },
-    { 4, 5, 4, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 4, 6, 8, 16, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 4, 9, 12, 10, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 2, 0 },
-    { 4, 10, 24, 10, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 4, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 10, 8, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },      { 0, 3, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 26, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },   { 0, 5, 6, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 24, 4, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 3, 20, 0 },
+    { 1, 2, 23, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 13, 6, 20, 20, 0 },   { 1, 3, 11, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
+    { 1, 4, 7, 26, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 3, 0 },     { 1, 5, 5, 18, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 7, 0 },
+    { 1, 6, 21, 14, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 2, 20, 20, 20, 0 }, { 1, 7, 13, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 5, 20, 0 },
+    { 1, 8, 13, 16, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 9, 7, 20, 10, 0 },   { 1, 9, 11, 8, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 8, 20, 20, 0 },
+    { 1, 10, 17, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },  { 1, 11, 13, 4, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 12, 0 },
+    { 1, 12, 17, 4, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 13, 0 }, { 1, 13, 21, 2, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 12, 20, 0 },
+    { 2, 0, 10, 4, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 6, 20, 20, 0 },  { 2, 1, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 7, 20, 20, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },    { 2, 3, 24, 16, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 2, 9, 0 },
+    { 2, 4, 24, 12, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 8, 3, 20, 20, 0 },    { 2, 5, 12, 16, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 10, 2, 0 },
+    { 2, 6, 12, 12, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 5, 20, 20, 0 },    { 2, 7, 16, 26, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 8, 22, 4, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },    { 2, 9, 28, 14, 4, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 10, 4, 14, 4, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },   { 3, 0, 24, 0, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 3, 1, 10, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 }, { 3, 2, 22, 24, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 6, 0 },
+    { 3, 3, 18, 24, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 11, 8, 4, 2, 0 },    { 3, 4, 14, 24, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 3, 0 },
+    { 3, 5, 10, 24, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 1, 20, 20, 4, 0 },    { 3, 6, 26, 24, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 7, 20, 2, 20, 0 },
+    { 3, 7, 26, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },   { 3, 8, 18, 28, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 3, 9, 16, 8, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 11, 14, 10, 0 },  { 3, 10, 24, 8, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 9, 20, 0 },
+    { 3, 11, 16, 16, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 3, 20, 20, 0 },   { 3, 12, 8, 0, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 14, 20, 20, 0 },
+    { 3, 14, 8, 8, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 12, 20, 20, 9, 0 },    { 4, 0, 18, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 16, 16, 0, 1, 0, 0, 3, 15, 0, 0, 0, 0, 2, 0, 6, 3, 0 },     { 4, 2, 16, 8, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 9, 10, 0 },
+    { 4, 3, 24, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 4, 4, 28, 8, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 3276872 },
+    { 4, 5, 4, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },     { 4, 6, 8, 16, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 4, 9, 12, 10, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 2, 0 },   { 4, 10, 24, 10, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 4, 0 },
 };
 GIMMICKDATA D0791_gim[5] = {
-    { 1, 10, 14296, 13500, 3, 33, 0, 0 },
-    { 4, 2, 15000, 8203, 2, 0, 0, 0 },
-    { 3, 7, 21000, 16453, 3, 34, 0, 0 },
-    { 0, 4, 20953, 12046, 3, 35, 0, 0 },
-    { 3, 8, 15046, 22640, 3, 4, 0, 0 },
+    { 1, 10, 14296, 13500, 3, 33, 0, 0 }, { 4, 2, 15000, 8203, 2, 0, 0, 0 },  { 3, 7, 21000, 16453, 3, 34, 0, 0 },
+    { 0, 4, 20953, 12046, 3, 35, 0, 0 },  { 3, 8, 15046, 22640, 3, 4, 0, 0 },
 };
 DUNGEON_ATTRB D0801;
 ROOMDATA D0801_room[43] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 16, 28, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 14, 20, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 4, 1, 5, 3, 0 },
-    { 0, 3, 22, 20, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 4, 14, 12, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 6, 2, 8, 7, 0 },
-    { 0, 5, 6, 20, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 0, 6, 16, 8, 3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 0, 7, 22, 14, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 0, 8, 10, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 0, 7, 22, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 1, 11, 16, 3, 2, 0, 0, 0, 15, 0, 0, 0, 0, 4, 2, 0, 3, 0 },
-    { 1, 2, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 3, 27, 22, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 4, 15, 8, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 0, 18, 26, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 1, 18, 30, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 0, 20, 3, 2, 0 },
-    { 2, 2, 22, 28, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 2, 3, 10, 28, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 2, 4, 22, 20, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 2, 5, 10, 20, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 2, 6, 22, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
-    { 2, 7, 10, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },
-    { 2, 8, 10, 4, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },
-    { 2, 9, 22, 4, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 6, 20, 20, 0 },
-    { 2, 10, 24, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
-    { 2, 11, 12, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 3, 0, 17, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 3, 1, 23, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },
-    { 3, 2, 15, 16, 7, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 1, 0 },
-    { 3, 3, 23, 8, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 7, 0 },
-    { 3, 4, 15, 8, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 9, 20, 5, 3, 0 },
-    { 3, 5, 7, 8, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 6, 8, 4, 0 },
-    { 3, 6, 7, 16, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 2, 0 },
-    { 3, 7, 31, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 3, 8, 3, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 3, 9, 17, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 4, 0, 18, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 4, 1, 16, 16, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 4, 2, 16, 8, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
-    { 4, 3, 24, 8, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 2, 20, 0 },
-    { 4, 5, 8, 8, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
-    { 4, 8, 8, 0, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 3342429 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 16, 28, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 20, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 4, 1, 5, 3, 0 },     { 0, 3, 22, 20, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 4, 14, 12, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 6, 2, 8, 7, 0 },     { 0, 5, 6, 20, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 6, 16, 8, 3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },    { 0, 7, 22, 14, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 8, 10, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },   { 1, 0, 7, 22, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 11, 16, 3, 2, 0, 0, 0, 15, 0, 0, 0, 0, 4, 2, 0, 3, 0 },     { 1, 2, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 3, 27, 22, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 1, 4, 15, 8, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 0, 18, 26, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 }, { 2, 1, 18, 30, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 0, 20, 3, 2, 0 },
+    { 2, 2, 22, 28, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },    { 2, 3, 10, 28, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 2, 4, 22, 20, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },    { 2, 5, 10, 20, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 2, 6, 22, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },    { 2, 7, 10, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },
+    { 2, 8, 10, 4, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },    { 2, 9, 22, 4, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 6, 20, 20, 0 },
+    { 2, 10, 24, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },   { 2, 11, 12, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 3, 0, 17, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 }, { 3, 1, 23, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },
+    { 3, 2, 15, 16, 7, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 1, 0 },    { 3, 3, 23, 8, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 7, 0 },
+    { 3, 4, 15, 8, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 9, 20, 5, 3, 0 },     { 3, 5, 7, 8, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 6, 8, 4, 0 },
+    { 3, 6, 7, 16, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 2, 0 },     { 3, 7, 31, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 3, 8, 3, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },    { 3, 9, 17, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 4, 0, 18, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 4, 1, 16, 16, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 4, 2, 16, 8, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },     { 4, 3, 24, 8, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 2, 20, 0 },
+    { 4, 5, 8, 8, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },      { 4, 8, 8, 0, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 3342429 },
     { 4, 9, 24, 0, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
 };
 GIMMICKDATA D0801_gim[4] = {
@@ -4734,46 +2619,26 @@ GIMMICKDATA D0801_gim[4] = {
 };
 DUNGEON_ATTRB D0811;
 ROOMDATA D0811_room[41] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 2, 0 },
-    { 0, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 0, 4, 18, 8, 1, 2, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 5, 2, 18, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 0, 8, 6, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },
-    { 0, 9, 6, 16, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 5, 20, 0 },
-    { 1, 0, 19, 26, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 1, 1, 11, 16, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 4, 20, 0 },
-    { 1, 2, 11, 24, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 0, 0 },
-    { 1, 3, 3, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
-    { 1, 4, 3, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
-    { 1, 5, 3, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 6, 0 },
-    { 1, 6, 11, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 8, 0 },
-    { 1, 7, 35, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
-    { 1, 8, 19, 4, 2, 2, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 7, 0 },
-    { 2, 0, 15, 3, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 1, 15, 11, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 3, 0 },
-    { 2, 2, 23, 19, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 3, 8, 20, 20, 0 },
-    { 2, 3, 23, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 1, 20, 0 },
-    { 2, 4, 11, 13, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
-    { 2, 5, 3, 11, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 4, 0 },
-    { 2, 6, 3, 19, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 7, 0 },
-    { 2, 7, 11, 19, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
-    { 2, 8, 25, 27, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 3, 0, 4, 26, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 1, 12, 26, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 0, 2, 0 },
-    { 3, 2, 20, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
-    { 3, 3, 14, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 3, 4, 14, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
-    { 3, 5, 12, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 4, 20, 20, 0 },
-    { 3, 8, 22, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },
-    { 3, 9, 20, 14, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 10, 8, 20, 20, 0 },
-    { 3, 10, 22, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 9, 20, 20, 0 },
-    { 3, 11, 20, 2, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
-    { 4, 0, 16, 24, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 4, 1, 16, 16, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 4, 2, 16, 8, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 4, 3, 8, 0, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 4, 4, 16, 0, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 3, 5, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 0, 1, 14, 24, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 2, 0 },
+    { 0, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },        { 0, 4, 18, 8, 1, 2, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 5, 2, 18, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },      { 0, 8, 6, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },
+    { 0, 9, 6, 16, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 5, 20, 0 },         { 1, 0, 19, 26, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 1, 11, 16, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 4, 20, 0 },      { 1, 2, 11, 24, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 0, 0 },
+    { 1, 3, 3, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },         { 1, 4, 3, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
+    { 1, 5, 3, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 6, 0 },         { 1, 6, 11, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 8, 0 },
+    { 1, 7, 35, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },       { 1, 8, 19, 4, 2, 2, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 7, 0 },
+    { 2, 0, 15, 3, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },      { 2, 1, 15, 11, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 3, 0 },
+    { 2, 2, 23, 19, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 3, 8, 20, 20, 0 },        { 2, 3, 23, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 1, 20, 0 },
+    { 2, 4, 11, 13, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },       { 2, 5, 3, 11, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 4, 0 },
+    { 2, 6, 3, 19, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 7, 0 },         { 2, 7, 11, 19, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 2, 8, 25, 27, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },       { 3, 0, 4, 26, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 12, 26, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 0, 2, 0 },        { 3, 2, 20, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 3, 3, 14, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },       { 3, 4, 14, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
+    { 3, 5, 12, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 4, 20, 20, 0 },        { 3, 8, 22, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },
+    { 3, 9, 20, 14, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 10, 8, 20, 20, 0 },       { 3, 10, 22, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 9, 20, 20, 0 },
+    { 3, 11, 20, 2, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },    { 4, 0, 16, 24, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 16, 16, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },        { 4, 2, 16, 8, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 4, 3, 8, 0, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },         { 4, 4, 16, 0, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 3, 5, 0 },
     { 4, 5, 24, 0, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 3407943 },
 };
 GIMMICKDATA D0811_gim[4] = {
@@ -4784,56 +2649,31 @@ GIMMICKDATA D0811_gim[4] = {
 };
 DUNGEON_ATTRB D0821;
 ROOMDATA D0821_room[50] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 10, 16, 2, 2, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 3, 0 },
-    { 0, 2, 10, 0, 1, 2, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 8, 5, 0 },
-    { 0, 3, 26, 20, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 0, 5, 26, 4, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 6, 2, 20, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
-    { 0, 7, 2, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
-    { 0, 8, 2, 4, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
-    { 1, 0, 3, 15, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 1, 11, 11, 2, 2, 2, 0, 0, 5, 0, 0, 0, 0, 3, 20, 0, 20, 0 },
-    { 1, 2, 23, 3, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 1, 3, 15, 3, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 2, 0 },
-    { 2, 0, 3, 15, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 2, 1, 11, 17, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
-    { 2, 2, 15, 17, 2, 0, 2, 0, 0, 7, 0, 0, 0, 0, 5, 7, 1, 20, 0 },
-    { 2, 3, 21, 25, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 11, 20, 0 },
-    { 2, 4, 23, 21, 1, 0, 1, 0, 0, 7, 0, 0, 0, 0, 9, 3, 6, 20, 0 },
-    { 2, 5, 13, 9, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 8, 0 },
-    { 2, 6, 19, 21, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 4, 0 },
-    { 2, 7, 15, 21, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 2, 11, 20, 6, 0 },
-    { 2, 8, 21, 9, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 9, 5, 20, 0 },
-    { 2, 9, 23, 17, 2, 0, 2, 0, 0, 11, 0, 0, 0, 0, 8, 4, 20, 10, 0 },
-    { 2, 10, 27, 17, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 12, 0 },
-    { 2, 11, 13, 25, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 3, 0 },
-    { 2, 12, 31, 15, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
-    { 3, 0, 3, 15, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 1, 11, 17, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
-    { 3, 2, 15, 17, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 9, 1, 5, 0 },
-    { 3, 3, 15, 13, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 8, 7, 0 },
-    { 3, 4, 23, 15, 1, 1, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 3, 5, 19, 17, 2, 0, 2, 0, 0, 13, 0, 0, 0, 0, 7, 20, 2, 4, 0 },
-    { 3, 6, 13, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 3, 20, 20, 0 },
-    { 3, 7, 19, 13, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
-    { 3, 8, 11, 13, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 3, 9, 13, 21, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 11, 20, 20, 0 },
-    { 3, 10, 15, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 3, 11, 15, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
-    { 4, 0, 18, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 4, 1, 16, 16, 2, 1, 2, 0, 2, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
-    { 4, 2, 16, 8, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 11, 12, 0 },
-    { 4, 3, 18, 28, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 7, 5, 0 },
-    { 4, 4, 18, 24, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 1, 3, 8, 6, 0 },
-    { 4, 5, 22, 28, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 4, 6, 22, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 9, 0 },
-    { 4, 7, 14, 28, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 4, 8, 14, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 4, 0 },
-    { 4, 9, 26, 22, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
-    { 4, 10, 6, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
-    { 4, 11, 8, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 4, 12, 24, 8, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 3473478 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 0, 1, 10, 16, 2, 2, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 3, 0 },
+    { 0, 2, 10, 0, 1, 2, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 8, 5, 0 },       { 0, 3, 26, 20, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 5, 26, 4, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 2, 20, 0 },    { 0, 6, 2, 20, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 0, 7, 2, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },       { 0, 8, 2, 4, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
+    { 1, 0, 3, 15, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 1, 1, 11, 11, 2, 2, 2, 0, 0, 5, 0, 0, 0, 0, 3, 20, 0, 20, 0 },
+    { 1, 2, 23, 3, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },    { 1, 3, 15, 3, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 2, 0 },
+    { 2, 0, 3, 15, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 2, 1, 11, 17, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
+    { 2, 2, 15, 17, 2, 0, 2, 0, 0, 7, 0, 0, 0, 0, 5, 7, 1, 20, 0 },       { 2, 3, 21, 25, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 11, 20, 0 },
+    { 2, 4, 23, 21, 1, 0, 1, 0, 0, 7, 0, 0, 0, 0, 9, 3, 6, 20, 0 },       { 2, 5, 13, 9, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 8, 0 },
+    { 2, 6, 19, 21, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 4, 0 },     { 2, 7, 15, 21, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 2, 11, 20, 6, 0 },
+    { 2, 8, 21, 9, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 9, 5, 20, 0 },       { 2, 9, 23, 17, 2, 0, 2, 0, 0, 11, 0, 0, 0, 0, 8, 4, 20, 10, 0 },
+    { 2, 10, 27, 17, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 12, 0 },   { 2, 11, 13, 25, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 3, 0 },
+    { 2, 12, 31, 15, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 10, 20, 0 }, { 3, 0, 3, 15, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 11, 17, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },     { 3, 2, 15, 17, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 9, 1, 5, 0 },
+    { 3, 3, 15, 13, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 8, 7, 0 },      { 3, 4, 23, 15, 1, 1, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 3, 5, 19, 17, 2, 0, 2, 0, 0, 13, 0, 0, 0, 0, 7, 20, 2, 4, 0 },      { 3, 6, 13, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 3, 20, 20, 0 },
+    { 3, 7, 19, 13, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },      { 3, 8, 11, 13, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 3, 9, 13, 21, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 11, 20, 20, 0 },     { 3, 10, 15, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 3, 11, 15, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 20, 20, 20, 0 },    { 4, 0, 18, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 4, 1, 16, 16, 2, 1, 2, 0, 2, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },      { 4, 2, 16, 8, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 11, 12, 0 },
+    { 4, 3, 18, 28, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 7, 5, 0 },       { 4, 4, 18, 24, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 1, 3, 8, 6, 0 },
+    { 4, 5, 22, 28, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },     { 4, 6, 22, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 9, 0 },
+    { 4, 7, 14, 28, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },     { 4, 8, 14, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 4, 0 },
+    { 4, 9, 26, 22, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },     { 4, 10, 6, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
+    { 4, 11, 8, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },      { 4, 12, 24, 8, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 3473478 },
 };
 GIMMICKDATA D0821_gim[4] = {
     { 3, 8, 9750, 11250, 0, 0, 0, 2 },
@@ -4843,866 +2683,470 @@ GIMMICKDATA D0821_gim[4] = {
 };
 DUNGEON_ATTRB D0831;
 ROOMDATA D0831_room[52] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 6, 3, 0 },
-    { 0, 3, 22, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 4, 0 },
-    { 0, 4, 26, 18, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 13, 20, 3, 20, 0 },
-    { 0, 5, 16, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 6, 10, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
-    { 0, 7, 6, 18, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 14, 20, 20, 6, 0 },
-    { 0, 9, 20, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 12, 0 },
-    { 0, 10, 12, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 11, 20, 0 },
-    { 0, 11, 4, 6, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 14, 20, 10, 0 },
-    { 0, 12, 24, 6, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 9, 20, 0 },
-    { 0, 13, 26, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 12, 4, 20, 20, 0 },
-    { 0, 14, 6, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 0, 7, 2, 0 },
-    { 1, 2, 23, 26, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 8, 0 },
-    { 1, 3, 27, 22, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 9, 8, 20, 20, 0 },
-    { 1, 4, 21, 16, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 1, 5, 17, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 6, 13, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 12, 20, 0 },
-    { 1, 7, 11, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 1, 0 },
-    { 1, 8, 27, 26, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },
-    { 1, 9, 25, 14, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 4, 20, 0 },
-    { 1, 12, 5, 14, 11, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 13, 20, 6, 0 },
-    { 1, 13, 7, 22, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 12, 14, 20, 20, 0 },
-    { 1, 14, 7, 26, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 13, 20, 20, 7, 0 },
-    { 2, 0, 18, 15, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 7, 6, 0 },
-    { 2, 1, 16, 23, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 8, 20, 3, 2, 0 },
-    { 2, 2, 24, 25, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 2, 3, 12, 25, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
-    { 2, 4, 12, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 2, 5, 24, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 2, 6, 22, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 7, 10, 13, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 0, 0 },
-    { 2, 8, 18, 19, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 3, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 15, 24, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
-    { 3, 2, 23, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 3, 3, 23, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
-    { 3, 4, 7, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 3, 5, 7, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 4, 20, 20, 0 },
-    { 3, 6, 7, 8, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 10, 9, 0 },
-    { 3, 7, 23, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 8, 0 },
-    { 3, 8, 31, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
-    { 3, 9, 15, 8, 1, 1, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 7, 0 },
-    { 3, 10, 3, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
-    { 4, 0, 24, 29, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 4, 1, 16, 27, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 0, 0 },
-    { 4, 2, 16, 15, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 4, 20, 20, 0 },
-    { 4, 3, 16, 7, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 4, 4, 18, 23, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 6, 3, 0 },     { 0, 3, 22, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 4, 0 },
+    { 0, 4, 26, 18, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 13, 20, 3, 20, 0 },   { 0, 5, 16, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 6, 10, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },   { 0, 7, 6, 18, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 14, 20, 20, 6, 0 },
+    { 0, 9, 20, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 12, 0 },   { 0, 10, 12, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 11, 20, 0 },
+    { 0, 11, 4, 6, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 14, 20, 10, 0 },  { 0, 12, 24, 6, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 9, 20, 0 },
+    { 0, 13, 26, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 12, 4, 20, 20, 0 },  { 0, 14, 6, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 0, 7, 2, 0 },
+    { 1, 2, 23, 26, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 8, 0 },   { 1, 3, 27, 22, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 9, 8, 20, 20, 0 },
+    { 1, 4, 21, 16, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 }, { 1, 5, 17, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 6, 13, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 12, 20, 0 },  { 1, 7, 11, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 1, 0 },
+    { 1, 8, 27, 26, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },    { 1, 9, 25, 14, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 4, 20, 0 },
+    { 1, 12, 5, 14, 11, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 13, 20, 6, 0 }, { 1, 13, 7, 22, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 12, 14, 20, 20, 0 },
+    { 1, 14, 7, 26, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 13, 20, 20, 7, 0 },   { 2, 0, 18, 15, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 7, 6, 0 },
+    { 2, 1, 16, 23, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 8, 20, 3, 2, 0 },    { 2, 2, 24, 25, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 2, 3, 12, 25, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },    { 2, 4, 12, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 2, 5, 24, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },    { 2, 6, 22, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 7, 10, 13, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 0, 0 },   { 2, 8, 18, 19, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 3, 1, 15, 24, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 3, 2, 23, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },    { 3, 3, 23, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
+    { 3, 4, 7, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },     { 3, 5, 7, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 4, 20, 20, 0 },
+    { 3, 6, 7, 8, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 10, 9, 0 },     { 3, 7, 23, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 8, 0 },
+    { 3, 8, 31, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },   { 3, 9, 15, 8, 1, 1, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 7, 0 },
+    { 3, 10, 3, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 6, 0 }, { 4, 0, 24, 29, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 4, 1, 16, 27, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 0, 0 },    { 4, 2, 16, 15, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 4, 20, 20, 0 },
+    { 4, 3, 16, 7, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },    { 4, 4, 18, 23, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
 };
 GIMMICKDATA D0831_gim[6] = {
-    { 1, 6, 11250, 13453, 3, 28, 0, 0 },
-    { 0, 9, 16406, 7500, 3, 29, 0, 0 },
-    { 4, 2, 15140, 11812, 3, 6, 0, 0 },
-    { 3, 8, 24703, 9000, 3, 27, 0, 0 },
-    { 0, 10, 10593, 7453, 0, 0, 0, 3 },
-    { 1, 5, 14250, 16500, 3, 4, 0, 1 },
+    { 1, 6, 11250, 13453, 3, 28, 0, 0 }, { 0, 9, 16406, 7500, 3, 29, 0, 0 }, { 4, 2, 15140, 11812, 3, 6, 0, 0 },
+    { 3, 8, 24703, 9000, 3, 27, 0, 0 },  { 0, 10, 10593, 7453, 0, 0, 0, 3 }, { 1, 5, 14250, 16500, 3, 4, 0, 1 },
 };
 DUNGEON_ATTRB D0841;
 ROOMDATA D0841_room[89] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 5, 0 },
-    { 0, 2, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 7, 1, 6, 3, 0 },
-    { 0, 3, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 4, 10, 26, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 0, 5, 22, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 0, 6, 10, 18, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 0, 7, 14, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
-    { 0, 8, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 0, 17, 28, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 1, 1, 15, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 2, 0 },
-    { 1, 2, 23, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },
-    { 1, 3, 31, 10, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 1, 4, 17, 24, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 5, 0, 8, 9, 0 },
-    { 1, 5, 15, 16, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 1, 4, 6, 20, 0 },
-    { 1, 6, 7, 16, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 1, 8, 13, 24, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
-    { 1, 9, 21, 24, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
-    { 2, 0, 4, 17, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 2, 1, 16, 23, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 2, 0 },
-    { 2, 2, 24, 23, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 2, 3, 24, 15, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 11, 2, 7, 6, 0 },
-    { 2, 4, 8, 23, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 2, 5, 8, 15, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 10, 4, 0, 8, 0 },
-    { 2, 6, 32, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 2, 7, 20, 17, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 2, 8, 16, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 2, 10, 10, 11, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 2, 11, 26, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 3, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 15, 24, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 3, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 3, 3, 15, 8, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
-    { 3, 4, 23, 8, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 3, 20, 0 },
-    { 3, 5, 7, 8, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 3, 0 },
-    { 3, 6, 9, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 3, 7, 25, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 4, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 4, 1, 15, 23, 7, 1, 0, 0, 0, 15, 0, 0, 0, 0, 7, 0, 4, 2, 0 },
-    { 4, 2, 23, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 4, 3, 25, 19, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 4, 4, 7, 23, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 4, 5, 9, 19, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 8, 4, 20, 20, 0 },
-    { 4, 6, 23, 11, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 4, 7, 17, 19, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 9, 1, 20, 20, 0 },
-    { 4, 8, 7, 11, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 5, 20, 20, 0 },
-    { 4, 9, 15, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 4, 10, 9, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 5, 0, 16, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 5, 1, 16, 26, 2, 0, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
-    { 5, 3, 20, 24, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 5, 4, 8, 24, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 5, 5, 20, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 5, 6, 8, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 8, 4, 20, 20, 0 },
-    { 5, 7, 20, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 9, 20, 0 },
-    { 5, 8, 8, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 9, 0 },
-    { 5, 9, 16, 10, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 10, 20, 8, 7, 0 },
-    { 5, 10, 16, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
-    { 6, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 6, 1, 15, 23, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 5, 20, 0 },
-    { 6, 2, 17, 19, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 6, 3, 15, 11, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
-    { 6, 4, 23, 13, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 6, 0 },
-    { 6, 5, 11, 25, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 1, 0 },
-    { 6, 6, 27, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 4, 20, 0 },
-    { 6, 7, 3, 23, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 5, 0 },
-    { 6, 8, 29, 19, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 6, 9, 5, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 7, 0, 29, 18, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 7, 1, 29, 22, 2, 0, 2, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
-    { 7, 2, 21, 20, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 1, 0 },
-    { 7, 3, 5, 16, 2, 2, 2, 0, 0, 11, 0, 0, 0, 0, 4, 5, 20, 2, 0 },
-    { 7, 4, 9, 8, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
-    { 7, 5, 11, 32, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 7, 6, 11, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 8, 0, 16, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 8, 1, 14, 23, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
-    { 8, 2, 22, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 8, 3, 6, 23, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 8, 4, 22, 15, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 8, 5, 6, 15, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 8, 3, 20, 7, 0 },
-    { 8, 6, 22, 7, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 8, 7, 14, 15, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 5, 20, 0 },
-    { 8, 8, 6, 7, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 8, 9, 16, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 9, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 9, 1, 16, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
-    { 9, 2, 12, 3, 24, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 14, 24, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 5, 0 },
+    { 0, 2, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 7, 1, 6, 3, 0 },      { 0, 3, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 4, 10, 26, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 0, 5, 22, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 6, 10, 18, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },    { 0, 7, 14, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
+    { 0, 8, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },   { 1, 0, 17, 28, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 1, 15, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 2, 0 },     { 1, 2, 23, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },
+    { 1, 3, 31, 10, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 2, 20, 0 },  { 1, 4, 17, 24, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 5, 0, 8, 9, 0 },
+    { 1, 5, 15, 16, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 1, 4, 6, 20, 0 },      { 1, 6, 7, 16, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 8, 13, 24, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },    { 1, 9, 21, 24, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 2, 0, 4, 17, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 5, 0 },   { 2, 1, 16, 23, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 2, 0 },
+    { 2, 2, 24, 23, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },     { 2, 3, 24, 15, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 11, 2, 7, 6, 0 },
+    { 2, 4, 8, 23, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },      { 2, 5, 8, 15, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 10, 4, 0, 8, 0 },
+    { 2, 6, 32, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },    { 2, 7, 20, 17, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 8, 16, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },    { 2, 10, 10, 11, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 11, 26, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 }, { 3, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 15, 24, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },     { 3, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 3, 3, 15, 8, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },      { 3, 4, 23, 8, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 3, 20, 0 },
+    { 3, 5, 7, 8, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 3, 0 },       { 3, 6, 9, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 3, 7, 25, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },     { 4, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 15, 23, 7, 1, 0, 0, 0, 15, 0, 0, 0, 0, 7, 0, 4, 2, 0 },      { 4, 2, 23, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 4, 3, 25, 19, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },     { 4, 4, 7, 23, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 4, 5, 9, 19, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 8, 4, 20, 20, 0 },      { 4, 6, 23, 11, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 4, 7, 17, 19, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 9, 1, 20, 20, 0 },     { 4, 8, 7, 11, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 5, 20, 20, 0 },
+    { 4, 9, 15, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },    { 4, 10, 9, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 5, 0, 16, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 5, 1, 16, 26, 2, 0, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
+    { 5, 3, 20, 24, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },     { 5, 4, 8, 24, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 5, 5, 20, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },     { 5, 6, 8, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 8, 4, 20, 20, 0 },
+    { 5, 7, 20, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 9, 20, 0 },      { 5, 8, 8, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 9, 0 },
+    { 5, 9, 16, 10, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 10, 20, 8, 7, 0 },    { 5, 10, 16, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 6, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 6, 1, 15, 23, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 5, 20, 0 },
+    { 6, 2, 17, 19, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },     { 6, 3, 15, 11, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
+    { 6, 4, 23, 13, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 6, 0 },    { 6, 5, 11, 25, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 1, 0 },
+    { 6, 6, 27, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 4, 20, 0 },     { 6, 7, 3, 23, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 5, 0 },
+    { 6, 8, 29, 19, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },  { 6, 9, 5, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 7, 0, 29, 18, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },  { 7, 1, 29, 22, 2, 0, 2, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
+    { 7, 2, 21, 20, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 1, 0 },    { 7, 3, 5, 16, 2, 2, 2, 0, 0, 11, 0, 0, 0, 0, 4, 5, 20, 2, 0 },
+    { 7, 4, 9, 8, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },       { 7, 5, 11, 32, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 7, 6, 11, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },   { 8, 0, 16, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 8, 1, 14, 23, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },     { 8, 2, 22, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 8, 3, 6, 23, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },      { 8, 4, 22, 15, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 8, 5, 6, 15, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 8, 3, 20, 7, 0 },      { 8, 6, 22, 7, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 8, 7, 14, 15, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 5, 20, 0 },     { 8, 8, 6, 7, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 8, 9, 16, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },  { 9, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 9, 1, 16, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },     { 9, 2, 12, 3, 24, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
     { 9, 3, 18, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
 };
 GIMMICKDATA D0841_gim[10] = {
-    { 9, 3, 15000, 14671, 3, 6, 0, 0 },
-    { 0, 3, 17953, 15000, 3, 4, 0, 3 },
-    { 0, 5, 18140, 21046, 0, 0, 0, 3 },
-    { 1, 8, 11156, 19500, 0, 0, 0, 2 },
-    { 2, 8, 13500, 14250, 3, 4, 0, 3 },
-    { 2, 10, 9046, 9703, 0, 0, 0, 1 },
-    { 2, 7, 16453, 14296, 0, 0, 0, 2 },
-    { 2, 6, 25546, 14343, 0, 0, 0, 3 },
-    { 6, 9, 5156, 15656, 0, 0, 0, 1 },
-    { 7, 5, 9750, 25500, 3, 4, 0, 0 },
+    { 9, 3, 15000, 14671, 3, 6, 0, 0 }, { 0, 3, 17953, 15000, 3, 4, 0, 3 }, { 0, 5, 18140, 21046, 0, 0, 0, 3 }, { 1, 8, 11156, 19500, 0, 0, 0, 2 },
+    { 2, 8, 13500, 14250, 3, 4, 0, 3 }, { 2, 10, 9046, 9703, 0, 0, 0, 1 },  { 2, 7, 16453, 14296, 0, 0, 0, 2 }, { 2, 6, 25546, 14343, 0, 0, 0, 3 },
+    { 6, 9, 5156, 15656, 0, 0, 0, 1 },  { 7, 5, 9750, 25500, 3, 4, 0, 0 },
 };
 DUNGEON_ATTRB D0861;
 ROOMDATA D0861_room[30] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 14, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
-    { 0, 3, 14, 8, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 22, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },
-    { 0, 5, 6, 16, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 0, 6, 24, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 11, 16, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 17, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 15, 4, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 4, 0 },
-    { 1, 4, 23, 4, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
-    { 1, 5, 25, 12, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 1, 6, 7, 4, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 3, 0 },
-    { 1, 7, 9, 12, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 2, 0, 18, 18, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 0, 20, 2, 3, 0 },
-    { 2, 2, 8, 22, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 2, 3, 24, 22, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 2, 4, 24, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
-    { 2, 5, 8, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
-    { 2, 6, 26, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 7, 10, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 3, 0 },
-    { 3, 2, 16, 9, 14, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 4522265 },
-    { 3, 3, 24, 17, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 3, 4, 24, 9, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 3, 5, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 3, 6, 8, 9, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },     { 0, 3, 14, 8, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 22, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },    { 0, 5, 6, 16, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 6, 24, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 }, { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 11, 16, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 1, 2, 17, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 4, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 4, 0 },     { 1, 4, 23, 4, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
+    { 1, 5, 25, 12, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },   { 1, 6, 7, 4, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 3, 0 },
+    { 1, 7, 9, 12, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },  { 2, 0, 18, 18, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 0, 20, 2, 3, 0 },    { 2, 2, 8, 22, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 2, 3, 24, 22, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },    { 2, 4, 24, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
+    { 2, 5, 8, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },     { 2, 6, 26, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 7, 10, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },   { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 3, 0 },     { 3, 2, 16, 9, 14, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 4522265 },
+    { 3, 3, 24, 17, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },    { 3, 4, 24, 9, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 3, 5, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },     { 3, 6, 8, 9, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
 };
 GIMMICKDATA D0861_gim[7] = {
-    { 0, 0, 13500, 25171, 2, 0, 0, 1 },
-    { 0, 1, 11484, 20953, 2, 0, 0, 2 },
-    { 0, 1, 11953, 20953, 2, 4, 0, 3 },
-    { 0, 1, 12000, 20437, 2, 6, 0, 3 },
-    { 0, 1, 12328, 20250, 2, 6, 0, 3 },
-    { 1, 5, 20203, 10500, 0, 0, 0, 0 },
-    { 2, 7, 9000, 9000, 0, 0, 0, 1 },
+    { 0, 0, 13500, 25171, 2, 0, 0, 1 }, { 0, 1, 11484, 20953, 2, 0, 0, 2 }, { 0, 1, 11953, 20953, 2, 4, 0, 3 }, { 0, 1, 12000, 20437, 2, 6, 0, 3 },
+    { 0, 1, 12328, 20250, 2, 6, 0, 3 }, { 1, 5, 20203, 10500, 0, 0, 0, 0 }, { 2, 7, 9000, 9000, 0, 0, 0, 1 },
 };
 DUNGEON_ATTRB D0871;
 ROOMDATA D0871_room[31] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 10, 16, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 4, 0 },
-    { 0, 2, 2, 20, 11, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 1, 0 },
-    { 0, 3, 2, 12, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
-    { 0, 4, 26, 20, 11, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 0, 5, 26, 12, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 1, 0, 15, 28, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 17, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 1, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 15, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
-    { 1, 4, 23, 8, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 3, 20, 0 },
-    { 1, 5, 7, 8, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 3, 0 },
-    { 1, 6, 9, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 1, 7, 25, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 15, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 15, 15, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 5, 0 },
-    { 2, 3, 15, 7, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
-    { 2, 4, 7, 15, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 2, 0 },
-    { 2, 5, 23, 15, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
-    { 2, 6, 31, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 2, 7, 17, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 2, 9, 7, 7, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 10, 3, 0 },
-    { 2, 10, 3, 9, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 3, 0, 22, 25, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 6, 5, 0 },
-    { 3, 2, 16, 9, 5, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 1, 20, 20, 19 },
-    { 3, 3, 18, 25, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 4, 0, 0 },
-    { 3, 4, 14, 25, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 3, 5, 24, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 10, 16, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 4, 0 },
+    { 0, 2, 2, 20, 11, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 1, 0 },    { 0, 3, 2, 12, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 26, 20, 11, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },   { 0, 5, 26, 12, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 0, 15, 28, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 17, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 1, 3, 15, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
+    { 1, 4, 23, 8, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 3, 20, 0 },     { 1, 5, 7, 8, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 3, 0 },
+    { 1, 6, 9, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },   { 1, 7, 25, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 15, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 15, 15, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 5, 0 },     { 2, 3, 15, 7, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
+    { 2, 4, 7, 15, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 2, 0 },     { 2, 5, 23, 15, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
+    { 2, 6, 31, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },   { 2, 7, 17, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 9, 7, 7, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 10, 3, 0 },      { 2, 10, 3, 9, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 3, 0, 22, 25, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 }, { 3, 1, 16, 17, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 6, 5, 0 },
+    { 3, 2, 16, 9, 5, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 1, 20, 20, 19 },   { 3, 3, 18, 25, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 4, 0, 0 },
+    { 3, 4, 14, 25, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },   { 3, 5, 24, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
     { 3, 6, 8, 17, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
 };
 GIMMICKDATA D0871_gim[18] = {
-    { 1, 7, 20250, 4546, 0, 0, 0, 1 },
-    { 3, 2, 15140, 10218, 2, 0, 0, 3 },
-    { 3, 2, 14859, 10218, 2, 1, 0, 2 },
-    { 3, 2, 15046, 10593, 2, 2, 0, 0 },
-    { 3, 2, 16593, 8718, 0, 0, 5570578, 3 },
-    { 3, 2, 16640, 9375, 0, 0, 5570579, 3 },
-    { 3, 2, 16687, 10078, 0, 0, 5570580, 3 },
-    { 3, 2, 15609, 7921, 0, 0, 5373957, 1 },
-    { 3, 2, 14953, 7921, 0, 0, 5373973, 1 },
-    { 3, 2, 14296, 7921, 0, 0, 5373957, 1 },
-    { 3, 2, 13359, 8718, 0, 0, 5570582, 2 },
-    { 3, 2, 13312, 9375, 0, 0, 5570583, 2 },
-    { 3, 2, 13312, 10125, 0, 0, 5373972, 2 },
-    { 3, 2, 16687, 10734, 0, 0, 5570581, 3 },
-    { 3, 2, 13312, 10781, 0, 0, 5373954, 2 },
-    { 2, 6, 24750, 14296, 0, 0, 0, 3 },
-    { 2, 7, 14203, 3890, 0, 0, 0, 1 },
-    { 3, 4, 11906, 20296, 0, 0, 0, 2 },
+    { 1, 7, 20250, 4546, 0, 0, 0, 1 },        { 3, 2, 15140, 10218, 2, 0, 0, 3 },       { 3, 2, 14859, 10218, 2, 1, 0, 2 },       { 3, 2, 15046, 10593, 2, 2, 0, 0 },
+    { 3, 2, 16593, 8718, 0, 0, 5570578, 3 },  { 3, 2, 16640, 9375, 0, 0, 5570579, 3 },  { 3, 2, 16687, 10078, 0, 0, 5570580, 3 }, { 3, 2, 15609, 7921, 0, 0, 5373957, 1 },
+    { 3, 2, 14953, 7921, 0, 0, 5373973, 1 },  { 3, 2, 14296, 7921, 0, 0, 5373957, 1 },  { 3, 2, 13359, 8718, 0, 0, 5570582, 2 },  { 3, 2, 13312, 9375, 0, 0, 5570583, 2 },
+    { 3, 2, 13312, 10125, 0, 0, 5373972, 2 }, { 3, 2, 16687, 10734, 0, 0, 5570581, 3 }, { 3, 2, 13312, 10781, 0, 0, 5373954, 2 }, { 2, 6, 24750, 14296, 0, 0, 0, 3 },
+    { 2, 7, 14203, 3890, 0, 0, 0, 1 },        { 3, 4, 11906, 20296, 0, 0, 0, 2 },
 };
 DUNGEON_ATTRB D0881;
 ROOMDATA D0881_room[41] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 0, 2, 14, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 1, 20, 4, 0 },
-    { 0, 4, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
-    { 0, 5, 14, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 6, 20, 0 },
-    { 0, 6, 10, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 1, 0, 20, 31, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 1, 1, 16, 31, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 2, 0, 0 },
-    { 1, 2, 12, 31, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 1, 3, 14, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 1, 4, 10, 7, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 6, 5, 0 },
-    { 1, 5, 26, 11, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 4, 20, 0 },
-    { 1, 6, 2, 11, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 4, 0 },
-    { 1, 7, 28, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 1, 8, 4, 7, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 23, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 1, 20, 20, 0 },
-    { 2, 3, 28, 13, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 13, 20, 0 },
-    { 2, 4, 26, 17, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 2, 5, 6, 17, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 2, 6, 16, 7, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 9, 12, 0 },
-    { 2, 7, 8, 13, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 11, 0 },
-    { 2, 9, 12, 9, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 11, 20, 6, 0 },
-    { 2, 11, 12, 13, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 7, 20, 0 },
-    { 2, 12, 24, 9, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 6, 20, 0 },
-    { 2, 13, 24, 13, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 12, 20, 20, 3, 0 },
-    { 3, 0, 16, 4, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 3, 1, 16, 12, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 20, 20, 0 },
-    { 3, 2, 24, 20, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 3, 20, 0 },
-    { 3, 3, 16, 20, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 5, 2, 0 },
-    { 3, 4, 8, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
-    { 3, 5, 8, 20, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 3, 0 },
-    { 3, 6, 24, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
-    { 3, 7, 10, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 3, 8, 26, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 4, 0, 18, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 4, 1, 16, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
-    { 4, 2, 16, 8, 5, 1, 0, 0, 4, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 4, 3, 24, 16, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 1, 20, 4, 0 },    { 0, 4, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 5, 14, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 6, 20, 0 },     { 0, 6, 10, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 0, 20, 31, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 }, { 1, 1, 16, 31, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 2, 0, 0 },
+    { 1, 2, 12, 31, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },   { 1, 3, 14, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 1, 4, 10, 7, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 6, 5, 0 },     { 1, 5, 26, 11, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 4, 20, 0 },
+    { 1, 6, 2, 11, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 4, 0 },     { 1, 7, 28, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 8, 4, 7, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },     { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 23, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },    { 2, 2, 16, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 1, 20, 20, 0 },
+    { 2, 3, 28, 13, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 13, 20, 0 },   { 2, 4, 26, 17, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 5, 6, 17, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },  { 2, 6, 16, 7, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 9, 12, 0 },
+    { 2, 7, 8, 13, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 11, 0 },   { 2, 9, 12, 9, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 11, 20, 6, 0 },
+    { 2, 11, 12, 13, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 7, 20, 0 },   { 2, 12, 24, 9, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 6, 20, 0 },
+    { 2, 13, 24, 13, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 12, 20, 20, 3, 0 },  { 3, 0, 16, 4, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 1, 16, 12, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 20, 20, 0 },    { 3, 2, 24, 20, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 3, 20, 0 },
+    { 3, 3, 16, 20, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 5, 2, 0 },    { 3, 4, 8, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
+    { 3, 5, 8, 20, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 3, 0 },     { 3, 6, 24, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
+    { 3, 7, 10, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },  { 3, 8, 26, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 4, 0, 18, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 4, 1, 16, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 4, 2, 16, 8, 5, 1, 0, 0, 4, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },    { 4, 3, 24, 16, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
     { 4, 4, 12, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
 };
 GIMMICKDATA D0881_gim[7] = {
-    { 0, 1, 13546, 18984, 2, 0, 0, 1 },
-    { 2, 1, 14953, 20296, 2, 1, 0, 1 },
-    { 4, 2, 14953, 8953, 2, 2, 0, 1 },
-    { 1, 2, 10546, 24890, 0, 0, 0, 2 },
-    { 1, 8, 4500, 6796, 0, 0, 0, 1 },
-    { 3, 8, 21000, 7453, 0, 0, 0, 1 },
-    { 4, 4, 10359, 15000, 0, 0, 0, 2 },
+    { 0, 1, 13546, 18984, 2, 0, 0, 1 }, { 2, 1, 14953, 20296, 2, 1, 0, 1 }, { 4, 2, 14953, 8953, 2, 2, 0, 1 },  { 1, 2, 10546, 24890, 0, 0, 0, 2 },
+    { 1, 8, 4500, 6796, 0, 0, 0, 1 },   { 3, 8, 21000, 7453, 0, 0, 0, 1 },  { 4, 4, 10359, 15000, 0, 0, 0, 2 },
 };
 DUNGEON_ATTRB D0891;
 ROOMDATA D0891_room[34] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 0, 20, 5, 0 },
-    { 0, 2, 6, 6, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 0, 3, 10, 0, 0, 2, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 12, 0 },
-    { 0, 4, 14, 16, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 6, 0 },
-    { 0, 5, 22, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
-    { 0, 6, 22, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 4, 9, 0 },
-    { 0, 9, 30, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 6, 20, 0 },
-    { 0, 10, 32, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 9, 20, 20, 0 },
-    { 0, 11, 30, 4, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 12, 20, 0 },
-    { 0, 12, 26, 6, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 11, 0 },
-    { 1, 0, 27, 6, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 5, 20, 20, 0 },
-    { 1, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 1, 3, 11, 0, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 0, 0 },
-    { 1, 4, 7, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 1, 5, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 0, 18, 4, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 1, 16, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 2, 20, 20, 0 },
-    { 2, 2, 16, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 1, 5, 4, 3, 0 },
-    { 2, 3, 24, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 8, 0 },
-    { 2, 4, 8, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 2, 0 },
-    { 2, 5, 16, 24, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 7, 6, 0 },
-    { 2, 6, 24, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 2, 7, 12, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
-    { 2, 8, 32, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
-    { 2, 10, 4, 14, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 14, 20, 20, 0 },
-    { 2, 14, 4, 18, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 4, 0 },
-    { 3, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 5, 6, 0 },
-    { 3, 2, 16, 9, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 19 },
-    { 3, 3, 16, 25, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 20, 20, 0 },
-    { 3, 5, 8, 17, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 3, 6, 24, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 14, 24, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 0, 20, 5, 0 },
+    { 0, 2, 6, 6, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 3, 0 },    { 0, 3, 10, 0, 0, 2, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 12, 0 },
+    { 0, 4, 14, 16, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 6, 0 },    { 0, 5, 22, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 0, 6, 22, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 4, 9, 0 },     { 0, 9, 30, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 6, 20, 0 },
+    { 0, 10, 32, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 9, 20, 20, 0 },   { 0, 11, 30, 4, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 12, 20, 0 },
+    { 0, 12, 26, 6, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 11, 0 },   { 1, 0, 27, 6, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 5, 20, 20, 0 },     { 1, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 11, 0, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 0, 0 },      { 1, 4, 7, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 1, 5, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 2, 0, 18, 4, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 16, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 2, 20, 20, 0 },      { 2, 2, 16, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 1, 5, 4, 3, 0 },
+    { 2, 3, 24, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 8, 0 },    { 2, 4, 8, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 2, 0 },
+    { 2, 5, 16, 24, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 7, 6, 0 },     { 2, 6, 24, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 2, 7, 12, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },    { 2, 8, 32, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 10, 4, 14, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 14, 20, 20, 0 }, { 2, 14, 4, 18, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 4, 0 },
+    { 3, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },  { 3, 1, 16, 17, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 5, 6, 0 },
+    { 3, 2, 16, 9, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 19 },    { 3, 3, 16, 25, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 20, 20, 0 },
+    { 3, 5, 8, 17, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 3, 6, 24, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
 };
 GIMMICKDATA D0891_gim[7] = {
-    { 3, 2, 14953, 9093, 2, 0, 0, 1 },
-    { 3, 2, 14953, 9609, 2, 1, 0, 0 },
-    { 3, 2, 15375, 9656, 2, 2, 0, 0 },
-    { 3, 2, 14484, 9703, 2, 3, 0, 0 },
-    { 2, 6, 19500, 21093, 0, 0, 0, 3 },
-    { 2, 8, 25593, 15093, 0, 0, 0, 3 },
-    { 1, 4, 6750, 6046, 0, 0, 0, 2 },
+    { 3, 2, 14953, 9093, 2, 0, 0, 1 },  { 3, 2, 14953, 9609, 2, 1, 0, 0 },  { 3, 2, 15375, 9656, 2, 2, 0, 0 }, { 3, 2, 14484, 9703, 2, 3, 0, 0 },
+    { 2, 6, 19500, 21093, 0, 0, 0, 3 }, { 2, 8, 25593, 15093, 0, 0, 0, 3 }, { 1, 4, 6750, 6046, 0, 0, 0, 2 },
 };
 DUNGEON_ATTRB D0901;
 ROOMDATA D0901_room[34] = {
-    { 0, 0, 19, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 0, 1, 15, 28, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 2, 0 },
-    { 0, 2, 19, 28, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 1, 7, 0 },
-    { 0, 3, 13, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 1, 20, 20, 0 },
-    { 0, 4, 21, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },
-    { 0, 6, 15, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
-    { 0, 7, 23, 28, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
-    { 0, 8, 23, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
-    { 0, 10, 13, 12, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 6, 3, 20, 11, 0 },
-    { 0, 11, 21, 12, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 8, 4, 10, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 17, 28, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 10, 0, 20, 3, 0 },
-    { 1, 3, 21, 26, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },
-    { 1, 4, 29, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 3, 20, 0 },
-    { 1, 5, 29, 18, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
-    { 1, 6, 21, 18, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 5, 0 },
-    { 1, 9, 17, 20, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 14, 10, 20, 6, 0 },
-    { 1, 10, 17, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 1, 20, 20, 0 },
-    { 1, 14, 17, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
-    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 12, 15, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 16, 7, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 3, 4, 0 },
-    { 2, 3, 12, 9, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },
-    { 2, 4, 24, 9, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
-    { 2, 5, 24, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 6, 12, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 3, 0, 10, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 3, 1, 16, 1, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 5373974 },
-    { 3, 3, 8, 17, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 0, 20, 6, 0 },
-    { 3, 4, 8, 9, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 3, 7, 2, 0 },
-    { 3, 5, 8, 1, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 1, 0 },
-    { 3, 6, 16, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 2, 20, 3, 20, 0 },
-    { 3, 7, 4, 11, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 0, 0, 19, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },     { 0, 1, 15, 28, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 2, 0 },
+    { 0, 2, 19, 28, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 1, 7, 0 },        { 0, 3, 13, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 1, 20, 20, 0 },
+    { 0, 4, 21, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },       { 0, 6, 15, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 0, 7, 23, 28, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },        { 0, 8, 23, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
+    { 0, 10, 13, 12, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 6, 3, 20, 11, 0 },      { 0, 11, 21, 12, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 8, 4, 10, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },     { 1, 1, 17, 28, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 10, 0, 20, 3, 0 },
+    { 1, 3, 21, 26, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },       { 1, 4, 29, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 3, 20, 0 },
+    { 1, 5, 29, 18, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },        { 1, 6, 21, 18, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 5, 0 },
+    { 1, 9, 17, 20, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 14, 10, 20, 6, 0 },      { 1, 10, 17, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 1, 20, 20, 0 },
+    { 1, 14, 17, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 12, 15, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },        { 2, 2, 16, 7, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 3, 4, 0 },
+    { 2, 3, 12, 9, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },         { 2, 4, 24, 9, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
+    { 2, 5, 24, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },      { 2, 6, 12, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 3, 0, 10, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },     { 3, 1, 16, 1, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 5373974 }, { 3, 3, 8, 17, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 0, 20, 6, 0 },
+    { 3, 4, 8, 9, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 3, 7, 2, 0 },           { 3, 5, 8, 1, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 1, 0 },
+    { 3, 6, 16, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 2, 20, 3, 20, 0 },        { 3, 7, 4, 11, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
 };
 GIMMICKDATA D0901_gim[2] = { { 3, 7, 4546, 9796, 3, 4, 0, 2 }, { 2, 6, 10453, 5250, 0, 0, 0, 1 } };
 DUNGEON_ATTRB D0911;
 ROOMDATA D0911_room[43] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
-    { 0, 2, 22, 24, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 0, 3, 6, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 0, 4, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 1, 6, 5, 0 },
-    { 0, 5, 22, 16, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 9, 2, 4, 20, 0 },
-    { 0, 6, 6, 16, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 3, 20, 4, 0 },
-    { 0, 7, 6, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
-    { 0, 8, 14, 8, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 10, 4, 7, 9, 0 },
-    { 0, 9, 22, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 8, 20, 0 },
-    { 0, 10, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 8, 2, 0 },
-    { 1, 2, 23, 24, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 1, 3, 15, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 4, 0 },
-    { 1, 4, 23, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 2, 3, 20, 0 },
-    { 1, 5, 23, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
-    { 1, 6, 15, 8, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 10, 20, 9, 5, 0 },
-    { 1, 7, 7, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 9, 8, 20, 3, 0 },
-    { 1, 8, 7, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
-    { 1, 9, 7, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 6, 0 },
-    { 1, 10, 17, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 16, 23, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
-    { 2, 2, 24, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 2, 3, 8, 23, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 2, 4, 24, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },
-    { 2, 5, 16, 15, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 2, 6, 8, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 2, 7, 8, 7, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
-    { 2, 8, 16, 7, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 10, 5, 7, 20, 0 },
-    { 2, 9, 24, 7, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 10, 18, 3, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 9, 3, 0 },
-    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 5505044 },
-    { 3, 3, 24, 17, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 3, 4, 24, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 3, 5, 8, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 9, 20, 20, 0 },
-    { 3, 6, 8, 1, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 8, 0 },
-    { 3, 7, 24, 1, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },
-    { 3, 8, 16, 1, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 7, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
+    { 0, 2, 22, 24, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 0, 3, 6, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 0, 4, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 1, 6, 5, 0 },     { 0, 5, 22, 16, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 9, 2, 4, 20, 0 },
+    { 0, 6, 6, 16, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 3, 20, 4, 0 },     { 0, 7, 6, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
+    { 0, 8, 14, 8, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 10, 4, 7, 9, 0 },     { 0, 9, 22, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 8, 20, 0 },
+    { 0, 10, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 }, { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 8, 2, 0 },     { 1, 2, 23, 24, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 1, 3, 15, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 4, 0 },    { 1, 4, 23, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 2, 3, 20, 0 },
+    { 1, 5, 23, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },     { 1, 6, 15, 8, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 10, 20, 9, 5, 0 },
+    { 1, 7, 7, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 9, 8, 20, 3, 0 },     { 1, 8, 7, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 1, 9, 7, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 6, 0 },     { 1, 10, 17, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 16, 23, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 2, 2, 24, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },    { 2, 3, 8, 23, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 2, 4, 24, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },    { 2, 5, 16, 15, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 2, 6, 8, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },     { 2, 7, 8, 7, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
+    { 2, 8, 16, 7, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 10, 5, 7, 20, 0 },     { 2, 9, 24, 7, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 10, 18, 3, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 }, { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 9, 3, 0 },    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 5505044 },
+    { 3, 3, 24, 17, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },    { 3, 4, 24, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 3, 5, 8, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 9, 20, 20, 0 },      { 3, 6, 8, 1, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 8, 0 },
+    { 3, 7, 24, 1, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },     { 3, 8, 16, 1, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 7, 0 },
     { 3, 9, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
 };
 GIMMICKDATA D0911_gim[1] = { { 3, 0, 8484, 21656, 2, 0, 0, 0 } };
 DUNGEON_ATTRB D120;
 ROOMDATA D120_room[25] = {
-    { 0, 0, 17, 12, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 15, 4, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 5, 0 },
-    { 0, 2, 23, 20, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 8, 20, 0 },
-    { 0, 3, 7, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 7, 20, 20, 0 },
-    { 0, 4, 7, 4, 7, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 1, 0 },
-    { 0, 5, 23, 4, 7, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 1, 20, 0 },
-    { 0, 6, 23, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 5, 2, 20, 20, 0 },
-    { 0, 7, 7, 20, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
-    { 0, 8, 15, 20, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 2, 0 },
-    { 0, 9, 17, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 1, 0, 17, 12, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 15, 4, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
-    { 1, 2, 23, 4, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 3, 1, 20, 0 },
-    { 1, 3, 25, 12, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
-    { 1, 4, 7, 4, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },
-    { 1, 5, 9, 12, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 4, 7, 20, 20, 0 },
-    { 1, 6, 19, 16, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 3, 8, 20, 20, 0 },
-    { 1, 7, 3, 16, 2, 2, 2, 0, 0, 3, 0, 0, 0, 0, 5, 9, 20, 20, 0 },
-    { 1, 8, 25, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 1, 9, 9, 32, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 2, 0, 18, 20, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 2, 1, 16, 24, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
-    { 2, 2, 24, 24, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 2, 3, 24, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 0, 0, 17, 12, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 15, 4, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 5, 0 },
+    { 0, 2, 23, 20, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 8, 20, 0 },    { 0, 3, 7, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 7, 20, 20, 0 },
+    { 0, 4, 7, 4, 7, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 1, 0 },     { 0, 5, 23, 4, 7, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 1, 20, 0 },
+    { 0, 6, 23, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 5, 2, 20, 20, 0 },    { 0, 7, 7, 20, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 0, 8, 15, 20, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 2, 0 },    { 0, 9, 17, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 1, 0, 17, 12, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 15, 4, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 1, 2, 23, 4, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 3, 1, 20, 0 },     { 1, 3, 25, 12, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
+    { 1, 4, 7, 4, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },     { 1, 5, 9, 12, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 4, 7, 20, 20, 0 },
+    { 1, 6, 19, 16, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 3, 8, 20, 20, 0 },    { 1, 7, 3, 16, 2, 2, 2, 0, 0, 3, 0, 0, 0, 0, 5, 9, 20, 20, 0 },
+    { 1, 8, 25, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 }, { 1, 9, 9, 32, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 2, 0, 18, 20, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 }, { 2, 1, 16, 24, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
+    { 2, 2, 24, 24, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },    { 2, 3, 24, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
     { 2, 6, 24, 8, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
 };
 GIMMICKDATA D120_gim[3] = { { 1, 9, 8203, 25593, 3, 4, 0, 0 }, { 2, 6, 15937, 10828, 2, 0, 0, 0 }, { 0, 0, 14250, 9843, 2, 1, 0, 1 } };
 DUNGEON_ATTRB D121;
 ROOMDATA D121_room[28] = {
-    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 10, 16, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
-    { 0, 2, 26, 20, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 0, 3, 26, 12, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 0, 4, 2, 20, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 0, 5, 2, 12, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
-    { 0, 6, 26, 4, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 3, 7, 20, 0 },
-    { 0, 7, 18, 4, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 6, 0 },
-    { 0, 8, 10, 4, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 11, 9, 20, 0 },
-    { 0, 9, 2, 4, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 8, 0 },
-    { 0, 10, 20, 12, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
-    { 0, 11, 12, 12, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 1, 0, 17, 0, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 1, 15, 4, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 2, 0 },
-    { 1, 2, 23, 4, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 3, 1, 20, 0 },
-    { 1, 3, 23, 12, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 5, 20, 20, 0 },
-    { 1, 4, 7, 4, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 1, 0 },
-    { 1, 5, 25, 20, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 6, 20, 0 },
-    { 1, 6, 21, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 5, 0 },
-    { 1, 7, 7, 12, 7, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 1, 8, 17, 20, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 9, 20, 10, 6, 0 },
-    { 1, 9, 17, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 1, 10, 13, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 8, 0 },
-    { 1, 11, 9, 20, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
-    { 2, 0, 17, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 15, 25, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 15, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 2, 3, 15, 9, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 0, 1, 10, 16, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 0, 2, 26, 20, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },     { 0, 3, 26, 12, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 0, 4, 2, 20, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },      { 0, 5, 2, 12, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 0, 6, 26, 4, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 3, 7, 20, 0 },      { 0, 7, 18, 4, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 6, 0 },
+    { 0, 8, 10, 4, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 11, 9, 20, 0 },     { 0, 9, 2, 4, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 8, 0 },
+    { 0, 10, 20, 12, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 }, { 0, 11, 12, 12, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 1, 0, 17, 0, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },   { 1, 1, 15, 4, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 2, 0 },
+    { 1, 2, 23, 4, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 3, 1, 20, 0 },      { 1, 3, 23, 12, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 5, 20, 20, 0 },
+    { 1, 4, 7, 4, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 1, 0 },      { 1, 5, 25, 20, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 6, 20, 0 },
+    { 1, 6, 21, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 5, 0 },    { 1, 7, 7, 12, 7, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 8, 17, 20, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 9, 20, 10, 6, 0 },    { 1, 9, 17, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 1, 10, 13, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 8, 0 },  { 1, 11, 9, 20, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+    { 2, 0, 17, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 2, 1, 15, 25, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 15, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },     { 2, 3, 15, 9, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
 };
 GIMMICKDATA D121_gim[1] = { { 0, 11, 10500, 10546, 3, 4, 0, 0 } };
 DUNGEON_ATTRB D122;
 ROOMDATA D122_room[27] = {
-    { 0, 0, 28, 28, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 0, 1, 10, 8, 1, 2, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 3, 0 },
-    { 0, 2, 26, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
-    { 0, 3, 26, 12, 3, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 2, 1, 20, 0 },
-    { 0, 4, 2, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 8, 20, 20, 0 },
-    { 0, 5, 2, 12, 3, 1, 0, 0, 0, 11, 0, 0, 0, 0, 9, 4, 20, 1, 0 },
-    { 0, 6, 26, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 0, 8, 4, 28, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
-    { 0, 9, 2, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 1, 0, 17, 0, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 1, 1, 15, 4, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 5, 20, 20, 0 },
-    { 1, 2, 25, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 9, 20, 20, 0 },
-    { 1, 3, 9, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 7, 10, 20, 20, 0 },
-    { 1, 4, 23, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
-    { 1, 5, 15, 12, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 1, 6, 20, 20, 0 },
-    { 1, 6, 15, 20, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 12, 10, 9, 0 },
-    { 1, 7, 7, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 3, 20, 20, 0 },
-    { 1, 8, 25, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 1, 9, 23, 20, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 6, 20, 0 },
-    { 1, 10, 7, 20, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 6, 0 },
-    { 1, 11, 9, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 12, 17, 28, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
-    { 2, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 2, 2, 17, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
-    { 2, 3, 15, 12, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 0, 0, 28, 28, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 }, { 0, 1, 10, 8, 1, 2, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 3, 0 },
+    { 0, 2, 26, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },    { 0, 3, 26, 12, 3, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 2, 1, 20, 0 },
+    { 0, 4, 2, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 8, 20, 20, 0 },     { 0, 5, 2, 12, 3, 1, 0, 0, 0, 11, 0, 0, 0, 0, 9, 4, 20, 1, 0 },
+    { 0, 6, 26, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },    { 0, 8, 4, 28, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 0, 9, 2, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },     { 1, 0, 17, 0, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 1, 15, 4, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 5, 20, 20, 0 },     { 1, 2, 25, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 9, 20, 20, 0 },
+    { 1, 3, 9, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 7, 10, 20, 20, 0 },    { 1, 4, 23, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
+    { 1, 5, 15, 12, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 1, 6, 20, 20, 0 },    { 1, 6, 15, 20, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 12, 10, 9, 0 },
+    { 1, 7, 7, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 3, 20, 20, 0 },     { 1, 8, 25, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 9, 23, 20, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 6, 20, 0 },    { 1, 10, 7, 20, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 6, 0 },
+    { 1, 11, 9, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },  { 1, 12, 17, 28, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 2, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 17, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },    { 2, 3, 15, 12, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
     { 2, 4, 15, 4, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
 };
 GIMMICKDATA D122_gim[4] = { { 1, 12, 14203, 22640, 3, 4, 0, 0 }, { 1, 8, 20203, 4171, 0, 0, 0, 1 }, { 1, 8, 20203, 5015, 0, 0, 0, 1 }, { 2, 4, 7406, 7640, 2, 0, 0, 0 } };
 DUNGEON_ATTRB D123;
 ROOMDATA D123_room[34] = {
-    { 0, 0, 30, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 28, 24, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 10, 20, 0 },
-    { 0, 2, 28, 16, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 3, 1, 11, 20, 0 },
-    { 0, 3, 28, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 4, 20, 0 },
-    { 0, 4, 20, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 11, 5, 3, 0 },
-    { 0, 5, 12, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 12, 6, 4, 0 },
-    { 0, 6, 4, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },
-    { 0, 7, 4, 16, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 6, 8, 20, 12, 0 },
-    { 0, 8, 4, 24, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 13, 20, 9, 0 },
-    { 0, 9, 12, 24, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 12, 20, 8, 10, 0 },
-    { 0, 10, 20, 24, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 11, 20, 9, 1, 0 },
-    { 0, 11, 20, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 10, 12, 2, 0 },
-    { 0, 12, 12, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 9, 7, 11, 0 },
-    { 0, 13, 6, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 1, 0, 18, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 16, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 5, 2, 0 },
-    { 1, 2, 24, 24, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },
-    { 1, 3, 16, 16, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 10, 9, 0 },
-    { 1, 4, 24, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 7, 20, 0 },
-    { 1, 5, 8, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 1, 0 },
-    { 1, 6, 18, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
-    { 1, 7, 16, 8, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 6, 20, 8, 4, 0 },
-    { 1, 8, 8, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 7, 0 },
-    { 1, 9, 24, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 2, 3, 20, 0 },
-    { 1, 10, 8, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 5, 20, 3, 0 },
-    { 2, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 2, 1, 15, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 6, 5, 0 },
-    { 2, 2, 23, 16, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
-    { 2, 3, 15, 16, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 7, 1, 4, 2, 0 },
-    { 2, 4, 7, 16, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 3, 0 },
-    { 2, 5, 23, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 1, 20, 0 },
-    { 2, 6, 7, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
-    { 2, 7, 15, 8, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 8, 3, 20, 20, 0 },
-    { 2, 8, 15, 0, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 5570590 },
+    { 0, 0, 30, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 28, 24, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 10, 20, 0 },
+    { 0, 2, 28, 16, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 3, 1, 11, 20, 0 },    { 0, 3, 28, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 4, 20, 0 },
+    { 0, 4, 20, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 11, 5, 3, 0 },    { 0, 5, 12, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 12, 6, 4, 0 },
+    { 0, 6, 4, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },     { 0, 7, 4, 16, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 6, 8, 20, 12, 0 },
+    { 0, 8, 4, 24, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 13, 20, 9, 0 },    { 0, 9, 12, 24, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 12, 20, 8, 10, 0 },
+    { 0, 10, 20, 24, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 11, 20, 9, 1, 0 },  { 0, 11, 20, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 10, 12, 2, 0 },
+    { 0, 12, 12, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 9, 7, 11, 0 },   { 0, 13, 6, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 1, 0, 18, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 16, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 5, 2, 0 },
+    { 1, 2, 24, 24, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },    { 1, 3, 16, 16, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 10, 9, 0 },
+    { 1, 4, 24, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 7, 20, 0 },     { 1, 5, 8, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 1, 0 },
+    { 1, 6, 18, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },  { 1, 7, 16, 8, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 6, 20, 8, 4, 0 },
+    { 1, 8, 8, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 7, 0 },    { 1, 9, 24, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 2, 3, 20, 0 },
+    { 1, 10, 8, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 5, 20, 3, 0 },    { 2, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 15, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 6, 5, 0 },     { 2, 2, 23, 16, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
+    { 2, 3, 15, 16, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 7, 1, 4, 2, 0 },     { 2, 4, 7, 16, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 3, 0 },
+    { 2, 5, 23, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 1, 20, 0 },    { 2, 6, 7, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 2, 7, 15, 8, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 8, 3, 20, 20, 0 },     { 2, 8, 15, 0, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 5570590 },
 };
 GIMMICKDATA D123_gim[1] = { { 0, 11, 21000, 15187, 2, 0, 0, 0 } };
 DUNGEON_ATTRB D124;
 ROOMDATA D124_room[41] = {
-    { 0, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 18, 29, 0, 0, 0, 0, 1, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
-    { 0, 2, 22, 27, 1, 1, 1, 0, 3, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 0, 3, 22, 19, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 8, 20, 0 },
-    { 0, 4, 10, 27, 1, 1, 1, 0, 2, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 0, 5, 10, 19, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 8, 0 },
-    { 0, 6, 18, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
-    { 0, 8, 18, 21, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 5, 3, 0 },
-    { 1, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 18, 29, 0, 0, 0, 0, 4, 14, 0, 0, 0, 0, 20, 0, 5, 2, 0 },
-    { 1, 2, 22, 27, 5, 1, 0, 0, 6, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
-    { 1, 3, 22, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
-    { 1, 4, 22, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 8, 20, 0 },
-    { 1, 5, 10, 27, 5, 1, 0, 0, 5, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 1, 6, 10, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
-    { 1, 7, 10, 11, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
-    { 1, 8, 18, 13, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 9, 7, 4, 0 },
-    { 1, 9, 18, 17, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 2, 0, 18, 1, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 2, 1, 18, 29, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 11, 20, 7, 9, 0 },
-    { 2, 2, 10, 11, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 10, 6, 20, 20, 0 },
-    { 2, 3, 22, 11, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },
-    { 2, 4, 18, 5, 0, 0, 0, 0, 7, 13, 0, 0, 0, 0, 0, 20, 10, 8, 0 },
-    { 2, 5, 22, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 3, 9, 20, 20, 0 },
-    { 2, 6, 10, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 7, 20, 20, 0 },
-    { 2, 7, 10, 27, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 2, 8, 22, 3, 5, 1, 0, 0, 8, 6, 0, 0, 0, 0, 20, 3, 4, 20, 0 },
-    { 2, 9, 22, 27, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 2, 10, 10, 3, 5, 1, 0, 0, 9, 10, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
-    { 2, 11, 18, 25, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 3, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 3, 1, 16, 23, 5, 1, 0, 0, 10, 14, 0, 0, 0, 0, 20, 0, 10, 4, 0 },
-    { 3, 2, 16, 15, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 3, 20, 7, 6, 0 },
-    { 3, 3, 18, 11, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
-    { 3, 4, 24, 25, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
-    { 3, 5, 24, 21, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 6, 4, 20, 20, 0 },
-    { 3, 6, 24, 17, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },
-    { 3, 7, 12, 17, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 2, 0 },
-    { 3, 8, 16, 3, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 3, 9, 12, 21, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 7, 10, 20, 20, 0 },
+    { 0, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 18, 29, 0, 0, 0, 0, 1, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 0, 2, 22, 27, 1, 1, 1, 0, 3, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },    { 0, 3, 22, 19, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 8, 20, 0 },
+    { 0, 4, 10, 27, 1, 1, 1, 0, 2, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },    { 0, 5, 10, 19, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 8, 0 },
+    { 0, 6, 18, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 }, { 0, 8, 18, 21, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 5, 3, 0 },
+    { 1, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 1, 1, 18, 29, 0, 0, 0, 0, 4, 14, 0, 0, 0, 0, 20, 0, 5, 2, 0 },
+    { 1, 2, 22, 27, 5, 1, 0, 0, 6, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },    { 1, 3, 22, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 1, 4, 22, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 8, 20, 0 },    { 1, 5, 10, 27, 5, 1, 0, 0, 5, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 1, 6, 10, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },    { 1, 7, 10, 11, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
+    { 1, 8, 18, 13, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 9, 7, 4, 0 },    { 1, 9, 18, 17, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 2, 0, 18, 1, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 4, 20, 20, 0 },  { 2, 1, 18, 29, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 11, 20, 7, 9, 0 },
+    { 2, 2, 10, 11, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 10, 6, 20, 20, 0 },   { 2, 3, 22, 11, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },
+    { 2, 4, 18, 5, 0, 0, 0, 0, 7, 13, 0, 0, 0, 0, 0, 20, 10, 8, 0 },    { 2, 5, 22, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 3, 9, 20, 20, 0 },
+    { 2, 6, 10, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 7, 20, 20, 0 },    { 2, 7, 10, 27, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 2, 8, 22, 3, 5, 1, 0, 0, 8, 6, 0, 0, 0, 0, 20, 3, 4, 20, 0 },     { 2, 9, 22, 27, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 2, 10, 10, 3, 5, 1, 0, 0, 9, 10, 0, 0, 0, 0, 20, 2, 20, 4, 0 },   { 2, 11, 18, 25, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 3, 1, 16, 23, 5, 1, 0, 0, 10, 14, 0, 0, 0, 0, 20, 0, 10, 4, 0 },
+    { 3, 2, 16, 15, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 3, 20, 7, 6, 0 },    { 3, 3, 18, 11, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
+    { 3, 4, 24, 25, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 3, 5, 24, 21, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 6, 4, 20, 20, 0 },
+    { 3, 6, 24, 17, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },    { 3, 7, 12, 17, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 2, 0 },
+    { 3, 8, 16, 3, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },   { 3, 9, 12, 21, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 7, 10, 20, 20, 0 },
     { 3, 10, 12, 25, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },
 };
 GIMMICKDATA D124_gim[2] = { { 3, 8, 14953, 5484, 2, 0, 0, 0 }, { 3, 2, 15000, 14343, 2, 1, 0, 0 } };
 DUNGEON_ATTRB D125;
 ROOMDATA D125_room[149] = {
-    { 0, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 0, 1, 18, 29, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 10, 0, 20, 20, 0 },
-    { 0, 2, 18, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 0, 3, 16, 9, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 5, 4, 0 },
-    { 0, 4, 24, 9, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 8, 3, 20, 0 },
-    { 0, 5, 8, 9, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 3, 0 },
-    { 0, 6, 24, 21, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 10, 20, 0 },
-    { 0, 7, 8, 21, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 10, 0 },
-    { 0, 8, 26, 17, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 6, 20, 20, 0 },
-    { 0, 9, 10, 17, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 7, 20, 20, 0 },
-    { 0, 10, 16, 21, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 6, 0 },
-    { 1, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 1, 1, 16, 25, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
-    { 1, 2, 24, 25, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 1, 3, 8, 25, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
-    { 1, 4, 24, 17, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 5, 20, 0 },
-    { 1, 5, 16, 17, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 7, 20, 6, 4, 0 },
-    { 1, 6, 8, 17, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 5, 0 },
-    { 1, 7, 16, 9, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },
-    { 1, 8, 16, 1, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 10, 9, 0 },
-    { 1, 9, 24, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
-    { 1, 10, 12, 3, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
-    { 2, 0, 28, 30, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 2, 1, 20, 28, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
-    { 2, 2, 12, 28, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 1, 0 },
-    { 2, 3, 12, 20, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 2, 20, 4, 0 },
-    { 2, 4, 20, 20, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 3, 20, 0 },
-    { 2, 5, 12, 12, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },
-    { 2, 6, 20, 12, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 8, 4, 5, 20, 0 },
-    { 2, 7, 12, 4, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 8, 0 },
-    { 2, 8, 20, 4, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 6, 7, 20, 0 },
-    { 2, 9, 8, 6, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
-    { 3, 0, 30, 25, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 3, 1, 14, 19, 1, 2, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
-    { 3, 2, 6, 23, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 3, 8, 20, 1, 0 },
-    { 3, 3, 6, 15, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
-    { 3, 4, 6, 7, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 3, 20, 5, 0 },
-    { 3, 5, 14, 3, 2, 2, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 6, 0 },
-    { 3, 6, 30, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
-    { 3, 7, 8, 3, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 3, 8, 8, 31, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 4, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
-    { 4, 1, 23, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 8, 0 },
-    { 4, 2, 15, 16, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 4, 5, 3, 1, 0 },
-    { 4, 3, 7, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
-    { 4, 4, 15, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
-    { 4, 5, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 4, 6, 3, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
-    { 4, 7, 17, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 4, 8, 31, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 5, 0, 19, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 5, 1, 17, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 5, 2, 17, 16, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 6, 0 },
-    { 5, 3, 17, 8, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 5, 0 },
-    { 5, 4, 9, 8, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 7, 20, 3, 0 },
-    { 5, 5, 25, 8, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 9, 6, 3, 20, 0 },
-    { 5, 6, 25, 16, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
-    { 5, 7, 9, 16, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
-    { 5, 8, 11, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 5, 9, 27, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 6, 0, 18, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 6, 1, 16, 24, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 3, 0 },
-    { 6, 2, 16, 16, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 4, 0 },
-    { 6, 3, 24, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 6, 4, 24, 16, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 7, 3, 2, 20, 0 },
-    { 6, 5, 8, 24, 4, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 6, 6, 8, 16, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
-    { 6, 7, 24, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
-    { 6, 8, 8, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 6, 20, 20, 0 },
-    { 6, 9, 24, 0, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 11, 20, 0 },
-    { 6, 10, 8, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 12, 0 },
-    { 6, 11, 20, 2, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
-    { 6, 12, 16, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
-    { 7, 0, 29, 21, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
-    { 7, 1, 13, 15, 2, 2, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 12, 0, 0 },
-    { 7, 2, 19, 11, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
-    { 7, 3, 23, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 6, 0 },
-    { 7, 4, 11, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 5, 0 },
-    { 7, 5, 19, 7, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 3, 0 },
-    { 7, 6, 31, 5, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 3, 20, 0 },
-    { 7, 7, 3, 5, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 4, 0 },
-    { 7, 8, 31, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 10, 20, 20, 0 },
-    { 7, 9, 3, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 11, 20, 20, 0 },
-    { 7, 10, 33, 21, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
-    { 7, 11, 5, 21, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
-    { 7, 12, 9, 21, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
-    { 8, 0, 31, 15, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 8, 1, 29, 19, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
-    { 8, 2, 21, 19, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 6, 9, 20, 1, 0 },
-    { 8, 3, 13, 19, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 7, 8, 4, 20, 0 },
-    { 8, 4, 5, 19, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 3, 0 },
-    { 8, 5, 7, 15, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 8, 6, 21, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 7, 20, 0 },
-    { 8, 7, 13, 11, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },
-    { 8, 8, 13, 27, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 9, 0 },
-    { 8, 9, 21, 27, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },
-    { 9, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 9, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 9, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
-    { 9, 3, 29, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 9, 4, 15, 8, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 5, 0 },
-    { 9, 5, 23, 4, 1, 2, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 4, 20, 0 },
-    { 9, 6, 7, 8, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 4, 0 },
-    { 9, 7, 7, 0, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
-    { 10, 0, 27, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 10, 1, 25, 25, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
-    { 10, 2, 25, 17, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 3, 1, 11, 20, 0 },
-    { 10, 3, 25, 9, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
-    { 10, 4, 25, 1, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },
-    { 10, 5, 17, 1, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 4, 0 },
-    { 10, 6, 9, 1, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },
-    { 10, 7, 9, 9, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 6, 8, 20, 20, 0 },
-    { 10, 8, 9, 17, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 7, 9, 20, 20, 0 },
-    { 10, 9, 9, 25, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 10, 20, 20, 0 },
-    { 10, 10, 11, 33, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
-    { 10, 11, 17, 17, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
-    { 11, 0, 11, 3, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 11, 1, 25, 7, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 2, 20, 20, 0 },
-    { 11, 2, 25, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 1, 9, 20, 20, 0 },
-    { 11, 3, 17, 15, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 8, 20, 20, 0 },
-    { 11, 4, 17, 7, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
-    { 11, 5, 9, 7, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 6, 20, 4, 0 },
-    { 11, 6, 9, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 7, 20, 20, 0 },
-    { 11, 7, 9, 23, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 8, 0 },
-    { 11, 8, 17, 23, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 3, 20, 7, 9, 0 },
-    { 11, 9, 25, 23, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },
-    { 11, 10, 27, 3, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 12, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 12, 1, 15, 24, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
-    { 12, 2, 23, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
-    { 12, 3, 7, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
-    { 12, 4, 19, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
-    { 12, 5, 3, 8, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
-    { 12, 6, 25, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
-    { 12, 7, 9, 4, 2, 0, 2, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
-    { 13, 0, 26, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
-    { 13, 1, 20, 17, 1, 2, 1, 0, 0, 7, 0, 0, 0, 0, 3, 0, 2, 20, 0 },
-    { 13, 2, 4, 17, 0, 2, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },
-    { 13, 3, 24, 9, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 1, 4, 20, 0 },
-    { 13, 4, 16, 9, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },
-    { 13, 5, 10, 33, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
-    { 13, 6, 8, 9, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
-    { 14, 0, 31, 17, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
-    { 14, 1, 29, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
-    { 14, 2, 13, 17, 1, 2, 1, 0, 0, 13, 0, 0, 0, 0, 3, 20, 4, 1, 0 },
-    { 14, 3, 17, 9, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 2, 20, 20, 0 },
-    { 14, 4, 5, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },
-    { 14, 5, 17, 1, 5, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 0, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 0, 1, 18, 29, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 10, 0, 20, 20, 0 },
+    { 0, 2, 18, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },    { 0, 3, 16, 9, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 5, 4, 0 },
+    { 0, 4, 24, 9, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 8, 3, 20, 0 },       { 0, 5, 8, 9, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 3, 0 },
+    { 0, 6, 24, 21, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 10, 20, 0 },     { 0, 7, 8, 21, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 10, 0 },
+    { 0, 8, 26, 17, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 6, 20, 20, 0 },      { 0, 9, 10, 17, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 7, 20, 20, 0 },
+    { 0, 10, 16, 21, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 6, 0 },     { 1, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 16, 25, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },      { 1, 2, 24, 25, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 1, 3, 8, 25, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },       { 1, 4, 24, 17, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 5, 20, 0 },
+    { 1, 5, 16, 17, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 7, 20, 6, 4, 0 },      { 1, 6, 8, 17, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 5, 0 },
+    { 1, 7, 16, 9, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },       { 1, 8, 16, 1, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 10, 9, 0 },
+    { 1, 9, 24, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },      { 1, 10, 12, 3, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
+    { 2, 0, 28, 30, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 2, 1, 20, 28, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
+    { 2, 2, 12, 28, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 1, 0 },      { 2, 3, 12, 20, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 2, 20, 4, 0 },
+    { 2, 4, 20, 20, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 3, 20, 0 },      { 2, 5, 12, 12, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },
+    { 2, 6, 20, 12, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 8, 4, 5, 20, 0 },       { 2, 7, 12, 4, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 8, 0 },
+    { 2, 8, 20, 4, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 6, 7, 20, 0 },       { 2, 9, 8, 6, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 3, 0, 30, 25, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },   { 3, 1, 14, 19, 1, 2, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
+    { 3, 2, 6, 23, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 3, 8, 20, 1, 0 },       { 3, 3, 6, 15, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 3, 4, 6, 7, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 3, 20, 5, 0 },        { 3, 5, 14, 3, 2, 2, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 6, 0 },
+    { 3, 6, 30, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },      { 3, 7, 8, 3, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 3, 8, 8, 31, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },      { 4, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 4, 1, 23, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 8, 0 },     { 4, 2, 15, 16, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 4, 5, 3, 1, 0 },
+    { 4, 3, 7, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },      { 4, 4, 15, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
+    { 4, 5, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },      { 4, 6, 3, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 4, 7, 17, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },    { 4, 8, 31, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 5, 0, 19, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 5, 1, 17, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 5, 2, 17, 16, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 6, 0 },      { 5, 3, 17, 8, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 5, 0 },
+    { 5, 4, 9, 8, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 7, 20, 3, 0 },        { 5, 5, 25, 8, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 9, 6, 3, 20, 0 },
+    { 5, 6, 25, 16, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },      { 5, 7, 9, 16, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
+    { 5, 8, 11, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },    { 5, 9, 27, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 6, 0, 18, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 6, 1, 16, 24, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 3, 0 },
+    { 6, 2, 16, 16, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 4, 0 },      { 6, 3, 24, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 6, 4, 24, 16, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 7, 3, 2, 20, 0 },       { 6, 5, 8, 24, 4, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 6, 6, 8, 16, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },       { 6, 7, 24, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 6, 8, 8, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 6, 20, 20, 0 },       { 6, 9, 24, 0, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 11, 20, 0 },
+    { 6, 10, 8, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 12, 0 },     { 6, 11, 20, 2, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 6, 12, 16, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },    { 7, 0, 29, 21, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 7, 1, 13, 15, 2, 2, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 12, 0, 0 },     { 7, 2, 19, 11, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
+    { 7, 3, 23, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 6, 0 },      { 7, 4, 11, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 5, 0 },
+    { 7, 5, 19, 7, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 3, 0 },       { 7, 6, 31, 5, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 3, 20, 0 },
+    { 7, 7, 3, 5, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 4, 0 },       { 7, 8, 31, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 10, 20, 20, 0 },
+    { 7, 9, 3, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 11, 20, 20, 0 },      { 7, 10, 33, 21, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 7, 11, 5, 21, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 20, 20, 20, 0 },     { 7, 12, 9, 21, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 8, 0, 31, 15, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },   { 8, 1, 29, 19, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
+    { 8, 2, 21, 19, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 6, 9, 20, 1, 0 },      { 8, 3, 13, 19, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 7, 8, 4, 20, 0 },
+    { 8, 4, 5, 19, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 3, 0 },       { 8, 5, 7, 15, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 8, 6, 21, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 7, 20, 0 },      { 8, 7, 13, 11, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },
+    { 8, 8, 13, 27, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 9, 0 },      { 8, 9, 21, 27, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },
+    { 9, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },   { 9, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 9, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },      { 9, 3, 29, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 9, 4, 15, 8, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 5, 0 },       { 9, 5, 23, 4, 1, 2, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 4, 20, 0 },
+    { 9, 6, 7, 8, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 4, 0 },        { 9, 7, 7, 0, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 10, 0, 27, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },  { 10, 1, 25, 25, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 10, 2, 25, 17, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 3, 1, 11, 20, 0 },     { 10, 3, 25, 9, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 10, 4, 25, 1, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },      { 10, 5, 17, 1, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 4, 0 },
+    { 10, 6, 9, 1, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },      { 10, 7, 9, 9, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 6, 8, 20, 20, 0 },
+    { 10, 8, 9, 17, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 7, 9, 20, 20, 0 },      { 10, 9, 9, 25, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 10, 20, 20, 0 },
+    { 10, 10, 11, 33, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 9, 20, 20, 20, 0 }, { 10, 11, 17, 17, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 11, 0, 11, 3, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 5, 20, 20, 0 },   { 11, 1, 25, 7, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 2, 20, 20, 0 },
+    { 11, 2, 25, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 1, 9, 20, 20, 0 },     { 11, 3, 17, 15, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 8, 20, 20, 0 },
+    { 11, 4, 17, 7, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },     { 11, 5, 9, 7, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 6, 20, 4, 0 },
+    { 11, 6, 9, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 7, 20, 20, 0 },      { 11, 7, 9, 23, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 8, 0 },
+    { 11, 8, 17, 23, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 3, 20, 7, 9, 0 },     { 11, 9, 25, 23, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },
+    { 11, 10, 27, 3, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },  { 12, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 12, 1, 15, 24, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },     { 12, 2, 23, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 12, 3, 7, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },      { 12, 4, 19, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 12, 5, 3, 8, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },       { 12, 6, 25, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 12, 7, 9, 4, 2, 0, 2, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },      { 13, 0, 26, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 13, 1, 20, 17, 1, 2, 1, 0, 0, 7, 0, 0, 0, 0, 3, 0, 2, 20, 0 },      { 13, 2, 4, 17, 0, 2, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },
+    { 13, 3, 24, 9, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 1, 4, 20, 0 },      { 13, 4, 16, 9, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },
+    { 13, 5, 10, 33, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 2, 20, 20, 20, 0 },  { 13, 6, 8, 9, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
+    { 14, 0, 31, 17, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },  { 14, 1, 29, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
+    { 14, 2, 13, 17, 1, 2, 1, 0, 0, 13, 0, 0, 0, 0, 3, 20, 4, 1, 0 },     { 14, 3, 17, 9, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 2, 20, 20, 0 },
+    { 14, 4, 5, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },      { 14, 5, 17, 1, 5, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
     { 14, 6, 7, 17, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
 };
 GIMMICKDATA D125_gim[8] = {
-    { 4, 8, 25265, 15046, 0, 0, 0, 3 },
-    { 4, 8, 24750, 15046, 0, 0, 0, 3 },
-    { 4, 8, 24234, 15046, 0, 0, 0, 3 },
-    { 4, 6, 4359, 15000, 0, 0, 0, 2 },
-    { 4, 6, 3796, 15000, 0, 0, 0, 2 },
-    { 4, 6, 3328, 15000, 0, 0, 0, 2 },
-    { 14, 5, 15750, 3796, 2, 0, 0, 1 },
-    { 13, 2, 15000, 18703, 2, 0, 0, 0 },
+    { 4, 8, 25265, 15046, 0, 0, 0, 3 }, { 4, 8, 24750, 15046, 0, 0, 0, 3 }, { 4, 8, 24234, 15046, 0, 0, 0, 3 }, { 4, 6, 4359, 15000, 0, 0, 0, 2 },
+    { 4, 6, 3796, 15000, 0, 0, 0, 2 },  { 4, 6, 3328, 15000, 0, 0, 0, 2 },  { 14, 5, 15750, 3796, 2, 0, 0, 1 }, { 13, 2, 15000, 18703, 2, 0, 0, 0 },
 };
 #include "source/mapmsg.h"
 float dungeonFog[36] = {
-    0.0f, 10.0f, 15.0f, 200.0f, 4000.0f, 80.0f, 55.0f, 75.0f, 80.0f,
-    10.0f, 80.0f, 120.0f, 0.0f, 4000.0f, 50.0f, 50.0f, 60.0f, 70.0f,
-    10.0f, 10.0f, 20.0f, 0.0f, 5000.0f, 80.0f, 60.0f, 60.0f, 80.0f,
-    100.0f, 0.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 90.0f, 30.0f, 120.0f,
+    0.0f,  10.0f, 15.0f, 200.0f, 4000.0f, 80.0f, 55.0f, 75.0f, 80.0f, 10.0f,  80.0f, 120.0f, 0.0f, 4000.0f, 50.0f, 50.0f, 60.0f, 70.0f,
+    10.0f, 10.0f, 20.0f, 0.0f,   5000.0f, 80.0f, 60.0f, 60.0f, 80.0f, 100.0f, 0.0f,  120.0f, 0.0f, 4000.0f, 60.0f, 90.0f, 30.0f, 120.0f,
 };
 float dungeonFog_TEX[36] = {
-    0.0f, 30.0f, 20.0f, 200.0f, 7000.0f, 100.0f, 50.0f, 60.0f, 60.0f,
-    30.0f, 5.0f, 10.0f, 0.0f, 4000.0f, 60.0f, 80.0f, 60.0f, 30.0f,
-    40.0f, 10.0f, 0.0f, 200.0f, 4000.0f, 60.0f, 80.0f, 30.0f, 30.0f,
-    15.0f, 15.0f, 5.0f, 200.0f, 5000.0f, 85.0f, 50.0f, 70.0f, 40.0f,
+    0.0f,  30.0f, 20.0f, 200.0f, 7000.0f, 100.0f, 50.0f, 60.0f, 60.0f, 30.0f, 5.0f,  10.0f, 0.0f,   4000.0f, 60.0f, 80.0f, 60.0f, 30.0f,
+    40.0f, 10.0f, 0.0f,  200.0f, 4000.0f, 60.0f,  80.0f, 30.0f, 30.0f, 15.0f, 15.0f, 5.0f,  200.0f, 5000.0f, 85.0f, 50.0f, 70.0f, 40.0f,
 };
 float dungeonFog_C1[36] = {
-    0.0f, 10.0f, 30.0f, 300.0f, 3000.0f, 80.0f, 40.0f, 50.0f, 60.0f,
-    45.0f, 35.0f, 10.0f, 0.0f, 3000.0f, 75.0f, 50.0f, 40.0f, 20.0f,
-    0.0f, 20.0f, 20.0f, 0.0f, 4000.0f, 90.0f, 50.0f, 55.0f, 60.0f,
-    0.0f, 5.0f, 15.0f, 0.0f, 5000.0f, 80.0f, 50.0f, 60.0f, 70.0f,
+    0.0f, 10.0f, 30.0f, 300.0f, 3000.0f, 80.0f, 40.0f, 50.0f, 60.0f, 45.0f, 35.0f, 10.0f, 0.0f, 3000.0f, 75.0f, 50.0f, 40.0f, 20.0f,
+    0.0f, 20.0f, 20.0f, 0.0f,   4000.0f, 90.0f, 50.0f, 55.0f, 60.0f, 0.0f,  5.0f,  15.0f, 0.0f, 5000.0f, 80.0f, 50.0f, 60.0f, 70.0f,
 };
 float dungeonFog_C2[36] = {
-    30.0f, 20.0f, 10.0f, 300.0f, 4000.0f, 70.0f, 50.0f, 40.0f, 10.0f,
-    35.0f, 20.0f, 40.0f, 0.0f, 3000.0f, 75.0f, 40.0f, 20.0f, 60.0f,
-    10.0f, 20.0f, 30.0f, 0.0f, 4000.0f, 70.0f, 20.0f, 40.0f, 50.0f,
-    20.0f, 45.0f, 45.0f, 200.0f, 4000.0f, 80.0f, 20.0f, 60.0f, 50.0f,
+    30.0f, 20.0f, 10.0f, 300.0f, 4000.0f, 70.0f, 50.0f, 40.0f, 10.0f, 35.0f, 20.0f, 40.0f, 0.0f,   3000.0f, 75.0f, 40.0f, 20.0f, 60.0f,
+    10.0f, 20.0f, 30.0f, 0.0f,   4000.0f, 70.0f, 20.0f, 40.0f, 50.0f, 20.0f, 45.0f, 45.0f, 200.0f, 4000.0f, 80.0f, 20.0f, 60.0f, 50.0f,
 };
 float dungeonFog_TEX_C1[36] = {
-    40.0f, 20.0f, 40.0f, 300.0f, 6000.0f, 90.0f, 50.0f, 20.0f, 60.0f,
-    40.0f, 50.0f, 100.0f, 0.0f, 4000.0f, 60.0f, 40.0f, 40.0f, 70.0f,
-    30.0f, 10.0f, 40.0f, 0.0f, 5000.0f, 80.0f, 50.0f, 40.0f, 80.0f,
-    30.0f, 60.0f, 60.0f, 0.0f, 5000.0f, 80.0f, 30.0f, 80.0f, 60.0f,
+    40.0f, 20.0f, 40.0f, 300.0f, 6000.0f, 90.0f, 50.0f, 20.0f, 60.0f, 40.0f, 50.0f, 100.0f, 0.0f, 4000.0f, 60.0f, 40.0f, 40.0f, 70.0f,
+    30.0f, 10.0f, 40.0f, 0.0f,   5000.0f, 80.0f, 50.0f, 40.0f, 80.0f, 30.0f, 60.0f, 60.0f,  0.0f, 5000.0f, 80.0f, 30.0f, 80.0f, 60.0f,
 };
 float dungeonFog_TEX_C2[36] = {
-    20.0f, 20.0f, 30.0f, 300.0f, 3000.0f, 80.0f, 40.0f, 30.0f, 70.0f,
-    40.0f, 60.0f, 20.0f, 0.0f, 2000.0f, 60.0f, 40.0f, 60.0f, 30.0f,
-    35.0f, 15.0f, 45.0f, 200.0f, 4000.0f, 70.0f, 50.0f, 10.0f, 40.0f,
-    40.0f, 15.0f, 45.0f, 200.0f, 4000.0f, 75.0f, 40.0f, 20.0f, 60.0f,
+    20.0f, 20.0f, 30.0f, 300.0f, 3000.0f, 80.0f, 40.0f, 30.0f, 70.0f, 40.0f, 60.0f, 20.0f, 0.0f,   2000.0f, 60.0f, 40.0f, 60.0f, 30.0f,
+    35.0f, 15.0f, 45.0f, 200.0f, 4000.0f, 70.0f, 50.0f, 10.0f, 40.0f, 40.0f, 15.0f, 45.0f, 200.0f, 4000.0f, 75.0f, 40.0f, 20.0f, 60.0f,
 };
 float dungeonFog_hacked[36] = {
-    0.0f, 10.0f, 30.0f, 200.0f, 4000.0f, 80.0f, 35.0f, 75.0f, 100.0f,
-    0.0f, 80.0f, 140.0f, 0.0f, 4000.0f, 50.0f, 30.0f, 60.0f, 90.0f,
-    10.0f, 20.0f, 20.0f, 0.0f, 5000.0f, 80.0f, 20.0f, 50.0f, 60.0f,
-    80.0f, 20.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 60.0f, 50.0f, 120.0f,
+    0.0f,  10.0f, 30.0f, 200.0f, 4000.0f, 80.0f, 35.0f, 75.0f, 100.0f, 0.0f,  80.0f, 140.0f, 0.0f, 4000.0f, 50.0f, 30.0f, 60.0f, 90.0f,
+    10.0f, 20.0f, 20.0f, 0.0f,   5000.0f, 80.0f, 20.0f, 50.0f, 60.0f,  80.0f, 20.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 60.0f, 50.0f, 120.0f,
 };
 float dungeonFog_hacked_C1[36] = {
-    0.0f, 10.0f, 30.0f, 200.0f, 4000.0f, 80.0f, 35.0f, 75.0f, 100.0f,
-    0.0f, 80.0f, 140.0f, 0.0f, 4000.0f, 50.0f, 30.0f, 60.0f, 90.0f,
-    10.0f, 20.0f, 20.0f, 0.0f, 5000.0f, 80.0f, 20.0f, 50.0f, 60.0f,
-    80.0f, 20.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 60.0f, 50.0f, 120.0f,
+    0.0f,  10.0f, 30.0f, 200.0f, 4000.0f, 80.0f, 35.0f, 75.0f, 100.0f, 0.0f,  80.0f, 140.0f, 0.0f, 4000.0f, 50.0f, 30.0f, 60.0f, 90.0f,
+    10.0f, 20.0f, 20.0f, 0.0f,   5000.0f, 80.0f, 20.0f, 50.0f, 60.0f,  80.0f, 20.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 60.0f, 50.0f, 120.0f,
 };
 float dungeonFog_hacked_C2[36] = {
-    0.0f, 10.0f, 30.0f, 200.0f, 4000.0f, 80.0f, 35.0f, 75.0f, 100.0f,
-    0.0f, 80.0f, 140.0f, 0.0f, 4000.0f, 50.0f, 30.0f, 60.0f, 90.0f,
-    10.0f, 20.0f, 20.0f, 0.0f, 5000.0f, 80.0f, 20.0f, 50.0f, 60.0f,
-    80.0f, 20.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 60.0f, 50.0f, 120.0f,
+    0.0f,  10.0f, 30.0f, 200.0f, 4000.0f, 80.0f, 35.0f, 75.0f, 100.0f, 0.0f,  80.0f, 140.0f, 0.0f, 4000.0f, 50.0f, 30.0f, 60.0f, 90.0f,
+    10.0f, 20.0f, 20.0f, 0.0f,   5000.0f, 80.0f, 20.0f, 50.0f, 60.0f,  80.0f, 20.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 60.0f, 50.0f, 120.0f,
 };
 float dungeonFog_hacked_TEX[36] = {
-    0.0f, 30.0f, 40.0f, 200.0f, 7000.0f, 100.0f, 35.0f, 55.0f, 60.0f,
-    60.0f, 50.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 30.0f, 20.0f, 60.0f,
-    10.0f, 20.0f, 25.0f, 200.0f, 4000.0f, 60.0f, 20.0f, 45.0f, 50.0f,
-    40.0f, 70.0f, 100.0f, 200.0f, 5000.0f, 85.0f, 30.0f, 70.0f, 90.0f,
+    0.0f,  30.0f, 40.0f, 200.0f, 7000.0f, 100.0f, 35.0f, 55.0f, 60.0f, 60.0f, 50.0f, 120.0f, 0.0f,   4000.0f, 60.0f, 30.0f, 20.0f, 60.0f,
+    10.0f, 20.0f, 25.0f, 200.0f, 4000.0f, 60.0f,  20.0f, 45.0f, 50.0f, 40.0f, 70.0f, 100.0f, 200.0f, 5000.0f, 85.0f, 30.0f, 70.0f, 90.0f,
 };
 float dungeonFog_hacked_TEX_C1[36] = {
-    0.0f, 30.0f, 40.0f, 200.0f, 7000.0f, 100.0f, 35.0f, 55.0f, 60.0f,
-    60.0f, 50.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 30.0f, 20.0f, 60.0f,
-    10.0f, 20.0f, 25.0f, 200.0f, 4000.0f, 60.0f, 20.0f, 45.0f, 50.0f,
-    40.0f, 70.0f, 100.0f, 200.0f, 5000.0f, 85.0f, 30.0f, 70.0f, 90.0f,
+    0.0f,  30.0f, 40.0f, 200.0f, 7000.0f, 100.0f, 35.0f, 55.0f, 60.0f, 60.0f, 50.0f, 120.0f, 0.0f,   4000.0f, 60.0f, 30.0f, 20.0f, 60.0f,
+    10.0f, 20.0f, 25.0f, 200.0f, 4000.0f, 60.0f,  20.0f, 45.0f, 50.0f, 40.0f, 70.0f, 100.0f, 200.0f, 5000.0f, 85.0f, 30.0f, 70.0f, 90.0f,
 };
 float dungeonFog_hacked_TEX_C2[36] = {
-    0.0f, 30.0f, 40.0f, 200.0f, 7000.0f, 100.0f, 35.0f, 55.0f, 60.0f,
-    60.0f, 50.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 40.0f, 50.0f, 90.0f,
-    10.0f, 20.0f, 25.0f, 200.0f, 4000.0f, 60.0f, 20.0f, 45.0f, 50.0f,
-    40.0f, 70.0f, 100.0f, 200.0f, 5000.0f, 85.0f, 30.0f, 70.0f, 90.0f,
+    0.0f,  30.0f, 40.0f, 200.0f, 7000.0f, 100.0f, 35.0f, 55.0f, 60.0f, 60.0f, 50.0f, 120.0f, 0.0f,   4000.0f, 60.0f, 40.0f, 50.0f, 90.0f,
+    10.0f, 20.0f, 25.0f, 200.0f, 4000.0f, 60.0f,  20.0f, 45.0f, 50.0f, 40.0f, 70.0f, 100.0f, 200.0f, 5000.0f, 85.0f, 30.0f, 70.0f, 90.0f,
 };
 float dungeonFog_forest[36] = {
-    60.0f, 100.0f, 110.0f, 1000.0f, 7000.0f, 75.0f, 50.0f, 70.0f, 70.0f,
-    15.0f, 10.0f, 20.0f, 1000.0f, 5000.0f, 80.0f, 100.0f, 60.0f, 40.0f,
-    40.0f, 30.0f, 40.0f, 0.0f, 3000.0f, 90.0f, 30.0f, 10.0f, 50.0f,
-    50.0f, 70.0f, 80.0f, 1000.0f, 5000.0f, 80.0f, 40.0f, 50.0f, 70.0f,
+    60.0f, 100.0f, 110.0f, 1000.0f, 7000.0f, 75.0f, 50.0f, 70.0f, 70.0f, 15.0f, 10.0f, 20.0f, 1000.0f, 5000.0f, 80.0f, 100.0f, 60.0f, 40.0f,
+    40.0f, 30.0f,  40.0f,  0.0f,    3000.0f, 90.0f, 30.0f, 10.0f, 50.0f, 50.0f, 70.0f, 80.0f, 1000.0f, 5000.0f, 80.0f, 40.0f,  50.0f, 70.0f,
 };
 EDITDUNGEON EditDungeon[90] = {
     { 14, 0, (ROOMDATA*)D0001_room, 10, (GIMMICKDATA*)D0001_gim, 15 },  { 17, 0, (ROOMDATA*)D0021_room, 20, (GIMMICKDATA*)D0021_gim, 10 },
@@ -5759,9 +3203,8 @@ public:
 }; /* size 0x20 */
 typedef char check_size_KUJIRA_SMOKE[sizeof(KUJIRA_SMOKE) == 0x20 ? 1 : -1];
 
-// Unused; retail's link dropped it
+// Unused
 KUJIRA_SMOKE kujiraSmoke[6];
-#line 686
 void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
 {
     int i;
@@ -5776,89 +3219,114 @@ void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
         info->roomNum = edit->roomname[i].index;
 
         if (saveData->CheckAreaBan(game->GetField(), game->GetDungeon(), info->lvl, info->roomNum)) {
-            if (edit->roomname[i].next0 != 20) info->prevRoom = edit->roomname[i].next0;
-            if (edit->roomname[i].next1 != 20) info->prevRoom = edit->roomname[i].next1;
-            if (edit->roomname[i].next2 != 20) info->prevRoom = edit->roomname[i].next2;
-            if (edit->roomname[i].next3 != 20) info->prevRoom = edit->roomname[i].next3;
+            if (edit->roomname[i].next0 != 20) {
+                info->prevRoom = edit->roomname[i].next0;
+            }
+            if (edit->roomname[i].next1 != 20) {
+                info->prevRoom = edit->roomname[i].next1;
+            }
+            if (edit->roomname[i].next2 != 20) {
+                info->prevRoom = edit->roomname[i].next2;
+            }
+            if (edit->roomname[i].next3 != 20) {
+                info->prevRoom = edit->roomname[i].next3;
+            }
             return;
         }
     }
 
-
     info->lvl = -1;
-
 }
 
-// FAKEMATCH
-static int DroppedBG()
-{
-    return worldman->GetBG();
-}
-
-#line 754
 static int CheckBossEffect()
 {
     switch (game->field) {
-
-
     case 17:
-        if (saveData->eventFlag[14] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[14] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 19:
-        if (saveData->eventFlag[18] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[18] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 18:
-        if (saveData->eventFlag[17] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[17] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 21:
-        if (saveData->eventFlag[21] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[21] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 22:
-        if (saveData->eventFlag[24] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[24] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
 
     case 44:
-        if (saveData->eventFlag[104] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[104] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 45:
-        if (saveData->eventFlag[105] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[105] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 50:
-        if (saveData->eventFlag[113] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[113] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
 
     case 72:
-        if (saveData->eventFlag[206] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[206] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 74:
-        if (saveData->eventFlag[209] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[209] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 75:
-        if (saveData->eventFlag[213] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[213] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 76:
-        if (saveData->eventFlag[214] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[214] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
-
 
     case 100:
-        if (saveData->eventFlag[302] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[302] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 107:
-        if (saveData->eventFlag[307] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[307] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 103:
     case 104:
     case 105:
     case 106:
-        if (saveData->eventFlag[311] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[311] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
     case 108:
-        if (saveData->eventFlag[312] & 0x4000000000000000L) return 0;
+        if (saveData->eventFlag[312] & 0x4000000000000000L) {
+            return 0;
+        }
         break;
-
-
-
 
     case 23:
     case 25:
@@ -5872,25 +3340,24 @@ static int CheckBossEffect()
         return 1;
     }
 
-
     return 1;
 }
 
-#line 830
 EDITDUNGEON* GetEditDungeonPtr(int val)
 {
     int i;
 
     if (val) {
         for (i = 0; i < sizeof(EditDungeon) / sizeof(EditDungeon[0]); i++) {
-            if (val == EditDungeon[i].evNumber) { return &EditDungeon[i]; }
+            if (val == EditDungeon[i].evNumber) {
+                return &EditDungeon[i];
+            }
         }
     }
 
     return 0;
 }
 
-#line 844
 static int ChooseRoomSize()
 {
     int exit;
@@ -5899,20 +3366,22 @@ static int ChooseRoomSize()
     exit = 1;
 
     if (volumeNum == 1 && (game->server == 0 || game->server == 1)) {
-        if (s < 20) exit = 0;
-        else if (s < 50) exit = 2;
+        if (s < 20) {
+            exit = 0;
+        }
+        else if (s < 50) {
+            exit = 2;
+        }
     }
-    else if (s < 20) exit = 0;
-    else if (s < 40) exit = 2;
-
-
-
-
-
+    else if (s < 20) {
+        exit = 0;
+    }
+    else if (s < 40) {
+        exit = 2;
+    }
 
     return exit;
 }
-#line 859
 
 FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
 {
@@ -5924,7 +3393,6 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     float blocksize;
     int s;
 
-    exit = 0; // UNUSED: for DWARF
     blocksize = 750.0f;
     x = y = 40;
     roomNumber = 0;
@@ -5941,13 +3409,16 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
 
     switch (size) {
     case 0:
-        door = 1; roomsize = 4;
+        door = 1;
+        roomsize = 4;
         break;
     case 1:
-        door = 3; roomsize = 8;
+        door = 3;
+        roomsize = 8;
         break;
     case 2:
-        door = 7; roomsize = 16;
+        door = 7;
+        roomsize = 16;
         break;
     }
 
@@ -5956,7 +3427,9 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     pos[0] = blocksize * (x + roomsize / 2);
     pos[1] = blocksize * (y + roomsize / 2);
     exitNum = 1;
-    for (i = 0; i < 4; i++) { exitSize[i] = 0x80; }
+    for (i = 0; i < 4; i++) {
+        exitSize[i] = 0x80;
+    }
 
     if (!(direc & 2)) {
         direc = 2;
@@ -5966,7 +3439,8 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     for (j = y; j < y + roomsize; j++) {
         for (i = x; i < x + roomsize; i++) {
             RealMap[level][i][j].here = 0;
-        } }
+        }
+    }
 
     if (direc & 1) {
         RealMap[level][x + door][y].d = 1;
@@ -5998,7 +3472,6 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
     int exit;
     float blocksize;
 
-    exit = 0; // UNUSED: for DWARF
     blocksize = 750.0f;
     x = xpos;
     y = ypos;
@@ -6009,29 +3482,36 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
     size = s;
     switch (s) {
     case 0:
-        door = 1; roomsize = 4;
+        door = 1;
+        roomsize = 4;
         break;
     case 1:
-        door = 3; roomsize = 8;
+        door = 3;
+        roomsize = 8;
         break;
     case 2:
-        door = 7; roomsize = 16;
+        door = 7;
+        roomsize = 16;
         break;
     }
 
     for (j = y; j < y + roomsize; j++) {
         for (i = x; i < x + roomsize; i++) {
             RealMap[level][i][j].here = n;
-        } }
+        }
+    }
 
     pos[0] = blocksize * (x + roomsize / 2);
     pos[1] = blocksize * (y + roomsize / 2);
 retry:
     exitNum = fieldrand(4000) / 1000;
-    if (!exitNum) { exitNum = 1;
+    if (!exitNum) {
+        exitNum = 1;
     }
 
-    for (i = 0; i < 4; i++) { exitSize[i] = 0x80; }
+    for (i = 0; i < 4; i++) {
+        exitSize[i] = 0x80;
+    }
 
     i = exitNum;
     while (i) {
@@ -6094,7 +3574,9 @@ retry:
     if (level == worldman->dungeonLevelNum - 1) {
         for (i = 0; i < 4; i++) {
             if (exitSize[i] != 0x80) {
-                exitSize[i] = 1; } }
+                exitSize[i] = 1;
+            }
+        }
     }
 
     if (oldDirec & 1) {
@@ -6118,7 +3600,6 @@ retry:
     }
 }
 
-#line 1113
 int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
 {
     int i;
@@ -6127,8 +3608,9 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
     int loopsize;
     int door;
     int ofs;
-    if (exitSize[d] == 0x80) return 0;
-
+    if (exitSize[d] == 0x80) {
+        return 0;
+    }
 
     switch (size) {
     case 0:
@@ -6144,7 +3626,6 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
         roomsize = 16;
         break;
     }
-
 
     switch (exitSize[d]) {
     case 0:
@@ -6194,7 +3675,6 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
         break;
     }
 
-
     switch (d) {
     case 0:
         nextX[d] = x + ofs;
@@ -6214,19 +3694,27 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
         break;
     }
 
-    if (nextX[d] >= 80 || nextX[d] < 0) return 0;
-    if (nextY[d] >= 80 || nextY[d] < 0) return 0;
+    if (nextX[d] >= 80 || nextX[d] < 0) {
+        return 0;
+    }
+    if (nextY[d] >= 80 || nextY[d] < 0) {
+        return 0;
+    }
 
-    for (j = nextY[d]; j < nextY[d] + loopsize; j++)
+    for (j = nextY[d]; j < nextY[d] + loopsize; j++) {
         for (i = nextX[d]; i < nextX[d] + loopsize; i++) {
-
-            if (i >= 80 || j >= 80) return 0;
-            if (RealMap[level][i][j].here != 15) return 0;
+            if (i >= 80 || j >= 80) {
+                return 0;
+            }
+            if (RealMap[level][i][j].here != 15) {
+                return 0;
+            }
         }
+    }
 
-
-    if (!flag) return 1;
-
+    if (!flag) {
+        return 1;
+    }
 
     switch (d) {
     case 0:
@@ -6254,14 +3742,12 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
     return 1;
 }
 
-#line 1247
 unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
 {
     int roomsize;
     int door;
     int d;
     d = 0;
-
 
     switch (size) {
     case 0:
@@ -6278,12 +3764,8 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
         break;
     }
 
-
     if (y - 1 > 0 && RealMap[level][x + door][y].d) {
         if (RealMap[level][x + door][y - 1].d && RealMap[level][x + door + 1][y - 1].d) {
-
-
-
             RealMap[level][x + door][y].next = RealMap[level][x + door][y - 1].here;
             RealMap[level][x + door + 1][y].next = RealMap[level][x + door][y - 1].here;
             d |= 1;
@@ -6292,7 +3774,6 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
 
     if (y + roomsize < 80 && RealMap[level][x + door][y + roomsize - 1].d) {
         if (RealMap[level][x + door][y + roomsize].d && RealMap[level][x + door + 1][y + roomsize].d) {
-
             RealMap[level][x + door][y + roomsize - 1].next = RealMap[level][x + door][y + roomsize].here;
             RealMap[level][x + door + 1][y + roomsize - 1].next = RealMap[level][x + door + 1][y + roomsize].here;
 
@@ -6302,7 +3783,6 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
 
     if (x - 1 > 0 && RealMap[level][x][y + door].d) {
         if (RealMap[level][x - 1][y + door].d && RealMap[level][x - 1][y + door + 1].d) {
-
             RealMap[level][x][y + door].next = RealMap[level][x - 1][y + door].here;
             RealMap[level][x][y + door + 1].next = RealMap[level][x - 1][y + door + 1].here;
 
@@ -6312,7 +3792,6 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
 
     if (x + roomsize < 80 && RealMap[level][x + roomsize - 1][y + door].d) {
         if (RealMap[level][x + roomsize][y + door].d && RealMap[level][x + roomsize][y + door + 1].d) {
-
             RealMap[level][x + roomsize - 1][y + door].next = RealMap[level][x + roomsize][y + door].here;
             RealMap[level][x + roomsize - 1][y + door + 1].next = RealMap[level][x + roomsize][y + door + 1].here;
 
@@ -6322,7 +3801,6 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
     return d;
 }
 
-#line 1276
 static inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color & 0xFFFFFF;
@@ -6399,7 +3877,9 @@ DUNGEON::DUNGEON(int c)
         water[i] = 0;
     }
 
-    for (i = 0; i < 20; ++i) { leaf[i] = 0; }
+    for (i = 0; i < 20; ++i) {
+        leaf[i] = 0;
+    }
 
     directLight = 0;
     for (i = 0; i < 32; ++i) {
@@ -6412,7 +3892,9 @@ DUNGEON::DUNGEON(int c)
     }
 
     type = worldman->GetDungeonType();
-    if (worldman->texType == 1) { ccs = ccStream::GetCCSAdrs(DungeonName2[worldman->GetDungeonType() * 2 + 1]); }
+    if (worldman->texType == 1) {
+        ccs = ccStream::GetCCSAdrs(DungeonName2[worldman->GetDungeonType() * 2 + 1]);
+    }
     else {
         ccs = ccStream::GetCCSAdrs(DungeonName[worldman->GetDungeonType() * 2 + 1]);
     }
@@ -6441,10 +3923,12 @@ DUNGEON::DUNGEON(int c)
         case 1:
         case 2:
         case 3:
-            if (worldman->clutType == 3) { SetClutList("c1");
+            if (worldman->clutType == 3) {
+                SetClutList("c1");
             }
 
-            if (worldman->clutType == 4) { SetClutList("c2");
+            if (worldman->clutType == 4) {
+                SetClutList("c2");
             }
             break;
         }
@@ -6575,21 +4059,27 @@ DUNGEON::DUNGEON(int c)
     worldman->mapLayer->SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
     map1 = new ccMask(50, 5);
     map1->SetDrawLayer(worldman->mapLayer);
-    if (worldman->texType == 1) { map1->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1); }
+    if (worldman->texType == 1) {
+        map1->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
+    }
     else {
         map1->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
     }
 
     map = new ccMask(2, 0);
     SetMaskLayer(map, worldman->mapLayer);
-    if (worldman->texType == 1) { map->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1); }
+    if (worldman->texType == 1) {
+        map->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
+    }
     else {
         map->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
     }
 
     map2 = new ccMask(2, 0);
     SetMaskLayer(map2, worldman->mapLayer);
-    if (worldman->texType == 1) { map2->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1); }
+    if (worldman->texType == 1) {
+        map2->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1);
+    }
     else {
         map2->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1);
     }
@@ -6608,7 +4098,8 @@ DUNGEON::DUNGEON(int c)
             flag[i][j] = 0;
             room[i][j] = 0;
             minimap[i][j].flag = 0;
-        } }
+        }
+    }
 
     for (k = 0; k < maxFloor; ++k) {
         for (i = 0; i < 80; ++i) {
@@ -6616,14 +4107,19 @@ DUNGEON::DUNGEON(int c)
                 realmap[k][i][j].d = 0;
                 realmap[k][i][j].next = 15;
                 realmap[k][i][j].here = 15;
-            } } }
+            }
+        }
+    }
 
-    for (i = 0; i < maxFloor * 15; ++i) { roomdata[i].floor = maxFloor; }
+    for (i = 0; i < maxFloor * 15; ++i) {
+        roomdata[i].floor = maxFloor;
+    }
 
     edit = FindEditDungeon(worldman->eventAreaNumber, code);
     if (edit) {
         for (i = 0; i < edit->roomnum; ++i) {
-            memcpy(&roomdata[i], &edit->roomname[i], sizeof(ROOMDATA)); }
+            memcpy(&roomdata[i], &edit->roomname[i], sizeof(ROOMDATA));
+        }
     }
 
     sceVu0FVECTOR color = { 0.7f, 0.7f, 0.7f, 0.0f };
@@ -6639,12 +4135,24 @@ DUNGEON::DUNGEON(int c)
     for (k = 0; k < maxFloor; ++k) {
         for (j = 0; j < 200; ++j) {
             for (i = 0; i < 200; ++i) {
-                smallmap[k][i][j] = 0; } } }
+                smallmap[k][i][j] = 0;
+            }
+        }
+    }
 
-    desc.flag = 0x50; desc.psm = 0; desc.tw = 7; desc.th = 7; desc.aref = 0x70; desc.mipmap = 0;
-    desc.pos[0].x = 896; desc.pos[0].y = 0;
-    ccTexChunk* texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc); texChunk = texc;
-    for (i = 0; i < 4; ++i) { door[i] = 0; }
+    desc.flag = 0x50;
+    desc.psm = 0;
+    desc.tw = 7;
+    desc.th = 7;
+    desc.aref = 0x70;
+    desc.mipmap = 0;
+    desc.pos[0].x = 896;
+    desc.pos[0].y = 0;
+    ccTexChunk* texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+    texChunk = texc;
+    for (i = 0; i < 4; ++i) {
+        door[i] = 0;
+    }
 
     worldman->specialRoom = -1;
     BG[0] = 0;
@@ -6731,20 +4239,25 @@ DUNGEON::DUNGEON(int c)
         BG[4]->SetFogSw(0);
     }
 
-    for (i = 0; i < 60; ++i) { fire[i] = 0; }
+    for (i = 0; i < 60; ++i) {
+        fire[i] = 0;
+    }
 
     if (type == 9) {
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     }
 }
 
-#line 1719
 DUNGEON::~DUNGEON()
 {
     int i;
     int j;
-    for (i = 0; i < 60; i++) { delete fire[i]; }
-    for (i = 0; i < 20; i++) { delete leaf[i]; }
+    for (i = 0; i < 60; i++) {
+        delete fire[i];
+    }
+    for (i = 0; i < 20; i++) {
+        delete leaf[i];
+    }
 
     delete tree;
 
@@ -6764,11 +4277,18 @@ DUNGEON::~DUNGEON()
     delete blockObject;
     blockObject = 0;
 
-    for (i = 0; i < 4; i++) { delete door[i]; }
+    for (i = 0; i < 4; i++) {
+        delete door[i];
+    }
 
-    if (directLight) { cc3d->lightGrp.DelGrp(directLight);
-    } for (i = 0; i < maxFloor; i++)
-        for (j = 0; j < 15; j++) { delete room[i][j]; }
+    if (directLight) {
+        cc3d->lightGrp.DelGrp(directLight);
+    }
+    for (i = 0; i < maxFloor; i++) {
+        for (j = 0; j < 15; j++) {
+            delete room[i][j];
+        }
+    }
 
     for (i = 0; i < 5; i++) {
         delete firefly[i];
@@ -6804,24 +4324,17 @@ DUNGEON::~DUNGEON()
     delete[] pos;
     delete[] startpos;
 }
-#line 1727
 
-// FAKEMATCH. Both room builders look up their start marker in a 128-byte name buffer.
-static ccObj* FindRoomMarker(ccAnm* room, const char (&name)[128])
-{
-    return static_cast<ccObj*>(room->GetSubstAdrsF(name, false));
-}
-
-#line 1820
 void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
 {
-    int k; int r; int exit;
+    int k;
+    int r;
+    int exit;
     unsigned char direc;
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR circlePos;
     ccCoord* coord;
-
 
     ccSubstSearchResult result;
     ccSubstSearchResult result2;
@@ -6831,20 +4344,7 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
     char name[128];
 
-
-
-
-
-
-
-
-
-
-
-
-
     direc = foot->CheckDirection(level, realmap);
-
 
     if (idx == UpRoom[level]) {
         direc |= 16;
@@ -6858,18 +4358,18 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
             r = fieldrand(info[k].num);
             room[level][idx] = new ccAnm;
 
-
-
-
-
-
-
-
             exit = 0;
-            if (direc & 1) { exit++; }
-            if (direc & 2) { exit++; }
-            if (direc & 4) { exit++; }
-            if (direc & 8) { exit++;
+            if (direc & 1) {
+                exit++;
+            }
+            if (direc & 2) {
+                exit++;
+            }
+            if (direc & 4) {
+                exit++;
+            }
+            if (direc & 8) {
+                exit++;
             }
             if (!(direc & 16) && !(direc & 32)) {
                 if (type != 8 && type != 9) {
@@ -6878,16 +4378,22 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
                         symFlag = 1;
                         symFloor = level;
                         symBlock = idx;
-                    } else { room[level][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info[k].roomobj[r], 0), 0);
-                    } }
+                    }
+                    else {
+                        room[level][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info[k].roomobj[r], 0), 0);
+                    }
+                }
                 else if (exit == 1 && foot->size == 1 && !lakeFlag) {
                     room[level][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(symroom[type], 0), 0);
                     lakeFlag = 1;
                     symFloor = level;
                     symBlock = idx;
-                } else { room[level][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info[k].roomobj[r], 0), 0);
                 }
-            } else {
+                else {
+                    room[level][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info[k].roomobj[r], 0), 0);
+                }
+            }
+            else {
                 room[level][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info[k].roomobj[r], 0), 0);
             }
 
@@ -6898,7 +4404,6 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
             animIdx[level][idx].size = foot->size;
             animIdx[level][idx].info = info;
 
-
             rotate[level][idx] = info[k].r;
             pos[level][idx][0] = foot->pos[0];
             pos[level][idx][1] = foot->pos[1];
@@ -6907,19 +4412,34 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
             p[1] = pos[level][idx][1];
             room[level][idx]->SetMatrix_PosRotZYX(p, rot);
 
-
-
             minimap[level][idx].size = foot->size;
             minimap[level][idx].direc = 128;
 
-            if (direc & 32) { minimap[level][idx].direc = 4; }
-            else if (direc & 16) { minimap[level][idx].direc = 3; }
-            else if (exit == 2 && (direc & 1) && (direc & 2)) { minimap[level][idx].direc = 5; }
-            else if (exit == 2 && (direc & 4) && (direc & 8)) { minimap[level][idx].direc = 5; }
-            else { if (exit == 2) { minimap[level][idx].direc = 6; }
-                else if (exit == 3) { minimap[level][idx].direc = 0; }
-                else if (exit == 4) { minimap[level][idx].direc = 1; }
-                else if (exit == 1) { if (minimap[level][idx].direc == 128) { minimap[level][idx].direc = 2;
+            if (direc & 32) {
+                minimap[level][idx].direc = 4;
+            }
+            else if (direc & 16) {
+                minimap[level][idx].direc = 3;
+            }
+            else if (exit == 2 && (direc & 1) && (direc & 2)) {
+                minimap[level][idx].direc = 5;
+            }
+            else if (exit == 2 && (direc & 4) && (direc & 8)) {
+                minimap[level][idx].direc = 5;
+            }
+            else {
+                if (exit == 2) {
+                    minimap[level][idx].direc = 6;
+                }
+                else if (exit == 3) {
+                    minimap[level][idx].direc = 0;
+                }
+                else if (exit == 4) {
+                    minimap[level][idx].direc = 1;
+                }
+                else if (exit == 1) {
+                    if (minimap[level][idx].direc == 128) {
+                        minimap[level][idx].direc = 2;
                     }
                 }
             }
@@ -6928,72 +4448,76 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
                 if (type != 8 && type != 9) {
                     strcpy(name, "OBJ_0ppp");
 
-                    coord = FindRoomMarker(room[level][idx], name);
+                    coord = static_cast<ccObj*>(room[level][idx]->GetSubstAdrsF(name, false));
                     coord->UpdateLWMatrix();
                     coord->GetWorldPos(circlePos);
 
-
-
-
-
-
                     sceVu0CopyVector(startpos[level][0], circlePos);
 
-                    if (rotate[level][idx] == 0.0f) { startpos[level][0][3] = 3.1415927f; }
-                    if (rotate[level][idx] == 3.1415927f) { startpos[level][0][3] = 0.0f; }
-                    if (rotate[level][idx] == 1.5707964f) { startpos[level][0][3] = -1.5707964f; }
-                    if (rotate[level][idx] == -1.5707964f) { startpos[level][0][3] = 1.5707964f;
-                    } } else {
+                    if (rotate[level][idx] == 0.0f) {
+                        startpos[level][0][3] = 3.1415927f;
+                    }
+                    if (rotate[level][idx] == 3.1415927f) {
+                        startpos[level][0][3] = 0.0f;
+                    }
+                    if (rotate[level][idx] == 1.5707964f) {
+                        startpos[level][0][3] = -1.5707964f;
+                    }
+                    if (rotate[level][idx] == -1.5707964f) {
+                        startpos[level][0][3] = 1.5707964f;
+                    }
+                }
+                else {
                     sceVu0CopyVector(startpos[0][0], p);
-                    if (worldman->GetFieldType() == 4 && code == 0) { if (level == 0 && idx == 0) {
-                            if (rotate[level][idx] == 0.0f) { startpos[level][0][3] = 3.1415927f; }
-                            if (rotate[level][idx] == 3.1415927f) { startpos[level][0][3] = 0.0f; }
-                            if (rotate[level][idx] == 1.5707964f) { startpos[level][0][3] = -1.5707964f; }
-                            if (rotate[level][idx] == -1.5707964f) { startpos[level][0][3] = 1.5707964f;
+                    if (worldman->GetFieldType() == 4 && code == 0) {
+                        if (level == 0 && idx == 0) {
+                            if (rotate[level][idx] == 0.0f) {
+                                startpos[level][0][3] = 3.1415927f;
+                            }
+                            if (rotate[level][idx] == 3.1415927f) {
+                                startpos[level][0][3] = 0.0f;
+                            }
+                            if (rotate[level][idx] == 1.5707964f) {
+                                startpos[level][0][3] = -1.5707964f;
+                            }
+                            if (rotate[level][idx] == -1.5707964f) {
+                                startpos[level][0][3] = 1.5707964f;
                             }
                         }
                     }
                 }
-
-
-
-
             }
             if (direc & 32) {
                 strcpy(name, "OBJ_0ppp");
 
-                coord = FindRoomMarker(room[level][idx], name);
+                coord = static_cast<ccObj*>(room[level][idx]->GetSubstAdrsF(name, false));
                 coord->UpdateLWMatrix();
                 coord->GetWorldPos(circlePos);
 
-
-
-
-
-
                 sceVu0CopyVector(startpos[level][1], circlePos);
 
-                if (rotate[level][idx] == 0.0f) { startpos[level][1][3] = 3.1415927f; }
-                if (rotate[level][idx] == 3.1415927f) { startpos[level][1][3] = 0.0f; }
-                if (rotate[level][idx] == 1.5707964f) { startpos[level][1][3] = -1.5707964f; }
-                if (rotate[level][idx] == -1.5707964f) { startpos[level][1][3] = 1.5707964f;
-                } }
-
+                if (rotate[level][idx] == 0.0f) {
+                    startpos[level][1][3] = 3.1415927f;
+                }
+                if (rotate[level][idx] == 3.1415927f) {
+                    startpos[level][1][3] = 0.0f;
+                }
+                if (rotate[level][idx] == 1.5707964f) {
+                    startpos[level][1][3] = -1.5707964f;
+                }
+                if (rotate[level][idx] == -1.5707964f) {
+                    startpos[level][1][3] = 1.5707964f;
+                }
+            }
 
             SetAllGim(idx);
-
-
-
 
             DeleteRoom(level, idx);
             return;
         }
     }
-
 }
-#line 1885
 
-#line 1998
 void DUNGEON::SetAllGim(int idx)
 {
     int i;
@@ -7001,17 +4525,19 @@ void DUNGEON::SetAllGim(int idx)
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR circlePos;
-    sceVu0FVECTOR tmp; sceVu0FVECTOR tmp2;
+    sceVu0FVECTOR tmp;
+    sceVu0FVECTOR tmp2;
     sceVu0FVECTOR dirc;
-    sceVu0FMATRIX m; ccCoord* coord;
+    sceVu0FMATRIX m;
+    ccCoord* coord;
     ccSubstSearchResult result;
     ccSubstSearchResult result2;
     ccSubstSearchResult result3;
     ccSubstSearchResult result4;
     sceVu0FVECTOR ofs;
 
-
-    rot[1] = 0.0f; rot[0] = 0.0f;
+    rot[1] = 0.0f;
+    rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
 
@@ -7024,8 +4550,6 @@ void DUNGEON::SetAllGim(int idx)
         coord = (ccCoord*)result.tbl[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
-
-
 
         tmp[0] = 0.0f;
         tmp[1] = -150.0f;
@@ -7041,12 +4565,13 @@ void DUNGEON::SetAllGim(int idx)
 
         dirc[3] = 0.0f;
 
-        if (CheckEntryItemBox(level, idx) == 1) { StoreGimmickPosition(this, circlePos, dirc, idx, 0);
+        if (CheckEntryItemBox(level, idx) == 1) {
+            StoreGimmickPosition(this, circlePos, dirc, idx, 0);
         }
     }
 
-
-    rot[1] = 0.0f; rot[0] = 0.0f;
+    rot[1] = 0.0f;
+    rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
 
@@ -7073,19 +4598,15 @@ void DUNGEON::SetAllGim(int idx)
         dirc[2] = atan2f(tmp2[0], tmp2[1]);
         dirc[2] = atan2f(tmp[0], tmp[1]);
 
-
         dirc[3] = 0.0f;
 
-
-
-
-
-
-        if (CheckEntryCircle(level, idx) == 1) { StoreGimmickPosition(this, circlePos, dirc, idx, 1); }
+        if (CheckEntryCircle(level, idx) == 1) {
+            StoreGimmickPosition(this, circlePos, dirc, idx, 1);
+        }
     }
 
-
-    rot[1] = 0.0f; rot[0] = 0.0f;
+    rot[1] = 0.0f;
+    rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
 
@@ -7108,7 +4629,8 @@ void DUNGEON::SetAllGim(int idx)
         StoreGimmickPosition(this, circlePos, dirc, idx, 2);
     }
 
-    rot[1] = 0.0f; rot[0] = 0.0f;
+    rot[1] = 0.0f;
+    rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
 
@@ -7131,9 +4653,8 @@ void DUNGEON::SetAllGim(int idx)
         StoreGimmickPosition(this, circlePos, dirc, idx, 2);
     }
 
-
-
-    rot[1] = 0.0f; rot[0] = 0.0f;
+    rot[1] = 0.0f;
+    rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
     result4.num = 0;
@@ -7159,10 +4680,13 @@ void DUNGEON::SetAllGim(int idx)
         m[3][2] = 0.0f;
         MatrixZDirection(dirc, m);
 
-        if (fieldrand(100) > 30) { StoreGimmickPosition(this, circlePos, dirc, idx, 3); }
+        if (fieldrand(100) > 30) {
+            StoreGimmickPosition(this, circlePos, dirc, idx, 3);
+        }
     }
 
-    rot[1] = 0.0f; rot[0] = 0.0f;
+    rot[1] = 0.0f;
+    rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
     result4.num = 0;
@@ -7188,10 +4712,13 @@ void DUNGEON::SetAllGim(int idx)
         m[3][2] = 0.0f;
         MatrixZDirection(dirc, m);
 
-        if (fieldrand(100) > 30) { StoreGimmickPosition(this, circlePos, dirc, idx, 4); }
+        if (fieldrand(100) > 30) {
+            StoreGimmickPosition(this, circlePos, dirc, idx, 4);
+        }
     }
 
-    rot[1] = 0.0f; rot[0] = 0.0f;
+    rot[1] = 0.0f;
+    rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
     result4.num = 0;
@@ -7217,10 +4744,13 @@ void DUNGEON::SetAllGim(int idx)
         m[3][2] = 0.0f;
         MatrixZDirection(dirc, m);
 
-        if (fieldrand(100) > 30) { StoreGimmickPosition(this, circlePos, dirc, idx, 5); }
+        if (fieldrand(100) > 30) {
+            StoreGimmickPosition(this, circlePos, dirc, idx, 5);
+        }
     }
 
-    rot[1] = 0.0f; rot[0] = 0.0f;
+    rot[1] = 0.0f;
+    rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
     result4.num = 0;
@@ -7246,10 +4776,11 @@ void DUNGEON::SetAllGim(int idx)
         m[3][2] = 0.0f;
         MatrixZDirection(dirc, m);
 
-        if (fieldrand(100) > 30) { StoreGimmickPosition(this, circlePos, dirc, idx, 6); }
+        if (fieldrand(100) > 30) {
+            StoreGimmickPosition(this, circlePos, dirc, idx, 6);
+        }
     }
 }
-#line 2099
 
 void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
 {
@@ -7271,10 +4802,12 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
 
-    if (roomdata->floor != level) { return;
+    if (roomdata->floor != level) {
+        return;
     }
 
-    idx = roomdata->GetIndex(); if (idx >= 15) {
+    idx = roomdata->GetIndex();
+    if (idx >= 15) {
         // Deliberate trap
         CC_HALT()
     }
@@ -7342,7 +4875,8 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
                     if (worldman->eventAreaNumber == 23) {
                         spccs = ccStream::GetCCSAdrs("se1_3");
                         room[level][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_3_1a", 0), 0);
-                    } else if (worldman->eventAreaNumber == 25) {
+                    }
+                    else if (worldman->eventAreaNumber == 25) {
                         spccs = ccStream::GetCCSAdrs("se1_4");
                         room[level][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0), 0);
                     }
@@ -7383,7 +4917,9 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
                     r = 0;
                     break;
                 }
-            } else { room[level][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info[k].roomobj[r], 0), 0);
+            }
+            else {
+                room[level][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info[k].roomobj[r], 0), 0);
             }
 
             room[level][idx]->AnimateForward();
@@ -7399,28 +4935,49 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
             p[1] = pos[level][idx][1];
             room[level][idx]->SetMatrix_PosRotZYX(p, rot);
             exit = 0;
-            if (direc & 1) { exit++; }
-
-            if (direc & 2) { exit++;
+            if (direc & 1) {
+                exit++;
             }
 
-            if (direc & 4) { exit++;
+            if (direc & 2) {
+                exit++;
             }
 
-            if (direc & 8) { exit++;
+            if (direc & 4) {
+                exit++;
+            }
+
+            if (direc & 8) {
+                exit++;
             }
 
             minimap[level][idx].size = roomdata->size;
             minimap[level][idx].direc = 128;
-            if (direc & 32) { minimap[level][idx].direc = 4; }
-            else if (direc & 16) { minimap[level][idx].direc = 3; }
-            else if (exit == 2 && (direc & 1) && (direc & 2)) { minimap[level][idx].direc = 5; }
-            else if (exit == 2 && (direc & 4) && (direc & 8)) { minimap[level][idx].direc = 5; }
+            if (direc & 32) {
+                minimap[level][idx].direc = 4;
+            }
+            else if (direc & 16) {
+                minimap[level][idx].direc = 3;
+            }
+            else if (exit == 2 && (direc & 1) && (direc & 2)) {
+                minimap[level][idx].direc = 5;
+            }
+            else if (exit == 2 && (direc & 4) && (direc & 8)) {
+                minimap[level][idx].direc = 5;
+            }
             else {
-                if (exit == 2) { minimap[level][idx].direc = 6; }
-                else if (exit == 3) { minimap[level][idx].direc = 0; }
-                else if (exit == 4) { minimap[level][idx].direc = 1; }
-                else if (exit == 1) { if (minimap[level][idx].direc == 128) { minimap[level][idx].direc = 2;
+                if (exit == 2) {
+                    minimap[level][idx].direc = 6;
+                }
+                else if (exit == 3) {
+                    minimap[level][idx].direc = 0;
+                }
+                else if (exit == 4) {
+                    minimap[level][idx].direc = 1;
+                }
+                else if (exit == 1) {
+                    if (minimap[level][idx].direc == 128) {
+                        minimap[level][idx].direc = 2;
                     }
                 }
             }
@@ -7429,36 +4986,48 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
             if (direc & 16) {
                 if (type != 8 && type != 9) {
                     strcpy(name, "OBJ_0ppp");
-                    ccCoord* coord = FindRoomMarker(room[level][idx], name);
+                    ccCoord* coord = static_cast<ccObj*>(room[level][idx]->GetSubstAdrsF(name, false));
                     coord->UpdateLWMatrix();
                     coord->GetWorldPos(circlePos);
                     sceVu0CopyVector(startpos[level][0], circlePos);
-                    if (rotate[level][idx] == 0.0f) { startpos[level][0][3] = 3.1415927f;
+                    if (rotate[level][idx] == 0.0f) {
+                        startpos[level][0][3] = 3.1415927f;
                     }
 
-                    if (rotate[level][idx] == 3.1415927f) { startpos[level][0][3] = 0.0f; }
+                    if (rotate[level][idx] == 3.1415927f) {
+                        startpos[level][0][3] = 0.0f;
+                    }
 
-                    if (rotate[level][idx] == 1.5707964f) { startpos[level][0][3] = -1.5707964f; }
+                    if (rotate[level][idx] == 1.5707964f) {
+                        startpos[level][0][3] = -1.5707964f;
+                    }
 
-                    if (rotate[level][idx] == -1.5707964f) { startpos[level][0][3] = 1.5707964f;
+                    if (rotate[level][idx] == -1.5707964f) {
+                        startpos[level][0][3] = 1.5707964f;
                     }
                 }
             }
 
             if (direc & 32) {
                 strcpy(name, "OBJ_0ppp");
-                ccCoord* coord = FindRoomMarker(room[level][idx], name);
+                ccCoord* coord = static_cast<ccObj*>(room[level][idx]->GetSubstAdrsF(name, false));
                 coord->UpdateLWMatrix();
                 coord->GetWorldPos(circlePos);
                 sceVu0CopyVector(startpos[level][1], circlePos);
-                if (rotate[level][idx] == 0.0f) { startpos[level][1][3] = 3.1415927f;
+                if (rotate[level][idx] == 0.0f) {
+                    startpos[level][1][3] = 3.1415927f;
                 }
 
-                if (rotate[level][idx] == 3.1415927f) { startpos[level][1][3] = 0.0f; }
+                if (rotate[level][idx] == 3.1415927f) {
+                    startpos[level][1][3] = 0.0f;
+                }
 
-                if (rotate[level][idx] == 1.5707964f) { startpos[level][1][3] = -1.5707964f; }
+                if (rotate[level][idx] == 1.5707964f) {
+                    startpos[level][1][3] = -1.5707964f;
+                }
 
-                if (rotate[level][idx] == -1.5707964f) { startpos[level][1][3] = 1.5707964f;
+                if (rotate[level][idx] == -1.5707964f) {
+                    startpos[level][1][3] = 1.5707964f;
                 }
             }
 
@@ -7469,7 +5038,6 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     }
 }
 
-#line 2491
 void DUNGEON::MakeRealMap()
 {
     int i;
@@ -7479,24 +5047,26 @@ void DUNGEON::MakeRealMap()
     int roomsize;
     for (i = 0; i < maxFloor * 15; i++) {
         if (roomdata[i].floor == level) {
-
             switch (roomdata[i].size) {
             case 0:
-                door = 1; roomsize = 4;
+                door = 1;
+                roomsize = 4;
                 break;
             case 1:
-                door = 3; roomsize = 8;
+                door = 3;
+                roomsize = 8;
                 break;
             case 2:
-                door = 7; roomsize = 16;
+                door = 7;
+                roomsize = 16;
                 break;
             }
 
-
-            for (j = 0; j < roomsize; j++)
+            for (j = 0; j < roomsize; j++) {
                 for (k = 0; k < roomsize; k++) {
                     realmap[level][j + roomdata[i].x][k + roomdata[i].y].here = roomdata[i].index;
                 }
+            }
             // FAKEMATCH
             k = roomdata[i].dirc;
             k = roomdata[i].dirc;
@@ -7507,7 +5077,6 @@ void DUNGEON::MakeRealMap()
                 realmap[level][roomdata[i].x + door][roomdata[i].y].next = roomdata[i].next0;
                 realmap[level][roomdata[i].x + door + 1][roomdata[i].y].next = roomdata[i].next0;
             }
-
 
             if (roomdata[i].dirc & 2) {
                 realmap[level][roomdata[i].x + door][roomdata[i].y + roomsize - 1].d = 2;
@@ -7529,13 +5098,10 @@ void DUNGEON::MakeRealMap()
                 realmap[level][roomdata[i].x + roomsize - 1][roomdata[i].y + door].next = roomdata[i].next3;
                 realmap[level][roomdata[i].x + roomsize - 1][roomdata[i].y + door + 1].next = roomdata[i].next3;
             }
-
         }
     }
-
 }
 
-#line 2523
 void DUNGEON::SetIDOL()
 {
     int i;
@@ -7555,7 +5121,8 @@ void DUNGEON::SetIDOL()
         param.type = 1;
         if (worldman->timeSym == 1 && type != 8 && type != 9) {
             param.id = 44;
-        } else if (lakeFlag == 1) {
+        }
+        else if (lakeFlag == 1) {
             param.id = 20;
         }
         else {
@@ -7632,11 +5199,14 @@ void DUNGEON::SetItemBox()
         cnt = fieldrand(100);
         param.id = 0;
         if (cnt < 10) {
-            if (type == 8 || type == 9) { param.id = worldman->GetFood(); }
+            if (type == 8 || type == 9) {
+                param.id = worldman->GetFood();
+            }
             else {
                 param.id = 22;
             }
-        } else if (cnt < 30) {
+        }
+        else if (cnt < 30) {
             param.id = worldman->GetFood();
         }
 
@@ -7665,7 +5235,10 @@ void DUNGEON::SetItemBox()
             param.block = edit->gimname[i].index;
             param.entRoot = 0;
             param.areaNum = game->GetDungeon();
-            dmy[3] = 0.0f; dmy[2] = 0.0f; dmy[1] = 0.0f; dmy[0] = 0.0f;
+            dmy[3] = 0.0f;
+            dmy[2] = 0.0f;
+            dmy[1] = 0.0f;
+            dmy[0] = 0.0f;
             switch (edit->gimname[i].direc) {
             case 0:
                 dmy[2] = 0.0f;
@@ -7757,14 +5330,16 @@ void DUNGEON::SetItemBox()
                 break;
             }
 
-            idx = EventRoomType(edit, param.floor, param.block); if (idx != 34 && idx != 24 && idx != 23 && idx != 22 && idx != 21 && idx != 20 && idx != 19 && idx != 18 && idx != 17 && idx != 16) {
+            idx = EventRoomType(edit, param.floor, param.block);
+            if (idx != 34 && idx != 24 && idx != 23 && idx != 22 && idx != 21 && idx != 20 && idx != 19 && idx != 18 && idx != 17 && idx != 16) {
                 DeleteRoom(param.floor, param.block);
             }
         }
     }
 
     if (!worldman->dungeonback) {
-        SetRoom(0, 0); }
+        SetRoom(0, 0);
+    }
     else {
         DeleteRoom(0, worldman->lastRoom);
         SetRoom(0, worldman->lastRoom);
@@ -7773,7 +5348,6 @@ void DUNGEON::SetItemBox()
     worldman->dungeonback = 0;
 }
 
-#line 2924
 void DUNGEON::SetMagicCircle()
 {
     int i;
@@ -7781,9 +5355,6 @@ void DUNGEON::SetMagicCircle()
     sceVu0FVECTOR dmy;
 
     for (;;) {
-
-
-
         i = TakeGimmickPosition(this, 1);
         if (i == -1) {
             break;
@@ -7801,15 +5372,12 @@ void DUNGEON::SetMagicCircle()
         param.entRoot = -1;
         param.areaNum = game->GetDungeon();
 
-
         g_entCtrl->entryObject(&param);
-
     }
 
     if (isEventArea && edit) {
         for (i = 0; i < edit->gimnum; i++) {
             if (edit->gimname[i].type == 1) {
-
                 ccEntryParamClear(&param);
 
                 dmy[0] = edit->gimname[i].x;
@@ -7834,11 +5402,8 @@ void DUNGEON::SetMagicCircle()
         }
     }
 
-
-
     if (type == 8 || type == 9) {
         for (;;) {
-
             i = TakeGimmickPosition(this, 3);
             if (i == -1) {
                 break;
@@ -7911,12 +5476,8 @@ void DUNGEON::SetMagicCircle()
             g_entCtrl->entryObject(&param);
         }
     }
-
-
 }
-#line 2896
 
-#line 3065
 void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
 {
     int i;
@@ -7924,10 +5485,13 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
     sceVu0FVECTOR entryPos;
 
     ccSubstSearchResult result;
-    int idx; ccEntryParam param; int breakID[4]; sceVu0FVECTOR rot; idx = game->GetBlock();
+    int idx;
+    ccEntryParam param;
+    int breakID[4];
+    sceVu0FVECTOR rot;
+    idx = game->GetBlock();
 
     result.num = 0;
-
 
     switch (type) {
     case 0:
@@ -7965,25 +5529,19 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
     // Never read
     rot[2] = rotate[level][idx];
 
-
-
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(entryPos);
-
-
-
-
-
-
 
         ccEntryParamClear(&param);
         sceVu0CopyVector(param.pos, entryPos);
         param.type = 1;
         param.id = breakID[fieldrand(4)];
 
-        if (gimID) { param.id = gimID; }
+        if (gimID) {
+            param.id = gimID;
+        }
 
         param.area = 2;
         param.floor = level;
@@ -7993,18 +5551,17 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
         param.land = 0;
         g_entCtrl->entryObject(&param);
     }
-
 }
 
-#line 3143
 void DUNGEON::EntryBreakObject()
 {
     int i;
     ROOMDATA* roomdata;
     int objType[4];
 
-    if (type == 8 || type == 9) return;
-
+    if (type == 8 || type == 9) {
+        return;
+    }
 
     if (game->field == 14) {
         return;
@@ -8012,12 +5569,13 @@ void DUNGEON::EntryBreakObject()
     if (edit) {
         roomdata = edit->roomname;
         for (i = 0; i < edit->roomnum; i++) {
-            if (roomdata[i].eventFlag)
-                if (level == roomdata[i].floor && roomdata[i].index == game->GetBlock()) return;
-
+            if (roomdata[i].eventFlag) {
+                if (level == roomdata[i].floor && roomdata[i].index == game->GetBlock()) {
+                    return;
+                }
+            }
         }
     }
-
 
     switch (type) {
     case 0:
@@ -8057,7 +5615,6 @@ void DUNGEON::EntryBreakObject()
     EntryBreakObjectMain("OBJ_0pr7*", objType[3]);
 }
 
-#line 3026
 void DUNGEON::MakeFloor()
 {
     int i;
@@ -8153,9 +5710,12 @@ retry:
             realmap[level][i][j].d = 0;
             realmap[level][i][j].next = 15;
             realmap[level][i][j].here = 15;
-        } }
+        }
+    }
 
-    for (i = 0; i < 15; i++) { foot[i] = 0; }
+    for (i = 0; i < 15; i++) {
+        foot[i] = 0;
+    }
 
     foot[roomNum] = new FOOT(level, realmap);
     if (!foot[roomNum]) {
@@ -8166,7 +5726,11 @@ retry:
     for (;;) {
         cnt++;
         if (floorRoomNum * 2 < cnt) {
-            for (i = 0; i < 15; i++) { if (foot[i]) { delete foot[i]; } }
+            for (i = 0; i < 15; i++) {
+                if (foot[i]) {
+                    delete foot[i];
+                }
+            }
 
             roomNum = 0;
             goto retry;
@@ -8203,10 +5767,18 @@ retry:
     }
 generated:
     cnt = 0;
-    for (i = 0; i < floorRoomNum; i++) { if (foot[i]->exitNum == 1) { cnt++; } }
+    for (i = 0; i < floorRoomNum; i++) {
+        if (foot[i]->exitNum == 1) {
+            cnt++;
+        }
+    }
 
     if (cnt < 2) {
-        for (i = 0; i < 15; i++) { if (foot[i]) { delete foot[i]; } }
+        for (i = 0; i < 15; i++) {
+            if (foot[i]) {
+                delete foot[i];
+            }
+        }
 
         roomNum = 0;
         goto retry;
@@ -8371,46 +5943,52 @@ generated:
         }
     }
 
-    for (i = 0; i < 15; i++) { if (foot[i]) { delete foot[i]; } }
+    for (i = 0; i < 15; i++) {
+        if (foot[i]) {
+            delete foot[i];
+        }
+    }
 }
 
-#line 3559
 void DUNGEON::Generate()
 {
     int k = maxFloor;
 
-
     if (isEventArea) {
-
         for (level = 0; level < maxFloor; level++) {
             MakeRealMap();
         }
-
     }
     else {
-        if (worldman->A == 131 && type != 8 && type != 9) worldman->dungeonLevelNum = 4;
+        if (worldman->A == 131 && type != 8 && type != 9) {
+            worldman->dungeonLevelNum = 4;
+        }
         k = worldman->dungeonLevelNum;
     }
 
-    if (type == 8 || type == 9) k = 1;
+    if (type == 8 || type == 9) {
+        k = 1;
+    }
 
     for (level = 0; level < k; level++) {
         floorRoomNum = worldman->dungeonRoomNum + fieldrand(5);
-        if (floorRoomNum >= 15) floorRoomNum = 12;
+        if (floorRoomNum >= 15) {
+            floorRoomNum = 12;
+        }
 
         MakeFloor();
     }
     level = 0;
 
-
     if (worldman->prevFlag) {
         SetRoom(worldman->prevFloor, worldman->prevBlock);
         worldman->prevFlag = 0;
-    } else SetRoom(0, 0);
-
+    }
+    else {
+        SetRoom(0, 0);
+    }
 }
 
-#line 3745
 void DUNGEON::SetClutList(char* add)
 {
     int i;
@@ -8426,52 +6004,6 @@ void DUNGEON::SetClutList(char* add)
         "CLT_sd100w06", "CLT_sd100w07", "CLT_sd100w08", "CLT_sd100w09", "CLT_sd100w10", "CLT_sd100w11", "CLT_sd100w14",
     };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     char* clutlist1[62] = {
         "CLT_sd200c00", "CLT_sd200c01", "CLT_sd200c02", "CLT_sd200c03", "CLT_sd200f00", "CLT_sd200f01", "CLT_sd200f02", "CLT_sd200f03", "CLT_sd200f04",
         "CLT_sd200f05", "CLT_sd200f06", "CLT_sd200f07", "CLT_sd200f08", "CLT_sd200g00", "CLT_sd200g01", "CLT_sd200g02", "CLT_sd200g03", "CLT_sd200g04",
@@ -8482,103 +6014,12 @@ void DUNGEON::SetClutList(char* add)
         "CLT_sd200w10", "CLT_sd200w11", "CLT_sd200w12", "CLT_sd200w13", "CLT_sd200o15", "CLT_sd200o16", "CLT_sd200o17", "CLT_sd200o18",
     };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     char* clutlist2[37] = {
         "CLT_sd300f00", "CLT_sd300f01", "CLT_sd300f02", "CLT_sd300f03", "CLT_sd300f04", "CLT_sd300f05", "CLT_sd300f06", "CLT_sd300f07", "CLT_sd300g00", "CLT_sd300g01",
         "CLT_sd300g02", "CLT_sd300g03", "CLT_sd300g04", "CLT_sd300g05", "CLT_sd300g06", "CLT_sd300g07", "CLT_sd300g08", "CLT_sd300o00", "CLT_sd300o01", "CLT_sd300o02",
         "CLT_sd300o03", "CLT_sd300o04", "CLT_sd300o05", "CLT_sd300o06", "CLT_sd300o07", "CLT_sd300o08", "CLT_sd300o09", "CLT_sd300o10", "CLT_sd300o11", "CLT_sd300w00",
         "CLT_sd300w01", "CLT_sd300w02", "CLT_sd300w03", "CLT_sd300w04", "CLT_sd300w05", "CLT_sd300w06", "CLT_sd300w07",
     };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     char* clutlist3[42] = {
         "CLT_sd500c00", "CLT_sd500c01", "CLT_sd500c02", "CLT_sd500c03", "CLT_sd500f00", "CLT_sd500f01", "CLT_sd500f02", "CLT_sd500f03", "CLT_sd500f04",
@@ -8588,43 +6029,6 @@ void DUNGEON::SetClutList(char* add)
         "CLT_sd500w01", "CLT_sd500w02", "CLT_sd500w03", "CLT_sd500w04", "CLT_sd500w05", "CLT_sd500w06",
     };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     char* clutlist4[40] = {
         "CLT_sd400f00", "CLT_sd400f01", "CLT_sd400f02", "CLT_sd400f03", "CLT_sd400f04", "CLT_sd400f05", "CLT_sd400f06", "CLT_sd400o00", "CLT_sd400o01", "CLT_sd400o02",
         "CLT_sd400o03", "CLT_sd400o04", "CLT_sd400o05", "CLT_sd400o06", "CLT_sd400o07", "CLT_sd400o08", "CLT_sd400o09", "CLT_sd400o10", "CLT_sd400o11", "CLT_sd400o12",
@@ -8632,42 +6036,6 @@ void DUNGEON::SetClutList(char* add)
         "CLT_sd400o23", "CLT_sd400o24", "CLT_sd400o25", "CLT_sd400w00", "CLT_sd400w01", "CLT_sd400w02", "CLT_sd400w03", "CLT_sd400w04", "CLT_sd400w05", "CLT_sd400w06",
     };
     char clutname[128];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     switch (type) {
     case 0:
@@ -8695,9 +6063,7 @@ void DUNGEON::SetClutList(char* add)
         return;
     }
 
-
     for (i = 0; i < num; i++) {
-
         switch (type) {
         case 0:
             clutlist = clutlist0[i];
@@ -8725,52 +6091,44 @@ void DUNGEON::SetClutList(char* add)
         }
         clutlist++;
     }
-
-
 }
-#line 3502
 
 static inline ccClutChunk* ClutChunkOf(ccStream* s, char* name)
 {
     return (ccClutChunk*)s->GetChunkAdrsF(name, 0);
 }
 
-#line 4081
 void DUNGEON::ChangeClut(ccEff* eff, char* add)
 {
-
-
-
-
-
-    if (type == 8 || type == 9) { return; }
-    int i; int num; ccClutChunk* clutA;
-    ccClutChunk* clutB; char* clutlist;
+    if (type == 8 || type == 9) {
+        return;
+    }
+    int i;
+    int num;
+    ccClutChunk* clutA;
+    ccClutChunk* clutB;
+    char* clutlist;
     char* clutlist0[1] = { "CLT_sd100o11" };
-
-
 
     char* clutlist1[1] = { "CLT_sd200o19" };
     char clutname[128];
-
-
 
     switch (type) {
     case 0:
 
         clutlist = clutlist0[0];
-        num = 1; break;
+        num = 1;
+        break;
     case 1:
 
         clutlist = clutlist1[0];
-        num = 1; break;
+        num = 1;
+        break;
     default:
         return;
     }
 
-
     for (i = 0; i < num; i++) {
-
         switch (type) {
         case 0:
         case 4:
@@ -8789,11 +6147,8 @@ void DUNGEON::ChangeClut(ccEff* eff, char* add)
         eff->ChangeClut(clutB, clutA);
         clutlist++;
     }
-
 }
-#line 3554
 
-#line 4228
 void DUNGEON::DeleteRoom(int lvl, int idx)
 {
     int i;
@@ -8834,7 +6189,6 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
         firefly[i] = 0;
     }
 
-
     for (i = 0; i < 10; i++) {
         delete object[i];
         delete anmobj[i];
@@ -8853,13 +6207,12 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
         delete door[i];
         door[i] = 0;
     }
-
 }
-#line 4314
 
 void DUNGEON::SetRoom(int lvl, int idx)
 {
-    int i; int ret;
+    int i;
+    int ret;
     sceVu0FVECTOR ambient;
     sceVu0FVECTOR amb = { 0.2f, 0.2f, 0.2f, 1.0f };
     ROOMDATA* roomdata;
@@ -8870,16 +6223,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
     float blocksize = 750.0f;
 
-
-
-
-
-
-
-
-
-
-
     stillOpenDoor = 0;
     CloseStart = 0;
 
@@ -8887,16 +6230,9 @@ void DUNGEON::SetRoom(int lvl, int idx)
         cc3d->lightGrp.DelGrp(directLight);
     }
 
-
-
-
-
-
-
     room[lvl][idx] = new ccAnm;
 
     if ((lakeFlag == 1 || symFlag == 1) && symFloor == lvl && symBlock == idx) {
-
         amb[0] = fogParam[fogIndex * 9 + 6] / 255.0f;
         amb[1] = fogParam[fogIndex * 9 + 7] / 255.0f;
         amb[2] = fogParam[fogIndex * 9 + 8] / 255.0f;
@@ -8906,16 +6242,25 @@ void DUNGEON::SetRoom(int lvl, int idx)
         if (symFlag == 1) {
             room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(symroom[type], 0), 0);
             ChangeDungeonClut(this, room[lvl][idx]);
-            if (worldman->clutType == 3) { ChangeDungeonAnmClut(this, room[lvl][idx]); }
-            if (worldman->clutType == 4) { ChangeDungeonAnmClut(this, room[lvl][idx]);
-            } } else {
-            room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(symroom[type], 0), 0);
-            ChangeDungeonClut(this, room[lvl][idx]);
-            if (worldman->clutType == 3) { ChangeDungeonAnmClut(this, room[lvl][idx]); }
-            if (worldman->clutType == 4) { ChangeDungeonAnmClut(this, room[lvl][idx]);
+            if (worldman->clutType == 3) {
+                ChangeDungeonAnmClut(this, room[lvl][idx]);
+            }
+            if (worldman->clutType == 4) {
+                ChangeDungeonAnmClut(this, room[lvl][idx]);
             }
         }
-    } else {
+        else {
+            room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(symroom[type], 0), 0);
+            ChangeDungeonClut(this, room[lvl][idx]);
+            if (worldman->clutType == 3) {
+                ChangeDungeonAnmClut(this, room[lvl][idx]);
+            }
+            if (worldman->clutType == 4) {
+                ChangeDungeonAnmClut(this, room[lvl][idx]);
+            }
+        }
+    }
+    else {
         ret = EventRoomType(edit, lvl, idx);
         switch (ret) {
         case 25:
@@ -8930,7 +6275,8 @@ void DUNGEON::SetRoom(int lvl, int idx)
                 room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_3_1a", 0), 0);
                 room[lvl][idx]->AnimateForward();
                 directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se1_3lig1", false);
-            } else if (worldman->eventAreaNumber == 25) {
+            }
+            else if (worldman->eventAreaNumber == 25) {
                 room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0), 0);
                 room[lvl][idx]->AnimateForward();
                 directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se1_3lig1", false);
@@ -8942,10 +6288,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
 #pragma stale_hascall(0, 0, 0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
-
-
             rotate[lvl][idx] = 0.0f;
-
 
             break;
         case 28:
@@ -8963,10 +6306,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
-
-
             rotate[lvl][idx] = 0.0f;
-
 
             break;
         case 26:
@@ -8978,14 +6318,12 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 4) * blocksize;
             rpos[2] = 0.0f;
 
-
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
 
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0), 0);
             room[lvl][idx]->AnimateForward();
             room[lvl][idx]->GetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
-
 
             rotate[lvl][idx] = 3.1415927f;
 
@@ -9007,10 +6345,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
 #pragma stale_hascall(0, 1, 0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
-
-
             rotate[lvl][idx] = 0.0f;
-
 
             break;
         case 30:
@@ -9032,10 +6367,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
 #pragma stale_hascall(0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
-
-
             rotate[lvl][idx] = 0.0f;
-
 
             break;
         case 31:
@@ -9057,10 +6389,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
-
-
             rotate[lvl][idx] = 0.0f;
-
 
             break;
         case 32:
@@ -9090,11 +6419,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
                 leaf[i] = new LEAF(spccs, rpos);
             }
 
-
-
-
             rotate[lvl][idx] = 0.0f;
-
 
             break;
         case 33:
@@ -9115,11 +6440,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
 #pragma stale_hascall(0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
-
-
-
             rotate[lvl][idx] = 0.0f;
-
 
             break;
         case 35:
@@ -9135,7 +6456,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
 #pragma stale_hascall(0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
-
             rotate[lvl][idx] = 0.0f;
 
             break;
@@ -9149,11 +6469,13 @@ void DUNGEON::SetRoom(int lvl, int idx)
 
             room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(animIdx[lvl][idx].info[animIdx[lvl][idx].k].roomobj[animIdx[lvl][idx].r], 0), 0);
 
-
             ChangeDungeonClut(this, room[lvl][idx]);
 
-            if (worldman->clutType == 3) { ChangeDungeonAnmClut(this, room[lvl][idx]); }
-            if (worldman->clutType == 4) { ChangeDungeonAnmClut(this, room[lvl][idx]);
+            if (worldman->clutType == 3) {
+                ChangeDungeonAnmClut(this, room[lvl][idx]);
+            }
+            if (worldman->clutType == 4) {
+                ChangeDungeonAnmClut(this, room[lvl][idx]);
             }
             break;
         }
@@ -9173,21 +6495,16 @@ void DUNGEON::SetRoom(int lvl, int idx)
     room[lvl][idx]->HitEnable(1);
     room[lvl][idx]->SetHitMatrix();
 
-
-
     SetWater(lvl, idx);
     SetLight(lvl, idx);
     SetObject(lvl, idx);
     SetDoor(lvl, idx);
     SetAnmObject(lvl, idx);
 
-
     if ((type == 8 || type == 9) && (worldman->GetTime() == 2 || ishack == 3 || saveData->crisis == 1)) {
-
         for (i = 0; i < 5; i++) {
             delete firefly[i];
         }
-
 
         for (i = 0; i < 5; i++) {
             firefly[i] = new FIREFLY;
@@ -9198,30 +6515,31 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[2] = 0.0f;
             firefly[i]->SetBasePosition(rpos);
 
-            if (ishack == 3 || saveData->crisis == 1) { firefly[i]->Init(effccs, 600); } else {
-                firefly[i]->Init(effccs, "EFF_sfpfir_1", "EFF_sfpfir_2", 300); }
+            if (ishack == 3 || saveData->crisis == 1) {
+                firefly[i]->Init(effccs, 600);
+            }
+            else {
+                firefly[i]->Init(effccs, "EFF_sfpfir_1", "EFF_sfpfir_2", 300);
+            }
         }
     }
-
 }
 
-#line 4737
 void DUNGEON::ClearRoom()
 {
     int i, j;
 
-    for (i = 0; i < maxFloor; i++)
+    for (i = 0; i < maxFloor; i++) {
         for (j = 0; j < 15; j++) {
-
-
             DeleteRoom(i, j);
         }
+    }
 }
 
-#line 4748
 void DUNGEON::SetAnmObject(int lvl, int idx)
 {
-    int i; int k = 0;
+    int i;
+    int k = 0;
     sceVu0FVECTOR p, dmy, rot;
     sceVu0FMATRIX m;
     ccSubstSearchResult result;
@@ -9229,18 +6547,11 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
 
     char* serachName[4] = { "OBJ_0pag0_*", "OBJ_0pac0_*", "OBJ_0par0_*", "OBJ_0pab0_*" };
 
-
-
-
-
     char* anmName[4] = { "ANM_sd1ag0_a", "ANM_sd2ag0_a", "ANM_sd3ag0_a", "ANM_sd5ag0_a" };
 
-
-
-
-
-
-    if (type >= 4) return;
+    if (type >= 4) {
+        return;
+    }
 
     for (i = 0; i < 10; i++) {
         delete anmobj2[i];
@@ -9251,7 +6562,6 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
         if (!anmobj2[k]) {
-
             anmobj2[k] = new ccAnm;
             anmobj2[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(anmName[type], 0), 0);
             anmobj2[k]->AnimateForward();
@@ -9271,17 +6581,21 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
             anmobj2[k]->HitEnable(1);
             anmobj2[k]->SetHitMatrix();
 
-            if (worldman->clutType == 3) ChangeDungeonAnmClut(this, anmobj2[k]);
-            if (worldman->clutType == 4) ChangeDungeonAnmClut(this, anmobj2[k]);
+            if (worldman->clutType == 3) {
+                ChangeDungeonAnmClut(this, anmobj2[k]);
+            }
+            if (worldman->clutType == 4) {
+                ChangeDungeonAnmClut(this, anmobj2[k]);
+            }
 
             k++;
-            if (k == 10) return;
+            if (k == 10) {
+                return;
+            }
         }
     }
-
 }
 
-#line 4813
 void DUNGEON::SetWater(int lvl, int idx)
 {
     int i;
@@ -9294,27 +6608,9 @@ void DUNGEON::SetWater(int lvl, int idx)
     char* waterAnmName[10] = { "ANM_sd1af0_a", "ANM_sd2af0_a", "ANM_sd3af0_a", "ANM_sd5af0_a", "ANM_sd1af0_a",
                                "ANM_sd2af0_a", "ANM_sd3af0_a", "ANM_sd5af0_a", "ANM_sd4af0_a", "ANM_sd4af0_a" };
 
-
-
-
-
-
-
-
-
-
     char* waterObjName[10] = { "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_",
                                "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_" };
     sceVu0FVECTOR firePos;
-
-
-
-
-
-
-
-
-
 
     for (i = 0; i < 3; i++) {
         delete water[i];
@@ -9329,9 +6625,6 @@ void DUNGEON::SetWater(int lvl, int idx)
     p[2] = 0.0f;
 
     if (result.num) {
-
-
-
         coord = (ccCoord*)result.tbl[0].adrs;
 
         sceVu0CopyMatrix(mat, coord->matrix);
@@ -9364,16 +6657,10 @@ void DUNGEON::SetWater(int lvl, int idx)
         water[2]->AnimateForward();
     }
 
-
-
-
-
-
     result.num = 0;
     room[lvl][idx]->GetSubstAdrs("OBJ_o_magma*", &result);
 
     for (i = 0; i < result.num; i++) {
-
         coord = (ccCoord*)result.tbl[i].adrs;
         sceVu0CopyMatrix(mat, coord->lwMatrix);
 
@@ -9381,40 +6668,36 @@ void DUNGEON::SetWater(int lvl, int idx)
 
         firePos[2] = -100.0f;
 
-
         fire[i] = new SNOW(ccs, firePos);
-        if (worldman->clutType == 3) ChangeClut(fire[i]->eff, "c1");
-        if (worldman->clutType == 4) ChangeClut(fire[i]->eff, "c2");
-
+        if (worldman->clutType == 3) {
+            ChangeClut(fire[i]->eff, "c1");
+        }
+        if (worldman->clutType == 4) {
+            ChangeClut(fire[i]->eff, "c2");
+        }
     }
-
-
-
-
 }
 
-#line 4937
 ROOMLIGHT::~ROOMLIGHT()
 {
-
     use = 0;
     delete eff;
     delete eff2;
-    if (light) { cc3d->lightGrp.DelGrp(light); }
+    if (light) {
+        cc3d->lightGrp.DelGrp(light);
+    }
     delete light;
 }
-#line 4039
 
 // Retail: j and coord are set but never read
-#line 5036
 void DUNGEON::SetLight(int lvl, int idx)
 {
-    int i = 0; int j = 0; int cnt = 0;
+    int i = 0;
+    int j = 0;
+    int cnt = 0;
     unsigned int color;
     ccSubstSearchResult result;
     ccCoord* coord;
-
-
 
     for (; i < 32; i++) {
         if (roomlight[i]) {
@@ -9427,19 +6710,18 @@ void DUNGEON::SetLight(int lvl, int idx)
 
     room[lvl][idx]->GetSubstAdrs("OBJ_o_light_m0*", &result);
 
-
-
-
     for (i = 0; i < result.num; i++) {
-        if (cnt >= 32) return;
+        if (cnt >= 32) {
+            return;
+        }
         coord = (ccCoord*)result.tbl[i].adrs;
 
         switch (type) {
         case 0:
         case 4:
 
-
-            roomlight[cnt] = new ROOMLIGHT; color = 0xE6FAFA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0xE6FAFA;
 
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -2.35f, 310.0f, color);
             cnt++;
@@ -9447,7 +6729,8 @@ void DUNGEON::SetLight(int lvl, int idx)
         case 1:
         case 5:
 
-            roomlight[cnt] = new ROOMLIGHT; color = 0xE6FAFA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0xE6FAFA;
 
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -0.35f, 310.0f, color);
             cnt++;
@@ -9455,8 +6738,8 @@ void DUNGEON::SetLight(int lvl, int idx)
         case 2:
         case 6:
 
-
-            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0x96B4FA;
 
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 175.0f, 215.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 0.0f, 175.0f, 215.0f);
@@ -9465,8 +6748,8 @@ void DUNGEON::SetLight(int lvl, int idx)
         case 3:
         case 7:
 
-
-            roomlight[cnt] = new ROOMLIGHT; color = 0x6EC3E1;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0x6EC3E1;
 
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 64.0f, 416.0f, color);
             cnt++;
@@ -9477,16 +6760,17 @@ void DUNGEON::SetLight(int lvl, int idx)
     result.num = 0;
     room[lvl][idx]->GetSubstAdrs("OBJ_o_light_s0*", &result);
     for (i = 0; i < result.num; i++) {
-        if (cnt >= 32) return;
+        if (cnt >= 32) {
+            return;
+        }
         coord = (ccCoord*)result.tbl[i].adrs;
 
         switch (type) {
         case 0:
         case 4:
 
-
-
-            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0let0_", 0.0f, 0.0f, 90.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0let1_", 0.0f, 0.0f, 90.0f);
             cnt++;
@@ -9494,16 +6778,17 @@ void DUNGEON::SetLight(int lvl, int idx)
         case 1:
         case 5:
 
-
-
-            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 45.0f, 0.0f, 205.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 45.0f, 0.0f, 205.0f);
             cnt++;
-            if (cnt >= 32) return;
+            if (cnt >= 32) {
+                return;
+            }
 
-
-            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -45.0f, 0.0f, 205.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", -45.0f, 0.0f, 205.0f);
             cnt++;
@@ -9511,9 +6796,8 @@ void DUNGEON::SetLight(int lvl, int idx)
         case 2:
         case 6:
 
-
-
-            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 10.0f, 215.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 0.0f, 10.0f, 215.0f);
             cnt++;
@@ -9521,57 +6805,61 @@ void DUNGEON::SetLight(int lvl, int idx)
         case 3:
         case 7:
 
-
-
-            roomlight[cnt] = new ROOMLIGHT; color = 0xE6FAFA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0xE6FAFA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 0.0f, 400.0f, color);
             cnt++;
-            if (cnt >= 32) return;
+            if (cnt >= 32) {
+                return;
+            }
 
-            roomlight[cnt] = new ROOMLIGHT; color = 0xE6FAFA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0xE6FAFA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 100.0f, 0.0f, 275.0f, color);
             cnt++;
-            if (cnt >= 32) return;
+            if (cnt >= 32) {
+                return;
+            }
 
-            roomlight[cnt] = new ROOMLIGHT; color = 0xE6FAFA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0xE6FAFA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", -100.0f, 0.0f, 200.0f, color);
             cnt++;
             break;
         }
-
     }
 
     result.num = 0;
     room[lvl][idx]->GetSubstAdrs("OBJ_o_altar_l0*", &result);
     for (i = 0; i < result.num; i++) {
-        if (cnt >= 32) return;
+        if (cnt >= 32) {
+            return;
+        }
         coord = (ccCoord*)result.tbl[i].adrs;
 
         switch (type) {
         case 2:
         case 6:
 
-
-
-            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 200.0f, 310.0f, 215.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 200.0f, 310.0f, 215.0f);
             cnt++;
-            if (cnt >= 32) return;
+            if (cnt >= 32) {
+                return;
+            }
 
-            roomlight[cnt] = new ROOMLIGHT; color = 0x96B4FA;
+            roomlight[cnt] = new ROOMLIGHT;
+            color = 0x96B4FA;
             SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -200.0f, 310.0f, 215.0f, color);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", -200.0f, 310.0f, 215.0f);
             cnt++;
             break;
         }
-
     }
-
-
 }
 
-#line 5200
 void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num)
 {
     sceVu0FVECTOR p;
@@ -9579,7 +6867,8 @@ void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num)
     sceVu0FMATRIX m;
 
     if (num >= 10) {
-        return; }
+        return;
+    }
     object[num] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
     p[0] = pos[lvl][idx][0];
     p[1] = pos[lvl][idx][1];
@@ -9597,11 +6886,8 @@ void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num)
     object[num]->SetHitMatrix(object[num]->matrix);
 
     ChangeDungeonClut(this, object[num]);
-
-
 }
 
-#line 5231
 void DUNGEON::SetObject(int lvl, int idx)
 {
     int i, k;
@@ -9667,9 +6953,9 @@ void DUNGEON::SetObject(int lvl, int idx)
         }
     }
 
-    if (type != 3 && type != 7) return;
-
-
+    if (type != 3 && type != 7) {
+        return;
+    }
 
     for (i = 0; i < 10; i++) {
         delete anmobj[i];
@@ -9684,7 +6970,6 @@ void DUNGEON::SetObject(int lvl, int idx)
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
         if (!anmobj[k]) {
-
             anmobj[k] = new ccAnm;
             anmobj[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5aw0_a", 0), 0);
             anmobj[k]->AnimateForward();
@@ -9704,12 +6989,17 @@ void DUNGEON::SetObject(int lvl, int idx)
             anmobj[k]->HitEnable(1);
             anmobj[k]->SetHitMatrix();
 
-            if (worldman->clutType == 3) ChangeDungeonAnmClut(this, anmobj[k]);
-            if (worldman->clutType == 4) ChangeDungeonAnmClut(this, anmobj[k]);
-
+            if (worldman->clutType == 3) {
+                ChangeDungeonAnmClut(this, anmobj[k]);
+            }
+            if (worldman->clutType == 4) {
+                ChangeDungeonAnmClut(this, anmobj[k]);
+            }
         }
         k++;
-        if (k == 10) return;
+        if (k == 10) {
+            return;
+        }
     }
     result.num = 0;
     room[lvl][idx]->GetSubstAdrs("OBJ_0paw1*", &result);
@@ -9719,7 +7009,6 @@ void DUNGEON::SetObject(int lvl, int idx)
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
         if (!anmobj[k]) {
-
             anmobj[k] = new ccAnm;
             anmobj[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5aw1_a", 0), 0);
             anmobj[k]->AnimateForward();
@@ -9739,26 +7028,29 @@ void DUNGEON::SetObject(int lvl, int idx)
             anmobj[k]->HitEnable(1);
             anmobj[k]->SetHitMatrix();
 
-            if (worldman->clutType == 3) ChangeDungeonAnmClut(this, anmobj[k]);
-            if (worldman->clutType == 4) ChangeDungeonAnmClut(this, anmobj[k]);
+            if (worldman->clutType == 3) {
+                ChangeDungeonAnmClut(this, anmobj[k]);
+            }
+            if (worldman->clutType == 4) {
+                ChangeDungeonAnmClut(this, anmobj[k]);
+            }
         }
         k++;
-        if (k == 10) return;
+        if (k == 10) {
+            return;
+        }
     }
-
-
 }
 
-#line 4386
 static inline unsigned char CheckActiveDoor(int lvl, int idx)
 {
     return ccCheckActiveObject(lvl, idx);
 }
 
-#line 5380
 void DUNGEON::SetDoor(int lvl, int idx)
 {
-    int i; int j;
+    int i;
+    int j;
     ccSubstSearchResult result;
     ccCoord* coord;
     sceVu0FVECTOR p;
@@ -9766,10 +7058,13 @@ void DUNGEON::SetDoor(int lvl, int idx)
     sceVu0FMATRIX m;
     unsigned char flag;
     char* doorname[1] = { "OBJ_0pae0_*" };
-    EDITDUNGEON* now; sceVu0FVECTOR nxtRoomPos;
+    EDITDUNGEON* now;
+    sceVu0FVECTOR nxtRoomPos;
     sceVu0FVECTOR doorPos[4];
-    BLOCKOBJECT_INFO info; float gDist[4];
-    int minA; int minB;
+    BLOCKOBJECT_INFO info;
+    float gDist[4];
+    int minA;
+    int minB;
     lockNum = 0;
     lockOff = 0;
     doorAnm = 0;
@@ -9784,25 +7079,16 @@ void DUNGEON::SetDoor(int lvl, int idx)
         door[i] = 0;
     }
 
-
-
     now = GetEditDungeonPtr(isEventArea);
     if (now) { // Retail: empty loop
         for (j = 0; j < now->gimnum; j++) {
-
-
-
-
-
         }
     }
 
     for (i = 0; i < result.num; i++) {
-
         coord = (ccCoord*)result.tbl[i].adrs;
 
         door[i] = new ccAnm;
-
 
         switch (type) {
         case 0:
@@ -9848,8 +7134,6 @@ void DUNGEON::SetDoor(int lvl, int idx)
         rot[1] = 0.0f;
         rot[2] = rotate[lvl][idx];
 
-
-
         sceVu0CopyMatrix(m, coord->matrix);
         sceVu0RotMatrix(m, m, rot);
         sceVu0TransMatrix(m, m, p);
@@ -9857,46 +7141,37 @@ void DUNGEON::SetDoor(int lvl, int idx)
 
         door[i]->matCalcSW = 1;
 
-
-        flag = CheckActiveDoor(lvl, idx); if (flag == 1) {
-
+        flag = CheckActiveDoor(lvl, idx);
+        if (flag == 1) {
             doorFlag = 1;
-            for (j = 0; j < door[i]->anmChunk->frameMax; j++) { door[i]->AnimateForward(); }
-        } else {
+            for (j = 0; j < door[i]->anmChunk->frameMax; j++) {
+                door[i]->AnimateForward();
+            }
+        }
+        else {
             door[i]->AnimateForward();
         }
         door[i]->HitEnable(1);
         door[i]->SetHitMatrix();
 
-        if (worldman->clutType == 3) { ChangeDungeonAnmClut(this, door[i]); }
-        if (worldman->clutType == 4) { ChangeDungeonAnmClut(this, door[i]); }
-
+        if (worldman->clutType == 3) {
+            ChangeDungeonAnmClut(this, door[i]);
+        }
+        if (worldman->clutType == 4) {
+            ChangeDungeonAnmClut(this, door[i]);
+        }
     }
-
-
-
 
     delete blockObject;
     blockObject = 0;
 
-
-
-
-
     if (game->field) {
-
         GetBanRoom(&info);
 
         if (info.lvl == lvl && info.prevRoom == idx) {
-
-
-
             blockObject = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_block_m0_", 0));
 
-
-
             sceVu0CopyVector(nxtRoomPos, pos[info.lvl][info.roomNum]);
-
 
             result.num = 0;
             room[lvl][idx]->GetSubstAdrs("OBJ_w_0g10_*", &result);
@@ -9918,34 +7193,36 @@ void DUNGEON::SetDoor(int lvl, int idx)
                 sceVu0CopyVector(doorPos[i], m[3]);
             }
 
-
             gDist[0] = 100000.0f;
             gDist[1] = 100000.0f;
             gDist[2] = 100000.0f;
             gDist[3] = 100000.0f;
 
-            if (result.num > 0) { gDist[0] = ccGetDist(nxtRoomPos, doorPos[0]); }
-            if (result.num >= 2) { gDist[1] = ccGetDist(nxtRoomPos, doorPos[1]); }
-            if (result.num >= 3) { gDist[2] = ccGetDist(nxtRoomPos, doorPos[2]); }
-            if (result.num >= 4) { gDist[3] = ccGetDist(nxtRoomPos, doorPos[3]);
+            if (result.num > 0) {
+                gDist[0] = ccGetDist(nxtRoomPos, doorPos[0]);
+            }
+            if (result.num >= 2) {
+                gDist[1] = ccGetDist(nxtRoomPos, doorPos[1]);
+            }
+            if (result.num >= 3) {
+                gDist[2] = ccGetDist(nxtRoomPos, doorPos[2]);
+            }
+            if (result.num >= 4) {
+                gDist[3] = ccGetDist(nxtRoomPos, doorPos[3]);
             }
             minA = 0;
             if (gDist[0] < gDist[1]) {
                 minA = 0;
             }
             else {
-
-
                 minA = 1;
             }
             if (gDist[2] < gDist[3]) {
                 minB = 2;
-            } else {
+            }
+            else {
                 minB = 3;
             }
-
-
-
 
             coord = (ccCoord*)result.tbl[(gDist[minA] < gDist[minB]) ? minA : minB].adrs;
 
@@ -9964,9 +7241,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
             blockObject->SetHitMatrix(m);
         }
     }
-
 }
-#line 4564
 
 void DUNGEON::CloseDoor2(int, int)
 {
@@ -9974,10 +7249,10 @@ void DUNGEON::CloseDoor2(int, int)
     CloseStart = door[0]->anmChunk->frameMax;
 }
 
-#line 5601
 void DUNGEON::OpenDoor(int lvl, int idx)
 {
-    int i; int j;
+    int i;
+    int j;
     ccSubstSearchResult result;
     ccCoord* coord;
     sceVu0FVECTOR p;
@@ -9986,8 +7261,6 @@ void DUNGEON::OpenDoor(int lvl, int idx)
     unsigned char flag;
     char* doorname[1] = { "OBJ_0pae0_*" };
     EDITDUNGEON* now;
-
-    flag = 0; // UNUSED: for DWARF
 
     lockNum = 0;
     lockOff = 0;
@@ -10003,21 +7276,13 @@ void DUNGEON::OpenDoor(int lvl, int idx)
         door[i] = 0;
     }
 
-
-
     now = GetEditDungeonPtr(isEventArea);
     if (now) { // Retail: empty loop
         for (j = 0; j < now->gimnum; j++) {
-
-
-
-
-
         }
     }
 
     for (i = 0; i < result.num; i++) {
-
         coord = (ccCoord*)result.tbl[i].adrs;
 
         door[i] = new ccAnm;
@@ -10063,8 +7328,6 @@ void DUNGEON::OpenDoor(int lvl, int idx)
         rot[1] = 0.0f;
         rot[2] = rotate[lvl][idx];
 
-
-
         sceVu0CopyMatrix(m, coord->matrix);
         sceVu0RotMatrix(m, m, rot);
         sceVu0TransMatrix(m, m, p);
@@ -10074,19 +7337,22 @@ void DUNGEON::OpenDoor(int lvl, int idx)
 
         doorFlag = 1;
         stillOpenDoor = 1;
-        for (j = 0; j < door[i]->anmChunk->frameMax; j++) { door[i]->AnimateForward(); }
+        for (j = 0; j < door[i]->anmChunk->frameMax; j++) {
+            door[i]->AnimateForward();
+        }
 
         door[i]->HitEnable(1);
         door[i]->SetHitMatrix();
 
-        if (worldman->clutType == 3) { ChangeDungeonAnmClut(this, door[i]); }
-        if (worldman->clutType == 4) { ChangeDungeonAnmClut(this, door[i]); }
-
+        if (worldman->clutType == 3) {
+            ChangeDungeonAnmClut(this, door[i]);
+        }
+        if (worldman->clutType == 4) {
+            ChangeDungeonAnmClut(this, door[i]);
+        }
     }
-
 }
 
-#line 5715
 void DUNGEON::CloseDoor(int lvl, int idx)
 {
     int i;
@@ -10098,9 +7364,6 @@ void DUNGEON::CloseDoor(int lvl, int idx)
 
     char* doorname[1] = { "OBJ_0pae0_*" };
 
-
-
-
     lockNum = 0;
     lockOff = 0;
     doorAnm = 0;
@@ -10116,11 +7379,9 @@ void DUNGEON::CloseDoor(int lvl, int idx)
     }
 
     for (i = 0; i < result.num; i++) {
-
         coord = (ccCoord*)result.tbl[i].adrs;
 
         door[i] = new ccAnm;
-
 
         switch (type) {
         case 0:
@@ -10165,8 +7426,6 @@ void DUNGEON::CloseDoor(int lvl, int idx)
         rot[0] = 0.0f;
         rot[1] = 0.0f;
         rot[2] = rotate[lvl][idx];
-
-
 
         sceVu0CopyMatrix(m, coord->matrix);
         sceVu0RotMatrix(m, m, rot);
@@ -10180,14 +7439,15 @@ void DUNGEON::CloseDoor(int lvl, int idx)
         door[i]->HitEnable(1);
         door[i]->SetHitMatrix();
 
-        if (worldman->clutType == 3) ChangeDungeonAnmClut(this, door[i]);
-        if (worldman->clutType == 4) ChangeDungeonAnmClut(this, door[i]);
-
+        if (worldman->clutType == 3) {
+            ChangeDungeonAnmClut(this, door[i]);
+        }
+        if (worldman->clutType == 4) {
+            ChangeDungeonAnmClut(this, door[i]);
+        }
     }
-
 }
 
-#line 5815
 void DUNGEON::RoomSelect(float* nxt, int floor, int block)
 {
     int ret;
@@ -10241,14 +7501,14 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
         break;
     }
 
-
-
     result.num = 0;
     room[floor][block]->GetSubstAdrs("OBJ_w_0g10_*", &result);
     if (!result.num) {
         room[floor][block]->GetSubstAdrs("OBJ_0pae0_*", &result);
     }
-    if (!result.num) { return; }
+    if (!result.num) {
+        return;
+    }
 
     coord = (ccCoord*)result.tbl[0].adrs;
 
@@ -10261,42 +7521,13 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
     lp[2] = 0.0f;
     lp[3] = 1.0f;
 
-
     coord->GetWorldPos(p);
     sceVu0UnitMatrix(m);
     sceVu0RotMatrix(m, m, rot);
     sceVu0ApplyMatrix(lp, coord->lwMatrix, lp);
     sceVu0CopyVector(nxt, lp);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
-#line 4828
 
-#line 5924
 int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
 {
     int i;
@@ -10319,7 +7550,9 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
     if (!result.num) {
         room[floor][block]->GetSubstAdrs("OBJ_0pae0_*", &result);
     }
-    if (!result.num) { return 0; }
+    if (!result.num) {
+        return 0;
+    }
 
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
@@ -10334,7 +7567,6 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
     sceVu0CopyVector(nxt, doorPos);
     return 1;
 }
-#line 4864
 
 // Result discarded in retail
 static inline void MapBlockBy(float y, float x, float size)
@@ -10361,7 +7593,6 @@ static inline unsigned char MapDir(DUNGEON* d, int y, int x)
     return d->realmap[d->level][x][y].d;
 }
 
-#line 5964
 int DUNGEON::GotoNextRoom(float* nxt, float* now)
 {
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
@@ -10369,13 +7600,15 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR dmy;
     ccCoord* coord;
-    ROOMDATA* roomdata; int ret;
+    ROOMDATA* roomdata;
+    int ret;
     unsigned char here;
     unsigned char next;
     unsigned char direc;
     float blocksize = 750.0f;
     ccDummyPosRotChunk* dmyPosRot;
-    MapBlockBy(30000.0f + -1.0f * now[1], 30000.0f + now[0], blocksize); here = MapHere(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize));
+    MapBlockBy(30000.0f + -1.0f * now[1], 30000.0f + now[0], blocksize);
+    here = MapHere(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize));
     next = MapNext(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize));
     direc = MapDir(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize));
 
@@ -10385,18 +7618,11 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
 
     room[level][here]->HitDisable();
 
-
-
-
     DeleteRoom(level, here);
 
     worldman->specialRoom = -1;
 
-
-
-
     if (next == 15 && UpRoom[level] == here) {
-
         mapHideFlag = 1;
         SetMapStatus(ccMenu, 3);
 
@@ -10409,11 +7635,11 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         return 15;
     }
     if (next == 15 && DownRoom[level] == here) {
-
         mapHideFlag = 1;
         SetMapStatus(ccMenu, 3);
 
-        if (type == 8 || type == 9) { return -1;
+        if (type == 8 || type == 9) {
+            return -1;
         }
         sceVu0CopyVector(nxt, startpos[level + 1][0]);
 
@@ -10448,7 +7674,8 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             break;
         default:
             goto normal;
-        } break;
+        }
+        break;
     case 25:
         ret = EventRoomType(edit, level, next);
         switch (ret) {
@@ -10476,7 +7703,8 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             break;
         default:
             goto normal;
-        } break;
+        }
+        break;
     case 48:
         ret = EventRoomType(edit, level, next);
         switch (ret) {
@@ -10503,7 +7731,8 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             break;
         default:
             goto normal;
-        } break;
+        }
+        break;
     case 71:
         ret = EventRoomType(edit, level, next);
         switch (ret) {
@@ -10529,7 +7758,8 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             break;
         default:
             goto normal;
-        } break;
+        }
+        break;
     case 77:
         ret = EventRoomType(edit, level, next);
         switch (ret) {
@@ -10555,7 +7785,8 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             break;
         default:
             goto normal;
-        } break;
+        }
+        break;
     case 101:
         ret = EventRoomType(edit, level, next);
         switch (ret) {
@@ -10574,7 +7805,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             {
-                // Mutation: the room light now only sets the world light direction
+                // The room light now only sets the world light direction
                 ccDistantLight* light = (ccDistantLight*)room[level][next]->GetSubstAdrsF("LGT_se4_2lig1", false);
                 sceVu0FVECTOR dirc = { 0.0f, 1.0995574f, 0.7853982f, 0.0f };
 
@@ -10590,7 +7821,8 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             break;
         default:
             goto normal;
-        } break;
+        }
+        break;
     case 16:
         ret = EventRoomType(edit, level, next);
         switch (ret) {
@@ -10599,7 +7831,6 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
                 SetRoom(level, here);
                 return -100;
             }
-
 
             p[0] = pos[level][next][0];
             p[1] = pos[level][next][1];
@@ -10624,7 +7855,6 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
                 return -100;
             }
 
-
             p[0] = pos[level][next][0];
             p[1] = pos[level][next][1];
 
@@ -10633,9 +7863,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
 
-
             dmyPosRot = (ccDummyPosRotChunk*)spccs->GetChunkAdrsF("DMY_marker01", 0);
-
 
             sceVu0CopyVector(nxt, dmyPosRot->pos);
             sceVu0AddVector(nxt, nxt, p);
@@ -10653,56 +7881,71 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     case 73:
     case 108:
 
-
         ret = EventRoomType(edit, level, next);
         if (ret) {
             if (saveData->CheckAreaBan(isEventArea, game->GetDungeon(), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
-            if (isEventArea == 66) { saveData->SetAreaBan(isEventArea, game->GetDungeon(), level, next);
-            } return -255;
-        } goto normal;
-    default: goto normal;
-    } goto enter;
+            if (isEventArea == 66) {
+                saveData->SetAreaBan(isEventArea, game->GetDungeon(), level, next);
+            }
+            return -255;
+        }
+        goto normal;
+    default:
+        goto normal;
+    }
+    goto enter;
 normal:
     worldman->warpFlag = 0;
-
 
     if (isEventArea && (isEventArea != 88 || !(saveData->eventFlag[260] & 0x4000000000000000L))) {
         roomdata = FindEditRoom(edit, level, here);
         if (next == roomdata->next0 && roomdata->nFlag) {
             sceVu0CopyVector(nxt, worldman->warpPoint[roomdata->nFlag - 1].pos);
-            if (isEventArea == 52) { nxt[3] = 0.0f; }
+            if (isEventArea == 52) {
+                nxt[3] = 0.0f;
+            }
             next = worldman->warpPoint[roomdata->nFlag - 1].block;
             worldman->warpFlag = 1;
         }
 
         else if (next == roomdata->next1 && roomdata->sFlag) {
             sceVu0CopyVector(nxt, worldman->warpPoint[roomdata->sFlag - 1].pos);
-            if (isEventArea == 52) { nxt[3] = 0.0f; }
+            if (isEventArea == 52) {
+                nxt[3] = 0.0f;
+            }
             next = worldman->warpPoint[roomdata->sFlag - 1].block;
             worldman->warpFlag = 1;
         }
 
-
         else if (next == roomdata->next2 && roomdata->eFlag) { // Retail bug: tests eFlag but uses wFlag
             sceVu0CopyVector(nxt, worldman->warpPoint[roomdata->wFlag - 1].pos);
-            if (isEventArea == 52) { nxt[3] = 0.0f; }
+            if (isEventArea == 52) {
+                nxt[3] = 0.0f;
+            }
             next = worldman->warpPoint[roomdata->wFlag - 1].block;
             worldman->warpFlag = 1;
         }
 
         else if (next == roomdata->next3 && roomdata->wFlag) {
             sceVu0CopyVector(nxt, worldman->warpPoint[roomdata->eFlag - 1].pos);
-            if (isEventArea == 52) { nxt[3] = 0.0f; }
+            if (isEventArea == 52) {
+                nxt[3] = 0.0f;
+            }
             next = worldman->warpPoint[roomdata->eFlag - 1].block;
             worldman->warpFlag = 1;
         }
-        else { goto offset;
-        } } else {
+        else {
+            goto offset;
+        }
+    }
+    else {
         goto offset;
-    } goto enter; offset:
+    }
+    goto enter;
+offset:
     sceVu0CopyVector(nxt, now);
     switch (direc) {
     case 2:
@@ -10732,9 +7975,7 @@ enter:
     roomEnterFlag = 1;
 
     return next;
-
 }
-#line 5237
 
 static inline unsigned char* TextureDataOf(ccTexChunk* tex)
 {
@@ -10792,7 +8033,8 @@ void DUNGEON::DrawMap()
                 }
             }
 
-            if (mapHideFlag != 2 && !eventMng->puppetShow) { SetMapStatus(ccMenu, 1);
+            if (mapHideFlag != 2 && !eventMng->puppetShow) {
+                SetMapStatus(ccMenu, 1);
             }
 
             mapHideFlag = 0;
@@ -10805,7 +8047,8 @@ void DUNGEON::DrawMap()
         kanji[0]->transp = worldman->GetMapAlpha();
         ccRotate(r, 0.31415927f);
         alpha = (int)(64.0f * cosf(r)) + 80;
-        if (alpha > 128) { alpha = 128;
+        if (alpha > 128) {
+            alpha = 128;
         }
 
         sceVu0CopyVector(p, plw.pw->pos);
@@ -10836,7 +8079,8 @@ void DUNGEON::DrawMap()
                 }
 
                 if (ty % 300 <= 200) {
-                    y -= 2; }
+                    y -= 2;
+                }
 
                 map1->SetPos(x - sx, y - sy);
                 map1->SetAlpha(128);
@@ -10855,7 +8099,8 @@ void DUNGEON::DrawMap()
         while (temp) {
             if (temp->entParam.floor == level && minimap[level][temp->entParam.block].flag == 1) {
                 idol = 0;
-                if (temp->entParam.id >= 38 && temp->entParam.id < 45) { idol = 1;
+                if (temp->entParam.id >= 38 && temp->entParam.id < 45) {
+                    idol = 1;
                 }
 
                 if (temp->entParam.id <= 5 || temp->entParam.id == 17 || idol == 1) {
@@ -10872,14 +8117,18 @@ void DUNGEON::DrawMap()
                     }
 
                     if (ty % 300 <= 200) {
-                        y -= 2; }
+                        y -= 2;
+                    }
 
                     map1->SetPos(x - sx, y - sy);
                     map1->SetAlpha(128);
                     if (temp->entParam.id == 17 || idol == 1) {
-                        if (temp->entParam.param[2]) { map1->MakePacket(0, 1);
+                        if (temp->entParam.param[2]) {
+                            map1->MakePacket(0, 1);
                         }
-                    } else { map1->MakePacket(0, 1);
+                    }
+                    else {
+                        map1->MakePacket(0, 1);
                     }
                 }
             }
@@ -10898,7 +8147,8 @@ void DUNGEON::DrawMap()
             map1->rot = 0.0f;
             map1->SetCenter(-6.0f, -5.0f);
             map1->SetAlpha(alpha);
-            if (type != 8 && type != 9) { map1->MakePacket(0, 1);
+            if (type != 8 && type != 9) {
+                map1->MakePacket(0, 1);
             }
         }
 
@@ -10981,7 +8231,8 @@ void DUNGEON::MoveDoor(int here)
 
     doorAnm = ccCheckActiveObject();
     if (room[level][here]) {
-        for (i = 0; i < 4; i++) { if (door[i]) {
+        for (i = 0; i < 4; i++) {
+            if (door[i]) {
                 if (!stillOpenDoor) {
                     if (doorAnm) {
                         if (!doorFlag) {
@@ -10991,7 +8242,9 @@ void DUNGEON::MoveDoor(int here)
 
                         lockOff = door[i]->AnimateForward();
                         door[i]->HitEnable(1);
-                        if (type != 3 && type != 7 && type != 8 && type != 9) { door[i]->SetHitMatrix(); }
+                        if (type != 3 && type != 7 && type != 8 && type != 9) {
+                            door[i]->SetHitMatrix();
+                        }
 
                         if (lockOff) {
                             if (type != 0 && type != 1 && type != 4 && type != 5 && type != 2 && type != 6) {
@@ -11018,16 +8271,19 @@ void DUNGEON::MoveDoor(int here)
                 }
 
                 door[i]->Draw();
-            } }
+            }
+        }
 
-        if (doorAnm) { doorFlag = 1;
+        if (doorAnm) {
+            doorFlag = 1;
         }
 
         if (CloseStart == 1) {
             SetDoor(level, here);
         }
 
-        if (CloseStart) { CloseStart--;
+        if (CloseStart) {
+            CloseStart--;
         }
     }
 }
@@ -11048,7 +8304,8 @@ int DUNGEON::MakeMiniMap(int here)
     sceVu0FVECTOR p3 = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR n = { 0.0f, 0.0f, -1.0f, 1.0f };
 
-    if (here >= 15) { return 0;
+    if (here >= 15) {
+        return 0;
     }
 
     if (!minimap[level][here].flag) {
@@ -11096,12 +8353,18 @@ int DUNGEON::MakeMiniMap(int here)
                 sy = (int)((p[1] - 165.0f) / 300.0f);
                 if (sx < 200 && sy < 200 && (length = ccHitCheckLM(p, p2, 0xFFFFFFFF)) != -1.0f) {
                     if (!smallmap[level][sx][sy]) {
-                        if (hitResultNearest.face.attlibute & 0x20000) { smallmap[level][sx][sy] = 3; }
-                        else if (hitResultNearest.face.attlibute & 0x80000) { smallmap[level][sx][sy] = 2; }
+                        if (hitResultNearest.face.attlibute & 0x20000) {
+                            smallmap[level][sx][sy] = 3;
+                        }
+                        else if (hitResultNearest.face.attlibute & 0x80000) {
+                            smallmap[level][sx][sy] = 2;
+                        }
                         else if ((hitResultNearest.face.attlibute & 0xF0F0F0) == 0xC0C0) {
-                            smallmap[level][sx][sy] = 4; }
+                            smallmap[level][sx][sy] = 4;
+                        }
                         else if ((hitResultNearest.face.attlibute & 0xF0F0F0) == 0x303030) {
-                            smallmap[level][sx][sy] = 0; }
+                            smallmap[level][sx][sy] = 0;
+                        }
                         else {
                             smallmap[level][sx][sy] = 1;
                         }
@@ -11124,18 +8387,15 @@ int DUNGEON::MakeMiniMap(int here)
     return 0;
 }
 
-#line 6869
 void DUNGEON::DrawEff()
 {
     int i;
     int flag;
-    flag = 0; // UNUSED: for DWARF
     for (i = 0; i < 60; i++) {
         if (fire[i]) {
             fire[i]->Move();
             fire[i]->Draw();
         }
-
     }
 
     for (i = 0; i < 32; i++) {
@@ -11151,7 +8411,6 @@ void DUNGEON::DrawEff()
         }
     }
 
-
     if (tree) {
         tree->AnimateForward();
         tree->Draw();
@@ -11160,14 +8419,9 @@ void DUNGEON::DrawEff()
             leaf[i]->Move();
             leaf[i]->Draw();
         }
-
     }
-
-
-
 }
 
-#line 6971
 void DUNGEON::DrawWater()
 {
     static float u = 0.0f;
@@ -11181,7 +8435,9 @@ void DUNGEON::DrawWater()
         SetUVOf(water[2], 0.0f, u, 1);
 
         u = 0.005f + u;
-        if (u >= 1.0f) { u = 0.0f; }
+        if (u >= 1.0f) {
+            u = 0.0f;
+        }
 
         waterUVModifi((ccObj*)water[0]->GetSubstAdrsF("OBJ_f_8s40_", false));
         worldman->SetActiveLayer(1);
@@ -11191,10 +8447,8 @@ void DUNGEON::DrawWater()
         water[0]->Draw();
         worldman->refLayer->MakePacketDrawBuffTrans(texChunk);
     }
-
 }
 
-#line 6999
 void DUNGEON::DrawBG(int here)
 {
     static float v = 0.0f;
@@ -11206,12 +8460,9 @@ void DUNGEON::DrawBG(int here)
     sceVu0FVECTOR scale;
     ccMaterial* mat;
     if (type == 8 || type == 9) {
-
         BGPos[0] = pos[level][here][0];
         BGPos[1] = pos[level][here][1];
         BGPos[2] = 0.0f;
-
-
 
         if (type == 8) {
             switch (worldman->GetBG()) {
@@ -11230,7 +8481,9 @@ void DUNGEON::DrawBG(int here)
             }
             mat->v = Ftoi12(v) - mat->chunk->cropV;
             v += 0.003f;
-            if (!(v <= 1.0f)) v -= 1.0f;
+            if (!(v <= 1.0f)) {
+                v -= 1.0f;
+            }
         }
         if (type == 9) {
             switch (worldman->GetBG()) {
@@ -11249,7 +8502,9 @@ void DUNGEON::DrawBG(int here)
             }
             mat->v = Ftoi12(v) - mat->chunk->cropV;
             v += 0.003f;
-            if (!(v <= 1.0f)) v -= 1.0f;
+            if (!(v <= 1.0f)) {
+                v -= 1.0f;
+            }
         }
 
         switch (minimap[level][here].size) {
@@ -11284,9 +8539,9 @@ void DUNGEON::DrawBG(int here)
             ccLayer::active = worldman->bgLayer[4];
             BG[4]->SetMatrix_PosRotZYXScale(BGPos, rot2, scale);
             BG[4]->Draw();
-        } }
+        }
+    }
 }
-#line 7085
 
 static inline void MapBlockOf(int& bx, int& by, float y, float x)
 {
@@ -11316,7 +8571,10 @@ void DUNGEON::Draw()
 
     GetRoom2DPos(pos2d);
     sceVu0CopyVector(p, plw.pw->pos);
-    MapBlockOf(xp, yp, 30000.0f + -1.0f * p[1], 30000.0f + p[0]); xp = (int)(p[0] / 750.0f); yp = (int)(p[1] / 750.0f); here = realmap[level][xp][yp].here;
+    MapBlockOf(xp, yp, 30000.0f + -1.0f * p[1], 30000.0f + p[0]);
+    xp = (int)(p[0] / 750.0f);
+    yp = (int)(p[1] / 750.0f);
+    here = realmap[level][xp][yp].here;
     worldman->Get2DPos(p, postmp);
     DrawBG(here);
     worldman->SetActiveLayer(1);
@@ -11330,7 +8588,9 @@ void DUNGEON::Draw()
     }
 
     for (i = 0; i < 10; i++) {
-        if (object[i]) { object[i]->Draw(); }
+        if (object[i]) {
+            object[i]->Draw();
+        }
 
         if (anmobj[i]) {
             anmobj[i]->AnimateForward();
@@ -11393,47 +8653,41 @@ void DUNGEON::Draw()
     }
 
     worldman->SetActiveLayer(1);
-    if (!game->inBattle) { DrawMap();
+    if (!game->inBattle) {
+        DrawMap();
     }
 
     worldman->SetActiveLayer(0);
 }
 
-#line 7213
 void DUNGEON::SetCenter(float x, float y)
 {
     center[0] = x;
     center[1] = y;
 }
 
-#line 7218
 void DUNGEON::AddCenter(float x, float y)
 {
     center[0] += x;
     center[1] += y;
 }
 
-#line 7223
 float DUNGEON::GetHeight(float x, float y)
 {
     return 0.0f;
 }
 
-#line 7229
 void DUNGEON::GetStartPosition(float* p)
 {
     sceVu0CopyVector(p, startpos[0][0]);
 }
 
-#line 7238
 void DUNGEON::GetRoom2DPos(int* pos2d)
 {
     int here;
     int size;
     int ret;
     sceVu0FVECTOR tmp;
-
-
 
     here = game->block;
 
@@ -11451,7 +8705,10 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
             size = 40;
             break;
         }
-    } else size = 80;
+    }
+    else {
+        size = 80;
+    }
 
     worldman->Get2DPos(pos[level][here], tmp);
     pos2d[0] = (int)tmp[0];
@@ -11472,7 +8729,6 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
     }
 }
 
-#line 7268
 // Result discarded in retail
 static inline void MapBlock(float y, float x)
 {
@@ -11504,7 +8760,9 @@ int DUNGEON::ShowMap()
     unsigned char* texp;
 
     sceVu0CopyVector(p, plw.pw->pos);
-    MapBlock(30000.0f + -1.0f * p[1], 30000.0f + p[0]); now = (int)(p[0] / 750.0f); here = realmap[level][now][ToBlock(p[1])].here;
+    MapBlock(30000.0f + -1.0f * p[1], 30000.0f + p[0]);
+    now = (int)(p[0] / 750.0f);
+    here = realmap[level][now][ToBlock(p[1])].here;
     DeleteRoom(level, here);
     tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
     texp = TextureDataOf(tex);
@@ -11540,16 +8798,16 @@ int DUNGEON::ShowMap()
     return 1;
 }
 
-#line 7342
 int DUNGEON::CheckEntryCircle(int lvl, int idx)
 {
     int i;
     ROOMDATA* roomdata;
-    if (!edit) return 1;
+    if (!edit) {
+        return 1;
+    }
 
     for (i = 0; i < edit->gimnum; i++) {
         if (lvl == edit->gimname[i].floor && idx == edit->gimname[i].index) {
-
             switch (edit->gimname[i].type) {
             case 0:
                 break;
@@ -11565,22 +8823,21 @@ int DUNGEON::CheckEntryCircle(int lvl, int idx)
             case 4:
                 return 0;
             }
-
-
         }
     }
 
     roomdata = edit->roomname;
     for (i = 0; i < edit->roomnum; i++) {
-        if (roomdata[i].eventFlag)
-            if (lvl == roomdata[i].floor && idx == roomdata[i].index) return 0;
-
+        if (roomdata[i].eventFlag) {
+            if (lvl == roomdata[i].floor && idx == roomdata[i].index) {
+                return 0;
+            }
+        }
     }
 
     return 1;
 }
 
-#line 7382
 int DUNGEON::CheckEntryItemBox(int lvl, int idx)
 {
     int i;
@@ -11610,18 +8867,21 @@ int DUNGEON::CheckEntryItemBox(int lvl, int idx)
             case 4:
                 return 0;
             }
-
         }
     }
 
     roomdata = edit->roomname;
     for (i = 0; i < edit->roomnum; i++) {
-        if (roomdata[i].eventFlag)
-            if (lvl == roomdata[i].floor && idx == roomdata[i].index) return 0;
-
+        if (roomdata[i].eventFlag) {
+            if (lvl == roomdata[i].floor && idx == roomdata[i].index) {
+                return 0;
+            }
+        }
     }
     if (fieldrand(100) < 20) {
-
         return 0;
-    } else return 1;
+    }
+    else {
+        return 1;
+    }
 }

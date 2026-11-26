@@ -102,8 +102,13 @@ public:
     /* 0xF1 */ char endFlag;
     /* 0xF4 */ unsigned int sn;
 
-    ccParticleGenerator(ccParticleGeneratorParam* gen, ccParticleForceFieldParam* ff0, ccParticleForceFieldParam* ff1, ccParticleForceFieldParam* ff2,
-                        ccParticleForceFieldParam* ff3);
+    ccParticleGenerator(
+        ccParticleGeneratorParam* gen,
+        ccParticleForceFieldParam* ff0,
+        ccParticleForceFieldParam* ff1,
+        ccParticleForceFieldParam* ff2,
+        ccParticleForceFieldParam* ff3
+    );
     void ParticleKill();
     ~ccParticleGenerator();
     void Main();
@@ -271,10 +276,10 @@ extern ccParticleForceFieldParam g_transEffFF[];
 extern ccParticleGeneratorParam g_transEffGen[];
 extern ccParticleForceFieldParam g_transformFF[];
 extern ccParticleGeneratorParam g_transformGen[];
-extern ccParticleGeneratorParam D_00620690[];
-extern ccParticleForceFieldParam D_006206D0[];
-extern ccParticleGeneratorParam D_006206F0[];
-extern ccParticleForceFieldParam D_00620730[];
+extern ccParticleGeneratorParam g_energyGrow2Gen[];
+extern ccParticleForceFieldParam g_energyGrow2FF[];
+extern ccParticleGeneratorParam g_teraLaserGen[];
+extern ccParticleForceFieldParam g_teraLaserFF[];
 extern ccParticleEffectParam particleEffectTbl[];
 extern ccParticleForceFieldParam particleForceFieldTbl[];
 extern ccParticleParam particleTbl[];
