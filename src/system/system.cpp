@@ -236,7 +236,112 @@ static inline void InitDLSortBuff()
 }
 
 #line 892
-INCLUDE_ASM("asm/main/nonmatchings/system/system", InitCCSys__Fv);
+void InitCCSys()
+{
+    unsigned int* data;
+    int i;
+
+
+
+
+
+    sceDevVif0Reset();
+    sceDevVu0Reset();
+    sceGsResetPath();
+    sceDmaReset(1);
+
+
+
+
+
+
+
+
+
+    sceSifInitRpc(0);
+    sceSifInitIopHeap();
+    sceSdRemoteInit();
+
+
+    data = (unsigned int*)ccMalloc(0x40000);
+    for (i = 0; i < 0x10000; i++) {
+        data[i] = 0;
+    } { int i; sceGsLoadImage gs_limage;
+        for (i = 0; i < 0x100000; i += 0x10000) {
+
+            sceGsSetDefLoadImage(&gs_limage, i / 64, 4, 0, 0, 0, 256, 256);
+            FlushCache(0);
+            sceGsExecLoadImage(&gs_limage, (u_long128*)data);
+            sceGsSyncPath(0, 0);
+        } }
+    ccFree(data);
+
+
+
+    ccAddDmacHandlers(); ccAddIntcHandlers();
+
+
+    ccSys = new ccSystem;
+    ccSys->Init();
+
+
+
+    *T0_MODE = 0x83;
+    *T0_COUNT = 0;
+    ccSys->vif1Pcount = 0;
+    ccSys->cpuPcount = 0;
+    sceDmaChan* dma0;
+
+    dma0 = sceDmaGetChan(0);
+    dma0->chcr.TTE = 1;
+    sceDmaSend(dma0, &mcVu0_Top);
+
+
+
+
+
+
+
+    ccSys->sysPacket = new ccDrawPacket(0x300000);
+
+
+    sysLayer.Init(0, 0);
+    ccLayer::active = &sysLayer;
+    ccSys->debugLayer.Init(0x7FFE, 0);
+
+    ccSys->stillLayer.Init(0x7FFF, ccSys->debugLayer.view);
+    ccRefrashDL();
+
+
+
+    InitDLSortBuff();
+
+
+
+    fontInit();
+
+
+
+
+
+
+
+
+
+
+
+
+    cc3d = new ccDrawEnv;
+    ccDrawEnv::active = cc3d;
+
+
+
+
+
+
+
+
+}
 #line 335
 
 short interMode;
