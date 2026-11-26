@@ -45,6 +45,71 @@ public:
 namespace std {
 template <class T> class allocator { };
 
+template <class Container, class T> class __wrap_iterator {
+public:
+    T* it_;
+
+    __wrap_iterator()
+    {
+    }
+
+    explicit __wrap_iterator(T* i)
+        : it_(i)
+    {
+    }
+
+    T* base() const
+    {
+        return it_;
+    }
+
+    T& operator*() const
+    {
+        return *it_;
+    }
+
+    __wrap_iterator& operator++()
+    {
+        ++it_;
+        return *this;
+    }
+
+    __wrap_iterator operator++(int)
+    {
+        __wrap_iterator tmp(*this);
+        ++it_;
+        return tmp;
+    }
+
+    __wrap_iterator& operator+=(int n)
+    {
+        it_ += n;
+        return *this;
+    }
+
+    __wrap_iterator operator+(int n) const
+    {
+        return __wrap_iterator(*this) += n;
+    }
+
+    int operator-(const __wrap_iterator& rhs) const
+    {
+        return it_ - rhs.it_;
+    }
+};
+
+template <class C, class T>
+inline bool operator==(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, T>& y)
+{
+    return x.base() == y.base();
+}
+
+template <class C, class T>
+inline bool operator!=(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, T>& y)
+{
+    return !(x == y);
+}
+
 template <class T, class Allocator> class __vector_pod {
 public:
     /* 0x0 */ Metrowerks::compressed_pair<Allocator, unsigned int> capacity_;
@@ -118,28 +183,30 @@ public:
 // Only four-byte POD and pointer elements
 template <class T> class vector : private __vector_imp<T> {
 public:
+    typedef __wrap_iterator<vector<T>, T> iterator;
+
     using __vector_imp<T>::insert;
 
-    T* insert(T* position, const T& x)
+    iterator insert(iterator position, const T& x)
     {
-        unsigned int offset = position - begin();
+        unsigned int offset = position.base() - (T*)__vector_imp<T>::begin();
 
-        __vector_imp<T>::insert((unsigned int*)position, 1, (const unsigned int&)x);
-        return begin() + offset;
+        __vector_imp<T>::insert((unsigned int*)position.base(), 1, (const unsigned int&)x);
+        return iterator((T*)__vector_imp<T>::begin() + offset);
     }
 
     ~vector()
     {
     }
 
-    T* begin()
+    iterator begin()
     {
-        return (T*)__vector_imp<T>::begin();
+        return iterator((T*)__vector_imp<T>::begin());
     }
 
-    T* end()
+    iterator end()
     {
-        return (T*)__vector_imp<T>::end();
+        return iterator((T*)__vector_imp<T>::end());
     }
 
     unsigned int size() const

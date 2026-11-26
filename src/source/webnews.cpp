@@ -17,6 +17,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/webnews.h"
+#include "include_asm.h"
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
@@ -423,10 +424,7 @@ void Web_control::WriteList()
     int n = counter = 0;
     char colortitle[64] = "";
     char colorfrom[20] = "";
-    HtmlData* Temphtml;
-    int csr;
-    HtmlData** theIterator;
-    float kh;
+    HtmlData* Temphtml; int csr; std::vector<HtmlData*>::iterator theIterator; float kh;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 
@@ -573,50 +571,8 @@ void Web_control::DrawPage()
     }
 }
 
-void Web_control::SetWebLength()
-{
-    float h;
-    float T;
-    float Temp;
-    float x;
-    float y;
-    float Len;
-    float breakRemit;
-    int moveY;
-    breakRemit = Len = 0.0f;
-
-    T = MovePoint * (websize.hi / MovePoint) / (Html->hight / MovePoint * MovePoint);
-
-    h = scrweb.hi;
-    Temp = scrweb.hi * T;
-
-    if (Html->hight <= websize.hi) {
-        Temp = scrweb.hi;
-    }
-
-    WebScrmask->SetTexPos(0, 23, 1);
-    WebScrmask->SetTexelSize(7, 7);
-    WebScrmask->SetDrawSize(scrweb.wid, Temp);
-
-    x = scrweb.x - 1.0f;
-    moveY = (Html->hight - websize.hi) / MovePoint;
-    Len = (scrweb.hi - Temp) / moveY;
-
-    if (Hi) {
-        breakRemit = Hi / MovePoint;
-    }
-
-    if (Hi && Hi >= Html->hight - websize.hi) {
-        y = scrweb.y + (scrweb.hi - Temp);
-    }
-    else {
-        y = scrweb.y + Len * breakRemit;
-    }
-
-    WebScrmask->SetPos(x, y);
-
-    WebScrmask->MakePacket(0, 1);
-}
+#line 866
+INCLUDE_ASM("asm/desktop/nonmatchings/source/webnews", SetWebLength__11Web_controlFv);
 
 void Web_control::SetWeb()
 {
