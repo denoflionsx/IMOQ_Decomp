@@ -1276,5 +1276,12 @@ ccShadowPacket::~ccShadowPacket()
     }
 }
 
-#line 3838
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBuffer__14ccShadowPacketFiiii);
+void ccShadowPacket::SetBuffer(int x, int y, int w, int h)
+{
+    buffAdrs = ccGetBuffAdrs(0, x, y);
+    int tw, th;
+    for (tw = 0; (w >> tw) > 1; tw++) { }
+    for (th = 0; (h >> th) > 1; th++) { }
+    buffTw = tw;
+    buffTh = th;
+}

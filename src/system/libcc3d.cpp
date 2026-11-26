@@ -3092,7 +3092,54 @@ void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
 }
 
 // Unlit-color models mask the fourth component with STMASK
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetNormal__FP10_sceDmaTagUiUsP16ccModelDmaNormal);
+void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData)
+{
+    int num, sk2, n;
+    if (!normalData) {
+        return;
+    }
+
+    dp++;
+    sk2 = ((type & 1) ? 0 : 1) + ((type & 0x400) ? 0 : 1) + 1;
+
+    num = vertexNum;
+    if (num > 0) {
+        // FAKEMATCH: MWCC 3.0b38 CSEs &normalData[i * 48] across the if/else; separate pointer tracks the unlit branch
+        ccModelDmaNormal* nd = normalData;
+        do {
+            n = (num < 48) ? num : 48;
+
+            if (type & 1) {
+                *(u_long128*)&dp[4] = 0;
+                dp[4].id = 0x30;
+                dp[4].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
+                dp[4].next = (_sceDmaTag*)normalData;
+                dp[4].p[0] = 0x05000000;
+                dp[4].p[1] = 0x6E00800A | (n << 16);
+                dp += 5;
+            }
+            else {
+                *(u_long128*)&dp[4] = 0;
+                dp[4].id = 0x10;
+                dp[4].qwc = 0;
+                dp[4].p[0] = 0x20000000;
+                dp[4].p[1] = 0x3F3F3F3F;
+
+                *(u_long128*)&dp[5] = 0;
+                dp[5].id = 0x30;
+                dp[5].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
+                dp[5].next = (_sceDmaTag*)nd;
+                dp[5].p[0] = 0x05000000;
+                dp[5].p[1] = 0x7E008009 | (n << 16);
+                dp += 6;
+            }
+            dp += sk2;
+            num -= 48;
+            normalData += 48;
+            nd += 48;
+        } while (num > 0);
+    }
+}
 
 void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData)
 {
@@ -3500,7 +3547,59 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
 }
 
 // func is the VU0 microprogram address; VI1 returns visibility
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", _ccCheckBoundingBoxEx__FPA4_fP6ccViewPA4_fi);
+int _ccCheckBoundingBoxEx(sceVu0FVECTOR* vec, ccView* view, sceVu0FMATRIX localScreen, int func)
+{
+    sceVu0FVECTOR* clipMin;
+    sceVu0FVECTOR* clipMax;
+    sceVu0FVECTOR* scissorMin;
+    sceVu0FVECTOR* scissorMax;
+    int res;
+
+    scissorMax = &view->bboxClipMax;
+    scissorMin = &view->bboxClipMin;
+    clipMax = &view->clipMax;
+    clipMin = &view->clipMin;
+    __asm__ volatile(
+        ".set noreorder; \
+        wait0: nop; \
+        nop; \
+        nop; \
+        nop; \
+        nop; \
+        bc2t wait0; \
+        nop; \
+        nop; \
+        ctc2.ni %1, $vi27; \
+        lqc2 $vf13, 0(%2); \
+        lqc2 $vf14, 0(%3); \
+        lqc2 $vf15, 0(%4); \
+        lqc2 $vf16, 0(%5); \
+        lqc2 $vf1, 0x0(%6); \
+        lqc2 $vf2, 0x10(%6); \
+        lqc2 $vf3, 0x20(%6); \
+        lqc2 $vf4, 0x30(%6); \
+        lqc2 $vf18, 0x0(%7); \
+        lqc2 $vf19, 0x10(%7); \
+        lqc2 $vf20, 0x20(%7); \
+        nop; \
+        vcallmsr $vi27; \
+        nop; \
+        nop; \
+        wait1: nop; \
+        nop; \
+        nop; \
+        nop; \
+        nop; \
+        bc2t wait1; \
+        nop; \
+        nop; \
+        vnop; \
+        cfc2.ni %0, $vi1"
+        : "=r"(res)
+        : "r"(func), "r"(clipMin), "r"(clipMax), "r"(scissorMin), "r"(scissorMax), "r"(localScreen), "r"(vec)
+    );
+    return res;
+}
 
 // Steps past the tag's payload, if it has one
 inline void LinkTag(_sceDmaTag* t, _sceDmaTag* next)
