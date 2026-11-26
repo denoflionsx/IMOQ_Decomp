@@ -30,15 +30,16 @@ They include libraries and exclude assembly fallbacks, native startup and SDK as
 VU microcode, and font images.
 
 The retail ELF is stripped, so the initial layouts take their unit boundaries and symbol
-names from a reference Outbreak build. Every byte-identical unit (373 of 411 existing
-Outbreak units, including all SDK, libc, libm, libgcc, MW runtime, `toppage` code, and
-`gcmn/source/dungeon`) compiles directly from C/C++; the 38 changed Outbreak units and
-4 new Quarantine units (`source/fellow18`, `source/fellow19`, `source/fellow20`, and
-`source/stfroll4` in `GCMN.PRG`) currently link from Splat assembly/data fallbacks while
-they are decompiled. Compared to Outbreak, Quarantine drops the four unused Kanji font
-bitmaps (`kf14x16`, `kf20x20`, `kfa14x16`, `kfa20x20`), removes `source/stfroll` and
-`source/srdata` from `DESKTOP.PRG` (moving the Vol. 4 credits roll into `GCMN.PRG` as
-`source/stfroll4`), populates `source/evWav4` data, and adds three new party fellows.
+names from a reference Outbreak build. Every matched unit (377 of 411 existing Outbreak
+units, including all SDK, libc, libm, libgcc, MW runtime, `toppage` code, all `gcmn`
+data tables, and `gcmn/source/dungeon`) compiles directly from C/C++; the 34 remaining
+changed Outbreak units and 4 new Quarantine units (`source/fellow18`, `source/fellow19`,
+`source/fellow20`, and `source/stfroll4` in `GCMN.PRG`) currently link from Splat
+assembly/data fallbacks while they are decompiled. Compared to Outbreak, Quarantine
+drops the four unused Kanji font bitmaps (`kf14x16`, `kf20x20`, `kfa14x16`, `kfa20x20`),
+removes `source/stfroll` and `source/srdata` from `DESKTOP.PRG` (moving the Vol. 4
+credits roll into `GCMN.PRG` as `source/stfroll4`), populates `source/evWav4` data, and
+adds three new party fellows.
 
 ```sh
 sudo apt install git python3-venv p7zip-full libc6-i386
