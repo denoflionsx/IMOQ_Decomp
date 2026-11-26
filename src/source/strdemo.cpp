@@ -1079,9 +1079,15 @@ public:
     // Centers each line on x; a line of n bytes is n / 2 characters
     void CenterX(int x)
     {
-        int i;
+        int i = 0;
 
-        for (i = 0; i < lineNum; i++) {
+        // FAKEMATCH: the extra entry keeps the str0710 captions in their retail spill slots.
+        if (i < 0) {
+            goto centerLine;
+        }
+
+        for (; i < lineNum; i++) {
+        centerLine:
             ml[i].xpos = x - fontDx * ml[i].mesNum / 2 / 2;
         }
     }
@@ -3603,7 +3609,6 @@ const ccEventObjTbl D_0035F7A0[6] = {
     { 604, "EXT_t0", 0, &p0580_1 }, { 607, "OBJ_marker01", 0, &p0580_4 }, { 100000, 0, 0, 0 },
 };
 
-#ifdef NON_MATCHING
 static void Func_str0710(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -3668,7 +3673,8 @@ static void Func_str0710(ccTscb* tscb)
                         break;
                     }
                 }
-            } else {
+            }
+            else {
                 switch (eventExNoteParam) {
                 case 55:
                     sd->EnableDepth(2, 7, 250.0f, 1.0f, 64);
@@ -3707,7 +3713,10 @@ static void Func_str0710(ccTscb* tscb)
                     fd->Entry(20, 0x40000000, 0x80000000);
                     break;
                 case 700:
-                    msg->SetMes(saveData->parodyFlag == 0 ? (char*)D_0035F6F0 : (char*)D_0035F750);
+                    // FAKEMATCH: the single-pass block keeps the caption pointer in its retail spill slot.
+                    do {
+                        msg->SetMes(saveData->parodyFlag == 0 ? (char*)D_0035F6F0 : (char*)D_0035F750);
+                    } while (0);
                     msg->CenterX(256);
                     msg->CenterY(175);
                     msg->FadeIn();
@@ -3716,7 +3725,10 @@ static void Func_str0710(ccTscb* tscb)
                     msg->FadeOut();
                     break;
                 case 710:
-                    msg1->SetMes(saveData->parodyFlag == 0 ? (char*)D_0035F720 : (char*)D_0035F780);
+                    // FAKEMATCH: same caption handling as note 700.
+                    do {
+                        msg1->SetMes(saveData->parodyFlag == 0 ? (char*)D_0035F720 : (char*)D_0035F780);
+                    } while (0);
                     msg1->CenterX(256);
                     msg1->CenterY(175);
                     msg1->FadeIn();
@@ -3779,9 +3791,6 @@ static void Func_str0710(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0710__FP6ccTscb);
-#endif
 
 static void Func_str0770(ccTscb* tscb)
 {
