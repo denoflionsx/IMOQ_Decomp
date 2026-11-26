@@ -1235,7 +1235,16 @@ void WORLD_MAN::RoomSelect(int floor, int block)
 }
 
 #line 1219
-#if 0
+static inline void ChangeSceneDown(ccGame* g, DUNGEON* d)
+{
+    g->ChangeScene(2, -2, -2, -2, d->GetLevel(), d->GetDownRoom());
+}
+
+static inline void ChangeSceneUp(ccGame* g, DUNGEON* d)
+{
+    g->ChangeScene(2, -2, -2, -2, d->GetLevel(), 0);
+}
+
 void WORLD_MAN::Enter(float* pos)
 {
     EVENTAREA_INFO* info;
@@ -1324,13 +1333,13 @@ void WORLD_MAN::Enter(float* pos)
                 }
                 else {
                     dungeon[game->GetDungeon()]->level--;
-                    game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), dungeon[game->GetDungeon()]->GetDownRoom());
+                    ChangeSceneDown(game, dungeon[game->GetDungeon()]);
                 }
             }
             else if (n == -1) {
                 if (fieldtype != 4) {
                     dungeon[game->GetDungeon()]->level++;
-                    game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), 0);
+                    ChangeSceneUp(game, dungeon[game->GetDungeon()]);
                 }
                 else {
                     switch (game->GetDungeon()) {
@@ -1342,7 +1351,7 @@ void WORLD_MAN::Enter(float* pos)
                         break;
                     case 1:
                         dungeon[game->GetDungeon()]->level++;
-                        game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), 0);
+                        ChangeSceneUp(game, dungeon[game->GetDungeon()]);
                         break;
                     }
                 }
@@ -1379,9 +1388,7 @@ void WORLD_MAN::Enter(float* pos)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/world_man", Enter__9WORLD_MANFPf);
-#endif
+
 
 void WORLD_MAN::GoField()
 {
