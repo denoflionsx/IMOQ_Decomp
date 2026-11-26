@@ -6,10 +6,7 @@ unsigned int commseTbl[] = { 0, 25328, 1255712 };
 #include "source/seWavTbl.h"
 
 // The loader skips a sequence bank when its file offset is -1.
-#define NO_SEQUENCE_BANK                                                                                                                                                 \
-    {                                                                                                                                                                    \
-        -1, -1, -1, -1, -1, -1                                                                                                                                           \
-    }
+#define NO_SEQUENCE_BANK { -1, -1, -1, -1, -1, -1 }
 
 static SQ_LOAD typeA[10] = {
     { 0x1187000, 2272, 2832, 2848, 0, 594080 },
@@ -138,12 +135,14 @@ static SQ_LOAD piroshi[1] = {
 static char piroshiPlayType[1] = { 0 };
 
 SQ_LOAD* sqDataField[12] = {
-    typeA, typeA, typeC, typeC, typeE, typeG, typeG, typeI, typeK, typeM, typeO, piroshi,
+    typeA, typeA, typeC, typeC, typeE, typeG,
+    typeG, typeI, typeK, typeM, typeO, piroshi,
 };
 
 char* playTypeTbl[12] = {
-    typeAplayType, typeAplayType, typeCplayType, typeCplayType, typeEplayType, typeGplayType,
-    typeGplayType, typeIplayType, typeKplayType, typeMplayType, typeOplayType, piroshiPlayType,
+    typeAplayType, typeAplayType, typeCplayType, typeCplayType,
+    typeEplayType, typeGplayType, typeGplayType, typeIplayType,
+    typeKplayType, typeMplayType, typeOplayType, piroshiPlayType,
 };
 
 SQ_LOAD sqDataDungeon[11] = {
@@ -325,9 +324,14 @@ SQ_LOAD sqDataEvent[127] = {
 };
 
 char eventPlayType[128] = {
-    -1, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 0, 0, 3, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0,  0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0,
+    -1, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 0, 0, 3,
+    1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0,
 };
 
 SQ_LOAD sqDataStream[28] = {
@@ -361,9 +365,15 @@ SQ_LOAD sqDataStream[28] = {
     NO_SEQUENCE_BANK,
 };
 
-// The BGM wave bank directory moved here from seWavTbl
+// Mutation: the BGM wave bank directory moved here from seWavTbl
 VOICE_DATA bgmWavTbl[] = {
-    { 0x0, 16941056 },      { 0x1028000, 46073124 }, { 0x3C18800, 36812964 },
-    { 0x5F34800, 856064 },  { 0x6005800, 1118208 },  { 0x6116800, 7022592 },
-    { 0x67C9000, 1207296 }, { 0x68F0000, 17889280 }, { 0x0, 0 },
+    { 0x0, 16941056 },
+    { 0x1028000, 46073124 },
+    { 0x3C18800, 36812964 },
+    { 0x5F34800, 856064 },
+    { 0x6005800, 1118208 },
+    { 0x6116800, 7022592 },
+    { 0x67C9000, 1207296 },
+    { 0x68F0000, 17889280 },
+    { 0x0, 0 },
 };

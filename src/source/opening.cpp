@@ -1,4 +1,27 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\opening.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 985 after 55
+#pragma name_counter 1073 after 120
+#pragma name_counter 1091 after 124
+#pragma name_counter 900055 after 137
+#pragma name_counter 1104 after 151
+#pragma name_counter 1691 after 595
+#pragma name_counter 1721 after 621
+#pragma name_counter 1758 after 637
+#pragma name_counter 900069 after 656
+#pragma name_counter 1777 after 658
+#pragma name_counter 1821 after 692
+#pragma name_counter 2159 after 995
+#pragma name_counter 2190 after 1022
+#pragma name_counter 2306 after 1108
+#pragma name_counter 900071 after 1232
+#pragma name_counter 2430 after 1234
+#pragma name_counter 900073 after 1366
+#pragma name_counter 2562 after 1368
+#pragma name_counter 900075 after 1458
+#pragma name_counter 2652 after 1460
+#line 2
 #include "source/DataControl.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
@@ -57,9 +80,14 @@ inline ccCoord* GetObjCoord(ccAnm* a, char* name)
     return (ccCoord*)a->GetSubstAdrsF(name, 0);
 }
 
+#line 24
 int ccOpening_Control::Main()
 {
+
+
+
     switch (m_MainAct) {
+
     case 2:
         SetNeutral();
         break;
@@ -114,13 +142,12 @@ int ccOpening_Control::Main()
         return m_StartMode;
     }
 
-    if (!(m_Mask & 1)) {
-        AllAnimate();
-    }
-    if (!(m_Mask & 2)) {
-        AllTransparency();
-    }
+
+
+    if (!(m_Mask & 1)) { AllAnimate(); }
+    if (!(m_Mask & 2)) { AllTransparency(); }
     AllDraw();
+
 
     MOVEcount();
 
@@ -129,6 +156,7 @@ int ccOpening_Control::Main()
     return 0;
 }
 
+#line 100
 int ccOpening_Control::LogoMain()
 {
     static const char openingFile[13] = "opening4.pss"; int br;
@@ -136,8 +164,7 @@ int ccOpening_Control::LogoMain()
     case 0:
         if (ccDecodeMpeg("logo_b.pss", 0) == 0) {
             m_LogoAct = 1;
-        }
-        else {
+        } else {
             m_LogoAct = 4;
         }
         break;
@@ -145,8 +172,7 @@ int ccOpening_Control::LogoMain()
 
         if (ccDecodeMpeg("logo_c.pss", 0) == 0) {
             m_LogoAct = 2;
-        }
-        else {
+        } else {
             m_LogoAct = 4;
         }
         break;
@@ -154,17 +180,45 @@ int ccOpening_Control::LogoMain()
 
         if (ccDecodeMpeg("logo_h.pss", 0) == 0) {
             m_LogoAct = 3;
-        }
-        else {
+        } else {
             m_LogoAct = 4;
         }
         break;
     case 3:
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (ccDecodeMpeg((char*)openingFile, 1) == 0) {
             m_LogoAct = 4;
-        }
-        else {
+        } else {
             m_LogoAct = 4;
         }
         break;
@@ -176,18 +230,18 @@ int ccOpening_Control::LogoMain()
         return 1;
     }
 
-    if (m_LogoAct == 4) {
-        for (br = 0; br < 60; br++) {
-            ccBreathThread(1);
-        }
+
+    if (m_LogoAct == 4) { for (br = 0; br < 60; br++) { ccBreathThread(1); }
     }
     return 0;
 }
 
+#line 180
 void ccOpening_Control::MOVEcount()
 {
     int time;
 
+    time = 0; // UNUSED: for DWARF
     switch (m_MainAct) {
     case 14:
     case 3:
@@ -195,10 +249,14 @@ void ccOpening_Control::MOVEcount()
         break;
     }
 
+
+
     if (m_DemoCount == 2380) {
         m_MainAct = 14;
         scFadeDef->EntryFlash3(20, 1, 1, 0x80000000);
     }
+
+
 
     if (m_DemoCount == 2400) {
         m_MainAct = 15;
@@ -206,11 +264,11 @@ void ccOpening_Control::MOVEcount()
     }
 }
 
+#line 208
 void ccOpening_Control::AllAnimate()
-{
-    int n;
-    int Max;
+{ int n; int Max;
     Max = 0;
+
 
     m_A_BACK[0].AnimateForward();
     m_A_BACK[1].AnimateForward();
@@ -252,6 +310,7 @@ void ccOpening_Control::AllAnimate()
         break;
     case 3:
 
+
         m_A_ICO[3].AnimateForward();
         m_A_APP[3].AnimateForward();
         if (m_ParoFLG) {
@@ -265,6 +324,7 @@ void ccOpening_Control::AllAnimate()
 
         break;
     case 4:
+
 
         m_A_ICO[3].AnimateForward();
         m_A_APP[3].AnimateForward();
@@ -279,6 +339,8 @@ void ccOpening_Control::AllAnimate()
         break;
     }
 
+
+
     switch (m_MainAct) {
     case 3:
         break;
@@ -289,9 +351,18 @@ void ccOpening_Control::AllAnimate()
         break;
     case 7:
 
+
+
+
+
         for (n = 0; n < Max; n++) {
             m_A_ICO_D[n].AnimateForward();
+
+
+
+
         }
+
 
         for (n = 0; n < Max; n++) {
             m_A_APP_D[n].AnimateForward();
@@ -299,24 +370,28 @@ void ccOpening_Control::AllAnimate()
             m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
         }
 
+
+
         if (m_DatAct == 0) {
-            if (m_MainAct == 7) {
-                m_Dat_SW = m_A_WIN->AnimateForward();
-            }
-            m_A_BACK[3].AnimateForward();
+
+            if (m_MainAct == 7) { m_Dat_SW = m_A_WIN->AnimateForward();
+            } m_A_BACK[3].AnimateForward();
         }
         else if (m_DatAct == 3) {
-            if (m_MainAct == 7) {
-                m_A_WIN->AnimateForward();
-            }
-            m_Dat_SW = m_A_BACK[3].AnimateForward();
+
+            if (m_MainAct == 7) { m_A_WIN->AnimateForward();
+            } m_Dat_SW = m_A_BACK[3].AnimateForward();
         }
         break;
     case 9:
 
+
         for (n = 0; n < Max; n++) {
             m_A_ICO_D[n].AnimateForward();
+
+
         }
+
 
         for (n = 0; n < Max; n++) {
             m_A_APP_D[n].AnimateForward();
@@ -324,24 +399,31 @@ void ccOpening_Control::AllAnimate()
             m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
         }
 
+
+
+
+
         if (m_OptAct == 0) {
-            if (m_MainAct == 9) {
-                m_OptSW = m_A_WIN->AnimateForward();
-            }
-            m_A_BACK[3].AnimateForward();
+
+            if (m_MainAct == 9) { m_OptSW = m_A_WIN->AnimateForward();
+            } m_A_BACK[3].AnimateForward();
         }
         else if (m_OptAct == 4) {
-            if (m_MainAct == 9) {
-                m_A_WIN->AnimateForward();
-            }
-            m_OptSW = m_A_BACK[3].AnimateForward();
+
+            if (m_MainAct == 9) { m_A_WIN->AnimateForward();
+            } m_OptSW = m_A_BACK[3].AnimateForward();
         }
         break;
     case 11:
 
+
+
         for (n = 0; n < Max; n++) {
             m_A_ICO_D[n].AnimateForward();
+
+
         }
+
 
         for (n = 0; n < Max; n++) {
             m_A_APP_D[n].AnimateForward();
@@ -349,17 +431,17 @@ void ccOpening_Control::AllAnimate()
             m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
         }
 
+
+
         if (m_NextAct == 0) {
-            if (m_MainAct == 11) {
-                m_NextSW = m_A_WIN->AnimateForward();
-            }
-            m_A_BACK[3].AnimateForward();
+
+            if (m_MainAct == 11) { m_NextSW = m_A_WIN->AnimateForward();
+            } m_A_BACK[3].AnimateForward();
         }
         else if (m_NextAct == 3) {
-            if (m_MainAct == 11) {
-                m_A_WIN->AnimateForward();
-            }
-            m_NextSW = m_A_BACK[3].AnimateForward();
+
+            if (m_MainAct == 11) { m_A_WIN->AnimateForward();
+            } m_NextSW = m_A_BACK[3].AnimateForward();
         }
         break;
     case 13:
@@ -368,22 +450,30 @@ void ccOpening_Control::AllAnimate()
         break;
     }
 
+
     m_Rot_ICO[1] -= 0.03f;
 
-    if (m_Rot_ICO[1] > 3.1415927f) {
-        m_Rot_ICO[1] -= 6.2831855f;
-    }
-    if (m_Rot_ICO[1] < -3.1415927f) {
-        m_Rot_ICO[1] += 6.2831855f;
+    if (m_Rot_ICO[1] > 3.1415927f) { m_Rot_ICO[1] -= 6.2831855f; }
+    if (m_Rot_ICO[1] < -3.1415927f) { m_Rot_ICO[1] += 6.2831855f;
     }
     for (n = 0; n < Max; n++) {
         m_coord[n]->GetWorldPos(m_ico_Dvec[n]);
         m_A_ICO[n].SetMatrix_PosRotXYZ(m_ico_Dvec[n], m_Rot_ICO);
-    }
-}
 
+    }
+
+
+}
+#line 367
+
+#line 410
 void ccOpening_Control::AllTransparency()
 {
+
+
+
+
+
     switch (m_MainAct) {
     case 3:
         break;
@@ -391,61 +481,55 @@ void ccOpening_Control::AllTransparency()
         break;
     case 7:
 
+
+
         if (m_DatAct == 0) {
             m_Transparency -= m_Alpha;
-            if (m_Transparency < 0.0f) {
-                m_Transparency = 0.0f;
-            }
-            m_Transparency_ico = m_Transparency;
+            if (m_Transparency < 0.0f) { m_Transparency = 0.0f;
+            } m_Transparency_ico = m_Transparency;
         }
         else if (m_Trans_Wait++ >= 30 && m_DatAct == 3) {
+
             m_Transparency_ico += m_Alpha;
-            if (m_Transparency_ico > 1.0f) {
-                m_Transparency_ico = 1.0f;
-            }
-            m_Transparency += m_Alpha;
-            if (m_Transparency > 1.0f) {
-                m_Transparency = 1.0f;
+            if (m_Transparency_ico > 1.0f) { m_Transparency_ico = 1.0f;
+            } m_Transparency += m_Alpha;
+            if (m_Transparency > 1.0f) { m_Transparency = 1.0f;
             }
         }
         m_A_ICO[0].localtp = m_Transparency_ico;
         m_A_ICO[2].localtp = m_Transparency_ico;
 
+
         m_A_APP[0].localtp = m_Transparency;
         m_A_APP[2].localtp = m_Transparency;
+
+
 
         break;
     case 9:
 
+
         if (m_OptAct == 0) {
             m_Transparency -= m_Alpha;
-            if (m_Transparency < 0.0f) {
-                m_Transparency = 0.0f;
-            }
-            m_Transparency_ico = m_Transparency;
+            if (m_Transparency < 0.0f) { m_Transparency = 0.0f;
+            } m_Transparency_ico = m_Transparency;
         }
         else if (m_OptAct == 2) {
             if (dtMenu->CheckMenuType() == 1) {
                 m_Transparency_win += 2.0f * m_Alpha;
-                if (m_Transparency_win > 1.0f) {
-                    m_Transparency_win = 1.0f;
-                }
-            }
+                if (m_Transparency_win > 1.0f) { m_Transparency_win = 1.0f;
+                } }
             else {
                 m_Transparency_win -= 2.0f * m_Alpha;
-                if (m_Transparency_win < 0.0f) {
-                    m_Transparency_win = 0.0f;
-                }
-            }
+                if (m_Transparency_win < 0.0f) { m_Transparency_win = 0.0f;
+                } }
         }
         else if (m_Trans_Wait++ >= 30 && m_OptAct == 4) {
+
             m_Transparency_ico += m_Alpha;
-            if (m_Transparency_ico > 1.0f) {
-                m_Transparency_ico = 1.0f;
-            }
-            m_Transparency += m_Alpha;
-            if (m_Transparency > 1.0f) {
-                m_Transparency = 1.0f;
+            if (m_Transparency_ico > 1.0f) { m_Transparency_ico = 1.0f;
+            } m_Transparency += m_Alpha;
+            if (m_Transparency > 1.0f) { m_Transparency = 1.0f;
             }
             m_Transparency_win = 1.0f;
         }
@@ -462,30 +546,30 @@ void ccOpening_Control::AllTransparency()
 
         if (m_NextAct == 0) {
             m_Transparency -= m_Alpha;
-            if (m_Transparency < 0.0f) {
-                m_Transparency = 0.0f;
-            }
-            m_Transparency_ico = m_Transparency;
+            if (m_Transparency < 0.0f) { m_Transparency = 0.0f;
+            } m_Transparency_ico = m_Transparency;
         }
         else if (m_Trans_Wait++ >= 30 && m_NextAct == 3) {
+
             m_Transparency_ico += m_Alpha;
-            if (m_Transparency_ico > 1.0f) {
-                m_Transparency_ico = 1.0f;
-            }
-            m_Transparency += m_Alpha;
-            if (m_Transparency > 1.0f) {
-                m_Transparency = 1.0f;
+            if (m_Transparency_ico > 1.0f) { m_Transparency_ico = 1.0f;
+            } m_Transparency += m_Alpha;
+            if (m_Transparency > 1.0f) { m_Transparency = 1.0f;
             }
         }
         m_A_ICO[0].localtp = m_Transparency_ico;
         m_A_ICO[1].localtp = m_Transparency_ico;
         m_A_ICO[2].localtp = m_Transparency_ico;
 
+
         m_A_APP[0].localtp = m_Transparency;
         m_A_APP[1].localtp = m_Transparency;
         m_A_APP[2].localtp = m_Transparency;
         break;
     }
+
+
+
 
     switch (m_NowVol) {
     case 1:
@@ -529,8 +613,11 @@ void ccOpening_Control::AllTransparency()
         }
         break;
     }
-}
 
+}
+#line 505
+
+#line 562
 void ccOpening_Control::AllDraw()
 {
     ccLayer::active = &sysLayer;
@@ -543,6 +630,7 @@ void ccOpening_Control::AllDraw()
     m_A_APP[1].Draw();
     m_A_APP[2].Draw();
 
+
     m_A_ICO[0].Draw();
     m_A_ICO[1].Draw();
     m_A_ICO[2].Draw();
@@ -550,44 +638,29 @@ void ccOpening_Control::AllDraw()
     switch (m_NowVol) {
     case 1:
 
-        if (m_ParoFLG) {
-            m_A_ICO[3].Draw();
-        }
-        if (m_ParoFLG) {
-            m_A_APP[3].Draw();
-        }
-        break;
+        if (m_ParoFLG) { m_A_ICO[3].Draw(); }
+        if (m_ParoFLG) { m_A_APP[3].Draw();
+        } break;
     case 2:
 
         m_A_ICO[3].Draw();
         m_A_APP[3].Draw();
-        if (m_ParoFLG) {
-            m_A_ICO[4].Draw();
-        }
-        if (m_ParoFLG) {
-            m_A_APP[4].Draw();
-        }
-        break;
+        if (m_ParoFLG) { m_A_ICO[4].Draw(); }
+        if (m_ParoFLG) { m_A_APP[4].Draw();
+        } break;
     case 3:
 
         m_A_ICO[3].Draw();
         m_A_APP[3].Draw();
-        if (m_ParoFLG) {
-            m_A_ICO[4].Draw();
-        }
-        if (m_ParoFLG) {
-            m_A_APP[4].Draw();
-        }
-        break;
+        if (m_ParoFLG) { m_A_ICO[4].Draw(); }
+        if (m_ParoFLG) { m_A_APP[4].Draw();
+        } break;
     case 4:
 
         m_A_ICO[3].Draw();
         m_A_APP[3].Draw();
-        if (m_ParoFLG) {
-            m_A_ICO[4].Draw();
-        }
-        if (m_ParoFLG) {
-            m_A_APP[4].Draw();
+        if (m_ParoFLG) { m_A_ICO[4].Draw(); }
+        if (m_ParoFLG) { m_A_APP[4].Draw();
         }
         break;
     }
@@ -598,36 +671,41 @@ void ccOpening_Control::AllDraw()
     case 4:
     case 5:
 
+
+
+
         m_A_BACK[3].Draw();
+
 
         break;
     case 6:
     case 7:
 
+
         m_A_BACK[3].Draw();
 
-        if (m_MainAct == 7) {
-            m_A_WIN->Draw();
-        }
-        break;
+
+
+
+        if (m_MainAct == 7) { m_A_WIN->Draw();
+        } break;
     case 8:
     case 9:
 
         m_A_BACK[3].Draw();
 
-        if (m_MainAct == 9) {
-            m_A_WIN->Draw();
-        }
-        break;
+
+        if (m_MainAct == 9) { m_A_WIN->Draw();
+        } break;
     case 10:
     case 11:
 
+
         m_A_BACK[3].Draw();
 
-        if (m_MainAct == 11) {
-            m_A_WIN->Draw();
-        }
-        break;
+
+        if (m_MainAct == 11) { m_A_WIN->Draw();
+        } break;
     case 12:
     case 13:
 
@@ -638,8 +716,12 @@ void ccOpening_Control::AllDraw()
         m_A_BACK[3].Draw();
         break;
     }
+
+
+
 }
 
+#line 673
 void ccOpening_Control::ChangeMainAct(int mode)
 {
     switch (m_NowVol) {
@@ -708,13 +790,26 @@ void ccOpening_Control::ChangeMainAct(int mode)
     }
 
     m_FlashFlg = 1;
+
 }
 
+// FAKEMATCH
+static int DroppedOpening()
+{
+    int n;
+
+    n = volumeNum;
+    return n + ccSys->count;
+}
+
+#line 800
 void ccOpening_Control::SetVolCcs()
 {
+
     ccStream* ccsc;
 
     switch (m_NowVol) {
+
     case 1:
         ccsc = ccStream::GetCCSAdrs("title1");
         break;
@@ -735,10 +830,12 @@ void ccOpening_Control::SetVolCcs()
     SetStream(ccsc);
 }
 
+#line 831
 void ccOpening_Control::Init()
 {
     sceVu0FVECTOR tepos;
     m_ParoFLG = 0;
+
 
     m_Pushflg = 0;
     m_Pushcnt = 0;
@@ -764,18 +861,22 @@ void ccOpening_Control::Init()
 
     m_StartMode = 2;
 
+
     m_A_BOOT = 0;
     m_Max_CurNO = 3;
+
 
     m_A_APP = new ccAnm[5];
     m_A_ICO = new ccAnm[5];
     m_A_BACK = new ccAnm[4];
     m_A_WIN = new ccAnm;
 
+
     m_A_ICO_D = new ccAnm[5];
     m_A_APP_D = new ccAnm[5];
 
     m_Camera = new ccAnm;
+
 
     m_APP_DataLoad = new DataLoad_Control;
     m_APP_BootMem = new BootMem_Control;
@@ -783,8 +884,14 @@ void ccOpening_Control::Init()
 
     m_NutLock = 1;
 
+
+
+#pragma stale_hascall(0, 0, 0, 1, 1, 1, 1, 1)
+
     m_Layer = new ccLayer(0x82, 0);
     SetFrameOf(m_Layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+
+
 
     m_Cur = new ccMask(10, 0);
     m_Cur->SetDrawLayer(m_Layer);
@@ -804,6 +911,10 @@ void ccOpening_Control::Init()
         break;
     }
 
+
+
+
+
     ZERO_VECTOR(m_Rot_ICO);
     ZERO_VECTOR(testPOS);
 
@@ -816,62 +927,51 @@ void ccOpening_Control::Init()
     m_O_light = new ccOmniLight;
     cc3d->AddLightGrp(m_O_light);
 
+
+
+
+
+
+
     ccSetColor(m_O_light->color, 0xFFFFFF, 1.0f);
     m_O_light->SetTransMatrix(tepos);
+
 }
 
+#line 939
 void ccOpening_Control::Delete()
 {
-    if (m_A_APP) {
-        delete[] m_A_APP;
-        m_A_APP = 0;
-    }
-    if (m_A_ICO) {
-        delete[] m_A_ICO;
-        m_A_ICO = 0;
-    }
-    if (m_A_BACK) {
-        delete[] m_A_BACK;
-        m_A_BACK = 0;
-    }
-    if (m_A_WIN) {
-        delete m_A_WIN;
-        m_A_WIN = 0;
-    }
 
-    if (m_A_BOOT) {
-        delete m_A_BOOT;
-        m_A_BOOT = 0;
-    }
+    if (m_A_APP) { delete[] m_A_APP; m_A_APP = 0; }
+    if (m_A_ICO) { delete[] m_A_ICO; m_A_ICO = 0; }
+    if (m_A_BACK) { delete[] m_A_BACK; m_A_BACK = 0; }
+    if (m_A_WIN) { delete m_A_WIN; m_A_WIN = 0; }
 
-    if (m_A_ICO_D) {
-        delete[] m_A_ICO_D;
-        m_A_ICO_D = 0;
-    }
-    if (m_A_APP_D) {
-        delete[] m_A_APP_D;
-        m_A_APP_D = 0;
-    }
+
+    if (m_A_BOOT) { delete m_A_BOOT; m_A_BOOT = 0; }
+
+
+    if (m_A_ICO_D) { delete[] m_A_ICO_D; m_A_ICO_D = 0; }
+    if (m_A_APP_D) { delete[] m_A_APP_D; m_A_APP_D = 0; }
+
 
     delete m_Cur;
     delete m_Layer;
 
-    if (m_Camera) {
-        delete m_Camera;
-        m_Camera = 0;
-    }
+
+    if (m_Camera) { delete m_Camera; m_Camera = 0; }
+
 
     delete m_APP_DataLoad;
     delete m_APP_NextDataLoad;
-    if (m_APP_BootMem) {
-        delete m_APP_BootMem;
-    }
+    if (m_APP_BootMem) { delete m_APP_BootMem; }
+
 
     cc3d->DelLightGrp(m_O_light);
     delete m_O_light;
 }
 
-// The title menu gains a fourth entry from volume 2 on; clear is unused
+// Mutation: the title menu gains a fourth entry from volume 2 on; clear is unused
 void ccOpening_Control::SetMaxCur(int clear)
 {
     switch (m_NowVol) {
@@ -885,72 +985,56 @@ void ccOpening_Control::SetMaxCur(int clear)
     }
 }
 
+#line 995
 ccOpening_Control::ccOpening_Control()
 {
     m_NowVol = volumeNum;
     Init();
+
 }
 
+#line 1002
 ccOpening_Control::~ccOpening_Control()
 {
     Delete();
 }
 
+#line 1008
 void ccOpening_Control::PlayOpeningStream()
 {
     ccTscb* tsmStrm = ccStartThread(ccThExecuteStream, 0x21, 0x1000);
-    int MaxFlame;
-    ccStream* ccs;
-    int FlashFlg;
-    int fn;
+    int MaxFlame; ccStream* ccs; int FlashFlg; int fn;
     switch (m_NowVol) {
+
     case 1:
-        if (m_ParoFLG) {
-            tsmStrm->param[0] = 1;
-            MaxFlame = 450;
-        }
-        else {
-            tsmStrm->param[0] = 0;
-            MaxFlame = 410;
-        }
+        if (m_ParoFLG) { tsmStrm->param[0] = 1; MaxFlame = 450; }
+        else { tsmStrm->param[0] = 0; MaxFlame = 410; }
 
         break;
 
     case 2:
-        if (m_ParoFLG) {
-            tsmStrm->param[0] = 22;
-            MaxFlame = 490;
-        }
-        else {
-            tsmStrm->param[0] = 21;
-            MaxFlame = 450;
-        }
+        if (m_ParoFLG) { tsmStrm->param[0] = 22; MaxFlame = 490; }
+        else { tsmStrm->param[0] = 21; MaxFlame = 450; }
 
         break;
 
     case 3:
-        if (m_ParoFLG) {
-            tsmStrm->param[0] = 51;
-            MaxFlame = 490;
-        }
-        else {
-            tsmStrm->param[0] = 50;
-            MaxFlame = 450;
-        }
+        if (m_ParoFLG) { tsmStrm->param[0] = 51; MaxFlame = 490; }
+        else { tsmStrm->param[0] = 50; MaxFlame = 450; }
 
         break;
 
     case 4:
-        if (m_ParoFLG) {
-            tsmStrm->param[0] = 76;
-            MaxFlame = 490;
-        }
-        else {
-            tsmStrm->param[0] = 75;
-            MaxFlame = 450;
-        }
+        if (m_ParoFLG) { tsmStrm->param[0] = 76; MaxFlame = 490; }
+        else { tsmStrm->param[0] = 75; MaxFlame = 450; }
         break;
     }
+
+
+
+
+
+
 
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
@@ -961,6 +1045,7 @@ void ccOpening_Control::PlayOpeningStream()
     }
 
     FlashFlg = 1;
+
 
     while (1) {
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && FlashFlg == 1) {
@@ -981,14 +1066,19 @@ void ccOpening_Control::PlayOpeningStream()
         ccBreathThread(1);
     }
 
+
     ccDeleteThread(tsmStrm);
+
+
 }
 
+#line 1082
 int ccOpening_Control::PlayBootMemCard()
 {
     int checkSW = 0;
 
     switch (m_BootAct) {
+
     case 0:
         SetBootMemCard();
         m_BootAct++;
@@ -996,39 +1086,30 @@ int ccOpening_Control::PlayBootMemCard()
 
     case 1:
         checkSW = m_APP_BootMem->Main_Control();
-        if (checkSW == 1) {
-            m_BootAct = 3;
-            m_ErrFlg = 1;
-        }
-        if (checkSW == 2) {
-            m_BootAct++;
-            m_ErrFlg = 2;
-        }
-        if (checkSW == 0) {
-            m_ErrFlg = 0;
-        }
+        if (checkSW == 1) { m_BootAct = 3; m_ErrFlg = 1; }
+        if (checkSW == 2) { m_BootAct++; m_ErrFlg = 2; }
+        if (checkSW == 0) { m_ErrFlg = 0; }
 
         break;
 
+
     case 2:
-        if ((checkSW = m_A_BACK[3].AnimateForward())) {
-            m_BootAct++;
-        }
+        if ((checkSW = m_A_BACK[3].AnimateForward())) { m_BootAct++; }
 
         break;
 
     case 3:
-        if (m_A_BOOT) {
-            delete m_A_BOOT;
-            m_A_BOOT = 0;
-        }
+        if (m_A_BOOT) { delete m_A_BOOT; m_A_BOOT = 0; }
         return 1;
     }
 
+
     if (m_ErrFlg == 0 || m_ErrFlg == 2) {
+
         m_A_BACK[0].AnimateForward();
         m_A_BACK[1].AnimateForward();
         m_A_BACK[2].AnimateForward();
+
 
         m_A_BACK[0].Draw();
         m_A_BACK[1].Draw();
@@ -1040,8 +1121,11 @@ int ccOpening_Control::PlayBootMemCard()
     return 0;
 }
 
+#line 1131
 void ccOpening_Control::PlayNeutral()
 {
+
+
     switch (m_NutAct) {
     case 0:
         MoveCurNut();
@@ -1057,8 +1141,10 @@ void ccOpening_Control::PlayNeutral()
         m_NutAct = 0;
         break;
     }
+
 }
 
+#line 1156
 void ccOpening_Control::PlayNewGame()
 {
     if (m_Ne_SW) {
@@ -1066,8 +1152,10 @@ void ccOpening_Control::PlayNewGame()
         m_NewGameSW = 0;
         m_StartMode = 2;
     }
+
 }
 
+#line 1168
 void ccOpening_Control::PlayParodyGame()
 {
     if (m_Ne_SW) {
@@ -1076,19 +1164,21 @@ void ccOpening_Control::PlayParodyGame()
         m_StartMode = 2;
     }
     SetParodyFlag(saveData);
+
 }
 
+#line 1181
 void ccOpening_Control::PlayDataLoad()
 {
     int sw;
+
+
 
     switch (m_DatAct) {
     case 0:
         if (m_Dat_SW) {
             sw = m_APP_DataLoad->Main_Control();
-            if (sw == -1) {
-                m_DatAct = 1;
-            }
+            if (sw == -1) { m_DatAct = 1; }
             if (sw == 1) {
                 m_DatAct = 2;
                 m_FlashCount = 0;
@@ -1096,6 +1186,7 @@ void ccOpening_Control::PlayDataLoad()
             }
         }
         break;
+
 
     case 1:
         SetDataLoad();
@@ -1116,27 +1207,26 @@ void ccOpening_Control::PlayDataLoad()
         if (m_Dat_SW == 1) {
             m_DatAct = 0;
             EndDataLoad();
-            if (m_LoadSW) {
-                ChangeMainAct(6);
-            }
-            else {
-                ChangeMainAct(5);
-            }
+            if (m_LoadSW) { ChangeMainAct(6); }
+            else { ChangeMainAct(5); }
 
             m_LoadSW = 0;
         }
         break;
     }
+
+
+
 }
 
+#line 1233
 void ccOpening_Control::PlayOption()
 {
+
     switch (m_OptAct) {
     case 0:
-        if (m_OptSW) {
-            m_OptAct = 1;
-        }
-        break;
+        if (m_OptSW) { m_OptAct = 1;
+        } break;
     case 1:
         dtMenu->openReqNum = 1;
         m_OptAct++;
@@ -1144,10 +1234,8 @@ void ccOpening_Control::PlayOption()
     case 2:
 
         if (dtMenu->CheckMenuType() == 1) {
-            if (ccSys->pad[0].push & saveData->assignPADcancel) {
-                m_OptAct++;
-            }
-        }
+            if (ccSys->pad[0].push & saveData->assignPADcancel) { m_OptAct++;
+            } }
         break;
     case 3:
 
@@ -1169,17 +1257,17 @@ void ccOpening_Control::PlayOption()
     }
 }
 
+#line 1271
 void ccOpening_Control::PlayNextData()
 {
     int sw;
+
 
     switch (m_NextAct) {
     case 0:
         if (m_NextSW) {
             sw = m_APP_NextDataLoad->Main_Control();
-            if (sw == -1) {
-                m_NextAct = 1;
-            }
+            if (sw == -1) { m_NextAct = 1; }
             if (sw == 1) {
                 m_NextAct = 2;
                 m_LoadSW = 1;
@@ -1188,6 +1276,7 @@ void ccOpening_Control::PlayNextData()
             }
         }
         break;
+
 
     case 1:
         SetNextData(1);
@@ -1209,21 +1298,21 @@ void ccOpening_Control::PlayNextData()
         if (m_NextSW == 1) {
             m_NextAct = 0;
 
-            if (m_LoadSW) {
-                ChangeMainAct(6);
-            }
-            else {
-                ChangeMainAct(5);
-            }
+            if (m_LoadSW) { ChangeMainAct(6); }
+            else { ChangeMainAct(5); }
             m_StartMode = 4;
             m_LoadSW = 0;
         }
         break;
     }
+
+
 }
 
+#line 1325
 void ccOpening_Control::MoveCurNut()
 {
+
     int SW = 0;
 
     if (CurRepeat(this, 0x1000)) {
@@ -1238,22 +1327,25 @@ void ccOpening_Control::MoveCurNut()
         m_DemoCount = 0;
     }
 
-    if (m_Nut_CurNo < 0) {
-        m_Nut_CurNo = 0;
-        SW = 0;
-    }
+
+
+
+    if (m_Nut_CurNo < 0) { m_Nut_CurNo = 0; SW = 0; }
     if (m_Nut_CurNo > m_Max_CurNO - 1) {
-        m_Nut_CurNo = m_Max_CurNO - 1;
-        SW = 0;
+        m_Nut_CurNo = m_Max_CurNO - 1; SW = 0;
     }
     if (SW) {
         SwitchCur(m_Nut_CurNo);
         ccSeOn(2);
     }
+
 }
 
+#line 1358
 void ccOpening_Control::SwitchCur(int cur)
 {
+
+
     switch (m_NowVol) {
     case 1:
 
@@ -1275,8 +1367,7 @@ void ccOpening_Control::SwitchCur(int cur)
 
             m_A_APP[1].SetAnm(m_ccsc, m_menu[1], 0);
             m_A_APP[2].SetAnm(m_ccsc, m_menu_Sel[2], 0);
-            if (m_ParoFLG) {
-                m_A_APP[3].SetAnm(m_ccsc, m_menu[3], 0);
+            if (m_ParoFLG) { m_A_APP[3].SetAnm(m_ccsc, m_menu[3], 0);
             }
             break;
         case 3:
@@ -1285,6 +1376,7 @@ void ccOpening_Control::SwitchCur(int cur)
             m_A_APP[3].SetAnm(m_ccsc, m_menu_Sel[3], 0);
             break;
         }
+
 
         break;
     case 2:
@@ -1314,8 +1406,7 @@ void ccOpening_Control::SwitchCur(int cur)
         case 3:
             m_A_APP[2].SetAnm(m_ccsc, m_menu[2], 0);
             m_A_APP[3].SetAnm(m_ccsc, m_menu_Sel[3], 0);
-            if (m_ParoFLG) {
-                m_A_APP[4].SetAnm(m_ccsc, m_menu[4], 0);
+            if (m_ParoFLG) { m_A_APP[4].SetAnm(m_ccsc, m_menu[4], 0);
             }
             break;
         case 4:
@@ -1326,8 +1417,13 @@ void ccOpening_Control::SwitchCur(int cur)
         }
         break;
     }
+
+
+
+
 }
 
+#line 1440
 void ccOpening_Control::EndDataLoad()
 {
     m_Transparency_ico = 1.0f;
@@ -1336,8 +1432,10 @@ void ccOpening_Control::EndDataLoad()
     m_StartMode = 3;
 }
 
+#line 1451
 void ccOpening_Control::SetStream(ccStream* ccs)
 {
+
     m_ccsc = ccs;
 
     m_Camera->SetAnm(m_ccsc, "ANM_xdtcam00", 0);
@@ -1345,13 +1443,12 @@ void ccOpening_Control::SetStream(ccStream* ccs)
     SetActiveView(*m_Camera->cam);
 }
 
+#line 1462
 void ccOpening_Control::SetBootMemCard()
-{
-    sceVu0FVECTOR Pos;
-    sceVu0FVECTOR Rot;
-    sceVu0FVECTOR Sca;
-    int no;
+{ sceVu0FVECTOR Pos; sceVu0FVECTOR Rot; sceVu0FVECTOR Sca; int no;
     ccLayer::active = &sysLayer;
+
+
 
     ZERO_VECTOR(Pos);
     ZERO_VECTOR(Rot);
@@ -1399,22 +1496,24 @@ void ccOpening_Control::SetBootMemCard()
     m_A_BOOT->SetAnm(m_ccsc, m_back[3], 0);
     m_A_BOOT->SetMatrix_PosRotXYZScale(Pos, Rot, Sca);
 
+
     for (no = 0; no < 30; no++) {
         m_A_BACK[3].AnimateForward();
         m_A_BOOT->AnimateForward();
     }
 }
+#line 1522
 
 void ccOpening_Control::SetNeutral()
 {
     char* TestChar[5];
-    int n;
-    int MaxNum;
-    int StartSel;
+    int n; int MaxNum; int StartSel;
     sceVu0FVECTOR Dummy;
     MaxNum = 3;
 
+
     StartSel = 1;
+
 
     ZERO_VECTOR(Dummy);
     m_menu[0] = "ANM_xdt_ne02";
@@ -1440,10 +1539,14 @@ void ccOpening_Control::SetNeutral()
     m_back[2] = "ANM_xdt_ne09";
     m_back[3] = "ANM_xdt_ou00";
 
+
+
     m_DemoCount = 0;
+
 
     switch (m_NowVol) {
     case 1:
+
 
         m_back[0] = "ANM_xdt_ne01";
         m_back[1] = "ANM_xdt_ne00";
@@ -1458,10 +1561,8 @@ void ccOpening_Control::SetNeutral()
         m_ico_D[4] = 0;
         TestChar[3] = "OBJ_dam_ico_30_";
         TestChar[4] = "OBJ_dam_ico_40_";
-        if (m_ParoFLG) {
-            MaxNum = 4;
-        }
-        break;
+        if (m_ParoFLG) { MaxNum = 4;
+        } break;
     case 2:
 
         m_back[0] = "ANM_xdt_ne11";
@@ -1477,13 +1578,9 @@ void ccOpening_Control::SetNeutral()
         m_ico_D[4] = "ANM_xdt_dn13";
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        else {
-            MaxNum = 4;
-        }
-        break;
+        if (m_ParoFLG) { MaxNum = 5; }
+        else { MaxNum = 4;
+        } break;
     case 3:
 
         m_back[0] = "ANM_xdt_ne21";
@@ -1499,13 +1596,9 @@ void ccOpening_Control::SetNeutral()
         m_ico_D[4] = "ANM_xdt_dn13";
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        else {
-            MaxNum = 4;
-        }
-        break;
+        if (m_ParoFLG) { MaxNum = 5; }
+        else { MaxNum = 4;
+        } break;
     case 4:
 
         m_back[0] = "ANM_xdt_ne31";
@@ -1521,11 +1614,8 @@ void ccOpening_Control::SetNeutral()
         m_ico_D[4] = "ANM_xdt_dn13";
         TestChar[3] = "OBJ_dam_ico_40_";
         TestChar[4] = "OBJ_dam_ico_30_";
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        else {
-            MaxNum = 4;
+        if (m_ParoFLG) { MaxNum = 5; }
+        else { MaxNum = 4;
         }
         break;
     }
@@ -1538,6 +1628,10 @@ void ccOpening_Control::SetNeutral()
     m_A_APP[0].localtp = m_Transparency;
     m_A_APP[2].localtp = m_Transparency;
 
+
+
+
+
     if (m_NutLock) {
         m_A_BACK[1].SetAnm(m_ccsc, m_back[1], 0);
         m_A_BACK[2].SetAnm(m_ccsc, m_back[2], 0);
@@ -1546,25 +1640,29 @@ void ccOpening_Control::SetNeutral()
             m_A_ICO[n].SetAnm(m_ccsc, m_ico[n], 0);
         }
 
+
+
         m_NutLock = 0;
     }
+
 
     m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
     m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
 
     for (n = 0; n < MaxNum; n++) {
         m_A_APP[n].SetTransMatrix(Dummy);
-        if (m_Nut_CurNo != n) {
-            m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
-        }
-        else {
-            m_A_APP[n].SetAnm(m_ccsc, m_menu_Sel[n], 0);
-        }
+        if (m_Nut_CurNo != n) { m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0); }
+        else { m_A_APP[n].SetAnm(m_ccsc, m_menu_Sel[n], 0);
+        } }
+
+    if (m_ParoFLG) { m_A_APP[MaxNum - 1].SetAnm(m_ccsc, m_menu[MaxNum - 1], 0);
     }
 
-    if (m_ParoFLG) {
-        m_A_APP[MaxNum - 1].SetAnm(m_ccsc, m_menu[MaxNum - 1], 0);
-    }
+
+
+
+
+
 
     for (n = 0; n < MaxNum; n++) {
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
@@ -1573,6 +1671,9 @@ void ccOpening_Control::SetNeutral()
         m_coord[n]->GetWorldPos(m_ico_Dvec[n]);
         m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
+
+
+
 
     switch (m_NowVol) {
     case 1:
@@ -1616,13 +1717,20 @@ void ccOpening_Control::SetNeutral()
         }
         break;
     }
+
+
+
 }
 
+#line 1742
 void ccOpening_Control::SetNewGame()
 {
+
+
     m_MainAct = 5;
 
     switch (m_NowVol) {
+
     case 1:
     case 2:
     case 3:
@@ -1634,16 +1742,17 @@ void ccOpening_Control::SetNewGame()
 
 void ccOpening_Control::SetDataLoad()
 {
-    char* TestChar[5];
-    char* TestChar2[5];
-    int MaxNum;
-    int n;
+    char* TestChar[5]; char* TestChar2[5]; int MaxNum; int n;
     MaxNum = 4;
+
+
 
     m_Trans_Wait = 0;
 
+
     switch (m_DatAct) {
     case 0:
+
 
         m_MainAct = 7;
 
@@ -1651,9 +1760,11 @@ void ccOpening_Control::SetDataLoad()
         m_ico_D[1] = "ANM_xdt_do00";
         m_ico_D[2] = "ANM_xdt_do01";
 
+
         m_menu_D[0] = "ANM_xdt_do09";
         m_menu_D[1] = "ANM_xdt_do04";
         m_menu_D[2] = "ANM_xdt_do05";
+
 
         m_window[0] = "ANM_xdt_op01";
 
@@ -1664,17 +1775,21 @@ void ccOpening_Control::SetDataLoad()
         m_ico_D[1] = "ANM_xdt_dc00";
         m_ico_D[2] = "ANM_xdt_dc01";
 
+
         m_menu_D[0] = "ANM_xdt_dc09";
         m_menu_D[1] = "ANM_xdt_dc04";
         m_menu_D[2] = "ANM_xdt_dc05";
+
 
         m_window[0] = "ANM_xdt_cl01";
         break;
     }
 
+
     m_menu[0] = "ANM_xdt_de05";
     m_menu[1] = "ANM_xdt_de01";
     m_menu[2] = "ANM_xdt_de12";
+
 
     TestChar[0] = "OBJ_dam_ico_00_";
     TestChar[1] = "OBJ_dam_ico_10_";
@@ -1686,6 +1801,7 @@ void ccOpening_Control::SetDataLoad()
 
     switch (m_NowVol) {
     case 1:
+
 
         switch (m_DatAct) {
         case 0:
@@ -1720,14 +1836,12 @@ void ccOpening_Control::SetDataLoad()
         TestChar2[3] = "OBJ_dam_men_30_";
         TestChar2[4] = "OBJ_dam_men_40_";
 
-        if (m_ParoFLG) {
-            MaxNum = 4;
-        }
-        else {
-            MaxNum = 3;
-        }
-        break;
+
+        if (m_ParoFLG) { MaxNum = 4; }
+        else { MaxNum = 3;
+        } break;
     case 2:
+
 
         switch (m_DatAct) {
         case 0:
@@ -1761,10 +1875,9 @@ void ccOpening_Control::SetDataLoad()
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
 
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 3:
         switch (m_DatAct) {
         case 0:
@@ -1799,10 +1912,9 @@ void ccOpening_Control::SetDataLoad()
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
 
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 4:
         switch (m_DatAct) {
         case 0:
@@ -1828,6 +1940,7 @@ void ccOpening_Control::SetDataLoad()
             break;
         }
 
+
         m_menu[3] = "ANM_xdt_de14";
         m_menu[4] = "ANM_xdt_de06";
 
@@ -1837,20 +1950,22 @@ void ccOpening_Control::SetDataLoad()
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
 
-        if (m_ParoFLG) {
-            MaxNum = 5;
+
+        if (m_ParoFLG) { MaxNum = 5;
         }
         break;
     }
 
     m_A_WIN->SetAnm(m_ccsc, m_window[0], 0);
 
-    for (n = 0; n < MaxNum; n++) {
-        m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
-    }
+
+    for (n = 0; n < MaxNum; n++) { m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0); }
+
 
     m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
     m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+
+
 
     for (n = 0; n < MaxNum; n++) {
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
@@ -1860,6 +1975,7 @@ void ccOpening_Control::SetDataLoad()
         m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
+
     for (n = 0; n < MaxNum; n++) {
         m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
         m_A_APP_D[n].AnimateForward();
@@ -1867,15 +1983,18 @@ void ccOpening_Control::SetDataLoad()
         m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
         m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
     }
-}
 
+}
+#line 1941
+
+#line 2006
 void ccOpening_Control::SetOption(int mode)
 {
-    char* TestChar[5];
-    char* TestChar2[5];
-    int MaxNum;
-    int n;
+    char* TestChar[5]; char* TestChar2[5];
+    int MaxNum; int n;
     MaxNum = 4;
+
+
 
     m_Trans_Wait = 0;
     m_OptSW = 0;
@@ -1883,15 +2002,18 @@ void ccOpening_Control::SetOption(int mode)
     switch (mode) {
     case 0:
 
+
         m_MainAct = 9;
 
         m_ico_D[0] = "ANM_xdt_do08";
         m_ico_D[1] = "ANM_xdt_do00";
         m_ico_D[2] = "ANM_xdt_do01";
 
+
         m_menu_D[0] = "ANM_xdt_do09";
         m_menu_D[1] = "ANM_xdt_do04";
         m_menu_D[2] = "ANM_xdt_do05";
+
 
         m_window[0] = "ANM_xdt_op02";
 
@@ -1902,13 +2024,16 @@ void ccOpening_Control::SetOption(int mode)
         m_ico_D[1] = "ANM_xdt_dc00";
         m_ico_D[2] = "ANM_xdt_dc01";
 
+
         m_menu_D[0] = "ANM_xdt_dc09";
         m_menu_D[1] = "ANM_xdt_dc04";
         m_menu_D[2] = "ANM_xdt_dc05";
 
+
         m_window[0] = "ANM_xdt_cl02";
         break;
     }
+
 
     m_menu[0] = "ANM_xdt_de05";
     m_menu[1] = "ANM_xdt_de11";
@@ -1925,6 +2050,7 @@ void ccOpening_Control::SetOption(int mode)
     switch (m_NowVol) {
     case 1:
 
+
         switch (mode) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do02";
@@ -1958,14 +2084,12 @@ void ccOpening_Control::SetOption(int mode)
         TestChar2[3] = "OBJ_dam_men_30_";
         TestChar2[4] = "OBJ_dam_men_40_";
 
-        if (m_ParoFLG) {
-            MaxNum = 4;
-        }
-        else {
-            MaxNum = 3;
-        }
-        break;
+
+        if (m_ParoFLG) { MaxNum = 4; }
+        else { MaxNum = 3;
+        } break;
     case 2:
+
 
         switch (mode) {
         case 0:
@@ -1999,10 +2123,9 @@ void ccOpening_Control::SetOption(int mode)
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
 
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 3:
         switch (mode) {
         case 0:
@@ -2037,10 +2160,9 @@ void ccOpening_Control::SetOption(int mode)
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
 
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 4:
         switch (mode) {
         case 0:
@@ -2066,6 +2188,7 @@ void ccOpening_Control::SetOption(int mode)
             break;
         }
 
+
         m_menu[3] = "ANM_xdt_de14";
         m_menu[4] = "ANM_xdt_de06";
 
@@ -2075,20 +2198,21 @@ void ccOpening_Control::SetOption(int mode)
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
 
-        if (m_ParoFLG) {
-            MaxNum = 5;
+
+        if (m_ParoFLG) { MaxNum = 5;
         }
         break;
     }
 
     m_A_WIN->SetAnm(m_ccsc, m_window[0], 0);
 
-    for (n = 0; n < MaxNum; n++) {
-        m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
-    }
+
+    for (n = 0; n < MaxNum; n++) { m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0); }
+
 
     m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
     m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+
 
     for (n = 0; n < MaxNum; n++) {
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
@@ -2098,6 +2222,7 @@ void ccOpening_Control::SetOption(int mode)
         m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
+
     for (n = 0; n < MaxNum; n++) {
         m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
         m_A_APP_D[n].AnimateForward();
@@ -2105,15 +2230,19 @@ void ccOpening_Control::SetOption(int mode)
         m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
         m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
     }
-}
 
+
+}
+#line 2125
+
+#line 2253
 void ccOpening_Control::SetNextData(int mode)
 {
-    char* TestChar[5];
-    char* TestChar2[5];
-    int MaxNum;
-    int n;
+    char* TestChar[5]; char* TestChar2[5];
+    int MaxNum; int n;
     MaxNum = 4;
+
+
 
     m_Trans_Wait = 0;
     m_OptSW = 0;
@@ -2121,15 +2250,18 @@ void ccOpening_Control::SetNextData(int mode)
     switch (mode) {
     case 0:
 
+
         m_MainAct = 11;
 
         m_ico_D[0] = "ANM_xdt_do08";
         m_ico_D[1] = "ANM_xdt_do00";
         m_ico_D[2] = "ANM_xdt_do01";
 
+
         m_menu_D[0] = "ANM_xdt_do09";
         m_menu_D[1] = "ANM_xdt_do04";
         m_menu_D[2] = "ANM_xdt_do05";
+
 
         m_window[0] = "ANM_xdt_op01";
 
@@ -2140,13 +2272,16 @@ void ccOpening_Control::SetNextData(int mode)
         m_ico_D[1] = "ANM_xdt_dc00";
         m_ico_D[2] = "ANM_xdt_dc01";
 
+
         m_menu_D[0] = "ANM_xdt_dc09";
         m_menu_D[1] = "ANM_xdt_dc04";
         m_menu_D[2] = "ANM_xdt_dc05";
 
+
         m_window[0] = "ANM_xdt_cl01";
         break;
     }
+
 
     m_menu[0] = "ANM_xdt_de05";
     m_menu[1] = "ANM_xdt_de11";
@@ -2163,6 +2298,7 @@ void ccOpening_Control::SetNextData(int mode)
     switch (m_NowVol) {
     case 1:
 
+
         switch (mode) {
         case 0:
             m_ico_D[3] = "ANM_xdt_do02";
@@ -2196,14 +2332,12 @@ void ccOpening_Control::SetNextData(int mode)
         TestChar2[3] = "OBJ_dam_men_30_";
         TestChar2[4] = "OBJ_dam_men_40_";
 
-        if (m_ParoFLG) {
-            MaxNum = 4;
-        }
-        else {
-            MaxNum = 3;
-        }
-        break;
+
+        if (m_ParoFLG) { MaxNum = 4; }
+        else { MaxNum = 3;
+        } break;
     case 2:
+
 
         switch (mode) {
         case 0:
@@ -2237,10 +2371,9 @@ void ccOpening_Control::SetNextData(int mode)
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
 
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 3:
         switch (mode) {
         case 0:
@@ -2275,10 +2408,9 @@ void ccOpening_Control::SetNextData(int mode)
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
 
-        if (m_ParoFLG) {
-            MaxNum = 5;
-        }
-        break;
+
+        if (m_ParoFLG) { MaxNum = 5;
+        } break;
     case 4:
         switch (mode) {
         case 0:
@@ -2304,6 +2436,7 @@ void ccOpening_Control::SetNextData(int mode)
             break;
         }
 
+
         m_menu[3] = "ANM_xdt_de04";
         m_menu[4] = "ANM_xdt_de06";
 
@@ -2313,20 +2446,21 @@ void ccOpening_Control::SetNextData(int mode)
         TestChar2[3] = "OBJ_dam_men_40_";
         TestChar2[4] = "OBJ_dam_men_30_";
 
-        if (m_ParoFLG) {
-            MaxNum = 5;
+
+        if (m_ParoFLG) { MaxNum = 5;
         }
         break;
     }
 
     m_A_WIN->SetAnm(m_ccsc, m_window[0], 0);
 
-    for (n = 0; n < MaxNum; n++) {
-        m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
-    }
+
+    for (n = 0; n < MaxNum; n++) { m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0); }
+
 
     m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
     m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+
 
     for (n = 0; n < MaxNum; n++) {
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
@@ -2336,6 +2470,7 @@ void ccOpening_Control::SetNextData(int mode)
         m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
+
     for (n = 0; n < MaxNum; n++) {
         m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
         m_A_APP_D[n].AnimateForward();
@@ -2343,13 +2478,20 @@ void ccOpening_Control::SetNextData(int mode)
         m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
         m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
     }
+
+
+
 }
 
+#line 2502
 void ccOpening_Control::SetParodyGame()
 {
+
+
     m_MainAct = 13;
 
     switch (m_NowVol) {
+
     case 1:
         m_A_APP[3].SetAnm(m_ccsc, "ANM_xdt_de03", 0);
         break;

@@ -190,7 +190,7 @@ ccItemList tpcTradeList[][3][4] = {
     { { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } },
 };
 
-// A second SPC rate table and per-SPC items that price as untradeable unless the SPC holds or wears them
+// Mutation: a second SPC rate table and per-SPC items that price as untradeable unless the SPC holds or wears them
 short spcTradeRateTbl2[20][14] = {
     { 10, 10, 13, 7, 10, 6, 8, 10, 4, 10, 4, 4, 4, 4 },
     { 10, 9, 13, 7, 10, 6, 8, 10, 4, 10, 4, 4, 4, 4 },

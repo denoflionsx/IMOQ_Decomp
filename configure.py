@@ -15,11 +15,6 @@ import ninja_syntax
 from tools.buildtools.elf_patcher import CROSS, read_elf
 from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS, compiler_path
 
-TARGETS = {
-    'main': 'SLUS_205.64', 'gcmn': 'GCMN.PRG', 'demo': 'DEMO.PRG',
-    'desktop': 'DESKTOP.PRG', 'toppage': 'TOPPAGE.PRG',
-}
-# The PS2 linker aligns segment ends independently of section starts.
 SEGMENT_ALIGNMENT = 0x80
 WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
@@ -226,265 +221,9 @@ def build_modern(ninja, layout, manifest_objects):
     print('Run `ninja modern` for the modern GCC build.')
 
 
-def overlay_header(target, region):
-    fields = [f'_{target}_{name}' for name in ('text_size', 'data_size', 'bss_size', 'static_init', 'static_init_end')]
-    # MWLD needs declarations before WRITEW.
-    body = [f'_{target}_segment_start = .;'] + [f'{field} = 0;' for field in fields]
-    body += [f'WRITEW {value};' for value in ('0x336F574D', f'OVERLAYID(.{target})', f'ADDR(.{target})', *fields)]
-    body += [f'WRITEB 0x{value:02X};' for value in region.encode('ascii').ljust(32, b'\0')]
-    return body + [f'_{target}_text_start = .;']
-
-
-def target_layout(target, basename, entries, linked):
-    """One MWLD output section, in layout order."""
-    overlay = target != 'main'
-    region = f'{target}.prg' if overlay else 'main'
-    body = overlay_header(target, region) if overlay else []
-    objects, seen, boundaries = [], set(), set()
-    vu_objects = []
-    section_inputs = {}
-    keep_sections = set()
-
-    def place_input(name, section):
-        body.append(f'{name} ({section})')
-        if section != 'COMMON':
-            keep_sections.add(section)
-
-    starts = {'data_start': DATA_SECTIONS, 'bss_start': {'.sbss', '.bss'}}
-    ctor_entries = [entry for entry in entries if entry.section_link == '.ctor']
-    # The initializer table: compiled `.ctor` entries and assembly `static_init` pieces, in layout order.
-    table_entries = [entry for entry in entries
-                     if entry in ctor_entries or entry.segment.name.split('.')[0] == 'static_init']
-    has_init = bool(table_entries)
-    for entry in entries:
-        if entry.segment.type == 'pad':
-            if entry.segment.has_linker_entry:
-                body.append(f'. = . + 0x{entry.segment.size:X};')
-            continue
-        obj = str(entry.object_path)
-        selector = entry.section_link
-        # `.text.<function>` entries only order functions.
-        if selector.startswith('.text.'):
-            selector = '.text'
-        if (obj, selector) in seen:
-            continue
-        seen.add((obj, selector))
-        if selector in ('.text', '.vutext', '.rodata', '.data', '.sdata', '.sbss', '.bss', '.vtables'):
-            section_inputs.setdefault(selector, []).append(obj)
-        if obj not in objects:
-            objects.append(obj)
-        if selector == '.vutext':
-            vu_objects.append(flat_name(obj))
-        if entry.section_order_type in ('.rodata', '.init') and entry.section_order_type not in boundaries:
-            # Assembly pieces already sit at their retail addresses; a boundary there may be approximate.
-            if not obj.startswith('build/asm/'):
-                body.append('. = ALIGN(0x80);')
-            boundaries.add(entry.section_order_type)
-        if overlay:
-            for name, sections in starts.items():
-                if name not in boundaries and entry.section_order_type in sections:
-                    body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
-                    boundaries.add(name)
-        elif entry.section_order_type == '.data' and '.data' not in boundaries:
-            for name in vu_objects:
-                place_input(name, '.vudata')
-            body.append('__data_start = .;')
-            boundaries.add('.data')
-        elif entry.section_order_type == '.sbss' and '.sbss' not in boundaries:
-            body += ['. = ALIGN(0x80);', '_fbss = .;']
-            boundaries.add('.sbss')
-        elif entry.section_order_type == '.bss' and '.bss' not in boundaries:
-            body.append('__bss_start = .;')
-            boundaries.add('.bss')
-        if table_entries and entry is table_entries[0]:
-            # The initializer table is 16-byte aligned.
-            body += [f'_{target}_static_init = .;'] if overlay else ['. = ALIGN(0x10);', '__static_init = .;']
-        if target == 'main' and entry.section_order_type == '.sdata' and '.sdata' not in boundaries:
-            # Small data starts 16-aligned, 0x8000 below GP, after the empty exception table and the
-            # address of each overlay group: main's, then the one the overlays share.
-            boundaries.add('.sdata')
-            group = next(name for name in TARGETS if name != 'main')
-            body += ['. = ALIGN(0x10);', '__exception_table_start__ = .;', '__exception_table_end__ = .;',
-                     '_overlay_group_addresses = .;', 'WRITEW ADDR(.main);',
-                     # MWLD needs the declaration before WRITEW; the overlay's section sets the value.
-                     f'_{group}_segment_start = 0;', f'WRITEW _{group}_segment_start;', '__data_end = .;',
-                     # Small data starts on the next 0x80 boundary, GP 0x7FF0 above it (Mutation and Outbreak).
-                     '. = ALIGN(0x80);', '_gp = . + 0x7FF0;']
-        if entry.segment.type == '.data' and entry.segment.align:
-            body.append(f'. = ALIGN({entry.segment.align});')
-        for section in selector.split():
-            place_input(flat_name(obj), section)
-        if table_entries and entry is table_entries[-1]:
-            body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')
-    if not overlay:
-        # A real fallback member belongs to the same main section as project inputs.
-        for section in GCC_SECTIONS:
-            last = next((i for i in reversed(range(len(body))) if body[i].endswith(f' ({section})')), None)
-            if last is None:
-                raise ValueError(f'Main layout has no {section} input for the GNU support library')
-            body.insert(last + 1, f'* ({GCC_PREFIX}{section})')
-        # The segment alignment, which the overlays' load address follows.
-        body.append('. = ALIGN(_align_segment);')
-        for name in vu_objects:
-            place_input(name, '.vubss')
-        body += ['__bss_end = .;', '__bss_size = __bss_end - __bss_start;', '__data_size = __data_end - __data_start;']
-    else:
-        for name in starts:
-            if name not in boundaries:
-                body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
-        body += ['. = ALIGN(_align_segment);', f'_{target}_segment_end = .;', f'_{target}_bss_end = .;',
-                 f'_{target}_data_end = _{target}_bss_start;', f'_{target}_text_end = _{target}_data_start;']
-        for name in ('text', 'data', 'bss'):
-            body.append(f'_{target}_{name}_size = _{target}_{name}_end - _{target}_{name}_start;')
-        if not has_init:
-            body += [f'_{target}_static_init = _{target}_bss_start;', f'_{target}_static_init_end = _{target}_bss_start;']
-    segment = entries[0].segment.get_most_parent()
-    # Overlays load where main ends.
-    memory = (f'{region} (RWX) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0' if target == 'main' else
-              f'{region} (RWXO) : ORIGIN = AFTER(main), LENGTH = 0 > {basename}')
-    section = [f'\t.{target} :', '\t{', *(f'\t\t{line}' for line in body), f'\t}} > {region}']
-    info = dict(basename=basename, section=region, fixed=['config/undefined_syms.txt'])
-    code = {f'build/src/{unit}.{kind}.o' for unit, kind in linked.items()}
-    return dict(target=target, memory=memory, section=section, objects=objects, section_inputs=section_inputs,
-                keep_sections=keep_sections, info=info, code=code)
-
-
-def flat_name(path):
-    # LCF names cannot contain directories.
-    name = Path(path).relative_to('build').as_posix().replace('/', '.')
-    # MWLD 2.4 rejects names over 63 characters.
-    if len(name) > 63:
-        name = 'h' + hashlib.sha1(name.encode()).hexdigest()[:8] + '.' + name[-53:]
-    return name
-
-
-def linker_input_order(layouts, objects):
-    """Merge the project order preserved by each input section, including overlay data placed in main."""
-    chains = [chain for layout in layouts for chain in layout['section_inputs'].values()]
-    # These objects share no ordinary section. The CU order places LvUpPar first in GCMN,
-    # and the VU relocations put ccInitDL between ungzip and cdvd in main.
-    # Retail's symbol table lists each input's local symbols in input order: libsdr's data-only
-    # callback object follows sceSdRemoteInit, and dptoul follows __thenan_df.
-    chains += [['build/src/source/LvUpPar.cpp.o', 'build/src/source/dfcomplete.cpp.o'],
-               ['build/src/system/ungzip.cpp.o', 'build/src/system/ccInitDL.dsm.o', 'build/src/system/cdvd.cpp.o'],
-               ['build/src/sdk/libsdr/sceSdRemoteInit.c.o', 'build/src/sdk/libsdr/_sce_sdr_gDMA0CB.c.o', 'build/src/sdk/libm/__ieee754_atan2.c.o'],
-               ['build/src/sdk/libgcc/__thenan_df.c.o', 'build/src/sdk/libgcc/dptoul.c.o', 'build/src/sdk/libcdvd/CB_DelayTh.c.o'],
-               # The font microcode objects have only section symbols: two follow calc in Quarantine.
-               ['build/src/source/calc.cpp.o',
-                'build/asm/main/data/vu/ef12x20.s.o', 'build/asm/main/data/vu/ef8x16.s.o']]
-    predecessors = {path: set() for path in objects}
-    for chain in chains:
-        previous = {}
-        for path in chain:
-            if path in objects:
-                target = objects[path]['target']
-                if target in previous:
-                    predecessors[path].add(previous[target])
-                previous[target] = path
-
-    # Use layout order to break ties between independent inputs in the same image.
-    done = set()
-    names = []
-    for layout in layouts:
-        pending = {path: predecessors[path] for path, obj in objects.items() if obj['target'] == layout['target']}
-        while pending:
-            for path, dependencies in pending.items():
-                if dependencies <= done:
-                    break
-            else:
-                raise ValueError(f'Conflicting input order in {layout["target"]}: {pending}')
-            done.add(path)
-            names.append(objects[path]['name'])
-            del pending[path]
-    return names
-
-
-def build_link(ninja, layouts, linker):
-    # The heap follows the largest image, as retail's empty `heap` section does.
-    regions = ', '.join(layout['info']['section'] for layout in layouts)
-    # Keep the program sections placed by Splat during MWLD dead stripping.
-    keep_sections = sorted(set().union(*(layout['keep_sections'] for layout in layouts)))
-    lcf = ['MEMORY', '{', *(f'\t{layout["memory"]}' for layout in layouts),
-           f'\theap (RW) : ORIGIN = AFTER({regions}), LENGTH = 0', '}', '',
-           'KEEP_SECTION', '{', '\t' + ', '.join(keep_sections), '}', '',
-           'REF_INCLUDE', '{', '\t' + ', '.join(GCC_PREFIX + section for section in GCC_SECTIONS), '}', '',
-           'SECTIONS', '{',
-           f'\t_align_segment = {SEGMENT_ALIGNMENT:#x};']
-    for layout in layouts:
-        lcf += layout['section'] + ['']
-    lcf += ['\t.heap :', '\t{', '\t\tend = .;', '\t\t_end = .;', '\t} > heap', '}']
-    write_file('build/link.lcf', '\n'.join(lcf) + '\n')
-    objects, targets = {}, {}
-    owners = {obj: layout['target'] for layout in layouts for obj in layout['code']}
-    for layout in layouts:
-        targets[layout['target']] = layout['info']
-        layout['info']['names'] = [str(path) for path in symbol_name_files(layout['target'])]
-        for obj in layout['objects']:
-            # A unit belongs to its code image, even with small data in main.
-            objects.setdefault(obj, dict(path=obj, name=flat_name(obj), target=owners.get(obj, layout['target'])))
-    if len({obj['name'] for obj in objects.values()}) != len(objects):
-        raise ValueError('link objects have colliding staged filenames')
-    multidefs = {info['section']: set() for info in targets.values()}
-    for line in Path(MULTIDEFS).read_text().splitlines():
-        section, name = line.split()
-        if section in multidefs:
-            multidefs[section].add(name)
-    for info in targets.values():
-        info['multidefs'] = sorted(multidefs[info['section']])
-    manifest = dict(objects=list(objects.values()), targets=targets, input_order=linker_input_order(layouts, objects),
-                    linker=linker, deadstrip=True, gcc_support=GCC_SUPPORT_LIBRARY)
-    write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
-    infos = targets.values()
-    main = targets['main']
-    outputs = [f'build/{info["basename"]}.{suffix}' for info in infos for suffix in ('rom', 'map')]
-    extra = sorted({path for info in infos for path in info['fixed']})
-    tools = [linker, WIBO, CROSS + 'objcopy', 'tools/buildtools/mwld.py', 'tools/setup.py', PATCHER, 'build/link.json']
-    tools += [GCC_SUPPORT_LIBRARY, CROSS + 'ar', 'tools/buildtools/gcc_support.py']
-    ninja.build(f'build/{main["basename"]}.elf', 'mwld', 'build/link.lcf', implicit=list(objects) + extra + tools,
-                implicit_outputs=outputs + [f'build/{main["basename"]}.xMAP'])
-    for target, info in targets.items():
-        ninja.build(f'build/{info["basename"]}.rom.ok', 'sha1sum', str(config_path(target, '.checksum.sha1')),
-                    implicit=[f'build/{info["basename"]}.rom'])
-
-
-def build_objdiff_objects(units, contexts):
-    for unit, assembly in units:
-        target, name = unit['name'].split('/', 1)
-        supplemental = []
-        if 'base_path' in unit:
-            # Overlay inputs can own small data and vtables in main.
-            supplemental = [piece
-                for context in contexts if context['target'] != target
-                for piece in context['pieces']
-                if piece['unit'] == name and piece['path'] is not None
-                and piece['section'] in DATA_SECTIONS and piece['section'] != '.init']
-        output = Path(unit['target_path'])
-        output.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run([CROSS + 'as', *AS_FLAGS.split(), '-o', str(output), *assembly], check=True)
-        if supplemental:
-            with TemporaryDirectory(prefix='imoq-objdiff-') as directory:
-                objects = [str(output)]
-                gp_import = '_gp=__objdiff_gp_reference'
-                subprocess.run([CROSS + 'objcopy', '--redefine-sym', gp_import, str(output)], check=True)
-                for index, piece in enumerate(supplemental):
-                    obj = str(Path(directory, f'{index}.o'))
-                    subprocess.run([CROSS + 'as', *AS_FLAGS.split(), '-o', obj, piece['path']], check=True)
-                    options = ['--redefine-sym', gp_import]
-                    if piece['asmsection'] != piece['section']:
-                        options += ['--rename-section', f'{piece["asmsection"]}={piece["section"]}']
-                    subprocess.run([CROSS + 'objcopy', *options, obj], check=True)
-                    objects.append(obj)
-                combined = str(Path(directory, 'combined.o'))
-                # Preserve the zero GP base without resolving imports of _gp itself.
-                subprocess.run([CROSS + 'ld', '-EL', '-r', '--defsym', '_gp=0', '-o', combined, *objects], check=True)
-                subprocess.run([CROSS + 'objcopy', '--strip-symbol', '_gp', combined], check=True)
-                subprocess.run([CROSS + 'objcopy', '--redefine-sym', '__objdiff_gp_reference=_gp', combined], check=True)
-                shutil.copyfile(combined, output)
-        restore_names(output, symbol_names(unit['name'].split('/', 1)[0]))
-    print(f'Prepared {len(units)} objdiff reference objects.')
-
-
-def configure(noclean, objdiff, modern, linker_profile=None):
+def configure(noclean, modern, linker_profile=None):
+    layout = tomllib.loads(Path('config/layout.toml').read_text())
+    game = layout['game']
     if linker_profile is None:
         linker_profile = 'january' if Path(JANUARY_LINKER).is_file() else 'december'
     linker = {'january': JANUARY_LINKER, 'december': LINKER}[linker_profile]
@@ -499,14 +238,26 @@ def configure(noclean, objdiff, modern, linker_profile=None):
             if path.exists():
                 shutil.rmtree(path)
     Path('build').mkdir(exist_ok=True)
-    # The stripped retail ELF keeps main's load image as its first program segment.
-    retail = read_elf(Path('iso/SLUS_205.64').read_bytes())
+    main_basename = game['main']
+    retail = read_elf(Path('iso', main_basename).read_bytes())
     segment = retail.get_segment(0)
-    write_bytes('iso/SLUS_205.64.rom', segment.data()[:segment['p_filesz']])
-    names = {line.partition('=')[0].strip() for target in TARGETS
-             for line in config_path(target, '.symbol_addrs.txt').read_text().splitlines() if '=' in line}
-    write_file(RETAIL_DATA, ''.join(sorted(name + '\n' for name in names)))
-    units = []
+    rom_data = segment.data()[:segment['p_filesz']]
+    write_bytes(f'iso/{main_basename}.rom', rom_data)
+
+    vubins = {}
+    for entry in layout.get('vubin', []):
+        bin_path = Path('assets', entry['name'] + '.bin')
+        write_bytes(bin_path, rom_data[entry['offset']:entry['offset'] + entry['size']])
+        asm_path = Path('build', entry['name'] + '.s')
+        write_file(asm_path, f'.section .vutext, "ax"\n.balign 16\n.globl {entry["symbol"]}\n{entry["symbol"]}:\n'
+                             f'.incbin "{bin_path.as_posix()}"\n.section .vubss, "aw", @nobits\n')
+        vubins[entry['name']] = (asm_path, bin_path)
+
+    targets_meta = {
+        target: dict(basename=main_basename if target == 'main' else f'{target.upper()}.PRG',
+                     section='main' if target == 'main' else f'{target}.prg')
+        for target in layout['targets']
+    }
     python = Path(sys.executable)
     if python.is_relative_to(Path.cwd()):
         python = python.relative_to(Path.cwd())

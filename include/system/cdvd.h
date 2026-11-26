@@ -11,7 +11,7 @@ public:
     /* 0x08 */ unsigned int readlsn;
     /* 0x0C */ sceCdlFILE fpData;
     /* 0x30 */ sceCdlFILE fpSound;
-    // One more stream file per language; it only searches the English ones.
+    // Outbreak: one more stream file per language; it only searches the English ones.
     /* 0x54 */ sceCdlFILE fpStream[7];
     /* 0x150 */ sceCdlFILE fpStreamP[8];
     /* 0x270 */ sceCdCLOCK clock;

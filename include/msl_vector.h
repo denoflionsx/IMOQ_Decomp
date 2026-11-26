@@ -257,6 +257,7 @@ public:
     T* erase(T* position);
 }; /* size 0xc */
 
+#line 414
 template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned int n)
 {
     if (n >= size_)
