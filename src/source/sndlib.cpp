@@ -1283,7 +1283,6 @@ static void ccSndStreamBGM(int)
     ccSnd->strsndtbl.strbgm++;
 }
 
-#if 0
 void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
 {
     int sflag = sdata->size;
@@ -1324,10 +1323,21 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                     ccSqFade(0, 0, 30, 3);
                     break;
                 case 0x7E:
-                    ccSqFade(0, 0, 30, 3);
+                    if (!ccSnd->bgmChangeFlag) {
+                        ccSqFade(0, 0, 30, 3);
+                    }
+                    else {
+                        ccSqFade(1, 0, 30, 3);
+                    }
                     break;
                 case 0x83:
-                    ccSqFade(0, 0, 30, 3);
+                    if (!ccSnd->bgmChangeFlag) {
+                        ccSqFade(0, 0, 30, 3);
+                    }
+                    else {
+                        ccSqFade(1, 0, 30, 3);
+                    }
+                    ccSnd->battleField = 0;
                     break;
                 case 0x84:
                     ccSqFade(1, 0, 30, 3);
@@ -1355,7 +1365,7 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                 }
             }
         }
-        else if ((sflag & 2) && game->status != 7) {
+        else if ((sflag & 2) && game->GetStatus() != 7) {
             switch (code) {
             case 0x3:
                 ccSqPlayVol(0, 0);
@@ -1392,6 +1402,10 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                 ccSqPlayVol(1, 0);
                 ccSqFade(1, 256, 30, 1);
                 break;
+            case 0x84:
+                ccSnd->battleField = 1;
+                ccSqPlayVol(0, 0); ccSqFade(0, 256, 30, 1);
+                break;
             case 0x85:
                 ccSnd->battleField = 1;
                 ccSqStop(1);
@@ -1424,11 +1438,6 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
         }
     }
 }
-
-
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndStreamCtrl__FiP10STREAMDATAi);
-#endif
 
 #line 2125
 void ccSndEvRequest(int cmd, int param1, int param2, int param3)
