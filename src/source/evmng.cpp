@@ -1191,7 +1191,6 @@ int ccEvent::CheckCurrentOpen(int grp)
     return ret;
 }
 
-#ifdef NON_MATCHING
 int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 {
     int ret;
@@ -1199,6 +1198,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
     int onum0;
     int onum1;
     int tag;
+    ccEvItem* eos_p;
 
     ret = 0;
     onum0 = 0;
@@ -1419,27 +1419,27 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 12: {
-            ccEvAreaCode* eos = (ccEvAreaCode*)eot;
+            eos_p = (ccEvItem*)eot;
 
             eot += sizeof(ccEvAreaCode) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                EVENTAREA_INFO* info = worldman->GetEventAreaInfo(eos->code);
-                WORDPARAM* a = worldman->GetWordParamFromEvCode(eos->code, 0);
-                WORDPARAM* b = worldman->GetWordParamFromEvCode(eos->code, 1);
-                WORDPARAM* c = worldman->GetWordParamFromEvCode(eos->code, 2);
+                EVENTAREA_INFO* info = worldman->GetEventAreaInfo(((ccEvAreaCode*)eos_p)->code);
+                WORDPARAM* a = worldman->GetWordParamFromEvCode(((ccEvAreaCode*)eos_p)->code, 0);
+                WORDPARAM* b = worldman->GetWordParamFromEvCode(((ccEvAreaCode*)eos_p)->code, 1);
+                WORDPARAM* c = worldman->GetWordParamFromEvCode(((ccEvAreaCode*)eos_p)->code, 2);
                 if (areaCodeSet[0] >= 0 && areaCodeSet[1] >= 0 && areaCodeSet[2] >= 0) {
                     if (info->server == game->GetServer()) {
                         if (areaCodeSet[0] == a->ID && areaCodeSet[1] == b->ID && areaCodeSet[2] == c->ID) {
-                            if (!eos->except) {
+                            if (!((ccEvAreaCode*)eos_p)->except) {
                                 onum1++;
                             }
                         }
-                        else if (eos->except == 1) {
+                        else if (((ccEvAreaCode*)eos_p)->except == 1) {
                             onum1++;
                         }
                     }
-                    else if (eos->except == 1) {
+                    else if (((ccEvAreaCode*)eos_p)->except == 1) {
                         onum1++;
                     }
                 }
@@ -1447,7 +1447,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 13: {
-            ccEvTarget* eos = (ccEvTarget*)eot;
+            eos_p = (ccEvItem*)eot;
 
             eot += sizeof(ccEvTarget) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
@@ -1456,7 +1456,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     if (ccCheckTarget(operateTarget)) {
                         ccCharBaseParam* bp = operateTarget->GetBaseParam();
 
-                        if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
+                        if ((bp->type & (1 << ((ccEvTarget*)eos_p)->type)) && bp->id == ((ccEvTarget*)eos_p)->code) {
                             onum1++;
                         }
                     }
@@ -1494,7 +1494,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 15: {
-            ccEvMarker* eos = (ccEvMarker*)eot;
+            eos_p = (ccEvItem*)eot;
 
             eot += sizeof(ccEvMarker) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
@@ -1505,7 +1505,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 
                 switch (game->GetArea()) {
                 case 0: {
-                    ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+                    ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[((ccEvMarker*)eos_p)->marker]);
 
                     sceVu0CopyVector(pos, dmy->pos);
                     break;
@@ -1515,7 +1515,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = this->GetEvPos(i);
 
-                        if (ep->posnum == eos->marker) {
+                        if (ep->posnum == ((ccEvMarker*)eos_p)->marker) {
                             sceVu0CopyVector(pos, ep->pos);
                             break;
                         }
@@ -1526,8 +1526,8 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 ccTransPosW2P(posP, pos);
                 sceVu0CopyVector(posPl, plw.pw->posP);
                 float dist = ccGetDist(posP, posPl);
-                float bounds = 10.0f * eos->bounds;
-                switch (eos->comp) {
+                float bounds = 10.0f * ((ccEvMarker*)eos_p)->bounds;
+                switch (((ccEvMarker*)eos_p)->comp) {
                 case 0:
                     if (bounds == dist) {
                         onum1++;
@@ -1871,26 +1871,26 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 33: {
-            ccEvItem* eos = (ccEvItem*)eot;
+            eos_p = (ccEvItem*)eot;
 
             eot += sizeof(ccEvItem) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 ccItemList* il;
                 int ret = 0;
-                if (static_cast<int>(eos->num) == 0 && (eos->comp == 2 || eos->comp == 0)) {
-                    il = saveData->GetItemList(eos->code);
+                if (static_cast<int>(eos_p->num) == 0 && (eos_p->comp == 2 || eos_p->comp == 0)) {
+                    il = saveData->GetItemList(eos_p->code);
                     for (i = 0; i < 40; il++, i++) {
-                        if (il->category == eos->category && il->id == eos->id) {
+                        if (il->category == eos_p->category && il->id == eos_p->id) {
                             ret++;
                             break;
                         }
                     }
 
-                    if (eos->code == 0 && ret == 0) {
+                    if (eos_p->code == 0 && ret == 0) {
                         char* imp = saveData->GetImpItemList();
 
-                        if (eos->category == 15 && imp[eos->id] > 0) {
+                        if (eos_p->category == 15 && imp[eos_p->id] > 0) {
                             break;
                         }
                     }
@@ -1900,22 +1900,22 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    il = saveData->GetItemList(eos->code);
+                    il = saveData->GetItemList(eos_p->code);
                     for (i = 0; i < 40; il++, i++) {
-                        if (il->category == eos->category && il->id == eos->id) {
-                            switch (eos->comp) {
+                        if (il->category == eos_p->category && il->id == eos_p->id) {
+                            switch (eos_p->comp) {
                             case 0:
-                                if (il->num == static_cast<int>(eos->num)) {
+                                if (il->num == static_cast<int>(eos_p->num)) {
                                     ret++;
                                 }
                                 break;
                             case 1:
-                                if (il->num >= static_cast<int>(eos->num)) {
+                                if (il->num >= static_cast<int>(eos_p->num)) {
                                     ret++;
                                 }
                                 break;
                             case 2:
-                                if (il->num <= static_cast<int>(eos->num)) {
+                                if (il->num <= static_cast<int>(eos_p->num)) {
                                     ret++;
                                 }
                                 break;
@@ -1924,24 +1924,23 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                         }
                     }
 
-                    if (eos->code == 0 && ret == 0) {
+                    if (eos_p->code == 0 && ret == 0) {
                         char* imp = saveData->GetImpItemList();
 
-                        if (eos->category == 15) {
-                            if (imp[eos->id] > 0) {
-                                switch (eos->comp) {
+                        if (eos_p->category == 15) { if (imp[eos_p->id] > 0) {
+                                switch (eos_p->comp) {
                                 case 0:
-                                    if (imp[eos->id] == static_cast<int>(eos->num)) {
+                                    if (imp[eos_p->id] == static_cast<int>(eos_p->num)) {
                                         ret++;
                                     }
                                     break;
                                 case 1:
-                                    if (imp[eos->id] >= static_cast<int>(eos->num)) {
+                                    if (imp[eos_p->id] >= static_cast<int>(eos_p->num)) {
                                         ret++;
                                     }
                                     break;
                                 case 2:
-                                    if (imp[eos->id] <= static_cast<int>(eos->num)) {
+                                    if (imp[eos_p->id] <= static_cast<int>(eos_p->num)) {
                                         ret++;
                                     }
                                     break;
@@ -2078,9 +2077,7 @@ static double DroppedDouble(double a, double b)
 {
     return a + b;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CheckOpen__7ccEventFRPsiii);
-#endif
+
 
 #pragma inline_depth(1)
 int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
@@ -6096,7 +6093,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 #pragma inline_depth(8)
 
 #line 6979
-#ifdef NON_MATCHING
+#pragma opt_propagation off
 void ccEvent::MenuBan()
 {
     int i;
@@ -6106,8 +6103,10 @@ void ccEvent::MenuBan()
 
     normalCamID = checkCameraID();
 
-    SetForbid(1, ccMenu);
-    SetTargetForbid(1, ccMenu);
+
+    int one = 1;
+    SetForbid(one, ccMenu);
+    SetTargetForbid(one, ccMenu);
 
     SetPanelStatus(0, ccMenu);
     SetMapStatus(0, ccMenu);
@@ -6140,9 +6139,7 @@ void ccEvent::MenuBan()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", MenuBan__7ccEventFv);
-#endif
+#pragma opt_propagation reset
 #line 6427
 
 void ccEvent::MenuClr()
@@ -8017,7 +8014,6 @@ static void ccEntryRandomNpc()
 }
 
 #line 9275
-#ifdef NON_MATCHING
 void ccRegisterEventMng(int flag)
 {
     ccInitRegisterAll();
@@ -8110,13 +8106,13 @@ void ccRegisterEventMng(int flag)
         }
     }
 
-    AddRegistNpcNum(ccSpcManager.registryNum, eventMng);
+    // FAKEMATCH: force ccSpcManager.registryNum load before eventMng
+    int n = *(volatile int*)&ccSpcManager.registryNum;
+    eventMng->registNpcNum += n;
 
     ccRegisterRandomNpc(eventMng->registNpcNum);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccRegisterEventMng__Fi);
-#endif
+
 #line 9364
 
 static void ccRegisterDifficultyEnemy()
