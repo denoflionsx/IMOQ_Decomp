@@ -1825,7 +1825,6 @@ void ccDtMenu::SaveSelMenu()
 }
 
 // Result bits 0x3000: wait for OK; 0x8000: yes/no prompt
-#if 0
 void ccDtMenu::SaveMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2006,24 +2005,25 @@ void ccDtMenu::SaveMenu()
 
     if (proccess < 100) {
         int result;
+        int status;
         int code;
         int ask;
 
         result = saveSys->result;
-        code = result & 0xFFF;
-        if (code == 0 && proccess != 1) {
+        status = result & 0xFFF;
+        if (status == 0 && proccess != 1) {
             saveSys->NextProccess(0);
             menuStatus = 3;
             waitCount = 10;
             proccess = 1;
         }
 
-        if (code == 2) {
+        if (status == 2) {
             saveSys->LoadInfoReq(ml->index);
         }
 
         // Last result kept in ml->sx; each error sounds once
-        if (code == 0x1C) {
+        if (status == 0x1C) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -2032,7 +2032,7 @@ void ccDtMenu::SaveMenu()
                 }
             }
         }
-        else if (code == 0x26) {
+        else if (status == 0x26) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -2041,7 +2041,7 @@ void ccDtMenu::SaveMenu()
                 }
             }
         }
-        else if (code == 0x22) {
+        else if (status == 0x22) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -2181,9 +2181,7 @@ void ccDtMenu::SaveMenu()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveMenu__8ccDtMenuFv);
-#endif
+
 
 // exceptionDisp 1: card slots; 2: file list
 void ccDtMenu::SaveMenuDisp()
