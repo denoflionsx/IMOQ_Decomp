@@ -35,6 +35,13 @@ public:
 }; /* size 0x18 */
 typedef char check_size_GROWTH_PARAM[sizeof(GROWTH_PARAM) == 0x18 ? 1 : -1];
 
+// Vol.2+: Grunty race records; unused in Vol.1
+class ccGusoRaceRank {
+public:
+    /* 0x0 */ signed short time;
+    /* 0x2 */ signed short npcNum;
+}; /* size 0x4 */
+
 class ccSaveData {
 public:
     /* 0x00 */ char plName[24];
@@ -131,7 +138,15 @@ public:
     /* 0x842D */ char mapMode[3];
     /* 0x8430 */ char strWinMode;
     /* 0x8431 */ char cameraMode;
-    /* 0x8432 */ char reserved[250];
+    // Vol.2+: Grunty race records; unused in Vol.1 (union keeps MWCC bitwise copy)
+    union {
+        struct {
+            /* 0x8432 */ ccGusoRaceRank raceRank[4][3];
+            /* 0x8462 */ char raceRankFlag[4][3];
+            /* 0x846E */ char reserved[190];
+        };
+        /* 0x8432 */ char reservedRaw[250];
+    };
 
     void SetDefaultWord();
     void InitTradeItem();

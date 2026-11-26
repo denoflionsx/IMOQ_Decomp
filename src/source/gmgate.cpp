@@ -1,10 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmgate.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 883 after 101
-#pragma name_counter 945 after 142
-#pragma name_counter 1006 after 186
-#line 2
 #include "source/gmgate.h"
 
 #include "source/calc.h"
@@ -23,7 +17,7 @@
 #include "libvu0.h"
 #include "math.h"
 
-// Unused; retail's link dropped them
+// Unused
 static char chaosgateAnimTbl1[1][30];
 static char chaosgateAnimTbl2[3][30];
 static ccChgate* chgate;
@@ -31,28 +25,20 @@ static ccChgate* chgate;
 static void ccDestChaosGate(ccEntryObj* obj);
 static void chaosGateInfluence(ccChar* p);
 
-#line 64
 void ccSetChaosGate()
 {
     ccEntryParam ep;
     sceVu0FVECTOR ldirc;
     ccDummyPosChunk* dmy;
 
-
     dmy = (ccDummyPosChunk*)GetChunk(worldman->roottown->ccs, "DMY_gate");
-
-
-
-
 
     ldirc[0] = 0.0f;
     ldirc[1] = 0.0f;
     ldirc[2] = DEG2RAD(-0x8000);
 
-
     sceVu0CopyVector(ep.pos, dmy->pos);
     sceVu0CopyVector(ep.dirc, ldirc);
-
 
     ep.id = 0x10;
     ep.type = 1;
@@ -62,11 +48,9 @@ void ccSetChaosGate()
     ep.block = game->block;
     ep.entRoot = -1;
 
-
     g_entCtrl->entryObject(&ep);
 }
 
-#line 101
 ccChar* ccEntryGimGate(ccEntry* ent)
 {
     ccChgate* rtgt;
@@ -74,62 +58,41 @@ ccChar* ccEntryGimGate(ccEntry* ent)
     rtgt = new ccChgate(ent);
     chgate = rtgt;
     return rtgt;
-
 }
 
-#line 114
 static void ccDestChaosGate(ccEntryObj* obj)
 {
     ccChgate* gw;
 
     gw = (ccChgate*)obj;
 
-
     delete gw->anm1;
     delete gw->clump1;
-
-
 }
 
-#line 130
 ccChgate::ccChgate(ccEntry* ent)
 {
     ccEntryParam* lep;
 
-
-
-
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
-
-
 
     sceVu0CopyVector(pos, lep->pos);
     sceVu0CopyVector(dirc, lep->dirc);
 
-
-
     gimId = lep->id;
-
-
 
     SetBaseParam(ccGetGimmickParam(0x10));
 
-
     affectFunc = chaosGateInfluence;
-
 
     gateSw = 0;
     seCnt = 0;
     anm1end = 0;
 
-
-
     ccsc = ent->ccsc;
 
-
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmgtwav0", 0));
-
 
     anm = new ccAnm;
 
@@ -138,9 +101,7 @@ ccChgate::ccChgate(ccEntry* ent)
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmgtcir1", 0), 0);
     anm->SetFogSw(0);
 
-
     clump1 = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmgtcir0", 0));
-
 
     anm1 = new ccAnm;
 
@@ -152,12 +113,9 @@ ccChgate::ccChgate(ccEntry* ent)
     sceVu0CopyVector(gatePos, pos);
     sceVu0CopyVector(gateDirc, dirc);
 
-
-
     destFunc = ccDestChaosGate;
 }
 
-#line 205
 unsigned char ccChgate::main()
 {
     float l;
@@ -173,7 +131,6 @@ unsigned char ccChgate::main()
         worldman->SetActiveLayer(5);
         Draw();
 
-
         if (gateSw) {
             anm1end = anm1->AnimateForward() != 0;
             anm1->SetMatrix_PosRotZYX(pos, dirc);
@@ -186,11 +143,12 @@ unsigned char ccChgate::main()
     return 0;
 }
 
-#line 236
 void ccChgate::gateAnm()
 {
     switch (gateSw) {
-    case 0: break; case 1:
+    case 0:
+        break;
+    case 1:
         anm1->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmgtcir2", 0), 0);
         gateSw++;
 
@@ -201,7 +159,9 @@ void ccChgate::gateAnm()
             anm1end = 0;
             gateSw++;
         }
-        if (seCnt++ == 30) { ccSeOn3D(0x47, pos); }
+        if (seCnt++ == 30) {
+            ccSeOn3D(0x47, pos);
+        }
         break;
     case 3:
         anm1->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmgtcir3", 0), 0);
@@ -221,10 +181,8 @@ void ccChgate::gateAnm()
         }
         break;
     }
-
 }
 
-#line 316
 static void chaosGateInfluence(ccChar* p)
 {
     ccChgate* gt;
@@ -234,7 +192,8 @@ static void chaosGateInfluence(ccChar* p)
     case 0xB:
         if (gt->gateSw == 0) {
             gt->gateSw = 1;
-        } else {
+        }
+        else {
             gt->gateSw = 3;
         }
         break;
@@ -244,22 +203,8 @@ static void chaosGateInfluence(ccChar* p)
     }
 }
 
-#line 338
 void ccGetChgatePosDirc(float* p, float* d)
 {
-
     sceVu0CopyVector(p, chgate->pos);
     sceVu0CopyVector(d, chgate->dirc);
-
-}
-
-// FAKEMATCH
-static int DroppedDebugDisp()
-{
-    int n;
-
-    n = ccSys->count;
-    font->SetColor(7);
-    font->SetType(0);
-    return n;
 }

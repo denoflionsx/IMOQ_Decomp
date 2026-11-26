@@ -39,11 +39,9 @@ ccDrawEnv::ccDrawEnv()
     Reset();
 }
 
-#line 29
 void ccDrawEnv::Reset()
 {
     SetFog(0.1f, 16777215.0f, 0.0f, 0.0f, 0);
-
 
     SetLightNormal(lightVector, lightVector, lightVector);
     SetLightColor(ccDefLightColor, ccDefBlackColor, ccDefBlackColor, ccDefAmbientColor);
@@ -53,17 +51,13 @@ void ccDrawEnv::Reset()
     SetMipmap(0xFF18, 0);
     ResetFogBlend();
 
-    localLightGrp = 0; shadowPacket = 0;
-    sceVu0CopyVector(shadowVector, lightVector); shadowLength = 1000.0f; shadowAlpha = 0x80;
+    localLightGrp = 0;
+    shadowPacket = 0;
+    sceVu0CopyVector(shadowVector, lightVector);
+    shadowLength = 1000.0f;
+    shadowAlpha = 0x80;
 }
 
-// FAKEMATCH
-static ccDistantLight* DroppedDefaultLight()
-{
-    return &defaultDistantLight;
-}
-
-#line 64
 void ccDrawEnv::SetMipmap(int k, int l)
 {
     tex1.L = l;
@@ -75,13 +69,11 @@ void ccDrawEnv::SetMipmapMode(int mmag, int mmin)
     tex1.MMIN = mmin;
 }
 
-#line 92
 void ccDrawEnv::SetLightNormal(float* n1, float* n2, float* n3)
 {
     sceVu0NormalLightMatrix(lightNormal, n1, n2, n3);
 }
 
-#line 104
 void ccDrawEnv::SetLightColor(float* c1, float* c2, float* c3, float* ambient)
 {
     struct S {
@@ -100,7 +92,6 @@ void ccDrawEnv::SetLightColor(float* c1, float* c2, float* c3, float* ambient)
     ccSys->spadAdrs = reinterpret_cast<upointer>(s);
 }
 
-#line 148
 void ccDrawEnv::SetAmbient(float* ambient)
 {
     lightColor[3][0] = ambient[0];
@@ -108,7 +99,6 @@ void ccDrawEnv::SetAmbient(float* ambient)
     lightColor[3][2] = ambient[2];
 }
 
-#line 154
 void ccDrawEnv::SetAmbient(unsigned int amb)
 {
     sceVu0FVECTOR ambient;
@@ -116,15 +106,11 @@ void ccDrawEnv::SetAmbient(unsigned int amb)
     SetAmbient(ambient);
 }
 
-#line 160
 unsigned int ccDrawEnv::GetAmbient()
 {
     return (unsigned int)(255.0f * lightColor[3][0]) + ((unsigned int)(255.0f * lightColor[3][1]) << 8) + ((unsigned int)(255.0f * lightColor[3][2]) << 16);
-
-
 }
 
-#line 166
 void ccDrawEnv::GetAmbient(float* amb)
 {
     amb[0] = lightColor[3][0];
@@ -132,20 +118,17 @@ void ccDrawEnv::GetAmbient(float* amb)
     amb[2] = lightColor[3][2];
 }
 
-#line 176
 void ccDrawEnv::SetFogBlend(float rate, unsigned int color)
 {
     blendRate = rate;
     blendColor = color & 0xFFFFFF;
 }
 
-#line 185
 void ccDrawEnv::ResetFogBlend()
 {
     blendRate = 0.0f;
 }
 
-#line 196
 void ccDrawEnv::SetFog(float fogNear, float fogFar, float fogMin, float fogMax, unsigned int color)
 {
     float fMin;
@@ -159,11 +142,6 @@ void ccDrawEnv::SetFog(float fogNear, float fogFar, float fogMin, float fogMax, 
     fMin = 2.55f * (100.0f - fogMax);
     fMax = 2.55f * (100.0f - fogMin);
 
-
-
-
-
-
     fogA = (fMin - fMax) / (fogFar - fogNear);
     fogB = fMax - fogNear * (fMin - fMax) / (fogFar - fogNear);
 
@@ -172,7 +150,6 @@ void ccDrawEnv::SetFog(float fogNear, float fogFar, float fogMin, float fogMax, 
     fogColor = color & 0xFFFFFF;
 }
 
-#line 230
 void ccDrawEnv::SetFog(float fogNear, float fogFar, unsigned int color)
 {
     SetFog(fogNear, fogFar, 0.0f, 100.0f, color);
@@ -236,7 +213,9 @@ void ccDrawEnv::SetLightMatrix(sceVu0FMATRIX lightNormal, sceVu0FMATRIX lightCol
 #endif
 
     sceVu0CopyVector(lightColor[3], this->lightColor[3]);
-    s->ptbl[0].value = 0x80; s->ptbl[1].value = 0x180; s->ptbl[2].value = 0x280;
+    s->ptbl[0].value = 0x80;
+    s->ptbl[1].value = 0x180;
+    s->ptbl[2].value = 0x280;
     if (localLightGrp) {
         for (light = localLightGrp->begin; light; light = light->GetNext()) {
             AddLight(s, light, checkPos);

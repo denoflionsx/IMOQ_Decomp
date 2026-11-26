@@ -12,7 +12,6 @@ static const ulong ccFadeGIFtag[2] = { 0x80A2400000000001, 0x51515151 };
 ccScFade* scFadeSys;
 ccScFade* scFadeDef;
 
-#line 34
 ccScFade::ccScFade()
 {
     int i;
@@ -25,13 +24,10 @@ ccScFade::ccScFade()
     layer = 0;
 }
 
-#line 50
 ccScFade::~ccScFade()
 {
-
 }
 
-#line 57
 void ccScFade::Init()
 {
     int i;
@@ -46,7 +42,6 @@ inline ccDma* zzGetWork(ccDrawPacketCtrl* c, int size)
     return (ccDma*)c->GetWork(size);
 }
 
-#line 70
 void ccScFade::SendPacket()
 {
     struct S {
@@ -54,15 +49,18 @@ void ccScFade::SendPacket()
         sceVu0FVECTOR dv, sv;
         sceVu0IVECTOR dvi, svi;
         slong r, g, b, a, t0, t1;
-    }; S* s; ccLayer* l; ccDma* p; ccDma* pp; int pn;
-
+    };
+    S* s;
+    ccLayer* l;
+    ccDma* p;
+    ccDma* pp;
+    int pn;
 
     if (flipFlag == 0) {
-
         s = (S*)ccSpadAlloc(sizeof(S));
 
-
-        l = layer; if (!l) {
+        l = layer;
+        if (!l) {
             l = fontLayer;
         }
 
@@ -79,23 +77,14 @@ void ccScFade::SendPacket()
         }
 
         if (pn) {
-
-
             pp = zzGetWork(&l->packetCtrl, (pn * 9 + 1) * 16 + 0x70);
             if (pp) {
                 p = pp + 8;
             }
 
-
-
-
-
-
-
             for (int i = 0; i < 4; i++) {
                 ccScFadeElement* e = &elm[i];
                 if (e->status & 1) {
-
                     if (p) {
                         s->t0 = e->col0 & 0xFF;
                         s->t1 = e->col1 & 0xFF;
@@ -162,7 +151,6 @@ void ccScFade::SendPacket()
                         p[8] = s->v04;
 
                         p += 9;
-
                     }
 
                     e->cnt++;
@@ -177,60 +165,42 @@ void ccScFade::SendPacket()
                             e->tcnt = e->tcnt1;
                             e->col0 = e->col1;
                             e->col1 &= 0xFFFFFF;
-                        } else if (e->status & 8) {
+                        }
+                        else if (e->status & 8) {
                             e->status &= ~8;
                             e->status |= 4;
                             e->cnt = 0;
                             e->tcnt = e->tcnt2;
                             e->col0 = e->col1;
-
-                        } else {
+                        }
+                        else {
                             e->cnt = e->tcnt;
                         }
                     }
-
-                } }
-
+                }
+            }
         }
         ccSys->spadAdrs = (upointer)s;
 
-
-
         if (pp) {
-
-
-
-
-
-
-
-
-
-
             p = pp + 7;
 
-
-
-
             p->ul128 = 0;
-
 
             p->ul32[2] = 0x11000000;
             p->ul32[3] = (pn * 9) | 0x50000000;
 
-
             p[(pn - 1) * 9 + 1].ul64[0] |= 0x8000;
-            p->ul64[0] = (((pn * 9 + 1) * sizeof(ccDma) + 15) >> 4) - 1 + 0x20000000; AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
-
+            p->ul64[0] = (((pn * 9 + 1) * sizeof(ccDma) + 15) >> 4) - 1 + 0x20000000;
+            AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
 
             SetTag((ccScFadeTexDL*)pp);
-            pp->ul64[0] = 0x20000006; AddPacketFront(&l->packetCtrl, &pp->dmaTag, &pp->dmaTag);
+            pp->ul64[0] = 0x20000006;
+            AddPacketFront(&l->packetCtrl, &pp->dmaTag, &pp->dmaTag);
         }
     }
-
 }
 
-#line 255
 int ccScFade::EntryFlash(int t, int c0, float dx, float dy, float sx, float sy)
 {
     ccScFadeElement* e;
@@ -258,7 +228,6 @@ int ccScFade::EntryFlash(int t, int c0, float dx, float dy, float sx, float sy)
     return pn;
 }
 
-#line 283
 int ccScFade::EntryFlash2(int t0, int t1, int c0, float dx, float dy, float sx, float sy)
 {
     ccScFadeElement* e;
@@ -287,7 +256,6 @@ int ccScFade::EntryFlash2(int t0, int t1, int c0, float dx, float dy, float sx, 
     return pn;
 }
 
-#line 312
 int ccScFade::EntryFlash3(int t0, int t1, int t2, int c0, float dx, float dy, float sx, float sy)
 {
     ccScFadeElement* e;
@@ -317,7 +285,6 @@ int ccScFade::EntryFlash3(int t0, int t1, int t2, int c0, float dx, float dy, fl
     return pn;
 }
 
-#line 342
 int ccScFade::EntryFade(int t, int c0, int c1, float dx, float dy, float sx, float sy)
 {
     ccScFadeElement* e;
@@ -345,7 +312,6 @@ int ccScFade::EntryFade(int t, int c0, int c1, float dx, float dy, float sx, flo
     return pn;
 }
 
-#line 371
 void ccScFade::ContinueFade(int en, int t, int c1)
 {
     ccScFadeElement* e;
@@ -359,7 +325,6 @@ void ccScFade::ContinueFade(int en, int t, int c1)
     e->col1 = c1;
 }
 
-#line 386
 int ccScFade::CheckFade(int pn)
 {
     ccScFadeElement* e;
@@ -369,19 +334,16 @@ int ccScFade::CheckFade(int pn)
     return (unsigned char)(e->cnt >= e->tcnt ? 0 : 1);
 }
 
-#line 399
 void ccScFade::DeleteFade(int pn)
 {
     elm[pn].status = 0;
 }
 
-#line 409
 void ccScFade::SetTag(ccScFadeTexDL* t)
 {
     *(u_long128*)&t->nextTag = 0;
     t->nextTag.p[0] = 0x11000000;
     t->nextTag.p[1] = 0x50000006;
-
 
     *(u_long128*)&t->giftag = 0;
     t->giftag.NLOOP = 5;
@@ -389,20 +351,11 @@ void ccScFade::SetTag(ccScFadeTexDL* t)
     t->giftag.NREG = 1;
     t->giftag.REGS0 = 0xE;
 
-
-
-
-
-
-
     t->testaddr = 0x47;
     *(ulong*)&t->test = 0x30000;
 
-
     t->zbufaddr = 0x4E;
     *(ulong*)&t->zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
-
-
 
     t->alpha1addr = 0x42;
     *(ulong*)&t->alpha1 = 0x44;
@@ -419,9 +372,3 @@ public:
     /* 0x20 */ sceGsZbuf zbuf;
     /* 0x28 */ slong zbufaddr;
 }; /* size 0x30 */
-
-// FAKEMATCH
-static void DroppedZbuf(ccScFadeZbufDL* z)
-{
-    z->zbufaddr = 0x4E;
-}

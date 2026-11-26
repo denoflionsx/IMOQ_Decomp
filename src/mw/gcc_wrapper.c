@@ -22,7 +22,6 @@ int _dpfle(double left, double right);
 int _dpfgt(double left, double right);
 int _dpfge(double left, double right);
 
-
 // GCC runtime entry points
 
 // __floatdisf and __floatdidf take the same 64-bit register value. Their
@@ -45,7 +44,6 @@ float _f_ulltof(unsigned long long ul)
 
 }
 
-
 double _d_ulltod(unsigned long long ul)
 {
     signed long long sl = (signed long long)ul;
@@ -63,7 +61,6 @@ double _d_utod(unsigned int ui)
     return _d_ulltod(ui);
 }
 
-
 // dpcmp returns the signed ordering of the two double operands.
 // CodeWarrior generates a call to a separate predicate for each relation.
 // Each predicate returns 0 or 1 in an integer register.
@@ -71,36 +68,30 @@ double _d_utod(unsigned int ui)
 // A direct C comparison of the doubles here would call the predicate
 // again. The comparison must operate on the integer result of dpcmp.
 
-
 int _dpfeq(double left, double right)
 {
     return dpcmp(left, right) == 0;
 }
-
 
 int _dpfne(double left, double right)
 {
     return dpcmp(left, right) != 0;
 }
 
-
 int _dpflt(double left, double right)
 {
     return dpcmp(left, right) < 0;
 }
-
 
 int _dpfle(double left, double right)
 {
     return dpcmp(left, right) <= 0;
 }
 
-
 int _dpfgt(double left, double right)
 {
     return dpcmp(left, right) > 0;
 }
-
 
 int _dpfge(double left, double right)
 {

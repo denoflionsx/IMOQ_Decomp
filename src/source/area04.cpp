@@ -1,10 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area04.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 940 after 12
-#pragma name_counter 1111 after 160
-#pragma name_counter 1254 after 286
-#line 2
 #include "eetypes.h"
 #include "source/mother.h"
 #include "source/snow.h"
@@ -41,7 +35,6 @@ static LIGHT_INFO eventarea04Light[1] = {
     { 0, "LGT_se2_6lig1" },
 };
 
-#line 65
 EVENTAREA04::EVENTAREA04()
 {
     int i;
@@ -51,11 +44,11 @@ EVENTAREA04::EVENTAREA04()
 
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     ccDummyPosRotChunk* dmy;
-    int r; int g; int b;
+    int r;
+    int g;
+    int b;
     anmFlag = 0;
     cloudFlag = 0;
-
-
 
     ccs = ccStream::GetCCSAdrs("se2_6");
     effccs = ccStream::GetCCSAdrs("town_z");
@@ -85,15 +78,9 @@ EVENTAREA04::EVENTAREA04()
     g = 0xB9;
     b = 0xC8;
 
-
-
-
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(9000.0f, 14000.0f, 0.0f, 70.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
-
-
-
 
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -115,8 +102,6 @@ EVENTAREA04::EVENTAREA04()
         anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE04[i]);
     }
 
-
-
     for (i = 0; i < sizeof(EA_BGNAME04) / sizeof(char*); i++) {
         bg[i] = new ccClump((ccClumpChunk*)GetChunk(ccs, EA_BGNAME04[i]));
         bg[i]->SetFogSw(0);
@@ -124,9 +109,6 @@ EVENTAREA04::EVENTAREA04()
     bg[2]->SetFogSw(1);
     bg[3]->SetFogSw(1);
     bg[4]->SetFogSw(1);
-
-
-
 
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -158,22 +140,14 @@ EVENTAREA04::EVENTAREA04()
         }
     }
 
-
-
-
-
-
-
-
-
-
     if (game->areaPrev == 2) {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_dummy2", 0);
         dmy->pos[0] = -8000.0f;
         dmy->pos[1] = 5800.0f;
         dmy->pos[2] = 920.0f;
         dmy->pos[3] = 0.0f;
-    } else {
+    }
+    else {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_dummy1", 0);
         dmy->pos[0] = 4600.0f;
         dmy->pos[1] = -4700.0f;
@@ -181,35 +155,22 @@ EVENTAREA04::EVENTAREA04()
         dmy->pos[3] = 3.1415927f;
     }
 
-
-
-
-
-
     worldman->SetStartPos(dmy->pos);
     for (i = 0; i < 25; i++) {
         cloud[i] = new CLOUD;
     }
 
-
-
-
-
-
-
-
-
     lensflare = new LENSFLARE(effccs);
 }
 
-#line 225
 EVENTAREA04::~EVENTAREA04()
 {
     int i;
 
     delete lensflare;
-    for (i = 0; i < 25; i++) delete cloud[i];
-
+    for (i = 0; i < 25; i++) {
+        delete cloud[i];
+    }
 }
 
 void EVENTAREA04::DrawBG()
@@ -217,8 +178,6 @@ void EVENTAREA04::DrawBG()
     int i;
 
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-
-
 
     for (i = 0; i < sizeof(EA_moveTex04) / sizeof(MOVETEX); i++) {
         MoveTexture(&EA_moveTex04[i], ccs);
@@ -230,13 +189,10 @@ void EVENTAREA04::DrawBG()
 
         bg[i]->Draw();
     }
-
 }
 
-#line 255
 void EVENTAREA04::DrawObj()
 {
-
     int i;
 
     objTexGrp->LockBlt();
@@ -255,12 +211,10 @@ void EVENTAREA04::DrawObj()
 
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
-
 }
 
 void EVENTAREA04::DrawObj2()
 {
-
     int i;
 
     objTexGrp2->LockBlt();
@@ -279,12 +233,10 @@ void EVENTAREA04::DrawObj2()
 
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
-
 }
 
 void EVENTAREA04::DrawFloor()
 {
-
     int i;
 
     floorTexGrp->LockBlt();
@@ -302,10 +254,8 @@ void EVENTAREA04::DrawFloor()
 
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
-
 }
 
-#line 332
 void EVENTAREA04::Draw()
 {
     int i;
@@ -320,18 +270,16 @@ void EVENTAREA04::Draw()
     DrawBG();
     worldman->SetActiveLayer(1);
 
-
-
-
-
     for (i = 0; i < modelNum; i++) {
-        if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
-
+        if (modelArray[i]->type == 0) {
+            modelArray[i]->Draw();
+        }
     }
     for (i = 0; i < anmNum; i++) {
-        if (anmArray[i]->type == 0) { anmArray[i]->Draw(); }
+        if (anmArray[i]->type == 0) {
+            anmArray[i]->Draw();
+        }
     }
-
 
     worldman->SetActiveLayer(3);
     lensflare->Draw(ccs, "DMY_dummy5", 0);
@@ -339,5 +287,4 @@ void EVENTAREA04::Draw()
         cloud[i]->Move();
         cloud[i]->Draw();
     }
-
 }

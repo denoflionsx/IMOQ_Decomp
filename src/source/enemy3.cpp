@@ -1,12 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemy3.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 966 after 8
-#pragma name_counter 900008 after 72
-#pragma name_counter 1030 after 116
-#pragma name_counter 900052 after 165
-#pragma name_counter 1079 after 166
-#line 2
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "source/enemy.h"
@@ -56,52 +48,38 @@ static ccEnemyWpInfo e3m1WpInfo[2] = {
 
 static void ccDestEnemy3(ccEntryObj* obj);
 
-#line 202
 ccChar* ccEntryEnemy3(ccEntry* ent)
 {
-
     ccEnemy* ew;
 
     ew = new ccEnemy3(ent);
     return ew;
 }
 
-#line 216
 static void ccDestEnemy3(ccEntryObj* obj)
 {
     ccEnemy3* gw;
     ccEnemyWeaponCtrl* wc;
 
-
-
-
-
     gw = (ccEnemy3*)obj;
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
-
-
 }
 
-#line 241
 ccEnemy3::ccEnemy3(ccEntry* ent)
 {
     ccEnemySkill* lst;
     initEnemy(ent);
-
 
     actNum = 0;
     actCnt = 0;
     anmNumOld = -1;
     anmNum = 6;
 
-
-
     switch (eneId) {
     case 22:
         eneType = 0;
         break;
-
 
     case 23:
     case 24:
@@ -111,7 +89,6 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
     case 28:
         eneType = 1;
         break;
-
 
     case 29:
     case 30:
@@ -123,44 +100,23 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
         break;
     }
 
-
-
-
-
     wc = 0;
     switch (eneType) {
-
-
-
     case 0:
         wc = new ccEnemyWeaponCtrl(2, e3x1WpInfo, this);
         break;
 
-
     case 1:
         wc = new ccEnemyWeaponCtrl(1, e3s1WpInfo, this);
         break;
-
 
     case 2:
         wc = new ccEnemyWeaponCtrl(2, e3m1WpInfo, this);
         break;
     }
 
-
-
-
-
-
-
-
-
-
-
-
     int i;
     switch (eneType) {
-
     case 1:
     case 2:
         for (i = 0; i < skillNum; i++) {
@@ -179,25 +135,16 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
         break;
     }
 
-
-
-
-
     destFunc = ccDestEnemy3;
 }
 
-#line 346
 void ccEnemy3::think()
 {
-
     defaultThink();
 }
 
-#line 355
 void ccEnemy3::action()
 {
-
-
     switch (actNum) {
     case 0:
 
@@ -231,17 +178,12 @@ void ccEnemy3::action()
         break;
     case 6:
 
-
-
-
         if (actCnt == 0) {
             atkCnt = 0;
-
-
-        } else {
+        }
+        else {
             atkCnt++;
             if (anmFlag) {
-
                 actionFlag = 1;
             }
         }
@@ -249,16 +191,13 @@ void ccEnemy3::action()
     case 7:
 
         if (actCnt == 0) {
-
             anmNum = (ccRand() & 1) + 8;
         }
         if (anmFlag) {
-
             actionFlag = 1;
         }
         break;
     case 8:
-
 
         if (actCnt == 0) {
             anmNum = 10;
@@ -270,46 +209,29 @@ void ccEnemy3::action()
         break;
     }
 
-
-
-
-
-
-
     moveE3();
-
-
-
 
     if (anmNum == 7) {
         moveFlag = 1;
     }
 
-
-
     else if (anmNum == 2 || anmNum == 3) {
         moveFlag = 2;
-    } else {
+    }
+    else {
         moveFlag = 0;
     }
-
-
-
-
-
 }
-#line 463
 
 void ccEnemy3::moveE3()
 {
-
-
     switch (actNum) {
     case 0:
 #pragma stale_hascall(0, 0, 1, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -329,13 +251,11 @@ void ccEnemy3::moveE3()
         break;
     case 1:
 
-
         actEscape();
         break;
     case 4:
 
 #pragma stale_hascall(1, 0, 1, 1)
-
 
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
@@ -343,51 +263,40 @@ void ccEnemy3::moveE3()
 #pragma stale_hascall(0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
 
         if (targetFlag) {
-
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
 
-
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
-
 
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
         break;
     }
-
 }
 
-#line 537
 void ccEnemy3::exclusive()
 {
-
-
-    if (wc) wc->ctrl(this);
-
-
-
-
-
+    if (wc) {
+        wc->ctrl(this);
+    }
 }
 
-#line 552
 void ccEnemy3::note(ccAnmNote* note)
 {
-
-
-    if (wc) wc->note(this, note);
-
+    if (wc) {
+        wc->note(this, note);
+    }
 }

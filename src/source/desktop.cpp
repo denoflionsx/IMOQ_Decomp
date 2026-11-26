@@ -1,10 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\desktop.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 985 after 22
-#pragma name_counter 1383 after 121
-#pragma name_counter 1406 after 143
-#line 2
 #include "source/desktop.h"
 #include "source/namemsg.h"
 #include "source/filelib.h"
@@ -26,7 +20,6 @@
 
 unsigned char DESKTOP_FLG;
 
-#line 46
 void ccThDesktopDelete(void* data)
 {
     delete (Desktop_control*)data;
@@ -35,7 +28,6 @@ void ccThDesktopDelete(void* data)
 
 static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
 
-#line 61
 void ccAddRequestFileListDesktop()
 {
     int No = saveData->GetDtWallpaper();
@@ -44,23 +36,16 @@ void ccAddRequestFileListDesktop()
     ccAddFileListOne(WallTbl[No].Wall);
 }
 
-#line 82
 void ccThDesktop(void* data)
 {
     ccTscb* tsm;
     ccStream* ccsc;
     DESKTOP_FLG = 1;
 
-
-
     tsm = (ccTscb*)data;
     tsm->name = "DESKTOP";
 
-
-
-
     ccsc = ccStream::GetCCSAdrs("xddesk01");
-
 
     Desktop_control* desk = new Desktop_control;
     SetDeleteFunc(tsm, ccThDesktopDelete, desk);
@@ -68,46 +53,15 @@ void ccThDesktop(void* data)
     desk->SetStream(ccsc);
     desk->SetWall();
 
-
-
     ccBreathThread(1);
-
 
     desk->PlayOpening();
 
-
     desk->AddAllList();
     for (;;) {
-
-
-
-
-
-
-
-
         tsm->Breath(1);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         desk->SelectMode();
-
 
         desk->ChooseMode();
     }

@@ -102,8 +102,13 @@ public:
     /* 0xF1 */ char endFlag;
     /* 0xF4 */ unsigned int sn;
 
-    ccParticleGenerator(ccParticleGeneratorParam* gen, ccParticleForceFieldParam* ff0, ccParticleForceFieldParam* ff1, ccParticleForceFieldParam* ff2,
-                        ccParticleForceFieldParam* ff3);
+    ccParticleGenerator(
+        ccParticleGeneratorParam* gen,
+        ccParticleForceFieldParam* ff0,
+        ccParticleForceFieldParam* ff1,
+        ccParticleForceFieldParam* ff2,
+        ccParticleForceFieldParam* ff3
+    );
     void ParticleKill();
     ~ccParticleGenerator();
     void Main();

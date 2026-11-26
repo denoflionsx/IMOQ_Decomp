@@ -7,7 +7,6 @@
 
 ccView* ccView::root;
 
-#line 98
 void ccView::GetWindowPos(int* pos)
 {
     pos[0] = scissor.SCAX0 << 4;
@@ -16,7 +15,6 @@ void ccView::GetWindowPos(int* pos)
     pos[3] = (scissor.SCAY1 + 1) << 4;
 }
 
-#line 116
 void ccView::GetScreenClip(float* pos)
 {
     pos[0] = bboxClipMin[0];
@@ -25,7 +23,6 @@ void ccView::GetScreenClip(float* pos)
     pos[3] = bboxClipMax[1];
 }
 
-#line 123
 void ccView::GetScreenClip(int* pos)
 {
     sceVu0FVECTOR vec;
@@ -65,18 +62,14 @@ inline ulong ccScissor(ulong x0, ulong x1, ulong y0, ulong y1)
     return x0 | (x1 << 16) | (y0 << 32) | (y1 << 48);
 }
 
-#line 221
 void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, float ax, float ay)
 {
-
-
     this->cx = cx;
     this->cy = cy;
     this->x = x;
     this->y = y;
     this->w = w;
     this->h = h;
-
 
     x *= (float)ccSys->screenW / 512.0f;
     w *= (float)ccSys->screenW / 512.0f;
@@ -85,25 +78,17 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     h *= (float)ccSys->screenH / 384.0f;
     cy *= (float)ccSys->screenH / 384.0f;
 
-
-
-
-
-
     *(ulong*)&scissor = ccScissor((ulong)(0.5f + x), (ulong)(0.5f + x + w) - 1, (ulong)(0.5f + y), (ulong)(0.5f + y + h) - 1);
-
 
     x += 2048.0f - ccSys->screenW / 2;
     y += 2048.0f - ccSys->screenH / 2;
     scx = x + cx;
     scy = y + cy;
 
-
     bboxClipMin[0] = (unsigned int)(0.5f + x);
     bboxClipMin[1] = (unsigned int)(0.5f + y);
     bboxClipMax[0] = (unsigned int)(0.5f + (x + w));
     bboxClipMax[1] = (unsigned int)(0.5f + (y + h));
-
 
     SetAspect(ax, ay);
 }
@@ -128,7 +113,6 @@ inline void SetLayerScreen(ccView* v)
     ccSys->spadAdrs = (upointer)s;
 }
 
-#line 266
 void ccView::SetAspect(float _ax, float _ay)
 {
     ax = _ax;
@@ -136,7 +120,6 @@ void ccView::SetAspect(float _ax, float _ay)
     SetLayerScreen(this);
 }
 
-#line 276
 void ccView::SetLayerCenter(float _fcx, float _fcy)
 {
     fcx = _fcx;
@@ -144,25 +127,25 @@ void ccView::SetLayerCenter(float _fcx, float _fcy)
     SetLayerScreen(this);
 }
 
-#line 313
 void ccView::SetView(const ccCam& cam, sceVu0FMATRIX mat)
 {
     struct S {
-        sceVu0FMATRIX m0; sceVu0FMATRIX m1;
+        sceVu0FMATRIX m0;
+        sceVu0FMATRIX m1;
         sceVu0FMATRIX m2;
-    }; S* s; float proj;
+    };
+    S* s;
+    float proj;
     s = (S*)ccSpadAlloc(sizeof(S));
-
-
 
     if (mat) {
         sceVu0MulMatrix(s->m0, mat, (float(*)[4])cam.matrix);
-    } else {
+    }
+    else {
         sceVu0CopyMatrix(s->m0, (float(*)[4])cam.matrix);
     }
 
     sceVu0CopyMatrix(world_view, s->m0);
-
 
     sceVu0UnitMatrix(s->m1);
     sceVu0RotMatrixX(s->m1, s->m1, -3.1415927f);
@@ -173,31 +156,16 @@ void ccView::SetView(const ccCam& cam, sceVu0FMATRIX mat)
     fview[3][2] = 0.0f;
     fview[3][3] = 1.0f;
 
-
     sceVu0ApplyMatrix(viewVector, s->m2, lightVector);
-
 
     proj = 0.017453292f * cam.viewRange / 2.0f;
     proj = (unsigned int)ccSys->screenW / (2.0f * tanf(proj));
     screenZ = proj;
 
-
-
-
     ccSetViewScreenClipMatrix(s->m1, s->m2, clip_screen, proj, ax, ay * ccSys->screenAspect, scx, scy, zmin, zmax, bboxClipMin[3], bboxClipMax[3]);
-
-
-
-
-
-
-
-
 
     sceVu0CopyMatrix(view_screen, s->m1);
     sceVu0MulMatrix(world_clip, s->m2, s->m0);
     sceVu0MulMatrix(world_screen, s->m1, s->m0);
     ccSys->spadAdrs = (upointer)s;
-
-
 }

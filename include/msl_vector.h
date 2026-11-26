@@ -89,7 +89,6 @@ public:
     void insert(T* position, unsigned int n, const T& x);
 }; /* size 0xc */
 
-#line 414
 template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned int n)
 {
     if (n >= size_)
@@ -100,7 +99,6 @@ template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned i
 #endif
     return *(data_ + n);
 }
-#line 102
 
 template <class T>
 class __vector_imp : private __vector_pod<unsigned int, allocator<unsigned int> >, private Metrowerks::compile_assert<sizeof(T) == sizeof(unsigned int)> {

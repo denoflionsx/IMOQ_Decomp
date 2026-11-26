@@ -45,29 +45,16 @@ static const signed char BlockTbl_z32[4][8] = {
 };
 
 static const signed char BlockTbl_16[8][4] = {
-    { 0x00, 0x02, 0x08, 0x0A },
-    { 0x01, 0x03, 0x09, 0x0B },
-    { 0x04, 0x06, 0x0C, 0x0E },
-    { 0x05, 0x07, 0x0D, 0x0F },
-    { 0x10, 0x12, 0x18, 0x1A },
-    { 0x11, 0x13, 0x19, 0x1B },
-    { 0x14, 0x16, 0x1C, 0x1E },
-    { 0x15, 0x17, 0x1D, 0x1F },
+    { 0x00, 0x02, 0x08, 0x0A }, { 0x01, 0x03, 0x09, 0x0B }, { 0x04, 0x06, 0x0C, 0x0E }, { 0x05, 0x07, 0x0D, 0x0F },
+    { 0x10, 0x12, 0x18, 0x1A }, { 0x11, 0x13, 0x19, 0x1B }, { 0x14, 0x16, 0x1C, 0x1E }, { 0x15, 0x17, 0x1D, 0x1F },
 };
 
 static const signed char BlockTbl_16S[8][4] = {
-    { 0x00, 0x02, 0x10, 0x12 },
-    { 0x01, 0x03, 0x11, 0x13 },
-    { 0x08, 0x0A, 0x18, 0x1A },
-    { 0x09, 0x0B, 0x19, 0x1B },
-    { 0x04, 0x06, 0x14, 0x16 },
-    { 0x05, 0x07, 0x15, 0x17 },
-    { 0x0C, 0x0E, 0x1C, 0x1E },
-    { 0x0D, 0x0F, 0x1D, 0x1F },
+    { 0x00, 0x02, 0x10, 0x12 }, { 0x01, 0x03, 0x11, 0x13 }, { 0x08, 0x0A, 0x18, 0x1A }, { 0x09, 0x0B, 0x19, 0x1B },
+    { 0x04, 0x06, 0x14, 0x16 }, { 0x05, 0x07, 0x15, 0x17 }, { 0x0C, 0x0E, 0x1C, 0x1E }, { 0x0D, 0x0F, 0x1D, 0x1F },
 };
 
 // In 256-byte blocks
-#line 56
 int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
 {
     int s;
@@ -77,23 +64,10 @@ int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
     default:
         ccHalt();
 
-
-
-
-
-
     case PSMCT32:
         s = psmct32Tbl[((h - 1) & 31) / 8][((w - 1) & 63) / 8];
         p = ((w + 63) / 64) * ((h + 31) / 32);
         break;
-
-
-
-
-
-
-
-
 
     case PSMCT16:
         s = psmct16Tbl[((h - 1) & 63) / 8][((w - 1) & 63) / 16];
@@ -104,26 +78,10 @@ int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
         p = ((w + 63) / 64) * ((h + 63) / 64);
         break;
 
-
-
-
-
-
-
-
-
     case PSMT8:
         s = psmt8Tbl[((h - 1) & 63) / 16][((w - 1) & 127) / 16];
         p = ((w + 127) / 128) * ((h + 63) / 64);
         break;
-
-
-
-
-
-
-
-
 
     case PSMT4:
         s = psmt4Tbl[((h - 1) & 127) / 16][((w - 1) & 127) / 32];
@@ -131,15 +89,10 @@ int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
         break;
     }
 
-
-
-
     return s - 31 + p * 32;
-
 }
 
 // In quadwords
-#line 150
 unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h)
 {
     unsigned int bsize;
@@ -147,12 +100,6 @@ unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned sho
     switch (psm) {
     default:
         bsize = 32;
-
-
-
-
-
-
 
         break;
     case PSMCT16:
@@ -175,21 +122,9 @@ unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned sho
 }
 
 // Buffer width in 64-pixel units
-#line 190
 unsigned short ccGetTexTransW(unsigned char psm, unsigned short w)
 {
     switch (psm) {
-
-
-
-
-
-
-
-
-
-
-
     default:
         return (w + 63) >> 6;
 
@@ -199,7 +134,6 @@ unsigned short ccGetTexTransW(unsigned char psm, unsigned short w)
     }
 }
 
-#line 220
 ccFrameBuffer::ccFrameBuffer()
 {
     int i;
@@ -210,13 +144,11 @@ ccFrameBuffer::ccFrameBuffer()
     root.size = 0;
     root.type = 1;
 
-
     free.next = 0;
     free.back = &root;
     free.adrs = 0;
     free.size = 0x4000;
     free.type = 0;
-
 
     page.next = 0;
     page.back = 0;
@@ -229,16 +161,13 @@ ccFrameBuffer::ccFrameBuffer()
     bltGrpTbl = 0;
     bltGrpChunkRoot = 0;
 
-
     for (i = 0; i < 0x200; i++) {
         fbPage[i].adrs = -1;
         fbPage[i].count = 0;
     }
-
 }
 
 // Block address of pixel (fx, fy)
-#line 305
 signed short ccGetBuffAdrs(unsigned char type, short fx, short fy)
 {
     const signed char* btbl;
@@ -284,53 +213,30 @@ signed short ccGetBuffAdrs(unsigned char type, short fx, short fy)
         dy = 4;
         break;
 
-
     default:
         ccHalt();
         break;
     }
 
-
-
     return (fy / 32 + fx / 64 * 32) * 32 + btbl[(fy % 32) / dy * (64 / dx) + (fx % 64) / dx];
 }
 
-#line 375
 signed short ccGetPageAdrs(unsigned char type, short fx, short fy)
 {
     switch (type) {
     default:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         ccHalt();
-        break; case PSMCT32: case PSMCT24:
-    case PSMZ32: case PSMZ24: case PSMCT16:
-    case PSMCT16S: case PSMT8:
-    case PSMT4: break; }
+        break;
+    case PSMCT32:
+    case PSMCT24:
+    case PSMZ32:
+    case PSMZ24:
+    case PSMCT16:
+    case PSMCT16S:
+    case PSMT8:
+    case PSMT4:
+        break;
+    }
     return fy / 32 + fx / 64 * 32;
 }

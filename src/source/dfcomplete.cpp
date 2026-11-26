@@ -1,9 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dfcomplete.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 959 after 63
-#pragma name_counter 1066 after 157
-#line 2
 #include "source/dfcomplete.h"
 #include "source/menu.h"
 #include "source/mother.h"
@@ -12,31 +7,22 @@
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
 
-#line 27
 static void ccThDfCompDelete(void* data)
 {
     ccDfComp* deldata = (ccDfComp*)data;
-    if (deldata) { deldata->Delete(); delete deldata; }
+    if (deldata) {
+        deldata->Delete();
+        delete deldata;
+    }
 }
 
-#line 34
 void ccThDfComp(ccTscb* tscb)
 {
     int flg = 1;
 
-
-
-
-
-
-
-
     tscb->name = "DF_COMP";
 
     ccDfComp* dfcomp = new ccDfComp;
-
-
-
 
     SetDeleteFunc(tscb, ccThDfCompDelete, dfcomp);
 
@@ -45,27 +31,28 @@ void ccThDfComp(ccTscb* tscb)
         flg = dfcomp->Main();
     }
 
-
-
     ccDeleteThread(tscb);
 }
 
-#line 67
 int ccDfComp::Main()
 {
     int EndCou;
-    int cou0; int cou1;
+    int cou0;
+    int cou1;
     float xs;
-    float xo; int i;
-    cou1 = m_n2; EndCou = cou1 - 15;
-
+    float xo;
+    int i;
+    cou1 = m_n2;
+    EndCou = cou1 - 15;
 
     if ((cou0 = m_n0) > 5) {
         if (m_n0 > EndCou) {
             m_n1 = (m_n2 - m_n0) * 96 / 15;
-        } else if (m_n0 > 15) {
+        }
+        else if (m_n0 > 15) {
             m_n1 = 96;
-        } else {
+        }
+        else {
             m_n1 = (m_n0 - 5) * 96 / 10;
         }
 
@@ -82,22 +69,7 @@ int ccDfComp::Main()
         m_dfInfo->SetColor(6);
         m_dfInfo->SetAlpha(m_n1);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         if (m_n0 < 15) {
-
             m_scale += 0.06f;
 
             m_Y += 0.5f;
@@ -116,9 +88,7 @@ int ccDfComp::Main()
         m_dfInfo->Scale(m_scale);
         m_dfInfo->SetPos(260.0f + xo, 147.0f + m_Y);
         m_dfInfo->MakePacket(0, 1);
-
     }
-
 
     else if (cou0 == 0) {
         m_n0 = cou1;
@@ -127,19 +97,14 @@ int ccDfComp::Main()
         return 0;
     }
 
-
     m_n0--;
     m_dfInfo->SendPacket();
 
     return 1;
-
-
 }
 
-#line 154
 void ccDfComp::Clear()
 {
-
     m_n0 = 0;
     m_n1 = 0;
     m_n2 = 0;
@@ -152,7 +117,6 @@ void ccDfComp::Clear()
     Init();
 }
 
-#line 170
 void ccDfComp::Init()
 {
     m_n2 = 90;
@@ -176,21 +140,15 @@ void ccDfComp::Init()
         m_Sy = 0;
         m_Sx = 5;
 
-
         if (worldman->GetFieldType() == 4 && game->dungeon == 0) {
             m_Sy = 0x21;
             m_Sx = 0;
         }
         break;
     }
-
-
 }
 
-#line 205
 void ccDfComp::Delete()
 {
-
     delete m_dfInfo;
-
 }

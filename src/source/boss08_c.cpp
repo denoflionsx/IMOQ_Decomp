@@ -1,18 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08_c.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 1061 after 193
-#pragma name_counter 1152 after 257
-#pragma name_counter 1699 after 711
-#pragma name_counter 900193 after 726
-#pragma name_counter 1714 after 727
-#pragma name_counter 1880 after 865
-#pragma name_counter 1975 after 933
-#pragma name_counter 2016 after 968
-#pragma name_counter 2388 after 1257
-#pragma name_counter 900194 after 1317
-#pragma name_counter 2448 after 1321
-#line 2
 #include "libvu0.h"
 #include "stdlib.h"
 #include "string.h"
@@ -221,15 +207,12 @@ static int boss08CNormalActTbl[44] = {
     2, 90, 17, 7, 18, 45, 2, 150, 1, 2, 300, 18, 47, 7, 2, 150, 2, -3, 14, 2, 150, 1, 2, 150, 18, 45, 2, 150, 18, 46, 7, 2, 150, 2, -3, 16, 2, 150, 17, 7, 2, -3, 15, -1,
 };
 
-#line 515
 static void ccThBoss08cDelete(void* bs)
 {
-
     delete (ccBoss08_c*)bs;
 }
 
 // Runs the third form; freed by the delete callback
-#line 541
 void ccThBoss08c_Main(ccTscb* tscb)
 {
     ccBoss08_c* bs_c = new ccBoss08_c;
@@ -237,32 +220,21 @@ void ccThBoss08c_Main(ccTscb* tscb)
 
     tscb->param[1] = (spointer)bs_c;
     do {
-
-
         tscb->Breath(1);
 
         font->SetType(0);
 
-
         bs_c->Main();
-
-
     } while (!bs_c->CheckExit());
-
 }
 
 // Rings the hit eye with summoning circles and flashes it
-#line 562
 void _RefrectLaserCB(ccChar* ch)
 {
-    sceVu0FVECTOR pos, d, param; int i, type; ccBoss08Eye* eye;
+    sceVu0FVECTOR pos, d, param;
+    int i, type;
+    ccBoss08Eye* eye;
     sceVu0CopyVector(pos, ch->pos);
-
-
-
-
-
-
 
     for (i = 0; i < 3; i++) {
         ZERO_VECTOR(param);
@@ -270,19 +242,17 @@ void _RefrectLaserCB(ccChar* ch)
         d[0] = ccRandF(3.1415927f);
         d[2] = ccRandF(3.1415927f);
 
-
         type = abs(ccRand()) & 7;
-        param[0] = 0.5f; param[1] = 1.0f; param[3] = 40.0f;
+        param[0] = 0.5f;
+        param[1] = 1.0f;
+        param[3] = 40.0f;
         ccBossEffAutoSamonRingCreate(pos, d, param, type + 190);
     }
 
-
     eye = (ccBoss08Eye*)ch;
     eye->Order(23);
-
 }
 
-#line 589
 inline ccBoss08Eye* ccBoss08_c::GetEyeTbl()
 {
     return (ccBoss08Eye*)slaveCtrl[0];
@@ -293,15 +263,12 @@ inline ccBoss08KillerEye* ccBoss08_c::GetKillerEyeTbl()
     return m_killerEyeTbl;
 }
 
-#line 591
 ccBoss08_c::ccBoss08_c()
 {
     ccBoss08KillerEye* eye;
     SetBaseParam(ccGetBossParam(9), &param);
 
-
     actAnmTbl = boss08cAnmTbl;
-
 
     OffExit();
 
@@ -311,14 +278,9 @@ ccBoss08_c::ccBoss08_c()
 
     OnCheatHP();
 
-
-
-
-
     ((ccChar*)plw.pw)->GetPos(pos);
     ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
-
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
@@ -326,38 +288,28 @@ ccBoss08_c::ccBoss08_c()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-
     ccsc = ccStream::GetCCSAdrs("x81");
-
 
     anm = new ccAnm;
 
     anm->SetAnm(ccsc, actAnmTbl[0], 0);
     dmyEye = (ccDummyPosChunk*)ccsc->GetChunkAdrsF("DMY_dummy1", 0);
 
-
     anmw = new ccAnm;
     anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
 
-
     ccEntryCmnd(this);
-
 
     SetupSlave();
 
     InitCenterPos();
     InitStageEffect();
 
-
     ChangeAction(0, 0, 1);
-
-
 
     cheatHP = 0;
 
-
     SetPatternMode(0);
-
 
     m_bossEff = 0;
     ZERO_VECTOR(m_camSpeed);
@@ -368,19 +320,12 @@ ccBoss08_c::ccBoss08_c()
 
     cmn_thisPtr = this;
 
-
-
-
-
-
     InitBossCamera(450.0f, 1000.0f);
     bossCam->Xrot = atan2f(350.0f, 1000.0f);
-
 
     bossBlur->Enable();
     bossBlur->SetAbgr(0x48808080);
     bossBlur->SetScale(1.01f);
-
 
     eye = GetKillerEyeTbl();
     for (int i = 0; i < 3; i++) {
@@ -389,7 +334,6 @@ ccBoss08_c::ccBoss08_c()
     }
 }
 
-#line 686
 ccBoss08_c::~ccBoss08_c()
 {
     ccBoss08Eye* eyeTbl = GetEyeTbl();
@@ -401,10 +345,10 @@ ccBoss08_c::~ccBoss08_c()
 
 int ccBoss08_c::TeraLaserDamageCB(float* p)
 {
-    ccBossSkillDamage(cmn_thisPtr, p, 56); return 1;
+    ccBossSkillDamage(cmn_thisPtr, p, 56);
+    return 1;
 }
 
-#line 820
 void ccBoss08_c::Affect()
 {
     ccBoss::Affect();
@@ -413,7 +357,6 @@ void ccBoss08_c::Affect()
     case 1:
     case 3:
         if (!CheckExit() && HP <= 0) {
-
             ccMenu->RequestStreamMenu(0x56, 0);
             ccDeleteCmnd(this);
             OffDraw();
@@ -421,13 +364,12 @@ void ccBoss08_c::Affect()
         }
         break;
     }
-
 }
 
-#line 184
 inline void ccBoss08_c::OnExit()
 {
-    ccBoss08KillerEye* eye; int i;
+    ccBoss08KillerEye* eye;
+    int i;
     eye = m_killerEyeTbl;
     for (i = 0; i < 3; i++) {
         eye->OnExit();
@@ -438,24 +380,9 @@ inline void ccBoss08_c::OnExit()
     exit = 1;
 }
 
-#line 840
 void ccBoss08_c::Main()
 {
-
-
-
-
-
-
-
-
-
-
-
     ccBoss::Main();
-
-
-
 }
 
 void ccBoss08_c::PreDrawAnm()
@@ -463,13 +390,11 @@ void ccBoss08_c::PreDrawAnm()
     ccBoss::PreDrawAnm();
     sceVu0FVECTOR p;
 
-
     sceVu0ApplyMatrix(p, anm->lwMatrix, dmyEye->pos);
     ccTransPosW2P(p, p);
     sceVu0SubVector(m_eyeCenterOffset, p, posP);
 }
 
-#line 870
 void ccBoss08_c::Think()
 {
     switch (actNum) {
@@ -483,7 +408,6 @@ void ccBoss08_c::Think()
         break;
     case 14:
         break;
-
 
     case 3:
         OnThinkLaser();
@@ -513,17 +437,8 @@ void ccBoss08_c::Think()
         OnThinkWander();
         break;
     }
-
-
-
-
-
-
-
-
 }
 
-#line 935
 void ccBoss08_c::SetPatternMode(int m)
 {
     int* tbl;
@@ -534,45 +449,39 @@ void ccBoss08_c::SetPatternMode(int m)
         break;
     }
 
-
-
-
-
-
-
     SetPatternTbl(tbl);
     m_patMode = m;
     patIndex = ExecPatternIndex(tbl, 0);
-
 }
 
-#line 957
 int ccBoss08_c::ExecPatternIndex(int* _patTbl, int _index)
-{ int index; int pattern; int af; short an; int slave; ccBoss08KillerEye* eye; int i; an = 0; // UNUSED: for DWARF
+{
+    int index;
+    int pattern;
+    int af;
+    short an;
+    int slave;
+    ccBoss08KillerEye* eye;
+    int i;
     index = _index;
 retry:
-
-
-
 
     pattern = _patTbl[index++];
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
 
-
     if (pattern == -1) {
         pattern = _patTbl[0];
         index = 1;
     }
 
-
     patNum = pattern;
-
 
     OffPauseSlave();
     // Otherwise unused
-    af = 1; switch (pattern) {
+    af = 1;
+    switch (pattern) {
     case 18:
 
         slave = _patTbl[index++];
@@ -598,16 +507,12 @@ retry:
     case 17:
         // No summon while a killer eye is alive
 
-
-
         eye = GetKillerEyeTbl();
         for (i = 0; i < 3; i++) {
             if (!eye[i].CheckExit()) {
                 goto retry;
             }
         }
-
-
 
         ChangeAction(20, 3, 1);
         break;
@@ -624,10 +529,10 @@ retry:
     return index;
 }
 
-#line 1034
 void ccBoss08_c::OnMagicCamera(float* vp, float* d, float* offset, int id)
 {
-    sceVu0FMATRIX mat; sceVu0FVECTOR cp;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR cp;
     sceVu0FVECTOR op;
     sceVu0FVECTOR vpP;
     sceVu0FVECTOR cpP;
@@ -646,29 +551,21 @@ void ccBoss08_c::OnMagicCamera(float* vp, float* d, float* offset, int id)
         changeCamera(3);
         cameraSetPos(cp, 3);
         cameraSetView(vp, 3);
-    } else if (bossCam && id == 2) {
+    }
+    else if (bossCam && id == 2) {
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
     }
-
-
-
-
-
-
 }
 
-#line 1081
 void ccBoss08_c::OnPauseSlave()
 {
     m_pauseSlaveFlag = 1;
 }
 
-#line 1098
 void ccBoss08_c::OffPauseSlave()
 {
     m_pauseSlaveFlag = 0;
-
 }
 
 int ccBoss08_c::IsValidArea(float* p)
@@ -684,99 +581,54 @@ int ccBoss08_c::IsValidArea(float* p)
         return 0;
     }
     return 1;
-
 }
 
-#line 1120
 void ccBoss08_c::OnThinkNeutral()
-{ ccBoss08KillerEye* eye; int i;
+{
+    ccBoss08KillerEye* eye;
+    int i;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
 
     ccSetDirc(&dirc[2], targetDirc, 0x100);
-
-
-
-
 
     if (m_stopTime > 0) {
         if (m_stopCounter++ <= m_stopTime) {
             return;
         }
         m_stopTime = 0;
-    } else if (m_stopTime == -1) {
+    }
+    else if (m_stopTime == -1) {
         return;
-    } else if (m_stopTime == -2) {
-
+    }
+    else if (m_stopTime == -2) {
         if (skillID) {
             return;
         }
         m_stopTime = 0;
-
-    } else if (m_stopTime == -3) { // Wait while a living killer eye is acting
+    }
+    else if (m_stopTime == -3) { // Wait while a living killer eye is acting
         eye = GetKillerEyeTbl();
         for (i = 0; i < 3; i++) {
-            if (!eye->CheckExit() && eye->CheckActNum())
+            if (!eye->CheckExit() && eye->CheckActNum()) {
                 return;
+            }
             eye++;
         }
     }
 
-
     targetChar = SelectTarget(0, 999999.0f);
-    if (!ccCheckTarget(targetChar)) return;
-
+    if (!ccCheckTarget(targetChar)) {
+        return;
+    }
 
     CalcTargetInfo();
 
-
-
-
     ChangeNextPattern();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     ccSetDirc(&dirc[2], targetDirc, 0x100);
 }
 
-#line 1208
 void ccBoss08_c::OnThinkDmg()
 {
     ChangeAction(0, 1, 0);
@@ -813,9 +665,9 @@ inline void EntryEyeTargets(ccBoss08_c* b)
 }
 
 // Data drain via the menu; eyes untargetable meanwhile
-#line 1213
 void ccBoss08_c::OnThinkDataDrain()
-{ int pn;
+{
+    int pn;
     switch (actProccess) {
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
@@ -826,8 +678,8 @@ void ccBoss08_c::OnThinkDataDrain()
         CalcTargetInfo();
 
         LockPlayer(0);
-        EraseEyeTargets(this); EraseCmndTarget();
-
+        EraseEyeTargets(this);
+        EraseCmndTarget();
 
         OnPauseSlave();
 
@@ -840,14 +692,14 @@ void ccBoss08_c::OnThinkDataDrain()
     case 1:
 
         if (ccMenu->CheckMenuType() == -1) {
-
             OffPauseSlave();
 
             if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
                 targetChar->EntryAffect(this, 13, 0, 0, 0);
             }
             UnlockPlayer();
-            EntryEyeTargets(this); EntryCmndTarget();
+            EntryEyeTargets(this);
+            EntryCmndTarget();
 
             ChangeNextPattern();
         }
@@ -855,10 +707,10 @@ void ccBoss08_c::OnThinkDataDrain()
     }
 }
 
-#line 1253
 // Summons the killer eyes while the camera circles
 void ccBoss08_c::OnThinkEntryEye()
-{ int count;
+{
+    int count;
     count = actCount++;
 
     switch (actProccess) {
@@ -868,29 +720,25 @@ void ccBoss08_c::OnThinkEntryEye()
         float d;
         sceVu0FVECTOR ep;
 
-
-
-
         LockPlayer(1);
-        EraseEyeTargets(this); EraseCmndTarget();
+        EraseEyeTargets(this);
+        EraseCmndTarget();
 
         dirc[2] = centerDirc;
 
-
-
-
-
         d = dirc[2] - 0.7853982f;
-        if (d < -3.1415927f) d += 6.2831855f;
-        else if (d > 3.1415927f) d -= 6.2831855f;
+        if (d < -3.1415927f) {
+            d += 6.2831855f;
+        }
+        else if (d > 3.1415927f) {
+            d -= 6.2831855f;
+        }
 
         sceVu0ApplyMatrix(vp, anm->lwMatrix, dmyEye->pos);
         GetOffsetPos(cp, vp, d, 1500.0f, -100.0f);
 
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
-
-
 
         sceVu0ApplyMatrix(ep, anm->lwMatrix, dmyEye->pos);
         ccBossEffGenerateEyeCreate(ep);
@@ -901,55 +749,56 @@ void ccBoss08_c::OnThinkEntryEye()
 
         break;
     }
-    case 1: { sceVu0FVECTOR cp; sceVu0FVECTOR vp; float d; sceVu0FVECTOR v;
+    case 1: {
+        sceVu0FVECTOR cp;
+        sceVu0FVECTOR vp;
+        float d;
+        sceVu0FVECTOR v;
         if (count >= 90) {
-
             if (count == 90) {
-
-
-
-
                 d = dirc[2] - 0.5235988f;
-                if (d < -3.1415927f) d += 6.2831855f;
+                if (d < -3.1415927f) {
+                    d += 6.2831855f;
+                }
 
-
-                sceVu0CopyVector(vp, pos); vp[2] = 200.0f;
+                sceVu0CopyVector(vp, pos);
+                vp[2] = 200.0f;
                 GetOffsetPos(cp, pos, d, 2000.0f, 50.0f);
                 bossCam->SetFreeCamPosView(cp, vp);
-
-            } else if (count == 220) {
+            }
+            else if (count == 220) {
                 actProccess++;
                 actCount = 0;
                 break;
             }
 
-
-
             sceVu0CopyVector(cp, bossCam->CamPos);
             ZERO_VECTOR(v);
             GetOffsetPos(v, v, dirc[2], 6.6666665f, 0.0f);
             sceVu0AddVector(cp, cp, v);
-            if (bossCam->ResetFlg == 5) sceVu0CopyVector(bossCam->CamPos, cp);
+            if (bossCam->ResetFlg == 5) {
+                sceVu0CopyVector(bossCam->CamPos, cp);
+            }
         }
         break;
     }
     case 2:
         UnlockPlayer();
-        EntryEyeTargets(this); EntryCmndTarget();
+        EntryEyeTargets(this);
+        EntryCmndTarget();
 
         bossCam->SetMode(6, 0.0f, 0, 0);
 
         ChangeNextPattern();
         break;
     }
-
 }
 
-#line 1342
 void ccBoss08_c::OnThinkWave()
 {
-    sceVu0FVECTOR v; int aws; switch (actProccess) {
-
+    sceVu0FVECTOR v;
+    int aws;
+    switch (actProccess) {
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
@@ -967,7 +816,6 @@ void ccBoss08_c::OnThinkWave()
     case 1:
         if (anm->frameNow >= 70) {
             if (anm->frameNow == 70) {
-
                 scFadeDef->EntryFlash(15, 0x80E0FFFF);
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             }
@@ -976,8 +824,8 @@ void ccBoss08_c::OnThinkWave()
                 ccBossSkillDamage(this, pos, 59);
             }
 
-
-            v[0] = v[1] = v[2] = 50.0f; v[3] = 1.0f;
+            v[0] = v[1] = v[2] = 50.0f;
+            v[3] = 1.0f;
             bossCam->QuakeCam(v);
 
             aws = anmw->AnimateForward();
@@ -993,7 +841,6 @@ void ccBoss08_c::OnThinkWave()
     }
 }
 
-#line 1405
 // Fades out, then sweeps the laser while the eyes rain fire
 static inline void SetKillerTransparency(ccBoss08_c* b, float t)
 {
@@ -1006,27 +853,13 @@ static inline void SetKillerTransparency(ccBoss08_c* b, float t)
     }
 }
 
-#line 1389
 void ccBoss08_c::OnThinkTeraLaser()
 {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     switch (actProccess) {
     case 0: {
-        sceVu0FVECTOR p; sceVu0FVECTOR d; sceVu0FVECTOR offset;
+        sceVu0FVECTOR p;
+        sceVu0FVECTOR d;
+        sceVu0FVECTOR offset;
 
         targetChar = SelectTarget(0, 999999.0f);
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
@@ -1035,33 +868,25 @@ void ccBoss08_c::OnThinkTeraLaser()
         }
         CalcTargetInfo();
 
-
-
         sceVu0CopyVector(p, pos);
         sceVu0CopyVector(d, dirc);
         ZERO_VECTOR(offset);
         offset[0] = 3000.0f;
         offset[2] = 200.0f;
 
-
         OnMagicCamera(p, d, offset, 2);
         p[2] += 200.0f;
 
         LockPlayer(1);
-        EraseEyeTargets(this); EraseCmndTarget();
+        EraseEyeTargets(this);
+        EraseCmndTarget();
         OffBodyHit();
-
 
         OnPauseSlave();
 
-
         sceVu0CopyVector(m_oldPos, pos);
 
-
-
-
         actProccess++;
-
 
         break;
     }
@@ -1069,7 +894,6 @@ void ccBoss08_c::OnThinkTeraLaser()
         float t;
         ccBoss08Eye* eye;
         int i;
-
 
         t = GetTransparency();
         t -= 0.033333335f;
@@ -1081,19 +905,24 @@ void ccBoss08_c::OnThinkTeraLaser()
                 eye++;
             }
             {
-                ccBoss08KillerEye* killer; int i;
+                ccBoss08KillerEye* killer;
+                int i;
                 killer = GetKillerEyeTbl();
                 for (i = 0; i < 3; i++) {
                     ccDeleteCmnd(&killer[i]);
                     killer[i].OnExit();
                 }
             }
-            SetKillerTransparency(this, t); transparency = t; setTransparency = t;
+            SetKillerTransparency(this, t);
+            transparency = t;
+            setTransparency = t;
             actProccess++;
             break;
         }
 
-        SetKillerTransparency(this, t); transparency = t; setTransparency = t;
+        SetKillerTransparency(this, t);
+        transparency = t;
+        setTransparency = t;
         {
             int i;
             eye = GetEyeTbl();
@@ -1110,15 +939,11 @@ void ccBoss08_c::OnThinkTeraLaser()
         break;
     }
     case 2: {
-        sceVu0FVECTOR p; sceVu0FVECTOR d; sceVu0FVECTOR offset;
-
-
-
-
+        sceVu0FVECTOR p;
+        sceVu0FVECTOR d;
+        sceVu0FVECTOR offset;
 
         CalcTeraLaserPos();
-
-
 
         sceVu0CopyVector(p, targetPos);
         sceVu0CopyVector(d, dirc);
@@ -1158,18 +983,19 @@ void ccBoss08_c::OnThinkTeraLaser()
         break;
     }
     case 4: {
-        sceVu0FVECTOR cp; sceVu0FVECTOR cpP; sceVu0FVECTOR vp;
-        sceVu0FVECTOR offset; sceVu0FMATRIX m; sceVu0FVECTOR targetPosP;
+        sceVu0FVECTOR cp;
+        sceVu0FVECTOR cpP;
+        sceVu0FVECTOR vp;
+        sceVu0FVECTOR offset;
+        sceVu0FMATRIX m;
+        sceVu0FVECTOR targetPosP;
 
         actDirc[2] += 0.044879895f;
-        if (actDirc[2] > 3.1415927f) actDirc[2] -= 6.2831855f;
-
-
-
-
+        if (actDirc[2] > 3.1415927f) {
+            actDirc[2] -= 6.2831855f;
+        }
 
         ccTransPosW2P(targetPosP, targetPos);
-
 
         ZERO_VECTOR(offset);
         offset[0] = 1000.0f;
@@ -1179,25 +1005,16 @@ void ccBoss08_c::OnThinkTeraLaser()
         sceVu0ApplyMatrix(offset, m, offset);
         sceVu0AddVector(cpP, targetPosP, offset);
         ccTransPosP2W(cp, cpP);
-        if (bossCam->ResetFlg == 5) sceVu0CopyVector(bossCam->CamPos, cp);
-
-
+        if (bossCam->ResetFlg == 5) {
+            sceVu0CopyVector(bossCam->CamPos, cp);
+        }
 
         sceVu0CopyVector(vp, targetPos);
         vp[2] += 100.0f;
 
-
-
-
-
-
-
-
-
-
-        if (bossCam->ResetFlg == 5) sceVu0CopyVector(bossCam->CamView, vp);
-
-
+        if (bossCam->ResetFlg == 5) {
+            sceVu0CopyVector(bossCam->CamView, vp);
+        }
 
         if (actCount++ == 90) {
             sceVu0FVECTOR cp;
@@ -1206,13 +1023,9 @@ void ccBoss08_c::OnThinkTeraLaser()
             sceVu0CopyVector(cp, targetPos);
             cp[2] += 3000.0f;
 
-
             sceVu0CopyVector(vp, targetPos);
 
-
-
             bossCam->SetFreeCamPosView(cp, vp);
-
 
             cameraGetRot(rot, camID);
             rot[2] = 0.0f;
@@ -1225,20 +1038,22 @@ void ccBoss08_c::OnThinkTeraLaser()
         break;
     }
     case 5: {
-        sceVu0FVECTOR posTbl[16]; ccBoss08Eye* eye; int i; int count;
-        count = actCount++; if (count == 30) {
-
+        sceVu0FVECTOR posTbl[16];
+        ccBoss08Eye* eye;
+        int i;
+        int count;
+        count = actCount++;
+        if (count == 30) {
             eye = GetEyeTbl();
 
-            for (i = 0; i < 16; i++)
+            for (i = 0; i < 16; i++) {
                 sceVu0CopyVector(posTbl[i], eye[i].pos);
+            }
 
             m_bossEff = ccBossEffLaserRainCreate2(targetPos, 500.0f, posTbl, 16);
 
-
             bossBlur->Enable();
             bossBlur->SetScale(1.05f);
-
 
             ZERO_VECTOR(m_camSpeed);
             m_camSpeed[2] = 500.0f;
@@ -1249,23 +1064,24 @@ void ccBoss08_c::OnThinkTeraLaser()
         break;
     }
     case 6: {
-        sceVu0FVECTOR cp; sceVu0FVECTOR cpP; sceVu0FVECTOR vpP;
-        sceVu0FVECTOR offset; sceVu0FMATRIX mat;
+        sceVu0FVECTOR cp;
+        sceVu0FVECTOR cpP;
+        sceVu0FVECTOR vpP;
+        sceVu0FVECTOR offset;
+        sceVu0FMATRIX mat;
 
         if (actCount++ >= 15) {
-
-
             sceVu0CopyVector(cp, bossCam->CamPos);
             sceVu0AddVector(cp, cp, m_camSpeed);
-            if (bossCam->ResetFlg == 5) sceVu0CopyVector(bossCam->CamPos, cp);
+            if (bossCam->ResetFlg == 5) {
+                sceVu0CopyVector(bossCam->CamPos, cp);
+            }
 
             m_camSpeed[2] -= 10.0f;
             if (m_camSpeed[2] < 50.0f) {
                 m_camSpeed[2] = 0.0f;
 
                 bossBlur->Disable();
-
-
 
                 sceVu0CopyVector(cpP, bossCam->CamPos);
                 sceVu0CopyVector(vpP, bossCam->CamView);
@@ -1275,32 +1091,6 @@ void ccBoss08_c::OnThinkTeraLaser()
                 ZERO_VECTOR(dirc);
                 dirc[1] = atan2f(cpP[2] - vpP[2], ccGetDist(cpP, vpP));
                 dirc[2] = ccGetDirc(cpP, vpP);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
                 cameraGetPos(pos, camID);
                 ccTransPosW2P(posP, pos);
@@ -1314,10 +1104,7 @@ void ccBoss08_c::OnThinkTeraLaser()
                 sceVu0SubVector(posP, posP, offset);
                 ccTransPosP2W(pos, posP);
 
-
                 sceVu0CopyVector(actPos, m_eyeCenterOffset);
-
-
 
                 actCount = 0;
                 actProccess++;
@@ -1332,15 +1119,16 @@ void ccBoss08_c::OnThinkTeraLaser()
         t = GetTransparency();
 
         t += 0.033333335f;
-        if (!(t < 1.0f)) { sceVu0FVECTOR cp; sceVu0FVECTOR cpP; sceVu0FVECTOR ep; sceVu0FVECTOR epP; sceVu0FVECTOR vp; sceVu0FVECTOR vpP;
+        if (!(t < 1.0f)) {
+            sceVu0FVECTOR cp;
+            sceVu0FVECTOR cpP;
+            sceVu0FVECTOR ep;
+            sceVu0FVECTOR epP;
+            sceVu0FVECTOR vp;
+            sceVu0FVECTOR vpP;
             t = 1.0f;
             actCount = 0;
             actProccess++;
-
-
-
-
-
 
             cameraGetPos(pos, camID);
             ccTransPosW2P(posP, pos);
@@ -1349,16 +1137,13 @@ void ccBoss08_c::OnThinkTeraLaser()
 
             ZERO_VECTOR(dirc);
 
-
             sceVu0AddVector(epP, posP, actPos);
             ccTransPosP2W(ep, epP);
-
 
             sceVu0CopyVector(vpP, epP);
             vpP[1] += -1097.0f;
             vpP[2] += 313.0f;
             ccTransPosP2W(vp, vpP);
-
 
             sceVu0CopyVector(cpP, epP);
             cpP[1] += -1707.0f;
@@ -1368,30 +1153,27 @@ void ccBoss08_c::OnThinkTeraLaser()
             bossCam->SetFreeCamPosView(cp, vp);
         }
 
-
-        SetKillerTransparency(this, t); transparency = t; setTransparency = t;
+        SetKillerTransparency(this, t);
+        transparency = t;
+        setTransparency = t;
 
         break;
     }
     case 8: {
-        int count; sceVu0FVECTOR p; sceVu0FVECTOR s; ccBoss08Eye* eye; int i;
+        int count;
+        sceVu0FVECTOR p;
+        sceVu0FVECTOR s;
+        ccBoss08Eye* eye;
+        int i;
         count = actCount++;
-
 
         ZERO_VECTOR(dirc);
 
         if (count == 0) {
-
             m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
         }
         else if (count == 15) {
-
-
             m_bossEff->m_bEnabled = 0;
-
-
-
-
 
             sceVu0ApplyMatrix(p, anm->lwMatrix, dmyEye->pos);
             ccTransPosW2P(p, p);
@@ -1399,11 +1181,11 @@ void ccBoss08_c::OnThinkTeraLaser()
             ccTransPosP2W(p, p);
 
             ZERO_VECTOR(s);
-            s[1] = 5.0f; s[0] = 5.0f;
+            s[1] = 5.0f;
+            s[0] = 5.0f;
             s[2] = 1.5f;
 
             m_bossEff = ccBossEffTeraLaserCreate(p, dirc, s, targetPos, TeraLaserDamageCB);
-
 
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
@@ -1418,9 +1200,9 @@ void ccBoss08_c::OnThinkTeraLaser()
     }
     case 9:
 
-
         if (m_bossEff && !m_bossEff->m_bEnabled) {
-            ccBoss08Eye* eye; int i;
+            ccBoss08Eye* eye;
+            int i;
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 eye[i].OnDraw();
@@ -1430,13 +1212,15 @@ void ccBoss08_c::OnThinkTeraLaser()
             sceVu0CopyVector(pos, m_oldPos);
             OnBodyHit();
             ZERO_VECTOR(dirc);
-            if (bossCam) bossCam->SetMode(6, 0.0f, 0, 0);
+            if (bossCam) {
+                bossCam->SetMode(6, 0.0f, 0, 0);
+            }
             m_bossEff = 0;
             EndStageEffect(m_stageEff, 0x64000000, 15);
 
             UnlockPlayer();
-            EntryEyeTargets(this); EntryCmndTarget();
-
+            EntryEyeTargets(this);
+            EntryCmndTarget();
 
             OffPauseSlave();
 
@@ -1444,16 +1228,12 @@ void ccBoss08_c::OnThinkTeraLaser()
         }
         break;
     }
-
-
-
-
 }
 
-#line 1832
 void ccBoss08_c::OnThinkSlaveAttack()
 {
-    ccBoss08KillerEye* eye; int bFind;
+    ccBoss08KillerEye* eye;
+    int bFind;
     int slaveType;
     bFind = 0;
     slaveType = GetAttackSlave();
@@ -1464,14 +1244,12 @@ void ccBoss08_c::OnThinkSlaveAttack()
         OnPauseSlave();
 
         if (GetSlaveAttackMode() == 1) {
-
-
             if (checkPartyAnnihilation() || compulsionGameOver) {
                 ExecPattern(2, -1, 0, 0);
             }
-            else
-
+            else {
                 actProccess++;
+            }
         }
         break;
     case 1:
@@ -1497,14 +1275,13 @@ void ccBoss08_c::OnThinkSlaveAttack()
 
         if (bFind) {
             actProccess++;
-        } else {
+        }
+        else {
             OffPauseSlave();
             ChangeNextPattern();
-        } break;
+        }
+        break;
     case 2:
-
-
-
 
         if (GetSlaveAttackMode() == 1) {
             OffPauseSlave();
@@ -1512,10 +1289,8 @@ void ccBoss08_c::OnThinkSlaveAttack()
         }
         break;
     }
-
 }
 
-#line 1896
 void ccBoss08_c::OnThinkWander()
 {
     int count = actCount++;
@@ -1523,11 +1298,12 @@ void ccBoss08_c::OnThinkWander()
     if (count >= 150) {
         moveSpd = 0.0f;
         ChangeNextPattern();
-
-    } else {
+    }
+    else {
         if (!IsValidArea(pos)) {
             moveDirc = centerDirc;
-        } else if (count % 80 == 0) {
+        }
+        else if (count % 80 == 0) {
             moveDirc = ccRandF(3.1415927f);
         }
         moveSpd = 30.0f;
@@ -1537,9 +1313,9 @@ void ccBoss08_c::OnThinkWander()
 }
 
 // Fades the eyes out, charges, fires reflecting lasers
-#line 1916
 void ccBoss08_c::OnThinkLaser()
-{ int count;
+{
+    int count;
     count = actCount++;
 
     switch (actProccess) {
@@ -1549,15 +1325,14 @@ void ccBoss08_c::OnThinkLaser()
             return;
         }
 
-
         targetChar = SelectTarget(0, 999999.0f);
         CalcTargetInfo();
 
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
         LockPlayer(0);
 
-        EraseEyeTargets(this); EraseCmndTarget();
-
+        EraseEyeTargets(this);
+        EraseCmndTarget();
 
         OnPauseSlave();
 
@@ -1567,24 +1342,25 @@ void ccBoss08_c::OnThinkLaser()
         break;
     case 1:
 
-
         if (count <= 60) {
-            float t; ccBoss08Eye* eye;
+            float t;
+            ccBoss08Eye* eye;
             int i;
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 t = eye[i].GetTransparency();
                 t -= 0.016666668f;
-                if (t < 0.0f) t = 0.0f;
-                eye[i].transparency = t; eye[i].setTransparency = t;
+                if (t < 0.0f) {
+                    t = 0.0f;
+                }
+                eye[i].transparency = t;
+                eye[i].setTransparency = t;
             }
 
             if (count == 60) {
-                sceVu0FVECTOR cp; sceVu0FVECTOR vp;
+                sceVu0FVECTOR cp;
+                sceVu0FVECTOR vp;
                 SetupRefrectLaserPos();
-
-
-
 
                 sceVu0ApplyMatrix(vp, anm->lwMatrix, dmyEye->pos);
                 GetOffsetPos(cp, targetPos, targetDirc, 3000.0f, 1500.0f);
@@ -1592,7 +1368,6 @@ void ccBoss08_c::OnThinkLaser()
                 bossCam->SetFreeCamPosView(cp, vp);
 
                 dirc[2] = targetDirc;
-
 
                 actProccess++;
                 actCount = 0;
@@ -1602,16 +1377,19 @@ void ccBoss08_c::OnThinkLaser()
         break;
     case 2:
 
-
         if (count <= 60) {
-            float t; ccBoss08Eye* eye;
+            float t;
+            ccBoss08Eye* eye;
             int i;
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 t = eye[i].GetTransparency();
                 t += 0.016666668f;
-                if (t > 1.0f) t = 1.0f;
-                eye[i].transparency = t; eye[i].setTransparency = t;
+                if (t > 1.0f) {
+                    t = 1.0f;
+                }
+                eye[i].transparency = t;
+                eye[i].setTransparency = t;
             }
 
             if (count == 60) {
@@ -1625,9 +1403,7 @@ void ccBoss08_c::OnThinkLaser()
         sceVu0FVECTOR genPos;
         ccParticleForceFieldParam* ff;
 
-
         sceVu0ApplyMatrix(genPos, anm->lwMatrix, dmyEye->pos);
-
 
         ff = g_energyChargeForceField;
         m_genEnergy = new ccParticleGenerator(&g_energyChargeGenerator[2], &ff[2], &ff[5], 0, 0);
@@ -1641,33 +1417,31 @@ void ccBoss08_c::OnThinkLaser()
         break;
     }
 #pragma stale_hascall(0, 0, 0, 0, 1, 0, 1)
-    case 4: if (count == 60) {
+    case 4:
+        if (count == 60) {
             m_genEnergy->ParticleKill();
             scFadeDef->EntryFlash(10, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             OffDraw();
-
-
-
-
-
 
             actProccess++;
         }
         break;
     case 5: {
-        ccBossBlur* blur; int tpNum; ccChar* tpCharTbl[16]; sceVu0FVECTOR sp; sceVu0FVECTOR ep; sceVu0FVECTOR eyeCenter;
-        int id; ccChar* ch; ccIBossEff** effTbl; int aliveNum; int laserNum;
-        blur = &_g_bossEffManager->m_blur; // UNUSED: for DWARF
+        ccBossBlur* blur;
+        int tpNum;
+        ccChar* tpCharTbl[16];
+        sceVu0FVECTOR sp;
+        sceVu0FVECTOR ep;
+        sceVu0FVECTOR eyeCenter;
+        int id;
+        ccChar* ch;
+        ccIBossEff** effTbl;
+        int aliveNum;
+        int laserNum;
 
         tpNum = 0;
 
-
-
-
-
         sceVu0ApplyMatrix(eyeCenter, anm->lwMatrix, dmyEye->pos);
-
-
 
         effTbl = m_effLaser;
         aliveNum = 0;
@@ -1675,28 +1449,26 @@ void ccBoss08_c::OnThinkLaser()
             int i;
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
-                if (ch && !ch->condition.dead)
+                if (ch && !ch->condition.dead) {
                     aliveNum++;
+                }
             }
         }
-
-
-
 
         laserNum = 16 / aliveNum;
 
         memset(effTbl, 0, sizeof(m_effLaser));
 
         sceVu0CopyVector(sp, eyeCenter);
-        int i; int k; for (i = 0; i < 3; i++) {
+        int i;
+        int k;
+        for (i = 0; i < 3; i++) {
             ch = ccPartyManager.GetMemberChar(i);
             if (ch && !ch->condition.dead) {
                 for (k = 0; k < laserNum; k++) {
-
                     CalcLaserTurningPoints(tpCharTbl, &tpNum);
 
                     sceVu0CopyVector(ep, ch->pos);
-
 
                     id = ccBossEffRefrectionLaserCreate(sp, ep, tpCharTbl, tpNum, _RefrectLaserCB);
                     *effTbl = ccGetBossEffAdrs(id);
@@ -1705,51 +1477,28 @@ void ccBoss08_c::OnThinkLaser()
             }
         }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         actProccess++;
-
-
-
-
-
-
-
-
-
 
         break;
     }
     case 6: {
-        int allEnd; ccIBossEff** tbl; int i;
+        int allEnd;
+        ccIBossEff** tbl;
+        int i;
         allEnd = 1;
         tbl = m_effLaser;
         for (i = 0; i < 16; i++) {
             if (*tbl && (*tbl)->m_bEnabled) {
                 allEnd = 0;
-            } else {
+            }
+            else {
                 *tbl = 0;
             }
             tbl++;
         }
 
         if (allEnd) {
-
-
             ccBossSkillDamage(this, targetPos, 58);
-
 
             ResetRefrectLaserPos();
 
@@ -1758,11 +1507,8 @@ void ccBoss08_c::OnThinkLaser()
             UnlockPlayer();
             bossCam->SetMode(6, 0.0f, 0, 0);
 
-            EntryEyeTargets(this); EntryCmndTarget();
-
-
-
-
+            EntryEyeTargets(this);
+            EntryCmndTarget();
 
             OffPauseSlave();
 
@@ -1771,12 +1517,13 @@ void ccBoss08_c::OnThinkLaser()
         break;
     }
     }
-
 }
 
-#line 2156
 void ccBoss08_c::ChangeAction(short n, short forbid, int af)
-{ int chg; ccBoss08Eye* eye; int i;
+{
+    int chg;
+    ccBoss08Eye* eye;
+    int i;
     chg = 0;
 
     switch (forbid) {
@@ -1818,18 +1565,10 @@ void ccBoss08_c::ChangeAction(short n, short forbid, int af)
     }
 }
 
-#line 2199
 void ccBoss08_c::Slave()
 {
     ccBoss08Eye* tbl = GetEyeTbl();
     int m = 16;
-
-
-
-
-
-
-
 
     while (m--) {
         tbl->targetDirc = targetDirc;
@@ -1845,11 +1584,9 @@ void ccBoss08_c::Slave()
         eye->Main();
         eye++;
     }
-
 }
 
 // Sixteen eyes at random points on a shell around the boss
-#line 2228
 void ccBoss08_c::SetupSlave()
 {
     ccBoss08Eye* eye;
@@ -1861,17 +1598,14 @@ void ccBoss08_c::SetupSlave()
 
     ccTransPosW2P(posP, pos);
 
-
     eye = new ccBoss08Eye[16];
     slaveCtrl[0] = eye;
     slaveNum[0] = 16;
-
 
     for (i = 0; i < 16; i++) {
         eye->SetMaster(this, i);
         eye->OffExit();
         eye->Order(0);
-
 
         sceVu0UnitMatrix(mat);
         ZERO_VECTOR(offset);
@@ -1879,8 +1613,12 @@ void ccBoss08_c::SetupSlave()
         offset[0] = fabs(len) + 2000.0;
 
         dircY = ccRandF(3.1415927f);
-        if (dircY < 0.5235988f) dircY = 0.5235988f;
-        else if (dircY > 2.617994f) dircY = 2.617994f;
+        if (dircY < 0.5235988f) {
+            dircY = 0.5235988f;
+        }
+        else if (dircY > 2.617994f) {
+            dircY = 2.617994f;
+        }
 
         sceVu0RotMatrixY(mat, mat, -dircY);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -1891,51 +1629,26 @@ void ccBoss08_c::SetupSlave()
 
         eye++;
     }
-
 }
 
-#line 2272
 void ccBoss08_c::EntryKiller(int n)
-{ ccBoss08KillerEye* eye; int alivedNum; int i; alivedNum = 0; // UNUSED: for DWARF
+{
+    ccBoss08KillerEye* eye;
+    int alivedNum;
+    int i;
     eye = m_killerEyeTbl;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
     for (i = 0; i < 3; i++) {
-        if (eye->CheckExit()) { eye->Generate(); }
+        if (eye->CheckExit()) {
+            eye->Generate();
+        }
         eye++;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
-#line 2287
 static char* boss08EyeAnmTbl[15] = { "ANM_ex8nut6", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 // Rings of 3, 5 and 8 eyes around the target
-#line 2372
 void ccBoss08_c::CalcTeraLaserPos()
 {
     sceVu0FVECTOR tpos;
@@ -1944,12 +1657,6 @@ void ccBoss08_c::CalcTeraLaserPos()
     sceVu0FVECTOR offset;
     sceVu0FMATRIX mat;
 
-
-
-
-
-
-
     ccBoss08Eye* eye = GetEyeTbl();
     float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
     float HD[4] = { 1000.0f, 750.0f, 500.0f, 250.0f };
@@ -1957,7 +1664,6 @@ void ccBoss08_c::CalcTeraLaserPos()
     int i;
     sceVu0CopyVector(tpos, targetPos);
     ccTransPosW2P(tposP, tpos);
-
 
     rot = 0.0f;
     for (int i = 0; i < 3; i++) {
@@ -1973,9 +1679,10 @@ void ccBoss08_c::CalcTeraLaserPos()
         sceVu0CopyVector(eye[i].pos, p);
 
         rot += 2.0943952f;
-        if (rot > 3.1415927f) rot -= 6.2831855f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
     }
-
 
     rot = 0.0f;
     for (int i = 3; i < 8; i++) {
@@ -1991,9 +1698,10 @@ void ccBoss08_c::CalcTeraLaserPos()
         sceVu0CopyVector(eye[i].pos, p);
 
         rot += 1.2566371f;
-        if (rot > 3.1415927f) rot -= 6.2831855f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
     }
-
 
     sceVu0CopyVector(p, tpos);
     rot = 0.0f;
@@ -2010,11 +1718,12 @@ void ccBoss08_c::CalcTeraLaserPos()
         sceVu0CopyVector(eye[i].pos, p);
 
         rot += 0.7853982f;
-        if (rot > 3.1415927f) rot -= 6.2831855f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
     }
 }
 
-#line 2449
 // Rings of 3, 5 and 8 facing away; actPos keeps old positions
 void ccBoss08_c::SetupRefrectLaserPos()
 {
@@ -2023,12 +1732,6 @@ void ccBoss08_c::SetupRefrectLaserPos()
     sceVu0FVECTOR p;
     sceVu0FVECTOR offset;
     sceVu0FMATRIX mat;
-
-
-
-
-
-
 
     ccBoss08Eye* eye = GetEyeTbl();
     float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
@@ -2044,13 +1747,15 @@ void ccBoss08_c::SetupRefrectLaserPos()
     sceVu0CopyVector(tpos, targetPos);
     ccTransPosW2P(tposP, tpos);
 
-
     BR = targetDirc - 3.1415927f;
-    if (BR < -3.1415927f) BR += 6.2831855f;
-
+    if (BR < -3.1415927f) {
+        BR += 6.2831855f;
+    }
 
     rot = BR - 1.5707964f;
-    if (rot < -3.1415927f) rot += 6.2831855f;
+    if (rot < -3.1415927f) {
+        rot += 6.2831855f;
+    }
     for (int i = 0; i < 3; i++) {
         ZERO_VECTOR(offset);
         sceVu0UnitMatrix(mat);
@@ -2065,12 +1770,15 @@ void ccBoss08_c::SetupRefrectLaserPos()
         sceVu0CopyVector(eye[i].pos, p);
 
         rot += 1.5707964f;
-        if (rot > 3.1415927f) rot -= 6.2831855f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
     }
 
-
     rot = BR - 1.5707964f;
-    if (rot < -3.1415927f) rot += 6.2831855f;
+    if (rot < -3.1415927f) {
+        rot += 6.2831855f;
+    }
     for (int i = 3; i < 8; i++) {
         ZERO_VECTOR(offset);
         sceVu0UnitMatrix(mat);
@@ -2085,13 +1793,16 @@ void ccBoss08_c::SetupRefrectLaserPos()
         sceVu0CopyVector(eye[i].pos, p);
 
         rot += 0.7853982f;
-        if (rot > 3.1415927f) rot -= 6.2831855f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
     }
-
 
     sceVu0CopyVector(p, tpos);
     rot = BR - 1.5707964f;
-    if (rot < -3.1415927f) rot += 6.2831855f;
+    if (rot < -3.1415927f) {
+        rot += 6.2831855f;
+    }
     for (i = 8; i < 16; i++) {
         ZERO_VECTOR(offset);
         sceVu0UnitMatrix(mat);
@@ -2106,12 +1817,13 @@ void ccBoss08_c::SetupRefrectLaserPos()
         sceVu0CopyVector(eye[i].pos, p);
 
         rot += 0.44879895f;
-        if (rot > 3.1415927f) rot -= 6.2831855f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
     }
 }
 
 // Retail bug: eye never advances, so only the first is reset
-#line 2544
 void ccBoss08_c::ResetRefrectLaserPos()
 {
     ccBoss08Eye* eye = GetEyeTbl();
@@ -2122,20 +1834,16 @@ void ccBoss08_c::ResetRefrectLaserPos()
 }
 
 // Picks three to five distinct eyes as bounce points
-#line 2553
 void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
 {
-    int num; ccBoss08Eye* eye;
-    int index; int indexTbl[16];
+    int num;
+    ccBoss08Eye* eye;
+    int index;
+    int indexTbl[16];
     eye = GetEyeTbl();
-
-
-
-
 
     num = abs(ccRand()) % 3 + 3;
     *ptNum = num;
-
 
     memset(indexTbl, 0, sizeof(indexTbl));
 
@@ -2143,7 +1851,9 @@ void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
         index = abs(ccRand() % 16);
         if (indexTbl[index]) {
             for (index = 0; index < 16; index++) {
-                if (!indexTbl[index]) break;
+                if (!indexTbl[index]) {
+                    break;
+                }
             }
         }
         indexTbl[index] = 1;
@@ -2153,24 +1863,16 @@ void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
     }
 }
 
-#line 2583
 ccBoss08Eye::ccBoss08Eye()
 {
     int i;
     SetBaseParam(ccGetBossParam(9), &param);
 
-
     actAnmTbl = boss08EyeAnmTbl;
-
 
     OffExit();
 
     OnDraw();
-
-
-
-
-
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
@@ -2178,12 +1880,10 @@ ccBoss08Eye::ccBoss08Eye()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-
     ccsc = ccStream::GetCCSAdrs("x81");
 
     anm = new ccAnm;
     ChangeAction(0, 0, 4);
-
 
     ZERO_VECTOR(pos);
     ccTransPosW2P(posP, pos);
@@ -2193,16 +1893,12 @@ ccBoss08Eye::ccBoss08Eye()
     m_moveSpdB = 0.0f;
     m_moveDircB = 0.0f;
 
-
     ZERO_VECTOR(m_rotDirc);
     for (i = 0; i < 3; i++) {
         m_rotDirc[i] = ccRandF(0.017453292f);
     }
-
-
 }
 
-#line 2633
 ccBoss08Eye::~ccBoss08Eye()
 {
     delete anm;
@@ -2213,27 +1909,8 @@ void ccBoss08Eye::Main()
     targetChar = master->targetChar;
 
     ccBoss::Main();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
-#line 2664
 void ccBoss08Eye::Move()
 {
     float spd;
@@ -2243,7 +1920,6 @@ void ccBoss08Eye::Move()
 
     ccTransPosW2P(posP, pos);
 
-
     if (moveSpd != 0.0f) {
         spd = moveSpd;
         posP[0] += spd * sinf(moveDirc);
@@ -2252,14 +1928,7 @@ void ccBoss08Eye::Move()
 
     sceVu0AddVector(posP, posP, moveVector);
 
-
     ccTransPosP2W(pos, posP);
-
-
-
-
-
-
 
     bodyHit.SetHitSW(bodyHitSW);
     if (bodyHitSW) {
@@ -2272,7 +1941,6 @@ void ccBoss08Eye::Move()
     }
 }
 
-#line 2703
 void ccBoss08Eye::PreDrawAnm()
 {
     if (m_colorBlend) {
@@ -2281,15 +1949,16 @@ void ccBoss08Eye::PreDrawAnm()
         anm->SetMatrix_PosRotXYZ(pos, dirc);
 
         m_colorBlend -= 3.3333333f;
-        if (m_colorBlend < 0.0f)
+        if (m_colorBlend < 0.0f) {
             m_colorBlend = 0.0f;
-    } else {
+        }
+    }
+    else {
         anmStatus = anm->AnimateForward();
         anm->SetMatrix_PosRotXYZ(pos, dirc);
     }
 }
 
-#line 2719
 void ccBoss08Eye::Think()
 {
     switch (actNum) {
@@ -2321,10 +1990,6 @@ void ccBoss08Eye::OnThinkNeutral()
     dirc[0] = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
     dirc[2] = ccGetDirc(posP, tposP);
 
-
-
-
-
     sceVu0CopyVector(offset, m_posB);
     sceVu0UnitMatrix(mat);
     sceVu0TransMatrix(mat, mat, offset);
@@ -2333,10 +1998,8 @@ void ccBoss08Eye::OnThinkNeutral()
     sceVu0RotMatrixZ(mat, mat, m_rotDirc[2]);
     ZERO_VECTOR(offset);
     sceVu0ApplyMatrix(m_posB, mat, offset);
-
 }
 
-#line 2765
 void ccBoss08Eye::OnThinkTeraLaser()
 {
     sceVu0FVECTOR tposP;
@@ -2351,30 +2014,26 @@ void ccBoss08Eye::OnThinkLaser()
 {
     sceVu0FVECTOR tposP;
 
-
-
-
     sceVu0CopyVector(tposP, master->posP);
     ZERO_VECTOR(dirc);
     dirc[0] = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
     dirc[2] = ccGetDirc(posP, tposP);
 
-
     ZERO_VECTOR(m_moveVectorB);
     m_moveSpdB = 0.0f;
 }
 
-#line 2792
 void ccBoss08Eye::Order(int cmd)
 {
-    if (cmd != 23) { ChangeAction(cmd, 3, 0); }
+    if (cmd != 23) {
+        ChangeAction(cmd, 3, 0);
+    }
     else {
         m_colorBlend = 100.0f;
     }
 }
 
 // Follows the boss's eye point plus this eye's drift
-#line 2800
 void ccBoss08Eye::CalcMasterCoord()
 {
     sceVu0FVECTOR mposP;
@@ -2399,26 +2058,17 @@ static int boss08KillerEyeActTbl[4] = { 2, 240, 17, -1 };
 static int boss08DownnerEyeActTbl[4] = { 2, 480, 17, -1 };
 static int boss08RipsEyeActTbl[4] = { 2, 960, 17, -1 };
 
-#line 2856
 ccBoss08KillerEye::ccBoss08KillerEye()
 {
-
     SetBaseParam(ccGetBossParam(9), &param);
-
 
     actAnmTbl = boss08KillerEyeAnmTbl;
 
-
     OnExit();
-
-
-
-
 
     ((ccChar*)plw.pw)->GetPos(pos);
     ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
-
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
@@ -2426,9 +2076,7 @@ ccBoss08KillerEye::ccBoss08KillerEye()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-
     ccsc = ccStream::GetCCSAdrs("x81");
-
 
     anm = new ccAnm;
 
@@ -2445,39 +2093,39 @@ ccBoss08KillerEye::ccBoss08KillerEye()
 
 ccBoss08KillerEye::~ccBoss08KillerEye()
 {
-    if (anm) delete anm; anm = 0;
+    if (anm) {
+        delete anm;
+    }
+    anm = 0;
 }
 
-#line 2904
 void ccBoss08KillerEye::Main()
 {
     ccBoss::Main();
 }
 
-#line 2909
 void ccBoss08KillerEye::Affect()
-{ signed short hp; signed short mhp; signed short p0; ccBossParamData* p;
+{
+    signed short hp;
+    signed short mhp;
+    signed short p0;
+    ccBossParamData* p;
     hp = HP;
     mhp = GetMaxHP();
     p0 = GetAffectParam(0);
 
     if (affectType != 21) {
-
         if (actForbid == 2) {
             return;
         }
-        if (lockPlayer)
+        if (lockPlayer) {
             return;
+        }
     }
     p = ccGetBossParam(base->id);
     switch (affectType) {
     case 1:
     case 3:
-
-
-
-
-
 
         if (checkPartyAnnihilation() || compulsionGameOver) {
             break;
@@ -2485,48 +2133,43 @@ void ccBoss08KillerEye::Affect()
 
         ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
 
-
-        if (p0 < 0)
+        if (p0 < 0) {
             break;
+        }
         ccHitMarkDisp(this, GetAffectPerson());
-
 
         if (cheatHP) {
             hp -= (short)(p0 / 10);
-            if (hp < mhp / 2) { hp = mhp / 2; }
-        } else {
+            if (hp < mhp / 2) {
+                hp = mhp / 2;
+            }
+        }
+        else {
             hp -= p0;
         }
         if (hp <= 0) {
             hp = 0;
 
-
             ClearCondition();
-
 
             ChangeAction(14, 2, 4);
         }
-
 
         HP = hp;
 
         switch (p->Exdefense) {
         case 1:
             if (ccSkillCheckType(affectParam[1]) == 0) {
-
                 effResistantShield(this, 0, -1);
             }
             break;
         case 2:
 
             if (ccSkillCheckType(affectParam[1]) == 1) {
-
                 effResistantShield(this, 0, -1);
             }
             break;
         }
-
-
 
         break;
     default:
@@ -2534,11 +2177,9 @@ void ccBoss08KillerEye::Affect()
         ccBoss::Affect();
         break;
     }
-
 }
 
 // Spawns at the boss's eye, aimed at its party member
-#line 2991
 void ccBoss08KillerEye::Generate()
 {
     ccBoss08_c* parent;
@@ -2547,29 +2188,9 @@ void ccBoss08KillerEye::Generate()
         targetChar = SelectTarget(0, 999999.0f);
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     parent = (ccBoss08_c*)master;
     sceVu0ApplyMatrix(pos, parent->anm->lwMatrix, parent->dmyEye->pos);
     sceVu0CopyVector(dirc, parent->dirc);
-
 
     SetBaseParam(ccGetBossParam(slaveID % 3 + 45), &param);
 
@@ -2581,7 +2202,6 @@ void ccBoss08KillerEye::Generate()
     ChangeAction(3, 3, 4);
 }
 
-#line 3094
 void ccBoss08KillerEye::Think()
 {
     switch (actNum) {
@@ -2622,54 +2242,43 @@ void ccBoss08KillerEye::Attack()
         ExecPattern(15, 0, 0, 0);
         break;
     }
-
-
-
-
-
 }
 
 void ccBoss08KillerEye::ChangeNextPattern()
 {
-
-
-
     if (((ccBoss08_c*)master)->m_pauseSlaveFlag) {
         m_pauseFlag = 1;
         ExecPattern(2, -1, 0, 0);
-    } else {
+    }
+    else {
         m_pauseFlag = 0;
         ccBoss::ChangeNextPattern();
     }
-
 }
 
-#line 3156
 int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
-{ int index; int pattern; int af; short an; an = 0; // UNUSED: for DWARF
+{
+    int index;
+    int pattern;
+    int af;
+    short an;
     index = _index;
     pattern = _patTbl[index++];
     af = 1;
 
-
-
     moveSpd = 0.0f;
     ClearVector(moveVector);
-
 
     if (pattern == -1) {
         pattern = _patTbl[0];
         index = 1;
     }
 
-
     patNum = pattern;
 
     switch (pattern) {
     case 14: {
-
         int tbl[13] = { 196, 228, 260, 276, 200, 212, 232, 244, 264, 216, 236, 248, 268 };
-
 
         int num = 13;
 
@@ -2681,8 +2290,6 @@ int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
         ccItemSkillRequest(this, master, 0x9A, 0);
         break;
     case 15: {
-
-
         int tbl[3] = { 157, 160, 161 };
         int num = 3;
 
@@ -2702,119 +2309,74 @@ int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 
-#line 3212
 // Keeps close eyes inside the camera's view
 void ccBoss08KillerEye::OnThinkNeutral()
-{ sceVu0FVECTOR rot; float dmin; float dmax; ccBoss08_c* parent;
+{
+    sceVu0FVECTOR rot;
+    float dmin;
+    float dmax;
+    ccBoss08_c* parent;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
 
     ccSetDirc(&dirc[2], targetDirc, 0x100);
 
-
-
-
-
-
     if (!stop && !condition.hold) {
         if (targetDist >= 100.0f) {
             moveSpd = 15.0f;
             moveDirc = targetDirc;
-
         }
         else {
             cameraGetRot(rot, camID);
             moveSpd = 3.0f;
 
-
-
             dmin = rot[2] - 1.5707964f;
             dmax = 1.5707964f + rot[2];
-            if (dmin < -3.1415927f) dmin += 6.2831855f;
-            if (dmax > 3.1415927f) dmax -= 6.2831855f;
+            if (dmin < -3.1415927f) {
+                dmin += 6.2831855f;
+            }
+            if (dmax > 3.1415927f) {
+                dmax -= 6.2831855f;
+            }
 
-            if (moveDirc > dmax) ccSetDirc(&moveDirc, dmax, 0x100);
-            else if (moveDirc < dmin) ccSetDirc(&moveDirc, dmin, 0x100);
+            if (moveDirc > dmax) {
+                ccSetDirc(&moveDirc, dmax, 0x100);
+            }
+            else if (moveDirc < dmin) {
+                ccSetDirc(&moveDirc, dmin, 0x100);
+            }
         }
     }
-
-
-
 
     parent = (ccBoss08_c*)master;
     if (parent->m_pauseSlaveFlag) {
         return;
     }
 
-
-
     if (m_stopTime > 0) {
         if (m_stopCounter++ <= m_stopTime) {
             return;
         }
         m_stopTime = 0;
-    } else if (m_stopTime == -1) {
+    }
+    else if (m_stopTime == -1) {
         return;
-    } else if (m_stopTime == -2) {
-
+    }
+    else if (m_stopTime == -2) {
         if (skillID) {
             return;
         }
         m_stopTime = 0;
     }
 
-
     targetChar = SelectTarget(0, 999999.0f);
     if (ccCheckTarget(targetChar)) {
-
-
         CalcTargetInfo();
-
-
-
 
         ChangeNextPattern();
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
-#line 3273
 static inline void BeginKillerEyePattern(ccBoss08KillerEye* eye)
 {
     int* tbl;
@@ -2835,39 +2397,43 @@ static inline void BeginKillerEyePattern(ccBoss08KillerEye* eye)
     eye->patIndex = eye->ExecPatternIndex(tbl, 0);
 }
 
-#line 3323
 void ccBoss08KillerEye::OnThinkGenerate()
 {
-    int count; float t;
+    int count;
+    float t;
     count = actCount++;
-
 
     switch (actProccess) {
     case 0:
         ClearVector(moveVector);
         if (count < 91) {
-
             t = GetTransparency();
             t += 0.011111111f;
-            if (t >= 1.0f) t = 1.0f;
-
+            if (t >= 1.0f) {
+                t = 1.0f;
+            }
 
             ClearVector(moveVector);
             DriftPos(moveVector, moveVector, dirc[2]);
 
             setTransparency = transparency = t;
-
-        } else if (count == 120) {
-
-
-            float oddsTbl[3] = { -1.0f, 0.0f, 1.0f }; float d; float odds; sceVu0FVECTOR r;
+        }
+        else if (count == 120) {
+            float oddsTbl[3] = { -1.0f, 0.0f, 1.0f };
+            float d;
+            float odds;
+            sceVu0FVECTOR r;
             odds = oddsTbl[slaveID % 3];
             d = dirc[2] - 1.5707964f + 0.7853982f * odds;
-            if (d > 3.1415927f) d -= 6.2831855f;
-            else if (d < -3.1415927f) d += 6.2831855f;
+            if (d > 3.1415927f) {
+                d -= 6.2831855f;
+            }
+            else if (d < -3.1415927f) {
+                d += 6.2831855f;
+            }
 
-
-            ZERO_VECTOR(r); r[2] = d;
+            ZERO_VECTOR(r);
+            r[2] = d;
             LaunchEye(this, r, 30.0f);
 
             actProccess++;
@@ -2877,26 +2443,30 @@ void ccBoss08KillerEye::OnThinkGenerate()
         break;
     case 1:
 
-
         if (moveVector[2] < -7.0f) {
             if (pos[2] <= 50.0f) {
                 pos[2] = 50.0f;
                 m_rotSpeed[0] = 0.8f * m_rotSpeed[0];
                 m_rotSpeed[2] = 0.8f * m_rotSpeed[2];
-                if (abs(m_rotSpeed[0]) < 16) m_rotSpeed[0] = 0;
-                if (abs(m_rotSpeed[2]) < 16) m_rotSpeed[2] = 0;
-
+                if (abs(m_rotSpeed[0]) < 16) {
+                    m_rotSpeed[0] = 0;
+                }
+                if (abs(m_rotSpeed[2]) < 16) {
+                    m_rotSpeed[2] = 0;
+                }
 
                 moveVector[0] *= 0.8f;
                 moveVector[1] *= 0.8f;
                 moveVector[2] *= -0.5f;
 
-                if (fabs(moveVector[0]) < 4.0) moveVector[0] = 0.0f;
-                if (fabs(moveVector[1]) < 4.0) moveVector[1] = 0.0f;
+                if (fabs(moveVector[0]) < 4.0) {
+                    moveVector[0] = 0.0f;
+                }
+                if (fabs(moveVector[1]) < 4.0) {
+                    moveVector[1] = 0.0f;
+                }
                 if (fabs(moveVector[2]) < 16.0) {
-
                     ClearVector(moveVector);
-
 
                     actCount = 0;
                     actProccess++;
@@ -2917,40 +2487,19 @@ void ccBoss08KillerEye::OnThinkGenerate()
             ccSetDirc(&dirc[0], atan2f(posP[2] - targetPosP[2], ccGetDist(posP, targetPosP)), 256);
             ccSetDist(&pos[2], 200.0f, 0.05f);
             if (count >= 90) {
-                BeginKillerEyePattern(this); OnDraw(); OffExit(); OnBodyHit(); ccEntryCmnd(this); HP = maxHP;
+                BeginKillerEyePattern(this);
+                OnDraw();
+                OffExit();
+                OnBodyHit();
+                ccEntryCmnd(this);
+                HP = maxHP;
             }
         }
         break;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 // Dives onto the target from above, then returns
-#line 3436
 void ccBoss08KillerEye::OnThinkBodyPress()
 {
     switch (actProccess) {
@@ -2965,11 +2514,9 @@ void ccBoss08KillerEye::OnThinkBodyPress()
             CalcTargetInfo();
         }
 
-
         sceVu0CopyVector(actPos, pos);
 
         EraseCmndTarget();
-
 
         ccSeOn(0x40);
 
@@ -2977,17 +2524,15 @@ void ccBoss08KillerEye::OnThinkBodyPress()
 
         break;
     case 1: {
-        sceVu0FMATRIX mat; sceVu0FVECTOR tposP; int count;
+        sceVu0FMATRIX mat;
+        sceVu0FVECTOR tposP;
+        int count;
 
         targetChar->EntryAffect(this, 5, 0, 0, 0);
 
-
-
-
-
-
         ccTransPosW2P(tposP, targetPos);
-        ZERO_VECTOR(moveVector); moveVector[0] = 50.0f;
+        ZERO_VECTOR(moveVector);
+        moveVector[0] = 50.0f;
 
         dirc[1] = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
         dirc[2] = ccGetDirc(posP, tposP);
@@ -3004,13 +2549,10 @@ void ccBoss08KillerEye::OnThinkBodyPress()
         }
 
         if (pos[2] <= targetPos[2]) {
-
             sceVu0CopyVector(pos, targetPos);
             sceVu0CopyVector(posP, tposP);
 
-
             ccBossSkillDamage(this, targetChar, 60);
-
 
             ccSeOn(0x3F);
 
@@ -3021,19 +2563,18 @@ void ccBoss08KillerEye::OnThinkBodyPress()
         break;
     }
     case 2: {
-        sceVu0FMATRIX mat; sceVu0FVECTOR tposP; int count;
+        sceVu0FMATRIX mat;
+        sceVu0FVECTOR tposP;
+        int count;
         targetChar->EntryAffect(this, 5, 0, 0, 0);
-
-
-
-
 
         ccTransPosW2P(tposP, actPos);
 
         dirc[1] = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
         dirc[2] = ccGetDirc(posP, tposP);
 
-        ZERO_VECTOR(moveVector); moveVector[0] = 50.0f;
+        ZERO_VECTOR(moveVector);
+        moveVector[0] = 50.0f;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, dirc[1]);
         sceVu0RotMatrixZ(mat, mat, dirc[2]);
@@ -3059,9 +2600,9 @@ void ccBoss08KillerEye::OnThinkBodyPress()
     }
 }
 
-#line 3544
 void ccBoss08KillerEye::OnThinkDead()
-{ float t;
+{
+    float t;
     switch (actProccess) {
     case 0:
         ZERO_VECTOR(moveVector);
@@ -3074,7 +2615,9 @@ void ccBoss08KillerEye::OnThinkDead()
 
         t = GetTransparency();
         t -= 0.016666668f;
-        if (t <= 0.0f) { t = 0.0f; }
+        if (t <= 0.0f) {
+            t = 0.0f;
+        }
         SetTransparencyOf(this, t);
 
         if (!IsBossEffEnabled(m_bossEff)) {

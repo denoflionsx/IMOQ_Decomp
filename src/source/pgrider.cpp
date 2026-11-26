@@ -1,12 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\pgrider.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 971 after 128
-#pragma name_counter 900128 after 160
-#pragma name_counter 1003 after 166
-#pragma name_counter 1167 after 285
-#pragma name_counter 1451 after 524
-#line 2
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -143,7 +135,6 @@ inline float* ccGetWorldPos(ccCoord* c)
     return c->lwMatrix[3];
 }
 
-
 inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
 {
     a->funcNoteProcess = func;
@@ -164,18 +155,15 @@ static inline void FadeScreen(int& fd, int t, int c0, int c1)
     fd = scFadeDef->EntryFade(t, c0, c1, x, y, 512.0f, 384.0f);
 }
 
-#line 147
 static void ccThPucciguso(ccTscb* tsm)
 {
-    int num; int cnt;
+    int num;
+    int cnt;
     tsm->name = "PUCCIGUSO";
     SetDeleteFunc(tsm, ccThPuccigusoDelete, 0);
     num = tsm->GetParamValue(0);
 
-
     pcgs = new ccPucciguso(num);
-
-
 
     cnt = 30;
 
@@ -185,25 +173,19 @@ static void ccThPucciguso(ccTscb* tsm)
     }
 
     while (1) {
-
         pcgs->Main();
         tsm->Breath(1);
 
-
-
-
-
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-
-            if (pgRideFlag) { break; } } }
+            if (pgRideFlag) {
+                break;
+            }
+        }
+    }
     ccPuccigusoExit();
-
-
-
 
     ccDeleteThread(tsm);
 }
-#line 186
 
 static void ccThPuccigusoDelete(void*)
 {
@@ -212,7 +194,6 @@ static void ccThPuccigusoDelete(void*)
     }
 }
 
-#line 196
 void ccPuccigusoStart(int num)
 {
     ccTscb* fTscb;
@@ -222,105 +203,76 @@ void ccPuccigusoStart(int num)
     ccFileList pcgsFileList;
 
     if (game->area == 1) {
-
-
         if (!pgR) {
-
-
-
             ccMenu->forbid = 1;
             SetPanelStatus(ccMenu, 3);
-
 
             pgRideFlag = 1;
             pgR = 1;
             pgDIN = 0;
 
-
             camTypeLock = 1;
-
-
-
-
 
             ccPgBgmInit();
 
-
             fd = FadeScreen(10, 0, 0x80000000);
-            while (scFadeDef->CheckFade(fd)) { ccBreathThread(1); }
-
+            while (scFadeDef->CheckFade(fd)) {
+                ccBreathThread(1);
+            }
 
             ccSpcSleep();
 
-
             for (i = 0; i < 5; i++) {
-
-
                 sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
                 if (sp) {
-
-
                     if (sp->partyFlag == 1) {
-
-
                         sp->bodyHit.HitDisable();
 
-
                         sp->ClearConditionEffect();
-
-
-
-
-                    } } }
-
-
+                    }
+                }
+            }
 
             pcgsFileList.category = 11;
             pcgsFileList.name = puccigusoCharTbl[num];
             ccLoadFLAddOne(&pcgsFileList);
 
-
             fTscb = ccStartThread(ccThPucciguso, 0x31, 0x800);
             fTscb->param[0] = num;
 
-
             scFadeDef->ContinueFade(fd, 15, 0);
-            while (scFadeDef->CheckFade(fd)) { ccBreathThread(1); }
+            while (scFadeDef->CheckFade(fd)) {
+                ccBreathThread(1);
+            }
             scFadeDef->DeleteFade(fd);
-
 
             camTypeLock = 0;
 
             ccBgmPlay(0);
-        } }
+        }
+    }
 }
 
-#line 279
 static void ccPuccigusoExit()
 {
     ccSpcChar* sp;
-    int i; float angle;
+    int i;
+    float angle;
     sceVu0FVECTOR p;
     sceVu0FVECTOR d;
     sceVu0FVECTOR t;
     int fd;
     ccFileList pcgsFileList;
     if (pgDIN == 0) {
-
-
         if (game->area != 1) {
             ccPgBgmEnd(1);
         }
         else {
-
             camTypeLock = 1;
-
 
             ccDeleteCmnd(pcgs);
 
-
             pcgs->bodyHit.HitDisable();
-
 
             FadeScreen(fd, 10, 0, 0x80000000);
             while (scFadeDef->CheckFade(fd)) {
@@ -328,29 +280,19 @@ static void ccPuccigusoExit()
                 ccBreathThread(1);
             }
 
-
             sceVu0CopyVector(p, plw.pw->pos);
             sceVu0CopyVector(d, plw.pw->dirc);
 
-
             for (i = 0; i < 5; i++) {
-
-
                 sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
                 if (sp) {
-
-
                     if (sp->partyFlag == 1) {
-
-
-                        if (sp->condition.dead == 0) { sp->bodyHit.HitEnable(); }
-
+                        if (sp->condition.dead == 0) {
+                            sp->bodyHit.HitEnable();
+                        }
 
                         if (sp->base->id) {
-
-
                             sceVu0CopyVector(sp->dirc, d);
-
 
                             *(u_long128*)t = 0;
                             angle = DEG2RAD(RAD2DEG(d[2]) + puccigusoAngleTbl[i]);
@@ -358,15 +300,14 @@ static void ccPuccigusoExit()
                             t[1] -= 150.0f * cosf(angle);
                             sceVu0AddVector(t, t, p);
                             sceVu0CopyVector(sp->pos, t);
-                        } } }
+                        }
+                    }
+                }
             }
-
 
             ccSpcWakeup();
 
-
             SetPanelStatus(ccMenu, 1);
-
 
             scFadeDef->ContinueFade(fd, 15, 0);
             while (scFadeDef->CheckFade(fd)) {
@@ -374,11 +315,12 @@ static void ccPuccigusoExit()
             }
             scFadeDef->DeleteFade(fd);
 
-
             ccMenu->forbid = 0;
 
             ccPgBgmEnd(0);
-        } } else {
+        }
+    }
+    else {
         ccPgBgmEnd(1);
     }
 
@@ -387,21 +329,16 @@ static void ccPuccigusoExit()
     delete pcgs;
     pcgs = 0;
 
-
-
     pcgsFileList.category = 11;
     pcgsFileList.name = puccigusoCharTbl[i];
     ccFileListDeleteOne(&pcgsFileList);
 
-
     pgRideFlag = 0;
     pgR = 0;
-
 
     camTypeLock = 0;
 }
 
-#line 399
 ccPucciguso::ccPucciguso(int n)
 {
     int aid;
@@ -418,7 +355,6 @@ ccPucciguso::ccPucciguso(int n)
     actNumOld = -1;
     anmFlag = 0;
 
-
     reactCnt = 440;
 
     foCnt = 0;
@@ -431,12 +367,10 @@ ccPucciguso::ccPucciguso(int n)
     cnt = 0;
     cycle = rand() >> 3;
 
-
     aid = id > 0 ? id + 1 : id;
     for (i = 0; i < 7; i++) {
         puccigusoAnimTblPG[i][7] = aid + '0';
     }
-
 
     sceVu0CopyVector(posP, FZeroPosition);
     SetPos(plw.pw);
@@ -445,7 +379,6 @@ ccPucciguso::ccPucciguso(int n)
     ZERO_VECTOR(movePos);
     ZERO_VECTOR(moveSpeed);
 
-
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 100.0f;
     bodyHit.height = 100.0f;
@@ -453,100 +386,47 @@ ccPucciguso::ccPucciguso(int n)
     bodyHit.mask2 = 0x40000001;
     bodyHit.SetHitSW(1);
 
-
     ccsc = ccStream::GetCCSAdrs("ctu1body");
     ccscPG = ccStream::GetCCSAdrs(puccigusoCharTbl[id]);
-
-
-
 
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
     clumpPG = new ccClump((ccClumpChunk*)ccscPG->GetChunkAdrsF("CMP_trall", 0));
 
-
     anm = new ccAnm;
     anmPG = new ccAnm;
 
-
-
-
     anm->ApplyClump(clump, ccsc);
     anmPG->ApplyClump(clumpPG, ccscPG);
-
 
     actNum = 2;
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(puccigusoAnimTbl[actNum], 0), 0);
     anmPG->SetAnm((ccAnmChunk*)ccscPG->GetChunkAdrsF(puccigusoAnimTblPG[actNum], 0), 0);
 
-
     SetNoteProcess(anmPG, ccPuccigusoCheckNote);
-
 }
 
-#line 482
 ccPucciguso::~ccPucciguso()
 {
-
     bodyHit.~ccCharHit();
     delete anm;
     delete clump;
 
-
     delete anmPG;
     delete clumpPG;
-
 }
 
-#line 496
 void ccPucciguso::Main()
 {
-    float dd; sceVu0FVECTOR ap;
-    sceVu0FVECTOR bp; sceVu0FVECTOR hp1;
+    float dd;
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR bp;
+    sceVu0FVECTOR hp1;
     sceVu0FVECTOR hp2;
     pauseSW = plw.pauseSW;
 
-
     ZERO_VECTOR(movePos);
 
-
-
-
-
-
-
-
-
     ControlMove();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     sceVu0CopyVector(hp1, movePos);
     hp1[0] += pos[0];
@@ -555,15 +435,11 @@ void ccPucciguso::Main()
     hp1[3] = 1.0f;
     hp1[2] = ccLandHitCheck(hp1, 0x20000001);
 
-
     sceVu0CopyVector(bodyHit.pos, hp1);
 
     bodyHit.radius = nowSpeed + 100.0f;
 
-
     if (bodyHit.CollisionDetection()) {
-
-
         sceVu0AddVector(hp1, movePos, bodyHit.offset);
         hp1[0] += pos[0];
         hp1[1] += pos[1];
@@ -571,17 +447,12 @@ void ccPucciguso::Main()
         hp1[3] = 1.0f;
         hp1[2] = ccLandHitCheck(hp1, 0x20000001);
 
-
         sceVu0CopyVector(bodyHit.pos, hp1);
 
-
         if (bodyHit.CollisionDetection()) {
-
-
             sceVu0AddVector(hp2, hp1, bodyHit.offset);
             hp2[2] = ccLandHitCheck(hp2, 0x20000001);
             hp2[3] = 1.0f;
-
 
             sceVu0AddVector(hp1, hp1, hp2);
             sceVu0ScaleVector(hp1, hp1, 0.5f);
@@ -589,94 +460,73 @@ void ccPucciguso::Main()
             hp1[2] = ccLandHitCheck(hp1, 0x20000001);
         }
 
-
         sceVu0CopyVector(ap, pos);
         sceVu0CopyVector(bp, hp1);
         ap[2] += bodyHit.height;
         bp[2] += bodyHit.height;
         dd = ccHitCheckLM2(ap, bp, 0x40000001);
 
-
         if (dd != -1.0f) {
-
             dd -= bodyHit.radius;
-            if (dd > 0.0f) dd *= 0.5f;
+            if (dd > 0.0f) {
+                dd *= 0.5f;
+            }
             sceVu0SubVector(ap, hp1, pos);
             ap[2] = 0.0f;
             sceVu0Normalize(ap, ap);
             sceVu0ScaleVector(movePos, ap, dd);
-
         }
         else {
             sceVu0SubVector(movePos, hp1, pos);
         }
     }
     else {
-
         sceVu0CopyVector(ap, pos);
         sceVu0CopyVector(bp, hp1);
         ap[2] += bodyHit.height;
         bp[2] += bodyHit.height;
         dd = ccHitCheckLM2(ap, bp, 0x40000001);
 
-
         if (dd != -1.0f) {
-
-
-
-
-
             ZERO_VECTOR(movePos);
         }
     }
 
-
-
     pos[0] += movePos[0];
     pos[1] += movePos[1];
-
 
     CollisionTest();
     hitAttribute = checkHitResultAttlibute();
 
-
     MapLoopAdjustPos();
-
 
     anm->SetMatrix_PosRotZYX(pos, dirc);
     anmPG->SetMatrix_PosRotZYX(pos, dirc);
-
 
     sceVu0CopyVector(plw.pw->pos, pos);
     sceVu0CopyVector(plw.pw->dirc, dirc);
     plw.pauseSW = pauseSW;
 
-
     CameraPosCalc();
 
-
     CameraPosSet();
-
 
     AnimCtrl();
 
     sceVu0CopyVector(plw.camPos, activeCamPtr->pos);
 
-
     if (lostHeadFlag) {
         SetTransparencyOf(this, 0.0f);
-    } else {
+    }
+    else {
         SetTransparencyOf(this, cloak);
     }
-
 
     Draw();
     DrawPG();
 
-
     cycle++;
 }
-#line 679
 int ccPucciguso::ControlMove()
 {
     sceVu0FVECTOR tp;
@@ -684,16 +534,14 @@ int ccPucciguso::ControlMove()
     signed short xx, yy, jd, cd, deg;
     xx = yy = 0;
 
-
-
-    dd = PI; deg = RAD2DEG(dd + dirc[2]) - 0x8000;
-
+    dd = PI;
+    deg = RAD2DEG(dd + dirc[2]) - 0x8000;
 
     pow = PadLeverPower(ccSys->pad[0].powL);
     pow2 = ccSys->pad[0].powR;
 
-
-    if (pauseSW == 1) { pow = 0.0f;
+    if (pauseSW == 1) {
+        pow = 0.0f;
     }
     nowSpeed = 0.0f;
 
@@ -702,21 +550,21 @@ int ccPucciguso::ControlMove()
 
         moveFlag = 1;
 
-
         if (pow > 240.0f) {
             runFlag = 1;
-        } else {
+        }
+        else {
             runFlag = 0;
         }
 
         rr = ccSys->pad[0].dircL;
 
-
         if (activeCamPtr->resetFlag) {
             cd = abs(RAD2DEG(activeCamPtr->resetDirc) - RAD2DEG(rr));
             if (cd < 0x800) {
                 rr = PI;
-            } else {
+            }
+            else {
                 activeCamPtr->resetFlag = 0;
             }
         }
@@ -729,25 +577,18 @@ int ccPucciguso::ControlMove()
 
         ff = DEG2RAD(deg);
 
-
         if (!runFlag) {
             speedRate = pow / 140.0f;
-            if (speedRate > 1.3f) { speedRate = 1.3f;
+            if (speedRate > 1.3f) {
+                speedRate = 1.3f;
             }
             sp = 6.2f * speedRate;
-        } else {
+        }
+        else {
             sp = speed * speedRate;
         }
 
-
-
-
-
-
-
-
         nowSpeed = sp;
-
 
         movePos[0] = sp * sinf(ff);
         movePos[1] = -sp * cosf(ff);
@@ -755,14 +596,9 @@ int ccPucciguso::ControlMove()
         moveSpeed[1] += 0.08f * (movePos[1] - moveSpeed[1]);
         movePos[0] = moveSpeed[0];
         movePos[1] = moveSpeed[1];
-
-
-
-
-
-    } else {
+    }
+    else {
         moveFlag = 0;
-
 
         movePos[0] = 0.0f;
         movePos[1] = 0.0f;
@@ -771,28 +607,23 @@ int ccPucciguso::ControlMove()
         movePos[0] = moveSpeed[0];
         movePos[1] = moveSpeed[1];
 
-
-
-
-
         moveSpeed[2] = 0.0f;
-        if ((cycle & 3) == 0) { if (sqrtf(sceVu0InnerProduct(moveSpeed, moveSpeed)) > 10.0f) {
+        if ((cycle & 3) == 0) {
+            if (sqrtf(sceVu0InnerProduct(moveSpeed, moveSpeed)) > 10.0f) {
                 PawSmoke(DEG2RAD(RAD2DEG(atan2(moveSpeed[1], moveSpeed[0])) + 0x4000), 15);
             }
         }
     }
 
-
-
     if (checkCameraType() != 1) {
-        if (pow) { dirc[2] = DEG2RAD(deg);
+        if (pow) {
+            dirc[2] = DEG2RAD(deg);
         }
     }
 
     return 1;
 }
 
-#line 796
 float ccPucciguso::PadLeverPower(float p)
 {
     signed short jd;
@@ -803,21 +634,19 @@ float ccPucciguso::PadLeverPower(float p)
 
     if (jd < 0x40) {
         cd = 0;
-    } else if (jd < 0x80) {
+    }
+    else if (jd < 0x80) {
         cd = (jd - 0x40) * 3 / 2 + 0x20;
-    } else if (jd >= 0x80) {
+    }
+    else if (jd >= 0x80) {
         cd = (int)jd;
     }
 
     return cd;
 }
 
-#line 816
 void ccPucciguso::AnimCtrl()
 {
-
-
-
     if (actNum < 4) {
         if (++reactCnt > 450) {
             reactCnt = 0;
@@ -832,14 +661,13 @@ void ccPucciguso::AnimCtrl()
                 break;
             }
         }
-    } else {
+    }
+    else {
         reactCnt = 0;
     }
 
-
     if (anmFlag) {
         switch (actNum) {
-
         case 1:
             actNum = 2;
             break;
@@ -850,143 +678,104 @@ void ccPucciguso::AnimCtrl()
         }
     }
 
-
-
     if (stopFlag == 1 && moveFlag == 1) {
         stopFlag = 0;
         actNum = 6;
-
-
-    } else if (stopFlag == 0 && moveFlag == 0) {
+    }
+    else if (stopFlag == 0 && moveFlag == 0) {
         stopFlag = 1;
         if (actNum == 6 || actNum == 5) {
             actNum = 2;
         }
     }
 
-
     if (!stopFlag && moveFlag == 1) {
         if (runFlag == 1 && actNum == 6) {
             actNum = 5;
-        } else if (runFlag == 0 && actNum == 5) {
+        }
+        else if (runFlag == 0 && actNum == 5) {
             actNum = 6;
         }
     }
-
 
     if (actNumOld != actNum) {
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(puccigusoAnimTbl[actNum], 0), 0);
         anmPG->SetAnm((ccAnmChunk*)ccscPG->GetChunkAdrsF(puccigusoAnimTblPG[actNum], 0), 0);
     }
 
-
     if (actNum == 6) {
         anm->frameSpd = 2.0f * (256.0f * speedRate);
         anmPG->frameSpd = 2.0f * (256.0f * speedRate);
-    } else if (actNum == 5) {
+    }
+    else if (actNum == 5) {
         anm->frameSpd = 256.0f * speedRate;
         anmPG->frameSpd = 256.0f * speedRate;
-    } else {
+    }
+    else {
         anm->frameSpd = 0x100;
         anmPG->frameSpd = 0x100;
     }
 
-
     anmFlag = anm->AnimateForward();
     anmFlag = anmPG->AnimateForward();
 
-
     anmPG->NoteProcess();
 
-
     actNumOld = actNum;
-
 }
 
-#line 907
 void ccPucciguso::CollisionTest()
 {
-
-
     posP[2] = pos[2] = ccLandHitCheck(pos, 0x20000001);
 
     if (!dneFlag && hitResultNum) {
         if (hitResultNearest.face.attlibute & 0x80000) {
-
             pgR = 0;
             pgDIN = 1;
-
 
             worldman->Enter(pos);
         }
     }
-
-
-
 }
 
-#line 930
 void ccPucciguso::MapLoopAdjustPos()
 {
-
-
-
     worldman->AddCenter(movePos[0], movePos[1]);
 
-
-    if (ccTransPosW2M(pos, pos)) { CollisionTest(); }
+    if (ccTransPosW2M(pos, pos)) {
+        CollisionTest();
+    }
 }
 
-#line 943
 void ccPucciguso::CameraPosCalc()
 {
     float CamOffset;
-
-
 
     CamOffset = posView[2]; // Unused
     sceVu0CopyVector(posView, pos);
     posView[2] += 190.0f;
     posView[3] = 1.0f;
 
-
-
-
-
-
-
-
     sceVu0CopyVector(posEye, pos);
     posEye[2] += 250.0f;
     posEye[3] = 1.0f;
 
-
-
     angle[2] = dirc[2];
 }
 
-#line 972
 void ccPucciguso::CameraPosSet()
 {
-
-
     switch (activeCamPtr->type) {
-
     case 1:
         cameraSetEyeLevel(posEye, angle);
-
-
-
-
-
 
         if (checkCameraID() == 1) {
             lostHeadFlag = 1;
             dirc[2] = angle[2];
-        } else {
+        }
+        else {
             lostHeadFlag = 0;
         }
-
 
         break;
 
@@ -1005,7 +794,6 @@ void ccPucciguso::CameraPosSet()
     cameraSet();
 }
 
-#line 1056
 void ccPucciguso::PawSmoke(float d, int mask)
 {
     int c, li, ha;
@@ -1019,7 +807,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ(m, m, d);
 
-
     if (mask & 1) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
         op->UpdateLWMatrix();
@@ -1031,7 +818,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
         sc = 3.0f;
         li = 35;
     }
-
 
     if (mask & 2) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 fr leg2", 0, 0);
@@ -1045,7 +831,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
         li = 35;
     }
 
-
     if (mask & 4) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 rl leg2", 0, 0);
         op->UpdateLWMatrix();
@@ -1057,7 +842,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
         sc = 3.0f;
         li = 37;
     }
-
 
     if (mask & 8) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 rr leg2", 0, 0);
@@ -1071,11 +855,9 @@ void ccPucciguso::PawSmoke(float d, int mask)
         li = 37;
     }
 
-
     sceVu0CopyVector(hp, p);
     ccLandHitCheck(hp, 0x20000000);
     ha = checkHitResultAttlibute() & 0xF0F0F0;
-
 
     switch (ha) {
     case 0x606060:
@@ -1106,18 +888,17 @@ void ccPucciguso::PawSmoke(float d, int mask)
     }
 
     effSmoke(p, s, sc, li, c, 0x200, 0x20);
-
 }
 
-#line 1160
 void ccPucciguso::DrawPG()
 {
-    float rate; signed short conCol; int near; float limit;
+    float rate;
+    signed short conCol;
+    int near;
+    float limit;
     sceVu0FVECTOR amb, ambs;
-    conCol = 0; // UNUSED: for DWARF
 
     worldman->SetActiveLayer(5);
-
 
     if (affectColorRate) {
         affectColorRate += affectColorCnt;
@@ -1128,8 +909,6 @@ void ccPucciguso::DrawPG()
         ccDrawEnv::active->SetFogBlend(affectColorRate, affectColor);
     }
 
-
-
     near = 0;
     if (activeCamPtr->type == 1) {
         setTransparency = 1.0f;
@@ -1139,19 +918,23 @@ void ccPucciguso::DrawPG()
     if (transDist != 0) {
         if (game->GetArea() == 0) {
             rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
-        } else {
+        }
+        else {
             rate = ccGetCameraTransparency(pos, base->width, base->height, 7000.0f, 600.0f, near);
         }
 
-        if (activeCamPtr->type == 1) { rate = 1.0f;
+        if (activeCamPtr->type == 1) {
+            rate = 1.0f;
         }
         transparency = setTransparency * rate;
         if (near) {
             (ccDrawEnv::active)->SetShadowAlpha(setTransparency);
-        } else {
+        }
+        else {
             (ccDrawEnv::active)->SetShadowAlpha(transparency);
         }
-    } else {
+    }
+    else {
         transparency = setTransparency;
         (ccDrawEnv::active)->SetShadowAlpha(setTransparency);
     }
@@ -1159,13 +942,10 @@ void ccPucciguso::DrawPG()
     anmPG->localtp = transparency;
 
     if (transparency >= 0.05f || near) {
-
         limit = base->height + 2.0f * base->height;
         ccDrawEnv::active->shadowLength = limit;
 
-
         if (hitAttribute & 0x40000) {
-
             ccDrawEnv::active->GetAmbient(amb);
             ambs[0] = amb[0] / 2.0f;
             ambs[1] = amb[1] / 2.0f;
@@ -1175,7 +955,8 @@ void ccPucciguso::DrawPG()
             anmPG->Draw();
             worldman->AwakeDistantLight();
             ccDrawEnv::active->SetAmbient(amb);
-        } else {
+        }
+        else {
             anmPG->Draw();
         }
     }
@@ -1186,7 +967,6 @@ void ccPucciguso::DrawPG()
     worldman->SetActiveLayer(0);
 }
 
-#line 1177
 inline void ccPuccigusoNote(ccPucciguso* pg, ccAnmNote* note)
 {
     switch (note->event) {
@@ -1212,9 +992,7 @@ inline void ccPuccigusoNote(ccPucciguso* pg, ccAnmNote* note)
     }
 }
 
-#line 1237
 static void ccPuccigusoCheckNote(ccAnmNote* note)
 {
-
     ccPuccigusoNote(pcgs, note);
 }

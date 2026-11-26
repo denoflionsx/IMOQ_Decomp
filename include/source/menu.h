@@ -101,7 +101,6 @@ public:
     /* 0x238 */ int itemNum;
     /* 0x23C */ int trapNum;
 
-    // Full member list, retail order, for the owning unit
     ccMenuCtrl();
     ~ccMenuCtrl();
     void InitMenuList();

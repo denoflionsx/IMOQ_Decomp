@@ -58,7 +58,6 @@ public:
 }; /* size 0x10 */
 typedef char check_size_ccEnemySkill[sizeof(ccEnemySkill) == 0x10 ? 1 : -1];
 
-#line 248
 class ccEnemy : public ccEntryObj {
 public:
     /* 0x1D0 */ ccEnemyParam eParam;
@@ -118,23 +117,22 @@ public:
     ccEnemy();
     unsigned char main();
 
-
-
-
-
-
-
-
-
-
-
-
-    virtual unsigned char freeze() { return freezeFlag != 0; }
-    virtual void think() { }
-    virtual void action() { }
-    virtual void exclusive() { }
-    virtual void note(ccAnmNote* note) { }
-#line 326
+    virtual unsigned char freeze()
+    {
+        return freezeFlag != 0;
+    }
+    virtual void think()
+    {
+    }
+    virtual void action()
+    {
+    }
+    virtual void exclusive()
+    {
+    }
+    virtual void note(ccAnmNote* note)
+    {
+    }
 
     void initEnemy(ccEntry* ent);
     void defaultThink();
@@ -174,7 +172,6 @@ public:
     void noteEnemy();
     void clearConditionEnemy();
 }; /* size 0x340 */
-#line 178
 typedef char check_size_ccEnemy[sizeof(ccEnemy) == 0x340 ? 1 : -1];
 
 class ccEnemyWpInfo {

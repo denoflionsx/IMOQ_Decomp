@@ -1,21 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 986 after 26
-#pragma name_counter 1320 after 348
-#pragma name_counter 1727 after 724
-#pragma name_counter 900026 after 922
-#pragma name_counter 1925 after 926
-#pragma name_counter 2369 after 1341
-#pragma name_counter 2566 after 1486
-#pragma name_counter 2679 after 1597
-#pragma name_counter 3174 after 2068
-#pragma name_counter 3299 after 2136
-#pragma name_counter 3512 after 2320
-#pragma name_counter 4103 after 2892
-#pragma name_counter 4154 after 2939
-#pragma name_counter 4396 after 3152
-#line 2
 #include "source/world_man.h"
 
 #include "source/eventarea.h"
@@ -97,34 +80,20 @@ WORDPARAM word_a1[] = {
 };
 
 WORDPARAM word_b1[] = {
-    { "Passed Over", 13, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -10, -10, 0xFF },
-    { "Forbidden", 14, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -8, -8, 0xFF },
-    { "Haunted", 15, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -6, -6, 0xFF },
-    { "Corrupted", 16, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -4, -4, 0xFF },
-    { "Oblivious", 17, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -2, -2, 0xFF },
-    { "Eternal", 18, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Smiling", 19, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2, 2, 0xFF },
-    { "Momentary", 20, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 4, 4, 0xFF },
-    { "Despaired", 21, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 6, 6, 0xFF },
-    { "Pagan", 22, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 7, 7, 0xFF },
-    { "Silent", 23, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 8, 8, 0xFF },
-    { "Distant", 24, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 9, 9, 0xFF },
-    { "Hopeless", 25, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 10, 10, 0xFF },
-    { "Primitive", 132, 250, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Gluttonous", 133, 250, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Hot-blooded", 134, 250, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Destroyer's", 135, 250, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Solitary", 136, 250, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Someone's", 137, 250, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Her", 138, 250, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Law's", 139, 250, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Talisman", 140, 250, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Orange", 141, 250, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Organ Market", 142, 250, 10, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Agonizing ", 143, 250, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Geothermal", 144, 250, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Golden", 145, 250, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Passionate", 296, 250, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Passed Over", 13, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -10, -10, 0xFF }, { "Forbidden", 14, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -8, -8, 0xFF },
+    { "Haunted", 15, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -6, -6, 0xFF },       { "Corrupted", 16, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -4, -4, 0xFF },
+    { "Oblivious", 17, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -2, -2, 0xFF },     { "Eternal", 18, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Smiling", 19, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2, 2, 0xFF },         { "Momentary", 20, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 4, 4, 0xFF },
+    { "Despaired", 21, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 6, 6, 0xFF },       { "Pagan", 22, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 7, 7, 0xFF },
+    { "Silent", 23, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 8, 8, 0xFF },          { "Distant", 24, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 9, 9, 0xFF },
+    { "Hopeless", 25, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 10, 10, 0xFF },      { "Primitive", 132, 250, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Gluttonous", 133, 250, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },     { "Hot-blooded", 134, 250, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Destroyer's", 135, 250, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },    { "Solitary", 136, 250, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Someone's", 137, 250, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },      { "Her", 138, 250, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Law's", 139, 250, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },          { "Talisman", 140, 250, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Orange", 141, 250, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },         { "Organ Market", 142, 250, 10, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Agonizing ", 143, 250, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },     { "Geothermal", 144, 250, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Golden", 145, 250, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },         { "Passionate", 296, 250, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
 };
 
 WORDPARAM word_c1[] = {
@@ -159,113 +128,65 @@ WORDPARAM word_c1[] = {
 };
 
 WORDPARAM word_a2[] = {
-    { "Soaring Sky", 39, 750, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -10, 0xFF },
-    { "Dolorous", 40, 750, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -4, 0xFF },
-    { "Nameless", 41, 750, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -3, 0xFF },
-    { "Resurrecting", 42, 750, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -2, 0xFF },
-    { "Merciless", 43, 750, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -1, 0xFF },
-    { "Dying", 44, 750, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Dazzling", 45, 750, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2, 0xFF },
-    { "Blooming", 46, 750, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 4, 0xFF },
-    { "Scattering ", 47, 750, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 6, 0xFF },
-    { "Pulsating", 48, 750, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 8, 0xFF },
-    { "Stalking", 161, 300, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Bitter", 162, 300, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Barking", 163, 300, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Reckless", 164, 300, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Perceived ", 165, 300, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Generous", 166, 300, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Obedient", 167, 300, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Outpouring", 168, 300, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Capricious", 169, 300, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Predatory", 170, 300, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Entwined ", 171, 300, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Abrasive", 172, 300, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Lightless", 173, 300, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Shapeless", 174, 300, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Soaring Sky", 39, 750, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -10, 0xFF },   { "Dolorous", 40, 750, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -4, 0xFF },
+    { "Nameless", 41, 750, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -3, 0xFF },       { "Resurrecting", 42, 750, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -2, 0xFF },
+    { "Merciless", 43, 750, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -1, 0xFF },      { "Dying", 44, 750, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Dazzling", 45, 750, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2, 0xFF },        { "Blooming", 46, 750, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 4, 0xFF },
+    { "Scattering ", 47, 750, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 6, 0xFF },     { "Pulsating", 48, 750, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 8, 0xFF },
+    { "Stalking", 161, 300, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Bitter", 162, 300, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Barking", 163, 300, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },     { "Reckless", 164, 300, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Perceived ", 165, 300, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, { "Generous", 166, 300, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Obedient", 167, 300, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Outpouring", 168, 300, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Capricious", 169, 300, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Predatory", 170, 300, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Entwined ", 171, 300, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },   { "Abrasive", 172, 300, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Lightless", 173, 300, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },   { "Shapeless", 174, 300, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Bottomless", 175, 300, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
 WORDPARAM word_b2[] = {
-    { "Bounded", 49, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -10, 0xFF, 0xFF },
-    { "Evil Eyed", 50, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, -8, 0xFF, 0xFF },
-    { "Seeker's", 51, 700, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF, -6, 0xFF, 0xFF },
-    { "Confused", 52, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -4, 0xFF, 0xFF },
-    { "Grieving", 53, 700, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF, -2, 0xFF, 0xFF },
-    { "Madness", 54, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF },
-    { "Sage's", 55, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF },
-    { "Promised", 56, 700, 0xFF, 0, 7, 0xFF, 0xFF, 0xFF, 6, 0xFF, 0xFF },
-    { "Fossil's", 57, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, 8, 0xFF, 0xFF },
-    { "Worst", 58, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, 10, 0xFF, 0xFF },
-    { "Guffawing", 176, 250, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Light Trap", 177, 250, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Soul", 178, 250, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Dusk", 179, 250, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Bemused", 180, 250, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Astigmatic", 181, 250, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Fatal", 182, 250, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Unending", 183, 250, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Survivor's", 184, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sacred ", 185, 250, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Miracle", 186, 250, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "His", 187, 250, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Ghostly", 188, 250, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Vengeful", 189, 250, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Bounded", 49, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -10, 0xFF, 0xFF },   { "Evil Eyed", 50, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, -8, 0xFF, 0xFF },
+    { "Seeker's", 51, 700, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF, -6, 0xFF, 0xFF },   { "Confused", 52, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -4, 0xFF, 0xFF },
+    { "Grieving", 53, 700, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF, -2, 0xFF, 0xFF },   { "Madness", 54, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF },
+    { "Sage's", 55, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF },      { "Promised", 56, 700, 0xFF, 0, 7, 0xFF, 0xFF, 0xFF, 6, 0xFF, 0xFF },
+    { "Fossil's", 57, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, 8, 0xFF, 0xFF },    { "Worst", 58, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, 10, 0xFF, 0xFF },
+    { "Guffawing", 176, 250, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Light Trap", 177, 250, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Soul", 178, 250, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },       { "Dusk", 179, 250, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Bemused", 180, 250, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Astigmatic", 181, 250, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Fatal", 182, 250, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },      { "Unending", 183, 250, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Survivor's", 184, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, { "Sacred ", 185, 250, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Miracle", 186, 250, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "His", 187, 250, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Ghostly", 188, 250, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Vengeful", 189, 250, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Fantasy", 190, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
 WORDPARAM word_c2[] = {
-    { "Abyss", 297, 650, 0xFF, 0, 0xFF, 0xFF, 0xFF, 1, 0xFF, 0xFF, 0xFF },
-    { "Widow", 59, 650, 5, 0, 0xFF, 0xFF, 0xFF, 1, 0xFF, 0xFF, 0xFF },
-    { "Prairie", 60, 650, 10, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },
-    { "Judgment", 61, 650, 2, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },
-    { "Furnace", 62, 650, 0, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },
-    { "Haunted Land", 63, 650, 4, 0, 0xFF, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF },
-    { "Arctic", 64, 650, 5, 0, 0xFF, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF },
-    { "Walkway", 65, 650, 10, 0, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF, 0xFF },
-    { "Milestone", 66, 650, 3, 0, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF, 0xFF },
-    { "Core", 67, 650, 1, 0, 0xFF, 0xFF, 0xFF, 5, 0xFF, 0xFF, 0xFF },
-    { "Dead Lands", 191, 200, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Limit", 192, 200, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Kaleidoscope", 193, 200, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Impulse", 194, 200, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Feeling", 195, 200, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Corridor", 196, 200, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Drift", 197, 200, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Cat Market", 198, 200, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Sanctum", 199, 200, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Footstep", 200, 200, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Remains", 201, 200, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Cabbage", 202, 200, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Sand Trap", 203, 200, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Raw Ore ", 204, 200, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Mirror World", 205, 200, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Wavemaster", 299, 910, 2, 0, 0xFF, 0xFF, 0xFF, 5, 0xFF, 0xFF, 0xFF },
+    { "Abyss", 297, 650, 0xFF, 0, 0xFF, 0xFF, 0xFF, 1, 0xFF, 0xFF, 0xFF },     { "Widow", 59, 650, 5, 0, 0xFF, 0xFF, 0xFF, 1, 0xFF, 0xFF, 0xFF },
+    { "Prairie", 60, 650, 10, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },      { "Judgment", 61, 650, 2, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },
+    { "Furnace", 62, 650, 0, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },       { "Haunted Land", 63, 650, 4, 0, 0xFF, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF },
+    { "Arctic", 64, 650, 5, 0, 0xFF, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF },        { "Walkway", 65, 650, 10, 0, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF, 0xFF },
+    { "Milestone", 66, 650, 3, 0, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF, 0xFF },     { "Core", 67, 650, 1, 0, 0xFF, 0xFF, 0xFF, 5, 0xFF, 0xFF, 0xFF },
+    { "Dead Lands", 191, 200, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },   { "Limit", 192, 200, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Kaleidoscope", 193, 200, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, { "Impulse", 194, 200, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Feeling", 195, 200, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },      { "Corridor", 196, 200, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Drift", 197, 200, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },        { "Cat Market", 198, 200, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Sanctum", 199, 200, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },      { "Footstep", 200, 200, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Remains", 201, 200, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },      { "Cabbage", 202, 200, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Sand Trap", 203, 200, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },    { "Raw Ore ", 204, 200, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Mirror World", 205, 200, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, { "Wavemaster", 299, 910, 2, 0, 0xFF, 0xFF, 0xFF, 5, 0xFF, 0xFF, 0xFF },
 };
 
 WORDPARAM word_a3[] = {
-    { "Chatting", 68, 600, 0xFF, 0, 3, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF },
-    { "Tested", 69, 600, 0xFF, 0, 0, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },
-    { "Turbulent", 70, 600, 0xFF, 0, 4, 0xFF, 0xFF, 2, 0xFF, 6, 0xFF },
-    { "Rising", 71, 600, 0xFF, 0, 1, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF },
-    { "Sorrowful", 72, 600, 0xFF, 0, 0, 0xFF, 0xFF, 3, 0xFF, 6, 0xFF },
-    { "Fleeting", 73, 600, 0xFF, 0, 7, 0xFF, 0xFF, 4, 0xFF, 2, 0xFF },
-    { "Resonating", 74, 600, 0xFF, 0, 1, 0xFF, 0xFF, 5, 0xFF, 4, 0xFF },
-    { "Attracting", 206, 300, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Spun", 207, 300, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Lost", 208, 300, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Incessant", 209, 300, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Seeding", 210, 300, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Clean", 211, 300, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Solemn", 212, 300, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Unusual", 213, 300, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Dripping", 214, 300, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Ancient", 215, 300, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Billowing", 216, 300, 10, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Jealous", 217, 300, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Mimic", 218, 300, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Corroded", 219, 300, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Cracked", 220, 300, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Chatting", 68, 600, 0xFF, 0, 3, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF },      { "Tested", 69, 600, 0xFF, 0, 0, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },
+    { "Turbulent", 70, 600, 0xFF, 0, 4, 0xFF, 0xFF, 2, 0xFF, 6, 0xFF },     { "Rising", 71, 600, 0xFF, 0, 1, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF },
+    { "Sorrowful", 72, 600, 0xFF, 0, 0, 0xFF, 0xFF, 3, 0xFF, 6, 0xFF },     { "Fleeting", 73, 600, 0xFF, 0, 7, 0xFF, 0xFF, 4, 0xFF, 2, 0xFF },
+    { "Resonating", 74, 600, 0xFF, 0, 1, 0xFF, 0xFF, 5, 0xFF, 4, 0xFF },    { "Attracting", 206, 300, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Spun", 207, 300, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },      { "Lost", 208, 300, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Incessant", 209, 300, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, { "Seeding", 210, 300, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Clean", 211, 300, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },     { "Solemn", 212, 300, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Unusual", 213, 300, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },   { "Dripping", 214, 300, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Ancient", 215, 300, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },   { "Billowing", 216, 300, 10, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Jealous", 217, 300, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },   { "Mimic", 218, 300, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Corroded", 219, 300, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },  { "Cracked", 220, 300, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
 };
 
 WORDPARAM word_b3[] = {
@@ -296,56 +217,33 @@ WORDPARAM word_b3[] = {
 };
 
 WORDPARAM word_c3[] = {
-    { "Twins", 82, 500, 7, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Valkyrie", 83, 500, 4, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Ice Wall", 84, 500, 6, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sipping Bug", 85, 500, 8, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Arena", 86, 500, 0, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Chaos", 87, 500, 9, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Grasslands", 88, 500, 10, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Neigh", 236, 200, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "500 Lohan", 237, 200, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Trajectory", 238, 200, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Projection", 239, 200, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Alchemy", 240, 200, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Crossroad", 241, 200, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Ringing Ears", 242, 200, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Hog's Run", 243, 200, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Ebb and Flow", 244, 200, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Tragedy", 245, 200, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Ridgeline", 246, 200, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Clavicle", 247, 200, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Compass", 248, 200, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Battlefield", 249, 200, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Whale", 250, 200, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Twins", 82, 500, 7, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },       { "Valkyrie", 83, 500, 4, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Ice Wall", 84, 500, 6, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Sipping Bug", 85, 500, 8, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Arena", 86, 500, 0, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },       { "Chaos", 87, 500, 9, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Grasslands", 88, 500, 10, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, { "Neigh", 236, 200, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "500 Lohan", 237, 200, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },     { "Trajectory", 238, 200, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Projection", 239, 200, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Alchemy", 240, 200, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Crossroad", 241, 200, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },     { "Ringing Ears", 242, 200, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Hog's Run", 243, 200, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },     { "Ebb and Flow", 244, 200, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Tragedy", 245, 200, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },       { "Ridgeline", 246, 200, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Clavicle", 247, 200, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },      { "Compass", 248, 200, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Battlefield", 249, 200, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },   { "Whale", 250, 200, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Virgin", 302, 500, 10, 0, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
 WORDPARAM word_a4[] = {
-    { "Bigoted", 89, 450, 0xFF, 5, 0xFF, 2, 0xFF, 1, 0xFF, 0xFF, 1 },
-    { "Screaming", 90, 450, 0xFF, 5, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0 },
-    { "Cruel", 91, 450, 0xFF, 6, 0xFF, 1, 0xFF, 2, 0xFF, 0xFF, 1 },
-    { "Splendid", 92, 450, 0xFF, 7, 0xFF, 1, 0xFF, 3, 0xFF, 0xFF, 2 },
-    { "Dreaming", 93, 450, 0xFF, 7, 0xFF, 0, 0xFF, 3, 0xFF, 0xFF, 1 },
-    { "Muted", 94, 450, 0xFF, 7, 0xFF, 2, 0xFF, 3, 0xFF, 0xFF, 0 },
-    { "Rotting", 95, 450, 0xFF, 7, 0xFF, 1, 0xFF, 3, 0xFF, 0xFF, 0xFF },
-    { "Graceful", 96, 450, 0xFF, 8, 0xFF, 2, 0xFF, 4, 0xFF, 0xFF, 1 },
-    { "Reincarnated", 97, 450, 0xFF, 10, 0xFF, 0, 0xFF, 5, 0xFF, 0xFF, 2 },
-    { "Intimidating", 251, 300, 0xFF, 6, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sickened", 252, 300, 0xFF, 7, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Plundered", 253, 300, 0xFF, 8, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Excessive", 254, 300, 0xFF, 9, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Strayed", 0xFF, 300, 0xFF, 10, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Vaguely", 256, 300, 0xFF, 1, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Secretive", 257, 300, 0xFF, 2, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sleepless", 258, 300, 0xFF, 3, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Mysterious", 259, 300, 0xFF, 4, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Writhing", 260, 300, 0xFF, 5, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Unspeakable", 261, 300, 0xFF, 6, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Strange", 262, 300, 0xFF, 7, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Unenduring", 263, 300, 0xFF, 8, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Breezing", 264, 300, 0xFF, 9, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Unmatched", 265, 300, 0xFF, 10, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Bigoted", 89, 450, 0xFF, 5, 0xFF, 2, 0xFF, 1, 0xFF, 0xFF, 1 },       { "Screaming", 90, 450, 0xFF, 5, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0 },
+    { "Cruel", 91, 450, 0xFF, 6, 0xFF, 1, 0xFF, 2, 0xFF, 0xFF, 1 },         { "Splendid", 92, 450, 0xFF, 7, 0xFF, 1, 0xFF, 3, 0xFF, 0xFF, 2 },
+    { "Dreaming", 93, 450, 0xFF, 7, 0xFF, 0, 0xFF, 3, 0xFF, 0xFF, 1 },      { "Muted", 94, 450, 0xFF, 7, 0xFF, 2, 0xFF, 3, 0xFF, 0xFF, 0 },
+    { "Rotting", 95, 450, 0xFF, 7, 0xFF, 1, 0xFF, 3, 0xFF, 0xFF, 0xFF },    { "Graceful", 96, 450, 0xFF, 8, 0xFF, 2, 0xFF, 4, 0xFF, 0xFF, 1 },
+    { "Reincarnated", 97, 450, 0xFF, 10, 0xFF, 0, 0xFF, 5, 0xFF, 0xFF, 2 }, { "Intimidating", 251, 300, 0xFF, 6, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Sickened", 252, 300, 0xFF, 7, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Plundered", 253, 300, 0xFF, 8, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Excessive", 254, 300, 0xFF, 9, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, { "Strayed", 0xFF, 300, 0xFF, 10, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Vaguely", 256, 300, 0xFF, 1, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },   { "Secretive", 257, 300, 0xFF, 2, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Sleepless", 258, 300, 0xFF, 3, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, { "Mysterious", 259, 300, 0xFF, 4, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Writhing", 260, 300, 0xFF, 5, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Unspeakable", 261, 300, 0xFF, 6, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Strange", 262, 300, 0xFF, 7, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },   { "Unenduring", 263, 300, 0xFF, 8, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Breezing", 264, 300, 0xFF, 9, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Unmatched", 265, 300, 0xFF, 10, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
 WORDPARAM word_b4[] = {
@@ -378,30 +276,18 @@ WORDPARAM word_b4[] = {
 };
 
 WORDPARAM word_c4[] = {
-    { "Capsule", 107, 350, 0xFF, 9, 7, 0xFF, 0xFF, 1, 0xFF, 5, 0xFF },
-    { "Fate Castle", 108, 350, 0xFF, 8, 7, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF },
-    { "Scars", 109, 350, 0xFF, 7, 7, 0xFF, 0xFF, 1, 0xFF, 7, 0xFF },
-    { "Nobleman", 110, 350, 0xFF, 6, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
-    { "Grave Stone", 111, 350, 0xFF, 5, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
-    { "Dry Sea", 112, 350, 0xFF, 4, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
-    { "Sacrifice", 113, 350, 0xFF, 3, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
-    { "Fallen Angel", 114, 350, 0xFF, 2, 7, 0xFF, 0xFF, 1, 0xFF, 9, 0xFF },
-    { "Altar", 115, 350, 0xFF, 1, 7, 0xFF, 0xFF, 1, 0xFF, 10, 0xFF },
-    { "Fort", 281, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Stray Bull", 282, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Excavation", 283, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Duel", 284, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Secret Tower", 285, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Pure Defense", 286, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Downy Growth", 287, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Safe Haven", 288, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Lyric Poet", 289, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Code", 290, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Treasury", 291, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Night Grass", 292, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Crack", 293, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Frontline", 294, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Den", 295, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Capsule", 107, 350, 0xFF, 9, 7, 0xFF, 0xFF, 1, 0xFF, 5, 0xFF },         { "Fate Castle", 108, 350, 0xFF, 8, 7, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF },
+    { "Scars", 109, 350, 0xFF, 7, 7, 0xFF, 0xFF, 1, 0xFF, 7, 0xFF },           { "Nobleman", 110, 350, 0xFF, 6, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
+    { "Grave Stone", 111, 350, 0xFF, 5, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },     { "Dry Sea", 112, 350, 0xFF, 4, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
+    { "Sacrifice", 113, 350, 0xFF, 3, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },       { "Fallen Angel", 114, 350, 0xFF, 2, 7, 0xFF, 0xFF, 1, 0xFF, 9, 0xFF },
+    { "Altar", 115, 350, 0xFF, 1, 7, 0xFF, 0xFF, 1, 0xFF, 10, 0xFF },          { "Fort", 281, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Stray Bull", 282, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },   { "Excavation", 283, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Duel", 284, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },         { "Secret Tower", 285, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Pure Defense", 286, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, { "Downy Growth", 287, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Safe Haven", 288, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },   { "Lyric Poet", 289, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Code", 290, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },         { "Treasury", 291, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Night Grass", 292, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },  { "Crack", 293, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Frontline", 294, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },    { "Den", 295, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
     { "Knights", 301, 930, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
@@ -565,108 +451,43 @@ EVENTAREACCS eventAreaCCS[] = {
 };
 
 FIELD_INFO FIELDINFO[] = {
-    { "FIELD_A.CCS", "BG_A?.CCS", 4 },
-    { "FIELD_B.CCS", "BG_B?.CCS", 4 },
-    { "FIELD_C.CCS", "BG_C?.CCS", 4 },
-    { "FIELD_D.CCS", "BG_D?.CCS", 4 },
-    { "FIELD_P.CCS", "BG_P?.CCS", 8 },
-    { "FIELD_G.CCS", "BG_G?.CCS", 6 },
-    { "FIELD_H.CCS", "BG_H?.CCS", 6 },
-    { "FIELD_I.CCS", "BG_I?.CCS", 8 },
-    { "FIELD_K.CCS", "BG_K?.CCS", 8 },
-    { "FIELD_M.CCS", "BG_M?.CCS", 8 },
-    { "FIELD_P.CCS", "BG_P?.CCS", 8 },
+    { "FIELD_A.CCS", "BG_A?.CCS", 4 }, { "FIELD_B.CCS", "BG_B?.CCS", 4 }, { "FIELD_C.CCS", "BG_C?.CCS", 4 }, { "FIELD_D.CCS", "BG_D?.CCS", 4 },
+    { "FIELD_P.CCS", "BG_P?.CCS", 8 }, { "FIELD_G.CCS", "BG_G?.CCS", 6 }, { "FIELD_H.CCS", "BG_H?.CCS", 6 }, { "FIELD_I.CCS", "BG_I?.CCS", 8 },
+    { "FIELD_K.CCS", "BG_K?.CCS", 8 }, { "FIELD_M.CCS", "BG_M?.CCS", 8 }, { "FIELD_P.CCS", "BG_P?.CCS", 8 },
 };
 
 FIELD_INFO FIELDINFO2[] = {
-    { "FIELD_A1.CCS", "BG_A1_?", 4 },
-    { "FIELD_B1.CCS", "BG_B1_?", 4 },
-    { "FIELD_C1.CCS", "BG_C1_?", 4 },
-    { "FIELD_D1.CCS", "BG_D1_?", 4 },
-    { "FIELD_P1.CCS", "BG_P1_?", 8 },
-    { "FIELD_G1.CCS", "BG_G1_?", 6 },
-    { "FIELD_H1.CCS", "BG_H1_?", 6 },
-    { "FIELD_I1.CCS", "BG_I1_?", 8 },
-    { "FIELD_K1.CCS", "BG_K1_?", 8 },
-    { "FIELD_M1.CCS", "BG_M1_?", 8 },
-    { "FIELD_P1.CCS", "BG_P1_?", 8 },
+    { "FIELD_A1.CCS", "BG_A1_?", 4 }, { "FIELD_B1.CCS", "BG_B1_?", 4 }, { "FIELD_C1.CCS", "BG_C1_?", 4 }, { "FIELD_D1.CCS", "BG_D1_?", 4 },
+    { "FIELD_P1.CCS", "BG_P1_?", 8 }, { "FIELD_G1.CCS", "BG_G1_?", 6 }, { "FIELD_H1.CCS", "BG_H1_?", 6 }, { "FIELD_I1.CCS", "BG_I1_?", 8 },
+    { "FIELD_K1.CCS", "BG_K1_?", 8 }, { "FIELD_M1.CCS", "BG_M1_?", 8 }, { "FIELD_P1.CCS", "BG_P1_?", 8 },
 };
 
 char* DungeonName[] = {
-    "sd1.ccs",
-    "sd1",
-    "sd2.ccs",
-    "sd2",
-    "sd3.ccs",
-    "sd3",
-    "sd5.ccs",
-    "sd5",
-    "sd6.ccs",
-    "sd6",
-    "sd7.ccs",
-    "sd7",
-    "sd8.ccs",
-    "sd8",
-    "sda.ccs",
-    "sda",
-    "sd4.ccs",
-    "sd4",
-    "sd9.ccs",
-    "sd9",
+    "sd1.ccs", "sd1", "sd2.ccs", "sd2", "sd3.ccs", "sd3", "sd5.ccs", "sd5", "sd6.ccs", "sd6",
+    "sd7.ccs", "sd7", "sd8.ccs", "sd8", "sda.ccs", "sda", "sd4.ccs", "sd4", "sd9.ccs", "sd9",
 };
 
 char* DungeonName2[] = {
-    "sd1a.ccs",
-    "sd1a",
-    "sd2a.ccs",
-    "sd2a",
-    "sd3a.ccs",
-    "sd3a",
-    "sd5a.ccs",
-    "sd5a",
-    "sd6a.ccs",
-    "sd6a",
-    "sd7a.ccs",
-    "sd7a",
-    "sd8a.ccs",
-    "sd8a",
-    "sdaa.ccs",
-    "sdaa",
-    "sd4a.ccs",
-    "sd4a",
-    "sd4a.ccs",
-    "sd4a",
+    "sd1a.ccs", "sd1a", "sd2a.ccs", "sd2a", "sd3a.ccs", "sd3a", "sd5a.ccs", "sd5a", "sd6a.ccs", "sd6a",
+    "sd7a.ccs", "sd7a", "sd8a.ccs", "sd8a", "sdaa.ccs", "sdaa", "sd4a.ccs", "sd4a", "sd4a.ccs", "sd4a",
 };
 
 char* TownCCS[] = {
-    "town01.ccs",
-    "town02.ccs",
-    "town03.ccs",
-    "town04.ccs",
-    "town05.ccs",
+    "town01.ccs", "town02.ccs", "town03.ccs", "town04.ccs", "town05.ccs",
 };
 
 char* TownDCCS[] = {
-    "town01d.ccs",
-    "town02d.ccs",
-    "town03d.ccs",
-    "town04d.ccs",
-    "town05.ccs",
+    "town01d.ccs", "town02d.ccs", "town03d.ccs", "town04d.ccs", "town05.ccs",
 };
 
 char* tobjName[] = {
-    "t1.ccs",
-    "t2.ccs",
-    "se3_5wh1",
-    "t4.ccs",
-    "t5.ccs",
+    "t1.ccs", "t2.ccs", "se3_5wh1", "t4.ccs", "t5.ccs",
 };
 
 unsigned int seed = 13;
 int randcnt;
 
 // Drives all field and dungeon generation
-#line 482
 unsigned int fieldrand(unsigned int range)
 {
     randcnt++;
@@ -674,13 +495,6 @@ unsigned int fieldrand(unsigned int range)
     return seed % range;
 }
 
-// FAKEMATCH
-static int DroppedCount()
-{
-    return ccSys->count;
-}
-
-#line 531
 void MoveTexture(MOVETEX* tex, ccStream* ccs)
 {
     ccMaterial* mat;
@@ -688,8 +502,12 @@ void MoveTexture(MOVETEX* tex, ccStream* ccs)
     tex->u += tex->u_step;
     tex->v += tex->v_step;
 
-    if (tex->u > 1.0f) { tex->u = 0.0f; }
-    if (tex->v > 1.0f) { tex->v = 0.0f; }
+    if (tex->u > 1.0f) {
+        tex->u = 0.0f;
+    }
+    if (tex->v > 1.0f) {
+        tex->v = 0.0f;
+    }
 
     mat = (ccMaterial*)ccs->GetSubstAdrsF(tex->matname, 0);
 
@@ -697,7 +515,6 @@ void MoveTexture(MOVETEX* tex, ccStream* ccs)
     mat->v = Ftoi12(tex->v) - mat->chunk->cropV;
 }
 
-#line 549
 WORLD_MAN::WORLD_MAN()
 {
     int i;
@@ -707,8 +524,10 @@ WORLD_MAN::WORLD_MAN()
     world = 0;
     eventmap = 0;
 
-    for (i = 0; i < 4; entryFlag[i++] = 0) { }
-    for (i = 0; i < 3; dungeon[i++] = 0) { }
+    for (i = 0; i < 4; entryFlag[i++] = 0) {
+    }
+    for (i = 0; i < 3; dungeon[i++] = 0) {
+    }
 
     bgnum = 0;
     GateNum = 0;
@@ -719,25 +538,11 @@ WORLD_MAN::WORLD_MAN()
 
     dof = new ccBufferSampling;
 
-
-
-
-
-
-
-
-
-
     dof->SetShade(0, 896, 0, 8, 7, 3000.0f, 0x48808080);
 
     dof2 = new ccBufferSampling;
 
     dof2->SetShade(0, 896, 0, 7, 6, 6000.0f, 0x48808080);
-
-
-
-
-
 
     dungeonType[0] = 0;
     dungeonType[1] = 0;
@@ -748,15 +553,11 @@ WORLD_MAN::WORLD_MAN()
     memset(wordparam, 0, sizeof(WORDPARAM));
 
     transMode = 0;
-
 }
 
-#line 614
 void WORLD_MAN::Quit()
 {
     int i;
-
-
 
     for (i = 0; i < 10; i++) {
         delete bgLayer[i];
@@ -784,7 +585,6 @@ void WORLD_MAN::Quit()
         delete shadow2;
         shadow2 = 0;
     }
-
 
     switch (game->GetArea()) {
     case 0:
@@ -851,7 +651,9 @@ void WORLD_MAN::Quit()
         }
         break;
     case 2:
-        if (world) { delete world; }
+        if (world) {
+            delete world;
+        }
         world = 0;
         DeleteEvent();
         eventmap = 0;
@@ -914,30 +716,13 @@ void WORLD_MAN::Quit()
         }
         break;
     }
-
-
 }
-#line 703
 
-#line 782
 void WORLD_MAN::Init()
 {
     int err;
 
     mirageFlag = 0;
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     warpFlag = 0;
 
@@ -958,7 +743,6 @@ void WORLD_MAN::Init()
 
     seed = ccSys->count;
     for (;;) {
-
         SimGenerateCode(
             word_a1[fieldrand(sizeof(word_a1) / sizeof(WORDPARAM))].ID,
             word_b1[fieldrand(sizeof(word_b1) / sizeof(WORDPARAM))].ID,
@@ -970,7 +754,9 @@ void WORLD_MAN::Init()
             continue;
         }
         if (fieldtype != 4) {
-            break; } }
+            break;
+        }
+    }
     if (game->GetField()) {
         eventAreaNumber = game->GetField();
         SetABC();
@@ -978,12 +764,7 @@ void WORLD_MAN::Init()
     randcnt = 0;
 
     SetDungeonTypeFromField();
-
-
-
-
 }
-#line 746
 
 static inline EVENTAREA_INFO* FindEventAreaInfo(int field)
 {
@@ -996,29 +777,30 @@ static inline EVENTAREA_INFO* FindEventAreaInfo(int field)
     return 0;
 }
 
-#line 846
 int WORLD_MAN::IsProtectArea()
 {
     EVENTAREA_INFO* info;
 
     info = FindEventAreaInfo(eventAreaNumber);
 
-    if (eventAreaNumber == 0) { return 0; }
-    if (!info) { return 0; }
-    if (info->protect[1] == 0) { return 0; }
+    if (eventAreaNumber == 0) {
+        return 0;
+    }
+    if (!info) {
+        return 0;
+    }
+    if (info->protect[1] == 0) {
+        return 0;
+    }
 
     return 1;
 }
 
-#line 929
 void WORLD_MAN::SetDungeonTypeFromField()
 {
     EVENTAREA_INFO* info;
 
     info = FindEventAreaInfo(eventAreaNumber);
-
-
-
 
     if (eventAreaNumber == 0) {
         switch (fieldtype) {
@@ -1080,40 +862,71 @@ void WORLD_MAN::SetDungeonTypeFromField()
         default:
             switch (fieldtype) {
             case 0:
-                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 6;
-                else { dungeonType[0] = 2;
-                } break;
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 6;
+                }
+                else {
+                    dungeonType[0] = 2;
+                }
+                break;
             case 1:
-                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 5;
-                else { dungeonType[0] = 1;
-                } break;
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 5;
+                }
+                else {
+                    dungeonType[0] = 1;
+                }
+                break;
             case 9:
-                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 6;
-                else { dungeonType[0] = 2;
-                } break;
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 6;
+                }
+                else {
+                    dungeonType[0] = 2;
+                }
+                break;
             case 2:
             case 3:
             case 8:
-                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 7;
-                else { dungeonType[0] = 3;
-                } break;
-            case 4:
-                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 9;
-                else { dungeonType[0] = 8;
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 7;
                 }
-                if (info->flag == 3 || saveData->crisis) dungeonType[1] = 6;
-                else { dungeonType[1] = 2;
-                } break;
+                else {
+                    dungeonType[0] = 3;
+                }
+                break;
+            case 4:
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 9;
+                }
+                else {
+                    dungeonType[0] = 8;
+                }
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[1] = 6;
+                }
+                else {
+                    dungeonType[1] = 2;
+                }
+                break;
             case 5:
             case 6:
-                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 5;
-                else { dungeonType[0] = 1;
-                } break;
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 5;
+                }
+                else {
+                    dungeonType[0] = 1;
+                }
+                break;
             case 7:
             case 10:
-                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 4;
-                else { dungeonType[0] = 0;
-                } break;
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 4;
+                }
+                else {
+                    dungeonType[0] = 0;
+                }
+                break;
             default:
                 dungeonType[0] = 4;
                 break;
@@ -1121,17 +934,13 @@ void WORLD_MAN::SetDungeonTypeFromField()
             break;
         }
     }
-
-
 }
 
-#line 1043
 EVENTAREA_INFO* WORLD_MAN::GetEventAreaInfo()
 {
     return FindEventAreaInfo(eventAreaNumber);
 }
 
-#line 1047
 EVENTAREA_INFO* WORLD_MAN::GetEventAreaInfo(int n)
 {
     return FindEventAreaInfo(n);
@@ -1148,13 +957,10 @@ static inline EVENTAREACCS* FindEventAreaCCS(int code)
     return 0;
 }
 
-#line 1054
 void WORLD_MAN::RequestCCS(int f)
 {
     EVENTAREA_INFO* info;
     EVENTAREACCS* evarea;
-
-
 
     ccAddFileListName(0, "xallow0.ccs");
 
@@ -1163,12 +969,10 @@ void WORLD_MAN::RequestCCS(int f)
 
         if (saveData->crisis) {
             ccAddFileListName(15, TownDCCS[game->GetTown()]);
-        } else {
+        }
+        else {
             ccAddFileListName(15, TownCCS[game->GetTown()]);
         }
-
-
-
 
         switch (game->GetTown()) {
         case 0:
@@ -1189,15 +993,14 @@ void WORLD_MAN::RequestCCS(int f)
         info = FindEventAreaInfo(eventAreaNumber);
 
         if (game->GetField()) {
-
             if (info->model == 0) {
                 if (info->flag == 3 || saveData->crisis) {
-
                     FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
 
                     ccAddFileListName(16, FIELDINFO2[fieldtype].ccsname);
                     ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
-                } else {
+                }
+                else {
                     ccAddFileListName(16, FIELDINFO[fieldtype].ccsname);
 
                     FIELDINFO[fieldtype].backname[4] = bgnum + '1';
@@ -1206,7 +1009,8 @@ void WORLD_MAN::RequestCCS(int f)
 
                 if (game->GetServer() == 0 || game->GetServer() == 1 || game->GetServer() == 2 || game->GetServer() == 3 || game->GetServer() == 4) {
                     ccAddFileListName(16, tobjName[game->GetServer()]);
-                } ccAddFileListName(16, "field_eff.CCS");
+                }
+                ccAddFileListName(16, "field_eff.CCS");
 
                 if (fieldtype == 0 || fieldtype == 1 || fieldtype == 2 || fieldtype == 3) {
                     ccAddFileListName(16, "sfzair1.CCS");
@@ -1224,14 +1028,14 @@ void WORLD_MAN::RequestCCS(int f)
                 }
                 ccAddFileListName(15, "town_z.CCS");
             }
-
         }
         else {
             if (worldman->hackFlag != 3) {
                 ccAddFileListName(16, FIELDINFO[fieldtype].ccsname);
                 FIELDINFO[fieldtype].backname[4] = bgnum + '1';
                 ccAddFileListName(16, FIELDINFO[fieldtype].backname);
-            } else {
+            }
+            else {
                 FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
                 ccAddFileListName(16, FIELDINFO2[fieldtype].ccsname);
                 ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
@@ -1243,27 +1047,22 @@ void WORLD_MAN::RequestCCS(int f)
 
             if (fieldtype == 0 || fieldtype == 1 || fieldtype == 2 || fieldtype == 3) {
                 ccAddFileListName(16, "sfzair1.CCS");
-            } }
+            }
+        }
         break;
     case 2:
 
-
         SetDungeonTexClut();
 
-
-
-
-
-
-        if (texType == 1) { ccAddFileListName(17, DungeonName2[dungeonType[game->GetDungeon()] * 2]); }
-        else { ccAddFileListName(17, DungeonName[dungeonType[game->GetDungeon()] * 2]);
+        if (texType == 1) {
+            ccAddFileListName(17, DungeonName2[dungeonType[game->GetDungeon()] * 2]);
+        }
+        else {
+            ccAddFileListName(17, DungeonName[dungeonType[game->GetDungeon()] * 2]);
         }
         if (dungeonType[game->GetDungeon()] == 8 || dungeonType[game->GetDungeon()] == 9) {
             ccAddFileListName(16, "field_eff.CCS");
         }
-
-
-
 
         switch (eventAreaNumber) {
         case 16:
@@ -1289,17 +1088,14 @@ void WORLD_MAN::RequestCCS(int f)
             break;
         case 48:
 
-
-
-            if (game->GetDungeon() == 1) { ccAddFileListName(18, "se2_2.ccs");
+            if (game->GetDungeon() == 1) {
+                ccAddFileListName(18, "se2_2.ccs");
             }
             break;
         }
         break;
     }
-
 }
-#line 1193
 
 void WORLD_MAN::RoomSelect(int floor, int block)
 {
@@ -1313,7 +1109,6 @@ void WORLD_MAN::RoomSelect(int floor, int block)
     game->ChangeScene(-2, -2, -2, -2, floor, block);
 }
 
-#line 1219
 void WORLD_MAN::Enter(float* pos)
 {
     EVENTAREA_INFO* info;
@@ -1325,22 +1120,18 @@ void WORLD_MAN::Enter(float* pos)
         break;
     case 1:
 
-
-
-
         eventAreaNumber = game->GetField();
         info = FindEventAreaInfo(eventAreaNumber);
 
         if (game->GetField()) {
-
-
             if (info->model == 1) {
                 switch (eventAreaNumber) {
                 case 15:
                     if (game->GetBlock() == 0 || game->GetBlock() == -1) {
                         ((EVENTAREA02*)eventmap)->ChangeBlock(1);
                         game->ChangeScene(-2, -2, -2, -2, -2, 1);
-                    } else {
+                    }
+                    else {
                         ((EVENTAREA02*)eventmap)->ChangeBlock(0);
                         game->ChangeScene(-2, -2, -2, -2, -2, 0);
                     }
@@ -1349,7 +1140,8 @@ void WORLD_MAN::Enter(float* pos)
                 case 91:
                     if (game->GetBlock() == 0 || game->GetBlock() == -1) {
                         game->ChangeArea(2, 0);
-                    } else {
+                    }
+                    else {
                         ((EVENTAREA07*)eventmap)->ChangeBlock(0);
                         game->ChangeScene(-2, -2, -2, -2, -2, 0);
                     }
@@ -1379,8 +1171,6 @@ void WORLD_MAN::Enter(float* pos)
         break;
     case 2:
 
-
-
         n = dungeon[game->GetDungeon()]->GotoNextRoom(position, pos);
 
         if (n == -100) {
@@ -1388,23 +1178,29 @@ void WORLD_MAN::Enter(float* pos)
         }
         if (n != 15 && n != -1 && n != -255) {
             game->ChangeScene(-2, -2, -2, -2, -2, n);
-        } else { if (n == 15) {
-
+        }
+        else {
+            if (n == 15) {
                 if (game->GetFloor() == 0) {
                     if (fieldtype != 4) {
-                        if (eventAreaNumber) { game->ChangeArea(1, eventAreaNumber); }
-                        else { game->ChangeArea(1, 0);
-                        } }
+                        if (eventAreaNumber) {
+                            game->ChangeArea(1, eventAreaNumber);
+                        }
+                        else {
+                            game->ChangeArea(1, 0);
+                        }
+                    }
                     else {
                         entryFlag[game->GetDungeon() + 1] = 0;
                         game->ChangeScene(2, -2, -2, 0, 0, GetLastRoom());
                     }
-                } else {
+                }
+                else {
                     dungeon[game->GetDungeon()]->level--;
                     game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), dungeon[game->GetDungeon()]->GetDownRoom());
                 }
-            } else if (n == -1) {
-
+            }
+            else if (n == -1) {
                 if (fieldtype != 4) {
                     dungeon[game->GetDungeon()]->level++;
                     game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), 0);
@@ -1423,25 +1219,27 @@ void WORLD_MAN::Enter(float* pos)
                         break;
                     }
                 }
-            } else if (n == -255) {
+            }
+            else if (n == -255) {
                 switch (eventAreaNumber) {
                 case 27:
                     game->ChangeArea(1, 1);
                     // Fall through
-                case 46: game->ChangeArea(1, 2);
+                case 46:
+                    game->ChangeArea(1, 2);
                     break;
                 case 73:
                     game->ChangeArea(1, 4);
                     break;
                 case 47:
 
-
-
                     if (volumeNum == 2) {
-                        game->ChangeArea(1, 9); }
+                        game->ChangeArea(1, 9);
+                    }
                     else {
                         game->ChangeArea(1, 10);
-                    } break;
+                    }
+                    break;
                 case 108:
                     game->ChangeArea(1, 9);
                     break;
@@ -1453,48 +1251,41 @@ void WORLD_MAN::Enter(float* pos)
         }
         break;
     }
-
 }
 
-#line 1363
 void WORLD_MAN::GoField()
 {
-
     switch (flag) {
     case 2:
         if (fieldtype == 4) {
             if (game->GetDungeon() == 1) {
-
                 entryFlag[game->GetDungeon() + 1] = 0;
                 game->ChangeScene(2, -2, -2, 0, 0, GetLastRoom());
             }
-        } else {
-            if (eventAreaNumber) { game->ChangeArea(1, eventAreaNumber); }
-            else { game->ChangeArea(1, 0); }
+        }
+        else {
+            if (eventAreaNumber) {
+                game->ChangeArea(1, eventAreaNumber);
+            }
+            else {
+                game->ChangeArea(1, 0);
+            }
         }
         break;
-
     }
 }
 
-#line 1385
 void WORLD_MAN::GetCenter(float* c)
 {
     sceVu0CopyVector(c, centerPos);
 }
 
 // 0xFF (dungeonSize: 0) means unset
-#line 1390
 static void CopyWordParam(WORDPARAM* wp, WORDPARAM* wp2)
 {
     if (wp2->fieldType != 0xFF) {
         wp->fieldType = wp2->fieldType;
     }
-
-
-
-
-
 
     if (wp2->dungeonSize) {
         wp->dungeonSize = wp2->dungeonSize;
@@ -1527,7 +1318,6 @@ static void CopyWordParam(WORDPARAM* wp, WORDPARAM* wp2)
     if (wp2->circleOfs != 0xFF) {
         wp->circleOfs = wp2->circleOfs;
     }
-
 }
 
 static inline int CheckWeather(int fieldType, int weather)
@@ -1567,13 +1357,15 @@ static inline int CheckWeather(int fieldType, int weather)
     return weather;
 }
 
-#line 1462
 // Keywords seed the rolls; keyword parameters, then event areas override
 void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
 {
-    int i; int j; int root;
+    int i;
+    int j;
+    int root;
     WORDPARAM* paramsort[3];
-    WORDPARAM* words[3]; WORDPARAM* tmp;
+    WORDPARAM* words[3];
+    WORDPARAM* tmp;
     WORDPARAM tmpparam[3];
     EVENTAREA_INFO* areaInfo;
     A = w0;
@@ -1591,12 +1383,9 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     dungeonSeed[1] = fieldrand(0xFFFFFFFE);
     dungeonSeed[2] = fieldrand(0xFFFFFFFE);
 
-
     paramsort[0] = words[0];
     paramsort[1] = words[1];
     paramsort[2] = words[2];
-
-
 
     for (i = 1; i < 3; i++) {
         for (j = i - 1; j >= 0; j--) {
@@ -1604,10 +1393,12 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
                 tmp = paramsort[j];
                 paramsort[j] = paramsort[j + 1];
                 paramsort[j + 1] = tmp;
-            } else { break; }
+            }
+            else {
+                break;
+            }
         }
     }
-
 
     wordparam->fieldType = fieldrand(11);
     wordparam->weather = CheckWeather(wordparam->fieldType, fieldrand(10));
@@ -1619,33 +1410,35 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     wordparam->itemOfs = fieldrand(20) - 9;
     wordparam->circleOfs = fieldrand(3);
 
-
-    for (i = 0; i < 3; i++) { memcpy(&tmpparam[i], paramsort[i], sizeof(WORDPARAM)); }
+    for (i = 0; i < 3; i++) {
+        memcpy(&tmpparam[i], paramsort[i], sizeof(WORDPARAM));
+    }
 
     CopyWordParam(&tmpparam[0], &tmpparam[1]);
     CopyWordParam(&tmpparam[0], &tmpparam[2]);
 
     CopyWordParam(wordparam, &tmpparam[0]);
 
-
-
     eventAreaNumber = ccCheckEventAreaNum(w0, w1, w2);
-
-
 
     if (eventAreaNumber) {
         areaInfo = ccGetEventAreaInfo(eventAreaNumber);
-        if (areaInfo->circle != 0xFF) { wordparam->circleOfs = areaInfo->circle;
+        if (areaInfo->circle != 0xFF) {
+            wordparam->circleOfs = areaInfo->circle;
         }
-        if (areaInfo->enemy != 0xFF) { wordparam->enemyOfs = areaInfo->enemy;
-        } if (areaInfo->item != 0xFF) { wordparam->itemOfs = areaInfo->item;
+        if (areaInfo->enemy != 0xFF) {
+            wordparam->enemyOfs = areaInfo->enemy;
+        }
+        if (areaInfo->item != 0xFF) {
+            wordparam->itemOfs = areaInfo->item;
         }
 
-        if (areaInfo->type != 0xFF) { wordparam->fieldType = areaInfo->type; }
-        if (areaInfo->bgnum != 0xFF) { wordparam->weather = areaInfo->bgnum;
+        if (areaInfo->type != 0xFF) {
+            wordparam->fieldType = areaInfo->type;
         }
-
-
+        if (areaInfo->bgnum != 0xFF) {
+            wordparam->weather = areaInfo->bgnum;
+        }
 
         if (eventAreaNumber == 71 && (saveData->eventFlag[217] & ((slong)1 << 62))) {
             wordparam->enemyOfs = 119;
@@ -1657,8 +1450,6 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
         }
     }
 
-
-
     wordparam->weather = CheckWeather(wordparam->fieldType, wordparam->weather);
     fieldtype = wordparam->fieldType;
     bgnum = wordparam->weather;
@@ -1668,45 +1459,37 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
 
     wordparam->ID = root;
 
-
     if (A == 131) {
         timeSym = 1;
-    } else { timeSym = 0;
+    }
+    else {
+        timeSym = 0;
     }
 
-
-
-    if (wordparam->dungeonSize > 10) { wordparam->dungeonSize = 1; }
+    if (wordparam->dungeonSize > 10) {
+        wordparam->dungeonSize = 1;
+    }
     dungeonLevelNum = dungeonData[wordparam->dungeonSize].levelMax;
     dungeonRoomNum = dungeonData[wordparam->dungeonSize].roomMax;
-
-
-
-
-
-
-
-
 }
 
-#line 1585
 void WORLD_MAN::SetGenerateCode(int w0, int w1, int w2)
 {
     SimGenerateCode(w0, w1, w2);
 
-
-
-
-
-
-    if (wordparam->fieldType != 4) { game->ChangeArea(1, eventAreaNumber); }
+    if (wordparam->fieldType != 4) {
+        game->ChangeArea(1, eventAreaNumber);
+    }
     else {
-        if (eventAreaNumber == 0) { game->ChangeArea(2, 0); }
-        else { game->ChangeScene(2, -2, eventAreaNumber, 0, 0, 0); }
+        if (eventAreaNumber == 0) {
+            game->ChangeArea(2, 0);
+        }
+        else {
+            game->ChangeScene(2, -2, eventAreaNumber, 0, 0, 0);
+        }
     }
 }
 
-#line 1604
 int WORLD_MAN::GetTime()
 {
     if (fieldtype == 4 || fieldtype == 7 || fieldtype == 8 || fieldtype == 9 || fieldtype == 10) {
@@ -1752,33 +1535,29 @@ int WORLD_MAN::GetTime()
             return 2;
         }
     }
-
-
-
 }
 
-#line 1713
 int WORLD_MAN::GetBG()
 {
     return bgnum;
 }
 
-#line 1726
 int WORLD_MAN::GetFieldType()
 {
     return fieldtype;
 }
 
-#line 1789
 int WORLD_MAN::CheckLensFlare()
 {
+    if (hackFlag == 3) {
+        return 0;
+    }
 
-
-
-    if (hackFlag == 3) return 0;
-
-    if (GetWeather() == 0 || GetWeather() == 1 || GetWeather() == 4)
-        if (GetTime() == 0 || GetTime() == 1) return 1;
+    if (GetWeather() == 0 || GetWeather() == 1 || GetWeather() == 4) {
+        if (GetTime() == 0 || GetTime() == 1) {
+            return 1;
+        }
+    }
 
     return 0;
 }
@@ -1831,7 +1610,6 @@ static inline int WeatherOf6BG(int bgnum)
     }
 }
 
-#line 1805
 int WORLD_MAN::GetWeather()
 {
     switch (fieldtype) {
@@ -1851,15 +1629,10 @@ int WORLD_MAN::GetWeather()
     default:
         return WeatherOf6BG(bgnum);
     }
-
-
-
 }
 
-#line 1828
 void WORLD_MAN::DeleteEvent()
 {
-
     switch (eventAreaNumber) {
     case 0:
         break;
@@ -1901,12 +1674,8 @@ void WORLD_MAN::DeleteEvent()
         delete (EVENTAREA03*)eventmap;
         break;
     }
-
-
-
 }
 
-#line 1873
 void WORLD_MAN::SetDungeonTexClut()
 {
     int flag;
@@ -1914,12 +1683,12 @@ void WORLD_MAN::SetDungeonTexClut()
 
     flag = 2;
 
-
     texType = 0;
     clutType = flag;
 
-
-    if (eventAreaNumber == 120) { return; }
+    if (eventAreaNumber == 120) {
+        return;
+    }
 
     if (eventAreaNumber) {
         info = FindEventAreaInfo(eventAreaNumber);
@@ -1978,9 +1747,6 @@ void WORLD_MAN::SetDungeonTexClut()
             clutType = 3;
             break;
 
-
-
-
         case 7:
             clutType = 3;
             break;
@@ -2119,30 +1885,19 @@ void WORLD_MAN::SetDungeonTexClut()
         }
         break;
     }
-
-
 }
 
-#line 2091
 void WORLD_MAN::GO(int f)
 {
-
-
     static int fogflag = 0;
     int i;
     EVENTAREA_INFO* info;
     int dseed;
 
-
-
-
-
-
     mapAlpha = 1.0f;
 
     dof->ox = 0.0f;
     dof2->ox = 0.0f;
-
 
     bgLayer[0] = new ccLayer(-100, sysLayer.view);
     bgLayer[0]->SetFrame(0, 0, 512, 384);
@@ -2164,7 +1919,6 @@ void WORLD_MAN::GO(int f)
     bgLayer[8]->SetFrame(0, 0, 512, 384);
     bgLayer[9] = new ccLayer(-30, sysLayer.view);
     bgLayer[9]->SetFrame(0, 0, 512, 384);
-
 
     objLayer = new ccLayer(0, sysLayer.view);
     objLayer->SetFrame(0, 0, 512, 384);
@@ -2198,20 +1952,18 @@ void WORLD_MAN::GO(int f)
 
     hackFlag = 2;
 
-
-
-
-
     if (saveData->crisis != 0) {
         hackFlag = 3;
     }
 
     flag = f;
-    if (f != 2) { switch (f) {
+    if (f != 2) {
+        switch (f) {
         case 0:
 
-
-            for (i = 0; i < 4; i++) { entryFlag[i] = 0; }
+            for (i = 0; i < 4; i++) {
+                entryFlag[i] = 0;
+            }
 
             position[0] = 0.0f;
             position[1] = 0.0f;
@@ -2243,23 +1995,18 @@ void WORLD_MAN::GO(int f)
                 }
             }
 
-
-
             GateNum = 0;
 
             break;
         case 1:
 
-            for (i = 1; i < 4; i++) { entryFlag[i] = 0; }
-
-
+            for (i = 1; i < 4; i++) {
+                entryFlag[i] = 0;
+            }
 
             eventAreaNumber = game->GetField();
 
             info = FindEventAreaInfo(eventAreaNumber);
-
-
-
 
             switch (fieldtype) {
             case 0:
@@ -2298,7 +2045,8 @@ void WORLD_MAN::GO(int f)
             }
 
             if (game->GetField() == 0) {
-                seed = fieldSeed; randcnt = 0;
+                seed = fieldSeed;
+                randcnt = 0;
 
                 eventAreaFlag = 0;
 
@@ -2321,11 +2069,8 @@ void WORLD_MAN::GO(int f)
             }
 
             else if (info->model == 0) {
-
-
-                seed = fieldSeed; randcnt = 0;
-
-
+                seed = fieldSeed;
+                randcnt = 0;
 
                 eventAreaFlag = 0;
 
@@ -2353,7 +2098,6 @@ void WORLD_MAN::GO(int f)
                     world->Init();
                     world->Generate();
                 }
-
             }
             else {
                 eventAreaFlag = 1;
@@ -2415,12 +2159,8 @@ void WORLD_MAN::GO(int f)
             }
             break;
         }
-
     }
     else {
-
-
-
         minx = 0.0f;
         miny = 0.0f;
         maxx = 60000.0f;
@@ -2435,18 +2175,16 @@ void WORLD_MAN::GO(int f)
                 if (saveData->crisis != 0) {
                     worldman->hackFlag = 3;
                 }
-            } }
-
+            }
+        }
 
         if (dungeon[game->GetDungeon()] == 0) {
-            seed = dungeonSeed[game->GetDungeon()]; randcnt = 0;
+            seed = dungeonSeed[game->GetDungeon()];
+            randcnt = 0;
             dungeon[game->GetDungeon()] = new DUNGEON(game->GetDungeon());
             dungeon[game->GetDungeon()]->Generate();
             dungeon[game->GetDungeon()]->GetStartPosition(position);
         }
-
-
-
 
         else if (worldman->prevFlag != 0) {
             dungeon[game->GetDungeon()]->ClearRoom();
@@ -2454,26 +2192,20 @@ void WORLD_MAN::GO(int f)
             worldman->prevFlag = 0;
         }
 
-
         if ((worldman->fieldtype == 4) && (game->GetDungeonPrev() == 1) && (lastRoom == game->GetBlock()) && (game->GetDungeon() == 0)) {
             dseed = seed;
             sceVu0CopyVector(position, dungeon[0]->startpos[1][0]);
             dungeon[game->GetDungeon()]->ClearRoom();
             dungeon[game->GetDungeon()]->SetRoom(0, lastRoom);
-            seed = dseed; randcnt = 0;
+            seed = dseed;
+            randcnt = 0;
             dungeonback = 1;
         }
     }
 
-
-
-
-
-
     shadow = new ccShadowPacket(objLayer->priority + 2, sysLayer.view);
     shadow->SetBuffer(896, 0, 256, 256);
     shadow->SetZBuffer(48, 960, 0);
-
 
     shadow->SetShift(14);
 
@@ -2488,9 +2220,7 @@ void WORLD_MAN::GO(int f)
 
     ccDrawEnv::active->SetShadowPacket(shadow);
     sceVu0CopyVector(ccDrawEnv::active->shadowVector, lightDirc);
-
 }
-#line 2375
 
 void WORLD_MAN::Draw()
 {
@@ -2515,10 +2245,8 @@ void WORLD_MAN::Draw()
     }
 }
 
-#line 2571
 void WORLD_MAN::SetCenter(float x, float y)
 {
-
     centerPos[0] = x;
     centerPos[1] = y;
 
@@ -2527,10 +2255,15 @@ void WORLD_MAN::SetCenter(float x, float y)
         roottown->SetCenter(x, y);
         break;
     case 1:
-        if (game->field == 0) { world->SetCenter(x, y); }
+        if (game->field == 0) {
+            world->SetCenter(x, y);
+        }
 
-        else if (eventAreaFlag == 1) { eventmap->SetCenter(x, y); }
-        else { world->SetCenter(x, y);
+        else if (eventAreaFlag == 1) {
+            eventmap->SetCenter(x, y);
+        }
+        else {
+            world->SetCenter(x, y);
         }
         break;
     case 2:
@@ -2538,12 +2271,9 @@ void WORLD_MAN::SetCenter(float x, float y)
         break;
     }
 }
-#line 2427
 
-#line 2595
 void WORLD_MAN::AddCenter(float x, float y)
 {
-
     centerPos[0] += x;
     centerPos[1] += y;
 
@@ -2552,10 +2282,15 @@ void WORLD_MAN::AddCenter(float x, float y)
         roottown->AddCenter(x, y);
         break;
     case 1:
-        if (game->field == 0) { world->AddCenter(x, y); }
+        if (game->field == 0) {
+            world->AddCenter(x, y);
+        }
 
-        else if (eventAreaFlag == 1) { eventmap->AddCenter(x, y); }
-        else { world->AddCenter(x, y);
+        else if (eventAreaFlag == 1) {
+            eventmap->AddCenter(x, y);
+        }
+        else {
+            world->AddCenter(x, y);
         }
         break;
     case 2:
@@ -2564,38 +2299,38 @@ void WORLD_MAN::AddCenter(float x, float y)
     }
 }
 
-#line 2619
 float WORLD_MAN::GetHeight(float x, float y)
 {
-
     switch (flag) {
     case 0:
         return roottown->GetHeight(x, y);
 
     case 1:
-        if (game->field == 0) { return world->GetHeight(x, y); }
+        if (game->field == 0) {
+            return world->GetHeight(x, y);
+        }
 
-        else if (eventAreaFlag == 0) { return world->GetHeight(x, y); }
+        else if (eventAreaFlag == 0) {
+            return world->GetHeight(x, y);
+        }
         break;
 
     case 2:
         return dungeon[game->dungeon]->GetHeight(x, y);
-
     }
 
     return 0.0f;
 }
 
-#line 2661
 void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
 {
     sceVu0FVECTOR pos;
-    sceVu0FVECTOR temp = { 0.0f, 0.0f, 0.0f, 1.0f }; sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR temp = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FMATRIX m;
 
     switch (flag) {
     case 0:
-
 
         switch (game->GetTown()) {
         case 0:
@@ -2630,7 +2365,6 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
             break;
         }
 
-
         if (f0[0] != -1.0f) {
             f0[1] = 200.0f + p[1];
             f0[2] = 100.0f + p[2];
@@ -2652,7 +2386,6 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
         break;
     case 1:
         if (game->GetField() != 0) {
-
             if (eventAreaFlag == 1) {
                 p[1] = eventStartPos[0];
                 p[2] = eventStartPos[1];
@@ -2681,7 +2414,9 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                         f2[4] = p[4];
 
                         return;
-                    } break; case 0xC:
+                    }
+                    break;
+                case 0xC:
                     p[1] = 82.0f;
                     p[2] = -11122.0f;
                     p[3] = 910.0f;
@@ -2706,7 +2441,9 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                         f2[4] = p[4];
 
                         return;
-                    } break; default:
+                    }
+                    break;
+                default:
                     if (f0[0] != -1.0f) {
                         f0[1] = 300.0f + p[1];
                         f0[2] = 150.0f + p[2];
@@ -2725,10 +2462,12 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                         f2[3] = p[3];
                         f2[4] = p[4];
 
-
-
                         return;
-                    } break; } } else {
+                    }
+                    break;
+                }
+            }
+            else {
                 if (game->areaPrev == 2) {
                     switch (fieldtype) {
                     case 10:
@@ -2756,13 +2495,8 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                     position[1] = fieldStartPos[1];
                     position[2] = fieldStartPos[2];
 
-
-
                     position[3] = 0.0f;
                 }
-
-
-
 
                 p[1] = position[0];
                 p[2] = position[1];
@@ -2787,9 +2521,11 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                     f2[3] = p[3];
                     f2[4] = p[4];
 
-
-
-                    return; } } } else {
+                    return;
+                }
+            }
+        }
+        else {
             if (game->areaPrev == 2) {
                 switch (fieldtype) {
                 case 10:
@@ -2811,7 +2547,8 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                     position[3] = 0.0f;
                     break;
                 }
-            } else {
+            }
+            else {
                 position[0] = fieldStartPos[0];
                 position[1] = fieldStartPos[1];
                 position[2] = fieldStartPos[2];
@@ -2841,10 +2578,10 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
                 f2[3] = p[3];
                 f2[4] = p[4];
 
-
-
                 return;
-            } } break;
+            }
+        }
+        break;
     case 2:
         p[1] = position[0];
         p[2] = position[1];
@@ -2901,30 +2638,29 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
         }
         break;
     }
-
-
 }
 
-#line 2978
 void WORLD_MAN::SetStartPos(float* pos)
 {
-
     switch (flag) {
     case 1:
         if (game->field != 0) {
-            if (eventAreaFlag == 1) sceVu0CopyVector(eventStartPos, pos);
-            else sceVu0CopyVector(fieldStartPos, pos);
-        } else sceVu0CopyVector(fieldStartPos, pos);
+            if (eventAreaFlag == 1) {
+                sceVu0CopyVector(eventStartPos, pos);
+            }
+            else {
+                sceVu0CopyVector(fieldStartPos, pos);
+            }
+        }
+        else {
+            sceVu0CopyVector(fieldStartPos, pos);
+        }
         break;
     }
-
 }
 
-#line 2994
 void WORLD_MAN::EntryGimmick()
 {
-
-
     switch (flag) {
     case 1:
         if (game->GetField() == 0) {
@@ -2933,8 +2669,8 @@ void WORLD_MAN::EntryGimmick()
                 world->SetMagicCircle();
                 world->SetSpecialObj();
             }
-
-        } else {
+        }
+        else {
             if (eventAreaFlag == 0) {
                 if (entryFlag[0] == 0) {
                     world->SetFood();
@@ -2946,14 +2682,9 @@ void WORLD_MAN::EntryGimmick()
 
         break;
 
-
-
-
-
     case 2:
         if (entryFlag[game->GetDungeon() + 1] == 0) {
             dungeon[game->GetDungeon()]->SetItemBox();
-
 
             if (volumeNum != 2 || game->GetField() != 27) {
                 dungeon[game->GetDungeon()]->SetMagicCircle();
@@ -2965,11 +2696,8 @@ void WORLD_MAN::EntryGimmick()
         dungeon[game->GetDungeon()]->EntryBreakObject();
         break;
     }
-
-
 }
 
-#line 3045
 void WORLD_MAN::SetActiveLayer(int layer)
 {
     switch (layer) {
@@ -2998,52 +2726,43 @@ void WORLD_MAN::SetActiveLayer(int layer)
     return;
 }
 
-#line 3072
 int WORLD_MAN::GetTownType()
 {
     return game->town;
 }
 
-#line 3076
 int WORLD_MAN::GetDungeonType()
 {
     return dungeonType[game->dungeon];
 }
 
-#line 3090
 int WORLD_MAN::CheckEventArea()
 {
     return eventAreaFlag;
 }
 
-#line 3094
 int WORLD_MAN::GetEventAreaNumber()
 {
     return eventAreaNumber;
 }
 
-#line 3098
 void WORLD_MAN::SetLightDirection(ccDistantLight* light)
 {
     mainLight = light;
     light->GetDirc(lightDirc);
 }
 
-#line 3107
 void WORLD_MAN::SleepDistantLight()
 {
     mainLight->SetIntensity(0.3f);
-
 }
 
 void WORLD_MAN::AwakeDistantLight()
 {
     mainLight->SetIntensity(1.0f);
-
 }
 
 // A dungeon map cell spans 300 world units, with its center 150 units from each edge.
-#line 3122
 void WORLD_MAN::Get2DPos(float* pos3d, float* pos2d)
 {
     switch (flag) {
@@ -3054,7 +2773,6 @@ void WORLD_MAN::Get2DPos(float* pos3d, float* pos2d)
     }
 }
 
-#line 3135
 void WORLD_MAN::Get3DPos(float* pos3d, float* pos2d)
 {
     switch (flag) {
@@ -3073,7 +2791,6 @@ unsigned char* WORLD_MAN::Get2DMapPtr()
     return dungeon[game->dungeon]->smallmap[dungeon[game->dungeon]->level][0];
 }
 
-#line 3152
 void WORLD_MAN::Get2DMapInfo(int* data)
 {
     // The minimap uses the corner and side length of the current room in map cells.
@@ -3085,7 +2802,6 @@ void WORLD_MAN::Get2DMapInfo(int* data)
     return;
 }
 
-#line 3167
 WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
 {
     WORDPARAM* res;
@@ -3108,7 +2824,10 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
         break;
     }
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
 
     switch (part) {
@@ -3126,8 +2845,11 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
         break;
     }
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
+    }
 
     switch (part) {
     case 0:
@@ -3144,8 +2866,11 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
         break;
     }
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
+    }
 
     switch (part) {
     case 0:
@@ -3162,14 +2887,15 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
         break;
     }
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
+    }
 
     return 0;
 }
-#line 3251
 
-#line 3245
 WORDPARAM* WORLD_MAN::GetWordParamPtr(int id)
 {
     WORDPARAM* res;
@@ -3180,76 +2906,113 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int id)
     top = word_a1;
     num = sizeof(word_a1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
+    }
     top = word_b1;
     num = sizeof(word_b1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
     top = word_c1;
     num = sizeof(word_c1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
 
     top = word_a2;
     num = sizeof(word_a2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
     top = word_b2;
     num = sizeof(word_b2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
     top = word_c2;
     num = sizeof(word_c2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
 
     top = word_a3;
     num = sizeof(word_a3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
     top = word_b3;
     num = sizeof(word_b3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
     top = word_c3;
     num = sizeof(word_c3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
 
     top = word_a4;
     num = sizeof(word_a4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
     top = word_b4;
     num = sizeof(word_b4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
     top = word_c4;
     num = sizeof(word_c4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return res; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return res;
+        }
     }
 
     return 0;
 }
-#line 3334
 
-#line 3318
 WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
 {
-    WORDPARAM* res; WORDPARAM* top;
-    int i; int num; EVENTAREA_INFO* info;
+    WORDPARAM* res;
+    WORDPARAM* top;
+    int i;
+    int num;
+    EVENTAREA_INFO* info;
     info = FindEventAreaInfo(evcode);
 
     switch (part) {
@@ -3257,21 +3020,30 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
         top = word_a1;
         num = sizeof(word_a1) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordA) == 0) { res = &top[i]; return res;
-            } }
+            if (strcmp(top[i].word, info->wordA) == 0) {
+                res = &top[i];
+                return res;
+            }
+        }
         break;
     case 1:
         top = word_b1;
         num = sizeof(word_b1) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordB) == 0) { res = &top[i]; return res; }
+            if (strcmp(top[i].word, info->wordB) == 0) {
+                res = &top[i];
+                return res;
+            }
         }
         break;
     case 2:
         top = word_c1;
         num = sizeof(word_c1) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordC) == 0) { res = &top[i]; return res; }
+            if (strcmp(top[i].word, info->wordC) == 0) {
+                res = &top[i];
+                return res;
+            }
         }
         break;
     }
@@ -3281,21 +3053,30 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
         top = word_a2;
         num = sizeof(word_a2) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordA) == 0) { res = &top[i]; return res;
-            } }
+            if (strcmp(top[i].word, info->wordA) == 0) {
+                res = &top[i];
+                return res;
+            }
+        }
         break;
     case 1:
         top = word_b2;
         num = sizeof(word_b2) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordB) == 0) { res = &top[i]; return res; }
+            if (strcmp(top[i].word, info->wordB) == 0) {
+                res = &top[i];
+                return res;
+            }
         }
         break;
     case 2:
         top = word_c2;
         num = sizeof(word_c2) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordC) == 0) { res = &top[i]; return res; }
+            if (strcmp(top[i].word, info->wordC) == 0) {
+                res = &top[i];
+                return res;
+            }
         }
         break;
     }
@@ -3305,21 +3086,30 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
         top = word_a3;
         num = sizeof(word_a3) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordA) == 0) { res = &top[i]; return res;
-            } }
+            if (strcmp(top[i].word, info->wordA) == 0) {
+                res = &top[i];
+                return res;
+            }
+        }
         break;
     case 1:
         top = word_b3;
         num = sizeof(word_b3) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordB) == 0) { res = &top[i]; return res; }
+            if (strcmp(top[i].word, info->wordB) == 0) {
+                res = &top[i];
+                return res;
+            }
         }
         break;
     case 2:
         top = word_c3;
         num = sizeof(word_c3) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordC) == 0) { res = &top[i]; return res; }
+            if (strcmp(top[i].word, info->wordC) == 0) {
+                res = &top[i];
+                return res;
+            }
         }
         break;
     }
@@ -3329,30 +3119,34 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
         top = word_a4;
         num = sizeof(word_a4) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordA) == 0) { return &top[i];
-            } }
+            if (strcmp(top[i].word, info->wordA) == 0) {
+                return &top[i];
+            }
+        }
         break;
     case 1:
         top = word_b4;
         num = sizeof(word_b4) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordB) == 0) { return &top[i]; }
+            if (strcmp(top[i].word, info->wordB) == 0) {
+                return &top[i];
+            }
         }
         break;
     case 2:
         top = word_c4;
         num = sizeof(word_c4) / sizeof(WORDPARAM);
         for (i = 0; i < num; i++) {
-            if (strcmp(top[i].word, info->wordC) == 0) { return &top[i]; }
+            if (strcmp(top[i].word, info->wordC) == 0) {
+                return &top[i];
+            }
         }
         break;
     }
 
     return 0;
 }
-#line 3446
 
-#line 3420
 int WORLD_MAN::GetWordParamPart(int id)
 {
     WORDPARAM* res; // Unused
@@ -3363,144 +3157,214 @@ int WORLD_MAN::GetWordParamPart(int id)
     top = word_a1;
     num = sizeof(word_a1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 0; }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 0;
+        }
     }
     top = word_b1;
     num = sizeof(word_b1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 1;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 1;
+        }
+    }
     top = word_c1;
     num = sizeof(word_c1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 2;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 2;
+        }
+    }
 
     top = word_a2;
     num = sizeof(word_a2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 0;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 0;
+        }
+    }
     top = word_b2;
     num = sizeof(word_b2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 1;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 1;
+        }
+    }
     top = word_c2;
     num = sizeof(word_c2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 2;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 2;
+        }
+    }
 
     top = word_a3;
     num = sizeof(word_a3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 0;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 0;
+        }
+    }
     top = word_b3;
     num = sizeof(word_b3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 1;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 1;
+        }
+    }
     top = word_c3;
     num = sizeof(word_c3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 2;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 2;
+        }
+    }
 
     top = word_a4;
     num = sizeof(word_a4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 0;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 0;
+        }
+    }
     top = word_b4;
     num = sizeof(word_b4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 1;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 1;
+        }
+    }
     top = word_c4;
     num = sizeof(word_c4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        if (id == top[i].ID) { res = &top[i]; return 2;
-        } }
+        if (id == top[i].ID) {
+            res = &top[i];
+            return 2;
+        }
+    }
 
     return -1;
 }
-#line 3539
 
-#line 3493
 int WORLD_MAN::GetWordParamID(char* str)
 {
     WORDPARAM* res;
     WORDPARAM* top;
-    int i; int num;
+    int i;
+    int num;
     top = word_a1;
     num = sizeof(word_a1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
     top = word_b1;
     num = sizeof(word_b1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
     top = word_c1;
     num = sizeof(word_c1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
 
     top = word_a2;
     num = sizeof(word_a2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
     top = word_b2;
     num = sizeof(word_b2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
     top = word_c2;
     num = sizeof(word_c2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
 
     top = word_a3;
     num = sizeof(word_a3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
     top = word_b3;
     num = sizeof(word_b3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
     top = word_c3;
     num = sizeof(word_c3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
 
     top = word_a4;
     num = sizeof(word_a4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
     top = word_b4;
     num = sizeof(word_b4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
     top = word_c4;
     num = sizeof(word_c4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
-        res = &top[i]; if (strcmp(res->word, str) == 0) { return top[i].ID;
-        } }
+        res = &top[i];
+        if (strcmp(res->word, str) == 0) {
+            return top[i].ID;
+        }
+    }
 
     return -1;
 }
-#line 3568
 int WORLD_MAN::GetFieldAttrb()
 {
     switch (wordparam->fieldType) {
@@ -3509,32 +3373,42 @@ int WORLD_MAN::GetFieldAttrb()
     case 2:
     case 3:
         return 2;
-    case 4: if (wordparam->weather > 5) {
+    case 4:
+        if (wordparam->weather > 5) {
             return 4;
-        } else { return 3;
-        } case 5:
+        }
+        else {
+            return 3;
+        }
+    case 5:
     case 6:
         return 1;
     case 7:
         return 0;
-    case 8: if (wordparam->weather > 5) {
+    case 8:
+        if (wordparam->weather > 5) {
             return 4;
-        } else { return 5;
-        } case 9:
-        if (wordparam->weather < 4) { return 3; }
+        }
+        else {
+            return 5;
+        }
+    case 9:
+        if (wordparam->weather < 4) {
+            return 3;
+        }
         return wordparam->weather < 6 ? 1 : 4;
 
     case 10:
-        if (wordparam->weather < 4) { return 3; }
+        if (wordparam->weather < 4) {
+            return 3;
+        }
         return wordparam->weather < 6 ? 5 : 4;
     default:
 
-
-
         return 2;
-    } }
+    }
+}
 
-#line 3601
 int WORLD_MAN::GetFood()
 {
     switch (flag) {
@@ -3600,48 +3474,39 @@ int WORLD_MAN::GetFood()
         break;
     }
 
-
-
     return 0x17;
 }
 
-#line 3671
 void WORLD_MAN::SetTransMode(int m)
 {
     transMode = m;
 }
 
-#line 3674
 int WORLD_MAN::GetTransMode()
 {
     return transMode;
 }
 
-#line 3678
 void WORLD_MAN::SetTransCenter(float* p)
 {
     sceVu0CopyVector(transCenter, p);
 }
 
-#line 3681
 void WORLD_MAN::GetTransCenter(float* p)
 {
     sceVu0CopyVector(p, transCenter);
 }
 
-#line 3685
 void WORLD_MAN::SetTransDiff(float* p)
 {
     sceVu0CopyVector(transDiff, p);
 }
 
-#line 3692
 void WORLD_MAN::SetMapAlpha(float a)
 {
     mapAlpha = a;
 }
 
-#line 3695
 float WORLD_MAN::GetMapAlpha()
 {
     return mapAlpha;
@@ -3650,8 +3515,6 @@ float WORLD_MAN::GetMapAlpha()
 void WORLD_MAN::SetABC()
 {
     EVENTAREA_INFO* code;
-
-
 
     if (eventAreaNumber > 12) {
         code = ccGetEventAreaInfo(eventAreaNumber);
@@ -3663,9 +3526,7 @@ void WORLD_MAN::SetABC()
         }
     }
 }
-#line 3714
 
-#line 3721
 void WORLD_MAN::SetEventData()
 {
     EDITDUNGEON* now;
@@ -3677,9 +3538,7 @@ void WORLD_MAN::SetEventData()
     now = GetEditDungeonPtr(eventAreaNumber);
 
     if (now) {
-
         if (game->GetArea() == 2 && now) {
-
             roomdata = now->roomname;
             for (i = 0; i < now->roomnum; i++) {
                 if (roomdata[i].eventFlag) {
@@ -3724,7 +3583,6 @@ void WORLD_MAN::SetEventData()
     }
 }
 
-#line 3779
 int WORLD_MAN::ShowMap()
 {
     EVENTAREA_INFO* info;
@@ -3733,7 +3591,9 @@ int WORLD_MAN::ShowMap()
     case 1:
         if (eventAreaNumber) {
             info = FindEventAreaInfo(eventAreaNumber);
-            if (info->model == 1) { return 1; }
+            if (info->model == 1) {
+                return 1;
+            }
         }
         world->ShowMap();
         return 1;
@@ -3743,31 +3603,32 @@ int WORLD_MAN::ShowMap()
     default:
         return 1;
     }
-
 }
-#line 3790
 
-#line 3800
 void WORLD_MAN::ChangeMapMode()
 {
     switch (flag) {
     case 0:
         townMapMode++;
-        if (townMapMode == 2) { townMapMode = 0; }
+        if (townMapMode == 2) {
+            townMapMode = 0;
+        }
         break;
     case 1:
         fieldMapMode++;
-        if (fieldMapMode == 3) { fieldMapMode = 0; }
+        if (fieldMapMode == 3) {
+            fieldMapMode = 0;
+        }
         break;
     case 2:
         dungeonMapMode++;
-        if (dungeonMapMode == 2) { dungeonMapMode = 0; }
+        if (dungeonMapMode == 2) {
+            dungeonMapMode = 0;
+        }
         break;
     }
-
 }
 
-#line 3822
 void WORLD_MAN::SetPrevRoom(float* pos)
 {
     prevBlock = game->block;
@@ -3775,40 +3636,28 @@ void WORLD_MAN::SetPrevRoom(float* pos)
     sceVu0CopyVector(prevPos, pos);
 }
 
-#line 3828
 void WORLD_MAN::GoPrevRoom()
 {
-
     prevFlag = 1;
     eventAreaNumber = ccCheckEventAreaNum(A, B, C);
 
-
     sceVu0CopyVector(position, prevPos);
 
-
-
-
-
-
     game->ChangeScene(2, game->GetTown(), game->GetField(), game->GetDungeon(), prevFloor, prevBlock);
-
 }
 
-#line 3846
 void WORLD_MAN::SetDungeonMarkerPoint(float* in0, float* in1)
 {
     sceVu0CopyVector(inPoint[0], in0);
     sceVu0CopyVector(inPoint[1], in1);
 }
 
-#line 3850
 void WORLD_MAN::GetDungeonMarkerPoint(float* in0, float* in1)
 {
     sceVu0CopyVector(in0, inPoint[0]);
     sceVu0CopyVector(in1, inPoint[1]);
 }
 
-#line 3855
 void WORLD_MAN::SetLastStage()
 {
     switch (flag) {
@@ -3837,22 +3686,22 @@ EVENTAREA_INFO* ccGetEventAreaInfo(int num)
     return ret;
 }
 
-#line 3886
 int ccCheckEventAreaNum(int A, int B, int C)
 {
     WORDPARAM* wA;
     WORDPARAM* wB;
     WORDPARAM* wC;
-    int ret; int i;
+    int ret;
+    int i;
     wA = worldman->GetWordParamPtr(A);
     wB = worldman->GetWordParamPtr(B);
     wC = worldman->GetWordParamPtr(C);
 
-
     for (i = 0; i < eventAreaInfoNum; i++) {
         if (eventAreaInfo[i].wordA) {
-            if (eventAreaInfo[i].server == game->GetServer() && strcmp(eventAreaInfo[i].wordA, wA->word) == 0
-                && strcmp(eventAreaInfo[i].wordB, wB->word) == 0 && strcmp(eventAreaInfo[i].wordC, wC->word) == 0) { ret = eventAreaInfo[i].code;
+            if (eventAreaInfo[i].server == game->GetServer() && strcmp(eventAreaInfo[i].wordA, wA->word) == 0 && strcmp(eventAreaInfo[i].wordB, wB->word) == 0
+                && strcmp(eventAreaInfo[i].wordC, wC->word) == 0) {
+                ret = eventAreaInfo[i].code;
                 return ret;
             }
         }
@@ -3860,56 +3709,16 @@ int ccCheckEventAreaNum(int A, int B, int C)
     return 0;
 }
 
-#line 3908
 void ccThFieldDispDelete(void*)
 {
     worldman->Quit();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
-#line 3937
 void ccThFieldDisp(void* data)
 {
     ccTscb* tsm;
     tsm = (ccTscb*)data;
     tsm->name = "WORLD";
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     SetDeleteFunc(tsm, ccThFieldDispDelete, 0);
 
@@ -3920,12 +3729,10 @@ void ccThFieldDisp(void* data)
     }
 }
 
-#line 4135
 void fieldSel()
 {
 }
 
-#line 4175
 void dungeonSel()
 {
 }

@@ -1,9 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow04.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 766 after 85
-#pragma name_counter 798 after 115
-#line 2
 #include "source/fellow.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
@@ -23,25 +18,19 @@ static char* fellowAnimTbl[22] = {
 
 void ccThFellow04Delete(void*);
 
-#line 63
 void ccThFellow04(void* data)
 {
     ccTscb* tsm;
     int cmd;
 
-
-    tsm = (ccTscb*)data; cmd = tsm->param[0];
+    tsm = (ccTscb*)data;
+    cmd = tsm->param[0];
     tsm->name = "SPC_04";
     SetDeleteFunc(tsm, ccThFellow04Delete, 0);
 
-
-
-
     fw->tptr = tsm;
     for (;;) {
-
         tsm->Breath(1);
-
 
         if (fw->exitFlag) {
             break;
@@ -49,17 +38,13 @@ void ccThFellow04(void* data)
         fw->Main();
     }
 
-
     expulsionSpc(fw->SpcListNum);
-
 
     ccDeleteThread(tsm);
 }
 
-#line 99
 ccSpcChar* ccFellow04Start(int listNum, int cmd)
 {
-
     ccTscb* fTscb;
 
     fw = new ccFellow04(listNum);
@@ -69,7 +54,6 @@ ccSpcChar* ccFellow04Start(int listNum, int cmd)
     return fw;
 }
 
-#line 115
 void ccThFellow04Delete(void*)
 {
     int num;
@@ -82,22 +66,16 @@ void ccThFellow04Delete(void*)
     delete fw;
     fw = 0;
 
-
-    if ((del = pf) != 1) ccSpcManager.DelSpc(num);
+    if ((del = pf) != 1) {
+        ccSpcManager.DelSpc(num);
+    }
 }
 
-#line 135
 ccFellow04::ccFellow04(int listNum)
 {
-
-
-
     SetBaseParam(ccGetCharParam(4));
-
 
     SpcListNum = listNum;
 
-
     Initialize((char**)fellowAnimTbl);
-
 }

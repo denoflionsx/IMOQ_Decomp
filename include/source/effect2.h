@@ -211,7 +211,6 @@ public:
 }; /* size 0x130 */
 typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
 
-#line 128
 class ccEffectElement : public ccAnimateObject {
 public:
     /* 0x130 */ ccSkill* m_skillPtr;
@@ -244,9 +243,10 @@ public:
     }
 
     virtual void Main() = 0;
-    virtual ~ccEffectElement() {}
+    virtual ~ccEffectElement()
+    {
+    }
 }; /* size 0x190 */
-#line 248
 typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
 
 // Owns the live effect elements; runs them each frame
@@ -937,9 +937,10 @@ public:
 
     ccThunderBoltElement(float* pos, int num, float range, int mode, ccEffThunderData* data);
     ~ccThunderBoltElement();
-#line 290
-    void Main() { Draw(); }
-#line 942
+    void Main()
+    {
+        Draw();
+    }
 
     void UnitPoint();
     void SetBreakPoint();

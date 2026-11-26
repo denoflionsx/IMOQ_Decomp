@@ -4,8 +4,7 @@
 #include "system/libccs2.h"
 
 // The destructor visits every slot, regardless of modelNum and anmNum.
-template <class T, int count>
-static inline int Pointer_Array_Count(T* (&)[count])
+template <class T, int count> static inline int Pointer_Array_Count(T* (&)[count])
 {
     return count;
 }
@@ -37,14 +36,17 @@ EVENTAREA::~EVENTAREA()
     }
 
     delete lgtAnm;
-
 }
 
 // WORLD_MAN forwards center changes to the active event area.
-void EVENTAREA::SetCenter(float x, float y) {
-    cx = x; cy = y;
+void EVENTAREA::SetCenter(float x, float y)
+{
+    cx = x;
+    cy = y;
 }
 
-void EVENTAREA::AddCenter(float x, float y) {
-    cx += x; cy += y;
+void EVENTAREA::AddCenter(float x, float y)
+{
+    cx += x;
+    cy += y;
 }

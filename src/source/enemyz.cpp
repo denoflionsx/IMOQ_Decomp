@@ -1,11 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyz.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 966 after 8
-#pragma name_counter 900008 after 85
-#pragma name_counter 1043 after 136
-#pragma name_counter 1089 after 181
-#line 2
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "system/libccs2.h"
@@ -166,7 +159,6 @@ static ccEnemyDustInfo ezc1DustInfo[3] = {
 
 static void ccDestEnemyZ(ccEntryObj* obj);
 
-#line 619
 ccChar* ccEntryEnemyZ(ccEntry* ent)
 {
     ccEnemy* ew;
@@ -175,45 +167,27 @@ ccChar* ccEntryEnemyZ(ccEntry* ent)
     return ew;
 }
 
-#line 632
 static void ccDestEnemyZ(ccEntryObj* obj)
 {
     ccEnemyZ* gw;
     ccEnemyWeaponCtrl* wc;
     gw = (ccEnemyZ*)obj;
 
-
-
-
-
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
-
-
-
-
-
-
     ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
-
-
 }
 
-#line 666
 ccEnemyZ::ccEnemyZ(ccEntry* ent)
 {
-
     initEnemy(ent);
-
 
     actNum = 0;
     actCnt = 0;
     anmNumOld = -1;
     anmNum = 6;
-
-
 
     switch (eneId) {
     case 288:
@@ -241,10 +215,6 @@ ccEnemyZ::ccEnemyZ(ccEntry* ent)
         break;
     }
 
-
-
-
-
     wc = 0;
     switch (eneType) {
     case 0:
@@ -261,11 +231,6 @@ ccEnemyZ::ccEnemyZ(ccEntry* ent)
         break;
     }
 
-
-
-
-
-
     dc = 0;
     switch (eneType) {
     case 0:
@@ -279,24 +244,16 @@ ccEnemyZ::ccEnemyZ(ccEntry* ent)
         break;
     }
 
-
-
-
     destFunc = ccDestEnemyZ;
 }
 
-#line 752
 void ccEnemyZ::think()
 {
-
     defaultThink();
 }
 
-#line 761
 void ccEnemyZ::action()
 {
-
-
     switch (actNum) {
     case 0:
 
@@ -330,17 +287,12 @@ void ccEnemyZ::action()
         break;
     case 6:
 
-
-
-
         if (actCnt == 0) {
             atkCnt = 0;
-
-
-        } else {
+        }
+        else {
             atkCnt++;
             if (anmFlag) {
-
                 actionFlag = 1;
             }
         }
@@ -348,16 +300,13 @@ void ccEnemyZ::action()
     case 7:
 
         if (actCnt == 0) {
-
             anmNum = (ccRand() & 1) + 8;
         }
         if (anmFlag) {
-
             actionFlag = 1;
         }
         break;
     case 8:
-
 
         if (actCnt == 0) {
             anmNum = 10;
@@ -369,46 +318,25 @@ void ccEnemyZ::action()
         break;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     moveEZ();
-
-
-
-
-
 
     if (anmNum == 7) {
         moveFlag = 1;
-    } else {
+    }
+    else {
         moveFlag = 0;
     }
-
 }
-#line 869
 
 void ccEnemyZ::moveEZ()
 {
-
-
     switch (actNum) {
     case 0:
 #pragma stale_hascall(0, 0, 1, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -429,13 +357,9 @@ void ccEnemyZ::moveEZ()
         break;
     case 1:
 
-
         actEscape();
         break;
     case 4:
-
-
-
 
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
@@ -443,19 +367,18 @@ void ccEnemyZ::moveEZ()
 #pragma stale_hascall(0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
 
         if (targetFlag) {
-
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
-
 
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
@@ -467,37 +390,31 @@ void ccEnemyZ::moveEZ()
     case 9:
         break;
     }
-
 }
 
-#line 944
 void ccEnemyZ::exclusive()
 {
-
-
-    if (wc) { wc->ctrl(this); }
-
-
-
-    if (dc) { dc->ctrl(this, 0); }
-
-}
-
-#line 959
-void ccEnemyZ::note(ccAnmNote* note)
-{
-
-
-    if (wc) { wc->note(this, note); }
-
-
-
-    switch (note->event) {
-
-    case 1:
-    case 2:
-        if (dc) { dc->ctrl(this, 1); }
-        break;
+    if (wc) {
+        wc->ctrl(this);
     }
 
+    if (dc) {
+        dc->ctrl(this, 0);
+    }
+}
+
+void ccEnemyZ::note(ccAnmNote* note)
+{
+    if (wc) {
+        wc->note(this, note);
+    }
+
+    switch (note->event) {
+    case 1:
+    case 2:
+        if (dc) {
+            dc->ctrl(this, 1);
+        }
+        break;
+    }
 }

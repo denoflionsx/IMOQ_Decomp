@@ -1,9 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\BreakMirror.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 1037 after 64
-#pragma name_counter 1124 after 149
-#line 2
 #include "math.h"
 #include "stdlib.h"
 #include "source/BreakMirror.h"
@@ -15,7 +10,7 @@
 #include "system/libccs.h"
 #include "source/vector.h"
 
-// Unused; retail's link dropped them
+// Unused
 ccParticleGeneratorParam MirrorGenerator;
 ccParticleForceFieldParam MirrorForceField[1];
 
@@ -25,24 +20,25 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
-#line 76
 void BreakMirror::MainMirror()
 {
+    if (f == 0) {
+        SetData();
+    }
 
-    if (f == 0) { SetData(); }
+    if (f == 1) {
+        Mbreak();
+    }
 
-
-    if (f == 1) { Mbreak(); }
-
-
-
-    if (f == 2) { EndData(); }
-
+    if (f == 2) {
+        EndData();
+    }
 }
 
-#line 93
 void BreakMirror::SetStream(ccStream* Setccs, int ID)
-{ int n; int i;
+{
+    int n;
+    int i;
     n = 0;
 
     ccsc = Setccs;
@@ -73,19 +69,16 @@ void BreakMirror::SetStream(ccStream* Setccs, int ID)
         break;
     }
 
-
-
     for (i = 0; i < 60; i++) {
-        if (n > 4) { n = 0; }
+        if (n > 4) {
+            n = 0;
+        }
         Mirclump[i] = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF(CluName[n], 0));
 
         n++;
     }
-
-
 }
 
-#line 139
 BreakMirror::BreakMirror()
 {
     int i;
@@ -94,60 +87,45 @@ BreakMirror::BreakMirror()
         Mirclump[i] = 0;
     }
 
-
-
     g = 9.8f;
 
     dt = 0.6f;
 
-
     AX = 0.0f;
     AZ = -g;
-
 
     bound = 0.8f;
 
     f = 0;
-
-
 }
 
-#line 165
 BreakMirror::~BreakMirror()
 {
     int i;
     for (i = 0; i < 60; i++) {
-        if (Mirclump[i]) { delete Mirclump[i]; }
+        if (Mirclump[i]) {
+            delete Mirclump[i];
+        }
     }
-
 }
 
-#line 178
 void BreakMirror::SetData()
 {
     float subT;
     SetPointFlg = 1;
     int i;
 
-
-
-
-
     for (i = 0; i < 60; i++) {
         ZERO_VECTOR(m_pos[i]);
         ZERO_VECTOR(m_rot[i]);
     }
 
-
     float SubV0;
     for (i = 0; i < 60; i++) {
-
         SubV0 = ccRand() % 6 * 10;
         SubV0 = abs((int)SubV0);
         V0[i] = 80.0f + SubV0;
     }
-
-
 
     for (i = 0; i < 60; i++) {
         spin[i][0] = ccRandF(0.4f);
@@ -155,19 +133,14 @@ void BreakMirror::SetData()
         spin[i][2] = ccRandF(0.5f);
     }
 
-
-
     for (i = 0; i < 60; i++) {
         subT = rand() % 1 * 10;
         subT += 55.0f;
         theta[i] = 3.1415927f * subT / 180.0f;
     }
 
-
     for (i = 0; i < 60; i++) {
-
         Zrot[i] = ccRandF(3.14f);
-
     }
 
     for (i = 0; i < 60; i++) {
@@ -175,30 +148,18 @@ void BreakMirror::SetData()
         VZ[i] = V0[i] * sin(theta[i]);
     }
 
-
     for (i = 0; i < 60; i++) {
         Z[i] = X[i] = 0.0f;
     }
 
-
-
-
-
-
-
-
-
     f = 1;
 }
 
-#line 250
 void BreakMirror::Mbreak()
 {
     sceVu0FVECTOR pos;
     sceVu0FVECTOR tes;
     sceVu0FMATRIX Mat;
-
-
 
     sceVu0UnitMatrix(Mat);
     ZERO_VECTOR(pos);
@@ -215,12 +176,7 @@ void BreakMirror::Mbreak()
     }
 
     for (i = 0; i < 60; i++) {
-
         ZERO_VECTOR(m_pos[i]);
-
-
-
-
 
         VX[i] = VX[i] + AX * dt;
         VZ[i] = VZ[i] + AZ * dt;
@@ -228,31 +184,33 @@ void BreakMirror::Mbreak()
         X[i] += VX[i] * dt;
         Z[i] += VZ[i] * dt;
 
-
         m_pos[i][0] = X[i];
         m_pos[i][1] = 0.0f;
         m_pos[i][2] = Z[i];
-
-
 
         m_rot[i][0] += spin[i][0];
 
         m_rot[i][2] += spin[i][2];
 
+        if (m_rot[i][0] > 3.1415927f) {
+            m_rot[i][0] -= 6.2831855f;
+        }
+        if (m_rot[i][1] > 3.1415927f) {
+            m_rot[i][1] -= 6.2831855f;
+        }
+        if (m_rot[i][2] > 3.1415927f) {
+            m_rot[i][2] -= 6.2831855f;
+        }
 
-        if (m_rot[i][0] > 3.1415927f) { m_rot[i][0] -= 6.2831855f; }
-        if (m_rot[i][1] > 3.1415927f) { m_rot[i][1] -= 6.2831855f; }
-        if (m_rot[i][2] > 3.1415927f) { m_rot[i][2] -= 6.2831855f; }
-
-        if (m_rot[i][0] < -3.1415927f) { m_rot[i][0] += 6.2831855f; }
-        if (m_rot[i][1] < -3.1415927f) { m_rot[i][1] += 6.2831855f; }
-        if (m_rot[i][2] < -3.1415927f) { m_rot[i][2] += 6.2831855f; }
-
-
-
-
-
-
+        if (m_rot[i][0] < -3.1415927f) {
+            m_rot[i][0] += 6.2831855f;
+        }
+        if (m_rot[i][1] < -3.1415927f) {
+            m_rot[i][1] += 6.2831855f;
+        }
+        if (m_rot[i][2] < -3.1415927f) {
+            m_rot[i][2] += 6.2831855f;
+        }
 
         sceVu0RotMatrixZ(Mat, Mat, -1.5707964f);
 
@@ -260,54 +218,44 @@ void BreakMirror::Mbreak()
 
         sceVu0ApplyMatrix(tes, Mat, m_pos[i]);
 
-
-
         sceVu0AddVector(tes, tes, Nut_Pos);
 
-
-
-
-
         if (tes[2] < 5.0f && VZ[i] < 0.0f) {
-
             hi = ccLandHitCheck(tes, 0x20000000);
 
             if (tes[2] < hi) {
-
-
                 VX[i] = 0.7 * VX[i];
                 VZ[i] = -bound * VZ[i];
                 tes[2] = hi;
-
-
-
-
-
-
-
-
             }
         }
 
-
-
         Mirclump[i]->SetMatrix_PosRotZYX(tes, m_rot[i]);
 
-
-        if ((unsigned char)(20.0f > VX[i]) | (unsigned char)(tes[2] < -300.0f)) { Flg[i] = 0; } else
+        if ((unsigned char)(20.0f > VX[i]) | (unsigned char)(tes[2] < -300.0f)) {
+            Flg[i] = 0;
+        }
+        else {
             Flg[i] = 1;
+        }
 
-        if (Flg[i] == 1) { SlaveMaster->DrawPartsClump(Mirclump[i]); }
+        if (Flg[i] == 1) {
+            SlaveMaster->DrawPartsClump(Mirclump[i]);
+        }
     }
 
     for (i = 0; i < 60; i++) {
-        check = Flg[i]; if (check) { check = 0; break; } // FAKEMATCH
-        if (i == 59 && check == 0) { f = 2; }
+        check = Flg[i];
+        if (check) {
+            check = 0; // FAKEMATCH
+            break;
+        }
+        if (i == 59 && check == 0) {
+            f = 2;
+        }
     }
-
 }
 
-#line 368
 void BreakMirror::EndData()
 {
     int i;
@@ -321,7 +269,6 @@ void BreakMirror::EndData()
     }
 }
 
-#line 384
 unsigned char BreakMirror::CheckAnmEnd()
 {
     if (f == 2) {

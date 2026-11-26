@@ -3537,7 +3537,7 @@ ccEvMsgData pcMsg22_24[1] = {
     { 0, 0, "There are items called \"Books\"\0that can permanently raise your\0status.\0" },
 };
 
-// Unused; retail's link dropped them
+// Unused
 ccEvMsgData pcMsg22_05[1];
 ccEvMsgData pcMsg22_15[1];
 ccEvMsgData pcMsg22_25[1];
@@ -3680,7 +3680,7 @@ ccEvMsgData pcMsg23_24[1] = {
     { 0, 0, "Hey, you know what \x83\xA9 means?\0I think it has something to do\0with the cosmos!!\0" },
 };
 
-// Unused; retail's link dropped them
+// Unused
 ccEvMsgData pcMsg23_05[1];
 ccEvMsgData pcMsg23_15[1];
 ccEvMsgData pcMsg23_25[1];
@@ -5592,7 +5592,7 @@ ccEvMsgData tpcMsg7_01[1] = {
 
 ccEvMsgData* tpcMsg7[1] = { tpcMsg7_01 };
 
-// Unused; retail's link dropped them
+// Unused
 ccEvMsgData tpcMsg8_01[1];
 ccEvMsgData* tpcMsg8[1] = { tpcMsg8_01 };
 ccEvMsgData tpcMsg9_01[1];

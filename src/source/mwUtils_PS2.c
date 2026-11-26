@@ -1,126 +1,48 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mwUtils_PS2.c"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 698 after 18
-#line 2
 #include "mwUtils_PS2.h"
 #include "eekernel.h"
 #include "eeregs.h"
 #include "sifdev.h"
 #include "string.h"
 
-#line 150
 void mwInit(void)
 {
     __initialize_cpp_rts(__static_init, __static_init_end, __exception_table_start__, __exception_table_end__);
 }
 
-#line 227
 // Returns bytes read; -1 error, 0 empty or unreadable
 int mwBload(char* pFilePath, void* pAddress)
 {
-    int rfd; void* pBuffer;
-    int size; int size2; unsigned char argp[16];
+    int rfd;
+    void* pBuffer;
+    int size;
+    int size2;
+    unsigned char argp[16];
+
     size = 0;
-
-
-
-
-
-
     rfd = sceOpen(pFilePath, SCE_RDONLY);
-
     if (rfd >= 0) {
-
         size = sceLseek(rfd, 0, SCE_SEEK_END);
         sceLseek(rfd, 0, SCE_SEEK_SET);
     }
 
     if (size > 0) {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         size2 = size;
-
-
-
         *(unsigned char*)argp = 0x10;
         sceDevctl("cdrom0:", 0x4382, argp, 1, 0, 0);
         pBuffer = pAddress;
         size = sceRead(rfd, pBuffer, size);
         if (size >= 0 && size != size2) {
-
             size = -1;
         }
     }
 
-
-
     if (rfd >= 0) {
-
         sceClose(rfd);
     }
 
     return size;
 }
-#line 188
 
 typedef struct {
     /* 0x00 */ unsigned char identifier[3];
@@ -154,6 +76,7 @@ static void mwStartOverlay(void** ppAddress, int size)
 
 #ifdef DEBUG
 #if defined(__MWERKS__)
+// clang-format off
 #pragma auto_inline off
 asm void mwOverlayNotifyToDebugger(const void* pAddress)
 {
@@ -162,6 +85,7 @@ asm void mwOverlayNotifyToDebugger(const void* pAddress)
     nop
 }
 #pragma auto_inline reset
+// clang-format on
 #else
 // The debugger identifies newly loaded code at this call.
 __attribute__((noinline))
@@ -172,7 +96,6 @@ void mwOverlayNotifyToDebugger(const void* pAddress)
 #endif
 #endif
 
-#line 338
 int mwLoadOverlay(char* pFilePath, void* pAddress)
 {
     int size = 0;
@@ -180,8 +103,7 @@ int mwLoadOverlay(char* pFilePath, void* pAddress)
 
     // An empty file has no overlay to start.
     size = mwBload(pFilePath, pAddress);
-    if (size > 0)
-    {
+    if (size > 0) {
         // Register symbols before an overlay constructor can run.
         mwOverlayNotifyToDebugger(pAddress);
         // The bytes after the loaded image hold its BSS.
@@ -200,6 +122,7 @@ static int mwHdlrState_VIF1;
 
 // The debugger sets its breakpoint on this function.
 #ifdef __MWERKS__
+// clang-format off
 #pragma auto_inline off
 asm void mwDbgVifBreak(void)
 {
@@ -209,6 +132,7 @@ asm void mwDbgVifBreak(void)
     nop
 }
 #pragma auto_inline reset
+// clang-format on
 #else
 __attribute__((noinline)) void mwDbgVifBreak(void)
 {
@@ -312,6 +236,7 @@ static int mwHdlrState_DMAC_GIF;
 
 // This debugger breakpoint receives the DMA channel number.
 #ifdef __MWERKS__
+// clang-format off
 #pragma auto_inline off
 asm void mwDbgDmaBreak(int channel)
 {
@@ -322,6 +247,7 @@ asm void mwDbgDmaBreak(int channel)
     nop
 }
 #pragma auto_inline reset
+// clang-format on
 #else
 __attribute__((noinline)) void mwDbgDmaBreak(int channel)
 {

@@ -4,7 +4,6 @@
 #include "math.h"
 
 // Rotation axis of m; -1 if degenerate
-#line 5
 int EigenVector(float* t, float* v0, sceVu0FMATRIX m)
 {
     sceVu0FMATRIX me;
@@ -17,9 +16,9 @@ int EigenVector(float* t, float* v0, sceVu0FMATRIX m)
     float maxf;
     sceVu0CopyMatrix(me, m);
 
-
-    for (i = 0; i < 3; i++) me[i][i] -= 1.0f;
-
+    for (i = 0; i < 3; i++) {
+        me[i][i] -= 1.0f;
+    }
 
     maxf = -1.0f;
     for (i = 0; i < 3; i++) {
@@ -34,34 +33,26 @@ int EigenVector(float* t, float* v0, sceVu0FMATRIX m)
         }
     }
 
-
     for (i = 0; i < 3; i++) {
         v0[i] = me[(maxcol + 1) % 3][i];
         v1[i] = me[(maxcol + 2) % 3][i];
     }
     v0[3] = v1[3] = 1.0f;
 
-
     sceVu0OuterProduct(nv, v0, v1);
-
 
     sceVu0Normalize(t, nv);
 
-
-
     return maxf < 1e-11f ? -1 : 1;
-
-
-
 }
 
-#line 54
 // Orthonormal basis; ev and t are its first two columns
 void EigenVec2Mat(sceVu0FMATRIX smat, float* ev, float* t)
 {
     sceVu0FVECTOR mv0;
     sceVu0FVECTOR mv1;
-    sceVu0FVECTOR mv2; int i;
+    sceVu0FVECTOR mv2;
+    int i;
     sceVu0UnitMatrix(smat);
     sceVu0Normalize(mv0, ev);
     sceVu0Normalize(mv1, t);
@@ -69,13 +60,15 @@ void EigenVec2Mat(sceVu0FMATRIX smat, float* ev, float* t)
     sceVu0Normalize(mv2, mv2);
     for (i = 0; i < 3; i++) {
         smat[i][0] = mv0[i];
-    } for (i = 0; i < 3; i++) { smat[i][1] = mv1[i];
-    } for (i = 0; i < 3; i++) { smat[i][2] = mv2[i];
     }
-
+    for (i = 0; i < 3; i++) {
+        smat[i][1] = mv1[i];
+    }
+    for (i = 0; i < 3; i++) {
+        smat[i][2] = mv2[i];
+    }
 }
 
-#line 117
 void m2a(float* a, sceVu0FMATRIX m)
 {
     sceVu0FMATRIX r1;
@@ -89,23 +82,21 @@ void m2a(float* a, sceVu0FMATRIX m)
     }
 
     else {
-
         EigenVec2Mat(eig, a, vt);
         sceVu0TransposeMatrix(ieig, eig);
         sceVu0MulMatrix(r1, m, ieig);
         sceVu0MulMatrix(xrot, eig, r1);
         a[3] = atan2(xrot[1][2], xrot[1][1]);
-
     }
 }
 
-#line 148
 // Axis-angle to matrix (Rodrigues)
 void a2m(sceVu0FMATRIX m, float* a)
 {
     sceVu0FVECTOR xyz[3];
     sceVu0FVECTOR s;
-    int i; int j;
+    int i;
+    int j;
     float c;
     sceVu0UnitMatrix(m);
 
@@ -125,13 +116,12 @@ void a2m(sceVu0FMATRIX m, float* a)
             }
             else if ((i - j + 3) % 3 == 1) {
                 m[i][j] = -s[3 - (i + j)];
-            } else {
+            }
+            else {
                 m[i][j] = s[3 - (i + j)];
-
             }
         }
     }
-
 
     c = 1.0f - c;
     for (i = 0; i < 3; i++) {
@@ -143,5 +133,4 @@ void a2m(sceVu0FMATRIX m, float* a)
             m[i][j] += xyz[i][j];
         }
     }
-
 }

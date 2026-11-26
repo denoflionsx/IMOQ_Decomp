@@ -68,7 +68,6 @@ inline void SetDrawParam(ccDrawModelParam* p, float (*lw)[4], float t)
     p->prim = 0x2C;
 }
 
-#line 61
 FOBJECT::FOBJECT()
 {
     type = 1;
@@ -77,33 +76,32 @@ FOBJECT::FOBJECT()
 
     pos[0] = pos[1] = pos[2] = 0.0f;
     rot[0] = rot[1] = rot[2] = 0.0f;
-
 }
 
-#line 71
 FOBJECT::~FOBJECT()
 {
-    if (clump) { delete clump; }
-    if (anm) { delete anm; }
+    if (clump) {
+        delete clump;
+    }
+    if (anm) {
+        delete anm;
+    }
 }
 
-#line 76
 void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname)
 {
     float xpos, ypos;
-
 
     if (anmname) {
         anm = new ccAnm;
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(anmname, 0), 0);
         anm->AnimateForward();
-    } else clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
+    }
+    else {
+        clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
+    }
 
     f->SetObjectPosition2(x, y, w, h, clump, 0, 0.0f);
-
-
-
-
 
     xpos = 1200.0f * x + 1200.0f * w / 2.0f;
     ypos = 1200.0f * y + 1200.0f * h / 2.0f;
@@ -114,19 +112,8 @@ void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, 
 
     mx = (int)(xpos / 600.0f);
     my = (int)(ypos / 600.0f);
-
-
-
-
-
-
-
-
-
-
 }
 
-#line 114
 void FOBJECT::Draw(float*)
 {
     float len;
@@ -154,7 +141,6 @@ void FOBJECT::Draw(float*)
     }
 }
 
-#line 148
 FOBJECT2::FOBJECT2()
 {
     type = 0;
@@ -166,23 +152,23 @@ FOBJECT2::FOBJECT2()
 
     pos[0] = pos[1] = pos[2] = 0.0f;
     rot[0] = rot[1] = rot[2] = 0.0f;
-
 }
 
-#line 161
 FOBJECT2::~FOBJECT2()
 {
-
     if (model) {
         delete model;
     }
     if (clump) {
-        if (!flag) delete clump;
+        if (!flag) {
+            delete clump;
+        }
     }
-    if (anm) delete anm;
+    if (anm) {
+        delete anm;
+    }
 }
 
-#line 172
 void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname)
 {
     float xpos, ypos;
@@ -194,7 +180,10 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
         anm = new ccAnm;
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(anmname, 0), 0);
         anm->AnimateForward();
-    } else clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
+    }
+    else {
+        clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
+    }
 
     xpos = 1200.0f * x + 1200.0f * w / 2.0f;
     ypos = 1200.0f * y + 1200.0f * h / 2.0f;
@@ -213,26 +202,29 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
     my = (int)(ypos / 600.0f);
 }
 
-#line 232
 void FOBJECT2::Draw()
-{   struct S {
+{
+    struct S {
         sceVu0FMATRIX local_world;
         ccDrawModelParam param;
-    }; float x, y, l; sceVu0FVECTOR tmp; S* s;
+    };
+    float x, y, l;
+    sceVu0FVECTOR tmp;
+    S* s;
     sceVu0CopyVector(tmp, wp);
     ccTransPosW2P(lp, tmp);
     ccTransPosP2W(tmp, lp);
 
     disp = 1;
 
-
-
     x = lp[0] * lp[0];
     y = lp[1] * lp[1];
     l = sqrt(x + y);
 
     if (l > 9600.0f) {
-        if (clump) { clump->HitDisable(); }
+        if (clump) {
+            clump->HitDisable();
+        }
         disp = 0;
         return;
     }
@@ -244,7 +236,6 @@ void FOBJECT2::Draw()
     rot[3] = 1.0f;
 
     if (clump || anm) {
-
         if (anm) {
             anm->AnimateForward();
             SetFade2(anm, l);
@@ -252,29 +243,22 @@ void FOBJECT2::Draw()
             anm->HitEnable();
             anm->SetHitMatrix();
             anm->Draw();
-        } else {
+        }
+        else {
             clump->SetTransparency(FadeValue2(l));
             clump->SetMatrix_PosRotZYX(pos, rot);
             clump->SetHitMatrix(clump);
             clump->HitEnable();
             clump->Draw();
         }
-
-    } else if (model) {
-
-
-
-
-
+    }
+    else if (model) {
         s = (S*)ccSpadAlloc(sizeof(S));
-
 
         sceVu0UnitMatrix(s->local_world);
         sceVu0TransMatrix(s->local_world, s->local_world, pos);
 
-
         SetDrawParam(&s->param, s->local_world, 1.0f);
-
 
         model->Draw(&s->param);
 
@@ -282,25 +266,22 @@ void FOBJECT2::Draw()
     }
 }
 
-#line 300
 void FOBJECT2::HitEnable()
 {
-
     if (clump || anm) {
         if (anm) {
             anm->SetTransMatrix(wp);
             anm->HitEnable();
             anm->SetHitMatrix();
-        } else {
+        }
+        else {
             clump->SetTransMatrix(wp);
             clump->SetHitMatrix(clump);
             clump->HitEnable();
-
         }
     }
 }
 
-#line 320
 FCOVER::FCOVER()
 {
     type = 0;
@@ -309,19 +290,15 @@ FCOVER::FCOVER()
     model = 0;
 }
 
-#line 327
 FCOVER::~FCOVER()
 {
     if (model) {
         delete model;
     }
-
 }
 
-#line 336
 void FCOVER::SetPosition(int, int, int t, FIELD*, ccStream* ccs, char* name, float z)
 {
-
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF(name, 0));
     model->Duplicate(0x27);
 
@@ -346,42 +323,36 @@ void FCOVER::SetPosition(int, int, int t, FIELD*, ccStream* ccs, char* name, flo
 
     z = 2.5f;
     pos[2] = z;
-
 }
 
-#line 366
 void FCOVER::Draw(float* p)
-{   struct S {
+{
+    struct S {
         sceVu0FMATRIX local_world;
-        ccDrawModelParam param; float t;
-    }; sceVu0FVECTOR lp; float l; S* s;
+        ccDrawModelParam param;
+        float t;
+    };
+    sceVu0FVECTOR lp;
+    float l;
+    S* s;
     if (model) {
-
         ccTransPosW2P(lp, p);
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
         if (l <= 7200.0f) {
-
-
-
-
-
-
-
             s = (S*)ccSpadAlloc(sizeof(S));
-
 
             sceVu0UnitMatrix(s->local_world);
             sceVu0TransMatrix(s->local_world, s->local_world, p);
 
-            if (l < 6700.0f) { s->t = 1.0f; }
+            if (l < 6700.0f) {
+                s->t = 1.0f;
+            }
             else {
                 s->t = 7200.0f - l;
                 s->t /= 500.0f;
             }
 
-
             SetDrawParam(&s->param, s->local_world, s->t);
-
 
             model->Draw(&s->param);
 

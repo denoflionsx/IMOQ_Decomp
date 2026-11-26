@@ -1,10 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\toppage.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 995 after 23
-#pragma name_counter 1027 after 53
-#pragma name_counter 1073 after 98
-#line 2
 #include "source/toppage.h"
 
 #include "source/bbs.h"
@@ -29,13 +23,11 @@ static ccFileList toppageFileList[2] = {
     { -1, 0 },
 };
 
-#line 73
 void ccAddRequestFileListToppage()
 {
     ccAddFileList(toppageFileList);
 }
 
-#line 83
 void ccThToppageDelete(void* data)
 {
     delete (ccThToppageCtrl*)data;
@@ -49,50 +41,25 @@ void ccThToppage(void* data)
     tsm = (ccTscb*)data;
     tsm->name = "TOPPAGE";
 
-
     ccLayer::active = &sysLayer;
-
 
     tc = new ccThToppageCtrl;
     SetDeleteFunc(tsm, ccThToppageDelete, tc);
 
     ccSys->SetClearColor(0);
     do {
-
-
-
-
-
         tsm->Breath(1);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         tc->Main();
     } while (!tc->m_exit);
 
-
-    for (;;) tsm->Breath(1);
+    for (;;) {
+        tsm->Breath(1);
+    }
 }
 
-#line 139
 ccThToppageCtrl::ccThToppageCtrl()
 {
-
     m_anmEnter = new ccAnm;
     m_anmNeutral = new ccAnm;
     m_anmLogin = new ccAnm;
@@ -103,9 +70,7 @@ ccThToppageCtrl::ccThToppageCtrl()
     m_anmBBSNew = new ccAnm;
     m_anmNew = new ccAnm;
 
-
     m_bc = new ccThBBSCtrl;
-
 
     m_bc->Init(this);
 
@@ -115,7 +80,6 @@ ccThToppageCtrl::ccThToppageCtrl()
     _SetCommand(0);
 }
 
-#line 164
 ccThToppageCtrl::~ccThToppageCtrl()
 {
     delete m_anmEnter;
@@ -130,7 +94,6 @@ ccThToppageCtrl::~ccThToppageCtrl()
 }
 
 // After the constructor so it is not inlined there
-#line 177
 void ccThToppageCtrl::Init()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0");
@@ -153,38 +116,29 @@ void ccThToppageCtrl::_ChangeMode(int mode)
     m_actProccess = 0;
     m_actCount = 0;
 
-
     char* nameTbl[4] = { "ANM_xdttop1a", "ANM_xdttop2a", "ANM_xdttop3a", "ANM_xdttop4a" };
     ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0");
-
-
-
-
-
-
-
 
     m_anmNeutral->SetAnm(ccStream::GetCCSAdrs("xdttopen0"), nameTbl[volumeNum - 1], 0);
     int cmnd = 0;
 
-
-
     if (mode == 1) {
-        if (m_bc->CheckNewMessage())
+        if (m_bc->CheckNewMessage()) {
             m_bBBSNew = 1;
-        else
+        }
+        else {
             m_bBBSNew = 0;
+        }
     }
 
     else if (mode == 2) {
-
         cmnd = m_cmd;
         if (cmnd != 1) {
-            ccSoundFadeOut(); }
+            ccSoundFadeOut();
+        }
         scFadeDef->EntryFlash2(30, 1, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
     }
 }
-#line 217
 
 inline int ccThToppageCtrl::_GetCommand()
 {
@@ -192,7 +146,6 @@ inline int ccThToppageCtrl::_GetCommand()
 }
 
 // After the constructor so it is not inlined there
-#line 231
 void ccThToppageCtrl::_SetCommand(int cmd)
 {
     m_cmd = cmd;
@@ -202,10 +155,12 @@ void ccThToppageCtrl::_SetCommand(int cmd)
         break;
     case 1:
 
-        if (m_bBBSNew)
+        if (m_bBBSNew) {
             m_anmCommand = m_anmBBSNew;
-        else
+        }
+        else {
             m_anmCommand = m_anmBBS;
+        }
         break;
     case 2:
 
@@ -217,11 +172,10 @@ void ccThToppageCtrl::_SetCommand(int cmd)
 void ccThToppageCtrl::Main()
 {
     ccAnm* anm;
-    anm = m_anmCamera; SetActiveView(*anm->cam);
-
+    anm = m_anmCamera;
+    SetActiveView(*anm->cam);
 
     switch (m_mode) {
-
     case 0:
         _Enter();
 
@@ -241,23 +195,8 @@ void ccThToppageCtrl::Main()
         _BBS();
         break;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
-#line 333
 void ccThToppageCtrl::_Enter()
 {
     int anmEnd;
@@ -267,11 +206,13 @@ void ccThToppageCtrl::_Enter()
     m_anmEnter->Draw();
     cnt = m_anmEnter->frameNow;
 
-    if (cnt == 1)
+    if (cnt == 1) {
         ccSeOn(9);
+    }
 
-    else if (cnt == 60)
+    else if (cnt == 60) {
         ccSeOn(10);
+    }
 
     else if (anmEnd || (ccSys->pad[0].push & saveData->assignPADcancel)) {
         scFadeDef->EntryFlash(30, 0x80E0FFFF);
@@ -285,13 +226,8 @@ void ccThToppageCtrl::_Normal()
     ccAnm* anm;
     anm = m_anmNeutral;
 
-
     anm->AnimateForward();
     anm->Draw();
-
-
-
-
 
     tsel = _GetCommand();
     if (ccIsKeyRepeat(0x1000, 6)) {
@@ -302,26 +238,24 @@ void ccThToppageCtrl::_Normal()
         ccSeOn(6);
         tsel++;
     }
-    if (tsel < 0) tsel = 2;
-    else if (tsel > 2) tsel = 0;
+    if (tsel < 0) {
+        tsel = 2;
+    }
+    else if (tsel > 2) {
+        tsel = 0;
+    }
 
     _SetCommand(tsel);
 
-
-
-
-
-
-
-
     if (ccSys->pad[0].push & saveData->assignPADok) {
-
         if (eventMng->CheckOperate(tsel + 6, 0) && eventMng->CheckOperate(tsel + 25, 0)) {
-
-            if (tsel == 0) ccSeOn(13);
-            else ccSeOn(4);
+            if (tsel == 0) {
+                ccSeOn(13);
+            }
+            else {
+                ccSeOn(4);
+            }
             _ChangeMode(2);
-
 
             if (tsel == 0 || tsel == 2) {
                 game->enableReset = 0;
@@ -329,10 +263,8 @@ void ccThToppageCtrl::_Normal()
         }
     }
 
-
     m_anmCommand->AnimateForward();
     m_anmCommand->Draw();
-
 
     if (m_bBBSNew) {
         m_anmNew->AnimateForward();
@@ -342,7 +274,6 @@ void ccThToppageCtrl::_Normal()
 
 void ccThToppageCtrl::_Exit()
 {
-
     m_anmNeutral->AnimateForward();
     m_anmNeutral->Draw();
 
@@ -355,14 +286,11 @@ void ccThToppageCtrl::_Exit()
     }
 
     if (m_actCount++ >= 30) {
-
         switch (m_cmd) {
-
         case 0:
             game->ChangeRequest(5, 8);
             game->ChangeArea(0, saveData->lastTown);
             break;
-
 
         case 2:
             game->ChangeRequest(3, 7);
@@ -377,7 +305,6 @@ void ccThToppageCtrl::_Exit()
     }
 }
 
-#line 452
 void ccThToppageCtrl::_BBS()
 {
     if (m_bc && m_bc->m_initialized) {
@@ -386,25 +313,22 @@ void ccThToppageCtrl::_BBS()
             Init();
             _ChangeMode(1);
             scFadeDef->EntryFlash(30, 0x80E0FFFF);
-
         }
-
     }
 }
 
 static int g_TP_pushFlag;
 static int g_TP_pushCntr;
 
-#line 477
 unsigned char ccIsKeyRepeat(unsigned int key, unsigned int interval)
 {
     if (ccSys->pad[0].push & key) {
         g_TP_pushFlag = 1;
         return 1;
-    } else if (ccSys->pad[0].unpush & key) {
+    }
+    else if (ccSys->pad[0].unpush & key) {
         g_TP_pushFlag = 0;
         return 0;
-
     }
     else if (ccSys->pad[0].repeat & key) {
         g_TP_pushCntr++;

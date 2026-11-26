@@ -1,10 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmbox.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 963 after 167
-#pragma name_counter 1007 after 204
-#pragma name_counter 1204 after 371
-#line 2
 #include "libvu0.h"
 #include "string.h"
 #include "source/calc.h"
@@ -44,59 +38,48 @@ const ccChunkName tboxAnimTbl[4] = { "ANM_xgbbox00", "ANM_xgbbox01", "ANM_xgbbox
 
 static void ccDestGimBox(ccEntryObj* obj);
 
-#line 133
 ccChar* ccEntryGimBox(ccEntry* ent)
 {
-
     ccGimBox* gw;
 
     gw = new ccGimBox(ent);
     return gw;
 }
 
-#line 145
 static void ccDestGimBox(ccEntryObj* obj)
 {
-
     ccGimBox* gw;
 
     gw = (ccGimBox*)obj;
 
     if (gw->boxRadiate) {
         delete gw->boxRadiate;
-
     }
 }
 
-#line 162
 ccGimBox::ccGimBox(ccEntry* ent)
 {
-    ccEntryParam* lep; sceVu0FVECTOR lposp;
+    ccEntryParam* lep;
+    sceVu0FVECTOR lposp;
     ccCharBaseParam* bParam;
     ccStream* lccsc;
-    ccClump* lclump; ccAnm* lanm;
+    ccClump* lclump;
+    ccAnm* lanm;
     ccChunkName cmpName;
-    ccChunkName anmName; ccCondition* mycon;
+    ccChunkName anmName;
+    ccCondition* mycon;
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
-
 
     sceVu0CopyVector(pos, lep->pos);
     ccTransPosW2P(lposp, lep->pos);
     sceVu0CopyVector(posP, lposp);
     sceVu0CopyVector(dirc, lep->dirc);
 
-
-
     gimId = lep->id;
-
-
-
 
     SetBaseParam(ccGetGimmickParam(gimId));
     bParam = GetBaseParam();
-
-
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = bParam->width;
@@ -104,18 +87,7 @@ ccGimBox::ccGimBox(ccEntry* ent)
     bodyHit.type = bParam->type;
     bodyHit.SetHitSW(1);
 
-
-
     actNum = 0;
-
-
-
-
-
-
-
-
-
 
     switch (gimId) {
     case 0:
@@ -142,7 +114,6 @@ ccGimBox::ccGimBox(ccEntry* ent)
         strcpy(anmName, "ANM_xgvirus0");
         break;
     case 7:
-
 
         strcpy(cmpName, "CMP_xgbcont0");
         strcpy(anmName, "ANM_xgbcont0");
@@ -177,33 +148,20 @@ ccGimBox::ccGimBox(ccEntry* ent)
         break;
     }
 
-
     ccsc = lccsc = ent->ccsc;
 
     clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF(cmpName, 0));
 
-
-
-
     ccEntryChangeCLUT(ent, lclump);
-
 
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
     lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF(anmName, 0), 0);
 
-
-
-
     switch (gimId) {
     case 1:
     case 3:
     case 5:
-
-
-
-
-
 
         switch (entParam.param[2]) {
         default:
@@ -230,18 +188,10 @@ ccGimBox::ccGimBox(ccEntry* ent)
         break;
     }
 
-
-
-
     switch (entParam.param[2]) {
     case 0:
 
-
-
         skillID = 1;
-
-
-
 
         mycon = &condition;
         mycon->dying = 100;
@@ -249,58 +199,33 @@ ccGimBox::ccGimBox(ccEntry* ent)
         break;
     case 1:
 
-
         skillID = 0x9C;
         break;
     case 2:
-
 
         skillID = 0xA2;
         break;
     }
 
-
-
-
-
-
-
-
-
-
     setTransparency = transparency = 0.0f;
     fadeFlag = 1;
     fadeCnt = 10;
 
-
-
-
     boxRadiate = entryBoxRadiate(this);
-
-
 
     destFunc = ccDestGimBox;
 }
 
-#line 473
 void ccGimBox::breakObject()
 {
     ccCharBaseParam* bParam;
     sceVu0FVECTOR lpos;
-
-
-
-
 
     sceVu0CopyVector(lpos, pos);
     bParam = base;
     lpos[2] += bParam->height / 2.0f;
 
     switch (gimId) {
-
-
-
-
     case 2:
     case 4:
     case 7:
@@ -331,17 +256,6 @@ void ccGimBox::breakObject()
         effCrushEgg(lpos, 0);
         break;
     }
-
-
-
-
-
-
-
-
-
-
-
 }
 
 inline void TrapDamage(ccGimBox* g, ccChar* t)
@@ -351,7 +265,6 @@ inline void TrapDamage(ccGimBox* g, ccChar* t)
     t->EntryAffect(g, 1, d, 0, 0);
 }
 
-#line 537
 void ccGimBox::invokeTrap()
 {
     ccChar* ltg;
@@ -361,30 +274,20 @@ void ccGimBox::invokeTrap()
 
     ccSpcMessageOpenTrapBox();
 
-
     ltg = GetAffectPerson();
 
-
-
     switch (entParam.param[2]) {
-
     case 0:
         TrapDamage(this, ltg);
 
-
-
-
-
         smokeCol = 0;
         break;
-
 
     case 1:
         ccItemSkillRequest(this, ltg, skillID, 0);
 
         smokeCol = 3;
         break;
-
 
     case 2:
         ccItemSkillRequest(this, ltg, skillID, 0);
@@ -393,31 +296,13 @@ void ccGimBox::invokeTrap()
         break;
     }
 
-
-
-
-
-
-
-
-
-
     ccSeOn3D(0x27, pos);
-
-
-
-
-
-
-
-
 
     sceVu0CopyVector(lpos, pos);
     bParam = base;
     lpos[2] += bParam->height / 2.0f;
 
     switch (gimId) {
-
     case 1:
         effOpenTrapBox(lpos, 0, smokeCol);
         break;
@@ -427,111 +312,48 @@ void ccGimBox::invokeTrap()
         effOpenTrapBox(lpos, 1, smokeCol);
         break;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
-#line 634
 unsigned char ccGimBox::boxMain()
 {
     char* anmName;
     ccEntryParam ep;
     ccChar* ch;
 
-
-
-
-
-
-
-
-
-
-
     if (affectFlag) {
         affectFlag = 0;
 
         switch (affectType) {
-
-
-
         case 11:
             actNum = 2;
             actCnt = 0;
             break;
-
-
-
 
         case 12:
             switch (gimId) {
             case 0:
                 break;
 
-
-
-
-
-
-
-
-
-
             case 1:
                 ccEntryParamCopy(&ep, &entParam);
-
-
-
-
-
-
-
 
                 sceVu0CopyVector(ep.pos, pos);
                 sceVu0CopyVector(ep.dirc, dirc);
                 ep.id = 0;
 
-
-
-
-
-
-
-
                 ep.param[2] = 3;
 
-
                 ch = g_entCtrl->entryObject(&ep);
-
-
 
                 SetTransparencyOf(ch, 1.0f);
 
                 fadeFlag = 0;
 
-
                 deleteCmnd(1);
-
 
                 effRemoveTrap(pos, -1, -1);
 
-
                 ccSeOn(0x68);
-
 
                 return 1;
             }
@@ -541,28 +363,12 @@ unsigned char ccGimBox::boxMain()
         }
     }
 
-
-
-
-
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
 
     switch (actNum) {
-
-
     case 0:
         switch (entParam.entRoot) {
-
-
-
-
-
-
-
-
-
-
         case 1:
         case 2:
         case 3:
@@ -578,82 +384,45 @@ unsigned char ccGimBox::boxMain()
             break;
         }
 
-
-
         break;
-
-
 
     case 1:
         if (actCnt++ == 0) {
-
             deleteCmnd(1);
-
-
-
 
             fadeFlag = 2;
             fadeCnt = 30;
         }
-
-
-
-
-
-
-
-
 
         if (actCnt > 30) {
             return 1;
         }
         break;
 
-
-
-
-
-
-
-
     case 2:
         switch (actCnt++) {
-
-
-
-
         case 0:
-            if (gimId == 1) invokeTrap();
-
-
+            if (gimId == 1) {
+                invokeTrap();
+            }
 
             deleteCmnd(1);
 
-
             if (entParam.param[1] != -1) {
-
                 g_entCtrl->deleteEventEntry(&entParam);
             }
-
 
             anmName = (char*)tboxAnimTbl[2];
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName, 0), 0);
             anmFlag = 0;
 
-
             ccSeOn3D(0x49, pos);
 
-
-
             effOpenBox(pos);
-
-
 
             boxRadiate->radFlag = 1;
             break;
         }
-
-
 
         if (anmFlag && actCnt > 30) {
             actNum = 3;
@@ -661,23 +430,11 @@ unsigned char ccGimBox::boxMain()
         }
         break;
 
-
-
     case 3:
         if (actCnt++ == 0) {
-
-
             fadeFlag = 2;
             fadeCnt = 30;
         }
-
-
-
-
-
-
-
-
 
         if (actCnt > 30) {
             return 1;
@@ -685,48 +442,24 @@ unsigned char ccGimBox::boxMain()
         break;
     }
 
-
-
-
-
-
     sceVu0CopyVector(bodyHit.pos, pos);
-
-
-
-
-
-
-
-
-
-
-
 
     return 0;
 }
 
-#line 898
 unsigned char ccGimBox::objectMain()
 {
     ccEntryParam ep;
     ccChar* ch;
 
-
     if (affectFlag) {
         affectFlag = 0;
 
         switch (affectType) {
-
-
-
         case 11:
             actNum = 1;
             actCnt = 0;
             break;
-
-
-
 
         case 12:
             switch (gimId) {
@@ -734,39 +467,14 @@ unsigned char ccGimBox::objectMain()
             case 4:
                 break;
 
-
-
-
-
-
-
-
-
-
             case 3:
             case 5:
                 ccEntryParamCopy(&ep, &entParam);
 
-
-
-
-
-
-
-
                 sceVu0CopyVector(ep.pos, pos);
                 sceVu0CopyVector(ep.dirc, dirc);
 
-
-
-
-
-
-
-
-
                 ep.param[2] = 3;
-
 
                 switch (gimId) {
                 case 3:
@@ -781,15 +489,11 @@ unsigned char ccGimBox::objectMain()
 
                 SetTransparencyOf(ch, 1.0f);
 
-
                 deleteCmnd(1);
-
 
                 effRemoveTrap(pos, -1, -1);
 
-
                 ccSeOn(0x68);
-
 
                 return 1;
             }
@@ -799,10 +503,6 @@ unsigned char ccGimBox::objectMain()
         }
     }
 
-
-
-
-
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
 
@@ -810,17 +510,8 @@ unsigned char ccGimBox::objectMain()
     case 0:
         break;
 
-
-
-
-
-
     case 1:
         if (actCnt++ == 0) {
-
-
-
-
             switch (gimId) {
             case 3:
             case 5:
@@ -831,16 +522,11 @@ unsigned char ccGimBox::objectMain()
                 break;
             }
 
-
-
             deleteCmnd(1);
 
-
             if (entParam.param[1] != -1) {
-
                 g_entCtrl->deleteEventEntry(&entParam);
             }
-
 
             fadeFlag = 2;
             fadeCnt = 5;
@@ -853,42 +539,25 @@ unsigned char ccGimBox::objectMain()
 
         break;
 
-
     case 2:
         if (actCnt == 0) {
-
             return 1;
         }
         break;
     }
 
-
     sceVu0CopyVector(bodyHit.pos, pos);
-
-
-
-
-
-
-
-
-
-
 
     return 0;
 }
 
-#line 1076
 unsigned char ccGimBox::virusMain()
 {
     sceVu0FVECTOR effPos;
 
-
-
     if (affectFlag) {
         affectFlag = 0;
         switch (affectType) {
-
         case 11:
             actNum = 1;
             actCnt = 0;
@@ -898,10 +567,6 @@ unsigned char ccGimBox::virusMain()
         }
     }
 
-
-
-
-
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
 
@@ -909,17 +574,11 @@ unsigned char ccGimBox::virusMain()
     case 0:
         break;
 
-
-
-
     case 1:
         if (actCnt++ == 0) {
-
             deleteCmnd(1);
 
-
             if (entParam.param[1] != -1) {
-
                 g_entCtrl->deleteEventEntry(&entParam);
             }
         }
@@ -929,27 +588,17 @@ unsigned char ccGimBox::virusMain()
         }
         break;
 
-
     case 2:
         if (actCnt++ == 0) {
-
-
-
             fadeFlag = 2;
             fadeCnt = 30;
 
-
             ccSeOn(0x4B);
-
-
-
-
 
             sceVu0CopyVector(effPos, pos);
             effPos[2] += 100.0f;
             effVirusCrystal(effPos);
         }
-
 
         if (actCnt > 30) {
             return 1;
@@ -957,23 +606,11 @@ unsigned char ccGimBox::virusMain()
         break;
     }
 
-
     sceVu0CopyVector(bodyHit.pos, pos);
-
-
-
-
-
-
-
-
-
-
 
     return 0;
 }
 
-#line 1177
 unsigned char ccGimBox::main()
 {
     unsigned char ret;
@@ -982,23 +619,14 @@ unsigned char ccGimBox::main()
     float limit;
     limit = 7000.0f;
     if (freezeFlag) {
-
         if (entParam.entRoot != -1 && entParam.entRoot != 0) {
-
-
             return 1;
         }
 
         return 0;
     }
 
-
-
-
     boxRadiate->main();
-
-
-
 
     switch (gimId) {
     case 0:
@@ -1030,31 +658,12 @@ unsigned char ccGimBox::main()
         break;
     }
 
-
     anmFlag = anm->AnimateForward();
 
-
-
-
-
-
     if (dispSW) {
-
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
         if (dispSW) {
-
-
-
-
-
-
             rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
-
-
-
-
-
-
 
             rate *= setTransparency;
 
@@ -1073,7 +682,6 @@ unsigned char ccGimBox::main()
             (ccDrawEnv::active)->ResetShadowAlpha(0x80);
         }
     }
-
 
     return ret;
 }

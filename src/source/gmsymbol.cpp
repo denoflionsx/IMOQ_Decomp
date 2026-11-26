@@ -1,9 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmsymbol.cpp"
-// The compiler numbers of retail's private names (#pragma name_counter, see docs).
-#pragma name_counter 900000
-#pragma name_counter 991 after 224
-#pragma name_counter 1021 after 243
-#line 2
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
@@ -135,7 +130,6 @@ static inline void FadeDown(int& c, int var)
     }
 }
 
-#line 96
 void ccSymFire::fade(int act, int var)
 {
     unsigned int lcol;
@@ -150,8 +144,6 @@ void ccSymFire::fade(int act, int var)
     g = (lcol >> 8) & 0xFF;
     b = (lcol >> 16) & 0xFF;
     a = (lcol >> 24) & 0xFF;
-
-
 
     switch (act) {
     case 0:
@@ -169,39 +161,22 @@ void ccSymFire::fade(int act, int var)
         break;
     }
 
-
-
-
-
-
-
-
-
     lcol = (a << 24) | (b << 16) | (g << 8) | r;
     eff->color = lcol;
 }
 
-#line 146
 void ccSymFire::main(int sw)
 {
-
-
-
     ccTransPosFW2LW(eff->pos, eff->pos);
 
     switch (status) {
     case 0:
         break;
 
-
-
-
-
     case 1:
         switch (actNum) {
         case 0:
             if (actCnt == 0) {
-
                 eff->scaleX = eff->scaleY = 1.2f;
                 actCnt++;
             }
@@ -231,74 +206,45 @@ void ccSymFire::main(int sw)
         break;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     if (anmFlag == 1) {
-
         status = 0;
     }
 
-
-
     if (status) {
-
-
-        if (sw) { eff->Draw(effAnmPat); }
+        if (sw) {
+            eff->Draw(effAnmPat);
+        }
         effAnmPat++;
         if (effAnmPat == eff->patNum) {
-
             anmFlag = 1;
         }
     }
 }
 
-#line 338
 ccChar* ccEntryGimSymbol(ccEntry* ent)
 {
-
     ccGimSymbol* gw;
 
     gw = new ccGimSymbol(ent);
     return gw;
 }
 
-#line 350
 static void ccDestGimSymbol(ccEntryObj* obj)
 {
     ccGimSymbol* gw;
 
     gw = (ccGimSymbol*)obj;
 
-
     if (gw->fireFlag) {
         gw->deleteFire();
     }
 
-
-
     gw->symDelLight();
-    if (gw->lgt) { delete gw->lgt; }
-
-
+    if (gw->lgt) {
+        delete gw->lgt;
+    }
 }
 
-#line 372
 ccGimSymbol::ccGimSymbol(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -310,37 +256,21 @@ ccGimSymbol::ccGimSymbol(ccEntry* ent)
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
 
-
     sceVu0CopyVector(pos, lep->pos);
     ccTransPosW2P(lposp, lep->pos);
     sceVu0CopyVector(posP, lposp);
     sceVu0CopyVector(dirc, lep->dirc);
 
-
-
     gimId = lep->id;
-
-
-
 
     SetBaseParam(ccGetGimmickParam(gimId));
     bParam = GetBaseParam();
 
-
-
     actNum = 0;
-
-
-
 
     skillID = symbolSkillTbl[ccRand() & 0xF];
 
-
-
     fireFlag = 0;
-
-
-
 
     lgtFlag = 0;
     lgt = new ccOmniLight;
@@ -348,18 +278,12 @@ ccGimSymbol::ccGimSymbol(ccEntry* ent)
     SetFarDown(lgt, 1000.0f, 1000000.0f);
     ccSetColor(lgt->color, 0x7FFF, 1.0f);
 
-
-
-
     destFunc = ccDestGimSymbol;
-
-
 
     if (gimId != 0x11) {
         sceVu0CopyVector(lposp, pos);
         lposp[2] += 60.0f;
         sceVu0CopyVector(effPos, lposp);
-
 
         return;
     }
@@ -368,42 +292,25 @@ ccGimSymbol::ccGimSymbol(ccEntry* ent)
     lposp[2] += 160.0f;
     sceVu0CopyVector(effPos, lposp);
 
-
-
-
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = bParam->width;
     bodyHit.height = bParam->height / 2.0f;
     bodyHit.type = bParam->type;
     bodyHit.SetHitSW(1);
 
-
-
-
-
-
-
-
-
     ccsc = lccsc = ent->ccsc;
 
     clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_xgsymbo0", 0));
-
-
 
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
     lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF("ANM_xgsymbol", 0), 0);
 
-
-
     initFire();
-
 
     advanceFire();
 }
 
-#line 490
 void ccGimSymbol::initFire()
 {
     ccSymFire* fr;
@@ -414,14 +321,11 @@ void ccGimSymbol::initFire()
         fr->status = 0;
 
         fr->eff = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x008", 0), 0);
-
-
     }
 
     fireFlag = 1;
 }
 
-#line 510
 void ccGimSymbol::deleteFire()
 {
     ccSymFire* fr;
@@ -436,61 +340,51 @@ void ccGimSymbol::deleteFire()
     fireFlag = 0;
 }
 
-#line 543
 void ccGimSymbol::setFire(int ftype, int fnum)
 {
     ccSymFire* fr;
     int i, j;
-    sceVu0FMATRIX lmat; sceVu0FVECTOR lvec, lpos;
+    sceVu0FMATRIX lmat;
+    sceVu0FVECTOR lvec, lpos;
     for (j = 0; j < fnum;) {
-
         for (i = 0; i < 40; i++) {
             fr = &symFire[i];
             if (fr->status == 0) {
-
-                fr->actNum = 0; fr->actCnt = 0; fr->speed = 0.0f; fr->radCnt = 0.0f; fr->anmFlag = 0; fr->effAnmPat = 0; ZERO_VECTOR(fr->eff->pos); fr->eff->color = 0;
+                fr->actNum = 0;
+                fr->actCnt = 0;
+                fr->speed = 0.0f;
+                fr->radCnt = 0.0f;
+                fr->anmFlag = 0;
+                fr->effAnmPat = 0;
+                ZERO_VECTOR(fr->eff->pos);
+                fr->eff->color = 0;
                 fr->status = ftype;
-
-
-
-
-
-
-
 
                 sceVu0CopyVector(lpos, effPos);
 
-
                 sceVu0UnitMatrix(lmat);
-
 
                 sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
 
                 ZERO_VECTOR(lvec);
-
 
                 lvec[0] += ccRandF(10.0f);
 
                 sceVu0ApplyMatrix(lvec, lmat, lvec);
                 sceVu0AddVector(lpos, lpos, lvec);
 
-
                 lpos[2] += ccRandF(10.0f);
-
 
                 sceVu0CopyVector(fr->eff->pos, lpos);
 
-
                 break;
             }
-
         }
 
         j++;
     }
 }
 
-#line 599
 void ccGimSymbol::advanceFire()
 {
     int i;
@@ -501,19 +395,16 @@ void ccGimSymbol::advanceFire()
     }
 }
 
-#line 649
 void ccGimSymbol::invokeEff()
 {
     sceVu0FVECTOR expPos;
     sceVu0FVECTOR expSpd;
     sceVu0FMATRIX lmat;
 
-
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrixX(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
     sceVu0RotMatrixY(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
     sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
-
 
     ZERO_VECTOR(expSpd);
     expSpd[0] = 10.0f;
@@ -523,46 +414,33 @@ void ccGimSymbol::invokeEff()
     expPos[1] += expSpd[1];
     expPos[2] += expSpd[2];
 
-
     ZERO_VECTOR(expSpd);
     expSpd[0] = 1.0f;
     sceVu0ApplyMatrix(expSpd, lmat, expSpd);
 
-
     expSpd[2] += 2.0f;
 
-
     ccParticleExplode(expPos, expSpd, 1.5f, 1);
-
 }
 
-#line 700
 void ccGimSymbol::symDelLight()
 {
-
     if (lgtFlag) {
         cc3d->DelLightGrp(lgt);
         lgtFlag = 0;
     }
 }
 
-#line 716
 unsigned char ccGimSymbol::main()
 {
     unsigned char ret;
-
-
 
     if (freezeFlag) {
         return 0;
     }
 
-
-
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
-
-
 
     switch (gimId) {
     case 0x11:
@@ -576,18 +454,10 @@ unsigned char ccGimSymbol::main()
     return ret;
 }
 
-#line 748
 unsigned char ccGimSymbol::symMain()
 {
-
-
-
-
-
     if (initFlag) {
-
         if (actNum) {
-
             stopFire();
 
             actNum = 2;
@@ -597,32 +467,21 @@ unsigned char ccGimSymbol::symMain()
         initFlag = 0;
     }
 
-
-
-
     if (actNum != 2) {
         symAddLight();
     }
 
-
     switch (actNum) {
-
-
-
-
     case 0:
         if (actCnt & 1) {
             setFire(1, 1);
         }
         actCnt++;
 
-
         if (affectFlag) {
             affectFlag = 0;
 
             switch (affectType) {
-
-
             case 0xB:
                 actNum = 1;
                 actCnt = 0;
@@ -631,18 +490,12 @@ unsigned char ccGimSymbol::symMain()
         }
         break;
 
-
     case 1:
         switch (actCnt++) {
-
         case 0:
             deleteCmnd(1);
 
-
-
-
             entParam.param[2] = 0;
-
 
             UseSymbol(this);
             break;
@@ -651,14 +504,11 @@ unsigned char ccGimSymbol::symMain()
             actNum = 2;
             actCnt = 0;
 
-
             symDelLight();
             break;
         }
 
-
         setFire(1, 1);
-
 
         invokeEff();
         break;
@@ -666,23 +516,12 @@ unsigned char ccGimSymbol::symMain()
         break;
     }
 
-
-
-
-
-
-
     if (dispSW) {
-
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
         if (dispSW) {
-
-
             anmFlag = anm->AnimateForward();
             anm->SetMatrix_PosRotZYX(pos, dirc);
             Draw();
-
-
 
             worldman->SetActiveLayer(3);
             mainFire(1);
@@ -690,22 +529,9 @@ unsigned char ccGimSymbol::symMain()
         }
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
     return 0;
 }
 
-#line 880
 unsigned char ccGimSymbol::objMain()
 {
     sceVu0FVECTOR expPos;
@@ -713,20 +539,14 @@ unsigned char ccGimSymbol::objMain()
     sceVu0FMATRIX lmat;
     symAddLight();
 
-
     switch (actNum) {
-
-
     case 0:
         actCnt++;
-
 
         if (affectFlag) {
             affectFlag = 0;
 
             switch (affectType) {
-
-
             case 0xB:
                 actNum = 1;
                 actCnt = 0;
@@ -735,10 +555,8 @@ unsigned char ccGimSymbol::objMain()
         }
         break;
 
-
     case 1:
         switch (actCnt++) {
-
         case 0:
             deleteCmnd(1);
 
@@ -749,34 +567,21 @@ unsigned char ccGimSymbol::objMain()
             actNum = 2;
             actCnt = 0;
 
-
             symDelLight();
             break;
         }
 
         break;
 
-
-
     case 2:
         return 1;
     }
 
-
-
-
-
-
-
-
-
     if (!(actCnt & 1)) {
-
         sceVu0UnitMatrix(lmat);
         sceVu0RotMatrixX(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
         sceVu0RotMatrixY(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
         sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
-
 
         ZERO_VECTOR(expSpd);
         expSpd[0] = 10.0f;
@@ -786,21 +591,14 @@ unsigned char ccGimSymbol::objMain()
         expPos[1] += expSpd[1];
         expPos[2] += expSpd[2];
 
-
         ZERO_VECTOR(expSpd);
         expSpd[0] = 1.0f;
         sceVu0ApplyMatrix(expSpd, lmat, expSpd);
 
-
         expSpd[2] += 2.5f;
-
-
-
 
         effSmoke(expPos, expSpd, 1.0f, 8, 0xCC, 0x200, 0x20);
     }
-
-
 
     return 0;
 }
