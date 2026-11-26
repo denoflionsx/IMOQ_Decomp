@@ -1,7 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dtmenu.cpp"
 #include "source/camera.h"
 #include "source/ccSaveData.h"
+#include "include_asm.h"
 #include "source/dtmenu.h"
+#include "system/fade.h"
 #include "source/event.h"
 #include "source/filelib.h"
 #include "source/menumsg.h"
@@ -466,6 +468,7 @@ static inline void ChangeMenu(ccDtMenu* m)
     }
 }
 
+#if 0
 void ccThDtMenu(void* data)
 {
     ccTscb* tscb = (ccTscb*)data;
@@ -534,15 +537,18 @@ void ccThDtMenu(void* data)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ccThDtMenu__FPv);
+#endif
 
 void ccDtMenu::SystemMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
-    int key;
-    int i;
-    short n;
     char* str;
     short* data;
+    short n;
+    int i;
+    int key;
 
     switch (proccess) {
     case 0:
@@ -559,7 +565,7 @@ void ccDtMenu::SystemMenu()
         ccSys->spadAdrs = (upointer)str;
         if (game->GetStatus() != 1) {
             if (fade == -1) {
-                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
             }
         }
         else {
@@ -1292,12 +1298,10 @@ void ccDtMenu::ScreenMenuDisp()
     font->ctrl |= 0x10;
     font->SetAlpha(alpha);
     font->SetPos(216.0f, 204.0f);
-    str = "X :";
-    font->MakePacketStr(str, 0);
+    font->MakePacketStr("X :", 0);
     font->MakeSignedNum(3, ml->sx / 3 - 16);
     font->SetPos(216.0f, 224.0f);
-    str = "Y :";
-    font->MakePacketStr(str, 0);
+    font->MakePacketStr("Y :", 0);
     font->MakeSignedNum(3, ml->sy - 16);
     font = fontDef;
     menuWindowA->SetColor(10);
@@ -1701,7 +1705,7 @@ void ccDtMenu::FadeMenu()
     switch (proccess) {
     case 0:
         if (fade == -1) {
-            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
         }
 
         menuStatus = 0;
@@ -1824,6 +1828,7 @@ void ccDtMenu::SaveSelMenu()
 }
 
 // Result bits 0x3000: wait for OK; 0x8000: yes/no prompt
+#if 0
 void ccDtMenu::SaveMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2179,8 +2184,12 @@ void ccDtMenu::SaveMenu()
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveMenu__8ccDtMenuFv);
+#endif
 
 // exceptionDisp 1: card slots; 2: file list
+#if 0
 void ccDtMenu::SaveMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2320,6 +2329,9 @@ void ccDtMenu::SaveMenuDisp()
         break;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveMenuDisp__8ccDtMenuFv);
+#endif
 
 void ccDtMenu::VoiceMenu()
 {
