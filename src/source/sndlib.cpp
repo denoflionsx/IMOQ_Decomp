@@ -62,21 +62,17 @@ static int calcPan(float* pos);
 inline int MainVolOf(ccSound* s) { return s->mainVol; }
 inline int OutputModeOf(ccSound* s) { return s->outputMode; }
 
-#if 0
 void ccSetMainVol(int vol)
 {
     int volume;
-    if (MainVolOf(ccSnd) != vol) {
+    int cur = MainVolOf(ccSnd);
+    if (cur != vol) {
         volume = (vol * 0x3FFF) >> 8;
         ccSnd->mainVol = vol;
         ccSnd->sdRemote[0] = 1;
         ccSnd->sdData[0] = volume;
     }
 }
-
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSetMainVol__Fi);
-#endif
 
 #line 174
 void ccSetBgmVol(int vol)
