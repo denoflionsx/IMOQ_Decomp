@@ -915,7 +915,6 @@ int ccAI::ActInField()
 }
 
 // Beacon route until near the leader, then follow
-#ifdef NON_MATCHING
 int ccAI::ActInDungeon()
 {
     ccChar* tt;
@@ -1017,12 +1016,19 @@ int ccAI::ActInDungeon()
                             }
                         }
 
-                        if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag
-                            && (n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
+
+                        if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
+                            int wr = bp->walkRunCnt;
+                            if (wr == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
+
+
                             DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
 
                             SendWalkMessage(n = MsgID(this), bp);
                         }
+                        }
+
+
                     }
                     else {
                         if (followSW) {
@@ -1105,11 +1111,17 @@ int ccAI::ActInDungeon()
                     }
 
                     if (game->inBattle == 0) {
-                        if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag
-                            && (n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
+
+
+                        if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
+                            int wr = bp->walkRunCnt;
+                            if (wr == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
+
+
                             DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
 
                             SendWalkMessage(n = MsgID(this), bp);
+                        }
                         }
                     }
                     break;
@@ -1446,9 +1458,7 @@ int ccAI::ActInDungeon()
 
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInDungeon__4ccAIFv);
-#endif
+
 
 int ccAI::ActInTown()
 {
@@ -3124,7 +3134,6 @@ cancel:
 }
 
 // State machine; restores party strategy after battle
-#ifdef NON_MATCHING
 void ccAI::ChatCommand()
 {
     if (!((ccSpcChar*)bodyPtr)->SpcListNum) {
@@ -3192,11 +3201,9 @@ void ccAI::ChatCommand()
         }
         case 3:
         case 9:
-            if (game->area == 0) {
-                if (chatCmdTime > 899) {
-                    goto clear;
-                }
-            }
+            if (game->GetArea() == 0) {
+                if (chatCmdTime >= 900) {
+                    goto clear; } }
             else if (game->inBattle != 1) {
                 goto clear;
             }
@@ -3266,9 +3273,7 @@ void ccAI::ChatCommand()
         maxDamageCmd = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommand__4ccAIFv);
-#endif
+
 
 // Returns 1 if it acts itself; sid 0 means any curable
 int ccAI::CureSPC(ccChar* target, int sid)
@@ -7106,37 +7111,42 @@ retry:
     return entry[i]->id;
 }
 
-static inline ccAI* FindMessageSender(ccAISystem* system, int sender, int& slot)
+static inline ccAI* FindMessageSender(ccAISystem* system, unsigned short sender, int& slot)
 {
-    int index = 0;
+    int s = sender;
+    int index;
     slot = -1;
 
-    while (index < 5) {
-        if (system->entry[index] && system->entry[index]->id == sender) {
+    for (index = 0; index < 5; ++index) {
+        if (system->entry[index] && system->entry[index]->id == s) {
             slot = index;
             return system->entryAI[slot];
         }
-        ++index;
     }
 
     return 0;
 }
 
 // Receiver 0xFFFF broadcasts; -1 if not due or sender gone
-#ifdef NON_MATCHING
 int ccAISystem::SendMessage(ccAISysMsg* m)
-{
-    int i;
-    int result;
+{ int i; int result;
     result = 0;
-    i = m->sender;
+    unsigned short sid = m->sender;
+
+
+
+
+
+
 
     if (m->deliveryTime != Time()) {
         return -1;
     }
 
     // FAKEMATCH: the sender-slot output is inferred.
-    if (!FindMessageSender(this, i, i)) {
+    if (!FindMessageSender(this, sid, i)) {
+
+
         m->name = -1;
         m->state = 0;
         return -1;
@@ -7189,9 +7199,7 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
 
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SendMessage__10ccAISystemFP10ccAISysMsg);
-#endif
+
 #line 9771
 
 // Searches the last t ticks; -1 searches all
@@ -10894,7 +10902,8 @@ int ccAI::CheckGoalBeaconPos(float* p)
 }
 
 #line 15822
-#ifdef NON_MATCHING
+static inline ccCharBaseParam* BaseOfChar(ccChar* c) { return c->base; }
+
 float ccAI::CheckEyeLineToTarget(ccChar* tp)
 {
     sceVu0FVECTOR a;
@@ -10903,15 +10912,13 @@ float ccAI::CheckEyeLineToTarget(ccChar* tp)
 
     sceVu0CopyVector(a, bodyPtr->pos);
     sceVu0CopyVector(b, tp->pos);
-    a[2] += 0.75f * bodyPtr->base->height;
+    a[2] += 0.75f * BaseOfChar(bodyPtr)->height;
     b[2] = a[2];
     d = ccHitCheckLM(a, b, 8);
 
     return d;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckEyeLineToTarget__4ccAIFP6ccChar);
-#endif
+
 
 // Keeps the largest hit taken, capped at half the body's maximum HP
 void ccAI::RecordDamage(int dmg)
