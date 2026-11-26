@@ -424,7 +424,15 @@ void ccSetQuaternion(float* q, float* v, float w)
 #pragma auto_inline reset
 
 // Shortest-arc rotation from b to a
-#if 0
+static inline void ccSetQuaternionInline(float* q, float* v, float w)
+{
+    sceVu0FVECTOR t;
+
+    sceVu0ScaleVector(t, v, sin(0.5f * w));
+    t[3] = cos(0.5f * w);
+    sceVu0CopyVector(q, t);
+}
+
 #pragma auto_inline off
 int ccQuaternionArc(float* q, float* a, float* b)
 {
@@ -438,7 +446,7 @@ int ccQuaternionArc(float* q, float* a, float* b)
     f = sqrtf(2.0f * (1.0f + d));
     if (f == 0.0f) {
         q[2] = 1.0f;
-        ccSetQuaternion(q, q, DEG2RAD(0x7FFF));
+        ccSetQuaternionInline(q, q, DEG2RAD(0x7FFF));
         return 1;
     }
     else {
@@ -453,10 +461,6 @@ int ccQuaternionArc(float* q, float* a, float* b)
     return 0;
 }
 #pragma auto_inline reset
-#else
-int ccQuaternionArc(float* q, float* a, float* b);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", ccQuaternionArc__FPfPfPf);
-#endif
 
 #pragma auto_inline off
 float ccQuaternionAngle(float* q)
