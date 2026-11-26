@@ -22,7 +22,6 @@
 #include "stdio.h"
 #include "system/libhit.h"
 #include "source/effect2.h"
-#include "include_asm.h"
 #include "source/bosseff.h"
 #include "source/skillparam.h"
 #include "source/vector.h"
@@ -6329,9 +6328,7 @@ void ccBossEffThunder3::Draw()
 }
 
 #line 8649
-// MWCC 3.0b38 allocates a 208B stack frame instead of retail's 224B (10 words)
-#ifdef NON_MATCHING
-ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int type)
+ccBossEffEnergyGrow::ccBossEffEnergyGrow(sceVu0FVECTOR pos, float* gp, float* vp, float* rp, float* fp, int life, int type)
 {
     int n;
     ENERGY_T* tbl;
@@ -6391,12 +6388,6 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float
 
     m_bEnabled = 1;
 }
-#else
-extern "C" {
-char* D_00617400[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
-}
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__19ccBossEffEnergyGrowFPfPfPfPfPfii);
-#endif
 
 ccBossEffEnergyGrow::~ccBossEffEnergyGrow()
 {
