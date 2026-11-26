@@ -24,6 +24,16 @@
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
+// Outbreak loads status durations from 8-byte-aligned read-only objects.
+static const short curseTime[1] __attribute__((aligned(8))) = { 5400 };
+static const short sleepTime[1] __attribute__((aligned(8))) = { 450 };
+static const short confusionTime[1] __attribute__((aligned(8))) = { 300 };
+static const short charmTime[1] __attribute__((aligned(8))) = { 300 };
+static const short poisonTime[1] __attribute__((aligned(8))) = { 5400 };
+static const short paralysisTime[1] __attribute__((aligned(8))) = { 450 };
+static const short speedTime[1] __attribute__((aligned(8))) = { 900 };
+
+
 #include "math.h"
 #include "stdlib.h"
 #include "include_asm.h"
@@ -402,7 +412,221 @@ static inline short Param1Of(ccChar* character)
     return character->affectParam[1];
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/fellow", Influence__8ccFellowFv);
+void ccFellow::Influence()
+{
+    ccCondition* cd;
+    signed short p0;
+    signed short hp;
+    signed short sp;
+
+    hp = GetHP();
+    sp = GetSP();
+    cd = GetCondition();
+    p0 = GetAffectParam(0);
+    switch (affectType) {
+    case 1:
+    case 3:
+        ccEntryFlyFontNew(2, p0, pos, this);
+        if (p0 == -1) {
+            break;
+        }
+
+        ccHitMarkDisp(this, GetAffectPerson());
+        hp -= p0;
+        if (hp < 0) { hp = 0;
+        }
+
+        ai->RecordDamage(p0);
+        if (condition.dead) {
+            break;
+        }
+
+        if (partyFlag && ccMenu) {
+            ccMenu->SetPanelBure(checkPartyMenberNum(base->id), 10);
+        }
+
+        if (affectType == 1 && !targetFlag) {
+            targetFlag = 1;
+            followSW = 0;
+            targetChar = affectPerson;
+        }
+
+        if (hp > 0 && affectType != 1) {
+            break;
+        }
+
+        if (ccSkillCheck(this) == 1) {
+            ccSkillRequest(this, 0, 0);
+        }
+
+        if (hp > 0 || (hp == 0 && base->exp > 999)) {
+react:
+            if (actNum < 7 && affectType == 1) {
+                SetActNum(static_cast<short>(7 + ((rand() >> 3) & 1)));
+                pauseSW = 1;
+                stopFlag = 1;
+                moveFlag = 0;
+                trajectorySW = 0;
+            }
+
+            if (ai && (affectPerson->base->type & 0xE0)) {
+                ai->ChatMessageDamage(p0);
+            }
+            break;
+        }
+
+        if (noDeathFlag) {
+            goto react;
+        }
+
+        SetActNum(9);
+        pauseSW = 1;
+        stopFlag = 1;
+        moveFlag = 0;
+        skillStatus = 0;
+        skillID = 0;
+        restraintSW = 0;
+        attack = 0;
+        trajectorySW = 0;
+        armsEffectSW = 0;
+        cd->dead = 2;
+        cnt = 90;
+        bodyHit.HitDisable();
+        ClearCondition((ccSpcParam*)personality);
+        sp = 0;
+        ClearConditionEffect();
+        ai->ChatMessageResurrectPlz();
+        ccAISysMsgSendP(0x1000C, -1, CheckSysMsgID(), 0xFFFF, 0, 30, -1, this);
+        break;
+    case 2:
+    case 4:
+        ccEntryFlyFontNew(3, p0, pos, this);
+        if (p0 == -1) {
+            break;
+        }
+
+        ccHitMarkDisp(this, GetAffectPerson());
+        if (condition.dead) {
+            break;
+        }
+
+        sp -= p0;
+        if (sp < 0) { sp = 0;
+        }
+        break;
+    case 7:
+    case 9:
+        if (condition.dead) { p0 = -1;
+        }
+
+        ccEntryFlyFontNew(20, p0, pos, this);
+        if (p0 == -1) {
+            break;
+        }
+
+        hp += p0;
+        if (hp > GetMaxHP()) { hp = GetMaxHP();
+        }
+
+        if (affectPerson->base->id != CharacterIDOf(this)) {
+            ai->AffectMessages(affectType, affectPerson, hp);
+        }
+        break;
+    case 8:
+    case 10:
+        if (condition.dead) { p0 = -1;
+        }
+
+        ccEntryFlyFontNew(5, p0, pos, this);
+        if (p0 == -1) {
+            break;
+        }
+
+        sp += p0;
+        if (sp > this->GetMaxSP()) { sp = maxSP;
+        }
+        break;
+    case 20:
+        if (condition.dead == 0 || condition.dead == 5) {
+            break;
+        }
+
+        if (actNum == 9 || actNum == 10) {
+            SetActNum(2);
+        }
+
+        skillID = 0;
+        skillStatus = 0;
+        cd->dead = 5;
+        bodyHit.HitEnable();
+        cnt = 0;
+        cloak = 0.0f;
+        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
+            ai->AffectMessages(affectType, affectPerson, 0);
+        }
+
+        ccAISysMsgDeleteDelay(0x1000D, CheckSysMsgID(), CheckSysMsgID());
+        break;
+    case 16:
+    case 17:
+        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
+            ai->AffectMessages(affectType, affectPerson, 0);
+        }
+        break;
+    case 18:
+        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
+            ai->AffectMessages(affectType, affectPerson, Param1Of(this));
+        }
+        break;
+    case 14:
+        ai->Greeting(GetAffectPerson(), 0);
+        break;
+    case 15:
+        ai->Greeting(GetAffectPerson(), 1);
+        break;
+    case 13:
+        effAfterDrain(this, 0);
+        effDrainCtrl(affectPerson, this, 0, 5, 3);
+        effDrainCtrl(affectPerson, this, 1, 5, 3);
+        cd->poison = poisonTime[0];
+        cd->paralysis = paralysisTime[0];
+        conditionNum = 1;
+        cd->sleep = sleepTime[0];
+        cd->confusion = confusionTime[0];
+        cd->charm = charmTime[0];
+        cd->speed = speedTime[0];
+        cd->speedValue = 0.5f;
+        cd->curse = curseTime[0];
+        if (hp > GetMaxHP() / 2) {
+            hp = GetMaxHP() / 2;
+        }
+
+        if (sp > this->GetMaxSP() / 2) {
+            sp = this->GetMaxSP() / 2;
+        }
+
+        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
+            ai->AffectMessages(affectType, affectPerson, Param1Of(this));
+        }
+        break;
+    case 0:
+        ai->InterruptTalk();
+        break;
+    }
+
+    if (noDeathFlag) {
+        if (hp > HP) { HP = hp;
+        }
+
+        if (sp > SP) { SP = sp;
+        }
+    }
+    else {
+        HP = hp;
+        SP = sp;
+    }
+}
+
 
 // Outbreak: retail has no out-of-line copy, and Action no longer calls it.
 inline void ccFellow::SetTargetDirc()
