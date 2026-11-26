@@ -1225,7 +1225,52 @@ void ccMenuCtrl::ExceptionDisp()
 }
 
 // Five icons per row, growing upwards
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ConditionIconDisp__10ccMenuCtrlFP6ccCharffi);
+void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
+{
+    int n0;
+    int n1;
+    ccCondition* con;
+    ccBattleAbility* bta;
+    ccAttribute* atr;
+    ccSpcParam* sprm;
+    ccEnemyParam* eprm;
+    ccBossParam* bprm;
+    int i;
+
+    conIcon->SetTexPos(0, 0, 4);
+    conIcon->SetDrawSize(conIconWidth[0], conIconHeight[0]);
+    conIcon->SetTexelSize(32, 32);
+    conIcon->SetColor(7);
+    conIcon->SetAlpha(a);
+    n1 = 0;
+    GetCondition(cmnd, con);
+    bta = 0;
+    atr = 0;
+
+    n0 = cmnd->base->type;
+    if (n0 & 7) {
+        sprm = (ccSpcParam*)cmnd->GetPersonality();
+        bta = &sprm->temp.battleAbility;
+        atr = &sprm->temp.attribute;
+    } else if (n0 & 0x60) {
+        eprm = (ccEnemyParam*)cmnd->GetPersonality();
+        bta = &eprm->temp.battleAbility;
+        atr = &eprm->temp.attribute;
+    } else if (n0 & 0x80) {
+        bprm = (ccBossParam*)cmnd->GetPersonality();
+        bta = &bprm->temp.battleAbility;
+        atr = &bprm->temp.attribute;
+    }
+
+    for (i = 0; i < 21; i++) {
+        n0 = IconNo(i, con, bta, atr);
+        if (n0 != -1) {
+            conIcon->SetPos(x + conIconWidth[0] * (n1 % 5), y + (n1 / 5) * -32);
+            conIcon->MakePacket(n0, 1);
+            n1++;
+        }
+    }
+}
 
 static inline int NameLength(int id)
 {
@@ -1333,7 +1378,335 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
 #line 2899
 
 // Tinted against the second set when given
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ParameterDisp__10ccMenuCtrlFffP15ccBattleAbilityP15ccBattleAbilityP11ccAttributeP11ccAttributeP11ccToleranceP11ccTolerance);
+void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleAbility* bto, ccAttribute* atr, ccAttribute* ato, ccTolerance* tor, ccTolerance* too)
+{
+    int i; float xb; float yb; char str[177]; xb = 0.0f; // UNUSED: for DWARF
+    if (!bto) {
+        bto = btr;
+    }
+    if (!ato) {
+        ato = atr;
+    }
+    if (!too) {
+        too = tor;
+    }
+
+
+    xb = 10.0f + x; x = xb;
+    yb = 18.0f + y;
+
+
+
+
+
+    strcpy(str, statusMenuStr[1]);
+    settingKanji[1]->Extract(str);
+    settingKanji[1]->SetColor(17);
+    settingKanji[1]->SetAlpha(kanjiAlpha);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    settingKanji[1]->SetClm(16, 0, 0, 1);
+    settingKanji[1]->SetPos(x, y);
+    settingKanji[1]->MakePacket(0, 1);
+    settingKanji[1]->SetPos(80.0f + (46.0f + x), y);
+    settingKanji[1]->MakePacket(1, 1);
+    settingKanji[1]->SetPos(84.0f + (46.0f + (80.0f + (46.0f + x))), y);
+    settingKanji[1]->MakePacket(6, 1);
+
+
+    settingKanji[1]->SetColor(7);
+    settingKanji[1]->SetAlpha(kanjiAlpha);
+
+
+
+
+
+    y = yb;
+    for (i = 0; i < 4; i++) {
+        settingKanji[1]->SetPos(x - 1.0f, y + 17.0f * i);
+        settingKanji[1]->MakePacket(i + 2, 1);
+    }
+
+    x += 48.0f;
+    font->SetAlpha(alpha);
+    font->SetColor(ccGetParamColor(btr->pAtk, bto->pAtk));
+    font->ccSprite::SetPos(x, yb);
+    i = btr->pAtk;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->pDef, bto->pDef));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    i = btr->pDef;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->pHit, bto->pHit));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    i = btr->pHit;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->pEva, bto->pEva));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    i = btr->pEva;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+
+
+    x += 78.0f;
+
+
+    y = yb;
+    for (i = 0; i < 4; i++) {
+        settingKanji[1]->SetPos(x - 1.0f, y + 17.0f * i);
+        settingKanji[1]->MakePacket(i + 2, 1);
+    }
+
+    x += 48.0f;
+    font->SetColor(ccGetParamColor(btr->mAtk, bto->mAtk));
+    font->ccSprite::SetPos(x, yb);
+    i = btr->mAtk;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->mDef, bto->mDef));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    i = btr->mDef;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->mHit, bto->mHit));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    i = btr->mHit;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(btr->mEva, bto->mEva));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    i = btr->mEva;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+
+
+
+
+    x += 82.0f;
+
+
+    itemIcon->SetTexPos(0, 320, 9);
+    itemIcon->SetSize(14, 16);
+
+    itemIcon->SetPos(x, yb);
+    itemIcon->MakePacket(0, 1);
+    itemIcon->SetPos(x, 17.0f + yb);
+    itemIcon->MakePacket(1, 1);
+    itemIcon->SetPos(x, 34.0f + yb);
+    itemIcon->MakePacket(2, 1);
+    itemIcon->SetPos(x, 51.0f + yb);
+    itemIcon->MakePacket(3, 1);
+
+    x += 8.0f;
+    font->SetColor(ccGetParamColor(atr->soil, ato->soil));
+    font->ccSprite::SetPos(x, yb);
+    i = atr->soil;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(atr->water, ato->water));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    i = atr->water;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(atr->fire, ato->fire));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    i = atr->fire;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(atr->wind, ato->wind));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    i = atr->wind;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+
+    x += 84.0f;
+
+    itemIcon->SetPos(x, yb);
+    itemIcon->MakePacket(4, 1);
+    itemIcon->SetPos(x, 17.0f + yb);
+    itemIcon->MakePacket(5, 1);
+
+    itemIcon->SetPos(x, 34.0f + yb);
+    itemIcon->MakePacket(6, 1);
+    itemIcon->SetPos(x, 51.0f + yb);
+    itemIcon->MakePacket(7, 1);
+
+    x += 8.0f;
+    font->SetColor(ccGetParamColor(atr->thunder, ato->thunder));
+    font->ccSprite::SetPos(x, yb);
+    i = atr->thunder;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(atr->dark, ato->dark));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    i = atr->dark;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+
+    font->SetColor(ccGetParamColor(tor->spirit, too->spirit));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    i = tor->spirit;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+    font->SetColor(ccGetParamColor(tor->body, too->body));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    i = tor->body;
+    if (i < 0) {
+        i -= 9;
+    }
+    font->MakeSignedNum(3, i / 10);
+
+}
 #line 3021
 
 // sklist: (skill, colour) pairs; eight per column
@@ -17597,7 +17970,80 @@ void ccHackMenu::Draw()
 }
 
 // Returns the pressed button; confirm needs every count to match
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Select__10ccHackMenuFv);
+int ccHackMenu::Select()
+{
+    int ret;
+    EVENTAREA_INFO* info;
+    int num0;
+    int num1;
+
+    ret = 0;
+    if (!eventMng->CheckOperate(15, 0)) { return 0;
+    }
+
+    info = worldman->GetEventAreaInfo();
+    if (selectCnt == 0) {
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (info->protect[1] == setNum[0] && info->protect[3] == setNum[1] && info->protect[5] == setNum[2] && info->protect[7] == setNum[3]) {
+                ret = saveData->assignPADok;
+                ccSeOn(222);
+            }
+            else {
+                ccSeOn(220);
+            }
+        } else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            ret = saveData->assignPADcancel;
+        } else if (ccSys->pad[0].repeat & 0x8000) {
+            ccSeOn(221);
+            selectOld = select;
+            select++;
+            if (select > 3) {
+                select = 0;
+            }
+
+            selectCnt = -10;
+        } else if (ccSys->pad[0].repeat & 0x2000) {
+            ccSeOn(221);
+            selectOld = select;
+            select--;
+            if (select < 0) {
+                select = 3;
+            }
+
+            selectCnt = 10;
+        } else if (ccSys->pad[0].repeat & 0x1000) {
+            num0 = saveData->GetItemNum(0, 15, info->protect[select * 2]);
+            num0 -= setNum[select];
+            if (num0 > 0) {
+                setNum[select]++;
+                if (setNum[select] > info->protect[select * 2 + 1]) {
+                    setNum[select] = info->protect[select * 2 + 1];
+                    ccSeOn(220);
+                }
+                else {
+                    ccSeOn(219);
+                }
+            }
+        } else if (ccSys->pad[0].repeat & 0x4000) {
+            setNum[select]--;
+            if (setNum[select] < 0) {
+                setNum[select] = 0;
+                ccSeOn(220);
+            }
+            else {
+                ccSeOn(219);
+            }
+        }
+    }
+    else if (selectCnt > 0) {
+        selectCnt--;
+    }
+    else {
+        selectCnt++;
+    }
+
+    return ret;
+}
 
 // GtHackMenu: a cleared gate uses the virus cores and breaks the protect
 static inline void SetSetupMode(ccGame* g, int mode)
@@ -19160,7 +19606,118 @@ void ccMenuCtrl::GusoRecordMenu()
 
 // The current course's best three Flag Race times, filled up with the default
 // rankings; the line just set blinks after a race
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GusoRecordMenuDisp__10ccMenuCtrlFv);
+void ccMenuCtrl::GusoRecordMenuDisp()
+{
+    int y;
+    int n;
+    ccGusoRaceRank* rec;
+    char str[64];
+    ccGusoRaceRecord* def;
+    int t;
+    int k;
+    int m;
+    int s;
+    int f;
+    int i;
+
+    menuWindow->SetColor(7);
+    menuKanji->SetColor(7);
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    y = 96;
+    menuWindow->SetType(1);
+    menuWindow->SetPos(67.0f, y);
+    menuWindow->DispSquare(24, 12, 0);
+    menuWindow->SetPos(67.0f, y + 32);
+    menuWindow->DispLineH(24);
+    settingKanji[0]->Extract(raceMenuStr[0]);
+    settingKanji[0]->SetColor(7);
+    settingKanji[0]->SetAlpha(alpha);
+    settingKanji[0]->SetClm(16, 0, 0, 1);
+    settingKanji[0]->SetPos(95.0f, y + 16);
+    settingKanji[0]->MakePacket(0, 1);
+    settingKanji[0]->SetPos(95.0f, y + 64);
+    settingKanji[0]->MakePacket(1, 1);
+    settingKanji[0]->SetPos(95.0f, y + 128);
+    settingKanji[0]->MakePacket(2, 1);
+    settingKanji[0]->SetPos(95.0f, y + 192);
+    settingKanji[0]->MakePacket(3, 1);
+    y += 80;
+    n = 0;
+    rec = RaceRecord(saveData, game->server);
+    def = ccGetGusoRaceRecord(game->server);
+    for (i = 0; i < 3; i++) {
+        str[0] = 0;
+        if (rec[i].time) {
+            ccKanjiStrcat(str, PlName(), 16);
+            ccKanjiStrcat(str, ccGetNpcParam(rec[i].npcNum)->base.name, 16);
+            t = rec[i].time;
+        }
+        else {
+            ccKanjiStrcat(str, def[n].name, 16);
+            ccKanjiStrcat(str, ccGetNpcParam(def[n].npcNum)->base.name, 16);
+            t = def[n].time;
+            n++;
+        }
+
+        // Times count 30 per second
+        m = t / 1800;
+        t -= m * 1800;
+        s = t / 30;
+        t -= s * 30;
+        f = t * 100 / 30;
+        k = i + 1;
+        settingKanji[k]->Extract(str);
+        settingKanji[k]->SetColor(7);
+        settingKanji[k]->SetAlpha(alpha);
+        settingKanji[k]->SetClm(16, 0, 0, 1);
+        settingKanji[k]->SetPos(123.0f, y);
+        settingKanji[k]->MakePacket(0, 1);
+        settingKanji[k]->SetPos(123.0f, y + 16);
+        settingKanji[k]->MakePacket(1, 1);
+        font->SetPos(291, y);
+        font->MakeNum(0, 2, m + 100);
+        font->SetPos(315, y);
+        font->MakePacketStr((char*)":", 0);
+        font->SetPos(323, y);
+        font->MakeNum(0, 2, s + 100);
+        font->SetPos(347, y);
+        font->MakePacketStr((char*)":", 0);
+        font->SetPos(355, y);
+        font->MakeNum(0, 2, f + 100);
+        if (exceptionDisp == 2 && gusoRace->rank - 1 == i) {
+            int t2 = ccSys->count % 24;
+            if (t2 > 12) {
+                t2 = 24 - t2;
+            }
+
+            t2 = alpha * t2 / 12;
+            settingKanji[k]->SetColor(6);
+            settingKanji[k]->SetAlpha(t2);
+            settingKanji[k]->SetPos(123.0f, y);
+            settingKanji[k]->MakePacket(0, 1);
+            settingKanji[k]->SetPos(123.0f, y + 16);
+            settingKanji[k]->MakePacket(1, 1);
+            font->SetColor(6);
+            font->SetAlpha(t2);
+            font->SetPos(291, y);
+            font->MakeNum(0, 2, m + 100);
+            font->SetPos(315, y);
+            font->MakePacketStr((char*)":", 0);
+            font->SetPos(323, y);
+            font->MakeNum(0, 2, s + 100);
+            font->SetPos(347, y);
+            font->MakePacketStr((char*)":", 0);
+            font->SetPos(355, y);
+            font->MakeNum(0, 2, f + 100);
+            font->SetColor(7);
+            font->SetAlpha(alpha);
+        }
+
+        y += 64;
+    }
+}
 
 // Mutation: the registry keeper; talk, or open the item registry
 void ccMenuCtrl::RegistNpcMenu()
