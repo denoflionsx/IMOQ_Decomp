@@ -22,6 +22,7 @@
 #include "stdio.h"
 #include "system/libhit.h"
 #include "source/effect2.h"
+#include "include_asm.h"
 #include "source/bosseff.h"
 #include "source/skillparam.h"
 #include "source/vector.h"
@@ -437,7 +438,7 @@ static CINEMASKILLNAME_T* FieldSkillName(int skillID)
     }
 
     if (name && (!name->ccsName || !name->texName)) {
-        name = 0;
+        return 0;
     }
 
     return name;
@@ -3666,7 +3667,7 @@ void ccBossEffCinemaFade::Init(CinemaDataSet* Data)
 
     m_layer = new ccLayer;
     m_layer->Init(241, sysLayer.view);
-    m_layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    m_layer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
     scfade = new ccScFade[2];
 
     for (i = 0; i < 2; i++) {
@@ -3850,6 +3851,23 @@ void ccBossEffCinemaFade::Draw()
     }
 }
 
+#pragma auto_inline off
+ccBossEffWaveShock::ccBossEffWaveShock(float* p, float* d, float s)
+{
+    ccStream* ccsc;
+
+    ccsc = ccStream::GetCCSAdrs("xeffect");
+    sceVu0CopyVector(pos, p);
+    ClearVector(dirc);
+    scale = s;
+    anm = new ccAnm;
+    anm->SetAnm(static_cast<ccAnmChunk*>(ccsc->GetChunkAdrsF("ANM_ex31lhit", 0)), 0);
+    m_bEnabled = 1;
+    ccBossEffEruptionCreate(pos, 158, 100.0f, 10.0f);
+}
+#pragma auto_inline reset
+
+#line 5291
 ccBossEffWaveShock::~ccBossEffWaveShock()
 {
     delete anm;
@@ -4315,7 +4333,7 @@ void ccBossEffIceBreak::Draw()
 {
     switch (m_proccess) {
     case 0:
-        scFadeDef->EntryFlash(60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        scFadeDef->EntryFlash(60, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
         m_count = 0;
         m_proccess++;
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1)
@@ -4338,7 +4356,7 @@ void ccBossEffIceBreak::Draw()
             int i;
             sceVu0CopyVector(tpos, m_tPos);
             m_proccess++;
-            scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
 
             tpos[2] += 100.0f;
 
@@ -4804,6 +4822,8 @@ ccBossEffBrightMagicSquare::~ccBossEffBrightMagicSquare()
     }
 }
 
+// MWCC 3.0b38 swaps $f1/$f2 between subR and radius (10 words)
+#ifdef NON_MATCHING
 void ccBossEffBrightMagicSquare::Draw()
 {
     int m;
@@ -4893,6 +4913,9 @@ void ccBossEffBrightMagicSquare::Draw()
         m_bEnabled = 0;
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__26ccBossEffBrightMagicSquareFv);
+#endif
 
 ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
 {
@@ -5126,9 +5149,8 @@ void ccBossEffTransform::Draw()
             if (!(count & 15)) {
                 EntryLay(2);
             }
-            if (count == 60) {
-                scFadeDef->EntryFlash3(120, 30, 30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
-            }
+            if (count == 60)
+                scFadeDef->EntryFlash3(120, 30, 30, 0x80FFFFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
             else if (count >= 150) {
                 m_count = 0;
                 m_proccess++;
@@ -5616,6 +5638,29 @@ void ccBossEffLaserShot::Draw()
     ccTransPosP2W(m_pos, m_pos);
 }
 
+#pragma auto_inline off
+ccBossEffLightBallShock::ccBossEffLightBallShock(float* pos)
+{
+    ccStream* ccsc;
+    sceVu0FVECTOR dirc;
+    sceVu0FVECTOR param;
+
+    ccsc = ccStream::GetCCSAdrs("xeffect");
+    m_dome = new ccClump(ccsc, "CMP_ex31exp1");
+    m_transparency = 1.0f;
+    m_actCount = 0;
+    m_scale = 0.0f;
+    sceVu0CopyVector(m_pos, pos);
+    ClearVector(dirc);
+    param[0] = 0.0f;
+    param[1] = 0.6666667f;
+    param[2] = 10.0f;
+    ccBossEffAutoSamonRingCreate(pos, dirc, param, 180);
+    m_bEnabled = 1;
+}
+#pragma auto_inline reset
+
+#line 7842
 ccBossEffLightBallShock::~ccBossEffLightBallShock()
 {
     delete m_dome;
@@ -6174,6 +6219,7 @@ ccBossEffThunder3::~ccBossEffThunder3()
 void ccBossEffThunder3::Draw()
 {
     CONNECTION_T* tbl;
+    CONNECTION_T* co;
     int i;
     int m;
     sceVu0FVECTOR offset;
@@ -6185,7 +6231,6 @@ void ccBossEffThunder3::Draw()
     sceVu0FVECTOR posP;
     sceVu0FVECTOR tposP;
     CONNECTION_T* nco;
-    CONNECTION_T* co;
     float tan;
     float dircZ;
     float dist;
@@ -6287,6 +6332,9 @@ void ccBossEffThunder3::Draw()
     m_anmIndex++;
 }
 
+#line 8649
+// MWCC 3.0b38 allocates a 208B stack frame instead of retail's 224B (10 words)
+#ifdef NON_MATCHING
 ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int type)
 {
     int n;
@@ -6347,6 +6395,12 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float
 
     m_bEnabled = 1;
 }
+#else
+extern "C" {
+char* D_00617400[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
+}
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__19ccBossEffEnergyGrowFPfPfPfPfPfii);
+#endif
 
 ccBossEffEnergyGrow::~ccBossEffEnergyGrow()
 {
@@ -6827,7 +6881,7 @@ ccBossEffEnergySpark::ccBossEffEnergySpark(float* pos)
 
     m_eff = new ccEff(ccsc, "EFF_x011", 1);
     m_eff->ChangeClut(clut, clutOld);
-    m_eff->prim = m_eff->prim & ~0x20U;
+    m_eff->prim = m_eff->prim & ~0x20ULL;
 
     m_actCount = 0;
     m_bEnabled = 1;
@@ -7078,16 +7132,8 @@ void ccBossEffDrain::Draw()
 
 ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, float* tpos, ccBossEffTeraLaserCB funcCB)
 {
-    ccStream* ccsc;
-    ccStream* ccscEff;
-    sceVu0FVECTOR gp;
-    sceVu0FVECTOR posP;
-    sceVu0FVECTOR cpP;
-    sceVu0FVECTOR bpP;
-    sceVu0FVECTOR gpP;
-    sceVu0FMATRIX mat;
-    sceVu0FVECTOR offset;
-    float rot;
+    ccStream* ccsc; ccStream* ccscEff; sceVu0FVECTOR gp; sceVu0FVECTOR posP; sceVu0FVECTOR cpP; sceVu0FVECTOR bpP; sceVu0FVECTOR offset;
+    sceVu0FMATRIX mat; sceVu0FVECTOR gpP; float rot;
     ccsc = ccStream::GetCCSAdrs("x81");
     m_cmpLaser = new ccClump(ccsc, "CMP_ex8efc3");
 
@@ -7188,7 +7234,9 @@ void ccBossEffTeraLaser::Draw()
             ccTransPosP2W(vp, vp);
 #pragma stale_hascall(0, 0, 1, 0, 1)
 
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
+
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
 
             m_actCount = 0;
             ++m_actProccess;
@@ -7675,7 +7723,6 @@ void ccBossEffLaserRain::Draw()
     float rotY;
     float rotZ;
 
-    tbl = m_laserTbl;
     anmHead = m_anmHead;
     cmpHead = m_cmpHead;
     coAllHit = 1;
@@ -7683,6 +7730,7 @@ void ccBossEffLaserRain::Draw()
     count = m_actCount++;
     laserWhite = m_laserWhite;
     laserBlue = m_laserBlue;
+    tbl = m_laserTbl;
     for (i = 0; i < 32; tbl++, i++) {
         if (tbl->status < 2) {
             coAllHit = 1;
@@ -7758,7 +7806,7 @@ void ccBossEffLaserRain::Draw()
         }
 
         if (count == 60) {
-            scFadeDef->EntryFlash2(60, 30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash2(60, 30, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
         }
     }
     else if (laserAllHit) {
@@ -7937,6 +7985,7 @@ ccBossEffPhantom::ccBossEffPhantom(float* pos, float dirc)
     }
 
     r = m_radius;
+    rad = 0.0f;
     ClearVector(offset);
     tbl = m_elements;
     for (int i = 0; i < 8; tbl++, i++) {
@@ -8403,27 +8452,14 @@ int HellSpecialExpressCreate(float* pos, HeDataSet* func)
     return RegisterBossEff(new HellSpecialExpress(pos, func));
 }
 
-inline ccBossEffWaveShock::ccBossEffWaveShock(float* p, float s)
-{
-    ccStream* ccsc;
-
-    ccsc = ccStream::GetCCSAdrs("xeffect");
-    sceVu0CopyVector(pos, p);
-    ClearVector(dirc);
-    scale = s;
-    anm = new ccAnm;
-    anm->SetAnm(static_cast<ccAnmChunk*>(ccsc->GetChunkAdrsF("ANM_ex31lhit", 0)), 0);
-    m_bEnabled = 1;
-    RegisterBossEff(new ccBossEffEruption(pos, 158));
-}
-
+#line 11927
 int ccBossEffWaveShockCreate(float* pos, float* dirc, float scale)
 {
     ccSeOn3DNote(36, pos, 60);
     ccSeOn3DNote(68, pos, 60);
     ccSeOn3DNote(56, pos, 60);
 
-    return RegisterBossEff(new ccBossEffWaveShock(pos, scale));
+    return RegisterBossEff(new ccBossEffWaveShock(pos, dirc, scale));
 }
 
 int ccBossEffMagicSquareCreate(float* pos, int Mode)
@@ -8600,26 +8636,7 @@ int ccBossEffLaserShotCreate(float* sp, float* ep, float v)
     return RegisterBossEff(new ccBossEffLaserShot(sp, ep, v));
 }
 
-inline ccBossEffLightBallShock::ccBossEffLightBallShock(float* pos)
-{
-    ccStream* ccsc;
-    sceVu0FVECTOR dirc;
-    sceVu0FVECTOR param;
-
-    ccsc = ccStream::GetCCSAdrs("xeffect");
-    m_dome = new ccClump(ccsc, "CMP_ex31exp1");
-    m_transparency = 1.0f;
-    m_actCount = 0;
-    m_scale = 0.0f;
-    sceVu0CopyVector(m_pos, pos);
-    ClearVector(dirc);
-    param[0] = 0.0f;
-    param[1] = 0.6666667f;
-    param[2] = 10.0f;
-    ccBossEffAutoSamonRingCreate(pos, dirc, param, 180);
-    m_bEnabled = 1;
-}
-
+#line 12353
 int ccBossEffLightBallShockCreate(float* pos)
 {
     return RegisterBossEff(new ccBossEffLightBallShock(pos));
