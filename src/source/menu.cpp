@@ -9165,12 +9165,14 @@ void ccMenuCtrl::StreamMenu()
             }
             else if (n != -2) {
                 em = &msg[n];
-                m.emode = 0x200;
-                m.str[0] = 0;
-                m.str[1] = ccKanjiStrSeparate(em->str, 0);
-                m.str[2] = ccKanjiStrSeparate(em->str, 1);
-                m.str[3] = ccKanjiStrSeparate(em->str, 2);
-                ChangeTalk(&m, em->name);
+                if (saveData->strWinMode || (em->emode & 0x800)) {
+                    m.emode = 0x200;
+                    m.str[0] = 0;
+                    m.str[1] = ccKanjiStrSeparate(em->str, 0);
+                    m.str[2] = ccKanjiStrSeparate(em->str, 1);
+                    m.str[3] = ccKanjiStrSeparate(em->str, 2);
+                    ChangeTalk(&m, em->name);
+                }
             }
             ccLayer::active = menuLayer;
             ccMsg->Disp();
@@ -17992,7 +17994,7 @@ void ccMenuCtrl::TradeMenuDisp()
 }
 
 // Friendship thresholds for a gift value: equipment upgrades, then other items
-static int presentFriendThreshold[8] = { -3000, 0, 600, 1300, 100, 2000, 4000, 8000 };
+static int D_00680CA0[8] = { -3000, 0, 1000, 3000, 100, 5000, 10000, 20000 };
 
 // The gift's trade value sets the friendship gained and the reply
 #pragma opt_loop_invariants on
