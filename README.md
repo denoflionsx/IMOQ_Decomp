@@ -18,29 +18,29 @@ invocation. All five load images match the USA release byte for byte.
 
 | Image | Matched source bytes | Total code bytes | Source matched |
 | --- | ---: | ---: | ---: |
-| Main | 831,080 | ~972,132 | ~85.4904% |
+| Main | 972,132 | 972,132 | 100% |
 | GCMN | 1,447,516 | ~2,042,336 | ~70.8755% |
 | DEMO | 55,388 | 55,388 | 100% |
 | DESKTOP | 105,668 | 105,668 | 100% |
 | TOPPAGE | 16,896 | 16,896 | 100% |
-| **Total** | **2,456,548** | **~3,192,420** | **~76.9494%** |
+| **Total** | **2,597,600** | **~3,192,420** | **~81.3677%** |
 
 The totals are the linked C/C++ `.text` contributions in the five image maps.
 They include libraries and exclude assembly fallbacks, native startup and SDK assembly,
 VU microcode, and font images.
 
 The retail ELF is stripped, so the initial layouts take their unit boundaries and symbol
-names from a reference Outbreak build. Every matched unit (404 of 411 existing Outbreak
-units, including all SDK, libc, libm, libgcc, MW runtime, 100% of `DEMO`, `DESKTOP`, and
-`TOPPAGE`, all `main` units except `strdemo`/`strtbl`/`strmsg`, all `gcmn` data tables,
-and `gcmn/source/dungeon`) compiles directly from C/C++; the 7 remaining changed Outbreak
-units (`strdemo`/`strtbl`/`strmsg` in `main` and `book`/`menu`/`personal`/`spc` in `gcmn`)
-and 4 new Quarantine units (`source/fellow18`, `source/fellow19`, `source/fellow20`,
-and `source/stfroll4` in `GCMN.PRG`) currently link from Splat assembly/data fallbacks
-while they are decompiled. Compared to Outbreak, Quarantine drops the four unused Kanji
-font bitmaps (`kf14x16`, `kf20x20`, `kfa14x16`, `kfa20x20`), removes `source/stfroll` and
-`source/srdata` from `DESKTOP.PRG` (moving the Vol. 4 credits roll into `GCMN.PRG` as
-`source/stfroll4`), populates `source/evWav4` data, and adds three new party fellows.
+names from a reference Outbreak build. Every matched unit (407 of 411 existing Outbreak
+units, including all SDK, libc, libm, libgcc, MW runtime, 100% of `Main`, `DEMO`,
+`DESKTOP`, and `TOPPAGE`, all `gcmn` data tables, and `gcmn/source/dungeon`) compiles
+directly from C/C++; only 4 remaining changed Outbreak units (`book`, `menu`, `personal`,
+`spc` in `GCMN.PRG`) and 4 new Quarantine units (`source/fellow18`, `source/fellow19`,
+`source/fellow20`, and `source/stfroll4` in `GCMN.PRG`) currently link from Splat
+assembly/data fallbacks while they are decompiled. Compared to Outbreak, Quarantine drops
+the four unused Kanji font bitmaps (`kf14x16`, `kf20x20`, `kfa14x16`, `kfa20x20`), removes
+`source/stfroll` and `source/srdata` from `DESKTOP.PRG` (moving the Vol. 4 credits roll
+into `GCMN.PRG` as `source/stfroll4`), populates `source/evWav4` data, and adds three new
+party fellows.
 
 ```sh
 sudo apt install git python3-venv p7zip-full libc6-i386
