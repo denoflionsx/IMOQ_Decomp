@@ -103,7 +103,7 @@ EVENTAREA02::EVENTAREA02()
 
     for (i = 0; i < 6; i++) {
         LensFlare[i]->SetRenderState(CCRS_ZENABLE, 0);
-        LensFlare[i]->prim = LensFlare[i]->prim & ~0x20U;
+        LensFlare[i]->prim = LensFlare[i]->GetPrim() & ~(ulong)0x20;
     }
 }
 
@@ -142,7 +142,7 @@ void EVENTAREA02::ChangeBlock(int block)
 
     if (lightNum) {
         for (i = lightNum - 1; i > 0; i--) {
-            RemoveLight(lightList[i]);
+            cc3d->lightGrp.DelGrp(lightList[i]);
         }
     }
 
