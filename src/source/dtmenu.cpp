@@ -2189,20 +2189,19 @@ INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveMenu__8ccDtMenuFv);
 #endif
 
 // exceptionDisp 1: card slots; 2: file list
-#if 0
 void ccDtMenu::SaveMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
     int i;
     int k;
     ccSaveDataInfo* info;
-    int col;
     int x;
     int t;
     int h;
     int m;
     int sec;
     ccSaveSys* ss;
+    int col;
     char buf[192];
 
     switch (exceptionDisp) {
@@ -2329,9 +2328,6 @@ void ccDtMenu::SaveMenuDisp()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveMenuDisp__8ccDtMenuFv);
-#endif
 
 void ccDtMenu::VoiceMenu()
 {
