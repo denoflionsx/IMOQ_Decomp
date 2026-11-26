@@ -22463,7 +22463,6 @@ void ccMenuCtrl::GtRecordMenu()
 }
 
 #line 22911
-#ifdef NON_MATCHING
 void ccMenuCtrl::GtRecordMenuDisp()
 {
     ccMenuList* ml;
@@ -22487,49 +22486,49 @@ void ccMenuCtrl::GtRecordMenuDisp()
 
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
-        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
-    } else {
-        menuWindow->DispSquare(ml->x, ml->y, "WORD");
+        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, (char*)D_007216C8);
+    }
+    else {
+        menuWindow->DispSquare(ml->x, ml->y, (char*)D_007216C8);
     }
 
     y = 0;
     for (i = 0; i < 20; i++) {
-        wi = saveData->gateRecord[game->GetServer()][i];
+        wi = GateRecord(saveData, game->GetServer(), i);
         if (wi >= 0) {
             if (y >= ml->dy) {
                 dy = y - ml->dy;
-                if (dy >= ml->y) {
+                if (dy < ml->y) {
+                    if (ml->select == y) {
+                        menuWindow->DispSelectCursol(39.0f, dy * 20 + 112, ml->x, ml->select, alpha, 3);
+                    }
+                    settingKanji[dy]->SetColor(7);
+                    strcpy(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
+
+                    strcat(str, " ");
+                    wp = worldman->GetWordParamPtr(wi / 1000000);
+                    ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+                    strcat(str, " ");
+                    wp = worldman->GetWordParamPtr(wi % 1000000 / 1000);
+                    ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+                    strcat(str, " ");
+                    wp = worldman->GetWordParamPtr(wi % 1000);
+                    ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+
+                    settingKanji[dy]->SetAlpha(alpha);
+                    settingKanji[dy]->SetPos(53.0f, dy * 20 + 112);
+                    settingKanji[dy]->Disp(str);
+                    settingKanjiSend[dy] = 0;
+                }
+                else {
                     break;
                 }
-                if (ml->select == y) {
-                    menuWindow->DispSelectCursol(39.0f, dy * 20 + 112, ml->x, ml->select, alpha, 3);
-                }
-                settingKanji[dy]->SetColor(7);
-                strcpy(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
-
-                strcat(str, " ");
-                wp = worldman->GetWordParamPtr(wi / 1000000);
-                ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-                strcat(str, " ");
-                wp = worldman->GetWordParamPtr(wi % 1000000 / 1000);
-                ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-                strcat(str, " ");
-                wp = worldman->GetWordParamPtr(wi % 1000);
-                ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-
-                settingKanji[dy]->SetAlpha(alpha);
-                settingKanji[dy]->SetPos(53.0f, dy * 20 + 112);
-                settingKanji[dy]->Disp(str);
-                settingKanjiSend[dy] = 0;
             }
 
             y++;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRecordMenuDisp__10ccMenuCtrlFv);
-#endif
 #line 22706
 
 // Travel to another root town
