@@ -2905,13 +2905,29 @@ void ccClump::ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check)
     }
 }
 
-inline int FogPrim(int prim, int sw)
+inline slong FogPrim(slong prim, int sw)
 {
-    return ((slong)prim & ~(ulong)0x20) | ((slong)sw << 5);
+    return (prim & ~(ulong)0x20) | ((slong)sw << 5);
 }
 
 #line 5253
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetFogSw__7ccClumpFi);
+void ccClump::SetFogSw(int sw)
+{
+    int i;
+    ccCoord* obj;
+
+    for (i = 0; i < objNum; i++) {
+        obj = objTbl[i];
+        switch (obj->ccstag) {
+        case 0x100:
+            ((ccObj*)obj)->fogSW = sw;
+            break;
+        case 0xE00:
+            ((ccEffObj*)obj)->eff.prim = FogPrim(((ccEffObj*)obj)->eff.GetPrim(), sw);
+            break;
+        }
+    }
+}
 
 void ccClump::SetShadowSw(int sw)
 {

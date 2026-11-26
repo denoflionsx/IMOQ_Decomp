@@ -835,7 +835,53 @@ static inline void PrependShadowPacket(ccDrawPacketCtrl* ctrl, sceDmaTag* tag, u
 ccShadowPacket* ccShadowPacket::root;
 
 #line 2724
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetShadowGSReg__14ccShadowPacketFP7ccLayersssUcUc);
+void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
+{
+    gss_Packet* pk;
+    short w0;
+    short h;
+    short tbw0;
+
+    pk = (gss_Packet*)layer->packetCtrl.GetWork(sizeof(gss_Packet));
+
+    if (!pk) { return; }
+
+    PrependShadowPacket(&layer->packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000009);
+
+    pk->nextTag.p[0] = 0;
+    pk->nextTag.p[1] = 0;
+
+    pk->vif0Tag[0] = 0;
+    pk->vif0Tag[1] = 0;
+    pk->vif0Tag[2] = 0x13000000;
+    pk->vif0Tag[3] = 0x51000008;
+
+    w0 = 1 << tw;
+    h = 1 << th;
+    tbw0 = w0 < 64 ? 1 : w0 / 64;
+
+    ((ulong*)&pk->gif0.g0Tag)[1] = 0xEEEEEEEEEEEEEEEE;
+    ((ulong*)&pk->gif0.g0Tag)[0] = 0x8007 | ((ulong)0x10000000 << 32);
+
+    if (type == 2 || type == 3) {
+        *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24);
+    }
+    else { *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)0xFF000000 << 32); }
+
+    pk->gif0.g0.framea = 0x4D;
+    *(ulong*)&pk->gif0.g0.zbuf = (slong)(zbp0 / 32) | (0x30000000 | ((slong)1 << 32));
+    pk->gif0.g0.zbufa = 0x4F;
+    *(ulong*)&pk->gif0.g0.fba = 0;
+    pk->gif0.g0.fbaa = 0x4B;
+    *(ulong*)&pk->gif0.g0.xyoffset = (slong)(0x8000 - w0 * 8) | ((slong)(0x8000 - h * 8) << 32);
+    pk->gif0.g0.xyoffseta = 0x19;
+    *(ulong*)&pk->gif0.g0.scissor = ((slong)(w0 - 1) << 16) | ((slong)(h - 1) << 48);
+    pk->gif0.g0.scissora = 0x41;
+    *(ulong*)&pk->gif0.g0.rgbaq = ((ulong)0x8000 << 16) | 0x10 | ((ulong)0x3F800000 << 32);
+    pk->gif0.g0.rgbaqa = 1;
+    *(ulong*)&pk->gif0.g0.test = 0x70000;
+    pk->gif0.g0.testa = 0x48;
+}
 
 #line 2839
 // The sampling helper in syslayer.cpp; retail adds the page offset in a second step
