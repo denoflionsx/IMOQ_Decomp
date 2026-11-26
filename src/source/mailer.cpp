@@ -516,13 +516,19 @@ int MailList_control::AddMailList()
         }
 
         if (parodyFlag) {
-            maillist.insert(maillist.begin(), &MailTblp[mn]);
+            ccMailData* p = &MailTblp[mn];
+            std::vector<ccMailData*>::iterator it = maillist.begin();
+            maillist.insert(it, p);
             mailnumber = maillist.size();
         }
         else {
-            maillist.insert(maillist.begin(), &MailTbl[mn]);
+            ccMailData* p = &MailTbl[mn];
+            std::vector<ccMailData*>::iterator it = maillist.begin();
+            maillist.insert(it, p);
             mailnumber = maillist.size();
         }
+
+
     }
 
     return NewFlg;
@@ -676,8 +682,7 @@ void MailList_control::WriteTitle(int breakRemit)
     int n = 0;
     char colortitle[34] = "";
     char colorfrom[20] = "";
-    int csr;
-    ccMailData** theIterator;
+    int csr; std::vector<ccMailData*>::iterator theIterator;
     csr = 0;
 
     strcpy(colortitle, "#G");
@@ -806,9 +811,16 @@ void MailList_control::PreviewMail(ccMailData* mail)
                 Redel = 0;
                 PrePos = 0;
 
-                check = saveData->GetMailStatus(mail->NO);
-                if (check != 5 && check != 6) {
-                    saveData->mailList[mail->NO] = 4;
+
+
+
+
+                {
+                    int no = mail->NO;
+                    char* list = saveData->mailList;
+                    if (list[no] != 5 && list[no] != 6) {
+                        list[no] = 4;
+                    }
                 }
                 if (mail->mailFlg == 0) {
                     NewMailNum--;
@@ -1144,13 +1156,11 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             if (checkNo == 1) {
                 if (ResNo == 0) {
                     PreviewRes(&mail->oneRes, checkNo);
-                    A_Point = mail->NO;
-                    saveData->SetMailStatus(A_Point, 5);
+                    saveData->mailList[mail->NO] = 5;
                 }
                 if (ResNo == 1) {
                     PreviewRes(&mail->twoRes, checkNo);
-                    A_Point = mail->NO;
-                    saveData->SetMailStatus(A_Point, 6);
+                    saveData->mailList[mail->NO] = 6;
                 }
 
                 if (ResNo == 0) {
@@ -1280,9 +1290,8 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
     case 17:
         MoveLine(PreResPos, mail->line);
 
-        if (Numremit < Numremit + PreResPos) {
-            breakRemit = PreResPos;
-        }
+
+        if (Numremit < PreResPos + Numremit) { breakRemit = PreResPos; }
         SetLength(PreResPos, breakRemit, mail);
 
         if (ResMode == 13) {
@@ -1409,7 +1418,7 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
             resmask->SetTexPos(16, 47, 1);
         }
 
-        resmask->SetPos(X, BottomRowY(size.hi, Sety));
+        resmask->SetPos(X, size.hi - 8.0f + Sety);
         resmask->MakePacket(0, 1);
     }
 }
@@ -1423,86 +1432,70 @@ void MailList_control::SetLength(int breakRemit)
     float y;
     float moveY;
     float Len;
-    Len = static_cast<float>(mailnumber << 4);
-    T = static_cast<float>(Numremit << 4) / Len;
+    T = static_cast<float>(Numremit << 4) / static_cast<float>(mailnumber << 4);
 
-    h = scrsize.hi * T;
-    Temp = h;
-    if (!(h <= scrsize.hi)) {
-        Temp = scrsize.hi;
-    }
+    h = scrsize.hi * T; Temp = h;
+    if (h > scrsize.hi) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
     mask->SetDrawSize(scrsize.wid, Temp);
 
     x = laysize.wid - scrsize.wid - 3.0f;
-    moveY = static_cast<float>(mailnumber - Numremit);
-    Len = (scrsize.hi - Temp) / moveY;
+    h = scrsize.hi - Temp;
+    Len = h / static_cast<float>(mailnumber - Numremit);
     if (mailNO == mailnumber - 1) {
-        y = 52.0f + (scrsize.hi - Temp);
-    }
-    else {
+        y = 52.0f + (scrsize.hi - Temp); } else {
         y = 52.0f + Len * breakRemit;
-    }
-    mask->SetPos(x, y);
+    } mask->SetPos(x, y);
 
     mask->MakePacket(0, 1);
-}
 
+}
+#line 1835
+
+#line 1830
 void MailList_control::SetLength(int pos, int breakRemit, ccMailData* mail)
 {
-    float h;
-    float T;
+    float h; float T;
     float Temp;
-    float x;
-    float y;
-    float moveY;
-    float Len;
-    Len = static_cast<float>(mail->line << 4);
-    T = static_cast<float>(Numremit << 4) / Len;
+    float x; float y;
+    float moveY; float Len;
+    T = static_cast<float>(Numremit << 4) / static_cast<float>(mail->line << 4);
 
-    h = scrsize.hi * T;
-    Temp = h;
-    if (!(h <= scrsize.hi)) {
-        Temp = scrsize.hi;
-    }
+    h = scrsize.hi * T; Temp = h;
+    if (h > scrsize.hi) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
     mask->SetDrawSize(scrsize.wid, Temp);
 
     x = laysize.wid - scrsize.wid - 3.0f;
-    moveY = static_cast<float>(mail->line - Numremit);
-    Len = (scrsize.hi - Temp) / moveY;
+    h = scrsize.hi - Temp;
+    Len = h / static_cast<float>(mail->line - Numremit);
     if (pos + Numremit >= mail->line) {
-        y = 52.0f + (scrsize.hi - Temp);
-    }
-    else {
+        y = 52.0f + (scrsize.hi - Temp); } else {
         y = 52.0f + Len * breakRemit;
-    }
-    mask->SetPos(x, y);
+    } mask->SetPos(x, y);
 
     mask->MakePacket(0, 1);
-}
 
+
+
+}
+#line 1868
+
+#line 1864
 void MailList_control::SetLength(int pos, int breakRemit, ccReMailData* mail)
 {
-    float h;
-    float T;
+    float h; float T;
     float Temp;
-    float x;
-    float y;
-    float moveY;
-    float Len;
-    Len = static_cast<float>(mail->line << 4);
-    T = static_cast<float>(Numremit << 4) / Len;
+    float x; float y;
+    float moveY; float Len;
+    T = static_cast<float>(Numremit << 4) / static_cast<float>(mail->line << 4);
 
-    h = scrsize.hi * T;
-    Temp = h;
-    if (!(h <= scrsize.hi)) {
-        Temp = scrsize.hi;
-    }
+    h = scrsize.hi * T; Temp = h;
+    if (h > scrsize.hi) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
@@ -1510,12 +1503,10 @@ void MailList_control::SetLength(int pos, int breakRemit, ccReMailData* mail)
 
     x = laysize.wid - scrsize.wid - 3.0f;
 
-    moveY = static_cast<float>(mail->line - Numremit);
-    Len = (scrsize.hi - Temp) / moveY;
+    h = scrsize.hi - Temp;
+    Len = h / static_cast<float>(mail->line - Numremit);
     if (pos + Numremit >= mail->line) {
-        y = 52.0f + (scrsize.hi - Temp);
-    }
-    else {
+        y = 52.0f + (scrsize.hi - Temp); } else {
         y = 52.0f + Len * breakRemit;
     }
     mask->SetPos(x, y);

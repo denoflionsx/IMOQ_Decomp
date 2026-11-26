@@ -330,9 +330,9 @@ public:
 
     iterator insert(iterator position, const T& x)
     {
-        unsigned int offset = position.base() - (T*)__vector_imp<T>::begin();
-
-        __vector_imp<T>::insert((unsigned int*)position.base(), 1, (const unsigned int&)x);
+        unsigned int* pos = (unsigned int*)position.base();
+        unsigned int offset = pos - __vector_imp<T>::begin();
+        __vector_imp<T>::insert(pos, 1, (const unsigned int&)x);
         return iterator((T*)__vector_imp<T>::begin() + offset);
     }
 
