@@ -93,7 +93,7 @@ void ccThCamera(void* data)
     }
 
     vibrateForce = 0.0f;
-    *(u_long128*)vibrateOffset = 0;
+    ZeroVector(vibrateOffset);
 
     tcam.cptr->viewRange = 45.0f;
 
@@ -116,7 +116,7 @@ void ccThCameraDelete(void*)
     delete tcam.cptr;
 }
 
-#pragma global_optimizer off
+#line 296
 void cameraInit(int type)
 {
     sceVu0FVECTOR t;
@@ -162,8 +162,8 @@ void cameraInit(int type)
             tcam.dist = camResetDist;
         }
 
-        *(u_long128*)tcam.rot2 = 0;
-        *(u_long128*)tcam.rot3 = 0;
+        ZeroVector(tcam.rot2);
+        ZeroVector(tcam.rot3);
 
         df = tcam.rot[0];
         t[2] = tcam.dist * sinf(df);
@@ -178,7 +178,7 @@ void cameraInit(int type)
         break;
     }
 }
-#pragma global_optimizer reset
+#line 347
 
 int checkCameraID()
 {
@@ -446,7 +446,6 @@ void cameraSetManual(float* target)
 
 static void avoidObstacle(float* np, float* tp, float* cp, CAMERA* cam);
 
-#pragma global_optimizer off
 void cameraPosCalc(float* target, CAMERA* cam)
 {
     sceVu0FVECTOR dist;
@@ -496,8 +495,7 @@ void cameraPosCalc(float* target, CAMERA* cam)
 
             pow = 2.0f * sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
             if (pow) {
-                if (!camRevLR) {
-                    pow = -pow;
+                if (!camRevLR) { pow *= -1;
                 }
             }
             else {
@@ -588,7 +586,7 @@ void cameraPosCalc(float* target, CAMERA* cam)
         sceVu0FVECTOR mp;
         sceVu0FVECTOR pp;
 
-        *(u_long128*)mp = 0;
+        ZeroVector(mp);
         sceVu0CopyVector(pp, cp);
         if (ccModelHitCheckQZ(mp, pp, 25.0f, 4, 0) != -1.0f) {
             sceVu0AddVector(cp, cp, mp);
@@ -600,9 +598,8 @@ void cameraPosCalc(float* target, CAMERA* cam)
 end:
     sceVu0CopyVector(cam->view, target);
 }
-#pragma global_optimizer reset
 
-#pragma global_optimizer off
+#line 1263
 void cameraSetEyeLevel(float* pos, float* rot)
 {
     sceVu0FVECTOR view;
@@ -662,11 +659,11 @@ void cameraSetEyeLevel(float* pos, float* rot)
         r0 = rot[0];
         r2 = rot[2];
 
-        *(u_long128*)tcam.rot3 = 0;
+        ZeroVector(tcam.rot3);
         tcam.rot3[0] = r0;
         tcam.rot3[2] = r2;
 
-        *(u_long128*)tcam.rot = 0;
+        ZeroVector(tcam.rot);
         tcam.rot[0] = r0;
         tcam.rot[2] = r2;
 
@@ -683,9 +680,8 @@ void cameraSetEyeLevel(float* pos, float* rot)
 
         sceVu0CopyVector(tcam.pos, pos);
         sceVu0CopyVector(tcam.view, view);
-    }
-}
-#pragma global_optimizer reset
+    } }
+#line 1242
 
 static void avoidObstacle(float* np, float* tp, float* cp, CAMERA* cam)
 {
@@ -1026,11 +1022,8 @@ void cameraSoftResetParam(short dz, short dx, float dist)
             dx = 0x1FFF;
         }
 
-        df = 1950.0f;
-        df = (df - dist) / 1670.0f;
-        if (dx < (dd = 896.0f - 896.0f * df)) {
-            dx = dd;
-        }
+        df = (1950.0f - dist) / 1670.0f;
+        if (dx < 896.0f - 896.0f * df) dx = 896.0f - 896.0f * df;
     }
 
     cp = &tcam;
