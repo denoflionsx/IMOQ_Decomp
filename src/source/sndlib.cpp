@@ -1633,6 +1633,32 @@ void skillVoicePlay()
                     }
                     else {
                         skillNum = choice.skillID - 150;
+                    } break;
+                case 18:
+                    if (saveData->voice == 0) {
+                        if (!skillType) skillNum = 0;
+                        else skillNum = 1;
+                    } else {
+                        if (!skillType) skillNum = 0;
+                        else skillNum = choice.skillID - 150;
+                    }
+                    break;
+                case 19:
+                    if (saveData->voice == 0) {
+                        if (!skillType) skillNum = 0;
+                        else skillNum = 1;
+                    } else {
+                        if (!skillType) skillNum = choice.skillID - 96;
+                        else skillNum = choice.skillID - 123;
+                    }
+                    break;
+                case 20:
+                    if (saveData->voice == 0) {
+                        if (!skillType) skillNum = 0;
+                        else skillNum = 1;
+                    } else {
+                        if (!skillType) skillNum = choice.skillID - 6;
+                        else skillNum = choice.skillID - 123;
                     }
                     break;
                 default:
@@ -2459,8 +2485,7 @@ void ccSndWavInterlude(int playNum)
     while (wait--) {
         ccBreathThread(1);
     }
-    wait = 0x31EC;
-    while (wait--) {
+    while (1) {
         ccBreathThread(1);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             break;
