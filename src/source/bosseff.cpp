@@ -4822,8 +4822,6 @@ ccBossEffBrightMagicSquare::~ccBossEffBrightMagicSquare()
     }
 }
 
-// MWCC 3.0b38 swaps $f1/$f2 between subR and radius (10 words)
-#ifdef NON_MATCHING
 void ccBossEffBrightMagicSquare::Draw()
 {
     int m;
@@ -4876,7 +4874,8 @@ void ccBossEffBrightMagicSquare::Draw()
 
             foton->dirc[2] = dirc;
             subR = outR - genR;
-            radius = foton->radius + subR / maxLife;
+            radius = foton->radius;
+            radius += subR / maxLife;
             if (subR >= 0.0f) {
                 if (radius > outR) {
                     radius = outR;
@@ -4913,9 +4912,6 @@ void ccBossEffBrightMagicSquare::Draw()
         m_bEnabled = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__26ccBossEffBrightMagicSquareFv);
-#endif
 
 ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
 {
