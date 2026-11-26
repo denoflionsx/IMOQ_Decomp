@@ -5646,7 +5646,6 @@ void DUNGEON::EntryBreakObject()
 }
 
 #line 3026
-#ifdef NON_MATCHING
 void DUNGEON::MakeFloor()
 {
     int i;
@@ -5667,8 +5666,8 @@ void DUNGEON::MakeFloor()
             }
         }
 
-        j = edit->roomnum;
-        for (i = 0; i < j; i++) {
+        int rn = edit->roomnum;
+        for (i = 0; i < rn; i++) {
             switch (type) {
             case 0:
             case 4:
@@ -5969,13 +5968,6 @@ generated:
 
     for (i = 0; i < 15; i++) { FOOT* f = foot[i]; if (f) { delete f; } }
 }
-#else
-extern "C" {
-    unsigned char D_00386698[4] = { 1, 2, 4, 8 };
-    unsigned char D_0038669C[4] = { 2, 1, 8, 4 };
-}
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeFloor__7DUNGEONFv);
-#endif
 
 void DUNGEON::Generate()
 {
