@@ -297,7 +297,76 @@ static inline int AdvanceDelete(ccTscb* tscb)
 }
 
 #line 657
-INCLUDE_ASM("asm/main/nonmatchings/system/thread", ccThControl__FPv);
+static inline void FixTscbEnd(ccTscb* t, ccTscb* p)
+{
+    ccTscb* e = tscbEnd;
+    if (t == e->GetLink()) {
+        e->SetLink(p);
+    }
+}
+
+void ccThControl(void*)
+{
+    ccTscb* tscb; ccTscb* prev; for (;;) {
+        SleepThread();
+
+        prev = tscbCtrl;
+        tscb = prev; for (;;) {
+            prev = tscb;
+            if ((tscb = tscb->GetLink()) == 0) {
+                break;
+            }
+
+            if (tscb->sr) {
+                tscb->sr = 0;
+                StartThread(tscb->tid, tscb);
+            } else {
+
+                if (AdvanceDelete(tscb) != 0) {
+                    if (tscb->del == 2) {
+                        if (tscb->funcI) { tscb->funcI(tscb->tmngI); }
+                    } else if (tscb->del >= 3) {
+                        prev->link = tscb->link;
+                        FixTscbEnd(tscb, prev);
+                        if (tscb->func) { tscb->func(tscb->tmng); }
+
+
+
+
+
+
+
+
+
+
+
+
+                        delete tscb;
+
+                        tscb = prev;
+                    } continue;
+
+                }
+
+                if (tscb->mask & 8) {
+                    tscb->mask = *(volatile int*)&tscb->mask & ~8;
+                    ResumeThread(tscb->tid);
+
+                    continue;
+                }
+
+                if (tscb->sleep == 0 && (tscb->mask & 0x20)) {
+                    WakeupThread(tscb->tid);
+                }
+            }
+
+
+
+
+        }
+    }
+}
+
 
 void ccThEndProcess(void*)
 {
