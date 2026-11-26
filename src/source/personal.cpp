@@ -5529,11 +5529,9 @@ int ccAI::CheckItemList(int itemID)
 
     il = saveData->GetItemList(bodyPtr->base->id);
 
-    for (n = 0; n < 40; n++) {
-        if (c == il[n].category) {
-            if (i == il[n].id) {
-                return il[n].num;
-            }
+    for (n = 0; n < 40; n++)
+        if (c == il[n].category && i == il[n].id) {
+            return il[n].num;
         }
     }
 
@@ -5920,7 +5918,6 @@ int ccAI::UseSkill(int sid, ccChar* target)
 }
 
 // Returns 1 if the caller must follow up
-#ifdef NON_MATCHING
 int ccAI::UseItem(int iid, ccChar* target)
 {
     int i;
@@ -6022,9 +6019,6 @@ int ccAI::UseItem(int iid, ccChar* target)
 
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", UseItem__4ccAIFiP6ccChar);
-#endif
 
 // Unless f, announces the change to its own queue
 void ccAI::ChangeMode(int n, int f)
