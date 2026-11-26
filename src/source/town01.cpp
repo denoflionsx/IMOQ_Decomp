@@ -655,8 +655,8 @@ inline void ObjPos(ccObj* o, float* pos)
 
 inline int NearestWater(ccObj** obj, float* pos, float* cpos)
 {
-    int k;
     int n;
+    int k;
     float d;
     float dist;
 
@@ -677,6 +677,8 @@ inline int NearestWater(ccObj** obj, float* pos, float* cpos)
 void ROOTTOWN01::Draw()
 {
     static float u = 0.0f;
+    int k;
+    int n;
     int i;
     sceVu0FVECTOR camPos;
     clip[0] = 0;
@@ -700,7 +702,20 @@ void ROOTTOWN01::Draw()
     cpos[0] = cx;
     cpos[1] = cy;
     cpos[2] = 0.0f;
-    ObjPos(waterObj[NearestWater(waterObj, pos, cpos)], pos);
+    {
+        float d;
+        n = 0;
+        d = 600000.0f;
+        for (k = 0; k < 1; k++) {
+            ObjPos(waterObj[k], pos);
+            float dist = ccGetDist(pos, cpos);
+            if (dist < d) {
+                n = k;
+                d = dist;
+            }
+        }
+        ObjPos(waterObj[n], pos);
+    }
 
     worldman->SetActiveLayer(1);
 
