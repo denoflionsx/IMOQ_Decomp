@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\world.cpp"
 #include "source/calc.h"
 #include "source/entctrl.h"
@@ -2661,7 +2660,6 @@ found:
 }
 #pragma opt_dead_assignments reset
 
-#ifdef NON_MATCHING
 void WORLD::Generate()
 {
     int i;
@@ -2900,7 +2898,13 @@ found:
     }
 
     tex = (ccTexChunk*)ccs->GetChunkAdrsF(fieldminimap[fieldType], 0);
-    texp = tex->bltData ? (unsigned char*)tex->bltData->dataAdrs : 0;
+    if (tex->bltData) {
+        texp = (unsigned char*)tex->bltData->dataAdrs;
+    } else {
+        texp = 0;
+        // FAKEMATCH: align the join label before the minimap loop to 8 bytes in MWCC 3.0b38
+        { int x = fieldType ? 1 : 2; (void)x; }
+    }
 
     for (j = 0; j < 80; j++) {
         k = 79;
@@ -2939,12 +2943,6 @@ found:
         obj->Duplicate(0x2000);
     }
 }
-
-#else
-extern "C" float D_00689040[4] = { 24000.0f, 24000.0f, 0.0f, 1.0f };
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Generate__5WORLDFv);
-extern "C" const char D_007380D0[] = "OBJ_water00";
-#endif
 
 // Truncated to the 16-bit texture offset
 inline slong Ftoi12UV(float f)
@@ -3462,7 +3460,7 @@ void WORLD::Draw()
         mat = (ccMaterial*)effccs->GetSubstAdrsF("MAT_sfzwat1_1", 0);
         mat->u = Ftoi12(u) - mat->chunk->cropU;
 
-        obj = (ccObj*)waterSurface3->GetSubstAdrsF(D_007380D0, false);
+        obj = (ccObj*)waterSurface3->GetSubstAdrsF("OBJ_water00", false);
         SetUVOf(obj, 0.0f, v, 1);
 
         worldman->SetActiveLayer(1);
@@ -3482,7 +3480,7 @@ void WORLD::Draw()
 
         waterSurface2->SetTransMatrix(pos);
         waterSurface2->AnimateForward();
-        waterUVModifi((ccObj*)waterSurface2->GetSubstAdrsF(D_007380D0, false));
+        waterUVModifi((ccObj*)waterSurface2->GetSubstAdrsF("OBJ_water00", false));
         waterSurface2->Draw();
 
         u += 0.005f;
