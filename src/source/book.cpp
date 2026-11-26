@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\book.cpp"
 #include "source/book.h"
 #include "source/desktop_flags.h"
@@ -83,9 +84,10 @@ char* bookPresentTotal = "Total gift amount";
 char* bookPresentTotal2 = "Total gift amount is ";
 char* bookPresent2 = "Gift amount is ";
 char* bookPlayTime = "Time in party is ";
-char* bookTime = ".";
+extern "C" const char D_006D8C68[] = ".";
+char* bookTime = (char*)D_006D8C68;
 char* bookFriendly = "Affection is ";
-char* bookFriendly1 = ".";
+char* bookFriendly1 = (char*)D_006D8C68;
 char* bookGP = "GP";
 char* bookTitle6 = "Ryu Book VI";
 char* bookBoxOpen = "Treasure boxes opened:";
@@ -107,18 +109,20 @@ char* puchiFoodTotal = "Total Grunty Food:";
 char* bookPuchiNum = "";
 char* puchiFoodTotal2 = " total Grunty Food.";
 char* bookPuchiFood = " obtained.";
-char* bookPuchiFoodNum = " ";
+extern "C" const char D_006D8E48[] = " ";
+char* bookPuchiFoodNum = (char*)D_006D8E48;
 char* bookCnt0 = " times.";
 char* bookCnt1 = "Currently ";
 char* bookCnt2 = "";
-char* countStopMsg[3] = {
+char* countStopMsg[4] = {
     "in Vol. 1.",
     "in Vol. 2.",
     "in Vol. 3.",
+    "in Vol. 4.",
 };
 ccMsgData BookCounterStopHelpMsg = { 0x100, 0, { 0, "#RLimit has been reached.", "Cannot create any more items" } };
 char* hiddenName = "??????????????";
-char* bookItemAddMsg = " is added to the Desktop.";
+char* bookItemAddMsg = "#W is added to the Desktop.";
 char* bookWallPaperAdd = "#GImage ";
 char* bookBgmAdd = "#GBGM ";
 char* bookMovieAdd = "#GMovie ";
@@ -136,7 +140,7 @@ ccMsgData BookHelp70 = { 0x100, 0, { 0, "Number of encounters with Monsieur", "b
 ccMsgData BookHelp71 = { 0x100, 0, { 0, "Number of encounters with Grandpa", "by the Spring of Myst." } };
 ccMsgData BookHelp72 = { 0x100, 0, { 0, "Number of Symbols activated", "in the fields and dungeons." } };
 ccMsgData BookHelp80 = { 0x100, 0, { 0, "List of Grunties raised." } };
-ccMsgData BookHelp81 = { 0x100, 0, { 0, "List of Grunty Food obtained" } };
+ccMsgData BookHelp81 = { 0x100, 0, { 0, "List of Grunty Food obtained." } };
 ccMsgData BookHelp82 = { 0x100, 0 };
 ccMsgData BookItemMsg1 = { 0x100, 0, { 0, "Ryu Book I will create an item.", "" } };
 ccMsgData BookItemMsg10 = { 0x100, 0, { 0, "Over ", " areas visited." } };
@@ -167,13 +171,7 @@ ccMsgData BookItemMsg8 = { 0x100, 0, { 0, "Ryu Book VIII will create an item.", 
 ccMsgData BookItemMsg80 = { 0x100, 0, { 0, "You have raised all types of", "Grunties." } };
 ccMsgData BookItemMsg81 = { 0x100, 0, { 0, "Over ", " Grunty Food obtained." } };
 ccMsgData BookItemMsg81_comp = { 0x100, 0, { 0, "You have obtained all Grunty Food", "varieties." } };
-// Unused
-char* bookCountOverMsg0;
-char* bookCountOverMsg1;
-char* bookCountOverMsg2;
-char* bookCountOverMsg3;
-char* bookCountOverMsg4;
-char* bookCountOverMsg5;
+// Unused; retail's link dropped them
 BOOKITEMDATA bookItemList[188] = {
     { 1, 1 },  { 4, 1 },  { 2, 1 },  { 1, 2 },  { 4, 2 },  { 2, 2 },  { 1, 3 },  { 4, 3 },  { 2, 3 },  { 1, 4 },  { 4, 4 },  { 2, 4 },  { 1, 5 },  { 4, 5 },  { 2, 5 },
     { 1, 6 },  { 4, 6 },  { 2, 6 },  { 1, 7 },  { 4, 7 },  { 2, 7 },  { 1, 8 },  { 4, 8 },  { 2, 8 },  { 1, 9 },  { 4, 9 },  { 2, 9 },  { 1, 10 }, { 4, 10 }, { 2, 10 },
@@ -216,8 +214,8 @@ static inline void ClearItem(ccItemList* item)
 
 static void SetEnemyInfo(ENEMYINFO* enemyinfo)
 {
-    int i;
     ENEMYINFO* info;
+    int i;
 
     info = enemyinfo;
     for (i = 0; i < 303; i++) {
@@ -238,7 +236,17 @@ static int IsSpcOnline(int id)
 
 static int IsNpcOnline(int id)
 {
-    return IsNpcEntered(g_entCtrl, id);
+    ccEntryCtrl* ctrl = g_entCtrl;
+    ccEntryObj* obj = ctrl->npcHead;
+    int i = 0;
+    while (i < ctrl->npcNum) {
+        if (obj->entParam.id == id) {
+            return 1;
+        }
+        obj = obj->next;
+        i++;
+    }
+    return 0;
 }
 
 static ccItemList* GetTpcTradeList(int i)
@@ -247,6 +255,7 @@ static ccItemList* GetTpcTradeList(int i)
 }
 
 // 20 party characters, 36 NPCs, 14 traders and six more NPCs
+#ifdef NON_MATCHING
 static void SetCharInfo(CHARINFO* charinfo)
 {
     ccSpcParam* spc;
@@ -338,7 +347,6 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo->tradeNum = saveData->CheckTradeCount(8, i + 66);
         charinfo->isOnline = IsNpcOnline(i + 66);
         charinfo->isFriend = charinfo->tradeNum;
-        list = GetTpcTradeList(i);
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
         }
@@ -359,7 +367,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         iln = 0;
         for (j = 0; j < 3; j++) {
             if (saveData->tpcTradeListSW[i][j]) {
-                memcpy(&charinfo->item[iln], &list[j * 4], sizeof(ccItemList));
+                memcpy(&charinfo->item[iln], &GetTpcTradeList(i)[j * 4], sizeof(ccItemList));
                 iln++;
             }
         }
@@ -428,6 +436,10 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo++;
     }
 }
+#else
+void SetCharInfo(CHARINFO* charinfo);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", SetCharInfo__FP8CHARINFO);
+#endif
 
 // Four digits, leading zeros blanked
 static void itoa(char* s0, int num)
@@ -540,7 +552,7 @@ static void RewardFlash(BOOK* b)
     fd = ccMenu->menuFade;
     ccSeOn(0x5E);
     for (j = 0; j < 2; j++) {
-        fd->EntryFlash(5, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 448.0f);
+        fd->EntryFlash(5, 0x80FFFFFF, 0.0f, 0.0f, SCREEN_W, 448.0f);
         for (i = 0; i < 5; i++) {
             b->Draw();
             ccBreathThread(1);
@@ -586,17 +598,13 @@ int BOOK::CheckBookLimit(int idx, int val)
     case 0:
         if (book01CountLimit[vol * 2 + idx] < val) {
             countOver = 1;
-            if (vol < 4) {
-                val = book01CountLimit[vol * 2 + idx];
-            }
-
-            return val;
+            return (vol < 3) ? book01CountLimit[vol * 2 + idx] : val;
         }
         break;
     case 1:
         if (book02CountLimit[vol * 3 + idx] < val) {
             countOver = 1;
-            if (vol < 4) {
+            if (vol < 3) {
                 val = book02CountLimit[vol * 3 + idx];
             }
 
@@ -604,13 +612,13 @@ int BOOK::CheckBookLimit(int idx, int val)
         }
         break;
     case 2:
-        if (vol < 4 && book03CountLimit[vol * 2 + idx] < val) {
+        if (vol < 3 && book03CountLimit[vol * 2 + idx] < val) {
             countOver = 1;
             return book03CountLimit[vol * 2 + idx];
         }
         break;
     case 3:
-        if (vol < 4 && book04CountLimit[vol + idx] < val) {
+        if (vol < 3 && book04CountLimit[vol + idx] < val) {
             countOver = 1;
             return book04CountLimit[vol + idx];
         }
@@ -618,7 +626,7 @@ int BOOK::CheckBookLimit(int idx, int val)
     case 4:
         if (book05CountLimit[vol + idx] < val) {
             countOver = 1;
-            if (vol < 4) {
+            if (vol < 3) {
                 val = book05CountLimit[vol + idx];
             }
 
@@ -628,7 +636,7 @@ int BOOK::CheckBookLimit(int idx, int val)
     case 5:
         if (book06CountLimit[vol * 3 + idx] < val) {
             countOver = 1;
-            if (vol < 4) {
+            if (vol < 3) {
                 val = book06CountLimit[vol * 3 + idx];
             }
 
@@ -638,7 +646,7 @@ int BOOK::CheckBookLimit(int idx, int val)
     case 6:
         if (book07CountLimit[vol * 3 + idx] < val) {
             countOver = 1;
-            if (vol < 4) {
+            if (vol < 3) {
                 val = book07CountLimit[vol * 3 + idx];
             }
 
@@ -734,6 +742,9 @@ int BookOfs[24] = {
     80, 18, 4, 80, 21, 5, 40, 19, 12, 40, 19, 13, 40, 19, 13, 80, 23, 5, 80, 18, 7, 80, 12, 4,
 };
 
+// FAKEMATCH
+
+#line 1709
 void BOOK::Draw()
 {
     int i;
@@ -1193,6 +1204,8 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
+extern "C" const char D_006D9738[] = "%s%d%s";
+#line 2626
 
 void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
@@ -1203,7 +1216,7 @@ void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     memset(tmp, 0, 128);
     if (saveData->hyProccess[type][sel] < num) {
         RewardFlash(this);
-        sprintf(str, "%s%d%s", BookItemMsg50.str[1], itemtbl->cnt, BookItemMsg50.str[2]);
+        sprintf(str, D_006D9738, BookItemMsg50.str[1], itemtbl->cnt, BookItemMsg50.str[2]);
         ccMsg->OpenInfo(str, "", 0, 0, -1, -1);
         WaitMsg(this);
         OpenMsg(BookItemMsg5.str[1], BookItemMsg5.str[2], 0);
@@ -1392,6 +1405,8 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 }
 
 // Awards every reward step value has reached
+#line 2952
+#pragma inline_bottom_up on
 void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
 {
     int n = 1;
@@ -1441,6 +1456,7 @@ void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
         itemtbl++;
     }
 }
+#pragma inline_bottom_up off
 
 BOOKITEM Book10Item[22] = {
     { 10, 1, 0 },  { 20, 1, 1 },  { 30, 1, 2 },  { 40, 1, 3 },  { 50, 1, 4 },  { 60, 1, 5 },  { 70, 1, 6 },  { 80, 1, 7 },  { 90, 1, 8 },  { 100, 1, 8 }, { 110, 1, 8 },
@@ -1525,6 +1541,8 @@ BOOKITEM Book82Item[2] = {
 };
 
 // Ryu Book I: areas visited, play time
+extern "C" const char D_006D9760[] = "%5d";
+extern "C" const char D_006D9768[] = "%d";
 void BOOK::Disp01()
 {
     int x;
@@ -1576,7 +1594,7 @@ void BOOK::Disp01()
 
     msg[2]->SetDrawPos(x + ccKanjiStrWidth(bookAreaMsg, 0) + 14, y);
 
-    sprintf(s0, "%5d", num);
+    sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
@@ -1594,7 +1612,8 @@ void BOOK::Disp01()
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-                sprintf(s0, "%d", num);
+
+                sprintf(s0, D_006D9768, num);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -1666,7 +1685,7 @@ void BOOK::Disp01()
             if (!countOver) {
                 strcpy(help, bookCnt3);
                 strcat(help, s1);
-                strcat(help, ".");
+                strcat(help, D_006D8C68);
 
                 BookHelp11.str[2] = help;
                 DispBookHelp(this, &BookHelp11);
@@ -2308,7 +2327,7 @@ void BOOK::PadControl08()
         if (!wait) {
             if (!sel) {
                 if (ccSys->pad[0].push & saveData->assignPADcancel) {
-                    sel = 1;
+                    sel = 0;
                     win->InitCursol(0);
                     ccSeOn(0x13);
                     BookOfs[type * 3] = 80;
@@ -2387,6 +2406,7 @@ void BOOK::PadControl08()
 }
 
 // Ryu Book II: magic portal counts
+#ifdef NON_MATCHING
 void BOOK::Disp02()
 {
     int x;
@@ -2437,7 +2457,7 @@ void BOOK::Disp02()
     else {
         msg[1]->SetColor(7);
     }
-    sprintf(s0, "%5d", num);
+    sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
@@ -2452,7 +2472,8 @@ void BOOK::Disp02()
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-                sprintf(s0, "%d", num);
+
+                sprintf(s0, D_006D9768, num);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -2488,7 +2509,9 @@ void BOOK::Disp02()
 
     msg[4]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y + 20);
 
-    sprintf(s0, "%5d", num);
+
+
+    sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[4], 1);
@@ -2506,7 +2529,8 @@ void BOOK::Disp02()
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-                sprintf(s0, "%d", num);
+
+                sprintf(s0, D_006D9768, num);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -2542,7 +2566,9 @@ void BOOK::Disp02()
 
     msg[6]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y + 40);
 
-    sprintf(s0, "%5d", num);
+
+
+    sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[6], 1);
@@ -2560,7 +2586,8 @@ void BOOK::Disp02()
     if (helpDisp) {
         if (sel == 2) {
             if (!countOver) {
-                sprintf(s0, "%d", num);
+
+                sprintf(s0, D_006D9768, num);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -2577,6 +2604,10 @@ void BOOK::Disp02()
         }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp02__4BOOKFv);
+#endif
+#line 3969
 
 static inline int CountChar(CHARINFO* data)
 {
@@ -2648,6 +2679,7 @@ static inline ccKanji** ListMessages(BOOK* book)
 ccMsgData BookHelp30 = { 0x100, 0 };
 
 // Ryu Book III: characters, trade counts; sub-window lists items
+#ifdef NON_MATCHING
 void BOOK::Disp03()
 {
     int i;
@@ -2759,7 +2791,7 @@ void BOOK::Disp03()
         if (helpDisp) {
             if (sel == 0) {
                 if (!countOver) {
-                    sprintf(s0, "%s%d%s", bookCharMsg0, charNum, bookCharMsg1);
+                    sprintf(s0, D_006D9738, bookCharMsg0, charNum, bookCharMsg1);
                     strcpy(help, (char*)s0);
                     BookHelp30.str[1] = help;
                     BookHelp30.str[2] = 0;
@@ -2826,7 +2858,7 @@ void BOOK::Disp03()
         if (helpDisp) {
             if (sel == 1) {
                 if (!countOver) {
-                    sprintf(s0, "%s%d%s", bookTradeMsg0, tradeNum, bookTradeMsg1);
+                    sprintf(s0, D_006D9738, bookTradeMsg0, tradeNum, bookTradeMsg1);
                     strcpy(help, (char*)s0);
                     BookHelp30.str[1] = help;
                     BookHelp30.str[2] = 0;
@@ -2851,7 +2883,7 @@ void BOOK::Disp03()
                 strcat(help, s1);
                 strcat(help, bookTradeMsg3);
                 strcat(help, charData[now].name);
-                strcat(help, ".");
+                strcat(help, D_006D8C68);
                 BookHelp30.str[1] = help;
                 BookHelp30.str[2] = bookCharMsg2;
                 BookHelp30.str[3] = 0;
@@ -2913,6 +2945,10 @@ void BOOK::Disp03()
         button->DispButton(0);
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp03__4BOOKFv);
+#endif
+#line 4257
 
 static inline int CountEnemy(ENEMYINFO* data)
 {
@@ -2949,6 +2985,7 @@ static inline int EnemyComplete(ENEMYINFO* data)
 ccMsgData BookHelp40 = { 0x100, 0 };
 
 // Ryu Book IV: monsters, kill counts; sub-window shows one monster
+#ifdef NON_MATCHING
 void BOOK::Disp04()
 {
     int i;
@@ -3053,7 +3090,7 @@ void BOOK::Disp04()
             if (sel == 0) {
                 if (!countOver) {
                     BookHelp40.emode = 0x100;
-                    sprintf(s0, "%s%d%s", bookEnemyListMsg0, enemyNum, bookEnemyListMsg1);
+                    sprintf(s0, D_006D9738, bookEnemyListMsg0, enemyNum, bookEnemyListMsg1);
                     strcpy(help, (char*)s0);
                     BookHelp40.str[1] = help;
                     BookHelp40.str[2] = bookEnemyListMsg2;
@@ -3078,7 +3115,7 @@ void BOOK::Disp04()
                 BookHelp40.emode = 0x100;
                 strcpy(help, bookEnemySlainMsg0);
                 strcat(help, enemyData[now].name);
-                strcat(help, " ");
+                strcat(help, D_006D8E48);
                 strcat(help, s1);
                 strcat(help, bookEnemySlainMsg1);
                 BookHelp40.str[1] = help;
@@ -3236,22 +3273,37 @@ void BOOK::Disp04()
 
             strcat(s0, bookServer[id[0]]);
 
-            strcat(s0, " ");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            strcat(s0, D_006D8E48);
 
             wordparam = worldman->GetWordParamPtr(id[1]);
             strcat(s0, wordparam->word);
-            strcat(s0, " ");
+            strcat(s0, D_006D8E48);
 
             wordparam = worldman->GetWordParamPtr(id[2]);
             strcat(s0, wordparam->word);
-            strcat(s0, " ");
+            strcat(s0, D_006D8E48);
 
             wordparam = worldman->GetWordParamPtr(id[3]);
             strcat(s0, wordparam->word);
 
             strcat(s0, "#W");
         }
-        strcpy(s1, " ");
+        strcpy(s1, D_006D8E48);
         strcat(s1, bookBackMsg);
         BookHelp40.emode = 0x1100;
         BookHelp40.str[2] = s0;
@@ -3262,6 +3314,10 @@ void BOOK::Disp04()
         button->DispButton(0);
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp04__4BOOKFv);
+#endif
+#line 4549
 
 // Ryu Book V: gifts given to each party member
 void BOOK::Disp05()
@@ -3367,7 +3423,13 @@ void BOOK::Disp05()
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-                sprintf(s0, "%s%d%s%s", bookPresentTotal2, money, bookGP, ".");
+
+
+
+
+
+
+                sprintf(s0, "%s%d%s%s", bookPresentTotal2, money, bookGP, D_006D8C68);
                 strcpy(s1, (char*)s0);
                 BookHelp50.str[1] = s1;
                 BookHelp50.str[2] = 0;
@@ -3404,7 +3466,10 @@ void BOOK::Disp05()
             memset(s3, 0, 128);
             memset(time, 0, 128);
 
-            sprintf(s0, "%s%d%s%s", bookPresent2, charData[now].present, bookGP, ".");
+
+
+
+            sprintf(s0, "%s%d%s%s", bookPresent2, charData[now].present, bookGP, D_006D8C68);
 
             strcpy(s1, (char*)s0);
 
@@ -3412,7 +3477,8 @@ void BOOK::Disp05()
             sprintf(s0, "%s%s%s", bookPlayTime, time, bookTime);
             strcpy(s2, (char*)s0);
 
-            sprintf(s0, "%s%d%s", bookFriendly, charData[now].friendship, bookFriendly1);
+
+            sprintf(s0, D_006D9738, bookFriendly, charData[now].friendship, bookFriendly1);
             strcpy(s3, (char*)s0);
 
             BookHelp50.str[1] = s1;
@@ -3428,6 +3494,7 @@ void BOOK::Disp05()
 }
 
 // Ryu Book VI: treasure, object and idol counts
+#ifdef NON_MATCHING
 void BOOK::Disp06()
 {
     int x;
@@ -3475,7 +3542,7 @@ void BOOK::Disp06()
     else {
         msg[2]->SetColor(7);
     }
-    sprintf(s0, "%5d", num);
+    sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
@@ -3493,7 +3560,8 @@ void BOOK::Disp06()
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-                sprintf(s0, "%d", num);
+
+                sprintf(s0, D_006D9768, num);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -3527,7 +3595,8 @@ void BOOK::Disp06()
     }
     msg[3]->Disp(bookBreakCnt);
 
-    sprintf(s0, "%5d", num);
+
+    sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[4], 1);
@@ -3547,7 +3616,8 @@ void BOOK::Disp06()
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-                sprintf(s0, "%d", num);
+
+                sprintf(s0, D_006D9768, num);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -3581,7 +3651,8 @@ void BOOK::Disp06()
     }
     msg[5]->Disp(bookIdolCnt);
 
-    sprintf(s0, "%5d", num);
+
+    sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[6], 1);
@@ -3600,7 +3671,8 @@ void BOOK::Disp06()
     if (helpDisp) {
         if (sel == 2) {
             if (!countOver) {
-                sprintf(s0, "%d", num);
+
+                sprintf(s0, D_006D9768, num);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -3617,6 +3689,10 @@ void BOOK::Disp06()
         }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp06__4BOOKFv);
+#endif
+#line 4850
 
 // Ryu Book VII: fountain visits and symbols
 void BOOK::Disp07()
@@ -3670,7 +3746,7 @@ void BOOK::Disp07()
     else {
         msg[2]->SetColor(7);
     }
-    sprintf(s0, "%5d", num);
+    sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
     msg[2]->SetDrawPos(x + 182, y + 20);
@@ -3683,7 +3759,8 @@ void BOOK::Disp07()
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-                sprintf(s0, "%d", num);
+
+                sprintf(s0, D_006D9768, num);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookEncountMsg);
@@ -3719,7 +3796,8 @@ void BOOK::Disp07()
     }
     msg[3]->Disp(bookGranpa);
 
-    sprintf(s0, "%5d", num);
+
+    sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
     msg[4]->SetDrawPos(x + 182, y + 40);
@@ -3738,7 +3816,8 @@ void BOOK::Disp07()
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-                sprintf(s0, "%d", num);
+
+                sprintf(s0, D_006D9768, num);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookEncountMsg);
@@ -3775,7 +3854,8 @@ void BOOK::Disp07()
     }
     msg[5]->Disp(bookSymbl);
 
-    sprintf(s0, "%5d", num);
+
+    sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
     msg[6]->SetDrawPos(x + 182, y + 80);
@@ -3794,7 +3874,8 @@ void BOOK::Disp07()
     if (helpDisp) {
         if (sel == 2) {
             if (!countOver) {
-                sprintf(s0, "%d", num);
+
+                sprintf(s0, D_006D9768, num);
                 strcpy(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
@@ -3813,10 +3894,10 @@ void BOOK::Disp07()
 }
 
 // Grunty food gimmick IDs start at 26
-static inline int FoodCount(ccSaveData* s, int id)
+static inline int FoodCount(int id)
 {
     id -= 26;
-    return s->pucciFoodCount[id];
+    return id[saveData->pucciFoodCount];
 }
 
 static inline int InuComplete()
@@ -3846,6 +3927,7 @@ static inline int FoodComplete()
 }
 
 // Ryu Book VIII: Grunty and Grunty food lists
+#ifdef NON_MATCHING
 void BOOK::Disp08()
 {
     int i;
@@ -3948,14 +4030,18 @@ void BOOK::Disp08()
                 msg[i]->Disp(hiddenName);
             }
 
-            sprintf(s0, "%5d", num);
-            strcpy(s1, (char*)s0);
-            msg[i + 10]->SetColor(7);
-            if (!num) {
-                msg[i + 10]->SetColor(16);
-            }
 
+
+            sprintf(s0, D_006D9760, num);
+            strcpy(s1, (char*)s0);
             msg[i + 10]->SetDrawPos(x + 182, y);
+            if (countOver) {
+                msg[i + 10]->SetColor(18);
+            }
+            else {
+                msg[i + 10]->SetColor(7);
+            }
+            if (!num) msg[i + 10]->SetColor(16);
             SetKanjiType(msg[i + 10], 1);
             msg[i + 10]->Disp(s1);
             msg[i + 10]->kt = 0;
@@ -3969,10 +4055,17 @@ void BOOK::Disp08()
         BookHelp82.str[1] = bookBackMsg;
         BookHelp82.str[2] = 0;
         BookHelp82.str[3] = 0;
-        ccMsg->DispMsg(&BookHelp82, 0);
-        button->SetPos(71.0f, 372.0f);
-
-        button->DispButton(0);
+        if (rewardMsgFlag != 1) {
+            if (!countOver) {
+                ccMsg->DispMsg(&BookHelp82, 0);
+                button->SetPos(71.0f, 372.0f);
+                button->DispButton(0);
+            }
+            else if (!wait) {
+                BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
+                DispBookHelp(this, &BookCounterStopHelpMsg);
+            }
+        }
 
         break;
     case 2:
@@ -3990,7 +4083,8 @@ void BOOK::Disp08()
                 now = scrollInfo.allIndex;
             }
 
-            num = FoodCount(saveData, i + 26 + scrollInfo.pageTop);
+
+            num = FoodCount(i + 26 + scrollInfo.pageTop);
 
             msg[i]->SetDrawPos(x, y);
             msg[i]->SetColor(7);
@@ -4004,7 +4098,7 @@ void BOOK::Disp08()
                 msg[i]->Disp(gimmickTbl[i + 22 + scrollInfo.pageTop].param.base.name);
             }
 
-            sprintf(s0, "%5d", num);
+            sprintf(s0, D_006D9760, num);
             strcpy(s1, (char*)s0);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
             if (!num) {
@@ -4023,6 +4117,9 @@ void BOOK::Disp08()
         y = BookOfs[type * 3] + 50;
 
         checkValue[0] = CheckBookLimit(0, foodTotal);
+        if (FoodComplete() != 999999999) {
+            countOver = 0;
+        }
 
         msg[33]->SetDrawPos(x, y);
         if (!countOver) {
@@ -4092,6 +4189,10 @@ void BOOK::Disp08()
         break;
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp08__4BOOKFv);
+#endif
+#line 5231
 
 BOOK* book;
 
@@ -4137,7 +4238,7 @@ void ccThBook(void* data)
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
 
     fd = ccMenu->GetMenuFade();
-    fn = fd->EntryFade(12, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+    fn = fd->EntryFade(12, 0, 0x80000000);
     while (fd->CheckFade(fn)) {
         ccBreathThread(1);
     }
@@ -4187,7 +4288,8 @@ void ccThBook(void* data)
         ccBreathThread(1);
     }
 
-    fd->EntryFlash(12, 0x80608080, 0.0f, 0.0f, 512.0f, 448.0f);
+
+    fd->EntryFlash(12, 0x80608080, 0.0f, 0.0f, SCREEN_W, 448.0f);
 
     ccDeleteThread(tsmStrm);
 
