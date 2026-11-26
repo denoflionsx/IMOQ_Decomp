@@ -32,6 +32,7 @@ static void dogActionAdult(ccChar* p);
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
+inline void SetNoteFunc(ccNoteFunc f, ccAnm* a) { a->funcNoteProcess = f; }
 inline ccNoteFunc& NoteFunc(ccAnm* a)
 {
     return a->funcNoteProcess;
@@ -206,7 +207,126 @@ void ccAddRequestFileListInu()
 
 // NPC data for this town's pigs
 #line 380
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccRegisterInu__Fv);
+void ccRegisterInu()
+{
+    GROWTH_PARAM* gp;
+    int i;
+
+    gp = GrowthOf(game->GetTown());
+
+    switch (game->town) {
+    case 0:
+        break;
+    case 1:
+        ccRegisterNpc(0x8D);
+        ccRegisterNpc(0x8E);
+        ccRegisterNpc(0x8F);
+        ccRegisterNpc(0x90);
+
+        for (i = 0; i < 3; i++) {
+            if (gp->type[i]) {
+                switch (i) {
+                case 0: ccRegisterNpc(0x91); break;
+                case 1: ccRegisterNpc(0x92); break;
+                case 2: ccRegisterNpc(0x93); break;
+                }
+            }
+        }
+        if (gp->level == 4) {
+            ccRegisterNpc(0x9A);
+        }
+
+        switch (gp->level) {
+        case 0: ccRegisterNpc(0x9A); break;
+        case 1: ccRegisterNpc(0x9B); break;
+        case 2: ccRegisterNpc(0x9C); break;
+        case 3: ccRegisterNpc(0x9D); break;
+        }
+
+        ccRegisterNpc(0xA);
+        break;
+    case 2:
+        for (i = 0; i < 3; i++) {
+            if (gp->type[i]) {
+                switch (i) {
+                case 0: ccRegisterNpc(0x91); break;
+                case 1: ccRegisterNpc(0x94); break;
+                case 2: ccRegisterNpc(0x95); break;
+                }
+            }
+        }
+        if (gp->level == 4) {
+            ccRegisterNpc(0x9A);
+        }
+
+        switch (gp->level) {
+        case 0: ccRegisterNpc(0x9A); break;
+        case 1: ccRegisterNpc(0x9B); break;
+        case 2: ccRegisterNpc(0x9C); break;
+        case 3: ccRegisterNpc(0x9D); break;
+        }
+
+        ccRegisterNpc(0x10);
+        break;
+    case 3:
+        for (i = 0; i < 3; i++) {
+            if (gp->type[i]) {
+                switch (i) {
+                case 0: ccRegisterNpc(0x91); break;
+                case 1: ccRegisterNpc(0x96); break;
+                case 2: ccRegisterNpc(0x97); break;
+                }
+            }
+        }
+        if (gp->level == 4) {
+            ccRegisterNpc(0x9A);
+        }
+
+        switch (gp->level) {
+        case 0: ccRegisterNpc(0x9A); break;
+        case 1: ccRegisterNpc(0x9B); break;
+        case 2: ccRegisterNpc(0x9C); break;
+        case 3: ccRegisterNpc(0x9D); break;
+        }
+
+        ccRegisterNpc(0x16);
+        break;
+    case 4:
+        for (i = 0; i < 3; i++) {
+            if (gp->type[i]) {
+                switch (i) {
+                case 0: ccRegisterNpc(0x91); break;
+                case 1: ccRegisterNpc(0x98); break;
+                case 2: ccRegisterNpc(0x99); break;
+                }
+            }
+        }
+        if (gp->level == 4) {
+            ccRegisterNpc(0x9A);
+        }
+
+        switch (gp->level) {
+        case 0: ccRegisterNpc(0x9A); break;
+        case 1: ccRegisterNpc(0x9B); break;
+        case 2: ccRegisterNpc(0x9C); break;
+        case 3: ccRegisterNpc(0x9D); break;
+        }
+
+        ccRegisterNpc(0x1C);
+        break;
+    }
+
+    ccInitGusoRace();
+    if (gp->type[0] && gp->type[1] && gp->type[2]) {
+        switch (game->town) {
+        case 0:
+            break;
+        default:
+            ccRegisterGimmick(0x2D);
+            break;
+        }
+    }
+}
 
 ccChar* ccEntryChibiGuso(ccEntry* ent)
 {
@@ -220,7 +340,156 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
 #line 534
 extern "C" const char D_006E3570[] = "CMP_trall";
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", __ct__7ccPGusoFP7ccEntry);
+ccPGuso::ccPGuso(ccEntry* ent)
+{
+    ccEntryParam* lep;
+    ccDummyPosChunk* dmy;
+    ccDummyPosRotChunk* start;
+
+
+
+
+
+
+
+    lep = ent->ep;
+    ccEntryParamCopy(&entParam, lep);
+
+
+
+    sceVu0CopyVector(pos, lep->pos);
+    sceVu0CopyVector(dirc, lep->dirc);
+
+
+
+
+    inuID = lep->id;
+
+    if (inuID > 0x99) {
+        affectFunc = dogAction;
+    } else {
+        affectFunc = dogAction2;
+    }
+
+
+    SetBaseParam(ccGetNpcParam(inuID));
+
+
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = 65.0f;
+    bodyHit.height = 60.0f;
+    bodyHit.type = 0x10;
+
+    bodyHit.HitEnable();
+
+
+    gSaveParam = GrowthOf(game->town);
+    grow = *gSaveParam;
+
+
+    if (inuID > 0x99) {
+        anmTbl = pgAnmPtr[grow.level];
+    } else {
+        anmTbl = pgAnmPtrAdult[(unsigned int)(inuID - 0x91)];
+    }
+
+
+    ccsc = ent->ccsc;
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+
+    ccscB = ccStream::GetCCSAdrs("cdogbodb");
+    clumpB = new ccClump((ccClumpChunk*)GetChunk(ccscB, "CMP_trall"));
+
+
+
+    anmNum = 0;
+
+    anm = new ccAnm;
+    anmB = new ccAnm;
+
+    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[anmNum], 0), 0);
+    SetNoteFunc(inuCheckNote, anm);
+    anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(pgAnmTblB[anmNum], 0), 0);
+    SetNoteFunc(inuCheckNote, anmB);
+
+    actChange = -1;
+    actProcess = 0;
+    bodyHitFlag = 0;
+    bodyHitCnt = 0;
+    actCnt = 0;
+
+    if (inuID > 0x99) {
+
+        markPos = markPosTbl[(game->town - 1) * 2];
+        markPosRes = markPos;
+        markPos++;
+
+        dmy = GetMarker(*markPos);
+        sceVu0CopyVector(nextPos, dmy->pos);
+        dirc[2] = ccGetDirc(pos, nextPos);
+        actNum = actNumOld = 3;
+        switch (grow.level) {
+        case 0: pgScale = 1.0f; break;
+        case 1: pgScale = 1.5f; break;
+        case 2: pgScale = 1.0f; break;
+        case 3: pgScale = 1.2f; break;
+        }
+
+    } else {
+        // Mutation: town gusos start at a marker of the adult course
+        markPos = markPosTbl[(game->town - 1) * 2 + 1];
+        if (inuID > 0x91) {
+            if ((inuID - 0x92) % 2 == 0) {
+                markPos += 1;
+            }
+            else {
+                markPos += 2;
+            }
+        }
+
+        start = (ccDummyPosRotChunk*)GetMarker(*markPos);
+        sceVu0CopyVector(pos, start->pos);
+        sceVu0CopyVector(dirc, start->rot);
+        actNum = actNumOld = 9;
+        pgScale = 1.0f;
+    }
+    camFlag = 0;
+    delFlag = 0;
+
+
+    scale[0] = pgScale;
+    scale[1] = pgScale;
+    scale[2] = pgScale;
+    scale[3] = 1.0f;
+
+
+    growthNum = 0;
+    msgNum = 0;
+    adultType = -1;
+    dmylevel = grow.level;
+    evoflag = 0;
+    exist = 0;
+    chatcnt = 0;
+    chatFlag = 0;
+    foodMode = 0;
+    spdeg = 0;
+    switch (game->town) {
+    case 1: discNum = 0; break;
+    case 2: discNum = 1; break;
+    case 3: discNum = 2; break;
+    case 4: discNum = 3; break;
+    }
+
+    selFood = 0;
+    testScale = 1.0f;
+    pgPtr = this;
+    gpSub[0] = adultGusoParam[0].smell - grow.smell;
+    gpSub[1] = adultGusoParam[0].crooked - grow.crooked;
+    gpSub[2] = adultGusoParam[0].cruel - grow.cruel;
+    gpSub[3] = adultGusoParam[0].iq - grow.iq;
+    gpSub[4] = adultGusoParam[0].pure - grow.pure;
+    destFunc = ccDestPGuso;
+}
 
 static void ccDestPGuso(ccEntryObj* obj)
 {
@@ -1296,7 +1565,49 @@ void ccPGuso::pgDead()
 }
 
 // Loads the adult body; records it in the save
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", adultSetup__7ccPGusoFv);
+void ccPGuso::adultSetup()
+{
+    char* ccsname;
+
+    switch (adultType) {
+    case 0:
+        localID = 0;
+        SetBaseParam(ccGetNpcParam(0x91));
+        grow.type[0] = 1;
+
+        if (gSaveParam->type[0] == 1) exist = 1;
+        break;
+    case 1:
+        localID = game->town * 2 - 1;
+        SetBaseParam(ccGetNpcParam(localID + 0x91));
+        grow.type[1] = 1;
+
+        if (gSaveParam->type[1] == 1) exist = 1;
+        break;
+    case 2:
+        localID = game->town * 2;
+        SetBaseParam(ccGetNpcParam(localID + 0x91));
+        grow.type[2] = 1;
+
+        if (gSaveParam->type[2] == 1) exist = 1;
+        break;
+    }
+    ccsname = ccsTblPG[localID];
+    ccscC = ccStream::GetCCSAdrs(ccsname);
+    clumpC = new ccClump((ccClumpChunk*)GetChunk(ccscC, "CMP_trall"));
+    anmC = new ccAnm;
+    anmTbl = pgAnmPtrAdult[localID];
+    anmC->SetAnm((ccAnmChunk*)ccscC->GetChunkAdrsF(anmTbl[0], 0), 0);
+    SetNoteFunc(inuCheckNote, anmC);
+
+    delFlag = 1;
+
+
+    *gSaveParam = grow;
+
+    AddInuCount(localID);
+
+}
 
 static int DroppedPlayer()
 {
