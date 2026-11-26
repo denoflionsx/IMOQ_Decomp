@@ -15,6 +15,8 @@ ccFont* font;
 ccFont* fontDef;
 ccFont* fontSys;
 ccSprite* fontTex;
+void* D_0027956C;
+void* D_00279570;
 static char fontTempStr[128];
 
 inline void FlipDown(int* f)

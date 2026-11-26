@@ -3,6 +3,7 @@
 #include "sifrpc.h"
 #include "string.h"
 #include "system/cdvd.h"
+#include "system/sysmem.h"
 #include "system/thread.h"
 
 static upointer iop_buf;
@@ -56,6 +57,70 @@ void ccCdInit()
     while (!sceCdSearchFile(&ccCd->fpStreamP[3], "\\STREAM\\STR3E.BIN;1")) {
     }
 
+    while (!sceCdSearchFile(&ccCd->fpStreamP[4], "\\STREAM\\STR4E.BIN;1")) {
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     sceSifInitRpc(0);
     sceSifInitIopHeap();
     iop_buf = (upointer)sceSifAllocIopHeap(0x20000);
@@ -96,6 +161,22 @@ int ccCdvd::Read2(unsigned int lsn, unsigned int sectSize, void* buf)
     return 1;
 }
 
+void* ccCdvd::Read(char* fname, int)
+{
+    sceCdlFILE fp;
+    void* buf;
+
+    if (!sceCdSearchFile(&fp, fname)) {
+        return 0;
+    }
+
+    buf = ccMalloc((fp.size + 0x7FF) & ~0x7FF);
+    sceCdRead(fp.lsn, (fp.size + 0x7FF) / 0x800, buf, &cdMode);
+    sceCdSync(0);
+    return buf;
+}
+
+#line 288
 void ccLoadModule(char* name, int args, char* argp)
 {
     char module[64];
