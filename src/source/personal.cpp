@@ -329,7 +329,6 @@ void ccAI::Imprint(int spcID)
 }
 
 // Per-frame AI update; result unset unless alive or a ghost
-#ifdef NON_MATCHING
 int ccAI::Brains()
 {
     int result;
@@ -380,10 +379,14 @@ int ccAI::Brains()
         }
     }
 
-    else if (bp->condition.dead == 4 || bp->condition.dead == 5) {
-        if (GhostOf(bp) == 0) {
-            goto skip;
-        }
+
+
+    else if (DeadOf(bp) == 4 || DeadOf(bp) == 5) {
+
+
+
+
+        if (GhostOf(bp) == 0) goto skip;
         if (mode != 7) {
             ChangeMode(7, 0);
         }
@@ -427,9 +430,6 @@ skip:
 
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Brains__4ccAIFv);
-#endif
 
 static inline int UseCommandSkill(ccAI* ai)
 {
@@ -5674,7 +5674,6 @@ int ccAI::ConsumeItemList(int itemID)
 }
 
 // Returns an item casting skill n, or -1
-#ifdef NON_MATCHING
 int ccAI::SearchItemListBySkill(int n)
 {
     ccItemList* il;
@@ -5685,9 +5684,12 @@ int ccAI::SearchItemListBySkill(int n)
     il = saveData->GetItemList(bodyPtr->base->id);
 
     for (i = 0; i < 40; i++) {
-        if (CheckUsableItem(m = il[i].category << 16)) {
+
+
+        if (CheckUsableItem(il[i].category << 16)) {
+
             if (il[i].id != -1 && il[i].num) {
-                result = m | il[i].id;
+                result = (il[i].category << 16) | il[i].id;
 
                 if (n == ccGetItemParam(result)->skillID) {
                     return result;
@@ -5698,9 +5700,6 @@ int ccAI::SearchItemListBySkill(int n)
 
     return -1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListBySkill__4ccAIFi);
-#endif
 
 // Sized for n missing HP; falls back to the last healing item
 int ccAI::SearchItemListByHeal(int n)
@@ -8367,7 +8366,8 @@ void ccAI::ChatMessageNeutral()
     if (!game->inBattle && bp->partyFlag == 1) {
         if (bp->HP < bp->GetMaxHP() / 3 && !(CheckSkillMask() & 4)) {
             if (!SearchMsg(0x10000, sysMsg.id)) {
-                ccAISysMsgSendP(0x10016, -1, sysMsg.id, MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+
+                ccAISysMsgSendP(0x10016, -1, MsgID(this), MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
             }
         }
         else if (bp->HP > bp->HP / 2 || (CheckSkillMask() & 4)) {
@@ -8637,7 +8637,6 @@ void ccAI::ChatMessageChatCmdAccept(int cmd)
 }
 
 // Every third hit; low HP queues note 0x10016, light hits cancel
-#ifdef NON_MATCHING
 void ccAI::ChatMessageDamage(int dmg)
 {
     ccSpcChar* bp;
@@ -8676,19 +8675,24 @@ void ccAI::ChatMessageDamage(int dmg)
         }
     }
 
-    max = bp->maxHP;
-    if (bp->HP - dmg < max / 3 && !(CheckSkillMask() & 4)) {
+
+
+
+
+
+
+    if (bp->HP - dmg < bp->maxHP / 3 && !(CheckSkillMask() & 4)) {
+
+
         if (!SearchMsg(0x10000, sysMsg.id)) {
-            ccAISysMsgSendP(0x10016, -1, sysMsg.id, MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+
+            ccAISysMsgSendP(0x10016, -1, MsgID(this), MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
         }
     }
     else if (bp->HP - dmg > bp->HP / 2 || (CheckSkillMask() & 4)) {
         DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDamage__4ccAIFi);
-#endif
 
 // Every third hit dealt
 void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
@@ -8855,7 +8859,6 @@ void ccAI::ChatMessageAssignAccept()
 
 // Restarts the delayed 0x10012 note to itself
 #line 12913
-#ifdef NON_MATCHING
 void ccAI::ChatMessageConditionModify(int sid)
 {
     ccSpcChar* bp;
@@ -8870,7 +8873,7 @@ void ccAI::ChatMessageConditionModify(int sid)
 
             DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
 
-            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
+            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
             break;
 
         case 157:
@@ -8879,7 +8882,7 @@ void ccAI::ChatMessageConditionModify(int sid)
 
             DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
 
-            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
+            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
             break;
 
         case 159:
@@ -8888,20 +8891,17 @@ void ccAI::ChatMessageConditionModify(int sid)
 
             DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
 
-            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
+            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
             break;
 
         default:
             DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
 
-            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
+            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
             break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageConditionModify__4ccAIFi);
-#endif
 
 void ccAI::ChatMessageWaitPlz()
 {
@@ -9450,7 +9450,6 @@ int ccAI::CheckTargetConditionBySkill(ccChar* tp, int sid)
 }
 
 // By skill or item, on the nearest enemy without sid
-#ifdef NON_MATCHING
 int ccAI::DebuffForUnusedEnemy(int sid, int mode)
 {
     int si;
@@ -9518,14 +9517,10 @@ int ccAI::DebuffForUnusedEnemy(int sid, int mode)
 
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DebuffForUnusedEnemy__4ccAIFii);
-#endif
 
 #line 13951
 
 #line 13971
-#ifdef NON_MATCHING
 int ccAI::BuffForUnusedFellow(int sid, int mode)
 {
     int si;
@@ -9593,9 +9588,6 @@ int ccAI::BuffForUnusedFellow(int sid, int mode)
 
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", BuffForUnusedFellow__4ccAIFii);
-#endif
 
 static inline int UsableSkillNum(ccAI* ai, int stype)
 {
@@ -10144,7 +10136,6 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
 }
 
 // Another member who can use sid, by skill or item
-#ifdef NON_MATCHING
 ccChar* ccAI::CheckSkillOtherSPC(int sid)
 {
     ccSpcChar* tp;
@@ -10215,9 +10206,6 @@ ccChar* ccAI::CheckSkillOtherSPC(int sid)
 
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillOtherSPC__4ccAIFi);
-#endif
 
 // Another member who can heal hp, by skill or item
 ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
@@ -10479,7 +10467,6 @@ int ccAI::ChatCommandHealPlz()
 }
 
 // Returns 1 if it acts itself
-#ifdef NON_MATCHING
 int ccAI::ResurrectSPC(int danger)
 {
     int i;
@@ -10604,9 +10591,6 @@ int ccAI::ResurrectSPC(int danger)
 
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ResurrectSPC__4ccAIFi);
-#endif
 
 // Null target: lowest HP under rate%; 1 if it acts itself
 int ccAI::HealSPC(ccChar* target, float rate, int danger)
