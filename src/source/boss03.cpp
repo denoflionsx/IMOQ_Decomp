@@ -690,7 +690,11 @@ void ccBoss03::CalcCamera()
                 cameraSetView(vecView, 3);
                 m_camCount = 0;
 
-                m_laserFlash = scFadeDef->EntryFlash3(80, 80, 20, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
+
+
+
+                m_laserFlash = scFadeDef->EntryFlash3(80, 80, 20, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
             }
 
             int r = ccRand();
@@ -2447,12 +2451,9 @@ void ccBoss03::OnThinkLaser()
         break;
     case 1:
 
-        if (actCount++ == 0) {
-            ccAnmChunk* ach;
-            ccBoss03LaserShock* shock;
-            sceVu0FVECTOR laserP;
-            int i;
-            ach = (ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0);
+        if (actCount++ == 0) { ccAnmChunk* ach; ccBoss03LaserShock* shock; sceVu0FVECTOR laserP; int i;
+            const char* anmName = actAnmTbl[actNum];
+            ach = (ccAnmChunk*)ccsc->GetChunkAdrsF(anmName, 0);
 
             anm->SetAnm(ach, 0);
             anm->AnimateForward();
@@ -2581,7 +2582,9 @@ void ccBoss03::OnThinkRise()
 
         actCount++;
         if (actProccess == 2 && actCount >= 5) {
-            scFadeDef->EntryFlash2(60, 60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+
+
+            scFadeDef->EntryFlash2(60, 60, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
 
             // The leaves are counted and the blast lands at once; the count never
             // advances past the first leaf
@@ -3379,6 +3382,9 @@ inline void ccBoss03Leaf::SetBlinkTime(unsigned int t)
     m_blinkBaseTime = t;
 }
 
+#line 4865
+// FAKEMATCH: preserve s0/s1 register allocation in MWCC 3.0b38
+#pragma opt_propagation off
 ccBoss03LeafExplode::ccBoss03LeafExplode()
 {
     ccStream* ccs = ccStream::GetCCSAdrs("xeffect");
@@ -3387,6 +3393,7 @@ ccBoss03LeafExplode::ccBoss03LeafExplode()
     m_exp = new ccObj((ccObjChunk*)ccs->GetChunkAdrsF("OBJ_ex31exp1", 0), 0, 0);
 }
 
+#pragma opt_propagation reset
 ccBoss03LeafExplode::~ccBoss03LeafExplode()
 {
     delete m_eff;
@@ -3463,6 +3470,9 @@ void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
     sceVu0CopyVector(dirc, _rot);
 }
 
+#line 4953
+// FAKEMATCH: preserve s0/s1 register allocation in MWCC 3.0b38
+#pragma opt_propagation off
 ccBoss03LaserShock::ccBoss03LaserShock()
 {
     m_ccs = ccStream::GetCCSAdrs("xeffect");
@@ -3474,6 +3484,8 @@ ccBoss03LaserShock::ccBoss03LaserShock()
     eff = new ccEffObj((ccEffChunk*)m_ccs->GetChunkAdrsF("EFF_ex31les2", 0));
 }
 
+#line 4966
+#pragma opt_propagation reset
 ccBoss03LaserShock::~ccBoss03LaserShock()
 {
     delete eff;
