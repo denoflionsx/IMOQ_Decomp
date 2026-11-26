@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\NameEntry.cpp"
 #include "source/NameEntry.h"
 #include "source/NameCodeTbl.h"
@@ -956,31 +955,6 @@ void NameEntry_Control::DrawWindow()
     menuWin->Trans();
 }
 
-#ifndef NON_MATCHING
-static char* D_0043EC70[4] = {
-    "Default        One Back        Enter",
-    "#GDefault#W        One Back        Enter",
-    "Default        #GOne Back#W        Enter",
-    "Default        One Back        #GEnter#W",
-};
-static const void* _KeepKanjiDrawSyms(int i)
-{
-    switch (i) {
-    case 0: return D_0043EC70;
-    case 1: return STR_AFFIRMATION2;
-    case 2: return STR_ALLNAME_RESET;
-    case 3: return STR_ENTER2;
-    case 4: return STR_ENTRY_GAME_NAME;
-    case 5: return STR_ENTRY_NAME;
-    case 6: return STR_NO_J;
-    case 7: return STR_WARNING;
-    case 8: return STR_YES_J;
-    default: return 0;
-    }
-}
-#endif
-
-#ifdef NON_MATCHING
 void NameEntry_Control::KanjiDraw()
 {
     int n;
@@ -1136,11 +1110,12 @@ void NameEntry_Control::KanjiDraw()
         MsgFlg = 1;
         if (ReserveACT == -1) {
             for (n = 0; n < 15; n++) {
-                m_List[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * (n / 3));
+                pointY = n / 3;
+                m_List[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
                     strcpy(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + 30 + pointX * 100 + (m_CurPos.X % 5) * 20;
-                    m_DispCurPos.Y = m_ListPos.Y + m_hi * (n / 3) - 10;
+                    m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
                     strcpy(TempList, KigouBlock[n]);
@@ -1155,11 +1130,12 @@ void NameEntry_Control::KanjiDraw()
         }
         else {
             for (n = 0; n < 15; n++) {
-                m_DamyList[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * (n / 3));
+                pointY = n / 3;
+                m_DamyList[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
                     strcpy(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + 30 + pointX * 100 + (m_CurPos.X % 5) * 20;
-                    m_DispCurPos.Y = m_ListPos.Y + m_hi * (n / 3) - 10;
+                    m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
                     strcpy(TempList, KigouBlock[n]);
@@ -1414,9 +1390,6 @@ void NameEntry_Control::KanjiDraw()
 }
 
 #line 1845
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", KanjiDraw__17NameEntry_ControlFv);
-#endif
 
 void NameEntry_Control::DrawCur()
 {
