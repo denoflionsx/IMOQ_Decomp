@@ -30,8 +30,8 @@ static void calcPos(float* pos, float* direc, float range, float speed)
 
     pos[0] = fieldrand(2600);
     pos[1] = fieldrand(2600);
-    pos[0] = cp[0] + (pos[0] - 1300.0f);
-    pos[1] = cp[1] + (pos[1] - 1300.0f);
+    pos[0] = cp[0] + (float)(pos[0] - 1300.0f);
+    pos[1] = cp[1] + (float)(pos[1] - 1300.0f);
     h = worldman->GetHeight(pos[0], pos[1]);
     if (h < 0.0f) {
         h = 0.0f;
@@ -62,8 +62,8 @@ static void calcPos2(float* pos, float* direc, float range, float speed)
 
     pos[0] = fieldrand(2600);
     pos[1] = fieldrand(2600);
-    pos[0] = cp[0] + (pos[0] - 1300.0f);
-    pos[1] = cp[1] + (pos[1] - 1300.0f);
+    pos[0] = cp[0] + (float)(pos[0] - 1300.0f);
+    pos[1] = cp[1] + (float)(pos[1] - 1300.0f);
     pos[2] = worldman->GetHeight(pos[0], pos[1]);
 
     pos[3] = 1.0f;
@@ -122,7 +122,7 @@ LENSFLARE::LENSFLARE(ccStream* ccs)
 
     for (i = 0; i < 6; i++) {
         eff[i]->SetRenderState(CCRS_ZENABLE, 0);
-        eff[i]->SetPrim(eff[i]->GetPrim() & ~(ulong)0x20);
+        eff[i]->prim = eff[i]->GetPrim() & ~(ulong)0x20;
     }
 }
 LENSFLARE::~LENSFLARE()
@@ -289,7 +289,7 @@ SNOW::SNOW(ccStream* ccs, int tp)
         calcPos2(pos, direc, range, speed);
     }
 
-    eff->SetPrim(eff->GetPrim() & ~(ulong)0x20);
+    eff->prim = eff->GetPrim() & ~(ulong)0x20;
 }
 
 SNOW::SNOW(ccStream* ccs, float* base)
@@ -307,7 +307,7 @@ SNOW::SNOW(ccStream* ccs, float* base)
     eff->scaleY = 0.5f;
     calcPos3(basePos, pos, direc, range, speed);
 
-    eff->SetPrim(eff->GetPrim() & ~(ulong)0x20);
+    eff->prim = eff->GetPrim() & ~(ulong)0x20;
 }
 
 SNOW::~SNOW()
@@ -565,7 +565,7 @@ void CLOUD::Init(ccStream* ccs, int t)
     }
 
     eff->SetRenderState(CCRS_ZENABLE, 0);
-    eff->SetPrim(eff->GetPrim() & ~(ulong)0x20);
+    eff->prim = eff->GetPrim() & ~(ulong)0x20;
 
     SetPos();
 }
