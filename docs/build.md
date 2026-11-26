@@ -60,6 +60,10 @@ sources, headers, tools and output directory. The temporary name has a fixed
 length. This keeps compiler heap allocation and DWARF type order reproducible
 when the checkout path changes.
 
+MWCC 3.0b38 writes dependency files beside the source, through those links.
+The runner moves them into the temporary directory before reading them, including
+when `/tmp` and the checkout are on different filesystems.
+
 For iostream, the November 2001 compiler opens the source and headers at the
 CodeWarrior installation paths recorded in the MSL archive. Each invocation
 stages the project's files in its own temporary Wine prefix. Ninja tracks the
