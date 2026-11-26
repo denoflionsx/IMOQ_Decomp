@@ -179,7 +179,7 @@ unsigned char ccEnemy::main()
     if (drainFlag) {
         saveData->AddEnemyKill(eneId);
 
-        saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
+        saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
 
         clearConditionEnemy();
 
@@ -431,6 +431,8 @@ inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 }
 
 // Updates base and target direction and distance
+// FAKEMATCH: preserve lbp load order in MWCC 3.0b38
+#pragma opt_propagation off
 void ccEnemy::checkEnemy()
 {
     sceVu0FVECTOR mp;
@@ -491,6 +493,8 @@ void ccEnemy::checkEnemy()
     }
 }
 
+#line 1077
+#pragma opt_propagation reset
 void ccEnemy::routineEnemy()
 {
     float lhp;
@@ -758,7 +762,34 @@ void ccEnemy::moveEnemy()
         lf = ccHitCheckLM2(ap, bp, 0x40000002);
 
         if (-1.0f != lf) {
-            *(u_long128*)mvec = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ZeroVector(mvec);
+
+
+
         }
         else {
             sceVu0SubVector(mvec, hp1, lpos);
@@ -1360,7 +1391,7 @@ void ccEnemy::interruptThink()
 
             saveData->AddEnemyKill(eneId);
 
-            saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
+            saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
         }
 
         break;
@@ -1916,12 +1947,10 @@ unsigned char ccEnemy::selectAttack()
     lper = 0.5f + ccRandF(0.5f);
 
     lpt = 0.0f;
-    for (lsi = 0; lsi < skillNum; lsi++) {
-        if (lsp[lsi]) {
-            lpt += lsp[lsi];
+    for (i = 0; i < skillNum; i++) {
+        if (lsp[i]) {
+            lpt += lsp[i];
             if (lper < lpt) {
-                i = lsi;
-
                 goto found;
             }
         }

@@ -368,7 +368,7 @@ void ccBoss01::Action()
     case 10:
     case 19:
     default:
-        ccHalt();
+        CC_HALT();
         ChangeAction(0, 0, 4);
         break;
     }
@@ -860,6 +860,7 @@ void ccBoss01::OnThinkEscape()
         ChangeNextPattern();
 
         ShowCommandTarget(this);
+        return;
     }
 }
 
@@ -1024,6 +1025,7 @@ void ccBoss01::OnThinkReturn()
             ShowCommandTarget(this);
 
             ChangeNextPattern();
+            return;
         }
         break;
     }
@@ -1394,7 +1396,7 @@ void ccBoss01::OnMagicAtk()
             }
 
             ccLayer* revLayer = new ccLayer(1, sysLayer.view);
-            revLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+            revLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
             m_revLayer = revLayer;
 
             m_br = new ccBufferReverce;
