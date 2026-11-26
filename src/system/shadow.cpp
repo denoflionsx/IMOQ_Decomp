@@ -990,7 +990,18 @@ ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
 }
 
 #line 3758
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", AddPacket__14ccShadowPacketFiPvPv);
+void ccShadowPacket::AddPacket(int alpha, void* tag1, void* tag2)
+{
+    ccShadowPacketList* plist;
+    plist = GetPacketList(alpha);
+    if (plist->tage) {
+        AddPacketAfter((sceDmaTag*)tag1, (sceDmaTag*)tag2, plist->tage);
+        plist->tage = (sceDmaTag*)tag2;
+    } else {
+        plist->tags = (sceDmaTag*)tag1;
+        plist->tage = (sceDmaTag*)tag2;
+    }
+}
 
 ccShadowPacket::ccShadowPacket(short pri, ccView* view)
     : layer(pri, view)

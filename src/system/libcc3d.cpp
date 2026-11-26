@@ -2209,10 +2209,34 @@ void ccEff::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
 }
 
 #line 4283
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccEffF20CC_RENDER_STATE_TYPEi);
+void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
+{
+    switch (state) {
+    case CCRS_ZENABLE:
+        test = (test & ~0x10000) | ((slong)value << 16);
+        break;
+    case CCRS_ZWRITEENABLE:
+        if (!value) {
+            test = (test & ~0x300F) | 0x1001;
+        } else {
+            test = (test & ~0x300F) | 0x100B;
+        }
+        return;
+    }
+}
 
 #line 4337
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBlendType__5ccEffFi);
+void ccEff::SetBlendType(int type)
+{
+    *(ulong*)&alpha = alphaBlendTbl[type];
+    if (!type) {
+        SetRenderState(CCRS_ZWRITEENABLE, 1);
+        flag &= ~0x20;
+    } else {
+        SetRenderState(CCRS_ZWRITEENABLE, 0);
+        flag |= 0x20;
+    }
+}
 
 void ccEff::Draw(float* pos, unsigned short patNum)
 {
@@ -2456,7 +2480,10 @@ void ccEffObj::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
 }
 
 #line 4639
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__8ccEffObjF20CC_RENDER_STATE_TYPEi);
+void ccEffObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
+{
+    eff.SetRenderState(state, value);
+}
 
 void ccEffObj::DrawNoAnm()
 {
@@ -2885,7 +2912,20 @@ void ccClump::SetShadowSw(int sw)
 }
 
 #line 5284
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetTransparency__7ccClumpFf);
+void ccClump::SetTransparency(float t)
+{
+    int i;
+    ccCoord* obj;
+
+    for (i = 0; i < objNum; i++) {
+        obj = objTbl[i];
+        switch (obj->ccstag) {
+        case 0x100:
+            obj->SetTransparency(t);
+            break;
+        }
+    }
+}
 
 // Bytes of DMA tags; 48 vertices per block
 unsigned int ccModelDmaTag_GetUseSize(unsigned int vertexNum, unsigned short type)
@@ -3172,16 +3212,18 @@ static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int f
 // Steps past payloads, selected by tag ID
 inline void AddPacketAfter(_sceDmaTag* head, _sceDmaTag* tail, _sceDmaTag* tag)
 {
-    if ((1 << (tag->id >> 4)) & 0x39) {
-        tag += tag->qwc + 1;
+    _sceDmaTag* t = tag;
+    _sceDmaTag* tl = tail;
+    if ((1 << (t->id >> 4)) & 0x39) {
+        t += t->qwc + 1;
     }
 
-    if ((1 << (tail->id >> 4)) & 0x39) {
-        tail += tail->qwc + 1;
+    if ((1 << (tl->id >> 4)) & 0x39) {
+        tl += tl->qwc + 1;
     }
 
-    tail->next = tag->next;
-    tag->next = head;
+    tl->next = t->next;
+    t->next = head;
 }
 
 // Packed as u | v << 16
@@ -3213,7 +3255,29 @@ static inline void InitModelPacket(ccModel_ModelD0* d0, ccModel_ModelD1* d1, _sc
 // ccModel::Draw calls this out of line
 #pragma auto_inline off
 // Tags built on first use; queues a CALL with texture offsets
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetModelPacket__FP16ccDrawModelParam);
+_sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
+{
+    ccModel_ModelPacket* pk;
+
+    if (!param->dmaTagData) {
+        param->dmaTagData = (_sceDmaTag*)param->layer->packetCtrl.GetWork(ccModelDmaTag_GetUseSize(param->vertexNum, param->type));
+        if (!param->dmaTagData) { return 0;
+        }
+
+        ccModelDmaTag_SetTag(param->dmaTagData, param->vertexNum, param->type);
+        ccModelDmaTag_SetVertex(param->dmaTagData, param->vertexNum, param->type, param->vertexData);
+        ccModelDmaTag_SetNormal(param->dmaTagData, param->vertexNum, param->type, param->normalData);
+        ccModelDmaTag_SetColor(param->dmaTagData, param->vertexNum, param->type, param->colorData);
+        ccModelDmaTag_SetST(param->dmaTagData, param->vertexNum, param->type, param->stData);
+    }
+
+    pk = (ccModel_ModelPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_ModelPacket));
+    if (pk) {
+        InitModelPacket(&pk->d0, &pk->d1, param->dmaTagData, GetMaterialUV(param->mmat->material));
+    }
+
+    return &pk->d0.callTag;
+}
 #pragma auto_inline reset
 
 static inline void SetScissor(ccModel_MatrixD0* d0, ccView* view, float* vec, float zMax, float zMin)
@@ -3239,7 +3303,76 @@ static inline void SetScissor(ccModel_MatrixD0* d0, ccView* view, float* vec, fl
 }
 
 // VU1 transform block: matrices, clip and scissor ranges, fog
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMatrixPacket__FP16ccDrawModelParam);
+static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
+{
+    class S {
+    public:
+        /* 0x00 */ sceVu0FVECTOR vec;
+        /* 0x10 */ sceVu0FVECTOR clip;
+        /* 0x20 */ sceVu0FMATRIX m0;
+        /* 0x60 */ sceVu0FMATRIX m1;
+    };
+    ccModel_MatrixPacket* pk;
+    S* s;
+    ccView* view;
+    ccDrawEnv* env;
+    unsigned int fogCol;
+    float fog;
+
+    pk = (ccModel_MatrixPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_MatrixPacket));
+    if (pk) {
+        s = (S*)ccSpadAlloc(sizeof(S));
+        view = param->layer->view;
+        env = param->env;
+        *(u_long128*)&pk->d0.nextTag = 0; pk->d0.nextTag.id = 0x20; pk->d0.nextTag.qwc = 0x15;
+        *(u_long128*)&pk->d1.nextTag = 0; pk->d1.nextTag.id = 0x20; pk->d1.nextTag.qwc = 0;
+        AddPacketAfter(&pk->d1.nextTag, &pk->d1.nextTag, &pk->d0.nextTag);
+        pk->d0.nextTag.p[0] = 0x11000000;
+        pk->d0.nextTag.p[1] = 0x50000002;
+        pk->d0.gtag0[0] = 1 | 0x8000 | ((slong)1 << 60);
+        pk->d0.gtag0[1] = 0xE;
+        pk->d0.gtagData[0][1] = 0x3D;
+        pk->d0.vtag0[0] = 0;
+        pk->d0.vtag0[1] = 0x05000000;
+        pk->d0.vtag0[2] = 0x01000404;
+        pk->d0.vtag0[3] = 0x6C114008;
+        sceVu0UnitMatrix(s->m0);
+        s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = param->vertexScale;
+        sceVu0MulMatrix(s->m1, *param->local_world, s->m0);
+        sceVu0MulMatrix(pk->d0.localScreen, view->world_screen, s->m1);
+        if (param->type & 1) {
+            sceVu0MulMatrix(pk->d0.localLight, param->lightNormal, *param->local_world);
+            pk->d0.localLight[0][3] = pk->d0.localLight[1][3] = pk->d0.localLight[2][3] = 0.0f; pk->d0.localLight[3][0] = pk->d0.localLight[3][1] = pk->d0.localLight[3][2] = 0.0f;
+            sceVu0CopyMatrix(pk->d0.lightColor, param->lightColor);
+        }
+
+        *(u_long128*)pk->d0.clipMin = *(u_long128*)view->clipMin;
+        *(u_long128*)pk->d0.clipMax = *(u_long128*)view->clipMax;
+        SetScissor(&pk->d0, view, s->vec, view->bboxClipMax[3], view->bboxClipMin[3]);
+        if (env->blendRate == 0.0f) {
+            pk->d0.fogA = env->fogA;
+            pk->d0.fogB = env->fogB;
+            pk->d0.fogMin = env->fMin;
+            pk->d0.fogMax = env->fMax;
+            pk->d0.gtagData[0][0] = env->fogColor;
+        }
+        else {
+            ccSetFogBlendColor(fog, fogCol, param->local_screen[3][3], (int)param->prim & 0x20);
+            pk->d0.fogB = 0.0f; pk->d0.fogA = 0.0f;
+            pk->d0.fogMin = pk->d0.fogMax = fog;
+            pk->d0.gtagData[0][0] = fogCol;
+            param->prim |= 0x20;
+        }
+
+        pk->d0.vtag1[0] = ((spointer)mc_SetMatrix >> 3) | 0x14000000;
+        pk->d0.vtag1[1] = 0x03000000;
+        pk->d0.vtag1[2] = 0x02000200;
+        pk->d0.vtag1[3] = 0;
+        ccSys->spadAdrs = (upointer)s;
+    }
+
+    return pk;
+}
 
 // Upper GIF tag word: NREG 4, PRE set, PRIM p
 inline unsigned int PrimTag(int p)
@@ -3379,7 +3512,132 @@ static inline int CheckBBox(ccBbox* bbox, ccDrawModelParam* param)
     return _ccCheckBoundingBoxEx((sceVu0FVECTOR*)bbox, param->view, param->local_screen, (spointer)mc0_CheckBoundingBox >> 3);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__7ccModelFP16ccDrawModelParam);
+void ccModel::Draw(ccDrawModelParam* param)
+{
+    int bf;
+    ccModel_MatrixPacket* nmdl;
+    ccModel_MatrixPacket* smdl;
+    _sceDmaTag* mdlpk;
+    _sceDmaTag* matpk;
+    ccMaterial* nowMat;
+    unsigned int i;
+    unsigned int l_mmatNum;
+    ccMmat* l_mmat;
+
+    if (mmatNum) {
+        if (!(param->transparency < 0.0078125f)) {
+            param->vertexScale = vertexScale; param->type = type; param->flag = flag; param->model = this;
+            sceVu0MulMatrix(param->local_screen, param->view->world_screen, *param->local_world);
+            bf = 2;
+            if (bbox) {
+                bf = CheckBBox(bbox, param);
+                if (!bf) {
+                    return;
+                }
+
+                sceVu0ApplyMatrix(param->center, param->local_screen, bbox->center);
+                param->center[0] /= param->center[3];
+                param->center[1] /= param->center[3];
+                param->center[2] /= param->center[3];
+                param->center[3] = 1.0f;
+            }
+            else {
+                param->center[0] = param->local_screen[0][3] / param->local_screen[3][3];
+                param->center[1] = param->local_screen[1][3] / param->local_screen[3][3];
+                param->center[2] = param->local_screen[2][3] / param->local_screen[3][3];
+                param->center[3] = 1.0f;
+            }
+
+            if (type & 7) {
+                param->env->SetLightMatrix(param->lightNormal, param->lightColor, (*param->local_world)[3]);
+                param->microCode = (bf == 1) ? (spointer)mc_DrawTriL >> 3 : (spointer)mc_DrawTriLC >> 3;
+            }
+            else {
+                param->microCode = (bf == 1) ? (spointer)mc_DrawTriFast >> 3 : (spointer)mc_DrawTriSFast >> 3;
+            }
+
+            param->alpha = *(ulong*)&alpha;
+            param->test = test;
+            param->flag = flag;
+            if (type & 4) {
+                DrawBoneType(param);
+                return;
+            }
+
+            l_mmatNum = mmatNum;
+            nmdl = 0;
+            l_mmat = mmat;
+            smdl = 0;
+            for (i = 0; i < l_mmatNum; i++, l_mmat++) {
+                nowMat = l_mmat->material;
+                param->t = nowMat->transparency * param->transparency;
+                if (param->t < 0.0078125f) {
+                    continue;
+                }
+
+                param->material = nowMat;
+                param->rwflag = 0; param->dmaTagSize = l_mmat->dmaTagSize; param->dmaTagData = l_mmat->dmaTagData; param->vertexNum = l_mmat->vertexNum; param->vertexData = l_mmat->vertexData; param->normalData = l_mmat->normalData; param->colorData = l_mmat->colorData; param->stData = l_mmat->stData; param->mmat = l_mmat; param->mmatNum = i;
+                if (param->modifier) {
+                    param->modifier->Modify(param);
+                }
+
+                if (param->t < 0.9921875f || (param->flag & 0x20) || (nowMat->tex.texChunk ? nowMat->tex.texChunk->flag & 8 : 0)) {
+                    if (!smdl) {
+                        smdl = ccSetMatrixPacket(param);
+                        if (!smdl) {
+                            return;
+                        }
+                    }
+
+                    mdlpk = ccSetModelPacket(param);
+                    if (!mdlpk) {
+                        return;
+                    }
+
+                    matpk = ccSetMaterialPacket(param);
+                    if (!matpk) {
+                        return;
+                    }
+
+                    AddPacketAfter(mdlpk, mdlpk, &smdl->d0.nextTag);
+                    AddPacketAfter(matpk, matpk, &smdl->d0.nextTag);
+                }
+                else {
+                    param->t = 1.0f;
+                    if (!nmdl) {
+                        nmdl = ccSetMatrixPacket(param);
+                        if (!nmdl) {
+                            return;
+                        }
+                    }
+
+                    mdlpk = ccSetModelPacket(param);
+                    if (!mdlpk) {
+                        return;
+                    }
+
+                    matpk = ccSetMaterialPacket(param);
+                    if (!matpk) {
+                        return;
+                    }
+
+                    AddPacketAfter(mdlpk, mdlpk, &nmdl->d0.nextTag);
+                    AddPacketAfter(matpk, matpk, &nmdl->d0.nextTag);
+                }
+            }
+
+            if (smdl) {
+                LoadUseMaterials(this, param->layer, &smdl->d0.nextTag);
+                param->layer->sort.Add(param->center[2], &smdl->d0.nextTag, &smdl->d1.nextTag);
+            }
+
+            if (nmdl) {
+                LoadUseMaterials(this, param->layer, &nmdl->d0.nextTag);
+                AddPacketFront(param->layer, &nmdl->d0.nextTag, &nmdl->d1.nextTag);
+            }
+        }
+    }
+}
 void ccModifier::Modify(ccDrawModelParam* param) {}
 
 
