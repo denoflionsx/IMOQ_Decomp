@@ -3131,33 +3131,15 @@ int ccSaveData::SetGusoRaceRecord(int course, short time, short no)
     return ret;
 }
 
-#if 0
 ccItemList* ccSaveData::GetItemList(int n)
 {
-    if (n >= 18) {
-        return saveDataEx->GetItemList(n - 18);
-    }
-    else {
-        return itemList[n];
-    }
+    return (n >= 18) ? saveDataEx->GetItemList(n - 18) : itemList[n];
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", GetItemList__10ccSaveDataFi);
-#endif
 
-#if 0
 ccItemList* ccSaveData::GetSpcTradeList(int n)
 {
-    if (n + 1 >= 18) {
-        return saveDataEx->GetSpcTradeList(n - 17);
-    }
-    else {
-        return spcTradeList[n];
-    }
+    return (n + 1 >= 18) ? saveDataEx->GetSpcTradeList(n - 17) : spcTradeList[n];
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", GetSpcTradeList__10ccSaveDataFi);
-#endif
 
 // Mutation's new NPCs follow the 48 of Infection
 int ccSaveData::GetNpcTradeIndex(int n)
@@ -3190,32 +3172,16 @@ int ccSaveData::GetNpcTradeIndex(int n)
     return n;
 }
 
-#if 0
 ccItemList* ccSaveData::GetNpcTradeList(int n)
 {
     n = GetNpcTradeIndex(n);
-    if (n >= 48) {
-        return saveDataEx->GetNpcTradeList(n - 48);
-    }
-
-    return npcTradeList[n];
+    return (n >= 48) ? saveDataEx->GetNpcTradeList(n - 48) : npcTradeList[n];
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", GetNpcTradeList__10ccSaveDataFi);
-#endif
 
-#if 0
 short* ccSaveData::GetSkillList(int n)
 {
-    if (n >= 18) {
-        return saveDataEx->GetSkillList(n - 18);
-    }
-
-    return skillList[n];
+    return (n >= 18) ? saveDataEx->GetSkillList(n - 18) : skillList[n];
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", GetSkillList__10ccSaveDataFi);
-#endif
 
 int ccSaveData::GetTalkNum(int id)
 {
@@ -3236,18 +3202,15 @@ void ccSaveData::SetTalkNum(int id, int n)
     }
 }
 
-#if 0
+static inline int GetPartyTimeEx(ccSaveDataEx* ex, int n)
+{
+    return ex->partyTime[n];
+}
+
 int ccSaveData::GetPartyTime(int id)
 {
-    if (id >= 18) {
-        return saveDataEx->partyTime[id - 18];
-    }
-
-    return partyTime[id - 1];
+    return (id >= 18) ? GetPartyTimeEx(saveDataEx, id - 18) : partyTime[id - 1];
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", GetPartyTime__10ccSaveDataFi);
-#endif
 
 void ccSaveData::SetPartyTime(int id, int t)
 {
@@ -3281,18 +3244,15 @@ void ccSaveData::UpdatePartyTime(int id)
     }
 }
 
-#if 0
+static inline int GetSpcPresentEx(ccSaveDataEx* ex, int n)
+{
+    return ex->spcPresent[n];
+}
+
 int ccSaveData::GetSpcPresent(int id)
 {
-    if (id >= 18) {
-        return saveDataEx->spcPresent[id - 18];
-    }
-
-    return spcPresent[id - 1];
+    return (id >= 18) ? GetSpcPresentEx(saveDataEx, id - 18) : spcPresent[id - 1];
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", GetSpcPresent__10ccSaveDataFi);
-#endif
 
 void ccSaveData::SetSpcPresent(int id, int n)
 {
@@ -3317,19 +3277,10 @@ void ccSaveData::AddSpcPresent(int id, int n)
     }
 }
 
-#if 0
 ccSpcParam* ccSaveData::GetSpcParam(int n)
 {
-    if (n >= 18) {
-        return saveDataEx->GetSpcParam(n - 18);
-    }
-    else {
-        return &spcParam[n];
-    }
+    return (n >= 18) ? saveDataEx->GetSpcParam(n - 18) : &spcParam[n];
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", GetSpcParam__10ccSaveDataFi);
-#endif
 
 ccSaveDataEx::ccSaveDataEx()
 {
