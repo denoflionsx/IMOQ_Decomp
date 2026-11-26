@@ -941,9 +941,9 @@ inline void SetModelBlendType(ccModel* model, int type)
     }
 }
 
-inline int IsBlinkOn(int cnt, int blink)
+inline bool IsBlinkOn(unsigned short cnt, unsigned short blink)
 {
-    return cnt % blink < blink / 2;
+    return cnt % blink < (int)((unsigned int)blink >> 1);
 }
 
 void ccEnemyL::animColor()
@@ -1333,8 +1333,9 @@ void ccEnemyL::setExtendSkill()
 
 inline void* DupMem(void* src, int n, int es)
 {
+    void* p;
     int size = n * es;
-    void* p = ccMalloc(size);
+    p = ccMalloc(size);
 
     if (p) {
         memcpy(p, src, size);

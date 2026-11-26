@@ -1385,6 +1385,12 @@ void ccEnemyG::moveGold()
     }
 }
 
+// FAKEMATCH: preserve mul.s operand order in MWCC 3.0b38
+inline float MulF(float a, float b)
+{
+    return a * b;
+}
+
 #pragma opt_lifetimes on
 void ccEnemyG::actEscapeGold(float zoom)
 {
@@ -1475,9 +1481,7 @@ void ccEnemyG::actEscapeGold(float zoom)
         break;
 
     default:
-        lp = 2.0f;
-
-        lp = 10.0f * crisisRate * lp;
+        lp = MulF(10.0f * crisisRate, 2.0f);
         lp = lp * lp / 400.0f;
 
         crisisSpeed = maxSpd + zoom * (maxSpd * lp);
@@ -1492,9 +1496,7 @@ void ccEnemyG::actEscapeGold(float zoom)
         break;
 
     default:
-        lp = 2.0f;
-
-        lp = 10.0f * crisisRate * lp;
+        lp = MulF(10.0f * crisisRate, 2.0f);
         crisisAccel = lp * lp / 400.0f;
         break;
     }
