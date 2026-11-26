@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\audio.cpp"
 #include "source/namemsg.h"
 #include "msl_vector.h"
@@ -6,6 +7,7 @@
 #include "source/MediaTbl.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
+#include "source/message.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/stream.h"
@@ -21,6 +23,7 @@
 #include "source/audio.h"
 
 static void BgmRead(void* data);
+static void ccThStrLock(void* data);
 
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
@@ -135,8 +138,8 @@ int Audio_control::MainAudio_control()
         }
         Wavelist();
     case 3:
-        // FAKEMATCH
-        TempAccesmode = Accesmode;
+        // FAKEMATCH: prevent MWCC 3.0b38 from jump-threading case 3 past 0x4149b0
+        { int x = Accesmode ? 1 : 2; (void)x; }
         break;
     case 6:
 
@@ -390,6 +393,9 @@ void Audio_control::AddStrList()
     }
 }
 
+#line 453
+static const char* _KeepAudioStrings(int i) { return i == 0 ? STR_STR_MODE : (i == 1 ? STR_SND_MODE : "#G"); }
+#ifdef NON_MATCHING
 int Audio_control::SelectMode()
 {
     char colortitle[30] = "";
@@ -465,7 +471,16 @@ int Audio_control::SelectMode()
 
         TimeAlphaCurDraw(21, 100, 0);
 
-        if (saveData->clearFlag >= volumeNum) {
+        int cf = saveData->clearFlag;
+        if (volumeNum <= cf) {
+
+
+
+
+
+
+
+
             Infokanji[2].SetPos(165.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 3));
 
@@ -499,6 +514,11 @@ int Audio_control::SelectMode()
     return Mode;
 }
 
+#else
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SelectMode__13Audio_controlFv);
+#endif
+
+#line 616
 void Audio_control::Strlist()
 {
     switch (Accesmode) {
@@ -521,8 +541,14 @@ void Audio_control::StartStream()
 {
     if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         if (StrNumList[listNO] <= ClearFlg) {
+            if (!saveData->voice && StrNumList[listNO] < 3) {
+                ccTscb* tsm = ccStartThread(ccThStrLock, 2, 0x800);
+                tsm->mask |= 2;
+                dtMenu->openReqNum = 7;
+                return;
+            }
             PreviewCount = 0;
-            scFadeDef->EntryFlash3(30, 1, 1, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash3(30, 1, 1, 0x80000000);
             game->enableReset = 0;
         }
     }
@@ -537,6 +563,43 @@ void Audio_control::StartStream()
     if (PreviewCount == 30) {
         Accesmode = 5;
     }
+}
+
+#line 667
+static void ccThStrLock(void* data)
+{
+    ccTscb* tsm = (ccTscb*)data;
+    ccSeOn(16);
+    {
+        char* s1 = ccKanjiStrSeparate(STR_STR_LOCK, 12);
+        ccMsg->ChangeInfo(ccKanjiStrSeparate(STR_STR_LOCK, 11), s1, 0, 0, -1, -1);
+    }
+    tsm->Breath(5);
+    while (!ccMsg->Check(0)) {
+        tsm->Breath(1);
+    }
+    {
+        char* s2;
+        char* s1;
+        s1 = ccKanjiStrSeparate(STR_STR_LOCK, 15);
+        s2 = ccKanjiStrSeparate(STR_STR_LOCK, 14);
+        ccMsg->ChangeInfo(ccKanjiStrSeparate(STR_STR_LOCK, 13), s2, s1, 0, -1, -1);
+    }
+    tsm->Breath(5);
+    while (!ccMsg->Check(0)) {
+        tsm->Breath(1);
+    }
+    {
+        char* s1 = ccKanjiStrSeparate(STR_STR_LOCK, 17);
+        ccMsg->ChangeInfo(ccKanjiStrSeparate(STR_STR_LOCK, 16), s1, 0, 0, -1, -1);
+    }
+    tsm->Breath(5);
+    while (!ccMsg->Check(0)) {
+        tsm->Breath(1);
+    }
+    ccMsg->Close();
+    dtMenu->externFlag = 1;
+    ccDeleteThread(tsm);
 }
 
 void Audio_control::SimplePlayStream(int num)
@@ -694,30 +757,17 @@ void Audio_control::DrawBack()
 
 void Audio_control::SetLength(int MinMax, int Number)
 {
-    float h;
-    float T;
-    float Temp;
-    float x;
-    float y;
-    float moveY;
-    float Len;
-    h = (float)(Number << 4);
-    T = (float)(Numremit << 4) / h;
-
-    h = scrsize.hi;
-    Len = h * T;
-    if (Len > h) {
-        Len = h;
-    }
+    float T = (float)(Numremit << 4) / (float)(Number << 4);
+    float Len = scrsize.hi * T;
+    if (Len > scrsize.hi) { Len = scrsize.hi; }
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);
     scrmask->SetDrawSize(scrsize.wid, Len);
 
-    x = Tmpsize.wid - scrsize.wid - 3.0f;
-
-    moveY = (float)(Number - Numremit);
-    Temp = (scrsize.hi - Len) / moveY;
+    float x = Tmpsize.wid - scrsize.wid - 3.0f;
+    float Temp = (scrsize.hi - Len) / (float)(Number - Numremit);
+    float y;
     if (listNO == Number - 1) {
         y = scrsize.y + (scrsize.hi - Len);
     }
@@ -726,7 +776,6 @@ void Audio_control::SetLength(int MinMax, int Number)
     }
 
     scrmask->SetPos(x, y);
-
     scrmask->MakePacket(0, 1);
 }
 void Audio_control::WriteStrList(int listNO, int MinMax)
@@ -736,9 +785,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
 
     char colortitle[34] = "";
     char colorfrom[20] = "";
-    int csr;
-    StrData* strList;
-    StrData** theIterator;
+    int csr; StrData* strList; std::vector<StrData*>::iterator theIterator; counter = 0; // UNUSED: for DWARF
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 
@@ -748,9 +795,14 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
 
         if (BookLockFlg <= ClearFlg) {
             if (listNO == n + MinMax) {
-                strcat(colortitle, strList->name);
+
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
-                Strkanji[n].Disp(colortitle);
+                Strkanji[n].SetColor(20);
+                if (!saveData->voice && BookLockFlg < 3) {
+                    Strkanji[n].SetColor(12);
+                }
+                Strkanji[n].Disp(strList->name);
+                Strkanji[n].SetColor(7);
                 csr = n * 17 + 10;
                 TempStr = strList;
 
@@ -762,15 +814,21 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
             }
             else {
                 Strkanji[n].SetColor(7);
+                if (!saveData->voice && BookLockFlg < 3) {
+                    Strkanji[n].SetColor(0);
+                }
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(strList->name);
+                Strkanji[n].SetColor(7);
             }
         }
         else {
             if (listNO == n + MinMax) {
-                strcat(colortitle, strList->name);
+
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
-                Strkanji[n].Disp(colortitle);
+                Strkanji[n].SetColor(12);
+                Strkanji[n].Disp(strList->name);
+                Strkanji[n].SetColor(7);
                 csr = n * 17 + 10;
                 TempStr = strList;
 
@@ -803,8 +861,7 @@ void Audio_control::WriteList()
     int n = counter = 0;
     char colortitle[34] = "";
     char colorfrom[20] = "";
-    int csr;
-    WaveData** theIterator;
+    int csr; std::vector<WaveData*>::iterator theIterator;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 

@@ -186,7 +186,7 @@ public:
 
     T& operator[](unsigned int n)
     {
-        return data_[n];
+        return *(data() + n);
     }
 
     Allocator& alloc()

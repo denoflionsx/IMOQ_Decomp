@@ -26,7 +26,10 @@ static char* STR_STR_MODE = "Movie Mode";
 static char* STR_SND_MODE = "Sound Mode";
 static char* STR_NOFLG_DETA = "No Data Flag";
 static char* STR_STR_LOCK = "#YClear the game#W\0for #YVol.\0#W movies.\0Watch movies \0you've obtained.\0"
-                            "Change desktop \0music.\0???\0#YClear the game#W.\0Cannot be used in\0Parody Mode.\0";
+                            "Change desktop \0music.\0???\0#YClear the game#W.\0Cannot be used in\0Parody Mode.\0"
+                            "This movie cannot be viewed\0in Japanese.\0To view movies from a previous part\0"
+                            "in Japanese, please use the\0corresponding disc.\0Otherwise switch the voiceover\0"
+                            "to English.\0\0";
 static char* STR_MAIL = "You have \0 new mail.\0No new mail.\0 new mails.\0";
 static char* STR_WARNING = "\x89\xB9\x93\xC7\x82\xDD\x93\xFC\x97\xCD\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\0";
 // Unused in every unit; its text is unknown
