@@ -22150,7 +22150,6 @@ void ccMenuCtrl::GtListMenu()
 }
 
 // Marks gates already opened
-#ifdef NON_MATCHING
 void ccMenuCtrl::GtListMenuDisp()
 {
     ccMenuList* ml;
@@ -22183,52 +22182,52 @@ void ccMenuCtrl::GtListMenuDisp()
 
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
-        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
-    } else {
-        menuWindow->DispSquare(ml->x, ml->y, "WORD");
+        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, (char*)D_007216C8);
+    }
+    else {
+        menuWindow->DispSquare(ml->x, ml->y, (char*)D_007216C8);
     }
     for (i = 0; i < my; i++) {
         if (i >= ml->dy) {
             dy = i - ml->dy;
-            if (dy >= ml->y) {
+            if (dy < ml->y) {
+                y = dy * 20 + 112;
+                if (ml->select == i) {
+                    menuWindow->DispSelectCursol(39.0f, y, ml->x, ml->select, alpha, 3);
+                }
+                settingKanji[dy]->SetColor(7);
+                settingKanji[dy]->SetAlpha(alpha);
+
+                strcpy(str, " ");
+                strcat(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
+                info = worldman->GetEventAreaInfo(gateList[i]);
+                strcat(str, " ");
+                strcat(str, info->wordA);
+                strcat(str, " ");
+                strcat(str, info->wordB);
+                strcat(str, " ");
+                strcat(str, info->wordC);
+                strcat(str, "                ");
+
+                settingKanji[dy]->SetAlpha(alpha);
+                settingKanji[dy]->SetPos(67.0f, y);
+                settingKanji[dy]->Disp(str);
+                settingKanjiSend[dy] = 0;
+
+                if (GateMark(saveData, game->GetServer(), gateList[i])) {
+                    menuWindow->SetType(1);
+                    menuWindow->SetColor(7);
+                    menuWindow->SetAlpha(alpha);
+                    menuWindow->SetPos(53.0f, y);
+                    menuWindow->MakePacket(28, 1);
+                }
+            }
+            else {
                 break;
-            }
-            y = dy * 20 + 112;
-            if (ml->select == i) {
-                menuWindow->DispSelectCursol(39.0f, y, ml->x, ml->select, alpha, 3);
-            }
-            settingKanji[dy]->SetColor(7);
-            settingKanji[dy]->SetAlpha(alpha);
-
-            strcpy(str, " ");
-            strcat(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
-            info = worldman->GetEventAreaInfo(gateList[i]);
-            strcat(str, " ");
-            strcat(str, info->wordA);
-            strcat(str, " ");
-            strcat(str, info->wordB);
-            strcat(str, " ");
-            strcat(str, info->wordC);
-            strcat(str, "                ");
-
-            settingKanji[dy]->SetAlpha(alpha);
-            settingKanji[dy]->SetPos(67.0f, y);
-            settingKanji[dy]->Disp(str);
-            settingKanjiSend[dy] = 0;
-
-            if (GateMark(saveData, game->GetServer(), gateList[i])) {
-                menuWindow->SetType(1);
-                menuWindow->SetColor(7);
-                menuWindow->SetAlpha(alpha);
-                menuWindow->SetPos(53.0f, y);
-                menuWindow->MakePacket(28, 1);
             }
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenuDisp__10ccMenuCtrlFv);
-#endif
 #line 22442
 
 // Record = w0 * 1000000 + w1 * 1000 + w2
