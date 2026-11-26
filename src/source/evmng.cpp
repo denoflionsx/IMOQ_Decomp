@@ -635,7 +635,7 @@ static inline void SetBossEntry(ccEvent* event, int id)
     event->bossEntry = id;
 }
 
-static inline void AddRegistNpcNum(ccEvent* event, int num)
+static inline void AddRegistNpcNum(int num, ccEvent* event)
 {
     event->registNpcNum += num;
 }
@@ -1151,6 +1151,7 @@ int ccEvent::CheckCurrentOpen(int grp)
     return ret;
 }
 
+#ifdef NON_MATCHING
 int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 {
     int ret;
@@ -1524,7 +1525,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvBbs) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (BbsFlag(eos->thread, eos->msg) == 3) {
+                if (saveData->bbsList[eos->thread][eos->msg] == 3) {
                     onum1++;
                 }
             }
@@ -1705,14 +1706,14 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     break;
                 }
 
-                if (eos->GetType() != 2 && eos->GetType() != 7) {
+                if (eos->type != 2 && eos->type != 7) {
                     int en = 0;
 
                     if (num) {
                         for (i = 0; i < num; i++) {
                             ccCharBaseParam* bp = lobj->GetBaseParam();
 
-                            if ((bp->type & (1 << eos->GetType())) && bp->id == eos->code) {
+                            if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
                                 en++;
                                 break;
                             }
@@ -1736,7 +1737,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 onum0++;
                 ccEntryObj* lobj = 0;
                 int num = 0;
-                switch (eos->GetType()) {
+                switch (eos->type) {
                 case 6:
                 case 5:
                     lobj = g_entCtrl->enHead;
@@ -1757,14 +1758,14 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     break;
                 }
 
-                if (eos->GetType() != 7) {
+                if (eos->type != 7) {
                     int en = 0;
 
                     if (num) {
                         for (i = 0; i < num; i++) {
                             ccCharBaseParam* bp = lobj->GetBaseParam();
 
-                            if ((bp->type & (1 << eos->GetType())) && bp->id == eos->code) {
+                            if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
                                 en++;
                                 break;
                             }
@@ -2037,7 +2038,11 @@ static double DroppedDouble(double a, double b)
 {
     return a + b;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CheckOpen__7ccEventFRPsiii);
+#endif
 
+#ifdef NON_MATCHING
 int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 {
     int i;
@@ -6025,7 +6030,18 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
     status = 0;
     return 0;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/evmng", Execute__7ccEventFRPsiii);
+INCLUDE_ASM("asm/main/nonmatchings/source/evmng", func_001BDD90);
+INCLUDE_ASM("asm/main/nonmatchings/source/evmng", func_001BDDB0);
+INCLUDE_ASM("asm/main/nonmatchings/source/evmng", func_001BDDC0);
+INCLUDE_ASM("asm/main/nonmatchings/source/evmng", func_001BDDD0);
+INCLUDE_ASM("asm/main/nonmatchings/source/evmng", func_001BDDF0);
+INCLUDE_ASM("asm/main/nonmatchings/source/evmng", func_001BDE30);
+#endif
 
+#line 6979
+#ifdef NON_MATCHING
 void ccEvent::MenuBan()
 {
     int i;
@@ -6046,7 +6062,10 @@ void ccEvent::MenuBan()
     for (i = 0; i < 3; i++) {
         ccSpcChar* ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
         if (ch) {
-            spcMode[i] = ch->ai->manualSW;
+
+
+            int mode = ch->ai->manualSW;
+            spcMode[i] = mode;
 
             ch->ManualModeAI(1);
             ch->ai->SetRemoteCmd(0);
@@ -6066,6 +6085,10 @@ void ccEvent::MenuBan()
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/evmng", MenuBan__7ccEventFv);
+#endif
+#line 6427
 
 void ccEvent::MenuClr()
 {
@@ -6123,11 +6146,8 @@ void ccEvent::MenuClr()
 }
 
 void ccEvent::DispInfo(char* str0, char* str1, char* str2)
-{
-    int i;
-    ccLayer* msgLayer;
-    i = eventMng->enablePhase;
-    if (i >= 4) {
+{ int i; ccLayer* msgLayer;
+    if (eventMng->enablePhase >= 4) {
         i = game->GetStatus();
         if (i == 2 || i == 3) {
             // The desktop menu may be gone
@@ -7340,9 +7360,12 @@ void ccStartEvent(int vol, int sf)
 
 void ccStartEventConvert()
 {
-    int grp = 0;
+    int grp;
 
     switch (volumeNum) {
+    default:
+        grp = 0;
+        break;
     case 2:
         grp = 100;
         break;
@@ -7485,19 +7508,19 @@ void ccThEvent(ccTscb* tscb)
             }
             eventSub(grp);
         }
-        if (volumeNum == 2) {
-            for (grp = 100; grp < 150; grp++) {
-                if (eventMng->enablePhase < 0) {
-                    break;
-                }
-                eventSub(grp);
-            }
-        }
         for (grp = 150; grp < 200; grp++) {
             if (eventMng->enablePhase < 0) {
                 break;
             }
             eventSub(grp);
+        }
+        if (volumeNum == 3) {
+            for (grp = 200; grp < 250; grp++) {
+                if (eventMng->enablePhase < 0) {
+                    break;
+                }
+                eventSub(grp);
+            }
         }
         for (grp = 250; grp < 300; grp++) {
             if (eventMng->enablePhase < 0) {
@@ -7583,10 +7606,7 @@ static void eventSub(int grp)
 
     ev = 0;
     for (; ev < 62; ev++) {
-        // -1 terminates; the empty arm is intentional
-        if (*eot != -1) {
-        }
-        else {
+        if (*eot == -1) {
             break;
         }
 
@@ -7628,10 +7648,7 @@ void ccEventFlagSet(int grp)
     eventMng->CheckOpen(eot, grp, -1, 0);
     ev = 0;
     for (; ev < 62; ev++) {
-        // -1 terminates; the empty arm is intentional
-        if (*eot != -1) {
-        }
-        else {
+        if (*eot == -1) {
             break;
         }
 
@@ -7944,6 +7961,8 @@ static void ccEntryRandomNpc()
     }
 }
 
+#line 9275
+#ifdef NON_MATCHING
 void ccRegisterEventMng(int flag)
 {
     ccInitRegisterAll();
@@ -8036,15 +8055,19 @@ void ccRegisterEventMng(int flag)
         }
     }
 
-    AddRegistNpcNum(eventMng, ccSpcManager.registryNum);
+    AddRegistNpcNum(ccSpcManager.registryNum, eventMng);
 
     ccRegisterRandomNpc(eventMng->registNpcNum);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccRegisterEventMng__Fi);
+#endif
+#line 9364
 
 static void ccRegisterDifficultyEnemy()
 {
-    int ltp;
     int lsv;
+    int ltp;
     int lrk;
 
     switch (game->area) {
@@ -8314,8 +8337,9 @@ static void ccRegisterRandomNpc(int entNum)
                         else {
                             id += 30;
                         }
-                        SetRegistNpc(eventMng, i, id);
-                        ccRegisterNpc(id);
+                        if (!ccRegisterNpc(id)) {
+                            SetRegistNpc(eventMng, i, id);
+                        }
                         break;
                     }
                     id++;
