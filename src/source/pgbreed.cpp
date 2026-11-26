@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\pgbreed.cpp"
 #include "math.h"
 #include "stdlib.h"
@@ -204,180 +205,8 @@ void ccAddRequestFileListInu()
 }
 
 // NPC data for this town's pigs
-void ccRegisterInu()
-{
-    GROWTH_PARAM* gp;
-    int i;
-
-    gp = GrowthOf(game->GetTown());
-
-    switch (game->town) {
-    case 0:
-        break;
-    case 1:
-
-        ccRegisterNpc(0x8D);
-        ccRegisterNpc(0x8E);
-        ccRegisterNpc(0x8F);
-        ccRegisterNpc(0x90);
-
-        for (i = 0; i < 3; i++) {
-            if (gp->type[i]) {
-                switch (i) {
-                case 0:
-                    ccRegisterNpc(0x91);
-                    break;
-                case 1:
-                    ccRegisterNpc(0x92);
-                    break;
-                case 2:
-                    ccRegisterNpc(0x93);
-                    break;
-                }
-            }
-        }
-        if (gp->level == 4) {
-            ccRegisterNpc(0x9A);
-        }
-
-        switch (gp->level) {
-        case 0:
-            ccRegisterNpc(0x9A);
-            break;
-        case 1:
-            ccRegisterNpc(0x9B);
-            break;
-        case 2:
-            ccRegisterNpc(0x9C);
-            break;
-        case 3:
-            ccRegisterNpc(0x9D);
-            break;
-        }
-
-        ccRegisterNpc(0xA);
-        break;
-    case 2:
-
-        for (i = 0; i < 3; i++) {
-            if (gp->type[i]) {
-                switch (i) {
-                case 0:
-                    ccRegisterNpc(0x91);
-                    break;
-                case 1:
-                    ccRegisterNpc(0x94);
-                    break;
-                case 2:
-                    ccRegisterNpc(0x95);
-                    break;
-                }
-            }
-        }
-        if (gp->level == 4) {
-            ccRegisterNpc(0x9A);
-        }
-
-        switch (gp->level) {
-        case 0:
-            ccRegisterNpc(0x9A);
-            break;
-        case 1:
-            ccRegisterNpc(0x9B);
-            break;
-        case 2:
-            ccRegisterNpc(0x9C);
-            break;
-        case 3:
-            ccRegisterNpc(0x9D);
-            break;
-        }
-
-        ccRegisterNpc(0x10);
-        break;
-    case 3:
-
-        for (i = 0; i < 3; i++) {
-            if (gp->type[i]) {
-                switch (i) {
-                case 0:
-                    ccRegisterNpc(0x91);
-                    break;
-                case 1:
-                    ccRegisterNpc(0x96);
-                    break;
-                case 2:
-                    ccRegisterNpc(0x97);
-                    break;
-                }
-            }
-        }
-        if (gp->level == 4) {
-            ccRegisterNpc(0x9A);
-        }
-
-        switch (gp->level) {
-        case 0:
-            ccRegisterNpc(0x9A);
-            break;
-        case 1:
-            ccRegisterNpc(0x9B);
-            break;
-        case 2:
-            ccRegisterNpc(0x9C);
-            break;
-        case 3:
-            ccRegisterNpc(0x9D);
-            break;
-        }
-
-        ccRegisterNpc(0x16);
-        break;
-    case 4:
-
-        for (i = 0; i < 3; i++) {
-            if (gp->type[i]) {
-                switch (i) {
-                case 0:
-                    ccRegisterNpc(0x91);
-                    break;
-                case 1:
-                    ccRegisterNpc(0x98);
-                    break;
-                case 2:
-                    ccRegisterNpc(0x99);
-                    break;
-                }
-            }
-        }
-        if (gp->level == 4) {
-            ccRegisterNpc(0x9A);
-        }
-
-        switch (gp->level) {
-        case 0:
-            ccRegisterNpc(0x9A);
-            break;
-        case 1:
-            ccRegisterNpc(0x9B);
-            break;
-        case 2:
-            ccRegisterNpc(0x9C);
-            break;
-        case 3:
-            ccRegisterNpc(0x9D);
-            break;
-        }
-
-        ccRegisterNpc(0x1C);
-        break;
-    }
-
-    ccInitGusoRace();
-    if (gp->type[0] && gp->type[1] && gp->type[2] && game->town) {
-        ccRegisterGimmick(0x2D);
-    }
-}
+#line 380
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccRegisterInu__Fv);
 
 ccChar* ccEntryChibiGuso(ccEntry* ent)
 {
@@ -388,153 +217,10 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
 }
 
 // Adults (0x91-0x99) start idle; chicks wander between markers
-ccPGuso::ccPGuso(ccEntry* ent)
-{
-    ccEntryParam* lep;
-    ccDummyPosChunk* dmy;
-    ccDummyPosRotChunk* start;
+#line 534
+extern "C" const char D_006E3570[] = "CMP_trall";
 
-    lep = ent->ep;
-    ccEntryParamCopy(&entParam, lep);
-
-    sceVu0CopyVector(pos, lep->pos);
-    sceVu0CopyVector(dirc, lep->dirc);
-
-    inuID = lep->id;
-
-    if (inuID > 0x99) {
-        affectFunc = dogAction;
-    }
-    else {
-        affectFunc = dogAction2;
-    }
-
-    SetBaseParam(ccGetNpcParam(inuID));
-
-    sceVu0CopyVector(bodyHit.pos, pos);
-    bodyHit.radius = 65.0f;
-    bodyHit.height = 60.0f;
-    bodyHit.type = 0x10;
-
-    bodyHit.HitEnable();
-
-    gSaveParam = GrowthOf(game->town);
-    grow = *gSaveParam;
-
-    if (inuID > 0x99) {
-        anmTbl = pgAnmPtr[grow.level];
-    }
-    else {
-        anmTbl = pgAnmPtrAdult[(unsigned int)(inuID - 0x91)];
-    }
-
-    ccsc = ent->ccsc;
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
-
-    ccscB = ccStream::GetCCSAdrs("cdogbodb");
-    clumpB = new ccClump((ccClumpChunk*)ccscB->GetChunkAdrsF("CMP_trall", 0));
-
-    anmNum = 0;
-
-    anm = new ccAnm;
-    anmB = new ccAnm;
-
-    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[anmNum], 0), 0);
-    NoteFunc(anm) = inuCheckNote;
-    anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(pgAnmTblB[anmNum], 0), 0);
-    NoteFunc(anmB) = inuCheckNote;
-
-    actChange = -1;
-    actProcess = 0;
-    bodyHitFlag = 0;
-    bodyHitCnt = 0;
-    actCnt = 0;
-
-    if (inuID > 0x99) {
-        markPos = markPosTbl[(game->town - 1) * 2];
-        markPosRes = markPos;
-        markPos++;
-
-        dmy = GetMarker(*markPos);
-        sceVu0CopyVector(nextPos, dmy->pos);
-        dirc[2] = ccGetDirc(pos, nextPos);
-        actNum = actNumOld = 3;
-        switch (grow.level) {
-        case 0:
-            pgScale = 1.0f;
-            break;
-        case 1:
-            pgScale = 1.5f;
-            break;
-        case 2:
-            pgScale = 1.0f;
-            break;
-        case 3:
-            pgScale = 1.2f;
-            break;
-        }
-    }
-    else {
-        // Town gusos start at a marker of the adult course
-        markPos = markPosTbl[(game->town - 1) * 2 + 1];
-        if (inuID > 0x91) {
-            if ((inuID - 0x92) % 2 == 0) {
-                markPos += 1;
-            }
-            else {
-                markPos += 2;
-            }
-        }
-
-        start = (ccDummyPosRotChunk*)GetMarker(*markPos);
-        sceVu0CopyVector(pos, start->pos);
-        sceVu0CopyVector(dirc, start->rot);
-        actNum = actNumOld = 9;
-        pgScale = 1.0f;
-    }
-    camFlag = 0;
-    delFlag = 0;
-
-    scale[0] = pgScale;
-    scale[1] = pgScale;
-    scale[2] = pgScale;
-    scale[3] = 1.0f;
-
-    growthNum = 0;
-    msgNum = 0;
-    adultType = -1;
-    dmylevel = grow.level;
-    evoflag = 0;
-    exist = 0;
-    chatcnt = 0;
-    chatFlag = 0;
-    foodMode = 0;
-    spdeg = 0;
-    switch (game->town) {
-    case 1:
-        discNum = 0;
-        break;
-    case 2:
-        discNum = 1;
-        break;
-    case 3:
-        discNum = 2;
-        break;
-    case 4:
-        discNum = 3;
-        break;
-    }
-
-    selFood = 0;
-    testScale = 1.0f;
-    pgPtr = this;
-    gpSub[0] = adultGusoParam[0].smell - grow.smell;
-    gpSub[1] = adultGusoParam[0].crooked - grow.crooked;
-    gpSub[2] = adultGusoParam[0].cruel - grow.cruel;
-    gpSub[3] = adultGusoParam[0].iq - grow.iq;
-    gpSub[4] = adultGusoParam[0].pure - grow.pure;
-    destFunc = ccDestPGuso;
-}
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", __ct__7ccPGusoFP7ccEntry);
 
 static void ccDestPGuso(ccEntryObj* obj)
 {
@@ -768,8 +454,8 @@ void ccPGuso::adultMain()
     ccDummyPosRotChunk* dmy;
     float ds;
     float deg;
-    float d0;
     float d1;
+    float d0;
     unsigned short deg0;
     unsigned short deg1;
     sceVu0FVECTOR tp;
@@ -972,11 +658,11 @@ static inline void JudgeGrowthTrait(short difference, short& result)
 
 void ccPGuso::JudgeGrowth(GROWTH_PARAM* gp, short (&judge)[6])
 {
-    short pure;
-    short iq;
-    short cruel;
-    short crooked;
     short smell;
+    short crooked;
+    short cruel;
+    short iq;
+    short pure;
 
     smell = gp->smell - grow.smell;
     crooked = gp->crooked - grow.crooked;
@@ -1561,266 +1247,9 @@ void ccPGuso::evoActPon2()
 }
 
 // Adult reveal; then stays, or runs off and vanishes
-void ccPGuso::evoActAdult()
-{
-    ccAnm* anmNow;
-    int pgItemMsg[9] = { 14, 11, 13, 11, 12, 13, 11, 11, 16 };
-    float deg;
-    unsigned short deg0;
-    unsigned short deg1;
-    unsigned short deg2;
+extern "C" int D_0061A990[9] = { 14, 11, 13, 11, 12, 13, 11, 11, 16 };
 
-    switch (evonum) {
-    case 0:
-        if (grow.level < 2) {
-            changeAnmPG(0, 0);
-            evonum++;
-        }
-        else {
-            changeAnmPG(0, 2);
-            evonum++;
-        }
-
-        evocnt = 0;
-        break;
-    case 1:
-        if (evocnt == 30) {
-            growthNum = 2;
-        }
-
-        if (evocnt > 120) {
-            if (grow.level < 2) {
-                changeAnmPG(4, 0);
-                evonum++;
-            }
-            else {
-                changeAnmPG(4, 2);
-                evonum++;
-            }
-
-            switch (localID) {
-            case 0:
-                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x17);
-                break;
-            case 1:
-                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x14);
-                break;
-            case 2:
-                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x17);
-                break;
-            case 3:
-                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x15);
-                break;
-            case 4:
-                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x19);
-                break;
-            case 5:
-                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x17);
-                break;
-            case 6:
-                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x15);
-                break;
-            case 7:
-                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x15);
-                break;
-            case 8:
-                ccVoiceRequest(ccCheckVoiceGrp(0x99), 0x1A);
-                break;
-            }
-        }
-
-        if (evocnt == 20) {
-            effGrowPG(this);
-        }
-
-        evocnt++;
-        break;
-    case 2:
-        if (grow.level < 2) {
-            anmNow = anm;
-        }
-        else {
-            anmNow = anmB;
-        }
-
-        if (anmNow->frameNow >= 60) {
-            grow.level = dmylevel = 4;
-            changeAnmPG(0, dmylevel);
-            pgScale = 1.0f;
-            scale[0] = pgScale;
-            scale[1] = pgScale;
-            scale[2] = pgScale;
-            evonum++;
-            if (exist) {
-                msgNum = 5;
-            }
-            else if (saveData->GetItemNum(0, 15, 0x31) > 0) {
-                msgNum = pgItemMsg[localID];
-            }
-            else {
-                msgNum = 1;
-            }
-
-            ccEvVoiceStop();
-            growthNum = 3;
-            evocnt = 0;
-            *gSaveParam = grow;
-        }
-        else {
-            if (anmNow->frameNow < 30) {
-                scale[1] += 0.01f;
-                scale[2] += 0.04f;
-            }
-            else {
-                scale[1] += 0.01f;
-                scale[2] -= 0.02f;
-            }
-
-            if (anmNow->frameNow == 50) {
-                effEvolvePG(this);
-            }
-        }
-        break;
-    case 3:
-        if (evocnt++ > 15) {
-            evonum++;
-        }
-        break;
-    case 4:
-        if (growthNum == 4) {
-            msgNum = 0;
-            if (exist) {
-                evonum++;
-                switch (game->town) {
-                case 0:
-                case 1:
-                case 2:
-                case 4:
-                    nextPos[0] = -1036.42f;
-                    nextPos[1] = -8516.26f;
-                    nextPos[2] = 1198.51f;
-                    break;
-                case 3:
-                    nextPos[0] = 3389.29f;
-                    nextPos[1] = -8353.67f;
-                    nextPos[2] = 1198.51f;
-                    break;
-                }
-
-                evocnt = 0;
-                changeAnmPG(3, grow.level);
-            }
-            else {
-                actNum = 3;
-                affectFunc = dogActionAdult;
-            }
-        }
-        break;
-    case 5:
-        deg = ccGetDirc(pos, nextPos);
-        deg0 = RAD2DEG(dirc[2]);
-        deg1 = RAD2DEG(deg);
-        deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
-        dirc[2] = DEG2RAD(deg0);
-        evocnt++;
-        if (evocnt == 60) {
-            changeAnmPG(1, grow.level);
-            switch (localID) {
-            case 0:
-                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x14);
-                break;
-            case 1:
-                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x11);
-                break;
-            case 2:
-                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x13);
-                break;
-            case 3:
-                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x11);
-                break;
-            case 4:
-                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x12);
-                break;
-            case 5:
-                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x13);
-                break;
-            case 6:
-                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x11);
-                break;
-            case 7:
-                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x11);
-                break;
-            case 8:
-                ccVoiceRequest(ccCheckVoiceGrp(0x99), 0x16);
-                break;
-            }
-        }
-
-        if (evocnt > 150) {
-            evonum++;
-            changeAnmPG(2, grow.level);
-            evocnt = 0;
-            spdeg = 0;
-        }
-        break;
-    case 6:
-        runAway();
-        ccSetDist(&camView[0], pos[0], 0.1f);
-        ccSetDist(&camView[1], pos[1], 0.1f);
-        ccSetDist(&camView[2], pos[2], 0.1f);
-        cameraSetView(camView, camID);
-        if (evocnt > 80) {
-            scale[1] -= 0.1f;
-            if (scale[1] < 0.0f) {
-                scale[1] = 0.0f;
-                if (evocnt % 4 == 0) {
-                    pgDead();
-                }
-            }
-        }
-
-        if (evocnt == 50) {
-            switch (localID) {
-            case 0:
-                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x1A);
-                break;
-            case 1:
-                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x17);
-                break;
-            case 2:
-                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x19);
-                break;
-            case 3:
-                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x17);
-                break;
-            case 4:
-                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x1B);
-                break;
-            case 5:
-                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x19);
-                break;
-            case 6:
-                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x17);
-                break;
-            case 7:
-                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x17);
-                break;
-            case 8:
-                ccVoiceRequest(ccCheckVoiceGrp(0x99), 0x1C);
-                break;
-            }
-        }
-
-        if (evocnt++ > 120) {
-            evonum++;
-            growthNum = 5;
-            evocnt = 0;
-        }
-        break;
-    case 10:
-        break;
-    }
-}
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActAdult__7ccPGusoFv);
 
 void ccPGuso::runAway()
 {
@@ -1867,52 +1296,11 @@ void ccPGuso::pgDead()
 }
 
 // Loads the adult body; records it in the save
-void ccPGuso::adultSetup()
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", adultSetup__7ccPGusoFv);
+
+static int DroppedPlayer()
 {
-    char* ccsname;
-
-    switch (adultType) {
-    case 0:
-        localID = 0;
-        SetBaseParam(ccGetNpcParam(0x91));
-        grow.type[0] = 1;
-
-        if (gSaveParam->type[0] == 1) {
-            exist = 1;
-        }
-        break;
-    case 1:
-        localID = game->town * 2 - 1;
-        SetBaseParam(ccGetNpcParam(localID + 0x91));
-        grow.type[1] = 1;
-
-        if (gSaveParam->type[1] == 1) {
-            exist = 1;
-        }
-        break;
-    case 2:
-        localID = game->town * 2;
-        SetBaseParam(ccGetNpcParam(localID + 0x91));
-        grow.type[2] = 1;
-
-        if (gSaveParam->type[2] == 1) {
-            exist = 1;
-        }
-        break;
-    }
-    ccsname = ccsTblPG[localID];
-    ccscC = ccStream::GetCCSAdrs(ccsname);
-    clumpC = new ccClump((ccClumpChunk*)ccscC->GetChunkAdrsF("CMP_trall", 0));
-    anmC = new ccAnm;
-    anmTbl = pgAnmPtrAdult[localID];
-    anmC->SetAnm((ccAnmChunk*)ccscC->GetChunkAdrsF(anmTbl[0], 0), 0);
-    NoteFunc(anmC) = inuCheckNote;
-
-    delFlag = 1;
-
-    *gSaveParam = grow;
-
-    AddInuCount(localID);
+    return plw.pw != 0;
 }
 
 // Level 0-1 chick, 2-3 young pig, 4 adult
@@ -1966,14 +1354,16 @@ static void setDog(int id)
     gp = saveData->GetGrowth(townNum);
 
     if (id > 0x99) {
-        markPos = markPosTbl[(townNum - 1) * 2];
+        int idx = townNum - 1;
+        markPos = markPosTbl[idx * 2];
         dmy = (ccDummyPosRotChunk*)GetMarker(markPos[0]);
         sceVu0CopyVector(ep.pos, dmy->pos);
 
         sceVu0CopyVector(ep.dirc, deg);
     }
     else {
-        markPos = markPosTbl[(townNum - 1) * 2 + 1];
+        int idx = townNum - 1;
+        markPos = markPosTbl[idx * 2 + 1];
         if (id > 0x91) {
             inuID = id - 0x92;
             if (inuID % 2 == 0) {
@@ -1992,97 +1382,9 @@ static void setDog(int id)
 }
 
 // Young pigs, plus the adult unless it went missing
-void ccSetChibiGuso()
-{
-    GROWTH_PARAM* gp;
-    int i;
+#line 2050
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccSetChibiGuso__Fv);
 
-    if (game->area) {
-        return;
-    }
-
-    gp = GrowthOf(game->GetTown());
-
-    if (game->town <= 0) {
-        return;
-    }
-
-    for (i = 0; i < 3; i++) {
-        if (gp->type[i]) {
-            switch (i) {
-            case 0:
-                setDog(0x91);
-                break;
-            case 1:
-                switch (game->town) {
-                case 1:
-                    setDog(0x92);
-                    break;
-                case 2:
-                    setDog(0x94);
-                    break;
-                case 3:
-                    setDog(0x96);
-                    break;
-                case 4:
-                    setDog(0x98);
-                    break;
-                }
-                break;
-            case 2:
-                switch (game->town) {
-                case 1:
-                    setDog(0x93);
-                    break;
-                case 2:
-                    setDog(0x95);
-                    break;
-                case 3:
-                    setDog(0x97);
-                    break;
-                case 4:
-                    setDog(0x99);
-                    break;
-                }
-                break;
-            }
-        }
-    }
-
-    if (gp->level == 4) {
-        if (gp->type[0] && gp->type[1] && gp->type[2]) {
-            for (i = 0; i < 3; i++) {
-                ccSetRaceFlag(i);
-            }
-
-            return;
-        }
-        gp->level = 0;
-        gp->size = 0;
-        gp->smell = 0;
-        gp->crooked = 0;
-        gp->cruel = 0;
-        gp->iq = 0;
-        gp->pure = 0;
-    }
-
-    switch (gp->level) {
-    case 0:
-        setDog(0x9A);
-        break;
-    case 1:
-        setDog(0x9B);
-        break;
-    case 2:
-        setDog(0x9C);
-        break;
-    case 3:
-        setDog(0x9D);
-        break;
-    }
-}
-
-// Chick commands; ignored during action 8 (evolving)
 static inline void SetDiscPos(ccPGuso* inu)
 {
     float deg;
