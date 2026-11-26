@@ -534,7 +534,6 @@ static int DroppedCount()
 }
 
 #line 531
-#if 0
 void MoveTexture(MOVETEX* tex, ccStream* ccs)
 {
     ccMaterial* mat;
@@ -549,14 +548,12 @@ void MoveTexture(MOVETEX* tex, ccStream* ccs)
         tex->v = 0.0f;
     }
 
-    mat = (ccMaterial*)ccs->GetSubstAdrsF(tex->matname, 0);
+    char* name = tex->matname;
+    mat = (ccMaterial*)ccs->GetSubstAdrsF(name, 0);
 
     mat->u = Ftoi12(tex->u) - mat->chunk->cropU;
     mat->v = Ftoi12(tex->v) - mat->chunk->cropV;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/world_man", MoveTexture__FP7MOVETEXP8ccStream);
-#endif
 
 WORLD_MAN::WORLD_MAN()
 {
@@ -1476,13 +1473,13 @@ static inline int CheckWeather(int fieldType, int weather)
     case 5:
     case 6:
         if (weather == 8) {
-            weather = 4;
+            return 4;
         }
         else if (weather == 9) {
-            weather = 5;
+            return 5;
         }
         else if (weather > 3) {
-            weather = 0;
+            return 0;
         }
         break;
     }
@@ -1491,7 +1488,7 @@ static inline int CheckWeather(int fieldType, int weather)
 }
 
 // Keywords seed the rolls; keyword parameters, then event areas override
-#if 0
+
 void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
 {
     int i;
@@ -1597,9 +1594,7 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     dungeonLevelNum = dungeonData[wordparam->dungeonSize].levelMax;
     dungeonRoomNum = dungeonData[wordparam->dungeonSize].roomMax;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/world_man", SimGenerateCode__9WORLD_MANFiii);
-#endif
+
 
 void WORLD_MAN::SetGenerateCode(int w0, int w1, int w2)
 {

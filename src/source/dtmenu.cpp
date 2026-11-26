@@ -454,9 +454,10 @@ void ccDtMenu::SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx
 }
 
 // Switches pages once the old one has closed
-static inline void ChangeMenu(ccDtMenu* m)
+static inline void ChangeMenu()
 {
-    if (m->CheckMenuType() == 12) {
+    if (dtMenu->CheckMenuType() == 12) {
+        ccDtMenu* m = dtMenu;
         if (m->menuStatus == 0) {
             m->menu = m->menuNext;
             if (m->menu != -1) {
@@ -468,7 +469,6 @@ static inline void ChangeMenu(ccDtMenu* m)
     }
 }
 
-#if 0
 void ccThDtMenu(void* data)
 {
     ccTscb* tscb = (ccTscb*)data;
@@ -484,7 +484,7 @@ void ccThDtMenu(void* data)
             dtMenu->OpenMenu(dtMenu->GetOpenReqNum());
         }
 
-        ChangeMenu(dtMenu);
+        ChangeMenu();
         switch (dtMenu->CheckMenuType()) {
         case -1:
             if (game->enableReset && game->GetStatus() != 1 && (ccSys->pad[0].push & SCE_PADstart) && !dtMenu->forbid && eventMng->CheckOperate(11, 0)
@@ -537,9 +537,6 @@ void ccThDtMenu(void* data)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ccThDtMenu__FPv);
-#endif
 
 void ccDtMenu::SystemMenu()
 {
