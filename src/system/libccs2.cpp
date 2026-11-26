@@ -1,4 +1,13 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs2.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 1198 after 242
+#pragma name_counter 1294 after 335
+#pragma name_counter 2303 after 1311
+#pragma name_counter 3484 after 2301
+#line 2
+
+#include "include_asm.h"
 #include "cchalt.h"
 #include "math.h"
 #include "system/anmctrl.h"
@@ -53,7 +62,7 @@ public:
 
 inline ulong FogPrim(ulong prim, ulong sw)
 {
-    return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
+    return (prim & ~0x20ULL) | (sw << 5);
 }
 
 // VU1 skinned-model entry points, from ccInitDL.dsm
@@ -468,10 +477,7 @@ void ccStream::Decode_Bbox()
 }
 
 // In words, for n vertices
-static inline int ccMmatPacketSize(int n)
-{
-    return n == 0 ? 0 : n + 6 + (n + 1 + (n * 3 + 12));
-}
+#define ccMmatPacketSize(n) ((n) == 0 ? 0 : (n) + 6 + ((n) + 1 + ((n) * 3 + 12)))
 
 // A word command follows the packed halfword vertex weights.
 static inline unsigned int* ccMmatAlignWords(unsigned short* data)
@@ -547,7 +553,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
                         readBuff->ReadStruct(&s->ofs[s->tonum], sizeof(ccBoneData));
                         s->offsetNum--;
                         ofsNum++;
-                    } while (!s->ofs[s->tonum++].flag);
+                    } while (s->ofs[s->tonum++].flag == 0);
                 }
                 else {
                     for (i = 0; i < ofsNum; i++) {
@@ -980,17 +986,17 @@ void ccStream::Decode_Mmat01(ccModelChunk*, ccMmatChunk* mmat, unsigned short ty
 
 void ccStream::Decode_Model()
 {
+    ccChunkIndex* index;
     float vertexScale;
     unsigned short mtype;
-    unsigned short flag;
     unsigned short mmatNum;
+    unsigned short flag;
     short zoffs;
     ccModelChunk* chunk;
     ccMmatChunk* mmat;
     ccVertexMinMum vmm;
     ccChunkIndex* mmatIndex;
     int c;
-    ccChunkIndex* index;
 
     index = GetChunkIndex(readBuff->ReadU32());
     vertexScale = readBuff->ReadFloat();
@@ -1851,6 +1857,7 @@ void ccStream::Decode_Clut()
     int f;
     unsigned int d;
     unsigned int alpha;
+    int j;
     ccChunkIndex* index;
     ccClutChunk* chunk;
 
@@ -2050,11 +2057,8 @@ void ccStream::Decode_Texture()
     }
 
     chunk->SetBuffAdrs(s->desc.pos);
-    j = 0;
     if (!(s->desc.flag & 1)) {
-        for (; j <= chunk->mipmap; j++) {
-            chunk->bltData[j].LoadData();
-        }
+        for (int j = 0; j <= chunk->mipmap; j++) { chunk->bltData[j].LoadData(); }
 
         chunk->DelBltData();
     }
@@ -2065,46 +2069,8 @@ void ccStream::Decode_Texture()
     }
 }
 
-void ccStream::Decode_Pcm()
-{
-    class S {
-    public:
-        CCSTRM_PCM setPcm;
-    } s;
-    int i;
-    int j;
-    unsigned int* adrs;
-    ccPcmSound* pcm;
-
-    readBuff->ReadStruct(&s, sizeof(s));
-
-    state |= 0x80;
-    pcm = ccPcmSound::GetActive();
-
-    if (pcm) {
-        pcm->NextData();
-        pcmTransStream = this;
-    }
-
-    for (i = 0; i < s.setPcm.dataNum; i++) {
-        adrs = 0;
-
-        if (pcm) {
-            adrs = (unsigned int*)pcm->GetWriteBlock();
-        }
-        if (adrs) {
-            for (j = 0; j < s.setPcm.dataSize; j++) {
-                *adrs++ = readBuff->ReadU32();
-            }
-            pcm->SetWriteBlock();
-        }
-        else {
-            for (j = 0; j < s.setPcm.dataSize; j++) {
-                readBuff->ReadU32();
-            }
-        }
-    }
-}
+#line 3811
+INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Pcm__8ccStreamFv);
 
 void ccStream::DecodeFrameSection()
 {
@@ -2115,8 +2081,9 @@ void ccStream::DecodeFrameSection()
     noteRoot->DelAll();
     noteRoot = 0;
 
-    switch (ctrl & 0x20) {
-    default: {
+
+
+    if (ctrl & 0x20) {
         ctrl &= ~0x20;
         if (frameOffsetTbl) {
             readBuff->SetReadPointer(reinterpret_cast<void*>(frameOffsetTbl[0]));
@@ -2131,8 +2098,9 @@ void ccStream::DecodeFrameSection()
 
         return;
     }
-    case 0: {
-        nowf = decf = frameNow;
+    {
+
+        decf = nowf = frameNow;
 
         add = 0;
         if (ctrl & 4) {
@@ -2185,7 +2153,7 @@ void ccStream::DecodeFrameSection()
             }
         }
         else {
-            if (decf < static_cast<unsigned int>(1 - add)) {
+            if (nowf < static_cast<unsigned int>(1 - add)) {
                 ctrl |= 1;
                 decf = 1;
             }
@@ -2209,11 +2177,7 @@ void ccStream::DecodeFrameSection()
                             break;
                         }
                     }
-                }
-            }
-        }
-        break;
-    }
+                } } }
     }
 }
 
@@ -2334,12 +2298,19 @@ void ccStream::DecodeF_Pcm()
     } s;
     int i;
     int j;
-    unsigned int* adrs;
     ccPcmSound* pcm;
+    unsigned int* adrs;
 
     readBuff->ReadStruct(&s, sizeof(s));
 
     pcm = ccPcmSound::GetActive();
+
+    if (pcm && s.fsetPcm.voice != pcm->voice) {
+        for (i = 0; i < s.fsetPcm.dataNum * s.fsetPcm.dataSize; i++) {
+            readBuff->ReadU32();
+        }
+        return;
+    }
 
     for (i = 0; i < s.fsetPcm.dataNum; i++) {
         adrs = 0;
@@ -2388,8 +2359,11 @@ void ccStream::DecodeF_Material()
     if (mma) {
         for (i = 0; i < mma->substNum; i++) {
             material = mma->substTbl[i];
-            material->u = static_cast<short>(s.u) - material->chunk->cropU;
-            material->v = static_cast<short>(s.v) - material->chunk->cropV;
+            material->u = static_cast<unsigned short>(s.u) - material->chunk->cropU; material->v = static_cast<unsigned short>(s.v) - material->chunk->cropV;
+
+
+
+
         }
     }
 }
@@ -3920,7 +3894,7 @@ void ccAnm::SetShadowSw(int sw)
 
 static inline void SetEffectFog(ccEffObj* object, int sw)
 {
-    object->eff.SetPrim(FogPrim(object->eff.GetPrim(), sw));
+    object->eff.prim = (object->eff.prim & ~0x20ULL) | ((ulong)sw << 5);
 }
 
 void ccAnm::SetFogSw(int sw)
@@ -3966,22 +3940,8 @@ inline void ccModel::SetBlendType(int type)
     }
 }
 
-void ccAnm::SetBlendType(unsigned char type)
-{
-    int i;
-    for (i = 0; i < anmChunk->indexNum; i++) {
-        switch (anmIndex[i].ccstag) {
-        case 0x100:
-            if (((ccObj*)anmIndex[i].subst)->model) {
-                ((ccObj*)anmIndex[i].subst)->model->SetBlendType(type);
-            }
-            break;
-        case 0xE00:
-            ((ccEffObj*)anmIndex[i].subst)->eff.SetBlendType(type);
-            break;
-        }
-    }
-}
+#line 6292
+INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", SetBlendType__5ccAnmFUc);
 
 void ccAnm::ChangeClut(ccClutChunk* clut1, ccClutChunk* clut2)
 {

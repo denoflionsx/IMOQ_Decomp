@@ -2,6 +2,7 @@
 #include "cchalt.h"
 #include "libvu0.h"
 #include "string.h"
+#include "include_asm.h"
 #include "system/anmctrl.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
@@ -682,12 +683,11 @@ static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, 
 // Groups of 16-bit vertex triples, each padded to a word
 static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
-    unsigned int i;
-    unsigned int j;
     unsigned int n;
+    unsigned int i;
     unsigned int m;
-    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
-    *((unsigned int*&)dataPtr)++ = alc;
+    unsigned int j;
+    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32()); *((unsigned int*&)dataPtr)++ = alc;
     n = CopyU32(readPtr, dataPtr);
     for (i = 0; i < n; i++) {
         m = CopyU32(readPtr, dataPtr);
@@ -1132,7 +1132,10 @@ void ccStream::CompleteIndexChunkAdrs()
             for (ccs = ccscRoot; ccs; ccs = ccs->next) {
                 if (ccs != this) {
                     for (j = 0; j < ccs->chunkIndexNum; j++) {
-                        if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2)) {
+
+
+                        if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2) != 0) {
+
                             index->ccstag = ccs->chunkIndex[j].ccstag;
                             index->chunk = ccs->chunkIndex[j].chunk;
 
@@ -1921,55 +1924,7 @@ inline void ccStream::DrawScene()
 }
 
 // flag bits: 0 loop, 1 print status, 2 hold last frame
-void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
-{
-    if (state & 0x80) {
-        ccPcmSound::active->StartPlay();
-    }
-
-    do {
-    top:
-        if (!(state & 0x10)) {
-            // Hide layers while the frame decodes
-            drawLayerList->OffFlip();
-            DecodeFrameSection();
-            drawLayerList->OnFlip();
-        }
-
-        tscb->Breath(1);
-        if (ctrl & 0x10) {
-            ctrl &= ~0x10;
-            goto end;
-        }
-
-        if (func) {
-            ((void (*)(ccStream*))func)(this);
-        }
-
-        NoteProcess();
-        DrawScene();
-        if (flag & 2) {
-            PrtDebugStatus(0, 26);
-        }
-
-        if (!(state & 0x10)) {
-            goto top;
-        }
-
-        if (flag & 1) {
-            ResetScene();
-            goto top;
-        }
-
-        if (!(flag & 4)) {
-            break;
-        }
-    } while (flag & 4);
-    tscb->Breath(2);
-end:
-    DelSceneObject();
-    state |= 0x20;
-}
+INCLUDE_ASM("asm/main/nonmatchings/system/libccs", PlaySceneMain__8ccStreamFP6ccTscbPvUi);
 
 void ccStream::EndScene()
 {
