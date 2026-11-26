@@ -1,3 +1,4 @@
+#include <include_asm.h>
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
@@ -65,7 +66,7 @@ ccSystem* ccSys;
 unsigned char dma1trans;
 unsigned int tick;
 
-static INTCList IntcList[1] = { { 0, 0 } };
+INTCList IntcList[1] = { { 0, 0 } };
 
 inline int ccGetFramePageNum(unsigned char psm, unsigned short w, int h)
 {
@@ -234,70 +235,11 @@ static inline void InitDLSortBuff()
     ccDLSort::buffNow = ccDLSort::buffTop;
 }
 
-void InitCCSys()
-{
-    unsigned int* data;
-    int i;
+#line 892
+INCLUDE_ASM("asm/main/nonmatchings/system/system", InitCCSys__Fv);
+#line 335
 
-    sceDevVif0Reset();
-    sceDevVu0Reset();
-    sceGsResetPath();
-    sceDmaReset(1);
-
-    sceSifInitRpc(0);
-    sceSifInitIopHeap();
-    sceSdRemoteInit();
-
-    data = (unsigned int*)ccMalloc(0x40000);
-    for (i = 0; i < 0x10000; i++) {
-        data[i] = 0;
-    }
-    {
-        int i;
-        sceGsLoadImage gs_limage;
-        for (i = 0; i < 0x100000; i += 0x10000) {
-            sceGsSetDefLoadImage(&gs_limage, i / 64, 4, 0, 0, 0, 256, 256);
-            FlushCache(0);
-            sceGsExecLoadImage(&gs_limage, (u_long128*)data);
-            sceGsSyncPath(0, 0);
-        }
-    }
-    ccFree(data);
-
-    ccAddDmacHandlers();
-    ccAddIntcHandlers();
-
-    ccSys = new ccSystem;
-    ccSys->Init();
-
-    *T0_MODE = 0x83;
-    *T0_COUNT = 0;
-    ccSys->vif1Pcount = 0;
-    ccSys->cpuPcount = 0;
-    sceDmaChan* dma0;
-
-    dma0 = sceDmaGetChan(0);
-    dma0->chcr.TTE = 1;
-    sceDmaSend(dma0, &mcVu0_Top);
-
-    ccSys->sysPacket = new ccDrawPacket(0x300000);
-
-    sysLayer.Init(0, 0);
-    ccLayer::active = &sysLayer;
-    ccSys->debugLayer.Init(0x7FFE, 0);
-
-    ccSys->stillLayer.Init(0x7FFF, ccSys->debugLayer.view);
-    ccRefrashDL();
-
-    InitDLSortBuff();
-
-    fontInit();
-
-    cc3d = new ccDrawEnv;
-    ccDrawEnv::active = cc3d;
-}
-
-static short interMode;
+short interMode;
 
 void ccSystem::Ctrl()
 {
@@ -562,117 +504,35 @@ inline void SetFreeTop(ccFrameBuffer* fb, int adrs)
     fb->page.adrs = adrs;
 }
 
-void ccSystem::SetScreenModeMain()
+#line 1722
+INCLUDE_ASM("asm/main/nonmatchings/system/system", SetScreenModeMain__8ccSystemFv);
+#line 1838
+
+// FAKEMATCH
+static void DroppedSpad0()
 {
-    int hf;
-    unsigned short fh;
-    int adrs;
-    unsigned int* clearBuff;
-    int i;
-    int tailAdrs;
-    sceGsLoadImage gs_limage;
-    hf = changeScreen_hf;
+    class S {
+    public:
+        sceVu0FMATRIX m0;
+        sceVu0FMATRIX m1;
+    };
+    S* s;
 
-    if (changeScreen_h <= 256) {
-        hf = 0;
-    }
+    s = (S*)ccSpadAlloc(sizeof(S));
+    s->m0[0][0] = 0.0f;
+    ccSys->spadAdrs = (upointer)s;
+}
 
-    harfMode = hf;
-    screenW = changeScreen_w;
-    screenH = changeScreen_h;
-    fh = changeScreen_h <= 256 ? 256 : 512;
-    displayH = fh;
-    if (hf) {
-        screenH >>= 1;
-        fh >>= 1;
-    }
+// FAKEMATCH: locals of dropped code; retail keeps their array types
+static void DroppedArrays()
+{
+    char a0[256];
+    char* a1[3];
+    _sceDmaTag* a2[4];
+    _sceDmaTag* a3[6];
 
-    screenAspect = 4.0f / 3.0f * screenH / screenW;
-    ccFBTex buffer;
-
-    buffer.size = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
-    fbuffAdrs[0] = 0;
-    fbuffAdrs[1] = adrs = buffer.size; // FAKEMATCH: retains the first framebuffer address in the cursor
-    adrs = ccGetFramePageNum(fbuffType, screenW, fh);
-    buffer.adrs = adrs * 64;
-
-    buffer.size = zbuffSw ? ccGetFramePageNum(fbuffType, screenW, fh) * 32 : 0;
-    zbuffAdrs = buffer.adrs;
-    buffer.adrs += buffer.size;
-
-    buffer.size = sbuffSw ? ccGetFramePageNum(sbuffType, screenW, fh) * 32 : 0;
-    sbuffAdrs = buffer.adrs;
-    buffer.adrs += buffer.size;
-
-    buffEndAdrs = buffer.adrs;
-    SetFreeTop(&frameBuffer, buffer.adrs);
-
-    if (changeScreen_h <= 256) {
-        sceGsResetGraph(0, interMode = 0, 2, 1);
-    }
-    else if (!hf) {
-        sceGsResetGraph(0, interMode = 1, 2, 0);
-    }
-    else {
-        sceGsResetGraph(0, interMode = 1, 2, 1);
-    }
-
-    sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw == 0 ? 0 : 3, zbuffType, 1);
-
-    if (!hf) {
-        db.disp[0].dispfb.FBP = fbuffAdrs[1] >> 5;
-        db.draw1.frame1.FBP = fbuffAdrs[1] >> 5;
-        db.draw0.zbuf1.ZBP = db.draw1.zbuf1.ZBP = zbuffAdrs >> 5;
-    }
-
-    zbuf_1 = (ulong)(zbuffAdrs >> 5) | ((ulong)fbuffType << 24);
-
-    db.disp[0].pmode.ALP = 0;
-    db.disp[1].pmode.ALP = 0;
-    FlushCache(0);
-    SwapDoubleBuffer(page);
-    sceGsSyncPath(0, 0);
-
-    FlushCache(0);
-    SwapDoubleBuffer(page ^ 1);
-    sceGsSyncPath(0, 0);
-
-    clearBuff = (unsigned int*)ccMalloc(0x2000);
-
-    for (i = 0; i < 0x800; i++) {
-        clearBuff[i] = 0;
-    }
-
-    tailAdrs = zbuffAdrs * 64;
-
-    for (adrs = 0; adrs < tailAdrs; adrs += 0x800) {
-        sceGsSetDefLoadImage(&gs_limage, adrs / 64, 1, 0, 0, 0, 64, 32);
-        FlushCache(0);
-        sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
-        sceGsSyncPath(0, 0);
-    }
-
-    ccFree(clearBuff);
-
-    if (!hf) {
-        db.disp[0].pmode.EN1 = 1;
-        db.disp[1].pmode.EN1 = 1;
-        db.disp[0].pmode.ALP = 0x7F;
-        db.disp[1].pmode.ALP = 0x7F;
-        *(ulong*)&fsaaInfo[0].display1 = *(ulong*)&db.disp[0].display;
-        *(ulong*)&fsaaInfo[1].display1 = *(ulong*)&db.disp[1].display;
-        fsaaInfo[0].display1.DY = fsaaInfo[0].display1.DY + 1;
-        fsaaInfo[1].display1.DY = fsaaInfo[1].display1.DY + 1;
-    }
-
-    gsDisplayDx = db.disp[0].display.DX;
-    gsDisplayDy = db.disp[0].display.DY;
-
-    SetDisplayOffset(gsDisplayDxOffs, gsDisplayDyOffs);
-
-    sceGsSyncVCallback((int (*)(int))VSyncCallBack);
-
-    ccResetViewFrameAll();
-
-    changeScreen_hf = -1;
+    SyncDCache(a0, a0);
+    SyncDCache(a1, a1);
+    SyncDCache(a2, a2);
+    SyncDCache(a3, a3);
 }

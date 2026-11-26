@@ -11,7 +11,7 @@ ccPcmSound sysPcmSound;
 ccPcmSound* ccPcmSound::active = &sysPcmSound;
 // Unused
 unsigned char ccPcmSound::pcmFlag;
-int ccPcmSound::sbuff[16];
+int ccPcmSound::sbuff[16] __attribute__((aligned(64)));
 
 static int pcmSetData;
 
@@ -29,7 +29,8 @@ enum {
     PCM_CLOSE = 4,
 };
 
-void ccPcmSound::Open()
+#line 426
+void ccPcmSound::Open(int voice)
 {
     SemaParam semaParam;
     pcmSetData = 0;
@@ -41,6 +42,7 @@ void ccPcmSound::Open()
     pcmBuffCntNext = -1;
     pcmErr0 = 0;
     pcmBuff = (char*)ccMemalign(0x80, 0x40000);
+    this->voice = voice;
 
     semaParam.initCount = 0;
     semaParam.maxCount = 0;

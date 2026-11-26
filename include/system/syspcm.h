@@ -31,6 +31,7 @@ public:
         thPri = 5;
         pcmSema = -1;
         tscb = 0;
+        voice = 0;
     }
 
     ~ccPcmSound();

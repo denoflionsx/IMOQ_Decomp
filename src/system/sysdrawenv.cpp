@@ -194,39 +194,6 @@ inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
 }
 
 #pragma global_optimizer off
-void ccDrawEnv::SetLightMatrix(sceVu0FMATRIX lightNormal, sceVu0FMATRIX lightColor, float* checkPos)
-{
-    ccLight* light;
-    SetLightMatrixWork* s;
-
-    s = (SetLightMatrixWork*)ccSpadAlloc(sizeof(SetLightMatrixWork));
-    s->lightNormalPtr = (float(*)[4][4])lightNormal;
-    s->lightColorPtr = (float(*)[4][4])lightColor;
-    sceVu0UnitMatrix(lightNormal);
-#ifdef __MWERKS__
-    asm { sq zero, 0x00(lightColor); sq zero, 0x10(lightColor); sq zero, 0x20(lightColor); sq zero, 0x30(lightColor) }
-#else
-    *(u_long128*)lightColor[0] = 0;
-    *(u_long128*)lightColor[1] = 0;
-    *(u_long128*)lightColor[2] = 0;
-    *(u_long128*)lightColor[3] = 0;
-#endif
-
-    sceVu0CopyVector(lightColor[3], this->lightColor[3]);
-    s->ptbl[0].value = 0x80;
-    s->ptbl[1].value = 0x180;
-    s->ptbl[2].value = 0x280;
-    if (localLightGrp) {
-        for (light = localLightGrp->begin; light; light = light->GetNext()) {
-            AddLight(s, light, checkPos);
-        }
-    }
-
-    for (light = lightGrp.begin; light; light = light->GetNext()) {
-        AddLight(s, light, checkPos);
-    }
-
-    sceVu0NormalLightMatrix(lightNormal, lightNormal[0], lightNormal[1], lightNormal[2]);
-    ccSys->spadAdrs = (upointer)s;
-}
+INCLUDE_ASM("asm/main/nonmatchings/system/system", CheckRange__7ccLightFP14ccLightSetInfoPf);
+INCLUDE_ASM("asm/main/nonmatchings/system/system", SetLightMatrix__9ccDrawEnvFPA4_fPA4_fPf);
 #pragma global_optimizer reset

@@ -284,61 +284,9 @@ void ccRotate(float& rot, float rad)
 }
 
 // Retail quirk: tests *sp == '?', not *p0
-static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
-{
-    char* c0;
-    char* c1;
-
-    for (; *sp; sp++) {
-        if (*sp == *p0 || *sp == '?') {
-            c1 = (char*)p0 + 1;
-            for (c0 = (char*)sp + 1; c1 != p1; c1++, c0++) {
-                if (*c0 != *c1 && *c1 != '?') {
-                    goto mismatch;
-                }
-            }
-            return c0;
-        }
-    mismatch:
-        if (!f) {
-            return 0;
-        }
-    }
-    return 0;
-}
+#line 907
+INCLUDE_ASM("asm/main/nonmatchings/system/system", ccMatchStr2__FPCcPCcPCci);
 
 // Pattern p0: '*' any run, '?' any character
-int ccMatchStr(const char* sp, const char* p0)
-{
-    int f;
-    char* p1;
-    f = 0;
-    if (*p0 == 0) {
-        return 1;
-    }
-
-    for (;;) {
-        if (*p0 == 0) {
-            if (f == 1 || *sp == 0) {
-                return 1;
-            }
-
-            return 0;
-        }
-
-        if (*p0 == '*') {
-            f = 1;
-            p0++;
-            continue;
-        }
-        for (p1 = (char*)p0; *p1 != 0 && *p1 != '*'; p1++) {
-        }
-
-        if ((sp = ccMatchStr2(sp, p0, p1, f)) == 0) {
-            return 0;
-        }
-
-        p0 = p1;
-        f = 0;
-    }
-}
+#line 939
+INCLUDE_ASM("asm/main/nonmatchings/system/system", ccMatchStr__FPCcPCc);

@@ -137,52 +137,8 @@ found:
 }
 
 // Reuses the largest unused tail; frees the smaller remainder
-sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int csize1)
-{
-    ccDrawPacket* now;
-    ccDrawPacketTag* tag;
-    unsigned char* cadrs1;
-    unsigned char* cadrs2;
-    int csize2;
-
-    for (now = root; now; now = now->next) {
-        if ((tag = now->GetFreeWork(size + sizeof(ccDrawPacketTag), grpRoot))) {
-            tag->grpRootPtr = &grpRoot;
-            tag->next = grpRoot;
-            grpRoot = tag;
-            size += sizeof(ccDrawPacketTag);
-            csize1 += sizeof(ccDrawPacketTag);
-            cadrs1 = checkAdrs;
-
-            cadrs2 = (unsigned char*)tag + size;
-            csize2 = tag->size - size;
-
-            if (csize2 < csize1) {
-                if (csize2 > sizeof(ccDrawPacketTag) * 2) {
-                    tag->size = size;
-
-                    ((ccDrawPacketTag*)cadrs2)->size = csize2;
-                    ((ccDrawPacketTag*)cadrs2)->grpRootPtr = 0;
-                }
-            }
-            else {
-                checkAdrs = cadrs2;
-                checkSize = csize2 - sizeof(ccDrawPacketTag);
-                checkTag = tag;
-                checkRoot = &grpRoot;
-
-                if (csize1 != sizeof(ccDrawPacketTag)) {
-                    ((ccDrawPacketTag*)cadrs1)->size = csize1;
-                    ((ccDrawPacketTag*)cadrs1)->grpRootPtr = 0;
-                }
-            }
-
-            return (sceDmaTag*)(tag + 1);
-        }
-    }
-
-    return 0;
-}
+#line 418
+INCLUDE_ASM("asm/main/nonmatchings/system/system", SearchFreeWork__12ccDrawPacketFiRP15ccDrawPacketTagi);
 
 ccDrawPacketCtrl::ccDrawPacketCtrl()
 {
