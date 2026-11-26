@@ -1694,7 +1694,66 @@ static void setDog(int id)
 
 // Young pigs, plus the adult unless it went missing
 #line 2050
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccSetChibiGuso__Fv);
+void ccSetChibiGuso()
+{
+    GROWTH_PARAM* gp;
+    int i;
+    int area = game->GetArea();
+
+    if (area) return;
+
+    gp = GrowthOf(game->GetTown());
+
+    if (game->town <= 0) return;
+
+    for (i = 0; i < 3; i++) {
+        if (gp->type[i]) {
+            switch (i) {
+            case 0: setDog(0x91); break;
+            case 1:
+                switch (game->town) {
+                case 1: setDog(0x92); break;
+                case 2: setDog(0x94); break;
+                case 3: setDog(0x96); break;
+                case 4: setDog(0x98); break;
+                }
+                break;
+            case 2:
+                switch (game->town) {
+                case 1: setDog(0x93); break;
+                case 2: setDog(0x95); break;
+                case 3: setDog(0x97); break;
+                case 4: setDog(0x99); break;
+                }
+                break;
+            }
+        }
+    }
+
+    if (gp->level == 4) {
+        if (gp->type[0] && gp->type[1] && gp->type[2]) {
+            for (i = 0; i < 3; i++) {
+                ccSetRaceFlag(i);
+            }
+
+            return;
+        }
+        gp->level = 0;
+        gp->size = 0;
+        gp->smell = 0;
+        gp->crooked = 0;
+        gp->cruel = 0;
+        gp->iq = 0;
+        gp->pure = 0;
+    }
+
+    switch (gp->level) {
+    case 0: setDog(0x9A); break;
+    case 1: setDog(0x9B); break;
+    case 2: setDog(0x9C); break;
+    case 3: setDog(0x9D); break;
+    }
+}
 
 static inline void SetDiscPos(ccPGuso* inu)
 {

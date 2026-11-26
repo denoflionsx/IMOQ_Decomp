@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\player.cpp"
 #include "source/player.h"
 
@@ -1687,7 +1686,159 @@ void ccPlayer::CameraPosSet()
 }
 
 #line 3361
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", GateHackingOut__8ccPlayerFv);
+void ccPlayer::GateHackingOut()
+{
+    ccCoord* p;
+
+    switch (progCtrlFlag) {
+    case 0: {
+        char tempName[20];
+        ccStream* ccsp;
+        sceVu0FVECTOR tt;
+
+        ghoCam = new ccAnm;
+
+        strcpy(tempName, "x");
+        strcat(tempName, ccGateHackOutCcsName());
+        ccsp = ccStream::GetCCSAdrs(tempName);
+
+        strcpy(tempName, "ANM_str");
+        strcat(tempName, ccGateHackOutCcsName());
+        strcat(tempName, "0");
+        ghoCam->SetAnm((ccAnmChunk*)ccsp->GetChunkAdrsF(tempName, 0), 0);
+
+        ghoCamPosC = (ccObj*)ghoCam->GetSubstAdrsF("OBJ_marker_cam1", false);
+        ghoCamPosV = (ccObj*)ghoCam->GetSubstAdrsF("OBJ_marker_target0", false);
+        ghoCamPosM = (ccObj*)ghoCam->GetSubstAdrsF("OBJ_marker_man0", false);
+
+        changeCamera(3);
+
+        ghoCam->AnimateForward();
+
+        p = ghoCamPosC->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosC->matrix[3]);
+        cameraSetPos(tt, camID);
+        sceVu0CopyVector(posCam, tt);
+
+        p = ghoCamPosV->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosV->matrix[3]);
+        cameraSetView(tt, camID);
+        sceVu0CopyVector(posView, tt);
+
+        p = ghoCamPosM->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosM->matrix[3]);
+        sceVu0CopyVector(pos, tt);
+
+        cameraParamChange(posCam, posView);
+
+        ghoCamArmsT = 0.0f;
+
+        cnt = 0;
+
+        speedRate = 1.0f;
+        cameraFlag = 1;
+        camOfsZ = 100.0f;
+        stopFlag = 1;
+        moveFlag = 0;
+
+        objHandL->dispSW = 0;
+        objHandR->dispSW = 0;
+
+        progCtrlFlag++;
+        break;
+    }
+    case 1: {
+        sceVu0FVECTOR tt;
+
+        if (ghoCam->AnimateForward()) {
+            progCtrlFlag = 7;
+            objHandL->dispSW = 3;
+            objHandR->dispSW = 3;
+        }
+
+        p = ghoCamPosC->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosC->matrix[3]);
+        cameraSetPos(tt, camID);
+        sceVu0CopyVector(posCam, tt);
+
+        p = ghoCamPosV->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosV->matrix[3]);
+        cameraSetView(tt, camID);
+        sceVu0CopyVector(posView, tt);
+
+        p = ghoCamPosM->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosM->matrix[3]);
+        sceVu0CopyVector(pos, tt);
+
+        cameraParamChange(posCam, posView);
+
+        break;
+    }
+    case 2:
+        if (cnt > 40) {
+            cnt = 0;
+            progCtrlFlag++;
+        } else {
+            cnt++;
+        }
+        break;
+    case 3:
+        if (cnt > 110) {
+            progCtrlFlag++;
+        } else {
+            cnt++;
+        }
+        break;
+    case 4:
+        if (speedRate == 1.0f) {
+            progCtrlFlag++;
+            cnt = 0;
+        }
+        else {
+            speedRate += (1.0f - speedRate) / 7.5f;
+            if (1.0f - speedRate < 0.029296875f) { speedRate = 1.0f;
+            } }
+        break;
+    case 5:
+        if (camOfsZ == 120.0f) {
+            progCtrlFlag++;
+            cnt = 0;
+        } else {
+            camOfsZ += 1.25f * (120.0f - camOfsZ);
+            if (camOfsZ > 120.0f) { camOfsZ = 120.0f;
+            } }
+        break;
+    case 6:
+        progCtrlFlag++;
+        cnt = 0;
+        break;
+    case 7:
+        if (actNum == 23 && ghoCamArmsT >= 1.0f) {
+            progCtrlFlag++;
+            cnt = 0;
+        } else {
+            cnt++;
+            ghoCamArmsT += 0.1f;
+            if (ghoCamArmsT >= 1.0f) { ghoCamArmsT = 1.0f;
+            } }
+        break;
+    case 8:
+        changeCamera(1);
+        cameraSetPos(posCam, camID);
+        cameraSetView(posView, camID);
+        cameraParamChange(posCam, posView);
+
+        SetActNum(2);
+        restraintSW = 0;
+        cameraFlag = 0;
+        progCtrlFlag = 0;
+        ghoFlag = 0;
+
+        delete ghoCam;
+        ghoCam = 0;
+        break;
+    }
+}
 
 void ccPlayer::ResultOfConditions()
 {
