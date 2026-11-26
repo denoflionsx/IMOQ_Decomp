@@ -7,7 +7,6 @@
 #pragma name_counter 3484 after 2301
 #line 2
 
-#include "include_asm.h"
 #include "cchalt.h"
 #include "math.h"
 #include "system/anmctrl.h"
@@ -3982,8 +3981,36 @@ inline void ccModel::SetBlendType(int type)
     }
 }
 
+// FAKEMATCH: pass alphaBlendTbl[type] before type so MWCC 3.0b38 assigns $s2 to &alphaBlendTbl[type] and $s1 to type.
+static inline void SetModelBlendType(ccModel* m, ulong alphaVal, int type)
+{
+    *(ulong*)&m->alpha = alphaVal;
+    if (!type) {
+        m->SetRenderState(CCRS_ZWRITEENABLE, 1);
+        m->flag &= ~0x20;
+    } else {
+        m->SetRenderState(CCRS_ZWRITEENABLE, 0);
+        m->flag |= 0x20;
+    }
+}
+
 #line 6292
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", SetBlendType__5ccAnmFUc);
+void ccAnm::SetBlendType(unsigned char type)
+{
+    int i;
+    for (i = 0; i < anmChunk->indexNum; i++) {
+        switch (anmIndex[i].ccstag) {
+        case 0x100:
+            if (((ccObj*)anmIndex[i].subst)->model) {
+                SetModelBlendType(((ccObj*)anmIndex[i].subst)->model, alphaBlendTbl[type], type);
+            }
+            break;
+        case 0xE00:
+            ((ccEffObj*)anmIndex[i].subst)->eff.SetBlendType(type);
+            break;
+        }
+    }
+}
 
 void ccAnm::ChangeClut(ccClutChunk* clut1, ccClutChunk* clut2)
 {
