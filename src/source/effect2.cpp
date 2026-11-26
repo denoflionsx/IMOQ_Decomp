@@ -1,3 +1,4 @@
+#pragma inline_bottom_up on
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
 #include "source/effect2.h"
 
@@ -24,17 +25,17 @@
 #include "math.h"
 #include "cchalt.h"
 
+static inline ccSkillParam* SkillParamOf(ccSkill* s) { return s->param; }
+
 inline int SkillDamage(ccSkill* sk)
 {
-    int ID = sk->ID;
-
+    int ID = sk->GetID();
     return ccSkillDamage2(sk->creator, sk->target, sk->tPos, sk->tType, sk->acFlag, ID);
 }
 
 inline int SkillDamage(ccChar* attacker, ccSkill* sk)
 {
-    int ID = sk->ID;
-
+    int ID = sk->GetID();
     return ccSkillDamage(attacker, sk->tPos, sk->tType, ID);
 }
 
@@ -646,30 +647,9 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
     }
 }
 
-#ifdef __MWERKS__
-inline
-#endif
-    ccMoveElement::~ccMoveElement()
-{
-}
 
-// Outbreak: the constructor is out of line, after its first caller.
-#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining it into the later constructors
-#line 145
-ccEffectElement::ccEffectElement()
-{
-    m_delFlag = m_endFlag = 0;
-    m_level = 1;
-    m_target = 0;
-    m_life = -1;
-    m_proccess = m_count = m_attr = 0;
-    memset(m_status, 0, sizeof(m_status));
-    m_syncDirc = m_syncPos = 0;
-    m_proccess = m_count = 0;
-    m_skillPtr = 0;
-    ZERO_VECTOR(m_accel);
-}
-#pragma auto_inline reset
+
+
 
 #line 2440
 ccFallElement::~ccFallElement()
@@ -960,9 +940,8 @@ void ccThunderFallElement::Main()
             creator = m_skillPtr->GetCreator();
 
             sceVu0CopyVector(tPos, m_skillPtr->tPos);
+            ID = m_skillPtr->GetID();
             tType = m_skillPtr->tType;
-            ID = m_skillPtr->ID;
-
             ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
 
             if (checkCameraShakeRange(tPos)) {
@@ -1113,7 +1092,7 @@ ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int leve
             sceVu0CopyVector(elements[i].elm->m_ep, tpos);
             sceVu0CopyVector(elements[i].elm->m_pos, sp);
             elements[i].elm->SetScale(0.7f);
-            elements[i].elm->m_transparency = 0.0f;
+            elements[i].elm->SetTransparency(0.0f);
             elements[i].interval = i / 3 * 5;
             elements[i].time = 0.0f;
             elements[i].status = 0;
@@ -1691,10 +1670,13 @@ void ccSummonsSystemElement::Main()
     ccMagicCircleElement* eff = m_effCircle;
     int fadeEnd;
     int scaleEnd;
+    int st;
     if (eff) {
         fadeEnd = 0;
 
-        switch (eff->m_status[0]) {
+
+        st = eff->m_status[0];
+        switch (st) {
         case 1:
             if (m_count++ == 60) {
                 eff->FadeOut(0.0f, 30.0f);
@@ -1719,7 +1701,8 @@ void ccSummonsSystemElement::Main()
     }
 
     if (m_count >= 30) {
-        if (!m_effSummon->m_delFlag) {
+        st = m_effSummon->m_delFlag;
+        if (!st)
             m_effSummon->Main();
         }
         else if (!m_effCircle) {
@@ -2077,7 +2060,11 @@ void ccIceUpheavalMngrElement::_Level4()
     case 2:
 
         if ((count & 7) == 7) {
-            if (_Entry(0x80, 0x2B) == -1) {
+
+
+
+
+            if (_Entry(0x80, 0x2A) == -1) {
                 m_count = 0;
                 m_proccess++;
             }
@@ -2559,6 +2546,20 @@ void ccTreeUpheavalMngrElement::_SetupLevel4()
     m_gpLeaf = gp;
     startParticleGenerator(gp);
     gp->pauseFlag = 1;
+}
+
+#line 5113
+ccSoilUpheavalMngrElement::ccSoilUpheavalMngrElement(ccSkill* skillPtr, int level)
+{
+    m_skillPtr = skillPtr;
+    m_level = level;
+    m_target = skillPtr->target;
+    sceVu0CopyVector(m_pos, skillPtr->tPos);
+    sceVu0CopyVector(m_sp, skillPtr->tPos);
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    if (level == 4) {
+        ccStream::GetCCSAdrs("particle");
+    }
 }
 
 ccSoilUpheavalMngrElement::~ccSoilUpheavalMngrElement()
@@ -4092,7 +4093,7 @@ static inline int StepFade(ccAnimateObject* o)
         }
 
         o->m_fadeSpd += o->m_fadeAccel;
-        end = 0;
+        return 0;
     }
 
     return end;
@@ -4875,7 +4876,7 @@ ccDarkBallElement::ccDarkBallElement()
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
     m_effDark = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x000", 0), 1);
-    m_effDark->SetPrim(m_effDark->GetPrim() & ~0x20);
+    m_effDark->prim = m_effDark->GetPrim() & ~(ulong)0x20;
     m_effDark->SetBlendType(2);
     m_effDark->tex.clutChunk = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x000c7", 0);
 
@@ -4994,7 +4995,8 @@ ccNeedleElement::ccNeedleElement()
     char* nameTbl[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
 
     m_needle = new ccClump;
-    m_needle->Init((ccClumpChunk*)ccsc->GetChunkAdrsF(nameTbl[abs(ccRand() & 3)], 0));
+    char* name = nameTbl[abs(ccRand() & 3)];
+    m_needle->Init((ccClumpChunk*)ccsc->GetChunkAdrsF(name, 0));
 }
 
 ccNeedleElement::~ccNeedleElement()
@@ -5018,7 +5020,7 @@ ccStarElement::ccStarElement()
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
     m_star.Init((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x018", 0), 1);
-    m_star.SetPrim(m_star.GetPrim() & ~0x20);
+    m_star.prim = m_star.GetPrim() & ~(ulong)0x20;
 
     gen = &effElementGeneratorTbl[8];
     ff = &effElementFFTbl[16];
@@ -5273,6 +5275,9 @@ void ccIceElement::Draw()
     m_cmpIce->Draw();
 }
 
+
+
+#line 8745
 ccRingElement::~ccRingElement()
 {
     delete EffCmp;
@@ -5984,7 +5989,7 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     }
     m_energy.Init(eff, 1);
     m_energy.tex.clutChunk = clt;
-    m_energy.SetPrim(m_energy.GetPrim() & ~0x20);
+    m_energy.prim = m_energy.GetPrim() & ~(ulong)0x20;
     m_energy.scaleX = m_energy.scaleY = 5.0f;
 }
 
@@ -6167,7 +6172,7 @@ ccBubbleElement::ccBubbleElement()
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
 
     m_bubble = new ccEff(ccsc, "EFF_x006", 1);
-    m_bubble->SetPrim(m_bubble->GetPrim() & ~0x20);
+    m_bubble->prim = m_bubble->GetPrim() & ~(ulong)0x20;
 
     m_pat = 0;
 
@@ -6232,6 +6237,8 @@ ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
 
     return eff;
 }
+
+
 
 // Three offsets, 120 degrees apart
 ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
@@ -6367,7 +6374,109 @@ void ccTornadeElement::_Level3()
             if (target && ccCheckTarget(target)) {
                 ccSkillDamage(creator, target, m_skillPtr);
             }
-            else {
+        }
+    }
+
+    else if (count > TC9) {
+        m_delFlag = 1;
+    }
+
+    if (count == BLUR) {
+        if (checkCameraShakeRange(m_tPos)) { ccMenu->menuNoiz->SetNoizBs(20); cameraShake(2, 2, 20, 2);
+        } }
+
+}
+
+#line 10256
+// _Level3 with four columns; only the last spawns smoke
+void ccTornadeElement::_Level4()
+{
+
+
+
+    int START_1[4] = { 20, 25, 30, 35 };
+    int START_2[4] = { 30, 35, 40, 45 };
+    int BLUR = START_2[0] + 10;
+
+    int TC1 = START_2[3] + 5; int TC2 = TC1 + 5; int TC3 = TC2 + 5;
+    int TC4 = TC3 + 5; int TC5 = TC4 + 5; int TC6 = TC5 + 5;
+    int TC7 = TC6 + 5; int TC8 = TC7 + 5; int TC9 = TC8 + 5;
+
+
+
+    int count = m_count++;
+    sceVu0FVECTOR tPos; sceVu0FVECTOR tPosP;
+    int index = -1;
+    ccChar* target = 0; ccChar* creator = 0;
+
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        target = m_skillPtr->GetTarget();
+        creator = m_skillPtr->GetCreator();
+    }
+
+
+
+    sceVu0CopyVector(tPos, m_tPos);
+    ccTransPosW2P(tPosP, tPos);
+
+    if (count == START_1[0]) { index = 0; }
+    else if (count == START_1[1]) { index = 1; }
+    else if (count == START_1[2]) { index = 2; }
+    else if (count == START_1[3]) { index = 3;
+    }
+    if (index == 3) {
+        sceVu0FVECTOR p;
+
+        effSkillTornadeSmoke(m_tPos, m_offsets[index], SkillParamOf(m_skillPtr)->type & 0xFC, 3);
+
+
+        sceVu0AddVector(p, tPos, m_offsets[m_index]);
+        effSummonRingElement(p, m_dirc, 0xC3);
+    }
+
+
+
+
+    index = -1;
+
+    if (count == START_2[0]) { index = 0; }
+    else if (count == START_2[1]) { index = 1; }
+    else if (count == START_2[2]) { index = 2; }
+    else if (count == START_2[3]) { index = 3;
+    }
+    if (index >= 0) {
+
+        int level = 2;
+        int sndcode[4] = { 0x3A, 0x3B, 0x3C, 0x3D };
+        sceVu0FVECTOR p;
+
+        if (index == 3) { level = 4;
+        }
+
+        ccTransPosW2P(p, m_tPos);
+        sceVu0AddVector(p, p, m_offsets[m_index]);
+        ccTransPosP2W(p, p);
+
+
+        ccSeOn3D(sndcode[level - 1], p);
+
+
+
+        EntryRings(m_index++, m_skillPtr->param, level);
+    }
+
+    if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
+
+
+
+
+        if (ccSkillEntryCheck(m_skillPtr)) {
+
+            if (target && ccCheckTarget(target)) {
+
+                ccSkillDamage(creator, target, m_skillPtr);
+
+            } else {
                 SkillDamage(creator, m_skillPtr);
             }
         }
@@ -6593,18 +6702,7 @@ ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level
     return eff;
 }
 
-inline ccSoilUpheavalMngrElement::ccSoilUpheavalMngrElement(ccSkill* skillPtr, int level)
-{
-    m_skillPtr = skillPtr;
-    m_level = level;
-    m_target = skillPtr->target;
-    sceVu0CopyVector(m_pos, skillPtr->tPos);
-    sceVu0CopyVector(m_sp, skillPtr->tPos);
-    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
-    if (level == 4) {
-        ccStream::GetCCSAdrs("particle");
-    }
-}
+#line 10514
 
 ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level)
 {
@@ -6889,6 +6987,29 @@ void ccThunderBoltElement::Draw()
     }
 }
 
+#line 10912
+ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+
+    if (type < 0) {
+        type = 0;
+    }
+    else if (type > 1) {
+        type = 1;
+    }
+
+    m_anmShield = new ccAnm;
+    if (type == 0) {
+        m_anmShield->SetAnm(ccsc, "ANM_x070", 0);
+    }
+    else {
+        m_anmShield->SetAnm(ccsc, "ANM_x069", 0);
+    }
+
+    m_targetChar = ch;
+}
+
 ccResistantShieldElement::~ccResistantShieldElement()
 {
     delete m_anmShield;
@@ -6987,27 +7108,6 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
     return eff;
 }
 
-inline ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
-{
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-
-    if (type < 0) {
-        type = 0;
-    }
-    else if (type > 1) {
-        type = 1;
-    }
-
-    m_anmShield = new ccAnm;
-    if (type == 0) {
-        m_anmShield->SetAnm(ccsc, "ANM_x070", 0);
-    }
-    else {
-        m_anmShield->SetAnm(ccsc, "ANM_x069", 0);
-    }
-
-    m_targetChar = ch;
-}
 
 ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
 {
@@ -7054,3 +7154,6 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
 
     return eff;
 }
+
+// FAKEMATCH: locals of dropped code; retail keeps their array types
+
