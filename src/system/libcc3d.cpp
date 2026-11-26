@@ -2649,7 +2649,7 @@ int ccEffObj::CheckAnimate()
 }
 
 // chunk is shared; coord is per instance
-inline ccObj::ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+inline ccObj::ccObj(ccObjChunk* chunk, ccCoordChunk* coord, ccCoord** boneObjTbl, unsigned int boneObjNum)
 {
     Init(chunk, boneObjTbl, boneObjNum);
     index = coord->index;
@@ -2709,7 +2709,43 @@ inline void ccClump::SetParent()
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__7ccClumpFP12ccClumpChunk);
+void ccClump::Init(ccClumpChunk* chunk)
+{
+    int i;
+    ccChunkIndex* objIndex;
+    ccChunkIndex* baseIndex;
+
+    index = chunk->index;
+    ccstag = 0x900;
+    if (chunk) {
+        dupObj = 1;
+        objTbl = (ccCoord**)ccMalloc(chunk->objNum * sizeof(ccCoord*));
+        objNum = chunk->objNum;
+        for (i = 0; i < objNum; i++) {
+            objIndex = chunk->objIndexTbl[i];
+            if ((baseIndex = ccGetExternalIndex(objIndex)) != 0) {
+                switch (baseIndex->ccstag) {
+                case 0x100:
+                    objTbl[i] = new ccObj((ccObjChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk, objTbl, objNum);
+                    break;
+                case 0xE00:
+                    objTbl[i] = new ccEffObj((ccEffChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk);
+                    break;
+                case 0xD00:
+                    objTbl[i] = new ccPart((ccPartChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk);
+                    break;
+                }
+            }
+        }
+
+        SetParent();
+    }
+    else {
+        objTbl = 0;
+        objNum = 0;
+        dupObj = 0;
+    }
+}
 
 ccClump::~ccClump()
 {
