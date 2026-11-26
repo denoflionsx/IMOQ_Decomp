@@ -1,6 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libcc3d.cpp"
 #define LIBCC3D_IMPL
 
+#include "include_asm.h"
 #include "cchalt.h"
 #include "math.h"
 #include "system/syshelper.h"
@@ -771,7 +772,6 @@ void ccCoord::_SetLWMatrix()
         sb $zero, 0x8D($a0); \
         cfc2.ni $t0, $vi2; \
         bnez $t0, child; \
-        nop; \
         nop"
                      :
                      : "r"(this)
@@ -1607,113 +1607,7 @@ inline ccModelDmaST* ccModelDmaST_Duplicate(ccModelDmaST* src, unsigned int num)
     return dst;
 }
 
-void ccMmat::Duplicate(unsigned int dup, unsigned short type)
-{
-    void* data;
-    unsigned char f;
-    __int128* dp0;
-    __int128* dp1;
-    int i;
-
-    if (dup & 0x2000) {
-        if (material) {
-            data = material;
-            material = new ccMaterial(*(ccMaterial*)data);
-            if (dupFlag & 0x2000) {
-                delete (ccMaterial*)data;
-            }
-
-            dupFlag |= 0x2000;
-        }
-    }
-
-    f = 0;
-    if (type & 2) {
-        ccHalt();
-    }
-
-    if (type & 4) {
-        if (dup & 0xF) {
-            if (data = csBoneData) {
-                dp1 = (__int128*)ccMalloc(csBoneSize * 16);
-                dp0 = (__int128*)data;
-
-                // Retail bug: copies the new, uninitialized buffer over the old
-                for (i = 0; i < csBoneSize; i++) {
-                    dp0[i] = dp1[i];
-                }
-
-                csBoneData = dp1;
-                if (dupFlag & 0xF) {
-                    ccFree(data);
-                }
-
-                dupFlag |= 0xF;
-            }
-        }
-    }
-    else {
-        if (dup & 1) {
-            if (data = vertexData) {
-                vertexData = ccModelDmaVertex_Duplicate((ccModelDmaVertex*)data, vertexNum);
-                if (dupFlag & 1) {
-                    ccFree(data);
-                }
-
-                f = 1;
-                dupFlag |= 1;
-            }
-        }
-
-        if (dup & 2) {
-            if (data = normalData) {
-                normalData = ccModelDmaNormal_Duplicate((ccModelDmaNormal*)data, vertexNum);
-                if (dupFlag & 2) {
-                    ccFree(data);
-                }
-
-                f = 1;
-                dupFlag |= 2;
-            }
-        }
-
-        if (dup & 4) {
-            if (data = colorData) {
-                colorData = ccModelDmaColor_Duplicate((ccModelDmaColor*)data, vertexNum);
-                if (dupFlag & 4) {
-                    ccFree(data);
-                }
-
-                f = 1;
-                dupFlag |= 4;
-            }
-        }
-
-        if (dup & 8) {
-            if (data = stData) {
-                stData = ccModelDmaST_Duplicate((ccModelDmaST*)data, vertexNum);
-                if (dupFlag & 8) {
-                    ccFree(data);
-                }
-
-                f = 1;
-                dupFlag |= 8;
-            }
-        }
-
-        if (f) {
-            if (dmaTagData) {
-                if (dupFlag & 0x100) {
-                    ccFree(dmaTagData);
-                }
-
-                dmaTagData = (_sceDmaTag*)ccMalloc(dmaTagSize);
-                ccModelDmaData_SetDmaTag(this, type);
-                dupFlag |= 0x100;
-            }
-        }
-    }
-}
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__6ccMmatFUiUs);
 
 // dupFlag marks the buffers this copy owns
 inline ccMmat::~ccMmat()
@@ -1916,12 +1810,9 @@ void ccModel::SetUV(int u, int v, ccMaterialChunk* check, int mask)
 
     for (i = 0; i < useMatNum; i++) {
         if (!check || check == useMatTbl[i]->chunk) {
-            if (!(mask & 1)) {
-                useMatTbl[i]->u = u - (short)useMatTbl[i]->chunk->cropU;
-            }
-            if (!(mask & 2)) {
-                useMatTbl[i]->v = v - (short)useMatTbl[i]->chunk->cropV;
-            }
+
+            if (!(mask & 1)) { useMatTbl[i]->u = u - useMatTbl[i]->chunk->cropU; }
+            if (!(mask & 2)) { useMatTbl[i]->v = v - useMatTbl[i]->chunk->cropV; }
         }
     }
 }
@@ -1970,26 +1861,8 @@ void ccModel::SetUseMaterialTbl()
     delete[] create;
 }
 
-void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
-{
-    switch (state) {
-    case CCRS_ZENABLE:
-        test = (test & ~0x10000) | (value << 16);
-
-        break;
-
-    case CCRS_ZWRITEENABLE:
-        if (!value) {
-            test = (test & ~0x300F) | 0x1001;
-        }
-        else {
-            test = (test & ~0x300F) | 0x100B;
-        }
-        break;
-    default:
-        return;
-    }
-}
+#line 3571
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__7ccModelF20CC_RENDER_STATE_TYPEi);
 
 void ccMorpher::SetTarget(ccModel* model, float rate, int num)
 {
@@ -2004,7 +1877,7 @@ void ccMorpher::SetTargetNum(int num)
 
 inline float Itof0(int i)
 {
-    float f;
+    float f = 0.0f;
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vitof0.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(f) : "r"(i));
     return f;
@@ -2121,15 +1994,17 @@ void ccMorpher::Modify(ccDrawModelParam* param)
 
             {
                 float frate;
-                ulong lrate;
+                ulong lrate = 0;
 
                 frate = tbl[i].rate;
 
                 // 4.12 fixed-point rate in three halfwords
-                __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll $8, %0, 16; or $8, $8, %0; dsll $8, $8, 16; or %0, $8, %0"
-                                 : "=r"(lrate)
-                                 : "r"(frate)
-                                 : "$8");
+                __asm__ volatile(
+                    "qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni $t1, $vf1; dsll $t0, $t1, 16; or $t0, $t0, $t1; dsll $t0, $t0, 16; or %0, $t0, $t1"
+                    : "=r"(lrate)
+                    : "r"(frate)
+                    : "t0", "t1"
+                );
                 s->tbl[i].rate = lrate;
             }
         }
@@ -2285,12 +2160,8 @@ void ccObj::SetModel(ccModel* model)
     this->model = model;
 }
 
-void ccObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
-{
-    if (model) {
-        model->SetRenderState(state, value);
-    }
-}
+#line 4183
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccObjF20CC_RENDER_STATE_TYPEi);
 
 void ccPart::Init(ccPartChunk* chunk)
 {
@@ -2323,7 +2194,8 @@ void ccEff::Init(ccEffChunk* chunk, int fogSw)
     flag = chunk->flag;
     tex.Set((ccTexChunk*)chunk->texIndex->chunk);
 
-    prim = ((fogSw & 0xFFFF) << 5) | 0x54;
+
+    prim = ((ulong)fogSw << 5) | 0x54;
     test = 0x50000;
 
     SetBlendType(chunk->flag & 7);
@@ -2336,39 +2208,11 @@ void ccEff::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
     }
 }
 
-void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
-{
-    switch (state) {
-    case CCRS_ZENABLE:
-        test = (test & ~0x10000) | ((slong)value << 16);
+#line 4283
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccEffF20CC_RENDER_STATE_TYPEi);
 
-        break;
-
-    case CCRS_ZWRITEENABLE:
-        if (!value) {
-            test = (test & ~0x300F) | 0x1001;
-        }
-        else {
-            test = (test & ~0x300F) | 0x100B;
-        }
-        break;
-    default:
-        return;
-    }
-}
-
-void ccEff::SetBlendType(int type)
-{
-    *(ulong*)&alpha = alphaBlendTbl[type];
-    if (!type) {
-        SetRenderState(CCRS_ZWRITEENABLE, 1);
-        flag &= ~0x20;
-    }
-    else {
-        SetRenderState(CCRS_ZWRITEENABLE, 0);
-        flag |= 0x20;
-    }
-}
+#line 4337
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBlendType__5ccEffFi);
 
 void ccEff::Draw(float* pos, unsigned short patNum)
 {
@@ -2611,10 +2455,8 @@ void ccEffObj::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
     }
 }
 
-void ccEffObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
-{
-    eff.SetRenderState(state, value);
-}
+#line 4639
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__8ccEffObjF20CC_RENDER_STATE_TYPEi);
 
 void ccEffObj::DrawNoAnm()
 {
@@ -2720,43 +2562,7 @@ inline void ccClump::SetParent()
     }
 }
 
-void ccClump::Init(ccClumpChunk* chunk)
-{
-    int i;
-    ccChunkIndex* objIndex;
-    ccChunkIndex* baseIndex;
-
-    index = chunk->index;
-    ccstag = 0x900;
-    if (chunk) {
-        dupObj = 1;
-        objTbl = (ccCoord**)ccMalloc(chunk->objNum * sizeof(ccCoord*));
-        objNum = chunk->objNum;
-        for (i = 0; i < objNum; i++) {
-            objIndex = chunk->objIndexTbl[i];
-            if ((baseIndex = ccGetExternalIndex(objIndex)) != 0) {
-                switch (baseIndex->ccstag) {
-                case 0x100:
-                    objTbl[i] = new ccObj((ccCoordChunk*)objIndex->chunk, (ccObjChunk*)baseIndex->chunk, objTbl, objNum);
-                    break;
-                case 0xE00:
-                    objTbl[i] = new ccEffObj((ccEffChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk);
-                    break;
-                case 0xD00:
-                    objTbl[i] = new ccPart((ccPartChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk);
-                    break;
-                }
-            }
-        }
-
-        SetParent();
-    }
-    else {
-        objTbl = 0;
-        objNum = 0;
-        dupObj = 0;
-    }
-}
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__7ccClumpFP12ccClumpChunk);
 
 ccClump::~ccClump()
 {
@@ -3062,21 +2868,8 @@ inline int FogPrim(int prim, int sw)
     return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
 }
 
-void ccClump::SetFogSw(int sw)
-{
-    int i;
-
-    for (i = 0; i < objNum; i++) {
-        switch (objTbl[i]->ccstag) {
-        case 0x100:
-            ((ccObj*)objTbl[i])->fogSW = sw;
-            break;
-        case 0xE00:
-            ((ccEffObj*)objTbl[i])->eff.SetPrim(FogPrim(((ccEffObj*)objTbl[i])->eff.GetPrim(), sw));
-            break;
-        }
-    }
-}
+#line 5253
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetFogSw__7ccClumpFi);
 
 void ccClump::SetShadowSw(int sw)
 {
@@ -3091,18 +2884,8 @@ void ccClump::SetShadowSw(int sw)
     }
 }
 
-void ccClump::SetTransparency(float t)
-{
-    int i;
-
-    for (i = 0; i < objNum; i++) {
-        switch (objTbl[i]->ccstag) {
-        case 0x100:
-            objTbl[i]->SetTransparency(t);
-            break;
-        }
-    }
-}
+#line 5284
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetTransparency__7ccClumpFf);
 
 // Bytes of DMA tags; 48 vertices per block
 unsigned int ccModelDmaTag_GetUseSize(unsigned int vertexNum, unsigned short type)
@@ -3238,51 +3021,8 @@ void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
 }
 
 // Unlit-color models mask the fourth component with STMASK
-void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData)
-{
-    int num, sk2, i, n;
-    if (!normalData) {
-        return;
-    }
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetNormal__FP10_sceDmaTagUiUsP16ccModelDmaNormal);
 
-    dp++;
-
-    sk2 = ((type & 1) ? 0 : 1) + ((type & 0x400) ? 0 : 1) + 1;
-
-    for (i = 0, num = vertexNum; num > 0; num -= 48, i++) {
-        n = (num < 48) ? num : 48;
-
-        if (type & 1) {
-            *(u_long128*)&dp[4] = 0;
-            dp[4].id = 0x30;
-            dp[4].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
-            dp[4].next = (_sceDmaTag*)&normalData[i * 48];
-            dp[4].p[0] = 0x05000000;
-            dp[4].p[1] = 0x6E00800A | (n << 16);
-            dp += 5;
-        }
-        else {
-            *(u_long128*)&dp[4] = 0;
-            dp[4].id = 0x10;
-            dp[4].qwc = 0;
-            dp[4].p[0] = 0x20000000;
-            dp[4].p[1] = 0x3F3F3F3F;
-
-            *(u_long128*)&dp[5] = 0;
-            dp[5].id = 0x30;
-
-            dp[5].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
-            dp[5].next = (_sceDmaTag*)&normalData[i * 48];
-            dp[5].p[0] = 0x05000000;
-            dp[5].p[1] = 0x7E008009 | (n << 16);
-
-            dp += 6;
-        }
-        dp += sk2;
-    }
-}
-
-// Without vertex colors, reuses a default 48-color block
 void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData)
 {
     class colorTbl {
@@ -3473,30 +3213,7 @@ static inline void InitModelPacket(ccModel_ModelD0* d0, ccModel_ModelD1* d1, _sc
 // ccModel::Draw calls this out of line
 #pragma auto_inline off
 // Tags built on first use; queues a CALL with texture offsets
-_sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
-{
-    ccModel_ModelPacket* pk;
-
-    if (!param->dmaTagData) {
-        param->dmaTagData = (_sceDmaTag*)param->layer->packetCtrl.GetWork(ccModelDmaTag_GetUseSize(param->vertexNum, param->type));
-        if (!param->dmaTagData) {
-            return 0;
-        }
-
-        ccModelDmaTag_SetTag(param->dmaTagData, param->vertexNum, param->type);
-        ccModelDmaTag_SetVertex(param->dmaTagData, param->vertexNum, param->type, param->vertexData);
-        ccModelDmaTag_SetNormal(param->dmaTagData, param->vertexNum, param->type, param->normalData);
-        ccModelDmaTag_SetColor(param->dmaTagData, param->vertexNum, param->type, param->colorData);
-        ccModelDmaTag_SetST(param->dmaTagData, param->vertexNum, param->type, param->stData);
-    }
-
-    pk = (ccModel_ModelPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_ModelPacket));
-    if (pk) {
-        InitModelPacket(&pk->d0, &pk->d1, param->dmaTagData, GetMaterialUV(param->mmat->material));
-    }
-
-    return &pk->d0.callTag;
-}
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetModelPacket__FP16ccDrawModelParam);
 #pragma auto_inline reset
 
 static inline void SetScissor(ccModel_MatrixD0* d0, ccView* view, float* vec, float zMax, float zMin)
@@ -3522,82 +3239,7 @@ static inline void SetScissor(ccModel_MatrixD0* d0, ccView* view, float* vec, fl
 }
 
 // VU1 transform block: matrices, clip and scissor ranges, fog
-static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
-{
-    class S {
-    public:
-        /* 0x00 */ sceVu0FVECTOR vec;
-        /* 0x10 */ sceVu0FVECTOR clip;
-        /* 0x20 */ sceVu0FMATRIX m0;
-        /* 0x60 */ sceVu0FMATRIX m1;
-    };
-    ccModel_MatrixPacket* pk;
-    S* s;
-    ccView* view;
-    ccDrawEnv* env;
-    unsigned int fogCol;
-    float fog;
-
-    pk = (ccModel_MatrixPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_MatrixPacket));
-    if (pk) {
-        s = (S*)ccSpadAlloc(sizeof(S));
-        view = param->layer->view;
-        env = param->env;
-        *(u_long128*)&pk->d0.nextTag = 0;
-        pk->d0.nextTag.id = 0x20;
-        pk->d0.nextTag.qwc = 0x15;
-        *(u_long128*)&pk->d1.nextTag = 0;
-        pk->d1.nextTag.id = 0x20;
-        pk->d1.nextTag.qwc = 0;
-        AddPacketAfter(&pk->d1.nextTag, &pk->d1.nextTag, &pk->d0.nextTag);
-        pk->d0.nextTag.p[0] = 0x11000000;
-        pk->d0.nextTag.p[1] = 0x50000002;
-        pk->d0.gtag0[0] = 1 | 0x8000 | ((slong)1 << 60);
-        pk->d0.gtag0[1] = 0xE;
-        pk->d0.gtagData[0][1] = 0x3D;
-        pk->d0.vtag0[0] = 0;
-        pk->d0.vtag0[1] = 0x05000000;
-        pk->d0.vtag0[2] = 0x01000404;
-        pk->d0.vtag0[3] = 0x6C114008;
-        sceVu0UnitMatrix(s->m0);
-        s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = param->vertexScale;
-        sceVu0MulMatrix(s->m1, *param->local_world, s->m0);
-        sceVu0MulMatrix(pk->d0.localScreen, view->world_screen, s->m1);
-        if (param->type & 1) {
-            sceVu0MulMatrix(pk->d0.localLight, param->lightNormal, *param->local_world);
-            pk->d0.localLight[0][3] = pk->d0.localLight[1][3] = pk->d0.localLight[2][3] = 0.0f;
-            pk->d0.localLight[3][0] = pk->d0.localLight[3][1] = pk->d0.localLight[3][2] = 0.0f;
-            sceVu0CopyMatrix(pk->d0.lightColor, param->lightColor);
-        }
-
-        *(u_long128*)pk->d0.clipMin = *(u_long128*)view->clipMin;
-        *(u_long128*)pk->d0.clipMax = *(u_long128*)view->clipMax;
-        SetScissor(&pk->d0, view, s->vec, view->bboxClipMax[3], view->bboxClipMin[3]);
-        if (env->blendRate == 0.0f) {
-            pk->d0.fogA = env->fogA;
-            pk->d0.fogB = env->fogB;
-            pk->d0.fogMin = env->fMin;
-            pk->d0.fogMax = env->fMax;
-            pk->d0.gtagData[0][0] = env->fogColor;
-        }
-        else {
-            ccSetFogBlendColor(fog, fogCol, param->local_screen[3][3], (int)param->prim & 0x20);
-            pk->d0.fogB = 0.0f;
-            pk->d0.fogA = 0.0f;
-            pk->d0.fogMin = pk->d0.fogMax = fog;
-            pk->d0.gtagData[0][0] = fogCol;
-            param->prim |= 0x20;
-        }
-
-        pk->d0.vtag1[0] = ((spointer)mc_SetMatrix >> 3) | 0x14000000;
-        pk->d0.vtag1[1] = 0x03000000;
-        pk->d0.vtag1[2] = 0x02000200;
-        pk->d0.vtag1[3] = 0;
-        ccSys->spadAdrs = (upointer)s;
-    }
-
-    return pk;
-}
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMatrixPacket__FP16ccDrawModelParam);
 
 // Upper GIF tag word: NREG 4, PRE set, PRIM p
 inline unsigned int PrimTag(int p)
@@ -3694,58 +3336,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
 }
 
 // func is the VU0 microprogram address; VI1 returns visibility
-int _ccCheckBoundingBoxEx(sceVu0FVECTOR* vec, ccView* view, sceVu0FMATRIX localScreen, int func)
-{
-    sceVu0FVECTOR* clipMin;
-    sceVu0FVECTOR* clipMax;
-    sceVu0FVECTOR* scissorMin;
-    sceVu0FVECTOR* scissorMax;
-    int res;
-
-    scissorMax = &view->bboxClipMax;
-    scissorMin = &view->bboxClipMin;
-    clipMax = &view->clipMax;
-    clipMin = &view->clipMin;
-    __asm__ volatile(".set noreorder; \
-        wait0: nop; \
-        nop; \
-        nop; \
-        nop; \
-        nop; \
-        nop; \
-        bc2t wait0; \
-        nop; \
-        nop; \
-        ctc2.ni %1, $vi27; \
-        lqc2 $vf13, 0(%2); \
-        lqc2 $vf14, 0(%3); \
-        lqc2 $vf15, 0(%4); \
-        lqc2 $vf16, 0(%5); \
-        lqc2 $vf1, 0x0(%6); \
-        lqc2 $vf2, 0x10(%6); \
-        lqc2 $vf3, 0x20(%6); \
-        lqc2 $vf4, 0x30(%6); \
-        lqc2 $vf18, 0x0(%7); \
-        lqc2 $vf19, 0x10(%7); \
-        lqc2 $vf20, 0x20(%7); \
-        vcallmsr $vi27; \
-        nop; \
-        nop; \
-        wait1: nop; \
-        nop; \
-        nop; \
-        nop; \
-        nop; \
-        nop; \
-        bc2t wait1; \
-        nop; \
-        nop; \
-        vnop; \
-        cfc2.ni %0, $vi1"
-                     : "=r"(res)
-                     : "r"(func), "r"(clipMin), "r"(clipMax), "r"(scissorMin), "r"(scissorMax), "r"(localScreen), "r"(vec));
-    return res;
-}
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", _ccCheckBoundingBoxEx__FPA4_fP6ccViewPA4_fi);
 
 // Steps past the tag's payload, if it has one
 inline void LinkTag(_sceDmaTag* t, _sceDmaTag* next)
@@ -3788,144 +3379,9 @@ static inline int CheckBBox(ccBbox* bbox, ccDrawModelParam* param)
     return _ccCheckBoundingBoxEx((sceVu0FVECTOR*)bbox, param->view, param->local_screen, (spointer)mc0_CheckBoundingBox >> 3);
 }
 
-void ccModel::Draw(ccDrawModelParam* param)
-{
-    int bf;
-    ccModel_MatrixPacket* nmdl;
-    ccModel_MatrixPacket* smdl;
-    _sceDmaTag* mdlpk;
-    _sceDmaTag* matpk;
-    ccMaterial* nowMat;
-    unsigned int i;
-    unsigned int l_mmatNum;
-    ccMmat* l_mmat;
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__7ccModelFP16ccDrawModelParam);
+void ccModifier::Modify(ccDrawModelParam* param) {}
 
-    if (mmatNum) {
-        if (!(param->transparency < 0.0078125f)) {
-            param->vertexScale = vertexScale;
-            param->type = type;
-            param->flag = flag;
-            param->model = this;
-            sceVu0MulMatrix(param->local_screen, param->view->world_screen, *param->local_world);
-            bf = 2;
-            if (bbox) {
-                bf = CheckBBox(bbox, param);
-                if (!bf) {
-                    return;
-                }
-
-                sceVu0ApplyMatrix(param->center, param->local_screen, bbox->center);
-                param->center[0] /= param->center[3];
-                param->center[1] /= param->center[3];
-                param->center[2] /= param->center[3];
-                param->center[3] = 1.0f;
-            }
-            else {
-                param->center[0] = param->local_screen[0][3] / param->local_screen[3][3];
-                param->center[1] = param->local_screen[1][3] / param->local_screen[3][3];
-                param->center[2] = param->local_screen[2][3] / param->local_screen[3][3];
-                param->center[3] = 1.0f;
-            }
-
-            if (type & 7) {
-                param->env->SetLightMatrix(param->lightNormal, param->lightColor, (*param->local_world)[3]);
-                param->microCode = (bf == 1) ? (spointer)mc_DrawTriL >> 3 : (spointer)mc_DrawTriLC >> 3;
-            }
-            else {
-                param->microCode = (bf == 1) ? (spointer)mc_DrawTriFast >> 3 : (spointer)mc_DrawTriSFast >> 3;
-            }
-
-            param->alpha = *(ulong*)&alpha;
-            param->test = test;
-            param->flag = flag;
-            if (type & 4) {
-                DrawBoneType(param);
-                return;
-            }
-
-            l_mmatNum = mmatNum;
-            nmdl = 0;
-            l_mmat = mmat;
-            smdl = 0;
-            for (i = 0; i < l_mmatNum; i++, l_mmat++) {
-                nowMat = l_mmat->material;
-                param->t = nowMat->transparency * param->transparency;
-                if (param->t < 0.0078125f) {
-                    continue;
-                }
-
-                param->material = nowMat;
-                param->rwflag = 0;
-                param->dmaTagSize = l_mmat->dmaTagSize;
-                param->dmaTagData = l_mmat->dmaTagData;
-                param->vertexNum = l_mmat->vertexNum;
-                param->vertexData = l_mmat->vertexData;
-                param->normalData = l_mmat->normalData;
-                param->colorData = l_mmat->colorData;
-                param->stData = l_mmat->stData;
-                param->mmat = l_mmat;
-                param->mmatNum = i;
-                if (param->modifier) {
-                    param->modifier->Modify(param);
-                }
-
-                if (param->t < 0.9921875f || (param->flag & 0x20) || (nowMat->tex.texChunk ? nowMat->tex.texChunk->flag & 8 : 0)) {
-                    if (!smdl) {
-                        smdl = ccSetMatrixPacket(param);
-                        if (!smdl) {
-                            return;
-                        }
-                    }
-
-                    mdlpk = ccSetModelPacket(param);
-                    if (!mdlpk) {
-                        return;
-                    }
-
-                    matpk = ccSetMaterialPacket(param);
-                    if (!matpk) {
-                        return;
-                    }
-
-                    AddPacketAfter(mdlpk, mdlpk, &smdl->d0.nextTag);
-                    AddPacketAfter(matpk, matpk, &smdl->d0.nextTag);
-                }
-                else {
-                    param->t = 1.0f;
-                    if (!nmdl) {
-                        nmdl = ccSetMatrixPacket(param);
-                        if (!nmdl) {
-                            return;
-                        }
-                    }
-
-                    mdlpk = ccSetModelPacket(param);
-                    if (!mdlpk) {
-                        return;
-                    }
-
-                    matpk = ccSetMaterialPacket(param);
-                    if (!matpk) {
-                        return;
-                    }
-
-                    AddPacketAfter(mdlpk, mdlpk, &nmdl->d0.nextTag);
-                    AddPacketAfter(matpk, matpk, &nmdl->d0.nextTag);
-                }
-            }
-
-            if (smdl) {
-                LoadUseMaterials(this, param->layer, &smdl->d0.nextTag);
-                param->layer->sort.Add(param->center[2], &smdl->d0.nextTag, &smdl->d1.nextTag);
-            }
-
-            if (nmdl) {
-                LoadUseMaterials(this, param->layer, &nmdl->d0.nextTag);
-                AddPacketFront(param->layer, &nmdl->d0.nextTag, &nmdl->d1.nextTag);
-            }
-        }
-    }
-}
 
 void ccObj::Draw(float tp)
 {
@@ -3964,14 +3420,8 @@ void ccObj::Draw(float tp)
     }
 }
 
-int ccObj::CheckBoundingBox()
-{
-    if (model) {
-        UpdateLWMatrix();
-        return model->CheckBoundingBox(lwMatrix);
-    }
-    return 0;
-}
+#line 6436
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckBoundingBox__5ccObjFv);
 
 void ccClump::Draw()
 {
@@ -4049,199 +3499,6 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
 }
 
 // One VU1 packet: bone matrices, GS state, REFs to csBoneData
-void ccModel::DrawBoneType(ccDrawModelParam* param)
-{
-    class S {
-    public:
-        /* 0x00 */ sceVu0FMATRIX m0;
-        /* 0x40 */ sceVu0FMATRIX localLight;
-    }; /* size 0x80 */
-
-    unsigned int qwc0;
-    ccDma* dp;
-    S* s;
-    int i;
-    ccMaterial* mat;
-    ccDma* dp0;
-    float fog;
-    unsigned int fogCol;
-    ulong test1;
-    ccMaterial* matOld;
-    ccMaterial* matNow;
-
-    qwc0 = objNum * 4 + 0x1E;
-    dp = (ccDma*)param->layer->packetCtrl.GetWork((qwc0 + (mmatNum * 14 + 2)) * 16);
-    if (!dp) {
-        return;
-    }
-
-    dp0 = dp;
-    s = (S*)ccSpadAlloc(sizeof(S));
-    mat = mmat->material; // FAKEMATCH
-    param->t = mmat->material->transparency * param->transparency;
-    sceVu0MulMatrix(s->localLight, param->lightNormal, *param->local_world);
-    s->localLight[0][3] = s->localLight[1][3] = s->localLight[2][3] = 0.0f;
-    s->localLight[3][0] = s->localLight[3][1] = s->localLight[3][2] = 0.0f;
-    dp->ul128 = 0;
-    dp->dmaTag.qwc = qwc0 - 1;
-    dp->dmaTag.id = 0x10;
-    dp->ul32[2] = 0x01000404;
-    dp->ul32[3] = 0x05000000;
-    dp[1].ul32[0] = 0;
-    dp[1].ul32[1] = 0;
-    dp[1].ul32[2] = 0x13000000;
-    dp[1].ul32[3] = 0x6C140000;
-    sceVu0CopyMatrix((sceVu0FVECTOR*)&dp[2], param->local_screen);
-    sceVu0CopyMatrix((sceVu0FVECTOR*)&dp[6], param->view->world_clip);
-    sceVu0CopyMatrix((sceVu0FVECTOR*)&dp[10], s->localLight);
-    sceVu0CopyMatrix((sceVu0FVECTOR*)&dp[14], param->lightColor);
-    sceVu0CopyVector((float*)&dp[18], param->view->clipMin);
-    sceVu0CopyVector((float*)&dp[19], param->view->clipMax);
-    dp[20].ul32[0] = 0;
-    dp[20].ul32[1] = 0;
-    dp[20].ul32[2] = 0;
-    dp[20].ul32[3] = 0;
-    dp[21].ul32[0] = 0;
-    dp[21].ul32[1] = boneFlag;
-    dp[21].ul32[2] = objNum;
-    dp[21].ul32[3] = *(unsigned int*)&param->t;
-    dp[22].ul32[0] = 0;
-    dp[22].ul32[1] = 0;
-    dp[22].ul32[2] = 0;
-    dp[22].ul32[3] = ((objNum * 4) & 0xFF) << 16 | 0x6C000014;
-    dp += 23;
-    sceVu0InversMatrix2(s->m0, *param->local_world);
-    for (i = 0; i < objNum; i++) {
-        objTbl[i]->UpdateLWMatrix();
-        sceVu0MulMatrix((sceVu0FVECTOR*)dp, s->m0, objTbl[i]->lwMatrix);
-        dp += 4;
-    }
-
-    dp->ul32[0] = ((spointer)mc03_SetParam >> 3) | 0x14000000;
-    dp->ul32[1] = 0;
-    dp->ul32[2] = 0;
-    dp->ul32[3] = 0x50000006;
-    if (param->env->blendRate == 0.0f) {
-        fog = param->env->fogB + param->env->fogA * param->local_screen[3][3];
-        if (fog < param->env->fMin) {
-            fog = param->env->fMin;
-        }
-        else if (!(fog <= param->env->fMax)) {
-            fog = param->env->fMax;
-        }
-
-        fogCol = param->env->fogColor;
-    }
-    else {
-        ccSetFogBlendColor(fog, fogCol, param->local_screen[3][3], (int)param->prim & 0x20);
-        param->prim |= 0x20;
-    }
-
-    dp[1].ul64[0] = 0x8001 | ((slong)0x50000000 << 32);
-    dp[1].ul64[1] = 0xEEEEE;
-    dp[2].ul64[0] = (ulong)fog << 56;
-    dp[2].ul64[1] = 0xA;
-    dp[3].ul64[0] = fogCol;
-    dp[3].ul64[1] = 0x3D;
-    if ((param->flag & 0x20) == 0) {
-        test1 = param->test | ((slong)(mat->tex.texChunk ? (int)(mat->tex.texChunk->aref * param->t) : 0) << 4);
-    }
-    else {
-        test1 = param->test;
-    }
-
-    if (test1 & 0x10000) {
-        dp[4].ul64[0] = test1;
-        dp[4].ul64[1] = 0x47;
-        dp[5].ul64[0] = ccSys->zbuf_1;
-        dp[5].ul64[1] = 0x4E;
-        dp += 6;
-    }
-    else {
-        dp[4].ul64[0] = (test1 & ~(slong)0x70000) | 0x30000;
-        dp[4].ul64[1] = 0x47;
-        dp[5].ul64[0] = ccSys->zbuf_1 | ((slong)1 << 32);
-        dp[5].ul64[1] = 0x4E;
-        dp += 6;
-    }
-
-    dp->ul64[0] = param->alpha;
-    dp->ul64[1] = 0x42;
-    if (mat->tex.texChunk) {
-        param->prim |= 0x50;
-    }
-    else {
-        param->prim |= 0x40;
-    }
-
-    dp[1].ul128 = 0;
-    dp[1].dmaTag.id = 0x20;
-    dp[1].dmaTag.next = &dp[2].dmaTag;
-    LoadUseMaterials(this, param->layer, &dp[1].dmaTag);
-    dp += 2;
-    matOld = 0;
-    for (i = 0; i < mmatNum; i++) {
-        matNow = mmat[i].material;
-        dp->ul128 = 0;
-        dp->dmaTag.id = 0x10;
-        dp->ul32[2] = 0x30000000;
-        dp->ul32[3] = matNow->u & 0xFFF;
-        dp[1].ul32[0] = matNow->v & 0xFFF;
-        *(float*)&dp[1].ul32[1] = 1.0f;
-        *(float*)&dp[1].ul32[2] = 1.0f;
-        dp[1].ul32[3] = 0x11000000;
-        dp[2].ul32[0] = 0x64014013;
-        dp[2].ul32[1] = *(unsigned int*)&matNow->transparency;
-        dp[2].ul32[2] = 0;
-        dp[3].ul64[1] = 0xEEEEEEEEEEEEEEEEL;
-        if (matNow == matOld || !matNow->tex.texChunk) {
-            dp->dmaTag.qwc = 3;
-            dp[2].ul32[3] = 0x50000001;
-            dp[3].ul64[0] = (param->prim << 47) | 0x8000 | ((slong)0x4000 << 32);
-            dp += 4;
-        }
-        else {
-            dp->dmaTag.qwc = 8;
-            dp[2].ul32[3] = 0x50000006;
-            dp[3].ul64[0] = (param->prim << 47) | 0x8001 | ((slong)0x50004000 << 32);
-            dp[4].ul64[0] = 0;
-            dp[4].ul64[1] = 0x3F;
-            if (matNow->tex.clutChunk) {
-                dp[5].ul64[0] = *(ulong*)&matNow->tex.texChunk->tex0 | *(ulong*)&matNow->tex.clutChunk->tex0;
-            }
-            else {
-                dp[5].ul64[0] = *(ulong*)&matNow->tex.texChunk->tex0;
-            }
-
-            dp[5].ul64[1] = 6;
-            dp[6].ul64[0] = *(ulong*)&matNow->tex.texChunk->tex1 | param->tex1;
-            dp[6].ul64[1] = 0x14;
-            dp[7].ul64[0] = *(ulong*)&matNow->tex.texChunk->miptbp1;
-            dp[7].ul64[1] = 0x34;
-            dp[8].ul64[0] = *(ulong*)&matNow->tex.texChunk->clamp;
-            dp[8].ul64[1] = 8;
-            dp += 9;
-        }
-
-        matOld = matNow;
-        dp->ul128 = 0;
-        dp->dmaTag.id = 0x30;
-        dp->dmaTag.next = (_sceDmaTag*)mmat[i].csBoneData;
-        dp->dmaTag.qwc = mmat[i].csBoneSize;
-        dp->ul32[2] = 0x11000000;
-        dp++;
-    }
-
-    dp->ul128 = 0;
-    dp->dmaTag.id = 0x20;
-    if (param->t < 0.9921875f || (param->flag & 0x20) || (mat->tex.texChunk ? mat->tex.texChunk->flag & 8 : 0)) {
-        param->layer->sort.Add(param->center[2], &dp0->dmaTag, &dp->dmaTag);
-    }
-    else {
-        AddPacketFront(param->layer, &dp0->dmaTag, &dp->dmaTag);
-    }
-
-    ccSys->spadAdrs = (upointer)s;
-}
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DrawBoneType__7ccModelFP16ccDrawModelParam);
 
 #include "system/shadow.cpp"

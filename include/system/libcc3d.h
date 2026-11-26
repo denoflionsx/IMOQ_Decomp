@@ -54,9 +54,13 @@ public:
     {
     }
 
+#ifdef LIBCC3D_IMPL
+    virtual void Modify(ccDrawModelParam* param);
+#else
     virtual void Modify(ccDrawModelParam* param)
     {
     }
+#endif
 }; /* size 0x10 */
 
 class ccCoord {
