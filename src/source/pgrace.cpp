@@ -26,42 +26,13 @@ void ccPuccigusoStart(int num);
 void ccSetPuccigusoPos(float* p, float* d);
 
 // Flag markers of the race course in each root town.
-char* raceFlagMarker1[3] = { "DMY_marker39", "DMY_marker20", "DMY_marker02" };
-char* raceFlagMarker2[3] = { "DMY_marker57", "DMY_marker12", "DMY_marker39" };
-char* raceFlagMarker3[3] = { "DMY_marker12", "DMY_marker34", "DMY_marker72" };
-char* raceFlagMarker4[3] = { "DMY_marker10", "DMY_marker44", "DMY_marker40" };
-char** raceFlagMarkerTbl[5] = { 0, raceFlagMarker1, raceFlagMarker2, raceFlagMarker3, raceFlagMarker4 };
+static char* raceFlagMarker1[3] = { "DMY_marker39", "DMY_marker20", "DMY_marker02" };
+static char* raceFlagMarker2[3] = { "DMY_marker57", "DMY_marker12", "DMY_marker39" };
+static char* raceFlagMarker3[3] = { "DMY_marker12", "DMY_marker34", "DMY_marker72" };
+static char* raceFlagMarker4[3] = { "DMY_marker10", "DMY_marker44", "DMY_marker40" };
+extern "C" char** D_006D6C40[5] = { 0, raceFlagMarker1, raceFlagMarker2, raceFlagMarker3, raceFlagMarker4 };
 
-inline ccDummyPosChunk* GetMarker(char* name)
-{
-    return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
-}
-
-void ccSetRaceFlag(int no)
-{
-    ccEntryParam ep;
-    ccDummyPosChunk* dmy;
-    sceVu0FVECTOR rot;
-    char** marker;
-
-    ccEntryParamClear(&ep);
-    marker = raceFlagMarkerTbl[game->town];
-    dmy = GetMarker(marker[no]);
-    rot[0] = 0.0f;
-    rot[1] = 0.0f;
-    rot[2] = DEG2RAD(-0x8000);
-    sceVu0CopyVector(ep.pos, dmy->pos);
-    sceVu0CopyVector(ep.dirc, rot);
-    ep.id = 0x2D;
-    ep.type = 1;
-    ep.area = 0;
-    ep.areaNum = game->town;
-    ep.floor = game->floor;
-    ep.block = game->block;
-    ep.entRoot = -1;
-    ep.param[0] = no;
-    g_entCtrl->entryObject(&ep);
-}
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrace", ccSetRaceFlag__Fi);
 
 ccRaceFlag* raceFlag[3];
 
@@ -74,53 +45,8 @@ ccChar* ccEntryPgFlag(ccEntry* ent)
     return flag;
 }
 
-// Flags 1 and 2 recolor the flag model.
-static void SetFlagClut(ccEntry* ent, ccClump* clump, int no)
-{
-    char* clutName[3] = { 0, "CLT_xpflag01c1", "CLT_xpflag01c2" };
-    ccMaterialChunk* mater;
-    ccClutChunk* clut;
-    char* cp;
-    ccStream* ccsc;
-
-    if (no) {
-        ccsc = ent->ccsc;
-        cp = clutName[no];
-        if (*cp) {
-            mater = (ccMaterialChunk*)ccsc->GetChunkAdrsF("MAT_clut", 0);
-            clut = (ccClutChunk*)ccsc->GetChunkAdrsF(cp, 0);
-            clump->Duplicate(0x2000);
-            clump->ChangeClut(clut, mater);
-        }
-    }
-}
-
-ccRaceFlag::ccRaceFlag(ccEntry* ent)
-{
-    ccEntryParam* lep;
-
-    lep = ent->ep;
-    ccEntryParamCopy(&entParam, lep);
-    sceVu0CopyVector(pos, lep->pos);
-    sceVu0CopyVector(dirc, lep->dirc);
-    gimId = lep->id;
-    SetBaseParam(ccGetGimmickParam(0x2D));
-    no = lep->param[0];
-    ccsc = ent->ccsc;
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
-    SetFlagClut(ent, clump, no);
-    anm = new ccAnm;
-    anm->SetLightEnv(LIGHT_ENV_GLOBAL);
-    anm->ApplyClump(clump, ccsc);
-    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xpflnut0", 0), 0);
-    anm->SetFogSw(0);
-    deleteCmnd(1);
-    actNum = 2;
-    unk1E4 = 0;
-    passFlag = 0;
-    cnt = 0;
-    fadeAlpha = 1.0f;
-}
+extern "C" char* D_006D6C58[3] = { 0, "CLT_xpflag01c1", "CLT_xpflag01c2" };
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrace", __ct__10ccRaceFlagFP7ccEntry);
 
 unsigned char ccRaceFlag::main()
 {
@@ -260,9 +186,9 @@ ccGusoRace::ccGusoRace()
     flag[2] = raceFlag[2];
 
     modelLayer = new ccLayer(200, sysLayer.view);
-    modelLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    modelLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
     hudLayer = new ccLayer(100, sysLayer.view);
-    hudLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    hudLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
 
     countCcs = ccStream::GetCCSAdrs("xp_text");
     countAnm = new ccAnm;
@@ -352,7 +278,7 @@ void ccGusoRace::StartRace()
 
     ccPgBgmInit();
     fade = ccMenu->menuFade;
-    fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+    fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNo));
@@ -448,7 +374,7 @@ void ccGusoRace::OpeningDemo()
             if (cnt == 30) {
                 fade = ccMenu->menuFade;
 #pragma stale_hascall(0, 0, 0, 0, 0, 1, 1)
-                fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+                fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
             }
             if (cnt > 60) {
                 cnt = 0;
@@ -557,7 +483,7 @@ void ccGusoRace::Main()
     } while (!overFlag);
 
     fade = ccMenu->menuFade;
-    fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+    fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNo));
@@ -609,7 +535,7 @@ void ccGusoRace::Goal()
         break;
     case 1:
         fade = ccMenu->menuFade;
-        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNo));
@@ -755,7 +681,7 @@ void ccGusoRace::TimeOver()
     case 1:
         fade = ccMenu->menuFade;
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
-        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNo));
@@ -982,7 +908,10 @@ unsigned char ccCheckGusoRace()
     if (game->area) {
         return 0;
     }
-    return !(gusoRace == 0);
+    if (gusoRace) {
+        return 1;
+    }
+    return 0;
 }
 
 void ccInitGusoRace()
@@ -1047,7 +976,7 @@ ccGusoRaceRecord gusoRaceRecord[4][3] = {
     { { "Balmung", 0x258, 0x92 }, { "Gardenia", 0x272, 0x92 }, { "Cima", 0x286, 0x93 } },
     { { "Balmung", 0x22F, 0x94 }, { "Moonstone", 0x241, 0x95 }, { "Edajima", 0x259, 0x91 } },
     { { "Balmung", 0x1F4, 0x91 }, { "Nuke Usagimaru", 0x216, 0x96 }, { "Hayate", 0x21D, 0x97 } },
-    { { "Balmung", 0xFF, 0x98 }, { "Crim", 0x116, 0x98 }, { "Culhwh", 0x123, 0x99 } },
+    { { "Balmung", 0xF8, 0x98 }, { "Crim", 0x102, 0x98 }, { "Culhwch", 0x10E, 0x99 } },
 };
 ccGusoRaceRival gusoRaceRival[4][3] = {
     { { 0x92, { 3, 1, 1 } }, { 0x93, { 1, 3, 3 } }, { 0x91, { 2, 2, 2 } } },
