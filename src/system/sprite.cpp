@@ -11,7 +11,6 @@
 #include "system/system.h"
 #include "system/font.h"
 #include "system/sysdl.h"
-#include "include_asm.h"
 
 extern const ulong alphaBlendTbl[];
 
@@ -955,7 +954,29 @@ static inline void SetCtrl(ccSprite* s, int on, int bit)
 }
 
 #line 1017
-INCLUDE_ASM("asm/main/nonmatchings/system/sprite", MakePacketS__6ccMaskFii);
+static inline int AlphaOf(ccSprite* s)
+{
+    return (s->color[0][1] >> 32) & 0xFF;
+}
+
+void ccMask::MakePacketS(int code, int t)
+{
+    CopyTexTo(msp, this);
+    msp->SetDrawLayer(layer);
+    msp->SetTexPos(wu >> 4, wv >> 4, wi);
+    msp->SetTexelSize(su, (int)sy);
+    msp->SetDrawSize(sx, sy);
+    SetPosOf(msp, dx, dy);
+    msp->SetColor(ColorOf(this));
+    msp->SetAlpha(AlphaOf(this));
+    msp->transp = transp;
+    msp->rot = rot;
+    msp->SetCenter(cx, cy);
+    SetCtrl(msp, ctrl & 0x10, 0x10);
+    SetCtrl(msp, ctrl & 0x20, 0x20);
+    SetCtrl(msp, ctrl & 0x40, 0x40);
+    msp->MakePacket(code, t);
+}
 
 class ccSpriteZbuf {
 public:
