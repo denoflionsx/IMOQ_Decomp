@@ -838,8 +838,90 @@ ccShadowPacket* ccShadowPacket::root;
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetShadowGSReg__14ccShadowPacketFP7ccLayersssUcUc);
 
 #line 2839
-static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int flag, unsigned int mask);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", TransFrameBuffer__FP7ccLayerssUcUcUiUi);
+// The sampling helper in syslayer.cpp; retail adds the page offset in a second step
+static inline short FBuffAdrs(ccSystem* sys, int n)
+{
+    n = sys->page + 1 + n;
+    return sys->fbuffAdrs[n & 1];
+}
+
+static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int flag, unsigned int mask)
+{
+    tfb_Packet* pk;
+    sceVu0IVECTOR wpos;
+    sceVu0IVECTOR spos;
+    short sbp0;
+    short spsm;
+    short sbw0;
+    short w0;
+    short h;
+    short tbw0;
+
+    pk = (tfb_Packet*)zzGetWork(&layer->packetCtrl, sizeof(tfb_Packet) + sizeof(tfb_Gif01));
+
+    if (!pk) {
+        return; }
+    PrependShadowPacket(&layer->packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000011);
+
+    pk->nextTag.p[0] = 0;
+    pk->nextTag.p[1] = 0;
+
+    pk->vif0Tag[0] = 0;
+    pk->vif0Tag[1] = 0;
+    pk->vif0Tag[2] = 0x13000000;
+    pk->vif0Tag[3] = 0x51000010;
+
+    if (!flag) {
+        sbp0 = FBuffAdrs(ccSys, 0);
+        spsm = ccSys->fbuffType;
+    } else {
+        sbp0 = ccSys->zbuffAdrs;
+        spsm = ccSys->zbuffType;
+    }
+    sbw0 = ccSys->screenW < 64 ? 1 : ccSys->screenW / 64;
+    layer->view->GetScreenClip(spos);
+    layer->view->GetWindowPos(wpos);
+
+    w0 = 1 << tw;
+    h = 1 << th;
+    tbw0 = w0 < 64 ? 1 : w0 / 64;
+
+    ((ulong*)&pk->gif0.g0Tag)[1] = 0xEEEEEEEEEEEEEEEE;
+    ((ulong*)&pk->gif0.g0Tag)[0] = 0x800F | ((ulong)0x118B4000 << 32);
+
+    *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
+    pk->gif0.g0.framea = 0x4D;
+    *(ulong*)&pk->gif0.g0.zbuf = (slong)1 << 32;
+    pk->gif0.g0.zbufa = 0x4F;
+    *(ulong*)&pk->gif0.g0.fba = 0;
+    pk->gif0.g0.fbaa = 0x4B;
+    *(ulong*)&pk->gif0.g0.xyoffset = 0;
+    pk->gif0.g0.xyoffseta = 0x19;
+
+    *(ulong*)&pk->gif0.g0.tex1 = 0;
+    pk->gif0.g0.tex1a = 0x15;
+    *(ulong*)&pk->gif0.g0.clamp = 5;
+    pk->gif0.g0.clampa = 9;
+    *(ulong*)&pk->gif0.g0.rgbaq = 0x80808080 | ((ulong)0x3F800000 << 32);
+    pk->gif0.g0.rgbaqa = 1;
+    *(ulong*)&pk->gif0.g0.test = 0x30000;
+    pk->gif0.g0.testa = 0x48;
+
+    *(ulong*)&pk->gif0.g1[0].texflush = 0;
+    pk->gif0.g1[0].texflusha = 0x3F;
+    *(ulong*)&pk->gif0.g1[0].tex0 = ((slong)sbp0 | ((slong)sbw0 << 14) | ((slong)spsm << 20)) | (0x64000000 | ((slong)6 << 32));
+    pk->gif0.g1[0].tex0a = 7;
+    *(ulong*)&pk->gif0.g1[0].scissor = ((slong)(w0 - 1) << 16) | ((slong)(h - 1) << 48);
+    pk->gif0.g1[0].scissora = 0x41;
+    *(ulong*)&pk->gif0.g1[0].uv0 = wpos[0] | ((slong)wpos[1] << 16);
+    pk->gif0.g1[0].uv0a = 3;
+    *(ulong*)&pk->gif0.g1[0].xyz0 = 0;
+    pk->gif0.g1[0].xyz0a = 0xD;
+    *(ulong*)&pk->gif0.g1[0].uv1 = wpos[2] | ((slong)wpos[3] << 16);
+    pk->gif0.g1[0].uv1a = 3;
+    *(ulong*)&pk->gif0.g1[0].xyz1 = (w0 << 4) | ((slong)(h << 4) << 16);
+    pk->gif0.g1[0].xyz1a = 5;
+}
 #line 2894
 
 static inline void SetFillTag(sceGifTag* tag, int alpha)
