@@ -23,9 +23,18 @@ static inline void SetPosFI(ccSprite* s, float x, int y)
     s->dy = y;
 }
 
+static inline int BbsFlagLocal(int th, int msg)
+{
+    return saveData->bbsList[th][msg];
+}
+static inline int BbsFlagSD(ccSaveData* sd, int th, int msg)
+{
+    return sd->bbsList[th][msg];
+}
+
 static inline void SetBbsFlag(int th, int msg, int v)
 {
-    SaveOf()->bbsList[th][msg] = v;
+    saveData->bbsList[th][msg] = v;
 }
 
 static inline void BlinkMark(ccScrollMark* m, float y)
@@ -217,7 +226,9 @@ void ccThBBSCtrl::_CreateReadTable()
 
     for (i = 0; i < 63; i++) {
         for (k = 0; k < thTbl[i].msgNum; k++) {
-            if (BbsFlag(i, k)) {
+
+            if (BbsFlagLocal(i, k)) {
+
                 m_ThreadTbl[m_thNum] = new ccBBSThreadObj;
                 m_ThreadTbl[m_thNum]->Init(&thTbl[i], i);
                 m_thNum++;
@@ -713,8 +724,8 @@ void ccThBBSCtrl::DrawMessagePage()
     kanjiTmp->SetColor(4);
 
     thLine = 0;
-    for (; startLine < maxLine; startLine++, dateY += 16) {
-        pmsg = pth->m_msgTbl[startLine];
+    for (i = startLine; i < maxLine; i++, dateY += 16) {
+        pmsg = pth->m_msgTbl[i];
 
         kanjiTmp = m_MsgPage.m_kTitleTbl[thLine++];
         kanjiTmp->SetDrawPos(112.0f, dateY);
@@ -722,14 +733,25 @@ void ccThBBSCtrl::DrawMessagePage()
         kanjiTmp->Disp(pmsg->m_msgList->title, -1, 1.0f, 1.0f);
         kanjiTmp->SetColor(7);
 
-        if (BbsFlag(pth->m_logicalindex, pmsg->GetLogicalIndex()) == 1) {
+
+
+
+
+
+        if (BbsFlagSD(saveData, pth->GetLogicalIndex(), pmsg->GetLogicalIndex()) == 1) {
+
             m_maskBbs->SetTexPos(0, 0, 1);
             m_maskBbs->SetSize(32, 16);
             m_maskBbs->SetDrawPos(48.0f, dateY);
             m_maskBbs->MakePacket(0, 1);
         }
 
-        if (startLine == pth->m_maxVisibles - 1) {
+
+
+
+
+        if (i == pth->m_maxVisibles - 1) {
+
             m_maskBbs->SetTexPos(0, 48, 1);
             m_maskBbs->SetSize(16, 16);
             m_maskBbs->SetDrawPos(80.0f, dateY);
@@ -823,6 +845,7 @@ void ccThBBSCtrl::SelectMessage()
         m_MsgPage.msgStart = 0;
         m_MsgPage.msgLast = 0;
         InitThreadPage();
+        return;
     }
 }
 
@@ -844,15 +867,17 @@ void ccThBBSCtrl::ShowMessage()
 
     pmsg = pth->m_msgTbl[m_MsgPage.index];
 
-    if (m_MsgPage.msgStart > pmsg->m_msgList->maxLines - 7) {
-        m_MsgPage.msgStart = pmsg->m_msgList->maxLines - 7;
-    }
-    if (m_MsgPage.msgStart < 0) {
+
+    int n1 = pmsg->m_msgList->maxLines;
+    if (m_MsgPage.msgStart > n1 - 7) {
+        m_MsgPage.msgStart = n1 - 7;
+    } if (m_MsgPage.msgStart < 0) {
         m_MsgPage.msgStart = 0;
     }
     m_MsgPage.msgLast = m_MsgPage.msgStart + 10;
-    if (m_MsgPage.msgLast > pmsg->m_msgList->maxLines + 3) {
-        m_MsgPage.msgLast = pmsg->m_msgList->maxLines + 3;
+    int n2 = pmsg->m_msgList->maxLines;
+    if (m_MsgPage.msgLast > n2 + 3) {
+        m_MsgPage.msgLast = n2 + 3;
     }
 
     rmin = 0;
@@ -967,7 +992,8 @@ void ccBBSThreadObj::CreateViewTbl()
     }
 
     for (i = 0; i < m_thList->msgNum; i++) {
-        state = BbsFlag(m_logicalindex, i);
+
+        state = BbsFlagLocal(m_logicalindex, i);
         if (state) {
             if (state == 7) {
                 state = 1;
@@ -988,7 +1014,7 @@ int ccBBSThreadObj::BbsCheck()
     tbl = m_msgTbl;
 
     for (i = 0; i < m_maxVisibles; i++) {
-        if (BbsFlag(m_logicalindex, tbl[i]->GetLogicalIndex()) == 1) {
+        if (BbsFlagSD(saveData, GetLogicalIndex(), tbl[i]->GetLogicalIndex()) == 1)
             return 1;
         }
     }
@@ -1064,8 +1090,9 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
         strcpy(m_timeRankTime[rank], "Time:   ");
         strcpy(m_timeRankName[rank], "Player: ");
 
-        strcat(m_timeRankTime[rank], (const char*)SaveOf()->timeIdolRankStr[rank][1]);
-        strcat(m_timeRankName[rank], (const char*)saveData->timeIdolRankStr[rank][0]);
+
+        strcat(m_timeRankTime[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][1]);
+        strcat(m_timeRankName[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][0]);
 
         m_sentenceTbl[i] = m_timeRankTime[rank];
         m_sentenceTbl[(int)(i + 1)] = m_timeRankName[rank];
@@ -1177,12 +1204,13 @@ void ccScrollBar::SetRange(int lmin, int lmax)
     m_lmin = lmin;
     m_lmax = lmax;
 
-    if ((lmin = lmax - lmin) <= 0 || lmin < m_nPage) {
+
+    if ((lmax = lmax - lmin) <= 0 || lmax < m_nPage)
         m_bLength = m_sLength;
-    }
-    else {
-        m_bLength = m_nPage * m_sLength / lmin;
-    }
+    else
+        m_bLength = m_nPage * m_sLength / lmax;
+
+
 }
 
 void ccScrollBar::SetPos(int lpos)
