@@ -8037,16 +8037,14 @@ enter:
 
 #line 5237
 
-static inline unsigned char* TextureDataOf(ccTexChunk* tex)
-{
-    unsigned char* p;
-    if (tex->bltData) {
-        p = (unsigned char*)tex->bltData->dataAdrs;
-    } else {
-        p = 0;
+// FAKEMATCH: align the null-branch and join labels to 8 bytes in MWCC 3.0b38
+#define SET_TEXTURE_DATA(dst, tex) \
+    if ((tex)->bltData) { \
+        (dst) = (unsigned char*)(tex)->bltData->dataAdrs; \
+    } else { \
+        (dst) = 0; \
+        { int _align = level ? 1 : 2; (void)_align; } \
     }
-    return p;
-}
 
 #ifdef NON_MATCHING
 void DUNGEON::DrawMap()
@@ -8620,7 +8618,6 @@ static inline void MapBlockOf(int& bx, int& by, float y, float x)
     by = (int)(y / 750.0f);
 }
 
-#ifdef NON_MATCHING
 void DUNGEON::Draw()
 {
     int i;
@@ -8679,8 +8676,8 @@ void DUNGEON::Draw()
     worldman->SetActiveLayer(1);
     ret = MakeMiniMap(here);
     if (ret) {
-        tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-        if (tex->bltData) { texp = (unsigned char*)tex->bltData->dataAdrs; } else { texp = 0; }
+        tex = (ccTexChunk*)ccs->GetChunkAdrsF(D_0073A590, 0);
+        SET_TEXTURE_DATA(texp, tex)
         for (j = 0; j < 200; j++) {
             for (k = 199, i = 0; i < 200; k--, i++) {
                 switch (smallmap[level][i][j]) {
@@ -8731,12 +8728,6 @@ void DUNGEON::Draw()
 
     worldman->SetActiveLayer(0);
 }
-#else
-extern "C" {
-    float D_006CA840[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-}
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", Draw__7DUNGEONFv);
-#endif
 
 void DUNGEON::SetCenter(float x, float y)
 {
@@ -8822,7 +8813,6 @@ static inline int ToBlock(float v)
     return (int)(v / 750.0f);
 }
 
-#ifdef NON_MATCHING
 int DUNGEON::ShowMap()
 {
     int now;
@@ -8841,8 +8831,8 @@ int DUNGEON::ShowMap()
     sceVu0CopyVector(p, plw.pw->pos);
     MapBlock(30000.0f + -1.0f * p[1], 30000.0f + p[0]); here = realmap[level][(int)(p[0] / 750.0f)][(int)(p[1] / 750.0f)].here;
     DeleteRoom(level, here);
-    tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-    if (tex->bltData) { texp = (unsigned char*)tex->bltData->dataAdrs; } else { texp = 0; }
+    tex = (ccTexChunk*)ccs->GetChunkAdrsF(D_0073A590, 0);
+    SET_TEXTURE_DATA(texp, tex)
     for (now = 0; now < 15; now++) {
         if (animIdx[level][now].info && !minimap[level][now].flag) {
             SetRoom(level, now);
@@ -8874,12 +8864,6 @@ int DUNGEON::ShowMap()
     SetRoom(level, here);
     return 1;
 }
-#else
-extern "C" {
-    float D_006CA850[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-}
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", ShowMap__7DUNGEONFv);
-#endif
 
 int DUNGEON::CheckEntryCircle(int lvl, int idx)
 {
