@@ -88,6 +88,20 @@ public:
         sceVu0UnitMatrix(l->matrix);
         sceVu0TransMatrix(l->matrix, l->matrix, effPos);
         l->matCalcSW = 1;
+        { ccLightGrp* grp = &cc3d->lightGrp; grp->AddGrp(lgt); }
+        lgtFlag = 1;
+    }
+
+    void objAddLight()
+    {
+        ccOmniLight* l;
+
+        lgt->intensity = 1.0f + ccRandF(0.2f);
+        ccTransPosFW2LW(effPos, effPos);
+        l = lgt;
+        sceVu0UnitMatrix(l->matrix);
+        sceVu0TransMatrix(l->matrix, l->matrix, effPos);
+        l->matCalcSW = 1;
         cc3d->AddLightGrp(lgt);
         lgtFlag = 1;
     }
@@ -102,16 +116,13 @@ static const int symbolSkillTbl[16] = {
 
 static void ccDestGimSymbol(ccEntryObj* obj);
 
-inline void ItemSkill(ccChar* cp, int id, ccChar* tp)
-{
-    ccItemSkillRequest(cp, tp, id, 0);
-}
-
 static inline void UseSymbol(ccGimSymbol* sym)
 {
     ccSeOn3D(0x23, sym->pos);
     effUseSymbol(sym->effPos);
-    ItemSkill(sym, sym->skillID, sym->affectPerson);
+    ccChar* tp = sym->affectPerson;
+    int id = sym->skillID;
+    ccItemSkillRequest(sym, tp, id, 0);
 }
 
 static inline void FadeUp(int& c, int var)
@@ -426,7 +437,7 @@ void ccGimSymbol::invokeEff()
 void ccGimSymbol::symDelLight()
 {
     if (lgtFlag) {
-        cc3d->DelLightGrp(lgt);
+        { ccLightGrp* grp = &cc3d->lightGrp; grp->DelGrp(lgt); }
         lgtFlag = 0;
     }
 }
@@ -454,6 +465,8 @@ unsigned char ccGimSymbol::main()
     return ret;
 }
 
+#line 748
+#pragma opt_propagation off
 unsigned char ccGimSymbol::symMain()
 {
     if (initFlag) {
@@ -532,12 +545,14 @@ unsigned char ccGimSymbol::symMain()
     return 0;
 }
 
+#line 880
+#pragma opt_propagation on
 unsigned char ccGimSymbol::objMain()
 {
     sceVu0FVECTOR expPos;
     sceVu0FVECTOR expSpd;
     sceVu0FMATRIX lmat;
-    symAddLight();
+    objAddLight();
 
     switch (actNum) {
     case 0:
@@ -567,7 +582,11 @@ unsigned char ccGimSymbol::objMain()
             actNum = 2;
             actCnt = 0;
 
-            symDelLight();
+
+            if (lgtFlag) {
+                cc3d->DelLightGrp(lgt);
+                lgtFlag = 0;
+            }
             break;
         }
 
