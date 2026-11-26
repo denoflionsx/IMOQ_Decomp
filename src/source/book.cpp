@@ -3896,8 +3896,8 @@ void BOOK::Disp07()
 // Grunty food gimmick IDs start at 26
 static inline int FoodCount(int id)
 {
-    id -= 26;
-    return id[saveData->pucciFoodCount];
+    int idx = id - 26;
+    return saveData->pucciFoodCount[idx];
 }
 
 static inline int InuComplete()
@@ -3927,7 +3927,6 @@ static inline int FoodComplete()
 }
 
 // Ryu Book VIII: Grunty and Grunty food lists
-#ifdef NON_MATCHING
 void BOOK::Disp08()
 {
     int i;
@@ -4189,9 +4188,7 @@ void BOOK::Disp08()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp08__4BOOKFv);
-#endif
+
 #line 5231
 
 BOOK* book;
