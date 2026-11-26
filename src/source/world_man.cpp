@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.cpp"
 #include "source/world_man.h"
+#include "system/fade.h"
 
 #include "source/eventarea.h"
 #include "source/area01.h"
@@ -145,18 +146,30 @@ WORDPARAM word_a2[] = {
 };
 
 WORDPARAM word_b2[] = {
-    { "Bounded", 49, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -10, 0xFF, 0xFF },   { "Evil Eyed", 50, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, -8, 0xFF, 0xFF },
-    { "Seeker's", 51, 700, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF, -6, 0xFF, 0xFF },   { "Confused", 52, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -4, 0xFF, 0xFF },
-    { "Grieving", 53, 700, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF, -2, 0xFF, 0xFF },   { "Madness", 54, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF },
-    { "Sage's", 55, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF },      { "Promised", 56, 700, 0xFF, 0, 7, 0xFF, 0xFF, 0xFF, 6, 0xFF, 0xFF },
-    { "Fossil's", 57, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, 8, 0xFF, 0xFF },    { "Worst", 58, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, 10, 0xFF, 0xFF },
-    { "Guffawing", 176, 250, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Light Trap", 177, 250, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Soul", 178, 250, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },       { "Dusk", 179, 250, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Bemused", 180, 250, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Astigmatic", 181, 250, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Fatal", 182, 250, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },      { "Unending", 183, 250, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Survivor's", 184, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, { "Sacred", 185, 250, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Miracle", 186, 250, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "His", 187, 250, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Ghostly", 188, 250, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Vengeful", 189, 250, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Bounded", 49, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -10, 0xFF, 0xFF },
+    { "Evil-eyed", 50, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, -8, 0xFF, 0xFF },
+    { "Seeker's", 51, 700, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF, -6, 0xFF, 0xFF },
+    { "Confused", 52, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -4, 0xFF, 0xFF },
+    { "Grieving", 53, 700, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF, -2, 0xFF, 0xFF },
+    { "Madness", 54, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF },
+    { "Sage's", 55, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF },
+    { "Promised", 56, 700, 0xFF, 0, 7, 0xFF, 0xFF, 0xFF, 6, 0xFF, 0xFF },
+    { "Fossil's", 57, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, 8, 0xFF, 0xFF },
+    { "Worst", 58, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, 10, 0xFF, 0xFF },
+    { "Guffawing", 176, 250, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Light Trap", 177, 250, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Soul", 178, 250, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Dusk", 179, 250, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Bemused", 180, 250, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Astigmatic", 181, 250, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Fatal", 182, 250, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Unending", 183, 250, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Survivor's", 184, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Sacred", 185, 250, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Miracle", 186, 250, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "His", 187, 250, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Ghostly", 188, 250, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Vengeful", 189, 250, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Fantasy", 190, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
@@ -205,7 +218,7 @@ WORDPARAM word_b3[] = {
     { "Prejudiced", 225, 250, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Loose", 226, 250, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Lifeless", 227, 250, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sun Colored", 228, 250, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "Sun-colored", 228, 250, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Your", 229, 250, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Relativistic", 230, 250, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Half-boiled", 231, 250, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
@@ -277,18 +290,30 @@ WORDPARAM word_b4[] = {
 };
 
 WORDPARAM word_c4[] = {
-    { "Capsule", 107, 350, 0xFF, 9, 7, 0xFF, 0xFF, 1, 0xFF, 5, 0xFF },         { "Fate Castle", 108, 350, 0xFF, 8, 7, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF },
-    { "Scars", 109, 350, 0xFF, 7, 7, 0xFF, 0xFF, 1, 0xFF, 7, 0xFF },           { "Nobleman", 110, 350, 0xFF, 6, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
-    { "Grave Stone", 111, 350, 0xFF, 5, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },     { "Dry Sea", 112, 350, 0xFF, 4, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
-    { "Sacrifice", 113, 350, 0xFF, 3, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },       { "Fallen Angel", 114, 350, 0xFF, 2, 7, 0xFF, 0xFF, 1, 0xFF, 9, 0xFF },
-    { "Altar", 115, 350, 0xFF, 1, 7, 0xFF, 0xFF, 1, 0xFF, 10, 0xFF },          { "Fort", 281, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Stray Bull", 282, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },   { "Excavation", 283, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Duel", 284, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },         { "Secret Tower", 285, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Pure Defense", 286, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, { "Downy Growth", 287, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Safe Haven", 288, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },   { "Lyric Poet", 289, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Code", 290, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },         { "Treasury", 291, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Night Grass", 292, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },  { "Crack", 293, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Frontline", 294, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },    { "Den", 295, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Capsule", 107, 350, 0xFF, 9, 7, 0xFF, 0xFF, 1, 0xFF, 5, 0xFF },
+    { "Fate Castle", 108, 350, 0xFF, 8, 7, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF },
+    { "Scars", 109, 350, 0xFF, 7, 7, 0xFF, 0xFF, 1, 0xFF, 7, 0xFF },
+    { "Nobleman", 110, 350, 0xFF, 6, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
+    { "Gravestone", 111, 350, 0xFF, 5, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
+    { "Dry Sea", 112, 350, 0xFF, 4, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
+    { "Sacrifice", 113, 350, 0xFF, 3, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
+    { "Fallen Angel", 114, 350, 0xFF, 2, 7, 0xFF, 0xFF, 1, 0xFF, 9, 0xFF },
+    { "Altar", 115, 350, 0xFF, 1, 7, 0xFF, 0xFF, 1, 0xFF, 10, 0xFF },
+    { "Fort", 281, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Stray Bull", 282, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Excavation", 283, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Duel", 284, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Secret Tower", 285, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Pure Defense", 286, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Downy Growth", 287, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Safe Haven", 288, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Lyric Poet", 289, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Code", 290, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Treasury", 291, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Night Grass", 292, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "Crack", 293, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
+    { "Frontline", 294, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
+    { "Den", 295, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
     { "Knights", 301, 930, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
@@ -343,7 +368,7 @@ EVENTAREA_INFO eventAreaInfo[] = {
     { 41, "Detestable", "Golden", "New Truth", 0, 3, 85, 0, 0, 2, 7, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 42, "Detestable", "Golden", "Gate", 0, 3, 125, 0, 0, 2, 9, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 43, "Soaring Sky", "Bounded", "Abyss", 1, 1, 0, 0, 1, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 44, "Dolorous", "Evil Eyed", "Widow", 2, 1, 0, 0, 0, 3, 5, 2, 1, { 15, 1, 0, 0, 0, 0, 0, 0 } },
+    { 44, "Dolorous", "Evil-eyed", "Widow", 2, 1, 0, 0, 0, 3, 5, 2, 1, { 15, 1, 0, 0, 0, 0, 0, 0 } },
     { 45, "Nameless", "Seeker's", "Prairie", 2, 1, 6, 6, 0, 3, 10, 0, 1, { 1, 2, 0, 0, 0, 0, 0, 0 } },
     { 46, "Resurrecting", "Confused", "Judgment", 2, 1, 24, 24, 0, 3, 2, 1, 1, { 12, 2, 3, 1, 4, 1, 0, 0 } },
     { 47, "Merciless", "Grieving", "Furnace", 2, 1, 42, 42, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
@@ -407,7 +432,7 @@ EVENTAREA_INFO eventAreaInfo[] = {
     { 101, "Screaming", "Wind Sand's", "Fate Castle", 3, 1, 130, 110, 0, 3, 2, 1, 1, { 12, 1, 6, 3, 7, 2, 9, 2 } },
     { 102, "Cruel", "Vengeful", "Scars", 4, 1, 16, 16, 0, 3, 0, 3, 1, { 12, 1, 6, 2, 7, 2, 9, 2 } },
     { 103, "Splendid", "Emerald", "Nobleman", 4, 1, 48, 48, 0, 3, 4, 0, 1, { 0, 2, 4, 3, 8, 3, 10, 3 } },
-    { 104, "Dreaming", "Moonlit", "Grave Stone", 4, 1, 64, 65, 0, 3, 7, 2, 1, { 1, 2, 5, 3, 9, 3, 10, 3 } },
+    { 104, "Dreaming", "Moonlit", "Gravestone", 4, 1, 64, 65, 0, 3, 7, 2, 1, { 1, 2, 5, 3, 9, 3, 10, 3 } },
     { 105, "Muted", "Starving", "Dry Sea", 4, 1, 72, 72, 0, 3, 3, 0, 1, { 2, 2, 6, 3, 9, 3, 11, 3 } },
     { 106, "Rotting", "Countless", "Sacrifice", 4, 1, 80, 80, 0, 3, 8, 3, 1, { 6, 3, 7, 3, 9, 3, 10, 3 } },
     { 107, "Graceful", "Tempting", "Fallen Angel", 3, 1, 138, 110, 0, 3, 9, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
@@ -502,6 +527,14 @@ unsigned int fieldrand(unsigned int range)
     return seed % range;
 }
 
+// FAKEMATCH
+static int DroppedCount()
+{
+    return ccSys->count;
+}
+
+#line 531
+#if 0
 void MoveTexture(MOVETEX* tex, ccStream* ccs)
 {
     ccMaterial* mat;
@@ -521,6 +554,9 @@ void MoveTexture(MOVETEX* tex, ccStream* ccs)
     mat->u = Ftoi12(tex->u) - mat->chunk->cropU;
     mat->v = Ftoi12(tex->v) - mat->chunk->cropV;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/world_man", MoveTexture__FP7MOVETEXP8ccStream);
+#endif
 
 WORLD_MAN::WORLD_MAN()
 {
@@ -1201,6 +1237,8 @@ void WORLD_MAN::RoomSelect(int floor, int block)
     game->ChangeScene(-2, -2, -2, -2, floor, block);
 }
 
+#line 1219
+#if 0
 void WORLD_MAN::Enter(float* pos)
 {
     EVENTAREA_INFO* info;
@@ -1344,6 +1382,9 @@ void WORLD_MAN::Enter(float* pos)
         break;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/world_man", Enter__9WORLD_MANFPf);
+#endif
 
 void WORLD_MAN::GoField()
 {
@@ -1450,6 +1491,7 @@ static inline int CheckWeather(int fieldType, int weather)
 }
 
 // Keywords seed the rolls; keyword parameters, then event areas override
+#if 0
 void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
 {
     int i;
@@ -1555,6 +1597,9 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     dungeonLevelNum = dungeonData[wordparam->dungeonSize].levelMax;
     dungeonRoomNum = dungeonData[wordparam->dungeonSize].roomMax;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/world_man", SimGenerateCode__9WORLD_MANFiii);
+#endif
 
 void WORLD_MAN::SetGenerateCode(int w0, int w1, int w2)
 {
@@ -2007,19 +2052,19 @@ void WORLD_MAN::GO(int f)
     bgLayer[9] = new ccLayer(-30, sysLayer.view);
     bgLayer[9]->SetFrame(0, 0, 512, 384);
     objLayer = new ccLayer(0, sysLayer.view);
-    objLayer->SetFrame(0, 0, 512, 384);
+    objLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
     obj2Layer = new ccLayer(-10, sysLayer.view);
-    obj2Layer->SetFrame(0, 0, 512, 384);
+    obj2Layer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
     floorLayer = new ccLayer(-20, sysLayer.view);
-    floorLayer->SetFrame(0, 0, 512, 384);
+    floorLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
     charLayer = new ccLayer(10, sysLayer.view);
-    charLayer->SetFrame(0, 0, 512, 384);
+    charLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
     effLayer = new ccLayer(20, sysLayer.view);
-    effLayer->SetFrame(0, 0, 512, 384);
+    effLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
     refLayer = new ccLayer(30, sysLayer.view);
-    refLayer->SetFrame(0, 0, 512, 384);
+    refLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
     refLayer2 = new ccLayer(5, sysLayer.view);
-    refLayer2->SetFrame(0, 0, 512, 384);
+    refLayer2->SetFrame(0, 0, SCREEN_W, SCREEN_H);
     if (shadow) {
         delete shadow;
         shadow = 0;
