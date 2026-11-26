@@ -303,7 +303,71 @@ void ccMessage::CloseInstant()
 }
 
 #line 334
-INCLUDE_ASM("asm/main/nonmatchings/source/message", SetMsg__9ccMessageFP9ccMsgDataPc);
+// FAKEMATCH: opt_lifetimes splits sp's loop web above IRO CSE temp i*4 (flips $s2/$s3)
+#pragma opt_lifetimes on
+void ccMessage::SetMsg(ccMsgData* m, char* n)
+{
+    signed short clm;
+    int i;
+    char** sp;
+    strCnt = 0;
+    if (m->emode & 0x100) {
+        clm = -1;
+        strLine = 4;
+    } else {
+        clm = 0;
+        if (n || m->str[0]) {
+            strLine = 1;
+        } else {
+            strLine = 0;
+        }
+    }
+
+    data = m;
+    msg.emode = m->emode;
+    msg.chain = m->chain;
+    sp = &name;
+    *sp = n;
+    for (i = 0; i < 4; i++) {
+        if (m->str[i]) {
+            sp = &m->str[i];
+            sf[i] = ccKanjiStrlen(m->str[i]);
+            strClm[i] = clm;
+
+
+
+            if (sf[i] < 73) {
+
+                CopyMessageString(this, i, *sp);
+            } else {
+                sf[i] = 0;
+                msg.str[i] = 0;
+            }
+        }
+        else if (i == 0 && name) {
+            sf[i] = ccKanjiStrlen(name);
+            strClm[i] = -1;
+
+
+
+            if (sf[i] < 73) {
+
+                CopyMessageString(this, i, name);
+            } else {
+                sf[i] = 0;
+                msg.str[i] = 0;
+            }
+        } else {
+            sf[i] = 0;
+            strClm[i] = 0;
+            msg.str[i] = 0;
+        }
+
+    }
+
+    cursol = 0;
+}
+#pragma opt_lifetimes reset
 
 void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
 {
