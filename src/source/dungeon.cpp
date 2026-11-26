@@ -3813,9 +3813,6 @@ static inline void SetKanjiLayer(ccKanji* k, ccLayer* l)
     k->layer = l;
 }
 
-extern "C" const char D_0073A568[] = "c1";
-extern "C" const char D_0073A570[] = "c2";
-#ifdef NON_MATCHING
 DUNGEON::DUNGEON(int c)
 {
     int i;
@@ -3887,10 +3884,10 @@ DUNGEON::DUNGEON(int c)
     if (type == 8 || type == 9) {
         switch (worldman->GetBG()) {
         case 1:
-            SetClutList(D_0073A568);
+            SetClutList("c1");
             break;
         case 2:
-            SetClutList(D_0073A570);
+            SetClutList("c2");
             break;
         case 3:
             SetClutList("c3");
@@ -3903,10 +3900,10 @@ DUNGEON::DUNGEON(int c)
         case 1:
         case 2:
         case 3:
-            if (worldman->clutType == 3) { SetClutList(D_0073A568);
+            if (worldman->clutType == 3) { SetClutList("c1");
             }
 
-            if (worldman->clutType == 4) { SetClutList(D_0073A570);
+            if (worldman->clutType == 4) { SetClutList("c2");
             }
             break;
         }
@@ -4033,7 +4030,6 @@ DUNGEON::DUNGEON(int c)
     SetBgColor(ccSys, fog);
     cc3d->SetAmbient(amb);
     worldman->mapLayer = new ccLayer(50, 0);
-#pragma stale_hascall(1, 1, 0, 1, 0, 1)
     worldman->mapLayer->SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
     map1 = new ccMask(50, 5);
     map1->SetDrawLayer(worldman->mapLayer);
@@ -4093,7 +4089,9 @@ DUNGEON::DUNGEON(int c)
         roomdata[i].floor = maxFloor;
     }
 
-    edit = FindEditDungeon(worldman->eventAreaNumber, code);
+    // FAKEMATCH: reuse `c` (already in $s2) so `eventAreaNumber` takes $s1
+    c = code;
+    edit = FindEditDungeon(worldman->eventAreaNumber, c);
     if (edit) {
         for (i = 0; i < edit->roomnum; ++i) {
             memcpy(&roomdata[i], &edit->roomname[i], sizeof(ROOMDATA));
@@ -4142,32 +4140,33 @@ DUNGEON::DUNGEON(int c)
         firefly[i] = 0;
     }
 
+    // FAKEMATCH: bind GetChunkAdrsF result through `i` (already in $s1) so `operator new` takes $s2
     if (type == 8) {
         effccs = ccStream::GetCCSAdrs("field_eff");
         switch (worldman->GetBG()) {
         case 0:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l0_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m0_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l0_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m0_", 0), i));
             break;
         case 1:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l1_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m1_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l1_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m1_", 0), i));
             break;
         case 2:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l2_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m2_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l2_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m2_", 0), i));
             break;
         case 3:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l3_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m3_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l3_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m3_", 0), i));
             break;
         }
 
@@ -4181,32 +4180,32 @@ DUNGEON::DUNGEON(int c)
         effccs = ccStream::GetCCSAdrs("field_eff");
         switch (worldman->GetBG()) {
         case 0:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l0_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m0_", 0));
-            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s0_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l0_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m0_", 0), i));
+            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s0_", 0), i));
             break;
         case 1:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l1_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m1_", 0));
-            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s1_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l1_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m1_", 0), i));
+            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s1_", 0), i));
             break;
         case 2:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l2_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m2_", 0));
-            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s2_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l2_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m2_", 0), i));
+            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s2_", 0), i));
             break;
         case 3:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l3_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m3_", 0));
-            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s3_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l3_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m3_", 0), i));
+            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s3_", 0), i));
             break;
         }
 
@@ -4225,48 +4224,6 @@ DUNGEON::DUNGEON(int c)
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     }
 }
-#else
-extern "C" {
-    float D_006CA150[4] = { 0.2f, 0.2f, 0.2f, 1.0f };
-    float D_006CA160[4] = { 0.7f, 0.7f, 0.7f, 0.0f };
-}
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", __ct__7DUNGEONFi);
-extern "C" {
-    extern const char D_0073A590[] = "TEX_xdsmap02";
-    extern const char D_0073A5A0[] = "xallow0";
-    extern const char D_0073A5A8[] = "TEX_xallow0";
-    extern const char D_0073A5B8[] = "field_eff";
-    extern const char D_0073A5C8[] = "CMP_o_bac_l0_";
-    extern const char D_0073A5D8[] = "CMP_o_bac_m0_";
-    extern const char D_0073A5E8[] = "CMP_o_clo_l0_";
-    extern const char D_0073A5F8[] = "CMP_o_clo_m0_";
-    extern const char D_0073A608[] = "CMP_o_bac_l1_";
-    extern const char D_0073A618[] = "CMP_o_bac_m1_";
-    extern const char D_0073A628[] = "CMP_o_clo_l1_";
-    extern const char D_0073A638[] = "CMP_o_clo_m1_";
-    extern const char D_0073A648[] = "CMP_o_bac_l2_";
-    extern const char D_0073A658[] = "CMP_o_bac_m2_";
-    extern const char D_0073A668[] = "CMP_o_clo_l2_";
-    extern const char D_0073A678[] = "CMP_o_clo_m2_";
-    extern const char D_0073A688[] = "CMP_o_bac_l3_";
-    extern const char D_0073A698[] = "CMP_o_bac_m3_";
-    extern const char D_0073A6A8[] = "CMP_o_clo_l3_";
-    extern const char D_0073A6B8[] = "CMP_o_clo_m3_";
-    extern const char D_0073A6C8[] = "CMP_o_ero_l0_";
-    extern const char D_0073A6D8[] = "CMP_o_ero_m0_";
-    extern const char D_0073A6E8[] = "CMP_o_ero_s0_";
-    extern const char D_0073A6F8[] = "CMP_o_ero_l1_";
-    extern const char D_0073A708[] = "CMP_o_ero_m1_";
-    extern const char D_0073A718[] = "CMP_o_ero_s1_";
-    extern const char D_0073A728[] = "CMP_o_ero_l2_";
-    extern const char D_0073A738[] = "CMP_o_ero_m2_";
-    extern const char D_0073A748[] = "CMP_o_ero_s2_";
-    extern const char D_0073A758[] = "CMP_o_ero_l3_";
-    extern const char D_0073A768[] = "CMP_o_ero_m3_";
-    extern const char D_0073A778[] = "CMP_o_ero_s3_";
-    extern const char D_0073A788[] = "BLT_obj";
-}
-#endif
 
 DUNGEON::~DUNGEON()
 {
@@ -6691,8 +6648,8 @@ void DUNGEON::SetWater(int lvl, int idx)
         firePos[2] = -100.0f;
 
         fire[i] = new SNOW(ccs, firePos);
-        if (worldman->clutType == 3) ChangeClut(fire[i]->eff, (char*)D_0073A568);
-        if (worldman->clutType == 4) ChangeClut(fire[i]->eff, (char*)D_0073A570);
+        if (worldman->clutType == 3) ChangeClut(fire[i]->eff, "c1");
+        if (worldman->clutType == 4) ChangeClut(fire[i]->eff, "c2");
 
     }
 }
@@ -8061,7 +8018,7 @@ void DUNGEON::DrawMap()
 
     if (worldman->dungeonMapMode != 1 && worldman->specialRoom == -1) {
         if (mapHideFlag != 0) {
-            tex = (ccTexChunk*)ccs->GetChunkAdrsF(D_0073A590, 0);
+            tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
             SET_TEXTURE_DATA(texp, tex)
             for (j = 0; j < 200; j++) {
                 for (k = 199, i = 0; i < 200; k--, i++) {
@@ -8659,7 +8616,7 @@ void DUNGEON::Draw()
     worldman->SetActiveLayer(1);
     ret = MakeMiniMap(here);
     if (ret) {
-        tex = (ccTexChunk*)ccs->GetChunkAdrsF(D_0073A590, 0);
+        tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
         SET_TEXTURE_DATA(texp, tex)
         for (j = 0; j < 200; j++) {
             for (k = 199, i = 0; i < 200; k--, i++) {
@@ -8814,7 +8771,7 @@ int DUNGEON::ShowMap()
     sceVu0CopyVector(p, plw.pw->pos);
     MapBlock(30000.0f + -1.0f * p[1], 30000.0f + p[0]); here = realmap[level][(int)(p[0] / 750.0f)][(int)(p[1] / 750.0f)].here;
     DeleteRoom(level, here);
-    tex = (ccTexChunk*)ccs->GetChunkAdrsF(D_0073A590, 0);
+    tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
     SET_TEXTURE_DATA(texp, tex)
     for (now = 0; now < 15; now++) {
         if (animIdx[level][now].info && !minimap[level][now].flag) {
