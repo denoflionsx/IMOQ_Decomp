@@ -43,9 +43,9 @@ void ccSetChaosGate()
     ep.id = 0x10;
     ep.type = 1;
     ep.area = 0;
-    ep.areaNum = game->town;
-    ep.floor = game->floor;
-    ep.block = game->block;
+    ep.areaNum = game->GetTown();
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
     ep.entRoot = -1;
 
     g_entCtrl->entryObject(&ep);

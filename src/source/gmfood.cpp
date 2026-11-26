@@ -2,6 +2,7 @@
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
+#include "source/gamectrl.h"
 #include "source/gimmick.h"
 #include "source/player.h"
 #include "source/sndlib.h"
@@ -216,7 +217,9 @@ unsigned char ccGimFood::main()
             break;
         case 1:
 
-            if (actNum != 2) {
+
+
+            if (actNum != 2 && !compulsionGameOver) {
                 ccSeOn3D(0xA4, pos);
             }
 
