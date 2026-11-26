@@ -191,7 +191,7 @@ char* equipChangeStr[5] = {
     "Equipped        Leg Armor:      Available       Leg Armor:      ",
 };
 
-// Unused
+// Unused; retail's link dropped it
 char* equipMenuHelp[5];
 
 char* equipMenuWarn[2] = {
@@ -414,7 +414,7 @@ char* gtTownMenuWarn = "No servers have been registered.\0\0";
 
 char* gtListMenuWarn = "No area codes are registered.\0\0";
 
-// Unused
+// Unused; retail's link dropped it
 char* addAreaCodeStr;
 
 char* deadInfo = "Cannot be used while dead.\0\0";

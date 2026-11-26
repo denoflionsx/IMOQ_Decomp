@@ -6,10 +6,7 @@ unsigned int commseTbl[] = { 0, 25648, 1242000 };
 #include "source/seWavTbl.h"
 
 // The loader skips a sequence bank when its file offset is -1.
-#define NO_SEQUENCE_BANK                                                                                                                                                 \
-    {                                                                                                                                                                    \
-        -1, -1, -1, -1, -1, -1                                                                                                                                           \
-    }
+#define NO_SEQUENCE_BANK { -1, -1, -1, -1, -1, -1 }
 
 static SQ_LOAD typeA[10] = {
     { 0x1183800, 2272, 2832, 2848, 0, 594080 },
@@ -138,12 +135,14 @@ static SQ_LOAD piroshi[1] = {
 static char piroshiPlayType[1] = { 0 };
 
 SQ_LOAD* sqDataField[12] = {
-    typeA, typeA, typeC, typeC, typeE, typeG, typeG, typeI, typeK, typeM, typeO, piroshi,
+    typeA, typeA, typeC, typeC, typeE, typeG,
+    typeG, typeI, typeK, typeM, typeO, piroshi,
 };
 
 char* playTypeTbl[12] = {
-    typeAplayType, typeAplayType, typeCplayType, typeCplayType, typeEplayType, typeGplayType,
-    typeGplayType, typeIplayType, typeKplayType, typeMplayType, typeOplayType, piroshiPlayType,
+    typeAplayType, typeAplayType, typeCplayType, typeCplayType,
+    typeEplayType, typeGplayType, typeGplayType, typeIplayType,
+    typeKplayType, typeMplayType, typeOplayType, piroshiPlayType,
 };
 
 SQ_LOAD sqDataDungeon[11] = {

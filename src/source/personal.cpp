@@ -36,12 +36,18 @@
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"
-#include "include_asm.h"
 
-// Unused
+// Unused; retail's link dropped it
 float PARTY_RANGE;
 char* naviPointNameTable[8] = {
-    0, "DMY_gate", "DMY_merchant1", "DMY_merchant2", "DMY_merchant3", "DMY_merchant4", "DMY_merchant5", "DMY_merchant6",
+    0,
+    "DMY_gate",
+    "DMY_merchant1",
+    "DMY_merchant2",
+    "DMY_merchant3",
+    "DMY_merchant4",
+    "DMY_merchant5",
+    "DMY_merchant6",
 };
 ccAIParam spcAIParam[18] = {
     { 0, 2000.0f, 1500.0f, 180.0f, 150.0f, 30.0f, 100.0f, 50, 1, 0, 0 },
@@ -80,14 +86,28 @@ short debuffSkillAttributeTable[6] = { 169, 170, 171, 172, 173, 174 };
 short buffSkillAbilityTable[6] = { 181, 182, 183, 184, 185, 186 };
 short buffSkillAttributeTable[6] = { 187, 188, 189, 190, 191, 192 };
 char* attributeStrTbl[8] = {
-    "!", "?", "Earth", "Water", "Fire", "Wood", "Thunder", "Darkness",
+    "!",
+    "?",
+    "Earth",
+    "Water",
+    "Fire",
+    "Wood",
+    "Thunder",
+    "Darkness",
 };
 char* attributeStrTbl2[8] = {
-    "!", "?", "Wood", "Fire", "Water", "Earth", "Darkness", "Thunder",
+    "!",
+    "?",
+    "Wood",
+    "Fire",
+    "Water",
+    "Earth",
+    "Darkness",
+    "Thunder",
 };
 
 ccAISystem* ccAISys;
-// Unused
+// Unused; retail's link dropped it
 char aiMessageBuff[60];
 float aiOpenDirc;
 int checkHealSkillOtherSPCFlag;
@@ -342,11 +362,13 @@ ccAI::ccAI(int spcID)
 
 }
 
+#line 483
 void ccAI::Imprint(int spcID)
 {
     param = &spcAIParam[spcID];
 }
 
+#line 490
 // Per-frame AI update; result unset unless alive or a ghost
 int ccAI::Brains()
 {
@@ -1128,6 +1150,7 @@ int ccAI::ActInField()
     return 0;
 }
 
+#line 1239
 // Beacon route until near the leader, then follow
 int ccAI::ActInDungeon()
 {
@@ -2306,6 +2329,7 @@ move:
     return 0;
 }
 
+#line 2647
 // Scripted remote command; remoteFlag set while running
 int ccAI::ManualControl()
 {
@@ -2323,17 +2347,20 @@ int ccAI::ManualControl()
     switch (remoteCmd) {
     case 0:
 
+
         sp->moveFlag = 0;
         sp->runFlag = 0;
+
+
 
         ccSetDirc(&dirc[2], DEG2RAD(gDeg), gRotSp);
 
         if (sp->stopFlag & (gDeg == RAD2DEG(dirc[2]))) {
             remoteFlag = 0;
-        }
-        else {
+        } else {
             remoteFlag = 1;
         }
+
 
         sceVu0CopyVector(sp->dirc, dirc);
         break;
@@ -2341,11 +2368,12 @@ int ccAI::ManualControl()
     case 2:
         if (remoteCmd == 2) {
             rflag = 0;
-        }
-        else {
+        } else {
             rflag = 1;
         }
         if (gPoint == -1) {
+
+
             if ((dd = MoveP2P(pos, gPos, rflag)) < 50.0f) {
                 sp->moveFlag = 0;
                 sp->runFlag = 0;
@@ -2353,6 +2381,7 @@ int ccAI::ManualControl()
                 remoteFlag = 1;
                 gDeg = RAD2DEG(dirc[2]);
             }
+
         }
         else {
             if (gPoint != -2) {
@@ -2360,17 +2389,20 @@ int ccAI::ManualControl()
                 gPoint = -2;
             }
 
+
             navi.GetDestination(tp);
             dd = MoveP2P(pos, tp, rflag);
 
+
             if (dd < 50.0f) {
-                if (!navi.finishFlag) {
-                    navi.landmark++;
-                }
+                if (!navi.finishFlag) navi.landmark++;
+
 
                 if (navi.step <= navi.landmark) {
+
                     navi.finishFlag = 1;
                     lastMarker = navi.name;
+
 
                     sp->moveFlag = 0;
                     sp->runFlag = 0;
@@ -2386,12 +2418,10 @@ int ccAI::ManualControl()
         if (sp->actNum == 2) {
             remoteCmd = 0;
             remoteFlag = 0;
-        }
-        else if (sp->actNum == 14) {
+        } else if (sp->actNum == 14) {
             sp->TransferIn();
             remoteFlag = 1;
-        }
-        else {
+        } else {
             remoteFlag = 1;
         }
         break;
@@ -2400,12 +2430,10 @@ int ccAI::ManualControl()
         if (sp->actNum == 14) {
             remoteCmd = 0;
             remoteFlag = 0;
-        }
-        else if (sp->actNum != 12) {
+        } else if (sp->actNum != 12) {
             sp->TransferOut();
             remoteFlag = 1;
-        }
-        else {
+        } else {
             remoteFlag = 1;
         }
         break;
@@ -2414,19 +2442,13 @@ int ccAI::ManualControl()
         if (sp->actNum != 14) {
             if (sp->actNum != 12) {
                 sp->TransferOut();
-                if (sp->partyFlag == 1) {
-                    resignParty(sp->base->id);
-                }
-                else {
-                    disbandSpc(sp->base->id);
-                }
-                sp->partyFlag = -2;
+                if (sp->partyFlag == 1) resignParty(sp->base->id);
+                else { disbandSpc(sp->base->id);
+                } sp->partyFlag = -2;
                 remoteFlag = 1;
-            }
-            else {
+            } else {
                 remoteFlag = 1;
-            }
-        }
+            } }
         break;
     case 6:
 
@@ -2445,7 +2467,9 @@ int ccAI::ManualControl()
             sp->actNum = 2;
             sp->actNumOld = -1;
 
+
             if (sp->condition.dead == 0 || sp->condition.dead == 5) {
+
                 sp->bodyHit.HitEnable();
             }
         }
@@ -2460,13 +2484,17 @@ int ccAI::ManualControl()
     return 0;
 }
 
+#line 2802
 void ccAI::SetDircZ(unsigned short dd)
 {
     ccSpcChar* sp;
     sceVu0FVECTOR dirc;
 
+
+
     sp = (ccSpcChar*)bodyPtr;
     sceVu0CopyVector(dirc, sp->dirc);
+
 
     gDeg = dd;
     dirc[2] = DEG2RAD(dd);
@@ -2476,23 +2504,23 @@ void ccAI::SetDircZ(unsigned short dd)
 unsigned short fpAngleOffset[4] = { 0x0000, 0x5000, 0xB000, 0x8000 };
 float fpOkRange = 120.0f;
 
+#line 2822
 void ccAI::FollowPlayer()
 {
     short angle;
-    float dd;
-    float xx;
-    float yy;
-    float dist;
-    sceVu0FVECTOR tp;
-    sceVu0FVECTOR pp;
-    sceVu0FVECTOR posP;
-    sceVu0FVECTOR dirc;
-    ccSpcChar* bp;
-    ccSpcChar* lp;
+    float dd; float xx;
+    float yy; float dist;
+    sceVu0FVECTOR tp; sceVu0FVECTOR pp;
+    sceVu0FVECTOR posP; sceVu0FVECTOR dirc;
+    ccSpcChar* bp; ccSpcChar* lp;
     lp = (ccSpcChar*)getPartyMenberChar(0);
     bp = (ccSpcChar*)bodyPtr;
 
+
+
     if (ccCheckTarget(lp) == 0) {
+
+
         bp->moveFlag = 0;
         bp->runFlag = 0;
         followSW = 0;
@@ -2500,8 +2528,12 @@ void ccAI::FollowPlayer()
         return;
     }
 
+
+
     sceVu0CopyVector(posP, bp->posP);
     sceVu0CopyVector(dirc, bp->dirc);
+
+
 
     if (bp->moveFlag) {
         // Party slot, offset from the leader's facing
@@ -2525,13 +2557,21 @@ void ccAI::FollowPlayer()
         tp[2] = 0.0f;
         dist = sqrtf(sceVu0InnerProduct(tp, tp));
 
+
         if (distPl > 200.0f) {
             dirc[2] = dd;
         }
-    }
-    else {
+    } else {
         dist = distPl;
     }
+
+
+
+
+
+
+
+
 
     switch (game->area) {
     case 2:
@@ -2543,12 +2583,22 @@ void ccAI::FollowPlayer()
 
             sceVu0CopyVector(g, lp->pos);
 
+
             n = navi.PathFindingInDungeon(s, g);
             if (n > 0) {
                 return;
             }
 
+
+
+
             if (bp->moveFlag) {
+
+
+
+
+
+
                 bp->moveFlag = 0;
                 bp->runFlag = 0;
             }
@@ -2559,36 +2609,56 @@ void ccAI::FollowPlayer()
         int n;
         sceVu0FVECTOR g;
 
+
+
         sceVu0CopyVector(g, lp->pos);
         n = CheckFrontObstacleF(g);
 
         if (n > 0) {
+
             if (detourCnt <= 0) {
                 dirc[2] = aiOpenDirc;
 
                 sceVu0CopyVector(bp->dirc, dirc);
 
-                if (n == 2) {
-                    detourCnt = 60;
-                }
-                else if (detourCnt <= 0) {
-                    detourCnt = 30;
-                }
-            }
-            else if (n == 2) {
+                if (n == 2) detourCnt = 60;
+                else if (detourCnt <= 0) detourCnt = 30;
+            } else if (n == 2) {
                 detourCnt = 60;
             }
-        }
-        else if (n == 0 && detourCnt > 5) {
+        } else if (n == 0 && detourCnt > 5) {
             detourCnt = 5;
         }
         break;
     }
     }
 
+
+
     if (bp->moveFlag) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (dist < 70.0f || distPl < fpOkRange) {
+
+
             goBackFlag = 0;
+
 
             if (lp->moveFlag == 1 && !lp->runFlag && dist > 20.0f) {
                 bp->runFlag = 0;
@@ -2599,14 +2669,17 @@ void ccAI::FollowPlayer()
                 bp->moveFlag = 0;
                 bp->runFlag = 0;
             }
-        }
-        else {
+
+        } else {
             bp->moveFlag = 1;
 
             if (dist < 50.0f && bp->runFlag == 1) {
                 bp->runFlag = 0;
-            }
-            else if (dist > 250.0f && !bp->runFlag) {
+
+
+            } else if (dist > 250.0f && !bp->runFlag) {
+
+
                 if (!lp->moveFlag || lp->runFlag == 1) {
                     bp->runFlag = 1;
                 }
@@ -2614,12 +2687,19 @@ void ccAI::FollowPlayer()
         }
     }
     else if (dist > 280.0f) {
+
+
+
+
         if (bp->CheckAction(1)) {
+
             bp->moveFlag = 1;
+
 
             if (!lp->moveFlag || lp->runFlag == 1) {
                 bp->runFlag = 1;
             }
+
 
             if (dist > 350.0f) {
                 bp->runFlag = 1;
@@ -2627,32 +2707,36 @@ void ccAI::FollowPlayer()
         }
     }
     else {
+
         goBackFlag = 0;
 
         bp->moveFlag = 0;
     }
 
-    if (detourCnt <= 0) {
-        sceVu0CopyVector(bp->dirc, dirc);
-    }
-}
 
+
+    if (detourCnt <= 0) sceVu0CopyVector(bp->dirc, dirc);
+}
+#line 2958
+
+#line 3036
 // Backs away to about 260 units
 void ccAI::LeavePlayer()
 {
     short angle;
-    float dd;
-    float dist;
-    sceVu0FVECTOR tp;
-    sceVu0FVECTOR pp;
+    float dd; float dist;
+    sceVu0FVECTOR tp; sceVu0FVECTOR pp;
     sceVu0FVECTOR posP;
     sceVu0FVECTOR dirc;
-    ccSpcChar* bp;
-    ccSpcChar* lp;
+    ccSpcChar* bp; ccSpcChar* lp;
     lp = (ccSpcChar*)getPartyMenberChar(0);
     bp = (ccSpcChar*)bodyPtr;
 
+
+
     if (ccCheckTarget(lp) == 0) {
+
+
         bp->moveFlag = 0;
         bp->runFlag = 0;
         followSW = 0;
@@ -2660,8 +2744,11 @@ void ccAI::LeavePlayer()
         return;
     }
 
+
+
     sceVu0CopyVector(posP, bp->posP);
     sceVu0CopyVector(dirc, bp->dirc);
+
 
     sceVu0CopyVector(posP, bp->posP);
     sceVu0CopyVector(tp, lp->posP);
@@ -2672,6 +2759,7 @@ void ccAI::LeavePlayer()
     dist = distPl;
 
     if (bp->moveFlag) {
+
         if (dist < 200.0f) {
             dirc[2] = dd;
         }
@@ -2679,6 +2767,7 @@ void ccAI::LeavePlayer()
     else {
         dirc[2] = dd;
     }
+
 
     switch (game->area) {
     case 2:
@@ -2688,6 +2777,7 @@ void ccAI::LeavePlayer()
             sceVu0SubVector(pp, posP, tp);
             sceVu0Normalize(pp, pp);
             sceVu0ScaleVector(pp, pp, 280.0f);
+
 
             if (navi.PathFindingInDungeon(posP, pp)) {
                 return;
@@ -2700,9 +2790,15 @@ void ccAI::LeavePlayer()
         }
     default:
 
+
+
         if (bp->moveFlag) {
+
             if (dist > 260.0f) {
+
+
                 goBackFlag = 0;
+
 
                 dirc[2] = DEG2RAD(RAD2DEG(dirc[2]) + 0x7FFF + 1);
                 sceVu0CopyVector(bp->dirc, dirc);
@@ -2711,17 +2807,18 @@ void ccAI::LeavePlayer()
             }
         }
         else if (dist < 150.0f) {
+
             if (bp->CheckAction(1)) {
                 bp->moveFlag = 1;
             }
         }
 
-        if (bp->moveFlag) {
-            sceVu0CopyVector(bp->dirc, dirc);
-        }
-        break;
-    }
+
+
+        if (bp->moveFlag) sceVu0CopyVector(bp->dirc, dirc);
+        break; }
 }
+#line 3135
 
 // Detours: path finding in dungeons, open direction on fields
 void ccAI::FollowTarget(ccChar* target)
@@ -2846,6 +2943,7 @@ void ccAI::FollowTarget(ccChar* target)
     }
 }
 
+#line 3294
 void ccAI::FollowTargetTown(ccChar* target)
 {
     short ds;
@@ -2854,8 +2952,14 @@ void ccAI::FollowTargetTown(ccChar* target)
     sceVu0FVECTOR posP;
     sceVu0FVECTOR dirc;
     if (ccCheckTarget(target) != 0) {
+
+
+
+
+
         sceVu0CopyVector(posP, bodyPtr->posP);
         sceVu0CopyVector(dirc, bodyPtr->dirc);
+
 
         sceVu0CopyVector(tp, target->pos);
         ccTransPosW2P(tp, tp);
@@ -2864,17 +2968,24 @@ void ccAI::FollowTargetTown(ccChar* target)
         ds += 0x4000;
         dircTg = DEG2RAD(ds);
 
+
+
+
         ap[2] = 0.0f;
 
         distTg = (int)(sqrtf(sceVu0InnerProduct(ap, ap)) - bodyPtr->GetBaseParam()->width - target->GetBaseParam()->width);
+
 
         if (((ccSpcChar*)bodyPtr)->CheckAction(2) && distTg > param->noTurnRange) {
             dirc[2] = dircTg;
         }
 
+
         sceVu0CopyVector(bodyPtr->dirc, dirc);
 
+
         if (((ccSpcChar*)bodyPtr)->moveFlag) {
+
             if (distTg < 50.0f) {
                 ((ccSpcChar*)bodyPtr)->moveFlag = 0;
 
@@ -2885,11 +2996,13 @@ void ccAI::FollowTargetTown(ccChar* target)
         else if (((ccSpcChar*)bodyPtr)->CheckAction(1) && distTg > 180.0f) {
             ((ccSpcChar*)bodyPtr)->moveFlag = 1;
 
+
             ((ccSpcChar*)bodyPtr)->runFlag = 1;
         }
     }
 }
 
+#line 3464
 void ccAI::FollowBeacon()
 {
     ccSpcChar* bp;
@@ -2904,19 +3017,24 @@ void ccAI::FollowBeacon()
     navi.GetDestination(tp);
     dd = MoveP2P(mp, tp, 1);
 
+
     if (dd < 150.0f) {
-        if (!navi.finishFlag) {
-            navi.landmark++;
-        }
+        if (!navi.finishFlag) navi.landmark++;
+
 
         if (navi.step <= navi.landmark) {
+
             navi.finishFlag = 1;
             lastMarker = navi.name;
 
+
             if (navi.GetName()) {
+
+
                 dp = NaviPoint(naviPointNameTable[navi.GetName()]);
                 SetTargetPosDirc(dp->pos);
             }
+
 
             bp->moveFlag = 0;
             bp->runFlag = 0;
@@ -2929,8 +3047,38 @@ void ccAI::FollowBeacon()
             }
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 3540
 void ccAI::FollowTargetDirc(ccChar* target)
 {
     short ds;
@@ -2939,9 +3087,16 @@ void ccAI::FollowTargetDirc(ccChar* target)
     sceVu0FVECTOR posP;
     sceVu0FVECTOR dirc;
     if (ccCheckTarget(target) != 0) {
+
+
         if (target->condition.dead != 1) {
+
+
+
+
             sceVu0CopyVector(posP, bodyPtr->posP);
             sceVu0CopyVector(dirc, bodyPtr->dirc);
+
 
             sceVu0CopyVector(tp, target->posP);
             sceVu0SubVector(ap, tp, posP);
@@ -2949,37 +3104,51 @@ void ccAI::FollowTargetDirc(ccChar* target)
             ds += 0x4000;
             dircTg = DEG2RAD(ds);
 
+
+
+
             ap[2] = 0.0f;
 
             distTg = (int)TargetGap(ap, target->base);
+
 
             if (((ccSpcChar*)bodyPtr)->CheckAction(2) && distTg > param->noTurnRange) {
                 dirc[2] = dircTg;
             }
 
+
             sceVu0CopyVector(bodyPtr->dirc, dirc);
-        }
-    }
+        } }
 }
 
+#line 3583
 int ccAI::TownNavigator(float* goal, float* start, int dest)
 {
+
+
     ccNaviGetLandmarkPos(goal, ccNaviSearchLandmark(dest));
     return navi.RouteSearchByMap(start, goal);
 }
 
+#line 3592
 int ccAI::TownNavigatorPoint(float* goal, float* start, int n)
 {
+
+
     ccNaviGetLandmarkPos(goal, n);
     return navi.RouteSearchByMap(start, goal);
 }
 
+#line 3601
 int ccAI::TownNavigatorPos(float* start, float* goal)
 {
+
+
     return navi.RouteSearchByMap(start, goal);
 }
 
 // Returns remaining distance less body radius
+#line 3618
 float ccAI::MoveP2P(float* p1, float* p2, int runFlag)
 {
     short ds;
@@ -2990,43 +3159,76 @@ float ccAI::MoveP2P(float* p1, float* p2, int runFlag)
 
     sceVu0CopyVector(deg, bodyPtr->dirc);
 
+
     sceVu0SubVector(ap, p2, p1);
     ds = RAD2DEG(atan2f(ap[0], -ap[1]));
     dircP = DEG2RAD(ds);
 
+
+
     ap[2] = 0.0f;
 
+
     distP = (int)(sqrtf(sceVu0InnerProduct(ap, ap)) - ((ccSpcChar*)bodyPtr)->bodyHit.radius);
+
+
 
     if (((ccSpcChar*)bodyPtr)->CheckAction(2) && distP >= ((ccSpcParam*)bodyPtr->personality)->velocity) {
         deg[2] = dircP;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (!((ccSpcChar*)bodyPtr)->moveFlag) {
+
+
         if (((ccSpcChar*)bodyPtr)->CheckAction(1) && distP > ((ccSpcParam*)bodyPtr->personality)->velocity) {
             ((ccSpcChar*)bodyPtr)->moveFlag = 1;
 
+
+
             ((ccSpcChar*)bodyPtr)->runFlag = runFlag != 0;
         }
-    }
-    else if (runFlag) {
+
+    } else if (runFlag) {
+
+
         ((ccSpcChar*)bodyPtr)->runFlag = runFlag != 0;
     }
+
 
     sceVu0CopyVector(bodyPtr->dirc, deg);
 
     return distP;
 }
 
+#line 3691
 // Gap between body cylinders; 100000 if invalid
 float ccAI::DistanceToTarget(ccChar* tt)
 {
-    sceVu0FVECTOR ap;
-    sceVu0FVECTOR tp;
-    float result;
+    sceVu0FVECTOR ap; sceVu0FVECTOR tp; float result;
     result = 100000.0f;
 
+
     if (ccCheckTarget(tt)) {
+
         sceVu0CopyVector(ap, bodyPtr->posP);
         sceVu0CopyVector(tp, tt->posP);
         sceVu0SubVector(ap, tp, ap);
@@ -3036,11 +3238,14 @@ float ccAI::DistanceToTarget(ccChar* tt)
         result = sqrtf(sceVu0InnerProduct(ap, ap)) - (tt->GetBaseParam()->width + bodyPtr->GetBaseParam()->width);
     }
 
+
     return result;
 }
 
+#line 3741
 float ccAI::DirectionOfTarget(ccChar* tt)
 {
+
     sceVu0FVECTOR ap;
     sceVu0FVECTOR tp;
 
@@ -3048,8 +3253,7 @@ float ccAI::DirectionOfTarget(ccChar* tt)
     if (!tt) {
         if (targetPtr) {
             tt = targetPtr;
-        }
-        else {
+        } else {
             sceVu0CopyVector(ap, bodyPtr->dirc);
             return ap[2];
         }
@@ -3060,8 +3264,10 @@ float ccAI::DirectionOfTarget(ccChar* tt)
     return atan2f(ap[0], -ap[1]);
 }
 
+#line 3787
 void ccAI::SetTargetPosDirc(float* tp)
 {
+
     sceVu0FVECTOR ap;
     sceVu0FVECTOR bp;
 
@@ -3106,11 +3312,14 @@ void ccAI::Greeting(ccChar* target, int n)
 
 }
 
+#line 3870
 void ccAI::ManualMode()
 {
     sceVu0FVECTOR dirc;
 
+
     manualSW = 1;
+
 
     sceVu0CopyVector(dirc, bodyPtr->dirc);
     gDeg = RAD2DEG(dirc[2]);
@@ -3118,26 +3327,28 @@ void ccAI::ManualMode()
     remoteCmd = 0;
 }
 
+#line 3887
 void ccAI::SetRemoteCmd(int cmd)
 {
+
     sceVu0FVECTOR dirc;
 
     remoteCmd = cmd;
     remoteFlag = 1;
 
     if (cmd == 0) {
+
         sceVu0CopyVector(dirc, bodyPtr->dirc);
         gDeg = RAD2DEG(dirc[2]);
-    }
-    else if (cmd == 5) {
-        if (((ccSpcChar*)bodyPtr)->partyFlag == 0) {
-            ((ccSpcChar*)bodyPtr)->partyFlag = -2;
-        }
+    } else if (cmd == 5) {
+        if (((ccSpcChar*)bodyPtr)->partyFlag == 0) { ((ccSpcChar*)bodyPtr)->partyFlag = -2; }
     }
 }
 
+#line 3907
 void ccAI::SetGoalPos(float* v, int t)
 {
+
     sceVu0FVECTOR pos;
 
     switch (t) {
@@ -3311,6 +3522,7 @@ toStrategy6:
 
 #line 4019
 
+#line 4080
 // Refuses with a line; acknowledge-only commands just close
 int ccAI::ChatCommandFulfilCheck()
 {
@@ -3558,6 +3770,7 @@ cancel:
 
 #line 4171
 
+#line 4327
 // State machine; restores party strategy after battle
 void ccAI::ChatCommand()
 {
@@ -3777,6 +3990,7 @@ clear:
 
 #line 4317
 
+#line 4604
 // Returns 1 if it acts itself; sid 0 means any curable
 int ccAI::CureSPC(ccChar* target, int sid)
 {
@@ -3892,6 +4106,7 @@ int ccAI::CureSPC(ccChar* target, int sid)
 
 #line 4406
 
+#line 4719
 // Any curable condition when sid is 0
 int ccAI::CureOtherSPC(int sid)
 {
@@ -4014,6 +4229,7 @@ int ccAI::CureOtherSPC(int sid)
 
 #line 4494
 
+#line 4841
 // Returns 1 if it acts itself
 int ccAI::CureOnlyCharmConfusionOtherSPC(int danger)
 {
@@ -4598,6 +4814,8 @@ int ccAI::CurePoisonCurseSPC(int danger)
 
 #line 4738
 
+
+#line 5186
 // Table: -1 ability group, -2 attribute group; returns 1 if scheduled
 int ccAI::ChatCommandDeBuffPlz()
 {
@@ -4763,6 +4981,7 @@ int ccAI::ChatCommandDeBuffPlz()
 
 #line 4828
 
+#line 5347
 // Also closes the command on success
 int ccAI::ChatCommandBuffPlz()
 {
@@ -4941,17 +5160,26 @@ done:
 
 #line 4923
 
+#line 5526
 void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
 {
+
+
     if (!manualSW) {
+
+
         if (message) {
+
+
             ChatMessageModify(message, temp, arg1, arg2);
 
-            chatRequest = 1;
-        }
-    }
-}
 
+            chatRequest = 1;
+        } }
+}
+#line 4933
+
+#line 5545
 // Escapes: #0 player, #1 name (player if null), #a/#b args
 void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
 { int n; char* mp; char* np;
@@ -5070,8 +5298,11 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
     *np = 0;
 }
 
+#line 5665
 void ccAI::ChatMessageSender()
 {
+
+
     if (checkPartyAnnihilation()) {
         return;
     }
@@ -5080,21 +5311,28 @@ void ccAI::ChatMessageSender()
         chatRequest = 0;
     }
 
+
     if (arrivalChatCnt >= 0) {
         if (arrivalChatCnt == 0) {
+
+
             if (!game->inBattle) {
+
+
                 switch (game->area) {
+
+
                 case 2:
                     if (worldman->GetFieldType() != 4 || game->dungeon) {
                         break;
                     }
 
+
                 case 1:
                     if (!game->areaPrev) {
                         if (ccCheckGtHack()) {
                             ChatMessageEnteredField();
-                        }
-                        else {
+                        } else {
                             ChatMessageEnteredField();
                         }
                     }
@@ -5106,6 +5344,8 @@ void ccAI::ChatMessageSender()
                 }
             }
         }
+
+
 
         arrivalChatCnt--;
     }
@@ -5147,6 +5387,7 @@ void ccAI::AffectMessages(int words, ccChar* pp, int sid)
     }
 }
 
+#line 5752
 // On fields, breaks off if too far from the leader
 void ccAI::AttackTarget(ccChar* target)
 {
@@ -5306,6 +5547,7 @@ ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
     return rp;
 }
 
+#line 5908
 // Field bosses always count; forceFlag ignores caution range
 ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
 {
@@ -5473,58 +5715,71 @@ nextEnemy:
 
 #line 6015
 
+#line 6255
 // Charm swaps sides; confusion targets everyone
 int ccAI::CountTargetInArea(int targetType, float range)
 {
     class S {
     public:
-        float dist;
-        sceVu0FVECTOR posP0;
+        float dist; sceVu0FVECTOR posP0;
         sceVu0FVECTOR posP1;
         sceVu0FVECTOR posW0;
         sceVu0FVECTOR posW1;
         sceVu0FVECTOR posWS;
-    };
-    S* s;
-    ccChar* cmnd;
-    ccEntryObj* cmndE;
-    ccCondition* cp;
-    float zOfst;
-    int result;
+    }; S* s; ccChar* cmnd;
+    ccEntryObj* cmndE; ccCondition* cp;
+    float zOfst; int result;
     s = (S*)ccSpadAlloc(sizeof(S));
+
+
+
+
 
     result = 0;
 
+
+
     sceVu0CopyVector(s->posP0, bodyPtr->posP);
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
-    zOfst = 0.8f * bodyPtr->base->height;
-    s->posW0[2] += zOfst;
+    zOfst = 0.8f * bodyPtr->base->height; s->posW0[2] += zOfst;
 
     cp = bodyPtr->GetCondition();
 
+
     if (bodyPtr->condition.charm) {
-        if (targetType & 6) {
-            targetType = 0xE0;
-        }
-        else if (targetType & 0xE0) {
-            targetType = 6;
-        }
+        if (targetType & 6) targetType = 0xE0;
+        else if (targetType & 0xE0) targetType = 6;
     }
+
 
     if (cp->confusion) {
         targetType = 0xE6;
     }
 
+
     if (targetType & 6) {
-        cmnd = cmndPcRoot;
-        if (cmnd) {
+        cmnd = cmndPcRoot; if (cmnd) {
+
             while (cmnd) {
                 if ((targetType & cmnd->base->type) && cmnd != bodyPtr) {
                     if (!cmnd->condition.dead) {
+
+
                         if (game->area == 2) {
                             sceVu0CopyVector(s->posWS, s->posW0);
                             sceVu0CopyVector(s->posW1, cmnd->pos);
                             s->posW1[2] += 0.8f * bodyPtr->base->height;
+
+
+
+
+
+
+
+
+
+
+
 
                             if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
                                 goto nextPc;
@@ -5537,32 +5792,44 @@ int ccAI::CountTargetInArea(int targetType, float range)
                         s->posP1[3] = 1.0f;
                         s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
 
-                        if (s->dist <= range) {
-                            result++;
-                        }
+                        if (s->dist <= range) result++;
                     }
                 }
-            nextPc:
+nextPc:
                 cmnd = cmnd->cmndLink;
             }
         }
     }
 
+
     if (targetType & 0xE0) {
+
         if (g_entCtrl->enNum) {
             cmndE = g_entCtrl->enHead;
 
             while (cmndE) {
                 if ((targetType & cmndE->base->type) && cmndE != bodyPtr) {
                     if (cmndE->condition.dead <= 1) {
+
+
                         if (game->area == 2) {
                             sceVu0CopyVector(s->posWS, s->posW0);
                             sceVu0CopyVector(s->posW1, cmndE->pos);
                             s->posW1[2] += 0.8f * bodyPtr->base->height;
 
+
+
+
+
+
+
+
+
+
+
+
                             if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
-                                goto nextEnemy;
-                            }
+                                goto nextEnemy; }
                         }
 
                         sceVu0CopyVector(s->posP1, cmndE->pos);
@@ -5572,12 +5839,10 @@ int ccAI::CountTargetInArea(int targetType, float range)
                         s->posP1[3] = 1.0f;
                         s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
 
-                        if (s->dist <= range) {
-                            result++;
-                        }
+                        if (s->dist <= range) result++;
                     }
                 }
-            nextEnemy:
+nextEnemy:
                 cmndE = cmndE->next;
             }
         }
@@ -5587,26 +5852,35 @@ int ccAI::CountTargetInArea(int targetType, float range)
 
     return result;
 }
+#line 6111
 
 // Tells the party; returns -1 on level loss, 1 on gain
+#line 6414
 int ccAI::levelCheck()
 {
     int result = 0;
     ccSpcChar* bp = (ccSpcChar*)bodyPtr;
 
+
     if (!manualSW && bp->actNum != 14) {
+
+
         if (bp->base->level < levelOld) {
             ccAISysMsgSendP(0x10009, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
             result = -1;
-        }
-        else if (levelOld < bp->base->level) {
+
+
+        } else if (levelOld < bp->base->level) {
             ccAISysMsgSendP(0x1000A, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
             result = 1;
         }
     }
 
+
+
     levelOld = bp->base->level;
     return result;
+
 }
 
 // Nearest living enemy in caution range without sid
@@ -5731,9 +6005,51 @@ ccChar* ccAI::SearchBuffUnusedFellow(int sid)
     return ret;
 }
 
+#line 6676
 int ccAI::CheckTarget(ccChar* tp)
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     return ccCheckTarget(tp);
+
+
+
 }
 
 #line 6753
@@ -5755,6 +6071,7 @@ int ccAI::CheckSkillList(int skillID)
     return 0;
 }
 
+#line 6778
 // Counts known stype skills whose targets match ttype
 int ccAI::CheckSkillList2(int stype, int ttype)
 { int i; int result; short* sl;
@@ -5780,6 +6097,7 @@ int ccAI::CheckSkillList2(int stype, int ttype)
 
 #line 6790
 
+#line 6867
 // Skips skills 178-180
 int ccAI::CheckBuffSkillListNum()
 { int i; int j; int result; short* sl;
@@ -5835,6 +6153,7 @@ int ccAI::CheckDebuffSkillListNum()
 
 #line 6833
 
+#line 6922
 // Most HP its own skills can heal now
 int ccAI::CheckHealHpSkill()
 {
@@ -6014,6 +6333,7 @@ int ccAI::CheckHealParty(float rate)
     return result;
 }
 
+#line 7130
 // Cheapest heal covering the missing HP, else the strongest
 int ccAI::SearchHealSkill(ccChar* tp)
 { int nhp; int rhp;
@@ -6090,6 +6410,7 @@ int ccAI::SearchHealSkill(ccChar* tp)
 #line 7023
 
 // Item ID high half is the category; 10-15 are field-usable
+#line 7262
 int ccAI::CheckUsableItem(int itemID)
 {
     int c;
@@ -6143,6 +6464,7 @@ int ccAI::CheckItemList(int itemID)
 
 #line 7305
 
+#line 7317
 // Kinds: 0 revive, 2 heal, 4/5 cures, 6 buff, 7 debuff, 8 attack
 int ccAI::CheckItemList2(int itype)
 {
@@ -6299,6 +6621,7 @@ int ccAI::ConsumeItemList(int itemID)
     return -1;
 }
 
+#line 7476
 // Returns an item casting skill n, or -1
 int ccAI::SearchItemListBySkill(int n)
 {
@@ -6336,6 +6659,7 @@ int ccAI::SearchItemListBySkill(int n)
 
 #line 7495
 
+#line 7513
 // Sized for n missing HP; falls back to the last healing item
 int ccAI::SearchItemListByHeal(int n)
 {
@@ -6465,6 +6789,7 @@ int ccAI::SearchItemListByMagicAttack()
     return 0;
 }
 
+#line 7671
 int ccAI::StopNormalAttack()
 {
     int result;
@@ -6582,6 +6907,7 @@ cancel:
 }
 
 
+#line 7790
 // Returns 1 if the caller must follow up
 int ccAI::UseItem(int iid, ccChar* target)
 { int i; int c; int result; int num; ccSpcChar* bp; ccCondition* cp;
@@ -6713,6 +7039,7 @@ int ccAI::UseItem(int iid, ccChar* target)
 #line 7855
 
 // Unless f, announces the change to its own queue
+#line 8019
 void ccAI::ChangeMode(int n, int f)
 {
     int i;
@@ -6736,8 +7063,7 @@ void ccAI::ChangeMode(int n, int f)
     if (n == 3) {
         battleFlag = 1;
         attackCycle = 0;
-    }
-    else if (n == 1) {
+    } else if (n == 1) {
         battleFlag = -1;
     }
 }
@@ -6761,6 +7087,7 @@ int ccAI::CheckNeedHealing(ccChar* tp, float rate)
 }
 
 
+#line 8315
 // Returns status ID or 0; n: -1 physical, -2 magical, -3 all
 int ccAI::CheckConditionMinus(ccChar* p, int n)
 {
@@ -6771,277 +7098,184 @@ int ccAI::CheckConditionMinus(ccChar* p, int n)
 
     result = 0;
 
-    if (!p) {
-        p = bodyPtr;
-    }
+
+
+
+
+    if (!p) p = bodyPtr;
+
 
     cp = p->GetCondition();
-    if (p->condition.dead != 0 && p->condition.dead != 5) {
-        return 0;
-    }
+    if (p->condition.dead != 0 && p->condition.dead != 5) return 0;
+
 
     if (p->base->type & 0x60) {
         bp = &((ccEnemyParam*)p->personality)->temp.battleAbility;
         ap = &((ccEnemyParam*)p->personality)->temp.attribute;
-    }
-    else if (p->base->type & 0x80) {
+
+
+    } else if (p->base->type & 0x80) {
         bp = &((ccBossParam*)p->personality)->temp.battleAbility;
         ap = &((ccBossParam*)p->personality)->temp.attribute;
-    }
-    else if (p->base->type & 4) {
+
+
+    } else if (p->base->type & 4) {
         bp = &((ccSpcParam*)p->personality)->temp.battleAbility;
         ap = &((ccSpcParam*)p->personality)->temp.attribute;
-    }
-    else {
+
+
+    } else {
         return 0;
     }
 
+
     if (n == -1) {
-        if (ap->soil < 0) {
-            result = 169;
-        }
-        if (ap->water < 0) {
-            result = 170;
-        }
-        if (ap->fire < 0) {
-            result = 171;
-        }
-        if (ap->wind < 0) {
-            result = 172;
-        }
-        if (ap->thunder < 0) {
-            result = 173;
-        }
-        if (ap->dark < 0) {
-            result = 174;
-        }
+        if (ap->soil < 0) result = 169;
+        if (ap->water < 0) result = 170;
+        if (ap->fire < 0) result = 171;
+        if (ap->wind < 0) result = 172;
+        if (ap->thunder < 0) result = 173;
+        if (ap->dark < 0) result = 174;
 
-        if (bp->pAtk < 0) {
-            result = 163;
-        }
-        if (bp->pDef < 0) {
-            result = 164;
-        }
-        if (bp->pHit < 0) {
-            result = 165;
-        }
+        if (bp->pAtk < 0) result = 163;
+        if (bp->pDef < 0) result = 164;
+        if (bp->pHit < 0) result = 165;
 
-        if (cp->poison) {
-            result = 156;
-        }
-        if (cp->speedValue < 1.0f) {
-            result = 158;
-        }
-        if (cp->paralysis) {
-            result = 157;
-        }
-    }
-    else if (n == -2) {
-        if (bp->mAtk < 0) {
-            result = 166;
-        }
-        if (bp->mDef < 0) {
-            result = 167;
-        }
-        if (bp->mHit < 0) {
-            result = 168;
-        }
+        if (cp->poison) result = 156;
+        if (cp->speedValue < 1.0f) result = 158;
+        if (cp->paralysis) result = 157;
 
-        if (cp->curse) {
-            result = 162;
-        }
-        if (cp->sleep) {
-            result = 160;
-        }
-        if (cp->confusion) {
-            result = 161;
-        }
-        if (cp->charm) {
-            result = 159;
-        }
-    }
-    else if (n == -3) {
-        if (ap->soil < 0) {
-            result = 169;
-        }
-        if (ap->water < 0) {
-            result = 170;
-        }
-        if (ap->fire < 0) {
-            result = 171;
-        }
-        if (ap->wind < 0) {
-            result = 172;
-        }
-        if (ap->thunder < 0) {
-            result = 173;
-        }
-        if (ap->dark < 0) {
-            result = 174;
-        }
 
-        if (bp->pAtk < 0) {
-            result = 163;
-        }
-        if (bp->pDef < 0) {
-            result = 164;
-        }
-        if (bp->pHit < 0) {
-            result = 165;
-        }
+    } else if (n == -2) {
+        if (bp->mAtk < 0) result = 166;
+        if (bp->mDef < 0) result = 167;
+        if (bp->mHit < 0) result = 168;
 
-        if (bp->mAtk < 0) {
-            result = 166;
-        }
-        if (bp->mDef < 0) {
-            result = 167;
-        }
-        if (bp->mHit < 0) {
-            result = 168;
-        }
+        if (cp->curse) result = 162;
+        if (cp->sleep) result = 160;
+        if (cp->confusion) result = 161;
+        if (cp->charm) result = 159;
 
-        if (cp->speedValue < 1.0f) {
-            result = 158;
-        }
-        if (cp->curse) {
-            result = 162;
-        }
-        if (cp->paralysis) {
-            result = 157;
-        }
-        if (cp->sleep) {
-            result = 160;
-        }
-        if (cp->poison) {
-            result = 156;
-        }
-        if (cp->confusion) {
-            result = 161;
-        }
-        if (cp->charm) {
-            result = 159;
-        }
-    }
-    else {
+
+    } else if (n == -3) {
+        if (ap->soil < 0) result = 169;
+        if (ap->water < 0) result = 170;
+        if (ap->fire < 0) result = 171;
+        if (ap->wind < 0) result = 172;
+        if (ap->thunder < 0) result = 173;
+        if (ap->dark < 0) result = 174;
+
+        if (bp->pAtk < 0) result = 163;
+        if (bp->pDef < 0) result = 164;
+        if (bp->pHit < 0) result = 165;
+
+        if (bp->mAtk < 0) result = 166;
+        if (bp->mDef < 0) result = 167;
+        if (bp->mHit < 0) result = 168;
+
+
+
+
+
+
+
+
+
+
+
+
+
+        if (cp->speedValue < 1.0f) result = 158;
+        if (cp->curse) result = 162;
+        if (cp->paralysis) result = 157;
+        if (cp->sleep) result = 160;
+        if (cp->poison) result = 156;
+        if (cp->confusion) result = 161;
+        if (cp->charm) result = 159;
+
+    } else {
         switch (n) {
         case 156:
-            if (cp->poison) {
-                result = 156;
-            }
+            if (cp->poison) result = 156;
             break;
         case 157:
 
-            if (cp->paralysis) {
-                result = 157;
-            }
+            if (cp->paralysis) result = 157;
             break;
         case 158:
 
-            if (cp->speedValue < 1.0f) {
-                result = 158;
-            }
+            if (cp->speedValue < 1.0f) result = 158;
             break;
         case 159:
 
-            if (cp->charm) {
-                result = 159;
-            }
+            if (cp->charm) result = 159;
             break;
         case 160:
 
-            if (cp->sleep) {
-                result = 160;
-            }
+            if (cp->sleep) result = 160;
             break;
         case 161:
 
-            if (cp->confusion) {
-                result = 161;
-            }
+            if (cp->confusion) result = 161;
             break;
         case 163:
 
-            if (bp->pAtk < 0) {
-                result = 163;
-            }
+            if (bp->pAtk < 0) result = 163;
             break;
         case 162:
 
-            if (cp->curse) {
-                result = 162;
-            }
+            if (cp->curse) result = 162;
             break;
         case 164:
 
-            if (bp->pDef < 0) {
-                result = 164;
-            }
+            if (bp->pDef < 0) result = 164;
             break;
         case 165:
 
-            if (bp->pHit < 0) {
-                result = 165;
-            }
+            if (bp->pHit < 0) result = 165;
             break;
         case 166:
 
-            if (bp->mAtk < 0) {
-                result = 166;
-            }
+            if (bp->mAtk < 0) result = 166;
             break;
         case 167:
 
-            if (bp->mDef < 0) {
-                result = 167;
-            }
+            if (bp->mDef < 0) result = 167;
             break;
         case 168:
 
-            if (bp->mHit < 0) {
-                result = 168;
-            }
+            if (bp->mHit < 0) result = 168;
             break;
         case 169:
 
-            if (ap->soil < 0) {
-                result = 169;
-            }
+            if (ap->soil < 0) result = 169;
             break;
         case 170:
 
-            if (ap->water < 0) {
-                result = 170;
-            }
+            if (ap->water < 0) result = 170;
             break;
         case 171:
 
-            if (ap->fire < 0) {
-                result = 171;
-            }
+            if (ap->fire < 0) result = 171;
             break;
         case 172:
 
-            if (ap->wind < 0) {
-                result = 172;
-            }
+            if (ap->wind < 0) result = 172;
             break;
         case 173:
 
-            if (ap->thunder < 0) {
-                result = 173;
-            }
+            if (ap->thunder < 0) result = 173;
             break;
         case 174:
 
-            if (ap->dark < 0) {
-                result = 174;
-            }
+            if (ap->dark < 0) result = 174;
             break;
         }
     }
 
     return result;
 }
+#line 8462
 
 // Heading d; -999 means current facing
 #line 8506
@@ -7080,6 +7314,7 @@ int ccAI::CheckFrontObstacle(float d)
 
 float CFOFP = 2.5f;
 
+#line 8543
 // Returns 0 clear, 1/2 detour (aiOpenDirc), -1 boxed in
 int ccAI::CheckFrontObstacleF(float* goal)
 { int result; short d; float dd; float hh; float ww; sceVu0FVECTOR pp; sceVu0FVECTOR sp; sceVu0FVECTOR ep; sceVu0FVECTOR rt; char tt[6]; ccSpcChar* bp;
@@ -7441,13 +7676,17 @@ int ccAI::CheckFrontObstacleF(float* goal)
     return result;
 }
 
+#line 8908
 void ccAI::SysMsgEntry()
 {
+
     ccAISysMsgEntry(this, &sysMsg);
 }
 
+#line 8917
 void ccAI::SysMsgWithdrawal()
 {
+
     ccAISysMsgWithdrawal(sysMsg.id);
 }
 
@@ -7880,22 +8119,21 @@ ccAISystem::ccAISystem()
 }
 
 // Returns the ID, or -1 when full
+#line 9666
 int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
 {
     int i;
     int j;
 
-    if (entryNum >= 5) {
-        return -1;
-    }
+    if (entryNum >= 5) return -1;
+
 
     for (i = 0; i < 5; i++) {
-        if (!entry[i]) {
-            break;
-        }
+        if (!entry[i]) { break; }
     }
 
 retry:
+
 
     for (j = 0; j < 5; j++) {
         if (entry[j]) {
@@ -7906,6 +8144,7 @@ retry:
             }
         }
     }
+
 
     entry[i] = p;
     p->id = nextID;
@@ -7935,74 +8174,100 @@ static inline ccAI* FindMessageSender(ccAISystem* system, int sender, int& slot)
     return 0;
 }
 
+#line 9806
 // Receiver 0xFFFF broadcasts; -1 if not due or sender gone
 int ccAISystem::SendMessage(ccAISysMsg* m)
-{
-    int i;
-    int result;
-    result = 0;
-    i = m->sender;
+{ int i; int result;
+    result = 0; i = m->sender;
+
+
+
+
+
+
 
     if (m->deliveryTime != Time()) {
+
         return -1;
     }
 
     // FAKEMATCH: the sender-slot output is inferred.
     if (!FindMessageSender(this, i, i)) {
+
+
         m->name = -1;
         m->state = 0;
         return -1;
     }
 
+
     if (m->priority) {
+
+
         if (m->receiver == 0xFFFF) {
             for (i = 0; i < 5; i++) {
+
+
                 if (entry[i]) {
-                    if (ccAISysMsgReceiveTop(entry[i], m)) {
-                        result = 1;
-                    }
-                }
-            }
+
+
+                    if (ccAISysMsgReceiveTop(entry[i], m)) result = 1;
+                } }
+
+
         }
 
+
         else if (EntryAI(m->receiver)) {
-            if (ccAISysMsgReceiveTop(entry[EntryIndex(m->receiver)], m)) {
-                result = 1;
-            }
+
+
+            if (ccAISysMsgReceiveTop(entry[EntryIndex(m->receiver)], m)) result = 1;
         }
+
+
     }
     else {
+
         if (m->receiver == 0xFFFF) {
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < 5; i++)
+
+
                 if (entry[i]) {
-                    if (ccAISysMsgReceiveTail(entry[i], m)) {
-                        result = 1;
-                    }
+
+
+                    if (ccAISysMsgReceiveTail(entry[i], m)) result = 1;
                 }
-            }
+
+
         }
+
 
         else if (EntryAI(m->receiver)) {
-            if (ccAISysMsgReceiveTail(entry[EntryIndex(m->receiver)], m)) {
-                result = 1;
-            }
+
+
+            if (ccAISysMsgReceiveTail(entry[EntryIndex(m->receiver)], m)) result = 1;
         }
     }
 
+
+
     if (result) {
+
+
         msgHistory[historyTop] = *m;
-        if (++historyTop >= 16) {
-            historyTop = 0;
-        }
+        if (++historyTop >= 16) historyTop = 0;
     }
+
 
     m->name = -1;
     m->state = 0;
 
     return result;
 }
+#line 9771
 
 // Searches the last t ticks; -1 searches all
+#line 9897
 ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
 {
     int i;
@@ -8010,30 +8275,24 @@ ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
     unsigned int e;
 
     if (t == -1) {
+
+
         for (i = 0; i < 16; i++) {
-            if (msgHistory[i].name == n) {
-                return &msgHistory[i];
-            }
+            if (msgHistory[i].name == n) return &msgHistory[i];
         }
+
     }
     else {
+
         e = time - t;
         i = historyTop - 1;
-        if (i < 0) {
-            i = 15;
-        }
+        if (i < 0) i = 15;
         c = 0;
 
         while (msgHistory[i].deliveryTime >= e) {
-            if (msgHistory[i].name == n) {
-                return &msgHistory[i];
-            }
-            if (--i < 0) {
-                i = 15;
-            }
-            if (++c > 15) {
-                break;
-            }
+            if (msgHistory[i].name == n) return &msgHistory[i];
+            if (--i < 0) i = 15;
+            if (++c > 15) break;
         }
     }
 
@@ -8048,34 +8307,30 @@ ccAISysMsg* ccAISystem::SearchHistoryMessageP(unsigned int n, int p, int t, void
     unsigned int e;
 
     if (t == -1) {
+
+
         for (i = 0; i < 16; i++) {
+
             if (msgHistory[i].name == n && msgHistory[i].param == p) {
-                if (!ptr || msgHistory[i].pointer == ptr) {
-                    return &msgHistory[i];
-                }
+                if (!ptr || msgHistory[i].pointer == ptr) return &msgHistory[i];
             }
         }
+
     }
     else {
+
         e = time - t;
         i = historyTop - 1;
-        if (i < 0) {
-            i = 15;
-        }
+        if (i < 0) i = 15;
         c = 0;
 
         while (msgHistory[i].deliveryTime >= e) {
+
             if (msgHistory[i].name == n && msgHistory[i].param == p) {
-                if (!ptr || msgHistory[i].pointer == ptr) {
-                    return &msgHistory[i];
-                }
+                if (!ptr || msgHistory[i].pointer == ptr) return &msgHistory[i];
             }
-            if (--i < 0) {
-                i = 15;
-            }
-            if (++c > 15) {
-                break;
-            }
+            if (--i < 0) i = 15;
+            if (++c > 15) break;
         }
     }
 
@@ -8342,39 +8597,39 @@ int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
 
     result = 0;
 
+
+
     if (t == -1) {
+
+
         for (i = 0; i < 16; i++) {
-            if (msgHistory[i].name == 0x10008 && msgHistory[i].pointer == p) {
+            if (msgHistory[i].name == 0x10008 && msgHistory[i].pointer == p)
                 result += msgHistory[i].param;
-            }
         }
+
     }
     else {
+
         e = time - t;
         i = historyTop - 1;
-        if (i < 0) {
-            i = 15;
-        }
+        if (i < 0) i = 15;
         c = 0;
 
         while (msgHistory[i].deliveryTime >= e) {
             if (msgHistory[i].name == 0x10008 && msgHistory[i].pointer == p) {
                 result += msgHistory[i].param;
-            }
-            if (--i < 0) {
-                i = 15;
-            }
-            if (++c > 15) {
-                break;
-            }
+            } if (--i < 0) i = 15;
+            if (++c > 15) break;
         }
     }
 
     return result;
 }
+#line 10000
 
 // Retail does not inline this
 #pragma dont_inline on
+#line 10045
 // Sender or receiver 0xFFFF matches any
 int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned short r)
 {
@@ -8383,45 +8638,100 @@ int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned sh
 
     num = 0;
 
+
+
     for (i = 0; i < 16; i++) {
+
         if (msgBuff[i].state) {
+
             if (msgBuff[i].name == n) {
+
                 if (s == 0xFFFF || msgBuff[i].sender == s) {
+
                     if (r == 0xFFFF || msgBuff[i].receiver == r) {
+
+
                         msgBuff[i].state = 0;
                         num++;
-                    }
-                }
-            }
-        }
-    }
+                    } } } } }
 
     return num;
 }
+#line 10025
 #pragma dont_inline reset
 
+// FAKEMATCH: the discarded AI initialization helper is unidentified
+static ccAISystem* CreateAISystem()
+{
+    return new ccAISystem;
+}
+
+#line 10112
 void ccThAISystem(void* data)
 {
+
+
+
     ccTscb* tsm = (ccTscb*)data;
     tsm->name = "AI_SYSTEM";
     SetDeleteFunc(tsm, ccThAISystemDelete, 0);
 
-    ccAISys = new ccAISystem;
+
+    ccAISys = CreateAISystem();
     for (;;) {
+
+
         tsm->Breath(1);
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         ccAISys->time++;
+
 
         ccAISys->Deliver();
     }
 }
 
+#line 10172
 void ccThAISystemDelete(void*)
 {
+
     delete ccAISys;
 }
 
 // Pushes to the front; drops the oldest when full
+#line 10176
 int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message)
 {
     int result;
@@ -8429,24 +8739,24 @@ int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message)
 
     result = 0;
 
+
+
+
     if (receiver->msgNum < receiver->msgMax) {
         receiver->msgNum++;
         result = 1;
-    }
-    else {
-        if (--receiver->msgTail < 0) {
-            receiver->msgTail = 9;
-        }
+    } else {
+        if (--receiver->msgTail < 0) { receiver->msgTail = 9; }
     }
 
-    if (--receiver->msgTop < 0) {
-        receiver->msgTop = 9;
-    }
+    if (--receiver->msgTop < 0) { receiver->msgTop = 9; }
     mp = &receiver->msgBuff[receiver->msgTop];
     *mp = *message;
     return result;
+
 }
 
+#line 10198
 int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
 {
     int result;
@@ -8454,12 +8764,13 @@ int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
 
     result = 0;
 
+
+
+
     if (receiver->msgNum < receiver->msgMax) {
         receiver->msgNum++;
         if (receiver->msgNum > 1) {
-            if (++receiver->msgTail >= 10) {
-                receiver->msgTail = 0;
-            }
+            if (++receiver->msgTail >= 10) { receiver->msgTail = 0; }
         }
 
         mp = &receiver->msgBuff[receiver->msgTail];
@@ -8471,8 +8782,10 @@ int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
     return result;
 }
 
+#line 10224
 int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime)
 {
+
     ccAISysMsg* msg;
 
     msg = ccAISys->NewMessage();
@@ -8490,8 +8803,10 @@ int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiv
     return -1;
 }
 
+#line 10245
 int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr)
 {
+
     ccAISysMsg* msg;
 
     msg = ccAISys->NewMessage();
@@ -8510,16 +8825,20 @@ int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short recei
     return -1;
 }
 
+#line 10267
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p)
 {
+
     return ccAISys->AddEntry(a, p);
 }
 
+#line 10275
 void ccAISysMsgWithdrawal(int id)
 {
     ccAISys->Withdrawal(id);
 }
 
+#line 10282
 ccChar* ccAISysMsgCheckEntryChar(int n)
 {
     return ccAISys->CheckEntryChar(n);
@@ -8543,6 +8862,7 @@ ccAISysMsg* ccAISysMsgSearchBuff(unsigned short r, int t)
 #line 10338
 int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
 {
+
     return ccAISys->DeleteDelayMessage(n, s, r);
 }
 
@@ -8693,25 +9013,31 @@ rejectOcarina:
 }
 
 
+#line 11481
 // Returns the kind of line, 0 for none
 int ccAI::ChatMessageAttackTarget(ccChar* tp)
-{
-    int result;
-    ccSpcChar* bp;
-    int n;
-    int a;
+{ int result; ccSpcChar* bp; int n; int a;
     result = 0;
+
+
+
 
     bp = (ccSpcChar*)bodyPtr;
 
+
     if (bp->partyFlag == 1) {
-        if (tp && !(tp->base->type & 0xE0)) {
-            return 0;
-        }
+
+
+        if (tp && !(tp->base->type & 0xE0)) { return 0; }
+
 
         if (tp && !(tp->base->type & 0xC0)) {
+
+
+
             n = bp->base->id;
             a = tp->CheckCharAttribute(0);
+
 
             if (a != -1 && ((rand() >> 3) & 1)) {
                 ChatMessageAttributeFollow(a);
@@ -8720,7 +9046,10 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
             }
 
             if (CountTargetInArea(0xE0, 1000.0f) > 5) {
+
                 if (n == 3 || (unsigned int)(n - 9) <= 3 || n == 15) {
+
+
                     ChatMessageALotOfEnemy();
                     result = 5;
                     return result;
@@ -8728,7 +9057,10 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
             }
             else {
                 if (CountSkillType(tp, 0x20000)) {
+
                     if (n == 2 || (unsigned int)(n - 5) <= 1 || n == 9 || (unsigned int)(n - 13) <= 1 || n == 17) {
+
+
                         ChatMessageConditionModifyEnemy();
                         result = 6;
                         return result;
@@ -8737,24 +9069,39 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
             }
         }
         if (!tp) {
-            if (!(tp = targetPtr)) {
-                return 0;
-            }
+            if (!(tp = targetPtr)) { return 0; }
         }
 
+
         if ((rand() >> 3) % 3) {
+
+
             if (LevelGap(tp->base->level, bp->base->level) > 2) {
+
+
+
+
                 ChatMessage(timidMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
 
+
+
                 result = 1;
-            }
-            else if (LevelGap(tp->base->level, bp->base->level) < -2) {
+
+
+            } else if (LevelGap(tp->base->level, bp->base->level) < -2) {
+
                 ChatMessage(bullMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
 
+
+
                 result = 2;
+
+
             }
             else {
                 ChatMessage(dashForEnemyMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+
+
 
                 result = 3;
             }
@@ -8763,6 +9110,7 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
 
     return result;
 }
+#line 11540
 
 void ccAI::ChatMessageStandbyAccept()
 {
@@ -9239,6 +9587,7 @@ void ccAI::ChatMessageVictory()
 
 }
 
+#line 12161
 // Idle chatter outside battle
 void ccAI::ChatMessageNeutral()
 {
@@ -9612,6 +9961,7 @@ void ccAI::ChatMessageChatCmdAccept(int cmd)
     }
 }
 
+#line 12548
 // Every third hit; low HP queues note 0x10016, light hits cancel
 void ccAI::ChatMessageDamage(int dmg)
 {
@@ -9683,6 +10033,7 @@ void ccAI::ChatMessageDamage(int dmg)
     }
 }
 
+#line 12621
 // Every third hit dealt
 void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
 {
@@ -10273,43 +10624,73 @@ void ccAI::ChatMessageALotOfEnemy()
 
 }
 
+#line 13263
 void ccAI::ChatMessageBetterWeapon(char* tname)
 {
     ccSpcChar* bp;
 
+
+
     bp = (ccSpcChar*)bodyPtr;
 
+
     if (bp->base->id == 12) {
+
+
         if (bp->partyFlag == 1) {
+
+
             ChatMessage(betterWeaponMessages[(rand() >> 3) % 3], tname, 0, 0);
         }
     }
+
+
 }
 
+#line 13289
 void ccAI::ChatMessageWorseWeaponMessages(char* tname)
 {
     ccSpcChar* bp;
 
+
+
     bp = (ccSpcChar*)bodyPtr;
 
+
     if (bp->base->id == 12) {
+
+
         if (bp->partyFlag == 1) {
+
+
             ChatMessage(worseWeaponMessages[(rand() >> 3) % 3], tname, 0, 0);
         }
     }
+
+
 }
 
+#line 13314
 void ccAI::ChatMessageFellowIsHighLevel(char* tname)
 {
     ccSpcChar* bp;
 
+
+
     bp = (ccSpcChar*)bodyPtr;
 
+
     if (bp->base->id == 11) {
+
+
         if (bp->partyFlag == 1) {
+
+
             ChatMessage(fellowIsHighLevelMessages[(rand() >> 3) % 3], tname, 0, 0);
         }
     }
+
+
 }
 
 #line 13339
@@ -10447,6 +10828,7 @@ void ccAI::ChatMessageNoMoreDebuff()
 
 #line 13399
 
+#line 13411
 // Picks the target; returns 1 if the mode changed
 int ccAI::Reconnoiter()
 { int result; ccSpcChar* bp; ccCondition* cp; ccChar* tt;
@@ -10752,12 +11134,15 @@ int ccAI::Reconnoiter()
     return result;
 }
 
+#line 13715
 void ccAI::ChangeStrategyCMD(int n)
 {
     strategy = strategyCMD = n;
+
 }
 
 // The leader keeps the commanded strategy
+#line 13726
 void ccAI::ChangeStrategy(int n)
 {
     if (((ccSpcChar*)bodyPtr)->SpcListNum) {
@@ -10765,11 +11150,185 @@ void ccAI::ChangeStrategy(int n)
     }
 }
 
+#line 13736
 int ccAI::CheckTargetConditionBySkill(ccChar* tp, int sid)
 {
+
     return ccCheckTargetConditionBySkill(tp, sid);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 13916
 // By skill or item, on the nearest enemy without sid
 int ccAI::DebuffForUnusedEnemy(int sid, int mode)
 { int si; int iid; int nm; int m; int j; ccChar* p;
@@ -11217,48 +11776,68 @@ out:
     return result;
 }
 
+#line 14715
 int ccAI::CheckSkillMask()
 {
     return skillMask;
+
+
 }
 
+#line 14724
 // Damage estimate by job fit; flags weak/guarded attributes
 int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
 {
-    int dmg;
-    int tt;
-    int job;
-    float dmgRate;
-    int atr;
+    int dmg; int tt; int job; float dmgRate; int atr;
     dmgRate = 1.0f;
+
 
     SkillDamageValueAttributeCritical = 0;
     SkillDamageValueAttributeGuard = 0;
 
-    if (ccCheckTarget(tp) == 0 || tp->condition.dead) {
-        return 0;
-    }
+
+    if (ccCheckTarget(tp) == 0 || tp->condition.dead) return 0;
+
 
     if ((cp->base->type & 5) && (tp->base->type & 0xE0)) {
+
+
+
+
         atr = ccSkillAttributeCheck(sid);
 
+
         if (atr != -1) {
+
+
             if (atr == tp->CheckCharAttribute(1)) {
+
+
                 dmgRate = 2.0f;
 
                 SkillDamageValueAttributeCritical = 1;
-            }
-            else if (atr == tp->CheckCharAttribute(0)) {
+
+
+            } else if (atr == tp->CheckCharAttribute(0)) {
+
+
                 SkillDamageValueAttributeGuard = 1;
             }
         }
     }
 
+
     dmg = cp->CalcBattleDamage(tp, sid, dmgRate, 0);
+
+
+
 
     tt = ccGetSkillParam(sid)->type;
 
+
     if (tt & 1) {
+
+
         job = ((ccSpcParam*)cp->personality)->job;
 
         switch (job) {
@@ -11266,33 +11845,32 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
 
             if (tt & 0x400) {
                 dmg *= 4;
-            }
-            else if (tt & 0x800) {
+            } else if (tt & 0x800) {
                 dmg *= 6;
-            }
-            else if (tt & 0x1000) {
+            } else if (tt & 0x1000) {
                 dmg *= 16;
             }
             break;
         case 1:
 
+
             if (tt & 0x400) {
                 dmg *= 2;
-            }
-            else if (tt & 0x1000) {
+            } else if (tt & 0x1000) {
                 dmg *= 4;
             }
             break;
         case 2:
 
+
             if (tt & 0x800) {
                 dmg *= 3;
-            }
-            else if (tt & 0x1000) {
+            } else if (tt & 0x1000) {
                 dmg *= 3;
             }
             break;
         case 3:
+
 
             if (tt & 0x800) {
                 dmg *= 2;
@@ -11300,19 +11878,21 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
             break;
         case 4:
 
+
             if (tt & 0x400) {
                 dmg *= 3;
-            }
-            else if (tt & 0x800) {
+            } else if (tt & 0x800) {
                 dmg *= 4;
-            }
-            else if (tt & 0x1000) {
+            } else if (tt & 0x1000) {
                 dmg *= 2;
             }
             break;
         }
-    }
-    else if (tt & 2) {
+
+
+
+    } else if (tt & 2) {
+
         switch (sid) {
         case 194:
         case 195:
@@ -11358,6 +11938,10 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
         case 263:
         case 264:
 
+
+
+
+
             dmg *= 9;
             break;
         case 202:
@@ -11387,9 +11971,12 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
         }
     }
 
+
     return dmg;
 }
+#line 14860
 
+#line 14916
 // Another member who can use sid, by skill or item
 ccChar* ccAI::CheckSkillOtherSPC(int sid)
 {
@@ -11471,6 +12058,7 @@ ccChar* ccAI::CheckSkillOtherSPC(int sid)
 
 #line 14919
 
+#line 14997
 // Another member who can heal hp, by skill or item
 ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
 {
@@ -11481,43 +12069,54 @@ ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
 
     checkHealSkillOtherSPCFlag = -1;
 
-    if (getPartyMenberNum() < 3) {
-        return 0;
-    }
+
+    if (getPartyMenberNum() < 3) return 0;
+
 
     myID = checkPartyMenberNum(bodyPtr->base->id);
 
+
     for (i = 1; i < 3; i++) {
+
+
         if (i != myID) {
+
             tp = (ccSpcChar*)getPartyMenberChar(i);
 
             if (tp) {
+
+
                 cd = tp->GetCondition();
 
+
                 if (!tp->condition.dead) {
+
+
                     if (!cd->sleep && !cd->hold && !cd->paralysis && !cd->charm && !cd->confusion) {
+
+
+
                         if (tp->ai->skillMask & 4) {
+
+
                             if (!tp->ai->CheckHealingSchedule()) {
+
+
                                 if (hp < tp->ai->CheckHealHpSkill()) {
                                     return tp;
                                 }
 
+
                                 checkHealSkillOtherSPCFlag = tp->ai->SearchItemListByHeal(hp);
-                                if (checkHealSkillOtherSPCFlag != -1) {
-                                    return tp;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+                                if (checkHealSkillOtherSPCFlag != -1) return tp;
+                            } } } } } } }
 
     return 0;
 }
+#line 14957
 
 // With n 0, also type-0x40 enemies with no spawner
+#line 15051
 ccChar* ccAI::CheckBossEntry(int n)
 {
     ccChar* cmndE;
@@ -11527,20 +12126,22 @@ ccChar* ccAI::CheckBossEntry(int n)
 
     result = 0;
 
-    if (n == 0) {
-        targetType = 0xC0;
-    }
-    else {
-        targetType = 0x80;
-    }
+
+
+
+    if (n == 0) { targetType = 0xC0; }
+    else { targetType = 0x80; }
+
 
     cmndE = cmndEneRoot;
 
     while (cmndE) {
+
         if (targetType & cmndE->base->type) {
             ep = (ccEntryObj*)cmndE;
 
             if ((cmndE->base->type & 0x80) || !ep->entParam.entRoot) {
+
                 result = cmndE;
                 break;
             }
@@ -11602,43 +12203,29 @@ int ccAI::CheckSolution(int n, ccChar* tp)
 }
 
 // Class of the first queued heal, cure or revive request
+#line 15144
 int ccAI::CheckHealingSchedule()
 {
     unsigned short m;
 
     m = sysMsg.id;
 
-    if (ccAISys->SearchMessage(0x20000, m)) {
-        return 0x20000;
-    }
-    if (ccAISys->SearchMessage(0x80000, m)) {
-        return 0x80000;
-    }
+    if (ccAISys->SearchMessage(0x20000, m)) { return 0x20000; }
+    if (ccAISys->SearchMessage(0x80000, m)) { return 0x80000; }
 
-    if (ccAISys->SearchMessage(0x30000, m)) {
-        return 0x30000;
-    }
-    if (ccAISys->SearchMessage(0x90000, m)) {
-        return 0x90000;
-    }
+    if (ccAISys->SearchMessage(0x30000, m)) { return 0x30000; }
+    if (ccAISys->SearchMessage(0x90000, m)) { return 0x90000; }
 
-    if (ccAISys->SearchMessage(0x40000, m)) {
-        return 0x40000;
-    }
-    if (ccAISys->SearchMessage(0xA0000, m)) {
-        return 0xA0000;
-    }
+    if (ccAISys->SearchMessage(0x40000, m)) { return 0x40000; }
+    if (ccAISys->SearchMessage(0xA0000, m)) { return 0xA0000; }
 
-    if (ccAISys->SearchMessage(0x50000, m)) {
-        return 0x50000;
-    }
-    if (ccAISys->SearchMessage(0xB0000, m)) {
-        return 0xB0000;
-    }
+    if (ccAISys->SearchMessage(0x50000, m)) { return 0x50000; }
+    if (ccAISys->SearchMessage(0xB0000, m)) { return 0xB0000; }
 
     return 0;
 }
 
+#line 15168
 int ccAI::CheckSchedule()
 {
     unsigned short m;
@@ -11648,20 +12235,15 @@ int ccAI::CheckSchedule()
     m = sysMsg.id;
 
     n = CheckHealingSchedule();
-    if (n) {
-        return n;
-    }
+    if (n) { return n; }
 
-    if (ccAISys->SearchMessage(0x60000, m)) {
-        return 0x60000;
-    }
-    if (ccAISys->SearchMessage(0x70000, m)) {
-        return 0x70000;
-    }
+    if (ccAISys->SearchMessage(0x60000, m)) { return 0x60000; }
+    if (ccAISys->SearchMessage(0x70000, m)) { return 0x70000; }
 
     return 0;
 }
 
+#line 15188
 int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
 {
     int nm;
@@ -11749,6 +12331,7 @@ int ccAI::ChatCommandHealPlz()
     return result;
 }
 
+#line 15348
 // Returns 1 if it acts itself
 int ccAI::ResurrectSPC(int danger)
 {
@@ -11835,6 +12418,7 @@ int ccAI::ResurrectSPC(int danger)
 
 #line 15405
 
+#line 15432
 // Null target: lowest HP under rate%; 1 if it acts itself
 int ccAI::HealSPC(ccChar* target, float rate, int danger)
 { int i; int nm; int iid; int mhp; int msp; int bf; int dmg; ccSpcChar* tp; ccSpcChar* cp; ccSpcChar* op; ccCondition* cd;
@@ -12031,6 +12615,7 @@ int ccAI::HealPlzBattleMode()
 }
 
 // True when p is off the last beacon's cell
+#line 15801
 int ccAI::CheckGoalBeaconPos(float* p)
 {
     sceVu0FVECTOR t;
@@ -12044,13 +12629,12 @@ int ccAI::CheckGoalBeaconPos(float* p)
     gx = t[0];
     gy = t[1];
 
-    if (px != gx || py != gy) {
-        return 1;
-    }
+    if (px != gx || py != gy) { return 1; }
 
     return 0;
 }
 
+#line 15822
 float ccAI::CheckEyeLineToTarget(ccChar* tp)
 {
     sceVu0FVECTOR a;
@@ -12256,19 +12840,12 @@ char* getAttributeStr(int atype, int sw)
     char* result;
 
     i = atype;
-    if (i < 2) {
-        i = 0;
-    }
-    else if (i > 7) {
-        i = 1;
-    }
+    if (i < 2) i = 0;
+    else if (i > 7) i = 1;
 
-    if (sw) {
-        result = attributeStrTbl2[i];
-    }
-    else {
-        result = attributeStrTbl[i];
-    }
+
+    if (sw) result = attributeStrTbl2[i];
+    else result = attributeStrTbl[i];
 
     return result;
 }

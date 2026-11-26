@@ -1,4 +1,12 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\areab0.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 940 after 18
+#pragma name_counter 1527 after 446
+#pragma name_counter 1595 after 510
+#pragma name_counter 1652 after 535
+#pragma name_counter 1705 after 582
+#line 2
 #include "source/areab0.h"
 
 #include "eetypes.h"
@@ -18,21 +26,51 @@
 #include "source/vector.h"
 
 STATIC_MODEL_INFO EA_MODELTABLEB0[9] = {
-    { 1, "MDL_se1_5fl0", 0, 0, 100000.0f }, { 1, "MDL_se1_5fl1", 0, 0, 100000.0f }, { 1, "MDL_se1_5fl2", 0, 0, 100000.0f },
-    { 1, "MDL_se1_5fl3", 0, 0, 100000.0f }, { 1, "MDL_se1_5fl4", 0, 0, 100000.0f }, { 0, "MDL_se1_5ob0", 0, 0, 100000.0f },
-    { 2, "MDL_se1_5ob1", 0, 0, 100000.0f }, { 2, "MDL_se1_5ob2", 0, 0, 100000.0f }, { 2, "MDL_se1_5ob3", 0, 0, 100000.0f },
+    { 1, "MDL_se1_5fl0", 0, 0, 100000.0f },
+    { 1, "MDL_se1_5fl1", 0, 0, 100000.0f },
+    { 1, "MDL_se1_5fl2", 0, 0, 100000.0f },
+    { 1, "MDL_se1_5fl3", 0, 0, 100000.0f },
+    { 1, "MDL_se1_5fl4", 0, 0, 100000.0f },
+    { 0, "MDL_se1_5ob0", 0, 0, 100000.0f },
+    { 2, "MDL_se1_5ob1", 0, 0, 100000.0f },
+    { 2, "MDL_se1_5ob2", 0, 0, 100000.0f },
+    { 2, "MDL_se1_5ob3", 0, 0, 100000.0f },
 };
 
 static LIGHT_INFO eventareaB0Light[20] = {
-    { 0, "LGT_se1_5lig1" },  { 1, "LGT_se1_5omn01" }, { 1, "LGT_se1_5omn02" }, { 1, "LGT_se1_5omn03" }, { 1, "LGT_se1_5omn04" },
-    { 1, "LGT_se1_5omn05" }, { 1, "LGT_se1_5omn06" }, { 1, "LGT_se1_5omn07" }, { 1, "LGT_se1_5omn08" }, { 1, "LGT_se1_5omn09" },
-    { 1, "LGT_se1_5omn10" }, { 1, "LGT_se1_5omn11" }, { 1, "LGT_se1_5omn12" }, { 1, "LGT_se1_5omn13" }, { 1, "LGT_se1_5omn14" },
-    { 1, "LGT_se1_5omn15" }, { 1, "LGT_se1_5omn16" }, { 1, "LGT_se1_5omn17" }, { 1, "LGT_se1_5omn18" }, { 1, "LGT_se1_5omn19" },
+    { 0, "LGT_se1_5lig1" },
+    { 1, "LGT_se1_5omn01" },
+    { 1, "LGT_se1_5omn02" },
+    { 1, "LGT_se1_5omn03" },
+    { 1, "LGT_se1_5omn04" },
+    { 1, "LGT_se1_5omn05" },
+    { 1, "LGT_se1_5omn06" },
+    { 1, "LGT_se1_5omn07" },
+    { 1, "LGT_se1_5omn08" },
+    { 1, "LGT_se1_5omn09" },
+    { 1, "LGT_se1_5omn10" },
+    { 1, "LGT_se1_5omn11" },
+    { 1, "LGT_se1_5omn12" },
+    { 1, "LGT_se1_5omn13" },
+    { 1, "LGT_se1_5omn14" },
+    { 1, "LGT_se1_5omn15" },
+    { 1, "LGT_se1_5omn16" },
+    { 1, "LGT_se1_5omn17" },
+    { 1, "LGT_se1_5omn18" },
+    { 1, "LGT_se1_5omn19" },
 };
 
 // The field number selects the effect. Slot zero is unused.
 static char* bossFireFlyEff[9] = {
-    0, "EFF_se1_5fir1", "EFF_se2_3fir1", "EFF_se2_4fir1", "EFF_se3_2fir1", "EFF_se3_4fir1", "EFF_se4_3fir1", "EFF_se4_5fir1", "EFF_se4_7fir1",
+    0,
+    "EFF_se1_5fir1",
+    "EFF_se2_3fir1",
+    "EFF_se2_4fir1",
+    "EFF_se3_2fir1",
+    "EFF_se3_4fir1",
+    "EFF_se4_3fir1",
+    "EFF_se4_5fir1",
+    "EFF_se4_7fir1",
 };
 
 EVENTAREAB0::EVENTAREAB0()
@@ -282,8 +320,12 @@ EVENTAREAB0::EVENTAREAB0()
     worldman->SetStartPos(dmy->pos);
     {
         char* dmyname[18] = {
-            "DMY_marker01", "DMY_marker02", "DMY_marker03", "DMY_marker04", "DMY_marker05", "DMY_marker06", "DMY_marker07", "DMY_marker08", "DMY_marker09",
-            "DMY_marker10", "DMY_marker11", "DMY_marker12", "DMY_marker13", "DMY_marker14", "DMY_marker15", "DMY_marker16", "DMY_marker17", "DMY_marker18",
+            "DMY_marker01", "DMY_marker02", "DMY_marker03",
+            "DMY_marker04", "DMY_marker05", "DMY_marker06",
+            "DMY_marker07", "DMY_marker08", "DMY_marker09",
+            "DMY_marker10", "DMY_marker11", "DMY_marker12",
+            "DMY_marker13", "DMY_marker14", "DMY_marker15",
+            "DMY_marker16", "DMY_marker17", "DMY_marker18",
         };
 
         for (i = 0; i < 54; i++) {
@@ -352,9 +394,7 @@ void EVENTAREAB0::DrawBG()
     if (mat) {
         mat->v = Ftoi12(v) - mat->chunk->cropV;
         v += 0.0015f;
-        if (v > 1.0f) {
-            v -= 1.0f;
-        }
+        if (v > 1.0f) v -= 1.0f;
     }
 
     ccLayer::active = worldman->bgLayer[0];
@@ -414,12 +454,8 @@ void EVENTAREAB0::DrawFloor()
 // Model 5 alternates between render layers 6 and 1.
 void EVENTAREAB0::SwitchLayer()
 {
-    if (!layerSw) {
-        layerSw = 1;
-    }
-    else {
-        layerSw = 0;
-    }
+    if (!layerSw) layerSw = 1;
+    else layerSw = 0;
 }
 
 // The second stage uses only its own animation and bypasses the field model passes.
@@ -437,12 +473,8 @@ void EVENTAREAB0::Draw()
         worldman->SetActiveLayer(4);
         DrawFloor();
 
-        if (!layerSw) {
-            worldman->SetActiveLayer(6);
-        }
-        else {
-            worldman->SetActiveLayer(1);
-        }
+        if (!layerSw) worldman->SetActiveLayer(6);
+        else worldman->SetActiveLayer(1);
         modelArray[5]->Draw();
 
         worldman->SetActiveLayer(3);
@@ -455,15 +487,10 @@ void EVENTAREAB0::Draw()
             modelArray[6 + i]->GetPos(pos);
             if (!sw[i]) {
                 pos[2] += fieldrand(5);
-                if (pos[2] > 50.0f) {
-                    sw[i] = 1;
-                }
-            }
-            else {
+                if (pos[2] > 50.0f) sw[i] = 1;
+            } else {
                 pos[2] -= fieldrand(5);
-                if (pos[2] < -50.0f) {
-                    sw[i] = 0;
-                }
+                if (pos[2] < -50.0f) sw[i] = 0;
             }
             modelArray[6 + i]->SetPos(pos);
         }

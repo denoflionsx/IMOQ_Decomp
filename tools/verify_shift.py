@@ -21,10 +21,6 @@ from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
-from compare_debug import compare_relocations, debug_sections, relocation_tables
-from dwarf1 import (ATTRIBUTE_HIGH_PC, ATTRIBUTE_LOCATION, ATTRIBUTE_LOW_PC,
-                    DwarfInfo, read_attribute)
-
 STARTUP_PARAMETERS = {'_stack', '_stack_size', '_heap_size'}
 LINKER_SETTINGS = STARTUP_PARAMETERS | {'_align_segment'}
 
@@ -649,10 +645,9 @@ def main():
     if relocation_tables(reference):
         require(compare_relocations(reference, old.path), 'baseline native relocation metadata is not retail matching')
     else:
-        # A stripped retail ELF keeps no relocation tables: the baseline link is the reference.
         print('Retail ELF has no relocation tables; checking against the baseline link', flush=True)
         reference = old.path
-    quantum = uniform_alignment(repo, manifest, layout)
+    quantum = uniform_alignment(build, repo, manifest, layout)
     origin = old.origins['main']
     cutoff = origin
     crt0 = None

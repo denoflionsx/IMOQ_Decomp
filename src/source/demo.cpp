@@ -1,4 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\demo.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 985 after 22
+#pragma name_counter 900022 after 70
+#pragma name_counter 1033 after 74
+#pragma name_counter 1101 after 130
+#line 2
 #include "source/namemsg.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
@@ -17,21 +24,25 @@ static ccFileList DemoFileList[5] = {
 };
 static ccFileList DemoFileWINDOWList[2] = { { 2, "XWINDO10.CCS" }, { -1, 0 } };
 
+#line 68
 void ccAddRequestFileListDemo()
 {
+
     ccAddFileListOne(&DemoFileList[volumeNum - 1]);
     ccAddFileListOne(DemoFileWINDOWList);
 }
 
-// Unused
+// Unused; retail's link dropped it
 ccMenuWindow* g_Windows;
 
+#line 76
 static void ccThDemoDelete(void* data)
 {
     ccOpening_Control* open;
 
     open = (ccOpening_Control*)data;
     delete open;
+
 }
 
 inline void ccDtMenu::SetDispFlag(short f)
@@ -39,6 +50,7 @@ inline void ccDtMenu::SetDispFlag(short f)
     dispFlag = f;
 }
 
+#line 94
 void ccThDemo(void* data)
 {
     int cnt;
@@ -53,12 +65,21 @@ void ccThDemo(void* data)
 
     open = new ccOpening_Control;
 
+
     open->SetVolCcs();
+
+
+
+
 
     while (!flg) {
         tsm->Breath(1);
         flg = open->PlayBootMemCard();
     }
+
+
+
+
 
     if (!ResetOpFlg) {
         flg = 0;
@@ -73,6 +94,10 @@ void ccThDemo(void* data)
         ccSqPlay(0);
     }
 
+
+
+
+
     SetDeleteFunc(tsm, ccThDemoDelete, open);
     open->SetMaxCur(saveSys->CheckClearData());
     while (1) {
@@ -85,16 +110,22 @@ void ccThDemo(void* data)
 
 
         while (!flg) {
+
+
+
+
             flg = open->LogoMain();
             tsm->Breath(1);
-            if (flg) {
-                dtMenu->SetDispFlag(1);
-            }
+            if (flg) dtMenu->SetDispFlag(1);
         }
+
+
+
 
         open->PlayOpeningStream();
 
         flg = 0;
+
 
         while (!flg) {
             tsm->Breath(1);
@@ -131,12 +162,11 @@ void ccThDemo(void* data)
         }
     }
 
+
     ccSqFade(0, 0, 8, 3);
 
     tsm->Breath(2);
 
     game->ChangeRequest(3, 7);
-    for (;;) {
-        tsm->Breath(1);
-    }
+    for (;;) tsm->Breath(1);
 }

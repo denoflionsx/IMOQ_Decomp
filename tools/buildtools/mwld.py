@@ -5,7 +5,6 @@ import json
 import os
 import re
 import shutil
-import struct
 import subprocess
 from bisect import bisect_left
 from collections import Counter, defaultdict, deque
@@ -14,8 +13,7 @@ from itertools import groupby
 from pathlib import Path
 
 from tools.setup import JANUARY_LINKER_HASH, LINKER_HASH, file_matches
-from .elf_patcher import CROSS, objcopy, read_elf, read_symbol_names, rename_symbols, restore_names, symbols
-from .gcc_support import prepare_library, duplicate_winners, expected_duplicates
+from .elf_patcher import CROSS, mark_dead_sections, objcopy, read_elf, rename_symbols, symbols
 
 OVERLAY_SUFFIX = '$overlay$'
 GNU_ONLY = ('.MIPS.abiflags', '.gnu.attributes')
@@ -36,25 +34,78 @@ def read_symbols(path):
     return defined, undefined
 
 
-def unsize_aliases(path):
-    """An address-suffixed alias bound to a local definition repeats its size; MWLD sums sizes per section."""
-    data = bytearray(path.read_bytes())
-    elf = read_elf(bytes(data))
-    entries = list(symbols(elf))
-    defs = {}
-    for offset, symbol in entries:
-        if symbol['st_size'] and isinstance(symbol['st_shndx'], int):
-            defs.setdefault((symbol['st_shndx'], symbol['st_value']), []).append((offset, symbol))
-    changed = False
-    for group in defs.values():
-        names = {symbol.name for _, symbol in group}
-        for offset, symbol in group:
-            base = re.sub(r'_[0-9A-Fa-f]{6,8}$', '', symbol.name)
-            if base != symbol.name and base in names:
-                struct.pack_into('<I', data, offset + 8, 0)
-                changed = True
-    if changed:
-        path.write_bytes(data)
+def compute_dead_sections(manifest):
+    """Link-time BFS reachability matching MWLD -dead (needed because MWLD 2.4 crashes without KEEP_SECTION)."""
+    objects = manifest['objects']
+    gp_mode = manifest.get('gp_mode', 'infection')
+    raw_sections = {}
+    global_defs = defaultdict(list)
+    for obj in objects:
+        oname, target = obj['name'], obj['target']
+        elf = read_elf(Path(obj['path']).read_bytes())
+        secs = list(elf.iter_sections())
+        symtab = list(elf.get_section_by_name('.symtab').iter_symbols())
+        for sym in symtab:
+            idx = sym['st_shndx']
+            if isinstance(idx, int) and idx > 0 and secs[idx].name in ALLOC_SECS:
+                if sym['st_info']['type'] not in ('STT_SECTION', 'STT_FILE') and sym.name and sym['st_info']['bind'] != 'STB_LOCAL':
+                    global_defs[(target, sym.name)].append((oname, idx))
+                    if target != 'main':
+                        global_defs[('ANY_OVL', sym.name)].append((oname, idx))
+        sec_rels = defaultdict(list)
+        for sec in secs:
+            if sec['sh_type'] == 'SHT_REL' and secs[sec['sh_info']].name in ALLOC_SECS:
+                for rel in sec.iter_relocations():
+                    sec_rels[sec['sh_info']].append(symtab[rel['r_info_sym']])
+        for idx, sec in enumerate(secs):
+            if sec.name in ALLOC_SECS and sec['sh_size'] > 0:
+                raw_sections[(oname, idx)] = (sec.name, target, sec_rels[idx])
+
+    def resolve(target, name, prefer_local=False):
+        order = (target, 'main', 'ANY_OVL') if prefer_local else ('main', target, 'ANY_OVL')
+        for scope in order:
+            cands = global_defs.get((scope, name))
+            if cands:
+                return cands[0]
+        return None
+
+    roots = set()
+    ep = resolve('main', 'ENTRYPOINT')
+    if ep:
+        roots.add(ep)
+    for node, (sname, _, _) in raw_sections.items():
+        if sname in ('.ctor', '.vutext', '.vudata', '.vubss'):
+            roots.add(node)
+
+    visited = set(roots)
+    queue = deque(roots)
+    while queue:
+        node = queue.popleft()
+        if node not in raw_sections:
+            continue
+        oname, _ = node
+        _, target, rels = raw_sections[node]
+        for sym in rels:
+            shndx = sym['st_shndx']
+            bind = sym['st_info']['bind']
+            if isinstance(shndx, int) and shndx > 0:
+                if bind in ('STB_LOPROC', 'STB_WEAK'):
+                    nxt = resolve(target, sym.name, prefer_local=(gp_mode == 'outbreak' and target != 'main'))
+                else:
+                    nxt = (oname, shndx)
+            elif shndx == 'SHN_UNDEF':
+                nxt = resolve(target, sym.name, prefer_local=(gp_mode == 'outbreak' and target != 'main'))
+            else:
+                nxt = None
+            if nxt and nxt in raw_sections and nxt not in visited:
+                visited.add(nxt)
+                queue.append(nxt)
+
+    dead = defaultdict(set)
+    for (oname, idx) in raw_sections:
+        if (oname, idx) not in visited:
+            dead[oname].add(idx)
+    return dead
 
 
 def staging_options(path, assembler_input):
@@ -71,9 +122,6 @@ def staging_options(path, assembler_input):
     if assembler_input:
         drop.extend(GNU_ONLY)
     options = [argument for name in drop for argument in ('--remove-section', name)]
-    if any(s.name.endswith('.NON_MATCHING') for s in entries):
-        # Splat's unmatched-code markers (also in mwccgap fallbacks) overlap the real symbols, which MWLD rejects.
-        options += ['--wildcard', '--strip-symbol', '*.NON_MATCHING']
     reginfo = elf.get_section_index('.reginfo')
     if reginfo is not None and reginfo not in used and elf.get_section(reginfo)['sh_type'] == 'SHT_MIPS_REGINFO':
         named = [s for s in entries if s.name == '.reginfo']
@@ -97,9 +145,10 @@ def stage(manifest, directory, scoped_overlays=False):
 
     def prepare_one(obj):
         source, staged = Path(obj['path']), directory / obj['name']
-        shutil.copyfile(source, staged)
-        assembler_input = obj['path'].startswith('build/asm/') or obj['path'].endswith('.s.o')
-        unsize_aliases(staged)
+        data = bytearray(source.read_bytes())
+        pruned = mark_dead_sections(data, dead_by_obj.get(obj['name']))
+        staged.write_bytes(data)
+        assembler_input = obj['path'].startswith('build/vu/') or obj['path'].endswith('.s.o')
         options = staging_options(staged, assembler_input)
         if pruned:
             options += ['--remove-section', '.discard', '--remove-section', '.rel.discard']
@@ -115,34 +164,6 @@ def stage(manifest, directory, scoped_overlays=False):
             sections_by_obj[name] = secs
     for obj in objects:
         visible[obj['target']].update(tables[obj['name']][0])
-    defined = set().union(*visible.values())
-    # Assembly spells compiled names in their Splat-safe form: a special-character definition that only
-    # one symbol carries takes the compiled spelling, then so does any reference nothing else defines.
-    assembly = [obj for obj in objects if (obj['path'].startswith('build/asm/') or obj['path'].endswith('.s.o'))
-                and manifest['targets'][obj['target']].get('names')]
-    tables_names = {}
-    for obj in assembly:
-        names = read_symbol_names([Path(p) for p in manifest['targets'][obj['target']]['names']])
-        tables_names[obj['name']] = names, Counter(names.values())
-    for phase in ('definitions', 'references'):
-        for obj in assembly:
-            names, counts = tables_names[obj['name']]
-            exports, undefined = tables[obj['name']]
-            if phase == 'definitions':
-                pairs = {safe: names[safe] for safe in exports if safe in names and counts[names[safe]] == 1
-                         and re.search(r'[<>, ]', names[safe]) and names[safe] not in defined}
-            else:
-                # Address-suffixed names are distinct file-local duplicates: never bind them to the plain name.
-                pairs = {safe: names[safe] for safe in undefined if safe in names and safe not in defined and names[safe] in defined
-                         and not re.fullmatch(re.escape(names[safe]) + r'_[0-9A-Fa-f]{6,8}', safe)}
-            if pairs:
-                rename_symbols(directory / obj['name'], pairs)
-                tables[obj['name']] = read_symbols(directory / obj['name'])
-                visible[obj['target']].update(tables[obj['name']][0])
-        defined = set().union(*visible.values())
-        if phase == 'definitions':
-            defined -= {safe for obj in assembly for safe in tables_names[obj['name']][0]
-                        if tables_names[obj['name']][0][safe] in defined and safe not in tables[obj['name']][0]}
     defined = set().union(*visible.values())
     counts = Counter(name for target, names in visible.items() if target != 'main' for name in names)
     shared = {name for name, count in counts.items() if count > 1}

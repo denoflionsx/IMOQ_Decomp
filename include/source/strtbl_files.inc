@@ -496,7 +496,7 @@ STREAMDATA str9102Tbl[4] = {
     { 0, 0x0, 0, 0, 0, 0 },
 };
 
-// Unused
+// Unused; retail's link dropped it
 STREAMDATA str9103Tbl[3];
 
 STREAMDATA str9104Tbl[4] = {
@@ -723,7 +723,7 @@ STREAMDATA str9824Tbl[4] = {
     { 0, 0x0, 0, 0, 0, 0 },
 };
 
-// Unused
+// Unused; retail's link dropped it
 STREAMDATA str9901Tbl[3];
 
 STREAMDATA str9902Tbl[4] = {

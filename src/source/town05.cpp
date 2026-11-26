@@ -1,4 +1,16 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town05.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 937 after 93
+#pragma name_counter 900093 after 130
+#pragma name_counter 974 after 137
+#pragma name_counter 1189 after 325
+#pragma name_counter 900100 after 378
+#pragma name_counter 1244 after 385
+#pragma name_counter 1242 after 386
+#pragma name_counter 1245 after 388
+#pragma name_counter 1313 after 441
+#line 2
 #include "libvu0.h"
 #include "math.h"
 #include "stdio.h"
@@ -87,8 +99,7 @@ inline void SetFullMapFrame(ccLayer* l)
 #line 60
 ROOTTOWN05::ROOTTOWN05()
 {
-    int i;
-    int r;
+    int i; int r;
     int g;
     int b;
     sceVu0FVECTOR amb;
@@ -102,6 +113,7 @@ ROOTTOWN05::ROOTTOWN05()
 
     cloudFlag = 0;
 
+
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
     mapBaseLayer = new ccLayer(40, 0);
@@ -109,26 +121,34 @@ ROOTTOWN05::ROOTTOWN05()
     fullMapLayer = new ccLayer(45, 0);
     SetFullMapFrame(fullMapLayer);
 
+
+
+
     mapw = 140;
     maph = 256;
     stepw = 2.0f;
     steph = 2.0f;
 
-    if (saveData->crisis) {
+
+
+
+    if (saveData->crisis)
         ccs = ccStream::GetCCSAdrs("town05");
-    }
-    else {
+    else
         ccs = ccStream::GetCCSAdrs("town05");
-    }
 
     r = 0x80;
     g = 0xC0;
     b = 0xF0;
 #pragma stale_hascall(0, 0, 0, 0, 1, 1)
 
+
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
 
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -141,6 +161,14 @@ ROOTTOWN05::ROOTTOWN05()
         modelArray[i] = new STATICMODEL(ccs, &RT_MODELTABLE05[i]);
     }
 
+
+
+
+
+
+
+
+
     bg = 0;
     cbg[0] = 0;
     cbg[1] = 0;
@@ -151,6 +179,16 @@ ROOTTOWN05::ROOTTOWN05()
     bg2[1] = 0;
     bg2[2] = 0;
     bg2[3] = 0;
+
+
+
+
+
+
+
+
+
+
 
     map[0] = 0;
     map[1] = 0;
@@ -169,6 +207,10 @@ ROOTTOWN05::ROOTTOWN05()
     map[3] = new ccMask(6, 6);
     map[3]->layer = fullMapLayer;
     map[3]->SetTex("town05", "TEX_sr5map1", 1);
+
+
+
+
 
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -199,6 +241,8 @@ ROOTTOWN05::ROOTTOWN05()
             break;
         }
     }
+
+
 
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
@@ -231,9 +275,12 @@ ROOTTOWN05::ROOTTOWN05()
 
 }
 
+#line 216
 ROOTTOWN05::~ROOTTOWN05()
 {
     int i;
+
+
 
     delete bg2[0];
     delete bg2[1];
@@ -247,27 +294,32 @@ ROOTTOWN05::~ROOTTOWN05()
     for (i = 0; i < 19; i++) delete omniEff[i];
 }
 
+#line 293
 void ROOTTOWN05::DrawBG()
-{
-    static float v[2] = { 0.0f, 0.0f };
+{ static float v[2] = { 0.0f, 0.0f };
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     static float v2 = 0.0f;
 
+
+
+
+
     v[0] += 0.01f;
     v[1] += 0.02f;
     v2 += 0.001f;
 
-    if (v[0] > 1.0f) {
-        v[0] = 0.0f;
-    }
-    if (v[1] > 1.0f) {
-        v[1] = 0.0f;
-    }
-    if (v2 > 1.0f) {
-        v2 = 0.0f;
-    }
+    if (v[0] > 1.0f) { v[0] = 0.0f; }
+    if (v[1] > 1.0f) { v[1] = 0.0f; }
+    if (v2 > 1.0f) { v2 = 0.0f; }
+
+
+
+
+
+
+
 
     pos[0] = cx;
     pos[1] = cy;
@@ -282,16 +334,58 @@ void ROOTTOWN05::DrawBG()
 
     bg2[0]->Draw();
     ccLayer::active = worldman->bgLayer[1];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+#line 304
 
 ICONPOS RT05ICONPOS[6] = {
     { 92, 215, 231, 120, -1, -1, -1, -1, 128 }, { 62, 82, 231, 96, -1, -1, -1, -1, 128 }, { 14, 66, 231, 48, -1, -1, -1, -1, 128 },
     { 76, 130, 231, 24, -1, -1, -1, -1, 128 },  { 48, 23, 231, 72, -1, -1, -1, -1, 128 }, { 111, 67, 231, 0, -1, -1, -1, -1, 128 },
 };
 
+#line 373
 void ROOTTOWN05::DrawObj()
 {
     int i;
+
 
     objTexGrp->LockBlt();
 
@@ -301,13 +395,21 @@ void ROOTTOWN05::DrawObj()
         }
     }
 
+
+
+
+
+
+
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN05::DrawObj2()
 {
     int i;
+
 
     objTexGrp2->LockBlt();
 
@@ -317,12 +419,21 @@ void ROOTTOWN05::DrawObj2()
         }
     }
 
+
+
+
+
+
+
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
+#line 421
 void ROOTTOWN05::DrawFloor()
 {
+
     int i;
 
     floorTexGrp->LockBlt();
@@ -334,8 +445,10 @@ void ROOTTOWN05::DrawFloor()
 
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
+#line 454
 void ROOTTOWN05::DrawMap()
 {
     int bx1; int bx2;
@@ -356,13 +469,9 @@ void ROOTTOWN05::DrawMap()
 
     ccRotate(r, 0.31415927f);
     alpha = (int)(64.0f * cosf(r)) + 80;
-    if (alpha > 128) {
-        alpha = 128;
-    }
+    if (alpha > 128) alpha = 128;
 
-    if (cy < 0) {
-        cy = 0;
-    }
+    if (cy < 0) cy = 0;
 
     map[0]->transp = worldman->GetMapAlpha();
     map[1]->transp = worldman->GetMapAlpha();
@@ -372,6 +481,8 @@ void ROOTTOWN05::DrawMap()
     sceVu0CopyVector(direc, plw.pw->dirc);
     sceVu0CopyVector(pos, plw.pw->pos);
 
+
+
     x = pos[0] / 100.0f;
     x *= stepw;
 
@@ -379,20 +490,22 @@ void ROOTTOWN05::DrawMap()
     y /= 100.0f;
     y *= steph;
 
+
+
+
     if (cy) {
         addy = (int)y;
         if (addy > cy) {
             addy = cy;
             y -= cy;
-        }
-        else if (addy < -cy) {
+        } else if (addy < -cy) {
             addy = -cy;
             y += cy;
-        }
-        else {
-            y = 0.0f;
-        }
+        } else y = 0.0f;
     }
+
+
+
 
     map[0]->SetDrawSize(140.0f, 160.0f);
     map[0]->SetTexelSize(140, 160);
@@ -401,6 +514,8 @@ void ROOTTOWN05::DrawMap()
     map[0]->SetCenter(0.0f, 0.0f);
     map[0]->SetAlpha(128);
     map[0]->MakePacket(0, 1);
+
+
 
     map[2]->SetTexPos(0, 0, 1);
     map[2]->SetDrawSize(16.0f, 16.0f);
@@ -478,12 +593,10 @@ void ROOTTOWN05::DrawMap()
             bx2 = bx1 + 46;
             by2 = by1 + 35;
 
+
             if (bx1 + 8 <= px && bx2 >= px && by1 <= py && by2 >= py) {
                 alpha2 = 64;
-            }
-            else {
-                alpha2 = 128;
-            }
+            } else alpha2 = 128;
 
             if (!ccCheckGusoRace()) {
                 if (alpha2 == 128)
@@ -514,10 +627,7 @@ void ROOTTOWN05::DrawMap()
 
             if (bx1 + 8 <= px && bx2 >= px && by1 <= py && by2 >= py) {
                 alpha2 = 64;
-            }
-            else {
-                alpha2 = 128;
-            }
+            } else alpha2 = 128;
 
             if (!ccCheckGusoRace()) {
                 if (alpha2 == 128)
@@ -531,12 +641,13 @@ void ROOTTOWN05::DrawMap()
 
             if (RT05ICONPOS[i].alpha != 128) {
                 RT05ICONPOS[i].alpha += 4;
-                if (RT05ICONPOS[i].alpha > 128) {
-                    RT05ICONPOS[i].alpha = 128;
-                }
+                if (RT05ICONPOS[i].alpha > 128) RT05ICONPOS[i].alpha = 128;
             }
+
         }
         else {
+
+
             if (RT05ICONPOS[i].alpha != 0 && RT05ICONPOS[i].tmpx != -1) {
 
 
@@ -567,15 +678,16 @@ void ROOTTOWN05::DrawMap()
                 }
 
                 RT05ICONPOS[i].alpha -= 4;
-                if (RT05ICONPOS[i].alpha < 0) {
-                    RT05ICONPOS[i].alpha = 0;
-                }
-            }
-            else {
+                if (RT05ICONPOS[i].alpha < 0) RT05ICONPOS[i].alpha = 0;
+            } else {
                 RT05ICONPOS[i].alpha = 0;
             }
         }
     }
+
+
+
+
 
     coveralpha = 128;
     map[0]->SetTexPos(0x8C, 0, 1);
@@ -590,6 +702,8 @@ void ROOTTOWN05::DrawMap()
     }
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
+
+
 
     map[0]->SetTexPos(0x8C, 0, 1);
     map[0]->SetDrawSize(24.0f, 140.0f);
@@ -608,8 +722,10 @@ void ROOTTOWN05::DrawMap()
     map[3]->SendPacketS();
     map[0]->SendPacketS();
     map[1]->SendPacketS();
+
 }
 
+#line 689
 void ROOTTOWN05::Draw()
 {
     int i;
@@ -623,10 +739,9 @@ void ROOTTOWN05::Draw()
 
     DrawMap();
 
+
     for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
 
     worldman->SetActiveLayer(3);
@@ -647,4 +762,5 @@ void ROOTTOWN05::Draw()
     }
 
     worldman->SetActiveLayer(0);
+
 }

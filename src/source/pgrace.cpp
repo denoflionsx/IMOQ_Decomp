@@ -19,7 +19,6 @@
 #include "system/syshelper.h"
 #include "system/thread.h"
 #include "source/pgrace.h"
-#include "include_asm.h"
 
 // pgrider
 bool ccCheckPucciguso();

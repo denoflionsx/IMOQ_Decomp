@@ -29,8 +29,10 @@ static char* mcTitleName[4] = {
 };
 
 static int iconBinTbl[12][2] = {
-    { 0x00000, 0x15C0E }, { 0x16000, 0x15C4E }, { 0x2C000, 0x15C0E }, { 0x42000, 0x1584A }, { 0x58000, 0x1588A }, { 0x6E000, 0x1584A },
-    { 0x84000, 0x13B9A }, { 0x98000, 0x13BDA }, { 0xAC000, 0x13B9A }, { 0xC0000, 0x13BFA }, { 0xD4000, 0x13C3A }, { 0xE8000, 0x13BFA },
+    { 0x00000, 0x15C0E }, { 0x16000, 0x15C4E }, { 0x2C000, 0x15C0E },
+    { 0x42000, 0x1584A }, { 0x58000, 0x1588A }, { 0x6E000, 0x1584A },
+    { 0x84000, 0x13B9A }, { 0x98000, 0x13BDA }, { 0xAC000, 0x13B9A },
+    { 0xC0000, 0x13BFA }, { 0xD4000, 0x13C3A }, { 0xE8000, 0x13BFA },
 };
 
 static const char* iconName[12] = {
@@ -65,13 +67,14 @@ static char* mcFname[14] = {
     "BISLPS-00000HUCKER", "dhdata01", "dhdata02", "dhdata03", "dhdata04", "dhdata05", "dhdata06",
     "dhdata07",           "dhdata08", "dhdata09", "dhdata10", "dhdata11", "dhdata12", "dhdata13",
 };
-// Unused
+// Unused; retail's link dropped it
 static unsigned char rwbuff[1024];
 
 static sceMcTblGetDir dirTbl[24];
 
 ccMcard* ccMc;
 
+#line 133
 void ccMcardInit()
 {
     int ret;
@@ -86,8 +89,27 @@ void ccMcardInit()
     case -0x79:
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 169
 ccMcard::ccMcard()
 {
     port[0].slot = 0;
@@ -95,9 +117,14 @@ ccMcard::ccMcard()
     port[0].type = port[0].free = port[0].format = port[0].result = 0;
     port[1].type = port[1].free = port[1].format = port[1].result = 0;
 
+
+
     strcpy(dirName, mcDirName[volumeNum - 1]);
+
+
 }
 
+#line 196
 int ccMcard::getInfo(int portNum, int slot)
 {
     int ret;
@@ -105,15 +132,18 @@ int ccMcard::getInfo(int portNum, int slot)
     MC_INFO info2;
     info = &port[portNum];
     for (;;) {
+
         ret = sceMcGetInfo(portNum, slot, &info->type, &info->free, &info->format);
 
         if (ret == 0) {
             while (sceMcSync(1, 0, &info->result) == 0) {
+
                 ccBreathThread(1);
             }
         }
         else {
             while (sceMcSync(1, 0, &info->result) == 0) {
+
                 ccBreathThread(1);
             }
             continue;
@@ -122,11 +152,13 @@ int ccMcard::getInfo(int portNum, int slot)
 
         if (ret == 0) {
             while (sceMcSync(1, 0, &info2.result) == 0) {
+
                 ccBreathThread(1);
             }
         }
         else {
             while (sceMcSync(1, 0, &info->result) == 0) {
+
                 ccBreathThread(1);
             }
             continue;
@@ -136,19 +168,37 @@ int ccMcard::getInfo(int portNum, int slot)
         }
     }
 
+
+
+
+
+
+
+
+
+
+
     return info->result;
 }
 
+#line 254
 int ccMcard::Format(int portNum, int slot)
 {
-    int result;
-    int i;
+    int result; int i;
     int errCode;
     i = 0;
     errCode = 0;
     sceMcFormat(portNum, slot);
     while (sceMcSync(1, 0, &result) == 0) {
         ccBreathThread(1);
+
+
+
+
+
+
+
+
     }
 
     if (result < 0) {
@@ -299,18 +349,17 @@ int ccMcard::MakeDir(int portNum, int slot)
     return 0;
 }
 
+#line 563
 int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
 {
-    int ret;
-    int fd;
-    int result;
-    int errCode;
-    char openFile[64];
+    int ret; int fd;
+    int result; int errCode; char openFile[64];
     errCode = 0;
 
-    if (fileNum > 12) {
-        return -1;
-    }
+
+    if (fileNum > 12) return -1;
+
+
 
     strcpy(dirName, mcDirName[volumeNum - 1]);
     strcpy(openFile, dirName);
@@ -319,32 +368,29 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
     strcat(openFile, mcFname[fileNum + 1]);
     ret = sceMcOpen(portNum, slot, openFile, 0x203);
     if (ret == 0) {
-        while (sceMcSync(1, 0, &fd) == 0) {
-            ccBreathThread(1);
-        }
+
+        while (sceMcSync(1, 0, &fd) == 0) ccBreathThread(1);
         if (fd >= 0) {
             sceMcWrite(fd, buf, size);
             sceMcFlush(fd);
 
-            while (sceMcSync(1, 0, &result) == 0) {
-                ccBreathThread(1);
-            }
+            while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
             if (result < 0) {
+
                 errorCheck(1, result);
                 errCode = -1;
-            }
-            else {
+
+            } else {
                 ret = sceMcClose(fd);
                 if (ret == 0) {
-                    while (sceMcSync(1, 0, &result) == 0) {
-                        ccBreathThread(1);
-                    }
+
+                    while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
                     if (result < 0) {
+
                         errorCheck(5, result);
                         errCode = -1;
                     }
-                }
-                else {
+                } else {
                     errorCheck(4, ret);
                     errCode = -1;
                 }
@@ -354,57 +400,58 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
             errorCheck(2, fd);
             errCode = -1;
         }
-    }
-    else {
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
+    } else {
+        while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
 
         errorCheck(2, ret);
         errCode = -1;
     }
 
-    if (errCode == -1) {
-        return 6;
-    }
+
+
+
+    if (errCode == -1) return 6;
     return -0x309;
 }
+#line 493
 
+#line 627
 int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
 {
-    int ret;
-    int fd;
-    int result;
-    int errCode;
-    char openFile[64];
+    int ret; int fd;
+    int result; int errCode; char openFile[64];
     errCode = 0;
+
+
+
+
 
     strcpy(openFile, mcDirName[volumeNum - 1]);
     strcat(openFile, mcDirName[volumeNum - 1]);
 
+
+
     ret = sceMcOpen(portNum, slot, openFile, 0x203);
     if (ret == 0) {
-        while (sceMcSync(1, 0, &fd) == 0) {
-            ccBreathThread(1);
-        }
+
+        while (sceMcSync(1, 0, &fd) == 0) ccBreathThread(1);
         if (fd >= 0) {
             sceMcWrite(fd, buf, size);
             sceMcFlush(fd);
 
-            while (sceMcSync(1, 0, &result) == 0) {
-                ccBreathThread(1);
-            }
+            while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
             if (result < 0) {
+
                 errorCheck(1, result);
                 errCode = -1;
-            }
-            else {
+
+            } else {
                 ret = sceMcClose(fd);
                 if (ret == 0) {
-                    while (sceMcSync(1, 0, &result) == 0) {
-                        ccBreathThread(1);
-                    }
+
+                    while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
                     if (result < 0) {
+
                         errorCheck(5, result);
                         errCode = -1;
                     }
@@ -419,34 +466,32 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
             errorCheck(3, fd);
             errCode = -1;
         }
-    }
-    else {
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
+    } else {
+        while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
 
         errorCheck(2, ret);
         errCode = -1;
     }
 
-    if (errCode == -1) {
-        return 6;
-    }
-    return -0x309;
-}
 
+
+    if (errCode == -1) return 6;
+    return -0x309; }
+#line 550
+
+#line 691
 int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, int vol)
 {
-    int ret;
-    int fd;
-    int result;
-    int errCode;
-    char openFile[64];
+    int ret; int fd;
+    int result; int errCode; char openFile[64];
     errCode = 0;
 
-    if (fileNum > 12) {
-        return -1;
-    }
+
+    if (fileNum > 12) return -1;
+
+
+
+
 
     strcpy(openFile, mcDirName[vol - 1]);
     strcat(openFile, "/");
@@ -454,26 +499,24 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
     strcat(openFile, mcFname[fileNum + 1]);
     ret = sceMcOpen(portNum, slot, openFile, 3);
     if (ret == 0) {
-        while (sceMcSync(1, 0, &fd) == 0) {
-            ccBreathThread(1);
-        }
+
+        while (sceMcSync(1, 0, &fd) == 0) ccBreathThread(1);
         if (fd >= 0) {
             sceMcRead(fd, buf, size);
 
-            while (sceMcSync(1, 0, &result) == 0) {
-                ccBreathThread(1);
-            }
+            while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
             if (result < 0) {
+
                 errorCheck(0, result);
                 errCode = -1;
-            }
-            else {
+
+            } else {
                 ret = sceMcClose(fd);
                 if (ret == 0) {
-                    while (sceMcSync(1, 0, &result) == 0) {
-                        ccBreathThread(1);
-                    }
+
+                    while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
                     if (result < 0) {
+
                         errorCheck(5, result);
                         errCode = -1;
                     }
@@ -488,56 +531,58 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
             errorCheck(3, fd);
             errCode = -1;
         }
-    }
-    else {
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
+    } else {
+        while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
 
         errorCheck(2, ret);
         errCode = -1;
     }
 
-    if (errCode == -1) {
-        return 5;
-    }
+
+
+
+    if (errCode == -1) return 5;
     return -0x309;
 }
+#line 609
 
+#line 756
 int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
 {
-    int ret;
-    int fd;
-    int result;
-    int errCode;
-    char openFile[64];
+    int ret; int fd;
+    int result; int errCode; char openFile[64];
     errCode = 0;
+
+
+
+
+
 
     strcpy(openFile, mcDirName[vol - 1]);
     strcat(openFile, mcDirName[vol - 1]);
 
+
+
     ret = sceMcOpen(portNum, slot, openFile, 1);
     if (ret == 0) {
-        while (sceMcSync(1, 0, &fd) == 0) {
-            ccBreathThread(1);
-        }
+
+        while (sceMcSync(1, 0, &fd) == 0) ccBreathThread(1);
         if (fd >= 0) {
             sceMcRead(fd, buf, size);
 
-            while (sceMcSync(1, 0, &result) == 0) {
-                ccBreathThread(1);
-            }
+            while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
             if (result < 0) {
+
                 errorCheck(0, result);
                 errCode = -1;
-            }
-            else {
+
+            } else {
                 ret = sceMcClose(fd);
                 if (ret == 0) {
-                    while (sceMcSync(1, 0, &result) == 0) {
-                        ccBreathThread(1);
-                    }
+
+                    while (sceMcSync(1, 0, &result) == 0) ccBreathThread(1);
                     if (result < 0) {
+
                         errorCheck(5, result);
                         errCode = -1;
                     }
@@ -558,11 +603,12 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
         errCode = -1;
     }
 
-    if (errCode == -1) {
-        return 5;
-    }
-    return -0x309;
-}
+
+
+
+    if (errCode == -1) return 5;
+    return -0x309; }
+#line 663
 
 static inline int McGetDirSync(int portNum, int slot, const char* name, unsigned int mode, int maxent, sceMcTblGetDir* table)
 {
@@ -584,23 +630,18 @@ static inline int McGetDirSync(int portNum, int slot, const char* name, unsigned
     return r;
 }
 
+#line 857
 int ccMcard::CheckPort(int portNum, int slot)
 {
     MC_INFO* info;
-    int dirNum;
-    int i;
-    char* entryName;
-    int result;
+    int dirNum; int i;
+    char* entryName; int result;
     char openname[128];
-    int ret;
-    int total;
-    int totalA;
-    int totalB;
-    int totalC;
+    int ret; int total;
+    int totalA; int totalB; int totalC;
     result = getInfo(portNum, slot);
 
-    if (result < -10) {
-        return 0;
+    if (result < -10) { return 0;
     }
     info = &port[portNum];
 
@@ -608,6 +649,8 @@ int ccMcard::CheckPort(int portNum, int slot)
     case 0:
         return 0;
     default:
+
+
 
         return 1;
     case 2:
@@ -620,6 +663,8 @@ int ccMcard::CheckPort(int portNum, int slot)
         break;
     }
 
+
+
     dirNum = McGetDirSync(portNum, slot, "/BASLUS-?????DOTHACK", 0, 8, dirTbl);
 
     if (dirNum > 0) {
@@ -627,38 +672,35 @@ int ccMcard::CheckPort(int portNum, int slot)
 
         for (i = 0; i < dirNum; i++) {
             if (strcmp((char*)dirTbl[i].EntryName, entryName + 1) == 0) {
+
+
+
+
                 totalA = 0;
+
 
                 strcpy(openname, mcDirName[volumeNum - 1]);
             chdir:
                 ret = sceMcChdir(portNum, slot, openname, 0);
                 if (ret == 0) {
-                    while (sceMcSync(1, 0, &result) == 0) {
-                        ccBreathThread(1);
-                    }
+                    while (sceMcSync(1, 0, &result) == 0) { ccBreathThread(1); }
                     if (result < 0) {
                         switch (result) {
-                        case -2:
-                            return 2;
+                        case -2: return 2;
+
                         }
-                        if (result < -10) {
-                            return 0;
-                        }
-                    }
+                        if (result < -10) { return 0;
+                        } }
                 files:
                     ret = sceMcGetDir(portNum, slot, "*", 0, 24, dirTbl);
                     if (ret == 0) {
-                        while (sceMcSync(1, 0, &result) == 0) {
-                            ccBreathThread(1);
-                        }
-                        totalC = result;
-                        if (totalC < 0) {
+                        while (sceMcSync(1, 0, &result) == 0) { ccBreathThread(1); }
+                        totalC = result; if (totalC < 0) {
                             switch (totalC) {
-                            case -2:
-                                return 2;
+                            case -2: return 2;
+
                             }
-                            if (totalC < -10) {
-                                return 0;
+                            if (totalC < -10) { return 0;
                             }
                         }
 
@@ -676,17 +718,13 @@ int ccMcard::CheckPort(int portNum, int slot)
                         return -1;
                     }
                     else {
-                        while (sceMcSync(1, 0, &result) == 0) {
-                            ccBreathThread(1);
-                        }
+                        while (sceMcSync(1, 0, &result) == 0) { ccBreathThread(1); }
+
 
                         goto files;
-                    }
-                }
-                else {
-                    while (sceMcSync(1, 0, &result) == 0) {
-                        ccBreathThread(1);
-                    }
+                    } } else {
+                    while (sceMcSync(1, 0, &result) == 0) { ccBreathThread(1); }
+
 
                     goto chdir;
                 }
@@ -702,19 +740,59 @@ int ccMcard::CheckPort(int portNum, int slot)
         return 4;
     }
 
-    if (dirNum < -10) {
-        return 0;
-    }
-    if (dirNum == -2) {
-        return 2;
+    if (dirNum < -10) { return 0; }
+    if (dirNum == -2) { return 2;
     }
     if (info->free < 0x2C2) {
         return 3;
     }
 
     return 4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 1181
 void ccMcard::errorCheck(int, int)
 {
+}
+
+// FAKEMATCH
+static void DroppedDebugDisp(int* out)
+{
+    char buf[64];
+
+    font->SetColor(7);
+    font->SetType(0);
+    font->MakePacketStr(buf, 0);
+    out[0] = ccSys->count;
+    out[1] = saveData->crisis;
 }

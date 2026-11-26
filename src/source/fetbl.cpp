@@ -29,7 +29,8 @@ short feTbl2[59] = {
 
 short feTbl3[79] = {
 #include "source/fountain_sequential_ranks.inc"
-    59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78,
+    59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
+    69, 70, 71, 72, 73, 74, 75, 76, 77, 78,
 };
 
 short feTbl4[59] = {
@@ -54,5 +55,6 @@ enum {
 };
 
 short* feTbl[FountainWeaponClasses + FountainArmorSlots] = {
-    feTbl1, feTbl2, feTbl3, feTbl4, feTbl5, feTbl6, feTblH, feTblA, feTblG, feTblB,
+    feTbl1, feTbl2, feTbl3, feTbl4, feTbl5, feTbl6,
+    feTblH, feTblA, feTblG, feTblB,
 };

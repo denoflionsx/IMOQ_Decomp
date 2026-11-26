@@ -3762,7 +3762,7 @@ ccEvMsgData D_00664DC8[1] = {
     { 0, 0, "Bell is weird. I have this feeling\0that she's an actress or someone\0famous.\0" },
 };
 
-// Unused
+// Unused; retail's link dropped them
 ccEvMsgData pcMsg22_05[1];
 ccEvMsgData pcMsg22_15[1];
 ccEvMsgData pcMsg22_25[1];
@@ -3923,7 +3923,7 @@ ccEvMsgData D_00665090[2] = {
     { 0, 0, "Don't catch it, and several people\0are going to die! Of course it's a\0train, so you'll die, too.\0" },
 };
 
-// Unused
+// Unused; retail's link dropped them
 ccEvMsgData pcMsg23_05[1];
 ccEvMsgData pcMsg23_15[1];
 ccEvMsgData pcMsg23_25[1];
@@ -5917,7 +5917,7 @@ ccEvMsgData tpcMsg7_01[1] = {
 
 ccEvMsgData* tpcMsg7[1] = { tpcMsg7_01 };
 
-// Unused
+// Unused; retail's link dropped them
 ccEvMsgData tpcMsg8_01[1];
 ccEvMsgData* tpcMsg8[1] = { tpcMsg8_01 };
 ccEvMsgData tpcMsg9_01[1];

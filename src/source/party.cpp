@@ -7,9 +7,12 @@
 ccParty ccPartyManager;
 int partyStrategy;
 
+#line 27
 void ccParty::InitParty()
 {
     int i;
+
+
 
     num = 1;
     memberChar[0] = plw.pw;
@@ -21,17 +24,19 @@ void ccParty::InitParty()
     }
 }
 
+#line 45
 int ccParty::AddMember(int spcID)
 {
     int i;
 
+
     for (i = 0; i < 3; i++) {
         if (memberID[i] == -1) {
+
             memberChar[i] = inviteSpc(spcID);
 
-            if (memberChar[i] == 0) {
-                return -1;
-            }
+
+            if (memberChar[i] == 0) { return -1; }
 
             memberID[i] = (unsigned short)spcID;
 
@@ -43,43 +48,53 @@ int ccParty::AddMember(int spcID)
     return -1;
 }
 
+#line 70
 void ccParty::DelMember(int listNum)
 {
+
+
+
     if (listNum > 0) {
+
+
         if (memberID[listNum] != -1) {
+
             memberChar[listNum] = 0;
+
 
             disbandSpc(memberID[listNum]);
 
+
+
             memberID[listNum] = -1;
             num--;
-        }
-    }
-}
+        } } }
 
+#line 108
 int ccParty::CheckMemberID(int spcID)
 {
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (memberID[i] == (unsigned short)spcID) {
-            return i;
-        }
+        if (memberID[i] == (unsigned short)spcID) { return i; }
     }
 
     return -1;
 }
 
+#line 145
 int getPartyMenberID(int n)
 {
     return ccPartyManager.memberID[n];
 }
 
+#line 152
 ccChar* getPartyMenberChar(int n)
 {
     return ccPartyManager.memberChar[n];
 }
 
+#line 159
 int getPartyMenberNum()
 {
     return ccPartyManager.num;
@@ -109,9 +124,12 @@ inline int ccParty::CheckAnnihilation()
     return dead == n;
 }
 
+#line 166
 unsigned char checkPartyAnnihilation()
 {
     return ccPartyManager.CheckAnnihilation();
+
+
 }
 
 // Mutation: the party size less the members CheckAnnihilation counts as dead.
@@ -150,12 +168,11 @@ int checkPartyMenberNum(int n)
     return ccPartyManager.CheckMemberID(n);
 }
 
+#line 188
 void resignParty(int spcID)
 {
     int listNum;
 
     listNum = ccPartyManager.CheckMemberID(spcID);
-    if (listNum != -1) {
-        ccPartyManager.DelMember(listNum);
-    }
+    if (listNum != -1) { ccPartyManager.DelMember(listNum); }
 }
