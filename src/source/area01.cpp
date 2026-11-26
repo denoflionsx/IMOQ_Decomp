@@ -120,7 +120,7 @@ EVENTAREA01::EVENTAREA01()
 
     for (i = 0; i < 7; i++) {
         eff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
-        eff[i]->prim = (unsigned int)eff[i]->prim & ~0x20;
+        eff[i]->prim = eff[i]->GetPrim() & ~(ulong)0x20;
         effCnt[i] = fieldrand(eff[i]->patNum);
         effLife[i] = fieldrand(100) + 30;
         effLife2[i] = fieldrand(15) + 1;

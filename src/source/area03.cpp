@@ -18,11 +18,6 @@
 #include "source/menuwin.h"
 #include "source/msgtbl.h"
 
-inline int GetGateMark(ccSaveData* sd, int server)
-{
-    return sd->gateListMark[server][1];
-}
-
 STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
     { 0, "MDL_se2_1fl1", 0, 0, 100000.0f },
     { 0, "MDL_se2_1ba1", 0, 0, 100000.0f },
@@ -46,7 +41,7 @@ EVENTAREA03::EVENTAREA03()
 
     cnt = 0;
 
-    flag = GetGateMark(saveData, game->server) & 0x800;
+    flag = saveData->gateListMark[game->GetServer()][1] & 0x800;
 
     ccs = ccStream::GetCCSAdrs("se2_1");
     r = 30;

@@ -124,7 +124,7 @@ void EVENTAREA07::ChangeBlock(int block)
 
     if (lightNum) {
         for (i = lightNum - 1; i > 0; i--) {
-            RemoveLight(lightList[i]);
+            cc3d->lightGrp.DelGrp(lightList[i]);
         }
     }
 
