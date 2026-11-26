@@ -2812,7 +2812,6 @@ void ccAI::SetGoalPos(float* v, int t)
 }
 
 #line 3930
-#ifdef NON_MATCHING
 void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
 {
     ccCondition* cp;
@@ -2868,24 +2867,26 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
         selfFlag = 1;
         break;
     case 0:
-
-        if (strategyCMD == 1 || strategyCMD == 4) {
-            ChangeStrategy(strategyCMD);
-        }
-        else {
+    {
+        int sc = strategyCMD;
+        if (sc == 1 || sc == 4) {
+            ChangeStrategy(sc);
+        } else {
             ChangeStrategyCMD(0);
         }
+    }
 
         skillMask = 3;
         break;
     case 13:
-
-        if (strategyCMD == 1 || strategyCMD == 4) {
-            ChangeStrategy(strategyCMD);
-        }
-        else {
+    {
+        int sc = strategyCMD;
+        if (sc == 1 || sc == 4) {
+            ChangeStrategy(sc);
+        } else {
             ChangeStrategyCMD(0);
         }
+    }
 
         skillMask = 1;
         break;
@@ -2955,9 +2956,6 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
     targetPtrCCmd = tp;
     chatCmdFlag = 6;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", RequestChatCmd__4ccAIFiP6ccChari);
-#endif
 
 // Refuses with a line; acknowledge-only commands just close
 int ccAI::ChatCommandFulfilCheck()
@@ -5839,7 +5837,7 @@ int ccAI::StopNormalAttack()
     int result;
 
     result = bodyPtr->skillID;
-    if (result == 1) {
+    if ((short)result == 1) {
         ccSkillRequest(bodyPtr, 0, 0);
     }
 
@@ -7759,7 +7757,6 @@ int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
 
 // Returns 0 when normal behaviour continues
 #line 11146
-#ifdef NON_MATCHING
 int ccAI::ChatCommandExecute()
 {
     ccChar* tp;
@@ -7905,22 +7902,12 @@ int ccAI::ChatCommandExecute()
         break;
     case 19:
         // Ocarina, unless another member is using it
-        if (ocarinaUseFlag) {
-            goto rejectOcarina;
-        }
-        if (eventMng->puppetShow == 1) {
-            goto rejectOcarina;
-        }
-        if (ccAISys->SearchHistoryMessage(7, 90)) {
-            goto rejectOcarina;
-        }
-        if (ccAISys->SearchQueued(7)) {
-            goto rejectOcarina;
-        }
-        if (bp->skillID == 1) {
-            StopNormalAttack();
-        }
-        if (ccMenu->CheckMenuType() == -1 && !bp->skillID && bp->CheckAction(0)) {
+        if (ocarinaUseFlag) goto rejectOcarina;
+        if (eventMng->puppetShow == 1) goto rejectOcarina;
+        if (ccAISys->SearchHistoryMessage(7, 90)) goto rejectOcarina;
+        if (ccAISys->SearchQueued(7)) goto rejectOcarina;
+        if (bp->skillID == 1) StopNormalAttack();
+        if (!ccMenu->idolUse && ccMenu->CheckMenuType() == -1 && !bp->skillID && bp->CheckAction(0)) {
             ccUseItemRequest(bodyPtr, bodyPtr, 0xD0001, 0);
             if (!ConsumeItemList(0xD0001)) {
                 ChatMessageLastItem(0xD0001);
@@ -7946,9 +7933,6 @@ int ccAI::ChatCommandExecute()
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandExecute__4ccAIFv);
-#endif
 
 // Returns the kind of line, 0 for none
 int ccAI::ChatMessageAttackTarget(ccChar* tp)
@@ -9218,7 +9202,6 @@ void ccAI::ChatMessageNoMoreDebuff()
 }
 
 // Picks the target; returns 1 if the mode changed
-#ifdef NON_MATCHING
 int ccAI::Reconnoiter()
 {
     int result;
@@ -9427,9 +9410,6 @@ int ccAI::Reconnoiter()
 
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Reconnoiter__4ccAIFv);
-#endif
 
 void ccAI::ChangeStrategyCMD(int n)
 {
