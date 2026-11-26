@@ -2677,7 +2677,6 @@ static inline ccKanji** ListMessages(BOOK* book)
 ccMsgData BookHelp30 = { 0x100, 0 };
 
 // Ryu Book III: characters, trade counts; sub-window lists items
-#ifdef NON_MATCHING
 void BOOK::Disp03()
 {
     int i;
@@ -2702,7 +2701,7 @@ void BOOK::Disp03()
 
     x = ListX(type);
 
-    y = ListY(type);
+    y = BookOfs[type * 3] + 50;
 
     if (!isSubWinOpen) {
         y += 60;
@@ -2753,7 +2752,7 @@ void BOOK::Disp03()
             countOver = 1;
         }
 
-        y = ListY(type);
+        y = BookOfs[type * 3] + 50;
         if (sel == 0) {
             curX = x;
             curY = y;
@@ -2943,9 +2942,7 @@ void BOOK::Disp03()
         button->DispButton(0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp03__4BOOKFv);
-#endif
+
 #line 4257
 
 static inline int CountEnemy(ENEMYINFO* data)
@@ -2983,7 +2980,6 @@ static inline int EnemyComplete(ENEMYINFO* data)
 ccMsgData BookHelp40 = { 0x100, 0 };
 
 // Ryu Book IV: monsters, kill counts; sub-window shows one monster
-#ifdef NON_MATCHING
 void BOOK::Disp04()
 {
     int i;
@@ -3011,7 +3007,7 @@ void BOOK::Disp04()
 
     x = ListX(type);
 
-    y = ListY(type);
+    y = BookOfs[type * 3] + 50;
 
     if (!isSubWinOpen) {
         y += 40;
@@ -3052,7 +3048,7 @@ void BOOK::Disp04()
 
         checkValue[0] = CheckBookLimit(0, enemyNum);
 
-        y = ListY(type);
+        y = BookOfs[type * 3] + 50;
 
         killNum = EnemyComplete(enemyData);
         checkValue[1] = EnemyComplete(enemyData);
@@ -3215,7 +3211,7 @@ void BOOK::Disp04()
 
         x = ListX(type);
 
-        y = ListY(type);
+        y = BookOfs[type * 3] + 50;
 
         msg[12]->SetDrawPos(x + 126, y + 40);
         msg[12]->SetColor(7);
@@ -3312,9 +3308,7 @@ void BOOK::Disp04()
         button->DispButton(0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp04__4BOOKFv);
-#endif
+
 #line 4549
 
 // Ryu Book V: gifts given to each party member
