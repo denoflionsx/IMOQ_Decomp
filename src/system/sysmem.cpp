@@ -129,8 +129,251 @@ void ccHeapFree::AddTbl(unsigned int l_size)
 
 // flag & 2: top-down; flag & 1: null on exhaustion
 #line 655
-extern void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag);
-INCLUDE_ASM("asm/main/nonmatchings/system/system", _ccMalloc__FUiUiUii);
+static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag)
+{
+    int dif;
+    ccHeap* before;
+    ccHeap* next;
+    ccHeapFree* free;
+    ccHeap* now;
+    ccHeap* top;
+    unsigned int fsize;
+    unsigned int al;
+
+
+
+
+
+
+
+
+
+
+    dif = DIntr();
+
+
+
+    size = (align + 0x1F + size) & ~0xF;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if (!(flag & 2)) {
+
+
+        if ((free = ccHeapFree::SearchFree(size)) == 0) {
+
+
+            RestoreInterrupts(dif);
+
+
+
+            if (flag & 1) {
+                return 0;
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        halt:
+            ccHalt();
+        }
+
+
+        before = free->heap;
+        next = before->next;
+        now = (ccHeap*)free;
+
+
+        free->list.Remove();
+
+    }
+    else {
+
+
+        top = ccHeap::heapTop;
+        before = ccHeap::heapEnd;
+        do {
+            next = before;
+            before = before->before;
+
+            free = (ccHeapFree*)((char*)before + before->size);
+            fsize = reinterpret_cast<upointer>(next) - reinterpret_cast<upointer>(free);
+            if (fsize >= size) { break; }
+        } while (before != top);
+
+
+
+        if ((upointer)free < ccHeap::useEndB) {
+            if (fsize >= 0x20) {
+                free->list.Remove();
+            }
+        }
+
+
+
+
+        now = (ccHeap*)((char*)next - size);
+
+        if ((upointer)now < ccHeap::useEnd) {
+
+
+            RestoreInterrupts(dif);
+
+
+
+            if (flag & 1) {
+                return 0;
+            }
+
+            goto halt;
+        }
+    }
+
+
+
+    if (align) {
+        al = ((upointer)now + 0x10) & (align - 1);
+        if (al) {
+            now = (ccHeap*)((char*)now + align - al);
+            size -= align - al;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    now->size = size;
+    now->before = before;
+    now->next = next;
+    next->before = now;
+    before->next = now;
+
+
+    ccHeap::useSize += size;
+    if (ccHeap::useMax < ccHeap::useSize) {
+        ccHeap::useMax = ccHeap::useSize;
+    }
+
+
+    if (!(flag & 2)) {
+
+
+        if (ccHeap::useEnd < (upointer)(free = (ccHeapFree*)((char*)now + size))) {
+            ccHeap::useEnd = (upointer)free;
+        }
+
+        fsize = reinterpret_cast<upointer>(next) - reinterpret_cast<upointer>(free);
+
+
+        if (fsize >= 0x20) {
+            free->AddTbl(fsize);
+            free->heap = now;
+        }
+        free = (ccHeapFree*)((char*)before + before->size);
+        fsize = (char*)now - (char*)free;
+        if (fsize >= 0x20) {
+            free->AddTbl(fsize);
+            free->heap = before;
+        }
+
+    }
+
+
+    else if ((upointer)now < ccHeap::useEndB) {
+        ccHeap::useEndB = (upointer)now;
+
+
+
+        free = (ccHeapFree*)((char*)before + before->size);
+        fsize = (char*)now - (char*)free;
+        if (fsize >= 0x20) {
+            free->AddTbl(fsize);
+            free->heap = before;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    RestoreInterrupts(dif);
+
+
+    return now + 1;
+}
 
 static void _ccFree(void* adrs)
 {
