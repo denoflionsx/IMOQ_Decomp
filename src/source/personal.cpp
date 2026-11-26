@@ -9571,8 +9571,8 @@ int ccAI::BuffForUnusedFellow(int sid, int mode)
 
 static inline int UsableSkillNum(ccAI* ai, int stype)
 {
-    int sid;
     int i;
+    int sid;
     short* sl;
     int result;
 
@@ -9589,7 +9589,6 @@ static inline int UsableSkillNum(ccAI* ai, int stype)
 }
 
 // Returns 1 skill, 2 item, -1 none; choice in SelectAttackSkillResult
-#ifdef NON_MATCHING
 int ccAI::SelectAttackSkill(ccChar* tp)
 {
     class SP {
@@ -9723,7 +9722,7 @@ int ccAI::SelectAttackSkill(ccChar* tp)
         sp->limSP = sp->mSP;
     }
 
-    sl = SkillListOf(saveData, bodyPtr->base->id);
+    sl = saveData->GetSkillList(bodyPtr->base->id);
     if (CheckSkillMask() & 2) {
         for (i = 0; i < 20; i++) {
             sid = sl[i];
@@ -9908,7 +9907,7 @@ item:
         }
     }
 
-    if (static_cast<unsigned char>(firstTime) == 0 && sp->sDmg[0] <= 0) {
+    if (!firstTime && sp->sDmg[0] <= 0) {
         result = -2;
     }
 
@@ -9938,9 +9937,6 @@ out:
     ccSys->spadAdrs = (upointer)sp;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SelectAttackSkill__4ccAIFP6ccChar);
-#endif
 
 int ccAI::CheckSkillMask()
 {
@@ -11102,32 +11098,28 @@ char* getAttributeStr(int atype, int sw)
 }
 
 // Bits of the target's special defenses that hold against the skill (-1: normal attack)
-#ifdef NON_MATCHING
 int getExdefense(ccChar* tp, int sid)
 {
     int result;
     int type;
-    int charType;
     int exdef;
+    ccBattleAbility* tbt;
     ccAttribute* tat;
     ccAttribute* tatElm;
     ccBattleAbility* tbtElm;
-    ccBattleAbility* tbt;
 
     result = 0;
     if (ccCheckTarget(tp) == 0) {
         return 0;
     }
 
-    charType = TypeOf(tp);
-    if (charType & 0x60) {
+    if (tp->base->type & 0x60) {
         tbt = &((ccEnemyParam*)tp->personality)->real.battleAbility;
         tbtElm = &ccGetEnemyParam(tp->base->id)->elm.battleAbility;
         tat = &((ccEnemyParam*)tp->personality)->real.attribute;
         tatElm = &ccGetEnemyParam(tp->base->id)->elm.attribute;
         exdef = ccGetEnemyParam(tp->base->id)->Exdefense;
-    }
-    else if (charType & 0x80) {
+    } else if (tp->base->type & 0x80) {
         tbt = &((ccBossParam*)tp->personality)->real.battleAbility;
         tbtElm = &ccGetBossParam(tp->base->id)->elm.battleAbility;
         tat = &((ccBossParam*)tp->personality)->real.attribute;
@@ -11204,9 +11196,6 @@ int getExdefense(ccChar* tp, int sid)
 
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", getExdefense__FP6ccChari);
-#endif
 
 #line 15852
 
