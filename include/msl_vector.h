@@ -22,7 +22,17 @@ public:
     {
     }
 
+    T1& first()
+    {
+        return *this;
+    }
+
     T2& second()
+    {
+        return second_;
+    }
+
+    const T2& second() const
     {
         return second_;
     }
@@ -35,7 +45,17 @@ public:
     {
     }
 
+    T1& first()
+    {
+        return compressed_pair_imp<T1, T2>::first();
+    }
+
     T2& second()
+    {
+        return compressed_pair_imp<T1, T2>::second();
+    }
+
+    const T2& second() const
     {
         return compressed_pair_imp<T1, T2>::second();
     }
@@ -43,7 +63,26 @@ public:
 }
 
 namespace std {
-template <class T> class allocator { };
+template <class T> class allocator {
+public:
+    T* allocate(unsigned int n)
+    {
+        T* p = static_cast<T*>(::operator new(n * sizeof(T)));
+        if (!p)
+            __msl_error("Memory allocation failure");
+        return p;
+    }
+
+    void deallocate(T* p, unsigned int)
+    {
+        ::operator delete(p);
+    }
+
+    unsigned int max_size() const
+    {
+        return static_cast<unsigned int>(-1) / sizeof(T);
+    }
+};
 
 template <class Container, class T> class __wrap_iterator {
 public:
@@ -137,7 +176,7 @@ public:
 
     T* end()
     {
-        return begin() + size();
+        return data() + size_;
     }
 
     unsigned int size() const
@@ -148,6 +187,31 @@ public:
     T& operator[](unsigned int n)
     {
         return data_[n];
+    }
+
+    Allocator& alloc()
+    {
+        return capacity_.first();
+    }
+
+    unsigned int& cap()
+    {
+        return capacity_.second();
+    }
+
+    unsigned int capacity() const
+    {
+        return capacity_.second();
+    }
+
+    T*& data()
+    {
+        return data_;
+    }
+
+    unsigned int max_size() const
+    {
+        return static_cast<unsigned int>(-1) / sizeof(T);
     }
 
     T& at(unsigned int n);
@@ -164,6 +228,83 @@ template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned i
 #endif
     return *(data_ + n);
 }
+
+template <class T> struct __msl_copy_imp {
+    static T* copy(T* first, T* last, T* result)
+    {
+        for (; first < last; ++first, ++result) {
+            *result = *first;
+        }
+        return result;
+    }
+};
+
+template <class T> inline T* __msl_copy(T* first, T* last, T* result)
+{
+    return __msl_copy_imp<T>::copy(first, last, result);
+}
+
+template <class T> inline T* __msl_copy_backward(T* first, T* last, T* result)
+{
+    while (last > first) {
+        *--result = *--last;
+    }
+    return result;
+}
+
+template <class T> inline void __msl_fill_n(T* first, unsigned int n, const T& value)
+{
+    for (; n > 0; ++first, --n) {
+        *first = value;
+    }
+}
+
+template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
+{
+    if (n == 0)
+        return;
+    const unsigned int m = max_size();
+    if (n > m || size_ > m - n)
+#ifndef _MSL_NO_EXCEPTIONS
+        throw length_error("vector::insert length error");
+#else
+        __msl_error("vector::insert length error\n");
+#endif
+    if (size_ + n <= capacity()) {
+        T* e = end();
+        unsigned int t1 = static_cast<unsigned int>(e - position);
+        const T* xp = &x;
+        if (e - (t1 - n) <= xp && xp < e)
+            xp += n;
+        if (t1 > 0)
+            __msl_copy_backward(position, e, e + n);
+        __msl_fill_n(position, n, *xp);
+        size_ += n;
+    }
+    else {
+        unsigned int pos = static_cast<unsigned int>(position - begin());
+        T* olddata = data();
+        unsigned int newsize = size_ + n;
+        unsigned int newcap = cap();
+        newcap = newcap ? newcap : 1;
+        while (newsize > newcap) {
+            if (newcap < m / 2)
+                newcap *= 2;
+            else
+                newcap = m;
+        }
+        data() = alloc().allocate(newcap);
+        __msl_fill_n(data() + pos, n, x);
+        if (olddata != 0) {
+            __msl_copy(olddata, olddata + pos, data());
+            __msl_copy(olddata + pos, olddata + size_, data() + pos + n);
+            alloc().deallocate(olddata, cap());
+        }
+        size_ = newsize;
+        cap() = newcap;
+    }
+}
+#line 102
 
 template <class T>
 class __vector_imp : private __vector_pod<unsigned int, allocator<unsigned int> >, private Metrowerks::compile_assert<sizeof(T) == sizeof(unsigned int)> {
