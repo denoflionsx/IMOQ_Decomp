@@ -22,7 +22,9 @@ static int itemShopItemList_03[ShopStockSlots] = {
 };
 
 static int itemShopItemList_04[ShopStockSlots] = {
-    0x000A0002, 0x000A0012, 0x000A0013, COMMON_ITEM_SHOP_STOCK, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    0x000A0017, 0x000A0012, 0x000A0013,
+    COMMON_ITEM_SHOP_STOCK,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1,
 };
 
 static int itemShopItemList_05[ShopStockSlots] = {
@@ -70,8 +72,11 @@ static int magicShopItemList_02[ShopStockSlots] = {
 };
 
 static int magicShopItemList_03[ShopStockSlots] = {
-    0x000B0038, 0x000B003A, 0x000B0025, 0x000B0027, 0x000B0002, 0x000B0003, 0x000B0008, 0x000B0009, 0x000B000E, 0x000B000F, 0x000B0014, 0x000B0015,
-    0x000B001A, 0x000B001B, 0x000B0020, 0x000B0021, -1,         -1,         -1,         -1,         -1,         -1,         -1,         -1,
+    0x000B0038, 0x000B003A,
+    SHOP_BANE_SCROLLS,
+    0x000B0002, 0x000B0003, 0x000B0008, 0x000B0009, 0x000B000E, 0x000B000F, 0x000B0014,
+    0x000B0015, 0x000B001A, 0x000B001B, 0x000B0020, 0x000B0021,
+    -1, -1, -1, -1,
 };
 
 static int magicShopItemList_04[ShopStockSlots] = {
