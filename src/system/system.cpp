@@ -610,7 +610,176 @@ inline void SetFreeTop(ccFrameBuffer* fb, int adrs)
 }
 
 #line 1722
-INCLUDE_ASM("asm/main/nonmatchings/system/system", SetScreenModeMain__8ccSystemFv);
+void ccSystem::SetScreenModeMain()
+{
+    int hf; unsigned short fh; int adrs; unsigned int* clearBuff;
+    int i; int tailAdrs; sceGsLoadImage gs_limage;
+    hf = changeScreen_hf;
+
+
+    if (changeScreen_h <= 256) {
+        hf = 0;
+    }
+
+
+
+    harfMode = hf;
+    screenW = changeScreen_w;
+    screenH = changeScreen_h;
+    fh = changeScreen_h <= 256 ? 256 : 512;
+    displayH = fh;
+    if (hf) {
+        screenH >>= 1;
+        fh >>= 1;
+    }
+
+
+
+    screenAspect = 4.0f / 3.0f * screenH / screenW;
+    ccFBTex buffer;
+
+
+
+    buffer.size = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
+    fbuffAdrs[0] = 0;
+    fbuffAdrs[1] = adrs = buffer.size; // FAKEMATCH: retains the first framebuffer address in the cursor
+    adrs = ccGetFramePageNum(fbuffType, screenW, fh);
+    buffer.adrs = adrs * 64;
+
+
+    buffer.size = zbuffSw ? ccGetFramePageNum(fbuffType, screenW, fh) * 32 : 0;
+    zbuffAdrs = buffer.adrs;
+    buffer.adrs += buffer.size;
+
+
+    buffer.size = sbuffSw ? ccGetFramePageNum(sbuffType, screenW, fh) * 32 : 0;
+    sbuffAdrs = buffer.adrs;
+    buffer.adrs += buffer.size;
+
+
+    buffEndAdrs = buffer.adrs;
+    SetFreeTop(&frameBuffer, buffer.adrs);
+
+
+
+
+
+
+
+
+
+
+    if (changeScreen_h <= 256) {
+        sceGsResetGraph(0, interMode = 0, 2, 1);
+    }
+    else if (!hf) {
+        sceGsResetGraph(0, interMode = 1, 2, 0);
+    } else {
+        sceGsResetGraph(0, interMode = 1, 2, 1);
+    }
+
+
+
+    sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw == 0 ? 0 : 3, zbuffType, 1);
+
+    if (!hf) {
+        db.disp[0].dispfb.FBP = fbuffAdrs[1] >> 5;
+        db.draw1.frame1.FBP = fbuffAdrs[1] >> 5;
+        db.draw0.zbuf1.ZBP = db.draw1.zbuf1.ZBP = zbuffAdrs >> 5;
+    }
+
+
+    zbuf_1 = (ulong)(zbuffAdrs >> 5) | ((ulong)fbuffType << 24);
+
+
+
+
+    db.disp[0].pmode.ALP = 0;
+    db.disp[1].pmode.ALP = 0;
+    FlushCache(0);
+    SwapDoubleBuffer(page);
+    sceGsSyncPath(0, 0);
+
+    FlushCache(0);
+    SwapDoubleBuffer(page ^ 1);
+    sceGsSyncPath(0, 0);
+
+
+
+
+
+
+
+
+    clearBuff = (unsigned int*)ccMalloc(0x2000);
+
+    for (i = 0; i < 0x800; i++) {
+        clearBuff[i] = 0;
+    }
+
+
+    tailAdrs = zbuffAdrs * 64;
+
+    int b;
+    int a = 0;
+    if (0 < tailAdrs) {
+        b = 0;
+        do {
+            sceGsSetDefLoadImage(&gs_limage, b, 1, 0, 0, 0, 64, 32);
+            FlushCache(0);
+            sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
+            sceGsSyncPath(0, 0);
+            a += 0x800;
+            b += 32;
+        } while (a < tailAdrs);
+    }
+
+
+    ccFree(clearBuff);
+
+
+
+
+    if (!hf) {
+        db.disp[0].pmode.EN1 = 1;
+        db.disp[1].pmode.EN1 = 1;
+        db.disp[0].pmode.ALP = 0x7F;
+        db.disp[1].pmode.ALP = 0x7F;
+        *(ulong*)&fsaaInfo[0].display1 = *(ulong*)&db.disp[0].display;
+        *(ulong*)&fsaaInfo[1].display1 = *(ulong*)&db.disp[1].display;
+        fsaaInfo[0].display1.DY = fsaaInfo[0].display1.DY + 1;
+        fsaaInfo[1].display1.DY = fsaaInfo[1].display1.DY + 1;
+    }
+
+
+    gsDisplayDx = db.disp[0].display.DX;
+    gsDisplayDy = db.disp[0].display.DY;
+
+    SetDisplayOffset(gsDisplayDxOffs, gsDisplayDyOffs);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    sceGsSyncVCallback((int (*)(int))VSyncCallBack);
+
+
+    ccResetViewFrameAll();
+
+
+    changeScreen_hf = -1;
+}
 #line 1838
 
 // FAKEMATCH
