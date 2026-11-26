@@ -131,8 +131,7 @@ int ccOpening_Control::Main()
 
 int ccOpening_Control::LogoMain()
 {
-    static const char openingFile[13] = "opening3.pss";
-    int br;
+    static const char openingFile[13] = "opening4.pss"; int br;
     switch (m_LogoAct) {
     case 0:
         if (ccDecodeMpeg("logo_b.pss", 0) == 0) {
