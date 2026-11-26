@@ -1,6 +1,6 @@
-# .hack//Infection
+# .hack//Mutation
 
-Matching decompilation of the USA PlayStation 2 release, **SLUS_202.67**.
+Matching decompilation of the USA PlayStation 2 release, **SLUS_205.62**.
 
 ## Build
 
@@ -21,7 +21,7 @@ sudo apt install python3 python3-venv ninja-build git clang lld p7zip-full libc6
 ### Clone the repository
 
 ```sh
-git clone https://github.com/denoflionsx/IMOQ_Decomp.git
+git clone -b mutation https://github.com/denoflionsx/IMOQ_Decomp.git
 cd IMOQ_Decomp
 ```
 
@@ -35,11 +35,11 @@ pip install -r requirements.txt
 
 ### Prepare
 
-Download and build the pinned toolchain, then extract `SLUS_202.67`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, and `TOPPAGE.PRG` from your USA disc ISO into `iso/`:
+Download and build the pinned toolchain, then extract `SLUS_205.62`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, and `TOPPAGE.PRG` from your USA disc ISO into `iso/`:
 
 ```sh
 python tools/setup.py
-7z e '/path/to/Dot Hack Part 1 - Infection (USA).iso' -oiso SLUS_202.67 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
+7z e '/path/to/Dot Hack Part 2 - Mutation (USA).iso' -oiso SLUS_205.62 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
 ```
 
 ### Build
