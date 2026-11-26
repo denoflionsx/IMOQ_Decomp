@@ -1,4 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area07.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 803 after 12
+#pragma name_counter 1134 after 239
+#pragma name_counter 1259 after 347
+#line 2
 #include "eetypes.h"
 #include "source/mother.h"
 #include "source/snow.h"
@@ -51,12 +57,18 @@ LIGHT_INFO eventarea0702Light[3] = {
     { 1, "LGT_omn02" },
 };
 
+#line 77
 EVENTAREA07::EVENTAREA07()
 {
     int i;
 
+
+
+
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     anmFlag = 0;
+
+
 
     ccs = ccStream::GetCCSAdrs("se1_7_1");
     effccs = ccStream::GetCCSAdrs("town_z");
@@ -85,22 +97,23 @@ EVENTAREA07::EVENTAREA07()
     dirc = 0;
     lightNum = 0;
     ChangeBlock(0);
+
 }
 
+#line 119
 EVENTAREA07::~EVENTAREA07()
 {
     int i;
 
-    for (i = 0; i < 25; i++) {
-        delete cloud[i];
-    }
+    for (i = 0; i < 25; i++) delete cloud[i];
     delete lensflare;
+
 }
 
+#line 130
 void EVENTAREA07::ChangeBlock(int block)
 {
-    int i;
-    int r;
+    int i; int r;
     int g;
     int b;
     ccDistantLight* dist;
@@ -108,6 +121,9 @@ void EVENTAREA07::ChangeBlock(int block)
     sceVu0FVECTOR amb;
     ccDummyPosRotChunk* dmy;
     blk = block;
+
+
+
 
     for (i = 0; i < 50; i++) {
         delete modelArray[i];
@@ -140,9 +156,15 @@ void EVENTAREA07::ChangeBlock(int block)
         g = 0xFA;
         b = 0xDC;
 
+
+
+
         unsigned int fogcolor = r | (g << 8) | (b << 16);
         cc3d->SetFog(15000.0f, 35000.0f, 0.0f, 80.0f, fogcolor);
         ccSys->SetClearColor(fogcolor);
+
+
+
 
         for (i = 0; i < 50; i++) {
             modelArray[i] = 0;
@@ -164,10 +186,16 @@ void EVENTAREA07::ChangeBlock(int block)
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE07[i]);
         }
 
+
+
+
         for (i = 0; i < sizeof(EA_BGNAME07) / sizeof(char*); i++) {
             bg[i] = new ccClump((ccClumpChunk*)GetChunk(ccs, EA_BGNAME07[i]));
             bg[i]->SetFogSw(0);
         }
+
+
+
 
         lgtAnm = new ccAnm;
         lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -199,18 +227,19 @@ void EVENTAREA07::ChangeBlock(int block)
             }
         }
 
+
+
+
         bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
         objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
         floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
 
-        if (game->areaPrev == 2) {
-            dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker02");
-        }
-        else {
-            dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker01");
-        }
+        if (game->areaPrev == 2) dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker02");
+        else dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker01");
         dmy->pos[3] = dmy->rot[2];
+
+
 
         worldman->SetStartPos(dmy->pos);
 
@@ -222,6 +251,7 @@ void EVENTAREA07::ChangeBlock(int block)
         anmArray[1]->SetPos(pos);
         modelArray[0]->SetPos(pos);
         modelArray[4]->SetPos(pos);
+
     }
     else {
         r = 0;
@@ -229,7 +259,12 @@ void EVENTAREA07::ChangeBlock(int block)
         b = 0;
         unsigned int fogcolor = r | (g << 8) | (b << 16);
 
+
+
         cc3d->SetFog(500.0f, 5000.0f, 0.0f, 80.0f, fogcolor);
+
+
+
 
         for (i = 0; i < 50; i++) {
             modelArray[i] = 0;
@@ -247,6 +282,9 @@ void EVENTAREA07::ChangeBlock(int block)
         for (i = 0; i < modelNum; i++) {
             modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE0702[i]);
         }
+
+
+
 
         lgtAnm = new ccAnm;
         lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -278,6 +316,9 @@ void EVENTAREA07::ChangeBlock(int block)
             }
         }
 
+
+
+
         bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
         objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
@@ -287,13 +328,18 @@ void EVENTAREA07::ChangeBlock(int block)
         dmy->pos[3] = dmy->rot[2];
         worldman->SetStartPos(dmy->pos);
     }
+
+
 }
 
+#line 352
 void EVENTAREA07::DrawBG()
 {
     int i;
 
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+
+
 
     i = fieldrand(25);
     if (dirc) {
@@ -302,14 +348,17 @@ void EVENTAREA07::DrawBG()
             pos[2] = 350.0f;
             dirc = 0;
         }
-    }
-    else {
+    } else {
         pos[2] -= i;
         if (pos[2] < 0.0f) {
             pos[2] = 0.0f;
             dirc = 1;
         }
     }
+
+
+
+
 
     for (i = 0; i < sizeof(EA_moveTex07) / sizeof(MOVETEX); i++) {
         MoveTexture(&EA_moveTex07[i], ccs);
@@ -321,10 +370,13 @@ void EVENTAREA07::DrawBG()
 
         bg[i]->Draw();
     }
+
 }
 
+#line 392
 void EVENTAREA07::DrawObj()
 {
+
     int i;
 
     objTexGrp->LockBlt();
@@ -343,10 +395,12 @@ void EVENTAREA07::DrawObj()
 
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void EVENTAREA07::DrawObj2()
 {
+
     int i;
 
     objTexGrp2->LockBlt();
@@ -365,10 +419,12 @@ void EVENTAREA07::DrawObj2()
 
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
 void EVENTAREA07::DrawFloor()
 {
+
     int i;
 
     floorTexGrp->LockBlt();
@@ -386,11 +442,14 @@ void EVENTAREA07::DrawFloor()
 
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
+#line 469
 void EVENTAREA07::Draw()
 {
     int i;
+
 
     if (!blk) {
         DrawBG();
@@ -405,6 +464,32 @@ void EVENTAREA07::Draw()
             cloud[i]->Draw();
         }
         lensflare->Draw(ccs, "DMY_se1_7lig1point", 0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
     else {
         worldman->SetActiveLayer(1);
@@ -412,4 +497,8 @@ void EVENTAREA07::Draw()
         worldman->SetActiveLayer(4);
         DrawFloor();
     }
+
+
+
+
 }

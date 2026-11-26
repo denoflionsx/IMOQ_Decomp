@@ -1,7 +1,15 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dtmenu.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 984 after 43
+#pragma name_counter 1540 after 511
+#pragma name_counter 1719 after 652
+#pragma name_counter 1732 after 663
+#pragma name_counter 2394 after 1264
+#pragma name_counter 3200 after 1918
+#line 2
 #include "source/camera.h"
 #include "source/ccSaveData.h"
-#include "include_asm.h"
 #include "source/dtmenu.h"
 #include "system/fade.h"
 #include "source/event.h"
@@ -84,7 +92,7 @@ static void ccThDtMenuDeleteInstant(void* p)
 
 static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
 
-// scePadGetState's result; 0 is a disconnected pad
+// Mutation: scePadGetState's result; 0 is a disconnected pad
 static inline int PadConnected(ccPad* pad)
 {
     int ret = pad->status == 0 ? 0 : 1;

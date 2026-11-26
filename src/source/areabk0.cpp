@@ -1,4 +1,13 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\areabk0.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 803 after 12
+#pragma name_counter 900012 after 86
+#pragma name_counter 877 after 87
+#pragma name_counter 1232 after 312
+#pragma name_counter 1398 after 442
+#pragma name_counter 1552 after 550
+#line 2
 #include "eetypes.h"
 #include "source/eventarea.h"
 #include "source/calc.h"
@@ -37,6 +46,7 @@ static char floatRockPos[10][10];
 
 static void SetFloatRockParam(FLOATROCK* rock);
 
+#line 47
 static void SetFloatRockParam(FLOATROCK* rock)
 {
     int i;
@@ -51,27 +61,42 @@ static void SetFloatRockParam(FLOATROCK* rock)
     case 10:
     case 11:
     case 12:
-        for (j = 0; j < 6; j++) {
-            for (i = 0; i < 6; i++) {
+        for (j = 0; j < 6; j++)
+            for (i = 0; i < 6; i++)
                 floatRockPos[i + 2][j + 2] = 1;
-            }
-        }
 
         rock->pos[0] = fieldrand(2000) + 6000;
         rock->pos[1] = fieldrand(2000) + 6000;
         break;
 
     default:
-        for (j = 0; j < 4; j++) {
-            for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++)
+            for (i = 0; i < 4; i++)
                 floatRockPos[i + 3][j + 3] = 1;
-            }
-        }
 
         rock->pos[0] = fieldrand(6000) + 2000;
         rock->pos[1] = fieldrand(6000) + 2000;
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     if (fieldrand(100) > 50) {
         rock->pos[0] *= -1.0f;
@@ -83,6 +108,10 @@ static void SetFloatRockParam(FLOATROCK* rock)
     rock->pos[2] = fieldrand(7400) + 600;
     rock->pos[3] = 1.0f;
     do {
+
+
+
+
         rock->x = ccRand();
         rock->y = ccRand();
         rock->x %= 10;
@@ -93,20 +122,12 @@ static void SetFloatRockParam(FLOATROCK* rock)
 
     rock->pos[0] = rock->x;
     rock->pos[0] -= 5.0f;
-    if (worldman->eventAreaNumber == 10) {
-        rock->pos[0] = 1500.0f * rock->pos[0];
-    }
-    else {
-        rock->pos[0] = 800.0f * rock->pos[0];
-    }
+    if (worldman->eventAreaNumber == 10) rock->pos[0] = 1500.0f * rock->pos[0];
+    else rock->pos[0] = 800.0f * rock->pos[0];
     rock->pos[1] = rock->y;
     rock->pos[1] -= 5.0f;
-    if (worldman->eventAreaNumber == 10) {
-        rock->pos[1] = 1500.0f * rock->pos[1];
-    }
-    else {
-        rock->pos[1] = 800.0f * rock->pos[1];
-    }
+    if (worldman->eventAreaNumber == 10) rock->pos[1] = 1500.0f * rock->pos[1];
+    else rock->pos[1] = 800.0f * rock->pos[1];
 
     i = fieldrand(15);
 
@@ -116,28 +137,25 @@ static void SetFloatRockParam(FLOATROCK* rock)
     }
 }
 
+#line 136
 EVENTAREAB8::EVENTAREAB8()
 {
-    int i;
-    int j;
-    int r;
-    int g;
+    int i; int j;
+    int r; int g;
     int b;
     sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-    unsigned int fogcolor;
-    ccDummyPosRotChunk* dmy;
-    sceVu0FVECTOR pos2;
-    ccCoord* coord;
-    sceVu0FVECTOR diff;
-    for (j = 0; j < 10; ++j) {
-        for (i = 0; i < 10; ++i) {
+    unsigned int fogcolor; ccDummyPosRotChunk* dmy; sceVu0FVECTOR pos2; ccCoord* coord; sceVu0FVECTOR diff;
+    for (j = 0; j < 10; ++j)
+        for (i = 0; i < 10; ++i)
             floatRockPos[i][j] = 0;
-        }
-    }
+
+
+
+
 
     ccs = ccStream::GetCCSAdrs("se1_6");
 
@@ -150,8 +168,12 @@ EVENTAREAB8::EVENTAREAB8()
     b = 0;
     fogcolor = r | (g << 8) | (b << 16);
 
+
     cc3d->SetFog(6000.0f, 20000.0f, 0.0f, 90.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
 
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -189,6 +211,7 @@ EVENTAREAB8::EVENTAREAB8()
     bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6moo1"));
     bg[3]->SetFogSw(0);
 
+
     discAnm = new ccAnm;
 
     switch (game->field) {
@@ -208,6 +231,9 @@ EVENTAREAB8::EVENTAREAB8()
 
     move = 1;
     discAnm->AnimateForward();
+
+
+
 
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -239,14 +265,18 @@ EVENTAREAB8::EVENTAREAB8()
         }
     }
 
+
+
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
 
+
+
     if (game->field != 12) {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
-    }
-    else {
+    } else {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
         sceVu0CopyVector(pos2, dmy->pos);
         pos2[0] = 82.0f;
@@ -255,11 +285,14 @@ EVENTAREAB8::EVENTAREAB8()
         pos2[3] = 3.1415927f;
     }
 
+
+
     sceVu0CopyVector(discPos, dmy->pos);
 
     if (game->field != 12) {
         worldman->SetTransMode(1);
     }
+
 
     switch (game->field) {
     case 9:
@@ -287,17 +320,14 @@ EVENTAREAB8::EVENTAREAB8()
         break;
     }
 
-    for (i = 0; i < 6; i++) {
-        body[i] = 0;
-    }
+    for (i = 0; i < 6; i++) body[i] = 0;
     bodyanm = 0;
 
     if (game->field != 12) {
         coord->GetWorldPos(pos);
         sceVu0AddVector(pos, pos, discPos);
         worldman->SetStartPos(pos);
-    }
-    else {
+    } else {
         worldman->SetStartPos(pos2);
 
 
@@ -320,6 +350,7 @@ EVENTAREAB8::EVENTAREAB8()
         pos2[2] = 0.0f;
         body[2]->SetTransMatrix(pos2);
 
+
         body[0]->HitDisable();
         body[1]->HitDisable();
         body[2]->HitDisable();
@@ -335,6 +366,8 @@ EVENTAREAB8::EVENTAREAB8()
         bodyanm->SetAnm(bodyccs, "ANM_se4_7_1a", 0);
         bodyanm->HitEnable();
     }
+
+
 
     for (i = 0; i < 40; i++) {
         SetFloatRockParam(&rock[i]);
@@ -359,6 +392,7 @@ EVENTAREAB8::EVENTAREAB8()
     }
 }
 
+#line 385
 EVENTAREAB8::~EVENTAREAB8()
 {
     int i;
@@ -367,14 +401,11 @@ EVENTAREAB8::~EVENTAREAB8()
     for (i = 0; i < 40; i++) {
         delete rock[i].rock;
     }
-    for (i = 0; i < 25; i++) {
-        delete cloud[i];
-    }
+    for (i = 0; i < 25; i++) delete cloud[i];
 
-    for (i = 0; i < 6; i++) {
-        delete body[i];
-    }
+    for (i = 0; i < 6; i++) delete body[i];
     delete bodyanm;
+
 }
 
 void EVENTAREAB8::DrawBG()
@@ -388,12 +419,10 @@ void EVENTAREAB8::DrawBG()
     pos[1] = 0.0f;
     pos[2] = 0.0f;
 
-    // Scroll the cloud texture outside the final field.
+    // Mutation: scroll the cloud texture outside the final field.
     if (game->field != 12) {
         v -= 0.003f;
-        if (v < 0.0f) {
-            v = 1.0f;
-        }
+        if (v < 0.0f) v = 1.0f;
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_se1_6clo1", 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
     }
@@ -414,11 +443,15 @@ void EVENTAREAB8::DrawBG()
     bg[3]->SetMatrix_PosRotZYX(pos, rot);
 
     bg[3]->Draw();
+
 }
 
 void EVENTAREAB8::DrawObj()
 {
     int i;
+
+
+
 
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 2) {
@@ -430,8 +463,13 @@ void EVENTAREAB8::DrawObj()
             anmArray[i]->Draw();
         }
     }
+
+
+
+
 }
 
+#line 453
 void EVENTAREAB8::DrawObj2()
 {
 }
@@ -453,23 +491,20 @@ void EVENTAREAB8::DrawFloor()
     return;
 }
 
+#line 475
 void EVENTAREAB8::Move()
 {
     if (game->field != 9) {
         discCnt++;
         if (game->field == 10) {
-            if (discCnt == 3) {
-                discCnt = 2;
-            }
+            if (discCnt == 3) discCnt = 2;
         }
         if (game->field == 11) {
-            if (discCnt == 4) {
-                discCnt = 3;
-            }
-        }
-    }
+            if (discCnt == 4) discCnt = 3;
+        } }
 }
 
+#line 486
 int EVENTAREAB8::IsMove()
 {
     return move;
@@ -478,6 +513,7 @@ int EVENTAREAB8::IsMove()
 void EVENTAREAB8::HitDisable(int num)
 {
     if (game->field == 12) {
+
         switch (num) {
         case 0:
         case 1:
@@ -486,11 +522,13 @@ void EVENTAREAB8::HitDisable(int num)
             break;
         }
     }
+
 }
 
 void EVENTAREAB8::HitEnable(int num)
 {
     if (game->field == 12) {
+
         switch (num) {
         case 0:
         case 1:
@@ -499,9 +537,11 @@ void EVENTAREAB8::HitEnable(int num)
             break;
         }
     }
+
 }
 
-// While the world manager carries the field, the disc animation and
+#line 524
+// Mutation: while the world manager carries the field, the disc animation and
 // its position advance here as well.
 void EVENTAREAB8::UpdateDisc()
 {
@@ -514,67 +554,41 @@ void EVENTAREAB8::UpdateDisc()
     switch (game->field) {
     case 9:
         flg = discAnm->AnimateForward();
-        if (flg == 1) {
-            move = 0;
-        }
+        if (flg == 1) move = 0;
         break;
     case 10:
         switch (discCnt) {
         case 0:
-            if (discAnm->frameNow < 420) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 420) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 1:
-            if (discAnm->frameNow < 800) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 800) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 2:
             flg = discAnm->AnimateForward();
-            if (flg == 1) {
-                move = 0;
-            }
+            if (flg == 1) move = 0;
             break;
         }
         break;
     case 11:
         switch (discCnt) {
         case 0:
-            if (discAnm->frameNow < 400) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 400) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 1:
-            if (discAnm->frameNow < 1270) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 1270) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 2:
-            if (discAnm->frameNow < 2340) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 2340) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 3:
             flg = discAnm->AnimateForward();
-            if (flg == 1) {
-                move = 0;
-            }
+            if (flg == 1) move = 0;
             break;
         }
         break;
@@ -619,10 +633,9 @@ void EVENTAREAB8::Draw()
     }
     worldman->SetActiveLayer(1);
     if (game->field != 12) {
-        if (game->field != 11) {
-            DrawRock();
-        }
+        if (game->field != 11) DrawRock();
         DrawFloor();
+
     }
 
     move = 1;
@@ -630,67 +643,41 @@ void EVENTAREAB8::Draw()
     switch (game->field) {
     case 9:
         flg = discAnm->AnimateForward();
-        if (flg == 1) {
-            move = 0;
-        }
+        if (flg == 1) move = 0;
         break;
     case 10:
         switch (discCnt) {
         case 0:
-            if (discAnm->frameNow < 420) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 420) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 1:
-            if (discAnm->frameNow < 800) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 800) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 2:
             flg = discAnm->AnimateForward();
-            if (flg == 1) {
-                move = 0;
-            }
+            if (flg == 1) move = 0;
             break;
         }
         break;
     case 11:
         switch (discCnt) {
         case 0:
-            if (discAnm->frameNow < 400) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 400) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 1:
-            if (discAnm->frameNow < 1270) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 1270) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 2:
-            if (discAnm->frameNow < 2340) {
-                discAnm->AnimateForward();
-            }
-            else {
-                move = 0;
-            }
+            if (discAnm->frameNow < 2340) discAnm->AnimateForward();
+            else move = 0;
             break;
         case 3:
             flg = discAnm->AnimateForward();
-            if (flg == 1) {
-                move = 0;
-            }
+            if (flg == 1) move = 0;
             break;
         }
         break;
@@ -712,6 +699,7 @@ void EVENTAREAB8::Draw()
     }
 }
 
+#line 632
 void EVENTAREAB8::DrawRock()
 {
     int i;
@@ -747,5 +735,6 @@ void EVENTAREAB8::DrawRock()
             floatRockPos[rock[i].x][rock[i].y] = 0;
             SetFloatRockParam(&rock[i]);
         }
+
     }
 }

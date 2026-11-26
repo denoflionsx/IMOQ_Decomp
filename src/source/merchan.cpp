@@ -1,4 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\merchan.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 965 after 120
+#pragma name_counter 1084 after 194
+#pragma name_counter 1182 after 269
+#line 2
 #include "source/merchan.h"
 
 #include "source/calc.h"
@@ -45,8 +51,10 @@ sceVu0FVECTOR breederCamView[4] = {
 static void breederInfluence(ccChar* p);
 static void eventInfluence(ccChar* p);
 
+#line 107
 void ccRegisterMerchant()
 {
+
     switch (game->town) {
     case 0:
         ccRegisterNpc(0);
@@ -85,7 +93,7 @@ void ccRegisterMerchant()
         break;
     }
 
-    // Event status 52 adds one event merchant to each town.
+    // Mutation: event status 52 adds one event merchant to each town.
     if (saveData->eventStatus[52]) {
         switch (game->town) {
         case 0:
@@ -116,6 +124,7 @@ static ccEntryObj* setMerchant(int npcId)
 
     ccEntryParamClear(&ep);
 
+
     ep.type = 2;
     ep.id = npcId;
     ep.area = game->GetArea();
@@ -133,6 +142,8 @@ static ccEntryObj* setMerchant(int npcId)
     ep.floor = game->GetFloor();
     ep.block = game->GetBlock();
     ep.entRoot = -1;
+
+
 
     for (i = 0; i < 3; i++) {
         ep.pos[i] = 0.0f;
@@ -181,7 +192,7 @@ static ccEntryObj* setMerchant(int npcId)
         dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant6", 0);
         break;
     }
-    // The event merchants stand at event markers.
+    // Mutation: the event merchants stand at event markers.
     if (npcId >= 0xAF) {
         switch (npcId) {
         case 0xAF:
@@ -209,9 +220,9 @@ static ccEntryObj* setMerchant(int npcId)
     return g_entCtrl->entryObject(&ep);
 }
 
+#line 239
 ccEntryObj* ccSetMerchant(int flag)
-{
-    ccEntryObj* e;
+{ ccEntryObj* e;
     e = 0;
     if (game->GetArea() == 0 && flag == 0) {
 
@@ -276,8 +287,7 @@ ccEntryObj* ccSetMerchant(int flag)
                 break;
             }
         }
-    }
-    else {
+    } else {
         switch (flag) {
         case 0x1D:
             e = setMerchant(0x1D);
@@ -290,38 +300,59 @@ ccEntryObj* ccSetMerchant(int flag)
     return e;
 }
 
+#line 302
 ccChar* ccEntryRtownMerchant(ccEntry* ent)
 {
+
     ccMerchan* rtmc;
 
     rtmc = new ccMerchan(ent);
     return rtmc;
 }
 
+#line 314
 ccMerchan::ccMerchan(ccEntry* ent)
 {
     ccEntryParam* lep;
     int npcNum;
 
+
+
+
+
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
+
+
 
     sceVu0CopyVector(pos, lep->pos);
     sceVu0CopyVector(dirc, lep->dirc);
 
     sceVu0CopyVector(defaultDirc, lep->dirc);
 
+
+
     npcNum = lep->id;
 
+
+
     SetBaseParam(ccGetNpcParam(npcNum));
+
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 35.0f;
     bodyHit.height = 120.0f;
     bodyHit.type = 0x10;
 
+
+
     ccsc = ent->ccsc;
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+
+
+
+
+
 
     switch (npcNum) {
     case 0x1D:
@@ -363,6 +394,7 @@ ccMerchan::ccMerchan(ccEntry* ent)
     case 0x9E:
         bodyHit.HitEnable();
 
+
         affectFunc = breederInfluence;
         break;
     case 0xAF:
@@ -379,7 +411,10 @@ ccMerchan::ccMerchan(ccEntry* ent)
     }
     anm = new ccAnm;
 
+
+
     ChangeAnm(anmTbl[0]);
+
 
     anmOld = 0;
 
@@ -390,8 +425,11 @@ ccMerchan::ccMerchan(ccEntry* ent)
     transrate = 1.0f;
 
     npcID = npcNum;
+
+
 }
 
+#line 433
 unsigned char ccMerchan::main()
 {
     int camFlag;
@@ -403,7 +441,7 @@ unsigned char ccMerchan::main()
 
     camFlag = ccCheckCameraDeg(pos, 0x3000);
 
-    // Only the breeders, the system operator, the quiz man and the event
+    // Mutation: only the breeders, the system operator, the quiz man and the event
     // merchants act and take body hits.
     switch (npcID) {
     case 10:
@@ -415,9 +453,7 @@ unsigned char ccMerchan::main()
         break;
     case 0x1D:
     case 0x9E:
-        if (sysopeAct()) {
-            return 1;
-        }
+        if (sysopeAct()) { return 1; }
         hitFlag = 1;
         break;
     case 0xAF:
@@ -425,9 +461,7 @@ unsigned char ccMerchan::main()
     case 0xB1:
     case 0xB2:
     case 0xB3:
-        if (eventAct()) {
-            return 1;
-        }
+        if (eventAct()) { return 1; }
         hitFlag = 1;
         break;
     }
@@ -437,29 +471,41 @@ unsigned char ccMerchan::main()
         if (bodyHit.CollisionDetection()) {
             bodyHitFlag = 1;
             bodyHitCnt++;
-        }
-        else {
+        } else {
             bodyHitFlag = 0;
             bodyHitCnt = 0;
         }
     }
 
+
     if (l < 4600.0f && camFlag) {
         anm->AnimateForward();
         anm->SetMatrix_PosRotZYX(pos, dirc);
+
 
         setTransparency = transparency = transrate;
         Draw();
     }
 
+
+
+
+
+
+
+
+
     return 0;
 }
 
+#line 495
 void ccMerchan::breederAct()
 {
+
     switch (actNum) {
     case 0:
         if (actProcess == 0) {
+
             if (anmOld) {
                 ChangeAnm(anmTbl[0]);
             }
@@ -469,6 +515,7 @@ void ccMerchan::breederAct()
         break;
     case 1:
         if (actProcess == 0) {
+
             if (anmOld != 2) {
                 ChangeAnm(anmTbl[2]);
             }
@@ -484,6 +531,7 @@ void ccMerchan::breederAct()
         break;
     case 2:
         if (actProcess == 0) {
+
             if (anmOld) {
                 ChangeAnm(anmTbl[0]);
             }
@@ -495,23 +543,39 @@ void ccMerchan::breederAct()
     }
 }
 
+#line 542
 int ccMerchan::sysopeAct()
 {
     sceVu0FVECTOR offs;
     int attr;
     switch (actNum) {
+
+
+
+
+
     default:
     case 2:
         if (actProcess == 0) {
+
             transrate = 1.0f;
+
+
+
 
             ChangeAnm(anmTbl[0]);
             actProcess++;
         }
         break;
 
+
+
+
     case -3:
         if (actProcess == 0) {
+
+
+
             ChangeAnm(anmTbl[2]);
             actProcess++;
         }
@@ -526,10 +590,14 @@ int ccMerchan::sysopeAct()
     case 5:
     case 4:
         switch (actProcess) {
+
         case 0:
             transrate = 1.0f;
 
+
+
             deleteCmnd(1);
+
 
             effTransfer(this);
 
@@ -543,14 +611,46 @@ int ccMerchan::sysopeAct()
             }
 
             if (actCnt++ > 140) {
-                if (actNum == 5) {
-                    return 1;
-                }
+
+                if (actNum == 5) return 1;
                 actProcess++;
             }
             break;
         }
         break;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     case 6:
         if (actProcess == 0) {
@@ -562,11 +662,14 @@ int ccMerchan::sysopeAct()
     case 7:
         transrate = 1.0f;
 
+
+
         actNum = 2;
         break;
 
     case 3:
         switch (actProcess) {
+
         case 0:
             ChangeAnm(anmTbl[0]);
             actProcess++;
@@ -583,11 +686,22 @@ int ccMerchan::sysopeAct()
                 actProcess++;
                 actCnt = 0;
 
+
+
+
+
+
+
                 actNum = 2;
             }
             break;
         }
         break;
+
+
+
+
+
 
     case -5:
         switch (actProcess) {
@@ -599,11 +713,14 @@ int ccMerchan::sysopeAct()
 
             ccSeOn(0xD9);
 
+
             attr = 4;
             ZERO_VECTOR(offs);
 
+
             effSkillExecForceRing(this, attr, 1);
             effSkillExecForceRing2(this, attr, 1);
+
 
             effSkillTornadeRings(this, attr, 3);
 
@@ -613,7 +730,10 @@ int ccMerchan::sysopeAct()
 
         case 1:
             if (actCnt++ > 30) {
+
                 ccMenu->interNoiz = 2;
+
+
 
                 actProcess++;
                 actCnt = 0;
@@ -625,9 +745,25 @@ int ccMerchan::sysopeAct()
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     return 0;
 }
 
+#line 764
 static void breederInfluence(ccChar* p)
 {
     ccMerchan* mp;
@@ -670,7 +806,7 @@ static void eventInfluence(ccChar* p)
     }
 }
 
-// The event merchants act like the breeders until event status 52
+// Mutation: the event merchants act like the breeders until event status 52
 // clears, then fade out and leave.
 int ccMerchan::eventAct()
 {
@@ -742,4 +878,10 @@ int ccMerchan::eventAct()
         break;
     }
     return 0;
+}
+
+// FAKEMATCH
+static void DroppedDebugDisp()
+{
+    font->SetType(0);
 }

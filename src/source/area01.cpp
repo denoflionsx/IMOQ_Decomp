@@ -1,4 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area01.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 795 after 12
+#pragma name_counter 975 after 153
+#line 2
 #include "eetypes.h"
 #include "source/sobj.h"
 #include "source/world_man.h"
@@ -27,10 +32,10 @@ LIGHT_INFO eventarea01Light[11] = {
     { 1, "LGT_se1_1omn06" }, { 1, "LGT_se1_1omn07" }, { 1, "LGT_se1_1omn08" }, { 1, "LGT_se1_1omn09" }, { 1, "LGT_se1_1omn10" },
 };
 
+#line 53
 EVENTAREA01::EVENTAREA01()
 {
-    int i;
-    int r;
+    int i; int r;
     int g;
     int b;
     sceVu0FVECTOR amb;
@@ -39,14 +44,23 @@ EVENTAREA01::EVENTAREA01()
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
+
+
+
     ccs = ccStream::GetCCSAdrs("se1_1");
     r = 30;
     g = 30;
     b = 30;
 
+
+
+
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
 
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -73,6 +87,9 @@ EVENTAREA01::EVENTAREA01()
 
     bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_1bg1"));
     bg[0]->SetFogSw(0);
+
+
+
 
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -104,6 +121,9 @@ EVENTAREA01::EVENTAREA01()
         }
     }
 
+
+
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
@@ -114,9 +134,18 @@ EVENTAREA01::EVENTAREA01()
     dmy->pos[3] = dmy->rot[2];
     worldman->SetStartPos(dmy->pos);
 
+
+
+
     char* effPosName[7] = {
         "DMY_effpoint01", "DMY_effpoint02", "DMY_effpoint03", "DMY_effpoint04", "DMY_effpoint05", "DMY_effpoint06", "DMY_effpoint07",
     };
+
+
+
+
+
+
 
     for (i = 0; i < 7; i++) {
         eff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
@@ -126,24 +155,27 @@ EVENTAREA01::EVENTAREA01()
         effLife2[i] = fieldrand(15) + 1;
     }
 
+
     for (i = 0; i < 7; i++) {
         ccDummyPosChunk* dmyPos = (ccDummyPosChunk*)GetChunk(ccs, effPosName[i]);
         sceVu0CopyVector(effPos[i], dmyPos->pos);
     }
+
 }
 
+#line 183
 EVENTAREA01::~EVENTAREA01()
 {
     int i;
-    for (i = 0; i < 7; i++) {
-        delete eff[i];
-    }
+    for (i = 0; i < 7; i++) delete eff[i];
 }
 
 void EVENTAREA01::DrawBG()
 {
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+
+
 
     pos[0] = 0.0f;
     pos[1] = 0.0f;
@@ -153,10 +185,13 @@ void EVENTAREA01::DrawBG()
     bg[0]->SetMatrix_PosRotZYX(pos, rot);
 
     bg[0]->Draw();
+
 }
 
+#line 207
 void EVENTAREA01::DrawObj()
 {
+
     int i;
 
     objTexGrp->LockBlt();
@@ -175,10 +210,12 @@ void EVENTAREA01::DrawObj()
 
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void EVENTAREA01::DrawObj2()
 {
+
     int i;
 
     objTexGrp2->LockBlt();
@@ -197,8 +234,10 @@ void EVENTAREA01::DrawObj2()
 
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
+#line 255
 void EVENTAREA01::DrawFloor()
 {
     int i;
@@ -216,6 +255,7 @@ void EVENTAREA01::DrawFloor()
     return;
 }
 
+#line 274
 void EVENTAREA01::Draw()
 {
     int i;
@@ -226,11 +266,11 @@ void EVENTAREA01::Draw()
     DrawObj();
     DrawFloor();
 
+
     for (i = 0; i < modelNum; i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
+
 
     worldman->SetActiveLayer(3);
     for (i = 0; i < 7; i++) {
@@ -241,14 +281,12 @@ void EVENTAREA01::Draw()
                 effLife[i] = fieldrand(100) + 30;
                 effLife2[i] = fieldrand(15) + 1;
             }
-        }
-        else {
+        } else {
             effLife[i]--;
             eff[i]->Draw(effPos[i], effCnt[i]);
             effCnt[i]++;
-            if (effCnt[i] == eff[i]->patNum) {
-                effCnt[i] = 0;
-            }
+            if (effCnt[i] == eff[i]->patNum) { effCnt[i] = 0; }
         }
     }
+
 }

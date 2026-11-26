@@ -1,5 +1,29 @@
-#include "include_asm.h"
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 1013 after 213
+#pragma name_counter 1130 after 319
+#pragma name_counter 1226 after 387
+#pragma name_counter 1383 after 505
+#pragma name_counter 900213 after 572
+#pragma name_counter 1450 after 579
+#pragma name_counter 1616 after 689
+#pragma name_counter 900220 after 883
+#pragma name_counter 1810 after 892
+#pragma name_counter 1881 after 962
+#pragma name_counter 2357 after 1436
+#pragma name_counter 900229 after 1663
+#pragma name_counter 2584 after 1670
+#pragma name_counter 3115 after 2090
+#pragma name_counter 3408 after 2358
+#pragma name_counter 3494 after 2420
+#pragma name_counter 3524 after 2448
+#pragma name_counter 3555 after 2476
+#pragma name_counter 3610 after 2516
+#pragma name_counter 3966 after 2775
+#pragma name_counter 6449 after 4648
+#pragma name_counter 6651 after 4834
+#line 2
 #include "source/effect.h"
 #include "cchalt.h"
 #include "libvu0.h"
@@ -384,8 +408,7 @@ ccEffThunderData skillThunderEff2 = { 1.5707964f, 0.3926991f, 2.0f, 2.0f, 0, 0, 
 ccEffTimeTbl tt10Tbl[8] = { { 0, 1 }, { 4, 1 }, { 8, 1 }, { 12, 1 }, { 16, 1 }, { 20, 1 }, { 24, 1 }, { 28, 1 } };
 ccEffTimeTbl tt20Tbl[10] = { { 0, 1 }, { 4, 1 }, { 8, 1 }, { 12, 1 }, { 14, 1 }, { 16, 1 }, { 18, 1 }, { 20, 1 }, { 24, 1 }, { 28, 1 } };
 ccEffTimeTbl tt30Tbl[12] = { { 0, 1 }, { 4, 1 }, { 8, 1 }, { 10, 1 }, { 12, 1 }, { 14, 1 }, { 15, 1 }, { 16, 1 }, { 18, 1 }, { 20, 1 }, { 24, 1 }, { 28, 1 } };
-ccEffTimeTbl tt40Tbl[14] = { { 0, 1 },  { 4, 1 },  { 8, 1 },  { 12, 1 }, { 16, 1 }, { 17, 1 }, { 18, 1 },
-                             { 19, 1 }, { 20, 1 }, { 21, 1 }, { 22, 1 }, { 23, 1 }, { 24, 1 }, { 28, 1 } };
+ccEffTimeTbl tt40Tbl[14] = { { 0, 1 }, { 4, 1 }, { 8, 1 }, { 12, 1 }, { 16, 1 }, { 17, 1 }, { 18, 1 }, { 19, 1 }, { 20, 1 }, { 21, 1 }, { 22, 1 }, { 23, 1 }, { 24, 1 }, { 28, 1 } };
 ccEffTimeTbl* tornadeThunderTbl[16] = {
     tt10Tbl, tt10Tbl, tt10Tbl, tt10Tbl, tt20Tbl, tt20Tbl, tt20Tbl, tt20Tbl, tt30Tbl, tt30Tbl, tt30Tbl, tt30Tbl, tt40Tbl, tt40Tbl, tt40Tbl, tt40Tbl,
 };
@@ -501,11 +524,7 @@ void ccQuaternionToMatrix(sceVu0FVECTOR* m, float* q)
     float wy;
     float wz;
 
-    norm = q[QX] * q[QX] + q[QY] * q[QY] + q[QZ] * q[QZ] + q[QW] * q[QW];
-    s = (norm > 0.0f) ? 2.0f / norm : 0.0f;
-    xx = s * (q[QX] * q[QX]), yy = s * (q[QY] * q[QY]), zz = s * (q[QZ] * q[QZ]);
-    xy = s * (q[QX] * q[QY]), xz = s * (q[QX] * q[QZ]), yz = s * (q[QY] * q[QZ]);
-    wx = s * (q[QW] * q[QX]), wy = s * (q[QW] * q[QY]), wz = s * (q[QW] * q[QZ]);
+    norm = q[QX] * q[QX] + q[QY] * q[QY] + q[QZ] * q[QZ] + q[QW] * q[QW]; s = (norm > 0.0f) ? 2.0f / norm : 0.0f; xx = s * (q[QX] * q[QX]), yy = s * (q[QY] * q[QY]), zz = s * (q[QZ] * q[QZ]); xy = s * (q[QX] * q[QY]), xz = s * (q[QX] * q[QZ]), yz = s * (q[QY] * q[QZ]); wx = s * (q[QW] * q[QX]), wy = s * (q[QW] * q[QY]), wz = s * (q[QW] * q[QZ]);
     sceVu0UnitMatrix(m);
     m[0][0] = 1.0f - (yy + zz), m[1][0] = xy + wz, m[2][0] = xz - wy;
     m[0][1] = xy - wz, m[1][1] = 1.0f - (xx + zz), m[2][1] = yz + wx;
@@ -534,6 +553,7 @@ static int PawSmoke(float* pos, float* speed, float scale, int life, int id, uns
     return 0;
 }
 
+#line 1136
 void ccThEffect(void* data)
 {
     ccTscb* tsm;
@@ -541,27 +561,65 @@ void ccThEffect(void* data)
     tsm = (ccTscb*)data;
     effc = new ccEffectCtrl(0);
 
+
     tsm->name = "EFFECT";
     SetDeleteFunc(tsm, ccThEffectDelete, 0);
     for (;;) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         tsm->Breath(1);
 
         effc->Main();
         elmMngr->Main();
+
+
+
+
     }
 }
 
+#line 1182
 void ccThEffectDelete(void*)
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
     delete effc;
-    if (ccEffectElementManager::m_instance) {
-        delete ccEffectElementManager::m_instance;
-    }
-    ccEffectElementManager::m_instance = 0;
+    if (ccEffectElementManager::m_instance) delete ccEffectElementManager::m_instance; ccEffectElementManager::m_instance = 0;
 }
 
+#line 1206
 void ccThEffectStr(void* data)
 {
+
     ccTscb* tsm;
 
     effcStr = new ccEffectCtrl(1);
@@ -570,19 +628,21 @@ void ccThEffectStr(void* data)
     tsm->name = "EFFECT(STR)";
     SetDeleteFunc(tsm, ccThEffectStrDelete, 0);
     for (;;) {
+
         tsm->Breath(1);
 
-        if (!strEffectStopFlag) {
-            effcStr->MainStr();
-        }
+        if (!strEffectStopFlag) { effcStr->MainStr(); }
     }
 }
 
+#line 1228
 void ccThEffectStrDelete(void*)
 {
+
     delete effcStr;
 }
 
+#line 1257
 ccEffectCtrl::ccEffectCtrl(int sw)
 {
     int i;
@@ -592,8 +652,10 @@ ccEffectCtrl::ccEffectCtrl(int sw)
 
     strFlag = sw;
 
+
     if (strFlag) {
         et = effectStrTbl;
+
 
         for (i = 0; i < 3; i++) {
             if (et[i].type != 6) {
@@ -601,6 +663,7 @@ ccEffectCtrl::ccEffectCtrl(int sw)
                 adrs[i] = ccs->GetChunkAdrsF(et[i].anm, 0);
             }
         }
+
 
         eff = effStrWork;
         for (i = 0; i < 50; i++) {
@@ -615,14 +678,15 @@ ccEffectCtrl::ccEffectCtrl(int sw)
         hitRingStrClut1 = (ccClutChunk*)ccs->GetChunkAdrsF("CLT_x037", 0);
         hitRingStrClut2 = (ccClutChunk*)ccs->GetChunkAdrsF("CLT_x037c1", 0);
 
+
         eff2 = 0;
-    }
-    else {
+
+
+    } else {
         if (!game->area) {
             et = effectTbl2;
             j = 4;
-        }
-        else {
+        } else {
             et = effectTbl;
             j = 173;
         }
@@ -645,11 +709,13 @@ ccEffectCtrl::ccEffectCtrl(int sw)
             effTCDrillAct = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_x703atc0", 0);
         }
 
+
         eff = effWork;
         for (i = 0; i < 500; i++) {
             eff[i].status = 0;
             eff[i].effPtr = 0;
         }
+
 
         eff2 = effWork2;
         for (i = 0; i < 100; i++) {
@@ -657,13 +723,16 @@ ccEffectCtrl::ccEffectCtrl(int sw)
             eff2[i].effPtr = 0;
         }
 
+
         for (i = 0; i < 20; i++) {
             effAttributeGuardEntry[i] = 0;
         }
 
+
         effSBL = new ccLayer(60, sysLayer.view);
         effSBL->SetFrame(0, 0, SCREEN_W, SCREEN_H);
     }
+
 
     ccpfSmoke1.param = &ccpffpSmoke1;
     ccpfSmoke2.param = &ccpffpSmoke2;
@@ -678,14 +747,23 @@ ccEffectCtrl::ccEffectCtrl(int sw)
     ccpgPawSmoke.ff[1] = &ccpfSmoke2;
     ccpgPawSmoke.ff[2] = &ccpfSmoke4;
 
+
+
     if (strFlag) {
         hitPhotonDummyStrG.ff[0] = new ccParticleForceField(&hitPhotonDummyF1);
         hitPhotonDummyStrG.ff[1] = new ccParticleForceField(&hitPhotonDummyF2);
-    }
-    else {
+    } else {
         hitPhotonDummyG.ff[0] = new ccParticleForceField(&hitPhotonDummyF1);
         hitPhotonDummyG.ff[1] = new ccParticleForceField(&hitPhotonDummyF2);
     }
+
+
+
+
+
+
+
+
 }
 
 
@@ -699,11 +777,11 @@ ccEffectCtrl::~ccEffectCtrl()
     if (strFlag) {
         j = 50;
         et = effectStrTbl;
-    }
-    else {
+    } else {
         j = 500;
         et = effectTbl;
     }
+
 
     for (i = 0; i < j; i++) {
         if (eff[i].effPtr) {
@@ -726,7 +804,9 @@ ccEffectCtrl::~ccEffectCtrl()
         }
     }
 
+
     if (!strFlag) {
+
         for (i = 0; i < 100; i++) {
             if (eff2[i].effPtr) {
                 switch (eff2[i].id) {
@@ -735,53 +815,56 @@ ccEffectCtrl::~ccEffectCtrl()
                 case 1:
                     bep = (ccThunderBoltElement*)eff2[i].effPtr;
 
-                    if (bep) {
-                        delete bep;
-                    }
+
+
+
+
+                    if (bep) delete bep;
                     break;
                 }
+
             }
         }
     }
 
+
     if (strFlag) {
-        if (hitPhotonDummyStrG.ff[0]) {
-            delete hitPhotonDummyStrG.ff[0];
-        }
-        if (hitPhotonDummyStrG.ff[0]) {
-            delete hitPhotonDummyStrG.ff[1]; // Retail bug: tests ff[0] before deleting ff[1]
-        }
+        if (hitPhotonDummyStrG.ff[0]) delete hitPhotonDummyStrG.ff[0];
+        if (hitPhotonDummyStrG.ff[0]) delete hitPhotonDummyStrG.ff[1]; // Retail bug: tests ff[0] before deleting ff[1]
         hitPhotonDummyStrG.ff[0] = 0;
         hitPhotonDummyStrG.ff[1] = 0;
-    }
-    else {
-        if (hitPhotonDummyG.ff[0]) {
-            delete hitPhotonDummyG.ff[0];
-        }
-        if (hitPhotonDummyG.ff[0]) {
-            delete hitPhotonDummyG.ff[1];
-        }
+    } else {
+        if (hitPhotonDummyG.ff[0]) delete hitPhotonDummyG.ff[0];
+        if (hitPhotonDummyG.ff[0]) delete hitPhotonDummyG.ff[1];
         hitPhotonDummyG.ff[0] = 0;
         hitPhotonDummyG.ff[1] = 0;
         delete effSBL;
         effSBL = 0;
     }
+
 }
 
+#line 1464
 void ccEffectCtrl::Main()
 {
     int i;
     ccLayer* alp;
     alp = ccLayer::GetActive(); // never restored
 
+
+
+
+
     worldman->SetActiveLayer(3);
+
 
     for (i = 0; i < 500; i++) {
         if (eff[i].status) {
-            if (eff[i].layer) {
-                ccLayer::active = eff[i].layer;
-            }
+
+
+            if (eff[i].layer) ccLayer::active = eff[i].layer;
             else {
+
                 worldman->SetActiveLayer(3);
             }
 
@@ -789,37 +872,223 @@ void ccEffectCtrl::Main()
         }
     }
 
+
     worldman->SetActiveLayer(3);
 
+
     for (i = 0; i < 100; i++) {
-        if (eff2[i].status) {
-            eff2[i].Main();
-        }
+        if (eff2[i].status) eff2[i].Main();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 1641
 void ccEffectCtrl::MainStr()
 {
     int i;
     ccLayer* alp;
 
+
+
     alp = ccLayer::GetActive();
+
 
     for (i = 0; i < 50; i++) {
         if (eff[i].status) {
-            if (eff[i].layer) {
-                ccLayer::active = eff[i].layer;
-            }
+
+
+            if (eff[i].layer) { ccLayer::active = eff[i].layer; }
+
 
             eff[i].MainStr();
         }
     }
 
+
     ccLayer::active = alp;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 1774
 ccEffect* ccNewEffect(int e)
 {
+
     return effc->NewEffect(e, 0);
 }
 
@@ -862,8 +1131,9 @@ void ccEffect::InitEffect(int effectID, int sw)
     velocity = 0.0f;
     transparency = 1.0f;
 
-    sn = effectSerialNum;
-    effectSerialNum++;
+
+    sn = effectSerialNum; effectSerialNum++;
+
 
     targetPtr = 0;
     effPtr = 0;
@@ -882,8 +1152,9 @@ void ccEffect::InitEffect(int effectID, int sw)
     if (sw) {
         t = effectStrTbl[effectID].type;
         cp = effcStr;
-    }
-    else {
+
+
+    } else {
         t = effectTbl[effectID].type;
         cp = effc;
     }
@@ -908,8 +1179,11 @@ void ccEffect::InitEffect(int effectID, int sw)
         static_cast<ccClump*>(effPtr)->SetFogSw(0);
         break;
     }
+
+
 }
 
+#line 1852
 static inline void SetShadowLength(ccDrawEnv* e, float l)
 {
     e->shadowLength = l;
@@ -943,8 +1217,7 @@ void ccEffect::Main()
     ccAnm* anm = 0;
     ccEff* tex = 0;
     ccClump* clump = 0;
-    float NO_DISP_FC = 7000.0f;
-    float RANGE_T = 2000.0f;
+    float NO_DISP_FC = 7000.0f; float RANGE_T = 2000.0f;
     float DISP_FC = NO_DISP_FC - RANGE_T;
 
     if (id >= 0) {
@@ -966,16 +1239,13 @@ void ccEffect::Main()
 
     if (endFlag == 1) {
         status = 0;
-        if (anm) {
-            delete anm;
+        if (anm) { delete anm;
         }
 
-        if (tex) {
-            delete tex;
+        if (tex) { delete tex;
         }
 
-        if (clump) {
-            delete clump;
+        if (clump) { delete clump;
         }
 
         effPtr = 0;
@@ -984,12 +1254,10 @@ void ccEffect::Main()
 
     s = (S*)ccSpadAlloc(sizeof(S));
     s->tt = 1.0f;
-    if (posPtr) {
-        sceVu0CopyVector(pos, *posPtr);
+    if (posPtr) { sceVu0CopyVector(pos, *posPtr);
     }
 
-    if (rotPtr) {
-        sceVu0CopyVector(rot, *rotPtr);
+    if (rotPtr) { sceVu0CopyVector(rot, *rotPtr);
     }
 
     if (linkPtr) {
@@ -1087,8 +1355,7 @@ void ccEffect::Main()
         }
 
         pos[3] = 1.0f;
-        if (!(flags & 1)) {
-            speed[2] -= 2.0f;
+        if (!(flags & 1)) { speed[2] -= 2.0f;
         }
         break;
     case 5: {
@@ -1118,8 +1385,7 @@ void ccEffect::Main()
             rot[1] = DEG2RAD(RAD2DEG(rot[1]) + 0x400);
         }
 
-        if (ccCheckTarget(targetPtr)) {
-            sceVu0CopyVector(posT, targetPtr->pos);
+        if (ccCheckTarget(targetPtr)) { sceVu0CopyVector(posT, targetPtr->pos);
         }
 
         sceVu0AddVector(pos, posT, offset);
@@ -1137,8 +1403,7 @@ void ccEffect::Main()
         if (cnt < zoomTime) {
             sc = zoomStart + ((1.0f - zoomStart) * cnt) / zoomTime;
             sceVu0ScaleVector(scale, oneVector, sc);
-        }
-        else if (cnt == zoomTime) {
+        } else if (cnt == zoomTime) {
             sceVu0CopyVector(scale, oneVector);
         }
 
@@ -1193,29 +1458,24 @@ void ccEffect::Main()
     case 39:
     case 40:
     case 41: {
-        int LIFTUP = 14;
-        int STOP = 17;
-        int WAIT = 27;
-        int fadeInTime = 6;
-        int fadeOutTime = 55;
+        int LIFTUP = 14; int STOP = 17; int WAIT = 27;
+        int fadeInTime = 6; int fadeOutTime = 55;
         float t;
         sceVu0FVECTOR pp;
         sceVu0FMATRIX mm;
         int atr;
 
+        t = 0.0f; // UNUSED: for DWARF
         if (cnt == 0) {
             offset[3] = -500.0f;
             speed[0] = 45.0f;
-        }
-        else if (cnt < LIFTUP) {
+        } else if (cnt < LIFTUP) {
             speed[0] += -1.1f;
             offset[3] += speed[0];
-        }
-        else if (cnt < STOP) {
+        } else if (cnt < STOP) {
             speed[0] = -0.5f * speed[0];
             offset[3] += speed[0];
-        }
-        else if (cnt < WAIT) {
+        } else if (cnt < WAIT) {
             speed[0] = -10.0f;
         }
         else {
@@ -1265,11 +1525,8 @@ void ccEffect::Main()
         break;
     }
     case 56: {
-        float SXY = 2.6f;
-        float SZ_S = 0.5f;
-        float SZ_E = 2.2f;
-        int fadeInTime = 3;
-        int fadeOutTime = 5;
+        float SXY = 2.6f; float SZ_S = 0.5f; float SZ_E = 2.2f;
+        int fadeInTime = 3; int fadeOutTime = 5;
 
         scale[0] = scale[1] = SXY;
         scale[2] = SZ_S + cnt * ((SZ_E - SZ_S) / lifeTime);
@@ -1286,22 +1543,17 @@ void ccEffect::Main()
     case 63:
     case 164:
     case 165: {
-        int fadeInTime = 10;
-        int fadeOutTime = 15;
+        int fadeInTime = 10; int fadeOutTime = 15;
         int liftTime = 10;
         int rotStopTime = 20;
 
-        if (cnt < rotStopTime) {
-            rot[2] = DEG2RAD(rotSpeed[2] + ((rotStopTime - cnt) << 15) / rotStopTime);
-        }
+        if (cnt < rotStopTime) { rot[2] = DEG2RAD(rotSpeed[2] + ((rotStopTime - cnt) << 15) / rotStopTime); }
         else {
             rot[2] = DEG2RAD(rotSpeed[2]);
         }
 
         FadeInOut(fadeInTime, fadeOutTime, lifeTime);
-        if (cnt < liftTime) {
-            pos[2] = offset[0] + (offset[1] * cnt) / liftTime;
-        }
+        if (cnt < liftTime) { pos[2] = offset[0] + (offset[1] * cnt) / liftTime; }
         else {
             pos[2] = offset[0] + offset[1];
         }
@@ -1312,27 +1564,22 @@ void ccEffect::Main()
         float SXY_E[3] = { 3.0f, 6.0f, 9.0f };
         float SZ_S[3] = { 0.6f, 0.5f, 0.4f };
         float SZ_E[3] = { 8.0f, 7.0f, 6.0f };
-        int fadeInTime = 5;
-        int fadeOutTime = 10;
+        int fadeInTime = 5; int fadeOutTime = 10;
         float sxy_lim;
         float sz_lim;
 
         sxy_lim = SXY_S[param] + (level * (SXY_E[param] - SXY_S[param])) / 5.0f;
         sz_lim = SZ_S[param] + (level * (SZ_E[param] - SZ_S[param])) / 5.0f;
         scale[0] = SXY_S[param] + cnt * ((SXY_E[param] - SXY_S[param]) / lifeTime);
-        if (scale[0] > sxy_lim) {
-            scale[0] = sxy_lim;
+        if (scale[0] > sxy_lim) { scale[0] = sxy_lim;
         }
 
         scale[1] = scale[0];
         scale[2] = SZ_S[param] + cnt * ((SZ_E[param] - SZ_S[param]) / lifeTime);
-        if (scale[2] > sz_lim) {
-            scale[2] = sz_lim;
+        if (scale[2] > sz_lim) { scale[2] = sz_lim;
         }
 
-        if (param == 1) {
-            rot[2] = DEG2RAD(RAD2DEG(rot[2]) - 0x333);
-        }
+        if (param == 1) { rot[2] = DEG2RAD(RAD2DEG(rot[2]) - 0x333); }
         else {
             rot[2] = DEG2RAD(RAD2DEG(rot[2]) + 0x333);
         }
@@ -1345,23 +1592,21 @@ void ccEffect::Main()
         float SXY_E = 2.2f;
         float SZ_S = 0.0f;
         float SZ_E = 9.0f;
-        int fadeInTime = 5;
-        int fadeOutTime = 10;
+        int fadeInTime = 5; int fadeOutTime = 10;
         float sxy_lim;
         float sz_lim;
         float t;
 
+        t = 0.0f; // UNUSED: for DWARF
         sxy_lim = SXY_S + (level * (SXY_E - SXY_S)) / 5.0f;
         sz_lim = SZ_S + (level * (SZ_E - SZ_S)) / 5.0f;
         scale[0] = SXY_S + cnt * ((SXY_E - SXY_S) / lifeTime);
-        if (scale[0] > sxy_lim) {
-            scale[0] = sxy_lim;
+        if (scale[0] > sxy_lim) { scale[0] = sxy_lim;
         }
 
         scale[1] = scale[0];
         scale[2] = SZ_S + cnt * ((SZ_E - SZ_S) / lifeTime);
-        if (scale[2] > sz_lim) {
-            scale[2] = sz_lim;
+        if (scale[2] > sz_lim) { scale[2] = sz_lim;
         }
 
         rot[2] = DEG2RAD(RAD2DEG(rot[2]) + 0x333);
@@ -1394,8 +1639,7 @@ void ccEffect::Main()
         scale[1] = scale[0] = SXY_S[param] + cnt * ((SXY_E[param] - SXY_S[param]) / lifeTime);
         scale[2] = SZ_S[param] + cnt * ((SZ_E[param] - SZ_S[param]) / lifeTime);
         rot[2] = DEG2RAD(RAD2DEG(rot[2]) + ROT_Z[param]);
-        if (param) {
-            pos[2] += 12.6f;
+        if (param) { pos[2] += 12.6f;
         }
 
         FadeInOut(fadeInTime, fadeOutTime, lifeTime);
@@ -1420,8 +1664,7 @@ void ccEffect::Main()
     case 82: {
         float SXYZ_S[2] = { 0.0f, 2.0f };
         float SXYZ_E[2] = { 2.0f, 0.0f };
-        int fadeInTime = 2;
-        int fadeOutTime = 15;
+        int fadeInTime = 2; int fadeOutTime = 15;
 
         pos[2] += offset[2];
         scale[2] = scale[1] = scale[0] = SXYZ_S[param] + cnt * ((SXYZ_E[param] - SXYZ_S[param]) / lifeTime);
@@ -1431,8 +1674,7 @@ void ccEffect::Main()
     case 83: {
         float SXY_S[2] = { 0.5f, 2.5f };
         float SXY_E[2] = { 2.5f, 0.5f };
-        int fadeInTime = 5;
-        int fadeOutTime = 15;
+        int fadeInTime = 5; int fadeOutTime = 15;
 
         scale[1] = scale[0] = SXY_S[param] + cnt * ((SXY_E[param] - SXY_S[param]) / lifeTime);
         FadeInOut(fadeInTime, fadeOutTime, lifeTime);
@@ -1443,8 +1685,7 @@ void ccEffect::Main()
         float SXY_E[2] = { 3.0f, 1.0f };
         float SZ_S[2] = { 0.2f, 1.2f };
         float SZ_E[2] = { 1.2f, 0.2f };
-        int fadeInTime = 5;
-        int fadeOutTime = 15;
+        int fadeInTime = 5; int fadeOutTime = 15;
 
         scale[1] = scale[0] = SXY_S[param] + cnt * ((SXY_E[param] - SXY_S[param]) / lifeTime);
         scale[2] = SZ_S[param] + cnt * ((SZ_E[param] - SZ_S[param]) / lifeTime);
@@ -1464,18 +1705,14 @@ void ccEffect::Main()
         break;
     }
     case 89: {
-        int anmTime = 30;
-        int fadeInTime = 5;
-        int fadeOutTime = 25;
+        int anmTime = 30; int fadeInTime = 5; int fadeOutTime = 25;
         float SXY_S[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
         float SXY_E[4] = { 0.6f, 1.5f, 2.0f, 2.5f };
         float SZ_S[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
         float SZ_E[4] = { 0.5625f, 0.625f, 0.6875f, 0.75f };
         short ROT_Z = 0x4000;
 
-        if (temp[0].i) {
-            sceVu0AddVector(pos, posT, offset);
-        }
+        if (temp[0].i) { sceVu0AddVector(pos, posT, offset); }
         else {
             sceVu0AddVector(pos, pos, offset);
         }
@@ -1489,9 +1726,7 @@ void ccEffect::Main()
     }
     case 90: {
         int anmCnt;
-        int anmTime = 30;
-        int fadeInTime = 5;
-        int fadeOutTime = 25;
+        int anmTime = 30; int fadeInTime = 5; int fadeOutTime = 25;
         float SXY_S[2][4] = { { 1.0f, 1.0f, 2.6f, 2.6f }, { 1.0f, 1.0f, 1.0f, 1.0f } };
         float SXY_E[2][4] = { { 1.55f, 1.55f, 6.06f, 6.06f }, { 1.5f, 1.5f, 6.1f, 6.1f } };
         float SZ_S[2][4] = { { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f } };
@@ -1502,9 +1737,7 @@ void ccEffect::Main()
         if (cnt > anmTime) { anmCnt = anmTime; }
         else { anmCnt = cnt; }
 
-        if (temp[0].i) {
-            sceVu0AddVector(pos, posT, offset);
-        }
+        if (temp[0].i) { sceVu0AddVector(pos, posT, offset); }
         else {
             sceVu0AddVector(pos, pos, offset);
         }
@@ -1519,9 +1752,7 @@ void ccEffect::Main()
     }
     case 91: {
         int anmCnt;
-        int anmTime = 30;
-        int fadeInTime = 5;
-        int fadeOutTime = 25;
+        int anmTime = 30; int fadeInTime = 5; int fadeOutTime = 25;
 
         float SXY_S[4][4] = {
             { 0.1f, 0.1f, 1.0f, 1.0f },
@@ -1558,9 +1789,7 @@ void ccEffect::Main()
         if (cnt > anmTime) { anmCnt = anmTime; }
         else { anmCnt = cnt; }
 
-        if (temp[0].i) {
-            sceVu0AddVector(pos, posT, offset);
-        }
+        if (temp[0].i) { sceVu0AddVector(pos, posT, offset); }
         else {
             sceVu0AddVector(pos, pos, offset);
         }
@@ -1586,8 +1815,7 @@ void ccEffect::Main()
     case 99: {
         float r;
         short d;
-        int fadeInTime = 5;
-        int fadeOutTime = 10;
+        int fadeInTime = 5; int fadeOutTime = 10;
 
         velocity += speed[1];
         d = RAD2DEG((speed[0] * speed[3]) / velocity);
@@ -1612,8 +1840,7 @@ void ccEffect::Main()
     case 110:
     case 111:
     case 112: {
-        int fadeInTime = 20;
-        int fadeOutTime = 10;
+        int fadeInTime = 20; int fadeOutTime = 10;
         int downTime = 20;
         int* sw;
         sceVu0FVECTOR sp;
@@ -1653,20 +1880,13 @@ void ccEffect::Main()
         break;
     }
     case 113: {
-        float SXY = 2.6f;
-        float SZ_S = 2.5f;
-        float SZ_M = 2.2f;
-        float SZ_E = 0.5f;
-        int fadeInTime = 5;
-        int fadeOutTime = 0;
-        int szInTime = 5;
-        int szOutTime = 15;
+        float SXY = 2.6f; float SZ_S = 2.5f; float SZ_M = 2.2f; float SZ_E = 0.5f;
+        int fadeInTime = 5; int fadeOutTime = 0; int szInTime = 5; int szOutTime = 15;
 
         scale[0] = scale[1] = SXY;
         if (cnt < szInTime) {
             scale[2] = SZ_S + (cnt * (SZ_M - SZ_S)) / szInTime;
-        }
-        else if (cnt >= lifeTime - szOutTime) {
+        } else if (cnt >= lifeTime - szOutTime) {
             scale[2] = SZ_E + ((SZ_M - SZ_E) * (lifeTime - cnt)) / szOutTime;
         }
         else {
@@ -1677,15 +1897,9 @@ void ccEffect::Main()
         break;
     }
     case 130: {
-        float SZ_S = 1.0f;
-        float SZ_E = 10.0f;
-        float SZ_M = 2.3f;
-        float SXY_S = 0.2f;
-        float SXY_M = 1.2f;
-        float SXY_E = 4.0f;
-        int fadeInTime = 5;
-        int fadeOutTime = 5;
-        int sxyInTime = 10;
+        float SZ_S = 1.0f; float SZ_E = 10.0f; float SZ_M = 2.3f;
+        float SXY_S = 0.2f; float SXY_M = 1.2f; float SXY_E = 4.0f;
+        int fadeInTime = 5; int fadeOutTime = 5; int sxyInTime = 10;
         int sxyOutTime = 10;
 
         if (cnt < lifeTime - sxyOutTime) {
@@ -1697,8 +1911,7 @@ void ccEffect::Main()
 
         if (cnt < sxyInTime) {
             scale[0] = SXY_S + (cnt * (SXY_M - SXY_S)) / sxyInTime;
-        }
-        else if (cnt >= lifeTime - sxyOutTime) {
+        } else if (cnt >= lifeTime - sxyOutTime) {
             scale[0] = SXY_E + ((SXY_M - SXY_E) * (lifeTime - cnt)) / sxyOutTime;
         }
         else {
@@ -1710,10 +1923,8 @@ void ccEffect::Main()
         break;
     }
     case 131: {
-        float SXZ_S = 0.5f;
-        float SXZ_E = 2.5f;
-        float SY_S = 0.4f;
-        float SY_E = 2.0f;
+        float SXZ_S = 0.5f; float SXZ_E = 2.5f;
+        float SY_S = 0.4f; float SY_E = 2.0f;
         int fadeOutTime = 8;
 
         scale[2] = scale[0] = SXZ_S + cnt * ((SXZ_E - SXZ_S) / lifeTime);
@@ -1727,8 +1938,7 @@ void ccEffect::Main()
     case 153:
     case 154: {
         int ttt;
-        int fadeInTime = 3;
-        int fadeOutTime = 5;
+        int fadeInTime = 3; int fadeOutTime = 5;
         int startTime = 3;
 
         if (cnt < startTime) {
@@ -1737,12 +1947,10 @@ void ccEffect::Main()
         else {
             tex->scaleX = tex->scaleY = 2.5f;
             ttt = cnt - startTime;
-            if (ttt <= fadeInTime) {
-                FadeIn(fadeInTime, ttt);
+            if (ttt <= fadeInTime) { FadeIn(fadeInTime, ttt);
             }
 
-            if (ttt > fadeInTime) {
-                FadeOut(fadeOutTime, lifeTime);
+            if (ttt > fadeInTime) { FadeOut(fadeOutTime, lifeTime);
             }
 
             sceVu0CopyVector(pos, offset);
@@ -1769,8 +1977,7 @@ void ccEffect::Main()
     }
     case 169: {
         int ttt;
-        int fadeInTime = 3;
-        int fadeOutTime = 5;
+        int fadeInTime = 3; int fadeOutTime = 5;
         int startTime = 3;
 
         if (cnt < startTime) {
@@ -1779,16 +1986,13 @@ void ccEffect::Main()
         else {
             tex->scaleX = tex->scaleY = 2.5f;
             ttt = cnt - startTime;
-            if (ttt <= fadeInTime) {
-                FadeIn(fadeInTime, ttt);
+            if (ttt <= fadeInTime) { FadeIn(fadeInTime, ttt);
             }
 
-            if (ttt > fadeInTime) {
-                FadeOut(fadeOutTime, lifeTime);
+            if (ttt > fadeInTime) { FadeOut(fadeOutTime, lifeTime);
             }
 
-            if (ccCheckTarget(targetPtr)) {
-                sceVu0CopyVector(posT, targetPtr->pos);
+            if (ccCheckTarget(targetPtr)) { sceVu0CopyVector(posT, targetPtr->pos);
             }
 
             sceVu0CopyVector(pos, posT);
@@ -1817,8 +2021,7 @@ void ccEffect::Main()
     }
     case 2: {
         int ttt;
-        int fadeInTime = 3;
-        int fadeOutTime = 5;
+        int fadeInTime = 3; int fadeOutTime = 5;
 
         if (cnt < 50) {
             tex->scaleX = tex->scaleY = 0.0f;
@@ -1826,16 +2029,13 @@ void ccEffect::Main()
         else {
             tex->scaleX = tex->scaleY = 3.0f;
             ttt = cnt - 50;
-            if (ttt <= fadeInTime) {
-                FadeIn(fadeInTime, ttt);
+            if (ttt <= fadeInTime) { FadeIn(fadeInTime, ttt);
             }
 
-            if (ttt > fadeInTime) {
-                FadeOut(fadeOutTime, lifeTime);
+            if (ttt > fadeInTime) { FadeOut(fadeOutTime, lifeTime);
             }
 
-            if (ccCheckTarget(targetPtr)) {
-                sceVu0CopyVector(posT, targetPtr->pos);
+            if (ccCheckTarget(targetPtr)) { sceVu0CopyVector(posT, targetPtr->pos);
             }
 
             sceVu0CopyVector(pos, posT);
@@ -1876,8 +2076,7 @@ void ccEffect::Main()
         else {
             if (cnt > 30) {
                 temp[0].s[0] += 0x30;
-                if (temp[0].s[0] > 0x4000) {
-                    temp[0].s[0] = 0x4000;
+                if (temp[0].s[0] > 0x4000) { temp[0].s[0] = 0x4000;
                 }
             }
 
@@ -1902,8 +2101,7 @@ void ccEffect::Main()
                     deg = ccQuaternionAngle(q);
                     ccQuaternionAxis(v, q);
                     dd = RAD2DEG(deg);
-                    if (temp[0].s[0] < dd) {
-                        dd = temp[0].s[0];
+                    if (temp[0].s[0] < dd) { dd = temp[0].s[0];
                     }
 
                     deg = DEG2RAD(dd);
@@ -1921,21 +2119,17 @@ void ccEffect::Main()
         break;
     }
     case 166: {
-        int fadeInTime = 8;
-        int fadeOutTime = 10;
-        int startTime = 15;
+        int fadeInTime = 8; int fadeOutTime = 10; int startTime = 15;
         int animTime = startTime + 5;
         // Unused
         int countTime = animTime + 10;
 
         if (cnt < startTime) {
             tex->scaleX = tex->scaleY = (2.0f * (16.0f * (startTime - cnt))) / startTime;
-        }
-        else if (cnt > animTime) {
+        } else if (cnt > animTime) {
             tex->scaleX = tex->scaleY = 2.0f;
             texAnmPat++;
-            if (texAnmPat >= tex->patNum) {
-                texAnmPat = tex->patNum - 1;
+            if (texAnmPat >= tex->patNum) { texAnmPat = tex->patNum - 1;
             }
         }
 
@@ -1954,6 +2148,7 @@ void ccEffect::Main()
         break;
     }
     case 168: {
+        float TC_DRILL_RADIUS = 53.5f; // UNUSED: for DWARF
         ccParticleGenerator* gp;
         sceVu0FVECTOR pp;
         sceVu0FVECTOR sp;
@@ -2144,9 +2339,7 @@ void ccEffect::Main()
 
     if (!pauseSW && anm) {
         ccTransPosFW2LW(pos, pos);
-        if (zyxFlag) {
-            anm->SetMatrix_PosRotZYXScale(pos, rot, scale);
-        }
+        if (zyxFlag) { anm->SetMatrix_PosRotZYXScale(pos, rot, scale); }
         else {
             anm->SetMatrix_PosRotXYZScale(pos, rot, scale);
         }
@@ -2163,9 +2356,7 @@ void ccEffect::Main()
     if (!pauseSW) {
         cameraGetPos(s->camPos, camID);
         ccTransPosFW2LW(s->tPos, pos);
-        if (ccCheckCameraDeg(pos, 0x3000)) {
-            dispSW = 1;
-        }
+        if (ccCheckCameraDeg(pos, 0x3000)) { dispSW = 1; }
         else {
             dispSW = 0;
         }
@@ -2175,16 +2366,13 @@ void ccEffect::Main()
             s->dist = sqrtf(sceVu0InnerProduct(s->camPos, s->camPos));
             if (s->dist < NO_DISP_FC) {
                 s->tRate = (DISP_FC - s->dist) / RANGE_T;
-                if (s->tRate < 0.0f) {
-                    s->tRate = 0.0f;
+                if (s->tRate < 0.0f) { s->tRate = 0.0f;
                 }
 
-                if (s->tRate > 1.0f) {
-                    s->tRate = 1.0f;
+                if (s->tRate > 1.0f) { s->tRate = 1.0f;
                 }
 
-                if (dispSW && s->tRate == 0.0f) {
-                    dispSW = 0;
+                if (dispSW && s->tRate == 0.0f) { dispSW = 0;
                 }
             }
             else {
@@ -2209,18 +2397,15 @@ void ccEffect::Main()
 
             switch (effectTbl[id].type) {
             case 3:
-                if (++texAnmPat >= tex->patNum) {
-                    endFlag = 1;
+                if (++texAnmPat >= tex->patNum) { endFlag = 1;
                 }
                 break;
             case 4:
-                if (++texAnmPat >= tex->patNum) {
-                    texAnmPat = 0;
+                if (++texAnmPat >= tex->patNum) { texAnmPat = 0;
                 }
                 break;
             case 5:
-                if (++texAnmPat >= tex->patNum) {
-                    texAnmPat = tex->patNum - 1;
+                if (++texAnmPat >= tex->patNum) { texAnmPat = tex->patNum - 1;
                 }
                 break;
             }
@@ -2228,9 +2413,7 @@ void ccEffect::Main()
 
         if (clump && dispSW) {
             ccTransPosFW2LW(s->tPos, pos);
-            if (zyxFlag) {
-                clump->SetMatrix_PosRotZYXScale(s->tPos, rot, scale);
-            }
+            if (zyxFlag) { clump->SetMatrix_PosRotZYXScale(s->tPos, rot, scale); }
             else {
                 clump->SetMatrix_PosRotXYZScale(s->tPos, rot, scale);
             }
@@ -2243,18 +2426,15 @@ void ccEffect::Main()
     if (!pauseSW && tex) {
         switch (effectTbl[id].type) {
         case 3:
-            if (++texAnmPat >= tex->patNum) {
-                endFlag = 1;
+            if (++texAnmPat >= tex->patNum) { endFlag = 1;
             }
             break;
         case 4:
-            if (++texAnmPat >= tex->patNum) {
-                texAnmPat = 0;
+            if (++texAnmPat >= tex->patNum) { texAnmPat = 0;
             }
             break;
         case 5:
-            if (++texAnmPat >= tex->patNum) {
-                texAnmPat = tex->patNum - 1;
+            if (++texAnmPat >= tex->patNum) { texAnmPat = tex->patNum - 1;
             }
             break;
         }
@@ -2308,12 +2488,10 @@ void ccEffect::Main()
                 speed[0] *= 0.8f;
                 speed[1] *= 0.8f;
                 speed[2] = -0.5f * speed[2];
-                if (fabs(speed[0]) < 4.0) {
-                    speed[0] = 0.0f;
+                if (fabs(speed[0]) < 4.0) { speed[0] = 0.0f;
                 }
 
-                if (fabs(speed[1]) < 4.0) {
-                    speed[1] = 0.0f;
+                if (fabs(speed[1]) < 4.0) { speed[1] = 0.0f;
                 }
 
                 if (fabs(speed[2]) < 8.0) {
@@ -2323,12 +2501,10 @@ void ccEffect::Main()
 
                 rotSpeed[0] = 0.8f * rotSpeed[0];
                 rotSpeed[2] = 0.8f * rotSpeed[2];
-                if (abs(rotSpeed[0]) < 16) {
-                    rotSpeed[0] = 0;
+                if (abs(rotSpeed[0]) < 16) { rotSpeed[0] = 0;
                 }
 
-                if (abs(rotSpeed[2]) < 16) {
-                    rotSpeed[2] = 0;
+                if (abs(rotSpeed[2]) < 16) { rotSpeed[2] = 0;
                 }
 
                 if (speed[0] == 0.0f && speed[1] == 0.0f && speed[2] == 0.0f) {
@@ -2337,17 +2513,14 @@ void ccEffect::Main()
                     flags |= 2;
                 }
             }
-        }
-        else if ((cnt & 1) && (flags & 3) == 1) {
+        } else if ((cnt & 1) && (flags & 3) == 1) {
             speed[0] *= 0.8f;
             speed[1] *= 0.8f;
             speed[2] = -0.5f * speed[2];
-            if (fabs(speed[0]) < 4.0) {
-                speed[0] = 0.0f;
+            if (fabs(speed[0]) < 4.0) { speed[0] = 0.0f;
             }
 
-            if (fabs(speed[1]) < 4.0) {
-                speed[1] = 0.0f;
+            if (fabs(speed[1]) < 4.0) { speed[1] = 0.0f;
             }
 
             if (fabs(speed[2]) < 8.0) {
@@ -2357,12 +2530,10 @@ void ccEffect::Main()
 
             rotSpeed[0] = 0.8f * rotSpeed[0];
             rotSpeed[2] = 0.8f * rotSpeed[2];
-            if (abs(rotSpeed[0]) < 16) {
-                rotSpeed[0] = 0;
+            if (abs(rotSpeed[0]) < 16) { rotSpeed[0] = 0;
             }
 
-            if (abs(rotSpeed[2]) < 16) {
-                rotSpeed[2] = 0;
+            if (abs(rotSpeed[2]) < 16) { rotSpeed[2] = 0;
             }
 
             if (speed[0] == 0.0f && speed[1] == 0.0f && speed[2] == 0.0f) {
@@ -2405,12 +2576,10 @@ void ccEffect::Main()
                 speed[0] *= 0.75f;
                 speed[1] *= 0.75f;
                 speed[2] = -0.75f * speed[2];
-                if (fabs(speed[0]) < 4.0) {
-                    speed[0] = 0.0f;
+                if (fabs(speed[0]) < 4.0) { speed[0] = 0.0f;
                 }
 
-                if (fabs(speed[1]) < 4.0) {
-                    speed[1] = 0.0f;
+                if (fabs(speed[1]) < 4.0) { speed[1] = 0.0f;
                 }
 
                 if (fabs(speed[2]) < 8.0) {
@@ -2420,12 +2589,10 @@ void ccEffect::Main()
 
                 rotSpeed[0] = 0.75f * rotSpeed[0];
                 rotSpeed[2] = 0.75f * rotSpeed[2];
-                if (abs(rotSpeed[0]) < 16) {
-                    rotSpeed[0] = 0;
+                if (abs(rotSpeed[0]) < 16) { rotSpeed[0] = 0;
                 }
 
-                if (abs(rotSpeed[2]) < 16) {
-                    rotSpeed[2] = 0;
+                if (abs(rotSpeed[2]) < 16) { rotSpeed[2] = 0;
                 }
 
                 if (speed[0] == 0.0f && speed[1] == 0.0f && speed[2] == 0.0f) {
@@ -2434,17 +2601,14 @@ void ccEffect::Main()
                     flags |= 2;
                 }
             }
-        }
-        else if ((cnt & 1) && (flags & 3) == 1) {
+        } else if ((cnt & 1) && (flags & 3) == 1) {
             speed[0] *= 0.75f;
             speed[1] *= 0.75f;
             speed[2] = -0.75f * speed[2];
-            if (fabs(speed[0]) < 4.0) {
-                speed[0] = 0.0f;
+            if (fabs(speed[0]) < 4.0) { speed[0] = 0.0f;
             }
 
-            if (fabs(speed[1]) < 4.0) {
-                speed[1] = 0.0f;
+            if (fabs(speed[1]) < 4.0) { speed[1] = 0.0f;
             }
 
             if (fabs(speed[2]) < 8.0) {
@@ -2454,12 +2618,10 @@ void ccEffect::Main()
 
             rotSpeed[0] = 0.75f * rotSpeed[0];
             rotSpeed[2] = 0.75f * rotSpeed[2];
-            if (abs(rotSpeed[0]) < 16) {
-                rotSpeed[0] = 0;
+            if (abs(rotSpeed[0]) < 16) { rotSpeed[0] = 0;
             }
 
-            if (abs(rotSpeed[2]) < 16) {
-                rotSpeed[2] = 0;
+            if (abs(rotSpeed[2]) < 16) { rotSpeed[2] = 0;
             }
 
             if (speed[0] == 0.0f && speed[1] == 0.0f && speed[2] == 0.0f) {
@@ -2495,8 +2657,7 @@ void ccEffect::Main()
                     ClearVector(rp);
                     rp[0] = DEG2RAD(-0x4000);
                     effSmokeRock(tp, rp, 45.0f, 2, 9, sr);
-                }
-                else if (param & 0x80) {
+                } else if (param & 0x80) {
                     ClearVector(rp);
                     rp[0] = DEG2RAD(-0x4000);
                     effDarkSmoke(tp, rp, 45.0f, 9);
@@ -2581,32 +2742,28 @@ void ccEffect::Main()
                 gp->SyncPos(ccEffTargetPos(targetPtr));
                 sceVu0CopyVector(gp->offset, pp);
                 startParticleGenerator(gp);
-            }
-            else if (cnt == 15) {
+            } else if (cnt == 15) {
                 ZeroVector(pp);
                 pp[2] = temp[1].f;
                 gp = new ccParticleGenerator(&particleGeneratorTbl[223], 0, 0, 0, 0);
                 gp->SyncPos(ccEffTargetPos(targetPtr));
                 sceVu0CopyVector(gp->offset, pp);
                 startParticleGenerator(gp);
-            }
-            else if (cnt == 25) {
+            } else if (cnt == 25) {
                 ZeroVector(pp);
                 pp[2] = temp[1].f;
                 gp = new ccParticleGenerator(&particleGeneratorTbl[224], 0, 0, 0, 0);
                 gp->SyncPos(ccEffTargetPos(targetPtr));
                 sceVu0CopyVector(gp->offset, pp);
                 startParticleGenerator(gp);
-            }
-            else if (cnt == 40) {
+            } else if (cnt == 40) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[225], 0, 0, 0, 0);
                 gp->SyncPos(ccEffTargetPos(targetPtr));
                 startParticleGenerator(gp);
                 gp = new ccParticleGenerator(&particleGeneratorTbl[226], 0, 0, 0, 0);
                 gp->SyncPos(ccEffTargetPos(targetPtr));
                 startParticleGenerator(gp);
-            }
-            else if (cnt == 50) {
+            } else if (cnt == 50) {
                 ccSeOn3D(0x54, posT);
             }
         }
@@ -2619,8 +2776,7 @@ void ccEffect::Main()
             speed[2] = (20.0f - offset[2]) / (lifeTime - fadeInTime - fadeOutTime);
         }
 
-        if (cnt < lifeTime - fadeOutTime) {
-            offset[2] += speed[2];
+        if (cnt < lifeTime - fadeOutTime) { offset[2] += speed[2];
         }
 
         rot[2] = DEG2RAD(RAD2DEG(rot[2]) + 0x800);
@@ -2632,14 +2788,11 @@ void ccEffect::Main()
 
         if (cnt == 0) {
             effTransferRing(targetPtr, temp[0].f);
-        }
-        else if (cnt == 3) {
+        } else if (cnt == 3) {
             effTransferRing(targetPtr, temp[0].f);
-        }
-        else if (cnt == 6) {
+        } else if (cnt == 6) {
             effTransferRing(targetPtr, temp[0].f);
-        }
-        else if (cnt == 10) {
+        } else if (cnt == 10) {
             ZeroVector(pp);
             pp[2] = temp[0].f;
             gp = new ccParticleGenerator(&particleGeneratorTbl[82], 0, 0, 0, 0);
@@ -2804,12 +2957,10 @@ void ccEffect::Main()
                 speed[0] *= 0.75f;
                 speed[1] *= 0.75f;
                 speed[2] = -0.75f * speed[2];
-                if (fabs(speed[0]) < 4.0) {
-                    speed[0] = 0.0f;
+                if (fabs(speed[0]) < 4.0) { speed[0] = 0.0f;
                 }
 
-                if (fabs(speed[1]) < 4.0) {
-                    speed[1] = 0.0f;
+                if (fabs(speed[1]) < 4.0) { speed[1] = 0.0f;
                 }
 
                 if (fabs(speed[2]) < 8.0) {
@@ -2819,12 +2970,10 @@ void ccEffect::Main()
 
                 rotSpeed[0] = 0.75f * rotSpeed[0];
                 rotSpeed[2] = 0.75f * rotSpeed[2];
-                if (abs(rotSpeed[0]) < 16) {
-                    rotSpeed[0] = 0;
+                if (abs(rotSpeed[0]) < 16) { rotSpeed[0] = 0;
                 }
 
-                if (abs(rotSpeed[2]) < 16) {
-                    rotSpeed[2] = 0;
+                if (abs(rotSpeed[2]) < 16) { rotSpeed[2] = 0;
                 }
 
                 if (speed[0] == 0.0f && speed[1] == 0.0f && speed[2] == 0.0f) {
@@ -2833,17 +2982,14 @@ void ccEffect::Main()
                     flags |= 2;
                 }
             }
-        }
-        else if ((cnt & 1) && (flags & 3) == 1) {
+        } else if ((cnt & 1) && (flags & 3) == 1) {
             speed[0] *= 0.75f;
             speed[1] *= 0.75f;
             speed[2] = -0.75f * speed[2];
-            if (fabs(speed[0]) < 4.0) {
-                speed[0] = 0.0f;
+            if (fabs(speed[0]) < 4.0) { speed[0] = 0.0f;
             }
 
-            if (fabs(speed[1]) < 4.0) {
-                speed[1] = 0.0f;
+            if (fabs(speed[1]) < 4.0) { speed[1] = 0.0f;
             }
 
             if (fabs(speed[2]) < 8.0) {
@@ -2853,12 +2999,10 @@ void ccEffect::Main()
 
             rotSpeed[0] = 0.75f * rotSpeed[0];
             rotSpeed[2] = 0.75f * rotSpeed[2];
-            if (abs(rotSpeed[0]) < 16) {
-                rotSpeed[0] = 0;
+            if (abs(rotSpeed[0]) < 16) { rotSpeed[0] = 0;
             }
 
-            if (abs(rotSpeed[2]) < 16) {
-                rotSpeed[2] = 0;
+            if (abs(rotSpeed[2]) < 16) { rotSpeed[2] = 0;
             }
 
             if (speed[0] == 0.0f && speed[1] == 0.0f && speed[2] == 0.0f) {
@@ -2886,12 +3030,10 @@ void ccEffect::Main()
                 speed[0] *= 0.75f;
                 speed[1] *= 0.75f;
                 speed[2] = -0.75f * speed[2];
-                if (fabs(speed[0]) < 4.0) {
-                    speed[0] = 0.0f;
+                if (fabs(speed[0]) < 4.0) { speed[0] = 0.0f;
                 }
 
-                if (fabs(speed[1]) < 4.0) {
-                    speed[1] = 0.0f;
+                if (fabs(speed[1]) < 4.0) { speed[1] = 0.0f;
                 }
 
                 if (fabs(speed[2]) < 8.0) {
@@ -2901,12 +3043,10 @@ void ccEffect::Main()
 
                 rotSpeed[0] = 0.75f * rotSpeed[0];
                 rotSpeed[2] = 0.75f * rotSpeed[2];
-                if (abs(rotSpeed[0]) < 16) {
-                    rotSpeed[0] = 0;
+                if (abs(rotSpeed[0]) < 16) { rotSpeed[0] = 0;
                 }
 
-                if (abs(rotSpeed[2]) < 16) {
-                    rotSpeed[2] = 0;
+                if (abs(rotSpeed[2]) < 16) { rotSpeed[2] = 0;
                 }
 
                 if (speed[0] == 0.0f && speed[1] == 0.0f && speed[2] == 0.0f) {
@@ -2915,17 +3055,14 @@ void ccEffect::Main()
                     flags |= 2;
                 }
             }
-        }
-        else if ((cnt & 1) && (flags & 3) == 1) {
+        } else if ((cnt & 1) && (flags & 3) == 1) {
             speed[0] *= 0.75f;
             speed[1] *= 0.75f;
             speed[2] = -0.75f * speed[2];
-            if (fabs(speed[0]) < 4.0) {
-                speed[0] = 0.0f;
+            if (fabs(speed[0]) < 4.0) { speed[0] = 0.0f;
             }
 
-            if (fabs(speed[1]) < 4.0) {
-                speed[1] = 0.0f;
+            if (fabs(speed[1]) < 4.0) { speed[1] = 0.0f;
             }
 
             if (fabs(speed[2]) < 8.0) {
@@ -2935,12 +3072,10 @@ void ccEffect::Main()
 
             rotSpeed[0] = 0.75f * rotSpeed[0];
             rotSpeed[2] = 0.75f * rotSpeed[2];
-            if (abs(rotSpeed[0]) < 16) {
-                rotSpeed[0] = 0;
+            if (abs(rotSpeed[0]) < 16) { rotSpeed[0] = 0;
             }
 
-            if (abs(rotSpeed[2]) < 16) {
-                rotSpeed[2] = 0;
+            if (abs(rotSpeed[2]) < 16) { rotSpeed[2] = 0;
             }
 
             if (speed[0] == 0.0f && speed[1] == 0.0f && speed[2] == 0.0f) {
@@ -2969,8 +3104,7 @@ void ccEffect::Main()
         }
         break;
     case 56:
-        if (cnt == 12) {
-            effSummonsShockWave(pos, param, level);
+        if (cnt == 12) { effSummonsShockWave(pos, param, level);
         }
 
         if (flags == 0 && cnt == 22) {
@@ -3005,12 +3139,10 @@ void ccEffect::Main()
                 speed[0] *= 0.75f;
                 speed[1] *= 0.75f;
                 speed[2] = -0.75f * speed[2];
-                if (fabs(speed[0]) < 4.0) {
-                    speed[0] = 0.0f;
+                if (fabs(speed[0]) < 4.0) { speed[0] = 0.0f;
                 }
 
-                if (fabs(speed[1]) < 4.0) {
-                    speed[1] = 0.0f;
+                if (fabs(speed[1]) < 4.0) { speed[1] = 0.0f;
                 }
 
                 if (fabs(speed[2]) < 8.0) {
@@ -3020,12 +3152,10 @@ void ccEffect::Main()
 
                 rotSpeed[0] = 0.75f * rotSpeed[0];
                 rotSpeed[2] = 0.75f * rotSpeed[2];
-                if (abs(rotSpeed[0]) < 16) {
-                    rotSpeed[0] = 0;
+                if (abs(rotSpeed[0]) < 16) { rotSpeed[0] = 0;
                 }
 
-                if (abs(rotSpeed[2]) < 16) {
-                    rotSpeed[2] = 0;
+                if (abs(rotSpeed[2]) < 16) { rotSpeed[2] = 0;
                 }
 
                 if (speed[0] == 0.0f && speed[1] == 0.0f && speed[2] == 0.0f) {
@@ -3034,17 +3164,14 @@ void ccEffect::Main()
                     flags |= 2;
                 }
             }
-        }
-        else if ((cnt & 1) && (flags & 3) == 1) {
+        } else if ((cnt & 1) && (flags & 3) == 1) {
             speed[0] *= 0.75f;
             speed[1] *= 0.75f;
             speed[2] = -0.75f * speed[2];
-            if (fabs(speed[0]) < 4.0) {
-                speed[0] = 0.0f;
+            if (fabs(speed[0]) < 4.0) { speed[0] = 0.0f;
             }
 
-            if (fabs(speed[1]) < 4.0) {
-                speed[1] = 0.0f;
+            if (fabs(speed[1]) < 4.0) { speed[1] = 0.0f;
             }
 
             if (fabs(speed[2]) < 8.0) {
@@ -3054,12 +3181,10 @@ void ccEffect::Main()
 
             rotSpeed[0] = 0.75f * rotSpeed[0];
             rotSpeed[2] = 0.75f * rotSpeed[2];
-            if (abs(rotSpeed[0]) < 16) {
-                rotSpeed[0] = 0;
+            if (abs(rotSpeed[0]) < 16) { rotSpeed[0] = 0;
             }
 
-            if (abs(rotSpeed[2]) < 16) {
-                rotSpeed[2] = 0;
+            if (abs(rotSpeed[2]) < 16) { rotSpeed[2] = 0;
             }
 
             if (speed[0] == 0.0f && speed[1] == 0.0f && speed[2] == 0.0f) {
@@ -3080,11 +3205,7 @@ void ccEffect::Main()
         else if (age == lifeTime) {
             int sw;
 
-            if (id == -13) {
-                sw = 1;
-            }
-            else {
-                sw = 0;
+            if (id == -13) { sw = 1; } else { sw = 0;
             }
 
             if (flags) {
@@ -3192,9 +3313,7 @@ void ccEffect::Main()
 
         if (temp[3].i == 0) {
             a = temp[2].f;
-            if (maxTbl[level - 1] < 20) {
-                c = 1.0f;
-            }
+            if (maxTbl[level - 1] < 20) { c = 1.0f; }
             else {
                 c = maxTbl[level - 1] / 20.0f;
             }
@@ -3251,8 +3370,7 @@ void ccEffect::Main()
                 gp->SyncPos(ccEffTargetPos(targetPtr));
                 gp->pTexMod = tableAbilityUpS3[checkEffAbilityColor(param)];
                 startParticleGenerator(gp);
-            }
-            else if (cnt == 10) {
+            } else if (cnt == 10) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[215], 0, 0, 0, 0);
                 gp->SyncPos(ccEffTargetPos(targetPtr));
                 gp->pTexMod = tableAbilityUpS4[checkEffAbilityColor(param)];
@@ -3284,8 +3402,7 @@ void ccEffect::Main()
                 sceVu0CopyVector(gp->offset, p);
                 gp->pTexMod = tableAbilityUpS2[checkEffAbilityColor(param)];
                 startParticleGenerator(gp);
-            }
-            else if ((cnt - 30) % 45 == 20) {
+            } else if ((cnt - 30) % 45 == 20) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[214], 0, 0, 0, 0);
                 gp->SyncPos(ccEffTargetPos(targetPtr));
                 gp->pTexMod = tableAbilityUpS3[checkEffAbilityColor(param)];
@@ -3374,8 +3491,7 @@ void ccEffect::Main()
             flags -= b;
         }
 
-        if (flags <= 0) {
-            endFlag = 1;
+        if (flags <= 0) { endFlag = 1;
         }
         break;
     }
@@ -3386,8 +3502,7 @@ void ccEffect::Main()
         int fadeOutTime = 10;
         int startTime = 0;
         int animTime = startTime + 20;
-        int countTime = animTime + 10;
-        int damageTime = countTime + 50;
+        int countTime = animTime + 10; int damageTime = countTime + 50;
         ccParticleGenerator* gp;
         sceVu0FVECTOR op;
 
@@ -3472,41 +3587,36 @@ void ccEffect::FadeIn(int fadeInTime, int tt)
 
     if (timeCnt <= fadeInTime) {
         transparency = (float)timeCnt / fadeInTime;
-    }
-    else {
+    } else {
         transparency = 1.0f;
     }
 }
 
+#line 5489
 void ccEffect::FadeOut(int fadeOutTime, int tt)
 {
     if (cnt >= tt - fadeOutTime) {
         transparency = (float)(tt - cnt) / fadeOutTime;
-        if (transparency < 0.0f) {
-            transparency = 0.0f;
-        }
-    }
-    else {
+        if (transparency < 0.0f) { transparency = 0.0f; }
+    } else {
         transparency = 1.0f;
     }
 }
 
+#line 5504
 void ccEffect::FadeInOut(int fadeInTime, int fadeOutTime, int life)
 {
     if (cnt <= fadeInTime) {
         transparency = (float)cnt / fadeInTime;
-    }
-    else if (cnt >= life - fadeOutTime) {
+    } else if (cnt >= life - fadeOutTime) {
         transparency = (float)(life - cnt) / fadeOutTime;
-        if (transparency < 0.0f) {
-            transparency = 0.0f;
-        }
-    }
-    else {
+        if (transparency < 0.0f) { transparency = 0.0f; }
+    } else {
         transparency = 1.0f;
     }
 }
 
+#line 5521
 void ccEffect2::InitEffect(int effectID)
 {
     id = effectID;
@@ -3520,8 +3630,12 @@ void ccEffect2::InitEffect(int effectID)
     effPtr = 0;
 }
 
+#line 5537
 void ccEffect2::Main()
 {
+
+
+
     if (endFlag == 1) {
         status = 0;
 
@@ -3530,7 +3644,10 @@ void ccEffect2::Main()
         case 1: {
             ccThunderBoltElement* bep;
 
+
+
             bep = (ccThunderBoltElement*)effPtr;
+
 
             if (bep) {
                 delete bep;
@@ -3543,17 +3660,24 @@ void ccEffect2::Main()
         return;
     }
 
+
+
+
+
+
+
     switch (id) {
     case 0:
     case 1: {
         ccThunderBoltElement* bep;
 
+
+
         bep = (ccThunderBoltElement*)effPtr;
 
         if (!bep->EndFlg) {
             bep->Draw();
-        }
-        else {
+        } else {
             endFlag = 1;
             delete bep;
             effPtr = 0;
@@ -3562,7 +3686,11 @@ void ccEffect2::Main()
     }
     }
 
+
+
+
     cnt++;
+
 
     if (lifeTime != -1) {
         if (age++ > lifeTime) {
@@ -3571,27 +3699,40 @@ void ccEffect2::Main()
     }
 }
 
+#line 5609
 ccEffect* effHitMark(float* pos)
 {
+
+
+
     ccParticleHitMark(pos);
 
     return 0;
 }
 
+#line 5622
 ccEffect* effHitRing(float* pos, float* rot)
 {
     ccEffect* eff;
 
+
+
     eff = effc->NewEffect(131, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 15;
+
 
         sceVu0CopyVector(eff->pos, pos);
 
+
         sceVu0CopyVector(eff->rot, rot);
 
+
         eff->zyxFlag = 0;
+
 
         static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
         static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(0xBF), (ccClutChunk*)ccParticleAdrs(0xBE));
@@ -3600,52 +3741,76 @@ ccEffect* effHitRing(float* pos, float* rot)
     return eff;
 }
 
+#line 5655
 ccEffect* effHitPhoton(float* pos, float* rot)
 {
     ccEffect* eff;
 
+
     eff = effc->NewEffect(-23, 0);
 
     if (eff) {
+
+
         sceVu0CopyVector(eff->pos, pos);
+
 
         sceVu0CopyVector(eff->rot, rot);
     }
+
 
     return eff;
 }
 
+#line 5678
 ccEffect* effHitMarkStr(float* pos, float* rot, ccLayer* layerPtr)
 {
     ccEffect* eff;
 
+
+
     eff = effcStr->NewEffectStr(0, layerPtr);
 
     if (eff) {
+
+
         sceVu0CopyVector(eff->pos, pos);
+
 
         SetEffClut(eff->effPtr, hitMarkStrClut);
     }
 
+
+
     eff = effcStr->NewEffectStr(1, layerPtr);
 
     if (eff) {
+
+
         eff->lifeTime = 15;
+
 
         sceVu0CopyVector(eff->pos, pos);
 
+
         sceVu0CopyVector(eff->rot, rot);
 
+
         eff->zyxFlag = 0;
+
 
         static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
         static_cast<ccClump*>(eff->effPtr)->ChangeClut(hitRingStrClut2, hitRingStrClut1);
     }
 
+
     eff = effcStr->NewEffectStr(-1, layerPtr);
 
     if (eff) {
+
+
         sceVu0CopyVector(eff->pos, pos);
+
 
         sceVu0CopyVector(eff->rot, rot);
     }
@@ -3653,34 +3818,38 @@ ccEffect* effHitMarkStr(float* pos, float* rot, ccLayer* layerPtr)
     return eff;
 }
 
+#line 5736
 ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker)
 {
     ccEffect* eff;
     float size;
     sceVu0FVECTOR pos, rot, a, b, scale;
 
-    if (!ccCheckTarget(target)) {
-        return 0;
-    }
 
-    if (!ccCheckTarget(attacker)) {
-        return 0;
-    }
+
+    if (!ccCheckTarget(target)) return 0;
+
+
+    if (!ccCheckTarget(attacker)) return 0;
 
     eff = effc->NewEffect(170, 0);
 
     if (eff) {
+
+
         SetTarget(eff, target);
 
         sceVu0CopyVector(pos, target->pos);
         pos[2] += 0.5f * target->base->height;
         ZeroVector(rot);
 
+
         if (target == attacker) {
             sceVu0CopyVector(b, target->dirc);
             rot[2] = b[2];
-        }
-        else {
+
+
+        } else {
             sceVu0CopyVector(a, target->pos);
             a[2] = 0.0f;
             sceVu0CopyVector(b, attacker->pos);
@@ -3689,9 +3858,12 @@ ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker)
             rot[2] = DEG2RAD(RAD2DEG(atan2f(b[1], b[0])) + 0x4000);
         }
 
+
         sceVu0CopyVector(eff->pos, pos);
 
+
         sceVu0CopyVector(eff->rot, rot);
+
 
         switch (ccCheckObjectSize(target)) {
         case 4:
@@ -3707,8 +3879,10 @@ ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker)
             break;
         }
 
+
         sceVu0ScaleVector(scale, oneVector, size);
         sceVu0CopyVector(eff->scale, scale);
+
 
         sceVu0CopyVector(pos, target->pos);
         ccSeOn3D(0x63, pos);
@@ -3717,16 +3891,20 @@ ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker)
     return eff;
 }
 
+#line 5811
 ccEffect* effAttributeCritical(ccChar* target)
 {
     ccEffect* eff;
     int col1;
     sceVu0FVECTOR pos;
 
+
+
     eff = effc->NewEffect(169, 0);
 
     if (eff) {
         SetTarget(eff, target);
+
 
         ZeroVector(pos);
 
@@ -3736,6 +3914,7 @@ ccEffect* effAttributeCritical(ccChar* target)
         eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].f = 0.0f;
+
 
         switch (target->CheckCharAttribute(1)) {
         case 2:
@@ -3767,32 +3946,46 @@ ccEffect* effAttributeCritical(ccChar* target)
             break;
         }
 
+
         SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(col1));
 
+
         static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
+
 
         eff->layer = effSBL;
     }
 
+
     return eff;
 }
 
+#line 5882
 ccEffect* effHealSkill(ccChar* target, int id)
 {
     int level = id - 0x95;
 
+
+
+
+
     return effHeal(target, level);
 }
 
+#line 5896
 ccEffect* effHeal(ccChar* target, int level)
 {
     ccEffect* eff;
     sceVu0FVECTOR p;
 
+
     eff = effc->NewEffect(130, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 30;
+
 
         eff->posPtr = (float(*)[4])target->pos;
     }
@@ -3800,13 +3993,19 @@ ccEffect* effHeal(ccChar* target, int level)
     eff = effc->NewEffect(-19, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 30;
+
 
         eff->level = level;
 
+
         eff->posPtr = (float(*)[4])target->pos;
 
+
         ccParticleHeal(target, 1);
+
 
         sceVu0CopyVector(p, target->pos);
         ccSeOn3D(0x4B, p);
@@ -3893,6 +4092,7 @@ ccEffect* effHugeFlareRing(float* pos, int col)
     return eff;
 }
 
+#line 6116
 ccEffect* effStackRangeRing(float* pos, int range)
 { // FAKEMATCH
     ccEffect* eff = 0;
@@ -3943,16 +4143,24 @@ ccEffect* effStackRangeRing(float* pos, int range)
             break;
         }
 
+
         eff->lifeTime = (float)life;
     }
+
+
+
+
 
     return eff;
 }
 
+#line 6181
 ccEffect* effAfterDrain(ccChar* target, int size)
 {
     ccEffect* eff;
     int t;
+
+
 
     if (size == -1) {
         switch (ccCheckObjectSize(target)) {
@@ -3996,19 +4204,17 @@ static inline void EffAssert(unsigned char c)
     }
 }
 
+#line 6244
 ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
 {
     ccParticleGenerator* gp;
-    ccEffect* eff1;
-    ccEffect* eff2;
+    ccEffect* eff1; ccEffect* eff2;
     sceVu0FVECTOR r, pp;
     float z0, z1, z2;
-    int i;
-    int p1 = -1;
-    int p2 = -1;
-    int p3 = -1;
+    int i; int p1 = -1; int p2 = -1; int p3 = -1;
     short et[4][3] = { { 185, 186, 187 }, { 87, 88, 89 }, { -1, -1, -1 }, { 188, -1, -1 } };
     int rn;
+
 
     switch (atr) {
     case 0x4:
@@ -4033,6 +4239,9 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
         break;
     }
 
+
+
+
     EffAssert(ccCheckTarget(t));
 
     eff1 = effc->NewEffect(p1, 0);
@@ -4056,10 +4265,15 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
             sceVu0CopyVector(eff1->rot, r);
             sceVu0ScaleVector(eff1->scale, oneVector, 4.0f);
 
+
+
             static_cast<ccClump*>(eff1->effPtr)->SetFogSw(1);
 
             break;
         default:
+
+
+
 
             ClearVector(r);
             rn = rand() >> 3;
@@ -4068,11 +4282,14 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
             r[2] = DEG2RAD((rn << 8) & 0xF000);
             sceVu0CopyVector(eff1->rot, r);
 
-            if (p3 == 0) {
-                static_cast<ccClump*>(eff1->effPtr)->SetFogSw(1);
-            }
+
+
+
+            if (p3 == 0) static_cast<ccClump*>(eff1->effPtr)->SetFogSw(1);
             break;
         }
+
+
 
         eff1->speed[2] = -20.0f;
 
@@ -4092,21 +4309,22 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
             }
         }
 
+
+
         t->GetPos(pp);
         z0 = pp[2];
         sceVu0AddVector(pp, pp, p);
         pp[3] = 1.0f;
         z2 = -1.0f * (500.0f + pp[2]);
         z1 = ccLandHitCheck2(pp, z2, 0x20000000);
-        if (z1 == 9900.0f) {
-            eff1->temp[0].f = z0;
-        }
-        else {
-            eff1->temp[0].f = z1;
-        }
+        if (z1 == 9900.0f) eff1->temp[0].f = z0;
+        else eff1->temp[0].f = z1;
+
+
 
         for (i = 0; i < 3; i++) {
             if (et[p3][i] > 0) {
+
                 gp = new ccParticleGenerator(&particleGeneratorTbl[et[p3][i]], 0, 0, 0, 0);
 
                 gp->SyncPos(eff1->pos);
@@ -4119,6 +4337,7 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
     return eff1;
 }
 
+#line 6379
 ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
 {
     ccParticleGenerator* gp;
@@ -4128,6 +4347,7 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
     int rn, i, ts, tf;
     float x;
 
+
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -4135,6 +4355,7 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
         a[2] = DEG2RAD((rn & 0xF00) + 0x1000);
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, a);
+
 
         ClearVector(a);
         a[1] = -1.0f;
@@ -4154,8 +4375,7 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
 
-            tf = -1;
-            switch (c) {
+            tf = -1; switch (c) {
             case 0:
                 ts = 0xBD;
 
@@ -4167,25 +4387,34 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
                 break;
             }
 
+
+
             static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
+
+
+
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[ts], 0, 0, 0, 0);
 
             gp->SyncPos(eff->pos);
             startParticleGenerator(gp);
 
+
             if (tf > 0) {
+
                 gp = new ccParticleGenerator(&particleGeneratorTbl[tf], 0, 0, 0, 0);
 
                 gp->SyncPos(eff->pos);
                 startParticleGenerator(gp);
             }
         }
+
     }
 
     return eff;
 }
 
+#line 6402
 ccEffect* effLevelUp(ccChar* t)
 {
     ccEffect* eff;
@@ -4204,6 +4433,7 @@ ccEffect* effLevelUp(ccChar* t)
     return eff;
 }
 
+#line 6507
 ccEffect* effTransferRing(ccChar* t, float offZ)
 {
     ccEffect* eff;
@@ -4261,9 +4491,12 @@ ccEffect* effWarpTransfer(ccChar* t)
     return eff;
 }
 
+#line 6607
 ccEffect* effTransferStr(float* pos, float offZ, ccLayer* layerPtr)
 {
     ccEffect* eff;
+
+
 
     eff = effcStr->NewEffectStr(-2, layerPtr);
 
@@ -4284,8 +4517,7 @@ int effSmoke(float* pos, float* speed, float scale, int life, int id, unsigned s
     rn = rand() >> 3;
     pp = ccParticleSetup(id, pos, life - 0.5f * life * (rn % 101) / 100.0f, 0, &ccpgSmoke);
     if (pp) {
-        sceVu0CopyVector(pp->velocity, speed);
-        pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
+        sceVu0CopyVector(pp->velocity, speed); pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
         pp->scale[0] = pp->scale[1] = pp->size = scale;
         pp->fadeInD = f_in;
         pp->fadeOutD = f_out;
@@ -4305,8 +4537,7 @@ int effSmokeN(float* pos, float* speed, float scale, int life, int id, unsigned 
     pp = ccParticleSetup(id, pos, life - 0.5f * life * (rn % 101) / 100.0f, 0, &ccpgSmoke);
     if (pp) {
         pp->distSW = 0;
-        sceVu0CopyVector(pp->velocity, speed);
-        pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
+        sceVu0CopyVector(pp->velocity, speed); pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
         pp->scale[0] = pp->scale[1] = pp->size = scale;
         pp->fadeInD = f_in;
         pp->fadeOutD = f_out;
@@ -4340,9 +4571,7 @@ int ccEffPawSmoke(ccChar* tp, float speed)
     op->UpdateLWMatrix();
     sceVu0CopyVector(rp, op->lwMatrix[3]);
     rp[3] = 1.0f;
-    if (lp[2] < rp[2]) {
-        sceVu0CopyVector(p, lp);
-    }
+    if (lp[2] < rp[2]) { sceVu0CopyVector(p, lp); }
     else {
         sceVu0CopyVector(p, rp);
     }
@@ -4379,6 +4608,7 @@ int ccEffPawSmoke(ccChar* tp, float speed)
     return PawSmoke(p, s, 1.5f, 10, c, 0x400, 0x40);
 }
 
+#line 6861
 ccEffect* effIceRock(float* p, float* r, float v, float s, int n)
 {
     ccEffect* eff;
@@ -4399,6 +4629,7 @@ ccEffect* effIceRock(float* p, float* r, float v, float s, int n)
         sceVu0UnitMatrix(m);
         sceVu0RotMatrix(m, m, a);
 
+
         ClearVector(a);
         a[1] = -1.0f;
         sceVu0ApplyMatrix(a, m, a);
@@ -4415,20 +4646,31 @@ ccEffect* effIceRock(float* p, float* r, float v, float s, int n)
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
 
+
             eff->speed[2] *= 0.6f;
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF00;
             eff->rotSpeed[2] = (rn >> 8) & 0xF00;
 
+
+
             static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
         }
+
+
     }
 
     return eff;
 }
 
+#line 6918
 int effOpenBox(float* pos)
 {
+
+
+
+
+
     ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[94], 0, 0, 0, 0);
 
     sceVu0CopyVector(gp->pos, pos);
@@ -4437,20 +4679,26 @@ int effOpenBox(float* pos)
     return 1;
 }
 
+#line 6936
 ccEffect* effResurrect(ccChar* tp)
 {
     ccEffect* eff;
     ccParticleGenerator* gp;
     sceVu0FVECTOR pos;
 
+
     eff = effc->NewEffect(-1, 0);
 
     if (eff) {
+
         eff->lifeTime = 120;
         SetTarget(eff, tp);
         eff->temp[0].f = 0.5f * tp->base->height;
 
+
+
         gp = new ccParticleGenerator(&particleGeneratorTbl[61], 0, 0, 0, 0);
+
 
         ZeroVector(pos);
         pos[2] = 100.0f + tp->base->height;
@@ -4462,20 +4710,26 @@ ccEffect* effResurrect(ccChar* tp)
     return eff;
 }
 
+#line 6969
 ccEffect* effCure(ccChar* tp)
 {
     ccEffect* eff;
     ccParticleGenerator* gp;
     sceVu0FVECTOR pos;
 
+
     eff = effc->NewEffect(-2, 0);
 
     if (eff) {
+
         eff->lifeTime = 120;
         SetTarget(eff, tp);
         eff->temp[0].f = 0.5f * tp->base->height;
 
+
+
         gp = new ccParticleGenerator(&particleGeneratorTbl[107], 0, 0, 0, 0);
+
 
         ZeroVector(pos);
         pos[2] = 100.0f + tp->base->height;
@@ -4487,20 +4741,26 @@ ccEffect* effCure(ccChar* tp)
     return eff;
 }
 
+#line 7002
 ccEffect* effSanity(ccChar* tp)
 {
     ccEffect* eff;
     ccParticleGenerator* gp;
     sceVu0FVECTOR pos;
 
+
     eff = effc->NewEffect(-3, 0);
 
     if (eff) {
+
         eff->lifeTime = 120;
         SetTarget(eff, tp);
         eff->temp[0].f = 0.5f * tp->base->height;
 
+
+
         gp = new ccParticleGenerator(&particleGeneratorTbl[108], 0, 0, 0, 0);
+
 
         ZeroVector(pos);
         pos[2] = 100.0f + tp->base->height;
@@ -4512,10 +4772,14 @@ ccEffect* effSanity(ccChar* tp)
     return eff;
 }
 
+#line 7035
 ccEffect* effProtect(ccChar* target, int sw, int size)
 {
     ccEffect* eff;
     int t;
+
+
+
 
     if (size == -1) {
         switch (ccCheckObjectSize(target)) {
@@ -4533,8 +4797,19 @@ ccEffect* effProtect(ccChar* target, int sw, int size)
         }
     }
 
+
     if (sw) {
+
         switch (size) {
+
+
+
+
+
+
+
+
+
         case 0:
         case 1:
         case 2:
@@ -4544,6 +4819,14 @@ ccEffect* effProtect(ccChar* target, int sw, int size)
     }
     else {
         switch (size) {
+
+
+
+
+
+
+
+
         case 0:
         case 1:
         case 2:
@@ -4559,25 +4842,31 @@ ccEffect* effProtect(ccChar* target, int sw, int size)
         SetTarget(eff, target);
         eff->posPtr = (float(*)[4])target->pos;
 
-        if (sw) {
-            ccSeOn3D(0x50, eff->pos);
-        }
+
+        if (sw) { ccSeOn3D(0x50, eff->pos); }
     }
 
     return eff;
 }
 
+#line 7114
 ccEffect* effVirusCrystal(float* pos)
 {
     ccEffect* eff;
 
+
+
     eff = effc->NewEffect(-4, 0);
 
     if (eff) {
+
         eff->lifeTime = 60;
         sceVu0CopyVector(eff->pos, pos);
 
+
+
         ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[109], 0, 0, 0, 0);
+
 
         sceVu0CopyVector(gp->pos, pos);
         startParticleGenerator(gp);
@@ -4744,6 +5033,7 @@ static inline void StartTableGenerator(int n, float* pos)
     }
 }
 
+#line 7400
 int effCrushBarrel(float* p, int c)
 {
     sceVu0FVECTOR pp, tt;
@@ -4760,6 +5050,7 @@ int effCrushBarrel(float* p, int c)
     return 1;
 }
 
+#line 7419
 int effCrushEgg(float* p, int c)
 {
     sceVu0FVECTOR pp, tt;
@@ -4776,6 +5067,7 @@ int effCrushEgg(float* p, int c)
     return 1;
 }
 
+#line 7438
 int effCrushPot(float* p, int c)
 {
     sceVu0FVECTOR pp, tt;
@@ -4792,6 +5084,7 @@ int effCrushPot(float* p, int c)
     return 1;
 }
 
+#line 7457
 int effCrushCorpse(float* p, int c)
 {
     sceVu0FVECTOR pp, tt;
@@ -4808,30 +5101,28 @@ int effCrushCorpse(float* p, int c)
     return 1;
 }
 
+#line 7476
 ccEffect* effOpenTrapBox(float* p, int bc, int sc)
 {
     ccEffect* eff;
     sceVu0FVECTOR pp, tt;
-    int n = 15;
-    int m;
-    float r = 50.0f;
-    float v = 18.0f;
+    int n = 15; int m;
+    float r = 50.0f; float v = 18.0f;
+
 
     eff = effc->NewEffect(-5, 0);
 
     if (eff) {
+
         eff->lifeTime = 5;
         sceVu0CopyVector(eff->pos, p);
-        if (sc == 0) {
-            m = 1;
-        }
-        else {
-            m = 0;
-        }
+        if (sc == 0) m = 1;
+        else m = 0;
         eff->param = m;
 
         sceVu0CopyVector(pp, p);
         pp[2] += r;
+
 
         if (bc) {
             ZeroVector(tt);
@@ -4839,7 +5130,9 @@ ccEffect* effOpenTrapBox(float* p, int bc, int sc)
             effWoodFragment(p, tt, v, r, n, bc);
         }
 
+
         StartTableGenerator(sc + 110, p);
+
 
         ccSeOn3D(0x27, p);
     }
@@ -4847,6 +5140,7 @@ ccEffect* effOpenTrapBox(float* p, int bc, int sc)
     return eff;
 }
 
+#line 7517
 ccEffect* effRemoveTrap(float* p, int t1, int t2)
 {
     int tx1 = 0x65;
@@ -4854,21 +5148,21 @@ ccEffect* effRemoveTrap(float* p, int t1, int t2)
     ccEffect* eff;
     ccParticleGenerator* gp;
 
-    if (t1 != -1) {
-        tx1 = t1;
-    }
-    if (t2 != -1) {
-        tx2 = t2;
-    }
+    if (t1 != -1) { tx1 = t1; }
+    if (t2 != -1) { tx2 = t2; }
 
     eff = effc->NewEffect(-6, 0);
 
     if (eff) {
+
         eff->lifeTime = 5;
         sceVu0CopyVector(eff->pos, p);
         eff->param = tx2;
 
+
+
         gp = new ccParticleGenerator(&particleGeneratorTbl[118], 0, 0, 0, 0);
+
 
         sceVu0CopyVector(gp->pos, p);
         gp->pTexMod = tx1;
@@ -4878,17 +5172,25 @@ ccEffect* effRemoveTrap(float* p, int t1, int t2)
     return eff;
 }
 
+#line 7551
 int effFountain(float* p, int* sw)
 {
     ccParticleGenerator* gp;
 
+
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[120], 0, 0, 0, 0);
+
 
     sceVu0CopyVector(gp->pos, p);
     gp->syncSW = sw;
     startParticleGenerator(gp);
 
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[121], 0, 0, 0, 0);
+
 
     sceVu0CopyVector(gp->pos, p);
     gp->syncSW = sw;
@@ -4897,9 +5199,17 @@ int effFountain(float* p, int* sw)
     return 1;
 }
 
+#line 7580
 int effBossRoomEntrance(float* p, int* sw)
 {
+
+
+
+
+
+
     ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[122], 0, 0, 0, 0);
+
 
     if (gp) {
         sceVu0CopyVector(gp->pos, p);
@@ -4911,8 +5221,15 @@ int effBossRoomEntrance(float* p, int* sw)
 
 int effDungeonEntranceColor[7] = { -1, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B };
 
+#line 7606
 int effDungeonEntrance(float* p, int* sw, int col)
 {
+
+
+
+
+
+
     ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[238], 0, 0, 0, 0);
     int tx;
 
@@ -4921,24 +5238,30 @@ int effDungeonEntrance(float* p, int* sw, int col)
         gp->syncSW = sw;
 
         tx = effDungeonEntranceColor[col];
-        if (tx != -1) {
-            gp->pTexMod = tx;
-        }
+        if (tx != -1) { gp->pTexMod = tx; }
         startParticleGenerator(gp);
     }
     return 1;
 }
 
+#line 7631
 int effUseSymbol(float* p)
 {
     ccParticleGenerator* gp;
 
+
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[123], 0, 0, 0, 0);
+
 
     sceVu0CopyVector(gp->pos, p);
     startParticleGenerator(gp);
 
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[124], 0, 0, 0, 0);
+
 
     sceVu0CopyVector(gp->pos, p);
     startParticleGenerator(gp);
@@ -4946,9 +5269,16 @@ int effUseSymbol(float* p)
     return 1;
 }
 
+#line 7658
 int effStatueOfGod(float* p, int* sw)
 {
+
+
+
+
+
     ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[125], 0, 0, 0, 0);
+
 
     sceVu0CopyVector(gp->pos, p);
     gp->syncSW = sw;
@@ -4957,8 +5287,10 @@ int effStatueOfGod(float* p, int* sw)
     return 1;
 }
 
+#line 7679
 ccEffect* effEvolvePG(ccChar* tp)
 {
+
     ccEffect* eff;
 
     eff = effc->NewEffect(-7, 0);
@@ -4971,8 +5303,15 @@ ccEffect* effEvolvePG(ccChar* tp)
     return eff;
 }
 
+#line 7697
 int effGrowPG(ccChar* tp)
 {
+
+
+
+
+
+
     ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[129], 0, 0, 0, 0);
     sceVu0FVECTOR p;
 
@@ -4984,6 +5323,7 @@ int effGrowPG(ccChar* tp)
     return 1;
 }
 
+#line 7719
 int effMagicAttackSign(ccChar* tp, int atr)
 {
     ccParticleGenerator* gp;
@@ -5026,7 +5366,10 @@ int effMagicAttackSign(ccChar* tp, int atr)
         return 0;
     }
 
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[p1], 0, 0, 0, 0);
+
 
     ZeroVector(pp);
     pp[2] = 20.0f;
@@ -5034,7 +5377,10 @@ int effMagicAttackSign(ccChar* tp, int atr)
     gp->SyncPos(PosOf(tp));
     startParticleGenerator(gp);
 
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[p2], 0, 0, 0, 0);
+
 
     gp->SyncPos(PosOf(tp));
     startParticleGenerator(gp);
@@ -5042,18 +5388,17 @@ int effMagicAttackSign(ccChar* tp, int atr)
     return 1;
 }
 
+#line 7786
 ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, int atr)
 {
     ccEffect* eff;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
-    int rn, i;
-    int life = -1;
+    int rn, i; int life = -1;
     float x;
-    int p1;
-    int p2 = -1;
-    int p3 = -1;
+    int p1; int p2 = -1; int p3 = -1;
     ccEff* tex;
+
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -5096,18 +5441,19 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
             break;
         }
 
+
         eff = effc->NewEffect(p1, 0);
         if (eff) {
             eff->lifeTime = life;
             sceVu0CopyVector(eff->pos, p);
             if (atr == 2) {
+
+
                 tex = TexOf(eff);
                 tex->patNum = p2;
                 tex->rotate = DEG2RAD((rand() >> 3) & 0xF800);
             }
-            if (atr == 3) {
-                static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
-            }
+            if (atr == 3) static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
@@ -5125,9 +5471,6 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
                 sceVu0CopyVector(eff->scale, a);
             }
 
-            if (atr == 0 || atr == 1) {
-                static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
-            }
 
 
             if (atr == 0 || atr == 1) static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
@@ -5135,11 +5478,13 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
 
             if (atr == 2) static_cast<ccEff*>(eff->effPtr)->prim = (static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~(ulong)0x20) | 0x20;
         }
+
     }
 
     return eff;
 }
 
+#line 7884
 ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
 {
     ccEffect* eff;
@@ -5147,9 +5492,9 @@ ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
     sceVu0FMATRIX m;
     int rn, i;
     float x;
-    int p1;
-    int p2 = -1;
-    int p3 = -1;
+    int p1; int p2 = -1; int p3 = -1;
+
+
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -5189,6 +5534,7 @@ ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
             p2 = 0x78;
             p3 = 0x76;
             break;
+
         }
 
         eff = effc->NewEffect(p1, 0);
@@ -5196,9 +5542,7 @@ ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
             sceVu0CopyVector(eff->pos, p);
             eff->lifeTime = 25;
             static_cast<ccEff*>(eff->effPtr)->patNum = (rand() >> 3) % 4;
-            if (p2 != -1) {
-                static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
-            }
+            if (p2 != -1) static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
@@ -5211,6 +5555,7 @@ ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
     return eff;
 }
 
+#line 7958
 ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw)
 {
     ccParticleGenerator* gp;
@@ -5221,6 +5566,8 @@ ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw)
     eff = effc->NewEffect(0x38, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 40;
 
         switch (atr) {
@@ -5270,7 +5617,10 @@ ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw)
             static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xA1));
         }
 
+
+
         gp = new ccParticleGenerator(&particleGeneratorTbl[p1 + 150], 0, 0, 0, 0);
+
 
         sceVu0CopyVector(gp->pos, p);
         startParticleGenerator(gp);
@@ -5279,11 +5629,13 @@ ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw)
     return eff;
 }
 
+#line 8034
 ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp)
 {
     ccEffect* eff;
     sceVu0FVECTOR pos;
     int p2;
+
 
     switch (atr) {
     case 0x4:
@@ -5313,19 +5665,21 @@ ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp)
     default:
         p2 = 0x3F;
 
-        if (sp == 1) {
-            p2 = 0xA4;
-        }
 
-        if (sp == 2) {
-            p2 = 0xA5;
-        }
+        if (sp == 1) { p2 = 0xA4; }
+
+
+        if (sp == 2) { p2 = 0xA5; }
         break;
     }
+
 
     eff = effc->NewEffect(p2, 0);
 
     if (eff) {
+
+
+
         eff->lifeTime = 65;
         sceVu0CopyVector(eff->pos, p);
 
@@ -5337,9 +5691,12 @@ ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp)
         eff->rotSpeed[2] = RAD2DEG(dd);
     }
 
+
+
     return eff;
 }
 
+#line 8103
 ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
 {
     ccEffect* eff;
@@ -5351,9 +5708,12 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
         eff = effc->NewEffect(p1, 0);
 
         if (eff) {
+
+
             eff->lifeTime = 20;
 
             switch (atr) {
+
             case 0x4:
                 p2 = 0xDF;
                 break;
@@ -5403,32 +5763,40 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
     eff = effc->NewEffect(0x41, 0);
 
     if (eff) {
+
         eff->lifeTime = 40;
 
         switch (atr) {
+
         case 0x4:
             p2 = 0xD8;
             break;
+
 
         case 0x8:
             p2 = 0;
             break;
 
+
         case 0x10:
             p2 = 0xD3;
             break;
+
 
         case 0x20:
             p2 = 0xD5;
             break;
 
+
         case 0x40:
             p2 = 0xD4;
             break;
 
+
         case 0x80:
             p2 = 0xD6;
             break;
+
 
         default:
             p2 = 0xD7;
@@ -5446,6 +5814,7 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
     return eff;
 }
 
+#line 8224
 ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
 {
     ccEffect* eff;
@@ -5475,14 +5844,18 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
         t = 0;
 
         switch (atr) {
+
+
         case 0x4:
             p1 = (rand() >> 3) % 4 + 0x42;
             break;
         case 0x8:
 
+
             p1 = (rand() >> 3) % 4 + 0x46;
             break;
         case 0x10:
+
 
             p1 = 0x4A;
             p2 = 0x9B;
@@ -5490,19 +5863,23 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
             t = 1;
             break;
 
+
         case 0x20:
             p1 = 0x4B;
             p2 = (rand() >> 3) % 4;
             t = 2;
             break;
 
+
         case 0x40:
             p1 = 0x4C;
             break;
 
+
         case 0x80:
             p1 = 0x4D;
             break;
+
 
         default:
             p1 = 0x4E;
@@ -5513,12 +5890,8 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
         if (eff) {
             eff->lifeTime = 45;
             sceVu0CopyVector(eff->pos, p);
-            if (t == 1) {
-                static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0x9A));
-            }
-            if (t == 2) {
-                static_cast<ccEff*>(eff->effPtr)->patNum = p2;
-            }
+            if (t == 1) static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0x9A));
+            if (t == 2) static_cast<ccEff*>(eff->effPtr)->patNum = p2;
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
@@ -5537,9 +5910,13 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
             }
 
             if (atr == 0x20) {
+
+
                 tex = TexOf(eff);
                 tex->rotate = DEG2RAD((rand() >> 3) & 0xF800);
             }
+
+
 
             switch (atr & 0xFC) {
             case 0x4:
@@ -5548,23 +5925,23 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
                 break;
             }
         }
+
     }
 
     return eff;
 }
 
+#line 8465
 ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
 {
-    ccEffect* eff;
-    sceVu0FVECTOR sp;
-    int i;
-    int p1;
-    int p2;
-    int p3;
+    ccEffect* eff; sceVu0FVECTOR sp;
+    int i; int p1; int p2; int p3;
     int af = 1;
+
 
     ZeroVector(sp);
     sp[0] = DEG2RAD(-0x4000);
+
 
     switch (atr) {
     case 0x4:
@@ -5617,22 +5994,27 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
         break;
     }
 
-    if (af) {
-        effRadiateSomething(p, sp, 30.0f, atr, 8);
-    }
+
+    if (af) { effRadiateSomething(p, sp, 30.0f, atr, 8); }
 
     if (checkCameraShakeRange(p)) {
+
+
         cameraShake(0, 2, 10, 0);
     }
+
 
     ccSeOn3D(0x23, p);
 
     for (i = 0; i < 5; i++) {
+
         switch (i) {
+
         case 0:
             eff = effc->NewEffect(0x4F, 0);
 
             if (eff) {
+
                 eff->lifeTime = 15;
                 eff->param = i;
                 eff->level = 1;
@@ -5650,6 +6032,7 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
             eff = effc->NewEffect(0x50, 0);
 
             if (eff) {
+
                 eff->lifeTime = 15;
                 eff->param = i - 1;
                 eff->level = 1;
@@ -5667,6 +6050,7 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
             eff = effc->NewEffect(0x51, 0);
 
             if (eff) {
+
                 eff->lifeTime = 20;
                 eff->param = i - 3;
                 eff->level = 1;
@@ -5679,15 +6063,18 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
             }
             break;
         }
+
     }
 
     return eff;
 }
 
+#line 8605
 ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag)
 {
     ccEffect* eff;
     int p2;
+
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -5722,6 +6109,8 @@ ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag)
     eff = effc->NewEffect(0x52, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 20;
         eff->param = flag;
         sceVu0CopyVector(eff->offset, ofst);
@@ -5736,10 +6125,12 @@ ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag)
     return eff;
 }
 
+#line 8661
 ccEffect* effSkillExecForceRing(ccChar* tp, int atr, int flag)
 {
     ccEffect* eff;
     int p2;
+
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -5774,6 +6165,8 @@ ccEffect* effSkillExecForceRing(ccChar* tp, int atr, int flag)
     eff = effc->NewEffect(0x53, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 30;
         eff->param = flag;
         eff->posPtr = (float(*)[4])tp->pos;
@@ -5787,10 +6180,12 @@ ccEffect* effSkillExecForceRing(ccChar* tp, int atr, int flag)
     return eff;
 }
 
+#line 8716
 ccEffect* effSkillExecForceRing2(ccChar* tp, int atr, int flag)
 {
     ccEffect* eff;
     int p2;
+
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -5825,6 +6220,8 @@ ccEffect* effSkillExecForceRing2(ccChar* tp, int atr, int flag)
     eff = effc->NewEffect(0x54, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 30;
         eff->param = flag;
         eff->posPtr = (float(*)[4])tp->pos;
@@ -5838,10 +6235,12 @@ ccEffect* effSkillExecForceRing2(ccChar* tp, int atr, int flag)
     return eff;
 }
 
+#line 8771
 ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag)
 {
     ccEffect* eff;
     int p2;
+
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -5876,23 +6275,25 @@ ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag)
     eff = effc->NewEffect(0x55, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 25;
         eff->param = flag;
         sceVu0CopyVector(eff->offset, ofst);
         eff->posPtr = (float(*)[4])tp->pos;
 
-        if (p2) {
-            SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
-        }
+        if (p2) SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
     }
 
     return eff;
 }
 
+#line 8824
 ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag)
 {
     ccEffect* eff;
     int p2;
+
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -5927,24 +6328,27 @@ ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag)
     eff = effc->NewEffect(0x56, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 25;
         eff->param = flag;
         sceVu0CopyVector(eff->offset, ofst);
         eff->posPtr = (float(*)[4])tp->pos;
 
-        if (p2) {
-            SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
-        }
+        if (p2) SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
     }
 
     return eff;
 }
 
+#line 8879
 ccEffect* effSkillStart(ccChar* tp, int id, int item, int sw)
 {
+
     return effSkillStart(tp, ccGetSkillParam(id), item, sw);
 }
 
+#line 8886
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw)
 {
     ccParticleGenerator* gp;
@@ -5955,26 +6359,26 @@ ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw)
 
     atr = skp->type;
 
+
     if (ccSkillCheckType(skp)) {
-        if (sw) {
-            p1 = 0xB2;
-        }
-        else {
-            p1 = 0xA4;
-        }
+
+
+        if (sw) p1 = 0xB2;
+        else p1 = 0xA4;
+
+
     }
 
-    else if (sw) {
-        p1 = 0xAB;
-    }
-    else {
-        p1 = 0x9D;
-    }
+
+    else if (sw) p1 = 0xAB;
+    else p1 = 0x9D;
+
 
     switch (atr & 0xFC) {
     case 0x4:
         break;
     case 0x8:
+
 
         p1 += 1;
         break;
@@ -6000,28 +6404,27 @@ ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw)
         break;
     }
 
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[p1], 0, 0, 0, 0);
+
 
     if (gp) {
         ZeroVector(pos);
-        if (sw) {
-            pos[2] = tp->base->height;
-        }
+        if (sw) pos[2] = tp->base->height;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(tp));
         startParticleGenerator(gp);
     }
 
+
     ZeroVector(pos);
     pos[2] = tp->base->height;
     effSkillExecRing(tp, pos, atr, sw);
 
-    if (sw) {
-        p1 = -13;
-    }
-    else {
-        p1 = -12;
-    }
+
+    if (sw) p1 = -13;
+    else p1 = -12;
 
     eff = effc->NewEffect(p1, 0);
 
@@ -6034,23 +6437,28 @@ ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw)
         SetTarget(eff, tp);
     }
 
+
     if (!item) {
+
+
         effSkillExecForceRing2(tp, atr, sw);
+
 
         effSkillExecForceRing(tp, atr, sw);
     }
 
+
     sceVu0CopyVector(pos, tp->pos);
     if (tp->base->type & 0x0700000F) {
         ccSeOn3D(0x68, pos);
-    }
-    else if (tp->base->type & 0xE0) {
+    } else if (tp->base->type & 0xE0) {
         ccSeOn3D(0x9F, pos);
     }
 
     return eff;
 }
 
+#line 8998
 ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw)
 {
     ccParticleGenerator* gp;
@@ -6058,17 +6466,17 @@ ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw)
     sceVu0FVECTOR pos;
     int p1;
 
-    if (sw) {
-        p1 = 0xB2;
-    }
-    else {
-        p1 = 0xA4;
-    }
+
+
+
+    if (sw) p1 = 0xB2;
+    else p1 = 0xA4;
 
     switch (atr & 0xFC) {
     case 0x4:
         break;
     case 0x8:
+
 
         p1 += 1;
         break;
@@ -6094,28 +6502,27 @@ ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw)
         break;
     }
 
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[p1], 0, 0, 0, 0);
+
 
     if (gp) {
         ZeroVector(pos);
-        if (sw) {
-            pos[2] = tp->base->height;
-        }
+        if (sw) pos[2] = tp->base->height;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(tp));
         startParticleGenerator(gp);
     }
 
+
     ZeroVector(pos);
     pos[2] = tp->base->height;
     effSkillExecRing(tp, pos, atr, sw);
 
-    if (sw) {
-        p1 = -13;
-    }
-    else {
-        p1 = -12;
-    }
+
+    if (sw) p1 = -13;
+    else p1 = -12;
 
     eff = effc->NewEffect(p1, 0);
 
@@ -6128,24 +6535,29 @@ ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw)
         SetTarget(eff, tp);
     }
 
+
     effSkillExecForceRing2(tp, atr, sw);
 
+
     effSkillExecForceRing(tp, atr, sw);
+
 
     sceVu0CopyVector(pos, tp->pos);
     if (tp->base->type & 0x0700000F) {
         ccSeOn3D(0x68, pos);
-    }
-    else if (tp->base->type & 0xE0) {
+    } else if (tp->base->type & 0xE0) {
         ccSeOn3D(0x9F, pos);
     }
 
     return eff;
 }
 
+#line 9291
 ccEffect* effSkillTornadeRings(ccChar* tp, int atr, int level)
 {
     sceVu0FVECTOR tt;
+
+
 
     if (ccCheckTarget(tp)) {
         sceVu0CopyVector(tt, tp->pos);
@@ -6163,6 +6575,7 @@ struct TornadeClut {
     int tx;
 };
 
+#line 9306
 ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
 {
     ccEffect* eff;
@@ -6170,6 +6583,13 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
     sceVu0FVECTOR p;
     int i;
     TornadeClut c;
+
+
+
+
+
+
+
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -6212,15 +6632,28 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
         break;
     }
 
+
+
+
+
+
+
+
+
     eff = effc->NewEffect(0x59, 0);
 
     if (eff) {
         eff->lifeTime = 60;
         eff->param = level - 1;
 
+
         eff->temp[0].i = 1;
         sceVu0CopyVector(eff->posT, tpos);
         sceVu0CopyVector(eff->pos, tpos);
+
+
+
+
 
         if (c.c1) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
@@ -6229,6 +6662,12 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
     }
 
     for (i = 0; i < 2; i++) {
+
+
+
+
+
+
         eff = effc->NewEffect(0x5A, 0);
 
         if (eff) {
@@ -6236,9 +6675,14 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
             eff->param = level - 1;
             eff->flags = i;
 
+
             eff->temp[0].i = 1;
             sceVu0CopyVector(eff->posT, tpos);
             sceVu0CopyVector(eff->pos, tpos);
+
+
+
+
 
             if (c.c2) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
@@ -6248,6 +6692,12 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
     }
 
     for (i = 0; i < 4; i++) {
+
+
+
+
+
+
         eff = effc->NewEffect(0x5B, 0);
 
         if (eff) {
@@ -6255,9 +6705,14 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
             eff->param = level - 1;
             eff->flags = i;
 
+
             eff->temp[0].i = 1;
             sceVu0CopyVector(eff->posT, tpos);
             sceVu0CopyVector(eff->pos, tpos);
+
+
+
+
 
             if (c.c3) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
@@ -6266,7 +6721,12 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
         }
     }
 
+
+
     if (level >= 2) {
+
+
+
         gp = new ccParticleGenerator(
             &particleGeneratorTbl[level + 191],
             &skillTornadeSmokePFF1[level - 1],
@@ -6276,14 +6736,21 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
         );
         sceVu0CopyVector(p, tpos);
 
+
+
         sceVu0CopyVector(gp->pos, p);
         gp->pTexMod = c.tx;
         startParticleGenerator(gp);
 
+
+
         if (atr & 0x40) {
+
             effSkillTornadeThunderPos(tpos, level);
-        }
-        else {
+
+
+
+        } else {
             p[0] = DEG2RAD(skillTornadeSmokePFF2[level - 1].rotate * 2);
             p[1] = 0.25f * particleGeneratorTbl[level + 191].pIV;
             p[2] = 0.75f * skillTornadeSmokePFF1[level - 1].force[2];
@@ -6293,9 +6760,13 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
         }
     }
 
+
+
+
     return eff;
 }
 
+#line 9512
 ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level)
 {
     ccEffect* eff;
@@ -6304,13 +6775,21 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
     sceVu0FVECTOR p;
     TornadeClut c;
 
+
+
     ccTransPosFW2LW(pos, tpos);
+
+
+
+
+
 
     switch (atr & 0xFC) {
     case 0x4:
         c.c1 = 0xB5;
         c.c2 = 0xDF;
         c.c3 = 0xD8;
+
 
         break;
 
@@ -6319,6 +6798,7 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
         c.c2 = 0;
         c.c3 = 0;
 
+
         break;
 
     case 0x10:
@@ -6326,12 +6806,14 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
         c.c2 = 0xDA;
         c.c3 = 0xD3;
 
+
         break;
 
     case 0x20:
         c.c1 = 0xB2;
         c.c2 = 0xDC;
         c.c3 = 0xD5;
+
 
         break;
 
@@ -6342,15 +6824,29 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
         break;
     }
 
+
+
+
+
+
+
+
+
+
     eff = effc->NewEffect(0x59, 0);
 
     if (eff) {
         eff->lifeTime = 60;
         eff->param = level - 1;
 
+
         eff->temp[0].i = 1;
         sceVu0CopyVector(eff->pos, pos);
         sceVu0CopyVector(eff->posT, pos);
+
+
+
+
 
         sceVu0CopyVector(eff->offset, offset);
         if (c.c1) {
@@ -6360,6 +6856,12 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
     }
 
     for (i = 0; i < 2; i++) {
+
+
+
+
+
+
         eff = effc->NewEffect(0x5A, 0);
 
         if (eff) {
@@ -6367,9 +6869,13 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
             eff->param = level - 1;
             eff->flags = i;
 
+
             eff->temp[0].i = 1;
             sceVu0CopyVector(eff->pos, pos);
             sceVu0CopyVector(eff->posT, pos);
+
+
+
 
             sceVu0CopyVector(eff->offset, offset);
 
@@ -6381,6 +6887,12 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
     }
 
     for (i = 0; i < 4; i++) {
+
+
+
+
+
+
         eff = effc->NewEffect(0x5B, 0);
 
         if (eff) {
@@ -6388,9 +6900,13 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
             eff->param = level - 1;
             eff->flags = i;
 
+
             eff->temp[0].i = 1;
             sceVu0CopyVector(eff->pos, pos);
             sceVu0CopyVector(eff->posT, pos);
+
+
+
 
             sceVu0CopyVector(eff->offset, offset);
 
@@ -6401,11 +6917,36 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
         }
     }
 
+
+
+
     if (level >= 2) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (atr & 0x40) {
+
             effSkillTornadeThunderPos(pos, offset, level);
-        }
-        else {
+
+
+
+        } else {
             p[0] = DEG2RAD(skillTornadeSmokePFF2[level - 1].rotate * 2);
             p[1] = 0.25f * particleGeneratorTbl[level + 191].pIV;
             p[2] = 0.75f * skillTornadeSmokePFF1[level - 1].force[2];
@@ -6415,9 +6956,13 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
         }
     }
 
+
+
+
     return eff;
 }
 
+#line 9750
 void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int)
 {
     ccParticleGenerator* gp;
@@ -6446,7 +6991,12 @@ void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int)
         break;
     }
 
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[196], 0, 0, 0, 0);
+
+
+
 
     ccTransPosW2P(tposP, tpos);
     sceVu0AddVector(p, tposP, offset);
@@ -6457,6 +7007,7 @@ void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int)
     startParticleGenerator(gp);
 }
 
+#line 9841
 ccEffect* effDarkSmoke(float* p, float* r, float v, int n)
 {
     ccParticleGenerator* gp;
@@ -6493,28 +7044,31 @@ ccEffect* effDarkSmoke(float* p, float* r, float v, int n)
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
 
+
+
             gp = new ccParticleGenerator(&particleGeneratorTbl[189], 0, 0, 0, 0);
 
             gp->pTexMod = 0x1F;
             gp->SyncPos(eff->pos);
             startParticleGenerator(gp);
+
         }
+
     }
 
     return eff;
 }
 
+#line 9895
 ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
 {
-    ccEffect* eff;
-    sceVu0FVECTOR a;
+    ccEffect* eff; sceVu0FVECTOR a;
     sceVu0FMATRIX m;
-    int rn;
-    int i;
-    int tex;
+    int rn; int i; int tex;
     int pat = 0, clt = 0;
     float x;
     float sc;
+
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -6555,6 +7109,29 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -6583,9 +7160,9 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
-            if (clt) {
-                SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(clt));
-            }
+            if (clt) SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(clt));
+
+
 
             switch (atr & 0xFC) {
             case 0x4:
@@ -6594,22 +7171,24 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
                 break;
             }
         }
+
+
     }
 
     return eff;
 }
+#line 9976
 
+#line 10016
 ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
 {
-    ccEffect* eff;
-    sceVu0FVECTOR a;
+    ccEffect* eff; sceVu0FVECTOR a;
     sceVu0FMATRIX m;
-    int rn;
-    int i;
-    int tex;
+    int rn; int i; int tex;
     int pat = 0, clt = 0;
     float x;
     float sc;
+
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -6652,9 +7231,12 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
 
         tex = 0xA3;
 
+
         sc = 1.0f;
         break;
     }
+
+
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -6684,9 +7266,9 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
-            if (clt) {
-                SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(clt));
-            }
+            if (clt) SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(clt));
+
+
 
             switch (atr & 0xFC) {
             case 0x4:
@@ -6695,51 +7277,83 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
                 break;
             }
         }
+
+
     }
 
     return eff;
 }
 
+#line 10133
 void effSkillTornadeObjectPos(float* tpos, float* v, int atr, int level)
 {
     ccEffect* eff;
 
+
+
     eff = effc->NewEffect(-16, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 30;
+
 
         eff->level = level;
 
+
         eff->param = atr;
+
+
 
         sceVu0CopyVector(eff->speed, v);
 
+
+
         sceVu0CopyVector(eff->posT, tpos);
     }
+
+
+
+
 }
 
+#line 10179
 void effSkillTornadeObjectPos(float* tpos, float* offset, float* v, int atr, int level)
 {
     ccEffect* eff;
 
+
     eff = effc->NewEffect(-16, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 30;
+
 
         eff->level = level;
 
+
         eff->param = atr;
+
+
 
         sceVu0CopyVector(eff->speed, v);
 
+
+
         sceVu0CopyVector(eff->posT, tpos);
+
+
+
+
 
         sceVu0CopyVector(eff->offset, offset);
     }
 }
 
+#line 10379
 void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
 {
     ccEffect* eff;
@@ -6750,11 +7364,12 @@ void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
     int en;
     int tn;
 
+
+
     rn = rand() >> 3;
     p1 = rn & 3;
 
-    tn = atr & 0xFC;
-    switch (tn) {
+    tn = atr & 0xFC; switch (tn) {
     case 0x4:
         en = p1 + 0x5C;
 
@@ -6783,27 +7398,42 @@ void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
     eff = effc->NewEffect(en, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 35;
+
+
 
         sceVu0CopyVector(eff->speed, v);
 
+
+
         sceVu0CopyVector(eff->posT, tpos);
+
+
+
+
 
         eff->velocity = 0.1f * (v[3] * ((rn & 0xFF0) % 7 + 1));
 
+
         eff->rotSpeed[2] = rn & 0xF000;
 
+
         sceVu0ScaleVector(eff->scale, oneVector, s);
+
 
         if (atr & 0x30) {
             tex = TexOf(eff);
             eff->texAnmPat = p1;
             tex->rotate = DEG2RAD((rand() >> 3) & 0xF100);
-        }
-        else {
+
+        } else {
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[1] = (rn >> 8) & 0xF000;
         }
+
+
 
         switch (atr & 0xFC) {
         case 0x4:
@@ -6812,96 +7442,159 @@ void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
             break;
         }
 
+
+
         SetOffset(eff, offset);
     }
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 10496
 void effSkillTornadeThunderPos(float* tpos, int level)
 {
     ccEffect* eff;
 
+
+
     eff = effc->NewEffect(-17, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 30;
+
 
         eff->level = level;
 
+
+
         sceVu0CopyVector(eff->posT, tpos);
+
+
+
+
 
         eff->param = (level - 1) * 4 + rand() % 4;
 
+
+
         ccSeOn3D(0x44, tpos);
     }
+
+
+
+
+
+
+
+
 }
 
+#line 10549
 void effSkillTornadeThunderPos(float* tpos, float* offset, int level)
 {
     ccEffect* eff;
 
+
+
     eff = effc->NewEffect(-17, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 30;
+
 
         eff->level = level;
 
+
+
         sceVu0CopyVector(eff->posT, tpos);
+
+
+
+
 
         eff->param = (level - 1) * 4 + rand() % 4;
 
+
         sceVu0CopyVector(eff->offset, offset);
+
+
 
         ccSeOn3D(0x44, tpos);
     }
+
+
+
+
+
+
+
+
 }
 
+#line 10594
 ccEffect* effSkillChargeObject(ccChar* tp, int atr, int lvl)
 {
     ccEffect* eff;
     sceVu0FVECTOR p;
 
+
     eff = effc->NewEffect(-18, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 200;
 
+
         SetTarget(eff, tp);
-        // Aim at the target's middle
+        // Mutation: aim at the target's middle
         sceVu0CopyVector(p, tp->pos);
         p[2] += 0.5f * tp->base->height;
         sceVu0CopyVector(eff->posT, p);
 
+
         eff->param = atr;
+
 
         eff->level = lvl;
 
+
+
         eff->temp[0].f = 0.0f;
+
 
         eff->temp[1].f = 0.0f;
     }
+
 
     return eff;
 }
 
 static float effIV = -4.0f;
 
+#line 10630
 void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wait)
 {
-    ccEffect* eff;
-    float sc;
-    float rr;
-    float rz;
-    float d1;
-    float d2;
+    ccEffect* eff; float sc; float rr;
+    float rz; float d1; float d2;
     float v = -40.0f;
     sceVu0FVECTOR sp;
     sceVu0FVECTOR deg;
     sceVu0FVECTOR ap;
-    int rn;
-    int p1;
-    int en;
-    ccEff* tex;
+    int rn; int p1;
+    int en; ccEff* tex;
     rn = rand() >> 3;
     p1 = rn & 3;
 
@@ -6936,6 +7629,12 @@ void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wai
     eff = effc->NewEffect(en, 0);
 
     if (eff) {
+
+
+
+
+
+
         rr = (r + (rn & 0xFF0) % 20) - 10.0f;
         d1 = DEG2RAD(rn % 0x6000 - 0x2400);
         rz = rr * cosf(d1);
@@ -6946,12 +7645,19 @@ void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wai
         sp[2] = rr * sinf(d1);
         sceVu0AddVector(sp, sp, cp);
 
+
+
         sp[2] += 50.0f;
 
+
+
         if (atr & 0x20) {
+
+
             tex = TexOf(eff);
             tex->rotate = DEG2RAD((rand() >> 3) & 0xF800);
         }
+
 
         if (atr & 0x80) {
             ZeroVector(deg);
@@ -6961,6 +7667,8 @@ void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wai
             sceVu0CopyVector(eff->rot, deg);
         }
 
+
+
         switch (atr & 0xFC) {
         case 0x8:
         case 0x20:
@@ -6969,28 +7677,52 @@ void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wai
             break;
         }
 
+
+
         sceVu0CopyVector(eff->pos, sp);
         sceVu0CopyVector(eff->posT, cp);
 
+
         eff->lifeTime = 60;
+
 
         eff->velocity = v;
         eff->speed[2] = effIV;
 
+
         SetTarget(eff, tp);
+
 
         sceVu0ScaleVector(eff->scale, oneVector, sc);
 
+
+
+
+
+
+
+
+
+
+
+
         eff->temp[0].i = (spointer)sw;
+
 
         eff->temp[1].i = wait;
 
+
         eff->temp[2].f = rr;
+
 
         eff->param = atr;
     }
+
+
+
 }
 
+#line 10821
 ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
@@ -7017,24 +7749,34 @@ ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n)
         sceVu0RotMatrix(m, m, r);
         sceVu0ApplyMatrix(a, m, a);
 
+
         eff = effc->NewEffect((rn & 0xF) % 3 + 0x7A, 0);
 
         if (eff) {
+
             eff->lifeTime = 60;
+
 
             sceVu0CopyVector(eff->pos, p);
 
+
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->scale, oneVector, s * x);
+
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v * x;
 
+
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
 
+
+
             static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
+
+
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
 
@@ -7042,11 +7784,13 @@ ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n)
             gp->pTexMod = 0x6E;
             startParticleGenerator(gp);
         }
+
     }
 
     return eff;
 }
 
+#line 10891
 ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
@@ -7073,22 +7817,30 @@ ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n)
         sceVu0RotMatrix(m, m, r);
         sceVu0ApplyMatrix(a, m, a);
 
+
         eff = effc->NewEffect(0x7E, 0);
 
         if (eff) {
+
             eff->lifeTime = 60;
+
 
             sceVu0CopyVector(eff->pos, p);
 
+
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->scale, oneVector, s * x);
+
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v * x;
 
+
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
+
+
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
 
@@ -7101,6 +7853,7 @@ ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n)
     return eff;
 }
 
+#line 10956
 ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
@@ -7128,19 +7881,25 @@ ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
         sceVu0RotMatrix(m, m, r);
         sceVu0ApplyMatrix(a, m, a);
 
+
         eff = effc->NewEffect(0x7F, 0);
 
         if (eff) {
+
             eff->lifeTime = 60;
 
+
             sceVu0CopyVector(eff->pos, p);
+
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->scale, oneVector, s * x);
 
+
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v * x;
+
 
             tex = TexOf(eff);
             tex->rotate = DEG2RAD((rand() >> 3) & 0xF100);
@@ -7150,6 +7909,8 @@ ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
 
 
             tex->prim = (tex->GetPrim() & ~(ulong)0x20) | 0x20;
+
+
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
 
@@ -7162,6 +7923,7 @@ ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
     return eff;
 }
 
+#line 11028
 ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n)
 {
     ccEffect* eff;
@@ -7170,6 +7932,7 @@ ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n)
     int rn;
     int i;
     float x;
+
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -7187,28 +7950,44 @@ ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n)
         sceVu0RotMatrix(m, m, r);
         sceVu0ApplyMatrix(a, m, a);
 
+
         eff = effc->NewEffect(0x80, 0);
 
         if (eff) {
+
             eff->lifeTime = 60;
+
 
             sceVu0CopyVector(eff->pos, p);
 
+
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->scale, oneVector, s * x);
+
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v * x;
 
+
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
+
+
+
+
+
+
+
+
+
         }
     }
 
     return eff;
 }
 
+#line 11094
 ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
@@ -7235,22 +8014,30 @@ ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n)
         sceVu0RotMatrix(m, m, r);
         sceVu0ApplyMatrix(a, m, a);
 
+
         eff = effc->NewEffect(0x81, 0);
 
         if (eff) {
+
             eff->lifeTime = 60;
+
 
             sceVu0CopyVector(eff->pos, p);
 
+
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->scale, oneVector, s * x);
+
 
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v * x;
 
+
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
+
+
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
 
@@ -7263,24 +8050,34 @@ ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n)
     return eff;
 }
 
+#line 11159
 ccEffect* effAbilityUp(ccChar* tp, int ab)
 {
     ccParticleGenerator* gp;
     ccEffect* eff;
     sceVu0FVECTOR p;
 
+
+
     eff = effc->NewEffect(-20, 0);
 
     if (eff) {
+
+
         SetTarget(eff, tp);
 
+
         eff->param = ab;
+
+
 
         gp = new ccParticleGenerator(&particleGeneratorTbl[212], 0, 0, 0, 0);
 
         gp->SyncPos(PosOf(tp));
         gp->pTexMod = tableAbilityUpS1[checkEffAbilityColor(ab)];
         startParticleGenerator(gp);
+
+
 
         gp = new ccParticleGenerator(&particleGeneratorTbl[213], 0, 0, 0, 0);
 
@@ -7292,12 +8089,21 @@ ccEffect* effAbilityUp(ccChar* tp, int ab)
         startParticleGenerator(gp);
     }
 
+
+
     eff = effc->NewEffect(-21, 0);
 
     if (eff) {
+
+
+
         eff->lifeTime = -1;
 
+
+
+
         SetTarget(eff, tp);
+
 
         eff->param = ab;
     }
@@ -7305,10 +8111,16 @@ ccEffect* effAbilityUp(ccChar* tp, int ab)
     return eff;
 }
 
+#line 11222
 ccEffect* effAbilityDown(ccChar* tp, int ab)
 {
     ccParticleGenerator* gp;
     ccEffect* eff;
+
+
+
+
+
 
     gp = new ccParticleGenerator(&particleGeneratorTbl[217], 0, 0, 0, 0);
 
@@ -7316,11 +8128,14 @@ ccEffect* effAbilityDown(ccChar* tp, int ab)
     gp->pTexMod = tableAbilityDownS1[checkEffAbilityColor(ab)];
     startParticleGenerator(gp);
 
+
+
     gp = new ccParticleGenerator(&particleGeneratorTbl[218], 0, 0, 0, 0);
 
     gp->SyncPos(PosOf(tp));
     gp->pTexMod = tableAbilityDownS2[checkEffAbilityColor(ab)];
     startParticleGenerator(gp);
+
 
     // Retail: third generator reuses tableAbilityDownS2
     gp = new ccParticleGenerator(&particleGeneratorTbl[219], 0, 0, 0, 0);
@@ -7329,12 +8144,21 @@ ccEffect* effAbilityDown(ccChar* tp, int ab)
     gp->pTexMod = tableAbilityDownS2[checkEffAbilityColor(ab)];
     startParticleGenerator(gp);
 
+
+
     eff = effc->NewEffect(-22, 0);
 
     if (eff) {
+
+
+
         eff->lifeTime = -1;
 
+
+
+
         SetTarget(eff, tp);
+
 
         eff->param = ab;
     }
@@ -7342,6 +8166,7 @@ ccEffect* effAbilityDown(ccChar* tp, int ab)
     return eff;
 }
 
+#line 11280
 int checkEffAbilityColor(int ab)
 {
 
@@ -7388,30 +8213,46 @@ int checkEffAbilityColor(int ab)
         break;
     }
 
+
+
+
+
+
     return col;
 }
 
+#line 11332
 ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
 {
     ccEffect* eff;
     sceVu0FVECTOR tp;
     int en;
 
+
+
     eff = effc->NewEffect(-24, 0);
 
     if (eff) {
+
+
         eff->param = type;
+
 
         eff->lifeTime = (float)time;
 
+
         eff->flags = num;
+
 
         SetTarget(eff, ap);
 
+
         eff->temp[0].i = (spointer)bp;
+
 
         eff->temp[1].f = (float)num / (float)time;
     }
+
 
     switch (type) {
     case 0:
@@ -7426,6 +8267,7 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
     eff = effc->NewEffect(en, 0);
 
     if (eff) {
+
         sceVu0CopyVector(tp, bp->pos);
 
         tp[2] += 0.5f * bp->base->height;
@@ -7435,29 +8277,29 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
         eff->velocity = 10.0f;
         eff->temp[0].f = 0.0f;
 
+
         static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
+
 
         eff->layer = effSBL;
     }
 
+
     return eff;
 }
 
+#line 11402
 ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
 {
     ccParticleGenerator* gp;
-    ccEffect* eff;
-    sceVu0FVECTOR av;
+    ccEffect* eff; sceVu0FVECTOR av;
     sceVu0FVECTOR bv;
     sceVu0FVECTOR p;
     sceVu0FVECTOR q;
     sceVu0FMATRIX mat;
-    int en;
-    int tn;
-    int rn;
-    int i;
-    float f;
-    float sc;
+    int en; int tn;
+    int rn; int i;
+    float f; float sc;
     switch (type) {
     case 0:
         en = 0x84;
@@ -7473,10 +8315,15 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
     }
 
     for (i = 0; i < num; i++) {
+
+
         eff = effc->NewEffect(en, 0);
 
         if (eff) {
+
+
             eff->lifeTime = 240;
+
 
             SetTarget(eff, ap);
 
@@ -7486,10 +8333,13 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
             bp->GetPos(bv);
             bv[2] += 0.5f * bp->base->height;
 
+
             sceVu0CopyVector(eff->pos, bv);
+
 
             sceVu0SubVector(p, bv, av);
             normal2Angle(q, p);
+
 
             rn = rand() >> 3;
 
@@ -7502,6 +8352,7 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
             sceVu0RotMatrixY(mat, mat, f);
             sceVu0ApplyMatrix(p, mat, p);
             p[3] = 1.0f;
+
 
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixX(mat, mat, DEG2RAD(-0x2000));
@@ -7519,7 +8370,10 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
             SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(tn));
             static_cast<ccEff*>(eff->effPtr)->scaleX = static_cast<ccEff*>(eff->effPtr)->scaleY = sc;
 
+
             eff->texAnmPat = eff->sn % static_cast<ccEff*>(eff->effPtr)->patNum;
+
+
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[type + 227], 0, 0, 0, 0);
 
@@ -7534,43 +8388,41 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
     return eff;
 }
 
+#line 11504
 void effSkillBreakSE(float* pos, int attr)
 {
     int id = -1;
 
     switch (attr & 0xFC) {
     case 0x4:
-        id = 0x41;
-        break;
+        id = 0x41; break;
     case 0x8:
-        id = 0x42;
-        break;
+        id = 0x42; break;
     case 0x20:
-        id = 0x43;
-        break;
+        id = 0x43; break;
     case 0x40:
-        id = 0x44;
-        break;
+        id = 0x44; break;
     case 0x80:
-        id = 0x45;
-        break;
+        id = 0x45; break;
     case 0x10:
-        id = 0x23;
-        break;
+        id = 0x23; break;
     }
 
-    if (id >= 0) {
+    if (id >= 0)
         ccSeOn3D(id, pos);
-    }
 }
 
+#line 11532
 ccEffect* effSBLockon(float* p)
 {
     ccEffect* eff;
 
+
     eff = effc->NewEffect(-26, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 80;
         sceVu0CopyVector(eff->pos, p);
     }
@@ -7578,17 +8430,23 @@ ccEffect* effSBLockon(float* p)
     return eff;
 }
 
+#line 11552
 ccEffect* effSBLockonMark(float* p)
 {
     ccEffect* eff;
 
+
     eff = effc->NewEffect(166, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 90;
         sceVu0CopyVector(eff->pos, p);
 
+
         static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
+
 
         eff->layer = effSBL;
     }
@@ -7596,17 +8454,23 @@ ccEffect* effSBLockonMark(float* p)
     return eff;
 }
 
+#line 11578
 ccEffect* effSBStackNum(float* p)
 {
     ccEffect* eff;
 
+
     eff = effc->NewEffect(167, 0);
 
     if (eff) {
+
+
         eff->lifeTime = 60;
         sceVu0CopyVector(eff->pos, p);
 
+
         static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
+
 
         eff->layer = effSBL;
     }
@@ -7614,6 +8478,7 @@ ccEffect* effSBStackNum(float* p)
     return eff;
 }
 
+#line 11604
 ccEffect* effTCDrillMissile(float* p, float* c, int size)
 {
     ccEffect* eff;
@@ -7621,23 +8486,24 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
     sceVu0FVECTOR r;
     sceVu0FVECTOR pos;
     short ds;
-    short dd;
-    int i;
-    int tcdMax = 5;
-    float zd;
-    float rd;
+    short dd; int i;
+    int tcdMax = 5; float zd; float rd;
     float tcdRadius[3] = { 300.0f, 400.0f, 500.0f };
+
 
     sceVu0SubVector(r, c, p);
     r[2] = atan2f(r[1], r[0]);
     dd = RAD2DEG(r[2]);
 
+
     size %= 3;
 
     for (i = 0; i < tcdMax; i++) {
+
         eff = effc->NewEffect(168, 0);
 
         if (eff) {
+
             ZeroVector(r);
             ds = (i << 16) / tcdMax;
             r[2] = DEG2RAD(dd + ds + 0x4000);
@@ -7660,10 +8526,14 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
             sceVu0CopyVector(eff->rot, r);
             eff->scale[3] = tcdRadius[size];
 
+
+
             eff->temp[3].i = (eff->sn % 5) * 5 + 1;
             eff->param = RAD2DEG(rd);
 
+
             eff->zyxFlag = 0;
+
 
             ap = new ccAnm;
             ap->SetAnm(effTCDrillNut, 0);
@@ -7678,6 +8548,10 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
             eff->temp[2].i = i;
             eff->lifeTime = 600;
         }
+
+
+
+
     }
     return eff;
 }
@@ -7755,16 +8629,13 @@ void ccEffect::MainStr()
 
     if (endFlag == 1) {
         status = 0;
-        if (anm) {
-            delete anm;
+        if (anm) { delete anm;
         }
 
-        if (tex) {
-            delete tex;
+        if (tex) { delete tex;
         }
 
-        if (clump) {
-            delete clump;
+        if (clump) { delete clump;
         }
 
         effPtr = 0;
@@ -7773,12 +8644,10 @@ void ccEffect::MainStr()
 
     s = (S*)ccSpadAlloc(sizeof(S));
     s->tt = 1.0f;
-    if (posPtr) {
-        sceVu0CopyVector(pos, *posPtr);
+    if (posPtr) { sceVu0CopyVector(pos, *posPtr);
     }
 
-    if (rotPtr) {
-        sceVu0CopyVector(rot, *rotPtr);
+    if (rotPtr) { sceVu0CopyVector(rot, *rotPtr);
     }
 
     if (linkPtr) {
@@ -7788,10 +8657,8 @@ void ccEffect::MainStr()
 
     switch (id) {
     case 1: {
-        float SXZ_S = 0.5f;
-        float SXZ_E = 2.5f;
-        float SY_S = 0.4f;
-        float SY_E = 2.0f;
+        float SXZ_S = 0.5f; float SXZ_E = 2.5f;
+        float SY_S = 0.4f; float SY_E = 2.0f;
         int fadeOutTime = 8;
 
         scale[0] = SXZ_S + cnt * ((SXZ_E - SXZ_S) / lifeTime);
@@ -7810,8 +8677,7 @@ void ccEffect::MainStr()
         if (cnt < zoomTime) {
             sc = zoomStart + ((1.0f - zoomStart) * cnt) / zoomTime;
             sceVu0ScaleVector(scale, oneVector, sc);
-        }
-        else if (cnt == zoomTime) {
+        } else if (cnt == zoomTime) {
             sceVu0CopyVector(scale, oneVector);
         }
 
@@ -7823,8 +8689,7 @@ void ccEffect::MainStr()
 
     if (!pauseSW && anm) {
         anm->SetMatrix_PosRotZYXScale(pos, rot, scale);
-        if (anm->AnimateForward()) {
-            endFlag = 1;
+        if (anm->AnimateForward()) { endFlag = 1;
         }
     }
 
@@ -7844,18 +8709,15 @@ void ccEffect::MainStr()
 
             switch (effectStrTbl[id].type) {
             case 3:
-                if (++texAnmPat >= tex->patNum) {
-                    endFlag = 1;
+                if (++texAnmPat >= tex->patNum) { endFlag = 1;
                 }
                 break;
             case 4:
-                if (++texAnmPat >= tex->patNum) {
-                    texAnmPat = 0;
+                if (++texAnmPat >= tex->patNum) { texAnmPat = 0;
                 }
                 break;
             case 5:
-                if (++texAnmPat >= tex->patNum) {
-                    texAnmPat = tex->patNum - 1;
+                if (++texAnmPat >= tex->patNum) { texAnmPat = tex->patNum - 1;
                 }
                 break;
             }
@@ -7863,9 +8725,7 @@ void ccEffect::MainStr()
 
         if (clump && dispSW) {
             sceVu0CopyVector(s->tPos, pos);
-            if (zyxFlag) {
-                clump->SetMatrix_PosRotZYXScale(s->tPos, rot, scale);
-            }
+            if (zyxFlag) { clump->SetMatrix_PosRotZYXScale(s->tPos, rot, scale); }
             else {
                 clump->SetMatrix_PosRotXYZScale(s->tPos, rot, scale);
             }
@@ -7878,18 +8738,15 @@ void ccEffect::MainStr()
     if (!pauseSW && tex) {
         switch (effectStrTbl[id].type) {
         case 3:
-            if (++texAnmPat >= tex->patNum) {
-                endFlag = 1;
+            if (++texAnmPat >= tex->patNum) { endFlag = 1;
             }
             break;
         case 4:
-            if (++texAnmPat >= tex->patNum) {
-                texAnmPat = 0;
+            if (++texAnmPat >= tex->patNum) { texAnmPat = 0;
             }
             break;
         case 5:
-            if (++texAnmPat >= tex->patNum) {
-                texAnmPat = tex->patNum - 1;
+            if (++texAnmPat >= tex->patNum) { texAnmPat = tex->patNum - 1;
             }
             break;
         }
@@ -7946,8 +8803,7 @@ void ccEffect::MainStr()
             speed[2] = (20.0f - offset[2]) / (lifeTime - fadeInTime - fadeOutTime);
         }
 
-        if (cnt < lifeTime - fadeOutTime) {
-            offset[2] += speed[2];
+        if (cnt < lifeTime - fadeOutTime) { offset[2] += speed[2];
         }
 
         rot[2] = DEG2RAD(RAD2DEG(rot[2]) + 0x800);
@@ -7956,8 +8812,7 @@ void ccEffect::MainStr()
     case -2:
         if (cnt == 0 || cnt == 3 || cnt == 6) {
             effTransferRingStr(pos, 20.0f + offset[2], layer);
-        }
-        else if (cnt == 10) {
+        } else if (cnt == 10) {
             ccParticleGenerator* gp;
             sceVu0FVECTOR p;
 
@@ -7980,19 +8835,19 @@ void ccEffect::MainStr()
     ccSys->spadAdrs = (upointer)s;
 }
 
+#line 12024
 int effCheckAttributeGuardEntry(ccChar* tp)
 {
     int i;
 
     for (i = 0; i < 20; i++) {
-        if (effAttributeGuardEntry[i] == tp) {
-            return i;
-        }
+        if (effAttributeGuardEntry[i] == tp) { return i; }
     }
 
     return -1;
 }
 
+#line 12040
 int effAddAttributeGuardEntry(ccChar* tp)
 {
     int i;
@@ -8007,6 +8862,7 @@ int effAddAttributeGuardEntry(ccChar* tp)
     return -1;
 }
 
+#line 12059
 int effDelAttributeGuardEntry(ccChar* tp)
 {
     int i;
@@ -8019,4 +8875,12 @@ int effDelAttributeGuardEntry(ccChar* tp)
     }
 
     return -1;
+}
+
+// FAKEMATCH: locals of dropped code; retail keeps their array types
+static void DroppedArrays()
+{
+    int a0[5];
+
+    SyncDCache(a0, a0);
 }

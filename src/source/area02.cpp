@@ -1,4 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area02.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 835 after 12
+#pragma name_counter 966 after 108
+#pragma name_counter 1244 after 264
+#pragma name_counter 1364 after 365
+#line 2
 #include "eetypes.h"
 #include "source/camera.h"
 #include "source/event.h"
@@ -52,6 +59,7 @@ MOVETEX EA_moveTex02[2] = {
     { 0.0f, 0.0f, 0.0f, 0.01f, "MAT_se1_2wa1" },
 };
 
+#line 77
 EVENTAREA02::EVENTAREA02()
 {
     int i;
@@ -59,19 +67,27 @@ EVENTAREA02::EVENTAREA02()
     int g;
     int b;
 
+
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
     ccDummyPosRotChunk* dmy;
+
 
     ccs = ccStream::GetCCSAdrs("se1_2");
     r = 0x1E;
     g = 0x1E;
     b = 0x1E;
 
+
+
+
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
 
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -107,6 +123,7 @@ EVENTAREA02::EVENTAREA02()
     }
 }
 
+#line 141
 EVENTAREA02::~EVENTAREA02()
 {
     int i;
@@ -126,6 +143,9 @@ void EVENTAREA02::ChangeBlock(int block)
     sceVu0FVECTOR amb;
 
     blk = block;
+
+
+
 
     for (i = 0; i < 50; i++) {
         delete modelArray[i];
@@ -152,6 +172,7 @@ void EVENTAREA02::ChangeBlock(int block)
     revAnm = 0;
 
     if (block == 0) {
+
         cc3d->SetFog(250.0f, 7800.0f, 0.0f, 90.0f, 0x323232);
 
         modelNum = 4;
@@ -178,6 +199,10 @@ void EVENTAREA02::ChangeBlock(int block)
 
         bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2cl2_1"));
         bg[0]->SetFogSw(0);
+
+
+
+
 
         lgtAnm = new ccAnm;
         lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -209,6 +234,9 @@ void EVENTAREA02::ChangeBlock(int block)
             }
         }
 
+
+
+
         bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
         objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
@@ -237,6 +265,9 @@ void EVENTAREA02::ChangeBlock(int block)
 
         bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2bg1_2"));
         bg[0]->SetFogSw(0);
+
+
+
 
         lgtAnm = new ccAnm;
         lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -268,6 +299,9 @@ void EVENTAREA02::ChangeBlock(int block)
             }
         }
 
+
+
+
         bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
         objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
@@ -280,19 +314,27 @@ void EVENTAREA02::ChangeBlock(int block)
         revAnm = new ccAnm;
         revAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_2la1a", 0), 0);
     }
+
+
 }
 
+#line 335
 void EVENTAREA02::DrawLensFlare()
 {
-    int i;
-    sceVu0FVECTOR cpos;
+    int i; sceVu0FVECTOR cpos;
     sceVu0FVECTOR crot;
     sceVu0FVECTOR lpos;
-    ccDummyPosChunk* dmy;
-    sceVu0FMATRIX m;
+    ccDummyPosChunk* dmy; sceVu0FMATRIX m;
     sceVu0FVECTOR viewPos;
     sceVu0FVECTOR targetPos;
     float dist[6] = { 0.2f, 0.3f, 0.5f, 0.55f, 0.75f, 0.8f };
+
+
+
+
+
+
+
 
     dmy = (ccDummyPosChunk*)GetChunk(ccs, "DMY_se1_2lig1point");
 
@@ -302,10 +344,11 @@ void EVENTAREA02::DrawLensFlare()
         cameraGetPos(cpos, camID);
         if (checkCameraType() == 1) {
             cameraGetRot2(crot, 1);
-        }
-        else {
+        } else {
             cameraGetRot(crot, 1);
         }
+
+
 
         cameraGetView(viewPos, camID);
         viewPos[0] = 0.0f;
@@ -330,21 +373,28 @@ void EVENTAREA02::DrawLensFlare()
         sceVu0ScaleVector(cpos, cpos, dist[i]);
         sceVu0AddVector(cpos, cpos, lpos);
 
+
         LensFlare[i]->Draw(cpos, 0);
+
     }
 }
 
+#line 395
 void EVENTAREA02::DrawBG()
 {
     int i;
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
+
+
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
 
+
     switch (blk) {
+
     case 0:
         for (i = 0; i < sizeof(EA_moveTex02) / sizeof(MOVETEX); i++) {
             MoveTexture(&EA_moveTex02[i], ccs);
@@ -359,6 +409,7 @@ void EVENTAREA02::DrawBG()
         bg[2]->SetMatrix_PosRotZYX(pos, rot);
 
         bg[2]->Draw();
+
 
         worldman->SetActiveLayer(3);
         bg[1]->SetMatrix_PosRotZYX(pos, rot);
@@ -376,10 +427,13 @@ void EVENTAREA02::DrawBG()
         bg[0]->Draw();
         break;
     }
+
 }
 
+#line 445
 void EVENTAREA02::DrawObj()
 {
+
     int i;
 
     objTexGrp->LockBlt();
@@ -397,29 +451,29 @@ void EVENTAREA02::DrawObj()
 
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void EVENTAREA02::DrawObj2()
 {
     int i;
 
+
     objTexGrp2->LockBlt();
 
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 3) {
-            if (i == 2) {
-                modelArray[i]->DrawWithOutFog();
-            }
-            else {
-                modelArray[i]->Draw();
-            }
+            if (i == 2) { modelArray[i]->DrawWithOutFog(); }
+            else { modelArray[i]->Draw(); }
         }
     }
 
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
+
 }
 
+#line 487
 void EVENTAREA02::DrawFloor()
 {
     int i;
@@ -437,6 +491,7 @@ void EVENTAREA02::DrawFloor()
     return;
 }
 
+#line 506
 void EVENTAREA02::Draw()
 {
     int i;
@@ -450,7 +505,14 @@ void EVENTAREA02::Draw()
 
     sceVu0FVECTOR rot = { 0.0f, 3.14f, -3.14f, 0.0f };
 
+
+
+
     sceVu0FVECTOR pos = { 0.0f, 5400.0f, 0.0f, 0.0f };
+
+
+
+
 
     if (revAnm) {
         revAnm->AnimateForward();
@@ -461,16 +523,14 @@ void EVENTAREA02::Draw()
     worldman->SetActiveLayer(1);
     DrawFloor();
 
+
     worldman->SetActiveLayer(1);
 
     for (i = 0; i < modelNum; i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
 
     worldman->SetActiveLayer(3);
-    if (blk == 1 && !eventMng->puppetShow) {
-        DrawLensFlare();
-    }
+    if (blk == 1 && !eventMng->puppetShow) { DrawLensFlare(); }
+
 }

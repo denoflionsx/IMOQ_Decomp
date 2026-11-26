@@ -1748,7 +1748,7 @@ char* walkingTalkMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { 0, 0, 0 },
 };
 
-// Tolerance and stock lines for the personal unit
+// Mutation: tolerance and stock lines for the personal unit
 
 char* physicalToleranceMessages[SpcChatRowCount] = {
     0,
@@ -1888,7 +1888,7 @@ char* noMoreDebuffMessages[SpcChatRowCount] = {
     0,
 };
 
-// The Peco Grunty guide's lines, one per breed
+// Mutation: the Peco Grunty guide's lines, one per breed
 
 char* pgSearchMessages[9] = {
     "Mon ami! I smell #a this way!",

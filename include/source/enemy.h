@@ -58,6 +58,7 @@ public:
 }; /* size 0x10 */
 typedef char check_size_ccEnemySkill[sizeof(ccEnemySkill) == 0x10 ? 1 : -1];
 
+#line 248
 class ccEnemy : public ccEntryObj {
 public:
     /* 0x1D0 */ ccEnemyParam eParam;
@@ -173,6 +174,7 @@ public:
     void noteEnemy();
     void clearConditionEnemy();
 }; /* size 0x340 */
+#line 178
 typedef char check_size_ccEnemy[sizeof(ccEnemy) == 0x340 ? 1 : -1];
 
 class ccEnemyWpInfo {

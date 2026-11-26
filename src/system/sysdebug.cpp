@@ -7,11 +7,87 @@
 
 class ccChunkIndex;
 
-// Unused
+// FAKEMATCH
+void ccThLoadStream(void* data)
+{
+}
+
+// FAKEMATCH
+static void DroppedDebugDisp(int* out)
+{
+    fflush(stdout);
+    ccStartThread(ccThLoadStream, 2, 0x800);
+    font->SetColor(7);
+    font->SetType(0);
+    out[0] = ccSys->count;
+}
+
+class ClearZBuffPos {
+public:
+    /* 0x00 */ sceGsXyz xyz;
+    /* 0x08 */ ulong adrs;
+}; /* size 0x10 */
+
+class ClearZBuffGif0 {
+public:
+    /* 0x00 */ sceGsTest rgbaq;
+    /* 0x08 */ ulong rgbaqAdrs;
+    /* 0x10 */ sceGsTest test;
+    /* 0x18 */ ulong testAdrs;
+    /* 0x20 */ sceGsZbuf zbuf;
+    /* 0x28 */ ulong zbufAdrs;
+    /* 0x30 */ ClearZBuffPos pos[2];
+}; /* size 0x50 */
+
+class ClearZBuffVif0 {
+public:
+    /* 0x00 */ sceGifTag gif0Tag;
+    /* 0x10 */ ClearZBuffGif0 gif0;
+}; /* size 0x60 */
+
+class ClearZBuffPacket {
+public:
+    /* 0x00 */ sceDmaTag nextTag;
+    /* 0x10 */ unsigned int vif0Tag[4];
+    /* 0x20 */ ClearZBuffVif0 vif0;
+}; /* size 0x80 */
+
+class ccDmaTagInfo {
+public:
+    /* 0x00 */ sceDmaTag* now;
+    /* 0x04 */ sceDmaTag* next;
+    /* 0x08 */ sceDmaTag* trans;
+    /* 0x0C */ sceDmaTag* pushAdrs[4];
+    /* 0x1C */ int pushNum;
+    /* 0x20 */ int qwc;
+    /* 0x24 */ char* tagName;
+    /* 0x28 */ signed char tte;
+    /* 0x29 */ signed char end;
+    /* 0x2A */ signed char error;
+} __attribute__((aligned(16))); /* size 0x30 */
+
+class ccIndexSearchResult {
+public:
+    /* 0x00 */ ccChunkIndex** tbl;
+    /* 0x04 */ unsigned short num;
+    /* 0x06 */ unsigned short tblSize;
+}; /* size 0x8 */
+
+// FAKEMATCH
+static void DroppedTypes(ClearZBuffPacket* zp, ccDmaTagInfo* ti, ccIndexSearchResult* sr, sceGsStoreImage* si)
+{
+    zp->vif0Tag[0] = 0;
+    ti->pushNum = 0;
+    sr->num = 0;
+    si->finishaddr = 0x61;
+}
+
+// Unused; retail's link dropped them
 unsigned int ccSysMenuItem::activeCol;
 unsigned int ccSysMenuItem::normalCol;
 unsigned int ccSysMenuItem::resetEvent;
 
+#line 586
 void ccPrtChunkName(ccChunkIndex*)
 {
 }
@@ -40,19 +116,27 @@ static inline void DrawItemName(ccSysMenuItem* item)
     font->MakePacketStr(item->name, 0);
 }
 
+#line 939
 int ccSysMenuItem::MenuFunc()
 {
+
+
     DrawItemName(this);
+
 
     return 0;
 }
 
+#line 970
 int ccSysMenuItemOnOff::MenuFunc()
 {
+
+
     SetItemColor(this);
     font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     font->MakePacketStr((char*)(sw ? ":ON" : ":OFF"), 0);
+
 
     if (event & 0x2020) {
         sw = (sw + 1) & 1;
@@ -60,11 +144,15 @@ int ccSysMenuItemOnOff::MenuFunc()
     return 0;
 }
 
+#line 1002
 int ccSysMenuItemPush::MenuFunc()
 {
+
+
     SetItemColor(this);
     font->SetPos(x, y);
     font->MakePacketStr(name, 0);
+
 
     if (event & 0x20) {
         if (func) {
@@ -75,13 +163,17 @@ int ccSysMenuItemPush::MenuFunc()
     return 0;
 }
 
+#line 1038
 int ccSysMenuItemSel::MenuFunc()
 {
+
+
     SetItemColor(this);
     font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     if (swmes) {
         font->MakePacketStr(swmes[sw], 0);
+
 
         if (event & 0x2020) {
             sw = (sw + 1) % swnum;

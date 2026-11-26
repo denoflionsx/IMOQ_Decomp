@@ -1,4 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dog.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 864 after 97
+#pragma name_counter 944 after 159
+#pragma name_counter 1246 after 343
+#line 2
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
@@ -83,6 +89,7 @@ inline ccDummyPosChunk* GetMarker(char* name)
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
 }
 
+#line 122
 ccChar* ccEntryDog(ccEntry* ent)
 {
     ccDog* inu;
@@ -91,25 +98,36 @@ ccChar* ccEntryDog(ccEntry* ent)
     return inu;
 }
 
+#line 132
 ccDog::ccDog(ccEntry* ent)
 {
     ccEntryParam* lep;
     int npcNum;
     ccDummyPosChunk* dmy;
 
+
     inuNum++;
+
+
 
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
+
+
 
     sceVu0CopyVector(pos, lep->pos);
     sceVu0CopyVector(dirc, lep->dirc);
 
     affectFunc = dogAction;
 
+
+
     npcNum = lep->id;
 
+
+
     SetBaseParam(ccGetNpcParam(npcNum));
+
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 65.0f;
@@ -118,10 +136,17 @@ ccDog::ccDog(ccEntry* ent)
     bodyHit.mask2 = 0x40000001;
     bodyHit.HitEnable();
 
+
     anmTbl = inuAnmTbl;
+
+
 
     ccsc = ent->ccsc;
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+
+
+
+
 
     anm = new ccAnm;
 
@@ -135,6 +160,7 @@ ccDog::ccDog(ccEntry* ent)
     bodyHitCnt = 0;
     actCnt = 0;
 
+
     markPos = markPosTbl[lep->param[0]];
     markPosRes = markPos;
     markPosOld = markPos;
@@ -143,10 +169,15 @@ ccDog::ccDog(ccEntry* ent)
     dmy = GetMarker(*markPos);
     sceVu0CopyVector(nextPos, dmy->pos);
     dirc[2] = ccGetDirc(pos, nextPos);
+
+
 }
 
+#line 214
 unsigned char ccDog::main()
 {
+
+
     ccTransPosW2P(posP, pos);
 
     switch (actNum) {
@@ -217,10 +248,20 @@ unsigned char ccDog::main()
         break;
     }
 
+
+
+
+
+
+
+
+
+
+
+
     if (plDist < 300.0f) {
         bodyHit.mask2 = 0x40000001;
-    }
-    else {
+    } else {
         bodyHit.mask2 = 1;
     }
 
@@ -231,8 +272,7 @@ unsigned char ccDog::main()
         sceVu0CopyVector(bodyHit.pos, pos);
         bodyHitFlag = 1;
         bodyHitCnt++;
-    }
-    else {
+    } else {
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
@@ -248,15 +288,14 @@ unsigned char ccDog::main()
 
     return 0;
 }
+#line 308
 
+#line 331
 void ccDog::move()
-{
-    float ds;
-    float deg;
-    unsigned short deg0;
-    unsigned short deg1;
+{ float ds; float deg; unsigned short deg0; unsigned short deg1;
     ds = ccGetDist3D(pos, nextPos);
     deg = ccGetDirc(pos, nextPos);
+
 
     deg0 = RAD2DEG(dirc[2]);
     deg1 = RAD2DEG(deg);
@@ -265,29 +304,28 @@ void ccDog::move()
     dirc[2] = DEG2RAD(deg0);
     if ((unsigned short)(deg1 - deg0 + 0x1000) < 0x2000) {
         if (ds > 80.0f && posCnt < 121) {
+
             if (bodyHitFlag) {
                 if (bodyHitCnt < 40) {
                     deg -= 0.5f;
-                }
-                else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
+                } else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
                     deg += 0.5f;
-                }
-                else if (bodyHitCnt >= 120) {
+                } else if (bodyHitCnt >= 120) {
                     bodyHitCnt = 0;
                 }
             }
             if (actNum == 4) {
                 pos[0] += 1.5f * sinf(deg);
                 pos[1] -= 1.5f * cosf(deg);
-            }
-            else {
+            } else {
                 pos[0] += 12.0f * sinf(deg);
                 pos[1] -= 12.0f * cosf(deg);
             }
-        }
-        else {
+        } else {
             if (ds < 80.0f) {
+
                 if (rand() & 1) {
+
                     if (actNum != 4) {
                         actNum = 5;
                         actChange = 4;
@@ -301,6 +339,7 @@ void ccDog::move()
                         actProcess = 0;
                     }
                 }
+
 
                 markPosOld = markPos;
                 markPos++;
@@ -328,25 +367,21 @@ void ccDog::move()
     pos[2] = ccLandHitCheck(tp, 0x20000002);
     hitAttribute = checkHitResultAttlibute();
 
+
     if (posCnt == 120) {
         ds = pos[0] - oldPos[0];
-        if (ds > 50.0f || ds < -50.0f) {
-            posCnt = 0;
-        }
+        if (ds > 50.0f || ds < -50.0f) { posCnt = 0; }
         ds = pos[1] - oldPos[1];
-        if (ds > 50.0f || ds < -50.0f) {
-            posCnt = 0;
-        }
+        if (ds > 50.0f || ds < -50.0f) { posCnt = 0; }
         ds = pos[2] - oldPos[2];
-        if (ds > 50.0f || ds < -50.0f) {
-            posCnt = 0;
-        }
+        if (ds > 50.0f || ds < -50.0f) { posCnt = 0; }
     }
     if (posCnt == 0) {
         sceVu0CopyVector(oldPos, pos);
     }
     posCnt++;
 }
+#line 405
 
 inline void EntryDog(int id)
 {
@@ -365,6 +400,7 @@ inline void EntryDog(int id)
     g_entCtrl->entryObject(&ep);
 }
 
+#line 468
 void ccSetDog()
 {
 
@@ -381,6 +417,7 @@ void ccSetDog()
     }
 }
 
+#line 487
 static void dogAction(ccChar* p)
 {
     ccDog* inu;
@@ -404,6 +441,7 @@ static void dogAction(ccChar* p)
     }
 }
 
+#line 512
 static void inuCheckNote(ccAnmNote* note)
 {
     switch (note->event) {
@@ -411,16 +449,17 @@ static void inuCheckNote(ccAnmNote* note)
     case 2:
         if (note->param) {
             ccSeSetParamInu(note->param, inuPtr);
+
         }
 
-        if (note->param == 1) {
-            inuPtr->effect();
-        }
+        if (note->param == 1) { inuPtr->effect(); }
 
         break;
+
     }
 }
 
+#line 531
 void ccDog::effect()
 {
     int c;
@@ -429,12 +468,8 @@ void ccDog::effect()
     sceVu0FVECTOR s;
     sceVu0FMATRIX m;
 
-    if (!(transparency > 0.05f)) {
-        return;
-    }
-    if (actNum != 3) {
-        return;
-    }
+    if (!(transparency > 0.05f)) return;
+    if (actNum != 3) return;
 
     c = 1;
     speed = 10.0f;
@@ -450,4 +485,33 @@ void ccDog::effect()
     s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, 3.0f, 10, c, 0x200, 0x20);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

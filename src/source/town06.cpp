@@ -37,12 +37,10 @@ ROOTTOWN06::ROOTTOWN06()
     unsigned int fogcolor;
     townCode = 5;
 
-    if (saveData->crisis) {
+    if (saveData->crisis)
         ccs = ccStream::GetCCSAdrs("town06");
-    }
-    else {
+    else
         ccs = ccStream::GetCCSAdrs("town06");
-    }
 
     fogcolor = 0xF0C080;
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
@@ -136,15 +134,9 @@ void ROOTTOWN06::DrawBG()
     v[1] += 0.02f;
     v2 += 0.001f;
 
-    if (v[0] > 1.0f) {
-        v[0] = 0.0f;
-    }
-    if (v[1] > 1.0f) {
-        v[1] = 0.0f;
-    }
-    if (v2 > 1.0f) {
-        v2 = 0.0f;
-    }
+    if (v[0] > 1.0f) { v[0] = 0.0f; }
+    if (v[1] > 1.0f) { v[1] = 0.0f; }
+    if (v2 > 1.0f) { v2 = 0.0f; }
 
     pos[0] = cx;
     pos[1] = cy;
@@ -229,9 +221,7 @@ void ROOTTOWN06::Draw()
     DrawMap();
 
     for (i = 0; i < sizeof(RT_MODELTABLE06) / sizeof(STATIC_MODEL_INFO); i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
 
     worldman->SetActiveLayer(0);

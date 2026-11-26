@@ -76,7 +76,11 @@ char* bookEnemyWeak1 = "Data Drain: Attacks are effective.";
 char* bookEnemyWeak2 = "Data Drain: Magics are effective.";
 char* bookEnemyEncountMsg0 = " Defeated last in:";
 char* bookServer[5] = {
-    "\203\242", "\203\246", "\203\251", "\203\260", "\203\266",
+    "\203\242",
+    "\203\246",
+    "\203\251",
+    "\203\260",
+    "\203\266",
 };
 char* bookTitle5 = "Ryu Book V";
 char* bookPresentTotal = "Total gift amount";
@@ -172,19 +176,194 @@ ccMsgData BookItemMsg81 = { 0x100, 0, { 0, "Over ", " Grunty Food obtained." } }
 ccMsgData BookItemMsg81_comp = { 0x100, 0, { 0, "You have obtained all Grunty Food", "varieties." } };
 // Unused; retail's link dropped them
 BOOKITEMDATA bookItemList[188] = {
-    { 1, 1 },  { 4, 1 },  { 2, 1 },  { 1, 2 },  { 4, 2 },  { 2, 2 },  { 1, 3 },  { 4, 3 },  { 2, 3 },  { 1, 4 },  { 4, 4 },  { 2, 4 },  { 1, 5 },  { 4, 5 },  { 2, 5 },
-    { 1, 6 },  { 4, 6 },  { 2, 6 },  { 1, 7 },  { 4, 7 },  { 2, 7 },  { 1, 8 },  { 4, 8 },  { 2, 8 },  { 1, 9 },  { 4, 9 },  { 2, 9 },  { 1, 10 }, { 4, 10 }, { 2, 10 },
-    { 1, 11 }, { 4, 11 }, { 2, 11 }, { 1, 12 }, { 4, 12 }, { 2, 12 }, { 4, 13 }, { 2, 13 }, { 4, 14 }, { 4, 15 }, { 4, 16 }, { 4, 17 }, { 4, 18 }, { 1, 13 }, { 4, 19 },
-    { 2, 14 }, { 1, 14 }, { 4, 20 }, { 2, 15 }, { 1, 15 }, { 4, 21 }, { 2, 16 }, { 1, 16 }, { 4, 22 }, { 2, 17 }, { 1, 17 }, { 4, 23 }, { 2, 18 }, { 1, 18 }, { 4, 24 },
-    { 2, 19 }, { 1, 19 }, { 4, 25 }, { 2, 20 }, { 1, 20 }, { 4, 26 }, { 2, 21 }, { 1, 21 }, { 4, 27 }, { 2, 22 }, { 1, 22 }, { 4, 28 }, { 2, 23 }, { 1, 23 }, { 4, 29 },
-    { 2, 24 }, { 1, 24 }, { 4, 30 }, { 2, 25 }, { 4, 31 }, { 1, 25 }, { 4, 32 }, { 4, 33 }, { 4, 34 }, { 4, 35 }, { 4, 36 }, { 4, 37 }, { 4, 38 }, { 4, 39 }, { 4, 40 },
-    { 4, 41 }, { 4, 42 }, { 1, 26 }, { 4, 43 }, { 2, 26 }, { 1, 27 }, { 4, 44 }, { 2, 27 }, { 1, 28 }, { 4, 45 }, { 2, 28 }, { 1, 29 }, { 4, 46 }, { 2, 29 }, { 1, 30 },
-    { 4, 47 }, { 2, 30 }, { 1, 31 }, { 4, 48 }, { 2, 31 }, { 1, 32 }, { 4, 49 }, { 2, 32 }, { 1, 33 }, { 4, 50 }, { 2, 33 }, { 1, 34 }, { 4, 51 }, { 2, 34 }, { 1, 35 },
-    { 4, 52 }, { 2, 35 }, { 1, 36 }, { 4, 53 }, { 2, 36 }, { 1, 37 }, { 4, 54 }, { 4, 55 }, { 4, 56 }, { 4, 57 }, { 4, 58 }, { 4, 59 }, { 4, 60 }, { 4, 61 }, { 4, 62 },
-    { 4, 63 }, { 1, 38 }, { 4, 64 }, { 2, 37 }, { 1, 39 }, { 4, 65 }, { 2, 38 }, { 1, 40 }, { 4, 66 }, { 2, 39 }, { 1, 41 }, { 4, 67 }, { 2, 40 }, { 1, 42 }, { 4, 68 },
-    { 2, 41 }, { 1, 43 }, { 4, 69 }, { 2, 42 }, { 1, 44 }, { 4, 70 }, { 2, 43 }, { 1, 45 }, { 4, 71 }, { 2, 44 }, { 1, 46 }, { 4, 72 }, { 2, 45 }, { 1, 47 }, { 4, 73 },
-    { 2, 46 }, { 1, 48 }, { 4, 74 }, { 2, 47 }, { 1, 49 }, { 4, 75 }, { 2, 48 }, { 1, 50 }, { 4, 76 }, { 2, 49 }, { 4, 77 }, { 4, 78 }, { 4, 79 }, { 4, 80 }, { 4, 81 },
-    { 4, 82 }, { 4, 83 }, { 4, 84 }, { 4, 85 }, { 4, 86 }, { 4, 87 }, { 4, 88 }, { 4, 89 },
+    { 1, 1 },
+    { 4, 1 },
+    { 2, 1 },
+    { 1, 2 },
+    { 4, 2 },
+    { 2, 2 },
+    { 1, 3 },
+    { 4, 3 },
+    { 2, 3 },
+    { 1, 4 },
+    { 4, 4 },
+    { 2, 4 },
+    { 1, 5 },
+    { 4, 5 },
+    { 2, 5 },
+    { 1, 6 },
+    { 4, 6 },
+    { 2, 6 },
+    { 1, 7 },
+    { 4, 7 },
+    { 2, 7 },
+    { 1, 8 },
+    { 4, 8 },
+    { 2, 8 },
+    { 1, 9 },
+    { 4, 9 },
+    { 2, 9 },
+    { 1, 10 },
+    { 4, 10 },
+    { 2, 10 },
+    { 1, 11 },
+    { 4, 11 },
+    { 2, 11 },
+    { 1, 12 },
+    { 4, 12 },
+    { 2, 12 },
+    { 4, 13 },
+    { 2, 13 },
+    { 4, 14 },
+    { 4, 15 },
+    { 4, 16 },
+    { 4, 17 },
+    { 4, 18 },
+    { 1, 13 },
+    { 4, 19 },
+    { 2, 14 },
+    { 1, 14 },
+    { 4, 20 },
+    { 2, 15 },
+    { 1, 15 },
+    { 4, 21 },
+    { 2, 16 },
+    { 1, 16 },
+    { 4, 22 },
+    { 2, 17 },
+    { 1, 17 },
+    { 4, 23 },
+    { 2, 18 },
+    { 1, 18 },
+    { 4, 24 },
+    { 2, 19 },
+    { 1, 19 },
+    { 4, 25 },
+    { 2, 20 },
+    { 1, 20 },
+    { 4, 26 },
+    { 2, 21 },
+    { 1, 21 },
+    { 4, 27 },
+    { 2, 22 },
+    { 1, 22 },
+    { 4, 28 },
+    { 2, 23 },
+    { 1, 23 },
+    { 4, 29 },
+    { 2, 24 },
+    { 1, 24 },
+    { 4, 30 },
+    { 2, 25 },
+    { 4, 31 },
+    { 1, 25 },
+    { 4, 32 },
+    { 4, 33 },
+    { 4, 34 },
+    { 4, 35 },
+    { 4, 36 },
+    { 4, 37 },
+    { 4, 38 },
+    { 4, 39 },
+    { 4, 40 },
+    { 4, 41 },
+    { 4, 42 },
+    { 1, 26 },
+    { 4, 43 },
+    { 2, 26 },
+    { 1, 27 },
+    { 4, 44 },
+    { 2, 27 },
+    { 1, 28 },
+    { 4, 45 },
+    { 2, 28 },
+    { 1, 29 },
+    { 4, 46 },
+    { 2, 29 },
+    { 1, 30 },
+    { 4, 47 },
+    { 2, 30 },
+    { 1, 31 },
+    { 4, 48 },
+    { 2, 31 },
+    { 1, 32 },
+    { 4, 49 },
+    { 2, 32 },
+    { 1, 33 },
+    { 4, 50 },
+    { 2, 33 },
+    { 1, 34 },
+    { 4, 51 },
+    { 2, 34 },
+    { 1, 35 },
+    { 4, 52 },
+    { 2, 35 },
+    { 1, 36 },
+    { 4, 53 },
+    { 2, 36 },
+    { 1, 37 },
+    { 4, 54 },
+    { 4, 55 },
+    { 4, 56 },
+    { 4, 57 },
+    { 4, 58 },
+    { 4, 59 },
+    { 4, 60 },
+    { 4, 61 },
+    { 4, 62 },
+    { 4, 63 },
+    { 1, 38 },
+    { 4, 64 },
+    { 2, 37 },
+    { 1, 39 },
+    { 4, 65 },
+    { 2, 38 },
+    { 1, 40 },
+    { 4, 66 },
+    { 2, 39 },
+    { 1, 41 },
+    { 4, 67 },
+    { 2, 40 },
+    { 1, 42 },
+    { 4, 68 },
+    { 2, 41 },
+    { 1, 43 },
+    { 4, 69 },
+    { 2, 42 },
+    { 1, 44 },
+    { 4, 70 },
+    { 2, 43 },
+    { 1, 45 },
+    { 4, 71 },
+    { 2, 44 },
+    { 1, 46 },
+    { 4, 72 },
+    { 2, 45 },
+    { 1, 47 },
+    { 4, 73 },
+    { 2, 46 },
+    { 1, 48 },
+    { 4, 74 },
+    { 2, 47 },
+    { 1, 49 },
+    { 4, 75 },
+    { 2, 48 },
+    { 1, 50 },
+    { 4, 76 },
+    { 2, 49 },
+    { 4, 77 },
+    { 4, 78 },
+    { 4, 79 },
+    { 4, 80 },
+    { 4, 81 },
+    { 4, 82 },
+    { 4, 83 },
+    { 4, 84 },
+    { 4, 85 },
+    { 4, 86 },
+    { 4, 87 },
+    { 4, 88 },
+    { 4, 89 },
 };
 
 static inline int IsNpcEntered(ccEntryCtrl* ctrl, int id)
@@ -274,8 +453,7 @@ static void SetCharInfo(CHARINFO* charinfo)
             charinfo->tradeNum = 0;
         }
 
-        if (charinfo->tradeNum > 9999) {
-            charinfo->tradeNum = 9999;
+        if (charinfo->tradeNum > 9999) { charinfo->tradeNum = 9999;
         }
 
         charinfo->isOnline = IsSpcOnline(i);
@@ -312,15 +490,13 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo->isFriend = charinfo->tradeNum;
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
-        }
-        else if (charinfo->isFriend == -1) {
+        } else if (charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
             strcpy(charinfo->name, hiddenName);
         }
 
-        if (charinfo->tradeNum > 9999) {
-            charinfo->tradeNum = 9999;
+        if (charinfo->tradeNum > 9999) { charinfo->tradeNum = 9999;
         }
 
         list = saveData->GetNpcTradeList(i);
@@ -349,15 +525,13 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo->isFriend = charinfo->tradeNum;
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
-        }
-        else if (charinfo->isFriend == -1) {
+        } else if (charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
             strcpy(charinfo->name, hiddenName);
         }
 
-        if (charinfo->tradeNum > 9999) {
-            charinfo->tradeNum = 9999;
+        if (charinfo->tradeNum > 9999) { charinfo->tradeNum = 9999;
         }
 
         for (j = 0; j < 16; j++) {
@@ -378,6 +552,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo++;
     }
 
+    // Mutation: six more traders
     for (i = 0; i < 6; i++) {
         int iln;
         int id;
@@ -385,20 +560,15 @@ static void SetCharInfo(CHARINFO* charinfo)
         id = 0;
         if (i == 0) {
             id = 181;
-        }
-        else if (i == 1) {
+        } else if (i == 1) {
             id = 180;
-        }
-        else if (i == 2) {
+        } else if (i == 2) {
             id = 182;
-        }
-        else if (i == 3) {
+        } else if (i == 3) {
             id = 183;
-        }
-        else if (i == 4) {
+        } else if (i == 4) {
             id = 121;
-        }
-        else if (i == 5) {
+        } else if (i == 5) {
             id = 120;
         }
 
@@ -409,15 +579,13 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo->isFriend = charinfo->tradeNum;
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
-        }
-        else if (charinfo->isFriend == -1) {
+        } else if (charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
             strcpy(charinfo->name, hiddenName);
         }
 
-        if (charinfo->tradeNum > 9999) {
-            charinfo->tradeNum = 9999;
+        if (charinfo->tradeNum > 9999) { charinfo->tradeNum = 9999;
         }
 
         list = saveData->GetNpcTradeList(id);
@@ -438,6 +606,7 @@ static void SetCharInfo(CHARINFO* charinfo)
 }
 
 
+#line 803
 // Four digits, leading zeros blanked
 static void itoa(char* s0, int num)
 {
@@ -451,45 +620,42 @@ static void itoa(char* s0, int num)
     if (s0[i] != '0') {
         flag = 1;
         i++;
-    }
-    else {
+    } else {
         s0[i] = ' ';
         i++;
     }
     s0[i] = num % 1000 / 100 + '0';
-    if (flag == 1) {
-        i++;
-    }
+    if (flag == 1) i++;
 
     else if (s0[i] != '0') {
         flag = 1;
         i++;
-    }
-    else {
+    } else {
         s0[i] = ' ';
         i++;
     }
+
 
     s0[i] = num % 1000 % 100 / 10 + '0';
-    if (flag == 1) {
-        i++;
-    }
+    if (flag == 1) i++;
 
     else if (s0[i] != '0') {
         flag = 1;
         i++;
-    }
-    else {
+    } else {
         s0[i] = ' ';
         i++;
     }
+
 
     s0[i] = num % 1000 % 100 % 10 + '0';
     i++;
     s0[i] = 0;
 }
+#line 597
 
 // Up to four digits, no leading zeros
+#line 848
 static void itoa_ns(char* s0, int num)
 {
     int flag;
@@ -504,23 +670,21 @@ static void itoa_ns(char* s0, int num)
         i++;
     }
     s0[i] = num % 1000 / 100 + '0';
-    if (flag == 1) {
-        i++;
-    }
+    if (flag == 1) i++;
 
     else if (s0[i] != '0') {
         flag = 1;
         i++;
+
     }
 
     s0[i] = num % 1000 % 100 / 10 + '0';
-    if (flag == 1) {
-        i++;
-    }
+    if (flag == 1) i++;
 
     else if (s0[i] != '0') {
         flag = 1;
         i++;
+
     }
 
     s0[i] = num % 1000 % 100 % 10 + '0';
@@ -582,14 +746,13 @@ static void WaitMsg(BOOK* b)
     b->msgDispFlag = 0;
 }
 
+#line 1474
 int BOOK::CheckBookLimit(int idx, int val)
 {
     int vol;
 
     countOver = 0;
-    if (!(vol = volumeNum)) {
-        vol = 1;
-    }
+    if (!(vol = volumeNum)) vol = 1;
     vol--;
     switch (type) {
     case 0:
@@ -669,6 +832,7 @@ static inline void InitScroll(SCROLL_INFO* s, int page_count, int all_count)
     s->pageTop = 0;
 }
 
+#line 1548
 BOOK::BOOK(int t)
 {
     int i;
@@ -718,6 +882,7 @@ BOOK::BOOK(int t)
     SetCharInfo(charData);
     SetEnemyInfo(enemyData);
 
+
     switch (type) {
     case 2:
         selMax = 2;
@@ -732,11 +897,20 @@ BOOK::BOOK(int t)
         InitScroll(&scrollInfo, 9, 20);
         break;
     }
+
 }
+#line 1613
 
 // Three layout values per book type
 int BookOfs[24] = {
-    80, 18, 4, 80, 21, 5, 40, 19, 12, 40, 19, 13, 40, 19, 13, 80, 23, 5, 80, 18, 7, 80, 12, 4,
+    80, 18, 4,
+    80, 21, 5,
+    40, 19, 12,
+    40, 19, 13,
+    40, 19, 13,
+    80, 23, 5,
+    80, 18, 7,
+    80, 12, 4,
 };
 
 // FAKEMATCH
@@ -746,9 +920,8 @@ void BOOK::Draw()
 {
     int i;
 
-    for (i = 0; i < 4; i++) {
-        checkValue[i] = 0;
-    }
+    for (i = 0; i < 4; i++) checkValue[i] = 0;
+
 
     switch (type) {
     case 0:
@@ -777,14 +950,20 @@ void BOOK::Draw()
         break;
     }
 
+
     win->SetAlpha(0x80);
 
     win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
     win->DispSquare(BookOfs[type * 3 + 1], BookOfs[type * 3 + 2], 0);
 
+
+
     switch (type) {
+
     case 0:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
+
+
 
         win->DispSelectCursol(curX - 14, curY, 16, sel, 0x80, 3);
 
@@ -793,12 +972,20 @@ void BOOK::Draw()
     case 1:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
 
+
+
         win->DispSelectCursol(curX - 14, curY, 19, sel, 0x80, 3);
 
         break;
     case 2:
         if (!isSubWinOpen) {
+
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
+
+
+
+
+
 
             win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
 
@@ -809,6 +996,15 @@ void BOOK::Draw()
         break;
     case 3:
         if (!isSubWinOpen) {
+
+
+
+
+
+
+
+
+
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
             win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
 
@@ -821,6 +1017,15 @@ void BOOK::Draw()
     case 4:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
 
+
+
+
+
+
+
+
+
+
         win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
         win->SetDrawPos(BOOK_WIN_X(type) + 252, BookOfs[type * 3] + 76);
         win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
@@ -830,6 +1035,8 @@ void BOOK::Draw()
     case 5:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
 
+
+
         win->DispSelectCursol(curX - 14, curY, 21, sel, 0x80, 3);
 
         break;
@@ -837,16 +1044,25 @@ void BOOK::Draw()
     case 6:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
 
+
+
         win->DispSelectCursol(curX - 14, curY, 16, sel, 0x80, 3);
 
         break;
     case 7:
         if (!isSubWinOpen) {
+
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
             win->DispSelectCursol(curX - 14, curY, 10, sel, 0x80, 3);
         }
         if (isSubWinOpen == 2) {
+
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
+
+
+
+
+
 
             win->DispSelectCursol(curX - 14, curY, 14, sel + scrollInfo.allIndex, 0x80, 3);
 
@@ -855,6 +1071,7 @@ void BOOK::Draw()
         }
         break;
     }
+
 
     win->SendPacket();
     button->SendPacket();
@@ -867,10 +1084,13 @@ void BOOK::Draw()
     bg->SetAlpha(0x80);
     bg->MakePacket(0, 1);
     bg->SendPacket();
+
 }
 
+#line 1879
 void BOOK::CheckItemGet()
 {
+
     switch (type) {
     case 0:
         CheckItemGet01();
@@ -899,8 +1119,10 @@ void BOOK::CheckItemGet()
     }
 }
 
+#line 1909
 void BOOK::PadControl()
 {
+
     switch (type) {
     case 0:
         PadControl01();
@@ -930,9 +1152,12 @@ void BOOK::PadControl()
 
     if (!isSubWinOpen && !cancelFlag && !wait && (ccSys->pad[0].push & saveData->assignPADcancel)) {
         exit = 1;
+
     }
+
 }
 
+#line 2320
 // Unlocks the next desktop reward and announces it
 int BOOK::BookAddItem(BOOKITEM* item)
 {
@@ -941,6 +1166,10 @@ int BOOK::BookAddItem(BOOKITEM* item)
     char tmp[128];
     char str[128];
 
+
+
+
+
     ccSeOn(0x4A);
 
     memset(str, 0, 128);
@@ -948,6 +1177,34 @@ int BOOK::BookAddItem(BOOKITEM* item)
 
     switch (bookItemList[saveData->hyItem].category) {
     case 2:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         sprintf(tmp, "%s%.2d", bookWallPaperAdd, bookItemList[saveData->hyItem].item);
         strcpy(str, (char*)tmp);
@@ -974,14 +1231,15 @@ int BOOK::BookAddItem(BOOKITEM* item)
         break;
     }
 
+
     num = saveData->hyItem;
 
     saveData->hyItem = num + 1;
 
     flag = 1;
-    return flag;
-}
+    return flag; }
 
+#line 2401
 void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     int hour;
@@ -990,13 +1248,21 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s0[128];
     char s1[128];
 
+
     if (saveData->hyProccess[type][sel] < num) {
+
+
         RewardFlash(this);
 
         switch (sel) {
+
         case 0:
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
+
+
+
+
 
             strcpy(s0, BookItemMsg10.str[1]);
             strcat(s0, s1);
@@ -1014,6 +1280,10 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             SetTimeStr(s0, hour, min, sec);
             strcpy(s1, (char*)s0);
 
+
+
+
+
             strcpy(s0, BookItemMsg11.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg11.str[2]);
@@ -1023,12 +1293,11 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             break;
         }
 
+
         OpenMsg(BookItemMsg1.str[1], BookItemMsg1.str[2], 0);
         WaitMsg(this);
 
-        if (BookAddItem(itemtbl) == 1) {
-            saveData->hyProccess[type][sel] = num;
-        }
+        if (BookAddItem(itemtbl) == 1) { saveData->hyProccess[type][sel] = num; }
     }
 }
 
@@ -1037,13 +1306,23 @@ void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s0[128];
     char s1[128];
 
+
+
+
     if (saveData->hyProccess[type][sel] < num) {
+
+
         RewardFlash(this);
 
         switch (sel) {
+
         case 0:
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
+
+
+
+
 
             strcpy(s0, BookItemMsg20.str[1]);
             strcat(s0, s1);
@@ -1057,6 +1336,10 @@ void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
             strcpy(s0, BookItemMsg21.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg21.str[2]);
@@ -1069,6 +1352,10 @@ void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
             strcpy(s0, BookItemMsg22.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg22.str[2]);
@@ -1078,12 +1365,11 @@ void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             break;
         }
 
+
         OpenMsg(BookItemMsg2.str[1], BookItemMsg2.str[2], 0);
         WaitMsg(this);
 
-        if (BookAddItem(itemtbl) == 1) {
-            saveData->hyProccess[type][sel] = num;
-        }
+        if (BookAddItem(itemtbl) == 1) { saveData->hyProccess[type][sel] = num; }
     }
 }
 
@@ -1092,7 +1378,12 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s0[128];
     char s1[128];
 
+
+
+
     if (saveData->hyProccess[type][sel] < num) {
+
+
         RewardFlash(this);
 
         switch (sel) {
@@ -1101,15 +1392,21 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
+
+
             if (itemtbl->cnt == 999999999) {
                 OpenMsg(BookItemMsg31_comp.str[1], "", 0);
-            }
-            else {
+            } else {
                 strcpy(s0, BookItemMsg31.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg31.str[2]);
                 ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
             }
+
 
             WaitMsg(this);
 
@@ -1118,6 +1415,11 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
+
+
+
+
+
 
             OpenMsg(BookItemMsg31_comp.str[1], "", 0);
 
@@ -1128,6 +1430,11 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
+
+
+
+
+
 
             strcpy(s0, BookItemMsg30.str[1]);
             strcat(s0, s1);
@@ -1142,27 +1449,40 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
+
             OpenMsg(BookItemMsg30_comp.str[1], "", 0);
 
             WaitMsg(this);
             break;
         }
 
+
+
         OpenMsg(BookItemMsg3.str[1], BookItemMsg3.str[2], 0);
         WaitMsg(this);
 
         if (BookAddItem(itemtbl) == 1) {
             saveData->hyProccess[type][sel] = num;
-        }
-    }
+        } }
 }
+#line 2587
 
+#line 2631
 void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
     char s1[128];
 
+
+
+
     if (saveData->hyProccess[type][sel] < num) {
+
+
         RewardFlash(this);
 
         switch (sel) {
@@ -1170,10 +1490,15 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
+
+
             if (itemtbl->cnt == 999999999) {
                 OpenMsg(BookItemMsg40_comp.str[1], "", 0);
-            }
-            else {
+            } else {
                 strcpy(s0, BookItemMsg40.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg40.str[2]);
@@ -1182,24 +1507,28 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 
             WaitMsg(this);
 
+
             OpenMsg(BookItemMsg4.str[1], BookItemMsg4.str[2], 0);
             WaitMsg(this);
             break;
         case 1:
 
+
+
             OpenMsg(BookItemMsg40_comp.str[1], "", 0);
 
             WaitMsg(this);
+
 
             OpenMsg(BookItemMsg4.str[1], BookItemMsg4.str[2], 0);
             WaitMsg(this);
             break;
         }
 
+
         if (BookAddItem(itemtbl) == 1) {
             saveData->hyProccess[type][sel] = num;
-        }
-    }
+        } }
 }
 extern "C" const char D_006D9738[] = "%s%d%s";
 #line 2626
@@ -1224,12 +1553,18 @@ void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     }
 }
 
+#line 2725
 void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
     char s1[128];
 
+
+
+
     if (saveData->hyProccess[type][sel] < num) {
+
+
         RewardFlash(this);
 
         switch (sel) {
@@ -1237,6 +1572,10 @@ void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
+
+
+
+
 
             strcpy(s0, BookItemMsg60.str[1]);
             strcat(s0, s1);
@@ -1251,6 +1590,10 @@ void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
             strcpy(s0, BookItemMsg61.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg61.str[2]);
@@ -1263,6 +1606,10 @@ void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
             strcpy(s0, BookItemMsg62.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg62.str[2]);
@@ -1272,21 +1619,28 @@ void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             break;
         }
 
+
         OpenMsg(BookItemMsg6.str[1], BookItemMsg6.str[2], 0);
         WaitMsg(this);
 
         if (BookAddItem(itemtbl) == 1) {
             saveData->hyProccess[type][sel] = num;
-        }
-    }
+        } }
 }
+#line 2691
 
+#line 2799
 void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
     char s1[128];
 
+
+
+
     if (saveData->hyProccess[type][sel] < num) {
+
+
         RewardFlash(this);
 
         switch (sel) {
@@ -1294,6 +1648,10 @@ void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
+
+
+
+
 
             strcpy(s0, BookItemMsg70.str[1]);
             strcat(s0, s1);
@@ -1308,6 +1666,10 @@ void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
             strcpy(s0, BookItemMsg71.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg71.str[2]);
@@ -1320,6 +1682,10 @@ void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
             strcpy(s0, BookItemMsg72.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg72.str[2]);
@@ -1329,21 +1695,28 @@ void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             break;
         }
 
+
         OpenMsg(BookItemMsg7.str[1], BookItemMsg7.str[2], 0);
         WaitMsg(this);
 
         if (BookAddItem(itemtbl) == 1) {
             saveData->hyProccess[type][sel] = num;
-        }
-    }
+        } }
 }
+#line 2736
 
+#line 2873
 void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
     char s1[128];
 
+
+
+
     if (saveData->hyProccess[type][sel] < num) {
+
+
         RewardFlash(this);
 
         switch (sel) {
@@ -1358,15 +1731,21 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
+
+
             if (itemtbl->cnt == 999999999) {
                 OpenMsg(BookItemMsg81_comp.str[1], BookItemMsg81_comp.str[2], 0);
-            }
-            else {
+            } else {
                 strcpy(s0, BookItemMsg81.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg81.str[2]);
                 ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
             }
+
 
             WaitMsg(this);
 
@@ -1376,10 +1755,15 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             itoa_ns(s0, itemtbl->cnt);
             strcpy(s1, (char*)s0);
 
+
+
+
+
+
+
             if (itemtbl->cnt == 999999999) {
                 OpenMsg(BookItemMsg81_comp.str[1], BookItemMsg81_comp.str[2], 0);
-            }
-            else {
+            } else {
                 strcpy(s0, BookItemMsg81.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg81.str[2]);
@@ -1389,6 +1773,8 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             WaitMsg(this);
             break;
         }
+
+
 
         OpenMsg(BookItemMsg8.str[1], BookItemMsg8.str[2], 0);
         WaitMsg(this);
@@ -1400,6 +1786,7 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         rewardMsgFlag = 0;
     }
 }
+#line 2788
 
 // Awards every reward step value has reached
 #line 2952
@@ -1408,11 +1795,20 @@ void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
 {
     int n = 1;
 
+
+
+
+
+
+
     while (itemtbl->cnt != -1) {
         if (value >= itemtbl->cnt) {
+
             helpDisp = 0;
 
+
             switch (type) {
+
             case 0:
                 GetBook01Item(itemtbl, value, type, sel, n);
                 break;
@@ -1456,98 +1852,269 @@ void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
 #pragma inline_bottom_up off
 
 BOOKITEM Book10Item[22] = {
-    { 10, 1, 0 },  { 20, 1, 1 },  { 30, 1, 2 },  { 40, 1, 3 },  { 50, 1, 4 },  { 60, 1, 5 },  { 70, 1, 6 },  { 80, 1, 7 },  { 90, 1, 8 },  { 100, 1, 8 }, { 110, 1, 8 },
-    { 120, 1, 8 }, { 130, 1, 8 }, { 140, 1, 8 }, { 150, 1, 8 }, { 160, 1, 8 }, { 170, 1, 8 }, { 180, 1, 8 }, { 190, 1, 8 }, { 200, 1, 8 }, { 210, 1, 8 }, { -1, -1, -1 },
+    { 10, 1, 0 },
+    { 20, 1, 1 },
+    { 30, 1, 2 },
+    { 40, 1, 3 },
+    { 50, 1, 4 },
+    { 60, 1, 5 },
+    { 70, 1, 6 },
+    { 80, 1, 7 },
+    { 90, 1, 8 },
+    { 100, 1, 8 },
+    { 110, 1, 8 },
+    { 120, 1, 8 },
+    { 130, 1, 8 },
+    { 140, 1, 8 },
+    { 150, 1, 8 },
+    { 160, 1, 8 },
+    { 170, 1, 8 },
+    { 180, 1, 8 },
+    { 190, 1, 8 },
+    { 200, 1, 8 },
+    { 210, 1, 8 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book11Item[12] = {
-    { 50000, 1, 0 },  { 100000, 1, 0 }, { 150000, 1, 0 }, { 200000, 1, 0 }, { 250000, 1, 0 }, { 300000, 1, 0 },
-    { 350000, 1, 0 }, { 400000, 1, 0 }, { 450000, 1, 0 }, { 500000, 1, 0 }, { 600000, 1, 0 }, { -1, -1, -1 },
+    { 50000, 1, 0 },
+    { 100000, 1, 0 },
+    { 150000, 1, 0 },
+    { 200000, 1, 0 },
+    { 250000, 1, 0 },
+    { 300000, 1, 0 },
+    { 350000, 1, 0 },
+    { 400000, 1, 0 },
+    { 450000, 1, 0 },
+    { 500000, 1, 0 },
+    { 600000, 1, 0 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book20Item[21] = {
-    { 50, 1, 0 },   { 100, 1, 0 },  { 150, 1, 0 },  { 200, 1, 0 },  { 300, 1, 0 },  { 400, 1, 0 },  { 450, 1, 0 },
-    { 500, 1, 0 },  { 550, 1, 0 },  { 600, 1, 0 },  { 700, 1, 0 },  { 800, 1, 0 },  { 900, 1, 0 },  { 1000, 1, 0 },
-    { 1100, 1, 0 }, { 1200, 1, 0 }, { 1400, 1, 0 }, { 1500, 1, 0 }, { 1600, 1, 0 }, { 1700, 1, 0 }, { -1, -1, -1 },
+    { 50, 1, 0 },
+    { 100, 1, 0 },
+    { 150, 1, 0 },
+    { 200, 1, 0 },
+    { 300, 1, 0 },
+    { 400, 1, 0 },
+    { 450, 1, 0 },
+    { 500, 1, 0 },
+    { 550, 1, 0 },
+    { 600, 1, 0 },
+    { 700, 1, 0 },
+    { 800, 1, 0 },
+    { 900, 1, 0 },
+    { 1000, 1, 0 },
+    { 1100, 1, 0 },
+    { 1200, 1, 0 },
+    { 1400, 1, 0 },
+    { 1500, 1, 0 },
+    { 1600, 1, 0 },
+    { 1700, 1, 0 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book21Item[9] = {
-    { 5, 1, 0 }, { 10, 1, 0 }, { 15, 1, 0 }, { 20, 1, 0 }, { 25, 1, 0 }, { 30, 1, 0 }, { 35, 1, 0 }, { 40, 1, 0 }, { -1, -1, -1 },
+    { 5, 1, 0 },
+    { 10, 1, 0 },
+    { 15, 1, 0 },
+    { 20, 1, 0 },
+    { 25, 1, 0 },
+    { 30, 1, 0 },
+    { 35, 1, 0 },
+    { 40, 1, 0 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book22Item[9] = {
-    { 10, 1, 0 }, { 15, 1, 0 }, { 25, 1, 0 }, { 35, 1, 0 }, { 45, 1, 0 }, { 55, 1, 0 }, { 65, 1, 0 }, { 75, 1, 0 }, { -1, -1, -1 },
+    { 10, 1, 0 },
+    { 15, 1, 0 },
+    { 25, 1, 0 },
+    { 35, 1, 0 },
+    { 45, 1, 0 },
+    { 55, 1, 0 },
+    { 65, 1, 0 },
+    { 75, 1, 0 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book30Item[7] = {
-    { 20, 0, 786433 }, { 30, 0, 786434 }, { 40, 0, 786435 }, { 50, 0, 786436 }, { 60, 0, 786437 }, { 999999999, 0, 786456 }, { -1, -1, -1 },
+    { 20, 0, 786433 },
+    { 30, 0, 786434 },
+    { 40, 0, 786435 },
+    { 50, 0, 786436 },
+    { 60, 0, 786437 },
+    { 999999999, 0, 786456 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book32Item[2] = {
     { 999999999, 0, 786456 },
     { -1, -1, -1 },
 };
 BOOKITEM Book31Item[12] = {
-    { 5, 0, 786444 },  { 10, 0, 786445 }, { 15, 0, 786446 }, { 20, 0, 786447 }, { 25, 0, 786448 },        { 30, 0, 786449 },
-    { 35, 0, 786444 }, { 40, 0, 786445 }, { 45, 0, 786446 }, { 50, 0, 786447 }, { 999999999, 0, 786457 }, { -1, -1, -1 },
+    { 5, 0, 786444 },
+    { 10, 0, 786445 },
+    { 15, 0, 786446 },
+    { 20, 0, 786447 },
+    { 25, 0, 786448 },
+    { 30, 0, 786449 },
+    { 35, 0, 786444 },
+    { 40, 0, 786445 },
+    { 45, 0, 786446 },
+    { 50, 0, 786447 },
+    { 999999999, 0, 786457 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book33Item[2] = {
     { 999999999, 0, 786457 },
     { -1, -1, -1 },
 };
 BOOKITEM Book40Item[8] = {
-    { 40, 0, 786438 }, { 80, 0, 786439 }, { 120, 0, 786440 }, { 160, 0, 786441 }, { 200, 0, 786442 }, { 240, 0, 786443 }, { 280, 0, 786460 }, { -1, -1, -1 },
+    { 40, 0, 786438 },
+    { 80, 0, 786439 },
+    { 120, 0, 786440 },
+    { 160, 0, 786441 },
+    { 200, 0, 786442 },
+    { 240, 0, 786443 },
+    { 280, 0, 786460 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book41Item[2] = {
     { 999999999, 0, 786461 },
     { -1, -1, -1 },
 };
 BOOKITEM Book50Item[10] = {
-    { 20000, 0, 786438 },  { 50000, 0, 786439 },  { 80000, 0, 786440 },  { 120000, 0, 786441 }, { 150000, 0, 786442 },
-    { 200000, 0, 786443 }, { 250000, 0, 786460 }, { 300000, 0, 786460 }, { 350000, 0, 786460 }, { -1, -1, -1 },
+    { 20000, 0, 786438 },
+    { 50000, 0, 786439 },
+    { 80000, 0, 786440 },
+    { 120000, 0, 786441 },
+    { 150000, 0, 786442 },
+    { 200000, 0, 786443 },
+    { 250000, 0, 786460 },
+    { 300000, 0, 786460 },
+    { 350000, 0, 786460 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book60Item[16] = {
-    { 50, 0, 786438 },  { 150, 0, 786439 },  { 300, 0, 786440 },  { 400, 0, 786441 },  { 500, 0, 786442 },  { 600, 0, 786443 },  { 700, 0, 786460 },  { 800, 0, 786460 },
-    { 900, 0, 786460 }, { 1000, 0, 786460 }, { 1100, 0, 786460 }, { 1200, 0, 786460 }, { 1300, 0, 786460 }, { 1400, 0, 786460 }, { 1500, 0, 786460 }, { -1, -1, -1 },
+    { 50, 0, 786438 },
+    { 150, 0, 786439 },
+    { 300, 0, 786440 },
+    { 400, 0, 786441 },
+    { 500, 0, 786442 },
+    { 600, 0, 786443 },
+    { 700, 0, 786460 },
+    { 800, 0, 786460 },
+    { 900, 0, 786460 },
+    { 1000, 0, 786460 },
+    { 1100, 0, 786460 },
+    { 1200, 0, 786460 },
+    { 1300, 0, 786460 },
+    { 1400, 0, 786460 },
+    { 1500, 0, 786460 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book61Item[16] = {
-    { 50, 0, 786438 },  { 100, 0, 786439 }, { 200, 0, 786440 },  { 300, 0, 786441 },  { 400, 0, 786442 },  { 500, 0, 786443 },  { 600, 0, 786460 },  { 700, 0, 786460 },
-    { 800, 0, 786460 }, { 900, 0, 786460 }, { 1000, 0, 786460 }, { 1100, 0, 786460 }, { 1200, 0, 786460 }, { 1300, 0, 786460 }, { 1400, 0, 786460 }, { -1, -1, -1 },
+    { 50, 0, 786438 },
+    { 100, 0, 786439 },
+    { 200, 0, 786440 },
+    { 300, 0, 786441 },
+    { 400, 0, 786442 },
+    { 500, 0, 786443 },
+    { 600, 0, 786460 },
+    { 700, 0, 786460 },
+    { 800, 0, 786460 },
+    { 900, 0, 786460 },
+    { 1000, 0, 786460 },
+    { 1100, 0, 786460 },
+    { 1200, 0, 786460 },
+    { 1300, 0, 786460 },
+    { 1400, 0, 786460 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book62Item[10] = {
-    { 5, 0, 786438 },  { 15, 0, 786439 }, { 25, 0, 786440 }, { 35, 0, 786441 }, { 45, 0, 786442 },
-    { 55, 0, 786443 }, { 65, 0, 786460 }, { 75, 0, 786460 }, { 85, 0, 786460 }, { -1, -1, -1 },
+    { 5, 0, 786438 },
+    { 15, 0, 786439 },
+    { 25, 0, 786440 },
+    { 35, 0, 786441 },
+    { 45, 0, 786442 },
+    { 55, 0, 786443 },
+    { 65, 0, 786460 },
+    { 75, 0, 786460 },
+    { 85, 0, 786460 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book70Item[11] = {
-    { 5, 0, 786438 },  { 10, 0, 786439 }, { 15, 0, 786440 }, { 20, 0, 786441 }, { 25, 0, 786442 }, { 30, 0, 786443 },
-    { 40, 0, 786460 }, { 45, 0, 786460 }, { 50, 0, 786460 }, { 55, 0, 786460 }, { -1, -1, -1 },
+    { 5, 0, 786438 },
+    { 10, 0, 786439 },
+    { 15, 0, 786440 },
+    { 20, 0, 786441 },
+    { 25, 0, 786442 },
+    { 30, 0, 786443 },
+    { 40, 0, 786460 },
+    { 45, 0, 786460 },
+    { 50, 0, 786460 },
+    { 55, 0, 786460 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book71Item[11] = {
-    { 5, 0, 786438 },  { 10, 0, 786439 }, { 15, 0, 786440 }, { 20, 0, 786441 }, { 25, 0, 786442 }, { 30, 0, 786443 },
-    { 40, 0, 786460 }, { 45, 0, 786460 }, { 50, 0, 786460 }, { 55, 0, 786460 }, { -1, -1, -1 },
+    { 5, 0, 786438 },
+    { 10, 0, 786439 },
+    { 15, 0, 786440 },
+    { 20, 0, 786441 },
+    { 25, 0, 786442 },
+    { 30, 0, 786443 },
+    { 40, 0, 786460 },
+    { 45, 0, 786460 },
+    { 50, 0, 786460 },
+    { 55, 0, 786460 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book72Item[16] = {
-    { 5, 0, 786438 },  { 10, 0, 786439 }, { 20, 0, 786440 },  { 30, 0, 786441 },  { 40, 0, 786442 },  { 50, 0, 786443 },  { 60, 0, 786460 },  { 70, 0, 786460 },
-    { 80, 0, 786460 }, { 90, 0, 786460 }, { 100, 0, 786460 }, { 110, 0, 786460 }, { 120, 0, 786460 }, { 130, 0, 786460 }, { 140, 0, 786460 }, { -1, -1, -1 },
+    { 5, 0, 786438 },
+    { 10, 0, 786439 },
+    { 20, 0, 786440 },
+    { 30, 0, 786441 },
+    { 40, 0, 786442 },
+    { 50, 0, 786443 },
+    { 60, 0, 786460 },
+    { 70, 0, 786460 },
+    { 80, 0, 786460 },
+    { 90, 0, 786460 },
+    { 100, 0, 786460 },
+    { 110, 0, 786460 },
+    { 120, 0, 786460 },
+    { 130, 0, 786460 },
+    { 140, 0, 786460 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book80Item[2] = {
     { 999999999, 0, 786456 },
     { -1, -1, -1 },
 };
 BOOKITEM Book81Item[11] = {
-    { 50, 0, 786438 },  { 70, 0, 786439 },  { 90, 0, 786440 },  { 110, 0, 786441 }, { 130, 0, 786442 }, { 150, 0, 786443 },
-    { 170, 0, 786460 }, { 190, 0, 786460 }, { 210, 0, 786460 }, { 230, 0, 786460 }, { -1, -1, -1 },
+    { 50, 0, 786438 },
+    { 70, 0, 786439 },
+    { 90, 0, 786440 },
+    { 110, 0, 786441 },
+    { 130, 0, 786442 },
+    { 150, 0, 786443 },
+    { 170, 0, 786460 },
+    { 190, 0, 786460 },
+    { 210, 0, 786460 },
+    { 230, 0, 786460 },
+    { -1, -1, -1 },
 };
 BOOKITEM Book82Item[2] = {
     { 999999999, 0, 786438 },
     { -1, -1, -1 },
 };
 
+#line 3011
 // Ryu Book I: areas visited, play time
 extern "C" const char D_006D9760[] = "%5d";
 extern "C" const char D_006D9768[] = "%d";
 void BOOK::Disp01()
 {
-    int x;
-    int y;
+    int x; int y;
     int num;
     int hour;
-    int min;
-    int sec;
+    int min; int sec;
     char s0[128];
     char s1[128];
     char s2[128];
@@ -1563,17 +2130,27 @@ void BOOK::Disp01()
     memset(help, 0, 128);
     memset(str, 0, 128);
 
+
+
     x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle1) / 2 * 20) / 2;
     y = BookOfs[type * 3] + 10;
     title->SetDrawPos(x, y);
     title->SetColor(7);
     title->Disp(bookTitle1);
 
+
     x = BOOK_WIN_X(type) + 28;
 
     y = BookOfs[type * 3] + 50;
 
+
     num = saveData->GetAreaCount();
+
+
+
+
+
+
 
     checkValue[0] = CheckBookLimit(0, num);
     msg[1]->SetDrawPos(x, y);
@@ -1581,30 +2158,31 @@ void BOOK::Disp01()
         curX = x;
         curY = y;
     }
-    if (!countOver) {
-        msg[1]->SetColor(7);
-    }
-    else {
-        msg[1]->SetColor(18);
-    }
+    if (!countOver) msg[1]->SetColor(7);
+    else { msg[1]->SetColor(18); }
     msg[1]->Disp(bookAreaMsg);
+
+
+
+
+
 
     msg[2]->SetDrawPos(x + ccKanjiStrWidth(bookAreaMsg, 0) + 14, y);
 
     sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
+
+
     SetKanjiType(msg[2], 1);
 
-    if (!countOver) {
-        msg[2]->SetColor(7);
-    }
-    else {
-        msg[2]->SetColor(18);
-    }
-    msg[2]->Disp(s1);
+    if (!countOver) msg[2]->SetColor(7);
+    else { msg[2]->SetColor(18);
+    } msg[2]->Disp(s1);
+
 
     msg[2]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 0) {
@@ -1620,12 +2198,19 @@ void BOOK::Disp01()
                 DispBookHelp(this, &BookHelp10);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
+
+
 
     if (sel == 1) {
         curX = x;
@@ -1645,41 +2230,62 @@ void BOOK::Disp01()
         min = 0;
     }
 
+
     num = hour * 10000 + min * 100 + sec;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     checkValue[1] = CheckBookLimit(1, num);
 
+
+
+
+
     msg[3]->SetDrawPos(x, y + 20);
-    if (!countOver) {
-        msg[3]->SetColor(7);
-    }
-    else {
-        msg[3]->SetColor(18);
-    }
+    if (!countOver) msg[3]->SetColor(7);
+    else { msg[3]->SetColor(18); }
     msg[3]->Disp(bookTimeMsg);
+
 
     SetTimeStr3(s0, hour, min, sec);
     strcpy(time, (char*)s0);
 
+
     SetTimeStr(s0, hour, min, sec);
     strcpy(s1, (char*)s0);
+
+
+
 
     msg[4]->SetDrawPos(x + ccKanjiStrWidth(bookAreaMsg, 0) - 18, y + 20);
     SetKanjiType(msg[4], 1);
 
-    if (!countOver) {
-        msg[4]->SetColor(7);
-    }
-    else {
-        msg[4]->SetColor(18);
-    }
-    msg[4]->Disp(time);
+    if (!countOver) msg[4]->SetColor(7);
+    else { msg[4]->SetColor(18);
+    } msg[4]->Disp(time);
+
 
     msg[4]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
+
+
+
+
                 strcpy(help, bookCnt3);
                 strcat(help, s1);
                 strcat(help, D_006D8C68);
@@ -1688,47 +2294,52 @@ void BOOK::Disp01()
                 DispBookHelp(this, &BookHelp11);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
 }
 
+#line 3211
 void BOOK::CheckItemGet01()
 {
+
     if (wait == 1 || wait == 0) {
         GetBookItem(Book10Item, checkValue[0], type, 0);
         GetBookItem(Book11Item, checkValue[1], type, 1);
     }
 }
 
+#line 3222
 void BOOK::PadControl01()
 {
+
     if (!wait) {
         if (!msgDispFlag) {
+
             if (ccSys->pad[0].push & 0x4000) {
                 if (!sel) {
                     keyWait = 2;
                     ccSeOn(0x11);
                     sel++;
                 }
-            }
-            else if (ccSys->pad[0].push & 0x1000) {
+            } else if (ccSys->pad[0].push & 0x1000) {
                 if (sel == 1) {
                     keyWait = 2;
                     ccSeOn(0x11);
                     sel--;
                 }
-            }
-        }
-    }
-    else {
-        wait--;
-    }
+            } }
+    } else wait--;
 }
 
+#line 3243
 void BOOK::CheckItemGet02()
 {
     if (wait == 1) {
@@ -1738,31 +2349,35 @@ void BOOK::CheckItemGet02()
     }
 }
 
+#line 3254
 void BOOK::PadControl02()
 {
+
     if (!wait) {
         if (!msgDispFlag) {
+
+
+
+
+
+
             if (ccSys->pad[0].push & 0x4000) {
                 if (sel != 2) {
                     keyWait = 2;
                     ccSeOn(0x11);
                     sel++;
                 }
-            }
-            else if (ccSys->pad[0].push & 0x1000) {
+            } else if (ccSys->pad[0].push & 0x1000) {
                 if (sel) {
                     keyWait = 2;
                     ccSeOn(0x11);
                     sel--;
                 }
-            }
-        }
-    }
-    else {
-        wait--;
-    }
+            } }
+    } else wait--;
 }
 
+#line 3280
 void BOOK::CheckItemGet03()
 {
     if (!isSubWinOpen) {
@@ -1851,6 +2466,7 @@ static inline int PrevChar(CHARINFO* data, int n)
     return -1;
 }
 
+#line 3295
 void BOOK::PadControl03()
 {
     int i;
@@ -1858,7 +2474,14 @@ void BOOK::PadControl03()
     if (!isSubWinOpen) {
         if (!wait) {
             if (!msgDispFlag) {
+
                 if (sel != selMax) {
+
+
+
+
+
+
                     if (ccSys->pad[0].push & 0x4000) {
                         if (sel != selMax) {
                             keyWait = 2;
@@ -1869,8 +2492,7 @@ void BOOK::PadControl03()
                                 ScrollTo(&scrollInfo, i);
                             }
                         }
-                    }
-                    else if (ccSys->pad[0].push & 0x1000) {
+                    } else if (ccSys->pad[0].push & 0x1000) {
                         if (sel) {
                             keyWait = 2;
                             ccSeOn(0x11);
@@ -1879,7 +2501,13 @@ void BOOK::PadControl03()
                     }
                 }
                 else {
+
+
+
+
+
                     if (ccSys->pad[0].push & saveData->assignPADok) {
+
                         BookOfs[type * 3 + 1] = 19;
 
                         ccSeOn(0x10);
@@ -1894,26 +2522,25 @@ void BOOK::PadControl03()
                         if (i != -1) {
                             ScrollTo(&scrollInfo, i);
                         }
-                    }
-                    else if (ccSys->pad[0].repeat & 0x1000) {
+                    } else if (ccSys->pad[0].repeat & 0x1000) {
                         i = PrevChar(charData, scrollInfo.allIndex - 1);
                         ccSeOn(0x11);
                         if (i != -1) {
                             ScrollTo(&scrollInfo, i);
                             keyWait = 2;
-                            return;
-                        }
+                            return; }
                         ScrollTo(&scrollInfo, 0);
                         sel--;
                     }
                 }
             }
-        }
-        else {
-            wait--;
-        }
+        } else wait--;
     }
     else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+
+
+
+
         BookOfs[type * 3 + 1] = 19;
 
         ccSeOn(0x13);
@@ -1923,8 +2550,10 @@ void BOOK::PadControl03()
         isSubWinOpen = 0;
         keyWait = 0;
     }
+
 }
 
+#line 3380
 void BOOK::CheckItemGet04()
 {
     if (!isSubWinOpen) {
@@ -1969,14 +2598,18 @@ static inline int PrevEnemy(ENEMYINFO* data, int n)
     return -1;
 }
 
+#line 3392
 void BOOK::PadControl04()
 {
     int i;
 
+
     if (!isSubWinOpen) {
         if (!wait) {
             if (!msgDispFlag) {
+
                 if (sel != selMax) {
+
                     if (keyWait) {
                         keyWait--;
                         return;
@@ -1996,8 +2629,7 @@ void BOOK::PadControl04()
                                 ScrollTo(&scrollInfo, i);
                             }
                         }
-                    }
-                    else if (ccSys->pad[0].direct & 0x1000) {
+                    } else if (ccSys->pad[0].direct & 0x1000) {
                         if (sel) {
                             keyWait = 2;
                             ccSeOn(0x11);
@@ -2006,7 +2638,13 @@ void BOOK::PadControl04()
                     }
                 }
                 else {
+
+
+
+
+
                     if (ccSys->pad[0].push & saveData->assignPADok) {
+
                         ccSeOn(0x10);
                         isSubWinOpen = 1;
                         keyWait = 0;
@@ -2019,24 +2657,20 @@ void BOOK::PadControl04()
                         if (i != -1) {
                             ScrollTo(&scrollInfo, i);
                         }
-                    }
-                    else if (ccSys->pad[0].repeat & 0x1000) {
+                    } else if (ccSys->pad[0].repeat & 0x1000) {
                         i = PrevEnemy(enemyData, scrollInfo.allIndex - 1);
                         ccSeOn(0x11);
                         if (i != -1) {
                             ScrollTo(&scrollInfo, i);
                             keyWait = 2;
-                            return;
-                        }
+                            return; }
                         ScrollTo(&scrollInfo, 0);
                         sel--;
                     }
                 }
             }
-        }
-        else {
-            wait--;
-        }
+
+        } else wait--;
     }
     else if (ccSys->pad[0].push & saveData->assignPADcancel) {
         ccSeOn(0x13);
@@ -2045,7 +2679,9 @@ void BOOK::PadControl04()
         isSubWinOpen = 0;
         keyWait = 0;
     }
+
 }
+#line 3497
 
 // Party characters only (first 20)
 static inline int NextFriend(CHARINFO* data, int n)
@@ -2065,13 +2701,16 @@ static inline int NextFriend(CHARINFO* data, int n)
     return -1;
 }
 
+#line 3477
 void BOOK::PadControl05()
 {
     int i;
 
     if (!wait) {
         if (!msgDispFlag) {
+
             if (sel != selMax) {
+
                 if (keyWait) {
                     keyWait--;
                     return;
@@ -2092,8 +2731,8 @@ void BOOK::PadControl05()
                             ScrollTo(&scrollInfo, i);
                         }
                     }
-                }
-                else if (ccSys->pad[0].direct & 0x1000) {
+
+                } else if (ccSys->pad[0].direct & 0x1000) {
                     if (sel) {
                         keyWait = 2;
                         ccSeOn(0x11);
@@ -2102,6 +2741,11 @@ void BOOK::PadControl05()
                 }
             }
 
+
+
+
+
+
             else if (ccSys->pad[0].repeat & 0x4000) {
                 i = NextFriend(charData, scrollInfo.allIndex + 1);
                 keyWait = 2;
@@ -2109,25 +2753,22 @@ void BOOK::PadControl05()
                 if (i != -1) {
                     ScrollTo(&scrollInfo, i);
                 }
-            }
-            else if (ccSys->pad[0].repeat & 0x1000) {
+            } else if (ccSys->pad[0].repeat & 0x1000) {
                 i = PrevChar(charData, scrollInfo.allIndex - 1);
                 ccSeOn(0x11);
                 if (i != -1) {
                     ScrollTo(&scrollInfo, i);
                     keyWait = 2;
-                    return;
-                }
+                    return; }
                 ScrollTo(&scrollInfo, 0);
                 sel--;
             }
         }
-    }
-    else {
-        wait--;
-    }
+
+    } else wait--;
 }
 
+#line 3542
 void BOOK::CheckItemGet05()
 {
     if (wait == 1) {
@@ -2144,31 +2785,35 @@ void BOOK::CheckItemGet06()
     }
 }
 
+#line 3561
 void BOOK::PadControl06()
 {
+
     if (!wait) {
         if (!msgDispFlag) {
+
+
+
+
+
+
             if (ccSys->pad[0].push & 0x4000) {
                 if (sel != 2) {
                     keyWait = 2;
                     ccSeOn(0x11);
                     sel++;
                 }
-            }
-            else if (ccSys->pad[0].push & 0x1000) {
+            } else if (ccSys->pad[0].push & 0x1000) {
                 if (sel) {
                     keyWait = 2;
                     ccSeOn(0x11);
                     sel--;
                 }
-            }
-        }
-    }
-    else {
-        wait--;
-    }
+            } }
+    } else wait--;
 }
 
+#line 3587
 void BOOK::CheckItemGet07()
 {
     if (wait == 1) {
@@ -2178,6 +2823,7 @@ void BOOK::CheckItemGet07()
     }
 }
 
+#line 3595
 void BOOK::CheckItemGet08()
 {
     if (wait == 1) {
@@ -2186,38 +2832,46 @@ void BOOK::CheckItemGet08()
                 GetBookItem(Book80Item, checkValue[0], type, 0);
             }
             else {
+
+
+
+
                 GetBookItem(Book81Item, checkValue[0], type, 1);
 
                 GetBookItem(Book82Item, checkValue[1], type, 2);
             }
-        }
-    }
+        } }
 }
+#line 3610
 
+#line 3616
 void BOOK::PadControl07()
 {
+
     if (!wait) {
         if (!msgDispFlag) {
+
+
+
+
+
+
             if (ccSys->pad[0].push & 0x4000) {
                 if (sel != 2) {
                     keyWait = 2;
                     ccSeOn(0x11);
                     sel++;
                 }
-            }
-            else if (ccSys->pad[0].push & 0x1000) {
+            } else if (ccSys->pad[0].push & 0x1000) {
                 if (sel) {
                     keyWait = 2;
                     ccSeOn(0x11);
                     sel--;
                 }
-            }
-        }
-    }
-    else {
-        wait--;
-    }
+            } }
+    } else wait--;
 }
+#line 3631
 
 static inline int NextFood(int n)
 {
@@ -2253,9 +2907,12 @@ static inline int PrevFood(int n)
     return -1;
 }
 
+#line 3646
 void BOOK::PadControl08()
 {
     int i;
+
+
 
     switch (isSubWinOpen) {
     case 0:
@@ -2266,8 +2923,7 @@ void BOOK::PadControl08()
                     ccSeOn(0x11);
                     sel++;
                 }
-            }
-            else if (ccSys->pad[0].push & 0x1000) {
+            } else if (ccSys->pad[0].push & 0x1000) {
                 if (sel) {
                     ccSeOn(0x11);
                     sel--;
@@ -2295,11 +2951,8 @@ void BOOK::PadControl08()
                     wait = 15;
                 }
             }
-        }
-        else {
-            wait--;
-        }
-        break;
+        } else { wait--;
+        } break;
     case 1:
         if (!wait) {
             if (ccSys->pad[0].push & saveData->assignPADcancel) {
@@ -2314,15 +2967,19 @@ void BOOK::PadControl08()
                 cancelFlag = 1;
                 keyWait = 0;
             }
-        }
-        else {
-            wait--;
-        }
-        break;
+        } else { wait--;
+        } break;
     case 2:
 
         if (!wait) {
+
             if (!sel) {
+
+
+
+
+
+
                 if (ccSys->pad[0].push & saveData->assignPADcancel) {
                     sel = 0;
                     win->InitCursol(0);
@@ -2333,9 +2990,7 @@ void BOOK::PadControl08()
                     isSubWinOpen = 0;
                     cancelFlag = 1;
                     keyWait = 0;
-                    return;
-                }
-                if (ccSys->pad[0].repeat & 0x4000) {
+                    return; } if (ccSys->pad[0].repeat & 0x4000) {
                     if (sel != 1) {
                         keyWait = 2;
                         ccSeOn(0x11);
@@ -2350,8 +3005,8 @@ void BOOK::PadControl08()
                             ScrollTo(&scrollInfo, i);
                         }
                     }
-                }
-                else if (ccSys->pad[0].direct & 0x1000) {
+
+                } else if (ccSys->pad[0].direct & 0x1000) {
                     if (sel) {
                         keyWait = 2;
                         ccSeOn(0x11);
@@ -2360,6 +3015,9 @@ void BOOK::PadControl08()
                 }
             }
             else {
+
+
+
                 if (ccSys->pad[0].push & saveData->assignPADcancel) {
                     sel = 1;
                     ccSeOn(0x13);
@@ -2371,37 +3029,83 @@ void BOOK::PadControl08()
 
                     cancelFlag = 1;
                     keyWait = 0;
-                    return;
-                }
-                if (ccSys->pad[0].repeat & 0x4000) {
+                    return; } if (ccSys->pad[0].repeat & 0x4000) {
                     i = NextFood(scrollInfo.allIndex + 1);
                     keyWait = 2;
                     ccSeOn(0x11);
                     if (i != -1) {
                         ScrollTo(&scrollInfo, i);
                     }
-                }
-                else if (ccSys->pad[0].repeat & 0x1000) {
+                } else if (ccSys->pad[0].repeat & 0x1000) {
                     i = PrevFood(scrollInfo.allIndex - 1);
                     ccSeOn(0x11);
                     if (i != -1) {
                         ScrollTo(&scrollInfo, i);
                         keyWait = 2;
-                        return;
-                    }
+                        return; }
                     keyWait = 2;
                     ScrollTo(&scrollInfo, 0);
                     sel--;
                 }
             }
-        }
-        else {
-            wait--;
+
+        } else { wait--;
         }
         break;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 3844
 // Ryu Book II: magic portal counts
 void BOOK::Disp02()
 {
@@ -2420,11 +3124,13 @@ void BOOK::Disp02()
     memset(help, 0, 128);
     memset(str, 0, 128);
 
+
     x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle2) / 2 * 20) / 2;
     y = BookOfs[type * 3] + 10;
     title->SetDrawPos(x, y);
     title->SetColor(7);
     title->Disp(bookTitle2);
+
 
     x = BOOK_WIN_X(type) + 28;
 
@@ -2445,24 +3151,22 @@ void BOOK::Disp02()
     checkValue[0] = CheckBookLimit(0, num0);
 
     msg[1]->SetDrawPos(x, y);
-    if (countOver) {
-        msg[1]->SetColor(18);
-    }
-    else {
-        msg[1]->SetColor(7);
-    }
+    if (countOver) msg[1]->SetColor(18);
+    else { msg[1]->SetColor(7); }
     msg[1]->Disp(bookMagicCircleMsg);
+
+
+
 
     msg[2]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y);
 
-    if (countOver) {
-        msg[1]->SetColor(18);
-    }
-    else {
-        msg[1]->SetColor(7);
+    if (countOver) msg[1]->SetColor(18);
+    else { msg[1]->SetColor(7);
     }
     sprintf(s0, D_006D9760, num0);
     strcpy(s1, (char*)s0);
+
+
 
     SetKanjiType(msg[2], 1);
 
@@ -2471,7 +3175,9 @@ void BOOK::Disp02()
     }
     msg[2]->Disp(s1);
 
+
     msg[2]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 0) {
@@ -2487,12 +3193,19 @@ void BOOK::Disp02()
                 DispBookHelp(this, &BookHelp20);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
+
+
 
     if (sel == 1) {
         curX = x;
@@ -2509,13 +3222,12 @@ void BOOK::Disp02()
     checkValue[1] = CheckBookLimit(1, num1);
 
     msg[3]->SetDrawPos(x, y + 20);
-    if (countOver) {
-        msg[3]->SetColor(18);
-    }
-    else {
-        msg[3]->SetColor(7);
-    }
+    if (countOver) msg[3]->SetColor(18);
+    else { msg[3]->SetColor(7); }
     msg[3]->Disp(bookMagicCircleAllOpenMsg);
+
+
+
 
     msg[4]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y + 20);
 
@@ -2524,17 +3236,17 @@ void BOOK::Disp02()
     sprintf(s0, D_006D9760, num1);
     strcpy(s1, (char*)s0);
 
+
+
     SetKanjiType(msg[4], 1);
 
-    if (countOver) {
-        msg[4]->SetColor(18);
-    }
-    else {
-        msg[4]->SetColor(7);
-    }
-    msg[4]->Disp(s1);
+    if (countOver) msg[4]->SetColor(18);
+    else { msg[4]->SetColor(7);
+    } msg[4]->Disp(s1);
+
 
     msg[4]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 1) {
@@ -2550,12 +3262,19 @@ void BOOK::Disp02()
                 DispBookHelp(this, &BookHelp21);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
+
+
 
     if (sel == 2) {
         curX = x;
@@ -2572,13 +3291,12 @@ void BOOK::Disp02()
     checkValue[2] = CheckBookLimit(2, num2);
 
     msg[5]->SetDrawPos(x, y + 40);
-    if (countOver) {
-        msg[5]->SetColor(18);
-    }
-    else {
-        msg[5]->SetColor(7);
-    }
+    if (countOver) msg[5]->SetColor(18);
+    else { msg[5]->SetColor(7); }
     msg[5]->Disp(bookMagicCircleAllOpenMsg2);
+
+
+
 
     msg[6]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y + 40);
 
@@ -2587,17 +3305,17 @@ void BOOK::Disp02()
     sprintf(s0, D_006D9760, num2);
     strcpy(s1, (char*)s0);
 
+
+
     SetKanjiType(msg[6], 1);
 
-    if (countOver) {
-        msg[6]->SetColor(18);
-    }
-    else {
-        msg[6]->SetColor(7);
-    }
-    msg[6]->Disp(s1);
+    if (countOver) msg[6]->SetColor(18);
+    else { msg[6]->SetColor(7);
+    } msg[6]->Disp(s1);
+
 
     msg[6]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 2) {
@@ -2613,12 +3331,18 @@ void BOOK::Disp02()
                 DispBookHelp(this, &BookHelp22);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
+
 }
 
 #line 3969
@@ -2692,6 +3416,7 @@ static inline ccKanji** ListMessages(BOOK* book)
 
 ccMsgData BookHelp30 = { 0x100, 0 };
 
+#line 4092
 // Ryu Book III: characters, trade counts; sub-window lists items
 void BOOK::Disp03()
 {
@@ -2709,46 +3434,60 @@ void BOOK::Disp03()
     memset(s1, 0, 128);
     memset(help, 0, 128);
 
+
     x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle3) / 2 * 20) / 2;
     y = BookOfs[type * 3] + 10;
     title->SetDrawPos(x, y);
     title->SetColor(7);
     title->Disp(bookTitle3);
 
+
     x = ListX(type);
 
     y = BookOfs[type * 3] + 50;
 
     if (!isSubWinOpen) {
+
         y += 60;
 
         tradeNum = 0;
-        for (i = 0; i < 76; i++) {
-            tradeNum += charData[i].tradeNum;
-        }
+        for (i = 0; i < 76; i++) tradeNum += charData[i].tradeNum;
 
         for (i = 0; i < scrollInfo.pageIndexNum; i++) {
-            ccKanji*& message = ListMessages(this)[i];
-            message->SetDrawPos(x, y); // FAKEMATCH: keeps the slot across draw calls
+
+            ccKanji*& message = ListMessages(this)[i]; message->SetDrawPos(x, y); // FAKEMATCH: keeps the slot across draw calls
             message->SetColor(7);
-            if (charData[i + scrollInfo.pageTop].isFriend == -1) {
-                message->SetColor(16);
-            }
+            if (charData[i + scrollInfo.pageTop].isFriend == -1) message->SetColor(16);
 
             if (sel == 2 && scrollInfo.allIndex == i + scrollInfo.pageTop) {
                 curX = x;
                 curY = y;
             }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             sprintf(s0, "     %s", charData[i + scrollInfo.pageTop].name);
             strcpy(s1, (char*)s0);
             message->Disp(s1);
 
+
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x, y);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
-            if (charData[i + scrollInfo.pageTop].isFriend == -1) {
-                msg[i + scrollInfo.pageIndexNum]->SetColor(16);
-            }
+            if (charData[i + scrollInfo.pageTop].isFriend == -1) msg[i + scrollInfo.pageIndexNum]->SetColor(16);
 
             sprintf(s0, "%.2d:                       %2d", i + scrollInfo.pageTop + 1, charData[i + scrollInfo.pageTop].tradeNum);
             strcpy(s1, (char*)s0);
@@ -2761,7 +3500,14 @@ void BOOK::Disp03()
 
         now = scrollInfo.allIndex;
 
+
         charNum = CountChar(charData);
+
+
+
+
+
+
 
         checkValue[0] = CheckBookLimit(0, charNum);
         if (volumeNum == 4 && charNum == 76) {
@@ -2774,30 +3520,31 @@ void BOOK::Disp03()
             curY = y;
         }
         msg[scrollInfo.pageIndexNum * 2]->SetDrawPos(x, y);
-        if (countOver) {
+        if (countOver)
             msg[scrollInfo.pageIndexNum * 2]->SetColor(18);
-        }
         else {
             msg[scrollInfo.pageIndexNum * 2]->SetColor(7);
         }
         msg[scrollInfo.pageIndexNum * 2]->Disp(bookCharList);
         num = 0;
 
+
         msg[scrollInfo.pageIndexNum * 2 + 1]->SetDrawPos(x + ccKanjiStrWidth(bookTradeTotal, 0) + num, y);
 
-        if (countOver) {
+        if (countOver)
             msg[scrollInfo.pageIndexNum * 2 + 1]->SetColor(18);
-        }
         else {
             msg[scrollInfo.pageIndexNum * 2 + 1]->SetColor(7);
-        }
-        itoa(s0, charNum);
+        } itoa(s0, charNum);
+
+
 
         strcat(s0, "/76");
         SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 1], 1);
 
         strcpy(s1, (char*)s0);
         msg[scrollInfo.pageIndexNum * 2 + 1]->Disp(s1);
+
 
         msg[scrollInfo.pageIndexNum * 2 + 1]->kt = 0;
 
@@ -2812,6 +3559,9 @@ void BOOK::Disp03()
                     DispBookHelp(this, &BookHelp30);
                 }
                 else if (!wait) {
+
+
+
                     BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                     DispBookHelp(this, &BookCounterStopHelpMsg);
@@ -2820,20 +3570,28 @@ void BOOK::Disp03()
         }
 
         if (countOver) {
+
             if (volumeNum == 4) {
-                if (CharComplete(charData) == 999999999) {
-                    checkValue[2] = 999999999;
-                }
+                if (CharComplete(charData) == 999999999) checkValue[2] = 999999999;
             }
         }
+
 
         if (sel == 1) {
             curX = x;
             curY = y + 20;
         }
 
+
+
+
+
+
+
+
         checkValue[1] = CheckBookLimit(1, tradeNum);
         if (!countOver) {
+
             if (volumeNum == 4) {
                 if (TradeComplete(charData) == 999999999) {
                     checkValue[3] = 999999999;
@@ -2842,31 +3600,35 @@ void BOOK::Disp03()
             }
         }
 
+
         msg[scrollInfo.pageIndexNum * 2 + 2]->SetDrawPos(x, y + 20);
-        if (countOver) {
+        if (countOver)
             msg[scrollInfo.pageIndexNum * 2 + 2]->SetColor(18);
-        }
         else {
             msg[scrollInfo.pageIndexNum * 2 + 2]->SetColor(7);
         }
         msg[scrollInfo.pageIndexNum * 2 + 2]->Disp(bookTradeTotal);
 
+
+
         msg[scrollInfo.pageIndexNum * 2 + 3]->SetDrawPos(x + ccKanjiStrWidth(bookTradeTotal, 0) + 24, y + 20);
 
-        if (countOver) {
+        if (countOver)
             msg[scrollInfo.pageIndexNum * 2 + 3]->SetColor(18);
-        }
         else {
             msg[scrollInfo.pageIndexNum * 2 + 3]->SetColor(7);
-        }
-        sprintf(s0, "%4d", tradeNum);
+        } sprintf(s0, "%4d", tradeNum);
+
+
 
         SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 3], 1);
 
         strcpy(s1, (char*)s0);
         msg[scrollInfo.pageIndexNum * 2 + 3]->Disp(s1);
 
+
         msg[scrollInfo.pageIndexNum * 2 + 3]->kt = 0;
+
 
         if (helpDisp) {
             if (sel == 1) {
@@ -2879,6 +3641,9 @@ void BOOK::Disp03()
                     DispBookHelp(this, &BookHelp30);
                 }
                 else if (!wait) {
+
+
+
                     BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                     DispBookHelp(this, &BookCounterStopHelpMsg);
@@ -2886,11 +3651,20 @@ void BOOK::Disp03()
             }
         }
 
+
+
         charNum = charData[now].tradeNum;
         if (helpDisp) {
             if (sel == 2) {
                 itoa_ns(s0, charNum);
                 strcpy(s1, (char*)s0);
+
+
+
+
+
+
+
 
                 strcpy(help, bookTradeMsg2);
                 strcat(help, s1);
@@ -2904,26 +3678,49 @@ void BOOK::Disp03()
                 if (!msgDispFlag) {
                     ccMsg->DispMsg(&BookHelp30, 0);
 
+
+
+
                     button->SetPos(71.0f, 396.0f);
                     button->DispButton(3);
                 }
             }
         }
 
+
+
+
+
+
         win->SetDrawPos(BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 90);
         win->DispLineH(13);
+
+
     }
     else {
+
+
+
+
+
+
+
+
         msg[1]->SetDrawPos(x, y);
         msg[1]->SetColor(7);
         msg[1]->Disp(charData[now].name);
 
         if (charData[now].isOnline > 0) {
+
+
+
             msg[2]->SetDrawPos(x + 196, y);
 
             msg[2]->SetColor(2);
             msg[2]->Disp(bookOnLine);
         }
+
+
 
         x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTradeItem) / 2 * 14) / 2;
         msg[3]->SetDrawPos(x, y + 20);
@@ -2932,19 +3729,18 @@ void BOOK::Disp03()
         msg[3]->Disp(bookTradeItem);
         y += 40;
 
+
         x = BOOK_WIN_X(type) + 28;
         for (i = 0; i < 8; i++) {
             msg[i + 4]->SetDrawPos(x, y);
             msg[i + 4]->SetColor(7);
-            if (charData[now].item[i].id != -1) {
+            if (charData[now].item[i].id != -1)
                 msg[i + 4]->Disp(ccGetItemName(&charData[now].item[i]));
-            }
 
             msg[i + 12]->SetDrawPos(x + 140, y);
             msg[i + 12]->SetColor(7);
-            if (charData[now].item[i + 8].id != -1) {
+            if (charData[now].item[i + 8].id != -1)
                 msg[i + 12]->Disp(ccGetItemName(&charData[now].item[i + 8]));
-            }
 
             y += 20;
         }
@@ -2955,8 +3751,13 @@ void BOOK::Disp03()
         ccMsg->DispMsg(&BookHelp30, 0);
         button->SetPos(71.0f, 372.0f);
 
+
+
         button->DispButton(0);
     }
+
+
+
 }
 
 #line 4257
@@ -2995,6 +3796,7 @@ static inline int EnemyComplete(ENEMYINFO* data)
 
 ccMsgData BookHelp40 = { 0x100, 0 };
 
+#line 4439
 // Ryu Book IV: monsters, kill counts; sub-window shows one monster
 void BOOK::Disp04()
 {
@@ -3015,40 +3817,62 @@ void BOOK::Disp04()
     memset(s1, 0, 128);
     memset(help, 0, 128);
 
+
     x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle4) / 2 * 20) / 2;
     y = BookOfs[type * 3] + 10;
     title->SetDrawPos(x, y);
     title->SetColor(7);
     title->Disp(bookTitle4);
 
+
     x = ListX(type);
 
     y = BookOfs[type * 3] + 50;
 
+
     if (!isSubWinOpen) {
+
+
         y += 40;
 
         for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
-            ccKanji*& message = ListMessages(this)[i];
-            message->SetDrawPos(x, y); // FAKEMATCH: keeps the slot across draw calls
+
+
+            ccKanji*& message = ListMessages(this)[i]; message->SetDrawPos(x, y); // FAKEMATCH: keeps the slot across draw calls
             message->SetColor(7);
-            if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
-                message->SetColor(16);
-            }
+            if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) { message->SetColor(16); }
+
 
             if (sel == 1 && scrollInfo.allIndex == i - 1 + scrollInfo.pageTop) {
                 curX = x;
                 curY = y;
             }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             sprintf(s0, "      %s", enemyData[i + scrollInfo.pageTop - 1].name);
             message->Disp(s0);
 
+
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x, y);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
-            if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
-                msg[i + scrollInfo.pageIndexNum]->SetColor(16);
-            }
+            if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) { msg[i + scrollInfo.pageIndexNum]->SetColor(16); }
 
             sprintf(s0, "%.3d:                      %2d", i + scrollInfo.pageTop, enemyData[i + scrollInfo.pageTop - 1].killCnt);
             strcpy(s1, (char*)s0);
@@ -3060,11 +3884,19 @@ void BOOK::Disp04()
         }
         now = scrollInfo.allIndex;
 
+
         enemyNum = CountEnemy(enemyData);
+
+
+
+
+
+
 
         checkValue[0] = CheckBookLimit(0, enemyNum);
 
         y = BookOfs[type * 3] + 50;
+
 
         killNum = EnemyComplete(enemyData);
         checkValue[1] = EnemyComplete(enemyData);
@@ -3078,12 +3910,13 @@ void BOOK::Disp04()
         }
 
         msg[0]->SetDrawPos(x, y);
-        if (!countOver) {
-            msg[0]->SetColor(7);
+        if (!countOver) { msg[0]->SetColor(7); }
+        else { msg[0]->SetColor(18);
         }
-        else {
-            msg[0]->SetColor(18);
-        }
+
+
+
+
 
         sprintf(s0, "%s       %4d/%d", bookEnemyList, enemyNum, 303);
         strcpy(s1, (char*)s0);
@@ -3096,9 +3929,16 @@ void BOOK::Disp04()
             curY = y;
         }
 
+
         if (helpDisp) {
             if (sel == 0) {
                 if (!countOver) {
+
+
+
+
+
+
                     BookHelp40.emode = 0x100;
                     sprintf(s0, D_006D9738, bookEnemyListMsg0, enemyNum, bookEnemyListMsg1);
                     strcpy(help, (char*)s0);
@@ -3109,6 +3949,9 @@ void BOOK::Disp04()
                     DispBookHelp(this, &BookHelp40);
                 }
                 else if (!wait) {
+
+
+
                     BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                     DispBookHelp(this, &BookCounterStopHelpMsg);
@@ -3116,11 +3959,24 @@ void BOOK::Disp04()
             }
         }
 
+
+
         if (helpDisp) {
             if (sel != 0) {
                 num = enemyData[now].killCnt;
                 itoa_ns(s0, num);
                 strcpy(s1, (char*)s0);
+
+
+
+
+
+
+
+
+
+
+
 
                 BookHelp40.emode = 0x100;
                 strcpy(help, bookEnemySlainMsg0);
@@ -3138,19 +3994,34 @@ void BOOK::Disp04()
             }
         }
 
+
+
         win->SetDrawPos(BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
         win->DispLineH(13);
+
     }
     else {
+
+
+
+
+
+
+
         msg[1]->SetDrawPos(x + 42, y);
         msg[1]->SetColor(7);
         strcpy(s0, bookEnemyName);
         strcat(s0, enemyData[now].name);
         msg[1]->Disp(s0);
 
+
+
+
+
         msg[2]->SetDrawPos(x, y + 40);
         msg[2]->SetColor(7);
         msg[2]->Disp(bookEnemyData);
+
 
         msg[3]->SetDrawPos(x, y + 60);
         msg[3]->SetColor(7);
@@ -3160,6 +4031,7 @@ void BOOK::Disp04()
         itoa(s0, enemyTbl[now].param.base.level);
         strcpy(s1, (char*)s0);
         msg[4]->Disp(s1);
+
 
         msg[5]->SetDrawPos(x, y + 80);
         msg[5]->SetColor(7);
@@ -3181,12 +4053,12 @@ void BOOK::Disp04()
             s0[4] = 0;
 
             strcpy(s1, (char*)s0);
-        }
-        else {
+        } else {
             itoa(s0, hp);
             strcpy(s1, (char*)s0);
         }
         msg[6]->Disp(s1);
+
 
         msg[7]->SetDrawPos(x, y + 100);
         msg[7]->SetColor(7);
@@ -3196,26 +4068,26 @@ void BOOK::Disp04()
 
         sp = enemyTbl[now].param.maxSP; // Retail: empty five-digit case; value formatted twice
         if (sp > 9999) { // FAKEMATCH
-            num = sp;
-        }
-        itoa(s0, sp);
+            num = sp; } itoa(s0, sp);
         itoa(s0, sp);
         strcpy(s1, (char*)s0);
         msg[8]->Disp(s1);
+
+
+
 
         msg[9]->SetDrawPos(x, y + 140);
         msg[9]->SetColor(7);
         msg[9]->Disp(bookEnemySKILL);
 
+
         msg[10]->SetDrawPos(x, y + 160);
         msg[10]->SetColor(7);
         if (enemyTbl[now].param.base.id == 203 || enemyTbl[now].param.base.id == 204 || enemyTbl[now].param.base.id == 205 || enemyTbl[now].param.base.id == 206) {
             msg[10]->Disp(bookEnemyUnknown);
-        }
-        else if (enemyTbl[now].skill.mag0) {
+        } else if (enemyTbl[now].skill.mag0) {
             msg[10]->Disp(skillTbl[enemyTbl[now].skill.mag0].name);
-        }
-        else {
+        } else {
             msg[10]->Disp(bookNothing);
         }
 
@@ -3225,9 +4097,15 @@ void BOOK::Disp04()
             msg[11]->Disp(skillTbl[enemyTbl[now].skill.mag1].name);
         }
 
+
         x = ListX(type);
 
         y = BookOfs[type * 3] + 50;
+
+
+
+
+
 
         msg[12]->SetDrawPos(x + 126, y + 40);
         msg[12]->SetColor(7);
@@ -3243,12 +4121,11 @@ void BOOK::Disp04()
 
                 msg[i + 13]->Disp(ccGetItemName(category >> 16, id));
             }
-            else if (i == 0) {
-                msg[i + 13]->Disp(bookNothing);
-            }
+            else if (i == 0) { msg[i + 13]->Disp(bookNothing); }
 
             y += 20;
         }
+
 
         win->SetDrawPos(BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
         win->DispLineH(14);
@@ -3259,6 +4136,7 @@ void BOOK::Disp04()
         win->SetDrawPos(BOOK_WIN_X(type) + 140, BookOfs[type * 3] + 77);
         win->DispLineV(7);
 
+
         x = BOOK_WIN_X(type) + 35;
         y = BookOfs[type * 3] + 250;
         msg[16]->SetDrawPos(x, y);
@@ -3267,8 +4145,7 @@ void BOOK::Disp04()
             msg[16]->Disp(bookEnemyWeak0);
         }
         else if (enemyTbl[now].param.pDefPP < enemyTbl[now].param.mDefPP) {
-            msg[16]->Disp(bookEnemyWeak1);
-        }
+            msg[16]->Disp(bookEnemyWeak1); }
         else {
             msg[16]->Disp(bookEnemyWeak2);
         }
@@ -3277,7 +4154,9 @@ void BOOK::Disp04()
         {
             WORDPARAM* wordparam;
 
+
             short* id = saveData->GetEnemyKillArea(now);
+
 
             strcpy(s0, "#B");
 
@@ -3320,31 +4199,36 @@ void BOOK::Disp04()
         BookHelp40.str[3] = s1;
         ccMsg->DispMsg(&BookHelp40, 0);
 
+
+
+
+
+
         button->SetPos(55.0f, 416.0f);
         button->DispButton(0);
     }
+
+
 }
 
 #line 4549
 
+#line 4839
 // Ryu Book V: gifts given to each party member
 void BOOK::Disp05()
 {
-    int i;
-    int x;
-    int y;
-    int num;
-    int hour;
-    int min;
-    int sec;
-    int money;
-    char s0[128];
-    char s1[128];
-    char s2[128];
-    char s3[128];
-    char s4[128];
-    char time[128];
+    int i; int x; int y; int num; int hour;
+    int min; int sec;
+    int money; char s0[128];
+    char s1[128]; char s2[128];
+    char s3[128]; char s4[128]; char time[128];
     money = 0;
+
+
+
+
+
+
 
     memset(s0, 0, 128);
     memset(s1, 0, 128);
@@ -3352,6 +4236,7 @@ void BOOK::Disp05()
     memset(s3, 0, 128);
     memset(s4, 0, 128);
     memset(time, 0, 128);
+
 
     x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle5) / 2 * 20) / 2;
     y = BookOfs[type * 3] + 10;
@@ -3363,6 +4248,7 @@ void BOOK::Disp05()
 
     y = BookOfs[type * 3] + 50;
 
+
     y += 40;
     for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
         x = BOOK_WIN_X(type) + 28;
@@ -3373,34 +4259,52 @@ void BOOK::Disp05()
             curY = y;
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         msg[i + 1]->SetDrawPos(x, y);
 
         msg[i + 1]->SetColor(7);
-        if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) {
-            msg[i + 1]->SetColor(0);
-        }
+        if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) msg[i + 1]->SetColor(0);
 
         msg[i + 1]->Disp(charData[i + scrollInfo.pageTop - 1].name);
+
+
+
 
         msg[i + scrollInfo.pageIndexNum + 1]->SetDrawPos(x + 154, y);
         sprintf(s0, "%7d", charData[i + scrollInfo.pageTop - 1].present);
         strcpy(s1, (char*)s0);
         strcat(s1, bookGP);
         msg[i + scrollInfo.pageIndexNum + 1]->SetColor(7);
-        if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) {
-            msg[i + scrollInfo.pageIndexNum + 1]->SetColor(0);
-        }
+        if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) msg[i + scrollInfo.pageIndexNum + 1]->SetColor(0);
 
         SetKanjiType(msg[i + scrollInfo.pageIndexNum + 1], 1);
         msg[i + scrollInfo.pageIndexNum + 1]->Disp(s1);
         msg[i + scrollInfo.pageIndexNum + 1]->kt = 0;
 
+
         y += 20;
     }
 
-    for (i = 0; i < 20; i++) {
+
+    for (i = 0; i < 20; i++)
         money += charData[i].present;
-    }
 
     x = BOOK_WIN_X(type) + 28;
     y = BookOfs[type * 3] + 50;
@@ -3409,15 +4313,28 @@ void BOOK::Disp05()
         curY = y;
     }
 
+
+
+
+
+
+
+
     checkValue[0] = CheckBookLimit(0, money);
 
     msg[0]->SetDrawPos(x, y);
 
+
+
+
+
+
+
+
     if (!countOver) {
         msg[0]->SetColor(7);
         msg[1]->SetColor(7);
-    }
-    else {
+    } else {
         msg[0]->SetColor(18);
         msg[1]->SetColor(18);
     }
@@ -3427,6 +4344,7 @@ void BOOK::Disp05()
     SetKanjiType(msg[1], 1);
     msg[1]->Disp(s0);
     msg[1]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 0) {
@@ -3446,12 +4364,17 @@ void BOOK::Disp05()
                 DispBookHelp(this, &BookHelp50);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
 
     if (helpDisp) {
         if (sel != 0) {
@@ -3493,14 +4416,24 @@ void BOOK::Disp05()
             BookHelp50.str[2] = s2;
             BookHelp50.str[3] = s3;
 
+
             DispBookHelp(this, &BookHelp50);
         }
     }
 
+
+
+
+
+
     win->SetDrawPos(BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
     win->DispLineH(13);
-}
 
+
+}
+#line 4691
+
+#line 5056
 // Ryu Book VI: treasure, object and idol counts
 void BOOK::Disp06()
 {
@@ -3517,11 +4450,13 @@ void BOOK::Disp06()
     memset(s1, 0, 128);
     memset(help, 0, 128);
 
+
     x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle6) / 2 * 20) / 2;
     y = BookOfs[type * 3] + 10;
     title->SetDrawPos(x, y);
     title->SetColor(7);
     title->Disp(bookTitle6);
+
 
     x = BOOK_WIN_X(type) + 28;
 
@@ -3542,35 +4477,28 @@ void BOOK::Disp06()
 
     checkValue[0] = CheckBookLimit(0, num0);
 
-    if (countOver) {
-        msg[1]->SetColor(18);
-    }
-    else {
-        msg[1]->SetColor(7);
-    }
+    if (countOver) msg[1]->SetColor(18);
+    else { msg[1]->SetColor(7); }
     msg[1]->Disp(bookBoxOpen);
 
     msg[2]->SetDrawPos(x + 250, y);
-    if (sel == 0) {
-        msg[2]->SetColor(6);
-    }
-    else {
-        msg[2]->SetColor(7);
+    if (sel == 0) msg[2]->SetColor(6);
+    else { msg[2]->SetColor(7);
     }
     sprintf(s0, D_006D9760, num0);
     strcpy(s1, (char*)s0);
 
+
+
     SetKanjiType(msg[2], 1);
 
-    if (countOver) {
-        msg[2]->SetColor(18);
-    }
-    else {
-        msg[2]->SetColor(7);
-    }
-    msg[2]->Disp(s1);
+    if (countOver) msg[2]->SetColor(18);
+    else { msg[2]->SetColor(7);
+    } msg[2]->Disp(s1);
+
 
     msg[2]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 0) {
@@ -3586,12 +4514,18 @@ void BOOK::Disp06()
                 DispBookHelp(this, &BookHelp60);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
+
 
     if (sel == 1) {
         curX = x;
@@ -3608,31 +4542,27 @@ void BOOK::Disp06()
 
     checkValue[1] = CheckBookLimit(1, num1);
     msg[3]->SetDrawPos(x, y + 20);
-    if (countOver) {
-        msg[3]->SetColor(18);
-    }
-    else {
-        msg[3]->SetColor(7);
-    }
+    if (countOver) msg[3]->SetColor(18);
+    else { msg[3]->SetColor(7); }
     msg[3]->Disp(bookBreakCnt);
 
 
     sprintf(s0, D_006D9760, num1);
     strcpy(s1, (char*)s0);
 
+
+
     SetKanjiType(msg[4], 1);
 
     msg[4]->SetDrawPos(x + 250, y + 20);
     msg[4]->SetColor(7);
-    if (countOver) {
-        msg[4]->SetColor(18);
-    }
-    else {
-        msg[4]->SetColor(7);
-    }
-    msg[4]->Disp(s1);
+    if (countOver) msg[4]->SetColor(18);
+    else { msg[4]->SetColor(7);
+    } msg[4]->Disp(s1);
+
 
     msg[4]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 1) {
@@ -3648,12 +4578,18 @@ void BOOK::Disp06()
                 DispBookHelp(this, &BookHelp61);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
+
 
     if (sel == 2) {
         curX = x;
@@ -3671,30 +4607,26 @@ void BOOK::Disp06()
 
     checkValue[2] = CheckBookLimit(2, num2);
     msg[5]->SetDrawPos(x, y + 40);
-    if (countOver) {
-        msg[5]->SetColor(18);
-    }
-    else {
-        msg[5]->SetColor(7);
-    }
+    if (countOver) msg[5]->SetColor(18);
+    else { msg[5]->SetColor(7); }
     msg[5]->Disp(bookIdolCnt);
 
 
     sprintf(s0, D_006D9760, num2);
     strcpy(s1, (char*)s0);
 
+
+
     SetKanjiType(msg[6], 1);
 
     msg[6]->SetDrawPos(x + 250, y + 40);
-    if (countOver) {
-        msg[6]->SetColor(18);
-    }
-    else {
-        msg[6]->SetColor(7);
-    }
-    msg[6]->Disp(s1);
+    if (countOver) msg[6]->SetColor(18);
+    else { msg[6]->SetColor(7);
+    } msg[6]->Disp(s1);
+
 
     msg[6]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 2) {
@@ -3710,16 +4642,23 @@ void BOOK::Disp06()
                 DispBookHelp(this, &BookHelp62);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
+
 }
 
 #line 4850
 
+#line 5275
 // Ryu Book VII: fountain visits and symbols
 void BOOK::Disp07()
 {
@@ -3734,11 +4673,13 @@ void BOOK::Disp07()
     memset(s1, 0, 128);
     memset(help, 0, 128);
 
+
     x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle7) / 2 * 20) / 2;
     y = BookOfs[type * 3] + 10;
     title->SetDrawPos(x, y);
     title->SetColor(7);
     title->Disp(bookTitle7);
+
 
     x = BOOK_WIN_X(type) + 28;
 
@@ -3748,6 +4689,7 @@ void BOOK::Disp07()
     msg[7]->SetColor(7);
     msg[7]->Disp(bookFountain);
 
+
     if (sel == 0) {
         curX = x;
         curY = y + 20;
@@ -3755,32 +4697,35 @@ void BOOK::Disp07()
 
     num = saveData->GetFountainCount(0);
 
+
+
+
+
+
+
     checkValue[0] = CheckBookLimit(0, num);
     msg[1]->SetDrawPos(x, y + 20);
-    if (countOver) {
-        msg[1]->SetColor(18);
-    }
-    else {
-        msg[1]->SetColor(7);
-    }
-    msg[1]->Disp(bookMush);
+    if (countOver) msg[1]->SetColor(18);
+    else { msg[1]->SetColor(7);
+    } msg[1]->Disp(bookMush);
 
     msg[2]->SetDrawPos(x + 168, y + 20);
-    if (countOver) {
-        msg[2]->SetColor(18);
-    }
-    else {
-        msg[2]->SetColor(7);
+    if (countOver) msg[2]->SetColor(18);
+    else { msg[2]->SetColor(7);
     }
     sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
+
+
 
     msg[2]->SetDrawPos(x + 182, y + 20);
     SetKanjiType(msg[2], 1);
 
     msg[2]->Disp(s1);
 
+
     msg[2]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 0) {
@@ -3793,17 +4738,26 @@ void BOOK::Disp07()
                 strcat(help, s1);
                 strcat(help, bookEncountMsg2);
 
+
+
                 BookHelp70.str[3] = help;
 
                 DispBookHelp(this, &BookHelp70);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
+
+
 
     if (sel == 1) {
         curX = x;
@@ -3812,32 +4766,35 @@ void BOOK::Disp07()
 
     num = saveData->GetFountainCount(1);
 
+
+
+
+
+
+
     checkValue[1] = CheckBookLimit(1, num);
     msg[3]->SetDrawPos(x, y + 40);
-    if (countOver) {
-        msg[3]->SetColor(18);
-    }
-    else {
-        msg[3]->SetColor(7);
-    }
+    if (countOver) msg[3]->SetColor(18);
+    else { msg[3]->SetColor(7); }
     msg[3]->Disp(bookGranpa);
 
 
     sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
+
+
+
     msg[4]->SetDrawPos(x + 182, y + 40);
     SetKanjiType(msg[4], 1);
 
-    if (countOver) {
-        msg[4]->SetColor(18);
-    }
-    else {
-        msg[4]->SetColor(7);
-    }
-    msg[4]->Disp(s1);
+    if (countOver) msg[4]->SetColor(18);
+    else { msg[4]->SetColor(7);
+    } msg[4]->Disp(s1);
+
 
     msg[4]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 1) {
@@ -3850,17 +4807,26 @@ void BOOK::Disp07()
                 strcat(help, s1);
                 strcat(help, bookEncountMsg2);
 
+
+
                 BookHelp71.str[3] = help;
 
                 DispBookHelp(this, &BookHelp71);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
+
+
 
     if (sel == 2) {
         curX = x;
@@ -3869,33 +4835,36 @@ void BOOK::Disp07()
 
     num = saveData->symbolCount;
 
+
+
+
+
+
+
     checkValue[2] = CheckBookLimit(2, num);
 
     msg[5]->SetDrawPos(x, y + 80);
-    if (countOver) {
-        msg[5]->SetColor(18);
-    }
-    else {
-        msg[5]->SetColor(7);
-    }
+    if (countOver) msg[5]->SetColor(18);
+    else { msg[5]->SetColor(7); }
     msg[5]->Disp(bookSymbl);
 
 
     sprintf(s0, D_006D9760, num);
     strcpy(s1, (char*)s0);
 
+
+
+
     msg[6]->SetDrawPos(x + 182, y + 80);
     SetKanjiType(msg[6], 1);
 
-    if (countOver) {
-        msg[6]->SetColor(18);
-    }
-    else {
-        msg[6]->SetColor(7);
-    }
-    msg[6]->Disp(s1);
+    if (countOver) msg[6]->SetColor(18);
+    else { msg[6]->SetColor(7);
+    } msg[6]->Disp(s1);
+
 
     msg[6]->kt = 0;
+
 
     if (helpDisp) {
         if (sel == 2) {
@@ -3911,13 +4880,20 @@ void BOOK::Disp07()
                 DispBookHelp(this, &BookHelp72);
             }
             else if (!wait) {
+
+
+
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
     }
+
+
+
 }
+#line 5007
 
 // Grunty food gimmick IDs start at 26
 static inline int FoodCount(int id)
@@ -3952,6 +4928,7 @@ static inline int FoodComplete()
     return 999999999;
 }
 
+#line 5509
 // Ryu Book VIII: Grunty and Grunty food lists
 void BOOK::Disp08()
 {
@@ -3969,11 +4946,13 @@ void BOOK::Disp08()
     memset(s1, 0, 128);
     memset(s2, 0, 128);
 
+
     x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle8) / 2 * 20) / 2;
     y = BookOfs[type * 3] + 10;
     title->SetDrawPos(x, y);
     title->SetColor(7);
     title->Disp(bookTitle8);
+
 
     x = BOOK_WIN_X(type) + 28;
 
@@ -3981,6 +4960,7 @@ void BOOK::Disp08()
 
     switch (isSubWinOpen) {
     case 0:
+
 
         msg[0]->SetDrawPos(x, y);
         msg[0]->SetColor(7);
@@ -3992,10 +4972,14 @@ void BOOK::Disp08()
             BookHelp80.str[2] = bookCharMsg2;
             button->SetPos(71.0f, 394.0f);
 
+
+
             button->DispButton(3);
 
             ccMsg->DispMsg(&BookHelp80, 0);
         }
+
+
 
         msg[1]->SetDrawPos(x, y + 20);
         msg[1]->SetColor(7);
@@ -4007,13 +4991,32 @@ void BOOK::Disp08()
             BookHelp81.str[2] = bookCharMsg2;
             button->SetPos(71.0f, 394.0f);
 
+
+
             button->DispButton(3);
+
 
             ccMsg->DispMsg(&BookHelp81, 0);
         }
 
         break;
     case 1:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         msg[20]->SetDrawPos(x, y);
         msg[20]->SetColor(7);
@@ -4027,6 +5030,8 @@ void BOOK::Disp08()
         msg[22]->SetColor(7);
         msg[22]->Disp(bookPuchiCnt);
         y += 40;
+
+
 
         if (InuComplete() == 999999999) {
             countOver = 1;
@@ -4047,9 +5052,7 @@ void BOOK::Disp08()
                 msg[i]->SetColor(7);
             }
 
-            if (num) {
-                msg[i]->Disp(inu->base.name);
-            }
+            if (num) msg[i]->Disp(inu->base.name);
             else {
                 msg[i]->SetColor(16);
                 msg[i]->Disp(hiddenName);
@@ -4095,6 +5098,9 @@ void BOOK::Disp08()
         break;
     case 2:
 
+
+
+
         foodTotal = 0;
         for (i = 0; i < 16; i++) {
             foodTotal += saveData->pucciFoodCount[i];
@@ -4113,22 +5119,19 @@ void BOOK::Disp08()
 
             msg[i]->SetDrawPos(x, y);
             msg[i]->SetColor(7);
-            if (!num) {
-                msg[i]->SetColor(16);
-            }
-            if (!num) {
-                msg[i]->Disp(hiddenName);
-            }
-            else {
+            if (!num) msg[i]->SetColor(16);
+            if (!num) msg[i]->Disp(hiddenName); else {
                 msg[i]->Disp(gimmickTbl[i + 22 + scrollInfo.pageTop].param.base.name);
             }
 
             sprintf(s0, D_006D9760, num);
             strcpy(s1, (char*)s0);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
-            if (!num) {
-                msg[i + scrollInfo.pageIndexNum]->SetColor(16);
-            }
+            if (!num) msg[i + scrollInfo.pageIndexNum]->SetColor(16);
+
+
+
+
 
             strcat(s1, bookPuchiNum);
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x + 154, y);
@@ -4139,6 +5142,7 @@ void BOOK::Disp08()
             y += 20;
         }
 
+
         y = BookOfs[type * 3] + 50;
 
         checkValue[0] = CheckBookLimit(0, foodTotal);
@@ -4146,25 +5150,24 @@ void BOOK::Disp08()
             countOver = 0;
         }
 
+
+
+
+
+
+
+
         msg[33]->SetDrawPos(x, y);
-        if (!countOver) {
-            msg[33]->SetColor(7);
-        }
-        else {
-            msg[33]->SetColor(18);
-        }
+        if (!countOver) msg[33]->SetColor(7);
+        else { msg[33]->SetColor(18); }
         msg[33]->Disp(puchiFoodTotal);
 
         sprintf(s0, "%6d", foodTotal);
         strcpy(s1, (char*)s0);
         msg[34]->SetDrawPos(x + 146, y);
-        if (!countOver) {
-            msg[34]->SetColor(7);
-        }
-        else {
-            msg[34]->SetColor(18);
-        }
-        msg[34]->Disp(s1);
+        if (!countOver) msg[34]->SetColor(7);
+        else { msg[34]->SetColor(18);
+        } msg[34]->Disp(s1);
 
         if (sel == 0) {
             curX = x;
@@ -4176,11 +5179,19 @@ void BOOK::Disp08()
                     sprintf(s0, "%d%s%s", foodTotal, bookPuchiNum, bookCnt2);
                     strcpy(s1, (char*)s0);
 
+
+
+
+
                     strcpy(s0, s1);
                     strcat(s0, puchiFoodTotal2);
                     BookHelp82.str[1] = s0;
                     BookHelp82.str[2] = bookBackMsg;
                     BookHelp82.str[3] = 0;
+
+
+
+
 
                     button->SetPos(71.0f, 396.0f);
                     button->DispButton(0);
@@ -4188,12 +5199,26 @@ void BOOK::Disp08()
                     DispBookHelp(this, &BookHelp82);
                 }
                 else if (!wait) {
+
+
+
                     BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
 
                     DispBookHelp(this, &BookCounterStopHelpMsg);
                 }
+
             }
             else {
+
+
+
+
+
+
+
+
+
+
                 sprintf(s0, "%d%s", saveData->GetPucciFoodCount(now), bookPuchiFoodNum);
                 strcpy(s0, gimmickTbl[now + 22].param.base.name);
                 strcat(s0, bookPuchiFood);
@@ -4209,16 +5234,24 @@ void BOOK::Disp08()
 
         checkValue[1] = FoodComplete();
 
+
+
+
+
         win->SetDrawPos(BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
         win->DispLineH(11);
         break;
     }
+
+
+
 }
 
 #line 5231
 
 BOOK* book;
 
+#line 5813
 void ccThBookDelete(void*)
 {
     delete book;
@@ -4240,22 +5273,19 @@ static inline void BookMain(BOOK* b)
     }
 }
 
+#line 5818
 // param[0]: book number; param[1]: progress for the item menu
 void ccThBook(void* data)
 {
-    ccTscb* tsm;
-    int streamNum;
-    ccScFade* fd;
-    int fn;
-    int bgcol;
-    ccTscb* tsmStrm;
-    ccStream* ccs;
+    ccTscb* tsm; int streamNum; ccScFade* fd; int fn; int bgcol; ccTscb* tsmStrm; ccStream* ccs;
     tsm = (ccTscb*)data;
     tsm->name = "BOOK";
+
 
     SetDeleteFunc(tsm, ccThBookDelete, 0);
 
     tsm->Breath(1);
+
 
     streamNum = tsm->param[0] + 118;
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
@@ -4266,21 +5296,28 @@ void ccThBook(void* data)
         ccBreathThread(1);
     }
 
+
     ccMenu->StillOff();
 
+
     tsm->param[1] = 2;
+
 
     bgcol = ccSys->bgColor;
     ccSys->SetClearColor(0);
 
     ccBreathThread(2);
 
+
     fd->DeleteFade(fn);
+
 
     tsmStrm = ccStartThread(ccThExecuteStream, 0x41, 0x800);
     tsmStrm->param[0] = streamNum;
 
     ccBreathThread(2);
+
+
 
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
@@ -4290,14 +5327,26 @@ void ccThBook(void* data)
         ccBreathThread(1);
     }
 
+
+
+
+
     if (tsm->param[0] > 0) {
         // Later books recolour the shared cover texture
         char* clutname[8] = {
-            "CLT_x800bac1", "CLT_x800bac1c1", "CLT_x800bac1c2", "CLT_x800bac1c3", "CLT_x800bac1c4", "CLT_x800bac1c8", "CLT_x800bac1c6", "CLT_x800bac1c7",
+            "CLT_x800bac1",
+            "CLT_x800bac1c1",
+            "CLT_x800bac1c2",
+            "CLT_x800bac1c3",
+            "CLT_x800bac1c4",
+            "CLT_x800bac1c8",
+            "CLT_x800bac1c6",
+            "CLT_x800bac1c7",
         };
         ccClutChunk* clut;
 
         ccStream* ccsc = ccStream::GetCCSAdrs("str8800e");
+
 
         clut = (ccClutChunk*)GetChunk(ccsc, clutname[tsm->param[0]]);
         ccMaterial* mat = (ccMaterial*)ccsc->GetSubstAdrsF("MAT_clut", 0);
@@ -4305,6 +5354,10 @@ void ccThBook(void* data)
     }
 
     for (;;) {
+
+
+
+
         if (tsmStrm->param[0] == -1) {
             break;
         }
@@ -4314,16 +5367,136 @@ void ccThBook(void* data)
 
     fd->EntryFlash(12, 0x80608080, 0.0f, 0.0f, SCREEN_W, 448.0f);
 
+
     ccDeleteThread(tsmStrm);
+
 
     ccSys->SetClearColor(bgcol & 0xFFFFFF);
 
+
     tsm->param[1] = 1;
+
 
     ccMenu->StillOn();
 
+
+
     book = new BOOK(tsm->GetParamValue(0));
     ccSeOn(0x62);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     while (!book->exit) {
         tsm->Breath(1);
@@ -4331,7 +5504,5 @@ void ccThBook(void* data)
     }
     ccSeOn(0x13);
     tsm->param[1] = 0;
-    for (;;) {
-        tsm->Breath(1);
-    }
+    for (;;) tsm->Breath(1);
 }

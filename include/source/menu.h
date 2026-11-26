@@ -90,7 +90,7 @@ public:
     /* 0x10E */ signed short chatEquipStatus[2];
     /* 0x112 */ ccEquipment chatEquip[2];
     /* 0x12A */ signed short mailCnt;
-    // Adult grunties counted when the menu opens in town
+    // Mutation: adult grunties counted when the menu opens in town
     /* 0x12C */ signed short pgAdultCnt;
     /* 0x12E */ signed short protect[12];
     /* 0x146 */ signed short protectCnt[12];
@@ -105,6 +105,7 @@ public:
     /* 0x240 */ int itemNum;
     /* 0x244 */ int trapNum;
 
+    // Full member list, retail order, for the owning unit
     ccMenuCtrl();
     ~ccMenuCtrl();
     void InitMenuList();
@@ -258,7 +259,7 @@ public:
     void ItemBoxMenuT();
     void TransFieldMenu();
     void AreaInfoMenu();
-    // Grunty race entry and records, the item registry and its NPC
+    // Mutation: Grunty race entry and records, the item registry and its NPC
     void GusoRaceMenu();
     void GusoRaceMenuDisp();
     void GusoRecordMenu();

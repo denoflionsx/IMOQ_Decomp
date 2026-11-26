@@ -213,7 +213,7 @@ ccEvMsgData D_0065F690[2] = {
     { 0, 0, "For this outstanding achievement,\0we would like to present this\0to you." },
 };
 
-// The Flag Race results by placing (0 unplaced, 4 just outside, 5 prizes gone), then the
+// Mutation: the Flag Race results by placing (0 unplaced, 4 just outside, 5 prizes gone), then the
 // extra first place, the Grand Slam and a first record
 ccEvMsgData* raceResultMsgTbl[9] = {
     D_0065F5A0,
@@ -3762,7 +3762,7 @@ ccEvMsgData D_006637B8[1] = {
     { 0, 0, "Bell is weird. I have this feeling\0that she's an actress or someone\0famous." },
 };
 
-// Unused
+// Unused; retail's link dropped them
 ccEvMsgData pcMsg22_05[1];
 ccEvMsgData pcMsg22_15[1];
 ccEvMsgData pcMsg22_25[1];
@@ -3923,7 +3923,7 @@ ccEvMsgData D_00663A80[2] = {
     { 0, 0, "Don't catch it, and several people\0are going to die! Of course it's a\0train, so you'll die, too." },
 };
 
-// Unused
+// Unused; retail's link dropped them
 ccEvMsgData pcMsg23_05[1];
 ccEvMsgData pcMsg23_15[1];
 ccEvMsgData pcMsg23_25[1];
@@ -5917,7 +5917,7 @@ ccEvMsgData tpcMsg7_01[1] = {
 
 ccEvMsgData* tpcMsg7[1] = { tpcMsg7_01 };
 
-// Unused
+// Unused; retail's link dropped them
 ccEvMsgData tpcMsg8_01[1];
 ccEvMsgData* tpcMsg8[1] = { tpcMsg8_01 };
 ccEvMsgData tpcMsg9_01[1];

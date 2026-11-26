@@ -1,4 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area03.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 940 after 37
+#pragma name_counter 1039 after 114
+#pragma name_counter 1085 after 154
+#line 2
 #include "eetypes.h"
 #include "source/ccSaveData.h"
 #include "source/event.h"
@@ -27,10 +33,10 @@ LIGHT_INFO eventarea03Light[1] = {
     { 0, "LGT_se2_1lig1" },
 };
 
+#line 44
 EVENTAREA03::EVENTAREA03()
 {
-    int i;
-    int r;
+    int i; int r;
     int g;
     int b;
     sceVu0FVECTOR amb;
@@ -43,15 +49,23 @@ EVENTAREA03::EVENTAREA03()
 
     flag = saveData->gateListMark[game->GetServer()][1] & 0x800;
 
+
+
+
     ccs = ccStream::GetCCSAdrs("se2_1");
     r = 30;
     g = 30;
     b = 30;
 #pragma stale_hascall(0, 0, 0, 1, 1)
 
+
+
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
+
+
+
 
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -69,6 +83,9 @@ EVENTAREA03::EVENTAREA03()
     for (i = 0; i < modelNum; i++) {
         modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE03[i]);
     }
+
+
+
 
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -100,14 +117,22 @@ EVENTAREA03::EVENTAREA03()
         }
     }
 
+
+
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = 0;
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+
+
+
+
 
     sceVu0FVECTOR tpos = { 0.0f, 0.0f, 0.0f, 1.0f };
     worldman->SetStartPos(tpos);
 }
 
+#line 142
 EVENTAREA03::~EVENTAREA03()
 {
 }
@@ -125,8 +150,10 @@ void EVENTAREA03::DrawBG()
     bg[0]->SetMatrix_PosRotZYX(pos, rot);
 
     bg[0]->Draw();
+
 }
 
+#line 162
 void EVENTAREA03::DrawObj()
 {
 }
@@ -152,6 +179,7 @@ void EVENTAREA03::DrawFloor()
     return;
 }
 
+#line 190
 void EVENTAREA03::Draw()
 {
     int i;
@@ -166,6 +194,7 @@ void EVENTAREA03::Draw()
 
     if (!flag) {
         if (cnt == 0) {
+
             changeCamera(3);
             cameraSetView(area03CamViewStart, camID);
             cameraSetPos(area03CamPosStart, camID);
@@ -175,10 +204,9 @@ void EVENTAREA03::Draw()
             eventMng->MenuBan();
         }
         if (cnt < 140) {
+
             time = cnt / 120.0f;
-            if (time > 1.0f) {
-                time = 1.0f;
-            }
+            if (time > 1.0f) { time = 1.0f; }
 
             view[0] = area03CamViewStart[0] + time * (area03CamViewEnd[0] - area03CamViewStart[0]);
             view[1] = area03CamViewStart[1] + time * (area03CamViewEnd[1] - area03CamViewStart[1]);
@@ -200,6 +228,7 @@ void EVENTAREA03::Draw()
         }
         if (cnt == 141) {
             if (ccMsg->Check(0)) {
+
                 eventMng->MenuClr();
                 changeCamera(1);
                 game->ChangeArea(0, 1);
@@ -211,9 +240,7 @@ void EVENTAREA03::Draw()
     DrawFloor();
 
     for (i = 0; i < modelNum; i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
 }
 

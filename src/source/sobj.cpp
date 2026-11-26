@@ -12,10 +12,10 @@
 #include "system/system.h"
 #include "source/camera.h"
 
+#line 12
 STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
 {
-    int i;
-    ccDummyPosChunk* dmy;
+    int i; ccDummyPosChunk* dmy;
     ccDummyPosRotChunk* dmy2;
 
     clump = 0;
@@ -49,18 +49,13 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
     clip = info->clip;
     type = info->type;
 
-    if (anm) {
-        anm->SetMatrix_PosRotZYX(pos, rot);
-    }
-    if (clump) {
-        clump->SetMatrix_PosRotZYX(pos, rot);
-    }
+    if (anm) { anm->SetMatrix_PosRotZYX(pos, rot); }
+    if (clump) { clump->SetMatrix_PosRotZYX(pos, rot); }
 }
 
 STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
 {
-    int i;
-    ccDummyPosChunk* dmy;
+    int i; ccDummyPosChunk* dmy;
     ccDummyPosRotChunk* dmy2;
 
     clump = 0;
@@ -95,22 +90,15 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
     clip = info->clip;
     type = info->type;
 
-    if (anm) {
-        anm->SetMatrix_PosRotZYX(pos, rot);
-    }
-    if (clump) {
-        clump->SetMatrix_PosRotZYX(pos, rot);
-    }
+    if (anm) { anm->SetMatrix_PosRotZYX(pos, rot); }
+    if (clump) { clump->SetMatrix_PosRotZYX(pos, rot); }
 }
 
+#line 93
 STATICOBJECT::~STATICOBJECT()
 {
-    if (anm) {
-        delete anm;
-    }
-    if (clump) {
-        delete clump;
-    }
+    if (anm) { delete anm; }
+    if (clump) { delete clump; }
 }
 
 void STATICOBJECT::Draw()
@@ -125,25 +113,26 @@ void STATICOBJECT::Draw()
     l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
 
     if (l < clip || clip == 0.0f) {
+
         if (anm) {
             anm->AnimateForward();
             anm->Draw();
-        }
-        else {
+        } else {
             clump->Draw();
         }
     }
 }
 
+#line 121
 void STATICOBJECT::SetPos(float* p)
 {
     sceVu0CopyVector(pos, p);
 
     if (anm) {
         anm->SetMatrix_PosRotZYX(pos, rot);
-    }
-    else {
+    } else {
         clump->SetMatrix_PosRotZYX(pos, rot);
+
     }
 }
 
@@ -169,9 +158,7 @@ STATICMODEL::STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info)
 
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF(info->modelname, 0));
 
-    if (model->hit) {
-        EnableModelHit(model);
-    }
+    if (model->hit) EnableModelHit(model);
 
     if (info->posname) {
         switch (info->postype) {
@@ -189,13 +176,16 @@ STATICMODEL::STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info)
 
     clip = info->clip;
     type = info->type;
+
+
+
+
 }
 
+#line 179
 STATICMODEL::~STATICMODEL()
 {
-    if (model) {
-        delete model;
-    }
+    if (model) { delete model; }
 }
 
 // Fills a model's draw parameters for the active layer and draw environment
@@ -211,50 +201,57 @@ static inline void SetStaticDrawParam(ccDrawModelParam* p, float (*lw)[4], int p
     p->prim = prim;
 }
 
+#line 184
 void STATICMODEL::Draw()
 {
     struct S {
-        sceVu0FMATRIX local_world;
-        ccDrawModelParam param;
-    };
-    sceVu0FVECTOR lp;
-    sceVu0FVECTOR camPos;
-    float l;
-    S* s;
+        sceVu0FMATRIX local_world; ccDrawModelParam param;
+    }; sceVu0FVECTOR lp; sceVu0FVECTOR camPos;
+    float l; S* s;
     cameraGetPos(camPos, camID);
     sceVu0SubVector(lp, camPos, pos);
     l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
+
+
+
+
+
+
 
     s = (S*)ccSpadAlloc(sizeof(S));
 
     sceVu0UnitMatrix(s->local_world);
     sceVu0TransMatrix(s->local_world, s->local_world, pos);
 
+
     SetStaticDrawParam(&s->param, s->local_world, 0x2C);
 
     model->Draw(&s->param);
 
     ccSys->spadAdrs = (upointer)s;
-}
 
+}
+#line 218
+
+#line 214
 void STATICMODEL::DrawWithOutFog()
 {
-    struct S {
-        sceVu0FMATRIX local_world;
-        ccDrawModelParam param;
-    };
-    sceVu0FVECTOR lp;
-    float l;
-    S* s;
+    struct S { sceVu0FMATRIX local_world; ccDrawModelParam param; }; sceVu0FVECTOR lp; float l; S* s;
     ccTransPosW2P(lp, pos);
 
     l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
 
     if (l < clip || clip == 0.0f) {
+
+
+
+
+
         s = (S*)ccSpadAlloc(sizeof(S));
 
         sceVu0UnitMatrix(s->local_world);
         sceVu0TransMatrix(s->local_world, s->local_world, pos);
+
 
         SetStaticDrawParam(&s->param, s->local_world, 0xC);
 
@@ -263,18 +260,21 @@ void STATICMODEL::DrawWithOutFog()
         ccSys->spadAdrs = (upointer)s;
     }
 }
+#line 240
 
 void STATICMODEL::SetPos(float* p)
 {
     sceVu0CopyVector(pos, p);
     sceVu0FMATRIX hm;
     if (model->hit) {
+
         sceVu0UnitMatrix(hm);
         sceVu0TransMatrix(hm, hm, pos);
         model->SetHitMatrix(hm);
     }
 }
 
+#line 252
 void STATICMODEL::GetPos(float* p)
 {
     sceVu0CopyVector(p, pos);

@@ -1,13 +1,6 @@
-# .hack//Outbreak
+# .hack//Mutation
 
-Matching decompilation of the USA PlayStation 2 release, **SLUS_205.63**.
-Matching work continues on the `outbreak` branch. It is ported from the complete
-.hack//Mutation (SLUS_205.62) decompilation on the `mutation` branch, which shares the
-engine and most of the game code. Outbreak's game code was compiled with a build of
-MWCC 3.0b38 (March 2003) instead of Mutation's 3.0.1; setup patches the public 3.0b38
-to load 64-bit constants as retail's build did (see the decompilation notes).
-The build links the main image and four overlays in one MWLD invocation. All five
-load images match the USA release byte for byte.
+Matching decompilation of the USA PlayStation 2 release, **SLUS_205.62**.
 
 ## Build
 
@@ -19,27 +12,13 @@ load images match the USA release byte for byte.
 - `p7zip-full` (`7z`)
 - `libc6-i386`
 
-| Image | Matched source bytes | Total code bytes | Source matched |
-| --- | ---: | ---: | ---: |
-| Main | 941,788 | 941,788 | 100% |
-| GCMN | 2,023,356 | 2,023,356 | 100% |
-| DEMO | 55,292 | 55,292 | 100% |
-| DESKTOP | 113,624 | 113,624 | 100% |
-| TOPPAGE | 16,896 | 16,896 | 100% |
-| **Total** | **3,150,956** | **3,150,956** | **100%** |
+### Linux Dependencies
 
-The totals are the linked C/C++ `.text` contributions in the five image maps.
-They include libraries and exclude native startup and SDK assembly, VU microcode,
-and font images.
+```sh
+sudo apt install python3 python3-venv ninja-build git clang lld p7zip-full libc6-i386
+```
 
-The retail ELF is stripped, so the layouts take their unit boundaries and symbol names
-from a reference build: Mutation's source compiled with Outbreak's compiler. Every
-reference function and data input was located in the Outbreak images by
-relocation-masked comparison, and the relocations of the matched code give the Outbreak
-addresses of the symbols it references. C/C++ supplies the data, rodata, bss, sdata,
-sbss, vtables, and constructors. All reconstructed functions build from C/C++.
-Both `tools/verify_shift.py --delta 0x8000` and
-`tools/verify_shift.py --base 0x108000` pass across all five images.
+### Clone the repository
 
 ```sh
 sudo apt install git python3-venv p7zip-full libc6-i386 clang lld

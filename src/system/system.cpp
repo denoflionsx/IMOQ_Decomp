@@ -1,4 +1,16 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
+// The compiler numbers of retail's private names (#pragma name_counter, see docs).
+#pragma name_counter 900000
+#pragma name_counter 1552 after 378
+#pragma name_counter 1861 after 568
+#pragma name_counter 3123 after 1291
+#pragma name_counter 5428 after 2653
+#pragma name_counter 5996 after 3037
+#pragma name_counter 6025 after 3052
+#pragma name_counter 6726 after 3416
+#pragma name_counter 6892 after 3506
+#line 2
+
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
 
@@ -136,27 +148,28 @@ inline void ccResetViewFrameAll()
     }
 }
 
+#line 136
 static void DmacVIF1()
-{
-    unsigned int dStat;
-    unsigned int d1chcr;
-    unsigned int id;
-    unsigned int irq;
-    unsigned int asp;
-    ccDmaFuncTag* ft;
+{ unsigned int dStat; unsigned int d1chcr; unsigned int id; unsigned int irq; unsigned int asp; ccDmaFuncTag* ft;
     dStat = *D_STAT;
 
     if (dStat & 0x4000) {
         goto ret;
     }
 
+
+
     if (dStat & 0x2000) {
         goto ret;
     }
 
+
+
     if (dStat & 0x8000) {
         goto ret;
     }
+
+
 
     d1chcr = *D1_CHCR;
     id = (d1chcr >> 24) & 0x70;
@@ -167,20 +180,26 @@ static void DmacVIF1()
         return;
     }
 
+
+
     if (id == 0x50 && asp == 2) {
         return;
     }
+
+
 
     if (id == 0x60 && asp == 0) {
         return;
     }
 
+
+
     if (id != 0x70 && id != 0) {
-        return;
-    }
+        return; }
     ft = (ccDmaFuncTag*)(*D1_MADR - 0x10);
 
     if (ft->dmaTag.next == 0) {
+
         ccSys->vif1Pcount = *T0_COUNT;
         iDisableDmac(1);
         dma1trans = 0;
@@ -188,9 +207,12 @@ static void DmacVIF1()
         return;
     }
 
+
+
     if (ft->dmaTag2.p[0]) {
         ((void (*)(void*))ft->dmaTag2.p[0])((void*)ft->dmaTag2.p[1]);
     }
+
 
     *D1_QWC = 0;
     *D1_MADR = 0;
@@ -199,12 +221,23 @@ static void DmacVIF1()
     iFlushCache(0);
     *D1_CHCR = 0x145;
 
+
+
+
+
+
     ExitHandler();
     return;
 ret:
     return;
+
+
+
+
+
 }
 
+#line 253
 static void VSyncCallBack()
 {
     ccSys->frameRateCnt++;
@@ -345,44 +378,178 @@ void InitCCSys()
 
 short interMode;
 
+#line 1064
 void ccSystem::Ctrl()
 {
     int changeScreen;
 
+
+
+
     font = fontSys;
     font->SetType(0);
+
 
     pad[0].directSave = pad[0].direct;
     pad[1].directSave = pad[1].direct;
     do {
+
+
         ccShadowPacket::SetShadowPacketAll();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         if (stillFlag != 1) {
             cpuPcount = *T0_COUNT;
         }
 
+
+
+
+
+
         do {
             if (sceGsSyncPath(0, 0)) {
+
+
+
+
+
+
+
+
+
+
                 sceGsResetPath();
                 dma1trans = 0;
             }
+
         } while (dma1trans == 1);
 
         if (!vblankMode) {
+
+
             do {
                 sceGsSyncV(0);
             } while (frameRate > frameRateCnt);
+
+
+
+
+
         }
+
+
+
+
 
         *T0_COUNT = 0;
         frameRateCnt = 0;
 
+
         count++;
         changeScreen = changeScreen_hf;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if (!vblankMode) {
+
             if (changeScreen >= 0) {
                 SetScreenModeMain();
+
             }
             else {
                 FlushCache(0);
@@ -390,30 +557,185 @@ void ccSystem::Ctrl()
             }
         }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
         fontSend(&stillLayer);
 
+
         ccLayer::AddAll(rootTagDMA1);
+
 
         if (changeScreen < 0) {
             SendDMA();
             iEnableDmac(1);
         }
 
+
         ReadPadAll();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         ccRefrashDL();
 
         ccDLSort::buffNow = ccDLSort::buffTop;
+
+
+
+
+
+
     } while (stillFlag == 1);
 
     font = fontDef;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 1415
 static void ccRefrashDL()
 {
+
+
     ccSys->RefrashDMA();
 
+
     ccFlipLayerAll();
+
 
     ccDrawPacket::UnifyFreeWorkAll();
 }
@@ -432,8 +754,11 @@ static inline void InitPadAll()
     padDeviceFlag = 0;
 }
 
+#line 1488
 void ccSystem::Init()
 {
+
+
     ResetSpad();
 
     count = 0;
@@ -445,9 +770,13 @@ void ccSystem::Init()
     changeScreen_h = 0;
     changeScreen_hf = -1;
 
+
+
+
     stillFlag = 0;
     pMeterSW = 1;
     memStatusSW = 0;
+
 
     harfMode = 0;
     screenW = 0;
@@ -466,20 +795,26 @@ void ccSystem::Init()
 
     SetScreenMode(512, 448, 0);
 
+
     SetScreenModeMain();
+
 
     SetFrameRate(1);
 
+
     dataFileDir = "cdrom0:\\DATA\\";
+
 
     InitPadAll();
 }
 
+#line 1553
 void ccSystem::RefrashDMA()
 {
     sceDmaTag* dp;
 
     dp = rootTagBuff[count & 1];
+
 
     sendTagDMA1 = dp;
     *(u_long128*)dp = 0;
@@ -488,11 +823,13 @@ void ccSystem::RefrashDMA()
     dp->qwc = ((upointer)&ccInitDL_dsmE - (upointer)&ccInitDL_dsmS + 15) >> 4;
     dp++;
 
+
     rootTagDMA1 = dp;
     *(u_long128*)dp = 0;
     dp->id = 0x20;
     dp->next = dp + 1;
     dp++;
+
 
     *(u_long128*)dp = 0;
     dp->id = 0x70;
@@ -501,8 +838,16 @@ void ccSystem::RefrashDMA()
     dp->id = 0x70;
 }
 
+#line 1585
 void ccSystem::SendDMA()
 {
+
+
+
+
+
+
+
     sendTagDMAOld = sendTagDMA1;
 
     *D1_QWC = 0;
@@ -517,29 +862,28 @@ void ccSystem::SendDMA()
     *D_ENABLEW = *D_ENABLER | 0x10000;
     *D1_CHCR = 0x145;
 
+
+
+
+
+
+
     *D_ENABLEW = *D_ENABLER & ~0x10000;
     EIntr();
 }
 
+#line 1632
 void ccSystem::SetDisplayOffset(int x, int y)
 {
     gsDisplayDxOffs = x;
     gsDisplayDyOffs = y;
     x += gsDisplayDx;
-    if (x < 0) {
-        x = 0;
-    }
-    if (x > 0xFFF) {
-        x = 0xFFF;
-    }
+    if (x < 0) x = 0;
+    if (x > 0xFFF) x = 0xFFF;
 
     y += gsDisplayDy;
-    if (y < 0) {
-        y = 0;
-    }
-    if (y > 0x7FE) {
-        y = 0x7FE;
-    }
+    if (y < 0) y = 0;
+    if (y > 0x7FE) y = 0x7FE;
 
     db.disp[0].display.DX = x;
     db.disp[1].display.DX = x;
@@ -553,33 +897,45 @@ void ccSystem::SetDisplayOffset(int x, int y)
     }
 }
 
+#line 1658
 void ccSystem::SwapDoubleBuffer(int l_page)
 {
+
+
     if (!harfMode) {
         *GS_DISPFB1 = *(ulong*)&db.disp[l_page].dispfb;
         *GS_DISPLAY1 = *(ulong*)&fsaaInfo[l_page].display1;
     }
 
+
     field = ((*GS_CSR >> 13) & 1) != 0;
     if (harfMode) {
+
         sceGsSetHalfOffset(l_page ? &db.draw1 : &db.draw0, 0x800, 0x800, field ^ 1);
     }
     sceGsSwapDBuff(&db, l_page);
 
+
+
+
+
     page = l_page;
 }
 
+#line 1687
 void ccSystem::SetFrameRate(int frame)
 {
     frameRate = frame;
     frameRateCnt = 0;
 }
 
+#line 1692
 int ccSystem::GetFrameRate()
 {
     return frameRate;
 }
 
+#line 1711
 void ccSystem::SetScreenMode(unsigned short w, unsigned short h, unsigned int hf)
 {
     changeScreen_w = w;
@@ -587,6 +943,7 @@ void ccSystem::SetScreenMode(unsigned short w, unsigned short h, unsigned int hf
     changeScreen_hf = hf;
 
     vblankMode = 0;
+
 }
 
 // Halts if pages are allocated or VRAM overflows

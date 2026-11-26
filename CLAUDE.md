@@ -1,31 +1,17 @@
 # Contributing
 
-This is a matching PS2 decompilation of .hack//Outbreak, USA SLUS_205.63, ported from the
-complete Mutation (SLUS_205.62) decompilation on the `mutation` branch, itself ported from
-Infection (SLUS_202.67) on the `infection` branch. See
-[docs/build.md](docs/build.md) and [docs/decompilation.md](docs/decompilation.md).
+100%-matched, shiftable PS2 decompilation of .hack//Mutation (USA, `SLUS_205.62`) on branch `mutation`, derived from `infection`. Shared changes land on `infection` first and cascade `infection -> mutation -> outbreak -> quarantine`. See [docs/build.md](docs/build.md).
 
-- Check Git status before editing and preserve unrelated work.
-- Edit Splat YAML directly. Do not patch generated assembly, linker scripts, or reconstructed C/C++ instruction bytes. Upstream mwccgap may replace its explicit assembly placeholders.
-- Run `ninja` before and after matching changes. All five image hashes must pass.
-- Do not add test suites. Verify changes with the build, retail checksums, and the relevant diff tools.
-- Keep untouched translation units as `asm`. Partially decompiled MWCC units may link C/C++ with `INCLUDE_ASM`/`INCLUDE_RODATA` fallbacks; EE GCC units have none, and every source file must be linked by its layout. Diff compiler-only objects so assembly fallbacks never count as recovered source; mark a unit complete only after removing its fallbacks.
-- Preserve names, types, scope, and declaration order supported by retail evidence. Keep unknown names until their purpose is established across callers and overlays.
-- Follow the code and comment style below; preserve matching when formatting.
-- Prefer a natural match. A construct that exists only to force one (a dead initializer or store, a self-assignment, a discarded read, arena padding and the like) is a FAKEMATCH: allowed once ideas for a more natural match are exhausted, and only with a `// FAKEMATCH` comment on it, plus a few words when the trick is not evident. Investigate compiler state separately from source.
-- A dead store that only keeps a local retail's debug records list (value unknown, same code without it) is commented `// UNUSED: for DWARF` instead.
-- Keep tool binaries, game files, generated dumps, and MQCompiler_Decomp.zip out of Git.
-- `#pragma stale_hascall(...)` records where retail's compiler found a literal's `hascall` byte set; it is not a FAKEMATCH and needs no label. `#pragma stale_hascall reset` is one: it hands a unit back to whatever the memory holds.
-- A `Dropped*` function labelled `// FAKEMATCH` stands in for code retail compiled and the link dropped: double arithmetic that leaves the runtime-helper registers set (`DroppedDouble`), or references that retail's records keep. Replace it when the unit's own source does the same.
-- Start game sources and headers, `mw/gcc_wrapper.c`, and `msl/iostream.cpp` with their recorded name, `#line 2 "<path>"`. Give other headers and C includes under `include` their repository name as described in [File names and stale memory](docs/decompilation.md#file-names-and-stale-memory).
-- A bare `#line N` may sit between functions or file-scope declarations to put the following code at its retail source lines, taken from retail's line tables. Never place one inside a function body.
-- Prefer the standard tools installed by `tools/setup.py` over new project scripts.
-- Use the pinned, unmodified mwccgap for partial units. Keep compiler-only comparisons separate from assembly fallbacks, and inspect the placeholder compilation when compiler state changes.
-- Retail checksums do not prove shiftability. Keep pointers relocatable, derive boundaries from linked symbols, and document unresolved cross-image bindings rather than hiding them with fixed addresses.
-- Follow [PaRappa 2](https://github.com/parappadev/parappa2)'s standard of plausible source reconstruction and minimal custom tooling.
-- Before committing, update README's matched code bytes and percentages for main, each overlay, and the total.
-- Prefer batching matches and related cleanup by translation unit; verify and commit the combined changes.
-- Work on `outbreak`. Fetch and integrate upstream before committing, then push each commit immediately.
+## Core rules
+
+- Check `git status` before editing and preserve unrelated work. Keep tool binaries, `iso/` files, and generated outputs out of Git.
+- Run `ninja` before and after edits; all five retail image SHA-1s (`SLUS_205.62`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) must pass `OK`. Do not add test suites or patch generated build artifacts.
+- Preserve shiftability: keep all pointers relocatable, derive boundaries from linked symbols, and never hardcode VRAM addresses. Verify structural or layout changes with `python tools/verify_shift.py --delta 0x8000` and `python tools/verify_shift.py --base 0x108000`.
+- Preserve the optional modern GCC build (`python configure.py --modern && ninja modern`): use `include/types.h` (`slong`/`ulong`, `spointer`/`upointer`, `ssize`/`usize`, `u128`, `ARRAY_ASSIGN`), guard MWCC-only asm and layout assertions with `#ifdef __MWERKS__`, and guard GCC 2 constraints with `__GNUC__ < 3`.
+- Keep every unit compiled from source; do not reintroduce assembly fallbacks or `INCLUDE_ASM`.
+- Preserve retail-evidenced names, types, scope, and declaration/VRAM order. Never replace struct or class field access with raw pointer arithmetic.
+- Keep line-1 `#line 2 "<path>"` on MWCC sources and headers (required for checkout-path-invariant codegen). Do not add bare `#line N`, `#pragma name_counter`, artificial blank-line padding, or DWARF-only stubs.
+- `#pragma stale_hascall(...)` records retail's uninitialized-literal state (not a `FAKEMATCH`). Label every non-natural matching construct (`DroppedDouble`, layout/rodata anchors, dead initializers, volatile tricks) with `// FAKEMATCH` (brief reason if non-obvious), and remove it whenever a natural match is found.
 
 ## Repository layout
 

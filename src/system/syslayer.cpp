@@ -50,6 +50,12 @@ public:
     /* 0x70 */ sceGsClamp clamp;
     /* 0x78 */ ulong clampa;
 
+
+
+
+
+
+
     /* 0x80 */ sceGsTexflush texflush;
     /* 0x88 */ ulong texflusha;
     /* 0x90 */ sceGsRgbaq rgbaq;
@@ -171,31 +177,30 @@ inline void AddLayerPacketFront(ccLayer* layer, sceDmaTag* head, sceDmaTag* tail
     }
 }
 
+#line 26
 void ccRasterNoize::Init(ccLayer* l_layer)
 {
     layer = l_layer;
     y = 0;
     h = ScaleY(l_layer, 24.0f);
     color = 0x80000000;
-    if (h > 32) {
-        h = 32;
-    }
+    if (h > 32) h = 32;
     SetNoize(32);
 }
 
+#line 39
 void ccRasterNoize::SetYH(int l_y, int l_h)
 {
     y = ScaleY(layer, l_y);
     h = ScaleY(layer, l_h);
-    if (h > 32) {
-        h = 32;
-    }
-    // Keep the band inside the screen
+    if (h > 32) h = 32;
+    // Mutation: keep the band inside the screen
     if (y + h > ccSys->screenH) {
         y = ccSys->screenH - h;
     }
 }
 
+#line 45
 void ccRasterNoize::SetY(int l_y)
 {
     y = ScaleY(layer, l_y);
@@ -204,12 +209,16 @@ void ccRasterNoize::SetY(int l_y)
     }
 }
 
+#line 61
 void ccRasterNoize::SetTex(unsigned int fx, unsigned int fy)
 {
+
     tpsm = ccSys->fbuffType;
     tbp0 = ccGetBuffAdrs(ccSys->fbuffType, fx, fy);
 }
+#line 55
 
+#line 78
 void ccRasterNoize::SetNoize(int max)
 {
     int i;
@@ -219,6 +228,7 @@ void ccRasterNoize::SetNoize(int max)
         ampli[i] = rand() % (max * 2) - max;
     }
 }
+#line 65
 
 static inline void InitDmaTag(sceDmaTag* tag, unsigned char id, unsigned short qwc)
 {
@@ -312,7 +322,7 @@ void ccRasterNoize::MakePacket()
         }
 
         AddLayerPacketFront(layer, &pk0->dtag0, &pk0->dtag0);
-        // Near the screen bottom, take the 32 lines above the band
+        // Mutation: near the screen bottom, take the 32 lines above the band
         if (y + h + 32 < ccSys->screenH) {
             wpos[1] = y << 4;
             wpos[3] = (y + 32) << 4;
@@ -325,6 +335,7 @@ void ccRasterNoize::MakePacket()
     }
 }
 
+#line 171
 ccBufferReverce::ccBufferReverce()
 {
     Init();
@@ -335,36 +346,9 @@ void ccBufferReverce::Init()
 }
 
 void ccBufferReverce::MakePacket()
-{
-    struct packet_g0 {
-        sceGsZbuf zbuf;
-        ulong zbufAdrs;
-        sceGsAlpha test;
-        ulong testAdrs;
-        sceGsAlpha alpha;
-        ulong alphaAdrs;
-        sceGsRgbaq rgbaq;
-        ulong rgbaqAdrs;
-        sceGsXyz xyz0;
-        ulong xyz0Adrs;
-        sceGsXyz xyz1;
-        ulong xyz1Adrs;
-    };
-    struct packet_v0 {
-        ccGifTag gtag0;
-        packet_g0 g0;
-    };
-    struct packet_d0 {
-        packet_v0 v0;
-    };
-    struct packet_p0 {
-        sceDmaTag dtag0;
-        packet_d0 d0;
-    };
-    ccLayer* layer;
-    packet_p0* pk;
-    sceVu0IVECTOR pos;
+{ struct packet_g0 { sceGsZbuf zbuf; ulong zbufAdrs; sceGsAlpha test; ulong testAdrs; sceGsAlpha alpha; ulong alphaAdrs; sceGsRgbaq rgbaq; ulong rgbaqAdrs; sceGsXyz xyz0; ulong xyz0Adrs; sceGsXyz xyz1; ulong xyz1Adrs; }; struct packet_v0 { ccGifTag gtag0; packet_g0 g0; }; struct packet_d0 { packet_v0 v0; }; struct packet_p0 { sceDmaTag dtag0; packet_d0 d0; }; ccLayer* layer; packet_p0* pk; sceVu0IVECTOR pos;
     layer = ccLayer::active;
+
 
     pk = (packet_p0*)layer->packetCtrl.GetWork(sizeof(packet_p0));
     if (pk) {
@@ -375,12 +359,21 @@ void ccBufferReverce::MakePacket()
         pk->d0.v0.gtag0[0] = 0x10A3400000008006UL;
         pk->d0.v0.gtag0[1] = 14;
 
+
+
         layer->view->GetScreenClip(pos);
+
+
+
+
+
+
 
         *(ulong*)&pk->d0.v0.g0.zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
         pk->d0.v0.g0.zbufAdrs = 0x4E;
         *(ulong*)&pk->d0.v0.g0.test = 0x1001;
         pk->d0.v0.g0.testAdrs = 0x47;
+
 
         *(ulong*)&pk->d0.v0.g0.alpha = 0x80000000A4UL;
         pk->d0.v0.g0.alphaAdrs = 0x42;
@@ -391,15 +384,18 @@ void ccBufferReverce::MakePacket()
         *(ulong*)&pk->d0.v0.g0.xyz1 = (ulong)pos[2] | ((ulong)pos[3] << 16) | ((ulong)-1 << 32);
         pk->d0.v0.g0.xyz1Adrs = 5;
 
+
         AddPacketFront(&layer->packetCtrl, &pk->dtag0, &pk->dtag0);
     }
 }
 
+#line 232
 ccBufferSampling::ccBufferSampling()
 {
     Init();
 }
 
+#line 240
 void ccBufferSampling::Init()
 {
     z = 0.0f;
@@ -446,6 +442,7 @@ inline ccView::ccView()
     root = this;
 }
 
+#line 274
 void ccBufferSampling::SetReflex(float scale, float r, unsigned int abgr)
 {
     *(ulong*)&clamp = 5;
@@ -465,6 +462,7 @@ void ccBufferSampling::SetReflex(float scale, float r, unsigned int abgr)
     blend = 0;
 }
 
+#line 297
 void ccBufferSampling::SetShade(int blockSize, float zpos, unsigned int abgr)
 {
     *(ulong*)&clamp = 0xF | ((slong)(0x400 - blockSize) << 4) | ((slong)(blockSize >> 1) << 14) | ((slong)(0x400 - blockSize) << 24) | ((slong)(blockSize >> 1) << 34);
@@ -487,6 +485,7 @@ void ccBufferSampling::SetShade(int blockSize, float zpos, unsigned int abgr)
 
 void ccBufferSampling::SetShade(int _psm, int fx, int fy, int _tw, int _th, float zpos, unsigned int abgr)
 {
+
     *(ulong*)&clamp = 5;
 
     z = zpos;
@@ -968,20 +967,28 @@ ccDLSortNode* ccDLSort::buffNow;
 ccDLSortNode* ccDLSort::buffEnd;
 
 #pragma dont_inline on
+#line 1183
 void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
 {
+
+
     if (front) {
+
         front->StoreDLNode(packetCtrl);
     }
 
+
     packetCtrl->AddPacketBack(headTag, tailTag);
 
+
     if (back) {
+
         back->StoreDLNode(packetCtrl);
     }
 }
 #pragma dont_inline reset
 
+#line 1210
 void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
 {
     ccDLSortNode* now;
@@ -989,6 +996,11 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
     ccDLSortNode* node;
 
     if (buffNow < buffEnd) {
+
+
+
+
+
         node = buffNow++;
         node->z = z;
         node->front = 0;
@@ -996,28 +1008,37 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
         node->headTag = headTag;
         node->tailTag = tailTag;
 
+
         for (nxt = root; nxt;) {
             now = nxt;
 
+
+
             if (z > nxt->z) {
-                nxt = nxt->GetBack();
-                if (nxt == 0) {
+                nxt = nxt->GetBack(); if (nxt == 0) {
                     now->back = node;
                     return;
                 }
-            }
-            else {
-                nxt = nxt->GetFront();
-                if (nxt == 0) {
+            } else {
+                nxt = nxt->GetFront(); if (nxt == 0) {
                     now->front = node;
                     return;
                 }
             }
         }
 
+
         root = node;
         return;
     }
+
+
+
+
+
+
+
+
 }
 
 ccLayer* ccLayer::root;
@@ -1063,36 +1084,81 @@ void ccLayer::Init(short pri, ccView* view)
 
 }
 
+#line 1317
 ccLayer::~ccLayer()
 {
     Del();
-    if (active == this) {
-        active = &sysLayer;
-    }
-    if (viewFlag) {
-        delete view;
-    }
+    if (active == this) active = &sysLayer;
+    if (viewFlag) delete view;
 }
 
+#line 1329
 void ccLayer::Refresh()
 {
     sort.root = 0;
 
     if (flipFlag == 0) {
+
         page = (page + 1) & 1;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
+#line 1376
 void ccLayer::AddAll(_sceDmaTag* tag)
 {
     ccLayer* now;
     ccLayer_Packet* pk;
     for (now = root; now; now = now->next) {
-        if (now->sort.root) {
-            now->sort.root->StoreDLNode(&now->packetCtrl);
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        if (now->sort.root) now->sort.root->StoreDLNode(&now->packetCtrl);
 
         if (now->flipFlag == 0) {
+
             pk = (ccLayer_Packet*)GetWorkSub(sizeof(ccLayer_Packet), now->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
             if (pk) {
                 InitDmaTag(&pk->d0.nextTag, 0x20, 2);
@@ -1100,21 +1166,24 @@ void ccLayer::AddAll(_sceDmaTag* tag)
                 pk->d0.nextTag.p[1] = 0x50000002;
 
                 // GIF tag: one packed A+D register, EOP
-                ((ulong*)&pk->d0.gifTag)[1] = 14;
-                *(ulong*)&pk->d0.gifTag = 0x1000000000008001UL;
+                ((ulong*)&pk->d0.gifTag)[1] = 14; *(ulong*)&pk->d0.gifTag = 0x1000000000008001UL;
+
 
                 pk->d0.g0.scissorAdrs = 0x40;
                 pk->d0.g0.scissor = now->view->scissor;
 
+
                 AddPacketFront(&now->packetCtrl, &pk->d0.nextTag, &pk->d0.nextTag);
             }
+
 
             FlipPacketGroups(&now->packetCtrl);
         }
 
-        if (now->packetCtrl.drawGrp->dtag0) {
-            AddPacketAfter(tag, now->packetCtrl.drawGrp->dtag0, now->packetCtrl.drawGrp->dtag1);
-        }
+
+        if (now->packetCtrl.drawGrp->dtag0) AddPacketAfter(tag, now->packetCtrl.drawGrp->dtag0, now->packetCtrl.drawGrp->dtag1);
+
+
     }
 }
 
@@ -1137,6 +1206,7 @@ inline void ccLayer::OffFlipExcept(ccLayer** tbl, int num)
     }
 }
 
+#line 1457
 void ccLayer::OffFlipExcept()
 {
     ccLayer* tbl[1];
@@ -1163,6 +1233,7 @@ inline void ccLayer::OnFlipExcept(ccLayer** tbl, int num)
     }
 }
 
+#line 1479
 void ccLayer::OnFlipExcept()
 {
     ccLayer* tbl[1];
@@ -1170,21 +1241,21 @@ void ccLayer::OnFlipExcept()
     OnFlipExcept(tbl, 1);
 }
 
+#line 1512
 void ccLayer::Add()
 {
     ccLayer* old = reinterpret_cast<ccLayer*>(&root);
     ccLayer* now = old->next;
 
     for (; now; old = now, now = now->next) {
-        if (now->priority < priority) {
-            break;
-        }
+        if (now->priority < priority) break;
     }
 
     next = old->next;
     old->next = this;
 }
 
+#line 1529
 void ccLayer::Del()
 {
     ccLayer* old = reinterpret_cast<ccLayer*>(&root);
@@ -1198,6 +1269,7 @@ void ccLayer::Del()
     }
 }
 
+#line 1710
 static void iFuncDrawBuffTrans(BuffTransPacket* pk)
 {
     *(ulong*)&pk->d0.vif0.gif0.tex0 = (slong)FBuffAdrs(ccSys, 1) | 0x20000 | ((slong)ccSys->fbuffType << 20) | (0x64000000 | ((slong)2 << 32));
