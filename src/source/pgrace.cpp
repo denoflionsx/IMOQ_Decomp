@@ -26,13 +26,40 @@ void ccPuccigusoStart(int num);
 void ccSetPuccigusoPos(float* p, float* d);
 
 // Flag markers of the race course in each root town.
-static char* raceFlagMarker1[3] = { "DMY_marker39", "DMY_marker20", "DMY_marker02" };
-static char* raceFlagMarker2[3] = { "DMY_marker57", "DMY_marker12", "DMY_marker39" };
-static char* raceFlagMarker3[3] = { "DMY_marker12", "DMY_marker34", "DMY_marker72" };
-static char* raceFlagMarker4[3] = { "DMY_marker10", "DMY_marker44", "DMY_marker40" };
-extern "C" char** D_006D6C40[5] = { 0, raceFlagMarker1, raceFlagMarker2, raceFlagMarker3, raceFlagMarker4 };
+char* raceFlagMarker1[3] = { "DMY_marker39", "DMY_marker20", "DMY_marker02" };
+char* raceFlagMarker2[3] = { "DMY_marker57", "DMY_marker12", "DMY_marker39" };
+char* raceFlagMarker3[3] = { "DMY_marker12", "DMY_marker34", "DMY_marker72" };
+char* raceFlagMarker4[3] = { "DMY_marker10", "DMY_marker44", "DMY_marker40" };
+char** raceFlagMarkerTbl[5] = { 0, raceFlagMarker1, raceFlagMarker2, raceFlagMarker3, raceFlagMarker4 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrace", ccSetRaceFlag__Fi);
+inline ccDummyPosChunk* GetMarker(char* name)
+{
+    return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
+}
+
+void ccSetRaceFlag(int no)
+{
+    ccEntryParam ep;
+    ccDummyPosChunk* dmy;
+    sceVu0FVECTOR rot;
+
+    ccEntryParamClear(&ep);
+    dmy = (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(raceFlagMarkerTbl[game->GetTown()][no], 0);
+    rot[0] = 0.0f;
+    rot[1] = 0.0f;
+    rot[2] = DEG2RAD(-0x8000);
+    sceVu0CopyVector(ep.pos, dmy->pos);
+    sceVu0CopyVector(ep.dirc, rot);
+    ep.id = 0x2D;
+    ep.type = 1;
+    ep.area = 0;
+    ep.areaNum = game->GetTown();
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
+    ep.entRoot = -1;
+    ep.param[0] = no;
+    g_entCtrl->entryObject(&ep);
+}
 
 ccRaceFlag* raceFlag[3];
 
@@ -45,8 +72,53 @@ ccChar* ccEntryPgFlag(ccEntry* ent)
     return flag;
 }
 
-extern "C" char* D_006D6C58[3] = { 0, "CLT_xpflag01c1", "CLT_xpflag01c2" };
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrace", __ct__10ccRaceFlagFP7ccEntry);
+// Flags 1 and 2 recolor the flag model.
+static void SetFlagClut(ccEntry* ent, ccClump* clump, int no)
+{
+    char* clutName[3] = { 0, "CLT_xpflag01c1", "CLT_xpflag01c2" };
+    ccStream* ccsc;
+    char* cp;
+    ccMaterialChunk* mater;
+    ccClutChunk* clut;
+
+    if (no) {
+        ccsc = ent->ccsc;
+        cp = clutName[no];
+        if (*cp) {
+            mater = (ccMaterialChunk*)ccsc->GetChunkAdrsF("MAT_clut", 0);
+            clut = (ccClutChunk*)ccsc->GetChunkAdrsF(cp, 0);
+            clump->Duplicate(0x2000);
+            clump->ChangeClut(clut, mater);
+        }
+    }
+}
+
+ccRaceFlag::ccRaceFlag(ccEntry* ent)
+{
+    ccEntryParam* lep;
+
+    lep = ent->ep;
+    ccEntryParamCopy(&entParam, lep);
+    sceVu0CopyVector(pos, lep->pos);
+    sceVu0CopyVector(dirc, lep->dirc);
+    gimId = lep->id;
+    SetBaseParam(ccGetGimmickParam(0x2D));
+    no = lep->param[0];
+    ccsc = ent->ccsc;
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+    SetFlagClut(ent, clump, no);
+    anm = new ccAnm;
+    anm->SetLightEnv(LIGHT_ENV_GLOBAL);
+    anm->ApplyClump(clump, ccsc);
+    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xpflnut0", 0), 0);
+    anm->SetFogSw(0);
+    deleteCmnd(1);
+    actNum = 2;
+    unk1E4 = 0;
+    passFlag = 0;
+    cnt = 0;
+    fadeAlpha = 1.0f;
+}
 
 unsigned char ccRaceFlag::main()
 {
