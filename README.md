@@ -1,6 +1,6 @@
-# .hack//Outbreak
+# .hack//Quarantine
 
-Matching decompilation of the USA PlayStation 2 release, **SLUS_205.63**.
+Matching decompilation of the USA PlayStation 2 release, **SLUS_205.64**.
 
 ## Build
 
@@ -20,14 +20,25 @@ sudo apt install python3 python3-venv ninja-build git p7zip-full libc6-i386
 ### Clone the repository
 
 ```sh
-sudo apt install git python3-venv p7zip-full libc6-i386
-git clone -b outbreak https://github.com/denoflionsx/IMOQ_Decomp.git
+git clone -b quarantine https://github.com/denoflionsx/IMOQ_Decomp.git
 cd IMOQ_Decomp
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
+```
+
+### Prepare
+
+Download the pinned toolchain, then extract `SLUS_205.64`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, and `TOPPAGE.PRG` from your USA disc ISO into `iso/`:
+
+```sh
 python tools/setup.py
-7z e '/path/to/Outbreak.iso' -oiso SLUS_205.63 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
+7z e '/path/to/Dot Hack Part 4 - Quarantine (USA).iso' -oiso SLUS_205.64 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
+```
+
+### Build
+
+```sh
 python configure.py
 ninja
 ```

@@ -1,11 +1,11 @@
 # Contributing
 
-100%-matched, shiftable PS2 decompilation of .hack//Outbreak (USA, `SLUS_205.63`) on branch `outbreak`, derived from `mutation`. Shared changes land on `infection` first and cascade `infection -> mutation -> outbreak -> quarantine`. See [docs/build.md](docs/build.md).
+100%-matched, shiftable PS2 decompilation of .hack//Quarantine (USA, `SLUS_205.64`) on branch `quarantine`, derived from `outbreak`. Shared changes land on `infection` first and cascade `infection -> mutation -> outbreak -> quarantine`. See [docs/build.md](docs/build.md).
 
 ## Core rules
 
 - Check `git status` before editing and preserve unrelated work. Keep tool binaries, `iso/` files, and generated outputs out of Git.
-- Run `ninja` before and after edits; all five retail image SHA-1s (`SLUS_205.63`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) must pass `OK`. Do not add test suites or patch generated build artifacts.
+- Run `ninja` before and after edits; all five retail image SHA-1s (`SLUS_205.64`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) must pass `OK`. Do not add test suites or patch generated build artifacts.
 - Preserve shiftability: keep all pointers relocatable, derive boundaries from linked symbols, and never hardcode VRAM addresses. Verify structural or layout changes with `python tools/verify_shift.py --delta 0x8000` and `python tools/verify_shift.py --base 0x108000`.
 - Preserve the optional modern GCC build (`python configure.py --modern && ninja modern`): use `include/types.h` (`slong`/`ulong`, `spointer`/`upointer`, `ssize`/`usize`, `u128`, `ARRAY_ASSIGN`), guard MWCC-only asm and layout assertions with `#ifdef __MWERKS__`, and guard GCC 2 constraints with `__GNUC__ < 3`.
 - Keep every unit compiled from source; do not reintroduce assembly fallbacks or `INCLUDE_ASM`.
