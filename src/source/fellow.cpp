@@ -455,7 +455,7 @@ void ccFellow::Influence()
             ccSkillRequest(this, 0, 0);
         }
 
-        if (hp > 0 || (hp == 0 && base->exp > 999)) {
+        if (hp > 0 || (hp == 0 && base->exp >= imoq::kExpPerLevel)) {
         react:
             if (actNum < 7 && affectType == 1) {
                 SetActNum(static_cast<short>(7 + ((rand() >> 3) & 1)));

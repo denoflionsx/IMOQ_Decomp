@@ -409,8 +409,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             switch (id) {
             case 0:
                 bta->pAtk += 10;
-                if (bta->pAtk > 999) {
-                    bta->pAtk = 999;
+                if (bta->pAtk > imoq::kMaxStat) {
+                    bta->pAtk = imoq::kMaxStat;
                 }
 
                 sn = 2;
@@ -418,8 +418,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 1:
                 bta->pDef += 10;
-                if (bta->pDef > 999) {
-                    bta->pDef = 999;
+                if (bta->pDef > imoq::kMaxStat) {
+                    bta->pDef = imoq::kMaxStat;
                 }
 
                 sn = 3;
@@ -427,8 +427,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 2:
                 bta->mAtk += 10;
-                if (bta->mAtk > 999) {
-                    bta->mAtk = 999;
+                if (bta->mAtk > imoq::kMaxStat) {
+                    bta->mAtk = imoq::kMaxStat;
                 }
 
                 sn = 6;
@@ -436,8 +436,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 3:
                 bta->mDef += 10;
-                if (bta->mDef > 999) {
-                    bta->mDef = 999;
+                if (bta->mDef > imoq::kMaxStat) {
+                    bta->mDef = imoq::kMaxStat;
                 }
 
                 sn = 7;
@@ -445,8 +445,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 4:
                 bta->pHit += 10;
-                if (bta->pHit > 999) {
-                    bta->pHit = 999;
+                if (bta->pHit > imoq::kMaxStat) {
+                    bta->pHit = imoq::kMaxStat;
                 }
 
                 sn = 4;
@@ -454,8 +454,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 5:
                 bta->pEva += 10;
-                if (bta->pEva > 999) {
-                    bta->pEva = 999;
+                if (bta->pEva > imoq::kMaxStat) {
+                    bta->pEva = imoq::kMaxStat;
                 }
 
                 sn = 5;
@@ -463,8 +463,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 6:
                 atr->soil += 10;
-                if (atr->soil > 999) {
-                    atr->soil = 999;
+                if (atr->soil > imoq::kMaxStat) {
+                    atr->soil = imoq::kMaxStat;
                 }
 
                 sn = 10;
@@ -472,8 +472,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 7:
                 atr->water += 10;
-                if (atr->water > 999) {
-                    atr->water = 999;
+                if (atr->water > imoq::kMaxStat) {
+                    atr->water = imoq::kMaxStat;
                 }
 
                 sn = 11;
@@ -481,8 +481,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 8:
                 atr->fire += 10;
-                if (atr->fire > 999) {
-                    atr->fire = 999;
+                if (atr->fire > imoq::kMaxStat) {
+                    atr->fire = imoq::kMaxStat;
                 }
 
                 sn = 12;
@@ -490,8 +490,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 9:
                 atr->wind += 10;
-                if (atr->wind > 999) {
-                    atr->wind = 999;
+                if (atr->wind > imoq::kMaxStat) {
+                    atr->wind = imoq::kMaxStat;
                 }
 
                 sn = 13;
@@ -499,8 +499,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 10:
                 atr->thunder += 10;
-                if (atr->thunder > 999) {
-                    atr->thunder = 999;
+                if (atr->thunder > imoq::kMaxStat) {
+                    atr->thunder = imoq::kMaxStat;
                 }
 
                 sn = 14;
@@ -508,8 +508,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 11:
                 atr->dark += 10;
-                if (atr->dark > 999) {
-                    atr->dark = 999;
+                if (atr->dark > imoq::kMaxStat) {
+                    atr->dark = imoq::kMaxStat;
                 }
 
                 sn = 15;
@@ -517,8 +517,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 12:
                 bta->pAtk += 20;
-                if (bta->pAtk > 999) {
-                    bta->pAtk = 999;
+                if (bta->pAtk > imoq::kMaxStat) {
+                    bta->pAtk = imoq::kMaxStat;
                 }
 
                 sn = 2;
@@ -526,8 +526,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 13:
                 bta->pDef += 20;
-                if (bta->pDef > 999) {
-                    bta->pDef = 999;
+                if (bta->pDef > imoq::kMaxStat) {
+                    bta->pDef = imoq::kMaxStat;
                 }
 
                 sn = 3;
@@ -535,8 +535,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 14:
                 bta->mAtk += 20;
-                if (bta->mAtk > 999) {
-                    bta->mAtk = 999;
+                if (bta->mAtk > imoq::kMaxStat) {
+                    bta->mAtk = imoq::kMaxStat;
                 }
 
                 sn = 6;
@@ -544,8 +544,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 15:
                 bta->mDef += 20;
-                if (bta->mDef > 999) {
-                    bta->mDef = 999;
+                if (bta->mDef > imoq::kMaxStat) {
+                    bta->mDef = imoq::kMaxStat;
                 }
 
                 sn = 7;
@@ -553,8 +553,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 16:
                 bta->pHit += 20;
-                if (bta->pHit > 999) {
-                    bta->pHit = 999;
+                if (bta->pHit > imoq::kMaxStat) {
+                    bta->pHit = imoq::kMaxStat;
                 }
 
                 sn = 4;
@@ -562,8 +562,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 17:
                 bta->pEva += 20;
-                if (bta->pEva > 999) {
-                    bta->pEva = 999;
+                if (bta->pEva > imoq::kMaxStat) {
+                    bta->pEva = imoq::kMaxStat;
                 }
 
                 sn = 5;
@@ -571,8 +571,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 18:
                 atr->soil += 20;
-                if (atr->soil > 999) {
-                    atr->soil = 999;
+                if (atr->soil > imoq::kMaxStat) {
+                    atr->soil = imoq::kMaxStat;
                 }
 
                 sn = 10;
@@ -580,8 +580,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 19:
                 atr->water += 20;
-                if (atr->water > 999) {
-                    atr->water = 999;
+                if (atr->water > imoq::kMaxStat) {
+                    atr->water = imoq::kMaxStat;
                 }
 
                 sn = 11;
@@ -589,8 +589,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 20:
                 atr->fire += 20;
-                if (atr->fire > 999) {
-                    atr->fire = 999;
+                if (atr->fire > imoq::kMaxStat) {
+                    atr->fire = imoq::kMaxStat;
                 }
 
                 sn = 12;
@@ -598,8 +598,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 21:
                 atr->wind += 20;
-                if (atr->wind > 999) {
-                    atr->wind = 999;
+                if (atr->wind > imoq::kMaxStat) {
+                    atr->wind = imoq::kMaxStat;
                 }
 
                 sn = 13;
@@ -607,8 +607,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 22:
                 atr->thunder += 20;
-                if (atr->thunder > 999) {
-                    atr->thunder = 999;
+                if (atr->thunder > imoq::kMaxStat) {
+                    atr->thunder = imoq::kMaxStat;
                 }
 
                 sn = 14;
@@ -616,8 +616,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 23:
                 atr->dark += 20;
-                if (atr->dark > 999) {
-                    atr->dark = 999;
+                if (atr->dark > imoq::kMaxStat) {
+                    atr->dark = imoq::kMaxStat;
                 }
 
                 sn = 15;
@@ -634,8 +634,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 25:
                 atr->water += 30;
-                if (atr->water > 999) {
-                    atr->water = 999;
+                if (atr->water > imoq::kMaxStat) {
+                    atr->water = imoq::kMaxStat;
                 }
 
                 sn = 11;
@@ -643,8 +643,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 26:
                 bta->mHit += 10;
-                if (bta->mHit > 999) {
-                    bta->mHit = 999;
+                if (bta->mHit > imoq::kMaxStat) {
+                    bta->mHit = imoq::kMaxStat;
                 }
 
                 sn = 8;
@@ -652,8 +652,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 27:
                 bta->mEva += 10;
-                if (bta->mEva > 999) {
-                    bta->mEva = 999;
+                if (bta->mEva > imoq::kMaxStat) {
+                    bta->mEva = imoq::kMaxStat;
                 }
 
                 sn = 9;
@@ -661,8 +661,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 28:
                 bta->mHit += 20;
-                if (bta->mHit > 999) {
-                    bta->mHit = 999;
+                if (bta->mHit > imoq::kMaxStat) {
+                    bta->mHit = imoq::kMaxStat;
                 }
 
                 sn = 8;
@@ -670,8 +670,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 29:
                 bta->mEva += 20;
-                if (bta->mEva > 999) {
-                    bta->mEva = 999;
+                if (bta->mEva > imoq::kMaxStat) {
+                    bta->mEva = imoq::kMaxStat;
                 }
 
                 sn = 9;
@@ -679,14 +679,14 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 30:
                 spc->maxHP += 30;
-                if (spc->maxHP > 9999) {
-                    spc->maxHP = 9999;
+                if (spc->maxHP > imoq::kMaxHP) {
+                    spc->maxHP = imoq::kMaxHP;
                 }
 
                 sn = tp->HP;
                 sn += 30;
-                if (sn > 9999) {
-                    sn = 9999;
+                if (sn > imoq::kMaxHP) {
+                    sn = imoq::kMaxHP;
                 }
 
                 tp->HP = sn;
@@ -695,14 +695,14 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 31:
                 spc->maxSP += 15;
-                if (spc->maxSP > 999) {
-                    spc->maxSP = 999;
+                if (spc->maxSP > imoq::kMaxSP) {
+                    spc->maxSP = imoq::kMaxSP;
                 }
 
                 sn = tp->SP;
                 sn += 15;
-                if (sn > 999) {
-                    sn = 999;
+                if (sn > imoq::kMaxSP) {
+                    sn = imoq::kMaxSP;
                 }
 
                 tp->SP = sn;
@@ -711,14 +711,14 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 32:
                 spc->maxHP += 10;
-                if (spc->maxHP > 9999) {
-                    spc->maxHP = 9999;
+                if (spc->maxHP > imoq::kMaxHP) {
+                    spc->maxHP = imoq::kMaxHP;
                 }
 
                 sn = tp->HP;
                 sn += 10;
-                if (sn > 9999) {
-                    sn = 9999;
+                if (sn > imoq::kMaxHP) {
+                    sn = imoq::kMaxHP;
                 }
 
                 tp->HP = sn;
@@ -727,14 +727,14 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 33:
                 spc->maxSP += 5;
-                if (spc->maxSP > 999) {
-                    spc->maxSP = 999;
+                if (spc->maxSP > imoq::kMaxSP) {
+                    spc->maxSP = imoq::kMaxSP;
                 }
 
                 sn = tp->SP;
                 sn += 5;
-                if (sn > 999) {
-                    sn = 999;
+                if (sn > imoq::kMaxSP) {
+                    sn = imoq::kMaxSP;
                 }
 
                 tp->SP = sn;

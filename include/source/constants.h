@@ -30,6 +30,12 @@ inline constexpr int kActivePartyMax = 3;
 // Initial character registry slots (player, party, event characters); it grows past this
 inline constexpr int kSpcRegistryMax = 5;
 inline constexpr int kMaxLevel = 99;
+// Character limits (stored in signed shorts)
+inline constexpr int kMaxHP = 9999;
+inline constexpr int kMaxSP = 999;
+inline constexpr int kMaxStat = 999;      // battle abilities, attributes and tolerances
+inline constexpr int kMaxDamage = 9999;   // per hit
+inline constexpr int kExpPerLevel = 1000; // experience resets each level
 inline constexpr int kPlayerInventoryMax = 99;
 // Shared item storage slots: the retail save holds 99, the save extension the rest.
 inline constexpr int kSharedStorageSlots = 198;

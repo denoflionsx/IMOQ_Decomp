@@ -1314,7 +1314,7 @@ static void Influence(ccChar* p)
                 ccSkillRequest(p, 0, 0);
             }
 
-            if (hp > 0 || (hp == 0 && p->base->exp > 999)) {
+            if (hp > 0 || (hp == 0 && p->base->exp >= imoq::kExpPerLevel)) {
             react:
                 if (pw->actNum < 7 && p->affectType == 1) {
                     pw->SetActNum((short)(((rand() >> 3) & 1) + 7));
