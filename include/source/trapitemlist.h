@@ -1,4 +1,3 @@
-// Original header name unknown
 #ifndef TRAPITEMLIST_H
 #define TRAPITEMLIST_H
 

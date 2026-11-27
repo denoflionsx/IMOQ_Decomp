@@ -1,4 +1,3 @@
-// Original header name unknown
 #ifndef ENELIST_H
 #define ENELIST_H
 

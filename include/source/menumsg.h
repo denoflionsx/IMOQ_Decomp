@@ -1,4 +1,3 @@
-// Original header name unknown
 #ifndef MENUMSG_H
 #define MENUMSG_H
 
