@@ -364,14 +364,14 @@ void ccChar::CalcReal(int flag)
         eq = &equipmentHeadTbl[b->equipment.head];
         *tune = eq->elm;
         eq = &equipmentBodyTbl[b->equipment.body];
-        ccAddParamElement(tune, &eq->elm, 999, -999);
+        ccAddParamElement(tune, &eq->elm, imoq::kMaxStat, -imoq::kMaxStat);
         eq = &equipmentLegTbl[b->equipment.leg];
-        ccAddParamElement(tune, &eq->elm, 999, -999);
+        ccAddParamElement(tune, &eq->elm, imoq::kMaxStat, -imoq::kMaxStat);
         eq = &equipmentArmTbl[b->equipment.arm];
-        ccAddParamElement(tune, &eq->elm, 999, -999);
+        ccAddParamElement(tune, &eq->elm, imoq::kMaxStat, -imoq::kMaxStat);
         eq = ccGetJobWeaponParam(b->job, b->equipment.weapon);
-        ccAddParamElement(tune, &eq->elm, 999, -999);
-        ccAddParamElement(real, &b->tune, 999, -999);
+        ccAddParamElement(tune, &eq->elm, imoq::kMaxStat, -imoq::kMaxStat);
+        ccAddParamElement(real, &b->tune, imoq::kMaxStat, -imoq::kMaxStat);
         maxHP = b->maxHP;
         maxSP = b->maxSP;
         if (!flag) {
@@ -379,7 +379,7 @@ void ccChar::CalcReal(int flag)
         }
 
         ConditionBattleEffect();
-        ccAddParamElement(&b->real, &b->temp, 999, -999);
+        ccAddParamElement(&b->real, &b->temp, imoq::kMaxStat, -imoq::kMaxStat);
     }
     else if (base->type & 0x60) {
         ccEnemyParamData* dt = ccGetEnemyParam(base->id);
@@ -962,37 +962,37 @@ int ccChar::CheckLevelUp()
     p = (ccSpcParam*)personality;
     elm = &p->elm;
 
-    while (base->exp - 999 > 0) {
-        base->exp -= 1000;
+    while (base->exp >= imoq::kExpPerLevel) {
+        base->exp -= imoq::kExpPerLevel;
         base->level++;
 
-        ccAddBattleAbility(&elm->battleAbility, &tbl->battleAbility, 999, 0);
-        ccAddAttribute(&elm->attribute, &tbl->attribute, 999, 0);
-        ccAddTolerance(&elm->tolerance, &tbl->tolerance, 999, 0);
+        ccAddBattleAbility(&elm->battleAbility, &tbl->battleAbility, imoq::kMaxStat, 0);
+        ccAddAttribute(&elm->attribute, &tbl->attribute, imoq::kMaxStat, 0);
+        ccAddTolerance(&elm->tolerance, &tbl->tolerance, imoq::kMaxStat, 0);
 
         p->maxHP += tbl->maxHP;
         p->maxSP += tbl->maxSP;
         if (p->maxHP <= 0) {
             p->maxHP = 1;
         }
-        if (p->maxHP > 9999) {
-            p->maxHP = 9999;
+        if (p->maxHP > imoq::kMaxHP) {
+            p->maxHP = imoq::kMaxHP;
         }
         if (p->maxSP <= 0) {
             p->maxSP = 1;
         }
-        if (p->maxSP > 999) {
-            p->maxSP = 999;
+        if (p->maxSP > imoq::kMaxSP) {
+            p->maxSP = imoq::kMaxSP;
         }
         maxHP = p->maxHP;
         maxSP = p->maxSP;
         HP += tbl->maxHP;
         SP += tbl->maxSP;
-        if (HP > 9999) {
-            HP = 9999;
+        if (HP > imoq::kMaxHP) {
+            HP = imoq::kMaxHP;
         }
-        if (SP > 999) {
-            SP = 999;
+        if (SP > imoq::kMaxSP) {
+            SP = imoq::kMaxSP;
         }
 
         c++;
@@ -1033,7 +1033,7 @@ void ccChar::LevelDown()
     ba.mDef = -tbl->battleAbility.mDef;
     ba.mHit = -tbl->battleAbility.mHit;
     ba.mEva = -tbl->battleAbility.mEva;
-    ccAddBattleAbility(&elm->battleAbility, &ba, 999, 0);
+    ccAddBattleAbility(&elm->battleAbility, &ba, imoq::kMaxStat, 0);
 
     atr.soil = -tbl->attribute.soil;
     atr.water = -tbl->attribute.water;
@@ -1041,25 +1041,25 @@ void ccChar::LevelDown()
     atr.wind = -tbl->attribute.wind;
     atr.thunder = -tbl->attribute.thunder;
     atr.dark = -tbl->attribute.dark;
-    ccAddAttribute(&elm->attribute, &atr, 999, 0);
+    ccAddAttribute(&elm->attribute, &atr, imoq::kMaxStat, 0);
 
     tol.spirit = -tbl->tolerance.spirit;
     tol.body = -tbl->tolerance.body;
-    ccAddTolerance(&elm->tolerance, &tol, 999, 0);
+    ccAddTolerance(&elm->tolerance, &tol, imoq::kMaxStat, 0);
 
     p->maxHP -= tbl->maxHP;
     p->maxSP -= tbl->maxSP;
     if (p->maxHP <= 0) {
         p->maxHP = 1;
     }
-    if (p->maxHP > 9999) {
-        p->maxHP = 9999;
+    if (p->maxHP > imoq::kMaxHP) {
+        p->maxHP = imoq::kMaxHP;
     }
     if (p->maxSP <= 0) {
         p->maxSP = 1;
     }
-    if (p->maxSP > 999) {
-        p->maxSP = 999;
+    if (p->maxSP > imoq::kMaxSP) {
+        p->maxSP = imoq::kMaxSP;
     }
     maxHP = p->maxHP;
     maxSP = p->maxSP;
@@ -1311,7 +1311,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (asodmg < 0) {
                         asodmg = 0;
                     }
-                    else if (tat->soil >= 999) {
+                    else if (tat->soil >= imoq::kMaxStat) {
                         rectemp = asodmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1339,7 +1339,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (awadmg < 0) {
                         awadmg = 0;
                     }
-                    else if (tat->water >= 999) {
+                    else if (tat->water >= imoq::kMaxStat) {
                         rectemp = awadmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1367,7 +1367,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (afidmg < 0) {
                         afidmg = 0;
                     }
-                    else if (tat->fire >= 999) {
+                    else if (tat->fire >= imoq::kMaxStat) {
                         rectemp = afidmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1395,7 +1395,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (awidmg < 0) {
                         awidmg = 0;
                     }
-                    else if (tat->wind >= 999) {
+                    else if (tat->wind >= imoq::kMaxStat) {
                         rectemp = awidmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1423,7 +1423,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (athdmg < 0) {
                         athdmg = 0;
                     }
-                    else if (tat->thunder >= 999) {
+                    else if (tat->thunder >= imoq::kMaxStat) {
                         rectemp = athdmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1451,7 +1451,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (adadmg < 0) {
                         adadmg = 0;
                     }
-                    else if (tat->dark >= 999) {
+                    else if (tat->dark >= imoq::kMaxStat) {
                         rectemp = adadmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1464,8 +1464,8 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 dmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + dmg;
                 dmg = dmg * sk->dmgRate / 100;
                 dmg = (int)((float)dmg * mag);
-                if (dmg > 9999) {
-                    dmg = 9999;
+                if (dmg > imoq::kMaxDamage) {
+                    dmg = imoq::kMaxDamage;
                 }
             }
             else {
@@ -1504,8 +1504,8 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                                 pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
                                 pdmg = pdmg * sk->dmgRate / 100;
                                 pdmg = (int)((float)pdmg * mag);
-                                if (pdmg > 9999) {
-                                    pdmg = 9999;
+                                if (pdmg > imoq::kMaxDamage) {
+                                    pdmg = imoq::kMaxDamage;
                                 }
                             }
                             else {
@@ -1551,8 +1551,8 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
 
                                 pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
                                 pdmg = pdmg * sk->dmgRate / 100;
-                                if (pdmg > 9999) {
-                                    pdmg = 9999;
+                                if (pdmg > imoq::kMaxDamage) {
+                                    pdmg = imoq::kMaxDamage;
                                 }
 
                                 pdmg = (int)((float)pdmg * mag);
@@ -1692,7 +1692,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (asodmg < 0) {
                         asodmg = 0;
                     }
-                    else if (tat->soil >= 999) {
+                    else if (tat->soil >= imoq::kMaxStat) {
                         rectemp = asodmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1720,7 +1720,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (awadmg < 0) {
                         awadmg = 0;
                     }
-                    else if (tat->water >= 999) {
+                    else if (tat->water >= imoq::kMaxStat) {
                         rectemp = awadmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1748,7 +1748,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (afidmg < 0) {
                         afidmg = 0;
                     }
-                    else if (tat->fire >= 999) {
+                    else if (tat->fire >= imoq::kMaxStat) {
                         rectemp = afidmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1776,7 +1776,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (awidmg < 0) {
                         awidmg = 0;
                     }
-                    else if (tat->wind >= 999) {
+                    else if (tat->wind >= imoq::kMaxStat) {
                         rectemp = awidmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1804,7 +1804,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (athdmg < 0) {
                         athdmg = 0;
                     }
-                    else if (tat->thunder >= 999) {
+                    else if (tat->thunder >= imoq::kMaxStat) {
                         rectemp = athdmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1832,7 +1832,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (adadmg < 0) {
                         adadmg = 0;
                     }
-                    else if (tat->dark >= 999) {
+                    else if (tat->dark >= imoq::kMaxStat) {
                         rectemp = adadmg / 10;
                         if (rectemp <= 0) {
                             rectemp = 1;
@@ -1845,8 +1845,8 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 dmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + dmg;
                 dmg = dmg * sk->dmgRate / 100;
                 dmg = (int)((float)dmg * mag);
-                if (dmg > 9999) {
-                    dmg = 9999;
+                if (dmg > imoq::kMaxDamage) {
+                    dmg = imoq::kMaxDamage;
                 }
             }
             else {
@@ -1885,8 +1885,8 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                                 pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
                                 pdmg = pdmg * sk->dmgRate / 100;
                                 pdmg = (int)((float)pdmg * mag);
-                                if (pdmg > 9999) {
-                                    pdmg = 9999;
+                                if (pdmg > imoq::kMaxDamage) {
+                                    pdmg = imoq::kMaxDamage;
                                 }
                             }
                             else {
@@ -1932,8 +1932,8 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                             pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
                             pdmg = pdmg * sk->dmgRate / 100;
                             pdmg = (int)((float)pdmg * mag);
-                            if (pdmg > 9999) {
-                                pdmg = 9999;
+                            if (pdmg > imoq::kMaxDamage) {
+                                pdmg = imoq::kMaxDamage;
                             }
                         }
                         else {
@@ -2528,7 +2528,7 @@ void ccAddTolerance(ccTolerance* d, ccTolerance* s, int limMax, int limMin)
 void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
 {
     auto mulClamped = [m](short& dst, short step) {
-        dst = static_cast<short>(std::clamp<int>(dst + step * m, 0, 999));
+        dst = static_cast<short>(std::clamp<int>(dst + step * m, 0, imoq::kMaxStat));
     };
     mulClamped(d->pAtk, s->pAtk);
     mulClamped(d->pDef, s->pDef);
@@ -2543,7 +2543,7 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
 void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
 {
     auto mulClamped = [m](short& dst, short step) {
-        dst = static_cast<short>(std::clamp<int>(dst + step * m, 0, 999));
+        dst = static_cast<short>(std::clamp<int>(dst + step * m, 0, imoq::kMaxStat));
     };
     mulClamped(d->soil, s->soil);
     mulClamped(d->water, s->water);
@@ -2846,8 +2846,8 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
     if (lv > 0) {
         ccMulBattleAbility(&elm->battleAbility, &tbl->battleAbility, lv);
         ccMulAttribute(&elm->attribute, &tbl->attribute, lv);
-        elm->tolerance.spirit = static_cast<short>(std::clamp<int>(elm->tolerance.spirit + tbl->tolerance.spirit * lv, 0, 999));
-        elm->tolerance.body = static_cast<short>(std::clamp<int>(elm->tolerance.body + tbl->tolerance.body * lv, 0, 999));
+        elm->tolerance.spirit = static_cast<short>(std::clamp<int>(elm->tolerance.spirit + tbl->tolerance.spirit * lv, 0, imoq::kMaxStat));
+        elm->tolerance.body = static_cast<short>(std::clamp<int>(elm->tolerance.body + tbl->tolerance.body * lv, 0, imoq::kMaxStat));
         p->maxHP += tbl->maxHP * lv;
         p->maxSP += tbl->maxSP * lv;
     }
@@ -2868,7 +2868,7 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
             ba.mDef = -tbl->battleAbility.mDef;
             ba.mHit = -tbl->battleAbility.mHit;
             ba.mEva = -tbl->battleAbility.mEva;
-            ccAddBattleAbility(&elm->battleAbility, &ba, 999, 0);
+            ccAddBattleAbility(&elm->battleAbility, &ba, imoq::kMaxStat, 0);
 
             atr.soil = -tbl->attribute.soil;
             atr.water = -tbl->attribute.water;
@@ -2876,17 +2876,17 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
             atr.wind = -tbl->attribute.wind;
             atr.thunder = -tbl->attribute.thunder;
             atr.dark = -tbl->attribute.dark;
-            ccAddAttribute(&elm->attribute, &atr, 999, 0);
+            ccAddAttribute(&elm->attribute, &atr, imoq::kMaxStat, 0);
 
             tol.spirit = -tbl->tolerance.spirit;
             tol.body = -tbl->tolerance.body;
-            ccAddTolerance(&elm->tolerance, &tol, 999, 0);
+            ccAddTolerance(&elm->tolerance, &tol, imoq::kMaxStat, 0);
 
             p->maxHP -= tbl->maxHP;
             p->maxSP -= tbl->maxSP;
         }
     }
-    p->maxHP = static_cast<short>(std::clamp<int>(p->maxHP, 1, 9999));
-    p->maxSP = static_cast<short>(std::clamp<int>(p->maxSP, 1, 999));
+    p->maxHP = static_cast<short>(std::clamp<int>(p->maxHP, 1, imoq::kMaxHP));
+    p->maxSP = static_cast<short>(std::clamp<int>(p->maxSP, 1, imoq::kMaxSP));
     base->level = lvs;
 }

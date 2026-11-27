@@ -1991,13 +1991,13 @@ void ccSpcCheckLevelUp()
                     tbl = &LevelUpParamTbl[p->base.id];
                     elm = &p->elm;
 
-                    while (p->base.exp - 999 > 0) {
-                        p->base.exp -= 1000;
+                    while (p->base.exp >= imoq::kExpPerLevel) {
+                        p->base.exp -= imoq::kExpPerLevel;
                         p->base.level++;
 
-                        ccAddBattleAbility(&elm->battleAbility, &tbl->battleAbility, 999, 0);
-                        ccAddAttribute(&elm->attribute, &tbl->attribute, 999, 0);
-                        ccAddTolerance(&elm->tolerance, &tbl->tolerance, 999, 0);
+                        ccAddBattleAbility(&elm->battleAbility, &tbl->battleAbility, imoq::kMaxStat, 0);
+                        ccAddAttribute(&elm->attribute, &tbl->attribute, imoq::kMaxStat, 0);
+                        ccAddTolerance(&elm->tolerance, &tbl->tolerance, imoq::kMaxStat, 0);
 
                         p->maxHP += tbl->maxHP;
                         p->maxSP += tbl->maxSP;
