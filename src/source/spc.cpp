@@ -1007,42 +1007,38 @@ ccSPC::~ccSPC()
     }
 }
 
-void ccSPC::Initialise()
+// An unused registry slot
+static void ResetSlot(ccSPCRegistry* rp)
 {
-    int i;
-    ccSPCRegistry* rp;
-
-    registryNum = 1;
-    spcConditionEffectFlag = 1;
-    rp = registry;
-
-    rp->id = (unsigned short)ccGetCharParam(0)->base.id;
-    rp->partyFlag = 1;
+    rp->id = -1;
+    rp->partyFlag = 0;
     rp->bootParam = 0;
     rp->reserveWeapon = -1;
     rp->oldWeapon = -1;
     rp->equip.head = rp->equip.body = rp->equip.arm = rp->equip.leg = rp->equip.weapon = -1;
 
     rp->charPtr = 0;
-
     rp->body = 0;
     rp->weapon = 0;
     rp->weaponNew = 0;
+}
 
-    for (i = 1; i < std::ssize(registry); i++) {
-        rp = &registry[i];
-        rp->id = -1;
-        rp->partyFlag = 0;
-        rp->bootParam = 0;
-        rp->reserveWeapon = -1;
-        rp->oldWeapon = -1;
-        rp->equip.head = rp->equip.body = rp->equip.arm = rp->equip.leg = rp->equip.weapon = -1;
+void ccSPC::Initialise()
+{
+    int i;
+    ccSPCRegistry* rp;
 
-        rp->charPtr = 0;
-        rp->body = 0;
-        rp->weapon = 0;
-        rp->weaponNew = 0;
+    registry.Reserve(imoq::kSpcRegistryMax);
+    for (i = 0; i < std::ssize(registry); i++) {
+        ResetSlot(&registry[i]);
     }
+
+    // Slot 0 is the player
+    registryNum = 1;
+    spcConditionEffectFlag = 1;
+    rp = &registry[0];
+    rp->id = (unsigned short)ccGetCharParam(0)->base.id;
+    rp->partyFlag = 1;
 }
 
 int ccSPC::CheckSpc(int spcID)
@@ -1076,16 +1072,20 @@ int ccSPC::EntrySpc(int spcID)
     int n;
     ccSPCRegistry* rp;
 
-    if (registryNum == std::ssize(registry)) {
-        return -1;
-    }
-
     n = CheckSpc(spcID);
     if (n != -1) {
         return n;
     }
 
     n = FreeSlot(this);
+    if (n == -1) {
+        // Every slot is taken: add a block of free ones
+        n = std::ssize(registry);
+        registry.Grow();
+        for (int i = n; i < std::ssize(registry); i++) {
+            ResetSlot(&registry[i]);
+        }
+    }
     registryNum++;
     rp = &registry[n];
 

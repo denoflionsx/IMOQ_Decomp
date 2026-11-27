@@ -49,7 +49,7 @@ public:
         return &(*this)[first];
     }
 
-private:
+    // Ensures at least `count` elements exist.
     void Reserve(int count)
     {
         while (static_cast<int>(size()) < count) {
@@ -57,6 +57,7 @@ private:
         }
     }
 
+private:
     int blockSize_;
     Vector<T*> blocks_;
 };
