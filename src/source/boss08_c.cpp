@@ -1919,14 +1919,14 @@ void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
     memset(indexTbl, 0, sizeof(indexTbl));
 
     while (num--) {
-        index = abs(ccRand() % 16);
+        index = abs(ccRand() % std::ssize(indexTbl));
         if (indexTbl[index]) {
             for (index = 0; index < std::ssize(indexTbl); index++) {
                 if (!indexTbl[index]) {
                     break;
                 }
             }
-            if (index >= 16) {
+            if (index >= std::ssize(indexTbl)) {
                 break;
             }
         }
