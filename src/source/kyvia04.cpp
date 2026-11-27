@@ -185,7 +185,7 @@ signed short Skill_KYVIA_VARIOUS[7] = { 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2
 kyviaCore* ccBossKyvia04::CORE_THIS;
 ccBossKyvia04* ccBossKyvia04::KYVIATHIS;
 
-static char* Kyvia04AnmTbl[25] = {
+static const char* Kyvia04AnmTbl[25] = {
     "ANM_ex04nut0",
     "ANM_ex04dmg0",
     "ANM_ex04dmg0",
@@ -212,7 +212,7 @@ static char* Kyvia04AnmTbl[25] = {
     "ANM_ex04nut0",
     0,
 };
-static char* Kyvia04AnmTbl_EX[25] = {
+static const char* Kyvia04AnmTbl_EX[25] = {
     "ANM_ex04nut1",
     "ANM_ex04dmg0",
     "ANM_ex04dmg0",

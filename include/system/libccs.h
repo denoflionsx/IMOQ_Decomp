@@ -323,7 +323,7 @@ inline ccEff::ccEff(ccStream* stream, const char* name, int n)
     Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);
 }
 
-inline void* GetChunk(ccStream* s, char* name)
+inline void* GetChunk(ccStream* s, const char* name)
 {
     return s->GetChunkAdrsF(name, 0);
 }

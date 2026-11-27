@@ -110,7 +110,7 @@ inline void OpenDrainMenu(ccMenuCtrl* m, int n)
     m->firstTime = 1;
 }
 
-static char* BOSS06AnmTbl[25] = {
+static const char* BOSS06AnmTbl[25] = {
     "ANM_ex61nut0",
     "ANM_ex61dmg0",
     "ANM_ex61dmg1",

@@ -57,8 +57,8 @@ public:
     void Open(ccEvMsgData* m, const char* n, int grp, int msgnum);
     void Change(ccEvMsgData* m, const char* n, int grp, int msgnum);
     int Check(int chk);
-    void DispMsg(ccMsgData* m, char* n);
-    void DispMsg(ccEvMsgData* m, char* n);
+    void DispMsg(ccMsgData* m, const char* n);
+    void DispMsg(ccEvMsgData* m, const char* n);
     void SetInfo(const char** mc);
     void OpenInfo(const char* m0, const char* m1, const char* m2, const char* m3, int grp, int msgnum);
     void ChangeInfo(const char* m0, const char* m1, const char* m2, char* m3, int grp, int msgnum);

@@ -523,20 +523,14 @@ public:
     char name[30];
 };
 
-static inline void ccGetNameBossCCS(char*& sp, char*& dp)
+// Middle-boss archives swap the fourth character of the enemy archive for 'X' (EUG1.CCS -> EUGX.CCS).
+static inline void ccGetNameBossCCS(const char* sp, char (&dp)[30])
 {
-    char* np;
-    char* cp;
-    char cname[30];
-
-    np = cname;
-    strcpy(np, sp);
-    cp = cname;
-    cp[3] = 'X';
-    strcpy(dp, cp);
+    imoq::CopyText(dp, sp);
+    dp[3] = 'X';
 }
 
-static inline void ccGetNameCCS(char*& sp, char* dp)
+static inline void ccGetNameCCS(const char* sp, char* dp)
 {
     char* cp;
     char* np;
@@ -566,7 +560,8 @@ void ccAddRequestFileListEntry()
     for (i = 0; i < enemyCount; i++) {
         ent = &enemyTbl[i].entry;
         if (ent->exist) {
-            ccFileList bossFileList = { 13, "EUGX.CCS" };
+            char bossName[30];
+            ccFileList bossFileList = { 13, bossName };
 
             bid = ccCheckMiddleBoss(i);
 
@@ -582,8 +577,7 @@ void ccAddRequestFileListEntry()
 
             if (bid >= 0) {
                 bossFileList.category = ent->fileList.category;
-                ccGetNameBossCCS(ent->fileList.name, bossFileList.name);
-                bossFileList.category = ent->fileList.category;
+                ccGetNameBossCCS(ent->fileList.name, bossName);
                 ccAddFileListOne(&bossFileList);
             }
         }
@@ -773,17 +767,13 @@ void ccEntryCtrl::initEntryCCS()
 
             ent->ccsc = ccStream::GetCCSAdrs(ccsName);
 
-            ccFileList bossFileList = { 13, "EUGX.CCS" };
-
             ctype = enemyTbl[i].param.base.type;
             if (ctype == 0x40) {
                 ccChunkName ccsName;
+                char bossName[30];
 
-                bossFileList.category = ent->fileList.category;
-                ccGetNameBossCCS(ent->fileList.name, bossFileList.name);
-                bossFileList.category = ent->fileList.category;
-
-                ccGetNameCCS(bossFileList.name, ccsName);
+                ccGetNameBossCCS(ent->fileList.name, bossName);
+                ccGetNameCCS(bossName, ccsName);
 
                 ent->ccsc2 = ccStream::GetCCSAdrs(ccsName);
             }

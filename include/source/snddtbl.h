@@ -11,7 +11,7 @@ enum CommonSeBankField {
 
 extern unsigned int commseTbl[];
 extern SQ_LOAD* sqDataField[];
-extern char* playTypeTbl[];
+extern const char* playTypeTbl[];
 extern SQ_LOAD sqDataDungeon[];
 extern char dungeonPlayType[];
 extern SQ_LOAD sqDataTown[];

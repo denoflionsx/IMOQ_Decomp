@@ -60,7 +60,7 @@ static sceVu0FVECTOR lightcol[3] = {
 
 static sceVu0FVECTOR ambient = { 0.5f, 0.5f, 0.5f, 0.0f };
 
-static char* mcFname[14] = {
+static const char* mcFname[14] = {
     "BISLPS-00000HUCKER", "dhdata01", "dhdata02", "dhdata03", "dhdata04", "dhdata05", "dhdata06",
     "dhdata07",           "dhdata08", "dhdata09", "dhdata10", "dhdata11", "dhdata12", "dhdata13",
 };

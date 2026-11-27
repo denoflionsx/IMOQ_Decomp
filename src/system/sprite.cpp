@@ -289,7 +289,7 @@ struct S {
 };
 static_assert(sizeof(S) == 0x230);
 
-void ccSprite::MakePacketStr(char* str, int t)
+void ccSprite::MakePacketStr(const char* str, int t)
 {
     ccLayer* l;
     ccDma* p;
@@ -855,7 +855,7 @@ static inline ulong Tex0Of(ccTexChunk* tc)
     return *(ulong*)&tc->tex0;
 }
 
-void ccSprite::SetTex(char* ccs, char* chunk, int tr)
+void ccSprite::SetTex(const char* ccs, const char* chunk, int tr)
 {
     ccStream* ccsc;
     ccTexChunk* tc;

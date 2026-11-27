@@ -348,43 +348,43 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
     a->SetUV(iu, iv, 0, n);
 }
 
-char* sroom_obj_infoA0[5] = { "ANM_sd1s0n00", "ANM_sd1s0n01", "ANM_sd1s0n30", "ANM_sd1s0n40", "ANM_sd1s0n60" };
-char* sroom_obj_infoA1[5] = { "ANM_sd1s1n00", "ANM_sd1s1n30", "ANM_sd1s1n50", "ANM_sd1s1n60", "ANM_sd1s1n80" };
-char* sroom_obj_infoA2[5] = { "ANM_sd1s2n00", "ANM_sd1s2n01", "ANM_sd1s2n30", "ANM_sd1s2n60", "ANM_sd1s2n80" };
-char* sroom_obj_infoA3[4] = { "ANM_sd1s3n00", "ANM_sd1s3n30", "ANM_sd1s3n40", "ANM_sd1s3n80" };
-char* sroom_obj_infoA4[4] = { "ANM_sd1s4n00", "ANM_sd1s4n01", "ANM_sd1s4n40", "ANM_sd1s4n80" };
-char* sroom_obj_infoA5[1] = { "ANM_sd1s5n00" };
-char* sroom_obj_infoA6[1] = { "ANM_sd1s6n00" };
-char* mroom_obj_infoA0[6] = { "ANM_sd1m0n00", "ANM_sd1m0n01", "ANM_sd1m0n30", "ANM_sd1m0n40", "ANM_sd1m0n50", "ANM_sd1m0n60" };
-char* mroom_obj_infoA1[8] = { "ANM_sd1m1n00", "ANM_sd1m1n01", "ANM_sd1m1n30", "ANM_sd1m1n31", "ANM_sd1m1n40", "ANM_sd1m1n50", "ANM_sd1m1n60", "ANM_sd1m1n99" };
-char* mroom_obj_infoA2[8] = { "ANM_sd1m2n00", "ANM_sd1m2n01", "ANM_sd1m2n30", "ANM_sd1m2n31", "ANM_sd1m2n40", "ANM_sd1m2n50", "ANM_sd1m2n60", "ANM_sd1m2n99" };
-char* mroom_obj_infoA3[7] = { "ANM_sd1m3n00", "ANM_sd1m3n01", "ANM_sd1m3n30", "ANM_sd1m3n40", "ANM_sd1m3n50", "ANM_sd1m3n60", "ANM_sd1m3n99" };
-char* mroom_obj_infoA4[7] = { "ANM_sd1m4n00", "ANM_sd1m4n01", "ANM_sd1m4n30", "ANM_sd1m4n40", "ANM_sd1m4n50", "ANM_sd1m4n60", "ANM_sd1m4n99" };
-char* mroom_obj_infoA5[1] = { "ANM_sd1m5n00" };
-char* mroom_obj_infoA6[1] = { "ANM_sd1m6n00" };
-char* lroom_obj_infoA0[7] = { "ANM_sd1l0n00", "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n31", "ANM_sd1l0n40", "ANM_sd1l0n50", "ANM_sd1l0n60" };
-char* lroom_obj_infoA1[7] = { "ANM_sd1l1n00", "ANM_sd1l1n01", "ANM_sd1l1n30", "ANM_sd1l1n31", "ANM_sd1l1n40", "ANM_sd1l1n50", "ANM_sd1l1n60" };
-char* lroom_obj_infoA2[7] = { "ANM_sd1l2n00", "ANM_sd1l2n01", "ANM_sd1l2n30", "ANM_sd1l2n31", "ANM_sd1l2n40", "ANM_sd1l2n50", "ANM_sd1l2n60" };
-char* lroom_obj_infoA3[6] = { "ANM_sd1l3n00", "ANM_sd1l3n01", "ANM_sd1l3n30", "ANM_sd1l3n40", "ANM_sd1l3n50", "ANM_sd1l3n60" };
-char* lroom_obj_infoA4[6] = { "ANM_sd1l4n00", "ANM_sd1l4n01", "ANM_sd1l4n30", "ANM_sd1l4n40", "ANM_sd1l4n50", "ANM_sd1l4n60" };
-char* lroom_obj_infoA0_2[7] = { "ANM_sd1l0n00", "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n31", "ANM_sd1l0n40", "ANM_sd1l0n50", "ANM_sd1l0n60" };
-char* lroom_obj_infoA1_2[10] = {
+const char* sroom_obj_infoA0[5] = { "ANM_sd1s0n00", "ANM_sd1s0n01", "ANM_sd1s0n30", "ANM_sd1s0n40", "ANM_sd1s0n60" };
+const char* sroom_obj_infoA1[5] = { "ANM_sd1s1n00", "ANM_sd1s1n30", "ANM_sd1s1n50", "ANM_sd1s1n60", "ANM_sd1s1n80" };
+const char* sroom_obj_infoA2[5] = { "ANM_sd1s2n00", "ANM_sd1s2n01", "ANM_sd1s2n30", "ANM_sd1s2n60", "ANM_sd1s2n80" };
+const char* sroom_obj_infoA3[4] = { "ANM_sd1s3n00", "ANM_sd1s3n30", "ANM_sd1s3n40", "ANM_sd1s3n80" };
+const char* sroom_obj_infoA4[4] = { "ANM_sd1s4n00", "ANM_sd1s4n01", "ANM_sd1s4n40", "ANM_sd1s4n80" };
+const char* sroom_obj_infoA5[1] = { "ANM_sd1s5n00" };
+const char* sroom_obj_infoA6[1] = { "ANM_sd1s6n00" };
+const char* mroom_obj_infoA0[6] = { "ANM_sd1m0n00", "ANM_sd1m0n01", "ANM_sd1m0n30", "ANM_sd1m0n40", "ANM_sd1m0n50", "ANM_sd1m0n60" };
+const char* mroom_obj_infoA1[8] = { "ANM_sd1m1n00", "ANM_sd1m1n01", "ANM_sd1m1n30", "ANM_sd1m1n31", "ANM_sd1m1n40", "ANM_sd1m1n50", "ANM_sd1m1n60", "ANM_sd1m1n99" };
+const char* mroom_obj_infoA2[8] = { "ANM_sd1m2n00", "ANM_sd1m2n01", "ANM_sd1m2n30", "ANM_sd1m2n31", "ANM_sd1m2n40", "ANM_sd1m2n50", "ANM_sd1m2n60", "ANM_sd1m2n99" };
+const char* mroom_obj_infoA3[7] = { "ANM_sd1m3n00", "ANM_sd1m3n01", "ANM_sd1m3n30", "ANM_sd1m3n40", "ANM_sd1m3n50", "ANM_sd1m3n60", "ANM_sd1m3n99" };
+const char* mroom_obj_infoA4[7] = { "ANM_sd1m4n00", "ANM_sd1m4n01", "ANM_sd1m4n30", "ANM_sd1m4n40", "ANM_sd1m4n50", "ANM_sd1m4n60", "ANM_sd1m4n99" };
+const char* mroom_obj_infoA5[1] = { "ANM_sd1m5n00" };
+const char* mroom_obj_infoA6[1] = { "ANM_sd1m6n00" };
+const char* lroom_obj_infoA0[7] = { "ANM_sd1l0n00", "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n31", "ANM_sd1l0n40", "ANM_sd1l0n50", "ANM_sd1l0n60" };
+const char* lroom_obj_infoA1[7] = { "ANM_sd1l1n00", "ANM_sd1l1n01", "ANM_sd1l1n30", "ANM_sd1l1n31", "ANM_sd1l1n40", "ANM_sd1l1n50", "ANM_sd1l1n60" };
+const char* lroom_obj_infoA2[7] = { "ANM_sd1l2n00", "ANM_sd1l2n01", "ANM_sd1l2n30", "ANM_sd1l2n31", "ANM_sd1l2n40", "ANM_sd1l2n50", "ANM_sd1l2n60" };
+const char* lroom_obj_infoA3[6] = { "ANM_sd1l3n00", "ANM_sd1l3n01", "ANM_sd1l3n30", "ANM_sd1l3n40", "ANM_sd1l3n50", "ANM_sd1l3n60" };
+const char* lroom_obj_infoA4[6] = { "ANM_sd1l4n00", "ANM_sd1l4n01", "ANM_sd1l4n30", "ANM_sd1l4n40", "ANM_sd1l4n50", "ANM_sd1l4n60" };
+const char* lroom_obj_infoA0_2[7] = { "ANM_sd1l0n00", "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n31", "ANM_sd1l0n40", "ANM_sd1l0n50", "ANM_sd1l0n60" };
+const char* lroom_obj_infoA1_2[10] = {
     "ANM_sd1l1n00", "ANM_sd1l1n01", "ANM_sd1l1n30", "ANM_sd1l1n31", "ANM_sd1l1n40", "ANM_sd1l1n50", "ANM_sd1l1n60", "ANM_sd1l1n01", "ANM_sd1l1n30", "ANM_sd1l1n31",
 };
-char* lroom_obj_infoA2_2[11] = {
+const char* lroom_obj_infoA2_2[11] = {
     "ANM_sd1l2n00", "ANM_sd1l2n01", "ANM_sd1l2n30", "ANM_sd1l2n31", "ANM_sd1l2n40", "ANM_sd1l2n50",
     "ANM_sd1l2n60", "ANM_sd1l2n30", "ANM_sd1l2n31", "ANM_sd1l2n30", "ANM_sd1l2n31",
 };
-char* lroom_obj_infoA3_2[11] = {
+const char* lroom_obj_infoA3_2[11] = {
     "ANM_sd1l3n00", "ANM_sd1l3n01", "ANM_sd1l3n30", "ANM_sd1l3n40", "ANM_sd1l3n50", "ANM_sd1l3n60",
     "ANM_sd1l3n00", "ANM_sd1l3n30", "ANM_sd1l3n40", "ANM_sd1l3n50", "ANM_sd1l3n60",
 };
-char* lroom_obj_infoA4_2[10] = {
+const char* lroom_obj_infoA4_2[10] = {
     "ANM_sd1l4n00", "ANM_sd1l4n01", "ANM_sd1l4n30", "ANM_sd1l4n40", "ANM_sd1l4n50", "ANM_sd1l4n60", "ANM_sd1l4n00", "ANM_sd1l4n40", "ANM_sd1l4n50", "ANM_sd1l4n60",
 };
 
-char* lroom_obj_infoA5[1] = { "ANM_sd1l5n00" };
-char* lroom_obj_infoA6[1] = { "ANM_sd1l6n00" };
+const char* lroom_obj_infoA5[1] = { "ANM_sd1l5n00" };
+const char* lroom_obj_infoA6[1] = { "ANM_sd1l6n00" };
 
 ROOM_INFO sroom_infoA[23] = {
     { sroom_obj_infoA0, 5, 1, 3.1415927f }, { sroom_obj_infoA0, 5, 2, 0.0f },         { sroom_obj_infoA0, 5, 8, -1.5707964f }, { sroom_obj_infoA0, 5, 4, 1.5707964f },
@@ -420,47 +420,47 @@ ROOM_INFO lroom_infoA_2[23] = {
     { lroom_obj_infoA5, 1, 20, 1.5707964f },    { lroom_obj_infoA6, 1, 33, 3.1415927f },     { lroom_obj_infoA6, 1, 34, 0.0f },
     { lroom_obj_infoA6, 1, 40, -1.5707964f },   { lroom_obj_infoA6, 1, 36, 1.5707964f },
 };
-char* sroom_obj_infoB0[5] = { "ANM_sd2s0n00", "ANM_sd2s0n01", "ANM_sd2s0n30", "ANM_sd2s0n31", "ANM_sd2s0n40" };
-char* sroom_obj_infoB1[5] = { "ANM_sd2s1n00", "ANM_sd2s1n30", "ANM_sd2s1n40", "ANM_sd2s1n50", "ANM_sd2s1n80" };
-char* sroom_obj_infoB2[5] = { "ANM_sd2s2n00", "ANM_sd2s2n01", "ANM_sd2s2n30", "ANM_sd2s2n40", "ANM_sd2s2n80" };
-char* sroom_obj_infoB3[4] = { "ANM_sd2s3n00", "ANM_sd2s3n30", "ANM_sd2s3n40", "ANM_sd2s3n80" };
-char* sroom_obj_infoB4[4] = { "ANM_sd2s4n00", "ANM_sd2s4n01", "ANM_sd2s4n40", "ANM_sd2s4n80" };
-char* sroom_obj_infoB5[1] = { "ANM_sd2s5n00" };
-char* sroom_obj_infoB6[1] = { "ANM_sd2s6n00" };
-char* mroom_obj_infoB0[6] = { "ANM_sd2m0n00", "ANM_sd2m0n01", "ANM_sd2m0n30", "ANM_sd2m0n31", "ANM_sd2m0n40", "ANM_sd2m0n50" };
-char* mroom_obj_infoB1[8] = { "ANM_sd2m1n00", "ANM_sd2m1n01", "ANM_sd2m1n30", "ANM_sd2m1n31", "ANM_sd2m1n32", "ANM_sd2m1n40", "ANM_sd2m1n50", "ANM_sd2m1n99" };
-char* mroom_obj_infoB2[8] = { "ANM_sd2m2n00", "ANM_sd2m2n01", "ANM_sd2m2n02", "ANM_sd2m2n30", "ANM_sd2m2n31", "ANM_sd2m2n40", "ANM_sd2m2n50", "ANM_sd2m2n99" };
-char* mroom_obj_infoB3[7] = { "ANM_sd2m3n00", "ANM_sd2m3n01", "ANM_sd2m3n30", "ANM_sd2m3n31", "ANM_sd2m3n40", "ANM_sd2m3n50", "ANM_sd2m3n99" };
-char* mroom_obj_infoB4[7] = { "ANM_sd2m4n00", "ANM_sd2m4n01", "ANM_sd2m4n30", "ANM_sd2m4n31", "ANM_sd2m4n40", "ANM_sd2m4n50", "ANM_sd2m4n99" };
-char* mroom_obj_infoB5[1] = { "ANM_sd2m5n00" };
-char* mroom_obj_infoB6[1] = { "ANM_sd2m6n00" };
-char* lroom_obj_infoB0[7] = { "ANM_sd2l0n00", "ANM_sd2l0n01", "ANM_sd2l0n20", "ANM_sd2l0n30", "ANM_sd2l0n31", "ANM_sd2l0n40", "ANM_sd2l0n50" };
-char* lroom_obj_infoB1[7] = { "ANM_sd2l1n00", "ANM_sd2l1n01", "ANM_sd2l1n02", "ANM_sd2l1n30", "ANM_sd2l1n31", "ANM_sd2l1n40", "ANM_sd2l1n50" };
-char* lroom_obj_infoB2[7] = { "ANM_sd2l2n00", "ANM_sd2l2n01", "ANM_sd2l2n02", "ANM_sd2l2n30", "ANM_sd2l2n31", "ANM_sd2l2n40", "ANM_sd2l2n50" };
-char* lroom_obj_infoB3[6] = { "ANM_sd2l3n00", "ANM_sd2l3n01", "ANM_sd2l3n02", "ANM_sd2l3n30", "ANM_sd2l3n40", "ANM_sd2l3n50" };
-char* lroom_obj_infoB4[6] = { "ANM_sd2l4n00", "ANM_sd2l4n01", "ANM_sd2l4n02", "ANM_sd2l4n30", "ANM_sd2l4n40", "ANM_sd2l4n50" };
+const char* sroom_obj_infoB0[5] = { "ANM_sd2s0n00", "ANM_sd2s0n01", "ANM_sd2s0n30", "ANM_sd2s0n31", "ANM_sd2s0n40" };
+const char* sroom_obj_infoB1[5] = { "ANM_sd2s1n00", "ANM_sd2s1n30", "ANM_sd2s1n40", "ANM_sd2s1n50", "ANM_sd2s1n80" };
+const char* sroom_obj_infoB2[5] = { "ANM_sd2s2n00", "ANM_sd2s2n01", "ANM_sd2s2n30", "ANM_sd2s2n40", "ANM_sd2s2n80" };
+const char* sroom_obj_infoB3[4] = { "ANM_sd2s3n00", "ANM_sd2s3n30", "ANM_sd2s3n40", "ANM_sd2s3n80" };
+const char* sroom_obj_infoB4[4] = { "ANM_sd2s4n00", "ANM_sd2s4n01", "ANM_sd2s4n40", "ANM_sd2s4n80" };
+const char* sroom_obj_infoB5[1] = { "ANM_sd2s5n00" };
+const char* sroom_obj_infoB6[1] = { "ANM_sd2s6n00" };
+const char* mroom_obj_infoB0[6] = { "ANM_sd2m0n00", "ANM_sd2m0n01", "ANM_sd2m0n30", "ANM_sd2m0n31", "ANM_sd2m0n40", "ANM_sd2m0n50" };
+const char* mroom_obj_infoB1[8] = { "ANM_sd2m1n00", "ANM_sd2m1n01", "ANM_sd2m1n30", "ANM_sd2m1n31", "ANM_sd2m1n32", "ANM_sd2m1n40", "ANM_sd2m1n50", "ANM_sd2m1n99" };
+const char* mroom_obj_infoB2[8] = { "ANM_sd2m2n00", "ANM_sd2m2n01", "ANM_sd2m2n02", "ANM_sd2m2n30", "ANM_sd2m2n31", "ANM_sd2m2n40", "ANM_sd2m2n50", "ANM_sd2m2n99" };
+const char* mroom_obj_infoB3[7] = { "ANM_sd2m3n00", "ANM_sd2m3n01", "ANM_sd2m3n30", "ANM_sd2m3n31", "ANM_sd2m3n40", "ANM_sd2m3n50", "ANM_sd2m3n99" };
+const char* mroom_obj_infoB4[7] = { "ANM_sd2m4n00", "ANM_sd2m4n01", "ANM_sd2m4n30", "ANM_sd2m4n31", "ANM_sd2m4n40", "ANM_sd2m4n50", "ANM_sd2m4n99" };
+const char* mroom_obj_infoB5[1] = { "ANM_sd2m5n00" };
+const char* mroom_obj_infoB6[1] = { "ANM_sd2m6n00" };
+const char* lroom_obj_infoB0[7] = { "ANM_sd2l0n00", "ANM_sd2l0n01", "ANM_sd2l0n20", "ANM_sd2l0n30", "ANM_sd2l0n31", "ANM_sd2l0n40", "ANM_sd2l0n50" };
+const char* lroom_obj_infoB1[7] = { "ANM_sd2l1n00", "ANM_sd2l1n01", "ANM_sd2l1n02", "ANM_sd2l1n30", "ANM_sd2l1n31", "ANM_sd2l1n40", "ANM_sd2l1n50" };
+const char* lroom_obj_infoB2[7] = { "ANM_sd2l2n00", "ANM_sd2l2n01", "ANM_sd2l2n02", "ANM_sd2l2n30", "ANM_sd2l2n31", "ANM_sd2l2n40", "ANM_sd2l2n50" };
+const char* lroom_obj_infoB3[6] = { "ANM_sd2l3n00", "ANM_sd2l3n01", "ANM_sd2l3n02", "ANM_sd2l3n30", "ANM_sd2l3n40", "ANM_sd2l3n50" };
+const char* lroom_obj_infoB4[6] = { "ANM_sd2l4n00", "ANM_sd2l4n01", "ANM_sd2l4n02", "ANM_sd2l4n30", "ANM_sd2l4n40", "ANM_sd2l4n50" };
 
-char* lroom_obj_infoB0_2[12] = {
+const char* lroom_obj_infoB0_2[12] = {
     "ANM_sd2l0n00", "ANM_sd2l0n01", "ANM_sd2l0n20", "ANM_sd2l0n30", "ANM_sd2l0n31", "ANM_sd2l0n40",
     "ANM_sd2l0n50", "ANM_sd2l0n20", "ANM_sd2l0n30", "ANM_sd2l0n31", "ANM_sd2l0n40", "ANM_sd2l0n50",
 };
-char* lroom_obj_infoB1_2[10] = {
+const char* lroom_obj_infoB1_2[10] = {
     "ANM_sd2l1n00", "ANM_sd2l1n01", "ANM_sd2l1n02", "ANM_sd2l1n30", "ANM_sd2l1n31", "ANM_sd2l1n40", "ANM_sd2l1n50", "ANM_sd2l1n01", "ANM_sd2l1n30", "ANM_sd2l1n31",
 };
-char* lroom_obj_infoB2_2[16] = {
+const char* lroom_obj_infoB2_2[16] = {
     "ANM_sd2l2n00", "ANM_sd2l2n01", "ANM_sd2l2n02", "ANM_sd2l2n30", "ANM_sd2l2n31", "ANM_sd2l2n40", "ANM_sd2l2n50", "ANM_sd2l2n00",
     "ANM_sd2l2n02", "ANM_sd2l2n30", "ANM_sd2l2n31", "ANM_sd2l2n40", "ANM_sd2l2n50", "ANM_sd2l2n02", "ANM_sd2l2n30", "ANM_sd2l2n31",
 };
-char* lroom_obj_infoB3_2[11] = {
+const char* lroom_obj_infoB3_2[11] = {
     "ANM_sd2l3n00", "ANM_sd2l3n01", "ANM_sd2l3n02", "ANM_sd2l3n30", "ANM_sd2l3n40", "ANM_sd2l3n50",
     "ANM_sd2l3n00", "ANM_sd2l3n02", "ANM_sd2l3n30", "ANM_sd2l3n40", "ANM_sd2l3n50",
 };
-char* lroom_obj_infoB4_2[10] = {
+const char* lroom_obj_infoB4_2[10] = {
     "ANM_sd2l4n00", "ANM_sd2l4n01", "ANM_sd2l4n02", "ANM_sd2l4n30", "ANM_sd2l4n40", "ANM_sd2l4n50", "ANM_sd2l4n00", "ANM_sd2l4n02", "ANM_sd2l4n40", "ANM_sd2l4n50",
 };
 
-char* lroom_obj_infoB5[1] = { "ANM_sd2l5n00" };
-char* lroom_obj_infoB6[1] = { "ANM_sd2l6n00" };
+const char* lroom_obj_infoB5[1] = { "ANM_sd2l5n00" };
+const char* lroom_obj_infoB6[1] = { "ANM_sd2l6n00" };
 
 ROOM_INFO sroom_infoB[23] = {
     { sroom_obj_infoB0, 5, 1, 3.1415927f }, { sroom_obj_infoB0, 5, 2, 0.0f },         { sroom_obj_infoB0, 5, 8, -1.5707964f }, { sroom_obj_infoB0, 5, 4, 1.5707964f },
@@ -496,47 +496,47 @@ ROOM_INFO lroom_infoB_2[23] = {
     { lroom_obj_infoB5, 1, 20, 1.5707964f },    { lroom_obj_infoB6, 1, 33, 3.1415927f },     { lroom_obj_infoB6, 1, 34, 0.0f },
     { lroom_obj_infoB6, 1, 40, -1.5707964f },   { lroom_obj_infoB6, 1, 36, 1.5707964f },
 };
-char* sroom_obj_infoC0[5] = { "ANM_sd3s0n00", "ANM_sd3s0n01", "ANM_sd3s0n30", "ANM_sd3s0n40", "ANM_sd3s0n80" };
-char* sroom_obj_infoC1[5] = { "ANM_sd3s1n00", "ANM_sd3s1n01", "ANM_sd3s1n30", "ANM_sd3s1n40", "ANM_sd3s1n80" };
-char* sroom_obj_infoC2[5] = { "ANM_sd3s2n00", "ANM_sd3s2n01", "ANM_sd3s2n30", "ANM_sd3s2n40", "ANM_sd3s2n80" };
-char* sroom_obj_infoC3[4] = { "ANM_sd3s3n00", "ANM_sd3s3n30", "ANM_sd3s3n40", "ANM_sd3s3n80" };
-char* sroom_obj_infoC4[4] = { "ANM_sd3s4n00", "ANM_sd3s4n01", "ANM_sd3s4n40", "ANM_sd3s4n80" };
-char* sroom_obj_infoC5[1] = { "ANM_sd3s5n00" };
-char* sroom_obj_infoC6[1] = { "ANM_sd3s6n00" };
-char* mroom_obj_infoC0[7] = { "ANM_sd3m0n00", "ANM_sd3m0n01", "ANM_sd3m0n30", "ANM_sd3m0n40", "ANM_sd3m0n50", "ANM_sd3m0n60", "ANM_sd3m0n99" };
-char* mroom_obj_infoC1[8] = { "ANM_sd3m1n00", "ANM_sd3m1n01", "ANM_sd3m1n30", "ANM_sd3m1n40", "ANM_sd3m1n41", "ANM_sd3m1n50", "ANM_sd3m1n60", "ANM_sd3m1n99" };
-char* mroom_obj_infoC2[8] = { "ANM_sd3m2n00", "ANM_sd3m2n01", "ANM_sd3m2n02", "ANM_sd3m2n30", "ANM_sd3m2n40", "ANM_sd3m2n50", "ANM_sd3m2n60", "ANM_sd3m2n99" };
-char* mroom_obj_infoC3[7] = { "ANM_sd3m3n00", "ANM_sd3m3n01", "ANM_sd3m3n30", "ANM_sd3m3n40", "ANM_sd3m3n50", "ANM_sd3m3n60", "ANM_sd3m3n99" };
-char* mroom_obj_infoC4[7] = { "ANM_sd3m4n00", "ANM_sd3m4n01", "ANM_sd3m4n30", "ANM_sd3m4n31", "ANM_sd3m4n50", "ANM_sd3m4n60", "ANM_sd3m4n99" };
-char* mroom_obj_infoC5[1] = { "ANM_sd3m5n00" };
-char* mroom_obj_infoC6[1] = { "ANM_sd3m6n00" };
-char* lroom_obj_infoC0[7] = { "ANM_sd3l0n00", "ANM_sd3l0n01", "ANM_sd3l0n30", "ANM_sd3l0n40", "ANM_sd3l0n41", "ANM_sd3l0n50", "ANM_sd3l0n60" };
-char* lroom_obj_infoC1[7] = { "ANM_sd3l1n00", "ANM_sd3l1n01", "ANM_sd3l1n30", "ANM_sd3l1n31", "ANM_sd3l1n40", "ANM_sd3l1n50", "ANM_sd3l1n60" };
-char* lroom_obj_infoC2[7] = { "ANM_sd3l2n00", "ANM_sd3l2n01", "ANM_sd3l2n30", "ANM_sd3l2n40", "ANM_sd3l2n41", "ANM_sd3l2n50", "ANM_sd3l2n60" };
-char* lroom_obj_infoC3[6] = { "ANM_sd3l3n00", "ANM_sd3l3n01", "ANM_sd3l3n30", "ANM_sd3l3n40", "ANM_sd3l3n50", "ANM_sd3l3n60" };
-char* lroom_obj_infoC4[6] = { "ANM_sd3l4n00", "ANM_sd3l4n01", "ANM_sd3l4n30", "ANM_sd3l4n40", "ANM_sd3l4n50", "ANM_sd3l4n60" };
+const char* sroom_obj_infoC0[5] = { "ANM_sd3s0n00", "ANM_sd3s0n01", "ANM_sd3s0n30", "ANM_sd3s0n40", "ANM_sd3s0n80" };
+const char* sroom_obj_infoC1[5] = { "ANM_sd3s1n00", "ANM_sd3s1n01", "ANM_sd3s1n30", "ANM_sd3s1n40", "ANM_sd3s1n80" };
+const char* sroom_obj_infoC2[5] = { "ANM_sd3s2n00", "ANM_sd3s2n01", "ANM_sd3s2n30", "ANM_sd3s2n40", "ANM_sd3s2n80" };
+const char* sroom_obj_infoC3[4] = { "ANM_sd3s3n00", "ANM_sd3s3n30", "ANM_sd3s3n40", "ANM_sd3s3n80" };
+const char* sroom_obj_infoC4[4] = { "ANM_sd3s4n00", "ANM_sd3s4n01", "ANM_sd3s4n40", "ANM_sd3s4n80" };
+const char* sroom_obj_infoC5[1] = { "ANM_sd3s5n00" };
+const char* sroom_obj_infoC6[1] = { "ANM_sd3s6n00" };
+const char* mroom_obj_infoC0[7] = { "ANM_sd3m0n00", "ANM_sd3m0n01", "ANM_sd3m0n30", "ANM_sd3m0n40", "ANM_sd3m0n50", "ANM_sd3m0n60", "ANM_sd3m0n99" };
+const char* mroom_obj_infoC1[8] = { "ANM_sd3m1n00", "ANM_sd3m1n01", "ANM_sd3m1n30", "ANM_sd3m1n40", "ANM_sd3m1n41", "ANM_sd3m1n50", "ANM_sd3m1n60", "ANM_sd3m1n99" };
+const char* mroom_obj_infoC2[8] = { "ANM_sd3m2n00", "ANM_sd3m2n01", "ANM_sd3m2n02", "ANM_sd3m2n30", "ANM_sd3m2n40", "ANM_sd3m2n50", "ANM_sd3m2n60", "ANM_sd3m2n99" };
+const char* mroom_obj_infoC3[7] = { "ANM_sd3m3n00", "ANM_sd3m3n01", "ANM_sd3m3n30", "ANM_sd3m3n40", "ANM_sd3m3n50", "ANM_sd3m3n60", "ANM_sd3m3n99" };
+const char* mroom_obj_infoC4[7] = { "ANM_sd3m4n00", "ANM_sd3m4n01", "ANM_sd3m4n30", "ANM_sd3m4n31", "ANM_sd3m4n50", "ANM_sd3m4n60", "ANM_sd3m4n99" };
+const char* mroom_obj_infoC5[1] = { "ANM_sd3m5n00" };
+const char* mroom_obj_infoC6[1] = { "ANM_sd3m6n00" };
+const char* lroom_obj_infoC0[7] = { "ANM_sd3l0n00", "ANM_sd3l0n01", "ANM_sd3l0n30", "ANM_sd3l0n40", "ANM_sd3l0n41", "ANM_sd3l0n50", "ANM_sd3l0n60" };
+const char* lroom_obj_infoC1[7] = { "ANM_sd3l1n00", "ANM_sd3l1n01", "ANM_sd3l1n30", "ANM_sd3l1n31", "ANM_sd3l1n40", "ANM_sd3l1n50", "ANM_sd3l1n60" };
+const char* lroom_obj_infoC2[7] = { "ANM_sd3l2n00", "ANM_sd3l2n01", "ANM_sd3l2n30", "ANM_sd3l2n40", "ANM_sd3l2n41", "ANM_sd3l2n50", "ANM_sd3l2n60" };
+const char* lroom_obj_infoC3[6] = { "ANM_sd3l3n00", "ANM_sd3l3n01", "ANM_sd3l3n30", "ANM_sd3l3n40", "ANM_sd3l3n50", "ANM_sd3l3n60" };
+const char* lroom_obj_infoC4[6] = { "ANM_sd3l4n00", "ANM_sd3l4n01", "ANM_sd3l4n30", "ANM_sd3l4n40", "ANM_sd3l4n50", "ANM_sd3l4n60" };
 
-char* lroom_obj_infoC0_2[12] = {
+const char* lroom_obj_infoC0_2[12] = {
     "ANM_sd3l0n00", "ANM_sd3l0n01", "ANM_sd3l0n30", "ANM_sd3l0n40", "ANM_sd3l0n41", "ANM_sd3l0n50",
     "ANM_sd3l0n60", "ANM_sd3l0n01", "ANM_sd3l0n30", "ANM_sd3l0n40", "ANM_sd3l0n41", "ANM_sd3l0n50",
 };
-char* lroom_obj_infoC1_2[10] = {
+const char* lroom_obj_infoC1_2[10] = {
     "ANM_sd3l1n00", "ANM_sd3l1n01", "ANM_sd3l1n30", "ANM_sd3l1n31", "ANM_sd3l1n40", "ANM_sd3l1n50", "ANM_sd3l1n60", "ANM_sd3l1n01", "ANM_sd3l1n30", "ANM_sd3l1n31",
 };
-char* lroom_obj_infoC2_2[13] = {
+const char* lroom_obj_infoC2_2[13] = {
     "ANM_sd3l2n00", "ANM_sd3l2n01", "ANM_sd3l2n30", "ANM_sd3l2n40", "ANM_sd3l2n41", "ANM_sd3l2n50", "ANM_sd3l2n60",
     "ANM_sd3l2n00", "ANM_sd3l2n30", "ANM_sd3l2n40", "ANM_sd3l2n41", "ANM_sd3l2n50", "ANM_sd3l2n60",
 };
-char* lroom_obj_infoC3_2[11] = {
+const char* lroom_obj_infoC3_2[11] = {
     "ANM_sd3l3n00", "ANM_sd3l3n01", "ANM_sd3l3n30", "ANM_sd3l3n40", "ANM_sd3l3n50", "ANM_sd3l3n60",
     "ANM_sd3l3n00", "ANM_sd3l3n30", "ANM_sd3l3n40", "ANM_sd3l3n50", "ANM_sd3l3n60",
 };
-char* lroom_obj_infoC4_2[10] = {
+const char* lroom_obj_infoC4_2[10] = {
     "ANM_sd3l4n00", "ANM_sd3l4n01", "ANM_sd3l4n30", "ANM_sd3l4n40", "ANM_sd3l4n50", "ANM_sd3l4n60", "ANM_sd3l4n00", "ANM_sd3l4n40", "ANM_sd3l4n50", "ANM_sd3l4n60",
 };
 
-char* lroom_obj_infoC5[1] = { "ANM_sd3l5n00" };
-char* lroom_obj_infoC6[1] = { "ANM_sd3l6n00" };
+const char* lroom_obj_infoC5[1] = { "ANM_sd3l5n00" };
+const char* lroom_obj_infoC6[1] = { "ANM_sd3l6n00" };
 
 ROOM_INFO sroom_infoC[23] = {
     { sroom_obj_infoC0, 5, 1, 3.1415927f }, { sroom_obj_infoC0, 5, 2, 0.0f },         { sroom_obj_infoC0, 5, 8, -1.5707964f }, { sroom_obj_infoC0, 5, 4, 1.5707964f },
@@ -572,27 +572,27 @@ ROOM_INFO lroom_infoC_2[23] = {
     { lroom_obj_infoC5, 1, 20, 1.5707964f },    { lroom_obj_infoC6, 1, 33, 3.1415927f },     { lroom_obj_infoC6, 1, 34, 0.0f },
     { lroom_obj_infoC6, 1, 40, -1.5707964f },   { lroom_obj_infoC6, 1, 36, 1.5707964f },
 };
-char* sroom_obj_infoX0[6] = { "ANM_sd4s0n00", "ANM_sd4s0n01", "ANM_sd4s0n02", "ANM_sd4s0n03", "ANM_sd4s0n04", "ANM_sd4s0n05" };
-char* sroom_obj_infoX1[2] = { "ANM_sd4s1n00", "ANM_sd4s1n01" };
-char* sroom_obj_infoX2[2] = { "ANM_sd4s2n00", "ANM_sd4s2n01" };
-char* sroom_obj_infoX3[2] = { "ANM_sd4s3n00", "ANM_sd4s3n01" };
-char* sroom_obj_infoX4[2] = { "ANM_sd4s4n00", "ANM_sd4s4n01" };
-char* sroom_obj_infoX5[1] = { "ANM_sd4s0n00" };
-char* sroom_obj_infoX6[1] = { "ANM_sd4s6n00" };
-char* mroom_obj_infoX0[4] = { "ANM_sd4m0n00", "ANM_sd4m0n01", "ANM_sd4m0n02", "ANM_sd4m0n03" };
-char* mroom_obj_infoX1[3] = { "ANM_sd4m1n00", "ANM_sd4m1n01", "ANM_sd4m1n30" };
-char* mroom_obj_infoX2[3] = { "ANM_sd4m2n00", "ANM_sd4m2n01", "ANM_sd4m2n30" };
-char* mroom_obj_infoX3[3] = { "ANM_sd4m3n00", "ANM_sd4m3n01", "ANM_sd4m3n30" };
-char* mroom_obj_infoX4[3] = { "ANM_sd4m4n00", "ANM_sd4m4n01", "ANM_sd4m4n30" };
-char* mroom_obj_infoX5[1] = { "ANM_sd4m0n00" };
-char* mroom_obj_infoX6[1] = { "ANM_sd4m6n00" };
-char* lroom_obj_infoX0[4] = { "ANM_sd4l0n00", "ANM_sd4l0n01", "ANM_sd4l0n30", "ANM_sd4l0n31" };
-char* lroom_obj_infoX1[3] = { "ANM_sd4l1n00", "ANM_sd4l1n30", "ANM_sd4l1n31" };
-char* lroom_obj_infoX2[3] = { "ANM_sd4l2n00", "ANM_sd4l2n30", "ANM_sd4l2n31" };
-char* lroom_obj_infoX3[3] = { "ANM_sd4l3n00", "ANM_sd4l3n30", "ANM_sd4l3n31" };
-char* lroom_obj_infoX4[3] = { "ANM_sd4l4n00", "ANM_sd4l4n30", "ANM_sd4l4n31" };
-char* lroom_obj_infoX5[1] = { "ANM_sd4l0n00" };
-char* lroom_obj_infoX6[1] = { "ANM_sd4l6n00" };
+const char* sroom_obj_infoX0[6] = { "ANM_sd4s0n00", "ANM_sd4s0n01", "ANM_sd4s0n02", "ANM_sd4s0n03", "ANM_sd4s0n04", "ANM_sd4s0n05" };
+const char* sroom_obj_infoX1[2] = { "ANM_sd4s1n00", "ANM_sd4s1n01" };
+const char* sroom_obj_infoX2[2] = { "ANM_sd4s2n00", "ANM_sd4s2n01" };
+const char* sroom_obj_infoX3[2] = { "ANM_sd4s3n00", "ANM_sd4s3n01" };
+const char* sroom_obj_infoX4[2] = { "ANM_sd4s4n00", "ANM_sd4s4n01" };
+const char* sroom_obj_infoX5[1] = { "ANM_sd4s0n00" };
+const char* sroom_obj_infoX6[1] = { "ANM_sd4s6n00" };
+const char* mroom_obj_infoX0[4] = { "ANM_sd4m0n00", "ANM_sd4m0n01", "ANM_sd4m0n02", "ANM_sd4m0n03" };
+const char* mroom_obj_infoX1[3] = { "ANM_sd4m1n00", "ANM_sd4m1n01", "ANM_sd4m1n30" };
+const char* mroom_obj_infoX2[3] = { "ANM_sd4m2n00", "ANM_sd4m2n01", "ANM_sd4m2n30" };
+const char* mroom_obj_infoX3[3] = { "ANM_sd4m3n00", "ANM_sd4m3n01", "ANM_sd4m3n30" };
+const char* mroom_obj_infoX4[3] = { "ANM_sd4m4n00", "ANM_sd4m4n01", "ANM_sd4m4n30" };
+const char* mroom_obj_infoX5[1] = { "ANM_sd4m0n00" };
+const char* mroom_obj_infoX6[1] = { "ANM_sd4m6n00" };
+const char* lroom_obj_infoX0[4] = { "ANM_sd4l0n00", "ANM_sd4l0n01", "ANM_sd4l0n30", "ANM_sd4l0n31" };
+const char* lroom_obj_infoX1[3] = { "ANM_sd4l1n00", "ANM_sd4l1n30", "ANM_sd4l1n31" };
+const char* lroom_obj_infoX2[3] = { "ANM_sd4l2n00", "ANM_sd4l2n30", "ANM_sd4l2n31" };
+const char* lroom_obj_infoX3[3] = { "ANM_sd4l3n00", "ANM_sd4l3n30", "ANM_sd4l3n31" };
+const char* lroom_obj_infoX4[3] = { "ANM_sd4l4n00", "ANM_sd4l4n30", "ANM_sd4l4n31" };
+const char* lroom_obj_infoX5[1] = { "ANM_sd4l0n00" };
+const char* lroom_obj_infoX6[1] = { "ANM_sd4l6n00" };
 ROOM_INFO sroom_infoX[23] = {
     { sroom_obj_infoX0, 6, 1, 3.1415927f }, { sroom_obj_infoX0, 6, 2, 0.0f },         { sroom_obj_infoX0, 6, 8, -1.5707964f }, { sroom_obj_infoX0, 6, 4, 1.5707964f },
     { sroom_obj_infoX1, 2, 3, 0.0f },       { sroom_obj_infoX1, 2, 12, 1.5707964f },  { sroom_obj_infoX2, 2, 9, -1.5707964f }, { sroom_obj_infoX2, 2, 10, 0.0f },
@@ -617,47 +617,47 @@ ROOM_INFO lroom_infoX[23] = {
     { lroom_obj_infoX5, 1, 18, 0.0f },      { lroom_obj_infoX5, 1, 24, -1.5707964f }, { lroom_obj_infoX5, 1, 20, 1.5707964f }, { lroom_obj_infoX6, 1, 33, 3.1415927f },
     { lroom_obj_infoX6, 1, 34, 0.0f },      { lroom_obj_infoX6, 1, 40, -1.5707964f }, { lroom_obj_infoX6, 1, 36, 1.5707964f },
 };
-char* sroom_obj_info40[5] = { "ANM_sd5s0n00", "ANM_sd5s0n01", "ANM_sd5s0n30", "ANM_sd5s0n40", "ANM_sd5s0n80" };
-char* sroom_obj_info41[5] = { "ANM_sd5s1n00", "ANM_sd5s1n01", "ANM_sd5s1n30", "ANM_sd5s1n40", "ANM_sd5s1n80" };
-char* sroom_obj_info42[5] = { "ANM_sd5s2n00", "ANM_sd5s2n01", "ANM_sd5s2n30", "ANM_sd5s2n40", "ANM_sd5s2n80" };
-char* sroom_obj_info43[4] = { "ANM_sd5s3n00", "ANM_sd5s3n01", "ANM_sd5s3n40", "ANM_sd5s3n80" };
-char* sroom_obj_info44[4] = { "ANM_sd5s4n00", "ANM_sd5s4n01", "ANM_sd5s4n40", "ANM_sd5s4n80" };
-char* sroom_obj_info45[1] = { "ANM_sd5s5n00" };
-char* sroom_obj_info46[1] = { "ANM_sd5s6n00" };
-char* mroom_obj_info40[7] = { "ANM_sd5m0n00", "ANM_sd5m0n01", "ANM_sd5m0n30", "ANM_sd5m0n31", "ANM_sd5m0n40", "ANM_sd5m0n70", "ANM_sd5m0n99" };
-char* mroom_obj_info41[8] = { "ANM_sd5m1n00", "ANM_sd5m1n01", "ANM_sd5m1n30", "ANM_sd5m1n31", "ANM_sd5m1n40", "ANM_sd5m1n41", "ANM_sd5m1n70", "ANM_sd5m1n99" };
-char* mroom_obj_info42[8] = { "ANM_sd5m2n00", "ANM_sd5m2n01", "ANM_sd5m2n02", "ANM_sd5m2n30", "ANM_sd5m2n31", "ANM_sd5m2n40", "ANM_sd5m2n70", "ANM_sd5m2n99" };
-char* mroom_obj_info43[7] = { "ANM_sd5m3n00", "ANM_sd5m3n01", "ANM_sd5m3n30", "ANM_sd5m3n31", "ANM_sd5m3n40", "ANM_sd5m3n70", "ANM_sd5m3n99" };
-char* mroom_obj_info44[7] = { "ANM_sd5m4n00", "ANM_sd5m4n01", "ANM_sd5m4n30", "ANM_sd5m4n31", "ANM_sd5m4n40", "ANM_sd5m4n70", "ANM_sd5m4n99" };
-char* mroom_obj_info45[1] = { "ANM_sd5m5n00" };
-char* mroom_obj_info46[1] = { "ANM_sd5m6n00" };
-char* lroom_obj_info40[7] = { "ANM_sd5l0n00", "ANM_sd5l0n01", "ANM_sd5l0n30", "ANM_sd5l0n31", "ANM_sd5l0n40", "ANM_sd5l0n41", "ANM_sd5l0n70" };
-char* lroom_obj_info41[7] = { "ANM_sd5l1n00", "ANM_sd5l1n01", "ANM_sd5l1n30", "ANM_sd5l1n31", "ANM_sd5l1n40", "ANM_sd5l1n41", "ANM_sd5l1n70" };
-char* lroom_obj_info42[7] = { "ANM_sd5l2n00", "ANM_sd5l2n01", "ANM_sd5l2n30", "ANM_sd5l2n31", "ANM_sd5l2n40", "ANM_sd5l2n41", "ANM_sd5l2n70" };
-char* lroom_obj_info43[6] = { "ANM_sd5l3n00", "ANM_sd5l3n01", "ANM_sd5l3n30", "ANM_sd5l3n31", "ANM_sd5l3n40", "ANM_sd5l3n70" };
-char* lroom_obj_info44[6] = { "ANM_sd5l4n00", "ANM_sd5l4n01", "ANM_sd5l4n30", "ANM_sd5l4n31", "ANM_sd5l4n40", "ANM_sd5l4n70" };
+const char* sroom_obj_info40[5] = { "ANM_sd5s0n00", "ANM_sd5s0n01", "ANM_sd5s0n30", "ANM_sd5s0n40", "ANM_sd5s0n80" };
+const char* sroom_obj_info41[5] = { "ANM_sd5s1n00", "ANM_sd5s1n01", "ANM_sd5s1n30", "ANM_sd5s1n40", "ANM_sd5s1n80" };
+const char* sroom_obj_info42[5] = { "ANM_sd5s2n00", "ANM_sd5s2n01", "ANM_sd5s2n30", "ANM_sd5s2n40", "ANM_sd5s2n80" };
+const char* sroom_obj_info43[4] = { "ANM_sd5s3n00", "ANM_sd5s3n01", "ANM_sd5s3n40", "ANM_sd5s3n80" };
+const char* sroom_obj_info44[4] = { "ANM_sd5s4n00", "ANM_sd5s4n01", "ANM_sd5s4n40", "ANM_sd5s4n80" };
+const char* sroom_obj_info45[1] = { "ANM_sd5s5n00" };
+const char* sroom_obj_info46[1] = { "ANM_sd5s6n00" };
+const char* mroom_obj_info40[7] = { "ANM_sd5m0n00", "ANM_sd5m0n01", "ANM_sd5m0n30", "ANM_sd5m0n31", "ANM_sd5m0n40", "ANM_sd5m0n70", "ANM_sd5m0n99" };
+const char* mroom_obj_info41[8] = { "ANM_sd5m1n00", "ANM_sd5m1n01", "ANM_sd5m1n30", "ANM_sd5m1n31", "ANM_sd5m1n40", "ANM_sd5m1n41", "ANM_sd5m1n70", "ANM_sd5m1n99" };
+const char* mroom_obj_info42[8] = { "ANM_sd5m2n00", "ANM_sd5m2n01", "ANM_sd5m2n02", "ANM_sd5m2n30", "ANM_sd5m2n31", "ANM_sd5m2n40", "ANM_sd5m2n70", "ANM_sd5m2n99" };
+const char* mroom_obj_info43[7] = { "ANM_sd5m3n00", "ANM_sd5m3n01", "ANM_sd5m3n30", "ANM_sd5m3n31", "ANM_sd5m3n40", "ANM_sd5m3n70", "ANM_sd5m3n99" };
+const char* mroom_obj_info44[7] = { "ANM_sd5m4n00", "ANM_sd5m4n01", "ANM_sd5m4n30", "ANM_sd5m4n31", "ANM_sd5m4n40", "ANM_sd5m4n70", "ANM_sd5m4n99" };
+const char* mroom_obj_info45[1] = { "ANM_sd5m5n00" };
+const char* mroom_obj_info46[1] = { "ANM_sd5m6n00" };
+const char* lroom_obj_info40[7] = { "ANM_sd5l0n00", "ANM_sd5l0n01", "ANM_sd5l0n30", "ANM_sd5l0n31", "ANM_sd5l0n40", "ANM_sd5l0n41", "ANM_sd5l0n70" };
+const char* lroom_obj_info41[7] = { "ANM_sd5l1n00", "ANM_sd5l1n01", "ANM_sd5l1n30", "ANM_sd5l1n31", "ANM_sd5l1n40", "ANM_sd5l1n41", "ANM_sd5l1n70" };
+const char* lroom_obj_info42[7] = { "ANM_sd5l2n00", "ANM_sd5l2n01", "ANM_sd5l2n30", "ANM_sd5l2n31", "ANM_sd5l2n40", "ANM_sd5l2n41", "ANM_sd5l2n70" };
+const char* lroom_obj_info43[6] = { "ANM_sd5l3n00", "ANM_sd5l3n01", "ANM_sd5l3n30", "ANM_sd5l3n31", "ANM_sd5l3n40", "ANM_sd5l3n70" };
+const char* lroom_obj_info44[6] = { "ANM_sd5l4n00", "ANM_sd5l4n01", "ANM_sd5l4n30", "ANM_sd5l4n31", "ANM_sd5l4n40", "ANM_sd5l4n70" };
 
-char* lroom_obj_info40_2[12] = {
+const char* lroom_obj_info40_2[12] = {
     "ANM_sd5l0n00", "ANM_sd5l0n01", "ANM_sd5l0n30", "ANM_sd5l0n31", "ANM_sd5l0n40", "ANM_sd5l0n41",
     "ANM_sd5l0n70", "ANM_sd5l0n01", "ANM_sd5l0n30", "ANM_sd5l0n31", "ANM_sd5l0n40", "ANM_sd5l0n41",
 };
-char* lroom_obj_info41_2[10] = {
+const char* lroom_obj_info41_2[10] = {
     "ANM_sd5l1n00", "ANM_sd5l1n01", "ANM_sd5l1n30", "ANM_sd5l1n31", "ANM_sd5l1n40", "ANM_sd5l1n41", "ANM_sd5l1n70", "ANM_sd5l1n01", "ANM_sd5l1n31", "ANM_sd5l1n41",
 };
-char* lroom_obj_info42_2[13] = {
+const char* lroom_obj_info42_2[13] = {
     "ANM_sd5l2n00", "ANM_sd5l2n01", "ANM_sd5l2n30", "ANM_sd5l2n31", "ANM_sd5l2n40", "ANM_sd5l2n41", "ANM_sd5l2n70",
     "ANM_sd5l2n00", "ANM_sd5l2n30", "ANM_sd5l2n31", "ANM_sd5l2n40", "ANM_sd5l2n41", "ANM_sd5l2n70",
 };
-char* lroom_obj_info43_2[11] = {
+const char* lroom_obj_info43_2[11] = {
     "ANM_sd5l3n00", "ANM_sd5l3n01", "ANM_sd5l3n30", "ANM_sd5l3n31", "ANM_sd5l3n40", "ANM_sd5l3n70",
     "ANM_sd5l3n00", "ANM_sd5l3n30", "ANM_sd5l3n31", "ANM_sd5l3n40", "ANM_sd5l3n70",
 };
-char* lroom_obj_info44_2[10] = {
+const char* lroom_obj_info44_2[10] = {
     "ANM_sd5l4n00", "ANM_sd5l4n01", "ANM_sd5l4n30", "ANM_sd5l4n31", "ANM_sd5l4n40", "ANM_sd5l4n70", "ANM_sd5l4n00", "ANM_sd5l4n30", "ANM_sd5l4n40", "ANM_sd5l4n70",
 };
 
-char* lroom_obj_info45[1] = { "ANM_sd5l5n00" };
-char* lroom_obj_info46[1] = { "ANM_sd5l6n00" };
+const char* lroom_obj_info45[1] = { "ANM_sd5l5n00" };
+const char* lroom_obj_info46[1] = { "ANM_sd5l6n00" };
 
 ROOM_INFO sroom_info4[23] = {
     { sroom_obj_info40, 5, 1, 3.1415927f }, { sroom_obj_info40, 5, 2, 0.0f },         { sroom_obj_info40, 5, 8, -1.5707964f }, { sroom_obj_info40, 5, 4, 1.5707964f },
@@ -693,27 +693,27 @@ ROOM_INFO lroom_info4_2[23] = {
     { lroom_obj_info45, 1, 20, 1.5707964f },    { lroom_obj_info46, 1, 33, 3.1415927f },     { lroom_obj_info46, 1, 34, 0.0f },
     { lroom_obj_info46, 1, 40, -1.5707964f },   { lroom_obj_info46, 1, 36, 1.5707964f },
 };
-char* sroom_obj_infoE0[6] = { "ANM_sd1s0n00", "ANM_sd1s0n60", "ANM_sd1s0n00", "ANM_sd1s0n00", "ANM_sd1s0n00", "ANM_sd1s0n00" };
-char* sroom_obj_infoE1[6] = { "ANM_sd1s1n00", "ANM_sd1s1n50", "ANM_sd1s1n30", "ANM_sd1s1n60", "ANM_sd1s1n00", "ANM_sd1s1n00" };
-char* sroom_obj_infoE2[6] = { "ANM_sd1s2n00", "ANM_sd1s2n60", "ANM_sd1s2n30", "ANM_sd1s2n01", "ANM_sd1s2n00", "ANM_sd1s2n00" };
-char* sroom_obj_infoE3[6] = { "ANM_sd1s3n00", "ANM_sd1s3n30", "ANM_sd1s3n00", "ANM_sd1s3n00", "ANM_sd1s3n00", "ANM_sd1s3n00" };
-char* sroom_obj_infoE4[6] = { "ANM_sd1s4n00", "ANM_sd1s4n40", "ANM_sd1s4n00", "ANM_sd1s4n00", "ANM_sd1s4n00", "ANM_sd1s4n00" };
-char* sroom_obj_infoE5[6] = { "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00" };
-char* sroom_obj_infoE6[6] = { "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00" };
-char* mroom_obj_infoE0[6] = { "ANM_sd1m0n00", "ANM_sd1m0n30", "ANM_sd1m0n01", "ANM_sd1m0n00", "ANM_sd1m0n00", "ANM_sd1m0n99" };
-char* mroom_obj_infoE1[6] = { "ANM_sd1m1n00", "ANM_sd1m1n60", "ANM_sd1m1n30", "ANM_sd1m1n50", "ANM_sd1m1n00", "ANM_sd1m1n99" };
-char* mroom_obj_infoE2[6] = { "ANM_sd1m2n00", "ANM_sd1m2n60", "ANM_sd1m2n99", "ANM_sd1m2n00", "ANM_sd1m2n00", "ANM_sd1m2n99" };
-char* mroom_obj_infoE3[6] = { "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n99" };
-char* mroom_obj_infoE4[6] = { "ANM_sd1m4n00", "ANM_sd1m4n50", "ANM_sd1m4n00", "ANM_sd1m4n00", "ANM_sd1m4n00", "ANM_sd1m4n99" };
-char* mroom_obj_infoE5[6] = { "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00" };
-char* mroom_obj_infoE6[6] = { "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00" };
-char* lroom_obj_infoE0[6] = { "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n00", "ANM_sd1l0n00", "ANM_sd1l0n00", "ANM_sd1l0n00" };
-char* lroom_obj_infoE1[6] = { "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00" };
-char* lroom_obj_infoE2[6] = { "ANM_sd1l2n00", "ANM_sd1l2n01", "ANM_sd1l2n00", "ANM_sd1l2n00", "ANM_sd1l2n00", "ANM_sd1l2n00" };
-char* lroom_obj_infoE3[6] = { "ANM_sd1l3n00", "ANM_sd1l3n01", "ANM_sd1l3n00", "ANM_sd1l3n00", "ANM_sd1l3n00", "ANM_sd1l3n00" };
-char* lroom_obj_infoE4[6] = { "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00" };
-char* lroom_obj_infoE5[6] = { "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00" };
-char* lroom_obj_infoE6[6] = { "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00" };
+const char* sroom_obj_infoE0[6] = { "ANM_sd1s0n00", "ANM_sd1s0n60", "ANM_sd1s0n00", "ANM_sd1s0n00", "ANM_sd1s0n00", "ANM_sd1s0n00" };
+const char* sroom_obj_infoE1[6] = { "ANM_sd1s1n00", "ANM_sd1s1n50", "ANM_sd1s1n30", "ANM_sd1s1n60", "ANM_sd1s1n00", "ANM_sd1s1n00" };
+const char* sroom_obj_infoE2[6] = { "ANM_sd1s2n00", "ANM_sd1s2n60", "ANM_sd1s2n30", "ANM_sd1s2n01", "ANM_sd1s2n00", "ANM_sd1s2n00" };
+const char* sroom_obj_infoE3[6] = { "ANM_sd1s3n00", "ANM_sd1s3n30", "ANM_sd1s3n00", "ANM_sd1s3n00", "ANM_sd1s3n00", "ANM_sd1s3n00" };
+const char* sroom_obj_infoE4[6] = { "ANM_sd1s4n00", "ANM_sd1s4n40", "ANM_sd1s4n00", "ANM_sd1s4n00", "ANM_sd1s4n00", "ANM_sd1s4n00" };
+const char* sroom_obj_infoE5[6] = { "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00" };
+const char* sroom_obj_infoE6[6] = { "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00" };
+const char* mroom_obj_infoE0[6] = { "ANM_sd1m0n00", "ANM_sd1m0n30", "ANM_sd1m0n01", "ANM_sd1m0n00", "ANM_sd1m0n00", "ANM_sd1m0n99" };
+const char* mroom_obj_infoE1[6] = { "ANM_sd1m1n00", "ANM_sd1m1n60", "ANM_sd1m1n30", "ANM_sd1m1n50", "ANM_sd1m1n00", "ANM_sd1m1n99" };
+const char* mroom_obj_infoE2[6] = { "ANM_sd1m2n00", "ANM_sd1m2n60", "ANM_sd1m2n99", "ANM_sd1m2n00", "ANM_sd1m2n00", "ANM_sd1m2n99" };
+const char* mroom_obj_infoE3[6] = { "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n99" };
+const char* mroom_obj_infoE4[6] = { "ANM_sd1m4n00", "ANM_sd1m4n50", "ANM_sd1m4n00", "ANM_sd1m4n00", "ANM_sd1m4n00", "ANM_sd1m4n99" };
+const char* mroom_obj_infoE5[6] = { "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00" };
+const char* mroom_obj_infoE6[6] = { "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00" };
+const char* lroom_obj_infoE0[6] = { "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n00", "ANM_sd1l0n00", "ANM_sd1l0n00", "ANM_sd1l0n00" };
+const char* lroom_obj_infoE1[6] = { "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00" };
+const char* lroom_obj_infoE2[6] = { "ANM_sd1l2n00", "ANM_sd1l2n01", "ANM_sd1l2n00", "ANM_sd1l2n00", "ANM_sd1l2n00", "ANM_sd1l2n00" };
+const char* lroom_obj_infoE3[6] = { "ANM_sd1l3n00", "ANM_sd1l3n01", "ANM_sd1l3n00", "ANM_sd1l3n00", "ANM_sd1l3n00", "ANM_sd1l3n00" };
+const char* lroom_obj_infoE4[6] = { "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00" };
+const char* lroom_obj_infoE5[6] = { "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00" };
+const char* lroom_obj_infoE6[6] = { "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00" };
 ROOM_INFO sroom_infoE0[23] = {
     { sroom_obj_infoE0, 6, 1, 3.1415927f }, { sroom_obj_infoE0, 6, 2, 0.0f },         { sroom_obj_infoE0, 6, 8, -1.5707964f }, { sroom_obj_infoE0, 6, 4, 1.5707964f },
     { sroom_obj_infoE1, 6, 3, 0.0f },       { sroom_obj_infoE1, 6, 12, 1.5707964f },  { sroom_obj_infoE2, 6, 9, -1.5707964f }, { sroom_obj_infoE2, 6, 10, 0.0f },
@@ -738,27 +738,27 @@ ROOM_INFO lroom_infoE0[23] = {
     { lroom_obj_infoE5, 6, 18, 0.0f },      { lroom_obj_infoE5, 6, 24, -1.5707964f }, { lroom_obj_infoE5, 6, 20, 1.5707964f }, { lroom_obj_infoE6, 6, 33, 3.1415927f },
     { lroom_obj_infoE6, 6, 34, 0.0f },      { lroom_obj_infoE6, 6, 40, -1.5707964f }, { lroom_obj_infoE6, 6, 36, 1.5707964f },
 };
-char* sroom_obj_infoE01[6] = { "ANM_sd2s0n00", "ANM_sd2s0n30", "ANM_sd2s0n40", "ANM_sd2s0n00", "ANM_sd2s0n00", "ANM_sd2s0n00" };
-char* sroom_obj_infoE11[6] = { "ANM_sd2s1n00", "ANM_sd2s1n30", "ANM_sd2s1n50", "ANM_sd2s1n00", "ANM_sd2s1n00", "ANM_sd2s1n00" };
-char* sroom_obj_infoE21[6] = { "ANM_sd2s2n00", "ANM_sd2s2n01", "ANM_sd2s2n30", "ANM_sd2s2n00", "ANM_sd2s2n00", "ANM_sd2s2n00" };
-char* sroom_obj_infoE31[6] = { "ANM_sd2s3n00", "ANM_sd2s3n30", "ANM_sd2s3n40", "ANM_sd2s3n00", "ANM_sd2s3n00", "ANM_sd2s3n00" };
-char* sroom_obj_infoE41[6] = { "ANM_sd2s4n00", "ANM_sd2s4n40", "ANM_sd2s4n80", "ANM_sd2s4n00", "ANM_sd2s4n00", "ANM_sd2s4n00" };
-char* sroom_obj_infoE51[3] = { "ANM_sd2s5n00", "ANM_sd2s5n00", "ANM_sd2s5n00" };
-char* sroom_obj_infoE61[3] = { "ANM_sd2s6n00", "ANM_sd2s6n00", "ANM_sd2s6n00" };
-char* mroom_obj_infoE01[6] = { "ANM_sd2m0n00", "ANM_sd2m0n01", "ANM_sd2m0n30", "ANM_sd2m0n00", "ANM_sd2m0n00", "ANM_sd2m0n99" };
-char* mroom_obj_infoE11[6] = { "ANM_sd2m1n00", "ANM_sd2m1n30", "ANM_sd2m1n31", "ANM_sd2m1n00", "ANM_sd2m1n00", "ANM_sd2m1n99" };
-char* mroom_obj_infoE21[6] = { "ANM_sd2m2n00", "ANM_sd2m2n01", "ANM_sd2m2n02", "ANM_sd2m2n30", "ANM_sd2m2n00", "ANM_sd2m2n99" };
-char* mroom_obj_infoE31[6] = { "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n99" };
-char* mroom_obj_infoE41[6] = { "ANM_sd2m4n00", "ANM_sd2m4n30", "ANM_sd2m4n50", "ANM_sd2m4n31", "ANM_sd2m4n00", "ANM_sd2m4n99" };
-char* mroom_obj_infoE51[6] = { "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00" };
-char* mroom_obj_infoE61[6] = { "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00" };
-char* lroom_obj_infoE01[6] = { "ANM_sd2l0n00", "ANM_sd2l0n20", "ANM_sd2l0n30", "ANM_sd2l0n00", "ANM_sd2l0n00", "ANM_sd2l0n00" };
-char* lroom_obj_infoE11[6] = { "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00" };
-char* lroom_obj_infoE21[6] = { "ANM_sd2l2n00", "ANM_sd2l2n01", "ANM_sd2l2n00", "ANM_sd2l2n00", "ANM_sd2l2n00", "ANM_sd2l2n00" };
-char* lroom_obj_infoE31[6] = { "ANM_sd2l3n00", "ANM_sd2l3n01", "ANM_sd2l3n00", "ANM_sd2l3n00", "ANM_sd2l3n00", "ANM_sd2l3n00" };
-char* lroom_obj_infoE41[6] = { "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00" };
-char* lroom_obj_infoE51[6] = { "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00" };
-char* lroom_obj_infoE61[6] = { "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00" };
+const char* sroom_obj_infoE01[6] = { "ANM_sd2s0n00", "ANM_sd2s0n30", "ANM_sd2s0n40", "ANM_sd2s0n00", "ANM_sd2s0n00", "ANM_sd2s0n00" };
+const char* sroom_obj_infoE11[6] = { "ANM_sd2s1n00", "ANM_sd2s1n30", "ANM_sd2s1n50", "ANM_sd2s1n00", "ANM_sd2s1n00", "ANM_sd2s1n00" };
+const char* sroom_obj_infoE21[6] = { "ANM_sd2s2n00", "ANM_sd2s2n01", "ANM_sd2s2n30", "ANM_sd2s2n00", "ANM_sd2s2n00", "ANM_sd2s2n00" };
+const char* sroom_obj_infoE31[6] = { "ANM_sd2s3n00", "ANM_sd2s3n30", "ANM_sd2s3n40", "ANM_sd2s3n00", "ANM_sd2s3n00", "ANM_sd2s3n00" };
+const char* sroom_obj_infoE41[6] = { "ANM_sd2s4n00", "ANM_sd2s4n40", "ANM_sd2s4n80", "ANM_sd2s4n00", "ANM_sd2s4n00", "ANM_sd2s4n00" };
+const char* sroom_obj_infoE51[3] = { "ANM_sd2s5n00", "ANM_sd2s5n00", "ANM_sd2s5n00" };
+const char* sroom_obj_infoE61[3] = { "ANM_sd2s6n00", "ANM_sd2s6n00", "ANM_sd2s6n00" };
+const char* mroom_obj_infoE01[6] = { "ANM_sd2m0n00", "ANM_sd2m0n01", "ANM_sd2m0n30", "ANM_sd2m0n00", "ANM_sd2m0n00", "ANM_sd2m0n99" };
+const char* mroom_obj_infoE11[6] = { "ANM_sd2m1n00", "ANM_sd2m1n30", "ANM_sd2m1n31", "ANM_sd2m1n00", "ANM_sd2m1n00", "ANM_sd2m1n99" };
+const char* mroom_obj_infoE21[6] = { "ANM_sd2m2n00", "ANM_sd2m2n01", "ANM_sd2m2n02", "ANM_sd2m2n30", "ANM_sd2m2n00", "ANM_sd2m2n99" };
+const char* mroom_obj_infoE31[6] = { "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n99" };
+const char* mroom_obj_infoE41[6] = { "ANM_sd2m4n00", "ANM_sd2m4n30", "ANM_sd2m4n50", "ANM_sd2m4n31", "ANM_sd2m4n00", "ANM_sd2m4n99" };
+const char* mroom_obj_infoE51[6] = { "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00" };
+const char* mroom_obj_infoE61[6] = { "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00" };
+const char* lroom_obj_infoE01[6] = { "ANM_sd2l0n00", "ANM_sd2l0n20", "ANM_sd2l0n30", "ANM_sd2l0n00", "ANM_sd2l0n00", "ANM_sd2l0n00" };
+const char* lroom_obj_infoE11[6] = { "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00" };
+const char* lroom_obj_infoE21[6] = { "ANM_sd2l2n00", "ANM_sd2l2n01", "ANM_sd2l2n00", "ANM_sd2l2n00", "ANM_sd2l2n00", "ANM_sd2l2n00" };
+const char* lroom_obj_infoE31[6] = { "ANM_sd2l3n00", "ANM_sd2l3n01", "ANM_sd2l3n00", "ANM_sd2l3n00", "ANM_sd2l3n00", "ANM_sd2l3n00" };
+const char* lroom_obj_infoE41[6] = { "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00" };
+const char* lroom_obj_infoE51[6] = { "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00" };
+const char* lroom_obj_infoE61[6] = { "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00" };
 ROOM_INFO sroom_infoE1[23] = {
     { sroom_obj_infoE01, 6, 1, 3.1415927f },   { sroom_obj_infoE01, 6, 2, 0.0f },         { sroom_obj_infoE01, 6, 8, -1.5707964f },
     { sroom_obj_infoE01, 6, 4, 1.5707964f },   { sroom_obj_infoE11, 6, 3, 0.0f },         { sroom_obj_infoE11, 6, 12, 1.5707964f },
@@ -789,27 +789,27 @@ ROOM_INFO lroom_infoE1[23] = {
     { lroom_obj_infoE51, 6, 20, 1.5707964f },  { lroom_obj_infoE61, 6, 33, 3.1415927f },  { lroom_obj_infoE61, 6, 34, 0.0f },
     { lroom_obj_infoE61, 6, 40, -1.5707964f }, { lroom_obj_infoE61, 6, 36, 1.5707964f },
 };
-char* sroom_obj_infoE02[6] = { "ANM_sd3s0n00", "ANM_sd3s0n40", "ANM_sd3s0n00", "ANM_sd3s0n00", "ANM_sd3s0n00", "ANM_sd3s0n00" };
-char* sroom_obj_infoE12[6] = { "ANM_sd3s1n00", "ANM_sd3s1n01", "ANM_sd3s1n00", "ANM_sd3s1n00", "ANM_sd3s1n00", "ANM_sd3s1n00" };
-char* sroom_obj_infoE22[6] = { "ANM_sd3s2n00", "ANM_sd3s2n40", "ANM_sd3s2n00", "ANM_sd3s2n00", "ANM_sd3s2n00", "ANM_sd3s2n00" };
-char* sroom_obj_infoE32[6] = { "ANM_sd3s3n00", "ANM_sd3s3n30", "ANM_sd3s3n00", "ANM_sd3s3n00", "ANM_sd3s3n00", "ANM_sd3s3n00" };
-char* sroom_obj_infoE42[6] = { "ANM_sd3s4n00", "ANM_sd3s4n01", "ANM_sd3s4n00", "ANM_sd3s4n00", "ANM_sd3s4n00", "ANM_sd3s4n00" };
-char* sroom_obj_infoE52[6] = { "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00" };
-char* sroom_obj_infoE62[6] = { "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00" };
-char* mroom_obj_infoE02[6] = { "ANM_sd3m0n00", "ANM_sd3m0n30", "ANM_sd3m0n00", "ANM_sd3m0n00", "ANM_sd3m0n00", "ANM_sd3m0n99" };
-char* mroom_obj_infoE12[6] = { "ANM_sd3m1n00", "ANM_sd3m1n30", "ANM_sd3m1n00", "ANM_sd3m1n00", "ANM_sd3m1n00", "ANM_sd3m1n99" };
-char* mroom_obj_infoE22[6] = { "ANM_sd3m2n00", "ANM_sd3m2n01", "ANM_sd3m2n02", "ANM_sd3m2n00", "ANM_sd3m2n00", "ANM_sd3m2n99" };
-char* mroom_obj_infoE32[6] = { "ANM_sd3m3n00", "ANM_sd3m3n30", "ANM_sd3m3n00", "ANM_sd3m3n00", "ANM_sd3m3n00", "ANM_sd3m3n99" };
-char* mroom_obj_infoE42[6] = { "ANM_sd3m4n00", "ANM_sd3m4n01", "ANM_sd3m4n30", "ANM_sd3m4n31", "ANM_sd3m4n50", "ANM_sd3m4n99" };
-char* mroom_obj_infoE52[6] = { "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00" };
-char* mroom_obj_infoE62[6] = { "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00" };
-char* lroom_obj_infoE02[6] = { "ANM_sd3l0n00", "ANM_sd3l0n01", "ANM_sd3l0n30", "ANM_sd3l0n00", "ANM_sd3l0n00", "ANM_sd3l0n00" };
-char* lroom_obj_infoE12[6] = { "ANM_sd3l1n00", "ANM_sd3l1n30", "ANM_sd3l1n31", "ANM_sd3l1n00", "ANM_sd3l1n00", "ANM_sd3l1n00" };
-char* lroom_obj_infoE22[6] = { "ANM_sd3l2n00", "ANM_sd3l2n40", "ANM_sd3l2n00", "ANM_sd3l2n00", "ANM_sd3l2n00", "ANM_sd3l2n00" };
-char* lroom_obj_infoE32[6] = { "ANM_sd3l3n00", "ANM_sd3l3n01", "ANM_sd3l3n00", "ANM_sd3l3n00", "ANM_sd3l3n00", "ANM_sd3l3n00" };
-char* lroom_obj_infoE42[6] = { "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00" };
-char* lroom_obj_infoE52[6] = { "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00" };
-char* lroom_obj_infoE62[6] = { "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00" };
+const char* sroom_obj_infoE02[6] = { "ANM_sd3s0n00", "ANM_sd3s0n40", "ANM_sd3s0n00", "ANM_sd3s0n00", "ANM_sd3s0n00", "ANM_sd3s0n00" };
+const char* sroom_obj_infoE12[6] = { "ANM_sd3s1n00", "ANM_sd3s1n01", "ANM_sd3s1n00", "ANM_sd3s1n00", "ANM_sd3s1n00", "ANM_sd3s1n00" };
+const char* sroom_obj_infoE22[6] = { "ANM_sd3s2n00", "ANM_sd3s2n40", "ANM_sd3s2n00", "ANM_sd3s2n00", "ANM_sd3s2n00", "ANM_sd3s2n00" };
+const char* sroom_obj_infoE32[6] = { "ANM_sd3s3n00", "ANM_sd3s3n30", "ANM_sd3s3n00", "ANM_sd3s3n00", "ANM_sd3s3n00", "ANM_sd3s3n00" };
+const char* sroom_obj_infoE42[6] = { "ANM_sd3s4n00", "ANM_sd3s4n01", "ANM_sd3s4n00", "ANM_sd3s4n00", "ANM_sd3s4n00", "ANM_sd3s4n00" };
+const char* sroom_obj_infoE52[6] = { "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00" };
+const char* sroom_obj_infoE62[6] = { "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00" };
+const char* mroom_obj_infoE02[6] = { "ANM_sd3m0n00", "ANM_sd3m0n30", "ANM_sd3m0n00", "ANM_sd3m0n00", "ANM_sd3m0n00", "ANM_sd3m0n99" };
+const char* mroom_obj_infoE12[6] = { "ANM_sd3m1n00", "ANM_sd3m1n30", "ANM_sd3m1n00", "ANM_sd3m1n00", "ANM_sd3m1n00", "ANM_sd3m1n99" };
+const char* mroom_obj_infoE22[6] = { "ANM_sd3m2n00", "ANM_sd3m2n01", "ANM_sd3m2n02", "ANM_sd3m2n00", "ANM_sd3m2n00", "ANM_sd3m2n99" };
+const char* mroom_obj_infoE32[6] = { "ANM_sd3m3n00", "ANM_sd3m3n30", "ANM_sd3m3n00", "ANM_sd3m3n00", "ANM_sd3m3n00", "ANM_sd3m3n99" };
+const char* mroom_obj_infoE42[6] = { "ANM_sd3m4n00", "ANM_sd3m4n01", "ANM_sd3m4n30", "ANM_sd3m4n31", "ANM_sd3m4n50", "ANM_sd3m4n99" };
+const char* mroom_obj_infoE52[6] = { "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00" };
+const char* mroom_obj_infoE62[6] = { "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00" };
+const char* lroom_obj_infoE02[6] = { "ANM_sd3l0n00", "ANM_sd3l0n01", "ANM_sd3l0n30", "ANM_sd3l0n00", "ANM_sd3l0n00", "ANM_sd3l0n00" };
+const char* lroom_obj_infoE12[6] = { "ANM_sd3l1n00", "ANM_sd3l1n30", "ANM_sd3l1n31", "ANM_sd3l1n00", "ANM_sd3l1n00", "ANM_sd3l1n00" };
+const char* lroom_obj_infoE22[6] = { "ANM_sd3l2n00", "ANM_sd3l2n40", "ANM_sd3l2n00", "ANM_sd3l2n00", "ANM_sd3l2n00", "ANM_sd3l2n00" };
+const char* lroom_obj_infoE32[6] = { "ANM_sd3l3n00", "ANM_sd3l3n01", "ANM_sd3l3n00", "ANM_sd3l3n00", "ANM_sd3l3n00", "ANM_sd3l3n00" };
+const char* lroom_obj_infoE42[6] = { "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00" };
+const char* lroom_obj_infoE52[6] = { "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00" };
+const char* lroom_obj_infoE62[6] = { "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00" };
 ROOM_INFO sroom_infoE2[23] = {
     { sroom_obj_infoE02, 6, 1, 3.1415927f },   { sroom_obj_infoE02, 6, 2, 0.0f },         { sroom_obj_infoE02, 6, 8, -1.5707964f },
     { sroom_obj_infoE02, 6, 4, 1.5707964f },   { sroom_obj_infoE12, 6, 3, 0.0f },         { sroom_obj_infoE12, 6, 12, 1.5707964f },
@@ -840,27 +840,27 @@ ROOM_INFO lroom_infoE2[23] = {
     { lroom_obj_infoE52, 6, 20, 1.5707964f },  { lroom_obj_infoE62, 6, 33, 3.1415927f },  { lroom_obj_infoE62, 6, 34, 0.0f },
     { lroom_obj_infoE62, 6, 40, -1.5707964f }, { lroom_obj_infoE62, 6, 36, 1.5707964f },
 };
-char* sroom_obj_infoE04[6] = { "ANM_sd5s0n00", "ANM_sd5s0n01", "ANM_sd5s0n40", "ANM_sd5s0n00", "ANM_sd5s0n00", "ANM_sd5s0n00" };
-char* sroom_obj_infoE14[6] = { "ANM_sd5s1n00", "ANM_sd5s1n30", "ANM_sd5s1n40", "ANM_sd5s1n00", "ANM_sd5s1n00", "ANM_sd5s1n00" };
-char* sroom_obj_infoE24[6] = { "ANM_sd5s2n00", "ANM_sd5s2n30", "ANM_sd5s2n00", "ANM_sd5s2n00", "ANM_sd5s2n00", "ANM_sd5s2n00" };
-char* sroom_obj_infoE34[6] = { "ANM_sd5s3n00", "ANM_sd5s3n40", "ANM_sd5s3n00", "ANM_sd5s3n00", "ANM_sd5s3n00", "ANM_sd5s3n00" };
-char* sroom_obj_infoE44[6] = { "ANM_sd5s4n00", "ANM_sd5s4n40", "ANM_sd5s4n00", "ANM_sd5s4n00", "ANM_sd5s4n00", "ANM_sd5s4n00" };
-char* sroom_obj_infoE54[6] = { "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00" };
-char* sroom_obj_infoE64[6] = { "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00" };
-char* mroom_obj_infoE04[6] = { "ANM_sd5m0n00", "ANM_sd5m0n01", "ANM_sd5m0n00", "ANM_sd5m0n00", "ANM_sd5m0n00", "ANM_sd5m0n99" };
-char* mroom_obj_infoE14[6] = { "ANM_sd5m1n00", "ANM_sd5m1n30", "ANM_sd5m1n00", "ANM_sd5m1n00", "ANM_sd5m1n00", "ANM_sd5m1n99" };
-char* mroom_obj_infoE24[6] = { "ANM_sd5m2n00", "ANM_sd5m2n01", "ANM_sd5m2n02", "ANM_sd5m2n00", "ANM_sd5m2n00", "ANM_sd5m2n99" };
-char* mroom_obj_infoE34[6] = { "ANM_sd5m3n00", "ANM_sd5m3n01", "ANM_sd5m3n00", "ANM_sd5m3n00", "ANM_sd5m3n00", "ANM_sd5m3n99" };
-char* mroom_obj_infoE44[6] = { "ANM_sd5m4n00", "ANM_sd5m4n30", "ANM_sd5m4n31", "ANM_sd5m4n00", "ANM_sd5m4n00", "ANM_sd5m4n99" };
-char* mroom_obj_infoE54[6] = { "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00" };
-char* mroom_obj_infoE64[6] = { "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00" };
-char* lroom_obj_infoE04[6] = { "ANM_sd5l0n00", "ANM_sd5l0n01", "ANM_sd5l0n30", "ANM_sd5l0n00", "ANM_sd5l0n00", "ANM_sd5l0n00" };
-char* lroom_obj_infoE14[6] = { "ANM_sd5l1n00", "ANM_sd5l1n30", "ANM_sd5l1n31", "ANM_sd5l1n00", "ANM_sd5l1n00", "ANM_sd5l1n00" };
-char* lroom_obj_infoE24[6] = { "ANM_sd5l2n00", "ANM_sd5l2n40", "ANM_sd5l2n00", "ANM_sd5l2n00", "ANM_sd5l2n00", "ANM_sd5l2n00" };
-char* lroom_obj_infoE34[6] = { "ANM_sd5l3n00", "ANM_sd5l3n01", "ANM_sd5l3n00", "ANM_sd5l3n00", "ANM_sd5l3n00", "ANM_sd5l3n00" };
-char* lroom_obj_infoE44[6] = { "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00" };
-char* lroom_obj_infoE54[6] = { "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00" };
-char* lroom_obj_infoE64[6] = { "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00" };
+const char* sroom_obj_infoE04[6] = { "ANM_sd5s0n00", "ANM_sd5s0n01", "ANM_sd5s0n40", "ANM_sd5s0n00", "ANM_sd5s0n00", "ANM_sd5s0n00" };
+const char* sroom_obj_infoE14[6] = { "ANM_sd5s1n00", "ANM_sd5s1n30", "ANM_sd5s1n40", "ANM_sd5s1n00", "ANM_sd5s1n00", "ANM_sd5s1n00" };
+const char* sroom_obj_infoE24[6] = { "ANM_sd5s2n00", "ANM_sd5s2n30", "ANM_sd5s2n00", "ANM_sd5s2n00", "ANM_sd5s2n00", "ANM_sd5s2n00" };
+const char* sroom_obj_infoE34[6] = { "ANM_sd5s3n00", "ANM_sd5s3n40", "ANM_sd5s3n00", "ANM_sd5s3n00", "ANM_sd5s3n00", "ANM_sd5s3n00" };
+const char* sroom_obj_infoE44[6] = { "ANM_sd5s4n00", "ANM_sd5s4n40", "ANM_sd5s4n00", "ANM_sd5s4n00", "ANM_sd5s4n00", "ANM_sd5s4n00" };
+const char* sroom_obj_infoE54[6] = { "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00" };
+const char* sroom_obj_infoE64[6] = { "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00" };
+const char* mroom_obj_infoE04[6] = { "ANM_sd5m0n00", "ANM_sd5m0n01", "ANM_sd5m0n00", "ANM_sd5m0n00", "ANM_sd5m0n00", "ANM_sd5m0n99" };
+const char* mroom_obj_infoE14[6] = { "ANM_sd5m1n00", "ANM_sd5m1n30", "ANM_sd5m1n00", "ANM_sd5m1n00", "ANM_sd5m1n00", "ANM_sd5m1n99" };
+const char* mroom_obj_infoE24[6] = { "ANM_sd5m2n00", "ANM_sd5m2n01", "ANM_sd5m2n02", "ANM_sd5m2n00", "ANM_sd5m2n00", "ANM_sd5m2n99" };
+const char* mroom_obj_infoE34[6] = { "ANM_sd5m3n00", "ANM_sd5m3n01", "ANM_sd5m3n00", "ANM_sd5m3n00", "ANM_sd5m3n00", "ANM_sd5m3n99" };
+const char* mroom_obj_infoE44[6] = { "ANM_sd5m4n00", "ANM_sd5m4n30", "ANM_sd5m4n31", "ANM_sd5m4n00", "ANM_sd5m4n00", "ANM_sd5m4n99" };
+const char* mroom_obj_infoE54[6] = { "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00" };
+const char* mroom_obj_infoE64[6] = { "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00" };
+const char* lroom_obj_infoE04[6] = { "ANM_sd5l0n00", "ANM_sd5l0n01", "ANM_sd5l0n30", "ANM_sd5l0n00", "ANM_sd5l0n00", "ANM_sd5l0n00" };
+const char* lroom_obj_infoE14[6] = { "ANM_sd5l1n00", "ANM_sd5l1n30", "ANM_sd5l1n31", "ANM_sd5l1n00", "ANM_sd5l1n00", "ANM_sd5l1n00" };
+const char* lroom_obj_infoE24[6] = { "ANM_sd5l2n00", "ANM_sd5l2n40", "ANM_sd5l2n00", "ANM_sd5l2n00", "ANM_sd5l2n00", "ANM_sd5l2n00" };
+const char* lroom_obj_infoE34[6] = { "ANM_sd5l3n00", "ANM_sd5l3n01", "ANM_sd5l3n00", "ANM_sd5l3n00", "ANM_sd5l3n00", "ANM_sd5l3n00" };
+const char* lroom_obj_infoE44[6] = { "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00" };
+const char* lroom_obj_infoE54[6] = { "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00" };
+const char* lroom_obj_infoE64[6] = { "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00" };
 ROOM_INFO sroom_infoE4[23] = {
     { sroom_obj_infoE04, 6, 1, 3.1415927f },   { sroom_obj_infoE04, 6, 2, 0.0f },         { sroom_obj_infoE04, 6, 8, -1.5707964f },
     { sroom_obj_infoE04, 6, 4, 1.5707964f },   { sroom_obj_infoE14, 6, 3, 0.0f },         { sroom_obj_infoE14, 6, 12, 1.5707964f },

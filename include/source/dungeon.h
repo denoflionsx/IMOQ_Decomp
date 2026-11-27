@@ -266,7 +266,7 @@ static_assert(sizeof(GIMPOS) == 0x30);
 
 class ROOM_INFO {
 public:
-    /* 0x00 */ char** roomobj;
+    /* 0x00 */ const char** roomobj;
     /* 0x04 */ unsigned int num;
     /* 0x08 */ unsigned char exit;
     /* 0x0C */ float r;

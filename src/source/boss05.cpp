@@ -182,15 +182,15 @@ inline void MagicCamera(float* vp, float* d, float* offset)
     cameraSetView(vp, 3);
 }
 
-static char* Boss05AnmTbl[25] = {
+static const char* Boss05AnmTbl[25] = {
     0, 0, 0, "ANM_ex51act1", 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex5xnut", "ANM_ex5xact", "ANM_ex5xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-static char* boss05SlaveAnmTbl1[25] = {
+static const char* boss05SlaveAnmTbl1[25] = {
     "ANM_ex51nut", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex5xnut", 0, "ANM_ex5xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-static char* boss05SlaveAnmTbl2[25] = {
+static const char* boss05SlaveAnmTbl2[25] = {
     "ANM_ex52nut", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex5xnut", 0, "ANM_ex5xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 

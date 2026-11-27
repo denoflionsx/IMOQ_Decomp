@@ -53,9 +53,9 @@ STATIC_OBJ_INFO RT_OBJTABLE00[11] = {
     { 0, 0, "ANM_sr1shi1_a", 2, "DMY_sr1shi02", 7500.0f },
 };
 
-char* watername[4] = { "OBJ_wat00", "OBJ_wat2_00", "OBJ_wat3_00", "OBJ_wat4_00" };
+const char* watername[4] = { "OBJ_wat00", "OBJ_wat2_00", "OBJ_wat3_00", "OBJ_wat4_00" };
 
-char* wateranmname[4] = { "ANM_sr1wat1_a", "ANM_sr1wat2_a", "ANM_sr1wat3_a", "ANM_sr1wat4_a" };
+const char* wateranmname[4] = { "ANM_sr1wat1_a", "ANM_sr1wat2_a", "ANM_sr1wat3_a", "ANM_sr1wat4_a" };
 
 LIGHT_INFO town00Light[6] = {
     { 0, "LGT_sr1lig1" }, { 1, "LGT_sr1omn01" }, { 1, "LGT_sr1omn02" }, { 1, "LGT_sr1omn03" }, { 1, "LGT_sr1omn04" }, { 1, "LGT_sr1omn05" },

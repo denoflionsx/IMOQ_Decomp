@@ -201,7 +201,7 @@ void ccAddFileListOne(ccFileList* fl)
     AddSingleFileEntry(fl->category, fl->name);
 }
 
-void ccAddFileListName(int c, char* n)
+void ccAddFileListName(int c, const char* n)
 {
     AddSingleFileEntry(c, n);
 }

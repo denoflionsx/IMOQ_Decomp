@@ -713,7 +713,7 @@ void FIREFLY2::SetBasePosition2(float* b)
     pos[0][3] = 1.0f;
 }
 
-void FIREFLY2::Init(ccStream* c, char* name)
+void FIREFLY2::Init(ccStream* c, const char* name)
 {
     ofs[0] = ofs[1] = ofs[2] = 0.0f;
 

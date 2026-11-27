@@ -301,7 +301,7 @@ FCOVER::~FCOVER()
     }
 }
 
-void FCOVER::SetPosition(int, int, int t, FIELD*, ccStream* ccs, char* name, float z)
+void FCOVER::SetPosition(int, int, int t, FIELD*, ccStream* ccs, const char* name, float z)
 {
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF(name, 0));
     model->Duplicate(0x27);

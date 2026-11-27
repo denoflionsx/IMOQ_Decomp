@@ -620,7 +620,7 @@ public:
 class ccEventObjTbl {
 public:
     /* 0x00 */ unsigned int eventNum;
-    /* 0x04 */ char* name;
+    /* 0x04 */ const char* name;
     /* 0x08 */ unsigned int type;
     /* 0x0C */ void* param;
 }; /* size 0x10 */
@@ -660,7 +660,7 @@ public:
     }
 }; /* size 0xC */
 
-static inline void DisableSceneFog(ccStream* ccs, char** names)
+static inline void DisableSceneFog(ccStream* ccs, const char** names)
 {
     int i;
     ccObj* obj;
@@ -1442,13 +1442,13 @@ static ccAnmNote eventExNoteTbl[8];
 static unsigned int eventExNoteParamTbl[8];
 static unsigned int eventExNum;
 int eventMsg = -2;
-static char* fogOffTown3a[9] = {
+static const char* fogOffTown3a[9] = {
     "OBJ_sr3bac1", "OBJ_sr3bac2", "OBJ_sr3mou1", "OBJ_sr3mou2", "OBJ_sr3dat1_1", "OBJ_sr3dat1_2", "OBJ_sr3dat1_3", "OBJ_sr3wat00", "",
 };
-static char* fogOffTown4a[8] = {
+static const char* fogOffTown4a[8] = {
     "OBJ_sr4bac1", "OBJ_sr4clo1_1", "OBJ_sr4clo1_2", "OBJ_sr4clo2", "OBJ_sr4dat1_1", "OBJ_sr4dat1_2", "OBJ_sr4dat1_3", "",
 };
-static char* fogOffNetSlum[2] = { "OBJ_se1_1bg1", "" };
+static const char* fogOffNetSlum[2] = { "OBJ_se1_1bg1", "" };
 
 // Pops the newest queued note
 static inline ccAnmNote* GetEventExNote(unsigned int& param)
@@ -1944,7 +1944,7 @@ static void Func_str7100(ccTscb* tscb)
 
 static void Func_str0001(ccTscb* tscb)
 {
-    static char* fogOffObj[5] = { "OBJ_se1_6bac1", "OBJ_se1_6clo1_1", "OBJ_se1_6clo1_2", "OBJ_se1_6moo1", "" };
+    static const char* fogOffObj[5] = { "OBJ_se1_6bac1", "OBJ_se1_6clo1_1", "OBJ_se1_6clo1_2", "OBJ_se1_6moo1", "" };
     static const float fogt[2] = { 7500.0f, 20000.0f };
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
 
@@ -2017,7 +2017,7 @@ static void Func_str0001(ccTscb* tscb)
 
 static void Func_str0150(ccTscb* tscb)
 {
-    static char* fogObj0150[2] = { "OBJ_sfp7bac2", "" };
+    static const char* fogObj0150[2] = { "OBJ_sfp7bac2", "" };
     ccStream* ccs;
     ccStrEffectCtrl* ectrl;
     ccScFade_sc* fd;
@@ -2808,7 +2808,7 @@ static void Func_str0580(ccTscb* tscb)
 
 static void Func_str0581(ccTscb* tscb)
 {
-    static char* fogOffObj[4] = { "EXT_se1_6bac1", "EXT_se1_6clo1_1", "EXT_se1_6clo1_2", "" };
+    static const char* fogOffObj[4] = { "EXT_se1_6bac1", "EXT_se1_6clo1_1", "EXT_se1_6clo1_2", "" };
     ccStream* ccs;
     ccStream* ccse;
     ccEffChunk* smeff;
@@ -3031,7 +3031,7 @@ static void Func_str0301(ccTscb* tscb)
 
 static void Func_str0350(ccTscb* tscb)
 {
-    static char* fogOffObj[2] = { "OBJ_sfp7bac2", "" };
+    static const char* fogOffObj[2] = { "OBJ_sfp7bac2", "" };
     ccStream* ccs;
     ccStrEffectCtrl* ectrl;
     ccScFade_sc* fd;
@@ -3346,7 +3346,7 @@ static void Func_str0130(ccTscb* tscb)
 
 static void Func_str0610(ccTscb* tscb)
 {
-    static char* fogObj0610[2] = { "OBJ_sfp7bac2", "" };
+    static const char* fogObj0610[2] = { "OBJ_sfp7bac2", "" };
     ccStream* ccs = (ccStream*)tscb->GetParamValue(0);
 
     SetEffLayerView(ccs);

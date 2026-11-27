@@ -21,7 +21,7 @@ ccStream* ccGetStreamAdrs();
 
 class ccStreamLoadTbl {
 public:
-    /* 0x00 */ char* name = nullptr;
+    /* 0x00 */ const char* name = nullptr;
     /* 0x04 */ ccStream* adrs = nullptr;
     /* 0x08 */ signed short type = 0;
     /* 0x0A */ signed short flag = 0;

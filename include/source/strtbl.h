@@ -3,7 +3,7 @@
 
 class STREAMDATA {
 public:
-    /* 0x00 */ char* name;
+    /* 0x00 */ const char* name;
     /* 0x04 */ int ofs;
     /* 0x08 */ int size;
     /* 0x0C */ signed short type;

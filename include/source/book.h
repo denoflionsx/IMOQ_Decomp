@@ -145,9 +145,9 @@ extern BOOK* book;
 void ccThBook(void* data);
 
 extern int BookOfs[24];
-extern char* bookBgmAdd;
-extern char* bookItemAddMsg;
-extern char* bookMovieAdd;
-extern char* bookWallPaperAdd;
+extern const char* bookBgmAdd;
+extern const char* bookItemAddMsg;
+extern const char* bookMovieAdd;
+extern const char* bookWallPaperAdd;
 
 #endif

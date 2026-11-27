@@ -26,7 +26,7 @@ public:
     FIELD_MESH();
     ~FIELD_MESH();
     void SetParent(FIELD* p);
-    void SetClump(ccStream* ccs, char* name);
+    void SetClump(ccStream* ccs, const char* name);
     void draw();
     void SetMESH2(int x, int y, int, int);
     void RelocateMesh(int x, int y);

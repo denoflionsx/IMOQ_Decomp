@@ -21,7 +21,7 @@ TOBJ::~TOBJ()
     delete dog[1];
 }
 
-void TOBJ::Init(ccStream* ccsp, char* name, int t)
+void TOBJ::Init(ccStream* ccsp, const char* name, int t)
 {
     int tmp;
 
@@ -341,7 +341,7 @@ BIRD::~BIRD()
     delete clump;
 }
 
-void BIRD::Init(ccStream* ccs, char* name, int t)
+void BIRD::Init(ccStream* ccs, const char* name, int t)
 {
     type = t;
 
