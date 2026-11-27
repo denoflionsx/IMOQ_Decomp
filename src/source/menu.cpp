@@ -776,6 +776,7 @@ static inline void SetChatTex(ccChatMsg* c, ccSprite* s)
 
 ccMenuCtrl::ccMenuCtrl()
 {
+    drainItem.resize(4, -1); // the reward menus read slots 0-3
     for (int i = 0; i < 3; i++) {
         panelBure[i] = 0;
         panelFlash[i] = 0;
@@ -8123,9 +8124,8 @@ void ccMenuCtrl::DataDrainMenu()
 
         saveData->AddLvErosion(BaseOf(cmndTarget)->level - BaseOf(plw.pw)->level, fl);
         drainItemCnt = 0;
-        for (int i = 0; i < 17; i++) {
-            drainItem[i] = -1;
-        }
+        drainItem.clear();
+        drainItem.resize(4, -1);
 
         if (cmndTarget->base->type & 0x60) {
             ccEnemyParamData* ed;
@@ -8200,6 +8200,9 @@ void ccMenuCtrl::DataDrainMenu()
                             ed = ccGetEnemyParam(cmnd->base->id);
                             fn = rand() % 100 + saveData->GetErosion() / 2;
                             drainItemCnt++;
+                            if (sn + 1 >= std::ssize(drainItem)) {
+                                drainItem.resize(sn + 2, -1);
+                            }
                             if (fn >= 96) {
                                 drainItem[sn + 1] = ed->item[0];
                             }
@@ -8215,13 +8218,13 @@ void ccMenuCtrl::DataDrainMenu()
 
                             ed = ccGetBossParam(cmnd->base->id);
                             drainItemCnt++;
+                            if (sn + 1 >= std::ssize(drainItem)) {
+                                drainItem.resize(sn + 2, -1);
+                            }
                             drainItem[sn + 1] = ed->item[0];
                         }
 
                         sn++;
-                        if (sn >= 16) {
-                            break;
-                        }
                     }
                 }
 
@@ -14545,6 +14548,9 @@ void ccMenuCtrl::TimeIdolMenu()
                 // One prize per place gained
                 t = 2;
                 drainItemCnt = ro - r;
+                if (drainItemCnt > std::ssize(drainItem)) {
+                    drainItem.resize(drainItemCnt, -1);
+                }
                 for (i = 0; i < drainItemCnt; i++) {
                     drainItem[i] = timeIdolItem[r + i];
                 }
