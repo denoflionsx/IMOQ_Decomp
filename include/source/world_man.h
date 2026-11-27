@@ -155,7 +155,6 @@ public:
     unsigned char* Get2DMapPtr();
     void Get2DPos(float* p, float* m);
     void Get3DPos(float* p, float* m);
-    void SetLastStage();
     void SetPrevRoom(float* pos);
     void GoPrevRoom();
     void SetDungeonMarkerPoint(float* in0, float* in1);
