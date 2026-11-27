@@ -192,13 +192,15 @@ int SaveExtCheck()
     SetDesktopUnlocked(saveData, saveData->dtWallpaperList, SaveTable::Wallpaper, lateWallpaper);
     ccSetBbsState(saveData, 2, static_cast<int>(std::size(saveData->bbsList[0])) + 12, 3);
     const int keyItem = std::ssize(saveData->KeyItems()) - 1; // the last key item, past the retail table when there are more than 320
-    const int keyCount = saveData->GetItemNum(0, 15, keyItem) + 2;
     saveData->AddItem(0, 15, keyItem, 2);
     saveData->AddTradeCount(4, 25);  // party member past the retail slots
     saveData->AddTradeCount(4, 25);
     saveData->SetTradeCount(8, 300, 7); // NPC without a retail slot
-    // Counters accumulate across runs on the same slot, so compare against what is being saved
+    // Counters, quantities and earlier event steps carry over from the loaded slot, so compare
+    // against what is being saved
     const int kills = ccEnemyKills(enemy);
+    const int keyCount = saveData->GetItemNum(0, 15, keyItem);
+    const slong lateEventWord = ccEventWordValue(lateEvent);
     const int memberTrades = saveData->CheckTradeCount(4, 25);
 
     if (WriteTestSave() != 0x101C) {
@@ -230,7 +232,7 @@ int SaveExtCheck()
     if (ccEnemyKills(enemy) != kills || area[0] != 1 || area[1] != 2 || area[2] != 3 || area[3] != 4) {
         return kEnemyRecordLost;
     }
-    if (ccEventWordValue(lateEvent) != ((static_cast<slong>(1) << 5) | imoq::kEventCompleteBit) || ccEventStatus(lateStatus) != 3) {
+    if (ccEventWordValue(lateEvent) != lateEventWord || ccEventStatus(lateStatus) != 3) {
         return kEventRecordLost;
     }
     if (saveData->CheckTradeCount(4, 25) != memberTrades || saveData->CheckTradeCount(8, 300) != 7) {
