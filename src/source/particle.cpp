@@ -2168,7 +2168,6 @@ void ccParticleCtrl::InitParticleCtrl(int sw)
 {
     int i;
     ccStream* ccs;
-    ccParticle* p2;
 
     for (i = 0; i < std::ssize(particleCcsAnmTbl); i++) {
         ccs = ccStream::GetCCSAdrs(particleCcsAnmTbl[i].ccs);
