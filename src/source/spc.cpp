@@ -1,3 +1,4 @@
+#include "source/constants.h"
 #include "cchalt.h"
 #include "libvu0.h"
 #include "source/calc.h"
@@ -2004,8 +2005,8 @@ void ccSpcCheckLevelUp()
                         p->maxHP += tbl->maxHP;
                         p->maxSP += tbl->maxSP;
 
-                        if (p->base.level >= 99) {
-                            p->base.level = 99;
+                        if (p->base.level >= imoq::kMaxLevel) {
+                            p->base.level = imoq::kMaxLevel;
                             p->base.exp = 0;
                             break;
                         }
