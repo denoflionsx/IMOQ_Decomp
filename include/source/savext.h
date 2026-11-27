@@ -1,0 +1,65 @@
+#ifndef SAVEXT_H
+#define SAVEXT_H
+
+#include "imoq/vector.h"
+#include "source/constants.h"
+#include "source/inventory.h"
+
+#include <span>
+
+class ccSaveData;
+
+// Save data that does not fit the retail ccSaveData layout. It lives in a separate memory card
+// file per slot (dhextNN), so retail-layout saves load with an empty extension and older builds
+// simply ignore the file.
+class ccSaveExtension {
+public:
+    // Bit n is keyword ID imoq::kKeywordCount + n.
+    imoq::Vector<unsigned int> keywordBits;
+
+    // Event flag bits past the retail 64-bit word, per event: bit n of `bits` is flag 64 + n.
+    struct EventSteps {
+        int grp;
+        unsigned int bits[2];
+    };
+    imoq::Vector<EventSteps> eventSteps;
+
+    // Shared item storage past the retail ccSaveData::plItemList slots.
+    imoq::Vector<ccItemList> storage;
+
+    void Clear();
+    // Serialized form, appended to the save as a separate file. Returns the byte count written,
+    // or -1 when `capacity` is too small.
+    int Write(unsigned char* out, int capacity) const;
+    // Returns false (and clears) when the data is missing or malformed.
+    bool Read(const unsigned char* in, int size);
+};
+
+// Largest serialized extension the memory card code reads back.
+inline constexpr int kSaveExtensionMaxBytes = 0x4000;
+
+extern ccSaveExtension saveExt;
+
+// Keyword (Chaos Gate word) flags for any ID; IDs past the retail bits use the extension.
+bool ccKeywordKnown(int id);
+void ccLearnKeyword(int id);
+
+// Event flags by bit index. Bits 0-63 are the retail flag word (62 and 63 are the
+// complete/locked status bits); bits from 64 up are stored in the extension.
+bool ccCheckEventBit(int grp, int bit);
+void ccSetEventBit(int grp, int bit, bool on);
+
+// Flag bit for an event step: steps skip the two status bits once past the retail 62.
+constexpr int ccEventStepBit(int step)
+{
+    return step < imoq::kEventStepMax ? step : step + 2;
+}
+
+// Shared item storage: the retail slots followed by the extension slots, kept contiguous at
+// runtime. Call ccSyncStorageFromSave after the save data is loaded or rebuilt, and
+// ccSyncStorageToSave before it is written or copied.
+std::span<ccItemList> ccSharedStorage();
+void ccSyncStorageFromSave();
+void ccSyncStorageToSave();
+
+#endif

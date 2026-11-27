@@ -26,6 +26,7 @@ int volumeNum = 1;
 #include "source/party.h"
 #include "source/pgbreed.h"
 #include "source/sdmng.h"
+#include "source/testhook.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
 #include "source/sndSYS.h"
@@ -476,7 +477,11 @@ restart:
     ccStartEvent(volumeNum, 0);
     game->ChangeRequest(2, 7);
     while (1) {
-        switch (PopRequest(game)) {
+        const int req = PopRequest(game);
+        if (req) {
+            ccTestOnScene(req);
+        }
+        switch (req) {
         case 1:
             goto restart;
         case 2:
@@ -549,6 +554,7 @@ restart:
             break;
         }
 
+        ccTestOnFrame();
         tsm->Breath(1);
     }
 }

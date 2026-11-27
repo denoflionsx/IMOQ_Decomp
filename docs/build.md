@@ -19,7 +19,8 @@ The `IMOQ` branch drops Metrowerks CodeWarrior matching in favor of the modern `
 - Bosses are rows in `bossDefs` in [boss.cpp](../src/source/boss.cpp). Effect, particle and skill tables are unsized, and their loops, address tables and range checks follow the table length.
 - Animation slots, model bindings, material substitutions, chunk-search results, combat targets, town and area models/lights, field key objects and hit results grow with the loaded scene. Target menus scroll through the eligible actors eight rows at a time.
 - Effects, particles, AI messages, delayed heals, damage numbers, dungeon room lights and drain rewards grow on demand. Pools whose elements the game points at use [imoq::BlockPool](../include/imoq/pool.h), which adds blocks without moving existing objects.
-- Remaining fixed sizes are named in [constants.h](../include/source/constants.h): map grids, SPC registry capacity, level cap, and the save-format limits (keyword bits, event steps per flag word, inventory slots), which only change with the save layout.
+- Remaining fixed sizes are named in [constants.h](../include/source/constants.h): map grids, SPC registry capacity and level cap.
+- Saves keep the retail `ccSaveData` layout and add a per-slot extension file (`dhextNN`, [savext.h](../include/source/savext.h)) for keyword IDs past 480, event steps past 62 and shared storage past 99 slots (`imoq::kSharedStorageSlots`). Retail-layout saves load with an empty extension.
 - Text written into fixed buffers goes through `imoq::CopyText`, `AppendText` and `FormatText` in [text.h](../include/imoq/text.h), which truncate instead of overflowing.
 - Engine-owned lists use the freestanding [imoq::Vector](../include/imoq/vector.h). Catalog accessors return `std::span`. Save records, CCS wire structures, disc sectors and DMA buffers retain their format and alignment requirements.
 
@@ -53,6 +54,14 @@ The host regression test exercises growth, aligned storage, save inventory order
 c++ -std=c++20 -O2 -iquote include tests/content.cpp -o /tmp/imoq-content-tests
 /tmp/imoq-content-tests
 ```
+
+To run the built ISO in PCSX2 (PINE enabled on port 28011, formatted card in port 1):
+
+```sh
+PCSX2_EXE=/path/to/pcsx2-qt.exe python tools/pcsx2_test.py --test saveext
+```
+
+The script arms the game's test hook ([testhook.h](../include/source/testhook.h)) over PINE. The game then boots straight into a new game, skips cutscenes and movies, advances dialogue, and reports its scene. The script waits for the idle desktop and runs the requested check. `desktop` stops there; `saveext` round-trips extension data through the memory card. It fails on timeouts, on a halted game, or on TLB misses and truncation in the emulator log. Use `--keep` to leave the emulator open.
 
 Run `python tools/verify_superrom.py` after `ninja iso`. It verifies:
 

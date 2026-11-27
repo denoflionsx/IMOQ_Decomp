@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Boot build/IMOQ.iso in PCSX2 and run scripted checks through the game's test hook.
+
+The game exposes `ccTestHook` (include/source/testhook.h). This script finds it in the ELF, launches
+PCSX2, arms the hook over PINE so the game boots straight into a new game (no title menus, no
+name entry), waits on the scene the game reports instead of fixed timings, and then runs commands.
+
+usage:
+  tools/pcsx2_test.py [--pcsx2 PATH] [--test desktop|saveext] [--keep]
+
+PCSX2 must have PINE enabled (Settings > Advanced > PINE, slot 28011) and a formatted memory card in
+port 1 for the saveext test. --pcsx2 defaults to $PCSX2_EXE.
+
+Under WSL the PINE socket on Windows' 127.0.0.1 is not reachable from Linux, so the Linux side
+resolves symbols and launches the emulator, then re-runs this file with Windows python.exe for the
+PINE part ("--pine" mode).
+"""
+import argparse
+import os
+import shutil
+import socket
+import struct
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ELF = ROOT / 'build' / 'IMOQ_full.elf'
+ISO = ROOT / 'build' / 'IMOQ.iso'
+NM = ROOT / 'tools/toolchain/ps2dev/ps2dev/ee/bin/mips64r5900el-ps2-elf-nm'
+LOG = ROOT / 'build' / 'pcsx2_test.log'
+PINE_PORT = 28011
+
+# Must match include/source/testhook.h
+MAGIC = 0x54534554
+HOOK_FIELDS = ('magic', 'boot', 'scene', 'frames', 'desktopIdle', 'command', 'arg', 'result', 'seq')
+BOOT_NEW_GAME = 1
+CMD_SAVE_EXT_CHECK = 3
+SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'new game', 6: 'field'}
+SAVE_EXT_ERRORS = {
+    -1: 'no save directory on the memory card',
+    -2: 'slot write failed',
+    -3: 'extension not cleared before reload',
+    -4: 'slot read failed',
+    -5: 'extension keyword lost',
+    -6: 'extension event bit lost',
+    -7: 'extension storage slot lost',
+}
+LOG_ALARMS = ('TLB Miss', 'truncated', 'Unhandled', 'ccHalt')
+
+
+# ---------------------------------------------------------------- Linux side
+
+def elf_symbols():
+    out = subprocess.run([str(NM), str(ELF)], capture_output=True, text=True, check=True).stdout
+    syms = {}
+    for line in out.splitlines():
+        p = line.split()
+        if len(p) == 3:
+            syms[p[2]] = int(p[0], 16)
+    return syms
+
+
+def elf_entry_word():
+    """Entry point address and the instruction word stored there, to detect when the ELF is loaded."""
+    data = ELF.read_bytes()
+    entry, phoff = struct.unpack_from('<II', data, 24)[0], struct.unpack_from('<I', data, 28)[0]
+    phentsize, phnum = struct.unpack_from('<HH', data, 42)
+    for i in range(phnum):
+        ptype, off, vaddr, _, filesz = struct.unpack_from('<IIIII', data, phoff + i * phentsize)
+        if ptype == 1 and vaddr <= entry < vaddr + filesz:
+            return entry, struct.unpack_from('<I', data, off + entry - vaddr)[0]
+    raise SystemExit('entry point not in a loadable segment')
+
+
+def winpath(p):
+    return subprocess.run(['wslpath', '-w', str(p)], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def linux_main(args):
+    exe = args.pcsx2 or os.environ.get('PCSX2_EXE')
+    if not exe:
+        raise SystemExit('set --pcsx2 or PCSX2_EXE to pcsx2-qt.exe')
+    exe = Path(exe)
+    hook = elf_symbols().get('ccTestHook')
+    if hook is None:
+        raise SystemExit('ccTestHook not in the ELF; rebuild')
+    entry, word = elf_entry_word()
+
+    subprocess.run(['taskkill.exe', '/IM', exe.name, '/F'], capture_output=True)
+    time.sleep(1)
+    LOG.unlink(missing_ok=True)
+    subprocess.Popen([str(exe), '-batch', '-fastboot', '-nofullscreen', '-logfile', winpath(LOG), '--', winpath(ISO)],
+                     cwd=exe.parent, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
+
+    py = shutil.which('python.exe')
+    if not py:
+        raise SystemExit('python.exe (Windows Python) not found on PATH')
+    cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--entry', hex(entry), '--entry-word', hex(word),
+           '--test', args.test, '--timeout', str(args.timeout)]
+    rc = subprocess.run(cmd).returncode
+
+    alarms = [l.rstrip() for l in LOG.read_text(errors='replace').splitlines() if any(a in l for a in LOG_ALARMS)] if LOG.exists() else []
+    for line in alarms[:20]:
+        print('log:', line)
+    if alarms:
+        rc = rc or 1
+    if not args.keep:
+        subprocess.run(['taskkill.exe', '/IM', exe.name, '/F'], capture_output=True)
+    print('PASS' if rc == 0 else 'FAIL')
+    return rc
+
+
+# ---------------------------------------------------------------- PINE side (Windows python)
+
+def pine(op, payload=b''):
+    with socket.create_connection(('127.0.0.1', PINE_PORT), timeout=5) as s:
+        msg = struct.pack('<B', op) + payload
+        s.sendall(struct.pack('<I', len(msg) + 4) + msg)
+        hdr = b''
+        while len(hdr) < 4:
+            hdr += s.recv(4 - len(hdr))
+        body = b''
+        while len(body) < struct.unpack('<I', hdr)[0] - 4:
+            body += s.recv(4096)
+    if body[0] != 0:
+        raise OSError(f'PINE error {body[0]}')
+    return body[1:]
+
+
+def r32(addr):
+    return struct.unpack('<I', pine(2, struct.pack('<I', addr)))[0]
+
+
+def w32(addr, value):
+    pine(6, struct.pack('<II', addr, value & 0xFFFFFFFF))
+
+
+class Hook:
+    def __init__(self, base):
+        self.base = base
+
+    def addr(self, field):
+        return self.base + 4 * HOOK_FIELDS.index(field)
+
+    def __getitem__(self, field):
+        v = r32(self.addr(field))
+        return v - (1 << 32) if field == 'result' and v & 0x80000000 else v
+
+    def __setitem__(self, field, value):
+        w32(self.addr(field), value)
+
+
+def wait(desc, cond, timeout, hook=None):
+    """Poll cond() until true. With a hook, fail early when the game's frame counter stops."""
+    start = time.time()
+    last_frames, last_change = None, time.time()
+    while time.time() - start < timeout:
+        try:
+            if cond():
+                print(f'  {desc}: {time.time() - start:.1f}s')
+                return True
+            if hook is not None:
+                f = hook['frames']
+                if f != last_frames:
+                    last_frames, last_change = f, time.time()
+                elif last_frames and time.time() - last_change > 15:
+                    print(f'  {desc}: game stopped advancing at frame {f} (scene {hook["scene"]})')
+                    return False
+        except OSError:
+            pass  # PINE not up yet, or emulator busy
+        time.sleep(0.1)
+    print(f'  {desc}: timed out after {timeout}s')
+    return False
+
+
+def pine_main(args):
+    hook = Hook(int(args.hook, 16))
+    entry, word = int(args.entry, 16), int(args.entry_word, 16)
+
+    if not wait('PINE connected', lambda: pine(15) is not None, 60):
+        return 1
+    if not wait('ELF loaded', lambda: r32(entry) == word, 60):
+        return 1
+
+    # crt0 clears .bss after the load, so keep arming until the scene loop has reported a scene
+    def arm():
+        hook['magic'] = MAGIC
+        hook['boot'] = BOOT_NEW_GAME
+        return hook['scene'] != 0 and hook['magic'] == MAGIC
+    if not wait('hook armed', arm, 60):
+        return 1
+    if not wait('desktop scene', lambda: hook['scene'] == 3, args.timeout, hook):
+        print(f'  last scene: {SCENES.get(hook["scene"], hook["scene"])}')
+        return 1
+    if not wait('desktop idle (opening event finished)', lambda: hook['desktopIdle'] == 1, args.timeout, hook):
+        print(f'  scene {SCENES.get(hook["scene"], hook["scene"])}, frame {hook["frames"]}')
+        return 1
+
+    if args.test == 'saveext':
+        seq = hook['seq']
+        hook['arg'] = 11
+        hook['command'] = CMD_SAVE_EXT_CHECK
+        if not wait('save extension round trip', lambda: hook['seq'] != seq, 120):
+            return 1
+        result = hook['result']
+        if result != 1:
+            print(f'  save extension check failed: {SAVE_EXT_ERRORS.get(result, result)}')
+            return 1
+        print('  save extension check passed')
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--pcsx2')
+    ap.add_argument('--test', choices=('desktop', 'saveext'), default='desktop')
+    ap.add_argument('--timeout', type=int, default=180)
+    ap.add_argument('--keep', action='store_true', help='leave the emulator running')
+    ap.add_argument('--pine', action='store_true', help=argparse.SUPPRESS)
+    ap.add_argument('--hook', help=argparse.SUPPRESS)
+    ap.add_argument('--entry', help=argparse.SUPPRESS)
+    ap.add_argument('--entry-word', help=argparse.SUPPRESS)
+    args = ap.parse_args()
+    sys.exit(pine_main(args) if args.pine else linux_main(args))
+
+
+if __name__ == '__main__':
+    main()

@@ -240,7 +240,7 @@ public:
     void SetSkillList(int sid, int ca, short* sklist, int flag);
     void SetItemList(int sid, int ca, ccItemList* itlist, int flag);
     void SetImportantItemList(int page, bool updateSelection);
-    void SetPlItemList(int ca, ccItemList* itlist, int flag);
+    void SetPlItemList(int ca, std::span<ccItemList> itlist, int flag);
     int AddSpcItem(ccChar* spc, int ca, int id, int num, int tf);
     void AddSpcItemSub(ccChar* spc, int ca, int id, int num);
     void SystemMenu();

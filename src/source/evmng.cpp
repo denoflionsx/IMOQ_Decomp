@@ -1,3 +1,5 @@
+#include "source/savext.h"
+#include "source/testhook.h"
 #include "source/evmng.h"
 #include "cchalt.h"
 #include "source/common.h"
@@ -741,14 +743,15 @@ static inline void SetBbs3(ccSaveData* sd, int v, int th, int msg)
     sd->bbsList[th][msg] = v;
 }
 
-static inline void SetEventFlag(ccSaveData* data, int grp, int num)
+// Flag bits from 64 up live in the save extension (ccSetEventBit); `data` is always saveData.
+static inline void SetEventFlag(ccSaveData*, int grp, int num)
 {
-    data->eventFlag[grp] |= (slong)1 << num;
+    ccSetEventBit(grp, num, true);
 }
 
-static inline void ClearEventFlag(ccSaveData* data, int grp, int num)
+static inline void ClearEventFlag(ccSaveData*, int grp, int num)
 {
-    data->eventFlag[grp] &= ~((slong)1 << num);
+    ccSetEventBit(grp, num, false);
 }
 
 static inline void RequestMenuImpl(ccMenuCtrl* menu, short request, short mode)
@@ -868,9 +871,9 @@ static inline int CheckPartyMemberFlag(ccSaveData* data, int member)
     return data->partyMemberFlag & (1 << member);
 }
 
-inline ulong CheckEventFlag(ccSaveData* data, int grp, int num)
+inline ulong CheckEventFlag(ccSaveData*, int grp, int num)
 {
-    return data->eventFlag[grp] & ((slong)1 << num);
+    return ccCheckEventBit(grp, num);
 }
 
 // Operation-mask ranges
@@ -1195,7 +1198,7 @@ int ccEvent::CheckCurrentOpen(int grp)
 
     if ((num = currentOpen.flag.num) >= 0) {
         onum0++;
-        if (CheckEventFlag(saveData, grp, num)) {
+        if (CheckEventFlag(saveData, grp, ccEventStepBit(num))) {
             onum1++;
         }
         if (onum0 != onum1) {
@@ -1292,7 +1295,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvFlagLocal) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (CheckEventFlag(saveData, grp, eos->num)) {
+                if (CheckEventFlag(saveData, grp, ccEventStepBit(eos->num))) {
                     onum1++;
                 }
             }
@@ -2174,11 +2177,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     CC_HALT()
                 }
                 else if (eos->num >= 0) {
-                    SetEventFlag(saveData, grp, eos->num);
+                    SetEventFlag(saveData, grp, ccEventStepBit(eos->num));
                 }
                 else {
                     for (i = 0; i < ev; i++) {
-                        saveData->eventFlag[grp] |= (slong)1 << i;
+                        ccSetEventBit(grp, ccEventStepBit(i), true);
                     }
                 }
             }
@@ -2189,7 +2192,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                ClearEventFlag(saveData, grp, eos->num);
+                ClearEventFlag(saveData, grp, ccEventStepBit(eos->num));
             }
             break;
         }
@@ -6052,7 +6055,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x9c: {
-            if (lv > 1) {
+            if (lv > 1 && !ccTestBootNewGame()) {
                 NameEntry_Control* nameEntry = new NameEntry_Control;
                 int flg = 0;
 
@@ -6201,7 +6204,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
     }
 
     if (fset) {
-        saveData->eventFlag[grp] |= (slong)1 << ev;
+        ccSetEventBit(grp, ccEventStepBit(ev), true);
     }
 
     status = 0;
@@ -7714,7 +7717,7 @@ static void eventSub(int grp)
     eventMng->ClearCurrentOpen();
 
     ev = 0;
-    for (; ev < imoq::kEventStepMax; ev++) {
+    for (;; ev++) { // runs to the script terminator; steps past 61 use extension bits
         if (*eot == -1) {
             break;
         }
@@ -7723,7 +7726,7 @@ static void eventSub(int grp)
             eot = eventMng->SetCurrentOpen(eot);
         }
 
-        if (!(saveData->eventFlag[grp] & ((slong)1 << ev))) {
+        if (!ccCheckEventBit(grp, ccEventStepBit(ev))) {
             if (eventMng->CheckOpen(eot, grp, ev, 2)) {
                 eventMng->Execute(eot, grp, ev, 2);
             }
@@ -7756,7 +7759,7 @@ void ccEventFlagSet(int grp)
     }
     eventMng->CheckOpen(eot, grp, -1, 0);
     ev = 0;
-    for (; ev < imoq::kEventStepMax; ev++) {
+    for (;; ev++) { // runs to the script terminator; steps past 61 use extension bits
         if (*eot == -1) {
             break;
         }

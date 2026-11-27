@@ -203,6 +203,8 @@ main = [
     "source/mother",
     "source/dtmenu",
     "source/sdmng",
+    "source/savext",
+    "source/testhook",
     "source/sndlib",
     "source/sndSYS",
     "source/snddtbl",
