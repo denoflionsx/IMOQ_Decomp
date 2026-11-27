@@ -5,6 +5,7 @@
 
 #include "libvu0.h"
 #include "system/libcc3d.h"
+#include "source/constants.h"
 
 class ccAnm;
 class ccMask;
@@ -160,12 +161,12 @@ public:
     /* 0x42C */ int mapHideFlag;
     // Up to 15 floors; the per-floor tables are allocated for maxFloor floors
     /* 0x430 */ int maxFloor;
-    /* 0x434 */ MAP_INFO (*realmap)[80][80];
+    /* 0x434 */ MAP_INFO (*realmap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid];
     /* 0x438 */ ccAnm* room[15][15];
     /* 0x7BC */ ANIM_INFO (*animIdx)[15];
     /* 0x7C0 */ MINIMAP_INFO (*minimap)[15];
     /* 0x7C4 */ ROOMDATA* roomdata;
-    /* 0x7C8 */ unsigned char (*smallmap)[256][256];
+    /* 0x7C8 */ unsigned char (*smallmap)[imoq::kMiniMapSize][imoq::kMiniMapSize];
     /* 0x7CC */ float (*rotate)[15];
     /* 0x7D0 */ sceVu0FVECTOR (*pos)[15];
     /* 0x7D4 */ char flag[15][15];

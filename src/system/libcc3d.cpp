@@ -3902,7 +3902,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
             m0[cc][c] *= tmp;
         }
 
-        for (row = 0; row < std::ssize(m1[0]); row++) {
+        for (row = 0; row < std::size(m1[0]); row++) {
             if (row != c) {
                 tmp = m1[c][row];
                 for (cc = 0; cc < std::size(m1); cc++) {

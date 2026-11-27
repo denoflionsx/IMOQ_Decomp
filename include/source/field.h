@@ -2,6 +2,7 @@
 #define FIELD_H
 
 #include "libvu0.h"
+#include "source/constants.h"
 
 class ccClump;
 class ccDistantLight;
@@ -17,8 +18,8 @@ static_assert(sizeof(tagQUAD) == 0x60);
 
 class FIELD {
 public:
-    /* 0x00 */ tagQUAD quad[80][80];
-    /* 0x96000 */ sceVu0FVECTOR vn[80][80];
+    /* 0x00 */ tagQUAD quad[imoq::kMapQuadGrid][imoq::kMapQuadGrid];
+    /* 0x96000 */ sceVu0FVECTOR vn[imoq::kMapQuadGrid][imoq::kMapQuadGrid];
     /* 0xAF000 */ int flagx;
     /* 0xAF004 */ int flagy;
     /* 0xAF008 */ int chg;
@@ -30,12 +31,12 @@ public:
     /* 0xAF020 */ float miny;
     /* 0xAF024 */ float maxx;
     /* 0xAF028 */ float maxy;
-    /* 0xAF02C */ float map[80][80];
-    /* 0xB5430 */ sceVu0FVECTOR color[80][80];
-    /* 0xCE430 */ char check[40][40];
-    /* 0xCEA70 */ char check2[40][40];
-    /* 0xCF0B0 */ char check3[40][40];
-    /* 0xCF6F0 */ char mnt[40][40];
+    /* 0xAF02C */ float map[imoq::kMapQuadGrid][imoq::kMapQuadGrid];
+    /* 0xB5430 */ sceVu0FVECTOR color[imoq::kMapQuadGrid][imoq::kMapQuadGrid];
+    /* 0xCE430 */ char check[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
+    /* 0xCEA70 */ char check2[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
+    /* 0xCF0B0 */ char check3[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
+    /* 0xCF6F0 */ char mnt[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
     /* 0xCFD30 */ ccStream* ccsc;
 
     FIELD();

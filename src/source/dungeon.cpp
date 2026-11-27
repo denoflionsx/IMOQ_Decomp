@@ -30,6 +30,7 @@
 #include "string.h"
 #include <iterator>
 #include "imoq/text.h"
+#include "source/constants.h"
 
 class FOOT {
 public:
@@ -47,10 +48,10 @@ public:
     /* 0x50 */ int roomNumber;
     /* 0x54 */ unsigned char oldDirec;
 
-    FOOT(int level, MAP_INFO (*RealMap)[80][80]);
-    FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INFO (*RealMap)[80][80]);
-    int Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int);
-    unsigned char CheckDirection(int level, MAP_INFO (*RealMap)[80][80]);
+    FOOT(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid]);
+    FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid]);
+    int Move(int level, int d, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid], int flag, int);
+    unsigned char CheckDirection(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid]);
 }; /* size 0x60 */
 static_assert(sizeof(FOOT) == 0x60);
 
@@ -3329,7 +3330,7 @@ static int ChooseRoomSize()
     return exit;
 }
 
-FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
+FOOT::FOOT(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid])
 {
     int i;
     int j;
@@ -3406,7 +3407,7 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     }
 }
 
-FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INFO (*RealMap)[80][80])
+FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid])
 {
     int i;
     int j;
@@ -3542,7 +3543,7 @@ retry:
     }
 }
 
-int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
+int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid], int flag, int)
 {
     int i;
     int j;
@@ -3684,7 +3685,7 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
     return 1;
 }
 
-unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
+unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid])
 {
     int roomsize = 0;
     int door = 0;
@@ -3798,11 +3799,11 @@ DUNGEON::DUNGEON(int c)
         maxFloor = 15;
     }
 
-    realmap = new MAP_INFO[maxFloor][80][80];
+    realmap = new MAP_INFO[maxFloor][imoq::kMapQuadGrid][imoq::kMapQuadGrid];
     animIdx = new ANIM_INFO[maxFloor][15];
     minimap = new MINIMAP_INFO[maxFloor][15];
     roomdata = new ROOMDATA[maxFloor * 15];
-    smallmap = new unsigned char[maxFloor][256][256];
+    smallmap = new unsigned char[maxFloor][imoq::kMiniMapSize][imoq::kMiniMapSize];
     startpos = new sceVu0FVECTOR[maxFloor][2];
     rotate = new float[maxFloor][15];
     pos = new sceVu0FVECTOR[maxFloor][15];
@@ -4041,8 +4042,8 @@ DUNGEON::DUNGEON(int c)
     }
 
     for (k = 0; k < maxFloor; ++k) {
-        for (i = 0; i < 80; ++i) {
-            for (j = 0; j < 80; ++j) {
+        for (i = 0; i < imoq::kMapQuadGrid; ++i) {
+            for (j = 0; j < imoq::kMapQuadGrid; ++j) {
                 realmap[k][i][j].d = 0;
                 realmap[k][i][j].next = 15;
                 realmap[k][i][j].here = 15;
@@ -4073,8 +4074,8 @@ DUNGEON::DUNGEON(int c)
     AddLight(envLight[0]);
     worldman->SetLightDirection(envLight[0]);
     for (k = 0; k < maxFloor; ++k) {
-        for (j = 0; j < 200; ++j) {
-            for (i = 0; i < 200; ++i) {
+        for (j = 0; j < imoq::kMiniMapUsed; ++j) {
+            for (i = 0; i < imoq::kMiniMapUsed; ++i) {
                 smallmap[k][i][j] = 0;
             }
         }
@@ -5592,7 +5593,7 @@ void DUNGEON::MakeFloor()
     int cnt;
 retry:
     for (i = 0; i < std::ssize(realmap[0]); i++) {
-        for (j = 0; j < 80; j++) {
+        for (j = 0; j < imoq::kMapQuadGrid; j++) {
             realmap[level][i][j].d = 0;
             realmap[level][i][j].next = 15;
             realmap[level][i][j].here = 15;
@@ -7979,8 +7980,8 @@ void DUNGEON::DrawMap()
         if (mapHideFlag != 0) {
             tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
             SET_TEXTURE_DATA(texp, tex)
-            for (j = 0; j < 200; j++) {
-                for (k = 199, i = 0; i < 200; k--, i++) {
+            for (j = 0; j < imoq::kMiniMapUsed; j++) {
+                for (k = imoq::kMiniMapUsed - 1, i = 0; i < imoq::kMiniMapUsed; k--, i++) {
                     switch (smallmap[level][i][j]) {
                     case 1:
                         texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;
@@ -8567,8 +8568,8 @@ void DUNGEON::Draw()
     if (ret) {
         tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
         SET_TEXTURE_DATA(texp, tex)
-        for (j = 0; j < 200; j++) {
-            for (k = 199, i = 0; i < 200; k--, i++) {
+        for (j = 0; j < imoq::kMiniMapUsed; j++) {
+            for (k = imoq::kMiniMapUsed - 1, i = 0; i < imoq::kMiniMapUsed; k--, i++) {
                 switch (smallmap[level][i][j]) {
                 case 1:
                     texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;
@@ -8713,8 +8714,8 @@ int DUNGEON::ShowMap()
         if (animIdx[level][now].info && !minimap[level][now].flag) {
             SetRoom(level, now);
             MakeMiniMap(now);
-            for (j = 0; j < 200; j++) {
-                for (k = 199, i = 0; i < 200; k--, i++) {
+            for (j = 0; j < imoq::kMiniMapUsed; j++) {
+                for (k = imoq::kMiniMapUsed - 1, i = 0; i < imoq::kMiniMapUsed; k--, i++) {
                     switch (smallmap[level][i][j]) {
                     case 1:
                         texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;

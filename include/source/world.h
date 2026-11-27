@@ -11,6 +11,7 @@
 #include "source/fractal.h"
 #include "source/snow.h"
 #include "source/tobj.h"
+#include "source/constants.h"
 
 class FOBJECT_INFO_TABLE;
 class ccAnm;
@@ -93,9 +94,9 @@ public:
     /* 0x0038 */ SNOW* snow[200];
     /* 0x0358 */ int fireNum;
     /* 0x0360 */ sceVu0FVECTOR firePos[35];
-    /* 0x0590 */ FIELD_MESH* chip[40][40];
-    /* 0x1E90 */ FOBJECT* fobj[40][40];
-    /* 0x3790 */ FCOVER* fcover[40][40];
+    /* 0x0590 */ FIELD_MESH* chip[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
+    /* 0x1E90 */ FOBJECT* fobj[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
+    /* 0x3790 */ FCOVER* fcover[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
     imoq::Vector<FOBJECT2*> fobj2; // key objects; KeyObjNum == fobj2.size()
     /* 0x53B0 */ ccAnm* waterSurface;
     /* 0x53B4 */ ccAnm* waterSurface2;
