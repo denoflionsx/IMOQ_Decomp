@@ -41,6 +41,7 @@ CMD_SAVE_EXT_CHECK = 3
 CMD_WARP = 4
 CMD_ENTER_WORLD = 5
 CMD_ENTER_DUNGEON = 6
+CMD_GOTO_ROOM = 7
 SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'log in', 6: 'The World'}
 SAVE_EXT_ERRORS = {
     -1: 'no save directory on the memory card',
@@ -254,8 +255,13 @@ def pine_main(args):
         w = [int(x) for x in args.words.split(',')]
         if not enter('field ready', CMD_WARP, w[0] | w[1] << 10 | w[2] << 20):
             return 1
-        if args.test == 'dungeon' and not enter('dungeon ready', CMD_ENTER_DUNGEON):
-            return 1
+        if args.test == 'dungeon':
+            if not enter('dungeon ready', CMD_ENTER_DUNGEON):
+                return 1
+            # Visit further rooms on the first floor: room setup, teardown and minimap updates
+            for room in (1, 2, 3, 0):
+                if not enter(f'room {room} ready', CMD_GOTO_ROOM, room):
+                    return 1
         # Short soak in the final area to catch halts right after it loads
         frames = hook['frames']
         if not wait('1s in area', lambda: hook['frames'] > frames + 60, 30, hook):

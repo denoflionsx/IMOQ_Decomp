@@ -50,6 +50,8 @@ inline constexpr int kKeywordCount = 480;
 // Default map grid sizes; FIELD and DUNGEON size their grids from these at runtime.
 inline constexpr int kFieldChipGrid = 40;      // chips per side of a generated field (FIELD)
 inline constexpr int kDungeonLayoutCells = 80; // layout cells per side of a dungeon floor (DUNGEON)
+inline constexpr int kDungeonFloors = 10;       // minimum floors per dungeon; edit data can add more
+inline constexpr int kDungeonRoomsPerFloor = 15; // minimum rooms per floor; edit data can add more
 
 // Event script bank layout
 inline constexpr int kEventFlagCount = 512;
