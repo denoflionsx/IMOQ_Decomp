@@ -7,9 +7,6 @@
 
 static upointer iop_buf;
 ccCdvd* ccCd;
-// Unused
-static int err;
-static int cdsync;
 
 void ccCdInit()
 {

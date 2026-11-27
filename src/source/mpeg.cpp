@@ -1511,7 +1511,6 @@ int decBs0(VideoDec* vd)
 {
     VoData* voData;
     sceIpuRGB32* rgb32;
-    int ret;
     int status;
     sceMpeg* mp;
     int i;
@@ -1532,7 +1531,7 @@ int decBs0(VideoDec* vd)
 
         rgb32 = (sceIpuRGB32*)voData;
 
-        ret = sceMpegGetPicture(&vd->mpeg, rgb32, 0x546);
+        sceMpegGetPicture(&vd->mpeg, rgb32, 0x546);
         mp = &vd->mpeg;
 
         if (mp->frameCount == 0) {

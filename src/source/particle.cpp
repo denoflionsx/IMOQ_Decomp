@@ -163,10 +163,6 @@ static const P_CCS particleCcsAnmTbl[245] = {
     { "particle", "CLT_x007c4" },  { "particle", "CLT_x007c5" }, { "particle", "CLT_x061" },    { "particle", "CLT_x061c1" },  { "particle", "CLT_x061c2" },
     { "particle", "CLT_x061c3" },  { "particle", "CLT_x061c4" }, { "particle", "CLT_x061c5" },  { "particle", "CLT_x300" },    { "particle", "CLT_x300c1" },
 };
-// Unused
-static ccFileList particleFileList[2];
-static ccFileList particleFileList2[2];
-static short conditionEffectTbl[5];
 
 sceVu0FVECTOR Polyhedron82Table[42] = {
     { 0.0f, 0.0f, -1.414214f, 1.0f },

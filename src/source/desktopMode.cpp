@@ -644,7 +644,6 @@ void Desktop_control::NewIconDraw()
 void Desktop_control::DrawBack()
 {
     int view;
-    int view2;
     int f;
     int n;
 
@@ -674,7 +673,7 @@ void Desktop_control::DrawBack()
 
     for (n = 0; n < 6; n++) {
         view = Icon[n].AnimateForward();
-        view2 = (Icon + n)[6].AnimateForward();
+        (Icon + n)[6].AnimateForward();
         switch (dsel) {
         case 7:
             if (n == 5) {
@@ -1115,12 +1114,11 @@ int Desktop_control::DrawLogo()
 
 void Desktop_control::DrawMailer()
 {
-    int view;
     DrawBack();
 
     Logo->Draw();
 
-    view = Mailview->AnimateForward();
+    Mailview->AnimateForward();
 }
 
 void Desktop_control::DrawWebnews(int)

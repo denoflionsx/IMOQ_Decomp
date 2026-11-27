@@ -227,11 +227,9 @@ void STATICMODEL::Draw()
 {
     sceVu0FVECTOR lp;
     sceVu0FVECTOR camPos;
-    float l;
     StaticModelDrawScratch* s;
     cameraGetPos(camPos, camID);
     sceVu0SubVector(lp, camPos, pos);
-    l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
 
     s = (StaticModelDrawScratch*)ccSpadAlloc(sizeof(StaticModelDrawScratch));
 

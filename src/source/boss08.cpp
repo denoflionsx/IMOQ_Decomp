@@ -1776,11 +1776,10 @@ void ccBoss08Seed::Order(int order)
 
 void ccBoss08Seed::OnThinkFly()
 {
-    int count;
     sceVu0FVECTOR sp;
     sceVu0FVECTOR ep;
     float t;
-    count = actCount++;
+    actCount++;
 
     if (!m_rangeOutFlag && moveVector[2] < -7.0f) {
         if (pos[2] <= 75.0f) {

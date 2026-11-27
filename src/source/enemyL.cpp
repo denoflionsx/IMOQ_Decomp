@@ -907,9 +907,6 @@ void ccEnemyL::animScale()
     scale[2] = scale0[2] * scale1[2];
 }
 
-// Unused
-static ccChunkName dummyObjTbl[4];
-
 inline void SetModelBlendType(ccModel* model, int type)
 {
     if (model) {

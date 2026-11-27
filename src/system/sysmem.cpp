@@ -13,9 +13,6 @@ upointer ccHeap::useEnd;
 upointer ccHeap::useEndB;
 unsigned int ccHeap::useMax;
 unsigned int ccHeap::useSize;
-// Unused
-static ccTscb* hmtsm;
-static int hmflag;
 ccHeapFreeList2 ccHeapFree::freeTbl[257];
 
 void ccHeap::InitFirst()

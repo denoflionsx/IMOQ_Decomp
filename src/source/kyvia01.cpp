@@ -931,7 +931,6 @@ int ccBossKyvia01::CheckDmgSmokeEff()
 
 int ccBossKyvia01::KyviaMagicDamage(float* pos)
 {
-    int flg;
     ccChar* ch;
     int i;
     for (i = 0; i < 3; i++) {
@@ -939,7 +938,7 @@ int ccBossKyvia01::KyviaMagicDamage(float* pos)
 
         if (ccCheckTarget(ch)) {
             if (ch->HP > 0) {
-                flg = ccBossSkillDamage(CORE_THIS, ch, 0x22);
+                ccBossSkillDamage(CORE_THIS, ch, 0x22);
             }
         }
     }

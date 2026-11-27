@@ -79,8 +79,8 @@ COMMON_OPT_FLAGS = (
     '-fno-math-errno -fno-trapping-math -ffunction-sections -fdata-sections'
 )
 COMMON_WARN_FLAGS = (
-    '-Wall -Wno-write-strings -Wno-multichar -Wno-unused-variable '
-    '-Wno-unused-but-set-variable -Wno-sign-compare -Wno-switch'
+    '-Wall -Wno-write-strings -Wno-multichar '
+    '-Wno-sign-compare -Wno-switch'
 )
 
 C_FLAGS = f'{COMMON_ARCH_FLAGS} {COMMON_OPT_FLAGS} -std=gnu17 -fgnu89-inline -Iinclude -Isrc -Wno-implicit-function-declaration'

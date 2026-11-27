@@ -648,8 +648,6 @@ int ccPucciguso::ControlMove()
     float sp;
     float dd;
     float pow;
-    signed short xx;
-    signed short yy;
     signed short jd;
     signed short cd;
     signed short deg;
@@ -671,7 +669,6 @@ int ccPucciguso::ControlMove()
         SetChatMsg(pgNothingLeftMessages[id], 0);
     }
 
-    xx = yy = 0;
     dd = PI;
     deg = RAD2DEG(dd + dirc[2]) - 0x8000;
     pow = PadLeverPower(ccSys->pad[0].powL);

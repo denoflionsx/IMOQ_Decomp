@@ -773,7 +773,6 @@ unsigned char ccPGuso::main()
 void ccPGuso::adultMain()
 {
     ccDummyPosRotChunk* dmy;
-    float ds;
     float deg;
     float d1;
     float d0;
@@ -821,7 +820,6 @@ void ccPGuso::adultMain()
                 break;
             case 5:
                 spdeg = 0;
-                ds = ccGetDist3D(pos, nextPos);
                 deg = ccGetDirc(pos, nextPos);
                 deg0 = RAD2DEG(dirc[2]);
                 deg1 = RAD2DEG(deg);
@@ -1830,12 +1828,10 @@ void ccPGuso::evoActAdult()
 
 void ccPGuso::runAway()
 {
-    float ds;
     float deg;
     float deg3;
     unsigned short deg0;
     unsigned short deg1;
-    ds = ccGetDist3D(pos, nextPos);
     deg = ccGetDirc(pos, nextPos);
 
     deg0 = RAD2DEG(dirc[2]);
@@ -2481,7 +2477,6 @@ void ccPGuso::evoEff()
 // Dust behind the running adult
 void ccPGuso::effect()
 {
-    ccObj* op;
     sceVu0FVECTOR p;
     sceVu0FVECTOR s;
     sceVu0FVECTOR offset;
@@ -2502,7 +2497,6 @@ void ccPGuso::effect()
         offset[1] = 200.0f;
         offset[2] = 50.0f;
         sceVu0ApplyMatrix(offset, m, offset);
-        op = (ccObj*)clump->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
 
         sceVu0CopyVector(p, pos);
         p[0] += offset[0];
@@ -2637,6 +2631,3 @@ int ccPgAdultCheck(int townNum, int pgType)
 void ccPGuso::testDisp()
 {
 }
-
-// Unused
-static char* foodNameTbl[16];

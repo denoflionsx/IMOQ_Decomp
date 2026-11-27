@@ -1378,8 +1378,6 @@ int ccBossKyvia04::KyviaScene()
     }
 
     if (WaitDiscCount == 30) {
-        ccDummyPosChunk* dmy;
-
         ClearVector(OffSetPos);
         ClearVector(dummypos);
         ClearVector(cView);
@@ -1387,7 +1385,6 @@ int ccBossKyvia04::KyviaScene()
         OffSetPos[1] = -700.0f;
         OffSetPos[2] = 1100.0f;
 
-        dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
         sceVu0AddVector(dummypos, dummypos, OffSetPos);
         dummypos[3] = 1.0f;
 
@@ -1423,7 +1420,6 @@ int ccBossKyvia04::KyviaScene()
         }
     }
     if (WaitDiscCount == 155) {
-        ccDummyPosChunk* dmy;
         ccParticleGenerator* gp;
         ClearVector(OffSetPos);
         ClearVector(dummypos);
@@ -1432,7 +1428,6 @@ int ccBossKyvia04::KyviaScene()
         OffSetPos[1] = -700.0f;
         OffSetPos[2] = 1100.0f;
 
-        dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
         sceVu0AddVector(dummypos, dummypos, OffSetPos);
         dummypos[3] = 1.0f;
 
@@ -1858,7 +1853,6 @@ void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
 
 int ccBossKyvia04::KyviaMagicDamage(float* pos)
 {
-    int flg;
     ccChar* ch;
     int i;
     for (i = 0; i < 3; i++) {
@@ -1866,7 +1860,7 @@ int ccBossKyvia04::KyviaMagicDamage(float* pos)
         if (ccCheckTarget(ch)) {
             if (ch->HP > 0) {
                 // The core supplies the attack even when the disc casts it.
-                flg = ccBossSkillDamage(CORE_THIS, ch, 0x26);
+                ccBossSkillDamage(CORE_THIS, ch, 0x26);
             }
         }
     }
@@ -3262,7 +3256,6 @@ void ccBossKyvia04::Skill_Atk()
 {
     sceVu0FVECTOR OffSetPos;
     sceVu0FVECTOR dummypos;
-    ccDummyPosChunk* dmy;
     ccParticleGenerator* gp;
     sceVu0FVECTOR View;
     sceVu0FVECTOR dmyPos;
@@ -3279,7 +3272,6 @@ void ccBossKyvia04::Skill_Atk()
         OffSetPos[1] = -900.0f;
         OffSetPos[2] = 1500.0f;
 
-        dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
         sceVu0AddVector(dummypos, dummypos, OffSetPos);
         dummypos[3] = 1.0f;
 

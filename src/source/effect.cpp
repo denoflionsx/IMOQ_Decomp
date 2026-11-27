@@ -768,8 +768,6 @@ ccEffectCtrl::~ccEffectCtrl()
 void ccEffectCtrl::Main()
 {
     int i;
-    ccLayer* alp;
-    alp = ccLayer::GetActive(); // never restored
 
     worldman->SetActiveLayer(3);
 

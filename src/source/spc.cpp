@@ -1798,7 +1798,6 @@ void ccAddRequestFileListSpc()
     int i;
     int spcID;
     int evn;
-    EVENTAREA_INFO* info;
     char tempName[20];
 
     for (i = 0; i < 5; i++) {
@@ -1814,7 +1813,6 @@ void ccAddRequestFileListSpc()
     }
 
     if ((game->GetArea() == 1 || (worldman->GetFieldType() == 4 && game->dungeon == 0)) && game->areaPrev == 0) {
-        info = worldman->GetEventAreaInfo();
 
         if (ccCheckGtHack()) {
             evn = game->field;
