@@ -40,6 +40,7 @@
 #include <iterator>
 #include "source/skilltbl.h"
 #include "imoq/text.h"
+#include "source/constants.h"
 
 namespace {
 
@@ -92,7 +93,7 @@ float PARTY_RANGE;
 char* naviPointNameTable[8] = {
     0, "DMY_gate", "DMY_merchant1", "DMY_merchant2", "DMY_merchant3", "DMY_merchant4", "DMY_merchant5", "DMY_merchant6",
 };
-ccAIParam spcAIParam[21] = {
+ccAIParam spcAIParam[] = {
     { 0, 2000.0f, 1500.0f, 180.0f, 150.0f, 30.0f, 100.0f, 50, 1, 0, 0 },    { 1, 2000.0f, 1400.0f, 200.0f, 100.0f, 80.0f, 100.0f, 40, 0, 0, 0 },
     { 1, 2000.0f, 1400.0f, 250.0f, 100.0f, 80.0f, 100.0f, 50, 0, 0, 0 },    { 1, 2000.0f, 1400.0f, 200.0f, 100.0f, 80.0f, 100.0f, 40, 1, 0, 0 },
     { 2, 2000.0f, 1400.0f, 300.0f, 150.0f, 120.0f, 100.0f, 40, 1, 0, 0 },   { 4, 2000.0f, 1800.0f, 300.0f, 150.0f, 120.0f, 100.0f, 40, 0, 0, 0 },
@@ -105,6 +106,7 @@ ccAIParam spcAIParam[21] = {
     { 5, 2000.0f, 1800.0f, 150.0f, 1900.0f, 1800.0f, 100.0f, 60, 0, 0, 0 }, { 3, 2000.0f, 1200.0f, 300.0f, 150.0f, 120.0f, 100.0f, 40, 1, 0, 0 },
     { 0, 2000.0f, 1900.0f, 180.0f, 60.0f, 30.0f, 100.0f, 40, 0, 0, 0 },
 };
+static_assert(std::size(spcAIParam) == imoq::kTotalCharacterCount);
 short spcDebuffPriorityType[3][9] = {
     { -1, -2, 156, 162, 160, 157, 158, 159, 161 },
     { 162, 156, 161, 157, 160, 158, 159, -1, -2 },
@@ -115,8 +117,10 @@ short spcBuffPriorityType[3][5] = {
     { 175, 176, 177, -1, -2 },
     { 177, 176, -1, -2, 175 },
 };
-short debuffTableIndex[21] = { 0, 2, 0, 1, 0, 2, 0, 1, 1, 1, 0, 0, 1, 2, 2, 1, 0, 2, 0, 2, 1 };
-short buffTableIndex[21] = { 0, 2, 0, 0, 2, 2, 0, 2, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 2, 1, 0 };
+short debuffTableIndex[] = { 0, 2, 0, 1, 0, 2, 0, 1, 1, 1, 0, 0, 1, 2, 2, 1, 0, 2, 0, 2, 1 };
+static_assert(std::size(debuffTableIndex) == imoq::kTotalCharacterCount);
+short buffTableIndex[] = { 0, 2, 0, 0, 2, 2, 0, 2, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 2, 1, 0 };
+static_assert(std::size(buffTableIndex) == imoq::kTotalCharacterCount);
 short debuffSkillAbilityTable[6] = { 163, 164, 165, 166, 167, 168 };
 short debuffSkillAttributeTable[6] = { 169, 170, 171, 172, 173, 174 };
 short buffSkillAbilityTable[6] = { 181, 182, 183, 184, 185, 186 };

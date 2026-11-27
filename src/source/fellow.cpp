@@ -31,6 +31,7 @@
 #include "stdio.h"
 #include "stdlib.h"
 #include "imoq/text.h"
+#include "source/constants.h"
 
 // Status durations in frames for fellows restored with a condition.
 constexpr short curseTime = 5400;
@@ -1432,6 +1433,10 @@ constexpr FellowDef fellowDefs[] = {
     { "cla2", meleeMotions },  { "cha2", meleeMotions },  { "chb1", meleeMotions, 100 }, { "cwm4", casterMotions },
     { "cwm2", casterMotions }, { "cwm5", meleeMotions },  { "cha3", meleeMotions },       { "ctu4", meleeMotions },
 };
+
+// Adding a party member also needs a row in each table sized by these constants.
+static_assert(std::size(fellowDefs) == imoq::kPartyMemberCount);
+static_assert(imoq::kTotalCharacterCount == imoq::kPartyMemberCount + 1);
 
 // Thread and chunk names are built once per fellow; the engine keeps the pointers.
 struct FellowNames {
