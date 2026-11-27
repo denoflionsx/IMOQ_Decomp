@@ -11,7 +11,11 @@ usage:
 PCSX2 must have PINE enabled (Settings > Advanced > PINE, slot 28011) and a formatted memory card in
 port 1 for the saveext test. --pcsx2 defaults to $PCSX2_EXE. The runner refuses to start while another
 emulator serves PINE on that port, and closes only the PCSX2 process it started. Tests that save
-write only a slot holding an earlier test save (player name "IMOQ TEST") or an empty slot.
+write only slot 1 of the test-only save directory (BASLUS-20564IMOQTEST), never a player save.
+
+Before closing the emulator the runner waits until its memory card folder (as the emulator's log
+reports it, or $PCSX2_MEMCARDS) has been quiet for a few seconds. When that cannot be confirmed
+the test fails and the emulator is left running so its card writes can finish.
 
 Under WSL the PINE socket on Windows' 127.0.0.1 is not reachable from Linux, so the Linux side
 resolves symbols and launches the emulator, then re-runs this file with Windows python.exe for the
@@ -138,14 +142,18 @@ def launch(exe, arguments):
         raise SystemExit(f'could not start {exe}: {result.stderr.strip()}')
 
 
-def memcard_dir():
-    """The PCSX2 memory card folder (Documents\\PCSX2\\memcards unless PCSX2_MEMCARDS is set)."""
+def memcard_dir(log=LOG):
+    """The memory card folder of the emulator this run launched: $PCSX2_MEMCARDS when set, otherwise
+    the folder the emulator's log reports (portable installs use their own). None when unknown."""
     if os.environ.get('PCSX2_MEMCARDS'):
         return Path(os.environ['PCSX2_MEMCARDS'])
-    docs = powershell("[Environment]::GetFolderPath('MyDocuments')").stdout.strip()
-    if not docs:
+    if not log.exists():
         return None
-    return Path(subprocess.run(['wslpath', '-u', docs], capture_output=True, text=True).stdout.strip()) / 'PCSX2' / 'memcards'
+    for line in log.read_text(errors='replace').splitlines():
+        _, sep, folder = line.partition('MemoryCards Directory:')
+        if sep and folder.strip():
+            return Path(subprocess.run(['wslpath', '-u', folder.strip()], capture_output=True, text=True).stdout.strip())
+    return None
 
 
 def wait_for_card_flush(folder, quiet=5, limit=90):
@@ -153,7 +161,7 @@ def wait_for_card_flush(folder, quiet=5, limit=90):
     file has changed or appeared for `quiet` seconds, counting only from when this wait started, so
     a write that has not begun yet is still waited for. Returns False when that is not established."""
     if not folder or not folder.is_dir():
-        print('  memory card folder not found; not waiting for card writes')
+        print('  memory card folder unknown or missing; set PCSX2_MEMCARDS')
         return False
     start = time.time()
     last_change = start
@@ -172,21 +180,32 @@ def wait_for_card_flush(folder, quiet=5, limit=90):
 
 def close(pid, grace=30):
     """Ask the emulator started by this run to close; force-stop only that process if it does not.
-    Returns whether it closed by itself."""
+    Returns True only when it closed by itself and is confirmed gone."""
     result = powershell(f'$p = Get-Process -Id {pid} -ErrorAction SilentlyContinue; if ($p) {{ [void]$p.CloseMainWindow(); '
-                        f'if (-not $p.WaitForExit({grace * 1000})) {{ Stop-Process -Id {pid} -Force; "forced" }} }}')
-    if 'forced' in result.stdout:
+                        f'if (-not $p.WaitForExit({grace * 1000})) {{ Stop-Process -Id {pid} -Force; "forced" }} }}; '
+                        f'if (Get-Process -Id {pid} -ErrorAction SilentlyContinue) {{ "alive" }} else {{ "exited" }}')
+    return close_succeeded(pid, grace, result.returncode, result.stdout)
+
+
+def close_succeeded(pid, grace, returncode, stdout):
+    lines = stdout.split()
+    if 'forced' in lines:
         print(f'  PCSX2 did not close within {grace}s and was stopped')
+        return False
+    if returncode != 0 or not lines or lines[-1] != 'exited':
+        print(f'  could not confirm PCSX2 (pid {pid}) closed')
         return False
     return True
 
 
 def shut_down(pid):
     """Waits for card writes, then closes the emulator. A test only passes when its card writes are
-    known to be on disk and the emulator closed by itself, so both results count."""
-    flushed = wait_for_card_flush(memcard_dir())
-    closed = close(pid)
-    return flushed and closed
+    known to be on disk and the emulator closed by itself. When the writes cannot be confirmed the
+    emulator is left running, since closing it could cut a write short."""
+    if not wait_for_card_flush(memcard_dir()):
+        print(f'  leaving PCSX2 (pid {pid}) running; close it once its memory card is saved')
+        return False
+    return close(pid)
 
 
 def linux_main(args):
