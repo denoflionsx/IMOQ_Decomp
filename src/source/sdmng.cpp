@@ -2724,16 +2724,17 @@ void ccSaveData::SetSoundEnv()
     ccSetOutputMode(output);
 }
 
+// NPCs whose trade counts share ccSaveDataEx::pcTradeCount with party members 18-20
+struct TradeSpecialNpc {
+    int id;
+    int slot;
+};
+static constexpr TradeSpecialNpc kSpecialNpcs[] = { { 181, 3 }, { 180, 4 }, { 182, 5 }, { 183, 6 }, { 121, 7 }, { 120, 8 } };
+
 // Retail storage for a trade counter: party members 1-20 (charType & 4) and the NPCs below
 // (charType & 0x18). Others have no retail slot and are kept in the save extension.
 char* ccSaveData::TradeCountSlot(int charType, int id)
 {
-    struct SpecialNpc {
-        int id;
-        int slot; // in ccSaveDataEx::pcTradeCount, after party members 18-20
-    };
-    static constexpr SpecialNpc kSpecialNpcs[] = { { 181, 3 }, { 180, 4 }, { 182, 5 }, { 183, 6 }, { 121, 7 }, { 120, 8 } };
-
     if (charType & 4) {
         if (id >= 1 && id < 18) {
             return &pcTradeCount[id - 1];
@@ -2746,7 +2747,7 @@ char* ccSaveData::TradeCountSlot(int charType, int id)
         if (id >= 30 && id < 80) {
             return &pcTradeCount[id - 13];
         }
-        for (const SpecialNpc& npc : kSpecialNpcs) {
+        for (const TradeSpecialNpc& npc : kSpecialNpcs) {
             if (npc.id == id) {
                 return &saveDataEx->pcTradeCount[npc.slot];
             }
