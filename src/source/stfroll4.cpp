@@ -1,13 +1,13 @@
+#include <algorithm>
 #include <iterator>
 #include "libvu0.h"
 #include "math.h"
-#include "msl_vector.h"
+#include "imoq/vector.h"
 #include "stdlib.h"
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/effect2.h"
 #include "source/particle.h"
-#include "source/registry.h"
 #include "source/sndlib.h"
 #include "source/srdata4.h"
 #include "source/stfroll.h"
@@ -32,7 +32,7 @@ public:
     /* 0x58 */ int killMode;
     /* 0x5C */ int waitCnt;
     /* 0x60 */ ccParticleGenerator* mainGen;
-    /* 0x64 */ std::vector<ccParticleGenerator*> subGens;
+    /* 0x64 */ imoq::Vector<ccParticleGenerator*> subGens;
     /* 0x70 */ sceVu0FVECTOR curPos;
 
     StfRoll4Spline()
@@ -73,8 +73,8 @@ static_assert(sizeof(StfRoll4Spline) == 0x80);
 
 class StfRoll4Ctrl {
 public:
-    std::vector<StfRoll4Text*> creditList;
-    std::vector<StfRoll4Spline*> splineList;
+    imoq::Vector<StfRoll4Text*> creditList;
+    imoq::Vector<StfRoll4Spline*> splineList;
     StfRoll4Spline* bookSpline;
     float scrollSpeed;
     int holdTimer;
@@ -805,7 +805,7 @@ void StfRoll4Ctrl::FadeUpdate()
         if (fadeAlpha <= 1.0f) {
             fadeAlpha += fadeStep;
         }
-        fadeAlpha = imoq::Clamp(fadeAlpha, 0.0f, 1.0f);
+        fadeAlpha = std::clamp(fadeAlpha, 0.0f, 1.0f);
         break;
 
     case 2:
@@ -813,7 +813,7 @@ void StfRoll4Ctrl::FadeUpdate()
             if (fadeAlpha <= 1.0f) {
                 fadeAlpha += fadeStep;
             }
-            fadeAlpha = imoq::Clamp(fadeAlpha, 0.0f, 1.0f);
+            fadeAlpha = std::clamp(fadeAlpha, 0.0f, 1.0f);
         }
         break;
 

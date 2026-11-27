@@ -1,7 +1,7 @@
 #include "source/entctrl.h"
 
 #include "math.h"
-#include "msl_vector.h"
+#include "imoq/vector.h"
 #include "string.h"
 #include <iterator>
 #include "source/calc.h"
@@ -342,9 +342,9 @@ void ccInitRegisterAll()
 }
 
 int ccRegisterEnemyRange = -1;
-static std::vector<int> ccRegisterEnemyTbl;
+static imoq::Vector<int> ccRegisterEnemyTbl;
 int ccRegisterEnemyNum = -1;
-static std::vector<int> ccRegisterDrainTbl;
+static imoq::Vector<int> ccRegisterDrainTbl;
 int ccRegisterDrainNum = -1;
 
 void ccInitRegisterEnemy()
@@ -461,7 +461,7 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
     return ret;
 }
 
-static std::vector<int> ccRegisterGimmickTbl;
+static imoq::Vector<int> ccRegisterGimmickTbl;
 int ccRegisterGimmickNum = -1;
 
 void ccInitRegisterGimmick()
@@ -489,7 +489,7 @@ void ccRegisterGimmick(int lid)
     ccRegisterGimmickNum = static_cast<int>(ccRegisterGimmickTbl.size());
 }
 
-static std::vector<int> ccRegisterNpcTbl;
+static imoq::Vector<int> ccRegisterNpcTbl;
 int ccRegisterNpcNum = -1;
 
 void ccInitRegisterNpc()
@@ -1828,10 +1828,10 @@ void ccThEntryCtrlDelete(void* t)
     g_entryList.npcFoot = entc->npcFoot;
 
     if (gameSta != 5) {
-        std::vector<int>().swap(ccRegisterEnemyTbl);
-        std::vector<int>().swap(ccRegisterDrainTbl);
-        std::vector<int>().swap(ccRegisterGimmickTbl);
-        std::vector<int>().swap(ccRegisterNpcTbl);
+        imoq::Vector<int>().swap(ccRegisterEnemyTbl);
+        imoq::Vector<int>().swap(ccRegisterDrainTbl);
+        imoq::Vector<int>().swap(ccRegisterGimmickTbl);
+        imoq::Vector<int>().swap(ccRegisterNpcTbl);
     }
 
     if (entc) {

@@ -1,8 +1,8 @@
+#include <algorithm>
 
 #include "stdlib.h"
 #include "math.h"
 #include "source/constants.h"
-#include "source/registry.h"
 #include "source/calc.h"
 #include "source/common.h"
 #include "source/spc.h"
@@ -2497,7 +2497,7 @@ void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int limMax,
 void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int limMin)
 {
     auto addClamped = [limMin, limMax](short& dst, short delta) {
-        dst = static_cast<short>(imoq::Clamp<int>(dst + delta, limMin, limMax));
+        dst = static_cast<short>(std::clamp<int>(dst + delta, limMin, limMax));
     };
     addClamped(d->pAtk, s->pAtk);
     addClamped(d->pDef, s->pDef);
@@ -2512,7 +2512,7 @@ void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int 
 void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
 {
     auto addClamped = [limMin, limMax](short& dst, short delta) {
-        dst = static_cast<short>(imoq::Clamp<int>(dst + delta, limMin, limMax));
+        dst = static_cast<short>(std::clamp<int>(dst + delta, limMin, limMax));
     };
     addClamped(d->soil, s->soil);
     addClamped(d->water, s->water);
@@ -2524,14 +2524,14 @@ void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
 
 void ccAddTolerance(ccTolerance* d, ccTolerance* s, int limMax, int limMin)
 {
-    d->spirit = static_cast<short>(imoq::Clamp<int>(d->spirit + s->spirit, limMin, limMax));
-    d->body = static_cast<short>(imoq::Clamp<int>(d->body + s->body, limMin, limMax));
+    d->spirit = static_cast<short>(std::clamp<int>(d->spirit + s->spirit, limMin, limMax));
+    d->body = static_cast<short>(std::clamp<int>(d->body + s->body, limMin, limMax));
 }
 
 void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
 {
     auto mulClamped = [m](short& dst, short step) {
-        dst = static_cast<short>(imoq::Clamp<int>(dst + step * m, 0, 999));
+        dst = static_cast<short>(std::clamp<int>(dst + step * m, 0, 999));
     };
     mulClamped(d->pAtk, s->pAtk);
     mulClamped(d->pDef, s->pDef);
@@ -2546,7 +2546,7 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
 void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
 {
     auto mulClamped = [m](short& dst, short step) {
-        dst = static_cast<short>(imoq::Clamp<int>(dst + step * m, 0, 999));
+        dst = static_cast<short>(std::clamp<int>(dst + step * m, 0, 999));
     };
     mulClamped(d->soil, s->soil);
     mulClamped(d->water, s->water);
@@ -2605,63 +2605,63 @@ ccItemParam* ccGetItemParam(int i)
     const int category = i >> 16;
     const int index = i & 0xFFFF;
     auto table = ccGetItemTable(category);
-    return table.data() ? &table[index] : nullptr;
+    return index < table.size() ? &table[index] : nullptr;
 }
 
 ccEquipmentParam* ccGetEquipHeadParam(int i)
 {
-    return &equipmentHeadTbl[i];
+    return ccGetEquipParam(6, i);
 }
 
 ccEquipmentParam* ccGetEquipBodyParam(int i)
 {
-    return &equipmentBodyTbl[i];
+    return ccGetEquipParam(7, i);
 }
 
 ccEquipmentParam* ccGetEquipArmParam(int i)
 {
-    return &equipmentArmTbl[i];
+    return ccGetEquipParam(8, i);
 }
 
 ccEquipmentParam* ccGetEquipLegParam(int i)
 {
-    return &equipmentLegTbl[i];
+    return ccGetEquipParam(9, i);
 }
 
 ccEquipmentParam* ccGetEquipWeapon1Param(int i)
 {
-    return &equipmentWeapon1Tbl[i];
+    return ccGetEquipParam(0, i);
 }
 
 ccEquipmentParam* ccGetEquipWeapon2Param(int i)
 {
-    return &equipmentWeapon2Tbl[i];
+    return ccGetEquipParam(1, i);
 }
 
 ccEquipmentParam* ccGetEquipWeapon3Param(int i)
 {
-    return &equipmentWeapon3Tbl[i];
+    return ccGetEquipParam(2, i);
 }
 
 ccEquipmentParam* ccGetEquipWeapon4Param(int i)
 {
-    return &equipmentWeapon4Tbl[i];
+    return ccGetEquipParam(3, i);
 }
 
 ccEquipmentParam* ccGetEquipWeapon5Param(int i)
 {
-    return &equipmentWeapon5Tbl[i];
+    return ccGetEquipParam(4, i);
 }
 
 ccEquipmentParam* ccGetEquipWeapon6Param(int i)
 {
-    return &equipmentWeapon6Tbl[i];
+    return ccGetEquipParam(5, i);
 }
 
 ccEquipmentParam* ccGetEquipParam(int type, int i)
 {
     auto table = ccGetEquipTable(type);
-    return table.data() ? &table[i] : nullptr;
+    return i >= 0 && static_cast<unsigned>(i) < table.size() ? &table[i] : nullptr;
 }
 
 ccEquipmentParam* ccGetEquipParam(int i)
@@ -2686,14 +2686,14 @@ ccBossParamData* ccGetBossParam(int i)
 
 void ccExpDistributor(short lv)
 {
-    saveData->erosion = imoq::Max<short>(0, static_cast<short>(saveData->erosion - (ccSys->count % 3 + 2)));
+    saveData->erosion = std::max<short>(0, static_cast<short>(saveData->erosion - (ccSys->count % 3 + 2)));
 
     for (int i = 0; i < imoq::kTotalCharacterCount; ++i) {
         const int memberSlot = checkPartyMenberNum(i);
         if (memberSlot != -1) {
             ccChar* pc = ccPartyManager.GetMemberChar(memberSlot);
             if (!pc->condition.dead && pc->base->level < 99) {
-                const int dlv = imoq::Clamp(lv - pc->base->level, -10, 10);
+                const int dlv = std::clamp(lv - pc->base->level, -10, 10);
                 const int exp = expCalcTbl[10 + dlv];
                 pc->base->exp += exp;
                 sceVu0FVECTOR pos;
@@ -2704,7 +2704,7 @@ void ccExpDistributor(short lv)
         else if (saveData->IsPartyMember(i) && CheckPartyMemberExp(saveData, i)) {
             ccSpcParam* sp = saveData->GetSpcParam(i);
             if (sp->base.level < 99) {
-                const int dlv = imoq::Clamp(lv - sp->base.level, -10, 10);
+                const int dlv = std::clamp(lv - sp->base.level, -10, 10);
                 const short exp = static_cast<short>(expCalcTbl[10 + dlv] * 60 / 100);
                 sp->base.exp += exp;
             }
@@ -2851,8 +2851,8 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
     if (lv > 0) {
         ccMulBattleAbility(&elm->battleAbility, &tbl->battleAbility, lv);
         ccMulAttribute(&elm->attribute, &tbl->attribute, lv);
-        elm->tolerance.spirit = static_cast<short>(imoq::Clamp<int>(elm->tolerance.spirit + tbl->tolerance.spirit * lv, 0, 999));
-        elm->tolerance.body = static_cast<short>(imoq::Clamp<int>(elm->tolerance.body + tbl->tolerance.body * lv, 0, 999));
+        elm->tolerance.spirit = static_cast<short>(std::clamp<int>(elm->tolerance.spirit + tbl->tolerance.spirit * lv, 0, 999));
+        elm->tolerance.body = static_cast<short>(std::clamp<int>(elm->tolerance.body + tbl->tolerance.body * lv, 0, 999));
         p->maxHP += tbl->maxHP * lv;
         p->maxSP += tbl->maxSP * lv;
     }
@@ -2891,7 +2891,7 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
             p->maxSP -= tbl->maxSP;
         }
     }
-    p->maxHP = static_cast<short>(imoq::Clamp<int>(p->maxHP, 1, 9999));
-    p->maxSP = static_cast<short>(imoq::Clamp<int>(p->maxSP, 1, 999));
+    p->maxHP = static_cast<short>(std::clamp<int>(p->maxHP, 1, 9999));
+    p->maxSP = static_cast<short>(std::clamp<int>(p->maxSP, 1, 999));
     base->level = lvs;
 }

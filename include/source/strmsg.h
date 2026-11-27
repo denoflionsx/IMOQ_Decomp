@@ -4,8 +4,7 @@
 
 class ccEvMsgData;
 
-extern ccEvMsgData* evStrMsgTbl[];
-extern ccEvMsgData* evStrMsgTblp[];
+ccEvMsgData* ccGetStreamMessages(int code, bool parody);
 
 extern ccEvMsgData strMsg_31D010[];
 extern ccEvMsgData strMsg_31D170[];

@@ -1,5 +1,5 @@
 #include "source/namemsg.h"
-#include "msl_vector.h"
+#include "imoq/vector.h"
 #include "string.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
@@ -403,7 +403,7 @@ void Web_control::WriteList()
     char colorfrom[20] = "";
     HtmlData* Temphtml;
     int csr = 0;
-    std::vector<HtmlData*>::iterator theIterator;
+    imoq::Vector<HtmlData*>::iterator theIterator;
     float kh;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");

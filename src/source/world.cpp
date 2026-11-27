@@ -3760,16 +3760,7 @@ float WORLD::GetHeight(float xpos, float ypos)
 
 void WORLD::SetFood()
 {
-    int i;
-    int j;
-    unsigned int k;
-    ccSubstSearchResult result;
-    ccCoord* coord;
-    sceVu0FVECTOR pos;
     ccEntryParam param;
-    int foodNum;
-    int foodIndex[3];
-
     if (water != 0) {
         ccEntryParamClear(&param);
 
@@ -3786,109 +3777,54 @@ void WORLD::SetFood()
         g_entCtrl->entryObject(&param);
     }
 
-    for (i = 0; i < KeyObjNum; i++) {
-        result.num = 0;
-
-        if (fobj2[i]->anm != 0) {
-            fobj2[i]->anm->GetSubstAdrs("OBJ_xgfood0a*", &result);
+    ccSubstSearchResult points;
+    imoq::Vector<unsigned char> used;
+    auto placeFood = [&](auto* object) {
+        if (!object) {
+            return;
+        }
+        points.entries.clear();
+        if (object->anm) {
+            object->anm->GetSubstAdrs("OBJ_xgfood0a*", &points);
         }
         else {
-            fobj2[i]->clump->GetObjAdrsF("OBJ_xgfood0a*", 0, &result);
+            object->clump->GetObjAdrsF("OBJ_xgfood0a*", 0, &points);
         }
-
-        if (result.num < 4 && result.num != 0) {
-            foodNum = fieldrand(result.num) + 1;
-
-            foodIndex[0] = 0;
-            foodIndex[1] = 0;
-            foodIndex[2] = 0;
-
-            while (foodNum != 0) {
-                while (1) {
-                    k = ccRand();
-                    k %= result.num;
-
-                    if (foodIndex[k] == 0) {
-                        break;
-                    }
-                }
-                foodIndex[k] = 1;
-
-                coord = (ccCoord*)result.tbl[k].adrs;
-                coord->GetWorldPos(pos);
-
-                sceVu0AddVector(pos, pos, fobj2[i]->wp);
-                pos[3] = 1.0f;
-
-                ccEntryParamClear(&param);
-
-                sceVu0CopyVector(param.pos, pos);
-
-                param.type = 1;
-                param.id = worldman->GetFood();
-                param.area = 1;
-                param.entRoot = -1;
-                param.areaNum = game->field;
-                param.land = 0;
-
-                g_entCtrl->entryObject(&param);
-                foodNum--;
-            }
+        const auto count = points.entries.size();
+        if (!count) {
+            return;
         }
+        used.clear();
+        used.resize(count);
+        for (auto remaining = fieldrand(count) + 1; remaining; --remaining) {
+            unsigned int k;
+            do {
+                k = static_cast<unsigned int>(ccRand()) % count;
+            } while (used[k]);
+            used[k] = 1;
+            sceVu0FVECTOR pos;
+            static_cast<ccCoord*>(points.entries[k].adrs)->GetWorldPos(pos);
+            sceVu0AddVector(pos, pos, object->wp);
+            pos[3] = 1.0f;
+            ccEntryParamClear(&param);
+            sceVu0CopyVector(param.pos, pos);
+            param.type = 1;
+            param.id = worldman->GetFood();
+            param.area = 1;
+            param.entRoot = -1;
+            param.areaNum = game->field;
+            param.land = 0;
+            g_entCtrl->entryObject(&param);
+        }
+    };
+
+    for (int i = 0; i < KeyObjNum; ++i) {
+        placeFood(fobj2[i]);
     }
-
-    for (j = 0; j < 40; j++) {
-        for (i = 0; i < 40; i++) {
-            result.num = 0;
-
-            if (fobj[i][j] != 0) {
-                if (fobj[i][j]->anm != 0) {
-                    fobj[i][j]->anm->GetSubstAdrs("OBJ_xgfood0a*", &result);
-                }
-                else {
-                    fobj[i][j]->clump->GetObjAdrsF("OBJ_xgfood0a*", 0, &result);
-                }
-
-                if (result.num < 4 && result.num != 0) {
-                    foodNum = fieldrand(result.num) + 1;
-
-                    foodIndex[0] = 0;
-                    foodIndex[1] = 0;
-                    foodIndex[2] = 0;
-
-                    while (foodNum != 0) {
-                        while (1) {
-                            k = ccRand();
-                            k %= result.num;
-
-                            if (foodIndex[k] == 0) {
-                                break;
-                            }
-                        }
-                        foodIndex[k] = 1;
-
-                        coord = (ccCoord*)result.tbl[k].adrs;
-                        coord->GetWorldPos(pos);
-
-                        sceVu0AddVector(pos, pos, fobj[i][j]->wp);
-                        pos[3] = 1.0f;
-
-                        ccEntryParamClear(&param);
-
-                        sceVu0CopyVector(param.pos, pos);
-
-                        param.type = 1;
-                        param.id = worldman->GetFood();
-                        param.area = 1;
-                        param.entRoot = -1;
-                        param.areaNum = game->field;
-                        param.land = 0;
-
-                        g_entCtrl->entryObject(&param);
-                        foodNum--;
-                    }
-                }
-            }
+    // Preserve the retail traversal order so existing fields keep their random sequence.
+    for (unsigned int j = 0; j < std::size(fobj[0]); ++j) {
+        for (const auto& column : fobj) {
+            placeFood(column[j]);
         }
     }
 }
@@ -3945,7 +3881,7 @@ void WORLD::SetSpecialObj()
     }
 
     for (i = 0; i < KeyObjNum; i++) {
-        result.num = 0;
+        result.entries.clear();
         if (fobj2[i]->anm) {
             fobj2[i]->anm->GetSubstAdrs("OBJ_xgsymb*", &result);
         }
@@ -3953,8 +3889,8 @@ void WORLD::SetSpecialObj()
             fobj2[i]->clump->GetObjAdrsF("OBJ_xgsymb*", 0, &result);
         }
 
-        if (result.num && fieldrand(100) > 40) {
-            coord = (ccCoord*)result.tbl[fieldrand(result.num)].adrs;
+        if (result.entries.size() && fieldrand(100) > 40) {
+            coord = (ccCoord*)result.entries[fieldrand(result.entries.size())].adrs;
             coord->GetWorldPos(pos);
             sceVu0AddVector(pos, pos, fobj2[i]->wp);
             pos[3] = 1.0f;
@@ -3972,14 +3908,14 @@ void WORLD::SetSpecialObj()
 
     for (j = 0; j < 40; j++) {
         for (i = 0; i < 40; i++) {
-            result.num = 0;
+            result.entries.clear();
             if (fobj[i][j]) {
                 if (fobj[i][j]->anm) {
                     fobj[i][j]->anm->GetSubstAdrs("OBJ_xgsymb*", &result);
                 }
 
-                if (result.num && fieldrand(100) > 40) {
-                    coord = (ccCoord*)result.tbl[fieldrand(result.num)].adrs;
+                if (result.entries.size() && fieldrand(100) > 40) {
+                    coord = (ccCoord*)result.entries[fieldrand(result.entries.size())].adrs;
                     coord->GetWorldPos(pos);
                     sceVu0AddVector(pos, pos, fobj[i][j]->wp);
                     pos[3] = 1.0f;
@@ -4001,26 +3937,26 @@ void WORLD::SetSpecialObj()
         for (j = 0; j < 40; j++) {
             for (i = 0; i < 40; i++) {
                 if (fobj[i][j]) {
-                    result.num = 0;
+                    result.entries.clear();
                     if (fobj[i][j]->anm) {
                         fobj[i][j]->anm->GetSubstAdrs("OBJ_roc1fire", &result);
                     }
 
-                    if (result.num) {
-                        coord = (ccCoord*)result.tbl[0].adrs;
+                    if (!result.entries.empty()) {
+                        coord = (ccCoord*)result.entries[0].adrs;
                         coord->GetWorldPos(pos);
                         sceVu0AddVector(firePos[fireNum], pos, fobj[i][j]->wp);
                         firePos[fireNum][3] = 1.0f;
                         fireNum++;
                     }
 
-                    result.num = 0;
+                    result.entries.clear();
                     if (fobj[i][j]->anm) {
                         fobj[i][j]->anm->GetSubstAdrs("OBJ_roc3fire", &result);
                     }
 
-                    if (result.num) {
-                        coord = (ccCoord*)result.tbl[0].adrs;
+                    if (!result.entries.empty()) {
+                        coord = (ccCoord*)result.entries[0].adrs;
                         coord->GetWorldPos(pos);
                         sceVu0AddVector(firePos[fireNum], pos, fobj[i][j]->wp);
                         firePos[fireNum][3] = 1.0f;

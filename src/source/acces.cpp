@@ -1,7 +1,7 @@
 #include <iterator>
 #include "source/acces.h"
 #include "source/namemsg.h"
-#include "msl_vector.h"
+#include "imoq/vector.h"
 #include "string.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
@@ -461,7 +461,7 @@ void Acces_control::WriteList()
     char colortitle[34] = "";
     char colorfrom[20] = "";
     int csr;
-    std::vector<WallData*>::iterator theIterator;
+    imoq::Vector<WallData*>::iterator theIterator;
     csr = 0;
 
     strcpy(colortitle, "#G");

@@ -4490,13 +4490,13 @@ void DUNGEON::SetAllGim(int idx)
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
 
-    result.num = 0;
+    result.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ppi*", &result);
     p[0] = pos[level][idx][0];
     p[1] = pos[level][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result.num; i++) {
-        coord = (ccCoord*)result.tbl[i].adrs;
+    for (i = 0; i < result.entries.size(); i++) {
+        coord = (ccCoord*)result.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
 
@@ -4524,13 +4524,13 @@ void DUNGEON::SetAllGim(int idx)
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
 
-    result2.num = 0;
+    result2.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ppm*", &result2);
     p[0] = pos[level][idx][0];
     p[1] = pos[level][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result2.num; i++) {
-        coord = (ccCoord*)result2.tbl[i].adrs;
+    for (i = 0; i < result2.entries.size(); i++) {
+        coord = (ccCoord*)result2.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
 
@@ -4559,13 +4559,13 @@ void DUNGEON::SetAllGim(int idx)
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
 
-    result3.num = 0;
+    result3.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ppg", &result3);
     p[0] = pos[level][idx][0];
     p[1] = pos[level][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result3.num; i++) {
-        coord = (ccCoord*)result3.tbl[i].adrs;
+    for (i = 0; i < result3.entries.size(); i++) {
+        coord = (ccCoord*)result3.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
 
@@ -4583,13 +4583,13 @@ void DUNGEON::SetAllGim(int idx)
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
 
-    result3.num = 0;
+    result3.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_o_fountain_l0_", &result3);
     p[0] = pos[level][idx][0];
     p[1] = pos[level][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result3.num; i++) {
-        coord = (ccCoord*)result3.tbl[i].adrs;
+    for (i = 0; i < result3.entries.size(); i++) {
+        coord = (ccCoord*)result3.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
 
@@ -4606,18 +4606,18 @@ void DUNGEON::SetAllGim(int idx)
     rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
-    result4.num = 0;
+    result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps0*", &result4);
     p[0] = pos[level][idx][0];
     p[1] = pos[level][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result4.num; i++) {
+    for (i = 0; i < result4.entries.size(); i++) {
         ofs[0] = 0.0f;
         ofs[1] = -400.0f;
         ofs[2] = 0.0f;
         ofs[3] = 0.0f;
 
-        coord = (ccCoord*)result4.tbl[i].adrs;
+        coord = (ccCoord*)result4.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
         sceVu0ApplyMatrix(ofs, coord->lwMatrix, ofs);
@@ -4638,18 +4638,18 @@ void DUNGEON::SetAllGim(int idx)
     rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
-    result4.num = 0;
+    result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps1*", &result4);
     p[0] = pos[level][idx][0];
     p[1] = pos[level][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result4.num; i++) {
+    for (i = 0; i < result4.entries.size(); i++) {
         ofs[0] = -200.0f;
         ofs[1] = -100.0f;
         ofs[2] = 150.0f;
         ofs[3] = 0.0f;
 
-        coord = (ccCoord*)result4.tbl[i].adrs;
+        coord = (ccCoord*)result4.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
         sceVu0ApplyMatrix(ofs, coord->lwMatrix, ofs);
@@ -4670,18 +4670,18 @@ void DUNGEON::SetAllGim(int idx)
     rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
-    result4.num = 0;
+    result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps2*", &result4);
     p[0] = pos[level][idx][0];
     p[1] = pos[level][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result4.num; i++) {
+    for (i = 0; i < result4.entries.size(); i++) {
         ofs[0] = 0.0f;
         ofs[1] = 0.0f;
         ofs[2] = 150.0f;
         ofs[3] = 0.0f;
 
-        coord = (ccCoord*)result4.tbl[i].adrs;
+        coord = (ccCoord*)result4.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
         sceVu0ApplyMatrix(ofs, coord->lwMatrix, ofs);
@@ -4702,18 +4702,18 @@ void DUNGEON::SetAllGim(int idx)
     rot[0] = 0.0f;
     rot[2] = rotate[level][idx];
     rot[3] = 1.0f;
-    result4.num = 0;
+    result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps3*", &result4);
     p[0] = pos[level][idx][0];
     p[1] = pos[level][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result4.num; i++) {
+    for (i = 0; i < result4.entries.size(); i++) {
         ofs[0] = 0.0f;
         ofs[1] = -150.0f;
         ofs[2] = 0.0f;
         ofs[3] = 0.0f;
 
-        coord = (ccCoord*)result4.tbl[i].adrs;
+        coord = (ccCoord*)result4.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
         sceVu0ApplyMatrix(ofs, coord->lwMatrix, ofs);
@@ -5450,7 +5450,7 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
     sceVu0FVECTOR rot;
     idx = game->GetBlock();
 
-    result.num = 0;
+    result.entries.clear();
 
     switch (type) {
     case 0:
@@ -5488,8 +5488,8 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
     // Never read
     rot[2] = rotate[level][idx];
 
-    for (i = 0; i < result.num; i++) {
-        coord = (ccCoord*)result.tbl[i].adrs;
+    for (i = 0; i < result.entries.size(); i++) {
+        coord = (ccCoord*)result.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(entryPos);
 
@@ -6557,8 +6557,8 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
     }
 
     room[lvl][idx]->GetSubstAdrs(serachName[type], &result);
-    for (i = 0; i < result.num; i++) {
-        coord = (ccCoord*)result.tbl[i].adrs;
+    for (i = 0; i < result.entries.size(); i++) {
+        coord = (ccCoord*)result.entries[i].adrs;
         if (!anmobj2[k]) {
             anmobj2[k] = new ccAnm;
             anmobj2[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(anmName[type], 0), 0);
@@ -6615,15 +6615,15 @@ void DUNGEON::SetWater(int lvl, int idx)
         water[i] = 0;
     }
 
-    result.num = 0;
+    result.entries.clear();
     room[lvl][idx]->GetSubstAdrs("OBJ_0paf0_", &result);
 
     p[0] = pos[lvl][idx][0];
     p[1] = pos[lvl][idx][1];
     p[2] = 0.0f;
 
-    if (result.num) {
-        coord = (ccCoord*)result.tbl[0].adrs;
+    if (!result.entries.empty()) {
+        coord = (ccCoord*)result.entries[0].adrs;
 
         sceVu0CopyMatrix(mat, coord->matrix);
         sceVu0TransMatrix(mat, mat, p);
@@ -6655,11 +6655,11 @@ void DUNGEON::SetWater(int lvl, int idx)
         water[2]->AnimateForward();
     }
 
-    result.num = 0;
+    result.entries.clear();
     room[lvl][idx]->GetSubstAdrs("OBJ_o_magma*", &result);
 
-    for (i = 0; i < result.num; i++) {
-        coord = (ccCoord*)result.tbl[i].adrs;
+    for (i = 0; i < result.entries.size(); i++) {
+        coord = (ccCoord*)result.entries[i].adrs;
         sceVu0CopyMatrix(mat, coord->lwMatrix);
 
         sceVu0CopyVector(firePos, mat[3]);
@@ -6731,15 +6731,15 @@ void DUNGEON::SetLight(int lvl, int idx)
         roomlight[i] = 0;
     }
 
-    result.num = 0;
+    result.entries.clear();
 
     room[lvl][idx]->GetSubstAdrs("OBJ_o_light_m0*", &result);
 
-    for (i = 0; i < result.num; i++) {
+    for (i = 0; i < result.entries.size(); i++) {
         if (cnt >= 32) {
             return;
         }
-        coord = (ccCoord*)result.tbl[i].adrs;
+        coord = (ccCoord*)result.entries[i].adrs;
 
         switch (type) {
         case 0:
@@ -6748,7 +6748,7 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight[cnt] = new ROOMLIGHT;
             color = 0xE6FAFA;
 
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -2.35f, 310.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lel0_", 0.0f, -2.35f, 310.0f);
             cnt++;
             break;
         case 1:
@@ -6757,7 +6757,7 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight[cnt] = new ROOMLIGHT;
             color = 0xE6FAFA;
 
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -0.35f, 310.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lel0_", 0.0f, -0.35f, 310.0f);
             cnt++;
             break;
         case 2:
@@ -6766,8 +6766,8 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
 
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 175.0f, 215.0f);
-            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 0.0f, 175.0f, 215.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 0.0f, 175.0f, 215.0f);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", 0.0f, 175.0f, 215.0f);
             cnt++;
             break;
         case 3:
@@ -6776,19 +6776,19 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x6EC3E1;
 
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 64.0f, 416.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", 0.0f, 64.0f, 416.0f);
             cnt++;
             break;
         }
     }
 
-    result.num = 0;
+    result.entries.clear();
     room[lvl][idx]->GetSubstAdrs("OBJ_o_light_s0*", &result);
-    for (i = 0; i < result.num; i++) {
+    for (i = 0; i < result.entries.size(); i++) {
         if (cnt >= 32) {
             return;
         }
-        coord = (ccCoord*)result.tbl[i].adrs;
+        coord = (ccCoord*)result.entries[i].adrs;
 
         switch (type) {
         case 0:
@@ -6796,8 +6796,8 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0let0_", 0.0f, 0.0f, 90.0f);
-            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0let1_", 0.0f, 0.0f, 90.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0let0_", 0.0f, 0.0f, 90.0f);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0let1_", 0.0f, 0.0f, 90.0f);
             cnt++;
             break;
         case 1:
@@ -6805,8 +6805,8 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 45.0f, 0.0f, 205.0f);
-            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 45.0f, 0.0f, 205.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 45.0f, 0.0f, 205.0f);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", 45.0f, 0.0f, 205.0f);
             cnt++;
             if (cnt >= 32) {
                 return;
@@ -6814,8 +6814,8 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -45.0f, 0.0f, 205.0f);
-            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", -45.0f, 0.0f, 205.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", -45.0f, 0.0f, 205.0f);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", -45.0f, 0.0f, 205.0f);
             cnt++;
             break;
         case 2:
@@ -6823,8 +6823,8 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 10.0f, 215.0f);
-            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 0.0f, 10.0f, 215.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 0.0f, 10.0f, 215.0f);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", 0.0f, 10.0f, 215.0f);
             cnt++;
             break;
         case 3:
@@ -6832,7 +6832,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0xE6FAFA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 0.0f, 400.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", 0.0f, 0.0f, 400.0f);
             cnt++;
             if (cnt >= 32) {
                 return;
@@ -6840,7 +6840,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0xE6FAFA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 100.0f, 0.0f, 275.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", 100.0f, 0.0f, 275.0f);
             cnt++;
             if (cnt >= 32) {
                 return;
@@ -6848,19 +6848,19 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0xE6FAFA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", -100.0f, 0.0f, 200.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", -100.0f, 0.0f, 200.0f);
             cnt++;
             break;
         }
     }
 
-    result.num = 0;
+    result.entries.clear();
     room[lvl][idx]->GetSubstAdrs("OBJ_o_altar_l0*", &result);
-    for (i = 0; i < result.num; i++) {
+    for (i = 0; i < result.entries.size(); i++) {
         if (cnt >= 32) {
             return;
         }
-        coord = (ccCoord*)result.tbl[i].adrs;
+        coord = (ccCoord*)result.entries[i].adrs;
 
         switch (type) {
         case 2:
@@ -6868,8 +6868,8 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 200.0f, 310.0f, 215.0f);
-            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 200.0f, 310.0f, 215.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 200.0f, 310.0f, 215.0f);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", 200.0f, 310.0f, 215.0f);
             cnt++;
             if (cnt >= 32) {
                 return;
@@ -6877,8 +6877,8 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -200.0f, 310.0f, 215.0f);
-            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", -200.0f, 310.0f, 215.0f);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", -200.0f, 310.0f, 215.0f);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", -200.0f, 310.0f, 215.0f);
             cnt++;
             break;
         }
@@ -6924,42 +6924,42 @@ void DUNGEON::SetObject(int lvl, int idx)
     if (type == 8 || type == 9) {
         k = 0;
 
-        result.num = 0;
+        result.entries.clear();
         room[level][idx]->GetSubstAdrs("OBJ_0ps0*", &result);
-        for (i = 0; i < result.num; i++) {
-            coord = (ccCoord*)result.tbl[i].adrs;
+        for (i = 0; i < result.entries.size(); i++) {
+            coord = (ccCoord*)result.entries[i].adrs;
             EntryObject(coord, lvl, idx, "CMP_o_statue_l2_", k);
             k++;
         }
 
-        result.num = 0;
+        result.entries.clear();
         room[level][idx]->GetSubstAdrs("OBJ_0ps1*", &result);
-        for (i = 0; i < result.num; i++) {
-            coord = (ccCoord*)result.tbl[i].adrs;
+        for (i = 0; i < result.entries.size(); i++) {
+            coord = (ccCoord*)result.entries[i].adrs;
             EntryObject(coord, lvl, idx, "CMP_o_statue_l3_", k);
             k++;
         }
 
-        result.num = 0;
+        result.entries.clear();
         room[level][idx]->GetSubstAdrs("OBJ_0ps2*", &result);
-        for (i = 0; i < result.num; i++) {
-            coord = (ccCoord*)result.tbl[i].adrs;
+        for (i = 0; i < result.entries.size(); i++) {
+            coord = (ccCoord*)result.entries[i].adrs;
             EntryObject(coord, lvl, idx, "CMP_o_flower_l2_", k);
             k++;
         }
 
-        result.num = 0;
+        result.entries.clear();
         room[level][idx]->GetSubstAdrs("OBJ_0ps3*", &result);
-        for (i = 0; i < result.num; i++) {
-            coord = (ccCoord*)result.tbl[i].adrs;
+        for (i = 0; i < result.entries.size(); i++) {
+            coord = (ccCoord*)result.entries[i].adrs;
             EntryObject(coord, lvl, idx, "CMP_o_flower_l3_", k);
             k++;
         }
 
-        result.num = 0;
+        result.entries.clear();
         room[level][idx]->GetSubstAdrs("OBJ_0ps4*", &result);
-        for (i = 0; i < result.num; i++) {
-            coord = (ccCoord*)result.tbl[i].adrs;
+        for (i = 0; i < result.entries.size(); i++) {
+            coord = (ccCoord*)result.entries[i].adrs;
             switch (fieldrand(4)) {
             case 0:
                 EntryObject(coord, lvl, idx, "CMP_o_statue_l0_", k);
@@ -6992,8 +6992,8 @@ void DUNGEON::SetObject(int lvl, int idx)
     p[0] = pos[lvl][idx][0];
     p[1] = pos[lvl][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result.num; i++) {
-        coord = (ccCoord*)result.tbl[i].adrs;
+    for (i = 0; i < result.entries.size(); i++) {
+        coord = (ccCoord*)result.entries[i].adrs;
         if (!anmobj[k]) {
             anmobj[k] = new ccAnm;
             anmobj[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5aw0_a", 0), 0);
@@ -7026,13 +7026,13 @@ void DUNGEON::SetObject(int lvl, int idx)
             return;
         }
     }
-    result.num = 0;
+    result.entries.clear();
     room[lvl][idx]->GetSubstAdrs("OBJ_0paw1*", &result);
     p[0] = pos[lvl][idx][0];
     p[1] = pos[lvl][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result.num; i++) {
-        coord = (ccCoord*)result.tbl[i].adrs;
+    for (i = 0; i < result.entries.size(); i++) {
+        coord = (ccCoord*)result.entries[i].adrs;
         if (!anmobj[k]) {
             anmobj[k] = new ccAnm;
             anmobj[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5aw1_a", 0), 0);
@@ -7097,7 +7097,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
 
     room[lvl][idx]->GetSubstAdrs(doorname[0], &result);
 
-    lockNum = result.num;
+    lockNum = result.entries.size();
 
     for (i = 0; i < 4; i++) {
         delete door[i];
@@ -7110,8 +7110,8 @@ void DUNGEON::SetDoor(int lvl, int idx)
         }
     }
 
-    for (i = 0; i < result.num; i++) {
-        coord = (ccCoord*)result.tbl[i].adrs;
+    for (i = 0; i < result.entries.size(); i++) {
+        coord = (ccCoord*)result.entries[i].adrs;
 
         door[i] = new ccAnm;
 
@@ -7211,13 +7211,13 @@ void DUNGEON::SetDoor(int lvl, int idx)
 
             sceVu0CopyVector(nxtRoomPos, pos[info.lvl][info.roomNum]);
 
-            result.num = 0;
+            result.entries.clear();
             room[lvl][idx]->GetSubstAdrs("OBJ_w_0g10_*", &result);
-            if (!result.num) {
+            if (result.entries.empty()) {
                 room[lvl][idx]->GetSubstAdrs(doorname[0], &result);
             }
-            for (i = 0; i < result.num; i++) {
-                coord = (ccCoord*)result.tbl[i].adrs;
+            for (i = 0; i < result.entries.size(); i++) {
+                coord = (ccCoord*)result.entries[i].adrs;
                 p[0] = pos[lvl][idx][0];
                 p[1] = pos[lvl][idx][1];
                 p[2] = 0.0f;
@@ -7236,16 +7236,16 @@ void DUNGEON::SetDoor(int lvl, int idx)
             gDist[2] = 100000.0f;
             gDist[3] = 100000.0f;
 
-            if (result.num > 0) {
+            if (result.entries.size() > 0) {
                 gDist[0] = ccGetDist(nxtRoomPos, doorPos[0]);
             }
-            if (result.num >= 2) {
+            if (result.entries.size() >= 2) {
                 gDist[1] = ccGetDist(nxtRoomPos, doorPos[1]);
             }
-            if (result.num >= 3) {
+            if (result.entries.size() >= 3) {
                 gDist[2] = ccGetDist(nxtRoomPos, doorPos[2]);
             }
-            if (result.num >= 4) {
+            if (result.entries.size() >= 4) {
                 gDist[3] = ccGetDist(nxtRoomPos, doorPos[3]);
             }
             minA = 0;
@@ -7262,7 +7262,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
                 minB = 3;
             }
 
-            coord = (ccCoord*)result.tbl[(gDist[minA] < gDist[minB]) ? minA : minB].adrs;
+            coord = (ccCoord*)result.entries[(gDist[minA] < gDist[minB]) ? minA : minB].adrs;
 
             p[0] = pos[lvl][idx][0];
             p[1] = pos[lvl][idx][1];
@@ -7307,7 +7307,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
 
     room[lvl][idx]->GetSubstAdrs(doorname[0], &result);
 
-    lockNum = result.num;
+    lockNum = result.entries.size();
 
     for (i = 0; i < 4; i++) {
         delete door[i];
@@ -7320,8 +7320,8 @@ void DUNGEON::OpenDoor(int lvl, int idx)
         }
     }
 
-    for (i = 0; i < result.num; i++) {
-        coord = (ccCoord*)result.tbl[i].adrs;
+    for (i = 0; i < result.entries.size(); i++) {
+        coord = (ccCoord*)result.entries[i].adrs;
 
         door[i] = new ccAnm;
 
@@ -7419,15 +7419,15 @@ void DUNGEON::CloseDoor(int lvl, int idx)
 
     room[lvl][idx]->GetSubstAdrs(doorname[0], &result);
 
-    lockNum = result.num;
+    lockNum = result.entries.size();
 
     for (i = 0; i < 4; i++) {
         delete door[i];
         door[i] = 0;
     }
 
-    for (i = 0; i < result.num; i++) {
-        coord = (ccCoord*)result.tbl[i].adrs;
+    for (i = 0; i < result.entries.size(); i++) {
+        coord = (ccCoord*)result.entries[i].adrs;
 
         door[i] = new ccAnm;
 
@@ -7562,16 +7562,16 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
         break;
     }
 
-    result.num = 0;
+    result.entries.clear();
     room[floor][block]->GetSubstAdrs("OBJ_w_0g10_*", &result);
-    if (!result.num) {
+    if (result.entries.empty()) {
         room[floor][block]->GetSubstAdrs("OBJ_0pae0_*", &result);
     }
-    if (!result.num) {
+    if (result.entries.empty()) {
         return;
     }
 
-    coord = (ccCoord*)result.tbl[0].adrs;
+    coord = (ccCoord*)result.entries[0].adrs;
 
     rot[0] = 0.0f;
     rot[1] = 0.0f;
@@ -7606,17 +7606,17 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
 
     sceVu0CopyVector(nxt, now);
 
-    result.num = 0;
+    result.entries.clear();
     room[floor][block]->GetSubstAdrs("OBJ_w_0g10_*", &result);
-    if (!result.num) {
+    if (result.entries.empty()) {
         room[floor][block]->GetSubstAdrs("OBJ_0pae0_*", &result);
     }
-    if (!result.num) {
+    if (result.entries.empty()) {
         return 0;
     }
 
-    for (i = 0; i < result.num; i++) {
-        coord = (ccCoord*)result.tbl[i].adrs;
+    for (i = 0; i < result.entries.size(); i++) {
+        coord = (ccCoord*)result.entries[i].adrs;
         coord->GetWorldPos(p);
 
         if (!(dist <= ccGetDist(now, p))) {

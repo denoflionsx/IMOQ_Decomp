@@ -2,6 +2,7 @@
 #define SYSHELPER_H
 
 #include "libvu0.h"
+#include "system/search_result.h"
 
 #include "types.h"
 
@@ -73,51 +74,6 @@ public:
     /* 0x00 */ ccChunkName name CHUNKNAME_ALIGN;
     /* 0x1E */ unsigned char flag; // Name has a ? or * wildcard
 }; /* sizeof = 0x20 */
-
-class ccChunkSearchTbl {
-public:
-    /* 0x00 */ ccChunkBasis* adrs;
-    /* 0x04 */ signed short ccstag;
-}; /* size 0x8 */
-
-class ccChunkSearchResult {
-public:
-    /* 0x00 */ ccChunkSearchTbl* tbl;
-    /* 0x04 */ unsigned short num;
-    /* 0x06 */ unsigned short tblSize;
-
-    void Reset(unsigned short tSize);
-    void SetTbl(ccChunkBasis* data);
-}; /* size 0x8 */
-
-class ccSubstSearchTbl {
-public:
-    /* 0x00 */ void* adrs;
-    /* 0x04 */ signed short ccstag;
-}; /* size 0x8 */
-
-class ccSubstSearchResult {
-public:
-    /* 0x00 */ ccSubstSearchTbl* tbl;
-    /* 0x04 */ unsigned short num;
-    /* 0x06 */ unsigned short tblSize;
-
-    ccSubstSearchResult()
-    {
-        tbl = 0;
-        Reset(0x40);
-    }
-
-    ~ccSubstSearchResult()
-    {
-        if (tbl) {
-            delete[] tbl;
-        }
-    }
-
-    void Reset(unsigned short tSize);
-    void SetTbl(void* data, unsigned short ccstag);
-}; /* size 0x8 */
 
 int ccCmpChunkName(const char* name1, const char* name2);
 int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index, int flag);

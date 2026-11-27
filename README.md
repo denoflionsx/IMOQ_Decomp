@@ -18,15 +18,13 @@ Built from the Quarantine engine baseline with all four volumes' dialogue, dual-
 ```sh
 python tools/setup.py
 python configure.py
-ninja repack
-ninja
 ninja iso
 python tools/verify_superrom.py
 ```
 
 - `ninja repack` runs [tools/repack_assets.py](tools/repack_assets.py): muxes Vol. 1 (`STR1.BIN` + `STR1E.BIN` → `STR1E.BIN`) and Vol. 2 (`STR2.BIN` + `STR2E.BIN` → `STR2E.BIN`) into native dual-audio CCS containers (eliminating duplicated cutscene geometry) and recompresses `DATA.BIN` plus all 6 `STREAM/*.BIN` banks into Standard LZ4 Frame (`32 KiB` LZ4-HC blocks) for fast zero-copy PS2 decompression.
 - `ninja` builds the bootable PS2 ELF (`build/SLUS_205.64`) and all four `MWo3` overlays (`build/DATA/{GCMN,DEMO,DESKTOP,TOPPAGE}.PRG`).
-- `ninja iso` streams all four retail discs plus the newly built binaries and repacked assets into `build/IMOQ.iso` (~6.3 GiB DVD-9, 112 files).
+- `ninja iso` streams all four retail discs plus the newly built binaries and repacked assets into `build/IMOQ.iso` (~6.3 GiB DVD-9 with the default content).
 - `python tools/verify_superrom.py` validates the ELF, VU1 microcode, `MWo3` overlays, ISO9660 structure, LZ4-HC `DATA.BIN`, all 6 dual-audio `STREAM/*.BIN` banks (JP + EN), all 16 `VOICE`/`VOICE_E` banks, dialogue/subtitle tables, and codebase cleanliness.
 
 See [docs/build.md](docs/build.md) for toolchain, overlay, and Super-ROM architecture details.

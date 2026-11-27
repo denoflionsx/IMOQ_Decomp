@@ -1,5 +1,5 @@
 #include "source/namemsg.h"
-#include "msl_vector.h"
+#include "imoq/vector.h"
 #include "string.h"
 #include "source/desktop_media.h"
 #include "source/MediaTbl.h"
@@ -666,7 +666,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
     char colorfrom[20] = "";
     int csr = 0;
     StrData* strList;
-    std::vector<StrData*>::iterator theIterator;
+    imoq::Vector<StrData*>::iterator theIterator;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 
@@ -735,7 +735,7 @@ void Audio_control::WriteList()
     char colortitle[34] = "";
     char colorfrom[20] = "";
     int csr = 0;
-    std::vector<WaveData*>::iterator theIterator;
+    imoq::Vector<WaveData*>::iterator theIterator;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 

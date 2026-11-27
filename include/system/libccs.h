@@ -1,6 +1,7 @@
 #ifndef LIBCCS_H
 #define LIBCCS_H
 
+#include "system/animation_bindings.h"
 #include "system/libcc3d.h"
 #include "system/shadow.h"
 #include "system/syshelper.h"
@@ -41,21 +42,6 @@ public:
     /* 0x08 */ unsigned short ccstag;
     /* 0x0A */ unsigned char flag;
 }; /* size 0xc */
-
-class ccAnmModifyMat {
-public:
-    /* 0x00 */ ccMaterial** substTbl;
-    /* 0x04 */ signed short substNum;
-    /* 0x08 */ char (*name)[30];
-}; /* size 0xC */
-
-class ccAnmModifyMatAll {
-public:
-    /* 0x00 */ ccMaterial** substTbl;
-    /* 0x04 */ short modifyMatNum;
-    /* 0x06 */ short matNum;
-    /* 0x08 */ ccAnmModifyMat modifyMatTbl[0];
-}; /* size 0x8 */
 
 class ccBboxChunk : public ccChunkBasis {
 public:

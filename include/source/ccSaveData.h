@@ -5,13 +5,7 @@
 #include "libvu0.h"
 #include "source/common.h"
 
-class ccItemList {
-public:
-    /* 0x00 */ signed short id;
-    /* 0x02 */ char category;
-    /* 0x03 */ char num;
-}; /* size 0x4 */
-static_assert(sizeof(ccItemList) == 0x4);
+#include "source/inventory.h"
 
 class ccTradeList {
 public:

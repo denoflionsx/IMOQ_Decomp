@@ -2,7 +2,7 @@
 #define EFFECT2_H
 
 #include "source/vector.h"
-#include "msl_vector.h"
+#include "imoq/vector.h"
 #include "libvu0.h"
 #include "string.h"
 #include "system/libcc3d.h"
@@ -277,7 +277,7 @@ static_assert(sizeof(ccEffectElement) == 0x190);
 // Owns the live effect elements; runs them each frame (dynamically grown, no fixed cap).
 class ccEffectElementManager {
 public:
-    std::vector<ccEffectElement*> m_effTbl;
+    imoq::Vector<ccEffectElement*> m_effTbl;
 
     static ccEffectElementManager* m_instance;
 

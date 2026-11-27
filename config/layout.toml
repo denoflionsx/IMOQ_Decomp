@@ -1,6 +1,7 @@
 [game]
 main = "SLUS_205.64"
 origin = 0x100000
+standalone_ccs = []
 
 [symbols]
 # EE process startup defaults (-1 lets the kernel select stack/heap bounds).

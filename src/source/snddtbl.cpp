@@ -1,3 +1,4 @@
+#include <iterator>
 // The common sound-effect bank stores its file offset, header size and sample size in bytes.
 unsigned int commseTbl[] = { 0, 25328, 1255712 };
 
@@ -310,7 +311,7 @@ char eventPlayType[128] = {
     0,  0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0,
 };
 
-SQ_LOAD sqDataStream[28] = {
+static SQ_LOAD sqDataStream[] = {
     { 0x2317000, 2160, 10752, 0, 0, 663936 },
     NO_SEQUENCE_BANK,
     { 0x2487000, 912, 1744, 0, 0, 341488 },
@@ -347,3 +348,8 @@ VOICE_DATA bgmWavTbl[] = {
     { 0x5F34800, 856064 },  { 0x6005800, 1118208 },  { 0x6116800, 7022592 },
     { 0x67C9000, 1207296 }, { 0x68F0000, 17889280 }, { 0x0, 0 },
 };
+
+SQ_LOAD* ccGetStreamSequence(int code)
+{
+    return code >= 0 && code < std::size(sqDataStream) ? &sqDataStream[code] : nullptr;
+}

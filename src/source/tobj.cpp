@@ -154,15 +154,15 @@ void TOBJ::Draw()
             dogRot[1] = 0.0f;
             dogRot[2] = rot[2];
 
-            result.num = 0;
+            result.entries.clear();
             anm->GetSubstAdrs("OBJ_dummy_rei0", &result);
-            coord = (ccCoord*)result.tbl[0].adrs;
+            coord = (ccCoord*)result.entries[0].adrs;
             coord->GetWorldPos(dogPos);
             dog[0]->SetMatrix_PosRotZYX(dogPos, dogRot);
 
-            result.num = 0;
+            result.entries.clear();
             anm->GetSubstAdrs("OBJ_dummy_rei1", &result);
-            coord = (ccCoord*)result.tbl[0].adrs;
+            coord = (ccCoord*)result.entries[0].adrs;
             coord->GetWorldPos(dogPos);
             dog[1]->SetMatrix_PosRotZYX(dogPos, dogRot);
         }

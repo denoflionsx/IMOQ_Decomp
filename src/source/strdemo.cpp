@@ -2686,18 +2686,12 @@ static void Func_str0580(ccTscb* tscb)
         int i;
         ccChunkSearchResult res;
 
-        res.tbl = 0;
-        res.Reset(64);
-
         ccse->GetChunkAdrs("OBJ_se1_6ro*", &res);
-        if (res.num != 4) {
+        if (res.entries.size() != 4) {
             ccHalt();
         }
         for (i = 0; i < 4; i++) {
-            rockChunk[i] = (ccObjChunk*)res.tbl[i].adrs;
-        }
-        if (res.tbl != 0) {
-            delete[] res.tbl;
+            rockChunk[i] = (ccObjChunk*)res.entries[i].adrs;
         }
     }
 

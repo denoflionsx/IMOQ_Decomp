@@ -13,6 +13,7 @@ extern const char anmXdhfram1[];
 #include "source/effect.h"
 #include "source/evmng.h"
 #include "source/itemlist.h"
+#include "source/itemtbl.h"
 #include "source/shoplist.h"
 #include "source/skill.h"
 #include "source/trapitemlist.h"
@@ -799,9 +800,7 @@ ccMenuCtrl::ccMenuCtrl()
     firstTime = 0;
     talkNum = 0;
     mailCnt = 240;
-    for (int i = 0; i < 16; i++) {
-        subTarget[i] = 0;
-    }
+    subTarget.clear();
 
     for (int i = 0; i < 12; i++) {
         protect[i] = 0;
@@ -1714,28 +1713,26 @@ void ccMenuCtrl::Disp()
                 targetCursol->SetCenter(-10.0f, -10.0f);
                 targetCursol->SetRotate(0.0f);
                 targetCursol->Scale(spd);
-                for (int i = 0; i < 16; i++) {
-                    if (subTarget[i]) {
-                        sceVu0CopyVector(pos, FZeroVector);
-                        pos[2] = 0.45f * BaseOfChar(subTarget[i])->height;
-                        if (ccCalcTagPosChar(subTarget[i], hv, pos, 0)) {
-                            if (hv[0] < 0) {
-                                hv[0] = 0;
-                            }
-                            else if (hv[0] > 512) {
-                                hv[0] = 512;
-                            }
-
-                            if (hv[1] < 16) {
-                                hv[1] = 16;
-                            }
-                            else if (hv[1] > 448) {
-                                hv[1] = 448;
-                            }
-
-                            SetSpritePosI(targetCursol, hv[0], hv[1]);
-                            targetCursol->MakePacket(0, 1);
+                for (auto* target : subTarget) {
+                    sceVu0CopyVector(pos, FZeroVector);
+                    pos[2] = 0.45f * BaseOfChar(target)->height;
+                    if (ccCalcTagPosChar(target, hv, pos, 0)) {
+                        if (hv[0] < 0) {
+                            hv[0] = 0;
                         }
+                        else if (hv[0] > 512) {
+                            hv[0] = 512;
+                        }
+
+                        if (hv[1] < 16) {
+                            hv[1] = 16;
+                        }
+                        else if (hv[1] > 448) {
+                            hv[1] = 448;
+                        }
+
+                        SetSpritePosI(targetCursol, hv[0], hv[1]);
+                        targetCursol->MakePacket(0, 1);
                     }
                 }
             }
@@ -1759,9 +1756,7 @@ void ccMenuCtrl::Disp()
         cursolTarget = 0;
     }
 
-    for (int i = 0; i < 16; i++) {
-        subTarget[i] = 0;
-    }
+    subTarget.clear();
 
     if (targetAlpha) {
         SetSpriteColor0(menuWindow, ccSpriteColorTable[7]);
@@ -2091,7 +2086,6 @@ void ccMenuCtrl::Disp()
 
     if (!compulsionGameOver) {
         int ela;
-        ccChar* cslist[12];
         sceVu0IVECTOR hvE;
         sceVu0FVECTOR posE;
         int tpc;
@@ -2106,148 +2100,135 @@ void ccMenuCtrl::Disp()
         }
 
         font->SetAlpha(ela * 80 / 15 + 80);
-        for (i = 0; i < 12; i++) {
-            cslist[i] = 0;
-        }
-
         if (!targetForbid) {
-            cmnd = cmndSortRoot;
-            i = 0;
-            while (cmnd) {
-                if ((cmnd->base->type & 0xE0) && cmnd->condition.dead == 0) {
-                    cslist[i] = cmnd;
-                    i++;
-                    if (i >= 12) {
-                        break;
-                    }
+            hudTargets.clear();
+            for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->cmndSort) {
+                if ((cmnd->base->type & 0xE0) && !cmnd->condition.dead) {
+                    hudTargets.push_back(cmnd);
                 }
-
-                cmnd = cmnd->cmndSort;
             }
 
-            for (i = 11; i >= 0; i--) {
-                cmnd = cslist[i];
-                if (cmnd) {
-                    sceVu0CopyVector(posE, FZeroVector);
-                    posE[2] = 160.0f;
-                    tpc = ccCalcTagPosChar(cmnd, hvE, posE, 1);
-                    if (tpc == 1) {
-                        float d;
-                        int a;
-                        int pcnt = 0;
+            for (int n = hudTargets.size(); n > 0; --n) {
+                cmnd = hudTargets[n - 1];
+                sceVu0CopyVector(posE, FZeroVector);
+                posE[2] = 160.0f;
+                tpc = ccCalcTagPosChar(cmnd, hvE, posE, 1);
+                if (tpc == 1) {
+                    float d;
+                    int a;
+                    int pcnt = 0;
 
-                        sceVu0CopyVector(pos, cmnd->pos);
+                    sceVu0CopyVector(pos, cmnd->pos);
+                    posE[2] = 0.9f * cmnd->base->height;
+                    ccCalcTagPos(pos, hvE, posE);
+                    if (hvE[0] < 26) {
+                        hvE[0] = 26;
+                    }
+                    else if (hvE[0] > 486) {
+                        hvE[0] = 486;
+                    }
+
+                    if (hvE[1] < 90) {
+                        hvE[1] = 90;
+                    }
+                    else if (hvE[1] > 436) {
+                        hvE[1] = 436;
+                    }
+
+                    a = 128;
+                    if (cmnd->cmndDist >= 400.0f) {
+                        d = cmnd->cmndDist;
+                        if (d >= 2200.0f) {
+                            a = 16;
+                        }
+                        else {
+                            a = (int)(112.0f * ((2200.0f - d) / 1800.0f));
+                            a += 16;
+                        }
+                    }
+
+                    n0 = cmnd->GetHP() * 50 / cmnd->GetMaxHP();
+                    eneLife->SetTexPos(0x54, 0x80, 1);
+                    eneLife->SetTexelSize(8, 8);
+                    eneLife->SetDrawSize(n0, 6.0f);
+                    eneLife->SetDrawPos(hvE[0] - 20, hvE[1]);
+                    eneLife->SetColor((ulong)0x80408020);
+                    eneLife->SetAlpha(a * 4 / 5);
+                    eneLife->MakePacket(0, 1);
+                    if (n0 != 50) {
+                        eneLife->SetDrawSize(50 - n0, 6.0f);
+                        SetSpriteColor0(eneLife, ccSpriteColorTable[18]);
+                        eneLife->SetAlpha(a * 4 / 5);
+                        eneLife->MakePacket(0, 1);
+                    }
+
+                    if (cmnd->base->type & 0x60) {
+                        ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
+
+                        pcnt = ep->PPcount;
+                    }
+                    else if (cmnd->base->type & 0x80) {
+                        ccBossParam* ep = (ccBossParam*)cmnd->personality;
+
+                        pcnt = ep->PPcount;
+                    }
+
+                    if (pcnt && pcnt < 240) {
+                        sceVu0CopyVector(posE, FZeroVector);
                         posE[2] = 0.9f * cmnd->base->height;
+                        sceVu0CopyVector(pos, cmnd->pos);
                         ccCalcTagPos(pos, hvE, posE);
-                        if (hvE[0] < 26) {
-                            hvE[0] = 26;
-                        }
-                        else if (hvE[0] > 486) {
-                            hvE[0] = 486;
-                        }
-
-                        if (hvE[1] < 90) {
-                            hvE[1] = 90;
+                        if (hvE[1] < 94) {
+                            hvE[1] = 94;
                         }
                         else if (hvE[1] > 436) {
                             hvE[1] = 436;
                         }
 
-                        a = 128;
-                        if (cmnd->cmndDist >= 400.0f) {
-                            d = cmnd->cmndDist;
-                            if (d >= 2200.0f) {
-                                a = 16;
-                            }
-                            else {
-                                a = (int)(112.0f * ((2200.0f - d) / 1800.0f));
-                                a += 16;
-                            }
-                        }
-
-                        n0 = cmnd->GetHP() * 50 / cmnd->GetMaxHP();
-                        eneLife->SetTexPos(0x54, 0x80, 1);
-                        eneLife->SetTexelSize(8, 8);
-                        eneLife->SetDrawSize(n0, 6.0f);
-                        eneLife->SetDrawPos(hvE[0] - 20, hvE[1]);
-                        eneLife->SetColor((ulong)0x80408020);
-                        eneLife->SetAlpha(a * 4 / 5);
-                        eneLife->MakePacket(0, 1);
-                        if (n0 != 50) {
-                            eneLife->SetDrawSize(50 - n0, 6.0f);
-                            SetSpriteColor0(eneLife, ccSpriteColorTable[18]);
-                            eneLife->SetAlpha(a * 4 / 5);
-                            eneLife->MakePacket(0, 1);
-                        }
-
-                        if (cmnd->base->type & 0x60) {
-                            ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
-
-                            pcnt = ep->PPcount;
-                        }
-                        else if (cmnd->base->type & 0x80) {
-                            ccBossParam* ep = (ccBossParam*)cmnd->personality;
-
-                            pcnt = ep->PPcount;
-                        }
-
-                        if (pcnt && pcnt < 240) {
-                            sceVu0CopyVector(posE, FZeroVector);
-                            posE[2] = 0.9f * cmnd->base->height;
-                            sceVu0CopyVector(pos, cmnd->pos);
-                            ccCalcTagPos(pos, hvE, posE);
-                            if (hvE[1] < 94) {
-                                hvE[1] = 94;
-                            }
-                            else if (hvE[1] > 436) {
-                                hvE[1] = 436;
-                            }
-
-                            menuProtect->SetTexPos(0, 0xC0, 1);
-                            menuProtect->SetDrawSize(96.0f, 32.0f);
-                            menuProtect->SetTexelSize(128, 40);
-                            SetSpriteColors(menuProtect, ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7]);
-                            SetAlpha4Out(a, menuProtect);
-                            SetSpritePosI(SpriteOf(menuProtect), hvE[0] - 48, hvE[1] + 8);
-                            menuProtect->MakePacket(0, 1);
-                        }
+                        menuProtect->SetTexPos(0, 0xC0, 1);
+                        menuProtect->SetDrawSize(96.0f, 32.0f);
+                        menuProtect->SetTexelSize(128, 40);
+                        SetSpriteColors(menuProtect, ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7]);
+                        SetAlpha4Out(a, menuProtect);
+                        SetSpritePosI(SpriteOf(menuProtect), hvE[0] - 48, hvE[1] + 8);
+                        menuProtect->MakePacket(0, 1);
                     }
-                    else {
-                        if (tpc == 0) {
-                            sceVu0FVECTOR posP;
-                            float rot;
+                }
+                else {
+                    if (tpc == 0) {
+                        sceVu0FVECTOR posP;
+                        float rot;
 
-                            sceVu0CopyVector(posP, plw.pw->posP);
-                            sceVu0CopyVector(posE, cmnd->posP);
-                            rot = ccGetDirc(posP, posE) - activeCamPtr->rot[2];
-                            hvE[0] = (int)(256.0f + -384.0f * sinf(rot));
-                            hvE[1] = (int)(256.0f + -384.0f * cosf(rot));
-                        }
-
-                        if (hvE[0] < 36) {
-                            hvE[0] = 36;
-                        }
-                        else if (hvE[0] > 476) {
-                            hvE[0] = 476;
-                        }
-
-                        if (hvE[1] < 4) {
-                            hvE[1] = 4;
-                        }
-                        else if (hvE[1] > 336) {
-                            hvE[1] = 336;
-                        }
-
-                        font->SetDrawPos(hvE[0] - 25, hvE[1]);
-                        font->MakePacketStr((char*)"ENEMY", 0);
-                        eneLife->SetTexPos(0x9A, 0x80, 1);
-                        eneLife->SetTexelSize(24, 24);
-                        SetScale(eneLife, 68.0f, 24.0f);
-                        eneLife->SetDrawPos(hvE[0] - 33, hvE[1] - 6);
-                        SetSpriteColor0(eneLife, ccSpriteColorTable[2]);
-                        eneLife->SetAlpha(80);
-                        eneLife->MakePacket(0, 1);
+                        sceVu0CopyVector(posP, plw.pw->posP);
+                        sceVu0CopyVector(posE, cmnd->posP);
+                        rot = ccGetDirc(posP, posE) - activeCamPtr->rot[2];
+                        hvE[0] = (int)(256.0f + -384.0f * sinf(rot));
+                        hvE[1] = (int)(256.0f + -384.0f * cosf(rot));
                     }
+
+                    if (hvE[0] < 36) {
+                        hvE[0] = 36;
+                    }
+                    else if (hvE[0] > 476) {
+                        hvE[0] = 476;
+                    }
+
+                    if (hvE[1] < 4) {
+                        hvE[1] = 4;
+                    }
+                    else if (hvE[1] > 336) {
+                        hvE[1] = 336;
+                    }
+
+                    font->SetDrawPos(hvE[0] - 25, hvE[1]);
+                    font->MakePacketStr((char*)"ENEMY", 0);
+                    eneLife->SetTexPos(0x9A, 0x80, 1);
+                    eneLife->SetTexelSize(24, 24);
+                    SetScale(eneLife, 68.0f, 24.0f);
+                    eneLife->SetDrawPos(hvE[0] - 33, hvE[1] - 6);
+                    SetSpriteColor0(eneLife, ccSpriteColorTable[2]);
+                    eneLife->SetAlpha(80);
+                    eneLife->MakePacket(0, 1);
                 }
             }
         }
@@ -4111,83 +4092,28 @@ void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
     }
 }
 
-// Key items are category 15, numbered by slot
-void ccMenuCtrl::SetImportantItemList(int ca, ccItemList* itlist, int flag)
+void ccMenuCtrl::SetImportantItemList(int page, bool updateSelection)
 {
-    char* il;
-    int in;
-    int i;
-    ccMenuList* ml;
-    int sel;
-
-    il = saveData->GetImpItemList();
-    in = 0;
-
-    for (i = 0; i < 291; i++) {
-        itlist[i].category = -1;
-        itlist[i].id = -1;
-        itlist[i].num = 0;
-        if (il[i] > 0) {
-            switch (ca) {
-            case 0:
-
-                if ((i >= 42 && i <= 73) || i >= 281) {
-                    itlist[in].category = 15;
-                    itlist[in].id = i;
-                    itlist[in].num = il[i];
-                    in++;
-                }
-                break;
-
-            case 1:
-                if (i >= 26 && i < 42) {
-                    itlist[in].category = 15;
-                    itlist[in].id = i;
-                    itlist[in].num = il[i];
-                    in++;
-                }
-                break;
-
-            case 2:
-                if (i >= 0 && i < 26) {
-                    itlist[in].category = 15;
-                    itlist[in].id = i;
-                    itlist[in].num = il[i];
-                    in++;
-                }
-                break;
-            case 3:
-
-                if (i >= 273 && i < 281) {
-                    itlist[in].category = 15;
-                    itlist[in].id = i;
-                    itlist[in].num = il[i];
-                    in++;
-                }
-                break;
-            }
+    importantItems.clear();
+    const int count = std::min(ccGetItemCount(15), static_cast<int>(std::size(saveData->impItemList)));
+    for (int id = 0; id < count; ++id) {
+        const char quantity = saveData->impItemList[id];
+        if (quantity <= 0) {
+            continue;
+        }
+        if (ccGetKeyItemPage(id) == page) {
+            importantItems.push_back({ static_cast<short>(id), 15, quantity });
         }
     }
-    if (flag) {
-        ml = &menuList[menu];
-        ml->my = in;
-        if (ml->my <= 0) {
-            ml->my = 1;
-        }
-        sel = ml->select - ml->dy;
-        if (ml->my - ml->y < ml->dy) {
-            ml->dy = ml->my - ml->y;
-            if (ml->dy < 0) {
-                ml->dy = 0;
-            }
-        }
-        ml->select = ml->dy + sel;
-        if (ml->select > ml->my - 1) {
-            ml->select = ml->my - 1;
-        }
-        else if (ml->select < 0) {
-            ml->select = 0;
-        }
+    if (importantItems.empty()) {
+        importantItems.push_back({ -1, -1, 0 });
+    }
+    if (updateSelection) {
+        auto& list = menuList[menu];
+        const int row = list.select - list.dy;
+        list.my = importantItems.size();
+        list.dy = std::clamp<int>(list.dy, 0, std::max(0, list.my - list.y));
+        list.select = std::clamp<int>(list.dy + row, 0, list.my - 1);
     }
 }
 
@@ -5936,6 +5862,21 @@ void ccMenuCtrl::ChatMenu2()
 }
 
 // Picks the order's target; area skills fill subTarget
+void ccMenuCtrl::DrawTargetNames()
+{
+    auto& list = menuList[menu];
+    list.my = menuTargets.size();
+    list.y = std::min<int>(list.my, 8);
+    list.select = std::clamp<int>(list.select, 0, list.my - 1);
+    list.dy = std::clamp<int>(list.dy, 0, list.my - list.y);
+    SelectScr(0, 0, 0);
+    char names[177] {};
+    for (int row = 0; row < list.y; ++row) {
+        ccKanjiStrcat(names, NameOf(menuTargets[list.dy + row]), 16);
+    }
+    menuKanji->Extract(names);
+}
+
 void ccMenuCtrl::ChatMenu3()
 {
     ccMenuList* ml;
@@ -5944,7 +5885,6 @@ void ccMenuCtrl::ChatMenu3()
     int y;
     ccChar* cmnd;
     ccChar* cmndc;
-    ccChar* clist[16];
     sceVu0FVECTOR pos;
     ccCondition* con;
     ccSkillParam* spm;
@@ -5969,11 +5909,7 @@ void ccMenuCtrl::ChatMenu3()
         }
     }
 
-    y = 0;
-    for (i = 0; i < 16; i++) {
-        clist[i] = 0;
-    }
-
+    menuTargets.clear();
     if (chatSkill >= 0 && (ccGetSkillParam(chatSkill)->targetType & 3)) {
         for (i = 0; i < 3; i++) {
             ccChar* c = ccPartyManager.memberChar[i];
@@ -5989,8 +5925,7 @@ void ccMenuCtrl::ChatMenu3()
                     continue;
                 }
 
-                clist[y] = c;
-                y++;
+                menuTargets.push_back(c);
             }
         }
     }
@@ -6001,58 +5936,37 @@ void ccMenuCtrl::ChatMenu3()
                 if ((cmndc->base->type & 0xE0) && con->dead == 0) {
                     sceVu0CopyVector(pos, cmndc->pos);
                     if (ccCheckCameraDeg(pos, 0x1400)) {
-                        clist[y] = cmndc;
-                        y++;
-                        if (y >= 16) {
-                            break;
-                        }
+                        menuTargets.push_back(cmndc);
                     }
                 }
             }
         }
     }
 
+    if (proccess <= 1 && menuTargets.empty()) {
+        ml->my = 0;
+        ml->y = 0;
+        ml->disp = 4;
+        OpenInfo1(targetMenuWarn);
+        proccess = 10;
+        return;
+    }
+
     switch (proccess) {
     case 0:
-        ml->disp = 4;
         ml->select = 0;
         ml->dy = 0;
-        ml->my = y;
-        ml->y = 0;
-        if (ml->my <= 0) {
-            OpenInfo1(targetMenuWarn);
-            proccess = 10;
-            break;
-        }
-
-        if (ml->my > 8) {
-            ml->y = 8;
-        }
-        else {
-            ml->y = ml->my;
-        }
-
         ml->disp = 6;
         menuStatus = 1;
         bgStatus = 3;
         proccess++;
+        [[fallthrough]];
     case 1:
-        str[0] = 0;
-        for (i = 0; i < 16; i++) {
-            if (ml->dy <= i) {
-                ccKanjiStrcat(str, clist[i]->base->name, 16);
-            }
-
-            if (i - ml->dy >= ml->y - 1) {
-                break;
-            }
-        }
-
-        menuKanji->Extract(str);
-        SelectScr(0, 0, 0);
-        cmndt = clist[ml->select];
+        DrawTargetNames();
+        cmndt = menuTargets[ml->select];
         ccChangeCmndTarget(cmndt);
         spm = ccGetSkillParam(chatSkill);
+        subTarget.clear();
         if (spm->type & 0x6000) {
             sceVu0CopyVector(pos0, cmndTarget->posP);
             if (cmndTarget->base->type & 6) {
@@ -6073,11 +5987,7 @@ void ccMenuCtrl::ChatMenu3()
                     pos1[3] = 1.0f;
                     dist = sqrtf(sceVu0InnerProduct(pos1, pos1));
                     if (dist <= spm->targetRange + BaseOf(cmndc)->width) {
-                        subTarget[i] = cmndc;
-                        i++;
-                        if (i >= 16) {
-                            break;
-                        }
+                        subTarget.push_back(cmndc);
                     }
                 }
             }
@@ -6092,7 +6002,7 @@ void ccMenuCtrl::ChatMenu3()
         else if (i == saveData->assignPADok) {
             str[0] = 0;
             if (cmnd) {
-                ((ccSpcChar*)cmnd)->RequestChatCmd(chatAction, clist[ml->select], chatSkill);
+                ((ccSpcChar*)cmnd)->RequestChatCmd(chatAction, cmndt, chatSkill);
                 strcat(str, cmnd->base->name);
             }
 
@@ -6100,20 +6010,20 @@ void ccMenuCtrl::ChatMenu3()
             switch (chatAction) {
             case 11:
                 strcat(str, ccKanjiStrSeparate(chatActionStr, 1));
-                strcat(str, clist[ml->select]->base->name);
+                strcat(str, cmndt->base->name);
                 strcat(str, ccKanjiStrSeparate(chatActionStr, 10));
                 OpenChat(plw.pw, str);
                 break;
             case 5:
-                if (clist[ml->select] != plw.pw) {
+                if (cmndt != plw.pw) {
                     strcat(str, ccKanjiStrSeparate(chatActionStr, 4));
                     strcat(str, ccGetSkillParam(chatSkill)->name);
                     strcat(str, ccKanjiStrSeparate(chatActionStr, 3));
-                    if (clist[ml->select] == cmnd) {
+                    if (cmndt == cmnd) {
                         strcat(str, ccKanjiStrSeparate(chatActionStr, 2));
                     }
                     else {
-                        strcat(str, clist[ml->select]->base->name);
+                        strcat(str, cmndt->base->name);
                     }
 
                     strcat(str, ccKanjiStrSeparate(chatActionStr, 10));
@@ -6985,7 +6895,6 @@ void ccMenuCtrl::ItemMenuDisp()
 // Grunty Flute is (15, 49); books are (15, 273..280). Mutation: the flute picks one of the callable grunties
 void ccMenuCtrl::ImportantItemMenu()
 {
-    ccItemList itlist[291];
     int useful;
     int i;
     int x;
@@ -7018,7 +6927,7 @@ void ccMenuCtrl::ImportantItemMenu()
             ml->page = 0;
         }
 
-        SetImportantItemList(ml->page, itlist, 1);
+        SetImportantItemList(ml->page, true);
         proccess++;
         break;
     case 1:
@@ -7028,8 +6937,8 @@ void ccMenuCtrl::ImportantItemMenu()
             kanjiAlpha = -24;
         }
 
-        SetImportantItemList(ml->page, itlist, 1);
-        il = &itlist[ml->select];
+        SetImportantItemList(ml->page, true);
+        il = &importantItems[ml->select];
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             BackMenu();
@@ -7111,8 +7020,8 @@ void ccMenuCtrl::ImportantItemMenu()
             int in;
             int fn;
 
-            SetImportantItemList(ml->page, itlist, 1);
-            il = &itlist[ml->select];
+            SetImportantItemList(ml->page, true);
+            il = &importantItems[ml->select];
             in = (il->category << 16) | (il->id & 0xFFFF);
             UseItemSelf(in);
             if (il->category == 15 && il->id == 49) {
@@ -7306,7 +7215,6 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     int n0;
     int n1;
     int x;
-    ccItemList itlist[291];
     int kn;
     int ski;
     char str[177];
@@ -7350,7 +7258,7 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     }
 
     menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, n1, ml->select + (ml->page << 8), alpha, 3);
-    SetImportantItemList(ml->page, itlist, 0);
+    SetImportantItemList(ml->page, false);
     if (kanjiAlpha > 0) {
         kn = 0;
         ski = 0;
@@ -7358,8 +7266,8 @@ void ccMenuCtrl::ImportantItemMenuDisp()
         settingKanji[1]->SetClm(16, 0, 0, 1);
         font->SetType(1);
         str[0] = 0;
-        for (i = 0; i < 291; i++) {
-            il = &itlist[i];
+        for (i = 0; i < importantItems.size(); i++) {
+            il = &importantItems[i];
             if (il->category >= 0 && ml->dy <= i) {
                 ccKanjiStrcat(str, ccGetItemName(il), 16);
                 rh = 0;
@@ -7686,11 +7594,8 @@ void ccMenuCtrl::TargetMenu()
     ccMenuList* ml;
     ccMenuList* mlPrev;
     int i;
-    char str[177];
     int sid;
-    int cnum;
     ccChar* cmnd;
-    ccChar* cmndList[8];
     int tt;
     float tr;
     ccItemList itlist[40];
@@ -7703,19 +7608,16 @@ void ccMenuCtrl::TargetMenu()
     switch (proccess) {
     case 0:
         ml->select = 0;
-        for (i = 0; i < 16; i++) {
-            subTarget[i] = 0;
-        }
+        subTarget.clear();
 
         proccess++;
     case 1:
-        str[0] = 0;
         tt = 0;
         tr = 0.0f;
         spm = 0;
         ipm = 0;
         sid = -1;
-        cnum = 0;
+        menuTargets.clear();
         switch (ml->prev) {
         case 4:
             SetSkillList(0, mlPrev->page, sl, 0);
@@ -7732,16 +7634,11 @@ void ccMenuCtrl::TargetMenu()
                 sceVu0FVECTOR pos;
 
                 for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->GetCmndSort()) {
-                    if (cnum >= 8) {
-                        break;
-                    }
 
                     if (cmnd->cmndDist <= 7000.0f && (cmnd->base->type & 0x28000)) {
                         sceVu0CopyVector(pos, cmnd->pos);
                         if (ccCheckCameraDeg(pos, 0x1400)) {
-                            ccKanjiStrcat(str, NameOf(cmnd), 16);
-                            cmndList[cnum] = cmnd;
-                            cnum++;
+                            menuTargets.push_back(cmnd);
                         }
                     }
                 }
@@ -7754,9 +7651,7 @@ void ccMenuCtrl::TargetMenu()
                 for (i = 0; i < 3; i++) {
                     cmnd = ccPartyManager.memberChar[i];
                     if (cmnd && cmnd->condition.dead == 0) {
-                        ccKanjiStrcat(str, NameOf(cmnd), 16);
-                        cmndList[cnum] = cmnd;
-                        cnum++;
+                        menuTargets.push_back(cmnd);
                     }
                 }
 
@@ -7790,9 +7685,7 @@ void ccMenuCtrl::TargetMenu()
                             continue;
                         }
 
-                        ccKanjiStrcat(str, NameOf(cmnd), 16);
-                        cmndList[cnum] = cmnd;
-                        cnum++;
+                        menuTargets.push_back(cmnd);
                     }
                 }
             }
@@ -7801,10 +7694,6 @@ void ccMenuCtrl::TargetMenu()
             while (cmnd) {
                 sceVu0FVECTOR pos;
                 int i;
-
-                if (cnum >= 8) {
-                    break;
-                }
 
                 if (cmnd->cmndDist <= tr + cmnd->base->width && (tt & cmnd->base->type) && !(cmnd->base->type & 3) && cmnd->condition.dead == 0) {
                     sceVu0CopyVector(pos, cmnd->pos);
@@ -7829,9 +7718,7 @@ void ccMenuCtrl::TargetMenu()
                             }
                         }
 
-                        ccKanjiStrcat(str, NameOf(cmnd), 16);
-                        cmndList[cnum] = cmnd;
-                        cnum++;
+                        menuTargets.push_back(cmnd);
                     }
                 }
 
@@ -7839,15 +7726,8 @@ void ccMenuCtrl::TargetMenu()
             }
         }
     targetsReady:
-        ml->my = cnum;
-        if (ml->my < 8) {
-            ml->y = ml->my;
-        }
-        else {
-            ml->y = 8;
-        }
-
-        if (tt != -1 && cnum == 0) {
+        subTarget.clear();
+        if (tt != -1 && menuTargets.empty()) {
             ml->disp = 4;
             if ((sid == 2 || sid == 3 || sid == 4 || sid == 5)) {
                 OpenInfo2(ccKanjiStrSeparate(targetMenuDrainWarn, 0), ccKanjiStrSeparate(targetMenuDrainWarn, 1));
@@ -7867,10 +7747,9 @@ void ccMenuCtrl::TargetMenu()
         bgStatus = 3;
         if (tt != -1) {
             ml->disp = 6;
-            menuKanji->Extract(str);
-            Select(0, 0, 0);
+            DrawTargetNames();
             cmndTargetFix = 1;
-            ccChangeCmndTarget(cmndList[ml->select]);
+            ccChangeCmndTarget(menuTargets[ml->select]);
             if ((spm && (spm->type & 0x6000)) || sid == 3 || sid == 5) {
                 ccChar* cmndt;
                 sceVu0FVECTOR pos0;
@@ -7920,11 +7799,7 @@ void ccMenuCtrl::TargetMenu()
                         pos1[3] = 1.0f;
                         dist = sqrtf(sceVu0InnerProduct(pos1, pos1));
                         if (dist <= spm->targetRange + cmnd->base->width) {
-                            subTarget[i] = cmnd;
-                            i++;
-                            if (i >= 16) {
-                                break;
-                            }
+                            subTarget.push_back(cmnd);
                         }
                     }
 
@@ -7932,6 +7807,7 @@ void ccMenuCtrl::TargetMenu()
                 }
             }
 
+            char str[177];
             ccMsgData m;
             int i;
 
@@ -7982,10 +7858,8 @@ void ccMenuCtrl::TargetMenu()
                 int sp;
 
                 cmndTarget->EntryAffect(plw.pw, 13, 0, 0, 0);
-                for (i = 0; i < 16; i++) {
-                    if (subTarget[i]) {
-                        subTarget[i]->EntryAffect(plw.pw, 13, 0, 0, 0);
-                    }
+                for (auto* target : subTarget) {
+                    target->EntryAffect(plw.pw, 13, 0, 0, 0);
                 }
 
                 ccMenu->plAttack = 0;
@@ -9108,12 +8982,7 @@ void ccMenuCtrl::StreamMenu()
         tsmTarget->param[3] = streamNum;
     }
     // Subtitles from the stream's demo message track
-    if (saveData->parodyFlag) {
-        msg = evStrMsgTblp[streamNum];
-    }
-    else {
-        msg = evStrMsgTbl[streamNum];
-    }
+    msg = ccGetStreamMessages(streamNum, saveData->parodyFlag);
     for (;;) {
         if (tsmStrm->param[0] == -1) {
             if (msg) {
@@ -22725,8 +22594,8 @@ ccHackMenu::ccHackMenu(ccStream* c)
     int s;
 
     crystalAnm->GetSubstAdrs("OBJ_xdhon*", &resultOn);
-    for (i = 0; i < 32; i++) {
-        ((ccObj*)resultOn.tbl[i].adrs)->dispSW = 0;
+    for (const auto& match : resultOn.entries) {
+        static_cast<ccObj*>(match.adrs)->dispSW = 0;
     }
 
     for (s = 0; s < 4; s++) {
@@ -24112,11 +23981,11 @@ void ccMenuCtrl::SkillMenuT()
 
 void ccMenuCtrl::TargetMenuT()
 {
+    ccChar* cmndList[std::size(ccPartyManager.memberChar)];
     ccMenuList* ml;
     ccMenuList* mlPrev;
     char str[177];
     ccChar* cmnd;
-    ccChar* cmndList[8];
     ccEvMsgData* em;
     int i;
 

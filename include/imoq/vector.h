@@ -1,25 +1,23 @@
-// Modern C++20 freestanding std::vector<T> for PS2 Emotion Engine (no exceptions/RTTI).
-// Preserves 12-byte (0xC) layout: capacity_, size_, data_.
-#ifndef MSL_VECTOR_H
-#define MSL_VECTOR_H
+#ifndef IMOQ_VECTOR_H
+#define IMOQ_VECTOR_H
 
 #include <new>
 #include <type_traits>
 #include <utility>
-#include "stdio.h"
-#include "stdlib.h"
-#include "string.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-namespace std {
+namespace imoq {
 
-inline void __vector_fatal(const char* message)
+[[noreturn]] inline void VectorFatal(const char* message)
 {
-    fprintf(_impure_ptr->_stderr, "%s\n", message);
+    fprintf(stderr, "%s\n", message);
     abort();
 }
 
 template <class T>
-class vector {
+class Vector {
 public:
     using value_type = T;
     using size_type = unsigned int;
@@ -31,23 +29,25 @@ public:
     using iterator = T*;
     using const_iterator = const T*;
 
+private:
     /* 0x0 */ unsigned int capacity_ = 0;
     /* 0x4 */ unsigned int size_ = 0;
     /* 0x8 */ T* data_ = nullptr;
 
-    constexpr vector() noexcept = default;
+public:
+    constexpr Vector() noexcept = default;
 
-    explicit vector(size_type count)
+    explicit Vector(size_type count)
     {
         resize(count);
     }
 
-    vector(size_type count, const T& value)
+    Vector(size_type count, const T& value)
     {
         resize(count, value);
     }
 
-    vector(const vector& other)
+    Vector(const Vector& other)
     {
         if (other.size_ > 0) {
             reserve(other.size_);
@@ -63,50 +63,31 @@ public:
         }
     }
 
-    vector(vector&& other) noexcept
-        : capacity_(other.capacity_)
-        , size_(other.size_)
-        , data_(other.data_)
+    Vector(Vector&& other) noexcept
     {
-        other.capacity_ = 0;
-        other.size_ = 0;
-        other.data_ = nullptr;
+        swap(other);
     }
 
-    vector& operator=(const vector& other)
+    Vector& operator=(const Vector& other)
     {
         if (this != &other) {
-            vector tmp(other);
+            Vector tmp(other);
             swap(tmp);
         }
         return *this;
     }
 
-    vector& operator=(vector&& other) noexcept
+    Vector& operator=(Vector&& other) noexcept
     {
-        if (this != &other) {
-            clear();
-            if (data_) {
-                ::operator delete(data_);
-            }
-            capacity_ = other.capacity_;
-            size_ = other.size_;
-            data_ = other.data_;
-            other.capacity_ = 0;
-            other.size_ = 0;
-            other.data_ = nullptr;
-        }
+        Vector tmp(std::move(other));
+        swap(tmp);
         return *this;
     }
 
-    ~vector()
+    ~Vector()
     {
         clear();
-        if (data_) {
-            ::operator delete(data_);
-            data_ = nullptr;
-        }
-        capacity_ = 0;
+        deallocate(data_);
     }
 
     constexpr size_type size() const noexcept { return size_; }
@@ -131,7 +112,7 @@ public:
     reference at(size_type n)
     {
         if (n >= size_) {
-            __vector_fatal("vector::at index out of range");
+            VectorFatal("Vector::at index out of range");
         }
         return data_[n];
     }
@@ -139,7 +120,7 @@ public:
     const_reference at(size_type n) const
     {
         if (n >= size_) {
-            __vector_fatal("vector::at index out of range");
+            VectorFatal("Vector::at index out of range");
         }
         return data_[n];
     }
@@ -149,7 +130,7 @@ public:
     reference back() noexcept { return data_[size_ - 1]; }
     const_reference back() const noexcept { return data_[size_ - 1]; }
 
-    void swap(vector& other) noexcept
+    void swap(Vector& other) noexcept
     {
         if (this != &other) {
             std::swap(capacity_, other.capacity_);
@@ -174,11 +155,11 @@ public:
             return;
         }
         if (new_cap > max_size()) {
-            __vector_fatal("vector::reserve length error");
+            VectorFatal("Vector::reserve length error");
         }
-        T* new_data = static_cast<T*>(::operator new(new_cap * sizeof(T)));
+        T* new_data = allocate(new_cap);
         if (!new_data) {
-            __vector_fatal("vector::reserve allocation failure");
+            VectorFatal("Vector::reserve allocation failure");
         }
         if (data_) {
             if (size_ > 0) {
@@ -192,7 +173,7 @@ public:
                     }
                 }
             }
-            ::operator delete(data_);
+            deallocate(data_);
         }
         data_ = new_data;
         capacity_ = new_cap;
@@ -233,9 +214,10 @@ public:
             size_ = new_size;
         }
         else if (new_size > size_) {
+            const T copy(value);
             reserve(new_size);
             for (size_type i = size_; i < new_size; ++i) {
-                ::new (static_cast<void*>(data_ + i)) T(value);
+                ::new (static_cast<void*>(data_ + i)) T(copy);
             }
             size_ = new_size;
         }
@@ -245,7 +227,11 @@ public:
     reference emplace_back(Args&&... args)
     {
         if (size_ == capacity_) {
+            T value(std::forward<Args>(args)...);
             grow_for(1);
+            T* slot = ::new (static_cast<void*>(data_ + size_)) T(std::move(value));
+            ++size_;
+            return *slot;
         }
         T* slot = data_ + size_;
         ::new (static_cast<void*>(slot)) T(std::forward<Args>(args)...);
@@ -255,29 +241,12 @@ public:
 
     void push_back(const T& x)
     {
-        if (size_ == capacity_) {
-            // Preserve value if x aliases an element inside data_
-            const T copy(x);
-            grow_for(1);
-            ::new (static_cast<void*>(data_ + size_)) T(copy);
-            ++size_;
-            return;
-        }
-        ::new (static_cast<void*>(data_ + size_)) T(x);
-        ++size_;
+        emplace_back(x);
     }
 
     void push_back(T&& x)
     {
-        if (size_ == capacity_) {
-            T moved(std::move(x));
-            grow_for(1);
-            ::new (static_cast<void*>(data_ + size_)) T(std::move(moved));
-            ++size_;
-            return;
-        }
-        ::new (static_cast<void*>(data_ + size_)) T(std::move(x));
-        ++size_;
+        emplace_back(std::move(x));
     }
 
     void pop_back() noexcept
@@ -348,11 +317,29 @@ public:
     }
 
 private:
+    static T* allocate(size_type count)
+    {
+        if constexpr (alignof(T) > __STDCPP_DEFAULT_NEW_ALIGNMENT__) {
+            return static_cast<T*>(::operator new(count * sizeof(T), std::align_val_t(alignof(T))));
+        }
+        return static_cast<T*>(::operator new(count * sizeof(T)));
+    }
+
+    static void deallocate(T* ptr) noexcept
+    {
+        if constexpr (alignof(T) > __STDCPP_DEFAULT_NEW_ALIGNMENT__) {
+            ::operator delete(ptr, std::align_val_t(alignof(T)));
+        }
+        else {
+            ::operator delete(ptr);
+        }
+    }
+
     void grow_for(size_type extra)
     {
         const size_type m = max_size();
         if (extra > m || size_ > m - extra) {
-            __vector_fatal("vector length error");
+            VectorFatal("Vector length error");
         }
         const size_type needed = size_ + extra;
         size_type new_cap = capacity_ ? capacity_ : 1;
@@ -368,7 +355,7 @@ private:
             return;
         }
         const T copy(x);
-        if (size_ + count > capacity_) {
+        if (count > capacity_ - size_) {
             grow_for(count);
         }
         const size_type tail = size_ - idx;
@@ -405,9 +392,8 @@ private:
     }
 }; /* size 0xc */
 
-static_assert(sizeof(vector<int>) == 0xC);
-static_assert(sizeof(vector<void*>) == 0xC);
+static_assert(sizeof(Vector<void*>) == 2 * sizeof(unsigned int) + sizeof(void*));
 
-} // namespace std
+} // namespace imoq
 
 #endif
