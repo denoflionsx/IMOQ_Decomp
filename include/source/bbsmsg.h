@@ -23,4 +23,6 @@ static_assert(sizeof(ccBBSThreadList) == 0xC);
 extern ccBBSThreadList bbsThreadTbl[];
 extern ccBBSThreadList bbsThreadTblP[];
 
+int ccGetBbsThreadCount(bool parody);
+
 #endif

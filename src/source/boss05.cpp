@@ -2186,7 +2186,7 @@ void ccBoss05Brother::OnThinkEpitaph()
 // Moves out, circles half a turn, casts the wave, returns
 void ccBoss05Brother::OnThinkEpitaphWave()
 {
-    int aws;
+    int aws = 0;
     ccBoss05* parent;
     sceVu0FVECTOR mposP;
     sceVu0FMATRIX mat;
@@ -2445,7 +2445,7 @@ void ccBoss05Brother::OnThinkTornade()
 // OnThinkEpitaphWave with afterimages and per-brother animations
 void ccBoss05Brother::OnThinkWave()
 {
-    int aws;
+    int aws = 0;
     ccBoss05* parent;
     sceVu0FVECTOR mposP;
     sceVu0FMATRIX mat;

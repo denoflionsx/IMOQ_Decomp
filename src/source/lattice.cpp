@@ -293,7 +293,7 @@ void ccLattice::Disp()
     int x1;
     int y1;
     int y2;
-    ccLayer* alp;
+    ccLayer* alp = nullptr;
     if (head != tail) {
         if (!packetTop) {
             AllocPacket(this);

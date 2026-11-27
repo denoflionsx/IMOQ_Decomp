@@ -446,7 +446,7 @@ void ccGimSymbol::symDelLight()
 
 unsigned char ccGimSymbol::main()
 {
-    unsigned char ret;
+    unsigned char ret = 0;
 
     if (freezeFlag) {
         return 0;

@@ -607,7 +607,7 @@ void ccBoss08::PreDrawAnm()
 {
     int blink, change;
     sceVu0FVECTOR p, s;
-    float ms;
+    float ms = 0.0f;
     anmStatus = anm->AnimateForward();
 
     blink = m_blinkStatus;

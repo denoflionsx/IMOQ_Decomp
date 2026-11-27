@@ -151,36 +151,22 @@ Web_control::~Web_control()
 
 void Web_control::AddHtmlList()
 {
-    int Flg;
-    int checkListNo;
-
-    checkListNo = 0;
-    for (;;) {
-        if (strncmp(HtmlTbl[checkListNo].title, "NULL", 5) == 0) {
-            break;
+    const int count = ccGetHtmlCount();
+    for (int i = 0; i < count; ++i) {
+        const int flag = saveData->webnewsList[i];
+        if (!flag) {
+            continue;
         }
-
-        Flg = saveData->webnewsList[checkListNo];
-
-        if (Flg) {
-            switch (Flg) {
-            case 3:
-
-                HtmlTbl[checkListNo].flg = 3;
-
-                break;
-
-            default:
-                WebFlg = 1;
-                NewWebNum++;
-                break;
-            }
-            htmllist.push_back(&HtmlTbl[checkListNo]);
-            htmlnumber = htmllist.size();
+        if (flag == 3) {
+            HtmlTbl[i].flg = 3;
         }
-
-        checkListNo++;
+        else {
+            WebFlg = 1;
+            NewWebNum++;
+        }
+        htmllist.push_back(&HtmlTbl[i]);
     }
+    htmlnumber = static_cast<int>(htmllist.size());
 }
 
 void Web_control::ResetWebNews()
@@ -416,7 +402,7 @@ void Web_control::WriteList()
     char colortitle[64] = "";
     char colorfrom[20] = "";
     HtmlData* Temphtml;
-    int csr;
+    int csr = 0;
     std::vector<HtmlData*>::iterator theIterator;
     float kh;
     strcpy(colortitle, "#G");

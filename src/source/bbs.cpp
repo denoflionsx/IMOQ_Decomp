@@ -161,9 +161,7 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
 
     m_iDrawState = 0;
 
-    for (i = 0; i < 63; i++) {
-        m_ThreadTbl[i] = 0;
-    }
+    m_ThreadTbl.clear();
     _CreateReadTable();
 
     InitWritingMsgPage();
@@ -187,10 +185,11 @@ void ccThBBSCtrl::Release()
         delete m_lpLayer;
         m_lpLayer = 0;
 
-        for (i = 0; i < m_thNum; i++) {
-            delete m_ThreadTbl[i];
-            m_ThreadTbl[i] = 0;
+        for (auto* th : m_ThreadTbl) {
+            delete th;
         }
+        m_ThreadTbl.clear();
+        m_thNum = 0;
 
         for (i = 0; i < 18; i++) {
             delete m_ThreadPage.m_kanjiTbl[i];
@@ -215,24 +214,25 @@ void ccThBBSCtrl::Release()
 
 void ccThBBSCtrl::_CreateReadTable()
 {
-    int i;
-    int k;
-    ccBBSThreadList* thTbl;
-    thTbl = CheckThreadData();
+    ccBBSThreadList* thTbl = CheckThreadData();
+    const int maxThreads = ccGetBbsThreadCount(SaveOf()->parodyFlag != 0);
 
-    m_thNum = 0;
+    for (auto* th : m_ThreadTbl) {
+        delete th;
+    }
+    m_ThreadTbl.clear();
 
-    for (i = 0; i < 63; i++) {
-        for (k = 0; k < thTbl[i].msgNum; k++) {
+    for (int i = 0; i < maxThreads; ++i) {
+        for (int k = 0; k < thTbl[i].msgNum; ++k) {
             if (BbsFlagLocal(i, k)) {
-                m_ThreadTbl[m_thNum] = new ccBBSThreadObj;
-                m_ThreadTbl[m_thNum]->Init(&thTbl[i], i);
-                m_thNum++;
-
+                ccBBSThreadObj* obj = new ccBBSThreadObj;
+                obj->Init(&thTbl[i], i);
+                m_ThreadTbl.push_back(obj);
                 break;
             }
         }
     }
+    m_thNum = static_cast<int>(m_ThreadTbl.size());
 }
 
 ccBBSThreadList* ccThBBSCtrl::CheckThreadData()
@@ -245,14 +245,11 @@ ccBBSThreadList* ccThBBSCtrl::CheckThreadData()
 
 int ccThBBSCtrl::CheckNewMessage()
 {
-    ccBBSThreadList* thList;
-    int i;
-    int k;
+    ccBBSThreadList* thList = CheckThreadData();
+    const int maxThreads = ccGetBbsThreadCount(SaveOf()->parodyFlag != 0);
 
-    thList = CheckThreadData();
-
-    for (i = 0; i < 63; i++) {
-        for (k = 0; k < thList[i].msgNum; k++) {
+    for (int i = 0; i < maxThreads; ++i) {
+        for (int k = 0; k < thList[i].msgNum; ++k) {
             if (saveData->bbsList[i][k] == 1) {
                 return 1;
             }
@@ -479,7 +476,7 @@ void ccThBBSCtrl::DrawWritingMsgPage()
 void ccThBBSCtrl::ExitWritingMsgPage()
 {
     int index;
-    ccBBSThreadObj* pth;
+    ccBBSThreadObj* pth = nullptr;
     ccBBSMsgObj* pmsg;
 
     SetBbsFlag(m_WriteMsgPage.thIndex, m_WriteMsgPage.msgIndex, 3);

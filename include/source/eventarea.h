@@ -47,7 +47,7 @@ public:
     ccClump* bg[6];
 
     EVENTAREA();
-    ~EVENTAREA();
+    virtual ~EVENTAREA();
     void SetCenter(float x, float y);
     void AddCenter(float x, float y);
     virtual void Draw()

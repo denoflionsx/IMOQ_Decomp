@@ -191,7 +191,7 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
             pcmBuffRNum = (pcmBuffRNum + 1) % 256;
             pcmBuffCnt--;
             if (pcmBuffCntNext >= 0) {
-                pcmBuffCntNext--;
+                pcmBuffCntNext = pcmBuffCntNext - 1;
             }
 
             RestoreInterrupts(f);

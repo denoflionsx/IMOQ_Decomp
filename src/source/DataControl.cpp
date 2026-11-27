@@ -509,7 +509,7 @@ void Data_Control::TimeAlphaCurDraw(int x, int y, int Modeflg)
 
 void Data_Control::InfoMessage(int pn, bool FLG)
 {
-    int n;
+    int n = 0;
     int Max = 4;
 
     char* str = saveSys->GetMessage(pn);

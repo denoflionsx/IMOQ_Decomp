@@ -478,7 +478,7 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
 {
     ccParticle* pp;
 
-    int pt;
+    int pt = 0;
 
     switch (type) {
     case 0:
@@ -520,7 +520,7 @@ int ccParticleForceField::Calc(void* p)
     sceVu0FVECTOR nv;
     sceVu0FVECTOR qq;
     sceVu0FMATRIX mm;
-    float f1;
+    float f1 = 0.0f;
     float f2;
     signed short ss;
     int i;

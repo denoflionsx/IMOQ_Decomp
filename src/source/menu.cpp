@@ -1080,9 +1080,9 @@ void ccMenuCtrl::Disp()
 {
     ccMenuList* ml;
     int i;
-    int n0;
-    int n1;
-    int n2;
+    int n0 = 0;
+    int n1 = 0;
+    int n2 = 0;
     int exDefX;
     ccChar* cmnd;
     ccChar* cmndt;
@@ -2134,7 +2134,7 @@ void ccMenuCtrl::Disp()
                     if (tpc == 1) {
                         float d;
                         int a;
-                        int pcnt;
+                        int pcnt = 0;
 
                         sceVu0CopyVector(pos, cmnd->pos);
                         posE[2] = 0.9f * cmnd->base->height;
@@ -8087,7 +8087,7 @@ void ccMenuCtrl::DataDrainMenu()
         int fn;
         int r;
         int bgcol;
-        int sn;
+        int sn = 0;
         ccTscb* tsmEne;
         ccTscb* tsmStrm;
         ccStream* ccs;
@@ -9575,7 +9575,7 @@ void ccMenuCtrl::StatusMenuDisp()
     ccMenuList* ml;
     char str[177];
     int i;
-    int cnum;
+    int cnum = 0;
     int x;
     int y;
     int n0;
@@ -9583,7 +9583,7 @@ void ccMenuCtrl::StatusMenuDisp()
     ccChar* cmnd;
     ccSpcParam* b;
     ccEquipment* equip;
-    ccEquipmentParam* eqp;
+    ccEquipmentParam* eqp = nullptr;
     int w;
     short sklist[40];
     short* sl;
@@ -9830,7 +9830,7 @@ void ccMenuCtrl::EquipmentMenu()
     int i;
     ccItemList* il;
     int ca;
-    int caw;
+    int caw = 0;
     int elv;
     int ln;
     ccSpcChar* spc;
@@ -10351,7 +10351,7 @@ void ccMenuCtrl::EquipmentMenuDisp()
     int eid[40];
     ccItemList* il;
     int ca;
-    int caw;
+    int caw = 0;
     int elv;
     int ln;
     ccSpcChar* spc;
@@ -16095,7 +16095,7 @@ void ccMenuCtrl::BreedingMenuDisp()
     char str[177];
     int i;
     char* imp;
-    int impi;
+    int impi = 0;
     int my;
     int dy;
     int x;
@@ -16474,7 +16474,7 @@ void ccMenuCtrl::TradeMenu()
     int isn;
     int tsn;
     ccItemList* isil;
-    ccItemList* tsil;
+    ccItemList* tsil = nullptr;
     ccItemList* il;
     int tf;
     ccCharBaseParam* base;
@@ -16725,7 +16725,7 @@ void ccMenuCtrl::TradeSubMenu()
     int isn;
     int tsn;
     ccItemList* isil;
-    ccItemList* tsil;
+    ccItemList* tsil = nullptr;
     ccItemList* il;
     int tf;
 
@@ -17426,7 +17426,7 @@ void ccMenuCtrl::TradeMenuDisp()
     int tf;
     int tsn;
     short ts[16];
-    ccItemList* tsil;
+    ccItemList* tsil = nullptr;
 
     // Unused
     ml = &menuList[menu];
@@ -21311,9 +21311,9 @@ void ccMenuCtrl::GtNewMenuDisp()
     ccMenuList* ml;
     char str[177];
     int i;
-    int a;
+    int a = 0;
     int wi;
-    int wn;
+    int wn = 0;
     WORDPARAM* wp;
     int yb;
     int x;
@@ -21324,7 +21324,7 @@ void ccMenuCtrl::GtNewMenuDisp()
     int ltp;
     WORDPARAM* wpm;
     EVENTAREA_INFO* info;
-    WORDPARAM* twp[3];
+    WORDPARAM* twp[3] = {};
     WORDPARAM dwp;
     int aa;
     int aa1;

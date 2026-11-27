@@ -329,7 +329,7 @@ static void ccDestEnemyL(ccEntryObj* obj)
 ccEnemyL::ccEnemyL(ccEntry* ent)
 {
     ccEnemyBrInfo* bi;
-    int lid;
+    int lid = 0;
     int i;
     initEnemy(ent);
 
@@ -1237,8 +1237,8 @@ static const int elgSkillTbl[3][8] = {
 void ccEnemyL::setExtendSkill()
 {
     ccEnemySkill* lst;
-    ccSkillParam* lspp;
-    int lsid;
+    ccSkillParam* lspp = nullptr;
+    int lsid = 0;
     int i;
 
     if (actNum == 6) {

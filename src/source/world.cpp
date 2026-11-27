@@ -2655,7 +2655,7 @@ void WORLD::Generate()
     int size;
     ccObj* obj;
     int cnt;
-    int small;
+    int small = 0;
     int large;
     sceVu0FVECTOR pos = { 24000.0f, 24000.0f, 0.0f, 1.0f };
     sceVu0FVECTOR startPos;
@@ -4146,8 +4146,8 @@ void WORLD::SetCover()
     FCOVER* fc;
     float xpos;
     float ypos;
-    int x;
-    int y;
+    int x = 0;
+    int y = 0;
     int t;
     float z;
 

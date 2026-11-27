@@ -513,7 +513,7 @@ void NameEntry_Control::SetSaveData()
 
 void NameEntry_Control::NameSelSet()
 {
-    char* cbuf;
+    char* cbuf = nullptr;
     if (m_Play_Lock || m_CurAct == 4) {
         return;
     }
@@ -573,7 +573,7 @@ inline void FillName(char* name, const char* str, int count)
 
 void NameEntry_Control::SelName()
 {
-    char* mname;
+    char* mname = nullptr;
     char* cbuf;
 
     if (m_SW == 1 && m_CurAct == 0) {
@@ -1422,7 +1422,7 @@ void NameEntry_Control::JudgmentProcess()
 {
     int ErrFlg;
     NameBuf TempName;
-    int num;
+    int num = 0;
     ErrFlg = 0;
 
     switch (m_CurAct) {

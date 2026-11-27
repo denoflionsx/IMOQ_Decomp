@@ -1,6 +1,7 @@
 #ifndef BBS_H
 #define BBS_H
 
+#include "msl_vector.h"
 #include "system/libccs2.h"
 #include "system/font.h"
 #include "system/sprite.h"
@@ -141,18 +142,18 @@ static_assert(sizeof(ccScrollMark) == 0x10);
 
 class ccThBBSCtrl {
 public:
-    /* 0x00 */ ccThreadPage m_ThreadPage;
-    /* 0x180 */ ccMsgPage m_MsgPage;
-    /* 0x500 */ ccWriteMsgPage m_WriteMsgPage;
-    /* 0x618 */ int m_iDrawState;
-    /* 0x61C */ ccBBSThreadObj* m_ThreadTbl[128];
-    /* 0x81C */ ccThToppageCtrl* m_lpToppage;
-    /* 0x820 */ ccLayer* m_lpLayer;
-    /* 0x824 */ ccMask* m_maskBbs;
-    /* 0x828 */ ccScrollMark m_scrollMark;
-    /* 0x838 */ int m_thNum;
-    /* 0x83C */ int m_initialized;
-    /* 0x840 */ int m_exit;
+    ccThreadPage m_ThreadPage;
+    ccMsgPage m_MsgPage;
+    ccWriteMsgPage m_WriteMsgPage;
+    int m_iDrawState;
+    std::vector<ccBBSThreadObj*> m_ThreadTbl;
+    ccThToppageCtrl* m_lpToppage;
+    ccLayer* m_lpLayer;
+    ccMask* m_maskBbs;
+    ccScrollMark m_scrollMark;
+    int m_thNum;
+    int m_initialized;
+    int m_exit;
 
     ccThBBSCtrl();
     ~ccThBBSCtrl();

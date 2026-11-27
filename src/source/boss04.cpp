@@ -965,7 +965,7 @@ void ccBoss04::OnThinkExecPrediction()
     sceVu0FVECTOR cp;
     int cnt;
     int bEnd;
-    int skillId;
+    int skillId = 0;
     count = actCount++;
     float t;
 
@@ -2146,7 +2146,7 @@ void ccBoss04::OnThinkMagic()
         }
         break;
     case 2: {
-        int wt;
+        int wt = 0;
 
         switch (m_skillID) {
         case 0xE3:

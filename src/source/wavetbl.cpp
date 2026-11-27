@@ -1,11 +1,11 @@
+#include <iterator>
 #include "source/namemsg.h"
 #include "source/desktop_media.h"
 #include "source/wavetbl.h"
 
-int MAX_WAVE_LIST_NUM = 52;
 int MAX_WAVE_NUM = 50;
 
-WaveData Wave[53] = {
+WaveData Wave[] = {
     { "BGM 01", 3, 10, 0, "Field\0Grassland Noon", 0 },
     { "BGM 02", 4, -1, 0, "Dungeon\0Stone Wall", 1 },
     { "BGM 03", 2, -1, 0, "\x83\xA2 Server\0Mac Anu", 2 },
@@ -60,3 +60,5 @@ WaveData Wave[53] = {
     { "BGM 51", -1, -1, -1, "Yasashii Yoake\0by See-Saw", 51 },
     { DESKTOP_MEDIA_END, -1, -1, -1, "\0", 0 },
 };
+
+int MAX_WAVE_LIST_NUM = static_cast<int>(std::size(Wave)) - 1;

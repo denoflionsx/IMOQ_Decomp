@@ -1,4 +1,7 @@
+#include <iterator>
 #include "source/book.h"
+#include "source/constants.h"
+#include "source/registry.h"
 #include "source/desktop_flags.h"
 #include "source/enetable.h"
 #include "source/entctrl.h"
@@ -195,18 +198,10 @@ static inline void ClearItem(ccItemList* item)
 
 static void SetEnemyInfo(ENEMYINFO* enemyinfo)
 {
-    ENEMYINFO* info;
-    int i;
-
-    info = enemyinfo;
-    for (i = 0; i < 303; i++) {
-        strcpy(info->name, enemyTbl[i].param.base.name);
-        info->killCnt = saveData->enemyKillCount[i];
-        if (!info->killCnt) {
-            strcpy(info->name, hiddenName);
-        }
-
-        info++;
+    const int count = imoq::Min(ccGetEnemyCount(), static_cast<int>(std::size(saveData->enemyKillCount)));
+    for (int i = 0; i < count; ++i) {
+        enemyinfo[i].killCnt = saveData->enemyKillCount[i];
+        strcpy(enemyinfo[i].name, enemyinfo[i].killCnt ? enemyTbl[i].param.base.name : hiddenName);
     }
 }
 

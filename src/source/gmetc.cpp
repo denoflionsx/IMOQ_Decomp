@@ -229,7 +229,7 @@ ccGimEtc::ccGimEtc(ccEntry* ent)
 
 unsigned char ccGimEtc::main()
 {
-    unsigned char ret;
+    unsigned char ret = 0;
 
     if (freezeFlag) {
         return 0;

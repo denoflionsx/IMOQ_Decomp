@@ -491,7 +491,7 @@ void ccBoss08_c::Think()
 
 void ccBoss08_c::SetPatternMode(int m)
 {
-    int* tbl;
+    int* tbl = nullptr;
 
     switch (m) {
     case 0:
@@ -2499,7 +2499,7 @@ void ccBoss08KillerEye::OnThinkWander()
 
 static inline void BeginKillerEyePattern(ccBoss08KillerEye* eye)
 {
-    int* tbl;
+    int* tbl = nullptr;
 
     switch (eye->slaveID % 3) {
     case 0:

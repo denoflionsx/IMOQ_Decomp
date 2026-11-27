@@ -183,9 +183,9 @@ void ccDtMenu::Disp()
 {
     ccMenuList* ml = &menuListDt[menu];
     int i;
-    int x;
-    int y;
-    int w;
+    int x = 0;
+    int y = 0;
+    int w = 0;
     char* str;
 
     font = menuFont;

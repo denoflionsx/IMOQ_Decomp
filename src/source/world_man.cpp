@@ -35,6 +35,29 @@
 #include "cchalt.h"
 #include "string.h"
 
+namespace {
+
+struct EventAreaFactory {
+    int minCode;
+    int maxCode;
+    EVENTAREA* (*create)();
+};
+
+constexpr EventAreaFactory kEventAreaFactories[] = {
+    { 1, 8, []() -> EVENTAREA* { return new EVENTAREAB0(); } },
+    { 9, 12, []() -> EVENTAREA* { return new EVENTAREAB8(); } },
+    { 0x0D, 0x0D, []() -> EVENTAREA* { return new EVENTAREA01(); } },
+    { 0x0F, 0x0F, []() -> EVENTAREA* { return new EVENTAREA02(); } },
+    { 0x10, 0x10, []() -> EVENTAREA* { return new EVENTAREA07(); } },
+    { 0x2B, 0x2B, []() -> EVENTAREA* { return new EVENTAREA03(); } },
+    { 0x42, 0x42, []() -> EVENTAREA* { return new EVENTAREA04(); } },
+    { 0x43, 0x43, []() -> EVENTAREA* { return new EVENTAREA05(); } },
+    { 0x5B, 0x5B, []() -> EVENTAREA* { return new EVENTAREA06(); } },
+    { 0x7E, 0x7E, []() -> EVENTAREA* { return new EVENTAREA03B(); } },
+};
+
+} // namespace
+
 struct EVENTAREACCS {
     int code;
     char* ccsname;
@@ -598,143 +621,48 @@ void WORLD_MAN::Quit()
 
     switch (game->GetArea()) {
     case 0:
-
-        if (roottown) {
-            switch (roottown->townCode) {
-            case 0:
-                delete (ROOTTOWN01*)roottown;
-                break;
-            case 1:
-                delete (ROOTTOWN02*)roottown;
-                break;
-            case 2:
-                delete (ROOTTOWN03*)roottown;
-                break;
-            case 3:
-                delete (ROOTTOWN04*)roottown;
-                break;
-            case 4:
-                delete (ROOTTOWN05*)roottown;
-                break;
-            case 5:
-                delete (ROOTTOWN06*)roottown;
-                break;
-            }
-        }
-
-        roottown = 0;
+        delete roottown;
+        roottown = nullptr;
         delete world;
-        world = 0;
+        world = nullptr;
         DeleteEvent();
-        eventmap = 0;
-        for (i = 0; i < 3; i++) {
-            delete dungeon[i];
-            dungeon[i] = 0;
+        for (auto& d : dungeon) {
+            delete d;
+            d = nullptr;
         }
         break;
     case 1:
-        if (roottown) {
-            switch (roottown->townCode) {
-            case 0:
-                delete (ROOTTOWN01*)roottown;
-                break;
-            case 1:
-                delete (ROOTTOWN02*)roottown;
-                break;
-            case 2:
-                delete (ROOTTOWN03*)roottown;
-                break;
-            case 3:
-                delete (ROOTTOWN04*)roottown;
-                break;
-            case 4:
-                delete (ROOTTOWN05*)roottown;
-                break;
-            case 5:
-                delete (ROOTTOWN06*)roottown;
-                break;
-            }
-        }
-
-        roottown = 0;
+        delete roottown;
+        roottown = nullptr;
         if (eventAreaNumber != 15) {
             DeleteEvent();
-            eventmap = 0;
         }
-        for (i = 0; i < 3; i++) {
-            delete dungeon[i];
-            dungeon[i] = 0;
+        for (auto& d : dungeon) {
+            delete d;
+            d = nullptr;
         }
         break;
     case 2:
-        if (world) {
-            delete world;
-        }
-        world = 0;
+        delete world;
+        world = nullptr;
         DeleteEvent();
-        eventmap = 0;
-
-        if (roottown) {
-            switch (roottown->townCode) {
-            case 0:
-                delete (ROOTTOWN01*)roottown;
-                break;
-            case 1:
-                delete (ROOTTOWN02*)roottown;
-                break;
-            case 2:
-                delete (ROOTTOWN03*)roottown;
-                break;
-            case 3:
-                delete (ROOTTOWN04*)roottown;
-                break;
-            case 4:
-                delete (ROOTTOWN05*)roottown;
-                break;
-            case 5:
-                delete (ROOTTOWN06*)roottown;
-                break;
-            }
-        }
-        roottown = 0;
+        delete roottown;
+        roottown = nullptr;
 
         if (!game->CompDungeon()) {
             delete dungeon[game->GetDungeonPrev()];
-            dungeon[game->GetDungeonPrev()] = 0;
+            dungeon[game->GetDungeonPrev()] = nullptr;
         }
-
         break;
     default:
-        if (roottown) {
-            switch (roottown->townCode) {
-            case 0:
-                delete (ROOTTOWN01*)roottown;
-                break;
-            case 1:
-                delete (ROOTTOWN02*)roottown;
-                break;
-            case 2:
-                delete (ROOTTOWN03*)roottown;
-                break;
-            case 3:
-                delete (ROOTTOWN04*)roottown;
-                break;
-            case 4:
-                delete (ROOTTOWN05*)roottown;
-                break;
-            case 5:
-                delete (ROOTTOWN06*)roottown;
-                break;
-            }
-        }
-        roottown = 0;
+        delete roottown;
+        roottown = nullptr;
         delete world;
-        world = 0;
+        world = nullptr;
         DeleteEvent();
-        eventmap = 0;
-        for (i = 0; i < 3; i++) {
-            delete dungeon[i];
-            dungeon[i] = 0;
+        for (auto& d : dungeon) {
+            delete d;
+            d = nullptr;
         }
         break;
     }
@@ -743,28 +671,13 @@ void WORLD_MAN::Quit()
 // 0 in the areas where pgrider may not be used
 int WORLD_MAN::CanUsePgRider()
 {
-    switch (eventAreaNumber) {
-    case 28:
-    case 39:
-    case 40:
-    case 41:
-    case 42:
-    case 53:
-    case 54:
-    case 55:
-    case 56:
-    case 57:
-    case 78:
-    case 79:
-    case 80:
-    case 81:
-    case 82:
-    case 109:
-    case 110:
-    case 111:
-    case 112:
-    case 113:
-        return 0;
+    static constexpr int kNoPgRiderAreas[] = {
+        28, 39, 40, 41, 42, 53, 54, 55, 56, 57, 78, 79, 80, 81, 82, 109, 110, 111, 112, 113,
+    };
+    for (int code : kNoPgRiderAreas) {
+        if (eventAreaNumber == code) {
+            return 0;
+        }
     }
     return 1;
 }
@@ -1731,50 +1644,8 @@ int WORLD_MAN::GetWeather()
 
 void WORLD_MAN::DeleteEvent()
 {
-    switch (eventAreaNumber) {
-    case 0:
-        break;
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-        delete (EVENTAREAB0*)eventmap;
-        break;
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-        delete (EVENTAREAB8*)eventmap;
-        break;
-    case 13:
-        delete (EVENTAREA01*)eventmap;
-        break;
-    case 15:
-        delete (EVENTAREA02*)eventmap;
-        break;
-    case 16:
-        delete (EVENTAREA07*)eventmap;
-        break;
-    case 66:
-        delete (EVENTAREA04*)eventmap;
-        break;
-    case 91:
-        delete (EVENTAREA06*)eventmap;
-        break;
-    case 67:
-        delete (EVENTAREA05*)eventmap;
-        break;
-    case 43:
-        delete (EVENTAREA03*)eventmap;
-        break;
-    case 126:
-        delete (EVENTAREA03B*)eventmap;
-        break;
-    }
+    delete eventmap;
+    eventmap = nullptr;
 }
 
 void WORLD_MAN::SetDungeonTexClut()
@@ -2062,26 +1933,19 @@ void WORLD_MAN::GO(int f)
             miny = -24000.0f;
             maxx = 24000.0f;
             maxy = 24000.0f;
-            if (roottown == 0) {
-                switch (game->GetTown()) {
-                case 0:
-                    roottown = new ROOTTOWN01();
-                    break;
-                case 1:
-                    roottown = new ROOTTOWN02();
-                    break;
-                case 2:
-                    roottown = new ROOTTOWN03();
-                    break;
-                case 3:
-                    roottown = new ROOTTOWN04();
-                    break;
-                case 4:
-                    roottown = new ROOTTOWN05();
-                    break;
-                case 5:
-                    roottown = new ROOTTOWN06();
-                    break;
+            if (!roottown) {
+                using TownFactory = ROOTTOWN* (*)();
+                static constexpr TownFactory kTownFactories[] = {
+                    []() -> ROOTTOWN* { return new ROOTTOWN01(); },
+                    []() -> ROOTTOWN* { return new ROOTTOWN02(); },
+                    []() -> ROOTTOWN* { return new ROOTTOWN03(); },
+                    []() -> ROOTTOWN* { return new ROOTTOWN04(); },
+                    []() -> ROOTTOWN* { return new ROOTTOWN05(); },
+                    []() -> ROOTTOWN* { return new ROOTTOWN06(); },
+                };
+                const int townIdx = game->GetTown();
+                if (townIdx >= 0 && static_cast<unsigned int>(townIdx) < sizeof(kTownFactories) / sizeof(kTownFactories[0])) {
+                    roottown = kTownFactories[townIdx]();
                 }
             }
 
@@ -2189,51 +2053,15 @@ void WORLD_MAN::GO(int f)
                 miny = -48000.0f;
                 maxx = 48000.0f;
                 maxy = 48000.0f;
-                if (eventmap == 0) {
-                    switch (eventAreaNumber) {
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                        eventmap = new EVENTAREAB0();
-                        break;
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                        eventmap = new EVENTAREAB8();
-                        break;
-                    case 0xD:
-                        eventmap = new EVENTAREA01();
-                        break;
-                    case 0xF:
-                        eventmap = new EVENTAREA02();
-                        break;
-                    case 0x10:
-                        eventmap = new EVENTAREA07();
-                        break;
-                    case 0x42:
-                        eventmap = new EVENTAREA04();
-                        break;
-                    case 0x5B:
-                        eventmap = new EVENTAREA06();
-                        break;
-                    case 0x43:
-                        eventmap = new EVENTAREA05();
-                        break;
-                    case 0x2B:
-                        eventmap = new EVENTAREA03();
-                        break;
-                    case 0x7E:
-                        eventmap = new EVENTAREA03B();
-                        break;
-                    default:
+                if (!eventmap) {
+                    for (const auto& entry : kEventAreaFactories) {
+                        if (eventAreaNumber >= entry.minCode && eventAreaNumber <= entry.maxCode) {
+                            eventmap = entry.create();
+                            break;
+                        }
+                    }
+                    if (!eventmap) {
                         ccHalt();
-                        break;
                     }
                 }
             }
@@ -2884,9 +2712,9 @@ void WORLD_MAN::Get2DMapInfo(int* data)
 WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
 {
     WORDPARAM* res;
-    WORDPARAM* top;
+    WORDPARAM* top = nullptr;
     int i;
-    int num;
+    int num = 0;
 
     switch (part) {
     case 0:
@@ -2980,7 +2808,7 @@ WORDPARAM* WORLD_MAN::GetWordParamPtr(int id)
     WORDPARAM* res;
     WORDPARAM* top;
     int i;
-    int num;
+    int num = 0;
 
     top = word_a1;
     num = sizeof(word_a1) / sizeof(WORDPARAM);
@@ -3090,7 +2918,7 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
     WORDPARAM* res;
     WORDPARAM* top;
     int i;
-    int num;
+    int num = 0;
     EVENTAREA_INFO* info;
     info = FindEventAreaInfo(evcode);
 
@@ -3231,7 +3059,7 @@ int WORLD_MAN::GetWordParamPart(int id)
     WORDPARAM* res; // Unused
     WORDPARAM* top;
     int i;
-    int num;
+    int num = 0;
 
     top = word_a1;
     num = sizeof(word_a1) / sizeof(WORDPARAM);
@@ -3341,7 +3169,7 @@ int WORLD_MAN::GetWordParamID(char* str)
     WORDPARAM* res;
     WORDPARAM* top;
     int i;
-    int num;
+    int num = 0;
     top = word_a1;
     num = sizeof(word_a1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
@@ -3611,7 +3439,7 @@ void WORLD_MAN::SetEventData()
     EDITDUNGEON* now;
     ROOMDATA* roomdata;
     sceVu0FVECTOR dmy;
-    float dirc;
+    float dirc = 0.0f;
     int i;
 
     now = GetEditDungeonPtr(eventAreaNumber);

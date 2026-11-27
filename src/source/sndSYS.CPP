@@ -1269,7 +1269,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     spointer sqHDaddrTop;
     unsigned int heapSize;
     int i;
-    SQTBL* sq;
+    SQTBL* sq = nullptr;
 
     // Wave 0x33 plays as a streamed BGM wave
     if (wave->NO == 0x33) {

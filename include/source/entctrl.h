@@ -55,7 +55,7 @@ public:
     /* 0x1CC: vtable pointer */
 
     ccEntryObj();
-    ~ccEntryObj();
+    virtual ~ccEntryObj();
     virtual unsigned char main()
     {
         return 0;

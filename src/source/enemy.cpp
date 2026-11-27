@@ -1619,8 +1619,8 @@ void ccEnemy::setSkillRate()
 int ccEnemy::checkSkillList()
 {
     ccEnemySkill* lst;
-    int sid;
-    ccSkillParam* spp;
+    int sid = 0;
+    ccSkillParam* spp = nullptr;
     ccChar* ltg;
     int i;
     int lsnum;
@@ -1981,7 +1981,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
     float fmin;
     float fart;
     signed short min;
-    signed short art;
+    signed short art = 0;
     tt = cmndPcRoot;
     pcnum = 0;
 

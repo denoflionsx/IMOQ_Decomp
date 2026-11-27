@@ -1,3 +1,4 @@
+#include <iterator>
 #include "source/strtbl.h"
 
 #include "source/strtbl_files.inc"
@@ -24,3 +25,8 @@ STREAMDATA* streamTbl[140] = {
     str_str3001E_31CAD0, str_str3010E_31C990, str_str3020E_31C9E0, str_str3030E_31CA30, str_str3040E_31CA80, str_str3110E_31CB20, str_str3111E_31CB70,
     str_str3200E_31CBC0, str_str3340E_31CC10, str_str3420E_31CC60, str_str3430E_31CCB0, str_str3440E_31CD00, str_str3450E_31CD50, str_strdummy_31CDA0,
 };
+
+int ccGetStreamCount()
+{
+    return static_cast<int>(std::size(streamTbl));
+}
