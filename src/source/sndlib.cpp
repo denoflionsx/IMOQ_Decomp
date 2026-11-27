@@ -30,6 +30,7 @@
 #include "source/voicetbl.h"
 #include "cslmidi.h"
 #include <iterator>
+#include "source/skilltbl.h"
 
 static int looptest;
 // Unused
@@ -1462,7 +1463,7 @@ int ccWordsPlay(int code, ccChar* cp)
     if (!((bp = cp->GetBaseParam())->type & 5)) {
         return -1;
     }
-    if (code >= 304) {
+    if (code >= ccGetSkillCount()) {
         return -1;
     }
 

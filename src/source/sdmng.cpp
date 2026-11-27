@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iterator>
 #include "source/constants.h"
 #include "source/sdmng.h"
@@ -2283,48 +2284,21 @@ void ccSaveData::AddSkill(int pid, int n)
 
 void ccAddSkill(ccSkillList sl, int n)
 {
-    short sls[20];
-    int ix;
+    // Skills 2..5 share one slot.
     if (n >= 2 && n < 6) {
         n = 2;
     }
-
-    ix = -1;
-    for (int i = 0; i < 20; i++) {
-        if (n == sl[i]) {
-            return;
-        }
-
-        if (ix < 0 && sl[i] == -1) {
-            ix = i;
-        }
-
-        sls[i] = sl[i];
+    if (std::find(sl.begin(), sl.end(), n) != sl.end()) {
+        return;
     }
-
-    if (ix >= 0) {
-        sl[ix] = n;
-        sls[ix] = n;
+    auto slot = std::find(sl.begin(), sl.end(), -1);
+    if (slot != sl.end()) {
+        *slot = n;
     }
-
-    for (int i = 0; i < 20; i++) {
-        int j;
-        n = 304;
-        ix = -1;
-        for (j = 0; j < std::ssize(sls); j++) {
-            if (sls[j] >= 0 && sls[j] < n) {
-                n = sls[j];
-                ix = j;
-            }
-        }
-        if (n == 304) {
-            n = -1;
-        }
-        else {
-            sls[ix] = -1;
-        }
-        sl[i] = n;
-    }
+    // Keep skills sorted by ID with empty slots last.
+    std::sort(sl.begin(), sl.end(), [](short left, short right) {
+        return (left < 0) != (right < 0) ? right < 0 : left < right;
+    });
 }
 
 void ccDelSkill(ccSkillList sl, int n)
