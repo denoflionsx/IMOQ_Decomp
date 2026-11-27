@@ -1,6 +1,8 @@
 #ifndef SDMNG_H
 #define SDMNG_H
 
+#include "source/constants.h"
+
 #include <span>
 
 class ccItemList;
@@ -53,9 +55,9 @@ public:
         return proccess;
     }
 
-    int ReadSlot();
+    int ReadSlot(int vol = imoq::kUnifiedSaveVolume);
     int WriteSlot();
-    bool ReadInfo();
+    bool ReadInfo(int vol = imoq::kUnifiedSaveVolume);
 
     ccSaveDataInfo* GetInfo(int n)
     {

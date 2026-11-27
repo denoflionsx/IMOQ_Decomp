@@ -10,7 +10,8 @@ inline constexpr unsigned int kTestHookMagic = 0x54534554; // "TEST"
 
 enum class TestBoot : int {
     Normal = 0,
-    NewGame = 1, // skip the logo, title menu and name entry; start a new game
+    NewGame = 1,  // skip the logo, title menu and name entry; start a new game
+    LoadSlot = 2, // skip the logo and title menu; load bootSlot from bootVolume's save directory
 };
 
 enum class TestCommand : int {
@@ -18,11 +19,14 @@ enum class TestCommand : int {
     Save = 1,         // arg: slot on memory card port 0
     Load = 2,         // arg: slot on memory card port 0
     SaveExtCheck = 3, // arg: slot; round-trips extension data through the memory card
+    Warp = 4,         // arg: Chaos Gate word IDs w0 | w1 << 10 | w2 << 20
 };
 
 struct TestHook {
     unsigned int magic;
     TestBoot boot;
+    int bootSlot;   // slot 0-11 for TestBoot::LoadSlot
+    int bootVolume; // 1-3: that volume's retail save directory; 4: the unified IMOQ directory
     int scene;           // game: last scene request (2 demo, 3 desktop, 4 top page, 5 new game, 6 field)
     unsigned int frames; // game: scheduler frames since boot, to tell a running game from a halted one
     int desktopIdle;     // game: 1 while the desktop waits for input with no app, event or opening running
@@ -37,7 +41,11 @@ struct TestHook {
 extern volatile imoq::TestHook ccTestHook;
 
 bool ccTestArmed();
+// True for any armed test boot (cutscenes skip and dialogue advances)
+bool ccTestBootActive();
 bool ccTestBootNewGame();
+// Loads the requested save for TestBoot::LoadSlot; false if there is none or it fails.
+bool ccTestBootLoadSlot();
 // Called from the scene loop every frame (runs pending commands) and on every scene request.
 void ccTestOnFrame();
 void ccTestOnScene(int scene);
