@@ -2669,7 +2669,7 @@ void BOOK::Disp03()
 
         for (i = 0; i < scrollInfo.pageIndexNum; i++) {
             ccKanji*& message = ListMessages(this)[i];
-            message->SetDrawPos(x, y); // FAKEMATCH: keeps the slot across draw calls
+            message->SetDrawPos(x, y);
             message->SetColor(7);
             if (charData[i + scrollInfo.pageTop].isFriend == -1) {
                 message->SetColor(16);
@@ -2968,7 +2968,7 @@ void BOOK::Disp04()
 
         for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
             ccKanji*& message = ListMessages(this)[i];
-            message->SetDrawPos(x, y); // FAKEMATCH: keeps the slot across draw calls
+            message->SetDrawPos(x, y);
             message->SetColor(7);
             if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
                 message->SetColor(16);
@@ -3133,7 +3133,7 @@ void BOOK::Disp04()
         msg[8]->SetColor(7);
 
         sp = enemyTbl[now].param.maxSP; // Retail: empty five-digit case; value formatted twice
-        if (sp > 9999) { // FAKEMATCH
+        if (sp > 9999) {
             num = sp;
         }
         itoa(s0, sp);

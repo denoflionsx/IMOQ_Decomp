@@ -4063,7 +4063,6 @@ DUNGEON::DUNGEON(int c)
         roomdata[i].floor = maxFloor;
     }
 
-    // FAKEMATCH: reuse `c` (already in $s2) so `eventAreaNumber` takes $s1
     c = code;
     edit = FindEditDungeon(worldman->eventAreaNumber, c);
     if (edit) {
@@ -4114,7 +4113,6 @@ DUNGEON::DUNGEON(int c)
         firefly[i] = 0;
     }
 
-    // FAKEMATCH: bind GetChunkAdrsF result through `i` (already in $s1) so `operator new` takes $s2
     if (type == 8) {
         effccs = ccStream::GetCCSAdrs("field_eff");
         switch (worldman->GetBG()) {

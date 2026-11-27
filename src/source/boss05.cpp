@@ -831,7 +831,7 @@ void ccBoss05::OnThinkDead()
 
         d = centerDirc;
 
-        d = (float)(d + 1.5707964f); // FAKEMATCH: the cast puts the constant first in add.s
+        d = (float)(d + 1.5707964f);
         if (d > 3.1415927f) {
             d -= 6.2831855f;
         }

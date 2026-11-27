@@ -346,15 +346,7 @@ static void ccPuccigusoExit()
         sceVu0CopyVector(p, plw.pw->pos);
         sceVu0CopyVector(d, plw.pw->dirc);
 
-        // A switch keeps retail's branch; MWCC turns the same if/else into a movz.
-        switch (race) {
-        default:
-            n = 1;
-            break;
-        case 0:
-            n = 5;
-            break;
-        }
+        n = (race == 0) ? 5 : 1;
         for (i = 0; i < n; i++) {
             sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
             if (sp) {

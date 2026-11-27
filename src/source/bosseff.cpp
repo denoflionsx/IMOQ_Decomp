@@ -2485,7 +2485,7 @@ void ccBossEffLight::Draw()
             break;
         case 1:
 
-            cameraGetRot(CamRot, camID); // FAKEMATCH
+            cameraGetRot(CamRot, camID);
             CamRot[2] = CamRot[2];
             if (CamRot[2] > 3.1415927f) {
                 CamRot[2] -= 6.2831855f;
@@ -2512,7 +2512,7 @@ void ccBossEffLight::Draw()
             break;
         case 2:
 
-            cameraGetRot(CamRot, camID); // FAKEMATCH
+            cameraGetRot(CamRot, camID);
             CamRot[2] = CamRot[2];
 
             count2++;
@@ -5885,7 +5885,6 @@ void ccBossEffStarDustFlash::_Generate()
                 _Concentrate(tbl);
             }
             else if ((tbl->interval & 7) == 7) {
-                // FAKEMATCH: retail keeps this test but nothing it guarded
                 allGen = 0;
             }
             break;

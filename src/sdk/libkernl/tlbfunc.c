@@ -433,7 +433,6 @@ void InitTLB(void)
 
 static int InitTLB32MB(void)
 {
-    // FAKEMATCH
     register int i __asm__("$25");
     int n;
     int j;

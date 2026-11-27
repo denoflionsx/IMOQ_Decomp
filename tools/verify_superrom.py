@@ -5,7 +5,7 @@ Exhaustive end-to-end verification suite for the .hack//IMOQ 4-in-1 Super-ROM.
 Verifies:
   1. Bootable PS2 ELF (build/SLUS_205.64) + full linked ELF (build/IMOQ_full.elf)
   2. All 4 MWo3 overlay binaries (build/DATA/{GCMN,DEMO,DESKTOP,TOPPAGE}.PRG)
-  3. ECMA-119 ISO9660 compliance and PS2 DVD-9 structure of build/IMOQ_SuperROM.iso
+  3. ECMA-119 ISO9660 compliance and PS2 DVD-9 structure of build/IMOQ.iso
   4. Byte-exact match of all 12 built files inside the ISO vs build/
      (SLUS_205.64, 4 DATA/*.PRG overlays, DATA/DATA.BIN, and 6 STREAM/*.BIN banks)
   5. Complete presence of every disc file across all 4 volumes with zero duplicated STR1/STR2 files
@@ -30,13 +30,15 @@ from typing import Dict, List, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 ISO_PATH = BUILD / "IMOQ.iso"
-QUARANTINE_ISO = ROOT / "Dot Hack Part 4 - Quarantine (USA).iso"
 SECTOR_SIZE = 2048
 LZ4_MAGIC = b"\x04\x22\x4d\x18"
 
 sys.path.insert(0, str(ROOT / "tools"))
-from build_iso import IsoExtent, parse_iso9660_files  # noqa: E402
+from build_iso import DEFAULT_ISOS, IsoExtent, parse_iso9660_files  # noqa: E402
 from repack_assets import load_lz4_lib, parse_stream_ccs  # noqa: E402
+from setup import toolchain_exe  # noqa: E402
+
+QUARANTINE_ISO = ROOT / DEFAULT_ISOS["quarantine"]
 
 
 class CheckRunner:
@@ -121,7 +123,7 @@ def verify_elf_and_overlays(r: CheckRunner) -> None:
             f"PT_LOAD vaddr=0x{p_vaddr:08X} off=0x{p_off:X} filesz=0x{p_filesz:X} memsz=0x{p_memsz:X} flags=0x{p_flags:X}",
         )
 
-    nm_bin = ROOT / "tools/toolchain/ps2dev/ps2dev/ee/bin/mips64r5900el-ps2-elf-nm.exe"
+    nm_bin = ROOT / toolchain_exe("mips64r5900el-ps2-elf-nm")
     nm_out = subprocess.check_output([str(nm_bin), str(full_elf)], text=True)
     syms: Dict[str, Tuple[int, str]] = {}
     for line in nm_out.splitlines():
@@ -510,6 +512,7 @@ def verify_codebase_cleanliness(r: CheckRunner) -> None:
         ("__MWERKS__", "__MWERKS__ guards"),
         ("DroppedDouble", "DroppedDouble stubs"),
         ("#pragma ", "obsolete MWCC #pragmas"),
+        ("FAKEMATCH", "legacy FAKEMATCH comments"),
     ]:
         out = subprocess.run(
             ["git", "grep", "-l", pat, "src/source/", "src/system/", "include/"],

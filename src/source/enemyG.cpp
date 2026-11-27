@@ -1363,7 +1363,6 @@ void ccEnemyG::moveGold()
     }
 }
 
-// FAKEMATCH: preserve mul.s operand order in MWCC 3.0b38
 inline float MulF(float a, float b)
 {
     return a * b;

@@ -4,13 +4,13 @@ Build the unified 4-in-1 .hack//IMOQ Super-ROM PlayStation 2 DVD-9 ISO image.
 
 Combines:
   - Newly compiled boot ELF (build/SLUS_205.64) and MWo3 overlays (build/DATA/*.PRG)
-  - Quarantine retail ISO as the base disc (DATA.BIN, SNDDATA.BIN, ICON.BIN, BGM.BIN,
-    MODULES/*.IRX, IOPRP243.IMG, VOICE2/VOICE2_E all 21 PCs, Vol 4 assets, etc.)
-  - Infection retail ISO: PSS/OPENING.PSS, STREAM/STR1.BIN (JP), VOICE/EVVOL1.BIN, VOICE_E/EVVOL1_E.BIN
-  - Mutation retail ISO:  PSS/OPENING2.PSS, STREAM/STR2.BIN (JP), VOICE/EVVOL2.BIN, VOICE_E/EVVOL2_E.BIN
-  - Outbreak retail ISO:  PSS/OPENING3.PSS, STREAM/STR3E.BIN (647 MB dual-audio JP+EN!),
-                          VOICE/EVVOL3.BIN, VOICE_E/EVVOL3_E.BIN, VOICE/BOSSTALK.BIN,
-                          VOICE_E/BSTALK_E.BIN, VOICE_E/MIAE.BIN
+  - Repacked LZ4-HC DATA/DATA.BIN and all 6 unified dual-audio STREAM/*.BIN banks from tools/repack_assets.py
+  - quarantine.iso as the base disc (SNDDATA.BIN, ICON.BIN, BGM.BIN, MODULES/*.IRX,
+    IOPRP243.IMG, VOICE2/VOICE2_E all 21 PCs, Vol 4 assets, etc.)
+  - infection.iso: PSS/OPENING.PSS, VOICE/EVVOL1.BIN, VOICE_E/EVVOL1_E.BIN
+  - mutation.iso:  PSS/OPENING2.PSS, VOICE/EVVOL2.BIN, VOICE_E/EVVOL2_E.BIN
+  - outbreak.iso:  PSS/OPENING3.PSS, VOICE/EVVOL3.BIN, VOICE_E/EVVOL3_E.BIN,
+                   VOICE/BOSSTALK.BIN, VOICE_E/BSTALK_E.BIN, VOICE_E/MIAE.BIN
 
 Produces a strictly ECMA-119 ISO9660-compliant PS2 DVD-9 image by streaming files in
 4 MiB chunks directly from the 4 retail ISOs (minimal RAM usage, no temp extraction).
@@ -33,10 +33,10 @@ COPY_CHUNK_BYTES = 4 * 1024 * 1024  # 4 MiB streaming buffer
 DVD9_MAX_SECTORS = 4_173_824        # ~8.54 GB PS2 DVD-9 ceiling
 
 DEFAULT_ISOS = {
-    "infection": "Dot Hack Part 1 - Infection (USA) (En,Ja).iso",
-    "mutation": "Dot Hack Part 2 - Mutation (USA).iso",
-    "outbreak": "Dot Hack Part 3 - Outbreak (USA).iso",
-    "quarantine": "Dot Hack Part 4 - Quarantine (USA).iso",
+    "infection": "infection.iso",
+    "mutation": "mutation.iso",
+    "outbreak": "outbreak.iso",
+    "quarantine": "quarantine.iso",
 }
 
 # Files pulled from Infection, Mutation, and Outbreak ISOs (overriding or supplementing Quarantine)

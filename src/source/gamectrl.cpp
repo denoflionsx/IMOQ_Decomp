@@ -767,7 +767,6 @@ ccChar* ccSelectTarget(int f)
                             }
                         }
                         else if (cmnd->base->type & 0xE0) {
-                            // FAKEMATCH
                             cset = 1;
                         }
                         else if (cmnd->base->type) {
