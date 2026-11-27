@@ -38,7 +38,6 @@ inline constexpr int kServerCount = 5;
 inline constexpr int kTownCount = 5;
 inline constexpr int kDungeonTypeCount = 11;
 inline constexpr int kGruntyGrowthSlots = 5;
-inline constexpr int kEnemyTypeCount = 313;
 // Chaos Gate keyword IDs: one bit each in ccSaveData::wordList
 inline constexpr int kKeywordCount = 480;
 
