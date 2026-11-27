@@ -5558,6 +5558,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         scFadeDef->EntryFlash(8, 0x602080ff);
                         SetAffectColor(ch, 0x2080ff, 65);
                         ccBreathThread(5);
+                        [[fallthrough]];
                     case 2:
                         SetAffectColor(ch, 0x2080ff, 65);
                         break;
@@ -5568,6 +5569,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         scFadeDef->EntryFlash(8, 0x608080ff);
                         SetAffectColor(ch, 0x8080ff, 65);
                         ccBreathThread(5);
+                        [[fallthrough]];
                     case 4:
                         SetAffectColor(ch, 0x8080ff, 65);
                         break;
@@ -5578,6 +5580,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         scFadeDef->EntryFlash(8, 0x6000ffff);
                         SetAffectColor(ch, 0x40c8ff, 65);
                         ccBreathThread(5);
+                        [[fallthrough]];
                     case 6:
                         SetAffectColor(ch, 0x40c8ff, 65);
                         break;
@@ -8023,6 +8026,7 @@ void ccEntryEventMng()
             break;
         case 1:
             ccSetDog();
+            [[fallthrough]];
         case 2:
         case 3:
         // Town 4 gets its random NPCs too

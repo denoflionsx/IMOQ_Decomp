@@ -2027,6 +2027,7 @@ void ccBoss03::OnThinkDash()
         actProccess++;
 
         ccSeOn3D(0xE5, pos);
+        [[fallthrough]];
     case 1:
 
         if ((actCount & 3) == 3) {

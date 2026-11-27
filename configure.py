@@ -80,7 +80,7 @@ COMMON_OPT_FLAGS = (
 )
 COMMON_WARN_FLAGS = (
     '-Wall -Wno-write-strings -Wno-multichar '
-    '-Wno-sign-compare -Wno-switch'
+    '-Wimplicit-fallthrough -Wno-sign-compare'
 )
 
 C_FLAGS = f'{COMMON_ARCH_FLAGS} {COMMON_OPT_FLAGS} -std=gnu17 -fgnu89-inline -Iinclude -Isrc -Wno-implicit-function-declaration'

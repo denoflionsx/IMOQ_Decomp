@@ -489,6 +489,7 @@ void kyviaCore::Action()
 
             actProccess++;
             OffSet[2] = 0.0f;
+            [[fallthrough]];
         case 3:
 
             Alpha -= 0.02f;

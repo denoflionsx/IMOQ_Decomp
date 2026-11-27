@@ -4711,6 +4711,7 @@ void ccThMenu(void* data)
             break;
         case 84:
             ccMenu->ItemBoxMenuT();
+            [[fallthrough]];
         case 85:
             ccMenu->ItemBoxMenuT();
             break;
@@ -7605,6 +7606,7 @@ void ccMenuCtrl::TargetMenu()
         subTarget.clear();
 
         proccess++;
+        [[fallthrough]];
     case 1:
         tt = 0;
         tr = 0.0f;
@@ -8229,6 +8231,7 @@ void ccMenuCtrl::DataDrainMenu()
         Disp();
         ccBreathThread(1);
     }
+        [[fallthrough]];
     case 1:
         if (saveData->erosion / 2 < rand() % 100) {
             proccess = proccess + 1;
@@ -9076,6 +9079,7 @@ void ccMenuCtrl::StatusMenu()
         exceptionDisp = 1;
         cf = 1;
         proccess++;
+        [[fallthrough]];
     case 1:
         if (ccPartyManager.num > 1) {
             pn = ccPartyManager.num;
@@ -9775,6 +9779,7 @@ void ccMenuCtrl::EquipmentMenu()
 
         proccess++;
         cf = 1;
+        [[fallthrough]];
     case 1:
         i = ml->page;
         if (ccSys->pad[0].push & 8) {
@@ -10089,6 +10094,7 @@ void ccMenuCtrl::EquipmentMenu()
         else {
             proccess--;
         }
+        [[fallthrough]];
     case 10:
         if (menuStatus == 0) {
             char* strw;
@@ -10593,6 +10599,7 @@ void ccMenuCtrl::EquipStatusMenu()
         ml->sy = 0;
         i = 1;
         proccess++;
+        [[fallthrough]];
     case 1:
         if (ml->sx == 0 && ml->sy == 0) {
             if (ccSys->pad[0].repeat & 0x2000) {
@@ -11049,6 +11056,7 @@ void ccMenuCtrl::PartyInMenu()
         menuStatus = 1;
         exceptionDisp = 1;
         proccess++;
+        [[fallthrough]];
     case 2:
         SelectScr(0, 0, 0);
         y = 0;
@@ -12136,6 +12144,7 @@ void ccMenuCtrl::VibrationMenu()
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         exceptionDisp = 1;
         proccess++;
+        [[fallthrough]];
     case 1:
         Select(0, 0, 0);
         i = OkCancelPush();
@@ -12583,6 +12592,7 @@ void ccMenuCtrl::DataDrainDemoMenu()
         exceptionDisp = 1;
         proccess++;
     }
+        [[fallthrough]];
     case 1: {
         int i;
         Select(0, 0, 0);
@@ -12672,6 +12682,7 @@ void ccMenuCtrl::VoiceMenu()
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         exceptionDisp = 1;
         proccess++;
+        [[fallthrough]];
 
     case 1:
         Select(0, 0, 0);
@@ -12757,6 +12768,7 @@ void ccMenuCtrl::StrwinMenu()
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         exceptionDisp = 1;
         proccess++;
+        [[fallthrough]];
 
     case 1:
         Select(0, 0, 0);
@@ -18693,6 +18705,7 @@ void ccMenuCtrl::BuyMenu()
         }
 
         proccess++;
+        [[fallthrough]];
     case 1:
         int i;
 
@@ -19182,6 +19195,7 @@ void ccMenuCtrl::RecordMenu()
         ml->sx = 4;
         waitCount = 0;
         proccess++;
+        [[fallthrough]];
     case 1:
 
         if (menuStatus == 0 && waitCount == 0) {
@@ -20541,6 +20555,7 @@ void ccMenuCtrl::GtRandomMenu()
         bgStatus = 1;
         exceptionDisp = 0;
         proccess++;
+        [[fallthrough]];
     case 1:
         my = 0;
         for (i = 0; i < 480; i++) {
@@ -20774,6 +20789,7 @@ void ccMenuCtrl::GtNewMenu()
         temp[5] = 0;
         reverseHead = 0;
         proccess++;
+        [[fallthrough]];
     case 1:
         strI = gtNewInfo[0];
         ChangeInfo2(ccKanjiStrSeparate(strI, 0), ccKanjiStrSeparate(strI, 1));
