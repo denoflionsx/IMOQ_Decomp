@@ -29,6 +29,11 @@ public:
         return blocks_.size() * blockSize_;
     }
 
+    int BlockSize() const
+    {
+        return blockSize_;
+    }
+
     // Adds a block and returns its first element.
     T* Grow()
     {
@@ -72,6 +77,11 @@ public:
     T* Grow()
     {
         return pool_->Grow();
+    }
+
+    int BlockSize() const
+    {
+        return pool_->BlockSize();
     }
 
 private:
