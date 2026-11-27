@@ -3,12 +3,6 @@
 #include "source/desktop_media.h"
 #include "source/walltbl.h"
 
-// Unlockable wallpapers
-int ORIGINAL_WALL_1 = 49;
-int ORIGINAL_WALL_2 = 50;
-int ORIGINAL_WALL_3 = 51;
-int MAX_WALL_NUM = ORIGINAL_WALL_1;
-
 ccFileList wall00[2] = { { 3, "XDDWAL00.CCS" }, { -1, 0 } };
 ccFileList wall01[2] = { { 3, "XDDWAL01.CCS" }, { -1, 0 } };
 ccFileList wall02[2] = { { 3, "XDDWAL02.CCS" }, { -1, 0 } };

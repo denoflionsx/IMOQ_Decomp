@@ -3,7 +3,6 @@
 #include "source/desktop_media.h"
 #include "source/wavetbl.h"
 
-int MAX_WAVE_NUM = 50;
 
 WaveData Wave[] = {
     { "BGM 01", 3, 10, 0, "Field\0Grassland Noon", 0 },
