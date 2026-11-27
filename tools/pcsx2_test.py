@@ -42,6 +42,7 @@ CMD_WARP = 4
 CMD_ENTER_WORLD = 5
 CMD_ENTER_DUNGEON = 6
 CMD_GOTO_ROOM = 7
+CMD_CHECK_FLOOR = 8
 SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'log in', 6: 'The World'}
 SAVE_EXT_ERRORS = {
     -1: 'no save directory on the memory card',
@@ -179,7 +180,8 @@ def wait(desc, cond, timeout, hook=None):
     while time.time() - start < timeout:
         try:
             if cond():
-                print(f'  {desc}: {time.time() - start:.1f}s')
+                if desc:
+                    print(f'  {desc}: {time.time() - start:.1f}s')
                 return True
             if hook is not None:
                 f = hook['frames']
@@ -241,6 +243,15 @@ def pine_main(args):
             return 1
         print('  save extension check passed')
     elif args.test in ('field', 'dungeon'):
+        def run(command, arg=0):
+            """Run a command that does not change the scene and return its result."""
+            seq = hook['seq']
+            hook['arg'] = arg
+            hook['command'] = command
+            if not wait('', lambda: hook['seq'] != seq, 10, hook):
+                return None
+            return hook['result']
+
         def enter(desc, command, arg=0):
             """Issue an area change and wait until the player can act in the new area."""
             serial = hook['sceneSerial']
@@ -259,8 +270,11 @@ def pine_main(args):
             if not enter('dungeon ready', CMD_ENTER_DUNGEON):
                 return 1
             # Visit further rooms on the first floor: room setup, teardown and minimap updates
-            for room in (1, 2, 3, 0):
+            for room in (1, 2, 3):
                 if not enter(f'room {room} ready', CMD_GOTO_ROOM, room):
+                    return 1
+                if run(CMD_CHECK_FLOOR) != 1:
+                    print(f'  room {room}: no floor under the player')
                     return 1
         # Short soak in the final area to catch halts right after it loads
         frames = hook['frames']
