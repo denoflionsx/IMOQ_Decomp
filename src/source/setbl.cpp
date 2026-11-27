@@ -1,5 +1,7 @@
 #include "source/sndlib.h"
 #include "source/setbl.h"
+#include "source/constants.h"
+#include <iterator>
 
 // Effect codes, notes, velocities per member and enemy category
 
@@ -112,10 +114,12 @@ static SE_NT spc20SeData[SpcSoundSlotCount] = {
     { 29, 0, 0, 0 }, { 33, 0, 0, 0 },  { 38, 0, 0, 0 }, { 251, 0, 0, 0 },  { 251, 0, 0, 0 },  { -1, -1, -1, 0 },
 };
 
-SE_NT* spcSeTbl[22] = {
+// One sound set per character, then a null terminator
+SE_NT* spcSeTbl[] = {
     spc0SeData,  spc1SeData,  spc2SeData,  spc3SeData,  spc4SeData,  spc5SeData,  spc6SeData,  spc7SeData,  spc8SeData,  spc9SeData,  spc10SeData,
     spc11SeData, spc12SeData, spc13SeData, spc14SeData, spc15SeData, spc16SeData, spc17SeData, spc18SeData, spc19SeData, spc20SeData, 0,
 };
+static_assert(std::size(spcSeTbl) == imoq::kTotalCharacterCount + 1);
 
 static SE_NT cateGob[] = {
     { -1, 0, 0, 0 },  { 204, 0, 0, 0 }, { 171, 0, 0, 0 },  { 170, 0, 0, 0 }, { 170, 55, 0, 0 }, { 160, 0, 0, 0 }, { 161, 62, 0, 0 },

@@ -1,4 +1,5 @@
 #include "source/charitem.h"
+#include "source/constants.h"
 
 static ccItemList playerDefaultItemListVol[4][24] = {
     // Volume 1
@@ -33,7 +34,7 @@ ccItemList playerDefaultImportantItemList[24] = {
     { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 },
 };
 
-static ccItemList spcDefaultItemListVol[4][21][10] = {
+static ccItemList spcDefaultItemListVol[imoq::kVolumeCount][imoq::kTotalCharacterCount][imoq::kDefaultSpcItemSlots] = {
     // Volume 1
     {
         { { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 }, { -1, -1, 0 } },

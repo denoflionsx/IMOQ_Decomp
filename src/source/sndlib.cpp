@@ -32,6 +32,7 @@
 #include <iterator>
 #include "source/skilltbl.h"
 #include "imoq/text.h"
+#include "source/constants.h"
 
 static int looptest;
 // Unused
@@ -1478,27 +1479,30 @@ int ccWordsPlay(int code, ccChar* cp)
     return 0;
 }
 
-static VOICE_DATA* voiceData[21] = {
+static VOICE_DATA* voiceData[] = {
     voiceKiteTbl,    voiceMiaTbl,   voiceOrkaTbl, voiceMerlawTbl, voiceSunaTbl,   voiceUsagiTbl,   voiceValTbl,
     voiceGettyouTbl, voicePiroTbl,  voiceWaizTbl, voiceElkuTbl,   voiceNatumeTbl, voiceReichelTbl, voiceGaruTbl,
     voiceRyoukoTbl,  voiceBlackTbl, voiceMistTbl, voiceHerubaTbl, voiceSpc18Tbl,  voiceSpc19Tbl,   voiceSpc20Tbl,
 };
+static_assert(std::size(voiceData) == imoq::kTotalCharacterCount);
 
-static char* spcVoiceData[21] = {
+static char* spcVoiceData[] = {
     "cdrom0:\\VOICE2\\SPC00.BIN", "cdrom0:\\VOICE2\\SPC01.BIN", "cdrom0:\\VOICE2\\SPC02.BIN", "cdrom0:\\VOICE2\\SPC03.BIN", "cdrom0:\\VOICE2\\SPC04.BIN",
     "cdrom0:\\VOICE2\\SPC05.BIN", "cdrom0:\\VOICE2\\SPC06.BIN", "cdrom0:\\VOICE2\\SPC07.BIN", "cdrom0:\\VOICE2\\SPC08.BIN", "cdrom0:\\VOICE2\\SPC09.BIN",
     "cdrom0:\\VOICE2\\SPC10.BIN", "cdrom0:\\VOICE2\\SPC11.BIN", "cdrom0:\\VOICE2\\SPC12.BIN", "cdrom0:\\VOICE2\\SPC13.BIN", "cdrom0:\\VOICE2\\SPC14.BIN",
     "cdrom0:\\VOICE2\\SPC15.BIN", "cdrom0:\\VOICE2\\SPC16.BIN", "cdrom0:\\VOICE2\\SPC17.BIN", "cdrom0:\\VOICE2\\SPC18.BIN", "cdrom0:\\VOICE2\\SPC19.BIN",
     "cdrom0:\\VOICE2\\SPC20.BIN",
 };
+static_assert(std::size(spcVoiceData) == imoq::kTotalCharacterCount);
 
-static VOICE_DATA* voiceDataE[21] = {
+static VOICE_DATA* voiceDataE[] = {
     voiceKiteTblE,    voiceMiaTblE,   voiceOrkaTblE, voiceMerlawTblE, voiceSunaTblE,   voiceUsagiTblE,   voiceValTblE,
     voiceGettyouTblE, voicePiroTblE,  voiceWaizTblE, voiceElkuTblE,   voiceNatumeTblE, voiceReichelTblE, voiceGaruTblE,
     voiceRyoukoTblE,  voiceBlackTblE, voiceMistTblE, voiceHerubaTblE, voiceSpc18TblE,  voiceSpc19TblE,   voiceSpc20TblE,
 };
+static_assert(std::size(voiceDataE) == imoq::kTotalCharacterCount);
 
-static char* spcVoiceDataE[21] = {
+static char* spcVoiceDataE[] = {
     "cdrom0:\\VOICE2_E\\SPC00_E.BIN", "cdrom0:\\VOICE2_E\\SPC01_E.BIN", "cdrom0:\\VOICE2_E\\SPC02_E.BIN", "cdrom0:\\VOICE2_E\\SPC03_E.BIN",
     "cdrom0:\\VOICE2_E\\SPC04_E.BIN", "cdrom0:\\VOICE2_E\\SPC05_E.BIN", "cdrom0:\\VOICE2_E\\SPC06_E.BIN", "cdrom0:\\VOICE2_E\\SPC07_E.BIN",
     "cdrom0:\\VOICE2_E\\SPC08_E.BIN", "cdrom0:\\VOICE2_E\\SPC09_E.BIN", "cdrom0:\\VOICE2_E\\SPC10_E.BIN", "cdrom0:\\VOICE2_E\\SPC11_E.BIN",
@@ -1506,6 +1510,7 @@ static char* spcVoiceDataE[21] = {
     "cdrom0:\\VOICE2_E\\SPC16_E.BIN", "cdrom0:\\VOICE2_E\\SPC17_E.BIN", "cdrom0:\\VOICE2_E\\SPC18_E.BIN", "cdrom0:\\VOICE2_E\\SPC19_E.BIN",
     "cdrom0:\\VOICE2_E\\SPC20_E.BIN",
 };
+static_assert(std::size(spcVoiceDataE) == imoq::kTotalCharacterCount);
 
 void skillVoicePlay()
 {
