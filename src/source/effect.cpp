@@ -1187,7 +1187,7 @@ void ccEffect::Main()
         float t;
         sceVu0FVECTOR pp;
         sceVu0FMATRIX mm;
-        int atr;
+        int atr = 0;
 
         if (cnt == 0) {
             offset[3] = -500.0f;
@@ -3646,7 +3646,7 @@ ccEffect* effHitMarkStr(float* pos, float* rot, ccLayer* layerPtr)
 ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker)
 {
     ccEffect* eff;
-    float size;
+    float size = 0.0f;
     sceVu0FVECTOR pos, rot, a, b, scale;
 
     if (!ccCheckTarget(target)) {
@@ -3941,7 +3941,7 @@ ccEffect* effStackRangeRing(float* pos, int range)
 ccEffect* effAfterDrain(ccChar* target, int size)
 {
     ccEffect* eff;
-    int t;
+    int t = 0;
 
     if (size == -1) {
         switch (ccCheckObjectSize(target)) {
@@ -4111,7 +4111,7 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
 ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
 {
     ccParticleGenerator* gp;
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn, i, ts, tf;
@@ -4369,7 +4369,7 @@ int ccEffPawSmoke(ccChar* tp, float speed)
 
 ccEffect* effIceRock(float* p, float* r, float v, float s, int n)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FVECTOR scale;
     sceVu0FMATRIX m;
@@ -4503,7 +4503,7 @@ ccEffect* effSanity(ccChar* tp)
 ccEffect* effProtect(ccChar* target, int sw, int size)
 {
     ccEffect* eff;
-    int t;
+    int t = 0;
 
     if (size == -1) {
         switch (ccCheckObjectSize(target)) {
@@ -4595,7 +4595,7 @@ static inline void InitFragment(ccEffect* eff, float* p, float* a, float speed, 
 
 ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
@@ -4627,7 +4627,7 @@ ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c)
 
 ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
@@ -4659,7 +4659,7 @@ ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c
 
 ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
@@ -4691,7 +4691,7 @@ ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c)
 
 ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
@@ -5032,13 +5032,13 @@ int effMagicAttackSign(ccChar* tp, int atr)
 
 ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, int atr)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn, i;
     int life = -1;
     float x;
-    int p1;
+    int p1 = 0;
     int p2 = -1;
     int p3 = -1;
     ccEff* tex;
@@ -5128,12 +5128,12 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
 
 ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn, i;
     float x;
-    int p1;
+    int p1 = 0;
     int p2 = -1;
     int p3 = -1;
 
@@ -5434,7 +5434,7 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
 
 ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn, i, t;
@@ -6153,7 +6153,7 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
     ccParticleGenerator* gp;
     sceVu0FVECTOR p;
     int i;
-    TornadeClut c;
+    TornadeClut c = {};
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -6286,7 +6286,7 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
     sceVu0FVECTOR pos;
     int i;
     sceVu0FVECTOR p;
-    TornadeClut c;
+    TornadeClut c = {};
 
     ccTransPosFW2LW(pos, tpos);
 
@@ -6444,7 +6444,7 @@ void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int)
 ccEffect* effDarkSmoke(float* p, float* r, float v, int n)
 {
     ccParticleGenerator* gp;
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
@@ -6490,15 +6490,15 @@ ccEffect* effDarkSmoke(float* p, float* r, float v, int n)
 
 ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
     int i;
-    int tex;
+    int tex = 0;
     int pat = 0, clt = 0;
     float x;
-    float sc;
+    float sc = 0.0f;
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -6585,7 +6585,7 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
 
 ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
@@ -6728,10 +6728,10 @@ void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
 {
     ccEffect* eff;
     ccEff* tex;
-    float s;
+    float s = 0.0f;
     int rn;
     int p1;
-    int en;
+    int en = 0;
     int tn;
 
     rn = rand() >> 3;
@@ -6873,7 +6873,7 @@ static float effIV = -4.0f;
 void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wait)
 {
     ccEffect* eff;
-    float sc;
+    float sc = 0.0f;
     float rr;
     float rz;
     float d1;
@@ -6884,7 +6884,7 @@ void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wai
     sceVu0FVECTOR ap;
     int rn;
     int p1;
-    int en;
+    int en = 0;
     ccEff* tex;
     rn = rand() >> 3;
     p1 = rn & 3;
@@ -6978,7 +6978,7 @@ void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wai
 ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
@@ -7034,7 +7034,7 @@ ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n)
 ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
@@ -7088,7 +7088,7 @@ ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n)
 ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     ccEff* tex;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
@@ -7144,7 +7144,7 @@ ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
 
 ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n)
 {
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
@@ -7192,7 +7192,7 @@ ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n)
 ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR a;
     sceVu0FMATRIX m;
     int rn;
@@ -7374,7 +7374,7 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
 {
     ccEffect* eff;
     sceVu0FVECTOR tp;
-    int en;
+    int en = 0;
 
     eff = effc->NewEffect(-24, 0);
 
@@ -7425,14 +7425,14 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
 ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
 {
     ccParticleGenerator* gp;
-    ccEffect* eff;
+    ccEffect* eff = nullptr;
     sceVu0FVECTOR av;
     sceVu0FVECTOR bv;
     sceVu0FVECTOR p;
     sceVu0FVECTOR q;
     sceVu0FMATRIX mat;
-    int en;
-    int tn;
+    int en = 0;
+    int tn = 0;
     int rn;
     int i;
     float f;

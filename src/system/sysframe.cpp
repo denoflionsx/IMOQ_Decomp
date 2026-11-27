@@ -169,9 +169,9 @@ ccFrameBuffer::ccFrameBuffer()
 // Block address of pixel (fx, fy)
 signed short ccGetBuffAdrs(unsigned char type, short fx, short fy)
 {
-    const signed char* btbl;
-    unsigned int dx;
-    unsigned int dy;
+    const signed char* btbl = nullptr;
+    unsigned int dx = 0;
+    unsigned int dy = 0;
 
     switch (type) {
     case PSMCT32:

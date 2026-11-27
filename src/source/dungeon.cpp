@@ -3336,8 +3336,8 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
 {
     int i;
     int j;
-    int door;
-    int roomsize;
+    int door = 0;
+    int roomsize = 0;
     int exit;
     float blocksize;
     int s;
@@ -3416,8 +3416,8 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
 {
     int i;
     int j;
-    int door;
-    int roomsize;
+    int door = 0;
+    int roomsize = 0;
     int exit;
     float blocksize;
 
@@ -3553,10 +3553,10 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
 {
     int i;
     int j;
-    int roomsize;
-    int loopsize;
-    int door;
-    int ofs;
+    int roomsize = 0;
+    int loopsize = 0;
+    int door = 0;
+    int ofs = 0;
     if (exitSize[d] == 0x80) {
         return 0;
     }
@@ -3693,8 +3693,8 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
 
 unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
 {
-    int roomsize;
-    int door;
+    int roomsize = 0;
+    int door = 0;
     int d;
     d = 0;
 
@@ -4737,7 +4737,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     int r;
     int exit;
     int idx;
-    int roomsize;
+    int roomsize = 0;
     int ret;
     unsigned char direc;
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
@@ -4992,8 +4992,8 @@ void DUNGEON::MakeRealMap()
     int i;
     int j;
     int k;
-    int door;
-    int roomsize;
+    int door = 0;
+    int roomsize = 0;
     for (i = 0; i < maxFloor * 15; i++) {
         if (roomdata[i].floor == level) {
             switch (roomdata[i].size) {
@@ -5516,7 +5516,7 @@ void DUNGEON::EntryBreakObject()
 {
     int i;
     ROOMDATA* roomdata;
-    int objType[4];
+    int objType[4] = {};
 
     if (type == 8 || type == 9) {
         return;
@@ -8374,9 +8374,9 @@ int DUNGEON::MakeMiniMap(int here)
     int ret;
     int sx;
     int sy;
-    int step;
-    float x;
-    float y;
+    int step = 0;
+    float x = 0.0f;
+    float y = 0.0f;
     float length;
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR p2 = { 0.0f, 0.0f, 0.0f, 1.0f };
@@ -8537,7 +8537,7 @@ void DUNGEON::DrawBG(int here)
     static sceVu0FVECTOR rot2 = { 0.0f, 0.0f, 0.0f, 1.0f };
     static sceVu0FVECTOR rot3 = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR scale;
-    ccMaterial* mat;
+    ccMaterial* mat = nullptr;
     if (type == 8 || type == 9) {
         BGPos[0] = pos[level][here][0];
         BGPos[1] = pos[level][here][1];
@@ -8764,7 +8764,7 @@ void DUNGEON::GetStartPosition(float* p)
 void DUNGEON::GetRoom2DPos(int* pos2d)
 {
     int here;
-    int size;
+    int size = 0;
     int ret;
     sceVu0FVECTOR tmp;
 

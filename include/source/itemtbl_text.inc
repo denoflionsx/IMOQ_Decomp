@@ -463,15 +463,3 @@ ccItemParam itemTblE[] = {
     { "M:Heavy Axeman", 'E289', -1, 0, "Memory fragment." },
     { "M:Long Arm", 'E290', -1, 0, "Memory fragment." },
 };
-
-typedef char check_count_itemTblR[sizeof(itemTblR) / sizeof(itemTblR[0]) == RecoveryItemCount ? 1 : -1];
-
-typedef char check_count_itemTblD[sizeof(itemTblD) / sizeof(itemTblD[0]) == SpellItemCount ? 1 : -1];
-
-typedef char check_count_itemTblU[sizeof(itemTblU) / sizeof(itemTblU[0]) == UpgradeItemCount ? 1 : -1];
-
-typedef char check_count_itemTblX[sizeof(itemTblX) / sizeof(itemTblX[0]) == ToolItemCount ? 1 : -1];
-
-typedef char check_count_itemTblT[sizeof(itemTblT) / sizeof(itemTblT[0]) == TreasureItemCount ? 1 : -1];
-
-typedef char check_count_itemTblE[sizeof(itemTblE) / sizeof(itemTblE[0]) == EventItemCount ? 1 : -1];

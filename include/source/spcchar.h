@@ -65,7 +65,7 @@ public:
     /* 0x1F0 */ ccTscb* tptr;
 
     ccSpcChar();
-    ~ccSpcChar();
+    virtual ~ccSpcChar();
     void SetActNum(int n);
     void SetActNumOld(int n);
     void EquipWeapon();

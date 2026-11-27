@@ -1,3 +1,9 @@
+#include <iterator>
 #include "source/enetable.h"
 
 #include "source/gimtbl_text.inc"
+
+int ccGetGimmickCount()
+{
+    return static_cast<int>(std::size(gimmickTbl));
+}

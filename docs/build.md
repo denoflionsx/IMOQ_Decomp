@@ -10,6 +10,15 @@ The `IMOQ` branch drops Metrowerks CodeWarrior matching in favor of the modern `
 - **Assembler & VU1 Microcode**: GNU Binutils 2.45.1 (`mips64r5900el-ps2-elf-as -call_nonpic`) and `dvp-as` 2.45.1 (produces bit-exact 15,120-byte VU1 microcode from `src/system/ccInitDL.dsm`)
 - **Precompiled Headers**: `include/prefix.pch` and `include/prefix_libcc3d.pch` built as GCC `.gch`
 
+## Modern C++20 Architecture & Modability
+
+The game and engine sources (`src/source/`, `src/system/`) compile warning-free under C++20 and replace legacy fixed-cap PS2 boilerplate with modular, data-driven structures while preserving PS2 binary/hardware/save (`ccSaveData`) compatibility:
+
+- **Freestanding C++20 Core Utilities**: [include/msl_vector.h](../include/msl_vector.h) provides a clean freestanding C++20 `std::vector<T>` (`if constexpr` trivial-copy fast paths, move semantics, `emplace_back`, `reserve`, `resize`, `empty`, `const` overloads) replacing Metrowerks MSL; [include/source/registry.h](../include/source/registry.h) adds `imoq::Span<T>`, `Clamp`/`Min`/`Max`, and bounds-checked bitset helpers.
+- **Virtual Polymorphic Hierarchies & Factory Tables**: All polymorphic base classes (`ROOTTOWN`, `EVENTAREA`, `ccSpcChar`, `ccEntryObj`, `Data_Control`, `ccPrimRadiate`) declare `virtual` destructors, eliminating type-switching deletion blocks in [src/source/world_man.cpp](../src/source/world_man.cpp) and replacing town/event-area instantiation switches with `constexpr` factory tables.
+- **Dynamic Loaders & Manager Pools**: Arbitrary static caps have been replaced with dynamic `std::vector` storage in the scene file loader ([src/source/filelib.cpp](../src/source/filelib.cpp), removing the 128-file `ccHalt` and 16 direct-CCS limits), cutscene stream loader ([include/source/stream.h](../include/source/stream.h) / [src/source/stream.cpp](../src/source/stream.cpp), removing 16-part and 4-preload limits), effect/boss-effect managers ([include/source/effect2.h](../include/source/effect2.h), [include/source/bosseff.h](../include/source/bosseff.h)), BBS thread manager ([include/source/bbs.h](../include/source/bbs.h)), and area entity registration pools ([src/source/entctrl.cpp](../src/source/entctrl.cpp), with clean overlay-exit teardown).
+- **Data-Driven Content Tables**: Item, equipment, skill, enemy, boss, gimmick, NPC, BBS, stream, movie, BGM wave, wallpaper, and web news counts and lookups derive dynamically from array sizes via `std::size` and `imoq::Span` accessors (`ccGetItemTable`, `ccGetEquipTable`, `ccGetSkillCount`, `ccGetEnemyCount`, `ccGetBossCount`, `ccGetGimmickCount`, `ccGetNpcCount`, `ccGetBbsThreadCount`, `ccGetStreamCount`, `ccGetMovieCount`, `ccGetWallCount`, `ccGetHtmlCount`) rather than hardcoded counts or parallel limit enums.
+
 ## Overlay & Memory Layout
 
 [configure.py](../configure.py) generates a GNU LD linker script (`build/link.ld`) from [config/layout.toml](../config/layout.toml) that links the resident main program (`0x00100000`) and all four `MWo3` overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) in one pass at a shared overlay base address:

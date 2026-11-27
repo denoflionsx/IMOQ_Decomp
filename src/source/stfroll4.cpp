@@ -1,3 +1,4 @@
+#include <iterator>
 #include "libvu0.h"
 #include "math.h"
 #include "msl_vector.h"
@@ -6,6 +7,7 @@
 #include "source/camera.h"
 #include "source/effect2.h"
 #include "source/particle.h"
+#include "source/registry.h"
 #include "source/sndlib.h"
 #include "source/srdata4.h"
 #include "source/stfroll.h"
@@ -71,44 +73,43 @@ static_assert(sizeof(StfRoll4Spline) == 0x80);
 
 class StfRoll4Ctrl {
 public:
-    /* 0x000 */ std::vector<StfRoll4Text*> creditList;
-    /* 0x00C */ std::vector<StfRoll4Spline*> splineList;
-    /* 0x018 */ std::vector<std::vector<StfRoll4Spline*>::iterator> delList;
-    /* 0x024 */ StfRoll4Spline* bookSpline;
-    /* 0x028 */ float scrollSpeed;
-    /* 0x02C */ int holdTimer;
-    /* 0x030 */ int bookDelay;
-    /* 0x034 */ int bookReady;
-    /* 0x038 */ ccMask* logoMask;
-    /* 0x03C */ ccLayer* logoLayer;
-    /* 0x040 */ ccLayer* textLayer;
-    /* 0x044 */ ccKanji* kanji;
-    /* 0x048 */ ccAnm* anm;
-    /* 0x04C */ ccCam* cam;
-    /* 0x050 */ sceVu0FVECTOR camView;
-    /* 0x060 */ sceVu0FVECTOR camPos;
-    /* 0x070 */ sceVu0FVECTOR anmPos;
-    /* 0x080 */ sceVu0FVECTOR anmRot;
-    /* 0x090 */ sceVu0FMATRIX workMat;
-    /* 0x0D0 */ ccParticleGenerator* bgGen[2];
-    /* 0x0D8 */ ccParticleGenerator* reservedGen[10];
-    /* 0x100 */ int creditIdx;
-    /* 0x104 */ int kanjiNum;
-    /* 0x108 */ unsigned char exitFlag;
-    /* 0x10C */ int fontHeight;
-    /* 0x110 */ int lineSpace;
-    /* 0x114 */ unsigned char creditEnd;
-    /* 0x118 */ int textPhase;
-    /* 0x11C */ int scenePhase;
-    /* 0x120 */ float fadeStep;
-    /* 0x124 */ float fadeAlpha;
-    /* 0x128 */ int sceneTimer;
-    /* 0x12C */ int addTimer;
-    /* 0x130 */ int addCount;
-    /* 0x134 */ int addMax;
-    /* 0x138 */ int ringDone;
-    /* 0x13C */ int logoDelay;
-    /* 0x140 */ int endTimer;
+    std::vector<StfRoll4Text*> creditList;
+    std::vector<StfRoll4Spline*> splineList;
+    StfRoll4Spline* bookSpline;
+    float scrollSpeed;
+    int holdTimer;
+    int bookDelay;
+    int bookReady;
+    ccMask* logoMask;
+    ccLayer* logoLayer;
+    ccLayer* textLayer;
+    ccKanji* kanji;
+    ccAnm* anm;
+    ccCam* cam;
+    sceVu0FVECTOR camView;
+    sceVu0FVECTOR camPos;
+    sceVu0FVECTOR anmPos;
+    sceVu0FVECTOR anmRot;
+    sceVu0FMATRIX workMat;
+    ccParticleGenerator* bgGen[2];
+    ccParticleGenerator* reservedGen[10];
+    int creditIdx;
+    int kanjiNum;
+    unsigned char exitFlag;
+    int fontHeight;
+    int lineSpace;
+    unsigned char creditEnd;
+    int textPhase;
+    int scenePhase;
+    float fadeStep;
+    float fadeAlpha;
+    int sceneTimer;
+    int addTimer;
+    int addCount;
+    int addMax;
+    int ringDone;
+    int logoDelay;
+    int endTimer;
 
     StfRoll4Ctrl()
     {
@@ -137,8 +138,7 @@ public:
     void PhaseCheck();
     void PopCredit();
     void PushCredit(StfRoll4Text* line);
-}; /* size 0x150 */
-static_assert(sizeof(StfRoll4Ctrl) == 0x150);
+};
 
 ccParticleGeneratorParam stfRoll4GenParam[11] = {
     { 0, 0, 5, 1, 1, 1, 0, 150, 1.0f, 90, 190, 0, 16384, 0.0f, 5.0f, 0.1f, 0.1f, 0.0f, -32768, 0, 256, 256, { -1, -1, -1, -1 } },
@@ -196,14 +196,12 @@ extern "C" void ccStartStaffRoll4()
 
 void StfRoll4Ctrl::Reset()
 {
-    int i;
-
     creditList.clear();
     splineList.clear();
     scrollSpeed = 0.0f;
     holdTimer = 0;
-    textLayer = 0;
-    kanji = 0;
+    textLayer = nullptr;
+    kanji = nullptr;
     creditIdx = 0;
     exitFlag = 0;
     lineSpace = 0;
@@ -213,23 +211,23 @@ void StfRoll4Ctrl::Reset()
     scenePhase = 0;
     fadeStep = 0.0f;
     fadeAlpha = 0.0f;
-    anm = 0;
-    cam = 0;
+    anm = nullptr;
+    cam = nullptr;
     ringDone = 0;
-    logoMask = 0;
-    logoLayer = 0;
+    logoMask = nullptr;
+    logoLayer = nullptr;
     addTimer = 0;
     addCount = 0;
     addMax = 0;
-    bookSpline = 0;
+    bookSpline = nullptr;
     logoDelay = 0;
     bookDelay = 0;
     endTimer = 0;
-    for (i = 0; i < 2; i++) {
-        bgGen[i] = 0;
+    for (auto*& gen : bgGen) {
+        gen = nullptr;
     }
-    for (i = 0; i < 10; i++) {
-        reservedGen[i] = 0;
+    for (auto*& gen : reservedGen) {
+        gen = nullptr;
     }
     ClearVector(anmPos);
     ClearVector(anmRot);
@@ -240,28 +238,14 @@ void StfRoll4Ctrl::Reset()
 
 void StfRoll4Ctrl::Release()
 {
-    std::vector<StfRoll4Spline*>::iterator it;
-
-    if (logoMask) {
-        delete logoMask;
-    }
-    if (logoLayer) {
-        delete logoLayer;
-    }
-    if (textLayer) {
-        delete textLayer;
-    }
-    if (kanji) {
-        delete[] kanji;
-    }
-    if (anm) {
-        delete[] anm;
-    }
-    if (cam) {
-        delete cam;
-    }
-    for (it = splineList.begin(); it != splineList.end(); ++it) {
-        delete *it;
+    delete logoMask;
+    delete logoLayer;
+    delete textLayer;
+    delete[] kanji;
+    delete[] anm;
+    delete cam;
+    for (StfRoll4Spline* sp : splineList) {
+        delete sp;
     }
     Reset();
 }
@@ -476,30 +460,18 @@ void StfRoll4Ctrl::ParticleAdd()
 
 void StfRoll4Ctrl::ParticleUpdate()
 {
-    std::vector<StfRoll4Spline*>::iterator it;
-    StfRoll4Spline* sp;
-    int delNum = 0;
-
-    if (splineList.size() != 0) {
-        for (it = splineList.begin(); it != splineList.end(); ++it) {
-            sp = *it;
-            sp->Update();
-            if (sp->done == 1) {
-                delList.push_back(it);
-                delNum++;
-            }
-        }
-
-        while (delNum != 0) {
-            it = *delList.begin();
-            sp = *it;
+    unsigned int writeIdx = 0;
+    for (unsigned int i = 0; i < splineList.size(); ++i) {
+        StfRoll4Spline* sp = splineList[i];
+        sp->Update();
+        if (sp->done == 1) {
             delete sp;
-            splineList.erase(it);
-            delList.erase(delList.begin());
-            delNum = delList.size();
         }
-        delList.clear();
+        else {
+            splineList[writeIdx++] = sp;
+        }
     }
+    splineList.resize(writeIdx);
 }
 
 void StfRoll4Ctrl::AnmAlphaUpdate()
@@ -741,23 +713,24 @@ void StfRoll4Ctrl::AnmUpdate()
 
 void StfRoll4Ctrl::SceneCheck()
 {
-    std::vector<StfRoll4Spline*>::iterator it;
-    StfRoll4Spline* sp;
-    int i;
+    auto allSplinesDone = [&]() {
+        for (const StfRoll4Spline* sp : splineList) {
+            if (sp->done != 1) {
+                return false;
+            }
+        }
+        return true;
+    };
 
     switch (scenePhase) {
     case 1:
         if (sceneTimer != 0 && ringDone != 0 && addCount == addMax) {
-            for (it = splineList.begin(); it != splineList.end(); it++) {
-                sp = *it;
-                if (sp->done != 1) {
-                    return;
-                }
+            if (!allSplinesDone()) {
+                return;
             }
             scenePhase = 2;
             sceneTimer = 0;
-            for (it = splineList.begin(); it != splineList.end(); it++) {
-                sp = *it;
+            for (StfRoll4Spline* sp : splineList) {
                 if (sp->done == 1) {
                     delete sp;
                 }
@@ -767,15 +740,12 @@ void StfRoll4Ctrl::SceneCheck()
         break;
 
     case 2:
-        for (it = splineList.begin(); it != splineList.end(); it++) {
-            sp = *it;
-            if (sp->done != 1) {
-                return;
-            }
+        if (!allSplinesDone()) {
+            return;
         }
-        for (i = 0; i < 2; i++) {
-            if (ccCheckParticleGenerator(bgGen[i])) {
-                bgGen[i]->ParticleKill();
+        for (auto* gen : bgGen) {
+            if (ccCheckParticleGenerator(gen)) {
+                gen->ParticleKill();
             }
         }
         anmPos[1] = 0.0f;
@@ -786,11 +756,8 @@ void StfRoll4Ctrl::SceneCheck()
         break;
 
     case 3:
-        for (it = splineList.begin(); it != splineList.end(); it++) {
-            sp = *it;
-            if (sp->done != 1) {
-                return;
-            }
+        if (!allSplinesDone()) {
+            return;
         }
         if (anm[1].frameNow >= 339 && anm[1].localtp > 1.0f) {
             scenePhase = 4;
@@ -808,11 +775,8 @@ void StfRoll4Ctrl::SceneCheck()
         break;
 
     case 5:
-        for (it = splineList.begin(); it != splineList.end(); it++) {
-            sp = *it;
-            if (sp->done != 1) {
-                return;
-            }
+        if (!allSplinesDone()) {
+            return;
         }
         if (endTimer-- <= 0) {
             ccBgmStop();
@@ -824,24 +788,13 @@ void StfRoll4Ctrl::SceneCheck()
 
 void StfRoll4Ctrl::ScrollCredits()
 {
-    std::vector<StfRoll4Text*>::iterator it;
-
-    switch (textPhase) {
-    case 1:
-        if (creditList.size() != 0) {
-            for (it = creditList.begin(); it != creditList.end(); ++it) {
-                StfRoll4Text* p = *it;
-                p->y += scrollSpeed;
-                if (p->str == 0) {
-                    break;
-                }
+    if (textPhase == 1) {
+        for (StfRoll4Text* p : creditList) {
+            p->y += scrollSpeed;
+            if (p->str == nullptr) {
+                break;
             }
         }
-        break;
-
-    case 2:
-    case 3:
-        break;
     }
 }
 
@@ -852,63 +805,37 @@ void StfRoll4Ctrl::FadeUpdate()
         if (fadeAlpha <= 1.0f) {
             fadeAlpha += fadeStep;
         }
-        if (fadeAlpha > 1.0f) {
-            fadeAlpha = 1.0f;
-        }
-        if (fadeAlpha <= 0.0f) {
-            fadeAlpha = 0.0f;
-        }
-
-    case 1:
-        if (creditList.size() != 0) {
-            for (std::vector<StfRoll4Text*>::iterator it = creditList.begin(); it != creditList.end(); ++it) {
-            }
-        }
+        fadeAlpha = imoq::Clamp(fadeAlpha, 0.0f, 1.0f);
         break;
 
     case 2:
-        if (creditList.size() != 0) {
-            for (std::vector<StfRoll4Text*>::iterator it = creditList.begin(); it != creditList.end(); ++it) {
+        if (!creditList.empty() && logoDelay == 0) {
+            if (fadeAlpha <= 1.0f) {
+                fadeAlpha += fadeStep;
             }
-            if (logoDelay == 0) {
-                if (fadeAlpha <= 1.0f) {
-                    fadeAlpha += fadeStep;
-                }
-                if (fadeAlpha > 1.0f) {
-                    fadeAlpha = 1.0f;
-                }
-                if (fadeAlpha <= 0.0f) {
-                    fadeAlpha = 0.0f;
-                }
-            }
+            fadeAlpha = imoq::Clamp(fadeAlpha, 0.0f, 1.0f);
         }
         break;
 
+    case 1:
     case 3:
-        if (creditList.size() == 0) {
-            return;
-        }
         break;
     }
 }
 
 void StfRoll4Ctrl::DrawCreditsAndLogo()
 {
-    std::vector<StfRoll4Text*>::iterator it;
     int i = 0;
 
     switch (textPhase) {
     case 1:
-        if (creditList.size() != 0) {
-            for (it = creditList.begin(); it != creditList.end(); ++it) {
-                StfRoll4Text* p = *it;
-                if (p->str == 0) {
-                    break;
-                }
-                kanji[i].SetPos(p->x, p->y);
-                kanji[i].Disp(p->str, -1, 1.0f, 1.0f);
-                i++;
+        for (StfRoll4Text* p : creditList) {
+            if (p->str == nullptr) {
+                break;
             }
+            kanji[i].SetPos(p->x, p->y);
+            kanji[i].Disp(p->str, -1, 1.0f, 1.0f);
+            i++;
         }
         break;
 
@@ -935,63 +862,64 @@ void StfRoll4Ctrl::DrawCreditsAndLogo()
 
 void StfRoll4Ctrl::PhaseCheck()
 {
-    std::vector<StfRoll4Text*>::iterator it;
+    if (creditList.empty()) {
+        return;
+    }
 
-    if (creditList.size() != 0) {
-        switch (textPhase) {
-        case 0:
-            if (fadeAlpha >= 1.0f) {
-                holdTimer--;
-            }
-            if (fadeAlpha >= 1.0f && holdTimer == 0) {
-                fadeStep *= -1.0f;
-            }
-            else if (holdTimer == 0 && fadeAlpha <= 0.0f) {
-                Init(1);
-            }
-            break;
-
-        case 1:
-            for (it = creditList.begin(); it != creditList.end(); ++it) {
-                if ((*it)->str == 0) {
-                    if ((*it)->y < 0.0f) {
-                        Init(2);
-                        break;
-                    }
-                }
-                else if ((*it)->y < -fontHeight) {
-                    creditIdx++;
-                    PopCredit();
-                    PushCredit(&stfRoll4Credits[creditIdx]);
-                }
-            }
-            break;
-
-        case 2:
-            if (fadeAlpha >= 1.0f) {
-                holdTimer--;
-            }
-            if (fadeAlpha >= 1.0f && holdTimer == 0) {
-                fadeStep *= -1.0f;
-            }
-            else if (holdTimer == 0 && fadeAlpha <= 0.0f) {
-                fadeStep *= -1.0f;
-                creditIdx++;
-                fadeAlpha = 0.0f;
-                holdTimer = 240;
-                logoDelay = 180;
-                PopCredit();
-                PushCredit(&stfRoll4EndMsg[creditIdx]);
-                logoMask->SetTex("ending", "TEX_hack_url", 1);
-                if (creditEnd != 0) {
-                    Init(3);
-                }
-            }
-            break;
-
-        case 3:
-            break;
+    switch (textPhase) {
+    case 0:
+        if (fadeAlpha >= 1.0f) {
+            holdTimer--;
         }
+        if (fadeAlpha >= 1.0f && holdTimer == 0) {
+            fadeStep *= -1.0f;
+        }
+        else if (holdTimer == 0 && fadeAlpha <= 0.0f) {
+            Init(1);
+        }
+        break;
+
+    case 1:
+        for (unsigned int i = 0; i < creditList.size(); ++i) {
+            StfRoll4Text* entry = creditList[i];
+            if (entry->str == nullptr) {
+                if (entry->y < 0.0f) {
+                    Init(2);
+                    break;
+                }
+            }
+            else if (entry->y < -fontHeight) {
+                creditIdx++;
+                PopCredit();
+                PushCredit(&stfRoll4Credits[creditIdx]);
+            }
+        }
+        break;
+
+    case 2:
+        if (fadeAlpha >= 1.0f) {
+            holdTimer--;
+        }
+        if (fadeAlpha >= 1.0f && holdTimer == 0) {
+            fadeStep *= -1.0f;
+        }
+        else if (holdTimer == 0 && fadeAlpha <= 0.0f) {
+            fadeStep *= -1.0f;
+            creditIdx++;
+            fadeAlpha = 0.0f;
+            holdTimer = 240;
+            logoDelay = 180;
+            PopCredit();
+            PushCredit(&stfRoll4EndMsg[creditIdx]);
+            logoMask->SetTex("ending", "TEX_hack_url", 1);
+            if (creditEnd != 0) {
+                Init(3);
+            }
+        }
+        break;
+
+    case 3:
+        break;
     }
 }
 
@@ -1067,38 +995,27 @@ void StfRoll4Spline::Init()
 
 void StfRoll4Spline::KillGenerators()
 {
-    std::vector<ccParticleGenerator*>::iterator it;
+    auto stopGen = [this](ccParticleGenerator* gp) {
+        if (!ccCheckParticleGenerator(gp)) {
+            return;
+        }
+        if (killMode == 0) {
+            gp->ParticleKill();
+        }
+        else if (killMode == 1) {
+            gp->ParticleDelete();
+        }
+    };
 
-    if (ccCheckParticleGenerator(mainGen)) {
-        switch (killMode) {
-        case 0:
-            mainGen->ParticleKill();
-            break;
-        case 1:
-            mainGen->ParticleDelete();
-            break;
-        }
-    }
-    for (it = subGens.begin(); it != subGens.end(); ++it) {
-        ccParticleGenerator* gp = *it;
-        if (ccCheckParticleGenerator(gp)) {
-            switch (killMode) {
-            case 0:
-                gp->ParticleKill();
-                break;
-            case 1:
-                gp->ParticleDelete();
-                break;
-            }
-        }
+    stopGen(mainGen);
+    for (ccParticleGenerator* gp : subGens) {
+        stopGen(gp);
     }
     subGens.clear();
 }
 
 void StfRoll4Spline::Update()
 {
-    std::vector<ccParticleGenerator*>::iterator it;
-
     if (delay != 0) {
         delay--;
         return;
@@ -1118,23 +1035,16 @@ void StfRoll4Spline::Update()
         CalcCatmullRom(pt[1], pt[2], pt[3], pt[3]);
         break;
     case 3:
-        if (active == 1 && ccCheckParticleGenerator(mainGen)) {
-            switch (killMode) {
-            case 0:
-                mainGen->ParticleKill();
-                break;
-            }
+        if (active == 1 && ccCheckParticleGenerator(mainGen) && killMode == 0) {
+            mainGen->ParticleKill();
         }
-        for (it = subGens.begin(); it != subGens.end(); ++it) {
-            ccParticleGenerator* gp = *it;
+        for (ccParticleGenerator* gp : subGens) {
             if (ccCheckParticleGenerator(gp)) {
-                switch (killMode) {
-                case 0:
+                if (killMode == 0) {
                     gp->ParticleKill();
-                    break;
-                case 1:
+                }
+                else if (killMode == 1) {
                     gp->ParticleDelete();
-                    break;
                 }
             }
         }

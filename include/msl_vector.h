@@ -1,676 +1,413 @@
-// Partial MSL vector; pointer vectors share __vector_pod<unsigned int>
+// Modern C++20 freestanding std::vector<T> for PS2 Emotion Engine (no exceptions/RTTI).
+// Preserves 12-byte (0xC) layout: capacity_, size_, data_.
 #ifndef MSL_VECTOR_H
 #define MSL_VECTOR_H
 
 #include <new>
-#include "msl_config.h"
-#ifndef _MSL_NO_EXCEPTIONS
-#include "msl/stdexcept"
-#endif
-
-namespace Metrowerks {
-template <bool> class compile_assert;
-template <> class compile_assert<true> { };
-
-template <class T> struct is_POD {
-    static const bool value = false;
-};
-template <class T> struct is_POD<T*> {
-    static const bool value = true;
-};
-template <> struct is_POD<int> {
-    static const bool value = true;
-};
-template <> struct is_POD<unsigned int> {
-    static const bool value = true;
-};
-
-// The empty T1 is a base, so it takes no space
-template <class T1, class T2> class compressed_pair_imp : private T1 {
-public:
-    /* 0x0 */ T2 second_;
-
-    compressed_pair_imp(T2 y)
-        : second_(y)
-    {
-    }
-
-    T1& first()
-    {
-        return *this;
-    }
-
-    T2& second()
-    {
-        return second_;
-    }
-
-    const T2& second() const
-    {
-        return second_;
-    }
-}; /* size 0x4 */
-
-template <class T1, class T2> class compressed_pair : private compressed_pair_imp<T1, T2> {
-public:
-    compressed_pair(T2 y)
-        : compressed_pair_imp<T1, T2>(y)
-    {
-    }
-
-    T1& first()
-    {
-        return compressed_pair_imp<T1, T2>::first();
-    }
-
-    T2& second()
-    {
-        return compressed_pair_imp<T1, T2>::second();
-    }
-
-    const T2& second() const
-    {
-        return compressed_pair_imp<T1, T2>::second();
-    }
-}; /* size 0x4 */
-}
+#include <type_traits>
+#include <utility>
+#include "stdio.h"
+#include "stdlib.h"
+#include "string.h"
 
 namespace std {
-template <class T> class allocator {
+
+inline void __vector_fatal(const char* message)
+{
+    fprintf(_impure_ptr->_stderr, "%s\n", message);
+    abort();
+}
+
+template <class T>
+class vector {
 public:
-    T* allocate(unsigned int n)
+    using value_type = T;
+    using size_type = unsigned int;
+    using difference_type = int;
+    using reference = T&;
+    using const_reference = const T&;
+    using pointer = T*;
+    using const_pointer = const T*;
+    using iterator = T*;
+    using const_iterator = const T*;
+
+    /* 0x0 */ unsigned int capacity_ = 0;
+    /* 0x4 */ unsigned int size_ = 0;
+    /* 0x8 */ T* data_ = nullptr;
+
+    constexpr vector() noexcept = default;
+
+    explicit vector(size_type count)
     {
-        T* p = static_cast<T*>(::operator new(n * sizeof(T)));
-        if (!p) {
-            __msl_error("Memory allocation failure");
+        resize(count);
+    }
+
+    vector(size_type count, const T& value)
+    {
+        resize(count, value);
+    }
+
+    vector(const vector& other)
+    {
+        if (other.size_ > 0) {
+            reserve(other.size_);
+            if constexpr (std::is_trivially_copyable_v<T>) {
+                memcpy(data_, other.data_, other.size_ * sizeof(T));
+            }
+            else {
+                for (size_type i = 0; i < other.size_; ++i) {
+                    ::new (static_cast<void*>(data_ + i)) T(other.data_[i]);
+                }
+            }
+            size_ = other.size_;
         }
-        return p;
     }
 
-    void deallocate(T* p, unsigned int)
+    vector(vector&& other) noexcept
+        : capacity_(other.capacity_)
+        , size_(other.size_)
+        , data_(other.data_)
     {
-        ::operator delete(p);
+        other.capacity_ = 0;
+        other.size_ = 0;
+        other.data_ = nullptr;
     }
 
-    unsigned int max_size() const
+    vector& operator=(const vector& other)
     {
-        return static_cast<unsigned int>(-1) / sizeof(T);
-    }
-
-    void construct(T* pointer, const T& x)
-    {
-        ::new (static_cast<void*>(pointer)) T(x);
-    }
-
-    void destroy(T* pointer)
-    {
-        pointer->~T();
-    }
-};
-
-template <class Container, class T> class __wrap_iterator {
-public:
-    T* it_;
-
-    __wrap_iterator()
-    {
-    }
-
-    explicit __wrap_iterator(T* i)
-        : it_(i)
-    {
-    }
-
-    T* base() const
-    {
-        return it_;
-    }
-
-    T& operator*() const
-    {
-        return *it_;
-    }
-
-    __wrap_iterator& operator++()
-    {
-        ++it_;
+        if (this != &other) {
+            vector tmp(other);
+            swap(tmp);
+        }
         return *this;
     }
 
-    __wrap_iterator operator++(int)
+    vector& operator=(vector&& other) noexcept
     {
-        __wrap_iterator tmp(*this);
-        ++it_;
-        return tmp;
-    }
-
-    __wrap_iterator& operator+=(int n)
-    {
-        it_ += n;
+        if (this != &other) {
+            clear();
+            if (data_) {
+                ::operator delete(data_);
+            }
+            capacity_ = other.capacity_;
+            size_ = other.size_;
+            data_ = other.data_;
+            other.capacity_ = 0;
+            other.size_ = 0;
+            other.data_ = nullptr;
+        }
         return *this;
     }
 
-    __wrap_iterator operator+(int n) const
+    ~vector()
     {
-        return __wrap_iterator(*this) += n;
-    }
-
-    int operator-(const __wrap_iterator& rhs) const
-    {
-        return it_ - rhs.it_;
-    }
-};
-
-template <class C, class T> inline bool operator==(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, T>& y)
-{
-    return x.base() == y.base();
-}
-
-template <class C, class T> inline bool operator!=(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, T>& y)
-{
-    return !(x == y);
-}
-
-template <class T, class Allocator> class __vector_pod {
-public:
-    /* 0x0 */ Metrowerks::compressed_pair<Allocator, unsigned int> capacity_;
-    /* 0x4 */ unsigned int size_;
-    /* 0x8 */ T* data_;
-
-    __vector_pod()
-        : capacity_(0)
-        , size_(0)
-        , data_(0)
-    {
-    }
-
-    ~__vector_pod()
-    {
+        clear();
         if (data_) {
             ::operator delete(data_);
+            data_ = nullptr;
+        }
+        capacity_ = 0;
+    }
+
+    constexpr size_type size() const noexcept { return size_; }
+    constexpr size_type capacity() const noexcept { return capacity_; }
+    constexpr bool empty() const noexcept { return size_ == 0; }
+    constexpr size_type max_size() const noexcept { return static_cast<size_type>(-1) / sizeof(T); }
+
+    pointer data() noexcept { return data_; }
+    const_pointer data() const noexcept { return data_; }
+
+    iterator begin() noexcept { return data_; }
+    const_iterator begin() const noexcept { return data_; }
+    const_iterator cbegin() const noexcept { return data_; }
+
+    iterator end() noexcept { return data_ + size_; }
+    const_iterator end() const noexcept { return data_ + size_; }
+    const_iterator cend() const noexcept { return data_ + size_; }
+
+    reference operator[](size_type n) noexcept { return data_[n]; }
+    const_reference operator[](size_type n) const noexcept { return data_[n]; }
+
+    reference at(size_type n)
+    {
+        if (n >= size_) {
+            __vector_fatal("vector::at index out of range");
+        }
+        return data_[n];
+    }
+
+    const_reference at(size_type n) const
+    {
+        if (n >= size_) {
+            __vector_fatal("vector::at index out of range");
+        }
+        return data_[n];
+    }
+
+    reference front() noexcept { return data_[0]; }
+    const_reference front() const noexcept { return data_[0]; }
+    reference back() noexcept { return data_[size_ - 1]; }
+    const_reference back() const noexcept { return data_[size_ - 1]; }
+
+    void swap(vector& other) noexcept
+    {
+        if (this != &other) {
+            std::swap(capacity_, other.capacity_);
+            std::swap(size_, other.size_);
+            std::swap(data_, other.data_);
         }
     }
 
-    T*& begin()
+    void clear() noexcept
     {
-        return data_;
-    }
-
-    T* end()
-    {
-        return data() + size_;
-    }
-
-    unsigned int size() const
-    {
-        return size_;
-    }
-
-    T& operator[](unsigned int n)
-    {
-        return *(data() + n);
-    }
-
-    Allocator& alloc()
-    {
-        return capacity_.first();
-    }
-
-    unsigned int& cap()
-    {
-        return capacity_.second();
-    }
-
-    unsigned int capacity() const
-    {
-        return capacity_.second();
-    }
-
-    T*& data()
-    {
-        return data_;
-    }
-
-    unsigned int max_size() const
-    {
-        return static_cast<unsigned int>(-1) / sizeof(T);
-    }
-
-    T& back()
-    {
-        return *(end() - 1);
-    }
-
-    void clear()
-    {
+        if constexpr (!std::is_trivially_destructible_v<T>) {
+            for (size_type i = size_; i > 0; --i) {
+                data_[i - 1].~T();
+            }
+        }
         size_ = 0;
     }
 
-    T& at(unsigned int n);
-    void insert(T* position, unsigned int n, const T& x);
-    T* erase(T* position);
-}; /* size 0xc */
-
-template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned int n)
-{
-    if (n >= size_)
-#ifndef _MSL_NO_EXCEPTIONS
-        throw out_of_range("vector::at index out of range");
-#else
-        __msl_error("vector::at index out of range");
-#endif
-    return *(data_ + n);
-}
-
-template <class T> struct __msl_copy_imp {
-    static T* copy(T* first, T* last, T* result)
+    void reserve(size_type new_cap)
     {
-        for (; first < last; ++first, ++result) {
-            *result = *first;
+        if (new_cap <= capacity_) {
+            return;
         }
-        return result;
-    }
-};
-
-template <class T> inline T* __msl_copy(T* first, T* last, T* result)
-{
-    return __msl_copy_imp<T>::copy(first, last, result);
-}
-
-template <class T> inline T* __msl_copy_backward(T* first, T* last, T* result)
-{
-    while (last > first) {
-        *--result = *--last;
-    }
-    return result;
-}
-
-template <class T> inline void __msl_fill_n(T* first, unsigned int n, const T& value)
-{
-    for (; n > 0; ++first, --n) {
-        *first = value;
-    }
-}
-
-template <class T, class Allocator> T* __vector_pod<T, Allocator>::erase(T* position)
-{
-    T* e = end();
-    unsigned int n = static_cast<unsigned int>(e - position) - 1;
-    if (n > 0) {
-        __msl_copy(position + 1, e, position);
-    }
-    --size_;
-    return position;
-}
-
-template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
-{
-    if (n == 0) {
-        return;
-    }
-    const unsigned int m = max_size();
-    if (n > m || size_ > m - n)
-#ifndef _MSL_NO_EXCEPTIONS
-        throw length_error("vector::insert length error");
-#else
-        __msl_error("vector::insert length error\n");
-#endif
-    if (size_ + n <= capacity()) {
-        T* e = end();
-        unsigned int t1 = static_cast<unsigned int>(e - position);
-        const T* xp = &x;
-        if (e - (t1 - n) <= xp && xp < e) {
-            xp += n;
+        if (new_cap > max_size()) {
+            __vector_fatal("vector::reserve length error");
         }
-        if (t1 > 0) {
-            __msl_copy_backward(position, e, e + n);
+        T* new_data = static_cast<T*>(::operator new(new_cap * sizeof(T)));
+        if (!new_data) {
+            __vector_fatal("vector::reserve allocation failure");
         }
-        __msl_fill_n(position, n, *xp);
-        size_ += n;
+        if (data_) {
+            if (size_ > 0) {
+                if constexpr (std::is_trivially_copyable_v<T>) {
+                    memcpy(new_data, data_, size_ * sizeof(T));
+                }
+                else {
+                    for (size_type i = 0; i < size_; ++i) {
+                        ::new (static_cast<void*>(new_data + i)) T(std::move(data_[i]));
+                        data_[i].~T();
+                    }
+                }
+            }
+            ::operator delete(data_);
+        }
+        data_ = new_data;
+        capacity_ = new_cap;
     }
-    else {
-        unsigned int pos = static_cast<unsigned int>(position - begin());
-        T* olddata = data();
-        unsigned int newsize = size_ + n;
-        unsigned int newcap = cap();
-        newcap = newcap ? newcap : 1;
-        while (newsize > newcap) {
-            if (newcap < m / 2) {
-                newcap *= 2;
+
+    void resize(size_type new_size)
+    {
+        if (new_size < size_) {
+            if constexpr (!std::is_trivially_destructible_v<T>) {
+                for (size_type i = size_; i > new_size; --i) {
+                    data_[i - 1].~T();
+                }
+            }
+            size_ = new_size;
+        }
+        else if (new_size > size_) {
+            reserve(new_size);
+            if constexpr (std::is_trivially_default_constructible_v<T>) {
+                memset(data_ + size_, 0, (new_size - size_) * sizeof(T));
             }
             else {
-                newcap = m;
+                for (size_type i = size_; i < new_size; ++i) {
+                    ::new (static_cast<void*>(data_ + i)) T();
+                }
             }
-        }
-        data() = alloc().allocate(newcap);
-        __msl_fill_n(data() + pos, n, x);
-        if (olddata != 0) {
-            __msl_copy(olddata, olddata + pos, data());
-            __msl_copy(olddata + pos, olddata + size_, data() + pos + n);
-            alloc().deallocate(olddata, cap());
-        }
-        size_ = newsize;
-        cap() = newcap;
-    }
-}
-
-template <class T, class Allocator> class __vector_deleter {
-public:
-    /* 0x0 */ Metrowerks::compressed_pair<Allocator, unsigned int> capacity_;
-    /* 0x4 */ unsigned int size_;
-    /* 0x8 */ T* data_;
-
-    __vector_deleter()
-        : capacity_(0)
-        , size_(0)
-        , data_(0)
-    {
-    }
-
-    ~__vector_deleter();
-
-    T*& begin()
-    {
-        return data_;
-    }
-
-    T* end()
-    {
-        return data() + size_;
-    }
-
-    unsigned int size() const
-    {
-        return size_;
-    }
-
-    T& operator[](unsigned int n)
-    {
-        return *(data() + n);
-    }
-
-    T& back()
-    {
-        return *(end() - 1);
-    }
-
-    Allocator& alloc()
-    {
-        return capacity_.first();
-    }
-
-    unsigned int& cap()
-    {
-        return capacity_.second();
-    }
-
-    unsigned int capacity() const
-    {
-        return capacity_.second();
-    }
-
-    T*& data()
-    {
-        return data_;
-    }
-
-    unsigned int max_size() const
-    {
-        return static_cast<unsigned int>(-1) / sizeof(T);
-    }
-
-    void swap(__vector_deleter& x)
-    {
-        if (this != &x) {
-            unsigned int tmp_cap = cap();
-            cap() = x.cap();
-            x.cap() = tmp_cap;
-            T* tmp_data = data();
-            data() = x.data();
-            x.data() = tmp_data;
-            unsigned int tmp_size = size_;
-            size_ = x.size_;
-            x.size_ = tmp_size;
+            size_ = new_size;
         }
     }
 
-    void clear();
-    void insert(T* position, unsigned int n, const T& x);
-    T* erase(T* position);
-}; /* size 0xc */
-
-template <class T, class Allocator> T* __vector_deleter<T, Allocator>::erase(T* position)
-{
-    T* e = end();
-    unsigned int n = static_cast<unsigned int>(e - position) - 1;
-    if (n > 0) {
-        __msl_copy(position + 1, e, position);
-    }
-    --size_;
-    return position;
-}
-
-template <class T, class Allocator> void __vector_deleter<T, Allocator>::insert(T* position, unsigned int n, const T& x)
-{
-    if (n == 0) {
-        return;
-    }
-    const unsigned int m = max_size();
-    if (n > m || size_ > m - n)
-#ifndef _MSL_NO_EXCEPTIONS
-        throw length_error("vector::insert length error");
-#else
-        __msl_error("vector::insert length error\n");
-#endif
-    if (size_ + n <= capacity()) {
-        T* e = end();
-        unsigned int t1 = static_cast<unsigned int>(e - position);
-        const T* xp = &x;
-        if (n > t1) {
-            T* j;
-            for (j = e; n > t1; ++j, --n, ++size_) {
-                alloc().construct(j, x);
+    void resize(size_type new_size, const T& value)
+    {
+        if (new_size < size_) {
+            if constexpr (!std::is_trivially_destructible_v<T>) {
+                for (size_type i = size_; i > new_size; --i) {
+                    data_[i - 1].~T();
+                }
             }
-            for (T* k = position; k < e; ++k, ++j, ++size_) {
-                alloc().construct(j, *k);
+            size_ = new_size;
+        }
+        else if (new_size > size_) {
+            reserve(new_size);
+            for (size_type i = size_; i < new_size; ++i) {
+                ::new (static_cast<void*>(data_ + i)) T(value);
             }
+            size_ = new_size;
         }
-        else {
-            T* i = e - n;
-            for (T* j = e; i < e; ++i, ++j, ++size_) {
-                alloc().construct(j, *i);
-            }
-            if (e - (t1 - n) <= xp && xp < e) {
-                xp += n;
-            }
-            __msl_copy_backward(position, position + (t1 - n), e);
+    }
+
+    template <class... Args>
+    reference emplace_back(Args&&... args)
+    {
+        if (size_ == capacity_) {
+            grow_for(1);
         }
-        __msl_fill_n(position, n, *xp);
-    }
-    else {
-        __vector_deleter tmp;
-        unsigned int newsize = size_ + n;
-        unsigned int newcap = cap();
-        newcap = newcap ? newcap : 1;
-        while (newsize > newcap) {
-            if (newcap < m / 2) {
-                newcap *= 2;
-            }
-            else {
-                newcap = m;
-            }
-        }
-        tmp.data() = tmp.alloc().allocate(newcap);
-        tmp.cap() = newcap;
-        T* p = tmp.data();
-        T* i = data_;
-        T* e = end();
-        for (; i < position; ++i, ++p, ++tmp.size_) {
-            ::new (p) T(*i);
-        }
-        for (; n > 0; ++p, --n, ++tmp.size_) {
-            ::new (p) T(x);
-        }
-        for (; i < e; ++i, ++p, ++tmp.size_) {
-            ::new (p) T(*i);
-        }
-        tmp.swap(*this);
-    }
-}
-
-template <class T, class Allocator> void __vector_deleter<T, Allocator>::clear()
-{
-    T* b = data_;
-    T* e = b + size_;
-    while (e > b) {
-        alloc().destroy(--e);
-    }
-    size_ = 0;
-}
-
-template <class T, class Allocator> __vector_deleter<T, Allocator>::~__vector_deleter()
-{
-    clear();
-    if (data_) {
-        alloc().deallocate(data_, cap());
-    }
-}
-
-template <class T, bool is_pod = Metrowerks::is_POD<T>::value> class __vector_imp;
-
-template <class T>
-class __vector_imp<T, true> : private __vector_pod<unsigned int, allocator<unsigned int> >, private Metrowerks::compile_assert<sizeof(T) == sizeof(unsigned int)> {
-public:
-    using __vector_pod<unsigned int, allocator<unsigned int> >::size_;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::data;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::begin;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::end;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::operator[];
-    using __vector_pod<unsigned int, allocator<unsigned int> >::at;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::back;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::clear;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::erase;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::insert;
-
-    T*& begin_ptr()
-    {
-        return reinterpret_cast<T*&>(begin());
-    }
-
-    T* end_ptr()
-    {
-        return reinterpret_cast<T*&>(data()) + size_;
-    }
-
-    T* insert_one(T* pos, const T& x)
-    {
-        unsigned int* p = (unsigned int*)pos;
-        unsigned int offset = p - begin();
-        insert(p, 1, (const unsigned int&)x);
-        return (T*)begin() + offset;
-    }
-
-    void push_back_imp(const T& x)
-    {
-        insert(end(), 1, (const unsigned int&)x);
-    }
-
-    T* erase(T* pos)
-    {
-        return (T*)__vector_pod<unsigned int, allocator<unsigned int> >::erase((unsigned int*)pos);
-    }
-}; /* size 0xc */
-
-template <class T> class __vector_imp<T, false> : private __vector_deleter<T, allocator<T> > {
-public:
-    using __vector_deleter<T, allocator<T> >::size_;
-    using __vector_deleter<T, allocator<T> >::begin;
-    using __vector_deleter<T, allocator<T> >::end;
-    using __vector_deleter<T, allocator<T> >::operator[];
-    using __vector_deleter<T, allocator<T> >::back;
-    using __vector_deleter<T, allocator<T> >::clear;
-    using __vector_deleter<T, allocator<T> >::erase;
-    using __vector_deleter<T, allocator<T> >::insert;
-
-    T* begin_ptr()
-    {
-        return begin();
-    }
-
-    T* end_ptr()
-    {
-        return end();
-    }
-
-    T* insert_one(T* pos, const T& x)
-    {
-        unsigned int offset = pos - begin();
-        insert(pos, 1, x);
-        return begin() + offset;
-    }
-
-    void push_back_imp(const T& x)
-    {
-        insert(end(), 1, x);
-    }
-}; /* size 0xc */
-
-template <class T> class vector : private __vector_imp<T> {
-public:
-    typedef __wrap_iterator<vector<T>, T> iterator;
-
-    using __vector_imp<T>::insert;
-
-    void clear()
-    {
-        __vector_imp<T>::clear();
-    }
-
-    iterator insert(iterator position, const T& x)
-    {
-        return iterator(__vector_imp<T>::insert_one(position.base(), x));
-    }
-
-    iterator erase(iterator position)
-    {
-        return iterator(__vector_imp<T>::erase(position.base()));
-    }
-
-    iterator begin()
-    {
-        return iterator(__vector_imp<T>::begin_ptr());
-    }
-
-    iterator end()
-    {
-        return iterator(__vector_imp<T>::end_ptr());
-    }
-
-    unsigned int size() const
-    {
-        return this->size_;
-    }
-
-    T& operator[](unsigned int n)
-    {
-        return reinterpret_cast<T&>(__vector_imp<T>::operator[](n));
-    }
-
-    T& at(unsigned int n)
-    {
-        return (T&)__vector_imp<T>::at(n);
-    }
-
-    T& back()
-    {
-        return reinterpret_cast<T&>(__vector_imp<T>::back());
+        T* slot = data_ + size_;
+        ::new (static_cast<void*>(slot)) T(std::forward<Args>(args)...);
+        ++size_;
+        return *slot;
     }
 
     void push_back(const T& x)
     {
-        __vector_imp<T>::push_back_imp(x);
+        if (size_ == capacity_) {
+            // Preserve value if x aliases an element inside data_
+            const T copy(x);
+            grow_for(1);
+            ::new (static_cast<void*>(data_ + size_)) T(copy);
+            ++size_;
+            return;
+        }
+        ::new (static_cast<void*>(data_ + size_)) T(x);
+        ++size_;
+    }
+
+    void push_back(T&& x)
+    {
+        if (size_ == capacity_) {
+            T moved(std::move(x));
+            grow_for(1);
+            ::new (static_cast<void*>(data_ + size_)) T(std::move(moved));
+            ++size_;
+            return;
+        }
+        ::new (static_cast<void*>(data_ + size_)) T(std::move(x));
+        ++size_;
+    }
+
+    void pop_back() noexcept
+    {
+        if (size_ > 0) {
+            --size_;
+            if constexpr (!std::is_trivially_destructible_v<T>) {
+                data_[size_].~T();
+            }
+        }
+    }
+
+    iterator insert(iterator position, const T& x)
+    {
+        const size_type idx = static_cast<size_type>(position - data_);
+        insert_n(idx, 1, x);
+        return data_ + idx;
+    }
+
+    void insert(iterator position, size_type count, const T& x)
+    {
+        const size_type idx = static_cast<size_type>(position - data_);
+        insert_n(idx, count, x);
+    }
+
+    iterator erase(iterator position)
+    {
+        const size_type idx = static_cast<size_type>(position - data_);
+        const size_type tail = size_ - idx - 1;
+        if constexpr (std::is_trivially_copyable_v<T>) {
+            if (tail > 0) {
+                memmove(data_ + idx, data_ + idx + 1, tail * sizeof(T));
+            }
+        }
+        else {
+            for (size_type i = idx; i + 1 < size_; ++i) {
+                data_[i] = std::move(data_[i + 1]);
+            }
+            data_[size_ - 1].~T();
+        }
+        --size_;
+        return data_ + idx;
+    }
+
+    iterator erase(iterator first, iterator last)
+    {
+        const size_type idx = static_cast<size_type>(first - data_);
+        const size_type count = static_cast<size_type>(last - first);
+        if (count == 0) {
+            return data_ + idx;
+        }
+        const size_type tail = size_ - (idx + count);
+        if constexpr (std::is_trivially_copyable_v<T>) {
+            if (tail > 0) {
+                memmove(data_ + idx, data_ + idx + count, tail * sizeof(T));
+            }
+        }
+        else {
+            for (size_type i = 0; i < tail; ++i) {
+                data_[idx + i] = std::move(data_[idx + count + i]);
+            }
+            for (size_type i = size_ - count; i < size_; ++i) {
+                data_[i].~T();
+            }
+        }
+        size_ -= count;
+        return data_ + idx;
+    }
+
+private:
+    void grow_for(size_type extra)
+    {
+        const size_type m = max_size();
+        if (extra > m || size_ > m - extra) {
+            __vector_fatal("vector length error");
+        }
+        const size_type needed = size_ + extra;
+        size_type new_cap = capacity_ ? capacity_ : 1;
+        while (new_cap < needed) {
+            new_cap = (new_cap <= m / 2) ? (new_cap * 2) : m;
+        }
+        reserve(new_cap);
+    }
+
+    void insert_n(size_type idx, size_type count, const T& x)
+    {
+        if (count == 0) {
+            return;
+        }
+        const T copy(x);
+        if (size_ + count > capacity_) {
+            grow_for(count);
+        }
+        const size_type tail = size_ - idx;
+        if constexpr (std::is_trivially_copyable_v<T>) {
+            if (tail > 0) {
+                memmove(data_ + idx + count, data_ + idx, tail * sizeof(T));
+            }
+            for (size_type i = 0; i < count; ++i) {
+                data_[idx + i] = copy;
+            }
+        }
+        else {
+            for (size_type i = tail; i > 0; --i) {
+                const size_type dst = idx + count + i - 1;
+                const size_type src = idx + i - 1;
+                if (dst >= size_) {
+                    ::new (static_cast<void*>(data_ + dst)) T(std::move(data_[src]));
+                }
+                else {
+                    data_[dst] = std::move(data_[src]);
+                }
+            }
+            for (size_type i = 0; i < count; ++i) {
+                const size_type dst = idx + i;
+                if (dst >= size_) {
+                    ::new (static_cast<void*>(data_ + dst)) T(copy);
+                }
+                else {
+                    data_[dst] = copy;
+                }
+            }
+        }
+        size_ += count;
     }
 }; /* size 0xc */
-}
+
+static_assert(sizeof(vector<int>) == 0xC);
+static_assert(sizeof(vector<void*>) == 0xC);
+
+} // namespace std
 
 #endif

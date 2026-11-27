@@ -2,6 +2,7 @@
 #define EFFECT2_H
 
 #include "source/vector.h"
+#include "msl_vector.h"
 #include "libvu0.h"
 #include "string.h"
 #include "system/libcc3d.h"
@@ -273,10 +274,10 @@ public:
 }; /* size 0x190 */
 static_assert(sizeof(ccEffectElement) == 0x190);
 
-// Owns the live effect elements; runs them each frame
+// Owns the live effect elements; runs them each frame (dynamically grown, no fixed cap).
 class ccEffectElementManager {
 public:
-    /* 0x000 */ ccEffectElement* m_effTbl[1024];
+    std::vector<ccEffectElement*> m_effTbl;
 
     static ccEffectElementManager* m_instance;
 
@@ -295,24 +296,16 @@ public:
 
     bool Entry(ccEffectElement* eff)
     {
-        int no = -1;
-
-        for (int i = 0; i < 1024; i++) {
-            if (!m_effTbl[i]) {
-                no = i;
-                m_effTbl[i] = eff;
-                break;
+        for (auto& slot : m_effTbl) {
+            if (!slot) {
+                slot = eff;
+                return true;
             }
         }
-
-        if (no == -1) {
-            return false;
-        }
-
+        m_effTbl.push_back(eff);
         return true;
     }
-}; /* size 0x1000 */
-static_assert(sizeof(ccEffectElementManager) == 0x1000);
+};
 
 // Draws itself after it moves
 class ccDrawElement : public ccEffectElement {
@@ -321,7 +314,7 @@ public:
     {
     }
 
-    inline void Main();
+    void Main() override;
     virtual void Draw() = 0;
 }; /* size 0x190 */
 static_assert(sizeof(ccDrawElement) == 0x190);
@@ -339,7 +332,7 @@ public:
         }
     }
 
-    inline void Main();
+    void Main() override;
 
     ~ccMoveElement()
     {
@@ -356,7 +349,7 @@ public:
         m_gpBall = 0;
     }
 
-    inline void Draw();
+    void Draw() override;
     void Init(float* pos, short attr);
 
     ~ccLightBallElement();

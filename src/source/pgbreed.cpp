@@ -1006,7 +1006,7 @@ void ccPGuso::JudgeGrowth(GROWTH_PARAM* gp, short (&judge)[6])
 void ccPGuso::paramCalc()
 {
     FOOD_PARAM* fp;
-    GROWTH_PARAM* gp;
+    GROWTH_PARAM* gp = nullptr;
     short food[6];
     short tmp;
     short tmp2;
@@ -1014,7 +1014,7 @@ void ccPGuso::paramCalc()
     int needFood;
     short judge[6];
     int typeSel;
-    char pgSize[4];
+    char pgSize[4] = {};
 
     typeSel = 0;
     fp = &foodTbl[foodKind];
@@ -2398,7 +2398,7 @@ void ccPGuso::burpEff()
     sceVu0FVECTOR p, s;
     sceVu0FVECTOR offset;
     sceVu0FMATRIX m;
-    float burpSize;
+    float burpSize = 0.0f;
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ(m, m, dirc[2]);
     ZERO_VECTOR(offset);

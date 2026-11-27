@@ -1748,10 +1748,10 @@ int audioDecIsPreset(AudioDec* ad)
 
 int audioDecSendToIOP(AudioDec* ad)
 {
-    int pd0;
-    int pd1;
-    int d0;
-    int d1;
+    int pd0 = 0;
+    int pd1 = 0;
+    int d0 = 0;
+    int d1 = 0;
     unsigned char* ps0;
     unsigned char* ps1;
     int s0;

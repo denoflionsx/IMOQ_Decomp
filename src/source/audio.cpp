@@ -18,19 +18,14 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/registry.h"
 #include "source/audio.h"
 
 static void BgmRead(void* data);
-static void ccThStrLock(void* data);
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
-}
-
-inline void SetDtBgm(ccSaveData* data, int number)
-{
-    data->dtBgm = number;
 }
 
 int Audio_control::MainAudio_control()
@@ -310,33 +305,13 @@ void Audio_control::DelData()
     }
 }
 
-static inline int StrOn(ccSaveData* sd, int no)
-{
-    return *(no / 32 + sd->dtStrList) & (1 << (no % 32));
-}
-
 void Audio_control::AddWaveList()
 {
-    int Flg;
-    int checkListNo;
-    checkListNo = 0;
-
-    for (;;) {
-        if (strncmp(Wave[checkListNo].title, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) {
-            break;
-        }
-
+    for (int i = 0; i < MAX_WAVE_LIST_NUM; ++i) {
         // The original track at MAX_WAVE_NUM is appended last, after the tracks that follow it.
-        if (checkListNo != MAX_WAVE_NUM) {
-            Flg = BgmOn(saveData, checkListNo);
-
-            if (checkListNo < MAX_WAVE_LIST_NUM && Flg) {
-                WaveList.push_back(&Wave[checkListNo]);
-                WaveNumber = WaveList.size();
-            }
+        if (i != MAX_WAVE_NUM && BgmOn(saveData, i)) {
+            WaveList.push_back(&Wave[i]);
         }
-
-        checkListNo++;
     }
 
     WaveList.push_back(&Wave[MAX_WAVE_NUM]);
@@ -345,46 +320,14 @@ void Audio_control::AddWaveList()
 
 void Audio_control::AddStrList()
 {
-    int Flg;
-
-    int checkListNo = 0;
-    int StrNum = 0;
-    int StreamListNum[3] = { 18, 42, 63 };
-
-    for (;;) {
-        if (strncmp(Stream[checkListNo].name, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) {
-            break;
+    const int movieCount = ccGetMovieCount();
+    for (int i = 0; i < movieCount; ++i) {
+        if (imoq::BitTest(saveData->dtStrList, i)) {
+            StrList.push_back(&Stream[i]);
+            StrNumList.push_back(ccGetMovieClearVolume(i));
         }
-
-        Flg = StrOn(saveData, checkListNo);
-
-        if (Flg) {
-            StrList.push_back(&Stream[checkListNo]);
-            StrNumber = StrList.size();
-
-            if (checkListNo < StreamListNum[0]) {
-                StrNum = 1;
-            }
-            else if (checkListNo < StreamListNum[1]) {
-                StrNum = 2;
-            }
-            else if (checkListNo < StreamListNum[2]) {
-                StrNum = 3;
-            }
-            else if (StreamListNum[2] <= checkListNo) {
-                StrNum = 4;
-            }
-
-            StrNumList.push_back(StrNum);
-        }
-
-        checkListNo++;
     }
-}
-
-static inline signed char ClearFlagOf(ccSaveData* s)
-{
-    return s->clearFlag;
+    StrNumber = StrList.size();
 }
 
 int Audio_control::SelectMode()
@@ -462,7 +405,7 @@ int Audio_control::SelectMode()
 
         TimeAlphaCurDraw(21, 100, 0);
 
-        if (ClearFlagOf(saveData) >= volumeNum) {
+        if (saveData->clearFlag >= volumeNum) {
             Infokanji[2].SetPos(165.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 3));
 
@@ -609,7 +552,7 @@ void Audio_control::ChangeWeve()
             // The radio entry (BGM 51) plays without becoming the desktop BGM.
             if (NO != 51) {
                 NowNum = NO;
-                SetDtBgm(saveData, NowNum);
+                saveData->dtBgm = NowNum;
             }
 
             game->enableReset = 0;
@@ -721,7 +664,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
 
     char colortitle[34] = "";
     char colorfrom[20] = "";
-    int csr;
+    int csr = 0;
     StrData* strList;
     std::vector<StrData*>::iterator theIterator;
     strcpy(colortitle, "#G");
@@ -791,7 +734,7 @@ void Audio_control::WriteList()
     int n = counter = 0;
     char colortitle[34] = "";
     char colorfrom[20] = "";
-    int csr;
+    int csr = 0;
     std::vector<WaveData*>::iterator theIterator;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");

@@ -2201,7 +2201,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccMsgData m;
                 int dmt;
                 int dmr;
-                ccLayer* msgLayer;
+                ccLayer* msgLayer = nullptr;
 
                 if (sm) {
                     m.emode = sm->emode;
@@ -2336,7 +2336,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 sm += eos->msg;
-                ccLayer* msgLayer;
+                ccLayer* msgLayer = nullptr;
 
                 // The optimizer splits the line array into scalars, so retail records no local for it
                 char* m[3];
@@ -2455,7 +2455,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 sm += eos->msg;
-                ccLayer* msgLayer;
+                ccLayer* msgLayer = nullptr;
 
                 // The optimizer splits the line array into scalars, so retail records no local for it
                 char* m[3];
@@ -5608,7 +5608,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         SetAffectColor(ch, 0x2080ff, 65);
                         break;
                     case 9: {
-                        int col;
+                        int col = 0;
 
                         switch (eos->code) {
                         case 0:
@@ -5794,7 +5794,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                ccDummyPosRotChunk* dmy;
+                ccDummyPosRotChunk* dmy = nullptr;
 
                 switch (game->GetArea()) {
                 case 0:

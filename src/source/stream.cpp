@@ -76,37 +76,29 @@ ccStreamLoadPlay::ccStreamLoadPlay()
     stPause = 0;
     gateHackTown = -1;
     frameStart = 0;
-
-    for (auto& entry : ccsTbl) {
-        entry.adrs = 0;
-    }
-    for (unsigned int& sz : fileSize) {
-        sz = 0;
-    }
+    ccsTbl.reserve(16);
+    fileSize.reserve(16);
+    onmTbl.reserve(4);
+    ccsPreRead.reserve(4);
 }
 
-// These were header inlines; retail calls both.
 void ccStreamLoadPlay::AddStream(STREAMDATA* d)
 {
-    ccsTbl[ccsNum].adrs = 0;
-    ccsTbl[ccsNum].name = d->name;
-    ccsTbl[ccsNum].type = d->type;
-    ccsTbl[ccsNum].flag = d->flag;
-    ccsTbl[ccsNum].gzip = d->gzip;
-    ccsTbl[ccsNum].ofs = d->ofs;
-    ccsTbl[ccsNum].size = d->size;
-    ccsNum++;
-    ClearStream();
+    ccStreamLoadTbl entry {};
+    entry.adrs = nullptr;
+    entry.name = d->name;
+    entry.type = d->type;
+    entry.flag = d->flag;
+    entry.gzip = d->gzip;
+    entry.ofs = d->ofs;
+    entry.size = d->size;
+    ccsTbl.push_back(entry);
+    fileSize.push_back(0);
+    ccsNum = static_cast<signed short>(ccsTbl.size());
 }
 
 void ccStreamLoadPlay::ClearStream()
 {
-    ccsTbl[ccsNum].name = 0;
-    ccsTbl[ccsNum].type = 0;
-    ccsTbl[ccsNum].flag = 0;
-    ccsTbl[ccsNum].gzip = 0;
-    ccsTbl[ccsNum].ofs = 0;
-    ccsTbl[ccsNum].size = 0;
 }
 
 void ccStreamLoadPlay::StartThreads()
@@ -136,10 +128,12 @@ void ccStreamLoadPlay::WaitEnd()
 
             static signed short spdNum = 0;
             if (ccSys->pad[0].push & SCE_PADRup) {
-                if ((unsigned int)++spdNum >= 4) {
+                if ((unsigned int)++spdNum >= std::size(spdTbl)) {
                     spdNum = 0;
                 }
-                ccsTbl[readNum].adrs->frameSpd = spdTbl[spdNum];
+                if (readNum < ccsNum && ccsTbl[readNum].adrs) {
+                    ccsTbl[readNum].adrs->frameSpd = spdTbl[spdNum];
+                }
             }
         }
 
@@ -150,13 +144,13 @@ void ccStreamLoadPlay::WaitEnd()
         }
 
         else if (CheckPause()) {
-            while (ccsTbl[readNum].flag & StreamScenePaused) {
+            while (readNum < ccsNum && (ccsTbl[readNum].flag & StreamScenePaused)) {
                 ccBreathThread(1);
             }
             goto cancel;
         }
         else {
-            if (!(ccsTbl[decodeNum].flag & 0x80) && frameStart == 1) {
+            if (decodeNum < ccsNum && !(ccsTbl[decodeNum].flag & 0x80) && frameStart == 1) {
                 if (((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel))
                     || ((ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & SCE_PADstart))) {
                     goto cancel;
@@ -183,17 +177,19 @@ void ccStreamLoadPlay::WaitEnd()
 
 void ccStreamLoadPlay::ResetPause()
 {
-    ccsTbl[readNum].flag &= ~StreamScenePaused;
+    if (readNum < ccsNum) {
+        ccsTbl[readNum].flag &= ~StreamScenePaused;
+    }
 }
 
 ccStream* ccStreamLoadPlay::CheckPause()
 {
-    if (ccsTbl[readNum].flag & StreamScenePaused) {
+    if (readNum < ccsNum && (ccsTbl[readNum].flag & StreamScenePaused)) {
         if (readNum == sceneNum) {
             return ccsTbl[sceneNum].adrs;
         }
     }
-    return 0;
+    return nullptr;
 }
 
 void ccStreamLoadPlay::PrtBlock(int, int)
@@ -202,9 +198,6 @@ void ccStreamLoadPlay::PrtBlock(int, int)
 
 void ccStreamLoadPlay::ExitScene()
 {
-    if (ccsTbl[sceneNum].type == -2) {
-        exitScene = 1;
-    }
     exitScene = 1;
 }
 
@@ -717,10 +710,10 @@ static void ccLoadStreamOnMemDelete(ccStreamLoadOnmTbl* onm)
         if (onm->buff) {
             ccFree(onm->buff);
         }
-        onm->rb0 = 0;
-        onm->rb0 = 0;
-        onm->ungzip = 0;
-        onm->ungzipTscb = 0;
+        onm->rb0 = nullptr;
+        onm->rb1 = nullptr;
+        onm->ungzip = nullptr;
+        onm->ungzipTscb = nullptr;
         onm->rend = 0;
         onm->gend = 0;
     }
@@ -730,31 +723,16 @@ void ccStreamLoadPlay::ccLoadStreamOnMem(STREAMDATA* sd, int* param)
 {
     ccTscb* tsm1;
     ccTscb* tsm2;
-    unsigned int buffsize;
-    unsigned int buffnum;
-    unsigned int blnum;
-    unsigned int bsize;
-    ccStreamLoadOnmTbl* onm;
-    buffsize = 0x8000;
-    buffnum = 4;
-    if (onmNum > 4) {
-        ccHalt();
-    }
+    constexpr unsigned int buffsize = 0x8000;
+    constexpr unsigned int buffnum = 4;
+    unsigned int blnum = (static_cast<unsigned int>(sd->size) + 0x7FFF) >> 15;
+    unsigned int bsize = blnum << 15;
 
-    blnum = ((unsigned int)sd->size + 0x7FFF) >> 15;
-    bsize = blnum << 15;
-
-    onm = new ccStreamLoadOnmTbl;
+    ccStreamLoadOnmTbl* onm = new ccStreamLoadOnmTbl;
     onm->param = param;
     onm->sd = sd;
-    onm->rend = 0;
-    onm->rb0 = 0;
-    onm->rb1 = 0;
-    onm->ungzip = 0;
-    onm->ungzipTscb = 0;
-    onm->ccs = 0;
-
-    onmTbl[onmNum++] = onm;
+    onmTbl.push_back(onm);
+    onmNum = static_cast<int>(onmTbl.size());
 
     if (sd->gzip) {
         if (sd->type == -2) {
@@ -859,8 +837,6 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
 {
     int i;
     STREAMDATA* strtbl;
-    STREAMDATA* nowtown;
-    STREAMDATA* afterEventArea;
     STREAMDATA* data;
     int offset;
     ccGateHackOut* outTbl;
@@ -877,57 +853,34 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
         nowArea = 0;
     }
 
-    if (!saveData->voice) {
-        nowtown = str7000TblPre;
-    }
-    else {
-        nowtown = str7000TblPre;
-    }
+    ccsPreRead.clear();
+    ccsPreRead.push_back(*str7000TblPre);
 
-    ccsPreRead[0] = *nowtown;
-    if (saveData->crisis == 0) {
-        nowtown = &str7000TblTown[nowArea * 2];
-    }
-    else {
-        nowtown = &str7000TblTownC[nowArea * 2];
-    }
-
-    ccsPreRead[1] = *nowtown;
+    STREAMDATA* nowtown = (saveData->crisis == 0) ? &str7000TblTown[nowArea * 2] : &str7000TblTownC[nowArea * 2];
+    ccsPreRead.push_back(*nowtown);
     strPtr->gateHackTown = 1;
     nowtown++;
     AddStream(nowtown);
-    if (!saveData->voice) {
-        afterEventArea = str7000TblAfter;
-    }
-    else {
-        afterEventArea = str7000TblAfter;
-    }
 
-    outTbl = str7000Out;
-    while (1) {
-        if (outTbl->areaNum < 0) {
-            offset = 0;
-            break;
-        }
-
+    STREAMDATA* afterEventArea = str7000TblAfter;
+    offset = 0;
+    for (outTbl = str7000Out; outTbl->areaNum >= 0; ++outTbl) {
         if (outTbl->areaNum == afterArea) {
             offset = outTbl->tblNum * 2;
             break;
         }
-
-        outTbl++;
     }
 
     afterEventArea += offset;
-    ccsPreRead[2] = *afterEventArea;
-    ccsPreRead[3].name = 0;
+    ccsPreRead.push_back(*afterEventArea);
+
     tsm01 = ccCheckThreadMoving(GetThreadId());
     tsm01->mask |= 0x10;
-    data = ccsPreRead;
     binOfs = sd->ofs;
-    while (data->name) {
-        ccLoadStreamOnMem(data, (int*)&binOfs);
-        data++;
+    for (auto& pre : ccsPreRead) {
+        if (pre.name) {
+            ccLoadStreamOnMem(&pre, reinterpret_cast<int*>(&binOfs));
+        }
     }
 
     searchPreLoad();
@@ -976,32 +929,23 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
 
 unsigned int ccGetStreamFrame()
 {
-    if (strPtr) {
-        if (strPtr->frameStart) {
-            return strPtr->ccsTbl[strPtr->decodeNum].adrs->frameNow;
-        }
-    }
-    else {
-        return 0;
+    if (strPtr && strPtr->frameStart && strPtr->decodeNum < strPtr->ccsNum && strPtr->ccsTbl[strPtr->decodeNum].adrs) {
+        return strPtr->ccsTbl[strPtr->decodeNum].adrs->frameNow;
     }
     return 0;
 }
 
 signed short ccGetStreamNum()
 {
-    if (strPtr) {
-        return strPtr->sceneNum;
-    }
-
-    return 0;
+    return strPtr ? strPtr->sceneNum : 0;
 }
 
 ccStream* ccGetStreamAdrs()
 {
-    if (strPtr && streamEndFlag && strPtr->ccsTbl[strPtr->decodeNum].adrs) {
+    if (strPtr && streamEndFlag && strPtr->decodeNum < strPtr->ccsNum && strPtr->ccsTbl[strPtr->decodeNum].adrs) {
         return strPtr->ccsTbl[strPtr->decodeNum].adrs;
     }
-    return 0;
+    return nullptr;
 }
 
 int ccGetStreamCode()

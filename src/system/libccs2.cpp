@@ -2446,7 +2446,7 @@ void ccStream::DecodeF_Material()
     unsigned int myID;
     unsigned int flag;
     int i;
-    S1 s;
+    S1 s = {};
 
     myID = readBuff->ReadU32();
     flag = readBuff->ReadU32();
@@ -3853,9 +3853,9 @@ static inline ccView* ActiveViewOf()
 void ccAnm::Draw()
 {
     int i;
-    ccView* saveView;
-    ccView* localView;
-    unsigned int saveAmbient;
+    ccView* saveView = nullptr;
+    ccView* localView = nullptr;
+    unsigned int saveAmbient = 0;
 
     if (cam) {
         saveView = ActiveViewOf();

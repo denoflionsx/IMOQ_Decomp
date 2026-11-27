@@ -550,7 +550,7 @@ static void setNearest()
 unsigned int checkHitResultAttlibute()
 {
     unsigned int i;
-    unsigned int col;
+    unsigned int col = 0;
     unsigned int attlibute;
     float dist;
     int hitNum;
@@ -733,7 +733,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
     HIT_POLYGON* poly;
     HIT_RESULT* hr;
     int i, j, hitCnt, evFlag, step;
-    float t, ds, de, dist, distMin;
+    float t = 0.0f, ds = 0.0f, de = 0.0f, dist = 0.0f, distMin = 0.0f;
     hitCnt = 0;
     distMin = 999999.0f;
 

@@ -1,6 +1,8 @@
 
 #include "stdlib.h"
 #include "math.h"
+#include "source/constants.h"
+#include "source/registry.h"
 #include "source/calc.h"
 #include "source/common.h"
 #include "source/spc.h"
@@ -43,8 +45,6 @@ public:
 static ccStoreCondition storeCondition[21];
 
 short expCalcTbl[21] = { 1, 2, 3, 4, 6, 8, 13, 28, 40, 50, 60, 70, 80, 100, 130, 170, 220, 280, 350, 430, 520 };
-// Unused
-int drainItemRate[11][3];
 
 ccChar::ccChar()
 {
@@ -1972,8 +1972,8 @@ void ccChar::DispConditionEffect()
 {
     int selectEffect;
     ccConditionEffect* cep;
-    ccCharParamElement* temp;
-    ccCharParamElement* time;
+    ccCharParamElement* temp = nullptr;
+    ccCharParamElement* time = nullptr;
     selectEffect = -1;
 
     cep = (ccConditionEffect*)conditionEffect;
@@ -2496,257 +2496,64 @@ void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int limMax,
 
 void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int limMin)
 {
-    d->pAtk += s->pAtk;
-    if (d->pAtk > limMax) {
-        d->pAtk = limMax;
-    }
-    else if (d->pAtk < limMin) {
-        d->pAtk = limMin;
-    }
-
-    d->pDef += s->pDef;
-    if (d->pDef > limMax) {
-        d->pDef = limMax;
-    }
-    else if (d->pDef < limMin) {
-        d->pDef = limMin;
-    }
-
-    d->pHit += s->pHit;
-    if (d->pHit > limMax) {
-        d->pHit = limMax;
-    }
-    else if (d->pHit < limMin) {
-        d->pHit = limMin;
-    }
-
-    d->pEva += s->pEva;
-    if (d->pEva > limMax) {
-        d->pEva = limMax;
-    }
-    else if (d->pEva < limMin) {
-        d->pEva = limMin;
-    }
-
-    d->mAtk += s->mAtk;
-    if (d->mAtk > limMax) {
-        d->mAtk = limMax;
-    }
-    else if (d->mAtk < limMin) {
-        d->mAtk = limMin;
-    }
-
-    d->mDef += s->mDef;
-    if (d->mDef > limMax) {
-        d->mDef = limMax;
-    }
-    else if (d->mDef < limMin) {
-        d->mDef = limMin;
-    }
-
-    d->mHit += s->mHit;
-    if (d->mHit > limMax) {
-        d->mHit = limMax;
-    }
-    else if (d->mHit < limMin) {
-        d->mHit = limMin;
-    }
-
-    d->mEva += s->mEva;
-    if (d->mEva > limMax) {
-        d->mEva = limMax;
-    }
-    else if (d->mEva < limMin) {
-        d->mEva = limMin;
-    }
+    auto addClamped = [limMin, limMax](short& dst, short delta) {
+        dst = static_cast<short>(imoq::Clamp<int>(dst + delta, limMin, limMax));
+    };
+    addClamped(d->pAtk, s->pAtk);
+    addClamped(d->pDef, s->pDef);
+    addClamped(d->pHit, s->pHit);
+    addClamped(d->pEva, s->pEva);
+    addClamped(d->mAtk, s->mAtk);
+    addClamped(d->mDef, s->mDef);
+    addClamped(d->mHit, s->mHit);
+    addClamped(d->mEva, s->mEva);
 }
 
 void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
 {
-    d->soil += s->soil;
-    if (d->soil > limMax) {
-        d->soil = limMax;
-    }
-    else if (d->soil < limMin) {
-        d->soil = limMin;
-    }
-
-    d->water += s->water;
-    if (d->water > limMax) {
-        d->water = limMax;
-    }
-    else if (d->water < limMin) {
-        d->water = limMin;
-    }
-
-    d->fire += s->fire;
-    if (d->fire > limMax) {
-        d->fire = limMax;
-    }
-    else if (d->fire < limMin) {
-        d->fire = limMin;
-    }
-
-    d->wind += s->wind;
-    if (d->wind > limMax) {
-        d->wind = limMax;
-    }
-    else if (d->wind < limMin) {
-        d->wind = limMin;
-    }
-
-    d->thunder += s->thunder;
-    if (d->thunder > limMax) {
-        d->thunder = limMax;
-    }
-    else if (d->thunder < limMin) {
-        d->thunder = limMin;
-    }
-
-    d->dark += s->dark;
-    if (d->dark > limMax) {
-        d->dark = limMax;
-    }
-    else if (d->dark < limMin) {
-        d->dark = limMin;
-    }
+    auto addClamped = [limMin, limMax](short& dst, short delta) {
+        dst = static_cast<short>(imoq::Clamp<int>(dst + delta, limMin, limMax));
+    };
+    addClamped(d->soil, s->soil);
+    addClamped(d->water, s->water);
+    addClamped(d->fire, s->fire);
+    addClamped(d->wind, s->wind);
+    addClamped(d->thunder, s->thunder);
+    addClamped(d->dark, s->dark);
 }
 
 void ccAddTolerance(ccTolerance* d, ccTolerance* s, int limMax, int limMin)
 {
-    d->spirit += s->spirit;
-    if (d->spirit > limMax) {
-        d->spirit = limMax;
-    }
-    else if (d->spirit < limMin) {
-        d->spirit = limMin;
-    }
-
-    d->body += s->body;
-    if (d->body > limMax) {
-        d->body = limMax;
-    }
-    else if (d->body < limMin) {
-        d->body = limMin;
-    }
+    d->spirit = static_cast<short>(imoq::Clamp<int>(d->spirit + s->spirit, limMin, limMax));
+    d->body = static_cast<short>(imoq::Clamp<int>(d->body + s->body, limMin, limMax));
 }
 
 void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
 {
-    d->pAtk += s->pAtk * m;
-    if (d->pAtk > 999) {
-        d->pAtk = 999;
-    }
-    else if (d->pAtk < 0) {
-        d->pAtk = 0;
-    }
-
-    d->pDef += s->pDef * m;
-    if (d->pDef > 999) {
-        d->pDef = 999;
-    }
-    else if (d->pDef < 0) {
-        d->pDef = 0;
-    }
-
-    d->pHit += s->pHit * m;
-    if (d->pHit > 999) {
-        d->pHit = 999;
-    }
-    else if (d->pHit < 0) {
-        d->pHit = 0;
-    }
-
-    d->pEva += s->pEva * m;
-    if (d->pEva > 999) {
-        d->pEva = 999;
-    }
-    else if (d->pEva < 0) {
-        d->pEva = 0;
-    }
-
-    d->mAtk += s->mAtk * m;
-    if (d->mAtk > 999) {
-        d->mAtk = 999;
-    }
-    else if (d->mAtk < 0) {
-        d->mAtk = 0;
-    }
-
-    d->mDef += s->mDef * m;
-    if (d->mDef > 999) {
-        d->mDef = 999;
-    }
-    else if (d->mDef < 0) {
-        d->mDef = 0;
-    }
-
-    d->mHit += s->mHit * m;
-    if (d->mHit > 999) {
-        d->mHit = 999;
-    }
-    else if (d->mHit < 0) {
-        d->mHit = 0;
-    }
-
-    d->mEva += s->mEva * m;
-    if (d->mEva > 999) {
-        d->mEva = 999;
-    }
-    else if (d->mEva < 0) {
-        d->mEva = 0;
-    }
+    auto mulClamped = [m](short& dst, short step) {
+        dst = static_cast<short>(imoq::Clamp<int>(dst + step * m, 0, 999));
+    };
+    mulClamped(d->pAtk, s->pAtk);
+    mulClamped(d->pDef, s->pDef);
+    mulClamped(d->pHit, s->pHit);
+    mulClamped(d->pEva, s->pEva);
+    mulClamped(d->mAtk, s->mAtk);
+    mulClamped(d->mDef, s->mDef);
+    mulClamped(d->mHit, s->mHit);
+    mulClamped(d->mEva, s->mEva);
 }
 
 void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
 {
-    d->soil += s->soil * m;
-    if (d->soil > 999) {
-        d->soil = 999;
-    }
-    else if (d->soil < 0) {
-        d->soil = 0;
-    }
-
-    d->water += s->water * m;
-    if (d->water > 999) {
-        d->water = 999;
-    }
-    else if (d->water < 0) {
-        d->water = 0;
-    }
-
-    d->fire += s->fire * m;
-    if (d->fire > 999) {
-        d->fire = 999;
-    }
-    else if (d->fire < 0) {
-        d->fire = 0;
-    }
-
-    d->wind += s->wind * m;
-    if (d->wind > 999) {
-        d->wind = 999;
-    }
-    else if (d->wind < 0) {
-        d->wind = 0;
-    }
-
-    d->thunder += s->thunder * m;
-    if (d->thunder > 999) {
-        d->thunder = 999;
-    }
-    else if (d->thunder < 0) {
-        d->thunder = 0;
-    }
-
-    d->dark += s->dark * m;
-    if (d->dark > 999) {
-        d->dark = 999;
-    }
-    else if (d->dark < 0) {
-        d->dark = 0;
-    }
+    auto mulClamped = [m](short& dst, short step) {
+        dst = static_cast<short>(imoq::Clamp<int>(dst + step * m, 0, 999));
+    };
+    mulClamped(d->soil, s->soil);
+    mulClamped(d->water, s->water);
+    mulClamped(d->fire, s->fire);
+    mulClamped(d->wind, s->wind);
+    mulClamped(d->thunder, s->thunder);
+    mulClamped(d->dark, s->dark);
 }
 
 void ccSetBeffToCondition(ccCondition* d, ccBattleEffect* s)
@@ -2795,34 +2602,10 @@ ccSkillParam* ccGetSkillParam(int i)
 
 ccItemParam* ccGetItemParam(int i)
 {
-    int hi;
-    int low;
-    ccItemParam* it;
-
-    hi = i >> 16;
-    low = i & 0xFFFF;
-
-    switch (hi) {
-    case 10:
-        it = itemTblR;
-        break;
-    case 11:
-        it = itemTblD;
-        break;
-    case 12:
-        it = itemTblU;
-        break;
-    case 13:
-        it = itemTblX;
-        break;
-    case 14:
-        it = itemTblT;
-        break;
-    case 15:
-        it = itemTblE;
-        break;
-    }
-    return &it[low];
+    const int category = i >> 16;
+    const int index = i & 0xFFFF;
+    auto table = ccGetItemTable(category);
+    return table.data() ? &table[index] : nullptr;
 }
 
 ccEquipmentParam* ccGetEquipHeadParam(int i)
@@ -2877,106 +2660,23 @@ ccEquipmentParam* ccGetEquipWeapon6Param(int i)
 
 ccEquipmentParam* ccGetEquipParam(int type, int i)
 {
-    ccEquipmentParam* eq;
-
-    eq = 0;
-
-    switch (type) {
-    case 6:
-        eq = &equipmentHeadTbl[i];
-        break;
-    case 7:
-        eq = &equipmentBodyTbl[i];
-        break;
-    case 8:
-        eq = &equipmentArmTbl[i];
-        break;
-    case 9:
-        eq = &equipmentLegTbl[i];
-        break;
-    case 0:
-        eq = &equipmentWeapon1Tbl[i];
-        break;
-    case 1:
-        eq = &equipmentWeapon2Tbl[i];
-        break;
-    case 2:
-        eq = &equipmentWeapon3Tbl[i];
-        break;
-    case 3:
-        eq = &equipmentWeapon4Tbl[i];
-        break;
-    case 4:
-        eq = &equipmentWeapon5Tbl[i];
-        break;
-    case 5:
-        eq = &equipmentWeapon6Tbl[i];
-        break;
-    }
-    return eq;
+    auto table = ccGetEquipTable(type);
+    return table.data() ? &table[i] : nullptr;
 }
 
 ccEquipmentParam* ccGetEquipParam(int i)
 {
-    int hi = i >> 16;
-    int low = i & 0xFFFF;
-    return ccGetEquipParam(hi, low);
+    return ccGetEquipParam(i >> 16, i & 0xFFFF);
 }
 
 ccEquipmentParam* ccGetJobWeaponParam(int job, int i)
 {
-    ccEquipmentParam* ep;
-
-    ep = 0;
-    switch (job) {
-    case 0:
-        ep = &equipmentWeapon1Tbl[i];
-        break;
-    case 1:
-        ep = &equipmentWeapon2Tbl[i];
-        break;
-    case 2:
-        ep = &equipmentWeapon3Tbl[i];
-        break;
-    case 3:
-        ep = &equipmentWeapon4Tbl[i];
-        break;
-    case 4:
-        ep = &equipmentWeapon5Tbl[i];
-        break;
-    case 5:
-        ep = &equipmentWeapon6Tbl[i];
-        break;
-    }
-    return ep;
+    return (job >= 0 && job < 6) ? ccGetEquipParam(job, i) : nullptr;
 }
 
 int ccGetJobWeaponCategory(int job)
 {
-    int wt;
-
-    wt = 0;
-    switch (job) {
-    case 0:
-        wt = 0;
-        break;
-    case 1:
-        wt = 1;
-        break;
-    case 2:
-        wt = 2;
-        break;
-    case 3:
-        wt = 3;
-        break;
-    case 4:
-        wt = 4;
-        break;
-    case 5:
-        wt = 5;
-        break;
-    }
-    return wt;
+    return (job >= 0 && job < 6) ? job : 0;
 }
 
 ccBossParamData* ccGetBossParam(int i)
@@ -2984,68 +2684,29 @@ ccBossParamData* ccGetBossParam(int i)
     return &bossTbl[i];
 }
 
-inline void ReduceErosion(ccSaveData* data, int erosion)
-{
-    data->erosion -= erosion;
-    if (data->erosion < 0) {
-        data->erosion = 0;
-    }
-}
-
-inline void AddExperience(ccChar* c, int exp)
-{
-    exp += c->base->exp;
-    c->base->exp = exp;
-}
-
 void ccExpDistributor(short lv)
 {
-    ccChar* pc;
-    ccSpcParam* sp;
-    int i;
-    int n;
+    saveData->erosion = imoq::Max<short>(0, static_cast<short>(saveData->erosion - (ccSys->count % 3 + 2)));
 
-    ReduceErosion(saveData, ccSys->count % 3 + 2);
-    for (i = 0; i < 21; i++) {
-        n = checkPartyMenberNum(i);
-        if (n != -1) {
-            pc = ccPartyManager.GetMemberChar(n);
+    for (int i = 0; i < imoq::kTotalCharacterCount; ++i) {
+        const int memberSlot = checkPartyMenberNum(i);
+        if (memberSlot != -1) {
+            ccChar* pc = ccPartyManager.GetMemberChar(memberSlot);
             if (!pc->condition.dead && pc->base->level < 99) {
-                int dlv;
-                int exp;
+                const int dlv = imoq::Clamp(lv - pc->base->level, -10, 10);
+                const int exp = expCalcTbl[10 + dlv];
+                pc->base->exp += exp;
                 sceVu0FVECTOR pos;
-
-                dlv = lv - pc->base->level;
-                if (dlv < -10) {
-                    dlv = -10;
-                }
-                else if (dlv > 10) {
-                    dlv = 10;
-                }
-
-                exp = expCalcTbl[10 + dlv];
-                AddExperience(pc, exp);
                 sceVu0CopyVector(pos, pc->pos);
                 ccEntryFlyFontNewExp(19, exp, pos, pc);
             }
         }
         else if (saveData->IsPartyMember(i) && CheckPartyMemberExp(saveData, i)) {
-            sp = saveData->GetSpcParam(i);
+            ccSpcParam* sp = saveData->GetSpcParam(i);
             if (sp->base.level < 99) {
-                int dlv;
-                short exp;
-
-                dlv = lv - sp->base.level;
-                if (dlv < -10) {
-                    dlv = -10;
-                }
-                else if (dlv > 10) {
-                    dlv = 10;
-                }
-
-                exp = expCalcTbl[10 + dlv];
-                exp = exp * 60 / 100;
-                sp->base.exp = sp->base.exp + exp;
+                const int dlv = imoq::Clamp(lv - sp->base.level, -10, 10);
+                const short exp = static_cast<short>(expCalcTbl[10 + dlv] * 60 / 100);
+                sp->base.exp += exp;
             }
         }
     }
@@ -3190,20 +2851,8 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
     if (lv > 0) {
         ccMulBattleAbility(&elm->battleAbility, &tbl->battleAbility, lv);
         ccMulAttribute(&elm->attribute, &tbl->attribute, lv);
-        elm->tolerance.spirit += tbl->tolerance.spirit * lv;
-        if (elm->tolerance.spirit > 999) {
-            elm->tolerance.spirit = 999;
-        }
-        else if (elm->tolerance.spirit < 0) {
-            elm->tolerance.spirit = 0;
-        }
-        elm->tolerance.body += tbl->tolerance.body * lv;
-        if (elm->tolerance.body > 999) {
-            elm->tolerance.body = 999;
-        }
-        else if (elm->tolerance.body < 0) {
-            elm->tolerance.body = 0;
-        }
+        elm->tolerance.spirit = static_cast<short>(imoq::Clamp<int>(elm->tolerance.spirit + tbl->tolerance.spirit * lv, 0, 999));
+        elm->tolerance.body = static_cast<short>(imoq::Clamp<int>(elm->tolerance.body + tbl->tolerance.body * lv, 0, 999));
         p->maxHP += tbl->maxHP * lv;
         p->maxSP += tbl->maxSP * lv;
     }
@@ -3242,17 +2891,7 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
             p->maxSP -= tbl->maxSP;
         }
     }
-    if (p->maxHP <= 0) {
-        p->maxHP = 1;
-    }
-    if (p->maxHP > 9999) {
-        p->maxHP = 9999;
-    }
-    if (p->maxSP <= 0) {
-        p->maxSP = 1;
-    }
-    if (p->maxSP > 999) {
-        p->maxSP = 999;
-    }
+    p->maxHP = static_cast<short>(imoq::Clamp<int>(p->maxHP, 1, 9999));
+    p->maxSP = static_cast<short>(imoq::Clamp<int>(p->maxSP, 1, 999));
     base->level = lvs;
 }

@@ -23,6 +23,7 @@
 #include "source/fetbl.h"
 #include "source/menumsg.h"
 #include "source/msgtbl.h"
+#include "source/equiptbl.h"
 #include "source/itemtbl.h"
 #include "source/pgrace.h"
 
@@ -3447,7 +3448,7 @@ char* ccGetItemComment(int category, int id)
 
 int ccGetItemIcon(int category, int id)
 {
-    int ret;
+    int ret = 0;
 
     switch (category) {
     case 6:
@@ -3604,142 +3605,51 @@ int ccGetItemTradeRate(short* tbl, int category, int id)
     return ret;
 }
 
+namespace {
+
+struct EditCodeMap {
+    char prefix;
+    int category;
+    bool isEquip;
+};
+
+constexpr EditCodeMap kItemEditCodeMap[] = {
+    { '1', 0, true },  { '2', 1, true },  { '3', 2, true },  { '4', 3, true },
+    { '5', 4, true },  { '6', 5, true },  { 'H', 6, true },  { 'A', 7, true },
+    { 'G', 8, true },  { 'B', 9, true },  { 'R', 10, false }, { 'D', 11, false },
+    { 'U', 12, false }, { 'X', 13, false }, { 'T', 14, false }, { 'E', 15, false },
+};
+
+} // namespace
+
 int ccGetItemEditCode(int code)
 {
-    int hi;
-    int low;
-    ccItemParam* ip;
-    ccEquipmentParam* ep;
-    int ipn;
-
-    hi = code >> 24;
-    low = code & 0xFFFFFF;
-    ip = 0;
-    ep = 0;
-    ipn = 0;
-
-    switch (hi) {
-    case 'R':
-        hi = 10;
-        ip = ccGetItemParam(10 << 16);
-        ep = 0;
-        ipn = RecoveryItemCount;
-        break;
-    case 'D':
-        hi = 11;
-        ip = ccGetItemParam(11 << 16);
-        ep = 0;
-        ipn = SpellItemCount;
-        break;
-    case 'U':
-        hi = 12;
-        ip = ccGetItemParam(12 << 16);
-        ep = 0;
-        ipn = UpgradeItemCount;
-        break;
-    case 'X':
-        hi = 13;
-        ip = ccGetItemParam(13 << 16);
-        ep = 0;
-        ipn = ToolItemCount;
-        break;
-    case 'T':
-        hi = 14;
-        ip = ccGetItemParam(14 << 16);
-        ep = 0;
-        ipn = TreasureItemCount;
-        break;
-    case 'E':
-        hi = 15;
-        ip = ccGetItemParam(15 << 16);
-        ep = 0;
-        ipn = EventItemCount;
-        break;
-    case 'G':
-        hi = 8;
-
-        ep = ccGetEquipParam(8 << 16);
-        ipn = 67;
-        break;
-    case 'B':
-        hi = 9;
-
-        ep = ccGetEquipParam(9 << 16);
-        ipn = 68;
-        break;
-    case 'H':
-        hi = 6;
-
-        ep = ccGetEquipParam(6 << 16);
-        ipn = 69;
-        break;
-    case 'A':
-        hi = 7;
-
-        ep = ccGetEquipParam(7 << 16);
-        ipn = 68;
-        break;
-    case '1':
-        hi = 0;
-
-        ep = ccGetEquipParam(0 << 16);
-        ipn = 83;
-        break;
-    case '2':
-        hi = 1;
-
-        ep = ccGetEquipParam(1 << 16);
-        ipn = 77;
-        break;
-    case '3':
-        hi = 2;
-
-        ep = ccGetEquipParam(2 << 16);
-        ipn = 97;
-        break;
-    case '4':
-        hi = 3;
-
-        ep = ccGetEquipParam(3 << 16);
-        ipn = 76;
-        break;
-    case '5':
-        hi = 4;
-
-        ep = ccGetEquipParam(4 << 16);
-        ipn = 74;
-        break;
-    case '6':
-        hi = 5;
-
-        ep = ccGetEquipParam(5 << 16);
-        ipn = 77;
-        break;
-    }
-
-    if (ip) {
-        for (int i = 0; i < ipn; i++) {
-            if (ip->code == code) {
-                low = i;
-                break;
-            }
-            ip++;
+    const char prefix = static_cast<char>(code >> 24);
+    for (const auto& entry : kItemEditCodeMap) {
+        if (entry.prefix != prefix) {
+            continue;
         }
-    }
-    else if (ep) {
-        for (int i = 0; i < ipn; i++) {
-            if (ep->code == code) {
-                low = i;
-                break;
+        int low = code & 0xFFFFFF;
+        if (entry.isEquip) {
+            auto table = ccGetEquipTable(entry.category);
+            for (std::size_t i = 0; i < table.size(); ++i) {
+                if (table[i].code == code) {
+                    low = static_cast<int>(i);
+                    break;
+                }
             }
-            ep++;
         }
-    }
-    else {
-        hi = 0;
-        low = 0;
+        else {
+            auto table = ccGetItemTable(entry.category);
+            for (std::size_t i = 0; i < table.size(); ++i) {
+                if (table[i].code == code) {
+                    low = static_cast<int>(i);
+                    break;
+                }
+            }
+        }
+        return (entry.category << 16) | low;
     }
 
-    code = (hi << 16) | low;
-    return code;
+    return 0;
 }

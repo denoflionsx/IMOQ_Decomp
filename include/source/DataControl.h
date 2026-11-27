@@ -51,7 +51,7 @@ public:
     /* 0x88: vtable pointer */
 
     Data_Control();
-    ~Data_Control();
+    virtual ~Data_Control();
     virtual void Main();
     virtual void Init();
     virtual void Delete();

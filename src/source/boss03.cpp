@@ -1250,7 +1250,7 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
     char* name;
     char* c;
     int len;
-    ccChunkIndex* index;
+    ccChunkIndex* index = nullptr;
     switch (tbl->ccstag) {
     case 0x900:
         index = ((ccClump*)tbl->adrs)->index;

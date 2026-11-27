@@ -1,6 +1,7 @@
 #ifndef STREAM_H
 #define STREAM_H
 
+#include "msl_vector.h"
 #include "source/strtbl.h"
 #include "system/ringbuff.h"
 #include "system/sysmem.h"
@@ -18,15 +19,15 @@ ccStream* ccGetStreamAdrs();
 
 class ccStreamLoadTbl {
 public:
-    /* 0x00 */ char* name;
-    /* 0x04 */ ccStream* adrs;
-    /* 0x08 */ signed short type;
-    /* 0x0A */ signed short flag;
-    /* 0x0C */ unsigned int gzip;
-    /* 0x10 */ int ofs;
-    /* 0x14 */ int size;
+    /* 0x00 */ char* name = nullptr;
+    /* 0x04 */ ccStream* adrs = nullptr;
+    /* 0x08 */ signed short type = 0;
+    /* 0x0A */ signed short flag = 0;
+    /* 0x0C */ unsigned int gzip = 0;
+    /* 0x10 */ int ofs = 0;
+    /* 0x14 */ int size = 0;
 
-    int GetType()
+    int GetType() const
     {
         return type;
     }
@@ -35,58 +36,58 @@ static_assert(sizeof(ccStreamLoadTbl) == 0x18);
 
 class ccStreamLoadOnmTbl {
 public:
-    /* 0x00 */ int* param;
-    /* 0x04 */ STREAMDATA* sd;
-    /* 0x08 */ ccRingBufferTh* rb0;
-    /* 0x0C */ ccStreamReader* rb1;
-    /* 0x10 */ ccUngzip* ungzip;
-    /* 0x14 */ ccTscb* ungzipTscb;
-    /* 0x18 */ void* buff;
-    /* 0x1C */ unsigned char rend;
-    /* 0x1D */ unsigned char gend;
-    /* 0x20 */ ccStream* ccs;
+    /* 0x00 */ int* param = nullptr;
+    /* 0x04 */ STREAMDATA* sd = nullptr;
+    /* 0x08 */ ccRingBufferTh* rb0 = nullptr;
+    /* 0x0C */ ccStreamReader* rb1 = nullptr;
+    /* 0x10 */ ccUngzip* ungzip = nullptr;
+    /* 0x14 */ ccTscb* ungzipTscb = nullptr;
+    /* 0x18 */ void* buff = nullptr;
+    /* 0x1C */ unsigned char rend = 0;
+    /* 0x1D */ unsigned char gend = 0;
+    /* 0x20 */ ccStream* ccs = nullptr;
 }; /* size 0x24 */
 static_assert(sizeof(ccStreamLoadOnmTbl) == 0x24);
 
 class ccStreamLoadPlay {
 public:
-    /* 0x000 */ ccStreamReader reader;
-    /* 0x040 */ ccStreamLoadTbl ccsTbl[16];
-    /* 0x1C0 */ signed short ccsNum;
-    /* 0x1C2 */ signed short readNum;
-    /* 0x1C4 */ signed short sceneNum;
-    /* 0x1C6 */ signed short decodeNum;
-    /* 0x1C8 */ void* adrs;
-    /* 0x1CC */ int blocksize;
-    /* 0x1D0 */ signed short blocknum;
-    /* 0x1D2 */ signed short hsync;
-    /* 0x1D4 */ signed short pri;
-    /* 0x1D6 */ unsigned char exitScene;
-    /* 0x1D7 */ unsigned char flag;
-    /* 0x1D8 */ ccTscb* tsm0;
-    /* 0x1DC */ ccTscb* tsm1;
-    /* 0x1E0 */ ccStream* ccs0;
-    /* 0x1E4 */ ccStreamLoadOnmTbl* onmTbl[4];
-    /* 0x1F4 */ int onmNum;
-    /* 0x1F8 */ STREAMDATA* sd;
-    /* 0x1FC */ STREAMDATA ccsPreRead[4];
-    /* 0x24C */ int fd;
-    /* 0x250 */ unsigned int binOfs;
-    /* 0x254 */ int skip;
-    /* 0x258 */ unsigned int frameStart;
-    /* 0x25C */ int strcode;
-    /* 0x260 */ unsigned char pauseFlag;
-    /* 0x261 */ unsigned char canselFlag;
-    /* 0x262 */ unsigned char readFlag;
-    /* 0x263 */ unsigned char readStop;
-    /* 0x264 */ unsigned char testFlag;
-    /* 0x265 */ unsigned char stPause;
-    /* 0x266 */ signed char gateHackTown;
-    /* 0x268 */ unsigned int fileSize[16];
-    /* 0x2A8 */ ccTscb* tsm2;
-    /* 0x2AC */ ccStreamReader reader2;
-    /* 0x2EC */ void* adrs2;
-    /* 0x2F0 */ ccUngzip ungzip;
+    ccStreamReader reader;
+    std::vector<ccStreamLoadTbl> ccsTbl;
+    signed short ccsNum;
+    signed short readNum;
+    signed short sceneNum;
+    signed short decodeNum;
+    void* adrs;
+    int blocksize;
+    signed short blocknum;
+    signed short hsync;
+    signed short pri;
+    unsigned char exitScene;
+    unsigned char flag;
+    ccTscb* tsm0;
+    ccTscb* tsm1;
+    ccStream* ccs0;
+    std::vector<ccStreamLoadOnmTbl*> onmTbl;
+    int onmNum;
+    STREAMDATA* sd;
+    std::vector<STREAMDATA> ccsPreRead;
+    int fd;
+    unsigned int binOfs;
+    int skip;
+    unsigned int frameStart;
+    int strcode;
+    unsigned char pauseFlag;
+    unsigned char canselFlag;
+    unsigned char readFlag;
+    unsigned char readStop;
+    unsigned char testFlag;
+    unsigned char stPause;
+    signed char gateHackTown;
+    std::vector<unsigned int> fileSize;
+    ccTscb* tsm2;
+    ccStreamReader reader2;
+    void* adrs2;
+    ccUngzip ungzip;
 
     ccStreamLoadPlay();
 
@@ -119,7 +120,7 @@ public:
     void ccLoadStreamOnMem(STREAMDATA* sd, int* param);
     void RequestStrPlayGH(int nowArea, int afterArea);
 
-    int IsAllEnd()
+    int IsAllEnd() const
     {
         return readNum == ccsNum && decodeNum == ccsNum ? 1 : 0;
     }
@@ -133,8 +134,7 @@ public:
     }
 
     void StartThreads();
-}; /* size 0x334 */
-static_assert(sizeof(ccStreamLoadPlay) == 0x334);
+};
 
 void ccRequestLoadStream(int code);
 void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea);

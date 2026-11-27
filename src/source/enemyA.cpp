@@ -305,8 +305,8 @@ void ccEnemyA::think()
 
 void ccEnemyA::action()
 {
-    int le;
-    float ls;
+    int le = 0;
+    float ls = 0.0f;
 
     switch (actNum) {
     case 0:

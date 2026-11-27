@@ -781,7 +781,7 @@ float ccCoord::_GetTransparency()
         if (!(cp->flag & 1)) {
             break;
         }
-    } while (cp = cp->parent);
+    } while ((cp = cp->parent) != nullptr);
 
     *cpp = 0;
 
@@ -1536,7 +1536,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
     if (type & 4) {
         if (dup & 0xF) {
             void* bone;
-            if (bone = csBoneData) {
+            if ((bone = csBoneData) != nullptr) {
                 dp1 = (__int128*)ccMalloc(csBoneSize * 16);
                 dp0 = (__int128*)bone;
 
@@ -1556,7 +1556,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
     }
     else {
         if (dup & 1) {
-            if (data = vertexData) {
+            if ((data = vertexData) != nullptr) {
                 vertexData = ccModelDmaVertex_Duplicate((ccModelDmaVertex*)data, vertexNum);
                 if (dupFlag & 1) {
                     ccFree(data);
@@ -1568,7 +1568,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
         }
 
         if (dup & 2) {
-            if (data = normalData) {
+            if ((data = normalData) != nullptr) {
                 normalData = ccModelDmaNormal_Duplicate((ccModelDmaNormal*)data, vertexNum);
                 if (dupFlag & 2) {
                     ccFree(data);
@@ -1580,7 +1580,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
         }
 
         if (dup & 4) {
-            if (data = colorData) {
+            if ((data = colorData) != nullptr) {
                 colorData = ccModelDmaColor_Duplicate((ccModelDmaColor*)data, vertexNum);
                 if (dupFlag & 4) {
                     ccFree(data);
@@ -1592,7 +1592,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
         }
 
         if (dup & 8) {
-            if (data = stData) {
+            if ((data = stData) != nullptr) {
                 stData = ccModelDmaST_Duplicate((ccModelDmaST*)data, vertexNum);
                 if (dupFlag & 8) {
                     ccFree(data);

@@ -1,8 +1,9 @@
+#include <iterator>
 #include "source/namemsg.h"
 #include "source/desktop_media.h"
 #include "source/MediaTbl.h"
 
-StrData Stream[103] = {
+StrData Stream[] = {
     { "Movie 01", "Opening: Epitaph\0of Twilight", 2 },
     { "Movie 02", "In the Dungeon\0Girl Chased", 3 },
     { "Movie 03", "Girl's Return\0Book Entrusted", 4 },
@@ -107,3 +108,19 @@ StrData Stream[103] = {
     { "Movie 102", "Temptress Lover\0Rebirth of Mia", 138 },
     { DESKTOP_MEDIA_END, "NULL", -1 },
 };
+
+int ccGetMovieCount()
+{
+    return static_cast<int>(std::size(Stream)) - 1;
+}
+
+int ccGetMovieClearVolume(int index)
+{
+    constexpr int kVolEndIndex[] = { 18, 42, 63 };
+    for (int vol = 0; vol < static_cast<int>(std::size(kVolEndIndex)); ++vol) {
+        if (index < kVolEndIndex[vol]) {
+            return vol + 1;
+        }
+    }
+    return 4;
+}
