@@ -150,21 +150,19 @@ def memcard_dir():
 
 def wait_for_card_flush(folder, quiet=5, limit=90):
     """PCSX2 writes memory card files to disk some seconds after the game saves. Wait until no card
-    file has changed for `quiet` seconds, counting only from when this wait started, so a write that
-    has not begun yet is still waited for."""
+    file has changed or appeared for `quiet` seconds, counting only from when this wait started, so
+    a write that has not begun yet is still waited for. Returns False when that is not established."""
     if not folder or not folder.is_dir():
         print('  memory card folder not found; not waiting for card writes')
         return False
     start = time.time()
     last_change = start
-    seen = {}
+    seen = None
     while time.time() - start < limit:
-        for f in folder.iterdir():
-            if f.is_file():
-                stamp = (f.stat().st_mtime, f.stat().st_size)
-                if seen.get(f.name, stamp) != stamp:
-                    last_change = time.time()
-                seen[f.name] = stamp
+        stamps = {f.name: (f.stat().st_mtime, f.stat().st_size) for f in folder.iterdir() if f.is_file()}
+        if seen is not None and stamps != seen:
+            last_change = time.time()
+        seen = stamps
         if time.time() - last_change >= quiet:
             return True
         time.sleep(0.25)
@@ -173,11 +171,22 @@ def wait_for_card_flush(folder, quiet=5, limit=90):
 
 
 def close(pid, grace=30):
-    """Ask the emulator started by this run to close; force-stop only that process if it does not."""
+    """Ask the emulator started by this run to close; force-stop only that process if it does not.
+    Returns whether it closed by itself."""
     result = powershell(f'$p = Get-Process -Id {pid} -ErrorAction SilentlyContinue; if ($p) {{ [void]$p.CloseMainWindow(); '
                         f'if (-not $p.WaitForExit({grace * 1000})) {{ Stop-Process -Id {pid} -Force; "forced" }} }}')
     if 'forced' in result.stdout:
         print(f'  PCSX2 did not close within {grace}s and was stopped')
+        return False
+    return True
+
+
+def shut_down(pid):
+    """Waits for card writes, then closes the emulator. A test only passes when its card writes are
+    known to be on disk and the emulator closed by itself, so both results count."""
+    flushed = wait_for_card_flush(memcard_dir())
+    closed = close(pid)
+    return flushed and closed
 
 
 def linux_main(args):
@@ -225,8 +234,8 @@ def linux_main(args):
     if alarms:
         rc = rc or 1
     if not args.keep:
-        wait_for_card_flush(memcard_dir())
-        close(pid)
+        if not shut_down(pid):
+            rc = rc or 1
     print('PASS' if rc == 0 else 'FAIL')
     return rc
 

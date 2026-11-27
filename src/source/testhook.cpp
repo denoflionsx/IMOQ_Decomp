@@ -132,10 +132,15 @@ int AllocCensus(int first, int last)
     return kResultOk;
 }
 
-bool OpenCard(int slot)
+// Selects slot on the test port and reads its directory's slot table. With create set, prepares
+// the card for saving as the save menu does; otherwise a missing directory just fails.
+bool OpenCard(int slot, bool create)
 {
     saveSys->port = kTestPort;
     saveSys->fileNum = slot;
+    if (!create) {
+        return saveSys->ReadInfo();
+    }
     // As the save menu does: acknowledges a newly inserted card. An unformatted card (a new
     // emulator card) holds no data, so it is formatted, as the menu would offer to.
     if (ccMc->CheckPort(kTestPort, 0) == 2 && ccMc->Format(kTestPort, 0) == 8) {
@@ -152,7 +157,7 @@ bool OpenCard(int slot)
 // player's; without that directory they refuse to run.
 bool OpenTestSlot()
 {
-    return ccTestSaveDirActive() && OpenCard(0);
+    return ccTestSaveDirActive() && OpenCard(0, true);
 }
 
 int WriteTestSave()
@@ -192,6 +197,9 @@ int SaveExtCheck()
     saveData->AddTradeCount(4, 25);  // party member past the retail slots
     saveData->AddTradeCount(4, 25);
     saveData->SetTradeCount(8, 300, 7); // NPC without a retail slot
+    // Counters accumulate across runs on the same slot, so compare against what is being saved
+    const int kills = ccEnemyKills(enemy);
+    const int memberTrades = saveData->CheckTradeCount(4, 25);
 
     if (WriteTestSave() != 0x101C) {
         return kWriteFailed;
@@ -219,13 +227,13 @@ int SaveExtCheck()
         return kStorageLost;
     }
     const short* area = saveData->GetEnemyKillArea(enemy);
-    if (ccEnemyKills(enemy) != 2 || area[0] != 1 || area[1] != 2 || area[2] != 3 || area[3] != 4) {
+    if (ccEnemyKills(enemy) != kills || area[0] != 1 || area[1] != 2 || area[2] != 3 || area[3] != 4) {
         return kEnemyRecordLost;
     }
     if (ccEventWordValue(lateEvent) != ((static_cast<slong>(1) << 5) | imoq::kEventCompleteBit) || ccEventStatus(lateStatus) != 3) {
         return kEventRecordLost;
     }
-    if (saveData->CheckTradeCount(4, 25) != 1 || saveData->CheckTradeCount(8, 300) != 7) {
+    if (saveData->CheckTradeCount(4, 25) != memberTrades || saveData->CheckTradeCount(8, 300) != 7) {
         return kTradeCountLost;
     }
     if (saveData->GetItemNum(0, 15, keyItem) != keyCount) {
@@ -296,7 +304,7 @@ int RunCommand(imoq::TestCommand command, int arg)
     case imoq::TestCommand::Save:
         return OpenTestSlot() ? WriteTestSave() : kNoTestSlot;
     case imoq::TestCommand::Load:
-        return OpenCard(arg) ? saveSys->ReadSlot() : kNoSaveDirectory;
+        return OpenCard(arg, false) ? saveSys->ReadSlot() : kNoSaveDirectory;
     case imoq::TestCommand::SaveExtCheck:
         return SaveExtCheck();
     case imoq::TestCommand::EnterWorld:
