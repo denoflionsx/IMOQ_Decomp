@@ -5819,7 +5819,7 @@ ccExplodeElement::ccExplodeElement(int attr)
         obj = (ccObj*)GetSubst(m_anm, nameTbl[i]);
 
         imoq::CopyText(buff, cltTbl[i]);
-        strcat(buff, c);
+        imoq::AppendText(buff, c);
 
         clut = (ccClutChunk*)ccsc->GetChunkAdrsF(buff, 0);
 

@@ -59,7 +59,7 @@ void ccSetNaviMap()
     for (i = 1; i < landMarkNum; i++) {
         imoq::CopyText(markerName, markerTAB);
         imoq::FormatText(num, "%02d", i);
-        strcat(markerName, num);
+        imoq::AppendText(markerName, num);
         dp = (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(markerName, 0);
         sceVu0CopyVector(naviMapPtr[i].pos, dp->pos);
     }

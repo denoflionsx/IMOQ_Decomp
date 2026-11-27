@@ -644,7 +644,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
             ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
             imoq::CopyText(weaponName, "MDL_");
-            strcat(weaponName, RtpcWeapon(lep->id));
+            imoq::AppendText(weaponName, RtpcWeapon(lep->id));
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
 
@@ -656,14 +656,14 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
 
             imoq::CopyText(weaponName, "MDL_");
-            strcat(weaponName, RtpcWeapon(lep->id));
-            strcat(weaponName, "l");
+            imoq::AppendText(weaponName, RtpcWeapon(lep->id));
+            imoq::AppendText(weaponName, "l");
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
 
             imoq::CopyText(weaponName, "MDL_");
-            strcat(weaponName, RtpcWeapon(lep->id));
-            strcat(weaponName, "r");
+            imoq::AppendText(weaponName, RtpcWeapon(lep->id));
+            imoq::AppendText(weaponName, "r");
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandR->SetModel(weaponR);
             break;
@@ -681,7 +681,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
                 objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
                 ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
                 imoq::CopyText(weaponName, "MDL_");
-                strcat(weaponName, RtpcWeapon(lep->id));
+                imoq::AppendText(weaponName, RtpcWeapon(lep->id));
                 weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
                 objHandR->SetModel(weaponR);
             }
@@ -703,7 +703,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
             ccsWeapon = ccStream::GetCCSAdrs(weaponFile);
             imoq::CopyText(weaponName, "MDL_");
-            strcat(weaponName, weaponFile);
+            imoq::AppendText(weaponName, weaponFile);
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
             break;
@@ -714,14 +714,14 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             ccsWeapon = ccStream::GetCCSAdrs(weaponFile);
 
             imoq::CopyText(weaponName, "MDL_");
-            strcat(weaponName, weaponFile);
-            strcat(weaponName, "l");
+            imoq::AppendText(weaponName, weaponFile);
+            imoq::AppendText(weaponName, "l");
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
 
             imoq::CopyText(weaponName, "MDL_");
-            strcat(weaponName, weaponFile);
-            strcat(weaponName, "r");
+            imoq::AppendText(weaponName, weaponFile);
+            imoq::AppendText(weaponName, "r");
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandR->SetModel(weaponR);
             break;
@@ -730,7 +730,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
             ccsWeapon = ccStream::GetCCSAdrs(weaponFile);
             imoq::CopyText(weaponName, "MDL_");
-            strcat(weaponName, weaponFile);
+            imoq::AppendText(weaponName, weaponFile);
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandR->SetModel(weaponR);
             break;
@@ -741,7 +741,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
         ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
         imoq::CopyText(weaponName, "MDL_");
-        strcat(weaponName, RtpcWeapon(lep->id));
+        imoq::AppendText(weaponName, RtpcWeapon(lep->id));
         weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
         objHandR->SetModel(weaponR);
     }

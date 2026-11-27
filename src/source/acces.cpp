@@ -471,7 +471,7 @@ void Acces_control::WriteList()
         TempWall = *theIterator;
 
         if (listNO == n + MinMax) {
-            strcat(colortitle, TempWall->title);
+            imoq::AppendText(colortitle, TempWall->title);
             kanji[n].SetPos(32.0f, n * 17 + 3);
             kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
 

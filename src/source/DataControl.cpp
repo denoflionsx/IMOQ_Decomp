@@ -114,11 +114,11 @@ int Data_Control::Slot_Select()
         imoq::CopyText(colortitleMEMORY[1], "#G");
     }
 
-    strcat(colortitleMEMORY[0], STR_MEMORYCARD);
-    strcat(colortitleMEMORY[1], STR_MEMORYCARD);
+    imoq::AppendText(colortitleMEMORY[0], STR_MEMORYCARD);
+    imoq::AppendText(colortitleMEMORY[1], STR_MEMORYCARD);
 
-    strcat(colortitle[0], STR_SLOT1);
-    strcat(colortitle[1], STR_SLOT2);
+    imoq::AppendText(colortitle[0], STR_SLOT1);
+    imoq::AppendText(colortitle[1], STR_SLOT2);
 
     for (n = 0; n < 2; n++) {
         StrPos = Slot_Y + n * (m_hi * 3);
@@ -570,7 +570,7 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
     }
 
     if (!dialog) {
-        strcat(ColStr, STR_NO);
+        imoq::AppendText(ColStr, STR_NO);
 
         m_KanjiDia[1].SetDrawPos(Info_X, Info_Y + Y * m_hi);
         m_KanjiDia[1].Disp(STR_YES, -1, 1.0f, 1.0f);
@@ -582,7 +582,7 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
         m_CurXY.Y = Info_Y + Y2 * m_hi + 3;
     }
     else {
-        strcat(ColStr, STR_YES);
+        imoq::AppendText(ColStr, STR_YES);
 
         m_KanjiDia[1].SetDrawPos(Info_X, Info_Y + Y * m_hi);
         m_KanjiDia[1].Disp(ColStr, -1, 1.0f, 1.0f);
@@ -702,7 +702,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         dec2sjis(second, S, 2, 2);
 
         imoq::CopyText(Str_LV, STR_LV);
-        strcat(Str_LV, LV);
+        imoq::AppendText(Str_LV, LV);
 
         imoq::FormatText(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
 

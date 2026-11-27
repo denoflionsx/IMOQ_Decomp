@@ -2210,7 +2210,7 @@ void NameEntry_Control::PlayNameThree()
             m_NameNum = 0;
             m_MainAct = 0x12;
 
-            strcat(m_TrueGameName, m_TempName);
+            imoq::AppendText(m_TrueGameName, m_TempName);
             return;
 
         case -1:

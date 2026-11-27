@@ -65,7 +65,7 @@ void NormalizeCcsName(FileListEntry& entry, const char* name)
     }
     strcpy(entry.name, name);
     if (needsExtension) {
-        strcat(entry.name, ".CCS");
+        imoq::AppendText(entry.name, ".CCS");
     }
     strupr(entry.name);
 }

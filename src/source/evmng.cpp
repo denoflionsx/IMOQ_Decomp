@@ -4894,8 +4894,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                     imoq::CopyText(str0, "#Y");
                     char* str1 = ccKanjiStrSeparate(getItemMenuStr, 0);
-                    strcat(str0, saveData->GetSpcParam(eos->code)->base.name);
-                    strcat(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
+                    imoq::AppendText(str0, saveData->GetSpcParam(eos->code)->base.name);
+                    imoq::AppendText(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
                     DispInfo(str1, str0, 0);
                 }
 
@@ -5021,13 +5021,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     char str0[64];
 
                     imoq::CopyText(str0, "#B");
-                    strcat(str0, ccKanjiStrSeparate(serverStr, info->server));
-                    strcat(str0, " ");
-                    strcat(str0, info->wordA);
-                    strcat(str0, " ");
-                    strcat(str0, info->wordB);
-                    strcat(str0, " ");
-                    strcat(str0, info->wordC);
+                    imoq::AppendText(str0, ccKanjiStrSeparate(serverStr, info->server));
+                    imoq::AppendText(str0, " ");
+                    imoq::AppendText(str0, info->wordA);
+                    imoq::AppendText(str0, " ");
+                    imoq::AppendText(str0, info->wordB);
+                    imoq::AppendText(str0, " ");
+                    imoq::AppendText(str0, info->wordC);
                     DispInfo(str0, ccKanjiStrSeparate(getItemMenuStr, 7), 0);
                 }
 
@@ -5156,8 +5156,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
 
                     dec2sjis(eos->id, str1, 3, 0);
-                    strcat(str0, str1);
-                    strcat(str0, bookItemAddMsg);
+                    imoq::AppendText(str0, str1);
+                    imoq::AppendText(str0, bookItemAddMsg);
                     DispInfo(str0, 0, 0);
                 }
 
@@ -5883,8 +5883,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             ccSeOn(74);
                             imoq::CopyText(str0, bookWallPaperAdd);
                             dec2sjis(i, str1, 3, 0);
-                            strcat(str0, str1);
-                            strcat(str0, bookItemAddMsg);
+                            imoq::AppendText(str0, str1);
+                            imoq::AppendText(str0, bookItemAddMsg);
                             DispInfo(str0, 0, 0);
                             SetWallFlag(saveData, i - 1);
                         }
@@ -5897,8 +5897,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             ccSeOn(74);
                             imoq::CopyText(str0, bookWallPaperAdd);
                             dec2sjis(i, str1, 3, 0);
-                            strcat(str0, str1);
-                            strcat(str0, bookItemAddMsg);
+                            imoq::AppendText(str0, str1);
+                            imoq::AppendText(str0, bookItemAddMsg);
                             DispInfo(str0, 0, 0);
                             SetWallFlag(saveData, i - 1);
                         }

@@ -374,7 +374,7 @@ int Audio_control::SelectMode()
 
     switch (AccsMode) {
     case 1:
-        strcat(colortitle, STR_SND_MODE);
+        imoq::AppendText(colortitle, STR_SND_MODE);
 
         Infokanji[0].SetPos(34.0f, 60.0f);
         Infokanji[0].Disp(colortitle);
@@ -391,7 +391,7 @@ int Audio_control::SelectMode()
         break;
     case 2:
 
-        strcat(colortitle, STR_STR_MODE);
+        imoq::AppendText(colortitle, STR_STR_MODE);
 
         Infokanji[0].SetPos(34.0f, 60.0f);
         Infokanji[0].Disp(STR_SND_MODE);
@@ -422,8 +422,8 @@ int Audio_control::SelectMode()
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 0));
 
             imoq::CopyText(STR, ccKanjiStrSeparate(STR_STR_LOCK, 1));
-            strcat(STR, NO);
-            strcat(STR, ccKanjiStrSeparate(STR_STR_LOCK, 2));
+            imoq::AppendText(STR, NO);
+            imoq::AppendText(STR, ccKanjiStrSeparate(STR_STR_LOCK, 2));
 
             Infokanji[3].SetPos(165.0f, 157.0f);
             Infokanji[3].Disp(STR);
@@ -739,7 +739,7 @@ void Audio_control::WriteList()
         TempWave = *theIterator;
 
         if (listNO == n + MinMax) {
-            strcat(colortitle, TempWave->title);
+            imoq::AppendText(colortitle, TempWave->title);
 
             kanji[n].SetPos(32.0f, n * 17 + 5);
             kanji[n].Disp(colortitle);
