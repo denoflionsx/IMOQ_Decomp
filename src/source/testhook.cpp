@@ -153,4 +153,6 @@ void ccTestOnFrame()
 void ccTestOnScene(int scene)
 {
     ccTestHook.scene = scene;
+    ccTestHook.playerReady = 0;
+    ccTestHook.sceneSerial = ccTestHook.sceneSerial + 1;
 }
