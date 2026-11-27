@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\bosscam.h"
 #ifndef BOSSCAM_H
 #define BOSSCAM_H
 
@@ -86,12 +85,12 @@ public:
         ZrotControlFlg = f;
     }
 
-    // Evaluates the camera before the range.
+    // Inferred setter; it evaluates the camera before the range.
     void SetMaxRenge(float r)
     {
         MaxRenge = r;
     }
 }; /* size 0x150 */
-typedef char check_size_ccBossCam[sizeof(ccBossCam) == 0x150 ? 1 : -1];
+static_assert(sizeof(ccBossCam) == 0x150);
 
 #endif

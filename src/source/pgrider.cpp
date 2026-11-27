@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\pgrider.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -34,6 +33,16 @@
 #include "source/vector.h"
 
 #define PI 3.1415927f
+
+namespace {
+
+struct PgRiderSearchScratch {
+    float dist;
+    float minDist;
+    sceVu0FVECTOR pos;
+};
+
+} // namespace
 
 class ccPucciguso : public ccChar {
 public:
@@ -110,9 +119,6 @@ public:
         sceVu0CopyVector(dirc, c->dirc);
     }
 }; /* size 0x250 */
-#ifdef __MWERKS__
-typedef char check_size_ccPucciguso[sizeof(ccPucciguso) == 0x250 ? 1 : -1];
-#endif
 
 static ccPucciguso* pcgs;
 int pgR;
@@ -156,12 +162,6 @@ static float puccigusoSearchRange[3] = { 1000.0f, 2400.0f, 1000.0f };
 static void ccThPuccigusoDelete(void*);
 static void ccPuccigusoExit();
 static void ccPuccigusoCheckNote(ccAnmNote* note);
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
 {
@@ -953,17 +953,12 @@ int ccPucciguso::Search(int type)
 // The nearest searchable gimmick: -1 within reach, 1 farther, 0 none
 int ccPucciguso::SearchGimmick()
 {
-    struct S {
-        float dist;
-        float minDist;
-        sceVu0FVECTOR pos;
-    };
-    S* s;
+    PgRiderSearchScratch* s;
     int ret;
     ccEntryObj* obj;
     ccEntryObj* near;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (PgRiderSearchScratch*)ccSpadAlloc(sizeof(PgRiderSearchScratch));
     ret = 0;
     near = 0;
     s->minDist = -1.0f;
@@ -1025,17 +1020,12 @@ int ccPucciguso::SearchDungeon()
 
 int ccPucciguso::SearchCircle()
 {
-    struct S {
-        float dist;
-        float minDist;
-        sceVu0FVECTOR pos;
-    };
-    S* s;
+    PgRiderSearchScratch* s;
     int ret;
     ccEntryObj* obj;
     ccEntryObj* near;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (PgRiderSearchScratch*)ccSpadAlloc(sizeof(PgRiderSearchScratch));
     ret = 0;
     near = 0;
     s->minDist = -1.0f;

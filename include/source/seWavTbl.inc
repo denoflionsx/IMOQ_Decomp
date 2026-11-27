@@ -1,4 +1,3 @@
-#line 2 "include/source/seWavTbl.inc"
 // Voice lines: offset and size in VOICE or VOICE_E; {0, 0} is none
 
 VOICE_DATA voiceKiteTbl[] = {

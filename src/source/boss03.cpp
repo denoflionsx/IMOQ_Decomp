@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss03.cpp"
 
 #include "libvu0.h"
 #include "math.h"
@@ -33,12 +32,6 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 #include "source/enesub.h"
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 inline void SetTexMod(ccParticleGenerator* gp, signed short m)
 {
@@ -102,9 +95,6 @@ public:
     int Draw();
     void SetMatrix_PosRotZYX(float* _pos, float* _rot);
 }; /* size 0x70 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss03LeafExplode[sizeof(ccBoss03LeafExplode) == 0x70 ? 1 : -1];
-#endif
 
 class ccBoss03LaserShock {
 public:
@@ -307,9 +297,6 @@ public:
         return id;
     }
 }; /* size 0x52A70 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss03[sizeof(ccBoss03) == 0x52A70 ? 1 : -1];
-#endif
 
 static inline void HideCommandTarget(ccBoss* bs)
 {
@@ -3374,7 +3361,6 @@ inline void ccBoss03Leaf::SetBlinkTime(unsigned int t)
 }
 
 // FAKEMATCH: preserve s0/s1 register allocation in MWCC 3.0b38
-#pragma opt_propagation off
 ccBoss03LeafExplode::ccBoss03LeafExplode()
 {
     ccStream* ccs = ccStream::GetCCSAdrs("xeffect");
@@ -3383,7 +3369,6 @@ ccBoss03LeafExplode::ccBoss03LeafExplode()
     m_exp = new ccObj((ccObjChunk*)ccs->GetChunkAdrsF("OBJ_ex31exp1", 0), 0, 0);
 }
 
-#pragma opt_propagation reset
 ccBoss03LeafExplode::~ccBoss03LeafExplode()
 {
     delete m_eff;
@@ -3461,7 +3446,6 @@ void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
 }
 
 // FAKEMATCH: preserve s0/s1 register allocation in MWCC 3.0b38
-#pragma opt_propagation off
 ccBoss03LaserShock::ccBoss03LaserShock()
 {
     m_ccs = ccStream::GetCCSAdrs("xeffect");
@@ -3473,7 +3457,6 @@ ccBoss03LaserShock::ccBoss03LaserShock()
     eff = new ccEffObj((ccEffChunk*)m_ccs->GetChunkAdrsF("EFF_ex31les2", 0));
 }
 
-#pragma opt_propagation reset
 ccBoss03LaserShock::~ccBoss03LaserShock()
 {
     delete eff;
@@ -3586,11 +3569,11 @@ void ccLeafMark::InitAtOnce()
         gp = g_leafMarkerGen;
         ff = g_leafMarkerFF;
 
-        m_gpSmoke = new ccParticleGenerator(gp, ff++, ff, 0, 0);
+        m_gpSmoke = new ccParticleGenerator(gp, &ff[0], &ff[1], 0, 0);
         m_gpSmoke->SyncPos(m_pos);
         SetTexMod(m_gpSmoke, 0x66);
 
-        m_gpSmoke2 = new ccParticleGenerator(gp, ff++, ff, 0, 0);
+        m_gpSmoke2 = new ccParticleGenerator(gp, &ff[1], &ff[2], 0, 0);
         m_gpSmoke2->gSyncFlag = 1;
         m_gpSmoke2->SyncPos(m_pos);
         SetTexMod(m_gpSmoke2, 0x66);

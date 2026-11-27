@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fractal.h"
 #ifndef FRACTAL_H
 #define FRACTAL_H
 
@@ -19,7 +18,7 @@ public:
     /* 0x14 */ float framespan;
     /* 0x18 */ int frameno;
 }; /* size 0x1C */
-typedef char check_size_tagNSPLINEDATA[sizeof(tagNSPLINEDATA) == 0x1C ? 1 : -1];
+static_assert(sizeof(tagNSPLINEDATA) == 0x1C);
 
 class NSPLINE {
 public:
@@ -93,7 +92,7 @@ public:
 
     void PreCalc();
 }; /* size 0x18 */
-typedef char check_size_NSPLINE[sizeof(NSPLINE) == 0x18 ? 1 : -1];
+static_assert(sizeof(NSPLINE) == 0x18);
 
 class FIREFLY {
 public:
@@ -129,7 +128,7 @@ public:
     void Move();
     void Draw();
 }; /* size 0x1E0 */
-typedef char check_size_FIREFLY[sizeof(FIREFLY) == 0x1E0 ? 1 : -1];
+static_assert(sizeof(FIREFLY) == 0x1E0);
 
 // Square hill height patch: random-key splines by row, then column
 class FRACTAL2 {
@@ -149,7 +148,7 @@ public:
     void InitNaturalSpline(tagNSPLINEDATA* data);
     void Generate();
 }; /* size 0x20 */
-typedef char check_size_FRACTAL2[sizeof(FRACTAL2) == 0x20 ? 1 : -1];
+static_assert(sizeof(FRACTAL2) == 0x20);
 
 class FIREFLY2 {
 public:
@@ -184,6 +183,6 @@ public:
     void Move();
     void Draw();
 }; /* size 0x120 */
-typedef char check_size_FIREFLY2[sizeof(FIREFLY2) == 0x120 ? 1 : -1];
+static_assert(sizeof(FIREFLY2) == 0x120);
 
 #endif

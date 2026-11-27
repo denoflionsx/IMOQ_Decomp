@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\town01.cpp"
 #include "source/town01.h"
 
 #include "source/calc.h"
@@ -64,12 +63,6 @@ LIGHT_INFO town00Light[6] = {
 // Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 inline void SetMapFrame(ccLayer* l)
 {

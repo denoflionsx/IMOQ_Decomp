@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.cpp"
 #include "source/world_man.h"
 #include "system/fade.h"
 

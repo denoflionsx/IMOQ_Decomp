@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\voicetbl.cpp"
 #include "source/seWavTbl.h"
 #include "source/voice_data.inc"
 

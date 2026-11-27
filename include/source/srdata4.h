@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\srdata4.h"
 #ifndef SRDATA4_H
 #define SRDATA4_H
 

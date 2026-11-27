@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\bbs.cpp"
 #include "string.h"
 #include "source/bbs.h"
 #include "source/bbsmsg.h"

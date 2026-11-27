@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow.cpp"
 #include "source/fellow.h"
 
 #include "source/menu.h"
@@ -41,12 +40,6 @@ ccFellow* nowFellowPtr;
 // Partial; see spc.cpp
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 inline ccNoteFunc& NoteFunc(ccAnm* a)
 {

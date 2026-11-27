@@ -42,11 +42,11 @@ typedef struct {
 #define CACHE_WRITEBACK(ptr, offset) __asm__ volatile("cache 0x18," #offset "(%0)" : : "r"(ptr) : "memory")
 
 static int _cmd_init_check __attribute__((section(".data"))) = 0;
-static unsigned char _pckt_buffer[128];
-static unsigned char _send_buffer[64];
-static SifCmdChangeAddrData _csdata;
+static unsigned char _pckt_buffer[128] __attribute__((aligned(64)));
+static unsigned char _send_buffer[64] __attribute__((aligned(64)));
+static SifCmdChangeAddrData _csdata __attribute__((aligned(64)));
 static int sif0_handleid;
-static SifCmdData _data_table;
+static SifCmdData _data_table __attribute__((aligned(64)));
 static sceSifCmdData _sys_buffer[32] __attribute__((aligned(64)));
 static unsigned int soft_reg[32];
 
@@ -84,12 +84,12 @@ static void _change_addr(SifCmdChangeAddrData* packet, SifCmdData* cmd)
 
 unsigned int sceSifGetSreg(int index)
 {
-    return soft_reg[index];
+    return ((volatile unsigned int*)soft_reg)[index];
 }
 
 unsigned int sceSifSetSreg(int index, unsigned int value)
 {
-    return soft_reg[index] = value;
+    return ((volatile unsigned int*)soft_reg)[index] = value;
 }
 
 SifCmdData* sceSifGetDataTable(void)
@@ -184,12 +184,12 @@ sceSifCmdData* sceSifSetSysCmdBuffer(sceSifCmdData* buffer, int count)
     return old;
 }
 
-// Indexing by cid * 8 drops the system-command bit
 void sceSifAddCmdHandler(unsigned int cid, sceSifCmdHandler handler, void* data)
 {
     if (cid & SIF_CMDI_SYSTEM) {
-        _data_table.sys_cmd_handlers[cid].func = handler;
-        _data_table.sys_cmd_handlers[cid].data = data;
+        const unsigned int idx = cid & ~SIF_CMDI_SYSTEM;
+        _data_table.sys_cmd_handlers[idx].func = handler;
+        _data_table.sys_cmd_handlers[idx].data = data;
     }
     else {
         _data_table.usr_cmd_handlers[cid].func = handler;
@@ -200,7 +200,7 @@ void sceSifAddCmdHandler(unsigned int cid, sceSifCmdHandler handler, void* data)
 void sceSifRemoveCmdHandler(unsigned int cid)
 {
     if (cid & SIF_CMDI_SYSTEM) {
-        _data_table.sys_cmd_handlers[cid].func = 0;
+        _data_table.sys_cmd_handlers[cid & ~SIF_CMDI_SYSTEM].func = 0;
     }
     else {
         _data_table.usr_cmd_handlers[cid].func = 0;

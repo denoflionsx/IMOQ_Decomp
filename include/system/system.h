@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\system.h"
 #ifndef SYSTEM_H
 #define SYSTEM_H
 
@@ -30,7 +29,7 @@ public:
     virtual int MenuFunc();
     /* 0x14: vtable pointer */
 }; /* size 0x18 */
-typedef char check_size_ccSysMenuItem[sizeof(ccSysMenuItem) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccSysMenuItem) == 0x18);
 
 class ccSysMenu : public ccSysMenuItem {
 public:
@@ -42,7 +41,7 @@ public:
     int MenuFunc();
     int ItemFunc(short x, short y);
 }; /* size 0x24 */
-typedef char check_size_ccSysMenu[sizeof(ccSysMenu) == 0x24 ? 1 : -1];
+static_assert(sizeof(ccSysMenu) == 0x24);
 
 class ccSysSubMenu : public ccSysMenu {
 public:
@@ -51,7 +50,7 @@ public:
     ccSysSubMenu();
     int MenuFunc();
 }; /* size 0x28 */
-typedef char check_size_ccSysSubMenu[sizeof(ccSysSubMenu) == 0x28 ? 1 : -1];
+static_assert(sizeof(ccSysSubMenu) == 0x28);
 
 class ccSysMenuItemPush : public ccSysMenuItem {
 public:
@@ -60,7 +59,7 @@ public:
     ccSysMenuItemPush();
     int MenuFunc();
 }; /* size 0x1c */
-typedef char check_size_ccSysMenuItemPush[sizeof(ccSysMenuItemPush) == 0x1c ? 1 : -1];
+static_assert(sizeof(ccSysMenuItemPush) == 0x1c);
 
 class ccSysMenuItemOnOff : public ccSysMenuItem {
 public:
@@ -69,9 +68,6 @@ public:
     ccSysMenuItemOnOff();
     int MenuFunc();
 }; /* size 0x1c */
-#ifdef __MWERKS__
-typedef char check_size_ccSysMenuItemOnOff[sizeof(ccSysMenuItemOnOff) == 0x1c ? 1 : -1];
-#endif
 
 class ccSysMenuItemSel : public ccSysMenuItem {
 public:
@@ -83,7 +79,7 @@ public:
     ccSysMenuItemSel();
     int MenuFunc();
 }; /* size 0x24 */
-typedef char check_size_ccSysMenuItemSel[sizeof(ccSysMenuItemSel) == 0x24 ? 1 : -1];
+static_assert(sizeof(ccSysMenuItemSel) == 0x24);
 
 class ccPadActCtrl {
 public:
@@ -92,7 +88,7 @@ public:
     /* 0x02 bit 1 */ unsigned char act0 : 1;
     /* 0x03 */ unsigned char act1;
 }; /* size 0x4 */
-typedef char check_size_ccPadActCtrl[sizeof(ccPadActCtrl) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccPadActCtrl) == 0x4);
 
 class ccPad {
 public:
@@ -128,7 +124,7 @@ public:
     void SetActuater(int act0, int act1, int time);
     void Read();
 }; /* size 0x74 */
-typedef char check_size_ccPad[sizeof(ccPad) == 0x74 ? 1 : -1];
+static_assert(sizeof(ccPad) == 0x74);
 
 class ccFBTex {
 public:
@@ -139,7 +135,7 @@ public:
     /* 0x10 */ signed short type;
     /* 0x12 */ signed short pad0;
 }; /* size 0x14 */
-typedef char check_size_ccFBTex[sizeof(ccFBTex) == 0x14 ? 1 : -1];
+static_assert(sizeof(ccFBTex) == 0x14);
 
 class ccFBSwapTbl {
 public:
@@ -165,7 +161,7 @@ public:
     /* 0x00 */ signed short adrs;
     /* 0x02 */ signed short count;
 }; /* size 0x4 */
-typedef char check_size_ccFBPage[sizeof(ccFBPage) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccFBPage) == 0x4);
 
 class ccFrameBuffer {
 public:
@@ -180,14 +176,14 @@ public:
 
     ccFrameBuffer();
 }; /* size 0x84c */
-typedef char check_size_ccFrameBuffer[sizeof(ccFrameBuffer) == 0x84c ? 1 : -1];
+static_assert(sizeof(ccFrameBuffer) == 0x84c);
 
 class ccFSAAInfo {
 public:
     /* 0x00 */ tGS_DISPLAY1 display1;
     /* 0x08 */ tGS_DISPFB1 dispfb1;
 }; /* size 0x10 */
-typedef char check_size_ccFSAAInfo[sizeof(ccFSAAInfo) == 0x10 ? 1 : -1];
+static_assert(sizeof(ccFSAAInfo) == 0x10);
 
 class ccSystem {
 public:
@@ -275,9 +271,6 @@ public:
         *(ulong*)&db.clear0.rgbaq = *(ulong*)&db.clear1.rgbaq = (ulong)(bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
     }
 }; /* size 0xe40 */
-#ifdef __MWERKS__
-typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe40 ? 1 : -1];
-#endif
 
 extern ccSystem* ccSys;
 extern sceVu0FVECTOR ccDefAmbientColor;

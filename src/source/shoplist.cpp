@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\shoplist.cpp"
 #include "source/shoplist.h"
 #include "source/npcmsg.h"
 

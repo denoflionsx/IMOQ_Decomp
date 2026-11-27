@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemy.cpp"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/camera.h"
@@ -16,6 +15,7 @@
 #include "source/world_man.h"
 #include "math.h"
 #include "string.h"
+#include <iterator>
 #include "system/libccs2.h"
 #include "system/libhit.h"
 #include "system/libcc3d.h"
@@ -25,6 +25,40 @@
 #include "source/effect2.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
+
+namespace {
+
+struct EnemyDispScratch {
+    sceVu0FMATRIX m1;
+    sceVu0FVECTOR v1;
+    sceVu0FVECTOR r1;
+    sceVu0FVECTOR p1;
+};
+
+struct EnemySkillRangeScratch {
+    float dist;
+    sceVu0FVECTOR pos0;
+    sceVu0FVECTOR pos1;
+};
+
+struct EnemyTargetCandidate {
+    float dist;
+    signed short hp;
+    signed short level;
+    signed short patk;
+    signed short pdef;
+    signed short matk;
+    signed short mdef;
+};
+
+struct EnemyTargetSelectScratch {
+    sceVu0FVECTOR tp;
+    sceVu0FVECTOR ep;
+    sceVu0FVECTOR mp;
+    EnemyTargetCandidate s1[6];
+};
+
+} // namespace
 
 static ccEnemy* ccEnemyNoteChar;
 
@@ -381,7 +415,6 @@ void ccEnemy::clearConditionEnemy()
     ClearConditionEffect();
 }
 
-#pragma dont_inline on
 void ccEnemy::checkCrisisRate()
 {
     if (0.0f != tParam->atkRangeA) {
@@ -407,7 +440,6 @@ void ccEnemy::checkCrisisRate()
         }
     }
 }
-#pragma dont_inline reset
 
 inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 {
@@ -423,14 +455,11 @@ inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 }
 
 // Updates base and target direction and distance
-// FAKEMATCH: preserve lbp load order in MWCC 3.0b38
-#pragma opt_propagation off
 void ccEnemy::checkEnemy()
 {
     sceVu0FVECTOR mp;
     sceVu0FVECTOR tp;
     ccChar* ltg;
-    ccCharBaseParam* lbp;
 
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
@@ -478,14 +507,12 @@ void ccEnemy::checkEnemy()
         targetDirc = ccGetDirc(mp, tp);
         targetDist = ccGetDist(mp, tp);
 
-        lbp = ltg->base;
-        targetDist -= bParam->width + lbp->width;
+        targetDist -= bParam->width + ltg->base->width;
 
         checkCrisisRate();
     }
 }
 
-#pragma opt_propagation reset
 void ccEnemy::routineEnemy()
 {
     float lhp;
@@ -939,16 +966,9 @@ void ccEnemy::noteEnemy()
 
 void ccEnemy::dispEnemy()
 {
-    class S {
-    public:
-        sceVu0FMATRIX m1;
-        sceVu0FVECTOR v1;
-        sceVu0FVECTOR r1;
-        sceVu0FVECTOR p1;
-    };
     sceVu0FVECTOR lofs;
     sceVu0FMATRIX lmat;
-    S* s;
+    EnemyDispScratch* s;
     float ltrans;
 
     sceVu0UnitMatrix(lmat);
@@ -957,7 +977,7 @@ void ccEnemy::dispEnemy()
     lofs[0] = yoffs;
     sceVu0ApplyMatrix(lofs, lmat, lofs);
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EnemyDispScratch*)ccSpadAlloc(sizeof(EnemyDispScratch));
 
     sceVu0UnitMatrix(s->m1);
 
@@ -1435,7 +1455,7 @@ void ccEnemy::clearSkillList()
     ccEnemySkill* lst;
     int i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::size(skillList); i++) {
         lst = &skillList[i];
         lst->atkFlag = 0;
         lst->intFlag = 0;
@@ -1731,18 +1751,12 @@ int ccEnemy::checkSkillList()
 
 unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
 {
-    class S0 {
-    public:
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S0* s0;
+    EnemySkillRangeScratch* s0;
     unsigned char ret;
 
     ret = 0;
 
-    s0 = (S0*)ccSpadAlloc(sizeof(S0));
+    s0 = (EnemySkillRangeScratch*)ccSpadAlloc(sizeof(EnemySkillRangeScratch));
 
     sceVu0CopyVector(s0->pos0, posP);
 
@@ -1955,25 +1969,8 @@ inline ccChar* NextPc(ccChar* c)
 // lttype 0: nearest in view; 1: lowest HP; 2: lowest level
 unsigned char ccEnemy::selectTarget(int lttype)
 {
-    class S1 {
-    public:
-        float dist;
-        signed short hp;
-        signed short level;
-        signed short patk;
-        signed short pdef;
-        signed short matk;
-        signed short mdef;
-    };
-    class S0 {
-    public:
-        sceVu0FVECTOR tp;
-        sceVu0FVECTOR ep;
-        sceVu0FVECTOR mp;
-        S1 s1[6];
-    };
-    S0* s0;
-    S1* sw;
+    EnemyTargetSelectScratch* s0;
+    EnemyTargetCandidate* sw;
     ccChar* tt;
     ccBattleAbility* tba;
     ccCondition* tcon;
@@ -2037,7 +2034,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
         }
     }
 
-    s0 = (S0*)ccSpadAlloc(sizeof(S0));
+    s0 = (EnemyTargetSelectScratch*)ccSpadAlloc(sizeof(EnemyTargetSelectScratch));
 
     sceVu0CopyVector(s0->mp, pos);
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.cpp"
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"
@@ -36,12 +35,6 @@ inline float Div(float a, float b)
 inline void SetNewsState(ccSaveData* s, int no, int state)
 {
     s->webnewsList[no] = state;
-}
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
 }
 
 int Web_control::MainWebNews()

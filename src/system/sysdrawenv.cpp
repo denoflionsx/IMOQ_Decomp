@@ -1,13 +1,23 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysdrawenv.cpp"
 #include "system/libcc3d.h"
 #include "system/system.h"
+
+namespace {
+
+struct alignas(16) LightColorScratch {
+    /* 0x00 */ sceVu0FVECTOR c1;
+    /* 0x10 */ sceVu0FVECTOR c2;
+    /* 0x20 */ sceVu0FVECTOR c3;
+}; /* size 0x30 */
+static_assert(sizeof(LightColorScratch) == 0x30);
+
+} // namespace
 
 class PriorityTblItem {
 public:
     /* 0x00 */ signed char pri;
     /* 0x01 */ signed char num;
 }; /* size 0x2 */
-typedef char check_size_PriorityTblItem[sizeof(PriorityTblItem) == 0x2 ? 1 : -1];
+static_assert(sizeof(PriorityTblItem) == 0x2);
 
 // Moving one word keeps the light priority paired with its slot
 // in the normal and color matrices.
@@ -15,7 +25,7 @@ union PriorityTbl {
     /* 0x00 */ unsigned int value;
     /* 0x00 */ PriorityTblItem item;
 }; /* size 0x4 */
-typedef char check_size_PriorityTbl[sizeof(PriorityTbl) == 0x4 ? 1 : -1];
+static_assert(sizeof(PriorityTbl) == 0x4);
 
 class SetLightMatrixWork {
 public:
@@ -24,7 +34,7 @@ public:
     /* 0x34 */ sceVu0FMATRIX* lightColorPtr;
     /* 0x38 */ PriorityTbl ptbl[3];
 }; /* size 0x50 */
-typedef char check_size_SetLightMatrixWork[sizeof(SetLightMatrixWork) == 0x50 ? 1 : -1];
+static_assert(sizeof(SetLightMatrixWork) == 0x50);
 
 sceVu0FVECTOR ccDefAmbientColor = { 0.35f, 0.35f, 0.35f, 0.0f };
 sceVu0FVECTOR ccDefLightColor = { 0.65f, 0.65f, 0.65f, 0.0f };
@@ -76,13 +86,7 @@ void ccDrawEnv::SetLightNormal(float* n1, float* n2, float* n3)
 
 void ccDrawEnv::SetLightColor(float* c1, float* c2, float* c3, float* ambient)
 {
-    struct S {
-        /* 0x00 */ sceVu0FVECTOR c1;
-        /* 0x10 */ sceVu0FVECTOR c2;
-        /* 0x20 */ sceVu0FVECTOR c3;
-    }; /* size 0x30 */
-    typedef char check_size_S[sizeof(S) == 0x30 ? 1 : -1];
-    S* s = (S*)ccSpadAlloc(sizeof(S));
+    LightColorScratch* s = (LightColorScratch*)ccSpadAlloc(sizeof(LightColorScratch));
 
     sceVu0CopyVector(s->c1, c1);
     sceVu0CopyVector(s->c2, c2);
@@ -189,16 +193,10 @@ inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
         s->lightInfo.normal[3] = 1.0f;
         s->lightInfo.color[3] = 0.0f;
         sceVu0CopyVector((*s->lightNormalPtr)[num], s->lightInfo.normal);
-        sceVu0CopyVector((*s->lightColorPtr)[(unsigned int)num], s->lightInfo.color); // FAKEMATCH: prevent CSE of num << 4 across call
+        sceVu0CopyVector((*s->lightColorPtr)[num], s->lightInfo.color);
     }
 }
 
-#pragma global_optimizer off
-// FAKEMATCH: disable global opt sub-passes matching Mutation's #pragma global_optimizer off under -O4
-#pragma opt_propagation off
-#pragma opt_loop_invariants off
-#pragma opt_lifetimes off
-#pragma opt_rotateloops off
 void ccDrawEnv::SetLightMatrix(sceVu0FMATRIX lightNormal, sceVu0FMATRIX lightColor, float* checkPos)
 {
     ccLight* light;
@@ -208,14 +206,10 @@ void ccDrawEnv::SetLightMatrix(sceVu0FMATRIX lightNormal, sceVu0FMATRIX lightCol
     s->lightNormalPtr = (float(*)[4][4])lightNormal;
     s->lightColorPtr = (float(*)[4][4])lightColor;
     sceVu0UnitMatrix(lightNormal);
-#ifdef __MWERKS__
-    asm { sq zero, 0x00(lightColor); sq zero, 0x10(lightColor); sq zero, 0x20(lightColor); sq zero, 0x30(lightColor) }
-#else
     *(u_long128*)lightColor[0] = 0;
     *(u_long128*)lightColor[1] = 0;
     *(u_long128*)lightColor[2] = 0;
     *(u_long128*)lightColor[3] = 0;
-#endif
 
     sceVu0CopyVector(lightColor[3], this->lightColor[3]);
     s->ptbl[0].value = 0x80;
@@ -234,8 +228,3 @@ void ccDrawEnv::SetLightMatrix(sceVu0FMATRIX lightNormal, sceVu0FMATRIX lightCol
     sceVu0NormalLightMatrix(lightNormal, lightNormal[0], lightNormal[1], lightNormal[2]);
     ccSys->spadAdrs = (upointer)s;
 }
-#pragma opt_propagation on
-#pragma opt_loop_invariants on
-#pragma opt_lifetimes on
-#pragma opt_rotateloops on
-#pragma global_optimizer reset

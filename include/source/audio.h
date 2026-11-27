@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\audio.h"
 #ifndef SOURCE_AUDIO_H
 #define SOURCE_AUDIO_H
 
@@ -93,6 +92,6 @@ public:
         return 0;
     }
 }; /* size 0xc0 */
-typedef char check_size_Audio_control[sizeof(Audio_control) == 0xc0 ? 1 : -1];
+static_assert(sizeof(Audio_control) == 0xc0);
 
 #endif

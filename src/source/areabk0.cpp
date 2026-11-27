@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\areabk0.cpp"
 #include "eetypes.h"
 #include "source/eventarea.h"
 #include "source/calc.h"

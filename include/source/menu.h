@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\menu.h"
 #ifndef MENU_H
 #define MENU_H
 
@@ -293,7 +292,7 @@ public:
         return menuFade;
     }
 }; /* size 0x248 */
-typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x248 ? 1 : -1];
+static_assert(sizeof(ccMenuCtrl) == 0x248);
 
 extern ccMenuCtrl* ccMenu;
 

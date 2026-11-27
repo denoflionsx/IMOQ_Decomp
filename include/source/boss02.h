@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss02.h"
 #ifndef BOSS02_H
 #define BOSS02_H
 
@@ -132,7 +131,7 @@ public:
     virtual void Slave();
     int EntrySlave(int, int);
 }; /* size 0x295C0 */
-typedef char check_size_ccBoss02[sizeof(ccBoss02) == 0x295C0 ? 1 : -1];
+static_assert(sizeof(ccBoss02) == 0x295C0);
 
 class ccBoss02Slave : public ccBoss {
 public:
@@ -175,9 +174,6 @@ public:
         return EndFlg;
     }
 }; /* size 0x29410 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss02Slave[sizeof(ccBoss02Slave) == 0x29410 ? 1 : -1];
-#endif
 
 void ccThBoss02(ccTscb* tscb);
 

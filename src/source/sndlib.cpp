@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sndlib.cpp"
 #include "source/sndlib.h"
 #include "source/evWav1.h"
 #include "source/evWav2.h"
@@ -49,10 +48,6 @@ public:
 static VOICE_BANK vBank __attribute__((aligned(64)));
 static VOICE_DATA* vdRequest;
 static int voiceFile;
-
-extern sceCslCtx* msinCtxPtr;
-
-extern unsigned short hdSynPortVol[4];
 
 static int calcVel(float* pos, SETBL* se);
 static int calcPan(float* pos);
@@ -299,7 +294,6 @@ void ccSqPlayFade(int sqId, unsigned short per, int t)
     }
 }
 
-#pragma auto_inline off
 void ccSqCrossFade(int out, int in, int t)
 {
     ccSqFade(out, 0, t, 3);
@@ -308,7 +302,6 @@ void ccSqCrossFade(int out, int in, int t)
         ccSqFade(in, 256, t, 1);
     }
 }
-#pragma auto_inline reset
 
 void ccSeOn(int code)
 {
@@ -1510,10 +1503,6 @@ static char* spcVoiceData[21] = {
     "cdrom0:\\VOICE2\\SPC15.BIN", "cdrom0:\\VOICE2\\SPC16.BIN", "cdrom0:\\VOICE2\\SPC17.BIN", "cdrom0:\\VOICE2\\SPC18.BIN", "cdrom0:\\VOICE2\\SPC19.BIN",
     "cdrom0:\\VOICE2\\SPC20.BIN",
 };
-
-extern VOICE_DATA voiceSpc18TblE[];
-extern VOICE_DATA voiceSpc19TblE[];
-extern VOICE_DATA voiceSpc20TblE[];
 
 static VOICE_DATA* voiceDataE[21] = {
     voiceKiteTblE,    voiceMiaTblE,   voiceOrkaTblE, voiceMerlawTblE, voiceSunaTblE,   voiceUsagiTblE,   voiceValTblE,

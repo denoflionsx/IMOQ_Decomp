@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gameover.cpp"
 #include "source/gameover.h"
 
 #include "source/calc.h"

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mailer.cpp"
 #include "msl_vector.h"
 #include "string.h"
 #include "stdio.h"
@@ -31,12 +30,6 @@ static inline float GetTransparency(ccCoord* c)
 static inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
-}
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
 }
 
 int MailList_control::MainMailer()

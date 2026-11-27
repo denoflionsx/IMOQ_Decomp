@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\cdvd.h"
 #ifndef CDVD_H
 #define CDVD_H
 
@@ -29,7 +28,7 @@ public:
     void StStart(unsigned int lsn);
     void StInit();
 }; /* size 0x278 */
-typedef char check_size_ccCdvd[sizeof(ccCdvd) == 0x278 ? 1 : -1];
+static_assert(sizeof(ccCdvd) == 0x278);
 
 extern ccCdvd* ccCd;
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\dungeon.cpp"
 
 #include "source/dungeon.h"
 
@@ -51,7 +50,7 @@ public:
     int Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int);
     unsigned char CheckDirection(int level, MAP_INFO (*RealMap)[80][80]);
 }; /* size 0x60 */
-typedef char check_size_FOOT[sizeof(FOOT) == 0x60 ? 1 : -1];
+static_assert(sizeof(FOOT) == 0x60);
 
 class BLOCKOBJECT_INFO {
 public:
@@ -59,12 +58,6 @@ public:
     /* 0x04 */ int roomNum;
     /* 0x08 */ int prevRoom;
 }; /* size 0xC */
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 static inline void SetCoordMatrix(ccCoord* c, float (*m)[4])
 {
@@ -901,7 +894,7 @@ public:
     /* 0x0 */ int tpFlag;
     /* 0x4 */ int dungeonType;
 }; /* size 0x8 */
-typedef char check_size_DUNGEON_ATTRB[sizeof(DUNGEON_ATTRB) == 0x8 ? 1 : -1];
+static_assert(sizeof(DUNGEON_ATTRB) == 0x8);
 
 // Unused
 DUNGEON_ATTRB D0001;
@@ -3157,7 +3150,7 @@ public:
     /* 0x00 */ sceVu0FVECTOR pos;
     /* 0x10 */ int cnt;
 }; /* size 0x20 */
-typedef char check_size_KUJIRA_SMOKE[sizeof(KUJIRA_SMOKE) == 0x20 ? 1 : -1];
+static_assert(sizeof(KUJIRA_SMOKE) == 0x20);
 
 // Unused
 KUJIRA_SMOKE kujiraSmoke[6];
@@ -6470,7 +6463,9 @@ void DUNGEON::SetRoom(int lvl, int idx)
             cc3d->SetAmbient(amb);
 
             {
-                ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF(animIdx[lvl][idx].info[animIdx[lvl][idx].k].roomobj[animIdx[lvl][idx].r], 0);
+                const int kIdx = static_cast<unsigned char>(animIdx[lvl][idx].k);
+                const int rIdx = static_cast<unsigned char>(animIdx[lvl][idx].r);
+                ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF(animIdx[lvl][idx].info[kIdx].roomobj[rIdx], 0);
                 room[lvl][idx]->SetAnm(anm, 0);
             }
 
@@ -8069,18 +8064,8 @@ enter:
     return next & 0xFF;
 }
 
-// FAKEMATCH: align the null-branch and join labels to 8 bytes in MWCC 3.0b38
 #define SET_TEXTURE_DATA(dst, tex)                                                                                                                                       \
-    if ((tex)->bltData) {                                                                                                                                                \
-        (dst) = (unsigned char*)(tex)->bltData->dataAdrs;                                                                                                                \
-    }                                                                                                                                                                    \
-    else {                                                                                                                                                               \
-        (dst) = 0;                                                                                                                                                       \
-        {                                                                                                                                                                \
-            int _align = level ? 1 : 2;                                                                                                                                  \
-            (void)_align;                                                                                                                                                \
-        }                                                                                                                                                                \
-    }
+    (dst) = (tex)->bltData ? (unsigned char*)(tex)->bltData->dataAdrs : nullptr;
 
 void DUNGEON::DrawMap()
 {

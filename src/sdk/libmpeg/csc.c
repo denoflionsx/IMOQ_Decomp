@@ -111,7 +111,7 @@ static void _doCSC2(MpegDecoder* decoder, unsigned int addr, int n)
     while ((int)*IPU_CTRL < 0) {
     }
 
-    id = AddDmacHandler2(3, _ch3dmaCSC, 0, &data);
+    id = AddDmacHandler2(3, (int (*)(int, void*, void*))_ch3dmaCSC, 0, &data);
     *D_STAT = 8;
     EnableDmac(3);
     DIntr();
@@ -192,7 +192,7 @@ void _csc_storeRefImage(MpegDecoder* decoder, RefImage* image)
     data.qwc = qwc;
     data.addr = addr;
     if (data.qwc > 0xFFFF) {
-        hid = AddDmacHandler2(4, _ch4dma, 0, &data);
+        hid = AddDmacHandler2(4, (int (*)(int, void*, void*))_ch4dma, 0, &data);
         *D_STAT = 0x10;
         EnableDmac(4);
         DIntr();

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemytbl.cpp"
 #include "source/enemy_entry.h"
 #include "source/enetable.h"
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\NameCodeTbl.cpp"
 #include "source/namemsg.h"
 #include "source/NameCodeTbl.h"
 

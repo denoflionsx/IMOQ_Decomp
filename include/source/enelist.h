@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enelist.h"
+// Original header name unknown
 #ifndef ENELIST_H
 #define ENELIST_H
 

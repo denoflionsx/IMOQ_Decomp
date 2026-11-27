@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\efftblB.cpp"
 // Effect set B particle generators and force fields
 
 #include "source/particle.h"

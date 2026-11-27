@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\merchan.cpp"
 #include "source/merchan.h"
 
 #include "source/calc.h"

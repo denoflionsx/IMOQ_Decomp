@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs.h"
 #ifndef LIBCCS_H
 #define LIBCCS_H
 
@@ -160,7 +159,7 @@ public:
     {
         alpha = 0.0f;
         length = chunk->length;
-        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(dirc));
+        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(dirc) : "memory");
     }
 }; /* size 0x180 */
 
@@ -321,7 +320,7 @@ public:
         return &chunkIndex[id];
     }
 }; /* size 0x190 */
-typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];
+static_assert(sizeof(ccStream) == 0x190);
 
 inline ccClump::ccClump(ccStream* ccsc, const char* name)
 {

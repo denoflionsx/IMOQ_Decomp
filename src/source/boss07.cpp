@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss07.cpp"
 #include "source/eventarea.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -113,7 +112,7 @@ public:
 
     static ccBoss07* cmn_thisPtr;
 }; /* size 0x293b0 */
-typedef char check_size_ccBoss07[sizeof(ccBoss07) == 0x293b0 ? 1 : -1];
+static_assert(sizeof(ccBoss07) == 0x293b0);
 
 ccBoss07* ccBoss07::cmn_thisPtr;
 

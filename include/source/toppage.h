@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\toppage.h"
 #ifndef TOPPAGE_H
 #define TOPPAGE_H
 
@@ -37,7 +36,7 @@ public:
     void _Exit();
     void _BBS();
 }; /* size 0x44 */
-typedef char check_size_ccThToppageCtrl[sizeof(ccThToppageCtrl) == 0x44 ? 1 : -1];
+static_assert(sizeof(ccThToppageCtrl) == 0x44);
 
 void ccAddRequestFileListToppage();
 void ccThToppageDelete(void* data);

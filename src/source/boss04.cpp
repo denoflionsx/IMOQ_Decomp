@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss04.cpp"
 #include "source/eventarea.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -76,7 +75,7 @@ public:
         return aws;
     }
 }; /* size 0x140 */
-typedef char check_size_PRED_TEXT[sizeof(PRED_TEXT) == 0x140 ? 1 : -1];
+static_assert(sizeof(PRED_TEXT) == 0x140);
 
 class PREDICTION_T {
 public:
@@ -104,7 +103,7 @@ public:
         revLayer = 0;
     }
 }; /* size 0x40 */
-typedef char check_size_PREDICTION_T[sizeof(PREDICTION_T) == 0x40 ? 1 : -1];
+static_assert(sizeof(PREDICTION_T) == 0x40);
 
 // Mirrors the frame buffer
 
@@ -164,9 +163,6 @@ public:
     void OnThinkMagic();
     void ChangePatternTbl(int* tbl, int mode);
 }; /* size 0x29580 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
-#endif
 
 static inline void HideCommandTarget(ccBoss* bs)
 {

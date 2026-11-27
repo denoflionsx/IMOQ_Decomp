@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\town02.h"
 #ifndef TOWN02_H
 #define TOWN02_H
 
@@ -29,6 +28,6 @@ public:
     void DrawFloor();
     void DrawMap();
 }; /* size 0x264 */
-typedef char check_size_ROOTTOWN02[sizeof(ROOTTOWN02) == 0x264 ? 1 : -1];
+static_assert(sizeof(ROOTTOWN02) == 0x264);
 
 #endif

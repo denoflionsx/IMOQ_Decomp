@@ -1,8 +1,8 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\entctrl.cpp"
 #include "source/entctrl.h"
 
 #include "math.h"
 #include "string.h"
+#include <iterator>
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/effect.h"
@@ -24,6 +24,15 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
+
+namespace {
+
+struct EntryObjRoutineScratch {
+    /* 0x00 */ sceVu0FVECTOR fv;
+    /* 0x10 */ float dirc;
+};
+
+} // namespace
 
 ccEntryCtrl* g_entCtrl;
 
@@ -355,10 +364,10 @@ void ccInitRegisterEnemy()
         ent->exist = 0;
     }
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < std::size(ccRegisterEnemyTbl); i++) {
         ccRegisterEnemyTbl[i] = -1;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::size(ccRegisterDrainTbl); i++) {
         ccRegisterDrainTbl[i] = -1;
     }
 
@@ -412,7 +421,6 @@ void ccRegisterEnemyOne(int lid)
     ccRegisterDrain(did);
 }
 
-#pragma dont_inline on
 void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
@@ -436,7 +444,6 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     }
 }
 
-#pragma dont_inline reset
 int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
@@ -463,7 +470,7 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
         registerTable++;
     }
 
-    for (i = 0, ret = 0; i < 3; i++) {
+    for (i = 0, ret = 0; i < std::size(eneLevel); i++) {
         if (ret < eneLevel[i]) {
             ret = eneLevel[i];
         }
@@ -484,7 +491,7 @@ void ccInitRegisterGimmick()
         ent->exist = 0;
     }
 
-    for (i = 0; i < 46; i++) {
+    for (i = 0; i < std::size(ccRegisterGimmickTbl); i++) {
         ccRegisterGimmickTbl[i] = -1;
     }
     ccRegisterGimmickNum = 0;
@@ -521,7 +528,7 @@ void ccInitRegisterNpc()
         ent->exist = 0;
     }
 
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < std::size(ccRegisterNpcTbl); i++) {
         ccRegisterNpcTbl[i] = -1;
     }
     ccRegisterNpcNum = 0;
@@ -687,14 +694,9 @@ ccEntryObj::~ccEntryObj()
 
 void ccEntryObj::routine()
 {
-    class S {
-    public:
-        /* 0x00 */ sceVu0FVECTOR fv;
-        /* 0x10 */ float dirc;
-    };
     sceVu0FVECTOR grad;
     float trad;
-    S* s;
+    EntryObjRoutineScratch* s;
     float ltr;
     if (grotSpd != 0) {
         sceVu0CopyVector(grad, dirc);
@@ -707,7 +709,7 @@ void ccEntryObj::routine()
         }
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EntryObjRoutineScratch*)ccSpadAlloc(sizeof(EntryObjRoutineScratch));
 
     ccTransPosW2P(s->fv, pos);
 
@@ -1208,7 +1210,6 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
     return entryObject(ep, objNum);
 }
 
-#pragma dont_inline on
 void ccEntryCtrl::routineAllObject()
 {
     routineEnemy();
@@ -1217,7 +1218,6 @@ void ccEntryCtrl::routineAllObject()
     routineNpc();
 }
 
-#pragma dont_inline reset
 void ccEntryCtrl::deleteAllObject()
 {
     deleteAllEnemy();

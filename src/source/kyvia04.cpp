@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia04.cpp"
 #include "libvu0.h"
 #include "source/areabk0.h"
 #include "source/boss.h"
@@ -176,7 +175,7 @@ public:
     void MagicBallAtk();
     int EntrySlave(int sn, int on);
 }; /* size 0x29890 */
-typedef char check_size_ccBossKyvia04[sizeof(ccBossKyvia04) == 0x29890 ? 1 : -1];
+static_assert(sizeof(ccBossKyvia04) == 0x29890);
 
 signed short Skill_KYVIA_VARIOUS[7] = { 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2 };
 // Unused

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\common.cpp"
 
 #include "stdlib.h"
 #include "math.h"
@@ -47,12 +46,6 @@ short expCalcTbl[21] = { 1, 2, 3, 4, 6, 8, 13, 28, 40, 50, 60, 70, 80, 100, 130,
 // Unused
 int drainItemRate[11][3];
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 ccChar::ccChar()
 {
     cmndLink = 0;
@@ -98,7 +91,8 @@ ccChar::~ccChar()
     ccDeleteCmnd(this);
 
     if (conditionEffect) {
-        delete conditionEffect;
+        deleteConditionEffect(static_cast<ccConditionEffect*>(conditionEffect));
+        conditionEffect = nullptr;
     }
 }
 
@@ -929,7 +923,6 @@ void ccRestoreSpcCondition(ccChar* ch)
     }
 }
 
-#pragma opt_propagation off
 void ccClearSpcCondition()
 {
     int i;
@@ -960,7 +953,6 @@ void ccClearSpcCondition()
         }
     }
 }
-#pragma opt_propagation on
 
 int ccChar::CheckLevelUp()
 {

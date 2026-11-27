@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\town03.cpp"
 #include "source/town03.h"
 
 #include "source/calc.h"
@@ -56,7 +55,7 @@ public:
 
     void Move();
 }; /* size 0xD0 */
-typedef char check_size_AIRSHIP[sizeof(AIRSHIP) == 0xD0 ? 1 : -1];
+static_assert(sizeof(AIRSHIP) == 0xD0);
 
 extern STATIC_MODEL_INFO RT_MODELTABLE03[34];
 
@@ -67,12 +66,6 @@ static const float mapX = 340.0f;
 static const float mapY = 36.0f;
 static const float iconW = 54.0f;
 static const float iconH = 59.0f;
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 AIRSHIP::AIRSHIP(ccStream* ccs)
 {

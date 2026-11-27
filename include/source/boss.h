@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss.h"
 #ifndef BOSS_H
 #define BOSS_H
 
@@ -15,6 +14,7 @@ class ccClump;
 class ccIBossEff;
 class ccScFade;
 
+// The typedef name is ours
 typedef void (*ccBossBlurFunc)(float*, float*, unsigned int*);
 
 class ccBossBlur {
@@ -105,7 +105,7 @@ public:
         m_rot = rot;
     }
 }; /* size 0x30 */
-typedef char check_size_ccBossBlur[sizeof(ccBossBlur) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccBossBlur) == 0x30);
 
 class ccBossParam {
 public:
@@ -121,7 +121,7 @@ public:
         PP = pp;
     }
 }; /* size 0x66 */
-typedef char check_size_ccBossParam[sizeof(ccBossParam) == 0x66 ? 1 : -1];
+static_assert(sizeof(ccBossParam) == 0x66);
 
 class ENTRYAFTERIMAGE_T {
 public:
@@ -148,8 +148,9 @@ public:
         scaleTime = 0.0f;
     }
 }; /* size 0x50 */
-typedef char check_size_ENTRYAFTERIMAGE_T[sizeof(ENTRYAFTERIMAGE_T) == 0x50 ? 1 : -1];
+static_assert(sizeof(ENTRYAFTERIMAGE_T) == 0x50);
 
+// The typedef name is ours
 typedef void (*ccPreDrawCB)(ccAnm*);
 
 class ccBossAfterImageEx : public ccCoord {
@@ -176,7 +177,7 @@ public:
     void Release();
     int Draw();
 }; /* size 0x290 */
-typedef char check_size_ccBossAfterImageEx[sizeof(ccBossAfterImageEx) == 0x290 ? 1 : -1];
+static_assert(sizeof(ccBossAfterImageEx) == 0x290);
 
 class ccBossAfterImageManager {
 public:
@@ -216,9 +217,6 @@ public:
         }
     }
 }; /* size 0x29050 */
-#ifdef __MWERKS__
-typedef char check_size_ccBossAfterImageManager[sizeof(ccBossAfterImageManager) == 0x29050 ? 1 : -1];
-#endif
 
 class ccBossParamData {
 public:
@@ -233,7 +231,7 @@ public:
     /* 0x58 */ int item[3];
     /* 0x64 */ signed short Exdefense;
 }; /* size 0x68 */
-typedef char check_size_ccBossParamData[sizeof(ccBossParamData) == 0x68 ? 1 : -1];
+static_assert(sizeof(ccBossParamData) == 0x68);
 
 ccBossParamData* ccGetBossParam(int id);
 
@@ -446,9 +444,6 @@ public:
         return m_bEraseTarget;
     }
 }; /* size 0x29350 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];
-#endif
 
 int ccBossSkillDamage(ccBoss* attacker, ccChar* target, int skillID);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, int skillID);

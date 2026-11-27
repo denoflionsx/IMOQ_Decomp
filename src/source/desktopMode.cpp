@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\desktopMode.cpp"
+#include <iterator>
 #include "source/desktop.h"
 #include "source/namemsg.h"
 #include "source/mailer.h"
@@ -499,28 +499,18 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     MailviewAnm[0] = "ANM_xddpage2";
     MailviewAnm[1] = "ANM_xddphot0";
 
-    for (n = 0; n < 2; n++) {
+    for (n = 0; n < static_cast<int>(std::size(MailviewAnm)); n++) {
         Mailview[n].SetAnm(ccsc, MailviewAnm[n], 0);
     }
 
-    switch (volumeNum) {
-    case 0:
-    case 1:
-        WebnewsAnm = "ANM_xddpage3_1";
-        break;
-    case 2:
-
-        WebnewsAnm = "ANM_xddpage3_2";
-        break;
-    case 3:
-
-        WebnewsAnm = "ANM_xddpage3_3";
-        break;
-    case 4:
-
-        WebnewsAnm = "ANM_xddpage3_4";
-        break;
-    }
+    static const char* const kWebnewsAnms[4] = {
+        "ANM_xddpage3_1",
+        "ANM_xddpage3_2",
+        "ANM_xddpage3_3",
+        "ANM_xddpage3_4",
+    };
+    const int volIdx = (volumeNum >= 1 && volumeNum <= 4) ? (volumeNum - 1) : 0;
+    WebnewsAnm = const_cast<char*>(kWebnewsAnms[volIdx]);
 
     Webnews->SetAnm(ccsc, WebnewsAnm, 0);
 
@@ -537,7 +527,7 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     DataAnm[2] = "ANM_xddsel61";
     DataAnm[3] = "ANM_xddsel62";
 
-    for (n = 0; n < 4; n++) {
+    for (n = 0; n < static_cast<int>(std::size(DataAnm)); n++) {
         Data[n].SetAnm(ccsc, DataAnm[n], 0);
     }
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\areab0.cpp"
 #include "source/areab0.h"
 
 #include "eetypes.h"

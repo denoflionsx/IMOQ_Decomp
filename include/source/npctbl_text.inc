@@ -1,4 +1,3 @@
-#line 2 "include/source/npctbl_text.inc"
 // Town characters and their entries
 
 ccChar* ccEntryRtownMerchant(ccEntry* entry);

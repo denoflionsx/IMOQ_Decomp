@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\roottown.h"
 #ifndef ROOTTOWN_H
 #define ROOTTOWN_H
 
@@ -68,7 +67,7 @@ public:
     }
     /* 0x1B0: vtable pointer */
 }; /* size 0x1b4 */
-typedef char check_size_ROOTTOWN[sizeof(ROOTTOWN) == 0x1b4 ? 1 : -1];
+static_assert(sizeof(ROOTTOWN) == 0x1b4);
 
 class ICONPOS {
 public:
@@ -82,6 +81,6 @@ public:
     /* 0x1C */ int tmpy2;
     /* 0x20 */ int alpha;
 }; /* size 0x24 */
-typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
+static_assert(sizeof(ICONPOS) == 0x24);
 
 #endif

@@ -1,4 +1,3 @@
-#line 2 "include/newlib_reent.h"
 #ifndef NEWLIB_REENT_H
 #define NEWLIB_REENT_H
 

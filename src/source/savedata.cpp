@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\savedata.cpp"
+#include "source/constants.h"
 #include "stdio.h"
 #include "string.h"
 #include "source/savedata.h"
@@ -13,12 +13,6 @@
 #include "system/sysview.h"
 
 #include "source/namemsg.h"
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 int SaveData_control::MainSaveData_control()
 {
@@ -489,7 +483,7 @@ void SaveData_control::DispButton(int dx, int dy)
     spd /= 600.0f;
     spd += 0.9f;
 
-    spd = spd * 0.9;
+    spd = spd * 0.9f;
 
     x = dx;
     y = dy;
@@ -729,17 +723,15 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
     int n;
     playtime = infoState->playtime;
 
-    hour = playtime / 216000;
+    hour = playtime / imoq::kFramesPerHour;
+    playtime -= hour * imoq::kFramesPerHour;
 
-    playtime -= hour * 216000;
+    minute = playtime / imoq::kFramesPerMinute;
+    playtime -= minute * imoq::kFramesPerMinute;
 
-    minute = playtime / 3600;
+    second = playtime / imoq::kFramesPerSecond;
 
-    playtime -= minute * 3600;
-
-    second = playtime / 60;
-
-    if (infoState->clearFlag >= volumeNum) {
+    if (infoState->clearFlag > 0) {
         dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
@@ -926,7 +918,7 @@ void SaveData_control::InfoWindow(char* str, int pn)
     }
 
     if (pn & 0x3000) {
-        DispButton(InfoMojipos.x + hi * 7.5, InfoMojipos.y + n * hi + 16.0f);
+        DispButton(static_cast<int>(InfoMojipos.x + hi * 7.5f), static_cast<int>(InfoMojipos.y + n * hi + 16.0f));
     }
 
     switch (pn & 0xFFF) {
@@ -940,7 +932,7 @@ void SaveData_control::InfoWindow(char* str, int pn)
         if (!(pn & 0xB000)) {
             menuWindow->SetType(1);
 
-            menuWindow->SetPos(InfoMojipos.x + hi * 7.5, InfoMojipos.y + n * hi + 16.0f);
+            menuWindow->SetPos(InfoMojipos.x + hi * 7.5f, InfoMojipos.y + n * hi + 16.0f);
             menuWindow->DispPageCursol(1);
             menuWindow->SendPacket();
             lw = menuWin->GetDrawLayer();

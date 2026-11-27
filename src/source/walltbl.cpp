@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\walltbl.cpp"
 #include "source/namemsg.h"
 #include "source/desktop_media.h"
 #include "source/walltbl.h"

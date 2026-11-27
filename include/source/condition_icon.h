@@ -1,4 +1,3 @@
-#line 2 "include/source/condition_icon.h"
 #ifndef CONDITION_ICON_H
 #define CONDITION_ICON_H
 

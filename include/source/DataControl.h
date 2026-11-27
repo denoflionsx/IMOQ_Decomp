@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\DataControl.h"
 #ifndef DATACONTROL_H
 #define DATACONTROL_H
 
@@ -68,7 +67,7 @@ public:
     void SetLoadPar(ccSaveDataInfo* infoState, int no);
     unsigned char CurRepeat(unsigned int key);
 }; /* size 0x8c */
-typedef char check_size_Data_Control[sizeof(Data_Control) == 0x8c ? 1 : -1];
+static_assert(sizeof(Data_Control) == 0x8c);
 
 class DataLoad_Control : public Data_Control {
 public:
@@ -100,6 +99,6 @@ public:
     void Init();
     void Delete();
 }; /* size 0x94 */
-typedef char check_size_BootMem_Control[sizeof(BootMem_Control) == 0x94 ? 1 : -1];
+static_assert(sizeof(BootMem_Control) == 0x94);
 
 #endif

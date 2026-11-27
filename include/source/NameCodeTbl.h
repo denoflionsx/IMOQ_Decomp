@@ -1,8 +1,8 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\NameCodeTbl.h"
 // Each grid row holds five space-separated characters
 #ifndef NAMECODETBL_H
 #define NAMECODETBL_H
 
+// The typedef names are ours
 typedef char NameBlock[14];
 typedef char NameBlockL[38];
 

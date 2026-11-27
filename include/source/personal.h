@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\personal.h"
 #ifndef PERSONAL_H
 #define PERSONAL_H
 
@@ -22,7 +21,7 @@ public:
     /* 0x20 */ short savingSP;
     /* 0x22 */ short dymmyParam3;
 }; /* size 0x24 */
-typedef char check_size_ccAIParam[sizeof(ccAIParam) == 0x24 ? 1 : -1];
+static_assert(sizeof(ccAIParam) == 0x24);
 
 class ccAISysMsg {
 public:
@@ -35,7 +34,7 @@ public:
     /* 0x12 */ unsigned short priority;
     /* 0x14 */ unsigned int deliveryTime;
 }; /* size 0x18 */
-typedef char check_size_ccAISysMsg[sizeof(ccAISysMsg) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccAISysMsg) == 0x18);
 
 class ccAIEntry {
 public:
@@ -46,7 +45,7 @@ public:
     /* 0x08 */ short msgTail;
     /* 0x0C */ ccAISysMsg msgBuff[10];
 }; /* size 0xFC */
-typedef char check_size_ccAIEntry[sizeof(ccAIEntry) == 0xFC ? 1 : -1];
+static_assert(sizeof(ccAIEntry) == 0xFC);
 
 class ccAI {
 public:
@@ -320,7 +319,7 @@ public:
         return firstTime;
     }
 }; /* size 0x260 */
-typedef char check_size_ccAI[sizeof(ccAI) == 0x260 ? 1 : -1];
+static_assert(sizeof(ccAI) == 0x260);
 
 class ccAISystem {
 public:
@@ -478,7 +477,7 @@ public:
         }
     }
 }; /* size 0x334 */
-typedef char check_size_ccAISystem[sizeof(ccAISystem) == 0x334 ? 1 : -1];
+static_assert(sizeof(ccAISystem) == 0x334);
 
 extern ccAISystem* ccAISys;
 

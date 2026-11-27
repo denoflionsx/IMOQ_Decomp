@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\filelib.h"
 #ifndef FILELIB_H
 #define FILELIB_H
 
@@ -16,7 +15,7 @@ public:
     /* 0x24 */ int size;
     /* 0x28 */ int flag;
 }; /* size 0x2c */
-typedef char check_size_FILEDATA[sizeof(FILEDATA) == 0x2C ? 1 : -1];
+static_assert(sizeof(FILEDATA) == 0x2C);
 
 void ccAddFileList(ccFileList* fl);
 void ccAddFileListOne(ccFileList* fl);

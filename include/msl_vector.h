@@ -1,8 +1,8 @@
-#line 2 "C:\\CodeWarrior\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\vector"
 // Partial MSL vector; pointer vectors share __vector_pod<unsigned int>
 #ifndef MSL_VECTOR_H
 #define MSL_VECTOR_H
 
+#include <new>
 #include "msl_config.h"
 #ifndef _MSL_NO_EXCEPTIONS
 #include "msl/stdexcept"
@@ -73,11 +73,6 @@ public:
         return compressed_pair_imp<T1, T2>::second();
     }
 }; /* size 0x4 */
-}
-
-inline void* operator new(unsigned int, void* p)
-{
-    return p;
 }
 
 namespace std {

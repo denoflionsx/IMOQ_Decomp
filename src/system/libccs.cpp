@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs.cpp"
 
 #include "cchalt.h"
 #include "libvu0.h"
@@ -16,7 +15,6 @@
 #include "system/syslayer.h"
 #include "system/sysmem.h"
 
-#pragma optimization_level 4
 
 ccStream* ccscRoot;
 ccStream* pcmTransStream;

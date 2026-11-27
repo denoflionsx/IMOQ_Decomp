@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\srdata4.cpp"
 #include "source/srdata4.h"
 
 StfRoll4Text stfRoll4Credits[221] = {

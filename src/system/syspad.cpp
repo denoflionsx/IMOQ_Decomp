@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\syspad.cpp"
 #include "libpad.h"
 #include "math.h"
 #include "system/system.h"

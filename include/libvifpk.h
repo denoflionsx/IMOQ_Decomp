@@ -1,4 +1,3 @@
-#line 2 "include/libvifpk.h"
 /* SCE CONFIDENTIAL
  "PlayStation 2" Programmer Tool Runtime Library Release 2.5
  */

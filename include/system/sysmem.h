@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysmem.h"
 #ifndef SYSMEM_H
 #define SYSMEM_H
 

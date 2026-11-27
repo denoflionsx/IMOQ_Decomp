@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\desktop.cpp"
 #include "source/desktop.h"
 #include "source/namemsg.h"
 #include "source/filelib.h"

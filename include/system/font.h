@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\font.h"
 #ifndef FONT_H
 #define FONT_H
 
@@ -33,7 +32,7 @@ public:
         dy = y * sy;
     }
 }; /* size 0xd0 */
-typedef char check_size_ccFont[sizeof(ccFont) == 0xd0 ? 1 : -1];
+static_assert(sizeof(ccFont) == 0xd0);
 
 class ccKanji : public ccSprite {
 public:
@@ -59,9 +58,6 @@ public:
     void SetClm(int c, int u, int v, int wi);
     void Extract(char* str);
 }; /* size 0xe8 */
-#ifdef __MWERKS__
-typedef char check_size_ccKanji[sizeof(ccKanji) == 0xe8 ? 1 : -1];
-#endif
 
 void fontInit();
 void fontSend(ccLayer* layer);

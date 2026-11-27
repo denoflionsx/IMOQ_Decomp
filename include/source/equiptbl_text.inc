@@ -1,4 +1,3 @@
-#line 2 "include/source/equiptbl_text.inc"
 // Equipment by slot, weapons by class. Help text contains three NUL-terminated lines.
 
 ccEquipmentParam equipmentHeadTbl[] = {

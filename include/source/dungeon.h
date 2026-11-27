@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\dungeon.h"
 #ifndef DUNGEON_H
 #define DUNGEON_H
 
@@ -25,7 +24,7 @@ public:
     /* 0x01 */ unsigned char next;
     /* 0x02 */ unsigned char here;
 }; /* size 0x3 */
-typedef char check_size_MAP_INFO[sizeof(MAP_INFO) == 0x3 ? 1 : -1];
+static_assert(sizeof(MAP_INFO) == 0x3);
 
 class ANIM_INFO {
 public:
@@ -34,7 +33,7 @@ public:
     /* 0x02 */ unsigned char size;
     /* 0x04 */ ROOM_INFO* info;
 }; /* size 0x8 */
-typedef char check_size_ANIM_INFO[sizeof(ANIM_INFO) == 0x8 ? 1 : -1];
+static_assert(sizeof(ANIM_INFO) == 0x8);
 
 class MINIMAP_INFO {
 public:
@@ -42,7 +41,7 @@ public:
     /* 0x01 */ unsigned char direc;
     /* 0x02 */ unsigned char flag;
 }; /* size 0x3 */
-typedef char check_size_MINIMAP_INFO[sizeof(MINIMAP_INFO) == 0x3 ? 1 : -1];
+static_assert(sizeof(MINIMAP_INFO) == 0x3);
 
 class ROOMDATA {
 public:
@@ -70,7 +69,7 @@ public:
         return index;
     }
 }; /* size 0x4c */
-typedef char check_size_ROOMDATA[sizeof(ROOMDATA) == 0x4c ? 1 : -1];
+static_assert(sizeof(ROOMDATA) == 0x4c);
 
 class GIMMICKDATA {
 public:
@@ -83,7 +82,7 @@ public:
     /* 0x18 */ int flag;
     /* 0x1C */ int direc;
 }; /* size 0x20 */
-typedef char check_size_GIMMICKDATA[sizeof(GIMMICKDATA) == 0x20 ? 1 : -1];
+static_assert(sizeof(GIMMICKDATA) == 0x20);
 
 class EDITDUNGEON {
 public:
@@ -94,7 +93,7 @@ public:
     /* 0x10 */ GIMMICKDATA* gimname;
     /* 0x14 */ int gimnum;
 }; /* size 0x18 */
-typedef char check_size_EDITDUNGEON[sizeof(EDITDUNGEON) == 0x18 ? 1 : -1];
+static_assert(sizeof(EDITDUNGEON) == 0x18);
 
 EDITDUNGEON* GetEditDungeonPtr(int evNumber);
 
@@ -115,7 +114,7 @@ public:
 
     ~ROOMLIGHT();
 }; /* size 0x40 */
-typedef char check_size_ROOMLIGHT[sizeof(ROOMLIGHT) == 0x40 ? 1 : -1];
+static_assert(sizeof(ROOMLIGHT) == 0x40);
 
 class DUNGEON {
 public:
@@ -251,7 +250,7 @@ public:
     void SetMagicCircle();
     void EntryBreakObject();
 }; /* size 0xCE0 */
-typedef char check_size_DUNGEON[sizeof(DUNGEON) == 0xCE0 ? 1 : -1];
+static_assert(sizeof(DUNGEON) == 0xCE0);
 
 class GIMPOS {
 public:
@@ -261,7 +260,7 @@ public:
     /* 0x21 */ char room;
     /* 0x22 */ char type;
 }; /* size 0x30 */
-typedef char check_size_GIMPOS[sizeof(GIMPOS) == 0x30 ? 1 : -1];
+static_assert(sizeof(GIMPOS) == 0x30);
 
 class ROOM_INFO {
 public:
@@ -270,7 +269,7 @@ public:
     /* 0x08 */ unsigned char exit;
     /* 0x0C */ float r;
 }; /* size 0x10 */
-typedef char check_size_ROOM_INFO[sizeof(ROOM_INFO) == 0x10 ? 1 : -1];
+static_assert(sizeof(ROOM_INFO) == 0x10);
 
 extern EDITDUNGEON EditDungeon[90];
 extern float dungeonFog[36];

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\fade.h"
 #ifndef FADE_H
 #define FADE_H
 
@@ -17,7 +16,7 @@ public:
         /* 0x00 */ sceGifTag gifTag;
     };
 }; /* size 0x10 */
-typedef char check_size_ccDma[sizeof(ccDma) == 0x10 ? 1 : -1];
+static_assert(sizeof(ccDma) == 0x10);
 
 class ccScFadeElement {
 public:
@@ -33,7 +32,7 @@ public:
     /* 0x1C */ int col0;
     /* 0x20 */ int col1;
 }; /* size 0x24 */
-typedef char check_size_ccScFadeElement[sizeof(ccScFadeElement) == 0x24 ? 1 : -1];
+static_assert(sizeof(ccScFadeElement) == 0x24);
 
 class ccScFadeTexDL {
 public:
@@ -50,7 +49,7 @@ public:
     /* 0x60 */ sceGsFba fba1;
     /* 0x68 */ slong fba1addr;
 }; /* size 0x70 */
-typedef char check_size_ccScFadeTexDL[sizeof(ccScFadeTexDL) == 0x70 ? 1 : -1];
+static_assert(sizeof(ccScFadeTexDL) == 0x70);
 
 // With integer initializers MWCC does not fold these, so a unit that uses one
 // loads its own copy from .rodata.
@@ -81,7 +80,7 @@ public:
         layer = l;
     }
 }; /* size 0x98 */
-typedef char check_size_ccScFade[sizeof(ccScFade) == 0x98 ? 1 : -1];
+static_assert(sizeof(ccScFade) == 0x98);
 
 extern ccScFade* scFadeSys;
 extern ccScFade* scFadeDef;

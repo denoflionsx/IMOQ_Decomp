@@ -1,5 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fractal.cpp"
-#pragma inline_bottom_up on
 #include "source/fractal.h"
 
 #include "source/calc.h"

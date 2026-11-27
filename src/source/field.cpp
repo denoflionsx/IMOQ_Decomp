@@ -1,16 +1,9 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\field.cpp"
 #include "source/field.h"
 
 #include "cchalt.h"
 #include "libvu0.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 FIELD::FIELD()
 {
@@ -250,7 +243,6 @@ int FIELD::CheckMount(int x, int y, int x2, int y2)
     return 0;
 }
 
-#pragma opt_common_subs off
 void FIELD::Flat(int x, int y, int w, int h)
 {
     int i;
@@ -271,7 +263,6 @@ void FIELD::Flat(int x, int y, int w, int h)
     }
 }
 
-#pragma opt_common_subs on
 void FIELD::Hide(int x, int y, int w, int h)
 {
     int i;

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\strdemo.cpp"
 #include "source/boss.h"
 #include "source/ccSaveData.h"
 #include "source/effect.h"
@@ -7,6 +6,7 @@
 #include "source/mother.h"
 #include "source/particle.h"
 #include "source/sndlib.h"
+#include "source/strmsg.h"
 #include "source/vector.h"
 
 #include "system/fade.h"
@@ -23,6 +23,22 @@
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"
+
+namespace {
+
+struct StrObjPartCreateScratch {
+    sceVu0FMATRIX m0;
+    sceVu0FVECTOR v0;
+    sceVu0FVECTOR v1;
+    sceVu0FVECTOR v2;
+};
+
+struct StrEffPartCreateScratch {
+    sceVu0FMATRIX m0;
+    sceVu0FVECTOR v0;
+};
+
+} // namespace
 
 static inline spointer GetParam(ccTscb* t, int i)
 {
@@ -194,7 +210,7 @@ public:
         flag = 1;
     }
 }; /* size 0x328 */
-typedef char check_size_ccRasterNoizeSDM_sc[sizeof(ccRasterNoizeSDM_sc) == 0x328 ? 1 : -1];
+static_assert(sizeof(ccRasterNoizeSDM_sc) == 0x328);
 
 class ccBufferReverce_sc : public ccBufferReverce {
 public:
@@ -222,7 +238,7 @@ public:
         }
     }
 }; /* size 0xC */
-typedef char check_size_ccBufferReverce_sc[sizeof(ccBufferReverce_sc) == 0xC ? 1 : -1];
+static_assert(sizeof(ccBufferReverce_sc) == 0xC);
 
 class ccBufferSampling_sc : public ccBufferSampling {
 public:
@@ -327,7 +343,7 @@ public:
         fadeTime = t;
     }
 }; /* size 0x50 */
-typedef char check_size_ccBufferSampling_sc[sizeof(ccBufferSampling_sc) == 0x50 ? 1 : -1];
+static_assert(sizeof(ccBufferSampling_sc) == 0x50);
 
 class ccScFade_sc : public ccScFade {
 public:
@@ -378,7 +394,7 @@ public:
         fdpn = EntryFade(t ? t : 1, c0, c1, x, y, w, h);
     }
 }; /* size 0xA8 */
-typedef char check_size_ccScFade_sc[sizeof(ccScFade_sc) == 0xA8 ? 1 : -1];
+static_assert(sizeof(ccScFade_sc) == 0xA8);
 
 class ccBufferShade_sc {
 public:
@@ -482,7 +498,7 @@ public:
         }
     }
 }; /* size 0xF8 */
-typedef char check_size_ccBufferShade_sc[sizeof(ccBufferShade_sc) == 0xF8 ? 1 : -1];
+static_assert(sizeof(ccBufferShade_sc) == 0xF8);
 
 static inline void SetSpriteTransp(ccSprite* s, float t)
 {
@@ -619,31 +635,16 @@ public:
         Init(stream, table);
     }
 
-    // Uninitialized for a null name, as retail leaves it
     ccCoord* FindCoord(const ccEventObjTbl* table)
     {
-        ccCoord* c;
-
-        if (table->name) {
-            c = (ccCoord*)ccs->GetSubstAdrsF(table->name, 1);
-        }
-
-        return c;
+        return table->name ? (ccCoord*)ccs->GetSubstAdrsF(table->name, 1) : nullptr;
     }
 
     void Init(ccStream* stream, const ccEventObjTbl* table)
     {
-        ccCoord* c;
-
         ccs = stream;
         tbl = table;
-
-        // Retail leaves it uninitialized for a null name
-        if (table->name) {
-            c = (ccCoord*)ccs->GetSubstAdrsF(table->name, 1);
-        }
-
-        coord = c;
+        coord = FindCoord(table);
     }
 
     ccCoord* SetObj(unsigned int eventNum);
@@ -708,7 +709,7 @@ public:
         return 1;
     }
 }; /* size 0xC */
-typedef char check_size_ccStrPart[sizeof(ccStrPart) == 0xC ? 1 : -1];
+static_assert(sizeof(ccStrPart) == 0xC);
 
 class ccPartCreate {
 public:
@@ -739,7 +740,7 @@ public:
         return (birthCnt1 >> 12) + StrRand(birthCnt2 >> 12);
     }
 }; /* size 0x30 */
-typedef char check_size_ccPartCreate[sizeof(ccPartCreate) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccPartCreate) == 0x30);
 
 class ccStrPartGrp {
 public:
@@ -818,7 +819,7 @@ public:
     /* 0x4C */ int birthNum2;
     /* 0x50 */ unsigned int color;
 }; /* size 0x60 */
-typedef char check_size_ccEffPartParam0580[sizeof(ccEffPartParam0580) == 0x60 ? 1 : -1];
+static_assert(sizeof(ccEffPartParam0580) == 0x60);
 class ccPartCreateParam {
 public:
     /* 0x00 */ int birthNum1;
@@ -840,7 +841,7 @@ public:
     /* 0x24 */ float zrot2;
     /* 0x28 */ ccPartCreateParam create;
 }; /* size 0x34 */
-typedef char check_size_ccObjPartParam0580[sizeof(ccObjPartParam0580) == 0x34 ? 1 : -1];
+static_assert(sizeof(ccObjPartParam0580) == 0x34);
 
 class ccPartParam0580 {
 public:
@@ -864,7 +865,7 @@ public:
 
     virtual int Ctrl();
 }; /* size 0x120 */
-typedef char check_size_ccObjPart0580[sizeof(ccObjPart0580) == 0x120 ? 1 : -1];
+static_assert(sizeof(ccObjPart0580) == 0x120);
 
 class ccEffPart0580 : public ccStrPart {
 public:
@@ -903,7 +904,7 @@ public:
 
     virtual int Ctrl();
 }; /* size 0xD0 */
-typedef char check_size_ccEffPart0580[sizeof(ccEffPart0580) == 0xD0 ? 1 : -1];
+static_assert(sizeof(ccEffPart0580) == 0xD0);
 
 class ccObjPartCreate0580 : public ccPartCreate {
 public:
@@ -940,7 +941,7 @@ public:
 
     virtual int Ctrl();
 }; /* size 0x44 */
-typedef char check_size_ccObjPartCreate0580[sizeof(ccObjPartCreate0580) == 0x44 ? 1 : -1];
+static_assert(sizeof(ccObjPartCreate0580) == 0x44);
 
 class demoFuncTbl {
 public:
@@ -990,19 +991,8 @@ static void Func_str9903(ccTscb* tscb);
 static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
                                          190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
 ccLayer* strEffLayer;
-// str1040's captions, from strmsg
 extern const float strViewHeight;
 extern const float strViewWidth;
-extern ccEvMsgData strMsg_31D010[];
-extern ccEvMsgData strMsg_31D170[];
-extern ccEvMsgData strMsg_31D760[];
-extern ccEvMsgData strMsg_211240[];
-extern ccEvMsgData strMsg_31DBA0[];
-extern ccEvMsgData strMsg_2112A0[];
-extern ccEvMsgData strMsg_2112D0[];
-extern ccEvMsgData strMsg_2114D0[];
-extern ccEvMsgData strMsg_211A70[];
-extern ccEvMsgData strMsg_211C70[];
 static sceVu0FVECTOR vecWork[8];
 static int vecWorkCnt;
 
@@ -1173,12 +1163,6 @@ ccStrMsgLine::~ccStrMsgLine()
     mesNum = 0;
 }
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 // Steps alpha toward alphaEnd and applies it to every line
 void ccStrMsg::Fade()
 {
@@ -1323,7 +1307,6 @@ public:
 }; /* size 0x18 */
 
 // The constructor and both SetMes are out of line.
-#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining them into the scripts
 ccStrMsgEasy::ccStrMsgEasy(ccEvMsgData* tbl)
 {
     msgLayer = new ccLayer(1000, sysLayer.view);
@@ -1369,7 +1352,6 @@ void ccStrMsgEasy::SetMes(ccEvMsgData* data, int frames)
     msg[msgf]->FadeIn(frames);
     msg[msgf]->SetColor(color);
 }
-#pragma auto_inline reset
 
 static inline void SetEffLayerView(ccStream* ccs)
 {
@@ -1424,17 +1406,6 @@ found:
     return coord;
 }
 
-// FAKEMATCH: retail's dropped caller emits the four inline bodies here.
-#pragma dont_inline on
-static void DroppedPartCalls(ccStrPart* part, ccPartCreate* create)
-{
-    create->ccPartCreate::Ctrl();
-    part->ccStrPart::Ctrl();
-    create->ccPartCreate::~ccPartCreate();
-    part->ccStrPart::~ccStrPart();
-}
-#pragma dont_inline reset
-
 extern const BossSkillNameTbl bossSkillNameTbl[7];
 const BossSkillNameTbl bossSkillNameTbl[7] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 }, { "x03", "TEX_kbi_skl", 2 },
@@ -1442,7 +1413,6 @@ const BossSkillNameTbl bossSkillNameTbl[7] = {
 };
 
 // Both are out of line, after the part classes.
-#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining them into the scripts
 ccStrEffectCtrl::ccStrEffectCtrl(ccStream* stream)
 {
     ccs = stream;
@@ -1466,7 +1436,6 @@ void ccStrEffectCtrl::Ctrl()
         bsn->Ctrl();
     }
 }
-#pragma auto_inline reset
 
 static ccTscb* eventExTscb;
 static ccTscb* eventExTscb2;
@@ -1548,12 +1517,6 @@ static inline void EmitSceneTransfer(ccAnmNote* note, int type, ccLayer* layer)
             vecWorkCnt = 0;
         }
     }
-}
-
-// FAKEMATCH: pins empty string literal "" earlier in .rodata.
-static const char* EmitEmptyStr()
-{
-    return "";
 }
 
 static ccStream* GetSceneStream(const char* name)
@@ -2467,23 +2430,16 @@ int ccObjPart0580::Ctrl()
 static const float rockScaleTbl[4] = { 0.2f, 0.4f, 1.0f, 1.0f };
 int ccObjPartCreate0580::Ctrl()
 {
-    class S {
-    public:
-        sceVu0FMATRIX m0;
-        sceVu0FVECTOR v0;
-        sceVu0FVECTOR v1;
-        sceVu0FVECTOR v2;
-    };
     int i;
     int num;
-    S* s;
+    StrObjPartCreateScratch* s;
     ccObjPart0580* op;
     float opa;
     int rnum;
     if (coord && param) {
         num = Birth();
         for (i = 0; i < num; i++) {
-            s = (S*)ccSpadAlloc(sizeof(S));
+            s = (StrObjPartCreateScratch*)ccSpadAlloc(sizeof(StrObjPartCreateScratch));
 
             op = new ccObjPart0580;
             op->Link(&grp->root);
@@ -2549,18 +2505,13 @@ int ccEffPart0580::Ctrl()
 
 void ccEffPart0580::Create(ccStrPartGrp* grp, ccEffChunk* chunk, ccCoord* coord, ccEffPartParam0580* param)
 {
-    class S {
-    public:
-        sceVu0FMATRIX m0;
-        sceVu0FVECTOR v0;
-    };
-    S* s;
+    StrEffPartCreateScratch* s;
     int num;
     int i;
     ccEffPart0580* pt;
     float opa;
     if (coord && param) {
-        s = (S*)ccSpadAlloc(sizeof(S));
+        s = (StrEffPartCreateScratch*)ccSpadAlloc(sizeof(StrEffPartCreateScratch));
 
         num = param->birthNum + StrRand(param->birthNum2);
         for (i = 0; i < num; i++) {
@@ -4285,7 +4236,7 @@ public:
 
     virtual int Ctrl();
 }; /* size 0x120 */
-typedef char check_size_ccObjPart1070[sizeof(ccObjPart1070) == 0x120 ? 1 : -1];
+static_assert(sizeof(ccObjPart1070) == 0x120);
 
 class ccObjPartCreate1070 : public ccPartCreate {
 public:
@@ -4322,7 +4273,7 @@ public:
 
     virtual int Ctrl();
 }; /* size 0x44 */
-typedef char check_size_ccObjPartCreate1070[sizeof(ccObjPartCreate1070) == 0x44 ? 1 : -1];
+static_assert(sizeof(ccObjPartCreate1070) == 0x44);
 
 class ccPartScale1070 {
 public:
@@ -4358,16 +4309,9 @@ static const ccPartScale1070 partScaleTbl1070[10] = {
 
 int ccObjPartCreate1070::Ctrl()
 {
-    class S {
-    public:
-        sceVu0FMATRIX m0;
-        sceVu0FVECTOR v0;
-        sceVu0FVECTOR v1;
-        sceVu0FVECTOR v2;
-    };
     int i;
     int num;
-    S* s;
+    StrObjPartCreateScratch* s;
     ccObjPart1070* op;
     float a;
     int rnum;
@@ -4375,7 +4319,7 @@ int ccObjPartCreate1070::Ctrl()
     if (param) {
         num = Birth();
         for (i = 0; i < num; i++) {
-            s = (S*)ccSpadAlloc(sizeof(S));
+            s = (StrObjPartCreateScratch*)ccSpadAlloc(sizeof(StrObjPartCreateScratch));
             op = new ccObjPart1070;
             op->Link(&grp->root);
             op->radius = param->radius + StrRandF(param->radius2);

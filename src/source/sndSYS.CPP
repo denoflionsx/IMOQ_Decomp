@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sndSYS.CPP"
 #include "eekernel.h"
 #include "libsdr.h"
 #include "modmsin.h"
@@ -67,7 +66,7 @@ public:
     /* 0x18 */ char fileName[40];
 }; /* size 0x40 */
 
-extern int pgRideFlag;
+#include "source/player.h"
 
 static int seNum;
 static int sifDmaFalse;
@@ -82,7 +81,7 @@ static sceCslBuffCtx msinBfCtx[1];
 sceCslCtx* msinCtxPtr;
 static char msinBf[0x100] __attribute__((aligned(64)));
 static unsigned int sbuff[16] __attribute__((aligned(64)));
-static unsigned int sbuff2[16] __attribute__((aligned(64)));
+static unsigned int sbuff2[24] __attribute__((aligned(64))); // 0x60 bytes for SND_STATUS RPC reply (0x80C0)
 static unsigned int sbuff3[16] __attribute__((aligned(64)));
 static unsigned int sbuff4[16] __attribute__((aligned(64)));
 static CCSND_BANK gBank __attribute__((aligned(64)));
@@ -1165,7 +1164,7 @@ int ccSndCmd3(int command, spointer data)
     int rsize;
     int mode;
     int sifCheck;
-    int test;
+    int test = 0;
     int waitCnt;
     rsize = 0;
 
@@ -1192,7 +1191,7 @@ int ccSndCmd3(int command, spointer data)
     }
 
     if (command & 0x1000) {
-        sceSifCallRpc(&gCd2, command, 1, (void*)data, 0x40, sbuff2, rsize, 0, 0);
+        test = sceSifCallRpc(&gCd2, command, 1, (void*)data, 0x40, sbuff2, rsize, 0, 0);
     }
     else {
         sbuff2[0] = data;

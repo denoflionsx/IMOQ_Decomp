@@ -1,4 +1,3 @@
-#line 2 "include/ExceptionTables.h"
 #ifndef EXCEPTIONTABLES_H
 #define EXCEPTIONTABLES_H
 

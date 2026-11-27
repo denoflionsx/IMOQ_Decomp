@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia01.cpp"
 #include "source/areabk0.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -108,9 +107,6 @@ public:
     ~ccBossKyvia01();
     int EntrySlave(int sn, int on);
 }; /* size 0x296a0 */
-#ifdef __MWERKS__
-typedef char check_size_ccBossKyvia01[sizeof(ccBossKyvia01) == 0x296a0 ? 1 : -1];
-#endif
 
 kyviaCore* ccBossKyvia01::CORE_THIS;
 

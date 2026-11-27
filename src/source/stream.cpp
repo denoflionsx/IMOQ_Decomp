@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\stream.cpp"
+#include <iterator>
 #include "source/stream.h"
 #include "cchalt.h"
 #include "string.h"
@@ -31,6 +31,16 @@ static void ccDecodeThread(ccTscb* tsm);
 static void ccLoadStreamOnMemReadTh(ccTscb* tsm);
 static void ccLoadStreamOnMemGzipTh(ccTscb* tsm);
 static void ccLoadStreamOnMemDelete(ccStreamLoadOnmTbl* onm);
+
+static inline STREAMDATA* SelectStreamData(int code)
+{
+    return streamTbl[code];
+}
+
+static inline unsigned int SelectStreamBaseLsn(int streamType)
+{
+    return ccCd->fpStreamP[streamType].lsn;
+}
 
 ccStreamLoadPlay* strPtr;
 static int streamEndFlag;
@@ -67,19 +77,15 @@ ccStreamLoadPlay::ccStreamLoadPlay()
     gateHackTown = -1;
     frameStart = 0;
 
-    for (int i = 0; i < 16; i++) {
-        ccsTbl[i].adrs = 0;
+    for (auto& entry : ccsTbl) {
+        entry.adrs = 0;
     }
-    for (int i = 0; i < 4; i++) {
-        ccsTbl[i].adrs = 0;
-    }
-    for (int i = 0; i < 16; i++) {
-        fileSize[i] = 0;
+    for (unsigned int& sz : fileSize) {
+        sz = 0;
     }
 }
 
 // These were header inlines; retail calls both.
-#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining AddStream into its callers
 void ccStreamLoadPlay::AddStream(STREAMDATA* d)
 {
     ccsTbl[ccsNum].adrs = 0;
@@ -102,7 +108,6 @@ void ccStreamLoadPlay::ClearStream()
     ccsTbl[ccsNum].ofs = 0;
     ccsTbl[ccsNum].size = 0;
 }
-#pragma auto_inline reset
 
 void ccStreamLoadPlay::StartThreads()
 {
@@ -216,7 +221,7 @@ void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
     int filesize;
     unsigned int sect;
     unsigned int lsn;
-    ccStreamReader* rp;
+    ccStreamReader* rp = &reader;
     char* radrs;
     unsigned int rsize;
 
@@ -237,18 +242,7 @@ void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
             continue;
         }
 
-        if (!saveData->parodyFlag) {
-            // Both voice settings read the English files.
-            if (!saveData->voice) {
-                lsn = ccCd->fpStreamP[sd->type].lsn + ((binOfs + 0x7FF) >> 11);
-            }
-            else {
-                lsn = ccCd->fpStreamP[sd->type].lsn + ((binOfs + 0x7FF) >> 11);
-            }
-        }
-        else {
-            lsn = ccCd->fpStreamP[sd->type].lsn + ((binOfs + 0x7FF) >> 11);
-        }
+        lsn = SelectStreamBaseLsn(sd->type) + ((binOfs + 0x7FF) >> 11);
 
         lsn += (ccsTbl[readNum].ofs + 0x7FF) / 0x800;
 
@@ -505,15 +499,7 @@ ccStreamLoadPlay* ccStreamInit(int code)
 
     ccCd->cdMode.spindlctrl = 0;
 
-    if (!saveData->parodyFlag) {
-        // A single stream table.
-        if (!saveData->voice) {
-            sdata = streamTbl[code];
-        }
-        else {
-            sdata = streamTbl[code];
-        }
-    }
+    sdata = SelectStreamData(code);
 
     ccSnd->strSeInit(code);
 
@@ -660,17 +646,7 @@ static void ccLoadStreamOnMemReadTh(ccTscb* tsm)
 
     blocksize = rp->GetBlockSize();
 
-    if (!saveData->parodyFlag) {
-        if (!saveData->voice) {
-            lsn = ccCd->fpStreamP[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;
-        }
-        else {
-            lsn = ccCd->fpStreamP[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;
-        }
-    }
-    else {
-        lsn = ccCd->fpStreamP[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;
-    }
+    lsn = SelectStreamBaseLsn(strPtr->sd->type) + (*param + 0x7FF) / 0x800;
 
     lsn += (sdata->ofs + 0x7FF) / 0x800;
 
@@ -852,12 +828,7 @@ void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea)
 
     strPtr = 0;
 
-    if (!saveData->voice) {
-        sdata = streamTbl[code];
-    }
-    else {
-        sdata = streamTbl[code];
-    }
+    sdata = SelectStreamData(code);
 
     ccSnd->strSeInit(code);
 

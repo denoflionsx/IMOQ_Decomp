@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\spc.cpp"
 #include "cchalt.h"
 #include "libvu0.h"
 #include "source/calc.h"
@@ -1096,8 +1095,6 @@ int ccSPC::EntrySpc(int spcID)
 }
 
 // inviteSpc's entry and equipment load, formerly inline there.
-#pragma push
-#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining LoadSpc into inviteSpc
 int ccSPC::LoadSpc(int spcID)
 {
     int listNum;
@@ -1115,7 +1112,6 @@ int ccSPC::LoadSpc(int spcID)
 
     return listNum;
 }
-#pragma pop
 
 void ccSPC::DelSpc(int listNum)
 {
@@ -1345,8 +1341,6 @@ inline void SetPartyMemberChar(int index, ccChar* character)
     ccPartyManager.memberChar[index] = character;
 }
 
-#pragma push
-#pragma auto_inline off
 void ccSPC::SetParty()
 {
     int i;
@@ -1371,7 +1365,6 @@ void ccSPC::SetParty()
         SetPartyMemberChar(i, registry[j].charPtr);
     }
 }
-#pragma pop
 void ccGetStartPositions(int f1, int f2, int f3)
 {
     STPOS* sp = StartPos;

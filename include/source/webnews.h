@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.h"
 #ifndef SOURCE_WEBNEWS_H
 #define SOURCE_WEBNEWS_H
 
@@ -96,6 +95,6 @@ public:
         return 0;
     }
 }; /* size 0xb8 */
-typedef char check_size_Web_control[sizeof(Web_control) == 0xb8 ? 1 : -1];
+static_assert(sizeof(Web_control) == 0xb8);
 
 #endif

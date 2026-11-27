@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\evtbl.cpp"
 #include "source/event.h"
 
 // Event scripts and names by area set (M main, S sub) and server

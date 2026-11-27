@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\DataControl.cpp"
+#include "source/constants.h"
 #include "source/DataControl.h"
 #include "stdio.h"
 #include "string.h"
@@ -445,7 +445,7 @@ void Data_Control::DispButton(int dx, int dy)
     spd /= 600.0f;
     spd += 0.9f;
 
-    spd = spd * 0.9;
+    spd = spd * 0.9f;
 
     x = dx;
     y = dy;
@@ -549,7 +549,7 @@ void Data_Control::InfoMessage(int pn, bool FLG)
     }
 
     if (pn & 0x3000) {
-        DispButton((int)(Info_X + m_hi * 7.5), Info_Y + n * m_hi + m_hi);
+        DispButton(static_cast<int>(Info_X + m_hi * 7.5f), Info_Y + n * m_hi + m_hi);
     }
 }
 
@@ -642,18 +642,16 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
 
     playtime = infoState->playtime;
 
-    hour = playtime / 216000;
+    hour = playtime / imoq::kFramesPerHour;
+    playtime -= hour * imoq::kFramesPerHour;
 
-    playtime -= hour * 216000;
+    minute = playtime / imoq::kFramesPerMinute;
+    playtime -= minute * imoq::kFramesPerMinute;
 
-    minute = playtime / 3600;
-
-    playtime -= minute * 3600;
-
-    second = playtime / 60;
+    second = playtime / imoq::kFramesPerSecond;
 
     if (m_PrevFlg == 0) {
-        if (infoState->clearFlag >= volumeNum) {
+        if (infoState->clearFlag > 0) {
             dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
             dec2sjis(no + 1, NO, 2, 2);
 

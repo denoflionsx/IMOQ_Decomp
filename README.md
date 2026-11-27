@@ -1,27 +1,32 @@
-# .hack//Quarantine
+# .hack//IMOQ — 4-in-1 Super-ROM
 
-Matching decompilation of the US PlayStation 2 release (`SLUS_205.64`). Builds the main program image and all four overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) and verifies all five outputs against `config/rom.sha1`.
+Unified PlayStation 2 build of all four `.hack//IMOQ` volumes (*Vol. 1: Infection*, *Vol. 2: Mutation*, *Vol. 3: Outbreak*, and *Vol. 4: Quarantine*) on a single DVD-9 disc image (`build/IMOQ.iso`).
 
-## Build
+Built from the Quarantine engine baseline with all four volumes' dialogue, dual-audio cutscenes (Japanese + English), voice banks, subtitles, opening FMVs, character/starter tables, and staff rolls merged in, enabling seamless progression from Vol. 1 through Vol. 4 on a single memory card directory (`/BASLUS-20564DOTHACK`). Compiled with a modern `ps2dev` GCC 15.2 / C++20 R5900 toolchain.
 
-Use x86-64 Linux or a WSL2 Linux filesystem, Python 3.11+, and your US disc.
+## Prerequisites
+
+- Python 3.11+ and `ninja` on `PATH`
+- Your four US PlayStation 2 disc images in the repository root:
+  - `Dot Hack Part 1 - Infection (USA).iso`
+  - `Dot Hack Part 2 - Mutation (USA).iso`
+  - `Dot Hack Part 3 - Outbreak (USA).iso`
+  - `Dot Hack Part 4 - Quarantine (USA).iso`
+
+## Build & Verify
 
 ```sh
-sudo apt install git python3-venv p7zip-full libc6-i386
-git clone -b quarantine https://github.com/denoflionsx/IMOQ_Decomp.git
-cd IMOQ_Decomp
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
 python tools/setup.py
-7z e '/path/to/Quarantine.iso' -oiso SLUS_205.64 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
 python configure.py
+ninja repack
 ninja
+ninja iso
+python tools/verify_superrom.py
 ```
 
-`python configure.py` checks `config/iso.sha1`, extracts font assets from `iso/SLUS_205.64`, and writes `build.ninja` (pass `--clean` for a fresh build).
+- `ninja repack` runs [tools/repack_assets.py](tools/repack_assets.py): muxes Vol. 1 (`STR1.BIN` + `STR1E.BIN` → `STR1E.BIN`) and Vol. 2 (`STR2.BIN` + `STR2E.BIN` → `STR2E.BIN`) into native dual-audio CCS containers (eliminating duplicated cutscene geometry) and recompresses `DATA.BIN` plus all 6 `STREAM/*.BIN` banks into Standard LZ4 Frame (`32 KiB` LZ4-HC blocks) for fast zero-copy PS2 decompression.
+- `ninja` builds the bootable PS2 ELF (`build/SLUS_205.64`) and all four `MWo3` overlays (`build/DATA/{GCMN,DEMO,DESKTOP,TOPPAGE}.PRG`).
+- `ninja iso` streams all four retail discs plus the newly built binaries and repacked assets into `build/IMOQ.iso` (~6.3 GiB DVD-9, 112 files).
+- `python tools/verify_superrom.py` validates the ELF, VU1 microcode, `MWo3` overlays, ISO9660 structure, LZ4-HC `DATA.BIN`, all 6 dual-audio `STREAM/*.BIN` banks (JP + EN), all 16 `VOICE`/`VOICE_E` banks, dialogue/subtitle tables, and codebase cleanliness.
 
-## Toolchain Notes
-
-- Game code and runtime build with MWCC 3.0b38 (with hash-verified constant-loader patches under Wibo), and Sony SDK/newlib/libgcc with EE GCC 2.9 / 2.96.
-- `tools/setup.py` installs the December 2000 MWLD linker by default. To use the January 2002 linker from CodeWarrior for PS2 3.01, run `MWLDPS2_JANUARY='/path/to/mwldps2.exe' python tools/setup.py` and optionally select either via `python configure.py --linker-profile january|december`.
+See [docs/build.md](docs/build.md) for toolchain, overlay, and Super-ROM architecture details.

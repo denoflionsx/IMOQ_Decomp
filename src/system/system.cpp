@@ -1,14 +1,6 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
 
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
-
-#pragma optimization_level 4
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
@@ -47,10 +39,8 @@ struct INTCList {
     int (*handler)(int);
 };
 
-// ccInitDL.dsm's DMA data, kept out of small data
-extern unsigned int ccInitDL_dsmS __attribute__((section(".vudata")));
-extern unsigned int ccInitDL_dsmE __attribute__((section(".vudata")));
-extern unsigned int mcVu0_Top __attribute__((section(".vudata")));
+#include "system/vucode.h"
+
 static void ccRefrashDL();
 
 sceVu0FVECTOR col255to1Vector = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
@@ -319,18 +309,18 @@ void ccSystem::Ctrl()
         do {
             if (sceGsSyncPath(0, 0)) {
                 sceGsResetPath();
-                dma1trans = 0;
+                *(volatile unsigned char*)&dma1trans = 0;
             }
-        } while (dma1trans == 1);
+        } while (*(volatile unsigned char*)&dma1trans == 1);
 
         if (!vblankMode) {
             do {
                 sceGsSyncV(0);
-            } while (frameRate > frameRateCnt);
+            } while (frameRate > *(volatile int*)&frameRateCnt);
         }
 
         *T0_COUNT = 0;
-        frameRateCnt = 0;
+        *(volatile int*)&frameRateCnt = 0;
 
         count++;
         changeScreen = changeScreen_hf;

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\area07.cpp"
 #include "eetypes.h"
 #include "source/mother.h"
 #include "source/snow.h"

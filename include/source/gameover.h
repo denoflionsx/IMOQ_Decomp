@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gameover.h"
 #ifndef GAMEOVER_H
 #define GAMEOVER_H
 
@@ -22,7 +21,7 @@ public:
     /* 0x20 */ float w;
     /* 0x24 */ float h;
 }; /* size 0x28 */
-typedef char check_size_FrameRECT[sizeof(FrameRECT) == 0x28 ? 1 : -1];
+static_assert(sizeof(FrameRECT) == 0x28);
 
 class ccGameOverNoise {
 public:
@@ -66,7 +65,7 @@ public:
     void InitData();
     void GetLayerState(ccView* view, FrameRECT* rect);
 }; /* size 0xa8 */
-typedef char check_size_ccGameOverNoise[sizeof(ccGameOverNoise) == 0xa8 ? 1 : -1];
+static_assert(sizeof(ccGameOverNoise) == 0xa8);
 
 void ccAddRequestFileListGameOver();
 void ccThGameOver(ccTscb* tscb);

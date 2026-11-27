@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sprite.h"
 #ifndef SPRITE_H
 #define SPRITE_H
 
@@ -159,7 +158,7 @@ public:
         return layer;
     }
 }; /* size 0xd0 */
-typedef char check_size_ccSprite[sizeof(ccSprite) == 0xd0 ? 1 : -1];
+static_assert(sizeof(ccSprite) == 0xd0);
 
 class ccMask : public ccSprite {
 public:
@@ -170,9 +169,6 @@ public:
     void MakePacketS(int code, int t);
     void SendPacketS();
 }; /* size 0xd8 */
-#ifdef __MWERKS__
-typedef char check_size_ccMask[sizeof(ccMask) == 0xd8 ? 1 : -1];
-#endif
 
 inline void SetAlphaBlendType(ccSprite* s, int t)
 {

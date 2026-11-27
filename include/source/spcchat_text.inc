@@ -1,4 +1,3 @@
-#line 2 "include/source/spcchat_text.inc"
 // MessageIndex uses row 21 for character 1 when its talk counter is nonzero.
 enum SpcChatTableSize {
     SpcChatRowCount = 22,

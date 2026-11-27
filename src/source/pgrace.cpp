@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\pgrace.cpp"
 #include "libvu0.h"
 #include "source/calc.h"
 #include "source/camera.h"
@@ -705,17 +704,18 @@ void ccGusoRace::SetResult()
     rank = saveData->SetGusoRaceRecord(server, time, course + 145);
     if (rank) {
         if (rank < 4) {
+            const int rankIdx = static_cast<unsigned char>(rank);
             cupCcs = ccStream::GetCCSAdrs("xp_cup");
             if (!cupAnm) {
                 cupAnm = new ccAnm;
             }
-            cupAnm->SetAnm((ccAnmChunk*)cupCcs->GetChunkAdrsF(raceCupAnmName[rank], 0), 0);
+            cupAnm->SetAnm((ccAnmChunk*)cupCcs->GetChunkAdrsF(raceCupAnmName[rankIdx], 0), 0);
             cupAnm->SetFogSw(0);
             rankCcs = ccStream::GetCCSAdrs("xp_cup");
             if (!rankAnm) {
                 rankAnm = new ccAnm;
             }
-            rankAnm->SetAnm((ccAnmChunk*)rankCcs->GetChunkAdrsF(raceRankAnmName[rank], 0), 0);
+            rankAnm->SetAnm((ccAnmChunk*)rankCcs->GetChunkAdrsF(raceRankAnmName[rankIdx], 0), 0);
             rankAnm->SetFogSw(0);
         }
         else {
@@ -823,8 +823,8 @@ void ccGusoRace::DrawTime()
 
     if (startFlag) {
         dispTime = ConvTime(time);
-        if (flagNum < 3 && flagOrder[flagNum] != -1) {
-            splitTime[flagNum] = time;
+        if (flagNum < 3 && flagOrder[static_cast<unsigned char>(flagNum)] != -1) {
+            splitTime[static_cast<unsigned char>(flagNum)] = time;
             flagNum++;
         }
         if (flagNum == 3) {
@@ -859,17 +859,17 @@ void ccGusoRace::DrawTime()
 
     if (flagNum) {
         for (i = 0; i < flagNum; i++) {
-            flagMask[flagOrder[i]]->SetTexPos(0, 0, 1);
-            flagMask[flagOrder[i]]->SetDrawSize(24.0f, 24.0f);
-            flagMask[flagOrder[i]]->SetTexelSize(64, 64);
-            flagMask[flagOrder[i]]->SetDrawPos(0, i * 24 + 60);
-            flagMask[flagOrder[i]]->MakePacket(0, 1);
-            flagMask[flagOrder[i]]->SendPacketS();
+            auto* fm = flagMask[static_cast<unsigned char>(flagOrder[i])];
+            fm->SetTexPos(0, 0, 1);
+            fm->SetDrawSize(24.0f, 24.0f);
+            fm->SetTexelSize(64, 64);
+            fm->SetDrawPos(0, i * 24 + 60);
+            fm->MakePacket(0, 1);
+            fm->SendPacketS();
 
             t = ConvTime(splitTime[i]);
             num[0] = t.min / 10;
-            // Retail drops the "* 10" here.
-            num[1] = (t.min - num[0]) % 10;
+            num[1] = t.min % 10;
             num[3] = t.sec / 10;
             num[4] = (t.sec - num[3] * 10) % 10;
             num[6] = t.frac / 10;
@@ -961,7 +961,7 @@ void ccThGusoRace(ccTscb* tsm)
 void ccPassGusoRaceFlag(int no)
 {
     if (gusoRace) {
-        gusoRace->flagOrder[gusoRace->flagNum] = no;
+        gusoRace->flagOrder[static_cast<unsigned char>(gusoRace->flagNum)] = no;
     }
 }
 

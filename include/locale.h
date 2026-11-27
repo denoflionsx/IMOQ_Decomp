@@ -1,4 +1,3 @@
-#line 2 "include/locale.h"
 #ifndef LOCALE_H
 #define LOCALE_H
 

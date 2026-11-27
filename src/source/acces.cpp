@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\acces.cpp"
 #include "source/acces.h"
 #include "source/namemsg.h"
 #include "msl_vector.h"
@@ -18,12 +17,6 @@
 #include "system/sysview.h"
 #include "system/thread.h"
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
@@ -34,15 +27,7 @@ inline void SetWallpaper(ccSaveData* s, int no)
     s->dtWallpaper = no;
 }
 
-// FAKEMATCH
-inline void Idle(int mode)
-{
-    int x = mode ? 1 : 2;
-
-    (void)x;
-}
-
-typedef char check_size_Acces_control[sizeof(Acces_control) == 0xe0 ? 1 : -1];
+static_assert(sizeof(Acces_control) == 0xe0);
 
 int Acces_control::MainAcces_control()
 {
@@ -64,7 +49,6 @@ int Acces_control::MainAcces_control()
         WallList();
 
     case 2:
-        Idle(Accesmode);
         break;
 
     case 3:

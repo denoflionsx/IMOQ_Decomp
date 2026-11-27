@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\bosseff.cpp"
 
 #include "math.h"
 #include "source/bosscam.h"
@@ -26,14 +25,6 @@
 #include "source/skillparam.h"
 #include "source/vector.h"
 #include "source/enesub.h"
-
-extern const ulong alphaBlendTbl[];
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 inline void ccCoord::SetMatrix_Pos(float* pos)
 {
@@ -683,13 +674,6 @@ unsigned char ccBossEffManager::IsValidAdrs(ccIBossEff* eff)
     }
 
     return 0;
-}
-
-// FAKEMATCH: pins "particle" and "EFF_x011" in .rodata before "CMP_x030".
-static void EmitBossEffStrs(const char** out)
-{
-    out[0] = "particle";
-    out[1] = "EFF_x011";
 }
 
 ccBossEffEruption::ccBossEffEruption(float* pos, short tex)
@@ -1938,12 +1922,18 @@ ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(sceVu0FVECTOR* POS, float r
         startParticleGenerator(Pgptemp[no]);
     }
 
-    EnyFlg = new unsigned char[INnum];
-    Enyint = new int[INnum];
+    if (INnum > 0) {
+        EnyFlg = new unsigned char[INnum];
+        Enyint = new int[INnum];
 
-    for (no = 0; no < INnum; no++) {
-        EnyFlg[no] = 0;
-        Enyint[no] = 0;
+        for (no = 0; no < INnum; no++) {
+            EnyFlg[no] = 0;
+            Enyint[no] = 0;
+        }
+    }
+    else {
+        EnyFlg = nullptr;
+        Enyint = nullptr;
     }
 }
 
@@ -3846,7 +3836,6 @@ void ccBossEffCinemaFade::Draw()
     }
 }
 
-#pragma auto_inline off
 ccBossEffWaveShock::ccBossEffWaveShock(float* p, float* d, float s)
 {
     ccStream* ccsc;
@@ -3860,7 +3849,6 @@ ccBossEffWaveShock::ccBossEffWaveShock(float* p, float* d, float s)
     m_bEnabled = 1;
     ccBossEffEruptionCreate(pos, 158, 100.0f, 10.0f);
 }
-#pragma auto_inline reset
 
 ccBossEffWaveShock::~ccBossEffWaveShock()
 {
@@ -4158,12 +4146,6 @@ ccBossEffMeteo2::~ccBossEffMeteo2()
     delete m_cmpLight;
 }
 
-// FAKEMATCH: pins "OBJ_ex31les0" in .rodata before "CMP_x100".
-static const char* EmitNeedleStr()
-{
-    return "OBJ_ex31les0";
-}
-
 void ccBossEffMeteo2::Init(float* sp, float* ep, float v, ccBossEffMeteoCB cbFunc, float accel)
 {
     float tan;
@@ -4305,7 +4287,7 @@ ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
 
     sceVu0CopyVector(headPos, tPos);
     headPos[2] = 180.0f;
-    m_gp = new ccParticleGenerator(&g_IceSmokeGenerator, ff++, ff++, ff, 0);
+    m_gp = new ccParticleGenerator(&g_IceSmokeGenerator, &ff[0], &ff[1], &ff[2], 0);
     sceVu0CopyVector(m_gp->pos, headPos);
     headPos[2] += 100.0f;
     sceVu0CopyVector(m_gp->offset, headPos);
@@ -4705,12 +4687,6 @@ void ccBossEffThunderStorm::Draw()
     }
 }
 
-// FAKEMATCH: pins "EFF_x000" in .rodata before "CLT_x000c%d".
-static const char* EmitEffX000Str()
-{
-    return "EFF_x000";
-}
-
 ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, float velocity, float genR, float outR, int num, int life, int type)
 {
     FOTON_T* foton;
@@ -4773,13 +4749,13 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
         sceVu0CopyVector(foton->cpos, sp);
         ff = g_energyOutForceField;
         if (dirc[3] == 1.0f) {
-            foton->gp = new ccParticleGenerator(g_energyOutGenerator, ++ff, ++ff, 0, 0);
+            foton->gp = new ccParticleGenerator(g_energyOutGenerator, &ff[1], &ff[2], 0, 0);
         }
         else if (dirc[3] == 0.0f) {
-            foton->gp = new ccParticleGenerator(g_energyOutGenerator, ++ff, 0, 0, 0);
+            foton->gp = new ccParticleGenerator(g_energyOutGenerator, &ff[1], 0, 0, 0);
         }
         else {
-            foton->gp = new ccParticleGenerator(g_energyOutGenerator, ff++, ff, 0, 0);
+            foton->gp = new ccParticleGenerator(g_energyOutGenerator, &ff[0], &ff[1], 0, 0);
         }
 
         foton->gp->SyncPos(foton->pos);
@@ -5627,7 +5603,6 @@ void ccBossEffLaserShot::Draw()
     ccTransPosP2W(m_pos, m_pos);
 }
 
-#pragma auto_inline off
 ccBossEffLightBallShock::ccBossEffLightBallShock(float* pos)
 {
     ccStream* ccsc;
@@ -5647,7 +5622,6 @@ ccBossEffLightBallShock::ccBossEffLightBallShock(float* pos)
     ccBossEffAutoSamonRingCreate(pos, dirc, param, 180);
     m_bEnabled = 1;
 }
-#pragma auto_inline reset
 
 ccBossEffLightBallShock::~ccBossEffLightBallShock()
 {
@@ -8384,7 +8358,7 @@ int ccBossEffThunderCreate(float* pos)
     ccParticleGenerator* gp;
     ccParticleForceFieldParam* ff = g_thunderForceField;
 
-    gp = new ccParticleGenerator(&g_thunderGenerator, ff++, ff, 0, 0);
+    gp = new ccParticleGenerator(&g_thunderGenerator, &ff[0], &ff[1], 0, 0);
 
     sceVu0CopyVector(gp->pos, pos);
 
@@ -8638,7 +8612,7 @@ int ccBossEffPollenCreate(float* pos)
     ccParticleForceFieldParam* ff = g_pollenFF;
     ccParticleGeneratorParam* pp = g_pollenGenerator;
 
-    gp = new ccParticleGenerator(pp, ff++, ff++, 0, 0);
+    gp = new ccParticleGenerator(pp, &ff[0], &ff[1], 0, 0);
     sceVu0CopyVector(gp->pos, pos);
     gp->pTexMod = 110;
     startParticleGenerator(gp);

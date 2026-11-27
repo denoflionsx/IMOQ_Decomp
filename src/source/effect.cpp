@@ -1,10 +1,10 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\effect.cpp"
 #include "source/effect.h"
 #include "cchalt.h"
 #include "libvu0.h"
 #include "source/common.h"
 #include "math.h"
 #include "stdlib.h"
+#include <iterator>
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/particle.h"
@@ -30,6 +30,18 @@
 #include "source/vector.h"
 #include "source/skill.h"
 
+namespace {
+
+struct EffectMainScratch {
+    /* 0x00 */ float tt;
+    /* 0x04 */ float dist;
+    /* 0x08 */ float tRate;
+    /* 0x10 */ sceVu0FVECTOR camPos;
+    /* 0x20 */ sceVu0FVECTOR tPos;
+};
+
+} // namespace
+
 class THUNDER_T;
 
 class ccEffTimeTbl {
@@ -52,7 +64,7 @@ public:
     void InitEffect(int effectID);
     void Main();
 }; /* size 0x14 */
-typedef char check_size_ccEffect2[sizeof(ccEffect2) == 0x14 ? 1 : -1];
+static_assert(sizeof(ccEffect2) == 0x14);
 
 class ccEffectTbl {
 public:
@@ -129,7 +141,7 @@ public:
         return ep;
     }
 }; /* size 0x2C0 */
-typedef char check_size_ccEffectCtrl[sizeof(ccEffectCtrl) == 0x2C0 ? 1 : -1];
+static_assert(sizeof(ccEffectCtrl) == 0x2C0);
 
 int strEffectStopFlag;
 
@@ -410,7 +422,6 @@ ccParticleForceFieldParam hitPhotonDummyF2 = { 1, 0, 6, 0, 0.0f, { 4.0f, 1.0f, 3
 ccParticleGenerator hitPhotonDummyG(0, 0, 0, 0, 0);
 ccParticleGenerator hitPhotonDummyStrG(0, 0, 0, 0, 0);
 
-#pragma auto_inline off
 void ccSetQuaternion(float* q, float* v, float w)
 {
     sceVu0FVECTOR t;
@@ -419,7 +430,6 @@ void ccSetQuaternion(float* q, float* v, float w)
     t[3] = cos(0.5f * w);
     sceVu0CopyVector(q, t);
 }
-#pragma auto_inline reset
 
 // Shortest-arc rotation from b to a
 static inline void ccSetQuaternionInline(float* q, float* v, float w)
@@ -431,7 +441,6 @@ static inline void ccSetQuaternionInline(float* q, float* v, float w)
     sceVu0CopyVector(q, t);
 }
 
-#pragma auto_inline off
 int ccQuaternionArc(float* q, float* a, float* b)
 {
     float axis[4];
@@ -458,16 +467,12 @@ int ccQuaternionArc(float* q, float* a, float* b)
 
     return 0;
 }
-#pragma auto_inline reset
 
-#pragma auto_inline off
 float ccQuaternionAngle(float* q)
 {
     return 2.0f * acosf(q[3]);
 }
-#pragma auto_inline reset
 
-#pragma auto_inline off
 void ccQuaternionAxis(float* v, float* q)
 {
     float t[4];
@@ -476,7 +481,6 @@ void ccQuaternionAxis(float* v, float* q)
     t[3] = 1.0f;
     sceVu0CopyVector(v, t);
 }
-#pragma auto_inline reset
 
 const int QX = 0;
 const int QY = 1;
@@ -484,7 +488,6 @@ const int QZ = 2;
 const int QW = 3;
 
 // Commas keep it within the 14-statement auto-inline limit
-#pragma auto_inline off
 void ccQuaternionToMatrix(sceVu0FVECTOR* m, float* q)
 {
     float norm;
@@ -509,7 +512,6 @@ void ccQuaternionToMatrix(sceVu0FVECTOR* m, float* q)
     m[0][1] = xy - wz, m[1][1] = 1.0f - (xx + zz), m[2][1] = yz + wx;
     m[0][2] = xz + wy, m[1][2] = yz - wx, m[2][2] = 1.0f - (xx + yy);
 }
-#pragma auto_inline reset
 
 static int PawSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out)
 {
@@ -654,7 +656,7 @@ ccEffectCtrl::ccEffectCtrl(int sw)
             eff2[i].effPtr = 0;
         }
 
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < std::size(effAttributeGuardEntry); i++) {
             effAttributeGuardEntry[i] = 0;
         }
 
@@ -818,12 +820,10 @@ ccEffect* ccNewEffect(int e)
     return effc->NewEffect(e, 0);
 }
 
-#pragma auto_inline off
 ccEffect2* ccNewEffect2(int e)
 {
     return effc->NewEffect2(e);
 }
-#pragma auto_inline reset
 
 void ccEffect::InitEffect(int effectID, int sw)
 {
@@ -866,7 +866,7 @@ void ccEffect::InitEffect(int effectID, int sw)
     linkPtr = 0;
     layer = 0;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::size(temp); i++) {
         temp[i].i = 0;
     }
 
@@ -925,15 +925,7 @@ static float panelCamDist = 1000.0f;
 float* ccEffTargetPos(ccChar* t);
 void ccEffect::Main()
 {
-    class S {
-    public:
-        /* 0x00 */ float tt;
-        /* 0x04 */ float dist;
-        /* 0x08 */ float tRate;
-        /* 0x10 */ sceVu0FVECTOR camPos;
-        /* 0x20 */ sceVu0FVECTOR tPos;
-    };
-    S* s;
+    EffectMainScratch* s;
     ccAnm* anm = 0;
     ccEff* tex = 0;
     ccClump* clump = 0;
@@ -976,7 +968,7 @@ void ccEffect::Main()
         return;
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EffectMainScratch*)ccSpadAlloc(sizeof(EffectMainScratch));
     s->tt = 1.0f;
     if (posPtr) {
         sceVu0CopyVector(pos, *posPtr);
@@ -3892,7 +3884,7 @@ ccEffect* effHugeFlareRing(float* pos, int col)
 }
 
 ccEffect* effStackRangeRing(float* pos, int range)
-{ // FAKEMATCH
+{
     ccEffect* eff = 0;
     int life = 9;
 
@@ -7700,18 +7692,9 @@ static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* laye
     return eff;
 }
 
-#pragma auto_inline reset
 void ccEffect::MainStr()
 {
-    class S {
-    public:
-        /* 0x00 */ float tt;
-        /* 0x04 */ float dist;
-        /* 0x08 */ float tRate;
-        /* 0x10 */ sceVu0FVECTOR camPos;
-        /* 0x20 */ sceVu0FVECTOR tPos;
-    };
-    S* s;
+    EffectMainScratch* s;
     ccAnm* anm = 0;
     ccEff* tex = 0;
     ccClump* clump = 0;
@@ -7756,7 +7739,7 @@ void ccEffect::MainStr()
         return;
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EffectMainScratch*)ccSpadAlloc(sizeof(EffectMainScratch));
     s->tt = 1.0f;
     if (posPtr) {
         sceVu0CopyVector(pos, *posPtr);
@@ -7969,7 +7952,7 @@ int effCheckAttributeGuardEntry(ccChar* tp)
 {
     int i;
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::size(effAttributeGuardEntry); i++) {
         if (effAttributeGuardEntry[i] == tp) {
             return i;
         }
@@ -7982,7 +7965,7 @@ int effAddAttributeGuardEntry(ccChar* tp)
 {
     int i;
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::size(effAttributeGuardEntry); i++) {
         if (!effAttributeGuardEntry[i]) {
             effAttributeGuardEntry[i] = tp;
             return i;
@@ -7996,7 +7979,7 @@ int effDelAttributeGuardEntry(ccChar* tp)
 {
     int i;
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::size(effAttributeGuardEntry); i++) {
         if (effAttributeGuardEntry[i] == tp) {
             effAttributeGuardEntry[i] = 0;
             return i;

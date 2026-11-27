@@ -70,6 +70,7 @@ static int _lf_bind(void)
 
             i = 0x100000;
             do {
+                __asm__ volatile("" : "+r"(i));
                 i--;
             } while (i != -1);
         }

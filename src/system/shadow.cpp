@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\shadow.cpp"
 #include "system/ringbuff.h"
 #include "system/shadow.h"
 #include "system/syslayer.h"
@@ -285,7 +284,7 @@ public:
     /* 0x200 */ sceVu0FVECTOR spos;
     /* 0x210 */ unsigned char nchk[494];
 }; /* size 0x400 */
-typedef char check_size_Spad01[sizeof(Spad01) == 0x400 ? 1 : -1];
+static_assert(sizeof(Spad01) == 0x400);
 
 class shdTransUp0 {
 public:
@@ -333,7 +332,7 @@ public:
     /* 0x140 */ shdTransDma1 d1;
     /* 0x150 */ shdTransDma4 d2;
 }; /* size 0x160 */
-typedef char check_size_shdTransPacket[sizeof(shdTransPacket) == 0x160 ? 1 : -1];
+static_assert(sizeof(shdTransPacket) == 0x160);
 
 class BuffTransShdGif00_Sprite {
 public:
@@ -432,7 +431,7 @@ public:
     /* 0x138 */ int nf1;
     /* 0x13C */ int nf2;
 }; /* size 0x140 */
-typedef char check_size_Spad00[sizeof(Spad00) == 0x140 ? 1 : -1];
+static_assert(sizeof(Spad00) == 0x140);
 
 class ccBoneData;
 class ccModelDmaColor;
@@ -442,13 +441,7 @@ class ccModelDmaVertex;
 
 // Shadow-volume VIF blocks: normals, polygon and edge batches (24 max)
 
-// VU1 entry points for the polygon and edge batches
-extern unsigned int mc_DrawShadow2[];
-extern unsigned int mc_DrawShadow3[];
-
-// VU0 bounding-box and VU1 shadow entry points, from ccInitDL.dsm
-extern unsigned int mc0_CheckBoundingBoxShadow[];
-extern unsigned int mc_DrawShadow1[];
+#include "system/vucode.h"
 
 static inline void SetDmaTag(sceDmaTag* t, int id, int qwc)
 {

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\ptcltbl.cpp"
 // Particle parameters, generators, force fields, and effects.
 
 #include "source/particle.h"

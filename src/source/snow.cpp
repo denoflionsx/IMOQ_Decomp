@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\snow.cpp"
 #include "source/snow.h"
 
 #include "source/calc.h"
@@ -14,6 +13,15 @@
 #include "system/system.h"
 
 #include "math.h"
+
+namespace {
+
+struct LeafDrawScratch {
+    sceVu0FMATRIX local_world;
+    ccDrawModelParam param;
+};
+
+} // namespace
 
 static inline void SetTransp(ccEff* e, float t)
 {
@@ -425,9 +433,7 @@ CLOUD::~CLOUD()
 // Quantize to a 16-bit angle
 static inline float CloudRad(float deg)
 {
-    volatile signed short t; // FAKEMATCH: retail stores the angle to the stack
-
-    t = 182.04445f * deg;
+    signed short t = static_cast<signed short>(182.04445f * deg);
     return 9.58738e-05f * t;
 }
 
@@ -706,13 +712,9 @@ static inline void SetStaticDrawParam(ccDrawModelParam* p, float (*lw)[4], int p
 
 void LEAF::Draw()
 {
-    struct S {
-        sceVu0FMATRIX local_world;
-        ccDrawModelParam param;
-    };
     sceVu0FVECTOR p;
-    S* s;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    LeafDrawScratch* s;
+    s = (LeafDrawScratch*)ccSpadAlloc(sizeof(LeafDrawScratch));
 
     sceVu0AddVector(p, base, pos);
 

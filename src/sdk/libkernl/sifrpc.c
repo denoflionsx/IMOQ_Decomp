@@ -771,6 +771,7 @@ void sceSifExecRequest(sceSifServeData* sd)
         }
 
         for (j = 0x100000; j != -1; j--) {
+            __asm__ volatile("" : "+r"(j));
         }
     } while (r == 0);
 }

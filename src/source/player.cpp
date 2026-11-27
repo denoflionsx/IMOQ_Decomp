@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\player.cpp"
 #include "source/player.h"
 
 #include "source/calc.h"

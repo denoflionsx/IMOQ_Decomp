@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\NameEntry.h"
 #ifndef SOURCE_NAMEENTRY_H
 #define SOURCE_NAMEENTRY_H
 
@@ -11,6 +10,7 @@ class ExtCutInData;
 class ccMenuWindow;
 class ccFacePanel;
 
+// The typedef name is ours
 typedef char NameBuf[20];
 
 class NameEntry_Control {
@@ -159,7 +159,7 @@ public:
     void PlayKigou();
     void SetReserveACT();
 }; /* size 0x268 */
-typedef char check_size_NameEntry_Control[sizeof(NameEntry_Control) == 0x268 ? 1 : -1];
+static_assert(sizeof(NameEntry_Control) == 0x268);
 
 class ExtCutInData {
 public:

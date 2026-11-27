@@ -1,25 +1,16 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\NameEntry.cpp"
 #include "source/NameEntry.h"
 #include "source/NameCodeTbl.h"
 #include "string.h"
 #include "stdio.h"
 #include "source/ccSaveData.h"
 #include "source/sndlib.h"
+#include "source/sndSYS.h"
 #include "system/system.h"
 #include "system/font.h"
 #include "system/syslayer.h"
 #include "source/menuwin.h"
 
-// sndlib's unsigned short[4], read as one word here
-extern unsigned int hdSynPortVol[];
-
 #include "source/namemsg.h"
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 int NameEntry_Control::Main()
 {

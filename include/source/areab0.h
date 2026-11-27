@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\areab0.h"
 #ifndef AREAB0_H
 #define AREAB0_H
 
@@ -28,6 +27,6 @@ public:
     void SetFloorSw(int sw);
     void NextStage();
 }; /* size 0x2c0 */
-typedef char check_size_EVENTAREAB0[sizeof(EVENTAREAB0) == 0x2c0 ? 1 : -1];
+static_assert(sizeof(EVENTAREAB0) == 0x2c0);
 
 #endif

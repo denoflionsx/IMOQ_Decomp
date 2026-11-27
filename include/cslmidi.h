@@ -1,4 +1,3 @@
-#line 2 "include/cslmidi.h"
 /* SCEI CONFIDENTIAL
  "PlayStation 2" Programmer Tool Runtime Library Release 2.4
  * Copyright (C) 1998-1999 Sony Computer Entertainment Inc.

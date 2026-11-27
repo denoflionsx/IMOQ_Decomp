@@ -1,4 +1,3 @@
-#line 2 "include/ccinterrupt.h"
 #ifndef CCINTERRUPT_H
 #define CCINTERRUPT_H
 

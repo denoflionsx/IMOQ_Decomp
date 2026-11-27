@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\lattice.h"
 #ifndef LATTICE_H
 #define LATTICE_H
 
@@ -12,7 +11,7 @@ union ccQW {
     /* 0x00 */ int i32[4];
     /* 0x00 */ sceVu0FVECTOR fv;
 }; /* size 0x10 */
-typedef char check_size_ccQW[sizeof(ccQW) == 0x10 ? 1 : -1];
+static_assert(sizeof(ccQW) == 0x10);
 
 class ccLatticeVertex {
 public:
@@ -21,7 +20,7 @@ public:
     /* 0x60 */ signed short calcFlag[3];
     /* 0x66 */ signed short cnt;
 }; /* size 0x70 */
-typedef char check_size_ccLatticeVertex[sizeof(ccLatticeVertex) == 0x70 ? 1 : -1];
+static_assert(sizeof(ccLatticeVertex) == 0x70);
 
 class ccLattice {
 public:
@@ -56,6 +55,6 @@ public:
     void Disp();
     void ClearCalcFlag();
 } __attribute__((aligned(16))); /* size 0x740 */
-typedef char check_size_ccLattice[sizeof(ccLattice) == 0x740 ? 1 : -1];
+static_assert(sizeof(ccLattice) == 0x740);
 
 #endif

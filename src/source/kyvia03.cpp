@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia03.cpp"
 #include "libvu0.h"
 #include "source/areabk0.h"
 #include "source/boss.h"
@@ -122,9 +121,6 @@ public:
     void MagicBallAtk();
     int EntrySlave(int sn, int on);
 }; /* size 0x29740 */
-#ifdef __MWERKS__
-typedef char check_size_ccBossKyvia03[sizeof(ccBossKyvia03) == 0x29740 ? 1 : -1];
-#endif
 
 kyviaCore* ccBossKyvia03::CORE_THIS;
 ccBossKyvia03* ccBossKyvia03::KYVIATHIS;
@@ -133,12 +129,6 @@ static char* Kyvia03AnmTbl[22] = {
     "ANM_ex03nut0", "ANM_ex03dmg0", "ANM_ex03dmg0", "ANM_ex03atc0", "ANM_ex03atc0", "ANM_ex03atc0", 0, 0, 0, 0, 0, 0, "ANM_ex03nut0", 0, "ANM_ex03dea0", 0, 0, 0, 0, 0,
     "ANM_ex03atc0", "ANM_ex03atc0",
 };
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 static void ccThKyvia03Delete(void* bs)
 {

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\useitem.cpp"
 #include "string.h"
 #include "source/personal.h"
 #include "source/boss.h"

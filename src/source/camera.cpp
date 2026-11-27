@@ -1,5 +1,5 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\camera.cpp"
 #include "source/camera.h"
+#include <iterator>
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -20,9 +20,6 @@
 #include "system/thread_cleanup.h"
 #include "source/spc.h"
 
-// The PG-riding state from player.cpp.
-extern int pgRideFlag;
-
 class camShockForce {
 public:
     /* 0x00 */ int power : 4;
@@ -31,7 +28,7 @@ public:
     /* 0x02 */ signed short time;
     /* 0x04 */ signed short dirc;
 }; /* size 0x8 */
-typedef char check_size_camShockForce[sizeof(camShockForce) == 0x8 ? 1 : -1];
+static_assert(sizeof(camShockForce) == 0x8);
 
 static const float camResetDist = 970.0f;
 
@@ -84,11 +81,11 @@ void ccThCamera(void* data)
     camResetFlag = 0;
     camTypeLock = 0;
 
-    for (i = 0; i < 8; i++) {
-        sfList[(int)i].power = -1; // FAKEMATCH
-        sfList[i].cycle = 0;
-        sfList[i].time = 0;
-        sfList[i].dirc = 0;
+    for (camShockForce& sf : sfList) {
+        sf.power = -1;
+        sf.cycle = 0;
+        sf.time = 0;
+        sf.dirc = 0;
     }
 
     vibrateForce = 0.0f;
@@ -821,7 +818,7 @@ void cameraShockAbsorber()
     p = -1;
     t = -1;
     r = -1;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < (int)std::size(sfList); i++) {
         if (sfList[i].power != -1 && sfList[i].power > p && sfList[i].time > t) {
             p = sfList[i].power;
             c = sfList[i].cycle;
@@ -846,7 +843,9 @@ void cameraShockAbsorber()
     }
 
     os = oscillator;
-    oscillator = os + (short)(0x10000 / vibrateCycle);
+    if (vibrateCycle != 0) {
+        oscillator = os + (short)(0x10000 / vibrateCycle);
+    }
     ZeroVector(vibrateOffset);
     vibrateOffset[2] = vibrateForce * sinf(DEG2RAD(oscillator));
     if ((os >= 0 && oscillator < 0) || (os < 0 && oscillator >= 0)) {
@@ -858,11 +857,11 @@ void cameraShockAbsorber()
         oscillator = 0;
     }
 
-    for (i = 0; i < 8; i++) {
-        if (sfList[i].time > 0) {
-            if (--sfList[i].time <= 0) {
-                sfList[i].time = 0;
-                sfList[i].power = -1;
+    for (camShockForce& sf : sfList) {
+        if (sf.time > 0) {
+            if (--sf.time <= 0) {
+                sf.time = 0;
+                sf.power = -1;
             }
         }
     }
@@ -872,7 +871,7 @@ void cameraShake(int power, int cycle, int time, int dirc)
 {
     int i;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < (int)std::size(sfList); i++) {
         if (sfList[i].power != -1) {
             if (power < sfList[i].power && sfList[i].time > time) {
                 return;
@@ -883,7 +882,7 @@ void cameraShake(int power, int cycle, int time, int dirc)
         }
     }
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < (int)std::size(sfList); i++) {
         if (sfList[i].power == -1) {
             goto set;
         }

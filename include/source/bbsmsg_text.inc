@@ -1,4 +1,3 @@
-#line 2 "include/source/bbsmsg_text.inc"
 // Board posts (line count, lines) and threads (first post, count)
 
 ccBBSMsgList bbsMsgTbl[] = {

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\anmctrl.h"
 #ifndef ANMCTRL_H
 #define ANMCTRL_H
 

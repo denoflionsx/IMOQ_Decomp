@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\opening.h"
 #ifndef OPENING_H
 #define OPENING_H
 
@@ -118,6 +117,6 @@ public:
     void SetNextData(int mode);
     void SetParodyGame();
 }; /* size 0x250 */
-typedef char check_size_ccOpening_Control[sizeof(ccOpening_Control) == 0x250 ? 1 : -1];
+static_assert(sizeof(ccOpening_Control) == 0x250);
 
 #endif

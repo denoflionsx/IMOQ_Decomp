@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\dfcomplete.h"
 #ifndef DFCOMPLETE_H
 #define DFCOMPLETE_H
 
@@ -30,7 +29,7 @@ public:
     void Init();
     void Delete();
 }; /* size 0x2c */
-typedef char check_size_ccDfComp[sizeof(ccDfComp) == 0x2c ? 1 : -1];
+static_assert(sizeof(ccDfComp) == 0x2c);
 
 void ccThDfComp(ccTscb* tscb);
 

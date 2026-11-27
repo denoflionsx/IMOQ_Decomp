@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\skill.cpp"
 #include "source/skill.h"
 
 #include "source/skillparam.h"
@@ -34,6 +33,17 @@
 #include "math.h"
 #include "string.h"
 #include "stdlib.h"
+#include <iterator>
+
+namespace {
+
+struct SkillAreaScratch {
+    float dist;
+    sceVu0FVECTOR pos0;
+    sceVu0FVECTOR pos1;
+};
+
+} // namespace
 
 int SkillEntryNum;
 ccSkill* nowSkillPtr;
@@ -504,7 +514,7 @@ ccSkill::ccSkill(int snum)
 
     creator = 0;
     target = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < std::size(effPtr); i++) {
         effPtr[i] = 0;
     }
 
@@ -796,15 +806,8 @@ int ccSkill::Main()
         }
     }
 
-    else {
-        // FAKEMATCH: a switch gives this body the aligned label retail has
-        switch (ID) {
-        case 0:
-            break;
-        default:
-            endFlag = 1;
-            break;
-        }
+    else if (ID != 0) {
+        endFlag = 1;
     }
 
     if (holdFlag) {
@@ -1024,21 +1027,9 @@ inline float DistXY(float* v, ccCharBaseParam* b)
     return sqrtf(sceVu0InnerProduct(v, v)) - b->width;
 }
 
-// FAKEMATCH: the single-target result is written through a reference
-static inline void SetSingleSkillHit(int& count)
-{
-    count = 1;
-}
-
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, short& acFlag, int sid)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-
-    S* s = static_cast<S*>(ccSpadAlloc(sizeof(S)));
+    SkillAreaScratch* s = static_cast<SkillAreaScratch*>(ccSpadAlloc(sizeof(SkillAreaScratch)));
     ccChar* cmnd;
     int tType;
     int rType;
@@ -1153,7 +1144,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
             }
         }
 
-        SetSingleSkillHit(result);
+        result = 1;
     }
 
     ccSys->spadAdrs = (upointer)s;
@@ -1168,19 +1159,14 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, int skillID)
 
 int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillParam, int sid)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    SkillAreaScratch* s;
     ccChar* cmnd;
     int rType;
     int result;
     int halfDmgFlag;
     float range;
     short damage;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (SkillAreaScratch*)ccSpadAlloc(sizeof(SkillAreaScratch));
 
     result = 0;
 
@@ -1252,13 +1238,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, sho
 
 int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccSkillParam* skillParam, short& acFlag, int sid)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-
-    S* s = static_cast<S*>(ccSpadAlloc(sizeof(S)));
+    SkillAreaScratch* s = static_cast<SkillAreaScratch*>(ccSpadAlloc(sizeof(SkillAreaScratch)));
     ccChar* cmnd;
     int rType;
     int result = 0, halfDmgFlag, hitRate = -1;
@@ -1371,7 +1351,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
             }
         }
 
-        SetSingleSkillHit(result);
+        result = 1;
     }
 
     ccSys->spadAdrs = (upointer)s;
@@ -1381,12 +1361,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
 
 int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    SkillAreaScratch* s;
     ccChar* cmnd;
     ccSkillParam* skillParam;
     int recovery;
@@ -1394,7 +1369,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
     int tType;
     int result;
     float range;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (SkillAreaScratch*)ccSpadAlloc(sizeof(SkillAreaScratch));
 
     result = 0;
 
@@ -1508,12 +1483,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
 
 int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    SkillAreaScratch* s;
     ccChar* cmnd;
     ccSkillParam* skillParam;
     int recovery;
@@ -1521,7 +1491,7 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
     int tType;
     int result;
     float range;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (SkillAreaScratch*)ccSpadAlloc(sizeof(SkillAreaScratch));
 
     result = 0;
 
@@ -1614,18 +1584,13 @@ int ccSkillHold(ccChar* attacker, ccChar* target, int skillID)
 
 int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    SkillAreaScratch* s;
     ccChar* cmnd;
     int tType;
     int rType;
     int result;
     float range;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (SkillAreaScratch*)ccSpadAlloc(sizeof(SkillAreaScratch));
 
     result = 0;
 
@@ -1692,17 +1657,12 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, int skillID)
 
 int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    SkillAreaScratch* s;
     ccChar* cmnd;
     int rType;
     int result;
     float range;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (SkillAreaScratch*)ccSpadAlloc(sizeof(SkillAreaScratch));
 
     result = 0;
 
@@ -1761,18 +1721,13 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
 
 int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item, int successFlag)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    SkillAreaScratch* s;
     ccChar* cmnd;
     int tType;
     int result;
     int eType;
     float range;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (SkillAreaScratch*)ccSpadAlloc(sizeof(SkillAreaScratch));
 
     result = 0;
 
@@ -1865,17 +1820,12 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
 
 int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, int item, int successFlag)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    SkillAreaScratch* s;
     ccChar* cmnd;
     int result;
     int eType;
     float range;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (SkillAreaScratch*)ccSpadAlloc(sizeof(SkillAreaScratch));
 
     result = 0;
 
@@ -2881,7 +2831,7 @@ void ccSkill::FallSystem()
         }
     }
     else if (count > TC1) {
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < std::size(effPtr); i++) {
             if (effPtr[i] && effPtr[i]->endFlag) {
                 effPtr[i] = 0;
                 tempCnt--;
@@ -3082,18 +3032,11 @@ inline void UpheavalGeneratorIndex(int type, int& n)
     }
 }
 
-// FAKEMATCH: the caller retains the damage result through an output parameter
-static inline void ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, short& acFlag, int skillID, int& damage)
-{
-    damage = ccSkillDamage2(attacker, target, tPos, tType, acFlag, skillID);
-}
-
 void ccSkill::UpheavalSystem()
 {
     int START = 20, TC1 = START + 15, TC2 = TC1 + 20, TC3 = TC2 + 20, TC4 = TC3 + 20, TS = 2, TE = TS * 3 + 30, RELEASE = 93;
     int DAMAGE_DELAY = 14;
     int s = 0;
-    int dmg;
     int s1;
     int sc;
 
@@ -3210,7 +3153,7 @@ void ccSkill::UpheavalSystem()
     }
 
     if ((level < 3 && count == TC1 + DAMAGE_DELAY) || (level == 2 && count == TC2 + DAMAGE_DELAY)) {
-        ccSkillDamage2(creator, target, tStartPos, tType, acFlag, ID, dmg);
+        ccSkillDamage2(creator, target, tStartPos, tType, acFlag, ID);
         ccSeOn3DNote(56, tStartPos, 67);
         if (checkCameraShakeRange(tStartPos)) {
             cameraShake(0, 2, 10, 0);

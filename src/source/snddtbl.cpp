@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\snddtbl.cpp"
 // The common sound-effect bank stores its file offset, header size and sample size in bytes.
 unsigned int commseTbl[] = { 0, 25328, 1255712 };
 

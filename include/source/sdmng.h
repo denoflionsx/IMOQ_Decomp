@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sdmng.h"
 #ifndef SDMNG_H
 #define SDMNG_H
 
@@ -19,7 +18,7 @@ public:
     /* 0x16 */ unsigned short sum;
     /* 0x18 */ int playtime;
 }; /* size 0x1c */
-typedef char check_size_ccSaveDataInfo[sizeof(ccSaveDataInfo) == 0x1c ? 1 : -1];
+static_assert(sizeof(ccSaveDataInfo) == 0x1c);
 
 class ccSaveSys {
 public:
@@ -82,7 +81,7 @@ public:
     void NextProccess(int sel);
     char* GetMessage(int pn);
 }; /* size 0x2b8 */
-typedef char check_size_ccSaveSys[sizeof(ccSaveSys) == 0x2b8 ? 1 : -1];
+static_assert(sizeof(ccSaveSys) == 0x2b8);
 
 extern ccSaveSys* saveSys;
 

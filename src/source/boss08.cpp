@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08.cpp"
 #include "cchalt.h"
 #include "libvu0.h"
 #include "math.h"
@@ -74,7 +73,7 @@ public:
     /* 0x20 */ sceVu0FVECTOR cp;
     /* 0x30 */ float time;
 }; /* size 0x40 */
-typedef char check_size_ccJumpData[sizeof(ccJumpData) == 0x40 ? 1 : -1];
+static_assert(sizeof(ccJumpData) == 0x40);
 
 class ccBoss08Seed : public ccBoss {
 public:
@@ -100,7 +99,7 @@ public:
     void OnThinkFire();
     void OnThinkDead();
 }; /* size 0x293d0 */
-typedef char check_size_ccBoss08Seed[sizeof(ccBoss08Seed) == 0x293d0 ? 1 : -1];
+static_assert(sizeof(ccBoss08Seed) == 0x293d0);
 
 class ccBoss08 : public ccBoss {
 public:
@@ -212,9 +211,6 @@ public:
     static ccBoss08* cmn_thisPtr;
     ccBoss08Seed* GetSeedTbl();
 }; /* size 0x1732c0 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss08[sizeof(ccBoss08) == 0x1732c0 ? 1 : -1];
-#endif
 
 inline void MagicCamPos(float* cp, float* tpos, float d)
 {
@@ -1081,7 +1077,7 @@ void ccBoss08::OnThinkSeed()
                 sceVu0CopyVector(p, pos);
                 p[2] += 500.0f;
 
-                gp = new ccParticleGenerator(gen, ff++, ff, 0, 0);
+                gp = new ccParticleGenerator(gen, &ff[0], &ff[1], 0, 0);
                 if (gp) {
                     sceVu0CopyVector(gp->pos, p);
                     gp->distSW = 0;

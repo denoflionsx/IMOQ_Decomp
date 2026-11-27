@@ -1,4 +1,5 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mcard.cpp"
+#include <iterator>
+#include "source/constants.h"
 #include "source/mcard.h"
 
 #include "source/mother.h"
@@ -13,12 +14,17 @@
 #include "libmc.h"
 #include "string.h"
 
+static constexpr int kUnifiedSaveDirIndex = imoq::kUnifiedSaveDirIndex; // Unified Super-ROM save directory (/BASLUS-20564DOTHACK)
+
 static const char* mcDirName[4] = {
     "/BASLUS-20267DOTHACK",
     "/BASLUS-20562DOTHACK",
     "/BASLUS-20563DOTHACK",
     "/BASLUS-20564DOTHACK",
 };
+
+// ".hack IMOQ" in full-width Shift-JIS for the unified save directory
+static const char* const kUnifiedTitleName = "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x68\x82\x6C\x82\x6E\x82\x70";
 
 // ".hack INFECTION" etc. in full-width Shift-JIS
 static char* mcTitleName[4] = {
@@ -93,7 +99,7 @@ ccMcard::ccMcard()
     port[0].type = port[0].free = port[0].format = port[0].result = 0;
     port[1].type = port[1].free = port[1].format = port[1].result = 0;
 
-    strcpy(dirName, mcDirName[volumeNum - 1]);
+    strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
 }
 
 int ccMcard::getInfo(int portNum, int slot)
@@ -179,7 +185,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     dummyBuf = 0;
     errCode = 0;
     info = 0;
-    strcpy(dirName, mcDirName[volumeNum - 1]);
+    strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
     strcpy(fname, dirName);
     ret = sceMcMkdir(portNum, 0, fname);
     while (sceMcSync(1, 0, &result) == 0) {
@@ -203,16 +209,16 @@ int ccMcard::MakeDir(int portNum, int slot)
 
     memset(&ccMc->icon, 0, sizeof(sceMcIconSys));
     strcpy((char*)ccMc->icon.Head, "PS2D");
-    strcpy((char*)ccMc->icon.TitleName, mcTitleName[volumeNum - 1]);
+    strcpy((char*)ccMc->icon.TitleName, kUnifiedTitleName);
     ccMc->icon.OffsLF = 10;
     ccMc->icon.TransRate = 0x60;
     memcpy(ccMc->icon.BgColor, bgcolor, sizeof(bgcolor));
     memcpy(ccMc->icon.LightDir, lightdir, sizeof(lightdir));
     memcpy(ccMc->icon.LightColor, lightcol, sizeof(lightcol));
     memcpy(ccMc->icon.Ambient, ambient, sizeof(ambient));
-    strcpy((char*)ccMc->icon.FnameView, iconName[(volumeNum - 1) * 3]);
-    strcpy((char*)ccMc->icon.FnameCopy, iconName[(volumeNum - 1) * 3 + 1]);
-    strcpy((char*)ccMc->icon.FnameDel, iconName[(volumeNum - 1) * 3 + 2]);
+    strcpy((char*)ccMc->icon.FnameView, iconName[kUnifiedSaveDirIndex * 3]);
+    strcpy((char*)ccMc->icon.FnameCopy, iconName[kUnifiedSaveDirIndex * 3 + 1]);
+    strcpy((char*)ccMc->icon.FnameDel, iconName[kUnifiedSaveDirIndex * 3 + 2]);
     ret = sceMcWrite(fd, &ccMc->icon, sizeof(sceMcIconSys));
     while (sceMcSync(1, 0, &ret) == 0) {
         ccBreathThread(1);
@@ -236,16 +242,16 @@ int ccMcard::MakeDir(int portNum, int slot)
     }
 
     for (i = 0; i < 3; i++) {
-        dataOfs = iconBinTbl[i + (volumeNum - 1) * 3][0];
-        dataSiz = iconBinTbl[i + (volumeNum - 1) * 3][1];
+        dataOfs = iconBinTbl[i + kUnifiedSaveDirIndex * 3][0];
+        dataSiz = iconBinTbl[i + kUnifiedSaveDirIndex * 3][1];
         lsn = fp[0].lsn + (dataOfs + 0x7FF) / 0x800;
         size = (dataSiz + 0x7FF) / 0x800;
         buf = (int*)ccMallocB((dataSiz + 0x7FF) & ~0x7FF);
         ccCd->Read2(lsn, size, buf);
-        strcpy(dirName, mcDirName[volumeNum - 1]);
+        strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
         strcpy(writeFile, dirName);
         strcat(writeFile, "/");
-        strcat(writeFile, iconName[i + (volumeNum - 1) * 3]);
+        strcat(writeFile, iconName[i + kUnifiedSaveDirIndex * 3]);
         ret = sceMcOpen(portNum, 0, writeFile, 0x203);
         if (ret == 0) {
             while (sceMcSync(1, 0, &fd) == 0) {
@@ -299,7 +305,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     }
 
     dummyData = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < imoq::kSaveSlotCount; i++) {
         ret = DataWrite(portNum, slot, i, dummyData, SAVE_SLOT_BYTES);
         if (ret == 6) {
             ccFree(dummyData);
@@ -330,7 +336,7 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
         return -1;
     }
 
-    strcpy(dirName, mcDirName[volumeNum - 1]);
+    strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
     strcpy(openFile, dirName);
     strcat(openFile, "/");
 
@@ -397,8 +403,8 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
     char openFile[64];
     errCode = 0;
 
-    strcpy(openFile, mcDirName[volumeNum - 1]);
-    strcat(openFile, mcDirName[volumeNum - 1]);
+    strcpy(openFile, mcDirName[kUnifiedSaveDirIndex]);
+    strcat(openFile, mcDirName[kUnifiedSaveDirIndex]);
 
     ret = sceMcOpen(portNum, slot, openFile, 0x203);
     if (ret == 0) {
@@ -641,16 +647,14 @@ int ccMcard::CheckPort(int portNum, int slot)
     dirNum = McGetDirSync(portNum, slot, "/BASLUS-?????DOTHACK", 0, 8, dirTbl);
 
     if (dirNum > 0) {
-        entryName = (char*)mcDirName[volumeNum - 1];
+        entryName = (char*)mcDirName[kUnifiedSaveDirIndex];
 
         for (i = 0; i < dirNum; i++) {
             sceMcTblGetDir* d = &dirTbl[i];
-            char* p = entryName + 1;
-            // FAKEMATCH: keeps MWCC from scheduling a0 (d->EntryName) ahead of a1 (entryName + 1)
-            if (strcmp((char*)d->EntryName, p ? p : p) == 0) {
+            if (strcmp((char*)d->EntryName, entryName + 1) == 0) {
                 totalA = 0;
 
-                strcpy(openname, mcDirName[volumeNum - 1]);
+                strcpy(openname, mcDirName[kUnifiedSaveDirIndex]);
             chdir:
                 ret = sceMcChdir(portNum, slot, openname, 0);
                 if (ret == 0) {
@@ -689,11 +693,11 @@ int ccMcard::CheckPort(int portNum, int slot)
                         totalB = (totalC - 1) / 2;
 
                         total = totalA + totalB + 2;
-                        if (total == 0x2AB) {
+                        if (total == imoq::kSaveRequiredKb) {
                             return -1;
                         }
 
-                        if (info->free < 0x2AB - total) {
+                        if (info->free < imoq::kSaveRequiredKb - total) {
                             return 3;
                         }
                         return -1;
@@ -716,7 +720,7 @@ int ccMcard::CheckPort(int portNum, int slot)
             }
         }
 
-        if (info->free < 0x2AB) {
+        if (info->free < imoq::kSaveRequiredKb) {
             return 3;
         }
 
@@ -729,7 +733,7 @@ int ccMcard::CheckPort(int portNum, int slot)
     if (dirNum == -2) {
         return 2;
     }
-    if (info->free < 0x2AB) {
+    if (info->free < imoq::kSaveRequiredKb) {
         return 3;
     }
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\particle.cpp"
 #include "source/particle.h"
 
 #include "source/common.h"
@@ -23,6 +22,19 @@
 
 #include "math.h"
 #include "stdlib.h"
+
+#include <iterator>
+
+namespace {
+
+struct ParticleUpdateScratch {
+    /* 0x00 */ sceVu0FVECTOR tt;
+    /* 0x10 */ float dist;
+    /* 0x14 */ float tRate;
+    /* 0x20 */ sceVu0FVECTOR camPos;
+};
+
+} // namespace
 
 class P_CCS {
 public:
@@ -497,12 +509,6 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
         pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
         pp->scale[0] = pp->scale[1] = scale;
     }
-}
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
 }
 
 // Returns 1 when a decelerating particle stops
@@ -1692,14 +1698,7 @@ retry:
 
 void ccParticle::Main()
 {
-    class S {
-    public:
-        /* 0x00 */ sceVu0FVECTOR tt;
-        /* 0x10 */ float dist;
-        /* 0x14 */ float tRate;
-        /* 0x20 */ sceVu0FVECTOR camPos;
-    };
-    S* s;
+    ParticleUpdateScratch* s;
     ccEff* tex = 0;
     ccClump* clump = 0;
     ccAnm* anm = 0;
@@ -1750,7 +1749,7 @@ void ccParticle::Main()
         return;
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (ParticleUpdateScratch*)ccSpadAlloc(sizeof(ParticleUpdateScratch));
 
     switch (style) {
     case 0:
@@ -1767,7 +1766,7 @@ void ccParticle::Main()
     }
 
     if (gene) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::size(gene->ff); i++) {
             if (gene->ff[i]) {
                 if (gene->ff[i]->Calc(this)) {
                     lifeTime = -1;
@@ -1978,14 +1977,7 @@ void ccParticle::Main()
 // Main for streamed-demo particles
 void ccParticle::MainStr()
 {
-    class S {
-    public:
-        /* 0x00 */ sceVu0FVECTOR tt;
-        /* 0x10 */ float dist;
-        /* 0x14 */ float tRate;
-        /* 0x20 */ sceVu0FVECTOR camPos;
-    };
-    S* s;
+    ParticleUpdateScratch* s;
     ccEff* tex = 0;
     ccClump* clump = 0;
     ccAnm* anm = 0;
@@ -2040,7 +2032,7 @@ void ccParticle::MainStr()
         return;
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (ParticleUpdateScratch*)ccSpadAlloc(sizeof(ParticleUpdateScratch));
 
     switch (style) {
     case 0:
@@ -2057,7 +2049,7 @@ void ccParticle::MainStr()
     }
 
     if (gene) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::size(gene->ff); i++) {
             if (gene->ff[i]) {
                 if (gene->ff[i]->Calc(this)) {
                     lifeTime = -1;
@@ -2235,7 +2227,7 @@ void ccParticleCtrl::FreeParticleCtrl()
             if (p2->pChar) {
                 switch (p2->style) {
                 case 0:
-                    delete p2->pChar;
+                    delete static_cast<ccEff*>(p2->pChar);
                     break;
 
                 case 1:
@@ -2280,7 +2272,6 @@ ccParticle* ccParticleCtrl::GenerateParticle()
 
     return 0;
 }
-#pragma dont_inline on
 
 void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
 {
@@ -2311,7 +2302,6 @@ void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
     gNum--;
 }
 
-#pragma dont_inline off
 
 void ccParticleCtrl::Main()
 {

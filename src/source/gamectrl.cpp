@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gamectrl.cpp"
 #include "source/gamectrl.h"
 #include "math.h"
 #include "string.h"
@@ -26,6 +25,41 @@
 #include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/thread.h"
+
+#include <iterator>
+
+namespace {
+
+struct CmndSortScratch {
+    float dist;
+    float dirc;
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR posPl;
+};
+
+struct NearPersonSearchScratch {
+    float dist;
+    float distm;
+    sceVu0FVECTOR pos0;
+    sceVu0FVECTOR pos1;
+};
+
+struct AreaCmndCheckScratch {
+    float dist;
+    sceVu0FVECTOR pos0;
+    sceVu0FVECTOR pos1;
+};
+
+struct TagPosCharScratch {
+    sceVu0FVECTOR pos;
+    sceVu0IVECTOR hv;
+};
+
+struct FlyFontScratch {
+    sceVu0IVECTOR hv;
+};
+
+} // namespace
 
 class ccRecoveryReq {
 public:
@@ -66,12 +100,6 @@ static int Int2StrFF(char* str, int r, int k);
 static void ccSortCmnd(ccChar* cmnd);
 ccChar* ccSelectTarget(int f);
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim);
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 inline void ResetInBattle(ccGame* g)
 {
@@ -627,19 +655,12 @@ inline void SetCmndDist(ccChar* c, float dist, float dirc)
 // Sorted by distance from the leader; in range only
 static void ccSortCmnd(ccChar* cmnd)
 {
-    class S {
-    public:
-        float dist;
-        float dirc;
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR posPl;
-    };
     ccPlayer* pl;
-    S* s;
+    CmndSortScratch* s;
     ccChar* cmnds;
     ccChar* cmndn;
     if ((pl = (ccPlayer*)ccPartyManager.GetMemberChar(0)) != 0) {
-        s = (S*)ccSpadAlloc(sizeof(S));
+        s = (CmndSortScratch*)ccSpadAlloc(sizeof(CmndSortScratch));
 
         sceVu0CopyVector(s->posPl, pl->posP);
         while (cmnd) {
@@ -1170,20 +1191,13 @@ ccChar* ccCheckTargetTypeId(int type, int id)
 // Nearest of type within lim; dcon is the required death state
 ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
 {
-    class S {
-    public:
-        float dist;
-        float distm;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    NearPersonSearchScratch* s;
     ccChar* cmnd;
     ccChar* ret;
     ccPlayer* pl;
     ccCharBaseParam* b;
     ccCondition* con;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (NearPersonSearchScratch*)ccSpadAlloc(sizeof(NearPersonSearchScratch));
 
     ret = 0;
 
@@ -1288,16 +1302,10 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
 // lim < 0 accepts any distance
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
 {
-    class S {
-    public:
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    AreaCmndCheckScratch* s;
     ccChar* cmnd;
     ccCharBaseParam* b;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (AreaCmndCheckScratch*)ccSpadAlloc(sizeof(AreaCmndCheckScratch));
 
     sceVu0CopyVector(s->pos0, ch->posP);
 
@@ -1393,15 +1401,10 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
 // Returns 1 on screen; with fl, 2 outside the inner margin
 int ccCalcTagPosChar(ccChar* cmnd, sceVu0IVECTOR& hv, float* ofs, int fl)
 {
-    class S {
-    public:
-        sceVu0FVECTOR pos;
-        sceVu0IVECTOR hv;
-    };
-    S* s;
+    TagPosCharScratch* s;
     int ret;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (TagPosCharScratch*)ccSpadAlloc(sizeof(TagPosCharScratch));
     ret = 0;
 
     sceVu0CopyVector(s->pos, cmnd->pos);
@@ -1549,17 +1552,13 @@ inline void ScaleOf(ccSprite* sp, float x, float y)
 // Floating damage numbers; t pauses their countdown
 void ccCtrlFlyFont(int t)
 {
-    class S {
-    public:
-        sceVu0IVECTOR hv;
-    };
-    S* s;
+    FlyFontScratch* s;
     ccFlyFont* ff;
     int i;
     int sn;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (FlyFontScratch*)ccSpadAlloc(sizeof(FlyFontScratch));
     ff = flyFontCtrl;
-    for (i = 0; i < 16; i++, ff++) {
+    for (i = 0; i < std::size(flyFontCtrl); i++, ff++) {
         if (!ff->cnt) {
             continue;
         }
@@ -1632,11 +1631,9 @@ static int Int2StrFF(char* str, int r, int k)
 }
 
 // Fly-font glyph indices; no terminator
-#pragma align(8)
 static const char ffstrLEVELDOWN[10] = { '1', '.', '2', '.', '1', ' ', '3', '4', '5', '6' };
 static const char ffstrMISS[4] = { '+', ',', '-', '-' };
 static const char ffstrEXP[3] = { '.', '/', '0' };
-#pragma align
 
 ccDamUprStr* ccEntryFlyFontNewExp(int col, int exp, float*, ccChar* ch)
 {

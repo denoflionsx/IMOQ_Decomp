@@ -1,4 +1,3 @@
-#line 2 "include/mpeg_sysbit.h"
 #ifndef MPEG_SYSBIT_H
 #define MPEG_SYSBIT_H
 

@@ -1,9 +1,9 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss.cpp"
 #include "source/boss.h"
 
 #include "libvu0.h"
 #include "math.h"
 #include "string.h"
+#include <iterator>
 #include "source/eventarea.h"
 #include "source/bosscam.h"
 #include "source/calc.h"
@@ -36,6 +36,16 @@
 #include "source/bosseff.h"
 
 #include "source/skillparam.h"
+
+namespace {
+
+struct BossSkillDamageScratch {
+    float dist;
+    sceVu0FVECTOR pos0;
+    sceVu0FVECTOR pos1;
+};
+
+} // namespace
 
 static void bossAffectFunc(ccChar* ch);
 
@@ -74,7 +84,7 @@ ccBossAfterImageManager::ccBossAfterImageManager()
     bInitialized = 0;
     blendType = 0;
     m_setPreDrawCB = 0;
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < std::size(afterImgs); i++) {
         afterImgs[i].SetManager(this);
     }
 }
@@ -335,7 +345,7 @@ ccBoss::ccBoss()
     bossCamSW = 0;
 
     master = 0;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < std::size(slaveNum); i++) {
         slaveNum[i] = 0;
         slaveCtrl[i] = 0;
     }
@@ -1589,19 +1599,14 @@ inline float DistXY(float* v, ccCharBaseParam* b)
 
 static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* skillParam)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    BossSkillDamageScratch* s;
     ccChar* cmnd;
     int rType;
     int result;
     int halfDmgFlag;
     float range;
     signed short damage;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (BossSkillDamageScratch*)ccSpadAlloc(sizeof(BossSkillDamageScratch));
 
     result = 0;
 
@@ -1683,19 +1688,14 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
 
 static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam)
 {
-    struct S {
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S* s;
+    BossSkillDamageScratch* s;
     ccChar* cmnd;
     int rType;
     int result;
     int halfDmgFlag;
     float range;
     signed short damage;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (BossSkillDamageScratch*)ccSpadAlloc(sizeof(BossSkillDamageScratch));
 
     result = 0;
 

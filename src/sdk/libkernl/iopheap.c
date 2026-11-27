@@ -28,6 +28,7 @@ int sceSifInitIopHeap(void)
 
         // Delay before retrying the bind
         for (i = 0x100000; i != -1; i--) {
+            __asm__ volatile("" : "+r"(i));
         }
     }
 

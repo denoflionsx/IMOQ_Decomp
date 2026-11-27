@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\menuwin.cpp"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
 #include "source/menuwin.h"
@@ -440,17 +439,17 @@ void ccMenuWindow::DispSquare(int w, int h, char* str)
 
     SetType(1);
     {
-        char uc[] = { 2, 6, w, 3, -1 };
+        char uc[] = { 2, 6, static_cast<char>(w), 3, -1 };
         DispLine(1, 0, uc);
     }
 
     if (h > 0) {
-        char mc[] = { 8, 1, w, 9, -1 };
+        char mc[] = { 8, 1, static_cast<char>(w), 9, -1 };
         DrawFrameSides(this, h, mc);
     }
 
     {
-        char bc[] = { 4, 7, w, 5, -1 };
+        char bc[] = { 4, 7, static_cast<char>(w), 5, -1 };
         DispLine(2, 0, bc);
     }
 
@@ -469,12 +468,12 @@ void ccMenuWindow::DispSquareName(spointer w, int h)
 
     dy += 20.0f;
     if (h > 0) {
-        char mc[] = { 8, 1, w, 9, -1 };
+        char mc[] = { 8, 1, static_cast<char>(w), 9, -1 };
         DrawFrameSides(this, h + 1, mc);
     }
 
     {
-        char bc[] = { 4, 7, w, 5, -1 };
+        char bc[] = { 4, 7, static_cast<char>(w), 5, -1 };
         DispLine(2, 0, bc);
     }
 
@@ -604,13 +603,13 @@ void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
 
     // The lower edge is drawn even when there are no interior rows.
     if (h > 0) {
-        char mc[] = { 8, 1, w, 9, -1 };
+        char mc[] = { 8, 1, static_cast<char>(w), 9, -1 };
         DrawFrameSides(this, h, mc);
     }
 
     {
         // Stretch tile 7 between the two lower corners.
-        char bc[] = { 4, 7, w, 5, -1 };
+        char bc[] = { 4, 7, static_cast<char>(w), 5, -1 };
         DispLine(2, 0, bc);
     }
 }
@@ -632,19 +631,19 @@ void ccMenuWindow::DispSquareW2(int w0, int w1, int h, char* str)
 
     // The two skip commands leave the existing frame on either side of the divider.
     {
-        char uc[] = { 0, w0 + 1, DividerTop, 0, w1 + 1, -1 };
+        char uc[] = { 0, static_cast<char>(w0 + 1), DividerTop, 0, static_cast<char>(w1 + 1), -1 };
         DispLine(1, 0, uc);
     }
 
     // DispLine stretches the middle tile across all interior rows.
     if (h > 0) {
-        char mc[] = { 0, w0 + 1, DividerMiddle, 0, w1 + 1, -1 };
+        char mc[] = { 0, static_cast<char>(w0 + 1), DividerMiddle, 0, static_cast<char>(w1 + 1), -1 };
         DispLine(3, h, mc);
     }
 
     {
         // DispLine has advanced dy to the bottom edge.
-        char bc[] = { 0, w0 + 1, DividerBottom, 0, w1 + 1, -1 };
+        char bc[] = { 0, static_cast<char>(w0 + 1), DividerBottom, 0, static_cast<char>(w1 + 1), -1 };
         DispLine(2, 0, bc);
     }
 }
@@ -662,7 +661,6 @@ void ccMenuWindow::DispSquareSB(int w, int h, int n0, int n1, int, char* str)
     DispScrollBar(w + 1, h, n0, n1);
 }
 
-#pragma opt_arithtransformation off
 void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
 {
     float x = dx + (w + 1) * su;
@@ -792,7 +790,6 @@ void ccMenuWindow::DispLineV(int v)
     MakePacket(DividerBottom, 1);
 }
 
-#pragma opt_arithtransformation reset
 void ccMenuWindow::DispButton(int bn)
 {
     float spd;

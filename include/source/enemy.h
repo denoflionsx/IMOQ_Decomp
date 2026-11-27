@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemy.h"
 #ifndef ENEMY_H
 #define ENEMY_H
 
@@ -21,7 +20,7 @@ public:
     /* 0x20 */ float anmSpd;
     /* 0x24 */ int targetType;
 }; /* size 0x28 */
-typedef char check_size_ccEnemyThinkParam[sizeof(ccEnemyThinkParam) == 0x28 ? 1 : -1];
+static_assert(sizeof(ccEnemyThinkParam) == 0x28);
 
 class ccEnemySkillParam {
 public:
@@ -32,7 +31,7 @@ public:
     /* 0x78 */ ccSkillParam ski0;
     /* 0xB0 */ ccSkillParam ski1;
 }; /* size 0xe8 */
-typedef char check_size_ccEnemySkillParam[sizeof(ccEnemySkillParam) == 0xe8 ? 1 : -1];
+static_assert(sizeof(ccEnemySkillParam) == 0xe8);
 
 class ccEnemyParam {
 public:
@@ -42,7 +41,7 @@ public:
     /* 0x60 */ signed short PP;
     /* 0x62 */ signed short PPcount;
 }; /* size 0x64 */
-typedef char check_size_ccEnemyParam[sizeof(ccEnemyParam) == 0x64 ? 1 : -1];
+static_assert(sizeof(ccEnemyParam) == 0x64);
 
 class ccEnemySkill {
 public:
@@ -56,7 +55,7 @@ public:
     /* 0x08 */ ccSkillParam* skiParam;
     /* 0x0C */ ccChar* skiTarget;
 }; /* size 0x10 */
-typedef char check_size_ccEnemySkill[sizeof(ccEnemySkill) == 0x10 ? 1 : -1];
+static_assert(sizeof(ccEnemySkill) == 0x10);
 
 class ccEnemy : public ccEntryObj {
 public:
@@ -172,7 +171,7 @@ public:
     void noteEnemy();
     void clearConditionEnemy();
 }; /* size 0x340 */
-typedef char check_size_ccEnemy[sizeof(ccEnemy) == 0x340 ? 1 : -1];
+static_assert(sizeof(ccEnemy) == 0x340);
 
 class ccEnemyWpInfo {
 public:
@@ -186,7 +185,7 @@ public:
     /* 0x18 */ unsigned short edgeNum;
     /* 0x20 */ sceVu0FVECTOR pos[4];
 }; /* size 0x60 */
-typedef char check_size_ccEnemyWpInfo[sizeof(ccEnemyWpInfo) == 0x60 ? 1 : -1];
+static_assert(sizeof(ccEnemyWpInfo) == 0x60);
 
 class ccEnemyWeaponCtrl {
 public:
@@ -198,7 +197,7 @@ public:
     void ctrl(ccEntryObj* lobj);
     void note(ccEntryObj* lobj, ccAnmNote* note);
 }; /* size 0x8 */
-typedef char check_size_ccEnemyWeaponCtrl[sizeof(ccEnemyWeaponCtrl) == 0x8 ? 1 : -1];
+static_assert(sizeof(ccEnemyWeaponCtrl) == 0x8);
 
 class ccEnemyDustInfo {
 public:
@@ -212,7 +211,7 @@ public:
     /* 0x0C */ float radius;
     /* 0x10 */ sceVu0FVECTOR opos;
 }; /* size 0x20 */
-typedef char check_size_ccEnemyDustInfo[sizeof(ccEnemyDustInfo) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccEnemyDustInfo) == 0x20);
 
 class ccEnemyDustCtrl {
 public:
@@ -223,7 +222,7 @@ public:
     ~ccEnemyDustCtrl();
     void ctrl(ccEntryObj* lobj, int note);
 }; /* size 0x8 */
-typedef char check_size_ccEnemyDustCtrl[sizeof(ccEnemyDustCtrl) == 0x8 ? 1 : -1];
+static_assert(sizeof(ccEnemyDustCtrl) == 0x8);
 
 void ccEnemyInfluence(ccChar* ch);
 

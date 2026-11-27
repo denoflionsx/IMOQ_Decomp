@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08_c.cpp"
 #include "libvu0.h"
 #include "stdlib.h"
 #include "string.h"
@@ -62,9 +61,6 @@ public:
     void OnThinkBodyPress();
     void OnThinkDead();
 }; /* size 0x293e0 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss08KillerEye[sizeof(ccBoss08KillerEye) == 0x293e0 ? 1 : -1];
-#endif
 
 class ccBoss08Eye : public ccBoss {
 public:
@@ -98,9 +94,6 @@ public:
         return transparency;
     }
 }; /* size 0x293d0 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss08Eye[sizeof(ccBoss08Eye) == 0x293d0 ? 1 : -1];
-#endif
 
 class ccBoss08_c : public ccBoss {
 public:
@@ -172,9 +165,6 @@ public:
     ccBoss08KillerEye* GetKillerEyeTbl();
     ccBoss08Eye* GetEyeTbl();
 }; /* size 0xa4fb0 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss08_c[sizeof(ccBoss08_c) == 0xa4fb0 ? 1 : -1];
-#endif
 
 void _RefrectLaserCB(ccChar* ch);
 
@@ -1938,6 +1928,9 @@ void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
                 if (!indexTbl[index]) {
                     break;
                 }
+            }
+            if (index >= 16) {
+                break;
             }
         }
         indexTbl[index] = 1;

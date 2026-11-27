@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\spcchar.h"
 #ifndef SPCCHAR_H
 #define SPCCHAR_H
 
@@ -101,7 +100,7 @@ public:
     int UseSkill(int sid, ccChar* tp);
     /* 0x1F4: vtable pointer */
 }; /* size 0x200 */
-typedef char check_size_ccSpcChar[sizeof(ccSpcChar) == 0x200 ? 1 : -1];
+static_assert(sizeof(ccSpcChar) == 0x200);
 
 class ccSPCRegistry {
 public:
@@ -120,7 +119,7 @@ public:
         return charPtr;
     }
 }; /* size 0x2c */
-typedef char check_size_ccSPCRegistry[sizeof(ccSPCRegistry) == 0x2c ? 1 : -1];
+static_assert(sizeof(ccSPCRegistry) == 0x2c);
 
 class ccSPC {
 public:
@@ -164,7 +163,7 @@ public:
         return registry[n].id;
     }
 }; /* size 0xe0 */
-typedef char check_size_ccSPC[sizeof(ccSPC) == 0xe0 ? 1 : -1];
+static_assert(sizeof(ccSPC) == 0xe0);
 
 extern ccSPC ccSpcManager;
 

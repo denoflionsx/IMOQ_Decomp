@@ -1,4 +1,3 @@
-#line 2 "include/source/gimtbl_text.inc"
 // Field objects (treasure, food, idols, gates) and their entries
 
 ccChar* ccEntryGimBox(ccEntry* entry);

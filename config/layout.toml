@@ -1,7 +1,6 @@
 [game]
 main = "SLUS_205.64"
 origin = 0x100000
-gp_mode = "outbreak"
 
 [symbols]
 # EE process startup defaults (-1 lets the kernel select stack/heap bounds).
@@ -13,48 +12,11 @@ _heap_size = 0xFFFFFFFF
 ef12x20 = { offset = 0xf3100, size = 0x3480 }
 ef8x16 = { offset = 0xf6580, size = 0x1c00 }
 
-[align.text]
-"sdk/libc/memchr" = 8
-"sdk/libc/memcmp" = 8
-"sdk/libc/memcpy" = 8
-"sdk/libc/memmove" = 8
-"sdk/libc/memset" = 8
-"sdk/libc/strcat" = 8
-"sdk/libc/strchr" = 8
-"sdk/libc/strcmp" = 8
-"sdk/libc/strcpy" = 8
-"sdk/libc/strlen" = 8
-
-[align.data]
-"sdk/libkernl/kprintf" = 8
-"sdk/libkernl/sifrpc" = 8
-"sdk/libkernl/iopheap" = 8
-"sdk/libkernl/eeloadfile" = 8
-"sdk/libc/_setlocale_r" = 8
-
-[order]
-"system/system" = [
-    "CheckRange__7ccLightFP14ccLightSetInfoPf",
-    "SetLightMatrix__9ccDrawEnvFPA4_fPA4_fPf",
-]
-"system/libcc3d" = [
-    "__ct__9ccBltDataFv",
-    "AddBltGrp__10ccTexChunkFP12ccChunkIndex",
-]
-
-[[pads]]
-target = "toppage"
-section = ".text"
-after = "source/bbs"
-size = 0x80
-
 [targets]
 main = [
     "source/crt0",
-    "mw/gcc_wrapper",
     "source/mwUtils_PS2",
     "system/system",
-    "mw/arrcondes",
     "mw/delarrop",
     "mw/newarrop",
     "mw/StaticInitializers",
@@ -162,33 +124,6 @@ main = [
     "sdk/libm/asinf",
     "sdk/libm/atan2f",
     "sdk/libm/fmodf",
-    "sdk/libgcc/__muldi3",
-    "sdk/libgcc/__divdi3",
-    "sdk/libgcc/__moddi3",
-    "sdk/libgcc/__udivdi3",
-    "sdk/libgcc/__umoddi3",
-    "sdk/libgcc/__floatdidf",
-    "sdk/libgcc/__floatdisf",
-    "sdk/libgcc/__fixunsdfdi",
-    "sdk/libgcc/__fixunssfdi",
-    "sdk/libgcc/__fixsfdi",
-    "sdk/libgcc/__pack_f",
-    "sdk/libgcc/__unpack_f",
-    "sdk/libgcc/__make_fp",
-    "sdk/libgcc/fptodp",
-    "sdk/libgcc/__pack_d",
-    "sdk/libgcc/__unpack_d",
-    "sdk/libgcc/_fpadd_parts",
-    "sdk/libgcc/dpmul",
-    "sdk/libgcc/dpdiv",
-    "sdk/libgcc/__fpcmp_parts_d",
-    "sdk/libgcc/dpcmp",
-    "sdk/libgcc/litodp",
-    "sdk/libgcc/dptoli",
-    "sdk/libgcc/__make_dp",
-    "sdk/libgcc/dptofp",
-    "sdk/libgcc/__thenan_df",
-    "sdk/libgcc/dptoul",
     "sdk/libcdvd/CB_DelayTh",
     "sdk/libcdvd/sceCdRead",
     "sdk/libcdvd/sceCdGetError",
@@ -295,6 +230,9 @@ main = [
     "source/evWav3",
     "source/evWav4",
     "source/chartbl",
+    "source/mpeg",
+    "source/stfroll",
+    "source/srdata",
     "sdk/libc/errno",
 ]
 gcmn = [
@@ -450,7 +388,6 @@ demo = [
     "source/demo",
     "source/DataControl",
     "source/opening",
-    "source/mpeg",
 ]
 desktop = [
     "source/MediaTbl",
