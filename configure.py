@@ -79,7 +79,7 @@ COMMON_OPT_FLAGS = (
     '-fno-math-errno -fno-trapping-math -ffunction-sections -fdata-sections'
 )
 COMMON_WARN_FLAGS = (
-    '-Wall -Wno-write-strings -Wno-multichar '
+    '-Wall -Wno-multichar '
     '-Wimplicit-fallthrough -Wsign-compare'
 )
 

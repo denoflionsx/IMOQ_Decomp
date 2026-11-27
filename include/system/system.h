@@ -200,7 +200,7 @@ public:
     /* 0x1E */ signed short gsDisplayDy;
     /* 0x20 */ signed short gsDisplayDxOffs;
     /* 0x22 */ signed short gsDisplayDyOffs;
-    /* 0x24 */ char* dataFileDir;
+    /* 0x24 */ const char* dataFileDir;
     /* 0x28 */ unsigned char rootMenuFlag;
     /* 0x2C */ ccSysMenu rootMenu;
     /* 0x50 */ ccSysSubMenu systemMenu;
@@ -299,7 +299,7 @@ inline void* ccSpadAlloc(int size)
     return p;
 }
 
-static inline char* ccSysMenuDash()
+static inline const char* ccSysMenuDash()
 {
     return "----";
 }

@@ -16,10 +16,10 @@ class ccReMailData;
 class MailList_control {
 public:
     /* 0x0 */ ccAnm* Mailview;
-    /* 0x4 */ char* MailviewList;
+    /* 0x4 */ const char* MailviewList;
     /* 0x8 */ ccClump* NowPhot;
     /* 0xC */ ccClump* OldPhot;
-    /* 0x10 */ char* PhotName[30];
+    /* 0x10 */ const char* PhotName[30];
     /* 0x88 */ ccStream* Tempstream;
     /* 0x8C */ int PrePos;
     /* 0x90 */ int Predel;

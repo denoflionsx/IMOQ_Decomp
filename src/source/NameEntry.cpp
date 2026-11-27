@@ -513,7 +513,7 @@ void NameEntry_Control::SetSaveData()
 
 void NameEntry_Control::NameSelSet()
 {
-    char* cbuf = nullptr;
+    const char* cbuf = nullptr;
     if (m_Play_Lock || m_CurAct == 4) {
         return;
     }
@@ -574,7 +574,7 @@ inline void FillName(char* name, const char* str, int count)
 void NameEntry_Control::SelName()
 {
     char* mname = nullptr;
-    char* cbuf;
+    const char* cbuf;
 
     if (m_SW == 1 && m_CurAct == 0) {
         if (m_NowMode != 4) {
@@ -960,7 +960,7 @@ void NameEntry_Control::KanjiDraw()
     int DmyMain;
     ccKanji* mlist;
 
-    static char* MenuBlockE[4] = {
+    static const char* MenuBlockE[4] = {
         "Default        One Back        Enter",
         "#GDefault#W        One Back        Enter",
         "Default        #GOne Back#W        Enter",
@@ -1404,7 +1404,7 @@ void NameEntry_Control::DrawCur()
 static inline int NameCount(NameEntry_Control* entry, char* name)
 {
     int num;
-    char* cbuf;
+    const char* cbuf;
 
     num = 0;
     cbuf = strstr(name, "_");
@@ -1559,7 +1559,7 @@ void NameEntry_Control::JudgmentProcess()
 
 int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
 {
-    char* List[24] = {
+    const char* List[24] = {
         "mia",      "orca",          "marlo",     "sanjuro", "nukeusagimaru", "balmung", "moonstone",         "piros", "wiseman",  "elk",     "natsume", "rachel",
         "gardenia", "terajimaryoko", "blackrose", "mistral", "helba",         "lios",    "bandai@uchiyamada", "linda", "tartarga", "tsukasa", "subaru",  "sora",
     };

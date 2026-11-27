@@ -98,7 +98,7 @@ int ccCdvd::Read2(unsigned int lsn, unsigned int sectSize, void* buf)
     return 1;
 }
 
-void* ccCdvd::Read(char* fname, int)
+void* ccCdvd::Read(const char* fname, int)
 {
     sceCdlFILE fp;
     void* buf;
@@ -113,7 +113,7 @@ void* ccCdvd::Read(char* fname, int)
     return buf;
 }
 
-void ccLoadModule(char* name, int args, char* argp)
+void ccLoadModule(const char* name, int args, char* argp)
 {
     char module[64];
     char tmp[64];

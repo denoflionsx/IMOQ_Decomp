@@ -5784,7 +5784,7 @@ ccExplodeElement::ccExplodeElement(int attr)
     const char* nameTbl[4] = { "OBJ_x048", "OBJ_x049", "OBJ_x050", "OBJ_x051" };
 
     const char* cltTbl[4] = { "CLT_x048", "CLT_x049", "CLT_x050", "CLT_x051" };
-    char* c = nullptr;
+    const char* c = nullptr;
     char buff[32];
     int i;
 
@@ -6566,10 +6566,10 @@ ccThunderBoltElement::~ccThunderBoltElement()
 
 ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, int num, ccEffThunderData* dat)
 {
-    char* CLUT;
-    char* CLUTSTR;
-    char* CmpStr;
-    char* PlaStr;
+    const char* CLUT;
+    const char* CLUTSTR;
+    const char* CmpStr;
+    const char* PlaStr;
     ccClutChunk* tempChunk;
     ccClutChunk* old;
     Num = num;

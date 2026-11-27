@@ -1955,7 +1955,7 @@ void ccMakeModelName(char* name, char* file, int cmd)
     ccMakeName("MDL_", name, file, cmd);
 }
 
-void ccMakeName(char* header, char* name, char* file, int cmd)
+void ccMakeName(const char* header, char* name, char* file, int cmd)
 {
     strcpy(name, header);
     strcat(name, file);

@@ -104,7 +104,7 @@ EVENTAREA01::EVENTAREA01()
     dmy->pos[3] = dmy->rot[2];
     worldman->SetStartPos(dmy->pos);
 
-    char* effPosName[7] = {
+    const char* effPosName[7] = {
         "DMY_effpoint01", "DMY_effpoint02", "DMY_effpoint03", "DMY_effpoint04", "DMY_effpoint05", "DMY_effpoint06", "DMY_effpoint07",
     };
 

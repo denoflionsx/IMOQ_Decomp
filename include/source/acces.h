@@ -35,8 +35,8 @@ public:
     /* 0x68 */ unsigned char PhantomFlg;
     /* 0x69 */ char PhantomCharFlg[9];
     /* 0x74 */ ccAnm* PhantomAnm;
-    /* 0x78 */ char* HideCharStr[9];
-    /* 0x9C */ char* ViewCharStr[9];
+    /* 0x78 */ const char* HideCharStr[9];
+    /* 0x9C */ const char* ViewCharStr[9];
     /* 0xC0 */ ccKanji* kanji;
     /* 0xC4 */ ccLayer* layer;
     /* 0xC8 */ ccLayer* ScrLayer;
