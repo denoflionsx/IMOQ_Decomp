@@ -26,6 +26,7 @@ enum SaveExtCheckError : int {
     kEventBitLost = -6,
     kStorageLost = -7,
     kEnemyRecordLost = -8,
+    kEventRecordLost = -9,
 };
 
 bool OpenCard(int slot)
@@ -47,6 +48,8 @@ int SaveExtCheck(int slot)
     const int storageSlot = std::ssize(saveData->plItemList) + 10;
     const ccItemList stored = { 3, 10, 7 };
     const int enemy = static_cast<int>(sizeof(saveData->enemyKillCount)) + 4; // past the retail table
+    const int lateEvent = static_cast<int>(sizeof(saveData->eventFlag) / sizeof(slong)) + 88;
+    const int lateStatus = static_cast<int>(sizeof(saveData->eventStatus)) + 10;
 
     if (!OpenCard(slot)) {
         return kNoSaveDirectory;
@@ -57,6 +60,9 @@ int SaveExtCheck(int slot)
     saveData->AddEnemyKill(enemy);
     saveData->AddEnemyKill(enemy);
     saveData->SetEnemyKillArea(enemy, 1, 2, 3, 4);
+    ccSetEventBit(lateEvent, 5, true);
+    ccSetEventBit(lateEvent, 62, true); // complete
+    ccSetEventStatus(lateStatus, 3);
 
     if (saveSys->WriteSlot() != 0x101C) {
         return kWriteFailed;
@@ -64,7 +70,7 @@ int SaveExtCheck(int slot)
 
     saveExt.Clear();
     ccSyncStorageFromSave();
-    if (ccKeywordKnown(keyword) || ccCheckEventBit(grp, bit) || ccSharedStorage()[storageSlot].id >= 0 || ccEnemyKills(enemy)) {
+    if (ccKeywordKnown(keyword) || ccCheckEventBit(grp, bit) || ccSharedStorage()[storageSlot].id >= 0 || ccEnemyKills(enemy) || ccEventWordValue(lateEvent) || ccEventStatus(lateStatus)) {
         return kNotCleared;
     }
 
@@ -85,6 +91,9 @@ int SaveExtCheck(int slot)
     const short* area = saveData->GetEnemyKillArea(enemy);
     if (ccEnemyKills(enemy) != 2 || area[0] != 1 || area[1] != 2 || area[2] != 3 || area[3] != 4) {
         return kEnemyRecordLost;
+    }
+    if (ccEventWordValue(lateEvent) != ((static_cast<slong>(1) << 5) | imoq::kEventCompleteBit) || ccEventStatus(lateStatus) != 3) {
+        return kEventRecordLost;
     }
     return kResultOk;
 }

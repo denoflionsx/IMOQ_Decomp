@@ -2,6 +2,7 @@
 #define SAVEXT_H
 
 #include "imoq/vector.h"
+#include "types.h"
 #include "source/constants.h"
 #include "source/inventory.h"
 
@@ -35,6 +36,17 @@ public:
     };
     imoq::Vector<EnemyRecord> enemies;
 
+    // Whole flag words for event IDs past the retail ccSaveData::eventFlag table.
+    struct EventWord {
+        int grp;
+        slong word;
+    };
+    imoq::Vector<EventWord> eventWords;
+
+    // Event status values past the retail ccSaveData::eventStatus table: entry n is status
+    // kRetailEventStatus + n.
+    imoq::Vector<signed char> eventStatus;
+
     void Clear();
     // Serialized form, appended to the save as a separate file. Returns the byte count written,
     // or -1 when `capacity` is too small.
@@ -56,6 +68,15 @@ void ccLearnKeyword(int id);
 // complete/locked status bits); bits from 64 up are stored in the extension.
 bool ccCheckEventBit(int grp, int bit);
 void ccSetEventBit(int grp, int bit, bool on);
+
+// The flag word for any event ID (bits 0-63, including the complete/locked status bits).
+// ccEventWord creates an extension entry on demand; ccEventWordValue only reads.
+slong& ccEventWord(int grp);
+slong ccEventWordValue(int grp);
+
+// Event status counters for any ID.
+int ccEventStatus(int id);
+void ccSetEventStatus(int id, int value);
 
 // Flag bit for an event step: steps skip the two status bits once past the retail 62.
 constexpr int ccEventStepBit(int step)

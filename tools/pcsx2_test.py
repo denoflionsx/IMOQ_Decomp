@@ -53,6 +53,7 @@ SAVE_EXT_ERRORS = {
     -6: 'extension event bit lost',
     -7: 'extension storage slot lost',
     -8: 'extension enemy record lost',
+    -9: 'extension event word or status lost',
 }
 LOG_ALARMS = ('TLB Miss', 'truncated', 'Unhandled', 'ccHalt')
 

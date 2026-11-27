@@ -466,9 +466,10 @@ inline char* PlRealName()
     return saveData->plRealName;
 }
 
+// Status IDs past the retail table live in saveData's extension (savext.h)
 inline char EventStatus(ccSaveData* s, int id)
 {
-    return s->eventStatus[id];
+    return s == saveData ? ccEventStatus(id) : (id >= 0 && id < static_cast<int>(sizeof(s->eventStatus)) ? s->eventStatus[id] : 0);
 }
 
 inline int WallOn(ccSaveData* sd, int no)
