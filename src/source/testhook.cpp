@@ -2,6 +2,7 @@
 #include "source/ccSaveData.h"
 #include "source/dungeon.h"
 #include "source/mcard.h"
+#include "source/menu.h"
 #include "system/libhit.h"
 #include "source/player.h"
 #include "source/mother.h"
@@ -159,6 +160,14 @@ int RunCommand(imoq::TestCommand command, int arg)
         bottom[2] -= 500.0f;
         return ccHitCheckLM(top, bottom, 0xFFFFFFFF) != -1.0f ? kResultOk : 0;
     }
+    case imoq::TestCommand::GiveItem:
+        saveData->AddItem(0, arg >> 16, arg & 0xFFFF, 1);
+        return kResultOk;
+    case imoq::TestCommand::OpenMenu:
+        ccMenu->openReqNum = arg;
+        ccMenu->mode = 0;
+        ccMenu->firstTime = 1;
+        return kResultOk;
     case imoq::TestCommand::Warp:
         worldman->SetGenerateCode(arg & 0x3FF, (arg >> 10) & 0x3FF, (arg >> 20) & 0x3FF);
         return kResultOk;
