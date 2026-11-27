@@ -318,7 +318,7 @@ void Audio_control::AddStrList()
 {
     const int movieCount = ccGetMovieCount();
     for (int i = 0; i < movieCount; ++i) {
-        if (imoq::BitTest(saveData->dtStrList, i)) {
+        if (MovieOn(saveData, i)) {
             StrList.push_back(&Stream[i]);
             StrNumList.push_back(ccGetMovieClearVolume(i));
         }
