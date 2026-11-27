@@ -1,6 +1,8 @@
 #ifndef WORLD_H
 #define WORLD_H
 
+#include "imoq/vector.h"
+
 #include "libvu0.h"
 #include "source/dungeon.h"
 #include "source/field.h"
@@ -94,7 +96,7 @@ public:
     /* 0x0590 */ FIELD_MESH* chip[40][40];
     /* 0x1E90 */ FOBJECT* fobj[40][40];
     /* 0x3790 */ FCOVER* fcover[40][40];
-    /* 0x5090 */ FOBJECT2* fobj2[200];
+    imoq::Vector<FOBJECT2*> fobj2; // key objects; KeyObjNum == fobj2.size()
     /* 0x53B0 */ ccAnm* waterSurface;
     /* 0x53B4 */ ccAnm* waterSurface2;
     /* 0x53B8 */ ccAnm* waterSurface3;
@@ -179,7 +181,6 @@ public:
     void DrawSteam(int flag);
     void ShowMap();
 }; /* size 0x61E0 */
-static_assert(sizeof(WORLD) == 0x61E0);
 
 void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight* light);
 
