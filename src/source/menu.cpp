@@ -350,7 +350,12 @@ static short defPersonalMenuTS[11] = { 7, 9, 8, 81, 5, 6, 7, 8, 63, 87, 10 };
 static short defSkillMenuT[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
 static short defTalkListMenu[5] = { 6, 9, 2, 47, 91 };
 // Per menu: list name, window title, layout data
-static ccMenuElement menuElementData[93] = {
+// Chat sub-menus opened by number
+constexpr int kChatMemberMenu = 71;
+constexpr int kChatSkillMenu = 72;
+constexpr int kChatTargetMenu = 73;
+
+static ccMenuElement menuElementData[] = {
     { 0, "PERSONAL", defPersonalTownMenu },
     { 0, "PERSONAL", defPersonalFieldMenu },
     { 0, "PERSONAL", defPersonalDungeonMenu },
@@ -463,7 +468,8 @@ static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
 
 ccMenuCtrl* ccMenu;
 
-static ccMenuList menuList[93];
+// One list per menu screen; add a screen by appending to menuElementData.
+static ccMenuList menuList[std::size(menuElementData)];
 
 inline void ccMenuCtrl::BackMenu()
 {
@@ -5064,8 +5070,8 @@ void ccMenuCtrl::ChatMenu()
                     if (cmnd) {
                         if (y == ml->select) {
                             chatMember = ml->select;
-                            menuList[71].select = 0;
-                            ChangeMenu(71);
+                            menuList[kChatMemberMenu].select = 0;
+                            ChangeMenu(kChatMemberMenu);
                             break;
                         }
                         y++;
@@ -5167,8 +5173,8 @@ void ccMenuCtrl::ChatMenu()
                     if (cmnd) {
                         if (y == ml->select) {
                             chatMember = ml->select;
-                            menuList[71].select = 0;
-                            ChangeMenu(71);
+                            menuList[kChatMemberMenu].select = 0;
+                            ChangeMenu(kChatMemberMenu);
                             break;
                         }
                         y++;
@@ -5580,9 +5586,9 @@ void ccMenuCtrl::ChatMenu1()
             y = 0;
             switch (chatAction) {
             case 11:
-                menuList[73].select = 0;
-                menuList[73].dy = 0;
-                ChangeMenu(73);
+                menuList[kChatTargetMenu].select = 0;
+                menuList[kChatTargetMenu].dy = 0;
+                ChangeMenu(kChatTargetMenu);
                 break;
             case 16: {
                 ccChar* cmnd;
@@ -5645,9 +5651,9 @@ void ccMenuCtrl::ChatMenu1()
                 break;
             }
             case 5:
-                menuList[72].select = 0;
-                menuList[72].dy = 0;
-                ChangeMenu(72);
+                menuList[kChatSkillMenu].select = 0;
+                menuList[kChatSkillMenu].dy = 0;
+                ChangeMenu(kChatSkillMenu);
                 break;
             case 20: {
                 ccChar* cmnd;
@@ -5827,7 +5833,7 @@ void ccMenuCtrl::ChatMenu2()
                     }
                     else {
                         chatSkill = sl[ml->select];
-                        ChangeMenu(73);
+                        ChangeMenu(kChatTargetMenu);
                         break;
                     }
                 }
