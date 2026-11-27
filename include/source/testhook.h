@@ -21,6 +21,7 @@ enum class TestCommand : int {
     SaveExtCheck = 3, // arg: slot; round-trips extension data through the memory card
     Warp = 4,         // arg: Chaos Gate word IDs w0 | w1 << 10 | w2 << 20; from inside The World
     EnterWorld = 5,   // from the desktop: log in to The World at the last town, as the top page does
+    EnterDungeon = 6, // from a field: enter its dungeon, as its door does
 };
 
 struct TestHook {
@@ -28,7 +29,7 @@ struct TestHook {
     TestBoot boot;
     int bootSlot;   // slot 0-11 for TestBoot::LoadSlot
     int bootVolume; // 1-3: that volume's retail save directory; 4: the unified IMOQ directory
-    int scene;           // game: last scene request (2 demo, 3 desktop, 4 top page, 5 new game, 6 field)
+    int scene;           // game: last scene request (2 demo, 3 desktop, 4 top page, 5 log in, 6 The World)
     unsigned int frames; // game: scheduler frames since boot, to tell a running game from a halted one
     int desktopIdle;     // game: 1 while the desktop waits for input with no app, event or opening running
     TestCommand command; // driver writes a command, then arg; the game clears it when done

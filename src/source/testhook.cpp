@@ -90,6 +90,9 @@ int RunCommand(imoq::TestCommand command, int arg)
         game->ChangeRequest(5, 8);
         game->ChangeArea(0, saveData->lastTown);
         return kResultOk;
+    case imoq::TestCommand::EnterDungeon:
+        game->ChangeArea(2, 0);
+        return kResultOk;
     case imoq::TestCommand::Warp:
         worldman->SetGenerateCode(arg & 0x3FF, (arg >> 10) & 0x3FF, (arg >> 20) & 0x3FF);
         return kResultOk;
