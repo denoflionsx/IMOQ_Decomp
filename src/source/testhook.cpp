@@ -1,0 +1,124 @@
+#include "source/testhook.h"
+#include "source/ccSaveData.h"
+#include "source/mcard.h"
+#include "source/savext.h"
+#include "source/sdmng.h"
+#include "source/world_man.h"
+
+volatile imoq::TestHook ccTestHook;
+
+namespace {
+
+constexpr int kTestPort = 0;
+constexpr int kResultOk = 1;
+
+// Result codes for TestCommand::SaveExtCheck; each names the step that failed.
+enum SaveExtCheckError : int {
+    kNoSaveDirectory = -1,
+    kWriteFailed = -2,
+    kNotCleared = -3,
+    kReadFailed = -4,
+    kKeywordLost = -5,
+    kEventBitLost = -6,
+    kStorageLost = -7,
+};
+
+bool OpenCard(int slot)
+{
+    saveSys->port = kTestPort;
+    saveSys->fileNum = slot;
+    if (saveSys->ReadInfo()) {
+        return true;
+    }
+    const int made = ccMc->MakeDir(kTestPort, 0);
+    return made != 9 && made != 6;
+}
+
+int SaveExtCheck(int slot)
+{
+    const int keyword = ccKeywordIdLimit() + 5;
+    const int grp = 7;
+    const int bit = ccEventStepBit(imoq::kEventStepMax + 3);
+    const int storageSlot = std::ssize(saveData->plItemList) + 10;
+    const ccItemList stored = { 3, 10, 7 };
+
+    if (!OpenCard(slot)) {
+        return kNoSaveDirectory;
+    }
+    ccLearnKeyword(keyword);
+    ccSetEventBit(grp, bit, true);
+    ccSharedStorage()[storageSlot] = stored;
+
+    if (saveSys->WriteSlot() != 0x101C) {
+        return kWriteFailed;
+    }
+
+    saveExt.Clear();
+    ccSyncStorageFromSave();
+    if (ccKeywordKnown(keyword) || ccCheckEventBit(grp, bit) || ccSharedStorage()[storageSlot].id >= 0) {
+        return kNotCleared;
+    }
+
+    // Reload the slot table from the card so the checksum comparison uses what was written
+    if (!saveSys->ReadInfo() || saveSys->ReadSlot() != 0x1017) {
+        return kReadFailed;
+    }
+    if (!ccKeywordKnown(keyword)) {
+        return kKeywordLost;
+    }
+    if (!ccCheckEventBit(grp, bit)) {
+        return kEventBitLost;
+    }
+    const ccItemList& back = ccSharedStorage()[storageSlot];
+    if (back.id != stored.id || back.category != stored.category || back.num != stored.num) {
+        return kStorageLost;
+    }
+    return kResultOk;
+}
+
+int RunCommand(imoq::TestCommand command, int arg)
+{
+    switch (command) {
+    case imoq::TestCommand::Save:
+        return OpenCard(arg) ? saveSys->WriteSlot() : kNoSaveDirectory;
+    case imoq::TestCommand::Load:
+        return OpenCard(arg) ? saveSys->ReadSlot() : kNoSaveDirectory;
+    case imoq::TestCommand::SaveExtCheck:
+        return SaveExtCheck(arg);
+    case imoq::TestCommand::None:
+        break;
+    }
+    return 0;
+}
+
+} // namespace
+
+bool ccTestArmed()
+{
+    return ccTestHook.magic == imoq::kTestHookMagic;
+}
+
+bool ccTestBootNewGame()
+{
+    return ccTestArmed() && ccTestHook.boot == imoq::TestBoot::NewGame;
+}
+
+void ccTestTick()
+{
+    ccTestHook.frames = ccTestHook.frames + 1;
+}
+
+void ccTestOnFrame()
+{
+    if (!ccTestArmed() || ccTestHook.command == imoq::TestCommand::None) {
+        return;
+    }
+    ccTestHook.result = RunCommand(ccTestHook.command, ccTestHook.arg);
+    ccTestHook.seq = ccTestHook.seq + 1;
+    ccTestHook.command = imoq::TestCommand::None;
+}
+
+void ccTestOnScene(int scene)
+{
+    ccTestHook.scene = scene;
+}

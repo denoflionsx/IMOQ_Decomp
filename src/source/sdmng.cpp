@@ -34,12 +34,13 @@ short f_limitTbl[20] = {
 };
 
 // NUL-separated lines
+static_assert(imoq::kSaveRequiredKb == 701, "update the KB figure in the memory card messages");
 static const char* saveSysMsgNOCARD1 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
 static const char* saveSysMsgNOCARD2 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
 static const char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
 static const char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
 static const char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
-                                  "683KB is needed.\0\0\0";
+                                  "701KB is needed.\0\0\0";
 static const char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
 static const char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
 static const char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
@@ -87,9 +88,9 @@ static const char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved d
 static const char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
 static const char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
 static const char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
-static const char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 683KB is needed to\0save this game.\0Start the game anyway?\0";
+static const char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 701KB is needed to\0save this game.\0Start the game anyway?\0";
 static const char* saveSysMsgMEMFULL_Boot =
-    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 683KB\0is needed to save this game.\0Start the game anyway?\0";
+    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 701KB\0is needed to save this game.\0Start the game anyway?\0";
 
 // Indexed by message number
 static const char* saveSysMsg[64] = {
@@ -182,6 +183,24 @@ ccSaveSys::ccSaveSys()
     proccess = 1;
     operate = 0;
     tscb = 0;
+}
+
+// The extension file is optional: a missing or malformed one loads as empty.
+static void LoadSaveExtension(int port, int fileNum)
+{
+    imoq::Vector<unsigned char> buf(kSaveExtensionMaxBytes);
+    const int size = ccMc->ExtRead(port, fileNum, buf.data(), std::ssize(buf));
+    if (size <= 0 || !saveExt.Read(buf.data(), size)) {
+        saveExt.Clear();
+    }
+    ccSyncStorageFromSave();
+}
+
+static bool WriteSaveExtension(int port, int fileNum)
+{
+    imoq::Vector<unsigned char> buf(kSaveExtensionMaxBytes);
+    const int size = saveExt.Write(buf.data(), std::ssize(buf));
+    return size > 0 && ccMc->ExtWrite(port, fileNum, buf.data(), size) == 0;
 }
 
 void ccSaveSys::InitInfo()
@@ -690,25 +709,7 @@ void ccSaveSys::MainProccess()
             result = 0x10014;
         }
 
-        sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
-        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, kUnifiedSaveVolume)) == 5) {
-            result = 0x2018;
-        }
-        else {
-            info = saveSys->GetInfo(fileNum);
-            SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
-            unsigned short sum1 = info->sum;
-            if (sum1 == sum0) {
-                *saveData = *sd;
-                *saveDataEx = *(ccSaveDataEx*)(sd + 1);
-                result = 0x1017;
-            }
-            else {
-                result = 0x203F;
-            }
-        }
-
-        ccFree(sd);
+        result = ReadSlot();
         if (game) {
             game->gameCntStop = 0;
         }
@@ -744,6 +745,9 @@ void ccSaveSys::MainProccess()
                 *saveData = *sd;
                 *saveDataEx = *(ccSaveDataEx*)(sd + 1);
                 result = 0x1017;
+                // Previous-volume saves have no extension file
+                saveExt.Clear();
+                ccSyncStorageFromSave();
             }
             else {
                 result = 0x203F;
@@ -799,34 +803,7 @@ void ccSaveSys::MainProccess()
             result = 0x1001B;
         }
 
-        sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
-        *sd = *saveData;
-        *(ccSaveDataEx*)(sd + 1) = *saveDataEx;
-
-        SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
-
-        info = saveSys->GetInfo(fileNum);
-        info->status = 1;
-        info->level = saveData->GetSpcParam(0)->base.level;
-        imoq::CopyText(info->name, saveData->GetSpcParam(0)->base.name);
-        info->playtime = saveData->playTime;
-        info->clearFlag = saveData->clearFlag;
-        info->parodyFlag = saveData->parodyFlag;
-        info->sum = sum0;
-
-        info = saveSys->GetInfo(0);
-        if (ccMc->SaveSys(port, 0, info, sizeof(infoTemp)) == 6) {
-            result = 0x201D;
-        }
-        else {
-            if (ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) == 6) {
-                result = 0x201D;
-            }
-            else {
-                result = 0x101C;
-            }
-        }
-        ccFree(sd);
+        result = WriteSlot();
         if (game) {
             game->gameCntStop = 0;
         }
@@ -857,6 +834,66 @@ void ccSaveSys::MainProccess()
         break;
     }
     }
+}
+
+// Reads slot fileNum on port into saveData, saveDataEx and the save extension. Returns the
+// result code (0x1017 on success, 0x2018 read error, 0x203F checksum mismatch).
+int ccSaveSys::ReadSlot()
+{
+    int ret = 0x203F;
+    unsigned short sum0;
+    ccSaveData* sd = static_cast<ccSaveData*>(ccMalloc(SAVE_SLOT_BYTES));
+    if (ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, kUnifiedSaveVolume) == 5) {
+        ret = 0x2018;
+    }
+    else {
+        SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
+        if (GetInfo(fileNum)->sum == sum0) {
+            *saveData = *sd;
+            *saveDataEx = *reinterpret_cast<ccSaveDataEx*>(sd + 1);
+            LoadSaveExtension(port, fileNum);
+            ret = 0x1017;
+        }
+    }
+    ccFree(sd);
+    return ret;
+}
+
+// Writes saveData, saveDataEx and the save extension to slot fileNum on port, updating the slot
+// info file. Returns the result code (0x101C on success, 0x201D write error).
+int ccSaveSys::WriteSlot()
+{
+    unsigned short sum0;
+    ccSyncStorageToSave();
+    ccSaveData* sd = static_cast<ccSaveData*>(ccMalloc(SAVE_SLOT_BYTES));
+    *sd = *saveData;
+    *reinterpret_cast<ccSaveDataEx*>(sd + 1) = *saveDataEx;
+
+    SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
+
+    ccSaveDataInfo* slot = GetInfo(fileNum);
+    slot->status = 1;
+    slot->level = saveData->GetSpcParam(0)->base.level;
+    imoq::CopyText(slot->name, saveData->GetSpcParam(0)->base.name);
+    slot->playtime = saveData->playTime;
+    slot->clearFlag = saveData->clearFlag;
+    slot->parodyFlag = saveData->parodyFlag;
+    slot->sum = sum0;
+
+    int ret = 0x201D;
+    if (ccMc->SaveSys(port, 0, info, sizeof(info)) != 6 && ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) != 6
+        && WriteSaveExtension(port, fileNum)) {
+        ret = 0x101C;
+    }
+    ccFree(sd);
+    return ret;
+}
+
+// Loads the slot info table for port. Returns false when the card has no unified save directory.
+bool ccSaveSys::ReadInfo()
+{
+    InitInfo();
+    return ccMc->ReadSys(port, 0, info, sizeof(info), kUnifiedSaveVolume) != 5;
 }
 
 void ccSaveSys::NextProccess(int sel)
@@ -1283,6 +1320,10 @@ void ccSaveData::Init(int flag)
         }
     }
     saveDataEx->ClearFlag();
+    if (this == saveData) {
+        saveExt.Clear();
+        ccSyncStorageFromSave();
+    }
 }
 
 void ccSaveData::NewGame(int f)
@@ -2367,6 +2408,14 @@ int ccSaveData::GetItemSlot(int pid)
     return ret;
 }
 
+std::span<ccItemList> ccSaveData::GetPlItemList()
+{
+    if (this == saveData) {
+        return ccSharedStorage();
+    }
+    return plItemList;
+}
+
 int ccSaveData::GetPlItemSlot()
 {
     int ret;
@@ -2375,8 +2424,9 @@ int ccSaveData::GetPlItemSlot()
 
     ret = -1;
 
-    il = plItemList;
-    for (i = 0; i < std::ssize(plItemList); i++) {
+    std::span<ccItemList> items = GetPlItemList();
+    il = items.data();
+    for (i = 0; i < std::ssize(items); i++) {
         if (il->id < 0 && il->category < 0) {
             ret = i;
             break;
@@ -2424,7 +2474,7 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
 
 void ccSaveData::AddPlItem(int ca, int iid, int n)
 {
-    ccAddInventoryItem(plItemList, ca, iid, n);
+    ccAddInventoryItem(GetPlItemList(), ca, iid, n);
 }
 
 void ccSaveData::DelPlItem(int ca, int iid, int n)
@@ -2432,8 +2482,9 @@ void ccSaveData::DelPlItem(int ca, int iid, int n)
     ccItemList* il;
     int i;
 
-    il = plItemList;
-    for (i = 0; i < std::ssize(plItemList); i++) {
+    std::span<ccItemList> items = GetPlItemList();
+    il = items.data();
+    for (i = 0; i < std::ssize(items); i++) {
         if (il->id == iid && il->category == ca) {
             if (il->num > n) {
                 il->num -= n;
@@ -2456,8 +2507,9 @@ int ccSaveData::GetPlItemNum(int ca, int iid)
     int i;
 
     ret = 0;
-    il = plItemList;
-    for (i = 0; i < std::ssize(plItemList); i++) {
+    std::span<ccItemList> items = GetPlItemList();
+    il = items.data();
+    for (i = 0; i < std::ssize(items); i++) {
         if (il->id == iid && il->category == ca) {
             ret = il->num;
             break;

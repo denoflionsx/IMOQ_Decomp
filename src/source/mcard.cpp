@@ -377,6 +377,56 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
     return -0x309;
 }
 
+static void ExtFileName(char (&path)[64], int fileNum)
+{
+    imoq::FormatText(path, "%s/dhext%02d", mcDirName[kUnifiedSaveDirIndex], fileNum + 1);
+}
+
+static int McWaitResult()
+{
+    int result;
+    while (sceMcSync(1, 0, &result) == 0) {
+        ccBreathThread(1);
+    }
+    return result;
+}
+
+int ccMcard::ExtRead(int portNum, int fileNum, void* buf, int size)
+{
+    char path[64];
+    ExtFileName(path, fileNum);
+    if (sceMcOpen(portNum, 0, path, 1) != 0) {
+        return -1;
+    }
+    const int fd = McWaitResult();
+    if (fd < 0) {
+        return -1;
+    }
+    sceMcRead(fd, buf, size);
+    const int bytes = McWaitResult();
+    sceMcClose(fd);
+    McWaitResult();
+    return bytes;
+}
+
+int ccMcard::ExtWrite(int portNum, int fileNum, const void* buf, int size)
+{
+    char path[64];
+    ExtFileName(path, fileNum);
+    if (sceMcOpen(portNum, 0, path, 0x603) != 0) { // create | truncate | read-write
+        return -1;
+    }
+    const int fd = McWaitResult();
+    if (fd < 0) {
+        return -1;
+    }
+    sceMcWrite(fd, const_cast<void*>(buf), size);
+    const int written = McWaitResult();
+    sceMcClose(fd);
+    McWaitResult();
+    return written == size ? 0 : -1;
+}
+
 int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
 {
     int ret;

@@ -19,7 +19,9 @@ inline constexpr int kUnifiedSaveDirIndex = 3; // "/BASLUS-20564DOTHACK"
 // Save data & memory card constants
 inline constexpr int kSaveSlotCount = 12;
 inline constexpr int kMemoryCardPortCount = 2;
-inline constexpr int kSaveRequiredKb = 0x2AB; // 683 KB
+// Retail 683 KB, plus one 1 KB cluster and half a directory cluster per slot's extension file
+inline constexpr int kSaveExtensionKb = kSaveSlotCount * 3 / 2;
+inline constexpr int kSaveRequiredKb = 683 + kSaveExtensionKb;
 
 // Party & character table counts
 inline constexpr int kTotalCharacterCount = 21; // Kite (0) + 20 party members (1..20)
@@ -29,6 +31,8 @@ inline constexpr int kActivePartyMax = 3;
 inline constexpr int kSpcRegistryMax = 5;
 inline constexpr int kMaxLevel = 99;
 inline constexpr int kPlayerInventoryMax = 99;
+// Shared item storage slots: the retail save holds 99, the save extension the rest.
+inline constexpr int kSharedStorageSlots = 198;
 inline constexpr int kSpcInventoryMax = 40;
 inline constexpr int kSpcSkillMax = 20;
 inline constexpr int kImportantItemMax = 320;

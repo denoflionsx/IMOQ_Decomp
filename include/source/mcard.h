@@ -28,6 +28,10 @@ public:
     int DataRead(int portNum, int slot, int fileNum, void* buf, int size, int vol);
     int ReadSys(int portNum, int slot, void* buf, int size, int vol);
     int CheckPort(int portNum, int slot);
+    // Optional per-slot extension file next to dhdataNN (dhextNN). Read returns the bytes read,
+    // or -1 when the file is missing or unreadable; Write returns 0 on success.
+    int ExtRead(int portNum, int fileNum, void* buf, int size);
+    int ExtWrite(int portNum, int fileNum, const void* buf, int size);
     void errorCheck(int, int);
 }; /* size 0x42c */
 static_assert(sizeof(ccMcard) == 0x42c);

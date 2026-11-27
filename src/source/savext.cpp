@@ -1,0 +1,263 @@
+#include "source/savext.h"
+#include "source/ccSaveData.h"
+
+#include <iterator>
+#include "string.h"
+
+ccSaveExtension saveExt;
+
+// Runtime shared storage: retail plItemList slots first, then extension slots.
+static imoq::Vector<ccItemList> sharedStorage;
+
+static constexpr unsigned int kMagic = 0x58514D49; // "IMQX"
+static constexpr unsigned int kVersion = 1;
+
+namespace {
+
+class Writer {
+public:
+    Writer(unsigned char* out, int capacity)
+        : out_(out), capacity_(capacity)
+    {
+    }
+
+    void U32(unsigned int v)
+    {
+        if (pos_ + 4 <= capacity_) {
+            memcpy(out_ + pos_, &v, 4);
+        }
+        pos_ += 4;
+    }
+
+    bool Ok() const
+    {
+        return pos_ <= capacity_;
+    }
+
+    int Size() const
+    {
+        return pos_;
+    }
+
+private:
+    unsigned char* out_;
+    int capacity_;
+    int pos_ = 0;
+};
+
+class Reader {
+public:
+    Reader(const unsigned char* in, int size)
+        : in_(in), size_(size)
+    {
+    }
+
+    bool U32(unsigned int& v)
+    {
+        if (pos_ + 4 > size_) {
+            return false;
+        }
+        memcpy(&v, in_ + pos_, 4);
+        pos_ += 4;
+        return true;
+    }
+
+private:
+    const unsigned char* in_;
+    int size_;
+    int pos_ = 0;
+};
+
+} // namespace
+
+void ccSaveExtension::Clear()
+{
+    keywordBits.clear();
+    eventSteps.clear();
+    storage.clear();
+}
+
+// Layout: magic, version, then three counted sections (keyword words, event step records, items).
+int ccSaveExtension::Write(unsigned char* out, int capacity) const
+{
+    Writer w(out, capacity);
+    w.U32(kMagic);
+    w.U32(kVersion);
+    w.U32(keywordBits.size());
+    for (unsigned int bits : keywordBits) {
+        w.U32(bits);
+    }
+    w.U32(eventSteps.size());
+    for (const EventSteps& e : eventSteps) {
+        w.U32(e.grp);
+        w.U32(e.bits[0]);
+        w.U32(e.bits[1]);
+    }
+    w.U32(storage.size());
+    for (const ccItemList& item : storage) {
+        unsigned int packed;
+        memcpy(&packed, &item, sizeof(packed));
+        w.U32(packed);
+    }
+    return w.Ok() ? w.Size() : -1;
+}
+
+bool ccSaveExtension::Read(const unsigned char* in, int size)
+{
+    Clear();
+    Reader r(in, size);
+    unsigned int magic, version, count;
+    if (!r.U32(magic) || magic != kMagic || !r.U32(version) || version != kVersion) {
+        return false;
+    }
+    bool ok = r.U32(count);
+    for (unsigned int i = 0; ok && i < count; i++) {
+        unsigned int bits;
+        ok = r.U32(bits);
+        keywordBits.push_back(bits);
+    }
+    ok = ok && r.U32(count);
+    for (unsigned int i = 0; ok && i < count; i++) {
+        unsigned int grp;
+        EventSteps e;
+        ok = r.U32(grp) && r.U32(e.bits[0]) && r.U32(e.bits[1]);
+        e.grp = grp;
+        eventSteps.push_back(e);
+    }
+    ok = ok && r.U32(count);
+    for (unsigned int i = 0; ok && i < count; i++) {
+        unsigned int packed;
+        ok = r.U32(packed);
+        ccItemList item;
+        memcpy(&item, &packed, sizeof(item));
+        storage.push_back(item);
+    }
+    if (!ok) {
+        Clear();
+    }
+    return ok;
+}
+
+bool ccKeywordKnown(int id)
+{
+    if (id < 0) {
+        return false;
+    }
+    if (id < imoq::kKeywordCount) {
+        return saveData->wordList[id / 32] & (1u << (id % 32));
+    }
+    const unsigned int n = id - imoq::kKeywordCount;
+    return n / 32 < saveExt.keywordBits.size() && (saveExt.keywordBits[n / 32] & (1u << (n % 32)));
+}
+
+void ccLearnKeyword(int id)
+{
+    if (id < 0) {
+        return;
+    }
+    if (id < imoq::kKeywordCount) {
+        saveData->wordList[id / 32] |= 1u << (id % 32);
+        return;
+    }
+    const unsigned int n = id - imoq::kKeywordCount;
+    if (n / 32 >= saveExt.keywordBits.size()) {
+        saveExt.keywordBits.resize(n / 32 + 1, 0);
+    }
+    saveExt.keywordBits[n / 32] |= 1u << (n % 32);
+}
+
+static ccSaveExtension::EventSteps* FindEventSteps(int grp, bool create)
+{
+    for (ccSaveExtension::EventSteps& e : saveExt.eventSteps) {
+        if (e.grp == grp) {
+            return &e;
+        }
+    }
+    if (!create) {
+        return nullptr;
+    }
+    saveExt.eventSteps.push_back({ grp, { 0, 0 } });
+    return &saveExt.eventSteps[saveExt.eventSteps.size() - 1];
+}
+
+bool ccCheckEventBit(int grp, int bit)
+{
+    if (bit < 64) {
+        return saveData->eventFlag[grp] & (static_cast<slong>(1) << bit);
+    }
+    const int n = bit - 64;
+    const ccSaveExtension::EventSteps* e = n < 64 ? FindEventSteps(grp, false) : nullptr;
+    return e && (e->bits[n / 32] & (1u << (n % 32)));
+}
+
+void ccSetEventBit(int grp, int bit, bool on)
+{
+    if (bit < 64) {
+        if (on) {
+            saveData->eventFlag[grp] |= static_cast<slong>(1) << bit;
+        }
+        else {
+            saveData->eventFlag[grp] &= ~(static_cast<slong>(1) << bit);
+        }
+        return;
+    }
+    const int n = bit - 64;
+    if (n >= 64) {
+        return;
+    }
+    ccSaveExtension::EventSteps* e = FindEventSteps(grp, on);
+    if (!e) {
+        return;
+    }
+    if (on) {
+        e->bits[n / 32] |= 1u << (n % 32);
+    }
+    else {
+        e->bits[n / 32] &= ~(1u << (n % 32));
+    }
+}
+
+std::span<ccItemList> ccSharedStorage()
+{
+    if (sharedStorage.size() != imoq::kSharedStorageSlots) {
+        ccSyncStorageFromSave();
+    }
+    return { sharedStorage.data(), sharedStorage.size() };
+}
+
+void ccSyncStorageFromSave()
+{
+    sharedStorage.resize(imoq::kSharedStorageSlots, ccItemList { -1, -1, 0 });
+    const int retail = std::ssize(saveData->plItemList);
+    for (int i = 0; i < imoq::kSharedStorageSlots; i++) {
+        if (i < retail) {
+            sharedStorage[i] = saveData->plItemList[i];
+        }
+        else if (i - retail < static_cast<int>(saveExt.storage.size())) {
+            sharedStorage[i] = saveExt.storage[i - retail];
+        }
+        else {
+            sharedStorage[i] = { -1, -1, 0 };
+        }
+    }
+}
+
+void ccSyncStorageToSave()
+{
+    if (sharedStorage.size() != imoq::kSharedStorageSlots) {
+        return;
+    }
+    const int retail = std::ssize(saveData->plItemList);
+    for (int i = 0; i < retail; i++) {
+        saveData->plItemList[i] = sharedStorage[i];
+    }
+    // Keep extension slots up to the last occupied one
+    int last = imoq::kSharedStorageSlots - 1;
+    while (last >= retail && sharedStorage[last].id < 0) {
+        last--;
+    }
+    saveExt.storage.clear();
+    for (int i = retail; i <= last; i++) {
+        saveExt.storage.push_back(sharedStorage[i]);
+    }
+}
