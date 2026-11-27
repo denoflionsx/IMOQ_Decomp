@@ -2175,11 +2175,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                if (eos->num >= 30) {
-                    CC_HALT()
-                }
-                else if (eos->num >= 0) {
-                    SetEventFlag(saveData, grp, ccEventStepBit(eos->num));
+                if (eos->num >= 0) {
+                    SetEventFlag(saveData, grp, ccEventStepBit(eos->num)); // any step; late ones use the save extension
                 }
                 else {
                     for (i = 0; i < ev; i++) {

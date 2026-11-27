@@ -461,11 +461,15 @@ int MailList_control::AddMailList()
 
     parodyFlag = saveData->parodyFlag;
 
-    for (no = 0; no < 375; no++) {
+    const int mailCount = ccGetMailCount(parodyFlag != 0);
+    for (no = 0;; no++) {
         mn = saveData->GetMailOrder(no);
 
         if (mn < 0) {
             break;
+        }
+        if (mn >= mailCount) {
+            continue; // no table entry for this mail
         }
 
         Flg = saveData->CheckMail(mn);
@@ -795,10 +799,9 @@ void MailList_control::PreviewMail(ccMailData* mail)
                 PrePos = 0;
 
                 {
-                    int no = mail->NO;
-                    char* list = saveData->mailList;
-                    if (list[no] != 5 && list[no] != 6) {
-                        list[no] = 4;
+                    const int state = saveData->GetMailStatus(mail->NO);
+                    if (state != 5 && state != 6) {
+                        saveData->SetMailStatus(mail->NO, 4);
                     }
                 }
                 if (mail->mailFlg == 0) {
@@ -1134,11 +1137,11 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             if (checkNo == 1) {
                 if (ResNo == 0) {
                     PreviewRes(&mail->oneRes, checkNo);
-                    saveData->mailList[mail->NO] = 5;
+                    saveData->SetMailStatus(mail->NO, 5);
                 }
                 if (ResNo == 1) {
                     PreviewRes(&mail->twoRes, checkNo);
-                    saveData->mailList[mail->NO] = 6;
+                    saveData->SetMailStatus(mail->NO, 6);
                 }
 
                 if (ResNo == 0) {

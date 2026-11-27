@@ -33,9 +33,9 @@ void ccSetKeyItemCatalogSize(int count)
 
 static constexpr unsigned int kMagic = 0x58514D49; // "IMQX"
 // Version 2 adds enemy records, 3 event words and statuses, 4 table values, 5 key items, 6 the base
-// save checksum, variable-length event step bits and two-part table keys. Older files load with the
-// newer sections empty.
-static constexpr unsigned int kVersion = 6;
+// save checksum, variable-length event step bits and two-part table keys, 7 the save generation and
+// base save hash. Older files load with the newer sections empty.
+static constexpr unsigned int kVersion = 7;
 static constexpr int kMaxEnemyKills = 99;
 
 namespace {
@@ -106,17 +106,21 @@ void ccSaveExtension::Clear()
     eventStatus.clear();
     tableValues.clear();
     keyItems.clear();
-    baseSum = 0;
+    stamp = {};
     hasBaseSum = false;
+    hasStamp = false;
 }
 
-// Layout: magic, version, base save checksum, then counted sections in version order.
-int ccSaveExtension::Write(unsigned char* out, int capacity, unsigned int base) const
+// Layout: magic, version, base save checksum, generation, base save hash, then counted sections in
+// version order.
+int ccSaveExtension::Write(unsigned char* out, int capacity, const SaveStamp& base) const
 {
     Writer w(out, capacity);
     w.U32(kMagic);
     w.U32(kVersion);
-    w.U32(base);
+    w.U32(base.baseSum);
+    w.U32(base.generation);
+    w.U32(base.baseHash);
     w.U32(keywordBits.size());
     for (unsigned int bits : keywordBits) {
         w.U32(bits);
@@ -178,8 +182,12 @@ ccSaveExtension::ReadResult ccSaveExtension::Read(const unsigned char* in, int s
     }
     bool ok = true;
     if (version >= 6) {
-        ok = r.U32(baseSum);
+        ok = r.U32(stamp.baseSum);
         hasBaseSum = ok;
+    }
+    if (version >= 7) {
+        ok = ok && r.U32(stamp.generation) && r.U32(stamp.baseHash);
+        hasStamp = ok;
     }
     ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {

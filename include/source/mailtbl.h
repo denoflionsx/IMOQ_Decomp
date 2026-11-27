@@ -34,4 +34,8 @@ extern ccMailData MailTbl[];
 extern ccReMailData ReMailp[];
 extern ccMailData MailTblp[];
 
+// Entries in MailTbl (or MailTblp for the parody game)
+int ccGetMailCount(bool parody);
+int ccGetParodyMailCount();
+
 #endif

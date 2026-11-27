@@ -36,7 +36,8 @@ PINE_PORT = 28011
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'command', 'arg', 'result', 'seq')
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'checkStep', 'checkDetail', 'trackAllocs', 'allocCycle', 'allocOverflow',
+               *[f'censusCaller{i}' for i in range(8)], *[f'censusCount{i}' for i in range(8)], *[f'censusBytes{i}' for i in range(8)], 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
 CMD_SAVE_EXT_CHECK = 3
@@ -50,6 +51,7 @@ CMD_OPEN_MENU = 10
 CMD_LOG_OUT = 11
 CMD_SAVE_FORMAT_CHECK = 12
 CMD_SAVE_RECOVERY_CHECK = 13
+CMD_ALLOC_CENSUS = 14
 SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'log in', 6: 'The World'}
 SAVE_EXT_ERRORS = {
     -1: 'no save directory on the memory card',
@@ -129,19 +131,48 @@ def ps_quote(text):
 
 def launch(exe, arguments):
     """Start the emulator and return its Windows process ID, so only that process is closed later."""
-    arg_list = ','.join(ps_quote(a) for a in arguments)
+    # Start-Process joins an argument array without quoting it, so pass one command line quoted
+    # with the Windows rules (paths may contain spaces)
+    command_line = subprocess.list2cmdline(arguments)
     result = powershell(f'(Start-Process -FilePath {ps_quote(winpath(exe))} -WorkingDirectory {ps_quote(winpath(exe.parent))} '
-                        f'-ArgumentList @({arg_list}) -PassThru).Id')
+                        f'-ArgumentList {ps_quote(command_line)} -PassThru).Id')
     try:
         return int(result.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError):
         raise SystemExit(f'could not start {exe}: {result.stderr.strip()}')
 
 
-def close(pid, grace=10):
+def memcard_dir():
+    """The PCSX2 memory card folder (Documents\\PCSX2\\memcards unless PCSX2_MEMCARDS is set)."""
+    if os.environ.get('PCSX2_MEMCARDS'):
+        return Path(os.environ['PCSX2_MEMCARDS'])
+    docs = powershell("[Environment]::GetFolderPath('MyDocuments')").stdout.strip()
+    if not docs:
+        return None
+    return Path(subprocess.run(['wslpath', '-u', docs], capture_output=True, text=True).stdout.strip()) / 'PCSX2' / 'memcards'
+
+
+def wait_for_card_flush(folder, quiet=5, limit=90):
+    """PCSX2 writes memory card files to disk some seconds after the game saves; wait until none has
+    changed for `quiet` seconds, so closing the emulator cannot interrupt a write."""
+    if not folder or not folder.is_dir():
+        print('  memory card folder not found; not waiting for card writes')
+        return
+    start = time.time()
+    while time.time() - start < limit:
+        newest = max((f.stat().st_mtime for f in folder.iterdir() if f.is_file()), default=0)
+        if time.time() - newest >= quiet:
+            return
+        time.sleep(1)
+    print(f'  memory card files still changing after {limit}s')
+
+
+def close(pid, grace=30):
     """Ask the emulator started by this run to close; force-stop only that process if it does not."""
-    powershell(f'$p = Get-Process -Id {pid} -ErrorAction SilentlyContinue; if ($p) {{ [void]$p.CloseMainWindow(); '
-               f'if (-not $p.WaitForExit({grace * 1000})) {{ Stop-Process -Id {pid} -Force }} }}')
+    result = powershell(f'$p = Get-Process -Id {pid} -ErrorAction SilentlyContinue; if ($p) {{ [void]$p.CloseMainWindow(); '
+                        f'if (-not $p.WaitForExit({grace * 1000})) {{ Stop-Process -Id {pid} -Force; "forced" }} }}')
+    if 'forced' in result.stdout:
+        print(f'  PCSX2 did not close within {grace}s and was stopped')
 
 
 def linux_main(args):
@@ -170,8 +201,16 @@ def linux_main(args):
     print(f'  PCSX2 started (pid {pid})', flush=True)
 
     cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--pad', hex(pad), '--entry', hex(entry), '--entry-word', hex(word),
-           '--test', args.test, '--timeout', str(args.timeout), '--words', args.words] + (['--load', args.load] if args.load else [])
-    rc = subprocess.run(cmd).returncode
+           '--test', args.test, '--timeout', str(args.timeout), '--words', args.words, '--cycles', str(args.cycles)] + (['--load', args.load] if args.load else [])
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
+    for line in proc.stdout:
+        if line.startswith('ALLOC '):
+            _, addr, count, size = line.split()
+            where = subprocess.run([str(NM).replace('-nm', '-addr2line'), '-f', '-C', '-e', str(ELF), addr],
+                                   capture_output=True, text=True).stdout.split('\n')[0]
+            line = f'  live: {size} bytes in {count} blocks from {where} ({addr})\n'
+        print(line, end='', flush=True)
+    rc = proc.wait()
     if args.shot:
         screenshot(Path(args.shot))
 
@@ -181,6 +220,7 @@ def linux_main(args):
     if alarms:
         rc = rc or 1
     if not args.keep:
+        wait_for_card_flush(memcard_dir())
         close(pid)
     print('PASS' if rc == 0 else 'FAIL')
     return rc
@@ -283,6 +323,8 @@ def pine_main(args):
     # crt0 clears .bss after the load, so keep arming until the scene loop has reported a scene
     def arm():
         hook['magic'] = MAGIC
+        if args.test == 'saveext':
+            hook['testSaveDir'] = 1  # card saves go to the test-only directory
         if args.load:
             vol, slot = load_target(args.load)
             hook['bootVolume'] = vol
@@ -347,7 +389,9 @@ def pine_main(args):
                 return 1
             result = hook['result']
             if result != 1:
-                print(f'  {name} check failed: {SAVE_EXT_ERRORS.get(result, result)}')
+                detail = hook['checkDetail'] & 0xFFFFFFFF
+                print(f'  {name} check failed: {SAVE_EXT_ERRORS.get(result, result)} '
+                      f'(step {hook["checkStep"]}, result {detail >> 16:#x}, status {detail & 0xFFFF})')
                 return 1
             print(f'  {name} check passed')
     elif args.test in ('town', 'field', 'dungeon', 'relogin'):
@@ -374,22 +418,44 @@ def pine_main(args):
         if args.test == 'town':
             return 0
         if args.test == 'relogin':
-            # Log out and back in several times; memory in use at the settled desktop must not grow
+            # Log out and back in; allocations are tagged with the login they were made in, so any
+            # still alive from the middle logins after later ones are reported with their callers
+            hook['trackAllocs'] = 1
             used = []
-            for login in range(4):
+            for login in range(args.cycles):
                 serial = hook['sceneSerial']
                 hook['command'] = CMD_LOG_OUT
                 if not wait('desktop', lambda: hook['sceneSerial'] != serial and hook['desktopIdle'] == 1, args.timeout, hook):
                     return 1
                 frames = hook['frames']
-                wait('', lambda: hook['frames'] > frames + 120, 30, hook)
+                if not wait('', lambda: hook['frames'] > frames + 120, 30, hook):
+                    print('  desktop did not settle')
+                    return 1
                 used.append(hook['heapUsed'])
                 print(f"  logout {login + 1}: GCMN release ran {hook['overlayReleases']} times, last freed {hook['overlayFreed']} bytes")
-                if login < 3 and not enter('town ready', CMD_ENTER_WORLD):
-                    return 1
+                if login < args.cycles - 1:
+                    hook['allocCycle'] = login + 1
+                    if not enter('town ready', CMD_ENTER_WORLD):
+                        return 1
             print('  heap in use at the desktop after each logout:', ', '.join(str(u) for u in used))
-            if hook['overlayReleases'] < 4 or hook['overlayFreed'] <= 0:
+            if hook['overlayReleases'] < args.cycles or hook['overlayFreed'] <= 0:
                 print('  GCMN did not release its memory before being replaced')
+                return 1
+            # Logins 2 .. n-2 (the first warms caches; the last has not been followed by a logout)
+            first, last = 2, args.cycles - 2
+            if run(CMD_ALLOC_CENSUS, first | last << 16) != 1:
+                print('  allocation census failed')
+                return 1
+            leaked = 0
+            for i in range(8):
+                if hook[f'censusCaller{i}']:
+                    print(f"ALLOC {hook[f'censusCaller{i}']:#x} {hook[f'censusCount{i}']} {hook[f'censusBytes{i}']}")
+                    leaked += hook[f'censusBytes{i}']
+            if hook['allocOverflow']:
+                print('  allocation table overflowed; census incomplete')
+                return 1
+            if leaked:
+                print(f'  {leaked} bytes allocated during logins {first}-{last} are still alive')
                 return 1
             return 0
         w = [int(x) for x in args.words.split(',')]
@@ -418,6 +484,7 @@ def main():
     ap.add_argument('--test', choices=('desktop', 'saveext', 'town', 'field', 'dungeon', 'bbs', 'relogin'), default='desktop')
     ap.add_argument('--timeout', type=int, default=180)
     ap.add_argument('--load', metavar='VOL:SLOT', help='boot from a save instead of a new game; VOL 1-3 retail directories, 4 IMOQ; SLOT 1-12')
+    ap.add_argument('--cycles', type=int, default=6, help='logouts for --test relogin')
     ap.add_argument('--words', default='0,13,26', help='Chaos Gate word IDs for --test field')
     ap.add_argument('--keep', action='store_true', help='leave the emulator running')
     ap.add_argument('--shot', metavar='PNG', help='save a screenshot of the screen when the test ends')

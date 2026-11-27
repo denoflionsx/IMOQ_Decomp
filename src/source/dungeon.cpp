@@ -206,13 +206,15 @@ static inline void StoreGimmickPosition(DUNGEON* d, float* pos, float* dirc, int
 {
     int i;
 
-    for (i = 0; i < d->maxFloor * 75; i++) {
+    for (i = 0; i < std::ssize(d->gimPos); i++) {
         if (d->gimPos[i].type == -1) {
             break;
         }
     }
+    if (i == std::ssize(d->gimPos)) {
+        d->gimPos.push_back({}); // retail wrote past a full table here
+    }
 
-    // Retail: no check for a full gimPos
     sceVu0CopyVector(d->gimPos[i].pos, pos);
     sceVu0CopyVector(d->gimPos[i].dirc, dirc);
     d->gimPos[i].floor = d->level;
@@ -242,7 +244,7 @@ static inline int TakeGimmickPosition(DUNGEON* d, int type)
 {
     int i;
 
-    for (i = 0; i < d->maxFloor * 75; i++) {
+    for (i = 0; i < std::ssize(d->gimPos); i++) {
         if (d->gimPos[i].type == type) {
             d->gimPos[i].type = -1;
             return i;
@@ -3872,10 +3874,7 @@ DUNGEON::DUNGEON(int c)
     directLight = 0;
     roomlight.clear();
 
-    gimPos = new GIMPOS[maxFloor * 75];
-    for (i = 0; i < maxFloor * 75; ++i) {
-        gimPos[i].type = -1;
-    }
+    gimPos.clear();
 
     type = worldman->GetDungeonType();
     if (worldman->texType == 1) {
@@ -4250,7 +4249,6 @@ DUNGEON::~DUNGEON()
     cc3d->DelLightGrp(envLight[0]);
     delete envLight[0];
 
-    delete[] gimPos;
 
     delete map;
     delete map1;
