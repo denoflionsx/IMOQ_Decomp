@@ -1142,7 +1142,7 @@ void ccOpening_Control::PlayOption()
         }
         break;
     case 1:
-        dtMenu->openReqNum = 1;
+        dtMenu->openReqNum = kDtMenuTitleOption;
         m_OptAct++;
         break;
     case 2:

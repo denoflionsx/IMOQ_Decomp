@@ -53,7 +53,7 @@ static signed short defOptionMenu[10] = { 7, 9, 7, 2, 3, 4, 5, 10, 11, 6 };
 static signed short defTitleOptionMenu[9] = { 5, 9, 6, 2, 3, 4, 5, 10, 11 };
 static signed short defDialogMenu[5] = { 11, 6, 2, -1, -1 };
 static signed short defNothingMenu[3] = { 4, 0, 0 };
-static ccMenuElement dtMenuElementData[13] = {
+static ccMenuElement dtMenuElementData[] = {
     { "Options", "OPTION", defOptionMenu },
     { "Options", 0, defTitleOptionMenu },
     { "Controller", 0, defNothingMenu },
@@ -68,6 +68,7 @@ static ccMenuElement dtMenuElementData[13] = {
     { "Movie Text", 0, defNothingMenu },
     { 0, 0, defNothingMenu },
 };
+static_assert(std::size(dtMenuElementData) == kDtMenuCount);
 static void ccThDtMenuDelete(void* p)
 {
     delete (ccDtMenu*)p;
@@ -175,7 +176,7 @@ void ccDtMenu::InitMenuList()
 {
     int i;
 
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < kDtMenuCount; i++) {
         INIT_MENU_LIST_ENTRY(menuListDt[i], dtMenuElementData[i]);
     }
 }
@@ -298,25 +299,25 @@ void ccDtMenu::Disp()
 void ccDtMenu::ExceptionDisp()
 {
     switch (menu) {
-    case 2:
+    case kDtMenuController:
         ControllerMenuDisp();
         break;
-    case 3:
+    case kDtMenuVibration:
         VibrationMenuDisp();
         break;
-    case 4:
+    case kDtMenuScreen:
         ScreenMenuDisp();
         break;
-    case 5:
+    case kDtMenuSound:
         SoundMenuDisp();
         break;
-    case 9:
+    case kDtMenuSave:
         SaveMenuDisp();
         break;
-    case 10:
+    case kDtMenuVoice:
         VoiceMenuDisp();
         break;
-    case 11:
+    case kDtMenuStrwin:
         StrwinMenuDisp();
         break;
     }
@@ -348,7 +349,7 @@ void ccDtMenu::OpenMenu(short n)
             DecFlip(game->layer);
         }
 
-        if (menu != 7) {
+        if (menu != kDtMenuFade) {
             ccSeOn(0x10);
         }
     }
@@ -488,46 +489,46 @@ void ccThDtMenu(void* data)
         case -1:
             if (game->enableReset && game->GetStatus() != 1 && (ccSys->pad[0].push & SCE_PADstart) && !dtMenu->forbid && eventMng->CheckOperate(11, 0)
                 && eventMng->CheckOperate(0x1C, 0)) {
-                dtMenu->OpenMenu(0);
+                dtMenu->OpenMenu(kDtMenuOption);
             }
             break;
-        case 0:
+        case kDtMenuOption:
             dtMenu->SystemMenu();
             break;
-        case 1:
+        case kDtMenuTitleOption:
             dtMenu->SystemMenu();
             break;
-        case 2:
+        case kDtMenuController:
             dtMenu->ControllerMenu();
             break;
-        case 3:
+        case kDtMenuVibration:
             dtMenu->VibrationMenu();
             break;
-        case 4:
+        case kDtMenuScreen:
             dtMenu->ScreenMenu();
             break;
-        case 5:
+        case kDtMenuSound:
             dtMenu->SoundMenu();
             break;
-        case 6:
+        case kDtMenuReset:
             dtMenu->ResetMenu();
             break;
-        case 10:
+        case kDtMenuVoice:
             dtMenu->VoiceMenu();
             break;
-        case 11:
+        case kDtMenuStrwin:
             dtMenu->StrwinMenu();
             break;
-        case 7:
+        case kDtMenuFade:
             dtMenu->FadeMenu();
             break;
-        case 8:
+        case kDtMenuSaveSelect:
             dtMenu->SaveSelMenu();
             break;
-        case 9:
+        case kDtMenuSave:
             dtMenu->SaveMenu();
             break;
-        case 12:
+        case kDtMenuIdle:
             break;
         }
 
@@ -1789,7 +1790,7 @@ void ccDtMenu::SaveSelMenu()
                 }
             }
             else {
-                menuNext = 9;
+                menuNext = kDtMenuSave;
                 menuListDt[menuNext].prev = menu;
                 proccess = 0;
                 waitCount = 0;
