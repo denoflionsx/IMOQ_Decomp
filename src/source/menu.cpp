@@ -1844,7 +1844,7 @@ void ccMenuCtrl::Disp()
             font->SetType(2);
             SetSpriteColor0(font, ccSpriteColorTable[22]);
             SetFontAlpha(font, targetAlpha);
-            if (cmndt->maxHP > 9999) {
+            if (cmndt->maxHP > imoq::kMaxHP) {
                 mhp = cmndt->HP % 10000;
                 str[0] = cheatHpStr[mhp / 1000];
                 mhp %= 1000;
@@ -1869,15 +1869,7 @@ void ccMenuCtrl::Disp()
                 font->MakePacketStr((char*)str, 0);
             }
             else {
-                if (cmndt->maxHP > 999) {
-                    n1 = 4;
-                }
-                else if (cmndt->maxHP > 99) {
-                    n1 = 3;
-                }
-                else {
-                    n1 = 2;
-                }
+                n1 = std::max(2, imoq::DecimalDigits(cmndt->maxHP));
 
                 font->SetDrawPos(75 - (n1 - 2) * 10, 132);
                 font->MakeNum(0, n1, cmndt->HP);
@@ -1907,15 +1899,7 @@ void ccMenuCtrl::Disp()
                     menuWindow->MakePacket(0, 1);
                 }
 
-                if (cmndt->maxSP > 999) {
-                    n1 = 4;
-                }
-                else if (cmndt->maxSP > 99) {
-                    n1 = 3;
-                }
-                else {
-                    n1 = 2;
-                }
+                n1 = std::max(2, imoq::DecimalDigits(cmndt->maxSP));
 
                 font->SetDrawPos(75 - (n1 - 2) * 10, 154);
                 font->MakeNum(0, n1, cmndt->SP);
@@ -2885,30 +2869,14 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     font->SetType(2);
     font->SetColor(ccGetNowMaxColor(hp, mhp));
     font->SetAlpha(a);
-    if (mhp > 999) {
-        n0 = 4;
-    }
-    else if (mhp > 99) {
-        n0 = 3;
-    }
-    else {
-        n0 = 2;
-    }
+    n0 = std::max(2, imoq::DecimalDigits(mhp));
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 38.0f + y);
     font->MakeNum(0, n0, hp);
     font->MakePacketStr((char*)menuSlashStr, 0);
     font->MakeNum(0, n0, mhp);
     font->SetColor(ccGetNowMaxColor(sp, msp));
     font->SetAlpha(a);
-    if (msp > 999) {
-        n0 = 4;
-    }
-    else if (msp > 99) {
-        n0 = 3;
-    }
-    else {
-        n0 = 2;
-    }
+    n0 = std::max(2, imoq::DecimalDigits(msp));
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 66.0f + y);
     font->MakeNum(0, n0, sp);
     font->MakePacketStr((char*)menuSlashStr, 0);
@@ -10560,13 +10528,13 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
     tune = eqp->elm;
 
     eqp = ccGetEquipBodyParam(eq.body);
-    ccAddParamElement(&tune, &eqp->elm, 999, -999);
+    ccAddParamElement(&tune, &eqp->elm, imoq::kMaxStat, -imoq::kMaxStat);
 
     eqp = ccGetEquipLegParam(eq.leg);
-    ccAddParamElement(&tune, &eqp->elm, 999, -999);
+    ccAddParamElement(&tune, &eqp->elm, imoq::kMaxStat, -imoq::kMaxStat);
 
     eqp = ccGetEquipArmParam(eq.arm);
-    ccAddParamElement(&tune, &eqp->elm, 999, -999);
+    ccAddParamElement(&tune, &eqp->elm, imoq::kMaxStat, -imoq::kMaxStat);
 
     switch (b->job) {
     case 0:
@@ -10588,11 +10556,11 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
         eqp = ccGetEquipWeapon6Param(eq.weapon);
         break;
     }
-    ccAddParamElement(&tune, &eqp->elm, 999, -999);
+    ccAddParamElement(&tune, &eqp->elm, imoq::kMaxStat, -imoq::kMaxStat);
 
-    ccAddParamElement(real, &tune, 999, -999);
+    ccAddParamElement(real, &tune, imoq::kMaxStat, -imoq::kMaxStat);
 
-    ccAddParamElement(real, &b->temp, 999, -999);
+    ccAddParamElement(real, &b->temp, imoq::kMaxStat, -imoq::kMaxStat);
 }
 
 // Equipment detail page

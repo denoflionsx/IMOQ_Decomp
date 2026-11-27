@@ -3945,7 +3945,7 @@ int ccAI::CurePoisonSPC()
     ccSpcChar* cp;
     ccSpcChar* tp;
     ccCondition* cd;
-    mhp = 9999;
+    mhp = imoq::kMaxHP;
     tp = 0;
 
     if (selfFlag) {
@@ -4043,7 +4043,7 @@ int ccAI::CurePoisonCurseSPC(int danger)
     ccSpcChar* cp;
     ccSpcChar* tp;
     ccCondition* cd;
-    mhp = 9999;
+    mhp = imoq::kMaxHP;
     tp = 0;
 
     if (selfFlag) {
@@ -5224,7 +5224,7 @@ int ccAI::CheckHealHpSkill()
                         chp = 400;
                         break;
                     default:
-                        chp = 9999;
+                        chp = imoq::kMaxHP;
                         break;
                     }
 
@@ -5378,7 +5378,7 @@ int ccAI::SearchHealSkill(ccChar* tp)
 {
     int nhp;
     int rhp;
-    int thp = 9999, mhp = 0;
+    int thp = imoq::kMaxHP, mhp = 0;
     int i;
     int m = -1, n = m, result = 0;
     ccSkillList sl;
@@ -10443,7 +10443,7 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
     ccSpcChar* tp;
     ccSpcChar* cp;
     ccSpcChar* op;
-    mhp = 9999;
+    mhp = imoq::kMaxHP;
     msp = 0;
     bf = 0;
     tp = 0;
@@ -10921,7 +10921,7 @@ int itemHealPoint(int iid)
         break;
     case 152:
     case 155:
-        point = 9999;
+        point = imoq::kMaxHP;
         break;
     case 295:
         point = 800;
