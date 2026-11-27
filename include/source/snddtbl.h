@@ -21,6 +21,6 @@ extern SQ_LOAD sqDataDesktop[];
 extern SQ_LOAD sqDataToppage[];
 extern SQ_LOAD sqDataEvent[];
 extern char eventPlayType[];
-extern SQ_LOAD sqDataStream[];
+SQ_LOAD* ccGetStreamSequence(int code);
 
 #endif

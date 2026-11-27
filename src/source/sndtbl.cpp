@@ -1,3 +1,4 @@
+#include <iterator>
 #include "source/sndlib.h"
 
 // Effect programs, sequence ports, volumes, streamed BGM pairs
@@ -203,7 +204,7 @@ SQTBL sqVolTblEvent[126][SequencePortCount] = {
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },   { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },   { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVolTblStream[26][SequencePortCount] = {
+static SQTBL sqVolTblStream[][SequencePortCount] = {
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } }, { { 0, 1, 0 }, { 1, 2, 0 }, { 2, 3, 0 } },       { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } }, { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },   { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
     { { 0, 1, 0 }, { 1, 2, 0 }, { 2, 3, 0 } },   { { 0, 1, 256 }, { 1, 2, 192 }, { 2, 3, 256 } }, { { 0, 1, 0 }, { 1, 2, 0 }, { 2, 3, 0 } },
@@ -237,7 +238,7 @@ CCSND_STR_BGM strBgm3200[2] = {
     { -1, -1, -1, -1, -1, 5 },
 };
 
-ccSndStrTbl strSndTbl[140] = {
+static ccSndStrTbl strSndTbl[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, strBgm0090 }, { 0, 0 }, { 0, 0 }, { 0, 0 },          { 0, 0 }, { 0, strBgm0240 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },          { 0, 0 }, { 0, 0 }, { 0, 0 },          { 0, 0 }, { 0, 0 },          { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },          { 0, 0 }, { 0, 0 }, { 0, 0 },          { 0, 0 }, { 0, 0 },          { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
@@ -250,3 +251,14 @@ ccSndStrTbl strSndTbl[140] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },          { 0, 0 }, { 0, 0 }, { 0, 0 },          { 0, 0 }, { 0, 0 },          { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, strBgm3200 },
 };
+
+ccSndStrTbl ccGetStreamSound(int code)
+{
+    return code >= 0 && code < std::size(strSndTbl) ? strSndTbl[code] : ccSndStrTbl {};
+}
+
+SQTBL* ccGetStreamVolumes(int code)
+{
+    static SQTBL silent[SequencePortCount] = { { 0, 1, 0 }, { 1, 2, 0 }, { 2, 3, 0 } };
+    return code >= 0 && code < std::size(sqVolTblStream) ? sqVolTblStream[code] : silent;
+}

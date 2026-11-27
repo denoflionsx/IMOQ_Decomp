@@ -32,12 +32,11 @@ public:
     /* 0x1C */ ccAnmIndexTbl* indexTbl;
     /* 0x20 */ unsigned int indexNum;
     /* 0x24 */ unsigned int ambient;
-    /* 0x28 */ signed short* parentTbl;
+    /* 0x28 */ int* parentTbl;
     /* 0x2C */ unsigned short flag;
-    /* 0x2E */ signed short matNum;
 
     ~ccAnmChunk();
-    void ConvLCNum2ALCNum(class ccStreamReader* readPtr, unsigned char*& dataPtr, class ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version);
+    void ConvLCNum2ALCNum(class ccStreamReader* readPtr, unsigned char*& dataPtr, class AnimationSlots& slots, unsigned short version);
 }; /* size 0x30 */
 static_assert(sizeof(ccAnmChunk) == 0x30);
 
@@ -347,21 +346,9 @@ inline void* GetSubst(ccAnm* anm, char* name)
 
 inline void AddSubstMaterial(ccAnmModifyMatAll* mma, ccMaterial* material)
 {
-    int m;
-    int n;
-
-    for (m = 0; m < mma->modifyMatNum; m++) {
-        if (ccCmpChunkName(*mma->modifyMatTbl[m].name, material->chunk->index->name)) {
-            int num = mma->modifyMatTbl[m].substNum;
-            ccMaterial** tbl = mma->modifyMatTbl[m].substTbl;
-
-            for (n = 0; n < num; n++) {
-                if (tbl[n] == material) {
-                    return;
-                }
-            }
-
-            mma->modifyMatTbl[m].substTbl[mma->modifyMatTbl[m].substNum++] = material;
+    for (auto& entry : mma->materials) {
+        if (ccCmpChunkName(entry.name, material->chunk->index->name)) {
+            entry.Bind(material);
             return;
         }
     }

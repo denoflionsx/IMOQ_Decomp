@@ -1,7 +1,7 @@
 #ifndef BOSSEFF_H
 #define BOSSEFF_H
 
-#include "msl_vector.h"
+#include "imoq/vector.h"
 #include "source/areabk0.h"
 #include "source/boss.h"
 #include "source/particle.h"
@@ -1193,7 +1193,7 @@ class ccBossEffManager {
 public:
     ccBossEffCinemaFade* m_cinema;
     ccBossBlur m_blur;
-    std::vector<ccIBossEff*> m_effTbl;
+    imoq::Vector<ccIBossEff*> m_effTbl;
     unsigned char m_bInitialized;
 
     ccBossEffManager();

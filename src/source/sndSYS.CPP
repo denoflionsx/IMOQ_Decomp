@@ -817,7 +817,7 @@ int ccSndSQLoad(int param)
         ccSnd->playtype = 0;
         break;
     case 6:
-        sqData = &sqDataStream[ccGetStreamCode()];
+        sqData = ccGetStreamSequence(ccGetStreamCode());
         ccSnd->battleField = 0;
         ccSnd->playtype = 0;
         break;
@@ -832,13 +832,7 @@ int ccSndSQLoad(int param)
 
     ccSndCmd3(0x300, ccSnd->playtype);
 
-    if (!sqData) {
-        ccSnd->sqNum = 0;
-        ccPortVolSet(0, hdSynPortVol[0]);
-        ccSnd->initAfterLoad();
-        return -1;
-    }
-    if (sqData->ofs == -1) {
+    if (!sqData || sqData->ofs == -1) {
         ccSnd->sqNum = 0;
         ccPortVolSet(0, hdSynPortVol[0]);
         ccSnd->initAfterLoad();
@@ -940,7 +934,7 @@ int ccSndSQLoad(int param)
         sq = sqVolTblEvent[game->field];
         break;
     case 6:
-        sq = sqVolTblStream[ccGetStreamCode()];
+        sq = ccGetStreamVolumes(ccGetStreamCode());
         break;
     case 7:
         sq = sqVolTblTitle[0];
@@ -1321,7 +1315,10 @@ void ccSndChangeData(WaveData* wave, int oldNum)
         sqData = &sqDataTown[wave->bgNum];
         break;
     case 6:
-        sqData = &sqDataStream[wave->bgNum];
+        sqData = ccGetStreamSequence(wave->bgNum);
+        if (!sqData || sqData->ofs == -1) {
+            return;
+        }
         break;
     case 1:
         sqData = &sqDataDesktop[wave->bgNum];
@@ -1422,7 +1419,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
         sq = sqVolTblEvent[wave->bgNum];
         break;
     case 6:
-        sq = sqVolTblStream[wave->bgNum];
+        sq = ccGetStreamVolumes(wave->bgNum);
         break;
     case 7:
         sq = sqVolTblTitle[0];
@@ -1535,7 +1532,7 @@ void ccSound::strSeInit(int code)
 {
     int i;
 
-    strsndtbl = strSndTbl[code];
+    strsndtbl = ccGetStreamSound(code);
 
     for (i = 0; i < 4; i++) {
         loopNum[i][0] = -1;

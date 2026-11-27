@@ -285,6 +285,7 @@ def repack_data_bin(
     build_dir: Path,
     lib: ctypes.CDLL,
     workers: int,
+    table_dir: Path,
 ) -> None:
     t0 = time.monotonic()
     data_ext = q_map["DATA/DATA.BIN"]
@@ -359,7 +360,7 @@ def repack_data_bin(
     for i in range(0, len(new_cat_offsets), 10):
         chunk = ", ".join(f"0x{x:08X}" for x in new_cat_offsets[i : i + 10])
         ofs_lines.append(chunk + ",\n")
-    write_if_changed(ROOT / "include/source/datatbl_offsets.inc", "".join(ofs_lines))
+    write_if_changed(table_dir / "datatbl_offsets.inc", "".join(ofs_lines))
 
     # Write include/source/datatbl_files.inc
     f_lines = ["// DATA.BIN files per category: name, offset, packed (LZ4-HC) and unpacked size\n\n"]
@@ -368,7 +369,7 @@ def repack_data_bin(
         for name, rel_ofs, sz, uncomp in rows:
             f_lines.append(f'    {{ "{name}", 0x{rel_ofs:X}, {sz}, {uncomp} }},\n')
         f_lines.append("};\n\n")
-    write_if_changed(ROOT / "include/source/datatbl_files.inc", "".join(f_lines))
+    write_if_changed(table_dir / "datatbl_files.inc", "".join(f_lines))
 
     elapsed = time.monotonic() - t0
     print(
@@ -400,6 +401,7 @@ def repack_stream_bins(
     build_dir: Path,
     lib: ctypes.CDLL,
     workers: int,
+    table_dir: Path,
 ) -> None:
     t0 = time.monotonic()
     sb = manifest["stream_bins"]
@@ -614,7 +616,7 @@ def repack_stream_bins(
             out_lines.append(f"    {{ {name_tok}, 0x{r[1]:x}, {r[2]}, {r[3]}, {r[4]}, {r[5]} }},\n")
         out_lines.append("};\n\n")
 
-    write_if_changed(ROOT / "include/source/strtbl_files.inc", "".join(out_lines))
+    write_if_changed(table_dir / "strtbl_files.inc", "".join(out_lines))
     print(
         f"  ALL 6 STREAM/*.BIN TOTAL: {total_new_bytes/1048576:.1f} MiB "
         f"(was {total_old_bytes/1048576:.1f} MiB across 8 files, net {(total_new_bytes-total_old_bytes)/1048576:+.1f} MiB) in {time.monotonic()-t0:.1f}s"
@@ -638,8 +640,10 @@ def main() -> int:
     iso_maps = {k: parse_iso9660_files(p) for k, p in iso_paths.items()}
 
     lib = load_lz4_lib(build_dir)
-    repack_data_bin(manifest, iso_paths["quarantine"], iso_maps["quarantine"], build_dir, lib, args.workers)
-    repack_stream_bins(manifest, iso_paths, iso_maps, build_dir, lib, args.workers)
+    table_dir = root_dir / "include/source"
+    table_dir.mkdir(parents=True, exist_ok=True)
+    repack_data_bin(manifest, iso_paths["quarantine"], iso_maps["quarantine"], build_dir, lib, args.workers, table_dir)
+    repack_stream_bins(manifest, iso_paths, iso_maps, build_dir, lib, args.workers, table_dir)
     print("Asset repacking complete! Now run `ninja` and `ninja iso`.")
     return 0
 

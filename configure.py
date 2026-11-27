@@ -312,6 +312,13 @@ def configure(clean=False):
         python_exe = python_exe.relative_to(Path.cwd())
 
     overlays = [t for t in layout['targets'] if t != 'main']
+    # ELF-only builds can use the checked-in catalogs. With all discs available,
+    # the three consumers must see the offsets produced by this repack.
+    catalog_banks = {
+        'source/filelib': 'build/DATA/DATA.BIN',
+        'source/datatbl': 'build/DATA/DATA.BIN',
+        'source/strtbl': 'build/STREAM/STRCMNE.BIN',
+    } if all(Path(disc).is_file() for disc in DEFAULT_ISOS.values()) else {}
     by_target = {}
     compile_commands = []
 
@@ -404,6 +411,8 @@ def configure(clean=False):
                         else:
                             extra = f'-include {pch_default}'
                             implicit = [pch_default + '.gch']
+                        if unit in catalog_banks:
+                            implicit.append(catalog_banks[unit])
                         ninja.build(obj, 'cxx', src_str, implicit=implicit, variables={'extra': extra})
                         compile_commands.append({
                             'directory': str(Path.cwd()),
@@ -455,13 +464,13 @@ def configure(clean=False):
             repacked_assets,
             'repack',
             'config/retail_tables.json',
-            implicit=['tools/repack_assets.py', 'tools/lz4_hc.c'],
+            implicit=['tools/repack_assets.py', 'tools/lz4_hc.c', *DEFAULT_ISOS.values()],
         )
         ninja.build(
             'build/IMOQ.iso',
             'build_iso',
             [main_elf, *prg_outputs, *repacked_assets],
-            implicit=['tools/build_iso.py'],
+            implicit=['tools/build_iso.py', 'config/layout.toml', *layout['game'].get('standalone_ccs', [])],
         )
         ninja.build('repack', 'phony', repacked_assets)
         ninja.build('elf', 'phony', [main_elf, *prg_outputs])

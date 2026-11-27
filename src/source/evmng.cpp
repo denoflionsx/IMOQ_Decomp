@@ -7497,12 +7497,7 @@ void ccEventStream(int num, int mf)
 
     sm = 0;
     if (mf) {
-        if (saveData->parodyFlag) {
-            sm = evStrMsgTblp[num];
-        }
-        else {
-            sm = evStrMsgTbl[num];
-        }
+        sm = ccGetStreamMessages(num, saveData->parodyFlag);
     }
 
     if (sm) {

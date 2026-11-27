@@ -2340,92 +2340,16 @@ void ccDelSkill(short* sl, int n)
     }
 }
 
-// Category, item ID
-static short addItemCategoryTbl[15][2] = {
-    { 10, 24 }, { 13, 3 }, { 11, 72 }, { 12, 34 }, { 14, 22 }, { 0, 83 }, { 1, 77 }, { 2, 97 },
-    { 3, 76 },  { 4, 74 }, { 5, 77 },  { 6, 69 },  { 7, 68 },  { 8, 67 }, { 9, 68 },
-};
-
 void ccSaveData::AddItem(int pid, int ca, int iid, int n)
 {
-    ccItemList* il0;
-    ccItemList* il1;
-    ccItemList ils[40];
     if (pid == 0 && ca == 15) {
-        n += impItemList[iid];
-        if (n > 99) {
-            n = 99;
+        if (iid >= 0 && iid < std::size(impItemList)) {
+            auto& count = impItemList[iid];
+            count += std::clamp(n, -int(count), 99 - int(count));
         }
-        impItemList[iid] = n;
+        return;
     }
-    else {
-        il0 = GetItemList(pid);
-        il1 = 0;
-
-        for (int i = 0; i < 40; i++) {
-            ils[i] = *il0;
-            if (il0->id == iid && il0->category == ca) {
-                il1 = &ils[i];
-            }
-            else if (!il1 && il0->id < 0) {
-                il1 = &ils[i];
-            }
-            il0->category = -1;
-            il0->id = -1;
-            il0->num = 0;
-            il0++;
-        }
-
-        if (il1) {
-            int in;
-            il1->id = iid;
-            il1->category = ca;
-            in = il1->num;
-            in += n;
-            if (in > 99) {
-                in = 99;
-            }
-            il1->num = in;
-        }
-
-        il0 = GetItemList(pid);
-
-        for (int c = 0; c < 15; c++) {
-            ca = addItemCategoryTbl[c][0];
-
-            for (int i = 0; i < 40; i++) {
-                int ix;
-                iid = addItemCategoryTbl[c][1];
-                ix = -1;
-                for (int j = 0; j < 40; j++) {
-                    if (ca == ils[j].category) {
-                        if (ils[j].id < iid) {
-                            iid = ils[j].id;
-                            n = ils[j].num;
-                            ix = j;
-                        }
-                    }
-                }
-
-                if (ix >= 0) {
-                    ils[ix].category = -1;
-                    ils[ix].id = -1;
-                    ils[ix].num = 0;
-                    for (int j = 0; j < 40; j++) {
-                        if (il0[j].id < 0) {
-                            il0[j].category = ca;
-                            il0[j].id = iid;
-                            il0[j].num = n;
-                            break;
-                        }
-                    }
-                }
-                else {
-                    break;
-                }
-            }
-        }
-    }
+    ccAddInventoryItem({ GetItemList(pid), std::size(itemList[0]) }, ca, iid, n);
 }
 
 int ccSaveData::GetItemNum(int pid, int ca, int iid)
@@ -2436,7 +2360,7 @@ int ccSaveData::GetItemNum(int pid, int ca, int iid)
 
     ret = 0;
     if (pid == 0 && ca == 15) {
-        ret = impItemList[iid];
+        return iid >= 0 && iid < std::size(impItemList) ? impItemList[iid] : 0;
     }
     else {
         il = GetItemList(pid);
@@ -2496,6 +2420,9 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
     int i;
 
     if (pid == 0 && ca == 15) {
+        if (iid < 0 || iid >= std::size(impItemList)) {
+            return;
+        }
         n0 = impItemList[iid];
         n0 -= n;
         if (n0 < 0) {
@@ -2524,72 +2451,7 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
 
 void ccSaveData::AddPlItem(int ca, int iid, int n)
 {
-    ccItemList* il0;
-    ccItemList* il1;
-    ccItemList ils[99];
-    il0 = plItemList;
-    il1 = 0;
-
-    for (int i = 0; i < 99; i++) {
-        ils[i] = *il0;
-        if (il0->id == iid && il0->category == ca) {
-            il1 = &ils[i];
-        }
-        else if (!il1 && il0->id < 0) {
-            il1 = &ils[i];
-        }
-        il0->category = -1;
-        il0->id = -1;
-        il0->num = 0;
-        il0++;
-    }
-
-    if (il1) {
-        il1->id = iid;
-        il1->category = ca;
-        il1->num += n;
-        if (il1->num > 99) {
-            il1->num = 99;
-        }
-    }
-
-    il0 = plItemList;
-
-    for (int c = 0; c < 15; c++) {
-        ca = addItemCategoryTbl[c][0];
-
-        for (int i = 0; i < 99; i++) {
-            int ix;
-            iid = addItemCategoryTbl[c][1];
-            ix = -1;
-            for (int j = 0; j < 99; j++) {
-                if (ca == ils[j].category) {
-                    if (ils[j].id < iid) {
-                        iid = ils[j].id;
-                        n = ils[j].num;
-                        ix = j;
-                    }
-                }
-            }
-
-            if (ix >= 0) {
-                ils[ix].category = -1;
-                ils[ix].id = -1;
-                ils[ix].num = 0;
-                for (int j = 0; j < 99; j++) {
-                    if (il0[j].id < 0) {
-                        il0[j].category = ca;
-                        il0[j].id = iid;
-                        il0[j].num = n;
-                        break;
-                    }
-                }
-            }
-            else {
-                break;
-            }
-        }
-    }
+    ccAddInventoryItem(plItemList, ca, iid, n);
 }
 
 void ccSaveData::DelPlItem(int ca, int iid, int n)

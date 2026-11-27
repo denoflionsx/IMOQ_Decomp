@@ -1,8 +1,9 @@
+#include <span>
 #include "source/message.h"
 
 #include "source/strmsg_text.inc"
 
-ccEvMsgData* evStrMsgTbl[140] = {
+ccEvMsgData* evStrMsgTbl[] = {
     0, 0, 0, strMsg0090, strMsg0110, strMsg0120, 0, strMsg0150,
     strMsg0240, strMsg0250, strMsg0300, strMsg0301, strMsg0305, strMsg0350, strMsg0570, strMsg0580,
     strMsg0610, 0, 0, 0, 0, 0, 0, 0,
@@ -23,7 +24,7 @@ ccEvMsgData* evStrMsgTbl[140] = {
     strMsg_212530, strMsg_212560, strMsg_212570, 0,
 };
 
-ccEvMsgData* evStrMsgTblp[140] = {
+ccEvMsgData* evStrMsgTblp[] = {
     0, 0, 0, strMsg0090p, strMsg0110p, strMsg0120p, 0, strMsg0150p,
     strMsg0240p, strMsg0250p, strMsg0300p, strMsg0301p, strMsg0305p, strMsg0350p, strMsg0570p, strMsg0580p,
     strMsg0610p, 0, 0, 0, 0, 0, 0, 0,
@@ -43,3 +44,9 @@ ccEvMsgData* evStrMsgTblp[140] = {
     0, 0, 0, strMsg_212270, strMsg_2122A0, strMsg_212320, strMsg_2123C0, strMsg_2124E0,
     strMsg_212530, strMsg_212560, strMsg_212570, 0,
 };
+
+ccEvMsgData* ccGetStreamMessages(int code, bool parody)
+{
+    const std::span<ccEvMsgData*> tracks = parody ? std::span<ccEvMsgData*>(evStrMsgTblp) : std::span<ccEvMsgData*>(evStrMsgTbl);
+    return code >= 0 && code < tracks.size() ? tracks[code] : nullptr;
+}
