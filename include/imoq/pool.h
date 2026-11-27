@@ -15,6 +15,13 @@ public:
     {
     }
 
+    ~BlockPool()
+    {
+        for (T* block : blocks_) {
+            delete[] block;
+        }
+    }
+
     BlockPool(const BlockPool&) = delete;
     BlockPool& operator=(const BlockPool&) = delete;
 
