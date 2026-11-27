@@ -1243,59 +1243,76 @@ BG_INFO_TABLE BG_TBL_P3[8] = {
     { 0, "CMP_sfp7bac8", "CMP_sfp7clo8_1", "CMP_sfp7clo8_2", "CMP_sfp7mou8", "LGT_sfp7lig_8", "ANM_sfp7bac8a", 19.0f, 26.0f, 6.0f, 100.0f, 7800.0f, 100.0f },
 };
 static char* mapmsg[2] = { "Overall Map", "Default Map" };
-char* fieldccs[11] = {
+// Field-type tables are indexed by WORLD::fieldType.
+constexpr int kFieldTypeCount = 11;
+
+char* fieldccs[] = {
     "field_a", "field_b", "field_c", "field_d", 0, "field_g", "field_h", "field_i", "field_k", "field_m", "field_p",
 };
-char* fieldccs2[11] = {
+static_assert(std::size(fieldccs) == kFieldTypeCount);
+char* fieldccs2[] = {
     "field_a1", "field_b1", "field_c1", "field_d1", 0, "field_g1", "field_h1", "field_i1", "field_k1", "field_m1", "field_p1",
 };
-char* backccs[11] = {
+static_assert(std::size(fieldccs2) == kFieldTypeCount);
+char* backccs[] = {
     "bg_a?", "bg_b?", "bg_c?", "bg_d?", "bg_p?", "bg_g?", "bg_h?", "bg_i?", "bg_k?", "bg_m?", "bg_p?",
 };
-char* backccs2[11] = {
+static_assert(std::size(backccs) == kFieldTypeCount);
+char* backccs2[] = {
     "bg_a1_?", "bg_b1_?", "bg_c1_?", "bg_d1_?", 0, "bg_g1_?", "bg_h1_?", "bg_i1_?", "bg_k1_?", "bg_m1_?", "bg_p1_?",
 };
-char* fieldminimap[11] = {
+static_assert(std::size(backccs2) == kFieldTypeCount);
+char* fieldminimap[] = {
     "TEX_sfamap", "TEX_sfbmap", "TEX_sfcmap", "TEX_sfdmap", "TEX_sfpmap", "TEX_sfgmap", "TEX_sfhmap", "TEX_sfimap", "TEX_sfkmap", "TEX_sfmmap", "TEX_sfpmap",
 };
-NAME_TABLE BaseMeshName[11] = {
+static_assert(std::size(fieldminimap) == kFieldTypeCount);
+NAME_TABLE BaseMeshName[] = {
     { BaseMesh_A, 1 }, { BaseMesh_B, 1 }, { BaseMesh_C, 1 }, { BaseMesh_D, 1 }, { BaseMesh_P, 1 }, { BaseMesh_G, 1 },
     { BaseMesh_H, 1 }, { BaseMesh_I, 1 }, { BaseMesh_K, 1 }, { BaseMesh_M, 1 }, { BaseMesh_P, 1 },
 };
-NAME_TABLE SmallMeshName[11] = {
+static_assert(std::size(BaseMeshName) == kFieldTypeCount);
+NAME_TABLE SmallMeshName[] = {
     { SmallCoverMesh_A, 7 }, { SmallCoverMesh_B, 7 }, { SmallCoverMesh_C, 7 }, { SmallCoverMesh_D, 7 }, { SmallCoverMesh_P, 7 }, { SmallCoverMesh_G, 7 },
     { SmallCoverMesh_H, 7 }, { SmallCoverMesh_I, 7 }, { SmallCoverMesh_K, 7 }, { SmallCoverMesh_M, 7 }, { SmallCoverMesh_P, 7 },
 };
-NAME_TABLE BgMatName[11] = {
+static_assert(std::size(SmallMeshName) == kFieldTypeCount);
+NAME_TABLE BgMatName[] = {
     { BgMatName_A, 4 }, { BgMatName_B, 4 }, { BgMatName_C, 4 }, { BgMatName_D, 4 }, { BgMatName_P, 8 }, { BgMatName_G, 8 },
     { BgMatName_H, 6 }, { BgMatName_I, 8 }, { BgMatName_K, 8 }, { BgMatName_M, 8 }, { BgMatName_P, 8 },
 };
-NAME_TABLE BgMatName2[11] = {
+static_assert(std::size(BgMatName) == kFieldTypeCount);
+NAME_TABLE BgMatName2[] = {
     { BgMatName_A2, 4 }, { BgMatName_B2, 4 }, { BgMatName_C2, 4 }, { BgMatName_D2, 4 }, { BgMatName_P2, 8 }, { BgMatName_G2, 8 },
     { BgMatName_H2, 6 }, { BgMatName_I2, 8 }, { BgMatName_K2, 8 }, { BgMatName_M2, 8 }, { BgMatName_P2, 8 },
 };
-BG_TABLE BGTBL[11] = {
+static_assert(std::size(BgMatName2) == kFieldTypeCount);
+BG_TABLE BGTBL[] = {
     { BG_TBL_A, 4 }, { BG_TBL_B, 8 }, { BG_TBL_C, 4 }, { BG_TBL_D, 4 }, { BG_TBL_P, 8 }, { BG_TBL_G, 6 },
     { BG_TBL_H, 6 }, { BG_TBL_I, 8 }, { BG_TBL_K, 8 }, { BG_TBL_M, 8 }, { BG_TBL_P, 8 },
 };
-BG_TABLE BGTBL2[11] = {
+static_assert(std::size(BGTBL) == kFieldTypeCount);
+BG_TABLE BGTBL2[] = {
     { BG_TBL_A2, 4 }, { BG_TBL_B2, 4 }, { BG_TBL_C2, 4 }, { BG_TBL_D2, 4 }, { 0, 0 },         { BG_TBL_G2, 6 },
     { BG_TBL_H2, 6 }, { BG_TBL_I2, 8 }, { BG_TBL_K2, 8 }, { BG_TBL_M2, 8 }, { BG_TBL_P2, 8 },
 };
+static_assert(std::size(BGTBL2) == kFieldTypeCount);
 // Fog color and range of the normal backgrounds during the crisis
-BG_TABLE BGTBL3[11] = {
+BG_TABLE BGTBL3[] = {
     { BG_TBL_A3, 4 }, { BG_TBL_B3, 4 }, { BG_TBL_C3, 4 }, { BG_TBL_D3, 4 }, { 0, 0 },         { BG_TBL_G3, 6 },
     { BG_TBL_H3, 6 }, { BG_TBL_I3, 8 }, { BG_TBL_K3, 8 }, { BG_TBL_M3, 8 }, { BG_TBL_P3, 8 },
 };
-FOBJECT_TABLE EnterObjTABLE[11] = {
+static_assert(std::size(BGTBL3) == kFieldTypeCount);
+FOBJECT_TABLE EnterObjTABLE[] = {
     { EnterObjTBL_A, 1 }, { EnterObjTBL_B, 1 }, { EnterObjTBL_C, 1 }, { EnterObjTBL_D, 1 }, { EnterObjTBL_P, 1 }, { EnterObjTBL_G, 1 },
     { EnterObjTBL_H, 1 }, { EnterObjTBL_I, 1 }, { EnterObjTBL_K, 1 }, { EnterObjTBL_M, 1 }, { EnterObjTBL_P, 1 },
 };
-FOBJECT_TABLE KeyObjTABLE[11] = {
+static_assert(std::size(EnterObjTABLE) == kFieldTypeCount);
+FOBJECT_TABLE KeyObjTABLE[] = {
     { KeyObjTBL_A, 2 }, { KeyObjTBL_B, 2 }, { KeyObjTBL_C, 2 }, { KeyObjTBL_D, 2 }, { KeyObjTBL_P, 2 }, { KeyObjTBL_G, 2 },
     { KeyObjTBL_H, 2 }, { KeyObjTBL_I, 2 }, { KeyObjTBL_K, 2 }, { KeyObjTBL_M, 2 }, { KeyObjTBL_P, 2 },
 };
-FOBJECT_TABLE LakeObjTABLE[11] = {
+static_assert(std::size(KeyObjTABLE) == kFieldTypeCount);
+FOBJECT_TABLE LakeObjTABLE[] = {
     { KeyObjTBL_A, 2 },
     { KeyObjTBL_B, 2 },
     { (FOBJECT_INFO_TABLE*)LakeObjTBL_C, 1 },
@@ -1308,18 +1325,22 @@ FOBJECT_TABLE LakeObjTABLE[11] = {
     { (FOBJECT_INFO_TABLE*)LakeObjTBL_M, 1 },
     { (FOBJECT_INFO_TABLE*)LakeObjTBL_P, 1 },
 };
-FOBJECT_TABLE SubObjTABLE[11] = {
+static_assert(std::size(LakeObjTABLE) == kFieldTypeCount);
+FOBJECT_TABLE SubObjTABLE[] = {
     { SubObjTBL_A, 7 }, { SubObjTBL_B, 7 }, { SubObjTBL_C, 7 }, { SubObjTBL_D, 7 }, { SubObjTBL_P, 7 }, { SubObjTBL_G, 7 },
     { SubObjTBL_H, 7 }, { SubObjTBL_I, 4 }, { SubObjTBL_K, 9 }, { SubObjTBL_M, 7 }, { SubObjTBL_P, 7 },
 };
-FOBJECT_TABLE BaseObjTABLE[11] = {
+static_assert(std::size(SubObjTABLE) == kFieldTypeCount);
+FOBJECT_TABLE BaseObjTABLE[] = {
     { BaseObjTBL_A, 3 }, { BaseObjTBL_B, 3 }, { BaseObjTBL_C, 3 }, { BaseObjTBL_D, 3 }, { BaseObjTBL_P, 3 }, { BaseObjTBL_G, 3 },
     { BaseObjTBL_H, 3 }, { BaseObjTBL_I, 6 }, { BaseObjTBL_K, 3 }, { BaseObjTBL_M, 3 }, { BaseObjTBL_P, 3 },
 };
-FOBJECT_TABLE TreeObjTABLE[11] = {
+static_assert(std::size(BaseObjTABLE) == kFieldTypeCount);
+FOBJECT_TABLE TreeObjTABLE[] = {
     { TreeObjTBL_A, 3 }, { TreeObjTBL_B, 5 }, { TreeObjTBL_C, 3 }, { TreeObjTBL_D, 3 }, { TreeObjTBL_P, 3 }, { TreeObjTBL_G, 3 },
     { TreeObjTBL_H, 3 }, { TreeObjTBL_I, 3 }, { TreeObjTBL_K, 2 }, { TreeObjTBL_M, 3 }, { TreeObjTBL_P, 3 },
 };
+static_assert(std::size(TreeObjTABLE) == kFieldTypeCount);
 char* tobjCCS[5] = {
     "t1", "t2", "se3_5wh1", "t4", "t5",
 };
@@ -1520,14 +1541,18 @@ FIELDMAPICON FP_TREEOBJECT[3] = {
     { 108, 0, 12, 12, 6, 6 },
     { 120, 0, 12, 12, 6, 6 },
 };
-FIELDMAPICON* KeyIconTBL[11] = { FA_KEYOBJECT, FB_KEYOBJECT, FC_KEYOBJECT, FD_KEYOBJECT, 0,           FG_KEYOBJECT,
+FIELDMAPICON* KeyIconTBL[] = { FA_KEYOBJECT, FB_KEYOBJECT, FC_KEYOBJECT, FD_KEYOBJECT, 0,           FG_KEYOBJECT,
                                  FH_KEYOBJECT, FI_KEYOBJECT, FK_KEYOBJECT, FM_KEYOBJECT, FP_KEYOBJECT };
-FIELDMAPICON* SubIconTBL[11] = { FA_SUBOBJECT, FB_SUBOBJECT, FC_SUBOBJECT, FD_SUBOBJECT, 0,           FG_SUBOBJECT,
+static_assert(std::size(KeyIconTBL) == kFieldTypeCount);
+FIELDMAPICON* SubIconTBL[] = { FA_SUBOBJECT, FB_SUBOBJECT, FC_SUBOBJECT, FD_SUBOBJECT, 0,           FG_SUBOBJECT,
                                  FH_SUBOBJECT, FI_SUBOBJECT, FK_SUBOBJECT, FM_SUBOBJECT, FP_SUBOBJECT };
-FIELDMAPICON* BaseIconTBL[11] = { FA_BASEOBJECT, FB_BASEOBJECT, FC_BASEOBJECT, FD_BASEOBJECT, 0, FG_BASEOBJECT, FH_BASEOBJECT,
+static_assert(std::size(SubIconTBL) == kFieldTypeCount);
+FIELDMAPICON* BaseIconTBL[] = { FA_BASEOBJECT, FB_BASEOBJECT, FC_BASEOBJECT, FD_BASEOBJECT, 0, FG_BASEOBJECT, FH_BASEOBJECT,
                                   FI_BASEOBJECT, FK_BASEOBJECT, FM_BASEOBJECT, FP_BASEOBJECT };
-FIELDMAPICON* TreeIconTBL[11] = { FA_TREEOBJECT, FB_TREEOBJECT, FC_TREEOBJECT, FD_TREEOBJECT, 0, FG_TREEOBJECT, FH_TREEOBJECT,
+static_assert(std::size(BaseIconTBL) == kFieldTypeCount);
+FIELDMAPICON* TreeIconTBL[] = { FA_TREEOBJECT, FB_TREEOBJECT, FC_TREEOBJECT, FD_TREEOBJECT, 0, FG_TREEOBJECT, FH_TREEOBJECT,
                                   FI_TREEOBJECT, FK_TREEOBJECT, FM_TREEOBJECT, FP_TREEOBJECT };
+static_assert(std::size(TreeIconTBL) == kFieldTypeCount);
 char* field_i_etcObj[3] = {
     "CMP_sfi1tow1_a00",
     "CMP_sfi2tow1_a00",
