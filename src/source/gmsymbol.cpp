@@ -60,7 +60,7 @@ public:
 
     void stopFire()
     {
-        for (int i = 0; i < 40; i++) {
+        for (int i = 0; i < std::ssize(symFire); i++) {
             ccSymFire* fr = &symFire[i];
 
             fr->status = 0;
@@ -69,7 +69,7 @@ public:
 
     void mainFire(int sw)
     {
-        for (int i = 0; i < 40; i++) {
+        for (int i = 0; i < std::ssize(symFire); i++) {
             ccSymFire* fr = &symFire[i];
 
             if (fr->status) {
