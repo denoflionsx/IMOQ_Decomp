@@ -1078,7 +1078,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     case 5: {
         ccEvPointNum* eos = (ccEvPointNum*)eot;
         eot = (signed short*)(eos + 1);
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < std::ssize(evPoint); i++) {
             ccEvPoint* p = this->GetEvPoint(i);
             if (p->evnum == eos->num) {
                 currentOpen.scene.floor = p->floor;
@@ -1322,7 +1322,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvPointNum) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                for (i = 0; i < 16; i++) {
+                for (i = 0; i < std::ssize(evPoint); i++) {
                     ccEvPoint* p = this->GetEvPoint(i);
 
                     if (p->evnum == eos->num) {
@@ -1544,7 +1544,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 }
                 case 1:
                 case 2:
-                    for (int i = 0; i < 16; i++) {
+                    for (int i = 0; i < std::ssize(evPos); i++) {
                         ccEvPos* ep = this->GetEvPos(i);
 
                         if (ep->posnum == ((ccEvMarker*)eos_p)->marker) {
@@ -2994,7 +2994,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 case 1:
                 case 2:
-                    for (int i = 0; i < 16; i++) {
+                    for (int i = 0; i < std::ssize(evPos); i++) {
                         ccEvPos* ep = this->GetEvPos(i);
 
                         if (ep->posnum == eos->marker) {
@@ -3094,7 +3094,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 case 1:
                 case 2:
-                    for (int i = 0; i < 16; i++) {
+                    for (int i = 0; i < std::ssize(evPos); i++) {
                         ccEvPos* ep = this->GetEvPos(i);
 
                         if (ep->posnum == eos->marker) {
@@ -3199,7 +3199,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 case 1:
                 case 2:
-                    for (int i = 0; i < 16; i++) {
+                    for (int i = 0; i < std::ssize(evPos); i++) {
                         ccEvPos* ep = this->GetEvPos(i);
 
                         if (ep->posnum == eos->marker) {
@@ -3835,7 +3835,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         }
                         case 1:
                         case 2:
-                            for (int i = 0; i < 16; i++) {
+                            for (int i = 0; i < std::ssize(evPos); i++) {
                                 ccEvPos* ep = this->GetEvPos(i);
 
                                 if (ep->posnum == eos->marker) {
@@ -4197,7 +4197,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                     case 1:
                     case 2:
-                        for (int i = 0; i < 16; i++) {
+                        for (int i = 0; i < std::ssize(evPos); i++) {
                             ccEvPos* ep = this->GetEvPos(i);
 
                             if (ep->posnum == eos->marker) {
@@ -4386,7 +4386,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                     case 1:
                     case 2:
-                        for (int i = 0; i < 16; i++) {
+                        for (int i = 0; i < std::ssize(evPos); i++) {
                             ccEvPos* ep = this->GetEvPos(i);
 
                             if (ep->posnum == eos->marker) {
@@ -4527,7 +4527,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     case 1:
                     case 2:
                         if (eos->marker >= 0) {
-                            for (int i = 0; i < 16; i++) {
+                            for (int i = 0; i < std::ssize(evPos); i++) {
                                 ccEvPos* ep = this->GetEvPos(i);
 
                                 if (ep->posnum == eos->marker) {
@@ -4584,7 +4584,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                     case 1:
                     case 2:
-                        for (int i = 0; i < 16; i++) {
+                        for (int i = 0; i < std::ssize(evPos); i++) {
                             ccEvPos* ep = this->GetEvPos(i);
 
                             if (ep->posnum == eos->marker) {
@@ -4764,7 +4764,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccChar* ch = GetEnemy(eos->code);
 
                 if (ch) {
-                    for (int i = 0; i < 16; i++) {
+                    for (int i = 0; i < std::ssize(evPos); i++) {
                         ccEvPos* ep = this->GetEvPos(i);
 
                         if (ep->posnum == eos->marker) {
@@ -5458,7 +5458,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                for (int i = 0; i < 16; i++) {
+                for (int i = 0; i < std::ssize(evPoint); i++) {
                     ccEvPoint* p = this->GetEvPoint(i);
 
                     if (p->evnum == eos->num) {
@@ -6441,13 +6441,13 @@ ccEntryObj* ccEvent::GetEnemy(int code)
 int ccEvent::AddTarget(ccEvTarget* e)
 {
     int ret = -1;
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(target); i++) {
         ccEvTarget* t = GetTarget(i);
         if (t->type == e->type && t->code == e->code) {
             return -1;
         }
     }
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(target); i++) {
         ccEvTarget* t = GetTarget(i);
         if (t->type == -1) {
             *t = *e;
@@ -6463,7 +6463,7 @@ void ccEvent::DelTarget(ccEvTarget* e)
     int i;
     ccEvTarget* t;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(target); i++) {
         t = GetTarget(i);
         if (t->type == e->type && t->code == e->code) {
             t->type = -1;
@@ -6480,7 +6480,7 @@ int ccEvent::AddEntry(ccEvEntry* e)
     ccEvEntry* ent;
 
     ret = -1;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(entry); i++) {
         ent = GetEntry(i);
         if (ent->type == -1) {
             *ent = *e;
@@ -6498,7 +6498,7 @@ int ccEvent::AddEntryMc(ccEvEntryMc* e)
     ccEvEntryMc* ent;
 
     ret = -1;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(entryMc); i++) {
         ent = GetEntryMc(i);
         if (ent->type == -1) {
             *ent = *e;
@@ -6511,13 +6511,13 @@ int ccEvent::AddEntryMc(ccEvEntryMc* e)
 
 void ccEvent::AddAreaCode(ccEvAreaCode* e)
 {
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(areaCode); i++) {
         ccEvAreaCode* ac = GetAreaCode(i);
         if (ac->code == e->code && ac->except == e->except) {
             return;
         }
     }
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(areaCode); i++) {
         ccEvAreaCode* ac = GetAreaCode(i);
         if (ac->code < 0) {
             *ac = *e;
@@ -6560,7 +6560,7 @@ int ccEvent::CheckAreaCode(signed short c0, signed short c1, signed short c2)
     areaCodeSet[2] = c2;
     ret = 1;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(areaCode); i++) {
         t = GetAreaCode(i);
 
         sv = cc = bc = ac = -1;
@@ -6613,7 +6613,7 @@ int ccEvent::CheckOperate(int num, int flag)
             if (cmndTarget) {
                 operateTarget = cmndTarget;
                 b = operateTarget->GetBaseParam();
-                for (i = 0; i < 16; i++) {
+                for (i = 0; i < std::ssize(target); i++) {
                     t = this->GetTarget(i);
                     if ((b->type & (1 << t->type)) && b->id == t->code) {
                         ret = 0;
@@ -6682,7 +6682,7 @@ void ccEvent::DelOperate(int num, int except, int sf)
 
 void ccEvent::SetEventPos(int floor, int block, int posnum, float dirc, float* pos)
 {
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(evPos); i++) {
         ccEvPos* ep = GetEvPos(i);
         if (ep->posnum < 0) {
             ep->floor = floor;
@@ -7757,7 +7757,7 @@ void ccEntryEventMng()
     if (game->field == 126) {
         return;
     }
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(eventMng->entry); i++) {
         ccEvEntry* ent = eventMng->GetEntry(i);
 
         if (ent->type != -1) {
@@ -7787,7 +7787,7 @@ void ccEntryEventMng()
                             case 2: {
                                 ccEvPos* ep = 0;
 
-                                for (int i = 0; i < 16; i++) {
+                                for (int i = 0; i < std::ssize(eventMng->evPos); i++) {
                                     ep = eventMng->GetEvPos(i);
                                     if (ep->posnum == ent->marker) {
                                         sceVu0CopyVector(pos, ep->pos);
@@ -7827,7 +7827,7 @@ void ccEntryEventMng()
             else if (t & 0x60) {
                 ccEvPos* ep = 0;
 
-                for (int i = 0; i < 16; i++) {
+                for (int i = 0; i < std::ssize(eventMng->evPos); i++) {
                     ep = eventMng->GetEvPos(i);
                     if (ep->posnum == ent->marker) {
                         break;
@@ -7916,7 +7916,7 @@ void ccEntryEventMng()
                         case 2: {
                             ccEvPos* ep = 0;
 
-                            for (int i = 0; i < 16; i++) {
+                            for (int i = 0; i < std::ssize(eventMng->evPos); i++) {
                                 ep = eventMng->GetEvPos(i);
                                 if (ep->posnum == ent->marker) {
                                     break;
@@ -7953,14 +7953,14 @@ void ccEntryEventMng()
         }
     }
 
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(eventMng->entryMc); i++) {
         ccEvEntryMc* ent = eventMng->GetEntryMc(i);
 
         if (ent->type != -1) {
             if (ent->type == 0 || ent->type == 1) {
                 ccEvPos* ep = 0;
 
-                for (int i = 0; i < 16; i++) {
+                for (int i = 0; i < std::ssize(eventMng->evPos); i++) {
                     ep = eventMng->GetEvPos(i);
                     if (ep->posnum == ent->marker) {
                         break;
@@ -8081,7 +8081,7 @@ void ccRegisterEventMng(int flag)
     default:
     case 0: {
         int de = 0;
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < std::ssize(eventMng->entry); i++) {
             ccEvEntry* ent = eventMng->GetEntry(i);
             int t = ent->type;
             if (t != -1) {
@@ -8101,7 +8101,7 @@ void ccRegisterEventMng(int flag)
     ccRegisterRegularGimmick();
     ccRegisterRegularNpc();
 
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(eventMng->entry); i++) {
         ccEvEntry* ent = eventMng->GetEntry(i);
         int t = ent->type;
         if (t != -1) {
@@ -8127,7 +8127,7 @@ void ccRegisterEventMng(int flag)
         }
     }
 
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(eventMng->entryMc); i++) {
         ccEvEntryMc* ent = eventMng->GetEntryMc(i);
         if (ent->type != -1) {
             int lid;
@@ -8362,7 +8362,7 @@ static void ccRegisterRandomNpc(int entNum)
     static int extraNpc[6] = { 180, 181, 183, 182, 120, 121 };
 
     if (game->area == 0) {
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < std::ssize(eventMng->registNpc); i++) {
             SetRegistNpc(eventMng, i, -1);
         }
 
