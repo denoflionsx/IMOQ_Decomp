@@ -48,10 +48,10 @@ public:
     /* 0x50 */ int roomNumber;
     /* 0x54 */ unsigned char oldDirec;
 
-    FOOT(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid]);
-    FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid]);
-    int Move(int level, int d, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid], int flag, int);
-    unsigned char CheckDirection(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid]);
+    FOOT(int level, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap);
+    FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap);
+    int Move(int level, int d, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap, int flag, int);
+    unsigned char CheckDirection(int level, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap);
 }; /* size 0x60 */
 static_assert(sizeof(FOOT) == 0x60);
 
@@ -3330,7 +3330,7 @@ static int ChooseRoomSize()
     return exit;
 }
 
-FOOT::FOOT(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid])
+FOOT::FOOT(int level, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap)
 {
     int i;
     int j;
@@ -3338,8 +3338,9 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid
     int roomsize = 0;
     float blocksize;
 
-    blocksize = 750.0f;
-    x = y = 40;
+    blocksize = DUNGEON::kCellUnits;
+    x = RealMap[level].Width() / 2;
+    y = RealMap[level].Height() / 2;
     roomNumber = 0;
     live = 1;
     direc = 0;
@@ -3408,7 +3409,7 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid
     }
 }
 
-FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid])
+FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap)
 {
     int i;
     int j;
@@ -3416,7 +3417,7 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
     int roomsize = 0;
     float blocksize;
 
-    blocksize = 750.0f;
+    blocksize = DUNGEON::kCellUnits;
     x = xpos;
     y = ypos;
     roomNumber = n;
@@ -3544,7 +3545,7 @@ retry:
     }
 }
 
-int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid], int flag, int)
+int FOOT::Move(int level, int d, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap, int flag, int)
 {
     int i;
     int j;
@@ -3638,16 +3639,13 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::k
         break;
     }
 
-    if (nextX[d] >= 80 || nextX[d] < 0) {
-        return 0;
-    }
-    if (nextY[d] >= 80 || nextY[d] < 0) {
+    if (!RealMap[level].Contains(nextX[d], nextY[d])) {
         return 0;
     }
 
     for (j = nextY[d]; j < nextY[d] + loopsize; j++) {
         for (i = nextX[d]; i < nextX[d] + loopsize; i++) {
-            if (i >= 80 || j >= 80) {
+            if (!RealMap[level].Contains(i, j)) {
                 return 0;
             }
             if (RealMap[level][i][j].here != 15) {
@@ -3686,7 +3684,7 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::k
     return 1;
 }
 
-unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid])
+unsigned char FOOT::CheckDirection(int level, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap)
 {
     int roomsize = 0;
     int door = 0;
@@ -3716,7 +3714,7 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[imoq::kMapQuad
         }
     }
 
-    if (y + roomsize < 80 && RealMap[level][x + door][y + roomsize - 1].d) {
+    if (y + roomsize < RealMap[level].Height() && RealMap[level][x + door][y + roomsize - 1].d) {
         if (RealMap[level][x + door][y + roomsize].d && RealMap[level][x + door + 1][y + roomsize].d) {
             RealMap[level][x + door][y + roomsize - 1].next = RealMap[level][x + door][y + roomsize].here;
             RealMap[level][x + door + 1][y + roomsize - 1].next = RealMap[level][x + door + 1][y + roomsize].here;
@@ -3734,7 +3732,7 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[imoq::kMapQuad
         }
     }
 
-    if (x + roomsize < 80 && RealMap[level][x + roomsize - 1][y + door].d) {
+    if (x + roomsize < RealMap[level].Width() && RealMap[level][x + roomsize - 1][y + door].d) {
         if (RealMap[level][x + roomsize][y + door].d && RealMap[level][x + roomsize][y + door + 1].d) {
             RealMap[level][x + roomsize - 1][y + door].next = RealMap[level][x + roomsize][y + door].here;
             RealMap[level][x + roomsize - 1][y + door + 1].next = RealMap[level][x + roomsize][y + door + 1].here;
@@ -3800,11 +3798,19 @@ DUNGEON::DUNGEON(int c)
         maxFloor = 15;
     }
 
-    realmap = new MAP_INFO[maxFloor][imoq::kMapQuadGrid][imoq::kMapQuadGrid];
+    layoutCells = imoq::kDungeonLayoutCells;
+    mapPixels = static_cast<int>(Extent()) / kMapPixelUnits;
+    realmap.clear();
+    realmap.resize(maxFloor);
+    smallmap.clear();
+    smallmap.resize(maxFloor);
+    for (i = 0; i < maxFloor; ++i) {
+        realmap[i].Resize(layoutCells, layoutCells);
+        smallmap[i].Resize(mapPixels, mapPixels);
+    }
     animIdx = new ANIM_INFO[maxFloor][15];
     minimap = new MINIMAP_INFO[maxFloor][15];
     roomdata = new ROOMDATA[maxFloor * 15];
-    smallmap = new unsigned char[maxFloor][imoq::kMiniMapSize][imoq::kMiniMapSize];
     startpos = new sceVu0FVECTOR[maxFloor][2];
     rotate = new float[maxFloor][15];
     pos = new sceVu0FVECTOR[maxFloor][15];
@@ -4043,13 +4049,7 @@ DUNGEON::DUNGEON(int c)
     }
 
     for (k = 0; k < maxFloor; ++k) {
-        for (i = 0; i < imoq::kMapQuadGrid; ++i) {
-            for (j = 0; j < imoq::kMapQuadGrid; ++j) {
-                realmap[k][i][j].d = 0;
-                realmap[k][i][j].next = 15;
-                realmap[k][i][j].here = 15;
-            }
-        }
+        realmap[k].Fill({ 0, 15, 15 });
     }
 
     for (i = 0; i < maxFloor * 15; ++i) {
@@ -4074,13 +4074,7 @@ DUNGEON::DUNGEON(int c)
     envLight[0]->SetMatrix_RotZYX(rot);
     AddLight(envLight[0]);
     worldman->SetLightDirection(envLight[0]);
-    for (k = 0; k < maxFloor; ++k) {
-        for (j = 0; j < imoq::kMiniMapUsed; ++j) {
-            for (i = 0; i < imoq::kMiniMapUsed; ++i) {
-                smallmap[k][i][j] = 0;
-            }
-        }
-    }
+
 
     desc.flag = 0x50;
     desc.psm = 0;
@@ -4257,11 +4251,9 @@ DUNGEON::~DUNGEON()
         delete roomlight[i];
     }
 
-    delete[] realmap;
     delete[] animIdx;
     delete[] minimap;
     delete[] roomdata;
-    delete[] smallmap;
     delete[] rotate;
     delete[] pos;
     delete[] startpos;
@@ -4676,7 +4668,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     sceVu0FVECTOR circlePos;
     sceVu0FVECTOR rpos;
     char name[128];
-    float blocksize = 750.0f;
+    float blocksize = kCellUnits;
     ccSubstSearchResult result3;
 
     const char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
@@ -5593,13 +5585,7 @@ void DUNGEON::MakeFloor()
     FOOT* foot[15];
     int cnt;
 retry:
-    for (i = 0; i < std::ssize(realmap[0]); i++) {
-        for (j = 0; j < imoq::kMapQuadGrid; j++) {
-            realmap[level][i][j].d = 0;
-            realmap[level][i][j].next = 15;
-            realmap[level][i][j].here = 15;
-        }
-    }
+    realmap[level].Fill({ 0, 15, 15 });
 
     for (i = 0; i < std::ssize(foot); i++) {
         foot[i] = 0;
@@ -6117,7 +6103,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
     sceVu0FVECTOR rpos;
     const char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
-    float blocksize = 750.0f;
+    float blocksize = kCellUnits;
 
     stillOpenDoor = 0;
     CloseStart = 0;
@@ -7535,11 +7521,6 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
     return 1;
 }
 
-// Result discarded in retail
-static inline void MapBlockBy(float y, float x, float size)
-{
-}
-
 static inline unsigned char MapHere(DUNGEON* d, int y, int x)
 {
     return d->realmap[d->level][x][y].here;
@@ -7565,9 +7546,8 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     unsigned char here;
     unsigned char next;
     unsigned char direc;
-    float blocksize = 750.0f;
+    float blocksize = kCellUnits;
     ccDummyPosRotChunk* dmyPosRot;
-    MapBlockBy(30000.0f + -1.0f * now[1], 30000.0f + now[0], blocksize);
     here = MapHere(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize));
     next = MapNext(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize));
     direc = MapDir(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize));
@@ -7956,13 +7936,63 @@ enter:
 #define SET_TEXTURE_DATA(dst, tex)                                                                                                                                       \
     (dst) = (tex)->bltData ? (unsigned char*)(tex)->bltData->dataAdrs : nullptr;
 
+// Copies the explored minimap pixels into TEX_xdsmap02, mirrored in x, inside its margin. The
+// texture's own size bounds the copy, so a larger texture shows a larger map.
+void DUNGEON::BlitMiniMap(bool fillEmpty)
+{
+    ccTexChunk* tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
+    unsigned char* texp;
+    SET_TEXTURE_DATA(texp, tex)
+    if (!texp) {
+        return;
+    }
+    const imoq::Grid<unsigned char>& map = smallmap[level];
+    const int w = tex->w;
+    const int h = tex->h;
+    const int n = std::min({ mapPixels, w - kMapMargin, h - kMapMargin });
+    for (int j = 0; j < n; j++) {
+        unsigned char* row = texp + (h - 1 - (j + kMapMargin)) * w + kMapMargin;
+        for (int i = 0; i < n; i++) {
+            unsigned char& texel = row[n - 1 - i];
+            switch (map[i][j]) {
+            case 1:
+                texel = 0xFF;
+                break;
+            case 2:
+                texel = 0xFE;
+                break;
+            case 3:
+                texel = 0xFD;
+                break;
+            case 4:
+                texel = 0xFB;
+                break;
+            default:
+                if (fillEmpty) {
+                    texel = 1;
+                }
+                break;
+            }
+        }
+    }
+}
+
+// World position to minimap pixel, mirrored in x like the minimap image
+static inline int MapPixelX(const DUNGEON* d, float x)
+{
+    return d->mapPixels - static_cast<int>(x / DUNGEON::kMapPixelUnits);
+}
+
+static inline int MapPixelY(float y)
+{
+    return static_cast<int>(y / DUNGEON::kMapPixelUnits);
+}
+
 void DUNGEON::DrawMap()
 {
     static float r = 0.0f;
     static float alpharate = 0.7f;
     int i;
-    int j;
-    int k;
     int x;
     int y;
     int sx;
@@ -7971,37 +8001,13 @@ void DUNGEON::DrawMap()
     int tx;
     int ty;
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
-    ccTexChunk* tex;
-    unsigned char* texp;
     int alpha;
     sceVu0FVECTOR d;
     ccEntryObj* temp;
 
     if (worldman->dungeonMapMode != 1 && worldman->specialRoom == -1) {
         if (mapHideFlag != 0) {
-            tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-            SET_TEXTURE_DATA(texp, tex)
-            for (j = 0; j < imoq::kMiniMapUsed; j++) {
-                for (k = imoq::kMiniMapUsed - 1, i = 0; i < imoq::kMiniMapUsed; k--, i++) {
-                    switch (smallmap[level][i][j]) {
-                    case 1:
-                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;
-                        break;
-                    case 2:
-                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFE;
-                        break;
-                    case 3:
-                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFD;
-                        break;
-                    case 4:
-                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFB;
-                        break;
-                    default:
-                        texp[(255 - (j + 12)) * 256 + k + 12] = 1;
-                        break;
-                    }
-                }
-            }
+            BlitMiniMap(true);
 
             if (mapHideFlag != 2 && !eventMng->puppetShow) {
                 SetMapStatus(ccMenu, 1);
@@ -8022,9 +8028,8 @@ void DUNGEON::DrawMap()
         }
 
         sceVu0CopyVector(p, plw.pw->pos);
-        sx = (int)(p[0] / 300.0f);
-        sx = 200 - sx;
-        sy = (int)(p[1] / 300.0f);
+        sx = MapPixelX(this, p[0]);
+        sy = MapPixelY(p[1]);
         sx = (float)(sx * 2) - 80.0f;
         sy = (float)(sy * 2) - 80.0f;
         sceVu0CopyVector(d, plw.pw->dirc);
@@ -8038,17 +8043,16 @@ void DUNGEON::DrawMap()
             if (temp->entParam.floor == level && minimap[level][temp->entParam.block].flag == 1) {
                 tx = temp->entParam.pos[0];
                 ty = temp->entParam.pos[1];
-                x = tx / 300;
-                x = 200 - x;
-                y = ty / 300;
+                x = mapPixels - tx / kMapPixelUnits;
+                y = ty / kMapPixelUnits;
                 x *= 2;
                 y *= 2;
                 x -= 1;
-                if (tx % 300 > 200) {
+                if (tx % kMapPixelUnits > kMapPixelUnits * 2 / 3) {
                     x -= 2;
                 }
 
-                if (ty % 300 <= 200) {
+                if (ty % kMapPixelUnits <= kMapPixelUnits * 2 / 3) {
                     y -= 2;
                 }
 
@@ -8076,17 +8080,16 @@ void DUNGEON::DrawMap()
                 if (temp->entParam.id <= 5 || temp->entParam.id == 17 || idol == 1) {
                     tx = temp->entParam.pos[0];
                     ty = temp->entParam.pos[1];
-                    x = tx / 300;
-                    x = 200 - x;
-                    y = ty / 300;
+                    x = mapPixels - tx / kMapPixelUnits;
+                    y = ty / kMapPixelUnits;
                     x *= 2;
                     y *= 2;
                     x -= 1;
-                    if (tx % 300 > 200) {
+                    if (tx % kMapPixelUnits > kMapPixelUnits * 2 / 3) {
                         x -= 2;
                     }
 
-                    if (ty % 300 <= 200) {
+                    if (ty % kMapPixelUnits <= kMapPixelUnits * 2 / 3) {
                         y -= 2;
                     }
 
@@ -8107,9 +8110,8 @@ void DUNGEON::DrawMap()
         }
 
         if (UpRoom[level] != 15 && minimap[level][UpRoom[level]].flag == 1) {
-            x = (int)(startpos[level][0][0] / 300.0f);
-            x = 200 - x;
-            y = (int)(startpos[level][0][1] / 300.0f);
+            x = MapPixelX(this, startpos[level][0][0]);
+            y = MapPixelY(startpos[level][0][1]);
             map1->SetTexPos(233, 45, 1);
             map1->SetTexelSize(14, 10);
             map1->SetDrawSize(14.0f, 10.0f);
@@ -8123,9 +8125,8 @@ void DUNGEON::DrawMap()
         }
 
         if (DownRoom[level] != 15 && minimap[level][DownRoom[level]].flag == 1) {
-            x = (int)(startpos[level][1][0] / 300.0f);
-            x = 200 - x;
-            y = (int)(startpos[level][1][1] / 300.0f);
+            x = MapPixelX(this, startpos[level][1][0]);
+            y = MapPixelY(startpos[level][1][1]);
             map1->SetTexPos(225, 19, 1);
             map1->SetTexelSize(29, 10);
             map1->SetDrawSize(29.0f, 10.0f);
@@ -8140,9 +8141,8 @@ void DUNGEON::DrawMap()
             temp = g_entCtrl->gimHead;
             for (i = 0; i < g_entCtrl->gimNum; i++) {
                 if (temp->entParam.id == 20 && minimap[level][temp->entParam.block].flag == 1) {
-                    x = (int)(temp->entParam.pos[0] / 300.0f);
-                    x = 200 - x;
-                    y = (int)(temp->entParam.pos[1] / 300.0f);
+                    x = MapPixelX(this, temp->entParam.pos[0]);
+                    y = MapPixelY(temp->entParam.pos[1]);
                     map1->rot = 0.0f;
                     map1->SetCenter(0.0f, 0.0f);
                     map1->SetTexPos(225, 70, 1);
@@ -8169,15 +8169,16 @@ void DUNGEON::DrawMap()
         map3->MakePacketS(0, 1);
         map3->ctrl &= ~0x40;
         map->SetTexPos(0, 0, 1);
-        map->SetDrawSize(448.0f, 448.0f);
-        map->SetTexelSize(224, 224);
-        map->SetPos(-24 - sx, -24 - sy);
+        const int mapTexels = mapPixels + 2 * kMapMargin;
+        map->SetDrawSize(2.0f * mapTexels, 2.0f * mapTexels);
+        map->SetTexelSize(mapTexels, mapTexels);
+        map->SetPos(-2 * kMapMargin - sx, -2 * kMapMargin - sy);
         map->SetAlpha(64.0f * alpharate);
         map->MakePacket(0, 1);
         map2->SetTexPos(0, 0, 1);
-        map2->SetDrawSize(448.0f, 448.0f);
-        map2->SetTexelSize(224, 224);
-        map2->SetPos(-24 - sx, -24 - sy);
+        map2->SetDrawSize(2.0f * mapTexels, 2.0f * mapTexels);
+        map2->SetTexelSize(mapTexels, mapTexels);
+        map2->SetPos(-2 * kMapMargin - sx, -2 * kMapMargin - sy);
         map2->SetAlpha(128);
         map2->MakePacket(0, 1);
         map3->SendPacketS();
@@ -8316,9 +8317,9 @@ int DUNGEON::MakeMiniMap(int here)
             p[0] = x;
             p2[0] = x;
             for (i = 0; i < step; i++) {
-                sx = (int)((p[0] - 150.0f) / 300.0f);
-                sy = (int)((p[1] - 165.0f) / 300.0f);
-                if (sx < 200 && sy < 200 && (length = ccHitCheckLM(p, p2, 0xFFFFFFFF)) != -1.0f) {
+                sx = (int)((p[0] - 150.0f) / kMapPixelUnits);
+                sy = (int)((p[1] - 165.0f) / kMapPixelUnits);
+                if (smallmap[level].Contains(sx, sy) && (length = ccHitCheckLM(p, p2, 0xFFFFFFFF)) != -1.0f) {
                     if (!smallmap[level][sx][sy]) {
                         if (hitResultNearest.face.attlibute & 0x20000) {
                             smallmap[level][sx][sy] = 3;
@@ -8508,17 +8509,9 @@ void DUNGEON::DrawBG(int here)
     }
 }
 
-static inline void MapBlockOf(int& bx, int& by, float y, float x)
-{
-    bx = (int)(x / 750.0f);
-    by = (int)(y / 750.0f);
-}
-
 void DUNGEON::Draw()
 {
     int i;
-    int j;
-    int k;
     int xp;
     int yp;
     int ret;
@@ -8526,15 +8519,12 @@ void DUNGEON::Draw()
     sceVu0IVECTOR pos2d;
     sceVu0FVECTOR postmp;
     int here;
-    ccTexChunk* tex;
-    unsigned char* texp;
     unsigned int bgcol;
 
     GetRoom2DPos(pos2d);
     sceVu0CopyVector(p, plw.pw->pos);
-    MapBlockOf(xp, yp, 30000.0f + -1.0f * p[1], 30000.0f + p[0]);
-    xp = (int)(p[0] / 750.0f);
-    yp = (int)(p[1] / 750.0f);
+    xp = (int)(p[0] / kCellUnits);
+    yp = (int)(p[1] / kCellUnits);
     here = realmap[level][xp][yp].here;
     worldman->Get2DPos(p, postmp);
     DrawBG(here);
@@ -8567,26 +8557,7 @@ void DUNGEON::Draw()
     worldman->SetActiveLayer(1);
     ret = MakeMiniMap(here);
     if (ret) {
-        tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-        SET_TEXTURE_DATA(texp, tex)
-        for (j = 0; j < imoq::kMiniMapUsed; j++) {
-            for (k = imoq::kMiniMapUsed - 1, i = 0; i < imoq::kMiniMapUsed; k--, i++) {
-                switch (smallmap[level][i][j]) {
-                case 1:
-                    texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;
-                    break;
-                case 2:
-                    texp[(255 - (j + 12)) * 256 + k + 12] = 0xFE;
-                    break;
-                case 3:
-                    texp[(255 - (j + 12)) * 256 + k + 12] = 0xFD;
-                    break;
-                case 4:
-                    texp[(255 - (j + 12)) * 256 + k + 12] = 0xFB;
-                    break;
-                }
-            }
-        }
+        BlitMiniMap(false);
     }
 
     if (room[level][here]) {
@@ -8689,50 +8660,20 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
     }
 }
 
-// Result discarded in retail
-static inline void MapBlock(float y, float x)
-{
-}
-
 int DUNGEON::ShowMap()
 {
     int now;
-    int i;
-    int j;
-    int k;
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     int here;
-    ccTexChunk* tex;
-    unsigned char* texp;
 
     sceVu0CopyVector(p, plw.pw->pos);
-    MapBlock(30000.0f + -1.0f * p[1], 30000.0f + p[0]);
-    here = realmap[level][(int)(p[0] / 750.0f)][(int)(p[1] / 750.0f)].here;
+    here = realmap[level][(int)(p[0] / kCellUnits)][(int)(p[1] / kCellUnits)].here;
     DeleteRoom(level, here);
-    tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-    SET_TEXTURE_DATA(texp, tex)
     for (now = 0; now < std::ssize(animIdx[0]); now++) {
         if (animIdx[level][now].info && !minimap[level][now].flag) {
             SetRoom(level, now);
             MakeMiniMap(now);
-            for (j = 0; j < imoq::kMiniMapUsed; j++) {
-                for (k = imoq::kMiniMapUsed - 1, i = 0; i < imoq::kMiniMapUsed; k--, i++) {
-                    switch (smallmap[level][i][j]) {
-                    case 1:
-                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;
-                        break;
-                    case 2:
-                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFE;
-                        break;
-                    case 3:
-                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFD;
-                        break;
-                    case 4:
-                        texp[(255 - (j + 12)) * 256 + k + 12] = 0xFB;
-                        break;
-                    }
-                }
-            }
+            BlitMiniMap(false);
 
             DeleteRoom(level, now);
             return 0;
