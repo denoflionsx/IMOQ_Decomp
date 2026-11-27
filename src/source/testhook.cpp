@@ -1,6 +1,7 @@
 #include "source/testhook.h"
 #include "source/ccSaveData.h"
 #include "source/mcard.h"
+#include "source/mother.h"
 #include "source/savext.h"
 #include "source/sdmng.h"
 #include "source/world_man.h"
@@ -85,6 +86,10 @@ int RunCommand(imoq::TestCommand command, int arg)
         return OpenCard(arg) ? saveSys->ReadSlot() : kNoSaveDirectory;
     case imoq::TestCommand::SaveExtCheck:
         return SaveExtCheck(arg);
+    case imoq::TestCommand::EnterWorld:
+        game->ChangeRequest(5, 8);
+        game->ChangeArea(0, saveData->lastTown);
+        return kResultOk;
     case imoq::TestCommand::Warp:
         worldman->SetGenerateCode(arg & 0x3FF, (arg >> 10) & 0x3FF, (arg >> 20) & 0x3FF);
         return kResultOk;

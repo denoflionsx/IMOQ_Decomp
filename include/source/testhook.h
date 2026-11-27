@@ -19,7 +19,8 @@ enum class TestCommand : int {
     Save = 1,         // arg: slot on memory card port 0
     Load = 2,         // arg: slot on memory card port 0
     SaveExtCheck = 3, // arg: slot; round-trips extension data through the memory card
-    Warp = 4,         // arg: Chaos Gate word IDs w0 | w1 << 10 | w2 << 20
+    Warp = 4,         // arg: Chaos Gate word IDs w0 | w1 << 10 | w2 << 20; from inside The World
+    EnterWorld = 5,   // from the desktop: log in to The World at the last town, as the top page does
 };
 
 struct TestHook {
