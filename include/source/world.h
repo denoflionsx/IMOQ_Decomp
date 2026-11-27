@@ -1,6 +1,7 @@
 #ifndef WORLD_H
 #define WORLD_H
 
+#include "imoq/grid.h"
 #include "imoq/vector.h"
 
 #include "libvu0.h"
@@ -94,9 +95,10 @@ public:
     /* 0x0038 */ SNOW* snow[200];
     /* 0x0358 */ int fireNum;
     /* 0x0360 */ sceVu0FVECTOR firePos[35];
-    /* 0x0590 */ FIELD_MESH* chip[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
-    /* 0x1E90 */ FOBJECT* fobj[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
-    /* 0x3790 */ FCOVER* fcover[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
+    // Per-chip meshes and objects, sized to the field in Init
+    imoq::Grid<FIELD_MESH*> chip;
+    imoq::Grid<FOBJECT*> fobj;
+    imoq::Grid<FCOVER*> fcover;
     imoq::Vector<FOBJECT2*> fobj2; // key objects; KeyObjNum == fobj2.size()
     /* 0x53B0 */ ccAnm* waterSurface;
     /* 0x53B4 */ ccAnm* waterSurface2;

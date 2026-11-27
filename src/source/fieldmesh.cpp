@@ -213,8 +213,8 @@ void FIELD_MESH::RelocateMesh(int x, int y)
     mx = x;
     my = y;
 
-    pos[0] = 600.0f + 1200.0f * x;
-    pos[1] = 600.0f + 1200.0f * y;
+    pos[0] = FIELD::kQuadUnits + FIELD::kChipUnits * x;
+    pos[1] = FIELD::kQuadUnits + FIELD::kChipUnits * y;
 
     PlaceMesh(this, mx, my, 0.0f, 0.0f);
 }
