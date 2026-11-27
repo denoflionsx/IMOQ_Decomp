@@ -1,6 +1,7 @@
 #ifndef BOOK_H
 #define BOOK_H
 
+#include "imoq/vector.h"
 #include "source/ccSaveData.h"
 #include "source/menuwin.h"
 #include "source/message.h"
@@ -64,7 +65,7 @@ public:
     /* 0x0018 */ ccKanji* msg[140];
     /* 0x0248 */ int sel;
     /* 0x024C */ CHARINFO charData[77];
-    /* 0x2664 */ ENEMYINFO enemyData[303];
+    imoq::Vector<ENEMYINFO> enemyData; // one entry per enemy table row
     /* 0x5100 */ int scrollTop;
     /* 0x5104 */ int isSubWinOpen;
     /* 0x5108 */ int now;
@@ -138,7 +139,6 @@ public:
     void Disp07();
     void Disp08();
 }; /* size 0x5160 */
-static_assert(sizeof(BOOK) == 0x5160);
 
 extern BOOK* book;
 

@@ -201,11 +201,12 @@ static inline void ClearItem(ccItemList* item)
     item->num = -1;
 }
 
-static void SetEnemyInfo(ENEMYINFO* enemyinfo)
+static void SetEnemyInfo(imoq::Vector<ENEMYINFO>& enemyinfo)
 {
-    const int count = std::min(ccGetEnemyCount(), static_cast<int>(std::size(saveData->enemyKillCount)));
-    for (int i = 0; i < count; ++i) {
-        enemyinfo[i].killCnt = saveData->enemyKillCount[i];
+    enemyinfo.clear();
+    enemyinfo.resize(ccGetEnemyCount());
+    for (int i = 0; i < std::ssize(enemyinfo); ++i) {
+        enemyinfo[i].killCnt = ccEnemyKills(i);
         imoq::CopyText(enemyinfo[i].name, enemyinfo[i].killCnt ? enemyTbl[i].param.base.name : hiddenName);
     }
 }

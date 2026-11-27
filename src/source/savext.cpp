@@ -1,6 +1,7 @@
 #include "source/savext.h"
 #include "source/ccSaveData.h"
 
+#include <algorithm>
 #include <iterator>
 #include "string.h"
 
@@ -10,7 +11,9 @@ ccSaveExtension saveExt;
 static imoq::Vector<ccItemList> sharedStorage;
 
 static constexpr unsigned int kMagic = 0x58514D49; // "IMQX"
-static constexpr unsigned int kVersion = 1;
+// Version 2 adds the enemy record section; version 1 files load with it empty.
+static constexpr unsigned int kVersion = 2;
+static constexpr int kMaxEnemyKills = 99;
 
 namespace {
 
@@ -75,6 +78,7 @@ void ccSaveExtension::Clear()
     keywordBits.clear();
     eventSteps.clear();
     storage.clear();
+    enemies.clear();
 }
 
 // Layout: magic, version, then three counted sections (keyword words, event step records, items).
@@ -99,6 +103,12 @@ int ccSaveExtension::Write(unsigned char* out, int capacity) const
         memcpy(&packed, &item, sizeof(packed));
         w.U32(packed);
     }
+    w.U32(enemies.size());
+    for (const EnemyRecord& e : enemies) {
+        w.U32(e.kills);
+        w.U32(static_cast<unsigned short>(e.area[0]) | static_cast<unsigned int>(static_cast<unsigned short>(e.area[1])) << 16);
+        w.U32(static_cast<unsigned short>(e.area[2]) | static_cast<unsigned int>(static_cast<unsigned short>(e.area[3])) << 16);
+    }
     return w.Ok() ? w.Size() : -1;
 }
 
@@ -107,7 +117,7 @@ bool ccSaveExtension::Read(const unsigned char* in, int size)
     Clear();
     Reader r(in, size);
     unsigned int magic, version, count;
-    if (!r.U32(magic) || magic != kMagic || !r.U32(version) || version != kVersion) {
+    if (!r.U32(magic) || magic != kMagic || !r.U32(version) || version < 1 || version > kVersion) {
         return false;
     }
     bool ok = r.U32(count);
@@ -131,6 +141,14 @@ bool ccSaveExtension::Read(const unsigned char* in, int size)
         ccItemList item;
         memcpy(&item, &packed, sizeof(item));
         storage.push_back(item);
+    }
+    if (version >= 2) {
+        ok = ok && r.U32(count);
+        for (unsigned int i = 0; ok && i < count; i++) {
+            unsigned int kills, a01, a23;
+            ok = r.U32(kills) && r.U32(a01) && r.U32(a23);
+            enemies.push_back({ static_cast<int>(kills), { static_cast<short>(a01), static_cast<short>(a01 >> 16), static_cast<short>(a23), static_cast<short>(a23 >> 16) } });
+        }
     }
     if (!ok) {
         Clear();
@@ -215,6 +233,53 @@ void ccSetEventBit(int grp, int bit, bool on)
     else {
         e->bits[n / 32] &= ~(1u << (n % 32));
     }
+}
+
+static constexpr int kRetailEnemies = sizeof(ccSaveData::enemyKillCount);
+
+static ccSaveExtension::EnemyRecord* EnemyRecordFor(int id, bool create)
+{
+    const int n = id - kRetailEnemies;
+    if (n >= std::ssize(saveExt.enemies)) {
+        if (!create) {
+            return nullptr;
+        }
+        saveExt.enemies.resize(n + 1, { 0, { 0, 0, 0, 0 } });
+    }
+    return &saveExt.enemies[n];
+}
+
+int ccEnemyKills(int id)
+{
+    if (id < 0) {
+        return 0;
+    }
+    if (id < kRetailEnemies) {
+        return saveData->enemyKillCount[id];
+    }
+    const ccSaveExtension::EnemyRecord* e = EnemyRecordFor(id, false);
+    return e ? e->kills : 0;
+}
+
+void ccAddEnemyKill(int id)
+{
+    if (id < 0) {
+        return;
+    }
+    if (id < kRetailEnemies) {
+        saveData->enemyKillCount[id] = std::min(saveData->enemyKillCount[id] + 1, kMaxEnemyKills);
+        return;
+    }
+    ccSaveExtension::EnemyRecord* e = EnemyRecordFor(id, true);
+    e->kills = std::min(e->kills + 1, kMaxEnemyKills);
+}
+
+short* ccEnemyKillArea(int id)
+{
+    if (id < kRetailEnemies) {
+        return saveData->enemyKillArea[id];
+    }
+    return EnemyRecordFor(id, true)->area;
 }
 
 std::span<ccItemList> ccSharedStorage()

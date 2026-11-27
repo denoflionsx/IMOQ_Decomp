@@ -27,6 +27,14 @@ public:
     // Shared item storage past the retail ccSaveData::plItemList slots.
     imoq::Vector<ccItemList> storage;
 
+    // Enemies past the retail ccSaveData::enemyKillCount entries: entry n is enemy ID
+    // kRetailEnemies + n.
+    struct EnemyRecord {
+        int kills;
+        short area[4]; // server and area words where it was last defeated
+    };
+    imoq::Vector<EnemyRecord> enemies;
+
     void Clear();
     // Serialized form, appended to the save as a separate file. Returns the byte count written,
     // or -1 when `capacity` is too small.
@@ -54,6 +62,11 @@ constexpr int ccEventStepBit(int step)
 {
     return step < imoq::kEventStepMax ? step : step + 2;
 }
+
+// Enemy kill records for any enemy ID; IDs past the retail table use the extension.
+int ccEnemyKills(int id);
+void ccAddEnemyKill(int id);
+short* ccEnemyKillArea(int id);
 
 // Shared item storage: the retail slots followed by the extension slots, kept contiguous at
 // runtime. Call ccSyncStorageFromSave after the save data is loaded or rebuilt, and
