@@ -51,29 +51,43 @@ static void bossAffectFunc(ccChar* ch);
 
 static const float sAreaSize = 3000.0f;
 
-static ccFileList bossFileList[16] = {
-    { 14, "X11.CCS" }, { 14, "X21.CCS" }, { 14, "X31.CCS" }, { 14, "X41.CCS" }, { 14, "X51.CCS" }, { 14, "X61.CCS" }, { 14, "X71.CCS" }, { 14, "X81.CCS" },
-    { 0, "NULL" },     { 0, "NULL" },     { 0, "NULL" },     { 0, "NULL" },     { 14, "X01.CCS" }, { 14, "X02.CCS" }, { 14, "X03.CCS" }, { 14, "X04.CCS" },
+// Bosses by ID: archive and battle thread. IDs 8-11 are unused.
+struct BossDef {
+    ccFileList file;
+    void (*thread)(ccTscb*);
+};
+
+static BossDef bossDefs[] = {
+    { { 14, "X11.CCS" }, ccThBoss01 },  { { 14, "X21.CCS" }, ccThBoss02 },  { { 14, "X31.CCS" }, ccThBoss03 },  { { 14, "X41.CCS" }, ccThBoss04 },
+    { { 14, "X51.CCS" }, ccThBoss05 },  { { 14, "X61.CCS" }, ccThBoss06 },  { { 14, "X71.CCS" }, ccThBoss07 },  { { 14, "X81.CCS" }, ccThBoss08 },
+    { { 0, "NULL" }, 0 },               { { 0, "NULL" }, 0 },               { { 0, "NULL" }, 0 },               { { 0, "NULL" }, 0 },
+    { { 14, "X01.CCS" }, ccThKyvia01 }, { { 14, "X02.CCS" }, ccThKyvia02 }, { { 14, "X03.CCS" }, ccThKyvia03 }, { { 14, "X04.CCS" }, ccThKyvia04 },
 };
 static ccFileList bossEffect = { 14, "XEFFECT.CCS" };
 
+static BossDef* FindBoss(int bn)
+{
+    return bn >= 0 && bn < std::ssize(bossDefs) && bossDefs[bn].thread ? &bossDefs[bn] : 0;
+}
+
 void ccSetFileListBoss(int bn)
 {
-    ccAddFileListOne(&bossFileList[bn]);
+    if (BossDef* def = FindBoss(bn)) {
+        ccAddFileListOne(&def->file);
+    }
     ccAddFileListOne(&bossEffect);
 }
 
-static void (*bossFunc[16])(ccTscb*) = {
-    ccThBoss01, ccThBoss02, ccThBoss03, ccThBoss04, ccThBoss05, ccThBoss06, ccThBoss07, ccThBoss08, 0, 0, 0, 0, ccThKyvia01, ccThKyvia02, ccThKyvia03, ccThKyvia04,
-};
-
 ccTscb* ccBossEntryStart(int bn)
 {
-    ccTscb* tscb;
+    BossDef* def = FindBoss(bn);
+    if (!def) {
+        return 0;
+    }
 
     ccStartThread(ccThBossEffect, 0x42, 0x800);
 
-    tscb = ccStartThread(bossFunc[bn], 0x42, 0x1000);
+    ccTscb* tscb = ccStartThread(def->thread, 0x42, 0x1000);
     tscb->param[0] = 0;
     return tscb;
 }
