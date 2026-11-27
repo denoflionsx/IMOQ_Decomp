@@ -1238,11 +1238,13 @@ void WORLD_MAN::Enter(float* pos)
         if (n == -100) {
             break;
         }
-        if (n != 15 && n != -1 && n != -255) {
+        // NoRoom() means the player took the up stairs
+        const int upStairs = dungeon[game->GetDungeon()]->NoRoom();
+        if (n != upStairs && n != -1 && n != -255) {
             game->ChangeScene(-2, -2, -2, -2, -2, n);
         }
         else {
-            if (n == 15) {
+            if (n == upStairs) {
                 if (game->GetFloor() == 0) {
                     if (fieldtype != 4) {
                         if (eventAreaNumber) {

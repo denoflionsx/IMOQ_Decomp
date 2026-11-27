@@ -47,9 +47,10 @@ public:
     /* 0x40 */ sceVu0FVECTOR pos;
     /* 0x50 */ int roomNumber;
     /* 0x54 */ unsigned char oldDirec;
+    int noRoom; // room index of free layout cells (DUNGEON::NoRoom)
 
-    FOOT(int level, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap);
-    FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap);
+    FOOT(int level, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap, int noRoom);
+    FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap, int noRoom);
     int Move(int level, int d, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap, int flag, int);
     unsigned char CheckDirection(int level, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap);
 }; /* size 0x60 */
@@ -3330,7 +3331,8 @@ static int ChooseRoomSize()
     return exit;
 }
 
-FOOT::FOOT(int level, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap)
+FOOT::FOOT(int level, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap, int noRoomIndex)
+    : noRoom(noRoomIndex)
 {
     int i;
     int j;
@@ -3409,7 +3411,8 @@ FOOT::FOOT(int level, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap)
     }
 }
 
-FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap)
+FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap, int noRoomIndex)
+    : noRoom(noRoomIndex)
 {
     int i;
     int j;
@@ -3648,7 +3651,7 @@ int FOOT::Move(int level, int d, imoq::Vector<imoq::Grid<MAP_INFO>>& RealMap, in
             if (!RealMap[level].Contains(i, j)) {
                 return 0;
             }
-            if (RealMap[level][i][j].here != 15) {
+            if (RealMap[level][i][j].here != noRoom) {
                 return 0;
             }
         }
@@ -3768,6 +3771,25 @@ static inline EDITDUNGEON* FindEditDungeon(int val, int idx)
     return 0;
 }
 
+// Object slot i, growing the list to reach it
+template <class T>
+static T*& Slot(imoq::Vector<T*>& slots, int i)
+{
+    if (i >= std::ssize(slots)) {
+        slots.resize(i + 1, nullptr);
+    }
+    return slots[i];
+}
+
+template <class T>
+static void ClearSlots(imoq::Vector<T*>& slots)
+{
+    for (T* p : slots) {
+        delete p;
+    }
+    slots.clear();
+}
+
 static inline void SetMaskLayer(ccMask* m, ccLayer* l)
 {
     m->layer = l;
@@ -3793,9 +3815,17 @@ DUNGEON::DUNGEON(int c)
     doorAnm = 0;
     lakeFlag = 0;
     isEventArea = worldman->GetEventAreaNumber();
-    maxFloor = 10;
-    if (isEventArea == 125) {
-        maxFloor = 15;
+    // Size the per-floor and per-room tables to cover the edit data (event dungeons)
+    maxFloor = imoq::kDungeonFloors;
+    roomsPerFloor = imoq::kDungeonRoomsPerFloor;
+    if (const EDITDUNGEON* layout = FindEditDungeon(worldman->eventAreaNumber, c)) {
+        for (i = 0; i < layout->roomnum; ++i) {
+            maxFloor = std::max(maxFloor, layout->roomname[i].floor + 1);
+            roomsPerFloor = std::max(roomsPerFloor, layout->roomname[i].index + 1);
+        }
+    }
+    if (roomsPerFloor > 0xFE) {
+        CC_HALT() // room indices are stored in bytes, with roomsPerFloor as "no room"
     }
 
     layoutCells = imoq::kDungeonLayoutCells;
@@ -3808,12 +3838,19 @@ DUNGEON::DUNGEON(int c)
         realmap[i].Resize(layoutCells, layoutCells);
         smallmap[i].Resize(mapPixels, mapPixels);
     }
-    animIdx = new ANIM_INFO[maxFloor][15];
-    minimap = new MINIMAP_INFO[maxFloor][15];
-    roomdata = new ROOMDATA[maxFloor * 15];
-    startpos = new sceVu0FVECTOR[maxFloor][2];
-    rotate = new float[maxFloor][15];
-    pos = new sceVu0FVECTOR[maxFloor][15];
+    animIdx.Resize(maxFloor, roomsPerFloor);
+    minimap.Resize(maxFloor, roomsPerFloor);
+    roomdata.clear();
+    roomdata.resize(maxFloor * roomsPerFloor);
+    startpos.Resize(maxFloor, 2);
+    rotate.Resize(maxFloor, roomsPerFloor);
+    pos.Resize(maxFloor, roomsPerFloor);
+    room.Resize(maxFloor, roomsPerFloor);
+    flag.Resize(maxFloor, roomsPerFloor);
+    UpRoom.clear();
+    UpRoom.resize(maxFloor, NoRoom());
+    DownRoom.clear();
+    DownRoom.resize(maxFloor, NoRoom());
     if (isEventArea && worldman->GetFieldType() == 4 && !c) {
         isEventArea = 0;
     }
@@ -3887,11 +3924,6 @@ DUNGEON::DUNGEON(int c)
         ishack = 2;
     }
 
-    for (i = 0; i < 10; ++i) {
-        object[i] = 0;
-        anmobj[i] = 0;
-        anmobj2[i] = 0;
-    }
 
     code = c;
     center[0] = 0.0f;
@@ -4034,13 +4066,8 @@ DUNGEON::DUNGEON(int c)
     map3 = new ccMask(50, 5);
     SetMaskLayer(map3, worldman->mapLayer);
     map3->SetTex("xallow0", "TEX_xallow0", 1);
-    for (k = 0; k < maxFloor; ++k) {
-        UpRoom[k] = 15;
-        DownRoom[k] = 15;
-    }
-
     for (i = 0; i < maxFloor; ++i) {
-        for (j = 0; j < 15; ++j) {
+        for (j = 0; j < roomsPerFloor; ++j) {
             animIdx[i][j].info = 0;
             flag[i][j] = 0;
             room[i][j] = 0;
@@ -4049,10 +4076,10 @@ DUNGEON::DUNGEON(int c)
     }
 
     for (k = 0; k < maxFloor; ++k) {
-        realmap[k].Fill({ 0, 15, 15 });
+        realmap[k].Fill({ 0, static_cast<unsigned char>(NoRoom()), static_cast<unsigned char>(NoRoom()) });
     }
 
-    for (i = 0; i < maxFloor * 15; ++i) {
+    for (i = 0; i < std::ssize(roomdata); ++i) {
         roomdata[i].floor = maxFloor;
     }
 
@@ -4221,7 +4248,7 @@ DUNGEON::~DUNGEON()
         cc3d->lightGrp.DelGrp(directLight);
     }
     for (i = 0; i < maxFloor; i++) {
-        for (j = 0; j < std::ssize(room[0]); j++) {
+        for (j = 0; j < room.Height(); j++) {
             delete room[i][j];
         }
     }
@@ -4241,22 +4268,14 @@ DUNGEON::~DUNGEON()
     delete map3;
     delete worldman->mapLayer;
 
-    for (i = 0; i < std::ssize(object); i++) {
-        delete object[i];
-        delete anmobj[i];
-        delete anmobj2[i];
-    }
+    ClearSlots(object);
+    ClearSlots(anmobj);
+    ClearSlots(anmobj2);
 
     for (i = 0; i < std::ssize(roomlight); i++) {
         delete roomlight[i];
     }
 
-    delete[] animIdx;
-    delete[] minimap;
-    delete[] roomdata;
-    delete[] rotate;
-    delete[] pos;
-    delete[] startpos;
 }
 
 void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
@@ -4679,7 +4698,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     }
 
     idx = roomdata->GetIndex();
-    if (idx >= 15) {
+    if (idx >= roomsPerFloor) {
         // Deliberate trap
         CC_HALT()
     }
@@ -4917,7 +4936,7 @@ void DUNGEON::MakeRealMap()
     int k;
     int door = 0;
     int roomsize = 0;
-    for (i = 0; i < maxFloor * 15; i++) {
+    for (i = 0; i < std::ssize(roomdata); i++) {
         if (roomdata[i].floor == level) {
             switch (roomdata[i].size) {
             case 0:
@@ -5508,7 +5527,7 @@ void DUNGEON::MakeFloor()
     if (isEventArea) {
         UpRoom[level] = 0;
         if (level != maxFloor - 1) {
-            for (i = 0; i < maxFloor * 15; i++) {
+            for (i = 0; i < std::ssize(roomdata); i++) {
                 if (roomdata[i].floor == level && (roomdata[i].dirc & 32)) {
                     DownRoom[level] = roomdata[i].index;
                 }
@@ -5582,16 +5601,16 @@ void DUNGEON::MakeFloor()
 
     unsigned char direc[4] = { 1, 2, 4, 8 };
     unsigned char rDirec[4] = { 2, 1, 8, 4 };
-    FOOT* foot[15];
+    imoq::Vector<FOOT*> foot(roomsPerFloor, nullptr);
     int cnt;
 retry:
-    realmap[level].Fill({ 0, 15, 15 });
+    realmap[level].Fill({ 0, static_cast<unsigned char>(NoRoom()), static_cast<unsigned char>(NoRoom()) });
 
     for (i = 0; i < std::ssize(foot); i++) {
         foot[i] = 0;
     }
 
-    foot[roomNum] = new FOOT(level, realmap);
+    foot[roomNum] = new FOOT(level, realmap, NoRoom());
     if (!foot[roomNum]) {
         ccHalt();
     }
@@ -5631,7 +5650,7 @@ retry:
                 if (foot[i]->Move(level, k, realmap, 1, i) == 1) {
                     foot[i]->live = 0;
                     roomNum++;
-                    foot[roomNum] = new FOOT(level, roomNum, foot[i]->nextX[k], foot[i]->nextY[k], foot[i]->exitSize[k], rDirec[k], realmap);
+                    foot[roomNum] = new FOOT(level, roomNum, foot[i]->nextX[k], foot[i]->nextY[k], foot[i]->exitSize[k], rDirec[k], realmap, NoRoom());
                 }
 
                 if (roomNum == floorRoomNum - 1) {
@@ -5849,8 +5868,8 @@ void DUNGEON::Generate()
 
     for (level = 0; level < k; level++) {
         floorRoomNum = worldman->dungeonRoomNum + fieldrand(5);
-        if (floorRoomNum >= 15) {
-            floorRoomNum = 12;
+        if (floorRoomNum >= roomsPerFloor) {
+            floorRoomNum = roomsPerFloor - 3;
         }
 
         MakeFloor();
@@ -6068,14 +6087,9 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
         firefly[i] = 0;
     }
 
-    for (i = 0; i < std::ssize(object); i++) {
-        delete object[i];
-        delete anmobj[i];
-        delete anmobj2[i];
-        object[i] = 0;
-        anmobj[i] = 0;
-        anmobj2[i] = 0;
-    }
+    ClearSlots(object);
+    ClearSlots(anmobj);
+    ClearSlots(anmobj2);
 
     for (ROOMLIGHT* light : roomlight) {
 
@@ -6446,7 +6460,7 @@ void DUNGEON::ClearRoom()
     int i, j;
 
     for (i = 0; i < maxFloor; i++) {
-        for (j = 0; j < 15; j++) {
+        for (j = 0; j < roomsPerFloor; j++) {
             DeleteRoom(i, j);
         }
     }
@@ -6469,15 +6483,12 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
         return;
     }
 
-    for (i = 0; i < std::ssize(anmobj2); i++) {
-        delete anmobj2[i];
-        anmobj2[i] = 0;
-    }
+    ClearSlots(anmobj2);
 
     room[lvl][idx]->GetSubstAdrs(serachName[type], &result);
     for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
-        if (!anmobj2[k]) {
+        if (!Slot(anmobj2, k)) {
             anmobj2[k] = new ccAnm;
             anmobj2[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(anmName[type], 0), 0);
             anmobj2[k]->AnimateForward();
@@ -6492,7 +6503,7 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
             sceVu0CopyMatrix(m, coord->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
-            sceVu0CopyMatrix(anmobj2[i]->matrix, m);
+            sceVu0CopyMatrix(anmobj2[k]->matrix, m);
             anmobj2[k]->matCalcSW = 1;
             anmobj2[k]->HitEnable(1);
             anmobj2[k]->SetHitMatrix();
@@ -6505,9 +6516,6 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
             }
 
             k++;
-            if (k == 10) {
-                return;
-            }
         }
     }
 }
@@ -6784,10 +6792,7 @@ void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, const char* name, in
     sceVu0FVECTOR rot;
     sceVu0FMATRIX m;
 
-    if (num >= 10) {
-        return;
-    }
-    object[num] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
+    Slot(object, num) = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
     p[0] = pos[lvl][idx][0];
     p[1] = pos[lvl][idx][1];
     p[2] = 0.0f;
@@ -6875,10 +6880,7 @@ void DUNGEON::SetObject(int lvl, int idx)
         return;
     }
 
-    for (i = 0; i < std::ssize(anmobj); i++) {
-        delete anmobj[i];
-        anmobj[i] = 0;
-    }
+    ClearSlots(anmobj);
 
     k = 0;
     room[lvl][idx]->GetSubstAdrs("OBJ_0paw0*", &result);
@@ -6887,7 +6889,7 @@ void DUNGEON::SetObject(int lvl, int idx)
     p[2] = 0.0f;
     for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
-        if (!anmobj[k]) {
+        if (!Slot(anmobj, k)) {
             anmobj[k] = new ccAnm;
             anmobj[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5aw0_a", 0), 0);
             anmobj[k]->AnimateForward();
@@ -6902,7 +6904,7 @@ void DUNGEON::SetObject(int lvl, int idx)
             sceVu0CopyMatrix(m, coord->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
-            sceVu0CopyMatrix(anmobj[i]->matrix, m); // Retail bug: indexes with i, not k
+            sceVu0CopyMatrix(anmobj[k]->matrix, m);
             anmobj[k]->matCalcSW = 1;
             anmobj[k]->HitEnable(1);
             anmobj[k]->SetHitMatrix();
@@ -6915,9 +6917,6 @@ void DUNGEON::SetObject(int lvl, int idx)
             }
         }
         k++;
-        if (k == 10) {
-            return;
-        }
     }
     result.entries.clear();
     room[lvl][idx]->GetSubstAdrs("OBJ_0paw1*", &result);
@@ -6926,7 +6925,7 @@ void DUNGEON::SetObject(int lvl, int idx)
     p[2] = 0.0f;
     for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
-        if (!anmobj[k]) {
+        if (!Slot(anmobj, k)) {
             anmobj[k] = new ccAnm;
             anmobj[k]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5aw1_a", 0), 0);
             anmobj[k]->AnimateForward();
@@ -6941,7 +6940,7 @@ void DUNGEON::SetObject(int lvl, int idx)
             sceVu0CopyMatrix(m, coord->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
-            sceVu0CopyMatrix(anmobj[i]->matrix, m); // Retail bug: indexes with i, not k
+            sceVu0CopyMatrix(anmobj[k]->matrix, m);
             anmobj[k]->matCalcSW = 1;
             anmobj[k]->HitEnable(1);
             anmobj[k]->SetHitMatrix();
@@ -6954,9 +6953,6 @@ void DUNGEON::SetObject(int lvl, int idx)
             }
         }
         k++;
-        if (k == 10) {
-            return;
-        }
     }
 }
 
@@ -7562,7 +7558,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
 
     worldman->specialRoom = -1;
 
-    if (next == 15 && UpRoom[level] == here) {
+    if (next == NoRoom() && UpRoom[level] == here) {
         mapHideFlag = 1;
         SetMapStatus(ccMenu, 3);
 
@@ -7572,9 +7568,9 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         }
 
         roomEnterFlag = 1;
-        return 15;
+        return NoRoom(); // up the stairs
     }
-    if (next == 15 && DownRoom[level] == here) {
+    if (next == NoRoom() && DownRoom[level] == here) {
         mapHideFlag = 1;
         SetMapStatus(ccMenu, 3);
 
@@ -8109,7 +8105,7 @@ void DUNGEON::DrawMap()
             temp = temp->next;
         }
 
-        if (UpRoom[level] != 15 && minimap[level][UpRoom[level]].flag == 1) {
+        if (UpRoom[level] != NoRoom() && minimap[level][UpRoom[level]].flag == 1) {
             x = MapPixelX(this, startpos[level][0][0]);
             y = MapPixelY(startpos[level][0][1]);
             map1->SetTexPos(233, 45, 1);
@@ -8124,7 +8120,7 @@ void DUNGEON::DrawMap()
             }
         }
 
-        if (DownRoom[level] != 15 && minimap[level][DownRoom[level]].flag == 1) {
+        if (DownRoom[level] != NoRoom() && minimap[level][DownRoom[level]].flag == 1) {
             x = MapPixelX(this, startpos[level][1][0]);
             y = MapPixelY(startpos[level][1][1]);
             map1->SetTexPos(225, 19, 1);
@@ -8274,7 +8270,7 @@ int DUNGEON::MakeMiniMap(int here)
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR p2 = { 0.0f, 0.0f, 0.0f, 1.0f };
 
-    if (here >= 15) {
+    if (here >= roomsPerFloor) {
         return 0;
     }
 
@@ -8537,17 +8533,17 @@ void DUNGEON::Draw()
         objTexGrp->LockBlt();
     }
 
-    for (i = 0; i < std::ssize(object); i++) {
-        if (object[i]) {
+    // Same order as the retail per-slot loop
+    const int slots = std::max({ std::ssize(object), std::ssize(anmobj), std::ssize(anmobj2) });
+    for (i = 0; i < slots; i++) {
+        if (i < std::ssize(object) && object[i]) {
             object[i]->Draw();
         }
-
-        if (anmobj[i]) {
+        if (i < std::ssize(anmobj) && anmobj[i]) {
             anmobj[i]->AnimateForward();
             anmobj[i]->Draw();
         }
-
-        if (anmobj2[i]) {
+        if (i < std::ssize(anmobj2) && anmobj2[i]) {
             anmobj2[i]->AnimateForward();
             anmobj2[i]->Draw();
         }
@@ -8669,7 +8665,7 @@ int DUNGEON::ShowMap()
     sceVu0CopyVector(p, plw.pw->pos);
     here = realmap[level][(int)(p[0] / kCellUnits)][(int)(p[1] / kCellUnits)].here;
     DeleteRoom(level, here);
-    for (now = 0; now < std::ssize(animIdx[0]); now++) {
+    for (now = 0; now < animIdx.Height(); now++) {
         if (animIdx[level][now].info && !minimap[level][now].flag) {
             SetRoom(level, now);
             MakeMiniMap(now);
