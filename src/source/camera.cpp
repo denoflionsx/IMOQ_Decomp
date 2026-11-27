@@ -129,6 +129,7 @@ void cameraInit(int type)
         else {
             tcam.type = 3;
         }
+        [[fallthrough]];
     case 1:
 
         sceVu0CopyVector(t, StartPos[0].pos);

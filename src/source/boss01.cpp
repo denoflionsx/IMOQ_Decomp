@@ -1079,6 +1079,7 @@ void ccBoss01::OnThinkDash()
         actProccess++;
 
         ccSeOn3D(0xE5, pos);
+        [[fallthrough]];
     case 1:
 
         if ((actCount & 3) == 3) {
@@ -1221,6 +1222,7 @@ void ccBoss01::OnDataDrainAtk()
 
         actCount = 0;
         actProccess++;
+        [[fallthrough]];
     case 1:
 
         if (count == 45) {

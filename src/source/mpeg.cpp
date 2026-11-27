@@ -195,7 +195,7 @@ void voBufCreate(VoBuf* f, int size);
 void voBufDelete(VoBuf* f);
 int voBufIsFull(VoBuf* f);
 void setImageTag(unsigned int* tags, void* image, int index, int image_w, int image_h);
-int vblankHandler();
+int vblankHandler(int);
 int handler_endimage(int);
 void startDisplay(int waitEven);
 void endDisplay();
@@ -267,7 +267,7 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     ccSys->SetScreenMode(640, 448, 2);
     WaitVblankMode(ccSys);
 
-    sceGsSyncVCallback((int (*)(int))vblankHandler);
+    sceGsSyncVCallback(vblankHandler);
 
     isWithAudio = flag & 1;
 
@@ -628,7 +628,7 @@ void setImageTag(unsigned int* tags, void* image, int index, int image_w, int im
     sceGifPkTerminate(&packet);
 }
 
-int vblankHandler()
+int vblankHandler(int)
 {
     sceDmaChan* dmaGif_loadimage;
     VoTag* tag;

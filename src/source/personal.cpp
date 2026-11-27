@@ -36,6 +36,7 @@
 #include "stdlib.h"
 #include "string.h"
 
+#include <algorithm>
 #include <iterator>
 
 namespace {
@@ -345,6 +346,7 @@ ccAI::ccAI(int spcID)
         if (worldman->GetFieldType() != 4 || game->dungeon) {
             break;
         }
+        [[fallthrough]];
 
     case 1:
         if (!game->areaPrev) {
@@ -372,10 +374,10 @@ void ccAI::Imprint(int spcID)
     param = &spcAIParam[spcID];
 }
 
-// Per-frame AI update; result unset unless alive or a ghost
+// Per-frame AI update
 int ccAI::Brains()
 {
-    int result;
+    int result = 0;
     ccSpcChar* bp;
     sceVu0FVECTOR dirc;
 
@@ -2397,6 +2399,7 @@ void ccAI::LeavePlayer()
             }
             return;
         }
+        [[fallthrough]];
     default:
 
         if (bp->moveFlag) {
@@ -2860,6 +2863,7 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
     case 7:
 
         strategyCMD = 0;
+        [[fallthrough]];
     case 1:
         if (strategyCMD == 6) {
             ChangeStrategyCMD(3);
@@ -2870,6 +2874,7 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
     case 8:
 
         strategyCMD = 1;
+        [[fallthrough]];
     case 2:
         if (strategyCMD == 6) {
             ChangeStrategyCMD(3);
@@ -2880,6 +2885,7 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
     case 9:
 
         strategyCMD = 2;
+        [[fallthrough]];
     case 3:
         if (strategyCMD == 6) {
             ChangeStrategyCMD(3);
@@ -2890,6 +2896,7 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
     case 10:
 
         strategyCMD = 3;
+        [[fallthrough]];
     case 4:
         if (strategyCMD == 6) {
             ChangeStrategyCMD(3);
@@ -4547,6 +4554,7 @@ void ccAI::ChatMessageSender()
                     if (worldman->GetFieldType() != 4 || game->dungeon) {
                         break;
                     }
+                    [[fallthrough]];
 
                 case 1:
                     if (!game->areaPrev) {
@@ -5203,19 +5211,17 @@ int ccAI::CheckHealHpSkill()
 
             if ((unsigned int)(sid - 150) <= 4 || sid == 155) {
                 if (ccSkillCostCheck(bodyPtr, sid)) {
+                    // Heal tiers: 150 and 153 heal 150, 151 and 154 heal 400, 152 and 155 heal fully
                     switch (sid) {
                     case 150:
                     case 153:
                         chp = 150;
                         break;
                     case 151:
-
                     case 154:
                         chp = 400;
                         break;
-                    case 152:
-
-                    case 155:
+                    default:
                         chp = 9999;
                         break;
                     }
@@ -9528,37 +9534,7 @@ int ccAI::SelectAttackSkill(ccChar* tp)
 
     // The chance (j) of a random pick falls as the target's level lead (i) grows
     i = LevelOf(tp) - LevelOf(bodyPtr);
-    if (i < -3) {
-        j = 42;
-    }
-    else if (i > 3) {
-        j = 2;
-    }
-    else {
-        switch (i) {
-        case -3:
-            j = 37;
-            break;
-        case -2:
-            j = 32;
-            break;
-        case -1:
-            j = 27;
-            break;
-        case 0:
-            j = 22;
-            break;
-        case 1:
-            j = 17;
-            break;
-        case 2:
-            j = 12;
-            break;
-        case 3:
-            j = 7;
-            break;
-        }
-    }
+    j = 22 - 5 * std::clamp(i, -4, 4);
 
     if (bodyPtr->base->id == 18) {
         rFlag = (rand() >> 3) % 5;

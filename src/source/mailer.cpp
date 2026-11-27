@@ -57,6 +57,7 @@ int MailList_control::MainMailer()
             SetLayer(&kanji[m], kanjiLayer);
             kanji[m].SetColor(7);
         }
+        [[fallthrough]];
 
     case 1:
 
@@ -762,6 +763,7 @@ void MailList_control::PreviewMail(ccMailData* mail)
         SetMailData(mail);
 
         preMode = 6;
+        [[fallthrough]];
     case 6:
 
         MoveLine(PrePos, mail->line);
@@ -833,6 +835,7 @@ void MailList_control::ReplyMail(ccMailData* mail)
         PreResMode = 16;
 
         SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
+        [[fallthrough]];
 
     case 6:
         SubReplyMail(mail);
@@ -904,6 +907,7 @@ void MailList_control::SubReplyMail(ccMailData* Mail)
     switch (ResubMode) {
     case 8:
         MoveLine(RePos, Mail->line);
+        [[fallthrough]];
 
     case 9:
         damyflg = 1;
@@ -986,6 +990,7 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
         ResMode = 10;
         ResW_RDEL_Flg = 0;
         ResW_DEL_Flg = 0;
+        [[fallthrough]];
     case 10:
 
         alpha += 8;

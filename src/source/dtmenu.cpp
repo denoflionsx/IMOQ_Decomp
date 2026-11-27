@@ -1124,6 +1124,7 @@ void ccDtMenu::VibrationMenu()
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         exceptionDisp = 1;
         proccess++;
+        [[fallthrough]];
     case 1:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
@@ -1845,6 +1846,7 @@ void ccDtMenu::SaveMenu()
         ml->sx = 4;
         waitCount = 0;
         proccess++;
+        [[fallthrough]];
     case 1:
         if (menuStatus == 0 && waitCount == 0) {
             exceptionDisp = 1;
@@ -2344,6 +2346,7 @@ void ccDtMenu::VoiceMenu()
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         exceptionDisp = 1;
         proccess++;
+        [[fallthrough]];
     case 1:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
@@ -2466,6 +2469,7 @@ void ccDtMenu::StrwinMenu()
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         exceptionDisp = 1;
         proccess++;
+        [[fallthrough]];
     case 1:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {

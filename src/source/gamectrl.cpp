@@ -631,6 +631,7 @@ void ccThGameCtrl(ccTscb* tsm)
         case 4:
 
             cmndNum = 5;
+            [[fallthrough]];
 
         case 5: {
             int ct;

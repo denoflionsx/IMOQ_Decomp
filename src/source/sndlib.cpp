@@ -235,9 +235,6 @@ void ccSqPlayVol(int sqId, unsigned short vol)
     hdport = ccSnd->sqtbl[sqId].hdPort;
     midiport = ccSnd->sqtbl[sqId].midiPort;
 
-    if (vol < 0) {
-        vol = 0;
-    }
     if (vol > ccSnd->sqtbl[sqId].vol) {
         vol = ccSnd->sqtbl[sqId].vol;
     }
@@ -324,9 +321,6 @@ void ccSeOnNote(int code, char note)
     if (note < 0) {
         note = 0;
     }
-    if (note > 127) {
-        note = 127;
-    }
     se = &seData[code];
     if (se->progNo < 0) {
         return;
@@ -388,7 +382,7 @@ void ccSeOn3DNote(int code, float* pos, char note)
     if (se->progNo < 0) {
         return;
     }
-    if (note < 0 || note > 127) {
+    if (note < 0) {
         return;
     }
 
@@ -864,6 +858,7 @@ void ccSndBgmCtrl()
             ccSnd->sqReadyFlag = 1;
             return;
         }
+        [[fallthrough]];
     case 3:
     case 5:
         if (ccSnd->staffRollFlag == 1) {

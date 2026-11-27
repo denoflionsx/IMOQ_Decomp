@@ -610,7 +610,7 @@ void ccKanji::Disp(char* str, int c, float, float)
                 ix += 2;
                 ixn += 2;
             }
-            else if (str[ix] >= 0x20 && str[ix] < 0x80) {
+            else if (str[ix] >= 0x20) {
                 strn[ixn] = str[ix];
                 ix++;
                 ixn++;
@@ -733,7 +733,7 @@ void ccKanji::Disp(char* str, int c, float, float)
                     f |= 1;
                 }
             }
-            else if (*str >= 0x20 && *str < 0x80) {
+            else if (*str >= 0x20) {
                 cn++;
                 cm++;
                 if (cs + cm >= x) {
@@ -927,7 +927,7 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
             s1 += 2;
             i++;
         }
-        else if (s1[0] >= 0x20 && s1[0] < 0x80) {
+        else if (s1[0] >= 0x20) {
             *s2 = *s1;
             s2++;
             s1++;
@@ -1137,7 +1137,7 @@ char* ccKanjiStrSeparate(char* m, int n)
                 m++;
                 break;
             }
-            else if (*m >= 0x20 && *m < 0x80) {
+            else if (*m >= 0x20) {
                 m++;
             }
             else {

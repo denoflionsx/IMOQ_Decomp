@@ -62,6 +62,7 @@ int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
     switch (psm) {
     default:
         ccHalt();
+        [[fallthrough]];
 
     case PSMCT32:
         s = psmct32Tbl[((h - 1) & 31) / 8][((w - 1) & 63) / 8];

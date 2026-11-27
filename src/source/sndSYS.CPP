@@ -722,7 +722,7 @@ int ccSndSQLoad(int param)
 {
     spointer sqHDaddrTop;
     int i;
-    SQTBL* sq;
+    SQTBL* sq = sqVolTblTitle[0]; // fallback for an unknown sound mode
     SQ_LOAD* sqData;
     unsigned int heapSize;
     char* playType;
