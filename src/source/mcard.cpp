@@ -292,10 +292,10 @@ int ccMcard::MakeDir(int portNum, int slot)
         ccFree(buf);
     }
 
-    dummyData = (ccSaveData*)ccMalloc(0x8530);
+    dummyData = (ccSaveData*)ccMalloc(sizeof(*dummyData));
 
     for (i = 0; i < 12; i++) {
-        ret = DataWrite(portNum, slot, i, dummyData, 0x8530);
+        ret = DataWrite(portNum, slot, i, dummyData, sizeof(*dummyData));
         if (ret == 6) {
             ccFree(dummyData);
             return ret;
@@ -304,7 +304,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     ccFree(dummyData);
 
     info = saveSys->info;
-    ret = SaveSys(portNum, slot, info, 0x150);
+    ret = SaveSys(portNum, slot, info, sizeof(saveSys->info));
     if (ret == 6) {
         return ret;
     }

@@ -236,7 +236,7 @@ def rename_symbols(path, names):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--order', type=Path)
+    parser.add_argument('--order', help='space-separated function symbols')
     parser.add_argument('--text-align', type=int)
     parser.add_argument('--align-all-rodata', action='store_true')
     parser.add_argument('path', type=Path)
@@ -245,7 +245,7 @@ def main():
     align_literals(data, 8, all_objects=args.align_all_rodata)
     align_small_data(data, 4)
     if args.order:
-        reorder_functions(data, args.order.read_text().split())
+        reorder_functions(data, args.order.split())
     elf = read_elf(data)
     present = {section.name for section in elf.iter_sections()}
     removed = [s for s in ('.exception', '.exceptix', '.mdebug', '.mdebug.eabi64') if s in present]

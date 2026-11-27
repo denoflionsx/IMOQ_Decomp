@@ -2,7 +2,6 @@
 main = "SLUS_202.67"
 origin = 0x100000
 gp_mode = "infection"
-mwcc = "3.0.1"
 
 [symbols]
 # EE process startup defaults (-1 lets the kernel select stack/heap bounds).
@@ -10,41 +9,13 @@ _stack_size = 0x00008000
 _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
-[[vubin]]
-name = "vu/kf14x16"
-symbol = "kf14x16"
-offset = 0xdea80
-size = 0x5e100
-
-[[vubin]]
-name = "vu/kf20x20"
-symbol = "kf20x20"
-offset = 0x13cb80
-size = 0xa7f80
-
-[[vubin]]
-name = "vu/kfa20x20"
-symbol = "kfa20x20"
-offset = 0x1e4b00
-size = 0x8980
-
-[[vubin]]
-name = "vu/kfa14x16"
-symbol = "kfa14x16"
-offset = 0x1ed480
-size = 0x4d00
-
-[[vubin]]
-name = "vu/ef12x20"
-symbol = "ef12x20"
-offset = 0x1f2180
-size = 0x3480
-
-[[vubin]]
-name = "vu/ef8x16"
-symbol = "ef8x16"
-offset = 0x1f5600
-size = 0x1c00
+[fonts]
+kf14x16 = { offset = 0xdea80, size = 0x5e100 }
+kf20x20 = { offset = 0x13cb80, size = 0xa7f80 }
+kfa20x20 = { offset = 0x1e4b00, size = 0x8980 }
+kfa14x16 = { offset = 0x1ed480, size = 0x4d00 }
+ef12x20 = { offset = 0x1f2180, size = 0x3480 }
+ef8x16 = { offset = 0x1f5600, size = 0x1c00 }
 
 [align.text]
 "sdk/libc/memchr" = 8
@@ -57,8 +28,6 @@ size = 0x1c00
 "sdk/libc/strcmp" = 8
 "sdk/libc/strcpy" = 8
 "sdk/libc/strlen" = 8
-"sdk/libc/strncmp" = 8
-"sdk/libc/strncpy" = 8
 
 [align.data]
 "sdk/libkernl/kprintf" = 8
@@ -75,35 +44,6 @@ size = 0x1c00
 "system/libcc3d" = [
     "__ct__9ccBltDataFv",
     "AddBltGrp__10ccTexChunkFP12ccChunkIndex",
-]
-"source/DataControl" = [
-    "Main__12Data_ControlFv",
-    "Slot_Select__12Data_ControlFv",
-    "SlotStateData__12Data_ControlFv",
-    "Data_Select__12Data_ControlFv",
-    "LoadData__12Data_ControlFv",
-    "DispButton__12Data_ControlFii",
-    "TimeAlphaCurDraw__12Data_ControlFiii",
-    "InfoMessage__12Data_ControlFib",
-    "YesNoDialogue__12Data_ControlFib",
-    "WriteDataList__12Data_ControlFv",
-    "SetLoadPar__12Data_ControlFP14ccSaveDataInfoi",
-    "Init__12Data_ControlFv",
-    "__ct__7ccKanjiFv",
-    "Delete__12Data_ControlFv",
-    "CurRepeat__12Data_ControlFUi",
-    "Main_Control__16DataLoad_ControlFv",
-    "__ct__16DataLoad_ControlFv",
-    "__dt__16DataLoad_ControlFv",
-    "Main_Control__20NextDataLoad_ControlFv",
-    "__ct__20NextDataLoad_ControlFv",
-    "__dt__20NextDataLoad_ControlFv",
-    "Main_Control__15BootMem_ControlFv",
-    "BootCheck__15BootMem_ControlFv",
-    "Init__15BootMem_ControlFv",
-    "Delete__15BootMem_ControlFv",
-    "__ct__15BootMem_ControlFv",
-    "__dt__15BootMem_ControlFv",
 ]
 
 [[pads]]

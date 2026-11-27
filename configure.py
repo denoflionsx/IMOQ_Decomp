@@ -96,16 +96,11 @@ def unit_settings(table, unit, defaults=()):
     return settings
 
 
-def write_file(path, text):
+def write_file(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists() or path.read_text() != text:
-        path.write_text(text)
-
-
-def write_bytes(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(data, str):
+        data = data.encode()
     if not path.exists() or path.read_bytes() != data:
         path.write_bytes(data)
 
@@ -193,7 +188,7 @@ def build_modern(ninja, layout, manifest_objects):
     ninja.rule('modern_mwas_object', 'llvm-objcopy -R .debug -R .line $in $out', description='MODERN MW AS OBJECT $in')
     ninja.rule('modern_cpp_as', '$compiler $modern_flags -x assembler-with-cpp -c $in -o $out', description='MODERN AS $in')
     ninja.rule('modern_ld', f'{MODERN_LINKER} --gc-sections -T $script -Map $map -o $out $in', description='MODERN LD $out')
-    built, by_target = {}, {}
+    by_target = {}
     for entry in manifest_objects:
         unit, target = entry['unit'], entry['target']
         src = source_path(unit)
@@ -209,7 +204,6 @@ def build_modern(ninja, layout, manifest_objects):
                 extra += ' -ffunction-sections -fdata-sections'
             ninja.build(obj, 'modern_cc', str(src), implicit=['include/gte_macros.inc'],
                         variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + extra + (f' -include {prefix}' if prefix else '')})
-            built[unit] = obj
         elif unit == 'source/crt0':
             obj = 'build/modern/src/source/crt0.s.o'
             ninja.build(obj, 'modern_mwas_object', entry['path'])
@@ -232,11 +226,11 @@ def build_modern(ninja, layout, manifest_objects):
     elf = 'build/modern/IMOQ.elf'
     ninja.build(elf, 'modern_ld', objects, implicit=['build/modern/link.ld'],
                 implicit_outputs=['build/modern/IMOQ.map'], variables={'script': 'build/modern/link.ld', 'map': 'build/modern/IMOQ.map'})
-    ninja.build('modern', 'phony', [*built.values(), elf])
-    print(f'Modern build: {len(built)} units and the link in `ninja modern`.')
+    ninja.build('modern', 'phony', elf)
+    print('Run `ninja modern` for the modern GCC build.')
 
 
-def configure(noclean, modern, linker_profile=None):
+def configure(clean, modern, linker_profile=None):
     layout = tomllib.loads(Path('config/layout.toml').read_text())
     game = layout['game']
     if linker_profile is None:
@@ -246,7 +240,7 @@ def configure(noclean, modern, linker_profile=None):
         raise SystemExit(f'Missing {linker}. Run `python tools/setup.py` first.')
     print(f'Using {linker_profile} MWLD: {linker}')
     subprocess.run(['sha1sum', '-c', 'config/iso.sha1'], check=True)
-    if not noclean:
+    if clean:
         for name in ('build', 'assets'):
             path = Path(name).resolve()
             assert path.parent == Path.cwd().resolve()
@@ -255,18 +249,16 @@ def configure(noclean, modern, linker_profile=None):
     Path('build').mkdir(exist_ok=True)
     main_basename = game['main']
     retail = read_elf(Path('iso', main_basename).read_bytes())
-    segment = retail.get_segment(0)
-    rom_data = segment.data()[:segment['p_filesz']]
-    write_bytes(f'iso/{main_basename}.rom', rom_data)
-
+    rom_data = retail.get_segment(0).data()
     vubins = {}
-    for entry in layout.get('vubin', []):
-        bin_path = Path('assets', entry['name'] + '.bin')
-        write_bytes(bin_path, rom_data[entry['offset']:entry['offset'] + entry['size']])
-        asm_path = Path('build', entry['name'] + '.s')
-        write_file(asm_path, f'.section .vutext, "ax"\n.balign 16\n.globl {entry["symbol"]}\n{entry["symbol"]}:\n'
-                             f'.incbin "{bin_path.as_posix()}"\n.section .vubss, "aw", @nobits\n')
-        vubins[entry['name']] = (asm_path, bin_path)
+    for symbol, font in layout['fonts'].items():
+        unit = f'vu/{symbol}'
+        bin_path = Path(f'assets/{unit}.bin')
+        asm_path = Path(f'build/{unit}.s')
+        write_file(bin_path, rom_data[font['offset']:font['offset'] + font['size']])
+        write_file(asm_path, f'.section .vutext, "ax"\n.balign 16\n.globl {symbol}\n{symbol}:\n'
+                             f'.incbin "{bin_path}"\n.section .vubss, "aw", @nobits\n')
+        vubins[unit] = (asm_path, bin_path)
 
     targets_meta = {
         target: dict(basename=main_basename if target == 'main' else f'{target.upper()}.PRG',
@@ -278,7 +270,6 @@ def configure(noclean, modern, linker_profile=None):
         python = python.relative_to(Path.cwd())
     align_text = layout.get('align', {}).get('text', {})
     orders = layout.get('order', {})
-    align_all_rodata = '--align-all-rodata ' if game.get('mwcc') == '3.0b38' else ''
 
     manifest_objects, commands = [], []
     with open('build.ninja', 'w') as file:
@@ -290,9 +281,9 @@ def configure(noclean, modern, linker_profile=None):
         ninja.rule('ee_as', '${cross}as $asflags -o $out $in', description='AS $in')
         ninja.rule('mw_as', f'$python -m tools.buildtools.mw_as {WIBO} {MW_ASSEMBLER} $in $out', description='MW AS $in')
         ninja.rule('dvp_as', f'{DVP_ASSEMBLER} -o $out $in', description='DVP AS $in')
-        ninja.rule('mwcc', f'$python -m tools.buildtools.mwcc --compiler $compiler --wibo {WIBO} --source $in --output $out -- {BASE_FLAGS} $flags && $python -m tools.buildtools.elf_patcher $patch $out',
+        ninja.rule('mwcc', f'$python -m tools.buildtools.mwcc {WIBO} $compiler $in $out {BASE_FLAGS} $flags && $python -m tools.buildtools.elf_patcher $patch $out',
                    description='MWCC $in', depfile='$out.d', deps='gcc')
-        ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc_run --precompile $out $in {WIBO} $compiler {BASE_FLAGS} $flags -lang c++',
+        ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc --precompile {WIBO} $compiler $in $out {BASE_FLAGS} $flags -lang c++',
                    description='MWCC PCH $in', depfile='$out.d', deps='gcc')
         ninja.rule('ee_gcc', '$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
                              '--assembler-cpu $gcc_as_cpu $source_dir $libgcc_layout --source $in --output $out -- $flags && $python -m tools.buildtools.elf_patcher $patch $out',
@@ -300,14 +291,13 @@ def configure(noclean, modern, linker_profile=None):
         ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {linker} --wibo {WIBO} $in', description='MWLD $out')
         ninja.rule('sha1sum', 'sha1sum -c $in && touch $out', description='CHECK $in')
 
-        default_mwcc = dict(MWCC_DEFAULT, version=game.get('mwcc', MWCC_DEFAULT['version']))
-        prefix_compiler = compiler_path(MWCC_TOOLCHAINS[default_mwcc['version']])
-        prefixes = {s['prefix'] for s in (default_mwcc, *MWCC_UNITS.values()) if s.get('prefix')}
+        prefix_compiler = compiler_path(MWCC_TOOLCHAINS[MWCC_DEFAULT['version']])
+        prefixes = {s['prefix'] for s in (MWCC_DEFAULT, *MWCC_UNITS.values()) if s.get('prefix')}
         for prefix in sorted(prefixes):
-            ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, 'tools/buildtools/mwcc_run.py'],
-                        variables={'compiler': prefix_compiler, 'flags': default_mwcc['flags'] + ' -pragma "cats off"'})
+            ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, 'tools/buildtools/mwcc.py'],
+                        variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags'] + ' -pragma "cats off"'})
 
-        base_deps = [WIBO, CROSS + 'objcopy', 'tools/buildtools/mwcc.py', 'tools/buildtools/mwcc_run.py', 'tools/setup.py', PATCHER]
+        base_deps = [CROSS + 'objcopy', 'tools/buildtools/mwcc.py', 'tools/setup.py', PATCHER]
         for target, units in layout['targets'].items():
             for unit in units:
                 if unit in vubins:
@@ -335,10 +325,7 @@ def configure(noclean, modern, linker_profile=None):
                         patch_args = []
                         deps = list(base_deps)
                         if unit in orders:
-                            order_path = f'build/order/{unit}.txt'
-                            write_file(order_path, '\n'.join(orders[unit]) + '\n')
-                            deps.append(order_path)
-                            patch_args.append(f'--order {order_path}')
+                            patch_args.append('--order ' + shlex.quote(' '.join(orders[unit])))
                         if unit in align_text:
                             patch_args.append(f'--text-align {align_text[unit]}')
                         if gcc:
@@ -358,16 +345,16 @@ def configure(noclean, modern, linker_profile=None):
                                 'source_dir': source_dir, 'libgcc_layout': libgcc_layout, 'patch': ' '.join(patch_args),
                             })
                         else:
-                            mwcc = unit_settings(MWCC_UNITS, unit, default_mwcc)
+                            mwcc = unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)
                             compiler = compiler_path(MWCC_TOOLCHAINS[mwcc['version']])
                             flags = mwcc['flags']
                             if mwcc['prefix']:
                                 flags += f' -prefix {prefix_output(mwcc["prefix"])}'
                                 deps.append(prefix_output(mwcc['prefix']))
-                            deps.append(compiler)
+                            deps.extend([WIBO, compiler])
                             ninja.build(obj, 'mwcc', str(src), implicit=deps,
                                         variables={'flags': flags, 'compiler': compiler,
-                                                   'patch': (align_all_rodata + ' '.join(patch_args)).strip()})
+                                                   'patch': ' '.join(patch_args)})
                 manifest_objects.append(dict(unit=unit, path=obj, name=flat_name(obj), target=target))
 
         if len({o['name'] for o in manifest_objects}) != len(manifest_objects):
@@ -400,9 +387,11 @@ def configure(noclean, modern, linker_profile=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('-noc', '--noclean', action='store_true', help='keep existing build and extracted assets')
+    cleanup = parser.add_mutually_exclusive_group()
+    cleanup.add_argument('--clean', action='store_true', help='remove previous build and extracted assets')
+    cleanup.add_argument('-noc', '--noclean', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('-modern', '--modern', action='store_true', help='add the `modern` target with current GCC')
     parser.add_argument('--linker-profile', choices=('january', 'december'),
                         help='select MWLD (default: January 2002 when installed, otherwise December 2000)')
     args = parser.parse_args()
-    configure(args.noclean, args.modern, args.linker_profile)
+    configure(args.clean, args.modern, args.linker_profile)

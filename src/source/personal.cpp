@@ -92,12 +92,6 @@ static inline void SetMoveRun(ccAI* a, int f)
     ((ccSpcChar*)a->bodyPtr)->runFlag = f;
 }
 
-static inline void SetFollowBack(ccAI* a, int f)
-{
-    a->followSW = f;
-    a->goBackFlag = f;
-}
-
 static inline void SetBodyMoveRun(ccSpcChar* p, int f)
 {
     p->moveFlag = f;

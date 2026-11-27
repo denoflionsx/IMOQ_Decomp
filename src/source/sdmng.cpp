@@ -376,6 +376,15 @@ void ccSaveSys::BootCheckProccess()
     }
 }
 
+static inline void SlotChecksum(unsigned short& sum, const void* data, int size)
+{
+    const unsigned char* bytes = (const unsigned char*)data;
+    sum = 0;
+    for (int i = 0; i < size; i++) {
+        sum += bytes[i];
+    }
+}
+
 void ccSaveSys::MainProccess()
 {
     int chk;
@@ -660,19 +669,9 @@ void ccSaveSys::MainProccess()
         }
         else {
             unsigned short sum0;
-            unsigned short sum1;
-            unsigned char* sdc;
-            int im;
-            int i;
             info = saveSys->GetInfo(fileNum);
-            sum0 = 0;
-            sdc = (unsigned char*)sd;
-
-            for (i = 0; i < (int)sizeof(ccSaveData); i++) {
-                im = sdc[i];
-                sum0 += im;
-            }
-            sum1 = info->sum;
+            SlotChecksum(sum0, sd, sizeof(ccSaveData));
+            unsigned short sum1 = info->sum;
             if (sum1 == sum0) {
                 *saveData = *sd;
                 result = 0x2017;
@@ -712,19 +711,9 @@ void ccSaveSys::MainProccess()
         }
         else {
             unsigned short sum0;
-            unsigned short sum1;
-            unsigned char* sdc;
-            int im;
-            int i;
             info = saveSys->GetInfoPrev(fileNum);
-            sum0 = 0;
-            sdc = (unsigned char*)sd;
-
-            for (i = 0; i < (int)sizeof(ccSaveData); i++) {
-                im = sdc[i];
-                sum0 += im;
-            }
-            sum1 = info->sum;
+            SlotChecksum(sum0, sd, sizeof(ccSaveData));
+            unsigned short sum1 = info->sum;
             if (sum1 == sum0) {
                 *saveData = *sd;
                 result = 0x2017;
@@ -772,7 +761,6 @@ void ccSaveSys::MainProccess()
     case 12:
     case 13: {
         unsigned short sum0;
-        unsigned short sum1;
         unsigned char* sdc;
         int im;
         int i;
@@ -1517,174 +1505,174 @@ void ccSaveData::ConvGame()
 void ccSaveData::SetDefaultWord()
 {
     if (volumeNum > 0) {
-        wordList[3] |= 0x100000;
-        wordList[3] |= 0x200000;
-        wordList[3] |= 0x400000;
-        wordList[3] |= 0x800000;
-        wordList[3] |= 0x01000000;
-        wordList[3] |= 0x02000000;
-        wordList[3] |= 0x04000000;
-        wordList[3] |= 0x08000000;
-        wordList[3] |= 0x10000000;
-        wordList[3] |= 0x20000000;
-        wordList[3] |= 0x40000000;
-        wordList[3] |= 0x80000000;
-        wordList[4] |= 1;
-        wordList[4] |= 2;
-        wordList[4] |= 8;
+        SetWordFlag(this, 116);
+        SetWordFlag(this, 117);
+        SetWordFlag(this, 118);
+        SetWordFlag(this, 119);
+        SetWordFlag(this, 120);
+        SetWordFlag(this, 121);
+        SetWordFlag(this, 122);
+        SetWordFlag(this, 123);
+        SetWordFlag(this, 124);
+        SetWordFlag(this, 125);
+        SetWordFlag(this, 126);
+        SetWordFlag(this, 127);
+        SetWordFlag(this, 128);
+        SetWordFlag(this, 129);
+        SetWordFlag(this, 131);
 
-        wordList[4] |= 0x10;
-        wordList[4] |= 0x20;
-        wordList[4] |= 0x40;
-        wordList[4] |= 0x80;
-        wordList[4] |= 0x100;
-        wordList[4] |= 0x200;
-        wordList[4] |= 0x400;
-        wordList[4] |= 0x800;
-        wordList[4] |= 0x1000;
-        wordList[4] |= 0x2000;
-        wordList[4] |= 0x4000;
-        wordList[4] |= 0x8000;
-        wordList[4] |= 0x10000;
+        SetWordFlag(this, 132);
+        SetWordFlag(this, 133);
+        SetWordFlag(this, 134);
+        SetWordFlag(this, 135);
+        SetWordFlag(this, 136);
+        SetWordFlag(this, 137);
+        SetWordFlag(this, 138);
+        SetWordFlag(this, 139);
+        SetWordFlag(this, 140);
+        SetWordFlag(this, 141);
+        SetWordFlag(this, 142);
+        SetWordFlag(this, 143);
+        SetWordFlag(this, 144);
 
-        wordList[4] |= 0x40000;
-        wordList[4] |= 0x80000;
-        wordList[4] |= 0x100000;
+        SetWordFlag(this, 146);
+        SetWordFlag(this, 147);
+        SetWordFlag(this, 148);
     }
 
     if (volumeNum >= 2) {
-        wordList[3] |= 0x800000;
-        wordList[4] |= 0x200;
-        wordList[4] |= 0x200000;
+        SetWordFlag(this, 119);
+        SetWordFlag(this, 137);
+        SetWordFlag(this, 149);
 
-        wordList[5] |= 2;
-        wordList[5] |= 4;
-        wordList[5] |= 8;
-        wordList[5] |= 0x10;
-        wordList[5] |= 0x20;
-        wordList[5] |= 0x40;
-        wordList[5] |= 0x80;
-        wordList[5] |= 0x100;
-        wordList[5] |= 0x200;
-        wordList[5] |= 0x400;
-        wordList[5] |= 0x800;
-        wordList[5] |= 0x1000;
+        SetWordFlag(this, 161);
+        SetWordFlag(this, 162);
+        SetWordFlag(this, 163);
+        SetWordFlag(this, 164);
+        SetWordFlag(this, 165);
+        SetWordFlag(this, 166);
+        SetWordFlag(this, 167);
+        SetWordFlag(this, 168);
+        SetWordFlag(this, 169);
+        SetWordFlag(this, 170);
+        SetWordFlag(this, 171);
+        SetWordFlag(this, 172);
 
-        wordList[5] |= 0x10000;
-        wordList[5] |= 0x20000;
-        wordList[5] |= 0x40000;
-        wordList[5] |= 0x80000;
-        wordList[5] |= 0x100000;
-        wordList[5] |= 0x200000;
-        wordList[5] |= 0x400000;
-        wordList[5] |= 0x800000;
-        wordList[5] |= 0x01000000;
-        wordList[5] |= 0x02000000;
-        wordList[5] |= 0x04000000;
-        wordList[5] |= 0x08000000;
-        wordList[5] |= 0x10000000;
+        SetWordFlag(this, 176);
+        SetWordFlag(this, 177);
+        SetWordFlag(this, 178);
+        SetWordFlag(this, 179);
+        SetWordFlag(this, 180);
+        SetWordFlag(this, 181);
+        SetWordFlag(this, 182);
+        SetWordFlag(this, 183);
+        SetWordFlag(this, 184);
+        SetWordFlag(this, 185);
+        SetWordFlag(this, 186);
+        SetWordFlag(this, 187);
+        SetWordFlag(this, 188);
 
-        wordList[5] |= 0x80000000;
-        wordList[6] |= 1;
-        wordList[6] |= 2;
-        wordList[6] |= 4;
-        wordList[6] |= 8;
-        wordList[6] |= 0x10;
-        wordList[6] |= 0x20;
-        wordList[6] |= 0x40;
-        wordList[6] |= 0x80;
+        SetWordFlag(this, 191);
+        SetWordFlag(this, 192);
+        SetWordFlag(this, 193);
+        SetWordFlag(this, 194);
+        SetWordFlag(this, 195);
+        SetWordFlag(this, 196);
+        SetWordFlag(this, 197);
+        SetWordFlag(this, 198);
+        SetWordFlag(this, 199);
     }
 
     if (volumeNum >= 3) {
-        wordList[5] |= 4;
-        wordList[5] |= 0x40000000;
-        wordList[6] |= 0x2000;
+        SetWordFlag(this, 162);
+        SetWordFlag(this, 190);
+        SetWordFlag(this, 205);
 
-        wordList[6] |= 0x4000;
-        wordList[6] |= 0x8000;
-        wordList[6] |= 0x10000;
-        wordList[6] |= 0x20000;
-        wordList[6] |= 0x40000;
-        wordList[6] |= 0x80000;
-        wordList[6] |= 0x100000;
-        wordList[6] |= 0x200000;
-        wordList[6] |= 0x400000;
-        wordList[6] |= 0x800000;
-        wordList[6] |= 0x01000000;
-        wordList[6] |= 0x02000000;
-        wordList[6] |= 0x04000000;
-        wordList[6] |= 0x08000000;
+        SetWordFlag(this, 206);
+        SetWordFlag(this, 207);
+        SetWordFlag(this, 208);
+        SetWordFlag(this, 209);
+        SetWordFlag(this, 210);
+        SetWordFlag(this, 211);
+        SetWordFlag(this, 212);
+        SetWordFlag(this, 213);
+        SetWordFlag(this, 214);
+        SetWordFlag(this, 215);
+        SetWordFlag(this, 216);
+        SetWordFlag(this, 217);
+        SetWordFlag(this, 218);
+        SetWordFlag(this, 219);
 
-        wordList[6] |= 0x20000000;
-        wordList[6] |= 0x40000000;
-        wordList[6] |= 0x80000000;
-        wordList[7] |= 1;
-        wordList[7] |= 2;
-        wordList[7] |= 4;
-        wordList[7] |= 8;
-        wordList[7] |= 0x10;
-        wordList[7] |= 0x20;
-        wordList[7] |= 0x40;
-        wordList[7] |= 0x80;
-        wordList[7] |= 0x100;
+        SetWordFlag(this, 221);
+        SetWordFlag(this, 222);
+        SetWordFlag(this, 223);
+        SetWordFlag(this, 224);
+        SetWordFlag(this, 225);
+        SetWordFlag(this, 226);
+        SetWordFlag(this, 227);
+        SetWordFlag(this, 228);
+        SetWordFlag(this, 229);
+        SetWordFlag(this, 230);
+        SetWordFlag(this, 231);
+        SetWordFlag(this, 232);
 
-        wordList[7] |= 0x1000;
-        wordList[7] |= 0x2000;
-        wordList[7] |= 0x4000;
-        wordList[7] |= 0x8000;
-        wordList[7] |= 0x10000;
-        wordList[7] |= 0x20000;
-        wordList[7] |= 0x40000;
-        wordList[7] |= 0x80000;
+        SetWordFlag(this, 236);
+        SetWordFlag(this, 237);
+        SetWordFlag(this, 238);
+        SetWordFlag(this, 239);
+        SetWordFlag(this, 240);
+        SetWordFlag(this, 241);
+        SetWordFlag(this, 242);
+        SetWordFlag(this, 243);
     }
 
     if (volumeNum >= 4) {
-        wordList[1] |= 0x10000;
-        wordList[6] |= 0x40000000;
-        wordList[7] |= 0x04000000;
+        SetWordFlag(this, 48);
+        SetWordFlag(this, 222);
+        SetWordFlag(this, 250);
 
-        wordList[7] |= 0x08000000;
-        wordList[7] |= 0x10000000;
-        wordList[7] |= 0x20000000;
-        wordList[7] |= 0x40000000;
-        wordList[7] |= 0x80000000;
-        wordList[8] |= 1;
-        wordList[8] |= 2;
-        wordList[8] |= 4;
-        wordList[8] |= 8;
-        wordList[8] |= 0x10;
-        wordList[8] |= 0x20;
-        wordList[8] |= 0x40;
-        wordList[8] |= 0x80;
+        SetWordFlag(this, 251);
+        SetWordFlag(this, 252);
+        SetWordFlag(this, 253);
+        SetWordFlag(this, 254);
+        SetWordFlag(this, 255);
+        SetWordFlag(this, 256);
+        SetWordFlag(this, 257);
+        SetWordFlag(this, 258);
+        SetWordFlag(this, 259);
+        SetWordFlag(this, 260);
+        SetWordFlag(this, 261);
+        SetWordFlag(this, 262);
+        SetWordFlag(this, 263);
 
-        wordList[8] |= 0x400;
-        wordList[8] |= 0x800;
-        wordList[8] |= 0x1000;
-        wordList[8] |= 0x2000;
-        wordList[8] |= 0x4000;
-        wordList[8] |= 0x8000;
-        wordList[8] |= 0x10000;
-        wordList[8] |= 0x20000;
-        wordList[8] |= 0x40000;
-        wordList[8] |= 0x80000;
-        wordList[8] |= 0x100000;
-        wordList[8] |= 0x200000;
+        SetWordFlag(this, 266);
+        SetWordFlag(this, 267);
+        SetWordFlag(this, 268);
+        SetWordFlag(this, 269);
+        SetWordFlag(this, 270);
+        SetWordFlag(this, 271);
+        SetWordFlag(this, 272);
+        SetWordFlag(this, 273);
+        SetWordFlag(this, 274);
+        SetWordFlag(this, 275);
+        SetWordFlag(this, 276);
+        SetWordFlag(this, 277);
 
-        wordList[8] |= 0x02000000;
-        wordList[8] |= 0x04000000;
-        wordList[8] |= 0x08000000;
-        wordList[8] |= 0x10000000;
-        wordList[8] |= 0x20000000;
-        wordList[8] |= 0x40000000;
-        wordList[8] |= 0x80000000;
-        wordList[9] |= 1;
-        wordList[9] |= 2;
-        wordList[9] |= 4;
-        wordList[9] |= 8;
-        wordList[9] |= 0x10;
-        wordList[9] |= 0x20;
-        wordList[9] |= 0x40;
-        wordList[9] |= 0x80;
+        SetWordFlag(this, 281);
+        SetWordFlag(this, 282);
+        SetWordFlag(this, 283);
+        SetWordFlag(this, 284);
+        SetWordFlag(this, 285);
+        SetWordFlag(this, 286);
+        SetWordFlag(this, 287);
+        SetWordFlag(this, 288);
+        SetWordFlag(this, 289);
+        SetWordFlag(this, 290);
+        SetWordFlag(this, 291);
+        SetWordFlag(this, 292);
+        SetWordFlag(this, 293);
+        SetWordFlag(this, 294);
+        SetWordFlag(this, 295);
     }
 }
 

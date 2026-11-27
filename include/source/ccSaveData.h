@@ -38,7 +38,7 @@ typedef char check_size_GROWTH_PARAM[sizeof(GROWTH_PARAM) == 0x18 ? 1 : -1];
 // Vol.2+: Grunty race records; unused in Vol.1
 class ccGusoRaceRank {
 public:
-    /* 0x0 */ signed short time;
+    /* 0x0 */ signed short time; // Frames at 30 Hz. Zero selects the course default.
     /* 0x2 */ signed short npcNum;
 }; /* size 0x4 */
 
@@ -142,7 +142,7 @@ public:
     union {
         struct {
             /* 0x8432 */ ccGusoRaceRank raceRank[4][3];
-            /* 0x8462 */ char raceRankFlag[4][3];
+            /* 0x8462 */ char raceRankFlag[4][3]; // Prize claims per course and place, up to three.
             /* 0x846E */ char reserved[190];
         };
         /* 0x8432 */ char reservedRaw[250];
@@ -352,6 +352,11 @@ public:
     }
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
+
+inline void SetWordFlag(ccSaveData* data, int id)
+{
+    data->wordList[id / 32] |= 1U << (id % 32);
+}
 
 extern ccSaveData* saveData;
 

@@ -8,7 +8,7 @@
 .equ SYSCALL_EXIT_TLB_HANDLER, -0x54
 
 # Exception entry cannot use the interrupted stack or clobber unsaved GPRs.
-# k0/k1 are reserved; all other nonzero GPRs occupy their register-number slots.
+# k0/k1 are reserved. Use numbers for GPRs 8 through 15 because ABI aliases differ.
 .macro SAVE_EXCEPTION_CONTEXT
     lui        $k0, %hi(EEREG)
     addiu      $k0, $k0, %lo(EEREG)
@@ -19,14 +19,14 @@
     sq         $a1, 0x50($k0)
     sq         $a2, 0x60($k0)
     sq         $a3, 0x70($k0)
-    sq         $t0, 0x80($k0)
-    sq         $t1, 0x90($k0)
-    sq         $t2, 0xA0($k0)
-    sq         $t3, 0xB0($k0)
-    sq         $t4, 0xC0($k0)
-    sq         $t5, 0xD0($k0)
-    sq         $t6, 0xE0($k0)
-    sq         $t7, 0xF0($k0)
+    sq         $8, 0x80($k0)
+    sq         $9, 0x90($k0)
+    sq         $10, 0xA0($k0)
+    sq         $11, 0xB0($k0)
+    sq         $12, 0xC0($k0)
+    sq         $13, 0xD0($k0)
+    sq         $14, 0xE0($k0)
+    sq         $15, 0xF0($k0)
     sq         $s0, 0x100($k0)
     sq         $s1, 0x110($k0)
     sq         $s2, 0x120($k0)
@@ -64,8 +64,8 @@ glabel _kTLBException
     mfc0       $a1, $13
     mfc0       $a2, $14
     mfc0       $a3, $8
-    lui        $t0, %hi(EEREG)
-    addiu      $t0, $t0, %lo(EEREG)
+    lui        $8, %hi(EEREG)
+    addiu      $8, $8, %lo(EEREG)
     lui        $at, %hi(EEEPC)
     sw         $a2, %lo(EEEPC)($at)
     lui        $at, %hi(.Ltlb_dispatch)
@@ -125,14 +125,14 @@ glabel _kExitTLBHandler
     lq         $a1, 0x50($k0)
     lq         $a2, 0x60($k0)
     lq         $a3, 0x70($k0)
-    lq         $t0, 0x80($k0)
-    lq         $t1, 0x90($k0)
-    lq         $t2, 0xA0($k0)
-    lq         $t3, 0xB0($k0)
-    lq         $t4, 0xC0($k0)
-    lq         $t5, 0xD0($k0)
-    lq         $t6, 0xE0($k0)
-    lq         $t7, 0xF0($k0)
+    lq         $8, 0x80($k0)
+    lq         $9, 0x90($k0)
+    lq         $10, 0xA0($k0)
+    lq         $11, 0xB0($k0)
+    lq         $12, 0xC0($k0)
+    lq         $13, 0xD0($k0)
+    lq         $14, 0xE0($k0)
+    lq         $15, 0xF0($k0)
     lq         $s0, 0x100($k0)
     lq         $s1, 0x110($k0)
     lq         $s2, 0x120($k0)
@@ -161,9 +161,9 @@ glabel _kDebugException
     mfc0       $a1, $13
     mfc0       $a2, $14
     mfc0       $a3, $8
-    mfc0       $t0, $23
-    lui        $t1, %hi(EEREG)
-    addiu      $t1, $t1, %lo(EEREG)
+    mfc0       $8, $23
+    lui        $9, %hi(EEREG)
+    addiu      $9, $9, %lo(EEREG)
     lui        $at, %hi(.Ldebug_dispatch)
     addiu      $at, $at, %lo(.Ldebug_dispatch)
     mtc0       $at, $14

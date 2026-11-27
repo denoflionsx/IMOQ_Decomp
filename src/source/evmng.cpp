@@ -593,11 +593,6 @@ static inline void UpdatePartyTime(ccSaveData* data, int id)
     }
 }
 
-static inline void SetWordFlag(ccSaveData* data, int id)
-{
-    data->wordList[id / 32] |= 1 << (id % 32);
-}
-
 static inline void SetExternFlag(ccDtMenu* menu, int flag)
 {
     menu->externFlag = flag;

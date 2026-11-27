@@ -638,8 +638,9 @@ def main():
     names = set(re.findall(r'^\s*([\w_$]+)\s*=', layout, re.M))
     old = Link(build, manifest)
     for target, info in manifest['targets'].items():
-        reference = retail / (info['basename'] + ('.rom' if target == 'main' else ''))
-        require(old.images[info['section']] == reference.read_bytes(), f'{target}: baseline is not retail-layout matching')
+        with (retail / info['basename']).open('rb') as image:
+            expected = ELFFile(image).get_segment(0).data() if target == 'main' else image.read()
+        require(old.images[info['section']] == expected, f'{target}: baseline is not retail-layout matching')
     reference = retail / manifest['targets']['main']['basename']
     if relocation_tables(reference):
         require(compare_relocations(reference, old.path), 'baseline native relocation metadata is not retail matching')

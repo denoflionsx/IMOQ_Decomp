@@ -9,7 +9,7 @@ from pathlib import Path
 
 from tools.setup import GCC_TOOLCHAINS, file_matches
 from .elf_patcher import fix
-from .mwcc_run import write_depfile
+from .mwcc import write_depfile
 
 
 def main():

@@ -2126,10 +2126,10 @@ void ccMorpher::Modify(ccDrawModelParam* param)
                 frate = tbl[i].rate;
 
                 // 4.12 fixed-point rate in three halfwords
-                __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll $t0, %0, 16; or $t0, $t0, %0; dsll $t0, $t0, 16; or %0, $t0, %0"
+                __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll $8, %0, 16; or $8, $8, %0; dsll $8, $8, 16; or %0, $8, %0"
                                  : "=r"(lrate)
                                  : "r"(frate)
-                                 : "t0");
+                                 : "$8");
                 s->tbl[i].rate = lrate;
             }
         }
@@ -2137,46 +2137,46 @@ void ccMorpher::Modify(ccDrawModelParam* param)
 
     // Operands bind v0/v1; bare names would be registers
     __asm__ volatile(".set noreorder; \
-        addu $t1, $zero, %2; \
-        dsll $t1, $t1, 1; \
-        addu $t1, $t1, %2; \
-        dsll $t1, $t1, 1; \
-        addu $t1, $t1, %1; \
-        addu $t6, $zero, %3; \
-        dsll $t6, $t6, 4; \
-        addu $t6, $t6, %4; \
-        vloop: ldl $t0, 0x7(%0); \
-        ldr $t0, 0x0(%0); \
+        addu $9, $zero, %2; \
+        dsll $9, $9, 1; \
+        addu $9, $9, %2; \
+        dsll $9, $9, 1; \
+        addu $9, $9, %1; \
+        addu $14, $zero, %3; \
+        dsll $14, $14, 4; \
+        addu $14, $14, %4; \
+        vloop: ldl $8, 0x7(%0); \
+        ldr $8, 0x0(%0); \
         addiu %0, %0, 0x6; \
-        addu $t4, $zero, %4; \
+        addu $12, $zero, %4; \
         pmthi $zero; \
         pmtlo $zero; \
-        pextlh $t0, $zero, $t0; \
-        tloop: lw $t2, 0x8($t4); \
-        ld $t3, 0x0($t4); \
-        addiu $t2, $t2, 0x6; \
-        ldl $t5, 0x1($t2); \
-        ldr $t5, -0x6($t2); \
-        sw $t2, 0x8($t4); \
-        addiu $t4, $t4, 0x10; \
-        pextlh $t3, $zero, $t3; \
-        pextlh $t5, $zero, $t5; \
-        psubh $t5, $t5, $t0; \
-        bne $t4, $t6, tloop; \
-        pmaddh $t5, $t5, $t3; \
+        pextlh $8, $zero, $8; \
+        tloop: lw $10, 0x8($12); \
+        ld $11, 0x0($12); \
+        addiu $10, $10, 0x6; \
+        ldl $13, 0x1($10); \
+        ldr $13, -0x6($10); \
+        sw $10, 0x8($12); \
+        addiu $12, $12, 0x10; \
+        pextlh $11, $zero, $11; \
+        pextlh $13, $zero, $13; \
+        psubh $13, $13, $8; \
+        bne $12, $14, tloop; \
+        pmaddh $13, $13, $11; \
         addiu %1, %1, 0x6; \
-        psraw $t5, $t5, 12; \
-        paddsh $t5, $t5, $t0; \
-        ppach $t5, $zero, $t5; \
-        sh $t5, -0x6(%1); \
-        dsrl $t5, $t5, 16; \
-        sh $t5, -0x4(%1); \
-        dsrl $t5, $t5, 16; \
-        bne %1, $t1, vloop; \
-        sh $t5, -0x2(%1);"
+        psraw $13, $13, 12; \
+        paddsh $13, $13, $8; \
+        ppach $13, $zero, $13; \
+        sh $13, -0x6(%1); \
+        dsrl $13, $13, 16; \
+        sh $13, -0x4(%1); \
+        dsrl $13, $13, 16; \
+        bne %1, $9, vloop; \
+        sh $13, -0x2(%1);"
                      : "+&r"(v0), "+&r"(v1)
                      : "r"(vnum), "r"(num), "r"(s)
-                     : "t0", "t1", "t2", "t3", "t4", "t5", "t6", "memory");
+                     : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "memory");
     ccSys->spadAdrs = (upointer)s;
 }
 
