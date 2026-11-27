@@ -2951,12 +2951,7 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
     settingKanji[0]->SetPos(x, y);
     settingKanji[0]->MakePacket(0, 1);
     font->ccSprite::SetPos(52.0f + x, y);
-    if (b->level >= 10) {
-        clm = 2;
-    }
-    else {
-        clm = 1;
-    }
+    clm = imoq::DecimalDigits(b->level);
     font->MakeNum(0, clm, b->level);
 
     y += 17.0f;
@@ -19582,7 +19577,7 @@ void ccMenuCtrl::RecordMenuDisp()
                     font->MakeNum(0, 1, info->level);
                 }
                 else {
-                    font->MakeNum(0, 2, info->level);
+                    font->MakeNum(0, imoq::DecimalDigits(info->level), info->level);
                 }
                 font->SetPos(n0 + 282, i * 20 + 80); // Play time is frames at 60/s; adding 100 forces a leading zero
                 if (info->playtime < 999 * 216000 + 59 * 3600 + 59 * 60) {
