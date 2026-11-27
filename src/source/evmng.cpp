@@ -575,9 +575,9 @@ static void ccRegisterRandomNpc(int entNum);
 static void ccEntryRandomNpc();
 
 // Empty line reads as null
-inline char* MessageLineOrNull(ccEvMsgData* msg, int n)
+inline const char* MessageLineOrNull(ccEvMsgData* msg, int n)
 {
-    char* s;
+    const char* s;
 
     s = ccKanjiStrSeparate(msg->str, n);
     if (!*s) {
@@ -599,24 +599,24 @@ static inline void ClearBbs(ccSaveData* sd, int th, int msg)
 {
     sd->bbsList[th][msg] = 0;
 }
-static inline void ChangeInfo8(char* m0, ccMessage* message, char* m1, char* m2, int grp, int msgnum)
+static inline void ChangeInfo8(const char* m0, ccMessage* message, const char* m1, const char* m2, int grp, int msgnum)
 {
     message->ChangeInfo(m0, m1, m2, 0, grp, msgnum);
 }
 
-static inline void ChangeMessage2(ccMessage* message, ccMsgData* m, char* name, int grp, int msgnum)
+static inline void ChangeMessage2(ccMessage* message, ccMsgData* m, const char* name, int grp, int msgnum)
 {
     message->Change(m, name, grp, msgnum);
 }
 
-static inline void ChangeInfoInstantImpl(ccMessage* message, char* m0, char* m1, char* m2, char* name, int grp, int msgnum)
+static inline void ChangeInfoInstantImpl(ccMessage* message, const char* m0, const char* m1, const char* m2, char* name, int grp, int msgnum)
 {
     message->ChangeInfo(m0, m1, m2, name, grp, msgnum);
     message->windowStatus = 0;
     message->windowAlpha = 0;
 }
 
-static inline void ChangeInfoInstant(ccMessage* message, char* m0, char* m1, char* m2, int grp, int msgnum)
+static inline void ChangeInfoInstant(ccMessage* message, const char* m0, const char* m1, const char* m2, int grp, int msgnum)
 {
     ChangeInfoInstantImpl(message, m0, m1, m2, 0, grp, msgnum);
 }
@@ -2361,7 +2361,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccLayer* msgLayer = nullptr;
 
                 // The optimizer splits the line array into scalars, so retail records no local for it
-                char* m[3];
+                const char* m[3];
 
                 m[0] = ccKanjiStrSeparate(sm->str, 0);
 
@@ -2480,7 +2480,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccLayer* msgLayer = nullptr;
 
                 // The optimizer splits the line array into scalars, so retail records no local for it
-                char* m[3];
+                const char* m[3];
 
                 m[0] = ccKanjiStrSeparate(sm->str, 0);
 
@@ -4913,7 +4913,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     char str0[64];
 
                     imoq::CopyText(str0, "#Y");
-                    char* str1 = ccKanjiStrSeparate(getItemMenuStr, 0);
+                    const char* str1 = ccKanjiStrSeparate(getItemMenuStr, 0);
                     imoq::AppendText(str0, saveData->GetSpcParam(eos->code)->base.name);
                     imoq::AppendText(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
                     DispInfo(str1, str0, 0);
@@ -6306,7 +6306,7 @@ void ccEvent::MenuClr()
     menuClrWait = 2;
 }
 
-void ccEvent::DispInfo(char* str0, char* str1, char* str2)
+void ccEvent::DispInfo(const char* str0, const char* str1, char* str2)
 {
     int i;
     ccLayer* msgLayer;
