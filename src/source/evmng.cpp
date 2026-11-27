@@ -2259,7 +2259,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         }
 
                         if (dtMenu->menu == -1) {
-                            dtMenu->openReqNum = 7;
+                            dtMenu->openReqNum = kDtMenuFade;
                         }
 
                         ChangeMessage2(ccMsg, &m, sm->name, grp, eos->msg);
@@ -2394,7 +2394,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         }
 
                         if (dtMenu->menu == -1) {
-                            dtMenu->openReqNum = 7;
+                            dtMenu->openReqNum = kDtMenuFade;
                         }
 
                         ChangeInfo8(m[0], ccMsg, m[1], m[2], grp, eos->msg);
@@ -2513,7 +2513,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         }
 
                         if (dtMenu->menu == -1) {
-                            dtMenu->openReqNum = 7;
+                            dtMenu->openReqNum = kDtMenuFade;
                         }
 
                         ChangeInfoInstant(ccMsg, m[0], m[1], m[2], grp, eos->msg);
@@ -5105,7 +5105,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ccMenu->itemNum = (eos->category << 16) | (unsigned short)eos->id;
                     {
                         ccMenuCtrl* m = ccMenu;
-                        m->openReqNum = 29;
+                        m->openReqNum = kMenuGetItem;
                         m->mode = 0;
                         m->firstTime = 1;
                     }
@@ -6324,7 +6324,7 @@ void ccEvent::DispInfo(const char* str0, const char* str1, char* str2)
                 }
             }
             if (dtMenu->menu == -1) {
-                dtMenu->openReqNum = 7;
+                dtMenu->openReqNum = kDtMenuFade;
             }
             ccMsg->ChangeInfo(str0, str1, str2, 0, -1, -1);
 
