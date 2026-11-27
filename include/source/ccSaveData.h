@@ -74,7 +74,7 @@ public:
     /* 0x4FE4 */ int gateList[5][5];
     /* 0x5048 */ int gateListMark[5][5];
     /* 0x50AC */ int gateRecord[5][20];
-    /* 0x523C */ int wordList[15];
+    /* 0x523C */ int wordList[imoq::kKeywordCount / 32];
     /* 0x5278 */ signed short gateOrderList[5][64];
     /* 0x54F8 */ slong eventFlag[512];
     /* 0x64F8 */ char eventStatus[80];
