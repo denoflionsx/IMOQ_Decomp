@@ -187,23 +187,6 @@ BOOKITEMDATA bookItemList[188] = {
     { 4, 82 }, { 4, 83 }, { 4, 84 }, { 4, 85 }, { 4, 86 }, { 4, 87 }, { 4, 88 }, { 4, 89 },
 };
 
-static inline int IsNpcEntered(ccEntryCtrl* ctrl, int id)
-{
-    int i;
-    ccEntryObj* obj;
-
-    obj = ctrl->npcHead;
-    for (i = 0; i < ctrl->npcNum; i++) {
-        if (obj->entParam.id == id) {
-            return 1;
-        }
-
-        obj = obj->next;
-    }
-
-    return 0;
-}
-
 static inline void ClearItem(ccItemList* item)
 {
     item->id = -1;
@@ -2643,11 +2626,6 @@ static inline int TradeComplete(CHARINFO* data)
 static inline int ListX(int type)
 {
     return BOOK_WIN_X(type) + 28;
-}
-
-static inline int ListY(int type)
-{
-    return BookOfs[type * 3] + 50;
 }
 
 static inline ccKanji** ListMessages(BOOK* book)

@@ -128,16 +128,6 @@ static void ccThPartyAdd(ccTscb* tsm);
 static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElement* real, short* sklist, int ca, int sid);
 static void ccThStrParty(ccTscb* tscb);
 static void ccThGtHackMenu(ccTscb* tsm);
-static inline void SetSpeedValue(ccChar* c, float v)
-{
-    c->condition.speedValue = v;
-}
-
-static inline void SetConditionNum(ccChar* c, int n)
-{
-    c->conditionNum = n;
-}
-
 static char** ccCheckMenuFaceName(int n);
 static char** ccCheckMenuFaceNameParty(int num);
 static void ccThStrPartyDelete(void* t);
@@ -206,12 +196,6 @@ static inline int OkCancelPush()
 static inline void SetKanji(ccKanji* k, char* str)
 {
     k->Extract(str);
-}
-
-static inline int CharBaseId(ccChar* c)
-{
-    int id = c->base->id;
-    return id;
 }
 
 static inline int CharBaseType(ccChar* c)
@@ -616,12 +600,6 @@ static inline void SetTpcTradeSW(ccSaveData* s, int n, int list, int sw)
     s->tpcTradeListSW[n][list] = sw;
 }
 
-// A server's known areas and visit record
-static inline short* GateRow(short (*l)[64], int server)
-{
-    return l[server];
-}
-
 static inline int GateRecord(ccSaveData* s, int server, int n)
 {
     return s->gateRecord[server][n];
@@ -992,19 +970,6 @@ void ccMenuCtrl::InitMenuList()
 
 // Added to a hit party panel as its flash fades
 static const unsigned int panelFlashTbl[5] = { 0x2A2A2A, 0x3F3F3F, 0x545454, 0x696969, 0x7F7F7F };
-// Every corner takes corner 0's alpha
-static inline void SetColor4(ulong c0, ulong c1, ulong c2, ulong c3, ccSprite* s)
-{
-    s->color[0][0] = (c0 & 0xFF) | ((c0 & 0xFF00) << 24);
-    s->color[0][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c0 & 0xFF0000) >> 16);
-    s->color[1][0] = (c1 & 0xFF) | ((c1 & 0xFF00) << 24);
-    s->color[1][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c1 & 0xFF0000) >> 16);
-    s->color[2][0] = (c2 & 0xFF) | ((c2 & 0xFF00) << 24);
-    s->color[2][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c2 & 0xFF0000) >> 16);
-    s->color[3][0] = (c3 & 0xFF) | ((c3 & 0xFF00) << 24);
-    s->color[3][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c3 & 0xFF0000) >> 16);
-}
-
 static inline void SetAlpha4(int a, ccSprite* s)
 {
     s->color[0][1] = (s->color[0][1] & 0xFF) | ((ulong)a << 32);
@@ -1035,13 +1000,6 @@ static inline ccBattleAbility* EnemyAbility(ccChar* c)
 static inline ccBattleAbility* BossAbility(ccChar* c)
 {
     return &((ccBossParam*)c->personality)->real.battleAbility;
-}
-
-static inline void DrainAlpha4(ccMenuCtrl* m)
-{
-    int a = m->drainAlpha;
-
-    SetAlpha4(a, m->menuDrain);
 }
 
 // Menu and HUD (minimap, gauges, party panels), every frame
@@ -2846,19 +2804,6 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
 static inline int NameLength(int id)
 {
     return ccKanjiStrlen(saveData->GetSpcParam(id)->base.name);
-}
-
-// Column count, minimum two
-static inline int Digits(int v)
-{
-    if (v > 999) {
-        return 4;
-    }
-    else if (v > 99) {
-        return 3;
-    }
-
-    return 2;
 }
 
 // fcol tints the portrait; fcol2 is added to every panel colour
@@ -8140,11 +8085,6 @@ void ccMenuCtrl::TargetMenu()
         }
         break;
     }
-}
-
-static inline int HalfUp(int v)
-{
-    return (v + 1) / 2;
 }
 
 // Drains the target, rolls erosion effects, evolves the bracelet

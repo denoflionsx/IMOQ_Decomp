@@ -198,11 +198,6 @@ static inline ccChar* NextCmnd(ccChar* p)
     return p->cmndLink;
 }
 
-static inline int SkillAt(short* sl, int n)
-{
-    return sl[n];
-}
-
 static inline void DeleteDelay(unsigned int n, int s, int r)
 {
     ccAISysMsgDeleteDelay(n, s, r);

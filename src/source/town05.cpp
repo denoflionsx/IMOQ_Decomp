@@ -51,12 +51,6 @@ static inline int MapStep(float v, float step)
     return t * step;
 }
 
-// Whether a map y lies below the top edge of the map window
-static inline unsigned char InMapY(float y)
-{
-    return y > mapY;
-}
-
 // Mirrors a facility icon left of the map center, except during a
 // Grunty race
 static inline void FlipIcon(ccMask*& icon)

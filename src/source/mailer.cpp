@@ -33,12 +33,6 @@ static inline void SetLayer(ccSprite* s, ccLayer* l)
     s->layer = l;
 }
 
-// Y of a window's bottom tile row
-static inline float BottomRowY(float hi, int y)
-{
-    return hi - 8.0f + y;
-}
-
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
 {

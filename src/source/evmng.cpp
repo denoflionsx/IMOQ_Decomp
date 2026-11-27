@@ -640,11 +640,6 @@ static inline void SetBossEntry(ccEvent* event, int id)
     event->bossEntry = id;
 }
 
-static inline void AddRegistNpcNum(int num, ccEvent* event)
-{
-    event->registNpcNum += num;
-}
-
 static inline void SetRegistNpc(ccEvent* event, int index, int id)
 {
     event->registNpc[index] = id;
@@ -841,14 +836,6 @@ static const signed char OPERATE_SF_END = 29;
 static inline void SetBbsFlag(int th, int msg, int value)
 {
     SaveOf()->bbsList[th][msg] = value;
-}
-
-// Pointer form of SetBbsFlag
-static inline void MarkBbsFlag(int th, int msg, int value)
-{
-    char* flag = &saveData->bbsList[th][msg];
-
-    *flag = value;
 }
 
 #include "source/namemsg.h"

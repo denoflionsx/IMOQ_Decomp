@@ -341,19 +341,6 @@ LIGHT_INFO town03Light[12] = {
     { 1, "LGT_omni06" },  { 1, "LGT_omni07" }, { 1, "LGT_omni08" }, { 1, "LGT_omni09" }, { 1, "LGT_omni10" }, { 1, "LGT_omni11" },
 };
 
-// A world coordinate in map steps
-static inline int MapStep(float v, float step)
-{
-    int t = v / 100.0f;
-    return t * step;
-}
-
-// Whether a map y lies below the top edge of the map window
-static inline unsigned char InMapY(float y)
-{
-    return y > mapY;
-}
-
 inline void SetMapFrame(ccLayer* l)
 {
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);

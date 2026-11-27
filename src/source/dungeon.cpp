@@ -8835,11 +8835,6 @@ static inline void MapBlock(float y, float x)
     j = (int)(y / 750.0f);
 }
 
-static inline int ToBlock(float v)
-{
-    return (int)(v / 750.0f);
-}
-
 int DUNGEON::ShowMap()
 {
     int now;

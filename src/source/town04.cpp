@@ -60,12 +60,6 @@ static inline int MapStep(float v, float step)
     return t * step;
 }
 
-// Whether a map y lies below the top edge of the map window
-static inline unsigned char InMapY(float y)
-{
-    return y > mapY;
-}
-
 // Player marker x, in screen pixels
 static inline void IconX(int& px, float x)
 {

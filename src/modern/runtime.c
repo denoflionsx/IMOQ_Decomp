@@ -1,5 +1,6 @@
-// Modern build only: GCC runtime names over the game's libgcc
+// GCC runtime entry points supplied by the game's math libraries.
 
+extern float __ieee754_sqrtf(float x);
 extern double dpadd(double a, double b);
 extern double dpsub(double a, double b);
 extern double dpmul(double a, double b);
@@ -11,6 +12,12 @@ extern double litodp(int a);
 extern int dptoli(double a);
 extern unsigned int dptoul(double a);
 extern double __floatdidf(long long a);
+
+// Retail MWCC inlines sqrtf in these releases.
+float sqrtf(float x)
+{
+    return __ieee754_sqrtf(x);
+}
 
 // No double arithmetic here: it would call back into these.
 static int IsNaN(double a)

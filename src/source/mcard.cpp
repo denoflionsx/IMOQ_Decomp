@@ -309,7 +309,7 @@ int ccMcard::MakeDir(int portNum, int slot)
 
     ccFree(dummyData);
     saveSys->InitInfo();
-    ret = SaveSys(portNum, slot, saveSys, 0x150);
+    ret = SaveSys(portNum, slot, saveSys->info, sizeof(saveSys->info));
     if (ret == 6) {
         return ret;
     }
