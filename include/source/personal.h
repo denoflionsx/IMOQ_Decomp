@@ -2,6 +2,7 @@
 #define PERSONAL_H
 
 #include <iterator>
+#include "source/constants.h"
 #include "imoq/pool.h"
 
 #include "libvu0.h"
@@ -332,8 +333,8 @@ public:
     /* 0x08 */ short nextID;
     imoq::BlockPool<ccAISysMsg> msgBuff{ 16 }; // grows in blocks; free messages have state 0
     /* 0x18C */ ccAISysMsg msgHistory[16];
-    /* 0x30C */ ccAIEntry* entry[5];
-    /* 0x320 */ ccAI* entryAI[5];
+    ccAIEntry* entry[imoq::kSpcRegistryMax];
+    ccAI* entryAI[imoq::kSpcRegistryMax];
 
     ccAISystem();
     int AddEntry(ccAI* a, ccAIEntry* p);
