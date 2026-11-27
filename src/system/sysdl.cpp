@@ -1,12 +1,25 @@
 #include "system/sysdl.h"
+#include "imoq/vector.h"
 
 ccDrawPacket* ccDrawPacket::root;
 unsigned char* ccDrawPacket::checkAdrs;
 int ccDrawPacket::checkSize;
 ccDrawPacketTag* ccDrawPacket::checkTag;
 ccDrawPacketTag** ccDrawPacket::checkRoot;
-ccDrawPacketTag* ccDrawPacket::delGrpTbl[64];
-unsigned short ccDrawPacket::delGrpNum;
+int ccDrawPacket::delGrpNum;
+
+// Groups freed this frame. Tags point at their slot, so slots live in blocks that never move.
+static constexpr int delGrpBlockSize = 64;
+static imoq::Vector<ccDrawPacketTag**> delGrpBlocks;
+
+ccDrawPacketTag** ccDrawPacket::NewDelGrpSlot()
+{
+    const int block = delGrpNum / delGrpBlockSize;
+    if (block == static_cast<int>(delGrpBlocks.size())) {
+        delGrpBlocks.push_back(new ccDrawPacketTag*[delGrpBlockSize]);
+    }
+    return &delGrpBlocks[block][delGrpNum++ % delGrpBlockSize];
+}
 
 void ccDrawPacket::Init(int size)
 {
@@ -78,7 +91,7 @@ void ccDrawPacket::UnifyFreeWorkAll()
 
     delNum = delGrpNum;
     for (i = 0; i < delNum; i++) {
-        for (ntag = delGrpTbl[i]; ntag; ntag = ntag->next) {
+        for (ntag = delGrpBlocks[i / delGrpBlockSize][i % delGrpBlockSize]; ntag; ntag = ntag->next) {
             ntag->grpRootPtr = 0;
         }
     }

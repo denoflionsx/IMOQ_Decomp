@@ -84,6 +84,9 @@ float ccLandHitCheck(float* pos, unsigned int mask)
                 hitResultNearest.dist = 0.0f;
                 hitResultNearest.model = 0;
                 hitResultNearest.face.attlibute = worldman->defSE | 0x20000F0F;
+                if (hitResult.size() == 0) {
+                    hitResult.resize(1);
+                }
                 hitResult[0] = hitResultNearest;
                 hitResultNum = 1;
             }
