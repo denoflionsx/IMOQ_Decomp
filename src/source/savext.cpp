@@ -11,9 +11,9 @@ ccSaveExtension saveExt;
 static imoq::Vector<ccItemList> sharedStorage;
 
 static constexpr unsigned int kMagic = 0x58514D49; // "IMQX"
-// Version 2 adds enemy records and version 3 event words and statuses; older files load with
-// those sections empty.
-static constexpr unsigned int kVersion = 3;
+// Version 2 adds enemy records, 3 event words and statuses, 4 table values; older files load
+// with the newer sections empty.
+static constexpr unsigned int kVersion = 4;
 static constexpr int kMaxEnemyKills = 99;
 
 namespace {
@@ -82,6 +82,7 @@ void ccSaveExtension::Clear()
     enemies.clear();
     eventWords.clear();
     eventStatus.clear();
+    tableValues.clear();
 }
 
 // Layout: magic, version, then three counted sections (keyword words, event step records, items).
@@ -121,6 +122,12 @@ int ccSaveExtension::Write(unsigned char* out, int capacity) const
     w.U32(eventStatus.size());
     for (signed char v : eventStatus) {
         w.U32(static_cast<unsigned char>(v));
+    }
+    w.U32(tableValues.size());
+    for (const TableValue& t : tableValues) {
+        w.U32(t.table);
+        w.U32(t.id);
+        w.U32(t.value);
     }
     return w.Ok() ? w.Size() : -1;
 }
@@ -175,6 +182,14 @@ bool ccSaveExtension::Read(const unsigned char* in, int size)
             unsigned int v;
             ok = r.U32(v);
             eventStatus.push_back(static_cast<signed char>(v));
+        }
+    }
+    if (version >= 4) {
+        ok = ok && r.U32(count);
+        for (unsigned int i = 0; ok && i < count; i++) {
+            unsigned int table, id, value;
+            ok = r.U32(table) && r.U32(id) && r.U32(value);
+            tableValues.push_back({ static_cast<int>(table), static_cast<int>(id), static_cast<int>(value) });
         }
     }
     if (!ok) {
@@ -257,6 +272,29 @@ slong ccEventWordValue(int grp)
     }
     const ccSaveExtension::EventWord* e = FindEventWord(grp, false);
     return e ? e->word : 0;
+}
+
+int ccSaveTableValue(SaveTable table, int id)
+{
+    for (const ccSaveExtension::TableValue& t : saveExt.tableValues) {
+        if (t.table == static_cast<int>(table) && t.id == id) {
+            return t.value;
+        }
+    }
+    return 0;
+}
+
+void ccSetSaveTableValue(SaveTable table, int id, int value)
+{
+    for (ccSaveExtension::TableValue& t : saveExt.tableValues) {
+        if (t.table == static_cast<int>(table) && t.id == id) {
+            t.value = value;
+            return;
+        }
+    }
+    if (value) {
+        saveExt.tableValues.push_back({ static_cast<int>(table), id, value });
+    }
 }
 
 int ccEventStatus(int id)

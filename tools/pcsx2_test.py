@@ -54,6 +54,7 @@ SAVE_EXT_ERRORS = {
     -7: 'extension storage slot lost',
     -8: 'extension enemy record lost',
     -9: 'extension event word or status lost',
+    -10: 'extension table value lost',
 }
 LOG_ALARMS = ('TLB Miss', 'truncated', 'Unhandled', 'ccHalt')
 

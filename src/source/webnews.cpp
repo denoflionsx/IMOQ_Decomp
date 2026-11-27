@@ -35,7 +35,7 @@ inline float Div(float a, float b)
 
 inline void SetNewsState(ccSaveData* s, int no, int state)
 {
-    s->webnewsList[no] = state;
+    s->SetWebnewsState(no, state);
 }
 
 int Web_control::MainWebNews()
@@ -155,7 +155,7 @@ void Web_control::AddHtmlList()
 {
     const int count = ccGetHtmlCount();
     for (int i = 0; i < count; ++i) {
-        const int flag = saveData->webnewsList[i];
+        const int flag = saveData->GetWebnewsList(i);
         if (!flag) {
             continue;
         }

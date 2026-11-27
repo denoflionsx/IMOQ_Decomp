@@ -43,6 +43,9 @@ public:
     /* 0x2 */ signed short npcNum;
 }; /* size 0x4 */
 
+class ccSaveData;
+extern ccSaveData* saveData;
+
 class ccSaveData {
 public:
     /* 0x00 */ char plName[24];
@@ -188,14 +191,23 @@ public:
     void SetSoundEnv();
     int GetItemNum(int pid, int ca, int iid);
     int CheckMail(int num);
+    // Mail, news and desktop unlock IDs past the retail tables are kept in saveData's extension
     int GetMailStatus(int number) const
     {
-        return mailList[number];
+        if (number >= 0 && number < static_cast<int>(sizeof(mailList))) {
+            return mailList[number];
+        }
+        return this == saveData ? ccSaveTableValue(SaveTable::Mail, number - sizeof(mailList)) : 0;
     }
 
     void SetMailStatus(int number, int status)
     {
-        mailList[number] = status;
+        if (number >= 0 && number < static_cast<int>(sizeof(mailList))) {
+            mailList[number] = status;
+        }
+        else if (number >= 0 && this == saveData) {
+            ccSetSaveTableValue(SaveTable::Mail, number - sizeof(mailList), status);
+        }
     }
 
     int GetMailOrder(int no) const
@@ -321,7 +333,20 @@ public:
 
     int GetWebnewsList(int id)
     {
-        return webnewsList[id];
+        if (id >= 0 && id < static_cast<int>(sizeof(webnewsList))) {
+            return webnewsList[id];
+        }
+        return this == saveData ? ccSaveTableValue(SaveTable::WebNews, id - sizeof(webnewsList)) : 0;
+    }
+
+    void SetWebnewsState(int id, int state)
+    {
+        if (id >= 0 && id < static_cast<int>(sizeof(webnewsList))) {
+            webnewsList[id] = state;
+        }
+        else if (id >= 0 && this == saveData) {
+            ccSetSaveTableValue(SaveTable::WebNews, id - sizeof(webnewsList), state);
+        }
     }
 
     // Out of line, by character id; GetNpcTradeIndex picks the row, rows from 48 in a second table
@@ -472,19 +497,75 @@ inline char EventStatus(ccSaveData* s, int id)
     return s == saveData ? ccEventStatus(id) : (id >= 0 && id < static_cast<int>(sizeof(s->eventStatus)) ? s->eventStatus[id] : 0);
 }
 
+// Unlock bit `id` of a desktop table: retail bits first, then saveData's extension
+template <std::size_t N>
+inline bool DesktopUnlocked(ccSaveData* sd, const int (&bits)[N], SaveTable table, int id)
+{
+    constexpr int kRetailBits = static_cast<int>(N * 32);
+    if (id < 0) {
+        return false;
+    }
+    if (id < kRetailBits) {
+        return bits[id / 32] & (1 << (id % 32));
+    }
+    return sd == saveData && ccSaveTableValue(table, id - kRetailBits);
+}
+
+template <std::size_t N>
+inline void SetDesktopUnlocked(ccSaveData* sd, int (&bits)[N], SaveTable table, int id)
+{
+    constexpr int kRetailBits = static_cast<int>(N * 32);
+    if (id >= 0 && id < kRetailBits) {
+        bits[id / 32] |= 1 << (id % 32);
+    }
+    else if (id >= 0 && sd == saveData) {
+        ccSetSaveTableValue(table, id - kRetailBits, 1);
+    }
+}
+
 inline int WallOn(ccSaveData* sd, int no)
 {
-    return *(no / 32 + sd->dtWallpaperList) & (1 << (no % 32));
+    return DesktopUnlocked(sd, sd->dtWallpaperList, SaveTable::Wallpaper, no);
 }
 
 inline int BgmOn(ccSaveData* sd, int no)
 {
-    return *(no / 32 + sd->dtBgmList) & (1 << (no % 32));
+    return DesktopUnlocked(sd, sd->dtBgmList, SaveTable::Bgm, no);
+}
+
+inline int MovieOn(ccSaveData* sd, int no)
+{
+    return DesktopUnlocked(sd, sd->dtStrList, SaveTable::Movie, no);
+}
+
+// BBS post read state: the retail table holds 128 threads of 48 posts; saveData keeps other
+// posts in its extension
+inline bool RetailBbsPost(int th, int msg)
+{
+    return th >= 0 && msg >= 0 && th < static_cast<int>(std::size(saveData->bbsList)) && msg < static_cast<int>(std::size(saveData->bbsList[0]));
+}
+
+inline int ccBbsState(ccSaveData* sd, int th, int msg)
+{
+    if (RetailBbsPost(th, msg)) {
+        return sd->bbsList[th][msg];
+    }
+    return sd == saveData && th >= 0 && msg >= 0 ? ccSaveTableValue(SaveTable::Bbs, th << 12 | msg) : 0;
+}
+
+inline void ccSetBbsState(ccSaveData* sd, int th, int msg, int value)
+{
+    if (RetailBbsPost(th, msg)) {
+        sd->bbsList[th][msg] = value;
+    }
+    else if (sd == saveData && th >= 0 && msg >= 0) {
+        ccSetSaveTableValue(SaveTable::Bbs, th << 12 | msg, value);
+    }
 }
 
 inline int BbsFlag(int th, int msg)
 {
-    return SaveOf()->bbsList[th][msg];
+    return ccBbsState(SaveOf(), th, msg);
 }
 
 inline int CheckPartyMemberExp(ccSaveData* data, int member)

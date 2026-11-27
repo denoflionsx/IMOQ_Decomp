@@ -591,15 +591,15 @@ inline const char* MessageLineOrNull(ccEvMsgData* msg, int n)
 
 static inline char GetWebnews(ccSaveData* sd, int id)
 {
-    return sd->webnewsList[id];
+    return sd->GetWebnewsList(id);
 }
 static inline char GetBbs(ccSaveData* sd, int th, int msg)
 {
-    return sd->bbsList[th][msg];
+    return ccBbsState(sd, th, msg);
 }
 static inline void ClearBbs(ccSaveData* sd, int th, int msg)
 {
-    sd->bbsList[th][msg] = 0;
+    ccSetBbsState(sd, th, msg, 0);
 }
 static inline void ChangeInfo8(const char* m0, ccMessage* message, const char* m1, const char* m2, int grp, int msgnum)
 {
@@ -740,7 +740,7 @@ static inline void ClearManualSW(ccAI* ai)
 
 static inline void SetBbs3(ccSaveData* sd, int v, int th, int msg)
 {
-    sd->bbsList[th][msg] = v;
+    ccSetBbsState(sd, th, msg, v);
 }
 
 // Flag bits from 64 up live in the save extension (ccSetEventBit); `data` is always saveData.
@@ -779,7 +779,7 @@ static inline void SetEventStatus(ccSaveData*, int index, int num)
 
 static inline void SetNewsState(ccSaveData* data, int id, int state)
 {
-    data->webnewsList[id] = state;
+    data->SetWebnewsState(id, state);
 }
 
 static inline int CheckPartyMemberCall(ccSaveData* data, int member)
@@ -885,7 +885,7 @@ static const signed char OPERATE_SF_END = 29;
 
 static inline void SetBbsFlag(int th, int msg, int value)
 {
-    SaveOf()->bbsList[th][msg] = value;
+    ccSetBbsState(SaveOf(), th, msg, value);
 }
 
 #include "source/namemsg.h"
@@ -1622,7 +1622,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvBbs) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->bbsList[eos->thread][eos->msg] == 3) {
+                if (ccBbsState(saveData, eos->thread, eos->msg) == 3) {
                     onum1++;
                 }
             }
@@ -2803,7 +2803,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!GetBbs(saveData, eos->thread, eos->msg)) {
-                    saveData->bbsList[eos->thread][eos->msg] = 1;
+                    ccSetBbsState(saveData, eos->thread, eos->msg, 1);
                 }
             }
             else if (lv > 0) {
@@ -2826,7 +2826,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!GetBbs(saveData, eos->thread, eos->msg)) {
-                    saveData->bbsList[eos->thread][eos->msg] = 7;
+                    ccSetBbsState(saveData, eos->thread, eos->msg, 7);
                 }
             }
             else if (lv > 0) {

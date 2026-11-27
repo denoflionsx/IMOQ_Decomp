@@ -43,6 +43,14 @@ public:
     };
     imoq::Vector<EventWord> eventWords;
 
+    // Values for IDs past the other fixed retail tables (see SaveTable), sparse
+    struct TableValue {
+        int table;
+        int id; // index past the retail table (BBS: thread << 12 | post)
+        int value;
+    };
+    imoq::Vector<TableValue> tableValues;
+
     // Event status values past the retail ccSaveData::eventStatus table: entry n is status
     // kRetailEventStatus + n.
     imoq::Vector<signed char> eventStatus;
@@ -73,6 +81,20 @@ void ccSetEventBit(int grp, int bit, bool on);
 // ccEventWord creates an extension entry on demand; ccEventWordValue only reads.
 slong& ccEventWord(int grp);
 slong ccEventWordValue(int grp);
+
+// Fixed retail tables whose overflow IDs are kept in the extension.
+enum class SaveTable : int {
+    Wallpaper = 1, // desktop wallpaper unlock bits (ccSaveData::dtWallpaperList)
+    Bgm = 2,       // desktop music unlock bits (dtBgmList)
+    Movie = 3,     // movie unlock bits (dtStrList)
+    Mail = 4,      // mail status (mailList)
+    WebNews = 5,   // web news status (webnewsList)
+    Bbs = 6,       // BBS post read state (bbsList[thread][post])
+};
+
+// Value of an overflow ID (0 when never set). Callers handle the retail range themselves.
+int ccSaveTableValue(SaveTable table, int id);
+void ccSetSaveTableValue(SaveTable table, int id, int value);
 
 // Event status counters for any ID.
 int ccEventStatus(int id);
