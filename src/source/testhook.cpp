@@ -2,6 +2,8 @@
 #include "source/ccSaveData.h"
 #include "source/dungeon.h"
 #include "source/mcard.h"
+#include "system/libhit.h"
+#include "source/player.h"
 #include "source/mother.h"
 #include "source/savext.h"
 #include "source/sdmng.h"
@@ -95,14 +97,27 @@ int RunCommand(imoq::TestCommand command, int arg)
         game->ChangeArea(2, 0);
         return kResultOk;
     case imoq::TestCommand::GotoRoom: {
-        // Arrive at the room's centre, the way GotoNextRoom hands the next position to the scene change
+        // Swap the loaded room as GotoNextRoom does, then arrive at the new room's centre
         DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
-        if (!dungeon || arg < 0 || arg >= dungeon->roomsPerFloor) {
+        if (!dungeon || arg < 0 || arg >= dungeon->roomsPerFloor || !dungeon->room[dungeon->level][game->block]) {
             return 0;
         }
+        dungeon->room[dungeon->level][game->block]->HitDisable();
+        dungeon->DeleteRoom(dungeon->level, game->block);
+        dungeon->SetRoom(dungeon->level, arg);
         sceVu0CopyVector(worldman->position, dungeon->pos[dungeon->level][arg]);
         game->ChangeScene(-2, -2, -2, -2, -2, arg);
         return kResultOk;
+    }
+    case imoq::TestCommand::CheckFloor: {
+        // Cast down through the player as the dungeon minimap does when it samples rooms
+        sceVu0FVECTOR top;
+        sceVu0FVECTOR bottom;
+        sceVu0CopyVector(top, plw.pw->pos);
+        sceVu0CopyVector(bottom, plw.pw->pos);
+        top[2] += 1500.0f;
+        bottom[2] -= 500.0f;
+        return ccHitCheckLM(top, bottom, 0xFFFFFFFF) != -1.0f ? kResultOk : 0;
     }
     case imoq::TestCommand::Warp:
         worldman->SetGenerateCode(arg & 0x3FF, (arg >> 10) & 0x3FF, (arg >> 20) & 0x3FF);
