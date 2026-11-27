@@ -5,6 +5,10 @@
 #include <iterator>
 
 unsigned char ccPad::actuaterSw = 1;
+
+// Buttons ORed into each port's pad state every frame (same bit layout as ccPad::direct).
+// External tools (for example PCSX2's PINE interface) write here to drive the game.
+volatile unsigned int ccPadInject[2];
 static u_long128 dmaBuff0[16] __attribute__((aligned(64)));
 static u_long128 dmaBuff1[16] __attribute__((aligned(64)));
 
@@ -480,6 +484,9 @@ void ccPad::Read()
                 }
             }
 
+            if (port < std::ssize(ccPadInject)) {
+                p0 |= ccPadInject[port];
+            }
             push = ~direct & p0;
             unpush = direct & ~p0;
             if (p0 && p0 == direct) {
