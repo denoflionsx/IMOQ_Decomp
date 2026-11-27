@@ -1,5 +1,6 @@
 #include <iterator>
 #include "source/sndlib.h"
+#include "source/constants.h"
 
 // Effect programs, sequence ports, volumes, streamed BGM pairs
 
@@ -139,7 +140,7 @@ SQTBL sqVolTblTown[12][SequencePortCount] = {
     { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 256 } }, { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },   { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVolTblDungeon[11][SequencePortCount] = {
+SQTBL sqVolTblDungeon[imoq::kDungeonTypeCount][SequencePortCount] = {
     { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },   { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },   { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 0 }, { 1, 2, 256 }, { 2, 3, 256 } },   { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 256 } }, { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 256 } },
     { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 256 } }, { { 0, 1, 0 }, { 1, 2, 256 }, { 2, 3, 256 } },   { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 256 } },
