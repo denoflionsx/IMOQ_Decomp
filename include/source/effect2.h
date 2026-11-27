@@ -322,22 +322,14 @@ static_assert(sizeof(ccDrawElement) == 0x190);
 // Runs a list of draw elements
 class ccMoveElement : public ccEffectElement {
 public:
-    /* 0x190 */ ccDrawElement* m_drawElmTbl[256];
-    /* 0x590 */ int m_elmNum;
-
-    ccMoveElement()
-    {
-        for (int i = 0; i < 256; i++) {
-            m_drawElmTbl[i] = 0;
-        }
-    }
+    int m_elmNum;
 
     void Main() override;
 
     ~ccMoveElement()
     {
     }
-}; /* size 0x5A0 */
+};
 
 class ccLightBallElement : public ccDrawElement {
 public:
