@@ -732,44 +732,13 @@ void ccBoss03::SetupLaserShock()
         len = strlen(idx->name);
         c = idx->name + (len - 2);
 
-        if (c[0] == '0' && c[1] == '0') {
-            index = 0;
-        }
-        else if (c[0] == '0' && c[1] == '5') {
-            index = 1;
-        }
-        else if (c[0] == '1' && c[1] == '0') {
-            index = 2;
-        }
-        else if (c[0] == '1' && c[1] == '5') {
-            index = 3;
-        }
-        else if (c[0] == '2' && c[1] == '0') {
-            index = 4;
-        }
-        else if (c[0] == '2' && c[1] == '5') {
-            index = 5;
-        }
-        else if (c[0] == '3' && c[1] == '0') {
-            index = 6;
-        }
-        else if (c[0] == '3' && c[1] == '5') {
-            index = 7;
-        }
-        else if (c[0] == '4' && c[1] == '0') {
-            index = 8;
-        }
-        else if (c[0] == '4' && c[1] == '5') {
-            index = 9;
-        }
-        else if (c[0] == '5' && c[1] == '0') {
-            index = 10;
-        }
-        else if (c[0] == '5' && c[1] == '5') {
-            index = 11;
-        }
-        else {
-            index = -1;
+        // Shock objects end in a two-digit step of five: 00, 05, 10, ... index = value / 5
+        index = -1;
+        if (c[0] >= '0' && c[0] <= '9' && c[1] >= '0' && c[1] <= '9') {
+            const int value = (c[0] - '0') * 10 + (c[1] - '0');
+            if (value % 5 == 0 && value / 5 < std::ssize(m_laserShock)) {
+                index = value / 5;
+            }
         }
 
         if (index != -1) {
