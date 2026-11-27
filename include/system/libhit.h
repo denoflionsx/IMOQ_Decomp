@@ -2,6 +2,7 @@
 #define LIBHIT_H
 
 #include "libvu0.h"
+#include "imoq/vector.h"
 
 class HIT_MODEL;
 class ccClump;
@@ -55,7 +56,7 @@ public:
 static_assert(sizeof(ccModelHit) == 0xa0);
 
 extern int hitResultNum;
-extern HIT_RESULT hitResult[];
+extern imoq::Vector<HIT_RESULT> hitResult;
 extern HIT_RESULT hitResultNearest;
 
 void initHitCheck1();

@@ -738,15 +738,21 @@ void ccCoord::_SetLWMatrix()
     int top = 0;
 
     // Chain to the root; top = stale coord nearest the root, else this
-    for (ccCoord* c = this; c; c = c->parent) {
+    ccCoord* c = this;
+    for (; c && n < std::ssize(chain); c = c->parent) {
         if (c->matCalcSW) {
             top = n;
         }
         chain[n++] = c;
     }
+    // Deeper hierarchies refresh the part above the buffer first, then everything collected
+    if (c) {
+        c->_SetLWMatrix();
+        top = n - 1;
+    }
 
     for (; top >= 0; top--) {
-        ccCoord* c = chain[top];
+        c = chain[top];
         if (c->parent) {
             sceVu0MulMatrix(c->lwMatrix, c->parent->lwMatrix, c->matrix);
         }
@@ -779,7 +785,8 @@ float ccCoord::_GetTransparency()
 
         *cpp++ = cp;
 
-        if (!(cp->flag & 1)) {
+        // Links past the scratch table use the cached transparency of the last one
+        if (!(cp->flag & 1) || cpp == std::end(s->cdTbl) - 1) {
             break;
         }
     } while ((cp = cp->parent) != nullptr);

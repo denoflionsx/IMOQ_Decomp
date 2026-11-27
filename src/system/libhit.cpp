@@ -70,11 +70,20 @@ ccModelHit* ccModelHitTail;
 int hitResultNum;
 int hitResultPtr;
 
-HIT_RESULT hitResult[32];
+// Contacts from the current query; grows with the number of hits.
+imoq::Vector<HIT_RESULT> hitResult;
 HIT_RESULT hitResultNearest;
 unsigned int hitResultCharType;
 HIT_LINE hitLine;
 HIT_SPHERE hitSphere;
+
+static HIT_RESULT* NextHitResult()
+{
+    if (hitResultNum >= static_cast<int>(hitResult.size())) {
+        hitResult.resize(hitResultNum + 1);
+    }
+    return &hitResult[hitResultNum];
+}
 
 static float FloatZeroVector[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 static float FloatZeroPosition[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
@@ -534,7 +543,7 @@ static void setNearest()
 
     d = hitResult[0].dist;
 
-    hitNum = hitResultNum < 32 ? hitResultNum : 32;
+    hitNum = hitResultNum;
 
     for (i = 0, j = 0; i < hitNum; i++) {
         if (hitResult[i].dist <= d) {
@@ -557,7 +566,7 @@ unsigned int checkHitResultAttlibute()
     attlibute = 0;
     dist = 10000.0f;
 
-    hitNum = hitResultNum < 32 ? hitResultNum : 32;
+    hitNum = hitResultNum;
 
     for (i = 0; i < hitNum; i++) {
         if ((hitResult[i].face.attlibute & 0x40000) != 0x40000 && (hitResult[i].face.attlibute & 0xF0F0F0) != 0xE000E0 && hitResult[i].dist < dist) {
@@ -661,12 +670,7 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
                         goto nextPolygon;
                     }
 
-                    if (hitResultNum >= 32) {
-                        hr = &hitResult[31];
-                    }
-                    else {
-                        hr = &hitResult[hitResultNum];
-                    }
+                    hr = NextHitResult();
 
                     sceVu0ScaleVector(sp->tv, line->dv, -1.0f * ds);
                     sceVu0DivVector(sp->tv, sp->tv, de);
@@ -694,12 +698,7 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
                     if (dist < distMin) {
                         distMin = dist;
 
-                        if (hitResultNum >= 32) {
-                            hitResultPtr = 31;
-                        }
-                        else {
-                            hitResultPtr = hitResultNum;
-                        }
+                        hitResultPtr = hitResultNum;
                     }
 
                     hitResultNum++;
@@ -934,12 +933,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                     }
                 hit:
 
-                    if (hitResultNum >= 32) {
-                        hr = &hitResult[31];
-                    }
-                    else {
-                        hr = &hitResult[hitResultNum];
-                    }
+                    hr = NextHitResult();
 
                     hr->dist = dist;
 
@@ -965,12 +959,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                     if (dist < distMin) {
                         distMin = dist;
 
-                        if (hitResultNum >= 32) {
-                            hitResultPtr = 31;
-                        }
-                        else {
-                            hitResultPtr = hitResultNum;
-                        }
+                        hitResultPtr = hitResultNum;
                     }
 
                     hitResultNum++;
@@ -1129,7 +1118,7 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
     if (-1.0f != d) {
         ccHitResultGrouping();
 
-        hitNum = hitResultNum < 32 ? hitResultNum : 32;
+        hitNum = hitResultNum;
 
         for (i = 0, j = 0; i < hitNum; i++) {
             if (hitResult[i].temp != -1) {
@@ -1165,7 +1154,7 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
     if (-1.0f != d) {
         ccHitResultGrouping();
 
-        hitNum = hitResultNum < 32 ? hitResultNum : 32;
+        hitNum = hitResultNum;
 
         for (i = 0, j = 0; i < hitNum; i++) {
             if (hitResult[i].temp != -1) {
