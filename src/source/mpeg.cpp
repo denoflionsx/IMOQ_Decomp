@@ -240,8 +240,6 @@ ccTscb* wakeTesb;
 StrFile infile;
 
 int isWithAudio = 1;
-// Unused
-char* DEC_VERSION;
 int videoDecTh;
 int defMainTh;
 static signed char thEndFlag;

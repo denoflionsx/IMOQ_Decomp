@@ -42,8 +42,6 @@ static const short paralysisTime = 7.5f * 60;
 static const short speedDownTime = 15.0f * 60;
 
 PLWORK plw;
-// Unused
-sceVu0FVECTOR scp;
 sceVu0FVECTOR spp;
 
 int ghoFlag;
@@ -54,11 +52,7 @@ ccObj* ghoCamPosV;
 float ghoCamArmsT;
 int dneFlag;
 int pgRideFlag;
-// Unused
-float mapScale;
 float tsp = 3.1f;
-// Unused
-float raOAK;
 short daOAK;
 
 extern int pgR;
@@ -70,8 +64,6 @@ static const char playerAnimTbl[26][21] = {
     "ANM_ctu1dwn0", "ANM_ctu1dwn0", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1atc0",  "ANM_ctu1atc1", "ANM_ctu1mag0",
     "ANM_ctu1mag1", "ANM_ctu1ski2", "ANM_ctu1ski3", "ANM_ctu1ski4", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1hac4b", "ANM_ctu1atc0",
 };
-// Unused
-float ghc[3];
 
 static inline int AffectTypeOf(ccChar* p)
 {
@@ -1458,8 +1450,6 @@ void ccPlayer::CollisionTest()
     }
 }
 
-// Unused
-float gho[8];
 
 void ccPlayer::MapLoopAdjustPos()
 {

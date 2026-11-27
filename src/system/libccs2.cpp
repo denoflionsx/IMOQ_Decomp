@@ -16,8 +16,6 @@
 #include "system/syspcm.h"
 #include "system/vucode.h"
 
-// Unused
-int __monum;
 int __model;
 
 class ccObj2Chunk : public ccChunkBasis {

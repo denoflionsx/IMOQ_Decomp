@@ -51,8 +51,6 @@ ccSkill* nowSkillPtr;
 ccSkill* SkillEntryTop;
 ccSkill* SkillEntryTail;
 ccStream* xnote_ccs;
-// Unused
-ccFileList skillTempFileList;
 
 // Condition durations in frames. The float initializers keep each one an object
 // in .rodata, which is where retail loads them from.

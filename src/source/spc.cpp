@@ -53,8 +53,6 @@ STPOS StartPos[5];
 unsigned char spcConditionEffectFlag;
 int spcMotherFlag;
 ccFileList spcTempFileList;
-// Unused
-char spcTempCcsName[20];
 int gateHackingOutID;
 short spcOpnCnt = 60;
 short spcCheckInBattleOld;
@@ -66,8 +64,6 @@ static ccSpcChar* ccSpcStart(int id, int listNum, int cmd)
     return id == 0 ? ccPlayerStart(listNum, cmd) : ccFellowStart(id, listNum, cmd);
 }
 
-// Unused
-ccFileList skillFileList[16];
 ccFileList equipFileList[41];
 ccFileList GateHackOutFileList = { 18, 0 };
 

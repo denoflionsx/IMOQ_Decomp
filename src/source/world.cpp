@@ -156,8 +156,6 @@ BG_INFO_TABLE BG_TBL_A3[4] = {
 };
 char* BaseMesh_A[1] = { "MDL_sfa5tur1" };
 char* SmallCoverMesh_A[7] = { "MDL_sfa5tur2", "MDL_sfa5tur3", "MDL_sfa5tur4", "MDL_sfa5tur5", "MDL_sfa5tur6", "MDL_sfa5tur7", "MDL_sfa5tur8" };
-// Unused
-char* LargeCoverMesh_A[2];
 char* BgMatName_A[4] = { "MAT_sfa7bac1", "MAT_sfa7bac2", "MAT_sfa7bac3", "MAT_sfa7bac4" };
 char* BgMatName_A2[4] = { "MAT_sfa9dat1_3", "MAT_sfa9dat2_3", "MAT_sfa9dat3_3", "MAT_sfa9dat4_3" };
 FOBJECT_INFO_TABLE EnterObjTBL_B[1] = { { 0, "CMP_sfb1tow1", 3, 2, 2, 2, 2 } };
@@ -1268,8 +1266,6 @@ NAME_TABLE SmallMeshName[11] = {
     { SmallCoverMesh_A, 7 }, { SmallCoverMesh_B, 7 }, { SmallCoverMesh_C, 7 }, { SmallCoverMesh_D, 7 }, { SmallCoverMesh_P, 7 }, { SmallCoverMesh_G, 7 },
     { SmallCoverMesh_H, 7 }, { SmallCoverMesh_I, 7 }, { SmallCoverMesh_K, 7 }, { SmallCoverMesh_M, 7 }, { SmallCoverMesh_P, 7 },
 };
-// Unused
-NAME_TABLE LargeMeshName[11];
 NAME_TABLE BgMatName[11] = {
     { BgMatName_A, 4 }, { BgMatName_B, 4 }, { BgMatName_C, 4 }, { BgMatName_D, 4 }, { BgMatName_P, 8 }, { BgMatName_G, 8 },
     { BgMatName_H, 6 }, { BgMatName_I, 8 }, { BgMatName_K, 8 }, { BgMatName_M, 8 }, { BgMatName_P, 8 },

@@ -3,8 +3,6 @@
 
 float clipx = 320.0f;
 float clipy = 240.0f;
-// Unused
-float SinCosTbl[1025];
 
 // Compares 30 of 32 bytes; ignores the last two
 int ccCmpChunkName(const char* name1, const char* name2)

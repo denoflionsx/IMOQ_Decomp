@@ -3761,8 +3761,6 @@ ccEvMsgData pcMsg22_32[1] = {
     { 0, 0, "Bell is weird. I have this feeling\0that she's an actress or someone\0famous." },
 };
 
-// Unused
-ccEvMsgData pcMsg22_05[1];
 ccEvMsgData pcMsg22_15[1];
 ccEvMsgData pcMsg22_25[1];
 
@@ -3922,8 +3920,6 @@ ccEvMsgData pcMsg23_32[2] = {
     { 0, 0, "Don't catch it, and several people\0are going to die! Of course it's a\0train, so you'll die, too." },
 };
 
-// Unused
-ccEvMsgData pcMsg23_05[1];
 ccEvMsgData pcMsg23_15[1];
 ccEvMsgData pcMsg23_25[1];
 

@@ -178,8 +178,6 @@ public:
 static_assert(sizeof(ccBossKyvia04) == 0x29890);
 
 signed short Skill_KYVIA_VARIOUS[7] = { 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2 };
-// Unused
-signed short Skill_KYVIA_DOWNER[12];
 
 #include "source/kyviaGomora.h"
 #include <iterator>

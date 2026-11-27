@@ -100,12 +100,8 @@ none:
     return 0;
 }
 
-// Unused
-unsigned short objaref;
 sceVu0FVECTOR frontVector;
 sceVu0FVECTOR lightVector = { 0.0f, 0.0f, -1.0f, 0.0f };
-// Unused
-sceVu0FVECTOR cameraVector;
 
 void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
 {
