@@ -21,7 +21,7 @@ extern ccEvMsgData* spcMsg18[];
 extern ccEvMsgData* spcMsg19[];
 extern ccEvMsgData* spcMsg20[];
 
-ccSpcParamData charTblVol[4][21] = {
+ccSpcParamData charTblVol[imoq::kVolumeCount][imoq::kTotalCharacterCount] = {
     // Volume 1
     {
         { { "Kite", "ctu1body", 7, 0, 1, 0, 1000, 160.0f, 45.0f, 0 }, 63, 13, { { 15, 14, 33, 33, 14, 14, 26, 26 }, { 12, 12, 12, 12, 12, 12 }, { 40, 40 } }, { 20, 20, 20, 20, 0, 0 }, 27.5f, 0, 0 },

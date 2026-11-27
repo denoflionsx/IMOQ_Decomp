@@ -1,8 +1,10 @@
 #include "source/ccSaveData.h"
+#include "source/constants.h"
 
 // Items characters offer and accept in trades
 
-short spcTradeRateTbl[20][14] = {
+// Indexed by party member ID - 1
+short spcTradeRateTbl[imoq::kPartyMemberCount][14] = {
     { 10, 10, 13, 7, 10, 9, 10, 13, 7, 13, 7, 7, 7, 7 }, { 10, 9, 13, 7, 10, 9, 10, 13, 7, 13, 7, 7, 7, 7 },         { 10, 9, 13, 7, 10, 9, 10, 13, 7, 13, 7, 7, 7, 7 },
     { 10, 9, 13, 7, 10, 9, 10, 13, 7, 7, 13, 7, 7, 7 },  { 10, 9, 13, 7, 10, 10, 13, 7, 7, 7, 7, 7, 13, 7 },         { 10, 10, 13, 7, 10, 9, 10, 13, 7, 13, 7, 7, 7, 7 },
     { 10, 9, 13, 7, 10, 10, 13, 7, 13, 7, 7, 7, 7, 7 },  { 10, 9, 13, 7, 10, 9, 10, 13, 7, 7, 7, 13, 7, 7 },         { 10, 10, 13, 7, 10, 13, 7, 7, 7, 7, 7, 7, 7, 13 },
@@ -1335,7 +1337,7 @@ ccItemList tpcTradeList[][3][4] = {
 };
 
 // A second SPC rate table and per-SPC items that price as untradeable unless the SPC holds or wears them
-short spcTradeRateTbl2[20][14] = {
+short spcTradeRateTbl2[imoq::kPartyMemberCount][14] = {
     { 10, 10, 13, 7, 10, 6, 8, 10, 4, 10, 4, 4, 4, 4 }, { 10, 9, 13, 7, 10, 6, 8, 10, 4, 10, 4, 4, 4, 4 },   { 10, 9, 13, 7, 10, 6, 8, 10, 4, 10, 4, 4, 4, 4 },
     { 10, 9, 13, 7, 10, 6, 8, 10, 4, 4, 10, 4, 4, 4 },  { 10, 9, 13, 7, 10, 8, 10, 4, 4, 4, 4, 4, 10, 4 },   { 10, 10, 13, 7, 10, 6, 8, 10, 4, 10, 4, 4, 4, 4 },
     { 10, 9, 13, 7, 10, 8, 10, 4, 10, 4, 4, 4, 4, 4 },  { 10, 9, 13, 7, 10, 6, 8, 10, 4, 4, 4, 10, 4, 4 },   { 10, 10, 13, 7, 10, 10, 4, 4, 4, 4, 4, 4, 4, 10 },
@@ -1345,7 +1347,7 @@ short spcTradeRateTbl2[20][14] = {
     { 10, 10, 13, 7, 10, 6, 8, 10, 4, 4, 4, 10, 4, 4 }, { 10, 9, 13, 7, 10, 8, 10, 4, 10, 4, 4, 4, 4, 4 },
 };
 
-ccItemList spcTradeLimitList[20][16] = {
+ccItemList spcTradeLimitList[imoq::kPartyMemberCount][16] = {
     { { 10, 14, 0 },
       { 59, 1, 0 },
       { 68, 1, 0 },

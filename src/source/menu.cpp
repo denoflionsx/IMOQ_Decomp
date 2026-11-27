@@ -66,6 +66,7 @@ extern const char anmXdhfram1[];
 #include "system/thread_cleanup.h"
 #include <iterator>
 #include "imoq/text.h"
+#include "source/constants.h"
 
 namespace {
 
@@ -26020,11 +26021,12 @@ int ccGetNowMaxColor(int n, int m)
     return col;
 }
 
-static char* spcAnmTbl[21] = {
+static char* spcAnmTbl[] = {
     "ANM_ctu1nut2", "ANM_cbu3nut2", "ANM_cbu4nut2", "ANM_cbu2nut2", "ANM_chb2nut2", "ANM_cla1nut2", "ANM_cbu1nut2",
     "ANM_ctu3nut2", "ANM_cha1nut2", "ANM_cwm3nut2", "ANM_cwm1nut2", "ANM_ctu2nut2", "ANM_cbu5nut2", "ANM_cla2nut2",
     "ANM_cha2nut2", "ANM_chb1nut2", "ANM_cwm4nut2", "ANM_cwm2nut2", "ANM_cwm5nut2", "ANM_cha3nut2", "ANM_ctu4nut2",
 };
+static_assert(std::size(spcAnmTbl) == imoq::kTotalCharacterCount);
 static char* spcDmyTbl[3] = {
     "OBJ_dmy_spc0",
     "OBJ_dmy_spc1",
