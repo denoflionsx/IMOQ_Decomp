@@ -36,6 +36,11 @@ struct TestHook {
     int desktopIdle;     // game: 1 while the desktop waits for input with no app, event or opening running
     int playerReady;     // game: 1 while the player can act in The World (no menu lock, event or transition)
     int sceneSerial;     // game: counts scene requests, so a driver can tell a new area from the last one
+    int desktopLaunch;   // driver: desktop app + 1 to launch when the desktop is idle; the game clears it
+    int toppageMode;     // game: top page mode + 1 (1 intro, 2 menu, 3 leaving, 4 BBS) while it runs
+    int toppageCursor;   // game: top page menu cursor (0 log in, 1 BBS, 2 back)
+    int bbsReady;        // game: 1 once the BBS has loaded its threads
+    int padOk;           // game: the save's confirm button mask
     TestCommand command; // driver writes a command, then arg; the game clears it when done
     int arg;
     int result;          // game: command result, written before `command` is cleared

@@ -924,12 +924,8 @@ void ccThBBSCtrl::ShowMessage()
 }
 
 ccBBSThreadObj::ccBBSThreadObj()
+    : m_maxVisibles(0)
 {
-    int i;
-
-    for (i = 0; i < std::ssize(m_msgTbl); i++) {
-        m_msgTbl[i] = 0;
-    }
 }
 
 ccBBSThreadObj::~ccBBSThreadObj()
@@ -944,8 +940,8 @@ ccBBSThreadObj::~ccBBSThreadObj()
             SetBbsFlag(m_logicalindex, p->m_logicalindex, 3);
         }
         delete p;
-        m_msgTbl[i] = 0;
     }
+    m_msgTbl.clear();
 }
 
 void ccBBSThreadObj::Init(ccBBSThreadList* th, int logic)
@@ -966,9 +962,7 @@ void ccBBSThreadObj::CreateViewTbl()
     ccBBSMsgObj* p;
 
     m_maxVisibles = 0;
-    for (i = 0; i < std::ssize(m_msgTbl); i++) {
-        m_msgTbl[i] = 0;
-    }
+    m_msgTbl.clear();
 
     for (i = 0; i < m_thList->msgNum; i++) {
         state = BbsFlagLocal(m_logicalindex, i);
@@ -976,12 +970,9 @@ void ccBBSThreadObj::CreateViewTbl()
             if (state == 7) {
                 state = 1;
             }
-            if (m_maxVisibles >= std::ssize(m_msgTbl)) {
-                break; // posts past the table are not shown
-            }
             p = new ccBBSMsgObj;
             p->Init(this, i, &m_thList->msgList[i], state);
-            m_msgTbl[m_maxVisibles] = p;
+            m_msgTbl.push_back(p);
             m_maxVisibles++;
         }
     }
@@ -992,7 +983,7 @@ int ccBBSThreadObj::BbsCheck()
     ccBBSMsgObj** tbl;
     int i;
 
-    tbl = m_msgTbl;
+    tbl = m_msgTbl.data();
 
     for (i = 0; i < m_maxVisibles; i++) {
         if (BbsFlagSD(saveData, GetLogicalIndex(), tbl[i]->GetLogicalIndex()) == 1) {

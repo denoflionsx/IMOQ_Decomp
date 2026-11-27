@@ -62,6 +62,11 @@ void ccThDesktop(void* data)
     for (;;) {
         tsm->Breath(1);
         ccTestHook.desktopIdle = desk->check == 1 && desk->App == -1 && desk->StartFlg;
+        if (ccTestHook.desktopIdle && ccTestHook.desktopLaunch > 0) {
+            desk->App = ccTestHook.desktopLaunch - 1; // as confirming that icon does
+            ccTestHook.desktopLaunch = 0;
+            ccTestHook.desktopIdle = 0;
+        }
 
         desk->SelectMode();
 

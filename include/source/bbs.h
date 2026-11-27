@@ -205,7 +205,7 @@ class ccBBSThreadObj {
 public:
     /* 0x00 */ int m_logicalindex;
     /* 0x04 */ ccBBSThreadList* m_thList;
-    /* 0x08 */ ccBBSMsgObj* m_msgTbl[128];
+    imoq::Vector<ccBBSMsgObj*> m_msgTbl; // visible posts, m_maxVisibles of them
     /* 0x208 */ int m_maxVisibles;
     /* 0x20C */ int m_read;
 
@@ -219,6 +219,5 @@ public:
         return m_logicalindex;
     }
 }; /* size 0x210 */
-static_assert(sizeof(ccBBSThreadObj) == 0x210);
 
 #endif
