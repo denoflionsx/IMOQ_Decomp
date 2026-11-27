@@ -43,6 +43,8 @@ inline constexpr int kEnemyTypeCount = 313;
 inline constexpr int kEventFlagCount = 512;
 inline constexpr int kEventBankStride = 100;
 inline constexpr int kEventBankSize = 50;
+// Steps per event: bits 0-61 of its save flag word (62 and 63 are the complete/locked bits)
+inline constexpr int kEventStepMax = 62;
 inline constexpr int kMailBankStart = 400;
 inline constexpr int kMailBankEnd = 500;
 inline constexpr slong kEventCompleteBit = 1LL << 62; // 0x4000000000000000

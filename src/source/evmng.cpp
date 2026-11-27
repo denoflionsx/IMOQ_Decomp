@@ -906,6 +906,26 @@ ccEvMsgData** evMsgTblp[10] = {
     evMsgTblM1p, evMsgTblS1, evMsgTblM2p, evMsgTblS2, evMsgTblM3p, evMsgTblS3, evMsgTblM4p, evMsgTblS4, 0, 0,
 };
 
+
+// Event numbers are bank * kEventBankSize + index; the save keeps one flag word per event.
+static ccEvTbl* FindEvent(int grp)
+{
+    if (grp < 0 || grp >= std::ssize(eventTbl) * imoq::kEventBankSize) {
+        return 0;
+    }
+    return &eventTbl[grp / imoq::kEventBankSize][grp % imoq::kEventBankSize];
+}
+
+// Dialogue for an event, using the parody text when that mode is on.
+static ccEvMsgData* EventMessages(int grp)
+{
+    if (grp < 0 || grp >= std::ssize(evMsgTbl) * imoq::kEventBankSize) {
+        return 0;
+    }
+    ccEvMsgData** bank = (saveData->parodyFlag ? evMsgTblp : evMsgTbl)[grp / imoq::kEventBankSize];
+    return bank ? bank[grp % imoq::kEventBankSize] : 0;
+}
+
 ccEvent::ccEvent()
 {
     Init();
@@ -2198,7 +2218,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 ccEvMsgData* sm;
 
-                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
+                sm = EventMessages(grp);
                 sm += eos->msg;
                 ccMsgData m;
                 int dmt;
@@ -2336,7 +2356,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 ccEvMsgData* sm;
 
-                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
+                sm = EventMessages(grp);
                 sm += eos->msg;
                 ccLayer* msgLayer = nullptr;
 
@@ -2455,7 +2475,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 ccEvMsgData* sm;
 
-                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
+                sm = EventMessages(grp);
                 sm += eos->msg;
                 ccLayer* msgLayer = nullptr;
 
@@ -3279,7 +3299,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccEvMsgData* sm;
                 ccMsgData m;
 
-                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
+                sm = EventMessages(grp);
                 if (camCtrlType) {
                     sm += 55;
                 }
@@ -3328,7 +3348,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccEvMsgData* sm;
                 ccMsgData m;
 
-                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
+                sm = EventMessages(grp);
                 if (camCtrlType) {
                     sm += 56;
                 }
@@ -3377,7 +3397,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccEvMsgData* sm;
                 ccMsgData m;
 
-                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
+                sm = EventMessages(grp);
                 if (camCtrlType) {
                     sm += 57;
                 }
@@ -5537,7 +5557,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                ccEvMsgData* sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
+                ccEvMsgData* sm = EventMessages(grp);
                 ccChar* ch = 0;
                 int cnt;
 
@@ -7682,8 +7702,8 @@ static void eventSub(int grp)
     if (saveData->eventFlag[grp] & 0x8000000000000000L) {
         return;
     }
-    tbl = eventTbl[grp / 50];
-    eot = tbl[grp % 50].tbl;
+    tbl = FindEvent(grp);
+    eot = tbl ? tbl->tbl : 0;
     if (!eot) {
         return;
     }
@@ -7694,7 +7714,7 @@ static void eventSub(int grp)
     eventMng->ClearCurrentOpen();
 
     ev = 0;
-    for (; ev < 62; ev++) {
+    for (; ev < imoq::kEventStepMax; ev++) {
         if (*eot == -1) {
             break;
         }
@@ -7729,14 +7749,14 @@ void ccEventFlagSet(int grp)
     if (saveData->eventFlag[grp] & 0x8000000000000000L) {
         return;
     }
-    tbl = eventTbl[grp / 50];
-    eot = tbl[grp % 50].tbl;
+    tbl = FindEvent(grp);
+    eot = tbl ? tbl->tbl : 0;
     if (!eot) {
         return;
     }
     eventMng->CheckOpen(eot, grp, -1, 0);
     ev = 0;
-    for (; ev < 62; ev++) {
+    for (; ev < imoq::kEventStepMax; ev++) {
         if (*eot == -1) {
             break;
         }
