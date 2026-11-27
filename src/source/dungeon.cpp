@@ -28,6 +28,7 @@
 #include "cchalt.h"
 #include "math.h"
 #include "string.h"
+#include <iterator>
 
 class FOOT {
 public:
@@ -188,7 +189,7 @@ static inline void ChangeDungeonAnmClut(DUNGEON* dungeon, ccAnm* anm)
     int i;
 
     if (dungeon->type != 8 && dungeon->type != 9) {
-        for (i = 0; i < 64; i++) {
+        for (i = 0; i < std::ssize(dungeon->clut0); i++) {
             if (!dungeon->clut0[i]) {
                 break;
             }
@@ -295,7 +296,7 @@ static inline void ChangeDungeonClut(DUNGEON* dungeon, ccClump* clump)
     int i;
 
     if ((dungeon->type == 8 || dungeon->type == 9) && worldman->GetBG()) {
-        for (i = 0; i < 64; i++) {
+        for (i = 0; i < std::ssize(dungeon->clut0); i++) {
             if (!dungeon->clut0[i]) {
                 break;
             }
@@ -310,7 +311,7 @@ static inline void ChangeDungeonClut(DUNGEON* dungeon, ccAnm* anm)
     int i;
 
     if ((dungeon->type == 8 || dungeon->type == 9) && worldman->GetBG()) {
-        for (i = 0; i < 64; i++) {
+        for (i = 0; i < std::ssize(dungeon->clut0); i++) {
             if (!dungeon->clut0[i]) {
                 break;
             }
@@ -3372,7 +3373,7 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     pos[0] = blocksize * (x + roomsize / 2);
     pos[1] = blocksize * (y + roomsize / 2);
     exitNum = 1;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(exitSize); i++) {
         exitSize[i] = 0x80;
     }
 
@@ -3453,7 +3454,7 @@ retry:
         exitNum = 1;
     }
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(exitSize); i++) {
         exitSize[i] = 0x80;
     }
 
@@ -3516,7 +3517,7 @@ retry:
     }
 
     if (level == worldman->dungeonLevelNum - 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(exitSize); i++) {
             if (exitSize[i] != 0x80) {
                 exitSize[i] = 1;
             }
@@ -4196,10 +4197,10 @@ DUNGEON::~DUNGEON()
 {
     int i;
     int j;
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(fire); i++) {
         delete fire[i];
     }
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(leaf); i++) {
         delete leaf[i];
     }
 
@@ -4211,17 +4212,17 @@ DUNGEON::~DUNGEON()
 
     delete kanji[0];
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(water); i++) {
         delete water[i];
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(BG); i++) {
         delete BG[i];
     }
 
     delete blockObject;
     blockObject = 0;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(door); i++) {
         delete door[i];
     }
 
@@ -4234,7 +4235,7 @@ DUNGEON::~DUNGEON()
         }
     }
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(firefly); i++) {
         delete firefly[i];
     }
 
@@ -4249,13 +4250,13 @@ DUNGEON::~DUNGEON()
     delete map3;
     delete worldman->mapLayer;
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < std::ssize(object); i++) {
         delete object[i];
         delete anmobj[i];
         delete anmobj2[i];
     }
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < std::ssize(roomlight); i++) {
         delete roomlight[i];
     }
 
@@ -5603,7 +5604,7 @@ retry:
         }
     }
 
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < std::ssize(foot); i++) {
         foot[i] = 0;
     }
 
@@ -5616,7 +5617,7 @@ retry:
     for (;;) {
         cnt++;
         if (floorRoomNum * 2 < cnt) {
-            for (i = 0; i < 15; i++) {
+            for (i = 0; i < std::ssize(foot); i++) {
                 FOOT* f = foot[i];
                 if (f) {
                     delete f;
@@ -5665,7 +5666,7 @@ generated:
     }
 
     if (cnt < 2) {
-        for (i = 0; i < 15; i++) {
+        for (i = 0; i < std::ssize(foot); i++) {
             FOOT* f = foot[i];
             if (f) {
                 delete f;
@@ -5835,7 +5836,7 @@ generated:
         }
     }
 
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < std::ssize(foot); i++) {
         FOOT* f = foot[i];
         if (f) {
             delete f;
@@ -6054,12 +6055,12 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
     delete tree;
     tree = 0;
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(leaf); i++) {
         delete leaf[i];
         leaf[i] = 0;
     }
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(fire); i++) {
         delete fire[i];
         fire[i] = 0;
     }
@@ -6074,17 +6075,17 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
         cc3d->lightGrp.DelGrp(directLight);
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(water); i++) {
         delete water[i];
         water[i] = 0;
     }
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(firefly); i++) {
         delete firefly[i];
         firefly[i] = 0;
     }
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < std::ssize(object); i++) {
         delete object[i];
         delete anmobj[i];
         delete anmobj2[i];
@@ -6093,12 +6094,12 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
         anmobj2[i] = 0;
     }
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < std::ssize(roomlight); i++) {
         delete roomlight[i];
         roomlight[i] = 0;
     }
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(door); i++) {
         delete door[i];
         door[i] = 0;
     }
@@ -6335,7 +6336,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             tree->SetTransMatrix(rpos);
             tree->AnimateForward();
 
-            for (i = 0; i < 20; i++) {
+            for (i = 0; i < std::ssize(leaf); i++) {
                 leaf[i] = new LEAF(spccs, rpos);
             }
 
@@ -6431,11 +6432,11 @@ void DUNGEON::SetRoom(int lvl, int idx)
     SetAnmObject(lvl, idx);
 
     if ((type == 8 || type == 9) && (worldman->GetTime() == 2 || ishack == 3 || saveData->crisis == 1)) {
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < std::ssize(firefly); i++) {
             delete firefly[i];
         }
 
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < std::ssize(firefly); i++) {
             firefly[i] = new FIREFLY;
 
             rpos[0] = p[0] + fieldrand(1000);
@@ -6482,7 +6483,7 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
         return;
     }
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < std::ssize(anmobj2); i++) {
         delete anmobj2[i];
         anmobj2[i] = 0;
     }
@@ -6541,7 +6542,7 @@ void DUNGEON::SetWater(int lvl, int idx)
                                "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_" };
     sceVu0FVECTOR firePos;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(water); i++) {
         delete water[i];
         water[i] = 0;
     }
@@ -6653,7 +6654,7 @@ void DUNGEON::SetLight(int lvl, int idx)
     unsigned int color;
     ccSubstSearchResult result;
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < std::ssize(roomlight); i++) {
         if (roomlight[i]) {
             delete roomlight[i];
         }
@@ -6908,7 +6909,7 @@ void DUNGEON::SetObject(int lvl, int idx)
         return;
     }
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < std::ssize(anmobj); i++) {
         delete anmobj[i];
         anmobj[i] = 0;
     }
@@ -7025,7 +7026,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
 
     lockNum = result.entries.size();
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(door); i++) {
         delete door[i];
         door[i] = 0;
     }
@@ -7234,7 +7235,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
 
     lockNum = result.entries.size();
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(door); i++) {
         delete door[i];
         door[i] = 0;
     }
@@ -7346,7 +7347,7 @@ void DUNGEON::CloseDoor(int lvl, int idx)
 
     lockNum = result.entries.size();
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(door); i++) {
         delete door[i];
         door[i] = 0;
     }
@@ -8230,7 +8231,7 @@ void DUNGEON::MoveDoor(int here)
 
     doorAnm = ccCheckActiveObject();
     if (room[level][here]) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(door); i++) {
             if (door[i]) {
                 if (!stillOpenDoor) {
                     if (doorAnm) {
@@ -8384,21 +8385,21 @@ int DUNGEON::MakeMiniMap(int here)
 void DUNGEON::DrawEff()
 {
     int i;
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(fire); i++) {
         if (fire[i]) {
             fire[i]->Move();
             fire[i]->Draw();
         }
     }
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < std::ssize(roomlight); i++) {
         if (roomlight[i]) {
             roomlight[i]->Draw();
         }
     }
 
     if ((type == 8 || type == 9) && (worldman->GetTime() == 2 || ishack == 3 || saveData->crisis == 1) && !(saveData->eventFlag[314] & 0x4000000000000000L)) {
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < std::ssize(firefly); i++) {
             firefly[i]->Move();
             firefly[i]->Draw();
         }
@@ -8408,7 +8409,7 @@ void DUNGEON::DrawEff()
         tree->AnimateForward();
         tree->Draw();
 
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < std::ssize(leaf); i++) {
             leaf[i]->Move();
             leaf[i]->Draw();
         }
@@ -8574,7 +8575,7 @@ void DUNGEON::Draw()
         objTexGrp->LockBlt();
     }
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < std::ssize(object); i++) {
         if (object[i]) {
             object[i]->Draw();
         }

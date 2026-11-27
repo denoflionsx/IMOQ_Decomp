@@ -385,7 +385,7 @@ int ccSaveSys::CheckClearData()
         if (ccMc->CheckPort(port, 0) < 0) {
             if (ccMc->ReadSys(port, 0, infoTemp, sizeof(infoTemp), kUnifiedSaveVolume) != 5) {
                 if (CheckRightInfo(infoTemp)) {
-                    for (i = 0; i < 12; i++) {
+                    for (i = 0; i < std::ssize(infoTemp); i++) {
                         if (infoTemp[i].clearFlag >= volumeNum) {
                             return 1;
                         }
@@ -1195,7 +1195,7 @@ void ccSaveData::Init(int flag)
     crisis = 0;
     tactics = 7;
     plcol = 0;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(growth); i++) {
         g = &growth[i];
         g->level = 0;
         g->size = 0;
@@ -1211,12 +1211,12 @@ void ccSaveData::Init(int flag)
         SetTalkNum(i, 0);
     }
     timeIdolRank = -1;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(timeIdolRankStr); i++) {
         for (j = 0; j < 2; j++) {
             strcpy(timeIdolRankStr[i][j], timeIdolRankDefStr[i * 2 + j]);
         }
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < std::ssize(hyProccess); i++) {
         hyProccess[i][0] = 0;
         hyProccess[i][1] = 0;
         hyProccess[i][2] = 0;
@@ -2081,25 +2081,25 @@ int ccCheckSkillCount(ccEquipment* eq, int sn, ccSpcParam* d)
 
     if (sn != -1) {
         eqp = ccGetEquipHeadParam(eq->head);
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(eqp->skillID); i++) {
             if (eqp->skillID[i] == sn) {
                 ret++;
             }
         }
         eqp = ccGetEquipBodyParam(eq->body);
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(eqp->skillID); i++) {
             if (eqp->skillID[i] == sn) {
                 ret++;
             }
         }
         eqp = ccGetEquipArmParam(eq->arm);
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(eqp->skillID); i++) {
             if (eqp->skillID[i] == sn) {
                 ret++;
             }
         }
         eqp = ccGetEquipLegParam(eq->leg);
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(eqp->skillID); i++) {
             if (eqp->skillID[i] == sn) {
                 ret++;
             }
@@ -2128,7 +2128,7 @@ int ccCheckSkillCount(ccEquipment* eq, int sn, ccSpcParam* d)
             break;
         }
         if (eqp) {
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < std::ssize(eqp->skillID); i++) {
                 if (eqp->skillID[i] == sn) {
                     ret++;
                 }
@@ -2192,7 +2192,7 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
 
     if (e != -1) {
         eqp = ccGetEquipParam(type, ccGetEquipmentNum(eq, type));
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(eqp->skillID); i++) {
             if (ccCheckSkillCount(eq, eqp->skillID[i], d) < 2) {
                 list[i] = eqp->skillID[i];
             }
@@ -2200,7 +2200,7 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
                 list[i] = -1;
             }
         }
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(list); i++) {
             if (list[i] != -1) {
                 for (j = 0; j < 20; j++) {
                     if (sl[j] == list[i]) {
@@ -2239,7 +2239,7 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
     }
 
     eqp = ccGetEquipParam(type, e);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(eqp->skillID); i++) {
         if (eqp->skillID[i] != -1) {
             ccAddSkill(sl, eqp->skillID[i]);
         }
@@ -2313,7 +2313,7 @@ void ccAddSkill(short* sl, int n)
         int j;
         n = 304;
         ix = -1;
-        for (j = 0; j < 20; j++) {
+        for (j = 0; j < std::ssize(sls); j++) {
             if (sls[j] >= 0 && sls[j] < n) {
                 n = sls[j];
                 ix = j;
@@ -2535,7 +2535,7 @@ void ccSaveData::CheckWriteBbs(int& t, int& m)
 
     t = -1;
     m = -1;
-    for (tn = 0; tn < 128; tn++) {
+    for (tn = 0; tn < std::ssize(bbsList); tn++) {
         for (mn = 0; mn < 48; mn++) {
             if (bbsList[tn][mn] == 7) {
                 t = tn;
@@ -2623,7 +2623,7 @@ int ccSaveData::CheckFountain(int w)
     w |= game->server << 29;
 
     ret = 0;
-    for (i = 0; i < 100; i++) {
+    for (i = 0; i < std::ssize(fountainRecord); i++) {
         if (fountainRecord[i] == w) {
             ret = 1;
             break;
@@ -2650,7 +2650,7 @@ int ccSaveData::CheckAreaBan(int field, int dungeon, int floor, int block)
 
     ret = 0;
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < std::ssize(areaBan); i++) {
         if (areaBan[i][0] == field && areaBan[i][1] == dungeon && areaBan[i][2] == floor && areaBan[i][3] == block) {
             ret = 1;
             break;
@@ -2683,7 +2683,7 @@ void ccSaveData::ClearAreaBan(int field, int dungeon, int floor, int block)
 {
     int i;
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < std::ssize(areaBan); i++) {
         if (areaBan[i][0] == field && areaBan[i][1] == dungeon && areaBan[i][2] == floor && areaBan[i][3] == block) {
             areaBan[i][0] = -1;
             areaBan[i][1] = -1;
@@ -2884,7 +2884,7 @@ int ccSaveData::CheckTimeIdolRankIn(int t)
     int s;
     int tt;
     ret = -1;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(timeIdolRankStr); i++) {
         strt = timeIdolRankStr[i][1];
         h = sjis2dec(strt);
 
@@ -3214,7 +3214,7 @@ void ccSaveDataEx::ClearFlag()
     int i;
     int j;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(flag); i++) {
         for (j = 0; j < 4; j++) {
             flag[i][j] = 0;
         }

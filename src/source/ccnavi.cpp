@@ -12,6 +12,7 @@
 #include "system/libhit.h"
 #include "system/syshelper.h"
 #include "system/sysmem.h"
+#include <iterator>
 
 typedef u128 u_long128;
 
@@ -171,7 +172,7 @@ ccNavi::ccNavi()
     landmark = 0;
     dist = 0.0f;
     dirc = 0.0f;
-    for (i = 0; i < 48; i++) {
+    for (i = 0; i < std::ssize(route); i++) {
         route[i] = 0;
     }
     beacon.num = 0;
@@ -493,7 +494,7 @@ unsigned char* ccNavi::SearchRouteMainLineLink(unsigned char* rt, int startJCT, 
                 if (dn > dd) {
                     int t;
                     dn = dd;
-                    for (t = 0; t < 16; t++) {
+                    for (t = 0; t < std::ssize(ccNaviNearestRoute); t++) {
                         ccNaviNearestRoute[t] = ccNaviTempRoute[t];
                     }
                 }

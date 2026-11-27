@@ -64,6 +64,7 @@ extern const char anmXdhfram1[];
 #include "system/system.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
+#include <iterator>
 
 namespace {
 
@@ -970,7 +971,7 @@ void ccMenuCtrl::InitMenuList()
 {
     int i;
 
-    for (i = 0; i < 93; i++) {
+    for (i = 0; i < std::ssize(menuList); i++) {
         INIT_MENU_LIST_ENTRY(menuList[i], menuElementData[i]);
     }
 }
@@ -1487,7 +1488,7 @@ void ccMenuCtrl::Disp()
         ccKanjiStrcat(nameStr, 0, 16);
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
         if (ccPartyManager.memberChar[i]) {
             ccKanjiStrcat(nameStr, ccPartyManager.memberChar[i]->base->name, 16);
         }
@@ -2005,7 +2006,7 @@ void ccMenuCtrl::Disp()
         break;
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
         if (ccPartyManager.memberChar[i]) {
             if (panelBure[i] > 0) {
                 panelBure[i]--;
@@ -2036,7 +2037,7 @@ void ccMenuCtrl::Disp()
         nameKanjiPr->SetAlpha(panelAlpha);
         font->SetType(2);
         alertSE = 0;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
             if (ccPartyManager.memberChar[i]) {
                 cmnd = ccPartyManager.memberChar[i];
                 fcol = 0x80808080;
@@ -2234,7 +2235,7 @@ void ccMenuCtrl::Disp()
         }
     }
 
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < std::ssize(protectCnt); i++) {
         if (protectCnt[i]) {
             protectCnt[i]--;
             if (!forbid) {
@@ -2378,7 +2379,7 @@ void ccMenuCtrl::Disp()
 
     if (CheckMenuType() == -1 && !game->area && !forbid) {
         n1 = 0;
-        for (i = 0; i < 512; i++) {
+        for (i = 0; i < std::ssize(saveData->mailList); i++) {
             {
                 char m = saveData->mailList[i];
                 if (m == 1 || m == 2) {
@@ -2430,7 +2431,7 @@ void ccMenuCtrl::Disp()
     menuWindowPr->SendPacket();
     menuKanji->SendPacket();
     nameKanji->SendPacket();
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < std::ssize(settingKanjiSend); i++) {
         if (settingKanjiSend[i]) {
             settingKanji[i]->SendPacket();
         }
@@ -2440,7 +2441,7 @@ void ccMenuCtrl::Disp()
 
     itemIcon->SendPacket();
     menuWindowA->SendPacket();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
         if (ccPartyManager.memberChar[i]) {
             menuFace[i]->SendPacket();
         }
@@ -3911,7 +3912,7 @@ void ccMenuCtrl::SetProtect(int pn, ccChar* c)
     int i;
 
     if (!c->condition.dead) {
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < std::ssize(protectCnt); i++) {
             if (!protectCnt[i]) {
                 protectCnt[i] = 60;
                 protect[i] = pn;
@@ -5911,7 +5912,7 @@ void ccMenuCtrl::ChatMenu3()
 
     menuTargets.clear();
     if (chatSkill >= 0 && (ccGetSkillParam(chatSkill)->targetType & 3)) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
             ccChar* c = ccPartyManager.memberChar[i];
             if (c) {
                 // Skill 180 revives: it lists only the dead
@@ -6315,7 +6316,7 @@ void ccMenuCtrl::SkillMenuDisp()
         settingKanji[1]->SetClm(16, 0, 0, 1);
         font->SetType(1);
         str[0] = 0;
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < std::ssize(sl); i++) {
             if (sl[i] >= 0 && ml->dy <= i) {
                 ccKanjiStrcat(str, ccGetSkillParam(sl[i])->name, 16);
                 if (!game->area || ccGetSkillParam(sl[i])->cost > cmnd->GetSP()) {
@@ -6743,7 +6744,7 @@ void ccMenuCtrl::ItemMenuDisp()
         settingKanji[1]->SetClm(16, 0, 0, 1);
         font->SetType(1);
         str[0] = 0;
-        for (i = 0; i < 40; i++) {
+        for (i = 0; i < std::ssize(itlist); i++) {
             il = &itlist[i];
             if (il->category >= 0 && ml->dy <= i) {
                 ccKanjiStrcat(str, ccGetItemName(il), 16);
@@ -7641,7 +7642,7 @@ void ccMenuCtrl::TargetMenu()
             else if (il->category == 10 && il->id >= 18) {
                 int i;
 
-                for (i = 0; i < 3; i++) {
+                for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
                     cmnd = ccPartyManager.memberChar[i];
                     if (cmnd && cmnd->condition.dead == 0) {
                         menuTargets.push_back(cmnd);
@@ -7666,7 +7667,7 @@ void ccMenuCtrl::TargetMenu()
             tt = spm->targetType;
             tr = spm->triggerRange;
             if (tt & 3) {
-                for (i = 0; i < 3; i++) {
+                for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
                     cmnd = ccPartyManager.memberChar[i];
                     if (cmnd) {
                         if (sid == 180) {
@@ -9739,7 +9740,7 @@ void ccMenuCtrl::EquipmentMenu()
 
     id = saveData->GetEquipmentNum(equipSpcNum, ca);
     ml->my = 0;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(eid); i++) {
         eid[i] = -1;
         if (il->category == ca && il->id != id) {
             eqp = ccGetEquipParam(ca, il->id);
@@ -9813,7 +9814,7 @@ void ccMenuCtrl::EquipmentMenu()
             id = saveData->GetEquipmentNum(equipSpcNum, ca);
             ml->my = 0;
             il = saveData->GetItemList(equipSpcNum);
-            for (i = 0; i < 40; i++) {
+            for (i = 0; i < std::ssize(eid); i++) {
                 eid[i] = -1;
                 if (il->category == ca && il->id != id) {
                     eqp = ccGetEquipParam(ca, il->id);
@@ -10437,7 +10438,7 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
     short sln[20];
     int i;
     int sn;
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sln); i++) {
         sln[i] = sl[i];
         sklist[i * 2] = -1;
     }
@@ -10451,7 +10452,7 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
             if (sl[i] > 0) {
                 sklist[sn * 2] = sl[i];
                 sklist[sn * 2 + 1] = 23;
-                for (j = 0; j < 20; j++) {
+                for (j = 0; j < std::ssize(sln); j++) {
                     if (sl[i] == sln[j]) {
                         sklist[sn * 2 + 1] = 7;
                         break;
@@ -10468,7 +10469,7 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
         int i;
         int df;
         int j;
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < std::ssize(sln); i++) {
             if (sln[i] > 0) {
                 df = 0;
                 for (j = 0; j < 20; j++) {
@@ -16365,7 +16366,7 @@ void ccMenuCtrl::TradeMenu()
             }
         }
         else {
-            for (i = 0; i < 16; i++) {
+            for (i = 0; i < std::ssize(ts); i++) {
                 ts[i] = -1;
                 if (i < 3) {
                     il = &tsil[i * 4];
@@ -16577,7 +16578,7 @@ void ccMenuCtrl::TradeSubMenu()
     tf = 0;
     isil = saveData->GetItemList(0);
     il = isil;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(is); i++) {
         is[i] = -1;
         if (il->category >= 0 && il->category != 15 && il->id >= 0) {
             is[isn] = i;
@@ -16609,7 +16610,7 @@ void ccMenuCtrl::TradeSubMenu()
 
         if (!tf) {
             il = tsil;
-            for (i = 0; i < 16; i++) {
+            for (i = 0; i < std::ssize(ts); i++) {
                 ts[i] = -1;
                 if (il->category >= 0 && il->category != 15 && il->id >= 0) {
                     ts[tsn] = i;
@@ -16620,7 +16621,7 @@ void ccMenuCtrl::TradeSubMenu()
             }
         }
         else {
-            for (i = 0; i < 16; i++) {
+            for (i = 0; i < std::ssize(ts); i++) {
                 ts[i] = -1;
                 if (i < 3) {
                     il = &tsil[i * 4];
@@ -17306,7 +17307,7 @@ void ccMenuCtrl::TradeMenuDisp()
 
             if (!tf) {
                 il = tsil;
-                for (i = 0; i < 16; i++) {
+                for (i = 0; i < std::ssize(ts); i++) {
                     ts[i] = -1;
                     if (il->category >= 0 && il->category != 15 && il->id >= 0) {
                         ts[tsn] = i;
@@ -17317,7 +17318,7 @@ void ccMenuCtrl::TradeMenuDisp()
                 }
             }
             else {
-                for (i = 0; i < 16; i++) {
+                for (i = 0; i < std::ssize(ts); i++) {
                     ts[i] = -1;
                     if (i < 3) {
                         il = &tsil[i * 4];
@@ -20318,7 +20319,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
         settingKanji[1]->SetClm(16, 0, 0, 1);
         font->SetType(1);
         str[0] = 0;
-        for (i = 0; i < 99; i++) {
+        for (i = 0; i < std::ssize(itlist); i++) {
             il = &itlist[i];
             if (il->category >= 0 && ml->dy <= i) {
                 ccKanjiStrcat(str, ccGetItemName(il), 16);
@@ -21509,7 +21510,7 @@ void ccMenuCtrl::GtNewMenuDisp()
     menuWindowA->SetTexelSize(32, 24);
     aa = alpha - (alpha >> 3);
     aa1 = alpha - (alpha >> 1);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(twp); i++) {
         x = i * 44 + 357;
         if (twp[i]->fieldType != 0xFF) {
             menuWindowA->SetColor(7);
@@ -22537,7 +22538,7 @@ ccHackMenu::ccHackMenu(ccStream* c)
     selectOld = 0;
     selectCnt = 0;
     info = worldman->GetEventAreaInfo();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(setNum); i++) {
         setNum[i] = 0;
     }
 
@@ -22630,7 +22631,7 @@ void ccHackMenu::Draw()
         sceVu0RotMatrixZ(m, m, p2);
         sceVu0MulMatrix(obj->matrix, mat, m);
         obj->matCalcSW = 1;
-        for (s = 0; s < 4; s++) {
+        for (s = 0; s < std::ssize(setNum); s++) {
             for (i = 0; i < 4; i++) {
                 ix = s * 4 + i;
                 if (i >= info->protect[s * 2 + 1]) {
@@ -26019,7 +26020,7 @@ static void ccThStrPartyDelete(void* t)
     int i;
     wk = (ccStrParty*)t;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(wk->anm); i++) {
         delete wk->anm[i];
         delete wk->cmp[i];
     }
@@ -26045,7 +26046,7 @@ static void ccThStrParty(ccTscb* tscb)
     ccStream* strmccs;
 
     wk = new ccStrParty;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(wk->cmp); i++) {
         wk->cmp[i] = 0;
         wk->anm[i] = 0;
     }
@@ -26066,7 +26067,7 @@ static void ccThStrParty(ccTscb* tscb)
         ccStream* ccs;
 
         dn = 0;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(wk->cmp); i++) {
             if (strFlag & (1 << i)) {
                 ch = ccPartyManager.GetMemberChar(i);
                 if (ch) {
@@ -26107,7 +26108,7 @@ static void ccThStrParty(ccTscb* tscb)
 
             ccDrawEnv::active = strmccs->drawEnv;
             pn = 0;
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < std::ssize(wk->anm); i++) {
                 if (wk->anm[i]) {
                     obj = (ccObj*)strmccs->GetSubstAdrsF(spcDmyTbl[pn], 0);
                     if (obj) {

@@ -182,6 +182,7 @@ signed short Skill_KYVIA_VARIOUS[7] = { 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2
 signed short Skill_KYVIA_DOWNER[12];
 
 #include "source/kyviaGomora.h"
+#include <iterator>
 
 kyviaCore* ccBossKyvia04::CORE_THIS;
 ccBossKyvia04* ccBossKyvia04::KYVIATHIS;
@@ -385,7 +386,7 @@ ccBossKyvia04::ccBossKyvia04(int kLv)
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
 
-    for (n = 0; n < 4; n++) {
+    for (n = 0; n < std::ssize(DmgGp); n++) {
         DmgGp[n] = 0;
         WallGp[n] = 0;
         ClearVector(CoreAppearPos[n]);
@@ -2299,7 +2300,7 @@ void ccBossKyvia04::LightAtk()
             startParticleGenerator(gp);
             ccSeOn3DNote(0xC0, pos, 0x3C);
             ccSeOn3DNote(0x3D, pos, 0x30);
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < std::ssize(Bgp); i++) {
                 Bgp[i] = 0;
                 Bgp2[i] = 0;
                 sceVu0CopyVector(LBpos[i], LOffset);
@@ -2365,7 +2366,7 @@ void ccBossKyvia04::LightAtk()
             break;
         case 4:
             timeMode = 1;
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < std::ssize(Bgp); i++) {
                 if (Bgp[i]) {
                     Bgp[i]->ParticleKill();
                 }
@@ -2390,7 +2391,7 @@ void ccBossKyvia04::LightAtk()
         SubBtime += AddTime;
         break;
     case 6:
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
             ch = ccPartyManager.memberChar[i];
             if (ccCheckTarget(ch) && ch->HP > 0) {
                 ccBossSkillDamage(SlaveCore, ch, 0x34);

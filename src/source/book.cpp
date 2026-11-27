@@ -265,7 +265,7 @@ static void SetCharInfo(CHARINFO* charinfo)
 
         list = saveData->GetSpcTradeList(i - 1);
         iln = 0;
-        for (j = 0; j < 16; j++) {
+        for (j = 0; j < std::ssize(charinfo->item); j++) {
             ClearItem(&charinfo->item[j]);
             if (list[j].category >= 0 && list[j].id >= 0) {
                 memcpy(&charinfo->item[iln], &list[j], sizeof(ccItemList));
@@ -302,7 +302,7 @@ static void SetCharInfo(CHARINFO* charinfo)
 
         list = saveData->GetNpcTradeList(i);
         iln = 0;
-        for (j = 0; j < 16; j++) {
+        for (j = 0; j < std::ssize(charinfo->item); j++) {
             ClearItem(&charinfo->item[j]);
             if (list[j].category >= 0 && list[j].id >= 0) {
                 memcpy(&charinfo->item[iln], &list[j], sizeof(ccItemList));
@@ -337,7 +337,7 @@ static void SetCharInfo(CHARINFO* charinfo)
             charinfo->tradeNum = 9999;
         }
 
-        for (j = 0; j < 16; j++) {
+        for (j = 0; j < std::ssize(charinfo->item); j++) {
             ClearItem(&charinfo->item[j]);
         }
 
@@ -399,7 +399,7 @@ static void SetCharInfo(CHARINFO* charinfo)
 
         list = saveData->GetNpcTradeList(id);
         iln = 0;
-        for (j = 0; j < 16; j++) {
+        for (j = 0; j < std::ssize(charinfo->item); j++) {
             ClearItem(&charinfo->item[j]);
             if (list[j].category >= 0 && list[j].id >= 0) {
                 memcpy(&charinfo->item[iln], &list[j], sizeof(ccItemList));
@@ -684,7 +684,7 @@ BOOK::BOOK(int t)
     title->OnCtrl(0x10);
     title->SetDrawLayer(ccMenu->menuLayer);
 
-    for (i = 0; i < 140; i++) {
+    for (i = 0; i < std::ssize(msg); i++) {
         msg[i] = ccInitKanji(16, 0);
         msg[i]->OnCtrl(0x10);
         msg[i]->SetDrawLayer(ccMenu->menuLayer);
@@ -3910,7 +3910,7 @@ void BOOK::Disp08()
             countOver = 0;
         }
 
-        for (i = 0; i < 9; i++) {
+        for (i = 0; i < std::ssize(saveData->inuCount); i++) {
             inu = ccGetNpcParam(i + 145);
             num = saveData->inuCount[i];
 

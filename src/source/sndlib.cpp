@@ -29,6 +29,7 @@
 #include "source/town01.h"
 #include "source/voicetbl.h"
 #include "cslmidi.h"
+#include <iterator>
 
 static int looptest;
 // Unused
@@ -438,7 +439,7 @@ int ccSeOn3DLoop(int code, float* pos)
     panpot = calcPan(pos);
     cdeg = panpot;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < std::ssize(ccSnd->loopID); i++) {
         if (ccSnd->loopID[i] == -1) {
             ccSnd->loopID[i] = i;
             id = i;
@@ -983,7 +984,7 @@ void waterTest()
                 vol = velocity;
 
                 if (!ccSnd->waterFlag) {
-                    for (i = 0; i < 8; i++) {
+                    for (i = 0; i < std::ssize(ccSnd->loopID); i++) {
                         if (ccSnd->loopID[i] == -1) {
                             ccSnd->loopID[i] = i;
                             id = i;
@@ -1026,7 +1027,7 @@ void tobjSeLoopStart(float*)
     if (!ccSnd->tobjFlag) {
         se = &seData[44];
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < std::ssize(ccSnd->loopID); i++) {
             if (ccSnd->loopID[i] == -1) {
                 ccSnd->loopID[i] = i;
                 id = i;
@@ -1359,7 +1360,7 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                 break;
             case 0xD:
                 ccSnd->stageParam = 0;
-                for (i = 0; i < 8; i++) {
+                for (i = 0; i < std::ssize(ccSnd->loopID); i++) {
                     if (ccSnd->loopID[i] != -1) {
                         ccSeOffLoop(42, ccSnd->loopID[i]);
                         break;
@@ -1521,7 +1522,7 @@ void skillVoicePlay()
     SELECTSE choice;
 
     if (ccSnd->skillVoiceNum) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(ccSnd->selWordsBuf); i++) {
             if (ccSnd->selWordsBuf[i].charType != -1) {
                 playFlag = 1;
                 selNum = i;
@@ -1682,7 +1683,7 @@ void skillVoicePlay()
 
                     sewordCmd(0x80E0, (spointer)&vBank);
 
-                    for (i = 0; i < 4; i++) {
+                    for (i = 0; i < std::ssize(ccSnd->selWordsBuf); i++) {
                         ccSnd->selWordsBuf[i].charType = -1;
                         ccSnd->selWordsBuf[i].skillID = -1;
                     }
@@ -1903,7 +1904,7 @@ void ccMesVoicePlay()
 
     ccSnd->evVoiceFlag = 1;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(ccSnd->voiceCmdBuf); i++) {
         if (ccSnd->voiceCmdBuf[i] == -1) {
             ccSnd->voiceCmdBuf[i] = 0x80E0;
             break;
@@ -1935,7 +1936,7 @@ void evVoicePlay()
         return;
     }
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(ccSnd->voiceCmdBuf); i++) {
         switch (ccSnd->voiceCmdBuf[i]) {
         case 0x80E0:
             vBank.ofs = vdRequest->ofs;
@@ -1974,7 +1975,7 @@ void ccEvVoiceStop()
     }
     ccSnd->evVoiceFlag = 1;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(ccSnd->voiceCmdBuf); i++) {
         if (ccSnd->voiceCmdBuf[i] == -1) {
             ccSnd->voiceCmdBuf[i] = 0x120;
             break;

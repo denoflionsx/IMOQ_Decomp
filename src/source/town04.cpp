@@ -22,6 +22,7 @@
 
 #include "source/town04.h"
 #include "source/vector.h"
+#include <iterator>
 
 STATIC_MODEL_INFO RT_MODELTABLE04[16] = {
     { 1, "MDL_sr4flo1", 2, "DMY_sr4flo1pos", 100000.0f },     { 1, "MDL_sr4flo2", 2, "DMY_sr4flo2pos", 100000.0f },
@@ -110,10 +111,10 @@ ROOTTOWN04::ROOTTOWN04()
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 30.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
 
@@ -210,7 +211,7 @@ ROOTTOWN04::ROOTTOWN04()
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
 
     effccs = ccStream::GetCCSAdrs("town_z");
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = new CLOUD;
     }
 
@@ -231,7 +232,7 @@ ROOTTOWN04::~ROOTTOWN04()
     delete mapBaseLayer;
     delete fullMapLayer;
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         delete cloud[i];
     }
 }
@@ -471,7 +472,7 @@ void ROOTTOWN04::DrawMap()
     // them out at the top and bottom edges of the map window.
     map[1]->SetCenter(0.0f, 0.0f);
     if (ccCheckGusoRace()) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(raceFlag); i++) {
             if (raceFlag[i]) {
                 sceVu0CopyVector(fpos, raceFlag[i]->pos);
                 fx = (int)((int)(fpos[0] / 100.0f) * stepw);
@@ -662,7 +663,7 @@ void ROOTTOWN04::Draw()
 
     if (!cloudFlag) {
         cloudFlag = 1;
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(cloud); i++) {
             cloud[i]->Init(effccs, 0);
         }
     }
@@ -682,7 +683,7 @@ void ROOTTOWN04::Draw()
     lensflare->Draw(ccs, "DMY_sr4lig1point", 0);
 
     if (cloudFlag) {
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(cloud); i++) {
             cloud[i]->Move();
             cloud[i]->Draw();
         }

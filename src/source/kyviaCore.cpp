@@ -19,6 +19,7 @@
 #include "source/common.h"
 #include "source/effect2.h"
 #include "source/skill.h"
+#include <iterator>
 
 static char* kyviaCoreAnmTbl[18] = {
     "ANM_ex0cnut0", "ANM_ex0cdmg0", "ANM_ex0cdmg0", "ANM_ex0cmag0", "ANM_ex0cmag0", 0, 0, 0, 0, 0, 0, 0, "ANM_ex0cnut0", 0, "ANM_ex0cdwn0", 0,
@@ -420,7 +421,7 @@ void kyviaCore::Action()
             break;
         case 1:
             if (actCount++ == 25) {
-                for (i = 0; i < 3; i++) {
+                for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
                     ch = ccPartyManager.memberChar[i];
                     if (ch) {
                         ch->EntryAffect(this, 1, 10, 0, 0);
@@ -891,7 +892,7 @@ void kyviaCore::KyviaExModeOn()
     GomoraKpos[2] = 950.0f;
     GomoraKpos[3] = 1.0f;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(slaveNum); i++) {
         if (slaveNum[i]) {
             slv = (kyviaGomora*)slaveCtrl[i];
             for (sn = 0; sn < slaveNum[i]; sn++) {

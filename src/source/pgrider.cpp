@@ -31,6 +31,7 @@
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
 #include "source/vector.h"
+#include <iterator>
 
 #define PI 3.1415927f
 
@@ -447,7 +448,7 @@ ccPucciguso::ccPucciguso(int n)
     cycle = rand() >> 3;
 
     aid = id > 0 ? id + 1 : id;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < std::ssize(puccigusoAnimTblPG); i++) {
         puccigusoAnimTblPG[i][7] = aid + '0';
     }
 

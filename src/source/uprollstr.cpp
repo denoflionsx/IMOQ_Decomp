@@ -11,12 +11,13 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "source/boss.h"
+#include <iterator>
 
 ccUprollStr::ccUprollStr()
 {
     int i;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(line); i++) {
         line[i].str[0] = 0;
         line[i].alphaCnt = 0;
         line[i].alpha = 0;

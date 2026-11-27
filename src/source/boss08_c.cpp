@@ -27,6 +27,7 @@
 #include "source/bosseff.h"
 #include "source/effect2.h"
 #include "source/boss08.h"
+#include <iterator>
 
 class ccBoss08KillerEye : public ccBoss {
 public:
@@ -1919,7 +1920,7 @@ void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
     while (num--) {
         index = abs(ccRand() % 16);
         if (indexTbl[index]) {
-            for (index = 0; index < 16; index++) {
+            for (index = 0; index < std::ssize(indexTbl); index++) {
                 if (!indexTbl[index]) {
                     break;
                 }

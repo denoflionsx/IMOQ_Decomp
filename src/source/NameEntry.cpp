@@ -11,6 +11,7 @@
 #include "source/menuwin.h"
 
 #include "source/namemsg.h"
+#include <iterator>
 
 int NameEntry_Control::Main()
 {
@@ -1585,7 +1586,7 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
     }
 
     if (NameAct == 2) {
-        for (n = 0; n < 24; n++) {
+        for (n = 0; n < std::ssize(List); n++) {
             if (strcmp(name, List[n]) == 0) {
                 return 1;
             }

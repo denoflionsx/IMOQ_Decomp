@@ -25,6 +25,7 @@
 #include "source/skillparam.h"
 #include "source/vector.h"
 #include "source/enesub.h"
+#include <iterator>
 
 inline void ccCoord::SetMatrix_Pos(float* pos)
 {
@@ -1020,7 +1021,7 @@ ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBos
         EffAnm2 = new ccAnm;
         EffAnm2->SetAnm(Effccsc, "ANM_x305", 0);
 
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(nameTbl); i++) {
             obj = (ccObj*)GetSubst(EffAnm2, nameTbl[i]);
             strcpy(buff, cltTbl[i]);
             strcat(buff, "c1");
@@ -3018,7 +3019,7 @@ void HellSpecialExpress::Clear()
 
     ClearVector(targetCamPos);
 
-    for (n = 0; n < 5; n++) {
+    for (n = 0; n < std::ssize(DCount); n++) {
         DCount[n] = 0;
         time[n] = 0.0f;
         ActProccess[n] = 0;
@@ -3117,7 +3118,7 @@ void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
     sceVu0RotMatrixZ(tmpMat, tmpMat, tmpRot[2]);
     sceVu0ApplyMatrix(tmpPos, tmpMat, tmpPos);
     sceVu0AddVector(targetCamPos, Spoint4, tmpPos);
-    for (n = 0; n < 5; n++) {
+    for (n = 0; n < std::ssize(ActProccess); n++) {
         ActProccess[n] = 1;
     }
 
@@ -4288,7 +4289,7 @@ void ccBossEffIceBreak::Draw()
             r[1] = 1.5707964f;
             r[2] = -3.1415927f;
             r[3] = -1.5707964f;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < std::ssize(r); i++) {
                 dirc[2] = r[i];
                 effIceRock(tpos, dirc, 50.0f, 0.2f, 10);
                 effIceRock(tpos, dirc, 25.0f, 1.0f, 5);
@@ -7572,7 +7573,7 @@ ccBossEffLaserRain::ccBossEffLaserRain(float* tpos)
 
     sceVu0CopyVector(m_targetPos, tpos);
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < std::ssize(m_laserTbl); i++) {
         _Init(&m_laserTbl[i]);
 
         m_laserTbl[i].status = 3;

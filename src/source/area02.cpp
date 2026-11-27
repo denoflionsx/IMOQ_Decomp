@@ -12,6 +12,7 @@
 #include "system/system.h"
 
 #include "source/area02.h"
+#include <iterator>
 
 STATIC_MODEL_INFO EA_MODELTABLE02[4] = {
     { 1, "MDL_se1_2fl1_1", 0, 0, 100000.0f },
@@ -70,10 +71,10 @@ EVENTAREA02::EVENTAREA02()
     cc3d->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -98,7 +99,7 @@ EVENTAREA02::EVENTAREA02()
     LensFlare[4] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::ssize(LensFlare); i++) {
         LensFlare[i]->SetRenderState(CCRS_ZENABLE, 0);
         LensFlare[i]->prim = LensFlare[i]->GetPrim() & ~(ulong)0x20;
     }
@@ -110,7 +111,7 @@ EVENTAREA02::~EVENTAREA02()
 
     delete revAnm;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::ssize(LensFlare); i++) {
         delete LensFlare[i];
     }
 }
@@ -124,11 +125,11 @@ void EVENTAREA02::ChangeBlock(int block)
 
     blk = block;
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         delete modelArray[i];
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         delete anmArray[i];
         anmArray[i] = 0;
     }
@@ -286,7 +287,7 @@ void EVENTAREA02::DrawLensFlare()
 
     dmy = (ccDummyPosChunk*)GetChunk(ccs, "DMY_se1_2lig1point");
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::ssize(dist); i++) {
         sceVu0CopyVector(lpos, dmy->pos);
 
         cameraGetPos(cpos, camID);

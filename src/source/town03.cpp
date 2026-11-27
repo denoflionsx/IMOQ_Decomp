@@ -27,6 +27,7 @@
 
 #include "libvu0.h"
 #include "math.h"
+#include <iterator>
 
 class AIRSHIP {
 public:
@@ -408,10 +409,10 @@ ROOTTOWN03::ROOTTOWN03()
     cc3d->SetFog(3000.0f, 15000.0f, 0.0f, 85.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
 
@@ -545,7 +546,7 @@ ROOTTOWN03::~ROOTTOWN03()
     delete bg2[2];
     delete bg2[3];
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(waterAnm); i++) {
         delete waterAnm[i];
     }
     delete mapBaseLayer;
@@ -740,7 +741,7 @@ void ROOTTOWN03::DrawMap()
     // them out at the top and bottom edges of the map window.
     map[3]->SetCenter(0.0f, 0.0f);
     if (ccCheckGusoRace()) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(raceFlag); i++) {
             if (raceFlag[i]) {
                 sceVu0CopyVector(fpos, raceFlag[i]->pos);
                 fx = (int)((int)(fpos[0] / 100.0f) * stepw);

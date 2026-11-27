@@ -18,6 +18,7 @@
 
 #include "libvu0.h"
 #include "math.h"
+#include <iterator>
 
 typedef u128 u_long128;
 
@@ -87,7 +88,7 @@ public:
         int i;
 
         if (partFlag) {
-            for (i = 0; i < 128; i++) {
+            for (i = 0; i < std::ssize(mcpart); i++) {
                 mcpart[i].Delete();
             }
 
@@ -100,7 +101,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 128; i++) {
+        for (i = 0; i < std::ssize(mcpart); i++) {
             mcpart[i].Move();
         }
     }
@@ -505,7 +506,7 @@ void ccMagicCircle::InitPart()
 {
     int i;
 
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < std::ssize(mcpart); i++) {
         mcpart[i].Create(ccsc);
     }
 
@@ -592,7 +593,7 @@ inline void ccMagicCircle::DrawCircle()
             worldman->SetActiveLayer(3);
             anm->SetMatrix_PosRotZYX(pos, dirc);
             anm->Draw();
-            for (i = 0; i < 128; i++) {
+            for (i = 0; i < std::ssize(mcpart); i++) {
                 pa = &mcpart[i];
                 if (pa->status) {
                     rate *= pa->transparency;

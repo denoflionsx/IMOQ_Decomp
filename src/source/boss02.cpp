@@ -27,6 +27,7 @@
 
 #include "math.h"
 #include "stdlib.h"
+#include <iterator>
 
 ccBoss02* ccBoss02::THIS;
 
@@ -2077,7 +2078,7 @@ void ccBoss02::CharRangeHold()
     int i;
 
     range = SkAtk->targetRange;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
         ccChar* ch = ccPartyManager.memberChar[i];
 
         if (ccCheckTarget(ch)) {

@@ -207,7 +207,7 @@ void ccGetEnemyRace(int id, int* race, int* raceId)
     int i;
 
     total = 0;
-    for (i = 0; i < 22; i++) {
+    for (i = 0; i < std::ssize(ccEntryRaceTbl); i++) {
         old = total;
         total += ccEntryRaceTbl[i].raceNum;
 

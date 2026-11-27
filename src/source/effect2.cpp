@@ -22,6 +22,7 @@
 #include "stdlib.h"
 #include "math.h"
 #include "cchalt.h"
+#include <iterator>
 
 static inline ccSkillParam* SkillParamOf(ccSkill* s)
 {
@@ -5813,7 +5814,7 @@ ccExplodeElement::ccExplodeElement(int attr)
         break;
     }
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(nameTbl); i++) {
         obj = (ccObj*)GetSubst(m_anm, nameTbl[i]);
 
         strcpy(buff, cltTbl[i]);

@@ -1,6 +1,7 @@
 #include "system/sysaxis.h"
 #include "libvu0.h"
 #include "math.h"
+#include <iterator>
 
 // Rotation axis of m; -1 if degenerate
 int EigenVector(float* t, float* v0, sceVu0FMATRIX m)
@@ -104,7 +105,7 @@ void a2m(sceVu0FMATRIX m, float* a)
 
     c = cosf(a[3]);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(xyz); i++) {
         sceVu0ScaleVector(xyz[i], a, a[i]);
     }
 
@@ -123,7 +124,7 @@ void a2m(sceVu0FMATRIX m, float* a)
     }
 
     c = 1.0f - c;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(xyz); i++) {
         sceVu0ScaleVector(xyz[i], xyz[i], c);
     }
 

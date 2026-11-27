@@ -18,6 +18,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
+#include <iterator>
 
 ccDtMenu* dtMenu;
 
@@ -130,7 +131,7 @@ ccDtMenu::ccDtMenu()
     SetAlphaBlendType(menuWindowA, 1);
     menuKanji = new ccKanji(3, 0x18);
     menuKanji->SetDrawLayer(menuLayer);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(settingKanji); i++) {
         settingKanji[i] = new ccKanji(3, 0x20);
         settingKanji[i]->SetDrawLayer(menuLayer);
     }
@@ -159,7 +160,7 @@ ccDtMenu::~ccDtMenu()
     delete menuMask;
     delete menuFade;
     delete menuFont;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(settingKanji); i++) {
         delete settingKanji[i];
     }
 
@@ -280,7 +281,7 @@ void ccDtMenu::Disp()
 
     ccMsg->Disp();
     menuKanji->SendPacket();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(settingKanji); i++) {
         settingKanji[i]->SendPacket();
     }
 
@@ -2229,7 +2230,7 @@ void ccDtMenu::SaveMenuDisp()
 
         // Eight file names per settingKanji
         k = 0;
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < std::ssize(ss->info); i++) {
             col = i % 8;
             if (col == 0) {
                 buf[0] = 0;

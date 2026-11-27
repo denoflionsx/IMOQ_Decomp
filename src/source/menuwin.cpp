@@ -7,6 +7,7 @@
 #include "source/sndlib.h"
 
 #include "source/mother.h"
+#include <iterator>
 
 ccSprite* menuWin;
 
@@ -36,7 +37,7 @@ void ccMenuWindow::InitCursol(int f)
 
     cursolIndex = 0;
 
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < std::ssize(cursolAlpha); i++) {
         cursolAlpha[i] = 0;
     }
 
@@ -49,7 +50,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
 {
     if (cursolSelNum == -2) {
         int i;
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < std::ssize(wingX); i++) {
             wingX[i] = x - 16.0f;
             wingY[i] = y - 18.0f;
         }
@@ -61,7 +62,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
         cursolSelNum = sn;
 
         sa = 0xFF;
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < std::ssize(cursolAlpha); i++) {
             if (sa > cursolAlpha[i]) {
                 sa = cursolAlpha[i];
                 cursolIndex = i;

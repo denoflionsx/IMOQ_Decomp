@@ -32,6 +32,7 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 #include "source/enesub.h"
+#include <iterator>
 
 inline void SetTexMod(ccParticleGenerator* gp, signed short m)
 {
@@ -1055,7 +1056,7 @@ void ccBoss03::Slave()
     int i;
     ccBoss03Leaf* slv;
     int sn;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(slaveNum); i++) {
         if (slaveNum[i] != 0) {
             slv = (ccBoss03Leaf*)slaveCtrl[i];
             for (sn = 0; sn < slaveNum[i]; sn++) {

@@ -15,6 +15,7 @@
 
 #include "math.h"
 #include "string.h"
+#include <iterator>
 
 class ccEnemyL : public ccEnemy {
 public:
@@ -321,7 +322,7 @@ static void ccDestEnemyL(ccEntryObj* obj)
 
     gw->delLight();
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(gw->lgt); i++) {
         ccDeleteEnemyResource(gw->lgt[i]);
     }
 }
@@ -517,7 +518,7 @@ ccEnemyL::ccEnemyL(ccEntry* ent)
     scaleDeg[3] = ccRandS();
     scaleOfs = 0.0f;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(lgt); i++) {
         lgt[i] = 0;
     }
     lgtFlag = 0;
@@ -1171,7 +1172,7 @@ void ccEnemyL::setLight()
 
     lgtDeg += (ccRandS() & 0x7F) + 1110;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(lgt); i++) {
         sceVu0CopyVector(lvec, dirc);
         sceVu0UnitMatrix(lmat);
         sceVu0RotMatrix(lmat, lmat, lvec);
@@ -1215,7 +1216,7 @@ void ccEnemyL::delLight()
     int i;
 
     if (lgtFlag) {
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < std::ssize(lgt); i++) {
             if (lgt[i]) {
                 cc3d->lightGrp.DelGrp(lgt[i]);
             }
@@ -1339,7 +1340,7 @@ static inline void InitELGLights(ccEnemyL* e)
         break;
     }
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(e->lgt); i++) {
         e->lgt[i]->farDownStart = 0.0f;
         SetFarDown(e->lgt[i]);
         e->lgt[i]->SetColor(color, 1.0f);
@@ -1382,7 +1383,7 @@ void ccEnemyL::initELG()
     case 2:
 
         if (eneType == 3) {
-            for (i = 0; i < 2; i++) {
+            for (i = 0; i < std::ssize(lgt); i++) {
                 lgt[i] = new ccOmniLight;
             }
             InitELGLights(this);
