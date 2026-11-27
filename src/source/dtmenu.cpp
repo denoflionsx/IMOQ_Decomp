@@ -658,7 +658,7 @@ void ccDtMenu::ControllerMenu()
     ccMenuList* ml = &menuListDt[menu];
     int key;
     char* str;
-    char* m1;
+    const char* m1;
 
     switch (proccess) {
     case 0:
@@ -734,7 +734,7 @@ void ccDtMenu::ControllerMenu()
             setCameraCtrlType(ml->select);
             {
                 char* help = ctrlMenuHelp[ml->index];
-                char* line1 = ccKanjiStrSeparate(help, 1);
+                const char* line1 = ccKanjiStrSeparate(help, 1);
 
                 ccMsg->ChangeInfo(ccKanjiStrSeparate(help, 0), line1, 0, 0, -1, -1);
             }
@@ -1105,7 +1105,7 @@ void ccDtMenu::VibrationMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
     int key;
-    char* str;
+    const char* str;
 
     switch (proccess) {
     case 0:
@@ -1572,7 +1572,7 @@ void ccDtMenu::ResetMenu()
     ccMenuList* ml = &menuListDt[menu];
     int key;
     char* str;
-    char* m1;
+    const char* m1;
 
     switch (proccess) {
     case 0:
@@ -1739,8 +1739,8 @@ void ccDtMenu::SaveSelMenu()
     int key;
     char* str;
     int n;
-    char* m1;
-    char* m2;
+    const char* m1;
+    const char* m2;
 
     switch (proccess) {
     case 0:
@@ -1829,10 +1829,10 @@ void ccDtMenu::SaveMenu()
     ccMenuList* ml = &menuListDt[menu];
     int key;
     char* msg;
-    char* m0;
-    char* m1;
-    char* m2;
-    char* m3;
+    const char* m0;
+    const char* m1;
+    const char* m2;
+    const char* m3;
     ccMsgData m;
 
     switch (proccess) {
@@ -2327,7 +2327,7 @@ void ccDtMenu::VoiceMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
     int key;
-    char* str;
+    const char* str;
 
     switch (proccess) {
     case 0:
@@ -2450,7 +2450,7 @@ void ccDtMenu::StrwinMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
     int key;
-    char* str;
+    const char* str;
 
     switch (proccess) {
     case 0:

@@ -545,7 +545,7 @@ static inline void DispBookHelp(BOOK* book, ccMsgData* message)
     }
 }
 
-static void OpenMsg(char* m0, char* m1, char* m2)
+static void OpenMsg(const char* m0, const char* m1, const char* m2)
 {
     ccMsg->OpenInfo(m0, m1, m2, 0, -1, -1);
 }

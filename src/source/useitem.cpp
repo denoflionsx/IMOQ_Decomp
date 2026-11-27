@@ -320,7 +320,7 @@ int ccCheckSkillUseful(int sid)
     return ret;
 }
 
-inline void OpenInfoMsg(char* m0, char* m1, char* m2)
+inline void OpenInfoMsg(const char* m0, const char* m1, const char* m2)
 {
     ccMsg->OpenInfo(m0, m1, m2, 0, -1, -1);
 }
@@ -1101,9 +1101,9 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
 }
 
 // Null when the line is empty
-inline char* ccStrSeparateOrNull(char* str, int n)
+inline const char* ccStrSeparateOrNull(const char* str, int n)
 {
-    char* s;
+    const char* s;
 
     s = ccKanjiStrSeparate(str, n);
     if (!*s) {
@@ -1113,7 +1113,7 @@ inline char* ccStrSeparateOrNull(char* str, int n)
     return s;
 }
 
-inline void ccMessage::ChangeEpitaph(char* m0, char* m1, char* m2)
+inline void ccMessage::ChangeEpitaph(const char* m0, const char* m1, const char* m2)
 {
     ChangeInfo(m0, m1, m2, 0, -1, -1);
     windowStatus = 0;
@@ -1122,9 +1122,9 @@ inline void ccMessage::ChangeEpitaph(char* m0, char* m1, char* m2)
 
 inline void ccEpitaphPage(char** str)
 {
-    char* m0;
-    char* m1;
-    char* m2;
+    const char* m0;
+    const char* m1;
+    const char* m2;
 
     m0 = ccStrSeparateOrNull(*str, 0);
     m1 = ccStrSeparateOrNull(*str, 1);

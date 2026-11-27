@@ -40,7 +40,7 @@ inline ccNoteFunc& NoteFunc(ccAnm* a)
     return a->funcNoteProcess;
 }
 
-static inline void OpenChat(ccChar* c, char* msg)
+static inline void OpenChat(ccChar* c, const char* msg)
 {
     ccChat->OpenChat(c, msg);
 }

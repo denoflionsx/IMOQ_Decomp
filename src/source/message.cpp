@@ -296,11 +296,11 @@ void ccMessage::CloseInstant()
     windowStatus = 0;
 }
 
-void ccMessage::SetMsg(ccMsgData* m, char* n)
+void ccMessage::SetMsg(ccMsgData* m, const char* n)
 {
     signed short clm;
     int i;
-    char** sp;
+    const char** sp;
     strCnt = 0;
     if (m->emode & 0x100) {
         clm = -1;
@@ -357,7 +357,7 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     cursol = 0;
 }
 
-void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
+void ccMessage::Open(ccMsgData* m, const char* n, int grp, int msgnum)
 {
     if (m) {
         grpNum = grp;
@@ -383,7 +383,7 @@ void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
     }
 }
 
-void ccMessage::Change(ccMsgData* m, char* n, int grp, int msgnum)
+void ccMessage::Change(ccMsgData* m, const char* n, int grp, int msgnum)
 {
     if (m) {
         grpNum = grp;
@@ -410,10 +410,10 @@ void ccMessage::Change(ccMsgData* m, char* n, int grp, int msgnum)
     }
 }
 
-void ccMessage::SetMsg(ccEvMsgData* m, char* n)
+void ccMessage::SetMsg(ccEvMsgData* m, const char* n)
 {
     signed short clm;
-    char* str;
+    const char* str;
     int i;
     strCnt = 0;
     if (m->emode & 0x100) {
@@ -481,7 +481,7 @@ static const ccEvMsgData errorData = {
     "#R\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1#W",
 };
 
-void ccMessage::Open(ccEvMsgData* m, char* n, int grp, int msgnum)
+void ccMessage::Open(ccEvMsgData* m, const char* n, int grp, int msgnum)
 {
     if (!m || !m->str) {
         m = (ccEvMsgData*)&errorData;
@@ -510,7 +510,7 @@ void ccMessage::Open(ccEvMsgData* m, char* n, int grp, int msgnum)
     SetDispPos(39.0f, 328.0f);
 }
 
-void ccMessage::Change(ccEvMsgData* m, char* n, int grp, int msgnum)
+void ccMessage::Change(ccEvMsgData* m, const char* n, int grp, int msgnum)
 {
     if (!m || !m->str) {
         m = (ccEvMsgData*)&errorData;
@@ -684,7 +684,7 @@ void ccMessage::DispMsg(ccEvMsgData* m, char* n)
     SetDispPos(39.0f, 328.0f);
 }
 
-void ccMessage::SetInfo(char** mc)
+void ccMessage::SetInfo(const char** mc)
 {
     int i;
     data = 0;
@@ -704,9 +704,9 @@ void ccMessage::SetInfo(char** mc)
     }
 }
 
-void ccMessage::OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum)
+void ccMessage::OpenInfo(const char* m0, const char* m1, const char* m2, const char* m3, int grp, int msgnum)
 {
-    char* mc[4];
+    const char* mc[4];
     mc[0] = m0;
     mc[1] = m1;
     mc[2] = m2;
@@ -734,9 +734,9 @@ void ccMessage::OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int ms
     SetDispPos(39.0f, 240.0f);
 }
 
-void ccMessage::ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum)
+void ccMessage::ChangeInfo(const char* m0, const char* m1, const char* m2, char* m3, int grp, int msgnum)
 {
-    char* mc[4];
+    const char* mc[4];
     mc[0] = m0;
     mc[1] = m1;
     mc[2] = m2;
@@ -765,9 +765,9 @@ void ccMessage::ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int 
     SetDispPos(39.0f, 240.0f);
 }
 
-void ccMessage::DispInfo(char* m0, char* m1, char* m2, char* m3)
+void ccMessage::DispInfo(const char* m0, const char* m1, const char* m2, const char* m3)
 {
-    char* mc[4];
+    const char* mc[4];
     if (mode != 9) {
         OpenInfo(m0, m1, m2, m3, -1, -1);
     }
@@ -923,7 +923,7 @@ void ccChatMsg::CheckScope()
     }
 }
 
-int ccChatMsg::OpenChat(ccChar* c, char* m)
+int ccChatMsg::OpenChat(ccChar* c, const char* m)
 {
     int ret;
     ret = -1;

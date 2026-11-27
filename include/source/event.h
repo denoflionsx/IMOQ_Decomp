@@ -199,7 +199,7 @@ public:
     void Init();
     void ClearCurrentOpen();
     int CheckCurrentOpen(int grp);
-    void DispInfo(char* str0, char* str1, char* str2);
+    void DispInfo(const char* str0, const char* str1, char* str2);
     signed short* SetCurrentOpen(signed short* tbl);
     int CheckOpen(signed short*& eot, int grp, int ev, int lv);
     int Execute(signed short*& eot, int grp, int ev, int lv);

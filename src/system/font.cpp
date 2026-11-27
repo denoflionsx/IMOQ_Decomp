@@ -332,7 +332,7 @@ static short englishFontOfsS[128] = {
 extern char ef12x20[];
 extern char ef8x16[];
 
-void ccKanji::Extract(char* str)
+void ccKanji::Extract(const char* str)
 {
     KanjiExtractScratch* s;
     unsigned char* img = nullptr;
@@ -578,7 +578,7 @@ static inline int LimitGlyphColumns(int columns, const short& maximum)
     return columns;
 }
 
-void ccKanji::Disp(char* str, int c, float, float)
+void ccKanji::Disp(const char* str, int c, float, float)
 {
     char strn[82];
     int ix;
@@ -873,7 +873,7 @@ ccKanji* ccInitKanji(int m, int t)
     return k;
 }
 
-void ccKanjiStrcat(char* s0, char* s1, int m)
+void ccKanjiStrcat(char* s0, const char* s1, int m)
 {
     char str[51];
     char* s2;
@@ -956,7 +956,7 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
     strcat(s0, str);
 }
 
-int ccKanjiStrlen(char* m)
+int ccKanjiStrlen(const char* m)
 {
     int i;
     i = 0;
@@ -1009,7 +1009,7 @@ int ccKanjiStrlen(char* m)
     return i;
 }
 
-int ccKanjiStrWidth(char* m, int kt)
+int ccKanjiStrWidth(const char* m, int kt)
 {
     int i;
     i = 0;
@@ -1128,7 +1128,7 @@ int ccKanjiStrWidth(char* m, int kt)
     return i;
 }
 
-char* ccKanjiStrSeparate(char* m, int n)
+const char* ccKanjiStrSeparate(const char* m, int n)
 {
     int i;
 
