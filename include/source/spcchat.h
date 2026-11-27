@@ -1,4 +1,3 @@
-// Original header name unknown
 #ifndef SPCCHAT_H
 #define SPCCHAT_H
 

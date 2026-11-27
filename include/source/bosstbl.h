@@ -1,4 +1,3 @@
-// Original header name unknown
 #ifndef BOSSTBL_H
 #define BOSSTBL_H
 

@@ -1,4 +1,3 @@
-// Original header name unknown
 #ifndef EVWAV4_H
 #define EVWAV4_H
 

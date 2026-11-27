@@ -1,4 +1,3 @@
-// Original header name unknown
 #ifndef SNDTBL_H
 #define SNDTBL_H
 

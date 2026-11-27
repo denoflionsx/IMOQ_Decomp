@@ -1,4 +1,3 @@
-// Original header name unknown
 #ifndef STRMSG_H
 #define STRMSG_H
 
