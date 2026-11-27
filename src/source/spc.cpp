@@ -57,11 +57,11 @@ short spcOpnCnt = 60;
 short spcCheckInBattleOld;
 short spcBattleCondition;
 
-static ccSpcChar* (*ccSpcStart[21])(int, int) = {
-    ccPlayerStart,   ccFellow01Start, ccFellow02Start, ccFellow03Start, ccFellow04Start, ccFellow05Start, ccFellow06Start,
-    ccFellow07Start, ccFellow08Start, ccFellow09Start, ccFellow10Start, ccFellow11Start, ccFellow12Start, ccFellow13Start,
-    ccFellow14Start, ccFellow15Start, ccFellow16Start, ccFellow17Start, ccFellow18Start, ccFellow19Start, ccFellow20Start,
-};
+// Character ID 0 is the player; the rest come from the fellow definitions.
+static ccSpcChar* ccSpcStart(int id, int listNum, int cmd)
+{
+    return id == 0 ? ccPlayerStart(listNum, cmd) : ccFellowStart(id, listNum, cmd);
+}
 
 // Unused
 ccFileList skillFileList[16];
@@ -1447,7 +1447,7 @@ void ccSPC::Reboot()
 
             LoadRegistry(this, i);
 
-            sp = ccSpcStart[spcID & 0xFFFF](i, 0);
+            sp = ccSpcStart(spcID & 0xFFFF, i, 0);
 
             registry[i].charPtr = sp;
 
@@ -1734,7 +1734,7 @@ ccChar* inviteSpc(int spcID)
 
         ccSpcManager.registry[listNum].partyFlag = 1;
 
-        sw = ccSpcStart[spcID & 0xFFFF](listNum, 0);
+        sw = ccSpcStart(spcID & 0xFFFF, listNum, 0);
 
         ccSpcManager.registry[listNum].charPtr = sw;
 
