@@ -64,10 +64,6 @@ static char* rtpcWeaponNameEx[4] = {
     "cw2hpw09",
     "cwdhsw00",
 };
-// Unused
-static char* rtpc1AnmTbl[3];
-static char* rtpc2AnmTbl[3];
-static char* rtpc3AnmTbl[3];
 
 static char* ctwitAnmTbl[3] = {
     "ANM_cwitnut4",

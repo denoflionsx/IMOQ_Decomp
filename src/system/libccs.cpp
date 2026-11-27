@@ -1798,8 +1798,6 @@ ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
     return sceneTscb;
 }
 
-// Unused
-static int xx;
 int drawScene;
 inline void ccStreamDrawLayerList::OffFlip()
 {

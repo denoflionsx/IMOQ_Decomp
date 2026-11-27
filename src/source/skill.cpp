@@ -2706,9 +2706,7 @@ short fsDelay[4] = { 0, 20, 17, 15 };
 
 void ccSkill::FallSystem()
 {
-    int TC1;
-    int LAG;
-    int TC2;
+    constexpr int TC1 = 20;
     sceVu0FVECTOR p;
     int n;
     float f;
@@ -2716,9 +2714,6 @@ void ccSkill::FallSystem()
     float r;
     float zz;
     int i;
-    TC1 = 20; // Unused
-    LAG = 1;
-    TC2 = TC1 + LAG;
     if (count == 0) {
         if (ccCheckTarget(target)) {
             effMagicAttackSign(target, param->type & 0xFC);

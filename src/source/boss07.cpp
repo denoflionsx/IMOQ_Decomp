@@ -119,8 +119,6 @@ ccBoss07* ccBoss07::cmn_thisPtr;
 static char* boss0xAnmTbl[28] = {
     "ANM_ex71nut0", 0, 0, 0, "ANM_ex71atc0", 0, 0, 0, 0, 0, 0, 0, "ANM_ex7xnut0", "ANM_ex7xatc0", "ANM_ex7xdea0", 0, 0, 0, 0, 0, 0, "ANM_ex71in0", 0, 0, 0, 0, 0, 0,
 };
-// Unused
-static char* boss07ShieldClutTbl[3];
 
 static int boss07NormalActTbl[32] = {
     2, 90, 4, 1, 2, 150, 10, -1, 3, 17, 2, 90, 14, 2, 60, 4, 1, 3, 19, 2, 120, 10, -1, 2, 150, 4, 2, 60, 1, 3, 21, -1,
@@ -307,7 +305,7 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
         if (pattern == 9 || pattern == 10) {
             int target = patTbl[index++];
             if (target < 0) {
-                int n = abs(ccRand());
+                ccRand();
                 ccChar* ch;
                 ccChar* chTbl[3];
                 int chNum;
@@ -452,12 +450,10 @@ void ccBoss07::Main()
 void ccBoss07::Affect()
 {
     short p0;
-    short mhp;
     short affectType; // Unused
     ccEffectElement* eff;
     sceVu0FVECTOR v;
     sceVu0FVECTOR o;
-    mhp = GetMaxHP();
     if (lockPlayer) {
         return;
     }
@@ -801,7 +797,6 @@ void ccBoss07::OnThinkWave()
 {
     unsigned int frameNow;
     sceVu0FVECTOR v;
-    int aws;
     switch (actProccess) {
     case 0:
         anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
@@ -836,7 +831,7 @@ void ccBoss07::OnThinkWave()
             if (bossCam) {
                 bossCam->QuakeCam(v);
             }
-            aws = anmw->AnimateForward();
+            anmw->AnimateForward();
             anmw->SetMatrix_PosRotZYX(pos, dirc);
             worldman->SetActiveLayer(3);
             anmw->Draw();

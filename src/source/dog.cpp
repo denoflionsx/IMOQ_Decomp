@@ -422,7 +422,6 @@ static void inuCheckNote(ccAnmNote* note)
 void ccDog::effect()
 {
     int c;
-    ccObj* op;
     sceVu0FVECTOR p;
     sceVu0FVECTOR s;
     sceVu0FMATRIX m;
@@ -439,8 +438,6 @@ void ccDog::effect()
 
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ(m, m, dirc[2]);
-
-    op = (ccObj*)clump->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
 
     sceVu0CopyVector(p, pos);
     p[3] = 1.0f;

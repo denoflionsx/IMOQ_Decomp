@@ -130,10 +130,7 @@ void ccUngzip::SetBuffer(ccRingBufferTh* _rb, ccRingBufferTh* _wb)
 
 unsigned int ccUngzip::Decode(unsigned int)
 {
-    unsigned int orig_crc;
-    unsigned int orig_len;
     int n;
-    unsigned char buf[16];
     int res;
     bytes_out = 0;
     exit_code = 0;
@@ -188,12 +185,10 @@ unsigned int ccUngzip::Decode(unsigned int)
         }
     }
 
+    // Skip the gzip trailer (CRC32 and ISIZE); the decoded size is already known.
     for (n = 0; n < 8; n++) {
-        buf[n] = get_byte();
+        get_byte();
     }
-
-    orig_crc = buf[0] | (buf[1] << 8) | (buf[2] << 16) | (buf[3] << 24);
-    orig_len = buf[4] | (buf[5] << 8) | (buf[6] << 16) | (buf[7] << 24);
 
     updcrc((unsigned char*)-1, 0);
 

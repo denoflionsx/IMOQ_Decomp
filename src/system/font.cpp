@@ -1196,6 +1196,3 @@ int sjis2dec(char* sj)
     num += sj[1] - '0';
     return num;
 }
-
-// Unused
-static char* a2sTbl;

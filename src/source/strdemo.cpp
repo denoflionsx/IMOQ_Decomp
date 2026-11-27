@@ -1438,22 +1438,14 @@ static ccTscb* eventExTscb;
 static ccTscb* eventExTscb2;
 static ccAnmNote eventExNoteTbl[8];
 static unsigned int eventExNoteParamTbl[8];
-// Unused
-static ccCoord* eventExNoteCoordTbl[8];
 static unsigned int eventExNum;
 int eventMsg = -2;
-// Unused
-static char* fogOffTown2[6] = { "" };
-static char* fogOffTown2a[9];
-static char* fogOffTown3[6] = { "OBJ_sr3bac1", "OBJ_sr3bac2", "OBJ_sr3mou1", "OBJ_sr3mou2", "OBJ_sr3wat00", "" };
 static char* fogOffTown3a[9] = {
     "OBJ_sr3bac1", "OBJ_sr3bac2", "OBJ_sr3mou1", "OBJ_sr3mou2", "OBJ_sr3dat1_1", "OBJ_sr3dat1_2", "OBJ_sr3dat1_3", "OBJ_sr3wat00", "",
 };
-static char* fogOffTown4[5];
 static char* fogOffTown4a[8] = {
     "OBJ_sr4bac1", "OBJ_sr4clo1_1", "OBJ_sr4clo1_2", "OBJ_sr4clo2", "OBJ_sr4dat1_1", "OBJ_sr4dat1_2", "OBJ_sr4dat1_3", "",
 };
-static char* fogOffTown5[3];
 static char* fogOffNetSlum[2] = { "OBJ_se1_1bg1", "" };
 
 // Pops the newest queued note
@@ -2152,7 +2144,6 @@ static const sceVu0FVECTOR hitRot0240[7] = {
 static void Func_str0240(ccTscb* tscb)
 {
     ccStream* ccs;
-    ccObj* kite;
     int hitRotCnt;
     ccStrEffectCtrl* ectrl;
     ccScFade_sc* fd;
@@ -2160,7 +2151,6 @@ static void Func_str0240(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
     ccs = (ccStream*)GetParam(tscb, 0);
-    kite = (ccObj*)ccs->GetSubstAdrsF("OBJ_trall", 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
@@ -3213,8 +3203,6 @@ static const sceVu0FVECTOR hitRot0120a[3] = {
     { 0.0f, 30.0f, 0.0f, 0.0f },
     { 0.0f, 30.0f, 180.0f, 0.0f },
 };
-// Unused
-static sceVu0FVECTOR hitRot0120b[5];
 static void Func_str0120(ccTscb* tscb)
 {
     ccStream* ccs;

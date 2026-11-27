@@ -191,7 +191,7 @@ inline void DriftPos(float* cp, float* tpos, float d)
 // The velocity is actPos and the spin a backward pitch in radians; rnd went unused.
 inline void LaunchEye(ccBoss08KillerEye* s, float* r, float v)
 {
-    int rnd = rand() >> 3;
+    rand();
     sceVu0FVECTOR d;
     sceVu0FMATRIX m;
 
@@ -2666,17 +2666,13 @@ void ccBoss08KillerEye::OnThinkBodyPress()
         sceVu0FMATRIX mat;
         sceVu0FVECTOR tposP;
         sceVu0FVECTOR v;
-        float rx;
-        float rz;
 
         targetChar->EntryAffect(this, 5, 0, 0, 0);
         if (count < 16) {
-            // Backs away from the target, slowing down; rx and rz go unused
+            // Backs away from the target, slowing down
             ccTransPosW2P(tposP, targetPos);
             ZERO_VECTOR(v);
             v[0] = m_pressSpd;
-            rx = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
-            rz = ccGetDirc(posP, tposP);
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixY(mat, mat, atan2f(tposP[2] - posP[2], ccGetDist(tposP, posP)));
             sceVu0RotMatrixZ(mat, mat, ccGetDirc(tposP, posP));

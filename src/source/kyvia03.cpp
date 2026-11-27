@@ -1107,14 +1107,13 @@ int ccBossKyvia03::CheckDmgSmokeEff()
 
 int ccBossKyvia03::KyviaMagicDamage(float* pos)
 {
-    int flg;
     ccChar* ch;
     int i;
     for (i = 0; i < 3; i++) {
         ch = ccPartyManager.GetMemberChar(i);
         if (ccCheckTarget(ch)) {
             if (ch->HP > 0) {
-                flg = ccBossSkillDamage(CORE_THIS, ch, 0x26);
+                ccBossSkillDamage(CORE_THIS, ch, 0x26);
             }
         }
     }

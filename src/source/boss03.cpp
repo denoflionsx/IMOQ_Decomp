@@ -679,7 +679,7 @@ void ccBoss03::CalcCamera()
                 m_laserFlash = scFadeDef->EntryFlash3(80, 80, 20, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
             }
 
-            int r = ccRand();
+            ccRand();
             if (anm->frameNow >= 150) {
                 float dr;
                 sceVu0FVECTOR vt;
@@ -1550,7 +1550,7 @@ void ccBoss03::OnThinkNeutral()
 
 void ccBoss03::OnThinkEpitaph()
 {
-    int count = actCount++;
+    actCount++;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);

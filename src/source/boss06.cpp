@@ -347,7 +347,7 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
         if (pattern == 9 || pattern == 10) {
             int target = patTbl[index++];
             if (target < 0) {
-                int n = abs(ccRand());
+                ccRand();
                 ccChar* ch;
                 ccChar* chTbl[3];
                 int chNum;
@@ -1522,7 +1522,7 @@ void ccBoss06::OnThinkDrain()
 
 void ccBoss06::OnThinkEpitaph()
 {
-    int count = actCount++;
+    actCount++;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
