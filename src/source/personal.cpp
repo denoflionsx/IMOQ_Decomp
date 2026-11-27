@@ -6982,25 +6982,24 @@ ccAISystem::ccAISystem()
         msgHistory[i].name = -1;
     }
 
-    for (i = 0; i < std::ssize(entry); i++) {
-        entry[i] = 0;
-    }
+    entry.clear();
+    entryAI.clear();
 }
 
-// Returns the ID, or -1 when full
+// Returns the new entry ID
 int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
 {
     int i;
     int j;
 
-    if (entryNum >= 5) {
-        return -1;
-    }
-
     for (i = 0; i < std::ssize(entry); i++) {
         if (!entry[i]) {
             break;
         }
+    }
+    if (i == std::ssize(entry)) {
+        entry.push_back(0);
+        entryAI.push_back(0);
     }
 
 retry:

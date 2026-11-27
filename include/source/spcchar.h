@@ -2,6 +2,7 @@
 #define SPCCHAR_H
 
 #include "source/constants.h"
+#include "imoq/pool.h"
 #include "libvu0.h"
 #include "source/common.h"
 #include "source/lattice.h"
@@ -124,13 +125,12 @@ static_assert(sizeof(ccSPCRegistry) == 0x2c);
 
 class ccSPC {
 public:
-    ccSPCRegistry registry[imoq::kSpcRegistryMax];
+    // Loaded characters; slots never move and new blocks are added when all are taken
+    imoq::BlockPool<ccSPCRegistry> registry{ imoq::kSpcRegistryMax };
     /* 0xDC */ int registryNum;
 
-    ccSPC()
-    {
-        Initialise();
-    }
+    // Initialise runs at game start, after the heap is up
+    ccSPC() = default;
 
     ~ccSPC();
     void Initialise();
