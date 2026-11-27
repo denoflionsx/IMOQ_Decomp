@@ -143,7 +143,7 @@ public:
     /* 0x48 */ int stillOpenDoor;
     /* 0x4C */ int roomEnterFlag;
     /* 0x50 */ unsigned int fog;
-    /* 0x54 */ SNOW* fire[60];
+    imoq::Vector<SNOW*> fire; // one per OBJ_o_magma marker in the current room model
     /* 0x144 */ float* fogParam;
     /* 0x148 */ int fogIndex;
     /* 0x14C */ ccClutChunk* clut0[64];
@@ -153,7 +153,7 @@ public:
     /* 0x364 */ ccAnm* water[3];
     /* 0x370 */ ccDirectLight* directLight;
     imoq::Vector<ROOMLIGHT*> roomlight;
-    /* 0x3F4 */ ccAnm* door[4];
+    imoq::Vector<ccAnm*> door; // one per door marker in the current room model
     /* 0x404 */ ccClutRoll* clutAnm;
     /* 0x408 */ ccTexChunk* texChunk;
     /* 0x40C */ ccTexChunkDesc desc;
