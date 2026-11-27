@@ -25,6 +25,7 @@ inline constexpr int kSaveRequiredKb = 0x2AB; // 683 KB
 inline constexpr int kTotalCharacterCount = 21; // Kite (0) + 20 party members (1..20)
 inline constexpr int kPartyMemberCount = 20;    // SPC IDs 1..20
 inline constexpr int kActivePartyMax = 3;
+inline constexpr int kMaxLevel = 99;
 inline constexpr int kPlayerInventoryMax = 99;
 inline constexpr int kSpcInventoryMax = 40;
 inline constexpr int kSpcSkillMax = 20;
