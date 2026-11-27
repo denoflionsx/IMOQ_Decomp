@@ -40,7 +40,8 @@ BOOT_LOAD_SLOT = 2
 CMD_SAVE_EXT_CHECK = 3
 CMD_WARP = 4
 CMD_ENTER_WORLD = 5
-SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'new game', 6: 'field'}
+CMD_ENTER_DUNGEON = 6
+SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'log in', 6: 'The World'}
 SAVE_EXT_ERRORS = {
     -1: 'no save directory on the memory card',
     -2: 'slot write failed',
@@ -224,7 +225,7 @@ def pine_main(args):
             print(f'  save extension check failed: {SAVE_EXT_ERRORS.get(result, result)}')
             return 1
         print('  save extension check passed')
-    elif args.test == 'field':
+    elif args.test in ('field', 'dungeon'):
         if not in_world:
             seq = hook['seq']
             hook['command'] = CMD_ENTER_WORLD
@@ -244,13 +245,21 @@ def pine_main(args):
         frames = hook['frames']
         if not wait('field running 20s', lambda: hook['frames'] > frames + 1200, 60, hook):
             return 1
+        if args.test == 'dungeon':
+            seq = hook['seq']
+            hook['command'] = CMD_ENTER_DUNGEON
+            if not wait('enter dungeon', lambda: hook['seq'] != seq, 30, hook):
+                return 1
+            frames = hook['frames']
+            if not wait('dungeon running 20s', lambda: hook['frames'] > frames + 1200, 90, hook):
+                return 1
     return 0
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pcsx2')
-    ap.add_argument('--test', choices=('desktop', 'saveext', 'field'), default='desktop')
+    ap.add_argument('--test', choices=('desktop', 'saveext', 'field', 'dungeon'), default='desktop')
     ap.add_argument('--timeout', type=int, default=180)
     ap.add_argument('--load', metavar='VOL:SLOT', help='boot from a save instead of a new game; VOL 1-3 retail directories, 4 IMOQ; SLOT 1-12')
     ap.add_argument('--words', default='0,13,26', help='Chaos Gate word IDs for --test field')
