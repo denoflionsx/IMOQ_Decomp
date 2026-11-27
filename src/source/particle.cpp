@@ -24,6 +24,7 @@
 #include "stdlib.h"
 
 #include <iterator>
+#include "imoq/pool.h"
 
 namespace {
 
@@ -44,14 +45,13 @@ public:
 
 class ccParticleCtrl {
 public:
-    /* 0x00 */ ccParticleGenerator* gTop;
-    /* 0x04 */ ccParticleGenerator* gTail;
-    /* 0x08 */ ccParticle* pWork;
-    /* 0x0C */ signed short gNum;
-    /* 0x0E */ signed short pNum;
-    /* 0x10 */ signed short pMax;
-    /* 0x12 */ signed short strFlag;
-    /* 0x14 */ signed int particleSearch;
+    ccParticleGenerator* gTop;
+    ccParticleGenerator* gTail;
+    imoq::PoolView<ccParticle> pWork; // free particles have texID -1
+    signed short gNum;
+    signed short pNum;
+    signed short strFlag;
+    signed int particleSearch;
 
     ccParticleCtrl(int strFlag);
     ~ccParticleCtrl();
@@ -93,9 +93,9 @@ public:
     }
 }; /* size 0x18 */
 
-// Particle pools for gameplay and streamed cutscenes; a full pool drops new particles.
-ccParticle particles[2000];
-ccParticle particlesStr[150];
+// Particle pools for gameplay and streamed cutscenes; they grow in blocks of this many.
+static imoq::BlockPool<ccParticle> particles(2000);
+static imoq::BlockPool<ccParticle> particlesStr(150);
 
 // Sync 2: head height; 3: half height
 
@@ -2182,19 +2182,17 @@ void ccParticleCtrl::InitParticleCtrl(int sw)
 
     if (sw) {
         pWork = particlesStr;
-        pMax = std::ssize(particlesStr);
     }
     else {
         pWork = particles;
-        pMax = std::ssize(particles);
     }
 
     gNum = 0;
     pNum = 0;
     particleSearch = 0;
 
-    for (i = 0, p2 = pWork; i < pMax; i++, p2++) {
-        p2->texID = -1;
+    for (i = 0; i < std::ssize(pWork); i++) {
+        pWork[i].texID = -1;
     }
 }
 
@@ -2214,9 +2212,9 @@ void ccParticleCtrl::FreeParticleCtrl()
         gp = gpNext;
     }
 
-    p2 = pWork;
-    for (i = 0; i < pMax; i++, p2++) {
-        if (pWork[i].texID != -1) {
+    for (i = 0; i < std::ssize(pWork); i++) {
+        p2 = &pWork[i];
+        if (p2->texID != -1) {
             if (p2->pChar) {
                 switch (p2->style) {
                 case 0:
@@ -2242,28 +2240,23 @@ void ccParticleCtrl::FreeParticleCtrl()
 ccParticle* ccParticleCtrl::GenerateParticle()
 {
     int i;
-    ccParticle* p2;
+    const int count = std::ssize(pWork);
 
     particleSearch = (unsigned short)(particleSearch ? 0 : 1);
 
-    if (particleSearch) {
-        p2 = pWork;
-        for (i = 0; i < pMax; i++, p2++) {
-            if (p2->texID == -1) {
-                return p2;
-            }
-        }
-    }
-    else {
-        p2 = &pWork[pMax - 1];
-        for (i = pMax - 1; i > -1; i--, p2--) {
-            if (p2->texID == -1) {
-                return p2;
-            }
+    for (i = 0; i < count; i++) {
+        ccParticle* p2 = &pWork[particleSearch ? i : count - 1 - i];
+        if (p2->texID == -1) {
+            return p2;
         }
     }
 
-    return 0;
+    // Every particle is busy: add a block of free ones
+    ccParticle* first = pWork.Grow();
+    for (i = count; i < std::ssize(pWork); i++) {
+        pWork[i].texID = -1;
+    }
+    return first;
 }
 
 void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
@@ -2319,8 +2312,8 @@ void ccParticleCtrl::Main()
 
     alp = ccLayer::GetActive();
 
-    p2 = pWork;
-    for (i = 0; i < pMax; i++, p2++) {
+    for (i = 0; i < std::ssize(pWork); i++) {
+        p2 = &pWork[i];
         if (p2->texID != -1) {
             if (p2->layer) {
                 ccLayer::active = p2->layer;
