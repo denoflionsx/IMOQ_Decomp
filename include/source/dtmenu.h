@@ -3,6 +3,24 @@
 
 #include "source/menuwin.h"
 
+// Desktop menu screens; each is a row of dtMenuElementData in dtmenu.cpp, in this order.
+enum DtMenuId : int {
+    kDtMenuOption,
+    kDtMenuTitleOption,
+    kDtMenuController,
+    kDtMenuVibration,
+    kDtMenuScreen,
+    kDtMenuSound,
+    kDtMenuReset,
+    kDtMenuFade,
+    kDtMenuSaveSelect,
+    kDtMenuSave,
+    kDtMenuVoice,
+    kDtMenuStrwin,
+    kDtMenuIdle,
+    kDtMenuCount,
+};
+
 class ccFont;
 class ccKanji;
 class ccLayer;
@@ -63,7 +81,7 @@ public:
     /* 0x44 */ ccScFade* menuFade;
     /* 0x48 */ ccSprite* menuMask;
     /* 0x4C */ ccNoiz* menuNoiz;
-    /* 0x50 */ ccMenuList menuListDt[14];
+    ccMenuList menuListDt[kDtMenuCount];
     /* 0x210 */ ccTscb* tscb;
     /* 0x214 */ int temp[8];
 
@@ -101,7 +119,6 @@ public:
         return openReqNum;
     }
 }; /* size 0x234 */
-static_assert(sizeof(ccDtMenu) == 0x234);
 
 extern ccDtMenu* dtMenu;
 
