@@ -145,7 +145,7 @@ void ccSyncVolumeFromSave();
 void ccResetPlayTime();
 void ccAddPlayTime();
 void ccThMother(void* data);
-int ccLoadOverlay(int num, char* fn);
+int ccLoadOverlay(int num, const char* fn);
 void ccSetFileListTown();
 void ccSetFileListTownDel();
 void ccSetFileListField();

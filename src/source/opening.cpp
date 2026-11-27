@@ -52,7 +52,7 @@ static inline unsigned char CurRepeat(ccOpening_Control* p, unsigned int key)
     return 0;
 }
 
-inline ccCoord* GetObjCoord(ccAnm* a, char* name)
+inline ccCoord* GetObjCoord(ccAnm* a, const char* name)
 {
     return (ccCoord*)a->GetSubstAdrsF(name, 0);
 }
@@ -1411,7 +1411,7 @@ void ccOpening_Control::SetBootMemCard()
 
 void ccOpening_Control::SetNeutral()
 {
-    char* TestChar[5];
+    const char* TestChar[5];
     int n;
     int MaxNum;
     sceVu0FVECTOR Dummy;
@@ -1635,8 +1635,8 @@ void ccOpening_Control::SetNewGame()
 
 void ccOpening_Control::SetDataLoad()
 {
-    char* TestChar[5];
-    char* TestChar2[5];
+    const char* TestChar[5];
+    const char* TestChar2[5];
     int MaxNum;
     int n;
     MaxNum = 4;
@@ -1872,8 +1872,8 @@ void ccOpening_Control::SetDataLoad()
 
 void ccOpening_Control::SetOption(int mode)
 {
-    char* TestChar[5];
-    char* TestChar2[5];
+    const char* TestChar[5];
+    const char* TestChar2[5];
     int MaxNum;
     int n;
     MaxNum = 4;
@@ -2110,8 +2110,8 @@ void ccOpening_Control::SetOption(int mode)
 
 void ccOpening_Control::SetNextData(int mode)
 {
-    char* TestChar[5];
-    char* TestChar2[5];
+    const char* TestChar[5];
+    const char* TestChar2[5];
     int MaxNum;
     int n;
     MaxNum = 4;

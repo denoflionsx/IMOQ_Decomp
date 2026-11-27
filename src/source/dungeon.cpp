@@ -134,7 +134,7 @@ static inline void OffPrim(ccEff* e, ulong f)
     e->prim = e->GetPrim() & ~f;
 }
 
-static inline void SetupRoomLightSecondary(ROOMLIGHT* roomlight, ccStream* stream, ccCoord* coord, char* name, float x, float y, float z)
+static inline void SetupRoomLightSecondary(ROOMLIGHT* roomlight, ccStream* stream, ccCoord* coord, const char* name, float x, float y, float z)
 {
     sceVu0FVECTOR ofs;
     sceVu0FVECTOR p;
@@ -5367,7 +5367,7 @@ void DUNGEON::SetMagicCircle()
     }
 }
 
-void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
+void DUNGEON::EntryBreakObjectMain(const char* name, int gimID)
 {
     int i;
     ccCoord* coord;
@@ -5879,13 +5879,13 @@ void DUNGEON::Generate()
     }
 }
 
-void DUNGEON::SetClutList(char* add)
+void DUNGEON::SetClutList(const char* add)
 {
     int i;
     int num;
     const char* clutlist;
 
-    char* clutlist0[52] = {
+    const char* clutlist0[52] = {
         "CLT_sd100c00", "CLT_sd100c01", "CLT_sd100c02", "CLT_sd100c03", "CLT_sd100f00", "CLT_sd100f01", "CLT_sd100f02", "CLT_sd100f03", "CLT_sd100f04",
         "CLT_sd100f05", "CLT_sd100f06", "CLT_sd100f07", "CLT_sd100f08", "CLT_sd100g00", "CLT_sd100g01", "CLT_sd100g02", "CLT_sd100g03", "CLT_sd100g04",
         "CLT_sd100g05", "CLT_sd100g06", "CLT_sd100g07", "CLT_sd100g08", "CLT_sd100o00", "CLT_sd100o01", "CLT_sd100o02", "CLT_sd100o03", "CLT_sd100o04",
@@ -5894,7 +5894,7 @@ void DUNGEON::SetClutList(char* add)
         "CLT_sd100w06", "CLT_sd100w07", "CLT_sd100w08", "CLT_sd100w09", "CLT_sd100w10", "CLT_sd100w11", "CLT_sd100w14",
     };
 
-    char* clutlist1[62] = {
+    const char* clutlist1[62] = {
         "CLT_sd200c00", "CLT_sd200c01", "CLT_sd200c02", "CLT_sd200c03", "CLT_sd200f00", "CLT_sd200f01", "CLT_sd200f02", "CLT_sd200f03", "CLT_sd200f04",
         "CLT_sd200f05", "CLT_sd200f06", "CLT_sd200f07", "CLT_sd200f08", "CLT_sd200g00", "CLT_sd200g01", "CLT_sd200g02", "CLT_sd200g03", "CLT_sd200g04",
         "CLT_sd200g05", "CLT_sd200g06", "CLT_sd200g07", "CLT_sd200g08", "CLT_sd200o00", "CLT_sd200o01", "CLT_sd200o02", "CLT_sd200o03", "CLT_sd200o04",
@@ -5904,14 +5904,14 @@ void DUNGEON::SetClutList(char* add)
         "CLT_sd200w10", "CLT_sd200w11", "CLT_sd200w12", "CLT_sd200w13", "CLT_sd200o15", "CLT_sd200o16", "CLT_sd200o17", "CLT_sd200o18",
     };
 
-    char* clutlist2[37] = {
+    const char* clutlist2[37] = {
         "CLT_sd300f00", "CLT_sd300f01", "CLT_sd300f02", "CLT_sd300f03", "CLT_sd300f04", "CLT_sd300f05", "CLT_sd300f06", "CLT_sd300f07", "CLT_sd300g00", "CLT_sd300g01",
         "CLT_sd300g02", "CLT_sd300g03", "CLT_sd300g04", "CLT_sd300g05", "CLT_sd300g06", "CLT_sd300g07", "CLT_sd300g08", "CLT_sd300o00", "CLT_sd300o01", "CLT_sd300o02",
         "CLT_sd300o03", "CLT_sd300o04", "CLT_sd300o05", "CLT_sd300o06", "CLT_sd300o07", "CLT_sd300o08", "CLT_sd300o09", "CLT_sd300o10", "CLT_sd300o11", "CLT_sd300w00",
         "CLT_sd300w01", "CLT_sd300w02", "CLT_sd300w03", "CLT_sd300w04", "CLT_sd300w05", "CLT_sd300w06", "CLT_sd300w07",
     };
 
-    char* clutlist3[42] = {
+    const char* clutlist3[42] = {
         "CLT_sd500c00", "CLT_sd500c01", "CLT_sd500c02", "CLT_sd500c03", "CLT_sd500f00", "CLT_sd500f01", "CLT_sd500f02", "CLT_sd500f03", "CLT_sd500f04",
         "CLT_sd500g00", "CLT_sd500g01", "CLT_sd500g02", "CLT_sd500g03", "CLT_sd500g04", "CLT_sd500g05", "CLT_sd500g06", "CLT_sd500g07", "CLT_sd500g08",
         "CLT_sd500o00", "CLT_sd500o01", "CLT_sd500o02", "CLT_sd500o03", "CLT_sd500o04", "CLT_sd500o05", "CLT_sd500o06", "CLT_sd500o07", "CLT_sd500o08",
@@ -5919,7 +5919,7 @@ void DUNGEON::SetClutList(char* add)
         "CLT_sd500w01", "CLT_sd500w02", "CLT_sd500w03", "CLT_sd500w04", "CLT_sd500w05", "CLT_sd500w06",
     };
 
-    char* clutlist4[40] = {
+    const char* clutlist4[40] = {
         "CLT_sd400f00", "CLT_sd400f01", "CLT_sd400f02", "CLT_sd400f03", "CLT_sd400f04", "CLT_sd400f05", "CLT_sd400f06", "CLT_sd400o00", "CLT_sd400o01", "CLT_sd400o02",
         "CLT_sd400o03", "CLT_sd400o04", "CLT_sd400o05", "CLT_sd400o06", "CLT_sd400o07", "CLT_sd400o08", "CLT_sd400o09", "CLT_sd400o10", "CLT_sd400o11", "CLT_sd400o12",
         "CLT_sd400o13", "CLT_sd400o14", "CLT_sd400o15", "CLT_sd400o16", "CLT_sd400o17", "CLT_sd400o18", "CLT_sd400o19", "CLT_sd400o20", "CLT_sd400o21", "CLT_sd400o22",
@@ -5990,7 +5990,7 @@ static inline ccClutChunk* ClutChunkOf(ccStream* s, const char* name)
     return (ccClutChunk*)s->GetChunkAdrsF(name, 0);
 }
 
-void DUNGEON::ChangeClut(ccEff* eff, char* add)
+void DUNGEON::ChangeClut(ccEff* eff, const char* add)
 {
     if (type == 8 || type == 9) {
         return;
@@ -6620,7 +6620,7 @@ ROOMLIGHT::~ROOMLIGHT()
 
 // Retail: j and coord are set but never read
 
-static void SetupRoomLight(ROOMLIGHT* roomlight, ccStream* stream, unsigned int color, ccCoord* coord, char* name, float x, float y, float z)
+static void SetupRoomLight(ROOMLIGHT* roomlight, ccStream* stream, unsigned int color, ccCoord* coord, const char* name, float x, float y, float z)
 {
     sceVu0FVECTOR ofs;
     sceVu0FVECTOR p;
@@ -6791,7 +6791,7 @@ void DUNGEON::SetLight(int lvl, int idx)
     }
 }
 
-void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num)
+void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, const char* name, int num)
 {
     sceVu0FVECTOR p;
     sceVu0FVECTOR rot;

@@ -123,7 +123,7 @@ public:
     FIREFLY();
     ~FIREFLY();
     void SetBasePosition(float* p);
-    void Init(ccStream* c, char* name, char* name2, int l);
+    void Init(ccStream* c, const char* name, const char* name2, int l);
     void Init(ccStream* c, int l);
     void Move();
     void Draw();
@@ -177,8 +177,8 @@ public:
     void SetBasePosition(float* b);
     void SetBasePosition2(float* b);
     void Init(ccStream* c, const char* name);
-    void Init(ccStream* c, char* name, float* p, float* d);
-    void Init(ccStream* c, char* name, float* p, float* d, int l);
+    void Init(ccStream* c, const char* name, float* p, float* d);
+    void Init(ccStream* c, const char* name, float* p, float* d, int l);
     void SetDirc(float* v);
     void Move();
     void Draw();

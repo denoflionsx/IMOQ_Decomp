@@ -86,7 +86,7 @@ void ccWakeThread(ccTscb* tscb);
 void ccWakeAllThread();
 void ccBreathThread(int cnt);
 ccTscb* ccCheckThreadMoving(int tid);
-ccTscb* ccCheckThreadMovingName(char* n);
+ccTscb* ccCheckThreadMovingName(const char* n);
 void ccInitThread();
 
 void ccThControl(void*);

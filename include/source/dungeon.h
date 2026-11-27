@@ -223,13 +223,13 @@ public:
     void SetAllGim(int idx);
     int CheckEntryCircle(int lvl, int idx);
     void DrawWater();
-    void ChangeClut(ccEff* eff, char* add);
-    void EntryBreakObjectMain(char* name, int gimID);
+    void ChangeClut(ccEff* eff, const char* add);
+    void EntryBreakObjectMain(const char* name, int gimID);
     int CheckEntryItemBox(int lvl, int idx);
-    void EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num);
+    void EntryObject(ccCoord* coord, int lvl, int idx, const char* name, int num);
     int GetNearDoorPosition(float* nxt, float* now, int floor, int block);
     void DrawEff();
-    void SetClutList(char* add);
+    void SetClutList(const char* add);
     int MakeMiniMap(int idx);
     void SetAnmObject(int lvl, int idx);
     void MoveDoor(int here);

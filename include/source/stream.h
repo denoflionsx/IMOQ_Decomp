@@ -113,7 +113,7 @@ public:
     void OpenBuffers();
     void FinishPlayback(ccLayer* layer, ccDrawEnv* drawEnv);
 
-    static void SetName(ccTscb* t, char* n)
+    static void SetName(ccTscb* t, const char* n)
     {
         t->name = n;
     }

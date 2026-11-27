@@ -250,7 +250,7 @@ ccTscb* ccCheckThreadMoving(int tid)
     return ret;
 }
 
-ccTscb* ccCheckThreadMovingName(char* n)
+ccTscb* ccCheckThreadMovingName(const char* n)
 {
     ccTscb* ret;
     ccTscb* tscb;

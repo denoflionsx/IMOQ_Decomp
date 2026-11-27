@@ -4083,7 +4083,7 @@ void ccThBook(void* data)
 
     if (tsm->param[0] > 0) {
         // Later books recolour the shared cover texture
-        char* clutname[8] = {
+        const char* clutname[8] = {
             "CLT_x800bac1", "CLT_x800bac1c1", "CLT_x800bac1c2", "CLT_x800bac1c3", "CLT_x800bac1c4", "CLT_x800bac1c8", "CLT_x800bac1c6", "CLT_x800bac1c7",
         };
         ccClutChunk* clut;
