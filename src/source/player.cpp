@@ -1692,12 +1692,12 @@ void ccPlayer::GateHackingOut()
         ghoCam = new ccAnm;
 
         imoq::CopyText(tempName, "x");
-        strcat(tempName, ccGateHackOutCcsName());
+        imoq::AppendText(tempName, ccGateHackOutCcsName());
         ccsp = ccStream::GetCCSAdrs(tempName);
 
         imoq::CopyText(tempName, "ANM_str");
-        strcat(tempName, ccGateHackOutCcsName());
-        strcat(tempName, "0");
+        imoq::AppendText(tempName, ccGateHackOutCcsName());
+        imoq::AppendText(tempName, "0");
         ghoCam->SetAnm((ccAnmChunk*)ccsp->GetChunkAdrsF(tempName, 0), 0);
 
         ghoCamPosC = (ccObj*)ghoCam->GetSubstAdrsF("OBJ_marker_cam1", false);

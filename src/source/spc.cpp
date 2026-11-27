@@ -1927,8 +1927,8 @@ void ccAddRequestFileListSpc()
 
             if (gateHackingOutID != -1) {
                 imoq::CopyText(tempName, "x");
-                strcat(tempName, GateHackOutCcsName[gateHackingOutID]);
-                strcat(tempName, ".ccs");
+                imoq::AppendText(tempName, GateHackOutCcsName[gateHackingOutID]);
+                imoq::AppendText(tempName, ".ccs");
                 GateHackOutFileList.name = tempName;
                 ccAddFileListOne(&GateHackOutFileList);
             }
@@ -2033,8 +2033,8 @@ void ccSpcShoutOperationName()
             if (!eventMng->puppetShow) {
                 if (spcOpnCnt == 20) {
                     imoq::CopyText(chatText, ccKanjiStrSeparate(chatActionStr, 5));
-                    strcat(chatText, ccKanjiStrSeparate(chatMenuStr, saveData->GetTactics() + 1));
-                    strcat(chatText, ccKanjiStrSeparate(chatActionStr, 6));
+                    imoq::AppendText(chatText, ccKanjiStrSeparate(chatMenuStr, saveData->GetTactics() + 1));
+                    imoq::AppendText(chatText, ccKanjiStrSeparate(chatActionStr, 6));
 
                     ccChat->OpenChat(getPartyMenberChar(0), chatText);
                 }

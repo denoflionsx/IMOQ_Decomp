@@ -14,6 +14,17 @@ inline void CopyText(char (&dst)[N], const char* src)
     dst[N - 1] = '\0';
 }
 
+// Appends to a NUL-terminated string in a fixed buffer, truncating text that does not fit.
+template <unsigned int N>
+inline void AppendText(char (&dst)[N], const char* src)
+{
+    const unsigned int len = strlen(dst);
+    if (len < N - 1) {
+        strncpy(dst + len, src, N - 1 - len);
+        dst[N - 1] = '\0';
+    }
+}
+
 // sprintf into a fixed buffer, truncating output that does not fit.
 template <unsigned int N, class... Args>
 inline int FormatText(char (&dst)[N], const char* fmt, Args... args)

@@ -5979,7 +5979,7 @@ void DUNGEON::SetClutList(char* add)
         }
 
         imoq::CopyText(clutname, clutlist);
-        strcat(clutname, add);
+        imoq::AppendText(clutname, add);
         if (num < 64) {
             ccClutChunk* c0 = (ccClutChunk*)ccs->GetChunkAdrsF(clutlist, 0);
             clut0[i] = c0;
@@ -6038,7 +6038,7 @@ void DUNGEON::ChangeClut(ccEff* eff, char* add)
         }
 
         imoq::CopyText(clutname, clutlist);
-        strcat(clutname, add);
+        imoq::AppendText(clutname, add);
         clutA = ClutChunkOf(ccs, clutlist);
         clutB = ClutChunkOf(ccs, clutname);
         eff->ChangeClut(clutB, clutA);

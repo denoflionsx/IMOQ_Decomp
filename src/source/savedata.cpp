@@ -360,7 +360,7 @@ void SaveData_control::DiaWindow()
     }
 
     if (!dialog) {
-        strcat(ColStr, STR_NO);
+        imoq::AppendText(ColStr, STR_NO);
 
         diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
         diakanji[1].Disp(STR_YES, -1, 1.0f, 1.0f);
@@ -370,7 +370,7 @@ void SaveData_control::DiaWindow()
         TimeAlphaCurDraw(YNpos.x + 35.0f, YNpos.y + 32.0f + 2.0f, 1);
     }
     else {
-        strcat(ColStr, STR_YES);
+        imoq::AppendText(ColStr, STR_YES);
 
         diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
         diakanji[1].Disp(ColStr, -1, 1.0f, 1.0f);
@@ -767,7 +767,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         dec2sjis(second, S, 2, 2);
 
         imoq::CopyText(Str_LV, STR_LV);
-        strcat(Str_LV, LV);
+        imoq::AppendText(Str_LV, LV);
 
         imoq::FormatText(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
 

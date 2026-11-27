@@ -250,10 +250,10 @@ void ccLoadDisp::fieldSetup()
     strC = paramC->word;
 
     imoq::CopyText(dest1, strA);
-    strcat(dest1, " ");
-    strcat(dest1, strB);
-    strcat(dest1, " ");
-    strcat(dest1, strC);
+    imoq::AppendText(dest1, " ");
+    imoq::AppendText(dest1, strB);
+    imoq::AppendText(dest1, " ");
+    imoq::AppendText(dest1, strC);
     x1 = SCREEN_W / 2.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
 
     y1 = SCREEN_H / 2.0f - 10.0f;

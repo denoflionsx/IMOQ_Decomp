@@ -748,15 +748,15 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (un < 0) {
                     un = -un;
                     dec2sjis(un, strNum, 16, 0);
-                    strcat(str, ccKanjiStrSeparate(statusUpStr, 1));
-                    strcat(str, strNum);
-                    strcat(str, ".");
+                    imoq::AppendText(str, ccKanjiStrSeparate(statusUpStr, 1));
+                    imoq::AppendText(str, strNum);
+                    imoq::AppendText(str, ".");
                 }
                 else {
                     dec2sjis(un, strNum, 16, 0);
-                    strcat(str, ccKanjiStrSeparate(statusUpStr, 0));
-                    strcat(str, strNum);
-                    strcat(str, ".");
+                    imoq::AppendText(str, ccKanjiStrSeparate(statusUpStr, 0));
+                    imoq::AppendText(str, strNum);
+                    imoq::AppendText(str, ".");
                 }
 
                 ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
