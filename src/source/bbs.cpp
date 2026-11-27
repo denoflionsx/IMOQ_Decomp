@@ -25,18 +25,19 @@ static inline void SetPosFI(ccSprite* s, float x, int y)
     s->dy = y;
 }
 
-static inline int BbsFlagLocal(int th, int msg)
-{
-    return saveData->bbsList[th][msg];
-}
 static inline int BbsFlagSD(ccSaveData* sd, int th, int msg)
 {
-    return sd->bbsList[th][msg];
+    return ccBbsState(sd, th, msg);
+}
+
+static inline int BbsFlagLocal(int th, int msg)
+{
+    return ccBbsState(saveData, th, msg);
 }
 
 static inline void SetBbsFlag(int th, int msg, int v)
 {
-    saveData->bbsList[th][msg] = v;
+    ccSetBbsState(saveData, th, msg, v);
 }
 
 static inline void BlinkMark(ccScrollMark* m, float y)
@@ -252,7 +253,7 @@ int ccThBBSCtrl::CheckNewMessage()
 
     for (int i = 0; i < maxThreads; ++i) {
         for (int k = 0; k < thList[i].msgNum; ++k) {
-            if (saveData->bbsList[i][k] == 1) {
+            if (BbsFlagLocal(i, k) == 1) {
                 return 1;
             }
         }

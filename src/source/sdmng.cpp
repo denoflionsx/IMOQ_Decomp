@@ -2555,6 +2555,15 @@ void ccSaveData::CheckWriteBbs(int& t, int& m)
             }
         }
     }
+    if (this == saveData) {
+        for (const ccSaveExtension::TableValue& v : saveExt.tableValues) {
+            if (v.table == static_cast<int>(SaveTable::Bbs) && v.value == 7) {
+                t = v.id >> 12;
+                m = v.id & 0xFFF;
+                return;
+            }
+        }
+    }
 }
 
 int ccSaveData::CheckEventEntry(int num)
