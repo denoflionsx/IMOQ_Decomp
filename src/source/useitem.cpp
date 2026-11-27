@@ -824,7 +824,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 }
 
                 worldman->warpFlag = 0;
-                ccMenu->ChangeMenu(0x56);
+                ccMenu->ChangeMenu(kMenuTransField);
                 break;
             }
             case 2: {

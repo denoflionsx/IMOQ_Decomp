@@ -287,7 +287,7 @@ inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 42;
     m->streamFlag = 1 << n;
-    m->openReqNum = 0x104A;
+    m->openReqNum = kMenuOpenNoWindow | kMenuStream;
     m->mode = 0;
     m->firstTime = 1;
 }
@@ -2815,7 +2815,7 @@ inline void OpenBossMenuStream(ccMenuCtrl* menu, int stream)
 {
     menu->streamNum = stream;
     menu->streamFlag = 0;
-    menu->openReqNum = 0x104A;
+    menu->openReqNum = kMenuOpenNoWindow | kMenuStream;
     menu->mode = 0;
     menu->firstTime = 1;
 }
