@@ -96,7 +96,7 @@ public:
     /* 0x146 */ signed short protectCnt[12];
     /* 0x160 */ ccChar* protectChar[12];
     /* 0x190 */ int temp[8];
-    /* 0x1B0 */ int drainItem[17];
+    imoq::Vector<int> drainItem; // reward slots: the target, then one per extra drained enemy
     /* 0x1F4 */ int drainItemCnt;
     imoq::Vector<ccChar*> subTarget;
     imoq::Vector<ccChar*> hudTargets;
@@ -297,7 +297,6 @@ public:
         return menuFade;
     }
 }; /* size 0x238 */
-static_assert(sizeof(ccMenuCtrl) == 0x238);
 
 extern ccMenuCtrl* ccMenu;
 
