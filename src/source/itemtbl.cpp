@@ -4,27 +4,40 @@
 
 #include "source/itemtbl_text.inc"
 
-imoq::Span<ccItemParam> ccGetItemTable(int category)
+std::span<ccItemParam> ccGetItemTable(int category)
 {
-    switch (category) {
-    case 10:
-        return { itemTblR, std::size(itemTblR) };
-    case 11:
-        return { itemTblD, std::size(itemTblD) };
-    case 12:
-        return { itemTblU, std::size(itemTblU) };
-    case 13:
-        return { itemTblX, std::size(itemTblX) };
-    case 14:
-        return { itemTblT, std::size(itemTblT) };
-    case 15:
-        return { itemTblE, std::size(itemTblE) };
-    default:
+    static constexpr std::span<ccItemParam> tables[] = {
+        itemTblR, itemTblD, itemTblU, itemTblX, itemTblT, itemTblE,
+    };
+    if (category < 10 || category - 10 >= std::size(tables)) {
         return {};
     }
+    return tables[category - 10];
 }
 
 int ccGetItemCount(int category)
 {
     return static_cast<int>(ccGetItemTable(category).size());
+}
+
+struct KeyItemTab {
+    int firstId;
+    int page;
+};
+
+// Desktop unlocks occupy the hidden range. New items default to the special-items tab.
+static constexpr KeyItemTab keyItemTabs[] = {
+    { 0, 2 }, { 26, 1 }, { 42, 0 }, { 74, -1 }, { 273, 3 }, { 281, 0 },
+};
+
+int ccGetKeyItemPage(int id)
+{
+    int page = -1;
+    for (const auto& tab : keyItemTabs) {
+        if (id < tab.firstId) {
+            break;
+        }
+        page = tab.page;
+    }
+    return page;
 }

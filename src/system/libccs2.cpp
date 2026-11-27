@@ -2442,10 +2442,8 @@ void ccStream::DecodeF_Pcm()
 void ccStream::DecodeF_Material()
 {
     ccAnmModifyMat* mma;
-    ccMaterial* material;
     unsigned int myID;
     unsigned int flag;
-    int i;
     S1 s = {};
 
     myID = readBuff->ReadU32();
@@ -2462,8 +2460,7 @@ void ccStream::DecodeF_Material()
 
     mma = (ccAnmModifyMat*)SubstOf(this, myID);
     if (mma) {
-        for (i = 0; i < mma->substNum; i++) {
-            material = mma->substTbl[i];
+        for (auto* material : mma->substitutes) {
             material->u = static_cast<unsigned short>(s.u) - material->chunk->cropU;
             material->v = static_cast<unsigned short>(s.v) - material->chunk->cropV;
         }
@@ -3017,7 +3014,7 @@ ccAnm::~ccAnm()
     }
 
     if (modifyMat) {
-        ccFree(modifyMat);
+        delete modifyMat;
     }
 
     if (noteRoot) {
@@ -3292,8 +3289,6 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         S1* s = (S1*)ccSpadAlloc(sizeof(S1));
         ccAnmMatCtrl* ctrl = (ccAnmMatCtrl*)wp->ctrl;
         ccAnmModifyMat* mma;
-        ccMaterial* material;
-        int i;
         ccAnmCtrlFloat_Set(s->uf, work, time, ctrl->flag.upos, 0.0f);
         ccAnmCtrlFloat_Set(s->vf, work, time, ctrl->flag.vpos, 0.0f);
 
@@ -3301,8 +3296,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         s->v = (int)(4096.0f * s->vf);
 
         mma = (ccAnmModifyMat*)wp->anmIndex->subst;
-        for (i = 0; i < mma->substNum; i++) {
-            material = mma->substTbl[i];
+        for (auto* material : mma->substitutes) {
             SetMaterialUV(material, s->u, s->v);
         }
         ccSys->spadAdrs = (upointer)s;
@@ -3396,29 +3390,6 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
     }
 }
 
-static inline void AddModifyMatName(ccAnmModifyMatAll* mma, char (*name)[30])
-{
-    mma->modifyMatTbl[mma->matNum++].name = name;
-}
-
-// matNum entries, 16 substitutes each
-static inline ccAnmModifyMatAll* NewModifyMatAll(int matNum)
-{
-    ccAnmModifyMatAll* mma;
-    unsigned int i;
-
-    mma = (ccAnmModifyMatAll*)ccMalloc(matNum * (sizeof(ccAnmModifyMat) + 16 * sizeof(ccMaterial*)) + sizeof(ccAnmModifyMatAll));
-    mma->modifyMatNum = matNum;
-    mma->matNum = 0;
-    mma->substTbl = (ccMaterial**)&mma->modifyMatTbl[matNum];
-    for (i = 0; i < matNum; i++) {
-        mma->modifyMatTbl[i].substTbl = &mma->substTbl[i * 16];
-        mma->modifyMatTbl[i].substNum = 0;
-    }
-
-    return mma;
-}
-
 void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
 {
     unsigned int i;
@@ -3433,11 +3404,9 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
     ccChunkIndex** l_indexTbl;
     ccAnmIndex* l_anmIndex;
     ccCoord* coord;
-    ccModel** modelTblP0;
     ccLight* light;
-    ccModel** modelTblP1;
     ccModelChunk* modelChunk;
-    static ccModel* modelTbl[64];
+    imoq::Vector<ccModel*> models;
 
     if (anmIndex) {
         DeleteAnmIndex();
@@ -3470,18 +3439,12 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
         }
     }
 
-    if (modifyMat) {
-        ccFree(modifyMat);
-        modifyMat = 0;
-    }
-
-    if (l_anmChunk->matNum) {
-        modifyMat = NewModifyMatAll(l_anmChunk->matNum);
-        for (i = 0; i < l_indexNum; i++) {
-            index = l_anmIndexTbl[i].index;
-            if (index->ccstag == 0x200) {
-                AddModifyMatName(modifyMat, (char(*)[30])index->name);
-            }
+    delete modifyMat;
+    modifyMat = nullptr;
+    for (i = 0; i < l_indexNum; i++) {
+        index = l_indexTbl[i];
+        if (index->ccstag == 0x200) {
+            ccAnmModifyMatAll::AddName(modifyMat, index->name);
         }
     }
 
@@ -3520,7 +3483,6 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
         }
     }
 
-    modelTblP0 = modelTbl;
     matNo = 0;
     for (i = 0; i < l_indexNum; i++) {
         if (l_anmIndex[i].flag & 1) {
@@ -3533,7 +3495,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
                 l_anmIndex[i].flag |= 6;
                 if (obj->model) {
                     if (obj->model->type & 6) {
-                        *modelTblP0++ = obj->model;
+                        models.push_back(obj->model);
                     }
 
                     if (modifyMat) {
@@ -3575,14 +3537,13 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
                 }
                 break;
             case 0x200:
-                l_anmIndex[i].subst = &modifyMat->modifyMatTbl[matNo++];
+                l_anmIndex[i].subst = &modifyMat->materials[matNo++];
                 break;
             }
         }
     }
 
-    for (modelTblP1 = modelTbl; modelTblP1 < modelTblP0; modelTblP1++) {
-        model = *modelTblP1;
+    for (auto* model : models) {
         modelChunk = (ccModelChunk*)model->index->chunk;
         model->dupFlag |= 0x40;
         model->objNum = modelChunk->objIndexNum;

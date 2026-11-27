@@ -3,7 +3,7 @@
 
 #include "source/strtbl_files.inc"
 
-STREAMDATA* streamTbl[140] = {
+STREAMDATA* streamTbl[] = {
     str_title1E_31A650, str_title1E_31A690, str_str0001E_31A6D0, str_str0090E_31A720, str_str0110E_31A770, str_str0120E_31A7C0, str_str0130E_31A810,
     str_str0150E_31A860, str_str0240E_31A8B0, str_str0250E_31A900, str_str0300E_31A950, str_str0301E_31A9A0, str_str0305E_31A9F0, str_str0350E_31AA40,
     str_str0570E_31AA90, str_str0580E_31AAE0, str_str0610E_31AB50, str_str9101E_31ABA0, str_str9102E_31ABF0, str_strdummy_31CDA0, str_str9104E_31AC40,
@@ -29,4 +29,22 @@ STREAMDATA* streamTbl[140] = {
 int ccGetStreamCount()
 {
     return static_cast<int>(std::size(streamTbl));
+}
+
+STREAMDATA* ccGetGateHackTown(int town, bool crisis)
+{
+    static_assert(std::size(str7000TblTown) == std::size(str7000TblTownC));
+    const auto count = (std::size(str7000TblTown) - 1) / 2;
+    const auto index = town >= 0 && town < count ? town : 0;
+    return (crisis ? str7000TblTownC : str7000TblTown) + index * 2;
+}
+
+STREAMDATA* ccGetGateHackDestination(int area)
+{
+    for (const auto& out : str7000Out) {
+        if (out.areaNum == area && out.tblNum >= 0 && out.tblNum < (std::size(str7000TblAfter) - 1) / 2) {
+            return &str7000TblAfter[out.tblNum * 2];
+        }
+    }
+    return str7000TblAfter;
 }

@@ -1,4 +1,4 @@
-#include "msl_vector.h"
+#include "imoq/vector.h"
 #include "string.h"
 #include "stdio.h"
 #include "source/ccSaveData.h"
@@ -502,13 +502,13 @@ int MailList_control::AddMailList()
 
         if (parodyFlag) {
             ccMailData* p = &MailTblp[mn];
-            std::vector<ccMailData*>::iterator it = maillist.begin();
+            imoq::Vector<ccMailData*>::iterator it = maillist.begin();
             maillist.insert(it, p);
             mailnumber = maillist.size();
         }
         else {
             ccMailData* p = &MailTbl[mn];
-            std::vector<ccMailData*>::iterator it = maillist.begin();
+            imoq::Vector<ccMailData*>::iterator it = maillist.begin();
             maillist.insert(it, p);
             mailnumber = maillist.size();
         }
@@ -666,7 +666,7 @@ void MailList_control::WriteTitle(int breakRemit)
     char colortitle[34] = "";
     char colorfrom[20] = "";
     int csr;
-    std::vector<ccMailData*>::iterator theIterator;
+    imoq::Vector<ccMailData*>::iterator theIterator;
     csr = 0;
 
     strcpy(colortitle, "#G");

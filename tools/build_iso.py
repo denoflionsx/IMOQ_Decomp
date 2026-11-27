@@ -21,9 +21,11 @@ from __future__ import annotations
 import argparse
 import datetime
 import os
+import re
 import struct
 import sys
 import time
+import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import BinaryIO, Dict, List, Optional, Tuple
@@ -358,6 +360,24 @@ def build_terminator() -> bytes:
     return bytes(term)
 
 
+def standalone_ccs(root_dir: Path) -> Dict[str, Path]:
+    layout = tomllib.loads((root_dir / "config/layout.toml").read_text(encoding="utf-8"))
+    result = {}
+    for source in layout["game"].get("standalone_ccs", []):
+        path = root_dir / source
+        name = path.name.upper()
+        if not re.fullmatch(r"[A-Z0-9_]+\.CCS", name, re.ASCII) or len(name) > 31:
+            raise ValueError(f"Invalid ISO9660 CCS filename: {path.name}")
+        rel = f"DATA/{name}"
+        if rel in result:
+            raise ValueError(f"Duplicate standalone CCS filename: {name}")
+        with path.open("rb") as src:
+            if src.read(4) != struct.pack("<I", 0xCCCC0001):
+                raise ValueError(f"Expected uncompressed CCS: {path}")
+        result[rel] = path
+    return result
+
+
 def collect_sources(root_dir: Path, build_dir: Path) -> List[FileSource]:
     iso_paths = {k: root_dir / v for k, v in DEFAULT_ISOS.items()}
     for name, path in iso_paths.items():
@@ -407,6 +427,9 @@ def collect_sources(root_dir: Path, build_dir: Path) -> List[FileSource]:
             disk_path=bp,
             source_label="Built:IMOQ",
         )
+
+    for rel, path in standalone_ccs(root_dir).items():
+        merged[rel] = FileSource(rel, path.stat().st_size, disk_path=path, source_label="Standalone CCS")
 
     sources = sorted(merged.values(), key=lambda s: file_sort_priority(s.iso_rel_path))
     return sources

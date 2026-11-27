@@ -724,8 +724,8 @@ void ccBoss03::SetupLaserShock()
 
     anm->GetSubstAdrs("OBJ_ex31les*", &res);
 
-    for (i = 0; i < res.num; i++) {
-        obj = (ccObj*)res.tbl[i].adrs;
+    for (i = 0; i < res.entries.size(); i++) {
+        obj = (ccObj*)res.entries[i].adrs;
         idx = obj->index;
 
         len = strlen(idx->name);
@@ -1214,31 +1214,31 @@ void ccBoss03::SetupLeafObjPtr()
         anm->GetSubstAdrs("OBJ_ex31ligh", &res2);
         anm->GetSubstAdrs("OBJ_ex31les*", &res3);
 
-        if (!res.num) {
+        if (res.entries.empty()) {
             for (i = 0; i < 12; i++) {
                 slv[i].m_objLeaf = 0;
             }
         }
         else {
             for (i = 0; i < 12; i++) {
-                leafidx = _GetLeafIndex(&res.tbl[i]);
+                leafidx = _GetLeafIndex(&res.entries[i]);
 
-                slv[leafidx].m_objLeaf = (ccObj*)res.tbl[i].adrs;
+                slv[leafidx].m_objLeaf = (ccObj*)res.entries[i].adrs;
                 leaf = &slv[leafidx];
-                leaf->m_objLight = (ccObj*)res2.tbl[i].adrs;
+                leaf->m_objLight = (ccObj*)res2.entries[i].adrs;
             }
         }
 
-        if (!res2.num) {
+        if (res2.entries.empty()) {
             for (i = 0; i < 12; i++) {
                 slv[i].m_objLight = 0;
             }
         }
         else {
             for (i = 0; i < 12; i++) {
-                leafidx = _GetLeafIndex(&res.tbl[i]);
+                leafidx = _GetLeafIndex(&res.entries[i]);
 
-                slv[leafidx].m_objLight = (ccObj*)res2.tbl[i].adrs;
+                slv[leafidx].m_objLight = (ccObj*)res2.entries[i].adrs;
             }
         }
     }

@@ -10,14 +10,13 @@ The `IMOQ` branch drops Metrowerks CodeWarrior matching in favor of the modern `
 - **Assembler & VU1 Microcode**: GNU Binutils 2.45.1 (`mips64r5900el-ps2-elf-as -call_nonpic`) and `dvp-as` 2.45.1 (produces bit-exact 15,120-byte VU1 microcode from `src/system/ccInitDL.dsm`)
 - **Precompiled Headers**: `include/prefix.pch` and `include/prefix_libcc3d.pch` built as GCC `.gch`
 
-## Modern C++20 Architecture & Modability
+## Modifying the game
 
-The game and engine sources (`src/source/`, `src/system/`) compile warning-free under C++20 and replace legacy fixed-cap PS2 boilerplate with modular, data-driven structures while preserving PS2 binary/hardware/save (`ccSaveData`) compatibility:
-
-- **Freestanding C++20 Core Utilities**: [include/msl_vector.h](../include/msl_vector.h) provides a clean freestanding C++20 `std::vector<T>` (`if constexpr` trivial-copy fast paths, move semantics, `emplace_back`, `reserve`, `resize`, `empty`, `const` overloads) replacing Metrowerks MSL; [include/source/registry.h](../include/source/registry.h) adds `imoq::Span<T>`, `Clamp`/`Min`/`Max`, and bounds-checked bitset helpers.
-- **Virtual Polymorphic Hierarchies & Factory Tables**: All polymorphic base classes (`ROOTTOWN`, `EVENTAREA`, `ccSpcChar`, `ccEntryObj`, `Data_Control`, `ccPrimRadiate`) declare `virtual` destructors, eliminating type-switching deletion blocks in [src/source/world_man.cpp](../src/source/world_man.cpp) and replacing town/event-area instantiation switches with `constexpr` factory tables.
-- **Dynamic Loaders & Manager Pools**: Arbitrary static caps have been replaced with dynamic `std::vector` storage in the scene file loader ([src/source/filelib.cpp](../src/source/filelib.cpp), removing the 128-file `ccHalt` and 16 direct-CCS limits), cutscene stream loader ([include/source/stream.h](../include/source/stream.h) / [src/source/stream.cpp](../src/source/stream.cpp), removing 16-part and 4-preload limits), effect/boss-effect managers ([include/source/effect2.h](../include/source/effect2.h), [include/source/bosseff.h](../include/source/bosseff.h)), BBS thread manager ([include/source/bbs.h](../include/source/bbs.h)), and area entity registration pools ([src/source/entctrl.cpp](../src/source/entctrl.cpp), with clean overlay-exit teardown).
-- **Data-Driven Content Tables**: Item, equipment, skill, enemy, boss, gimmick, NPC, BBS, stream, movie, BGM wave, wallpaper, and web news counts and lookups derive dynamically from array sizes via `std::size` and `imoq::Span` accessors (`ccGetItemTable`, `ccGetEquipTable`, `ccGetSkillCount`, `ccGetEnemyCount`, `ccGetBossCount`, `ccGetGimmickCount`, `ccGetNpcCount`, `ccGetBbsThreadCount`, `ccGetStreamCount`, `ccGetMovieCount`, `ccGetWallCount`, `ccGetHtmlCount`) rather than hardcoded counts or parallel limit enums.
+- Item and equipment IDs are indexes into the arrays in [itemtbl_text.inc](../include/source/itemtbl_text.inc) and [equiptbl_text.inc](../include/source/equiptbl_text.inc). Append records to preserve existing save IDs. Both character bags and shared storage sort the same catalog entries. Key items use the 320 quantity slots in the retail save layout. Their menu tabs are defined in [itemtbl.cpp](../src/source/itemtbl.cpp).
+- To ship an uncompressed CCS, list its source path in `game.standalone_ccs` in [layout.toml](../config/layout.toml), for example `standalone_ccs = ["mods/FOREST.CCS"]`. Request `{ 19, "FOREST.CCS" }` in the scene's `ccFileList`. Run `python configure.py` after changing the list, then `ninja iso`. The disc builder installs the file in `DATA/` and the verifier compares its bytes with the source.
+- Cutscene IDs follow the order in [strtbl.cpp](../src/source/strtbl.cpp). Keep existing IDs stable when adding streams. Playback takes its part and preload counts from the scene data. Subtitle and sequence tables can omit a new stream's optional tracks.
+- Animation slots, model bindings, material substitutions, chunk-search results and combat targets grow with the loaded scene. Target menus scroll through the eligible actors eight rows at a time.
+- Engine-owned lists use the freestanding [imoq::Vector](../include/imoq/vector.h). Catalog accessors return `std::span`. Save records, CCS wire structures, disc sectors and DMA buffers retain their format and alignment requirements.
 
 ## Overlay & Memory Layout
 
@@ -33,7 +32,7 @@ The game and engine sources (`src/source/`, `src/system/`) compile warning-free 
 - **Unified Dual-Audio Cutscene Streams (Zero Duplicated Cutscene Geometry)**:
   - Vol. 1 (`STREAM/STR1E.BIN`): Infection's `STR1.BIN` JP audio (with legacy 12-byte `0x2201` `CCSTRM_FSET_PCM` chunks upgraded to Quarantine's 16-byte `voice=0` format) muxed directly into Quarantine's `STR1E.BIN` (`voice=1`), eliminating the separate 338 MiB `STR1.BIN`.
   - Vol. 2 (`STREAM/STR2E.BIN`): Mutation's `STR2.BIN` JP audio (upgraded 12-byte → 16-byte `voice=0`) muxed directly into Quarantine's `STR2E.BIN` (`voice=1`), eliminating the separate 407 MiB `STR2.BIN`.
-  - Vol. 3 (`STREAM/STR3E.BIN`, sourced from Outbreak's dual-audio bank), Vol. 4 (`STREAM/STR4E.BIN`), Common (`STREAM/STRCMNE.BIN`), and Sub-events (`STREAM/STRSUBE.BIN`): all natively dual-audio through `ccCd->fpStreamP[0..5]` and `streamTbl[140]`.
+  - Vol. 3 (`STREAM/STR3E.BIN`, sourced from Outbreak's dual-audio bank), Vol. 4 (`STREAM/STR4E.BIN`), Common (`STREAM/STRCMNE.BIN`), and Sub-events (`STREAM/STRSUBE.BIN`): all natively dual-audio through `ccCd->fpStreamP[0..5]` and the stream catalog.
   - All 16 event voice banks (`VOICE/EVVOL1..4{,S}.BIN` + `VOICE_E/EVVOL1..4{_E,SE}.BIN`) and all 4 opening FMVs (`PSS/OPENING{,2,3,4}.PSS`) are included.
 - **Fast Zero-Copy Standard LZ4 Frame Compression**:
   - Every compressed entry in `DATA/DATA.BIN` (all 1,072 files) and all 6 `STREAM/*.BIN` banks is recompressed with LZ4-HC into Standard LZ4 Frame (`0x184D2204`) using `32 KiB` (`0x8000`) independent blocks (matching `ccRingBufferTh::blockSize`) with uncompressed-block passthrough (`0x80000000`) for incompressible ADPCM audio blocks.
@@ -42,6 +41,13 @@ The game and engine sources (`src/source/`, `src/system/`) compile warning-free 
 - **Seamless Progression & Saves**: `volumeNum` is mutable runtime state (`src/source/mother.cpp`) starting at Vol. 1 on a new game. Completing a volume's finale (`src/source/evmng.cpp`) runs its staff roll (`g_srDataGrpVol1` 28-page Infection roll for Vol. 1, 30-page Mutation/Outbreak rolls for Vol. 2–3, and 3D `ENDING.CCS` `ccStartStaffRoll4` for Vol. 4), prompts for Clear Save, converts the save in-place (`ccStartEventConvert` + `saveData->ConvGame`), plays the next volume's opening FMV, and transitions directly into the next volume's Desktop (`M202`/`M302`/`M402`). All four volumes share a single memory card directory (`/BASLUS-20564DOTHACK`), and loading any save automatically syncs `volumeNum` (and auto-converts Vol. 1–3 Clear Saves into the next volume).
 
 ## Verification
+
+The host regression test exercises growth, aligned storage, save inventory ordering, and scenes beyond the retail lookup limits:
+
+```sh
+c++ -std=c++20 -O2 -iquote include tests/content.cpp -o /tmp/imoq-content-tests
+/tmp/imoq-content-tests
+```
 
 Run `python tools/verify_superrom.py` after `ninja iso`. It verifies:
 

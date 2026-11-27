@@ -1,7 +1,7 @@
 #ifndef ITEMTBL_H
 #define ITEMTBL_H
 
-#include "source/registry.h"
+#include <span>
 
 class ccItemParam;
 
@@ -12,7 +12,8 @@ extern ccItemParam itemTblX[];
 extern ccItemParam itemTblT[];
 extern ccItemParam itemTblE[];
 
-imoq::Span<ccItemParam> ccGetItemTable(int category);
+std::span<ccItemParam> ccGetItemTable(int category);
 int ccGetItemCount(int category);
+int ccGetKeyItemPage(int id);
 
 #endif

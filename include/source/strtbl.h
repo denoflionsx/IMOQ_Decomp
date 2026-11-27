@@ -19,11 +19,9 @@ public:
 }; /* size 0x4 */
 
 extern STREAMDATA str7000TblPre[];
-extern STREAMDATA str7000TblTown[];
-extern STREAMDATA str7000TblTownC[];
-extern STREAMDATA str7000TblAfter[];
+STREAMDATA* ccGetGateHackTown(int town, bool crisis);
+STREAMDATA* ccGetGateHackDestination(int area);
 extern STREAMDATA* streamTbl[];
-extern ccGateHackOut str7000Out[];
 
 int ccGetStreamCount();
 

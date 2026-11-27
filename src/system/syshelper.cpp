@@ -1,5 +1,4 @@
 #include "system/syshelper.h"
-#include "cchalt.h"
 #include "libvu0.h"
 
 float clipx = 320.0f;
@@ -125,91 +124,6 @@ ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* i
         f = ccCmpChunkName(index->name, match.name);
     }
     return f ? (ccChunkIndex*)index : 0;
-}
-
-void ccChunkSearchResult::Reset(unsigned short tSize)
-{
-    if (tbl) {
-        delete[] tbl;
-    }
-
-    if (tSize == 0) {
-        tSize = 64;
-    }
-    tbl = new ccChunkSearchTbl[tSize];
-    tblSize = tSize;
-    num = 0;
-}
-
-void ccChunkSearchResult::SetTbl(ccChunkBasis* data)
-{
-    int i;
-    ccChunkSearchTbl* newTbl;
-
-    for (i = 0; i < num; i++) {
-        if (tbl[i].adrs == data) {
-            return;
-        }
-    }
-
-    if (num == tblSize) {
-        if (tblSize >= 0x8000) {
-            ccHalt();
-        }
-
-        tblSize *= 2;
-
-        newTbl = new ccChunkSearchTbl[tblSize];
-        for (i = 0; i < num; i++) {
-            newTbl[i] = tbl[i];
-        }
-        delete[] tbl;
-        tbl = newTbl;
-    }
-    tbl[num++].adrs = data;
-}
-
-void ccSubstSearchResult::Reset(unsigned short tSize)
-{
-    if (tbl) {
-        delete[] tbl;
-    }
-
-    if (tSize == 0) {
-        tSize = 64;
-    }
-    tbl = new ccSubstSearchTbl[tSize];
-    tblSize = tSize;
-    num = 0;
-}
-
-void ccSubstSearchResult::SetTbl(void* data, unsigned short ccstag)
-{
-    int i;
-    ccSubstSearchTbl* newTbl;
-
-    for (i = 0; i < num; i++) {
-        if (tbl[i].adrs == data) {
-            return;
-        }
-    }
-
-    if (num == tblSize) {
-        if (tblSize >= 0x8000) {
-            ccHalt();
-        }
-
-        tblSize *= 2;
-
-        newTbl = new ccSubstSearchTbl[tblSize];
-        for (i = 0; i < num; i++) {
-            newTbl[i] = tbl[i];
-        }
-        delete[] tbl;
-        tbl = newTbl;
-    }
-    tbl[num].adrs = data;
-    tbl[num++].ccstag = ccstag;
 }
 
 void ccSetViewScreenClipMatrix(

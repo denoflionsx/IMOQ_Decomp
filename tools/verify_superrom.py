@@ -34,7 +34,7 @@ SECTOR_SIZE = 2048
 LZ4_MAGIC = b"\x04\x22\x4d\x18"
 
 sys.path.insert(0, str(ROOT / "tools"))
-from build_iso import DEFAULT_ISOS, IsoExtent, parse_iso9660_files  # noqa: E402
+from build_iso import DEFAULT_ISOS, IsoExtent, collect_sources, parse_iso9660_files  # noqa: E402
 from repack_assets import load_lz4_lib, parse_stream_ccs  # noqa: E402
 from setup import toolchain_exe  # noqa: E402
 
@@ -247,7 +247,8 @@ def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
         r.check(version_ok, "All file identifiers include ';1' version suffix")
 
     iso_files = parse_iso9660_files(ISO_PATH)
-    r.check(len(iso_files) == 112, f"Expected 112 deduplicated files on Super-ROM ISO (found {len(iso_files)})")
+    sources = collect_sources(ROOT, BUILD)
+    r.check(set(iso_files) == {src.iso_rel_path for src in sources}, f"ISO contains the {len(sources)} files in the disc manifest")
     r.check(
         "STREAM/STR1.BIN" not in iso_files and "STREAM/STR2.BIN" not in iso_files,
         "Redundant STREAM/STR1.BIN and STREAM/STR2.BIN removed (merged into dual-audio STR1E/STR2E)",
@@ -257,23 +258,11 @@ def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
         syscnf = read_extent_slice(f, iso_files["SYSTEM.CNF"], 0, iso_files["SYSTEM.CNF"].size).decode("ascii", errors="replace")
     r.check("BOOT2 = cdrom0:\\SLUS_205.64;1" in syscnf, "SYSTEM.CNF boots cdrom0:\\SLUS_205.64;1")
 
-    for rel in [
-        "SLUS_205.64",
-        "DATA/GCMN.PRG",
-        "DATA/DEMO.PRG",
-        "DATA/DESKTOP.PRG",
-        "DATA/TOPPAGE.PRG",
-        "DATA/DATA.BIN",
-        "STREAM/STRCMNE.BIN",
-        "STREAM/STR1E.BIN",
-        "STREAM/STR2E.BIN",
-        "STREAM/STR3E.BIN",
-        "STREAM/STR4E.BIN",
-        "STREAM/STRSUBE.BIN",
-    ]:
-        h_disk = sha256_file(BUILD / rel)
-        h_iso = sha256_extent(iso_files[rel])
-        r.check(h_disk == h_iso, f"ISO {rel} matches build/{rel} byte-for-byte")
+    for src in sources:
+        if src.disk_path:
+            extent = iso_files.get(src.iso_rel_path)
+            matches = extent and sha256_file(src.disk_path) == sha256_extent(extent)
+            r.check(bool(matches), f"ISO {src.iso_rel_path} matches {src.disk_path.name} byte-for-byte")
 
     required_assets = [
         "IOPRP243.IMG",
@@ -376,10 +365,10 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
                 for rm in row_pat.finditer(m.group(2))
             ]
 
-        m_tbl = re.search(r"STREAMDATA\*\s+streamTbl\[\d+\]\s*=\s*\{(.*?)\};", st_cpp, re.S)
+        m_tbl = re.search(r"STREAMDATA\*\s+streamTbl\[\d*\]\s*=\s*\{(.*?)\};", st_cpp, re.S)
         assert m_tbl
         en_tbl = [x.strip() for x in m_tbl.group(1).split(",") if x.strip()]
-        r.check(len(en_tbl) == 140, f"streamTbl[140] present (count={len(en_tbl)})")
+        r.check(len(en_tbl) >= 140 and all(name in arrs for name in en_tbl), f"All retail stream IDs present and all {len(en_tbl)} stream records defined")
 
         fp_map = {
             0: iso_files["STREAM/STRCMNE.BIN"],
@@ -498,7 +487,7 @@ def verify_voice_banks_and_dialogue(r: CheckRunner, iso_files: Dict[str, IsoExte
         r.check(nz >= 11, f"{tbl}: {nz} dialogue scripts populated")
 
     strmsg_src = (ROOT / "src/source/strmsg.cpp").read_text(encoding="utf-8")
-    m = re.search(r"evStrMsgTbl\[\d+\]\s*=\s*\{(.*?)\};", strmsg_src, re.S)
+    m = re.search(r"evStrMsgTbl\[\d*\]\s*=\s*\{(.*?)\};", strmsg_src, re.S)
     entries = [x.strip() for x in m.group(1).split(",") if x.strip()]
     for label, lo, hi in [("Vol 1", 0, 21), ("Vol 2", 21, 50), ("Vol 3", 50, 75), ("Vol 4", 75, 112)]:
         nz = sum(1 for x in entries[lo:hi] if x != "0")

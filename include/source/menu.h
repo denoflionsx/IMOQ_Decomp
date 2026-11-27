@@ -1,7 +1,9 @@
 #ifndef MENU_H
 #define MENU_H
 
+#include "imoq/vector.h"
 #include "source/common.h"
+#include "source/inventory.h"
 #include "source/menuwin.h"
 
 class ccFont;
@@ -10,7 +12,6 @@ class ccLayer;
 class ccScFade;
 class ccSprite;
 class ccTscb;
-class ccItemList;
 
 class ccMenuCtrl {
 public:
@@ -97,12 +98,15 @@ public:
     /* 0x190 */ int temp[8];
     /* 0x1B0 */ int drainItem[17];
     /* 0x1F4 */ int drainItemCnt;
-    /* 0x1F8 */ ccChar* subTarget[16];
-    /* 0x238 */ ccChar* dummyTarget;
+    imoq::Vector<ccChar*> subTarget;
+    imoq::Vector<ccChar*> hudTargets;
+    imoq::Vector<ccChar*> menuTargets;
+    imoq::Vector<ccItemList> importantItems;
+    ccChar* dummyTarget;
     // Set while an idol is used from the menu; party chat commands wait for it
-    /* 0x23C */ int idolUse;
-    /* 0x240 */ int itemNum;
-    /* 0x244 */ int trapNum;
+    int idolUse;
+    int itemNum;
+    int trapNum;
 
     ccMenuCtrl();
     ~ccMenuCtrl();
@@ -135,7 +139,7 @@ public:
     void SetProtect(int pn, ccChar* c);
     void SetSkillList(int sid, int ca, short* sklist, int flag);
     void SetItemList(int sid, int ca, ccItemList* itlist, int flag);
-    void SetImportantItemList(int ca, ccItemList* itlist, int flag);
+    void SetImportantItemList(int page, bool updateSelection);
     void SetPlItemList(int ca, ccItemList* itlist, int flag);
     int AddSpcItem(ccChar* spc, int ca, int id, int num, int tf);
     void AddSpcItemSub(ccChar* spc, int ca, int id, int num);
@@ -145,6 +149,7 @@ public:
     void ChatMenu1();
     void ChatMenu2();
     void ChatMenu3();
+    void DrawTargetNames();
     void SkillMenu();
     void SkillMenuDisp();
     void ItemMenu();
@@ -291,8 +296,8 @@ public:
     {
         return menuFade;
     }
-}; /* size 0x248 */
-static_assert(sizeof(ccMenuCtrl) == 0x248);
+}; /* size 0x238 */
+static_assert(sizeof(ccMenuCtrl) == 0x238);
 
 extern ccMenuCtrl* ccMenu;
 
