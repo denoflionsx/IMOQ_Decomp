@@ -1,3 +1,5 @@
+#include "source/itemtbl.h"
+#include "source/savext.h"
 #include <iterator>
 #include "source/constants.h"
 #include "source/namemsg.h"
@@ -770,6 +772,7 @@ static void ccSetupNewGame()
     scFadeDef->Init();
 
     ccLoadOverlay(1, "cdrom0:\\DATA\\GCMN.PRG");
+    ccSetKeyItemCatalogSize(ccGetItemCount(15));
 
     ccSys->SetFrameRate(2);
 

@@ -28,6 +28,7 @@ enum SaveExtCheckError : int {
     kEnemyRecordLost = -8,
     kEventRecordLost = -9,
     kTableValueLost = -10,
+    kKeyItemLost = -11,
 };
 
 bool OpenCard(int slot)
@@ -67,13 +68,16 @@ int SaveExtCheck(int slot)
     const int lateWallpaper = static_cast<int>(sizeof(saveData->dtWallpaperList) * 8) + 7;
     SetDesktopUnlocked(saveData, saveData->dtWallpaperList, SaveTable::Wallpaper, lateWallpaper);
     ccSetBbsState(saveData, 2, static_cast<int>(std::size(saveData->bbsList[0])) + 12, 3);
+    const int keyItem = std::ssize(saveData->KeyItems()) - 1; // the last key item, past the retail table when there are more than 320
+    const int keyCount = saveData->GetItemNum(0, 15, keyItem) + 2;
+    saveData->AddItem(0, 15, keyItem, 2);
 
     if (saveSys->WriteSlot() != 0x101C) {
         return kWriteFailed;
     }
 
     saveExt.Clear();
-    ccSyncStorageFromSave();
+    ccSyncExtensionFromSave();
     if (ccKeywordKnown(keyword) || ccCheckEventBit(grp, bit) || ccSharedStorage()[storageSlot].id >= 0 || ccEnemyKills(enemy) || ccEventWordValue(lateEvent) || ccEventStatus(lateStatus)
         || WallOn(saveData, lateWallpaper)) {
         return kNotCleared;
@@ -99,6 +103,9 @@ int SaveExtCheck(int slot)
     }
     if (ccEventWordValue(lateEvent) != ((static_cast<slong>(1) << 5) | imoq::kEventCompleteBit) || ccEventStatus(lateStatus) != 3) {
         return kEventRecordLost;
+    }
+    if (saveData->GetItemNum(0, 15, keyItem) != keyCount) {
+        return kKeyItemLost;
     }
     if (!WallOn(saveData, lateWallpaper) || ccBbsState(saveData, 2, static_cast<int>(std::size(saveData->bbsList[0])) + 12) != 3) {
         return kTableValueLost;

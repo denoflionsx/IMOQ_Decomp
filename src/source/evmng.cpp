@@ -1,3 +1,4 @@
+#include "source/itemtbl.h"
 #include "source/savext.h"
 #include "source/testhook.h"
 #include "source/evmng.h"
@@ -5290,6 +5291,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     break;
                 case 3:
                     ccLoadOverlay(1, "cdrom0:\\DATA\\GCMN.PRG");
+                    ccSetKeyItemCatalogSize(ccGetItemCount(15));
                     break;
                 }
             }

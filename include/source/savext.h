@@ -43,6 +43,9 @@ public:
     };
     imoq::Vector<EventWord> eventWords;
 
+    // Key item quantities past the retail ccSaveData::impItemList entries.
+    imoq::Vector<signed char> keyItems;
+
     // Values for IDs past the other fixed retail tables (see SaveTable), sparse
     struct TableValue {
         int table;
@@ -111,11 +114,16 @@ int ccEnemyKills(int id);
 void ccAddEnemyKill(int id);
 short* ccEnemyKillArea(int id);
 
-// Shared item storage: the retail slots followed by the extension slots, kept contiguous at
-// runtime. Call ccSyncStorageFromSave after the save data is loaded or rebuilt, and
-// ccSyncStorageToSave before it is written or copied.
+// Shared item storage and key item quantities: the retail entries followed by the extension
+// entries, kept contiguous at runtime. Call ccSyncExtensionFromSave after the save data is
+// loaded or rebuilt, and ccSyncExtensionToSave before it is written or copied.
 std::span<ccItemList> ccSharedStorage();
-void ccSyncStorageFromSave();
-void ccSyncStorageToSave();
+std::span<char> ccKeyItems(); // one quantity per key item (category 15) in the item tables
+// Called after the GCMN overlay loads: the item tables live there, so main-program code can only
+// learn the key item count then. Until the first call ccKeyItems covers the retail table and any
+// saved extension entries.
+void ccSetKeyItemCatalogSize(int count);
+void ccSyncExtensionFromSave();
+void ccSyncExtensionToSave();
 
 #endif

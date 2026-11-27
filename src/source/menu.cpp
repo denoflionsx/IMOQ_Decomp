@@ -4076,9 +4076,10 @@ void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
 void ccMenuCtrl::SetImportantItemList(int page, bool updateSelection)
 {
     importantItems.clear();
-    const int count = std::min(ccGetItemCount(15), static_cast<int>(std::size(saveData->impItemList)));
+    std::span<char> keys = saveData->KeyItems();
+    const int count = std::min(ccGetItemCount(15), static_cast<int>(std::ssize(keys)));
     for (int id = 0; id < count; ++id) {
-        const char quantity = saveData->impItemList[id];
+        const char quantity = keys[id];
         if (quantity <= 0) {
             continue;
         }
@@ -15604,7 +15605,7 @@ void ccMenuCtrl::BreedingMenu()
         ml->dy = 0;
         ml->my = 0;
 
-        imp = saveData->impItemList;
+        imp = saveData->GetImpItemList();
         for (i = 26; i < 42; i++) {
             if (imp[i] > 0) {
                 ml->my++;
@@ -25887,7 +25888,7 @@ static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, 
     else if (type == -4) {
         char* imp;
 
-        imp = saveData->impItemList;
+        imp = saveData->GetImpItemList();
         for (i = 0; i <= 11; i++) {
             if (*imp > 0 && !saveDataEx->CheckFlag(type, i)) {
                 (*newNum)++;
