@@ -284,7 +284,11 @@ def quote_cmd(path: Path) -> str:
     return f'"{s}"' if ' ' in s else s
 
 
-def configure(clean=False):
+# configure.py --debug-mode: a cheat build for testing (see docs/build.md)
+DEBUG_MODE_FLAGS = '-DIMOQ_DEBUG_MODE'
+
+
+def configure(clean=False, debug_mode=False):
     cc = toolchain_exe('mips64r5900el-ps2-elf-gcc')
     cxx = toolchain_exe('mips64r5900el-ps2-elf-g++')
     gas = toolchain_exe('mips64r5900el-ps2-elf-as')
@@ -294,6 +298,8 @@ def configure(clean=False):
     for tool in (cc, cxx, gas, ld, objcopy, dvp_as):
         if not tool.is_file():
             raise SystemExit(f'Missing {tool}. Run `python tools/setup.py` first.')
+    c_flags = f'{C_FLAGS} {DEBUG_MODE_FLAGS}' if debug_mode else C_FLAGS
+    cxx_flags = f'{CXX_FLAGS} {DEBUG_MODE_FLAGS}' if debug_mode else CXX_FLAGS
 
     layout = tomllib.loads(Path('config/layout.toml').read_text(encoding='utf-8'))
     if clean:
@@ -335,8 +341,8 @@ def configure(clean=False):
         ninja.variable('objcopy', quote_cmd(objcopy))
         ninja.variable('dvp_as', quote_cmd(dvp_as))
         ninja.variable('python', quote_cmd(python_exe))
-        ninja.variable('cflags', C_FLAGS)
-        ninja.variable('cxxflags', CXX_FLAGS)
+        ninja.variable('cflags', c_flags)
+        ninja.variable('cxxflags', cxx_flags)
         ninja.variable('asflags', AS_FLAGS)
         ninja.variable('ldflags', LD_FLAGS)
         ninja.variable('libgcc', libgcc)
@@ -398,7 +404,7 @@ def configure(clean=False):
                         compile_commands.append({
                             'directory': str(Path.cwd()),
                             'file': src_str,
-                            'arguments': [cc.as_posix(), *C_FLAGS.split(), '-c', src_str, '-o', obj],
+                            'arguments': [cc.as_posix(), *c_flags.split(), '-c', src_str, '-o', obj],
                         })
                     elif suffix.lower() == '.cpp':
                         is_mw = unit.startswith('mw/')
@@ -417,7 +423,7 @@ def configure(clean=False):
                         compile_commands.append({
                             'directory': str(Path.cwd()),
                             'file': src_str,
-                            'arguments': [cxx.as_posix(), *CXX_FLAGS.split(), *(extra.split() if extra else []), '-c', src_str, '-o', obj],
+                            'arguments': [cxx.as_posix(), *cxx_flags.split(), *(extra.split() if extra else []), '-c', src_str, '-o', obj],
                         })
                     else:
                         raise ValueError(f'Unsupported extension: {src}')
@@ -479,11 +485,16 @@ def configure(clean=False):
 
     write_file('compile_commands.json', json.dumps(compile_commands, indent=2) + '\n')
     print(f'Configured modern ps2dev GCC 15.2 build ({len(all_objs)} objects, {len(overlays)} overlays).')
+    if debug_mode:
+        print('Debug mode is ON (IMOQ_DEBUG_MODE). Run configure.py without --debug-mode for a normal build.')
     print('Run `ninja` to build ELF + overlays, or `ninja iso` to build build/IMOQ.iso.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--clean', action='store_true', help='remove previous build and extracted assets')
+    parser.add_argument('--debug-mode', action='store_true',
+                        help='build the debug mode: the party deals 9999 damage and takes none, Kite carries every Virus Core, '
+                             'and breakable enemies stay protect broken')
     args = parser.parse_args()
-    configure(args.clean)
+    configure(args.clean, args.debug_mode)

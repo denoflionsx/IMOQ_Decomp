@@ -25,6 +25,14 @@ The `IMOQ` branch drops Metrowerks CodeWarrior matching in favor of the modern `
 - Text written into fixed buffers goes through `imoq::CopyText`, `AppendText` and `FormatText` in [text.h](../include/imoq/text.h), which truncate instead of overflowing.
 - Engine-owned lists use the freestanding [imoq::Vector](../include/imoq/vector.h). Catalog accessors return `std::span`. Save records, CCS wire structures, disc sectors and DMA buffers retain their format and alignment requirements.
 
+## Debug mode
+
+`python configure.py --debug-mode` (then `ninja` / `ninja iso`) builds with `IMOQ_DEBUG_MODE` defined. This is a cheat build for testing progression; run `python configure.py` without the flag to go back to a normal build.
+
+- Kite and the party deal 9999 damage with every hit on an enemy or boss, and take no HP or SP damage (`ccChar::EntryAffect` in [common.cpp](../src/source/common.cpp)).
+- Enemies that can be protect broken break as soon as Kite has the bracelet and stay broken, so Data Drain is always available on them. This covers drainable field enemies and bosses whose protect is up ([common.cpp](../src/source/common.cpp), `ccChar::CalcReal`).
+- Kite carries 99 of every Virus Core (A–Z), refilled on a new game and on every load ([sdmng.cpp](../src/source/sdmng.cpp)).
+
 ## Overlay & Memory Layout
 
 [configure.py](../configure.py) generates a GNU LD linker script (`build/link.ld`) from [config/layout.toml](../config/layout.toml) that links the resident main program (`0x00100000`) and all four `MWo3` overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) in one pass at a shared overlay base address:

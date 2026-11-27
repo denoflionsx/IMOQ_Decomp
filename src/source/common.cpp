@@ -97,8 +97,62 @@ ccChar::~ccChar()
     }
 }
 
+#ifdef IMOQ_DEBUG_MODE
+namespace {
+
+// Character type bits (ccCharBaseParam::type)
+constexpr int kTypeSpc = 0x07;   // Kite and the other player characters
+constexpr int kTypeEnemy = 0xE0; // field enemies and bosses
+
+// Frames a debug-mode protect break shows its marker for; the timer is held inside it, so it never runs out
+constexpr short kDebugBreakHold = 239;
+constexpr short kProtectBreakFrames = 300;
+
+bool IsSpc(ccChar* c)
+{
+    return ccCheckTarget(c) && (c->base->type & kTypeSpc);
+}
+
+// Debug mode: the party takes no HP or SP damage, and every hit it lands on an enemy deals the maximum
+short DebugAffectAmount(ccChar* target, ccChar* source, short type, short amount)
+{
+    const bool hpDamage = type == 1 || type == 3;
+    const bool spDamage = type == 2 || type == 4;
+    if ((hpDamage || spDamage) && IsSpc(target)) {
+        return amount > 0 ? 0 : amount;
+    }
+    if (hpDamage && (target->base->type & kTypeEnemy) && IsSpc(source)) {
+        return imoq::kMaxDamage;
+    }
+    return amount;
+}
+
+// Debug mode: an enemy that can be protect broken (a drainable enemy, or a boss, with its protect
+// up and Kite holding the bracelet) breaks at once and stays broken.
+void DebugHoldProtectBreak(ccChar* c, short& count, short& pp, int maxPP, int effectSize)
+{
+    if (!saveData->plcol || maxPP < 0 || pp < 0 || c->condition.dead) {
+        return;
+    }
+    if (!count) {
+        count = kProtectBreakFrames;
+        pp = 0;
+        effProtect(c, 0, effectSize);
+        ccMenu->SetProtect(0, c);
+    }
+    else if (count == 1) {
+        count = kDebugBreakHold;
+    }
+}
+
+} // namespace
+#endif
+
 void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
 {
+#ifdef IMOQ_DEBUG_MODE
+    p0 = DebugAffectAmount(this, ch, t, p0);
+#endif
     if (ccCheckTarget(this) != 0) {
         if (!(base->type & 0xE0) || affectType != 13) {
             if (t == 5) {
@@ -394,6 +448,11 @@ void ccChar::CalcReal(int flag)
 
         ConditionBattleEffect();
         ccAddParamElement(&b->real, &b->temp, 32767, 0);
+#ifdef IMOQ_DEBUG_MODE
+        if (!flag && !ccCheckDrainEnemy(base->id)) {
+            DebugHoldProtectBreak(this, b->PPcount, b->PP, dt->maxPP, -1);
+        }
+#endif
         if (!flag && b->PPcount) {
             b->PPcount--;
             if (b->PPcount <= 0) {
@@ -416,6 +475,11 @@ void ccChar::CalcReal(int flag)
 
         ConditionBattleEffect();
         ccAddParamElement(&b->real, &b->temp, 32767, 0);
+#ifdef IMOQ_DEBUG_MODE
+        if (!flag) {
+            DebugHoldProtectBreak(this, b->PPcount, b->PP, dt->maxPP, base->id == 0 ? 1 : 2);
+        }
+#endif
         if (!flag && b->PPcount && b->PP >= 0) {
             b->PPcount--;
             if (b->PPcount <= 0) {
