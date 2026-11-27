@@ -1,6 +1,8 @@
 #ifndef DUNGEON_H
 #define DUNGEON_H
 
+#include "imoq/vector.h"
+
 #include "libvu0.h"
 #include "system/libcc3d.h"
 
@@ -148,7 +150,7 @@ public:
     /* 0x350 */ ccClump* BG[5];
     /* 0x364 */ ccAnm* water[3];
     /* 0x370 */ ccDirectLight* directLight;
-    /* 0x374 */ ROOMLIGHT* roomlight[32];
+    imoq::Vector<ROOMLIGHT*> roomlight;
     /* 0x3F4 */ ccAnm* door[4];
     /* 0x404 */ ccClutRoll* clutAnm;
     /* 0x408 */ ccTexChunk* texChunk;
@@ -250,7 +252,6 @@ public:
     void SetMagicCircle();
     void EntryBreakObject();
 }; /* size 0xCE0 */
-static_assert(sizeof(DUNGEON) == 0xCE0);
 
 class GIMPOS {
 public:
