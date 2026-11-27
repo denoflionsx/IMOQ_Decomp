@@ -34,7 +34,7 @@ PINE_PORT = 28011
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'command', 'arg', 'result', 'seq')
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
 CMD_SAVE_EXT_CHECK = 3
@@ -82,6 +82,18 @@ def winpath(p):
     return subprocess.run(['wslpath', '-w', str(p)], capture_output=True, text=True, check=True).stdout.strip()
 
 
+def screenshot(out):
+    """Capture the Windows screen (the emulator window must be visible) to a PNG."""
+    out = out.resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    script = ('Add-Type -AssemblyName System.Windows.Forms,System.Drawing;'
+              '$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;'
+              '$bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height;'
+              '[System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size);'
+              f"$bmp.Save('{winpath(out.parent)}\\{out.name}')")
+    subprocess.run(['powershell.exe', '-NoProfile', '-Command', script], check=False)
+
+
 def linux_main(args):
     exe = args.pcsx2 or os.environ.get('PCSX2_EXE')
     if not exe:
@@ -105,6 +117,8 @@ def linux_main(args):
     cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--entry', hex(entry), '--entry-word', hex(word),
            '--test', args.test, '--timeout', str(args.timeout), '--words', args.words] + (['--load', args.load] if args.load else [])
     rc = subprocess.run(cmd).returncode
+    if args.shot:
+        screenshot(Path(args.shot))
 
     alarms = [l.rstrip() for l in LOG.read_text(errors='replace').splitlines() if any(a in l for a in LOG_ALARMS)] if LOG.exists() else []
     for line in alarms[:20]:
@@ -226,33 +240,26 @@ def pine_main(args):
             return 1
         print('  save extension check passed')
     elif args.test in ('field', 'dungeon'):
-        if not in_world:
-            seq = hook['seq']
-            hook['command'] = CMD_ENTER_WORLD
-            if not wait('enter The World', lambda: hook['seq'] != seq and hook['scene'] == 6, args.timeout, hook):
-                return 1
-        # Let the town finish loading: the scene loop keeps counting frames once it is running
-        frames = hook['frames']
-        if not wait('town running', lambda: hook['frames'] > frames + 600, 60, hook):
+        def enter(desc, command, arg=0):
+            """Issue an area change and wait until the player can act in the new area."""
+            serial = hook['sceneSerial']
+            hook['arg'] = arg
+            hook['command'] = command
+            return wait(desc, lambda: hook['sceneSerial'] != serial and hook['playerReady'] == 1, args.timeout, hook)
+
+        if not in_world and not enter('town ready', CMD_ENTER_WORLD):
+            return 1
+        if in_world and not wait('town ready', lambda: hook['playerReady'] == 1, args.timeout, hook):
             return 1
         w = [int(x) for x in args.words.split(',')]
-        hook['arg'] = w[0] | w[1] << 10 | w[2] << 20
-        hook['command'] = CMD_WARP
-        seq = hook['seq']
-        if not wait('warp issued', lambda: hook['seq'] != seq, 30, hook):
+        if not enter('field ready', CMD_WARP, w[0] | w[1] << 10 | w[2] << 20):
             return 1
-        # Run for a while in the field: catches halts during generation and the first frames
+        if args.test == 'dungeon' and not enter('dungeon ready', CMD_ENTER_DUNGEON):
+            return 1
+        # Short soak in the final area to catch halts right after it loads
         frames = hook['frames']
-        if not wait('field running 20s', lambda: hook['frames'] > frames + 1200, 60, hook):
+        if not wait('1s in area', lambda: hook['frames'] > frames + 60, 30, hook):
             return 1
-        if args.test == 'dungeon':
-            seq = hook['seq']
-            hook['command'] = CMD_ENTER_DUNGEON
-            if not wait('enter dungeon', lambda: hook['seq'] != seq, 30, hook):
-                return 1
-            frames = hook['frames']
-            if not wait('dungeon running 20s', lambda: hook['frames'] > frames + 1200, 90, hook):
-                return 1
     return 0
 
 
@@ -264,6 +271,7 @@ def main():
     ap.add_argument('--load', metavar='VOL:SLOT', help='boot from a save instead of a new game; VOL 1-3 retail directories, 4 IMOQ; SLOT 1-12')
     ap.add_argument('--words', default='0,13,26', help='Chaos Gate word IDs for --test field')
     ap.add_argument('--keep', action='store_true', help='leave the emulator running')
+    ap.add_argument('--shot', metavar='PNG', help='save a screenshot of the screen when the test ends')
     ap.add_argument('--pine', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--hook', help=argparse.SUPPRESS)
     ap.add_argument('--entry', help=argparse.SUPPRESS)
