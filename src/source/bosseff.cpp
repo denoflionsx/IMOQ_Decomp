@@ -1864,11 +1864,12 @@ ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(sceVu0FVECTOR* POS, float r
 
     NowPos = new float[INnum][4];
 
-    for (no = 0; no < INnum; no++) {
-        Pgptemp[no] = 0;
-        Pgptemp2[no] = 0;
-        Pgptemp3[no] = 0;
-    }
+    Pgptemp.clear();
+    Pgptemp2.clear();
+    Pgptemp3.clear();
+    Pgptemp.resize(INnum, nullptr);
+    Pgptemp2.resize(INnum, nullptr);
+    Pgptemp3.resize(INnum, nullptr);
 
     for (no = 0; no < INnum; no++) {
         Pgptemp2[no] = new ccParticleGenerator(&MissileSmokeGenerator[6], &MissileSmokeForceField[5], 0, 0, 0);
