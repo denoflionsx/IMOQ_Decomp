@@ -3463,7 +3463,7 @@ void WORLD_MAN::SetEventData()
                     eventMng->SetEventPos(now->gimname[i].floor, now->gimname[i].index, now->gimname[i].kind, dirc, dmy);
                     break;
                 case 3:
-                    if (now->gimname[i].kind >= 7 && now->gimname[i].kind < 27) {
+                    if (now->gimname[i].kind >= 7 && now->gimname[i].kind - 7 < std::ssize(warpPoint)) {
                         dmy[0] = now->gimname[i].x;
                         dmy[1] = now->gimname[i].y;
                         dmy[2] = 0.0f;

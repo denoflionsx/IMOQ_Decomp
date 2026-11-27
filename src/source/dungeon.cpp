@@ -7906,42 +7906,34 @@ normal:
 
     if (isEventArea && (isEventArea != 88 || !(saveData->eventFlag[260] & 0x4000000000000000L))) {
         roomdata = FindEditRoom(edit, level, here);
-        if (next == roomdata->next0 && roomdata->nFlag) {
-            sceVu0CopyVector(nxt, worldman->warpPoint[roomdata->nFlag - 1].pos);
+        // Each exit's warp flag is a 1-based warp point index; retail tested the east and
+        // west flags crosswise, reading warpPoint[-1] when only one of them was set.
+        const auto warpTo = [&](int flag) {
+            if (flag <= 0 || flag > std::ssize(worldman->warpPoint)) {
+                return false;
+            }
+            sceVu0CopyVector(nxt, worldman->warpPoint[flag - 1].pos);
             if (isEventArea == 52) {
                 nxt[3] = 0.0f;
             }
-            next = worldman->warpPoint[roomdata->nFlag - 1].block;
+            next = worldman->warpPoint[flag - 1].block;
             worldman->warpFlag = 1;
-        }
-
-        else if (next == roomdata->next1 && roomdata->sFlag) {
-            sceVu0CopyVector(nxt, worldman->warpPoint[roomdata->sFlag - 1].pos);
-            if (isEventArea == 52) {
-                nxt[3] = 0.0f;
+            return true;
+        };
+        const int exits[][2] = {
+            { roomdata->next0, roomdata->nFlag },
+            { roomdata->next1, roomdata->sFlag },
+            { roomdata->next2, roomdata->wFlag },
+            { roomdata->next3, roomdata->eFlag },
+        };
+        int exitFlag = 0;
+        for (const auto& exit : exits) {
+            if (next == exit[0] && exit[1]) {
+                exitFlag = exit[1];
+                break;
             }
-            next = worldman->warpPoint[roomdata->sFlag - 1].block;
-            worldman->warpFlag = 1;
         }
-
-        else if (next == roomdata->next2 && roomdata->eFlag) { // Retail bug: tests eFlag but uses wFlag
-            sceVu0CopyVector(nxt, worldman->warpPoint[roomdata->wFlag - 1].pos);
-            if (isEventArea == 52) {
-                nxt[3] = 0.0f;
-            }
-            next = worldman->warpPoint[roomdata->wFlag - 1].block;
-            worldman->warpFlag = 1;
-        }
-
-        else if (next == roomdata->next3 && roomdata->wFlag) {
-            sceVu0CopyVector(nxt, worldman->warpPoint[roomdata->eFlag - 1].pos);
-            if (isEventArea == 52) {
-                nxt[3] = 0.0f;
-            }
-            next = worldman->warpPoint[roomdata->eFlag - 1].block;
-            worldman->warpFlag = 1;
-        }
-        else {
+        if (!warpTo(exitFlag)) {
             goto offset;
         }
     }
