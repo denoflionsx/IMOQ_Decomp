@@ -689,11 +689,11 @@ void MailList_control::WriteTitle(int breakRemit)
             mail = *theIterator;
 
             if (mailNO == counter + breakRemit) {
-                strcat(colortitle, mail->title);
+                imoq::AppendText(colortitle, mail->title);
                 kanji[n].SetPos(139.0f, counter * 17 + 48);
                 kanji[n].Disp(colortitle);
 
-                strcat(colorfrom, mail->from);
+                imoq::AppendText(colorfrom, mail->from);
                 (kanji + n)[1].SetPos(20.0f, counter * 17 + 48);
                 (kanji + n)[1].Disp(colorfrom);
 

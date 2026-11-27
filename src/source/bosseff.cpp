@@ -1025,7 +1025,7 @@ ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBos
         for (i = 0; i < std::ssize(nameTbl); i++) {
             obj = (ccObj*)GetSubst(EffAnm2, nameTbl[i]);
             imoq::CopyText(buff, cltTbl[i]);
-            strcat(buff, "c1");
+            imoq::AppendText(buff, "c1");
             clut = static_cast<ccClutChunk*>(Effccsc->GetChunkAdrsF(buff, 0));
             obj->Duplicate(0x2000);
             if (obj->model) {

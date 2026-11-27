@@ -854,8 +854,8 @@ int strFileOpen(StrFile* file, char* filename)
     imoq::CopyText(fn2, filename);
     strupr(fn2);
     imoq::CopyText(fn, "\\PSS\\");
-    strcat(fn, fn2);
-    strcat(fn, ";1");
+    imoq::AppendText(fn, fn2);
+    imoq::AppendText(fn, ";1");
 
     if (file->isOnCD) {
         if (!isStrFileInit) {

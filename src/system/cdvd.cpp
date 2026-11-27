@@ -120,10 +120,10 @@ void ccLoadModule(char* name, int args, char* argp)
     imoq::CopyText(module, "cdrom0:\\MODULES\\");
     imoq::CopyText(tmp, name);
 
-    strcat(tmp, ";1");
+    imoq::AppendText(tmp, ";1");
     strupr(tmp);
 
-    strcat(module, tmp);
+    imoq::AppendText(module, tmp);
     while (sceSifLoadModule(module, args, argp) < 0) {
     }
 }

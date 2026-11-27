@@ -180,7 +180,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     }
 
     imoq::CopyText(iconsysname, fname);
-    strcat(iconsysname, "/icon.sys");
+    imoq::AppendText(iconsysname, "/icon.sys");
     fd = sceMcOpen(portNum, 0, iconsysname, 0x203);
     while (sceMcSync(1, 0, &fd) == 0) {
         ccBreathThread(1);
@@ -233,8 +233,8 @@ int ccMcard::MakeDir(int portNum, int slot)
         ccCd->Read2(lsn, size, buf);
         imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
         imoq::CopyText(writeFile, dirName);
-        strcat(writeFile, "/");
-        strcat(writeFile, iconName[i + kUnifiedSaveDirIndex * 3]);
+        imoq::AppendText(writeFile, "/");
+        imoq::AppendText(writeFile, iconName[i + kUnifiedSaveDirIndex * 3]);
         ret = sceMcOpen(portNum, 0, writeFile, 0x203);
         if (ret == 0) {
             while (sceMcSync(1, 0, &fd) == 0) {
@@ -321,9 +321,9 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
 
     imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
     imoq::CopyText(openFile, dirName);
-    strcat(openFile, "/");
+    imoq::AppendText(openFile, "/");
 
-    strcat(openFile, mcFname[fileNum + 1]);
+    imoq::AppendText(openFile, mcFname[fileNum + 1]);
     ret = sceMcOpen(portNum, slot, openFile, 0x203);
     if (ret == 0) {
         while (sceMcSync(1, 0, &fd) == 0) {
@@ -387,7 +387,7 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
     errCode = 0;
 
     imoq::CopyText(openFile, mcDirName[kUnifiedSaveDirIndex]);
-    strcat(openFile, mcDirName[kUnifiedSaveDirIndex]);
+    imoq::AppendText(openFile, mcDirName[kUnifiedSaveDirIndex]);
 
     ret = sceMcOpen(portNum, slot, openFile, 0x203);
     if (ret == 0) {
@@ -456,9 +456,9 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
     }
 
     imoq::CopyText(openFile, mcDirName[vol - 1]);
-    strcat(openFile, "/");
+    imoq::AppendText(openFile, "/");
 
-    strcat(openFile, mcFname[fileNum + 1]);
+    imoq::AppendText(openFile, mcFname[fileNum + 1]);
     ret = sceMcOpen(portNum, slot, openFile, 3);
     if (ret == 0) {
         while (sceMcSync(1, 0, &fd) == 0) {
@@ -521,7 +521,7 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
     errCode = 0;
 
     imoq::CopyText(openFile, mcDirName[vol - 1]);
-    strcat(openFile, mcDirName[vol - 1]);
+    imoq::AppendText(openFile, mcDirName[vol - 1]);
 
     ret = sceMcOpen(portNum, slot, openFile, 1);
     if (ret == 0) {

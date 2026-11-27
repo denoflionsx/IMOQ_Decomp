@@ -1744,7 +1744,7 @@ void wavPlay()
 
         imoq::CopyText(vBank.fName, "cdrom0:\\VOICE\\");
 
-        strcat(vBank.fName, "BGM.BIN");
+        imoq::AppendText(vBank.fName, "BGM.BIN");
 
         sewordCmd(0x80F0, (spointer)&vBank);
 

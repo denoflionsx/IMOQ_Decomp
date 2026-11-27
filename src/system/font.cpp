@@ -8,6 +8,7 @@
 #include "system/sysmem.h"
 #include "system/system.h"
 #include "system/oakdebug.h"
+#include "imoq/text.h"
 
 namespace {
 

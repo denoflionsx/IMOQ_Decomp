@@ -415,7 +415,7 @@ void Web_control::WriteList()
 
         kh = 16.5f * n;
         if (listNO == n + MinMax) {
-            strcat(colortitle, Temphtml->title);
+            imoq::AppendText(colortitle, Temphtml->title);
             kanji[n].OffCtrl(0x10);
             kanji[n].SetPos(44.0f, kh + 5.0f);
             kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);

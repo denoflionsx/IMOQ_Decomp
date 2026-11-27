@@ -1072,8 +1072,8 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
         imoq::CopyText(m_timeRankTime[rank], "Time:   ");
         imoq::CopyText(m_timeRankName[rank], "Player: ");
 
-        strcat(m_timeRankTime[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][1]);
-        strcat(m_timeRankName[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][0]);
+        imoq::AppendText(m_timeRankTime[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][1]);
+        imoq::AppendText(m_timeRankName[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][0]);
 
         m_sentenceTbl[i] = m_timeRankTime[rank];
         m_sentenceTbl[(int)(i + 1)] = m_timeRankName[rank];
