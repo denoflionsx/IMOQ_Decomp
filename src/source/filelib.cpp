@@ -308,12 +308,10 @@ void UngzipTh(ccTscb* tsm)
     }
 }
 
-static void ccFileListLoad(void* data)
+// The loading itself, in its own function so its locals (and the heap memory they own) are gone
+// before the thread parks: a deleted thread's stack is never unwound.
+static void LoadSceneFiles(ccTscb* tsm)
 {
-    ccTscb* tsm = static_cast<ccTscb*>(data);
-    tsm->name = const_cast<char*>("FILE_LOAD");
-    tsm->mask |= 0x16;
-
     imoq::Vector<PendingRead> pending;
     for (unsigned int i = 0; i < g_sceneList.size(); ++i) {
         auto& req = g_sceneList[i];
@@ -401,6 +399,15 @@ static void ccFileListLoad(void* data)
     if (ccSnd) {
         ccSnd->wordsOffFlag = 0;
     }
+}
+
+static void ccFileListLoad(void* data)
+{
+    ccTscb* tsm = static_cast<ccTscb*>(data);
+    tsm->name = const_cast<char*>("FILE_LOAD");
+    tsm->mask |= 0x16;
+
+    LoadSceneFiles(tsm);
     tsm->param[0] = 0;
 
     for (;;) {

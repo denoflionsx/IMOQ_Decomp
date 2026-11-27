@@ -3,15 +3,15 @@
 
 void* operator new[](usize size)
 {
-    return ::operator new(size);
+    return ccAllocateFrom(0, size, 0, __builtin_return_address(0));
 }
 
 void* operator new(usize size, std::align_val_t align)
 {
-    return ccMemalign(static_cast<unsigned int>(align), size);
+    return ccAllocateFrom(static_cast<unsigned int>(align), size, 0, __builtin_return_address(0));
 }
 
 void* operator new[](usize size, std::align_val_t align)
 {
-    return ccMemalign(static_cast<unsigned int>(align), size);
+    return ccAllocateFrom(static_cast<unsigned int>(align), size, 0, __builtin_return_address(0));
 }
