@@ -194,9 +194,7 @@ void FIREFLY::Init(ccStream* c, char* name, char* name2, int l)
 void FIREFLY::Init(ccStream* c, int l)
 {
     int i;
-    float scale;
     float tp; // Unused
-    scale = 0.6f;
 
     hack = 1;
 

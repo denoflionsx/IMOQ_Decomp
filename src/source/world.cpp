@@ -2287,8 +2287,6 @@ void WORLD::Init()
 {
     int i;
     int j;
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     ccObj* obj;
     int r;
     int g;
@@ -2952,7 +2950,6 @@ inline void SetUVOf(ccObj* o, float u, float v, int n)
 void WORLD::DrawBG()
 {
     static float v = 0.0f;
-    static float v2 = 1.0f;
 
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     ccMaterial* mat;
@@ -3260,7 +3257,6 @@ void WORLD::DrawEffect()
     sceVu0FVECTOR expPos;
     sceVu0FVECTOR expSpd;
     sceVu0FMATRIX lmat;
-    static int sleep = 0;
 
     cameraGetPos(camPos, camID);
     if (weather == 2 || weather == 3) {
@@ -3530,8 +3526,6 @@ void WORLD::Draw()
     worldman->SetActiveLayer(3);
 
     if (worldman->CheckLensFlare()) {
-        float dist[6] = { 0.2f, 0.3f, 0.5f, 0.55f, 0.75f, 0.8f };
-
         char* dmynameP[7] = { "DMY_sfp7lig_1point", "DMY_sfp7lig_2point", "DMY_sfp7lig_3point", "DMY_sfp7lig_4point",
                               "DMY_sfp7lig_5point", "DMY_sfp7lig_6point", "DMY_sfp7lig_7point" };
 
@@ -3632,8 +3626,6 @@ void WORLD::AddCenter(float x, float y)
 {
     int skip;
 
-    sceVu0FVECTOR ls = { 0.0f, 0.0f, 2000.0f, 0.0f };
-    sceVu0FVECTOR le = { 0.0f, 0.0f, -100.0f, 0.0f };
     skip = 0;
     ofs_x += x;
     ofs_y += y;
@@ -3833,8 +3825,6 @@ void WORLD::SetSpecialObj()
 {
     int i;
     int j;
-    int k;
-    int idx;
     ccSubstSearchResult result;
     ccCoord* coord;
     sceVu0FVECTOR pos;
@@ -4078,7 +4068,6 @@ void WORLD::SetCover()
 {
     int i;
     int j;
-    int err;
     FCOVER* fc;
     float xpos;
     float ypos;
@@ -4326,7 +4315,6 @@ void WORLD::SetLake(FOBJECT_TABLE* tbl)
     int j;
     int x;
     int y;
-    int cnt;
     int idx;
     FOBJECT_INFO_TABLE* ptr;
     ptr = tbl->p;
@@ -4570,12 +4558,10 @@ void WORLD::DrawSteam(int flag)
     static int life = 0;
     static int sleep = 0;
     static int num;
-    static float step = 0.5f;
     static sceVu0FVECTOR pos;
 
     if (!flag) {
         sleep = 0;
-        step = 0.5f;
         num = 0;
         return;
     }

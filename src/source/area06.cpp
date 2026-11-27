@@ -52,7 +52,6 @@ EVENTAREA06::EVENTAREA06()
     ccDistantLight* dist;
     ccOmniLight* omni;
 
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     ccDummyPosRotChunk* dmy;
     int r;
     int g;

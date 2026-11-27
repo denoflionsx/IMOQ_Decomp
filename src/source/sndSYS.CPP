@@ -1156,7 +1156,6 @@ static int rpcInit2()
 int ccSndCmd3(int command, spointer data)
 {
     int rsize;
-    int mode;
     int sifCheck;
     int test = 0;
     int waitCnt;
@@ -1497,7 +1496,6 @@ unsigned char rpc4called;
 int sewordCmd2(int command, void* dataAdrs, int dataSize)
 {
     int sifCheck;
-    int waitCnt;
 
     if (rpc4called) {
         return sbuff4[0];

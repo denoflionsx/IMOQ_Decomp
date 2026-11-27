@@ -72,9 +72,6 @@ ccChar* ccEntryGimFood(ccEntry* ent)
 
 static void ccDestGimFood(ccEntryObj* obj)
 {
-    ccGimFood* gw;
-
-    gw = (ccGimFood*)obj;
 }
 
 ccGimFood::ccGimFood(ccEntry* ent)

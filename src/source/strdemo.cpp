@@ -1728,19 +1728,11 @@ static void Func_str9001(ccTscb* tscb)
 {
     ccStream* ccs;
     ccStrEffectCtrl* ectrl;
-    ccRasterNoizeSDM_sc* rn;
-    ccScFade_sc* fd;
-    ccBufferSampling_sc* bs;
-    ccBufferReverce_sc* br;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     ccs = (ccStream*)GetParam(tscb, 0);
 
     ectrl = new ccStrEffectCtrl(ccs);
-    rn = ectrl->rn;
-    fd = ectrl->fd;
-    bs = ectrl->bs;
-    br = ectrl->br;
 
     while (!GetParam(tscb, 1)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
@@ -1911,7 +1903,6 @@ static void Func_str7100(ccTscb* tscb)
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
     ccRasterNoizeSDM_sc* rn = ectrl->rn;
-    ccScFade_sc* fd = ectrl->fd;
     ccBufferSampling_sc* bs = ectrl->bs;
     ccBufferReverce_sc* br = ectrl->br;
     ccAnmNote* eventExNote;
@@ -1968,7 +1959,6 @@ static void Func_str0001(ccTscb* tscb)
     ccRasterNoizeSDM_sc* rn;
     ccScFade_sc* fd;
     ccBufferSampling_sc* bs;
-    ccBufferReverce_sc* br;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     unsigned int tim;
@@ -1982,7 +1972,6 @@ static void Func_str0001(ccTscb* tscb)
     rn = ectrl->rn;
     fd = ectrl->fd;
     bs = ectrl->bs;
-    br = ectrl->br;
 
     bs->layer = static_cast<ccLayer*>(ccs->GetSubstAdrsF("LYR_jm", 0));
 
@@ -2166,10 +2155,7 @@ static void Func_str0240(ccTscb* tscb)
     ccObj* kite;
     int hitRotCnt;
     ccStrEffectCtrl* ectrl;
-    ccRasterNoizeSDM_sc* rn;
     ccScFade_sc* fd;
-    ccBufferSampling_sc* bs;
-    ccBufferReverce_sc* br;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     unsigned int tim;
@@ -2182,10 +2168,7 @@ static void Func_str0240(ccTscb* tscb)
     hitRotCnt = 0;
 
     ectrl = new ccStrEffectCtrl(ccs);
-    rn = ectrl->rn;
     fd = ectrl->fd;
-    bs = ectrl->bs;
-    br = ectrl->br;
 
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
@@ -2706,7 +2689,6 @@ static void Func_str0580(ccTscb* tscb)
     ccScFade_sc* fd = ectrl->fd;
     ccBufferSampling_sc* bs = ectrl->bs;
     ccBufferReverce_sc* br = ectrl->br;
-    ccBufferShade_sc* sd = ectrl->sd;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
@@ -2975,19 +2957,13 @@ static void Func_str0090(ccTscb* tscb)
 {
     ccStream* ccs;
     ccStrEffectCtrl* ectrl;
-    ccRasterNoizeSDM_sc* rn;
-    ccScFade_sc* fd;
     ccBufferSampling_sc* bs;
-    ccBufferReverce_sc* br;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     ccs = (ccStream*)GetParam(tscb, 0);
 
     ectrl = new ccStrEffectCtrl(ccs);
-    rn = ectrl->rn;
-    fd = ectrl->fd;
     bs = ectrl->bs;
-    br = ectrl->br;
     ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
 
     while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
@@ -3108,10 +3084,8 @@ static void Func_str0305(ccTscb* tscb)
 {
     ccStream* ccs;
     ccStrEffectCtrl* ectrl;
-    ccRasterNoizeSDM_sc* rn;
     ccScFade_sc* fd;
     ccBufferSampling_sc* bs;
-    ccBufferReverce_sc* br;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     unsigned int tim;
@@ -3121,10 +3095,8 @@ static void Func_str0305(ccTscb* tscb)
     }
 
     ectrl = new ccStrEffectCtrl(ccs);
-    rn = ectrl->rn;
     fd = ectrl->fd;
     bs = ectrl->bs;
-    br = ectrl->br;
 
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
@@ -3163,7 +3135,6 @@ static void Func_str0110(ccTscb* tscb)
     ccStream* ccs;
     ccStrEffectCtrl* ectrl;
     ccRasterNoizeSDM_sc* rn;
-    ccScFade_sc* fd;
     ccBufferSampling_sc* bs;
     ccBufferReverce_sc* br;
     ccAnmNote* eventExNote;
@@ -3172,7 +3143,6 @@ static void Func_str0110(ccTscb* tscb)
 
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
-    fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
     ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
@@ -3348,16 +3318,13 @@ static void Func_str0130(ccTscb* tscb)
     ccStream* ccs;
     ccView* view;
     ccStrEffectCtrl* ectrl;
-    ccRasterNoizeSDM_sc* rn;
     ccs = (ccStream*)GetParam(tscb, 0);
     view = ccs->defaultLayer[0].view;
     view->SetFrame(0.0f, 48.0f, strViewWidth, strViewHeight - 96.0f, strViewWidth / 2.0f, strViewHeight / 2.0f, 0.75f, 0.75f);
 
     ectrl = new ccStrEffectCtrl(ccs);
-    rn = ectrl->rn;
     ccScFade_sc* fd = ectrl->fd;
     ccBufferSampling_sc* bs = ectrl->bs;
-    ccBufferReverce_sc* br = ectrl->br;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     unsigned int tim;

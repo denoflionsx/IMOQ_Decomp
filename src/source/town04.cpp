@@ -79,8 +79,6 @@ ROOTTOWN04::ROOTTOWN04()
     sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    sceVu0FVECTOR pos = { 0.0f, 4200.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
     townCode = 3;
     cloudFlag = 0;
@@ -660,7 +658,6 @@ void ROOTTOWN04::DrawMap()
 void ROOTTOWN04::Draw()
 {
     int i;
-    static float u = 0.0f;
     sceVu0FVECTOR camPos;
 
     if (!cloudFlag) {

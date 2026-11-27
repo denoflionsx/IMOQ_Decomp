@@ -237,7 +237,6 @@ int kyviaGomora::GetAttribute()
 // Set up by attribute; starts at the core or a departure path
 int kyviaGomora::StartInit()
 {
-    int CharFlg;
     int flg;
     int n;
     sceVu0FVECTOR DmyPos;

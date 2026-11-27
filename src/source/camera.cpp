@@ -68,7 +68,6 @@ static void SetSysView(ccLayer* layer, ccCam* c)
 
 void ccThCamera(void* data)
 {
-    int i;
     int area;
     ccTscb* tsm;
 
@@ -994,8 +993,6 @@ void cameraSoftReset()
 
 void cameraSoftResetParam(short dz, short dx, float dist)
 {
-    CAMERA* cp;
-    float dd;
     float df;
 
     if (dist == -1.0f) {
@@ -1023,7 +1020,6 @@ void cameraSoftResetParam(short dz, short dx, float dist)
         }
     }
 
-    cp = &tcam;
     tcam.rot[2] = DEG2RAD(dz);
     tcam.rot[0] = DEG2RAD(dx);
     tcam.deg[0] = dz;

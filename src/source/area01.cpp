@@ -35,8 +35,6 @@ EVENTAREA01::EVENTAREA01()
     sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     ccs = ccStream::GetCCSAdrs("se1_1");
     r = 30;

@@ -648,7 +648,6 @@ int ccPucciguso::ControlMove()
     float sp;
     float dd;
     float pow;
-    float pow2;
     signed short xx;
     signed short yy;
     signed short jd;
@@ -676,7 +675,6 @@ int ccPucciguso::ControlMove()
     dd = PI;
     deg = RAD2DEG(dd + dirc[2]) - 0x8000;
     pow = PadLeverPower(ccSys->pad[0].powL);
-    pow2 = ccSys->pad[0].powR;
     if (pauseSW == 1) {
         pow = 0.0f;
     }
@@ -1194,9 +1192,6 @@ void ccPucciguso::MapLoopAdjustPos()
 
 void ccPucciguso::CameraPosCalc()
 {
-    float CamOffset;
-
-    CamOffset = posView[2]; // Unused
     sceVu0CopyVector(posView, pos);
     posView[2] += 190.0f;
     posView[3] = 1.0f;
@@ -1335,13 +1330,10 @@ void ccPucciguso::PawSmoke(float d, int mask)
 void ccPucciguso::DrawPG()
 {
     float rate;
-    signed short conCol;
     int near;
-    float limit;
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
 
-    limit = cloak;
     worldman->SetActiveLayer(5);
     if (affectColorRate) {
         affectColorRate += affectColorCnt;

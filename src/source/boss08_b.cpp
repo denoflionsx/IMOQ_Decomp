@@ -650,11 +650,8 @@ int ccBoss08_b::ExecPatternIndex(int* _patTbl, int _index)
 {
     int index;
     int pattern;
-    int af;
-    short an;
     index = _index;
     pattern = _patTbl[index++];
-    af = 1;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -1328,7 +1325,6 @@ void ccBoss08_b::OnThinkBodyPress()
     case 3: {
         if (count <= 60) {
             BODYELEMENT_T* elm;
-            int half;
             sceVu0FVECTOR tposP;
             sceVu0FVECTOR elmPosP;
             int i;
@@ -1871,7 +1867,6 @@ void ccBoss08_b::_EntryElement()
     sceVu0FVECTOR ep;
     sceVu0FVECTOR v;
     int i;
-    int n;
     BODYELEMENT_T* tbl;
     sceVu0FVECTOR offset;
     sceVu0FMATRIX mat;
@@ -1922,7 +1917,6 @@ void ccBoss08_b::_EntryElement()
 // Also advances them; returns whether any were drawn
 int ccBoss08_b::_DrawElement()
 {
-    ENTRYAFTERIMAGE_T* eai;
     BODYELEMENT_T* tbl;
     int i;
     float dist;

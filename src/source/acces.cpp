@@ -416,7 +416,6 @@ void Acces_control::SetLength()
     float Temp;
     float x;
     float y;
-    float moveY;
     float Len;
     T = (float)(Numremit << 4) / (float)(WallNumber << 4);
 

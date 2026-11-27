@@ -306,7 +306,6 @@ static void defMain(void*)
 
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
 {
-    unsigned int ctrlmask = 0x6000;
     unsigned char* put_ptr;
     unsigned char* get_ptr;
     int putsize;
@@ -316,9 +315,6 @@ static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
     int count;
     int proceed;
     int isStarted = 0;
-    unsigned int button_old = 0;
-    unsigned int pushed = 0;
-    int isPaused = 0;
 
     while (writerest > 4 && videoDecGetState(vd) != 3) {
         if (ccSys->pad[0].push && vd->mpeg.frameCount > 10) {
@@ -550,7 +546,6 @@ void setImageTag(unsigned int* tags, void* image, int index, int image_w, int im
     unsigned int dbp;
     unsigned int dbw;
     unsigned int dpsm;
-    unsigned int dir;
     unsigned int dsax;
     unsigned int dsay;
     unsigned int rrw;
@@ -574,7 +569,6 @@ void setImageTag(unsigned int* tags, void* image, int index, int image_w, int im
     if (index == 0) {
         dbw = 12;
         dpsm = 0;
-        dir = 0;
         dsax = 0;
         dsay = 0;
         rrw = 16;

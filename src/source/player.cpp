@@ -108,7 +108,6 @@ void ccThPlayer(void* data)
 {
     ccTscb* tsm;
     ccPlayer* pw;
-    int cmd;
 
     tsm = (ccTscb*)data;
     tsm->name = "PLAYER";

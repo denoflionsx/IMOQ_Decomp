@@ -1935,7 +1935,6 @@ void ccStream::Decode_Clut()
     int f;
     unsigned int d;
     unsigned int alpha;
-    int j;
     ccChunkIndex* index;
     ccClutChunk* chunk;
 

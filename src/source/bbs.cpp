@@ -60,7 +60,6 @@ static inline void BlinkMark(ccScrollMark* m, float y)
 static int ccStrRangeCopy(char* pDst, const char* pSrc, int nbegin, int nsize)
 {
     int buffindex;
-    int i;
     int nstart;
     int nlast;
 
@@ -367,7 +366,6 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     int rmax;
     ccKanji* kanjiTmp;
     int maxline;
-    int copySize;
     char strbuff[128];
     char* sentence;
     my = 216;
@@ -613,10 +611,6 @@ void ccThBBSCtrl::InitMessagePage()
 void ccThBBSCtrl::DrawMessagePage()
 {
     int i;
-    int tx;
-    int ty;
-    int vlx;
-    int vly;
     int mx;
     int my;
     int dateX;

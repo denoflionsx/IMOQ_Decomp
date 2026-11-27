@@ -557,7 +557,6 @@ void Web_control::DrawPage()
 
 void Web_control::SetWebLength()
 {
-    float h;
     float T;
     float Temp;
     float x;

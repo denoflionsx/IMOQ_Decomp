@@ -1278,7 +1278,6 @@ void ccDtMenu::ScreenMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
     int n;
-    char* str;
     float x;
     float y;
 

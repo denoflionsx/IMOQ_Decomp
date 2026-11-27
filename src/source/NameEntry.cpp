@@ -174,9 +174,7 @@ void NameEntry_Control::MoveCur()
 
 void NameEntry_Control::NormalMoveCur()
 {
-    unsigned char MenuFlg;
     unsigned char PushFlg;
-    MenuFlg = 0;
     PushFlg = 0;
 
     if (CurRepeat(0x1000)) {
@@ -954,7 +952,6 @@ void NameEntry_Control::KanjiDraw()
     char TempList[80];
     NameBlockL EntEndList;
     unsigned char NameFlg;
-    unsigned char MenuFlg;
     unsigned char EntEndFlg;
     unsigned char MsgFlg;
     unsigned char AffName;
@@ -971,7 +968,6 @@ void NameEntry_Control::KanjiDraw()
     pointX = 0;
     pointY = 0;
     NameFlg = 0;
-    MenuFlg = 0;
     EntEndFlg = 0;
     MsgFlg = 0;
     AffName = 0;

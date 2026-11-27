@@ -649,7 +649,6 @@ static void calcLeafPos(float* pos, float* direc, float range, float speed)
 {
     float r;
 
-    sceVu0FVECTOR cp = { 0.0f, 0.0f, 0.0f, 1.0f };
     pos[0] = fieldrand(100);
     pos[1] = fieldrand(100);
     pos[0] -= 50.0f;

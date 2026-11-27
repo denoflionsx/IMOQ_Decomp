@@ -126,12 +126,10 @@ EVENTAREAB8::EVENTAREAB8()
     ccDistantLight* dist;
     ccOmniLight* omni;
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
     ccDummyPosRotChunk* dmy;
     sceVu0FVECTOR pos2;
     ccCoord* coord = nullptr;
-    sceVu0FVECTOR diff;
     for (j = 0; j < 10; ++j) {
         for (i = 0; i < 10; ++i) {
             floatRockPos[i][j] = 0;
@@ -605,8 +603,6 @@ void EVENTAREAB8::UpdateDisc()
 void EVENTAREAB8::Draw()
 {
     int flg;
-
-    static int rockflg = 1;
 
     if (game->field != 12) {
         DrawBG();

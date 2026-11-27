@@ -31,8 +31,6 @@ ROOTTOWN06::ROOTTOWN06()
     sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    sceVu0FVECTOR pos = { 0.0f, 4200.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
     townCode = 5;
 

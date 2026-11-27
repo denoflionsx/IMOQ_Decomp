@@ -2800,7 +2800,6 @@ void ccBoss03Leaf::Main()
 void ccBoss03Leaf::PreDrawAnm()
 {
     // Unused
-    ccBoss03* parent = (ccBoss03*)master;
     switch (actNum) {
     case 19:
         anm->SetLocalTp(1.0f);

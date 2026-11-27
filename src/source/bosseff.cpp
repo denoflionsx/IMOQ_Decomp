@@ -886,7 +886,6 @@ void ccEffSamonRing::SetModel(int Mode)
 
 ccEffSamonRing::ccEffSamonRing(float* VP, float* VR, float* VS, int Mode)
 {
-    int ClutFlg;
     ccClutChunk* tempChunk;
     ccClutChunk* old;
     EnyFlg = 0;
@@ -1249,7 +1248,6 @@ ccBossEffLightningMissile::~ccBossEffLightningMissile()
 ccBossEffLightningMissile::ccBossEffLightningMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
     char* CMPSTR;
-    char* ANMSTR;
 
     t = 0.0f;
     EnyFlg = 0;
@@ -1312,9 +1310,8 @@ ccBossEffLightningMissile::ccBossEffLightningMissile(sceVu0FVECTOR* vec, int Mod
 void ccBossEffLightningMissile::Draw()
 {
     sceVu0FVECTOR PosP, TPosP, tempRot, Tscale;
-    float Spoint, Tpoint;
+    float Tpoint;
     // Unused
-    Spoint = 1.0f;
 
     Tpoint = 0.015f;
     ClearVector(PosP);
@@ -1909,12 +1906,9 @@ void ccBossEffMeteoriteMissile::Draw()
     sceVu0FVECTOR tempRot;
     sceVu0FVECTOR Tscale;
     int no;
-    float Spoint;
-    float Tpoint;
     ccParticleGenerator* gp;
     ccParticleGenerator* killgp;
     ccParticleGenerator* killgp2;
-    ccParticleGenerator* killgp3;
     sceVu0FVECTOR rot;
     int v;
     sceVu0FVECTOR dmy; // Unused
@@ -2307,7 +2301,6 @@ void ccBossEffThunderbolt::Draw()
 
 ccBossEffLight::ccBossEffLight(float* vec, int setmode, int settime, int setdelay)
 {
-    sceVu0FVECTOR amb = { 0.4f, 0.4f, 0.4f, 2.0f };
     sceVu0FMATRIX Matrix;
     sceVu0FMATRIX tempMatrix;
 
@@ -2582,7 +2575,6 @@ ccBossEffMagicalBall::~ccBossEffMagicalBall()
 void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur, ccBossEffMissileCB func)
 {
     char* AnmStr = "ANM_ex31exp3";
-    char* CmpStr;
     char* PlaStr = "EFF_x007";
     char* ClutStr = "CLT_x007c1";
     int n;
@@ -4663,7 +4655,6 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
     ccClutChunk* cltFoton;
     sceVu0FVECTOR pos;
     sceVu0FMATRIX mat;
-    float height;
     ccParticleForceFieldParam* ff;
 
     n = num;
@@ -4689,7 +4680,6 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
     ccscPtcl = ccStream::GetCCSAdrs("particle");
     cltFoton = static_cast<ccClutChunk*>(ccscPtcl->GetChunkAdrsF(cltChar, 0));
     // Unused
-    height = dirc[3];
     for (i = 0; i < num; foton++, i++) {
         eff = new ccEff(ccscPtcl, "EFF_x000", 1);
         eff->tex.clutChunk = cltFoton;
@@ -4913,7 +4903,6 @@ void ccBossEffRockTower::Draw()
     int tblNum;
     int bAllEnd;
     int cnt;
-    int reserveSE1;
     sceVu0FVECTOR spd;
     sceVu0FVECTOR r;
     float v;
@@ -4960,7 +4949,6 @@ void ccBossEffRockTower::Draw()
 
                 cnt = tblNum & 1;
                 if (cnt) {
-                    reserveSE1 = 1;
                 }
             }
 
@@ -5134,7 +5122,6 @@ void ccBossEffTransform::Draw()
 
 void ccBossEffTransform::EntryLay(int n)
 {
-    int index;
     LAY_T* lay;
     int i;
 
@@ -5771,7 +5758,6 @@ void ccBossEffStarDustFlash::Draw()
 void ccBossEffStarDustFlash::_Generate()
 {
     char allEnd;
-    char allGen;
     char allUp;
     int i;
     int n;
@@ -5850,7 +5836,6 @@ void ccBossEffStarDustFlash::_Generate()
                 _Concentrate(tbl);
             }
             else if ((tbl->interval & 7) == 7) {
-                allGen = 0;
             }
             break;
         }
@@ -5859,7 +5844,6 @@ void ccBossEffStarDustFlash::_Generate()
             allEnd = 0;
         }
         if (tbl->status != 2) {
-            allGen = 0;
         }
 
         if (tbl->status != 4) {
@@ -7372,7 +7356,6 @@ void ccBossEffLaserRain2::Draw()
     ccAnm* anmHead;
     ccClump* cmpHead;
     int coAllHit;
-    int laserAllHit;
     int count;
     int laserNum;
     int i;
@@ -7385,7 +7368,6 @@ void ccBossEffLaserRain2::Draw()
     anmHead = m_anmHead;
     cmpHead = m_cmpHead;
     coAllHit = 1;
-    laserAllHit = 1;
     count = m_actCount++;
     laserNum = m_laserNum;
     laserWhite = m_laserWhite;
@@ -7455,7 +7437,6 @@ void ccBossEffLaserRain2::Draw()
                 tbl->status = 3;
             }
             else {
-                laserAllHit = 0;
             }
         }
     }
@@ -8066,7 +8047,6 @@ void ccBossEffPhantom::Draw()
     ELEMENT_T* tbl;
     float radius;
     int tblNum;
-    float vR;
     sceVu0FMATRIX mat;
     sceVu0FVECTOR offset;
     sceVu0FVECTOR posP;

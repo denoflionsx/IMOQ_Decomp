@@ -47,7 +47,6 @@ void ccMenuWindow::InitCursol(int f)
 // Width w in cells; df bits: 0 wings, 1 fade bars, 2 arrow
 void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int df)
 {
-    int i;
     if (cursolSelNum == -2) {
         int i;
         for (i = 0; i < 6; i++) {
@@ -485,9 +484,6 @@ void ccMenuWindow::DispSquareName(spointer w, int h)
 // Tab n of m is selected, sn cells wide
 void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
 {
-    float x = dx; // Unused
-    float y = dy; // Unused
-
     SetType(1);
     char uc1[32];
     char uc2[32];
@@ -1298,7 +1294,6 @@ ccFacePanel::~ccFacePanel()
 
 void ccFacePanel::Draw(float x, float y, int a)
 {
-    char* name;
     int n0;
     float hsx;
     int hp, mhp, sp, msp;

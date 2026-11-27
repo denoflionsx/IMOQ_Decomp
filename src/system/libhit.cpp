@@ -254,7 +254,6 @@ void ccCharHit::SetHitSW(int sw)
 
 int ccCharHit::CollisionDetection()
 {
-    int cnt;
     float dd;
     int result;
     ccCharHit* pp;

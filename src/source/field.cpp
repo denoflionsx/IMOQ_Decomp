@@ -155,12 +155,10 @@ void FIELD::SetSmallMESH(int x, int y, ccModel* model)
 {
     ccMmat* mat;
     ccModelDmaVertex* vertexData;
-    ccModelDmaNormal* normalData;
     ccModelDmaColor* colorData;
 
     mat = model->mmat;
     vertexData = mat->vertexData;
-    normalData = mat->normalData;
     colorData = mat->colorData;
 
     SetMeshHeight(this, model, vertexData, colorData, x, y);

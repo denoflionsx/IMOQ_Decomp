@@ -276,9 +276,7 @@ void ccThStaffRollDelete(void* data)
 void ccThStaffRoll(void* data)
 {
     char* ccsNameTbl[4] = { "stfroll1", "stfroll2", "stfroll3", "stfroll4" };
-    ccTscb* tsm;
     ccThStaffRollCtrl* sr;
-    tsm = (ccTscb*)data;
     SR_CCS_NAME = ccsNameTbl[volumeNum - 1];
 
     ccLoadFLAddOne(&stfRollFileList[volumeNum - 1]);
@@ -621,7 +619,6 @@ void ccThStaffRollCtrl::_Fix()
 {
     ccThStaffRollLine* line;
     int i;
-    int allOut;
     float t;
     float bgt;
     line = m_lineTbl;
@@ -629,7 +626,6 @@ void ccThStaffRollCtrl::_Fix()
     t = m_transparency;
 
     bgt = m_bgTransparency;
-    allOut = 0;
 
     for (i = 0; i < 19; i++) {
         line->m_transparency = 1.0f;
