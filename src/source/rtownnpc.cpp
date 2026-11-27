@@ -23,6 +23,7 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include <iterator>
+#include <span>
 #include "imoq/text.h"
 
 
@@ -43,7 +44,7 @@ static char* rtpcCcsName[50] = {
     "csig_tu3", "csig_tu2", "cha1body", "ctu2body", "cbu5body", "cla2body", "cha2body", "chb1body", "cwm2body", "ctbuz",    "ctwmk",
 };
 
-static char* rtpcWeaponName[98] = {
+static char* rtpcWeaponName[] = {
     "cw1hsw04",   "cw1hst01_1", "cw2hsw00_5", "cw1hst02",   "cwdhkn00_6", "cw1hst04",   "cw2hax00_4", "cwdhsw02_4", "cw2hpw01",   "cw1hsw01",   "cw1hst00",
     "cw2hpw02_1", "cw2hpw03",   "cw1hst02",   "cw2hax01_2", "cw1hst00",   "cw1hsw04",   "cw2hpw00_5", "cw1hsw04",   "cw1hsw00_1", "cw1hst02",   "cw2hkt03",
     "cw1hsw03_3", "cw1hst00",   "cw1hsw01_3", "cw1hsw02",   "cw2hpw02",   "cw1hst04",   "cw2hax04_1", "cw2hkt03_3", "cw1hsw04",   "cwdhkn02_1", "cwdhsw01_2",
@@ -55,12 +56,12 @@ static char* rtpcWeaponName[98] = {
     "cwdhsw03_5", "cw2hpw03",   "cw1hsw00",   "cw1hst04",   "cw1hsw01",   "cw2hax00_2", "cwdhkn00",   "cw1hst00_6", "cw2hkt03_3", "cw2hpw04_1",
 };
 
-static char* tvpcWeaponName[9] = {
+static char* tvpcWeaponName[] = {
     "cw1hst10", "cw2hsw07", "cw1hsw09", "cw2hax0z", "cw2hpw09", "cw1hsw10", "cw1hst11", "cwdhkn0z", "cwdhsw00",
 };
 
 // Weapons drawn from by NPCs added in Mutation
-static char* rtpcWeaponNameEx[4] = {
+static char* rtpcWeaponNameEx[] = {
     "cw2hsw07",
     "cw1hsw09",
     "cw2hpw09",
@@ -557,22 +558,26 @@ ccChar* ccEntryRtownPC(ccEntry* ent)
     return rtpc;
 }
 
-inline char*& RtpcWeapon(int id)
-{
-    id -= 30;
-    return rtpcWeaponName[id];
-}
+// Weapon CCS names by item ID; IDs outside these ranges have no town NPC weapon.
+struct WeaponRange {
+    int first;
+    std::span<char*> names;
+};
 
-inline char*& TvpcWeapon(int id)
-{
-    id -= 159;
-    return tvpcWeaponName[id];
-}
+static const WeaponRange weaponRanges[] = {
+    { 30, rtpcWeaponName },
+    { 159, tvpcWeaponName },
+    { 180, rtpcWeaponNameEx },
+};
 
-inline char*& RtpcWeaponEx(int id)
+static char* WeaponFile(int id)
 {
-    id -= 180;
-    return rtpcWeaponNameEx[id];
+    for (const WeaponRange& range : weaponRanges) {
+        if (id >= range.first && id - range.first < std::ssize(range.names)) {
+            return range.names[id - range.first];
+        }
+    }
+    return const_cast<char*>("");
 }
 
 inline void SetNoteFunc(ccAnm* a, void (*f)(ccAnmNote*))
@@ -642,9 +647,9 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         case 2:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-            ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
+            ccsWeapon = ccStream::GetCCSAdrs(WeaponFile(lep->id));
             imoq::CopyText(weaponName, "MDL_");
-            imoq::AppendText(weaponName, RtpcWeapon(lep->id));
+            imoq::AppendText(weaponName, WeaponFile(lep->id));
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
 
@@ -653,16 +658,16 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         case 10:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-            ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
+            ccsWeapon = ccStream::GetCCSAdrs(WeaponFile(lep->id));
 
             imoq::CopyText(weaponName, "MDL_");
-            imoq::AppendText(weaponName, RtpcWeapon(lep->id));
+            imoq::AppendText(weaponName, WeaponFile(lep->id));
             imoq::AppendText(weaponName, "l");
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
 
             imoq::CopyText(weaponName, "MDL_");
-            imoq::AppendText(weaponName, RtpcWeapon(lep->id));
+            imoq::AppendText(weaponName, WeaponFile(lep->id));
             imoq::AppendText(weaponName, "r");
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandR->SetModel(weaponR);
@@ -673,15 +678,15 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
                 weaponR = 0;
             }
 
-            else if (strcmp(RtpcWeapon(lep->id), "") == 0) {
+            else if (strcmp(WeaponFile(lep->id), "") == 0) {
                 weaponR = 0;
             }
             else {
                 objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
                 objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-                ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
+                ccsWeapon = ccStream::GetCCSAdrs(WeaponFile(lep->id));
                 imoq::CopyText(weaponName, "MDL_");
-                imoq::AppendText(weaponName, RtpcWeapon(lep->id));
+                imoq::AppendText(weaponName, WeaponFile(lep->id));
                 weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
                 objHandR->SetModel(weaponR);
             }
@@ -689,13 +694,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         }
     }
     else if (ccsType < 41) {
-        // Weapons 180 on come from rtpcWeaponNameEx.
-        if (lep->id < 180) {
-            imoq::CopyText(weaponFile, TvpcWeapon(lep->id));
-        }
-        else {
-            imoq::CopyText(weaponFile, RtpcWeaponEx(lep->id));
-        }
+        imoq::CopyText(weaponFile, WeaponFile(lep->id));
 
         switch (ccsType) {
         case 35:
@@ -739,9 +738,9 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     else if (ccsType == 48 || ccsType == 49) {
         objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
         objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-        ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
+        ccsWeapon = ccStream::GetCCSAdrs(WeaponFile(lep->id));
         imoq::CopyText(weaponName, "MDL_");
-        imoq::AppendText(weaponName, RtpcWeapon(lep->id));
+        imoq::AppendText(weaponName, WeaponFile(lep->id));
         weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
         objHandR->SetModel(weaponR);
     }
@@ -1884,32 +1883,8 @@ static void rTownNPCInfluence(ccChar* p)
 
 void ccAddRtpcWeapon(int id)
 {
-    if (id >= 30) {
-        if ((id <= 137 || id >= 159) && (id <= 167 || id >= 180)) {
-            char* ccs;
-
-            if (id < 128) {
-                id -= 30;
-                ccs = rtpcWeaponName[id];
-            }
-            else if (id <= 137) {
-                return;
-            }
-            else if (id >= 159 && id < 168) {
-                id -= 159;
-                ccs = tvpcWeaponName[id];
-            }
-            // Weapons 180 to 183
-            else if (id >= 180 && id < 184) {
-                id -= 180;
-                ccs = rtpcWeaponNameEx[id];
-            }
-            else {
-                return;
-            }
-            if (*ccs) {
-                ccAddFileListName(7, ccs);
-            }
-        }
+    char* ccs = WeaponFile(id);
+    if (*ccs) {
+        ccAddFileListName(7, ccs);
     }
 }
