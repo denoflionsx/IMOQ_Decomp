@@ -3864,7 +3864,7 @@ DUNGEON::DUNGEON(int c)
         water[i] = 0;
     }
 
-    for (i = 0; i < 20; ++i) {
+    for (i = 0; i < std::ssize(leaf); ++i) {
         leaf[i] = 0;
     }
 
@@ -4113,9 +4113,6 @@ DUNGEON::DUNGEON(int c)
     desc.pos[0].y = 0;
     ccTexChunk* texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
     texChunk = texc;
-    for (i = 0; i < 4; ++i) {
-        door[i] = 0;
-    }
 
     worldman->specialRoom = -1;
     BG[0] = 0;
@@ -4123,7 +4120,7 @@ DUNGEON::DUNGEON(int c)
     BG[2] = 0;
     BG[3] = 0;
     BG[4] = 0;
-    for (i = 0; i < 5; ++i) {
+    for (i = 0; i < std::ssize(firefly); ++i) {
         firefly[i] = 0;
     }
 
@@ -4202,10 +4199,6 @@ DUNGEON::DUNGEON(int c)
         BG[4]->SetFogSw(0);
     }
 
-    for (i = 0; i < 60; ++i) {
-        fire[i] = 0;
-    }
-
     if (type == 9) {
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     }
@@ -4215,9 +4208,7 @@ DUNGEON::~DUNGEON()
 {
     int i;
     int j;
-    for (i = 0; i < std::ssize(fire); i++) {
-        delete fire[i];
-    }
+    ClearSlots(fire);
     for (i = 0; i < std::ssize(leaf); i++) {
         delete leaf[i];
     }
@@ -4240,9 +4231,7 @@ DUNGEON::~DUNGEON()
     delete blockObject;
     blockObject = 0;
 
-    for (i = 0; i < std::ssize(door); i++) {
-        delete door[i];
-    }
+    ClearSlots(door);
 
     if (directLight) {
         cc3d->lightGrp.DelGrp(directLight);
@@ -6062,10 +6051,7 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
         leaf[i] = 0;
     }
 
-    for (i = 0; i < std::ssize(fire); i++) {
-        delete fire[i];
-        fire[i] = 0;
-    }
+    ClearSlots(fire);
 
     delete room[lvl][idx];
     room[lvl][idx] = 0;
@@ -6099,10 +6085,7 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
 
     roomlight.clear();
 
-    for (i = 0; i < std::ssize(door); i++) {
-        delete door[i];
-        door[i] = 0;
-    }
+    ClearSlots(door);
 }
 
 void DUNGEON::SetRoom(int lvl, int idx)
@@ -6592,7 +6575,7 @@ void DUNGEON::SetWater(int lvl, int idx)
 
         firePos[2] = -100.0f;
 
-        fire[i] = new SNOW(ccs, firePos);
+        Slot(fire, i) = new SNOW(ccs, firePos);
         if (worldman->clutType == 3) {
             ChangeClut(fire[i]->eff, "c1");
         }
@@ -6988,10 +6971,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
 
     lockNum = result.entries.size();
 
-    for (i = 0; i < std::ssize(door); i++) {
-        delete door[i];
-        door[i] = 0;
-    }
+    ClearSlots(door);
 
     now = GetEditDungeonPtr(isEventArea);
     if (now) { // Retail: empty loop
@@ -7002,7 +6982,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
     for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
 
-        door[i] = new ccAnm;
+        Slot(door, i) = new ccAnm;
 
         switch (type) {
         case 0: {
@@ -7173,6 +7153,9 @@ void DUNGEON::SetDoor(int lvl, int idx)
 void DUNGEON::CloseDoor2(int, int)
 {
     stillOpenDoor = 0;
+    if (door.empty() || !door[0]) {
+        return;
+    }
     CloseStart = door[0]->anmChunk->frameMax;
 }
 
@@ -7197,10 +7180,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
 
     lockNum = result.entries.size();
 
-    for (i = 0; i < std::ssize(door); i++) {
-        delete door[i];
-        door[i] = 0;
-    }
+    ClearSlots(door);
 
     now = GetEditDungeonPtr(isEventArea);
     if (now) { // Retail: empty loop
@@ -7211,7 +7191,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
     for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
 
-        door[i] = new ccAnm;
+        Slot(door, i) = new ccAnm;
 
         switch (type) {
         case 0: {
@@ -7309,15 +7289,12 @@ void DUNGEON::CloseDoor(int lvl, int idx)
 
     lockNum = result.entries.size();
 
-    for (i = 0; i < std::ssize(door); i++) {
-        delete door[i];
-        door[i] = 0;
-    }
+    ClearSlots(door);
 
     for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
 
-        door[i] = new ccAnm;
+        Slot(door, i) = new ccAnm;
 
         switch (type) {
         case 0: {
