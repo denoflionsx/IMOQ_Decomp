@@ -99,6 +99,8 @@ def unit_settings(table, unit, defaults=()):
 def write_file(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(data, str):
+        data = data.encode()
     if not path.exists() or path.read_bytes() != data:
         path.write_bytes(data)
 
@@ -228,7 +230,7 @@ def build_modern(ninja, layout, manifest_objects):
     print('Run `ninja modern` for the modern GCC build.')
 
 
-def configure(noclean, modern, linker_profile=None):
+def configure(clean, modern, linker_profile=None):
     layout = tomllib.loads(Path('config/layout.toml').read_text())
     game = layout['game']
     if linker_profile is None:
@@ -247,18 +249,16 @@ def configure(noclean, modern, linker_profile=None):
     Path('build').mkdir(exist_ok=True)
     main_basename = game['main']
     retail = read_elf(Path('iso', main_basename).read_bytes())
-    segment = retail.get_segment(0)
-    rom_data = segment.data()[:segment['p_filesz']]
-    write_bytes(f'iso/{main_basename}.rom', rom_data)
-
+    rom_data = retail.get_segment(0).data()
     vubins = {}
-    for entry in layout.get('vubin', []):
-        bin_path = Path('assets', entry['name'] + '.bin')
-        write_bytes(bin_path, rom_data[entry['offset']:entry['offset'] + entry['size']])
-        asm_path = Path('build', entry['name'] + '.s')
-        write_file(asm_path, f'.section .vutext, "ax"\n.balign 16\n.globl {entry["symbol"]}\n{entry["symbol"]}:\n'
-                             f'.incbin "{bin_path.as_posix()}"\n.section .vubss, "aw", @nobits\n')
-        vubins[entry['name']] = (asm_path, bin_path)
+    for symbol, font in layout['fonts'].items():
+        unit = f'vu/{symbol}'
+        bin_path = Path(f'assets/{unit}.bin')
+        asm_path = Path(f'build/{unit}.s')
+        write_file(bin_path, rom_data[font['offset']:font['offset'] + font['size']])
+        write_file(asm_path, f'.section .vutext, "ax"\n.balign 16\n.globl {symbol}\n{symbol}:\n'
+                             f'.incbin "{bin_path}"\n.section .vubss, "aw", @nobits\n')
+        vubins[unit] = (asm_path, bin_path)
 
     targets_meta = {
         target: dict(basename=main_basename if target == 'main' else f'{target.upper()}.PRG',

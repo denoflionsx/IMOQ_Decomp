@@ -31,15 +31,6 @@ static inline void SetCursolOff(short f, ccMenuCtrl* m)
     m->cursolOff = f;
 }
 
-static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
-{
-    m->streamNum = stream;
-    m->streamFlag = flag;
-    m->openReqNum = 0x104A;
-    m->mode = 0;
-    m->firstTime = 1;
-}
-
 static inline void SetDammyCam(kyviaCore* c, ccBossCam* cam)
 {
     c->DammyBossCam = cam;

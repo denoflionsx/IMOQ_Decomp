@@ -317,17 +317,6 @@ static inline void ShowCommandTargets(ccBoss08* bs)
     }
 }
 
-// Return to the boss camera when there is one, otherwise to the field camera
-static inline void ReturnCamera(ccBoss08* bs)
-{
-    if (bs->bossCam) {
-        changeCamera(2);
-    }
-    else {
-        changeCamera(1);
-    }
-}
-
 ccBoss08* ccBoss08::cmn_thisPtr;
 
 static char* boss08AnmTbl[22] = { "ANM_ex8nut1", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex8aatc0" };

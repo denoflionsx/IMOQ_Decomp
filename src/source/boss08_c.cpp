@@ -997,17 +997,6 @@ void ccBoss08_c::OnThinkWave()
     }
 }
 
-static inline void SetKillerTransparency(ccBoss08_c* b, float t)
-{
-    ccBoss08KillerEye* killer;
-    int i;
-
-    killer = b->GetKillerEyeTbl();
-    for (i = 0; i < 3; i++) {
-        SetTransparencyOf(&killer[i], t);
-    }
-}
-
 // Rises out of the floor behind the target, then fires down from above the arena
 void ccBoss08_c::OnThinkTeraLaser()
 {

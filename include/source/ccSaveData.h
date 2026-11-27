@@ -139,7 +139,7 @@ public:
     /* 0x8430 */ char strWinMode;
     /* 0x8431 */ char cameraMode;
     /* 0x8432 */ ccGusoRaceRank raceRank[4][3];
-    /* 0x8462 */ char raceRankFlag[4][3];
+    /* 0x8462 */ char raceRankFlag[4][3]; // Prize claims per course and place, up to three.
     /* 0x846E */ char reserved[190];
 
     void SetDefaultWord();
@@ -431,6 +431,9 @@ public:
     int CheckFlag(int id, int n);
 }; /* size 0x854 */
 typedef char check_size_ccSaveDataEx[sizeof(ccSaveDataEx) == 0x854 ? 1 : -1];
+
+// A slot stores both blocks consecutively, with no trailing struct alignment.
+enum { SAVE_SLOT_BYTES = sizeof(ccSaveData) + sizeof(ccSaveDataEx) };
 
 extern ccSaveDataEx* saveDataEx;
 

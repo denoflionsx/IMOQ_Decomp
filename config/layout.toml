@@ -2,7 +2,6 @@
 main = "SLUS_205.62"
 origin = 0x100000
 gp_mode = "mutation"
-mwcc = "3.0.1"
 
 [symbols]
 # EE process startup defaults (-1 lets the kernel select stack/heap bounds).
@@ -10,41 +9,13 @@ _stack_size = 0x00008000
 _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
-[[vubin]]
-name = "vu/kf14x16"
-symbol = "kf14x16"
-offset = 0xf4300
-size = 0x5e100
-
-[[vubin]]
-name = "vu/kf20x20"
-symbol = "kf20x20"
-offset = 0x152400
-size = 0xa7f80
-
-[[vubin]]
-name = "vu/kfa20x20"
-symbol = "kfa20x20"
-offset = 0x1fa380
-size = 0x8980
-
-[[vubin]]
-name = "vu/kfa14x16"
-symbol = "kfa14x16"
-offset = 0x202d00
-size = 0x4d00
-
-[[vubin]]
-name = "vu/ef12x20"
-symbol = "ef12x20"
-offset = 0x207a00
-size = 0x3480
-
-[[vubin]]
-name = "vu/ef8x16"
-symbol = "ef8x16"
-offset = 0x20ae80
-size = 0x1c00
+[fonts]
+kf14x16 = { offset = 0xf4300, size = 0x5e100 }
+kf20x20 = { offset = 0x152400, size = 0xa7f80 }
+kfa20x20 = { offset = 0x1fa380, size = 0x8980 }
+kfa14x16 = { offset = 0x202d00, size = 0x4d00 }
+ef12x20 = { offset = 0x207a00, size = 0x3480 }
+ef8x16 = { offset = 0x20ae80, size = 0x1c00 }
 
 [align.text]
 "sdk/libc/memchr" = 8

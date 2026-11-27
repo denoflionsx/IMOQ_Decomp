@@ -401,6 +401,14 @@ int ccSaveSys::CheckClearData()
     return 0;
 }
 
+static inline void SlotChecksum(unsigned short& sum, const void* data, int size)
+{
+    sum = 0;
+    for (int i = 0; i < size; i++) {
+        sum += *(unsigned char*)((spointer)data + i);
+    }
+}
+
 void ccSaveSys::MainProccess()
 {
     int chk;
@@ -686,23 +694,14 @@ void ccSaveSys::MainProccess()
             result = 0x10014;
         }
 
-        // The file holds ccSaveDataEx after ccSaveData
-        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData) + sizeof(ccSaveDataEx));
-        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData) + sizeof(ccSaveDataEx), volumeNum)) == 5) {
+        sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
+        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, volumeNum)) == 5) {
             result = 0x2018;
         }
         else {
-            unsigned short sum1;
-            int im;
-            int i;
             info = saveSys->GetInfo(fileNum);
-            sum0 = 0;
-
-            for (i = 0; i < (int)(sizeof(ccSaveData) + sizeof(ccSaveDataEx)); i++) {
-                im = *(unsigned char*)((spointer)sd + i);
-                sum0 += im;
-            }
-            sum1 = info->sum;
+            SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
+            unsigned short sum1 = info->sum;
             if (sum1 == sum0) {
                 *saveData = *sd;
                 *saveDataEx = *(ccSaveDataEx*)(sd + 1);
@@ -742,17 +741,9 @@ void ccSaveSys::MainProccess()
             result = 0x2018;
         }
         else {
-            unsigned short sum1;
-            int im;
-            int i;
             info = saveSys->GetInfoPrev(fileNum);
-            sum0 = 0;
-
-            for (i = 0; i < (int)sizeof(ccSaveData); i++) {
-                im = *(unsigned char*)((spointer)sd + i);
-                sum0 += im;
-            }
-            sum1 = info->sum;
+            SlotChecksum(sum0, sd, sizeof(ccSaveData));
+            unsigned short sum1 = info->sum;
             if (sum1 == sum0) {
                 *saveData = *sd;
                 result = 0x2017;
@@ -799,9 +790,6 @@ void ccSaveSys::MainProccess()
         break;
     case 12:
     case 13: {
-        unsigned short sum1;
-        int im;
-        int i;
         proccess = 1;
 
         if (game) {
@@ -814,17 +802,11 @@ void ccSaveSys::MainProccess()
             result = 0x1001B;
         }
 
-        // ccSaveDataEx is written after ccSaveData
-        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData) + sizeof(ccSaveDataEx));
+        sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
         *sd = *saveData;
         *(ccSaveDataEx*)(sd + 1) = *saveDataEx;
 
-        sum0 = 0;
-
-        for (i = 0; i < (int)(sizeof(ccSaveData) + sizeof(ccSaveDataEx)); i++) {
-            im = *(unsigned char*)((spointer)sd + i);
-            sum0 += im;
-        }
+        SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
 
         info = saveSys->GetInfo(fileNum);
         info->status = 1;
@@ -840,7 +822,7 @@ void ccSaveSys::MainProccess()
             result = 0x201D;
         }
         else {
-            if (ccMc->DataWrite(port, 0, fileNum, sd, sizeof(ccSaveData) + sizeof(ccSaveDataEx)) == 6) {
+            if (ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) == 6) {
                 result = 0x201D;
             }
             else {
@@ -1522,19 +1504,19 @@ void ccSaveData::SetDefaultWord()
         SetWordFlag(this, 129);
         SetWordFlag(this, 131);
 
-        wordList[4] |= 0x10;
-        wordList[4] |= 0x20;
-        wordList[4] |= 0x40;
-        wordList[4] |= 0x80;
-        wordList[4] |= 0x100;
-        wordList[4] |= 0x200;
-        wordList[4] |= 0x400;
-        wordList[4] |= 0x800;
-        wordList[4] |= 0x1000;
-        wordList[4] |= 0x2000;
-        wordList[4] |= 0x4000;
-        wordList[4] |= 0x8000;
-        wordList[4] |= 0x10000;
+        SetWordFlag(this, 132);
+        SetWordFlag(this, 133);
+        SetWordFlag(this, 134);
+        SetWordFlag(this, 135);
+        SetWordFlag(this, 136);
+        SetWordFlag(this, 137);
+        SetWordFlag(this, 138);
+        SetWordFlag(this, 139);
+        SetWordFlag(this, 140);
+        SetWordFlag(this, 141);
+        SetWordFlag(this, 142);
+        SetWordFlag(this, 143);
+        SetWordFlag(this, 144);
 
         SetWordFlag(this, 146);
         SetWordFlag(this, 147);
