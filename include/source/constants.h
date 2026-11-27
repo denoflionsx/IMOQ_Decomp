@@ -71,8 +71,6 @@ inline constexpr slong kEventCompleteBit = 1LL << 62; // 0x4000000000000000
 inline constexpr slong kEventLockedBit = static_cast<slong>(1ULL << 63); // 0x8000000000000000
 
 // Stream & voice table dimensions
-inline constexpr int kStreamTableSize = 140;
-inline constexpr int kEventVoiceDirSlots = 50;
 
 // UI & rendering constants
 inline constexpr int kFullAlpha = 0x80;
