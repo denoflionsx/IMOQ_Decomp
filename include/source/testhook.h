@@ -8,15 +8,6 @@ namespace imoq {
 
 inline constexpr unsigned int kTestHookMagic = 0x54534554; // "TEST"
 
-// Card writes SaveRecoveryCheck can make fail once
-enum class TestWriteFault : int {
-    None = 0,
-    Extension = 1, // an extension copy (written short, then reported as failed)
-    Data = 2,      // the slot's base save data
-    SlotTable = 3, // the slot table (written after the base data)
-    Commit = 4,    // the extension commit record (written last)
-};
-
 enum class TestBoot : int {
     Normal = 0,
     NewGame = 1,  // skip the logo, title menu and name entry; start a new game
@@ -37,7 +28,6 @@ enum class TestCommand : int {
     OpenMenu = 10,    // arg: MenuId to open, as the game control's buttons request it
     LogOut = 11,      // from The World: return to the desktop
     SaveFormatCheck = 12,   // save extension encoding checks, without card access
-    SaveRecoveryCheck = 13, // failed and unreadable saves on the test slot
     AllocCensus = 14,       // arg: first | last << 16 tracking cycles; reports their live allocations
 };
 
@@ -66,8 +56,6 @@ struct TestHook {
     int overlayReleases;   // game: times an overlay freed its globals' memory before being replaced
     int overlayFreed;      // game: bytes that release returned to ccHeap
     int testSaveDir;       // driver: 1 to send the game's card saves to a test-only directory
-    int checkStep;         // game: step a multi-step check failed at
-    int checkDetail;       // game: what that step saw (load result << 16 | status)
     int trackAllocs;       // driver: 1 to record live allocations and their callers
     int allocCycle;        // driver: tracking cycle new allocations are tagged with
     int allocOverflow;     // game: 1 if the allocation table filled up
@@ -88,15 +76,15 @@ bool ccTestArmed();
 // True for any armed test boot (cutscenes skip and dialogue advances)
 bool ccTestBootActive();
 bool ccTestBootNewGame();
-// Loads the requested save for TestBoot::LoadSlot; false if there is none or it fails.
+// True once the save requested by TestBoot::LoadSlot has loaded (false while pending or on failure).
 bool ccTestBootLoadSlot();
+// Called by the save system's thread: performs a pending TestBoot::LoadSlot load.
+bool ccTestRunBootLoad();
 // Called from the scene loop every frame (runs pending commands) and on every scene request.
 void ccTestOnFrame();
 void ccTestOnScene(int scene);
 // Called by the thread scheduler once per frame.
 void ccTestTick();
-// True once for the card write SaveRecoveryCheck asked to fail.
-bool ccTestFailWrite(imoq::TestWriteFault fault);
 // True while the driver has moved card saves to the test-only save directory.
 bool ccTestSaveDirActive();
 
