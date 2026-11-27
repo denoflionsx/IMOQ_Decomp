@@ -142,8 +142,8 @@ static void ccThPartyAdd(ccTscb* tsm);
 static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElement* real, short* sklist, int ca, int sid);
 static void ccThStrParty(ccTscb* tscb);
 static void ccThGtHackMenu(ccTscb* tsm);
-static const char** ccCheckMenuFaceName(int n);
-static const char** ccCheckMenuFaceNameParty(int num);
+static const char* const* ccCheckMenuFaceName(int n);
+static const char* const* ccCheckMenuFaceNameParty(int num);
 static void ccThStrPartyDelete(void* t);
 // Static: the main image has a function of the same name
 static void ccThControllerMenu(ccTscb* tsm);
@@ -886,7 +886,7 @@ ccMenuCtrl::ccMenuCtrl()
     flyFont->SetDrawLayer(menuLayer);
     menuFade = new ccScFade;
     menuFade->SetDrawLayer(menuLayer);
-    const char** str;
+    const char* const* str;
 
     for (int i = 0; i < 3; i++) {
         menuFace[i] = new ccSprite;
@@ -3823,7 +3823,7 @@ int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys
 void ccMenuCtrl::SetMenuFace(int code)
 {
     int num;
-    const char** strC;
+    const char* const* strC;
     num = ccPartyManager.CheckMemberID(code);
     if (num != -1) {
         strC = ccCheckMenuFaceName(code);
@@ -11278,7 +11278,7 @@ void ccMenuCtrl::PartyInMenuDisp()
     int cnum;
     int x;
     int y;
-    const char** strT;
+    const char* const* strT;
     ccSpcParam* spc;
     ml = &menuList[menu];
 
@@ -25954,36 +25954,15 @@ static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, 
     }
 }
 
-// Stream and clump names per character; row 21: alternate player
-static const char* menuFaceCcsList[44] = {
-    "xwin_f00",     "TEX_xwin_f00", "xwin_f00",     "TEX_xwin_f01", "xwin_f00",     "TEX_xwin_f02", "xwin_f00",     "TEX_xwin_f03", "xwin_f00",
-    "TEX_xwin_f04", "xwin_f00",     "TEX_xwin_f05", "xwin_f00",     "TEX_xwin_f06", "xwin_f00",     "TEX_xwin_f07", "xwin_f00",     "TEX_xwin_f08",
-    "xwin_f00",     "TEX_xwin_f09", "xwin_f00",     "TEX_xwin_f10", "xwin_f00",     "TEX_xwin_f11", "xwin_f00",     "TEX_xwin_f12", "xwin_f00",
-    "TEX_xwin_f13", "xwin_f00",     "TEX_xwin_f14", "xwin_f00",     "TEX_xwin_f15", "xwin_f00",     "TEX_xwin_f16", "xwin_f00",     "TEX_xwin_f17",
-    "xwin_f00",     "TEX_xwin_f19", "xwin_f00",     "TEX_xwin_f20", "xwin_f00",     "TEX_xwin_f21", "xwin_f00",     "TEX_xwin_f18",
-};
-// Character 0 uses row 21 until the player colour is chosen
-static const char** ccCheckMenuFaceName(int num)
+static const char* const* ccCheckMenuFaceName(int num)
 {
-    if (num == 0 && !saveData->plcol) {
-        num = 21;
-    }
-    return &menuFaceCcsList[num * 2];
+    return ccMenuFace(num);
 }
 
-static const char** ccCheckMenuFaceNameParty(int num)
+static const char* const* ccCheckMenuFaceNameParty(int num)
 {
-    int id;
-
-    id = ccPartyManager.GetMemberID(num);
-    if (id == -1) {
-        return 0;
-    }
-
-    if (id == 0 && !saveData->plcol) {
-        id = 21;
-    }
-    return &menuFaceCcsList[id * 2];
+    const int id = ccPartyManager.GetMemberID(num);
+    return id == -1 ? 0 : ccMenuFace(id);
 }
 
 // Colour of a stat against its base

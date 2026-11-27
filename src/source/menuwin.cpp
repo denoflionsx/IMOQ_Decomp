@@ -1272,13 +1272,38 @@ void ccNoiz::Draw()
     ccLayer::active = saveLayer;
 }
 
+// Portrait stream and texture per character ID (Vol. 4 set). The last row is the player
+// character before a colour is chosen.
+static const char* const menuFaceTbl[][2] = {
+    { "xwin_f00", "TEX_xwin_f00" }, { "xwin_f00", "TEX_xwin_f01" }, { "xwin_f00", "TEX_xwin_f02" }, { "xwin_f00", "TEX_xwin_f03" },
+    { "xwin_f00", "TEX_xwin_f04" }, { "xwin_f00", "TEX_xwin_f05" }, { "xwin_f00", "TEX_xwin_f06" }, { "xwin_f00", "TEX_xwin_f07" },
+    { "xwin_f00", "TEX_xwin_f08" }, { "xwin_f00", "TEX_xwin_f09" }, { "xwin_f00", "TEX_xwin_f10" }, { "xwin_f00", "TEX_xwin_f11" },
+    { "xwin_f00", "TEX_xwin_f12" }, { "xwin_f00", "TEX_xwin_f13" }, { "xwin_f00", "TEX_xwin_f14" }, { "xwin_f00", "TEX_xwin_f15" },
+    { "xwin_f00", "TEX_xwin_f16" }, { "xwin_f00", "TEX_xwin_f17" }, { "xwin_f00", "TEX_xwin_f19" }, { "xwin_f00", "TEX_xwin_f20" },
+    { "xwin_f00", "TEX_xwin_f21" }, { "xwin_f00", "TEX_xwin_f18" },
+};
+
+const char* const* ccMenuFace(int id)
+{
+    const int last = std::ssize(menuFaceTbl) - 1;
+    if (id == 0 && !saveData->plcol) {
+        id = last;
+    }
+    if (id < 0 || id > last) {
+        id = 0;
+    }
+    return menuFaceTbl[id];
+}
+
 ccFacePanel::ccFacePanel(ccLayer* layer)
 {
     face = new ccSprite;
     face->SetPrim(2, 0);
     face->layer = layer;
 
-    face->SetTex("xwin_f00", "TEX_xwin_f00", 1);
+    // The player character's portrait (it follows the chosen colour)
+    const char* const* tex = ccMenuFace(saveData->GetSpcParam(0)->base.id);
+    face->SetTex(tex[0], tex[1], 1);
 
     face->SetTexPos(0, 0, 1);
 
