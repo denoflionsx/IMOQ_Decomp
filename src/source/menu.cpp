@@ -3926,7 +3926,7 @@ void ccMenuCtrl::SetProtect(int pn, ccChar* c)
 // ca: 0 physical, 1 magic, 2 recovery, 3 buff, 4 debuff, 5 data drain
 void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
 {
-    short* sl;
+    ccSkillList sl;
     ccSkillParam* skp;
     int sn;
     sl = saveData->GetSkillList(sid);
@@ -3936,7 +3936,7 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
     if (ca == 5) {
         int i;
         int de;
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < std::ssize(sl); i++) {
             sklist[i] = -1;
             if (sl[i] >= 2 && sl[i] < 6) {
                 sn++;
@@ -3964,7 +3964,7 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
     }
     else {
         int i;
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < std::ssize(sl); i++) {
             sklist[i] = -1;
             if (sl[i] >= 0) {
                 skp = ccGetSkillParam(sl[i]);
@@ -5742,7 +5742,7 @@ void ccMenuCtrl::ChatMenu2()
     int i;
     int y;
     ccChar* cmnd;
-    short* sl0;
+    ccSkillList sl0;
     int x;
     ml = &menuList[menu];
 
@@ -5766,7 +5766,7 @@ void ccMenuCtrl::ChatMenu2()
         }
         sl0 = saveData->GetSkillList(cmnd->base->id);
         y = 0;
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < std::ssize(sl0); i++) {
             if (sl0[i] >= 0) {
                 y++;
             }
@@ -9339,14 +9339,14 @@ void ccMenuCtrl::StatusMenu()
             if (ml->sx > 0 && ml->sy < 11) {
                 if (ml->sy < 8) {
                     // Skill slot: show the skill's help
-                    short* sl;
+                    ccSkillList sl;
                     int cfn;
                     int i;
 
                     sl = saveData->GetSkillList(cmnd->base->id);
                     cf = -1;
                     cfn = 0;
-                    for (i = 0; i < 20; i++) {
+                    for (i = 0; i < std::ssize(sl); i++) {
                         if (sl[i] >= 0) {
                             if (cfn == ml->sy + (ml->sx - 1) * 8) {
                                 cf = sl[i];
@@ -9449,7 +9449,7 @@ void ccMenuCtrl::StatusMenuDisp()
     ccEquipmentParam* eqp = nullptr;
     int w;
     short sklist[40];
-    short* sl;
+    ccSkillList sl;
     ml = &menuList[menu];
 
     y = 0;
@@ -9614,7 +9614,7 @@ void ccMenuCtrl::StatusMenuDisp()
     itemIcon->MakePacket(13, 1);
 
     sl = saveData->GetSkillList(cmnd->base->id);
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sl); i++) {
         sklist[i * 2] = sl[i];
         sklist[i * 2 + 1] = 7;
     }
@@ -10440,8 +10440,8 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
 
     ccEquipment eq = b->equipment;
 
-    short* sl = saveData->GetSkillList(spcNum);
-    short sln[20];
+    ccSkillList sl = saveData->GetSkillList(spcNum);
+    short sln[imoq::kSpcSkillMax];
     int i;
     int sn;
     for (i = 0; i < std::ssize(sln); i++) {
@@ -10454,7 +10454,7 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
     {
         int i;
         int j;
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < std::ssize(sl); i++) {
             if (sl[i] > 0) {
                 sklist[sn * 2] = sl[i];
                 sklist[sn * 2 + 1] = 23;
@@ -10478,7 +10478,7 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
         for (i = 0; i < std::ssize(sln); i++) {
             if (sln[i] > 0) {
                 df = 0;
-                for (j = 0; j < 20; j++) {
+                for (j = 0; j < std::ssize(sl); j++) {
                     if (sln[i] == sl[j]) {
                         df = 1;
                         break;

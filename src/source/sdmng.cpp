@@ -1068,7 +1068,7 @@ void ccSaveData::Init(int flag)
     int i;
     int j;
     ccItemList* il;
-    short* sl;
+    ccSkillList sl;
     GROWTH_PARAM* g;
     plRealName[0] = 0;
     for (auto& item : plItemList) {
@@ -1088,9 +1088,8 @@ void ccSaveData::Init(int flag)
             il++;
         }
         sl = GetSkillList(i);
-        for (j = 0; j < imoq::kSpcSkillMax; j++) {
-            *sl = -1;
-            sl++;
+        for (short& skill : sl) {
+            skill = -1;
         }
     }
     partyMemberFlag = 0;
@@ -1470,7 +1469,7 @@ void ccSaveData::ConvGame()
     ccSpcParamData* s;
     ccSpcParam* d;
     ccItemList* il;
-    short* sl;
+    ccSkillList sl;
     ccSpcParamData* volCharTbl = ccGetCharTbl(volumeNum);
     for (i = 1; i < 21; i++) {
         if (!(partyMemberFlag & (1 << i))) {
@@ -1492,9 +1491,8 @@ void ccSaveData::ConvGame()
                 il++;
             }
             sl = GetSkillList(i);
-            for (j = 0; j < 20; j++) {
-                *sl = -1;
-                sl++;
+            for (short& skill : sl) {
+                skill = -1;
             }
         }
     }
@@ -2183,7 +2181,7 @@ void ccSaveData::ChangeEquipment(int id, int type, int e)
     ccChangeEquipment(eq, GetSkillList(id), type, e, d);
 }
 
-void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* d)
+void ccChangeEquipment(ccEquipment* eq, ccSkillList sl, int type, int e, ccSpcParam* d)
 {
     ccEquipmentParam* eqp;
     int i;
@@ -2202,7 +2200,7 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
         }
         for (i = 0; i < std::ssize(list); i++) {
             if (list[i] != -1) {
-                for (j = 0; j < 20; j++) {
+                for (j = 0; j < std::ssize(sl); j++) {
                     if (sl[j] == list[i]) {
                         sl[j] = -1;
                         break;
@@ -2283,7 +2281,7 @@ void ccSaveData::AddSkill(int pid, int n)
     ccAddSkill(GetSkillList(pid), n);
 }
 
-void ccAddSkill(short* sl, int n)
+void ccAddSkill(ccSkillList sl, int n)
 {
     short sls[20];
     int ix;
@@ -2329,11 +2327,11 @@ void ccAddSkill(short* sl, int n)
     }
 }
 
-void ccDelSkill(short* sl, int n)
+void ccDelSkill(ccSkillList sl, int n)
 {
     int i;
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sl); i++) {
         if (n == sl[i]) {
             sl[i] = -1;
         }
@@ -3038,7 +3036,7 @@ ccItemList* ccSaveData::GetNpcTradeList(int n)
     return (n >= 48) ? saveDataEx->GetNpcTradeList(n - 48) : npcTradeList[n];
 }
 
-short* ccSaveData::GetSkillList(int n)
+ccSkillList ccSaveData::GetSkillList(int n)
 {
     return (n >= 18) ? saveDataEx->GetSkillList(n - 18) : skillList[n];
 }

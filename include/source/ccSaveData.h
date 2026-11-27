@@ -5,7 +5,14 @@
 #include "libvu0.h"
 #include "source/common.h"
 
+#include "source/constants.h"
 #include "source/inventory.h"
+
+#include <span>
+
+
+// One character's skill slots (imoq::kSpcSkillMax entries).
+using ccSkillList = std::span<short>;
 
 class ccTradeList {
 public:
@@ -45,7 +52,7 @@ public:
     /* 0xE3C */ ccItemList spcTradeList[17][16];
     /* 0x127C */ ccItemList npcTradeList[48][16];
     /* 0x1E7C */ char tpcTradeListSW[24][3];
-    /* 0x1EC4 */ signed short skillList[18][20];
+    /* 0x1EC4 */ signed short skillList[18][imoq::kSpcSkillMax];
     /* 0x2194 */ GROWTH_PARAM growth[5];
     /* 0x220C */ char talkNum[18];
     /* 0x2220 */ int partyMemberFlag;
@@ -222,7 +229,7 @@ public:
     ccItemList* GetItemList(int n);
 
     // Out of line; ids from 18 index a second table
-    short* GetSkillList(int n);
+    ccSkillList GetSkillList(int n);
 
     // Out of line; ids from 18 index a second table
     ccSpcParam* GetSpcParam(int n);
@@ -365,7 +372,7 @@ public:
     /* 0x000 */ ccItemList itemList[3][40];
     /* 0x1E0 */ ccItemList spcTradeList[3][16];
     /* 0x2A0 */ ccItemList npcTradeList[6][16];
-    /* 0x420 */ signed short skillList[3][20];
+    /* 0x420 */ signed short skillList[3][imoq::kSpcSkillMax];
     /* 0x498 */ char talkNum[3];
     /* 0x49C */ int partyTime[3];
     /* 0x4A8 */ int spcPresent[3];
@@ -389,7 +396,7 @@ public:
         return npcTradeList[n];
     }
 
-    short* GetSkillList(int n)
+    ccSkillList GetSkillList(int n)
     {
         return skillList[n];
     }
@@ -495,7 +502,7 @@ inline void BreakProtect(ccSaveData* s, int code)
     s->protectArea[code / 32] |= 1 << (code % 32);
 }
 
-inline short* SkillListOf(ccSaveData* s, int id)
+inline ccSkillList SkillListOf(ccSaveData* s, int id)
 {
     return s->GetSkillList(id);
 }

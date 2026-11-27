@@ -5114,11 +5114,11 @@ int ccAI::CheckTarget(ccChar* tp)
 int ccAI::CheckSkillList(int skillID)
 {
     int i;
-    short* sl;
+    ccSkillList sl;
 
     sl = saveData->GetSkillList(bodyPtr->base->id);
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sl); i++) {
         if (skillID == sl[i]) {
             return 1;
         }
@@ -5132,12 +5132,12 @@ int ccAI::CheckSkillList2(int stype, int ttype)
 {
     int i;
     int result;
-    short* sl;
+    ccSkillList sl;
     result = 0;
 
     sl = saveData->GetSkillList(bodyPtr->base->id);
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sl); i++) {
         if (sl[i] != -1) {
             if (stype == ccSkillCheckType(sl[i]) && (ttype & ccGetSkillParam(sl[i])->targetType)) {
                 result++;
@@ -5154,12 +5154,12 @@ int ccAI::CheckBuffSkillListNum()
     int i;
     int j;
     int result;
-    short* sl;
+    ccSkillList sl;
     result = 0;
 
     sl = saveData->GetSkillList(bodyPtr->base->id);
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sl); i++) {
         if ((j = sl[i]) != -1) {
             if ((unsigned int)(j - 178) > 2) {
                 if (ccSkillCheckType(j) == 2) {
@@ -5177,12 +5177,12 @@ int ccAI::CheckDebuffSkillListNum()
     int i;
     int j;
     int result;
-    short* sl;
+    ccSkillList sl;
     result = 0;
 
     sl = saveData->GetSkillList(bodyPtr->base->id);
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sl); i++) {
         if (sl[i] != -1) {
             if ((j = ccSkillCheckType(sl[i])) == -2) {
                 result++;
@@ -5200,12 +5200,12 @@ int ccAI::CheckHealHpSkill()
     int sid;
     int chp;
     int result;
-    short* sl;
+    ccSkillList sl;
     result = 0;
 
     sl = saveData->GetSkillList(bodyPtr->base->id);
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sl); i++) {
         if (sl[i] != -1) {
             sid = sl[i];
 
@@ -5248,7 +5248,7 @@ int ccAI::CheckHealParty(float rate)
     int m2;
     int m3;
     int result;
-    short* sl;
+    ccSkillList sl;
     ccChar* pp;
     ccCondition* cp;
     ccItemList* il;
@@ -5284,7 +5284,7 @@ int ccAI::CheckHealParty(float rate)
     m3 = 0;
 
     sl = saveData->GetSkillList(bodyPtr->base->id);
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sl); i++) {
         j = sl[i];
         if (j != -1) {
             if (j == 180) {
@@ -5379,13 +5379,13 @@ int ccAI::SearchHealSkill(ccChar* tp)
     int thp = 9999, mhp = 0;
     int i;
     int m = -1, n = m, result = 0;
-    short* sl;
+    ccSkillList sl;
 
     nhp = tp->GetMaxHP() - tp->GetHP();
 
     sl = saveData->GetSkillList(bodyPtr->base->id);
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sl); i++) {
         if (sl[i] != -1) {
             switch (sl[i]) {
             case 150:
@@ -9475,12 +9475,12 @@ static inline int UsableSkillNum(ccAI* ai, int stype)
 {
     int i;
     int sid;
-    short* sl;
+    ccSkillList sl;
     int result;
 
     result = 0;
     sl = saveData->GetSkillList(ai->bodyPtr->base->id);
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(sl); i++) {
         sid = sl[i];
         if (sid != -1 && ccSkillCheckType(sid) == stype && ccSkillCostCheck(ai->bodyPtr, sid)) {
             result++;
@@ -9494,7 +9494,7 @@ static inline int UsableSkillNum(ccAI* ai, int stype)
 int ccAI::SelectAttackSkill(ccChar* tp)
 {
     AIAttackSkillScratch* sp;
-    short* sl;
+    ccSkillList sl;
     ccItemList* il;
     int i;
     int j;
@@ -9579,7 +9579,7 @@ int ccAI::SelectAttackSkill(ccChar* tp)
 
     sl = saveData->GetSkillList(bodyPtr->base->id);
     if (CheckSkillMask() & 2) {
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < std::ssize(sl); i++) {
             sid = sl[i];
             if (sid != -1 && ccSkillCheckType(sid) == 1 && (unsigned int)(sid - 2) > 2 && sid != 5) {
                 sp->cSP = ccGetSkillParam(sid)->cost;
@@ -9636,7 +9636,7 @@ int ccAI::SelectAttackSkill(ccChar* tp)
     }
 
     if (((ccSpcParam*)bodyPtr->personality)->job != 5 && (CheckSkillMask() & 1)) {
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < std::ssize(sl); i++) {
             sid = sl[i];
             if (sid != -1 && ccSkillCheckType(sid) == 0) {
                 sp->cSP = ccGetSkillParam(sid)->cost;

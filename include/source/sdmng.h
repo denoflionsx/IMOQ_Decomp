@@ -1,6 +1,8 @@
 #ifndef SDMNG_H
 #define SDMNG_H
 
+#include <span>
+
 class ccItemList;
 
 class ccEquipment;
@@ -85,16 +87,16 @@ static_assert(sizeof(ccSaveSys) == 0x2b8);
 
 extern ccSaveSys* saveSys;
 
-void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* d);
+void ccChangeEquipment(ccEquipment* eq, std::span<short> sl, int type, int e, ccSpcParam* d);
 char* ccGetItemComment(int category, int id);
 int ccGetItemTradeRate(short* tbl, int category, int id);
 int ccGetItemEditCode(int code);
 
 extern short f_limitTbl[];
 
-void ccAddSkill(short*, int);
+void ccAddSkill(std::span<short>, int);
 int ccCheckSkillCount(ccEquipment*, int, ccSpcParam*);
-void ccDelSkill(short*, int);
+void ccDelSkill(std::span<short>, int);
 int ccGetEquipmentNum(ccEquipment*, int);
 
 char* ccGetItemName(int category, int id);
