@@ -346,12 +346,15 @@ static WORDPARAM* FindWord(int id, int part)
 
 int ccKeywordIdLimit()
 {
-    int limit = imoq::kKeywordCount;
-    for (const auto& table : wordTables) {
-        for (const WORDPARAM& word : table.words) {
-            limit = std::max(limit, word.ID + 1);
+    static const int limit = [] {
+        int n = imoq::kKeywordCount;
+        for (const auto& table : wordTables) {
+            for (const WORDPARAM& word : table.words) {
+                n = std::max(n, word.ID + 1);
+            }
         }
-    }
+        return n;
+    }();
     return limit;
 }
 

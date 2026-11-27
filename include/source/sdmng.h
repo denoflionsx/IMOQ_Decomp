@@ -53,6 +53,10 @@ public:
         return proccess;
     }
 
+    int ReadSlot();
+    int WriteSlot();
+    bool ReadInfo();
+
     ccSaveDataInfo* GetInfo(int n)
     {
         return &info[n];

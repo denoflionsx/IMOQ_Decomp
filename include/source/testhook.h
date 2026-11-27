@@ -1,0 +1,47 @@
+#ifndef TESTHOOK_H
+#define TESTHOOK_H
+
+// Control block for automated testing in an emulator: an external driver (tools/pcsx2_test.py,
+// over PCSX2's PINE interface) finds `ccTestHook` by symbol, writes `magic` to arm it, and then
+// reads progress and issues commands. Normal play never arms it, so none of this runs.
+namespace imoq {
+
+inline constexpr unsigned int kTestHookMagic = 0x54534554; // "TEST"
+
+enum class TestBoot : int {
+    Normal = 0,
+    NewGame = 1, // skip the logo, title menu and name entry; start a new game
+};
+
+enum class TestCommand : int {
+    None = 0,
+    Save = 1,         // arg: slot on memory card port 0
+    Load = 2,         // arg: slot on memory card port 0
+    SaveExtCheck = 3, // arg: slot; round-trips extension data through the memory card
+};
+
+struct TestHook {
+    unsigned int magic;
+    TestBoot boot;
+    int scene;           // game: last scene request (2 demo, 3 desktop, 4 top page, 5 new game, 6 field)
+    unsigned int frames; // game: scheduler frames since boot, to tell a running game from a halted one
+    int desktopIdle;     // game: 1 while the desktop waits for input with no app, event or opening running
+    TestCommand command; // driver writes a command, then arg; the game clears it when done
+    int arg;
+    int result;          // game: command result, written before `command` is cleared
+    int seq;             // game: count of completed commands
+};
+
+} // namespace imoq
+
+extern volatile imoq::TestHook ccTestHook;
+
+bool ccTestArmed();
+bool ccTestBootNewGame();
+// Called from the scene loop every frame (runs pending commands) and on every scene request.
+void ccTestOnFrame();
+void ccTestOnScene(int scene);
+// Called by the thread scheduler once per frame.
+void ccTestTick();
+
+#endif

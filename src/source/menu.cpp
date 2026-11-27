@@ -523,7 +523,10 @@ static inline void AddFoodCount(ccSaveData* s, int id)
 
 static inline int CheckWord(ccSaveData* s, int id)
 {
-    return s->wordList[id / 32] & (1 << (id % 32));
+    if (s == saveData) {
+        return ccKeywordKnown(id);
+    }
+    return id >= 0 && id < imoq::kKeywordCount && (s->wordList[id / 32] & (1 << (id % 32)));
 }
 
 // Whether area code's protect is broken
@@ -4128,7 +4131,7 @@ void ccMenuCtrl::SetImportantItemList(int page, bool updateSelection)
 }
 
 // SetItemList for the shared storage
-void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
+void ccMenuCtrl::SetPlItemList(int ca, std::span<ccItemList> itlist, int flag)
 {
     int caTbl[5] = { -1, 11, 12, 14, -2 };
 
@@ -4138,11 +4141,12 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
     ccMenuList* ml;
     int sel;
 
-    il = saveData->GetPlItemList();
+    std::span<ccItemList> stored = saveData->GetPlItemList();
+    il = stored.data();
     in = 0;
     ca = caTbl[ca];
 
-    for (i = 0; i < 99; i++) {
+    for (i = 0; i < std::ssize(stored) && i < std::ssize(itlist); i++) {
         itlist[i].category = -1;
         itlist[i].id = -1;
         itlist[i].num = 0;
@@ -6667,17 +6671,18 @@ void ccMenuCtrl::ItemMenuDisp()
             int i;
 
             ins = 0;
-            il = saveData->GetPlItemList();
-            for (i = 0; i < 99; il++, i++) {
+            std::span<ccItemList> stored = saveData->GetPlItemList();
+            il = stored.data();
+            for (i = 0; i < std::ssize(stored); il++, i++) {
                 if (il->category >= 0 && il->id >= 0 && il->num > 0) {
                     ++ins;
                 }
             }
 
             font->SetPos(159, 56);
-            font->MakeNum(0, 2, ins);
+            font->MakeNum(0, imoq::DecimalDigits(std::ssize(stored)), ins);
             font->MakePacketStr((char*)menuSlashStr, 0);
-            font->MakeNum(0, 2, 99);
+            font->MakeNum(0, imoq::DecimalDigits(std::ssize(stored)), std::ssize(stored));
         }
     }
 
@@ -19006,17 +19011,18 @@ void ccMenuCtrl::BuyMenuDisp()
             int i;
 
             ins = 0;
-            il1 = saveData->GetPlItemList();
-            for (i = 0; i < 99; il1++, i++) {
+            std::span<ccItemList> stored = saveData->GetPlItemList();
+            il1 = stored.data();
+            for (i = 0; i < std::ssize(stored); il1++, i++) {
                 if (il1->category >= 0 && il1->id >= 0 && il1->num > 0) {
                     ins++;
                 }
             }
 
             font->SetPos(159, 56);
-            font->MakeNum(0, 2, ins);
+            font->MakeNum(0, imoq::DecimalDigits(std::ssize(stored)), ins);
             font->MakePacketStr((char*)menuSlashStr, 0);
-            font->MakeNum(0, 2, 99);
+            font->MakeNum(0, imoq::DecimalDigits(std::ssize(stored)), std::ssize(stored));
         }
     }
 
@@ -19959,7 +19965,7 @@ void ccMenuCtrl::ItemDepositMenuDisp()
 void ccMenuCtrl::ItemDrawMenu()
 {
     ccMenuList* ml;
-    ccItemList itlist[99];
+    imoq::Vector<ccItemList> itlist(saveData->GetPlItemList().size());
     ccMsgData m;
     ccItemList* il;
     int x;
@@ -20258,23 +20264,24 @@ void ccMenuCtrl::ItemDrawMenuDisp()
             int i;
 
             ins = 0;
-            il = saveData->GetPlItemList();
-            for (i = 0; i < 99; il++, i++) {
+            std::span<ccItemList> stored = saveData->GetPlItemList();
+            il = stored.data();
+            for (i = 0; i < std::ssize(stored); il++, i++) {
                 if (il->category >= 0 && il->id >= 0 && il->num > 0) {
                     ins++;
                 }
             }
 
             font->SetPos(159, 56);
-            font->MakeNum(0, 2, ins);
+            font->MakeNum(0, imoq::DecimalDigits(std::ssize(stored)), ins);
             font->MakePacketStr((char*)menuSlashStr, 0);
-            font->MakeNum(0, 2, 99);
+            font->MakeNum(0, imoq::DecimalDigits(std::ssize(stored)), std::ssize(stored));
         }
     }
 
     int n1;
     int df;
-    ccItemList itlist[99];
+    imoq::Vector<ccItemList> itlist(saveData->GetPlItemList().size());
     int kn;
     int ski;
     char str[177];
@@ -20572,7 +20579,7 @@ void ccMenuCtrl::GtRandomMenu()
         [[fallthrough]];
     case 1:
         my = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 0 && worldman->GetWordParamPtr(i)) {
                 my++;
             }
@@ -20580,7 +20587,7 @@ void ccMenuCtrl::GtRandomMenu()
 
         ry = rand() % my;
         my = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 0 && worldman->GetWordParamPtr(i)) {
                 if (my == ry) {
                     temp[0] = i;
@@ -20592,7 +20599,7 @@ void ccMenuCtrl::GtRandomMenu()
         }
 
         my = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 1 && worldman->GetWordParamPtr(i)) {
                 my++;
             }
@@ -20600,7 +20607,7 @@ void ccMenuCtrl::GtRandomMenu()
 
         ry = rand() % my;
         my = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 1 && worldman->GetWordParamPtr(i)) {
                 if (my == ry) {
                     temp[1] = i;
@@ -20612,7 +20619,7 @@ void ccMenuCtrl::GtRandomMenu()
         }
 
         my = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 2 && worldman->GetWordParamPtr(i)) {
                 my++;
             }
@@ -20620,7 +20627,7 @@ void ccMenuCtrl::GtRandomMenu()
 
         ry = rand() % my;
         my = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 2 && worldman->GetWordParamPtr(i)) {
                 if (my == ry) {
                     temp[2] = i;
@@ -20816,7 +20823,7 @@ void ccMenuCtrl::GtNewMenu()
         ml->dy = temp[3];
         ml->my = 0;
         ml->select = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -20840,7 +20847,7 @@ void ccMenuCtrl::GtNewMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             my = 0;
-            for (i = 0; i < imoq::kKeywordCount; i++) {
+            for (i = 0; i < ccKeywordIdLimit(); i++) {
                 if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (my == ml->select) {
                         temp[ml->index] = i;
@@ -20874,7 +20881,7 @@ void ccMenuCtrl::GtNewMenu()
         ml->dy = temp[4];
         ml->my = 0;
         ml->select = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -20898,7 +20905,7 @@ void ccMenuCtrl::GtNewMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             my = 0;
-            for (i = 0; i < imoq::kKeywordCount; i++) {
+            for (i = 0; i < ccKeywordIdLimit(); i++) {
                 if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (my == ml->select) {
                         temp[ml->index] = i;
@@ -20931,7 +20938,7 @@ void ccMenuCtrl::GtNewMenu()
         ml->dy = temp[5];
         ml->my = 0;
         ml->select = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -20955,7 +20962,7 @@ void ccMenuCtrl::GtNewMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             my = 0;
-            for (i = 0; i < imoq::kKeywordCount; i++) {
+            for (i = 0; i < ccKeywordIdLimit(); i++) {
                 if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (my == ml->select) {
                         temp[ml->index] = i;
@@ -21220,7 +21227,7 @@ void ccMenuCtrl::GtNewMenuDisp()
         str[0] = 0;
         my = 0;
         dy = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && (wp = worldman->GetWordParamPtr(i)) != 0) {
                 if (ml->dy <= my) {
                     ccKanjiStrcat(str, wp->word, 16);
@@ -23578,7 +23585,7 @@ void ccMenuCtrl::GtNewMenuT()
         ml->y = 8;
         ml->dy = temp[3];
         ml->my = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 0 && worldman->GetWordParamPtr(i)) {
                 ml->my++;
             }
@@ -23609,7 +23616,7 @@ void ccMenuCtrl::GtNewMenuT()
         ccMsg->SetDispPos(39.0f, 444.0f);
         ccEvVoiceRequest(2, 40);
         ml->my = 0;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -23632,7 +23639,7 @@ void ccMenuCtrl::GtNewMenuT()
                 ccEvVoiceStop();
                 ccSeOn(18);
                 my = 0;
-                for (i = 0; i < imoq::kKeywordCount; i++) {
+                for (i = 0; i < ccKeywordIdLimit(); i++) {
                     if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                         if (my == ml->select) {
                             temp[ml->index] = i;
@@ -23669,7 +23676,7 @@ void ccMenuCtrl::GtNewMenuT()
         ml->my = 0;
         ml->select = 0;
         reverseHead = 0xFE;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -23692,7 +23699,7 @@ void ccMenuCtrl::GtNewMenuT()
                 ccEvVoiceStop();
                 ccSeOn(18);
                 my = 0;
-                for (i = 0; i < imoq::kKeywordCount; i++) {
+                for (i = 0; i < ccKeywordIdLimit(); i++) {
                     if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                         if (my == ml->select) {
                             temp[ml->index] = i;
@@ -23729,7 +23736,7 @@ void ccMenuCtrl::GtNewMenuT()
         ml->my = 0;
         ml->select = 0;
         reverseHead = 0xFE;
-        for (i = 0; i < imoq::kKeywordCount; i++) {
+        for (i = 0; i < ccKeywordIdLimit(); i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -23752,7 +23759,7 @@ void ccMenuCtrl::GtNewMenuT()
                 ccEvVoiceStop();
                 ccSeOn(18);
                 my = 0;
-                for (i = 0; i < imoq::kKeywordCount; i++) {
+                for (i = 0; i < ccKeywordIdLimit(); i++) {
                     if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                         if (my == ml->select) {
                             temp[ml->index] = i;
@@ -25873,8 +25880,9 @@ static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, 
             il++;
         }
 
-        il = saveData->plItemList;
-        for (i = 0; i < 99; i++) {
+        std::span<ccItemList> stored = saveData->GetPlItemList();
+        il = stored.data();
+        for (i = 0; i < std::ssize(stored); i++) {
             if (il->category == 10 && il->id >= 0 && !ccCheckRegistItem(type, il->id) && !saveDataEx->CheckFlag(type, il->id)) {
                 (*newBoxNum)++;
                 saveDataEx->SetFlag(type, il->id);
@@ -25932,8 +25940,9 @@ static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, 
             il++;
         }
 
-        il = saveData->plItemList;
-        for (i = 0; i < 99; i++) {
+        std::span<ccItemList> stored = saveData->GetPlItemList();
+        il = stored.data();
+        for (i = 0; i < std::ssize(stored); i++) {
             if (il->category == type && il->id >= 0 && !ccCheckRegistItem(type, il->id) && !saveDataEx->CheckFlag(type, il->id)) {
                 (*newBoxNum)++;
                 saveDataEx->SetFlag(type, il->id);

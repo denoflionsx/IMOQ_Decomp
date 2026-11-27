@@ -1,6 +1,7 @@
 #ifndef CCSAVEDATA_H
 #define CCSAVEDATA_H
 
+#include "source/savext.h"
 #include "types.h"
 #include "libvu0.h"
 #include "source/common.h"
@@ -297,10 +298,8 @@ public:
         return crisis;
     }
 
-    ccItemList* GetPlItemList()
-    {
-        return plItemList;
-    }
+    // Shared storage: for saveData this includes the extension slots (ccSharedStorage)
+    std::span<ccItemList> GetPlItemList();
 
     char GetMapMode(int n)
     {
@@ -359,12 +358,18 @@ public:
 }; /* size 0x8530 */
 static_assert(sizeof(ccSaveData) == 0x8530);
 
+extern ccSaveData* saveData;
+
+// Keyword IDs past the retail wordList bits are kept in the save extension of saveData
 inline void SetWordFlag(ccSaveData* data, int id)
 {
-    data->wordList[id / 32] |= 1U << (id % 32);
+    if (id >= 0 && id < imoq::kKeywordCount) {
+        data->wordList[id / 32] |= 1U << (id % 32);
+    }
+    else if (data == saveData) {
+        ccLearnKeyword(id);
+    }
 }
-
-extern ccSaveData* saveData;
 
 // What ccSaveData holds for party members 0 to 17, for members 18 to 20
 class ccSaveDataEx {
