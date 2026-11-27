@@ -1501,12 +1501,6 @@ static void mov2rot(float* mov, float* rot, float*)
     sceVu0FMATRIX lmat;
     sceVu0FVECTOR lvec;
     sceVu0FVECTOR lrot;
-    float xx0;
-    float yy0;
-    float zz0;
-    float xx1;
-    float yy1;
-    float zz1;
     float xx;
     float yy;
     float zz;
@@ -1514,9 +1508,6 @@ static void mov2rot(float* mov, float* rot, float*)
     float yd;
     float zd;
 
-    xx0 = mov[0];
-    yy0 = mov[1];
-    zz0 = mov[2];
     ZERO_VECTOR(lrot);
 
     lrot[2] = 1.5707964f;
@@ -1564,9 +1555,6 @@ static void mov2rot(float* mov, float* rot, float*)
     lvec[2] = zz;
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
-    xx1 = lvec[0];
-    yy1 = lvec[1];
-    zz1 = lvec[2];
 
     lrot[0] = yd;
     lrot[1] = -xd;
@@ -2386,9 +2374,7 @@ inline unsigned int ccAlphaUp(unsigned int col)
 void ccEnemyWeapon::makePacketCell(ccPrimVert* lv0, int k)
 {
     EnemyWeaponPacketCellScratch* s;
-    ccPrimVert* lv1;
     ccPrimVert* lv2;
-    unsigned int kick;
     s = (EnemyWeaponPacketCellScratch*)ccSpadAlloc(sizeof(EnemyWeaponPacketCellScratch));
 
     lv2 = lv0 + 1;

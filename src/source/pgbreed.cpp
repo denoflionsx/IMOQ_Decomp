@@ -1575,7 +1575,6 @@ void ccPGuso::evoActAdult()
     float deg;
     unsigned short deg0;
     unsigned short deg1;
-    unsigned short deg2;
 
     switch (evonum) {
     case 0:
@@ -1950,7 +1949,6 @@ static void setDog(int id)
     ccEntryParam ep;
     ccDummyPosRotChunk* dmy;
     char** markPos;
-    GROWTH_PARAM* gp;
     int townNum;
 
     sceVu0FVECTOR deg = { 0.0f, 0.0f, 0.0f, 1.0f };
@@ -1970,7 +1968,6 @@ static void setDog(int id)
     townNum = game->town;
 
     // Unused
-    gp = saveData->GetGrowth(townNum);
 
     if (id > 0x99) {
         int idx = townNum - 1;

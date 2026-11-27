@@ -555,7 +555,6 @@ restart:
 
 int ccLoadOverlay(int num, char* fn)
 {
-    int i;
     ccTscb* tsm;
     int ret;
     tsm = ccStartThread(ccThLoadOverlay, 0x11, 0xC00);

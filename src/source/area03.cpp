@@ -35,8 +35,6 @@ EVENTAREA03::EVENTAREA03()
     sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     cnt = 0;
 

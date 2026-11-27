@@ -247,9 +247,7 @@ float ccGetDist3D(float* pos0, float* pos1)
 signed short ccGetDircChg(short nd, short td, int param)
 {
     slong d;
-    slong hd;
     slong fd;
-    slong ld;
     slong rd;
     if ((d = rd = td - nd) == 0) {
         return 0;
@@ -257,7 +255,6 @@ signed short ccGetDircChg(short nd, short td, int param)
     d &= 0xFFFF;
 
     d <<= 4;
-    ld = d;
     fd = 0x100000;
 
     if (d > 0x80000) {
@@ -267,7 +264,6 @@ signed short ccGetDircChg(short nd, short td, int param)
     else {
         fd = 0;
     }
-    hd = d;
     switch (param & 0xF0000) {
     case 0:
 

@@ -3437,7 +3437,6 @@ int ccAI::CureOtherSPC(int sid)
     int iid;
     ccSpcChar* op;
     ccSpcChar* tp;
-    ccCondition* cd;
     if (selfFlag) {
         return 0;
     }
@@ -3447,8 +3446,6 @@ int ccAI::CureOtherSPC(int sid)
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp) {
                 if (tp->partyFlag > 0) {
-                    cd = &tp->condition;
-
                     if (tp->condition.dead == 0 || tp->condition.dead == 5) {
                         if (sid == 0) {
                             c = CheckConditionMinus(tp, -3);
@@ -5606,7 +5603,6 @@ int ccAI::SearchItemListBySkill(int n)
 {
     ccItemList* il;
     int i;
-    int m;
     int result;
 
     il = saveData->GetItemList(bodyPtr->base->id);
@@ -6929,16 +6925,13 @@ int ccAI::ReadSysMsg()
 int ccAI::ReadSysMsg2()
 {
     ccAISysMsg* m;
-    int of;
     int result;
     ccChar* sp;
     result = 0;
-    of = 0;
     while (sysMsg.msgNum) {
         m = &sysMsg.msgBuff[sysMsg.msgTop];
 
         if (m->sender == sysMsg.id) {
-            of = 1;
         }
 
         sp = ccAISysMsgCheckEntryChar(m->sender);
@@ -10477,7 +10470,6 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
     ccSpcChar* tp;
     ccSpcChar* cp;
     ccSpcChar* op;
-    ccCondition* cd;
     mhp = 9999;
     msp = 0;
     bf = 0;
@@ -10496,7 +10488,6 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
             cp = (ccSpcChar*)getPartyMenberChar(i);
             if (cp) {
                 if (cp->partyFlag > 0) {
-                    cd = &cp->condition;
                     if (cp->condition.dead == 0 || cp->condition.dead == 5) {
                         if (HpUnderRate(this, cp, rate)) {
                             if (!CheckSolution(0x20000, cp)) {

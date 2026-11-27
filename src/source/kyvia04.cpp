@@ -1826,7 +1826,6 @@ void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
     sceVu0FVECTOR TempPos;
     sceVu0FMATRIX Mat;
     float rot;
-    unsigned char OnFlg;
     int i;
     for (i = 0; i < 3; i++) {
         ch = ccPartyManager.GetMemberChar(i);

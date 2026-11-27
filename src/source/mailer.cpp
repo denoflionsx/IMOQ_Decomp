@@ -34,7 +34,6 @@ static inline void SetLayer(ccSprite* s, ccLayer* l)
 
 int MailList_control::MainMailer()
 {
-    int replyflg;
     ccMailData* tempmail;
     int m;
     switch (MailMode) {
@@ -65,7 +64,6 @@ int MailList_control::MainMailer()
 
         if (tempmail) {
             mail = tempmail;
-            replyflg = FlgCheck(mail);
         }
 
         break;
@@ -382,8 +380,6 @@ void MailList_control::SetPhot()
 void MailList_control::SetResPhot()
 {
     sceVu0FVECTOR pos;
-    ccMailData* tempmail;
-    tempmail = maillist.at(mailNO);
 
     if (OldPhot) {
         delete OldPhot;
@@ -759,8 +755,6 @@ void MailList_control::WriteTitle(int breakRemit)
 void MailList_control::PreviewMail(ccMailData* mail)
 {
     int breakRemit;
-    ccMailData* damymail;
-    int check;
 
     switch (preMode) {
     case 5:
@@ -903,9 +897,6 @@ void MailList_control::ReplyMailDel(ccMailData* mail)
 
 void MailList_control::SubReplyMail(ccMailData* Mail)
 {
-    int n;
-    int point;
-    int remitpos;
     int breakRemit;
     int Resflg;
     Resflg = -1;
@@ -980,7 +971,6 @@ void MailList_control::SubReplyMail(ccMailData* Mail)
 int MailList_control::ResWindow_Control(ccMailData* mail)
 {
     int endflg;
-    int A_Point;
     int n;
     endflg = 0;
 
@@ -1254,7 +1244,6 @@ inline void MailList_control::WriteMail(int pos, ccReMailData* mail)
 
 void MailList_control::PreviewRes(ccReMailData* mail, int flg)
 {
-    int remitpos;
     int breakRemit;
     breakRemit = 0;
 
@@ -1411,7 +1400,6 @@ void MailList_control::SetLength(int breakRemit)
     float Temp;
     float x;
     float y;
-    float moveY;
     float Len;
     T = static_cast<float>(Numremit << 4) / static_cast<float>(mailnumber << 4);
 
@@ -1446,7 +1434,6 @@ void MailList_control::SetLength(int pos, int breakRemit, ccMailData* mail)
     float Temp;
     float x;
     float y;
-    float moveY;
     float Len;
     T = static_cast<float>(Numremit << 4) / static_cast<float>(mail->line << 4);
 
@@ -1481,7 +1468,6 @@ void MailList_control::SetLength(int pos, int breakRemit, ccReMailData* mail)
     float Temp;
     float x;
     float y;
-    float moveY;
     float Len;
     T = static_cast<float>(Numremit << 4) / static_cast<float>(mail->line << 4);
 

@@ -614,11 +614,8 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
 {
     int _index;
     int pattern;
-    int af;
-    short an;
     _index = index;
     pattern = patTbl[index++];
-    af = 1;
 
     moveSpd = 0.0f;
     ClearVector(moveVector);
@@ -729,7 +726,6 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
     }
     case 12: {
         int id;
-        int bAnm;
         ccChar* ch;
         ccChar* lastChar;
         id = patTbl[index++];
@@ -847,7 +843,6 @@ void ccBoss::PreDrawAnm()
 void ccBoss::Draw()
 {
     float rate;
-    signed short conCol;
     int near;
     float limit;
     sceVu0FVECTOR amb;

@@ -194,8 +194,6 @@ int ccOpening_Control::LogoMain()
 
 void ccOpening_Control::MOVEcount()
 {
-    int time;
-
     switch (m_MainAct) {
     case 14:
     case 3:
@@ -815,8 +813,6 @@ void ccOpening_Control::Init()
     ZERO_VECTOR(m_Rot_ICO);
     ZERO_VECTOR(testPOS);
 
-    sceVu0FVECTOR amb = { 0.4f, 0.4f, 0.4f, 1.0f };
-
     ZERO_VECTOR(tepos);
     tepos[0] = -8500.0f;
     tepos[2] = 6500.0f;
@@ -1418,11 +1414,8 @@ void ccOpening_Control::SetNeutral()
     char* TestChar[5];
     int n;
     int MaxNum;
-    int StartSel;
     sceVu0FVECTOR Dummy;
     MaxNum = 3;
-
-    StartSel = 1;
 
     ZERO_VECTOR(Dummy);
     m_menu[0] = "ANM_xdt_ne02";

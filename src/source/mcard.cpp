@@ -146,10 +146,6 @@ int ccMcard::getInfo(int portNum, int slot)
 int ccMcard::Format(int portNum, int slot)
 {
     int result;
-    int i;
-    int errCode;
-    i = 0;
-    errCode = 0;
     sceMcFormat(portNum, slot);
     while (sceMcSync(1, 0, &result) == 0) {
         ccBreathThread(1);
@@ -172,9 +168,6 @@ int ccMcard::MakeDir(int portNum, int slot)
     char openFile[64];
     char writeFile[64];
     int size;
-    int dummyBuf;
-    int errCode;
-    ccSaveDataInfo* info;
     unsigned int lsn;
     sceCdlFILE fp[3];
     int* buf;
@@ -182,9 +175,6 @@ int ccMcard::MakeDir(int portNum, int slot)
     int dataSiz;
     ccSaveData* dummyData;
 
-    dummyBuf = 0;
-    errCode = 0;
-    info = 0;
     strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
     strcpy(fname, dirName);
     ret = sceMcMkdir(portNum, 0, fname);

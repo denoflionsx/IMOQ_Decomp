@@ -243,8 +243,6 @@ void ccKanji::Init(int l, int m)
 {
     int stw;
     int sth;
-    int scw;
-    int sch;
     SetPrim(m, 0);
     kt = 0;
 
@@ -642,7 +640,6 @@ void ccKanji::Disp(char* str, int c, float, float)
         int u;
         int v;
         int x;
-        float dxo;
         int cn;
         int cm;
         int cs;

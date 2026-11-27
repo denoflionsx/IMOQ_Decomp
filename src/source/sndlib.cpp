@@ -510,7 +510,6 @@ static int calcPan(float* pos)
     short deg2;
     float x;
     float y;
-    float z;
     unsigned short cdeg;
     float degCam;
     short degCam2;
@@ -533,7 +532,6 @@ static int calcPan(float* pos)
 
     x = viewPos[0] - cpos[0];
     y = viewPos[1] - cpos[1]; // Unused
-    z = viewPos[2] - cpos[2];
     degCam = atan2f(y, x);
     degCam2 = RAD2DEG(degCam);
     cdeg = deg2 - degCam2;
@@ -562,15 +560,12 @@ void ccSeOffLoop(int code, int id)
 void ccSeOnPCStep(ccChar* pc)
 {
     int code;
-    int area;
-    int type;
     int name;
     char note;
     sceVu0FVECTOR pos;
     ccCharBaseParam* bp;
     int hitAttr;
     // Unused
-    area = game->area;
     hitAttr = pc->GetHitAttribute();
     sceVu0CopyVector(pos, pc->pos);
 
@@ -728,7 +723,6 @@ inline char SeStepNote(int ccstype)
 
 void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
 {
-    ccCharBaseParam* bp = ch->base;
     sceVu0FVECTOR pos;
     int hitAttr;
     int code;
@@ -749,7 +743,6 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
 
 void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category)
 {
-    ccCharBaseParam* bp = ch->base;
     SE_NT* setbl;
     sceVu0FVECTOR pos;
 
@@ -773,7 +766,6 @@ void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category)
 
 void ccSeSetParamInu(unsigned int param, ccChar* ch)
 {
-    ccCharBaseParam* bp = ch->base;
     SE_NT* setbl;
     sceVu0FVECTOR pos;
 

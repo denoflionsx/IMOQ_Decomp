@@ -470,11 +470,8 @@ void ccBossCam::SetTransfer()
 int ccBossCam::CheckMoveCamera()
 {
     int FLG;
-    signed short cou;
 
     FLG = 0xFFFF;
-
-    cou = count;
 
     FLG &= count;
     return FLG;

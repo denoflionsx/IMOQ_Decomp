@@ -54,7 +54,6 @@ EVENTAREA07::EVENTAREA07()
 {
     int i;
 
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     anmFlag = 0;
 
     ccs = ccStream::GetCCSAdrs("se1_7_1");
