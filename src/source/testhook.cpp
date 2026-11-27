@@ -1,5 +1,6 @@
 #include "source/testhook.h"
 #include "source/ccSaveData.h"
+#include "source/dungeon.h"
 #include "source/mcard.h"
 #include "source/mother.h"
 #include "source/savext.h"
@@ -93,6 +94,16 @@ int RunCommand(imoq::TestCommand command, int arg)
     case imoq::TestCommand::EnterDungeon:
         game->ChangeArea(2, 0);
         return kResultOk;
+    case imoq::TestCommand::GotoRoom: {
+        // Arrive at the room's centre, the way GotoNextRoom hands the next position to the scene change
+        DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
+        if (!dungeon || arg < 0 || arg >= dungeon->roomsPerFloor) {
+            return 0;
+        }
+        sceVu0CopyVector(worldman->position, dungeon->pos[dungeon->level][arg]);
+        game->ChangeScene(-2, -2, -2, -2, -2, arg);
+        return kResultOk;
+    }
     case imoq::TestCommand::Warp:
         worldman->SetGenerateCode(arg & 0x3FF, (arg >> 10) & 0x3FF, (arg >> 20) & 0x3FF);
         return kResultOk;

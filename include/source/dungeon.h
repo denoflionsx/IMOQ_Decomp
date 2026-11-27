@@ -170,32 +170,36 @@ public:
         return layoutCells * kCellUnits;
     }
     void BlitMiniMap(bool fillEmpty);
-    // Up to 15 floors; the per-floor tables are allocated for maxFloor floors
+    // Floors and rooms per floor: at least imoq::kDungeonFloors / kDungeonRoomsPerFloor, more when
+    // the dungeon's edit data uses more. Room index roomsPerFloor means "no room".
+    int roomsPerFloor;
+    int NoRoom() const
+    {
+        return roomsPerFloor;
+    }
     /* 0x430 */ int maxFloor;
     // Per floor: room layout cells, kCellUnits across, layoutCells per side
     imoq::Vector<imoq::Grid<MAP_INFO>> realmap;
-    /* 0x438 */ ccAnm* room[15][15];
-    /* 0x7BC */ ANIM_INFO (*animIdx)[15];
-    /* 0x7C0 */ MINIMAP_INFO (*minimap)[15];
-    /* 0x7C4 */ ROOMDATA* roomdata;
+    // Per floor and room ([floor][room]), sized maxFloor x roomsPerFloor
+    imoq::Grid<ccAnm*> room;
+    imoq::Grid<ANIM_INFO> animIdx;
+    imoq::Grid<MINIMAP_INFO> minimap;
+    imoq::Vector<ROOMDATA> roomdata; // maxFloor * roomsPerFloor entries
     // Per floor: minimap pixels, kMapPixelUnits across, mapPixels per side
     imoq::Vector<imoq::Grid<unsigned char>> smallmap;
-    /* 0x7CC */ float (*rotate)[15];
-    /* 0x7D0 */ sceVu0FVECTOR (*pos)[15];
-    /* 0x7D4 */ char flag[15][15];
-    /* 0x8B8 */ int UpRoom[15];
-    /* 0x8F4 */ int DownRoom[15];
-    /* 0x930 */ sceVu0FVECTOR (*startpos)[2];
+    imoq::Grid<float> rotate;
+    imoq::Grid<float[4], 16> pos;
+    imoq::Grid<char> flag;
+    imoq::Vector<int> UpRoom;   // per floor; NoRoom() when none
+    imoq::Vector<int> DownRoom; // per floor; NoRoom() when none
+    imoq::Grid<float[4], 16> startpos; // per floor: up and down stair positions
     /* 0x934 */ EDITDUNGEON* edit;
     /* 0x940 */ sceVu0FVECTOR center;
     /* 0x950 */ ccDistantLight* envLight[2];
-    /* 0x958 */ ccClump* object[10];
-    /* 0x980 */ ccAnm* anmobj[10];
-    /* 0x9A8 */ ccAnm* anmobj2[10];
-    /* 0x9D0 */ sceVu0FVECTOR anmPos[10];
-    /* 0xA70 */ sceVu0FVECTOR anmRot[10];
-    /* 0xB10 */ sceVu0FVECTOR watPos[10];
-    /* 0xBB0 */ sceVu0FVECTOR watRot[10];
+    // Objects placed at the current room model's markers; one slot per marker
+    imoq::Vector<ccClump*> object;
+    imoq::Vector<ccAnm*> anmobj;
+    imoq::Vector<ccAnm*> anmobj2;
     /* 0xC50 */ ccClump* blockObject;
     /* 0xC54 */ ccStream* ccs;
     /* 0xC58 */ ccStream* spccs;

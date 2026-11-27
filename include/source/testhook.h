@@ -22,6 +22,7 @@ enum class TestCommand : int {
     Warp = 4,         // arg: Chaos Gate word IDs w0 | w1 << 10 | w2 << 20; from inside The World
     EnterWorld = 5,   // from the desktop: log in to The World at the last town, as the top page does
     EnterDungeon = 6, // from a field: enter its dungeon, as its door does
+    GotoRoom = 7,     // in a dungeon: move to room arg on this floor, as a connecting door does
 };
 
 struct TestHook {
