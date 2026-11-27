@@ -39,6 +39,7 @@ BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
 CMD_SAVE_EXT_CHECK = 3
 CMD_WARP = 4
+CMD_ENTER_WORLD = 5
 SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'new game', 6: 'field'}
 SAVE_EXT_ERRORS = {
     -1: 'no save directory on the memory card',
@@ -225,7 +226,13 @@ def pine_main(args):
         print('  save extension check passed')
     elif args.test == 'field':
         if not in_world:
-            print('  the field test warps from inside The World: use --load with a save made in a town')
+            seq = hook['seq']
+            hook['command'] = CMD_ENTER_WORLD
+            if not wait('enter The World', lambda: hook['seq'] != seq and hook['scene'] == 6, args.timeout, hook):
+                return 1
+        # Let the town finish loading: the scene loop keeps counting frames once it is running
+        frames = hook['frames']
+        if not wait('town running', lambda: hook['frames'] > frames + 600, 60, hook):
             return 1
         w = [int(x) for x in args.words.split(',')]
         hook['arg'] = w[0] | w[1] << 10 | w[2] << 20
