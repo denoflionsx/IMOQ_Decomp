@@ -11,8 +11,9 @@ ccSaveExtension saveExt;
 static imoq::Vector<ccItemList> sharedStorage;
 
 static constexpr unsigned int kMagic = 0x58514D49; // "IMQX"
-// Version 2 adds the enemy record section; version 1 files load with it empty.
-static constexpr unsigned int kVersion = 2;
+// Version 2 adds enemy records and version 3 event words and statuses; older files load with
+// those sections empty.
+static constexpr unsigned int kVersion = 3;
 static constexpr int kMaxEnemyKills = 99;
 
 namespace {
@@ -79,6 +80,8 @@ void ccSaveExtension::Clear()
     eventSteps.clear();
     storage.clear();
     enemies.clear();
+    eventWords.clear();
+    eventStatus.clear();
 }
 
 // Layout: magic, version, then three counted sections (keyword words, event step records, items).
@@ -108,6 +111,16 @@ int ccSaveExtension::Write(unsigned char* out, int capacity) const
         w.U32(e.kills);
         w.U32(static_cast<unsigned short>(e.area[0]) | static_cast<unsigned int>(static_cast<unsigned short>(e.area[1])) << 16);
         w.U32(static_cast<unsigned short>(e.area[2]) | static_cast<unsigned int>(static_cast<unsigned short>(e.area[3])) << 16);
+    }
+    w.U32(eventWords.size());
+    for (const EventWord& e : eventWords) {
+        w.U32(e.grp);
+        w.U32(static_cast<unsigned int>(e.word));
+        w.U32(static_cast<unsigned int>(static_cast<unsigned long long>(e.word) >> 32));
+    }
+    w.U32(eventStatus.size());
+    for (signed char v : eventStatus) {
+        w.U32(static_cast<unsigned char>(v));
     }
     return w.Ok() ? w.Size() : -1;
 }
@@ -148,6 +161,20 @@ bool ccSaveExtension::Read(const unsigned char* in, int size)
             unsigned int kills, a01, a23;
             ok = r.U32(kills) && r.U32(a01) && r.U32(a23);
             enemies.push_back({ static_cast<int>(kills), { static_cast<short>(a01), static_cast<short>(a01 >> 16), static_cast<short>(a23), static_cast<short>(a23 >> 16) } });
+        }
+    }
+    if (version >= 3) {
+        ok = ok && r.U32(count);
+        for (unsigned int i = 0; ok && i < count; i++) {
+            unsigned int grp, lo, hi;
+            ok = r.U32(grp) && r.U32(lo) && r.U32(hi);
+            eventWords.push_back({ static_cast<int>(grp), static_cast<slong>(static_cast<unsigned long long>(hi) << 32 | lo) });
+        }
+        ok = ok && r.U32(count);
+        for (unsigned int i = 0; ok && i < count; i++) {
+            unsigned int v;
+            ok = r.U32(v);
+            eventStatus.push_back(static_cast<signed char>(v));
         }
     }
     if (!ok) {
@@ -198,10 +225,72 @@ static ccSaveExtension::EventSteps* FindEventSteps(int grp, bool create)
     return &saveExt.eventSteps[saveExt.eventSteps.size() - 1];
 }
 
+static constexpr int kRetailEventWords = sizeof(ccSaveData::eventFlag) / sizeof(slong);
+static constexpr int kRetailEventStatus = sizeof(ccSaveData::eventStatus);
+
+static ccSaveExtension::EventWord* FindEventWord(int grp, bool create)
+{
+    for (ccSaveExtension::EventWord& e : saveExt.eventWords) {
+        if (e.grp == grp) {
+            return &e;
+        }
+    }
+    if (!create) {
+        return nullptr;
+    }
+    saveExt.eventWords.push_back({ grp, 0 });
+    return &saveExt.eventWords[saveExt.eventWords.size() - 1];
+}
+
+slong& ccEventWord(int grp)
+{
+    if (grp >= 0 && grp < kRetailEventWords) {
+        return saveData->eventFlag[grp];
+    }
+    return FindEventWord(grp, true)->word;
+}
+
+slong ccEventWordValue(int grp)
+{
+    if (grp >= 0 && grp < kRetailEventWords) {
+        return saveData->eventFlag[grp];
+    }
+    const ccSaveExtension::EventWord* e = FindEventWord(grp, false);
+    return e ? e->word : 0;
+}
+
+int ccEventStatus(int id)
+{
+    if (id < 0) {
+        return 0;
+    }
+    if (id < kRetailEventStatus) {
+        return saveData->eventStatus[id];
+    }
+    const int n = id - kRetailEventStatus;
+    return n < std::ssize(saveExt.eventStatus) ? saveExt.eventStatus[n] : 0;
+}
+
+void ccSetEventStatus(int id, int value)
+{
+    if (id < 0) {
+        return;
+    }
+    if (id < kRetailEventStatus) {
+        saveData->eventStatus[id] = value;
+        return;
+    }
+    const int n = id - kRetailEventStatus;
+    if (n >= std::ssize(saveExt.eventStatus)) {
+        saveExt.eventStatus.resize(n + 1, 0);
+    }
+    saveExt.eventStatus[n] = value;
+}
+
 bool ccCheckEventBit(int grp, int bit)
 {
     if (bit < 64) {
-        return saveData->eventFlag[grp] & (static_cast<slong>(1) << bit);
+        return ccEventWordValue(grp) & (static_cast<slong>(1) << bit);
     }
     const int n = bit - 64;
     const ccSaveExtension::EventSteps* e = n < 64 ? FindEventSteps(grp, false) : nullptr;
@@ -212,10 +301,10 @@ void ccSetEventBit(int grp, int bit, bool on)
 {
     if (bit < 64) {
         if (on) {
-            saveData->eventFlag[grp] |= static_cast<slong>(1) << bit;
+            ccEventWord(grp) |= static_cast<slong>(1) << bit;
         }
-        else {
-            saveData->eventFlag[grp] &= ~(static_cast<slong>(1) << bit);
+        else if (grp < kRetailEventWords || FindEventWord(grp, false)) {
+            ccEventWord(grp) &= ~(static_cast<slong>(1) << bit);
         }
         return;
     }

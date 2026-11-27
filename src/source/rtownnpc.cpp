@@ -522,7 +522,7 @@ ccChar* ccSetEventRtownPC(int npcId)
     ep.param[0] = -1;
 
     posptr = tvpcMarkPosTbl[TvpcNo(npcId)];
-    status = saveData->eventStatus[npcId - 117];
+    status = EventStatus(saveData, npcId - 117);
     ep.param[1] = 1;
     ep.param[2] = status;
     posptr += status * 4;

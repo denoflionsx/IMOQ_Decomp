@@ -771,9 +771,10 @@ inline void SetTargetForbid(short f, ccMenuCtrl* m)
     m->targetForbid = f;
 }
 
-static inline void SetEventStatus(ccSaveData* data, int index, int num)
+// Status IDs past the retail table live in the save extension; `data` is always saveData
+static inline void SetEventStatus(ccSaveData*, int index, int num)
 {
-    data->eventStatus[index] = num;
+    ccSetEventStatus(index, num);
 }
 
 static inline void SetNewsState(ccSaveData* data, int id, int state)
@@ -7383,8 +7384,8 @@ void ccStartThEvent()
     ccClearGtHack();
 
     for (grp = 0; grp < 450; grp++) {
-        if (saveData->eventFlag[grp] & 0x8000000000000000L) {
-            saveData->eventFlag[grp] |= 0x4000000000000000L;
+        if (ccEventWordValue(grp) & 0x8000000000000000L) {
+            ccEventWord(grp) |= 0x4000000000000000L;
         }
     }
 }
@@ -7473,7 +7474,7 @@ void ccStartEvent(int vol, int sf)
         }
         grp = 300;
     }
-    saveData->eventFlag[grp] |= 0x4000000000000000L;
+    ccEventWord(grp) |= 0x4000000000000000L;
 }
 
 void ccStartEventConvert()
@@ -7495,7 +7496,7 @@ void ccStartEventConvert()
         break;
     }
 
-    saveData->eventFlag[grp] |= 0x4000000000000000L;
+    ccEventWord(grp) |= 0x4000000000000000L;
 }
 
 void ccEventStream(int num, int mf)
@@ -7699,10 +7700,10 @@ static void eventSub(int grp)
     ccEvTbl* tbl;
     signed short* eot;
     int ev;
-    if (saveData->eventFlag[grp] & 0x4000000000000000L) {
+    if (ccEventWordValue(grp) & 0x4000000000000000L) {
         return;
     }
-    if (saveData->eventFlag[grp] & 0x8000000000000000L) {
+    if (ccEventWordValue(grp) & 0x8000000000000000L) {
         return;
     }
     tbl = FindEvent(grp);
@@ -7746,10 +7747,10 @@ void ccEventFlagSet(int grp)
     ccEvTbl* tbl;
     signed short* eot;
     int ev;
-    if (saveData->eventFlag[grp] & 0x4000000000000000L) {
+    if (ccEventWordValue(grp) & 0x4000000000000000L) {
         return;
     }
-    if (saveData->eventFlag[grp] & 0x8000000000000000L) {
+    if (ccEventWordValue(grp) & 0x8000000000000000L) {
         return;
     }
     tbl = FindEvent(grp);
