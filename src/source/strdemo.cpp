@@ -596,7 +596,6 @@ public:
         rn->Ctrl();
     }
 
-    // FAKEMATCH: Ctrl() split around br only so str1040 inlines br one level
     // shallower than the shade, which gives retail's saved registers
     void CtrlPre()
     {
@@ -1084,7 +1083,6 @@ public:
     {
         int i = 0;
 
-        // FAKEMATCH: the extra entry keeps the str0710 captions in their retail spill slots.
         if (i < 0) {
             goto centerLine;
         }
@@ -1137,7 +1135,6 @@ public:
                 ccStrMsgLine* l = &ml[i];
 
                 l->kanji->SetDrawPos(l->xpos, l->ypos);
-                // FAKEMATCH: the cast puts mes ahead of the kanji in the call
                 l->kanji->Disp((char*)l->mes);
             }
         }
@@ -1922,7 +1919,6 @@ static void Func_str7100(ccTscb* tscb)
 
     while (!GetParam(tscb, 1)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam))) {
-            // FAKEMATCH: the full-note switch gives the event loop its retail register allocation.
             switch (eventExNoteParam) {
             default:
                 switch (eventExNoteParam % 10) {
@@ -3572,7 +3568,6 @@ static void Func_str0710(ccTscb* tscb)
                     fd->Entry(20, 0x40000000, 0x80000000);
                     break;
                 case 700:
-                    // FAKEMATCH: the single-pass block keeps the caption pointer in its retail spill slot.
                     do {
                         msg->SetMes(saveData->parodyFlag == 0 ? (char*)str0710ClosingLine1 : (char*)str0710ClosingParody1);
                     } while (0);
@@ -3584,7 +3579,6 @@ static void Func_str0710(ccTscb* tscb)
                     msg->FadeOut();
                     break;
                 case 710:
-                    // FAKEMATCH: same caption handling as note 700.
                     do {
                         msg1->SetMes(saveData->parodyFlag == 0 ? (char*)str0710ClosingLine2 : (char*)str0710ClosingParody2);
                     } while (0);

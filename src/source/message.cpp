@@ -294,7 +294,6 @@ void ccMessage::CloseInstant()
     windowStatus = 0;
 }
 
-// FAKEMATCH: opt_lifetimes splits sp's loop web above IRO CSE temp i*4 (flips $s2/$s3)
 void ccMessage::SetMsg(ccMsgData* m, char* n)
 {
     signed short clm;

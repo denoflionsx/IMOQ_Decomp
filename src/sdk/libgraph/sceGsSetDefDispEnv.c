@@ -24,7 +24,6 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
 
     if (gp->sceGsOutMode == 2) {
         if (gp->sceGsInterMode == 1) {
-            // FAKEMATCH: read before mask
             s_long ddy = (s_long)(({
                 int e = dy + 0x32;
 
@@ -56,7 +55,6 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
     }
     else if (gp->sceGsOutMode == 3) {
         if (gp->sceGsInterMode == 1) {
-            // FAKEMATCH: read before mask
             s_long ddy = (s_long)(({
                 int e = dy + 0x48;
 

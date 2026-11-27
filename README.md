@@ -6,12 +6,12 @@ Built from the Quarantine engine baseline with all four volumes' dialogue, dual-
 
 ## Prerequisites
 
-- Python 3.11+ and `ninja` on `PATH`
+- Python 3.11+ (stdlib only), `ninja`, and a host C compiler (`gcc` or `clang`, for `tools/lz4_hc.c`) on `PATH`
 - Your four US PlayStation 2 disc images in the repository root:
-  - `Dot Hack Part 1 - Infection (USA).iso`
-  - `Dot Hack Part 2 - Mutation (USA).iso`
-  - `Dot Hack Part 3 - Outbreak (USA).iso`
-  - `Dot Hack Part 4 - Quarantine (USA).iso`
+  - `infection.iso`
+  - `mutation.iso`
+  - `outbreak.iso`
+  - `quarantine.iso`
 
 ## Build & Verify
 

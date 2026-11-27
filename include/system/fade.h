@@ -51,10 +51,8 @@ public:
 }; /* size 0x70 */
 static_assert(sizeof(ccScFadeTexDL) == 0x70);
 
-// With integer initializers MWCC does not fold these, so a unit that uses one
-// loads its own copy from .rodata.
-static const float SCREEN_W = 512;
-static const float SCREEN_H = 384;
+constexpr float SCREEN_W = 512.0f;
+constexpr float SCREEN_H = 384.0f;
 
 class ccScFade {
 public:

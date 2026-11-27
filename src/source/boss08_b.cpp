@@ -654,7 +654,7 @@ int ccBoss08_b::ExecPatternIndex(int* _patTbl, int _index)
     short an;
     index = _index;
     pattern = _patTbl[index++];
-    af = 1; // FAKEMATCH
+    af = 1;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);

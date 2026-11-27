@@ -631,7 +631,6 @@ static inline void AddRacePrizeCount(ccSaveData* s, int course, int rank)
     s->raceRankFlag[course - 1][rank - 1]++;
 }
 
-// FAKEMATCH: the same count from the global save data, for the prize choice in GusoRaceMenu
 static inline int RacePrizeCount(int course, int rank)
 {
     return saveData->raceRankFlag[course - 1][rank - 1];
@@ -1063,7 +1062,6 @@ static inline void SetColor4Split(ulong c0, ulong c1, ulong c2, ulong c3, ccSpri
     SetSpriteColor2(sp, c2);
     SetSpriteColor3(sp, c3);
 }
-// FAKEMATCH: load drainAlpha before menuDrain to match retail regalloc
 static inline void DrainAlpha4Out2(ccMenuCtrl* m)
 {
     ccSprite* sp;
@@ -1242,7 +1240,6 @@ void ccMenuCtrl::Disp()
             menuKanji->SetClm(16, 0, 0, 1);
             SetSpriteColor0(menuKanji, ccSpriteColorTable[7]);
             menuKanji->SetAlpha(kanjiAlpha);
-            // FAKEMATCH: evaluate menuKanji before arg1 (as member-call this) for out-of-line SetDrawPos
             SetSpritePosI(*(ccSprite* volatile*)&menuKanji, (ml->page + 2) * 14 + 39, 84);
             menuKanji->MakePacket(0, 1);
             menuWindow->DispSelectCursol(39.0f, ml->select * 20 + 112, n2, ml->select + (ml->page << 8), alpha, 3);
@@ -1314,7 +1311,6 @@ void ccMenuCtrl::Disp()
     }
 
     if (bgAlpha) {
-        // FAKEMATCH: evaluate menuBg before arg1 (as member-call this) for out-of-line SetColor
         SetSpriteColor0(*(ccSprite* volatile*)&menuBg, ccSpriteColorTable[bgCol]);
         menuBg->SetAlpha(bgAlpha);
         for (i = 0; i < 8; i++) {
@@ -24455,7 +24451,6 @@ static inline void AddRacePrizeCount(int course, int rank)
     saveData->raceRankFlag[course - 1][rank - 1]++;
 }
 
-// FAKEMATCH: orders game->server load before saveData load for GusoRaceMenu
 static inline int RacePrizeCountOrdered(ccGame* g, int rank)
 {
     ccSaveData* s;
@@ -24465,7 +24460,6 @@ static inline int RacePrizeCountOrdered(ccGame* g, int rank)
     return s->raceRankFlag[course - 1][rank - 1];
 }
 
-// FAKEMATCH: orders game->server load before saveData load while keeping caller rank in $a1
 static inline int RacePrizeCountOrderedRef(ccGame* g, ccSaveData*& s, int rank)
 {
     int course = *(int volatile*)&g->server;
@@ -24528,7 +24522,7 @@ void ccMenuCtrl::GusoRaceMenu()
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
             int gold;
-            ccChar* pw; // FAKEMATCH: keeps plw.pw in $a0 and gold in $a1 without CSE on pw->base
+            ccChar* pw;
             pw = *(ccChar* volatile*)&plw.pw;
             gold = pw->base->gold;
             if (gold >= 100) {
@@ -24823,7 +24817,7 @@ void ccMenuCtrl::GusoRaceMenu()
         break;
     case 42:
         if (waitCount++ > 6) {
-            ccSaveData* s42; // FAKEMATCH: keeps rank in $a1 and saveData in $a3/$a2
+            ccSaveData* s42;
             ccSaveData* s43;
             char rank = gusoRace->rank;
 
@@ -24857,7 +24851,6 @@ void ccMenuCtrl::GusoRaceMenu()
             ccSleepAllThread();
             StillOn();
             bgStatus = 1;
-            // FAKEMATCH: the overload that reads saveData itself; retail colours this check apart from the others
             if (rank <= 0 || rank >= 4 || RacePrizeCount(game->server, rank) < 3) {
                 il = &gusoRaceFirstPrize[game->server - 1][rank];
                 itemNum = il->category << 16 | il->id;

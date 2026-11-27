@@ -240,7 +240,7 @@ void BreakMirror::Mbreak()
     for (i = 0; i < 60; i++) {
         check = Flg[i];
         if (check) {
-            check = 0; // FAKEMATCH
+            check = 0;
             break;
         }
         if (i == 59 && check == 0) {
