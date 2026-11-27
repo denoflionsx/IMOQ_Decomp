@@ -16,9 +16,9 @@ enum class TestBoot : int {
 
 enum class TestCommand : int {
     None = 0,
-    Save = 1,         // arg: slot on memory card port 0
+    Save = 1,         // writes the test slot (an earlier test save or an empty slot; never a player's)
     Load = 2,         // arg: slot on memory card port 0
-    SaveExtCheck = 3, // arg: slot; round-trips extension data through the memory card
+    SaveExtCheck = 3, // round-trips extension data through the test slot
     Warp = 4,         // arg: Chaos Gate word IDs w0 | w1 << 10 | w2 << 20; from inside The World
     EnterWorld = 5,   // from the desktop: log in to The World at the last town, as the top page does
     EnterDungeon = 6, // from a field: enter its dungeon, as its door does
@@ -26,6 +26,9 @@ enum class TestCommand : int {
     CheckFloor = 8,   // result 1 when there is ground under the player, 0 over the void
     GiveItem = 9,     // arg: category << 16 | item ID; adds one to the in-memory save
     OpenMenu = 10,    // arg: MenuId to open, as the game control's buttons request it
+    LogOut = 11,      // from The World: return to the desktop
+    SaveFormatCheck = 12,   // save extension encoding checks, without card access
+    SaveRecoveryCheck = 13, // failed and unreadable saves on the test slot
 };
 
 struct TestHook {
@@ -47,6 +50,9 @@ struct TestHook {
     int menuSelect;      // game: that menu's cursor row
     int menuPage;        // game: that menu's page (tab)
     int bookOpen;        // game: 1 while a book page is up
+    unsigned int heapUsed; // game: bytes allocated from ccHeap, updated every frame
+    int overlayReleases;   // game: times an overlay freed its globals' memory before being replaced
+    int overlayFreed;      // game: bytes that release returned to ccHeap
     TestCommand command; // driver writes a command, then arg; the game clears it when done
     int arg;
     int result;          // game: command result, written before `command` is cleared
@@ -68,5 +74,7 @@ void ccTestOnFrame();
 void ccTestOnScene(int scene);
 // Called by the thread scheduler once per frame.
 void ccTestTick();
+// True once after SaveRecoveryCheck asks for the next slot data write to fail.
+bool ccTestFailDataWrite();
 
 #endif

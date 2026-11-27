@@ -22,13 +22,14 @@ class FOOT;
 class SNOW;
 class ccKanji;
 
+// One dungeon layout cell. Room indices are 16-bit so DUNGEON::NoRoom() (== roomsPerFloor) never
+// wraps onto a real room.
 class MAP_INFO {
 public:
-    /* 0x00 */ unsigned char d;
-    /* 0x01 */ unsigned char next;
-    /* 0x02 */ unsigned char here;
-}; /* size 0x3 */
-static_assert(sizeof(MAP_INFO) == 0x3);
+    unsigned char d;     // door direction bits
+    unsigned short next; // room through this cell's door, or NoRoom()
+    unsigned short here; // room covering this cell, or NoRoom()
+};
 
 class ANIM_INFO {
 public:

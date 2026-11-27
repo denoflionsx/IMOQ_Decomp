@@ -15,6 +15,7 @@ static_assert(sizeof(MC_INFO) == 0x14);
 
 class ccMcard {
 public:
+    static constexpr int kDataReadOk = -0x309; // DataRead result on success (5: card error, -1: bad slot)
     /* 0x000 */ char dirName[64];
     /* 0x040 */ sceMcIconSys icon;
     /* 0x404 */ MC_INFO port[2];
@@ -30,8 +31,12 @@ public:
     int CheckPort(int portNum, int slot);
     // Optional per-slot extension file next to dhdataNN (dhextNN). Read returns the bytes read,
     // or -1 when the file is missing or unreadable; Write returns 0 on success.
-    int ExtRead(int portNum, int fileNum, void* buf, int size);
-    int ExtWrite(int portNum, int fileNum, const void* buf, int size);
+    // Save extension file `copy` (0 or 1) of a slot. ExtRead returns the byte count, kExtMissing when
+    // the file does not exist, or kExtError; ExtWrite returns 0 on success.
+    static constexpr int kExtMissing = -2;
+    static constexpr int kExtError = -1;
+    int ExtRead(int portNum, int fileNum, int copy, void* buf, int size);
+    int ExtWrite(int portNum, int fileNum, int copy, const void* buf, int size);
     void errorCheck(int, int);
 }; /* size 0x42c */
 static_assert(sizeof(ccMcard) == 0x42c);

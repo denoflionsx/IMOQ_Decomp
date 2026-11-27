@@ -1294,11 +1294,11 @@ int kyviaGomora::GetRndSkill(int atb)
 
     switch (atb) {
     case 1:
-        NUM = Skill_VARIOUS[abs(ccRand() % std::size(Skill_VARIOUS))];
+        NUM = Skill_VARIOUS[abs(ccRand() % std::ssize(Skill_VARIOUS))];
         break;
 
     case 2:
-        NUM = Skill_DOWNER[abs(ccRand() % std::size(Skill_DOWNER))];
+        NUM = Skill_DOWNER[abs(ccRand() % std::ssize(Skill_DOWNER))];
         break;
     }
 

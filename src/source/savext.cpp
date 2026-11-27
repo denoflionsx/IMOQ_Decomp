@@ -32,9 +32,10 @@ void ccSetKeyItemCatalogSize(int count)
 }
 
 static constexpr unsigned int kMagic = 0x58514D49; // "IMQX"
-// Version 2 adds enemy records, 3 event words and statuses, 4 table values, 5 key items; older
-// files load with the newer sections empty.
-static constexpr unsigned int kVersion = 5;
+// Version 2 adds enemy records, 3 event words and statuses, 4 table values, 5 key items, 6 the base
+// save checksum, variable-length event step bits and two-part table keys. Older files load with the
+// newer sections empty.
+static constexpr unsigned int kVersion = 6;
 static constexpr int kMaxEnemyKills = 99;
 
 namespace {
@@ -105,14 +106,17 @@ void ccSaveExtension::Clear()
     eventStatus.clear();
     tableValues.clear();
     keyItems.clear();
+    baseSum = 0;
+    hasBaseSum = false;
 }
 
-// Layout: magic, version, then three counted sections (keyword words, event step records, items).
-int ccSaveExtension::Write(unsigned char* out, int capacity) const
+// Layout: magic, version, base save checksum, then counted sections in version order.
+int ccSaveExtension::Write(unsigned char* out, int capacity, unsigned int base) const
 {
     Writer w(out, capacity);
     w.U32(kMagic);
     w.U32(kVersion);
+    w.U32(base);
     w.U32(keywordBits.size());
     for (unsigned int bits : keywordBits) {
         w.U32(bits);
@@ -120,8 +124,10 @@ int ccSaveExtension::Write(unsigned char* out, int capacity) const
     w.U32(eventSteps.size());
     for (const EventSteps& e : eventSteps) {
         w.U32(e.grp);
-        w.U32(e.bits[0]);
-        w.U32(e.bits[1]);
+        w.U32(e.bits.size());
+        for (unsigned int bits : e.bits) {
+            w.U32(bits);
+        }
     }
     w.U32(storage.size());
     for (const ccItemList& item : storage) {
@@ -149,6 +155,7 @@ int ccSaveExtension::Write(unsigned char* out, int capacity) const
     for (const TableValue& t : tableValues) {
         w.U32(t.table);
         w.U32(t.id);
+        w.U32(t.sub);
         w.U32(t.value);
     }
     w.U32(keyItems.size());
@@ -158,15 +165,23 @@ int ccSaveExtension::Write(unsigned char* out, int capacity) const
     return w.Ok() ? w.Size() : -1;
 }
 
-bool ccSaveExtension::Read(const unsigned char* in, int size)
+ccSaveExtension::ReadResult ccSaveExtension::Read(const unsigned char* in, int size)
 {
     Clear();
     Reader r(in, size);
     unsigned int magic, version, count;
-    if (!r.U32(magic) || magic != kMagic || !r.U32(version) || version < 1 || version > kVersion) {
-        return false;
+    if (!r.U32(magic) || magic != kMagic || !r.U32(version) || version < 1) {
+        return ReadResult::Malformed;
     }
-    bool ok = r.U32(count);
+    if (version > kVersion) {
+        return ReadResult::Unsupported;
+    }
+    bool ok = true;
+    if (version >= 6) {
+        ok = r.U32(baseSum);
+        hasBaseSum = ok;
+    }
+    ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
         unsigned int bits;
         ok = r.U32(bits);
@@ -174,10 +189,14 @@ bool ccSaveExtension::Read(const unsigned char* in, int size)
     }
     ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
-        unsigned int grp;
-        EventSteps e;
-        ok = r.U32(grp) && r.U32(e.bits[0]) && r.U32(e.bits[1]);
-        e.grp = grp;
+        unsigned int grp, words = 2; // formats 1-5 stored two words per event
+        ok = r.U32(grp) && (version < 6 || r.U32(words));
+        EventSteps e { static_cast<int>(grp), {} };
+        for (unsigned int k = 0; ok && k < words; k++) {
+            unsigned int bits;
+            ok = r.U32(bits);
+            e.bits.push_back(bits);
+        }
         eventSteps.push_back(e);
     }
     ok = ok && r.U32(count);
@@ -213,9 +232,14 @@ bool ccSaveExtension::Read(const unsigned char* in, int size)
     if (version >= 4) {
         ok = ok && r.U32(count);
         for (unsigned int i = 0; ok && i < count; i++) {
-            unsigned int table, id, value;
-            ok = r.U32(table) && r.U32(id) && r.U32(value);
-            tableValues.push_back({ static_cast<int>(table), static_cast<int>(id), static_cast<int>(value) });
+            unsigned int table, id, sub = 0, value;
+            ok = r.U32(table) && r.U32(id) && (version < 6 || r.U32(sub)) && r.U32(value);
+            if (version < 6 && table == static_cast<unsigned int>(SaveTable::Bbs)) {
+                // Formats 4-5 packed BBS keys as thread << 12 | post
+                sub = id & 0xFFF;
+                id >>= 12;
+            }
+            tableValues.push_back({ static_cast<int>(table), static_cast<int>(id), static_cast<int>(sub), static_cast<int>(value) });
         }
     }
     if (version >= 5) {
@@ -228,8 +252,9 @@ bool ccSaveExtension::Read(const unsigned char* in, int size)
     }
     if (!ok) {
         Clear();
+        return ReadResult::Malformed;
     }
-    return ok;
+    return ReadResult::Ok;
 }
 
 bool ccKeywordKnown(int id)
@@ -270,7 +295,7 @@ static ccSaveExtension::EventSteps* FindEventSteps(int grp, bool create)
     if (!create) {
         return nullptr;
     }
-    saveExt.eventSteps.push_back({ grp, { 0, 0 } });
+    saveExt.eventSteps.push_back({ grp, {} });
     return &saveExt.eventSteps[saveExt.eventSteps.size() - 1];
 }
 
@@ -308,26 +333,26 @@ slong ccEventWordValue(int grp)
     return e ? e->word : 0;
 }
 
-int ccSaveTableValue(SaveTable table, int id)
+int ccSaveTableValue(SaveTable table, int id, int sub)
 {
     for (const ccSaveExtension::TableValue& t : saveExt.tableValues) {
-        if (t.table == static_cast<int>(table) && t.id == id) {
+        if (t.table == static_cast<int>(table) && t.id == id && t.sub == sub) {
             return t.value;
         }
     }
     return 0;
 }
 
-void ccSetSaveTableValue(SaveTable table, int id, int value)
+void ccSetSaveTableValue(SaveTable table, int id, int value, int sub)
 {
     for (ccSaveExtension::TableValue& t : saveExt.tableValues) {
-        if (t.table == static_cast<int>(table) && t.id == id) {
+        if (t.table == static_cast<int>(table) && t.id == id && t.sub == sub) {
             t.value = value;
             return;
         }
     }
     if (value) {
-        saveExt.tableValues.push_back({ static_cast<int>(table), id, value });
+        saveExt.tableValues.push_back({ static_cast<int>(table), id, sub, value });
     }
 }
 
@@ -365,8 +390,8 @@ bool ccCheckEventBit(int grp, int bit)
         return ccEventWordValue(grp) & (static_cast<slong>(1) << bit);
     }
     const int n = bit - 64;
-    const ccSaveExtension::EventSteps* e = n < 64 ? FindEventSteps(grp, false) : nullptr;
-    return e && (e->bits[n / 32] & (1u << (n % 32)));
+    const ccSaveExtension::EventSteps* e = FindEventSteps(grp, false);
+    return e && n / 32 < std::ssize(e->bits) && (e->bits[n / 32] & (1u << (n % 32)));
 }
 
 void ccSetEventBit(int grp, int bit, bool on)
@@ -381,17 +406,17 @@ void ccSetEventBit(int grp, int bit, bool on)
         return;
     }
     const int n = bit - 64;
-    if (n >= 64) {
-        return;
-    }
     ccSaveExtension::EventSteps* e = FindEventSteps(grp, on);
     if (!e) {
         return;
     }
     if (on) {
+        if (n / 32 >= std::ssize(e->bits)) {
+            e->bits.resize(n / 32 + 1, 0);
+        }
         e->bits[n / 32] |= 1u << (n % 32);
     }
-    else {
+    else if (n / 32 < std::ssize(e->bits)) {
         e->bits[n / 32] &= ~(1u << (n % 32));
     }
 }
