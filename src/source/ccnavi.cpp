@@ -1219,7 +1219,6 @@ int ccNavi::LinkNum(short* bp, int x, int y)
     return n;
 }
 
-#pragma optimization_level 1
 
 void ccNavi::CheckBeaconPos(float* p, int n)
 {
@@ -1230,9 +1229,7 @@ void ccNavi::CheckBeaconPos(float* p, int n)
     b[1] = beacon.pos[route[n]].y;
     worldman->Get3DPos(p, b);
 }
-#pragma optimization_level reset
 
-#pragma optimization_level 1
 
 void ccNavi::CheckBeaconPos2D(float* p, int n)
 {
@@ -1240,7 +1237,6 @@ void ccNavi::CheckBeaconPos2D(float* p, int n)
     p[0] = beacon.pos[route[n]].x;
     p[1] = beacon.pos[route[n]].y;
 }
-#pragma optimization_level reset
 
 static inline int NaviBit0(unsigned char* t, int x, int y)
 {

@@ -2530,7 +2530,6 @@ void ccMenuCtrl::Disp()
     font = fontDef;
 }
 
-#pragma dont_inline on
 extern "C" {
 void SetSpritePosF(ccSprite* s, float x, float y)
 {
@@ -2600,7 +2599,6 @@ void SetSpritePosI(ccSprite* s, int x, int y)
     s->dy = y;
 }
 }
-#pragma dont_inline reset
 
 void ccMenuCtrl::SetPanelBure(int id, short bure)
 {

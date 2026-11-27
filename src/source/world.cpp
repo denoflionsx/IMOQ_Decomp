@@ -2615,8 +2615,6 @@ static inline int CheckMountSquare(FIELD* f, int x, int y, int half)
 }
 
 // Up to 100 tries; even grid coordinates
-// FAKEMATCH
-#pragma opt_dead_assignments on
 int WORLD::MakeHill(int size)
 {
     int x;
@@ -2655,7 +2653,6 @@ found:
 
     return 1;
 }
-#pragma opt_dead_assignments reset
 
 void WORLD::Generate()
 {
@@ -3636,14 +3633,11 @@ void WORLD::Draw()
 void WORLD::SetCenter(float x, float y)
 {
     int i, j;
-    float addx, addy;
     ofs_x = x;
     ofs_y = y;
 
     field->mx = x / 600.0f;
     field->my = y / 600.0f;
-    addx = field->mx;
-    addy = field->my; // FAKEMATCH
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
             chip[i][j]->RelocateMesh(i, j);

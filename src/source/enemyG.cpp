@@ -1372,7 +1372,6 @@ inline float MulF(float a, float b)
     return a * b;
 }
 
-#pragma opt_lifetimes on
 void ccEnemyG::actEscapeGold(float zoom)
 {
     float lraise;
@@ -1412,8 +1411,6 @@ void ccEnemyG::actEscapeGold(float zoom)
             if (!((eneRand >> 1) & 1)) {
                 lraise = 0.0f;
             }
-            // FAKEMATCH
-            lraise = lraise;
         }
         break;
     }
@@ -1486,7 +1483,6 @@ void ccEnemyG::actEscapeGold(float zoom)
 
     actMove(goldDirc, goldRotate, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
 }
-#pragma opt_lifetimes reset
 
 void ccEnemyG::exclusive()
 {

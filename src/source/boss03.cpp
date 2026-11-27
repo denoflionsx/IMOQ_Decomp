@@ -1279,7 +1279,6 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
         index = ((ccMaterial*)tbl->adrs)->chunk->index;
         break;
     case 0xB00:
-        name = 0; // FAKEMATCH
         break;
     case 0xE00:
         index = ((ccEffObj*)tbl->adrs)->index;

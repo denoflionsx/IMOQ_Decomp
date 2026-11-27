@@ -69,7 +69,6 @@ static void SetSysView(ccLayer* layer, ccCam* c)
     layer->view->SetView(*c, 0);
 }
 
-#pragma opt_propagation off
 void ccThCamera(void* data)
 {
     int i;
@@ -109,7 +108,6 @@ void ccThCamera(void* data)
         cameraMain();
     }
 }
-#pragma opt_propagation reset
 
 void ccThCameraDelete(void*)
 {

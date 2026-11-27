@@ -3452,12 +3452,10 @@ end:
 }
 
 // Main reads target positions through this call
-#pragma auto_inline off
 float* ccEffTargetPos(ccChar* t)
 {
     return t->pos;
 }
-#pragma auto_inline reset
 
 void ccEffect::FadeIn(int fadeInTime, int tt)
 {
