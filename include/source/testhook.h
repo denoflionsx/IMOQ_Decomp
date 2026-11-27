@@ -32,6 +32,8 @@ struct TestHook {
     int scene;           // game: last scene request (2 demo, 3 desktop, 4 top page, 5 log in, 6 The World)
     unsigned int frames; // game: scheduler frames since boot, to tell a running game from a halted one
     int desktopIdle;     // game: 1 while the desktop waits for input with no app, event or opening running
+    int playerReady;     // game: 1 while the player can act in The World (no menu lock, event or transition)
+    int sceneSerial;     // game: counts scene requests, so a driver can tell a new area from the last one
     TestCommand command; // driver writes a command, then arg; the game clears it when done
     int arg;
     int result;          // game: command result, written before `command` is cleared
