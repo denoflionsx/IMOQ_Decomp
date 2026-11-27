@@ -1616,7 +1616,7 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
     int circleY;
 
     for (i = 0; i < std::ssize(fobj); i++) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(fobj[0]); j++) {
             if (fobj[i][j]) {
                 if (fobj[i][j]->type == 3) {
                     minimap->SetTexPos(BaseIconTBL[fieldType][fobj[i][j]->idx].x, BaseIconTBL[fieldType][fobj[i][j]->idx].y, 1);
@@ -2115,7 +2115,7 @@ void WORLD::Quit()
     }
 
     for (i = 0; i < std::ssize(chip); i++) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(chip[0]); j++) {
             delete chip[i][j];
             if (fobj[i][j] != 0) {
                 delete fobj[i][j];
@@ -2124,7 +2124,7 @@ void WORLD::Quit()
     }
 
     for (i = 0; i < std::ssize(fcover); i++) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(fcover[0]); j++) {
             if (fcover[i][j] != 0) {
                 delete fcover[i][j];
             }
@@ -2366,14 +2366,14 @@ void WORLD::Init()
     thunder.eff[3] = 0;
     field->SetCCS(ccs);
     for (i = 0; i < std::ssize(fobj); i++) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(fobj[0]); j++) {
             fobj[i][j] = 0;
             chip[i][j] = 0;
         }
     }
 
     for (i = 0; i < std::ssize(fcover); i++) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(fcover[0]); j++) {
             fcover[i][j] = 0;
         }
     }
@@ -2517,7 +2517,7 @@ void WORLD::Init()
     }
 
     for (i = 0; i < std::ssize(chip); i++) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(chip[0]); j++) {
             chip[i][j] = new FIELD_MESH;
             chip[i][j]->SetParent(field);
         }
@@ -2730,7 +2730,7 @@ void WORLD::Generate()
 
     cc3d->GetAmbient(ambient);
     for (i = 0; i < std::ssize(chip); i++) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(chip[0]); j++) {
             chip[i][j]->SetClump(ccs, BaseMeshName[fieldType].p[0]);
         }
     }
@@ -2815,7 +2815,7 @@ void WORLD::Generate()
 
     SetCover();
     for (;;) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(field->check[0]); j++) {
             for (i = 0; i < std::ssize(field->check); i++) {
                 if (!field->check[i][j] && !field->check[i + 1][j] && !field->check[i][j + 1] && !field->check[i + 1][j + 1] && fieldrand(100) > 95) {
                     field->CalcWorldMeshPosition(startPos, i, j);
@@ -3630,7 +3630,7 @@ void WORLD::SetCenter(float x, float y)
     field->mx = x / 600.0f;
     field->my = y / 600.0f;
     for (i = 0; i < std::ssize(chip); i++) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(chip[0]); j++) {
             chip[i][j]->RelocateMesh(i, j);
         }
     }
@@ -3910,7 +3910,7 @@ void WORLD::SetSpecialObj()
         }
     }
 
-    for (j = 0; j < 40; j++) {
+    for (j = 0; j < std::ssize(fobj[0]); j++) {
         for (i = 0; i < std::ssize(fobj); i++) {
             result.entries.clear();
             if (fobj[i][j]) {
@@ -3938,7 +3938,7 @@ void WORLD::SetSpecialObj()
     }
 
     if (worldman->GetFieldType() == 7) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(fobj[0]); j++) {
             for (i = 0; i < std::ssize(fobj); i++) {
                 if (fobj[i][j]) {
                     result.entries.clear();
@@ -4095,7 +4095,7 @@ void WORLD::SetCover()
     float z;
 
     for (i = 0; i < std::ssize(field->check2); i++) {
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < std::ssize(field->check2[0]); j++) {
             if (field->check2[i][j] != 1 && field->check3[i][j] == 0) {
                 t = fieldrand(4);
                 xpos = 1200.0f * i;

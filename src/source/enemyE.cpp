@@ -5,6 +5,7 @@
 #include "system/libccs2.h"
 #include "source/enemy.h"
 #include "source/enemy_cleanup.h"
+#include <iterator>
 
 class ccEnemyE : public ccEnemy {
 public:

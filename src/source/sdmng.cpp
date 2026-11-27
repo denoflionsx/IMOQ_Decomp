@@ -1213,7 +1213,7 @@ void ccSaveData::Init(int flag)
     }
     timeIdolRank = -1;
     for (i = 0; i < std::ssize(timeIdolRankStr); i++) {
-        for (j = 0; j < 2; j++) {
+        for (j = 0; j < std::ssize(timeIdolRankStr[0]); j++) {
             imoq::CopyText(timeIdolRankStr[i][j], timeIdolRankDefStr[i * 2 + j]);
         }
     }
@@ -2509,7 +2509,7 @@ void ccSaveData::CheckWriteBbs(int& t, int& m)
     t = -1;
     m = -1;
     for (tn = 0; tn < std::ssize(bbsList); tn++) {
-        for (mn = 0; mn < 48; mn++) {
+        for (mn = 0; mn < std::ssize(bbsList[0]); mn++) {
             if (bbsList[tn][mn] == 7) {
                 t = tn;
                 m = mn;
@@ -2560,7 +2560,7 @@ void ccSaveData::SetGateList(int t, int n)
 
     gateList[t][n / 32] |= 1 << (n % 32);
 
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < std::ssize(gateOrderList[0]); i++) {
         if (gateOrderList[t][i] == n) {
             gateOrderList[t][i] = -1;
         }
@@ -2576,7 +2576,7 @@ void ccSaveData::SetGateRecord(int t, int n)
 {
     int i;
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < std::ssize(gateRecord[0]); i++) {
         if (gateRecord[t][i] == n) {
             return;
         }
@@ -3188,7 +3188,7 @@ void ccSaveDataEx::ClearFlag()
     int j;
 
     for (i = 0; i < std::ssize(flag); i++) {
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < std::ssize(flag[0]); j++) {
             flag[i][j] = 0;
         }
     }

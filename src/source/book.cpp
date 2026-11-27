@@ -347,7 +347,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         }
 
         iln = 0;
-        for (j = 0; j < 3; j++) {
+        for (j = 0; j < std::ssize(saveData->tpcTradeListSW[0]); j++) {
             if (saveData->tpcTradeListSW[i][j]) {
                 memcpy(&charinfo->item[iln], &GetTpcTradeList(i)[j * 4], sizeof(ccItemList));
                 iln++;

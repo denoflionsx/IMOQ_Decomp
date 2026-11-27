@@ -30,6 +30,7 @@
 #include "source/areab0.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
+#include <iterator>
 
 inline void SetForbidChatExcept(short f, ccMenuCtrl* m)
 {

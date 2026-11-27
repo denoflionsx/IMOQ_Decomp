@@ -21,6 +21,7 @@
 #include "source/registry.h"
 #include "source/audio.h"
 #include "imoq/text.h"
+#include <iterator>
 
 static void BgmRead(void* data);
 
