@@ -77,14 +77,12 @@ static void mwStartOverlay(void** ppAddress, int size)
 #ifdef DEBUG
 #if defined(__MWERKS__)
 // clang-format off
-#pragma auto_inline off
 asm void mwOverlayNotifyToDebugger(const void* pAddress)
 {
 #pragma unused(pAddress)
     jr ra
     nop
 }
-#pragma auto_inline reset
 // clang-format on
 #else
 // The debugger identifies newly loaded code at this call.
@@ -123,7 +121,6 @@ static int mwHdlrState_VIF1;
 // The debugger sets its breakpoint on this function.
 #ifdef __MWERKS__
 // clang-format off
-#pragma auto_inline off
 asm void mwDbgVifBreak(void)
 {
     .set noreorder
@@ -131,7 +128,6 @@ asm void mwDbgVifBreak(void)
     jr ra
     nop
 }
-#pragma auto_inline reset
 // clang-format on
 #else
 __attribute__((noinline)) void mwDbgVifBreak(void)
@@ -237,7 +233,6 @@ static int mwHdlrState_DMAC_GIF;
 // This debugger breakpoint receives the DMA channel number.
 #ifdef __MWERKS__
 // clang-format off
-#pragma auto_inline off
 asm void mwDbgDmaBreak(int channel)
 {
 #pragma unused(channel)
@@ -246,7 +241,6 @@ asm void mwDbgDmaBreak(int channel)
     jr ra
     nop
 }
-#pragma auto_inline reset
 // clang-format on
 #else
 __attribute__((noinline)) void mwDbgDmaBreak(int channel)
@@ -257,7 +251,6 @@ __attribute__((noinline)) void mwDbgDmaBreak(int channel)
 #endif
 
 #ifdef __MWERKS__
-#pragma nofpregforblkmv on
 #endif
 int mwDbgDmaHandler(int channel)
 {
@@ -312,7 +305,6 @@ cleanup:
 }
 
 #ifdef __MWERKS__
-#pragma nofpregforblkmv reset
 #endif
 
 #ifdef __cplusplus
