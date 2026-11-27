@@ -1,3 +1,4 @@
+#include "imoq/text.h"
 #include "source/camera.h"
 #include "source/ccSaveData.h"
 #include "source/constants.h"
@@ -2274,7 +2275,7 @@ void ccDtMenu::SaveMenuDisp()
                     font->MakeNum(0, 1, info->level);
                 }
                 else {
-                    font->MakeNum(0, 2, info->level);
+                    font->MakeNum(0, imoq::DecimalDigits(info->level), info->level);
                 }
 
                 font->SetPos(x + 238, i * 20 + 96);
