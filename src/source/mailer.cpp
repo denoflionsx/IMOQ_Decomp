@@ -67,6 +67,7 @@ int MailList_control::MainMailer()
 
         if (tempmail) {
             mail = tempmail;
+            FlgCheck(mail); // selects the reply mode for this mail
         }
 
         break;

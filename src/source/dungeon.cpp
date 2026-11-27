@@ -3346,6 +3346,7 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid
     oldDirec = 0;
 
     // Result unused; keeps the RNG sequence
+    fieldrand(1000);
     size = ChooseRoomSize();
     if (volumeNum != 1 && game->server >= 2 && size == 2 && fieldrand(100) > 30) {
         size = 1;
