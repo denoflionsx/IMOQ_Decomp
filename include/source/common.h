@@ -16,7 +16,7 @@ class ccStream;
 class ccCharBaseParam {
 public:
     /* 0x00 */ const char* name;
-    /* 0x04 */ char* ccsname;
+    /* 0x04 */ const char* ccsname;
     /* 0x08 */ int type;
     /* 0x0C */ signed short id;
     /* 0x0E */ signed short level;
@@ -91,7 +91,7 @@ static_assert(sizeof(ccItemParam) == 0x14);
 class ccEquipmentParam {
 public:
     /* 0x00 */ const char* name;
-    /* 0x04 */ char* ccsname;
+    /* 0x04 */ const char* ccsname;
     /* 0x08 */ signed short auraSW;
     /* 0x0A */ ccCharParamElement elm;
     /* 0x2A */ ccBattleEffect beff;

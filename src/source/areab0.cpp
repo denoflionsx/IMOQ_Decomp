@@ -1,3 +1,4 @@
+#include "imoq/text.h"
 #include "source/areab0.h"
 
 #include "eetypes.h"
@@ -35,6 +36,31 @@ static const char* bossFireFlyEff[9] = {
     0, "EFF_se1_5fir1", "EFF_se2_3fir1", "EFF_se2_4fir1", "EFF_se3_2fir1", "EFF_se3_4fir1", "EFF_se4_3fir1", "EFF_se4_5fir1", "EFF_se4_7fir1",
 };
 
+// The boss fields share one model and light table; bytes 6 and 8 of every chunk name
+// select the scene. The names are copied into writable buffers on first use.
+static char modelNamesB0[std::size(EA_MODELTABLEB0)][32];
+static char lightNamesB0[std::size(eventareaB0Light)][32];
+
+static void SelectB0Scene(char scene, char part)
+{
+    for (int i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
+        if (EA_MODELTABLEB0[i].modelname != modelNamesB0[i]) {
+            imoq::CopyText(modelNamesB0[i], EA_MODELTABLEB0[i].modelname);
+            EA_MODELTABLEB0[i].modelname = modelNamesB0[i];
+        }
+        modelNamesB0[i][6] = scene;
+        modelNamesB0[i][8] = part;
+    }
+    for (int i = 0; i < std::ssize(eventareaB0Light); i++) {
+        if (eventareaB0Light[i].lightName != lightNamesB0[i]) {
+            imoq::CopyText(lightNamesB0[i], eventareaB0Light[i].lightName);
+            eventareaB0Light[i].lightName = lightNamesB0[i];
+        }
+        lightNamesB0[i][6] = scene;
+        lightNamesB0[i][8] = part;
+    }
+}
+
 EVENTAREAB0::EVENTAREAB0()
 {
     int i;
@@ -50,97 +76,38 @@ EVENTAREAB0::EVENTAREAB0()
     lastStage = 0;
     lastFloor = 0;
 
-    // The same model and light tables serve all eight boss fields.
-    // Bytes 6 and 8 select the scene in both the MDL and LGT chunk names.
-
     switch (game->field) {
     case 1:
         ccs = ccStream::GetCCSAdrs("se1_5");
-        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
-            EA_MODELTABLEB0[i].modelname[6] = '1';
-            EA_MODELTABLEB0[i].modelname[8] = '5';
-        }
-        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
-            eventareaB0Light[i].lightName[6] = '1';
-            eventareaB0Light[i].lightName[8] = '5';
-        }
+        SelectB0Scene('1', '5');
         break;
     case 2:
         ccs = ccStream::GetCCSAdrs("se2_3");
-        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
-            EA_MODELTABLEB0[i].modelname[6] = '2';
-            EA_MODELTABLEB0[i].modelname[8] = '3';
-        }
-        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
-            eventareaB0Light[i].lightName[6] = '2';
-            eventareaB0Light[i].lightName[8] = '3';
-        }
+        SelectB0Scene('2', '3');
         break;
     case 3:
         ccs = ccStream::GetCCSAdrs("se2_4");
-        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
-            EA_MODELTABLEB0[i].modelname[6] = '2';
-            EA_MODELTABLEB0[i].modelname[8] = '4';
-        }
-        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
-            eventareaB0Light[i].lightName[6] = '2';
-            eventareaB0Light[i].lightName[8] = '4';
-        }
+        SelectB0Scene('2', '4');
         break;
     case 4:
         ccs = ccStream::GetCCSAdrs("se3_2");
-        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
-            EA_MODELTABLEB0[i].modelname[6] = '3';
-            EA_MODELTABLEB0[i].modelname[8] = '2';
-        }
-        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
-            eventareaB0Light[i].lightName[6] = '3';
-            eventareaB0Light[i].lightName[8] = '2';
-        }
+        SelectB0Scene('3', '2');
         break;
     case 5:
         ccs = ccStream::GetCCSAdrs("se3_4");
-        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
-            EA_MODELTABLEB0[i].modelname[6] = '3';
-            EA_MODELTABLEB0[i].modelname[8] = '4';
-        }
-        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
-            eventareaB0Light[i].lightName[6] = '3';
-            eventareaB0Light[i].lightName[8] = '4';
-        }
+        SelectB0Scene('3', '4');
         break;
     case 6:
         ccs = ccStream::GetCCSAdrs("se4_3");
-        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
-            EA_MODELTABLEB0[i].modelname[6] = '4';
-            EA_MODELTABLEB0[i].modelname[8] = '3';
-        }
-        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
-            eventareaB0Light[i].lightName[6] = '4';
-            eventareaB0Light[i].lightName[8] = '3';
-        }
+        SelectB0Scene('4', '3');
         break;
     case 7:
         ccs = ccStream::GetCCSAdrs("se4_5");
-        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
-            EA_MODELTABLEB0[i].modelname[6] = '4';
-            EA_MODELTABLEB0[i].modelname[8] = '5';
-        }
-        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
-            eventareaB0Light[i].lightName[6] = '4';
-            eventareaB0Light[i].lightName[8] = '5';
-        }
+        SelectB0Scene('4', '5');
         break;
     case 8:
         ccs = ccStream::GetCCSAdrs("se4_7");
-        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
-            EA_MODELTABLEB0[i].modelname[6] = '4';
-            EA_MODELTABLEB0[i].modelname[8] = '7';
-        }
-        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
-            eventareaB0Light[i].lightName[6] = '4';
-            eventareaB0Light[i].lightName[8] = '7';
-        }
+        SelectB0Scene('4', '7');
         ccs2 = ccStream::GetCCSAdrs("se4_8");
         lastStage = new ccAnm;
         lastStage->SetAnm((ccAnmChunk*)ccs2->GetChunkAdrsF("ANM_se4_8bac1a", 0), 0);

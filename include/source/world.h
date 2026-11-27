@@ -57,8 +57,8 @@ static_assert(sizeof(SMOKE2D) == 0x10);
 
 class FOBJECT_INFO_TABLE {
 public:
-    /* 0x00 */ char* anmname;
-    /* 0x04 */ char* clumpname;
+    /* 0x00 */ const char* anmname;
+    /* 0x04 */ const char* clumpname;
     /* 0x08 */ int type;
     /* 0x0C */ int w;
     /* 0x10 */ int h;

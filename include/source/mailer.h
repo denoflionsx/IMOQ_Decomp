@@ -55,8 +55,8 @@ public:
     /* 0x10C */ ccKanji* reskanji;
     /* 0x110 */ ccKanji* ResSen;
     /* 0x114 */ ccMask* resmask;
-    /* 0x118 */ char** sentence;
-    /* 0x11C */ char** ResSentence;
+    /* 0x118 */ const char** sentence;
+    /* 0x11C */ const char** ResSentence;
     /* 0x120 */ int ResubMode;
     /* 0x124 */ int preMode;
     /* 0x128 */ int MailMode;
@@ -72,7 +72,7 @@ public:
     /* 0x168 */ RECT ressize;
     /* 0x178 */ RECT reLaysize;
     /* 0x188 */ ccKanji* tmp_ResSen;
-    /* 0x18C */ char** tmp_ResSentence;
+    /* 0x18C */ const char** tmp_ResSentence;
     /* 0x190 */ ccKanji* InfoKanji;
     /* 0x194 */ ccKanji* MailnumKanji;
 

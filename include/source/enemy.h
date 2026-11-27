@@ -175,8 +175,8 @@ static_assert(sizeof(ccEnemy) == 0x340);
 
 class ccEnemyWpInfo {
 public:
-    /* 0x00 */ char* dmyName;
-    /* 0x04 */ char* objName;
+    /* 0x00 */ const char* dmyName;
+    /* 0x04 */ const char* objName;
     /* 0x08 */ int type;
     /* 0x0C */ float scale;
     /* 0x10 */ float inpAlpha;

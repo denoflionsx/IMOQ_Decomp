@@ -142,7 +142,7 @@ LENSFLARE::~LENSFLARE()
         delete eff[i];
     }
 }
-void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
+void LENSFLARE::Draw(ccStream* flare, const char* target, int flag)
 {
     int i;
     sceVu0FVECTOR cpos, crot;

@@ -25,7 +25,7 @@ public:
 
     FOBJECT();
     ~FOBJECT();
-    void SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname);
+    void SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, const char* name, const char* anmname);
     void Draw(float*);
 }; /* size 0x50 */
 static_assert(sizeof(FOBJECT) == 0x50);
@@ -52,7 +52,7 @@ public:
 
     FOBJECT2();
     ~FOBJECT2();
-    void SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname);
+    void SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, const char* name, const char* anmname);
     void Draw();
     void HitEnable();
 }; /* size 0x80 */

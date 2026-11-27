@@ -509,8 +509,8 @@ static inline void SetSpriteTransp(ccSprite* s, float t)
 
 class BossSkillNameTbl {
 public:
-    /* 0x00 */ char* ccsName;
-    /* 0x04 */ char* texName;
+    /* 0x00 */ const char* ccsName;
+    /* 0x04 */ const char* texName;
     /* 0x08 */ int index;
 }; /* size 0xC */
 
@@ -946,7 +946,7 @@ static_assert(sizeof(ccObjPartCreate0580) == 0x44);
 
 class demoFuncTbl {
 public:
-    /* 0x00 */ char* ccsName;
+    /* 0x00 */ const char* ccsName;
     /* 0x04 */ void (*func)(ccTscb*);
 }; /* size 0x8 */
 
@@ -4322,7 +4322,7 @@ static void Func_str1070(ccTscb* tscb)
     ccBufferShade_sc* sd = ectrl->sd;
     ccObjChunk* chunk[8];
     ccStream* partStream = GetSceneStream("str1070e");
-    char* objName[6] = { "OBJ_xpart00", "OBJ_xpart01", "OBJ_xpart02", "OBJ_xpart03", "OBJ_xpart04", "OBJ_xpart05" };
+    const char* objName[6] = { "OBJ_xpart00", "OBJ_xpart01", "OBJ_xpart02", "OBJ_xpart03", "OBJ_xpart04", "OBJ_xpart05" };
     ccStrPartGrp* grp;
     int i;
     ccAnmNote* eventExNote;

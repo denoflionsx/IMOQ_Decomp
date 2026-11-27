@@ -13,7 +13,7 @@ class ccTscb;
 class ccMenuElement {
 public:
     /* 0x00 */ const char* str;
-    /* 0x04 */ char* strT;
+    /* 0x04 */ const char* strT;
     /* 0x08 */ signed short* data;
 }; /* size 0xC */
 

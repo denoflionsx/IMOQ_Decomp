@@ -370,7 +370,7 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     ccKanji* kanjiTmp;
     int maxline;
     char strbuff[128];
-    char* sentence;
+    const char* sentence;
     my = 216;
 
     pmsg = m_WriteMsgPage.msgObj;
@@ -1084,7 +1084,7 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
 
 int ccBBSMsgObj::GetLineLengthNoColor(int line)
 {
-    char* sentence;
+    const char* sentence;
     int i;
     int cnt;
     int len;
@@ -1120,10 +1120,10 @@ int ccBBSMsgObj::GetLineLengthNoColor(int line)
     return cnt;
 }
 
-char* ccBBSMsgObj::GetLineText(int line)
+const char* ccBBSMsgObj::GetLineText(int line)
 {
-    char* start;
-    char* tmp;
+    const char* start;
+    const char* tmp;
     int i;
 
     start = m_msgList->message;

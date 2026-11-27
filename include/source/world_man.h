@@ -143,7 +143,7 @@ public:
     WORDPARAM* GetWordParamPtr(int id);
     WORDPARAM* GetWordParamFromEvCode(int evcode, int part);
     int GetWordParamPart(int id);
-    int GetWordParamID(char* str);
+    int GetWordParamID(const char* str);
     WORDPARAM* GetWordParamPtr(int type, int index, int id);
     void SimGenerateCode(int w0, int w1, int w2);
     void SetGenerateCode(int w0, int w1, int w2);
@@ -171,7 +171,7 @@ class ccStream;
 
 class WORDPARAM {
 public:
-    /* 0x00 */ char* word;
+    /* 0x00 */ const char* word;
     /* 0x04 */ int ID;
     /* 0x08 */ int pri;
     /* 0x0C */ int fieldType;
@@ -192,16 +192,16 @@ public:
     /* 0x04 */ float v;
     /* 0x08 */ float u_step;
     /* 0x0C */ float v_step;
-    /* 0x10 */ char* matname;
+    /* 0x10 */ const char* matname;
 }; /* size 0x14 */
 static_assert(sizeof(MOVETEX) == 0x14);
 
 class EVENTAREA_INFO {
 public:
     /* 0x00 */ int code;
-    /* 0x04 */ char* wordA;
-    /* 0x08 */ char* wordB;
-    /* 0x0C */ char* wordC;
+    /* 0x04 */ const char* wordA;
+    /* 0x08 */ const char* wordB;
+    /* 0x0C */ const char* wordC;
     /* 0x10 */ int server;
     /* 0x14 */ int circle;
     /* 0x18 */ int enemy;

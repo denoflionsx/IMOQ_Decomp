@@ -221,7 +221,7 @@ inline void ccBoss04::ChangePatternTbl(int* tbl, int mode)
 // Shows text id before the camera and plays its voice
 inline void PRED_TEXT::Set(int id)
 {
-    char* anmName[4] = { "ANM_ex41txt1", "ANM_ex41txt2", "ANM_ex41txt4", "ANM_ex41txt3" };
+    const char* anmName[4] = { "ANM_ex41txt1", "ANM_ex41txt2", "ANM_ex41txt4", "ANM_ex41txt3" };
     float cpos[4];
     float crot[4];
     float ofs[4];

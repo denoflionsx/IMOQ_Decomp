@@ -71,8 +71,8 @@ static_assert(sizeof(ccEffect2) == 0x14);
 
 class ccEffectTbl {
 public:
-    /* 0x0 */ char* ccs;
-    /* 0x4 */ char* anm;
+    /* 0x0 */ const char* ccs;
+    /* 0x4 */ const char* anm;
     /* 0x8 */ int type;
 }; /* size 0xC */
 
