@@ -822,6 +822,29 @@ int ccSkill::Main()
     return endFlag;
 }
 
+
+// Each element's spell series counts levels from its base skill ID; other spells use
+// the IDs after kMagicSeriesEnd, or level 1.
+struct MagicSeries {
+    int element;
+    int base;
+};
+
+static constexpr MagicSeries magicSeries[] = {
+    { 4, 204 }, { 8, 220 }, { 16, 236 }, { 32, 252 }, { 64, 268 }, { 128, 284 },
+};
+static constexpr int kMagicSeriesEnd = 290;
+
+static int MagicLevel(int id, int element)
+{
+    for (const MagicSeries& series : magicSeries) {
+        if (series.element == element) {
+            return id - series.base;
+        }
+    }
+    return id > kMagicSeriesEnd ? id - kMagicSeriesEnd : 1;
+}
+
 void ccSkill::NoteEventAffect(unsigned int a)
 {
     short p1;
@@ -3204,34 +3227,7 @@ void ccSkill::SummonsSystem()
             }
         }
 
-        switch (param->type & 0xFC) {
-        case 4:
-            level = ID - 204;
-            break;
-        case 8:
-            level = ID - 220;
-            break;
-        case 16:
-            level = ID - 236;
-            break;
-        case 32:
-            level = ID - 252;
-            break;
-        case 64:
-            level = ID - 268;
-            break;
-        case 128:
-            level = ID - 284;
-            break;
-        default:
-            if (ID >= 291) {
-                level = ID - 290;
-            }
-            else {
-                level = 1;
-            }
-            break;
-        }
+        level = MagicLevel(ID, param->type & 0xFC);
     }
     else if (count == START) {
         ccSeOn3D(62, tStartPos);
