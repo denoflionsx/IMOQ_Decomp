@@ -2110,11 +2110,10 @@ void WORLD::Quit()
         }
     }
 
-    for (i = 0; i < std::ssize(fobj2); i++) {
-        if (fobj2[i] != 0) {
-            delete fobj2[i];
-        }
+    for (FOBJECT2* object : fobj2) {
+        delete object;
     }
+    fobj2.clear();
     delete waterSurface;
     delete waterSurface2;
     delete waterSurface3;
@@ -2358,9 +2357,7 @@ void WORLD::Init()
         }
     }
 
-    for (i = 0; i < std::ssize(fobj2); i++) {
-        fobj2[i] = 0;
-    }
+    fobj2.clear();
 
     waterSurface = 0;
     waterSurface2 = 0;
@@ -3931,9 +3928,11 @@ void WORLD::SetSpecialObj()
                     if (!result.entries.empty()) {
                         coord = (ccCoord*)result.entries[0].adrs;
                         coord->GetWorldPos(pos);
-                        sceVu0AddVector(firePos[fireNum], pos, fobj[i][j]->wp);
-                        firePos[fireNum][3] = 1.0f;
-                        fireNum++;
+                        if (fireNum < std::ssize(firePos)) {
+                            sceVu0AddVector(firePos[fireNum], pos, fobj[i][j]->wp);
+                            firePos[fireNum][3] = 1.0f;
+                            fireNum++;
+                        }
                     }
 
                     result.entries.clear();
@@ -3944,9 +3943,11 @@ void WORLD::SetSpecialObj()
                     if (!result.entries.empty()) {
                         coord = (ccCoord*)result.entries[0].adrs;
                         coord->GetWorldPos(pos);
-                        sceVu0AddVector(firePos[fireNum], pos, fobj[i][j]->wp);
-                        firePos[fireNum][3] = 1.0f;
-                        fireNum++;
+                        if (fireNum < std::ssize(firePos)) {
+                            sceVu0AddVector(firePos[fireNum], pos, fobj[i][j]->wp);
+                            firePos[fireNum][3] = 1.0f;
+                            fireNum++;
+                        }
                     }
                 }
             }
@@ -4178,7 +4179,7 @@ void WORLD::SetDungeonEnter(int index, FOBJECT_TABLE* tbl)
         sceVu0AddVector(in1, in1, fp->wp);
         worldman->SetDungeonMarkerPoint(in0, in1);
         fp->HitEnable();
-        fobj2[KeyObjNum] = fp;
+        fobj2.push_back(fp);
         KeyObjNum++;
     }
 }
@@ -4239,7 +4240,7 @@ void WORLD::SetKeyObject(FOBJECT_TABLE* tbl, int loop)
             fp->wp[2] = 0.0f;
         }
 
-        fobj2[KeyObjNum] = fp;
+        fobj2.push_back(fp);
         KeyObjNum++;
     }
 }
@@ -4298,7 +4299,7 @@ void WORLD::SetSubObject(FOBJECT_TABLE* tbl, int loop)
             fp->wp[2] = 0.0f;
         }
 
-        fobj2[KeyObjNum] = fp;
+        fobj2.push_back(fp);
 
         KeyObjNum++;
     }
@@ -4339,7 +4340,7 @@ void WORLD::SetLake(FOBJECT_TABLE* tbl)
 
     fp->wp[2] = 0.0f;
 
-    fobj2[KeyObjNum] = fp;
+    fobj2.push_back(fp);
 
     water = KeyObjNum;
     waterSurface = new ccAnm;
