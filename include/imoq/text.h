@@ -32,6 +32,17 @@ inline int FormatText(char (&dst)[N], const char* fmt, Args... args)
     return snprintf(dst, N, fmt, args...);
 }
 
+// Number of decimal digits in a non-negative value (at least 1).
+constexpr int DecimalDigits(int value)
+{
+    int digits = 1;
+    while (value >= 10) {
+        value /= 10;
+        digits++;
+    }
+    return digits;
+}
+
 } // namespace imoq
 
 #endif
