@@ -1,3 +1,4 @@
+#include "source/testhook.h"
 #include <algorithm>
 #include <iterator>
 #include <span>
@@ -4119,7 +4120,9 @@ void ccThBook(void* data)
     while (!book->exit) {
         tsm->Breath(1);
         BookMain(book);
+        ccTestHook.bookOpen = !book->exit;
     }
+    ccTestHook.bookOpen = 0;
     ccSeOn(0x13);
     tsm->param[1] = 0;
     for (;;) {

@@ -24,6 +24,8 @@ enum class TestCommand : int {
     EnterDungeon = 6, // from a field: enter its dungeon, as its door does
     GotoRoom = 7,     // in a dungeon: load room arg on this floor and move to its centre
     CheckFloor = 8,   // result 1 when there is ground under the player, 0 over the void
+    GiveItem = 9,     // arg: category << 16 | item ID; adds one to the in-memory save
+    OpenMenu = 10,    // arg: MenuId to open, as the game control's buttons request it
 };
 
 struct TestHook {
@@ -41,6 +43,10 @@ struct TestHook {
     int toppageCursor;   // game: top page menu cursor (0 log in, 1 BBS, 2 back)
     int bbsReady;        // game: 1 once the BBS has loaded its threads
     int padOk;           // game: the save's confirm button mask
+    int menuId;          // game: menu thread's current MenuId (-1 none)
+    int menuSelect;      // game: that menu's cursor row
+    int menuPage;        // game: that menu's page (tab)
+    int bookOpen;        // game: 1 while a book page is up
     TestCommand command; // driver writes a command, then arg; the game clears it when done
     int arg;
     int result;          // game: command result, written before `command` is cleared
