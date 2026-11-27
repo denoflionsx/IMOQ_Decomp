@@ -89,7 +89,7 @@ public:
     /* 0x244 */ ccClump* clumpPG;
     /* 0x248 */ ccAnm* anmPG;
     // The found object's base name, 0 for a dungeon.
-    /* 0x24C */ char* targetName;
+    /* 0x24C */ const char* targetName;
 
     ccPucciguso(int n);
     ~ccPucciguso();
@@ -109,7 +109,7 @@ public:
     void PawSmoke(float d, int mask);
     void DrawPG();
     void OpenChatMsg();
-    void SetChatMsg(char* msg, char* name);
+    void SetChatMsg(const char* msg, const char* name);
 
     void SetPos(ccChar* c)
     {
@@ -140,7 +140,7 @@ ccCharBaseParam pcgsTbl = {
     0,
 };
 
-static char* puccigusoCharTbl[9] = {
+static const char* puccigusoCharTbl[9] = {
     "cdogbod0", "cdogbod2", "cdogbod3", "cdogbod4", "cdogbod5", "cdogbod6", "cdogbod7", "cdogbod8", "cdogbod9",
 };
 
@@ -170,7 +170,7 @@ inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
     a->funcNoteProcess = func;
 }
 
-static inline char* CharName(ccChar* p)
+static inline const char* CharName(ccChar* p)
 {
     return p->base->name;
 }
@@ -1408,10 +1408,10 @@ void ccPucciguso::OpenChatMsg()
 }
 
 // Copies msg to chatMsg with "#a" replaced by name, or by the player's name when name is 0.
-void ccPucciguso::SetChatMsg(char* str, char* name)
+void ccPucciguso::SetChatMsg(const char* str, const char* name)
 {
     int len;
-    char* msg;
+    const char* msg;
     char* dst;
     char c;
 

@@ -31,7 +31,7 @@ void FIELD_MESH::SetParent(FIELD* p)
     parent = p;
 }
 
-void FIELD_MESH::SetClump(ccStream* ccs, char* name)
+void FIELD_MESH::SetClump(ccStream* ccs, const char* name)
 {
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF(name, 0));
     model->Duplicate(39);

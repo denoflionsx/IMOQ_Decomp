@@ -253,7 +253,7 @@ public:
     /* 0x1A2 */ signed short actNum;
     /* 0x1A4 */ signed short actProccess;
     /* 0x1A6 */ signed short actCount;
-    /* 0x1A8 */ char** actAnmTbl;
+    /* 0x1A8 */ const char** actAnmTbl;
     /* 0x1B0 */ sceVu0FVECTOR actPos;
     /* 0x1C0 */ sceVu0FVECTOR actDirc;
     /* 0x1D0 */ char actForbid;

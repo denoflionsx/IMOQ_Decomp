@@ -333,7 +333,7 @@ ccBoss03* ccBoss03::cmn_thisPtr;
 static int boss03EpitaphActTbl[28] = {
     3, 2, 30, 10, 3, 2, 30, 4, 2, 30, 1, 2, 30, 3, 2, 30, 14, 6, 1500, 2, 30, 4, 2, 30, 1, 2, 30, -1,
 };
-static char* Boss03AnmTbl[34] = {
+static const char* Boss03AnmTbl[34] = {
     "ANM_ex31nut0",
     0,
     0,
@@ -716,7 +716,7 @@ void ccBoss03::SetupLaserShock()
     ccBoss03LaserShock* shock = m_laserShock;
     ccSubstSearchResult res;
     ccChunkIndex* idx;
-    char* c;
+    const char* c;
     int index, len, i, li;
 
     if (actNum != 25) {
@@ -1248,8 +1248,8 @@ void ccBoss03::SetupLeafObjPtr()
 // Leaf names end in "af" or two digits; returns its slot
 int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
 {
-    char* name;
-    char* c;
+    const char* name;
+    const char* c;
     int len;
     ccChunkIndex* index = nullptr;
     switch (tbl->ccstag) {
@@ -2670,7 +2670,7 @@ void ccBoss03::OnThinkFall()
     }
 }
 
-static char* Boss03SlaveAnmTbl[24] = {
+static const char* Boss03SlaveAnmTbl[24] = {
     "ANM_ex31atc0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc0", 0, 0, 0, 0,
 };
 

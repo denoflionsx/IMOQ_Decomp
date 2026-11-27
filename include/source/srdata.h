@@ -5,7 +5,7 @@ class ccSRData {
 public:
     /* 0x0 */ int x;
     /* 0x4 */ int y;
-    /* 0x8 */ char* str;
+    /* 0x8 */ const char* str;
 }; /* size 0xc */
 
 class ccSRDataGrp {

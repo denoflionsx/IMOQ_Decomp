@@ -25,7 +25,7 @@ public:
 
     TOBJ();
     ~TOBJ();
-    void Init(ccStream* ccsp, char* name, int t);
+    void Init(ccStream* ccsp, const char* name, int t);
     void Draw();
     void Move();
 }; /* size 0x50 */
@@ -46,7 +46,7 @@ public:
 
     BIRD();
     ~BIRD();
-    void Init(ccStream* ccs, char* name, int t);
+    void Init(ccStream* ccs, const char* name, int t);
     void SetPos(float x, float y);
     void Draw();
     void Move();

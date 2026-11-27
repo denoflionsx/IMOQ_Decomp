@@ -66,7 +66,7 @@ inline void CopyVec4(float* d, float* s)
     *(Vec4*)d = *(Vec4*)s;
 }
 
-static char* kyviaGomoraAnmTbl[15] = {
+static const char* kyviaGomoraAnmTbl[15] = {
     "ANM_ex0gnut0", "ANM_ex0gdmg0", "ANM_ex0gdmg0", "ANM_ex0gatc0", "ANM_ex0gmag0", 0, 0, 0, 0, 0, 0, "ANM_ex0gnut0", 0, 0, "ANM_ex0gmag0",
 };
 

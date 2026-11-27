@@ -69,7 +69,7 @@ public:
 
     FCOVER();
     ~FCOVER();
-    void SetPosition(int, int, int t, FIELD* f, ccStream* ccs, char* name, float z);
+    void SetPosition(int, int, int t, FIELD* f, ccStream* ccs, const char* name, float z);
     void Draw(float* p);
 }; /* size 0x40 */
 static_assert(sizeof(FCOVER) == 0x40);

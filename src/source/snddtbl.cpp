@@ -142,7 +142,7 @@ SQ_LOAD* sqDataField[12] = {
     typeA, typeA, typeC, typeC, typeE, typeG, typeG, typeI, typeK, typeM, typeO, piroshi,
 };
 
-char* playTypeTbl[12] = {
+const char* playTypeTbl[12] = {
     typeAplayType, typeAplayType, typeCplayType, typeCplayType, typeEplayType, typeGplayType,
     typeGplayType, typeIplayType, typeKplayType, typeMplayType, typeOplayType, piroshiPlayType,
 };

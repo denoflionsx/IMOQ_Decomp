@@ -1,55 +1,55 @@
 // Town players' speech bubbles: general, per shop, conversations
 
-static char* rtpcChatTbl[4] = {
+static const char* rtpcChatTbl[4] = {
     "Hello!",
     "Oh, sorry!",
     "Thanks.",
     "What's up!",
 };
 
-static char* rtpcChatTblWeapon[4] = {
+static const char* rtpcChatTblWeapon[4] = {
     "Hmm, not the greatest...",
     "If I only had more money...",
     "I bought way too much...",
     "Let's go! :-)",
 };
 
-static char* rtpcChatTblMagic[4] = {
+static const char* rtpcChatTblMagic[4] = {
     "I need to buy this...",
     "Am I gonna use it?",
     "I bought too much stuff...",
     "It is waaaaay too expensive!",
 };
 
-static char* rtpcChatTblItem[4] = {
+static const char* rtpcChatTblItem[4] = {
     "That should be enough!",
     "I'm broke!!!",
     "It's all a dream...",
     "A bit expensive...",
 };
 
-static char* rtpcChatTblElf[4] = {
+static const char* rtpcChatTblElf[4] = {
     "That's good!",
     "What did I store?",
     "I withdrew everything... damn...",
     "Hmmm... :/",
 };
 
-static char* rtpcChatTblRecord[4] = {
+static const char* rtpcChatTblRecord[4] = {
     "Game over is no problem now!",
     "This is sooooo tedious...",
     "Feel a bit better!",
     "OK, let's get started again!",
 };
 
-static char* rtpcChatTblGate[4] = {
+static const char* rtpcChatTblGate[4] = {
     "Hmm, where to go?",
     "Sorry, I'm late!",
     "Hey! I'm here!",
     "Where is he?",
 };
 
-static char* rtpc1ChatTbl[13] = {
+static const char* rtpc1ChatTbl[13] = {
     "Hi hi hi hi hi!",
     "How's it going?",
     "He-llo!",
@@ -65,7 +65,7 @@ static char* rtpc1ChatTbl[13] = {
     "Thank you!",
 };
 
-static char* rtpc2ChatTbl[13] = {
+static const char* rtpc2ChatTbl[13] = {
     "That enemy was strong...",
     "Yeah, it was...",
     "Can we defeat something like that?",
@@ -81,7 +81,7 @@ static char* rtpc2ChatTbl[13] = {
     "Well, let's get going!",
 };
 
-static char* rtpc3ChatTbl[13] = {
+static const char* rtpc3ChatTbl[13] = {
     "Hello!",
     "Oh, hi.",
     "Yo!",
@@ -97,7 +97,7 @@ static char* rtpc3ChatTbl[13] = {
     "OK, let's go!",
 };
 
-static char* rtpc4ChatTbl[13] = {
+static const char* rtpc4ChatTbl[13] = {
     "Long time, no see!",
     "I was busy w/ work.",
     "I feel your pain...",

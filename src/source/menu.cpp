@@ -142,8 +142,8 @@ static void ccThPartyAdd(ccTscb* tsm);
 static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElement* real, short* sklist, int ca, int sid);
 static void ccThStrParty(ccTscb* tscb);
 static void ccThGtHackMenu(ccTscb* tsm);
-static char** ccCheckMenuFaceName(int n);
-static char** ccCheckMenuFaceNameParty(int num);
+static const char** ccCheckMenuFaceName(int n);
+static const char** ccCheckMenuFaceNameParty(int num);
 static void ccThStrPartyDelete(void* t);
 // Static: the main image has a function of the same name
 static void ccThControllerMenu(ccTscb* tsm);
@@ -207,7 +207,7 @@ static inline int OkCancelPush()
     return 0;
 }
 
-static inline void SetKanji(ccKanji* k, char* str)
+static inline void SetKanji(ccKanji* k, const char* str)
 {
     k->Extract(str);
 }
@@ -229,9 +229,9 @@ static inline int CharBaseIdNoCSE(ccChar* c)
     return c->base->id;
 }
 
-static inline char* CharBaseName(ccChar* c)
+static inline const char* CharBaseName(ccChar* c)
 {
-    char* n = c->base->name;
+    const char* n = c->base->name;
     return n;
 }
 
@@ -256,7 +256,7 @@ static inline void ChangeTalk(ccMsgData* m, const char* name)
     ccMsg->Change(m, name, -1, -1);
 }
 
-static inline void DispTalk(ccMsgData* m, char* name)
+static inline void DispTalk(ccMsgData* m, const char* name)
 {
     ccMsg->DispMsg(m, name);
 }
@@ -575,7 +575,7 @@ static inline int CanInvite(int id)
 
 static inline void SetItemHelp(ccMsgData* m, int ca, int id)
 {
-    char* str;
+    const char* str;
 
     if (ca >= 0 && id >= 0) {
         str = ccGetItemComment(ca, id);
@@ -671,7 +671,7 @@ static inline void SetTactics(ccSaveData* s, int t)
     s->tactics = t;
 }
 
-static inline char* NameOf(ccChar* c)
+static inline const char* NameOf(ccChar* c)
 {
     return c->base->name;
 }
@@ -687,7 +687,7 @@ static inline char* TitleOf(ccMenuList* ml)
     return ml->element->strT;
 }
 
-static inline char* CharName(ccChar* c)
+static inline const char* CharName(ccChar* c)
 {
     return c->base->name;
 }
@@ -716,7 +716,7 @@ static inline int AreaListIndex(int server)
     return attr + server * 6;
 }
 
-static inline char* NextListName(short*& d)
+static inline const char* NextListName(short*& d)
 {
     ccMenuList* l = &menuList[*d];
 
@@ -732,7 +732,7 @@ static inline ccMenuList* CurList(ccMenuCtrl* m)
 // Joins the list's entry names into the menu text
 static inline void ExtractListNames(ccMenuCtrl* m)
 {
-    char* str;
+    char* str; // scratchpad buffer
     short* data;
     short n;
     int i;
@@ -890,7 +890,7 @@ ccMenuCtrl::ccMenuCtrl()
     flyFont->SetDrawLayer(menuLayer);
     menuFade = new ccScFade;
     menuFade->SetDrawLayer(menuLayer);
-    char** str;
+    const char** str;
 
     for (int i = 0; i < 3; i++) {
         menuFace[i] = new ccSprite;
@@ -3832,7 +3832,7 @@ int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys
 void ccMenuCtrl::SetMenuFace(int code)
 {
     int num;
-    char** strC;
+    const char** strC;
     num = ccPartyManager.CheckMemberID(code);
     if (num != -1) {
         strC = ccCheckMenuFaceName(code);
@@ -4765,7 +4765,7 @@ void ccMenuCtrl::SystemMenu()
     ccMenuList* ml;
     int i;
     int sel;
-    char* str;
+    const char* str;
     ccMsgData m;
 
     ml = &menuList[menu];
@@ -5196,7 +5196,7 @@ void ccMenuCtrl::ChatMenu()
     }
 
     if (proccess < 50) {
-        char* strH;
+        const char* strH;
         ccMsgData m;
         i = 0;
         switch (exceptionDisp) {
@@ -5715,7 +5715,7 @@ void ccMenuCtrl::ChatMenu1()
                 break;
             }
         }
-        char* strc;
+        const char* strc;
         ccMsgData m;
         strc = chatMenuHelp[i];
 
@@ -5912,7 +5912,7 @@ void ccMenuCtrl::ChatMenu3()
     sceVu0FVECTOR pos0;
     sceVu0FVECTOR pos1;
     float dist;
-    char* strc;
+    const char* strc;
     ccMsgData m;
 
     ml = &menuList[menu];
@@ -8793,7 +8793,7 @@ void ccMenuCtrl::DataDrainMenu()
         int dc;
         int de;
         int dn;
-        char* str;
+        const char* str;
 
         plw.pw->pauseSW = 0;
         plw.pw->noDeathFlag = 0;
@@ -9353,7 +9353,7 @@ void ccMenuCtrl::StatusMenu()
         }
 
         if (cf) {
-            char* str;
+            const char* str;
 
             str = statusMenuHelp[ml->sx][ml->sy];
             if (ml->sx > 0 && ml->sy < 11) {
@@ -10117,7 +10117,7 @@ void ccMenuCtrl::EquipmentMenu()
         [[fallthrough]];
     case 10:
         if (menuStatus == 0) {
-            char* strw;
+            const char* strw;
 
             exceptionDisp = 0;
             strw = equipMenuWarn[waitCount];
@@ -10140,7 +10140,7 @@ void ccMenuCtrl::EquipmentMenu()
         ccCharParamElement real;
         short sklist[20][2];
         int sid;
-        char* str;
+        const char* str;
 
         if (ml->select < 0) {
             sid = id;
@@ -10605,7 +10605,7 @@ void ccMenuCtrl::EquipStatusMenu()
     ccMenuList* ml;
     int i;
     ccMsgData m;
-    char* str;
+    const char* str;
     ccEquipmentParam* e;
     ccSkillParam* spm;
     int y;
@@ -10965,7 +10965,7 @@ void ccMenuCtrl::PartyMenu()
     ccMenuList* ml;
     int pn;
     int i;
-    char* strh;
+    const char* strh;
     ccMsgData m;
     ml = &menuList[menu];
 
@@ -11287,7 +11287,7 @@ void ccMenuCtrl::PartyInMenuDisp()
     int cnum;
     int x;
     int y;
-    char** strT;
+    const char** strT;
     ccSpcParam* spc;
     ml = &menuList[menu];
 
@@ -11703,7 +11703,7 @@ void ccMenuCtrl::LogoutMenu()
 void ccMenuCtrl::ControllerMenu()
 {
     ccMenuList* ml;
-    char* str;
+    const char* str;
     int i;
     ml = &menuList[menu];
 
@@ -11750,7 +11750,7 @@ void ccMenuCtrl::ControllerMenu()
             proccess++;
         }
         else if (i == saveData->assignPADok) {
-            char* str;
+            const char* str;
             ml->index = ml->select;
             SetCamType(saveData, ml->select);
             setCameraCtrlType(ml->select);
@@ -14610,7 +14610,7 @@ void ccMenuCtrl::TimeIdolMenu()
 void ccMenuCtrl::FountainMenu()
 {
     ccMenuList* ml;
-    char* strH;
+    const char* strH;
     int i;
     ml = &menuList[menu];
 
@@ -17247,7 +17247,7 @@ void ccMenuCtrl::TradeSubMenu()
         }
 
         {
-            char* strw;
+            const char* strw;
 
             strw = tradeMenuHelp[waitCount];
             if (*ccKanjiStrSeparate(strw, 2) == 0) {
@@ -18769,7 +18769,7 @@ void ccMenuCtrl::BuyMenu()
 
         m.emode = 0x100;
         if (*il >= 0) {
-            char* str;
+            const char* str;
 
             str = ccGetItemComment(*il >> 16, *il & 0xFFFF);
             m.str[0] = ccGetItemName(*il >> 16, *il & 0xFFFF);
@@ -18958,7 +18958,7 @@ void ccMenuCtrl::BuyMenu()
                 ccMsg->OpenInfo(ccKanjiStrSeparate(buyMenuHelp[temp[0]], 0), 0, 0, 0, -1, -1);
             }
             else {
-                char* strw;
+                const char* strw;
 
                 strw = buyMenuHelp[temp[0]];
                 OpenInfo3(ccKanjiStrSeparate(strw, 0), ccKanjiStrSeparate(strw, 1), ccKanjiStrSeparate(strw, 2), -1, -1);
@@ -19032,7 +19032,7 @@ void ccMenuCtrl::BuyMenuDisp()
     int* il;
     char str[177];
     int y;
-    char* strI;
+    const char* strI;
     int n0;
     int n1;
     int x;
@@ -19346,7 +19346,7 @@ void ccMenuCtrl::RecordMenu()
         int pn;
         int pns;
         int i;
-        char* str;
+        const char* str;
         const char* str0;
         const char* str1;
         const char* str2;
@@ -19884,7 +19884,7 @@ void ccMenuCtrl::ItemDepositMenu()
     case 10:
 
         if (!menuStatus) {
-            char* strw;
+            const char* strw;
             strw = itemDepositMenuHelp[waitCount];
 
             OpenInfo2(ccKanjiStrSeparate(strw, 0), ccKanjiStrSeparate(strw, 1));
@@ -20215,7 +20215,7 @@ void ccMenuCtrl::ItemDrawMenu()
     case 10:
 
         if (!menuStatus) {
-            char* strw;
+            const char* strw;
             strw = itemDrawMenuHelp[waitCount];
             OpenInfo3(ccKanjiStrSeparate(strw, 0), ccKanjiStrSeparate(strw, 1), ccKanjiStrSeparate(strw, 2), -1, -1);
             proccess++;
@@ -20527,7 +20527,7 @@ void ccMenuCtrl::GateMenu()
     }
 
     ccMsgData m;
-    char* str;
+    const char* str;
 
     m.emode = 0x100;
     str = gateMenuHelp[ml->select];
@@ -20795,7 +20795,7 @@ void ccMenuCtrl::GtNewMenu()
 {
     ccMenuList* ml;
     int i;
-    char* strI;
+    const char* strI;
 
     ml = &menuList[menu];
     switch (proccess) {
@@ -22348,7 +22348,7 @@ void ccMenuCtrl::GtTownMenu()
     int i;
     int y;
     ccMsgData m;
-    char* strh;
+    const char* strh;
     ccSpcChar* spc;
 
     ml = &menuList[menu];
@@ -22549,15 +22549,15 @@ void ccMenuCtrl::GtTownMenuDisp()
     }
 }
 
-static char* hackCrystalOn[16] = {
+static const char* hackCrystalOn[16] = {
     "OBJ_xdhon05", "OBJ_xdhon06", "OBJ_xdhon07", "OBJ_xdhon08", "OBJ_xdhon09", "OBJ_xdhon10", "OBJ_xdhon11", "OBJ_xdhon12",
     "OBJ_xdhon13", "OBJ_xdhon14", "OBJ_xdhon15", "OBJ_xdhon16", "OBJ_xdhon01", "OBJ_xdhon02", "OBJ_xdhon03", "OBJ_xdhon04",
 };
-static char* hackCrystalOnF[16] = {
+static const char* hackCrystalOnF[16] = {
     "OBJ_xdhon05f", "OBJ_xdhon06f", "OBJ_xdhon07f", "OBJ_xdhon08f", "OBJ_xdhon09f", "OBJ_xdhon10f", "OBJ_xdhon11f", "OBJ_xdhon12f",
     "OBJ_xdhon13f", "OBJ_xdhon14f", "OBJ_xdhon15f", "OBJ_xdhon16f", "OBJ_xdhon01f", "OBJ_xdhon02f", "OBJ_xdhon03f", "OBJ_xdhon04f",
 };
-static char* hackCrystalOff[16] = {
+static const char* hackCrystalOff[16] = {
     "OBJ_xdhoff05", "OBJ_xdhoff06", "OBJ_xdhoff07", "OBJ_xdhoff08", "OBJ_xdhoff09", "OBJ_xdhoff10", "OBJ_xdhoff11", "OBJ_xdhoff12",
     "OBJ_xdhoff13", "OBJ_xdhoff14", "OBJ_xdhoff15", "OBJ_xdhoff16", "OBJ_xdhoff01", "OBJ_xdhoff02", "OBJ_xdhoff03", "OBJ_xdhoff04",
 };
@@ -25964,7 +25964,7 @@ static void ccUpdateRegistItem(int type, int* newNum, int* newBoxNum, int* num, 
 }
 
 // Stream and clump names per character; row 21: alternate player
-static char* menuFaceCcsList[44] = {
+static const char* menuFaceCcsList[44] = {
     "xwin_f00",     "TEX_xwin_f00", "xwin_f00",     "TEX_xwin_f01", "xwin_f00",     "TEX_xwin_f02", "xwin_f00",     "TEX_xwin_f03", "xwin_f00",
     "TEX_xwin_f04", "xwin_f00",     "TEX_xwin_f05", "xwin_f00",     "TEX_xwin_f06", "xwin_f00",     "TEX_xwin_f07", "xwin_f00",     "TEX_xwin_f08",
     "xwin_f00",     "TEX_xwin_f09", "xwin_f00",     "TEX_xwin_f10", "xwin_f00",     "TEX_xwin_f11", "xwin_f00",     "TEX_xwin_f12", "xwin_f00",
@@ -25972,7 +25972,7 @@ static char* menuFaceCcsList[44] = {
     "xwin_f00",     "TEX_xwin_f19", "xwin_f00",     "TEX_xwin_f20", "xwin_f00",     "TEX_xwin_f21", "xwin_f00",     "TEX_xwin_f18",
 };
 // Character 0 uses row 21 until the player colour is chosen
-static char** ccCheckMenuFaceName(int num)
+static const char** ccCheckMenuFaceName(int num)
 {
     if (num == 0 && !saveData->plcol) {
         num = 21;
@@ -25980,7 +25980,7 @@ static char** ccCheckMenuFaceName(int num)
     return &menuFaceCcsList[num * 2];
 }
 
-static char** ccCheckMenuFaceNameParty(int num)
+static const char** ccCheckMenuFaceNameParty(int num)
 {
     int id;
 
@@ -26042,13 +26042,13 @@ int ccGetNowMaxColor(int n, int m)
     return col;
 }
 
-static char* spcAnmTbl[] = {
+static const char* spcAnmTbl[] = {
     "ANM_ctu1nut2", "ANM_cbu3nut2", "ANM_cbu4nut2", "ANM_cbu2nut2", "ANM_chb2nut2", "ANM_cla1nut2", "ANM_cbu1nut2",
     "ANM_ctu3nut2", "ANM_cha1nut2", "ANM_cwm3nut2", "ANM_cwm1nut2", "ANM_ctu2nut2", "ANM_cbu5nut2", "ANM_cla2nut2",
     "ANM_cha2nut2", "ANM_chb1nut2", "ANM_cwm4nut2", "ANM_cwm2nut2", "ANM_cwm5nut2", "ANM_cha3nut2", "ANM_ctu4nut2",
 };
 static_assert(std::size(spcAnmTbl) == imoq::kTotalCharacterCount);
-static char* spcDmyTbl[3] = {
+static const char* spcDmyTbl[3] = {
     "OBJ_dmy_spc0",
     "OBJ_dmy_spc1",
     "OBJ_dmy_spc2",

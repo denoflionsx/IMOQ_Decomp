@@ -28,6 +28,7 @@
 #include "source/ccSaveData.h"
 #include <iterator>
 #include "source/constants.h"
+#include "imoq/text.h"
 
 class FIELDMAPICON {
 public:
@@ -41,7 +42,7 @@ public:
 
 class NAME_TABLE {
 public:
-    /* 0x00 */ char** p;
+    /* 0x00 */ const char** p;
     /* 0x04 */ int num;
 }; /* size 0x8 */
 
@@ -155,10 +156,10 @@ BG_INFO_TABLE BG_TBL_A3[4] = {
     { 0, "CMP_sfa7bac3", "CMP_sfa7clo3_1", "CMP_sfa7clo3_2", "CMP_sfa7mou3", "LGT_sfa7lig_3", "ANM_sfa7bac3a", 0.0f, 15.0f, 10.0f, 3000.0f, 6000.0f, 90.0f },
     { 0, "CMP_sfa7bac4", "CMP_sfa7clo4_1", "CMP_sfa7clo4_2", "CMP_sfa7mou4", "LGT_sfa7lig_4", "ANM_sfa7bac4a", 0.0f, 10.0f, 20.0f, 2000.0f, 6000.0f, 90.0f },
 };
-char* BaseMesh_A[1] = { "MDL_sfa5tur1" };
-char* SmallCoverMesh_A[7] = { "MDL_sfa5tur2", "MDL_sfa5tur3", "MDL_sfa5tur4", "MDL_sfa5tur5", "MDL_sfa5tur6", "MDL_sfa5tur7", "MDL_sfa5tur8" };
-char* BgMatName_A[4] = { "MAT_sfa7bac1", "MAT_sfa7bac2", "MAT_sfa7bac3", "MAT_sfa7bac4" };
-char* BgMatName_A2[4] = { "MAT_sfa9dat1_3", "MAT_sfa9dat2_3", "MAT_sfa9dat3_3", "MAT_sfa9dat4_3" };
+const char* BaseMesh_A[1] = { "MDL_sfa5tur1" };
+const char* SmallCoverMesh_A[7] = { "MDL_sfa5tur2", "MDL_sfa5tur3", "MDL_sfa5tur4", "MDL_sfa5tur5", "MDL_sfa5tur6", "MDL_sfa5tur7", "MDL_sfa5tur8" };
+const char* BgMatName_A[4] = { "MAT_sfa7bac1", "MAT_sfa7bac2", "MAT_sfa7bac3", "MAT_sfa7bac4" };
+const char* BgMatName_A2[4] = { "MAT_sfa9dat1_3", "MAT_sfa9dat2_3", "MAT_sfa9dat3_3", "MAT_sfa9dat4_3" };
 FOBJECT_INFO_TABLE EnterObjTBL_B[1] = { { 0, "CMP_sfb1tow1", 3, 2, 2, 2, 2 } };
 FOBJECT_INFO_TABLE KeyObjTBL_B[2] = { { "ANM_sfb2swo1a", "CMP_sfb2swo1", 0, 2, 1, 2, 2 }, { "ANM_sfb2swo2a", "CMP_sfb2swo2", 0, 2, 1, 2, 2 } };
 FOBJECT_INFO_TABLE SubObjTBL_B[7] = {
@@ -241,11 +242,11 @@ BG_INFO_TABLE BG_TBL_B3[4] = {
     { 0, "CMP_sfb7bac3", "CMP_sfb7clo3_1", "CMP_sfb7clo3_2", "CMP_sfb7mou3", "LGT_sfb7lig_3", "ANM_sfb7bac3a", 15.0f, 7.0f, 9.0f, 3000.0f, 6000.0f, 100.0f },
     { 0, "CMP_sfb7bac4", "CMP_sfb7clo4_1", "CMP_sfb7clo4_2", "CMP_sfb7mou4", "LGT_sfb7lig_4", "ANM_sfb7bac4a", 45.0f, 10.0f, 20.0f, 1000.0f, 6500.0f, 90.0f },
 };
-char* BaseMesh_B[1] = { "MDL_sfb5tur1" };
-char* SmallCoverMesh_B[7] = { "MDL_sfb5tur2", "MDL_sfb5tur3", "MDL_sfb5tur4", "MDL_sfb5tur5", "MDL_sfb5tur6", "MDL_sfb5tur7", "MDL_sfb5tur8" };
+const char* BaseMesh_B[1] = { "MDL_sfb5tur1" };
+const char* SmallCoverMesh_B[7] = { "MDL_sfb5tur2", "MDL_sfb5tur3", "MDL_sfb5tur4", "MDL_sfb5tur5", "MDL_sfb5tur6", "MDL_sfb5tur7", "MDL_sfb5tur8" };
 char* LargeCoverMesh_B[2];
-char* BgMatName_B[4] = { "MAT_sfb7bac1", "MAT_sfb7bac2", "MAT_sfb7bac3", "MAT_sfb7bac4" };
-char* BgMatName_B2[4] = { "MAT_sfb9dat1_3", "MAT_sfb9dat2_3", "MAT_sfb9dat3_3", "MAT_sfb9dat4_3" };
+const char* BgMatName_B[4] = { "MAT_sfb7bac1", "MAT_sfb7bac2", "MAT_sfb7bac3", "MAT_sfb7bac4" };
+const char* BgMatName_B2[4] = { "MAT_sfb9dat1_3", "MAT_sfb9dat2_3", "MAT_sfb9dat3_3", "MAT_sfb9dat4_3" };
 FOBJECT_INFO_TABLE EnterObjTBL_C[1] = { { 0, "CMP_sfc1tow1", 3, 2, 3, 2, 2 } };
 FOBJECT_INFO_TABLE KeyObjTBL_C[2] = { { 0, "CMP_sfc2lev1", 0, 2, 1, 1, 8 }, { 0, "CMP_sfc2lev2", 0, 2, 1, 1, 8 } };
 FOBJECT_INFO_TABLE SubObjTBL_C[7] = {
@@ -330,11 +331,11 @@ BG_INFO_TABLE BG_TBL_C3[4] = {
     { 0, "CMP_sfc7bac3", "CMP_sfc7clo3_1", "CMP_sfc7clo3_2", "CMP_sfc7mou3", "LGT_sfc7lig_3", "ANM_sfc7bac3a", 10.0f, 10.0f, 30.0f, 2050.0f, 6000.0f, 80.0f },
     { 0, "CMP_sfc7bac4", "CMP_sfc7clo4_1", "CMP_sfc7clo4_2", "CMP_sfc7mou4", "LGT_sfc7lig_4", "ANM_sfc7bac4a", 16.0f, 31.0f, 43.0f, 1200.0f, 4500.0f, 80.0f },
 };
-char* BaseMesh_C[1] = { "MDL_sfc5tur1" };
-char* SmallCoverMesh_C[7] = { "MDL_sfc5tur2", "MDL_sfc5tur3", "MDL_sfc5tur4", "MDL_sfc5tur5", "MDL_sfc5tur6", "MDL_sfc5tur7", "MDL_sfc5tur8" };
+const char* BaseMesh_C[1] = { "MDL_sfc5tur1" };
+const char* SmallCoverMesh_C[7] = { "MDL_sfc5tur2", "MDL_sfc5tur3", "MDL_sfc5tur4", "MDL_sfc5tur5", "MDL_sfc5tur6", "MDL_sfc5tur7", "MDL_sfc5tur8" };
 char* LargeCoverMesh_C[2];
-char* BgMatName_C[4] = { "MAT_sfc7bac1", "MAT_sfc7bac2", "MAT_sfc7bac3", "MAT_sfc7bac4" };
-char* BgMatName_C2[4] = { "MAT_sfc9dat1_3", "MAT_sfc9dat2_3", "MAT_sfc9dat3_3", "MAT_sfc9dat4_3" };
+const char* BgMatName_C[4] = { "MAT_sfc7bac1", "MAT_sfc7bac2", "MAT_sfc7bac3", "MAT_sfc7bac4" };
+const char* BgMatName_C2[4] = { "MAT_sfc9dat1_3", "MAT_sfc9dat2_3", "MAT_sfc9dat3_3", "MAT_sfc9dat4_3" };
 FOBJECT_INFO_TABLE EnterObjTBL_D[1] = { { 0, "CMP_sfd1sto1", 3, 2, 3, 2, 2 } };
 FOBJECT_INFO_TABLE KeyObjTBL_D[2] = { { "ANM_sfd2cas1a", "CMP_sfd2cas1", 0, 2, 2, 1, 2 }, { "ANM_sfd2cas2a", "CMP_sfd2cas2", 0, 2, 2, 1, 2 } };
 FOBJECT_INFO_TABLE SubObjTBL_D[7] = {
@@ -423,11 +424,11 @@ BG_INFO_TABLE BG_TBL_D3[4] = {
     { 0, "CMP_sfd7bac3", "CMP_sfd7clo3_1", "CMP_sfd7clo3_2", "CMP_sfd7mou3", "LGT_sfd7lig_3", "ANM_sfd7bac3a", 3.0f, 5.0f, 15.0f, 1250.0f, 6500.0f, 80.0f },
     { 0, "CMP_sfd7bac4", "CMP_sfd7clo4_1", "CMP_sfd7clo4_2", "CMP_sfd7mou4", "LGT_sfd7lig_4", "ANM_sfd7bac4a", 46.0f, 68.0f, 76.0f, 200.0f, 7500.0f, 70.0f },
 };
-char* BaseMesh_D[1] = { "MDL_sfd5tur1" };
-char* SmallCoverMesh_D[7] = { "MDL_sfd5tur2", "MDL_sfd5tur3", "MDL_sfd5tur4", "MDL_sfd5tur5", "MDL_sfd5tur6", "MDL_sfd5tur7", "MDL_sfd5tur8" };
+const char* BaseMesh_D[1] = { "MDL_sfd5tur1" };
+const char* SmallCoverMesh_D[7] = { "MDL_sfd5tur2", "MDL_sfd5tur3", "MDL_sfd5tur4", "MDL_sfd5tur5", "MDL_sfd5tur6", "MDL_sfd5tur7", "MDL_sfd5tur8" };
 char* LargeCoverMesh_D[2];
-char* BgMatName_D[4] = { "MAT_sfd7bac1", "MAT_sfd7bac2", "MAT_sfd7bac3", "MAT_sfd7bac4" };
-char* BgMatName_D2[4] = { "MAT_sfd9dat1_3", "MAT_sfd9dat2_3", "MAT_sfd9dat3_3", "MAT_sfd9dat4_3" };
+const char* BgMatName_D[4] = { "MAT_sfd7bac1", "MAT_sfd7bac2", "MAT_sfd7bac3", "MAT_sfd7bac4" };
+const char* BgMatName_D2[4] = { "MAT_sfd9dat1_3", "MAT_sfd9dat2_3", "MAT_sfd9dat3_3", "MAT_sfd9dat4_3" };
 FOBJECT_INFO_TABLE EnterObjTBL_G[1] = { { 0, "CMP_sfg1tow1", 3, 3, 4, 2, 2 } };
 FOBJECT_INFO_TABLE KeyObjTBL_G[2] = { { 0, "CMP_sfg2heb1", 0, 1, 1, 1, 2 }, { 0, "CMP_sfg2heb2", 0, 1, 1, 1, 2 } };
 FOBJECT_INFO_TABLE SubObjTBL_G[7] = {
@@ -440,11 +441,11 @@ FOBJECT_INFO_TABLE BaseObjTBL_G[3] = {
     { "ANM_sfg4jiz3a", "CMP_sfg4jiz3", 2, 1, 1, 0, 2 },
 };
 FOBJECT_INFO_TABLE TreeObjTBL_G[3] = { { 0, "CMP_sfg4tre1", 2, 1, 1, 0, 2 }, { 0, "CMP_sfg4tre2", 2, 1, 1, 0, 2 }, { 0, "CMP_sfg4tre3", 2, 1, 1, 0, 2 } };
-char* BaseMesh_G[1] = { "MDL_sfg5tur1" };
-char* SmallCoverMesh_G[7] = { "MDL_sfg5tur2", "MDL_sfg5tur3", "MDL_sfg5tur4", "MDL_sfg5tur5", "MDL_sfg5tur6", "MDL_sfg5tur7", "MDL_sfg5tur8" };
+const char* BaseMesh_G[1] = { "MDL_sfg5tur1" };
+const char* SmallCoverMesh_G[7] = { "MDL_sfg5tur2", "MDL_sfg5tur3", "MDL_sfg5tur4", "MDL_sfg5tur5", "MDL_sfg5tur6", "MDL_sfg5tur7", "MDL_sfg5tur8" };
 char* LargeCoverMesh_G[2];
-char* BgMatName_G[8] = { "MAT_sfg7bac1", "MAT_sfg7bac2", "MAT_sfg7bac3", "MAT_sfg7bac4", "MAT_sfg7bac5", "MAT_sfg7bac6", "MAT_sfg7bac7", "MAT_sfg7bac8" };
-char* BgMatName_G2[8] = {
+const char* BgMatName_G[8] = { "MAT_sfg7bac1", "MAT_sfg7bac2", "MAT_sfg7bac3", "MAT_sfg7bac4", "MAT_sfg7bac5", "MAT_sfg7bac6", "MAT_sfg7bac7", "MAT_sfg7bac8" };
+const char* BgMatName_G2[8] = {
     "MAT_sfg9dat1_3", "MAT_sfg9dat2_3", "MAT_sfg9dat3_3", "MAT_sfg9dat4_3", "MAT_sfg9dat5_3", "MAT_sfg9dat6_3", "MAT_sfg9dat7_3", "MAT_sfg9dat8_3",
 };
 BG_INFO_TABLE BG_TBL_G[6] = {
@@ -557,11 +558,11 @@ FOBJECT_INFO_TABLE BaseObjTBL_H[3] = {
     { "ANM_sfh4roc3a", "CMP_sfh4roc3", 2, 1, 1, 2, 2 },
 };
 FOBJECT_INFO_TABLE TreeObjTBL_H[3] = { { 0, "CMP_sfh4pil1", 2, 1, 1, 0, 8 }, { "ANM_sfh4pil2a", "CMP_sfh4pil2", 2, 1, 1, 2, 2 }, { 0, "CMP_sfh4pil3", 2, 1, 1, 0, 8 } };
-char* BaseMesh_H[1] = { "MDL_sfh5tur1" };
-char* SmallCoverMesh_H[7] = { "MDL_sfh5tur2", "MDL_sfh5tur3", "MDL_sfh5tur4", "MDL_sfh5tur5", "MDL_sfh5tur6", "MDL_sfh5tur7", "MDL_sfh5tur8" };
+const char* BaseMesh_H[1] = { "MDL_sfh5tur1" };
+const char* SmallCoverMesh_H[7] = { "MDL_sfh5tur2", "MDL_sfh5tur3", "MDL_sfh5tur4", "MDL_sfh5tur5", "MDL_sfh5tur6", "MDL_sfh5tur7", "MDL_sfh5tur8" };
 char* LargeCoverMesh_H[2];
-char* BgMatName_H[6] = { "MAT_sfh7bac1", "MAT_sfh7bac2", "MAT_sfh7bac3", "MAT_sfh7bac4", "MAT_sfh7bac5", "MAT_sfh7bac6" };
-char* BgMatName_H2[6] = { "MAT_sfh9dat1_3", "MAT_sfh9dat2_3", "MAT_sfh9dat3_3", "MAT_sfh9dat4_3", "MAT_sfh9dat5_3", "MAT_sfh9dat6_3" };
+const char* BgMatName_H[6] = { "MAT_sfh7bac1", "MAT_sfh7bac2", "MAT_sfh7bac3", "MAT_sfh7bac4", "MAT_sfh7bac5", "MAT_sfh7bac6" };
+const char* BgMatName_H2[6] = { "MAT_sfh9dat1_3", "MAT_sfh9dat2_3", "MAT_sfh9dat3_3", "MAT_sfh9dat4_3", "MAT_sfh9dat5_3", "MAT_sfh9dat6_3" };
 BG_INFO_TABLE BG_TBL_H[6] = {
     { "sfh7bac1", "CMP_sfh7bac1", "CMP_sfh7clo1_1", "CMP_sfh7clo1_2", "CMP_sfh7mou1", "LGT_sfh7lig_1", "ANM_sfh7bac1a", 160.0f, 205.0f, 218.0f, 250.0f, 7800.0f, 90.0f },
     { "sfh7bac2", "CMP_sfh7bac2", "CMP_sfh7clo2_1", "CMP_sfh7clo2_2", "CMP_sfh7mou2", "LGT_sfh7lig_2", "ANM_sfh7bac2a", 210.0f, 150.0f, 101.0f, 250.0f, 9800.0f, 90.0f },
@@ -785,11 +786,11 @@ BG_INFO_TABLE BG_TBL_I3[8] = {
     { 0, "CMP_sfi7bac7", "CMP_sfi7clo7_1", "CMP_sfi7clo7_2", "CMP_sfi7mou7", "LGT_sfi7lig_7", "ANM_sfi7bac7a", 18.0f, 13.0f, 18.0f, 400.0f, 7500.0f, 90.0f },
     { 0, "CMP_sfi7bac8", "CMP_sfi7clo8_1", "CMP_sfi7clo8_2", "CMP_sfi7mou8", "LGT_sfi7lig_8", "ANM_sfi7bac8a", 15.0f, 10.0f, 20.0f, 500.0f, 6500.0f, 75.0f },
 };
-char* BaseMesh_I[1] = { "MDL_sfi5tur1" };
-char* SmallCoverMesh_I[7] = { "MDL_sfi5tur2", "MDL_sfi5tur3", "MDL_sfi5tur4", "MDL_sfi5tur5", "MDL_sfi5tur6", "MDL_sfi5tur7", "MDL_sfi5tur8" };
+const char* BaseMesh_I[1] = { "MDL_sfi5tur1" };
+const char* SmallCoverMesh_I[7] = { "MDL_sfi5tur2", "MDL_sfi5tur3", "MDL_sfi5tur4", "MDL_sfi5tur5", "MDL_sfi5tur6", "MDL_sfi5tur7", "MDL_sfi5tur8" };
 char* LargeCoverMesh_I[2];
-char* BgMatName_I[8] = { "MAT_sfi7bac1", "MAT_sfi7bac2", "MAT_sfi7bac3", "MAT_sfi7bac4", "MAT_sfi7bac5", "MAT_sfi7bac6", "MAT_sfi7bac7", "MAT_sfi7bac8" };
-char* BgMatName_I2[8] = {
+const char* BgMatName_I[8] = { "MAT_sfi7bac1", "MAT_sfi7bac2", "MAT_sfi7bac3", "MAT_sfi7bac4", "MAT_sfi7bac5", "MAT_sfi7bac6", "MAT_sfi7bac7", "MAT_sfi7bac8" };
+const char* BgMatName_I2[8] = {
     "MAT_sfi9dat1_3", "MAT_sfi9dat2_3", "MAT_sfi9dat3_3", "MAT_sfi9dat4_3", "MAT_sfi9dat5_3", "MAT_sfi9dat6_3", "MAT_sfi9dat7_3", "MAT_sfi9dat8_3",
 };
 FOBJECT_INFO_TABLE EnterObjTBL_K[1] = { { "ANM_sfk1sto1a", "CMP_sfk1sto1", 3, 2, 2, 2, 2 } };
@@ -812,11 +813,11 @@ FOBJECT_INFO_TABLE BaseObjTBL_K[3] = {
     { 0, "CMP_sfk4ins3", 2, 1, 1, 2, 2 },
 };
 FOBJECT_INFO_TABLE TreeObjTBL_K[2] = { { "ANM_sfk4tre1a", "CMP_sfk4tre1", 2, 1, 1, 2, 2 }, { 0, "CMP_sfk4tre2", 2, 1, 1, 2, 2 } };
-char* BaseMesh_K[1] = { "MDL_sfk5tur1" };
-char* SmallCoverMesh_K[7] = { "MDL_sfk5tur2", "MDL_sfk5tur3", "MDL_sfk5tur4", "MDL_sfk5tur5", "MDL_sfk5tur6", "MDL_sfk5tur7", "MDL_sfk5tur8" };
+const char* BaseMesh_K[1] = { "MDL_sfk5tur1" };
+const char* SmallCoverMesh_K[7] = { "MDL_sfk5tur2", "MDL_sfk5tur3", "MDL_sfk5tur4", "MDL_sfk5tur5", "MDL_sfk5tur6", "MDL_sfk5tur7", "MDL_sfk5tur8" };
 char* LargeCoverMesh_K[2];
-char* BgMatName_K[8] = { "MAT_sfk7bac1", "MAT_sfk7bac2", "MAT_sfk7bac3", "MAT_sfk7bac4", "MAT_sfk7bac5", "MAT_sfk7bac6", "MAT_sfk7bac7", "MAT_sfk7bac8" };
-char* BgMatName_K2[8] = {
+const char* BgMatName_K[8] = { "MAT_sfk7bac1", "MAT_sfk7bac2", "MAT_sfk7bac3", "MAT_sfk7bac4", "MAT_sfk7bac5", "MAT_sfk7bac6", "MAT_sfk7bac7", "MAT_sfk7bac8" };
+const char* BgMatName_K2[8] = {
     "MAT_sfk9dat1_3", "MAT_sfk9dat2_3", "MAT_sfk9dat3_3", "MAT_sfk9dat4_3", "MAT_sfk9dat5_3", "MAT_sfk9dat6_3", "MAT_sfk9dat7_3", "MAT_sfk9dat8_3",
 };
 BG_INFO_TABLE BG_TBL_K[8] = {
@@ -1081,11 +1082,11 @@ BG_INFO_TABLE BG_TBL_M3[8] = {
     { 0, "CMP_sfm7bac7", "CMP_sfm7clo7_1", "CMP_sfm7clo7_2", "CMP_sfm7mou7", "LGT_sfm7lig_7", "ANM_sfm7bac7a", 0.0f, 10.0f, 15.0f, 1000.0f, 8000.0f, 90.0f },
     { 0, "CMP_sfm7bac8", "CMP_sfm7clo8_1", "CMP_sfm7clo8_2", "CMP_sfm7mou8", "LGT_sfm7lig_8", "ANM_sfm7bac8a", 0.0f, 13.0f, 18.0f, 1500.0f, 7500.0f, 80.0f },
 };
-char* BaseMesh_M[1] = { "MDL_sfm5tur1" };
-char* SmallCoverMesh_M[7] = { "MDL_sfm5tur2", "MDL_sfm5tur3", "MDL_sfm5tur4", "MDL_sfm5tur5", "MDL_sfm5tur6", "MDL_sfm5tur7", "MDL_sfm5tur8" };
+const char* BaseMesh_M[1] = { "MDL_sfm5tur1" };
+const char* SmallCoverMesh_M[7] = { "MDL_sfm5tur2", "MDL_sfm5tur3", "MDL_sfm5tur4", "MDL_sfm5tur5", "MDL_sfm5tur6", "MDL_sfm5tur7", "MDL_sfm5tur8" };
 char* LargeCoverMesh_M[2];
-char* BgMatName_M[8] = { "MAT_sfm7bac1", "MAT_sfm7bac2", "MAT_sfm7bac3", "MAT_sfm7bac4", "MAT_sfm7bac5", "MAT_sfm7bac6", "MAT_sfm7bac7", "MAT_sfm7bac8" };
-char* BgMatName_M2[8] = {
+const char* BgMatName_M[8] = { "MAT_sfm7bac1", "MAT_sfm7bac2", "MAT_sfm7bac3", "MAT_sfm7bac4", "MAT_sfm7bac5", "MAT_sfm7bac6", "MAT_sfm7bac7", "MAT_sfm7bac8" };
+const char* BgMatName_M2[8] = {
     "MAT_sfm9dat1_3", "MAT_sfm9dat2_3", "MAT_sfm9dat3_3", "MAT_sfm9dat4_3", "MAT_sfm9dat5_3", "MAT_sfm9dat6_3", "MAT_sfm9dat7_3", "MAT_sfm9dat8_3",
 };
 FOBJECT_INFO_TABLE EnterObjTBL_P[1] = { { 0, "CMP_sfp1ste1", 3, 3, 2, 2, 2 } };
@@ -1110,11 +1111,11 @@ FOBJECT_INFO_TABLE TreeObjTBL_P[3] = {
     { "ANM_sfp4tre2a", "CMP_sfp4tre2", 2, 1, 1, 0, 8 },
     { "ANM_sfp4tre3a", "CMP_sfp4tre3", 2, 1, 1, 0, 8 },
 };
-char* BaseMesh_P[1] = { "MDL_sfp5tur1" };
-char* SmallCoverMesh_P[7] = { "MDL_sfp5tur2", "MDL_sfp5tur3", "MDL_sfp5tur4", "MDL_sfp5tur5", "MDL_sfp5tur6", "MDL_sfp5tur7", "MDL_sfp5tur8" };
+const char* BaseMesh_P[1] = { "MDL_sfp5tur1" };
+const char* SmallCoverMesh_P[7] = { "MDL_sfp5tur2", "MDL_sfp5tur3", "MDL_sfp5tur4", "MDL_sfp5tur5", "MDL_sfp5tur6", "MDL_sfp5tur7", "MDL_sfp5tur8" };
 char* LargeCoverMesh_P[2];
-char* BgMatName_P[8] = { "MAT_sfp7bac1", "MAT_sfp7bac2", "MAT_sfp7bac3", "MAT_sfp7bac4", "MAT_sfp7bac5", "MAT_sfp7bac6", "MAT_sfp7bac7", "MAT_sfp7bac8" };
-char* BgMatName_P2[8] = {
+const char* BgMatName_P[8] = { "MAT_sfp7bac1", "MAT_sfp7bac2", "MAT_sfp7bac3", "MAT_sfp7bac4", "MAT_sfp7bac5", "MAT_sfp7bac6", "MAT_sfp7bac7", "MAT_sfp7bac8" };
+const char* BgMatName_P2[8] = {
     "MAT_sfp9dat1_3", "MAT_sfp9dat2_3", "MAT_sfp9dat3_3", "MAT_sfp9dat4_3", "MAT_sfp9dat5_3", "MAT_sfp9dat6_3", "MAT_sfp9dat7_3", "MAT_sfp9dat8_3",
 };
 BG_INFO_TABLE BG_TBL_P[8] = {
@@ -1243,27 +1244,27 @@ BG_INFO_TABLE BG_TBL_P3[8] = {
     { 0, "CMP_sfp7bac7", "CMP_sfp7clo7_1", "CMP_sfp7clo7_2", "CMP_sfp7mou7", "LGT_sfp7lig_7", "ANM_sfp7bac7a", 20.0f, 30.0f, 28.0f, 250.0f, 7800.0f, 100.0f },
     { 0, "CMP_sfp7bac8", "CMP_sfp7clo8_1", "CMP_sfp7clo8_2", "CMP_sfp7mou8", "LGT_sfp7lig_8", "ANM_sfp7bac8a", 19.0f, 26.0f, 6.0f, 100.0f, 7800.0f, 100.0f },
 };
-static char* mapmsg[2] = { "Overall Map", "Default Map" };
+static const char* mapmsg[2] = { "Overall Map", "Default Map" };
 // Field-type tables are indexed by WORLD::fieldType.
 constexpr int kFieldTypeCount = 11;
 
-char* fieldccs[] = {
+const char* fieldccs[] = {
     "field_a", "field_b", "field_c", "field_d", 0, "field_g", "field_h", "field_i", "field_k", "field_m", "field_p",
 };
 static_assert(std::size(fieldccs) == kFieldTypeCount);
-char* fieldccs2[] = {
+const char* fieldccs2[] = {
     "field_a1", "field_b1", "field_c1", "field_d1", 0, "field_g1", "field_h1", "field_i1", "field_k1", "field_m1", "field_p1",
 };
 static_assert(std::size(fieldccs2) == kFieldTypeCount);
-char* backccs[] = {
+const char* backccs[] = {
     "bg_a?", "bg_b?", "bg_c?", "bg_d?", "bg_p?", "bg_g?", "bg_h?", "bg_i?", "bg_k?", "bg_m?", "bg_p?",
 };
 static_assert(std::size(backccs) == kFieldTypeCount);
-char* backccs2[] = {
+const char* backccs2[] = {
     "bg_a1_?", "bg_b1_?", "bg_c1_?", "bg_d1_?", 0, "bg_g1_?", "bg_h1_?", "bg_i1_?", "bg_k1_?", "bg_m1_?", "bg_p1_?",
 };
 static_assert(std::size(backccs2) == kFieldTypeCount);
-char* fieldminimap[] = {
+const char* fieldminimap[] = {
     "TEX_sfamap", "TEX_sfbmap", "TEX_sfcmap", "TEX_sfdmap", "TEX_sfpmap", "TEX_sfgmap", "TEX_sfhmap", "TEX_sfimap", "TEX_sfkmap", "TEX_sfmmap", "TEX_sfpmap",
 };
 static_assert(std::size(fieldminimap) == kFieldTypeCount);
@@ -1342,10 +1343,10 @@ FOBJECT_TABLE TreeObjTABLE[] = {
     { TreeObjTBL_H, 3 }, { TreeObjTBL_I, 3 }, { TreeObjTBL_K, 2 }, { TreeObjTBL_M, 3 }, { TreeObjTBL_P, 3 },
 };
 static_assert(std::size(TreeObjTABLE) == kFieldTypeCount);
-char* tobjCCS[5] = {
+const char* tobjCCS[5] = {
     "t1", "t2", "se3_5wh1", "t4", "t5",
 };
-char* tobjAnm[5] = {
+const char* tobjAnm[5] = {
     "ANM_sft1s1a", "ANM_sft2bas1a", "ANM_se3_5wh1a", "ANM_sft4s1a", "ANM_sft5sle0",
 };
 // Minimap icon rects and anchors per field type (L, DUNGEON unlinked)
@@ -1554,12 +1555,12 @@ static_assert(std::size(BaseIconTBL) == kFieldTypeCount);
 FIELDMAPICON* TreeIconTBL[] = { FA_TREEOBJECT, FB_TREEOBJECT, FC_TREEOBJECT, FD_TREEOBJECT, 0, FG_TREEOBJECT, FH_TREEOBJECT,
                                   FI_TREEOBJECT, FK_TREEOBJECT, FM_TREEOBJECT, FP_TREEOBJECT };
 static_assert(std::size(TreeIconTBL) == kFieldTypeCount);
-char* field_i_etcObj[3] = {
+const char* field_i_etcObj[3] = {
     "CMP_sfi1tow1_a00",
     "CMP_sfi2tow1_a00",
     "CMP_sfi2tow2_a00",
 };
-char* field_c_etcObj[3] = {
+const char* field_c_etcObj[3] = {
     "CMP_sfc4roc1_00",
     "CMP_sfc4roc2_a00",
     "CMP_sfc4roc3_00",
@@ -2288,7 +2289,7 @@ inline void SetMapFrame(ccLayer* l)
 }
 
 // Bakes the field light into vertex colors
-inline void CalcClumpVertexColor(float* amb, ccStream* ccs, char* name, ccDistantLight* light)
+inline void CalcClumpVertexColor(float* amb, ccStream* ccs, const char* name, ccDistantLight* light)
 {
     ccClump* clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
     int k;
@@ -2388,14 +2389,17 @@ void WORLD::Init()
         BG[i] = 0;
     }
 
+    // Background archive names end in the background number in place of '?'
+    char bgName[16];
     if (saveData->crisis == 1 || isHacked == 3) {
-        backccs2[fieldType][6] = bgNum + '1';
-        bgccs = ccStream::GetCCSAdrs(backccs2[fieldType]);
+        imoq::CopyText(bgName, backccs2[fieldType]);
+        bgName[6] = bgNum + '1';
     }
     else {
-        backccs[fieldType][4] = bgNum + '1';
-        bgccs = ccStream::GetCCSAdrs(backccs[fieldType]);
+        imoq::CopyText(bgName, backccs[fieldType]);
+        bgName[4] = bgNum + '1';
     }
+    bgccs = ccStream::GetCCSAdrs(bgName);
 
     if (saveData->crisis == 1 || isHacked == 3) {
         BG[0] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].p, 0));
@@ -2985,7 +2989,7 @@ void WORLD::DrawBG()
             rot3[2] = 3.14f;
         }
 
-        char* name = BgMatName2[fieldType].p[bgNum];
+        const char* name = BgMatName2[fieldType].p[bgNum];
         mat = (ccMaterial*)bgccs->GetSubstAdrsF(name, 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
 
@@ -2999,7 +3003,7 @@ void WORLD::DrawBG()
         }
     }
     else {
-        char* name = BgMatName[fieldType].p[bgNum];
+        const char* name = BgMatName[fieldType].p[bgNum];
         mat = (ccMaterial*)bgccs->GetSubstAdrsF(name, 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
 

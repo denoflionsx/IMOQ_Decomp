@@ -660,7 +660,7 @@ int ccMessage::Check(int chk)
     return ret;
 }
 
-void ccMessage::DispMsg(ccMsgData* m, char* n)
+void ccMessage::DispMsg(ccMsgData* m, const char* n)
 {
     if (mode != 9) {
         Open(m, n, -1, -1);
@@ -672,7 +672,7 @@ void ccMessage::DispMsg(ccMsgData* m, char* n)
     SetDispPos(39.0f, 328.0f);
 }
 
-void ccMessage::DispMsg(ccEvMsgData* m, char* n)
+void ccMessage::DispMsg(ccEvMsgData* m, const char* n)
 {
     if (mode != 9) {
         Open(m, n, -1, -1);

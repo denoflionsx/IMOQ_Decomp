@@ -23,7 +23,7 @@ STATIC_OBJ_INFO EA_OBJTABLE04[1] = {
     { 0, 0, "ANM_se2_6f02", 0, 0, 100000.0f },
 };
 
-static char* EA_BGNAME04[6] = {
+static const char* EA_BGNAME04[6] = {
     "CMP_se2_6bg2", "CMP_se2_6bg1", "CMP_se2_6cl3", "CMP_se2_6cl2", "CMP_se2_6cl1", "CMP_se2_6su1",
 };
 

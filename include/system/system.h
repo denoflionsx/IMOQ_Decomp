@@ -16,7 +16,7 @@ class ccFBSwapTbl;
 class ccSysMenuItem {
 public:
     /* 0x00 */ ccSysMenuItem* next;
-    /* 0x04 */ char* name;
+    /* 0x04 */ const char* name;
     /* 0x08 */ signed short x;
     /* 0x0A */ signed short y;
     /* 0x0C */ unsigned int event;

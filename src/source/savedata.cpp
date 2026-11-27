@@ -503,7 +503,7 @@ void SaveData_control::DispButton(int dx, int dy)
 void SaveData_control::SlotSelect()
 {
     int pn;
-    char* str;
+    const char* str;
 
     if (SaveMode == 1) {
         TimeAlphaCurDraw(laysize.x - 2.0f, laysize.y + Slot * 36 + 14.0f, 0);
@@ -546,7 +546,7 @@ void SaveData_control::SlotSelect()
 void SaveData_control::SlotStateData()
 {
     int pn;
-    char* str;
+    const char* str;
 
     pn = saveSys->GetResult();
 
@@ -617,7 +617,7 @@ void SaveData_control::SlotStateData()
 void SaveData_control::Slot_control()
 {
     int pn;
-    char* str;
+    const char* str;
 
     pn = saveSys->GetResult();
 
@@ -799,7 +799,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
 void SaveData_control::SaveData()
 {
     int pn;
-    char* str;
+    const char* str;
     pn = saveSys->GetResult();
 
     if (pn == 0) {
@@ -896,7 +896,7 @@ void SaveData_control::ListMove()
     }
 }
 
-void SaveData_control::InfoWindow(char* str, int pn)
+void SaveData_control::InfoWindow(const char* str, int pn)
 {
     int hi;
     int Max;

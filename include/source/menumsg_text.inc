@@ -1,6 +1,6 @@
 // Menu labels, help and warnings; an embedded \0 splits lines
 
-char* personalMenuHelp[10] = {
+const char* personalMenuHelp[10] = {
     "Select a skill that can be used.\0\0\0",
     "Select item in possession.\0\0\0",
     "Select key item in possession.\0\0",
@@ -13,7 +13,7 @@ char* personalMenuHelp[10] = {
     "Information on current area.\0\0\0",
 };
 
-char* optionMenuHelp[8] = {
+const char* optionMenuHelp[8] = {
     "Change controller settings.\0\0\0",
     "Switch vibration function ON/OFF.\0\0\0",
     "Adjust the screen position.\0\0\0",
@@ -24,59 +24,59 @@ char* optionMenuHelp[8] = {
     "Quit the game and return to\0Title Screen.\0\0",
 };
 
-char* resetMenuInfo[2] = {
+const char* resetMenuInfo[2] = {
     "#YQuit#W and return to #YTitle Screen#W.\0\0\0",
     "#YData not saved will be lost.#W\0Proceed?\0\0",
 };
 
-char* vibrationMenuInfo[2] = {
+const char* vibrationMenuInfo[2] = {
     "Vibration is turned #YON#W.\0\0\0",
     "Vibration is turned #YOFF#W.\0\0\0",
 };
 
-char* datadrainDemoMenuInfo[2] = {
+const char* datadrainDemoMenuInfo[2] = {
     "Demo will run during Data Drain.\0\0\0",
     "Demo will not run during Data Drain.\0\0",
 };
 
-char* ctrlMenuHelp[4] = {
+const char* ctrlMenuHelp[4] = {
     "Current settings: #YA-1#W.\0\0\0",
     "Current settings: #YA-2#W.\0Camera rotation is opposite A-1.\0",
     "Current settings: #YB-1#W.\0\0\0",
     "Current settings: #YB-2#W.\0Camera rotation is opposite B-1.\0",
 };
 
-char* voiceMenuInfo[2] = {
+const char* voiceMenuInfo[2] = {
     "Voiceover is set to #YEnglish#W.\0\0\0",
     "Voiceover is set to #YJapanese#W.\0\0\0",
 };
 
-char* strwinMenuInfo[2] = {
+const char* strwinMenuInfo[2] = {
     "Dialog box is turned #YON#W.\0\0\0",
     "Dialog box is turned #YOFF#W.\0\0\0",
 };
 
-char* ctrlMenuStr = "A-1             A-2             B-1             B-2             ";
+const char* ctrlMenuStr = "A-1             A-2             B-1             B-2             ";
 
-char* soundMenuStr = "Main Volume     BGM Volume      SE Volume       Output          Mono            Stereo          ";
+const char* soundMenuStr = "Main Volume     BGM Volume      SE Volume       Output          Mono            Stereo          ";
 
-char* ctrlMenuStrBtn = "Personal Menu   Chat Menu       Action/Execute  Cancel          Options         Map Mode        ";
+const char* ctrlMenuStrBtn = "Personal Menu   Chat Menu       Action/Execute  Cancel          Options         Map Mode        ";
 
-char* ctrlMenuStrCam = "Zoom In         Zoom Out        Rotate          Change View     Reset           ";
+const char* ctrlMenuStrCam = "Zoom In         Zoom Out        Rotate          Change View     Reset           ";
 
-char* ctrlMenuStrMov = "Move Player     Select Menu     ";
+const char* ctrlMenuStrMov = "Move Player     Select Menu     ";
 
-char* dialogDefault = "OK              Cancel          ";
+const char* dialogDefault = "OK              Cancel          ";
 
-char* dialogOnOff = "ON              OFF             ";
+const char* dialogOnOff = "ON              OFF             ";
 
-char* dialogVoice = "English         Japanese        ";
+const char* dialogVoice = "English         Japanese        ";
 
-char* chatMenuStr = "Skills!\0First Aid!\0Weaken!\0Strengthen!\0Don't use skills!\0Attack!\0Magic!\0Use Sprite Ocarina!\0Operation Wonder Battle\0Operation Union Battle\0Operation Follow Me\0Operation Recover\0Designate Target\0Designate Skill\0Assemble\0Standby\0Everyone gather!\0Let's scatter!\0Change Equipment\0";
+const char* chatMenuStr = "Skills!\0First Aid!\0Weaken!\0Strengthen!\0Don't use skills!\0Attack!\0Magic!\0Use Sprite Ocarina!\0Operation Wonder Battle\0Operation Union Battle\0Operation Follow Me\0Operation Recover\0Designate Target\0Designate Skill\0Assemble\0Standby\0Everyone gather!\0Let's scatter!\0Change Equipment\0";
 
-char* chatMenuTag = "Skill Usage     \0Strategy        \0Members         \0";
+const char* chatMenuTag = "Skill Usage     \0Strategy        \0Members         \0";
 
-char* chatMenuHelp[19] = {
+const char* chatMenuHelp[19] = {
     "Use both physical and magical\0attack skills in this battle.\0(If no skills, use items instead.)\0",
     "Use recovery skills.\0(If no skills, use items instead.)\0\0",
     "Use weakening skills on enemies.\0(If no skills, use items instead.)\0\0",
@@ -98,30 +98,30 @@ char* chatMenuHelp[19] = {
     "Use recovery skills.\0(If no skills, use items instead.)\0\0",
 };
 
-char* chatMenuWarn[3] = {
+const char* chatMenuWarn[3] = {
     "There is no skill you can use.\0\0\0",
     "Equipment cannot be changed\0while performing skills.\0\0",
     "Cannot change equipment.\0\0\0",
 };
 
-char* chatActionStr[1] = {
+const char* chatActionStr[1] = {
     ", \0attack \0yourself!\0 on \0use \0Everyone, \0\0come here!\0standby!\0first Aid!\0!\0",
 };
 
-char* skillMenuTag = "Attack          \0Magic           \0Recovery        \0Strengthen      \0Weaken          \0Data Drain      \0";
+const char* skillMenuTag = "Attack          \0Magic           \0Recovery        \0Strengthen      \0Weaken          \0Data Drain      \0";
 
-char* skillMenuHelp[4] = {
+const char* skillMenuHelp[4] = {
     "You cannot use Skills in towns.\0\0\0",
     "Not enough SP.\0\0\0",
     "I promised.\0I can't use it.\0\0",
     "Cannot use Data Drain.\0\0\0",
 };
 
-char* itemMenuTag = "Items           \0Scrolls         \0Books           \0Treasure        \0Equipment       \0Key Items       \0";
+const char* itemMenuTag = "Items           \0Scrolls         \0Books           \0Treasure        \0Equipment       \0Key Items       \0";
 
-char* impItemMenuTag = "Event Item      \0Grunty Food     \0Virus Core      \0Book of 1000    \0";
+const char* impItemMenuTag = "Event Item      \0Grunty Food     \0Virus Core      \0Book of 1000    \0";
 
-char* itemMenuHelp[10] = {
+const char* itemMenuHelp[10] = {
     "You cannot use this item.\0\0\0",
     "You cannot use this item in towns.\0\0\0",
     "You can only use this item in\0fields.\0\0",
@@ -134,15 +134,15 @@ char* itemMenuHelp[10] = {
     "Return to the field.\0\0\0",
 };
 
-char* targetMenuInfo = "Select target you wish to use \0.\0\0";
+const char* targetMenuInfo = "Select target you wish to use \0.\0\0";
 
-char* targetMenuWarn = "No target in range.\0\0\0";
+const char* targetMenuWarn = "No target in range.\0\0\0";
 
-char* targetMenuDrainWarn = "Cannot Data Drain!\0Must #YPROTECT BREAK#W the enemy!\0\0";
+const char* targetMenuDrainWarn = "Cannot Data Drain!\0Must #YPROTECT BREAK#W the enemy!\0\0";
 
-char* dataDrainWarn = "#YViral infection#W has spread!\0#YData Drain out of control!#W\0Everyone's #YHP and SP has recovered#W!\0#YPhysical Attack#W is down!\0#YPhysical Defense#W is down!\0#YPhysical Accuracy#W is down!\0#YMagical Attack#W is down!\0#YMagical Defense#W is down!\0#YMagical Accuracy#W is down!\0#YDuk Lei#W is cast!\0#YSuvi Lei#W is cast!\0#YDek Do#W is cast!\0#YMiu Lei#W is cast!\0#YRanki Lei#W is cast!\0#YMumyn Lei#W is cast!\0#YMaj Lei#W is cast!\0#YDuk Lei#W is cast on all!\0#YSuvi Lei#W is cast on all!\0#YDek Do#W is cast on all!\0#YMiu Lei#W is cast on all!\0#YRanki Lei#W is cast on all!\0#YMumyn Lei#W is cast on all!\0#YMaj Lei#W is cast on all!\0#YHP is drained#W from all!\0#YSP is drained#W from all!\0#Y200 EXP#W is lost!\0#Y400 EXP#W is lost!\0#Y600 EXP#W is lost!\0#Y800 EXP#W is lost!\0#Y1000 EXP#W is lost!\0Everyone's #YHP and SP is 1#W!\0 disappeared!\0#RSYSTEM ERROR#W\0But nothing happened.\0";
+const char* dataDrainWarn = "#YViral infection#W has spread!\0#YData Drain out of control!#W\0Everyone's #YHP and SP has recovered#W!\0#YPhysical Attack#W is down!\0#YPhysical Defense#W is down!\0#YPhysical Accuracy#W is down!\0#YMagical Attack#W is down!\0#YMagical Defense#W is down!\0#YMagical Accuracy#W is down!\0#YDuk Lei#W is cast!\0#YSuvi Lei#W is cast!\0#YDek Do#W is cast!\0#YMiu Lei#W is cast!\0#YRanki Lei#W is cast!\0#YMumyn Lei#W is cast!\0#YMaj Lei#W is cast!\0#YDuk Lei#W is cast on all!\0#YSuvi Lei#W is cast on all!\0#YDek Do#W is cast on all!\0#YMiu Lei#W is cast on all!\0#YRanki Lei#W is cast on all!\0#YMumyn Lei#W is cast on all!\0#YMaj Lei#W is cast on all!\0#YHP is drained#W from all!\0#YSP is drained#W from all!\0#Y200 EXP#W is lost!\0#Y400 EXP#W is lost!\0#Y600 EXP#W is lost!\0#Y800 EXP#W is lost!\0#Y1000 EXP#W is lost!\0Everyone's #YHP and SP is 1#W!\0 disappeared!\0#RSYSTEM ERROR#W\0But nothing happened.\0";
 
-char* dataDrainEvolutionStr[11][4] = {
+const char* dataDrainEvolutionStr[11][4] = {
     { "!!!!!\0The bracelet is shining...!!!\0\0", "Bracelet enhanced by Book of 1000!\0\0\0", "#GRyu Book I#W is generated\0by the bracelet.\0\0", "#GRyu Book I#W is added to the\0#YKey Items#W list.\0\0" },
     { "!!!!!\0The bracelet is shining...!!!\0\0", "Bracelet enhanced by Book of 1000!\0\0\0", "#GRyu Book II#W is generated\0by the bracelet.\0\0", "#GRyu Book II#W is added to the\0#YKey Items#W list.\0\0" },
     { "!!!!!\0The bracelet is shining...!!!\0\0", "Bracelet enhanced by Book of 1000!\0\0\0", "#GRyu Book III#W is generated\0by the bracelet.\0\0", "#GRyu Book III#W is added to the\0#YKey Items#W list.\0\0" },
@@ -156,7 +156,7 @@ char* dataDrainEvolutionStr[11][4] = {
     { "!!!!!\0The bracelet is shining...!!!\0\0", "Final enhancement by Book of 1000!\0\0\0", "You may now use #YDrain Heart#W.\0\0\0", "Use it by selecting from\0#YData Drain#W in the Skill Menu.\0\0" },
 };
 
-char* statusBeffStr[5] = {
+const char* statusBeffStr[5] = {
     "Added Effect During Battle\0Possible chance of draining the\0opponent's HP.\0Life Drain\0",
     "Added Effect During Battle\0Possible chance of draining the\0opponent's SP.\0Skill Drain\0",
     "Added Effect During Battle\0Possible chance of inflicting double\0damage.\0Critical Hit\0",
@@ -164,7 +164,7 @@ char* statusBeffStr[5] = {
     "Added Effect During Battle\0Possible chance of receiving\0no damage from enemy attacks.\0No Damage\0",
 };
 
-char* statusMenuStr[6] = {
+const char* statusMenuStr[6] = {
     "Level           EXP             Money           Class           ",
     "Physical:       Magical:        Attack          Defense         Accuracy        Evade           Others:         ",
     "Skills:         ",
@@ -173,9 +173,9 @@ char* statusMenuStr[6] = {
     "Items           ",
 };
 
-char* statusClassStr = "Twin Blade\0Blademaster\0Heavy Blade\0Heavy Axeman\0Long Arm\0Wavemaster\0";
+const char* statusClassStr = "Twin Blade\0Blademaster\0Heavy Blade\0Heavy Axeman\0Long Arm\0Wavemaster\0";
 
-char* statusMenuHelp[5][15] = {
+const char* statusMenuHelp[5][15] = {
     { "Equipped Weapon\0\x81\xA2 button: view status of weapon.\0", "Equipped Head Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Body Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Hand Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Leg Armor\0\x81\xA2 button: view status of armor.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evade opponent's attacks.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Magic power.\0\0", "Defense against opponent's\0magics.\0", "Magic accuracy.\0\0", "Evade opponent's magics.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Affects Earth Element\0attack and defense.\0", "Affects Water Element\0attack and defense.\0", "Affects Fire Element\0attack and defense.\0", "Affects Wood Element\0attack and defense.\0" },
@@ -183,7 +183,7 @@ char* statusMenuHelp[5][15] = {
     { "\x81\xA2 button: view status.\0\0", "\x81~ button: change equipment.\0\x81\xA2 button: view status.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evasion against opponent's\0attacks.\0" },
 };
 
-char* equipChangeStr[5] = {
+const char* equipChangeStr[5] = {
     "Equipped        Weapon:         Available       Weapon:         ",
     "Equipped        Head Armor:     Available       Head Armor:     ",
     "Equipped        Body Armor:     Available       Body Armor:     ",
@@ -192,18 +192,18 @@ char* equipChangeStr[5] = {
 };
 
 
-char* equipMenuWarn[2] = {
+const char* equipMenuWarn[2] = {
     "Cannot hold more than 40 different\0items.\0Unable to change equipment.\0",
     "Cannot hold more than 99 of this\0item.\0Unable to change equipment.\0",
 };
 
-char* partyMenuHelp[3] = {
+const char* partyMenuHelp[3] = {
     "Add players with member address\0to your party.\0\0",
     "Remove member from party.\0\0\0",
     "Disband party and part with\0all members.\0\0",
 };
 
-char* partyMenuWarn[5] = {
+const char* partyMenuWarn[5] = {
     "You can only form parties in towns.\0\0",
     "You cannot use this command\0unless in a party.\0\0",
     "Only 3 members to a party.\0Please remove current member by\0choosing \"Remove\" or \"Disband.\"\0",
@@ -211,38 +211,38 @@ char* partyMenuWarn[5] = {
     "There is no response to the\0Flash Mail.\0Player is absent from The World.\0",
 };
 
-char* partyInMenuInfo[2] = {
+const char* partyInMenuInfo[2] = {
     "Add \0 to your party.\0\0",
     "Calling party member.\0Please stand by.\0\0",
 };
 
-char* partyOutMenuInfo[2] = {
+const char* partyOutMenuInfo[2] = {
     "Remove \0 from your party.\0\0",
     "Removing all members.\0\0",
 };
 
-char* gateoutMenuInfo = "Return to town.\0\0\0";
+const char* gateoutMenuInfo = "Return to town.\0\0\0";
 
-char* logoutMenuInfo = "Log Out and return to Log In Screen.\0\0\0";
+const char* logoutMenuInfo = "Log Out and return to Log In Screen.\0\0\0";
 
-char* inBattleMenuWarn = "Cannot use during battle.\0\0\0";
+const char* inBattleMenuWarn = "Cannot use during battle.\0\0\0";
 
-char* getItemMenuStr = "You now have \0You already have 99 \0You can only have 40 different items.\0Exchange with a current item?\0Gave up \0Discarded \0's member address!\0#W is added to the Word List.\0It is added to #YKey Items#W.\0and now have \0Give up \0Discard \0#W for \0";
+const char* getItemMenuStr = "You now have \0You already have 99 \0You can only have 40 different items.\0Exchange with a current item?\0Gave up \0Discarded \0's member address!\0#W is added to the Word List.\0It is added to #YKey Items#W.\0and now have \0Give up \0Discard \0#W for \0";
 
-char* getTrapMenuStr = "Set off trap!\0Critical damage from #YExplosion#W!\0#YPoison Gas#W blow!\0#YCursed Gas#W blow!\0But nothing happened.\0";
+const char* getTrapMenuStr = "Set off trap!\0Critical damage from #YExplosion#W!\0#YPoison Gas#W blow!\0#YCursed Gas#W blow!\0But nothing happened.\0";
 
-char* getSkillMenuStr = "Received effects of #Y";
+const char* getSkillMenuStr = "Received effects of #Y";
 
-char* timeIdolMenuHelp[4] = {
+const char* timeIdolMenuHelp[4] = {
     "#YOutside the Ranking#W\0\0\0",
     "#YRanked In#W\0\0\0",
     "Renewed \0 #Wrecord.\0Received rank of \0",
     "Current time: #R\0\0\0",
 };
 
-char* timeIdolMenuStr = "#YFirst Place\0#YSecond Place\0#YThird Place\0#YFourth Place\0#YFifth Place\0#YMaster Supreme#W.\0#YHyper Falcon#W.\0#YSonic Hawk#W.\0#YMach Wolf#W.\0#YFurious Tiger#W.\0";
+const char* timeIdolMenuStr = "#YFirst Place\0#YSecond Place\0#YThird Place\0#YFourth Place\0#YFifth Place\0#YMaster Supreme#W.\0#YHyper Falcon#W.\0#YSonic Hawk#W.\0#YMach Wolf#W.\0#YFurious Tiger#W.\0";
 
-char* timeIdolRankDefStr[10] = {
+const char* timeIdolRankDefStr[10] = {
     "Balmung",
     "00:02:12",
     "Orca",
@@ -255,7 +255,7 @@ char* timeIdolRankDefStr[10] = {
     "00:04:45",
 };
 
-char* fountainMenuHelp[29] = {
+const char* fountainMenuHelp[29] = {
     "This spring has a strange feel.\0Maybe I should throw in a\0weapon or a piece of armor.\0",
     "You have nothing to throw in.\0\0\0",
     "Throw in #G\0\0\0",
@@ -287,22 +287,22 @@ char* fountainMenuHelp[29] = {
     "Hmm... did this item get\0weaker?\0\0",
 };
 
-char* fountainMenuStr = "Neither         Golden Axe      Silver Axe      ";
+const char* fountainMenuStr = "Neither         Golden Axe      Silver Axe      ";
 
-char* fountainNameStr = "Monsieur Lv. 1\0Monsieur Lv. 2\0Monsieur Lv. 3\0Monsieur Lv. 4\0Monsieur Lv. 5\0Grandpa Lv. 1\0Grandpa Lv. 2\0Grandpa Lv. 3\0Grandpa Lv. 4\0Grandpa Lv. 5\0";
+const char* fountainNameStr = "Monsieur Lv. 1\0Monsieur Lv. 2\0Monsieur Lv. 3\0Monsieur Lv. 4\0Monsieur Lv. 5\0Grandpa Lv. 1\0Grandpa Lv. 2\0Grandpa Lv. 3\0Grandpa Lv. 4\0Grandpa Lv. 5\0";
 
-char* breederMenuStr = "About Grunties  \0About Food      \0About Breeding  \0Flag Race       \0Rankings        \0";
+const char* breederMenuStr = "About Grunties  \0About Food      \0About Breeding  \0Flag Race       \0Rankings        \0";
 
-char* breedingMenuStr = "Size            Body Odor       Rebel           Brutality       Intelligence    Purity          ";
+const char* breedingMenuStr = "Size            Body Odor       Rebel           Brutality       Intelligence    Purity          ";
 
-char* breedingMenuHelp[2] = {
+const char* breedingMenuHelp[2] = {
     "There is no food.\0\0",
     "Give \0\0",
 };
 
-char* tradeMenuStr = "%9%A%9%A%9%A%9%A        Approve         ";
+const char* tradeMenuStr = "%9%A%9%A%9%A%9%A        Approve         ";
 
-char* tradeMenuHelp[7] = {
+const char* tradeMenuHelp[7] = {
     "Please select an item from the \0item list presented by the trader.\0\0",
     "Select item(s) to trade with.\0You can trade if the word \0\"Approve\" lights up.\0",
     "Trade under these conditions?\0\0\0",
@@ -312,7 +312,7 @@ char* tradeMenuHelp[7] = {
     "Sorry, I'm all out of items.\0\0\0",
 };
 
-char* presentMenuHelp[6] = {
+const char* presentMenuHelp[6] = {
     "Select number to give.\0\0\0",
     "Give \0\0\0",
     "No items you can give.\0\0",
@@ -321,14 +321,14 @@ char* presentMenuHelp[6] = {
     " used \0\0",
 };
 
-char* shopStr = "Money           Possess         Store           Withdraw        In Storage      Give            Discard         ";
+const char* shopStr = "Money           Possess         Store           Withdraw        In Storage      Give            Discard         ";
 
-char* sellMenuHelp[2] = {
+const char* sellMenuHelp[2] = {
     "How many will you sell?\0\0\0",
     "Selling \0 #Wat \0GP.\0",
 };
 
-char* buyMenuHelp[5] = {
+const char* buyMenuHelp[5] = {
     "How many will you buy?\0\0\0",
     "Buying \0 #Wat \0GP.\0",
     "Not enough money.\0\0\0",
@@ -336,30 +336,30 @@ char* buyMenuHelp[5] = {
     "You cannot buy because you \0will exceed the limit of 99 \0items of the same type.\0",
 };
 
-char* itemDepositMenuHelp[4] = {
+const char* itemDepositMenuHelp[4] = {
     "How many will you store?\0\0\0",
     "Storing \0\0\0",
     "You can only store 99 different\0item types.\0\0",
     "You have already stored 99 of\0this item.\0\0",
 };
 
-char* itemDrawMenuHelp[4] = {
+const char* itemDrawMenuHelp[4] = {
     "How many are you withdrawing?\0\0\0",
     "Withdrawing \0\0\0",
     "You cannot withdraw because you \0will exceed the item type limit\0of 40.\0",
     "You cannot withdraw because you \0will exceed the limit of 99 \0items of the same type.\0",
 };
 
-char* recordMenuStr = "slot 1          slot 2          Unused          Data            MEMORY CARD     ";
+const char* recordMenuStr = "slot 1          slot 2          Unused          Data            MEMORY CARD     ";
 
-char* clearFlagStr[4] = {
+const char* clearFlagStr[4] = {
     "You now have the Data Flag for\0.hack//INFECTION.\0Save?\0",
     "You now have the Data Flag for\0.hack//MUTATION.\0Save?\0",
     "You now have the Data Flag for\0.hack//OUTBREAK.\0Save?\0",
     "You now have the Data Flag for\0.hack//QUARANTINE.\0Save?\0",
 };
 
-char* gateMenuHelp[5] = {
+const char* gateMenuHelp[5] = {
     "Randomly combine to form keyword.\0\0\0",
     "Enter keyword by hand.\0\0\0",
     "Lists of words from events.\0\0\0",
@@ -367,19 +367,19 @@ char* gateMenuHelp[5] = {
     "Move to different town (server).\0\0\0",
 };
 
-char* gtNewInfo[3] = {
+const char* gtNewInfo[3] = {
     "Select word for Part A.\0\0",
     "Select word for Part B.\0\0",
     "Select word for Part C.\0\0",
 };
 
-char* gtHackInfo = "#RPROTECTED#W\0You cannot warp to this area.\0\0";
+const char* gtHackInfo = "#RPROTECTED#W\0You cannot warp to this area.\0\0";
 
-char* gtMenuInfo = "Warp to";
+const char* gtMenuInfo = "Warp to";
 
-char* gtNewStr0 = "Warp            \0Cancel          \0Battle Level:   \0Element:        \0Earth           \0Water           \0Fire            \0Wood            \0Thunder         \0Darkness        \0";
+const char* gtNewStr0 = "Warp            \0Cancel          \0Battle Level:   \0Element:        \0Earth           \0Water           \0Fire            \0Wood            \0Thunder         \0Darkness        \0";
 
-char* gtNewStr1[12] = {
+const char* gtNewStr1[12] = {
     "Field Type",
     "Dungeon",
     "Weather",
@@ -394,9 +394,9 @@ char* gtNewStr1[12] = {
     "Part C",
 };
 
-char* gtTownMenuStr = " \x83\xA2 Server\0 \x83\xA6 Server\0 \x83\xA9 Server\0 \x83\xB0 Server\0 \x83\xB6 Server\0";
+const char* gtTownMenuStr = " \x83\xA2 Server\0 \x83\xA6 Server\0 \x83\xA9 Server\0 \x83\xB0 Server\0 \x83\xB6 Server\0";
 
-char* gtTownMenuHelp[5] = {
+const char* gtTownMenuHelp[5] = {
     "Warp to \x83\xA2 Server's root town,\0Aqua Capital Mac Anu.\0\0",
     "Warp to \x83\xA6 Server's root town,\0Highland City Dun Loireag.\0\0",
     "Warp to \x83\xA9 Server's root town,\0Cultural City Carmina Gadelica.\0\0",
@@ -404,45 +404,45 @@ char* gtTownMenuHelp[5] = {
     "Warp to \x83\xB6 Server's root town,\0Relic City Lia Fail.\0\0",
 };
 
-char* serverStr = "\x83\xA2\0\x83\xA6\0\x83\xA9\0\x83\xB0\0\x83\xB6\0";
+const char* serverStr = "\x83\xA2\0\x83\xA6\0\x83\xA9\0\x83\xB0\0\x83\xB6\0";
 
-char* gtHackStr = "Rotate          Add/Subtract    Execute         Cancel          ";
+const char* gtHackStr = "Rotate          Add/Subtract    Execute         Cancel          ";
 
-char* gtTownMenuWarn = "No servers have been registered.\0\0";
+const char* gtTownMenuWarn = "No servers have been registered.\0\0";
 
-char* gtListMenuWarn = "No area codes are registered.\0\0";
+const char* gtListMenuWarn = "No area codes are registered.\0\0";
 
 
-char* deadInfo = "Cannot be used while dead.\0\0";
+const char* deadInfo = "Cannot be used while dead.\0\0";
 
-char* showMapInfo = "Fairies are investigating the map.\0\0";
+const char* showMapInfo = "Fairies are investigating the map.\0\0";
 
-char* statusUpStr = "increased by \0decreased by \0Physical Attack \0Physical Defense \0Physical Accuracy \0Physical Evasion \0Magical Attack \0Magical Defense \0Magical Accuracy \0Magical Evasion \0Earth Element \0Water Element \0Fire Element \0Wood Element \0Thunder Element \0Darkness Element \0HP \0SP \0";
+const char* statusUpStr = "increased by \0decreased by \0Physical Attack \0Physical Defense \0Physical Accuracy \0Physical Evasion \0Magical Attack \0Magical Defense \0Magical Accuracy \0Magical Evasion \0Earth Element \0Water Element \0Fire Element \0Wood Element \0Thunder Element \0Darkness Element \0HP \0SP \0";
 
-char* trapDischargeStr = "Disarmed trap.\0\0";
+const char* trapDischargeStr = "Disarmed trap.\0\0";
 
-char* puccigusoCallWarnStr = "There are no Grunties you can\0call in this server.\0\0";
+const char* puccigusoCallWarnStr = "There are no Grunties you can\0call in this server.\0\0";
 
-char* puccigusoSelectStr = "Please select the Grunty you would\0like to call.\0\0";
+const char* puccigusoSelectStr = "Please select the Grunty you would\0like to call.\0\0";
 
-char* installWarnStr = "#RINSTALLATION ERROR#W\0Character data overwrite is\0forbidden.\0";
+const char* installWarnStr = "#RINSTALLATION ERROR#W\0Character data overwrite is\0forbidden.\0";
 
-char* tpcTalkStr = "I'll trade \0 #Wfor \0\0";
+const char* tpcTalkStr = "I'll trade \0 #Wfor \0\0";
 
-char* helpStr[4] = {
+const char* helpStr[4] = {
     ": Talk",
     ": Attack",
     ": Investigate",
     ": Destroy",
 };
 
-char* cheatHpStr = "01*#4>67%:";
+const char* cheatHpStr = "01*#4>67%:";
 
-char* newMailStr = "You have new mail.";
+const char* newMailStr = "You have new mail.";
 
-char* kyviaStatusStr = "Physical Tol.\0Magic Tol.\0Earth Tol.\0Water Tol.\0Fire Tol.\0Wood Tol.\0Thunder Tol.\0Darkness Tol.\0Supreme Defense\0";
+const char* kyviaStatusStr = "Physical Tol.\0Magic Tol.\0Earth Tol.\0Water Tol.\0Fire Tol.\0Wood Tol.\0Thunder Tol.\0Darkness Tol.\0Supreme Defense\0";
 
-char* raceMenuHelp[8] = {
+const char* raceMenuHelp[8] = {
     "It costs 100GP to participate.\0Proceed?\0\0",
     "I await for your returning\0challenge.\0\0",
     "Unfortunately you do not have\0enough money to participate. I\0await for you to challenge again.\0",
@@ -453,32 +453,32 @@ char* raceMenuHelp[8] = {
     "The current record is\0:\0:\0",
 };
 
-char* dialogContinue = "Continue        Quit            ";
+const char* dialogContinue = "Continue        Quit            ";
 
-char* raceMenuStr[4] = {
+const char* raceMenuStr[4] = {
     "Rankings        1st Place       2nd Place       3rd Place       ",
     ":",
     "Speed           Acceleration    Turning         ",
     "\x81~ \x81\xA2 \x81\x9B %9%A        ",
 };
 
-char* registMenuTag = "Weapons         Armors          Items           Key Items       ";
+const char* registMenuTag = "Weapons         Armors          Items           Key Items       ";
 
-char* registMenuHelp[4] = {
+const char* registMenuHelp[4] = {
     "There are no items you can\0register.\0\0",
     " items were registered to the\0list from your possession.\0\0",
     " items were registered to the\0list from Elf's Haven.\0\0",
     "Number of items registered:\0#Y more items need to be registered\0to complete the list.\0",
 };
 
-char* registMenuSubTag[4] = {
+const char* registMenuSubTag[4] = {
     "Twin Blade      \0Blademaster     \0Heavy Blade     \0Heavy Axeman    \0Long Arm        \0Wavemaster      ",
     "Head            \0Body            \0Hand            \0Leg             \0                \0                ",
     "Items           \0Scrolls         \0Treasure        \0                \0                \0                ",
     "Grunty Food     \0Virus Core      \0                \0                \0                \0                ",
 };
 
-char* gateWordListMsg[133] = {
+const char* gateWordListMsg[133] = {
     "Dummy\0\0\0",
     "Dummy\0\0\0",
     "Dummy\0\0\0",
@@ -614,6 +614,6 @@ char* gateWordListMsg[133] = {
     "Dummy Message\0\0\0",
 };
 
-char* epitaphStr0X[1] = {
+const char* epitaphStr0X[1] = {
     "It is illegible.\0\0\0",
 };

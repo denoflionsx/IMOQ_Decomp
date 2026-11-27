@@ -29,7 +29,7 @@
 
 // Each page holds up to three NUL-separated lines. Outbreak blanks the "p" pages and translates
 // 02-04; some of those pages carry extra empty lines, which retail literal sizes require.
-char* epitaphStr00[2] = {
+const char* epitaphStr00[2] = {
     "#RShunning the field broken by Wave,#W\0"
     "#RThe shadowed girl whispers, #W\0"
     "#R\"Surely, I will return.\"#W\0",
@@ -37,19 +37,19 @@ char* epitaphStr00[2] = {
     "#RAwaiting her at journey's end;#W\0"
     "#REternal mourning for her land.#W\0",
 };
-char* epitaphStr00p[2] = {
+const char* epitaphStr00p[2] = {
     "",
     "",
 };
-char* epitaphStr01[1] = {
+const char* epitaphStr01[1] = {
     "#RWhen the finger points to the\0"
     "#Ryonder moon,\0"
     "#RThe fool will not look at the fingertip.\0",
 };
-char* epitaphStr01p[1] = {
+const char* epitaphStr01p[1] = {
     "",
 };
-char* epitaphStr02[3] = {
+const char* epitaphStr02[3] = {
     "#RThe whole cannot be changed.\0"
     "#RWe have already lost that chance.\0"
     "\0"
@@ -64,12 +64,12 @@ char* epitaphStr02[3] = {
     "#RWe should change not the whole,\0"
     "#RBut the parts.\0",
 };
-char* epitaphStr02p[3] = {
+const char* epitaphStr02p[3] = {
     "",
     "",
     "",
 };
-char* epitaphStr03[2] = {
+const char* epitaphStr03[2] = {
     "#RWave soars and shrouds the eyes.\0"
     "#RNo means to fight an omnipresent force,\0"
     "#RThe shadowless ones just grieve.\0"
@@ -92,11 +92,11 @@ char* epitaphStr03[2] = {
     "\0"
     "\0",
 };
-char* epitaphStr03p[2] = {
+const char* epitaphStr03p[2] = {
     "",
     "",
 };
-char* epitaphStr04[3] = {
+const char* epitaphStr04[3] = {
     "#ROver the Keel Mountains,\0"
     "#RMeets an ape with human speech.\0"
     "#RThe ape asks,\0",
@@ -111,12 +111,12 @@ char* epitaphStr04[3] = {
     "\0"
     "\0",
 };
-char* epitaphStr04p[3] = {
+const char* epitaphStr04p[3] = {
     "",
     "",
     "",
 };
-char* epitaphStr10[3] = {
+const char* epitaphStr10[3] = {
     "#RAnd so, I shall name her Aura.#W\0"
     "#RWithout you, she would not exist.#W\0"
     "#RThe shining girl, Aura.#W\0",
@@ -127,12 +127,12 @@ char* epitaphStr10[3] = {
     "#RShe is our...#W\0"
     "\0",
 };
-char* epitaphStr10p[3] = {
+const char* epitaphStr10p[3] = {
     "",
     "",
     "",
 };
-char* epitaphStr11[4] = {
+const char* epitaphStr11[4] = {
     "#RI must...\0"
     "#Rspeak with Morganna.\0"
     "\0",
@@ -146,13 +146,13 @@ char* epitaphStr11[4] = {
     "#Rcourage.\0"
     "\0",
 };
-char* epitaphStr11p[4] = {
+const char* epitaphStr11p[4] = {
     "",
     "",
     "",
     "",
 };
-char* epitaphStrM0[3] = {
+const char* epitaphStrM0[3] = {
     "#RInstead of dwelling on the fact that\0"
     "#RI can't log out, just think that I\0"
     "#Rdon't have to.\0",
@@ -163,7 +163,7 @@ char* epitaphStrM0[3] = {
     "\0"
     "\0",
 };
-char* epitaphStrM1[3] = {
+const char* epitaphStrM1[3] = {
     "#RThe Key of the Twilight...\0"
     "#RYou want that, am I correct?\0"
     "\0",
@@ -174,7 +174,7 @@ char* epitaphStrM1[3] = {
     "#RBut...\0"
     "\0",
 };
-char* epitaphStrM2[3] = {
+const char* epitaphStrM2[3] = {
     "#R...We don't even have an idea of where\0"
     "#Rthis large flow is coming from or why.\0"
     "\0",
@@ -185,7 +185,7 @@ char* epitaphStrM2[3] = {
     "#RBalmung of the Azure Sky and\0"
     "#ROrca of the Azure Sea have...\0",
 };
-char* epitaphStrM3[2] = {
+const char* epitaphStrM3[2] = {
     "#RThe key to overturning everything,\0"
     "#Ra god that tries to reset this world...\0"
     "\0",
@@ -195,7 +195,7 @@ char* epitaphStrM3[2] = {
 };
 
 void ccPuccigusoStart(int num);
-static void ccEpitaphMsg(char** estr0, int mn);
+static void ccEpitaphMsg(const char** estr0, int mn);
 
 int ccCheckItemUseful(int ca, int id)
 {
@@ -1120,7 +1120,7 @@ inline void ccMessage::ChangeEpitaph(const char* m0, const char* m1, const char*
     windowAlpha = 0;
 }
 
-inline void ccEpitaphPage(char** str)
+inline void ccEpitaphPage(const char** str)
 {
     const char* m0;
     const char* m1;
@@ -1132,7 +1132,7 @@ inline void ccEpitaphPage(char** str)
     ccMsg->ChangeEpitaph(m0, m1, m2);
 }
 
-static void ccEpitaphMsg(char** estr0, int mn)
+static void ccEpitaphMsg(const char** estr0, int mn)
 {
     int i;
 

@@ -27,7 +27,7 @@
 #include "imoq/text.h"
 
 
-inline void Chat(char* m, ccChar* c)
+inline void Chat(const char* m, ccChar* c)
 {
     ccChat->OpenChat(c, m);
 }
@@ -37,14 +37,14 @@ inline float VecLength(float* v)
     return sqrtf(sceVu0InnerProduct(v, v));
 }
 
-static char* rtpcCcsName[50] = {
+static const char* rtpcCcsName[50] = {
     "ctwit",    "ctval",    "cth_k",    "ctbu2",    "ctbu4",    "ctbu5",    "cthb2",    "ctla1",    "ctla2",    "cttu2",    "cttu3",    "ctwm1",    "ctwm3",
     "ctwm4",    "ctw1",     "ctw2",     "ctw3",     "cts1",     "cts2",     "cts3",     "cts4",     "cts5",     "cbu2body", "chb2body", "cla1body", "cbu1body",
     "ctu3body", "cwm3body", "cwm1body", "cwm4body", "aur1body", "aur2body", "csig_wm1", "csig_hb1", "csig_bu4", "csig_ha2", "csig_la1", "csig_bu2", "csig_wm3",
     "csig_tu3", "csig_tu2", "cha1body", "ctu2body", "cbu5body", "cla2body", "cha2body", "chb1body", "cwm2body", "ctbuz",    "ctwmk",
 };
 
-static char* rtpcWeaponName[] = {
+static const char* rtpcWeaponName[] = {
     "cw1hsw04",   "cw1hst01_1", "cw2hsw00_5", "cw1hst02",   "cwdhkn00_6", "cw1hst04",   "cw2hax00_4", "cwdhsw02_4", "cw2hpw01",   "cw1hsw01",   "cw1hst00",
     "cw2hpw02_1", "cw2hpw03",   "cw1hst02",   "cw2hax01_2", "cw1hst00",   "cw1hsw04",   "cw2hpw00_5", "cw1hsw04",   "cw1hsw00_1", "cw1hst02",   "cw2hkt03",
     "cw1hsw03_3", "cw1hst00",   "cw1hsw01_3", "cw1hsw02",   "cw2hpw02",   "cw1hst04",   "cw2hax04_1", "cw2hkt03_3", "cw1hsw04",   "cwdhkn02_1", "cwdhsw01_2",
@@ -56,317 +56,317 @@ static char* rtpcWeaponName[] = {
     "cwdhsw03_5", "cw2hpw03",   "cw1hsw00",   "cw1hst04",   "cw1hsw01",   "cw2hax00_2", "cwdhkn00",   "cw1hst00_6", "cw2hkt03_3", "cw2hpw04_1",
 };
 
-static char* tvpcWeaponName[] = {
+static const char* tvpcWeaponName[] = {
     "cw1hst10", "cw2hsw07", "cw1hsw09", "cw2hax0z", "cw2hpw09", "cw1hsw10", "cw1hst11", "cwdhkn0z", "cwdhsw00",
 };
 
 // Weapons drawn from by NPCs added in Mutation
-static char* rtpcWeaponNameEx[] = {
+static const char* rtpcWeaponNameEx[] = {
     "cw2hsw07",
     "cw1hsw09",
     "cw2hpw09",
     "cwdhsw00",
 };
 
-static char* ctwitAnmTbl[3] = {
+static const char* ctwitAnmTbl[3] = {
     "ANM_cwitnut4",
     "ANM_cwitwal0",
     "ANM_cwitrun0",
 };
 
-static char* ctvalAnmTbl[3] = {
+static const char* ctvalAnmTbl[3] = {
     "ANM_cvalnut4",
     "ANM_cvalwal0",
     "ANM_cvalrun0",
 };
 
-static char* cth_kAnmTbl[3] = {
+static const char* cth_kAnmTbl[3] = {
     "ANM_ch_knut4",
     "ANM_ch_kwal0",
     "ANM_ch_krun0",
 };
 
-static char* ctbu2AnmTbl[3] = {
+static const char* ctbu2AnmTbl[3] = {
     "ANM_cbu2nut4",
     "ANM_cbu2wal0",
     "ANM_cbu2run0",
 };
 
-static char* ctbu4AnmTbl[3] = {
+static const char* ctbu4AnmTbl[3] = {
     "ANM_cbu4nut4",
     "ANM_cbu4wal0",
     "ANM_cbu4run0",
 };
 
-static char* ctbu5AnmTbl[3] = {
+static const char* ctbu5AnmTbl[3] = {
     "ANM_cbu5nut4",
     "ANM_cbu5wal0",
     "ANM_cbu5run0",
 };
 
-static char* cthb2AnmTbl[3] = {
+static const char* cthb2AnmTbl[3] = {
     "ANM_chb2nut4",
     "ANM_chb2wal0",
     "ANM_chb2run0",
 };
 
-static char* ctla1AnmTbl[3] = {
+static const char* ctla1AnmTbl[3] = {
     "ANM_cla1nut4",
     "ANM_cla1wal0",
     "ANM_cla1run0",
 };
 
-static char* ctla2AnmTbl[3] = {
+static const char* ctla2AnmTbl[3] = {
     "ANM_cla2nut4",
     "ANM_cla2wal0",
     "ANM_cla2run0",
 };
 
-static char* cttu2AnmTbl[3] = {
+static const char* cttu2AnmTbl[3] = {
     "ANM_ctu2nut4",
     "ANM_ctu2wal0",
     "ANM_ctu2run0",
 };
 
-static char* cttu3AnmTbl[3] = {
+static const char* cttu3AnmTbl[3] = {
     "ANM_ctu3nut4",
     "ANM_ctu3wal0",
     "ANM_ctu3run0",
 };
 
-static char* ctwm1AnmTbl[3] = {
+static const char* ctwm1AnmTbl[3] = {
     "ANM_cwm1nut4",
     "ANM_cwm1wal0",
     "ANM_cwm1run0",
 };
 
-static char* ctwm3AnmTbl[3] = {
+static const char* ctwm3AnmTbl[3] = {
     "ANM_cwm3nut4",
     "ANM_cwm3wal0",
     "ANM_cwm3run0",
 };
 
-static char* ctwm4AnmTbl[3] = {
+static const char* ctwm4AnmTbl[3] = {
     "ANM_cwm4nut4",
     "ANM_cwm4wal0",
     "ANM_cwm4run0",
 };
 
-static char* ctw1AnmTbl[3] = {
+static const char* ctw1AnmTbl[3] = {
     "ANM_chb2nut4",
     "ANM_chb2wal0",
     "ANM_chb2run0",
 };
 
-static char* ctw2AnmTbl[7] = {
+static const char* ctw2AnmTbl[7] = {
     "ANM_cwm3nut4", "ANM_cwm3wal0", "ANM_cwm3run0", "ANM_cwm3nut0", "ANM_cwm3nut1", "ANM_cwm3nut2", "ANM_cwm3nut3",
 };
 
-static char* ctw3AnmTbl[3] = {
+static const char* ctw3AnmTbl[3] = {
     "ANM_cwm1nut4",
     "ANM_cwm1wal0",
     "ANM_cwm1run0",
 };
 
-static char* cts1AnmTbl[3] = {
+static const char* cts1AnmTbl[3] = {
     "ANM_cts1nut0",
     "ANM_cts1nut0",
     "ANM_cts1nut0",
 };
 
-static char* cts2AnmTbl[3] = {
+static const char* cts2AnmTbl[3] = {
     "ANM_cts2nut0",
     "ANM_cts2nut0",
     "ANM_cts2nut0",
 };
 
-static char* cts3AnmTbl[3] = {
+static const char* cts3AnmTbl[3] = {
     "ANM_cts3nut0",
     "ANM_cts3nut0",
     "ANM_cts3nut0",
 };
 
-static char* cts4AnmTbl[3] = {
+static const char* cts4AnmTbl[3] = {
     "ANM_cts4nut0",
     "ANM_cts4nut0",
     "ANM_cts4nut0",
 };
 
-static char* cts5AnmTbl[3] = {
+static const char* cts5AnmTbl[3] = {
     "ANM_cts5nut0",
     "ANM_cts5nut0",
     "ANM_cts5nut0",
 };
 
-static char* cbu2AnmTbl[3] = {
+static const char* cbu2AnmTbl[3] = {
     "ANM_cbu2nut2",
     "ANM_cbu2nut2",
     "ANM_cbu2nut2",
 };
 
-static char* chb2AnmTbl[3] = {
+static const char* chb2AnmTbl[3] = {
     "ANM_chb2nut4",
     "ANM_chb2nut4",
     "ANM_chb2nut4",
 };
 
-static char* cla1AnmTbl[3] = {
+static const char* cla1AnmTbl[3] = {
     "ANM_cla1nut4",
     "ANM_cla1nut4",
     "ANM_cla1nut4",
 };
 
-static char* cbu1AnmTbl[3] = {
+static const char* cbu1AnmTbl[3] = {
     "ANM_cbu1nut2",
     "ANM_cbu1nut2",
     "ANM_cbu1nut2",
 };
 
-static char* ctu3AnmTbl[3] = {
+static const char* ctu3AnmTbl[3] = {
     "ANM_ctu3nut2",
     "ANM_ctu3nut2",
     "ANM_ctu3nut2",
 };
 
-static char* cwm3AnmTbl[3] = {
+static const char* cwm3AnmTbl[3] = {
     "ANM_cwm3nut2",
     "ANM_cwm3nut2",
     "ANM_cwm3nut2",
 };
 
-static char* cwm1AnmTbl[3] = {
+static const char* cwm1AnmTbl[3] = {
     "ANM_cwm1nut2",
     "ANM_cwm1nut2",
     "ANM_cwm1nut2",
 };
 
-static char* cwm4AnmTbl[3] = {
+static const char* cwm4AnmTbl[3] = {
     "ANM_cwm4nut2",
     "ANM_cwm4nut2",
     "ANM_cwm4nut2",
 };
 
-static char* aur1AnmTbl[3] = {
+static const char* aur1AnmTbl[3] = {
     "ANM_caurnut1",
     "ANM_caurnut1",
     "ANM_caurnut1",
 };
 
-static char* aur2AnmTbl[3] = {
+static const char* aur2AnmTbl[3] = {
     "ANM_caurnut2",
     "ANM_caurnut2",
     "ANM_caurnut2",
 };
 
-static char* sign0AnmTbl[3] = {
+static const char* sign0AnmTbl[3] = {
     "ANM_cwm1nut4",
     "ANM_cwm1wal0",
     "ANM_cwm1run0",
 };
 
-static char* sign1AnmTbl[3] = {
+static const char* sign1AnmTbl[3] = {
     "ANM_chb1nut4",
     "ANM_chb1wal0",
     "ANM_chb1run0",
 };
 
-static char* sign2AnmTbl[3] = {
+static const char* sign2AnmTbl[3] = {
     "ANM_cbu4nut4",
     "ANM_cbu4wal0",
     "ANM_cbu4run0",
 };
 
-static char* sign3AnmTbl[3] = {
+static const char* sign3AnmTbl[3] = {
     "ANM_cha2nut4",
     "ANM_cha2wal0",
     "ANM_cha2run0",
 };
 
-static char* sign4AnmTbl[3] = {
+static const char* sign4AnmTbl[3] = {
     "ANM_cla1nut4",
     "ANM_cla1wal0",
     "ANM_cla1run0",
 };
 
-static char* sign5AnmTbl[3] = {
+static const char* sign5AnmTbl[3] = {
     "ANM_cbu2nut4",
     "ANM_cbu2wal0",
     "ANM_cbu2run0",
 };
 
-static char* sign6AnmTbl[3] = {
+static const char* sign6AnmTbl[3] = {
     "ANM_cwm3nut4",
     "ANM_cwm3wal0",
     "ANM_cwm3run0",
 };
 
-static char* sign7AnmTbl[3] = {
+static const char* sign7AnmTbl[3] = {
     "ANM_ctu3nut4",
     "ANM_ctu3wal0",
     "ANM_ctu3run0",
 };
 
-static char* sign8AnmTbl[3] = {
+static const char* sign8AnmTbl[3] = {
     "ANM_ctu2nut4",
     "ANM_ctu2wal0",
     "ANM_ctu2run0",
 };
 
-static char* cha1AnmTbl[3] = {
+static const char* cha1AnmTbl[3] = {
     "ANM_cha1nut2",
     "ANM_cha1nut2",
     "ANM_cha1nut2",
 };
 
-static char* ctu2AnmTbl[3] = {
+static const char* ctu2AnmTbl[3] = {
     "ANM_ctu2nut2",
     "ANM_ctu2nut2",
     "ANM_ctu2nut2",
 };
 
-static char* cbu5AnmTbl[3] = {
+static const char* cbu5AnmTbl[3] = {
     "ANM_cbu5nut2",
     "ANM_cbu5nut2",
     "ANM_cbu5nut2",
 };
 
-static char* cla2AnmTbl[3] = {
+static const char* cla2AnmTbl[3] = {
     "ANM_cla2nut4",
     "ANM_cla2nut4",
     "ANM_cla2nut4",
 };
 
-static char* cha2AnmTbl[3] = {
+static const char* cha2AnmTbl[3] = {
     "ANM_cha2nut4",
     "ANM_cha2nut4",
     "ANM_cha2nut4",
 };
 
-static char* chb1AnmTbl[3] = {
+static const char* chb1AnmTbl[3] = {
     "ANM_chb1nut2",
     "ANM_chb1nut2",
     "ANM_chb1nut2",
 };
 
-static char* cwm2AnmTbl[3] = {
+static const char* cwm2AnmTbl[3] = {
     "ANM_cwm2nut2",
     "ANM_cwm2nut2",
     "ANM_cwm2nut2",
 };
 
-static char* cbuzAnmTbl[3] = {
+static const char* cbuzAnmTbl[3] = {
     "ANM_ctbznut4",
     "ANM_ctbzwal0",
     "ANM_ctbzrun0",
 };
 
-static char* ctwmkAnmTbl[3] = {
+static const char* ctwmkAnmTbl[3] = {
     "ANM_ctwmknut4",
     "ANM_ctwmkwal0",
     "ANM_ctwmkrun0",
 };
 
-static char** rtpcAnmTbl[50] = {
+static const char** rtpcAnmTbl[50] = {
     ctwitAnmTbl, ctvalAnmTbl, cth_kAnmTbl, ctbu2AnmTbl, ctbu4AnmTbl, ctbu5AnmTbl, cthb2AnmTbl, ctla1AnmTbl, ctla2AnmTbl, cttu2AnmTbl,
     cttu3AnmTbl, ctwm1AnmTbl, ctwm3AnmTbl, ctwm4AnmTbl, ctw1AnmTbl,  ctw2AnmTbl,  ctw3AnmTbl,  cts1AnmTbl,  cts2AnmTbl,  cts3AnmTbl,
     cts4AnmTbl,  cts5AnmTbl,  cbu2AnmTbl,  chb2AnmTbl,  cla1AnmTbl,  cbu1AnmTbl,  ctu3AnmTbl,  cwm3AnmTbl,  cwm1AnmTbl,  cwm4AnmTbl,
@@ -376,16 +376,16 @@ static char** rtpcAnmTbl[50] = {
 
 #include "source/rtownnpc_text.inc"
 
-static char** rtpcChatMesShop[6] = {
+static const char** rtpcChatMesShop[6] = {
     rtpcChatTblWeapon, rtpcChatTblMagic, rtpcChatTblItem, rtpcChatTblElf, rtpcChatTblRecord, rtpcChatTblGate,
 };
 
 static int rtpcChatNum;
 static int rtpcChatCnt[3];
-static char** chatMesRandTbl;
+static const char** chatMesRandTbl;
 static unsigned char talkFlagChatPC;
 
-static char** rtpcChatMes[4] = {
+static const char** rtpcChatMes[4] = {
     rtpc1ChatTbl,
     rtpc2ChatTbl,
     rtpc3ChatTbl,
@@ -409,7 +409,7 @@ static const char markerTbl14[5][4] = { { 27, 46, 48, 49 }, { 53, 71, 72, 69 }, 
 static const char markerTbl15[5][4] = { { 29, 45, 36, 50 }, { 42, 72, 71, 70 }, { 4, 16, 11, 6 }, { 8, 3, 8, 3 }, { 36, 27, 39, 17 } };
 static const char markerTbl16[5][4] = { { 45, 38, 46, 49 }, { 16, 69, 72, 71 }, { 21, 1, 51, 16 }, { 55, 73, 97, 110 }, { 32, 14, 12, 21 } };
 
-static char* markPosTbl[16] = {
+static const char* markPosTbl[16] = {
     (char*)markerTbl1, (char*)markerTbl2,  (char*)markerTbl3,  (char*)markerTbl4,  (char*)markerTbl5,  (char*)markerTbl6,  (char*)markerTbl7,  (char*)markerTbl8,
     (char*)markerTbl9, (char*)markerTbl10, (char*)markerTbl11, (char*)markerTbl12, (char*)markerTbl13, (char*)markerTbl14, (char*)markerTbl15, (char*)markerTbl16,
 };
@@ -430,12 +430,12 @@ static const char tvpcMarkerTbl7[6][4] = { { 9, 8, 9, 8 }, { 30, 34, 30, 34 }, {
 static const char tvpcMarkerTbl8[6][4] = { { 85, 87, 85, 87 }, { 60, 3, 60, 3 }, { 36, 38, 36, 38 }, { 82, 84, 82, 84 }, { 57, 60, 57, 60 }, { 0, 0, 0, 0 } };
 static const char tvpcMarkerTbl9[6][4] = { { 25, 26, 25, 26 }, { 35, 28, 35, 28 }, { 104, 107, 104, 107 }, { 39, 26, 39, 26 }, { 2, 9, 2, 9 }, { 2, 2, 2, 2 } };
 
-static char* tvpcMarkPosTbl[9] = {
+static const char* tvpcMarkPosTbl[9] = {
     (char*)tvpcMarkerTbl1, (char*)tvpcMarkerTbl2, (char*)tvpcMarkerTbl3, (char*)tvpcMarkerTbl4, (char*)tvpcMarkerTbl5,
     (char*)tvpcMarkerTbl6, (char*)tvpcMarkerTbl7, (char*)tvpcMarkerTbl8, (char*)tvpcMarkerTbl9,
 };
 
-static char* tvpcDummyName[5] = {
+static const char* tvpcDummyName[5] = {
     "DMY_marker_ev20", "DMY_marker_ev21", "DMY_marker_ev22", "DMY_marker23", "DMY_marker29",
 };
 
@@ -445,7 +445,7 @@ ccChar* ccSetRtownPC(int npcId, int marker)
 {
     ccEntryParam ep;
     char markPos2[4];
-    char* posptr;
+    const char* posptr;
     int i;
     char markNum;
     ccChar* ret;
@@ -504,11 +504,11 @@ ccChar* ccSetEventRtownPC(int npcId)
 {
     ccEntryParam ep;
     char markPos2[4];
-    char* posptr;
+    const char* posptr;
     int status;
     int i;
     ccChar* ret;
-    char* name;
+    const char* name;
     ccDummyPosRotChunk* dmy;
     ccEntryParamClear(&ep);
 
@@ -561,7 +561,7 @@ ccChar* ccEntryRtownPC(ccEntry* ent)
 // Weapon CCS names by item ID; IDs outside these ranges have no town NPC weapon.
 struct WeaponRange {
     int first;
-    std::span<char*> names;
+    std::span<const char*> names;
 };
 
 static const WeaponRange weaponRanges[] = {
@@ -570,14 +570,14 @@ static const WeaponRange weaponRanges[] = {
     { 180, rtpcWeaponNameEx },
 };
 
-static char* WeaponFile(int id)
+static const char* WeaponFile(int id)
 {
     for (const WeaponRange& range : weaponRanges) {
         if (id >= range.first && id - range.first < std::ssize(range.names)) {
             return range.names[id - range.first];
         }
     }
-    return const_cast<char*>("");
+    return "";
 }
 
 inline void SetNoteFunc(ccAnm* a, void (*f)(ccAnmNote*))
@@ -596,7 +596,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     char weaponName[64];
     char weaponFile[64];
     ccEntryParam* lep;
-    char* posptr;
+    const char* posptr;
     unsigned short deg;
     int j;
     lep = ent->ep;
@@ -780,7 +780,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     evActProcess = 0;
 
     if (npcNum >= 0) {
-        char* ptr;
+        const char* ptr;
 
         ptr = markPosTbl[npcNum];
         ptr += game->town * 4;
@@ -907,7 +907,7 @@ void ccRtownPC::move()
     float pcdist;
     unsigned short deg0;
     unsigned short deg1;
-    char* words;
+    const char* words;
     sceVu0FVECTOR tp;
     ds = ccGetDist3D(pos, nextPos);
     deg = ccGetDirc(pos, nextPos);
@@ -1067,7 +1067,7 @@ int ccRtownPC::normalMode()
     float farDist = 4400.0f;
     float ds;
     sceVu0FVECTOR pos2;
-    char** chatTbl;
+    const char** chatTbl;
     switch (actNum) {
     case 0:
         if (eventMng->entryNpcNum < 10) {
@@ -1332,7 +1332,7 @@ int ccRtownPC::storyMode()
     float farDist = 4400.0f;
     float ds;
     sceVu0FVECTOR pos2;
-    char** chatTbl;
+    const char** chatTbl;
 
     if (evActNum != 5 && actNum != 2) {
         transrate = 0.3f * sinf(DEG2RAD(storyFadePhase));
@@ -1883,7 +1883,7 @@ static void rTownNPCInfluence(ccChar* p)
 
 void ccAddRtpcWeapon(int id)
 {
-    char* ccs = WeaponFile(id);
+    const char* ccs = WeaponFile(id);
     if (*ccs) {
         ccAddFileListName(7, ccs);
     }

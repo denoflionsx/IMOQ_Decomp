@@ -666,7 +666,7 @@ static inline ccSpcChar* RegistryCharOf(ccSPC* manager, int listNum)
     return manager->registry[listNum].charPtr;
 }
 
-static inline ccDummyPosRotChunk* EventMarker(char* name)
+static inline ccDummyPosRotChunk* EventMarker(const char* name)
 {
     return (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
 }
@@ -886,7 +886,7 @@ static inline void SetBbsFlag(int th, int msg, int value)
 
 #include "source/namemsg.h"
 
-static char* markerEvTbl[33] = {
+static const char* markerEvTbl[33] = {
     "DMY_gate",        "DMY_marker_ev01", "DMY_marker_ev02", "DMY_marker_ev03", "DMY_marker_ev04", "DMY_marker_ev05", "DMY_marker_ev06",
     "DMY_marker_ev07", "DMY_marker_ev08", "DMY_marker_ev09", "DMY_marker_ev10", "DMY_marker_ev11", "DMY_marker_ev12", "DMY_marker_ev13",
     "DMY_marker_ev14", "DMY_marker_ev15", "DMY_marker_ev16", "DMY_marker_ev17", "DMY_marker_ev18", "DMY_marker_ev19", "DMY_marker_ev20",

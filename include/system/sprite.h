@@ -51,9 +51,9 @@ public:
     void CopyTex(ccSprite* m);
     void Trans();
     void SetPrim(int m, int t);
-    void SetTex(char* ccs, char* chunk, int tr);
+    void SetTex(const char* ccs, const char* chunk, int tr);
     void MakePacket(int code, int t);
-    void MakePacketStr(char* str, int t);
+    void MakePacketStr(const char* str, int t);
     void SendPacket();
 
     void SetColor(ulong col)

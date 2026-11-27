@@ -25,7 +25,7 @@ public:
 // A default ranking line of a race course.
 class ccGusoRaceRecord {
 public:
-    /* 0x0 */ char* name;
+    /* 0x0 */ const char* name;
     /* 0x4 */ short time;
     /* 0x6 */ short npcNum;
 }; /* size 0x8 */

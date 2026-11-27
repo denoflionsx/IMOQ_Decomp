@@ -31,7 +31,7 @@
 
 ccBoss02* ccBoss02::THIS;
 
-static char* boss02AnmTbl[15] = { "ANM_ex21nut0", "ANM_ex21dmg0", "ANM_ex21dmg0", "ANM_ex21nut0", "ANM_ex21nut0", 0, 0, "ANM_ex21dmg0", 0, 0, 0, 0, "ANM_ex2xnut0", 0,
+static const char* boss02AnmTbl[15] = { "ANM_ex21nut0", "ANM_ex21dmg0", "ANM_ex21dmg0", "ANM_ex21nut0", "ANM_ex21nut0", 0, 0, "ANM_ex21dmg0", 0, 0, 0, 0, "ANM_ex2xnut0", 0,
                                   "ANM_ex2xdea0" };
 
 int Pattern[150] = { 6,   3,  25, 2,  11, 200, 7,  16,  26, 5,  1,  16, 3,  25, 27, 20, 0,  26, 13,  25, 27, 20, 0,  26, 1,  16, 8,  5,  25, 27,
@@ -2739,9 +2739,9 @@ int ccBoss02::EntrySlave(int sn, int on)
     return ret;
 }
 
-static char* Mon1[15] = { "ANM_ex21mon1" };
-static char* Mon2[15] = { "ANM_ex21mon2" };
-static char* Mon3[15] = { "ANM_ex21mon3" };
+static const char* Mon1[15] = { "ANM_ex21mon1" };
+static const char* Mon2[15] = { "ANM_ex21mon2" };
+static const char* Mon3[15] = { "ANM_ex21mon3" };
 
 ccBoss02Slave::ccBoss02Slave()
 {

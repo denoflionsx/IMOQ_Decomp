@@ -237,7 +237,7 @@ void ccLoadDisp::fieldSetup()
     WORDPARAM* paramB;
     char* strB;
     WORDPARAM* paramC;
-    char* strC;
+    const char* strC;
     for (i = 0; i < 3; i++) {
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);

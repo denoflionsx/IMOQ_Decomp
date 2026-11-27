@@ -89,7 +89,7 @@ public:
     void ApplyClump(ccClump* clump, ccStream* ccsc);
     void SetBlendType(unsigned char type);
     void SetAnm(ccAnmChunk* chunk, unsigned int f);
-    void SetAnm(ccStream* ccs, char* name, unsigned int f);
+    void SetAnm(ccStream* ccs, const char* name, unsigned int f);
     void SetHitMatrix();
     void HitEnable();
     void SetFogSw(int sw);
@@ -339,7 +339,7 @@ public:
 
 extern ccStream* pcmTransStream;
 
-inline void* GetSubst(ccAnm* anm, char* name)
+inline void* GetSubst(ccAnm* anm, const char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
 }

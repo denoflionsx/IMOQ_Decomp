@@ -15,7 +15,7 @@ class ccStream;
 
 class ccCharBaseParam {
 public:
-    /* 0x00 */ char* name;
+    /* 0x00 */ const char* name;
     /* 0x04 */ char* ccsname;
     /* 0x08 */ int type;
     /* 0x0C */ signed short id;
@@ -79,18 +79,18 @@ static_assert(sizeof(ccBattleEffect) == 0xa);
 
 class ccItemParam {
 public:
-    /* 0x00 */ char* name;
+    /* 0x00 */ const char* name;
     /* 0x04 */ signed int code;
     /* 0x08 */ signed int skillID;
     /* 0x0C */ signed int price;
-    /* 0x10 */ char* str;
+    /* 0x10 */ const char* str;
 }; /* size 0x14 */
 static_assert(sizeof(ccItemParam) == 0x14);
 
 // ccsname: its own model file, if any
 class ccEquipmentParam {
 public:
-    /* 0x00 */ char* name;
+    /* 0x00 */ const char* name;
     /* 0x04 */ char* ccsname;
     /* 0x08 */ signed short auraSW;
     /* 0x0A */ ccCharParamElement elm;
@@ -99,7 +99,7 @@ public:
     /* 0x38 */ signed short level;
     /* 0x3A */ signed short skillID[3];
     /* 0x40 */ signed int price;
-    /* 0x44 */ char* str;
+    /* 0x44 */ const char* str;
 }; /* size 0x48 */
 static_assert(sizeof(ccEquipmentParam) == 0x48);
 
