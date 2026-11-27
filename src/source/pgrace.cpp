@@ -75,9 +75,9 @@ ccChar* ccEntryPgFlag(ccEntry* ent)
 // Flags 1 and 2 recolor the flag model.
 static void SetFlagClut(ccEntry* ent, ccClump* clump, int no)
 {
-    char* clutName[3] = { 0, "CLT_xpflag01c1", "CLT_xpflag01c2" };
+    const char* clutName[3] = { 0, "CLT_xpflag01c1", "CLT_xpflag01c2" };
     ccStream* ccsc;
-    char* cp;
+    const char* cp;
     ccMaterialChunk* mater;
     ccClutChunk* clut;
 

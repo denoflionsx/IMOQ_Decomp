@@ -868,7 +868,7 @@ static void changeTEX(ccEntry* ent, ccClump* clump)
     ccStream* ccsc;
     ccMaterialChunk* mater;
     ccTexChunk* clut;
-    char* cp;
+    const char* cp;
 
     ccsc = ent->ccsc;
     cp = ent->clut;

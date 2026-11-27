@@ -1,3 +1,4 @@
+#include "imoq/text.h"
 #include "source/world_man.h"
 #include "system/fade.h"
 
@@ -61,11 +62,11 @@ constexpr EventAreaFactory kEventAreaFactories[] = {
 
 struct EVENTAREACCS {
     int code;
-    char* ccsname;
+    const char* ccsname;
 };
 struct FIELD_INFO {
-    char* ccsname;
-    char* backname;
+    const char* ccsname;
+    const char* backname;
     char bgmax;
 };
 extern EVENTAREACCS eventAreaCCS[21];
@@ -540,7 +541,7 @@ void MoveTexture(MOVETEX* tex, ccStream* ccs)
         tex->v = 0.0f;
     }
 
-    char* name = tex->matname;
+    const char* name = tex->matname;
     mat = (ccMaterial*)ccs->GetSubstAdrsF(name, 0);
 
     mat->u = Ftoi12(tex->u) - mat->chunk->cropU;
@@ -940,6 +941,16 @@ EVENTAREA_INFO* WORLD_MAN::GetEventAreaInfo(int n)
     return FindEventAreaInfo(n);
 }
 
+// Field background archive names carry the background number at `digit` in place of '?'.
+// The file list copies the name, so one buffer is enough.
+static const char* FieldBackName(const FIELD_INFO& info, int digit, int bgnum)
+{
+    static char name[32];
+    imoq::CopyText(name, info.backname);
+    name[digit] = bgnum + '1';
+    return name;
+}
+
 static inline EVENTAREACCS* FindEventAreaCCS(int code)
 {
     for (unsigned int i = 0; i < sizeof(eventAreaCCS) / sizeof(EVENTAREACCS); i++) {
@@ -989,22 +1000,18 @@ void WORLD_MAN::RequestCCS(int f)
         if (game->GetField()) {
             if (info->model == 0) {
                 if (info->flag == 3 && !(saveData->eventFlag[314] & 0x4000000000000000L)) {
-                    FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
-
                     ccAddFileListName(16, FIELDINFO2[fieldtype].ccsname);
-                    ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
+                    ccAddFileListName(16, FieldBackName(FIELDINFO2[fieldtype], 6, bgnum));
                 }
                 else {
                     ccAddFileListName(16, FIELDINFO[fieldtype].ccsname);
 
                     // The crisis keeps the normal field under the hacked sky
                     if (saveData->crisis) {
-                        FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
-                        ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
+                        ccAddFileListName(16, FieldBackName(FIELDINFO2[fieldtype], 6, bgnum));
                     }
                     else {
-                        FIELDINFO[fieldtype].backname[4] = bgnum + '1';
-                        ccAddFileListName(16, FIELDINFO[fieldtype].backname);
+                        ccAddFileListName(16, FieldBackName(FIELDINFO[fieldtype], 4, bgnum));
                     }
                 }
 
@@ -1033,19 +1040,16 @@ void WORLD_MAN::RequestCCS(int f)
         else {
             if (worldman->hackFlag != 3) {
                 ccAddFileListName(16, FIELDINFO[fieldtype].ccsname);
-                FIELDINFO[fieldtype].backname[4] = bgnum + '1';
-                FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
                 if (saveData->crisis) {
-                    ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
+                    ccAddFileListName(16, FieldBackName(FIELDINFO2[fieldtype], 6, bgnum));
                 }
                 else {
-                    ccAddFileListName(16, FIELDINFO[fieldtype].backname);
+                    ccAddFileListName(16, FieldBackName(FIELDINFO[fieldtype], 4, bgnum));
                 }
             }
             else {
-                FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
                 ccAddFileListName(16, FIELDINFO2[fieldtype].ccsname);
-                ccAddFileListName(16, FIELDINFO2[fieldtype].backname);
+                ccAddFileListName(16, FieldBackName(FIELDINFO2[fieldtype], 6, bgnum));
             }
             if (game->GetServer() == 0 || game->GetServer() == 1 || game->GetServer() == 2 || game->GetServer() == 3 || game->GetServer() == 4) {
                 ccAddFileListName(16, tobjName[game->GetServer()]);
@@ -3151,7 +3155,7 @@ int WORLD_MAN::GetWordParamPart(int id)
     return -1;
 }
 
-int WORLD_MAN::GetWordParamID(char* str)
+int WORLD_MAN::GetWordParamID(const char* str)
 {
     WORDPARAM* res;
     WORDPARAM* top;

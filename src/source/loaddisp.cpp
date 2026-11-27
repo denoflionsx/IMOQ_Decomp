@@ -233,9 +233,9 @@ void ccLoadDisp::fieldSetup()
 {
     int i;
     WORDPARAM* paramA;
-    char* strA;
+    const char* strA;
     WORDPARAM* paramB;
-    char* strB;
+    const char* strB;
     WORDPARAM* paramC;
     const char* strC;
     for (i = 0; i < 3; i++) {

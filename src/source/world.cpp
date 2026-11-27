@@ -48,13 +48,13 @@ public:
 
 class BG_INFO_TABLE {
 public:
-    /* 0x00 */ char* p;
-    /* 0x04 */ char* clumpname0;
-    /* 0x08 */ char* clumpname1;
-    /* 0x0C */ char* clumpname2;
-    /* 0x10 */ char* clumpname3;
-    /* 0x14 */ char* lgname;
-    /* 0x18 */ char* anmname;
+    /* 0x00 */ const char* p;
+    /* 0x04 */ const char* clumpname0;
+    /* 0x08 */ const char* clumpname1;
+    /* 0x0C */ const char* clumpname2;
+    /* 0x10 */ const char* clumpname3;
+    /* 0x14 */ const char* lgname;
+    /* 0x18 */ const char* anmname;
     /* 0x1C */ float fr;
     /* 0x20 */ float fg;
     /* 0x24 */ float fb;
@@ -2442,7 +2442,7 @@ void WORLD::Init()
     }
 
     if (fieldType == 6) {
-        char* aur_name[6] = { "CMP_sfh7aur1", "CMP_sfh7aur2", "CMP_sfh7aur3", "CMP_sfh7aur4", "CMP_sfh7aur5", "CMP_sfh7aur6" };
+        const char* aur_name[6] = { "CMP_sfh7aur1", "CMP_sfh7aur2", "CMP_sfh7aur3", "CMP_sfh7aur4", "CMP_sfh7aur5", "CMP_sfh7aur6" };
 
         BG[5] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(aur_name[bgNum], 0));
         BG[5]->SetFogSw(0);
@@ -3545,30 +3545,30 @@ void WORLD::Draw()
     worldman->SetActiveLayer(3);
 
     if (worldman->CheckLensFlare()) {
-        char* dmynameP[7] = { "DMY_sfp7lig_1point", "DMY_sfp7lig_2point", "DMY_sfp7lig_3point", "DMY_sfp7lig_4point",
+        const char* dmynameP[7] = { "DMY_sfp7lig_1point", "DMY_sfp7lig_2point", "DMY_sfp7lig_3point", "DMY_sfp7lig_4point",
                               "DMY_sfp7lig_5point", "DMY_sfp7lig_6point", "DMY_sfp7lig_7point" };
 
-        char* dmynameK[7] = { "DMY_sfklig_1point", "DMY_sfklig_2point", "DMY_sfklig_3point", "DMY_sfklig_4point",
+        const char* dmynameK[7] = { "DMY_sfklig_1point", "DMY_sfklig_2point", "DMY_sfklig_3point", "DMY_sfklig_4point",
                               "DMY_sfklig_5point", "DMY_sfklig_6point", "DMY_sfklig_7point" };
 
-        char* dmynameG[7] = { "DMY_sfglig_1point", "DMY_sfglig_2point", "DMY_sfglig_3point", "DMY_sfglig_4point",
+        const char* dmynameG[7] = { "DMY_sfglig_1point", "DMY_sfglig_2point", "DMY_sfglig_3point", "DMY_sfglig_4point",
                               "DMY_sfglig_5point", "DMY_sfglig_6point", "DMY_sfglig_7point" };
 
-        char* dmynameH[7] = { "DMY_sfhlig_1point", "DMY_sfhlig_2point", "DMY_sfhlig_3point", "DMY_sfhlig_4point",
+        const char* dmynameH[7] = { "DMY_sfhlig_1point", "DMY_sfhlig_2point", "DMY_sfhlig_3point", "DMY_sfhlig_4point",
                               "DMY_sfhlig_5point", "DMY_sfhlig_6point", "DMY_sfhlig_7point" };
 
-        char* dmynameA[4] = { "DMY_sfalig_1point", "DMY_sfalig_2point", "DMY_sfalig_3point", "DMY_sfalig_4point" };
+        const char* dmynameA[4] = { "DMY_sfalig_1point", "DMY_sfalig_2point", "DMY_sfalig_3point", "DMY_sfalig_4point" };
 
-        char* dmynameB[4] = { "DMY_sfblig_1point", "DMY_sfblig_2point", "DMY_sfblig_3point", "DMY_sfblig_4point" };
+        const char* dmynameB[4] = { "DMY_sfblig_1point", "DMY_sfblig_2point", "DMY_sfblig_3point", "DMY_sfblig_4point" };
 
-        char* dmynameC[4] = { "DMY_sfclig_1point", "DMY_sfclig_2point", "DMY_sfclig_3point", "DMY_sfclig_4point" };
+        const char* dmynameC[4] = { "DMY_sfclig_1point", "DMY_sfclig_2point", "DMY_sfclig_3point", "DMY_sfclig_4point" };
 
-        char* dmynameD[4] = { "DMY_sfdlig_1point", "DMY_sfdlig_2point", "DMY_sfdlig_3point", "DMY_sfdlig_4point" };
+        const char* dmynameD[4] = { "DMY_sfdlig_1point", "DMY_sfdlig_2point", "DMY_sfdlig_3point", "DMY_sfdlig_4point" };
 
-        char* dmynameI[7] = { "DMY_sfilig_1point", "DMY_sfilig_2point", "DMY_sfilig_3point", "DMY_sfilig_4point",
+        const char* dmynameI[7] = { "DMY_sfilig_1point", "DMY_sfilig_2point", "DMY_sfilig_3point", "DMY_sfilig_4point",
                               "DMY_sfilig_5point", "DMY_sfilig_6point", "DMY_sfilig_7point" };
 
-        char* dmynameM[7] = { "DMY_sfmlig_1point", "DMY_sfmlig_2point", "DMY_sfmlig_3point", "DMY_sfmlig_4point",
+        const char* dmynameM[7] = { "DMY_sfmlig_1point", "DMY_sfmlig_2point", "DMY_sfmlig_3point", "DMY_sfmlig_4point",
                               "DMY_sfmlig_5point", "DMY_sfmlig_6point", "DMY_sfmlig_7point" };
 
         switch (fieldType) {

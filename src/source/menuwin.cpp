@@ -645,7 +645,7 @@ void ccMenuWindow::DispSquareW2(int w0, int w1, int h, char* str)
     }
 }
 
-void ccMenuWindow::DispSquareSB(int w, int h, int n0, int n1, int, char* str)
+void ccMenuWindow::DispSquareSB(int w, int h, int n0, int n1, int, const char* str)
 {
     float x = dx;
     float y = dy;

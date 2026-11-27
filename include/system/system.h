@@ -146,7 +146,7 @@ public:
 
 class ccBltGrpTex {
 public:
-    /* 0x00 */ char* ccsName;
+    /* 0x00 */ const char* ccsName;
     /* 0x04 */ char* texName;
 }; /* size 0x8 */
 

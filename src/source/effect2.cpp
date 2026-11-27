@@ -4561,7 +4561,7 @@ void ccGoblinSummonsElement::_EntryElement(int n)
 ccMagicCircleElement::ccMagicCircleElement(int attr)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-    char* cltTbl[7] = { "CLT_x031c1", "CLT_x031c2", "CLT_x031c3", "CLT_x031c4", "CLT_x031c5", "CLT_x031c6", "CLT_x031" };
+    const char* cltTbl[7] = { "CLT_x031c1", "CLT_x031c2", "CLT_x031c3", "CLT_x031c4", "CLT_x031c5", "CLT_x031c6", "CLT_x031" };
     ccClutChunk* clt;
     const char* name;
     ccClutChunk* cltOld;
@@ -4916,10 +4916,10 @@ void ccFireElement::Draw()
 ccNeedleElement::ccNeedleElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-    char* nameTbl[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
+    const char* nameTbl[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
 
     m_needle = new ccClump;
-    char* name = nameTbl[abs(ccRand() & 3)];
+    const char* name = nameTbl[abs(ccRand() & 3)];
     m_needle->Init((ccClumpChunk*)ccsc->GetChunkAdrsF(name, 0));
 }
 
@@ -4986,7 +4986,7 @@ void ccStarElement::Draw()
 ccRockElement::ccRockElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-    char* nameTbl[4] = { "CMP_x102a", "CMP_x102b", "CMP_x102c", "CMP_x102d" };
+    const char* nameTbl[4] = { "CMP_x102a", "CMP_x102b", "CMP_x102c", "CMP_x102d" };
 
     m_cmpRock = new ccClump(ccsc, nameTbl[ccRand() & 3]);
 }
@@ -5166,7 +5166,7 @@ void ccThunderElement::Draw()
 ccIceElement::ccIceElement(int type)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-    char* nameTbl[9] = { "CMP_x201a", "CMP_x201b", "CMP_x201c", "CMP_x201d", "CMP_x202a", "CMP_x202b", "CMP_x202c", "CMP_x202d", "CMP_x203a" };
+    const char* nameTbl[9] = { "CMP_x201a", "CMP_x201b", "CMP_x201c", "CMP_x201d", "CMP_x202a", "CMP_x202b", "CMP_x202c", "CMP_x202d", "CMP_x203a" };
 
     if (type < 0 || type > 8) {
         type = abs(ccRand()) % 8;
@@ -5535,7 +5535,7 @@ void ccPlasmaBallElement::Draw()
 ccSoilUpheavalElement::ccSoilUpheavalElement(int type)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-    char* nameTbl[4] = { "CMP_x101a", "CMP_x101b", "CMP_x101c", "CMP_x101d" };
+    const char* nameTbl[4] = { "CMP_x101a", "CMP_x101b", "CMP_x101c", "CMP_x101d" };
 
     m_attr = 4;
 
@@ -5633,7 +5633,7 @@ void ccSoilUpheavalElement::Draw()
 ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-    char* nameTbl[4] = { "CMP_x401a_1", "CMP_x401b_1", "CMP_x401c_1", "CMP_x401d_1" };
+    const char* nameTbl[4] = { "CMP_x401a_1", "CMP_x401b_1", "CMP_x401c_1", "CMP_x401d_1" };
 
     m_attr = 0x20;
 
@@ -5729,7 +5729,7 @@ void ccTreeUpheavalElement::Draw()
 ccBlantchElement::ccBlantchElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-    char* name[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
+    const char* name[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
 
     m_cmpTree = new ccClump(ccsc, name[abs(ccRand() & 3)]);
 }
@@ -5781,9 +5781,9 @@ ccExplodeElement::ccExplodeElement(int attr)
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
     ccClutChunk* clut;
     ccObj* obj;
-    char* nameTbl[4] = { "OBJ_x048", "OBJ_x049", "OBJ_x050", "OBJ_x051" };
+    const char* nameTbl[4] = { "OBJ_x048", "OBJ_x049", "OBJ_x050", "OBJ_x051" };
 
-    char* cltTbl[4] = { "CLT_x048", "CLT_x049", "CLT_x050", "CLT_x051" };
+    const char* cltTbl[4] = { "CLT_x048", "CLT_x049", "CLT_x050", "CLT_x051" };
     char* c = nullptr;
     char buff[32];
     int i;
@@ -5866,7 +5866,7 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     ccStream* ccscPtcl;
     ccEffChunk* eff;
     ccClutChunk* clt = nullptr;
-    char* cltStr;
+    const char* cltStr;
     n = gp[2];
     tbl = new ENERGY_T[n];
     memset(tbl, 0, n * sizeof(ENERGY_T));
@@ -5899,7 +5899,7 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     cltStr = 0;
 
     if (type >= 0x86 && type <= 0x8C) {
-        char* c[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
+        const char* c[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
 
         cltStr = c[(unsigned int)(type - 0x86)];
     }

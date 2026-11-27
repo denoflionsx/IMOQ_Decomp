@@ -121,8 +121,8 @@ public:
 
 class CINEMASKILLNAME_T {
 public:
-    /* 0x00 */ char* ccsName;
-    /* 0x04 */ char* texName;
+    /* 0x00 */ const char* ccsName;
+    /* 0x04 */ const char* texName;
     /* 0x08 */ int nameIndex;
 }; /* size 0xC */
 

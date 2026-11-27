@@ -4,7 +4,7 @@
 class StrData {
 public:
     /* 0x0 */ const char* name;
-    /* 0x4 */ char* comment; // The player shows the first two NUL-separated lines
+    /* 0x4 */ const char* comment; // The player shows the first two NUL-separated lines
     /* 0x8 */ int StrNum; // Playback stream number
 }; /* size 0xc */
 

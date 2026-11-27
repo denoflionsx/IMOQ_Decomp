@@ -2026,7 +2026,7 @@ void ccBoss08_b::_InitElement()
 
 void ccBoss08_b::OnThinkRootDrain()
 {
-    char* anmTbl[3] = { "ANM_ex8natc0", "ANM_ex8nnut0", "ANM_ex8nend0" };
+    const char* anmTbl[3] = { "ANM_ex8natc0", "ANM_ex8nnut0", "ANM_ex8nend0" };
     int count;
 
     count = actCount++;

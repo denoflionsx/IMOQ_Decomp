@@ -182,7 +182,7 @@ public:
     /* 0x268 */ ccBBSMsgList* m_msgList;
     /* 0x26C */ int m_MaxMsgTbl;
     /* 0x270 */ int m_read;
-    /* 0x274 */ char* m_sentenceTbl[128];
+    /* 0x274 */ const char* m_sentenceTbl[128];
     /* 0x474 */ char* m_lpTransName;
     /* 0x478 */ int m_logicalindex;
     /* 0x47C */ int m_selectColorF;
@@ -192,7 +192,7 @@ public:
     void Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, int state);
     void _SetupTimeIdolMessage();
     int GetLineLengthNoColor(int line);
-    char* GetLineText(int line);
+    const char* GetLineText(int line);
     void SetSaveState(int state);
     int GetLogicalIndex()
     {

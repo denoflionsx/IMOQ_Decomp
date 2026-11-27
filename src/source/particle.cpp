@@ -39,8 +39,8 @@ struct ParticleUpdateScratch {
 
 class P_CCS {
 public:
-    /* 0x00 */ char* ccs;
-    /* 0x04 */ char* anm;
+    /* 0x00 */ const char* ccs;
+    /* 0x04 */ const char* anm;
 }; /* size 0x8 */
 
 class ccParticleCtrl {
