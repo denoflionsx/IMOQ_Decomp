@@ -31,10 +31,13 @@ public:
     int CheckPort(int portNum, int slot);
     // Optional per-slot extension file next to dhdataNN (dhextNN). Read returns the bytes read,
     // or -1 when the file is missing or unreadable; Write returns 0 on success.
-    // Save extension file `copy` (0 or 1) of a slot. ExtRead returns the byte count, kExtMissing when
-    // the file does not exist, or kExtError; ExtWrite returns 0 on success.
+    // Save extension files of a slot: copies 0 and 1, and the commit record (kExtCommit). ExtRead
+    // returns the byte count, kExtMissing when the file does not exist, or kExtError; ExtWrite and
+    // ExtDelete return 0 on success.
     static constexpr int kExtMissing = -2;
     static constexpr int kExtError = -1;
+    static constexpr int kExtCommit = 2;
+    int ExtDelete(int portNum, int fileNum, int copy);
     int ExtRead(int portNum, int fileNum, int copy, void* buf, int size);
     int ExtWrite(int portNum, int fileNum, int copy, const void* buf, int size);
     void errorCheck(int, int);

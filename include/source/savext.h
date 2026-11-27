@@ -11,10 +11,18 @@
 class ccSaveData;
 
 // Save data that does not fit the retail ccSaveData layout. It lives in separate memory card files
-// next to each slot (dhextNN and dhextNNb, written alternately), so retail-layout saves load with
-// an empty extension and older builds simply ignore the files. Each file records the checksum of
-// the base save it belongs to; loading picks the copy matching the slot, so a save that fails part
-// way leaves the previous base save and extension together.
+// next to each slot, so retail-layout saves load with an empty extension and older builds simply
+// ignore the files: two copies (dhextNN, dhextNNb) written alternately, and a commit record
+// (dhextNNc) naming the copy that belongs to the slot's base save. Each copy carries a generation
+// number and a hash of its base save; see ccSaveSys::WriteSlot and ReadSlot for the protocol.
+
+// Identifies the base save and save generation an extension copy belongs to
+struct SaveStamp {
+    unsigned int generation = 0; // increases with every save to the slot
+    unsigned int baseSum = 0;    // the slot table's 16-bit checksum of the base save
+    unsigned int baseHash = 0;   // FNV-1a hash of the whole base save
+};
+
 class ccSaveExtension {
 public:
     // Bit n is keyword ID imoq::kKeywordCount + n.
@@ -61,10 +69,11 @@ public:
     // kRetailEventStatus + n.
     imoq::Vector<signed char> eventStatus;
 
-    // Checksum of the base save this extension belongs to (hasBaseSum is false for files written
-    // before format 6, which did not record it).
-    unsigned int baseSum = 0;
+    // The base save this copy belongs to. Format 6 recorded only the checksum (hasBaseSum) and
+    // format 7 adds the generation and hash (hasStamp); earlier formats record neither.
+    SaveStamp stamp;
     bool hasBaseSum = false;
+    bool hasStamp = false;
 
     enum class ReadResult {
         Ok,
@@ -73,9 +82,9 @@ public:
     };
 
     void Clear();
-    // Serialized form for one extension file, tied to the base save with checksum `base`. Returns
+    // Serialized form for one extension copy, stamped with the base save it belongs to. Returns
     // the byte count written, or -1 when `capacity` is too small.
-    int Write(unsigned char* out, int capacity, unsigned int base) const;
+    int Write(unsigned char* out, int capacity, const SaveStamp& base) const;
     // Clears the extension unless the result is Ok.
     ReadResult Read(const unsigned char* in, int size);
 };
@@ -108,6 +117,7 @@ enum class SaveTable : int {
     WebNews = 5,   // web news status (webnewsList)
     Bbs = 6,       // BBS post read state (bbsList[thread][post])
     Trade = 7,     // trade counts without a retail slot (ccSaveData::TradeCountSlot), plus one
+    MailOrder = 8, // received mail order past ccSaveData::mailOrderList: mail ID plus one
 };
 
 // Value of an overflow ID (0 when never set). Callers handle the retail range themselves.

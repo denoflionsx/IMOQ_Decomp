@@ -158,7 +158,7 @@ public:
     /* 0x404 */ ccClutRoll* clutAnm;
     /* 0x408 */ ccTexChunk* texChunk;
     /* 0x40C */ ccTexChunkDesc desc;
-    /* 0x424 */ GIMPOS* gimPos;
+    imoq::Vector<GIMPOS> gimPos; // gimmicks placed in this dungeon, any number per floor
     /* 0x428 */ int directNum;
     /* 0x42C */ int mapHideFlag;
     static constexpr float kCellUnits = 750.0f;     // world units per layout cell
@@ -272,15 +272,16 @@ public:
     void EntryBreakObject();
 }; /* size 0xCE0 */
 
-class GIMPOS {
+// A placed gimmick (chest, idol, circle...): floor and room are full-width so dungeons past 255
+// rooms keep them; type -1 marks a free entry.
+class alignas(16) GIMPOS {
 public:
-    /* 0x00 */ sceVu0FVECTOR pos;
-    /* 0x10 */ sceVu0FVECTOR dirc;
-    /* 0x20 */ char floor;
-    /* 0x21 */ char room;
-    /* 0x22 */ char type;
-}; /* size 0x30 */
-static_assert(sizeof(GIMPOS) == 0x30);
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR dirc;
+    short floor;
+    short room;
+    short type;
+};
 
 class ROOM_INFO {
 public:

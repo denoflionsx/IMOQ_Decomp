@@ -212,10 +212,16 @@ public:
         }
     }
 
+    // The no-th received mail, -1 past the last. Entries past the retail order list are kept in
+    // saveData's extension.
     int GetMailOrder(int no) const
     {
-        return mailOrderList[no];
+        if (no >= 0 && no < static_cast<int>(std::size(mailOrderList))) {
+            return mailOrderList[no];
+        }
+        return this == saveData && no >= 0 ? ccSaveTableValue(SaveTable::MailOrder, no - std::size(mailOrderList)) - 1 : -1;
     }
+    bool HasUnreadMail() const;
 
     // Enemy IDs past the retail tables are recorded in saveData's extension (savext.h)
     void AddEnemyKill(int id)

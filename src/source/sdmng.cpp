@@ -34,13 +34,13 @@ short f_limitTbl[20] = {
 };
 
 // NUL-separated lines
-static_assert(imoq::kSaveRequiredKb == 719, "update the KB figure in the memory card messages");
+static_assert(imoq::kSaveRequiredKb == 737, "update the KB figure in the memory card messages");
 static const char* saveSysMsgNOCARD1 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
 static const char* saveSysMsgNOCARD2 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
 static const char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
 static const char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
 static const char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
-                                  "719KB is needed.\0\0\0";
+                                  "737KB is needed.\0\0\0";
 static const char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
 static const char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
 static const char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
@@ -88,9 +88,9 @@ static const char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved d
 static const char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
 static const char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
 static const char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
-static const char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 719KB is needed to\0save this game.\0Start the game anyway?\0";
+static const char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 737KB is needed to\0save this game.\0Start the game anyway?\0";
 static const char* saveSysMsgMEMFULL_Boot =
-    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 719KB\0is needed to save this game.\0Start the game anyway?\0";
+    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 737KB\0is needed to save this game.\0Start the game anyway?\0";
 
 // Indexed by message number
 static const char* saveSysMsg[64] = {
@@ -185,7 +185,7 @@ ccSaveSys::ccSaveSys()
     tscb = 0;
 }
 
-// One of a slot's two extension files, as read from the card
+// One of a slot's two extension copies, as read from the card
 struct SaveExtensionCopy {
     int status = ccMcard::kExtMissing; // byte count, kExtMissing or kExtError
     ccSaveExtension::ReadResult result = ccSaveExtension::ReadResult::Malformed;
@@ -196,11 +196,67 @@ struct SaveExtensionCopy {
         return status >= 0 && result == ccSaveExtension::ReadResult::Ok;
     }
 
-    bool BelongsTo(unsigned int base) const
+    bool Unsupported() const
     {
-        return Usable() && ext.hasBaseSum && ext.baseSum == base;
+        return status >= 0 && result == ccSaveExtension::ReadResult::Unsupported;
+    }
+
+    // A format 7 copy for the base save with this hash
+    bool Stamped(unsigned int hash) const
+    {
+        return Usable() && ext.hasStamp && ext.stamp.baseHash == hash;
     }
 };
+
+// The commit record: which copy, of which generation, belongs to the slot's base save. It is written
+// last, so a save that fails before it leaves the previous copy committed.
+struct SaveCommit {
+    static constexpr unsigned int kMagic = 0x43514D49; // "IMQC"
+    static constexpr unsigned int kVersion = 1;
+
+    enum class State {
+        Missing, // the slot has not been saved by a build with commit records
+        Valid,
+        Damaged, // unreadable or malformed
+        Newer,   // written by a newer build
+    };
+    State state = State::Missing;
+    unsigned int active = 0;
+    unsigned int generation = 0;
+    unsigned int baseHash = 0;
+};
+
+static SaveCommit ReadSaveCommit(int port, int fileNum)
+{
+    SaveCommit commit;
+    unsigned int words[5];
+    const int size = ccMc->ExtRead(port, fileNum, ccMcard::kExtCommit, words, sizeof(words));
+    if (size == ccMcard::kExtMissing) {
+        return commit;
+    }
+    commit.state = SaveCommit::State::Damaged;
+    if (size < static_cast<int>(sizeof(words)) || words[0] != SaveCommit::kMagic) {
+        return commit;
+    }
+    if (words[1] > SaveCommit::kVersion) {
+        commit.state = SaveCommit::State::Newer;
+        return commit;
+    }
+    if (words[2] > 1) {
+        return commit;
+    }
+    commit.state = SaveCommit::State::Valid;
+    commit.active = words[2];
+    commit.generation = words[3];
+    commit.baseHash = words[4];
+    return commit;
+}
+
+static bool WriteSaveCommit(int port, int fileNum, unsigned int active, const SaveStamp& stamp)
+{
+    const unsigned int words[] = { SaveCommit::kMagic, SaveCommit::kVersion, active, stamp.generation, stamp.baseHash };
+    return ccMc->ExtWrite(port, fileNum, ccMcard::kExtCommit, words, sizeof(words)) == 0;
+}
 
 static void ReadSaveExtensionCopies(int port, int fileNum, SaveExtensionCopy (&copies)[2])
 {
@@ -214,49 +270,154 @@ static void ReadSaveExtensionCopies(int port, int fileNum, SaveExtensionCopy (&c
     }
 }
 
-// Picks the extension for a base save with checksum `base`: the copy recorded for it, else a copy
-// from before format 6 (which did not record one). With no such copy, missing or stale files mean
-// the slot has no extension, but a file that exists and cannot be read fails the load so the
-// next save cannot overwrite it.
-static bool LoadSaveExtension(int port, int fileNum, unsigned int base, ccSaveExtension& out)
+// FNV-1a over the whole base save: tells saves with equal 16-bit checksums apart and confirms a base
+// save whose slot table entry was not updated
+static unsigned int SaveHash(const void* data, int size)
+{
+    unsigned int hash = 2166136261u;
+    const unsigned char* p = static_cast<const unsigned char*>(data);
+    for (int i = 0; i < size; i++) {
+        hash = (hash ^ p[i]) * 16777619u;
+    }
+    return hash;
+}
+
+// Hash of the base save now on the card for a slot
+static bool CardBaseHash(int port, int fileNum, unsigned int& hash)
+{
+    ccSaveData* sd = static_cast<ccSaveData*>(ccMalloc(SAVE_SLOT_BYTES));
+    const bool ok = ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, imoq::kUnifiedSaveVolume) == ccMcard::kDataReadOk;
+    if (ok) {
+        hash = SaveHash(sd, SAVE_SLOT_BYTES);
+    }
+    ccFree(sd);
+    return ok;
+}
+
+// The extension copy holding the slot's current save, which the next save must not overwrite.
+// This mirrors SelectSaveExtension: the committed copy while it matches the base save on the card,
+// else the newest copy matching it (a save stopped after writing its base save). Without a commit
+// record and a matching copy: a format 6 copy of the save in the slot, else copy 0 (which may hold
+// data from before format 7). `generation` returns the newest generation seen.
+static int LiveSaveExtensionCopy(int port, int fileNum, const ccSaveDataInfo& current, unsigned int& generation)
 {
     SaveExtensionCopy copies[2];
     ReadSaveExtensionCopies(port, fileNum, copies);
+    const SaveCommit commit = ReadSaveCommit(port, fileNum);
+    const bool committed = commit.state == SaveCommit::State::Valid;
+    generation = committed ? commit.generation : 0;
+    bool stamped = false;
     for (const SaveExtensionCopy& c : copies) {
-        if (c.BelongsTo(base)) {
-            out = c.ext;
-            return true;
+        if (c.Usable() && c.ext.hasStamp) {
+            generation = std::max(generation, c.ext.stamp.generation);
+            stamped = true;
         }
     }
-    for (const SaveExtensionCopy& c : copies) {
-        if (c.Usable() && !c.ext.hasBaseSum) {
-            out = c.ext;
-            return true;
+    unsigned int cardHash = 0;
+    const bool haveHash = stamped && CardBaseHash(port, fileNum, cardHash);
+    if (committed) {
+        const SaveExtensionCopy& active = copies[commit.active];
+        if (!haveHash || (active.Stamped(cardHash) && active.ext.stamp.generation == commit.generation)) {
+            return commit.active;
         }
     }
+    int live = -1;
+    for (int copy = 0; copy < std::ssize(copies); copy++) {
+        const SaveExtensionCopy& c = copies[copy];
+        if (haveHash && c.Stamped(cardHash) && (!committed || c.ext.stamp.generation > commit.generation)
+            && (live < 0 || c.ext.stamp.generation > copies[live].ext.stamp.generation)) {
+            live = copy;
+        }
+    }
+    if (live >= 0) {
+        return live;
+    }
+    if (committed) {
+        return commit.active;
+    }
+    if (current.status == 1 && copies[1].Usable() && copies[1].ext.hasBaseSum && !copies[1].ext.hasStamp && copies[1].ext.stamp.baseSum == current.sum) {
+        return 1; // format 6 copy of the save in the slot
+    }
+    return 0;
+}
+
+// Picks the extension for the base save just read (16-bit checksum `sum`, hash `hash`).
+// `confirmsBase` reports a format 7 copy stamped for exactly this base save. Returns false, so the
+// load fails without changing the game, when a file from a newer build or a damaged committed
+// copy might hold progress this build cannot read.
+static bool SelectSaveExtension(int port, int fileNum, unsigned int sum, unsigned int hash, ccSaveExtension& out, bool& confirmsBase)
+{
+    confirmsBase = false;
+    out.Clear();
+    SaveExtensionCopy copies[2];
+    ReadSaveExtensionCopies(port, fileNum, copies);
+    const SaveCommit commit = ReadSaveCommit(port, fileNum);
+    if (commit.state == SaveCommit::State::Newer) {
+        return false;
+    }
+
+    if (commit.state == SaveCommit::State::Valid) {
+        // The record names this build's copy; a newer build would have written a newer record.
+        // Only the committed copy has to be readable.
+        const SaveExtensionCopy& active = copies[commit.active];
+        if (active.Unsupported() || active.status == ccMcard::kExtError) {
+            return false;
+        }
+        const SaveExtensionCopy* newer = nullptr;
+        for (const SaveExtensionCopy& c : copies) {
+            if (c.Stamped(hash) && c.ext.stamp.generation > commit.generation && (!newer || c.ext.stamp.generation > newer->ext.stamp.generation)) {
+                newer = &c;
+            }
+        }
+        if (active.Stamped(hash) && active.ext.stamp.generation == commit.generation) {
+            out = active.ext;
+        }
+        else if (newer) {
+            // A save wrote the base save but not the commit record: the newer copy is the only one
+            // that belongs to the base save now on the card
+            out = newer->ext;
+        }
+        else if (active.Usable() && active.ext.hasStamp) {
+            return true; // the base save was replaced by a build without extensions
+        }
+        else {
+            return false; // the committed copy is damaged
+        }
+        confirmsBase = true;
+        return true;
+    }
+
+    // No usable commit record: the slot was last saved before format 7, or a save stopped while
+    // writing the record. Any copy this build cannot read may hold newer progress.
     for (const SaveExtensionCopy& c : copies) {
-        if (c.status == ccMcard::kExtError || (c.status >= 0 && !c.Usable())) {
+        if (c.Unsupported() || c.status == ccMcard::kExtError) {
             return false;
         }
     }
-    out.Clear();
-    return true;
-}
-
-// The extension copy to overwrite: the one not holding the slot's current base save, keeping
-// any other existing file (an older or unreadable one) until the new save is complete.
-static int SaveExtensionTarget(int port, int fileNum, const ccSaveDataInfo& current)
-{
-    SaveExtensionCopy copies[2];
-    ReadSaveExtensionCopies(port, fileNum, copies);
-    const bool occupied = current.status == 1;
-    if (occupied && copies[1].BelongsTo(current.sum)) {
-        return 0;
+    const SaveExtensionCopy* best = nullptr;
+    for (const SaveExtensionCopy& c : copies) {
+        if (c.Stamped(hash) && (!best || c.ext.stamp.generation > best->ext.stamp.generation)) {
+            best = &c;
+        }
     }
-    if (occupied && copies[0].BelongsTo(current.sum)) {
-        return 1;
+    if (best) {
+        out = best->ext;
+        confirmsBase = true;
+        return true;
     }
-    return copies[0].status == ccMcard::kExtMissing ? 0 : 1;
+    for (const SaveExtensionCopy& c : copies) {
+        if (c.Usable() && c.ext.hasBaseSum && !c.ext.hasStamp && c.ext.stamp.baseSum == sum) {
+            out = c.ext; // format 6
+            return true;
+        }
+    }
+    if (copies[0].Usable() && !copies[0].ext.hasBaseSum) {
+        out = copies[0].ext; // formats 1-5 wrote only copy 0
+        return true;
+    }
+    // Copy 0 holds pre-format-7 data until a commit record exists, so damage there is reported.
+    // Copy 1 without a commit record is an unfinished first save and is ignored.
+    return copies[0].status != ccMcard::kExtMissing ? copies[0].Usable() : true;
 }
 
 void ccSaveSys::InitInfo()
@@ -884,29 +1045,33 @@ int ccSaveSys::ReadSlot(int vol)
     }
     else {
         SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
-        if ((unified ? GetInfo(fileNum) : GetInfoPrev(fileNum))->sum == sum0) {
-            // Previous-volume saves have no extension; nothing is committed unless both parts load
-            ccSaveExtension loaded;
-            if (unified && !LoadSaveExtension(port, fileNum, sum0, loaded)) {
-                ret = 0x2018;
-            }
-            else {
-                *saveData = *sd;
-                *saveDataEx = *reinterpret_cast<ccSaveDataEx*>(sd + 1);
-                saveExt = loaded;
-                ccSyncExtensionFromSave();
-                ret = 0x1017;
-            }
+        const bool tableMatches = (unified ? GetInfo(fileNum) : GetInfoPrev(fileNum))->sum == sum0;
+        // Previous-volume saves have no extension; nothing is committed unless both parts load
+        ccSaveExtension loaded;
+        bool confirmed = false;
+        if (unified && !SelectSaveExtension(port, fileNum, sum0, SaveHash(sd, SAVE_SLOT_BYTES), loaded, confirmed)) {
+            ret = 0x2018;
+        }
+        else if (tableMatches || confirmed) {
+            // A base save confirmed by its extension's hash loads even if the slot table write after
+            // it failed
+            *saveData = *sd;
+            *saveDataEx = *reinterpret_cast<ccSaveDataEx*>(sd + 1);
+            saveExt = loaded;
+            ccSyncExtensionFromSave();
+            ret = 0x1017;
         }
     }
     ccFree(sd);
     return ret;
 }
 
-// Writes saveData, saveDataEx and the save extension to slot fileNum on port, updating the slot
-// info file. Returns the result code (0x101C on success, 0x201D write error). The extension is
-// serialized and written first, to the copy not used by the slot's current save, so a failure at
-// any step leaves the previous base save and its extension in place.
+// Writes saveData, saveDataEx and the save extension to slot fileNum on port. Returns the result
+// code (0x101C on success, 0x201D write error). Order: the extension, to the copy not committed;
+// the base save; the slot table; the commit record naming the new copy. A failure before the base
+// save leaves the previous save committed. Once the base save is written, the new copy is the only
+// one that matches it, and loading accepts it by its hash and generation even if the slot table
+// or commit record was not updated.
 int ccSaveSys::WriteSlot()
 {
     unsigned short sum0;
@@ -914,12 +1079,17 @@ int ccSaveSys::WriteSlot()
     ccSaveData* sd = static_cast<ccSaveData*>(ccMalloc(SAVE_SLOT_BYTES));
     *sd = *saveData;
     *reinterpret_cast<ccSaveDataEx*>(sd + 1) = *saveDataEx;
-
     SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
 
+    SaveStamp stamp;
+    stamp.baseSum = sum0;
+    stamp.baseHash = SaveHash(sd, SAVE_SLOT_BYTES);
+    const int target = 1 - LiveSaveExtensionCopy(port, fileNum, *GetInfo(fileNum), stamp.generation);
+    stamp.generation++;
+
     imoq::Vector<unsigned char> ext(kSaveExtensionMaxBytes);
-    const int extSize = saveExt.Write(ext.data(), std::ssize(ext), sum0);
-    if (extSize < 0 || ccMc->ExtWrite(port, fileNum, SaveExtensionTarget(port, fileNum, *GetInfo(fileNum)), ext.data(), extSize) != 0) {
+    const int extSize = saveExt.Write(ext.data(), std::ssize(ext), stamp);
+    if (extSize < 0 || ccMc->ExtWrite(port, fileNum, target, ext.data(), extSize) != 0) {
         ccFree(sd);
         return 0x201D;
     }
@@ -934,14 +1104,15 @@ int ccSaveSys::WriteSlot()
     slot->parodyFlag = saveData->parodyFlag;
     slot->sum = sum0;
 
-    // Base data before the slot table: if the data write fails the table still describes the
-    // previous save (unlike the retail order, which wrote the table first)
     int ret = 0x201D;
-    if (ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) != 6 && ccMc->SaveSys(port, 0, info, sizeof(info)) != 6) {
-        ret = 0x101C;
+    if (ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) == 6) {
+        *slot = previous; // the card still holds the previous save
     }
-    else {
-        *slot = previous; // the slot keeps its earlier save, which its extension copy still matches
+    else if (ccMc->SaveSys(port, 0, info, sizeof(info)) == 6) {
+        *slot = previous; // as on the card; loading confirms the new base save by its hash
+    }
+    else if (WriteSaveCommit(port, fileNum, target, stamp)) {
+        ret = 0x101C;
     }
     ccFree(sd);
     return ret;
@@ -2943,47 +3114,66 @@ int ccSaveData::CheckTimeIdolRankIn(int t)
 
 int ccSaveData::CheckMail(int num)
 {
-    int ret;
-
-    ret = mailList[num];
+    const int ret = GetMailStatus(num);
     if (ret == 1) {
-        mailList[num] = 2;
+        SetMailStatus(num, 2);
     }
     return ret;
 }
 
-void ccSaveData::NewMail(int num)
+// Appends mail `num` to the received order unless it is there already; returns false if it was
+static bool AddMailOrder(ccSaveData* sd, int num)
 {
-    for (int i = 0; i < 512; i++) {
-        if (mailOrderList[i] == num) {
-            return;
+    int free = -1;
+    for (int no = 0;; no++) {
+        const int mail = sd->GetMailOrder(no);
+        if (mail == num) {
+            return false;
         }
-    }
-
-    mailList[num] = 1;
-    for (int i = 0; i < 512; i++) {
-        if (mailOrderList[i] < 0) {
-            mailOrderList[i] = num;
+        if (mail < 0) {
+            free = no;
             break;
         }
+    }
+    if (free < static_cast<int>(std::size(sd->mailOrderList))) {
+        sd->mailOrderList[free] = num;
+    }
+    else if (sd == saveData) {
+        ccSetSaveTableValue(SaveTable::MailOrder, free - std::size(sd->mailOrderList), num + 1);
+    }
+    return true;
+}
+
+void ccSaveData::NewMail(int num)
+{
+    if (AddMailOrder(this, num)) {
+        SetMailStatus(num, 1);
     }
 }
 
 void ccSaveData::ReadNewMail(int num)
 {
-    for (int i = 0; i < 512; i++) {
-        if (mailOrderList[i] == num) {
-            return;
-        }
+    if (AddMailOrder(this, num)) {
+        SetMailStatus(num, 4);
     }
+}
 
-    mailList[num] = 4;
-    for (int i = 0; i < 512; i++) {
-        if (mailOrderList[i] < 0) {
-            mailOrderList[i] = num;
-            break;
+// Whether any received mail is new or unopened (status 1 or 2)
+bool ccSaveData::HasUnreadMail() const
+{
+    for (char m : mailList) {
+        if (m == 1 || m == 2) {
+            return true;
         }
     }
+    if (this == saveData) {
+        for (const ccSaveExtension::TableValue& v : saveExt.tableValues) {
+            if (v.table == static_cast<int>(SaveTable::Mail) && (v.value == 1 || v.value == 2)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 // Enters time into the course's three best times; returns the rank (1 to 3), 4 within 30 of

@@ -2380,16 +2380,7 @@ void ccMenuCtrl::Disp()
     }
 
     if (CheckMenuType() == -1 && !game->area && !forbid) {
-        n1 = 0;
-        for (i = 0; i < std::ssize(saveData->mailList); i++) {
-            {
-                char m = saveData->mailList[i];
-                if (m == 1 || m == 2) {
-                    n1++;
-                    break;
-                }
-            }
-        }
+        n1 = saveData->HasUnreadMail() ? 1 : 0;
 
         if (n1) {
             if (mailCnt) {

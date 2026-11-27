@@ -25,6 +25,14 @@ static const char* mcDirName[4] = {
     "/BASLUS-20564DOTHACK",
 };
 
+// Test runs that write saves use their own directory, so they never touch the player's saves
+static constexpr char kTestSaveDir[] = "/BASLUS-20564IMOQTEST";
+
+static const char* SaveDir(int index)
+{
+    return index == kUnifiedSaveDirIndex && ccTestSaveDirActive() ? kTestSaveDir : mcDirName[index];
+}
+
 // ".hack IMOQ" in full-width Shift-JIS for the unified save directory
 static const char* const kUnifiedTitleName = "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x68\x82\x6C\x82\x6E\x82\x70";
 
@@ -93,7 +101,7 @@ ccMcard::ccMcard()
     port[0].type = port[0].free = port[0].format = port[0].result = 0;
     port[1].type = port[1].free = port[1].format = port[1].result = 0;
 
-    imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
+    imoq::CopyText(dirName, SaveDir(kUnifiedSaveDirIndex));
 }
 
 int ccMcard::getInfo(int portNum, int slot)
@@ -169,7 +177,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     int dataSiz;
     ccSaveData* dummyData;
 
-    imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
+    imoq::CopyText(dirName, SaveDir(kUnifiedSaveDirIndex));
     imoq::CopyText(fname, dirName);
     ret = sceMcMkdir(portNum, 0, fname);
     while (sceMcSync(1, 0, &result) == 0) {
@@ -232,7 +240,7 @@ int ccMcard::MakeDir(int portNum, int slot)
         size = (dataSiz + 0x7FF) / 0x800;
         buf = (int*)ccMallocB((dataSiz + 0x7FF) & ~0x7FF);
         ccCd->Read2(lsn, size, buf);
-        imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
+        imoq::CopyText(dirName, SaveDir(kUnifiedSaveDirIndex));
         imoq::CopyText(writeFile, dirName);
         imoq::AppendText(writeFile, "/");
         imoq::AppendText(writeFile, iconName[i + kUnifiedSaveDirIndex * 3]);
@@ -314,7 +322,7 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
     int result;
     int errCode;
     char openFile[64];
-    if (ccTestFailDataWrite()) {
+    if (ccTestFailWrite(imoq::TestWriteFault::Data)) {
         return 6; // write error injected by the test hook (save recovery check)
     }
     errCode = 0;
@@ -323,7 +331,7 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
         return -1;
     }
 
-    imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
+    imoq::CopyText(dirName, SaveDir(kUnifiedSaveDirIndex));
     imoq::CopyText(openFile, dirName);
     imoq::AppendText(openFile, "/");
 
@@ -381,11 +389,12 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
     return -0x309;
 }
 
-// Each slot keeps two extension files, dhextNN and dhextNNb, written alternately so the copy
-// matching the slot's current base save survives a failed write.
-static void ExtFileName(char (&path)[64], int fileNum, int copy)
+// Each slot keeps two extension files, dhextNN and dhextNNb, written alternately, and a commit
+// record, dhextNNc, naming the copy that belongs to the slot's base save.
+static void ExtFileName(char (&path)[64], int fileNum, int file)
 {
-    imoq::FormatText(path, "%s/dhext%02d%s", mcDirName[kUnifiedSaveDirIndex], fileNum + 1, copy ? "b" : "");
+    static constexpr const char* kSuffix[] = { "", "b", "c" };
+    imoq::FormatText(path, "%s/dhext%02d%s", SaveDir(kUnifiedSaveDirIndex), fileNum + 1, kSuffix[file]);
 }
 
 static constexpr int kMcNoEntry = -4; // sceMcOpen result for a missing file
@@ -433,6 +442,21 @@ int ccMcard::ExtWrite(int portNum, int fileNum, int copy, const void* buf, int s
 {
     char path[64];
     ExtFileName(path, fileNum, copy);
+    const imoq::TestWriteFault fault = copy == kExtCommit ? imoq::TestWriteFault::Commit : imoq::TestWriteFault::Extension;
+    if (ccTestFailWrite(fault)) {
+        size /= 2; // injected by the test hook: a short write that then fails
+        if (sceMcOpen(portNum, 0, path, 0x603) == 0) {
+            int fd;
+            if (McWaitResult(fd) && fd >= 0) {
+                int written;
+                if (sceMcWrite(fd, const_cast<void*>(buf), size) == 0) {
+                    McWaitResult(written);
+                }
+                McClose(fd);
+            }
+        }
+        return -1;
+    }
     int fd;
     if (sceMcOpen(portNum, 0, path, 0x603) != 0 || !McWaitResult(fd) || fd < 0) { // create | truncate | read-write
         return -1;
@@ -443,8 +467,22 @@ int ccMcard::ExtWrite(int portNum, int fileNum, int copy, const void* buf, int s
     return wrote && closed ? 0 : -1;
 }
 
+int ccMcard::ExtDelete(int portNum, int fileNum, int copy)
+{
+    char path[64];
+    ExtFileName(path, fileNum, copy);
+    int result;
+    if (sceMcDelete(portNum, 0, path) != 0 || !McWaitResult(result)) {
+        return -1;
+    }
+    return result == 0 || result == kMcNoEntry ? 0 : -1;
+}
+
 int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
 {
+    if (ccTestFailWrite(imoq::TestWriteFault::SlotTable)) {
+        return 6; // write error injected by the test hook
+    }
     int ret;
     int fd;
     int result;
@@ -452,8 +490,8 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
     char openFile[64];
     errCode = 0;
 
-    imoq::CopyText(openFile, mcDirName[kUnifiedSaveDirIndex]);
-    imoq::AppendText(openFile, mcDirName[kUnifiedSaveDirIndex]);
+    imoq::CopyText(openFile, SaveDir(kUnifiedSaveDirIndex));
+    imoq::AppendText(openFile, SaveDir(kUnifiedSaveDirIndex));
 
     ret = sceMcOpen(portNum, slot, openFile, 0x203);
     if (ret == 0) {
@@ -521,7 +559,7 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
         return -1;
     }
 
-    imoq::CopyText(openFile, mcDirName[vol - 1]);
+    imoq::CopyText(openFile, SaveDir(vol - 1));
     imoq::AppendText(openFile, "/");
 
     imoq::AppendText(openFile, mcFname[fileNum + 1]);
@@ -586,8 +624,8 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
     char openFile[64];
     errCode = 0;
 
-    imoq::CopyText(openFile, mcDirName[vol - 1]);
-    imoq::AppendText(openFile, mcDirName[vol - 1]);
+    imoq::CopyText(openFile, SaveDir(vol - 1));
+    imoq::AppendText(openFile, SaveDir(vol - 1));
 
     ret = sceMcOpen(portNum, slot, openFile, 1);
     if (ret == 0) {
@@ -696,14 +734,14 @@ int ccMcard::CheckPort(int portNum, int slot)
     dirNum = McGetDirSync(portNum, slot, "/BASLUS-?????DOTHACK", 0, 8, dirTbl);
 
     if (dirNum > 0) {
-        entryName = (char*)mcDirName[kUnifiedSaveDirIndex];
+        entryName = (char*)SaveDir(kUnifiedSaveDirIndex);
 
         for (i = 0; i < dirNum; i++) {
             sceMcTblGetDir* d = &dirTbl[i];
             if (strcmp((char*)d->EntryName, entryName + 1) == 0) {
                 totalA = 0;
 
-                imoq::CopyText(openname, mcDirName[kUnifiedSaveDirIndex]);
+                imoq::CopyText(openname, SaveDir(kUnifiedSaveDirIndex));
             chdir:
                 ret = sceMcChdir(portNum, slot, openname, 0);
                 if (ret == 0) {

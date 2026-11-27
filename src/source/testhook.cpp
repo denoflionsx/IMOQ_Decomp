@@ -48,10 +48,92 @@ enum SaveExtCheckError : int {
     kGameChangedByFailedLoad = -23,
 };
 
-bool failNextDataWrite = false;
+imoq::TestWriteFault pendingFault = imoq::TestWriteFault::None;
 
-// Player name written into saves made by tests, so later runs can find and reuse their slot
-constexpr char kTestSaveName[] = "IMOQ TEST";
+// Live allocations while the driver tracks them (TestHook::trackAllocs), by address
+struct AllocRecord {
+    void* adrs; // nullptr: empty; kFreed: a freed entry probing must pass over
+    unsigned int size;
+    void* caller;
+    int cycle;
+};
+constexpr int kAllocSlots = 16384;
+void* const kFreed = reinterpret_cast<void*>(1);
+AllocRecord allocRecords[kAllocSlots];
+
+unsigned int AllocSlot(void* adrs)
+{
+    return static_cast<unsigned int>(reinterpret_cast<upointer>(adrs) >> 4) * 2654435761u % kAllocSlots;
+}
+
+void ObserveAlloc(void* adrs, unsigned int size, void* caller)
+{
+    unsigned int slot = AllocSlot(adrs);
+    for (int probe = 0; probe < kAllocSlots; probe++, slot = (slot + 1) % kAllocSlots) {
+        AllocRecord& r = allocRecords[slot];
+        if (r.adrs == nullptr || r.adrs == kFreed || r.adrs == adrs) {
+            r = { adrs, size, caller, ccTestHook.allocCycle };
+            return;
+        }
+    }
+    ccTestHook.allocOverflow = 1;
+}
+
+void ObserveFree(void* adrs)
+{
+    unsigned int slot = AllocSlot(adrs);
+    for (int probe = 0; probe < kAllocSlots; probe++, slot = (slot + 1) % kAllocSlots) {
+        AllocRecord& r = allocRecords[slot];
+        if (r.adrs == nullptr) {
+            return;
+        }
+        if (r.adrs == adrs) {
+            r.adrs = kFreed;
+            return;
+        }
+    }
+}
+
+// Groups live allocations made in tracking cycles first..last by caller and reports the callers
+// holding the most bytes
+int AllocCensus(int first, int last)
+{
+    constexpr int kCallers = 64;
+    unsigned int callers[kCallers] = {};
+    int counts[kCallers] = {};
+    int bytes[kCallers] = {};
+    for (const AllocRecord& r : allocRecords) {
+        if (r.adrs == nullptr || r.adrs == kFreed || r.cycle < first || r.cycle > last) {
+            continue;
+        }
+        const unsigned int caller = static_cast<unsigned int>(reinterpret_cast<upointer>(r.caller));
+        int row = 0;
+        while (row < kCallers && callers[row] != caller && callers[row] != 0) {
+            row++;
+        }
+        if (row == kCallers) {
+            continue;
+        }
+        callers[row] = caller;
+        counts[row]++;
+        bytes[row] += r.size;
+    }
+    for (int out = 0; out < imoq::kAllocCensusRows; out++) {
+        int best = -1;
+        for (int row = 0; row < kCallers; row++) {
+            if (callers[row] && (best < 0 || bytes[row] > bytes[best])) {
+                best = row;
+            }
+        }
+        ccTestHook.censusCaller[out] = best >= 0 ? callers[best] : 0;
+        ccTestHook.censusCount[out] = best >= 0 ? counts[best] : 0;
+        ccTestHook.censusBytes[out] = best >= 0 ? bytes[best] : 0;
+        if (best >= 0) {
+            callers[best] = 0;
+        }
+    }
+    return kResultOk;
+}
 
 bool OpenCard(int slot)
 {
@@ -64,37 +146,16 @@ bool OpenCard(int slot)
     return made != 9 && made != 6;
 }
 
-// A slot tests may write: one holding an earlier test save, else the first empty slot. Returns -1
-// (and touches nothing) when every slot holds a player's save.
-int OpenTestSlot()
+// Saving checks use slot 1 of the test-only save directory (ccTestSaveDirActive), never the
+// player's; without that directory they refuse to run.
+bool OpenTestSlot()
 {
-    if (!OpenCard(0)) {
-        return -1;
-    }
-    int empty = -1;
-    for (int slot = 0; slot < imoq::kSaveSlotCount; slot++) {
-        const ccSaveDataInfo* info = saveSys->GetInfo(slot);
-        if (info->status == 1 && strcmp(info->name, kTestSaveName) == 0) {
-            saveSys->fileNum = slot;
-            return slot;
-        }
-        if (info->status != 1 && empty < 0) {
-            empty = slot;
-        }
-    }
-    saveSys->fileNum = empty;
-    return empty;
+    return ccTestSaveDirActive() && OpenCard(0);
 }
 
-// Writes saveData to the test slot under the test save name, keeping the player's name in memory
 int WriteTestSave()
 {
-    char name[sizeof(saveData->plName)];
-    imoq::CopyText(name, saveData->plName);
-    imoq::CopyText(saveData->plName, kTestSaveName);
-    const int result = saveSys->WriteSlot();
-    imoq::CopyText(saveData->plName, name);
-    return result;
+    return saveSys->WriteSlot();
 }
 
 int SaveExtCheck()
@@ -108,7 +169,7 @@ int SaveExtCheck()
     const int lateEvent = static_cast<int>(sizeof(saveData->eventFlag) / sizeof(slong)) + 88;
     const int lateStatus = static_cast<int>(sizeof(saveData->eventStatus)) + 10;
 
-    if (OpenTestSlot() < 0) {
+    if (!OpenTestSlot()) {
         return kNoTestSlot;
     }
     ccLearnKeyword(keyword);
@@ -192,9 +253,14 @@ int SaveFormatCheck()
     }
 
     imoq::Vector<unsigned char> buf(kSaveExtensionMaxBytes);
-    const int size = saveExt.Write(buf.data(), std::ssize(buf), 0x1234);
+    SaveStamp stamp;
+    stamp.generation = 7;
+    stamp.baseSum = 0x1234;
+    stamp.baseHash = 0x89ABCDEF;
+    const int size = saveExt.Write(buf.data(), std::ssize(buf), stamp);
     ccSaveExtension copy;
-    if (size <= 0 || copy.Read(buf.data(), size) != ccSaveExtension::ReadResult::Ok || !copy.hasBaseSum || copy.baseSum != 0x1234
+    if (size <= 0 || copy.Read(buf.data(), size) != ccSaveExtension::ReadResult::Ok || !copy.hasStamp || copy.stamp.baseSum != 0x1234
+        || copy.stamp.generation != 7 || copy.stamp.baseHash != 0x89ABCDEF
         || copy.tableValues.size() != saveExt.tableValues.size() || copy.eventSteps.size() != saveExt.eventSteps.size()) {
         return kRoundTripFailed;
     }
@@ -221,63 +287,171 @@ int SaveFormatCheck()
         return kNewFormatAccepted;
     }
 
-    if (saveExt.Write(buf.data(), 16, 0) >= 0) {
+    if (saveExt.Write(buf.data(), 16, stamp) >= 0) {
         return kOverflowAccepted;
     }
     return kResultOk;
 }
 
-// A save whose base write fails must leave the previous save loadable with its own extension, and
-// a load with an extension that cannot be read must fail without changing the game.
+// Extension status used by SaveRecoveryCheck: lives only in the save extension, so changing it
+// leaves the base save byte for byte the same
+int RecoveryStatusId()
+{
+    return static_cast<int>(sizeof(saveData->eventStatus)) + 20;
+}
+
+int Reload()
+{
+    return saveSys->ReadInfo() ? saveSys->ReadSlot() : 0;
+}
+
+int SaveWithFault(imoq::TestWriteFault fault)
+{
+    pendingFault = fault;
+    const int result = WriteTestSave();
+    pendingFault = imoq::TestWriteFault::None;
+    return result;
+}
+
+// Turns the test slot into one saved by a format 5 build: only copy 0, holding `status`
+bool MakeLegacySlot(int status)
+{
+    const int index = RecoveryStatusId() - static_cast<int>(sizeof(saveData->eventStatus));
+    imoq::Vector<unsigned int> v5;
+    for (unsigned int word : { 0x58514D49u, 5u, 0u, 0u, 0u, 0u, 0u }) { // header; keywords, steps, storage, enemies, event words
+        v5.push_back(word);
+    }
+    v5.push_back(index + 1); // event statuses
+    for (int i = 0; i <= index; i++) {
+        v5.push_back(i == index ? status : 0);
+    }
+    v5.push_back(0); // table values
+    v5.push_back(0); // key items
+    const int slot = saveSys->fileNum;
+    return ccMc->ExtDelete(kTestPort, slot, ccMcard::kExtCommit) == 0 && ccMc->ExtDelete(kTestPort, slot, 1) == 0
+        && ccMc->ExtWrite(kTestPort, slot, 0, v5.data(), std::ssize(v5) * 4) == 0;
+}
+
+// One SaveRecoveryCheck save: the extension status it stores, the write made to fail, and the status
+// a reload must then show
+struct RecoveryStep {
+    int value;
+    imoq::TestWriteFault fault;
+    bool changeBase; // also change the base save
+    int expect;
+};
+
+// Each step saves with a write made to fail (or not) and checks what a reload sees: the previous
+// save while the new base save is not on the card, the new one once it is.
 int SaveRecoveryCheck()
 {
-    const int status = static_cast<int>(sizeof(saveData->eventStatus)) + 20;
-    if (OpenTestSlot() < 0) {
+    const int status = RecoveryStatusId();
+    if (!OpenTestSlot()) {
         return kNoTestSlot;
     }
-    ccSetEventStatus(status, 11);
-    if (WriteTestSave() != 0x101C) {
-        return kWriteFailed;
-    }
-
-    ccSetEventStatus(status, 22);
-    failNextDataWrite = true;
-    const int failed = WriteTestSave();
-    failNextDataWrite = false;
-    if (failed == 0x101C) {
-        return kFailedSaveNotReported;
-    }
-    if (!saveSys->ReadInfo() || saveSys->ReadSlot() != 0x1017 || ccEventStatus(status) != 11) {
-        return kFailedSaveNotRecovered;
-    }
-
-    // Both extension copies from a newer build: the load must fail and leave the game as it was
-    const unsigned int future[] = { 0x58514D49, 99, 0 };
-    for (int copy = 0; copy < 2; copy++) {
-        if (ccMc->ExtWrite(kTestPort, saveSys->fileNum, copy, future, sizeof(future)) != 0) {
-            return kWriteFailed;
+    game->gameCntStop = 1; // keep play time, and so the base save, unchanged between saves
+    const RecoveryStep steps[] = {
+        { 11, imoq::TestWriteFault::None, false, 11 },
+        { 12, imoq::TestWriteFault::None, false, 12 },     // same base save, new extension
+        { 13, imoq::TestWriteFault::Extension, false, 12 },
+        { 14, imoq::TestWriteFault::Data, false, 12 },     // same base save: the other copy holds 14
+        { 19, imoq::TestWriteFault::Extension, false, 12 }, // and must not displace the committed copy
+        { 15, imoq::TestWriteFault::SlotTable, true, 15 }, // base written, table not
+        { 16, imoq::TestWriteFault::Commit, true, 16 },    // base and table written, commit record not
+        { 17, imoq::TestWriteFault::Extension, false, 16 }, // must not overwrite the live copy
+        { 18, imoq::TestWriteFault::None, true, 18 },
+    };
+    int result = kResultOk;
+    ccTestHook.checkStep = 0;
+    for (const RecoveryStep& step : steps) {
+        ccTestHook.checkStep = ccTestHook.checkStep + 1;
+        ccSetEventStatus(status, step.value);
+        if (step.changeBase) {
+            saveData->playTime += 60;
+        }
+        const int saved = SaveWithFault(step.fault);
+        ccTestHook.checkDetail = saved << 16;
+        if ((saved == 0x101C) != (step.fault == imoq::TestWriteFault::None)) {
+            result = kFailedSaveNotReported;
+            break;
+        }
+        const int loaded = Reload();
+        ccTestHook.checkDetail = loaded << 16 | (ccEventStatus(status) & 0xFFFF);
+        if (loaded != 0x1017 || ccEventStatus(status) != step.expect) {
+            result = kFailedSaveNotRecovered;
+            break;
         }
     }
-    ccSetEventStatus(status, 33);
-    if (saveSys->ReadSlot() == 0x1017) {
-        return kUnreadableExtensionLoaded;
+
+    // A slot from a format 5 build loads its copy, and a first save that fails short leaves it so
+    if (result == kResultOk) {
+        ccTestHook.checkStep = 100;
     }
-    if (ccEventStatus(status) != 33) {
-        return kGameChangedByFailedLoad;
+    if (result == kResultOk && (!MakeLegacySlot(50) || Reload() != 0x1017 || ccEventStatus(status) != 50)) {
+        result = kOldFormatMisread;
+    }
+    if (result == kResultOk) {
+        ccTestHook.checkStep = 101;
+        ccSetEventStatus(status, 51);
+        const int saved = SaveWithFault(imoq::TestWriteFault::Extension);
+        const int loaded = Reload();
+        imoq::Vector<unsigned char> buf(kSaveExtensionMaxBytes);
+        const int c0 = ccMc->ExtRead(kTestPort, saveSys->fileNum, 0, buf.data(), std::ssize(buf));
+        const int c1 = ccMc->ExtRead(kTestPort, saveSys->fileNum, 1, buf.data(), std::ssize(buf));
+        const int cc = ccMc->ExtRead(kTestPort, saveSys->fileNum, ccMcard::kExtCommit, buf.data(), std::ssize(buf));
+        ccTestHook.checkDetail = (loaded & 0xFFFF) << 16 | (c0 & 0xF) << 8 | (c1 & 0xF) << 4 | (cc & 0xF);
+        if (saved == 0x101C || loaded != 0x1017 || ccEventStatus(status) != 50) {
+            result = kFailedSaveNotRecovered;
+        }
     }
 
-    // Saving again replaces the unreadable copies (the slot stays usable)
-    if (WriteTestSave() != 0x101C || !saveSys->ReadInfo() || saveSys->ReadSlot() != 0x1017 || ccEventStatus(status) != 33) {
-        return kFailedSaveNotRecovered;
+    // A committed copy from a newer build must fail the load, even with the older copy beside it
+    if (result == kResultOk) {
+        ccTestHook.checkStep = 102;
+        ccSetEventStatus(status, 52);
+        const unsigned int future[] = { 0x58514D49, 99, 0 };
+        if (WriteTestSave() != 0x101C || Reload() != 0x1017 || ccEventStatus(status) != 52) {
+            result = kWriteFailed;
+        }
+        else {
+            for (int copy = 0; copy < 2; copy++) {
+                ccSaveExtension probe;
+                imoq::Vector<unsigned char> buf(kSaveExtensionMaxBytes);
+                const int size = ccMc->ExtRead(kTestPort, saveSys->fileNum, copy, buf.data(), std::ssize(buf));
+                if (size > 0 && probe.Read(buf.data(), size) == ccSaveExtension::ReadResult::Ok && probe.hasStamp) {
+                    ccMc->ExtWrite(kTestPort, saveSys->fileNum, copy, future, sizeof(future)); // newest copy last wins
+                }
+            }
+            ccSetEventStatus(status, 53);
+            if (saveSys->ReadSlot() == 0x1017) {
+                result = kUnreadableExtensionLoaded;
+            }
+            else if (ccEventStatus(status) != 53) {
+                result = kGameChangedByFailedLoad;
+            }
+            ccTestHook.checkDetail = 0x5302;
+        }
     }
-    return kResultOk;
+
+    // Saving again makes the slot usable
+    if (result == kResultOk) {
+        ccTestHook.checkStep = 103;
+        const int saved = WriteTestSave();
+        const int loaded = Reload();
+        ccTestHook.checkDetail = (saved & 0xFFFF) << 16 | (loaded & 0xFFFF);
+        if (saved != 0x101C || loaded != 0x1017) {
+            result = kFailedSaveNotRecovered;
+        }
+    }
+    game->gameCntStop = 0;
+    return result;
 }
 
 int RunCommand(imoq::TestCommand command, int arg)
 {
     switch (command) {
     case imoq::TestCommand::Save:
-        return OpenTestSlot() >= 0 ? WriteTestSave() : kNoTestSlot;
+        return OpenTestSlot() ? WriteTestSave() : kNoTestSlot;
     case imoq::TestCommand::Load:
         return OpenCard(arg) ? saveSys->ReadSlot() : kNoSaveDirectory;
     case imoq::TestCommand::SaveExtCheck:
@@ -320,6 +494,8 @@ int RunCommand(imoq::TestCommand command, int arg)
         ccMenu->mode = 0;
         ccMenu->firstTime = 1;
         return kResultOk;
+    case imoq::TestCommand::AllocCensus:
+        return AllocCensus(arg & 0xFFFF, arg >> 16);
     case imoq::TestCommand::SaveFormatCheck:
         return SaveFormatCheck();
     case imoq::TestCommand::SaveRecoveryCheck:
@@ -338,13 +514,18 @@ int RunCommand(imoq::TestCommand command, int arg)
 
 } // namespace
 
-bool ccTestFailDataWrite()
+bool ccTestFailWrite(imoq::TestWriteFault fault)
 {
-    if (!failNextDataWrite) {
+    if (pendingFault == imoq::TestWriteFault::None || pendingFault != fault) {
         return false;
     }
-    failNextDataWrite = false;
+    pendingFault = imoq::TestWriteFault::None;
     return true;
+}
+
+bool ccTestSaveDirActive()
+{
+    return ccTestArmed() && ccTestHook.testSaveDir;
 }
 
 bool ccTestArmed()
@@ -385,6 +566,10 @@ bool ccTestBootLoadSlot()
 void ccTestTick()
 {
     ccTestHook.frames = ccTestHook.frames + 1;
+    if (ccTestArmed() && ccTestHook.trackAllocs && !ccAllocObserver) {
+        ccAllocObserver = ObserveAlloc;
+        ccFreeObserver = ObserveFree;
+    }
     ccTestHook.heapUsed = ccHeap::useSize;
 }
 
