@@ -93,9 +93,9 @@ public:
     }
 }; /* size 0x18 */
 
+// Particle pools for gameplay and streamed cutscenes; a full pool drops new particles.
 ccParticle particles[2000];
 ccParticle particlesStr[150];
-void* particleCcsAdrs[245];
 
 // Sync 2: head height; 3: half height
 
@@ -112,7 +112,7 @@ int ccCheckCameraDeg(float* pos, short pdeg);
 
 static sceVu0FVECTOR oneVector = { 1.0f, 1.0f, 1.0f, 0.0f };
 
-static const P_CCS particleCcsAnmTbl[245] = {
+static const P_CCS particleCcsAnmTbl[] = {
     { "particle", "EFF_x000" },    { "particle", "EFF_x001" },   { "particle", "EFF_x002" },    { "particle", "EFF_x003" },    { "particle", "EFF_x004" },
     { "particle", "EFF_x005" },    { "particle", "EFF_x006" },   { "particle", "EFF_x007" },    { "particle", "EFF_x008" },    { "particle", "EFF_x009" },
     { "particle", "EFF_x010" },    { "particle", "EFF_x011" },   { "particle", "CMP_x012" },    { "particle", "CMP_x013a" },   { "particle", "CMP_x013b" },
@@ -163,6 +163,7 @@ static const P_CCS particleCcsAnmTbl[245] = {
     { "particle", "CLT_x007c4" },  { "particle", "CLT_x007c5" }, { "particle", "CLT_x061" },    { "particle", "CLT_x061c1" },  { "particle", "CLT_x061c2" },
     { "particle", "CLT_x061c3" },  { "particle", "CLT_x061c4" }, { "particle", "CLT_x061c5" },  { "particle", "CLT_x300" },    { "particle", "CLT_x300c1" },
 };
+void* particleCcsAdrs[std::size(particleCcsAnmTbl)];
 
 sceVu0FVECTOR Polyhedron82Table[42] = {
     { 0.0f, 0.0f, -1.414214f, 1.0f },
@@ -2181,11 +2182,11 @@ void ccParticleCtrl::InitParticleCtrl(int sw)
 
     if (sw) {
         pWork = particlesStr;
-        pMax = 150;
+        pMax = std::ssize(particlesStr);
     }
     else {
         pWork = particles;
-        pMax = 2000;
+        pMax = std::ssize(particles);
     }
 
     gNum = 0;
