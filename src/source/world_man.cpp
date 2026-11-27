@@ -1,3 +1,6 @@
+#include "source/constants.h"
+#include <algorithm>
+#include <span>
 #include "imoq/text.h"
 #include "source/world_man.h"
 #include "system/fade.h"
@@ -316,6 +319,41 @@ WORDPARAM word_c4[] = {
     { "Frontline", 294, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },    { "Den", 295, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
     { "Knights", 301, 930, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
+
+// Keyword tables by part (0, 1, 2) for each volume; a keyword ID belongs to one table.
+static const struct {
+    std::span<WORDPARAM> words;
+    int part;
+} wordTables[] = {
+    { word_a1, 0 }, { word_b1, 1 }, { word_c1, 2 }, { word_a2, 0 }, { word_b2, 1 }, { word_c2, 2 },
+    { word_a3, 0 }, { word_b3, 1 }, { word_c3, 2 }, { word_a4, 0 }, { word_b4, 1 }, { word_c4, 2 },
+};
+
+static WORDPARAM* FindWord(int id, int part)
+{
+    for (const auto& table : wordTables) {
+        if (part >= 0 && table.part != part) {
+            continue;
+        }
+        for (WORDPARAM& word : table.words) {
+            if (word.ID == id) {
+                return &word;
+            }
+        }
+    }
+    return 0;
+}
+
+int ccKeywordIdLimit()
+{
+    int limit = imoq::kKeywordCount;
+    for (const auto& table : wordTables) {
+        for (const WORDPARAM& word : table.words) {
+            limit = std::max(limit, word.ID + 1);
+        }
+    }
+    return limit;
+}
 
 WORLD_MAN* worldman = new WORLD_MAN;
 
@@ -2715,206 +2753,12 @@ void WORLD_MAN::Get2DMapInfo(int* data)
 
 WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
 {
-    WORDPARAM* res;
-    WORDPARAM* top = nullptr;
-    int i;
-    int num = 0;
-
-    switch (part) {
-    case 0:
-        top = word_a1;
-        num = sizeof(word_a1) / sizeof(WORDPARAM);
-        break;
-    case 1:
-        top = word_b1;
-        num = sizeof(word_b1) / sizeof(WORDPARAM);
-        break;
-    case 2:
-        top = word_c1;
-        num = sizeof(word_c1) / sizeof(WORDPARAM);
-        break;
-    }
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-
-    switch (part) {
-    case 0:
-        top = word_a2;
-        num = sizeof(word_a2) / sizeof(WORDPARAM);
-        break;
-    case 1:
-        top = word_b2;
-        num = sizeof(word_b2) / sizeof(WORDPARAM);
-        break;
-    case 2:
-        top = word_c2;
-        num = sizeof(word_c2) / sizeof(WORDPARAM);
-        break;
-    }
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-
-    switch (part) {
-    case 0:
-        top = word_a3;
-        num = sizeof(word_a3) / sizeof(WORDPARAM);
-        break;
-    case 1:
-        top = word_b3;
-        num = sizeof(word_b3) / sizeof(WORDPARAM);
-        break;
-    case 2:
-        top = word_c3;
-        num = sizeof(word_c3) / sizeof(WORDPARAM);
-        break;
-    }
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-
-    switch (part) {
-    case 0:
-        top = word_a4;
-        num = sizeof(word_a4) / sizeof(WORDPARAM);
-        break;
-    case 1:
-        top = word_b4;
-        num = sizeof(word_b4) / sizeof(WORDPARAM);
-        break;
-    case 2:
-        top = word_c4;
-        num = sizeof(word_c4) / sizeof(WORDPARAM);
-        break;
-    }
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-
-    return 0;
+    return FindWord(id, part);
 }
 
 WORDPARAM* WORLD_MAN::GetWordParamPtr(int id)
 {
-    WORDPARAM* res;
-    WORDPARAM* top;
-    int i;
-    int num = 0;
-
-    top = word_a1;
-    num = sizeof(word_a1) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-    top = word_b1;
-    num = sizeof(word_b1) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-    top = word_c1;
-    num = sizeof(word_c1) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-
-    top = word_a2;
-    num = sizeof(word_a2) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-    top = word_b2;
-    num = sizeof(word_b2) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-    top = word_c2;
-    num = sizeof(word_c2) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-
-    top = word_a3;
-    num = sizeof(word_a3) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-    top = word_b3;
-    num = sizeof(word_b3) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-    top = word_c3;
-    num = sizeof(word_c3) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-
-    top = word_a4;
-    num = sizeof(word_a4) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-    top = word_b4;
-    num = sizeof(word_b4) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-    top = word_c4;
-    num = sizeof(word_c4) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            res = &top[i];
-            return res;
-        }
-    }
-
-    return 0;
+    return FindWord(id, -1);
 }
 
 WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
@@ -3060,98 +2904,13 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
 
 int WORLD_MAN::GetWordParamPart(int id)
 {
-    WORDPARAM* top;
-    int i;
-    int num = 0;
-
-    top = word_a1;
-    num = sizeof(word_a1) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 0;
+    for (const auto& table : wordTables) {
+        for (const WORDPARAM& word : table.words) {
+            if (word.ID == id) {
+                return table.part;
+            }
         }
     }
-    top = word_b1;
-    num = sizeof(word_b1) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 1;
-        }
-    }
-    top = word_c1;
-    num = sizeof(word_c1) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 2;
-        }
-    }
-
-    top = word_a2;
-    num = sizeof(word_a2) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 0;
-        }
-    }
-    top = word_b2;
-    num = sizeof(word_b2) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 1;
-        }
-    }
-    top = word_c2;
-    num = sizeof(word_c2) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 2;
-        }
-    }
-
-    top = word_a3;
-    num = sizeof(word_a3) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 0;
-        }
-    }
-    top = word_b3;
-    num = sizeof(word_b3) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 1;
-        }
-    }
-    top = word_c3;
-    num = sizeof(word_c3) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 2;
-        }
-    }
-
-    top = word_a4;
-    num = sizeof(word_a4) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 0;
-        }
-    }
-    top = word_b4;
-    num = sizeof(word_b4) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 1;
-        }
-    }
-    top = word_c4;
-    num = sizeof(word_c4) / sizeof(WORDPARAM);
-    for (i = 0; i < num; i++) {
-        if (id == top[i].ID) {
-            return 2;
-        }
-    }
-
     return -1;
 }
 
