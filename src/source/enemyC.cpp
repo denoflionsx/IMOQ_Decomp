@@ -8,6 +8,7 @@
 #include "system/libccs2.h"
 
 #include "libvu0.h"
+#include <iterator>
 
 class ccEnemyC : public ccEnemy {
 public:
@@ -462,7 +463,7 @@ void ccEnemyC::exclusive()
     switch (eneType) {
     case 3:
         if (actNum == 5 && (actCnt & 1)) {
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < std::ssize(wheelPos); i++) {
                 sceVu0CopyMatrix(lmat, anm->lwMatrix);
 
                 sceVu0CopyVector(lpos, wheelPos[i]);

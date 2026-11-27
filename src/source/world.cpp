@@ -26,6 +26,7 @@
 #include "system/sysblt.h"
 #include "source/vector.h"
 #include "source/ccSaveData.h"
+#include <iterator>
 
 class FIELDMAPICON {
 public:
@@ -1593,7 +1594,7 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
     int circleX;
     int circleY;
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(fobj); i++) {
         for (j = 0; j < 40; j++) {
             if (fobj[i][j]) {
                 if (fobj[i][j]->type == 3) {
@@ -2079,7 +2080,7 @@ void WORLD::Quit()
     delete cmnEff;
 
     if (worldman->GetWeather() == 2 || worldman->GetWeather() == 3) {
-        for (i = 0; i < 50; i++) {
+        for (i = 0; i < std::ssize(rain); i++) {
             delete rain[i].eff;
             delete rain[i].mark;
         }
@@ -2092,7 +2093,7 @@ void WORLD::Quit()
         delete thunder.eff[3];
     }
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(chip); i++) {
         for (j = 0; j < 40; j++) {
             delete chip[i][j];
             if (fobj[i][j] != 0) {
@@ -2101,7 +2102,7 @@ void WORLD::Quit()
         }
     }
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(fcover); i++) {
         for (j = 0; j < 40; j++) {
             if (fcover[i][j] != 0) {
                 delete fcover[i][j];
@@ -2109,7 +2110,7 @@ void WORLD::Quit()
         }
     }
 
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < std::ssize(fobj2); i++) {
         if (fobj2[i] != 0) {
             delete fobj2[i];
         }
@@ -2134,13 +2135,13 @@ void WORLD::Quit()
 
     if (worldman->GetTime() == 2 || isHacked == 3 || saveData->crisis == 1) {
         if (worldman->GetFieldType() != 9) {
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < std::ssize(firefly); i++) {
                 delete firefly[i];
             }
         }
     }
     if (worldman->GetFieldType() == 9) {
-        for (i = 0; i < 15; i++) {
+        for (i = 0; i < std::ssize(firefly2); i++) {
             delete firefly2[i];
         }
     }
@@ -2150,13 +2151,13 @@ void WORLD::Quit()
     delete texChunk;
 
     if (worldman->GetWeather() == 4 || worldman->GetWeather() == 5) {
-        for (i = 0; i < 200; i++) {
+        for (i = 0; i < std::ssize(snow); i++) {
             delete snow[i];
         }
     }
 
     if (fieldType == 0) {
-        for (i = 0; i < 200; i++) {
+        for (i = 0; i < std::ssize(snow); i++) {
             delete snow[i];
         }
     }
@@ -2217,7 +2218,7 @@ void WORLD::SetRainEffect()
 {
     int i;
     int j;
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(rain); i++) {
         j = fieldrand(4000) / 1000;
         switch (j) {
         case 0:
@@ -2334,7 +2335,7 @@ void WORLD::Init()
 
     effccs = ccStream::GetCCSAdrs("field_eff");
     lensflare = new LENSFLARE(effccs);
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(rain); i++) {
         rain[i].eff = 0;
         rain[i].mark = 0;
     }
@@ -2344,20 +2345,20 @@ void WORLD::Init()
     thunder.eff[2] = 0;
     thunder.eff[3] = 0;
     field->SetCCS(ccs);
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(fobj); i++) {
         for (j = 0; j < 40; j++) {
             fobj[i][j] = 0;
             chip[i][j] = 0;
         }
     }
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(fcover); i++) {
         for (j = 0; j < 40; j++) {
             fcover[i][j] = 0;
         }
     }
 
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < std::ssize(fobj2); i++) {
         fobj2[i] = 0;
     }
 
@@ -2497,7 +2498,7 @@ void WORLD::Init()
         break;
     }
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(chip); i++) {
         for (j = 0; j < 40; j++) {
             chip[i][j] = new FIELD_MESH;
             chip[i][j]->SetParent(field);
@@ -2508,13 +2509,13 @@ void WORLD::Init()
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < std::ssize(snow); i++) {
         snow[i] = 0;
     }
 
     if (worldman->GetWeather() == 4 || worldman->GetWeather() == 5) {
         if (worldman->GetWeather() == 5) {
-            for (i = 0; i < 200; i++) {
+            for (i = 0; i < std::ssize(snow); i++) {
                 snow[i] = new SNOW(ccs, 1);
             }
         }
@@ -2710,7 +2711,7 @@ void WORLD::Generate()
     }
 
     cc3d->GetAmbient(ambient);
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(chip); i++) {
         for (j = 0; j < 40; j++) {
             chip[i][j]->SetClump(ccs, BaseMeshName[fieldType].p[0]);
         }
@@ -2797,7 +2798,7 @@ void WORLD::Generate()
     SetCover();
     for (;;) {
         for (j = 0; j < 40; j++) {
-            for (i = 0; i < 40; i++) {
+            for (i = 0; i < std::ssize(field->check); i++) {
                 if (!field->check[i][j] && !field->check[i + 1][j] && !field->check[i][j + 1] && !field->check[i + 1][j + 1] && fieldrand(100) > 95) {
                     field->CalcWorldMeshPosition(startPos, i, j);
                     if (!worldman->IsProtectArea()) {
@@ -2840,7 +2841,7 @@ found:
     }
 
     if ((worldman->GetTime() == 2 || isHacked == 3 || saveData->crisis == 1) && worldman->GetFieldType() != 9) {
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < std::ssize(firefly); i++) {
             firefly[i] = new FIREFLY;
             flag = 1;
             while (flag) {
@@ -2861,7 +2862,7 @@ found:
     }
 
     if (worldman->GetFieldType() == 9) {
-        for (i = 0; i < 15; i++) {
+        for (i = 0; i < std::ssize(firefly2); i++) {
             j = fieldrand(2000) - 1000;
             dirc[0] = j / 1000.0f;
             j = fieldrand(2000) - 1000;
@@ -3121,7 +3122,7 @@ void WORLD::DrawRain()
     static int seflag = 0;
 
     cameraGetPos(cpos, 1);
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(rain); i++) {
         if (!rain[i].flag) {
             x = fieldrand(3000) - 1500;
             y = fieldrand(3000) - 1500;
@@ -3224,10 +3225,10 @@ void WORLD::DrawSnow()
 
     if (weather == 4 || weather == 5) {
         if (weather == 5) {
-            for (i = 0; i < 200; i++) {
+            for (i = 0; i < std::ssize(snow); i++) {
                 snow[i]->Move();
             }
-            for (i = 0; i < 200; i++) {
+            for (i = 0; i < std::ssize(snow); i++) {
                 snow[i]->Draw();
             }
         }
@@ -3352,7 +3353,7 @@ void WORLD::DrawEffect()
                 return;
             }
 
-            for (i = 0; i < 15; i++) {
+            for (i = 0; i < std::ssize(firefly2); i++) {
                 firefly2[i]->Move();
                 firefly2[i]->Draw();
             }
@@ -3362,7 +3363,7 @@ void WORLD::DrawEffect()
                 return;
             }
 
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < std::ssize(firefly); i++) {
                 firefly[i]->Move();
                 firefly[i]->Draw();
             }
@@ -3610,7 +3611,7 @@ void WORLD::SetCenter(float x, float y)
 
     field->mx = x / 600.0f;
     field->my = y / 600.0f;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(chip); i++) {
         for (j = 0; j < 40; j++) {
             chip[i][j]->RelocateMesh(i, j);
         }
@@ -3892,7 +3893,7 @@ void WORLD::SetSpecialObj()
     }
 
     for (j = 0; j < 40; j++) {
-        for (i = 0; i < 40; i++) {
+        for (i = 0; i < std::ssize(fobj); i++) {
             result.entries.clear();
             if (fobj[i][j]) {
                 if (fobj[i][j]->anm) {
@@ -3920,7 +3921,7 @@ void WORLD::SetSpecialObj()
 
     if (worldman->GetFieldType() == 7) {
         for (j = 0; j < 40; j++) {
-            for (i = 0; i < 40; i++) {
+            for (i = 0; i < std::ssize(fobj); i++) {
                 if (fobj[i][j]) {
                     result.entries.clear();
                     if (fobj[i][j]->anm) {
@@ -3972,7 +3973,7 @@ void WORLD::SetMagicCircle()
 
     cNum = 0;
     circleNum = 12;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(circle); i++) {
         circle[i] = 0;
     }
 
@@ -3999,7 +4000,7 @@ void WORLD::SetMagicCircle()
     }
 
     if (game->field != 0) {
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < std::ssize(circle); i++) {
             circle[i] = 1;
         }
     }
@@ -4071,7 +4072,7 @@ void WORLD::SetCover()
     int t;
     float z;
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(field->check2); i++) {
         for (j = 0; j < 40; j++) {
             if (field->check2[i][j] != 1 && field->check3[i][j] == 0) {
                 t = fieldrand(4);

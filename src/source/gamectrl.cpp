@@ -290,7 +290,7 @@ void ccThGameCtrl(ccTscb* tsm)
                     ib = 1;
                 }
                 else {
-                    for (i = 0; i < 3; i++) {
+                    for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
                         if (ccPartyManager.memberChar[i]) {
                             if (ccCheckInAreaCmnd(ccPartyManager.memberChar[i], 0xE0, 6, game->GetInBattleDist())) {
                                 ib = 1;
@@ -731,7 +731,7 @@ ccChar* ccSelectTarget(int f)
     if (ccCheckTarget(plw.pw)) {
         con = plw.pw->GetCondition();
         if (!con->dead && !con->sleep && !con->confusion && !con->charm && !con->paralysis) {
-            for (i = 0; i < 8; i++) {
+            for (i = 0; i < std::ssize(ct1); i++) {
                 ct1[i] = 0;
                 ct2[i] = 0;
             }

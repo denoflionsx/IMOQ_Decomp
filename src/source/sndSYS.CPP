@@ -67,6 +67,7 @@ public:
 }; /* size 0x40 */
 
 #include "source/player.h"
+#include <iterator>
 
 static int seNum;
 static int sifDmaFalse;
@@ -135,7 +136,7 @@ ccSound::ccSound()
     standby = 0;
     gameStart = 0;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < std::ssize(sdRemote); i++) {
         sdRemote[i] = 0;
         sdData[i] = 0;
     }
@@ -146,7 +147,7 @@ ccSound::ccSound()
     iopSQAddrOld = -1;
     loadFlag = 0;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < std::ssize(loopID); i++) {
         loopID[i] = -1;
     }
     sndDebugFlag = 0;
@@ -167,7 +168,7 @@ ccSound::ccSound()
     tobjFlag = 0;
     playtype = 0;
     stageParam = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(selWordsBuf); i++) {
         selWordsBuf[i].charType = -1;
         selWordsBuf[i].skillID = -1;
     }
@@ -408,7 +409,7 @@ void ccSound::sdCommand()
     int num;
     unsigned short mvolL;
     unsigned short mvolR;
-    for (num = 0; num < 8; num++) {
+    for (num = 0; num < std::ssize(sdRemote); num++) {
         command = sdRemote[num];
         switch (command) {
         case 1:
@@ -576,7 +577,7 @@ void ccSndInit()
 
     spuInit();
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(hdSynPortVol); i++) {
         hdSynPortVol[i] = 0x100;
         hdSynPortVolR[i] = 0x100;
     }
@@ -775,7 +776,7 @@ int ccSndSQLoad(int param)
         }
         else if (worldman->GetTownType() > 0) {
             ccSnd->stageParam = 3;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < std::ssize(ccSnd->free); i++) {
                 ccSnd->free[i] = 0;
             }
         }
@@ -799,7 +800,7 @@ int ccSndSQLoad(int param)
         }
         if (game->field == 0xF) {
             ccSnd->stageParam = 2;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < std::ssize(ccSnd->free); i++) {
                 ccSnd->free[i] = 0;
             }
         }
@@ -957,7 +958,7 @@ int ccSndSQLoad(int param)
     ccPortVolSet(2, hdSynPortVol[2]);
     ccPortVolSet(3, hdSynPortVol[3]);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(sqStatus); i++) {
         sqStatus[i] = -1;
     }
 
@@ -1041,7 +1042,7 @@ void ccSoundRpc(void* data)
     while (1) {
         tsm->Breath(1);
 
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < std::ssize(cmdBuff); i++) {
             cmdBuff[i] = -1;
         }
         cmdNum = 0;
@@ -1097,7 +1098,7 @@ static void sqStatusGet()
 
     sqPortStatus = ccSndCmd3(0x8090, 0);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(sqStatus); i++) {
         if (sqStatus[i] == 2) {
             sqStatus[i] = 2;
         }
@@ -1129,7 +1130,7 @@ void ccSound::initAfterLoad()
 {
     int i;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < std::ssize(loopID); i++) {
         loopID[i] = -1;
     }
 }
@@ -1438,7 +1439,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     ccPortVolSet(2, hdSynPortVol[2]);
     ccPortVolSet(3, hdSynPortVol[3]);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(sqStatus); i++) {
         sqStatus[i] = -1;
     }
 
@@ -1532,7 +1533,7 @@ void ccSound::strSeInit(int code)
 
     strsndtbl = ccGetStreamSound(code);
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(loopNum); i++) {
         loopNum[i][0] = -1;
         loopNum[i][1] = -1;
     }
@@ -1542,7 +1543,7 @@ void ccSound::strSeEnd()
 {
     int i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(loopNum); i++) {
         if (loopNum[i][0] >= 0) {
             ccSeOffLoop(loopNum[i][1], loopNum[i][0]);
             loopNum[i][0] = -1;

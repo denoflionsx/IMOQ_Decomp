@@ -9,6 +9,7 @@
 #include "system/system.h"
 
 #include "source/area01.h"
+#include <iterator>
 
 STATIC_MODEL_INFO EA_MODELTABLE01[7] = {
     { 1, "MDL_se1_1fl1", 1, "DMY_se1_1fl1pos", 100000.0f }, { 2, "MDL_se1_1o_1", 1, "DMY_se1_1o_1pos", 100000.0f },
@@ -45,10 +46,10 @@ EVENTAREA01::EVENTAREA01()
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -112,7 +113,7 @@ EVENTAREA01::EVENTAREA01()
         "DMY_effpoint01", "DMY_effpoint02", "DMY_effpoint03", "DMY_effpoint04", "DMY_effpoint05", "DMY_effpoint06", "DMY_effpoint07",
     };
 
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < std::ssize(eff); i++) {
         eff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
         eff[i]->prim = eff[i]->GetPrim() & ~(ulong)0x20;
         effCnt[i] = fieldrand(eff[i]->patNum);
@@ -120,7 +121,7 @@ EVENTAREA01::EVENTAREA01()
         effLife2[i] = fieldrand(15) + 1;
     }
 
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < std::ssize(effPosName); i++) {
         ccDummyPosChunk* dmyPos = (ccDummyPosChunk*)GetChunk(ccs, effPosName[i]);
         sceVu0CopyVector(effPos[i], dmyPos->pos);
     }
@@ -129,7 +130,7 @@ EVENTAREA01::EVENTAREA01()
 EVENTAREA01::~EVENTAREA01()
 {
     int i;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < std::ssize(eff); i++) {
         delete eff[i];
     }
 }
@@ -227,7 +228,7 @@ void EVENTAREA01::Draw()
     }
 
     worldman->SetActiveLayer(3);
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < std::ssize(effLife); i++) {
         if (effLife[i] == 0) {
             eff[i]->Draw(effPos[i], fieldrand(eff[i]->patNum));
             effLife2[i]--;

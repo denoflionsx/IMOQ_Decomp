@@ -16,6 +16,7 @@
 #include "source/menu.h"
 #include "source/menuwin.h"
 #include "source/msgtbl.h"
+#include <iterator>
 
 STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
     { 0, "MDL_se2_1fl1", 0, 0, 100000.0f },
@@ -49,10 +50,10 @@ EVENTAREA03::EVENTAREA03()
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -217,15 +218,15 @@ EVENTAREA03B::EVENTAREA03B()
 {
     int i;
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     lgtAnm = 0;
     lightNum = 0;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::ssize(bg); i++) {
         bg[i] = 0;
     }
 }

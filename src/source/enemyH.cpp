@@ -4,6 +4,7 @@
 #include "system/libccs2.h"
 #include "source/enemy.h"
 #include "source/enemy_cleanup.h"
+#include <iterator>
 
 class ccEnemyH : public ccEnemy {
 public:
@@ -103,7 +104,7 @@ static void ccDestEnemyH(ccEntryObj* obj)
     ccDeleteEnemyResource(dc);
 
     ccEnemyBreath* br;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(gw->br); i++) {
         br = gw->br[i];
         ccDeleteEnemyResource(br);
     }
@@ -145,12 +146,12 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
     }
 
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(br); i++) {
         br[i] = 0;
     }
 
     if (eneType == 3 || eneType == 4) {
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < std::ssize(br); i++) {
             br[i] = new ccEnemyBreath;
             if (br[i]) {
                 bi = &ehkBreathInfo[i];
@@ -359,7 +360,7 @@ void ccEnemyH::exclEHK()
     ccEnemyBrParam* bp;
     int i;
     if (dispSW) {
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < std::ssize(br); i++) {
             br[i]->ctrlBreath();
         }
 

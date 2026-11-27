@@ -2,6 +2,7 @@
 #include "source/player.h"
 #include "source/spc.h"
 #include "source/spcchar.h"
+#include <iterator>
 
 ccParty ccPartyManager;
 int partyStrategy;
@@ -24,7 +25,7 @@ int ccParty::AddMember(int spcID)
 {
     int i;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(memberID); i++) {
         if (memberID[i] == -1) {
             memberChar[i] = inviteSpc(spcID);
 
@@ -60,7 +61,7 @@ int ccParty::CheckMemberID(int spcID)
 {
     int i;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(memberID); i++) {
         if (memberID[i] == (unsigned short)spcID) {
             return i;
         }

@@ -10,6 +10,7 @@
 
 #include "math.h"
 #include "string.h"
+#include <iterator>
 
 void NSPLINE::PreCalc()
 {
@@ -118,7 +119,7 @@ FIREFLY::~FIREFLY()
     for (i = 0; i < 3; i++) {
         delete spark[i];
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(blur); i++) {
         delete blur[i];
     }
     delete pathX1;
@@ -144,7 +145,7 @@ void FIREFLY::Init(ccStream* c, char* name, char* name2, int l)
 
     eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF(name, 0), 1);
     eff->prim = eff->GetPrim() & ~(ulong)0x20;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(blur); i++) {
         blur[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF(name2, 0), 1);
         blur[i]->scaleX = scale;
         blur[i]->scaleY = scale;
@@ -208,7 +209,7 @@ void FIREFLY::Init(ccStream* c, int l)
 
     sleep = 6;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(blur); i++) {
         blur[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfzdigi1", 0), 1);
         blur[i]->scaleX = 2.4f;
         blur[i]->scaleY = 2.4f;
@@ -624,7 +625,7 @@ FIREFLY2::~FIREFLY2()
 {
     int i;
     delete eff[0];
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(spark); i++) {
         delete spark[i];
     }
 }
@@ -844,7 +845,7 @@ void FIREFLY2::Move()
 
     if (isSpark == 0 && sparkNum < 3) {
         if (fieldrand(100) > 60) {
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < std::ssize(spark); i++) {
                 if (!spark[i]) {
                     break;
                 }
@@ -890,7 +891,7 @@ void FIREFLY2::Move()
     }
 
     if (sparkNum) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(spark); i++) {
             if (spark[i]) {
                 spark[i]->Move();
                 if (spark[i]->life == 0) {
@@ -964,7 +965,7 @@ void FIREFLY2::Draw()
     eff[0]->Draw(wp, anum);
 
     if (sparkNum) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(spark); i++) {
             if (spark[i]) {
                 spark[i]->Draw();
             }

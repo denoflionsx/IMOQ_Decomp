@@ -23,6 +23,7 @@
 
 #include "libvu0.h"
 #include "math.h"
+#include <iterator>
 
 STATIC_MODEL_INFO RT_MODELTABLE00[32] = {
     { 1, "MDL_floor_01", 1, "DMY_floor_01pos", 100000.0f },  { 1, "MDL_floor_02", 1, "DMY_floor_02pos", 100000.0f },
@@ -116,10 +117,10 @@ ROOTTOWN01::ROOTTOWN01()
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
 

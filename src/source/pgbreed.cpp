@@ -21,6 +21,7 @@
 #include "system/font.h"
 #include "system/syshelper.h"
 #include "source/vector.h"
+#include <iterator>
 
 static void ccDestPGuso(ccEntryObj* obj);
 static void dogAction(ccChar* p);
@@ -223,7 +224,7 @@ void ccRegisterInu()
         ccRegisterNpc(0x8F);
         ccRegisterNpc(0x90);
 
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(gp->type); i++) {
             if (gp->type[i]) {
                 switch (i) {
                 case 0:
@@ -260,7 +261,7 @@ void ccRegisterInu()
         ccRegisterNpc(0xA);
         break;
     case 2:
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(gp->type); i++) {
             if (gp->type[i]) {
                 switch (i) {
                 case 0:
@@ -297,7 +298,7 @@ void ccRegisterInu()
         ccRegisterNpc(0x10);
         break;
     case 3:
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(gp->type); i++) {
             if (gp->type[i]) {
                 switch (i) {
                 case 0:
@@ -334,7 +335,7 @@ void ccRegisterInu()
         ccRegisterNpc(0x16);
         break;
     case 4:
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(gp->type); i++) {
             if (gp->type[i]) {
                 switch (i) {
                 case 0:
@@ -1027,25 +1028,25 @@ void ccPGuso::paramCalc()
         break;
     case 1:
         gp = &adultGusoParam[0];
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(pgSize); i++) {
             pgSize[i] = pgSizeParam[0][i];
         }
         break;
     case 2:
         gp = &adultGusoParam[1];
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(pgSize); i++) {
             pgSize[i] = pgSizeParam[1][i];
         }
         break;
     case 3:
         gp = &adultGusoParam[2];
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(pgSize); i++) {
             pgSize[i] = pgSizeParam[2][i];
         }
         break;
     case 4:
         gp = &adultGusoParam[3];
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(pgSize); i++) {
             pgSize[i] = pgSizeParam[3][i];
         }
         break;
@@ -1093,7 +1094,7 @@ void ccPGuso::paramCalc()
             adultSetup();
         }
         else {
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < std::ssize(gpSub); i++) {
                 if (gpSub[i] < -10 || gpSub[i] > 10) {
                     typeSel++;
                     break;
@@ -2010,7 +2011,7 @@ void ccSetChibiGuso()
         return;
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(gp->type); i++) {
         if (gp->type[i]) {
             switch (i) {
             case 0:

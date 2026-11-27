@@ -15,6 +15,7 @@
 #include "system/system.h"
 
 #include "libvu0.h"
+#include <iterator>
 
 inline void SetFarDown(ccOmniLight* l, float e, float e2)
 {
@@ -326,7 +327,7 @@ void ccGimSymbol::initFire()
     ccSymFire* fr;
     int i;
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(symFire); i++) {
         fr = &symFire[i];
         fr->status = 0;
 
@@ -341,7 +342,7 @@ void ccGimSymbol::deleteFire()
     ccSymFire* fr;
     int i;
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(symFire); i++) {
         fr = &symFire[i];
         fr->status = 0;
         delete fr->eff;
@@ -357,7 +358,7 @@ void ccGimSymbol::setFire(int ftype, int fnum)
     sceVu0FMATRIX lmat;
     sceVu0FVECTOR lvec, lpos;
     for (j = 0; j < fnum;) {
-        for (i = 0; i < 40; i++) {
+        for (i = 0; i < std::ssize(symFire); i++) {
             fr = &symFire[i];
             if (fr->status == 0) {
                 fr->actNum = 0;

@@ -11,6 +11,7 @@
 #include "system/system.h"
 
 #include "source/area07.h"
+#include <iterator>
 
 static STATIC_MODEL_INFO EA_MODELTABLE07[8] = {
     { 2, "MDL_se1_7ob1_1", 0, 0, 100000.0f }, { 2, "MDL_se1_7ob1_2", 0, 0, 100000.0f }, { 2, "MDL_se1_7ob1_3", 0, 0, 100000.0f },
@@ -61,14 +62,14 @@ EVENTAREA07::EVENTAREA07()
 
     lensflare = new LENSFLARE(effccs);
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = 0;
     }
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -89,7 +90,7 @@ EVENTAREA07::~EVENTAREA07()
 {
     int i;
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         delete cloud[i];
     }
     delete lensflare;
@@ -107,11 +108,11 @@ void EVENTAREA07::ChangeBlock(int block)
     ccDummyPosRotChunk* dmy;
     blk = block;
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         delete modelArray[i];
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         delete anmArray[i];
         anmArray[i] = 0;
     }
@@ -128,7 +129,7 @@ void EVENTAREA07::ChangeBlock(int block)
 
     delete lgtAnm;
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         delete cloud[i];
         cloud[i] = 0;
     }
@@ -142,10 +143,10 @@ void EVENTAREA07::ChangeBlock(int block)
         cc3d->SetFog(15000.0f, 35000.0f, 0.0f, 80.0f, fogcolor);
         ccSys->SetClearColor(fogcolor);
 
-        for (i = 0; i < 50; i++) {
+        for (i = 0; i < std::ssize(modelArray); i++) {
             modelArray[i] = 0;
         }
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(anmArray); i++) {
             anmArray[i] = 0;
         }
         for (i = 0; i < 5; i++) {
@@ -212,7 +213,7 @@ void EVENTAREA07::ChangeBlock(int block)
 
         worldman->SetStartPos(dmy->pos);
 
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(cloud); i++) {
             cloud[i] = new CLOUD;
             cloud[i]->Init(effccs, 1);
         }
@@ -229,10 +230,10 @@ void EVENTAREA07::ChangeBlock(int block)
 
         cc3d->SetFog(500.0f, 5000.0f, 0.0f, 80.0f, fogcolor);
 
-        for (i = 0; i < 50; i++) {
+        for (i = 0; i < std::ssize(modelArray); i++) {
             modelArray[i] = 0;
         }
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(anmArray); i++) {
             anmArray[i] = 0;
         }
         for (i = 0; i < 5; i++) {
@@ -398,7 +399,7 @@ void EVENTAREA07::Draw()
         DrawFloor();
 
         worldman->SetActiveLayer(3);
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(cloud); i++) {
             cloud[i]->Move();
             cloud[i]->Draw();
         }

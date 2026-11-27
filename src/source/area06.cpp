@@ -12,6 +12,7 @@
 #include "system/system.h"
 
 #include "source/area06.h"
+#include <iterator>
 
 static STATIC_MODEL_INFO EA_MODELTABLE06[3] = {
     { 0, "MDL_se3_5fl1", 0, 0, 100000.0f },
@@ -62,14 +63,14 @@ EVENTAREA06::EVENTAREA06()
     ccs = ccStream::GetCCSAdrs("se3_5_1");
     effccs = ccStream::GetCCSAdrs("town_z");
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = 0;
     }
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -91,10 +92,10 @@ EVENTAREA06::EVENTAREA06()
     cc3d->SetFog(15000.0f, 35000.0f, 0.0f, 80.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -156,7 +157,7 @@ EVENTAREA06::EVENTAREA06()
 
     worldman->SetStartPos(dmy->pos);
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = new CLOUD;
     }
 }
@@ -165,7 +166,7 @@ EVENTAREA06::~EVENTAREA06()
 {
     int i;
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         delete cloud[i];
     }
 }
@@ -259,7 +260,7 @@ void EVENTAREA06::Draw()
 
     if (!cloudFlag) {
         cloudFlag = 1;
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(cloud); i++) {
             cloud[i]->Init(effccs, 3);
         }
     }
@@ -281,7 +282,7 @@ void EVENTAREA06::Draw()
     }
 
     worldman->SetActiveLayer(3);
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i]->Move();
         cloud[i]->Draw();
     }

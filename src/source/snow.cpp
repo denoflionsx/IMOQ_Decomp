@@ -13,6 +13,7 @@
 #include "system/system.h"
 
 #include "math.h"
+#include <iterator>
 
 namespace {
 
@@ -128,7 +129,7 @@ LENSFLARE::LENSFLARE(ccStream* ccs)
     eff[4] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     eff[5] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::ssize(eff); i++) {
         eff[i]->SetRenderState(CCRS_ZENABLE, 0);
         eff[i]->prim = eff[i]->GetPrim() & ~(ulong)0x20;
     }
@@ -137,7 +138,7 @@ LENSFLARE::~LENSFLARE()
 {
     int i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::ssize(eff); i++) {
         delete eff[i];
     }
 }
@@ -166,7 +167,7 @@ void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
             return;
         }
 
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < std::ssize(dist); i++) {
             sceVu0CopyVector(lpos, dmy->pos);
 
             if (flag) {

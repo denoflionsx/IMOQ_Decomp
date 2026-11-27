@@ -22,6 +22,7 @@
 #include "math.h"
 #include "source/common.h"
 #include "source/bosseff.h"
+#include <iterator>
 
 class ccBossKyvia03 : public ccBoss {
 public:
@@ -276,7 +277,7 @@ ccBossKyvia03::ccBossKyvia03(int kLv)
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
 
-    for (n = 0; n < 4; n++) {
+    for (n = 0; n < std::ssize(DmgGp); n++) {
         DmgGp[n] = 0;
     }
 }
@@ -1447,7 +1448,7 @@ void ccBossKyvia03::LightAtk()
             startParticleGenerator(gp);
             ccSeOn3DNote(0xC0, pos, 0x3C);
             ccSeOn3DNote(0x3D, pos, 0x30);
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < std::ssize(Bgp); i++) {
                 Bgp[i] = 0;
                 Bgp2[i] = 0;
                 sceVu0CopyVector(LBpos[i], LOffset);
@@ -1512,7 +1513,7 @@ void ccBossKyvia03::LightAtk()
             break;
         case 4:
             timeMode = 1;
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < std::ssize(Bgp); i++) {
                 if (Bgp[i]) {
                     Bgp[i]->ParticleKill();
                 }

@@ -14,6 +14,7 @@
 
 #include "source/areabk0.h"
 #include "source/vector.h"
+#include <iterator>
 
 STATIC_MODEL_INFO EA_MODELTABLEB8[1] = {
     { 1, "MDL_se1_6flo1", 0, 0, 100000.0f },
@@ -150,10 +151,10 @@ EVENTAREAB8::EVENTAREAB8()
     cc3d->SetFog(6000.0f, 20000.0f, 0.0f, 90.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -282,7 +283,7 @@ EVENTAREAB8::EVENTAREAB8()
         break;
     }
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::ssize(body); i++) {
         body[i] = 0;
     }
     bodyanm = 0;
@@ -330,17 +331,17 @@ EVENTAREAB8::EVENTAREAB8()
         bodyanm->HitEnable();
     }
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(rock); i++) {
         SetFloatRockParam(&rock[i]);
         rock[i].rock = new ccClump((ccClumpChunk*)GetChunk(ccs, rockname[fieldrand(6)]));
     }
 
     effccs = ccStream::GetCCSAdrs("town_z");
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = new CLOUD;
         cloud[i]->Init(effccs, 1);
     }
@@ -358,14 +359,14 @@ EVENTAREAB8::~EVENTAREAB8()
     int i;
     worldman->SetTransMode(0);
     delete discAnm;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(rock); i++) {
         delete rock[i].rock;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         delete cloud[i];
     }
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::ssize(body); i++) {
         delete body[i];
     }
     delete bodyanm;
@@ -710,7 +711,7 @@ void EVENTAREAB8::DrawRock()
     float t;
     sceVu0FVECTOR r = { 0.0f, 0.0f, 0.0f, 1.0f };
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(rock); i++) {
         if (rock[i].cnt != 40) {
             rock[i].cnt++;
             t = rock[i].cnt;

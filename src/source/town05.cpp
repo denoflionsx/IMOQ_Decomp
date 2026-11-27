@@ -20,6 +20,7 @@
 #include "system/system.h"
 
 #include "source/town05.h"
+#include <iterator>
 
 STATIC_MODEL_INFO RT_MODELTABLE05[7] = {
     { 1, "MDL_sr5flo1", 1, "DMY_sr5flo1pos", 100000.0f }, { 2, "MDL_sr5obj1", 1, "DMY_sr5obj1pos", 100000.0f }, { 2, "MDL_sr5obj2", 1, "DMY_sr5obj2pos", 100000.0f },
@@ -112,10 +113,10 @@ ROOTTOWN05::ROOTTOWN05()
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
 
@@ -197,14 +198,14 @@ ROOTTOWN05::ROOTTOWN05()
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
 
     // Each omni light point flickers on its own timer.
-    for (i = 0; i < 19; i++) {
+    for (i = 0; i < std::ssize(omniEff); i++) {
         omniEff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
         omniEff[i]->prim = omniEff[i]->GetPrim() & ~(ulong)0x20;
         omniFrame[i] = fieldrand(omniEff[i]->patNum);
         omniWait[i] = fieldrand(100) + 30;
         omniCnt[i] = fieldrand(15) + 1;
     }
-    for (i = 0; i < 19; i++) {
+    for (i = 0; i < std::ssize(omniPos); i++) {
         memset(name, 0, sizeof(name));
         sprintf(name, "DMY_omnpoint%.2d", i + 1);
         sceVu0CopyVector(omniPos[i], ((ccDummyPosChunk*)ccs->GetChunkAdrsF(name, 0))->pos);
@@ -220,13 +221,13 @@ ROOTTOWN05::~ROOTTOWN05()
     delete bg2[2];
     delete bg2[3];
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::ssize(LensFlare); i++) {
         delete LensFlare[i];
     }
 
     delete mapBaseLayer;
     delete fullMapLayer;
-    for (i = 0; i < 19; i++) {
+    for (i = 0; i < std::ssize(omniEff); i++) {
         delete omniEff[i];
     }
 }
@@ -416,7 +417,7 @@ void ROOTTOWN05::DrawMap()
     // them out at the top and bottom edges of the map window.
     map[1]->SetCenter(0.0f, 0.0f);
     if (ccCheckGusoRace()) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(raceFlag); i++) {
             if (raceFlag[i]) {
                 sceVu0CopyVector(fpos, raceFlag[i]->pos);
                 fx = (int)((int)(fpos[0] / 100.0f) * stepw);
@@ -623,7 +624,7 @@ void ROOTTOWN05::Draw()
     }
 
     worldman->SetActiveLayer(3);
-    for (i = 0; i < 19; i++) {
+    for (i = 0; i < std::ssize(omniWait); i++) {
         if (omniWait[i] == 0) {
             omniEff[i]->Draw(omniPos[i], fieldrand(omniEff[i]->patNum));
             omniCnt[i]--;

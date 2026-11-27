@@ -23,6 +23,7 @@
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"
+#include <iterator>
 
 namespace {
 
@@ -121,7 +122,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < std::ssize(noize); i++) {
             noize[i].Init(layer);
         }
     }
@@ -130,7 +131,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < std::ssize(noize); i++) {
             noize[i].SetTex(fx, fy);
         }
     }
@@ -141,7 +142,7 @@ public:
         int py;
         int ph;
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < std::ssize(noize); i++) {
             py = rand() % 50;
             py += i * 48;
             ph = rand() % 11 + 2;
@@ -155,7 +156,7 @@ public:
         int py;
         int ph;
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < std::ssize(noize); i++) {
             if (noize[i].Ctrl()) {
                 py = rand() % 50;
                 py += i * 48;
@@ -169,7 +170,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < std::ssize(noize); i++) {
             noize[i].MakePacket();
         }
     }
@@ -1022,7 +1023,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < std::ssize(ml); i++) {
             ml[i].mes[0] = 0;
         }
 
@@ -1044,7 +1045,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < std::ssize(ml); i++) {
             ml[i].kanji->SetAlpha(128.0f * a);
         }
 
@@ -1055,7 +1056,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < std::ssize(ml); i++) {
             SetKanjiType(ml[i].kanji, t);
         }
     }
@@ -1064,7 +1065,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < std::ssize(ml); i++) {
             ::SetLayer(ml[i].kanji, layer);
         }
     }
@@ -1073,7 +1074,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < std::ssize(ml); i++) {
             ml[i].kanji->SetColor(c);
         }
     }
@@ -1197,7 +1198,7 @@ void ccStrMsg::SetMes(char* str)
     }
     lineNum = 0;
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < std::ssize(ml); i++) {
         s = str;
         for (len = 0; *str != '\n' && *str != 0; str++, len++) {
         }
@@ -1238,7 +1239,7 @@ void ccStrMsg::SetMes(char* str, int last)
     }
     lineNum = 0;
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < std::ssize(ml); i++) {
         s = str;
         for (len = 0; *str != 0; str++, len++) {
         }
@@ -2663,7 +2664,7 @@ static void Func_str0580(ccTscb* tscb)
         if (res.entries.size() != 4) {
             ccHalt();
         }
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(rockChunk); i++) {
             rockChunk[i] = (ccObjChunk*)res.entries[i].adrs;
         }
     }

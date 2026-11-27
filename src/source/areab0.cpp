@@ -15,6 +15,7 @@
 #include "system/system.h"
 
 #include "source/vector.h"
+#include <iterator>
 
 STATIC_MODEL_INFO EA_MODELTABLEB0[9] = {
     { 1, "MDL_se1_5fl0", 0, 0, 100000.0f }, { 1, "MDL_se1_5fl1", 0, 0, 100000.0f }, { 1, "MDL_se1_5fl2", 0, 0, 100000.0f },
@@ -160,10 +161,10 @@ EVENTAREAB0::EVENTAREAB0()
     // The base destructor visits every model and animation slot.
     // Its constructor already cleared the sixth background slot.
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -282,7 +283,7 @@ EVENTAREAB0::EVENTAREAB0()
             "DMY_marker10", "DMY_marker11", "DMY_marker12", "DMY_marker13", "DMY_marker14", "DMY_marker15", "DMY_marker16", "DMY_marker17", "DMY_marker18",
         };
 
-        for (i = 0; i < 54; i++) {
+        for (i = 0; i < std::ssize(fly); i++) {
             dmy = (ccDummyPosRotChunk*)GetChunk(ccs, dmyname[i % 18]);
             fly[i] = new FIREFLY2;
             fly[i]->Init(ccs, bossFireFlyEff[game->GetField()]);
@@ -299,7 +300,7 @@ EVENTAREAB0::EVENTAREAB0()
 EVENTAREAB0::~EVENTAREAB0()
 {
     int i;
-    for (i = 0; i < 54; i++) {
+    for (i = 0; i < std::ssize(fly); i++) {
         delete fly[i];
     }
     delete lastStage;
@@ -441,12 +442,12 @@ void EVENTAREAB0::Draw()
         modelArray[5]->Draw();
 
         worldman->SetActiveLayer(3);
-        for (i = 0; i < 54; i++) {
+        for (i = 0; i < std::ssize(fly); i++) {
             fly[i]->Draw();
             fly[i]->Move();
         }
 
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(sw); i++) {
             modelArray[6 + i]->GetPos(pos);
             if (!sw[i]) {
                 pos[2] += fieldrand(5);
@@ -491,11 +492,11 @@ void EVENTAREAB0::NextStage()
 {
     int i;
     if (game->field == 8 && !stageSW) {
-        for (i = 0; i < 50; i++) {
+        for (i = 0; i < std::ssize(modelArray); i++) {
             delete modelArray[i];
             modelArray[i] = 0;
         }
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(anmArray); i++) {
             delete anmArray[i];
             anmArray[i] = 0;
         }

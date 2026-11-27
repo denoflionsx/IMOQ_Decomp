@@ -22,6 +22,7 @@
 #include "source/sndlib.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include <iterator>
 
 
 inline void Chat(char* m, ccChar* c)
@@ -613,7 +614,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
 
     ccsc = ent->ccsc;
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(rtpcCcsName); i++) {
         if (strcmp(ccsc->ccsName, rtpcCcsName[i]) == 0) {
             ccsType = i;
             break;

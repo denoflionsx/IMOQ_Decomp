@@ -18,6 +18,7 @@
 #include "system/syshelper.h"
 #include "system/thread.h"
 #include "source/pgrace.h"
+#include <iterator>
 
 // pgrider
 bool ccCheckPucciguso();
@@ -372,7 +373,7 @@ void ccGusoRace::StartRace()
     cameraSetView(camView, camID);
     SetMapStatus(3, ccMenu);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(flag); i++) {
         flag[i]->fadeFlag = 1;
         flag[i]->fadeCnt = 5;
         flag[i]->actNum = 0;
@@ -566,7 +567,7 @@ void ccGusoRace::Main()
     ccSnd->pgBgmFlag = 0;
     ccSqPlayFade(1, 0x100, 30);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(flag); i++) {
         flag[i]->fadeFlag = 2;
         flag[i]->fadeCnt = 15;
         flag[i]->passFlag = 0;
@@ -851,7 +852,7 @@ void ccGusoRace::DrawTime()
     timeMask->SetTexPos(0, 0, 8);
     timeMask->SetDrawSize(16.0f, 32.0f);
     timeMask->SetTexelSize(32, 64);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < std::ssize(timeDigitPos); i++) {
         timeMask->SetDrawPos(timeDigitPos[i].x, timeDigitPos[i].y + 20);
         timeMask->MakePacket(num[i], 1);
     }
@@ -877,7 +878,7 @@ void ccGusoRace::DrawTime()
             timeMask2[i]->SetTexPos(0, 0, 8);
             timeMask2[i]->SetDrawSize(12.0f, 24.0f);
             timeMask2[i]->SetTexelSize(32, 64);
-            for (j = 0; j < 8; j++) {
+            for (j = 0; j < std::ssize(num); j++) {
                 timeMask2[i]->SetDrawPos(j * 12 + 34, i * 24 + 64);
                 timeMask2[i]->MakePacket(num[j], 1);
             }
@@ -990,7 +991,7 @@ void ccInitGusoRace()
 
     gusoRaceThread = 0;
     gusoRace = 0;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(raceFlag); i++) {
         raceFlag[i] = 0;
     }
 }

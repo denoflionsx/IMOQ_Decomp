@@ -34,6 +34,7 @@
 
 #include "cchalt.h"
 #include "string.h"
+#include <iterator>
 
 namespace {
 
@@ -590,7 +591,7 @@ void WORLD_MAN::Quit()
 {
     int i;
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < std::ssize(bgLayer); i++) {
         delete bgLayer[i];
         bgLayer[i] = 0;
     }
@@ -1427,7 +1428,7 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     wordparam->itemOfs = fieldrand(20) - 9;
     wordparam->circleOfs = fieldrand(3);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(tmpparam); i++) {
         memcpy(&tmpparam[i], paramsort[i], sizeof(WORDPARAM));
     }
 
@@ -1920,7 +1921,7 @@ void WORLD_MAN::GO(int f)
     if (f != 2) {
         switch (f) {
         case 0:
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < std::ssize(entryFlag); i++) {
                 entryFlag[i] = 0;
             }
 
