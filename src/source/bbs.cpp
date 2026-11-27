@@ -9,6 +9,7 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
+#include <algorithm>
 #include <iterator>
 
 static inline void SetScaleI(ccSprite* s, float w, int h)
@@ -974,6 +975,9 @@ void ccBBSThreadObj::CreateViewTbl()
             if (state == 7) {
                 state = 1;
             }
+            if (m_maxVisibles >= std::ssize(m_msgTbl)) {
+                break; // posts past the table are not shown
+            }
             p = new ccBBSMsgObj;
             p->Init(this, i, &m_thList->msgList[i], state);
             m_msgTbl[m_maxVisibles] = p;
@@ -1043,7 +1047,8 @@ void ccBBSMsgObj::Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, in
         _SetupTimeIdolMessage();
     }
     else {
-        for (i = 3; i < m_msgList->maxLines + 3; i++) {
+        // Lines past the sentence table are not shown
+        for (i = 3; i < std::min(m_msgList->maxLines + 3, int(std::ssize(m_sentenceTbl))); i++) {
             m_sentenceTbl[i] = GetLineText(i - 3);
         }
     }
@@ -1054,7 +1059,7 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
     int rank;
     int i;
 
-    for (i = 3; i < m_msgList->maxLines + 3; i++) {
+    for (i = 3; i < std::min(m_msgList->maxLines + 3, int(std::ssize(m_sentenceTbl))); i++) {
         m_sentenceTbl[i] = GetLineText(i - 3);
     }
 
