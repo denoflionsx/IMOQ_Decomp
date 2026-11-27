@@ -393,8 +393,6 @@ void ccSaveSys::BootCheckProccess()
     }
 }
 
-static constexpr int kUnifiedSaveVolume = 4;
-
 // Whether a memory card holds clear data of this volume or a later one
 int ccSaveSys::CheckClearData()
 {
@@ -404,7 +402,7 @@ int ccSaveSys::CheckClearData()
 
     for (port = 0; port < 2; port++) {
         if (ccMc->CheckPort(port, 0) < 0) {
-            if (ccMc->ReadSys(port, 0, infoTemp, sizeof(infoTemp), kUnifiedSaveVolume) != 5) {
+            if (ccMc->ReadSys(port, 0, infoTemp, sizeof(infoTemp), imoq::kUnifiedSaveVolume) != 5) {
                 if (CheckRightInfo(infoTemp)) {
                     for (i = 0; i < std::ssize(infoTemp); i++) {
                         if (infoTemp[i].clearFlag >= volumeNum) {
@@ -583,7 +581,7 @@ void ccSaveSys::MainProccess()
 
         info = infoTemp;
 
-        if ((ret = ccMc->ReadSys(port, 0, info, sizeof(infoTemp), kUnifiedSaveVolume)) == 5) {
+        if ((ret = ccMc->ReadSys(port, 0, info, sizeof(infoTemp), imoq::kUnifiedSaveVolume)) == 5) {
             if (operate == 1 || operate == 2) {
                 switch (volumeNum) {
                 default:
@@ -728,33 +726,12 @@ void ccSaveSys::MainProccess()
             result = 0x10014;
         }
 
-        sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
         vol = volumeNum - 1;
         if (vol <= 0 || vol > 3) {
             vol = 1;
         }
+        result = ReadSlot(vol);
 
-        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, vol)) == 5) {
-            result = 0x2018;
-        }
-        else {
-            info = saveSys->GetInfoPrev(fileNum);
-            SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
-            unsigned short sum1 = info->sum;
-            if (sum1 == sum0) {
-                *saveData = *sd;
-                *saveDataEx = *(ccSaveDataEx*)(sd + 1);
-                result = 0x1017;
-                // Previous-volume saves have no extension file
-                saveExt.Clear();
-                ccSyncStorageFromSave();
-            }
-            else {
-                result = 0x203F;
-            }
-        }
-
-        ccFree(sd);
         if (game) {
             game->gameCntStop = 0;
         }
@@ -836,22 +813,31 @@ void ccSaveSys::MainProccess()
     }
 }
 
-// Reads slot fileNum on port into saveData, saveDataEx and the save extension. Returns the
-// result code (0x1017 on success, 0x2018 read error, 0x203F checksum mismatch).
-int ccSaveSys::ReadSlot()
+// Reads slot fileNum on port from volume vol's save directory into saveData and saveDataEx;
+// unified saves also load their extension file. Returns the result code (0x1017 on success,
+// 0x2018 read error, 0x203F checksum mismatch).
+int ccSaveSys::ReadSlot(int vol)
 {
     int ret = 0x203F;
     unsigned short sum0;
+    const bool unified = vol == imoq::kUnifiedSaveVolume;
     ccSaveData* sd = static_cast<ccSaveData*>(ccMalloc(SAVE_SLOT_BYTES));
-    if (ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, kUnifiedSaveVolume) == 5) {
+    if (ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, vol) == 5) {
         ret = 0x2018;
     }
     else {
         SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
-        if (GetInfo(fileNum)->sum == sum0) {
+        if ((unified ? GetInfo(fileNum) : GetInfoPrev(fileNum))->sum == sum0) {
             *saveData = *sd;
             *saveDataEx = *reinterpret_cast<ccSaveDataEx*>(sd + 1);
-            LoadSaveExtension(port, fileNum);
+            if (unified) {
+                LoadSaveExtension(port, fileNum);
+            }
+            else {
+                // Previous-volume saves have no extension file
+                saveExt.Clear();
+                ccSyncStorageFromSave();
+            }
             ret = 0x1017;
         }
     }
@@ -889,11 +875,13 @@ int ccSaveSys::WriteSlot()
     return ret;
 }
 
-// Loads the slot info table for port. Returns false when the card has no unified save directory.
-bool ccSaveSys::ReadInfo()
+// Loads the slot info table for port from volume vol's save directory (infoPrev for previous
+// volumes). Returns false when the card has no such directory.
+bool ccSaveSys::ReadInfo(int vol)
 {
     InitInfo();
-    return ccMc->ReadSys(port, 0, info, sizeof(info), kUnifiedSaveVolume) != 5;
+    ccSaveDataInfo* table = vol == imoq::kUnifiedSaveVolume ? info : infoPrev;
+    return ccMc->ReadSys(port, 0, table, sizeof(info), vol) != 5;
 }
 
 void ccSaveSys::NextProccess(int sel)

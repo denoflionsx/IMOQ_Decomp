@@ -110,7 +110,7 @@ void ccStreamLoadPlay::WaitEnd()
         else {
             if (decodeNum < ccsTbl.size() && !(ccsTbl[decodeNum].flag & 0x80) && frameStart == 1) {
                 // Test boots skip every skippable stream
-                if (ccTestBootNewGame() || ((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel))
+                if (ccTestBootActive() || ((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel))
                     || ((ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & SCE_PADstart))) {
                     goto cancel;
                 }

@@ -85,6 +85,9 @@ int RunCommand(imoq::TestCommand command, int arg)
         return OpenCard(arg) ? saveSys->ReadSlot() : kNoSaveDirectory;
     case imoq::TestCommand::SaveExtCheck:
         return SaveExtCheck(arg);
+    case imoq::TestCommand::Warp:
+        worldman->SetGenerateCode(arg & 0x3FF, (arg >> 10) & 0x3FF, (arg >> 20) & 0x3FF);
+        return kResultOk;
     case imoq::TestCommand::None:
         break;
     }
@@ -98,9 +101,30 @@ bool ccTestArmed()
     return ccTestHook.magic == imoq::kTestHookMagic;
 }
 
+bool ccTestBootActive()
+{
+    return ccTestArmed() && ccTestHook.boot != imoq::TestBoot::Normal;
+}
+
 bool ccTestBootNewGame()
 {
     return ccTestArmed() && ccTestHook.boot == imoq::TestBoot::NewGame;
+}
+
+bool ccTestBootLoadSlot()
+{
+    if (!ccTestArmed() || ccTestHook.boot != imoq::TestBoot::LoadSlot) {
+        return false;
+    }
+    const int vol = ccTestHook.bootVolume;
+    saveSys->port = kTestPort;
+    saveSys->fileNum = ccTestHook.bootSlot;
+    const bool ok = vol >= 1 && vol <= imoq::kUnifiedSaveVolume && saveSys->ReadInfo(vol) && saveSys->ReadSlot(vol) == 0x1017;
+    ccTestHook.result = ok ? kResultOk : kReadFailed;
+    if (!ok) {
+        ccTestHook.boot = imoq::TestBoot::Normal; // try once; the driver reports the failure
+    }
+    return ok;
 }
 
 void ccTestTick()

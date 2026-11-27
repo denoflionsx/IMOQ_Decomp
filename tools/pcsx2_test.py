@@ -34,9 +34,11 @@ PINE_PORT = 28011
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'scene', 'frames', 'desktopIdle', 'command', 'arg', 'result', 'seq')
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
+BOOT_LOAD_SLOT = 2
 CMD_SAVE_EXT_CHECK = 3
+CMD_WARP = 4
 SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'new game', 6: 'field'}
 SAVE_EXT_ERRORS = {
     -1: 'no save directory on the memory card',
@@ -99,7 +101,7 @@ def linux_main(args):
     if not py:
         raise SystemExit('python.exe (Windows Python) not found on PATH')
     cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--entry', hex(entry), '--entry-word', hex(word),
-           '--test', args.test, '--timeout', str(args.timeout)]
+           '--test', args.test, '--timeout', str(args.timeout), '--words', args.words] + (['--load', args.load] if args.load else [])
     rc = subprocess.run(cmd).returncode
 
     alarms = [l.rstrip() for l in LOG.read_text(errors='replace').splitlines() if any(a in l for a in LOG_ALARMS)] if LOG.exists() else []
@@ -188,16 +190,27 @@ def pine_main(args):
     # crt0 clears .bss after the load, so keep arming until the scene loop has reported a scene
     def arm():
         hook['magic'] = MAGIC
-        hook['boot'] = BOOT_NEW_GAME
+        if args.load:
+            vol, slot = (int(x) for x in args.load.split(':'))
+            hook['bootVolume'] = vol
+            hook['bootSlot'] = slot - 1
+            hook['boot'] = BOOT_LOAD_SLOT
+        else:
+            hook['boot'] = BOOT_NEW_GAME
         return hook['scene'] != 0 and hook['magic'] == MAGIC
     if not wait('hook armed', arm, 60):
         return 1
-    if not wait('desktop scene', lambda: hook['scene'] == 3, args.timeout, hook):
+    # A new game ends at the desktop; a loaded save resumes at the desktop or in The World
+    if not wait('desktop or The World', lambda: hook['scene'] in (3, 6) or (args.load and hook['boot'] == 0), args.timeout, hook):
         print(f'  last scene: {SCENES.get(hook["scene"], hook["scene"])}')
         return 1
-    if not wait('desktop idle (opening event finished)', lambda: hook['desktopIdle'] == 1, args.timeout, hook):
+    if args.load and hook['boot'] == 0:
+        print(f'  could not load save {args.load}')
+        return 1
+    if hook['scene'] == 3 and not wait('desktop idle', lambda: hook['desktopIdle'] == 1, args.timeout, hook):
         print(f'  scene {SCENES.get(hook["scene"], hook["scene"])}, frame {hook["frames"]}')
         return 1
+    in_world = hook['scene'] == 6
 
     if args.test == 'saveext':
         seq = hook['seq']
@@ -210,14 +223,30 @@ def pine_main(args):
             print(f'  save extension check failed: {SAVE_EXT_ERRORS.get(result, result)}')
             return 1
         print('  save extension check passed')
+    elif args.test == 'field':
+        if not in_world:
+            print('  the field test warps from inside The World: use --load with a save made in a town')
+            return 1
+        w = [int(x) for x in args.words.split(',')]
+        hook['arg'] = w[0] | w[1] << 10 | w[2] << 20
+        hook['command'] = CMD_WARP
+        seq = hook['seq']
+        if not wait('warp issued', lambda: hook['seq'] != seq, 30, hook):
+            return 1
+        # Run for a while in the field: catches halts during generation and the first frames
+        frames = hook['frames']
+        if not wait('field running 20s', lambda: hook['frames'] > frames + 1200, 60, hook):
+            return 1
     return 0
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pcsx2')
-    ap.add_argument('--test', choices=('desktop', 'saveext'), default='desktop')
+    ap.add_argument('--test', choices=('desktop', 'saveext', 'field'), default='desktop')
     ap.add_argument('--timeout', type=int, default=180)
+    ap.add_argument('--load', metavar='VOL:SLOT', help='boot from a save instead of a new game; VOL 1-3 retail directories, 4 IMOQ; SLOT 1-12')
+    ap.add_argument('--words', default='0,13,26', help='Chaos Gate word IDs for --test field')
     ap.add_argument('--keep', action='store_true', help='leave the emulator running')
     ap.add_argument('--pine', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--hook', help=argparse.SUPPRESS)

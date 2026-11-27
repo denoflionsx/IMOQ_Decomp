@@ -75,7 +75,7 @@ void ccThDemo(void* data)
     open->SetMaxCur(saveSys->CheckClearData());
     while (1) {
         // An armed test hook can ask for a new game at any point before the title menu
-        while (!flg && !ccTestBootNewGame()) {
+        while (!flg && !ccTestBootActive()) {
             flg = open->LogoMain();
             tsm->Breath(1);
             if (flg) {
@@ -87,6 +87,10 @@ void ccThDemo(void* data)
             dtMenu->SetDispFlag(1);
             flg = 2;
         }
+        else if (ccTestBootLoadSlot()) {
+            dtMenu->SetDispFlag(1);
+            flg = 3;
+        }
         else {
             open->PlayOpeningStream();
             flg = 0;
@@ -97,6 +101,9 @@ void ccThDemo(void* data)
             flg = cnt = open->Main();
             if (!flg && ccTestBootNewGame()) {
                 flg = 2;
+            }
+            else if (!flg && ccTestBootLoadSlot()) {
+                flg = 3;
             }
         }
 
