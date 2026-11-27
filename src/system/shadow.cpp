@@ -7,6 +7,7 @@
 #include "system/sysmem.h"
 #include "system/system.h"
 #include "system/sysdebug.h"
+#include <iterator>
 
 class gss_Gif00 {
 public:

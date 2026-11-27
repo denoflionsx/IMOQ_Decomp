@@ -4225,7 +4225,7 @@ DUNGEON::~DUNGEON()
         cc3d->lightGrp.DelGrp(directLight);
     }
     for (i = 0; i < maxFloor; i++) {
-        for (j = 0; j < 15; j++) {
+        for (j = 0; j < std::ssize(room[0]); j++) {
             delete room[i][j];
         }
     }
@@ -5591,7 +5591,7 @@ void DUNGEON::MakeFloor()
     FOOT* foot[15];
     int cnt;
 retry:
-    for (i = 0; i < 80; i++) {
+    for (i = 0; i < std::ssize(realmap[0]); i++) {
         for (j = 0; j < 80; j++) {
             realmap[level][i][j].d = 0;
             realmap[level][i][j].next = 15;
@@ -8709,7 +8709,7 @@ int DUNGEON::ShowMap()
     DeleteRoom(level, here);
     tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
     SET_TEXTURE_DATA(texp, tex)
-    for (now = 0; now < 15; now++) {
+    for (now = 0; now < std::ssize(animIdx[0]); now++) {
         if (animIdx[level][now].info && !minimap[level][now].flag) {
             SetRoom(level, now);
             MakeMiniMap(now);

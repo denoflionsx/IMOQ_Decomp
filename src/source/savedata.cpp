@@ -14,6 +14,7 @@
 
 #include "source/namemsg.h"
 #include "imoq/text.h"
+#include <iterator>
 
 int SaveData_control::MainSaveData_control()
 {

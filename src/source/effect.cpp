@@ -4026,7 +4026,7 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
             eff1->temp[0].f = z1;
         }
 
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(et[0]); i++) {
             if (et[p3][i] > 0) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[et[p3][i]], 0, 0, 0, 0);
 

@@ -18,6 +18,7 @@
 
 #include "source/namemsg.h"
 #include "imoq/text.h"
+#include <iterator>
 
 static inline float GetTransparency(ccCoord* c)
 {

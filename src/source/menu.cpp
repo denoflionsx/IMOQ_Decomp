@@ -20471,7 +20471,7 @@ void ccMenuCtrl::GateMenu()
         }
         ExtractListNames(this);
         y = 0;
-        for (i = 0; i < 64; i++) {
+        for (i = 0; i < std::ssize(saveData->gateOrderList[0]); i++) {
             if (saveData->gateOrderList[game->GetServer()][i] >= 0) {
                 y++;
             }
@@ -21745,7 +21745,7 @@ void ccMenuCtrl::GtListMenu()
 
     ml = &menuList[menu];
     ml->my = 0;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < std::ssize(saveData->gateOrderList[0]); i++) {
         if (saveData->gateOrderList[game->GetServer()][i] >= 0) {
             gateList[ml->my] = saveData->gateOrderList[game->GetServer()][i];
             ml->my++;
@@ -21981,7 +21981,7 @@ void ccMenuCtrl::GtListMenuDisp()
     ml = &menuList[menu];
     my = 0;
 
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < std::ssize(saveData->gateOrderList[0]); i++) {
         if (saveData->gateOrderList[game->GetServer()][i] >= 0) {
             gateList[my] = saveData->gateOrderList[game->GetServer()][i];
             my++;
