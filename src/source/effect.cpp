@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <iterator>
 #include <span>
+#include "imoq/pool.h"
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/particle.h"
@@ -274,8 +275,8 @@ static inline void OverrideEffectLayer(ccEffect* eff, ccLayer* layerPtr)
 
 class ccEffectCtrl {
 public:
-    std::span<ccEffect> eff;
-    std::span<ccEffect2> eff2;
+    imoq::PoolView<ccEffect> eff;
+    imoq::PoolView<ccEffect2> eff2;
     signed int strFlag;
     // Chunk addresses for whichever effect table is loaded
     void* adrs[std::max({ std::size(effectTbl), std::size(effectTbl2), std::size(effectStrTbl) })];
@@ -285,52 +286,37 @@ public:
     void Main();
     void MainStr();
 
-    ccEffect* NewEffect(int e, int sw)
+    // First idle effect in a pool, growing the pool when every slot is busy.
+    template <class T>
+    static T* FreeSlot(imoq::PoolView<T>& pool)
     {
-        int i;
-        ccEffect* ep = 0;
-
-        for (i = 0; i < std::ssize(eff); i++) {
-            if (!eff[i].status) {
-                ep = &eff[i];
-                ep->InitEffect(e, sw);
-                break;
+        for (int i = 0; i < std::ssize(pool); i++) {
+            if (!pool[i].status) {
+                return &pool[i];
             }
         }
+        return pool.Grow();
+    }
 
+    ccEffect* NewEffect(int e, int sw)
+    {
+        ccEffect* ep = FreeSlot(eff);
+        ep->InitEffect(e, sw);
         return ep;
     }
 
     ccEffect2* NewEffect2(int e)
     {
-        int i;
-        ccEffect2* ep = 0;
-
-        for (i = 0; i < std::ssize(eff2); i++) {
-            if (!eff2[i].status) {
-                ep = &eff2[i];
-                ep->InitEffect(e);
-                break;
-            }
-        }
-
+        ccEffect2* ep = FreeSlot(eff2);
+        ep->InitEffect(e);
         return ep;
     }
 
     ccEffect* NewEffectStr(int e, ccLayer* layerPtr)
     {
-        int i;
-        ccEffect* ep = 0;
-
-        for (i = 0; i < std::ssize(eff); i++) {
-            if (!eff[i].status) {
-                ep = &eff[i];
-                ep->InitEffect(e, 1);
-                OverrideEffectLayer(ep, layerPtr);
-                break;
-            }
-        }
-
+        ccEffect* ep = FreeSlot(eff);
+        ep->InitEffect(e, 1);
+        OverrideEffectLayer(ep, layerPtr);
         return ep;
     }
 };
@@ -360,16 +346,16 @@ static inline void SetTarget(ccEffect* e, ccChar* c)
 
 static sceVu0FVECTOR oneVector = { 1.0f, 1.0f, 1.0f, 0.0f };
 static ccEffectCtrl* effc;
-// Effect pools; a full pool drops new effects.
-static ccEffect effWork[500];
-static ccEffect2 effWork2[100];
+// Effect pools; they grow in blocks of this many effects.
+static imoq::BlockPool<ccEffect> effWork(500);
+static imoq::BlockPool<ccEffect2> effWork2(100);
 static ccClutChunk* WoodClt1;
 static ccClutChunk* WoodClt2;
 static ccAnmChunk* effTCDrillNut;
 static ccAnmChunk* effTCDrillAct;
 static ccStream* effTCDrillCcs;
 static ccEffectCtrl* effcStr;
-static ccEffect effStrWork[50];
+static imoq::BlockPool<ccEffect> effStrWork(50);
 ccLayer* effSBL;
 static unsigned int effectSerialNum;
 
@@ -7613,17 +7599,8 @@ static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* laye
     float p[4];
 
     ccEffectCtrl* cp = effcStr;
-    int i;
 
-    eff = 0;
-    for (i = 0; i < std::ssize(cp->eff); i++) {
-        if (!cp->eff[i].status) {
-            eff = &cp->eff[i];
-            eff->InitEffect(2, 1);
-            OverrideEffectLayer(eff, layerPtr);
-            break;
-        }
-    }
+    eff = cp->NewEffectStr(2, layerPtr);
 
     if (eff) {
         eff->lifeTime = 40;
