@@ -111,15 +111,15 @@ void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, 
 
     f->SetObjectPosition2(x, y, w, h, clump, 0, 0.0f);
 
-    xpos = 1200.0f * x + 1200.0f * w / 2.0f;
-    ypos = 1200.0f * y + 1200.0f * h / 2.0f;
+    xpos = FIELD::kChipUnits * x + FIELD::kChipUnits * w / 2.0f;
+    ypos = FIELD::kChipUnits * y + FIELD::kChipUnits * h / 2.0f;
 
     wp[0] = xpos;
     wp[1] = ypos;
     wp[3] = 1.0f;
 
-    mx = (int)(xpos / 600.0f);
-    my = (int)(ypos / 600.0f);
+    mx = (int)(xpos / FIELD::kQuadUnits);
+    my = (int)(ypos / FIELD::kQuadUnits);
 }
 
 void FOBJECT::Draw(float*)
@@ -193,8 +193,8 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
         clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
     }
 
-    xpos = 1200.0f * x + 1200.0f * w / 2.0f;
-    ypos = 1200.0f * y + 1200.0f * h / 2.0f;
+    xpos = FIELD::kChipUnits * x + FIELD::kChipUnits * w / 2.0f;
+    ypos = FIELD::kChipUnits * y + FIELD::kChipUnits * h / 2.0f;
 
     wp[0] = xpos;
     wp[1] = ypos;
@@ -206,8 +206,8 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
         }
     }
 
-    mx = (int)(xpos / 600.0f);
-    my = (int)(ypos / 600.0f);
+    mx = (int)(xpos / FIELD::kQuadUnits);
+    my = (int)(ypos / FIELD::kQuadUnits);
 }
 
 void FOBJECT2::Draw()
