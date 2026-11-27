@@ -68,7 +68,6 @@ static void SetSysView(ccLayer* layer, ccCam* c)
 
 void ccThCamera(void* data)
 {
-    int area;
     ccTscb* tsm;
 
     tsm = (ccTscb*)data;
@@ -92,7 +91,6 @@ void ccThCamera(void* data)
 
     tcam.cptr->viewRange = 45.0f;
 
-    area = game->GetArea(); // never read
     cameraInit(0);
 
     tcam.resetFlag = 0;

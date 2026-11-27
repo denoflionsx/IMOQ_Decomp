@@ -342,7 +342,6 @@ kyviaCore::~kyviaCore()
 
 void kyviaCore::Action()
 {
-    int KillFlg;
     unsigned char Gcheck;
     int i;
     ccChar* ch;
@@ -465,7 +464,7 @@ void kyviaCore::Action()
             break;
         case 1:
 
-            KillFlg = KillGomora();
+            KillGomora();
             if (GetGomoraState(3)) {
                 if (KyviaLV == 5 && DeadCount == 3) {
                     actProccess = 10;
@@ -867,7 +866,6 @@ void kyviaCore::KyviaExModeOn()
 {
     sceVu0FVECTOR OffSetPos;
     sceVu0FVECTOR dummypos;
-    ccDummyPosChunk* dmy;
     int i;
     kyviaGomora* slv;
     int sn;
@@ -883,7 +881,6 @@ void kyviaCore::KyviaExModeOn()
     OffSetPos[1] = -700.0f;
     OffSetPos[2] = 900.0f;
 
-    dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
     sceVu0AddVector(dummypos, dummypos, OffSetPos);
     sceVu0CopyVector(pos, dummypos);
     ZERO_VECTOR(dirc);

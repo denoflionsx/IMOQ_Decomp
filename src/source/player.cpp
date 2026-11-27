@@ -151,7 +151,6 @@ void ccThPlayerDelete(void*)
 
 ccPlayer::ccPlayer(int listNum)
 {
-    EVENTAREA_INFO* info;
     ccClutChunk* adrs0;
     ccClutChunk* adrs1;
     ccAnmClumpList* clp;
@@ -246,7 +245,6 @@ ccPlayer::ccPlayer(int listNum)
     startTown:
 
         if (game->areaPrev == 0) {
-            info = worldman->GetEventAreaInfo();
 
             if (ccCheckGtHack() && gateHackingOutID != -1) {
                 ghoFlag = 1;
@@ -540,8 +538,6 @@ int ccPlayer::ControlMove()
     float sp;
     float dd;
     float pow;
-    signed short xx;
-    signed short yy;
     signed short jd;
     signed short cd;
     signed short deg;
@@ -551,7 +547,6 @@ int ccPlayer::ControlMove()
         return 0;
     }
 
-    xx = yy = 0;
     dd = 3.1415927f;
     deg = RAD2DEG(dd + dirc[2]) - 0x8000;
     pow = PadLeverPower(ccSys->pad[0].powL);

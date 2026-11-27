@@ -437,7 +437,7 @@ int ccBoss05::ExecPatternIndex(int* patTbl, int index)
             int target = patTbl[index++];
 
             if (target < 0) {
-                int n = abs(ccRand());
+                ccRand();
                 ccChar* ch;
                 ccChar* chTbl[3];
                 int chNum;
@@ -1637,7 +1637,7 @@ void ccBoss05::OnThinkChase()
 
 void ccBoss05::OnThinkEpitaph()
 {
-    int count = actCount++;
+    actCount++;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -2305,10 +2305,8 @@ static inline float& TornadeAngleOf(ccBoss05Brother* brother)
 void ccBoss05Brother::OnThinkTornade()
 {
     sceVu0FVECTOR mpP;
-    float distB;
     float dircB;
     sceVu0CopyVector(mpP, m_parent->posP);
-    distB = ccGetDist(posP, mpP);
     dircB = ccGetDirc(posP, mpP);
 
     dirc[2] = dircB;

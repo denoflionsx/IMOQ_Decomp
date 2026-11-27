@@ -199,9 +199,6 @@ static char* boss08RootAnmTblA[19] = {
 static char* boss08RootAnmTblB[19] = {
     "ANM_ex8nnut3", 0, 0, "ANM_ex8natc3", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
-// Unused
-static const char* boss08NeutralBarriar;
-static const char* boss08WaveBarriar;
 
 const char* boss08DmgBarriar = "ANM_ex8bdmg0";
 
@@ -1497,7 +1494,6 @@ void ccBoss08_b::OnThinkBarrierCrack()
 void ccBoss08_b::OnThinkDie()
 {
     sceVu0FVECTOR p, d, offset;
-    int count;
     switch (actProccess) {
     case 0:
         HideCommandTarget(this);
@@ -1516,7 +1512,7 @@ void ccBoss08_b::OnThinkDie()
         break;
     case 1:
         // The second form leaves without a message
-        count = actCount++;
+        actCount++;
 
         if (condition.hold || ccMenu->CheckMenuType() != -1) {
             break;

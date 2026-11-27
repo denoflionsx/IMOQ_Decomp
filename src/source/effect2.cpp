@@ -543,7 +543,6 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         float tan;
         float targetDirc;
         int i;
-        float d;
         m_hitCheck = 1;
 
         m_velocity = 10.0f;
@@ -566,7 +565,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
             sceVu0CopyVector(epP, spP);
             epP[2] += 1000.0f;
             if (ccHitCheckLM2(spP, epP, 0x20000000) == -1.0f) {
-                d = ccRandF(3.1415927f);
+                ccRandF(3.1415927f);
                 sceVu0CopyVector(epP, spP);
 
                 epP[2] = tposP[2] + ccRandF(200.0f);
@@ -2914,7 +2913,6 @@ void ccWaterSummonsElement::Level4()
 
 ccThunderSummonsElement::ccThunderSummonsElement(ccSkill* skillPtr, int level)
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
     sceVu0FVECTOR sp;
@@ -3220,7 +3218,6 @@ void ccThunderSummonsElement::Main()
 // Level 3: 32 bats; level 4: four dark balls
 ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
     sceVu0FVECTOR pos;
@@ -3553,7 +3550,6 @@ void ccDarkSummonsElement::EntryBall(int num)
     int n;
     int i;
     ccEffectElement* elm;
-    float dist;
     sceVu0FVECTOR dirc;
     sceVu0FVECTOR posP;
     sceVu0FVECTOR tpos;
@@ -3580,7 +3576,7 @@ void ccDarkSummonsElement::EntryBall(int num)
         dirc[1] = -1.5707964f;
         dirc[2] = ccRandF(3.1415927f);
 
-        dist = abs(ccRandF(500.0f));
+        ccRandF(500.0f);
 
         sceVu0CopyVector(elm->m_pos, m_pos);
         sceVu0CopyVector(elm->m_sp, m_pos);
@@ -4292,7 +4288,7 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
             sceVu0CopyVector(epP, spP);
             epP[2] += 1000.0f;
             if (ccHitCheckLM2(spP, epP, 0x20000000) == -1.0f) {
-                float d = ccRandF(3.1415927f);
+                ccRandF(3.1415927f);
                 sceVu0CopyVector(epP, spP);
 
                 epP[2] = tposP[2] + ccRandF(200.0f);
@@ -4433,7 +4429,6 @@ void ccGoblinSummonsElement::Main()
         int i;
         sceVu0FVECTOR spd;
         sceVu0FVECTOR dirc;
-        short tex;
         ccEffectElement* eff;
 
         elements = m_elements;
@@ -4450,7 +4445,6 @@ void ccGoblinSummonsElement::Main()
             splineTime = elements->splineTime;
             splineTime += elements->splineSpd;
             if (splineTime >= 1.0f) {
-                tex = abs(ccSys->count & 7);
                 ClearVector(spd);
                 ClearVector(dirc);
                 elements->status = 0;

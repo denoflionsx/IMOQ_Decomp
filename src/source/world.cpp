@@ -1243,7 +1243,7 @@ BG_INFO_TABLE BG_TBL_P3[8] = {
     { 0, "CMP_sfp7bac7", "CMP_sfp7clo7_1", "CMP_sfp7clo7_2", "CMP_sfp7mou7", "LGT_sfp7lig_7", "ANM_sfp7bac7a", 20.0f, 30.0f, 28.0f, 250.0f, 7800.0f, 100.0f },
     { 0, "CMP_sfp7bac8", "CMP_sfp7clo8_1", "CMP_sfp7clo8_2", "CMP_sfp7mou8", "LGT_sfp7lig_8", "ANM_sfp7bac8a", 19.0f, 26.0f, 6.0f, 100.0f, 7800.0f, 100.0f },
 };
-#include "source/mapmsg.h"
+static char* mapmsg[2] = { "Overall Map", "Default Map" };
 char* fieldccs[11] = {
     "field_a", "field_b", "field_c", "field_d", 0, "field_g", "field_h", "field_i", "field_k", "field_m", "field_p",
 };
@@ -2052,11 +2052,6 @@ void WORLD::DrawMiniMap()
 
 WORLD::WORLD()
 {
-    WORDPARAM* w0;
-    WORDPARAM* w1;
-    w0 = worldman->GetWordParamPtr(0, 0, worldman->A);
-    w1 = worldman->GetWordParamPtr(0, 1, worldman->B);
-    WORDPARAM* w2 = worldman->GetWordParamPtr(0, 2, worldman->C);
 
     isHacked = 2;
 

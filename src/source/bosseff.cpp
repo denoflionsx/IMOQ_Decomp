@@ -2178,7 +2178,7 @@ void ccBossEffThunderbolt::Draw()
 {
     int tempBre, i;
     sceVu0FVECTOR temp, tempSpot, tempSpotNew, NewPos, VecScale, VecRot;
-    float ModelRange, range, XRot, YRot, ZRot, Rot;
+    float ModelRange, range, XRot, Rot;
     sceVu0FMATRIX NextMat, Mat, ModelMat, TestMat;
     int scale;
 
@@ -2219,8 +2219,8 @@ void ccBossEffThunderbolt::Draw()
 
         scale = DefaultScale + abs(ccRand() % RandScale);
 
-        YRot = ccRandF(3.1415927f);
-        ZRot = ccRandF(3.1415927f);
+        ccRandF(3.1415927f);
+        ccRandF(3.1415927f);
 
         Mat[0][0] = scale;
         Mat[1][1] = range;
@@ -2816,16 +2816,11 @@ void ccBossEffMagicalBall::DrawPlasma()
     int n;
     int c;
     sceVu0FVECTOR PlPos;
-    sceVu0FVECTOR SubScale;
     sceVu0FVECTOR Dammy;
     sceVu0FVECTOR PlPos2;
     sceVu0FMATRIX Mat;
     sceVu0FMATRIX Mat2;
     int nrot;
-    SubScale[0] = 2.0f;
-    SubScale[1] = 2.0f;
-
-    SubScale[2] = 1.0f;
 
     ClearVector(Dammy);
     sceVu0UnitMatrix(Mat);
@@ -3959,14 +3954,12 @@ void ccBossEffNeedle::Draw()
 
 ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radius, float v, sceVu0FVECTOR* syncPos)
 {
-    ccStream* ccsc;
     float rad;
     sceVu0FVECTOR posP, tposP, tpos, offset;
     int i;
     METEO_T* meteo;
     sceVu0FMATRIX mat;
     ccOmniLight* light;
-    ccsc = ccStream::GetCCSAdrs("particle");
 
     meteo = new METEO_T[n];
     m_meteoNum = n;
@@ -4228,7 +4221,6 @@ ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
     char* cmpstr[4] = { "CMP_x201a", "CMP_x201b", "CMP_x201c", "CMP_x201d" };
-    int n;
     ccParticleForceFieldParam* ff;
     sceVu0FVECTOR headPos;
     m_scale = scale;
@@ -4237,7 +4229,7 @@ ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
     m_proccess = 0;
     sceVu0CopyVector(m_tPos, tPos);
 
-    n = abs(ccRand());
+    ccRand();
     m_cmpIce = new ccClump(ccsc, cmpstr[3]);
 
     ff = g_IceSmokeForceField;
@@ -4327,13 +4319,11 @@ void ccBossEffIceBreak::Draw()
 
 ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
 {
-    ccStream* ccscEff;
     ccStream* ccscPtcl;
     sceVu0FVECTOR tpos;
     CONNECTION_T* co;
     ccEff* thunder;
     ccClump* bow;
-    ccscEff = ccStream::GetCCSAdrs("xeffect");
     ccscPtcl = ccStream::GetCCSAdrs("particle");
 
     m_actCount = 0;
@@ -6134,7 +6124,6 @@ void ccBossEffThunder3::Draw()
     int m;
     sceVu0FVECTOR offset;
     sceVu0FVECTOR o;
-    float rotz;
     sceVu0FMATRIX mat;
     sceVu0FVECTOR sp;
     sceVu0FVECTOR ep;
@@ -6179,7 +6168,7 @@ void ccBossEffThunder3::Draw()
         sceVu0RotMatrixX(mat, mat, ccRandF(3.1415927f));
         sceVu0ApplyMatrix(o, mat, o);
         sceVu0AddVector(offset, offset, o);
-        rotz = ccRandF(3.1415927f);
+        ccRandF(3.1415927f);
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, tan);
         sceVu0RotMatrixZ(mat, mat, dircZ);
@@ -6867,7 +6856,6 @@ void ccBossEffEnergySpark::Entry(int n)
 
 ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
 {
-    ccStream* ccsc;
     ccParticleGenerator* gp;
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
@@ -6895,7 +6883,6 @@ ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
         startParticleGenerator(m_gp);
     }
 
-    ccsc = ccStream::GetCCSAdrs("particle");
     m_spark = new ccBossEffEnergySpark(pos);
     m_spark->SetRadius(0.0f);
     m_sparkRadius = 0.0f;

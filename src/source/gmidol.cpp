@@ -67,7 +67,6 @@ ccGimIdol::ccGimIdol(ccEntry* ent)
 {
     ccEntryParam* lep;
     sceVu0FVECTOR lposp;
-    ccCharBaseParam* bParam;
     ccStream* lccsc;
     ccClump* lclump;
     ccAnm* lanm;
@@ -84,7 +83,6 @@ ccGimIdol::ccGimIdol(ccEntry* ent)
     idolId = gimId - 0x26;
 
     SetBaseParam(ccGetGimmickParam(gimId));
-    bParam = GetBaseParam();
 
     effsw = 1;
 

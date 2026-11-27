@@ -3044,7 +3044,6 @@ GIMMICKDATA D125_gim[8] = {
     { 4, 8, 25265, 15046, 0, 0, 0, 3 }, { 4, 8, 24750, 15046, 0, 0, 0, 3 }, { 4, 8, 24234, 15046, 0, 0, 0, 3 }, { 4, 6, 4359, 15000, 0, 0, 0, 2 },
     { 4, 6, 3796, 15000, 0, 0, 0, 2 },  { 4, 6, 3328, 15000, 0, 0, 0, 2 },  { 14, 5, 15750, 3796, 2, 0, 0, 1 }, { 13, 2, 15000, 18703, 2, 0, 0, 0 },
 };
-#include "source/mapmsg.h"
 float dungeonFog[36] = {
     0.0f,  10.0f, 15.0f, 200.0f, 4000.0f, 80.0f, 55.0f, 75.0f, 80.0f, 10.0f,  80.0f, 120.0f, 0.0f, 4000.0f, 50.0f, 50.0f, 60.0f, 70.0f,
     10.0f, 10.0f, 20.0f, 0.0f,   5000.0f, 80.0f, 60.0f, 60.0f, 80.0f, 100.0f, 0.0f,  120.0f, 0.0f, 4000.0f, 60.0f, 90.0f, 30.0f, 120.0f,
@@ -4467,8 +4466,6 @@ void DUNGEON::SetAllGim(int idx)
 {
     int i;
 
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR circlePos;
     sceVu0FVECTOR tmp;
     sceVu0FVECTOR tmp2;
@@ -4481,16 +4478,8 @@ void DUNGEON::SetAllGim(int idx)
     ccSubstSearchResult result4;
     sceVu0FVECTOR ofs;
 
-    rot[1] = 0.0f;
-    rot[0] = 0.0f;
-    rot[2] = rotate[level][idx];
-    rot[3] = 1.0f;
-
     result.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ppi*", &result);
-    p[0] = pos[level][idx][0];
-    p[1] = pos[level][idx][1];
-    p[2] = 0.0f;
     for (i = 0; i < result.entries.size(); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
         coord->UpdateLWMatrix();
@@ -4515,16 +4504,8 @@ void DUNGEON::SetAllGim(int idx)
         }
     }
 
-    rot[1] = 0.0f;
-    rot[0] = 0.0f;
-    rot[2] = rotate[level][idx];
-    rot[3] = 1.0f;
-
     result2.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ppm*", &result2);
-    p[0] = pos[level][idx][0];
-    p[1] = pos[level][idx][1];
-    p[2] = 0.0f;
     for (i = 0; i < result2.entries.size(); i++) {
         coord = (ccCoord*)result2.entries[i].adrs;
         coord->UpdateLWMatrix();
@@ -4550,16 +4531,8 @@ void DUNGEON::SetAllGim(int idx)
         }
     }
 
-    rot[1] = 0.0f;
-    rot[0] = 0.0f;
-    rot[2] = rotate[level][idx];
-    rot[3] = 1.0f;
-
     result3.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ppg", &result3);
-    p[0] = pos[level][idx][0];
-    p[1] = pos[level][idx][1];
-    p[2] = 0.0f;
     for (i = 0; i < result3.entries.size(); i++) {
         coord = (ccCoord*)result3.entries[i].adrs;
         coord->UpdateLWMatrix();
@@ -4573,17 +4546,9 @@ void DUNGEON::SetAllGim(int idx)
 
         StoreGimmickPosition(this, circlePos, dirc, idx, 2);
     }
-
-    rot[1] = 0.0f;
-    rot[0] = 0.0f;
-    rot[2] = rotate[level][idx];
-    rot[3] = 1.0f;
 
     result3.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_o_fountain_l0_", &result3);
-    p[0] = pos[level][idx][0];
-    p[1] = pos[level][idx][1];
-    p[2] = 0.0f;
     for (i = 0; i < result3.entries.size(); i++) {
         coord = (ccCoord*)result3.entries[i].adrs;
         coord->UpdateLWMatrix();
@@ -4598,15 +4563,8 @@ void DUNGEON::SetAllGim(int idx)
         StoreGimmickPosition(this, circlePos, dirc, idx, 2);
     }
 
-    rot[1] = 0.0f;
-    rot[0] = 0.0f;
-    rot[2] = rotate[level][idx];
-    rot[3] = 1.0f;
     result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps0*", &result4);
-    p[0] = pos[level][idx][0];
-    p[1] = pos[level][idx][1];
-    p[2] = 0.0f;
     for (i = 0; i < result4.entries.size(); i++) {
         ofs[0] = 0.0f;
         ofs[1] = -400.0f;
@@ -4630,15 +4588,8 @@ void DUNGEON::SetAllGim(int idx)
         }
     }
 
-    rot[1] = 0.0f;
-    rot[0] = 0.0f;
-    rot[2] = rotate[level][idx];
-    rot[3] = 1.0f;
     result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps1*", &result4);
-    p[0] = pos[level][idx][0];
-    p[1] = pos[level][idx][1];
-    p[2] = 0.0f;
     for (i = 0; i < result4.entries.size(); i++) {
         ofs[0] = -200.0f;
         ofs[1] = -100.0f;
@@ -4662,15 +4613,8 @@ void DUNGEON::SetAllGim(int idx)
         }
     }
 
-    rot[1] = 0.0f;
-    rot[0] = 0.0f;
-    rot[2] = rotate[level][idx];
-    rot[3] = 1.0f;
     result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps2*", &result4);
-    p[0] = pos[level][idx][0];
-    p[1] = pos[level][idx][1];
-    p[2] = 0.0f;
     for (i = 0; i < result4.entries.size(); i++) {
         ofs[0] = 0.0f;
         ofs[1] = 0.0f;
@@ -4694,15 +4638,8 @@ void DUNGEON::SetAllGim(int idx)
         }
     }
 
-    rot[1] = 0.0f;
-    rot[0] = 0.0f;
-    rot[2] = rotate[level][idx];
-    rot[3] = 1.0f;
     result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps3*", &result4);
-    p[0] = pos[level][idx][0];
-    p[1] = pos[level][idx][1];
-    p[2] = 0.0f;
     for (i = 0; i < result4.entries.size(); i++) {
         ofs[0] = 0.0f;
         ofs[1] = -150.0f;
@@ -5443,7 +5380,6 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
     int idx;
     ccEntryParam param;
     int breakID[4];
-    sceVu0FVECTOR rot;
     idx = game->GetBlock();
 
     result.entries.clear();
@@ -5482,7 +5418,6 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
     room[level][idx]->GetSubstAdrs(name, &result);
 
     // Never read
-    rot[2] = rotate[level][idx];
 
     for (i = 0; i < result.entries.size(); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
@@ -7622,11 +7557,6 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
 // Result discarded in retail
 static inline void MapBlockBy(float y, float x, float size)
 {
-    int i;
-    int j;
-
-    i = (int)(x / size);
-    j = (int)(y / size);
 }
 
 static inline unsigned char MapHere(DUNGEON* d, int y, int x)
@@ -8285,7 +8215,9 @@ void DUNGEON::DrawMap()
         if (type != 8 && type != 9) {
             kanji[0]->SetPos(350.0f, 34.0f);
             kanji[0]->SetColor(7);
-            kanji[0]->Disp(levelstr[level], -1, 1.0f, 1.0f);
+            char floorLabel[16];
+            sprintf(floorLabel, "B %d", level + 1);
+            kanji[0]->Disp(floorLabel, -1, 1.0f, 1.0f);
         }
     }
 }
@@ -8359,7 +8291,6 @@ int DUNGEON::MakeMiniMap(int here)
 {
     int i;
     int j;
-    int ret;
     int sx;
     int sy;
     int step = 0;
@@ -8412,9 +8343,7 @@ int DUNGEON::MakeMiniMap(int here)
             p[0] = x;
             p2[0] = x;
             for (i = 0; i < step; i++) {
-                ret = (int)(p[0] / 375.0f);
                 sx = (int)((p[0] - 150.0f) / 300.0f);
-                ret = (int)(p[1] / 375.0f);
                 sy = (int)((p[1] - 165.0f) / 300.0f);
                 if (sx < 200 && sy < 200 && (length = ccHitCheckLM(p, p2, 0xFFFFFFFF)) != -1.0f) {
                     if (!smallmap[level][sx][sy]) {
@@ -8620,7 +8549,6 @@ void DUNGEON::Draw()
     int xp;
     int yp;
     int ret;
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0IVECTOR pos2d;
     sceVu0FVECTOR postmp;
@@ -8642,7 +8570,6 @@ void DUNGEON::Draw()
     worldman->SetActiveLayer(3);
     DrawEff();
     worldman->SetActiveLayer(1);
-    rot[2] = rotate[level][here];
     if (type == 9) {
         objTexGrp->LockBlt();
     }
@@ -8792,11 +8719,6 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
 // Result discarded in retail
 static inline void MapBlock(float y, float x)
 {
-    int i;
-    int j;
-
-    i = (int)(x / 750.0f);
-    j = (int)(y / 750.0f);
 }
 
 int DUNGEON::ShowMap()

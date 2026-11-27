@@ -11674,7 +11674,6 @@ void ccMenuCtrl::LogoutMenu()
 void ccMenuCtrl::ControllerMenu()
 {
     ccMenuList* ml;
-    ccStream* ccs;
     char* str;
     int i;
     ml = &menuList[menu];
@@ -11701,7 +11700,6 @@ void ccMenuCtrl::ControllerMenu()
             ccBreathThread(1);
         }
 
-        ccs = ccStream::GetCCSAdrs("xcontrol");
         menuMask->SetTex("xcontrol", "TEX_xcontrol", 1);
 
         menuStatus = 1;
@@ -15549,13 +15547,9 @@ void ccMenuCtrl::InuMenu()
 // This town's grunty status panel
 void ccMenuCtrl::InuMenuDisp()
 {
-    ccMenuList* ml;
     int i;
-    int y;
     GROWTH_PARAM* g;
-    // Unused
-    ml = &menuList[menu];
-    y = (ml->select - ml->dy) * 20 + 112;
+
     menuWindow->SetPos(336.0f, 36.0f);
     menuWindow->DispSquare(9, 6, "STATUS");
 
@@ -16320,7 +16314,6 @@ void ccMenuCtrl::TradeMenu()
 {
     ccMenuList* ml;
     int i;
-    short is[40];
     short ts[16];
     int isn;
     int tsn;
@@ -16338,9 +16331,7 @@ void ccMenuCtrl::TradeMenu()
     isil = saveData->GetItemList(0);
     il = isil;
     for (i = 0; i < 40; il++, i++) {
-        is[i] = -1;
         if (il->category >= 0 && il->category != 15 && il->id >= 0) {
-            is[isn] = i;
             isn++;
         }
     }
@@ -17115,7 +17106,6 @@ void ccMenuCtrl::TradeSubMenu()
         }
         break;
     case 15: {
-        int pr;
         int ix;
 
         ix = 0;
@@ -17127,7 +17117,6 @@ void ccMenuCtrl::TradeSubMenu()
                 ca = drainItem[i] >> 16;
                 in = drainItem[i] & 0xFFFF;
                 if (ca >= 0 && ca < 10 && 0 < ccGetItemPrice(ca, in)) {
-                    pr = ccGetItemPrice(ca, in);
                     ix = i;
                     break;
                 }

@@ -953,15 +953,14 @@ inline int ccCheckEntryEvent(ccEntryParam* ep)
     return ret;
 }
 
-unsigned char ccEntryCtrl::entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret)
+unsigned char ccEntryCtrl::entryObjectCheck(ccEntryParam* ep, ccEntryObj*)
 {
     switch (ep->type) {
     case 1:
         switch (ep->id) {
         case 15:
-            // ret is a copy; the caller still returns 0
-
-            ret = entryMagicCircle(ep);
+            // The caller still returns 0
+            entryMagicCircle(ep);
 
             return 1;
 

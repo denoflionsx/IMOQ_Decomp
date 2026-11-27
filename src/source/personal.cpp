@@ -6601,7 +6601,6 @@ int ccAI::ReadSysMsg()
     int n;
     int of;
     int result;
-    ccChar* sp;
     ccChar* tp;
     int sid;
 
@@ -6613,7 +6612,6 @@ int ccAI::ReadSysMsg()
             of = 1;
         }
 
-        sp = ccAISysMsgCheckEntryChar(m->sender);
         switch (m->name & 0xFFFF0000) {
         case 0x00000:
             switch (m->name & 0xFFFF) {
@@ -6926,7 +6924,6 @@ int ccAI::ReadSysMsg2()
 {
     ccAISysMsg* m;
     int result;
-    ccChar* sp;
     result = 0;
     while (sysMsg.msgNum) {
         m = &sysMsg.msgBuff[sysMsg.msgTop];
@@ -6934,7 +6931,6 @@ int ccAI::ReadSysMsg2()
         if (m->sender == sysMsg.id) {
         }
 
-        sp = ccAISysMsgCheckEntryChar(m->sender);
 
         sysMsg.msgNum--;
         if (sysMsg.msgTop == sysMsg.msgTail) {

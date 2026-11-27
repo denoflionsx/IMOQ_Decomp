@@ -3020,8 +3020,6 @@ unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum)
     return size;
 }
 
-// Unused
-static int ccVu1TripleBuffOffs[3];
 // VU1 ITOP for the two double-buffered triangle blocks
 static int triOffsTbl[2] = { 0x276, 0xEC };
 

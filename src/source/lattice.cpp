@@ -20,8 +20,6 @@ struct LatticePacketScratch {
 
 } // namespace
 
-// Unused
-static unsigned long latticeGIFtag1[2];
 static ulong latticeGIFtag2[2] = { 0x44, 0x42 };
 static ulong latticeGIFtag3[2] = { 0x4026400000008000, 0x5151 };
 static ulong latticeGIFtag11[2] = { 0x3000000000000001, 0xEEE };

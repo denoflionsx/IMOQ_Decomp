@@ -75,8 +75,6 @@ ccFellow::~ccFellow()
 
 void ccFellow::Initialize(char** mtbl)
 {
-    EVENTAREA_INFO* info;
-
     partyFlag = ccSpcManager.registry[SpcListNum].partyFlag;
     id = ccSpcManager.registry[SpcListNum].id;
 
@@ -152,7 +150,6 @@ void ccFellow::Initialize(char** mtbl)
     town:
 
         if (!game->areaPrev) {
-            info = worldman->GetEventAreaInfo();
 
             if (ccCheckGtHack() && gateHackingOutID != -1) {
                 dispSW = 0;

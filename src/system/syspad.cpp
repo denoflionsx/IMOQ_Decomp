@@ -4,8 +4,6 @@
 #include "system/thread.h"
 
 unsigned char ccPad::actuaterSw = 1;
-// Unused
-static unsigned char padDeviceSame;
 static u_long128 dmaBuff0[16] __attribute__((aligned(64)));
 static u_long128 dmaBuff1[16] __attribute__((aligned(64)));
 
@@ -13,8 +11,6 @@ static u_long128 dmaBuff1[16] __attribute__((aligned(64)));
 static const float dircTbl[16] = {
     4.0f, 3.1415927f, -1.5707964f, -2.3561945f, 0.0f, 4.0f, -0.7853982f, 4.0f, 1.5707964f, 2.3561945f, 4.0f, 4.0f, 0.7853982f, 4.0f, 4.0f, 4.0f,
 };
-// Unused
-static int __x;
 
 static unsigned char padDeviceFlag;
 

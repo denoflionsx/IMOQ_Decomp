@@ -7207,7 +7207,6 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     float lper0;
     float lper1;
     int lnum;
-    float f;
     float i;
     EventCamzSplineScratch* s;
     s = (EventCamzSplineScratch*)ccSpadAlloc(sizeof(EventCamzSplineScratch));
@@ -7218,9 +7217,7 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     lper0 = lzp->cnt / lzp->rate;
 
     lper1 = (lzp->inpNum - 1) * lper0;
-    f = modff(lper1, &i);
-
-    lnum = (int)i;
+    lnum = (int)lper1;
 
     switch (lzp->spdType) {
     case 4:

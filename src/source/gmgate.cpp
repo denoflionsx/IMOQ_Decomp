@@ -16,9 +16,6 @@
 #include "libvu0.h"
 #include "math.h"
 
-// Unused
-static char chaosgateAnimTbl1[1][30];
-static char chaosgateAnimTbl2[3][30];
 static ccChgate* chgate;
 
 static void ccDestChaosGate(ccEntryObj* obj);
