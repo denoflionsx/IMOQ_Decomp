@@ -3707,8 +3707,12 @@ float WORLD::GetHeight(float xpos, float ypos)
     yofs = fmod(y, FIELD::kQuadUnits);
 
     sceVu0FVECTOR v[6] = {
-        { 0.0f, 600.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f },     { 600.0f, 600.0f, 0.0f, 1.0f },
-        { 600.0f, 0.0f, 0.0f, 1.0f }, { 600.0f, 600.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f },
+        { 0.0f, FIELD::kQuadUnits, 0.0f, 1.0f },
+        { 0.0f, 0.0f, 0.0f, 1.0f },
+        { FIELD::kQuadUnits, FIELD::kQuadUnits, 0.0f, 1.0f },
+        { FIELD::kQuadUnits, 0.0f, 0.0f, 1.0f },
+        { FIELD::kQuadUnits, FIELD::kQuadUnits, 0.0f, 1.0f },
+        { 0.0f, 0.0f, 0.0f, 1.0f },
     };
     sceVu0FVECTOR ls;
     sceVu0FVECTOR le;
@@ -4185,8 +4189,8 @@ void WORLD::SetDungeonEnter(int index, FOBJECT_TABLE* tbl)
             }
 
             if (game->field) {
-                dpos[0] = 1200.0f * x + 1200.0f * tbl->p->w / 2.0f;
-                dpos[1] = 1200.0f * y + 1200.0f * tbl->p->h / 2.0f;
+                dpos[0] = FIELD::kChipUnits * x + FIELD::kChipUnits * tbl->p->w / 2.0f;
+                dpos[1] = FIELD::kChipUnits * y + FIELD::kChipUnits * tbl->p->h / 2.0f;
                 dpos[2] = 0.0f;
                 dpos[3] = 0.0f;
                 dist = ccGetDist(worldman->fieldStartPos, dpos);

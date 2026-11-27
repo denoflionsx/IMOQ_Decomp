@@ -34,7 +34,7 @@ PINE_PORT = 28011
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'command', 'arg', 'result', 'seq')
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
 CMD_SAVE_EXT_CHECK = 3
@@ -102,7 +102,9 @@ def linux_main(args):
     if not exe:
         raise SystemExit('set --pcsx2 or PCSX2_EXE to pcsx2-qt.exe')
     exe = Path(exe)
-    hook = elf_symbols().get('ccTestHook')
+    syms = elf_symbols()
+    hook = syms.get('ccTestHook')
+    pad = syms.get('ccPadInject')
     if hook is None:
         raise SystemExit('ccTestHook not in the ELF; rebuild')
     entry, word = elf_entry_word()
@@ -117,7 +119,7 @@ def linux_main(args):
     py = shutil.which('python.exe')
     if not py:
         raise SystemExit('python.exe (Windows Python) not found on PATH')
-    cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--entry', hex(entry), '--entry-word', hex(word),
+    cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--pad', hex(pad), '--entry', hex(entry), '--entry-word', hex(word),
            '--test', args.test, '--timeout', str(args.timeout), '--words', args.words] + (['--load', args.load] if args.load else [])
     rc = subprocess.run(cmd).returncode
     if args.shot:
@@ -194,7 +196,8 @@ def wait(desc, cond, timeout, hook=None):
         except OSError:
             pass  # PINE not up yet, or emulator busy
         time.sleep(0.1)
-    print(f'  {desc}: timed out after {timeout}s')
+    if desc:
+        print(f'  {desc}: timed out after {timeout}s')
     return False
 
 
@@ -231,6 +234,31 @@ def pine_main(args):
         print(f'  scene {SCENES.get(hook["scene"], hook["scene"])}, frame {hook["frames"]}')
         return 1
     in_world = hook['scene'] == 6
+
+    if args.test == 'bbs':
+        pad = int(args.pad, 16)
+
+        def press(mask, until, desc):
+            """Hold a button until the game shows the expected state, then release it."""
+            w32(pad, mask)
+            ok = wait(desc, until, 10, hook)
+            w32(pad, 0)
+            return ok
+
+        hook['desktopLaunch'] = 1  # The World
+        if not wait('top page menu', lambda: hook['scene'] == 4 and hook['toppageMode'] == 2, args.timeout, hook):
+            return 1
+        while hook['toppageCursor'] != 1:
+            cursor = hook['toppageCursor']
+            if not press(0x4000, lambda: hook['toppageCursor'] != cursor, ''):  # down
+                print('  top page cursor did not move')
+                return 1
+            time.sleep(0.1)  # let the release register before the next press
+        if not press(hook['padOk'], lambda: hook['toppageMode'] != 2, 'BBS selected'):
+            return 1
+        if not wait('BBS ready', lambda: hook['bbsReady'] == 1, 30, hook):
+            return 1
+        return 0
 
     if args.test == 'saveext':
         seq = hook['seq']
@@ -289,7 +317,7 @@ def pine_main(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pcsx2')
-    ap.add_argument('--test', choices=('desktop', 'saveext', 'town', 'field', 'dungeon'), default='desktop')
+    ap.add_argument('--test', choices=('desktop', 'saveext', 'town', 'field', 'dungeon', 'bbs'), default='desktop')
     ap.add_argument('--timeout', type=int, default=180)
     ap.add_argument('--load', metavar='VOL:SLOT', help='boot from a save instead of a new game; VOL 1-3 retail directories, 4 IMOQ; SLOT 1-12')
     ap.add_argument('--words', default='0,13,26', help='Chaos Gate word IDs for --test field')
@@ -297,6 +325,7 @@ def main():
     ap.add_argument('--shot', metavar='PNG', help='save a screenshot of the screen when the test ends')
     ap.add_argument('--pine', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--hook', help=argparse.SUPPRESS)
+    ap.add_argument('--pad', help=argparse.SUPPRESS)
     ap.add_argument('--entry', help=argparse.SUPPRESS)
     ap.add_argument('--entry-word', help=argparse.SUPPRESS)
     args = ap.parse_args()

@@ -1,3 +1,4 @@
+#include "source/testhook.h"
 #include "source/toppage.h"
 
 #include "source/bbs.h"
@@ -173,6 +174,11 @@ void ccThToppageCtrl::Main()
     ccAnm* anm;
     anm = m_anmCamera;
     SetActiveView(*anm->cam);
+
+    ccTestHook.toppageMode = m_mode + 1;
+    ccTestHook.toppageCursor = _GetCommand();
+    ccTestHook.bbsReady = m_mode == 3 && m_bc && m_bc->m_initialized;
+    ccTestHook.padOk = saveData->assignPADok;
 
     switch (m_mode) {
     case 0:
