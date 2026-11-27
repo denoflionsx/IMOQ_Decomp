@@ -2724,135 +2724,77 @@ void ccSaveData::SetSoundEnv()
     ccSetOutputMode(output);
 }
 
-int ccSaveData::CheckTradeCount(int charType, int id)
+// Retail storage for a trade counter: party members 1-20 (charType & 4) and the NPCs below
+// (charType & 0x18). Others have no retail slot and are kept in the save extension.
+char* ccSaveData::TradeCountSlot(int charType, int id)
 {
-    int ret;
+    struct SpecialNpc {
+        int id;
+        int slot; // in ccSaveDataEx::pcTradeCount, after party members 18-20
+    };
+    static constexpr SpecialNpc kSpecialNpcs[] = { { 181, 3 }, { 180, 4 }, { 182, 5 }, { 183, 6 }, { 121, 7 }, { 120, 8 } };
 
-    ret = -1;
     if (charType & 4) {
-        if (id >= 18) {
-            ret = saveDataEx->pcTradeCount[id - 18];
+        if (id >= 1 && id < 18) {
+            return &pcTradeCount[id - 1];
         }
-        else {
-            ret = pcTradeCount[id - 1];
+        if (id >= 18 && id <= 20) {
+            return &saveDataEx->pcTradeCount[id - 18];
         }
     }
     else if (charType & 0x18) {
-        if (id >= 30 && id < 66) {
-            ret = pcTradeCount[id - 13];
+        if (id >= 30 && id < 80) {
+            return &pcTradeCount[id - 13];
         }
-        else if (id >= 66 && id < 80) {
-            ret = pcTradeCount[id - 13];
-        }
-        else if (id == 181) {
-            ret = saveDataEx->pcTradeCount[3];
-        }
-        else if (id == 180) {
-            ret = saveDataEx->pcTradeCount[4];
-        }
-        else if (id == 182) {
-            ret = saveDataEx->pcTradeCount[5];
-        }
-        else if (id == 183) {
-            ret = saveDataEx->pcTradeCount[6];
-        }
-        else if (id == 121) {
-            ret = saveDataEx->pcTradeCount[7];
-        }
-        else if (id == 120) {
-            ret = saveDataEx->pcTradeCount[8];
+        for (const SpecialNpc& npc : kSpecialNpcs) {
+            if (npc.id == id) {
+                return &saveDataEx->pcTradeCount[npc.slot];
+            }
         }
     }
-    return ret;
+    return nullptr;
+}
+
+// Extension key for a trade counter without a retail slot, or -1 for characters without one
+static int TradeCountKey(int charType, int id)
+{
+    if (id < 0) {
+        return -1;
+    }
+    if (charType & 4) {
+        return 1 << 16 | id;
+    }
+    if (charType & 0x18) {
+        return 2 << 16 | id;
+    }
+    return -1;
+}
+
+// -1 means no trade yet. Extension values are stored plus one so that unset reads as -1.
+int ccSaveData::CheckTradeCount(int charType, int id)
+{
+    if (const char* slot = TradeCountSlot(charType, id)) {
+        return *slot;
+    }
+    const int key = TradeCountKey(charType, id);
+    return key >= 0 && this == saveData ? ccSaveTableValue(SaveTable::Trade, key) - 1 : -1;
 }
 
 void ccSaveData::SetTradeCount(int charType, int id, int n)
 {
-    if (charType & 4) {
-        if (id >= 18) {
-            saveDataEx->pcTradeCount[id - 18] = n;
-        }
-        else {
-            pcTradeCount[id - 1] = n;
-        }
+    if (char* slot = TradeCountSlot(charType, id)) {
+        *slot = n;
+        return;
     }
-    else if (charType & 0x18) {
-        if (id >= 30 && id < 66) {
-            pcTradeCount[id - 13] = n;
-        }
-        else if (id >= 66 && id < 80) {
-            pcTradeCount[id - 13] = n;
-        }
-        else if (id == 181) {
-            saveDataEx->pcTradeCount[3] = n;
-        }
-        else if (id == 180) {
-            saveDataEx->pcTradeCount[4] = n;
-        }
-        else if (id == 182) {
-            saveDataEx->pcTradeCount[5] = n;
-        }
-        else if (id == 183) {
-            saveDataEx->pcTradeCount[6] = n;
-        }
-        else if (id == 121) {
-            saveDataEx->pcTradeCount[7] = n;
-        }
-        else if (id == 120) {
-            saveDataEx->pcTradeCount[8] = n;
-        }
+    const int key = TradeCountKey(charType, id);
+    if (key >= 0 && this == saveData) {
+        ccSetSaveTableValue(SaveTable::Trade, key, n + 1);
     }
 }
 
 void ccSaveData::AddTradeCount(int charType, int id)
 {
-    int idn;
-
-    if (charType & 4) {
-        if (id >= 18) {
-            saveDataEx->AddTradeCount(id - 18);
-        }
-        else {
-            pcTradeCount[id - 1]++;
-            if (pcTradeCount[id - 1] > 99) {
-                pcTradeCount[id - 1] = 99;
-            }
-        }
-    }
-    else if (charType & 0x18) {
-        if (id >= 30 && id < 66) {
-            idn = id - 13;
-            pcTradeCount[idn]++;
-            if (pcTradeCount[idn] > 99) {
-                pcTradeCount[idn] = 99;
-            }
-        }
-        else if (id >= 66 && id < 80) {
-            idn = id - 13;
-            pcTradeCount[idn]++;
-            if (pcTradeCount[idn] > 99) {
-                pcTradeCount[idn] = 99;
-            }
-        }
-        else if (id == 181) {
-            saveDataEx->AddTradeCount(3);
-        }
-        else if (id == 180) {
-            saveDataEx->AddTradeCount(4);
-        }
-        else if (id == 182) {
-            saveDataEx->AddTradeCount(5);
-        }
-        else if (id == 183) {
-            saveDataEx->AddTradeCount(6);
-        }
-        else if (id == 121) {
-            saveDataEx->AddTradeCount(7);
-        }
-        else if (id == 120) {
-            saveDataEx->AddTradeCount(8);
-        }
-    }
+    SetTradeCount(charType, id, std::min(CheckTradeCount(charType, id) + 1, kMaxTradeCount));
 }
 
 void ccSaveData::AddLvErosion(int n, float f)

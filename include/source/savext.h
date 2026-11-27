@@ -93,6 +93,7 @@ enum class SaveTable : int {
     Mail = 4,      // mail status (mailList)
     WebNews = 5,   // web news status (webnewsList)
     Bbs = 6,       // BBS post read state (bbsList[thread][post])
+    Trade = 7,     // trade counts without a retail slot (ccSaveData::TradeCountSlot), plus one
 };
 
 // Value of an overflow ID (0 when never set). Callers handle the retail range themselves.
