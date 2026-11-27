@@ -1,3 +1,4 @@
+#include <iterator>
 #include "source/namemsg.h"
 #include "source/htmltbl.h"
 
@@ -71,7 +72,7 @@ ccFileList Html66[2] = { { 3, "xddn_700.CCS" }, { -1, 0 } };
 ccFileList Html67[2] = { { 3, "xddn_710.CCS" }, { -1, 0 } };
 ccFileList Html68[2] = { { 3, "xddn_720.CCS" }, { -1, 0 } };
 
-HtmlData HtmlTbl[70] = {
+HtmlData HtmlTbl[] = {
     { 0, 0, "New Transportation System Operational", "xddn_010", "TEX_xddn_010", Html0, 448 },
     { 1, 0, "\"The World\" Tops 20 Million", "xddn_020", "TEX_xddn_020", Html1, 512 },
     { 2, 0, "Neuro Goggle FMD", "xddn_030", "TEX_xddn_030", Html2, 474 },
@@ -143,3 +144,8 @@ HtmlData HtmlTbl[70] = {
     { 68, 0, "Trespassers on Mega Float?", "xddn_720", "TEX_xddn_720", Html68, 380 },
     { 0, 0, "NULL", "", 0, 0, 0 },
 };
+
+int ccGetHtmlCount()
+{
+    return static_cast<int>(std::size(HtmlTbl)) - 1;
+}

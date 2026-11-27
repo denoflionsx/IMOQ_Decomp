@@ -600,7 +600,7 @@ void cameraSetEyeLevel(float* pos, float* rot)
     float r0;
     float r2;
     float rateUD;
-    short deg[4];
+    short deg[4] = {};
     short pow;
     if (camID == 1) {
         if (!eventMng->puppetShow) {

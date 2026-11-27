@@ -1716,7 +1716,7 @@ void ccBoss06::OnThinkMagic()
         }
         break;
     case 2: {
-        int wt;
+        int wt = 0;
 
         switch (m_skillID) {
         case 0xE4:

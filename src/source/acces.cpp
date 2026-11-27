@@ -1,3 +1,4 @@
+#include <iterator>
 #include "source/acces.h"
 #include "source/namemsg.h"
 #include "msl_vector.h"
@@ -20,11 +21,6 @@
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
-}
-
-inline void SetWallpaper(ccSaveData* s, int no)
-{
-    s->dtWallpaper = no;
 }
 
 static_assert(sizeof(Acces_control) == 0xe0);
@@ -209,35 +205,22 @@ void Acces_control::DelData()
 
 void Acces_control::AddWallList()
 {
-    int Flg;
-    int checkListNo;
-    int ListNo;
-    checkListNo = 0;
-    ListNo = 0;
-    for (;;) {
-        if (strncmp(WallTbl[checkListNo].title, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) {
-            break;
+    const int totalWalls = ccGetWallCount();
+    int unlockIdx = 0;
+    for (int i = 0; i < totalWalls; ++i) {
+        if (i == ORIGINAL_WALL_1 || i == ORIGINAL_WALL_2 || i == ORIGINAL_WALL_3) {
+            continue;
         }
-
-        if (checkListNo != ORIGINAL_WALL_1 && checkListNo != ORIGINAL_WALL_2 && checkListNo != ORIGINAL_WALL_3) {
-            Flg = WallOn(saveData, ListNo);
-            if (Flg) {
-                wallList.push_back(&WallTbl[checkListNo]);
-                WallNumber = wallList.size();
-            }
-
-            ListNo++;
+        if (WallOn(saveData, unlockIdx)) {
+            wallList.push_back(&WallTbl[i]);
         }
-
-        checkListNo++;
+        unlockIdx++;
     }
 
     wallList.push_back(&WallTbl[ORIGINAL_WALL_1]);
-    WallNumber = wallList.size();
     wallList.push_back(&WallTbl[ORIGINAL_WALL_2]);
-    WallNumber = wallList.size();
     wallList.push_back(&WallTbl[ORIGINAL_WALL_3]);
-    WallNumber = wallList.size();
+    WallNumber = static_cast<int>(wallList.size());
 }
 
 void Acces_control::WallList()
@@ -314,40 +297,30 @@ void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
 
 void Acces_control::CheckPhantomWall(WallData* Data)
 {
-    int i;
-
-    int CharID[9] = { 42, 43, 44, 45, 46, 47, 48, 49, 50 };
-    ccStream* Phantccsc;
+    static constexpr int kPhantomCharIds[] = { 42, 43, 44, 45, 46, 47, 48, 49, 50 };
+    constexpr int kCount = static_cast<int>(std::size(kPhantomCharIds));
 
     if (strncmp("ANM_xddwal49_a", Data->AnmName, strlen("ANM_xddwal49_a")) == 0) {
         PhantomFlg = 1;
 
-        if (PhantomAnm == 0) {
-            PhantomAnm = new ccAnm[9];
+        if (PhantomAnm == nullptr) {
+            PhantomAnm = new ccAnm[kCount];
 
-            for (i = 0; i < 9; i++) {
-                PhantomCharFlg[i] = EventStatus(saveData, CharID[i]);
+            for (int i = 0; i < kCount; ++i) {
+                PhantomCharFlg[i] = EventStatus(saveData, kPhantomCharIds[i]);
             }
 
-            Phantccsc = ccStream::GetCCSAdrs(Data->name);
+            ccStream* phantCcsc = ccStream::GetCCSAdrs(Data->name);
 
-            for (i = 0; i < 9; i++) {
-                if (PhantomCharFlg[i] == 6) {
-                    PhantomAnm[i].SetAnm(Phantccsc, ViewCharStr[i], 0);
-                }
-                else {
-                    PhantomAnm[i].SetAnm(Phantccsc, HideCharStr[i], 0);
-                }
+            for (int i = 0; i < kCount; ++i) {
+                PhantomAnm[i].SetAnm(phantCcsc, PhantomCharFlg[i] == 6 ? ViewCharStr[i] : HideCharStr[i], 0);
             }
         }
     }
     else {
         PhantomFlg = 0;
-
-        if (PhantomAnm) {
-            delete[] PhantomAnm;
-            PhantomAnm = 0;
-        }
+        delete[] PhantomAnm;
+        PhantomAnm = nullptr;
     }
 }
 
@@ -382,7 +355,7 @@ int Acces_control::ChangeWall()
             ScrBack->SetAnm(Backccsc, NewWall->AnmName, 0);
             ScrBack->AnimateForward();
 
-            SetWallpaper(saveData, NewWall->No);
+            saveData->dtWallpaper = NewWall->No;
 
             CheckPhantomWall(NewWall);
 
@@ -430,12 +403,9 @@ void Acces_control::DrawBack()
 
 void Acces_control::PhantomDrawBack()
 {
-    int PhantomNum;
-    PhantomNum = 0;
-
-    for (; PhantomNum <= 8; PhantomNum++) {
-        PhantomAnm[PhantomNum].AnimateForward();
-        PhantomAnm[PhantomNum].Draw();
+    for (int i = 0; i < static_cast<int>(std::size(PhantomCharFlg)); ++i) {
+        PhantomAnm[i].AnimateForward();
+        PhantomAnm[i].Draw();
     }
 }
 

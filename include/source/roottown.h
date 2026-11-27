@@ -34,7 +34,7 @@ public:
     /* 0x1A8 */ ccStream* ccs;
     /* 0x1AC */ ccClump* bg;
 
-    ~ROOTTOWN();
+    virtual ~ROOTTOWN();
     void SetCenter(float x, float y);
     void AddCenter(float x, float y);
     float GetHeight(float x, float y);

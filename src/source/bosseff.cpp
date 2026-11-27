@@ -202,21 +202,15 @@ static inline void FadeBlurColor(HellSpecialExpress* effect, unsigned int abgr)
 
 static inline int RegisterBossEff(ccIBossEff* eff)
 {
-    ccIBossEff** tbl;
-    int index;
-    int i;
-
-    tbl = _g_bossEffManager->m_effTbl;
-    index = -1;
-    for (i = 0; i < 1024; i++) {
-        if (tbl[i] == 0) {
-            index = i;
+    auto& tbl = _g_bossEffManager->m_effTbl;
+    for (unsigned int i = 0; i < tbl.size(); ++i) {
+        if (!tbl[i]) {
             tbl[i] = eff;
-            break;
+            return static_cast<int>(i);
         }
     }
-
-    return index;
+    tbl.push_back(eff);
+    return static_cast<int>(tbl.size() - 1);
 }
 
 // A boss's player skill takes its name from the field's table
@@ -523,21 +517,17 @@ void ccThBossEffect(void* data)
 
 ccIBossEff* ccGetBossEffAdrs(int n)
 {
+    if (!_g_bossEffManager || n < 0 || static_cast<unsigned int>(n) >= _g_bossEffManager->m_effTbl.size()) {
+        return nullptr;
+    }
     return _g_bossEffManager->m_effTbl[n];
 }
 
 ccBossEffManager::ccBossEffManager()
 {
-    int i;
     m_bInitialized = 0;
-    for (i = 0; i < 1024; i++) {
-        m_effTbl[i] = 0;
-    }
-
-    m_cinema = 0;
-
+    m_effTbl.reserve(64);
     m_cinema = new ccBossEffCinemaFade(0);
-
     Init();
 }
 
@@ -550,42 +540,30 @@ ccBossEffManager::~ccBossEffManager()
 
 void ccBossEffManager::Init()
 {
-    int i;
     Release();
-
     m_bInitialized = 1;
-
-    for (i = 0; i < 1024; i++) {
-        m_effTbl[i] = 0;
-    }
-}
-
-inline ccIBossEff** BossEffectTable(ccBossEffManager* manager)
-{
-    return manager->m_effTbl;
 }
 
 void ccBossEffManager::Draw()
 {
-    int i;
-    ccIBossEff** tbl;
-    ccIBossEff* eff;
-    tbl = BossEffectTable(this);
-
     worldman->SetActiveLayer(3);
 
-    for (i = 0; i < 1024; i++) {
-        eff = tbl[i];
-
-        if (eff) {
-            if (!eff->m_bEnabled) {
-                delete eff;
-                tbl[i] = 0;
-            }
-            else {
-                eff->Draw();
-            }
+    for (unsigned int i = 0; i < m_effTbl.size(); ++i) {
+        ccIBossEff* eff = m_effTbl[i];
+        if (!eff) {
+            continue;
         }
+        if (!eff->m_bEnabled) {
+            delete eff;
+            m_effTbl[i] = nullptr;
+        }
+        else {
+            eff->Draw();
+        }
+    }
+
+    while (!m_effTbl.empty() && m_effTbl.back() == nullptr) {
+        m_effTbl.pop_back();
     }
 
     worldman->SetActiveLayer(5);
@@ -633,16 +611,10 @@ void ccBossEffManager::Release()
 
 void ccBossEffManager::DeleteAllEffects()
 {
-    int i;
-    ccIBossEff** tbl;
-    tbl = BossEffectTable(this);
-
-    for (i = 0; i < 1024; i++) {
-        if (tbl[i]) {
-            delete tbl[i];
-        }
-        tbl[i] = 0;
+    for (auto* eff : m_effTbl) {
+        delete eff;
     }
+    m_effTbl.clear();
 }
 
 unsigned char ccBossEffManager::IsEnabledEffect(ccIBossEff* eff)
@@ -658,21 +630,14 @@ unsigned char ccBossEffManager::IsEnabledEffect(ccIBossEff* eff)
 
 unsigned char ccBossEffManager::IsValidAdrs(ccIBossEff* eff)
 {
-    ccIBossEff** tbl;
-    int i;
-
-    tbl = BossEffectTable(this);
-
     if (!eff) {
         return 0;
     }
-
-    for (i = 0; i < 1024; i++) {
-        if (tbl[i] == eff) {
+    for (auto* entry : m_effTbl) {
+        if (entry == eff) {
             return 1;
         }
     }
-
     return 0;
 }
 
@@ -6299,7 +6264,7 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(sceVu0FVECTOR pos, float* gp, float* vp
     ENERGY_T* tbl;
     ccStream* ccscPtcl;
     ccEffChunk* eff;
-    ccClutChunk* clt;
+    ccClutChunk* clt = nullptr;
     char* cltStr;
     n = gp[2];
     tbl = new ENERGY_T[n];
@@ -8425,7 +8390,7 @@ int ccBossEffMagicSquareCreate(float* pos, int Mode)
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR trot;
     sceVu0FMATRIX Mat;
-    int time;
+    int time = 0;
     int delay;
     gp = 0;
     gp2 = 0;

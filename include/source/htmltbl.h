@@ -15,5 +15,6 @@ public:
 }; /* size 0x1c */
 
 extern HtmlData HtmlTbl[];
+int ccGetHtmlCount();
 
 #endif

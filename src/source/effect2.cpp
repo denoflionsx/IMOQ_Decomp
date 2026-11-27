@@ -176,79 +176,38 @@ static ccParticleForceFieldParam effElementFFTbl[22] = {
 
 ccEffectElementManager::ccEffectElementManager()
 {
-    for (int i = 0; i < 1024; i++) {
-        m_effTbl[i] = 0;
-    }
+    m_effTbl.reserve(64);
 }
 
 ccEffectElementManager::~ccEffectElementManager()
 {
-    ccEffectElement** eff = m_effTbl;
-
-    for (int i = 0; i < 1024; i++) {
-        if (*eff) {
-            delete *eff;
-        }
-        eff++;
+    for (auto* eff : m_effTbl) {
+        delete eff;
     }
+    m_effTbl.clear();
 }
 
 void ccEffectElementManager::Main()
 {
-    int m;
-    ccEffectElement** tbl;
-    ccEffectElement* eff;
-    m = 256;
-    tbl = m_effTbl;
-
     worldman->SetActiveLayer(3);
 
-    while (m--) {
-        eff = tbl[0];
-        if (eff) {
-            if (eff->m_delFlag) {
-                delete eff;
-                tbl[0] = 0;
-            }
-            else {
-                eff->Main();
-            }
+    // Index loop: an effect's Main() may append new effects via Entry().
+    for (unsigned int i = 0; i < m_effTbl.size(); ++i) {
+        ccEffectElement* eff = m_effTbl[i];
+        if (!eff) {
+            continue;
         }
-
-        eff = tbl[1];
-        if (eff) {
-            if (eff->m_delFlag) {
-                delete eff;
-                tbl[1] = 0;
-            }
-            else {
-                eff->Main();
-            }
+        if (eff->m_delFlag) {
+            delete eff;
+            m_effTbl[i] = nullptr;
         }
-
-        eff = tbl[2];
-        if (eff) {
-            if (eff->m_delFlag) {
-                delete eff;
-                tbl[2] = 0;
-            }
-            else {
-                eff->Main();
-            }
+        else {
+            eff->Main();
         }
+    }
 
-        eff = tbl[3];
-        if (eff) {
-            if (eff->m_delFlag) {
-                delete eff;
-                tbl[3] = 0;
-            }
-            else {
-                eff->Main();
-            }
-        }
-
-        tbl += 4;
+    while (!m_effTbl.empty() && m_effTbl.back() == nullptr) {
+        m_effTbl.pop_back();
     }
 
     worldman->SetActiveLayer(0);
@@ -656,7 +615,7 @@ ccFallElement::~ccFallElement()
     delete[] m_elements;
 }
 
-inline void ccMoveElement::Main()
+void ccMoveElement::Main()
 {
 }
 
@@ -775,7 +734,7 @@ void ccDrawElement::Main()
 void ccFallElement::Shock(float* pos)
 {
     sceVu0FVECTOR r, spd;
-    int attr;
+    int attr = 0;
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
@@ -4740,7 +4699,7 @@ ccLightBallElement::~ccLightBallElement()
     }
 }
 
-inline void ccLightBallElement::Draw()
+void ccLightBallElement::Draw()
 {
 }
 
@@ -5850,7 +5809,7 @@ ccExplodeElement::ccExplodeElement(int attr)
     char* nameTbl[4] = { "OBJ_x048", "OBJ_x049", "OBJ_x050", "OBJ_x051" };
 
     char* cltTbl[4] = { "CLT_x048", "CLT_x049", "CLT_x050", "CLT_x051" };
-    char* c;
+    char* c = nullptr;
     char buff[32];
     int i;
 
@@ -5931,7 +5890,7 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     ENERGY_T* tbl;
     ccStream* ccscPtcl;
     ccEffChunk* eff;
-    ccClutChunk* clt;
+    ccClutChunk* clt = nullptr;
     char* cltStr;
     n = gp[2];
     tbl = new ENERGY_T[n];

@@ -1,6 +1,7 @@
 #include "source/entctrl.h"
 
 #include "math.h"
+#include "msl_vector.h"
 #include "string.h"
 #include <iterator>
 #include "source/calc.h"
@@ -149,7 +150,7 @@ int ccCheckObjectSize(ccChar* tptr)
     ccEntryObj* tobj;
     ccEntryParam* ep;
     ccEntry* entT;
-    int esize;
+    int esize = 0;
 
     tobj = (ccEntryObj*)tptr;
     ep = &tobj->entParam;
@@ -221,7 +222,7 @@ void ccGetEnemyRace(int id, int* race, int* raceId)
 unsigned char ccCheckDrainEnemy(int id)
 {
     int race;
-    int raceId;
+    int raceId = 0;
 
     ccGetEnemyRace(id, &race, &raceId);
     if (raceId == 0) {
@@ -233,7 +234,7 @@ unsigned char ccCheckDrainEnemy(int id)
 int ccGetDrainId(int id)
 {
     int drainId;
-    int race;
+    int race = 0;
     int raceId;
     int i;
 
@@ -341,73 +342,55 @@ void ccInitRegisterAll()
 }
 
 int ccRegisterEnemyRange = -1;
-int ccRegisterEnemyTbl[8];
+static std::vector<int> ccRegisterEnemyTbl;
 int ccRegisterEnemyNum = -1;
-int ccRegisterDrainTbl[16];
+static std::vector<int> ccRegisterDrainTbl;
 int ccRegisterDrainNum = -1;
 
 void ccInitRegisterEnemy()
 {
-    ccEntry* ent;
-    int i;
-    int lrace;
-    int lrid;
-
-    for (i = 0; i < 0x12F; i++) {
-        ent = &enemyTbl[i].entry;
+    const int enemyCount = ccGetEnemyCount();
+    for (int i = 0; i < enemyCount; ++i) {
+        ccEntry* ent = &enemyTbl[i].entry;
+        int lrace = 0;
+        int lrid = 0;
         ccGetEnemyRace(i, &lrace, &lrid);
         ent->func = ccEntryRaceTbl[lrace].func;
-    }
-
-    for (i = 0; i < 0x12F; i++) {
-        ent = &enemyTbl[i].entry;
         ent->exist = 0;
     }
 
-    for (i = 0; i < std::size(ccRegisterEnemyTbl); i++) {
-        ccRegisterEnemyTbl[i] = -1;
-    }
-    for (i = 0; i < std::size(ccRegisterDrainTbl); i++) {
-        ccRegisterDrainTbl[i] = -1;
-    }
-
+    ccRegisterEnemyTbl.clear();
+    ccRegisterDrainTbl.clear();
     ccRegisterEnemyRange = 3;
-
     ccRegisterEnemyNum = 0;
     ccRegisterDrainNum = 0;
 }
 
 static inline void ccSetEntryExist(int id)
 {
-    ccEntry* ent;
-
-    ent = &enemyTbl[id].entry;
-    ent->exist = 1;
+    enemyTbl[id].entry.exist = 1;
 }
 
 inline void ccRegisterDrain(int did)
 {
-    int i;
-
     ccSetEntryExist(did);
-    for (i = 0; i < ccRegisterDrainNum; i++) {
-        if (did == ccRegisterDrainTbl[i]) {
+    for (int existing : ccRegisterDrainTbl) {
+        if (did == existing) {
             return;
         }
     }
-
-    ccRegisterDrainTbl[ccRegisterDrainNum++] = did;
+    ccRegisterDrainTbl.push_back(did);
+    ccRegisterDrainNum = static_cast<int>(ccRegisterDrainTbl.size());
 }
 
 void ccRegisterEnemyOne(int lid)
 {
-    int mid;
-    int did;
-
     ccSetEntryExist(lid);
-    ccRegisterEnemyTbl[ccRegisterEnemyNum++] = lid;
+    ccRegisterEnemyTbl.push_back(lid);
+    ccRegisterEnemyNum = static_cast<int>(ccRegisterEnemyTbl.size());
 
-    mid = ccCheckMiddleBoss(lid);
+    int did;
+    int mid = ccCheckMiddleBoss(lid);
     if (mid >= 0) {
         mid = ccGetDrainId(lid);
         ccRegisterDrain(mid);
@@ -478,81 +461,60 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
     return ret;
 }
 
-int ccRegisterGimmickTbl[46];
+static std::vector<int> ccRegisterGimmickTbl;
 int ccRegisterGimmickNum = -1;
 
 void ccInitRegisterGimmick()
 {
-    ccEntry* ent;
-    int i;
-
-    for (i = 0; i < 46; i++) {
-        ent = &gimmickTbl[i].entry;
-        ent->exist = 0;
+    const int gimmickCount = ccGetGimmickCount();
+    for (int i = 0; i < gimmickCount; ++i) {
+        gimmickTbl[i].entry.exist = 0;
     }
 
-    for (i = 0; i < std::size(ccRegisterGimmickTbl); i++) {
-        ccRegisterGimmickTbl[i] = -1;
-    }
+    ccRegisterGimmickTbl.clear();
     ccRegisterGimmickNum = 0;
 }
 
 void ccRegisterGimmick(int lid)
 {
-    ccEntry* ent;
-    int i;
+    gimmickTbl[lid].entry.exist = 1;
 
-    ent = &gimmickTbl[lid].entry;
-    ent->exist = 1;
-
-    for (i = 0; i < ccRegisterGimmickNum; i++) {
-        if (lid == ccRegisterGimmickTbl[i]) {
+    for (int existing : ccRegisterGimmickTbl) {
+        if (lid == existing) {
             return;
         }
     }
 
-    ccRegisterGimmickTbl[ccRegisterGimmickNum] = lid;
-    ccRegisterGimmickNum++;
+    ccRegisterGimmickTbl.push_back(lid);
+    ccRegisterGimmickNum = static_cast<int>(ccRegisterGimmickTbl.size());
 }
 
-int ccRegisterNpcTbl[24];
+static std::vector<int> ccRegisterNpcTbl;
 int ccRegisterNpcNum = -1;
 
 void ccInitRegisterNpc()
 {
-    ccEntry* ent;
-    int i;
-
-    for (i = 0; i < 184; i++) {
-        ent = &npcTbl[i].entry;
-        ent->exist = 0;
+    const int npcCount = ccGetNpcCount();
+    for (int i = 0; i < npcCount; ++i) {
+        npcTbl[i].entry.exist = 0;
     }
 
-    for (i = 0; i < std::size(ccRegisterNpcTbl); i++) {
-        ccRegisterNpcTbl[i] = -1;
-    }
+    ccRegisterNpcTbl.clear();
     ccRegisterNpcNum = 0;
 }
 
 int ccRegisterNpc(int lid)
 {
-    ccEntry* ent;
-    int i;
+    npcTbl[lid].entry.exist = 1;
 
-    if (ccRegisterNpcNum > 23) {
-        return 1;
-    }
-    ent = &npcTbl[lid].entry;
-    ent->exist = 1;
-
-    for (i = 0; i < ccRegisterNpcNum; i++) {
-        if (lid == ccRegisterNpcTbl[i]) {
+    for (int existing : ccRegisterNpcTbl) {
+        if (lid == existing) {
             return 1;
         }
     }
 
-    ccRegisterNpcTbl[ccRegisterNpcNum] = lid;
-    ccRegisterNpcNum++;
+    ccRegisterNpcTbl.push_back(lid);
+    ccRegisterNpcNum = static_cast<int>(ccRegisterNpcTbl.size());
     return 0;
 }
 
@@ -600,7 +562,8 @@ void ccAddRequestFileListEntry()
     int bid;
     ccEntry* entB;
 
-    for (i = 0; i < 0x12F; i++) {
+    const int enemyCount = ccGetEnemyCount();
+    for (i = 0; i < enemyCount; i++) {
         ent = &enemyTbl[i].entry;
         if (ent->exist) {
             ccFileList bossFileList = { 13, "EUGX.CCS" };
@@ -626,14 +589,16 @@ void ccAddRequestFileListEntry()
         }
     }
 
-    for (i = 0; i < 0x2E; i++) {
+    const int gimmickCount = ccGetGimmickCount();
+    for (i = 0; i < gimmickCount; i++) {
         ent = &gimmickTbl[i].entry;
         if (ent->exist) {
             ccAddFileListOne(&ent->fileList);
         }
     }
 
-    for (i = 0; i < 0xB8; i++) {
+    const int npcCount = ccGetNpcCount();
+    for (i = 0; i < npcCount; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccAddFileListOne(&ent->fileList);
@@ -798,7 +763,8 @@ void ccEntryCtrl::initEntryCCS()
 
     ccChunkName ccsName;
 
-    for (i = 0; i < 0x12F; i++) {
+    const int enemyCount = ccGetEnemyCount();
+    for (i = 0; i < enemyCount; i++) {
         ent = &enemyTbl[i].entry;
         if (ent->exist) {
             int ctype;
@@ -824,7 +790,8 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 
-    for (i = 0; i < 0x2E; i++) {
+    const int gimmickCount = ccGetGimmickCount();
+    for (i = 0; i < gimmickCount; i++) {
         ent = &gimmickTbl[i].entry;
         if (ent->exist) {
             ccGetNameCCS(ent->fileList.name, ccsName);
@@ -833,7 +800,8 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 
-    for (i = 0; i < 0xB8; i++) {
+    const int npcCount = ccGetNpcCount();
+    for (i = 0; i < npcCount; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccGetNameCCS(ent->fileList.name, ccsName);
@@ -1164,7 +1132,7 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
 ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
 {
     ccEntry* entT;
-    int objNum;
+    int objNum = 0;
 
     switch (ep->type) {
     case 0:
@@ -1859,6 +1827,13 @@ void ccThEntryCtrlDelete(void* t)
     g_entryList.npcHead = entc->npcHead;
     g_entryList.npcFoot = entc->npcFoot;
 
+    if (gameSta != 5) {
+        std::vector<int>().swap(ccRegisterEnemyTbl);
+        std::vector<int>().swap(ccRegisterDrainTbl);
+        std::vector<int>().swap(ccRegisterGimmickTbl);
+        std::vector<int>().swap(ccRegisterNpcTbl);
+    }
+
     if (entc) {
         delete entc;
     }
@@ -1882,7 +1857,7 @@ void ccThDrainEnemy(void* data)
     ccEntry* ent1;
     ccEntry* entd;
     ccStream* ccs1;
-    ccStream* ccs2;
+    ccStream* ccs2 = nullptr;
     ccStream* ccsd;
     sceVu0FVECTOR pos;
     sceVu0FVECTOR dirc;

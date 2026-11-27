@@ -262,7 +262,7 @@ inline void TrapDamage(ccGimBox* g, ccChar* t)
 void ccGimBox::invokeTrap()
 {
     ccChar* ltg;
-    int smokeCol;
+    int smokeCol = 0;
     ccCharBaseParam* bParam;
     sceVu0FVECTOR lpos;
 
@@ -607,8 +607,8 @@ unsigned char ccGimBox::virusMain()
 
 unsigned char ccGimBox::main()
 {
-    unsigned char ret;
-    int layer;
+    unsigned char ret = 0;
+    int layer = 0;
     float rate;
     float limit;
     limit = 7000.0f;

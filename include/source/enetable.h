@@ -61,4 +61,9 @@ extern ccGimmickTable gimmickTbl[];
 extern ccNpcTable npcTbl[];
 extern ccEnemyRace ccEntryRaceTbl[22];
 
+int ccGetEnemyCount();
+int ccGetGimmickCount();
+int ccGetNpcCount();
+int ccGetEnemyRaceCount();
+
 #endif

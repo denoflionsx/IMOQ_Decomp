@@ -798,7 +798,7 @@ void ccSeSetParamInu(unsigned int param, ccChar* ch)
 void ccPortVolSet(int port, unsigned short vol)
 {
     int portParam;
-    int volume;
+    int volume = 0;
 
     portParam = port + 0xB0;
 

@@ -617,7 +617,7 @@ float ccNavi::CheckMainLineLink(unsigned char* path, int sml, int gml, int sjct,
 float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
 {
     int a;
-    int b;
+    int b = 0;
     int i;
     int j;
     unsigned char* m;
@@ -695,7 +695,7 @@ unsigned char* ccNavi::SetRouteMainLineLink(unsigned char* rt, unsigned char* li
 {
     int i;
     int k;
-    int line;
+    int line = 0;
     int start;
     int goal;
     unsigned int j;

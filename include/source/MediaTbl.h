@@ -10,4 +10,7 @@ public:
 
 extern StrData Stream[];
 
+int ccGetMovieCount();
+int ccGetMovieClearVolume(int index);
+
 #endif

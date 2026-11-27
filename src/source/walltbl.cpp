@@ -1,3 +1,4 @@
+#include <iterator>
 #include "source/namemsg.h"
 #include "source/desktop_media.h"
 #include "source/walltbl.h"
@@ -108,7 +109,7 @@ ccFileList wall93[2] = { { 3, "XDDWAL93.CCS" }, { -1, 0 } };
 ccFileList wall94[2] = { { 3, "XDDWAL94.CCS" }, { -1, 0 } };
 ccFileList wall95[2] = { { 3, "XDDWAL95.CCS" }, { -1, 0 } };
 
-WallData WallTbl[100] = {
+WallData WallTbl[] = {
     { "Image 01", 0, wall00, "xddwal00", "ANM_xddwal00_a", "Yoshiyuki Sadamoto\0Kite Color" },
     { "Image 02", 1, wall01, "xddwal01", "ANM_xddwal01_a", "Yoshiyuki Sadamoto\0Kite Rough 1" },
     { "Image 03", 2, wall02, "xddwal02", "ANM_xddwal02_a", "Yoshiyuki Sadamoto\0Kite Rough 2" },
@@ -210,3 +211,8 @@ WallData WallTbl[100] = {
     { "Image 96", 98, wall95, "xddwal95", "ANM_xddwal95_a", "CyberConnect2\0Resurrection" },
     { DESKTOP_MEDIA_END, -1, 0, "", 0, 0 },
 };
+
+int ccGetWallCount()
+{
+    return static_cast<int>(std::size(WallTbl)) - 1;
+}

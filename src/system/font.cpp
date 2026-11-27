@@ -336,7 +336,7 @@ extern char ef8x16[];
 void ccKanji::Extract(char* str)
 {
     KanjiExtractScratch* s;
-    unsigned char* img;
+    unsigned char* img = nullptr;
     texAdrsIndex++;
     texAdrsIndex &= 1;
     biT->SetDataAdrs(texAdrs[texAdrsIndex]);

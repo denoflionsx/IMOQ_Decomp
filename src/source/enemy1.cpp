@@ -277,7 +277,7 @@ void ccEnemy1::action()
     int* ldircP;
     int ldirc;
     int lrnd;
-    float ls;
+    float ls = 0.0f;
     float dd;
     if (anmNum == 7 && eneType != 0) {
         ldircP = (int*)&targetDirc;

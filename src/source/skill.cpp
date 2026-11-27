@@ -1364,7 +1364,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
     SkillAreaScratch* s;
     ccChar* cmnd;
     ccSkillParam* skillParam;
-    int recovery;
+    int recovery = 0;
     int rType;
     int tType;
     int result;
@@ -1486,7 +1486,7 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
     SkillAreaScratch* s;
     ccChar* cmnd;
     ccSkillParam* skillParam;
-    int recovery;
+    int recovery = 0;
     int rType;
     int tType;
     int result;
@@ -1898,8 +1898,8 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
 void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
 {
     ccCondition* cp;
-    ccCharParamElement* baTemp;
-    ccCharParamElement* baTime;
+    ccCharParamElement* baTemp = nullptr;
+    ccCharParamElement* baTime = nullptr;
     int charType;
 
     cp = target->GetCondition();
@@ -2403,8 +2403,8 @@ void ccSkill::HealingSystem()
 void ccSkill::RecoverySystem()
 {
     ccCondition* cp;
-    ccCharParamElement* baTemp;
-    ccCharParamElement* baTime;
+    ccCharParamElement* baTemp = nullptr;
+    ccCharParamElement* baTime = nullptr;
     int charType;
     int affect;
     int n;
@@ -3037,7 +3037,7 @@ void ccSkill::UpheavalSystem()
     int START = 20, TC1 = START + 15, TC2 = TC1 + 20, TC3 = TC2 + 20, TC4 = TC3 + 20, TS = 2, TE = TS * 3 + 30, RELEASE = 93;
     int DAMAGE_DELAY = 14;
     int s = 0;
-    int s1;
+    int s1 = 0;
     int sc;
 
     if (count == 0) {
@@ -3102,7 +3102,7 @@ void ccSkill::UpheavalSystem()
 
     if (level < 3 && s) {
         ccEffect* eff;
-        int p;
+        int p = 0;
         float d;
         float r;
         sceVu0FVECTOR pp;

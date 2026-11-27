@@ -585,8 +585,8 @@ void ccEnemyG::moveEG()
 
 void ccEnemyG::moveEGG()
 {
-    int le;
-    float ls;
+    int le = 0;
+    float ls = 0.0f;
     float dd;
     switch (actNum) {
     case 0:
@@ -917,7 +917,7 @@ void ccEnemyG::setActGold(int act)
 
 void ccEnemyG::thinkGold()
 {
-    short dtime;
+    short dtime = 0;
 
     selectTarget(0);
     if (targetDist > tParam->atkRangeA) {

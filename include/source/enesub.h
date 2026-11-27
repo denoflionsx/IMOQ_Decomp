@@ -83,7 +83,7 @@ public:
     /* 0x88 */ float param[4];
 
     ccPrimRadiate(ccPrimRadInfo* info, ccChar* user);
-    ~ccPrimRadiate();
+    virtual ~ccPrimRadiate();
     void init();
     void setColorRadiate(unsigned int col0, unsigned int col1);
     void setLight(float* pos);

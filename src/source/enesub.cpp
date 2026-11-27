@@ -453,7 +453,7 @@ static const int kClipY = (int)((int)(SCREEN_H / 2.0f) + 96.0f);
 void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
 {
     PrimPacketScratch* s;
-    unsigned int kick;
+    unsigned int kick = 0;
     cczEffDl* dl;
     cczEffDlVert* dlvt;
     s = (PrimPacketScratch*)ccSpadAlloc(sizeof(PrimPacketScratch));
@@ -1308,7 +1308,7 @@ void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int
 ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
 {
     ccEnemyDust* lds;
-    ccEnemyDust* pre;
+    ccEnemyDust* pre = nullptr;
     int i;
     dsNum = 0;
     dsTop = 0;
@@ -2137,7 +2137,8 @@ ccEnemyWeapon::~ccEnemyWeapon()
     }
 
     if (wpRadiate) {
-        delete (ccEnemyWeaponRad*)wpRadiate;
+        delete wpRadiate;
+        wpRadiate = nullptr;
         wpRadiate = 0;
     }
 }
@@ -2758,7 +2759,7 @@ bool ccEnemyWeapon::checkWeapon(int lact, int latk)
 ccEnemyWeaponCtrl::ccEnemyWeaponCtrl(int wn, ccEnemyWpInfo* wi, ccEntryObj* op)
 {
     ccEnemyWeapon* lwp;
-    ccEnemyWeapon* pre;
+    ccEnemyWeapon* pre = nullptr;
     int i;
 
     wpNum = 0;

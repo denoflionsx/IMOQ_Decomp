@@ -784,7 +784,7 @@ inline float PlaneLength(float* p)
 int ccSpcChar::HitCheck(float* movePos)
 {
     int result;
-    int msk;
+    int msk = 0;
     float dd;
     float spd;
     sceVu0FVECTOR ap;

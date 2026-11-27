@@ -1730,8 +1730,8 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
 
             for (i = 0; i < clump->objNum; i++) {
                 coord = clump->objTbl[i];
-                ccChunkIndex* layerIndex;
-                ccChunkIndex* shadowIndex;
+                ccChunkIndex* layerIndex = nullptr;
+                ccChunkIndex* shadowIndex = nullptr;
                 ccStreamDrawObj* drawObj;
                 switch (coord->ccstag) {
                 case 0x100: {

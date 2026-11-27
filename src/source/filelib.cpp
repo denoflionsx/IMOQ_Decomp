@@ -1,5 +1,7 @@
+#include <iterator>
 #include "cchalt.h"
 #include "libcdvd.h"
+#include "msl_vector.h"
 #include "sifdev.h"
 #include "string.h"
 #include "source/datatbl.h"
@@ -15,639 +17,443 @@
 #include "system/thread.h"
 #include "system/ungzip.h"
 
-class FILELIST {
-public:
-    /* 0x00 */ int category;
-    /* 0x04 */ char name[32];
-    /* 0x24 */ signed short deleteCnt;
-    /* 0x26 */ signed short addFlag;
-}; /* size 0x28 */
-static_assert(sizeof(FILELIST) == 0x28);
+namespace {
 
-static int addFileCheck;
+constexpr int kDirectCategory = 19;
 
-static FILEDATA directCCSTbl[16];
-static int directNum;
+struct FileListEntry {
+    int category = -1;
+    char name[32] = "NULL";
+    signed short deleteCnt = 0;
+    signed short addFlag = -1;
+};
 
-static char* categoryPathTbl[20] = {
+constexpr const char* kCategoryPathTbl[] = {
     "cdrom0:\\DATA\\cmn.bin",  "cdrom0:\\DATA\\gcmn.bin",   "cdrom0:\\DATA\\demo.bin",    "cdrom0:\\DATA\\desktop.bin", "cdrom0:\\DATA\\toppage.bin",
     "cdrom0:\\DATA\\menu.bin", "cdrom0:\\DATA\\effect.bin", "cdrom0:\\DATA\\equip.bin",   "cdrom0:\\DATA\\skill.bin",   "cdrom0:\\DATA\\spc.bin",
     "cdrom0:\\DATA\\pc.bin",   "cdrom0:\\DATA\\npc.bin",    "cdrom0:\\DATA\\gimmick.bin", "cdrom0:\\DATA\\enemy.bin",   "cdrom0:\\DATA\\boss.bin",
     "cdrom0:\\DATA\\town.bin", "cdrom0:\\DATA\\field.bin",  "cdrom0:\\DATA\\dungeon.bin", "cdrom0:\\DATA\\event.bin",   "cdrom0:\\DATA\\",
 };
 
-static FILEDATA* categoryFDTbl[20] = {
+FILEDATA* const kCategoryFdTbl[] = {
     cmnCCSTbl, gcmnCCSTbl, demoCCSTbl,    desktopCCSTbl, toppageCCSTbl, menuCCSTbl, effectCCSTbl, equipCCSTbl,   skillCCSTbl, spcCCSTbl,
-    pcCCSTbl,  npcCCSTbl,  gimmickCCSTbl, enemyCCSTbl,   bossCCSTbl,    townCCSTbl, fieldCCSTbl,  dungeonCCSTbl, eventCCSTbl, directCCSTbl,
+    pcCCSTbl,  npcCCSTbl,  gimmickCCSTbl, enemyCCSTbl,   bossCCSTbl,    townCCSTbl, fieldCCSTbl,  dungeonCCSTbl, eventCCSTbl, nullptr,
 };
 
-static ulong cateCDOfsTbl[20] = {
+const ulong kCateCdOfsTbl[] = {
 #include "source/datatbl_offsets.inc"
 };
 
-int sceneFileListNum;
-int sceneFileListNumOld;
-FILELIST sceneFileList[128];
-static FILELIST dbgList[128];
-static FILELIST* list3[128];
-static unsigned char exist[128];
-static ccStream* ccsLoad[128];
-static ulong* ccsPtr2[128];
-static int existNum;
-static int existCheckFlag;
+static_assert(std::size(kCategoryPathTbl) == std::size(kCategoryFdTbl));
+static_assert(std::size(kCategoryPathTbl) == std::size(kCateCdOfsTbl));
 
-static int fileConflictCheck(ccFileList* check);
+// Dynamic scene/resident CCS file lists (no fixed 128-file or 16-direct-file limits).
+std::vector<FileListEntry> g_sceneList;
+std::vector<FileListEntry> g_loadedList;
+std::vector<ccStream*> g_loadedStreams;
+std::vector<FILEDATA> g_directCcsTbl;
+
+int g_existCheckFlag = 0;
+
+void NormalizeCcsName(char* dst, const char* src)
+{
+    strcpy(dst, src);
+    if (!strchr(dst, '.')) {
+        strcat(dst, ".ccs");
+    }
+    strupr(dst);
+}
+
+bool HasConflictAndRefCount(int category, const char* normalizedName)
+{
+    for (auto& entry : g_sceneList) {
+        if (strcmp(normalizedName, entry.name) == 0) {
+            if (category != 0) {
+                entry.deleteCnt++;
+            }
+            return true;
+        }
+    }
+    return false;
+}
+
+void RegisterDirectFile(const char* rawName, bool uppercase)
+{
+    FILEDATA entry {};
+    strcpy(entry.fn, rawName);
+    if (uppercase) {
+        strupr(entry.fn);
+    }
+    entry.ofs = 0;
+    entry.size = -1;
+    entry.flag = 0;
+    g_directCcsTbl.push_back(entry);
+}
+
+void AddSingleFileEntry(int category, const char* name, bool uppercaseDirect)
+{
+    if (category < 0 || !name) {
+        return;
+    }
+
+    char normalized[64];
+    NormalizeCcsName(normalized, name);
+    if (HasConflictAndRefCount(category, normalized)) {
+        return;
+    }
+
+    FileListEntry entry {};
+    entry.category = category;
+    strcpy(entry.name, normalized);
+    entry.deleteCnt = 1;
+    entry.addFlag = -1;
+    g_sceneList.push_back(entry);
+
+    if (category == kDirectCategory) {
+        RegisterDirectFile(name, uppercaseDirect);
+    }
+}
+
+void CopyStemUpper(char* dst, const char* src)
+{
+    int i = 0;
+    for (; src[i] && src[i] != '.'; ++i) {
+        dst[i] = src[i];
+    }
+    dst[i] = '\0';
+    strupr(dst);
+}
+
+FILEDATA* SearchFileData(const FileListEntry& entry)
+{
+    if (entry.category != kDirectCategory) {
+        if (entry.category >= 0 && static_cast<std::size_t>(entry.category) < std::size(kCategoryFdTbl)) {
+            FILEDATA* fdata = kCategoryFdTbl[entry.category];
+            while (fdata && strcmp(fdata->fn, "NULL") != 0) {
+                if (strcmp(entry.name, fdata->fn) == 0) {
+                    return fdata;
+                }
+                ++fdata;
+            }
+        }
+    }
+    else {
+        char targetStem[32];
+        char candStem[32];
+        CopyStemUpper(targetStem, entry.name);
+        for (auto& fdata : g_directCcsTbl) {
+            CopyStemUpper(candStem, fdata.fn);
+            if (strcmp(targetStem, candStem) == 0) {
+                return &fdata;
+            }
+        }
+    }
+
+    for (;;) {
+        ccBreathThread(1);
+        font->SetType(0);
+        font->SetColor(7);
+        font->SetLocate(8.0f, 12.0f);
+        font->MakePacketStr(const_cast<char*>("FILE NONE"), 0);
+    }
+}
+
+bool HasUnloadedFiles()
+{
+    for (const auto& req : g_sceneList) {
+        bool found = false;
+        for (const auto& loaded : g_loadedList) {
+            if (loaded.category == req.category && strcmp(loaded.name, req.name) == 0) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            return true;
+        }
+    }
+    return false;
+}
+
+ccTscb* StartIdleThread(void (*func)(void*), int pri, int size)
+{
+    ccTscb* t = ccStartThread(func, pri, size);
+    t->param[0] = 0;
+    t->param[1] = 0;
+    return t;
+}
+
+} // namespace
+
 static void ccFileListLoad(void* data);
-FILEDATA* searchFname(FILELIST* list);
 static void ccLoadFLStart();
-static int loadCheck();
 
 void ccInitFileList()
 {
-    int i;
-
-    sceneFileListNum = 0;
-    for (i = 0; i < 128; i++) {
-        sceneFileList[i].category = -1;
-        strcpy(sceneFileList[i].name, "NULL");
-        sceneFileList[i].deleteCnt = 0;
-        sceneFileList[i].addFlag = -1;
-    }
-    for (i = 0; i < 16; i++) {
-        strcpy(directCCSTbl[i].fn, "NULL");
-        directCCSTbl[i].ofs = 0;
-        directCCSTbl[i].size = 0;
-        directCCSTbl[i].flag = 0;
-    }
-    directNum = 0;
-
-    addFileCheck = 0;
-    existCheckFlag = 0;
+    g_sceneList.clear();
+    g_directCcsTbl.clear();
+    g_existCheckFlag = 0;
 }
 
 int ccFileListDeleteOne(ccFileList* fl)
 {
-    int i;
-    int j;
-    int j2;
-    char name[64];
-    char* tmp;
-
-    j = 0;
-    if (fl->category == -1 || fl->name == 0) {
+    if (!fl || fl->category == -1 || !fl->name) {
         return 0;
     }
 
-    strcpy(name, fl->name);
-    tmp = strchr(name, '.');
-    if (tmp) {
-        strupr(name);
-    }
-    else {
-        strcat(name, ".ccs");
-        strupr(name);
-    }
+    char name[64];
+    NormalizeCcsName(name, fl->name);
 
-    for (i = 0; i < sceneFileListNum; i++) {
-        if (fl->category == dbgList[i].category) {
-            if (strcmp(name, dbgList[i].name) == 0) {
-                dbgList[i].deleteCnt--;
-                if (dbgList[i].deleteCnt == 0) {
-                    delete ccsLoad[i];
-                    if (fl->category == 19) {
-                        directNum--;
-                    }
-                    ccsLoad[i] = 0;
-                    dbgList[i].category = -1;
-                    strcpy(dbgList[i].name, "NULL");
+    for (unsigned int i = 0; i < g_loadedList.size(); ++i) {
+        if (fl->category != g_loadedList[i].category || strcmp(name, g_loadedList[i].name) != 0) {
+            continue;
+        }
 
-                    for (j2 = 0; j2 < sceneFileListNum; j2++) {
-                        if (fl->category == sceneFileList[j2].category) {
-                            if (strcmp(name, sceneFileList[j2].name) == 0) {
-                                sceneFileList[j2].category = -1;
-                                strcpy(sceneFileList[j2].name, "NULL");
-                                sceneFileList[j2].deleteCnt = 0;
-                                for (; j2 < sceneFileListNum; j2++) {
-                                    sceneFileList[j2].category = sceneFileList[j2 + 1].category;
-                                    strcpy(sceneFileList[j2].name, sceneFileList[j2 + 1].name);
-                                    sceneFileList[j2].deleteCnt = sceneFileList[j2 + 1].deleteCnt;
-                                    sceneFileList[j2].addFlag = sceneFileList[j2 + 1].addFlag;
-                                }
-                                break;
-                            }
-                        }
-                    }
-                    sceneFileListNum--;
+        g_loadedList[i].deleteCnt--;
+        if (g_loadedList[i].deleteCnt != 0) {
+            continue;
+        }
 
-                    for (j2 = i; j2 < sceneFileListNumOld; j2++) {
-                        dbgList[j2] = dbgList[j2 + 1];
-                    }
+        delete g_loadedStreams[i];
+        g_loadedStreams[i] = nullptr;
 
-                    for (j2 = i; j2 < sceneFileListNumOld; j2++) {
-                        ccsLoad[j2] = ccsLoad[j2 + 1];
-                    }
-                    sceneFileListNumOld--;
-
-                    return 1;
+        if (fl->category == kDirectCategory && !g_directCcsTbl.empty()) {
+            char targetStem[32];
+            char candStem[32];
+            CopyStemUpper(targetStem, name);
+            for (unsigned int d = 0; d < g_directCcsTbl.size(); ++d) {
+                CopyStemUpper(candStem, g_directCcsTbl[d].fn);
+                if (strcmp(targetStem, candStem) == 0) {
+                    g_directCcsTbl.erase(g_directCcsTbl.begin() + d);
+                    break;
                 }
             }
         }
+
+        for (unsigned int j = 0; j < g_sceneList.size(); ++j) {
+            if (fl->category == g_sceneList[j].category && strcmp(name, g_sceneList[j].name) == 0) {
+                g_sceneList.erase(g_sceneList.begin() + j);
+                break;
+            }
+        }
+
+        g_loadedList.erase(g_loadedList.begin() + i);
+        g_loadedStreams.erase(g_loadedStreams.begin() + i);
+        return 1;
     }
     return 0;
 }
 
 void ccAddFileList(ccFileList* fl)
 {
-    int i;
-    FILELIST* sfl;
-    char* tmp;
-    i = sceneFileListNum;
-
-    sfl = &sceneFileList[i];
-
-    while (fl->category >= 0 && fl->name != 0) {
-        if (i >= 127) {
-            ccHalt();
-            break;
-        }
-
-        if (fileConflictCheck(fl)) {
-            fl++;
-            continue;
-        }
-        sfl->deleteCnt++;
-        sfl->category = fl->category;
-        sfl->addFlag = -1;
-        strcpy(sfl->name, fl->name);
-
-        tmp = strchr(sfl->name, '.');
-        if (tmp) {
-            strupr(sfl->name);
-        }
-        else {
-            strcat(sfl->name, ".ccs");
-            strupr(sfl->name);
-        }
-
-        if (fl->category == 19) {
-            if (directNum >= 16) {
-                fl++;
-                continue;
-            }
-
-            strcpy(directCCSTbl[directNum].fn, fl->name);
-
-            directCCSTbl[directNum].ofs = 0;
-            directCCSTbl[directNum].size = -1;
-            directCCSTbl[directNum].flag = 0;
-            directNum++;
-        }
-        sfl++;
-        fl++;
-        i++;
-        sceneFileListNum = i;
+    if (!fl) {
+        return;
     }
-    sfl->category = -1;
-
-    strcpy(sfl->name, "NULL");
-    sceneFileListNum = i;
+    while (fl->category >= 0 && fl->name != nullptr) {
+        AddSingleFileEntry(fl->category, fl->name, false);
+        ++fl;
+    }
 }
 
 void ccAddFileListOne(ccFileList* fl)
 {
-    FILELIST* sfl;
-    char* tmp;
-    sfl = &sceneFileList[sceneFileListNum];
-
-    if (fl->category == -1 || fl->name == 0) {
+    if (!fl) {
         return;
     }
-
-    if (sceneFileListNum <= 126) {
-        if (fileConflictCheck(fl)) {
-            return;
-        }
-        sfl->deleteCnt++;
-        sfl->category = fl->category;
-        sfl->addFlag = -1;
-
-        strcpy(sfl->name, fl->name);
-
-        tmp = strchr(sfl->name, '.');
-        if (tmp) {
-            strupr(sfl->name);
-        }
-        else {
-            strcat(sfl->name, ".ccs");
-            strupr(sfl->name);
-        }
-
-        if (fl->category == 19) {
-            if (directNum > 15) {
-                return;
-            }
-
-            strcpy(directCCSTbl[directNum].fn, fl->name);
-
-            directCCSTbl[directNum].ofs = 0;
-            directCCSTbl[directNum].size = -1;
-            directCCSTbl[directNum].flag = 0;
-            directNum++;
-        }
-
-        sfl[1].category = -1;
-        strcpy(sfl[1].name, "NULL");
-        sceneFileListNum++;
-    }
-    else {
-        ccHalt();
-    }
+    AddSingleFileEntry(fl->category, fl->name, false);
 }
 
 void ccAddFileListName(int c, char* n)
 {
-    ccFileList fl;
-    FILELIST* sfl;
-    char* tmp;
-    sfl = &sceneFileList[sceneFileListNum];
-
-    fl.category = c;
-    fl.name = n;
-
-    if (fl.category == -1 || fl.name == 0) {
-        return;
-    }
-
-    if (sceneFileListNum <= 126) {
-        if (fileConflictCheck(&fl)) {
-            return;
-        }
-        sfl->deleteCnt++;
-        sfl->category = c;
-        sfl->addFlag = -1;
-        strcpy(sfl->name, n);
-
-        tmp = strchr(sfl->name, '.');
-        if (tmp) {
-            strupr(sfl->name);
-        }
-        else {
-            strcat(sfl->name, ".ccs");
-            strupr(sfl->name);
-        }
-        if (c == 19) {
-            if (directNum > 15) {
-                return;
-            }
-
-            strcpy(directCCSTbl[directNum].fn, n);
-            strupr(directCCSTbl[directNum].fn);
-            directCCSTbl[directNum].ofs = 0;
-            directCCSTbl[directNum].size = -1;
-            directCCSTbl[directNum].flag = 0;
-            directNum++;
-        }
-
-        sfl[1].category = -1;
-        strcpy(sfl[1].name, "NULL");
-        sceneFileListNum++;
-    }
-    else {
-        ccHalt();
-    }
-}
-
-static int fileConflictCheck(ccFileList* check)
-{
-    int i;
-    char name[64];
-    char* tmp;
-
-    strcpy(name, check->name);
-    tmp = strchr(name, '.');
-    if (tmp) {
-        strupr(name);
-    }
-    else {
-        strcat(name, ".ccs");
-        strupr(name);
-    }
-
-    for (i = 0; i < sceneFileListNum; i++) {
-        if (strcmp(name, sceneFileList[i].name) == 0) {
-            if (check->category) {
-                sceneFileList[i].deleteCnt++;
-            }
-            return 1;
-        }
-    }
-    return 0;
+    AddSingleFileEntry(c, n, true);
 }
 
 void ccFileExistCheck(int loadtype)
 {
-    int i;
-    int j;
-    int num;
-    char name[32];
-
-    if (existCheckFlag && !loadtype) {
+    if (g_existCheckFlag && !loadtype) {
         return;
     }
-    num = 0;
-    for (i = 0; i < sceneFileListNumOld; i++) {
-        if (dbgList[i].category == 0) {
-            exist[i] = 1;
-            num++;
-            continue;
+
+    for (unsigned int i = 0; i < g_loadedList.size(); ++i) {
+        bool keep = false;
+        if (g_loadedList[i].category == 0) {
+            keep = true;
+        }
+        else {
+            for (const auto& req : g_sceneList) {
+                if (g_loadedList[i].addFlag == 1 && !loadtype) {
+                    keep = false;
+                    break;
+                }
+                if (g_loadedList[i].category == req.category && strcmp(g_loadedList[i].name, req.name) == 0) {
+                    keep = true;
+                    break;
+                }
+            }
         }
 
-        for (j = 0; j < sceneFileListNum; j++) {
-            if (dbgList[i].addFlag == 1 && !loadtype) {
-                exist[i] = 0;
-                break;
-            }
-            if (dbgList[i].category == sceneFileList[j].category && strcmp(dbgList[i].name, sceneFileList[j].name) == 0) {
-                exist[i] = 1;
-                num++;
-
-                break;
-            }
-            exist[i] = 0;
-        }
-        // Release only a stream whose file name still matches the old entry
-        if (!exist[i] && ccsLoad[i]) {
-            strcpy(name, ccsLoad[i]->ccsName);
+        // Release only a stream whose file name still matches the old entry.
+        if (!keep && g_loadedStreams[i]) {
+            char name[32];
+            strcpy(name, g_loadedStreams[i]->ccsName);
             strcat(name, ".CCS");
             strupr(name);
-            if (strcmp(dbgList[i].name, name) == 0) {
-                delete ccsLoad[i];
-                ccsLoad[i] = 0;
-                dbgList[i].category = -1;
-                strcpy(dbgList[i].name, "NULL");
+            if (strcmp(g_loadedList[i].name, name) == 0) {
+                delete g_loadedStreams[i];
+                g_loadedStreams[i] = nullptr;
+                g_loadedList[i].category = -1;
+                strcpy(g_loadedList[i].name, "NULL");
             }
         }
     }
 
-    existNum = num;
-    existCheckFlag = 1;
+    g_existCheckFlag = 1;
 }
 
 void ccLoadResourceFL()
 {
-    ccTscb* tsm;
-    ccTscb* tsm2;
-    int i;
-    int sec;
-
-    if (sceneFileListNum) {
-        if (ccSnd) {
-            ccEvVoiceStop();
-        }
-
-        ccFileExistCheck(0);
-        addFileCheck = 1;
-        tsm2 = 0;
-        i = 0;
-        sec = 0;
-        tsm = ccStartThread(ccFileListLoad, 16, 0x1000);
-        tsm->param[0] = 1;
-        tsm->param[1] = 0;
-        tsm->param[2] = 0;
-
-        while (tsm->param[0]) {
-            ccBreathThread(1);
-        }
-        ccDeleteThread(tsm);
+    if (g_sceneList.empty()) {
+        return;
     }
+
+    if (ccSnd) {
+        ccEvVoiceStop();
+    }
+
+    ccFileExistCheck(0);
+    ccTscb* tsm = ccStartThread(ccFileListLoad, 16, 0x1000);
+    tsm->param[0] = 1;
+    tsm->param[1] = 0;
+    tsm->param[2] = 0;
+
+    while (tsm->param[0]) {
+        ccBreathThread(1);
+    }
+    ccDeleteThread(tsm);
 }
 
 void FileReadTh(ccTscb* tsm)
 {
-    ccRingBufferTh* rp;
-    unsigned int rest;
-    ccCdvd* ccCd;
-    unsigned int blocksize;
-    unsigned int sect;
-    char* radrs;
-    unsigned int rsize;
     tsm->mask |= 6;
-    tsm->name = "File Read";
+    tsm->name = const_cast<char*>("File Read");
 
-    while (1) {
+    for (;;) {
         while (tsm->param[1] == 0) {
             tsm->Breath(1);
         }
-        rest = tsm->param[1];
-        rp = (ccRingBufferTh*)tsm->param[2];
-        rp = (ccRingBufferTh*)tsm->param[2];
-
-        ccCd = (ccCdvd*)tsm->param[3];
-        ccCd = (ccCdvd*)tsm->param[3];
-        blocksize = rp->GetBlockSize();
+        unsigned int rest = static_cast<unsigned int>(tsm->param[1]);
+        ccRingBufferTh* rp = reinterpret_cast<ccRingBufferTh*>(tsm->param[2]);
+        ccCdvd* cd = reinterpret_cast<ccCdvd*>(tsm->param[3]);
+        const unsigned int blocksize = rp->GetBlockSize();
 
         while (rest) {
-            rsize = rp->CheckWriteBlock(&radrs);
+            char* radrs = nullptr;
+            unsigned int rsize = rp->CheckWriteBlock(&radrs);
             if (rsize) {
                 if (blocksize != rsize) {
                     ccHalt();
                 }
 
-                rsize = rsize < rest ? rsize : rest;
+                if (rsize > rest) {
+                    rsize = rest;
+                }
 
-                sect = (rsize + 0x7FF) >> 11;
-                ccCd->ReadSt(sect, radrs);
-
+                const unsigned int sect = (rsize + 0x7FF) >> 11;
+                cd->ReadSt(sect, radrs);
                 rp->SetWriteBlock(rsize);
-
                 rest -= rsize;
             }
         }
         rp->EndWriteBlock();
-
         tsm->param[1] = 0;
     }
 }
 
 void UngzipTh(ccTscb* tsm)
 {
-    ccUngzip* ungzip;
-    tsm->name = "File Ungzip";
+    tsm->name = const_cast<char*>("File Ungzip");
     tsm->mask |= 6;
-    while (1) {
+
+    for (;;) {
         while (tsm->param[1] == 0) {
             tsm->Breath(1);
         }
-        ungzip = (ccUngzip*)tsm->param[2];
-
+        ccUngzip* ungzip = reinterpret_cast<ccUngzip*>(tsm->param[2]);
         if (ungzip) {
             ungzip->Decode(0);
         }
-
         tsm->param[1] = 0;
     }
 }
 
-static inline ccTscb* StartIdleThread(void (*func)(void*), int pri, int size)
-{
-    ccTscb* t;
-
-    t = ccStartThread(func, pri, size);
-    t->param[0] = 0;
-    t->param[1] = 0;
-    return t;
-}
-
 static void ccFileListLoad(void* data)
 {
-    ccTscb* tsm;
-    FILELIST* list;
-    char* openfile;
-    char openDirectFile[64];
-    FILEDATA* fdata;
-    FILEDATA* fdcmp1;
-    FILEDATA* fdcmp2;
-    int fd;
-    int i;
-    int j;
-    FILELIST tempList;
-    int cmp;
-    int chgFlag;
-    int index;
-    int endFlag;
-    int category;
-    int existFlag;
-    int setup;
-    signed short openNum;
-    unsigned int ofsSect;
-    ccStreamReader* rb0;
-    ccStreamReader* rb1;
-    char* buff0;
-    char* buff1;
-    ccUngzip* ungzip;
-    ccTscb* tsm0;
-    ccTscb* tsm1;
-    int gzip;
-
-    openfile = 0;
-    tsm = (ccTscb*)data;
-    tsm->name = "FILE_LOAD";
+    ccTscb* tsm = static_cast<ccTscb*>(data);
+    tsm->name = const_cast<char*>("FILE_LOAD");
     tsm->mask |= 0x16;
-    for (i = 0; i < sceneFileListNum; i++) {
-        list3[i] = (FILELIST*)ccMalloc(sizeof(FILELIST));
-    }
 
-    cmp = 0;
-    for (i = 0; i < 20; i++) {
-        list = sceneFileList;
-        for (j = 0; j < sceneFileListNum; j++, list++) {
-            if (i == list->category) {
-                list3[cmp]->category = list->category;
-                strcpy(list3[cmp]->name, list->name);
-                list3[cmp]->deleteCnt = list->deleteCnt;
-                list3[cmp]->addFlag = list->addFlag;
-                cmp++;
+    // Sort requested files by (category, DATA.BIN offset) for sequential optical reads.
+    const unsigned int count = g_sceneList.size();
+    std::vector<FileListEntry> sorted;
+    sorted.reserve(count);
+    for (int cat = 0; cat < static_cast<int>(std::size(kCategoryPathTbl)); ++cat) {
+        const unsigned int catStart = sorted.size();
+        for (const auto& entry : g_sceneList) {
+            if (entry.category == cat) {
+                sorted.push_back(entry);
             }
         }
-    }
-
-    for (i = 0; i < sceneFileListNum; i++) {
-        sceneFileList[i] = *list3[i];
-        ccFree(list3[i]);
-    }
-
-    cmp = 0;
-    endFlag = 0;
-    for (i = 0; i < 20; i++) {
-        if (i == sceneFileList[cmp].category) {
-            do {
-                index = cmp;
-                chgFlag = 0;
-                while ((category = sceneFileList[index].category) == sceneFileList[index + 1].category) {
-                    fdcmp1 = searchFname(&sceneFileList[index]);
-                    fdcmp2 = searchFname(&sceneFileList[index + 1]);
-                    if (fdcmp1->ofs > fdcmp2->ofs) {
-                        tempList = sceneFileList[index];
-                        sceneFileList[index] = sceneFileList[index + 1];
-                        sceneFileList[index + 1] = tempList;
-                        chgFlag = 1;
-                    }
-
-                    index++;
-                }
-            } while (chgFlag);
-            while (i == sceneFileList[cmp].category) {
-                cmp++;
-                if (cmp >= sceneFileListNum) {
-                    cmp = 0;
-                    endFlag = 1;
-                    break;
-                }
+        // Stable insertion sort within each category by archive offset.
+        for (unsigned int i = catStart + 1; i < sorted.size(); ++i) {
+            FileListEntry key = sorted[i];
+            const ulong keyOfs = SearchFileData(key)->ofs;
+            unsigned int j = i;
+            while (j > catStart && SearchFileData(sorted[j - 1])->ofs > keyOfs) {
+                sorted[j] = sorted[j - 1];
+                --j;
             }
-        }
-
-        if (endFlag) {
-            break;
+            sorted[j] = key;
         }
     }
+    g_sceneList = std::move(sorted);
 
-    setup = 0;
-    if (existNum) {
-        cmp = 0;
-        for (i = 0; i < existNum; i++) {
-            while (1) {
-                if (ccsLoad[cmp]) {
-                    ccsPtr2[i] = (ulong*)ccsLoad[cmp];
-                    cmp++;
-                    break;
-                }
-
-                cmp++;
-            }
-        }
-    }
-
-    cmp = 0;
-    openNum = 0;
-    if (loadCheck()) {
+    if (HasUnloadedFiles()) {
         if (tsm->param[1] == 0 && !ccLoadDispCheck()) {
             ccLoadDispInit();
         }
-
-        // Flag the load for the sound system
         if (ccSnd) {
             ccSnd->wordsOffFlag = 1;
         }
     }
 
-    rb0 = new ccStreamReader;
-    rb1 = new ccStreamReader;
-    buff0 = (char*)ccMemalign(0x80, 0x20000);
-    buff1 = (char*)ccMemalign(0x80, 0x20000);
+    ccStreamReader* rb0 = new ccStreamReader;
+    ccStreamReader* rb1 = new ccStreamReader;
+    char* buff0 = static_cast<char*>(ccMemalign(0x80, 0x20000));
+    char* buff1 = static_cast<char*>(ccMemalign(0x80, 0x20000));
     rb0->OpenBuffer(buff0, 0x8000, 4);
     rb1->OpenBuffer(buff1, 0x8000, 4);
-    ungzip = new ccUngzip;
+    ccUngzip* ungzip = new ccUngzip;
     ungzip->SetBuffer(rb1, rb0);
-    tsm0 = StartIdleThread((void (*)(void*))FileReadTh, 14, 0x800);
-    tsm1 = StartIdleThread((void (*)(void*))UngzipTh, 15, 0x10000);
-    for (i = 0; i < sceneFileListNum; i++) {
-        existFlag = 0;
-        for (j = 0; j < sceneFileListNumOld; j++) {
-            if (dbgList[j].category == sceneFileList[i].category && strcmp(dbgList[j].name, sceneFileList[i].name) == 0) {
-                existFlag = 1;
-                ccsLoad[i] = (ccStream*)ccsPtr2[cmp];
-                cmp++;
-                if (openNum) {
-                    if (i == sceneFileListNum - 1 || sceneFileList[i].category == 19) {
+    ccTscb* tsm0 = StartIdleThread(reinterpret_cast<void (*)(void*)>(FileReadTh), 14, 0x800);
+    ccTscb* tsm1 = StartIdleThread(reinterpret_cast<void (*)(void*)>(UngzipTh), 15, 0x10000);
+
+    std::vector<ccStream*> nextStreams(g_sceneList.size(), nullptr);
+    int fd = -1;
+    signed short openNum = 0;
+
+    for (unsigned int i = 0; i < g_sceneList.size(); ++i) {
+        auto& req = g_sceneList[i];
+        bool alreadyLoaded = false;
+
+        for (unsigned int j = 0; j < g_loadedList.size(); ++j) {
+            if (g_loadedList[j].category == req.category && strcmp(g_loadedList[j].name, req.name) == 0 && g_loadedStreams[j]) {
+                alreadyLoaded = true;
+                nextStreams[i] = g_loadedStreams[j];
+                if (openNum && fd >= 0) {
+                    const bool isLast = (i + 1 == g_sceneList.size());
+                    if (isLast || req.category == kDirectCategory || req.category != g_sceneList[i + 1].category || tsm->param[1]) {
                         sceClose(fd);
-                        openNum--;
-                    }
-                    else if (sceneFileList[i].category != sceneFileList[i + 1].category) {
-                        sceClose(fd);
-                        openNum--;
-                    }
-                    else if (tsm->param[1]) {
-                        sceClose(fd);
+                        fd = -1;
                         openNum--;
                     }
                 }
@@ -655,66 +461,59 @@ static void ccFileListLoad(void* data)
             }
         }
 
-        if (!existFlag) {
-            if (sceneFileList[i].category == 19) {
-                strcpy(openDirectFile, categoryPathTbl[sceneFileList[i].category]);
-                strcat(openDirectFile, sceneFileList[i].name);
-                fd = sceOpen(openDirectFile, 1);
-                if (fd < 0) {
-                    return;
-                }
-
-                openNum++;
-                fdata = searchFname(&sceneFileList[i]);
-                if (fdata->size == -1) {
-                    fdata->size = sceLseek(fd, 0, 2);
-                }
-            }
-            else {
-                fdata = searchFname(&sceneFileList[i]);
-                ofsSect = ccCd->fpData.lsn + (cateCDOfsTbl[sceneFileList[i].category] >> 11) + (fdata->ofs + 0x7FF) / 0x800;
-                ccCd->StInit();
-            }
-
-            if (sceneFileList[i].category == 19) {
-                sceLseek(fd, fdata->ofs, 0);
-            }
-            else {
-                ccCd->StStart(ofsSect);
-            }
-
-            gzip = fdata->flag ? 1 : 0;
-            if (gzip) {
-                tsm0->SetParam(2, (spointer)rb1);
-                tsm1->SetParam(2, (spointer)ungzip);
-            }
-            else {
-                tsm0->SetParam(2, (spointer)rb0);
-                tsm1->SetParam(2, 0);
-            }
-
-            tsm0->SetParam(3, (spointer)ccCd);
-            tsm0->SetParam(1, fdata->size);
-            tsm1->SetParam(1, fdata->size);
-            ccBreathThread(1);
-            ccsLoad[i] = new ccStream(rb0);
-            ccsLoad[i]->DecodeSetup();
-            rb0->CancelReadBlock();
-            rb0->EndReadBlock();
-            setup++;
-            while (tsm0->param[1] || tsm1->param[1]) {
-                ccBreathThread(1);
-            }
-
-            if (tsm->param[1]) {
-                sceneFileList[i].addFlag = 1;
-            }
-            else {
-                sceneFileList[i].addFlag = 0;
-            }
-
-            sceCdStStop();
+        if (alreadyLoaded) {
+            continue;
         }
+
+        FILEDATA* fdata = nullptr;
+        unsigned int ofsSect = 0;
+        if (req.category == kDirectCategory) {
+            char openDirectFile[64];
+            strcpy(openDirectFile, kCategoryPathTbl[req.category]);
+            strcat(openDirectFile, req.name);
+            fd = sceOpen(openDirectFile, 1);
+            if (fd < 0) {
+                return;
+            }
+            openNum++;
+            fdata = SearchFileData(req);
+            if (fdata->size == -1) {
+                fdata->size = sceLseek(fd, 0, 2);
+            }
+            sceLseek(fd, fdata->ofs, 0);
+        }
+        else {
+            fdata = SearchFileData(req);
+            ofsSect = ccCd->fpData.lsn + (kCateCdOfsTbl[req.category] >> 11) + (fdata->ofs + 0x7FF) / 0x800;
+            ccCd->StInit();
+            ccCd->StStart(ofsSect);
+        }
+
+        if (fdata->flag) {
+            tsm0->SetParam(2, reinterpret_cast<spointer>(rb1));
+            tsm1->SetParam(2, reinterpret_cast<spointer>(ungzip));
+        }
+        else {
+            tsm0->SetParam(2, reinterpret_cast<spointer>(rb0));
+            tsm1->SetParam(2, 0);
+        }
+
+        tsm0->SetParam(3, reinterpret_cast<spointer>(ccCd));
+        tsm0->SetParam(1, fdata->size);
+        tsm1->SetParam(1, fdata->size);
+        ccBreathThread(1);
+
+        nextStreams[i] = new ccStream(rb0);
+        nextStreams[i]->DecodeSetup();
+        rb0->CancelReadBlock();
+        rb0->EndReadBlock();
+
+        while (tsm0->param[1] || tsm1->param[1]) {
+            ccBreathThread(1);
+        }
+
+        req.addFlag = tsm->param[1] ? 1 : 0;
+        sceCdStStop();
     }
 
     ccDeleteThread(tsm1);
@@ -724,89 +523,29 @@ static void ccFileListLoad(void* data)
     delete ungzip;
     delete rb1;
     delete rb0;
-    for (i = 0; i < sceneFileListNum; i++) {
-        dbgList[i] = sceneFileList[i];
-    }
 
-    sceneFileListNumOld = sceneFileListNum;
-    category = openNum;
-    if (category) {
+    g_loadedList = g_sceneList;
+    g_loadedStreams = std::move(nextStreams);
+
+    if (openNum) {
         tsm->param[2] = 1;
-        while (1) {
-            tsm->Breath(1);
-        }
     }
     else {
         if (ccSnd) {
             ccSnd->wordsOffFlag = 0;
         }
-
         tsm->param[0] = 0;
-        while (1) {
-            tsm->Breath(1);
-        }
-    }
-}
-
-FILEDATA* searchFname(FILELIST* list)
-{
-    FILEDATA* fdata;
-    char tmp[32];
-    char tmp2[32];
-    int i;
-
-    fdata = categoryFDTbl[list->category];
-
-    if (list->category != 19) {
-        while (strcmp(fdata->fn, "NULL")) {
-            if (strcmp(list->name, fdata->fn) == 0) {
-                break;
-            }
-            fdata++;
-        }
-    }
-    else {
-        for (i = 0; list->name[i]; i++) {
-            if (list->name[i] == '.') {
-                break;
-            }
-            tmp[i] = list->name[i];
-        }
-        tmp[i] = 0;
-        while (strcmp(fdata->fn, "NULL")) {
-            for (i = 0; fdata->fn[i]; i++) {
-                if (fdata->fn[i] == '.') {
-                    break;
-                }
-                tmp2[i] = fdata->fn[i];
-            }
-            tmp2[i] = 0;
-            strupr(tmp2);
-            if (strcmp(tmp, tmp2) == 0) {
-                break;
-            }
-            fdata++;
-        }
     }
 
-    if (strcmp(fdata->fn, "NULL") == 0) {
-        while (1) {
-            ccBreathThread(1);
-            font->SetType(0);
-            font->SetColor(7);
-            font->SetLocate(8.0f, 12.0f);
-            font->MakePacketStr((char*)"FILE NONE", 0);
-        }
+    for (;;) {
+        tsm->Breath(1);
     }
-
-    return fdata;
 }
 
 void ccLoadFLAdd(ccFileList* fl)
 {
     ccAddFileList(fl);
-
-    if (sceneFileListNum) {
+    if (!g_sceneList.empty()) {
         ccLoadFLStart();
     }
 }
@@ -814,52 +553,23 @@ void ccLoadFLAdd(ccFileList* fl)
 void ccLoadFLAddOne(ccFileList* fl)
 {
     ccAddFileListOne(fl);
-
-    if (sceneFileListNum) {
+    if (!g_sceneList.empty()) {
         ccLoadFLStart();
     }
 }
 
 static void ccLoadFLStart()
 {
-    ccTscb* tsm;
-    int i;
-    int sec;
-
     if (ccSnd) {
         ccEvVoiceStop();
     }
 
     ccFileExistCheck(1);
-    i = 0;
-    sec = 0;
-    tsm = ccStartThread(ccFileListLoad, 16, 0x1000);
+    ccTscb* tsm = ccStartThread(ccFileListLoad, 16, 0x1000);
     tsm->param[0] = 1;
     tsm->param[1] = 1;
     while (tsm->param[0]) {
         ccBreathThread(1);
     }
     ccDeleteThread(tsm);
-}
-
-static int loadCheck()
-{
-    int i;
-    int j;
-    int loadCheckFlag;
-
-    for (i = 0; i < sceneFileListNum; i++) {
-        loadCheckFlag = 0;
-        for (j = 0; j < sceneFileListNumOld; j++) {
-            if (dbgList[j].category == sceneFileList[i].category && strcmp(dbgList[j].name, sceneFileList[i].name) == 0) {
-                loadCheckFlag = 1;
-                break;
-            }
-        }
-        if (!loadCheckFlag) {
-            return 1;
-        }
-    }
-
-    return 0;
 }

@@ -1,6 +1,7 @@
 #ifndef BOSSEFF_H
 #define BOSSEFF_H
 
+#include "msl_vector.h"
 #include "source/areabk0.h"
 #include "source/boss.h"
 #include "source/particle.h"
@@ -1190,10 +1191,10 @@ static_assert(sizeof(ccBossEffSpikeRain::SPIKE_T) == 0xE0);
 
 class ccBossEffManager {
 public:
-    /* 0x0000 */ ccBossEffCinemaFade* m_cinema;
-    /* 0x0004 */ ccBossBlur m_blur;
-    /* 0x0034 */ ccIBossEff* m_effTbl[1024];
-    /* 0x1034 */ unsigned char m_bInitialized;
+    ccBossEffCinemaFade* m_cinema;
+    ccBossBlur m_blur;
+    std::vector<ccIBossEff*> m_effTbl;
+    unsigned char m_bInitialized;
 
     ccBossEffManager();
     ~ccBossEffManager();
@@ -1206,8 +1207,7 @@ public:
     void DeleteAllEffects();
     unsigned char IsEnabledEffect(ccIBossEff* eff);
     unsigned char IsValidAdrs(ccIBossEff* eff);
-}; /* size 0x1038 */
-static_assert(sizeof(ccBossEffManager) == 0x1038);
+};
 
 extern ccBossEffManager* _g_bossEffManager;
 

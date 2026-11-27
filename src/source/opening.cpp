@@ -720,7 +720,7 @@ void ccOpening_Control::ChangeMainAct(int mode)
 
 void ccOpening_Control::SetVolCcs()
 {
-    ccStream* ccsc;
+    ccStream* ccsc = nullptr;
 
     switch (m_NowVol) {
     case 1:
@@ -907,7 +907,7 @@ ccOpening_Control::~ccOpening_Control()
 void ccOpening_Control::PlayOpeningStream()
 {
     ccTscb* tsmStrm = ccStartThread(ccThExecuteStream, 0x21, 0x1000);
-    int MaxFlame;
+    int MaxFlame = 0;
     ccStream* ccs;
     int FlashFlg;
     int fn;

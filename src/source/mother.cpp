@@ -663,7 +663,7 @@ static void ccSetupDesktop()
         return;
     }
 
-    ccSndChangeData(&Wave[saveData->dtBgm], -1);
+    ccSndChangeData(&Wave[static_cast<unsigned char>(saveData->dtBgm)], -1);
 
     ccLoadResourceFL();
 
@@ -785,7 +785,7 @@ static void ccSetupNewGame()
 
 static void ccSetupGameCtrl()
 {
-    ccTscb* tscb;
+    ccTscb* tscb = nullptr;
     int fn, area;
     EVENTAREA_INFO* info;
     if (game->CheckSceneReplace()) {

@@ -130,7 +130,7 @@ EVENTAREAB8::EVENTAREAB8()
     unsigned int fogcolor;
     ccDummyPosRotChunk* dmy;
     sceVu0FVECTOR pos2;
-    ccCoord* coord;
+    ccCoord* coord = nullptr;
     sceVu0FVECTOR diff;
     for (j = 0; j < 10; ++j) {
         for (i = 0; i < 10; ++i) {
@@ -502,7 +502,7 @@ void EVENTAREAB8::HitEnable(int num)
 void EVENTAREAB8::UpdateDisc()
 {
     sceVu0FVECTOR pos;
-    ccCoord* coord;
+    ccCoord* coord = nullptr;
     int flg;
 
     move = 1;
