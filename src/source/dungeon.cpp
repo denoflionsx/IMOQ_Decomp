@@ -8210,7 +8210,7 @@ void DUNGEON::DrawMap()
             kanji[0]->SetPos(350.0f, 34.0f);
             kanji[0]->SetColor(7);
             char floorLabel[16];
-            sprintf(floorLabel, "B %d", level + 1);
+            imoq::FormatText(floorLabel, "B %d", level + 1);
             kanji[0]->Disp(floorLabel, -1, 1.0f, 1.0f);
         }
     }

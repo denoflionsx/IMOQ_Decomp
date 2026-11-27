@@ -113,7 +113,7 @@ DiscFile ResolveFile(const FileListEntry& entry)
 {
     if (entry.category == kDirectCategory) {
         char path[sizeof("\\DATA\\") + sizeof(entry.name) + sizeof(";1")];
-        sprintf(path, "\\DATA\\%s;1", entry.name);
+        imoq::FormatText(path, "\\DATA\\%s;1", entry.name);
         sceCdlFILE file;
         if (sceCdSearchFile(&file, path) && file.size) {
             return { file.lsn, file.size, false };

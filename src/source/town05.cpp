@@ -21,6 +21,7 @@
 
 #include "source/town05.h"
 #include <iterator>
+#include "imoq/text.h"
 
 STATIC_MODEL_INFO RT_MODELTABLE05[7] = {
     { 1, "MDL_sr5flo1", 1, "DMY_sr5flo1pos", 100000.0f }, { 2, "MDL_sr5obj1", 1, "DMY_sr5obj1pos", 100000.0f }, { 2, "MDL_sr5obj2", 1, "DMY_sr5obj2pos", 100000.0f },
@@ -202,7 +203,7 @@ ROOTTOWN05::ROOTTOWN05()
     }
     for (i = 0; i < std::ssize(omniPos); i++) {
         memset(name, 0, sizeof(name));
-        sprintf(name, "DMY_omnpoint%.2d", i + 1);
+        imoq::FormatText(name, "DMY_omnpoint%.2d", i + 1);
         sceVu0CopyVector(omniPos[i], ((ccDummyPosChunk*)ccs->GetChunkAdrsF(name, 0))->pos);
     }
 }
