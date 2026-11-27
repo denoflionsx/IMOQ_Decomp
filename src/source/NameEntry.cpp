@@ -952,7 +952,6 @@ void NameEntry_Control::KanjiDraw()
     int pointX;
     int pointY;
     char TempList[80];
-    NameBlockL EntEndList;
     unsigned char NameFlg;
     unsigned char EntEndFlg;
     unsigned char MsgFlg;
@@ -1281,9 +1280,8 @@ void NameEntry_Control::KanjiDraw()
     }
 
     if (EntEndFlg) {
-        imoq::CopyText(EntEndList, MenuBlockE[m_CurAct]);
         m_EnterEnd->SetDrawPos(m_EnterEndPos.X, m_EnterEndPos.Y);
-        m_EnterEnd->Disp(EntEndList);
+        m_EnterEnd->Disp(MenuBlockE[m_CurAct]);
         switch (m_CurAct) {
         case 1:
             m_DispCurPos.X = m_EnterEndPos.X - 26;
