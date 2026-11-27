@@ -163,6 +163,9 @@ public:
 void ccInitMenuWindow(ccLayer* layer);
 void ccDelMenuWindow();
 
+// Portrait {stream, texture} for a character ID, following the player colour for character 0.
+const char* const* ccMenuFace(int id);
+
 class ccFacePanel {
 public:
     /* 0x0 */ ccSprite* face;

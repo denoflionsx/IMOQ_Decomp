@@ -242,4 +242,7 @@ extern const char* TownCCS[6];
 extern const char* TownDCCS[6];
 extern const char* tobjName[5];
 
+// One past the highest keyword ID in the keyword tables (at least the retail count).
+int ccKeywordIdLimit();
+
 #endif
