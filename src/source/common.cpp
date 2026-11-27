@@ -996,8 +996,8 @@ int ccChar::CheckLevelUp()
 
         c++;
 
-        if (base->level >= 99) {
-            base->level = 99;
+        if (base->level >= imoq::kMaxLevel) {
+            base->level = imoq::kMaxLevel;
             base->exp = 0;
             break;
         }
@@ -2688,7 +2688,7 @@ void ccExpDistributor(short lv)
         const int memberSlot = checkPartyMenberNum(i);
         if (memberSlot != -1) {
             ccChar* pc = ccPartyManager.GetMemberChar(memberSlot);
-            if (!pc->condition.dead && pc->base->level < 99) {
+            if (!pc->condition.dead && pc->base->level < imoq::kMaxLevel) {
                 const int dlv = std::clamp(lv - pc->base->level, -10, 10);
                 const int exp = expCalcTbl[10 + dlv];
                 pc->base->exp += exp;
@@ -2699,7 +2699,7 @@ void ccExpDistributor(short lv)
         }
         else if (saveData->IsPartyMember(i) && CheckPartyMemberExp(saveData, i)) {
             ccSpcParam* sp = saveData->GetSpcParam(i);
-            if (sp->base.level < 99) {
+            if (sp->base.level < imoq::kMaxLevel) {
                 const int dlv = std::clamp(lv - sp->base.level, -10, 10);
                 const short exp = static_cast<short>(expCalcTbl[10 + dlv] * 60 / 100);
                 sp->base.exp += exp;

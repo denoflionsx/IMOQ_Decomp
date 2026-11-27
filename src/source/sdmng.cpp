@@ -217,7 +217,7 @@ int ccSaveSys::CheckRightInfo(ccSaveDataInfo* inf)
             }
             break;
         case 1:
-            if (inf[i].level < 0 || inf[i].level > 99 || inf[i].clearFlag < 0 || inf[i].clearFlag > imoq::kVolumeCount || inf[i].parodyFlag < 0
+            if (inf[i].level < 0 || inf[i].level > imoq::kMaxLevel || inf[i].clearFlag < 0 || inf[i].clearFlag > imoq::kVolumeCount || inf[i].parodyFlag < 0
                 || inf[i].parodyFlag > 1 || inf[i].playtime < 0 || inf[i].playtime > imoq::kMaxPlayTimeFrames) {
                 ret = 0;
             }
@@ -2375,7 +2375,7 @@ int ccSaveData::GetPlItemSlot()
     ret = -1;
 
     il = plItemList;
-    for (i = 0; i < 99; i++) {
+    for (i = 0; i < std::ssize(plItemList); i++) {
         if (il->id < 0 && il->category < 0) {
             ret = i;
             break;
@@ -2432,7 +2432,7 @@ void ccSaveData::DelPlItem(int ca, int iid, int n)
     int i;
 
     il = plItemList;
-    for (i = 0; i < 99; i++) {
+    for (i = 0; i < std::ssize(plItemList); i++) {
         if (il->id == iid && il->category == ca) {
             if (il->num > n) {
                 il->num -= n;
@@ -2456,7 +2456,7 @@ int ccSaveData::GetPlItemNum(int ca, int iid)
 
     ret = 0;
     il = plItemList;
-    for (i = 0; i < 99; i++) {
+    for (i = 0; i < std::ssize(plItemList); i++) {
         if (il->id == iid && il->category == ca) {
             ret = il->num;
             break;
