@@ -52,6 +52,7 @@ SAVE_EXT_ERRORS = {
     -5: 'extension keyword lost',
     -6: 'extension event bit lost',
     -7: 'extension storage slot lost',
+    -8: 'extension enemy record lost',
 }
 LOG_ALARMS = ('TLB Miss', 'truncated', 'Unhandled', 'ccHalt')
 
@@ -242,7 +243,7 @@ def pine_main(args):
             print(f'  save extension check failed: {SAVE_EXT_ERRORS.get(result, result)}')
             return 1
         print('  save extension check passed')
-    elif args.test in ('field', 'dungeon'):
+    elif args.test in ('town', 'field', 'dungeon'):
         def run(command, arg=0):
             """Run a command that does not change the scene and return its result."""
             seq = hook['seq']
@@ -263,6 +264,8 @@ def pine_main(args):
             return 1
         if in_world and not wait('town ready', lambda: hook['playerReady'] == 1, args.timeout, hook):
             return 1
+        if args.test == 'town':
+            return 0
         w = [int(x) for x in args.words.split(',')]
         if not enter('field ready', CMD_WARP, w[0] | w[1] << 10 | w[2] << 20):
             return 1
@@ -286,7 +289,7 @@ def pine_main(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pcsx2')
-    ap.add_argument('--test', choices=('desktop', 'saveext', 'field', 'dungeon'), default='desktop')
+    ap.add_argument('--test', choices=('desktop', 'saveext', 'town', 'field', 'dungeon'), default='desktop')
     ap.add_argument('--timeout', type=int, default=180)
     ap.add_argument('--load', metavar='VOL:SLOT', help='boot from a save instead of a new game; VOL 1-3 retail directories, 4 IMOQ; SLOT 1-12')
     ap.add_argument('--words', default='0,13,26', help='Chaos Gate word IDs for --test field')

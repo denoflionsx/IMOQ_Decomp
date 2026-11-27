@@ -203,20 +203,19 @@ public:
         return mailOrderList[no];
     }
 
+    // Enemy IDs past the retail tables are recorded in saveData's extension (savext.h)
     void AddEnemyKill(int id)
     {
-        enemyKillCount[id]++;
-        if (enemyKillCount[id] > 99) {
-            enemyKillCount[id] = 99;
-        }
+        ccAddEnemyKill(id);
     }
 
     void SetEnemyKillArea(int id, int server, int a, int b, int c)
     {
-        enemyKillArea[id][0] = server;
-        enemyKillArea[id][1] = a;
-        enemyKillArea[id][2] = b;
-        enemyKillArea[id][3] = c;
+        short* area = ccEnemyKillArea(id);
+        area[0] = server;
+        area[1] = a;
+        area[2] = b;
+        area[3] = c;
     }
 
     void SetFountain(int w);
@@ -340,7 +339,7 @@ public:
 
     short* GetEnemyKillArea(int n)
     {
-        return enemyKillArea[n];
+        return ccEnemyKillArea(n);
     }
 
     int GetPucciFoodCount(int n)
