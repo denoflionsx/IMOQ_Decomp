@@ -1,9 +1,5 @@
 #include "libgraph_c.h"
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-#include "eekernel.h"
-#else
 #include "stdio.h"
-#endif
 
 int sceGsSetDefLoadImage(sceGsLoadImage* lp, short dbp, short dbw, short dpsm, short x, short y, short w, short h)
 {
@@ -36,11 +32,7 @@ int sceGsSetDefLoadImage(sceGsLoadImage* lp, short dbp, short dbw, short dpsm, s
     }
 
     if (qwc > 0x7FFF) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        scePrintf("sceGsSetDefLoadImage: too big size\r\n");
-#else
         printf("sceGsSetDefLoadImage: too big size\r\n");
-#endif
         return 0;
     }
 

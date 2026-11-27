@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\strtbl.h"
 #ifndef STRTBL_H
 #define STRTBL_H
 
@@ -11,7 +10,7 @@ public:
     /* 0x0E */ signed short flag;
     /* 0x10 */ unsigned int gzip; // Decompressed size
 }; /* size 0x14 */
-typedef char check_size_STREAMDATA[sizeof(STREAMDATA) == 0x14 ? 1 : -1];
+static_assert(sizeof(STREAMDATA) == 0x14);
 
 class ccGateHackOut {
 public:
@@ -19,23 +18,17 @@ public:
     /* 0x02 */ signed short tblNum;
 }; /* size 0x4 */
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
 extern STREAMDATA str7000TblPre[];
 extern STREAMDATA str7000TblTown[];
 extern STREAMDATA str7000TblTownC[];
 extern STREAMDATA str7000TblAfter[];
 extern STREAMDATA* streamTbl[];
-#ifdef VERSION_JP
-extern STREAMDATA* streamTblp[];
-#endif
 extern ccGateHackOut str7000Out[];
-#ifdef VERSION_KR
 extern STREAMDATA str7000TblPreE[];
 extern STREAMDATA str7000TblTownE[];
 extern STREAMDATA str7000TblTownCE[];
 extern STREAMDATA str7000TblAfterE[];
 extern STREAMDATA* streamTblE[];
-#endif
 extern STREAMDATA strTitle2_1Tbl[];
 extern STREAMDATA strTitle2_2Tbl[];
 extern STREAMDATA strTitle3_1Tbl[];
@@ -84,7 +77,7 @@ extern STREAMDATA str2061Tbl[];
 extern STREAMDATA str2062Tbl[];
 extern STREAMDATA str2063Tbl[];
 extern STREAMDATA str2064Tbl[];
-extern STREAMDATA str2065Tbl[];
+extern STREAMDATA strdummy2Tbl[];
 extern STREAMDATA str2070Tbl[];
 extern STREAMDATA str2080Tbl[];
 extern STREAMDATA str9201Tbl[];
@@ -139,13 +132,5 @@ extern STREAMDATA str3420Tbl[];
 extern STREAMDATA str3430Tbl[];
 extern STREAMDATA str3440Tbl[];
 extern STREAMDATA str3450Tbl[];
-#else
-extern STREAMDATA str7000TblPreE[];
-extern STREAMDATA str7000TblTownE[];
-extern STREAMDATA str7000TblTownCE[];
-extern STREAMDATA str7000TblAfterE[];
-extern STREAMDATA* streamTblE[];
-extern ccGateHackOut str7000Out[];
-#endif
 
 #endif

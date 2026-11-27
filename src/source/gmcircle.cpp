@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmcircle.cpp"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
@@ -73,7 +72,7 @@ public:
     void fade();
     void main();
 }; /* size 0x70 */
-typedef char check_size_ccMcPart[sizeof(ccMcPart) == 0x70 ? 1 : -1];
+static_assert(sizeof(ccMcPart) == 0x70);
 
 class ccMagicCircle : public ccGimmick {
 public:
@@ -111,7 +110,7 @@ public:
     void createPart();
     virtual unsigned char main();
 }; /* size 0x39f0 */
-typedef char check_size_ccMagicCircle[sizeof(ccMagicCircle) == 0x39f0 ? 1 : -1];
+static_assert(sizeof(ccMagicCircle) == 0x39f0);
 
 static void ccDestMagicCircle(ccEntryObj* obj);
 
@@ -204,11 +203,7 @@ void ccMcPart::main()
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
-#ifdef VERSION_JP
-            *(u_long128*)lvec = 0;
-#else
             ZeroVector(lvec);
-#endif
 
             lvec[2] = 6.0f * sinf(DEG2RAD(cnt * 0x567));
 
@@ -328,22 +323,14 @@ void ccMcPart::main()
 
             speed -= sinf(radCnt);
 
-#ifdef VERSION_JP
-            *(u_long128*)lvec = 0;
-#else
             ZeroVector(lvec);
-#endif
             lvec[0] = speed;
 
             sceVu0CopyMatrix(lmat, mat);
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
-#ifdef VERSION_JP
-            *(u_long128*)lvec = 0;
-#else
             ZeroVector(lvec);
-#endif
             lvec[2] = -4.0f;
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
@@ -422,11 +409,7 @@ void ccMcPart::main()
     }
 }
 
-#ifdef VERSION_JP
-inline void ccMcPart::Create(ccStream*& s)
-#else
 void ccMcPart::Create(ccStream*& s)
-#endif
 {
     status = 0;
     eff = new ccEff((ccEffChunk*)s->GetChunkAdrsF("EFF_xmagpat1", 0), 0);
@@ -552,11 +535,7 @@ ccMagicCircle::ccMagicCircle(ccEntry* ent)
 
     ccsc = ent->ccsc;
 
-#ifdef VERSION_JP
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmagcir0", 0));
-#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_xmagcir0"));
-#endif
 
     clump->SetFogSw(0);
 
@@ -597,27 +576,16 @@ inline void CountDungeonComplete(ccSaveData* sd)
     }
 }
 
-#ifdef VERSION_PAL
-void ccMagicCircle::DrawCircle()
-#else
 inline void ccMagicCircle::DrawCircle()
-#endif
 {
     float rate;
     int i;
     ccMcPart* pa;
 
-#ifdef VERSION_PAL
-    anm->frameSpd = 307;
-#endif
-
     anmFlag = anm->AnimateForward();
     if (dispSW) {
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
         if (dispSW) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 0, 1)
-#endif
             rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
             rate *= setTransparency;
             anm->localtp = rate;

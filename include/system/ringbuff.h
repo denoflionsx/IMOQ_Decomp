@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\ringbuff.h"
 #ifndef RINGBUFF_H
 #define RINGBUFF_H
 
@@ -10,7 +9,7 @@ public:
     /* 0x04 */ char* adrs;
     /* 0x08 */ volatile unsigned char state; // Shared between threads
 }; /* size 0xc */
-typedef char check_size_BlockInfo[sizeof(BlockInfo) == 0xc ? 1 : -1];
+static_assert(sizeof(BlockInfo) == 0xc);
 
 class ccRingBufferTh {
 public:
@@ -77,15 +76,15 @@ public:
         rsema = CreateSema(&sp);
     }
 }; /* size 0x40 */
-typedef char check_size_ccRingBufferTh[sizeof(ccRingBufferTh) == 0x40 ? 1 : -1];
+static_assert(sizeof(ccRingBufferTh) == 0x40);
 
 class ccStreamReader : public ccRingBufferTh {
 public:
     ccStreamReader();
     ~ccStreamReader();
-    void SetStreamBuffer(void* blockAdrs, int blockSize, short blockNum, short (*check)(), short flag);
-    void SetDataAdrs(void* dataAdrs);
+    void SetStreamBuffer(void* adrs, int bsize, short bnum, short (*check)(), short flag);
+    void SetDataAdrs(void* adrs);
 }; /* size 0x40 */
-typedef char check_size_ccStreamReader[sizeof(ccStreamReader) == 0x40 ? 1 : -1];
+static_assert(sizeof(ccStreamReader) == 0x40);
 
 #endif

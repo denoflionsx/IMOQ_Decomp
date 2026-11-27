@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\evmng.h"
 #ifndef EVMNG_H
 #define EVMNG_H
 

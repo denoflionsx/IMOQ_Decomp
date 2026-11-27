@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\camera.h"
 #ifndef CAMERA_H
 #define CAMERA_H
 
@@ -20,7 +19,7 @@ public:
     /* 0x60 */ int resetFlag;
     /* 0x64 */ float resetDirc;
 }; /* size 0x70 */
-typedef char check_size_CAMERA[sizeof(CAMERA) == 0x70 ? 1 : -1];
+static_assert(sizeof(CAMERA) == 0x70);
 
 extern CAMERA* activeCamPtr;
 
@@ -30,13 +29,13 @@ int checkCameraCtrlType();
 float checkCameraDistModValue();
 void changeCamera(int id);
 void cameraGetPos(float* pos, int id);
-void cameraGetView(float* pos, int id);
+void cameraGetView(float* view, int id);
 void cameraGetRot(float* rot, int id);
 void cameraGetRot2(float* rot, int id);
 void cameraSetPos(float* pos, int id);
 void cameraSetView(float* view, int id);
 void cameraSet();
-void cameraSetManual(float* target);
+void cameraSetManual(float* pos);
 void cameraSetEyeLevel(float* pos, float* rot);
 void cameraInit(int type);
 void cameraMain();
@@ -63,9 +62,7 @@ extern int camRevLR;
 extern int camRevUD;
 extern CAMERA ecam;
 extern CAMERA tcam;
-#ifndef VERSION_JP
 extern sceVu0FVECTOR vibrateOffset;
 extern sceVu0FMATRIX vibrateMatrix;
-#endif
 
 #endif

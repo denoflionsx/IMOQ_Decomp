@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemy1.cpp"
 #include "source/enemy_entry.h"
 #include "math.h"
 #include "source/calc.h"
@@ -17,11 +16,7 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemy1[sizeof(ccEnemy1) == 0x350 ? 1 : -1];
-#endif
 
-#pragma align(8)
 ccChunkName e1x1AnmTbl[11] = {
     "ANM_e1x1atc0", "ANM_e1x1atc1", "", "", "", "", "ANM_e1x1nut0", "ANM_e1x1mov0", "ANM_e1x1dmg0", "ANM_e1x1dmg1", "ANM_e1x1dwn0",
 };
@@ -54,7 +49,6 @@ ccChunkName e1z1AnmTbl[11] = {
 ccChunkName e1h1AnmTbl[11] = {
     "ANM_e1h1atc0", "ANM_e1h1atc1", "", "", "ANM_e1h1ski0", "", "ANM_e1h1nut0", "ANM_e1h1mov0", "ANM_e1h1dmg0", "ANM_e1h1dmg1", "ANM_e1h1dwn0",
 };
-#pragma align
 
 static ccEnemyWpInfo e1x1WpInfo[1] = {
     { "", "OBJ_halberd01", 0x1D6, 0.7f, -1.0f, 2, 12, 3, { { -3.0f, -45.0f, 0.0f, 1.0f }, { -8.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -120.0f, 0.0f, 1.0f } } },
@@ -318,10 +312,6 @@ void ccEnemy1::action()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 0, 1)
-#endif
-
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
@@ -399,9 +389,6 @@ void ccEnemy1::action()
         }
 
         if (targetFlag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1)
-#endif
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;

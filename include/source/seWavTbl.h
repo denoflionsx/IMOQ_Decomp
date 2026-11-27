@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\seWavTbl.h"
 #ifndef SEWAVTBL_H
 #define SEWAVTBL_H
 
@@ -8,7 +7,7 @@ public:
     /* 0x0 */ int ofs;
     /* 0x4 */ int siz;
 }; /* size 0x8 */
-typedef char check_size_VOICE_DATA[sizeof(VOICE_DATA) == 0x8 ? 1 : -1];
+static_assert(sizeof(VOICE_DATA) == 0x8);
 
 extern VOICE_DATA voiceKiteTbl[];
 extern VOICE_DATA voiceMiaTbl[];
@@ -28,13 +27,10 @@ extern VOICE_DATA voiceRyoukoTbl[];
 extern VOICE_DATA voiceBlackTbl[];
 extern VOICE_DATA voiceMistTbl[];
 extern VOICE_DATA voiceHerubaTbl[];
-extern VOICE_DATA voiceTsukasaTbl[];
-extern VOICE_DATA voiceSubaruTbl[];
-extern VOICE_DATA voiceSoraTbl[];
-extern VOICE_DATA bgmWavTbl[];
-extern VOICE_DATA voiceFoodTbl[];
-
-#ifndef VERSION_JP
+// Japanese voices for SPCs 18 to 20
+extern VOICE_DATA voiceSpc18Tbl[];
+extern VOICE_DATA voiceSpc19Tbl[];
+extern VOICE_DATA voiceSpc20Tbl[];
 extern VOICE_DATA voiceKiteTblE[];
 extern VOICE_DATA voiceMiaTblE[];
 extern VOICE_DATA voiceOrkaTblE[];
@@ -53,10 +49,11 @@ extern VOICE_DATA voiceRyoukoTblE[];
 extern VOICE_DATA voiceBlackTblE[];
 extern VOICE_DATA voiceMistTblE[];
 extern VOICE_DATA voiceHerubaTblE[];
-extern VOICE_DATA voiceTsukasaTblE[];
-extern VOICE_DATA voiceSubaruTblE[];
-extern VOICE_DATA voiceSoraTblE[];
+extern VOICE_DATA voiceSpc18TblE[];
+extern VOICE_DATA voiceSpc19TblE[];
+extern VOICE_DATA voiceSpc20TblE[];
+extern VOICE_DATA bgmWavTbl[];
+extern VOICE_DATA voiceFoodTbl[];
 extern VOICE_DATA voiceFoodTblE[];
-#endif
 
 #endif

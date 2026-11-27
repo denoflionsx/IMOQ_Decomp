@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmetc.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
@@ -75,7 +74,7 @@ public:
         springDec = springCnt / dec;
     }
 }; /* size 0x270 */
-typedef char check_size_ccGimEtc[sizeof(ccGimEtc) == 0x270 ? 1 : -1];
+static_assert(sizeof(ccGimEtc) == 0x270);
 
 static void ccDestGimEtc(ccEntryObj* obj);
 
@@ -453,9 +452,6 @@ static inline void StepSpring(ccGimEtc* e)
 
 unsigned char ccGimEtc::ctrlFountain()
 {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1)
-#endif
     int i;
     sceVu0FVECTOR effPos;
     sceVu0FVECTOR expPos;
@@ -484,7 +480,7 @@ unsigned char ccGimEtc::ctrlFountain()
             break;
         case 10:
 
-            scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
+            scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
 
             break;
         case 60:
@@ -562,10 +558,6 @@ unsigned char ccGimEtc::ctrlFountain()
                 SetSpring((ccRand() + 1) & 3, 0.2f, 60.0f);
             }
         }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1)
-#endif
 
         ccSetDist(&pos[2], 150.0f, 0.1f);
         ccSetDirc(&dirc[2], plDirc, 0x80);
@@ -689,12 +681,7 @@ unsigned char ccGimEtc::ctrlFountain()
 
             break;
         case 90:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
-            scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
-#else
-            scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
-#endif
+            scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
 
             actNum++;
             actCnt = 0;
@@ -751,9 +738,6 @@ unsigned char ccGimEtc::ctrlFountain()
     sceVu0CopyVector(vpos, pos);
 
     if (actNum < 3 || actNum > 10) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 0, 1)
-#endif
         ccSetDist(&windowOfs, 0.0f, 0.01f);
     }
     else {

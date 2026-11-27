@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\area03.h"
 #ifndef AREA03_H
 #define AREA03_H
 
@@ -18,15 +17,15 @@ public:
     void DrawObj2();
     void DrawFloor();
 }; /* size 0x1cc */
-typedef char check_size_EVENTAREA03[sizeof(EVENTAREA03) == 0x1cc ? 1 : -1];
+static_assert(sizeof(EVENTAREA03) == 0x1cc);
 
 // Event room 0x7E. It loads no scenery; drawing only sets the menu panel status.
-class EVENTAREA08 : public EVENTAREA {
+class EVENTAREA03B : public EVENTAREA {
 public:
-    EVENTAREA08();
-    ~EVENTAREA08();
+    EVENTAREA03B();
+    ~EVENTAREA03B();
     virtual void Draw();
 }; /* size 0x1c4 */
-typedef char check_size_EVENTAREA08[sizeof(EVENTAREA08) == 0x1c4 ? 1 : -1];
+static_assert(sizeof(EVENTAREA03B) == 0x1c4);
 
 #endif

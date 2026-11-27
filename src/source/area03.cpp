@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\area03.cpp"
 #include "eetypes.h"
 #include "source/ccSaveData.h"
 #include "source/event.h"
@@ -27,13 +26,6 @@ LIGHT_INFO eventarea03Light[1] = {
     { 0, "LGT_se2_1lig1" },
 };
 
-#ifdef VERSION_JP
-inline int GetGateMark(ccSaveData* sd, int server)
-{
-    return sd->gateListMark[server][1];
-}
-#endif
-
 EVENTAREA03::EVENTAREA03()
 {
     int i;
@@ -48,19 +40,12 @@ EVENTAREA03::EVENTAREA03()
 
     cnt = 0;
 
-#ifdef VERSION_JP
-    flag = GetGateMark(saveData, game->server) & 0x800;
-#else
     flag = saveData->gateListMark[game->GetServer()][1] & 0x800;
-#endif
 
     ccs = ccStream::GetCCSAdrs("se2_1");
     r = 30;
     g = 30;
     b = 30;
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 1)
-#endif
 
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
@@ -208,11 +193,7 @@ void EVENTAREA03::Draw()
         }
 
         if (cnt == 140) {
-#ifdef VERSION_JP
-            ccMsg->Open(kiteSelfTalk, 0, -1, -1);
-#else
             ccMsg->Open(kiteSelfTalk, kiteSelfTalk->GetName(), -1, -1);
-#endif
             cnt++;
         }
         if (cnt == 141) {
@@ -234,7 +215,7 @@ void EVENTAREA03::Draw()
     }
 }
 
-EVENTAREA08::EVENTAREA08()
+EVENTAREA03B::EVENTAREA03B()
 {
     int i;
 
@@ -251,11 +232,11 @@ EVENTAREA08::EVENTAREA08()
     }
 }
 
-EVENTAREA08::~EVENTAREA08()
+EVENTAREA03B::~EVENTAREA03B()
 {
 }
 
-void EVENTAREA08::Draw()
+void EVENTAREA03B::Draw()
 {
     SetPanelStatus(3, ccMenu);
 }

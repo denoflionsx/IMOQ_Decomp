@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\ccSaveData.h"
 #ifndef CCSAVEDATA_H
 #define CCSAVEDATA_H
 
@@ -12,14 +11,14 @@ public:
     /* 0x02 */ char category;
     /* 0x03 */ char num;
 }; /* size 0x4 */
-typedef char check_size_ccItemList[sizeof(ccItemList) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccItemList) == 0x4);
 
 class ccTradeList {
 public:
     /* 0x00 */ ccItemList lst;
     /* 0x04 */ int sw;
 }; /* size 0x8 */
-typedef char check_size_ccTradeList[sizeof(ccTradeList) == 0x8 ? 1 : -1];
+static_assert(sizeof(ccTradeList) == 0x8);
 
 class GROWTH_PARAM {
 public:
@@ -33,12 +32,13 @@ public:
     /* 0x0E */ signed short type[3];
     /* 0x14 */ int foodNum;
 }; /* size 0x18 */
-typedef char check_size_GROWTH_PARAM[sizeof(GROWTH_PARAM) == 0x18 ? 1 : -1];
+static_assert(sizeof(GROWTH_PARAM) == 0x18);
 
-class pgRaceResult {
+// A best time of a Grunty race course
+class ccGusoRaceRank {
 public:
-    /* 0x0 */ signed short time; // Race ticks. Zero selects the course default.
-    /* 0x2 */ signed short pgid;
+    /* 0x0 */ signed short time; // Frames at 30 Hz. Zero selects the course default.
+    /* 0x2 */ signed short npcNum;
 }; /* size 0x4 */
 
 class ccSaveData {
@@ -133,21 +133,13 @@ public:
     /* 0x8429 */ char camType;
     /* 0x842A */ char clearFlag;
     /* 0x842B */ char parodyFlag;
-#ifdef VERSION_JP
-    /* 0x842C */ char mapMode[3];
-    /* 0x842F */ char cameraMode;
-    /* 0x8430 */ pgRaceResult pgRaceResultTown[4][3];
-    /* 0x8460 */ char pgRacePrize[4][3]; // Prize claims per course and place, up to three.
-    /* 0x846C */ char reserved[192];
-#else
     /* 0x842C */ char voice;
     /* 0x842D */ char mapMode[3];
     /* 0x8430 */ char strWinMode;
     /* 0x8431 */ char cameraMode;
-    /* 0x8432 */ pgRaceResult pgRaceResultTown[4][3];
-    /* 0x8462 */ char pgRacePrize[4][3]; // Prize claims per course and place, up to three.
+    /* 0x8432 */ ccGusoRaceRank raceRank[4][3];
+    /* 0x8462 */ char raceRankFlag[4][3]; // Prize claims per course and place, up to three.
     /* 0x846E */ char reserved[190];
-#endif
 
     void SetDefaultWord();
     void InitTradeItem();
@@ -163,7 +155,7 @@ public:
     int GetPlItemNum(int ca, int iid);
     void AddFriendship(int sid, int num);
     void DelSpcTradeList(int pid, int n);
-    void DelNpcTradeList(int id, int n);
+    void DelNpcTradeList(int pid, int n);
     int CheckEventEntry(int num);
     void ClearEventEntry(int num);
     void SetGateList(int t, int n);
@@ -181,7 +173,7 @@ public:
     void ReadNewMail(int num);
     ccSaveData();
     ~ccSaveData();
-    void Init(int flag);
+    void Init(int f);
     void InitSpcParam();
     void SetSpcBaseMsg();
     void SetSpcItemTown();
@@ -190,7 +182,7 @@ public:
     void LoadGame();
     void ConvGame();
 
-    void CheckWriteBbs(int& t, int& m);
+    void CheckWriteBbs(int& th, int& msg);
     void SetSoundEnv();
     int GetItemNum(int pid, int ca, int iid);
     int CheckMail(int num);
@@ -232,9 +224,14 @@ public:
         return partyMemberFlag & (1 << n);
     }
 
-    ccItemList* GetItemList(int id);
-    short* GetSkillList(int id);
-    ccSpcParam* GetSpcParam(int id);
+    // Out of line; ids from 18 index a second table
+    ccItemList* GetItemList(int n);
+
+    // Out of line; ids from 18 index a second table
+    short* GetSkillList(int n);
+
+    // Out of line; ids from 18 index a second table
+    ccSpcParam* GetSpcParam(int n);
 
     int GetDrainEvolution()
     {
@@ -276,8 +273,8 @@ public:
         return impItemList;
     }
 
-    // Trade rows omit the player. Row 17 is member 18 in ccSaveData4.
-    ccItemList* GetSpcTradeList(int id);
+    // Out of line; ids from 18 index a second table
+    ccItemList* GetSpcTradeList(int n);
 
     int GetCircleCount()
     {
@@ -309,9 +306,14 @@ public:
         return mapMode[n];
     }
 
-    int CheckTalkNum(int id);
-    int CheckPartyTime(int id);
-    void AddPartyTime(int id);
+    // Out of line; ids from 18 index a second table
+    int GetTalkNum(int id);
+
+    // Out of line; ids from 18 index a second table
+    int GetPartyTime(int id);
+
+    // Evmng's party-time update moved here; ids from 18 index a second table
+    void UpdatePartyTime(int id);
 
     int GetTactics()
     {
@@ -323,12 +325,13 @@ public:
         return webnewsList[id];
     }
 
-    // GetNpcTradeListIndex maps NPC IDs to trade rows.
+    // Out of line, by character id; GetNpcTradeIndex picks the row, rows from 48 in a second table
     ccItemList* GetNpcTradeList(int id);
 
-    int GetNpcTradeListIndex(int id);
+    int GetNpcTradeIndex(int id);
 
-    int CheckSpcPresent(int id);
+    // Presents by character id; ids from 18 index a second table
+    int GetSpcPresent(int id);
 
     int GetInuCount(int n)
     {
@@ -345,14 +348,15 @@ public:
         return pucciFoodCount[n];
     }
 
+    // Party members 18 to 20 and six new NPCs live in ccSaveDataEx
     void SetTradeCount(int charType, int id, int n);
-    int SetPgRaceResult(int tn, short time, short pgid);
+    int SetGusoRaceRecord(int course, short time, short no);
     void SetTalkNum(int id, int n);
-    void SetPartyTime(int id, int n);
+    void SetPartyTime(int id, int t);
     void SetSpcPresent(int id, int n);
     void AddSpcPresent(int id, int n);
 }; /* size 0x8530 */
-typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
+static_assert(sizeof(ccSaveData) == 0x8530);
 
 inline void SetWordFlag(ccSaveData* data, int id)
 {
@@ -360,13 +364,9 @@ inline void SetWordFlag(ccSaveData* data, int id)
 }
 
 extern ccSaveData* saveData;
-#ifdef VERSION_PAL
-extern slong volumeClearFlag;
-extern slong bootCheckEndFlag;
-#endif
 
-// Party members 18 to 20 and NPC trade rows 48 to 53.
-class ccSaveData4 {
+// What ccSaveData holds for party members 0 to 17, for members 18 to 20
+class ccSaveDataEx {
 public:
     /* 0x000 */ ccItemList itemList[3][40];
     /* 0x1E0 */ ccItemList spcTradeList[3][16];
@@ -376,9 +376,9 @@ public:
     /* 0x49C */ int partyTime[3];
     /* 0x4A8 */ int spcPresent[3];
     /* 0x4B4 */ ccSpcParam spcParam[3];
-    // Party members first, then NPCs.
+    // Members 18 to 20, then the six new NPCs
     /* 0x748 */ char pcTradeCount[9];
-    /* 0x754 */ int itemComplete[16][4];
+    /* 0x754 */ int flag[16][4];
 
     ccItemList* GetItemList(int n)
     {
@@ -423,18 +423,18 @@ public:
         }
     }
 
-    ccSaveData4();
-    int GetItemCompleteIndex(int category);
-    void InitItemComplete();
-    void SetItemComplete(int ca, int id);
-    int CheckItemComplete(int ca, int id);
+    ccSaveDataEx();
+    int GetFlagIndex(int id);
+    void ClearFlag();
+    void SetFlag(int id, int n);
+    int CheckFlag(int id, int n);
 }; /* size 0x854 */
-typedef char check_size_ccSaveData4[sizeof(ccSaveData4) == 0x854 ? 1 : -1];
+static_assert(sizeof(ccSaveDataEx) == 0x854);
 
 // A slot stores both blocks consecutively, with no trailing struct alignment.
-enum { SAVE_SLOT_BYTES = sizeof(ccSaveData) + sizeof(ccSaveData4) };
+enum { SAVE_SLOT_BYTES = sizeof(ccSaveData) + sizeof(ccSaveDataEx) };
 
-extern ccSaveData4* saveData4;
+extern ccSaveDataEx* saveDataEx;
 
 extern ccItemList tpcTradeList[][3][4];
 
@@ -442,8 +442,8 @@ extern ccTradeList npcDefTradeList[][16];
 extern signed short npcTradeRateTbl[][14];
 extern ccTradeList spcDefTradeList[][16];
 extern signed short spcTradeRateTbl[][14];
-extern signed short spcPresentRateTbl[][14];
-extern ccItemList spcPresentExceptList[][16];
+extern signed short spcTradeRateTbl2[][14];
+extern ccItemList spcTradeLimitList[][16];
 
 inline ccSaveData* SaveOf()
 {

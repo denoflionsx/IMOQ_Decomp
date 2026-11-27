@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\skillparam.h"
 #ifndef SKILLPARAM_H
 #define SKILLPARAM_H
 
@@ -22,6 +21,6 @@ public:
     /* 0x34 */ char* str;
 }; /* size 0x38 */
 
-typedef char check_size_ccSkillParam[sizeof(ccSkillParam) == 0x38 ? 1 : -1];
+static_assert(sizeof(ccSkillParam) == 0x38);
 
 #endif

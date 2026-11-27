@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gameover.cpp"
 #include "source/gameover.h"
 
 #include "source/calc.h"
@@ -22,11 +21,7 @@
 #include "system/thread_cleanup.h"
 
 static ccFileList GameOverFileList[2] = {
-#ifdef VERSION_PAL
-    { 1, "OVER" LANGUAGE_SUFFIX ".CCS" },
-#else
     { 1, "OVER.CCS" },
-#endif
     { -1, 0 },
 };
 
@@ -83,29 +78,18 @@ void ccThGameOver(ccTscb* tscb)
         tscb->Breath(1);
     }
 
-#ifdef VERSION_PAL
-    ccsc = ccStream::GetCCSAdrs("over" LANGUAGE_SUFFIX);
-#else
     ccsc = ccStream::GetCCSAdrs("over");
-#endif
 
     OverLay = new ccLayer(0x81, 0);
 
     over = new ccAnm;
-#ifdef VERSION_PAL
-    over->SetAnm(ccsc, "ANM_xdgover0", 0);
-#else
     over->SetAnm(ccsc, "ANM_xdggame0", 0);
-#endif
     over->SetFogSw(0);
     ccLayer::active = OverLay;
 
     while (!AnmSW) {
         tscb->Breath(1);
         AnmSW = over->AnimateForward();
-#ifdef VERSION_PAL
-        over->frameSpd = 307;
-#endif
         over->Draw();
     }
 
@@ -277,13 +261,6 @@ void ccGameOverNoise::Noise4()
     noizSW = 1;
 }
 
-#ifdef VERSION_JP
-inline ccLayer*& FadeLayer(ccScFade* f)
-{
-    return f->layer;
-}
-#endif
-
 void ccGameOverNoise::StretchTV_Y()
 {
     int Ay2;
@@ -304,19 +281,12 @@ void ccGameOverNoise::StretchTV_Y()
     as2 = 0.85714287f * as;
 
     if (FlashSW && 0.5 > as) {
-#ifdef VERSION_JP
-        FadeLayer(SF1) = &sysLayer;
-#else
         SF1->layer = &sysLayer;
-#endif
         SF1->EntryFlash(6, 0x80FFFFFF);
         FlashSW = 0;
     }
 
     SF1->SendPacket();
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 1)
-#endif
     view->SetFrame(0.0f, Cy, 512.0f, Ay, 256.0f, Ay / 2.0f, 1.0f, as);
 }
 

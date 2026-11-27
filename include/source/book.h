@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\book.h"
 #ifndef BOOK_H
 #define BOOK_H
 
@@ -20,14 +19,14 @@ public:
     /* 0x70 */ int partyTime;
     /* 0x74 */ int present;
 }; /* size 0x78 */
-typedef char check_size_CHARINFO[sizeof(CHARINFO) == 0x78 ? 1 : -1];
+static_assert(sizeof(CHARINFO) == 0x78);
 
 class ENEMYINFO {
 public:
     /* 0x00 */ char name[32];
     /* 0x20 */ int killCnt;
 }; /* size 0x24 */
-typedef char check_size_ENEMYINFO[sizeof(ENEMYINFO) == 0x24 ? 1 : -1];
+static_assert(sizeof(ENEMYINFO) == 0x24);
 
 class BOOKITEM {
 public:
@@ -35,14 +34,14 @@ public:
     /* 0x04 */ int category;
     /* 0x08 */ int item;
 }; /* size 0xC */
-typedef char check_size_BOOKITEM[sizeof(BOOKITEM) == 0xC ? 1 : -1];
+static_assert(sizeof(BOOKITEM) == 0xC);
 
 class BOOKITEMDATA {
 public:
     /* 0x00 */ int category;
     /* 0x04 */ int item;
 }; /* size 0x8 */
-typedef char check_size_BOOKITEMDATA[sizeof(BOOKITEMDATA) == 0x8 ? 1 : -1];
+static_assert(sizeof(BOOKITEMDATA) == 0x8);
 
 class SCROLL_INFO {
 public:
@@ -52,7 +51,7 @@ public:
     /* 0x0C */ int allIndex;
     /* 0x10 */ int pageTop;
 }; /* size 0x14 */
-typedef char check_size_SCROLL_INFO[sizeof(SCROLL_INFO) == 0x14 ? 1 : -1];
+static_assert(sizeof(SCROLL_INFO) == 0x14);
 
 class BOOK {
 public:
@@ -81,7 +80,7 @@ public:
     /* 0x5150 */ int selMax;
     /* 0x5154 */ int cancelFlag;
     // Set while book 8 shows its first reward message
-    /* 0x5158 */ int puchigusoFlg;
+    /* 0x5158 */ int rewardMsgFlag;
     /* 0x515C */ int exit;
 
     BOOK(int t);
@@ -139,7 +138,7 @@ public:
     void Disp07();
     void Disp08();
 }; /* size 0x5160 */
-typedef char check_size_BOOK[sizeof(BOOK) == 0x5160 ? 1 : -1];
+static_assert(sizeof(BOOK) == 0x5160);
 
 extern BOOK* book;
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs2.h"
 #ifndef LIBCCS2_H
 #define LIBCCS2_H
 
@@ -40,7 +39,7 @@ public:
     ~ccAnmChunk();
     void ConvLCNum2ALCNum(class ccStreamReader* readPtr, unsigned char*& dataPtr, class ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version);
 }; /* size 0x30 */
-typedef char check_size_ccAnmChunk[sizeof(ccAnmChunk) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccAnmChunk) == 0x30);
 
 class ccAnmNote {
 public:
@@ -53,7 +52,7 @@ public:
 
     void DelAll();
 }; /* size 0x18 */
-typedef char check_size_ccAnmNote[sizeof(ccAnmNote) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccAnmNote) == 0x18);
 
 class ccAnm : public ccCoord {
 public:
@@ -77,21 +76,21 @@ public:
     ccAnm();
     ~ccAnm();
     void DeleteAnmIndex();
-    void ResetAnmCtrlWork(ccAnmCtrlWork* wp);
-    void InitAnmCtrlWork(class ccAnmCtrl* c, ccAnmIndex* anmIndex);
-    void SetAnmCtrlWork(ccAnmCtrlWork* wp, int time);
-    void HitEnable(int type);
+    void ResetAnmCtrlWork(ccAnmCtrlWork*);
+    void InitAnmCtrlWork(class ccAnmCtrl*, ccAnmIndex*);
+    void SetAnmCtrlWork(ccAnmCtrlWork*, int);
+    void HitEnable(int);
     void HitDisable();
-    void ChangeClut(class ccClutChunk* clut1, class ccClutChunk* clut2);
-    void SetUV(int u, int v, class ccMaterialChunk* check, int mask);
+    void ChangeClut(class ccClutChunk*, class ccClutChunk*);
+    void SetUV(int, int, class ccMaterialChunk*, int);
     void SetLightEnv(ccAnmOption opt);
     void* GetSubstAdrsF(const char* name, bool f);
     void GetSubstAdrs(const char* name, ccSubstSearchResult* result);
     void GetAmbient(float* amb);
     void ApplyClump(ccClump* clump, ccStream* ccsc);
     void SetBlendType(unsigned char type);
-    void SetAnm(ccAnmChunk* l_anmChunk, unsigned int f);
-    void SetAnm(ccStream* ccsc, char* name, unsigned int chgframe);
+    void SetAnm(ccAnmChunk* chunk, unsigned int f);
+    void SetAnm(ccStream* ccs, char* name, unsigned int f);
     void SetHitMatrix();
     void HitEnable();
     void SetFogSw(int sw);
@@ -100,7 +99,7 @@ public:
     int _AnimateFrame(unsigned int frame);
     void NoteProcess();
     void Draw();
-    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+    void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
 
     int AnimateForward()
     {
@@ -122,7 +121,7 @@ public:
         return frameNow;
     }
 }; /* size 0x110 */
-typedef char check_size_ccAnm[sizeof(ccAnm) == 0x110 ? 1 : -1];
+static_assert(sizeof(ccAnm) == 0x110);
 
 class HIT_POLYGON {
 public:
@@ -143,7 +142,7 @@ public:
     /* 0x80 */ sceVu0FVECTOR dv3;
     /* 0x90 */ sceVu0FVECTOR dvs;
 }; /* size 0xa0 */
-typedef char check_size_HIT_POLYGON[sizeof(HIT_POLYGON) == 0xa0 ? 1 : -1];
+static_assert(sizeof(HIT_POLYGON) == 0xa0);
 
 class ccBoneData {
 public:
@@ -174,9 +173,7 @@ public:
     unsigned char type;
     unsigned char bitNum;
     unsigned char trackType;
-#ifndef VERSION_JP
-    unsigned char readID;
-#endif
+    unsigned char voice;
     unsigned int dataNum;
     unsigned int dataSize;
 }; /* size 0x10 */
@@ -184,14 +181,10 @@ public:
 class CCSTRM_FSET_PCM {
 public:
     unsigned int myID;
-#ifdef VERSION_JP
-    unsigned short dataNum;
-#else
-    unsigned char readID;
+    unsigned char voice;
     unsigned int dataNum;
-#endif
     unsigned int dataSize;
-}; /* size 0x10, JP 0xC */
+}; /* size 0x10 */
 
 class CCSTRM_EFF {
 public:

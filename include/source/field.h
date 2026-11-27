@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\field.h"
 #ifndef FIELD_H
 #define FIELD_H
 
@@ -14,7 +13,7 @@ public:
     /* 0x00 */ sceVu0FVECTOR pos[4];
     /* 0x40 */ sceVu0FVECTOR face[2];
 }; /* size 0x60 */
-typedef char check_size_tagQUAD[sizeof(tagQUAD) == 0x60 ? 1 : -1];
+static_assert(sizeof(tagQUAD) == 0x60);
 
 class FIELD {
 public:
@@ -58,7 +57,7 @@ public:
     void CalcVertexColor(float* ambient, ccDistantLight* light);
     void InitQuad();
 }; /* size 0xcfd40 */
-typedef char check_size_FIELD[sizeof(FIELD) == 0xcfd40 ? 1 : -1];
+static_assert(sizeof(FIELD) == 0xcfd40);
 
 void Lambert(float* light, float* n, float* color, float* ambient, float* lightcolor);
 

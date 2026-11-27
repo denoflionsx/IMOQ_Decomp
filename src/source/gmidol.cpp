@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmidol.cpp"
 #include "libvu0.h"
 #include "source/effect.h"
 #include "source/enesub.h"
@@ -35,7 +34,7 @@ public:
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
 }; /* size 0x1f0 */
-typedef char check_size_ccGimIdol[sizeof(ccGimIdol) == 0x1f0 ? 1 : -1];
+static_assert(sizeof(ccGimIdol) == 0x1f0);
 
 const ccChunkName idolAnimTbl[7][3] = {
     { "ANM_xgsanut0", "ANM_xgsadwn0", "ANM_xgsanut1" }, { "ANM_xgsfnut0", "ANM_xgsfdwn0", "ANM_xgsfnut1" }, { "ANM_xgswnut0", "ANM_xgswdwn0", "ANM_xgswnut1" },
@@ -212,10 +211,6 @@ unsigned char ccGimIdol::main()
 
                 effsw = 0;
             }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1)
-#endif
             if (actCnt > 100) {
                 if (!(actCnt & 1)) {
                     IdolDust(this, 4.0f, 100.0f);
@@ -239,10 +234,6 @@ unsigned char ccGimIdol::main()
         }
         break;
     }
-
-#ifdef VERSION_PAL
-    anm->frameSpd = 307;
-#endif
 
     anmFlag = anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);

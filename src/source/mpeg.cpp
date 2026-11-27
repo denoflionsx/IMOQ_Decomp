@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mpeg.cpp"
 #include "source/ccSaveData.h"
 #include "source/sndlib.h"
 
@@ -23,14 +22,6 @@
 #include "string.h"
 #include "eeregs.h"
 
-typedef union {
-    u_long128 q;
-    ulong l[2];
-    unsigned int i[4];
-    unsigned short s[8];
-    unsigned char c[16];
-} QWORD;
-
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 #define UncAddr(a) ((upointer)(a) | 0x20000000)
 
@@ -46,7 +37,7 @@ public:
     /* 0x50004 */ int count;
     /* 0x50008 */ int size;
 }; /* size 0x5000c */
-typedef char check_size_ReadBuf[sizeof(ReadBuf) == 0x5000c ? 1 : -1];
+static_assert(sizeof(ReadBuf) == 0x5000c);
 
 class TimeStamp {
 public:
@@ -55,7 +46,7 @@ public:
     /* 0x10 */ int pos;
     /* 0x14 */ int len;
 }; /* size 0x18 */
-typedef char check_size_TimeStamp[sizeof(TimeStamp) == 0x18 ? 1 : -1];
+static_assert(sizeof(TimeStamp) == 0x18);
 
 class ViBuf {
 public:
@@ -75,7 +66,7 @@ public:
     /* 0x58 */ int count_ts;
     /* 0x5C */ int wt_ts;
 }; /* size 0x60 */
-typedef char check_size_ViBuf[sizeof(ViBuf) == 0x60 ? 1 : -1];
+static_assert(sizeof(ViBuf) == 0x60);
 
 class VideoDec {
 public:
@@ -86,7 +77,7 @@ public:
     /* 0xB0 */ int hid_endimage;
     /* 0xB4 */ int hid_vblank;
 }; /* size 0xb8 */
-typedef char check_size_VideoDec[sizeof(VideoDec) == 0xb8 ? 1 : -1];
+static_assert(sizeof(VideoDec) == 0xb8);
 
 class SpuStreamHeader {
 public:
@@ -124,7 +115,7 @@ public:
     /* 0x54 */ int totalBytesSent;
     /* 0x58 */ spointer iopZero;
 }; /* size 0x5c */
-typedef char check_size_AudioDec[sizeof(AudioDec) == 0x5c ? 1 : -1];
+static_assert(sizeof(AudioDec) == 0x5c);
 
 class StrFile {
 public:
@@ -134,7 +125,7 @@ public:
     /* 0x2C */ unsigned char* iopBuf;
     /* 0x30 */ int fd;
 }; /* size 0x34 */
-typedef char check_size_StrFile[sizeof(StrFile) == 0x34 ? 1 : -1];
+static_assert(sizeof(StrFile) == 0x34);
 
 class VoData {
 public:
@@ -147,7 +138,7 @@ public:
     /* 0x04 */ int dummy[15];
     /* 0x40 */ unsigned int v[2][0x8080];
 }; /* size 0x40440 */
-typedef char check_size_VoTag[sizeof(VoTag) == 0x40440 ? 1 : -1];
+static_assert(sizeof(VoTag) == 0x40440);
 
 class VoBuf {
 public:
@@ -157,7 +148,7 @@ public:
     /* 0x0C */ volatile int count; // Shared with interrupt handlers
     /* 0x10 */ int size;
 }; /* size 0x14 */
-typedef char check_size_VoBuf[sizeof(VoBuf) == 0x14 ? 1 : -1];
+static_assert(sizeof(VoBuf) == 0x14);
 
 int videoDecCreate(VideoDec* vd, unsigned char* mpegWork, int mpegWorkSize, u_long128* data, u_long128* tag, int tagSize, TimeStamp* pts, int n_pts);
 int videoDecSetStream(VideoDec* vd, int strType, int ch, int (*cb)(sceMpeg*, sceMpegCbData*, void*), void* data);
@@ -210,11 +201,7 @@ void startDisplay(int waitEven);
 void endDisplay();
 int videoCallback(sceMpeg*, sceMpegCbDataStr* str, void* data);
 int pcmCallback(sceMpeg*, sceMpegCbDataStr* str, void* data);
-#ifdef VERSION_JP
-static int defMain(void*);
-#else
 static void defMain(void*);
-#endif
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file);
 static int isAudioOK();
 static void WakeThread(ccTscb*);
@@ -226,7 +213,7 @@ int mpegError(sceMpeg*, sceMpegCbDataError*, void*);
 int mpegNodata(sceMpeg*, sceMpegCbData*, void*);
 int mpegStopDMA(sceMpeg*, sceMpegCbData*, void*);
 int mpegRestartDMA(sceMpeg*, sceMpegCbData*, void*);
-int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp* cbts, void*);
+int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp*, void*);
 static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
 static void iopGetArea(int* pd0, int* d0, int* pd1, int* d1, AudioDec* ad, int pos);
 static int sendToIOP2area(int pd0, int d0, int pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
@@ -277,11 +264,7 @@ int ccDecodeMpeg(char* name, unsigned int flag)
 
     ccSys->zbuffSw = 0;
 
-#ifdef VERSION_PAL
-    ccSys->SetScreenMode(640, 512, 2);
-#else
     ccSys->SetScreenMode(640, 448, 2);
-#endif
     WaitVblankMode(ccSys);
 
     sceGsSyncVCallback((int (*)(int))vblankHandler);
@@ -311,28 +294,15 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     }
 
     ccSys->zbuffSw = 1;
-#ifdef VERSION_PAL
-    ccSys->SetScreenMode(512, 512, 0);
-#else
     ccSys->SetScreenMode(512, 448, 0);
-#endif
     return retFlag;
 }
 
-#ifdef VERSION_JP
-static int defMain(void*)
-{
-    readMpeg(videoDec, readBuf, &infile);
-    SleepThread();
-    return 0;
-}
-#else
 static void defMain(void*)
 {
     readMpeg(videoDec, readBuf, &infile);
     SleepThread();
 }
-#endif
 
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
 {
@@ -687,22 +657,14 @@ int vblankHandler()
             if (oddeven == 0 && tag->status == 2) {
                 ccSys->SwapDoubleBuffer(0);
                 sceGsSyncPath(0, 0);
-#ifdef VERSION_JP
-                sceDmaSend(dmaGif_loadimage, tag->v[0]);
-#else
                 sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[0]);
-#endif
                 tag->status = 1;
             }
 
             else if (oddeven == 1 && tag->status == 1) {
                 ccSys->SwapDoubleBuffer(1);
                 sceGsSyncPath(0, 0);
-#ifdef VERSION_JP
-                sceDmaSend(dmaGif_loadimage, tag->v[1]);
-#else
                 sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[1]);
-#endif
                 tag->status = 0;
                 isFrameEnd = 1;
             }
@@ -727,7 +689,7 @@ int handler_endimage(int)
 {
     if (isFrameEnd) {
         if (voBuf->count > 0) {
-            voBuf->count--;
+            voBuf->count = voBuf->count - 1;
         }
         isFrameEnd = 0;
     }
@@ -1546,7 +1508,7 @@ static inline void voBufIncCount(VoBuf* f)
 {
     DIntr();
     f->tag[f->write].status = 2;
-    f->count++;
+    f->count = f->count + 1;
     f->write = (f->write + 1) % f->size;
     EIntr();
 }

@@ -1,6 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow.cpp"
 #include "source/fellow.h"
-#include "source/timing.h"
 
 #include "source/menu.h"
 #include "source/mother.h"
@@ -25,7 +23,14 @@
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
-#include "source/condition_time.inc"
+// Outbreak loads status durations from 8-byte-aligned read-only objects.
+static const short curseTime[1] __attribute__((aligned(8))) = { 5400 };
+static const short sleepTime[1] __attribute__((aligned(8))) = { 450 };
+static const short confusionTime[1] __attribute__((aligned(8))) = { 300 };
+static const short charmTime[1] __attribute__((aligned(8))) = { 300 };
+static const short poisonTime[1] __attribute__((aligned(8))) = { 5400 };
+static const short paralysisTime[1] __attribute__((aligned(8))) = { 450 };
+static const short speedTime[1] __attribute__((aligned(8))) = { 900 };
 
 #include "math.h"
 #include "stdlib.h"
@@ -195,14 +200,10 @@ void ccFellow::Initialize(char** mtbl)
     }
 
     motionTbl = mtbl;
-#ifdef VERSION_JP
-    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(motionTbl[actNum], 0), 0);
-#else
     {
         char* name = motionTbl[actNum];
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
-#endif
 
     NoteFunc(anm) = ccFellowCheckNote;
 
@@ -427,7 +428,7 @@ void ccFellow::Influence()
             hp = 0;
         }
 
-        ai->receiveDamage(p0);
+        ai->RecordDamage(p0);
         if (condition.dead) {
             break;
         }
@@ -584,15 +585,15 @@ void ccFellow::Influence()
         effAfterDrain(this, 0);
         effDrainCtrl(affectPerson, this, 0, 5, 3);
         effDrainCtrl(affectPerson, this, 1, 5, 3);
-        cd->poison = POISON_TIME;
-        cd->paralysis = PARALYSIS_TIME;
+        cd->poison = poisonTime[0];
+        cd->paralysis = paralysisTime[0];
         conditionNum = 1;
-        cd->sleep = SLEEP_TIME;
-        cd->confusion = CONFUSION_TIME;
-        cd->charm = CHARM_TIME;
-        cd->speed = SPEED_DOWN_TIME;
-        cd->speedValue = FRAME_STEP(0.5f);
-        cd->curse = CURSE_TIME;
+        cd->sleep = sleepTime[0];
+        cd->confusion = confusionTime[0];
+        cd->charm = charmTime[0];
+        cd->speed = speedTime[0];
+        cd->speedValue = 0.5f;
+        cd->curse = curseTime[0];
         if (hp > GetMaxHP() / 2) {
             hp = GetMaxHP() / 2;
         }
@@ -606,20 +607,11 @@ void ccFellow::Influence()
         }
         break;
     case 0:
-        ai->EndOfTalk();
+        ai->InterruptTalk();
         break;
     }
 
     if (noDeathFlag) {
-#ifdef VERSION_JP
-        if (HP < hp) {
-            HP = hp;
-        }
-
-        if (SP < sp) {
-            SP = sp;
-        }
-#else
         if (hp > HP) {
             HP = hp;
         }
@@ -627,7 +619,6 @@ void ccFellow::Influence()
         if (sp > SP) {
             SP = sp;
         }
-#endif
     }
     else {
         HP = hp;
@@ -849,37 +840,21 @@ void ccFellow::Action()
             case 0:
                 SetActNum(1);
 
-#ifdef VERSION_JP
-                if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
-                    ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
-
-                    ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
-                }
-#else
                 if (ai && game->GetArea() != 0 && game->inBattle != 1 && ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
 
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
                 }
-#endif
                 break;
             case 2:
 
                 SetActNum(3);
 
-#ifdef VERSION_JP
-                if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
-                    ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
-
-                    ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
-                }
-#else
                 if (ai && game->GetArea() != 0 && game->inBattle != 1 && ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
 
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
                 }
-#endif
                 break;
             }
         }
@@ -1114,11 +1089,7 @@ void ccFellow::Action()
         anm->frameSpd = 256.0f * (speedRate * condition.speedValue);
     }
     else {
-#ifdef VERSION_PAL
-        anm->frameSpd = 307;
-#else
         anm->frameSpd = 256;
-#endif
     }
 
     anmFlag = anm->AnimateForward();

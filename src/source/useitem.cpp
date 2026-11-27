@@ -1,7 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\useitem.cpp"
-#ifdef VERSION_PAL
-#include "stdio.h"
-#endif
 #include "string.h"
 #include "source/personal.h"
 #include "source/boss.h"
@@ -30,239 +26,6 @@
 #include "source/evmng.h"
 #include "source/menumsg.h"
 
-#ifdef VERSION_JP
-// Each page holds up to three NUL-separated lines
-char* epitaphStr00[2] = {
-    "#R“波”に蹂躙されし麦畑に背を向けて\0"
-    "#R影持つ娘のつぶやける\0"
-    "#R“きっと、きっと帰るゆえ”\0",
-    "#Rされど、娘は知らざるなり。\0"
-    "#R旅路の果てに待つ真実を。\0"
-    "#R彼女らの地の常しえに喪われしを\0",
-};
-char* epitaphStr00p[2] = {
-    "#Rみるみる頭がよくなる！\0"
-    "#R驚異のパワー！！\0"
-    "#RＮＡＳΔ開発の新素材使用！\0",
-    "#Rこれで友だちに差をつけよう！\0"
-    "#Rクラスの人気者になること絶対確実！\0"
-    "#R分割あり\0",
-};
-char* epitaphStr01[1] = {
-    "#R指が月を示しとき\0"
-    "#R愚かなる者\0"
-    "#R指先を見ん\0",
-};
-char* epitaphStr01p[1] = {
-    "#R指が月を示しとき\0"
-    "#R愚かなる者\0"
-    "#R指先を見ん\0",
-};
-char* epitaphStr02[3] = {
-    "#R系の改変、能（あた）わず\0"
-    "#R我ら、その機会をすでに失してあり\0"
-    "\0",
-    "#R残されし刻の、あまりに少なきゆえに\0"
-    "#R我ら道を過てり\0"
-    "#R今にして思う\0",
-    "#R我らが成すべきは、系の変更にあらず\0"
-    "#R個の変化なりしかと\0"
-    "\0",
-};
-char* epitaphStr02p[3] = {
-    "#R系の改変、能（あた）わず\0"
-    "#R我ら、その機会をすでに失してあり\0"
-    "\0",
-    "#R残されし刻の、あまりに少なきゆえに\0"
-    "#R我ら道を過てり\0"
-    "#R今にして思う\0",
-    "#R我らが成すべきは、系の変更にあらず\0"
-    "#R個の変化なりしかと\0"
-    "\0",
-};
-char* epitaphStr03[2] = {
-    "#R天を摩す“波”視界を覆いて余りあり。\0"
-    "#R遍在する力に抗すべくもなく、\0"
-    "#R影なきものたち、ただ嘆息す。\0",
-    "#Rなにゆえに“波”なるか。\0"
-    "#Rせめて波涛のひとつともあれば\0"
-    "#R一矢報いんものを\0",
-};
-char* epitaphStr03p[2] = {
-    "#R天を摩す“波”視界を覆いて余りあり。\0"
-    "#R遍在する力に抗すべくもなく、\0"
-    "#R影なきものたち、ただ嘆息す。\0",
-    "#Rなにゆえに“波”なるか。\0"
-    "#Rせめて波涛のひとつともあれば\0"
-    "#R一矢報いんものを\0",
-};
-char* epitaphStr04[3] = {
-    "#R竜骨山脈を越えしおり\0"
-    "#R一同、人語を解する猿に出会う。\0"
-    "#Rその猿の問うていわく、\0",
-    "#R“汝につきまとうものあり？\0"
-    "#Rそのもの、およそ汝には耐えがたく\0"
-    "#R受け入れがたきものなり。\0",
-    "#Rされど、汝とは不可分の\0"
-    "#Rそのものの名を唱（とな）えよ”\0"
-    "#Rと\0",
-};
-char* epitaphStr04p[3] = {
-    "#R竜骨山脈を越えしおり\0"
-    "#R一同、人語を解する猿に出会う。\0"
-    "#Rその猿の問うていわく、\0",
-    "#R“汝につきまとうものあり？\0"
-    "#Rそのもの、およそ汝には耐えがたく\0"
-    "#R受け入れがたきものなり。\0",
-    "#Rされど、汝とは不可分の\0"
-    "#Rそのものの名を唱（とな）えよ”\0"
-    "#Rと\0",
-};
-char* epitaphStr10[3] = {
-    "#Rだから私は、彼女をアウラと名付けよう。#W\0"
-    "#R君なしに、この子はありえなかった。#W\0"
-    "#R光り輝く子、アウラ。#W\0",
-    "#R彼女に私たちの意志を託そう#W\0"
-    "\0"
-    "\0",
-    "#R彼女に私たちの未来を託そう#W\0"
-    "#R彼女こそ私たちの…#W\0"
-    "\0",
-};
-char* epitaphStr10p[3] = {
-    "#R白い、大きな大きな\0"
-    "#R小さい黒い犬が\0"
-    "#Rマサカリかついで\0",
-    "#Rどんぶらこぉ　どんぶらこぉ\0"
-    "\0"
-    "\0",
-    "\0"
-    "#Rおぼれました\0"
-    "\0",
-};
-char* epitaphStr11[4] = {
-    "#Rどうしても……\0"
-    "#Rモルガナと話し合う必要がある。\0"
-    "\0",
-    "#R彼女のところに行くには、\0"
-    "#R生身の身体が邪魔になる。\0"
-    "\0",
-    "#Rだとしても、行かなくては。\0"
-    "#R私たちのアウラのために。\0"
-    "\0",
-    "#Rエマ、私にあと少しの勇気を――\0"
-    "\0"
-    "\0",
-};
-char* epitaphStr11p[4] = {
-    "#Rおかあさん……\0"
-    "#Rとうとう、あなたに逢えなかった。\0"
-    "\0",
-    "#Rそれでも、ぼくは、存在しています。\0"
-    "#Rここに、こうして！\0"
-    "\0",
-    "#Rおかあさん……\0"
-    "#Rぼくは、あなたを愛しています。\0"
-    "\0",
-    "#R心から？――\0"
-    "\0"
-    "\0",
-};
-char* epitaphStrM0[3] = {
-    "#Rログアウトできないんじゃなくて\0"
-    "#Rしなくていいんだと思えば\0"
-    "#R―――どってことない\0",
-    "#Rだって…\0"
-    "#Rあのクソみたいな世界に帰らなくて\0"
-    "#Rいいんだから。\0",
-    "#Rこれはこれで悪くない。\0"
-    "\0"
-    "\0",
-};
-char* epitaphStrM1[3] = {
-    "#Rキー　オブ　ザ　トワイライト…\0"
-    "#Rあんた”あれ”が欲しいんでしょ？\0"
-    "\0",
-    "#Rオレ発見者になりたいだけ。\0"
-    "#Rアイテムそのものに興味ない。\0"
-    "\0",
-    "#Rだから、あげる\0"
-    "#Rでも…。\0"
-    "\0",
-};
-char* epitaphStrM2[3] = {
-    "#R…私たちは未だ、大きな流れの源も、\0"
-    "#R行き着く先も知らずにいます。\0"
-    "\0",
-    "#Rでも、\0"
-    "#Rこの途方もない流れに気づいて\0"
-    "#Rいる者は、いるのですね…。\0",
-    "#R…おそらくは、フィアナの末裔たる\0"
-    "#R蒼天のバルムンク、蒼海のオルカの\0"
-    "#Rお二人も…。\0",
-};
-char* epitaphStrM3[2] = {
-    "#Rすべてを覆す鍵で、この世界に\0"
-    "#Rリセットをかけようとする神…\0"
-    "\0",
-    "#R嫌いだな。\0"
-    "#R俺はそんな神様の片棒をかつぐつもりは\0"
-    "#Rない！\0",
-};
-#elif defined(VERSION_KR)
-// Up to three NUL-separated lines per page.
-char* epitaphStr00[2] = {
-    "#R“파도”에 밟힌 보리밭에 등을 돌리고#W\0#R그림자를 지닌 소녀가 중얼거리네#W\0#R“반드시, 반드시 돌아가리니”#W\0",
-    "#R그러나, 소녀는 알지 못하네#W\0#R여로의 끝에서 기다리는 진실을#W\0#R그녀들의 땅의 영원함에 조의를#W\0",
-};
-char* epitaphStr01[1] = { "#R손가락이 달을 가리킬때\0#R어리석은 자\0#R손끝을 보지않나니\0" };
-char* epitaphStr02[3] = {
-    "#R세계의 개편, 이루지 못했고\0#R우리들, 이미 그 기회를 잃었으니\0\0",
-    "#R남겨진 시간은 너무나 적기에\0#R우리의 길을 지나쳤네\0\0",
-    "#R이제와 생각하네\0#R우리가 이룰 것은 세상의 개편이 아닌\0#R각자의 변화가 아니던가…#W\0",
-};
-char* epitaphStr03[2] = {
-    "#R하늘을 스치는“파도” 시야를 가리고 남네\0#R편재하는 힘에 대항할 수단은 없고,\0#R그림자 없는 자들, 그저 탄식 뿐\0",
-    "#R어이해 “파도”가 되는가\0#R하다못해 파문 하나 정도라면\0#R반격이라도 가능하거늘\0",
-};
-char* epitaphStr04[3] = {
-    "#R용골산맥을 넘는 중에\0#R일동, 사람의 말을 아는 원숭이를 만나니\0#R그 원숭이가 묻기를\0",
-    "#R“그대를 귀찮게 하는 자 있나니\0#R그대는 견디기 힘들 것이며\0#R받아 들이기도 힘들 것이리라\0",
-    "#R허나, 어쩔 수 없이 그대는\0#R그자의 이름을 읊는다”\0#R라고 하였다\0",
-};
-char* epitaphStr10[3] = {
-    "#R그래서, 나는 그녀를 아우라라 이름짓는다#W\0#R그대 없이 이 아이는 있을 수 없었으니#W\0#R눈부시게 빛나는 아이, 아우라.#W\0",
-    "#R그녀에게 우리의 의지를 맡기세#W\0\0\0",
-    "#R그녀에게 우리의 미래를 맡기세#W\0#R그녀야 말로 우리들의…#W\0\0",
-};
-char* epitaphStr11[4] = {
-    "#R어떻게든…\0#R모르가나와 이야기 할 필요가 있다\0\0",
-    "#R그녀를 만나러 가기 위해서는,\0#R육체는 방해가 될 뿐이지\0\0",
-    "#R하지만, 꼭 가야만 한다\0#R우리들의 아우라를 위해서\0\0",
-    "#R에마, 나에게 조금만 더 용기를…\0\0\0",
-};
-char* epitaphStrM0[3] = {
-    "#R로그아웃 할 수 없는게 아니라\0#R하지 않아도 된다고 생각하면\0#R――별거 아니잖아\0",
-    "#R그건…\0#R그 쓰레기같은 세상으로 \0#R돌아가지 않아도 된다는거니까\0",
-    "#R이건 이거대로 나쁘지 않아\0\0\0",
-};
-char* epitaphStrM1[3] = {
-    "#R키 오브 트왈라이트…\0#R댁도 「그것」이 탐나는거지？\0\0",
-    "#R난 발견자가 되고 싶을 뿐\0#R아이템에는 흥미 없어\0\0",
-    "#R그러니까, 줄게\0#R하지만…\0\0",
-};
-char* epitaphStrM2[3] = {
-    "#R…저희들은 아직, 커다란 흐름의 근원도\0#R어디로 가는지도 모르고 있습니다\0\0",
-    "#R하지만\0#R이 흐름을 느낀 사람도\0#R있을 것입니다…\0",
-    "#R…분명, 피아나의 후예라 불리우는\0#R창천의 발뭉크, 창해의 오르카\0#R그 두 분도…\0",
-};
-char* epitaphStrM3[2] = {
-    "#R모든것을 뒤엎을 열쇠로, 이 세계를\0#R리셋해 버리려고 하는 신…\0\0",
-    "#R싫단말이야\0#R나는 그런 신에게 가담할 생각따윈…\0#R없다！\0",
-};
-#elif defined(VERSION_PAL)
-#include "source/useitem_text.inc"
-#else
 // Each page holds up to three NUL-separated lines. Outbreak blanks the "p" pages and translates
 // 02-04; some of those pages carry extra empty lines, which retail literal sizes require.
 char* epitaphStr00[2] = {
@@ -429,7 +192,6 @@ char* epitaphStrM3[2] = {
     "#RI have no intention of being the right-hand\0"
     "#Rman for such a god!\0",
 };
-#endif
 
 void ccPuccigusoStart(int num);
 static void ccEpitaphMsg(char** estr0, int mn);
@@ -569,7 +331,7 @@ inline void SetBgStatus(ccMenuCtrl* m, short st)
 
 inline void SetWordsOffFlag(ccSound* snd, unsigned char flag)
 {
-    snd->rejectWavFlag = flag;
+    snd->wordsOffFlag = flag;
 }
 
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
@@ -624,14 +386,9 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             break;
         case 12: {
             int i;
-#ifdef VERSION_JP
-            ccSpcParam* spc;
-#endif
             ccBattleAbility* bta;
             ccAttribute* atr;
-#ifndef VERSION_JP
             ccSpcParam* spc;
-#endif
             int sn;
             int un;
 
@@ -986,54 +743,19 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             }
 
             if (cp == plw.pw && tp == plw.pw) {
-#ifndef VERSION_PAL
                 strcpy(str, ccKanjiStrSeparate(statusUpStr, sn));
-#endif
                 if (un < 0) {
-#ifdef VERSION_PAL
-                    dec2sjis(-un, strNum, 16, 0);
-#if LANGUAGE == LANGUAGE_GERMAN
-                    sprintf(str, "%swurde um %s erhöht", ccKanjiStrSeparate(statusUpStr, sn), strNum);
-                    sprintf(str, "%swurde um %s erhöht", ccKanjiStrSeparate(statusUpStr, sn), strNum);
-#else
-                    strcpy(str, ccKanjiStrSeparate(statusUpStr, sn));
-                    strcat(str, ccKanjiStrSeparate(statusUpStr, 1));
-                    strcat(str, strNum);
-                    strcat(str, ".");
-#endif
-#elif defined(VERSION_US)
                     un = -un;
                     dec2sjis(un, strNum, 16, 0);
                     strcat(str, ccKanjiStrSeparate(statusUpStr, 1));
                     strcat(str, strNum);
                     strcat(str, ".");
-#else
-                    un = -un;
-                    dec2sjis(un, strNum, 16, 0);
-                    strcat(str, strNum);
-                    strcat(str, ccKanjiStrSeparate(statusUpStr, 1));
-#endif
                 }
                 else {
                     dec2sjis(un, strNum, 16, 0);
-#ifdef VERSION_PAL
-#if LANGUAGE == LANGUAGE_GERMAN
-                    sprintf(str, "%swurde um %s gesenkt", ccKanjiStrSeparate(statusUpStr, sn), strNum);
-                    sprintf(str, "%swurde um %s gesenkt", ccKanjiStrSeparate(statusUpStr, sn), strNum);
-#else
-                    strcpy(str, ccKanjiStrSeparate(statusUpStr, sn));
                     strcat(str, ccKanjiStrSeparate(statusUpStr, 0));
                     strcat(str, strNum);
                     strcat(str, ".");
-#endif
-#elif defined(VERSION_US)
-                    strcat(str, ccKanjiStrSeparate(statusUpStr, 0));
-                    strcat(str, strNum);
-                    strcat(str, ".");
-#else
-                    strcat(str, strNum);
-                    strcat(str, ccKanjiStrSeparate(statusUpStr, 0));
-#endif
                 }
 
                 ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
@@ -1100,12 +822,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     }
                 }
 
-#ifdef VERSION_JP
-                ccMenu->ChangeMenu(0x54);
-#else
                 worldman->warpFlag = 0;
                 ccMenu->ChangeMenu(0x56);
-#endif
                 break;
             }
             case 2: {
@@ -1191,72 +909,52 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             }
             case 0x2A:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStr00, 2);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStr00p, 2);
                 }
                 else {
                     ccEpitaphMsg(epitaphStr00, 2);
                 }
-#endif
 
                 ccMsg->Close();
                 break;
             case 0x2B:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStr01, 1);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStr01p, 1);
                 }
                 else {
                     ccEpitaphMsg(epitaphStr01, 1);
                 }
-#endif
 
                 ccMsg->Close();
                 break;
             case 0x2C:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStr02, 3);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStr02p, 3);
                 }
                 else {
                     ccEpitaphMsg(epitaphStr02, 3);
                 }
-#endif
 
                 ccMsg->Close();
                 break;
             case 0x2D:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStr03, 2);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStr03p, 2);
                 }
                 else {
                     ccEpitaphMsg(epitaphStr03, 2);
                 }
-#endif
 
                 ccMsg->Close();
                 break;
             case 0x2E:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStr04, 3);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStr04p, 3);
                 }
                 else {
                     ccEpitaphMsg(epitaphStr04, 3);
                 }
-#endif
 
                 ccMsg->Close();
                 break;
@@ -1278,41 +976,29 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             }
             case 0x30:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStr10, 3);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStr10p, 3);
                 }
                 else {
                     ccEpitaphMsg(epitaphStr10, 3);
                 }
-#endif
 
                 ccMsg->Close();
                 break;
             case 0x44:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStr11, 4);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStr11p, 4);
                 }
                 else {
                     ccEpitaphMsg(epitaphStr11, 4);
                 }
-#endif
 
                 ccMsg->Close();
                 break;
             case 0x3C:
             case 0x3D:
             case 0x45: {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                OpenInfoMsg(ccKanjiStrSeparate(installWarnStr, 0), ccKanjiStrSeparate(installWarnStr, 1), 0);
-#else
                 OpenInfoMsg(ccKanjiStrSeparate(installWarnStr, 0), ccKanjiStrSeparate(installWarnStr, 1), ccKanjiStrSeparate(installWarnStr, 2));
-#endif
                 for (int i = 0; i < 8; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
@@ -1361,58 +1047,42 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             }
             case 0x11F:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStrM0, 3);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStrM0, 3);
                 }
                 else {
                     ccEpitaphMsg(epitaphStrM0, 3);
                 }
-#endif
 
                 ccMsg->Close();
                 break;
             case 0x120:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStrM1, 3);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStrM1, 3);
                 }
                 else {
                     ccEpitaphMsg(epitaphStrM1, 3);
                 }
-#endif
 
                 ccMsg->Close();
                 break;
             case 0x121:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStrM2, 3);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStrM2, 3);
                 }
                 else {
                     ccEpitaphMsg(epitaphStrM2, 3);
                 }
-#endif
 
                 ccMsg->Close();
                 break;
             case 0x122:
-#ifdef VERSION_KR
-                ccEpitaphMsg(epitaphStrM3, 2);
-#else
                 if (saveData->parodyFlag) {
                     ccEpitaphMsg(epitaphStrM3, 2);
                 }
                 else {
                     ccEpitaphMsg(epitaphStrM3, 2);
                 }
-#endif
 
                 ccMsg->Close();
                 break;

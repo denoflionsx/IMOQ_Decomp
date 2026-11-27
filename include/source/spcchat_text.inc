@@ -1,4 +1,3 @@
-#line 2 "include/source/spcchat_text.inc"
 // MessageIndex uses row 21 for character 1 when its talk counter is nonzero.
 enum SpcChatTableSize {
     SpcChatRowCount = 22,
@@ -1898,7 +1897,7 @@ char* walkingTalkMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "Diss ease fan, #0,", "R zair eni allow ma tick glass?", "Heh 4eh phe..." },
 };
 
-char* physicGuardMessages[SpcChatRowCount] = {
+char* physicalToleranceMessages[SpcChatRowCount] = {
     0,
     "I see. Physical attacks won't work.",
     "Physical tolerance, this is gonna be tough.",
@@ -1923,7 +1922,7 @@ char* physicGuardMessages[SpcChatRowCount] = {
     "Ai c. Fiscal at tack Z want war k.",
 };
 
-char* magicGuardMessages[SpcChatRowCount] = {
+char* magicalToleranceMessages[SpcChatRowCount] = {
     0,
     "I see. Magic attacks won't work.",
     "Magical tolerance, this is gonna be tough.",
@@ -1973,7 +1972,7 @@ char* useItemMessages[SpcChatRowCount] = {
     "Airu you z #a...",
 };
 
-char* useLastItemMessages[SpcChatRowCount] = {
+char* lastItemMessages[SpcChatRowCount] = {
     0,
     "That's the last #a.",
     "This is the last #a...",
@@ -1998,7 +1997,7 @@ char* useLastItemMessages[SpcChatRowCount] = {
     "Zatz zah rust #a.",
 };
 
-char* outOfBuffMessages[SpcChatRowCount] = {
+char* noMoreBuffMessages[SpcChatRowCount] = {
     0,
     "That was the only strengthening skill I had.",
     "Sorry, I don't have the other ones.",
@@ -2023,7 +2022,7 @@ char* outOfBuffMessages[SpcChatRowCount] = {
     "Diss izza on Lee stren thinning eye halv.",
 };
 
-char* outOfDebuffMessages[SpcChatRowCount] = {
+char* noMoreDebuffMessages[SpcChatRowCount] = {
     0,
     "That was the only weakening skill I had.",
     "Sorry, I don't have the other ones.",
@@ -2050,7 +2049,7 @@ char* outOfDebuffMessages[SpcChatRowCount] = {
 
 // The Peco Grunty guide's lines, one per breed
 
-char* pgAutoTravelingStartMessages[9] = {
+char* pgSearchMessages[9] = {
     "Mon ami! I smell #a this way!",
     "I think the dungeon is this way, clang!",
     "There are magic portals this way, ribbit!",
@@ -2062,7 +2061,7 @@ char* pgAutoTravelingStartMessages[9] = {
     "I sense magic portals this way.",
 };
 
-char* pgAutoTravelingNotFoundMessages[9] = {
+char* pgNothingLeftMessages[9] = {
     "I don't smell anything more, mon ami!",
     "There are no dungeon here, clang!",
     "No more magic portals, ribbit.",
@@ -2074,7 +2073,7 @@ char* pgAutoTravelingNotFoundMessages[9] = {
     "Don't feel any magic portals any more.",
 };
 
-char* pgAutoTravelingExitMessages[9] = {
+char* pgAskDestinationMessages[9] = {
     "Tell me where you want to go, mon ami!",
     "Master, where do you want to go, clang!",
     "Master, tell me where you want to go, ribbit.",
@@ -2086,7 +2085,7 @@ char* pgAutoTravelingExitMessages[9] = {
     "Heh heh heh... tell me where to go.",
 };
 
-char* pgAutoTravelingArrivalMessages[9] = {
+char* pgArrivedMessages[9] = {
     "I can smell #a close by, mon ami!",
     "We seem to be close to the dungeon, clang!",
     "Master, we're at a Magic Portal, ribbit.",

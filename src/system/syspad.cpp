@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\syspad.cpp"
 #include "libpad.h"
 #include "math.h"
 #include "system/system.h"
@@ -79,10 +78,6 @@ void ccPad::Init(unsigned char _port, unsigned char _slot)
     else {
         dmaBuff = dmaBuff0;
     }
-
-#ifdef VERSION_PAL
-    connectCnt = 0;
-#endif
 
     direct = 0;
     repeat = 0;
@@ -329,11 +324,7 @@ void ccPad::SetActuater(int act0, int act1, int time)
     int j;
 
     if (actuaterSw) {
-#ifdef VERSION_PAL
-        time = (time + 10) / 20;
-#else
         time = (time * 3 + 25) / 50;
-#endif
 
         if (connect == 0x40 && actFlag) {
             num = actCtrlNum;
@@ -381,21 +372,12 @@ void ccPad::Read()
             status = scePadGetState(port, slot);
             switch (status) {
             case 0:
-#ifdef VERSION_PAL
-                connectCnt = 0;
-#endif
 
                 connect = 1;
                 id = 0;
                 break;
             case 6:
             case 2:
-#ifdef VERSION_PAL
-                if (connectCnt < 50) {
-                    connectCnt++;
-                    break;
-                }
-#endif
 
                 if (scePadRead(port, slot, data) == 0) {
                     break;
@@ -418,16 +400,6 @@ void ccPad::Read()
                     break;
                 }
                 p0 = ((data[2] << 8) | data[3]) ^ 0xFFFF;
-
-#ifdef VERSION_PAL
-                if (nowid == 4) {
-                    p0 = 0;
-                }
-                if (nowid == 7 && press != 1) {
-                    p0 = 0;
-                    break;
-                }
-#endif
 
                 if (data[1] == 0x79) {
                     int i;

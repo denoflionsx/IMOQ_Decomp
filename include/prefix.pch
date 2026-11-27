@@ -1,8 +1,4 @@
-#line 2 "include/prefix.pch"
-#ifdef VERSION_PAL
-#include "language.h"
-#endif
-#include "version.h"
+// Every game unit is compiled against the precompiled form of this file.
 #include "eetypes.h"
 #include "eeregs.h"
 #include "eestruct.h"

@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fetbl.h"
+// Original header name unknown
 #ifndef FETBL_H
 #define FETBL_H
 

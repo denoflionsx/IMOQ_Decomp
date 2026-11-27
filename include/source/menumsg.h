@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\menumsg.h"
+// Original header name unknown
 #ifndef MENUMSG_H
 #define MENUMSG_H
 
@@ -22,7 +22,7 @@ extern char* chatMenuStr;
 extern char* chatMenuTag;
 extern char* chatMenuHelp[];
 extern char* chatMenuWarn[];
-extern char* chatActionStr[1];
+extern char* chatActionStr;
 extern char* skillMenuTag;
 extern char* skillMenuHelp[];
 extern char* itemMenuTag;
@@ -85,23 +85,20 @@ extern char* showMapInfo;
 extern char* statusUpStr;
 extern char* trapDischargeStr;
 extern char* puccigusoCallWarnStr;
-extern char* puccigusoCallHelpStr;
+extern char* puccigusoSelectStr;
 extern char* installWarnStr;
 extern char* tpcTalkStr;
 extern char* helpStr[];
 extern char* cheatHpStr;
 extern char* newMailStr;
 extern char* kyviaStatusStr;
-extern char* pgRaceMenuHelp[];
-extern char* dialogPgRace;
-extern char* pgRaceStatusStr[];
-extern char* itemCompleteMenuStr;
-extern char* itemCompleteMenuHelp[];
-extern char* itemCompleteMenuTag[];
+extern char* raceMenuHelp[];
+extern char* dialogContinue;
+extern char* raceMenuStr[];
+extern char* registMenuTag;
+extern char* registMenuHelp[];
+extern char* registMenuSubTag[];
 extern char* gateWordListMsg[];
 extern char* epitaphStr0X[];
-#ifdef VERSION_PAL
-extern char* ctrlMenuCameraHelp[];
-#endif
 
 #endif

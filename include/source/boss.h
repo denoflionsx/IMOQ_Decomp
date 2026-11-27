@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss.h"
 #ifndef BOSS_H
 #define BOSS_H
 
@@ -15,27 +14,7 @@ class ccClump;
 class ccIBossEff;
 class ccScFade;
 
-// Action labels from Act_List and the PAL debug display.
-#define BOSS_ACT_NEUTRAL 0
-#define BOSS_ACT_DMG0 1
-#define BOSS_ACT_DMG1 2
-#define BOSS_ACT_ATK0 3
-#define BOSS_ACT_ATK1 4
-#define BOSS_ACT_ATK2 5
-#define BOSS_ACT_ATK3 6
-#define BOSS_ACT_MOV0 7
-#define BOSS_ACT_MOV1 8
-#define BOSS_ACT_MOV2 9
-#define BOSS_ACT_MOV3 10
-#define BOSS_ACT_DRAIN 11
-#define BOSS_ACT_EPITAPH 12
-#define BOSS_ACT_EPITAPH_ATK 13
-#define BOSS_ACT_DEAD 14
-#define BOSS_ACT_STOP 15
-#define BOSS_ACT_ESCAPE 16
-#define BOSS_ACT_RETURN 17
-#define BOSS_ACT_CHASE 18
-
+// The typedef name is ours
 typedef void (*ccBossBlurFunc)(float*, float*, unsigned int*);
 
 class ccBossBlur {
@@ -126,7 +105,7 @@ public:
         m_rot = rot;
     }
 }; /* size 0x30 */
-typedef char check_size_ccBossBlur[sizeof(ccBossBlur) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccBossBlur) == 0x30);
 
 class ccBossParam {
 public:
@@ -142,7 +121,7 @@ public:
         PP = pp;
     }
 }; /* size 0x66 */
-typedef char check_size_ccBossParam[sizeof(ccBossParam) == 0x66 ? 1 : -1];
+static_assert(sizeof(ccBossParam) == 0x66);
 
 class ENTRYAFTERIMAGE_T {
 public:
@@ -164,13 +143,14 @@ public:
         maxFrame = 0.0f;
         transparency = 0.0f;
         transSpd = 0.0f;
-        sceVu0UnitVector(ss);
-        sceVu0UnitVector(es);
+        ClearVector(ss);
+        ClearVector(es);
         scaleTime = 0.0f;
     }
 }; /* size 0x50 */
-typedef char check_size_ENTRYAFTERIMAGE_T[sizeof(ENTRYAFTERIMAGE_T) == 0x50 ? 1 : -1];
+static_assert(sizeof(ENTRYAFTERIMAGE_T) == 0x50);
 
+// The typedef name is ours
 typedef void (*ccPreDrawCB)(ccAnm*);
 
 class ccBossAfterImageEx : public ccCoord {
@@ -197,7 +177,7 @@ public:
     void Release();
     int Draw();
 }; /* size 0x290 */
-typedef char check_size_ccBossAfterImageEx[sizeof(ccBossAfterImageEx) == 0x290 ? 1 : -1];
+static_assert(sizeof(ccBossAfterImageEx) == 0x290);
 
 class ccBossAfterImageManager {
 public:
@@ -222,14 +202,9 @@ public:
 
     void Draw()
     {
-#ifndef VERSION_JP
         int i;
-#endif
         int n;
         ccBossAfterImageEx* ai;
-#ifdef VERSION_JP
-        int i;
-#endif
 
         if (bInitialized) {
             n = maxAfterImgs;
@@ -242,9 +217,6 @@ public:
         }
     }
 }; /* size 0x29050 */
-#ifdef __MWERKS__
-typedef char check_size_ccBossAfterImageManager[sizeof(ccBossAfterImageManager) == 0x29050 ? 1 : -1];
-#endif
 
 class ccBossParamData {
 public:
@@ -259,9 +231,9 @@ public:
     /* 0x58 */ int item[3];
     /* 0x64 */ signed short Exdefense;
 }; /* size 0x68 */
-typedef char check_size_ccBossParamData[sizeof(ccBossParamData) == 0x68 ? 1 : -1];
+static_assert(sizeof(ccBossParamData) == 0x68);
 
-ccBossParamData* ccGetBossParam(int i);
+ccBossParamData* ccGetBossParam(int id);
 
 class ccBoss : public ccChar {
 public:
@@ -448,7 +420,7 @@ public:
     void ReleaseAfterImage();
     ccBossAfterImageEx* EntryAfterImage(ENTRYAFTERIMAGE_T* eai);
     void DrawAfterImages();
-    void SetPreDrawAfterImageCB(ccPreDrawCB func);
+    void SetPreDrawCBAfterImage(ccPreDrawCB cb);
     void SetBlendTypeAfterImage(unsigned char t);
     ccBossAfterImageEx* EntryAfterImageAnm(ccAnm* a, float* p, float* d, ENTRYAFTERIMAGE_T* eai);
     void EraseCmndTarget();
@@ -472,16 +444,13 @@ public:
         return m_bEraseTarget;
     }
 }; /* size 0x29350 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];
-#endif
 
 int ccBossSkillDamage(ccBoss* attacker, ccChar* target, int skillID);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, int skillID);
 
 ccSkillParam* ccGetBossSkillParam(int skillID);
 
-void ccSetFileListBoss(int bn);
+void ccSetFileListBoss(int id);
 
 ccTscb* ccBossEntryStart(int bn);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam);

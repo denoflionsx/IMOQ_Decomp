@@ -182,21 +182,6 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
     static const char blanks[PADSIZE] = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' };
     static const char zeroes[PADSIZE] = { '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0' };
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-#define PRINT(ptr, len)                                                                                                                                                  \
-    {                                                                                                                                                                    \
-        iovp->iov_base = (ptr);                                                                                                                                          \
-        iovp->iov_len = (len);                                                                                                                                           \
-        uio.uio_resid += (len);                                                                                                                                          \
-        iovp++;                                                                                                                                                          \
-        if (++uio.uio_iovcnt >= NIOV) {                                                                                                                                  \
-            if (__sprint(fp, &uio)) {                                                                                                                                    \
-                goto error;                                                                                                                                              \
-            }                                                                                                                                                            \
-            iovp = iov;                                                                                                                                                  \
-        }                                                                                                                                                                \
-    }
-#else
 #define PRINT(ptr, len)                                                                                                                                                  \
     {                                                                                                                                                                    \
         iovp->iov_len = (len);                                                                                                                                           \
@@ -210,7 +195,6 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
             iovp = iov;                                                                                                                                                  \
         }                                                                                                                                                                \
     }
-#endif
 #define PAD(howmany, with)                                                                                                                                               \
     {                                                                                                                                                                    \
         if ((n = (howmany)) > 0) {                                                                                                                                       \
@@ -628,19 +612,11 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                 }
                 else if (expt <= 0) {
                     PRINT("0", 1);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                    if (expt || ndig) {
-                        PRINT(decimal_point, 1);
-                        PAD(-expt, zeroes);
-                        PRINT(cp, ndig);
-                    }
-#else
                     if (ndig) {
                         PRINT(decimal_point, 1);
                         PAD(-expt, zeroes);
                         PRINT(cp, ndig);
                     }
-#endif
                 }
                 else if (expt >= ndig) {
                     PRINT(cp, ndig);

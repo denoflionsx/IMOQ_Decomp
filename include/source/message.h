@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\message.h"
 #ifndef MESSAGE_H
 #define MESSAGE_H
 
@@ -15,7 +14,7 @@ public:
     /* 0x04 */ ccMsgData* chain;
     /* 0x08 */ char* str[4];
 }; /* size 0x18 */
-typedef char check_size_ccMsgData[sizeof(ccMsgData) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccMsgData) == 0x18);
 
 class ccMessage {
 public:
@@ -63,14 +62,6 @@ public:
     void SetInfo(char** mc);
     void OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
     void ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
-
-    void ChangeInfoNw(char* m0, char* m1, char* m2, char* m3, int g, int n)
-    {
-        ChangeInfo(m0, m1, m2, m3, g, n);
-        windowStatus = 0;
-        windowAlpha = 0;
-    }
-
     void ChangeEpitaph(char* m0, char* m1, char* m2);
     void DispInfo(char* m0, char* m1, char* m2, char* m3);
 
@@ -80,7 +71,7 @@ public:
         dy = y;
     }
 }; /* size 0x198 */
-typedef char check_size_ccMessage[sizeof(ccMessage) == 0x198 ? 1 : -1];
+static_assert(sizeof(ccMessage) == 0x198);
 
 class ccEvMsgData {
 public:
@@ -92,7 +83,7 @@ public:
         return name;
     }
 }; /* size 0xc */
-typedef char check_size_ccEvMsgData[sizeof(ccEvMsgData) == 0xc ? 1 : -1];
+static_assert(sizeof(ccEvMsgData) == 0xc);
 
 class ccChar;
 class ccSprite;
@@ -116,23 +107,7 @@ public:
     void CloseChat();
     void DrawWindow(int h, int v, int n, int col, int a);
 }; /* size 0x1a0 */
-typedef char check_size_ccChatMsg[sizeof(ccChatMsg) == 0x1a0 ? 1 : -1];
-
-#ifdef VERSION_PAL
-// Button icon met in a message string; ccMessage::Disp draws it once its text has been shown
-class ccButtonIcon {
-public:
-    /* 0x00 */ int button;
-    /* 0x04 */ int x;
-    /* 0x08 */ int y;
-    /* 0x0C */ void* str;
-    /* 0x10 */ int index;
-    /* 0x18 */ slong disp;
-}; /* size 0x20 */
-
-void ccSetButtonIcon(int button, int x, int y, void* str, int index);
-void ccDispButtonIcon(void* str, int index);
-#endif
+static_assert(sizeof(ccChatMsg) == 0x1a0);
 
 extern ccMessage* ccMsg;
 extern ccChatMsg* ccChat;

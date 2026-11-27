@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\spc.cpp"
 #include "cchalt.h"
 #include "libvu0.h"
 #include "source/calc.h"
@@ -42,7 +41,9 @@ inline void StopLattice(ccLattice* l)
     l->cFlag = 1;
 }
 
-int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
+// First five floats: SetCharPosition's in/out record
+
+int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p, void* data);
 
 ccSPC ccSpcManager;
 STPOS StartPos[5];
@@ -1093,18 +1094,15 @@ int ccSPC::EntrySpc(int spcID)
     return n;
 }
 
-#ifndef VERSION_JP
 // inviteSpc's entry and equipment load, formerly inline there.
-#pragma push
-#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining AddSpc into inviteSpc
-int ccSPC::AddSpc(int spcID)
+int ccSPC::LoadSpc(int spcID)
 {
     int listNum;
     ccSPCRegistry* rp;
 
     if ((listNum = EntrySpc(spcID)) != -1) {
         rp = &registry[listNum];
-        rp->body = AddBodyCcs(spcID);
+        rp->body = LoadBodyCcs(spcID);
         ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
         ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
         ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
@@ -1114,8 +1112,6 @@ int ccSPC::AddSpc(int spcID)
 
     return listNum;
 }
-#pragma pop
-#endif
 
 void ccSPC::DelSpc(int listNum)
 {
@@ -1146,8 +1142,7 @@ void ccSPC::DelSpc(int listNum)
     registryNum--;
 }
 
-#ifndef VERSION_JP
-ccStream* ccSPC::AddBodyCcs(int spcID)
+ccStream* ccSPC::LoadBodyCcs(int spcID)
 {
     if (spcID < 0) {
         return 0;
@@ -1156,10 +1151,8 @@ ccStream* ccSPC::AddBodyCcs(int spcID)
     spcTempFileList.category = 9;
     spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
     ccLoadFLAddOne(&spcTempFileList);
-    ccStream* ccsc = ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
-    return ccsc;
+    return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
 }
-#endif
 
 void ccSPC::DelBodyCcs(int spcID)
 {
@@ -1348,8 +1341,6 @@ inline void SetPartyMemberChar(int index, ccChar* character)
     ccPartyManager.memberChar[index] = character;
 }
 
-#pragma push
-#pragma auto_inline off
 void ccSPC::SetParty()
 {
     int i;
@@ -1374,7 +1365,6 @@ void ccSPC::SetParty()
         SetPartyMemberChar(i, registry[j].charPtr);
     }
 }
-#pragma pop
 void ccGetStartPositions(int f1, int f2, int f3)
 {
     STPOS* sp = StartPos;
@@ -1392,11 +1382,7 @@ void ccGetStartPositions(int f1, int f2, int f3)
     sp[0].pos[1] = sp[0].yp;
     sp[0].pos[2] = sp[0].zp;
     sp[0].pos[3] = 1.0f;
-#ifdef VERSION_JP
-    *(u_long128*)sp[0].dirc = 0;
-#else
     ZeroVector(sp[0].dirc);
-#endif
     sp[0].dirc[2] = sp[0].rot_z;
 
     for (i = 1; i < 5; i++) {
@@ -1407,22 +1393,14 @@ void ccGetStartPositions(int f1, int f2, int f3)
         n = ccPartyManager.CheckMemberID(spcID);
         if (n == -1) {
             ZERO_VECTOR(sp[i].pos);
-#ifdef VERSION_JP
-            *(u_long128*)sp[i].dirc = 0;
-#else
             ZeroVector(sp[i].dirc);
-#endif
             continue;
         }
         sp[i].pos[0] = sp[n].xp;
         sp[i].pos[1] = sp[n].yp;
         sp[i].pos[2] = sp[n].zp;
         sp[i].pos[3] = 1.0f;
-#ifdef VERSION_JP
-        *(u_long128*)sp[i].dirc = 0;
-#else
         ZeroVector(sp[i].dirc);
-#endif
         sp[i].dirc[2] = sp[n].rot_z;
     }
 }
@@ -1486,21 +1464,6 @@ void ccSPC::DeleteNoPartyMember()
 {
 }
 
-#ifdef VERSION_JP
-inline int AIMsgIdOf(ccSpcChar* c)
-{
-    int id;
-    ccAI* ai;
-
-    id = -1;
-    ai = c->ai;
-    if (ai != 0) {
-        id = ai->sysMsg.id;
-    }
-
-    return id;
-}
-#else
 inline int AIMsgIdOf(ccSpcChar* c)
 {
     int id;
@@ -1512,7 +1475,6 @@ inline int AIMsgIdOf(ccSpcChar* c)
 
     return id;
 }
-#endif
 
 inline void ResetLattice(ccLattice* l)
 {
@@ -1541,61 +1503,53 @@ inline void ResetArmsEffect(ccSpcChar* sp)
     }
 }
 
-void ccSPC::Sleep(int p)
+void ccSPC::Sleep(int playerOnly)
 {
     int i;
-    int n;
+    int num;
     int spcID;
-    ccSpcChar* sp;
+    ccSpcChar* pc;
 
-    if (p == 0) {
-        n = 5;
+    if (playerOnly == 0) {
+        num = 5;
     }
     else {
-        n = 1;
+        num = 1;
     }
 
-    for (i = 0; i < n; i++) {
-#ifdef VERSION_JP
-        spcID = registry[i].id;
-#else
+    for (i = 0; i < num; i++) {
         spcID = GetSpcID(i);
-#endif
         if (spcID != -1) {
-            sp = registry[i].charPtr;
-            if (sp->partyFlag == 1) {
-                sp->moveFlag = 0;
-                sp->stopFlag = 1;
-                sp->runFlag = 0;
-                ccDeleteCmnd(sp);
-                ccSleepThread(sp->tptr);
+            pc = registry[i].charPtr;
+            if (pc->partyFlag == 1) {
+                pc->moveFlag = 0;
+                pc->stopFlag = 1;
+                pc->runFlag = 0;
+                ccDeleteCmnd(pc);
+                ccSleepThread(pc->tptr);
             }
         }
     }
 }
 
-void ccSPC::Wakeup(int p)
+void ccSPC::Wakeup(int playerOnly)
 {
     int i;
-    int n;
+    int num;
     int spcID;
     ccSpcChar* sp;
 
-    if (p == 0) {
-        n = 5;
+    if (playerOnly == 0) {
+        num = 5;
     }
     else {
-        n = 1;
+        num = 1;
     }
 
     // The early continue matters: with Infection's nested test, MWCC's optimizer keeps the
     // dead case labels of ResetArmsEffect's switch and no longer turns num into a movn.
-    for (i = 0; i < n; i++) {
-#ifdef VERSION_JP
-        spcID = registry[i].id;
-#else
+    for (i = 0; i < num; i++) {
         spcID = GetSpcID(i);
-#endif
         if (spcID == -1) {
             continue;
         }
@@ -1631,7 +1585,7 @@ void ccSPC::Wakeup(int p)
         }
     }
 
-    if (!p) {
+    if (!playerOnly) {
         ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
     }
 }
@@ -1725,14 +1679,14 @@ void rebootSpcManager()
     spcMotherFlag = 0;
 }
 
-void ccSpcSleep(int p)
+void ccSpcSleep(int playerOnly)
 {
-    ccSpcManager.Sleep(p);
+    ccSpcManager.Sleep(playerOnly);
 }
 
-void ccSpcWakeup(int p)
+void ccSpcWakeup(int playerOnly)
 {
-    ccSpcManager.Wakeup(p);
+    ccSpcManager.Wakeup(playerOnly);
 }
 
 void ccSpcConditionEffectON()
@@ -1755,33 +1709,6 @@ ccChar* ccSpcGetCharPtr(int n)
     return ccSpcManager.registry[n].charPtr;
 }
 
-#ifdef VERSION_JP
-inline ccStream* LoadBodyCcs(int spcID)
-{
-    if (spcID < 0) {
-        return 0;
-    }
-
-    spcTempFileList.category = 9;
-    spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
-    ccLoadFLAddOne(&spcTempFileList);
-    return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
-}
-
-inline void LoadSpcEquipment(int spcID, int listNum)
-{
-    ccSPCRegistry* rp;
-
-    rp = &ccSpcManager.registry[listNum];
-    rp->body = LoadBodyCcs(spcID);
-    ccSpcManager.ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
-    ccSpcManager.ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
-    ccSpcManager.ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
-    ccSpcManager.ChangeBoots(listNum, ccGetCharParam(rp->id)->equipment.leg);
-    ccSpcManager.ChangeWeapon(listNum, ccGetCharParam(rp->id)->equipment.weapon);
-}
-#endif
-
 unsigned short inviteOffsetTbl[5] = { 0x0000, 0x2000, 0xE000, 0x4000, 0xA000 };
 
 ccChar* inviteSpc(int spcID)
@@ -1794,13 +1721,7 @@ ccChar* inviteSpc(int spcID)
     listNum = ccSpcManager.CheckSpc(spcID);
 
     if (listNum == -1) {
-#ifdef VERSION_JP
-        if ((listNum = ccSpcManager.EntrySpc(spcID)) != -1) {
-            LoadSpcEquipment(spcID, listNum);
-        }
-#else
-        listNum = ccSpcManager.AddSpc(spcID);
-#endif
+        listNum = ccSpcManager.LoadSpc(spcID);
 
         if (listNum == -1) {
             return 0;
@@ -1904,57 +1825,75 @@ void ccAddRequestFileListSpc()
                 gateHackingOutID = 0;
                 break;
             case 0x16:
+
                 gateHackingOutID = 1;
                 break;
             case 0x17:
+
                 gateHackingOutID = 2;
                 break;
             case 0x19:
+
                 gateHackingOutID = 3;
                 break;
             case 0x1B:
+
                 gateHackingOutID = 4;
                 break;
             case 0x10:
+
                 gateHackingOutID = 5;
                 break;
             case 0x2C:
+
                 gateHackingOutID = 6;
                 break;
             case 0x2D:
+
                 gateHackingOutID = 7;
                 break;
             case 0x2E:
+
                 gateHackingOutID = 8;
                 break;
             case 0x30:
+
                 gateHackingOutID = 9;
                 break;
             case 0x32:
+
                 gateHackingOutID = 10;
                 break;
             case 0x34:
+
                 gateHackingOutID = 11;
                 break;
             case 0x42:
+
                 gateHackingOutID = 12;
                 break;
             case 0x47:
+
                 gateHackingOutID = 13;
                 break;
             case 0x49:
+
                 gateHackingOutID = 14;
                 break;
             case 0x4A:
+
                 gateHackingOutID = 15;
                 break;
             case 0x4C:
+
                 gateHackingOutID = 16;
                 break;
             case 0x4D:
+
                 gateHackingOutID = 17;
                 break;
             case 0x5B:
+
                 gateHackingOutID = 18;
                 break;
             case 0x64:
@@ -1982,6 +1921,7 @@ void ccAddRequestFileListSpc()
                 gateHackingOutID = 26;
                 break;
             default:
+
                 gateHackingOutID = -1;
                 break;
             }
@@ -2093,16 +2033,9 @@ void ccSpcShoutOperationName()
         case 1:
             if (!eventMng->puppetShow) {
                 if (spcOpnCnt == 20) {
-#ifdef VERSION_KR
-                    chatText[0] = '\0';
-                    ccKanjiStrcat(chatText, ccKanjiStrSeparate(chatActionStr[0], 5), -1);
-                    ccKanjiStrcat(chatText, ccKanjiStrSeparate(chatMenuStr, saveData->GetTactics() + 1), -1);
-                    ccKanjiStrcat(chatText, ccKanjiStrSeparate(chatActionStr[0], 6), -1);
-#else
-                    strcpy(chatText, ccKanjiStrSeparate(chatActionStr[0], 5));
+                    strcpy(chatText, ccKanjiStrSeparate(chatActionStr, 5));
                     strcat(chatText, ccKanjiStrSeparate(chatMenuStr, saveData->GetTactics() + 1));
-                    strcat(chatText, ccKanjiStrSeparate(chatActionStr[0], 6));
-#endif
+                    strcat(chatText, ccKanjiStrSeparate(chatActionStr, 6));
 
                     ccChat->OpenChat(getPartyMenberChar(0), chatText);
                 }

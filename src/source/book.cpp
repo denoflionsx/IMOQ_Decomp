@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\book.cpp"
 #include "source/book.h"
 #include "source/desktop_flags.h"
 #include "source/enetable.h"
@@ -34,94 +33,6 @@ int book05CountLimit[4] = { 50000, 120000, 200000, 350000 };
 int book06CountLimit[12] = { 300, 200, 15, 700, 600, 35, 1100, 1000, 55, 1500, 1400, 85 };
 int book07CountLimit[12] = { 10, 10, 30, 25, 25, 70, 40, 40, 100, 55, 55, 140 };
 int book08CountLimit[4] = { 50, 110, 170, 230 };
-#ifdef VERSION_JP
-char* bookTitle1 = "壱（位置）劉の書";
-char* bookAreaMsg = "エリアに行った回数";
-char* bookTimeMsg = "総プレイ時間";
-char* bookCnt3 = "時間プレイしています";
-char* bookTitle2 = "弐（似）劉の書";
-char* bookMagicCircleMsg = "魔法陣を起動した回数";
-char* bookMagicCircleAllOpenMsg = "フィールド魔法陣ＡＬＬ　ＯＰＥＮ　";
-char* bookMagicCircleAllOpenMsg2 = "ダンジョン魔法陣ＡＬＬ　ＯＰＥＮ　";
-char* bookTitle3 = "参（産）劉の書";
-char* bookCharList = "人名リスト";
-char* bookTradeTotal = "トレード回数の合計";
-char* bookCharMsg0 = "人名リストの登録数は";
-char* bookCharMsg1 = "名です。";
-char* bookTradeMsg0 = "トレード回数の合計は";
-char* bookTradeMsg1 = "回です。";
-char* bookTradeMsg2 = "とのトレード回数は";
-char* bookTradeMsg3 = "回です。";
-char* bookOnLine = "オンライン中です";
-char* bookTradeItem = "トレードアイテム";
-char* bookCharMsg2 = "　ボタンで詳細情報を見ることができます。";
-char* bookBackMsg = "　ボタンで戻ります。";
-char* bookTitle4 = "四（死）劉の書";
-char* bookEnemyList = "モンスターリスト";
-char* bookEnemyListMsg0 = "モンスターリストの登録数は";
-char* bookEnemyListMsg1 = "です。";
-char* bookEnemySlainMsg0 = "を倒した回数は";
-char* bookEnemySlainMsg1 = "回です";
-char* bookEnemyName = "名前：";
-char* bookEnemyData = "データ：";
-char* bookEnemyLevel = "レベル";
-char* bookEnemyHP = "ＨＰ　　";
-char* bookEnemySP = "ＳＰ　　";
-char* bookEnemySKILL = "スキル";
-char* bookEnemyItem = "持ってるアイテム";
-char* bookNothing = "無し";
-char* bookUnknown = "不明";
-char* bookEnemyWeak0 = "データドレイン：不可能";
-char* bookEnemyWeak1 = "データドレイン：物理攻撃が効果的";
-char* bookEnemyWeak2 = "データドレイン：魔法攻撃が効果的";
-char* bookEnemyEncountMsg0 = "のエリアにて倒しました。";
-#elif defined(VERSION_KR)
-char* bookTitle1 = "일류의 서";
-char* bookAreaMsg = "에리어에 갔던 횟수";
-char* bookTimeMsg = "총 플레이 시간";
-char* bookCnt3 = " 시간째 플레이 중입니다";
-char* bookTitle2 = "이류의 서";
-char* bookMagicCircleMsg = "마법진을 기동한 횟수";
-char* bookMagicCircleAllOpenMsg = "필드 마법진 ＡＬＬ ＯＰＥＮ　";
-char* bookMagicCircleAllOpenMsg2 = "던전 마법진 ＡＬＬ ＯＰＥＮ　";
-char* bookTitle3 = "삼류의 서";
-char* bookCharList = "인명 리스트";
-char* bookTradeTotal = "트레이드 횟수 합계";
-char* bookCharMsg0 = "인명 리스트의 등록수는 ";
-char* bookCharMsg1 = "명 입니다";
-char* bookTradeMsg0 = "트레이드 횟수의 합계는 ";
-char* bookTradeMsg1 = "회입니다";
-char* bookTradeMsg2 = "와(과)의 트레이드 횟수는 ";
-char* bookTradeMsg3 = "회입니다";
-char* bookOnLine = "온라인 중입니다";
-char* bookTradeItem = "트레이드 아이템";
-char* bookCharMsg2 = "　버튼으로 상세정보를 볼 수 있습니다";
-char* bookBackMsg = "　버튼으로 돌아갑니다";
-char* bookTitle4 = "사류의 서";
-char* bookEnemyList = "몬스터 리스트";
-char* bookEnemyListMsg0 = "몬스터 리스트의 등록수는 ";
-char* bookEnemyListMsg1 = "입니다";
-char* bookEnemySlainMsg0 = "을(를) 물리친 횟수는 ";
-char* bookEnemySlainMsg1 = "회입니다";
-char* bookEnemyName = "이름：";
-char* bookEnemyData = "데이터：";
-char* bookEnemyLevel = "레벨";
-char* bookEnemyHP = "ＨＰ　　";
-char* bookEnemySP = "ＳＰ　　";
-char* bookEnemySKILL = "스킬";
-char* bookEnemyItem = "갖고있는 아이템";
-char* bookNothing = "없음";
-char* bookUnknown = "불명";
-char* bookEnemyWeak0 = "데이터 드레인：불가능";
-char* bookEnemyWeak1 = "데이터 드레인：물리공격이 효과적";
-char* bookEnemyWeak2 = "데이터 드레인：마법공격이 효과적";
-char* bookEnemyEncountMsg0 = "다음의 에리어에서 물리쳤습니다";
-#elif defined(VERSION_PAL)
-#if LANGUAGE == LANGUAGE_GERMAN || LANGUAGE == LANGUAGE_SPANISH
-static long bookWideAmount; // extra columns of the cursor for long gift amounts
-#endif
-#include "source/book_text.inc"
-#else
 char* bookTitle1 = "Ryu Book I";
 char* bookAreaMsg = "Number of areas visited:";
 char* bookTimeMsg = "Time:";
@@ -158,216 +69,14 @@ char* bookEnemySP = "SP    ";
 char* bookEnemySKILL = "Skill";
 char* bookEnemyItem = "Items";
 char* bookNothing = "None";
-char* bookUnknown = "Unknown";
+char* bookEnemyUnknown = "Unknown";
 char* bookEnemyWeak0 = "Data Drain: Unexecutable";
 char* bookEnemyWeak1 = "Data Drain: Attacks are effective.";
 char* bookEnemyWeak2 = "Data Drain: Magics are effective.";
 char* bookEnemyEncountMsg0 = " Defeated last in:";
-#endif
 char* bookServer[5] = {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-    "Δ",
-    "Θ",
-    "Λ",
-    "Σ",
-    "Ω",
-#else
     "\203\242", "\203\246", "\203\251", "\203\260", "\203\266",
-#endif
 };
-#ifdef VERSION_JP
-char* bookTitle5 = "伍（後）劉の書";
-char* bookPresentTotal = "全員のプレゼント総額";
-char* bookPresentTotal2 = "全員のプレゼント総額は、";
-char* bookPresent2 = "プレゼント総額は";
-char* bookPlayTime = "同行時間は";
-char* bookTime = "時間";
-char* bookFriendly = "好意度は";
-char* bookFriendly1 = "です";
-char* bookGP = "ＧＰ";
-char* bookTitle6 = "六（録）劉の書";
-char* bookBoxOpen = "宝箱をあけた回数";
-char* bookBreakCnt = "木箱・タル・つぼ・骨を壊した回数";
-char* bookIdolCnt = "アイテム神像宝箱を開けた回数";
-char* bookTitle7 = "七（質）劉の書";
-char* bookFountain = "幻の泉を発見した回数";
-char* bookMush = "ムッシュ";
-char* bookGranpa = "グランパ";
-char* bookSymbl = "シンボルを起動した回数";
-char* bookEncountMsg = "現在までに";
-char* bookEncountMsg2 = "遭遇してます";
-char* bookTitle8 = "八（鉢）劉の書";
-char* bookPuchiList = "プチグソリスト";
-char* bookPuchiFoodList = "プチグソのえさリスト";
-char* bookPuchiName = "名前";
-char* bookPuchiCnt = "育てた数";
-char* puchiFoodTotal = "プチグソエサの合計　";
-char* bookPuchiNum = "個";
-char* puchiFoodTotal2 = "プチグソエサの合計は";
-char* bookPuchiFood = "は";
-char* bookPuchiFoodNum = "個入手してます。";
-char* bookCnt0 = "回";
-char* bookCnt1 = "現在は";
-char* bookCnt2 = "です";
-char* countStopMsg[3] = {
-    "Ｖｏｌ．１では",
-    "Ｖｏｌ．２では",
-    "Ｖｏｌ．３では",
-};
-ccMsgData BookCounterStopHelpMsg = { 0x100, 0, { 0, "#Rカウントの上限に達しています。", 0, "これ以上アイテムを生成できません。" } };
-char* hiddenName = "？？？？？？？？";
-char* bookItemAddMsg = "が追加されました";
-char* bookWallPaperAdd = "デスクトップに#G壁紙データ";
-char* bookBgmAdd = "デスクトップに#GＢＧＭデータ";
-char* bookMovieAdd = "デスクトップに#G映像データ";
-char* bookMovieNotice = "#R（クリア後に閲覧できます）";
-ccMsgData BookHelp10 = { 0x100, 0, { 0, "カオスゲートを起動してワードを入力し", "エリアへ行った回数" } };
-ccMsgData BookHelp11 = { 0x100, 0, { 0, "現在までのプレイ時間" } };
-ccMsgData BookHelp20 = { 0x100, 0, { 0, "フィールドやダンジョンで", "魔法陣を起動させた回数" } };
-ccMsgData BookHelp21 = { 0x100, 0, { 0, "フィールド内にある", "全ての魔法陣を起動させた回数" } };
-ccMsgData BookHelp22 = { 0x100, 0, { 0, "ダンジョン内にある", "全ての魔法陣を起動させた回数" } };
-ccMsgData BookHelp50 = { 0x100, 0 };
-ccMsgData BookHelp60 = { 0x100, 0, { 0, "フィールドやダンジョンで", "宝箱を開けた回数" } };
-ccMsgData BookHelp61 = { 0x100, 0, { 0, "ダンジョン内にある", "木箱・タル・つぼ・骨を壊した回数" } };
-ccMsgData BookHelp62 = { 0x100, 0, { 0, "ダンジョン深部にある", "アイテム神像の宝箱を開けた回数" } };
-ccMsgData BookHelp70 = { 0x100, 0, { 0, "幻の泉の精ムッシュに遭遇した回数" } };
-ccMsgData BookHelp71 = { 0x100, 0, { 0, "幻の泉の精グランパに遭遇した回数" } };
-ccMsgData BookHelp72 = { 0x100, 0, { 0, "フィールドやダンジョン内にある", "シンボルを起動した回数" } };
-ccMsgData BookHelp80 = { 0x100, 0, { 0, "今までに育てたプチグソのリスト" } };
-ccMsgData BookHelp81 = { 0x100, 0, { 0, "今までに入手したプチグソのえさリスト" } };
-ccMsgData BookHelp82 = { 0x100, 0 };
-ccMsgData BookItemMsg1 = { 0x100, 0, { 0, "壱（位置）劉の書より", "アイテムが生成されます" } };
-ccMsgData BookItemMsg10 = { 0x100, 0, { 0, "エリアへ行った回数が" } };
-ccMsgData BookItemMsg11 = { 0x100, 0, { 0, "総プレイ時間が" } };
-ccMsgData BookItemMsg2 = { 0x100, 0, { 0, "弐（似）劉の書より", "アイテムが生成されます" } };
-ccMsgData BookItemMsg20 = { 0x100, 0, { 0, "魔法陣を起動した回数が" } };
-ccMsgData BookItemMsg21 = { 0x100, 0, { 0, "フィールド魔法陣ＡＬＬ　ＯＰＥＮが" } };
-ccMsgData BookItemMsg22 = { 0x100, 0, { 0, "ダンジョン魔法陣ＡＬＬ　ＯＰＥＮが" } };
-ccMsgData BookItemMsg3 = { 0x100, 0, { 0, "参（産）劉の書より", "アイテムが生成されます" } };
-ccMsgData BookItemMsg30 = { 0x100, 0, { 0, "人名リストの登録者数が" } };
-ccMsgData BookItemMsg31 = { 0x100, 0, { 0, "トレード回数の合計が" } };
-ccMsgData BookItemMsg30_comp = { 0x100, 0, { 0, "人名リストの登録者数が", "コンプリートされました" } };
-ccMsgData BookItemMsg31_comp = { 0x100, 0, { 0, "全ての冒険者と", "トレードを行いました" } };
-ccMsgData BookItemMsg4 = { 0x100, 0, { 0, "四（死）劉の書より", "アイテムが生成されます" } };
-ccMsgData BookItemMsg40 = { 0x100, 0, { 0, "モンスターリストの登録数が" } };
-ccMsgData BookItemMsg40_comp = { 0x100, 0, { 0, "モンスターリストの登録数が", "コンプリートされました" } };
-ccMsgData BookItemMsg5 = { 0x100, 0, { 0, "伍（後）劉の書より", "アイテムが生成されます" } };
-ccMsgData BookItemMsg50 = { 0x100, 0, { 0, "プレゼント総額が" } };
-ccMsgData BookItemMsg6 = { 0x100, 0, { 0, "六（録）劉の書より", "アイテムが生成されます" } };
-ccMsgData BookItemMsg60 = { 0x100, 0, { 0, "宝箱を開けた数が" } };
-ccMsgData BookItemMsg61 = { 0x100, 0, { 0, "木箱・タル・つぼ・骨を壊した数が" } };
-ccMsgData BookItemMsg62 = { 0x100, 0, { 0, "アイテム神像宝箱を開けた数が" } };
-ccMsgData BookItemMsg7 = { 0x100, 0, { 0, "七（質）劉の書より", "アイテムが生成されます" } };
-ccMsgData BookItemMsg70 = { 0x100, 0, { 0, "ムッシュを発見した数が" } };
-ccMsgData BookItemMsg71 = { 0x100, 0, { 0, "グランパを発見した数が" } };
-ccMsgData BookItemMsg72 = { 0x100, 0, { 0, "シンボルを起動した数が" } };
-ccMsgData BookItemMsg8 = { 0x100, 0, { 0, "八（鉢）劉の書より", "アイテムが生成されます" } };
-ccMsgData BookItemMsg80 = { 0x100, 0, { 0, "全ての種類のプチグソが", "育成できました" } };
-ccMsgData BookItemMsg81 = { 0x100, 0, { 0, "プチグソのえさを集めた数が" } };
-ccMsgData BookItemMsg81_comp = { 0x100, 0, { 0, "全ての種類のプチグソのえさを", "入手しました" } };
-char* bookCountOverMsg0 = "回を超えました";
-char* bookCountOverMsg1 = "時間を超えました";
-char* bookCountOverMsg2 = "人を超えました";
-char* bookCountOverMsg3 = "体を超えました";
-char* bookCountOverMsg4 = "ＧＰを超えました";
-char* bookCountOverMsg5 = "個を超えました";
-#elif defined(VERSION_KR)
-char* bookTitle5 = "오류의 서";
-char* bookPresentTotal = "전원의 선물 총액";
-char* bookPresentTotal2 = "전원의 선물 총액은";
-char* bookPresent2 = "선물 총액은 ";
-char* bookPlayTime = "동행시간은 ";
-char* bookTime = "시간";
-char* bookFriendly = "호의도는 ";
-char* bookFriendly1 = "입니다";
-char* bookGP = "ＧＰ";
-char* bookTitle6 = "육류의 서";
-char* bookBoxOpen = "보물상자를 연 횟수";
-char* bookBreakCnt = "상자, 통, 항아리, 뼈를 부순 횟수";
-char* bookIdolCnt = "아이템 신상 보물상자를 연 횟수";
-char* bookTitle7 = "칠류의 서";
-char* bookFountain = "환상의 샘을 발견한 횟수";
-char* bookMush = "뭇슈 ";
-char* bookGranpa = "그란파";
-char* bookSymbl = "심볼을 기동한 횟수 ";
-char* bookEncountMsg = "현재까지 ";
-char* bookEncountMsg2 = " 조우했습니다";
-char* bookTitle8 = "팔류의 서";
-char* bookPuchiList = "쁘티쿠소 리스트";
-char* bookPuchiFoodList = "쁘티쿠소의 먹이 리스트";
-char* bookPuchiName = "이름";
-char* bookPuchiCnt = "기른 수";
-char* puchiFoodTotal = "쁘티쿠소 먹이의 합계　";
-char* bookPuchiNum = "개";
-char* puchiFoodTotal2 = "쁘티쿠소 먹이의 합계는";
-char* bookPuchiFood = "은(는) ";
-char* bookPuchiFoodNum = "개 입수했습니다";
-char* bookCnt0 = "회";
-char* bookCnt1 = "현재 ";
-char* bookCnt2 = "입니다";
-char* countStopMsg[3] = {
-    "Ｖｏｌ.１에서는 ",
-    "Ｖｏｌ.２에서는 ",
-    "Ｖｏｌ.３에서는 ",
-};
-ccMsgData BookCounterStopHelpMsg = { 0x100, 0, { 0, "#R카운트의 상한에 도달했습니다", 0, "더이상 아이템을 생성할 수 없습니다" } };
-char* hiddenName = "？？？？？？？？";
-char* bookItemAddMsg = "#W이(가) 추가되었습니다";
-char* bookWallPaperAdd = "액세서리에 #G바탕화면";
-char* bookBgmAdd = "데스크탑에 #GＢＧＭ데이터";
-char* bookMovieAdd = "데스크탑에 #G영상데이터";
-char* bookMovieNotice = "#R(클리어 후에 열람가능합니다)";
-ccMsgData BookHelp10 = { 0x100, 0, { 0, "카오스 게이트를 기동해서 워드를 입력해", "에리어에 갔던 횟수" } };
-ccMsgData BookHelp11 = { 0x100, 0, { 0, "지금까지의 플레이 시간" } };
-ccMsgData BookHelp20 = { 0x100, 0, { 0, "필드나 던전에서", "마법진을 기동시킨 횟수" } };
-ccMsgData BookHelp21 = { 0x100, 0, { 0, "필드내에 있는", "모든 마법진을 기동시킨 횟수" } };
-ccMsgData BookHelp22 = { 0x100, 0, { 0, "던전내에 있는", "모든 마법진을 기동시킨 횟수" } };
-ccMsgData BookHelp50 = { 0x100, 0 };
-ccMsgData BookHelp60 = { 0x100, 0, { 0, "필드나 던전에서", "보물상자를 연 횟수" } };
-ccMsgData BookHelp61 = { 0x100, 0, { 0, "던전 내에 있는", "상자, 통, 항아리, 뼈를 부순 횟수" } };
-ccMsgData BookHelp62 = { 0x100, 0, { 0, "던전 내에 있는", "아이템 신상의 보물상자를 연 횟수" } };
-ccMsgData BookHelp70 = { 0x100, 0, { 0, "환상의 샘의 정령 뭇슈를 ", "조우한 횟수" } };
-ccMsgData BookHelp71 = { 0x100, 0, { 0, "환상의 샘의 정령 그란파를", "조우한 횟수" } };
-ccMsgData BookHelp72 = { 0x100, 0, { 0, "필드나 던전안에 있는", "심볼을 기동한 횟수" } };
-ccMsgData BookHelp80 = { 0x100, 0, { 0, "지금까지 키운 쁘티쿠소 리스트" } };
-ccMsgData BookHelp81 = { 0x100, 0, { 0, "지금까지 입수한 쁘티쿠소 먹이 리스트" } };
-ccMsgData BookHelp82 = { 0x100, 0 };
-ccMsgData BookItemMsg1 = { 0x100, 0, { 0, "일류의 서에서", "아이템이 생성됩니다" } };
-ccMsgData BookItemMsg10 = { 0x100, 0, { 0, "에리어에 갔던 횟수가" } };
-ccMsgData BookItemMsg11 = { 0x100, 0, { 0, "총 플레이 시간이" } };
-ccMsgData BookItemMsg2 = { 0x100, 0, { 0, "이류의 서에서", "아이템이 생성됩니다" } };
-ccMsgData BookItemMsg20 = { 0x100, 0, { 0, "마법진을 기동한 횟수가 " } };
-ccMsgData BookItemMsg21 = { 0x100, 0, { 0, "필드 마법진 ＡＬＬ ＯＰＥＮ이 " } };
-ccMsgData BookItemMsg22 = { 0x100, 0, { 0, "던전 마법진 ＡＬＬ ＯＰＥＮ이 " } };
-ccMsgData BookItemMsg3 = { 0x100, 0, { 0, "삼류의 서에서", "아이템이 생성됩니다" } };
-ccMsgData BookItemMsg30 = { 0x100, 0, { 0, "인명 리스트 등록자수가 " } };
-ccMsgData BookItemMsg31 = { 0x100, 0, { 0, "트레이드 횟수의 합계가 " } };
-ccMsgData BookItemMsg30_comp = { 0x100, 0, { 0, "인명 리스트가", "완성되었습니다" } };
-ccMsgData BookItemMsg31_comp = { 0x100, 0, { 0, "모든 모험자와", "트레이드를 하였습니다" } };
-ccMsgData BookItemMsg4 = { 0x100, 0, { 0, "사류의 서에서", "아이템이 생성됩니다" } };
-ccMsgData BookItemMsg40 = { 0x100, 0, { 0, "몬스터 리스트의 등록수가 " } };
-ccMsgData BookItemMsg40_comp = { 0x100, 0, { 0, "몬스터 리스트가", "완성되었습니다" } };
-ccMsgData BookItemMsg5 = { 0x100, 0, { 0, "오류의 서에서", "아이템이 생성됩니다" } };
-ccMsgData BookItemMsg50 = { 0x100, 0, { 0, "선물 총액이 " } };
-ccMsgData BookItemMsg6 = { 0x100, 0, { 0, "육류의 서에서", "아이템이 생성됩니다" } };
-ccMsgData BookItemMsg60 = { 0x100, 0, { 0, "보물상자를 연 횟수가 " } };
-ccMsgData BookItemMsg61 = { 0x100, 0, { 0, "상자, 통, 항아리, 뼈를 부순 횟수가 " } };
-ccMsgData BookItemMsg62 = { 0x100, 0, { 0, "아이템 신상 보물상자를 연 횟수가" } };
-ccMsgData BookItemMsg7 = { 0x100, 0, { 0, "칠류의 서에서", "아이템이 생성됩니다" } };
-ccMsgData BookItemMsg70 = { 0x100, 0, { 0, "뮷슈를 발견한 횟수가" } };
-ccMsgData BookItemMsg71 = { 0x100, 0, { 0, "그란파를 발견한 횟수가" } };
-ccMsgData BookItemMsg72 = { 0x100, 0, { 0, "심볼을 기동한 횟수가" } };
-ccMsgData BookItemMsg8 = { 0x100, 0, { 0, "팔류의 서에서", "아이템이 생성됩니다" } };
-ccMsgData BookItemMsg80 = { 0x100, 0, { 0, "모든 종류의 쁘티쿠소를", "육성하었습니다" } };
-ccMsgData BookItemMsg81 = { 0x100, 0, { 0, "쁘띠쿠소의 먹이를 수집한 횟수가" } };
-ccMsgData BookItemMsg81_comp = { 0x100, 0, { 0, "모든 종류의 쁘티쿠소 먹이를", "입수했습니다" } };
-char* bookCountOverMsg0 = "회를 초과했습니다";
-char* bookCountOverMsg1 = "시간을 초과했습니다";
-char* bookCountOverMsg2 = "명을 초과했습니다";
-char* bookCountOverMsg3 = "을 초과했습니다";
-char* bookCountOverMsg4 = "ＧＰ를 초과했습니다";
-char* bookCountOverMsg5 = "개를 초과했습니다.";
-#elif defined(VERSION_US)
 char* bookTitle5 = "Ryu Book V";
 char* bookPresentTotal = "Total gift amount";
 char* bookPresentTotal2 = "Total gift amount is ";
@@ -460,17 +169,12 @@ ccMsgData BookItemMsg8 = { 0x100, 0, { 0, "Ryu Book VIII will create an item.", 
 ccMsgData BookItemMsg80 = { 0x100, 0, { 0, "You have raised all types of", "Grunties." } };
 ccMsgData BookItemMsg81 = { 0x100, 0, { 0, "Over ", " Grunty Food obtained." } };
 ccMsgData BookItemMsg81_comp = { 0x100, 0, { 0, "You have obtained all Grunty Food", "varieties." } };
-#endif
+// Unused
 BOOKITEMDATA bookItemList[188] = {
     { 1, 1 },  { 4, 1 },  { 2, 1 },  { 1, 2 },  { 4, 2 },  { 2, 2 },  { 1, 3 },  { 4, 3 },  { 2, 3 },  { 1, 4 },  { 4, 4 },  { 2, 4 },  { 1, 5 },  { 4, 5 },  { 2, 5 },
     { 1, 6 },  { 4, 6 },  { 2, 6 },  { 1, 7 },  { 4, 7 },  { 2, 7 },  { 1, 8 },  { 4, 8 },  { 2, 8 },  { 1, 9 },  { 4, 9 },  { 2, 9 },  { 1, 10 }, { 4, 10 }, { 2, 10 },
-#ifdef VERSION_PAL
-    { 1, 11 }, { 4, 11 }, { 2, 11 }, { 1, 12 }, { 4, 12 }, { 2, 12 }, { 4, 13 }, { 2, 13 }, { 4, 14 }, { 4, 15 }, { 4, 16 }, { 4, 17 }, { 4, 18 }, { 1, 13 }, { 2, 14 },
-    { 4, 19 }, { 1, 14 }, { 4, 20 }, { 2, 15 }, { 1, 15 }, { 4, 21 }, { 2, 16 }, { 1, 16 }, { 4, 22 }, { 2, 17 }, { 1, 17 }, { 4, 23 }, { 2, 18 }, { 1, 18 }, { 4, 24 },
-#else
     { 1, 11 }, { 4, 11 }, { 2, 11 }, { 1, 12 }, { 4, 12 }, { 2, 12 }, { 4, 13 }, { 2, 13 }, { 4, 14 }, { 4, 15 }, { 4, 16 }, { 4, 17 }, { 4, 18 }, { 1, 13 }, { 4, 19 },
     { 2, 14 }, { 1, 14 }, { 4, 20 }, { 2, 15 }, { 1, 15 }, { 4, 21 }, { 2, 16 }, { 1, 16 }, { 4, 22 }, { 2, 17 }, { 1, 17 }, { 4, 23 }, { 2, 18 }, { 1, 18 }, { 4, 24 },
-#endif
     { 2, 19 }, { 1, 19 }, { 4, 25 }, { 2, 20 }, { 1, 20 }, { 4, 26 }, { 2, 21 }, { 1, 21 }, { 4, 27 }, { 2, 22 }, { 1, 22 }, { 4, 28 }, { 2, 23 }, { 1, 23 }, { 4, 29 },
     { 2, 24 }, { 1, 24 }, { 4, 30 }, { 2, 25 }, { 4, 31 }, { 1, 25 }, { 4, 32 }, { 4, 33 }, { 4, 34 }, { 4, 35 }, { 4, 36 }, { 4, 37 }, { 4, 38 }, { 4, 39 }, { 4, 40 },
     { 4, 41 }, { 4, 42 }, { 1, 26 }, { 4, 43 }, { 2, 26 }, { 1, 27 }, { 4, 44 }, { 2, 27 }, { 1, 28 }, { 4, 45 }, { 2, 28 }, { 1, 29 }, { 4, 46 }, { 2, 29 }, { 1, 30 },
@@ -482,41 +186,17 @@ BOOKITEMDATA bookItemList[188] = {
     { 4, 82 }, { 4, 83 }, { 4, 84 }, { 4, 85 }, { 4, 86 }, { 4, 87 }, { 4, 88 }, { 4, 89 },
 };
 
-#ifdef VERSION_JP
-static inline int IsNpcEntered(ccEntryCtrl* ctrl, int id)
-{
-    int i;
-    ccEntryObj* obj;
-
-    obj = ctrl->npcHead;
-    for (i = 0; i < ctrl->npcNum; i++) {
-        if (obj->entParam.id == id) {
-            return 1;
-        }
-
-        obj = obj->next;
-    }
-
-    return 0;
-}
-#else
 static inline void ClearItem(ccItemList* item)
 {
     item->id = -1;
     item->category = -1;
     item->num = -1;
 }
-#endif
 
 static void SetEnemyInfo(ENEMYINFO* enemyinfo)
 {
-#ifdef VERSION_JP
-    int i;
-    ENEMYINFO* info;
-#else
     ENEMYINFO* info;
     int i;
-#endif
 
     info = enemyinfo;
     for (i = 0; i < 303; i++) {
@@ -535,22 +215,6 @@ static int IsSpcOnline(int id)
     return ccSpcManager.CheckSpc(id);
 }
 
-#ifdef VERSION_JP
-static int IsNpcOnline(int id)
-{
-    return IsNpcEntered(g_entCtrl, id);
-}
-
-static inline ccItemList* SpcTradeList(ccSaveData* save, int n)
-{
-    return save->spcTradeList[n];
-}
-
-static inline ccItemList* NpcTradeList(ccSaveData* save, int n)
-{
-    return save->npcTradeList[n];
-}
-#else
 static inline int IsNpcOnline(int id)
 {
     int i;
@@ -567,21 +231,11 @@ static inline int IsNpcOnline(int id)
     }
     return 0;
 }
-#endif
 
 static ccItemList* GetTpcTradeList(int i)
 {
     return tpcTradeList[i][0];
 }
-
-#ifdef VERSION_JP
-static inline void ClearItem(ccItemList* item)
-{
-    item->id = -1;
-    item->category = -1;
-    item->num = -1;
-}
-#endif
 
 // 20 party characters, 36 NPCs, 14 traders and six more NPCs
 static void SetCharInfo(CHARINFO* charinfo)
@@ -624,8 +278,8 @@ static void SetCharInfo(CHARINFO* charinfo)
             }
         }
 
-        charinfo->partyTime = saveData->CheckPartyTime(i) / 60;
-        charinfo->present = saveData->CheckSpcPresent(i);
+        charinfo->partyTime = saveData->GetPartyTime(i) / 60;
+        charinfo->present = saveData->GetSpcPresent(i);
         charinfo->friendship = spc->friendship;
         charinfo++;
     }
@@ -675,9 +329,6 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo->tradeNum = saveData->CheckTradeCount(8, i + 66);
         charinfo->isOnline = IsNpcOnline(i + 66);
         charinfo->isFriend = charinfo->tradeNum;
-#ifdef VERSION_JP
-        list = GetTpcTradeList(i);
-#endif
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
         }
@@ -698,11 +349,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         iln = 0;
         for (j = 0; j < 3; j++) {
             if (saveData->tpcTradeListSW[i][j]) {
-#ifdef VERSION_JP
-                memcpy(&charinfo->item[iln], &list[j * 4], sizeof(ccItemList));
-#else
                 memcpy(&charinfo->item[iln], &GetTpcTradeList(i)[j * 4], sizeof(ccItemList));
-#endif
                 iln++;
             }
         }
@@ -715,32 +362,32 @@ static void SetCharInfo(CHARINFO* charinfo)
 
     for (i = 0; i < 6; i++) {
         int iln;
-        int npcid;
+        int id;
 
-        npcid = 0;
+        id = 0;
         if (i == 0) {
-            npcid = 181;
+            id = 181;
         }
         else if (i == 1) {
-            npcid = 180;
+            id = 180;
         }
         else if (i == 2) {
-            npcid = 182;
+            id = 182;
         }
         else if (i == 3) {
-            npcid = 183;
+            id = 183;
         }
         else if (i == 4) {
-            npcid = 121;
+            id = 121;
         }
         else if (i == 5) {
-            npcid = 120;
+            id = 120;
         }
 
-        npc = ccGetNpcParam(npcid);
+        npc = ccGetNpcParam(id);
         strcpy(charinfo->name, npc->base.name);
-        charinfo->tradeNum = saveData->CheckTradeCount(8, npcid);
-        charinfo->isOnline = IsNpcOnline(npcid);
+        charinfo->tradeNum = saveData->CheckTradeCount(8, id);
+        charinfo->isOnline = IsNpcOnline(id);
         charinfo->isFriend = charinfo->tradeNum;
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
@@ -755,7 +402,7 @@ static void SetCharInfo(CHARINFO* charinfo)
             charinfo->tradeNum = 9999;
         }
 
-        list = saveData->GetNpcTradeList(npcid);
+        list = saveData->GetNpcTradeList(id);
         iln = 0;
         for (j = 0; j < 16; j++) {
             ClearItem(&charinfo->item[j]);
@@ -873,491 +520,7 @@ void SetTimeStr(char* s, int hour, int min, int sec)
     sprintf(s, "%d:%.2d:%.2d", hour, min, sec);
 }
 
-#ifdef VERSION_JP
-// Half-width digits and time punctuation to full width
-static void hankaku2zenkaku(char* s0, char* s1)
-{
-    int len;
-    int i;
-    int j;
-
-    len = 1;
-    j = 0;
-    s1[0] = 0;
-
-    for (i = 0; i < strlen(s0); i++) {
-        switch (s0[i]) {
-        case '0':
-        case '1':
-        case '2':
-        case '3':
-        case '4':
-        case '5':
-        case '6':
-        case '7':
-        case '8':
-        case '9':
-        case ' ':
-        case '-':
-        case '+':
-        case ':':
-        case '/':
-            len += 2;
-            break;
-        default:
-            len++;
-            break;
-        }
-    }
-
-    memset(s1, 0, len);
-
-    for (i = 0; i < strlen(s0); i++) {
-        switch (s0[i]) {
-        case '0':
-            strcat(s1, "０");
-            j += 2;
-            break;
-        case '1':
-            strcat(s1, "１");
-            j += 2;
-            break;
-        case '2':
-            strcat(s1, "２");
-            j += 2;
-            break;
-        case '3':
-            strcat(s1, "３");
-            j += 2;
-            break;
-        case '4':
-            strcat(s1, "４");
-            j += 2;
-            break;
-        case '5':
-            strcat(s1, "５");
-            j += 2;
-            break;
-        case '6':
-            strcat(s1, "６");
-            j += 2;
-            break;
-        case '7':
-            strcat(s1, "７");
-            j += 2;
-            break;
-        case '8':
-            strcat(s1, "８");
-            j += 2;
-            break;
-        case '9':
-            strcat(s1, "９");
-            j += 2;
-            break;
-        case ' ':
-            strcat(s1, "　");
-            j += 2;
-            break;
-        case '-':
-            strcat(s1, "－");
-            j += 2;
-            break;
-        case '+':
-            strcat(s1, "＋");
-            j += 2;
-            break;
-        case ':':
-            strcat(s1, "：");
-            j += 2;
-            break;
-        case '/':
-            strcat(s1, "／");
-            j += 2;
-            break;
-        default:
-            s1[j] = s0[i];
-            j++;
-            break;
-        }
-    }
-
-    s1[j] = 0;
-}
-
-// As above, with the symbols used in drop rates
-static void hankaku2zenkaku2(char* s0, char* s1)
-{
-    int len;
-    int i;
-    int j;
-
-    len = 1;
-    j = 0;
-    s1[0] = 0;
-
-    for (i = 0; i < strlen(s0); i++) {
-        switch (s0[i]) {
-        case '0':
-        case '1':
-        case '2':
-        case '3':
-        case '4':
-        case '5':
-        case '6':
-        case '7':
-        case '8':
-        case '9':
-        case ' ':
-        case '-':
-        case '+':
-        case ':':
-        case '/':
-        case '*':
-        case '#':
-        case '>':
-        case '%':
-            len += 2;
-            break;
-        default:
-            len++;
-            break;
-        }
-    }
-
-    memset(s1, 0, len);
-
-    for (i = 0; i < strlen(s0); i++) {
-        switch (s0[i]) {
-        case '0':
-            strcat(s1, "０");
-            j += 2;
-            break;
-        case '1':
-            strcat(s1, "１");
-            j += 2;
-            break;
-        case '2':
-            strcat(s1, "２");
-            j += 2;
-            break;
-        case '3':
-            strcat(s1, "３");
-            j += 2;
-            break;
-        case '4':
-            strcat(s1, "４");
-            j += 2;
-            break;
-        case '5':
-            strcat(s1, "５");
-            j += 2;
-            break;
-        case '6':
-            strcat(s1, "６");
-            j += 2;
-            break;
-        case '7':
-            strcat(s1, "７");
-            j += 2;
-            break;
-        case '8':
-            strcat(s1, "８");
-            j += 2;
-            break;
-        case '9':
-            strcat(s1, "９");
-            j += 2;
-            break;
-        case ' ':
-            strcat(s1, "　");
-            j += 2;
-            break;
-        case '-':
-            strcat(s1, "－");
-            j += 2;
-            break;
-        case '+':
-            strcat(s1, "＋");
-            j += 2;
-            break;
-        case ':':
-            strcat(s1, "：");
-            j += 2;
-            break;
-        case '/':
-            strcat(s1, "／");
-            j += 2;
-            break;
-        case '*':
-            strcat(s1, "＊");
-            j += 2;
-            break;
-        case '#':
-            strcat(s1, "＃");
-            j += 2;
-            break;
-        case '>':
-            strcat(s1, "＞");
-            j += 2;
-            break;
-        case '%':
-            strcat(s1, "％");
-            j += 2;
-            break;
-        default:
-            s1[j] = s0[i];
-            j++;
-            break;
-        }
-    }
-
-    s1[j] = 0;
-}
-#endif
-
 // Clamps val to the volume's limit; sets countOver
-#ifdef VERSION_KR
-static void hankaku2zenkaku(char* s0, char* s1)
-{
-    int len;
-    int i;
-    int j;
-
-    len = 1;
-    j = 0;
-    s1[0] = 0;
-
-    for (i = 0; i < strlen(s0); i++) {
-        switch (s0[i]) {
-        case '0':
-        case '1':
-        case '2':
-        case '3':
-        case '4':
-        case '5':
-        case '6':
-        case '7':
-        case '8':
-        case '9':
-        case ' ':
-        case '-':
-        case '+':
-        case ':':
-        case '/':
-            len += 2;
-            break;
-        default:
-            len++;
-            break;
-        }
-    }
-
-    memset(s1, 0, len);
-
-    for (i = 0; i < strlen(s0); i++) {
-        switch (s0[i]) {
-        case '0':
-            strcat(s1, "０");
-            j += 2;
-            break;
-        case '1':
-            strcat(s1, "１");
-            j += 2;
-            break;
-        case '2':
-            strcat(s1, "２");
-            j += 2;
-            break;
-        case '3':
-            strcat(s1, "３");
-            j += 2;
-            break;
-        case '4':
-            strcat(s1, "４");
-            j += 2;
-            break;
-        case '5':
-            strcat(s1, "５");
-            j += 2;
-            break;
-        case '6':
-            strcat(s1, "６");
-            j += 2;
-            break;
-        case '7':
-            strcat(s1, "７");
-            j += 2;
-            break;
-        case '8':
-            strcat(s1, "８");
-            j += 2;
-            break;
-        case '9':
-            strcat(s1, "９");
-            j += 2;
-            break;
-        case ' ':
-            strcat(s1, " ");
-            j++;
-            break;
-        case '-':
-            strcat(s1, "－");
-            j += 2;
-            break;
-        case '+':
-            strcat(s1, "＋");
-            j += 2;
-            break;
-        case ':':
-            strcat(s1, "：");
-            j += 2;
-            break;
-        case '/':
-            strcat(s1, "／");
-            j += 2;
-            break;
-        default:
-            s1[j] = s0[i];
-            j++;
-            break;
-        }
-    }
-
-    s1[j] = 0;
-}
-
-// As above, with the symbols used in drop rates
-static void hankaku2zenkaku2(char* s0, char* s1)
-{
-    int len;
-    int i;
-    int j;
-
-    len = 1;
-    j = 0;
-    s1[0] = 0;
-
-    for (i = 0; i < strlen(s0); i++) {
-        switch (s0[i]) {
-        case '0':
-        case '1':
-        case '2':
-        case '3':
-        case '4':
-        case '5':
-        case '6':
-        case '7':
-        case '8':
-        case '9':
-        case ' ':
-        case '-':
-        case '+':
-        case ':':
-        case '/':
-        case '*':
-        case '#':
-        case '>':
-        case '%':
-            len += 2;
-            break;
-        default:
-            len++;
-            break;
-        }
-    }
-
-    memset(s1, 0, len);
-
-    for (i = 0; i < strlen(s0); i++) {
-        switch (s0[i]) {
-        case '0':
-            strcat(s1, "０");
-            j += 2;
-            break;
-        case '1':
-            strcat(s1, "１");
-            j += 2;
-            break;
-        case '2':
-            strcat(s1, "２");
-            j += 2;
-            break;
-        case '3':
-            strcat(s1, "３");
-            j += 2;
-            break;
-        case '4':
-            strcat(s1, "４");
-            j += 2;
-            break;
-        case '5':
-            strcat(s1, "５");
-            j += 2;
-            break;
-        case '6':
-            strcat(s1, "６");
-            j += 2;
-            break;
-        case '7':
-            strcat(s1, "７");
-            j += 2;
-            break;
-        case '8':
-            strcat(s1, "８");
-            j += 2;
-            break;
-        case '9':
-            strcat(s1, "９");
-            j += 2;
-            break;
-        case ' ':
-            strcat(s1, " ");
-            j++;
-            break;
-        case '-':
-            strcat(s1, "－");
-            j += 2;
-            break;
-        case '+':
-            strcat(s1, "＋");
-            j += 2;
-            break;
-        case ':':
-            strcat(s1, "：");
-            j += 2;
-            break;
-        case '/':
-            strcat(s1, "／");
-            j += 2;
-            break;
-        case '*':
-            strcat(s1, "＊");
-            j += 2;
-            break;
-        case '#':
-            strcat(s1, "＃");
-            j += 2;
-            break;
-        case '>':
-            strcat(s1, "＞");
-            j += 2;
-            break;
-        case '%':
-            strcat(s1, "％");
-            j += 2;
-            break;
-        default:
-            s1[j] = s0[i];
-            j++;
-            break;
-        }
-    }
-
-    s1[j] = 0;
-}
-
-// Clamps val to the volume's limit; sets countOver
-#endif
 static void RewardFlash(BOOK* b)
 {
     ccScFade* fd;
@@ -1367,11 +530,7 @@ static void RewardFlash(BOOK* b)
     fd = ccMenu->menuFade;
     ccSeOn(0x5E);
     for (j = 0; j < 2; j++) {
-#ifdef VERSION_PAL
-        fd->EntryFlash(5, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, 512.0f);
-#else
-        fd->EntryFlash(5, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, 448.0f);
-#endif
+        fd->EntryFlash(5, 0x80FFFFFF, 0.0f, 0.0f, SCREEN_W, 448.0f);
         for (i = 0; i < 5; i++) {
             b->Draw();
             ccBreathThread(1);
@@ -1412,81 +571,7 @@ int BOOK::CheckBookLimit(int idx, int val)
     if (!(vol = volumeNum)) {
         vol = 1;
     }
-
-#ifdef VERSION_JP
-    switch (type) {
-    case 0:
-        if (book01CountLimit[(vol - 1) * 2 + idx] < val) {
-            countOver = 1;
-            if (vol - 1 != 3) {
-                val = book01CountLimit[(vol - 1) * 2 + idx];
-            }
-
-            return val;
-        }
-        break;
-    case 1:
-        if (book02CountLimit[(vol - 1) * 3 + idx] < val) {
-            countOver = 1;
-            if (vol - 1 != 3) {
-                val = book02CountLimit[(vol - 1) * 3 + idx];
-            }
-
-            return val;
-        }
-        break;
-    case 2:
-        if (vol - 1 != 3 && book03CountLimit[(vol - 1) * 2 + idx] < val) {
-            countOver = 1;
-            return book03CountLimit[(vol - 1) * 2 + idx];
-        }
-        break;
-    case 3:
-        if (vol - 1 != 3 && book04CountLimit[(vol - 1) + idx] < val) {
-            countOver = 1;
-            return book04CountLimit[(vol - 1) + idx];
-        }
-        break;
-    case 4:
-        if (book05CountLimit[(vol - 1) + idx] < val) {
-            countOver = 1;
-            if (vol - 1 != 3) {
-                val = book05CountLimit[(vol - 1) + idx];
-            }
-
-            return val;
-        }
-        break;
-    case 5:
-        if (book06CountLimit[(vol - 1) * 3 + idx] < val) {
-            countOver = 1;
-            if (vol - 1 != 3) {
-                val = book06CountLimit[(vol - 1) * 3 + idx];
-            }
-
-            return val;
-        }
-        break;
-    case 6:
-        if (book07CountLimit[(vol - 1) * 3 + idx] < val) {
-            countOver = 1;
-            if (vol - 1 != 3) {
-                val = book07CountLimit[(vol - 1) * 3 + idx];
-            }
-
-            return val;
-        }
-        break;
-    case 7:
-        if (book08CountLimit[(vol - 1) + idx] < val) {
-            countOver = 1;
-            return book08CountLimit[(vol - 1) + idx];
-        }
-        break;
-    }
-#else
     vol--;
-
     switch (type) {
     case 0:
         if (book01CountLimit[vol * 2 + idx] < val) {
@@ -1553,7 +638,6 @@ int BOOK::CheckBookLimit(int idx, int val)
         }
         break;
     }
-#endif
     return val;
 }
 
@@ -1572,18 +656,13 @@ BOOK::BOOK(int t)
     type = t;
 
     exit = 0;
-    puchigusoFlg = 0;
+    rewardMsgFlag = 0;
 
     msgDispFlag = 0;
     sel = 0;
     scrollTop = 0;
     isSubWinOpen = 0;
     wait = 15;
-#ifdef VERSION_PAL
-#if LANGUAGE == LANGUAGE_GERMAN || LANGUAGE == LANGUAGE_SPANISH
-    bookWideAmount = 0;
-#endif
-#endif
 
     helpDisp = 1;
 
@@ -1600,20 +679,13 @@ BOOK::BOOK(int t)
     win->SetDrawLayer(ccMenu->menuLayer);
     win->SetType(1);
     buttonLayer = new ccLayer(0xF3, 0);
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 0, 0, 0, 0, 0, 1)
-#endif
     buttonLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     button = new ccMenuWindow();
     button->SetPrim(0x100, 0);
     button->SetDrawLayer(buttonLayer);
     button->SetType(1);
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-    title = ccInitKanji(32, 1);
-#else
     title = ccInitKanji(32, 2);
-#endif
     title->OnCtrl(0x10);
     title->SetDrawLayer(ccMenu->menuLayer);
 
@@ -1644,15 +716,7 @@ BOOK::BOOK(int t)
 
 // Three layout values per book type
 int BookOfs[24] = {
-#ifdef VERSION_JP
-    80, 18, 4, 80, 24, 5, 40, 18, 12, 40, 19, 13, 30, 23, 13, 130, 25, 5, 80, 19, 7, 80, 12, 4,
-#elif defined(VERSION_KR)
-    80, 18, 4, 80, 21, 5, 40, 18, 12, 40, 19, 13, 30, 23, 13, 130, 25, 5, 80, 19, 7, 80, 13, 4,
-#elif defined(VERSION_PAL)
-    80, 18, 4, 80, 21, 5, 40, 19, 12, 40, 19, 13, 40, 19, 13, 80, 23, 5, 80, 18, 7, 80, 13, 4,
-#else
     80, 18, 4, 80, 21, 5, 40, 19, 12, 40, 19, 13, 40, 19, 13, 80, 23, 5, 80, 18, 7, 80, 12, 4,
-#endif
 };
 
 void BOOK::Draw()
@@ -1706,26 +770,16 @@ void BOOK::Draw()
     case 1:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
 
-#ifdef VERSION_JP
-        win->DispSelectCursol(curX - 14, curY, 23, sel, 0x80, 3);
-#else
         win->DispSelectCursol(curX - 14, curY, 19, sel, 0x80, 3);
-#endif
 
         break;
     case 2:
         if (!isSubWinOpen) {
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            win->DispSelectCursol(curX - 14, curY, 15, sel + scrollInfo.allIndex, 0x80, 3);
-
-            win->SetDrawPos(BOOK_WIN_X(type) + 238, BookOfs[type * 3] + 96);
-#else
             win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
 
             win->SetDrawPos(BOOK_WIN_X(type) + 252, BookOfs[type * 3] + 96);
-#endif
             win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
         }
 
@@ -1744,32 +798,8 @@ void BOOK::Draw()
     case 4:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
 
-#ifdef VERSION_PAL
-#if LANGUAGE == LANGUAGE_GERMAN || LANGUAGE == LANGUAGE_SPANISH
-        {
-            long width = 16;
-            if (sel == 0) {
-                width += bookWideAmount;
-            }
-
-            win->DispSelectCursol(curX - 14, curY, width, sel + scrollInfo.allIndex, 0x80, 3);
-        }
-#else
-        win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
-#endif
-        win->SetDrawPos(BOOK_WIN_X(type) + 252, BookOfs[type * 3] + 76);
-#elif defined(VERSION_US)
         win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
         win->SetDrawPos(BOOK_WIN_X(type) + 252, BookOfs[type * 3] + 76);
-#else
-        if (!sel) {
-            win->DispSelectCursol(curX - 14, curY, 22, sel + scrollInfo.allIndex, 0x80, 3);
-        }
-        else {
-            win->DispSelectCursol(curX - 14, curY, 21, sel + scrollInfo.allIndex, 0x80, 3);
-        }
-        win->SetDrawPos(BOOK_WIN_X(type) + 318, BookOfs[type * 3] + 76);
-#endif
         win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
 
         break;
@@ -1777,53 +807,27 @@ void BOOK::Draw()
     case 5:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
 
-#ifdef VERSION_JP
-        win->DispSelectCursol(curX - 14, curY, 24, sel, 0x80, 3);
-#elif defined(VERSION_KR)
-        win->DispSelectCursol(curX - 14, curY, 23, sel, 0x80, 3);
-#else
         win->DispSelectCursol(curX - 14, curY, 21, sel, 0x80, 3);
-#endif
 
         break;
 
     case 6:
         win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
 
-#ifdef VERSION_JP
-        win->DispSelectCursol(curX - 14, curY, 18, sel, 0x80, 3);
-#elif defined(VERSION_KR)
-        win->DispSelectCursol(curX - 14, curY, 17, sel, 0x80, 3);
-#else
         win->DispSelectCursol(curX - 14, curY, 16, sel, 0x80, 3);
-#endif
 
         break;
     case 7:
         if (!isSubWinOpen) {
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            win->DispSelectCursol(curX - 14, curY, 11, sel, 0x80, 3);
-#else
             win->DispSelectCursol(curX - 14, curY, 10, sel, 0x80, 3);
-#endif
         }
         if (isSubWinOpen == 2) {
             win->SetDrawPos(BOOK_WIN_X(type), BookOfs[type * 3]);
 
-#ifdef VERSION_JP
-            win->DispSelectCursol(curX - 14, curY, 17, sel + scrollInfo.allIndex, 0x80, 3);
-
-            win->SetDrawPos(BOOK_WIN_X(type) + 262, BookOfs[type * 3] + 76);
-#elif defined(VERSION_KR)
-            win->DispSelectCursol(curX - 14, curY, 18, sel + scrollInfo.allIndex, 0x80, 3);
-
-            win->SetDrawPos(BOOK_WIN_X(type) + 276, BookOfs[type * 3] + 76);
-#else
             win->DispSelectCursol(curX - 14, curY, 14, sel + scrollInfo.allIndex, 0x80, 3);
 
             win->SetDrawPos(BOOK_WIN_X(type) + 224, BookOfs[type * 3] + 76);
-#endif
             win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
         }
         break;
@@ -1923,11 +927,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
     case 2:
 
         sprintf(tmp, "%s%.2d", bookWallPaperAdd, bookItemList[saveData->hyItem].item);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        hankaku2zenkaku(tmp, str);
-#else
         strcpy(str, (char*)tmp);
-#endif
 
         OpenMsg(str, bookItemAddMsg, 0);
         WaitMsg(this);
@@ -1935,11 +935,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
         break;
     case 1:
         sprintf(tmp, "%s%.2d", bookBgmAdd, bookItemList[saveData->hyItem].item);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        hankaku2zenkaku(tmp, str);
-#else
         strcpy(str, (char*)tmp);
-#endif
 
         OpenMsg(str, bookItemAddMsg, 0);
         WaitMsg(this);
@@ -1947,11 +943,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
         break;
     case 4:
         sprintf(tmp, "%s%.2d", bookMovieAdd, bookItemList[saveData->hyItem].item);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        hankaku2zenkaku(tmp, str);
-#else
         strcpy(str, (char*)tmp);
-#endif
 
         OpenMsg(str, bookItemAddMsg, bookMovieNotice);
         WaitMsg(this);
@@ -1976,38 +968,17 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s1[128];
 
     if (saveData->hyProccess[type][sel] < num) {
-#ifdef VERSION_PAL
-        if (bookItemWait > 0) {
-            bookItemWait--;
-            return;
-        }
-#endif
         RewardFlash(this);
 
         switch (sel) {
         case 0:
             itoa_ns(s0, itemtbl->cnt);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            strcpy(s0, BookItemMsg10.str[1]);
-            strcat(s0, s1);
-            strcat(s0, BookItemMsg10.str[2]);
-            ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg10.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg10.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg10.str[2] = s1;
-
-            OpenMsg(BookItemMsg10.str[1], BookItemMsg10.str[2], BookItemMsg10.str[3]);
-#endif
 
             WaitMsg(this);
             break;
@@ -2018,27 +989,12 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             sec = itemtbl->cnt % 10000 % 100;
 
             SetTimeStr(s0, hour, min, sec);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            strcpy(s0, BookItemMsg11.str[1]);
-            strcat(s0, s1);
-            strcat(s0, BookItemMsg11.str[2]);
-            ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg11.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg11.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg1);
-            BookItemMsg11.str[2] = s1;
-
-            OpenMsg(BookItemMsg11.str[1], BookItemMsg11.str[2], 0);
-#endif
 
             WaitMsg(this);
             break;
@@ -2059,78 +1015,41 @@ void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s1[128];
 
     if (saveData->hyProccess[type][sel] < num) {
-#ifdef VERSION_PAL
-        if (bookItemWait > 0) {
-            bookItemWait--;
-            return;
-        }
-#endif
         RewardFlash(this);
 
         switch (sel) {
         case 0:
             itoa_ns(s0, itemtbl->cnt);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            strcpy(s0, BookItemMsg20.str[1]);
-            strcat(s0, s1);
-            strcat(s0, BookItemMsg20.str[2]);
-            ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg20.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg20.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg20.str[2] = s1;
-
-            OpenMsg(BookItemMsg20.str[1], BookItemMsg20.str[2], BookItemMsg20.str[3]);
-#endif
 
             WaitMsg(this);
             break;
 
         case 1:
             itoa_ns(s0, itemtbl->cnt);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg21.str[2] = s1;
-
-            OpenMsg(BookItemMsg21.str[1], BookItemMsg21.str[2], BookItemMsg21.str[3]);
-#else
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg21.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg21.str[2]);
             OpenMsg(s0, BookItemMsg21.str[3], 0);
-#endif
 
             WaitMsg(this);
             break;
 
         case 2:
             itoa_ns(s0, itemtbl->cnt);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg22.str[2] = s1;
-
-            OpenMsg(BookItemMsg22.str[1], BookItemMsg22.str[2], BookItemMsg22.str[3]);
-#else
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg22.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg22.str[2]);
             OpenMsg(s0, BookItemMsg22.str[3], 0);
-#endif
 
             WaitMsg(this);
             break;
@@ -2151,49 +1070,22 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s1[128];
 
     if (saveData->hyProccess[type][sel] < num) {
-#ifdef VERSION_PAL
-        if (bookItemWait > 0) {
-            bookItemWait--;
-            return;
-        }
-#endif
         RewardFlash(this);
 
         switch (sel) {
         case 0:
 
             itoa_ns(s0, itemtbl->cnt);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg31.str[2] = s1;
-#else
             strcpy(s1, (char*)s0);
-#endif
 
             if (itemtbl->cnt == 999999999) {
-#ifdef VERSION_PAL
-                OpenMsg(BookItemMsg31_comp.str[1], LOCALIZED("", "", "", "", ""), 0);
-#elif defined(VERSION_US)
                 OpenMsg(BookItemMsg31_comp.str[1], "", 0);
-#else
-                OpenMsg(BookItemMsg31_comp.str[1], BookItemMsg31_comp.str[2], BookItemMsg31_comp.str[3]);
-#endif
             }
             else {
-#ifdef VERSION_PAL
-                strcpy(s0, BookItemMsg31.str[1]);
-                strcat(s0, s1);
-                strcat(s0, BookItemMsg31.str[2]);
-                ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
                 strcpy(s0, BookItemMsg31.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg31.str[2]);
                 ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-                OpenMsg(BookItemMsg31.str[1], BookItemMsg31.str[2], BookItemMsg31.str[3]);
-#endif
             }
 
             WaitMsg(this);
@@ -2202,21 +1094,9 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 3:
 
             itoa_ns(s0, itemtbl->cnt);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            OpenMsg(BookItemMsg31_comp.str[1], LOCALIZED("", "", "", "", ""), 0);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             OpenMsg(BookItemMsg31_comp.str[1], "", 0);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg31.str[2] = s1;
-
-            OpenMsg(BookItemMsg31_comp.str[1], BookItemMsg31_comp.str[2], BookItemMsg31_comp.str[3]);
-#endif
 
             WaitMsg(this);
 
@@ -2224,27 +1104,12 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 1:
 
             itoa_ns(s0, itemtbl->cnt);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            strcpy(s0, BookItemMsg30.str[1]);
-            strcat(s0, s1);
-            strcat(s0, BookItemMsg30.str[2]);
-            ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg30.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg30.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg2);
-            BookItemMsg30.str[2] = s1;
-
-            OpenMsg(BookItemMsg30.str[1], BookItemMsg30.str[2], BookItemMsg30.str[3]);
-#endif
 
             WaitMsg(this);
 
@@ -2252,21 +1117,9 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 2:
 
             itoa_ns(s0, itemtbl->cnt);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            OpenMsg(BookItemMsg30_comp.str[1], LOCALIZED("", "", "", "", ""), 0);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             OpenMsg(BookItemMsg30_comp.str[1], "", 0);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg2);
-            BookItemMsg30.str[2] = s1;
-
-            OpenMsg(BookItemMsg30_comp.str[1], BookItemMsg30_comp.str[2], BookItemMsg30_comp.str[3]);
-#endif
 
             WaitMsg(this);
             break;
@@ -2287,48 +1140,21 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s1[128];
 
     if (saveData->hyProccess[type][sel] < num) {
-#ifdef VERSION_PAL
-        if (bookItemWait > 0) {
-            bookItemWait--;
-            return;
-        }
-#endif
         RewardFlash(this);
 
         switch (sel) {
         case 0:
             itoa_ns(s0, itemtbl->cnt);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg3);
-            BookItemMsg40.str[2] = s1;
-#else
             strcpy(s1, (char*)s0);
-#endif
 
             if (itemtbl->cnt == 999999999) {
-#ifdef VERSION_PAL
-                OpenMsg(BookItemMsg40_comp.str[1], LOCALIZED("", "", "", "", ""), 0);
-#elif defined(VERSION_US)
                 OpenMsg(BookItemMsg40_comp.str[1], "", 0);
-#else
-                OpenMsg(BookItemMsg40_comp.str[1], BookItemMsg40_comp.str[2], BookItemMsg40_comp.str[3]);
-#endif
             }
             else {
-#ifdef VERSION_PAL
-                strcpy(s0, BookItemMsg40.str[1]);
-                strcat(s0, s1);
-                strcat(s0, BookItemMsg40.str[2]);
-                ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
                 strcpy(s0, BookItemMsg40.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg40.str[2]);
                 ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-                OpenMsg(BookItemMsg40.str[1], BookItemMsg40.str[2], BookItemMsg40.str[3]);
-#endif
             }
 
             WaitMsg(this);
@@ -2338,13 +1164,7 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             break;
         case 1:
 
-#ifdef VERSION_PAL
-            OpenMsg(BookItemMsg40_comp.str[1], LOCALIZED("", "", "", "", ""), 0);
-#elif defined(VERSION_US)
             OpenMsg(BookItemMsg40_comp.str[1], "", 0);
-#else
-            OpenMsg(BookItemMsg40_comp.str[1], BookItemMsg40_comp.str[2], BookItemMsg40_comp.str[3]);
-#endif
 
             WaitMsg(this);
 
@@ -2358,38 +1178,19 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
-
-#ifndef VERSION_JP
 extern "C" const char bookFmtStrIntStr[] = "%s%d%s";
-#endif
 
 void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
-    char s0[128];
-    char s1[128];
+    char str[128];
+    char tmp[128];
 
-    memset(s0, 0, 128);
-    memset(s1, 0, 128);
+    memset(str, 0, 128);
+    memset(tmp, 0, 128);
     if (saveData->hyProccess[type][sel] < num) {
-#ifdef VERSION_PAL
-        if (bookItemWait > 0) {
-            bookItemWait--;
-            return;
-        }
-#endif
         RewardFlash(this);
-#ifdef VERSION_PAL
-        sprintf(s0, bookFmtStrIntStr, BookItemMsg50.str[1], itemtbl->cnt, BookItemMsg50.str[2]);
-        ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
-        sprintf(s0, bookFmtStrIntStr, BookItemMsg50.str[1], itemtbl->cnt, BookItemMsg50.str[2]);
-        ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-        sprintf(s0, "%d%s", itemtbl->cnt, bookCountOverMsg4);
-        hankaku2zenkaku(s0, s1);
-        BookItemMsg50.str[2] = s1;
-        OpenMsg(BookItemMsg50.str[1], BookItemMsg50.str[2], BookItemMsg50.str[3]);
-#endif
+        sprintf(str, bookFmtStrIntStr, BookItemMsg50.str[1], itemtbl->cnt, BookItemMsg50.str[2]);
+        ccMsg->OpenInfo(str, "", 0, 0, -1, -1);
         WaitMsg(this);
         OpenMsg(BookItemMsg5.str[1], BookItemMsg5.str[2], 0);
         WaitMsg(this);
@@ -2405,39 +1206,18 @@ void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s1[128];
 
     if (saveData->hyProccess[type][sel] < num) {
-#ifdef VERSION_PAL
-        if (bookItemWait > 0) {
-            bookItemWait--;
-            return;
-        }
-#endif
         RewardFlash(this);
 
         switch (sel) {
         case 0:
 
             itoa_ns(s0, itemtbl->cnt);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            strcpy(s0, BookItemMsg60.str[1]);
-            strcat(s0, s1);
-            strcat(s0, BookItemMsg60.str[2]);
-            ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg60.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg60.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg60.str[2] = s1;
-
-            OpenMsg(BookItemMsg60.str[1], BookItemMsg60.str[2], 0);
-#endif
 
             WaitMsg(this);
 
@@ -2445,47 +1225,24 @@ void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 1:
 
             itoa_ns(s0, itemtbl->cnt);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg61.str[2] = s1;
-
-            OpenMsg(BookItemMsg61.str[1], BookItemMsg61.str[2], 0);
-#else
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg61.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg61.str[2]);
             OpenMsg(s0, BookItemMsg61.str[3], 0);
-#endif
 
             WaitMsg(this);
             break;
         case 2:
 
             itoa_ns(s0, itemtbl->cnt);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            strcpy(s0, BookItemMsg62.str[1]);
-            strcat(s0, s1);
-            strcat(s0, BookItemMsg62.str[2]);
-            ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg62.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg62.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg62.str[2] = s1;
-
-            OpenMsg(BookItemMsg62.str[1], BookItemMsg62.str[2], 0);
-#endif
 
             WaitMsg(this);
             break;
@@ -2506,39 +1263,18 @@ void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s1[128];
 
     if (saveData->hyProccess[type][sel] < num) {
-#ifdef VERSION_PAL
-        if (bookItemWait > 0) {
-            bookItemWait--;
-            return;
-        }
-#endif
         RewardFlash(this);
 
         switch (sel) {
         case 0:
 
             itoa_ns(s0, itemtbl->cnt);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            strcpy(s0, BookItemMsg70.str[1]);
-            strcat(s0, s1);
-            strcat(s0, BookItemMsg70.str[2]);
-            ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg70.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg70.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg70.str[2] = s1;
-
-            OpenMsg(BookItemMsg70.str[1], BookItemMsg70.str[2], 0);
-#endif
 
             WaitMsg(this);
 
@@ -2546,54 +1282,24 @@ void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 1:
 
             itoa_ns(s0, itemtbl->cnt);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            strcpy(s0, BookItemMsg71.str[1]);
-            strcat(s0, s1);
-            strcat(s0, BookItemMsg71.str[2]);
-            ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg71.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg71.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg71.str[2] = s1;
-
-            OpenMsg(BookItemMsg71.str[1], BookItemMsg71.str[2], 0);
-#endif
 
             WaitMsg(this);
             break;
         case 2:
 
             itoa_ns(s0, itemtbl->cnt);
-#ifdef VERSION_PAL
-            strcpy(s1, (char*)s0);
-
-            strcpy(s0, BookItemMsg72.str[1]);
-            strcat(s0, s1);
-            strcat(s0, BookItemMsg72.str[2]);
-            ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
             strcpy(s1, (char*)s0);
 
             strcpy(s0, BookItemMsg72.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg72.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg0);
-            BookItemMsg72.str[2] = s1;
-
-            OpenMsg(BookItemMsg72.str[1], BookItemMsg72.str[2], BookItemMsg72.str[3]);
-#endif
 
             WaitMsg(this);
             break;
@@ -2614,19 +1320,11 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     char s1[128];
 
     if (saveData->hyProccess[type][sel] < num) {
-#ifdef VERSION_PAL
-        if (bookItemWait > 0) {
-            bookItemWait--;
-            if (bookItemWait > 0) {
-                return;
-            }
-        }
-#endif
         RewardFlash(this);
 
         switch (sel) {
         case 0:
-            puchigusoFlg = 1;
+            rewardMsgFlag = 1;
             ccMsg->Close();
             OpenMsg(BookItemMsg80.str[1], BookItemMsg80.str[2], BookItemMsg80.str[3]);
             WaitMsg(this);
@@ -2634,35 +1332,16 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 1:
 
             itoa_ns(s0, itemtbl->cnt);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg5);
-            BookItemMsg81.str[2] = s1;
-#else
             strcpy(s1, (char*)s0);
-#endif
 
             if (itemtbl->cnt == 999999999) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                OpenMsg(BookItemMsg81_comp.str[1], BookItemMsg81_comp.str[2], BookItemMsg81_comp.str[3]);
-#else
                 OpenMsg(BookItemMsg81_comp.str[1], BookItemMsg81_comp.str[2], 0);
-#endif
             }
             else {
-#ifdef VERSION_PAL
-                strcpy(s0, BookItemMsg81.str[1]);
-                strcat(s0, s1);
-                strcat(s0, BookItemMsg81.str[2]);
-                ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
                 strcpy(s0, BookItemMsg81.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg81.str[2]);
                 ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-                OpenMsg(BookItemMsg81.str[1], BookItemMsg81.str[2], BookItemMsg81.str[3]);
-#endif
             }
 
             WaitMsg(this);
@@ -2671,35 +1350,16 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 2:
 
             itoa_ns(s0, itemtbl->cnt);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCountOverMsg5);
-            BookItemMsg81.str[2] = s1;
-#else
             strcpy(s1, (char*)s0);
-#endif
 
             if (itemtbl->cnt == 999999999) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                OpenMsg(BookItemMsg81_comp.str[1], BookItemMsg81_comp.str[2], BookItemMsg81_comp.str[3]);
-#else
                 OpenMsg(BookItemMsg81_comp.str[1], BookItemMsg81_comp.str[2], 0);
-#endif
             }
             else {
-#ifdef VERSION_PAL
-                strcpy(s0, BookItemMsg81.str[1]);
-                strcat(s0, s1);
-                strcat(s0, BookItemMsg81.str[2]);
-                ccMsg->OpenInfo(s0, LOCALIZED("", "", "", "", ""), 0, 0, -1, -1);
-#elif defined(VERSION_US)
                 strcpy(s0, BookItemMsg81.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg81.str[2]);
                 ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
-#else
-                OpenMsg(BookItemMsg81.str[1], BookItemMsg81.str[2], BookItemMsg81.str[3]);
-#endif
             }
 
             WaitMsg(this);
@@ -2713,14 +1373,11 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             saveData->hyProccess[type][sel] = num;
         }
 
-        puchigusoFlg = 0;
+        rewardMsgFlag = 0;
     }
 }
 
 // Awards every reward step value has reached
-#ifndef VERSION_JP
-#pragma inline_bottom_up on
-#endif
 void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
 {
     int n = 1;
@@ -2770,10 +1427,6 @@ void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
         itemtbl++;
     }
 }
-
-#ifndef VERSION_JP
-#pragma inline_bottom_up off
-#endif
 
 BOOKITEM Book10Item[22] = {
     { 10, 1, 0 },  { 20, 1, 1 },  { 30, 1, 2 },  { 40, 1, 3 },  { 50, 1, 4 },  { 60, 1, 5 },  { 70, 1, 6 },  { 80, 1, 7 },  { 90, 1, 8 },  { 100, 1, 8 }, { 110, 1, 8 },
@@ -2858,30 +1511,15 @@ BOOKITEM Book82Item[2] = {
 };
 
 // Ryu Book I: areas visited, play time
-#if defined(VERSION_US) || defined(VERSION_KR)
 extern "C" const char bookFmtInt5[] = "%5d";
 extern "C" const char bookFmtInt[] = "%d";
-#endif
 void BOOK::Disp01()
 {
-#ifdef VERSION_PAL
-    static char* longestLabel = "Number of areas visited:"; // the numbers line up after it
     int x;
-#elif defined(VERSION_US) || defined(VERSION_KR)
-    int x;
-#endif
     int y;
-#ifdef VERSION_JP
-    int min;
-#endif
     int num;
-#ifdef VERSION_JP
-    int x;
-#endif
     int hour;
-#ifndef VERSION_JP
     int min;
-#endif
     int sec;
     char s0[128];
     char s1[128];
@@ -2924,27 +1562,12 @@ void BOOK::Disp01()
     }
     msg[1]->Disp(bookAreaMsg);
 
-#ifdef VERSION_PAL
-    msg[2]->SetDrawPos(x + ccKanjiStrWidth(longestLabel, 0) + 14, y);
-
-    sprintf(s0, "%5d", num);
-    strcpy(s1, (char*)s0);
-
-    SetKanjiType(msg[2], 1);
-#elif defined(VERSION_US)
     msg[2]->SetDrawPos(x + ccKanjiStrWidth(bookAreaMsg, 0) + 14, y);
 
     sprintf(s0, bookFmtInt5, num);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
-#else
-    msg[2]->SetDrawPos(x + strlen(bookAreaMsg) / 2 * 14 + 14, y);
-
-    sprintf(s0, "%5d", num);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#endif
 
     if (!countOver) {
         msg[2]->SetColor(7);
@@ -2954,25 +1577,13 @@ void BOOK::Disp01()
     }
     msg[2]->Disp(s1);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[2], 0);
-#elif defined(VERSION_US)
     msg[2]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-#ifdef VERSION_PAL
-                sprintf(s0, "%d", num);
-                strcpy(s1, (char*)s0);
-#elif defined(VERSION_US)
                 sprintf(s0, bookFmtInt, num);
                 strcpy(s1, (char*)s0);
-#else
-                sprintf(s0, "%d", num);
-                hankaku2zenkaku(s0, s1);
-#endif
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
                 strcat(help, s1);
@@ -2981,11 +1592,7 @@ void BOOK::Disp01()
                 DispBookHelp(this, &BookHelp10);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -3024,28 +1631,13 @@ void BOOK::Disp01()
     msg[3]->Disp(bookTimeMsg);
 
     SetTimeStr3(s0, hour, min, sec);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-    hankaku2zenkaku(s0, time);
-#else
     strcpy(time, (char*)s0);
-#endif
 
     SetTimeStr(s0, hour, min, sec);
-#ifdef VERSION_PAL
-    strcpy(s1, (char*)s0);
-
-    msg[4]->SetDrawPos(x + ccKanjiStrWidth(longestLabel, 0) - 18, y + 20);
-    SetKanjiType(msg[4], 1);
-#elif defined(VERSION_US)
     strcpy(s1, (char*)s0);
 
     msg[4]->SetDrawPos(x + ccKanjiStrWidth(bookAreaMsg, 0) - 18, y + 20);
     SetKanjiType(msg[4], 1);
-#else
-    hankaku2zenkaku(s0, s1);
-
-    msg[4]->SetDrawPos(x + strlen(bookTimeMsg) / 2 * 14 + 14, y + 20);
-#endif
 
     if (!countOver) {
         msg[4]->SetColor(7);
@@ -3055,33 +1647,20 @@ void BOOK::Disp01()
     }
     msg[4]->Disp(time);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[4], 0);
-#elif defined(VERSION_US)
     msg[4]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                strcpy(help, s1);
-                strcat(help, bookCnt3);
-#else
                 strcpy(help, bookCnt3);
                 strcat(help, s1);
                 strcat(help, bookPeriodStr);
-#endif
 
                 BookHelp11.str[2] = help;
                 DispBookHelp(this, &BookHelp11);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -3124,19 +1703,11 @@ void BOOK::PadControl01()
 
 void BOOK::CheckItemGet02()
 {
-#ifdef VERSION_PAL
-    if (wait == 1 || bookItemWait) {
-        GetBookItem(Book20Item, checkValue[0], type, 0);
-        GetBookItem(Book21Item, checkValue[1], type, 1);
-        GetBookItem(Book22Item, checkValue[2], type, 2);
-    }
-#else
     if (wait == 1) {
         GetBookItem(Book20Item, checkValue[0], type, 0);
         GetBookItem(Book21Item, checkValue[1], type, 1);
         GetBookItem(Book22Item, checkValue[2], type, 2);
     }
-#endif
 }
 
 void BOOK::PadControl02()
@@ -3167,15 +1738,6 @@ void BOOK::PadControl02()
 void BOOK::CheckItemGet03()
 {
     if (!isSubWinOpen) {
-#ifdef VERSION_PAL
-        if (wait == 1 || bookItemWait) {
-            GetBookItem(Book30Item, checkValue[0], type, 1);
-            GetBookItem(Book32Item, checkValue[2], type, 2);
-
-            GetBookItem(Book31Item, checkValue[1], type, 0);
-            GetBookItem(Book33Item, checkValue[3], type, 3);
-        }
-#else
         if (wait == 1) {
             GetBookItem(Book30Item, checkValue[0], type, 1);
             GetBookItem(Book32Item, checkValue[2], type, 2);
@@ -3183,7 +1745,6 @@ void BOOK::CheckItemGet03()
             GetBookItem(Book31Item, checkValue[1], type, 0);
             GetBookItem(Book33Item, checkValue[3], type, 3);
         }
-#endif
     }
 }
 
@@ -3325,11 +1886,7 @@ void BOOK::PadControl03()
         }
     }
     else if (ccSys->pad[0].push & saveData->assignPADcancel) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        BookOfs[type * 3 + 1] = 18;
-#else
         BookOfs[type * 3 + 1] = 19;
-#endif
 
         ccSeOn(0x13);
 
@@ -3343,17 +1900,10 @@ void BOOK::PadControl03()
 void BOOK::CheckItemGet04()
 {
     if (!isSubWinOpen) {
-#ifdef VERSION_PAL
-        if (wait == 1 || bookItemWait) {
-            GetBookItem(Book40Item, checkValue[0], type, 0);
-            GetBookItem(Book41Item, checkValue[1], type, 1);
-        }
-#else
         if (wait == 1) {
             GetBookItem(Book40Item, checkValue[0], type, 0);
             GetBookItem(Book41Item, checkValue[1], type, 1);
         }
-#endif
     }
 }
 
@@ -3552,32 +2102,18 @@ void BOOK::PadControl05()
 
 void BOOK::CheckItemGet05()
 {
-#ifdef VERSION_PAL
-    if (wait == 1 || bookItemWait) {
-        GetBookItem(Book50Item, checkValue[0], type, 0);
-    }
-#else
     if (wait == 1) {
         GetBookItem(Book50Item, checkValue[0], type, 0);
     }
-#endif
 }
 
 void BOOK::CheckItemGet06()
 {
-#ifdef VERSION_PAL
-    if (wait == 1 || bookItemWait) {
-        GetBookItem(Book60Item, checkValue[0], type, 0);
-        GetBookItem(Book61Item, checkValue[1], type, 1);
-        GetBookItem(Book62Item, checkValue[2], type, 2);
-    }
-#else
     if (wait == 1) {
         GetBookItem(Book60Item, checkValue[0], type, 0);
         GetBookItem(Book61Item, checkValue[1], type, 1);
         GetBookItem(Book62Item, checkValue[2], type, 2);
     }
-#endif
 }
 
 void BOOK::PadControl06()
@@ -3607,28 +2143,16 @@ void BOOK::PadControl06()
 
 void BOOK::CheckItemGet07()
 {
-#ifdef VERSION_PAL
-    if (wait == 1 || bookItemWait) {
-        GetBookItem(Book70Item, checkValue[0], type, 0);
-        GetBookItem(Book71Item, checkValue[1], type, 1);
-        GetBookItem(Book72Item, checkValue[2], type, 2);
-    }
-#else
     if (wait == 1) {
         GetBookItem(Book70Item, checkValue[0], type, 0);
         GetBookItem(Book71Item, checkValue[1], type, 1);
         GetBookItem(Book72Item, checkValue[2], type, 2);
     }
-#endif
 }
 
 void BOOK::CheckItemGet08()
 {
-#ifdef VERSION_PAL
-    if (wait == 1 || bookItemWait) {
-#else
     if (wait == 1) {
-#endif
         if (isSubWinOpen) {
             if (isSubWinOpen == 1) {
                 GetBookItem(Book80Item, checkValue[0], type, 0);
@@ -3725,11 +2249,7 @@ void BOOK::PadControl08()
                 if (!sel) {
                     ccSeOn(0x10);
                     BookOfs[type * 3] = 40;
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                    BookOfs[type * 3 + 1] = 16;
-#else
                     BookOfs[type * 3 + 1] = 17;
-#endif
                     BookOfs[type * 3 + 2] = 13;
                     isSubWinOpen = 1;
                     wait = 15;
@@ -3740,16 +2260,8 @@ void BOOK::PadControl08()
                     InitScroll(&scrollInfo, 8, 16);
 
                     ccSeOn(0x10);
-#ifdef VERSION_JP
-                    BookOfs[type * 3] = 30;
-                    BookOfs[type * 3 + 1] = 19;
-#elif defined(VERSION_KR)
-                    BookOfs[type * 3] = 40;
-                    BookOfs[type * 3 + 1] = 20;
-#else
                     BookOfs[type * 3] = 40;
                     BookOfs[type * 3 + 1] = 17;
-#endif
                     BookOfs[type * 3 + 2] = 12;
                     isSubWinOpen = 2;
                     wait = 15;
@@ -3767,11 +2279,7 @@ void BOOK::PadControl08()
                 win->InitCursol(0);
                 ccSeOn(0x13);
                 BookOfs[type * 3] = 80;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                BookOfs[type * 3 + 1] = 13;
-#else
                 BookOfs[type * 3 + 1] = 12;
-#endif
                 BookOfs[type * 3 + 2] = 4;
                 isSubWinOpen = 0;
 
@@ -3788,19 +2296,11 @@ void BOOK::PadControl08()
         if (!wait) {
             if (!sel) {
                 if (ccSys->pad[0].push & saveData->assignPADcancel) {
-#ifdef VERSION_JP
-                    sel = 0;
-#else
                     sel = 1;
-#endif
                     win->InitCursol(0);
                     ccSeOn(0x13);
                     BookOfs[type * 3] = 80;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                    BookOfs[type * 3 + 1] = 13;
-#else
                     BookOfs[type * 3 + 1] = 12;
-#endif
                     BookOfs[type * 3 + 2] = 4;
                     isSubWinOpen = 0;
                     cancelFlag = 1;
@@ -3836,11 +2336,7 @@ void BOOK::PadControl08()
                     sel = 1;
                     ccSeOn(0x13);
                     BookOfs[type * 3] = 80;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                    BookOfs[type * 3 + 1] = 13;
-#else
                     BookOfs[type * 3 + 1] = 12;
-#endif
                     BookOfs[type * 3 + 2] = 4;
                     isSubWinOpen = 0;
                     win->InitCursol(0);
@@ -3881,21 +2377,11 @@ void BOOK::PadControl08()
 // Ryu Book II: magic portal counts
 void BOOK::Disp02()
 {
-#ifdef VERSION_PAL
-    static char* longestLabel = "All dungeon portals opened:"; // the numbers line up after it
     int x;
-#elif defined(VERSION_US) || defined(VERSION_KR)
-    int x;
-#endif
     int y;
-#ifdef VERSION_JP
-    int num;
-    int x;
-#else
     int num0;
     int num1;
     int num2;
-#endif
     char s0[128];
     char s1[128];
     char help[128];
@@ -3920,15 +2406,9 @@ void BOOK::Disp02()
         curY = y;
     }
 
-#ifdef VERSION_JP
-    num = saveData->GetCircleCount();
-
-    checkValue[0] = CheckBookLimit(0, num);
-#else
     num0 = saveData->GetCircleCount();
 
     checkValue[0] = CheckBookLimit(0, num0);
-#endif
 
     msg[1]->SetDrawPos(x, y);
     if (countOver) {
@@ -3939,15 +2419,7 @@ void BOOK::Disp02()
     }
     msg[1]->Disp(bookMagicCircleMsg);
 
-#ifdef VERSION_JP
-    msg[2]->SetDrawPos(x + strlen(bookMagicCircleAllOpenMsg) / 2 * 14, y);
-#elif defined(VERSION_KR)
-    msg[2]->SetDrawPos(x + strlen(bookMagicCircleAllOpenMsg2) / 2 * 14, y);
-#elif defined(VERSION_PAL)
-    msg[2]->SetDrawPos(x + ccKanjiStrWidth(longestLabel, 0) + 28, y);
-#else
     msg[2]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y);
-#endif
 
     if (countOver) {
         msg[1]->SetColor(18);
@@ -3955,54 +2427,23 @@ void BOOK::Disp02()
     else {
         msg[1]->SetColor(7);
     }
-
-#ifdef VERSION_JP
-    sprintf(s0, "%5d", num);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_KR)
-    sprintf(s0, "%5d", num0);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_PAL)
-    sprintf(s0, "%5d", num0);
-    strcpy(s1, (char*)s0);
-
-    SetKanjiType(msg[2], 1);
-#else
     sprintf(s0, bookFmtInt5, num0);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
-#endif
 
     if (countOver) {
         msg[2]->SetColor(18);
     }
     msg[2]->Disp(s1);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[2], 0);
-#elif defined(VERSION_US)
     msg[2]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-#ifdef VERSION_JP
-                sprintf(s0, "%d", num);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_KR)
-                sprintf(s0, "%d", num0);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_PAL)
-                sprintf(s0, "%d", num0);
-                strcpy(s1, (char*)s0);
-#else
                 sprintf(s0, bookFmtInt, num0);
                 strcpy(s1, (char*)s0);
-#endif
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
                 strcat(help, s1);
@@ -4011,11 +2452,7 @@ void BOOK::Disp02()
                 DispBookHelp(this, &BookHelp20);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -4026,16 +2463,9 @@ void BOOK::Disp02()
         curX = x;
         curY = y + 20;
     }
-
-#ifdef VERSION_JP
-    num = saveData->circleCompleteFieldCount;
-
-    checkValue[1] = CheckBookLimit(1, num);
-#else
     num1 = saveData->circleCompleteFieldCount;
 
     checkValue[1] = CheckBookLimit(1, num1);
-#endif
 
     msg[3]->SetDrawPos(x, y + 20);
     if (countOver) {
@@ -4046,33 +2476,12 @@ void BOOK::Disp02()
     }
     msg[3]->Disp(bookMagicCircleAllOpenMsg);
 
-#ifdef VERSION_JP
-    msg[4]->SetDrawPos(x + strlen(bookMagicCircleAllOpenMsg) / 2 * 14, y + 20);
-
-    sprintf(s0, "%5d", num);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_KR)
-    msg[4]->SetDrawPos(x + strlen(bookMagicCircleAllOpenMsg2) / 2 * 14, y + 20);
-
-    sprintf(s0, "%5d", num1);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_PAL)
-    msg[4]->SetDrawPos(x + ccKanjiStrWidth(longestLabel, 0) + 28, y + 20);
-
-    sprintf(s0, "%5d", num1);
-    strcpy(s1, (char*)s0);
-
-    SetKanjiType(msg[4], 1);
-#else
     msg[4]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y + 20);
 
     sprintf(s0, bookFmtInt5, num1);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[4], 1);
-#endif
 
     if (countOver) {
         msg[4]->SetColor(18);
@@ -4082,28 +2491,13 @@ void BOOK::Disp02()
     }
     msg[4]->Disp(s1);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[4], 0);
-#elif defined(VERSION_US)
     msg[4]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-#ifdef VERSION_JP
-                sprintf(s0, "%d", num);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_KR)
-                sprintf(s0, "%d", num1);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_PAL)
-                sprintf(s0, "%d", num1);
-                strcpy(s1, (char*)s0);
-#else
                 sprintf(s0, bookFmtInt, num1);
                 strcpy(s1, (char*)s0);
-#endif
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
                 strcat(help, s1);
@@ -4112,11 +2506,7 @@ void BOOK::Disp02()
                 DispBookHelp(this, &BookHelp21);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -4127,16 +2517,9 @@ void BOOK::Disp02()
         curX = x;
         curY = y + 40;
     }
-
-#ifdef VERSION_JP
-    num = saveData->circleCompleteDungeonCount;
-
-    checkValue[2] = CheckBookLimit(2, num);
-#else
     num2 = saveData->circleCompleteDungeonCount;
 
     checkValue[2] = CheckBookLimit(2, num2);
-#endif
 
     msg[5]->SetDrawPos(x, y + 40);
     if (countOver) {
@@ -4147,33 +2530,12 @@ void BOOK::Disp02()
     }
     msg[5]->Disp(bookMagicCircleAllOpenMsg2);
 
-#ifdef VERSION_JP
-    msg[6]->SetDrawPos(x + strlen(bookMagicCircleAllOpenMsg) / 2 * 14, y + 40);
-
-    sprintf(s0, "%5d", num);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_KR)
-    msg[6]->SetDrawPos(x + strlen(bookMagicCircleAllOpenMsg2) / 2 * 14, y + 40);
-
-    sprintf(s0, "%5d", num2);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_PAL)
-    msg[6]->SetDrawPos(x + ccKanjiStrWidth(longestLabel, 0) + 28, y + 40);
-
-    sprintf(s0, "%5d", num2);
-    strcpy(s1, (char*)s0);
-
-    SetKanjiType(msg[6], 1);
-#else
     msg[6]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y + 40);
 
     sprintf(s0, bookFmtInt5, num2);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[6], 1);
-#endif
 
     if (countOver) {
         msg[6]->SetColor(18);
@@ -4183,28 +2545,13 @@ void BOOK::Disp02()
     }
     msg[6]->Disp(s1);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[6], 0);
-#elif defined(VERSION_US)
     msg[6]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 2) {
             if (!countOver) {
-#ifdef VERSION_JP
-                sprintf(s0, "%d", num);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_KR)
-                sprintf(s0, "%d", num2);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_PAL)
-                sprintf(s0, "%d", num2);
-                strcpy(s1, (char*)s0);
-#else
                 sprintf(s0, bookFmtInt, num2);
                 strcpy(s1, (char*)s0);
-#endif
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
                 strcat(help, s1);
@@ -4213,11 +2560,7 @@ void BOOK::Disp02()
                 DispBookHelp(this, &BookHelp22);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -4277,52 +2620,27 @@ static inline int TradeComplete(CHARINFO* data)
     return 999999999;
 }
 
-#ifdef VERSION_JP
 static inline int ListX(int type)
 {
     return BOOK_WIN_X(type) + 28;
 }
-
-static inline int ListY(int type)
-{
-    return BookOfs[type * 3] + 50;
-}
-#elif defined(VERSION_US) || defined(VERSION_PAL)
-static inline int ListX(int type)
-{
-    return BOOK_WIN_X(type) + 28;
-}
-#endif
 
 static inline ccKanji** ListMessages(BOOK* book)
 {
     return book->msg;
 }
 
-#ifdef VERSION_JP
-// Width of full-width text in the 14-pixel font
-static inline int TextWidth(char* s)
-{
-    return strlen(s) / 2 * 14;
-}
-#endif
-
 ccMsgData BookHelp30 = { 0x100, 0 };
 
 // Ryu Book III: characters, trade counts; sub-window lists items
 void BOOK::Disp03()
 {
-#ifdef VERSION_PAL
-    static char* longestLabel = "Total Number of Trades:"; // the numbers line up after it
-#endif
     int i;
     int x;
     int y;
     int num;
     int tradeNum;
-#ifndef VERSION_KR
     int charNum;
-#endif
     char s0[128];
     char s1[128];
     char help[128];
@@ -4337,19 +2655,9 @@ void BOOK::Disp03()
     title->SetColor(7);
     title->Disp(bookTitle3);
 
-#ifdef VERSION_JP
-    x = ListX(type);
-
-    y = ListY(type);
-#elif defined(VERSION_KR)
-    x = BOOK_WIN_X(type) + 28;
-
-    y = BookOfs[type * 3] + 50;
-#else
     x = ListX(type);
 
     y = BookOfs[type * 3] + 50;
-#endif
 
     if (!isSubWinOpen) {
         y += 60;
@@ -4360,8 +2668,8 @@ void BOOK::Disp03()
         }
 
         for (i = 0; i < scrollInfo.pageIndexNum; i++) {
-            ccKanji*& message = ListMessages(this)[i]; // FAKEMATCH: keeps the slot across draw calls
-            message->SetDrawPos(x, y);
+            ccKanji*& message = ListMessages(this)[i];
+            message->SetDrawPos(x, y); // FAKEMATCH: keeps the slot across draw calls
             message->SetColor(7);
             if (charData[i + scrollInfo.pageTop].isFriend == -1) {
                 message->SetColor(16);
@@ -4372,55 +2680,27 @@ void BOOK::Disp03()
                 curY = y;
             }
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            sprintf(s0, "%.2d:%s", i + scrollInfo.pageTop + 1, charData[i + scrollInfo.pageTop].name);
-            hankaku2zenkaku(s0, s1);
-            message->Disp(s1);
-
-            msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x + 168, y);
-#else
             sprintf(s0, "     %s", charData[i + scrollInfo.pageTop].name);
             strcpy(s1, (char*)s0);
             message->Disp(s1);
 
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x, y);
-#endif
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
             if (charData[i + scrollInfo.pageTop].isFriend == -1) {
                 msg[i + scrollInfo.pageIndexNum]->SetColor(16);
             }
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            sprintf(s0, "%2d", charData[i + scrollInfo.pageTop].tradeNum);
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCnt0);
-#else
             sprintf(s0, "%.2d:                       %2d", i + scrollInfo.pageTop + 1, charData[i + scrollInfo.pageTop].tradeNum);
             strcpy(s1, (char*)s0);
             SetKanjiType(msg[i + scrollInfo.pageIndexNum], 1);
-#endif
             msg[i + scrollInfo.pageIndexNum]->Disp(s1);
-#ifdef VERSION_PAL
-            SetKanjiType(msg[i + scrollInfo.pageIndexNum], 0);
-#elif defined(VERSION_US)
             msg[i + scrollInfo.pageIndexNum]->kt = 0;
-#endif
 
             y += 20;
         }
 
         now = scrollInfo.allIndex;
 
-#ifdef VERSION_KR
-        num = CountChar(charData);
-
-        checkValue[0] = CheckBookLimit(0, num);
-        if (volumeNum == 4 && num == 76) {
-            countOver = 1;
-        }
-
-        y = BookOfs[type * 3] + 50;
-#else
         charNum = CountChar(charData);
 
         checkValue[0] = CheckBookLimit(0, charNum);
@@ -4428,12 +2708,7 @@ void BOOK::Disp03()
             countOver = 1;
         }
 
-#ifdef VERSION_JP
-        y = ListY(type);
-#else
         y = BookOfs[type * 3] + 50;
-#endif
-#endif
         if (sel == 0) {
             curX = x;
             curY = y;
@@ -4446,20 +2721,9 @@ void BOOK::Disp03()
             msg[scrollInfo.pageIndexNum * 2]->SetColor(7);
         }
         msg[scrollInfo.pageIndexNum * 2]->Disp(bookCharList);
-#ifdef VERSION_JP
-        num = 42;
-        msg[scrollInfo.pageIndexNum * 2 + 1]->SetDrawPos(x + TextWidth(bookCharList) + num, y);
-#elif defined(VERSION_KR)
-        msg[scrollInfo.pageIndexNum * 2 + 1]->SetDrawPos(x + strlen(bookCharList) / 2 * 14 + 42, y);
-#elif defined(VERSION_PAL)
-        num = 0;
-
-        msg[scrollInfo.pageIndexNum * 2 + 1]->SetDrawPos(x + ccKanjiStrWidth(longestLabel, 0) + num, y);
-#else
         num = 0;
 
         msg[scrollInfo.pageIndexNum * 2 + 1]->SetDrawPos(x + ccKanjiStrWidth(bookTradeTotal, 0) + num, y);
-#endif
 
         if (countOver) {
             msg[scrollInfo.pageIndexNum * 2 + 1]->SetColor(18);
@@ -4467,57 +2731,28 @@ void BOOK::Disp03()
         else {
             msg[scrollInfo.pageIndexNum * 2 + 1]->SetColor(7);
         }
-
-#ifdef VERSION_JP
-        itoa(s0, charNum);
-
-        strcat(s0, "／７６");
-        hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_KR)
-        itoa(s0, num);
-
-        strcat(s0, "／７６");
-        hankaku2zenkaku(s0, s1);
-#else
         itoa(s0, charNum);
 
         strcat(s0, "/76");
         SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 1], 1);
 
         strcpy(s1, (char*)s0);
-#endif
         msg[scrollInfo.pageIndexNum * 2 + 1]->Disp(s1);
 
-#ifdef VERSION_PAL
-        SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 1], 0);
-#elif defined(VERSION_US)
         msg[scrollInfo.pageIndexNum * 2 + 1]->kt = 0;
-#endif
 
         if (helpDisp) {
             if (sel == 0) {
                 if (!countOver) {
-#ifdef VERSION_JP
-                    sprintf(s0, "%s%d%s", bookCharMsg0, charNum, bookCharMsg1);
-                    hankaku2zenkaku(s0, help);
-#elif defined(VERSION_KR)
-                    sprintf(s0, "%s%d%s", bookCharMsg0, num, bookCharMsg1);
-                    hankaku2zenkaku(s0, help);
-#else
                     sprintf(s0, bookFmtStrIntStr, bookCharMsg0, charNum, bookCharMsg1);
                     strcpy(help, (char*)s0);
-#endif
                     BookHelp30.str[1] = help;
                     BookHelp30.str[2] = 0;
                     BookHelp30.str[3] = 0;
                     DispBookHelp(this, &BookHelp30);
                 }
                 else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                    BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                     BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                     DispBookHelp(this, &BookCounterStopHelpMsg);
                 }
@@ -4556,15 +2791,7 @@ void BOOK::Disp03()
         }
         msg[scrollInfo.pageIndexNum * 2 + 2]->Disp(bookTradeTotal);
 
-#ifdef VERSION_JP
-        msg[scrollInfo.pageIndexNum * 2 + 3]->SetDrawPos(x + TextWidth(bookTradeTotal) + 14, y + 20);
-#elif defined(VERSION_KR)
-        msg[scrollInfo.pageIndexNum * 2 + 3]->SetDrawPos(x + strlen(bookTradeTotal) / 2 * 14 + 14, y + 20);
-#elif defined(VERSION_PAL)
-        msg[scrollInfo.pageIndexNum * 2 + 3]->SetDrawPos(x + ccKanjiStrWidth(longestLabel, 0) + 24, y + 20);
-#else
         msg[scrollInfo.pageIndexNum * 2 + 3]->SetDrawPos(x + ccKanjiStrWidth(bookTradeTotal, 0) + 24, y + 20);
-#endif
 
         if (countOver) {
             msg[scrollInfo.pageIndexNum * 2 + 3]->SetColor(18);
@@ -4574,82 +2801,34 @@ void BOOK::Disp03()
         }
         sprintf(s0, "%4d", tradeNum);
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        strcat(s0, bookCnt0);
-        hankaku2zenkaku(s0, s1);
-#else
         SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 3], 1);
 
         strcpy(s1, (char*)s0);
-#endif
         msg[scrollInfo.pageIndexNum * 2 + 3]->Disp(s1);
 
-#ifdef VERSION_PAL
-        SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 3], 0);
-#elif defined(VERSION_US)
         msg[scrollInfo.pageIndexNum * 2 + 3]->kt = 0;
-#endif
 
         if (helpDisp) {
             if (sel == 1) {
                 if (!countOver) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                    sprintf(s0, "%s%d%s", bookTradeMsg0, tradeNum, bookTradeMsg1);
-                    hankaku2zenkaku(s0, help);
-#else
                     sprintf(s0, bookFmtStrIntStr, bookTradeMsg0, tradeNum, bookTradeMsg1);
                     strcpy(help, (char*)s0);
-#endif
                     BookHelp30.str[1] = help;
                     BookHelp30.str[2] = 0;
                     BookHelp30.str[3] = 0;
                     DispBookHelp(this, &BookHelp30);
                 }
                 else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                    BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                     BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                     DispBookHelp(this, &BookCounterStopHelpMsg);
                 }
             }
         }
 
-#ifdef VERSION_KR
-        num = charData[now].tradeNum;
-#else
         charNum = charData[now].tradeNum;
-#endif
         if (helpDisp) {
             if (sel == 2) {
-#ifdef VERSION_PAL
-                itoa_ns(s0, charNum);
-                strcpy(s1, (char*)s0);
-
-                if (bookTradeName) {
-                    strcpy(help, bookTradeMsg2);
-                    strcat(help, s1);
-                    strcat(help, bookTradeMsg3);
-                    strcpy(s1, bookTradeName);
-                    strcat(s1, charData[now].name);
-                    strcat(s1, bookPeriodStr);
-                    BookHelp30.str[1] = help;
-                    BookHelp30.str[2] = s1;
-                    BookHelp30.str[3] = bookCharMsg2;
-                }
-                else {
-                    strcpy(help, bookTradeMsg2);
-                    strcat(help, s1);
-                    strcat(help, bookTradeMsg3);
-                    strcat(help, charData[now].name);
-                    strcat(help, bookPeriodStr);
-                    BookHelp30.str[1] = help;
-                    BookHelp30.str[2] = bookCharMsg2;
-                    BookHelp30.str[3] = 0;
-                }
-#elif defined(VERSION_US)
                 itoa_ns(s0, charNum);
                 strcpy(s1, (char*)s0);
 
@@ -4661,44 +2840,18 @@ void BOOK::Disp03()
                 BookHelp30.str[1] = help;
                 BookHelp30.str[2] = bookCharMsg2;
                 BookHelp30.str[3] = 0;
-#else
-#ifdef VERSION_JP
-                itoa_ns(s0, charNum);
-#else
-                itoa_ns(s0, num);
-#endif
-                hankaku2zenkaku(s0, s1);
-
-                strcpy(help, charData[now].name);
-                strcat(help, bookTradeMsg2);
-                strcat(s1, bookTradeMsg3);
-                BookHelp30.str[1] = help;
-                BookHelp30.str[2] = s1;
-                BookHelp30.str[3] = bookCharMsg2;
-#endif
 
                 if (!msgDispFlag) {
                     ccMsg->DispMsg(&BookHelp30, 0);
 
-#ifdef VERSION_PAL
-                    button->SetPos(71.0f, 396.0f);
-#elif defined(VERSION_US)
                     button->SetPos(71.0f, 396.0f);
                     button->DispButton(3);
-#else
-                    button->SetPos(61.0f, 416.0f);
-                    button->DispButton(0);
-#endif
                 }
             }
         }
 
         win->SetDrawPos(BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 90);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        win->DispLineH(12);
-#else
         win->DispLineH(13);
-#endif
     }
     else {
         msg[1]->SetDrawPos(x, y);
@@ -4706,11 +2859,7 @@ void BOOK::Disp03()
         msg[1]->Disp(charData[now].name);
 
         if (charData[now].isOnline > 0) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            msg[2]->SetDrawPos(x + 126, y);
-#else
             msg[2]->SetDrawPos(x + 196, y);
-#endif
 
             msg[2]->SetColor(2);
             msg[2]->Disp(bookOnLine);
@@ -4744,17 +2893,9 @@ void BOOK::Disp03()
         BookHelp30.str[2] = 0;
         BookHelp30.str[3] = 0;
         ccMsg->DispMsg(&BookHelp30, 0);
-#ifdef VERSION_PAL
-        button->SetPos(71.0f, 372.0f);
-#elif defined(VERSION_US)
         button->SetPos(71.0f, 372.0f);
 
         button->DispButton(0);
-#else
-        button->SetPos(61.0f, 372.0f);
-
-        button->DispButton(3);
-#endif
     }
 }
 
@@ -4801,20 +2942,13 @@ void BOOK::Disp04()
     int num;
     int id;
     int category;
-#ifndef VERSION_KR
     int enemyNum;
-#endif
     int killNum;
     int hp;
     int sp;
     char s0[128];
     char s1[128];
     char help[128];
-#ifdef VERSION_PAL
-#if LANGUAGE == LANGUAGE_ITALIAN
-    char help1[128];
-#endif
-#endif
     memset(s0, 0, 128);
     memset(s1, 0, 128);
     memset(help, 0, 128);
@@ -4825,26 +2959,16 @@ void BOOK::Disp04()
     title->SetColor(7);
     title->Disp(bookTitle4);
 
-#ifdef VERSION_JP
-    x = ListX(type);
-
-    y = ListY(type);
-#elif defined(VERSION_KR)
-    x = BOOK_WIN_X(type) + 28;
-
-    y = BookOfs[type * 3] + 50;
-#else
     x = ListX(type);
 
     y = BookOfs[type * 3] + 50;
-#endif
 
     if (!isSubWinOpen) {
         y += 40;
 
         for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
-            ccKanji*& message = ListMessages(this)[i]; // FAKEMATCH: keeps the slot across draw calls
-            message->SetDrawPos(x, y);
+            ccKanji*& message = ListMessages(this)[i];
+            message->SetDrawPos(x, y); // FAKEMATCH: keeps the slot across draw calls
             message->SetColor(7);
             if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
                 message->SetColor(16);
@@ -4855,62 +2979,30 @@ void BOOK::Disp04()
                 curY = y;
             }
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            sprintf(s0, "%.3d:%s", i + scrollInfo.pageTop, enemyData[i + scrollInfo.pageTop - 1].name);
-            hankaku2zenkaku(s0, s1);
-            message->Disp(s1);
-
-            msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x + 182, y);
-#else
             sprintf(s0, "      %s", enemyData[i + scrollInfo.pageTop - 1].name);
             message->Disp(s0);
 
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x, y);
-#endif
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
             if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
                 msg[i + scrollInfo.pageIndexNum]->SetColor(16);
             }
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            sprintf(s0, "%2d", enemyData[i + scrollInfo.pageTop - 1].killCnt);
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCnt0);
-#else
             sprintf(s0, "%.3d:                      %2d", i + scrollInfo.pageTop, enemyData[i + scrollInfo.pageTop - 1].killCnt);
             strcpy(s1, (char*)s0);
             SetKanjiType(msg[i + scrollInfo.pageIndexNum], 1);
-#endif
             msg[i + scrollInfo.pageIndexNum]->Disp(s1);
-#ifdef VERSION_PAL
-            SetKanjiType(msg[i + scrollInfo.pageIndexNum], 0);
-#elif defined(VERSION_US)
             msg[i + scrollInfo.pageIndexNum]->kt = 0;
-#endif
 
             y += 20;
         }
         now = scrollInfo.allIndex;
 
-#ifdef VERSION_JP
-        enemyNum = CountEnemy(enemyData);
-
-        checkValue[0] = CheckBookLimit(0, enemyNum);
-
-        y = ListY(type);
-#elif defined(VERSION_KR)
-        num = CountEnemy(enemyData);
-
-        checkValue[0] = CheckBookLimit(0, num);
-
-        y = BookOfs[type * 3] + 50;
-#else
         enemyNum = CountEnemy(enemyData);
 
         checkValue[0] = CheckBookLimit(0, enemyNum);
 
         y = BookOfs[type * 3] + 50;
-#endif
 
         killNum = EnemyComplete(enemyData);
         checkValue[1] = EnemyComplete(enemyData);
@@ -4931,33 +3023,11 @@ void BOOK::Disp04()
             msg[0]->SetColor(18);
         }
 
-#ifdef VERSION_JP
-        sprintf(s0, "%s%4d/%d", bookEnemyList, enemyNum, 303);
-        hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_KR)
-        sprintf(s0, "%s%4d/%d", bookEnemyList, num, 303);
-        hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_PAL)
-        sprintf(s0, "%s", bookEnemyList);
-        strcpy(s1, (char*)s0);
-        SetKanjiType(msg[0], 1);
-#else
         sprintf(s0, "%s       %4d/%d", bookEnemyList, enemyNum, 303);
         strcpy(s1, (char*)s0);
         SetKanjiType(msg[0], 1);
-#endif
         msg[0]->Disp(s1);
-
-#ifdef VERSION_PAL
-        msg[0]->SetDrawPos(x, y);
-        sprintf(s0, "                    %4d/%d", enemyNum, 303);
-        strcpy(s1, (char*)s0);
-        SetKanjiType(msg[0], 1);
-        msg[0]->Disp(s1);
-        SetKanjiType(msg[0], 0);
-#elif defined(VERSION_US)
         msg[0]->kt = 0;
-#endif
 
         if (sel == 0) {
             curX = x;
@@ -4967,34 +3037,17 @@ void BOOK::Disp04()
         if (helpDisp) {
             if (sel == 0) {
                 if (!countOver) {
-#ifdef VERSION_JP
-                    sprintf(s0, "%s%d%s", bookEnemyListMsg0, enemyNum, bookEnemyListMsg1);
-                    hankaku2zenkaku(s0, help);
-#elif defined(VERSION_KR)
-                    BookHelp40.emode = 0x100;
-                    sprintf(s0, "%s%d%s", bookEnemyListMsg0, num, bookEnemyListMsg1);
-                    hankaku2zenkaku(s0, help);
-#else
                     BookHelp40.emode = 0x100;
                     sprintf(s0, bookFmtStrIntStr, bookEnemyListMsg0, enemyNum, bookEnemyListMsg1);
                     strcpy(help, (char*)s0);
-#endif
                     BookHelp40.str[1] = help;
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                    BookHelp40.str[2] = 0;
-#else
                     BookHelp40.str[2] = bookEnemyListMsg2;
-#endif
 
                     BookHelp40.str[3] = 0;
                     DispBookHelp(this, &BookHelp40);
                 }
                 else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                    BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                     BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                     DispBookHelp(this, &BookCounterStopHelpMsg);
                 }
@@ -5005,26 +3058,6 @@ void BOOK::Disp04()
             if (sel != 0) {
                 num = enemyData[now].killCnt;
                 itoa_ns(s0, num);
-#ifdef VERSION_PAL
-                strcpy(s1, (char*)s0);
-
-                BookHelp40.emode = 0x100;
-                strcpy(help, bookEnemySlainMsg0);
-                strcat(help, enemyData[now].name);
-                strcat(help, " ");
-                strcat(help, s1);
-#if LANGUAGE == LANGUAGE_ITALIAN
-                strcpy(help1, bookEnemySlainMsg1);
-                BookHelp40.str[1] = help;
-                BookHelp40.str[2] = help1;
-                BookHelp40.str[3] = bookCharMsg2;
-#else
-                strcat(help, bookEnemySlainMsg1);
-                BookHelp40.str[1] = help;
-                BookHelp40.str[2] = bookCharMsg2;
-                BookHelp40.str[3] = 0;
-#endif
-#elif defined(VERSION_US)
                 strcpy(s1, (char*)s0);
 
                 BookHelp40.emode = 0x100;
@@ -5036,31 +3069,10 @@ void BOOK::Disp04()
                 BookHelp40.str[1] = help;
                 BookHelp40.str[2] = bookCharMsg2;
                 BookHelp40.str[3] = 0;
-#else
-                hankaku2zenkaku(s0, s1);
-
-#ifdef VERSION_KR
-                BookHelp40.emode = 0x100;
-#endif
-
-                strcpy(help, enemyData[now].name);
-                strcat(help, bookEnemySlainMsg0);
-                strcat(s1, bookEnemySlainMsg1);
-                BookHelp40.str[1] = help;
-                BookHelp40.str[2] = s1;
-                BookHelp40.str[3] = bookCharMsg2;
-#endif
 
                 ccMsg->DispMsg(&BookHelp40, 0);
-#ifdef VERSION_PAL
-                button->SetPos(71.0f, 396.0f);
-#elif defined(VERSION_US)
                 button->SetPos(71.0f, 396.0f);
                 button->DispButton(3);
-#else
-                button->SetPos(61.0f, 416.0f);
-                button->DispButton(0);
-#endif
             }
         }
 
@@ -5084,11 +3096,7 @@ void BOOK::Disp04()
         msg[4]->SetDrawPos(x + 56, y + 60);
         msg[4]->SetColor(7);
         itoa(s0, enemyTbl[now].param.base.level);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        hankaku2zenkaku(s0, s1);
-#else
         strcpy(s1, (char*)s0);
-#endif
         msg[4]->Disp(s1);
 
         msg[5]->SetDrawPos(x, y + 80);
@@ -5110,19 +3118,11 @@ void BOOK::Disp04()
             s0[3] = cheatHpStr[hp];
             s0[4] = 0;
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            hankaku2zenkaku2(s0, s1);
-#else
             strcpy(s1, (char*)s0);
-#endif
         }
         else {
             itoa(s0, hp);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            hankaku2zenkaku(s0, s1);
-#else
             strcpy(s1, (char*)s0);
-#endif
         }
         msg[6]->Disp(s1);
 
@@ -5138,11 +3138,7 @@ void BOOK::Disp04()
         }
         itoa(s0, sp);
         itoa(s0, sp);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        hankaku2zenkaku(s0, s1);
-#else
         strcpy(s1, (char*)s0);
-#endif
         msg[8]->Disp(s1);
 
         msg[9]->SetDrawPos(x, y + 140);
@@ -5152,21 +3148,13 @@ void BOOK::Disp04()
         msg[10]->SetDrawPos(x, y + 160);
         msg[10]->SetColor(7);
         if (enemyTbl[now].param.base.id == 203 || enemyTbl[now].param.base.id == 204 || enemyTbl[now].param.base.id == 205 || enemyTbl[now].param.base.id == 206) {
-            msg[10]->Disp(bookUnknown);
+            msg[10]->Disp(bookEnemyUnknown);
         }
         else if (enemyTbl[now].skill.mag0) {
             msg[10]->Disp(skillTbl[enemyTbl[now].skill.mag0].name);
         }
         else {
-#ifdef VERSION_PAL
-#if LANGUAGE == LANGUAGE_ITALIAN
-            msg[10]->Disp(bookNoSkill);
-#else
             msg[10]->Disp(bookNothing);
-#endif
-#else
-            msg[10]->Disp(bookNothing);
-#endif
         }
 
         msg[11]->SetDrawPos(x, y + 180);
@@ -5175,19 +3163,9 @@ void BOOK::Disp04()
             msg[11]->Disp(skillTbl[enemyTbl[now].skill.mag1].name);
         }
 
-#ifdef VERSION_JP
-        x = ListX(type);
-
-        y = ListY(type);
-#elif defined(VERSION_KR)
-        x = BOOK_WIN_X(type) + 28;
-
-        y = BookOfs[type * 3] + 50;
-#else
         x = ListX(type);
 
         y = BookOfs[type * 3] + 50;
-#endif
 
         msg[12]->SetDrawPos(x + 126, y + 40);
         msg[12]->SetColor(7);
@@ -5221,11 +3199,7 @@ void BOOK::Disp04()
 
         x = BOOK_WIN_X(type) + 35;
         y = BookOfs[type * 3] + 250;
-#ifdef VERSION_PAL
-        msg[16]->SetDrawPos(x - 16, y);
-#else
         msg[16]->SetDrawPos(x, y);
-#endif
         msg[16]->SetColor(18);
         if (enemyTbl[now].param.maxPP == -1) {
             msg[16]->Disp(bookEnemyWeak0);
@@ -5244,76 +3218,33 @@ void BOOK::Disp04()
             short* id = saveData->GetEnemyKillArea(now);
 
             strcpy(s0, "#B");
-#ifdef VERSION_PAL
-            strcat(s0, " ");
-#endif
 
             strcat(s0, bookServer[id[0]]);
 
-#ifdef VERSION_US
             strcat(s0, bookSpaceStr);
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
-            strcat(s0, " ");
-#endif
 
             wordparam = worldman->GetWordParamPtr(id[1]);
             strcat(s0, wordparam->word);
-
-#ifdef VERSION_US
             strcat(s0, bookSpaceStr);
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
-            strcat(s0, " ");
-#endif
 
             wordparam = worldman->GetWordParamPtr(id[2]);
             strcat(s0, wordparam->word);
-
-#ifdef VERSION_US
             strcat(s0, bookSpaceStr);
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
-            strcat(s0, " ");
-#endif
 
             wordparam = worldman->GetWordParamPtr(id[3]);
             strcat(s0, wordparam->word);
 
             strcat(s0, "#W");
         }
-
-#ifdef VERSION_JP
-        BookHelp40.str[1] = s0;
-        BookHelp40.str[2] = bookEnemyEncountMsg0;
-
-        BookHelp40.str[3] = bookBackMsg;
-#elif defined(VERSION_KR)
-        BookHelp40.emode = 0x100;
-        BookHelp40.str[2] = s0;
-
-        BookHelp40.str[3] = bookBackMsg;
-#elif defined(VERSION_PAL)
-        strcpy(s1, " ");
-        strcat(s1, bookBackMsg);
-        BookHelp40.emode = 0x1100;
-        BookHelp40.str[2] = s0;
-        BookHelp40.str[3] = s1;
-#else
         strcpy(s1, bookSpaceStr);
         strcat(s1, bookBackMsg);
         BookHelp40.emode = 0x1100;
         BookHelp40.str[2] = s0;
         BookHelp40.str[3] = s1;
-#endif
         ccMsg->DispMsg(&BookHelp40, 0);
 
-#ifdef VERSION_PAL
-        button->SetPos(55.0f, 416.0f);
-#elif defined(VERSION_US)
         button->SetPos(55.0f, 416.0f);
         button->DispButton(0);
-#else
-        button->SetPos(61.0f, 416.0f);
-        button->DispButton(3);
-#endif
     }
 }
 
@@ -5363,32 +3294,13 @@ void BOOK::Disp05()
             curY = y;
         }
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        msg[i]->SetDrawPos(x, y);
-
-        msg[i]->SetColor(7);
-#else
         msg[i + 1]->SetDrawPos(x, y);
 
         msg[i + 1]->SetColor(7);
-#endif
         if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            msg[i]->SetColor(0);
-#else
             msg[i + 1]->SetColor(0);
-#endif
         }
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        msg[i]->Disp(charData[i + scrollInfo.pageTop - 1].name);
-
-        msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x + 168, y);
-        sprintf(s0, "%7d", charData[i + scrollInfo.pageTop - 1].present);
-        hankaku2zenkaku(s0, s1);
-        strcat(s1, bookGP);
-        msg[i + scrollInfo.pageIndexNum]->SetColor(7);
-#else
         msg[i + 1]->Disp(charData[i + scrollInfo.pageTop - 1].name);
 
         msg[i + scrollInfo.pageIndexNum + 1]->SetDrawPos(x + 154, y);
@@ -5396,26 +3308,13 @@ void BOOK::Disp05()
         strcpy(s1, (char*)s0);
         strcat(s1, bookGP);
         msg[i + scrollInfo.pageIndexNum + 1]->SetColor(7);
-#endif
         if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            msg[i + scrollInfo.pageIndexNum]->SetColor(0);
-#else
             msg[i + scrollInfo.pageIndexNum + 1]->SetColor(0);
-#endif
         }
 
-#ifdef VERSION_PAL
-        SetKanjiType(msg[i + scrollInfo.pageIndexNum + 1], 1);
-        msg[i + scrollInfo.pageIndexNum + 1]->Disp(s1);
-        SetKanjiType(msg[i + scrollInfo.pageIndexNum + 1], 0);
-#elif defined(VERSION_US)
         SetKanjiType(msg[i + scrollInfo.pageIndexNum + 1], 1);
         msg[i + scrollInfo.pageIndexNum + 1]->Disp(s1);
         msg[i + scrollInfo.pageIndexNum + 1]->kt = 0;
-#else
-        msg[i + scrollInfo.pageIndexNum]->Disp(s1);
-#endif
 
         y += 20;
     }
@@ -5437,95 +3336,32 @@ void BOOK::Disp05()
 
     if (!countOver) {
         msg[0]->SetColor(7);
-#if defined(VERSION_US) || defined(VERSION_PAL)
         msg[1]->SetColor(7);
-#endif
     }
     else {
         msg[0]->SetColor(18);
-#if defined(VERSION_US) || defined(VERSION_PAL)
         msg[1]->SetColor(18);
-#endif
     }
-
-#ifdef VERSION_PAL
-    msg[0]->Disp(bookPresentTotal);
-    sprintf(s0, "%9d%s", money, bookGP);
-#if LANGUAGE == LANGUAGE_GERMAN || LANGUAGE == LANGUAGE_SPANISH
-    if (s0[1] != ' ') {
-        long shift;
-
-        bookWideAmount = 1;
-        shift = 14;
-        if (s0[0] != ' ') {
-            shift += 14;
-            bookWideAmount = 2;
-        }
-
-        msg[1]->SetDrawPos(x + 138 + shift, y);
-    }
-    else {
-        msg[1]->SetDrawPos(x + 138, y);
-    }
-#else
-    msg[1]->SetDrawPos(x + 138, y);
-#endif
-    SetKanjiType(msg[1], 1);
-    msg[1]->Disp(s0);
-    SetKanjiType(msg[1], 0);
-#elif defined(VERSION_US)
     msg[0]->Disp(bookPresentTotal);
     sprintf(s0, "%9d%s", money, bookGP);
     msg[1]->SetDrawPos(x + 138, y);
     SetKanjiType(msg[1], 1);
     msg[1]->Disp(s0);
     msg[1]->kt = 0;
-#else
-    sprintf(s0, "%s %9d%s", bookPresentTotal, money, bookGP);
-    hankaku2zenkaku(s0, s1);
-    msg[0]->Disp(s1);
-#endif
 
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-#ifdef VERSION_PAL
-                if (*bookPresentTotal3 == 0) {
-                    sprintf(s0, "%s%d%s%s", bookPresentTotal2, money, bookGP, bookPeriodStr);
-                    strcpy(s1, (char*)s0);
-                    BookHelp50.str[1] = s1;
-                    BookHelp50.str[2] = 0;
-                }
-                else {
-                    sprintf(s0, "%s", bookPresentTotal2);
-                    strcpy(s1, (char*)s0);
-                    BookHelp50.str[1] = s1;
-
-                    sprintf(s0, "%s%d%s%s", bookPresentTotal3, money, bookGP, bookPeriodStr);
-                    strcpy(s2, (char*)s0);
-                    BookHelp50.str[2] = s2;
-                }
-#elif defined(VERSION_US)
                 sprintf(s0, "%s%d%s%s", bookPresentTotal2, money, bookGP, bookPeriodStr);
                 strcpy(s1, (char*)s0);
                 BookHelp50.str[1] = s1;
                 BookHelp50.str[2] = 0;
-#else
-                sprintf(s0, "%d%s%s", money, bookGP, bookCnt2);
-                hankaku2zenkaku(s0, s1);
-                BookHelp50.str[1] = bookPresentTotal2;
-                BookHelp50.str[2] = s1;
-#endif
 
                 BookHelp50.str[3] = 0;
                 DispBookHelp(this, &BookHelp50);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -5553,29 +3389,16 @@ void BOOK::Disp05()
             memset(s3, 0, 128);
             memset(time, 0, 128);
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            sprintf(s0, "%s%d%s", bookPresent2, charData[now].present, bookGP);
-
-            hankaku2zenkaku(s0, s1);
-#else
             sprintf(s0, "%s%d%s%s", bookPresent2, charData[now].present, bookGP, bookPeriodStr);
 
             strcpy(s1, (char*)s0);
-#endif
 
             SetTimeStr(time, hour, min, sec);
             sprintf(s0, "%s%s%s", bookPlayTime, time, bookTime);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            hankaku2zenkaku(s0, s2);
-
-            sprintf(s0, "%s%d%s", bookFriendly, charData[now].friendship, bookFriendly1);
-            hankaku2zenkaku(s0, s3);
-#else
             strcpy(s2, (char*)s0);
 
             sprintf(s0, bookFmtStrIntStr, bookFriendly, charData[now].friendship, bookFriendly1);
             strcpy(s3, (char*)s0);
-#endif
 
             BookHelp50.str[1] = s1;
             BookHelp50.str[2] = s2;
@@ -5586,11 +3409,7 @@ void BOOK::Disp05()
     }
 
     win->SetDrawPos(BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-    win->DispLineH(18);
-#else
     win->DispLineH(13);
-#endif
 }
 
 // Ryu Book VI: treasure, object and idol counts
@@ -5598,13 +3417,9 @@ void BOOK::Disp06()
 {
     int x;
     int y;
-#ifdef VERSION_JP
-    int num;
-#else
     int num0;
     int num1;
     int num2;
-#endif
     char s0[128];
     char s1[128];
     char help[128];
@@ -5628,16 +3443,9 @@ void BOOK::Disp06()
         curX = x;
         curY = y;
     }
-
-#ifdef VERSION_JP
-    num = saveData->GetItemBoxCount();
-
-    checkValue[0] = CheckBookLimit(0, num);
-#else
     num0 = saveData->GetItemBoxCount();
 
     checkValue[0] = CheckBookLimit(0, num0);
-#endif
 
     if (countOver) {
         msg[1]->SetColor(18);
@@ -5654,26 +3462,10 @@ void BOOK::Disp06()
     else {
         msg[2]->SetColor(7);
     }
-
-#ifdef VERSION_JP
-    sprintf(s0, "%5d", num);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_KR)
-    sprintf(s0, "%5d", num0);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_PAL)
-    sprintf(s0, "%5d", num0);
-    strcpy(s1, (char*)s0);
-
-    SetKanjiType(msg[2], 1);
-#else
     sprintf(s0, bookFmtInt5, num0);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
-#endif
 
     if (countOver) {
         msg[2]->SetColor(18);
@@ -5683,28 +3475,13 @@ void BOOK::Disp06()
     }
     msg[2]->Disp(s1);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[2], 0);
-#elif defined(VERSION_US)
     msg[2]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-#ifdef VERSION_JP
-                sprintf(s0, "%d", num);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_KR)
-                sprintf(s0, "%d", num0);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_PAL)
-                sprintf(s0, "%d", num0);
-                strcpy(s1, (char*)s0);
-#else
                 sprintf(s0, bookFmtInt, num0);
                 strcpy(s1, (char*)s0);
-#endif
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
                 strcat(help, s1);
@@ -5713,11 +3490,7 @@ void BOOK::Disp06()
                 DispBookHelp(this, &BookHelp60);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -5729,15 +3502,9 @@ void BOOK::Disp06()
         curY = y + 20;
     }
 
-#ifdef VERSION_JP
-    num = saveData->itemObjCount;
-
-    checkValue[1] = CheckBookLimit(1, num);
-#else
     num1 = saveData->itemObjCount;
 
     checkValue[1] = CheckBookLimit(1, num1);
-#endif
     msg[3]->SetDrawPos(x, y + 20);
     if (countOver) {
         msg[3]->SetColor(18);
@@ -5747,25 +3514,10 @@ void BOOK::Disp06()
     }
     msg[3]->Disp(bookBreakCnt);
 
-#ifdef VERSION_JP
-    sprintf(s0, "%5d", num);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_KR)
-    sprintf(s0, "%5d", num1);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_PAL)
-    sprintf(s0, "%5d", num1);
-    strcpy(s1, (char*)s0);
-
-    SetKanjiType(msg[4], 1);
-#else
     sprintf(s0, bookFmtInt5, num1);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[4], 1);
-#endif
 
     msg[4]->SetDrawPos(x + 250, y + 20);
     msg[4]->SetColor(7);
@@ -5777,28 +3529,13 @@ void BOOK::Disp06()
     }
     msg[4]->Disp(s1);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[4], 0);
-#elif defined(VERSION_US)
     msg[4]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-#ifdef VERSION_JP
-                sprintf(s0, "%d", num);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_KR)
-                sprintf(s0, "%d", num1);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_PAL)
-                sprintf(s0, "%d", num1);
-                strcpy(s1, (char*)s0);
-#else
                 sprintf(s0, bookFmtInt, num1);
                 strcpy(s1, (char*)s0);
-#endif
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
                 strcat(help, s1);
@@ -5807,11 +3544,7 @@ void BOOK::Disp06()
                 DispBookHelp(this, &BookHelp61);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -5823,15 +3556,9 @@ void BOOK::Disp06()
         curY = y + 40;
     }
 
-#ifdef VERSION_JP
-    num = saveData->itemIdolCount;
-
-    checkValue[2] = CheckBookLimit(2, num);
-#else
     num2 = saveData->itemIdolCount;
 
     checkValue[2] = CheckBookLimit(2, num2);
-#endif
     msg[5]->SetDrawPos(x, y + 40);
     if (countOver) {
         msg[5]->SetColor(18);
@@ -5841,25 +3568,10 @@ void BOOK::Disp06()
     }
     msg[5]->Disp(bookIdolCnt);
 
-#ifdef VERSION_JP
-    sprintf(s0, "%5d", num);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_KR)
-    sprintf(s0, "%5d", num2);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#elif defined(VERSION_PAL)
-    sprintf(s0, "%5d", num2);
-    strcpy(s1, (char*)s0);
-
-    SetKanjiType(msg[6], 1);
-#else
     sprintf(s0, bookFmtInt5, num2);
     strcpy(s1, (char*)s0);
 
     SetKanjiType(msg[6], 1);
-#endif
 
     msg[6]->SetDrawPos(x + 250, y + 40);
     if (countOver) {
@@ -5870,28 +3582,13 @@ void BOOK::Disp06()
     }
     msg[6]->Disp(s1);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[6], 0);
-#elif defined(VERSION_US)
     msg[6]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 2) {
             if (!countOver) {
-#ifdef VERSION_JP
-                sprintf(s0, "%d", num);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_KR)
-                sprintf(s0, "%d", num2);
-                hankaku2zenkaku(s0, s1);
-#elif defined(VERSION_PAL)
-                sprintf(s0, "%d", num2);
-                strcpy(s1, (char*)s0);
-#else
                 sprintf(s0, bookFmtInt, num2);
                 strcpy(s1, (char*)s0);
-#endif
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
                 strcat(help, s1);
@@ -5900,11 +3597,7 @@ void BOOK::Disp06()
                 DispBookHelp(this, &BookHelp62);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -5964,65 +3657,32 @@ void BOOK::Disp07()
     else {
         msg[2]->SetColor(7);
     }
-
-#ifdef VERSION_PAL
-    sprintf(s0, "%5d", num);
-    strcpy(s1, (char*)s0);
-
-    msg[2]->SetDrawPos(x + 182, y + 20);
-    SetKanjiType(msg[2], 1);
-#elif defined(VERSION_US)
     sprintf(s0, bookFmtInt5, num);
     strcpy(s1, (char*)s0);
 
     msg[2]->SetDrawPos(x + 182, y + 20);
     SetKanjiType(msg[2], 1);
-#else
-    sprintf(s0, "%5d", num);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-#endif
 
     msg[2]->Disp(s1);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[2], 0);
-#elif defined(VERSION_US)
     msg[2]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-#ifdef VERSION_PAL
-                sprintf(s0, "%d", num);
-                strcpy(s1, (char*)s0);
-#elif defined(VERSION_US)
                 sprintf(s0, bookFmtInt, num);
                 strcpy(s1, (char*)s0);
-#else
-                sprintf(s0, "%d", num);
-                hankaku2zenkaku(s0, s1);
-#endif
                 strcat(s1, bookCnt0);
                 strcpy(help, bookEncountMsg);
                 strcat(help, s1);
                 strcat(help, bookEncountMsg2);
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookHelp70.str[2] = help;
-#else
                 BookHelp70.str[3] = help;
-#endif
 
                 DispBookHelp(this, &BookHelp70);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -6046,25 +3706,11 @@ void BOOK::Disp07()
     }
     msg[3]->Disp(bookGranpa);
 
-#ifdef VERSION_PAL
-    sprintf(s0, "%5d", num);
-    strcpy(s1, (char*)s0);
-
-    msg[4]->SetDrawPos(x + 182, y + 40);
-    SetKanjiType(msg[4], 1);
-#elif defined(VERSION_US)
     sprintf(s0, bookFmtInt5, num);
     strcpy(s1, (char*)s0);
 
     msg[4]->SetDrawPos(x + 182, y + 40);
     SetKanjiType(msg[4], 1);
-#else
-    sprintf(s0, "%5d", num);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-
-    msg[4]->SetDrawPos(x + 168, y + 40);
-#endif
 
     if (countOver) {
         msg[4]->SetColor(18);
@@ -6074,44 +3720,24 @@ void BOOK::Disp07()
     }
     msg[4]->Disp(s1);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[4], 0);
-#elif defined(VERSION_US)
     msg[4]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-#ifdef VERSION_PAL
-                sprintf(s0, "%d", num);
-                strcpy(s1, (char*)s0);
-#elif defined(VERSION_US)
                 sprintf(s0, bookFmtInt, num);
                 strcpy(s1, (char*)s0);
-#else
-                sprintf(s0, "%d", num);
-                hankaku2zenkaku(s0, s1);
-#endif
                 strcat(s1, bookCnt0);
                 strcpy(help, bookEncountMsg);
                 strcat(help, s1);
                 strcat(help, bookEncountMsg2);
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookHelp71.str[2] = help;
-#else
                 BookHelp71.str[3] = help;
-#endif
 
                 DispBookHelp(this, &BookHelp71);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -6136,25 +3762,11 @@ void BOOK::Disp07()
     }
     msg[5]->Disp(bookSymbl);
 
-#ifdef VERSION_PAL
-    sprintf(s0, "%5d", num);
-    strcpy(s1, (char*)s0);
-
-    msg[6]->SetDrawPos(x + 182, y + 80);
-    SetKanjiType(msg[6], 1);
-#elif defined(VERSION_US)
     sprintf(s0, bookFmtInt5, num);
     strcpy(s1, (char*)s0);
 
     msg[6]->SetDrawPos(x + 182, y + 80);
     SetKanjiType(msg[6], 1);
-#else
-    sprintf(s0, "%5d", num);
-    hankaku2zenkaku(s0, s1);
-    strcat(s1, bookCnt0);
-
-    msg[6]->SetDrawPos(x + 168, y + 80);
-#endif
 
     if (countOver) {
         msg[6]->SetColor(18);
@@ -6164,25 +3776,13 @@ void BOOK::Disp07()
     }
     msg[6]->Disp(s1);
 
-#ifdef VERSION_PAL
-    SetKanjiType(msg[6], 0);
-#elif defined(VERSION_US)
     msg[6]->kt = 0;
-#endif
 
     if (helpDisp) {
         if (sel == 2) {
             if (!countOver) {
-#ifdef VERSION_PAL
-                sprintf(s0, "%d", num);
-                strcpy(s1, (char*)s0);
-#elif defined(VERSION_US)
                 sprintf(s0, bookFmtInt, num);
                 strcpy(s1, (char*)s0);
-#else
-                sprintf(s0, "%d", num);
-                hankaku2zenkaku(s0, s1);
-#endif
                 strcat(s1, bookCnt0);
                 strcpy(help, bookCnt1);
                 strcat(help, s1);
@@ -6191,11 +3791,7 @@ void BOOK::Disp07()
                 DispBookHelp(this, &BookHelp72);
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
@@ -6204,19 +3800,11 @@ void BOOK::Disp07()
 }
 
 // Grunty food gimmick IDs start at 26
-#ifdef VERSION_JP
-static inline int FoodCount(ccSaveData* s, int id)
-{
-    id -= 26;
-    return s->pucciFoodCount[id];
-}
-#else
 static inline int FoodCount(int id)
 {
     int idx = id - 26;
     return saveData->pucciFoodCount[idx];
 }
-#endif
 
 static inline int InuComplete()
 {
@@ -6282,17 +3870,9 @@ void BOOK::Disp08()
             curY = y;
 
             BookHelp80.str[2] = bookCharMsg2;
-#ifdef VERSION_PAL
-            button->SetPos(71.0f, 394.0f);
-#elif defined(VERSION_US)
             button->SetPos(71.0f, 394.0f);
 
             button->DispButton(3);
-#else
-            button->SetPos(61.0f, 394.0f);
-
-            button->DispButton(0);
-#endif
 
             ccMsg->DispMsg(&BookHelp80, 0);
         }
@@ -6305,17 +3885,9 @@ void BOOK::Disp08()
             curX = x;
             curY = y + 20;
             BookHelp81.str[2] = bookCharMsg2;
-#ifdef VERSION_PAL
-            button->SetPos(71.0f, 394.0f);
-#elif defined(VERSION_US)
             button->SetPos(71.0f, 394.0f);
 
             button->DispButton(3);
-#else
-            button->SetPos(61.0f, 394.0f);
-
-            button->DispButton(0);
-#endif
 
             ccMsg->DispMsg(&BookHelp81, 0);
         }
@@ -6323,29 +3895,15 @@ void BOOK::Disp08()
         break;
     case 1:
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        msg[20]->SetDrawPos(x - 14, y);
-#else
         msg[20]->SetDrawPos(x, y);
-#endif
         msg[20]->SetColor(7);
         msg[20]->Disp(bookPuchiList);
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        msg[21]->SetDrawPos(x - 14, y + 20);
-#else
         msg[21]->SetDrawPos(x, y + 20);
-#endif
         msg[21]->SetColor(7);
         msg[21]->Disp(bookPuchiName);
 
-#ifdef VERSION_PAL
-        msg[22]->SetDrawPos(x + LOCALIZED(126, 126, 98, 126, 126), y + 20);
-#elif defined(VERSION_US)
         msg[22]->SetDrawPos(x + 126, y + 20);
-#else
-        msg[22]->SetDrawPos(x + 140, y + 20);
-#endif
         msg[22]->SetColor(7);
         msg[22]->Disp(bookPuchiCnt);
         y += 40;
@@ -6377,21 +3935,9 @@ void BOOK::Disp08()
                 msg[i]->Disp(hiddenName);
             }
 
-#ifdef VERSION_PAL
-            sprintf(s0, "%5d", num);
-            strcpy(s1, (char*)s0);
-            msg[i + 10]->SetDrawPos(x + 182, y);
-#elif defined(VERSION_US)
             sprintf(s0, bookFmtInt5, num);
             strcpy(s1, (char*)s0);
             msg[i + 10]->SetDrawPos(x + 182, y);
-#else
-            sprintf(s0, "%5d", num);
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookCnt0);
-
-            msg[i + 10]->SetDrawPos(x + 126, y);
-#endif
             if (countOver) {
                 msg[i + 10]->SetColor(18);
             }
@@ -6401,16 +3947,9 @@ void BOOK::Disp08()
             if (!num) {
                 msg[i + 10]->SetColor(16);
             }
-
-#if defined(VERSION_US) || defined(VERSION_PAL)
             SetKanjiType(msg[i + 10], 1);
-#endif
             msg[i + 10]->Disp(s1);
-#ifdef VERSION_PAL
-            SetKanjiType(msg[i + 10], 0);
-#elif defined(VERSION_US)
             msg[i + 10]->kt = 0;
-#endif
 
             y += 20;
         }
@@ -6421,25 +3960,14 @@ void BOOK::Disp08()
         BookHelp82.str[1] = bookBackMsg;
         BookHelp82.str[2] = 0;
         BookHelp82.str[3] = 0;
-        if (puchigusoFlg != 1) {
+        if (rewardMsgFlag != 1) {
             if (!countOver) {
                 ccMsg->DispMsg(&BookHelp82, 0);
-#ifdef VERSION_PAL
-                button->SetPos(71.0f, 372.0f);
-#elif defined(VERSION_US)
                 button->SetPos(71.0f, 372.0f);
                 button->DispButton(0);
-#else
-                button->SetPos(61.0f, 372.0f);
-                button->DispButton(3);
-#endif
             }
             else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                 BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
                 DispBookHelp(this, &BookCounterStopHelpMsg);
             }
         }
@@ -6460,11 +3988,7 @@ void BOOK::Disp08()
                 now = scrollInfo.allIndex;
             }
 
-#ifdef VERSION_JP
-            num = FoodCount(saveData, i + 26 + scrollInfo.pageTop);
-#else
             num = FoodCount(i + 26 + scrollInfo.pageTop);
-#endif
 
             msg[i]->SetDrawPos(x, y);
             msg[i]->SetColor(7);
@@ -6478,32 +4002,7 @@ void BOOK::Disp08()
                 msg[i]->Disp(gimmickTbl[i + 22 + scrollInfo.pageTop].param.base.name);
             }
 
-#ifdef VERSION_JP
-            sprintf(s0, "%5d", num);
-            hankaku2zenkaku(s0, s1);
-            strcat(s1, bookPuchiNum);
-
-            msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x + 154, y);
-            msg[i + scrollInfo.pageIndexNum]->SetColor(7);
-            if (!num) {
-                msg[i + scrollInfo.pageIndexNum]->SetColor(16);
-            }
-#elif defined(VERSION_KR)
-            sprintf(s0, "%5d", num);
-            hankaku2zenkaku(s0, s1);
-            msg[i + scrollInfo.pageIndexNum]->SetColor(7);
-            if (!num) {
-                msg[i + scrollInfo.pageIndexNum]->SetColor(16);
-            }
-
-            strcat(s1, bookPuchiNum);
-            msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x + 168, y);
-#else
-#ifdef VERSION_PAL
-            sprintf(s0, "%5d", num);
-#else
             sprintf(s0, bookFmtInt5, num);
-#endif
             strcpy(s1, (char*)s0);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
             if (!num) {
@@ -6513,13 +4012,8 @@ void BOOK::Disp08()
             strcat(s1, bookPuchiNum);
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x + 154, y);
             SetKanjiType(msg[i + scrollInfo.pageIndexNum], 1);
-#endif
             msg[i + scrollInfo.pageIndexNum]->Disp(s1);
-#ifdef VERSION_PAL
-            SetKanjiType(msg[i + scrollInfo.pageIndexNum], 0);
-#elif defined(VERSION_US)
             msg[i + scrollInfo.pageIndexNum]->kt = 0;
-#endif
 
             y += 20;
         }
@@ -6531,11 +4025,6 @@ void BOOK::Disp08()
             countOver = 0;
         }
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        sprintf(s0, "%s%6d%s", puchiFoodTotal, foodTotal, bookPuchiNum);
-        hankaku2zenkaku(s0, s1);
-#endif
-
         msg[33]->SetDrawPos(x, y);
         if (!countOver) {
             msg[33]->SetColor(7);
@@ -6543,10 +4032,6 @@ void BOOK::Disp08()
         else {
             msg[33]->SetColor(18);
         }
-
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        msg[33]->Disp(s1);
-#else
         msg[33]->Disp(puchiFoodTotal);
 
         sprintf(s0, "%6d", foodTotal);
@@ -6559,7 +4044,6 @@ void BOOK::Disp08()
             msg[34]->SetColor(18);
         }
         msg[34]->Disp(s1);
-#endif
 
         if (sel == 0) {
             curX = x;
@@ -6569,22 +4053,6 @@ void BOOK::Disp08()
             if (sel == 0) {
                 if (!countOver) {
                     sprintf(s0, "%d%s%s", foodTotal, bookPuchiNum, bookCnt2);
-#ifdef VERSION_PAL
-                    strcpy(s1, (char*)s0);
-
-#if LANGUAGE == LANGUAGE_GERMAN || LANGUAGE == LANGUAGE_SPANISH
-                    strcpy(s0, puchiFoodTotalMsg);
-#else
-                    strcpy(s0, puchiFoodTotal);
-#endif
-                    strcat(s0, ": ");
-                    strcat(s0, s1);
-                    BookHelp82.str[1] = s0;
-                    BookHelp82.str[2] = bookBackMsg;
-                    BookHelp82.str[3] = 0;
-
-                    button->SetPos(71.0f, 396.0f);
-#elif defined(VERSION_US)
                     strcpy(s1, (char*)s0);
 
                     strcpy(s0, s1);
@@ -6595,54 +4063,24 @@ void BOOK::Disp08()
 
                     button->SetPos(71.0f, 396.0f);
                     button->DispButton(0);
-#else
-                    hankaku2zenkaku(s0, s1);
-                    BookHelp82.str[1] = puchiFoodTotal2;
-                    BookHelp82.str[2] = s1;
-                    BookHelp82.str[3] = bookBackMsg;
-
-                    button->SetPos(61.0f, 416.0f);
-                    button->DispButton(3);
-#endif
 
                     DispBookHelp(this, &BookHelp82);
                 }
                 else if (!wait) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                    BookCounterStopHelpMsg.str[2] = countStopMsg[volumeNum - 1];
-#else
                     BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
-#endif
 
                     DispBookHelp(this, &BookCounterStopHelpMsg);
                 }
             }
             else {
-#if defined(VERSION_US) || defined(VERSION_PAL)
                 sprintf(s0, "%d%s", saveData->GetPucciFoodCount(now), bookPuchiFoodNum);
-#endif
                 strcpy(s0, gimmickTbl[now + 22].param.base.name);
                 strcat(s0, bookPuchiFood);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                sprintf(s1, "%d%s", saveData->GetPucciFoodCount(now), bookPuchiFoodNum);
-                hankaku2zenkaku(s1, s2);
-#endif
                 BookHelp82.str[1] = s0;
-#ifdef VERSION_PAL
-                BookHelp82.str[2] = bookBackMsg;
-                BookHelp82.str[3] = 0;
-                button->SetPos(71.0f, 396.0f);
-#elif defined(VERSION_US)
                 BookHelp82.str[2] = bookBackMsg;
                 BookHelp82.str[3] = 0;
                 button->SetPos(71.0f, 396.0f);
                 button->DispButton(0);
-#else
-                BookHelp82.str[2] = s2;
-                BookHelp82.str[3] = bookBackMsg;
-                button->SetPos(61.0f, 416.0f);
-                button->DispButton(3);
-#endif
 
                 DispBookHelp(this, &BookHelp82);
             }
@@ -6651,11 +4089,7 @@ void BOOK::Disp08()
         checkValue[1] = FoodComplete();
 
         win->SetDrawPos(BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        win->DispLineH(14);
-#else
         win->DispLineH(11);
-#endif
         break;
     }
 }
@@ -6703,12 +4137,7 @@ void ccThBook(void* data)
     streamNum = tsm->param[0] + 118;
 
     fd = ccMenu->GetMenuFade();
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 1, 0, 1)
-    fn = fd->EntryFade(12, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
-#else
     fn = fd->EntryFade(12, 0, 0x80000000);
-#endif
     while (fd->CheckFade(fn)) {
         ccBreathThread(1);
     }
@@ -6758,7 +4187,7 @@ void ccThBook(void* data)
         ccBreathThread(1);
     }
 
-    fd->EntryFlash(12, 0x80608080, 0.0f, 0.0f, LAYER_W, 448.0f);
+    fd->EntryFlash(12, 0x80608080, 0.0f, 0.0f, SCREEN_W, 448.0f);
 
     ccDeleteThread(tsmStrm);
 
@@ -6770,9 +4199,6 @@ void ccThBook(void* data)
 
     book = new BOOK(tsm->GetParamValue(0));
     ccSeOn(0x62);
-#ifdef VERSION_PAL
-    bookItemWait = 0;
-#endif
 
     while (!book->exit) {
         tsm->Breath(1);

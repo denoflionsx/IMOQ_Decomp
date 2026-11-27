@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\BreakMirror.cpp"
 #include "math.h"
 #include "stdlib.h"
 #include "source/BreakMirror.h"
@@ -13,10 +12,6 @@
 // Unused
 ccParticleGeneratorParam MirrorGenerator;
 ccParticleForceFieldParam MirrorForceField[1];
-
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
 
 void BreakMirror::MainMirror()
 {
@@ -176,19 +171,11 @@ void BreakMirror::Mbreak()
     for (i = 0; i < 60; i++) {
         ZERO_VECTOR(m_pos[i]);
 
-#ifdef VERSION_PAL
-        VX[i] = VX[i] + AX * (1.2f * dt);
-        VZ[i] = VZ[i] + AZ * (1.2f * dt);
-
-        X[i] += VX[i] * (1.2f * dt);
-        Z[i] += VZ[i] * (1.2f * dt);
-#else
         VX[i] = VX[i] + AX * dt;
         VZ[i] = VZ[i] + AZ * dt;
 
         X[i] += VX[i] * dt;
         Z[i] += VZ[i] * dt;
-#endif
 
         m_pos[i][0] = X[i];
         m_pos[i][1] = 0.0f;

@@ -1,6 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\player.cpp"
 #include "source/player.h"
-#include "source/timing.h"
 
 #include "source/calc.h"
 #include "source/camera.h"
@@ -34,7 +32,13 @@
 #include "stdlib.h"
 #include "string.h"
 
-#include "source/condition_time.inc"
+static const short curseTime = 90.0f * 60;
+static const short sleepTime = 7.5f * 60;
+static const short confusionTime = 5.0f * 60;
+static const short charmTime = 5.0f * 60;
+static const short poisonTime = 90.0f * 60;
+static const short paralysisTime = 7.5f * 60;
+static const short speedDownTime = 15.0f * 60;
 
 PLWORK plw;
 // Unused
@@ -201,11 +205,7 @@ ccPlayer::ccPlayer(int listNum)
     skillID = 0;
     skillStatus = 0;
 
-#ifdef VERSION_JP
-    *(u_long128*)diskOffset = 0;
-#else
     ZeroVector(diskOffset);
-#endif
 
     sceVu0CopyVector(posP, FZeroPosition);
     sceVu0CopyVector(pos, StartPosOf(SpcListNum));
@@ -310,11 +310,7 @@ ccPlayer::ccPlayer(int listNum)
         ccEntryCmnd(this);
     }
 
-#ifdef VERSION_JP
-    affectFunc = (void (*)(ccChar*))::Influence;
-#else
     affectFunc = ::Influence;
-#endif
 
     SetBootStatus(CheckBootStatus());
 
@@ -825,19 +821,9 @@ void ccPlayer::AnimCtrl()
                     StartArmsEffect(skillID);
                     int st;
 
-#ifdef VERSION_JP
-                    if (!ai->manualSW && !condition.charm && !condition.confusion) {
-                        st = ccSkillCheckType(skillID);
-
-                        if (st == 0 || st == 1) {
-                            ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, skillID), targetChar);
-                        }
-                    }
-#else
                     if (!ai->manualSW && !condition.charm && !condition.confusion && ((st = ccSkillCheckType(skillID)) == 0 || st == 1)) {
                         ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, skillID), targetChar);
                     }
-#endif
                 }
                 else if (actNumOld != 24) {
                     SetActNum(24);
@@ -1133,11 +1119,7 @@ void ccPlayer::AnimCtrl()
         anm->frameSpd = (unsigned int)(256.0f * (1.1f * speedRate * condition.speedValue));
     }
     else {
-#ifdef VERSION_PAL
-        anm->frameSpd = 307;
-#else
         anm->frameSpd = 256;
-#endif
     }
 
     anmFlag = anm->AnimateForward();
@@ -1175,28 +1157,20 @@ void ccPlayer::AnimCtrl()
         int waitTime;
         int startTime;
         int endTime;
-#ifndef VERSION_JP
-        int endWaitTime;
-#endif
+        int anmEndTime;
         float t = 0.0f;
 
         if (worldman->warpFlag) {
             waitTime = 0;
             startTime = 20;
-#ifdef VERSION_JP
-            endTime = 40;
-#else
             endTime = 50;
-            endWaitTime = 60;
-#endif
+            anmEndTime = 60;
         }
         else {
             waitTime = 30;
             startTime = 50;
             endTime = 70;
-#ifndef VERSION_JP
-            endWaitTime = 70;
-#endif
+            anmEndTime = 70;
         }
 
         if (actCnt == waitTime) {
@@ -1207,15 +1181,8 @@ void ccPlayer::AnimCtrl()
                 effTransfer(this);
             }
         }
-
-#ifdef VERSION_JP
-        else if (actCnt > endTime) {
+        else if (actCnt > anmEndTime) {
             anmFlag = 1;
-
-#else
-        else if (actCnt > endWaitTime) {
-            anmFlag = 1;
-#endif
             if (ghostFlag) {
                 t = 0.5f;
             }
@@ -1351,7 +1318,7 @@ static void Influence(ccChar* p)
                 hp = 0;
             }
 
-            plw.pw->ai->receiveDamage(p0);
+            plw.pw->ai->RecordDamage(p0);
             if (hp > 0 && p->affectType != 1) {
                 break;
             }
@@ -1451,15 +1418,15 @@ static void Influence(ccChar* p)
             effAfterDrain(p, 0);
             effDrainCtrl(p->GetAffectPerson(), p, 0, 5, 3);
             effDrainCtrl(p->GetAffectPerson(), p, 1, 5, 3);
-            cd->poison = POISON_TIME;
-            cd->paralysis = PARALYSIS_TIME;
+            cd->poison = poisonTime;
+            cd->paralysis = paralysisTime;
             p->conditionNum = 1;
-            cd->sleep = SLEEP_TIME;
-            cd->confusion = CONFUSION_TIME;
-            cd->charm = CHARM_TIME;
-            cd->speed = SPEED_DOWN_TIME;
-            cd->speedValue = FRAME_STEP(0.5f);
-            cd->curse = CURSE_TIME;
+            cd->sleep = sleepTime;
+            cd->confusion = confusionTime;
+            cd->charm = charmTime;
+            cd->speed = speedDownTime;
+            cd->speedValue = 0.5f;
+            cd->curse = curseTime;
             if (hp > p->GetMaxHP() / 2) {
                 hp = p->GetMaxHP() / 2;
             }
@@ -1472,15 +1439,6 @@ static void Influence(ccChar* p)
     }
 
     if (pw->noDeathFlag) {
-#ifdef VERSION_JP
-        if (p->HP < hp) {
-            p->HP = hp;
-        }
-
-        if (p->SP < sp) {
-            p->SP = sp;
-        }
-#else
         if (hp > p->HP) {
             p->HP = hp;
         }
@@ -1488,7 +1446,6 @@ static void Influence(ccChar* p)
         if (sp > p->SP) {
             p->SP = sp;
         }
-#endif
     }
     else {
         p->HP = hp;
@@ -1747,9 +1704,6 @@ void ccPlayer::GateHackingOut()
         strcat(tempName, ccGateHackOutCcsName());
         strcat(tempName, "0");
         ghoCam->SetAnm((ccAnmChunk*)ccsp->GetChunkAdrsF(tempName, 0), 0);
-#ifdef VERSION_PAL
-        ghoCam->frameSpd = 307;
-#endif
 
         ghoCamPosC = (ccObj*)ghoCam->GetSubstAdrsF("OBJ_marker_cam1", false);
         ghoCamPosV = (ccObj*)ghoCam->GetSubstAdrsF("OBJ_marker_target0", false);
@@ -2065,11 +2019,7 @@ void ccPlayer::DamageActuate(int dmg)
             lv = 2;
         }
 
-#ifdef VERSION_PAL
-        ccSys->pad[0].SetActuater(1, (unsigned char)DamActuTbl[lv], 200);
-#else
         ccSys->pad[0].SetActuater(1, DamActuTbl[lv], 100);
-#endif
     }
 }
 

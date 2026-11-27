@@ -1,9 +1,18 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysview.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "system/libcc3d.h"
 #include "system/sysview.h"
 #include "system/system.h"
+
+namespace {
+
+struct alignas(16) ViewMatrixScratch {
+    sceVu0FMATRIX m0;
+    sceVu0FMATRIX m1;
+    sceVu0FMATRIX m2;
+};
+
+} // namespace
 
 ccView* ccView::root;
 
@@ -30,31 +39,24 @@ void ccView::GetScreenClip(int* pos)
     sceVu0FTOI4Vector(pos, vec);
 }
 
-// ivec = (int)(layer_screen * fvec) with VU0 macro instructions; layer_screen is at this + 0x190.
+// ivec = (int)(layer_screen * fvec) using VU0 macro instructions.
 void ccView::ApplyLayerScreenMatrix(int* ivec, float* fvec)
 {
-#ifdef __MWERKS__
-    asm {
-        addiu v1, this, 0x190
-        lqc2 vf8, 0(fvec)
-        lqc2 vf4, 0x0(v1)
-        lqc2 vf5, 0x10(v1)
-        lqc2 vf6, 0x20(v1)
-        lqc2 vf7, 0x30(v1)
-        vmulax.xyzw ACC, vf4, vf8x
-        vmadday.xyzw ACC, vf5, vf8y
-        vmaddaz.xyzw ACC, vf6, vf8z
-        vmaddw.xyzw vf9, vf7, vf8w
-        vftoi0.xyzw vf9, vf9
-        sqc2 vf9, 0(ivec)
-    }
-#else
-    int i;
-
-    for (i = 0; i < 4; i++) {
-        ivec[i] = (int)(layer_screen[0][i] * fvec[0] + layer_screen[1][i] * fvec[1] + layer_screen[2][i] * fvec[2] + layer_screen[3][i] * fvec[3]);
-    }
-#endif
+    __asm__ volatile(
+        "lqc2 $vf8, 0(%[src])\n"
+        "lqc2 $vf4, 0x0(%[mat])\n"
+        "lqc2 $vf5, 0x10(%[mat])\n"
+        "lqc2 $vf6, 0x20(%[mat])\n"
+        "lqc2 $vf7, 0x30(%[mat])\n"
+        "vmulax.xyzw $ACC, $vf4, $vf8x\n"
+        "vmadday.xyzw $ACC, $vf5, $vf8y\n"
+        "vmaddaz.xyzw $ACC, $vf6, $vf8z\n"
+        "vmaddw.xyzw $vf9, $vf7, $vf8w\n"
+        "vftoi0.xyzw $vf9, $vf9\n"
+        "sqc2 $vf9, 0(%[dst])\n"
+        :
+        : [dst] "r"(ivec), [src] "r"(fvec), [mat] "r"(layer_screen)
+        : "memory");
 }
 
 inline ulong ccScissor(ulong x0, ulong x1, ulong y0, ulong y1)
@@ -71,12 +73,12 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     this->w = w;
     this->h = h;
 
-    x *= (float)ccSys->screenW / LAYER_W;
-    w *= (float)ccSys->screenW / LAYER_W;
-    cx *= (float)ccSys->screenW / LAYER_W;
-    y *= (float)ccSys->screenH / LAYER_H;
-    h *= (float)ccSys->screenH / LAYER_H;
-    cy *= (float)ccSys->screenH / LAYER_H;
+    x *= (float)ccSys->screenW / SCREEN_W;
+    w *= (float)ccSys->screenW / SCREEN_W;
+    cx *= (float)ccSys->screenW / SCREEN_W;
+    y *= (float)ccSys->screenH / SCREEN_H;
+    h *= (float)ccSys->screenH / SCREEN_H;
+    cy *= (float)ccSys->screenH / SCREEN_H;
 
     *(ulong*)&scissor = ccScissor((ulong)(0.5f + x), (ulong)(0.5f + x + w) - 1, (ulong)(0.5f + y), (ulong)(0.5f + y + h) - 1);
 
@@ -95,23 +97,21 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
 
 inline void SetLayerScreen(ccView* v)
 {
-    class S {
-    public:
-        sceVu0FMATRIX m0;
-        sceVu0FMATRIX m1;
-    };
-    S* s = (S*)ccSpadAlloc(sizeof(S));
-    sceVu0UnitMatrix(s->m0);
+    float(*s)[4][4];
+
+    s = (float(*)[4][4])ccSys->spadAdrs;
+    ccSys->spadAdrs += 0x80;
+    sceVu0UnitMatrix(s[0]);
     if (v->frot != 0.0f) {
-        sceVu0RotMatrixZ(s->m0, s->m0, v->frot);
+        sceVu0RotMatrixZ(s[0], s[0], v->frot);
     }
 
-    sceVu0UnitMatrix(s->m1);
-    s->m1[0][0] = (float)(ccSys->screenW << 4) * v->ax / LAYER_W;
-    s->m1[1][1] = (float)(ccSys->screenH << 4) * v->ay / LAYER_H;
-    s->m1[3][0] = (float)(((0x1000 - ccSys->screenW + v->scissor.SCAX0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcx * (unsigned int)ccSys->screenW / LAYER_W;
-    s->m1[3][1] = (float)(((0x1000 - ccSys->screenH + v->scissor.SCAY0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcy * (unsigned int)ccSys->screenH / LAYER_H;
-    sceVu0MulMatrix(v->layer_screen, s->m1, s->m0);
+    sceVu0UnitMatrix(s[1]);
+    s[1][0][0] = (float)(ccSys->screenW << 4) * v->ax / SCREEN_W;
+    s[1][1][1] = (float)(ccSys->screenH << 4) * v->ay / SCREEN_H;
+    s[1][3][0] = (float)(((0x1000 - ccSys->screenW + v->scissor.SCAX0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcx * (unsigned int)ccSys->screenW / SCREEN_W;
+    s[1][3][1] = (float)(((0x1000 - ccSys->screenH + v->scissor.SCAY0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcy * (unsigned int)ccSys->screenH / SCREEN_H;
+    sceVu0MulMatrix(v->layer_screen, s[1], s[0]);
     ccSys->spadAdrs = (upointer)s;
 }
 
@@ -131,14 +131,9 @@ void ccView::SetLayerCenter(float _fcx, float _fcy)
 
 void ccView::SetView(const ccCam& cam, sceVu0FMATRIX mat)
 {
-    struct S {
-        sceVu0FMATRIX m0;
-        sceVu0FMATRIX m1;
-        sceVu0FMATRIX m2;
-    };
-    S* s;
+    ViewMatrixScratch* s;
     float proj;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (ViewMatrixScratch*)ccSpadAlloc(sizeof(ViewMatrixScratch));
 
     if (mat) {
         sceVu0MulMatrix(s->m0, mat, (float(*)[4])cam.matrix);

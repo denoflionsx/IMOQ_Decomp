@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sprite.h"
 #ifndef SPRITE_H
 #define SPRITE_H
 
@@ -57,23 +56,6 @@ public:
     void MakePacketStr(char* str, int t);
     void SendPacket();
 
-    void SetDXY(int x, int y)
-    {
-        dx = x;
-        dy = y;
-    }
-
-    void SetDXY(float x, float y)
-    {
-        dx = x;
-        dy = y;
-    }
-
-    ulong GetColor()
-    {
-        return (color[0][0] & 0xFF) | ((color[0][0] & 0xFF00000000) >> 24) | ((color[0][1] & 0xFF) << 16) | ((color[0][1] & 0xFF00000000) >> 8);
-    }
-
     void SetColor(ulong col)
     {
         color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
@@ -85,63 +67,9 @@ public:
         SetColor(ccSpriteColorTable[n]);
     }
 
-    void SetColor1(ulong col)
-    {
-        color[1][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
-        color[1][1] = (color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
-    }
-
-    void SetColor2(ulong col)
-    {
-        color[2][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
-        color[2][1] = (color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
-    }
-
-    void SetColor3(ulong col)
-    {
-        color[3][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
-        color[3][1] = (color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
-    }
-
-    void SetColor4(ulong c0, ulong c1, ulong c2, ulong c3)
-    {
-        SetColor(c0);
-        SetColor1(c1);
-        SetColor2(c2);
-        SetColor3(c3);
-    }
-
-    void SetColor4(int n)
-    {
-        SetColor4(ccSpriteColorTable[n], ccSpriteColorTable[n], ccSpriteColorTable[n], ccSpriteColorTable[n]);
-    }
-
     void SetAlpha(int a)
     {
         color[0][1] = (color[0][1] & 0xFF) | ((ulong)a << 32);
-    }
-
-    void SetAlpha1(int a)
-    {
-        color[1][1] = (color[1][1] & 0xFF) | ((ulong)a << 32);
-    }
-
-    void SetAlpha2(int a)
-    {
-        color[2][1] = (color[2][1] & 0xFF) | ((ulong)a << 32);
-    }
-
-    void SetAlpha3(int a)
-    {
-        color[3][1] = (color[3][1] & 0xFF) | ((ulong)a << 32);
-    }
-
-    void SetAlpha4(int a)
-    {
-        SetAlpha(a);
-        SetAlpha1(a);
-        SetAlpha2(a);
-        SetAlpha3(a);
     }
 
     void SetSize(int w, int h)
@@ -166,7 +94,8 @@ public:
 
     void SetDrawPos(int x, int y)
     {
-        SetDXY(x, y);
+        dx = x;
+        dy = y;
     }
 
     void SetTexPos(int u, int v, int i)
@@ -200,7 +129,8 @@ public:
 
     void SetPos(float x, float y)
     {
-        SetDXY(x, y);
+        dx = x;
+        dy = y;
     }
 
     void SetRotate(float r)
@@ -228,7 +158,7 @@ public:
         return layer;
     }
 }; /* size 0xd0 */
-typedef char check_size_ccSprite[sizeof(ccSprite) == 0xd0 ? 1 : -1];
+static_assert(sizeof(ccSprite) == 0xd0);
 
 class ccMask : public ccSprite {
 public:
@@ -239,9 +169,6 @@ public:
     void MakePacketS(int code, int t);
     void SendPacketS();
 }; /* size 0xd8 */
-#ifdef __MWERKS__
-typedef char check_size_ccMask[sizeof(ccMask) == 0xd8 ? 1 : -1];
-#endif
 
 inline void SetAlphaBlendType(ccSprite* s, int t)
 {

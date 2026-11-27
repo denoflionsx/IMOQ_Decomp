@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\filelib.cpp"
 #include "cchalt.h"
 #include "libcdvd.h"
 #include "sifdev.h"
@@ -23,7 +22,7 @@ public:
     /* 0x24 */ signed short deleteCnt;
     /* 0x26 */ signed short addFlag;
 }; /* size 0x28 */
-typedef char check_size_FILELIST[sizeof(FILELIST) == 0x28 ? 1 : -1];
+static_assert(sizeof(FILELIST) == 0x28);
 
 static int addFileCheck;
 
@@ -89,21 +88,12 @@ void ccInitFileList()
 int ccFileListDeleteOne(ccFileList* fl)
 {
     int i;
-#ifdef VERSION_JP
     int j;
     int j2;
-#else
-    int j2;
-    int j;
-#endif
     char name[64];
     char* tmp;
 
-#ifdef VERSION_JP
     j = 0;
-#else
-    j2 = 0;
-#endif
     if (fl->category == -1 || fl->name == 0) {
         return 0;
     }
@@ -131,7 +121,6 @@ int ccFileListDeleteOne(ccFileList* fl)
                     dbgList[i].category = -1;
                     strcpy(dbgList[i].name, "NULL");
 
-#ifdef VERSION_JP
                     for (j2 = 0; j2 < sceneFileListNum; j2++) {
                         if (fl->category == sceneFileList[j2].category) {
                             if (strcmp(name, sceneFileList[j2].name) == 0) {
@@ -157,33 +146,6 @@ int ccFileListDeleteOne(ccFileList* fl)
                     for (j2 = i; j2 < sceneFileListNumOld; j2++) {
                         ccsLoad[j2] = ccsLoad[j2 + 1];
                     }
-#else
-                    for (j = 0; j < sceneFileListNum; j++) {
-                        if (fl->category == sceneFileList[j].category) {
-                            if (strcmp(name, sceneFileList[j].name) == 0) {
-                                sceneFileList[j].category = -1;
-                                strcpy(sceneFileList[j].name, "NULL");
-                                sceneFileList[j].deleteCnt = 0;
-                                for (; j < sceneFileListNum; j++) {
-                                    sceneFileList[j].category = sceneFileList[j + 1].category;
-                                    strcpy(sceneFileList[j].name, sceneFileList[j + 1].name);
-                                    sceneFileList[j].deleteCnt = sceneFileList[j + 1].deleteCnt;
-                                    sceneFileList[j].addFlag = sceneFileList[j + 1].addFlag;
-                                }
-                                break;
-                            }
-                        }
-                    }
-                    sceneFileListNum--;
-
-                    for (j = i; j < sceneFileListNumOld; j++) {
-                        dbgList[j] = dbgList[j + 1];
-                    }
-
-                    for (j = i; j < sceneFileListNumOld; j++) {
-                        ccsLoad[j] = ccsLoad[j + 1];
-                    }
-#endif
                     sceneFileListNumOld--;
 
                     return 1;
@@ -387,7 +349,7 @@ void ccFileExistCheck(int loadtype)
     int i;
     int j;
     int num;
-    char nameCheck[32];
+    char name[32];
 
     if (existCheckFlag && !loadtype) {
         return;
@@ -415,10 +377,10 @@ void ccFileExistCheck(int loadtype)
         }
         // Release only a stream whose file name still matches the old entry
         if (!exist[i] && ccsLoad[i]) {
-            strcpy(nameCheck, ccsLoad[i]->ccsName);
-            strcat(nameCheck, ".CCS");
-            strupr(nameCheck);
-            if (strcmp(dbgList[i].name, nameCheck) == 0) {
+            strcpy(name, ccsLoad[i]->ccsName);
+            strcat(name, ".CCS");
+            strupr(name);
+            if (strcmp(dbgList[i].name, name) == 0) {
                 delete ccsLoad[i];
                 ccsLoad[i] = 0;
                 dbgList[i].category = -1;
@@ -601,11 +563,7 @@ static void ccFileListLoad(void* data)
             do {
                 index = cmp;
                 chgFlag = 0;
-#ifdef VERSION_JP
-                while (category = sceneFileList[index].category == sceneFileList[index + 1].category) {
-#else
                 while ((category = sceneFileList[index].category) == sceneFileList[index + 1].category) {
-#endif
                     fdcmp1 = searchFname(&sceneFileList[index]);
                     fdcmp2 = searchFname(&sceneFileList[index + 1]);
                     if (fdcmp1->ofs > fdcmp2->ofs) {
@@ -658,7 +616,7 @@ static void ccFileListLoad(void* data)
 
         // Flag the load for the sound system
         if (ccSnd) {
-            ccSnd->rejectWavFlag = 1;
+            ccSnd->wordsOffFlag = 1;
         }
     }
 
@@ -780,7 +738,7 @@ static void ccFileListLoad(void* data)
     }
     else {
         if (ccSnd) {
-            ccSnd->rejectWavFlag = 0;
+            ccSnd->wordsOffFlag = 0;
         }
 
         tsm->param[0] = 0;

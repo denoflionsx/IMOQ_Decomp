@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyK.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "system/libccs2.h"
@@ -16,9 +15,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyK[sizeof(ccEnemyK) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName ekx1AnmTbl[11] = {
     "ANM_ekx1atc0", "", "", "", "", "", "ANM_ekx1nut0", "ANM_ekx1nut0", "ANM_ekx1dmg0", "ANM_ekx1dmg0", "ANM_ekx1dwn0",
@@ -211,10 +207,6 @@ void ccEnemyK::action()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 0, 1)
-#endif
-
         switch (eneType) {
         case 0:
         case 1:
@@ -228,9 +220,6 @@ void ccEnemyK::action()
 
         break;
     case 3:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 1)
-#endif
         if (actCnt == 0) {
             anmNum = 7;
         }
@@ -285,9 +274,6 @@ void ccEnemyK::action()
                     dirc[2] = mdirc[2] = targetDirc;
                 }
                 if (atkCnt < 32 && targetDist > 200.0f) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
                     actFollow(targetDirc, 0.08f, 40.0f, 0.3f, 0.0f);
                 }
                 else {

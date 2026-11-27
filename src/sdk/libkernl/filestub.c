@@ -232,11 +232,7 @@ extern char __ps2_klibinfo__[16];
 
 static FsSendData _send_data __attribute__((aligned(64)));
 static int _rcv_data_rpc[16] __attribute__((aligned(64)));
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-static FsReplyPacket _rcv_data_cmd[2] __attribute__((aligned(64)));
-#else
 static FsReplyPacket _rcv_data_cmd __attribute__((aligned(64)));
-#endif
 static FsIob _iob[32];
 static sceSifClientData _cd;
 static FsWordBytes _fsversion;
@@ -245,15 +241,7 @@ static FsPowerData _sif_FsPoff_Data __attribute__((aligned(64)));
 
 // No-wait slots, released by the reply interrupt
 volatile int _sceFs_q[32] = { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 };
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-// Reply buffer the last answer came in
-static int _rcv_index = 0;
-#endif
 static int _fs_init = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-// The file server answers into both reply buffers in turn
-static int _fs_double_buffer = 0;
-#endif
 static int _fs_semid = -1;
 static int _fs_iob_semid = -1;
 static int _fs_fsq_semid = -1;
@@ -334,37 +322,17 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
     int i;
     unsigned int k;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    FsReplyPacket* received;
-
-    _rcv_index = _fs_double_buffer ? ((int*)packet)[3] : 0;
-    received = (FsReplyPacket*)((upointer)&_rcv_data_cmd[_rcv_index] | 0x20000000);
-
-    *(FsWordBytes*)&id = received->sema;
-    *(FsWordBytes*)&cmd = received->cmd;
-    *(FsWordBytes*)&buf = received->buf;
-    *(FsWordBytes*)&size = received->size;
-#else
     *(FsWordBytes*)&id = *(FsWordBytes*)((upointer)&_rcv_data_cmd.sema | 0x20000000);
     *(FsWordBytes*)&cmd = *(FsWordBytes*)((upointer)&_rcv_data_cmd.cmd | 0x20000000);
     *(FsWordBytes*)&buf = *(FsWordBytes*)((upointer)&_rcv_data_cmd.buf | 0x20000000);
     *(FsWordBytes*)&size = *(FsWordBytes*)((upointer)&_rcv_data_cmd.size | 0x20000000);
-#endif
     if (id >= 0) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        memcpy(buf, &received->data, size);
-#else
         memcpy(buf, (void*)((upointer)&_rcv_data_cmd.data | 0x20000000), size);
-#endif
     }
 
     switch (cmd) {
     case 2: {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        FsReadEnd* reply = &received->data.reply.extra.read;
-#else
         FsReadEnd* reply = (FsReadEnd*)((upointer)&_rcv_data_cmd.data.reply.extra.read | 0x20000000);
-#endif
 
         if (reply->n0 > 0) {
             char* dst = reply->d0;
@@ -384,41 +352,17 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
         break;
     }
     case 11: {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        *(FsWordBytes*)&addr = received->data.reply.extra.dir.dest;
-        *(FsDirentBytes*)addr = received->data.reply.extra.dir.entry;
-#else
         *(FsWordBytes*)&addr = *(FsWordBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.dir.dest | 0x20000000);
         *(FsDirentBytes*)addr = *(FsDirentBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.dir.entry | 0x20000000);
-#endif
         break;
     }
     case 12: {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        *(FsWordBytes*)&addr = received->data.reply.extra.stat.dest;
-        *(FsStatBytes*)addr = received->data.reply.extra.stat.stat;
-#else
         *(FsWordBytes*)&addr = *(FsWordBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.stat.dest | 0x20000000);
         *(FsStatBytes*)addr = *(FsStatBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.stat.stat | 0x20000000);
-#endif
         break;
     }
     case 23:
     case 25:
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    case 26: {
-        *(FsWordBytes*)&addr = received->data.reply.extra.control.dest;
-        *(FsWordBytes*)&len = received->data.reply.extra.control.length;
-        k = len;
-        if (k > 1024) {
-            len = 1024;
-            k = 1024;
-        }
-
-        memcpy(addr, &received->data.reply.extra.control.data, k);
-        break;
-    }
-#else
     case 26: {
         *(FsWordBytes*)&addr = *(FsWordBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.control.dest | 0x20000000);
         *(FsWordBytes*)&len = *(FsWordBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.control.length | 0x20000000);
@@ -431,7 +375,6 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
         memcpy(addr, (void*)((upointer)&_rcv_data_cmd.data.reply.extra.control.data | 0x20000000), k);
         break;
     }
-#endif
     }
 
     if (id < 0) {
@@ -476,32 +419,19 @@ int* scePowerOffHandler(FsPowerCallback handler, void* arg)
 {
     FsPowerData* data = &_sif_FsPoff_Data;
     FsPowerCallback previous;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr;
-#endif
 
     _sceFsWaitS(0x1B);
     if (_fs_init == 0) {
         sceFsInit();
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    intr = DIntr();
-#else
     DIntr();
-#endif
     previous = data->func;
     data->param = arg;
     data->func = handler;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (intr) {
-        EIntr();
-    }
-#else
     EIntr();
-#endif
     _sceFsSigSema();
-    return previous;
+    return (int*)previous;
 }
 
 static void _sceFs_Poff_Intr(void* packet, void* arg)
@@ -517,37 +447,19 @@ static void _sceFs_Poff_Intr(void* packet, void* arg)
 
 int sceFsInit(void)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    static FsReplyPacket* rcv_adr[2];
-#else
-    static FsReplyPacket* rcv_adr;
-#endif
+    static FsReplyPacket* rcv_adr __attribute__((aligned(64)));
     FsPowerData* poff = &_sif_FsPoff_Data;
     FsIob* p;
     FsIob* end;
     int i;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr;
-    FsReplyWord buffers;
-#endif
 
     sceSifInitRpc(0);
     poff->func = 0;
     poff->param = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    intr = DIntr();
-#else
     DIntr();
-#endif
     sceSifAddCmdHandler(0x80000011, _sceFs_Rcv_Intr, _sif_FsRcv_Data);
     sceSifAddCmdHandler(0x80000013, _sceFs_Poff_Intr, poff);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (intr) {
-        EIntr();
-    }
-#else
     EIntr();
-#endif
     for (;;) {
         if (sceSifBindRpc(&_cd, 0x80000001, 0) < 0) {
             return -1;
@@ -558,6 +470,7 @@ int sceFsInit(void)
         }
 
         for (i = 0x100000; i != -1; i--) {
+            __asm__ volatile("" : "+r"(i));
         }
     }
 
@@ -571,24 +484,12 @@ int sceFsInit(void)
     }
 
     SignalSema(_fs_iob_semid);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    rcv_adr[0] = &_rcv_data_cmd[0];
-    rcv_adr[1] = &_rcv_data_cmd[1];
-    if (sceSifCallRpc(&_cd, 0xFF, 0, rcv_adr, 8, _rcv_data_rpc, 8, 0, 0) < 0) {
-        return -0x10001;
-    }
-
-    _fsversion = *(FsWordBytes*)((upointer)&_rcv_data_rpc[0] | 0x20000000);
-    buffers.wire = *(FsWordBytes*)((upointer)&_rcv_data_rpc[1] | 0x20000000);
-    _fs_double_buffer = buffers.value == 2;
-#else
     rcv_adr = &_rcv_data_cmd;
     if (sceSifCallRpc(&_cd, 0xFF, 0, &rcv_adr, 4, _rcv_data_rpc, 4, 0, 0) < 0) {
         return -0x10001;
     }
 
     _fsversion = *(FsWordBytes*)((upointer)_rcv_data_rpc | 0x20000000);
-#endif
     _fs_init = 1;
     return 0;
 }
@@ -890,9 +791,7 @@ int sceRead(int fd, void* buf, int nbyte)
         sceSifWriteBackDCache(buf, nbyte);
     }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     sceSifWriteBackDCache(&_rcv_data_cmd, 0xA4);
-#endif
     sceSifWriteBackDCache(g, 0x20);
     rc = sceSifCallRpc(&_cd, 2, 0, &_send_data.rd, 0x20, _rcv_data_rpc, 4, 0, 0);
     if (rc < 0) {
@@ -1063,19 +962,11 @@ int sceIoctl(int fd, int request, void* argp)
         _sceFsSigSema();
         return 0;
     case 2:
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        *(int*)argp = *(int*)((upointer)&_rcv_data_cmd[_rcv_index].data | 0x20000000);
-#else
         *(int*)argp = *(int*)((upointer)&_rcv_data_cmd.data | 0x20000000);
-#endif
         _sceFsSigSema();
         return 0;
     case 3:
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        *(long long*)argp = *(long long*)((upointer)&_rcv_data_cmd[_rcv_index].data | 0x20000000);
-#else
         *(long long*)argp = *(long long*)((upointer)&_rcv_data_cmd.data | 0x20000000);
-#endif
         _sceFsSigSema();
         return 0;
     }

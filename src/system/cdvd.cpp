@@ -1,11 +1,8 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\cdvd.cpp"
 #include "libcdvd.h"
 #include "sifrpc.h"
 #include "string.h"
 #include "system/cdvd.h"
-#ifndef VERSION_JP
 #include "system/sysmem.h"
-#endif
 #include "system/thread.h"
 
 static upointer iop_buf;
@@ -14,18 +11,6 @@ ccCdvd* ccCd;
 static int err;
 static int cdsync;
 
-#ifdef VERSION_KR
-char* streamFileName[] = {
-    "\\STREAM\\STRCMN.BIN;1", "\\STREAM\\STR1JP.BIN;1", "\\STREAM\\STR2JP.BIN;1",
-    "\\STREAM\\STR3JP.BIN;1", "\\STREAM\\STR4USJP.BIN;1", "\\STREAM\\STRSUB.BIN;1",
-    "\\STREAM\\STRKR.BIN;1",
-};
-#elif defined(VERSION_PAL)
-char* streamFileName[] = {
-    "\\STREAM\\STRCMN.BIN;1", "\\STREAM\\STR1US.BIN;1", "\\STREAM\\STR2US.BIN;1", "\\STREAM\\STR3US.BIN;1", "\\STREAM\\STR4USJP.BIN;1", "\\STREAM\\STRSUB.BIN;1", "\\STREAM\\STRPAL.BIN;1",
-};
-#endif
-
 void ccCdInit()
 {
     sceSifInitRpc(0);
@@ -33,13 +18,8 @@ void ccCdInit()
     sceCdInit(SCECdINIT);
 
     sceCdMmode(SCECdDVD);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    while (!sceSifRebootIop("cdrom0:\\IOPRP255.IMG;1")) {
-    }
-#else
     while (!sceSifRebootIop("cdrom0:\\IOPRP243.IMG;1")) {
     }
-#endif
     while (!sceSifSyncIop()) {
     }
 
@@ -60,31 +40,7 @@ void ccCdInit()
     while (!sceCdSearchFile(&ccCd->fpData, "\\DATA\\DATA.BIN;1")) {
     }
 
-#ifdef VERSION_JP
-    while (!sceCdSearchFile(&ccCd->fpStream[0], "\\STREAM\\STRCMN.BIN;1")) {
-    }
-    ccCd->fpStreamP[0] = ccCd->fpStream[0];
-
-    while (!sceCdSearchFile(&ccCd->fpStream[1], "\\STREAM\\STR1.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[2], "\\STREAM\\STR2.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[5], "\\STREAM\\STRSUB.BIN;1")) {
-    }
-    ccCd->fpStreamP[5] = ccCd->fpStream[5];
-
-    while (!sceCdSearchFile(&ccCd->fpStream[3], "\\STREAM\\STR3.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[4], "\\STREAM\\STR4.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[4], "\\STREAM\\STR4P.BIN;1")) {
-    }
-#elif defined(VERSION_US)
-    // Only the English streams are searched.
+    // All 6 stream banks are unified dual-audio (JP + EN interleaved, LZ4-HC).
     while (!sceCdSearchFile(&ccCd->fpStreamP[0], "\\STREAM\\STRCMNE.BIN;1")) {
     }
 
@@ -102,28 +58,6 @@ void ccCdInit()
 
     while (!sceCdSearchFile(&ccCd->fpStreamP[4], "\\STREAM\\STR4E.BIN;1")) {
     }
-#else
-    while (!sceCdSearchFile(&ccCd->fpStream[0], streamFileName[0])) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[1], streamFileName[1])) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[2], streamFileName[2])) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[3], streamFileName[3])) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[4], streamFileName[4])) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[5], streamFileName[5])) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[6], streamFileName[6])) {
-    }
-#endif
 
     sceSifInitRpc(0);
     sceSifInitIopHeap();
@@ -165,27 +99,6 @@ int ccCdvd::Read2(unsigned int lsn, unsigned int sectSize, void* buf)
     return 1;
 }
 
-#ifdef VERSION_JP
-void* ccCdvd::Read(char* fname, void* buf)
-{
-    sceCdlFILE fp;
-    char name[64];
-
-    strcpy(name, fname);
-    strupr(name);
-    strcat(name, ";1");
-    while (!sceCdSearchFile(&fp, name)) {
-    }
-
-    if (buf == 0) {
-        buf = ccMalloc((fp.size + 2047) & ~2047);
-    }
-    unsigned int sectSize = (fp.size + 2047) >> 11;
-    Read2(fp.lsn, sectSize, buf);
-
-    return buf;
-}
-#else
 void* ccCdvd::Read(char* fname, int)
 {
     sceCdlFILE fp;
@@ -200,7 +113,6 @@ void* ccCdvd::Read(char* fname, int)
     sceCdSync(0);
     return buf;
 }
-#endif
 
 void ccLoadModule(char* name, int args, char* argp)
 {
@@ -240,7 +152,7 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
 
         if (ret == sectSize) {
             switch (err) {
-            case -1:
+            case 0xFFFFFFFFu:
             case SCECdErCUD:
             case SCECdErNORDY:
             case SCECdErREAD:
@@ -299,9 +211,6 @@ void ccCdvd::StStart(unsigned int lsn)
 
 void ccCdvd::StInit()
 {
-#ifdef VERSION_JP
-    ccCd->SetSpindle(SCECdSpinMax);
-#endif
     sceCdDiskReady(0);
 
     sceCdStInit(0x40, 4, iop_buf);

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\areab0.h"
 #ifndef AREAB0_H
 #define AREAB0_H
 
@@ -12,10 +11,10 @@ public:
     /* 0x29C */ int sw[3];
     /* 0x2A8 */ ccStream* ccs2;
     /* 0x2AC */ ccAnm* lastStage;
-    /* 0x2B0 */ ccClump* lastStage2;
+    /* 0x2B0 */ ccClump* lastFloor;
     /* 0x2B4 */ int stageSW;
     /* 0x2B8 */ int layerSw;
-    /* 0x2BC */ int dispFlag;
+    /* 0x2BC */ int floorSw;
 
     EVENTAREAB0();
     ~EVENTAREAB0();
@@ -25,9 +24,9 @@ public:
     void DrawObj2();
     void DrawFloor();
     void SwitchLayer();
-    void FloorOnOff(int onOffFlag);
+    void SetFloorSw(int sw);
     void NextStage();
 }; /* size 0x2c0 */
-typedef char check_size_EVENTAREAB0[sizeof(EVENTAREAB0) == 0x2c0 ? 1 : -1];
+static_assert(sizeof(EVENTAREAB0) == 0x2c0);
 
 #endif

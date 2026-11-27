@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyP.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "system/libccs2.h"
@@ -16,9 +15,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyP[sizeof(ccEnemyP) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName epx1AnmTbl[11] = {
     "ANM_epx1atc0", "", "", "", "", "", "ANM_epx1nut0", "ANM_epx1mov0", "ANM_epx1dmg0", "ANM_epx1dmg0", "ANM_epx1dwn0",
@@ -180,10 +176,6 @@ void ccEnemyP::action()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1)
-#endif
-
         switch (eneType) {
         case 0:
         case 1:
@@ -198,9 +190,6 @@ void ccEnemyP::action()
 
         break;
     case 3:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 1)
-#endif
         if (actCnt == 0) {
             anmNum = 7;
         }
@@ -228,9 +217,6 @@ void ccEnemyP::action()
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_JP
-#pragma stale_hascall(1, 0, 0, 1)
-#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -254,9 +240,6 @@ void ccEnemyP::action()
             switch (eneId) {
             case 218:
                 if (atkCnt < 16) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1)
-#endif
                     actFollow(targetDirc, 0.08f, 40.0f, 0.3f, 0.0f);
                 }
                 else {
@@ -280,10 +263,6 @@ void ccEnemyP::action()
         if (anmFlag) {
             actionFlag = 1;
         }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:

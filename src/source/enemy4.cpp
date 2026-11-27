@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemy4.cpp"
 #include "source/enemy_entry.h"
 #include "math.h"
 #include "source/calc.h"
@@ -17,9 +16,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemy4[sizeof(ccEnemy4) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName e4x1AnmTbl[11] = {
     "ANM_e4x1atc0", "ANM_e4x1atc1", "", "", "", "", "ANM_e4x1nut0", "ANM_e4x1mov0", "ANM_e4x1dmg0", "ANM_e4x1dmg0", "ANM_e4x1dwn0",
@@ -254,9 +250,6 @@ void ccEnemy4::moveE4()
 {
     switch (actNum) {
     case 0:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -265,9 +258,6 @@ void ccEnemy4::moveE4()
         }
         break;
     case 2:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 1, 1)
-#endif
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
@@ -276,9 +266,6 @@ void ccEnemy4::moveE4()
     case 3:
 
         if (targetFlag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -300,16 +287,9 @@ void ccEnemy4::moveE4()
         break;
     case 4:
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
-
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 1, 0, 0, 1)
-#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
@@ -320,9 +300,6 @@ void ccEnemy4::moveE4()
     case 6:
 
         if (targetFlag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1)
-#endif
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
 

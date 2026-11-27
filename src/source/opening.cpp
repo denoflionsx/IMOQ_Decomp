@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\opening.cpp"
+#include "source/constants.h"
 #include "source/DataControl.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
@@ -17,10 +17,11 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
-#include "source/timing.h"
 
 #include "source/namemsg.h"
 #include "source/vector.h"
+
+// Stores VU0's zero register
 
 static inline void SetParodyFlag(ccSaveData* data)
 {
@@ -35,18 +36,14 @@ static inline unsigned char CurRepeat(ccOpening_Control* p, unsigned int key)
         return 1;
     }
     else if (ccSys->pad[0].unpush & key) {
-        p->m_RepeatCount = GAME_FRAMES(30);
+        p->m_RepeatCount = 30;
         p->m_Pushflg = 0;
         return 0;
     }
     else if (ccSys->pad[0].repeat & key) {
         p->m_Pushcnt++;
         if (p->m_Pushcnt == p->m_RepeatCount) {
-#ifdef VERSION_PAL
-            p->m_RepeatCount = 10 * 5 / 6;
-#else
             p->m_RepeatCount = 9;
-#endif
             p->m_Pushcnt = 2;
             return 1;
         }
@@ -134,7 +131,14 @@ int ccOpening_Control::Main()
 
 int ccOpening_Control::LogoMain()
 {
-    static const char openingFile[13] = "opening4.pss";
+    static const char* const kOpeningFiles[4] = {
+        "opening.pss",
+        "opening2.pss",
+        "opening3.pss",
+        "opening4.pss",
+    };
+    const int volIdx = (m_NowVol >= 1 && m_NowVol <= 4) ? (m_NowVol - 1) : 0;
+    const char* openingFile = kOpeningFiles[volIdx];
     int br;
     switch (m_LogoAct) {
     case 0:
@@ -374,11 +378,11 @@ void ccOpening_Control::AllAnimate()
 
     m_Rot_ICO[1] -= 0.03f;
 
-    if (m_Rot_ICO[1] > 3.1415927f) {
-        m_Rot_ICO[1] -= 6.2831855f;
+    if (m_Rot_ICO[1] > imoq::kPi) {
+        m_Rot_ICO[1] -= imoq::kTwoPi;
     }
-    if (m_Rot_ICO[1] < -3.1415927f) {
-        m_Rot_ICO[1] += 6.2831855f;
+    if (m_Rot_ICO[1] < -imoq::kPi) {
+        m_Rot_ICO[1] += imoq::kTwoPi;
     }
     for (n = 0; n < Max; n++) {
         m_coord[n]->GetWorldPos(m_ico_Dvec[n]);
@@ -720,35 +724,19 @@ void ccOpening_Control::SetVolCcs()
 
     switch (m_NowVol) {
     case 1:
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("title1" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("title1");
-#endif
         break;
 
     case 2:
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("title2" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("title2");
-#endif
         break;
 
     case 3:
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("title3" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("title3");
-#endif
         break;
 
     case 4:
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("title4" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("title4");
-#endif
         break;
     }
 
@@ -766,7 +754,7 @@ void ccOpening_Control::Init()
     m_Transparency = 1.0f;
     m_Transparency_ico = 1.0f;
     m_Transparency_win = 1.0f;
-    m_RepeatCount = GAME_FRAMES(30);
+    m_RepeatCount = 30;
     m_MainAct = 2;
     m_NutAct = 0;
     m_DatAct = 0;
@@ -803,12 +791,6 @@ void ccOpening_Control::Init()
 
     m_NutLock = 1;
 
-#ifdef VERSION_JP
-    saveSys->StartReq(1);
-
-#pragma stale_hascall(0, 0, 0, 1, 1, 1, 1, 1)
-#endif
-
     m_Layer = new ccLayer(0x82, 0);
     SetFrameOf(m_Layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
 
@@ -817,32 +799,16 @@ void ccOpening_Control::Init()
 
     switch (m_NowVol) {
     case 1:
-#ifdef VERSION_PAL
-        m_Cur->SetTex("title1" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
-#else
         m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
-#endif
         break;
     case 2:
-#ifdef VERSION_PAL
-        m_Cur->SetTex("title2" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
-#else
         m_Cur->SetTex("title2", "TEX_xgtcur00", 1);
-#endif
         break;
     case 3:
-#ifdef VERSION_PAL
-        m_Cur->SetTex("title3" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
-#else
         m_Cur->SetTex("title3", "TEX_xgtcur00", 1);
-#endif
         break;
     case 4:
-#ifdef VERSION_PAL
-        m_Cur->SetTex("title4" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
-#else
         m_Cur->SetTex("title4", "TEX_xgtcur00", 1);
-#endif
         break;
     }
 
@@ -913,32 +879,16 @@ void ccOpening_Control::Delete()
     delete m_O_light;
 }
 
-// Clearing a JP volume unlocks the parody game.
-void ccOpening_Control::ChackClFLG(int flg)
+// The title menu gains a fourth entry from volume 2 on; clear is unused
+void ccOpening_Control::SetMaxCur(int clear)
 {
     switch (m_NowVol) {
     case 1:
-#ifdef VERSION_JP
-        if (flg == 1) {
-            m_ParoFLG = 1;
-            m_Max_CurNO = 4;
-        }
-#endif
         break;
     case 2:
     case 3:
     case 4:
-#ifdef VERSION_JP
-        if (flg == 1) {
-            m_ParoFLG = 1;
-            m_Max_CurNO = 5;
-        }
-        else {
-            m_Max_CurNO = 4;
-        }
-#else
         m_Max_CurNO = 4;
-#endif
         break;
     }
 }
@@ -968,11 +918,7 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 450;
         }
         else {
-#ifdef VERSION_PAL
-            tsmStrm->param[0] = LOCALIZED(0, 140, 141, 142, 143);
-#else
             tsmStrm->param[0] = 0;
-#endif
             MaxFlame = 410;
         }
 
@@ -984,11 +930,7 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 490;
         }
         else {
-#ifdef VERSION_PAL
-            tsmStrm->param[0] = LOCALIZED(21, 144, 145, 146, 147);
-#else
             tsmStrm->param[0] = 21;
-#endif
             MaxFlame = 450;
         }
 
@@ -1000,11 +942,7 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 490;
         }
         else {
-#ifdef VERSION_PAL
-            tsmStrm->param[0] = LOCALIZED(50, 148, 149, 150, 151);
-#else
             tsmStrm->param[0] = 50;
-#endif
             MaxFlame = 450;
         }
 
@@ -1016,19 +954,11 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 490;
         }
         else {
-#ifdef VERSION_PAL
-            tsmStrm->param[0] = LOCALIZED(75, 152, 153, 154, 155);
-#else
             tsmStrm->param[0] = 75;
-#endif
             MaxFlame = 450;
         }
         break;
     }
-
-#ifdef VERSION_PAL
-    MaxFlame = MaxFlame * 5 / 6;
-#endif
 
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
@@ -1180,11 +1110,6 @@ void ccOpening_Control::PlayDataLoad()
         m_DatAct = 3;
         m_Dat_SW = 0;
         m_LoadSW = 0;
-#ifdef VERSION_PAL
-        if (!(m_Mask & 4)) {
-            ccSeOn(7);
-        }
-#endif
         break;
 
     case 2:
@@ -1277,11 +1202,6 @@ void ccOpening_Control::PlayNextData()
         m_NextAct = 3;
         m_NextSW = 0;
         m_LoadSW = 0;
-#ifdef VERSION_PAL
-        if (!(m_Mask & 4)) {
-            ccSeOn(7);
-        }
-#endif
 
         break;
 
@@ -1314,13 +1234,13 @@ void ccOpening_Control::MoveCurNut()
 {
     int SW = 0;
 
-    if (CurRepeat(this, 0x1000)) {
+    if (CurRepeat(this, SCE_PADLup)) {
         m_Nut_CurNo--;
         SW = 1;
         m_DemoCount = 0;
     }
 
-    if (CurRepeat(this, 0x4000)) {
+    if (CurRepeat(this, SCE_PADLdown)) {
         m_Nut_CurNo++;
         SW = 1;
         m_DemoCount = 0;
@@ -1677,7 +1597,7 @@ void ccOpening_Control::SetNeutral()
             break;
         case 3:
         case 4:
-            m_A_APP[4]._AnimateFrame(0x1E00);
+            m_A_APP[3]._AnimateFrame(0x1E00);
             break;
         }
         break;

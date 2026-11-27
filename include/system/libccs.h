@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs.h"
 #ifndef LIBCCS_H
 #define LIBCCS_H
 
@@ -160,7 +159,7 @@ public:
     {
         alpha = 0.0f;
         length = chunk->length;
-        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(dirc));
+        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(dirc) : "memory");
     }
 }; /* size 0x180 */
 
@@ -232,20 +231,20 @@ public:
     /* 0x186 */ unsigned short dupFlag;
     /* 0x188 */ unsigned short overCheck;
 
-    ccStream(ccStreamReader* reader);
+    ccStream(ccStreamReader* rb);
     ~ccStream();
     void DecodeSetup();
     void EndScene();
-    void InitScene(ccLayer* layer, ccDrawEnv* drawEnv);
+    void InitScene(ccLayer* layer, ccDrawEnv* env);
     ccTscb* PlayScene(unsigned int pri, void* func, unsigned int flag);
     static ccStream* GetCCSAdrs(const char* name);
     ccChunkBasis* GetChunkAdrsF(const char* name, int f);
     void* GetSubstAdrsF(const char* name, int f);
-    void Init(ccStreamReader* _reader);
+    void Init(ccStreamReader* reader);
     static ccStream* GetCCSAdrsNE(const char* name);
     static ccStream* GetCCSAdrs(ccStream* check);
     void DelBboxChunk(ccBboxChunk* chunk);
-    void DelModelChunk(ccModelChunk* modelChunk);
+    void DelModelChunk(ccModelChunk* chunk);
     void DelClumpChunk(ccClumpChunk* chunk);
     void DelPartChunk(ccPartChunk* chunk);
     void DelObjChunk(ccObjChunk* chunk);
@@ -277,8 +276,8 @@ public:
     void Decode_FBRect();
     void Decode_BltGrp();
     void Decode_Bbox();
-    void Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned short, ccVertexMinMum& vmm);
-    void Decode_Mmat01(ccModelChunk*, ccMmatChunk* mmat, unsigned short type, ccVertexMinMum& vmm);
+    void Decode_Mmat02(ccModelChunk*, ccMmatChunk*, unsigned short, ccVertexMinMum&);
+    void Decode_Mmat01(ccModelChunk*, ccMmatChunk*, unsigned short, ccVertexMinMum&);
     void Decode_Model();
     void Decode_Anime();
     void Decode_Clump();
@@ -299,7 +298,7 @@ public:
     void Decode_Clut();
     void Decode_Texture();
     void Decode_Pcm();
-    unsigned int DecodeFrameChunk(unsigned int nowf, unsigned int decf, int over);
+    unsigned int DecodeFrameChunk(unsigned int, unsigned int, int);
     void Decode_Frame();
     unsigned int DecodeF_Top();
     void DecodeF_Pcm();
@@ -313,7 +312,7 @@ public:
     void DecodeF_DirectLight();
     void DecodeF_SpotLight();
     void DecodeF_OmniLight();
-    void DecodeF_Note(unsigned int time);
+    void DecodeF_Note(unsigned int);
     void DecodeF_ModelVertex();
     void DecodeF_ModelNormal();
     ccChunkIndex* GetChunkIndex(unsigned int id)
@@ -321,7 +320,7 @@ public:
         return &chunkIndex[id];
     }
 }; /* size 0x190 */
-typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];
+static_assert(sizeof(ccStream) == 0x190);
 
 inline ccClump::ccClump(ccStream* ccsc, const char* name)
 {

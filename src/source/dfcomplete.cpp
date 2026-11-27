@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\dfcomplete.cpp"
 #include "source/dfcomplete.h"
 #include "source/menu.h"
 #include "source/mother.h"
@@ -75,11 +74,7 @@ int ccDfComp::Main()
             m_Y += 0.5f;
         }
 
-#ifdef VERSION_PAL
-        m_dfInfo->SetSize(128, 15);
-#else
         m_dfInfo->SetSize(128, 16);
-#endif
         m_dfInfo->SetTexPos(0, m_Sy, 1);
         m_dfInfo->SetCenter(-64.0f, -9.0f);
         m_dfInfo->Scale(m_scale);
@@ -132,11 +127,7 @@ void ccDfComp::Init()
 
     m_dfInfo = new ccSprite;
     m_dfInfo->SetPrim(0x14, 0);
-#ifdef VERSION_PAL
-    m_dfInfo->SetTex("xwindow" LANGUAGE_SUFFIX, "TEX_xwindo01", 1);
-#else
     m_dfInfo->SetTex("xwindow", "TEX_xwindo01", 1);
-#endif
     m_dfInfo->layer = m_layer;
 
     switch (m_Mode) {

@@ -1,4 +1,3 @@
-#line 2 "include/math.h"
 #ifndef MATH_H
 #define MATH_H
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysframe.cpp"
 #include "cchalt.h"
 #include "system/system.h"
 // Later files in the combined system TU inline these

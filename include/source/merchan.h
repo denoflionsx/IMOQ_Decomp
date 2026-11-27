@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\merchan.h"
 #ifndef MERCHAN_H
 #define MERCHAN_H
 
@@ -22,14 +21,14 @@ public:
     unsigned char main();
     void breederAct();
     int sysopeAct();
-    int itemAct();
+    int eventAct();
 
     void ChangeAnm(char* name)
     {
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
 }; /* size 0x210 */
-typedef char check_size_ccMerchan[sizeof(ccMerchan) == 0x210 ? 1 : -1];
+static_assert(sizeof(ccMerchan) == 0x210);
 
 extern sceVu0FVECTOR breederCamPos[];
 extern sceVu0FVECTOR breederCamView[];

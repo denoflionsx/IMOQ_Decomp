@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\tobj.cpp"
 #include "source/tobj.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -9,10 +8,6 @@
 #include "source/world_man.h"
 #include "source/vector.h"
 #include "math.h"
-
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
 
 TOBJ::TOBJ()
 {

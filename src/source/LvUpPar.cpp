@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\LvUpPar.cpp"
 #include "source/spc.h"
 #include "source/ccSaveData.h"
 

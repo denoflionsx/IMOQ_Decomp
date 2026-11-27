@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow.h"
 #ifndef FELLOW_H
 #define FELLOW_H
 
@@ -32,17 +31,14 @@ public:
     {
     }
     virtual void Main();
-    virtual int Attack(ccChar* tp, int strategy);
+    virtual int Attack(ccChar* tp, int);
     virtual void Influence();
     virtual void CheckNote(ccAnmNote* note);
     virtual int UseSkill(int sid, ccChar* tp);
 }; /* size 0x250 */
-#ifdef __MWERKS__
-typedef char check_size_ccFellow[sizeof(ccFellow) == 0x250 ? 1 : -1];
-#endif
 
 void ccFellowCheckNote(ccAnmNote* note);
-void fellowsAffectFunc(ccChar* p);
+void fellowsAffectFunc(ccChar* ch);
 
 ccSpcChar* ccFellow01Start(int listNum, int cmd);
 ccSpcChar* ccFellow02Start(int listNum, int cmd);

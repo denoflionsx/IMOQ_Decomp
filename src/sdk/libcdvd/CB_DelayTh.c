@@ -13,20 +13,11 @@ typedef void (*AlarmCallback)(int, unsigned short, void*);
 typedef struct {
     unsigned char bytes[0x24];
 } CdFileBytes; /* size 0x24, byte-aligned wire entry */
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-typedef struct {
-    CdFileBytes file;
-    char name[256];
-    void* addr;
-    int layer;
-} CdSearchReq; /* size 0x12C */
-#else
 typedef struct {
     CdFileBytes file;
     char name[256];
     void* addr;
 } CdSearchReq; /* size 0x128 */
-#endif
 typedef struct {
     int size1;
     int size2;
@@ -58,13 +49,9 @@ static sceSifClientData cdrdsf;
 static sceSifClientData cdit;
 static sceSifClientData cddr;
 static int _i_mode __attribute__((aligned(64)));
-static int _dr_mode __attribute__((aligned(16)));
+static int _dr_mode __attribute__((aligned(64)));
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-static char __ps2_libinfo__[16] = "PsIIlibcdvd 2530";
-#else
 static char __ps2_libinfo__[16] = "PsIIlibcdvd 2420";
-#endif
 int SCE_CD_debug __attribute__((section(".data"))) = 0;
 static int cb_thid __attribute__((section(".data"))) = 0;
 static int scmd_sema_keep_cmd __attribute__((section(".data"))) = 0;
@@ -134,29 +121,16 @@ void sceCdDelayThread(unsigned short ticks)
 int* sceCdCallback(CdCallback func)
 {
     CdCallback ret;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr;
-#endif
 
     if (sceCdSync(1) != 0) {
         return 0;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    intr = DIntr();
-#else
     DIntr();
-#endif
     ret = sceCdCbfunc;
     sceCdCbfunc = func;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (intr) {
-        EIntr();
-    }
-#else
     EIntr();
-#endif
-    return ret;
+    return (int*)ret;
 }
 
 void _sceCd_cd_callback(void* data)
@@ -272,9 +246,6 @@ static void cmd_sem_init(void)
 
 static void cdvd_exit(void)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr;
-#endif
     if (cb_thid != 0) {
         sceCdCbfunc_num = -1;
 
@@ -284,46 +255,25 @@ static void cdvd_exit(void)
     DeleteSema(_sceCd_ncmd_semid);
     DeleteSema(_sceCd_scmd_semid);
     DeleteSema(cb_semid);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    intr = DIntr();
-    sceSifRemoveCmdHandler(0x80000012);
-    if (intr) {
-        EIntr();
-    }
-#else
     DIntr();
     sceSifRemoveCmdHandler(0x80000012);
     EIntr();
-#endif
 }
 
 int* sceCdPOffCallback(CdPowerCallback func, void* arg)
 {
     CdPowerCallback ret;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr;
-#endif
 
     if (_icmd_bind < 0) {
         PowerOffCB();
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    intr = DIntr();
-#else
     DIntr();
-#endif
     ret = sceCdPoffCbfunc;
     sceCdPoffCbdata = arg;
     sceCdPoffCbfunc = func;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (intr) {
-        EIntr();
-    }
-#else
     EIntr();
-#endif
-    return ret;
+    return (int*)ret;
 }
 
 static void _sceCd_Poff_Intr(void* packet, void* data)
@@ -335,118 +285,17 @@ static void _sceCd_Poff_Intr(void* packet, void* data)
 
 static int PowerOffCB(void)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr;
-#endif
     CD_SHARED(Init_seq) = 1;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    intr = DIntr();
-    sceSifAddCmdHandler(0x80000012, _sceCd_Poff_Intr, 0);
-    if (intr) {
-        EIntr();
-    }
-#else
     DIntr();
     sceSifAddCmdHandler(0x80000012, _sceCd_Poff_Intr, 0);
     EIntr();
-#endif
     CD_SHARED(Init_seq) = 0;
     _icmd_bind = 1;
     return 1;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-int sceCdLayerSearchFile(sceCdlFILE* fp, const char* name, int layer)
-{
-    CdSearchReq* req;
-    int w;
-    int i;
-    int v;
-
-    cmd_sem_init();
-    if (_sceCd_ncmd_semid != PollSema(CD_SHARED(_sceCd_ncmd_semid))) {
-        return 0;
-    }
-
-    ncmd_sema_keep_cmd = 1;
-    ReferThreadStatus(my_thid, &my_th_info);
-    if (sceCdSync(1) != 0) {
-        SignalSema(CD_SHARED(_sceCd_ncmd_semid));
-        return 0;
-    }
-
-    sceSifInitRpc(0);
-    if (_sf_bind < 0) {
-        while (1) {
-            if (sceSifBindRpc(&cdrdsf, 0x80000597, 0) < 0) {
-                if (SCE_CD_debug > 0) {
-                    scePrintf("Libcdvd bind err CdSearchFile\n");
-                }
-
-                w = 0x100000;
-                while (w--) {
-                }
-
-                continue;
-            }
-
-            if (cdrdsf.serve != 0) {
-                _sf_bind = 0;
-                break;
-            }
-
-            w = 0x100000;
-            while (w--) {
-            }
-        }
-    }
-
-    for (i = 0; i < 0x100; i++) {
-        if ((_sf_data.name[i] = name[i]) == 0) {
-            break;
-        }
-    }
-
-    if (i == 0x100) {
-        _sf_data.name[i - 1] = 0;
-    }
-
-    if (SCE_CD_debug > 0) {
-        scePrintf("ee call cmd search %s\n", _sf_data.name);
-    }
-
-    req = &_sf_data;
-    req->layer = layer;
-    req->addr = req;
-    sceSifWriteBackDCache(req, sizeof(*req));
-    if (sceSifCallRpc(&cdrdsf, 0, 0, req, sizeof(*req), sfrdata, 4, 0, 0) < 0) {
-        SignalSema(CD_SHARED(_sceCd_ncmd_semid));
-        return 0;
-    }
-
-    // IOP returns the byte-aligned file entry in the request
-    *(CdFileBytes*)fp = ((CdSearchReq*)((upointer)req | 0x20000000))->file;
-    if (SCE_CD_debug > 0) {
-        scePrintf("search name %s\n", fp->name);
-        if (SCE_CD_debug > 0) {
-            scePrintf("search size %d\n", fp->size);
-            if (SCE_CD_debug > 0) {
-                scePrintf("search loc lbn %d\n", fp->lsn);
-            }
-        }
-    }
-
-    v = *(int*)((spointer)sfrdata | 0x20000000);
-    SignalSema(CD_SHARED(_sceCd_ncmd_semid));
-    return v;
-}
-#endif
-
 int sceCdSearchFile(sceCdlFILE* fp, const char* name)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    return sceCdLayerSearchFile(fp, name, 0);
-#else
     CdSearchReq* req;
     int w;
     int i;
@@ -474,6 +323,7 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
 
                 w = 0x100000;
                 while (w--) {
+                    __asm__ volatile("" : "+r"(w));
                 }
 
                 continue;
@@ -486,6 +336,7 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
 
             w = 0x100000;
             while (w--) {
+                __asm__ volatile("" : "+r"(w));
             }
         }
     }
@@ -527,7 +378,6 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
     v = *(int*)((spointer)sfrdata | 0x20000000);
     SignalSema(CD_SHARED(_sceCd_ncmd_semid));
     return v;
-#endif
 }
 
 int _sceCd_ncmd_prechk(int cmd)
@@ -560,6 +410,7 @@ int _sceCd_ncmd_prechk(int cmd)
 
                 w = 0x100000;
                 while (w--) {
+                    __asm__ volatile("" : "+r"(w));
                 }
 
                 continue;
@@ -572,6 +423,7 @@ int _sceCd_ncmd_prechk(int cmd)
 
             w = 0x100000;
             while (w--) {
+                __asm__ volatile("" : "+r"(w));
             }
         }
     }
@@ -667,6 +519,7 @@ int _sceCd_scmd_prechk(int cmd)
 
                 w = 0x100000;
                 while (w--) {
+                    __asm__ volatile("" : "+r"(w));
                 }
 
                 continue;
@@ -679,6 +532,7 @@ int _sceCd_scmd_prechk(int cmd)
 
             w = 0x100000;
             while (w--) {
+                __asm__ volatile("" : "+r"(w));
             }
         }
     }
@@ -724,6 +578,7 @@ int sceCdInit(int mode)
 
             w = 0x100000;
             while (w--) {
+                __asm__ volatile("" : "+r"(w));
             }
 
             continue;
@@ -743,6 +598,7 @@ int sceCdInit(int mode)
 
         w = 0x100000;
         while (w--) {
+            __asm__ volatile("" : "+r"(w));
         }
     }
 
@@ -811,6 +667,7 @@ int sceCdDiskReady(int mode)
 
                 w = 0x100000;
                 while (w--) {
+                    __asm__ volatile("" : "+r"(w));
                 }
 
                 continue;
@@ -823,6 +680,7 @@ int sceCdDiskReady(int mode)
 
             w = 0x100000;
             while (w--) {
+                __asm__ volatile("" : "+r"(w));
             }
         }
     }

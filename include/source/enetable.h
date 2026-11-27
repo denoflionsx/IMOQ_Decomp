@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enetable.h"
 #ifndef ENETABLE_H
 #define ENETABLE_H
 
@@ -20,7 +19,7 @@ public:
     /* 0x58 */ int item[3];
     /* 0x64 */ signed short Exdefense;
 }; /* size 0x68 */
-typedef char check_size_ccEnemyParamData[sizeof(ccEnemyParamData) == 0x68 ? 1 : -1];
+static_assert(sizeof(ccEnemyParamData) == 0x68);
 
 class ccEnemyTable {
 public:
@@ -29,7 +28,7 @@ public:
     /* 0xB0 */ ccEnemyThinkParam think;
     /* 0xD8 */ ccEnemySkillParam skill;
 }; /* size 0x1c0 */
-typedef char check_size_ccEnemyTable[sizeof(ccEnemyTable) == 0x1c0 ? 1 : -1];
+static_assert(sizeof(ccEnemyTable) == 0x1c0);
 
 class ccNpcParam {
 public:
@@ -41,14 +40,14 @@ public:
     /* 0x00 */ ccGimmickParam param;
     /* 0x28 */ ccEntry entry;
 }; /* size 0x70 */
-typedef char check_size_ccGimmickTable[sizeof(ccGimmickTable) == 0x70 ? 1 : -1];
+static_assert(sizeof(ccGimmickTable) == 0x70);
 
 class ccNpcTable {
 public:
     /* 0x00 */ ccNpcParam param;
     /* 0x28 */ ccEntry entry;
 }; /* size 0x70 */
-typedef char check_size_ccNpcTable[sizeof(ccNpcTable) == 0x70 ? 1 : -1];
+static_assert(sizeof(ccNpcTable) == 0x70);
 
 class ccEnemyRace {
 public:

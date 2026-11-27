@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyE.cpp"
 #include "source/enemy_entry.h"
 #include "libvu0.h"
 #include "source/calc.h"
@@ -18,9 +17,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyE[sizeof(ccEnemyE) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName eex1AnmTbl[11] = {
     "ANM_eex1atc0", "", "", "", "", "", "ANM_eex1nut0", "ANM_eex1mov0", "ANM_eex1dmg0", "ANM_eex1dmg1", "ANM_eex1dwn0",
@@ -201,10 +197,6 @@ void ccEnemyE::action()
             anmNum = 7;
         }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
-#endif
-
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
@@ -296,9 +288,6 @@ void ccEnemyE::action()
                     actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
                 }
                 else {
-#ifdef VERSION_JP
-#pragma stale_hascall(1, 0, 0, 1)
-#endif
                     actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
@@ -307,9 +296,6 @@ void ccEnemyE::action()
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             default:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
 
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;

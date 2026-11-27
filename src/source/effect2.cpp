@@ -1,9 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
-#ifndef VERSION_JP
-#pragma inline_bottom_up on
-#endif
 #include "source/effect2.h"
-#include "source/timing.h"
 
 #include "source/particle.h"
 #include "source/sndlib.h"
@@ -28,49 +23,20 @@
 #include "math.h"
 #include "cchalt.h"
 
-class ccAutoRingElement : public ccDrawElement {
-public:
-    /* 0x190 */ ccRingElement* m_ring;
-    /* 0x194 */ float m_scaleSpd;
-
-    ~ccAutoRingElement();
-    void Draw();
-}; /* size 0x1A0 */
-
-class ccTornadeObjectCtrlElement : public ccEffectElement {
-public:
-    /* 0x190 */ ccEffectElement* m_element;
-    /* 0x194 */ signed short m_rotSpeed[4];
-    /* 0x19C */ float m_radius;
-
-    ~ccTornadeObjectCtrlElement();
-    void Main();
-}; /* size 0x1A0 */
-
-#ifndef VERSION_JP
 static inline ccSkillParam* SkillParamOf(ccSkill* s)
 {
     return s->param;
 }
-#endif
 
 inline int SkillDamage(ccSkill* sk)
 {
-#ifdef VERSION_JP
-    int ID = sk->ID;
-#else
     int ID = sk->GetID();
-#endif
     return ccSkillDamage2(sk->creator, sk->target, sk->tPos, sk->tType, sk->acFlag, ID);
 }
 
 inline int SkillDamage(ccChar* attacker, ccSkill* sk)
 {
-#ifdef VERSION_JP
-    int ID = sk->ID;
-#else
     int ID = sk->GetID();
-#endif
     return ccSkillDamage(attacker, sk->tPos, sk->tType, ID);
 }
 
@@ -81,7 +47,7 @@ inline ccDrawElement* ConvergenceElementAt(ccConvergenceElement::ELEMENT_T* elem
 
 inline void SetSpeedRamp(ccAnimateObject* object, float* start, float* end, float frames)
 {
-    sceVu0UnitVector(object->m_accel);
+    ClearVector(object->m_accel);
     sceVu0SubVector(object->m_accel, end, start);
     sceVu0ScaleVector(object->m_accel, object->m_accel, 1.0f / frames);
     sceVu0CopyVector(object->m_startSpeed, start);
@@ -128,7 +94,7 @@ static void ccElementShock(float* _pos, int attr)
     sceVu0FVECTOR pos, offset;
     sceVu0FMATRIX mat;
 
-    sceVu0UnitVector(dirc);
+    ClearVector(dirc);
 
     switch (attr & 0xFC) {
     case 0x10:
@@ -164,7 +130,7 @@ static void ccElementShock(float* _pos, int attr)
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
 
-        sceVu0UnitVector(offset);
+        ClearVector(offset);
         offset[0] = 100.0f + ccRandF(300.0f);
 
         sceVu0UnitMatrix(mat);
@@ -358,7 +324,7 @@ void ccAnimateObject::SetScaleAnm(float* ss, float* es, float time)
         sceVu0CopyVector(m_scale, ss);
         m_scaleFlag = 1;
 
-        sceVu0UnitVector(m_scaleAccel);
+        ClearVector(m_scaleAccel);
     }
 }
 
@@ -577,7 +543,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         m_velocity = 10.0f;
 
         for (i = 0; i < m_elmNum; i++) {
-            sceVu0UnitVector(offset);
+            ClearVector(offset);
             offset[0] = SPIRAL_RADIUS;
             offset[2] = SPIRAL_HEIGHT;
 
@@ -629,7 +595,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
             sceVu0CopyVector(sp, m_skillPtr->tPos);
             ccTransPosW2P(spP, sp);
 
-            sceVu0UnitVector(offset);
+            ClearVector(offset);
             offset[0] = 100.0 + fabs(ccRandF(400.0f));
             offset[2] = 680.0f;
 
@@ -657,15 +623,15 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
             tan = atan2f(spP[2] - epP[2], ccGetDist(spP, epP));
             targetDirc = ccGetDirc(spP, epP);
             sceVu0UnitMatrix(mat);
-            sceVu0UnitVector(offset);
+            ClearVector(offset);
             offset[0] = m_velocity;
             sceVu0RotMatrixY(mat, mat, tan);
             sceVu0RotMatrixZ(mat, mat, targetDirc);
             sceVu0RotMatrixZ(mat, mat, -1.5707964f);
             sceVu0ApplyMatrix(elements[i].elm->m_speed, mat, offset);
 
-            sceVu0UnitVector(offset);
-            offset[0] = FRAME_STEP(10.0f);
+            ClearVector(offset);
+            offset[0] = 10.0f;
             sceVu0ApplyMatrix(elements[i].elm->m_accel, mat, offset);
 
             elements[i].elm->m_dirc[1] = tan;
@@ -681,15 +647,6 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
     }
     }
 }
-
-#ifdef VERSION_JP
-#ifdef __MWERKS__
-inline
-#endif
-    ccMoveElement::~ccMoveElement()
-{
-}
-#endif
 
 ccFallElement::~ccFallElement()
 {
@@ -751,7 +708,7 @@ void ccFallElement::Main()
                     ccTransPosP2W(drawElm->m_pos, posP);
                     sceVu0CopyVector(pos, drawElm->m_pos);
                     sceVu0AddVector(drawElm->m_speed, drawElm->m_speed, drawElm->m_accel);
-                    sceVu0UnitVector(speed);
+                    ClearVector(speed);
                     if (ccGetDist3D(speed, drawElm->m_speed) > 200.0f) {
                         sceVu0Normalize(speed, drawElm->m_speed);
                         sceVu0ScaleVector(drawElm->m_speed, speed, 200.0f);
@@ -773,10 +730,9 @@ void ccFallElement::Main()
 
         {
             int DAMAGE[4] = { 0, 10, 20, 30 };
-            const int START = 5;
 
             if (m_attr != 0x8) {
-                if (count == DAMAGE[0] + START || count == DAMAGE[1] + START || count == DAMAGE[2] + START || count == DAMAGE[3] + START) {
+                if (count == DAMAGE[0] + 5 || count == DAMAGE[1] + 5 || count == DAMAGE[2] + 5 || count == DAMAGE[3] + 5) {
                     if (ccSkillEntryCheck(m_skillPtr)) {
                         ccChar* creator;
                         sceVu0FVECTOR tPos;
@@ -820,11 +776,11 @@ void ccFallElement::Shock(float* pos)
 {
     sceVu0FVECTOR r, spd;
     int attr;
-    sceVu0UnitVector(r);
+    ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
 
-    sceVu0UnitVector(spd);
+    ClearVector(spd);
 
     switch (m_attr & 0xFC) {
     case 0x10:
@@ -899,7 +855,7 @@ ccThunderFallElement::ccThunderFallElement(ccSkill* skillPtr, int level)
         for (i = 0; i < m_elmNum; i++) {
             elements[i].elm = new ccThunderElement;
 
-            sceVu0UnitVector(offset);
+            ClearVector(offset);
             offset[0] = ccRandF(300.0f);
             offset[2] = 2000.0f;
 
@@ -970,9 +926,8 @@ void ccThunderFallElement::Main()
     }
 
     int DAMAGE[4] = { 0, 10, 20, 30 };
-    const int START = 25;
 
-    if (count == DAMAGE[0] + START || count == DAMAGE[1] + START || count == DAMAGE[2] + START || count == DAMAGE[3] + START) {
+    if (count == DAMAGE[0] + 25 || count == DAMAGE[1] + 25 || count == DAMAGE[2] + 25 || count == DAMAGE[3] + 25) {
         if (ccSkillEntryCheck(m_skillPtr)) {
             ccChar* creator;
             sceVu0FVECTOR tPos;
@@ -981,13 +936,8 @@ void ccThunderFallElement::Main()
             creator = m_skillPtr->GetCreator();
 
             sceVu0CopyVector(tPos, m_skillPtr->tPos);
-#ifndef VERSION_JP
             ID = m_skillPtr->GetID();
-#endif
             tType = m_skillPtr->tType;
-#ifdef VERSION_JP
-            ID = m_skillPtr->ID;
-#endif
             ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
 
             if (checkCameraShakeRange(tPos)) {
@@ -1005,7 +955,7 @@ void ccThunderFallElement::Main()
         gen = &effElementGeneratorTbl[2];
         ff = &effElementFFTbl[8];
 
-        gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+        gp = new ccParticleGenerator(gen, &ff[1], &ff[0], 0, 0);
         if (gp) {
             sceVu0CopyVector(gp->pos, m_tPos);
             gp->pTexMod = 0x9C;
@@ -1019,8 +969,8 @@ void ccThunderFallElement::Shock(float* pos)
     sceVu0FVECTOR spd;
     sceVu0FVECTOR dirc;
     ccEffectElement* eff;
-    sceVu0UnitVector(dirc);
-    sceVu0UnitVector(spd);
+    ClearVector(dirc);
+    ClearVector(spd);
 
     if (m_level == 4) {
         eff = effExplode3(pos, spd, 1.0f, 2);
@@ -1116,7 +1066,7 @@ ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int leve
         ccTransPosW2P(tposP, tpos);
 
         for (i = 0; i < m_elmNum; i++) {
-            sceVu0UnitVector(offset);
+            ClearVector(offset);
             offset[0] = 50.0 + fabs(ccRandF(500.0f));
 
             sceVu0CopyVector(offset2, offset);
@@ -1138,16 +1088,12 @@ ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int leve
             sceVu0CopyVector(elements[i].elm->m_ep, tpos);
             sceVu0CopyVector(elements[i].elm->m_pos, sp);
             elements[i].elm->SetScale(0.7f);
-#ifdef VERSION_JP
-            elements[i].elm->m_transparency = 0.0f;
-#else
             elements[i].elm->SetTransparency(0.0f);
-#endif
             elements[i].interval = i / 3 * 5;
             elements[i].time = 0.0f;
             elements[i].status = 0;
 
-            sceVu0UnitVector(dirc);
+            ClearVector(dirc);
             dirc[1] = atan2f(spP[2] - tposP[2], ccGetDist(spP, tposP));
             dirc[2] = ccGetDirc(spP, tposP);
             sceVu0CopyVector(elements[i].elm->m_dirc, dirc);
@@ -1160,7 +1106,7 @@ ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int leve
             elm->SetScaleAnm(0.0f, 2.5f, 30.0f);
             elm->m_scaleAccel[0] = elm->m_scaleAccel[1] = elm->m_scaleAccel[2] = 0.01f;
 
-            sceVu0UnitVector(elm->m_speed);
+            ClearVector(elm->m_speed);
             sceVu0SubVector(elm->m_speed, ep, sp);
             sceVu0ScaleVector(elm->m_speed, elm->m_speed, 0.2f);
             sceVu0CopyVector(elm->m_sp, sp);
@@ -1250,7 +1196,7 @@ void ccConvergenceElement::Main()
                         sceVu0FVECTOR v;
 
                         elements[i].status++;
-                        sceVu0UnitVector(elm->m_speed);
+                        ClearVector(elm->m_speed);
                         sceVu0SubVector(elm->m_speed, m_tPos, elm->m_pos);
                         sceVu0ScaleVector(elm->m_speed, elm->m_speed, 0.1f);
                         sceVu0CopyVector(elm->m_sp, elm->m_pos);
@@ -1272,8 +1218,7 @@ void ccConvergenceElement::Main()
                             gen = &effElementGeneratorTbl[2];
                             ff = &effElementFFTbl[8];
 
-                            // Relies on MWCC argument order: force fields 9, then 8
-                            gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+                            gp = new ccParticleGenerator(gen, &ff[1], &ff[0], 0, 0);
                             if (gp) {
                                 sceVu0CopyVector(gp->pos, m_tPos);
                                 gp->pTexMod = 0x9C;
@@ -1355,7 +1300,7 @@ void ccConvergenceElement::Main()
                         sceVu0FVECTOR v;
 
                         elements[i].status++;
-                        sceVu0UnitVector(elm->m_speed);
+                        ClearVector(elm->m_speed);
                         sceVu0SubVector(elm->m_speed, m_tPos, elm->m_pos);
                         sceVu0ScaleVector(elm->m_speed, elm->m_speed, 0.1f);
                         sceVu0CopyVector(elm->m_sp, elm->m_pos);
@@ -1392,7 +1337,7 @@ void ccConvergenceElement::Main()
                         }
 
                         if (ringTex != -1) {
-                            sceVu0UnitVector(dirc);
+                            ClearVector(dirc);
                             dirc[1] = ccRandF(3.1415927f);
                             dirc[2] = ccRandF(3.1415927f);
                             effSummonRingElement(pos, dirc, ringTex);
@@ -1502,10 +1447,10 @@ void ccConvergenceElement::Shock3(float* _pos)
     sceVu0FVECTOR r;
     float v;
 
-    sceVu0UnitVector(r);
+    ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
-    v = FRAME_STEP(45.0f);
+    v = 45.0f;
 
     switch (m_attr & 0xFC) {
     case 0x8:
@@ -1524,10 +1469,10 @@ void ccConvergenceElement::Shock4(float* _pos)
     sceVu0FVECTOR r;
     float v;
 
-    sceVu0UnitVector(r);
+    ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
-    v = FRAME_STEP(45.0f);
+    v = 45.0f;
 
     switch (m_attr) {
     case 0x10: {
@@ -1535,7 +1480,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         sceVu0FVECTOR spd;
         float s;
 
-        sceVu0UnitVector(spd);
+        ClearVector(spd);
         s = 5.0f;
         eff = effExplode3(_pos, spd, s, 0);
         if (eff) {
@@ -1547,7 +1492,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         ccEffectElement* eff;
         sceVu0FVECTOR spd;
         float s;
-        sceVu0UnitVector(spd);
+        ClearVector(spd);
         s = 5.0f;
         eff = effExplode3(_pos, spd, s, 1);
         if (eff) {
@@ -1561,7 +1506,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         ccEffectElement* eff;
         sceVu0FVECTOR spd;
         float s;
-        sceVu0UnitVector(spd);
+        ClearVector(spd);
         s = 5.0f;
         eff = effExplode3(_pos, spd, s, 3);
         if (eff) {
@@ -1574,7 +1519,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         ccEffectElement* eff;
         sceVu0FVECTOR spd;
         float s;
-        sceVu0UnitVector(spd);
+        ClearVector(spd);
         s = 5.0f;
         eff = effExplode3(_pos, spd, s, 2);
         if (eff) {
@@ -1586,7 +1531,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         gen = &effElementGeneratorTbl[2];
         ff = &effElementFFTbl[8];
 
-        gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+        gp = new ccParticleGenerator(gen, &ff[1], &ff[0], 0, 0);
         if (gp) {
             sceVu0CopyVector(gp->pos, m_tPos);
             gp->pTexMod = 0x9C;
@@ -1601,7 +1546,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         ccEffectElement* eff;
         sceVu0FVECTOR spd;
         float s;
-        sceVu0UnitVector(spd);
+        ClearVector(spd);
         s = 5.0f;
         eff = effExplode3(_pos, spd, s, 4);
         if (eff) {
@@ -1720,18 +1665,12 @@ void ccSummonsSystemElement::Main()
     ccMagicCircleElement* eff = m_effCircle;
     int fadeEnd;
     int scaleEnd;
-#ifndef VERSION_JP
     int st;
-#endif
     if (eff) {
         fadeEnd = 0;
 
-#ifdef VERSION_JP
-        switch (eff->m_status[0]) {
-#else
         st = eff->m_status[0];
         switch (st) {
-#endif
         case 1:
             if (m_count++ == 60) {
                 eff->FadeOut(0.0f, 30.0f);
@@ -1756,16 +1695,10 @@ void ccSummonsSystemElement::Main()
     }
 
     if (m_count >= 30) {
-#ifdef VERSION_JP
-        if (!m_effSummon->m_delFlag) {
-            m_effSummon->Main();
-        }
-#else
         st = m_effSummon->m_delFlag;
         if (!st) {
             m_effSummon->Main();
         }
-#endif
         else if (!m_effCircle) {
             m_delFlag = 1;
         }
@@ -1937,10 +1870,10 @@ ccIceUpheavalMngrElement::~ccIceUpheavalMngrElement()
 void ccIceUpheavalMngrElement::Delete()
 {
     sceVu0FVECTOR d;
-    float v = FRAME_STEP(45.0f);
+    float v = 45.0f;
     ccEffect* eff;
     sceVu0FVECTOR s;
-    sceVu0UnitVector(s);
+    ClearVector(s);
     for (int i = 0; i < 8; i++) {
         d[1] = 0.7853982f;
         d[2] = ccRandF(3.1415927f);
@@ -2121,17 +2054,10 @@ void ccIceUpheavalMngrElement::_Level4()
     case 2:
 
         if ((count & 7) == 7) {
-#ifdef VERSION_JP
-            if (_Entry(0x80, 0x2B) == -1) {
-                m_count = 0;
-                m_proccess++;
-            }
-#else
             if (_Entry(0x80, 0x2A) == -1) {
                 m_count = 0;
                 m_proccess++;
             }
-#endif
             if (count == 15 || count == 23 || count == 31) {
                 ccSeOn3DNote(0x38, m_tPos, 0x43);
 
@@ -2203,8 +2129,8 @@ void ccIceUpheavalMngrElement::_SetupLevel3()
     sceVu0FVECTOR ss;
     sceVu0FVECTOR es;
     int i;
-    sceVu0UnitVector(ss);
-    sceVu0UnitVector(es);
+    ClearVector(ss);
+    ClearVector(es);
 
     es[0] = es[1] = 1.0f;
     es[2] = 5.0f;
@@ -2242,9 +2168,9 @@ void ccIceUpheavalMngrElement::_SetupLevel4()
 
     ccTransPosW2P(posP, m_pos);
 
-    sceVu0UnitVector(ss);
-    sceVu0UnitVector(es);
-    sceVu0UnitVector(accel);
+    ClearVector(ss);
+    ClearVector(es);
+    ClearVector(accel);
     ss[0] = ss[1] = 3.0f;
     ss[2] = 0.01f;
     es[0] = es[1] = 3.0f;
@@ -2259,8 +2185,8 @@ void ccIceUpheavalMngrElement::_SetupLevel4()
 
     elements = m_elements;
 
-    sceVu0UnitVector(ss);
-    sceVu0UnitVector(es);
+    ClearVector(ss);
+    ClearVector(es);
 
     es[0] = es[1] = 1.0f;
     for (i = 0; i < 128; i++) {
@@ -2409,7 +2335,7 @@ void ccTreeUpheavalMngrElement::_Level4()
     sceVu0FVECTOR scale;
     sceVu0FVECTOR dirc;
     float t;
-    int cnt;
+    int cnt; // Unused
     int LIFTUP = 14;
     int STOP = 17;
     int WAIT = 27;
@@ -2539,7 +2465,7 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
     eff = new ccTreeUpheavalElement(-1);
 
     if (eff) {
-        eff->m_life = GAME_FRAMES(80);
+        eff->m_life = 80;
 
         if (s < 5) {
             r = 450.0f;
@@ -2583,11 +2509,7 @@ void ccTreeUpheavalMngrElement::_SetupLevel3()
 // One big tree with roots and falling leaves
 void ccTreeUpheavalMngrElement::_SetupLevel4()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     ccAnimateObject* animate = &m_treeAnimate;
     sceVu0FVECTOR gpos;
     ccParticleGeneratorParam* gen;
@@ -2601,7 +2523,7 @@ void ccTreeUpheavalMngrElement::_SetupLevel4()
     animate->SetScaleAnm(0.0f, 5.0f, 15.0f);
     sceVu0CopyVector(animate->m_pos, m_pos);
 
-    sceVu0UnitVector(m_treeOffset);
+    ClearVector(m_treeOffset);
     m_anmRoots = new ccAnm;
     m_anmRoots->SetAnm(ccsc, "ANM_x403", 0);
 
@@ -2616,7 +2538,6 @@ void ccTreeUpheavalMngrElement::_SetupLevel4()
     gp->pauseFlag = 1;
 }
 
-#ifndef VERSION_JP
 ccSoilUpheavalMngrElement::ccSoilUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
     m_skillPtr = skillPtr;
@@ -2626,14 +2547,9 @@ ccSoilUpheavalMngrElement::ccSoilUpheavalMngrElement(ccSkill* skillPtr, int leve
     sceVu0CopyVector(m_sp, skillPtr->tPos);
     sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     if (level == 4) {
-#ifdef VERSION_PAL
-        ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
         ccStream::GetCCSAdrs("particle");
-#endif
     }
 }
-#endif
 
 ccSoilUpheavalMngrElement::~ccSoilUpheavalMngrElement()
 {
@@ -2752,7 +2668,7 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
     eff = new ccSoilUpheavalElement(-1);
 
     if (eff) {
-        eff->m_life = GAME_FRAMES(80);
+        eff->m_life = 80;
 
         if (s < 5) {
             r = 250.0f;
@@ -2830,7 +2746,7 @@ ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
             sceVu0CopyVector(spP, tposP);
         }
         else {
-            sceVu0UnitVector(offset);
+            ClearVector(offset);
             offset[0] = 100.0 + fabs(ccRandF(500.0f));
 
             sceVu0UnitMatrix(mat);
@@ -2846,7 +2762,7 @@ ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
 
         m_elements[i].interval = i * 5 / 2 + 1;
 
-        sceVu0UnitVector(dirc);
+        ClearVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(sp, dirc, 0xA2);
@@ -2932,7 +2848,7 @@ ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
         for (int i = 0; i < m_elmNum; i++) {
             sceVu0FVECTOR dirc;
 
-            sceVu0UnitVector(dirc);
+            ClearVector(dirc);
             dirc[1] = ccRandF(3.1415927f);
             dirc[2] = ccRandF(3.1415927f);
             effSummonRingElement(sp, dirc, 0xA1);
@@ -2945,7 +2861,7 @@ ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
             sceVu0FVECTOR dirc;
             elm = &elements[i].elm;
 
-            sceVu0UnitVector(offset);
+            ClearVector(offset);
             offset[0] = 100.0f + ccRandF(500.0f);
 
             sceVu0UnitMatrix(mat);
@@ -2961,7 +2877,7 @@ ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
 
             elements[i].interval = i * 5 / 2 + 1;
 
-            sceVu0UnitVector(dirc);
+            ClearVector(dirc);
             dirc[1] = ccRandF(3.1415927f);
             dirc[2] = ccRandF(3.1415927f);
             effSummonRingElement(sp, dirc, 0xA1);
@@ -3016,10 +2932,10 @@ void ccWaterSummonsElement::Level4()
         if (!elements->elm.m_delFlag) {
             if (--elements->interval <= 0) {
                 if (elements->interval == 0) {
-                    sceVu0UnitVector(r);
+                    ClearVector(r);
                     r[0] = DEG2RAD(-0x4000);
                     r[2] = ccRandF(3.1415927f);
-                    v = FRAME_STEP(45.0f);
+                    v = 45.0f;
 
                     effRadiateSomething2(elements->elm.m_pos, r, v, 8, 10);
 
@@ -3054,11 +2970,7 @@ void ccWaterSummonsElement::Level4()
 
 ccThunderSummonsElement::ccThunderSummonsElement(ccSkill* skillPtr, int level)
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     int levelCount[4] = { 1, 2, 8, 16 };
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
@@ -3126,7 +3038,7 @@ void ccThunderSummonsElement::_EntryThunder(int num)
 
         radius = abs(ccRandF(500.0f));
 
-        sceVu0UnitVector(offset);
+        ClearVector(offset);
         offset[0] = radius;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -3181,7 +3093,7 @@ void ccThunderSummonsElement::_Init()
         ccTransPosW2P(spP, m_basePos);
         spP[2] += 2000.0f;
 
-        sceVu0UnitVector(offset);
+        ClearVector(offset);
         offset[0] = abs(ccRandF(100.0f));
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -3189,7 +3101,7 @@ void ccThunderSummonsElement::_Init()
         sceVu0AddVector(spP, spP, offset);
         ccTransPosP2W(sp, spP);
 
-        sceVu0UnitVector(offset);
+        ClearVector(offset);
         offset[0] = abs(ccRandF(100.0f));
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -3209,7 +3121,7 @@ void ccThunderSummonsElement::_Init()
     for (int i = 0; i < levelCnt[m_level - 1]; i++) {
         sceVu0FVECTOR dirc;
 
-        sceVu0UnitVector(dirc);
+        ClearVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_basePos, dirc, 0xA3);
@@ -3301,7 +3213,7 @@ void ccThunderSummonsElement::Main()
                         if (!stbl->status && thunder->m_status[0]) {
                             sceVu0FVECTOR v;
 
-                            sceVu0UnitVector(v);
+                            ClearVector(v);
                             effExplode3(thunder->m_ep, v, 2.0f, 2);
                             effSummonRingElement(thunder->m_ep, m_dirc, 0xC3);
                             stbl->status++;
@@ -3366,11 +3278,7 @@ void ccThunderSummonsElement::Main()
 // Level 3: 32 bats; level 4: four dark balls
 ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
     sceVu0FVECTOR pos;
@@ -3437,7 +3345,7 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
     int ringNum = 16;
     sceVu0FVECTOR dirc;
     for (int i = 0; i < ringNum; i++) {
-        sceVu0UnitVector(dirc);
+        ClearVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_pos, dirc, 0xA5);
@@ -3586,7 +3494,7 @@ void ccDarkSummonsElement::Main()
                 }
 
                 elements->splineTime += 0.03f;
-                sceVu0UnitVector(dirc);
+                ClearVector(dirc);
                 dirc[1] = atan2f(posP[2] - nposP[2], ccGetDist(posP, nposP));
                 dirc[2] = ccGetDirc(posP, nposP);
                 sceVu0CopyVector(elm->m_dirc, dirc);
@@ -3656,7 +3564,7 @@ void ccDarkSummonsElement::Main()
                     ccEffectElement* eff;
                     sceVu0FVECTOR spd;
 
-                    sceVu0UnitVector(spd);
+                    ClearVector(spd);
                     eff = effExplode3(elm->m_ep, spd, 1.0f, 4);
                     if (eff) {
                         eff->SetScaleAnm(1.0f, 3.0f, 15.0f);
@@ -3727,7 +3635,7 @@ void ccDarkSummonsElement::EntryBall(int num)
 
         ccTransPosW2P(posP, m_pos);
 
-        sceVu0UnitVector(dirc);
+        ClearVector(dirc);
         dirc[1] = -1.5707964f;
         dirc[2] = ccRandF(3.1415927f);
 
@@ -3792,20 +3700,20 @@ void ccDarkSummonsElement::EntryBat()
 
         ccTransPosW2P(posP, m_pos);
 
-        sceVu0UnitVector(dirc);
+        ClearVector(dirc);
         dirc[1] = abs(ccRandF(3.1415927f));
         dirc[2] = ccRandF(3.1415927f);
 
         dist = 500.0f + abs(ccRandF(500.0f));
 
-        sceVu0UnitVector(offset);
+        ClearVector(offset);
         offset[0] = dist;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrix(mat, mat, dirc);
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(elements[index].cpP[0], posP, offset);
 
-        sceVu0UnitVector(offset);
+        ClearVector(offset);
         offset[0] = dist;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, dirc[2]);
@@ -3872,7 +3780,7 @@ ccSoilSummonsElement::ccSoilSummonsElement(ccSkill* skillPtr, int level)
     m_elements = new ELEMENT_T[m_elmNum];
     elements = m_elements;
     for (i = 0; i < m_elmNum; i++) {
-        sceVu0UnitVector(offset);
+        ClearVector(offset);
         offset[0] = 1000.0 + fabs(ccRandF(500.0f));
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, -1.0 * fabs(ccRandF(3.1415927f)));
@@ -3892,7 +3800,7 @@ ccSoilSummonsElement::ccSoilSummonsElement(ccSkill* skillPtr, int level)
         elements[i].status = 0;
         elements[i].interval = (i / 2) * 5;
 
-        sceVu0UnitVector(dirc);
+        ClearVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(basePos, dirc, 0xA7);
@@ -3945,7 +3853,7 @@ void ccSoilSummonsElement::Main()
                 radZ = ccGetDirc(posP, epP);
                 speed = ElementSpeedX(elm);
 
-                sceVu0UnitVector(offset);
+                ClearVector(offset);
                 offset[0] = speed;
                 sceVu0UnitMatrix(mat);
                 sceVu0RotMatrixY(mat, mat, radY);
@@ -3961,7 +3869,7 @@ void ccSoilSummonsElement::Main()
                 if (ccGetDist3D(posP, epP) <= 10.0f + speed) {
                     effSummonRingElement(elm->m_pos, elm->m_dirc, 0xC4);
                     if (m_level == 4) {
-                        sceVu0UnitVector(spd);
+                        ClearVector(spd);
                         sceVu0CopyVector(pos, elm->m_pos);
                         pos[0] += ccRandF(100.0f);
                         pos[1] += ccRandF(100.0f);
@@ -3972,8 +3880,7 @@ void ccSoilSummonsElement::Main()
                         ccMenu->menuNoiz->SetNoizBs(20);
                         cameraShake(2, 2, 20, 2);
                     }
-
-                    effRadiateSomething(elm->m_pos, elm->m_dirc, FRAME_STEP(45.0f), 4, 4);
+                    effRadiateSomething(elm->m_pos, elm->m_dirc, 45.0f, 4, 4);
 
                     if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
                         SkillDamage(m_skillPtr);
@@ -4023,11 +3930,7 @@ static inline float GroundPos(float* out, float* pos, float h)
 // Tree on the ground at the target; level 4 adds 32 needles
 ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
     sceVu0FVECTOR dirc;
@@ -4060,7 +3963,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
     ccParticleForceFieldParam* ff;
     sceVu0FVECTOR gpos;
     for (i = 0; i < ringNum[level - 1]; i++) {
-        sceVu0UnitVector(dirc);
+        ClearVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_pos, dirc, 0xA4);
@@ -4101,7 +4004,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
         for (i = 0; i < 32; i++) {
             elm = &needle[i].elm;
 
-            sceVu0UnitVector(offset);
+            ClearVector(offset);
             offset[2] = 500.0 + fabs(ccRandF(500.0f));
             sceVu0AddVector(cpP, spP, offset);
             ccTransPosP2W(needle[i].cp[0], cpP);
@@ -4109,7 +4012,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
             elm->m_dirc[1] = atan2f(spP[2] - cpP[2], ccGetDist(spP, cpP));
             elm->m_dirc[2] = ccGetDirc(spP, cpP);
 
-            sceVu0UnitVector(offset);
+            ClearVector(offset);
             offset[0] = 1000.0 * (1.0 - fabs(ccRandF(0.5f)));
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -4132,13 +4035,13 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
     ROOTS_T* roots = m_rootsTbl;
     float rot = 0.0f;
     for (int i = 0; i < 8; roots++, i++) {
-        sceVu0FVECTOR pP;
+        sceVu0FVECTOR posP;
 
         sceVu0CopyVector(roots->pos, m_pos);
-        ccTransPosW2P(pP, m_pos);
-        pP[0] += 100.0f * cosf(rot);
-        pP[1] += 100.0f * sinf(rot);
-        ccTransPosP2W(roots->pos, pP);
+        ccTransPosW2P(posP, m_pos);
+        posP[0] += 100.0f * cosf(rot);
+        posP[1] += 100.0f * sinf(rot);
+        ccTransPosP2W(roots->pos, posP);
 
         rot += 0.7853982f;
         if (rot > 3.1415927f) {
@@ -4179,11 +4082,7 @@ static inline int StepFade(ccAnimateObject* o)
         }
 
         o->m_fadeSpd += o->m_fadeAccel;
-#ifdef VERSION_JP
-        end = 0;
-#else
         return 0;
-#endif
     }
 
     return end;
@@ -4349,7 +4248,7 @@ void ccTreeSummonsElement::Main()
                         needle[i].status++;
                         needle[i].interval = 0;
                         elm->SetFade(1.0f, 0.0f, 15.0f);
-                        sceVu0UnitVector(dirc);
+                        ClearVector(dirc);
                         dirc[1] = ccRandF(3.1415927f);
                         dirc[2] = ccRandF(3.1415927f);
                         effSummonRingElement(elm->m_pos, dirc, 0xC4);
@@ -4440,7 +4339,7 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
             sceVu0CopyVector(sp, m_tPos);
             ccTransPosW2P(spP, sp);
 
-            sceVu0UnitVector(offset);
+            ClearVector(offset);
             offset[0] = 100.0 + fabs(ccRandF(400.0f));
             offset[2] = 680.0f;
 
@@ -4569,7 +4468,7 @@ void ccGoblinSummonsElement::Main()
                 if (elm->m_pos[2] <= elm->m_ep[2]) {
                     elm->m_delFlag = 1;
                     elm->m_gpTail->pauseFlag = 1;
-                    sceVu0UnitVector(v);
+                    ClearVector(v);
                     effExplode3(elm->m_ep, v, 1.5f, -1);
                     effSkillBreakSE(m_pos, 16);
                     v[0] = DEG2RAD(-0x4000);
@@ -4613,8 +4512,8 @@ void ccGoblinSummonsElement::Main()
             splineTime += elements->splineSpd;
             if (splineTime >= 1.0f) {
                 tex = abs(ccSys->count & 7);
-                sceVu0UnitVector(spd);
-                sceVu0UnitVector(dirc);
+                ClearVector(spd);
+                ClearVector(dirc);
                 elements->status = 0;
                 if (i & 1) {
                     eff = effExplode3(elements->ep, spd, 2.0f, -1);
@@ -4686,7 +4585,7 @@ void ccGoblinSummonsElement::_EntryElement(int n)
         if (index == -1) {
             break;
         }
-        sceVu0UnitVector(offset);
+        ClearVector(offset);
         sceVu0UnitMatrix(mat);
         offset[0] = 100.0 + fabs(ccRandF(1000.0f));
 
@@ -4698,7 +4597,7 @@ void ccGoblinSummonsElement::_EntryElement(int n)
         ccTransPosP2W(elm->cp[0], cpP);
         ccTransPosP2W(elm->cp[1], cpP);
 
-        sceVu0UnitVector(offset);
+        ClearVector(offset);
         offset[0] = fabs(ccRandF(500.0f));
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -4726,11 +4625,7 @@ void ccGoblinSummonsElement::_EntryElement(int n)
 // Water (0x8) keeps the base palette
 ccMagicCircleElement::ccMagicCircleElement(int attr)
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     char* cltTbl[7] = { "CLT_x031c1", "CLT_x031c2", "CLT_x031c3", "CLT_x031c4", "CLT_x031c5", "CLT_x031c6", "CLT_x031" };
     ccClutChunk* clt;
     char* name;
@@ -4881,11 +4776,7 @@ void ccLightBallElement::Init(float* pos, short attr)
 // Fades in over six frames
 ccDarkHandElement::ccDarkHandElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
 
     SetFade(0.0f, 1.0f, 6.0f);
 
@@ -4922,19 +4813,11 @@ void ccDarkHandElement::Draw()
     }
     else if (cnt < LIFTUP) {
         m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] - 1.1f;
-#ifdef VERSION_PAL
-        offset[2] += 1.2f * m_speed[0];
-#else
         offset[2] += m_speed[0];
-#endif
     }
     else if (cnt < STOP) {
         m_speed[0] = m_speed[1] = m_speed[2] = ElementSpeedX(this) * -0.5f;
-#ifdef VERSION_PAL
-        offset[2] += 1.2f * m_speed[0];
-#else
         offset[2] += m_speed[0];
-#endif
     }
     else if (cnt < WAIT) {
         if (cnt == STOP) {
@@ -4943,11 +4826,7 @@ void ccDarkHandElement::Draw()
         m_speed[0] = m_speed[1] = m_speed[2] = -10.0f;
     }
     else {
-#ifdef VERSION_PAL
-        offset[2] += 1.2f * m_speed[0];
-#else
         offset[2] += m_speed[0];
-#endif
     }
 
     hand->AnimateForward();
@@ -4982,25 +4861,17 @@ void ccDarkHandElement::Draw()
 
 ccDarkBallElement::ccDarkBallElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
     m_effDark = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x000", 0), 1);
-#ifdef VERSION_JP
-    m_effDark->SetPrim(m_effDark->GetPrim() & ~0x20);
-#else
     m_effDark->prim = m_effDark->GetPrim() & ~(ulong)0x20;
-#endif
     m_effDark->SetBlendType(2);
     m_effDark->tex.clutChunk = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x000c7", 0);
 
     gen = &effElementGeneratorTbl[4];
     ff = &effElementFFTbl[11];
-    m_gpConv = new ccParticleGenerator(gen, ff, ++ff, 0, 0);
+    m_gpConv = new ccParticleGenerator(gen, &ff[0], &ff[1], 0, 0);
     SetGeneratorPos(m_gpConv, m_pos);
     m_gpConv->distSW = 0;
     EnableGeneratorSync(m_gpConv);
@@ -5046,11 +4917,7 @@ void ccDarkBallElement::Draw()
 
 ccFireElement::ccFireElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
 
     m_anmFire = new ccAnm;
     m_anmFire->SetAnm(ccsc, "ANM_x300", 0);
@@ -5113,20 +4980,12 @@ void ccFireElement::Draw()
 
 ccNeedleElement::ccNeedleElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     char* nameTbl[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
 
     m_needle = new ccClump;
-#ifdef VERSION_JP
-    m_needle->Init((ccClumpChunk*)ccsc->GetChunkAdrsF(nameTbl[abs(ccRand() & 3)], 0));
-#else
     char* name = nameTbl[abs(ccRand() & 3)];
     m_needle->Init((ccClumpChunk*)ccsc->GetChunkAdrsF(name, 0));
-#endif
 }
 
 ccNeedleElement::~ccNeedleElement()
@@ -5146,19 +5005,11 @@ void ccNeedleElement::Draw()
 
 ccStarElement::ccStarElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
     m_star.Init((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x018", 0), 1);
-#ifdef VERSION_JP
-    m_star.SetPrim(m_star.GetPrim() & ~0x20);
-#else
     m_star.prim = m_star.GetPrim() & ~(ulong)0x20;
-#endif
 
     gen = &effElementGeneratorTbl[8];
     ff = &effElementFFTbl[16];
@@ -5199,11 +5050,7 @@ void ccStarElement::Draw()
 
 ccRockElement::ccRockElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     char* nameTbl[4] = { "CMP_x102a", "CMP_x102b", "CMP_x102c", "CMP_x102d" };
 
     m_cmpRock = new ccClump(ccsc, nameTbl[ccRand() & 3]);
@@ -5225,11 +5072,7 @@ void ccRockElement::Draw()
 
 ccDarkElement::ccDarkElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
 
     m_cmpDark = new ccClump(ccsc, "CMP_x604");
 
@@ -5261,11 +5104,7 @@ void ccDarkElement::Draw()
 
 ccThunderElement::ccThunderElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccscPtcl = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccscPtcl = ccStream::GetCCSAdrs("particle");
-#endif
 
     // Unused
     CONNECTION_T* co = m_connection;
@@ -5392,11 +5231,7 @@ void ccThunderElement::Draw()
 
 ccIceElement::ccIceElement(int type)
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     char* nameTbl[9] = { "CMP_x201a", "CMP_x201b", "CMP_x201c", "CMP_x201d", "CMP_x202a", "CMP_x202b", "CMP_x202c", "CMP_x202d", "CMP_x203a" };
 
     if (type < 0 || type > 8) {
@@ -5667,11 +5502,7 @@ ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
 
     SetModel(Mode);
 
-#ifdef VERSION_PAL
-    Effccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     Effccsc = ccStream::GetCCSAdrs("particle");
-#endif
     EffCmp = new ccClump(Effccsc, CMPSTR);
     EffCmp->SetFogSw(0);
 
@@ -5717,11 +5548,7 @@ void ccRingElement::Draw()
 
 ccFireBallElement::ccFireBallElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
 
     m_anmBall = new ccAnm;
     m_anmBall->SetAnm(ccsc, "ANM_x300", 0);
@@ -5750,11 +5577,7 @@ void ccFireBallElement::Draw()
 
 ccPlasmaBallElement::ccPlasmaBallElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
 
     m_anmBall = new ccAnm;
     m_anmBall->SetAnm(ccsc, "ANM_x502", 0);
@@ -5778,11 +5601,7 @@ void ccPlasmaBallElement::Draw()
 
 ccSoilUpheavalElement::ccSoilUpheavalElement(int type)
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     char* nameTbl[4] = { "CMP_x101a", "CMP_x101b", "CMP_x101c", "CMP_x101d" };
 
     m_attr = 4;
@@ -5800,14 +5619,14 @@ static inline void SoilBurst(ccSoilUpheavalElement* e)
 {
     float r[4];
 
-    sceVu0UnitVector(r);
+    ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
-    effUpheavalFragment(e->m_pos, r, FRAME_STEP(40.0f), 2, 0);
-    effRadiateSomething2(e->m_pos, r, FRAME_STEP(45.0f), e->m_attr, 4);
-    sceVu0UnitVector(r);
+    effUpheavalFragment(e->m_pos, r, 40.0f, 2, 0);
+    effRadiateSomething2(e->m_pos, r, 45.0f, e->m_attr, 4);
+    ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
-    effUpheavalFlash(e->m_pos, r, FRAME_STEP(40.0f), 6, 0);
+    effUpheavalFlash(e->m_pos, r, 40.0f, 6, 0);
     effSummonRingElement(e->m_sp, e->m_dirc, 0xCA);
 }
 
@@ -5836,29 +5655,17 @@ void ccSoilUpheavalElement::Draw()
     }
     else if (cnt < LIFTUP) {
         speed[0] += -1.1f;
-#ifdef VERSION_PAL
-        offset[2] += 1.2f * speed[0];
-#else
         offset[2] += speed[0];
-#endif
     }
     else if (cnt < STOP) {
         speed[0] = -0.5f * speed[0];
-#ifdef VERSION_PAL
-        offset[2] += 1.2f * speed[0];
-#else
         offset[2] += speed[0];
-#endif
     }
     else if (cnt < WAIT) {
         speed[0] = -10.0f;
     }
     else {
-#ifdef VERSION_PAL
-        offset[2] += 1.2f * speed[0];
-#else
         offset[2] += speed[0];
-#endif
     }
 
     sceVu0CopyVector(m_offset, offset);
@@ -5892,11 +5699,7 @@ void ccSoilUpheavalElement::Draw()
 
 ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     char* nameTbl[4] = { "CMP_x401a_1", "CMP_x401b_1", "CMP_x401c_1", "CMP_x401d_1" };
 
     m_attr = 0x20;
@@ -5942,29 +5745,17 @@ void ccTreeUpheavalElement::Draw()
     }
     else if (cnt < LIFTUP) {
         speed[0] += -1.1f;
-#ifdef VERSION_PAL
-        offset[2] += 1.2f * speed[0];
-#else
         offset[2] += speed[0];
-#endif
     }
     else if (cnt < STOP) {
         speed[0] = -0.5f * speed[0];
-#ifdef VERSION_PAL
-        offset[2] += 1.2f * speed[0];
-#else
         offset[2] += speed[0];
-#endif
     }
     else if (cnt < WAIT) {
         speed[0] = -10.0f;
     }
     else {
-#ifdef VERSION_PAL
-        offset[2] += 1.2f * speed[0];
-#else
         offset[2] += speed[0];
-#endif
     }
 
     sceVu0CopyVector(m_offset, offset);
@@ -5980,12 +5771,12 @@ void ccTreeUpheavalElement::Draw()
             AnimateFade();
         }
         else {
-            effUpheavalFragment(m_pos, r, FRAME_STEP(40.0f), 2, 2);
-            effRadiateSomething2(m_pos, r, FRAME_STEP(45.0f), m_attr, 4);
+            effUpheavalFragment(m_pos, r, 40.0f, 2, 2);
+            effRadiateSomething2(m_pos, r, 45.0f, m_attr, 4);
 
-            sceVu0UnitVector(r);
+            ClearVector(r);
             r[0] = DEG2RAD(-0x4000);
-            effUpheavalFlash(m_pos, r, FRAME_STEP(40.0f), 6, 2);
+            effUpheavalFlash(m_pos, r, 40.0f, 6, 2);
 
             SetFade(1.0f, 0.0f, 10.0f);
             m_proccess++;
@@ -6004,11 +5795,7 @@ void ccTreeUpheavalElement::Draw()
 
 ccBlantchElement::ccBlantchElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     char* name[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
 
     m_cmpTree = new ccClump(ccsc, name[abs(ccRand() & 3)]);
@@ -6030,11 +5817,7 @@ void ccBlantchElement::Draw()
 
 ccDarkBatElement::ccDarkBatElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
 
     m_anmBat = new ccAnm;
     m_anmBat->SetAnm(ccsc, "ANM_x603", 0);
@@ -6062,11 +5845,7 @@ void ccDarkBatElement::Draw()
 // Recolours the four parts by attribute
 ccExplodeElement::ccExplodeElement(int attr)
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
     ccClutChunk* clut;
     ccObj* obj;
     char* nameTbl[4] = { "OBJ_x048", "OBJ_x049", "OBJ_x050", "OBJ_x051" };
@@ -6181,11 +5960,7 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     m_fadeOut = fp[2];
     m_fadeRnd = fp[3];
 
-#ifdef VERSION_PAL
-    ccscPtcl = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccscPtcl = ccStream::GetCCSAdrs("particle");
-#endif
     eff = (ccEffChunk*)ccscPtcl->GetChunkAdrsF("EFF_x005", 0);
 
     cltStr = 0;
@@ -6200,11 +5975,7 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     }
     m_energy.Init(eff, 1);
     m_energy.tex.clutChunk = clt;
-#ifdef VERSION_JP
-    m_energy.SetPrim(m_energy.GetPrim() & ~0x20);
-#else
     m_energy.prim = m_energy.GetPrim() & ~(ulong)0x20;
-#endif
     m_energy.scaleX = m_energy.scaleY = 5.0f;
 }
 
@@ -6331,7 +6102,7 @@ void ccEnergyGrowElement::_Entry(int n)
             if (!tbl->status) {
                 rnd = radRnd + fabs(ccRandF(1.0f - radRnd));
 
-                sceVu0UnitVector(offset);
+                ClearVector(offset);
                 offset[0] = radius * rnd;
                 sceVu0UnitMatrix(mat);
                 sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -6384,18 +6155,10 @@ inline void ccEnergyGrowElement::Main()
 
 ccBubbleElement::ccBubbleElement()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
 
     m_bubble = new ccEff(ccsc, "EFF_x006", 1);
-#ifdef VERSION_JP
-    m_bubble->SetPrim(m_bubble->GetPrim() & ~0x20);
-#else
     m_bubble->prim = m_bubble->GetPrim() & ~(ulong)0x20;
-#endif
 
     m_pat = 0;
 
@@ -6474,7 +6237,7 @@ ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
     float radius = 300.0f;
     m_index = 0;
     for (int i = 0; i < 3; i++) {
-        sceVu0UnitVector(m_offsets[i]);
+        ClearVector(m_offsets[i]);
         m_offsets[i][0] = radius * cosf(r);
         m_offsets[i][1] = radius * sinf(r);
 
@@ -6484,7 +6247,7 @@ ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
         }
     }
 
-    sceVu0UnitVector(m_offsets[3]);
+    ClearVector(m_offsets[3]);
 }
 
 void ccTornadeElement::Main()
@@ -6523,16 +6286,15 @@ void ccTornadeElement::_Level3()
     int START_2[4] = { 30, 35, 40, 45 };
     int BLUR = START_2[0] + 10;
 
-    const int LAG = 5;
-    int TC1 = START_2[1] + LAG;
-    int TC2 = TC1 + LAG;
-    int TC3 = TC2 + LAG;
-    int TC4 = TC3 + LAG;
-    int TC5 = TC4 + LAG;
-    int TC6 = TC5 + LAG;
-    int TC7 = TC6 + LAG;
-    int TC8 = TC7 + LAG;
-    int TC9 = TC8 + LAG;
+    int TC1 = START_2[1] + 5;
+    int TC2 = TC1 + 5;
+    int TC3 = TC2 + 5;
+    int TC4 = TC3 + 5;
+    int TC5 = TC4 + 5;
+    int TC6 = TC5 + 5;
+    int TC7 = TC6 + 5;
+    int TC8 = TC7 + 5;
+    int TC9 = TC8 + 5;
 
     int count = m_count++;
     sceVu0FVECTOR tPos;
@@ -6579,7 +6341,6 @@ void ccTornadeElement::_Level3()
         index = 2;
     }
     if (index >= 0) {
-        const int level = 2;
         int sndcode[4] = { 0x3A, 0x3B, 0x3C, 0x3D };
         sceVu0FVECTOR p;
 
@@ -6589,7 +6350,7 @@ void ccTornadeElement::_Level3()
 
         ccSeOn3D(sndcode[m_level - 1], p);
 
-        EntryRings(m_index++, m_skillPtr->param, level);
+        EntryRings(m_index++, m_skillPtr->param, 2);
     }
 
     if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
@@ -6622,16 +6383,15 @@ void ccTornadeElement::_Level4()
     int START_2[4] = { 30, 35, 40, 45 };
     int BLUR = START_2[0] + 10;
 
-    const int LAG = 5;
-    int TC1 = START_2[3] + LAG;
-    int TC2 = TC1 + LAG;
-    int TC3 = TC2 + LAG;
-    int TC4 = TC3 + LAG;
-    int TC5 = TC4 + LAG;
-    int TC6 = TC5 + LAG;
-    int TC7 = TC6 + LAG;
-    int TC8 = TC7 + LAG;
-    int TC9 = TC8 + LAG;
+    int TC1 = START_2[3] + 5;
+    int TC2 = TC1 + 5;
+    int TC3 = TC2 + 5;
+    int TC4 = TC3 + 5;
+    int TC5 = TC4 + 5;
+    int TC6 = TC5 + 5;
+    int TC7 = TC6 + 5;
+    int TC8 = TC7 + 5;
+    int TC9 = TC8 + 5;
 
     int count = m_count++;
     sceVu0FVECTOR tPos;
@@ -6663,11 +6423,7 @@ void ccTornadeElement::_Level4()
     if (index == 3) {
         sceVu0FVECTOR p;
 
-#ifdef VERSION_JP
-        EntrySmoke(index, m_skillPtr->param, 3);
-#else
         effSkillTornadeSmoke(m_tPos, m_offsets[index], SkillParamOf(m_skillPtr)->type & 0xFC, 3);
-#endif
 
         sceVu0AddVector(p, tPos, m_offsets[m_index]);
         effSummonRingElement(p, m_dirc, 0xC3);
@@ -6798,15 +6554,15 @@ void effThunderShock(float* pos, int type)
         type = 0;
     }
 
-    sceVu0UnitVector(dirc);
-    sceVu0UnitVector(spd);
+    ClearVector(dirc);
+    ClearVector(spd);
 
     effSummonRingElement(pos, dirc, 200);
 
     gen = &effElementGeneratorTbl[2];
     ff = &effElementFFTbl[8];
 
-    gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+    gp = new ccParticleGenerator(gen, &ff[1], &ff[0], 0, 0);
     sceVu0CopyVector(gp->pos, pos);
     gp->pTexMod = 0xB;
     startParticleGenerator(gp);
@@ -6827,21 +6583,6 @@ ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level
 
     return eff;
 }
-
-#ifdef VERSION_JP
-inline ccSoilUpheavalMngrElement::ccSoilUpheavalMngrElement(ccSkill* skillPtr, int level)
-{
-    m_skillPtr = skillPtr;
-    m_level = level;
-    m_target = skillPtr->target;
-    sceVu0CopyVector(m_pos, skillPtr->tPos);
-    sceVu0CopyVector(m_sp, skillPtr->tPos);
-    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
-    if (level == 4) {
-        ccStream::GetCCSAdrs("particle");
-    }
-}
-#endif
 
 ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level)
 {
@@ -6941,7 +6682,7 @@ ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, i
         DefaultData.RandAngle = RandAngle;
         DefaultData.Mode = Thunder_Mode;
         DefaultData.EFF_SW = flg;
-        sceVu0UnitVector(DefaultData.OffSet);
+        ClearVector(DefaultData.OffSet);
         sceVu0CopyVector(DefaultData.RndPoint, RndPoint);
     }
 
@@ -6965,11 +6706,7 @@ ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, i
 
     CmpStr = "CMP_x012";
 
-#ifdef VERSION_PAL
-    PlaStr = "particle" LANGUAGE_SUFFIX;
-#else
     PlaStr = "particle";
-#endif
     Effccsc = ccStream::GetCCSAdrs(PlaStr);
     EffCmp = new ccClump(Effccsc, CmpStr);
     EffCmp->SetFogSw(0);
@@ -6998,7 +6735,7 @@ void ccThunderBoltElement::UnitPoint()
 
     for (i = 0; i < Num; i++) {
         sceVu0UnitMatrix(mat);
-        sceVu0UnitVector(tbl->spot);
+        ClearVector(tbl->spot);
 
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
 
@@ -7072,7 +6809,7 @@ void ccThunderBoltElement::Draw()
     range = 0.0011111111f * ModelRange;
 
     for (i = 0; i < num; i++) {
-        sceVu0UnitVector(tempSpotNew);
+        ClearVector(tempSpotNew);
 
         scale = DefaultScale + fabs(ccRandF(RandScale));
 
@@ -7083,7 +6820,7 @@ void ccThunderBoltElement::Draw()
             sceVu0UnitMatrix(Mat);
             sceVu0CopyMatrix(TestMat, Mat);
 
-            sceVu0UnitVector(NewPos);
+            ClearVector(NewPos);
 
             Mat[0][0] = scale;
             Mat[1][1] = range;
@@ -7130,14 +6867,9 @@ void ccThunderBoltElement::Draw()
     }
 }
 
-#ifndef VERSION_JP
-ccResistantShieldElement::ccResistantShieldElement(ccChar* target, int type)
+ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-#endif
 
     if (type < 0) {
         type = 0;
@@ -7154,9 +6886,8 @@ ccResistantShieldElement::ccResistantShieldElement(ccChar* target, int type)
         m_anmShield->SetAnm(ccsc, "ANM_x069", 0);
     }
 
-    m_targetChar = target;
+    m_targetChar = ch;
 }
-#endif
 
 ccResistantShieldElement::~ccResistantShieldElement()
 {
@@ -7197,7 +6928,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
     int charType = ch->GetType();
     sceVu0FVECTOR scale;
 
-    sceVu0UnitVector(scale);
+    ClearVector(scale);
 
     if (charType & 0x60) {
         float s = 0.0f;
@@ -7256,30 +6987,6 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
     return eff;
 }
 
-#ifdef VERSION_JP
-inline ccResistantShieldElement::ccResistantShieldElement(ccChar* target, int type)
-{
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-
-    if (type < 0) {
-        type = 0;
-    }
-    else if (type > 1) {
-        type = 1;
-    }
-
-    m_anmShield = new ccAnm;
-    if (type == 0) {
-        m_anmShield->SetAnm(ccsc, "ANM_x070", 0);
-    }
-    else {
-        m_anmShield->SetAnm(ccsc, "ANM_x069", 0);
-    }
-
-    m_targetChar = target;
-}
-#endif
-
 ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
 {
     ccEffectElement* eff;
@@ -7300,7 +7007,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
 
     eff = new ccResistantShieldElement(ch, type);
     if (eff && ccEffectElementManager::GetInstance()->Entry(eff)) {
-        sceVu0UnitVector(offset);
+        ClearVector(offset);
         offset[1] -= 0.5f * ch->base->width;
         offset[2] = 0.5f * ch->base->height;
         sceVu0CopyVector(eff->m_offset, offset);
@@ -7311,7 +7018,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
         sceVu0CopyVector(posP, ch->posP);
         sceVu0CopyVector(tposP, ch->affectPerson->posP);
 
-        sceVu0UnitVector(dirc);
+        ClearVector(dirc);
         dirc[2] = ccGetDirc(posP, tposP);
 
         sceVu0CopyVector(eff->m_dirc, dirc);

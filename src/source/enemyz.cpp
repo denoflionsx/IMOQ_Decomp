@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyz.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "system/libccs2.h"
@@ -17,9 +16,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyZ[sizeof(ccEnemyZ) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName ezx1AnmTbl[11] = {
     "ANM_ezx1atc0", "", "", "", "", "", "ANM_ezx1nut0", "ANM_ezx1mov0", "ANM_ezx1dmg0", "ANM_ezx1dmg1", "ANM_ezx1dwn0",
@@ -332,9 +328,6 @@ void ccEnemyZ::moveEZ()
 {
     switch (actNum) {
     case 0:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -347,18 +340,11 @@ void ccEnemyZ::moveEZ()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
 
         if (targetFlag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -371,9 +357,6 @@ void ccEnemyZ::moveEZ()
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
@@ -392,9 +375,6 @@ void ccEnemyZ::moveEZ()
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
 
         ccSetDist(&speed, 0.0f, 0.5f);
         break;

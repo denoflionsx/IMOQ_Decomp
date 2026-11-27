@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\player.h"
 #ifndef PLAYER_H
 #define PLAYER_H
 
@@ -65,7 +64,7 @@ public:
     void AttackCancel();
     void BreakSomething(ccChar* tp);
 }; /* size 0x2f0 */
-typedef char check_size_ccPlayer[sizeof(ccPlayer) == 0x2f0 ? 1 : -1];
+static_assert(sizeof(ccPlayer) == 0x2f0);
 
 class PLWORK {
 public:
@@ -75,7 +74,7 @@ public:
     /* 0x10 */ sceVu0FVECTOR camPos;
     /* 0x20 */ ccPlayer* pw;
 }; /* size 0x30 */
-typedef char check_size_PLWORK[sizeof(PLWORK) == 0x30 ? 1 : -1];
+static_assert(sizeof(PLWORK) == 0x30);
 
 extern PLWORK plw;
 extern sceVu0FVECTOR scp;

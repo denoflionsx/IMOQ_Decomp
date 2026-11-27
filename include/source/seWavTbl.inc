@@ -1,5 +1,4 @@
-#line 2 "include/source/seWavTbl.inc"
-// Voice bank offsets and byte counts. A zero pair marks an empty entry.
+// Voice lines: offset and size in VOICE or VOICE_E; {0, 0} is none
 
 VOICE_DATA voiceKiteTbl[] = {
     { 0x0, 52224 },
@@ -3079,25 +3078,24 @@ VOICE_DATA voiceHerubaTbl[] = {
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceTsukasaTbl[] = {
+VOICE_DATA voiceSpc18Tbl[] = {
     { 0x0, 104336 },
     { 0x19800, 104336 },
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceSubaruTbl[] = {
+VOICE_DATA voiceSpc19Tbl[] = {
     { 0x0, 133354 },
     { 0x21000, 79740 },
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceSoraTbl[] = {
+VOICE_DATA voiceSpc20Tbl[] = {
     { 0x0, 82080 },
     { 0x14800, 96444 },
     { 0x0, 0 },
 };
 
-#ifndef VERSION_JP
 VOICE_DATA voiceKiteTblE[] = {
     { 0x0, 98208 },
     { 0x18000, 89278 },
@@ -6176,7 +6174,7 @@ VOICE_DATA voiceHerubaTblE[] = {
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceTsukasaTblE[] = {
+VOICE_DATA voiceSpc18TblE[] = {
     { 0x0, 51838 },
     { 0xD000, 60478 },
     { 0x1C000, 77758 },
@@ -6325,7 +6323,7 @@ VOICE_DATA voiceTsukasaTblE[] = {
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceSubaruTblE[] = {
+VOICE_DATA voiceSpc19TblE[] = {
     { 0x0, 89278 },
     { 0x16000, 130978 },
     { 0x36000, 71998 },
@@ -6501,7 +6499,7 @@ VOICE_DATA voiceSubaruTblE[] = {
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceSoraTblE[] = {
+VOICE_DATA voiceSpc20TblE[] = {
     { 0x0, 103678 },
     { 0x19800, 105098 },
     { 0x33800, 68610 },
@@ -6676,7 +6674,6 @@ VOICE_DATA voiceSoraTblE[] = {
     { 0x105A000, 126718 },
     { 0x0, 0 },
 };
-#endif
 
 VOICE_DATA voiceFoodTbl[] = {
     { 0x0, 50282 },
@@ -6697,7 +6694,6 @@ VOICE_DATA voiceFoodTbl[] = {
     { 0x12D000, 92568 },
 };
 
-#ifndef VERSION_JP
 VOICE_DATA voiceFoodTblE[] = {
     { 0x0, 53504 },
     { 0xD800, 119344 },
@@ -6716,4 +6712,3 @@ VOICE_DATA voiceFoodTblE[] = {
     { 0x147000, 86400 },
     { 0x15C800, 97726 },
 };
-#endif

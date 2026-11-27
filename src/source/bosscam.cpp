@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\bosscam.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -71,7 +70,7 @@ void ccBossCam::CamMain()
             sceVu0UnitMatrix(Mat);
             sceVu0RotMatrixZ(Mat, Mat, CamRot[2]);
             ZERO_VECTOR(TtempPos);
-            TtempPos[2] = MaxZRenge * (1.0 - Renp);
+            TtempPos[2] = ZOffset * (1.0 - Renp);
 
             sceVu0RotMatrixZ(Mat, Mat, TempZrot);
             sceVu0ApplyMatrix(tempPos, Mat, MoveTransfer);
@@ -395,11 +394,7 @@ void ccBossCam::SetTransfer()
 
         HiLen = MoveTransfer[1] - transfer[1];
 
-#ifdef VERSION_JP
-        MoveTransfer[1] -= (MoveTransfer[1] - transfer[1]) / 4.0f;
-#else
         MoveTransfer[1] -= HiLen / 4.0f;
-#endif
 
         if (HiLen < 8.0f) {
             MoveTransfer[1] = transfer[1];
@@ -411,11 +406,7 @@ void ccBossCam::SetTransfer()
 
         HiLen = transfer[1] + MaxRenge - MoveTransfer[1];
 
-#ifdef VERSION_JP
-        MoveTransfer[1] += (transfer[1] + MaxRenge - MoveTransfer[1]) / 4.0f;
-#else
         MoveTransfer[1] += HiLen / 4.0f;
-#endif
 
         if (HiLen < 8.0f) {
             MoveTransfer[1] = transfer[1] + MaxRenge;
@@ -453,11 +444,7 @@ void ccBossCam::SetTransfer()
 
         else if (MoveTransfer[1] > Range) {
             Len = MoveTransfer[1] - Range;
-#ifdef VERSION_JP
-            MoveTransfer[1] -= (MoveTransfer[1] - Range) / 4.0f;
-#else
             MoveTransfer[1] -= Len / 4.0f;
-#endif
 
             if (Len < 8.0f) {
                 MoveTransfer[1] = Range;
@@ -468,11 +455,7 @@ void ccBossCam::SetTransfer()
         else {
             Len = Range - MoveTransfer[1];
 
-#ifdef VERSION_JP
-            MoveTransfer[1] += (Range - MoveTransfer[1]) / 4.0f;
-#else
             MoveTransfer[1] += Len / 4.0f;
-#endif
 
             if (Len < 8.0f) {
                 MoveTransfer[1] = Range;
@@ -515,7 +498,7 @@ ccBossCam::ccBossCam(float* pos, sceVu0FVECTOR* view)
     RemitRotMax = 0x500;
     RemitRot = 0x500;
     MaxRenge = 1000.0f;
-    MaxZRenge = 0.0f;
+    ZOffset = 0.0f;
     ExTransfer = 0.0f;
     QuakeFlg = 0;
     InitLock = 1;

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\skill.h"
 #ifndef SKILL_H
 #define SKILL_H
 
@@ -22,15 +21,15 @@ int ccSkillCheckTypeAttribute(int type);
 int ccGetArmsEffectAttribute(int a);
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid);
 
-int _ccSkillCheckType(int type);
-void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID);
-void ccThSkill(void* data);
+int _ccSkillCheckType(int);
+void _ccSkillModifyCondition(ccChar*, ccChar*, int);
+void ccThSkill(void*);
 void ccThSkillDelete(void*);
 
 int ccSkillCostCheck(ccChar* cp, int id);
 int ccSkillCostCheck(ccChar* cp, ccSkillParam* param);
-int ccSkillCostCheckMax(ccChar* cp, int id);
-int ccSkillCostCheckMax(ccChar* cp, ccSkillParam* param);
+int ccSkillMaxCostCheck(ccChar* cp, int id);
+int ccSkillMaxCostCheck(ccChar* cp, ccSkillParam* param);
 int ccSkillAttributeCheck(int id);
 int ccSkillAttributeCheck(ccSkillParam* param);
 int ccSkillRangeCheck(int id, float dist);

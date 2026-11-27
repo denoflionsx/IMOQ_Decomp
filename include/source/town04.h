@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\town04.h"
 #ifndef TOWN04_H
 #define TOWN04_H
 
@@ -10,8 +9,8 @@ class LENSFLARE;
 
 class ROOTTOWN04 : public ROOTTOWN {
 public:
-    /* 0x1B4 */ ccLayer* mapLayer2;
-    /* 0x1B8 */ ccLayer* flagLayer;
+    /* 0x1B4 */ ccLayer* mapBaseLayer;
+    /* 0x1B8 */ ccLayer* fullMapLayer;
     /* 0x1BC */ LENSFLARE* lensflare;
     /* 0x1C0 */ ccStream* effccs;
     /* 0x1C4 */ CLOUD* cloud[25];
@@ -26,6 +25,6 @@ public:
     void DrawFloor();
     void DrawMap();
 }; /* size 0x23C */
-typedef char check_size_ROOTTOWN04[sizeof(ROOTTOWN04) == 0x23C ? 1 : -1];
+static_assert(sizeof(ROOTTOWN04) == 0x23C);
 
 #endif

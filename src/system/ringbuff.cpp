@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\ringbuff.cpp"
 #include "cchalt.h"
 #include "ccinterrupt.h"
 #include "system/ringbuff.h"
@@ -383,16 +382,10 @@ template <class T> static inline void CopyBlockValue(void*& data, char*& source,
 
 void ccRingBufferTh::ReadStruct(void* data, unsigned int size)
 {
-#ifdef VERSION_JP
     unsigned int rsize;
     unsigned int size1;
-#else
-    unsigned int size1;
-    unsigned int rsize;
-#endif
     unsigned int i;
     while (size) {
-#ifdef VERSION_JP
         if (rbptr < rbend || size <= (rsize = CheckReadBlock(0))) {
             size1 = rbend - rbptr;
             size1 = size1 < size ? size1 : size;
@@ -405,20 +398,6 @@ void ccRingBufferTh::ReadStruct(void* data, unsigned int size)
                 CopyBlockValue<unsigned char>(data, rbptr, size1 & 1);
             }
         }
-#else
-        if (rbptr < rbend || size <= (size1 = CheckReadBlock(0))) {
-            rsize = rbend - rbptr;
-            rsize = rsize < size ? rsize : size;
-            size -= rsize;
-            if (rsize) {
-                for (i = 0; i < rsize / 4; i++) {
-                    CopyBlockValue<unsigned int>(data, rbptr);
-                }
-                CopyBlockValue<unsigned short>(data, rbptr, (rsize >> 1) & 1);
-                CopyBlockValue<unsigned char>(data, rbptr, rsize & 1);
-            }
-        }
-#endif
     }
 }
 

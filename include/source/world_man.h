@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.h"
 #ifndef WORLD_MAN_H
 #define WORLD_MAN_H
 
@@ -18,7 +17,7 @@ public:
     /* 0x00 */ sceVu0FVECTOR pos;
     /* 0x10 */ int block;
 }; /* size 0x20 */
-typedef char check_size_WARP[sizeof(WARP) == 0x20 ? 1 : -1];
+static_assert(sizeof(WARP) == 0x20);
 
 class WORLD_MAN {
 public:
@@ -90,7 +89,7 @@ public:
     /* 0x4C8 */ ccLayer* effLayer;
     /* 0x4CC */ ccLayer* charLayer;
     /* 0x4D0 */ ccLayer* refLayer;
-    /* 0x4D4 */ ccLayer* cloudLayer; // Mutation
+    /* 0x4D4 */ ccLayer* refLayer2; // Mutation
 
     WORLD_MAN();
     int CheckEventArea();
@@ -117,34 +116,34 @@ public:
     void SleepDistantLight();
     void AwakeDistantLight();
     void SetLightDirection(ccDistantLight* light);
-    void SetLightDirection(float* light);
+    void SetLightDirc(float* dirc);
     void SetStartPos(float* pos);
-    void SetTransMode(int m);
+    void SetTransMode(int mode);
     int GetTransMode();
-    void SetTransCenter(float* p);
-    void GetTransCenter(float* p);
-    void SetTransDiff(float* p);
+    void SetTransCenter(float* pos);
+    void GetTransCenter(float* pos);
+    void SetTransDiff(float* diff);
     float GetHeight(float x, float y);
-    void GetCenter(float* c);
-    void SetMapAlpha(float a);
+    void GetCenter(float* center);
+    void SetMapAlpha(float alpha);
     float GetMapAlpha();
     int GetTownType();
     int GetBG();
     void Init();
     void Quit();
-    int GetDungeonNum();
+    int CanUsePgRider();
     void SetEventData();
     void DeleteEvent();
-    void RequestCCS(int f);
-    void GO(int f);
+    void RequestCCS(int type);
+    void GO(int area);
     class EVENTAREA_INFO* GetEventAreaInfo();
-    class EVENTAREA_INFO* GetEventAreaInfo(int n);
+    class EVENTAREA_INFO* GetEventAreaInfo(int field);
     int GetDungeonType();
     WORDPARAM* GetWordParamPtr(int id);
     WORDPARAM* GetWordParamFromEvCode(int evcode, int part);
     int GetWordParamPart(int id);
     int GetWordParamID(char* str);
-    WORDPARAM* GetWordParamPtr(int type, int part, int id);
+    WORDPARAM* GetWordParamPtr(int type, int index, int id);
     void SimGenerateCode(int w0, int w1, int w2);
     void SetGenerateCode(int w0, int w1, int w2);
     void SetABC();
@@ -152,19 +151,19 @@ public:
     void ChangeMapMode();
     void SetDungeonTypeFromField();
     void SetDungeonTexClut();
-    void Get2DMapInfo(int* data);
+    void Get2DMapInfo(int* mm);
     unsigned char* Get2DMapPtr();
-    void Get2DPos(float* pos3d, float* pos2d);
-    void Get3DPos(float* pos3d, float* pos2d);
+    void Get2DPos(float* p, float* m);
+    void Get3DPos(float* p, float* m);
     void SetLastStage();
     void SetPrevRoom(float* pos);
     void GoPrevRoom();
     void SetDungeonMarkerPoint(float* in0, float* in1);
     void GetDungeonMarkerPoint(float* in0, float* in1);
-    void SetCharPosition(float* p, float* f0, float* f1, float* f2);
+    void SetCharPosition(float* p0, float* p1, float* p2, float* p3);
     int ShowMap();
 }; /* size 0x4e0 */
-typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
+static_assert(sizeof(WORLD_MAN) == 0x4e0);
 
 extern WORLD_MAN* worldman;
 
@@ -185,7 +184,7 @@ public:
     /* 0x28 */ int itemOfs;
     /* 0x2C */ int circleOfs;
 }; /* size 0x30 */
-typedef char check_size_WORDPARAM[sizeof(WORDPARAM) == 0x30 ? 1 : -1];
+static_assert(sizeof(WORDPARAM) == 0x30);
 
 class MOVETEX {
 public:
@@ -195,7 +194,7 @@ public:
     /* 0x0C */ float v_step;
     /* 0x10 */ char* matname;
 }; /* size 0x14 */
-typedef char check_size_MOVETEX[sizeof(MOVETEX) == 0x14 ? 1 : -1];
+static_assert(sizeof(MOVETEX) == 0x14);
 
 class EVENTAREA_INFO {
 public:
@@ -214,21 +213,21 @@ public:
     /* 0x30 */ int dungeonNum;
     /* 0x34 */ int protect[8];
 }; /* size 0x54 */
-typedef char check_size_EVENTAREA_INFO[sizeof(EVENTAREA_INFO) == 0x54 ? 1 : -1];
+static_assert(sizeof(EVENTAREA_INFO) == 0x54);
 
 class DUNGEON_INFO {
 public:
     /* 0x00 */ int levelMax;
     /* 0x04 */ int roomMax;
 }; /* size 0x8 */
-typedef char check_size_DUNGEON_INFO[sizeof(DUNGEON_INFO) == 0x8 ? 1 : -1];
+static_assert(sizeof(DUNGEON_INFO) == 0x8);
 
 extern DUNGEON_INFO dungeonData[11];
 extern unsigned int seed;
 extern int randcnt;
 
 unsigned int fieldrand(unsigned int range);
-int ccCheckEventAreaNum(int A, int B, int C);
+int ccCheckEventAreaNum(int w0, int w1, int w2);
 EVENTAREA_INFO* ccGetEventAreaInfo(int num);
 void MoveTexture(MOVETEX* tex, ccStream* ccs);
 

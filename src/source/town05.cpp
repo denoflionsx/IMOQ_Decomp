@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\town05.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "stdio.h"
@@ -38,10 +37,6 @@ LIGHT_INFO town05Light[20] = {
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
-
 // A world coordinate in map steps
 static inline int MapStep(float v, float step)
 {
@@ -53,7 +48,7 @@ static inline int MapStep(float v, float step)
 // Grunty race
 static inline void FlipIcon(ccMask*& icon)
 {
-    if (!ccPgRaceStartCheck()) {
+    if (!ccCheckGusoRace()) {
         icon->ctrl |= 0x20;
     }
 }
@@ -64,31 +59,15 @@ static inline void IconX(int& px, float x)
     px = (int)(87.0f + (mapX + x));
 }
 
-#ifdef VERSION_JP
-static inline unsigned char InMapY(float y)
-{
-    return y > mapY;
-}
-#endif
-
 inline void SetMapFrame(ccLayer* l)
 {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
-#endif
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 // The enlarged map covers the whole screen.
 inline void SetFullMapFrame(ccLayer* l)
 {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 0, 1, 0, 1)
-#pragma stale_hascall(0, 1, 0, 1, 0, 1)
-    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
-#else
-    l->view->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
-#endif
+    l->view->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
 }
 
 ROOTTOWN05::ROOTTOWN05()
@@ -103,17 +82,17 @@ ROOTTOWN05::ROOTTOWN05()
     sceVu0FVECTOR pos = { 0.0f, 4200.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
-    char effPosName[32];
+    char name[32];
     townCode = 4;
 
     cloudFlag = 0;
 
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
-    mapLayer2 = new ccLayer(40, 0);
-    SetMapFrame(mapLayer2);
-    flagLayer = new ccLayer(45, 0);
-    SetFullMapFrame(flagLayer);
+    mapBaseLayer = new ccLayer(40, 0);
+    SetMapFrame(mapBaseLayer);
+    fullMapLayer = new ccLayer(45, 0);
+    SetFullMapFrame(fullMapLayer);
 
     mapw = 140;
     maph = 256;
@@ -130,10 +109,6 @@ ROOTTOWN05::ROOTTOWN05()
     r = 0x80;
     g = 0xC0;
     b = 0xF0;
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
-#endif
 
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
@@ -167,7 +142,7 @@ ROOTTOWN05::ROOTTOWN05()
     map[3] = 0;
 
     map[0] = new ccMask(0x80, 0x20);
-    map[0]->layer = mapLayer2;
+    map[0]->layer = mapBaseLayer;
     map[0]->SetTex("town05", "TEX_sr5map1", 1);
     map[1] = new ccMask(0x80, 0x20);
     map[1]->layer = fontLayer;
@@ -176,7 +151,7 @@ ROOTTOWN05::ROOTTOWN05()
     map[2]->layer = worldman->mapLayer;
     map[2]->SetTex("xallow0", "TEX_xallow0", 1);
     map[3] = new ccMask(6, 6);
-    map[3]->layer = flagLayer;
+    map[3]->layer = fullMapLayer;
     map[3]->SetTex("town05", "TEX_sr5map1", 1);
 
     lgtAnm = new ccAnm;
@@ -225,16 +200,16 @@ ROOTTOWN05::ROOTTOWN05()
 
     // Each omni light point flickers on its own timer.
     for (i = 0; i < 19; i++) {
-        eff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
-        eff[i]->prim = eff[i]->GetPrim() & ~(ulong)0x20;
-        effCnt[i] = fieldrand(eff[i]->patNum);
-        effLife[i] = fieldrand(100) + 30;
-        effLife2[i] = fieldrand(15) + 1;
+        omniEff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
+        omniEff[i]->prim = omniEff[i]->GetPrim() & ~(ulong)0x20;
+        omniFrame[i] = fieldrand(omniEff[i]->patNum);
+        omniWait[i] = fieldrand(100) + 30;
+        omniCnt[i] = fieldrand(15) + 1;
     }
     for (i = 0; i < 19; i++) {
-        memset(effPosName, 0, sizeof(effPosName));
-        sprintf(effPosName, "DMY_omnpoint%.2d", i + 1);
-        sceVu0CopyVector(effPos[i], ((ccDummyPosChunk*)ccs->GetChunkAdrsF(effPosName, 0))->pos);
+        memset(name, 0, sizeof(name));
+        sprintf(name, "DMY_omnpoint%.2d", i + 1);
+        sceVu0CopyVector(omniPos[i], ((ccDummyPosChunk*)ccs->GetChunkAdrsF(name, 0))->pos);
     }
 }
 
@@ -251,10 +226,10 @@ ROOTTOWN05::~ROOTTOWN05()
         delete LensFlare[i];
     }
 
-    delete mapLayer2;
-    delete flagLayer;
+    delete mapBaseLayer;
+    delete fullMapLayer;
     for (i = 0; i < 19; i++) {
-        delete eff[i];
+        delete omniEff[i];
     }
 }
 
@@ -349,22 +324,16 @@ void ROOTTOWN05::DrawFloor()
 
 void ROOTTOWN05::DrawMap()
 {
-#ifndef VERSION_JP
     int px;
     int py;
-#endif
     int bx1;
     int bx2;
     int by1;
     int by2;
-#ifdef VERSION_JP
-    int px;
-    int py;
-#endif
     int alpha2;
     sceVu0FVECTOR direc;
     sceVu0FVECTOR pos;
-    sceVu0FVECTOR flagPos;
+    sceVu0FVECTOR fpos;
     int i;
     int addy;
     int cy;
@@ -372,12 +341,10 @@ void ROOTTOWN05::DrawMap()
     float y;
     int alpha;
     int coveralpha;
-    int pgX;
-    int pgY;
+    int fx;
+    int fy;
     float fz;
-#ifndef VERSION_JP
-    int opacity;
-#endif
+    int fa;
     addy = 0;
     cy = (maph - 160) / 2;
 
@@ -450,66 +417,36 @@ void ROOTTOWN05::DrawMap()
     // During a Grunty race the map shows its checkpoint flags, fading
     // them out at the top and bottom edges of the map window.
     map[1]->SetCenter(0.0f, 0.0f);
-    if (ccPgRaceStartCheck()) {
+    if (ccCheckGusoRace()) {
         for (i = 0; i < 3; i++) {
-            if (pgflag[i]) {
-                sceVu0CopyVector(flagPos, pgflag[i]->pos);
-#ifdef VERSION_JP
-                pgX = MapStep(flagPos[0], stepw);
-                pgY = MapStep((int)(-1.0f * flagPos[1]), steph);
-                fz = 24.0f + (80.0f + (mapY + pgY) - cy - addy);
-
-                if (InMapY(fz) && fz < 196.0f) {
-                    map[3]->SetTexPos(0xE8, i * 24 + 0x90, 1);
-                    map[3]->SetDrawSize(24.0f, 24.0f);
-                    map[3]->SetTexelSize(24, 24);
-                    map[3]->SetPos(24.0f + (mapX + 80.0f + pgX - 24.0f), fz);
-                    map[3]->SetAlpha((int)(128.0f * pgflag[i]->getTransrate()));
-
-                    {
-                        int opacity = (int)(fz - mapY);
-                        if (opacity < 11) {
-                            map[3]->SetAlpha((int)((opacity * 12) * pgflag[i]->getTransrate()));
-                        }
-                    }
-                    int opacity = (int)(172.0f - fz);
-                    if (opacity < 0) {
-                        opacity = 0;
-                    }
-                    if (opacity < 11) {
-                        map[3]->SetAlpha((int)((opacity * 12) * pgflag[i]->getTransrate()));
-                    }
-                    map[3]->MakePacket(0, 1);
-                    map[3]->ctrl &= ~0x20;
-                }
-#else
-                pgX = (int)((int)(flagPos[0] / 100.0f) * stepw);
-                pgY = MapStep((int)(-1.0f * flagPos[1]), steph);
-                if (24.0f + (80.0f + (mapY + pgY) - cy - addy) > mapY) {
-                    fz = 24.0f + (80.0f + (mapY + pgY) - cy - addy);
+            if (raceFlag[i]) {
+                sceVu0CopyVector(fpos, raceFlag[i]->pos);
+                fx = (int)((int)(fpos[0] / 100.0f) * stepw);
+                fy = MapStep((int)(-1.0f * fpos[1]), steph);
+                if (24.0f + (80.0f + (mapY + fy) - cy - addy) > mapY) {
+                    fz = 24.0f + (80.0f + (mapY + fy) - cy - addy);
                     if (fz < 196.0f) {
                         map[3]->SetTexPos(0xE8, i * 24 + 0x90, 1);
                         map[3]->SetDrawSize(24.0f, 24.0f);
                         map[3]->SetTexelSize(24, 24);
-                        map[3]->SetPos(24.0f + (mapX + 80.0f + pgX - 24.0f), fz);
-                        map[3]->SetAlpha((int)(128.0f * pgflag[i]->getTransrate()));
+                        map[3]->SetPos(24.0f + (mapX + 80.0f + fx - 24.0f), fz);
+                        map[3]->SetAlpha((int)(128.0f * raceFlag[i]->GetAlpha()));
 
-                        opacity = (int)(fz - mapY);
-                        if (opacity < 11) {
-                            map[3]->SetAlpha((int)((opacity * 12) * pgflag[i]->getTransrate()));
+                        fa = (int)(fz - mapY);
+                        if (fa < 11) {
+                            map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
                         }
-                        opacity = (int)(172.0f - fz);
-                        if (opacity < 0) {
-                            opacity = 0;
+                        fa = (int)(172.0f - fz);
+                        if (fa < 0) {
+                            fa = 0;
                         }
-                        if (opacity < 11) {
-                            map[3]->SetAlpha((int)((opacity * 12) * pgflag[i]->getTransrate()));
+                        if (fa < 11) {
+                            map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
                         }
                         map[3]->MakePacket(0, 1);
                         map[3]->ctrl &= ~0x20;
                     }
                 }
-#endif
             }
         }
     }
@@ -518,7 +455,7 @@ void ROOTTOWN05::DrawMap()
     map[1]->SetCenter(0.0f, 0.0f);
     for (i = 0; i < sizeof(RT05ICONPOS) / sizeof(ICONPOS); i++) {
         if (cy + addy < RT05ICONPOS[i].y && RT05ICONPOS[i].y < cy + addy + 160) {
-            if (!ccPgRaceStartCheck()) {
+            if (!ccCheckGusoRace()) {
                 map[1]->SetTexPos(0xA4, 0, 1);
                 map[1]->SetTexelSize(54, 59);
                 map[0]->SetCenter(-27.0f, -29.0f);
@@ -548,7 +485,7 @@ void ROOTTOWN05::DrawMap()
                 alpha2 = 128;
             }
 
-            if (!ccPgRaceStartCheck()) {
+            if (!ccCheckGusoRace()) {
                 if (alpha2 == 128) {
                     map[1]->SetAlpha(RT05ICONPOS[i].alpha);
                 }
@@ -581,7 +518,7 @@ void ROOTTOWN05::DrawMap()
                 alpha2 = 128;
             }
 
-            if (!ccPgRaceStartCheck()) {
+            if (!ccCheckGusoRace()) {
                 if (alpha2 == 128) {
                     map[1]->SetAlpha(RT05ICONPOS[i].alpha);
                 }
@@ -601,7 +538,7 @@ void ROOTTOWN05::DrawMap()
         }
         else {
             if (RT05ICONPOS[i].alpha != 0 && RT05ICONPOS[i].tmpx != -1) {
-                if (!ccPgRaceStartCheck()) {
+                if (!ccCheckGusoRace()) {
                     map[1]->SetTexPos(0xA4, 0, 1);
                     map[1]->SetTexelSize(54, 59);
                     map[1]->SetDrawSize(54.0f, 59.0f);
@@ -689,20 +626,20 @@ void ROOTTOWN05::Draw()
 
     worldman->SetActiveLayer(3);
     for (i = 0; i < 19; i++) {
-        if (effLife[i] == 0) {
-            eff[i]->Draw(effPos[i], fieldrand(eff[i]->patNum));
-            effLife2[i]--;
-            if (effLife2[i] == 0) {
-                effLife[i] = fieldrand(100) + 30;
-                effLife2[i] = fieldrand(15) + 1;
+        if (omniWait[i] == 0) {
+            omniEff[i]->Draw(omniPos[i], fieldrand(omniEff[i]->patNum));
+            omniCnt[i]--;
+            if (omniCnt[i] == 0) {
+                omniWait[i] = fieldrand(100) + 30;
+                omniCnt[i] = fieldrand(15) + 1;
             }
         }
         else {
-            effLife[i]--;
-            eff[i]->Draw(effPos[i], effCnt[i]);
-            effCnt[i]++;
-            if (effCnt[i] == eff[i]->patNum) {
-                effCnt[i] = 0;
+            omniWait[i]--;
+            omniEff[i]->Draw(omniPos[i], omniFrame[i]);
+            omniFrame[i]++;
+            if (omniFrame[i] == omniEff[i]->patNum) {
+                omniFrame[i] = 0;
             }
         }
     }

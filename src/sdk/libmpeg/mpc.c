@@ -243,22 +243,6 @@ static inline void dmaRefImage(MpegDecoder* dec)
     int id;
     upointer second;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr;
-
-    i = 0;
-    if (cnt > 0) {
-        do {
-            tag[0].tag = ((unsigned long long)((upointer)dec->mbcont[dec->mbcont_index].srcAddr[0][i] & 0x0FFFFFFF) << 32) | 0x30000030;
-            second = (upointer)dec->mbcont[dec->mbcont_index].srcAddr[1][i] & 0x0FFFFFFF;
-            id = i == cnt - 1 ? 0 : 3;
-            tag[1].tag = ((unsigned long long)second << 32) | ((unsigned long long)id << 28) | 0x30;
-            tag += 2;
-        } while (++i < cnt);
-    }
-
-    intr = DIntr();
-#else
     for (i = 0; i < cnt; i++) {
         tag[0].tag = ((unsigned long long)((upointer)dec->mbcont[dec->mbcont_index].srcAddr[0][i] & 0x0FFFFFFF) << 32) | 0x30000030;
         second = (upointer)dec->mbcont[dec->mbcont_index].srcAddr[1][i] & 0x0FFFFFFF;
@@ -268,38 +252,21 @@ static inline void dmaRefImage(MpegDecoder* dec)
     }
 
     DIntr();
-#endif
     __asm__ volatile("sync" : : : "memory");
     *D9_SADR = dec->mbcont[dec->mbcont_index].refBuf;
     *D9_TADR = (upointer)_sprtagdata;
     *D9_QWC = 0;
     *D9_CHCR = 0x105;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (intr) {
-        EIntr();
-    }
-#else
     EIntr();
-#endif
 }
 
 static inline void receiveDataFromIPU(void* dst, int size)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr = DIntr();
-#else
     DIntr();
-#endif
     *D3_MADR = ((upointer)dst & 0x0FFFFFFF) | 0x80000000;
     *D3_QWC = size >> 4;
     *D3_CHCR = 0x100;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (intr) {
-        EIntr();
-    }
-#else
     EIntr();
-#endif
 }
 
 static int _motionComp0(MpegDecoder* dec, int mba, int inc, int mb_type, int motion_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
@@ -1577,14 +1544,20 @@ void _ri0_111(MCRefDesc* desc)
     );
 }
 
+static const unsigned short s_refImageMaxVal[8] __attribute__((aligned(16))) = {
+    255, 255, 255, 255, 255, 255, 255, 255,
+};
+
 // Adds residual, clamps to 0..255, packs to bytes
 void _copyAddRefImage(void* dst, void* ref, void* diff)
 {
+    void* d = dst;
+    void* r = ref;
+    void* df = diff;
     __asm__ volatile(
         ".set noreorder\n\t"
         "li $12,24\n\t"
-        "la $10,_maxval\n\t"
-        "lq $11,0($10)\n"
+        "lq $11,0(%3)\n"
         "0:\n"
         "lq $8,0(%1)\n\t"
         "addi $12,$12,-1\n\t"
@@ -1604,18 +1577,21 @@ void _copyAddRefImage(void* dst, void* ref, void* diff)
         "bnez $12,0b\n\t"
         "sq $10,-16(%0)\n\t"
         ".set reorder"
-        : : "r"(dst), "r"(ref), "r"(diff) : "$2", "$8", "$9", "$10", "$11", "$12", "$13", "memory"
+        : "+r"(d), "+r"(r), "+r"(df)
+        : "r"(s_refImageMaxVal)
+        : "$2", "$8", "$9", "$10", "$11", "$12", "$13", "memory"
     );
 }
 
-// Clamps to 0..255, packs to bytes; _maxval sits in its text
+// Clamps to 0..255, packs to bytes
 void _copyRefImage(void* dst, void* src)
 {
+    void* d = dst;
+    void* s = src;
     __asm__ volatile(
         ".set noreorder\n\t"
         "li $12,24\n\t"
-        "la $10,_maxval\n\t"
-        "lq $11,0($10)\n"
+        "lq $11,0(%2)\n"
         "0:\n"
         "lq $8,0(%1)\n\t"
         "addi $12,$12,-1\n\t"
@@ -1629,11 +1605,10 @@ void _copyRefImage(void* dst, void* src)
         "ppacb $10,$9,$8\n\t"
         "bnez $12,0b\n\t"
         "sq $10,-16(%0)\n\t"
-        ".align 4\n"
-        "_maxval:\n"
-        ".short 255,255,255,255,255,255,255,255\n\t"
         ".set reorder"
-        : : "r"(dst), "r"(src) : "$8", "$9", "$10", "$11", "$12", "memory"
+        : "+r"(d), "+r"(s)
+        : "r"(s_refImageMaxVal)
+        : "$8", "$9", "$10", "$11", "$12", "memory"
     );
 }
 
@@ -1648,9 +1623,6 @@ int _waitBdecOut(MpegDecoder* dec)
     int ret = 1;
     int bp;
     long long top;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr;
-#endif
 
     _waitIpuIdle(dec);
     while (REG32(0x1000B020) != 0 && (REG32(0x10002010) & 0x4000) == 0) {
@@ -1673,34 +1645,19 @@ int _waitBdecOut(MpegDecoder* dec)
     }
 
     if ((REG32(0x10002010) & 0x4000) != 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         ret = 0;
-#endif
         _Error(dec, "Error code detected(BDEC)");
         b.type = sceMpegCbStopDMA;
         _dispatchMpegCallback(dec->mpeg, &b);
         REG32(0x10002010) = 0x40000000;
         b.type = sceMpegCbRestartDMA;
         _dispatchMpegCallback(dec->mpeg, &b);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        intr = DIntr();
-#else
         DIntr();
-#endif
         REG32(0x1000F590) = REG32(0x1000F520) | 0x10000;
         REG32(0x1000B000) = 0;
         REG32(0x1000F590) = REG32(0x1000F520) & 0xFFFEFFFF;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        if (intr) {
-            EIntr();
-        }
-#else
         EIntr();
-#endif
         REG32(0x1000B020) = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        ret = 0;
-#endif
     }
 
     return ret;
@@ -2772,9 +2729,6 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
     int qwc;
     int i;
     int j;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr;
-#endif
 
     if (dec->picture_structure == 3 || r->buffHeight == 0) {
         e = r->buffHeight;
@@ -2801,41 +2755,21 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
         int d = dst;
 
         for (i = 0; i < im->mbWidth; i++) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            intr = DIntr();
-#else
             DIntr();
-#endif
             REG32(0x1000D480) = 0;
             REG32(0x1000D410) = src;
             REG32(0x1000D420) = qwc;
             REG32(0x1000D400) = 0x101;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            if (intr) {
-                EIntr();
-            }
-#else
             EIntr();
-#endif
             while (REG32(0x1000D400) & 0x100) {
             }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            intr = DIntr();
-#else
             DIntr();
-#endif
             REG32(0x1000D080) = 0;
             REG32(0x1000D010) = d;
             REG32(0x1000D020) = qwc;
             REG32(0x1000D000) = 0x100;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            if (intr) {
-                EIntr();
-            }
-#else
             EIntr();
-#endif
             while (REG32(0x1000D000) & 0x100) {
             }
 

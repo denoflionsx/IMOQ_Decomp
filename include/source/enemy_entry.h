@@ -1,4 +1,3 @@
-#line 2 "include/source/enemy_entry.h"
 #ifndef ENEMY_ENTRY_H
 #define ENEMY_ENTRY_H
 

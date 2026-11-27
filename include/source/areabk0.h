@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\areabk0.h"
 #ifndef AREABK0_H
 #define AREABK0_H
 
@@ -20,7 +19,7 @@ public:
     /* 0x20 */ sceVu0FVECTOR pos;
     /* 0x30 */ ccClump* rock;
 }; /* size 0x40 */
-typedef char check_size_FLOATROCK[sizeof(FLOATROCK) == 0x40 ? 1 : -1];
+static_assert(sizeof(FLOATROCK) == 0x40);
 
 class EVENTAREAB8 : public EVENTAREA {
 public:
@@ -50,10 +49,10 @@ public:
     int IsMove();
     void HitDisable(int num);
     void HitEnable(int num);
-    void MoveDisc();
+    void UpdateDisc();
     void DrawRock();
 }; /* size 0xcc0 */
-typedef char check_size_EVENTAREAB8[sizeof(EVENTAREAB8) == 0xcc0 ? 1 : -1];
+static_assert(sizeof(EVENTAREAB8) == 0xcc0);
 
 class ThunderData {
 public:

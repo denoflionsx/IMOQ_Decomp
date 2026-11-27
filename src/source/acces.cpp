@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\acces.cpp"
 #include "source/acces.h"
 #include "source/namemsg.h"
 #include "msl_vector.h"
@@ -18,10 +17,6 @@
 #include "system/sysview.h"
 #include "system/thread.h"
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
-
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
@@ -32,15 +27,7 @@ inline void SetWallpaper(ccSaveData* s, int no)
     s->dtWallpaper = no;
 }
 
-// FAKEMATCH
-inline void Idle(int mode)
-{
-    int x = mode ? 1 : 2;
-
-    (void)x;
-}
-
-typedef char check_size_Acces_control[sizeof(Acces_control) == 0xe0 ? 1 : -1];
+static_assert(sizeof(Acces_control) == 0xe0);
 
 int Acces_control::MainAcces_control()
 {
@@ -62,7 +49,6 @@ int Acces_control::MainAcces_control()
         WallList();
 
     case 2:
-        Idle(Accesmode);
         break;
 
     case 3:
@@ -98,7 +84,7 @@ Acces_control::Acces_control()
     scrsize.hi = 156.0f;
     scrsize.wid = 5.0f;
 
-    RepeatCount = GAME_FRAMES(30);
+    RepeatCount = 30;
 
     Numremit = 9;
     UpRemit = 2;
@@ -185,20 +171,12 @@ void Acces_control::SetData()
     SetViewFrame(ScrLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f);
 
     mask->SetDrawLayer(layer);
-#ifdef VERSION_PAL
-    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
-#else
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
-#endif
     mask->SetTexPos(13, 0, 1);
     mask->SetSize(14, 11);
 
     scrmask->SetDrawLayer(ScrLayer);
-#ifdef VERSION_PAL
-    scrmask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
-#else
     scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
-#endif
 }
 
 void Acces_control::ControlDataSet(ccLayer* TempLayer, ccAnm* Back, WallData* wall)
@@ -463,63 +441,34 @@ void Acces_control::PhantomDrawBack()
 
 void Acces_control::SetLength()
 {
-#ifdef VERSION_JP
     float h;
-#endif
     float T;
     float Temp;
     float x;
     float y;
     float moveY;
     float Len;
-#ifdef VERSION_JP
-    moveY = (float)(WallNumber << 4);
-    T = (float)(Numremit << 4) / moveY;
-
-    h = scrsize.hi;
-    Len = scrsize.hi * T;
-    if (Len > scrsize.hi) {
-        Len = scrsize.hi;
-    }
-#else
     T = (float)(Numremit << 4) / (float)(WallNumber << 4);
 
-    Temp = scrsize.hi * T;
-    if (Temp > scrsize.hi) {
+    h = scrsize.hi * T;
+    Temp = h;
+    if (h > scrsize.hi) {
         Temp = scrsize.hi;
     }
-#endif
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);
-#ifdef VERSION_JP
-    scrmask->SetDrawSize(scrsize.wid, Len);
-
-    x = laysize.wid - scrsize.wid;
-
-    moveY = (float)(WallNumber - Numremit);
-    Temp = (scrsize.hi - Len) / moveY;
-#else
     scrmask->SetDrawSize(scrsize.wid, Temp);
 
     x = laysize.wid - scrsize.wid;
 
-    Len = scrsize.hi - Temp;
-    Len /= (float)(WallNumber - Numremit);
-#endif
+    h = scrsize.hi - Temp;
+    Len = h / (float)(WallNumber - Numremit);
     if (MinMax == WallNumber - Numremit) {
-#ifdef VERSION_JP
-        y = scrsize.y + (scrsize.hi - Len);
-#else
         y = scrsize.y + (scrsize.hi - Temp);
-#endif
     }
     else {
-#ifdef VERSION_JP
-        y = scrsize.y + Temp * MinMax;
-#else
         y = scrsize.y + Len * MinMax;
-#endif
     }
 
     scrmask->SetPos(x, y);
@@ -542,11 +491,7 @@ void Acces_control::WriteList()
     char colortitle[34] = "";
     char colorfrom[20] = "";
     int csr;
-#ifdef VERSION_JP
-    WallData** theIterator;
-#else
     std::vector<WallData*>::iterator theIterator;
-#endif
     csr = 0;
 
     strcpy(colortitle, "#G");
@@ -562,17 +507,10 @@ void Acces_control::WriteList()
 
             csr = n * 17 + 7;
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            kanji[WallNumber].SetPos(12.0f, 165.0f);
-            kanji[WallNumber].Disp(TempWall->comment, -1, 1.0f, 1.0f);
-
-            (kanji + WallNumber)[1].SetPos(12.0f, 186.0f);
-#else
             kanji[WallNumber].SetPos(18.0f, 165.0f);
             kanji[WallNumber].Disp(TempWall->comment, -1, 1.0f, 1.0f);
 
             (kanji + WallNumber)[1].SetPos(18.0f, 186.0f);
-#endif
             (kanji + WallNumber)[1].Disp(ccKanjiStrSeparate(TempWall->comment, 1), -1, 1.0f, 1.0f);
         }
         else {

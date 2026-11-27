@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\area02.cpp"
 #include "eetypes.h"
 #include "source/camera.h"
 #include "source/event.h"
@@ -142,11 +141,7 @@ void EVENTAREA02::ChangeBlock(int block)
 
     if (lightNum) {
         for (i = lightNum - 1; i > 0; i--) {
-#ifdef VERSION_JP
-            RemoveLight(lightList[i]);
-#else
             cc3d->lightGrp.DelGrp(lightList[i]);
-#endif
         }
     }
 
@@ -168,18 +163,6 @@ void EVENTAREA02::ChangeBlock(int block)
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE02[i]);
         }
 
-#ifdef VERSION_JP
-        bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_1", 0));
-        bg[3]->SetFogSw(0);
-
-        bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2wa1_1", 0));
-        bg[2]->SetFogSw(0);
-
-        bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2cl1_1", 0));
-        bg[1]->SetFogSw(0);
-
-        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2cl2_1", 0));
-#else
         bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2bg1_1"));
         bg[3]->SetFogSw(0);
 
@@ -190,7 +173,6 @@ void EVENTAREA02::ChangeBlock(int block)
         bg[1]->SetFogSw(0);
 
         bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2cl2_1"));
-#endif
         bg[0]->SetFogSw(0);
 
         lgtAnm = new ccAnm;
@@ -231,9 +213,6 @@ void EVENTAREA02::ChangeBlock(int block)
         ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker02", 0);
         dmy->pos[3] = dmy->rot[2];
         worldman->SetStartPos(dmy->pos);
-#ifdef VERSION_JP
-#pragma stale_hascall(1, 0, 1)
-#endif
     }
     else {
         cc3d->SetFog(10000.0f, 15000.0f, 0.0f, 90.0f, 0x323232);
@@ -248,11 +227,7 @@ void EVENTAREA02::ChangeBlock(int block)
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE0202[i]);
         }
 
-#ifdef VERSION_JP
-        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_2", 0));
-#else
         bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2bg1_2"));
-#endif
         bg[0]->SetFogSw(0);
 
         lgtAnm = new ccAnm;

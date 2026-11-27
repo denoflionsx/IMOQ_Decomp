@@ -1,6 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\particle.cpp"
 #include "source/particle.h"
-#include "source/timing.h"
 
 #include "source/common.h"
 #include "source/player.h"
@@ -25,6 +23,19 @@
 #include "math.h"
 #include "stdlib.h"
 
+#include <iterator>
+
+namespace {
+
+struct ParticleUpdateScratch {
+    /* 0x00 */ sceVu0FVECTOR tt;
+    /* 0x10 */ float dist;
+    /* 0x14 */ float tRate;
+    /* 0x20 */ sceVu0FVECTOR camPos;
+};
+
+} // namespace
+
 class P_CCS {
 public:
     /* 0x00 */ char* ccs;
@@ -42,9 +53,9 @@ public:
     /* 0x12 */ signed short strFlag;
     /* 0x14 */ signed int particleSearch;
 
-    ccParticleCtrl(int n);
+    ccParticleCtrl(int strFlag);
     ~ccParticleCtrl();
-    void InitParticleCtrl(int sw);
+    void InitParticleCtrl(int strFlag);
     void FreeParticleCtrl();
     void Main();
     ccParticle* GenerateParticle();
@@ -65,7 +76,7 @@ public:
         return 0;
     }
 
-    void DelGenerator(ccParticleGenerator* p);
+    void DelGenerator(ccParticleGenerator* gp);
     void AddGenerator(ccParticleGenerator* gp)
     {
         gp->next = 0;
@@ -86,6 +97,8 @@ ccParticle particles[2000];
 ccParticle particlesStr[150];
 void* particleCcsAdrs[245];
 
+// Sync 2: head height; 3: half height
+
 static ccParticleCtrl* particleSystem;
 static ccParticleCtrl* particleSystemStr;
 static unsigned int generatorSerialNum;
@@ -94,67 +107,12 @@ static unsigned short particleThreadStrFlag;
 static unsigned short p2Num;
 
 float DEG2RAD(short d);
-#ifdef VERSION_JP
-int RAD2DEG(float r);
-#else
 short RAD2DEG(float r);
-#endif
 int ccCheckCameraDeg(float* pos, short pdeg);
 
 static sceVu0FVECTOR oneVector = { 1.0f, 1.0f, 1.0f, 0.0f };
 
 static const P_CCS particleCcsAnmTbl[245] = {
-#ifdef VERSION_PAL
-    { "particle" LANGUAGE_SUFFIX, "EFF_x000" },    { "particle" LANGUAGE_SUFFIX, "EFF_x001" },   { "particle" LANGUAGE_SUFFIX, "EFF_x002" },    { "particle" LANGUAGE_SUFFIX, "EFF_x003" },    { "particle" LANGUAGE_SUFFIX, "EFF_x004" },
-    { "particle" LANGUAGE_SUFFIX, "EFF_x005" },    { "particle" LANGUAGE_SUFFIX, "EFF_x006" },   { "particle" LANGUAGE_SUFFIX, "EFF_x007" },    { "particle" LANGUAGE_SUFFIX, "EFF_x008" },    { "particle" LANGUAGE_SUFFIX, "EFF_x009" },
-    { "particle" LANGUAGE_SUFFIX, "EFF_x010" },    { "particle" LANGUAGE_SUFFIX, "EFF_x011" },   { "particle" LANGUAGE_SUFFIX, "CMP_x012" },    { "particle" LANGUAGE_SUFFIX, "CMP_x013a" },   { "particle" LANGUAGE_SUFFIX, "CMP_x013b" },
-    { "particle" LANGUAGE_SUFFIX, "CMP_x013c" },   { "particle" LANGUAGE_SUFFIX, "EFF_x014" },   { "particle" LANGUAGE_SUFFIX, "EFF_x015" },    { "particle" LANGUAGE_SUFFIX, "EFF_x016" },    { "particle" LANGUAGE_SUFFIX, "EFF_x017" },
-    { "particle" LANGUAGE_SUFFIX, "EFF_x018" },    { "particle" LANGUAGE_SUFFIX, "EFF_x019" },   { "particle" LANGUAGE_SUFFIX, "EFF_x020" },    { "particle" LANGUAGE_SUFFIX, "EFF_x021" },    { "particle" LANGUAGE_SUFFIX, "EFF_x022" },
-    { "particle" LANGUAGE_SUFFIX, "EFF_x023" },    { "particle" LANGUAGE_SUFFIX, "EFF_x024" },   { "particle" LANGUAGE_SUFFIX, "EFF_x025" },    { "particle" LANGUAGE_SUFFIX, "EFF_x026" },    { "particle" LANGUAGE_SUFFIX, "EFF_x027" },
-    { "particle" LANGUAGE_SUFFIX, "EFF_x028" },    { "particle" LANGUAGE_SUFFIX, "EFF_x029" },   { "particle" LANGUAGE_SUFFIX, "CMP_x030" },    { "particle" LANGUAGE_SUFFIX, "CMP_x031" },    { "particle" LANGUAGE_SUFFIX, "CMP_x032" },
-    { "particle" LANGUAGE_SUFFIX, "CMP_x033" },    { "particle" LANGUAGE_SUFFIX, "EFF_x034" },   { "particle" LANGUAGE_SUFFIX, "EFF_x035" },    { "particle" LANGUAGE_SUFFIX, "CMP_x036a" },   { "particle" LANGUAGE_SUFFIX, "CMP_x036b" },
-    { "particle" LANGUAGE_SUFFIX, "CMP_x036c" },   { "particle" LANGUAGE_SUFFIX, "CMP_x036d" },  { "particle" LANGUAGE_SUFFIX, "CMP_x037" },    { "particle" LANGUAGE_SUFFIX, "CMP_x038" },    { "particle" LANGUAGE_SUFFIX, "EFF_x039" },
-    { "particle" LANGUAGE_SUFFIX, "ANM_x040" },    { "particle" LANGUAGE_SUFFIX, "CMP_x041" },   { "particle" LANGUAGE_SUFFIX, "CMP_x042" },    { "drain", "CMP_x043" },       { "drain", "EFF_x044" },
-    { "particle" LANGUAGE_SUFFIX, "EFF_x047" },    { "particle" LANGUAGE_SUFFIX, "CMP_x048" },   { "particle" LANGUAGE_SUFFIX, "CMP_x049" },    { "particle" LANGUAGE_SUFFIX, "CMP_x050" },    { "particle" LANGUAGE_SUFFIX, "CMP_x051" },
-    { "particle" LANGUAGE_SUFFIX, "ANM_x052" },    { "particle" LANGUAGE_SUFFIX, "CMP_x053" },   { "particle" LANGUAGE_SUFFIX, "EFF_x054" },    { "particle" LANGUAGE_SUFFIX, "CMP_x060" },    { "particle" LANGUAGE_SUFFIX, "EFF_x061" },
-    { "particle" LANGUAGE_SUFFIX, "EFF_x063" },    { "particle" LANGUAGE_SUFFIX, "EFF_x064" },   { "particle" LANGUAGE_SUFFIX, "EFF_x065" },    { "particle" LANGUAGE_SUFFIX, "EFF_x066" },    { "particle" LANGUAGE_SUFFIX, "EFF_x067" },
-    { "particle" LANGUAGE_SUFFIX, "EFF_x068" },    { "particle" LANGUAGE_SUFFIX, "ANM_x071" },   { "particle" LANGUAGE_SUFFIX, "CMP_x100" },    { "particle" LANGUAGE_SUFFIX, "CMP_x101a" },   { "particle" LANGUAGE_SUFFIX, "CMP_x101b" },
-    { "particle" LANGUAGE_SUFFIX, "CMP_x101c" },   { "particle" LANGUAGE_SUFFIX, "CMP_x101d" },  { "particle" LANGUAGE_SUFFIX, "CMP_x102a" },   { "particle" LANGUAGE_SUFFIX, "CMP_x102b" },   { "particle" LANGUAGE_SUFFIX, "CMP_x102c" },
-    { "particle" LANGUAGE_SUFFIX, "CMP_x102d" },   { "particle" LANGUAGE_SUFFIX, "CMP_x201a" },  { "particle" LANGUAGE_SUFFIX, "CMP_x201b" },   { "particle" LANGUAGE_SUFFIX, "CMP_x201c" },   { "particle" LANGUAGE_SUFFIX, "CMP_x201d" },
-    { "particle" LANGUAGE_SUFFIX, "CMP_x202a" },   { "particle" LANGUAGE_SUFFIX, "CMP_x202b" },  { "particle" LANGUAGE_SUFFIX, "CMP_x202c" },   { "particle" LANGUAGE_SUFFIX, "CMP_x202d" },   { "particle" LANGUAGE_SUFFIX, "CMP_x300" },
-    { "particle" LANGUAGE_SUFFIX, "CMP_x302" },    { "particle" LANGUAGE_SUFFIX, "ANM_x305" },   { "particle" LANGUAGE_SUFFIX, "CMP_x401a_1" }, { "particle" LANGUAGE_SUFFIX, "CMP_x401b_1" }, { "particle" LANGUAGE_SUFFIX, "CMP_x401c_1" },
-    { "particle" LANGUAGE_SUFFIX, "CMP_x401d_1" }, { "particle" LANGUAGE_SUFFIX, "EFF_x402" },   { "particle" LANGUAGE_SUFFIX, "CMP_x403" },    { "particle" LANGUAGE_SUFFIX, "CMP_x500" },    { "particle" LANGUAGE_SUFFIX, "ANM_x501" },
-    { "particle" LANGUAGE_SUFFIX, "ANM_x502" },    { "particle" LANGUAGE_SUFFIX, "CMP_x601" },   { "particle" LANGUAGE_SUFFIX, "CMP_x604" },    { "particle" LANGUAGE_SUFFIX, "ANM_x603" },    { "particle" LANGUAGE_SUFFIX, "EFF_x701" },
-    { "particle" LANGUAGE_SUFFIX, "EFF_x702" },    { "particle" LANGUAGE_SUFFIX, "CLT_x000" },   { "particle" LANGUAGE_SUFFIX, "CLT_x000c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x000c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x000c3" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x000c4" },  { "particle" LANGUAGE_SUFFIX, "CLT_x000c5" }, { "particle" LANGUAGE_SUFFIX, "CLT_x000c6" },  { "particle" LANGUAGE_SUFFIX, "CLT_x000c7" },  { "particle" LANGUAGE_SUFFIX, "CLT_x001" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x001c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x001c2" }, { "particle" LANGUAGE_SUFFIX, "CLT_x001c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x001c4" },  { "particle" LANGUAGE_SUFFIX, "CLT_x001c5" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x001c6" },  { "particle" LANGUAGE_SUFFIX, "CLT_x001c7" }, { "particle" LANGUAGE_SUFFIX, "CLT_x001c8" },  { "particle" LANGUAGE_SUFFIX, "CLT_x002" },    { "particle" LANGUAGE_SUFFIX, "CLT_x002c1" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x002c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x002c3" }, { "particle" LANGUAGE_SUFFIX, "CLT_x002c4" },  { "particle" LANGUAGE_SUFFIX, "CLT_x002c5" },  { "particle" LANGUAGE_SUFFIX, "CLT_x002c6" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x003" },    { "particle" LANGUAGE_SUFFIX, "CLT_x003c1" }, { "particle" LANGUAGE_SUFFIX, "CLT_x003c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x003c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x003c4" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x003c5" },  { "particle" LANGUAGE_SUFFIX, "CLT_x003c6" }, { "particle" LANGUAGE_SUFFIX, "CLT_x004" },    { "particle" LANGUAGE_SUFFIX, "CLT_x004c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x005" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x005c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x005c2" }, { "particle" LANGUAGE_SUFFIX, "CLT_x005c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x005c4" },  { "particle" LANGUAGE_SUFFIX, "CLT_x005c5" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x005c6" },  { "particle" LANGUAGE_SUFFIX, "CLT_x006" },   { "particle" LANGUAGE_SUFFIX, "CLT_x006c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x007" },    { "particle" LANGUAGE_SUFFIX, "CLT_x007c1" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x007c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x007c3" }, { "particle" LANGUAGE_SUFFIX, "CLT_x007c4" },  { "particle" LANGUAGE_SUFFIX, "CLT_x008" },    { "particle" LANGUAGE_SUFFIX, "CLT_x008c1" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x009" },    { "particle" LANGUAGE_SUFFIX, "CLT_x009c1" }, { "particle" LANGUAGE_SUFFIX, "CLT_x009c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x009c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x010" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x010c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x011" },   { "particle" LANGUAGE_SUFFIX, "CLT_x011c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x011c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x012" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x012c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x030" },   { "particle" LANGUAGE_SUFFIX, "CLT_x030c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x030c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x030c3" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x030c4" },  { "particle" LANGUAGE_SUFFIX, "CLT_x030c5" }, { "particle" LANGUAGE_SUFFIX, "CLT_x030c6" },  { "particle" LANGUAGE_SUFFIX, "CLT_x031" },    { "particle" LANGUAGE_SUFFIX, "CLT_x031c1" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x031c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x031c3" }, { "particle" LANGUAGE_SUFFIX, "CLT_x031c4" },  { "particle" LANGUAGE_SUFFIX, "CLT_x031c5" },  { "particle" LANGUAGE_SUFFIX, "CLT_x031c6" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x033" },    { "particle" LANGUAGE_SUFFIX, "CLT_x033c1" }, { "particle" LANGUAGE_SUFFIX, "CLT_x033c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x033c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x033c4" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x033c5" },  { "particle" LANGUAGE_SUFFIX, "CLT_x033c6" }, { "particle" LANGUAGE_SUFFIX, "CLT_x036" },    { "particle" LANGUAGE_SUFFIX, "CLT_x036c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x036" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x036c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x036" },   { "particle" LANGUAGE_SUFFIX, "CLT_x036c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x036" },    { "particle" LANGUAGE_SUFFIX, "CLT_x036c1" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x037" },    { "particle" LANGUAGE_SUFFIX, "CLT_x037c1" }, { "particle" LANGUAGE_SUFFIX, "CLT_x037c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x037c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x037c4" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x037c5" },  { "particle" LANGUAGE_SUFFIX, "CLT_x037c6" }, { "particle" LANGUAGE_SUFFIX, "CLT_x003" },    { "particle" LANGUAGE_SUFFIX, "CLT_x003c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x003c2" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x003c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x003c4" }, { "particle" LANGUAGE_SUFFIX, "CLT_x003c5" },  { "particle" LANGUAGE_SUFFIX, "CLT_x003c6" },  { "particle" LANGUAGE_SUFFIX, "CLT_x039" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x039c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x039c2" }, { "particle" LANGUAGE_SUFFIX, "CLT_x039c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x039c4" },  { "particle" LANGUAGE_SUFFIX, "CLT_x039c5" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x041" },    { "particle" LANGUAGE_SUFFIX, "CLT_x041c1" }, { "particle" LANGUAGE_SUFFIX, "CLT_x041c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x041c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x041c4" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x041c5" },  { "particle" LANGUAGE_SUFFIX, "CLT_x041c6" }, { "particle" LANGUAGE_SUFFIX, "CLT_x030" },    { "particle" LANGUAGE_SUFFIX, "CLT_x030c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x030c2" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x030c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x030c4" }, { "particle" LANGUAGE_SUFFIX, "CLT_x030c5" },  { "particle" LANGUAGE_SUFFIX, "CLT_x030c6" },  { "particle" LANGUAGE_SUFFIX, "CLT_x031" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x031c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x031c2" }, { "particle" LANGUAGE_SUFFIX, "CLT_x031c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x031c4" },  { "particle" LANGUAGE_SUFFIX, "CLT_x031c5" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x031c6" },  { "particle" LANGUAGE_SUFFIX, "CLT_x007" },   { "particle" LANGUAGE_SUFFIX, "CLT_x007c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x007c2" },  { "particle" LANGUAGE_SUFFIX, "CLT_x007c3" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x007c4" },  { "particle" LANGUAGE_SUFFIX, "CLT_x007c5" }, { "particle" LANGUAGE_SUFFIX, "CLT_x061" },    { "particle" LANGUAGE_SUFFIX, "CLT_x061c1" },  { "particle" LANGUAGE_SUFFIX, "CLT_x061c2" },
-    { "particle" LANGUAGE_SUFFIX, "CLT_x061c3" },  { "particle" LANGUAGE_SUFFIX, "CLT_x061c4" }, { "particle" LANGUAGE_SUFFIX, "CLT_x061c5" },  { "particle" LANGUAGE_SUFFIX, "CLT_x300" },    { "particle" LANGUAGE_SUFFIX, "CLT_x300c1" },
-#else
     { "particle", "EFF_x000" },    { "particle", "EFF_x001" },   { "particle", "EFF_x002" },    { "particle", "EFF_x003" },    { "particle", "EFF_x004" },
     { "particle", "EFF_x005" },    { "particle", "EFF_x006" },   { "particle", "EFF_x007" },    { "particle", "EFF_x008" },    { "particle", "EFF_x009" },
     { "particle", "EFF_x010" },    { "particle", "EFF_x011" },   { "particle", "CMP_x012" },    { "particle", "CMP_x013a" },   { "particle", "CMP_x013b" },
@@ -204,7 +162,6 @@ static const P_CCS particleCcsAnmTbl[245] = {
     { "particle", "CLT_x031c6" },  { "particle", "CLT_x007" },   { "particle", "CLT_x007c1" },  { "particle", "CLT_x007c2" },  { "particle", "CLT_x007c3" },
     { "particle", "CLT_x007c4" },  { "particle", "CLT_x007c5" }, { "particle", "CLT_x061" },    { "particle", "CLT_x061c1" },  { "particle", "CLT_x061c2" },
     { "particle", "CLT_x061c3" },  { "particle", "CLT_x061c4" }, { "particle", "CLT_x061c5" },  { "particle", "CLT_x300" },    { "particle", "CLT_x300c1" },
-#endif
 };
 // Unused
 static ccFileList particleFileList[2];
@@ -341,7 +298,7 @@ void ccParticleCritical(ccChar* target)
         pos[2] += 0.5f * target->base->height;
         sceVu0CopyVector(eff->offset, pos);
 
-        eff->lifeTime = GAME_FRAMES(50);
+        eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
 
@@ -388,7 +345,7 @@ void ccParticleDying(ccChar* target)
         pos[2] += 0.5f * target->base->height;
         sceVu0CopyVector(eff->offset, pos);
 
-        eff->lifeTime = GAME_FRAMES(50);
+        eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
 
@@ -427,7 +384,7 @@ void ccParticleNoDamage(ccChar* target)
         pos[2] += 0.5f * target->base->height;
         sceVu0CopyVector(eff->offset, pos);
 
-        eff->lifeTime = GAME_FRAMES(50);
+        eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
 
@@ -625,12 +582,7 @@ int ccParticleForceField::Calc(void* p)
             }
             tt[2] = 0.0f;
             p2->rotate[1] += param->rotate;
-#ifdef VERSION_JP
-            ss = RAD2DEG(atan2f(tt[1], tt[0]));
-            f1 = DEG2RAD(p2->rotate[1] + ss);
-#else
             f1 = DEG2RAD(p2->rotate[1] + RAD2DEG(atan2f(tt[1], tt[0])));
-#endif
             f2 = sqrtf(sceVu0InnerProduct(tt, tt));
             p2->offset[0] = tt[0] + f2 * cosf(f1);
             p2->offset[1] = tt[1] + f2 * sinf(f1);
@@ -773,7 +725,7 @@ int ccParticleForceField::Calc(void* p)
                 sceVu0RotMatrixX(mm, mm, tt[0]);
                 sceVu0RotMatrixZ(mm, mm, tt[2]);
 
-                sceVu0UnitVector(tt);
+                ClearVector(tt);
                 tt[0] = 0.01f * (p2->ofstR * (gp->param ? gp->param->gRadius : 0.0f));
                 tt[1] = -0.01f * (f1 * p2->ofstD);
 
@@ -794,11 +746,7 @@ int ccParticleForceField::Calc(void* p)
         if (param->force[0] < 0.0f) {
             if (p2->speed <= 0.0f) {
                 p2->speed = 0.0f;
-#ifdef VERSION_JP
-                *(u_long128*)p2->velocity = 0;
-#else
                 ZeroVector(p2->velocity);
-#endif
                 return 1;
             }
         }
@@ -954,18 +902,12 @@ void* ccParticleGenerator::Generate()
 
     n = rand() >> 3;
 
-#ifdef VERSION_JP
-    if ((i = pTexMod) == -1) {
-        i = param->pTex;
-    }
-#else
     if (pTexMod == -1) {
         i = param->pTex;
     }
     else {
         i = pTexMod;
     }
-#endif
 
     pp->Setup(this, i, param->pPatRnd, distSW);
 
@@ -977,7 +919,7 @@ void* ccParticleGenerator::Generate()
     switch (param->rType) {
     case 0:
         if (param->pSync) {
-            sceVu0UnitVector(pp->pos);
+            ClearVector(pp->pos);
         }
         else {
             sceVu0CopyVector(pp->pos, pos);
@@ -1340,12 +1282,10 @@ static inline char ParticleAnm(int t)
 }
 
 // Recoloured variants share a base texture via CLUT
-#ifndef VERSION_JP
 static inline void SetEffClut(ccEff* e, ccClutChunk* c)
 {
     e->tex.clutChunk = c;
 }
-#endif
 void ccParticle::Setup(ccParticleGenerator* genPtr, int pTex, int patNum, int distCheck)
 {
     int texture;
@@ -1676,18 +1616,10 @@ retry:
 
         pChar = new ccEff((ccEffChunk*)particleCcsAdrs[texture], 1);
 
-#ifdef VERSION_JP
-        static_cast<ccEff*>(pChar)->SetPrim(static_cast<ccEff*>(pChar)->GetPrim() & ~0x20U);
-#else
         static_cast<ccEff*>(pChar)->prim = static_cast<ccEff*>(pChar)->GetPrim() & ~(ulong)0x20;
-#endif
 
         if (orgCLUT) {
-#ifdef VERSION_JP
-            ((ccEff*)pChar)->tex.clutChunk = (ccClutChunk*)particleCcsAdrs[pTex];
-#else
             SetEffClut((ccEff*)pChar, (ccClutChunk*)particleCcsAdrs[pTex]);
-#endif
         }
 
         break;
@@ -1766,14 +1698,7 @@ retry:
 
 void ccParticle::Main()
 {
-    class S {
-    public:
-        /* 0x00 */ sceVu0FVECTOR tt;
-        /* 0x10 */ float dist;
-        /* 0x14 */ float tRate;
-        /* 0x20 */ sceVu0FVECTOR camPos;
-    };
-    S* s;
+    ParticleUpdateScratch* s;
     ccEff* tex = 0;
     ccClump* clump = 0;
     ccAnm* anm = 0;
@@ -1824,7 +1749,7 @@ void ccParticle::Main()
         return;
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (ParticleUpdateScratch*)ccSpadAlloc(sizeof(ParticleUpdateScratch));
 
     switch (style) {
     case 0:
@@ -1841,7 +1766,7 @@ void ccParticle::Main()
     }
 
     if (gene) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::size(gene->ff); i++) {
             if (gene->ff[i]) {
                 if (gene->ff[i]->Calc(this)) {
                     lifeTime = -1;
@@ -2052,14 +1977,7 @@ void ccParticle::Main()
 // Main for streamed-demo particles
 void ccParticle::MainStr()
 {
-    class S {
-    public:
-        /* 0x00 */ sceVu0FVECTOR tt;
-        /* 0x10 */ float dist;
-        /* 0x14 */ float tRate;
-        /* 0x20 */ sceVu0FVECTOR camPos;
-    };
-    S* s;
+    ParticleUpdateScratch* s;
     ccEff* tex = 0;
     ccClump* clump = 0;
     ccAnm* anm = 0;
@@ -2114,7 +2032,7 @@ void ccParticle::MainStr()
         return;
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (ParticleUpdateScratch*)ccSpadAlloc(sizeof(ParticleUpdateScratch));
 
     switch (style) {
     case 0:
@@ -2131,7 +2049,7 @@ void ccParticle::MainStr()
     }
 
     if (gene) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::size(gene->ff); i++) {
             if (gene->ff[i]) {
                 if (gene->ff[i]->Calc(this)) {
                     lifeTime = -1;
@@ -2309,7 +2227,7 @@ void ccParticleCtrl::FreeParticleCtrl()
             if (p2->pChar) {
                 switch (p2->style) {
                 case 0:
-                    delete p2->pChar;
+                    delete static_cast<ccEff*>(p2->pChar);
                     break;
 
                 case 1:
@@ -2354,7 +2272,6 @@ ccParticle* ccParticleCtrl::GenerateParticle()
 
     return 0;
 }
-#pragma dont_inline on
 
 void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
 {
@@ -2385,7 +2302,6 @@ void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
     gNum--;
 }
 
-#pragma dont_inline off
 
 void ccParticleCtrl::Main()
 {

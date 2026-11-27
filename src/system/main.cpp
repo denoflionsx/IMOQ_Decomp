@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\main.cpp"
 #include "system/cdvd.h"
 #include "system/sysmem.h"
 #include "system/syspad.h"
@@ -27,10 +26,6 @@ int main()
     ccMcardInit();
 
     ccInitThread();
-
-#ifdef VERSION_PAL
-    nowLoadingFlag = 1;
-#endif
 
     ccStartThread(ccPadThread, 100, 0x800);
     ccStartThread(ccThMother, 2, 0x1000);

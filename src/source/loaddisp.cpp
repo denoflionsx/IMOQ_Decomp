@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\loaddisp.cpp"
 #include "string.h"
 #include "source/loaddisp.h"
 #include "source/mother.h"
@@ -61,7 +60,7 @@ public:
         backAnm->Draw();
     }
 }; /* size 0x1a0 */
-typedef char check_size_ccLoadDisp[sizeof(ccLoadDisp) == 0x1a0 ? 1 : -1];
+static_assert(sizeof(ccLoadDisp) == 0x1a0);
 
 inline void SetKt(ccKanji* k, int kt)
 {
@@ -198,35 +197,16 @@ void ccLoadDisp::townSetup()
     for (i = 0; i < 2; i++) {
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
-#ifdef VERSION_PAL
         SetKt(kanji[i], 2);
-        buttonIconKt = 0;
-#elif defined(VERSION_US)
-        SetKt(kanji[i], 2);
-#else
-        SetKt(kanji[i], 1);
-#endif
     }
     towntype = worldman->GetTownType() * 3;
     strcpy(dest1, townNameTbl[towntype]);
     strcpy(dest2, townNameTbl[towntype + 1]);
 
-#ifdef VERSION_JP
-    x1 = 256.0f - 20.0f * (ccKanjiStrlen(dest1) / 2.0f);
-    y1 = 384.0f / 2.0f - 24.0f;
-    x2 = 256.0f - 20.0f * (ccKanjiStrlen(dest2) / 2.0f);
-    y2 = 384.0f / 2.0f + 4.0f;
-#elif defined(VERSION_KR)
-    x1 = 256.0f - ccKanjiStrWidth(dest1, 1) / 2.0f;
-    y1 = LAYER_H / 2.0f - 24.0f;
-    x2 = 256.0f - ccKanjiStrWidth(dest2, 1) / 2.0f;
-    y2 = LAYER_H / 2.0f + 4.0f;
-#else
     x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
-    y1 = LAYER_H / 2.0f - 24.0f;
+    y1 = SCREEN_H / 2.0f - 24.0f;
     x2 = 256.0f - ccKanjiStrWidth(dest2, 2) / 2.0f;
-    y2 = LAYER_H / 2.0f + 4.0f;
-#endif
+    y2 = SCREEN_H / 2.0f + 4.0f;
 
     loadType = 0;
 }
@@ -238,30 +218,12 @@ void ccLoadDisp::serverSetup()
     for (i = 3; i < 5; i++) {
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
-#ifdef VERSION_PAL
         SetKt(kanji[i], 2);
-        buttonIconKt = 0;
-#elif defined(VERSION_US)
-        SetKt(kanji[i], 2);
-#else
-        SetKt(kanji[i], 1);
-#endif
     }
     strcpy(svname1, serverNameTbl[game->server]);
 
-#ifdef VERSION_JP
-    strcpy(svname2, "サーバー");
-    sx = 300.0f;
-#elif defined(VERSION_KR)
-    strcpy(svname2, "서버");
-    sx = 300.0f;
-#elif defined(VERSION_PAL)
-    strcpy(svname2, LOCALIZED("server", "serveur", "server", "server", "servidor"));
-    sx = 364.0f;
-#else
     strcpy(svname2, "Server");
     sx = 364.0f;
-#endif
     sy = 40.0f;
 }
 
@@ -277,14 +239,7 @@ void ccLoadDisp::fieldSetup()
     for (i = 0; i < 3; i++) {
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
-#ifdef VERSION_PAL
         SetKt(kanji[i], 2);
-        buttonIconKt = 0;
-#elif defined(VERSION_US)
-        SetKt(kanji[i], 2);
-#else
-        SetKt(kanji[i], 1);
-#endif
     }
     paramA = worldman->GetWordParamPtr(worldman->A);
     strA = paramA->word;
@@ -294,27 +249,13 @@ void ccLoadDisp::fieldSetup()
     strC = paramC->word;
 
     strcpy(dest1, strA);
-#ifndef VERSION_JP
     strcat(dest1, " ");
-#endif
     strcat(dest1, strB);
-#ifndef VERSION_JP
     strcat(dest1, " ");
-#endif
     strcat(dest1, strC);
-#ifdef VERSION_JP
-    x1 = 512.0f / 2.0f - 20.0f * (ccKanjiStrlen(dest1) / 2.0f);
+    x1 = SCREEN_W / 2.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
 
-    y1 = 384.0f / 2.0f - 10.0f;
-#elif defined(VERSION_KR)
-    x1 = LAYER_W / 2.0f - ccKanjiStrWidth(dest1, 1) / 2.0f;
-
-    y1 = LAYER_H / 2.0f - 10.0f;
-#else
-    x1 = LAYER_W / 2.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
-
-    y1 = LAYER_H / 2.0f - 10.0f;
-#endif
+    y1 = SCREEN_H / 2.0f - 10.0f;
 
     loadType = 1;
 }
@@ -356,28 +297,18 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetTexPos(0, 0, 1);
         wakuMask->SetDrawSize(256.0f, 128.0f);
         wakuMask->SetTexelSize(0x100, 0x80);
-#ifdef VERSION_JP
-        wakuMask->SetPos(56.0f, 128.0f);
-        wakuMask->SetCenter(0.0f, 0.0f);
-#else
-        wakuMask->SetPos(LAYER_W / 2.0f, LAYER_H / 2.0f);
+        wakuMask->SetPos(SCREEN_W / 2.0f, SCREEN_H / 2.0f);
         wakuMask->SetCenter(-200.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
-#endif
         wakuMask->SetAlpha(alpha);
         wakuMask->MakePacket(0, 1);
 
         wakuMask->SetTexPos(0, 0x80, 1);
         wakuMask->SetDrawSize(144.0f, 128.0f);
         wakuMask->SetTexelSize(0x90, 0x80);
-#ifdef VERSION_JP
-        wakuMask->SetPos(312.0f, 128.0f);
-        wakuMask->SetCenter(0.0f, 0.0f);
-#else
-        wakuMask->SetPos(LAYER_W / 2.0f, LAYER_H / 2.0f);
+        wakuMask->SetPos(SCREEN_W / 2.0f, SCREEN_H / 2.0f);
         wakuMask->SetCenter(56.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
-#endif
         wakuMask->SetAlpha(alpha);
         wakuMask->MakePacket(0, 1);
 
@@ -410,68 +341,31 @@ void ccLoadDisp::serverDisp()
     switch (game->server) {
     case 0:
         kanji[3]->SetColor(2);
-#if defined(VERSION_US) || defined(VERSION_PAL)
         kanji[4]->SetColor(2);
-#endif
         break;
     case 1:
         kanji[3]->SetColor(1);
-#if defined(VERSION_US) || defined(VERSION_PAL)
         kanji[4]->SetColor(1);
-#endif
         break;
     case 2:
         kanji[3]->SetColor(4);
-#if defined(VERSION_US) || defined(VERSION_PAL)
         kanji[4]->SetColor(4);
-#endif
         break;
     case 3:
         kanji[3]->SetColor(6);
-#if defined(VERSION_US) || defined(VERSION_PAL)
         kanji[4]->SetColor(6);
-#endif
         break;
     case 4:
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        kanji[3]->SetColor(5);
-        break;
-#endif
     case 5:
         kanji[3]->SetColor(5);
-#if defined(VERSION_US) || defined(VERSION_PAL)
         kanji[4]->SetColor(5);
-#endif
         break;
     }
     kanji[3]->SetAlpha(alpha);
-#ifdef VERSION_PAL
-#if LANGUAGE == LANGUAGE_ENGLISH || LANGUAGE == LANGUAGE_GERMAN
     kanji[3]->SetPos(sx, sy);
-#else // the word for "server" comes first
-    kanji[3]->SetPos(LOCALIZED(0.0f, 84.0f, 0.0f, 72.0f, 84.0f) + sx, sy);
-#endif
-#else
-    kanji[3]->SetPos(sx, sy);
-#endif
     kanji[3]->Disp(svname1, -1, 1.0f, 1.0f);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-    kanji[4]->SetColor(7);
-#endif
     kanji[4]->SetAlpha(alpha);
-#ifdef VERSION_JP
-    kanji[4]->SetPos(120.0f + sx, sy);
-#elif defined(VERSION_KR)
-    kanji[4]->SetPos(32.0f + sx, sy);
-#elif defined(VERSION_PAL)
-#if LANGUAGE == LANGUAGE_ENGLISH || LANGUAGE == LANGUAGE_GERMAN
     kanji[4]->SetPos(24.0f + sx, sy);
-#else
-    kanji[4]->SetPos(sx, sy);
-#endif
-#else
-    kanji[4]->SetPos(24.0f + sx, sy);
-#endif
     kanji[4]->Disp(svname2, -1, 1.0f, 1.0f);
 }
 

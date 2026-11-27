@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mailer.h"
 #ifndef SOURCE_MAILER_H
 #define SOURCE_MAILER_H
 
@@ -129,6 +128,6 @@ public:
         l->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, ax, ay);
     }
 }; /* size 0x198 */
-typedef char check_size_MailList_control[sizeof(MailList_control) == 0x198 ? 1 : -1];
+static_assert(sizeof(MailList_control) == 0x198);
 
 #endif

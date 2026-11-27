@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\town06.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "source/camera.h"

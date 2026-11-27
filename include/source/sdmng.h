@@ -1,92 +1,12 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sdmng.h"
 #ifndef SDMNG_H
 #define SDMNG_H
 
 class ccItemList;
+
 class ccEquipment;
 class ccSpcParam;
+
 class ccTscb;
-
-// Low 12 bits of ccSaveSys::result, in saveSysMsg order.
-// 0x3000 waits for acknowledgement and 0x8000 opens a yes/no prompt.
-enum SaveMessage {
-    SAVE_NO_CARD_1 = 5,
-#ifndef VERSION_JP
-    SAVE_NO_CARD_2,
-#endif
-    SAVE_WRONG_CARD,
-    SAVE_CARD_FULL,
-    SAVE_SPACE_REQUIRED,
-    SAVE_UNFORMATTED,
-    SAVE_CONFIRM_FORMAT,
-    SAVE_NO_DIRECTORY,
-    SAVE_SELECT_CARD,
-
-    SAVE_SELECT_LOAD = SAVE_SELECT_CARD + 3,
-    SAVE_CONFIRM_LOAD,
-    SAVE_CONFIRM_IMPORT,
-    SAVE_READING_1,
-#ifndef VERSION_JP
-    SAVE_READING_2,
-#endif
-    SAVE_IMPORTING_1,
-#ifndef VERSION_JP
-    SAVE_IMPORTING_2,
-#endif
-    SAVE_READ_DONE,
-    SAVE_READ_FAILED,
-    SAVE_SELECT_WRITE,
-    SAVE_WRITING_1,
-#ifndef VERSION_JP
-    SAVE_WRITING_2,
-#endif
-    SAVE_WRITE_DONE,
-    SAVE_WRITE_FAILED,
-    SAVE_CONFIRM_NEW,
-    SAVE_CONFIRM_OVERWRITE,
-    SAVE_FORMATTING_1,
-#ifndef VERSION_JP
-    SAVE_FORMATTING_2,
-#endif
-    SAVE_CARD_FORMATTED,
-    SAVE_FORMAT_FAILED,
-    SAVE_CREATING_DIRECTORY_1,
-#ifndef VERSION_JP
-    SAVE_CREATING_DIRECTORY_2,
-#endif
-    SAVE_DIRECTORY_CREATED,
-    SAVE_DIRECTORY_FAILED,
-
-    SAVE_BOOT_NO_CARD,
-    SAVE_BOOT_CARD_FULL,
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    SAVE_BOOT_CARD_FULL_1,
-    SAVE_BOOT_CARD_FULL_2,
-#endif
-    SAVE_WARN_CLEAR_INFECTION,
-    SAVE_OVERWRITE_CLEAR_INFECTION,
-    SAVE_WARN_CLEAR_MUTATION,
-    SAVE_OVERWRITE_CLEAR_MUTATION,
-    SAVE_WARN_CLEAR_OUTBREAK,
-    SAVE_OVERWRITE_CLEAR_OUTBREAK,
-    SAVE_WARN_CLEAR_QUARANTINE,
-    SAVE_OVERWRITE_CLEAR_QUARANTINE,
-    SAVE_MISSING_INFECTION,
-    SAVE_CREATE_INFECTION,
-    SAVE_MISSING_MUTATION,
-    SAVE_CREATE_MUTATION,
-    SAVE_MISSING_OUTBREAK,
-    SAVE_CREATE_OUTBREAK,
-    SAVE_MISSING_QUARANTINE,
-    SAVE_CREATE_QUARANTINE,
-    SAVE_LOAD_UNFORMATTED,
-    SAVE_LOAD_MISSING_INFECTION,
-    SAVE_LOAD_MISSING_MUTATION,
-    SAVE_LOAD_MISSING_OUTBREAK,
-    SAVE_LOAD_MISSING_QUARANTINE,
-    SAVE_DATA_CORRUPT,
-    SAVE_MESSAGE_COUNT,
-};
 
 class ccSaveDataInfo {
 public:
@@ -98,7 +18,7 @@ public:
     /* 0x16 */ unsigned short sum;
     /* 0x18 */ int playtime;
 }; /* size 0x1c */
-typedef char check_size_ccSaveDataInfo[sizeof(ccSaveDataInfo) == 0x1c ? 1 : -1];
+static_assert(sizeof(ccSaveDataInfo) == 0x1c);
 
 class ccSaveSys {
 public:
@@ -144,7 +64,7 @@ public:
     void InitInfo();
     int CheckRightInfo(ccSaveDataInfo* inf);
     void BootCheckProccess();
-    int ClearFlagCheck();
+    int CheckClearData();
     void MainProccess();
     ccSaveSys();
     void StartReq(int op);
@@ -161,7 +81,7 @@ public:
     void NextProccess(int sel);
     char* GetMessage(int pn);
 }; /* size 0x2b8 */
-typedef char check_size_ccSaveSys[sizeof(ccSaveSys) == 0x2b8 ? 1 : -1];
+static_assert(sizeof(ccSaveSys) == 0x2b8);
 
 extern ccSaveSys* saveSys;
 
@@ -172,10 +92,10 @@ int ccGetItemEditCode(int code);
 
 extern short f_limitTbl[];
 
-void ccAddSkill(short* sl, int n);
-int ccCheckSkillCount(ccEquipment* eq, int sn, ccSpcParam* d);
-void ccDelSkill(short* sl, int n);
-int ccGetEquipmentNum(ccEquipment* eq, int type);
+void ccAddSkill(short*, int);
+int ccCheckSkillCount(ccEquipment*, int, ccSpcParam*);
+void ccDelSkill(short*, int);
+int ccGetEquipmentNum(ccEquipment*, int);
 
 char* ccGetItemName(int category, int id);
 char* ccGetItemName(ccItemList* il);
@@ -183,9 +103,5 @@ int ccGetItemIcon(int category, int id);
 int ccGetItemIcon(ccItemList* il);
 int ccGetItemPrice(int category, int id);
 int ccGetItemPrice(ccItemList* il);
-
-#ifdef VERSION_PAL
-extern slong mcFormatted;
-#endif
 
 #endif

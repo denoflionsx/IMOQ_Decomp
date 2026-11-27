@@ -49,25 +49,17 @@ static int* typeAddr;
 static int* freeAddr;
 static int* formAddr;
 static McFileInfoBytes buffFileInfo __attribute__((aligned(64)));
-static McCommand sifParamOrd;
-static McNameReq sifParamFname;
+static McCommand sifParamOrd __attribute__((aligned(64)));
+static McNameReq sifParamFname __attribute__((aligned(64)));
 static McReadReply sifParamNext __attribute__((aligned(64)));
 static char currentDir[4096] __attribute__((aligned(64)));
 static int retval[16] __attribute__((aligned(64)));
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-static char __ps2_libinfo__[16] = "PsIIlibmc   2540";
-#else
 static char __ps2_libinfo__[16] = "PsIIlibmc   2430";
-#endif
 static int mcRunCmdNo __attribute__((section(".data"))) = 0;
 static int semaidRegFunc = -1;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-void scePrintf(const char* fmt, ...);
-#else
 int printf(const char*, ...);
-#endif
 char* strncpy(char*, const char*, usize);
 usize strlen(const char*);
 void* memcpy(void*, const void*, usize);
@@ -101,11 +93,7 @@ int sceMcInit(void)
     sceSifInitRpc(0);
     while (1) {
         if (sceSifBindRpc(&mcClientID, 0x80000400, 0) < 0) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            scePrintf("bind error libmc \n");
-#else
             printf("bind error libmc \n");
-#endif
             for (;;) {
             }
         }
@@ -116,6 +104,7 @@ int sceMcInit(void)
         }
 
         for (i = 0x100000; i != 0; i--) {
+            __asm__ volatile("" : "+r"(i));
         }
     }
 
@@ -128,21 +117,13 @@ int sceMcInit(void)
     }
 
     if (retval[1] < 0x20A) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        scePrintf("libmc: too old release of mcserv.irx\n");
-#else
         printf("libmc: too old release of mcserv.irx\n");
-#endif
         dev->serve = 0;
         return -0x78;
     }
 
     if (retval[2] < 0x20E) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        scePrintf("libmc: too old release of mcman.irx\n");
-#else
         printf("libmc: too old release of mcman.irx\n");
-#endif
         dev->serve = 0;
         return -0x79;
     }
@@ -174,25 +155,15 @@ int sceMcChangeThreadPriority(int arg)
     McCommand* blk;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     blk = &sifParamOrd;
     blk->headLen = arg;
@@ -215,25 +186,15 @@ int sceMcGetSlotMax(int arg)
     McCommand* blk;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     blk = &sifParamOrd;
     blk->port = arg;
@@ -252,25 +213,15 @@ int sceMcOpen(int port, int slot, const char* name, int flags)
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     if (name == 0) {
         goto badname;
@@ -317,25 +268,15 @@ int sceMcClose(int arg)
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     sifParamOrd.fd = arg;
     r = sceSifCallRpc(dev, 0x3, 1, &sifParamOrd, 0x30, retval, 4, 0, 0);
@@ -356,25 +297,15 @@ int sceMcSeek(int fd, int offset, int origin)
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     sifParamOrd.fd = fd;
     sifParamOrd.offset = offset;
@@ -420,25 +351,15 @@ int sceMcRead(int fd, void* buf, int len)
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     sifParamOrd.fd = fd;
     sifParamOrd.recv = &sifParamNext;
@@ -466,25 +387,15 @@ int sceMcWrite(int fd, const void* buf, int len)
     unsigned int i;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     sifParamOrd.fd = fd;
     if (len < 0x11) {
@@ -585,25 +496,15 @@ int sceMcGetInfo(int port, int slot, int* type, int* free, int* format)
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     sifParamOrd.port = port;
     sifParamOrd.slot = slot;
@@ -647,11 +548,7 @@ int sceMcGetInfo(int port, int slot, int* type, int* free, int* format)
 int sceMcUdCheckNewCard(void)
 {
     if (sceSifCallRpc(&mcClientID, 0x35, 0, &sifParamOrd, 0x30, retval, 4, 0, 0) != 0) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        scePrintf("sceMcUdCheckNewCard RPC faild\n");
-#else
         printf("sceMcUdCheckNewCard RPC faild\n");
-#endif
         return -1;
     }
 
@@ -663,25 +560,15 @@ int sceMcGetDir(int port, int slot, const char* name, unsigned int flags, int nb
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     if (name == 0) {
         goto badname;
@@ -741,25 +628,15 @@ int sceMcChdir(int port, int slot, const char* name, char* pwd)
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     if (name == 0) {
         goto badname;
@@ -797,25 +674,15 @@ int sceMcFormat(int port, int slot)
     McCommand* blk;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     blk = &sifParamOrd;
     blk->port = port;
@@ -838,25 +705,15 @@ int sceMcDelete(int port, int slot, const char* name)
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     if (name == 0) {
         goto badname;
@@ -892,25 +749,15 @@ int sceMcFlush(int arg)
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     sifParamOrd.fd = arg;
     r = sceSifCallRpc(dev, 0xA, 1, &sifParamOrd, 0x30, retval, 4, 0, 0);
@@ -931,25 +778,15 @@ int sceMcSetFileInfo(int port, int slot, const char* name, const char* src, unsi
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     if (name == 0) {
         goto badname;
@@ -989,25 +826,15 @@ int sceMcRename(int port, int slot, const char* name, const char* newname)
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     if (name == 0) {
         goto badname;
@@ -1052,25 +879,15 @@ int sceMcUnformat(int port, int slot)
     McCommand* blk;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     blk = &sifParamOrd;
     blk->port = port;
@@ -1093,25 +910,15 @@ int sceMcGetEntSpace(int port, int slot, const char* name)
     sceSifClientData* dev;
     int r;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
-#endif
 
     dev = &mcClientID;
     if (dev->serve == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
         SignalSema(semaidRegFunc);
-#endif
         return -0x64;
     }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (PollSema(semaidRegFunc) < 0) {
-        return -0xC8;
-    }
-#endif
 
     if (name == 0) {
         goto badname;

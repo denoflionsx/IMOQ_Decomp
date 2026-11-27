@@ -1,7 +1,7 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sndSYS.h"
 #ifndef SNDSYS_H
 #define SNDSYS_H
 
+#include "csl.h"
 #include "types.h"
 
 // DATA/SNDDATA.BIN offset, then part sizes; 0 = empty
@@ -18,6 +18,8 @@ public:
 extern unsigned char rpc3called;
 extern unsigned char rpc4called;
 extern int sqStatus[3];
+extern sceCslCtx* msinCtxPtr;
+extern unsigned short hdSynPortVol[4];
 
 int sewordCmd(int command, spointer data);
 int sewordCmd2(int command, void* dataAdrs, int dataSize);

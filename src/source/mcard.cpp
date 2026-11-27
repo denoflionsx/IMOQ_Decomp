@@ -1,4 +1,5 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mcard.cpp"
+#include <iterator>
+#include "source/constants.h"
 #include "source/mcard.h"
 
 #include "source/mother.h"
@@ -13,53 +14,24 @@
 #include "libmc.h"
 #include "string.h"
 
+static constexpr int kUnifiedSaveDirIndex = imoq::kUnifiedSaveDirIndex; // Unified Super-ROM save directory (/BASLUS-20564DOTHACK)
+
 static const char* mcDirName[4] = {
-#ifdef VERSION_JP
-    "/BISLPS-25121DOTHACK",
-    "/BISLPS-25143DOTHACK",
-    "/BISLPS-25158DOTHACK",
-    "/BISLPS-25202DOTHACK",
-#elif defined(VERSION_KR)
-    "/BKSLKA-25080DOTHACK",
-    "/BKSLKA-25138DOTHACK",
-    "/BKSLKA-25145DOTHACK",
-    "/BKSLKA-25174DOTHACK",
-#elif defined(VERSION_PAL)
-    "/BESLES-52237DOTHACK",
-    "/BESLES-52467DOTHACK",
-    "/BESLES-52469DOTHACK",
-    "/BESLES-52468DOTHACK",
-#else
     "/BASLUS-20267DOTHACK",
     "/BASLUS-20562DOTHACK",
     "/BASLUS-20563DOTHACK",
     "/BASLUS-20564DOTHACK",
-#endif
 };
 
-// Memory card titles in Shift-JIS.
+// ".hack IMOQ" in full-width Shift-JIS for the unified save directory
+static const char* const kUnifiedTitleName = "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x68\x82\x6C\x82\x6E\x82\x70";
+
+// ".hack INFECTION" etc. in full-width Shift-JIS
 static char* mcTitleName[4] = {
-#ifdef VERSION_JP
-    "ドットハック　Ｖｏｌ１～感染拡大～",
-    "ドットハック　Ｖｏｌ２～悪性変異～",
-    "ドットハック　Ｖｏｌ３～侵食汚染～",
-    "ドットハック　Ｖｏｌ４～絶対包囲～",
-#elif defined(VERSION_KR)
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81@\x82u\x82\x8F\x82\x8C\x81\x44\x82P",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81@\x82u\x82\x8F\x82\x8C\x81\x44\x82Q",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81@\x82u\x82\x8F\x82\x8C\x81\x44\x82R",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81@\x82u\x82\x8F\x82\x8C\x81\x44\x82S",
-#elif defined(VERSION_PAL)
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x81\x5E\x81\x5E\x82\x68\x82\x6D\x82\x65\x82\x64\x82\x62\x82\x73\x82\x68\x82\x6E\x82\x6D",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x81\x5E\x81\x5E\x82\x6C\x82\x74\x82\x73\x82\x60\x82\x73\x82\x68\x82\x6E\x82\x6D",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x81\x5E\x81\x5E\x82\x6E\x82\x74\x82\x73\x82\x61\x82\x71\x82\x64\x82\x60\x82\x6A",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x81\x5E\x81\x5E\x82\x70\x82\x74\x82\x60\x82\x71\x82\x60\x82\x6D\x82\x73\x82\x68\x82\x6D\x82\x64",
-#else
     "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x68\x82\x6D\x82\x65\x82\x64\x82\x62\x82\x73\x82\x68\x82\x6E\x82\x6D",
     "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x6C\x82\x74\x82\x73\x82\x60\x82\x73\x82\x68\x82\x6E\x82\x6D",
     "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x6E\x82\x74\x82\x73\x82\x61\x82\x71\x82\x64\x82\x60\x82\x6A",
     "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x70\x82\x74\x82\x60\x82\x71\x82\x60\x82\x6D\x82\x73\x82\x68\x82\x6D\x82\x64",
-#endif
 };
 
 static int iconBinTbl[12][2] = {
@@ -68,13 +40,8 @@ static int iconBinTbl[12][2] = {
 };
 
 static const char* iconName[12] = {
-#ifdef VERSION_JP
-    "icon10.ico", "icon11.ico", "icon12.ico", "icon20.ico", "icon21.ico", "icon22.ico",
-    "icon30.ico", "icon31.ico", "icon32.ico", "icon40.ico", "icon41.ico", "icon42.ico",
-#else
     "icon10.icn", "icon11.icn", "icon12.icn", "icon20.icn", "icon21.icn", "icon22.icn",
     "icon30.icn", "icon31.icn", "icon32.icn", "icon40.icn", "icon41.icn", "icon42.icn",
-#endif
 };
 
 static sceVu0IVECTOR bgcolor[4] = {
@@ -99,22 +66,15 @@ static sceVu0FVECTOR lightcol[3] = {
 static sceVu0FVECTOR ambient = { 0.5f, 0.5f, 0.5f, 0.0f };
 
 static char* mcFname[14] = {
-#ifdef VERSION_KR
-    "BKSLKA00000HUCKER", "dhdata01", "dhdata02", "dhdata03", "dhdata04", "dhdata05", "dhdata06",
-#else
     "BISLPS-00000HUCKER", "dhdata01", "dhdata02", "dhdata03", "dhdata04", "dhdata05", "dhdata06",
-#endif
     "dhdata07",           "dhdata08", "dhdata09", "dhdata10", "dhdata11", "dhdata12", "dhdata13",
 };
 // Unused
 static unsigned char rwbuff[1024];
 
-static sceMcTblGetDir dirTbl[24];
+sceMcTblGetDir dirTbl[24];
 
 ccMcard* ccMc;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-int mcDataBroken; // the last DataRead found the file corrupt
-#endif
 
 void ccMcardInit()
 {
@@ -139,7 +99,7 @@ ccMcard::ccMcard()
     port[0].type = port[0].free = port[0].format = port[0].result = 0;
     port[1].type = port[1].free = port[1].format = port[1].result = 0;
 
-    strcpy(dirName, mcDirName[volumeNum - 1]);
+    strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
 }
 
 int ccMcard::getInfo(int portNum, int slot)
@@ -220,16 +180,12 @@ int ccMcard::MakeDir(int portNum, int slot)
     int* buf;
     int dataOfs;
     int dataSiz;
-#ifdef VERSION_KR
-    unsigned char* dummyData;
-#else
     ccSaveData* dummyData;
-#endif
 
     dummyBuf = 0;
     errCode = 0;
     info = 0;
-    strcpy(dirName, mcDirName[volumeNum - 1]);
+    strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
     strcpy(fname, dirName);
     ret = sceMcMkdir(portNum, 0, fname);
     while (sceMcSync(1, 0, &result) == 0) {
@@ -253,20 +209,16 @@ int ccMcard::MakeDir(int portNum, int slot)
 
     memset(&ccMc->icon, 0, sizeof(sceMcIconSys));
     strcpy((char*)ccMc->icon.Head, "PS2D");
-    strcpy((char*)ccMc->icon.TitleName, mcTitleName[volumeNum - 1]);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-    ccMc->icon.OffsLF = 22;
-#else
+    strcpy((char*)ccMc->icon.TitleName, kUnifiedTitleName);
     ccMc->icon.OffsLF = 10;
-#endif
     ccMc->icon.TransRate = 0x60;
     memcpy(ccMc->icon.BgColor, bgcolor, sizeof(bgcolor));
     memcpy(ccMc->icon.LightDir, lightdir, sizeof(lightdir));
     memcpy(ccMc->icon.LightColor, lightcol, sizeof(lightcol));
     memcpy(ccMc->icon.Ambient, ambient, sizeof(ambient));
-    strcpy((char*)ccMc->icon.FnameView, iconName[(volumeNum - 1) * 3]);
-    strcpy((char*)ccMc->icon.FnameCopy, iconName[(volumeNum - 1) * 3 + 1]);
-    strcpy((char*)ccMc->icon.FnameDel, iconName[(volumeNum - 1) * 3 + 2]);
+    strcpy((char*)ccMc->icon.FnameView, iconName[kUnifiedSaveDirIndex * 3]);
+    strcpy((char*)ccMc->icon.FnameCopy, iconName[kUnifiedSaveDirIndex * 3 + 1]);
+    strcpy((char*)ccMc->icon.FnameDel, iconName[kUnifiedSaveDirIndex * 3 + 2]);
     ret = sceMcWrite(fd, &ccMc->icon, sizeof(sceMcIconSys));
     while (sceMcSync(1, 0, &ret) == 0) {
         ccBreathThread(1);
@@ -290,16 +242,16 @@ int ccMcard::MakeDir(int portNum, int slot)
     }
 
     for (i = 0; i < 3; i++) {
-        dataOfs = iconBinTbl[i + (volumeNum - 1) * 3][0];
-        dataSiz = iconBinTbl[i + (volumeNum - 1) * 3][1];
+        dataOfs = iconBinTbl[i + kUnifiedSaveDirIndex * 3][0];
+        dataSiz = iconBinTbl[i + kUnifiedSaveDirIndex * 3][1];
         lsn = fp[0].lsn + (dataOfs + 0x7FF) / 0x800;
         size = (dataSiz + 0x7FF) / 0x800;
         buf = (int*)ccMallocB((dataSiz + 0x7FF) & ~0x7FF);
         ccCd->Read2(lsn, size, buf);
-        strcpy(dirName, mcDirName[volumeNum - 1]);
+        strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
         strcpy(writeFile, dirName);
         strcat(writeFile, "/");
-        strcat(writeFile, iconName[i + (volumeNum - 1) * 3]);
+        strcat(writeFile, iconName[i + kUnifiedSaveDirIndex * 3]);
         ret = sceMcOpen(portNum, 0, writeFile, 0x203);
         if (ret == 0) {
             while (sceMcSync(1, 0, &fd) == 0) {
@@ -352,19 +304,9 @@ int ccMcard::MakeDir(int portNum, int slot)
         ccFree(buf);
     }
 
-#ifdef VERSION_JP
-    dummyData = (ccSaveData*)ccMalloc(sizeof(ccSaveData) + sizeof(ccSaveData4));
-#elif defined(VERSION_KR)
-    dummyData = static_cast<unsigned char*>(ccMalloc(SAVE_SLOT_BYTES));
-#else
     dummyData = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
-#endif
-    for (i = 0; i < 12; i++) {
-#ifdef VERSION_JP
-        ret = DataWrite(portNum, slot, i, dummyData, sizeof(ccSaveData) + sizeof(ccSaveData4));
-#else
+    for (i = 0; i < imoq::kSaveSlotCount; i++) {
         ret = DataWrite(portNum, slot, i, dummyData, SAVE_SLOT_BYTES);
-#endif
         if (ret == 6) {
             ccFree(dummyData);
             return ret;
@@ -372,9 +314,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     }
 
     ccFree(dummyData);
-#ifndef VERSION_JP
     saveSys->InitInfo();
-#endif
     ret = SaveSys(portNum, slot, saveSys->info, sizeof(saveSys->info));
     if (ret == 6) {
         return ret;
@@ -396,7 +336,7 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
         return -1;
     }
 
-    strcpy(dirName, mcDirName[volumeNum - 1]);
+    strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
     strcpy(openFile, dirName);
     strcat(openFile, "/");
 
@@ -454,125 +394,23 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
     return -0x309;
 }
 
-#ifdef VERSION_KR
-static bool McRename(int portNum, int slot, const char* name, const char* newName);
-static bool McDelete(int portNum, int slot, const char* name);
-static int McFileExist(int portNum, int slot, const char* name);
-
-// The system file is written as "tempsys" and takes the old one's place only when it is whole;
-// the old one stays as "oldsys" until then
-#elif defined(VERSION_PAL)
-static inline bool McDelete(int portNum, int slot, const char* name)
-{
-    int result = -1;
-
-    if (sceMcDelete(portNum, slot, name) == 0) {
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
-    }
-    if (result >= 0) {
-        return true;
-    }
-    return false;
-}
-
-static inline bool McRename(int portNum, int slot, const char* name, const char* newName)
-{
-    int result = -1;
-
-    if (sceMcRename(portNum, slot, name, newName) == 0) {
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
-    }
-    if (result >= 0) {
-        return true;
-    }
-    return false;
-}
-
-#pragma dont_inline on
-static int McFileExist(int portNum, int slot, const char* name)
-{
-    int fd = -1;
-    int result = -1;
-
-    if (sceMcOpen(portNum, slot, name, 1) == 0) {
-        while (sceMcSync(1, 0, &fd) == 0) {
-            ccBreathThread(1);
-        }
-    }
-    if (fd < 0) {
-        return 0;
-    }
-
-    if (sceMcClose(fd) == 0) {
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
-    }
-    if (result >= 0) {
-        return 1;
-    }
-    return 0;
-}
-#pragma dont_inline reset
-
-// The system file is written as "tempsys" and takes the old one's place only when it is whole;
-// the old one stays as "oldsys" until then
-#endif
-
 int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
 {
     int ret;
     int fd;
     int result;
     int errCode;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    char tempFile[64];
-    char sysFile[64];
-    char oldFile[64];
-    errCode = 0;
-
-    strcpy(tempFile, mcDirName[volumeNum - 1]);
-    strcat(tempFile, "/tempsys");
-    strcpy(sysFile, mcDirName[volumeNum - 1]);
-    strcat(sysFile, mcDirName[volumeNum - 1]);
-    strcpy(oldFile, mcDirName[volumeNum - 1]);
-    strcat(oldFile, "/oldsys");
-
-    ret = sceMcOpen(portNum, slot, tempFile, 0x203);
-#else
     char openFile[64];
     errCode = 0;
 
-    strcpy(openFile, mcDirName[volumeNum - 1]);
-    strcat(openFile, mcDirName[volumeNum - 1]);
+    strcpy(openFile, mcDirName[kUnifiedSaveDirIndex]);
+    strcat(openFile, mcDirName[kUnifiedSaveDirIndex]);
 
     ret = sceMcOpen(portNum, slot, openFile, 0x203);
-#endif
     if (ret == 0) {
         while (sceMcSync(1, 0, &fd) == 0) {
             ccBreathThread(1);
         }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        if (fd < -10) {
-            ret = sceMcDelete(portNum, slot, tempFile);
-            if (ret == 0) {
-                while (sceMcSync(1, 0, &result) == 0) {
-                    ccBreathThread(1);
-                }
-            }
-            ret = sceMcOpen(portNum, slot, tempFile, 0x203);
-            if (ret == 0) {
-                while (sceMcSync(1, 0, &fd) == 0) {
-                    ccBreathThread(1);
-                }
-            }
-        }
-#endif
         if (fd >= 0) {
             sceMcWrite(fd, buf, size);
             sceMcFlush(fd);
@@ -606,8 +444,6 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
             errCode = -1;
         }
     }
-
-#ifdef VERSION_PAL
     else {
         while (sceMcSync(1, 0, &result) == 0) {
             ccBreathThread(1);
@@ -617,52 +453,10 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
         errCode = -1;
     }
 
-    if (errCode == 0) {
-        McDelete(portNum, slot, oldFile);
-        McRename(portNum, slot, sysFile, "oldsys");
-        McDelete(portNum, slot, sysFile);
-
-        char newName[64];
-        strcpy(newName, mcDirName[volumeNum - 1] + 1);
-        McRename(portNum, slot, tempFile, newName);
-        McDelete(portNum, slot, oldFile);
-    }
-#endif
-    else {
-#ifdef VERSION_PAL
-        McDelete(portNum, slot, tempFile);
-#else
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
-
-        errorCheck(2, ret);
-        errCode = -1;
-#endif
-    }
-
-#ifdef VERSION_KR
-    if (errCode == 0) {
-        McDelete(portNum, slot, oldFile);
-        McRename(portNum, slot, sysFile, "oldsys");
-        McDelete(portNum, slot, sysFile);
-
-        char newName[64];
-        strcpy(newName, mcDirName[volumeNum - 1] + 1);
-        McRename(portNum, slot, tempFile, newName);
-        McDelete(portNum, slot, oldFile);
-    }
-    else {
-        McDelete(portNum, slot, tempFile);
-    }
-
-    return errCode == -1 ? 6 : -0x309;
-#else
     if (errCode == -1) {
         return 6;
     }
     return -0x309;
-#endif
 }
 
 int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, int vol)
@@ -673,9 +467,6 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
     int errCode;
     char openFile[64];
     errCode = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    mcDataBroken = 0;
-#endif
 
     if (fileNum > 12) {
         return -1;
@@ -697,11 +488,6 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
                 ccBreathThread(1);
             }
             if (result < 0) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                if (result == -12) {
-                    mcDataBroken = 1;
-                }
-#endif
                 errorCheck(0, result);
                 errCode = -1;
             }
@@ -723,11 +509,6 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
             }
         }
         else {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            if (fd == -12) {
-                mcDataBroken = 1;
-            }
-#endif
             errorCheck(3, fd);
             errCode = -1;
         }
@@ -753,34 +534,6 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
     int fd;
     int result;
     int errCode;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    char sysFile[64];
-    char tempFile[64];
-    char oldFile[64];
-    errCode = 0;
-
-    strcpy(sysFile, mcDirName[vol - 1]);
-    strcat(sysFile, mcDirName[vol - 1]);
-    strcpy(tempFile, mcDirName[vol - 1]);
-    strcat(tempFile, "/tempsys");
-    strcpy(oldFile, mcDirName[vol - 1]);
-    strcat(oldFile, "/oldsys");
-
-    // A save was cut short: bring the newest whole file back
-    unsigned char exist = McFileExist(portNum, slot, sysFile);
-    if (!exist) {
-        char newName[64];
-        strcpy(newName, mcDirName[vol - 1] + 1);
-        if (McFileExist(portNum, slot, tempFile)) {
-            McRename(portNum, slot, tempFile, newName);
-        }
-        else if (McFileExist(portNum, slot, oldFile)) {
-            McRename(portNum, slot, oldFile, newName);
-        }
-    }
-
-    ret = sceMcOpen(portNum, slot, sysFile, 1);
-#else
     char openFile[64];
     errCode = 0;
 
@@ -788,7 +541,6 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
     strcat(openFile, mcDirName[vol - 1]);
 
     ret = sceMcOpen(portNum, slot, openFile, 1);
-#endif
     if (ret == 0) {
         while (sceMcSync(1, 0, &fd) == 0) {
             ccBreathThread(1);
@@ -799,18 +551,10 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
             while (sceMcSync(1, 0, &result) == 0) {
                 ccBreathThread(1);
             }
-
-#ifdef VERSION_JP
-            if (result < 0) {
-                errorCheck(0, result);
-                errCode = -1;
-            }
-#else
             if (result < size) {
                 errorCheck(0, result);
                 errCode = -1;
             }
-#endif
             else {
                 ret = sceMcClose(fd);
                 if (ret == 0) {
@@ -838,60 +582,12 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
         errCode = -1;
     }
 
-#ifdef VERSION_KR
-    if (errCode == 0) {
-        McDelete(portNum, slot, tempFile);
-        McDelete(portNum, slot, oldFile);
-    }
-
-    return errCode == -1 ? 5 : -0x309;
-#elif defined(VERSION_PAL)
-    if (errCode == 0) {
-        McDelete(portNum, slot, tempFile);
-        McDelete(portNum, slot, oldFile);
-    }
-
     if (errCode == -1) {
         return 5;
     }
     return -0x309;
-#else
-    if (errCode == -1) {
-        return 5;
-    }
-    return -0x309;
-#endif
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-// Is there a formatted card without any room?
-int ccMcard::CheckFull(int portNum, int slot)
-{
-    MC_INFO* info;
-
-    if (getInfo(portNum, slot) < -10) {
-        return 0;
-    }
-    info = &port[portNum];
-
-    switch (info->type) {
-    case 0:
-        return 0;
-    default:
-        return 0;
-    case 2:
-        break;
-    }
-    switch (info->format) {
-    case 0:
-        return 0;
-    case 1:
-        break;
-    }
-
-    return info->free == 0;
-}
-#else
 static inline int McGetDirSync(int portNum, int slot, const char* name, unsigned int mode, int maxent, sceMcTblGetDir* table)
 {
     int r;
@@ -911,7 +607,6 @@ static inline int McGetDirSync(int portNum, int slot, const char* name, unsigned
 
     return r;
 }
-#endif
 
 int ccMcard::CheckPort(int portNum, int slot)
 {
@@ -920,24 +615,12 @@ int ccMcard::CheckPort(int portNum, int slot)
     int i;
     char* entryName;
     int result;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int dirResult;
-#endif
     char openname[128];
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ccSaveDataInfo sysInfo[12];
-#endif
     int ret;
     int total;
     int totalA;
     int totalB;
     int totalC;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int retry;
-
-    retry = 0;
-start:
-#endif
     result = getInfo(portNum, slot);
 
     if (result < -10) {
@@ -961,46 +644,17 @@ start:
         break;
     }
 
-#ifdef VERSION_JP
-    dirNum = McGetDirSync(portNum, slot, "/BISLPS-?????DOTHACK", 0, 8, dirTbl);
-#elif defined(VERSION_US)
     dirNum = McGetDirSync(portNum, slot, "/BASLUS-?????DOTHACK", 0, 8, dirTbl);
-#else
-    for (;;) {
-        ret = sceMcGetDir(portNum, slot, mcDirName[volumeNum - 1], 0, 8, dirTbl);
-        if (ret == 0) {
-            while (sceMcSync(1, 0, &dirResult) == 0) {
-                ccBreathThread(1);
-            }
-            break;
-        }
-
-        while (sceMcSync(1, 0, &dirResult) == 0) {
-            ccBreathThread(1);
-        }
-    }
-    dirNum = dirResult;
-#endif
 
     if (dirNum > 0) {
-        entryName = (char*)mcDirName[volumeNum - 1];
+        entryName = (char*)mcDirName[kUnifiedSaveDirIndex];
 
         for (i = 0; i < dirNum; i++) {
-#ifdef VERSION_KR
-            // FAKEMATCH: the integer sum sets the order of the two arguments
-            if (strcmp((char*)dirTbl[i].EntryName, (char*)((int)entryName + 1)) == 0) {
-#elif defined(VERSION_US)
-            sceMcTblGetDir* d = &dirTbl[i];
-            char* p = entryName + 1;
-            // FAKEMATCH: keeps MWCC from scheduling a0 (d->EntryName) ahead of a1 (entryName + 1)
-            if (strcmp((char*)d->EntryName, p ? p : p) == 0) {
-#else
             sceMcTblGetDir* d = &dirTbl[i];
             if (strcmp((char*)d->EntryName, entryName + 1) == 0) {
-#endif
                 totalA = 0;
 
-                strcpy(openname, mcDirName[volumeNum - 1]);
+                strcpy(openname, mcDirName[kUnifiedSaveDirIndex]);
             chdir:
                 ret = sceMcChdir(portNum, slot, openname, 0);
                 if (ret == 0) {
@@ -1039,22 +693,12 @@ start:
                         totalB = (totalC - 1) / 2;
 
                         total = totalA + totalB + 2;
-                        if (total == 0x2AB) {
+                        if (total == imoq::kSaveRequiredKb) {
                             return -1;
                         }
 
-                        if (info->free < 0x2AB - total) {
-#if defined(VERSION_US) || defined(VERSION_JP)
+                        if (info->free < imoq::kSaveRequiredKb - total) {
                             return 3;
-#else
-                            // An interrupted save may have left a file behind; ReadSys clears it away
-                            if (retry == 0) {
-                                ReadSys(portNum, slot, sysInfo, sizeof(sysInfo), volumeNum);
-                                retry = 1;
-                                goto start;
-                            }
-                            return -1;
-#endif
                         }
                         return -1;
                     }
@@ -1076,7 +720,7 @@ start:
             }
         }
 
-        if (info->free < 0x2AB) {
+        if (info->free < imoq::kSaveRequiredKb) {
             return 3;
         }
 
@@ -1089,7 +733,7 @@ start:
     if (dirNum == -2) {
         return 2;
     }
-    if (info->free < 0x2AB) {
+    if (info->free < imoq::kSaveRequiredKb) {
         return 3;
     }
 
@@ -1099,62 +743,3 @@ start:
 void ccMcard::errorCheck(int, int)
 {
 }
-
-#ifdef VERSION_KR
-#pragma dont_inline on
-static bool McRename(int portNum, int slot, const char* name, const char* newName)
-{
-    int result = -1;
-
-    if (sceMcRename(portNum, slot, name, newName) == 0) {
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
-    }
-    if (result >= 0) {
-        return true;
-    }
-    return false;
-}
-
-static bool McDelete(int portNum, int slot, const char* name)
-{
-    int result = -1;
-
-    if (sceMcDelete(portNum, slot, name) == 0) {
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
-    }
-    if (result >= 0) {
-        return true;
-    }
-    return false;
-}
-
-static int McFileExist(int portNum, int slot, const char* name)
-{
-    int fd = -1;
-    int result = -1;
-
-    if (sceMcOpen(portNum, slot, name, 1) == 0) {
-        while (sceMcSync(1, 0, &fd) == 0) {
-            ccBreathThread(1);
-        }
-    }
-    if (fd < 0) {
-        return 0;
-    }
-
-    if (sceMcClose(fd) == 0) {
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
-    }
-    if (result >= 0) {
-        return 1;
-    }
-    return 0;
-}
-#pragma dont_inline reset
-#endif

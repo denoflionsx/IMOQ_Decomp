@@ -1,15 +1,8 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\menuwin.h"
 #ifndef MENUWIN_H
 #define MENUWIN_H
 
 #include "system/sprite.h"
 #include "stdlib.h"
-
-#if defined(VERSION_JP) || defined(VERSION_KR)
-#define MENU_TEXT_COLUMNS 9
-#else
-#define MENU_TEXT_COLUMNS 16
-#endif
 
 class ccBufferReverce;
 class ccBufferSampling;
@@ -36,7 +29,7 @@ public:
     void SetNoiz(int rn, int bs, int br);
     void Draw();
 }; /* size 0x20 */
-typedef char check_size_ccNoiz[sizeof(ccNoiz) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccNoiz) == 0x20);
 
 class ccMenuWindow : public ccSprite {
 public:
@@ -59,9 +52,6 @@ public:
     void DispSquare(int w, int h, char* str);
     void DispSquareName(spointer w, int h);
     void DispSquareTag(int w, int h, int n, int m, int sn);
-#ifndef VERSION_US
-    void DispSquareTag2(int w, int h, int n, int m, int sn);
-#endif
     void DispSquareW2(int w0, int w1, int h, char* str);
     void DispSquareSB(int w, int h, int n0, int n1, int, char* str);
     void DispScrollBar(int w, int h, int n, int m);
@@ -69,11 +59,7 @@ public:
     void DispLineH(int h);
     void DispLineV(int v);
     void DispButton(int bn);
-#ifdef VERSION_PAL
-    void DispTarget(float sw, int df);
-#else
     void DispTarget(int sn, int df);
-#endif
     void DispPageCursol(int f);
 
     void SetScale(int w, int h)
@@ -82,7 +68,7 @@ public:
         sy = h;
     }
 }; /* size 0x1b0 */
-typedef char check_size_ccMenuWindow[sizeof(ccMenuWindow) == 0x1b0 ? 1 : -1];
+static_assert(sizeof(ccMenuWindow) == 0x1b0);
 
 class ccRasterNoize {
 public:

@@ -1,4 +1,3 @@
-#line 2 "include/newlib_string.h"
 #ifndef NEWLIB_STRING_H
 #define NEWLIB_STRING_H
 

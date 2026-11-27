@@ -1,8 +1,6 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.h"
 #ifndef SOURCE_WEBNEWS_H
 #define SOURCE_WEBNEWS_H
 
-#include "source/timing.h"
 #include "msl_vector.h"
 #include "source/rect.h"
 #include "system/system.h"
@@ -81,18 +79,14 @@ public:
             return 1;
         }
         else if (ccSys->pad[0].unpush & key) {
-            RepeatCount = GAME_FRAMES(30);
+            RepeatCount = 30;
             pushflg = 0;
             return 0;
         }
         else if (ccSys->pad[0].repeat & key) {
             pushcnt++;
             if (pushcnt == RepeatCount) {
-#ifdef VERSION_PAL
-                RepeatCount = 10 * 5 / 6;
-#else
                 RepeatCount = 9;
-#endif
                 pushcnt = 2;
                 return 1;
             }
@@ -101,6 +95,6 @@ public:
         return 0;
     }
 }; /* size 0xb8 */
-typedef char check_size_Web_control[sizeof(Web_control) == 0xb8 ? 1 : -1];
+static_assert(sizeof(Web_control) == 0xb8);
 
 #endif

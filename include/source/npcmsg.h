@@ -1,4 +1,3 @@
-#line 2 "include/source/npcmsg.h"
 #ifndef NPCMSG_H
 #define NPCMSG_H
 
@@ -77,12 +76,12 @@ extern ccEvMsgData chibiMsg[];
 extern ccEvMsgData chibiMsgB[];
 
 // Town message tables of the later story characters and of a new merchant
-extern ccEvMsgData* pcMsgExt40[];
-extern ccEvMsgData* pcMsgExt41[];
-extern ccEvMsgData* pcMsgExt42[];
-extern ccEvMsgData* pcMsgExt43[];
-extern ccEvMsgData* pcMsgExt44[];
-extern ccEvMsgData* pcMsgExt45[];
-extern ccEvMsgData* itemCompleteMsg[sMerchantServerCount];
+extern ccEvMsgData* bearMsg[];
+extern ccEvMsgData* mimiruMsg[];
+extern ccEvMsgData* crimMsg[];
+extern ccEvMsgData* a20Msg[];
+extern ccEvMsgData* kazMsg[];
+extern ccEvMsgData* siegMsg[];
+extern ccEvMsgData* registMsg[sMerchantServerCount];
 
 #endif

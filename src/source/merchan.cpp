@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\merchan.cpp"
 #include "source/merchan.h"
 
 #include "source/calc.h"
@@ -43,7 +42,7 @@ sceVu0FVECTOR breederCamView[4] = {
 };
 
 static void breederInfluence(ccChar* p);
-static void itemInfluence(ccChar* p);
+static void eventInfluence(ccChar* p);
 
 void ccRegisterMerchant()
 {
@@ -107,13 +106,6 @@ void ccRegisterMerchant()
     }
 }
 
-#ifdef VERSION_JP
-inline int GameArea()
-{
-    return game->area;
-}
-#endif
-
 static ccEntryObj* setMerchant(int npcId)
 {
     ccEntryParam ep;
@@ -124,22 +116,6 @@ static ccEntryObj* setMerchant(int npcId)
 
     ep.type = 2;
     ep.id = npcId;
-#ifdef VERSION_JP
-    ep.area = GameArea();
-    switch (game->area) {
-    case 0:
-        ep.areaNum = game->town;
-        break;
-    case 1:
-        ep.areaNum = game->field;
-        break;
-    case 2:
-        ep.areaNum = game->dungeon;
-        break;
-    }
-    ep.floor = game->floor;
-    ep.block = game->block;
-#else
     ep.area = game->GetArea();
     switch (game->GetArea()) {
     case 0:
@@ -154,7 +130,6 @@ static ccEntryObj* setMerchant(int npcId)
     }
     ep.floor = game->GetFloor();
     ep.block = game->GetBlock();
-#endif
     ep.entRoot = -1;
 
     for (i = 0; i < 3; i++) {
@@ -236,13 +211,8 @@ ccEntryObj* ccSetMerchant(int flag)
 {
     ccEntryObj* e;
     e = 0;
-#ifdef VERSION_JP
-    if (game->area == 0 && flag == 0) {
-        switch (game->town) {
-#else
     if (game->GetArea() == 0 && flag == 0) {
         switch (game->GetTown()) {
-#endif
         case 0:
             setMerchant(0);
             setMerchant(1);
@@ -285,11 +255,7 @@ ccEntryObj* ccSetMerchant(int flag)
         }
 
         if (saveData->eventStatus[52]) {
-#ifdef VERSION_JP
-            switch (game->town) {
-#else
             switch (game->GetTown()) {
-#endif
             case 0:
                 e = setMerchant(0xAF);
                 break;
@@ -352,11 +318,7 @@ ccMerchan::ccMerchan(ccEntry* ent)
     bodyHit.type = 0x10;
 
     ccsc = ent->ccsc;
-#ifdef VERSION_JP
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
-#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
-#endif
 
     switch (npcNum) {
     case 0x1D:
@@ -406,7 +368,7 @@ ccMerchan::ccMerchan(ccEntry* ent)
     case 0xB2:
     case 0xB3:
         bodyHit.HitEnable();
-        affectFunc = itemInfluence;
+        affectFunc = eventInfluence;
         break;
     default:
         bodyHit.HitDisable();
@@ -431,7 +393,7 @@ unsigned char ccMerchan::main()
 {
     int camFlag;
     float l;
-    int npcType = 0;
+    int hitFlag = 0;
     ccTransPosW2P(posP, pos);
 
     l = sqrt(posP[0] * posP[0] + posP[1] * posP[1] + posP[2] * posP[2]);
@@ -446,28 +408,28 @@ unsigned char ccMerchan::main()
     case 22:
     case 28:
         breederAct();
-        npcType = 1;
+        hitFlag = 1;
         break;
     case 0x1D:
     case 0x9E:
         if (sysopeAct()) {
             return 1;
         }
-        npcType = 1;
+        hitFlag = 1;
         break;
     case 0xAF:
     case 0xB0:
     case 0xB1:
     case 0xB2:
     case 0xB3:
-        if (itemAct()) {
+        if (eventAct()) {
             return 1;
         }
-        npcType = 1;
+        hitFlag = 1;
         break;
     }
 
-    if (npcType) {
+    if (hitFlag) {
         sceVu0CopyVector(bodyHit.pos, pos);
         if (bodyHit.CollisionDetection()) {
             bodyHitFlag = 1;
@@ -480,9 +442,6 @@ unsigned char ccMerchan::main()
     }
 
     if (l < 4600.0f && camFlag) {
-#ifdef VERSION_PAL
-        anm->frameSpd = 307;
-#endif
         anm->AnimateForward();
         anm->SetMatrix_PosRotZYX(pos, dirc);
 
@@ -687,7 +646,7 @@ static void breederInfluence(ccChar* p)
     }
 }
 
-static void itemInfluence(ccChar* p)
+static void eventInfluence(ccChar* p)
 {
     ccMerchan* mp;
 
@@ -710,7 +669,7 @@ static void itemInfluence(ccChar* p)
 
 // The event merchants act like the breeders until event status 52
 // clears, then fade out and leave.
-int ccMerchan::itemAct()
+int ccMerchan::eventAct()
 {
     if (!saveData->eventStatus[52] && actNum != 3) {
         actNum = 3;

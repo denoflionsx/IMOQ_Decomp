@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\message.cpp"
 #include "libvu0.h"
 #include "string.h"
 #include "source/ccSaveData.h"
@@ -14,25 +13,9 @@
 
 ccMessage* ccMsg;
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#elif defined(VERSION_PAL)
-static ccButtonIcon buttonIcon[4];
-static slong buttonIconNum;
-#endif
-
 static inline void CopyMessageString(ccMessage* message, int line, const char* source)
 {
-#ifdef VERSION_PAL
-    int len = strlen(source);
-
-    strncpy(message->msgStr[line], source, 72);
-    if (len > 72) {
-        message->msgStr[line][72] = 0;
-    }
-#else
     strcpy(message->msgStr[line], source);
-#endif
     message->msg.str[line] = message->msgStr[line];
 }
 
@@ -43,11 +26,7 @@ ccMessage::ccMessage()
     window->SetPrim(0x40, 0);
 
     for (i = 0; i < 4; i++) {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        kanji[i] = ccInitKanji(16, 1);
-#else
         kanji[i] = ccInitKanji(16, 2);
-#endif
         sf[i] = 0;
     }
     mode = 7;
@@ -75,34 +54,6 @@ ccMessage::~ccMessage()
     delete window;
 }
 
-#ifdef VERSION_PAL
-void ccSetButtonIcon(int button, int x, int y, void* str, int index)
-{
-    if (buttonIconNum < 4) {
-        ccButtonIcon* icon = &buttonIcon[(int)buttonIconNum];
-
-        icon->button = button;
-        icon->x = x;
-        icon->y = y;
-        icon->str = str;
-        icon->index = index;
-        icon->disp = 0;
-        buttonIconNum++;
-    }
-}
-
-void ccDispButtonIcon(void* str, int index)
-{
-    for (slong i = 0; i < buttonIconNum; i++) {
-        ccButtonIcon* icon = &buttonIcon[(int)i];
-
-        if (icon->str == str && icon->index == index) {
-            icon->disp = 1;
-        }
-    }
-}
-#endif
-
 void ccMessage::Disp()
 {
     int wf;
@@ -121,10 +72,6 @@ void ccMessage::Disp()
     y = dy;
 
     window->SetDrawLayer(layer);
-#ifdef VERSION_PAL
-    buttonIconFlag = 1;
-    buttonIconNum = 0;
-#endif
 
     switch (mode) {
     case 8:
@@ -176,7 +123,6 @@ void ccMessage::Disp()
     case 2:
         kf = 1;
 
-#ifndef VERSION_JP
         kanjiAlpha += 24;
         if (kanjiAlpha < 0) {
             kanjiAlpha = 0;
@@ -184,7 +130,6 @@ void ccMessage::Disp()
         else if (kanjiAlpha >= 128) {
             kanjiAlpha = 128;
         }
-#endif
 
         break;
     case 4:
@@ -206,13 +151,6 @@ void ccMessage::Disp()
                 window->SetPos(x, y);
                 window->DispSquareName(0x1D, 3);
             }
-
-#ifdef VERSION_PAL
-            else if (msg.str[1] && msg.str[1][0] == '#' && msg.str[1][1] == 'L') {
-                window->SetPos(-10.0f + x, 8.0f + (16.0f + y));
-                window->DispSquare(0x1F, 3, 0);
-            }
-#endif
             else {
                 window->SetPos(x, 8.0f + (16.0f + y));
                 window->DispSquare(0x1D, 3, 0);
@@ -236,11 +174,7 @@ void ccMessage::Disp()
                 else {
                     strCnt++;
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                    if (strCnt >= ((msg.emode & 0x200) ? 1 : 2)) {
-#else
                     if (strCnt >= ((msg.emode & 0x200) ? 1 : 1)) {
-#endif
                         strCnt = 0;
                         strClm[strLine]++;
                         if (strClm[strLine] >= sf[strLine]) {
@@ -261,44 +195,19 @@ void ccMessage::Disp()
                             SetKanjiKt(kanji[i], 0);
                         }
                         else {
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                            SetKanjiKt(kanji[i], 1);
-#else
                             SetKanjiKt(kanji[i], 2);
-#endif
                         }
                         ofs = 6;
                         if (i != 0) {
                             ofs = 14;
                         }
 
-#ifdef VERSION_JP
-                        kanji[i]->SetPos(14.0f + x, ofs + (y + i * 21));
-#elif defined(VERSION_PAL)
-                        if (msg.emode & 0x1000) {
-                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
-                        }
-                        else if (msg.str[1] && msg.str[1][0] == '#' && msg.str[1][1] == 'L') {
-                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
-                        }
-                        else if (msg.emode & 0x2000) {
-                            kanji[i]->SetPos(6.0f + x, ofs + (y + i * 21));
-                        }
-                        else {
-                            kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
-                        }
-#else
                         if (!(msg.emode & 0x1000)) {
-#ifdef VERSION_KR
-                            kanji[i]->SetPos(14.0f + x, ofs + (y + i * 21));
-#else
                             kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
-#endif
                         }
                         else {
                             kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
                         }
-#endif
 
                         if (cursol == 4 && select + 2 == i) {
                             kanji[i]->SetColor(22);
@@ -321,26 +230,12 @@ void ccMessage::Disp()
                         if (msg.emode & 0x400) {
                             SetKanjiKt(kanji[i], 0);
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-                            kanji[i]->SetDrawPos(256 - sf[i] * 7, iy + 12 + i * 21);
-#else
                             kanji[i]->SetDrawPos(256 - sf[i] * 4, iy + 12 + i * 21);
-#endif
                         }
                         else {
-#ifdef VERSION_JP
-                            SetKanjiKt(kanji[i], 1);
-
-                            kanji[i]->SetDrawPos(256 - sf[i] * 10, iy + 12 + i * 21);
-#elif defined(VERSION_KR)
-                            SetKanjiKt(kanji[i], 1);
-
-                            kanji[i]->SetDrawPos(256 - ccKanjiStrWidth(msgStr[i], 1) / 2, iy + 12 + i * 21);
-#else
                             SetKanjiKt(kanji[i], 2);
 
                             kanji[i]->SetDrawPos(256 - ccKanjiStrWidth(msgStr[i], 2) / 2, iy + 12 + i * 21);
-#endif
                         }
                         kanji[i]->SetColor(7);
                         kanji[i]->SetAlpha(kanjiAlpha);
@@ -380,20 +275,6 @@ void ccMessage::Disp()
         window->InitCursol(0);
     }
 
-#ifdef VERSION_PAL
-    for (slong n = 0; n < buttonIconNum; n++) {
-        ccButtonIcon* icon = &buttonIcon[(int)n];
-
-        if (icon->disp) {
-            window->SetAlpha(kanjiAlpha);
-            window->SetDrawPos(icon->x, icon->y);
-            window->DispButton(icon->button);
-        }
-        icon->disp = 0;
-    }
-    buttonIconFlag = 0;
-#endif
-
     window->SendPacket();
 }
 
@@ -413,17 +294,12 @@ void ccMessage::CloseInstant()
     windowStatus = 0;
 }
 
-#if defined(VERSION_US) || defined(VERSION_KR)
 // FAKEMATCH: opt_lifetimes splits sp's loop web above IRO CSE temp i*4 (flips $s2/$s3)
-#pragma opt_lifetimes on
-#endif
 void ccMessage::SetMsg(ccMsgData* m, char* n)
 {
     signed short clm;
     int i;
-#ifndef VERSION_JP
     char** sp;
-#endif
     strCnt = 0;
     if (m->emode & 0x100) {
         clm = -1;
@@ -442,29 +318,17 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     data = m;
     msg.emode = m->emode;
     msg.chain = m->chain;
-#ifdef VERSION_JP
-    name = n;
-#else
     sp = &name;
     *sp = n;
-#endif
     for (i = 0; i < 4; i++) {
         if (m->str[i]) {
-#ifndef VERSION_JP
             sp = &m->str[i];
-#endif
             sf[i] = ccKanjiStrlen(m->str[i]);
             strClm[i] = clm;
 
-#ifdef VERSION_JP
-            if (sf[i] < 37) {
-                CopyMessageString(this, i, m->str[i]);
-            }
-#else
             if (sf[i] < 73) {
                 CopyMessageString(this, i, *sp);
             }
-#endif
             else {
                 sf[i] = 0;
                 msg.str[i] = 0;
@@ -474,15 +338,9 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
             sf[i] = ccKanjiStrlen(name);
             strClm[i] = -1;
 
-#ifdef VERSION_JP
-            if (sf[i] < 37) {
-                CopyMessageString(this, i, name);
-            }
-#else
             if (sf[i] < 73) {
                 CopyMessageString(this, i, name);
             }
-#endif
             else {
                 sf[i] = 0;
                 msg.str[i] = 0;
@@ -497,10 +355,6 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
 
     cursol = 0;
 }
-
-#if defined(VERSION_US) || defined(VERSION_KR)
-#pragma opt_lifetimes reset
-#endif
 
 void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
 {
@@ -582,15 +436,9 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
         sf[0] = ccKanjiStrlen(name);
         strClm[0] = -1;
 
-#ifdef VERSION_JP
-        if (sf[0] < 37) {
-            CopyMessageString(this, 0, name);
-        }
-#else
         if (sf[0] < 73) {
             CopyMessageString(this, 0, name);
         }
-#endif
         else {
             sf[0] = 0;
             msg.str[0] = 0;
@@ -608,15 +456,9 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
             sf[i] = ccKanjiStrlen(str);
             strClm[i] = clm;
 
-#ifdef VERSION_JP
-            if (sf[i] < 37) {
-                CopyMessageString(this, i, str);
-            }
-#else
             if (sf[i] < 73) {
                 CopyMessageString(this, i, str);
             }
-#endif
             else {
                 sf[i] = 0;
                 msg.str[i] = 0;
@@ -634,13 +476,8 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
 
 static const ccEvMsgData errorData = {
     0x100,
-#ifdef VERSION_JP
-    "#RＥＲＲＯＲ#W",
-    "#Rメッセージデータがありません#W",
-#else
     "#R\x82\x64\x82\x71\x82\x71\x82\x6E\x82\x71#W",
     "#R\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1#W",
-#endif
 };
 
 void ccMessage::Open(ccEvMsgData* m, char* n, int grp, int msgnum)
@@ -973,12 +810,10 @@ ccChatMsg::~ccChatMsg()
     delete window;
 }
 
-#ifndef VERSION_JP
 template <class T> static inline ccCharBaseParam* BaseOf(T* c)
 {
     return c->base;
 }
-#endif
 
 void ccChatMsg::Disp(int t)
 {
@@ -998,30 +833,14 @@ void ccChatMsg::Disp(int t)
         }
         if (cf[i] > 0) {
             if (ccCheckTarget(chatChar[i])) {
-#ifdef VERSION_JP
-                pos[2] = 0.9f * chatChar[i]->base->height;
-#else
                 pos[2] = 0.9f * BaseOf(chatChar[i])->height;
-#endif
                 if (ccCalcTagPosChar(chatChar[i], hv, pos, 0)) {
-#ifdef VERSION_JP
-                    scope[i][0] = hv[0] - cn[i] * 14 / 3;
-                    scope[i][1] = hv[1] - 16;
-                    scope[i][2] = cn[i] * 14;
-#else
                     scope[i][0] = hv[0] - cn[i] / 3;
                     scope[i][1] = hv[1] - 16;
                     scope[i][2] = cn[i];
-#endif
 
                     df |= 1 << i;
                 }
-
-#ifdef VERSION_PAL
-                if (BaseOf(chatChar[i])->type == 0x1000000 || BaseOf(chatChar[i])->type == 0x2000000 || BaseOf(chatChar[i])->type == 0x4000000) {
-                    scope[i][1] -= 7;
-                }
-#endif
             }
             else {
                 cf[i] = 0;
@@ -1033,18 +852,12 @@ void ccChatMsg::Disp(int t)
 
     for (int i = 0, col, a; i < 4; i++) {
         if (df & (1 << i)) {
-#ifdef VERSION_JP
-            col = 1;
-#endif
             if (chatChar[i] == ccPartyManager.GetMemberChar(0)) {
                 col = 0x12;
             }
-
-#ifndef VERSION_JP
             else {
                 col = 1;
             }
-#endif
 
             a = 72;
             if (cf[i] < 10) {
@@ -1129,11 +942,7 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
                 strcpy(data[i], m);
                 cf[i] = 120;
 
-#ifdef VERSION_JP
-                cn[i] = ccKanjiStrlen(m);
-#else
                 cn[i] = ccKanjiStrWidth(m, 0);
-#endif
 
                 chatChar[i] = c;
                 break;
@@ -1161,47 +970,27 @@ void ccChatMsg::DrawWindow(int h, int v, int n, int col, int a)
     window->SetDrawPos(h - 14, v - 8);
     window->MakePacket(0, 1);
 
-#ifdef VERSION_JP
-    window->SetDrawSize(n * 14, 16.0f);
-#else
     window->SetDrawSize(n, 16.0f);
-#endif
     window->SetDrawPos(h, v - 8);
     window->MakePacket(1, 1);
 
     window->SetDrawSize(14.0f, 16.0f);
-#ifdef VERSION_JP
-    window->SetDrawPos(h + n * 14, v - 8);
-#else
     window->SetDrawPos(h + n, v - 8);
-#endif
     window->MakePacket(2, 1);
 
     window->SetDrawSize(14.0f, 16.0f);
     window->SetDrawPos(h - 14, v + 8);
     window->MakePacket(8, 1);
 
-#ifdef VERSION_JP
-    window->SetDrawSize(n * 14, 16.0f);
-#else
     window->SetDrawSize(n, 16.0f);
-#endif
     window->SetDrawPos(h, v + 8);
     window->MakePacket(9, 1);
 
     window->SetDrawSize(14.0f, 16.0f);
-#ifdef VERSION_JP
-    window->SetDrawPos(h + n * 14, v + 8);
-#else
     window->SetDrawPos(h + n, v + 8);
-#endif
     window->MakePacket(10, 1);
 
     window->SetDrawSize(14.0f, 16.0f);
-#ifdef VERSION_JP
-    window->SetDrawPos(h + n * 14 / 3, v + 24);
-#else
     window->SetDrawPos(h + n / 3, v + 24);
-#endif
     window->MakePacket(7, 1);
 }

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\htmltbl.h"
 #ifndef HTMLTBL_H
 #define HTMLTBL_H
 

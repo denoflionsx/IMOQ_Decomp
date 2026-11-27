@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\world.cpp"
 #include "source/calc.h"
 #include "source/entctrl.h"
 #include "source/field.h"
@@ -1543,10 +1542,6 @@ char* field_c_etcObj[3] = {
     "CMP_sfc4roc3_00",
 };
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
-
 // Field cell to minimap pixel, across both map halves
 static inline int MiniMapPos(int m, int* pos)
 {
@@ -1950,11 +1945,7 @@ void WORLD::DrawMiniMap()
         minimap->transp = worldman->GetMapAlpha();
         minimap2->transp = worldman->GetMapAlpha();
         kanji->transp = worldman->GetMapAlpha();
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        kanji->SetPos(4.0f, 4.0f);
-#else
         kanji->SetPos(10.0f, 6.0f);
-#endif
         kanji->SetColor(7);
         if (worldman->fieldMapMode == 1) {
             kanji->Disp(mapmsg[0], -1, 1.0f, 1.0f);
@@ -1979,40 +1970,20 @@ void WORLD::DrawMiniMap()
         xpos[1] = 80;
         ypos[0] = -80;
         ypos[1] = 80;
-#ifdef VERSION_JP
-        if (xpos[0] - subx * 2 >= 0) {
-            xpos[1] = -240;
-        }
-#else
         int x0 = xpos[0];
         if (x0 - subx * 2 >= 0) {
             xpos[1] = -240;
         }
-#endif
         else {
-#ifdef VERSION_JP
-            WrapMiniMapOrigin(xpos[0] - subx * 2, xpos[0]);
-#else
             WrapMiniMapOrigin(x0 - subx * 2, xpos[0]);
-#endif
         }
 
-#ifdef VERSION_JP
-        if (ypos[0] - (suby - 80) * 2 >= 0) {
-            ypos[1] = -240;
-        }
-#else
         int y0 = ypos[0];
         if (y0 - (suby - 80) * 2 >= 0) {
             ypos[1] = -240;
         }
-#endif
         else {
-#ifdef VERSION_JP
-            WrapMiniMapOrigin(ypos[0] - (suby - 80) * 2, ypos[0]);
-#else
             WrapMiniMapOrigin(y0 - (suby - 80) * 2, ypos[0]);
-#endif
         }
 
         DrawHeightOnMiniMap(MiniMapDrawCoordinate(subx) * 2, (MiniMapDrawCoordinate(suby) - 80) * 2, xpos, ypos, alpharate);
@@ -2296,9 +2267,6 @@ void WORLD::SetRainEffect()
 
 inline void SetMapFrame(ccLayer* l)
 {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 0, 1, 0, 1)
-#endif
     l->view->SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
@@ -2334,9 +2302,6 @@ void WORLD::Init()
     bgNum = worldman->GetBG();
     mountNum = KeyObjNum = dungeonNum = 0;
     flag = 0;
-#ifdef VERSION_JP
-#pragma stale_hascall(1)
-#endif
     ofs_x = 0.0f;
     ofs_y = 0.0f;
     mapFlag = 0;
@@ -2583,11 +2548,7 @@ void WORLD::Init()
 
     tobj = 0;
     bird = 0;
-#ifdef VERSION_PAL
-    particle = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
-#else
     particle = ccStream::GetCCSAdrs("particle");
-#endif
     cmnEff = 0;
     cmnEff = new ccEff((ccEffChunk*)particle->GetChunkAdrsF("EFF_x001", 0), 1);
     switch (fieldType) {
@@ -2625,11 +2586,7 @@ void WORLD::SetSmoke2d(int i)
 {
     smoke2d[i].x = fieldrand(512);
     smoke2d[i].x = -smoke2d[i].x;
-#ifdef VERSION_JP
-    smoke2d[i].y = fieldrand(384);
-#else
-    smoke2d[i].y = fieldrand((u_int)LAYER_H);
-#endif
+    smoke2d[i].y = fieldrand((u_int)SCREEN_H);
 
     smoke2d[i].speedX = fieldrand(20);
     smoke2d[i].speedX += 20;
@@ -2651,10 +2608,6 @@ static inline int CheckMountSquare(FIELD* f, int x, int y, int half)
 }
 
 // Up to 100 tries; even grid coordinates
-#ifdef VERSION_JP
-// FAKEMATCH
-#pragma opt_dead_assignments on
-#endif
 int WORLD::MakeHill(int size)
 {
     int x;
@@ -2671,16 +2624,10 @@ int WORLD::MakeHill(int size)
         x = fieldrand(80 - size);
         y = fieldrand(80 - size);
 
-#ifdef VERSION_JP
-        if (!CheckMountSquare(field, x / 2 * 2 / 2, y / 2 * 2 / 2, size / 2)) {
-            goto found;
-        }
-#else
         int half = size / 2;
         if (!CheckMountSquare(field, x / 2 * 2 / 2, y / 2 * 2 / 2, half)) {
             goto found;
         }
-#endif
         cnt++;
     } while (cnt != 100);
     delete fractal;
@@ -2699,10 +2646,6 @@ found:
 
     return 1;
 }
-
-#ifdef VERSION_JP
-#pragma opt_dead_assignments reset
-#endif
 
 void WORLD::Generate()
 {
@@ -2894,15 +2837,6 @@ found:
     if (worldman->GetWeather() == 3) {
         thunder.cnt = 0;
         thunder.eff[0] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu1", 0), 1);
-#ifdef VERSION_JP
-        thunder.eff[0]->SetPrim(thunder.eff[0]->GetPrim() & ~(ulong)0x20);
-        thunder.eff[1] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu2", 0), 1);
-        thunder.eff[1]->SetPrim(thunder.eff[1]->GetPrim() & ~0x20);
-        thunder.eff[2] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu3", 0), 1);
-        thunder.eff[2]->SetPrim(thunder.eff[2]->GetPrim() & ~0x20);
-        thunder.eff[3] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu4", 0), 1);
-        thunder.eff[3]->SetPrim(thunder.eff[3]->GetPrim() & ~0x20);
-#else
         thunder.eff[0]->prim = thunder.eff[0]->GetPrim() & ~(ulong)0x20;
         thunder.eff[1] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu2", 0), 1);
         thunder.eff[1]->prim = thunder.eff[1]->GetPrim() & ~(ulong)0x20;
@@ -2910,7 +2844,6 @@ found:
         thunder.eff[2]->prim = thunder.eff[2]->GetPrim() & ~(ulong)0x20;
         thunder.eff[3] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu4", 0), 1);
         thunder.eff[3]->prim = thunder.eff[3]->GetPrim() & ~(ulong)0x20;
-#endif
     }
 
     if ((worldman->GetTime() == 2 || isHacked == 3 || saveData->crisis == 1) && worldman->GetFieldType() != 9) {
@@ -2952,32 +2885,14 @@ found:
     }
 
     tex = (ccTexChunk*)ccs->GetChunkAdrsF(fieldminimap[fieldType], 0);
-#ifdef VERSION_JP
-    texp = tex->bltData ? (unsigned char*)tex->bltData->dataAdrs : 0;
-#else
-    if (tex->bltData) {
-        texp = (unsigned char*)tex->bltData->dataAdrs;
-    }
-    else {
-        texp = 0;
-        // FAKEMATCH: align the join label before the minimap loop to 8 bytes in MWCC 3.0b38
-        {
-            int x = fieldType ? 1 : 2;
-            (void)x;
-        }
-    }
-#endif
+    texp = tex->bltData ? (unsigned char*)tex->bltData->dataAdrs : nullptr;
 
     for (j = 0; j < 80; j++) {
         k = 79;
         for (i = 0; i < 80; i++) {
             h = field->GetHeight(i, j);
             h *= 0.12402344f;
-#ifdef VERSION_JP
-            texp[k + ((255 - j) << 8)] = (char)(unsigned char)h + 128;
-#else
             texp[k + ((255 - j) << 8)] = (unsigned char)h + 128;
-#endif
             k--;
         }
     }
@@ -3011,17 +2926,9 @@ found:
 }
 
 // Truncated to the 16-bit texture offset
-#ifdef VERSION_JP
-inline unsigned short Ftoi12UV(float f)
-#else
 inline slong Ftoi12UV(float f)
-#endif
 {
-#ifdef VERSION_JP
-    slong fixed_point;
-#else
     slong fixed_point = 0;
-#endif
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(fixed_point) : "r"(f));
     return fixed_point;
@@ -3066,12 +2973,8 @@ void WORLD::DrawBG()
             rot3[2] = 3.14f;
         }
 
-#ifdef VERSION_JP
-        mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName2[fieldType].p[bgNum], 0);
-#else
         char* name = BgMatName2[fieldType].p[bgNum];
         mat = (ccMaterial*)bgccs->GetSubstAdrsF(name, 0);
-#endif
         mat->v = Ftoi12(v) - mat->chunk->cropV;
 
         ccLayer::active = worldman->bgLayer[4];
@@ -3084,12 +2987,8 @@ void WORLD::DrawBG()
         }
     }
     else {
-#ifdef VERSION_JP
-        mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName[fieldType].p[bgNum], 0);
-#else
         char* name = BgMatName[fieldType].p[bgNum];
         mat = (ccMaterial*)bgccs->GetSubstAdrsF(name, 0);
-#endif
         mat->v = Ftoi12(v) - mat->chunk->cropV;
 
         v += 0.003f;
@@ -3284,13 +3183,9 @@ void WORLD::DrawRain()
 
             crot[0] = 0.0f;
             crot[1] = 0.0f;
-#ifdef VERSION_JP
-            r = fieldrand(157) / 100.0f - 0.785f;
-#else
             r = fieldrand(157);
             r /= 100.0f;
             r -= 0.785f;
-#endif
             if (crot[2] + r < -3.14f || crot[2] + r > 3.14f) {
                 crot[2] = -1.0f * crot[2];
             }
@@ -3382,14 +3277,14 @@ void WORLD::DrawEffect()
                 sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
                 sceVu0RotMatrixY(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
                 sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                sceVu0UnitVector(expSpd);
+                ClearVector(expSpd);
                 expSpd[0] = 10.0f;
                 sceVu0ApplyMatrix(expSpd, lmat, expSpd);
                 sceVu0CopyVector(expPos, firePos[i]);
                 expPos[0] += expSpd[0];
                 expPos[1] += expSpd[1];
                 expPos[2] += expSpd[2];
-                sceVu0UnitVector(expSpd);
+                ClearVector(expSpd);
                 expSpd[0] = 1.0f;
                 sceVu0ApplyMatrix(expSpd, lmat, expSpd);
                 expSpd[2] += 2.5f;
@@ -3445,27 +3340,15 @@ void WORLD::DrawEffect()
                 eff2d->MakePacket(0, 1);
                 smoke2d[i].x += smoke2d[i].speedX;
                 smoke2d[i].y += smoke2d[i].speedY;
-#ifdef VERSION_JP
-                if (smoke2d[i].x > 512.0f || smoke2d[i].y > 384.0f || smoke2d[i].y < -512) {
+                if (smoke2d[i].x > SCREEN_W || smoke2d[i].y > SCREEN_H || smoke2d[i].y < -512) {
                     smoke2d[i].x = fieldrand(512);
                     smoke2d[i].x = -smoke2d[i].x;
-                    smoke2d[i].y = fieldrand(384);
+                    smoke2d[i].y = fieldrand((u_int)SCREEN_H);
                     smoke2d[i].speedX = fieldrand(20);
                     smoke2d[i].speedX += 20;
                     smoke2d[i].speedY = fieldrand(20);
                     smoke2d[i].speedY -= 10;
                 }
-#else
-                if (smoke2d[i].x > LAYER_W || smoke2d[i].y > LAYER_H || smoke2d[i].y < -512) {
-                    smoke2d[i].x = fieldrand(512);
-                    smoke2d[i].x = -smoke2d[i].x;
-                    smoke2d[i].y = fieldrand((u_int)LAYER_H);
-                    smoke2d[i].speedX = fieldrand(20);
-                    smoke2d[i].speedX += 20;
-                    smoke2d[i].speedY = fieldrand(20);
-                    smoke2d[i].speedY -= 10;
-                }
-#endif
             }
 
             eff2d->SendPacketS();
@@ -3733,18 +3616,11 @@ void WORLD::Draw()
 void WORLD::SetCenter(float x, float y)
 {
     int i, j;
-#ifdef VERSION_JP
-    float addx, addy;
-#endif
     ofs_x = x;
     ofs_y = y;
 
     field->mx = x / 600.0f;
     field->my = y / 600.0f;
-#ifdef VERSION_JP
-    addx = field->mx;
-    addy = field->my; // FAKEMATCH
-#endif
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
             chip[i][j]->RelocateMesh(i, j);
@@ -3886,11 +3762,7 @@ void WORLD::SetFood()
 {
     int i;
     int j;
-#ifdef VERSION_JP
-    int k;
-#else
     unsigned int k;
-#endif
     ccSubstSearchResult result;
     ccCoord* coord;
     sceVu0FVECTOR pos;

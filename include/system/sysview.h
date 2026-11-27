@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysview.h"
 #ifndef SYSVIEW_H
 #define SYSVIEW_H
 
@@ -39,9 +38,9 @@ public:
     void Init(ccCamChunk* chunk);
     void SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4]);
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
-    void SetMatrix_PosTarget(float* pos, float* view);
+    void SetMatrix_PosTarget(float* pos, float* target);
 }; /* size 0x50 */
-typedef char check_size_ccCam[sizeof(ccCam) == 0x50 ? 1 : -1];
+static_assert(sizeof(ccCam) == 0x50);
 
 extern ccCam defaultCamera;
 
@@ -100,7 +99,7 @@ public:
 
     static ccView* root;
 }; /* size 0x280 */
-typedef char check_size_ccView[sizeof(ccView) == 0x280 ? 1 : -1];
+static_assert(sizeof(ccView) == 0x280);
 
 inline ccView::~ccView()
 {

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\particle.h"
 #ifndef PARTICLE_H
 #define PARTICLE_H
 
@@ -36,7 +35,7 @@ public:
     /* 0x2E */ signed short pFadeOut;
     /* 0x30 */ signed short ffNum[4];
 }; /* size 0x38 */
-typedef char check_size_ccParticleGeneratorParam[sizeof(ccParticleGeneratorParam) == 0x38 ? 1 : -1];
+static_assert(sizeof(ccParticleGeneratorParam) == 0x38);
 
 class ccParticleForceFieldParam {
 public:
@@ -47,7 +46,7 @@ public:
     /* 0x08 */ float radius;
     /* 0x10 */ sceVu0FVECTOR force;
 }; /* size 0x20 */
-typedef char check_size_ccParticleForceFieldParam[sizeof(ccParticleForceFieldParam) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccParticleForceFieldParam) == 0x20);
 
 class ccParticleForceField {
 public:
@@ -62,7 +61,7 @@ public:
 
     int Calc(void* p);
 }; /* size 0x30 */
-typedef char check_size_ccParticleForceField[sizeof(ccParticleForceField) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccParticleForceField) == 0x30);
 
 class ccParticleGenerator {
 public:
@@ -103,11 +102,11 @@ public:
     /* 0xF4 */ unsigned int sn;
 
     ccParticleGenerator(
-        ccParticleGeneratorParam* p,
-        ccParticleForceFieldParam* f1,
-        ccParticleForceFieldParam* f2,
-        ccParticleForceFieldParam* f3,
-        ccParticleForceFieldParam* f4
+        ccParticleGeneratorParam* gen,
+        ccParticleForceFieldParam* ff0,
+        ccParticleForceFieldParam* ff1,
+        ccParticleForceFieldParam* ff2,
+        ccParticleForceFieldParam* ff3
     );
     void ParticleKill();
     ~ccParticleGenerator();
@@ -126,7 +125,7 @@ public:
         syncPos = p;
     }
 }; /* size 0x100 */
-typedef char check_size_ccParticleGenerator[sizeof(ccParticleGenerator) == 0x100 ? 1 : -1];
+static_assert(sizeof(ccParticleGenerator) == 0x100);
 
 class ccParticle {
 public:
@@ -165,11 +164,11 @@ public:
     /* 0xA4 */ signed short ofstD;
     /* 0xA6 */ signed short ofstR;
 
-    void Setup(ccParticleGenerator* genPtr, int pTex, int patNum, int distCheck);
+    void Setup(ccParticleGenerator* gp, int t, int x, int flag);
     void Main();
     void MainStr();
 }; /* size 0xb0 */
-typedef char check_size_ccParticle[sizeof(ccParticle) == 0xb0 ? 1 : -1];
+static_assert(sizeof(ccParticle) == 0xb0);
 
 void startParticleGenerator(ccParticleGenerator* gp);
 
@@ -182,13 +181,13 @@ public:
     /* 0x18 */ unsigned int effSN;
     /* 0x1C */ signed int now;
 
-    ccConditionEffect(ccChar* cp, int num);
+    ccConditionEffect(ccChar* cp, int now);
     ~ccConditionEffect();
 }; /* size 0x20 */
 
 class ccParticleEffectParam {
 public:
-    /* 0x00 */ signed short sync[4]; // 2 adds head height, 3 adds half.
+    /* 0x00 */ signed short sync[4];
     /* 0x08 */ signed short geneNum[4];
     /* 0x10 */ float offset[4];
 }; /* size 0x20 */
@@ -202,7 +201,7 @@ public:
 
 void ccThParticle(void* data);
 void ccParticleHitMark(float* pos);
-void ccParticleHeal(ccChar* target, int);
+void ccParticleHeal(ccChar* cp, int);
 void ccParticleAttributeCritical(ccChar* target);
 void startParticleEffect(ccChar* cp, int num);
 void startParticleEffect2(float (*s)[4], float (*e)[4], int num, int* sw);
@@ -276,10 +275,10 @@ extern ccParticleForceFieldParam g_transEffFF[];
 extern ccParticleGeneratorParam g_transEffGen[];
 extern ccParticleForceFieldParam g_transformFF[];
 extern ccParticleGeneratorParam g_transformGen[];
-extern ccParticleGeneratorParam g_laserEnergyGen[];
-extern ccParticleForceFieldParam g_laserEnergyFF[];
-extern ccParticleGeneratorParam g_laserShockGen[];
-extern ccParticleForceFieldParam g_laserShockFF[];
+extern ccParticleGeneratorParam g_energyGrow2Gen[];
+extern ccParticleForceFieldParam g_energyGrow2FF[];
+extern ccParticleGeneratorParam g_teraLaserGen[];
+extern ccParticleForceFieldParam g_teraLaserFF[];
 extern ccParticleEffectParam particleEffectTbl[];
 extern ccParticleForceFieldParam particleForceFieldTbl[];
 extern ccParticleParam particleTbl[];

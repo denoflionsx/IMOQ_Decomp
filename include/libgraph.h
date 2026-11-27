@@ -1,4 +1,3 @@
-#line 2 "include/libgraph.h"
 /* SCE CONFIDENTIAL
  "PlayStation 2" Programmer Tool Runtime Library Release 2.5
  */
@@ -195,7 +194,7 @@ typedef struct {
 	short		sceGsOutMode;
 	short		sceGsFFMode;
 	short		sceGsVersion;
-	volatile int	(*sceGsVSCfunc)(int);
+	int		(*volatile sceGsVSCfunc)(int);
 	int		sceGsVSCid;
 } sceGsGParam __attribute__((aligned(16)));
 

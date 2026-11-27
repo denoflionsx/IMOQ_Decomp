@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyW.cpp"
 #include "source/enemy_entry.h"
 #include "math.h"
 #include "source/calc.h"
@@ -17,9 +16,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyW[sizeof(ccEnemyW) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName ewx1AnmTbl[11] = {
     "ANM_ewx1atc0", "", "", "", "", "", "ANM_ewx1nut0", "ANM_ewx1nut0", "ANM_ewx1dmg0", "ANM_ewx1dmg0", "ANM_ewx1dwn0",
@@ -194,9 +190,6 @@ void ccEnemyW::action()
 {
     switch (actNum) {
     case 0:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
-#endif
         if (actCnt == 0) {
             anmNum = 6;
         }
@@ -218,10 +211,6 @@ void ccEnemyW::action()
             ccSetRadDisperse(&targetDirc, 3.1415927f);
         }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(1, 0, 1, 1)
-#endif
-
         actFollow(targetDirc, 0.004f, 0.5f * maxSpd, 0.06f, 1.0f);
 
         break;
@@ -231,10 +220,6 @@ void ccEnemyW::action()
             actCnt++;
             anmNum = 7;
         }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1)
-#endif
 
         if (targetFlag) {
             actFollow(targetDirc, 0.02f, maxSpd, 0.02f, 1.0f);
@@ -286,9 +271,6 @@ void ccEnemyW::action()
             case 0:
             case 1:
                 if (atkNum == 0) {
-#ifdef VERSION_JP
-#pragma stale_hascall(1, 1, 0, 1, 0, 0, 0, 1)
-#endif
                     actFollow(targetDirc, 0.08f, 1.2f * maxSpd, 0.2f, 1.0f);
                 }
                 else {
@@ -339,9 +321,6 @@ void ccEnemyW::action()
             break;
         case 8:
         case 9:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
 
             ccSetDist(&zoffs, 0.0f, 0.1f);
             break;

@@ -1,23 +1,15 @@
 #include "eeregs.h"
 #include "libdma.h"
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-#include "eekernel.h"
-#else
 #include "stdio.h"
-#endif
 
 #define BUS(d) ((volatile sceDmaChan*)(d))
 #define CHCR_WORD(d) (*(volatile unsigned int*)&(d)->chcr)
 
-#if defined(VERSION_US) || defined(VERSION_JP)
 extern sceDmaChan* dch[10];
 extern int sceDmaDebugMode;
 extern sceDmaEnv sceDmaCurrentEnv;
-#endif
 static void memclr(void*, int);
-#if defined(VERSION_US) || defined(VERSION_JP)
 int sceDmaDebug(int);
-#endif
 void* sceDmaPutStallAddr(void*);
 void sceDmaSendN(sceDmaChan*, void*, int);
 void sceDmaSendI(sceDmaChan*, void*, int);
@@ -29,18 +21,9 @@ int sceDmaWatch(sceDmaChan*, void*, int, int);
 unsigned int sceDmaPause(sceDmaChan*);
 int sceDmaRestart(sceDmaChan*, unsigned int);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-#define SYNC_TIMEOUT 0x1000000
-
-static char __ps2_libinfo__[16] __attribute__((aligned(8))) = "PsIIlibdma  2500";
-#endif
-
 sceDmaChan* dch[10] = { (sceDmaChan*)0x10008000, (sceDmaChan*)0x10009000, (sceDmaChan*)0x1000A000, (sceDmaChan*)0x1000B000, (sceDmaChan*)0x1000B400,
                         (sceDmaChan*)0x1000C000, (sceDmaChan*)0x1000C400, (sceDmaChan*)0x1000C800, (sceDmaChan*)0x1000D000, (sceDmaChan*)0x1000D400 };
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-sceDmaEnv sceDmaCurrentEnv __attribute__((section(".bss"), aligned(8)));
-#else
 int sceDmaDebugMode __attribute__((aligned(8))) = 0;
 static char __ps2_libinfo__[16] __attribute__((aligned(8))) = "PsIIlibdma  2400";
 static int isclr[10] __attribute__((aligned(8))) = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
@@ -72,52 +55,8 @@ static __inline__ void dmaTimeout(sceDmaChan* d)
             dmaTimeout(d);                                                                                                                                              \
         }                                                                                                                                                                \
     }
-#endif
 
 #define SET_CHCR(d, m, dir) ((d)->chcr.MOD = (m), (d)->chcr.DIR = (dir), (d)->chcr.STR = 1)
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-static void waitTransfer(sceDmaChan* d)
-{
-    int n = SYNC_TIMEOUT;
-
-    while (CHCR_WORD(d) & 0x100) {
-        if (--n < 0) {
-            scePrintf("libdma: sync timeout\n");
-            sceDmaPause(d);
-        }
-    }
-}
-
-static void waitAddress(sceDmaChan* d, void* addr, int timeout)
-{
-    int n = SYNC_TIMEOUT;
-
-    if (timeout != 0) {
-        n = timeout;
-    }
-
-    while ((upointer)BUS(d)->madr < (upointer)addr) {
-        if (--n < 0) {
-            scePrintf("libdma: sync timeout\n");
-            sceDmaPause(d);
-        }
-    }
-}
-
-// The DMA controller marks a scratchpad address with its top bit
-static void* getDmaAddress(void* addr)
-{
-    upointer address = (upointer)addr;
-
-    if (address >> 28 == 7) {
-        address &= 0x0FFFFFFF;
-        address |= 0x80000000;
-    }
-
-    return (void*)address;
-}
-#endif
 
 static void memclr(void* dest, int n)
 {
@@ -132,13 +71,6 @@ sceDmaChan* sceDmaGetChan(int id)
 {
     return (unsigned int)id < 10 ? dch[id] : 0;
 }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-static const int isclr[10] __attribute__((aligned(8))) = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
-static const unsigned char ststbl[10] __attribute__((aligned(8))) = { 0, 0, 0, 3, 0, 1, 0, 0, 2, 0 };
-static const unsigned char stdtbl[10] __attribute__((aligned(8))) = { 0, 1, 2, 0, 0, 0, 3, 0, 0, 0 };
-static const unsigned char mfdtbl[10] __attribute__((aligned(8))) = { 0, 2, 3, 0, 0, 0, 0, 0, 0, 0 };
-#endif
 
 int sceDmaReset(int mode)
 {
@@ -170,7 +102,6 @@ int sceDmaReset(int mode)
     return old;
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
 int sceDmaDebug(int mode)
 {
     int old = sceDmaDebugMode;
@@ -178,7 +109,6 @@ int sceDmaDebug(int mode)
     sceDmaDebugMode = mode;
     return old;
 }
-#endif
 
 int sceDmaPutEnv(sceDmaEnv* env)
 {
@@ -240,27 +170,18 @@ void* sceDmaPutStallAddr(void* addr)
 {
     void* old = (void*)*D_STADR;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    *D_STADR = (upointer)addr;
-#else
     if (addr != (void*)-1) {
         *D_STADR = (upointer)addr;
     }
-#endif
 
     return old;
 }
 
 void sceDmaSend(sceDmaChan* d, void* addr)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    addr = getDmaAddress(addr);
-    waitTransfer(d);
-#else
     int n = 0x1000000;
 
     DMA_WAIT(d, n);
-#endif
     if (BUS(d)->tadr != (void*)-1) {
         d->tadr = (sceDmaTag*)addr;
     }
@@ -271,14 +192,9 @@ void sceDmaSend(sceDmaChan* d, void* addr)
 
 void sceDmaSendN(sceDmaChan* d, void* addr, int size)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    addr = getDmaAddress(addr);
-    waitTransfer(d);
-#else
     int n = 0x1000000;
 
     DMA_WAIT(d, n);
-#endif
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
@@ -289,14 +205,9 @@ void sceDmaSendN(sceDmaChan* d, void* addr, int size)
 
 void sceDmaSendI(sceDmaChan* d, void* addr, int size)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    addr = getDmaAddress(addr);
-    waitTransfer(d);
-#else
     int n = 0x1000000;
 
     DMA_WAIT(d, n);
-#endif
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
@@ -307,27 +218,18 @@ void sceDmaSendI(sceDmaChan* d, void* addr, int size)
 
 void sceDmaRecv(sceDmaChan* d)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    waitTransfer(d);
-#else
     int n = 0x1000000;
 
     DMA_WAIT(d, n);
-#endif
     d->qwc = 0;
     SET_CHCR(d, 1, 0);
 }
 
 void sceDmaRecvN(sceDmaChan* d, void* addr, int size)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    addr = getDmaAddress(addr);
-    waitTransfer(d);
-#else
     int n = 0x1000000;
 
     DMA_WAIT(d, n);
-#endif
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
@@ -338,14 +240,9 @@ void sceDmaRecvN(sceDmaChan* d, void* addr, int size)
 
 void sceDmaRecvI(sceDmaChan* d, void* addr, int size)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    addr = getDmaAddress(addr);
-    waitTransfer(d);
-#else
     int n = 0x1000000;
 
     DMA_WAIT(d, n);
-#endif
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
@@ -360,15 +257,11 @@ int sceDmaSync(sceDmaChan* d, int mode, int timeout)
         return (CHCR_WORD(d) >> 8) & 1;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    waitTransfer(d);
-#else
     if (timeout == 0) {
         timeout = 0x1000000;
     }
 
     DMA_WAIT(d, timeout);
-#endif
     return 0;
 }
 
@@ -378,9 +271,6 @@ int sceDmaWatch(sceDmaChan* d, void* addr, int mode, int timeout)
         return (upointer)BUS(d)->madr < (upointer)addr;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    waitAddress(d, addr, timeout);
-#else
     if (timeout == 0) {
         timeout = 0x1000000;
     }
@@ -391,33 +281,12 @@ int sceDmaWatch(sceDmaChan* d, void* addr, int mode, int timeout)
             dmaTimeout(d);
         }
     }
-#endif
 
     return 0;
 }
 
 unsigned int sceDmaPause(sceDmaChan* d)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int intr = DIntr();
-    unsigned int enable = *D_ENABLER;
-    unsigned int chcr;
-
-    if ((enable & 0x10000) == 0) {
-        *D_ENABLEW = enable | 0x10000;
-    }
-
-    // Reading back makes sure the controller has stopped
-    (void)*D_CTRL;
-    chcr = CHCR_WORD(d);
-    CHCR_WORD(d) = chcr & 0xFFFFFEFF;
-    *D_ENABLEW = enable;
-    if (intr) {
-        EIntr();
-    }
-
-    return chcr;
-#else
     union {
         unsigned int word;
         tD_CHCR bits;
@@ -431,7 +300,6 @@ unsigned int sceDmaPause(sceDmaChan* d)
     CHCR_WORD(d) = chcr.word & 0xFFFFFEFF;
     *D_ENABLEW = 0;
     return chcr.word;
-#endif
 }
 
 int sceDmaRestart(sceDmaChan* d, unsigned int value)

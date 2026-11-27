@@ -1,41 +1,58 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\water.cpp"
 #include "libvu0.h"
 #include "math.h"
-#ifndef VERSION_JP
-#include "system/fade.h"
-#endif
 #include "system/libcc3d.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
 
-#pragma optimization_level 4
+namespace {
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
+struct WaterUVScratch {
+    int i;
+    float u;
+    float v;
+    int vertexNum;
+    ccModel* model;
+    ccMmat* mat;
+    ccModelDmaVertex* vertexData;
+    ccModelDmaST* stData;
+    sceVu0FVECTOR vec;
+    sceVu0FVECTOR wvec;
+    sceVu0IVECTOR svec;
+    sceVu0FVECTOR pos;
+    sceVu0FMATRIX wsMatrix;
+    float scale;
+};
+
+struct WaterUVClipScratch {
+    int i;
+    float u;
+    float v;
+    float l;
+    int vertexNum;
+    ccModel* model;
+    ccMmat* mat;
+    ccModelDmaVertex* vertexData;
+    ccModelDmaST* stData;
+    sceVu0FVECTOR vec;
+    sceVu0FVECTOR wvec;
+    sceVu0IVECTOR svec;
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR wp;
+    sceVu0FMATRIX wsMatrix;
+    float scale;
+};
+
+} // namespace
+
+// The texture window width. Its integer initializer keeps it a loaded object, not a folded literal.
+const float waterWidth = 512;
 
 void waterUVModifi(ccObj* obj)
 {
-    struct S {
-        int i;
-        float u;
-        float v;
-        int vertexNum;
-        ccModel* model;
-        ccMmat* mat;
-        ccModelDmaVertex* vertexData;
-        ccModelDmaST* stData;
-        sceVu0FVECTOR vec;
-        sceVu0FVECTOR wvec;
-        sceVu0IVECTOR svec;
-        sceVu0FVECTOR pos;
-        sceVu0FMATRIX wsMatrix;
-        float scale;
-    };
-    S* s;
+    WaterUVScratch* s;
     if (obj->CheckBoundingBox()) {
-        s = (S*)ccSpadAlloc(sizeof(S));
+        s = (WaterUVScratch*)ccSpadAlloc(sizeof(WaterUVScratch));
 
         sceVu0CopyVector(s->pos, obj->matrix[3]);
 
@@ -64,45 +81,23 @@ void waterUVModifi(ccObj* obj)
 
             s->u = s->svec[0] / 16;
             s->v = s->svec[1] / 16;
-#ifdef VERSION_JP
-            s->u -= 1792.0f;
+            s->u -= 2048.0f - waterWidth / 2.0f;
             s->v -= 1824.0f;
-
-            s->u /= 512.0f;
-            s->v /= 448.0f;
-#else
-            s->u -= 2048.0f - LAYER_W / 2.0f;
-#ifdef VERSION_PAL
-            s->v -= 1792.0f;
-#else
-            s->v -= 1824.0f;
-#endif
             if (s->u < 0.0f) {
                 s->u = 0.0f;
             }
-            else if (s->u > LAYER_W) {
-                s->u = LAYER_W;
+            else if (s->u > waterWidth) {
+                s->u = waterWidth;
             }
             if (s->v < 0.0f) {
                 s->v = 0.0f;
             }
-
-#ifdef VERSION_PAL
-            else if (s->v > 512.0f) {
-                s->v = 512.0f;
-            }
-
-            s->u /= LAYER_W;
-            s->v /= 512.0f;
-#else
             else if (s->v > 448.0f) {
                 s->v = 448.0f;
             }
 
-            s->u /= LAYER_W;
+            s->u /= waterWidth;
             s->v /= 448.0f;
-#endif
-#endif
 
             s->stData[s->i].s = 256.0f * s->u;
             s->stData[s->i].t = 256.0f * s->v;
@@ -117,30 +112,12 @@ void waterUVModifi(ccObj* obj)
 
 int waterUVModifi2(ccObj* obj, float* camPos, float clp)
 {
-    struct S {
-        int i;
-        float u;
-        float v;
-        float l;
-        int vertexNum;
-        ccModel* model;
-        ccMmat* mat;
-        ccModelDmaVertex* vertexData;
-        ccModelDmaST* stData;
-        sceVu0FVECTOR vec;
-        sceVu0FVECTOR wvec;
-        sceVu0IVECTOR svec;
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR wp;
-        sceVu0FMATRIX wsMatrix;
-        float scale;
-    };
-    S* s;
+    WaterUVClipScratch* s;
     if (!obj->CheckBoundingBox()) {
         return 0;
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (WaterUVClipScratch*)ccSpadAlloc(sizeof(WaterUVClipScratch));
 
     sceVu0CopyVector(s->pos, obj->matrix[3]);
     sceVu0SubVector(s->wp, camPos, s->pos);
@@ -177,45 +154,23 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
 
         s->u = s->svec[0] / 16;
         s->v = s->svec[1] / 16;
-#ifdef VERSION_JP
-        s->u -= 1792.0f;
+        s->u -= 2048.0f - waterWidth / 2.0f;
         s->v -= 1824.0f;
-
-        s->u /= 512.0f;
-        s->v /= 448.0f;
-#else
-        s->u -= 2048.0f - LAYER_W / 2.0f;
-#ifdef VERSION_PAL
-        s->v -= 1792.0f;
-#else
-        s->v -= 1824.0f;
-#endif
         if (s->u < 0.0f) {
             s->u = 0.0f;
         }
-        else if (s->u > LAYER_W) {
-            s->u = LAYER_W;
+        else if (s->u > waterWidth) {
+            s->u = waterWidth;
         }
         if (s->v < 0.0f) {
             s->v = 0.0f;
         }
-
-#ifdef VERSION_PAL
-        else if (s->v > 512.0f) {
-            s->v = 512.0f;
-        }
-
-        s->u /= LAYER_W;
-        s->v /= 512.0f;
-#else
         else if (s->v > 448.0f) {
             s->v = 448.0f;
         }
 
-        s->u /= LAYER_W;
+        s->u /= waterWidth;
         s->v /= 448.0f;
-#endif
-#endif
 
         s->stData[s->i].s = 256.0f * s->u;
         s->stData[s->i].t = 256.0f * s->v;

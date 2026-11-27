@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\bbs.h"
 #ifndef BBS_H
 #define BBS_H
 
@@ -32,7 +31,7 @@ public:
     void SetRange(int lmin, int lmax);
     void SetPos(int lpos);
 }; /* size 0x20 */
-typedef char check_size_ccScrollBar[sizeof(ccScrollBar) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccScrollBar) == 0x20);
 
 class ccThreadPage {
 public:
@@ -53,7 +52,7 @@ public:
         }
     }
 }; /* size 0x180 */
-typedef char check_size_ccThreadPage[sizeof(ccThreadPage) == 0x180 ? 1 : -1];
+static_assert(sizeof(ccThreadPage) == 0x180);
 
 class ccMsgPage {
 public:
@@ -91,9 +90,6 @@ public:
         msgLast = 0;
     }
 }; /* size 0x380 */
-#ifdef __MWERKS__
-typedef char check_size_ccMsgPage[sizeof(ccMsgPage) == 0x380 ? 1 : -1];
-#endif
 
 class ccWriteMsgPage {
 public:
@@ -125,9 +121,6 @@ public:
         bWrite = 0;
     }
 }; /* size 0x118 */
-#ifdef __MWERKS__
-typedef char check_size_ccWriteMsgPage[sizeof(ccWriteMsgPage) == 0x118 ? 1 : -1];
-#endif
 
 class ccScrollMark {
 public:
@@ -144,7 +137,7 @@ public:
         m_count = 0;
     }
 }; /* size 0x10 */
-typedef char check_size_ccScrollMark[sizeof(ccScrollMark) == 0x10 ? 1 : -1];
+static_assert(sizeof(ccScrollMark) == 0x10);
 
 class ccThBBSCtrl {
 public:
@@ -179,9 +172,6 @@ public:
     void SelectMessage();
     void ShowMessage();
 }; /* size 0x850 */
-#ifdef __MWERKS__
-typedef char check_size_ccThBBSCtrl[sizeof(ccThBBSCtrl) == 0x850 ? 1 : -1];
-#endif
 
 class ccBBSMsgObj {
 public:
@@ -208,7 +198,7 @@ public:
         return m_logicalindex;
     }
 }; /* size 0x480 */
-typedef char check_size_ccBBSMsgObj[sizeof(ccBBSMsgObj) == 0x480 ? 1 : -1];
+static_assert(sizeof(ccBBSMsgObj) == 0x480);
 
 class ccBBSThreadObj {
 public:
@@ -228,6 +218,6 @@ public:
         return m_logicalindex;
     }
 }; /* size 0x210 */
-typedef char check_size_ccBBSThreadObj[sizeof(ccBBSThreadObj) == 0x210 ? 1 : -1];
+static_assert(sizeof(ccBBSThreadObj) == 0x210);
 
 #endif

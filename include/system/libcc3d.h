@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\libcc3d.h"
 #ifndef LIBCC3D_H
 #define LIBCC3D_H
 
@@ -54,18 +53,12 @@ public:
     {
     }
 
-#ifdef VERSION_JP
-    virtual void Modify(ccDrawModelParam* param)
-    {
-    }
-#else
 #ifdef LIBCC3D_IMPL
     virtual void Modify(ccDrawModelParam* param);
 #else
     virtual void Modify(ccDrawModelParam* param)
     {
     }
-#endif
 #endif
 }; /* size 0x10 */
 
@@ -121,7 +114,7 @@ public:
         matCalcSW = 1;
     }
 }; /* size 0x90 */
-typedef char check_size_ccCoord[sizeof(ccCoord) == 0x90 ? 1 : -1];
+static_assert(sizeof(ccCoord) == 0x90);
 
 class ccClump : public ccCoord {
 public:
@@ -143,8 +136,8 @@ public:
     ccCoord* GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result);
 
     void Duplicate(unsigned int dup);
-    void ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check);
-    void ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check);
+    void ChangeClut(ccClutChunk* clut, ccMaterialChunk* mater);
+    void ChangeTex(ccTexChunk* tex, ccMaterialChunk* mater);
     void SetTransparency(float t);
     void SetHitMatrix(ccCoord* coord);
     void HitEnable();
@@ -152,21 +145,21 @@ public:
     void SetParent();
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void HitEnable(int type);
-    void SetHitMatrix(sceVu0FMATRIX lwMatrix);
+    void SetHitMatrix(sceVu0FMATRIX m);
     void SetShadowSw(int sw);
 }; /* size 0xa0 */
-typedef char check_size_ccClump[sizeof(ccClump) == 0xa0 ? 1 : -1];
+static_assert(sizeof(ccClump) == 0xa0);
 
 class ccLightGrp {
 public:
     /* 0x00 */ ccLight* begin;
     /* 0x04 */ ccLight* end;
 
-    void AddNext(ccLight* l1, ccLight* l2);
+    void AddNext(ccLight* prev, ccLight* light);
     void AddGrp(ccLight* light);
     void DelGrp(ccLight* light);
 }; /* size 0x8 */
-typedef char check_size_ccLightGrp[sizeof(ccLightGrp) == 0x8 ? 1 : -1];
+static_assert(sizeof(ccLightGrp) == 0x8);
 
 class ccDrawModelParam {
 public:
@@ -206,7 +199,7 @@ public:
     /* 0x198 */ ccTexChunk* texChunk;
     /* 0x19C */ ccBoneData* bone2Buff;
 }; /* size 0x1a0 */
-typedef char check_size_ccDrawModelParam[sizeof(ccDrawModelParam) == 0x1a0 ? 1 : -1];
+static_assert(sizeof(ccDrawModelParam) == 0x1a0);
 
 class ccDrawEnv {
 public:
@@ -273,7 +266,7 @@ public:
         lightGrp.DelGrp(l);
     }
 }; /* size 0xe0 */
-typedef char check_size_ccDrawEnv[sizeof(ccDrawEnv) == 0xe0 ? 1 : -1];
+static_assert(sizeof(ccDrawEnv) == 0xe0);
 
 class ccLightSetInfo {
 public:
@@ -281,7 +274,7 @@ public:
     /* 0x10 */ sceVu0FVECTOR normal;
     /* 0x20 */ float intensity;
 }; /* size 0x30 */
-typedef char check_size_ccLightSetInfo[sizeof(ccLightSetInfo) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccLightSetInfo) == 0x30);
 
 class ccLight : public ccCoord {
 public:
@@ -298,7 +291,7 @@ public:
     }
 
     ccLight(short typ, signed char pri);
-    ccLight(ccLightChunk* chunk, signed char pri);
+    ccLight(ccLightChunk* c, signed char pri);
     virtual ~ccLight();
     virtual int CheckRange(ccLightSetInfo*, float*)
     {
@@ -306,9 +299,6 @@ public:
     }
     /* 0xA4: vtable pointer */
 }; /* size 0xb0 */
-#ifdef __MWERKS__
-typedef char check_size_ccLight[sizeof(ccLight) == 0xb0 ? 1 : -1];
-#endif
 
 class ccDistantLight : public ccLight {
 public:
@@ -329,7 +319,7 @@ public:
         Init(c);
     }
 
-    int CheckRange(ccLightSetInfo* setInfo, float* pos);
+    int CheckRange(ccLightSetInfo* info, float* pos);
     void CalcDirc();
     void SetIntensity(float value)
     {
@@ -341,7 +331,7 @@ public:
         return color;
     }
 }; /* size 0xe0 */
-typedef char check_size_ccDistantLight[sizeof(ccDistantLight) == 0xe0 ? 1 : -1];
+static_assert(sizeof(ccDistantLight) == 0xe0);
 
 extern ccDistantLight defaultDistantLight;
 
@@ -370,13 +360,10 @@ public:
     }
 
     void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* setInfo, float* checkPos);
+    int CheckRange(ccLightSetInfo* info, float* pos);
     void SetFar(float e, float e2);
     void SetColor(unsigned int col, float rate);
 }; /* size 0xd0 */
-#ifdef __MWERKS__
-typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
-#endif
 
 class ccLightChunk : public ccChunkBasis {
 public:
@@ -407,7 +394,7 @@ public:
     }
 
     void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* setInfo, float* checkPos);
+    int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
 
 class ccSpotLight : public ccLight {
@@ -434,7 +421,7 @@ public:
     }
 
     void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* setInfo, float* checkPos);
+    int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
 
 extern float lightVector[4];
@@ -462,7 +449,7 @@ public:
     /* 0x00 */ sceVu0FVECTOR vertex[2];
     /* 0x20 */ sceVu0FVECTOR center;
 }; /* size 0x30 */
-typedef char check_size_ccBbox[sizeof(ccBbox) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccBbox) == 0x30);
 
 class ccModelDmaVertex {
 public:
@@ -470,7 +457,7 @@ public:
     /* 0x02 */ signed short y;
     /* 0x04 */ signed short z;
 }; /* size 0x6 */
-typedef char check_size_ccModelDmaVertex[sizeof(ccModelDmaVertex) == 0x6 ? 1 : -1];
+static_assert(sizeof(ccModelDmaVertex) == 0x6);
 
 class ccModelDmaNormal {
 public:
@@ -479,7 +466,7 @@ public:
     /* 0x02 */ signed char z;
     /* 0x03 */ signed char s;
 }; /* size 0x4 */
-typedef char check_size_ccModelDmaNormal[sizeof(ccModelDmaNormal) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccModelDmaNormal) == 0x4);
 
 class ccModelDmaColor {
 public:
@@ -488,14 +475,14 @@ public:
     /* 0x02 */ unsigned char b;
     /* 0x03 */ unsigned char a;
 }; /* size 0x4 */
-typedef char check_size_ccModelDmaColor[sizeof(ccModelDmaColor) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccModelDmaColor) == 0x4);
 
 class ccModelDmaST {
 public:
     /* 0x00 */ unsigned short s;
     /* 0x02 */ unsigned short t;
 }; /* size 0x4 */
-typedef char check_size_ccModelDmaST[sizeof(ccModelDmaST) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccModelDmaST) == 0x4);
 
 class ccMmat {
 public:
@@ -527,7 +514,7 @@ public:
         return material;
     }
 } __attribute__((aligned(16))); /* size 0x40 */
-typedef char check_size_ccMmat[sizeof(ccMmat) == 0x40 ? 1 : -1];
+static_assert(sizeof(ccMmat) == 0x40);
 
 class ccModel {
 public:
@@ -580,7 +567,7 @@ public:
     void SetHitMatrix(ccCoord* coord);
     void SetHitMatrix(float m[4][4]);
 }; /* size 0x40 */
-typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
+static_assert(sizeof(ccModel) == 0x40);
 
 class ccShadowModel : public ccModel {
 public:
@@ -617,7 +604,7 @@ public:
     int CheckBoundingBox();
     ~ccObj();
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
-    void Draw(float tp);
+    void Draw(float t);
     ccObj()
     {
     }
@@ -628,11 +615,7 @@ public:
         Init(chunk, boneObjTbl, boneObjNum);
     }
 
-#ifdef VERSION_JP
-    ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
-#else
     ccObj(ccObjChunk* chunk, ccCoordChunk* coord, ccCoord** boneObjTbl, unsigned int boneObjNum);
-#endif
     ccObj(ccObj& orig);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Duplicate(unsigned int dup);
@@ -646,7 +629,7 @@ public:
         }
     }
 }; /* size 0xb0 */
-typedef char check_size_ccObj[sizeof(ccObj) == 0xb0 ? 1 : -1];
+static_assert(sizeof(ccObj) == 0xb0);
 
 extern ccDrawEnv* cc3d;
 
@@ -672,7 +655,7 @@ public:
     /* 0x00 */ signed short x;
     /* 0x02 */ signed short y;
 }; /* size 0x4 */
-typedef char check_size_ccBuffPos[sizeof(ccBuffPos) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccBuffPos) == 0x4);
 
 class ccClutChunkDesc {
 public:
@@ -681,7 +664,7 @@ public:
     /* 0x03 */ unsigned char psm;
     /* 0x04 */ ccBuffPos pos;
 }; /* size 0x8 */
-typedef char check_size_ccClutChunkDesc[sizeof(ccClutChunkDesc) == 0x8 ? 1 : -1];
+static_assert(sizeof(ccClutChunkDesc) == 0x8);
 
 class ccTexChunkDesc {
 public:
@@ -693,7 +676,7 @@ public:
     /* 0x06 */ unsigned char aref;
     /* 0x08 */ ccBuffPos pos[4];
 }; /* size 0x18 */
-typedef char check_size_ccTexChunkDesc[sizeof(ccTexChunkDesc) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccTexChunkDesc) == 0x18);
 
 class ccClutChunk : public ccChunkBasis {
 public:
@@ -722,7 +705,7 @@ public:
     void SetBuffAdrs(short fx, short fy);
     void SetBuffAdrs(short adrs);
 }; /* size 0x28 */
-typedef char check_size_ccClutChunk[sizeof(ccClutChunk) == 0x28 ? 1 : -1];
+static_assert(sizeof(ccClutChunk) == 0x28);
 
 class ccClutRoll {
 public:
@@ -735,7 +718,7 @@ public:
     ~ccClutRoll();
     void ClearRollRange();
 }; /* size 0x10 */
-typedef char check_size_ccClutRoll[sizeof(ccClutRoll) == 0x10 ? 1 : -1];
+static_assert(sizeof(ccClutRoll) == 0x10);
 
 class ccTexChunk : public ccChunkBasis {
 public:
@@ -769,9 +752,9 @@ public:
     void SetBltData(ccTexChunkDesc* desc);
     void DelBltData();
     void SetBuffAdrs(short* buffAdrs);
-    void SetBuffAdrs(ccBuffPos* buffPos);
+    void SetBuffAdrs(ccBuffPos* pos);
 }; /* size 0x48 */
-typedef char check_size_ccTexChunk[sizeof(ccTexChunk) == 0x48 ? 1 : -1];
+static_assert(sizeof(ccTexChunk) == 0x48);
 
 class ccEffUVPat {
 public:
@@ -817,7 +800,7 @@ public:
     // Queues the texture and CLUT uploads ahead of tag
     void MakePacketLoadData(ccLayer* layer, _sceDmaTag* tag);
 }; /* size 0xc */
-typedef char check_size_ccTex[sizeof(ccTex) == 0xc ? 1 : -1];
+static_assert(sizeof(ccTex) == 0xc);
 
 class ccMaterialChunk : public ccChunkBasis {
 public:
@@ -827,7 +810,7 @@ public:
     /* 0x14 */ unsigned short cropU;
     /* 0x16 */ unsigned short cropV;
 }; /* size 0x18 */
-typedef char check_size_ccMaterialChunk[sizeof(ccMaterialChunk) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccMaterialChunk) == 0x18);
 
 class ccMaterial {
 public:
@@ -860,7 +843,7 @@ public:
         Init(chunk);
     }
 }; /* size 0x18 */
-typedef char check_size_ccMaterial[sizeof(ccMaterial) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccMaterial) == 0x18);
 
 class ccEff {
 public:
@@ -891,7 +874,7 @@ public:
     }
 
     ccEff(class ccStream* stream, const char* name, int n);
-    void Init(ccEffChunk* chunk, int fogSw);
+    void Init(ccEffChunk* chunk, int n);
     int GetPrim()
     {
         return prim;
@@ -902,21 +885,21 @@ public:
         prim = value;
     }
 
-    void Draw(float* pos, unsigned short patNum);
-    void Draw(unsigned short patNum);
-    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+    void Draw(float* pos, unsigned short frame);
+    void Draw(unsigned short frame);
+    void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
     ccEff()
     {
     }
 
-    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk);
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void SetBlendType(int type);
     int GetPatNum()
     {
         return patNum;
     }
 }; /* size 0x70 */
-typedef char check_size_ccEff[sizeof(ccEff) == 0x70 ? 1 : -1];
+static_assert(sizeof(ccEff) == 0x70);
 
 class ccBltGrpTexList {
 public:
@@ -967,7 +950,7 @@ public:
     void UnlockBlt();
     void MakePacketLoadData(ccLayer* layer);
 }; /* size 0x38 */
-typedef char check_size_ccBltGrpChunk[sizeof(ccBltGrpChunk) == 0x38 ? 1 : -1];
+static_assert(sizeof(ccBltGrpChunk) == 0x38);
 
 class ccMmatChunk : public ccChunkBasis {
 public:
@@ -1013,7 +996,7 @@ public:
 class ccCamChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccCamChunk* next;
-}; /* size 0xC */
+}; /* size 0x10 */
 
 class ccVertexMinMum {
 public:

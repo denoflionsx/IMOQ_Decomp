@@ -1,5 +1,5 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\lattice.cpp"
 #include "stdlib.h"
+#include <iterator>
 #include "source/lattice.h"
 #include "source/player.h"
 #include "source/world_man.h"
@@ -7,7 +7,18 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
-#include "source/timing.h"
+
+namespace {
+
+struct LatticePacketScratch {
+    ccQW* pack;
+    ccQW v1;
+    ccQW v2;
+    ccQW c;
+    sceVu0FVECTOR tp;
+};
+
+} // namespace
 
 // Unused
 static unsigned long latticeGIFtag1[2];
@@ -15,7 +26,10 @@ static ulong latticeGIFtag2[2] = { 0x44, 0x42 };
 static ulong latticeGIFtag3[2] = { 0x4026400000008000, 0x5151 };
 static ulong latticeGIFtag11[2] = { 0x3000000000000001, 0xEEE };
 // Red and green share the first word, blue and alpha the second
-#define LATTICE_RGBA(r, g, b, a) { (ulong)(g) << 32 | (r), (ulong)(a) << 32 | (b) }
+#define LATTICE_RGBA(r, g, b, a)                                                                                                                                         \
+    {                                                                                                                                                                    \
+        (ulong)(g) << 32 | (r), (ulong)(a) << 32 | (b)                                                                                                                   \
+    }
 static ulong latticeAttributeColorTable[8][2] = {
     LATTICE_RGBA(0xF0, 0xF0, 0xF0, 0x80), LATTICE_RGBA(0x00, 0xF0, 0xF0, 0x80), LATTICE_RGBA(0xF0, 0x80, 0x00, 0x80), LATTICE_RGBA(0x00, 0x00, 0xF0, 0x80),
     LATTICE_RGBA(0xF0, 0x00, 0x00, 0x80), LATTICE_RGBA(0x00, 0xF0, 0x00, 0x80), LATTICE_RGBA(0xF0, 0xF0, 0x00, 0x80), LATTICE_RGBA(0xF0, 0x00, 0xF0, 0x80),
@@ -83,23 +97,15 @@ void ccLattice::ClearCnt()
     }
 }
 
-// FAKEMATCH: bound assignment
 void ccLattice::MakePacket(int x, int a, int b, int k)
 {
-    struct S {
-        ccQW* pack;
-        ccQW v1;
-        ccQW v2;
-        ccQW c;
-        sceVu0FVECTOR tp;
-    };
-    S* s;
+    LatticePacketScratch* s;
     int ptr;
     int n;
     unsigned int kick;
     kick = 0;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (LatticePacketScratch*)ccSpadAlloc(sizeof(LatticePacketScratch));
 
     if (vertex[x].calcFlag[a]) {
         sceVu0CopyVector(s->v1.fv, (float*)vertex[x].pos2[a]);
@@ -123,7 +129,7 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
         sortZ += vertex[x].pos[b][2];
     }
 
-    if (s->v1.ui32[2] > (unsigned)(ptr = -1) || s->v1.i32[2] < 0 || s->v2.i32[2] < 0) {
+    if (s->v1.i32[2] < 0 || s->v2.i32[2] < 0) {
         kick = 0x8000;
     }
 
@@ -135,16 +141,9 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     if (abs(s->v1.i32[0]) > 0x2800 || abs(s->v1.i32[1]) > 0x2400 || abs(s->v2.i32[0]) > 0x2800 || abs(s->v2.i32[1]) > 0x2400) {
         kick = 0x8000;
     }
-
-#ifdef VERSION_PAL
-    if (vertex[x].cnt < 5 * 5 / 6) {
-        n = alpha * vertex[x].cnt / (5 * 5 / 6);
-    }
-#else
     if (vertex[x].cnt < 5) {
         n = alpha * vertex[x].cnt / 5;
     }
-#endif
     else {
         n = alpha;
     }
@@ -269,8 +268,7 @@ void ccLattice::NextVertex()
             tail = maxX - 1;
         }
     }
-
-    vertex[head].cnt = GAME_FRAMES(6);
+    vertex[head].cnt = 6;
 
     if (!iFlag) {
         if ((n = ++iNum) >= 16) {
@@ -334,7 +332,7 @@ void ccLattice::Disp()
 
     ccLayer::active = alp;
 
-    for (i = 0, j = 0; i < 16; i++) {
+    for (i = 0, j = 0; i < std::size(vertex); i++) {
         if (vertex[i].cnt > 0) {
             if (--vertex[i].cnt <= 0) {
                 vertex[i].cnt = 0;
@@ -349,7 +347,7 @@ void ccLattice::Disp()
         }
     }
 
-    if (j == 16 && head != tail) {
+    if (j == std::size(vertex) && head != tail) {
         tail = head;
     }
 }

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\common.cpp"
 
 #include "stdlib.h"
 #include "math.h"
@@ -47,10 +46,6 @@ short expCalcTbl[21] = { 1, 2, 3, 4, 6, 8, 13, 28, 40, 50, 60, 70, 80, 100, 130,
 // Unused
 int drainItemRate[11][3];
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
-
 ccChar::ccChar()
 {
     cmndLink = 0;
@@ -96,7 +91,8 @@ ccChar::~ccChar()
     ccDeleteCmnd(this);
 
     if (conditionEffect) {
-        delete conditionEffect;
+        deleteConditionEffect(static_cast<ccConditionEffect*>(conditionEffect));
+        conditionEffect = nullptr;
     }
 }
 
@@ -357,16 +353,11 @@ void ccChar::SetBaseParam(ccBossParamData* d, ccBossParam* b)
 void ccChar::CalcReal(int flag)
 {
     if (base->type & 7) {
-#ifdef VERSION_JP
-        ccSpcParam* b;
-#endif
         ccEquipmentParam* eq;
         ccCharParamElement* elm;
         ccCharParamElement* real;
         ccCharParamElement* tune;
-#ifndef VERSION_JP
         ccSpcParam* b;
-#endif
 
         b = (ccSpcParam*)GetPersonality();
         elm = &b->elm;
@@ -636,20 +627,12 @@ void ccChar::ConditionTimeCount()
 
     if (condition.speed > 0) {
         if (!--condition.speed) {
-#ifdef VERSION_PAL
-            condition.speedValue = 1.2f;
-#else
             condition.speedValue = 1.0f;
-#endif
         }
     }
     else if (condition.speed < 0) {
         condition.speed = 0;
-#ifdef VERSION_PAL
-        condition.speedValue = 1.2f;
-#else
         condition.speedValue = 1.0f;
-#endif
     }
 
     int sv;
@@ -849,11 +832,7 @@ void ccChar::ClearCondition()
     condition.regeneHP = 0;
     condition.regeneSP = 0;
     condition.speed = 0;
-#ifdef VERSION_PAL
-    condition.speedValue = 1.2f;
-#else
     condition.speedValue = 1.0f;
-#endif
 
     condition.hold = 0;
 
@@ -920,15 +899,11 @@ void ccRestoreSpcCondition(ccChar* ch)
     ccStoreCondition* con;
     ccSpcParam* param;
 
-#ifdef VERSION_JP
-    if (!(game->area == 1 && game->GetField() == 13 && saveData->eventStatus[39] == 1)) {
-#else
     if (game->area == 1 && game->GetField() == 13 && saveData->eventStatus[39] == 1) {
         ch->HP = ch->maxHP;
         ch->SP = ch->maxSP;
     }
     else {
-#endif
         if (game->area != 0 && game->areaPrev != -1) {
             con = storeCondition;
 
@@ -948,21 +923,13 @@ void ccRestoreSpcCondition(ccChar* ch)
     }
 }
 
-#ifndef VERSION_JP
-#pragma opt_propagation off
-#endif
 void ccClearSpcCondition()
 {
     int i;
     int id;
-#ifndef VERSION_JP
     int df;
-#endif
     ccSpcChar* ch;
     ccCondition* con;
-#ifdef VERSION_JP
-    int df;
-#endif
     ccSpcConditionEffectOFF();
 
     for (i = 0; i < 21; i++) {
@@ -986,10 +953,6 @@ void ccClearSpcCondition()
         }
     }
 }
-
-#ifndef VERSION_JP
-#pragma opt_propagation on
-#endif
 
 int ccChar::CheckLevelUp()
 {
@@ -1111,32 +1074,6 @@ void ccChar::LevelDown()
     }
 }
 
-// Keep the arithmetic in the caller for register allocation.
-#define APPLY_ELEMENT_DAMAGE(mask, attribute, damage)                   \
-    if (sk->type & (mask)) {                                            \
-        if (sat->attribute) {                                           \
-            d0 = (sat->attribute + bat->attribute) / 10;                \
-            d1 = tat->attribute / 10;                                   \
-            if (d0 <= 0) {                                              \
-                d0 = 1;                                                 \
-            }                                                           \
-            if (d1 <= 0) {                                              \
-                d1 = 1;                                                 \
-            }                                                           \
-            damage = d0 * d0 / (d1 * 2);                                \
-        }                                                               \
-        if (damage < 0) {                                               \
-            damage = 0;                                                 \
-        }                                                               \
-        else if (tat->attribute >= 999) {                               \
-            rectemp = damage / 10;                                      \
-            if (rectemp <= 0) {                                         \
-                rectemp = 1;                                            \
-            }                                                           \
-            rec += rectemp;                                             \
-        }                                                               \
-    }
-
 int ccChar::CalcBattleDamage(ccChar* t, int s, float mag, int h)
 {
     return CalcBattleDamage(t, ccGetSkillParam(s), mag, h);
@@ -1189,26 +1126,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     }
 
     dmg = -1;
-#ifdef VERSION_JP
-    hit = h;
-    if (hit < 0) {
-        hit = rand() % 101;
-    }
-    else if (!hit) {
-        hit = 100;
-    }
-#else
     if (h < 0) {
         hit = rand() % 101;
     }
     else if (!h) {
         hit = 100;
     }
-#endif
     else {
-#ifndef VERSION_JP
         hit = h;
-#endif
         h = -1;
     }
 
@@ -1371,12 +1296,173 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     dmg = 1;
                 }
 
-                APPLY_ELEMENT_DAMAGE(0x4, soil, asodmg);
-                APPLY_ELEMENT_DAMAGE(0x8, water, awadmg);
-                APPLY_ELEMENT_DAMAGE(0x10, fire, afidmg);
-                APPLY_ELEMENT_DAMAGE(0x20, wind, awidmg);
-                APPLY_ELEMENT_DAMAGE(0x40, thunder, athdmg);
-                APPLY_ELEMENT_DAMAGE(0x80, dark, adadmg);
+                if (sk->type & 0x4) {
+                    if (sat->soil) {
+                        d0 = (sat->soil + bat->soil) / 10;
+                        d1 = tat->soil / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        asodmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (asodmg < 0) {
+                        asodmg = 0;
+                    }
+                    else if (tat->soil >= 999) {
+                        rectemp = asodmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
+
+                if (sk->type & 0x8) {
+                    if (sat->water) {
+                        d0 = (sat->water + bat->water) / 10;
+                        d1 = tat->water / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        awadmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (awadmg < 0) {
+                        awadmg = 0;
+                    }
+                    else if (tat->water >= 999) {
+                        rectemp = awadmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
+
+                if (sk->type & 0x10) {
+                    if (sat->fire) {
+                        d0 = (sat->fire + bat->fire) / 10;
+                        d1 = tat->fire / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        afidmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (afidmg < 0) {
+                        afidmg = 0;
+                    }
+                    else if (tat->fire >= 999) {
+                        rectemp = afidmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
+
+                if (sk->type & 0x20) {
+                    if (sat->wind) {
+                        d0 = (sat->wind + bat->wind) / 10;
+                        d1 = tat->wind / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        awidmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (awidmg < 0) {
+                        awidmg = 0;
+                    }
+                    else if (tat->wind >= 999) {
+                        rectemp = awidmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
+
+                if (sk->type & 0x40) {
+                    if (sat->thunder) {
+                        d0 = (sat->thunder + bat->thunder) / 10;
+                        d1 = tat->thunder / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        athdmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (athdmg < 0) {
+                        athdmg = 0;
+                    }
+                    else if (tat->thunder >= 999) {
+                        rectemp = athdmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
+
+                if (sk->type & 0x80) {
+                    if (sat->dark) {
+                        d0 = (sat->dark + bat->dark) / 10;
+                        d1 = tat->dark / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        adadmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (adadmg < 0) {
+                        adadmg = 0;
+                    }
+                    else if (tat->dark >= 999) {
+                        rectemp = adadmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
 
                 dmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + dmg;
                 dmg = dmg * sk->dmgRate / 100;
@@ -1591,12 +1677,173 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     dmg = 1;
                 }
 
-                APPLY_ELEMENT_DAMAGE(0x4, soil, asodmg);
-                APPLY_ELEMENT_DAMAGE(0x8, water, awadmg);
-                APPLY_ELEMENT_DAMAGE(0x10, fire, afidmg);
-                APPLY_ELEMENT_DAMAGE(0x20, wind, awidmg);
-                APPLY_ELEMENT_DAMAGE(0x40, thunder, athdmg);
-                APPLY_ELEMENT_DAMAGE(0x80, dark, adadmg);
+                if (sk->type & 0x4) {
+                    if (sat->soil) {
+                        d0 = (sat->soil + bat->soil) / 10;
+                        d1 = tat->soil / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        asodmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (asodmg < 0) {
+                        asodmg = 0;
+                    }
+                    else if (tat->soil >= 999) {
+                        rectemp = asodmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
+
+                if (sk->type & 0x8) {
+                    if (sat->water) {
+                        d0 = (sat->water + bat->water) / 10;
+                        d1 = tat->water / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        awadmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (awadmg < 0) {
+                        awadmg = 0;
+                    }
+                    else if (tat->water >= 999) {
+                        rectemp = awadmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
+
+                if (sk->type & 0x10) {
+                    if (sat->fire) {
+                        d0 = (sat->fire + bat->fire) / 10;
+                        d1 = tat->fire / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        afidmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (afidmg < 0) {
+                        afidmg = 0;
+                    }
+                    else if (tat->fire >= 999) {
+                        rectemp = afidmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
+
+                if (sk->type & 0x20) {
+                    if (sat->wind) {
+                        d0 = (sat->wind + bat->wind) / 10;
+                        d1 = tat->wind / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        awidmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (awidmg < 0) {
+                        awidmg = 0;
+                    }
+                    else if (tat->wind >= 999) {
+                        rectemp = awidmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
+
+                if (sk->type & 0x40) {
+                    if (sat->thunder) {
+                        d0 = (sat->thunder + bat->thunder) / 10;
+                        d1 = tat->thunder / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        athdmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (athdmg < 0) {
+                        athdmg = 0;
+                    }
+                    else if (tat->thunder >= 999) {
+                        rectemp = athdmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
+
+                if (sk->type & 0x80) {
+                    if (sat->dark) {
+                        d0 = (sat->dark + bat->dark) / 10;
+                        d1 = tat->dark / 10;
+                        if (d0 <= 0) {
+                            d0 = 1;
+                        }
+
+                        if (d1 <= 0) {
+                            d1 = 1;
+                        }
+
+                        adadmg = d0 * d0 / (d1 * 2);
+                    }
+
+                    if (adadmg < 0) {
+                        adadmg = 0;
+                    }
+                    else if (tat->dark >= 999) {
+                        rectemp = adadmg / 10;
+                        if (rectemp <= 0) {
+                            rectemp = 1;
+                        }
+
+                        rec += rectemp;
+                    }
+                }
 
                 dmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + dmg;
                 dmg = dmg * sk->dmgRate / 100;
@@ -1721,8 +1968,6 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     return dmg;
 }
 
-#undef APPLY_ELEMENT_DAMAGE
-
 void ccChar::DispConditionEffect()
 {
     int selectEffect;
@@ -1795,24 +2040,6 @@ void ccChar::DispConditionEffect()
     }
 
     if (condition.speed) {
-#ifdef VERSION_PAL
-        if (!(condition.speedValue <= 1.2f)) {
-            if (conditionNum == 22) {
-                goto keepEffect;
-            }
-            if (selectEffect == -1) {
-                selectEffect = 22;
-            }
-        }
-        if (condition.speedValue < 1.2f) {
-            if (conditionNum == 2) {
-                goto keepEffect;
-            }
-            if (selectEffect == -1) {
-                selectEffect = 2;
-            }
-        }
-#else
         if (!(condition.speedValue <= 1.0f)) {
             if (conditionNum == 22) {
                 goto keepEffect;
@@ -1829,7 +2056,6 @@ void ccChar::DispConditionEffect()
                 selectEffect = 2;
             }
         }
-#endif
     }
 
     if (base->type & 7) {
@@ -2766,19 +2992,11 @@ inline void ReduceErosion(ccSaveData* data, int erosion)
     }
 }
 
-#ifdef VERSION_JP
-inline void AddExperience(ccCharBaseParam* base, int exp)
-{
-    exp += base->exp;
-    base->exp = exp;
-}
-#else
 inline void AddExperience(ccChar* c, int exp)
 {
     exp += c->base->exp;
     c->base->exp = exp;
 }
-#endif
 
 void ccExpDistributor(short lv)
 {
@@ -2806,11 +3024,7 @@ void ccExpDistributor(short lv)
                 }
 
                 exp = expCalcTbl[10 + dlv];
-#ifdef VERSION_JP
-                AddExperience(pc->base, exp);
-#else
                 AddExperience(pc, exp);
-#endif
                 sceVu0CopyVector(pos, pc->pos);
                 ccEntryFlyFontNewExp(19, exp, pos, pc);
             }
@@ -2819,11 +3033,7 @@ void ccExpDistributor(short lv)
             sp = saveData->GetSpcParam(i);
             if (sp->base.level < 99) {
                 int dlv;
-#ifdef VERSION_JP
-                int exp;
-#else
                 short exp;
-#endif
 
                 dlv = lv - sp->base.level;
                 if (dlv < -10) {

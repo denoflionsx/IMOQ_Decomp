@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\audio.cpp"
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"
@@ -6,17 +5,10 @@
 #include "source/MediaTbl.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-#include "source/menuwin.h"
-#endif
 #include "source/message.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/stream.h"
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-#include "source/strdemo.h"
-#include "source/strmsg.h"
-#endif
 #include "source/wavetbl.h"
 #include "system/fade.h"
 #include "system/font.h"
@@ -30,48 +22,6 @@
 
 static void BgmRead(void* data);
 static void ccThStrLock(void* data);
-
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-
-#pragma stale_hascall(0, 0, 1)
-#elif defined(VERSION_PAL)
-static slong demoStrNum;
-static slong demoFrame;
-
-// Two movies lack subtitle marks in their streams: their last lines go by frame count
-static slong AdjustDemoMsg(slong msg)
-{
-    demoFrame++;
-
-    if (msg == -1) {
-        if (demoStrNum == 16 && demoFrame == 682) {
-            msg = 5;
-        }
-        else if (demoStrNum == 16 && demoFrame == 711) {
-            msg = -2;
-        }
-    }
-
-    if (demoStrNum == 16 && demoFrame == 739) {
-        msg = -1;
-    }
-
-    if (demoStrNum == 30) {
-        if (demoFrame == 680) {
-            msg = -1;
-        }
-        else if (demoFrame == 682) {
-            msg = 4;
-        }
-        else if (demoFrame == 731) {
-            msg = -2;
-        }
-    }
-
-    return msg;
-}
-#endif
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
@@ -179,16 +129,6 @@ int Audio_control::MainAudio_control()
         }
         Wavelist();
     case 3:
-#ifdef VERSION_JP
-        // FAKEMATCH
-        TempAccesmode = Accesmode;
-#else
-        // FAKEMATCH: prevent MWCC 3.0b38 from jump-threading case 3 past 0x4149b0
-        {
-            int x = Accesmode ? 1 : 2;
-            (void)x;
-        }
-#endif
         break;
     case 6:
 
@@ -243,7 +183,7 @@ Audio_control::Audio_control()
     Numremit = 10;
     shiftRemit = 7;
     UpRemit = 2;
-    RepeatCount = GAME_FRAMES(30);
+    RepeatCount = 30;
 
     ResetData();
 }
@@ -328,17 +268,10 @@ void Audio_control::SetData()
     ScrLayer->SetFrame(Tmpsize.x, Tmpsize.y, Tmpsize.wid, Tmpsize.hi);
 
     mask->SetDrawLayer(layer);
-#ifdef VERSION_PAL
-    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
-
-    scrmask->SetDrawLayer(ScrLayer);
-    scrmask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
-#else
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
 
     scrmask->SetDrawLayer(ScrLayer);
     scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
-#endif
 }
 
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
@@ -393,11 +326,11 @@ void Audio_control::AddWaveList()
             break;
         }
 
-        // The original track at Default_WAVE_NUM is appended last, after the tracks that follow it.
-        if (checkListNo != Default_WAVE_NUM) {
+        // The original track at MAX_WAVE_NUM is appended last, after the tracks that follow it.
+        if (checkListNo != MAX_WAVE_NUM) {
             Flg = BgmOn(saveData, checkListNo);
 
-            if (checkListNo < MAX_WAVE_NUM && Flg) {
+            if (checkListNo < MAX_WAVE_LIST_NUM && Flg) {
                 WaveList.push_back(&Wave[checkListNo]);
                 WaveNumber = WaveList.size();
             }
@@ -406,7 +339,7 @@ void Audio_control::AddWaveList()
         checkListNo++;
     }
 
-    WaveList.push_back(&Wave[Default_WAVE_NUM]);
+    WaveList.push_back(&Wave[MAX_WAVE_NUM]);
     WaveNumber = WaveList.size();
 }
 
@@ -449,10 +382,6 @@ void Audio_control::AddStrList()
     }
 }
 
-static const char* _KeepAudioStrings(int i)
-{
-    return i == 0 ? STR_STR_MODE : (i == 1 ? STR_SND_MODE : "#G");
-}
 static inline signed char ClearFlagOf(ccSaveData* s)
 {
     return s->clearFlag;
@@ -515,22 +444,10 @@ int Audio_control::SelectMode()
         Infokanji[1].Disp(STR_STR_MODE);
         TimeAlphaCurDraw(21, 65, 0);
 
-#ifdef VERSION_PAL
-        Infokanji[2].SetPos(162.0f, 140.0f);
-        Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 5));
-
-        Infokanji[3].SetPos(162.0f, 157.0f);
-#elif defined(VERSION_US)
         Infokanji[2].SetPos(165.0f, 140.0f);
         Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 5));
 
         Infokanji[3].SetPos(165.0f, 157.0f);
-#else
-        Infokanji[2].SetPos(159.0f, 140.0f);
-        Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 5));
-
-        Infokanji[3].SetPos(159.0f, 157.0f);
-#endif
         Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 6));
 
         break;
@@ -546,58 +463,23 @@ int Audio_control::SelectMode()
         TimeAlphaCurDraw(21, 100, 0);
 
         if (ClearFlagOf(saveData) >= volumeNum) {
-#ifdef VERSION_PAL
-            Infokanji[2].SetPos(162.0f, 140.0f);
-            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 3));
-
-            Infokanji[3].SetPos(162.0f, 157.0f);
-#elif defined(VERSION_US)
             Infokanji[2].SetPos(165.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 3));
 
             Infokanji[3].SetPos(165.0f, 157.0f);
-#else
-            Infokanji[2].SetPos(159.0f, 140.0f);
-            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 3));
-
-            Infokanji[3].SetPos(159.0f, 157.0f);
-#endif
             Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 4));
         }
 
         else if (saveData->parodyFlag) {
-#ifdef VERSION_PAL
-            Infokanji[2].SetPos(162.0f, 140.0f);
-            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 9));
-
-            Infokanji[3].SetPos(162.0f, 157.0f);
-#elif defined(VERSION_US)
             Infokanji[2].SetPos(165.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 9));
 
             Infokanji[3].SetPos(165.0f, 157.0f);
-#else
-            Infokanji[2].SetPos(159.0f, 140.0f);
-            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 9));
-
-            Infokanji[3].SetPos(159.0f, 157.0f);
-#endif
             Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 10));
         }
         else {
             dec2sjis(volumeNum, NO, 2, 0);
 
-#ifdef VERSION_PAL
-            Infokanji[2].SetPos(162.0f, 140.0f);
-            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 0));
-
-            strcpy(STR, ccKanjiStrSeparate(STR_STR_LOCK, 1));
-            strcat(STR, NO);
-            strcat(STR, ccKanjiStrSeparate(STR_STR_LOCK, 2));
-
-            Infokanji[3].SetPos(162.0f, 157.0f);
-            Infokanji[3].Disp(STR);
-#elif defined(VERSION_US)
             Infokanji[2].SetPos(165.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 0));
 
@@ -607,17 +489,6 @@ int Audio_control::SelectMode()
 
             Infokanji[3].SetPos(165.0f, 157.0f);
             Infokanji[3].Disp(STR);
-#else
-            strcpy(STR, STR_STR_LOCK);
-            strcat(STR, NO);
-            strcat(STR, ccKanjiStrSeparate(STR_STR_LOCK, 1));
-
-            Infokanji[2].SetPos(159.0f, 140.0f);
-            Infokanji[2].Disp(STR);
-
-            Infokanji[3].SetPos(159.0f, 157.0f);
-            Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 2));
-#endif
         }
         break;
     }
@@ -647,21 +518,6 @@ void Audio_control::StartStream()
 {
     if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         if (StrNumList[listNO] <= ClearFlg) {
-#ifdef VERSION_KR
-            if (saveData->voice == 1 && StrNumList[listNO] < 4) {
-                ccTscb* tsm = ccStartThread(ccThStrLock, 2, 0x800);
-                tsm->mask |= 2;
-                dtMenu->openReqNum = 7;
-                return;
-            }
-#elif defined(VERSION_US) || defined(VERSION_PAL)
-            if (!saveData->voice && StrNumList[listNO] < 4) {
-                ccTscb* tsm = ccStartThread(ccThStrLock, 2, 0x800);
-                tsm->mask |= 2;
-                dtMenu->openReqNum = 7;
-                return;
-            }
-#endif
             PreviewCount = 0;
             scFadeDef->EntryFlash3(30, 1, 1, 0x80000000);
             game->enableReset = 0;
@@ -680,54 +536,11 @@ void Audio_control::StartStream()
     }
 }
 
-static void ccThStrLock(void* data)
-{
-    ccTscb* tsm = (ccTscb*)data;
-    ccSeOn(16);
-    {
-        char* s1 = ccKanjiStrSeparate(STR_STR_LOCK, 12);
-        ccMsg->ChangeInfo(ccKanjiStrSeparate(STR_STR_LOCK, 11), s1, 0, 0, -1, -1);
-    }
-    tsm->Breath(5);
-    while (!ccMsg->Check(0)) {
-        tsm->Breath(1);
-    }
-    {
-        char* s2;
-        char* s1;
-        s1 = ccKanjiStrSeparate(STR_STR_LOCK, 15);
-        s2 = ccKanjiStrSeparate(STR_STR_LOCK, 14);
-        ccMsg->ChangeInfo(ccKanjiStrSeparate(STR_STR_LOCK, 13), s2, s1, 0, -1, -1);
-    }
-    tsm->Breath(5);
-    while (!ccMsg->Check(0)) {
-        tsm->Breath(1);
-    }
-    {
-        char* s1 = ccKanjiStrSeparate(STR_STR_LOCK, 17);
-        ccMsg->ChangeInfo(ccKanjiStrSeparate(STR_STR_LOCK, 16), s1, 0, 0, -1, -1);
-    }
-    tsm->Breath(5);
-    while (!ccMsg->Check(0)) {
-        tsm->Breath(1);
-    }
-    ccMsg->Close();
-    dtMenu->externFlag = 1;
-    ccDeleteThread(tsm);
-}
-
 void Audio_control::SimplePlayStream(int num)
 {
     unsigned int bgcol;
     ccTscb* tsmStrm;
     ccStream* ccs;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ccEvMsgData* sm;
-    ccLayer* msgLayer;
-    ccLayer* oldWinLayer;
-    ccLayer* oldMsgLayer;
-    ccMsgData m;
-#endif
     bgcol = ccSys->bgColor;
     ccSys->SetClearColor(0);
 
@@ -743,84 +556,15 @@ void Audio_control::SimplePlayStream(int num)
         ccBreathThread(1);
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    sm = evStrMsgTbl[num];
-    if (sm) {
-        msgLayer = new ccLayer(242, 0);
-        msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
-
-        oldWinLayer = menuWin->layer;
-        oldMsgLayer = ccMsg->layer;
-        menuWin->layer = msgLayer;
-        ccMsg->layer = msgLayer;
-    }
-
-#ifdef VERSION_PAL
-    demoStrNum = num;
-    demoFrame = 0;
-    dtMenu->dispFlag = 0;
-#endif
-#endif
-
     for (;;) {
         if (tsmStrm->GetParamValue(0) == -1) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            if (sm) {
-                ccMsg->Close();
-            }
-#endif
             break;
         }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        if (sm) {
-            int msg = ccGetStreamDemoMsg();
-#ifdef VERSION_PAL
-            msg = AdjustDemoMsg(msg);
-#endif
-            if (msg == -1) {
-                ccMsg->Close();
-            }
-            else if (msg != -2) {
-                ccEvMsgData* smn = &sm[msg];
-
-                if (saveData->strWinMode) {
-                    m.emode = 0x200;
-#ifdef VERSION_PAL
-                    if (smn->emode & 0x2000) {
-                        m.emode |= 0x2000;
-                    }
-#endif
-                    m.str[0] = 0;
-                    m.str[1] = ccKanjiStrSeparate(smn->str, 0);
-                    m.str[2] = ccKanjiStrSeparate(smn->str, 1);
-                    m.str[3] = ccKanjiStrSeparate(smn->str, 2);
-                    ccMsg->Change(&m, smn->name, -1, -1);
-                }
-            }
-            ccLayer::active = msgLayer;
-            ccMsg->Disp();
-            menuWin->Trans();
-        }
-#endif
 
         ccBreathThread(1);
     }
 
-#ifdef VERSION_PAL
-    dtMenu->dispFlag = 1;
-#endif
-
     ccDeleteThread(tsmStrm);
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (sm) {
-        ccBreathThread(3);
-        menuWin->layer = oldWinLayer;
-        ccMsg->layer = oldMsgLayer;
-        delete msgLayer;
-    }
-#endif
 
     ccSys->SetClearColor(bgcol & 0xFFFFFF);
 }
@@ -947,59 +691,24 @@ void Audio_control::DrawBack()
 
 void Audio_control::SetLength(int MinMax, int Number)
 {
-#ifdef VERSION_JP
-    float h;
-    float T;
-    float Temp;
-    float x;
-    float y;
-    float moveY;
-    float Len;
-    h = (float)(Number << 4);
-    T = (float)(Numremit << 4) / h;
-
-    h = scrsize.hi;
-    Len = h * T;
-    if (Len > h) {
-        Len = h;
-    }
-#else
     float T = (float)(Numremit << 4) / (float)(Number << 4);
-    float Temp = scrsize.hi * T;
-    if (Temp > scrsize.hi) {
-        Temp = scrsize.hi;
+    float Len = scrsize.hi * T;
+    if (Len > scrsize.hi) {
+        Len = scrsize.hi;
     }
-#endif
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);
-#ifdef VERSION_JP
     scrmask->SetDrawSize(scrsize.wid, Len);
 
-    x = Tmpsize.wid - scrsize.wid - 3.0f;
-
-    moveY = (float)(Number - Numremit);
-    Temp = (scrsize.hi - Len) / moveY;
-#else
-    scrmask->SetDrawSize(scrsize.wid, Temp);
-
     float x = Tmpsize.wid - scrsize.wid - 3.0f;
-    float Len = (scrsize.hi - Temp) / (float)(Number - Numremit);
+    float Temp = (scrsize.hi - Len) / (float)(Number - Numremit);
     float y;
-#endif
     if (listNO == Number - 1) {
-#ifdef VERSION_JP
         y = scrsize.y + (scrsize.hi - Len);
-#else
-        y = scrsize.y + (scrsize.hi - Temp);
-#endif
     }
     else {
-#ifdef VERSION_JP
         y = scrsize.y + Temp * MinMax;
-#else
-        y = scrsize.y + Len * MinMax;
-#endif
     }
 
     scrmask->SetPos(x, y);
@@ -1014,11 +723,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
     char colorfrom[20] = "";
     int csr;
     StrData* strList;
-#ifdef VERSION_JP
-    StrData** theIterator;
-#else
     std::vector<StrData*>::iterator theIterator;
-#endif
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 
@@ -1028,97 +733,39 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
 
         if (BookLockFlg <= ClearFlg) {
             if (listNO == n + MinMax) {
-#ifdef VERSION_JP
-                strcat(colortitle, strList->name);
-#endif
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
-#ifdef VERSION_JP
-                Strkanji[n].Disp(colortitle);
-#else
                 Strkanji[n].SetColor(20);
-#ifdef VERSION_KR
-                if (saveData->voice == 1 && BookLockFlg < 4) {
-                    Strkanji[n].SetColor(12);
-                }
-#else
-                if (!saveData->voice && BookLockFlg < 4) {
-                    Strkanji[n].SetColor(12);
-                }
-#endif
                 Strkanji[n].Disp(strList->name);
                 Strkanji[n].SetColor(7);
-#endif
                 csr = n * 17 + 10;
                 TempStr = strList;
 
-#ifdef VERSION_PAL
-                Infokanji[2].SetPos(162.0f, 140.0f);
-                Infokanji[2].Disp(strList->comment);
-
-                Infokanji[3].SetPos(162.0f, 157.0f);
-#elif defined(VERSION_US)
                 Infokanji[2].SetPos(165.0f, 140.0f);
                 Infokanji[2].Disp(strList->comment);
 
                 Infokanji[3].SetPos(165.0f, 157.0f);
-#else
-                Infokanji[2].SetPos(159.0f, 140.0f);
-                Infokanji[2].Disp(strList->comment);
-
-                Infokanji[3].SetPos(159.0f, 157.0f);
-#endif
                 Infokanji[3].Disp(ccKanjiStrSeparate(strList->comment, 1));
             }
             else {
                 Strkanji[n].SetColor(7);
-#ifdef VERSION_KR
-                if (saveData->voice == 1 && BookLockFlg < 4) {
-                    Strkanji[n].SetColor(0);
-                }
-#elif defined(VERSION_US) || defined(VERSION_PAL)
-                if (!saveData->voice && BookLockFlg < 4) {
-                    Strkanji[n].SetColor(0);
-                }
-#endif
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(strList->name);
-#ifndef VERSION_JP
                 Strkanji[n].SetColor(7);
-#endif
             }
         }
         else {
             if (listNO == n + MinMax) {
-#ifdef VERSION_JP
-                strcat(colortitle, strList->name);
-#endif
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
-#ifdef VERSION_JP
-                Strkanji[n].Disp(colortitle);
-#else
                 Strkanji[n].SetColor(12);
                 Strkanji[n].Disp(strList->name);
                 Strkanji[n].SetColor(7);
-#endif
                 csr = n * 17 + 10;
                 TempStr = strList;
 
-#ifdef VERSION_PAL
-                Infokanji[2].SetPos(162.0f, 140.0f);
-                Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 7));
-
-                Infokanji[3].SetPos(162.0f, 157.0f);
-#elif defined(VERSION_US)
                 Infokanji[2].SetPos(165.0f, 140.0f);
                 Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 7));
 
                 Infokanji[3].SetPos(165.0f, 157.0f);
-#else
-                Infokanji[2].SetPos(159.0f, 140.0f);
-                Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 7));
-
-                Infokanji[3].SetPos(159.0f, 157.0f);
-#endif
                 Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 8));
             }
             else {
@@ -1145,11 +792,7 @@ void Audio_control::WriteList()
     char colortitle[34] = "";
     char colorfrom[20] = "";
     int csr;
-#ifdef VERSION_JP
-    WaveData** theIterator;
-#else
     std::vector<WaveData*>::iterator theIterator;
-#endif
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 
@@ -1163,22 +806,10 @@ void Audio_control::WriteList()
             kanji[n].Disp(colortitle);
             csr = n * 17 + 10;
 
-#ifdef VERSION_JP
-            Infokanji[2].SetPos(159.0f, 140.0f);
-            Infokanji[2].Disp(TempWave->comment);
-
-            Infokanji[3].SetPos(159.0f, 157.0f);
-#elif defined(VERSION_PAL)
-            Infokanji[2].SetPos(162.0f, 140.0f);
-            Infokanji[2].Disp(TempWave->comment);
-
-            Infokanji[3].SetPos(162.0f, 157.0f);
-#else
             Infokanji[2].SetPos(165.0f, 140.0f);
             Infokanji[2].Disp(TempWave->comment);
 
             Infokanji[3].SetPos(165.0f, 157.0f);
-#endif
             Infokanji[3].Disp(ccKanjiStrSeparate(TempWave->comment, 1));
         }
         else {

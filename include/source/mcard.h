@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mcard.h"
 #ifndef MCARD_H
 #define MCARD_H
 
@@ -12,7 +11,7 @@ public:
     /* 0x0C */ int format;
     /* 0x10 */ int result;
 }; /* size 0x14 */
-typedef char check_size_MC_INFO[sizeof(MC_INFO) == 0x14 ? 1 : -1];
+static_assert(sizeof(MC_INFO) == 0x14);
 
 class ccMcard {
 public:
@@ -28,18 +27,12 @@ public:
     int SaveSys(int portNum, int slot, void* buf, int size);
     int DataRead(int portNum, int slot, int fileNum, void* buf, int size, int vol);
     int ReadSys(int portNum, int slot, void* buf, int size, int vol);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int CheckFull(int portNum, int slot);
-#endif
     int CheckPort(int portNum, int slot);
     void errorCheck(int, int);
 }; /* size 0x42c */
-typedef char check_size_ccMcard[sizeof(ccMcard) == 0x42c ? 1 : -1];
+static_assert(sizeof(ccMcard) == 0x42c);
 
 extern ccMcard* ccMc;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-extern int mcDataBroken;
-#endif
 
 void ccMcardInit();
 

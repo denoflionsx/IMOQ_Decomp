@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sndlib.h"
 #ifndef SNDLIB_H
 #define SNDLIB_H
 
@@ -104,8 +103,8 @@ public:
     /* 0x136 */ unsigned char evVoiceFlag;
     /* 0x137 */ unsigned char sqReadyFlag;
     /* 0x138 */ unsigned char staffRollFlag;
-    /* 0x139 */ unsigned char rejectWavFlag; // Mutation
-    /* 0x13A */ unsigned char pgRaceFlag; // Mutation
+    /* 0x139 */ unsigned char wordsOffFlag; // Mutation
+    /* 0x13A */ unsigned char pgBgmFlag; // Mutation
     /* 0x13C */ int wavCode;
     /* 0x140 */ int voiceCmdBuf[2];
     /* 0x148 */ int testVelocity;
@@ -135,7 +134,7 @@ public:
         return &selWordsBuf[n];
     }
 }; /* size 0x150 */
-typedef char check_size_ccSound[sizeof(ccSound) == 0x150 ? 1 : -1];
+static_assert(sizeof(ccSound) == 0x150);
 
 extern ccSound* ccSnd;
 
@@ -143,17 +142,17 @@ void ccSetMainVol(int vol);
 void ccSqPlay(int sqId);
 void ccSqStop(int sqId);
 void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw);
-void ccSqPlayFadeIn(int sqId, unsigned short per, int t);
+void ccSqPlayFade(int sqId, unsigned short per, int t);
 void ccSeOn(int code);
 void ccSetInputVol(int vol);
-void ccEvVoiceRequest(int evNum, int mesNum);
+void ccEvVoiceRequest(int grp, int num);
 void ccEvVoiceStop();
 void ccBgmPlay(int code);
 void ccPgBgmInit();
-void ccPgBgmEnd(int param);
-void ccSndMoviePlayer(int sw, int playNum);
-void ccSndRadioPlay(int oldNum);
-void ccSndChangeData(WaveData* wave, int oldNum);
+void ccPgBgmEnd(int f);
+void ccSndMoviePlayer(int sw, int bgm);
+void ccSndWavInterlude(int playNum);
+void ccSndChangeData(WaveData* wave, int old);
 void ccBgmStop();
 void tobjSeLoopStart(float* pos);
 void tobjSeLoop(float* pos, float alpha);

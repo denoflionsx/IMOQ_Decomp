@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaGomora.cpp"
 #include "source/kyviaGomora.h"
 #include "source/kyviaCore.h"
 #include "source/calc.h"
@@ -31,7 +30,6 @@ static char* kyviaGomoraAnmTbl[15] = {
     "ANM_ex0gnut0", "ANM_ex0gdmg0", "ANM_ex0gdmg0", "ANM_ex0gatc0", "ANM_ex0gmag0", 0, 0, 0, 0, 0, 0, "ANM_ex0gnut0", 0, 0, "ANM_ex0gmag0",
 };
 
-#ifndef VERSION_JP
 static void ccThkyviaGomoraDelete(void* bs)
 {
     delete (kyviaGomora*)bs;
@@ -51,7 +49,6 @@ void ccThkyviaGomora(ccTscb* tscb)
         bs->Main();
     } while (!bs->CheckExit());
 }
-#endif
 
 void kyviaGomora::InitData()
 {
@@ -177,11 +174,7 @@ void kyviaGomora::GomoraInit(int kLv)
     case 1:
         actAnmTbl = kyviaGomoraAnmTbl;
 
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("x01" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("x01");
-#endif
 
         MasterList = AllGomoraList_1[0];
         KyviaLV = kLv;
@@ -189,11 +182,7 @@ void kyviaGomora::GomoraInit(int kLv)
     case 2:
         actAnmTbl = kyviaGomoraAnmTbl;
 
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("x02" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("x02");
-#endif
 
         MasterList = AllGomoraList_2[0];
         KyviaLV = kLv;
@@ -201,11 +190,7 @@ void kyviaGomora::GomoraInit(int kLv)
     case 3:
         actAnmTbl = kyviaGomoraAnmTbl;
 
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("x03" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("x03");
-#endif
 
         MasterList = AllGomoraList_3[0];
         KyviaLV = kLv;
@@ -213,11 +198,7 @@ void kyviaGomora::GomoraInit(int kLv)
     case 4:
         actAnmTbl = kyviaGomoraAnmTbl;
 
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("x04" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("x04");
-#endif
 
         MasterList = AllGomoraList_4[0];
         KyviaLV = kLv;
@@ -476,11 +457,7 @@ void kyviaGomora::Affect()
         switch (affectType) {
         case 1:
         case 3:
-#ifdef VERSION_JP
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
-#else
             ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
-#endif
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
@@ -545,9 +522,6 @@ void kyviaGomora::Affect()
 static inline void ChangeActionAndSlow(ccBoss* boss, int action, int forbid, int anm)
 {
     boss->ChangeAction(action, forbid, anm);
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
     boss->SpdDown(0.0f, 5.0f);
 }
 
@@ -573,10 +547,6 @@ void kyviaGomora::Action()
         if (anmStatus) {
             ChangeAction(0, 0, 4);
         }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
 
         SpdDown(0.0f, 5.0f);
         break;
@@ -871,11 +841,7 @@ void kyviaGomora::Move()
     ccTransPosW2P(posP, pos);
 
     if (moveSpd != 0.0f) {
-#ifdef VERSION_PAL
-        spd = 1.2f * moveSpd;
-#else
         spd = moveSpd;
-#endif
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }
@@ -1159,10 +1125,8 @@ void kyviaGomora::CheckCountAtkTime()
     AuraPos[2] += 230.0f;
     if (LifeFlg) {
         switch (actNum) {
-#ifndef VERSION_JP
         default:
             return;
-#endif
         case 0:
         case 1:
             TimeAuraCount();

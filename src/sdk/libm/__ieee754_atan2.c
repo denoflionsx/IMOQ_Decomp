@@ -13,21 +13,12 @@
 extern double atan(double x);
 extern double fabs(double x);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-static const double tiny = 1.0e-300;
-static const double zero = 0.0;
-static const double pi_o_4 = 7.8539816339744827900e-01;
-static const double pi_o_2 = 1.5707963267948965580e+00;
-static const double pi = 3.1415926535897931160e+00;
-static const double pi_lo = 1.2246467991473531772e-16;
-#else
 static const double tiny = 0x1.56e1fc2f8f359p-997;
 static const double zero = 0.0;
 static const double pi_o_4 = 0x1.921fb54442d18p-1;
 static const double pi_o_2 = 0x1.921fb54442d18p+0;
 static const double pi = 0x1.921fb54442d18p+1;
 static const double pi_lo = 0x1.1a62633145c07p-53;
-#endif
 
 double __ieee754_atan2(double y, double x)
 {

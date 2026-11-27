@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\desktop.h"
 #ifndef DESKTOP_H
 #define DESKTOP_H
 
@@ -94,7 +93,7 @@ public:
     void DrawAudio();
     void DrawData();
 }; /* size 0x1d0 */
-typedef char check_size_Desktop_control[sizeof(Desktop_control) == 0x1d0 ? 1 : -1];
+static_assert(sizeof(Desktop_control) == 0x1d0);
 
 extern unsigned char DESKTOP_FLG; // Set while the desktop thread runs
 

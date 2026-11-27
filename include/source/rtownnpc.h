@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\rtownnpc.h"
 #ifndef RTOWNNPC_H
 #define RTOWNNPC_H
 
@@ -29,10 +28,10 @@ public:
     /* 0x2B6 */ short changeRouteCnt;
     /* 0x2B8 */ short chatCnt;
     /* 0x2BA */ short shopNum;
-    // signMode's fade phase
-    /* 0x2BC */ short transDeg;
-    // Row in the SIGN character's marker table
-    /* 0x2BE */ short signRandPosNum;
+    // storyMode's fade phase
+    /* 0x2BC */ short storyFadePhase;
+    // Event status the NPC was placed by
+    /* 0x2BE */ short eventStatus;
     /* 0x2C0 */ float dist;
     /* 0x2C4 */ float walkSpd;
     /* 0x2C8 */ char markPos[4];
@@ -42,10 +41,10 @@ public:
     /* 0x2D0 */ char** anmTbl;
     /* 0x2D4 */ unsigned char thinkType;
     /* 0x2D5 */ unsigned char changeRouteFlag;
-    // Placed by ccSetRtownSIGN
-    /* 0x2D6 */ unsigned char signFlag;
+    // Placed by ccSetEventRtownPC
+    /* 0x2D6 */ unsigned char eventNpcFlag;
     // Leaves while the PG music plays
-    /* 0x2D7 */ unsigned char pgRaceFlag;
+    /* 0x2D7 */ unsigned char pgBgmLeaveFlag;
     /* 0x2D8 */ ccObj* objHandL;
     /* 0x2DC */ ccObj* objHandR;
     /* 0x2E0 */ ccModel* weaponL;
@@ -56,16 +55,16 @@ public:
     void move();
     unsigned char main();
     int normalMode();
-    int signMode();
+    int storyMode();
     int eventMode();
     int whatShop();
-    void changeRoute(int changetype);
+    void changeRoute(int f);
     void returnRoute();
 }; /* size 0x2f0 */
 
 void ccAddRtpcWeapon(int id);
 ccChar* ccSetRtownPC(int npcId, int marker);
 // Enters an event NPC at the position its event status selects
-ccChar* ccSetRtownSIGN(int signID);
+ccChar* ccSetEventRtownPC(int npcId);
 
 #endif

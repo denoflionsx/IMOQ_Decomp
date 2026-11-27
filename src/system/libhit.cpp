@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\libhit.cpp"
 #include "cchalt.h"
 #include "math.h"
 #include "source/common.h"
@@ -7,16 +6,27 @@
 #include "system/libhit.h"
 #include "system/system.h"
 
-class ccSysMenuItemSelect : public ccSysMenuItem {
-public:
-    /* 0x18 */ unsigned char sel;
-    /* 0x19 */ unsigned char selMax;
-    /* 0x1C */ char** selName;
-    /* 0x20 */ int* value;
+namespace {
 
-    ccSysMenuItemSelect();
-    int MenuFunc();
-}; /* size 0x24 */
+struct alignas(16) HitLineScratch {
+    sceVu0FVECTOR rv;
+    sceVu0FVECTOR op;
+    sceVu0FVECTOR tv;
+};
+
+struct alignas(16) HitSphereScratch {
+    sceVu0FVECTOR rv;
+    sceVu0FVECTOR op;
+    sceVu0FVECTOR tv;
+    sceVu0FVECTOR qv;
+    sceVu0FVECTOR hp;
+};
+
+struct alignas(16) HitVecScratch {
+    sceVu0FVECTOR t;
+};
+
+} // namespace
 
 class HIT_LINE {
 public:
@@ -33,7 +43,7 @@ public:
     /* 0x40 */ sceVu0FVECTOR ep;
     /* 0x50 */ sceVu0FVECTOR dv;
 }; /* size 0x60 */
-typedef char check_size_HIT_LINE[sizeof(HIT_LINE) == 0x60 ? 1 : -1];
+static_assert(sizeof(HIT_LINE) == 0x60);
 
 class HIT_SPHERE {
 public:
@@ -48,7 +58,7 @@ public:
     /* 0x20 */ float r2;
     /* 0x30 */ sceVu0FVECTOR cp;
 }; /* size 0x40 */
-typedef char check_size_HIT_SPHERE[sizeof(HIT_SPHERE) == 0x40 ? 1 : -1];
+static_assert(sizeof(HIT_SPHERE) == 0x40);
 
 int ccCharHitEntryNum;
 ccCharHit* ccCharHitTop;
@@ -566,12 +576,7 @@ unsigned int checkHitResultAttlibute()
 
 float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
 {
-    struct SP {
-        sceVu0FVECTOR rv;
-        sceVu0FVECTOR op;
-        sceVu0FVECTOR tv;
-    };
-    SP* sp;
+    HitLineScratch* sp;
     HIT_MODEL* model;
     HIT_OBJECT* obj;
     HIT_POLYGON* poly;
@@ -582,7 +587,7 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
     hitCnt = 0;
     distMin = 999999.0f;
 
-    sp = (SP*)ccSpadAlloc(sizeof(SP));
+    sp = (HitLineScratch*)ccSpadAlloc(sizeof(HitLineScratch));
     model = mhit->data;
 
     if (line->xmin <= model->xmax && line->xmax >= model->xmin && line->ymin <= model->ymax && line->ymax >= model->ymin && line->zmin <= model->zmax
@@ -722,14 +727,7 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
 
 float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
 {
-    struct SP {
-        sceVu0FVECTOR rv;
-        sceVu0FVECTOR op;
-        sceVu0FVECTOR tv;
-        sceVu0FVECTOR qv;
-        sceVu0FVECTOR hp;
-    };
-    SP* sp;
+    HitSphereScratch* sp;
     HIT_MODEL* model;
     HIT_OBJECT* obj;
     HIT_POLYGON* poly;
@@ -739,7 +737,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
     hitCnt = 0;
     distMin = 999999.0f;
 
-    sp = (SP*)ccSpadAlloc(sizeof(SP));
+    sp = (HitSphereScratch*)ccSpadAlloc(sizeof(HitSphereScratch));
     model = mhit->data;
 
     if (q->xmin <= model->xmax && q->xmax >= model->xmin && q->ymin <= model->ymax && q->ymax >= model->ymin && q->zmin <= model->zmax && q->zmax >= model->zmin) {
@@ -1047,17 +1045,14 @@ void normal2Angle(float* av, float* nv)
 
 int ccHitResultGrouping()
 {
-    struct SP {
-        sceVu0FVECTOR t;
-    };
-    SP* sp;
+    HitVecScratch* sp;
     int i, j, k;
     float f;
     int result, hitNum;
     sceVu0FVECTOR tp;
     result = 0;
 
-    sp = (SP*)ccSpadAlloc(sizeof(SP));
+    sp = (HitVecScratch*)ccSpadAlloc(sizeof(HitVecScratch));
 
     hitNum = hitResultNum;
     if (hitNum) {
@@ -1119,16 +1114,13 @@ int ccHitResultGrouping()
 
 float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mask, int maskType)
 {
-    struct SP {
-        sceVu0FVECTOR t;
-    };
-    SP* sp;
+    HitVecScratch* sp;
     int i;
     int j;
     int hitNum;
     float d;
 
-    sp = (SP*)ccSpadAlloc(sizeof(SP));
+    sp = (HitVecScratch*)ccSpadAlloc(sizeof(HitVecScratch));
 
     sceVu0CopyVector(sp->t, pos);
     sp->t[3] = 1.0f;
@@ -1158,16 +1150,13 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
 
 float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int mask, int maskType)
 {
-    struct SP {
-        sceVu0FVECTOR t;
-    };
-    SP* sp;
+    HitVecScratch* sp;
     int i;
     int j;
     int hitNum;
     float d;
 
-    sp = (SP*)ccSpadAlloc(sizeof(SP));
+    sp = (HitVecScratch*)ccSpadAlloc(sizeof(HitVecScratch));
 
     sceVu0CopyVector(sp->t, pos);
     sp->t[3] = 1.0f;

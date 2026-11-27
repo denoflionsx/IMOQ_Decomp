@@ -62,14 +62,8 @@ Boston, MA 02111-1307, USA.  */
      two integers to the FLO_union_type.
    NO_DENORMALS: Disable handling of denormals.
    NO_NANS: Disable nan and infinity handling
-   ROUND_TOWARD_ZERO: Drop the guard bits instead of rounding to nearest.
    SMALL_MACHINE: Useful when operations on QIs and HIs are faster
      than on an SI */
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-/* The EE's FPU only rounds toward zero, and this matches it.  */
-#define ROUND_TOWARD_ZERO
-#endif
 
 /* We don't currently support extended floats (long doubles) on machines
    without hardware to deal with them.
@@ -267,17 +261,9 @@ pack_d ( fp_number_type *  src)
 	  exp = EXPMAX;
 	  fraction = 0;
 	}
-#if defined(LARGEST_EXPONENT_IS_NORMAL) && (defined(VERSION_KR) || defined(VERSION_PAL))
-      else if (src->normal_exp == NORMAL_EXPMAX && fraction >= IMPLICIT_2)
-	{
-	  exp = EXPMAX;
-	  fraction = 0;
-	}
-#endif
       else
 	{
 	  exp = src->normal_exp + EXPBIAS;
-#ifndef ROUND_TOWARD_ZERO
 	  /* IF the gard bits are the all zero, but the first, then we're
 	     half way between two numbers, choose the one which makes the
 	     lsb of the answer 0.  */
@@ -296,7 +282,6 @@ pack_d ( fp_number_type *  src)
 	      fraction >>= 1;
 	      exp += 1;
 	    }
-#endif /* ! ROUND_TOWARD_ZERO */
 	  fraction >>= NGARDS;
 	}
     }
@@ -391,16 +376,10 @@ unpack_d (FLO_union_type * src, fp_number_type * dst)
   else if (exp == EXPMAX)
     {
       /* Huge exponent*/
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-      dst->normal_exp = EXPBIAS;
-#endif
       if (fraction == 0)
 	{
 	  /* Attached to a zero fraction - means infinity */
 	  dst->class = CLASS_INFINITY;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-	  dst->fraction.ll = IMPLICIT_1;
-#endif
 	}
       else
 	{
@@ -765,7 +744,6 @@ _fpmul_parts ( fp_number_type *  a,
 	}
     }
 #endif
-#ifndef ROUND_TOWARD_ZERO
   if ((high & GARDMASK) == GARDMSB)
     {
       if (high & (1 << NGARDS))
@@ -779,7 +757,6 @@ _fpmul_parts ( fp_number_type *  a,
 	  high += GARDROUND + 1;
 	}
     }
-#endif /* ! ROUND_TOWARD_ZERO */
   tmp->fraction.ll = high;
   tmp->class = CLASS_NUMBER;
   return tmp;
@@ -877,7 +854,6 @@ _fpdiv_parts (fp_number_type * a,
 	numerator *= 2;
       }
 
-#ifndef ROUND_TOWARD_ZERO
     if ((quotient & GARDMASK) == GARDMSB)
       {
 	if (quotient & (1 << NGARDS))
@@ -891,7 +867,6 @@ _fpdiv_parts (fp_number_type * a,
 	    quotient += GARDROUND + 1;
 	  }
       }
-#endif /* ! ROUND_TOWARD_ZERO */
 
     a->fraction.ll = quotient;
     return (a);

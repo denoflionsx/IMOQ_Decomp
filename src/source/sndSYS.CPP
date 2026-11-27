@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sndSYS.CPP"
 #include "eekernel.h"
 #include "libsdr.h"
 #include "modmsin.h"
@@ -67,7 +66,7 @@ public:
     /* 0x18 */ char fileName[40];
 }; /* size 0x40 */
 
-extern int pgRideFlag;
+#include "source/player.h"
 
 static int seNum;
 static int sifDmaFalse;
@@ -82,7 +81,7 @@ static sceCslBuffCtx msinBfCtx[1];
 sceCslCtx* msinCtxPtr;
 static char msinBf[0x100] __attribute__((aligned(64)));
 static unsigned int sbuff[16] __attribute__((aligned(64)));
-static unsigned int sbuff2[16] __attribute__((aligned(64)));
+static unsigned int sbuff2[24] __attribute__((aligned(64))); // 0x60 bytes for SND_STATUS RPC reply (0x80C0)
 static unsigned int sbuff3[16] __attribute__((aligned(64)));
 static unsigned int sbuff4[16] __attribute__((aligned(64)));
 static CCSND_BANK gBank __attribute__((aligned(64)));
@@ -182,8 +181,8 @@ ccSound::ccSound()
     moviePlayerFlag = 0;
     staffRollFlag = 0;
     voiceCmdBuf[0] = voiceCmdBuf[1] = -1;
-    rejectWavFlag = 0;
-    pgRaceFlag = 0;
+    wordsOffFlag = 0;
+    pgBgmFlag = 0;
 }
 
 static inline void SetOutputMode(ccSound* s, int m)
@@ -688,15 +687,9 @@ int ccSndCommSeLoad()
     strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
 
     dataLoad.iopAddr = seHDaddrTop;
-#ifdef VERSION_PAL
-    dataLoad.ofs = *data++;
-    dataLoad.hdSize = *data++;
-    dataLoad.bdSize = *data;
-#else
     dataLoad.ofs = data[CommonSeOffset];
     dataLoad.hdSize = data[CommonSeHeaderSize];
     dataLoad.bdSize = data[CommonSeBodySize];
-#endif
     dataLoad.spuAddr = 0x5010;
 
     ccSndCmd(0x9210, (spointer)&dataLoad);
@@ -786,7 +779,7 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
-        ccSnd->pgRaceFlag = 0;
+        ccSnd->pgBgmFlag = 0;
         break;
     case 1:
         sqData = sqDataDesktop;
@@ -810,16 +803,6 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
-
-#ifdef VERSION_JP
-        if (game->field == 0x30) {
-            ccSnd->playtype = 0;
-        }
-
-        else if (game->areaPrev == 2) {
-            ccSnd->playtype = 1;
-        }
-#else
         if (game->GetField() == 0x30) {
             ccSnd->playtype = 0;
         }
@@ -827,7 +810,6 @@ int ccSndSQLoad(int param)
         else if (game->GetAreaPrev() == 2) {
             ccSnd->playtype = 1;
         }
-#endif
         break;
     case 0:
         sqData = sqDataToppage;
@@ -1182,7 +1164,7 @@ int ccSndCmd3(int command, spointer data)
     int rsize;
     int mode;
     int sifCheck;
-    int test;
+    int test = 0;
     int waitCnt;
     rsize = 0;
 
@@ -1209,7 +1191,7 @@ int ccSndCmd3(int command, spointer data)
     }
 
     if (command & 0x1000) {
-        sceSifCallRpc(&gCd2, command, 1, (void*)data, 0x40, sbuff2, rsize, 0, 0);
+        test = sceSifCallRpc(&gCd2, command, 1, (void*)data, 0x40, sbuff2, rsize, 0, 0);
     }
     else {
         sbuff2[0] = data;
@@ -1272,10 +1254,7 @@ void ccSound::bgmChange()
                             if (playtype != 2) {
                                 ccSqFade(0, 0x100, 30, 1);
                             }
-
-#ifndef VERSION_JP
                             return;
-#endif
                         }
                     }
                 }
@@ -1294,7 +1273,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
 
     // Wave 0x33 plays as a streamed BGM wave
     if (wave->NO == 0x33) {
-        ccSndRadioPlay(oldNum);
+        ccSndWavInterlude(oldNum);
         return;
     }
 

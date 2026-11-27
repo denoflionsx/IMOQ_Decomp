@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\area01.h"
 #ifndef AREA01_H
 #define AREA01_H
 
@@ -23,6 +22,6 @@ public:
     void DrawObj2();
     void DrawFloor();
 }; /* size 0x2b0 */
-typedef char check_size_EVENTAREA01[sizeof(EVENTAREA01) == 0x2b0 ? 1 : -1];
+static_assert(sizeof(EVENTAREA01) == 0x2b0);
 
 #endif

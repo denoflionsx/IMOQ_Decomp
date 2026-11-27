@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\hit.h"
 #ifndef HIT_H
 #define HIT_H
 

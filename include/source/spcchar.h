@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\spcchar.h"
 #ifndef SPCCHAR_H
 #define SPCCHAR_H
 
@@ -101,7 +100,7 @@ public:
     int UseSkill(int sid, ccChar* tp);
     /* 0x1F4: vtable pointer */
 }; /* size 0x200 */
-typedef char check_size_ccSpcChar[sizeof(ccSpcChar) == 0x200 ? 1 : -1];
+static_assert(sizeof(ccSpcChar) == 0x200);
 
 class ccSPCRegistry {
 public:
@@ -120,7 +119,7 @@ public:
         return charPtr;
     }
 }; /* size 0x2c */
-typedef char check_size_ccSPCRegistry[sizeof(ccSPCRegistry) == 0x2c ? 1 : -1];
+static_assert(sizeof(ccSPCRegistry) == 0x2c);
 
 class ccSPC {
 public:
@@ -136,11 +135,9 @@ public:
     void Initialise();
     int CheckSpc(int spcID);
     int EntrySpc(int spcID);
-#ifndef VERSION_JP
-    int AddSpc(int spcID);
-#endif
+    int LoadSpc(int spcID);
     void DelSpc(int listNum);
-    ccStream* AddBodyCcs(int spcID);
+    ccStream* LoadBodyCcs(int spcID);
     void DelBodyCcs(int spcID);
     void DelWeaponCcs(int listNum, int weaponID);
     void ChangeEquip(int category, int listNum, int newEquipID);
@@ -154,8 +151,8 @@ public:
     void SetParty();
     void Reboot();
     void DeleteNoPartyMember();
-    void Wakeup(int p);
-    void Sleep(int p);
+    void Wakeup(int playerOnly);
+    void Sleep(int playerOnly);
     ccSpcChar* GetCharPtr(int n)
     {
         return registry[n].charPtr;
@@ -166,7 +163,7 @@ public:
         return registry[n].id;
     }
 }; /* size 0xe0 */
-typedef char check_size_ccSPC[sizeof(ccSPC) == 0xe0 ? 1 : -1];
+static_assert(sizeof(ccSPC) == 0xe0);
 
 extern ccSPC ccSpcManager;
 

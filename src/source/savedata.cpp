@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\savedata.cpp"
+#include "source/constants.h"
 #include "stdio.h"
 #include "string.h"
 #include "source/savedata.h"
@@ -13,10 +13,6 @@
 #include "system/sysview.h"
 
 #include "source/namemsg.h"
-
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
 
 int SaveData_control::MainSaveData_control()
 {
@@ -72,9 +68,6 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 
     Layer = TempLay;
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 1.0f, Layer);
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
-#endif
 
     infoLayer = new ccLayer(0x81, 0);
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f, infoLayer);
@@ -87,29 +80,17 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
     menuWindow->SetDrawLayer(infoLayer);
 
     mask->SetDrawLayer(Layer);
-#ifdef VERSION_PAL
-    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
-#else
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
-#endif
     mask->SetTexPos(13, 0, 1);
     mask->SetSize(14, 11);
 
     info->SetDrawLayer(Layer);
-#ifdef VERSION_PAL
-    info->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
-#else
     info->SetTex("xddesk01", "TEX_xddcurs1", 1);
-#endif
     info->SetTexPos(13, 0, 1);
     info->SetSize(14, 11);
 
     icon->SetDrawLayer(infoLayer);
-#ifdef VERSION_PAL
-    icon->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
-#else
     icon->SetTex("xddesk01", "TEX_xddcurs1", 1);
-#endif
     icon->SetTexPos(13, 0, 1);
     icon->SetSize(14, 11);
 
@@ -232,7 +213,7 @@ SaveData_control::SaveData_control()
     menuWindow = 0;
     alpha = 0;
     ParFlg = 1;
-    RepeatCount = GAME_FRAMES(30);
+    RepeatCount = 30;
 
     tempPN = 1;
 }
@@ -378,37 +359,22 @@ void SaveData_control::DiaWindow()
     }
 
     if (!dialog) {
-#ifdef VERSION_KR
-        strcat(ColStr, STR_NO_J);
-
-        diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
-        diakanji[1].Disp(STR_YES_J, -1, 1.0f, 1.0f);
-#else
         strcat(ColStr, STR_NO);
 
         diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
         diakanji[1].Disp(STR_YES, -1, 1.0f, 1.0f);
-#endif
         diakanji[0].SetPos(YNpos.x + 50.0f, YNpos.y + 32.0f);
         diakanji[0].Disp(ColStr, -1, 1.0f, 1.0f);
 
         TimeAlphaCurDraw(YNpos.x + 35.0f, YNpos.y + 32.0f + 2.0f, 1);
     }
     else {
-#ifdef VERSION_KR
-        strcat(ColStr, STR_YES_J);
-#else
         strcat(ColStr, STR_YES);
-#endif
 
         diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
         diakanji[1].Disp(ColStr, -1, 1.0f, 1.0f);
         diakanji[0].SetPos(YNpos.x + 50.0f, YNpos.y + 32.0f);
-#ifdef VERSION_KR
-        diakanji[0].Disp(STR_NO_J, -1, 1.0f, 1.0f);
-#else
         diakanji[0].Disp(STR_NO, -1, 1.0f, 1.0f);
-#endif
 
         TimeAlphaCurDraw(YNpos.x + 35.0f, YNpos.y + 16.0f + 2.0f, 1);
     }
@@ -432,11 +398,7 @@ void SaveData_control::DrawCur()
 
     X = laysize.x;
 
-#ifdef VERSION_JP
-    Y = laysize.y + MoveY * listNO;
-#else
     Y = (float)(laysize.y) + MoveY * listNO + MoveY + 3.0f;
-#endif
 
     TimeAlphaCurDraw(X, Y, 0);
 }
@@ -521,7 +483,7 @@ void SaveData_control::DispButton(int dx, int dy)
     spd /= 600.0f;
     spd += 0.9f;
 
-    spd = spd * 0.9;
+    spd = spd * 0.9f;
 
     x = dx;
     y = dy;
@@ -542,11 +504,7 @@ void SaveData_control::SlotSelect()
     char* str;
 
     if (SaveMode == 1) {
-#ifdef VERSION_JP
-        TimeAlphaCurDraw(laysize.x - 2.0f, laysize.y + Slot * 14, 0);
-#else
         TimeAlphaCurDraw(laysize.x - 2.0f, laysize.y + Slot * 36 + 14.0f, 0);
-#endif
     }
 
     if (KeyRepeat(0x1000)) {
@@ -583,11 +541,6 @@ void SaveData_control::SlotSelect()
     }
 }
 
-#ifdef VERSION_PAL
-// Set while a new card is being formatted, whose messages need no button
-extern slong mcFormatted;
-#endif
-
 void SaveData_control::SlotStateData()
 {
     int pn;
@@ -620,46 +573,6 @@ void SaveData_control::SlotStateData()
     }
 
     if (pn & 0x3000) {
-#ifdef VERSION_JP
-        if (tempPN && (pn & 0xFFF) == 0x1D) {
-            ccSeOn(0x4A);
-            tempPN = 0;
-        }
-        if (tempPN && (pn & 0xFFF) == 0x20) {
-            ccSeOn(0x4A);
-            tempPN = 0;
-        }
-        if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
-            ccSeOn(4);
-            saveSys->NextProccess(0);
-            alpha = 0;
-            tempPN = 1;
-        }
-#elif defined(VERSION_PAL)
-        if (mcFormatted == 1) {
-            if ((pn & 0xFFF) == 0x22) {
-                ccSeOn(0x4A);
-                saveSys->NextProccess(0);
-            }
-            if ((pn & 0xFFF) == 0x26) {
-                ccSeOn(0x4A);
-                saveSys->NextProccess(0);
-                mcFormatted = 0;
-            }
-        }
-        else {
-            if (tempPN && (pn & 0xFFF) == 0x26) {
-                ccSeOn(0x4A);
-                tempPN = 0;
-            }
-            if (ccSys->pad[0].push & saveData->assignPADok) {
-                ccSeOn(4);
-                saveSys->NextProccess(0);
-                alpha = 0;
-                tempPN = 1;
-            }
-        }
-#else
         if (tempPN && (pn & 0xFFF) == 0x22) {
             ccSeOn(0x4A);
             tempPN = 0;
@@ -674,7 +587,6 @@ void SaveData_control::SlotStateData()
             alpha = 0;
             tempPN = 1;
         }
-#endif
     }
 
     if (pn & 0x8000) {
@@ -758,11 +670,7 @@ void SaveData_control::Slot_control()
         InfoWindow(str, pn);
     }
 
-#ifdef VERSION_JP
-    if (pn == 4 || pn == 0x16) {
-#else
     if (pn == 4 || pn == 0x19) {
-#endif
         ListMove();
         fn = listNO - 1;
         infoState = saveSys->GetInfo(fn);
@@ -815,25 +723,19 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
     int n;
     playtime = infoState->playtime;
 
-    hour = playtime / 216000;
+    hour = playtime / imoq::kFramesPerHour;
+    playtime -= hour * imoq::kFramesPerHour;
 
-    playtime -= hour * 216000;
+    minute = playtime / imoq::kFramesPerMinute;
+    playtime -= minute * imoq::kFramesPerMinute;
 
-    minute = playtime / 3600;
+    second = playtime / imoq::kFramesPerSecond;
 
-    playtime -= minute * 3600;
-
-    second = playtime / 60;
-
-    if (infoState->clearFlag >= volumeNum) {
+    if (infoState->clearFlag > 0) {
         dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        sprintf(Str_Info, "%s%s%s", "Ｖｏｌ．", VOLNUM, STR_CLEAR);
-#else
         sprintf(Str_Info, "%s%s%s", "Vol.", VOLNUM, STR_CLEAR);
-#endif
 
         for (n = 0; n < 5; n++) {
             kanji[n].SetColor(6);
@@ -866,11 +768,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         strcpy(Str_LV, STR_LV);
         strcat(Str_LV, LV);
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        sprintf(Str_TIME, "%s　%s：%s：%s", STR_ALLTIME, H, M, S);
-#else
         sprintf(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
-#endif
 
         kanji[3].SetPos(Mojipos.x, Mojipos.y);
         kanji[3].Disp(Str_Par, -1, 1.0f, 1.0f);
@@ -919,17 +817,10 @@ void SaveData_control::SaveData()
     }
 
     if (pn & 0x3000) {
-#ifdef VERSION_JP
-        if (tempPN && (pn & 0xFFF) == 0x18) {
-            ccSeOn(0x4A);
-            tempPN = 0;
-        }
-#else
         if (tempPN && (pn & 0xFFF) == 0x1C) {
             ccSeOn(0x4A);
             tempPN = 0;
         }
-#endif
         if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
             alpha = 0;
             tempPN = 1;
@@ -1027,27 +918,21 @@ void SaveData_control::InfoWindow(char* str, int pn)
     }
 
     if (pn & 0x3000) {
-        DispButton(InfoMojipos.x + hi * 7.5, InfoMojipos.y + n * hi + 16.0f);
+        DispButton(static_cast<int>(InfoMojipos.x + hi * 7.5f), static_cast<int>(InfoMojipos.y + n * hi + 16.0f));
     }
 
     switch (pn & 0xFFF) {
-#ifdef VERSION_JP
-    case 0x17:
-    case 0x1C:
-    case 0x1F:
-#else
     case 0x1A:
     case 0x1B:
     case 0x20:
     case 0x21:
     case 0x24:
     case 0x25:
-#endif
 
         if (!(pn & 0xB000)) {
             menuWindow->SetType(1);
 
-            menuWindow->SetPos(InfoMojipos.x + hi * 7.5, InfoMojipos.y + n * hi + 16.0f);
+            menuWindow->SetPos(InfoMojipos.x + hi * 7.5f, InfoMojipos.y + n * hi + 16.0f);
             menuWindow->DispPageCursol(1);
             menuWindow->SendPacket();
             lw = menuWin->GetDrawLayer();
@@ -1064,18 +949,11 @@ void SaveData_control::ResWindow()
     int X;
     int Y;
     int na;
-#ifdef VERSION_JP
-    X = 0;
-#endif
 
     info->SetSize(8, 8);
     Y = 0;
 
-#ifdef VERSION_JP
-    for (; X < Windowsize.wid; X += 8) {
-#else
     for (X = 0; X < Windowsize.wid; X += 8) {
-#endif
         if (X > 7) {
             info->SetTexPos(8, 31, 1);
         }

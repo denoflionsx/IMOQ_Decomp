@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\syslayer.h"
 #ifndef SYSLAYER_H
 #define SYSLAYER_H
 
@@ -20,7 +19,7 @@ public:
     static ccDLSortNode* buffNow;
     static ccDLSortNode* buffEnd;
 }; /* size 0x4 */
-typedef char check_size_ccDLSort[sizeof(ccDLSort) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccDLSort) == 0x4);
 
 class ccLayer {
 public:
@@ -47,7 +46,7 @@ public:
     ccLayer();
     ccLayer(short pri, ccView* v);
     ~ccLayer();
-    void Init(short pri, ccView* view);
+    void Init(short pri, ccView* v);
     void Refresh();
     void OffFlipExcept();
     void OnFlipExcept();
@@ -65,9 +64,10 @@ public:
     static ccLayer* root;
     static ccLayer* active;
 } __attribute__((aligned(16))); /* size 0x40 */
-typedef char check_size_ccLayer[sizeof(ccLayer) == 0x40 ? 1 : -1];
+static_assert(sizeof(ccLayer) == 0x40);
 
 extern ccLayer sysLayer;
+extern const ulong alphaBlendTbl[9];
 
 class ccBufferSampling {
 public:
@@ -96,7 +96,7 @@ public:
     void SetShade(int _psm, int fx, int fy, int _tw, int _th, float zpos, unsigned int abgr);
     void MakePacket(ccLayer* layer);
 }; /* size 0x38 */
-typedef char check_size_ccBufferSampling[sizeof(ccBufferSampling) == 0x38 ? 1 : -1];
+static_assert(sizeof(ccBufferSampling) == 0x38);
 
 class ccDLSortNode {
 public:
@@ -216,6 +216,7 @@ public:
     /* 0xC0 */ ccBufferSamplingBox box[4];
 }; /* size 0x140 */
 
+// The typedef name is ours
 typedef ulong ccGifTag[2];
 
 class ccLayer_g0 {
@@ -235,7 +236,7 @@ class ccLayer_Packet {
 public:
     /* 0x00 */ ccLayer_d0 d0;
 }; /* size 0x30 */
-typedef char check_size_ccLayer_Packet[sizeof(ccLayer_Packet) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccLayer_Packet) == 0x30);
 
 inline ccDLSort::ccDLSort()
 {

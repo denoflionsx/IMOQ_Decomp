@@ -1,4 +1,5 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mother.cpp"
+#include <iterator>
+#include "source/constants.h"
 #include "source/namemsg.h"
 #include "source/calc.h"
 #include "source/dtmenu.h"
@@ -8,10 +9,8 @@
 
 #include "mwUtils_PS2.h"
 
-// Not gp-relative in retail
-#ifndef VERSION_PAL
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 4;
-#endif
+// Current active volume (1 = Infection, 2 = Mutation, 3 = Outbreak, 4 = Quarantine)
+int volumeNum = 1;
 
 #include "source/camera.h"
 #include "source/ccSaveData.h"
@@ -53,34 +52,6 @@ void* overlay_loadaddr_2 = _overlay_group_addresses[2];
 void* overlay_tbl[2] = { _overlay_group_addresses[1], _overlay_group_addresses[2] };
 ccGame* game;
 
-#ifdef VERSION_PAL
-// The "controller not detected" screen
-static char* padLostMsg[] = {
-    LOCALIZED("The analog controller (DUALSHOCK%E2) is not detected.",
-              "La manette analogique (DUALSHOCK%E2) n'est pas détectée.",
-              "Kein Analog Controller (DUALSHOCK%E2) entdeckt.",
-              "Il controller analogico (DUALSHOCK%E2) non è stato rilevato.",
-              "No se encuentra el mando analógico (DUALSHOCK%E2)."),
-    LOCALIZED("Please insert an analog controller (DUALSHOCK%E2)",
-              "Veuillez insérer une manette analogique (DUALSHOCK%E2)",
-              "Bitte stecke einen Analog Controller (DUALSHOCK%E2)",
-              "Inserire un controller analogico (DUALSHOCK%E2)",
-              "Por favor, inserte un mando analógico (DUALSHOCK%E2)"),
-    LOCALIZED("to controller port 1",
-              "dans le port de manette Nº1.",
-              "in Controller-Anschluss 1 ein.",
-              "nell'ingresso controller 1.",
-              "en el puerto de mando 1."),
-    0,
-};
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 4;
-static ccLayer* padLostLayer;
-static slong padLostKanjiNum;
-static slong padLostDisp;
-static slong padLostKt;
-static ccKanji* padLostKanji[9];
-#endif
-
 static void ccThMotherDelete(void* data);
 static void ccThLoadOverlay(ccTscb* tsm);
 static void ccSetupDemo();
@@ -108,25 +79,19 @@ static inline void FlipOn(ccGame* g)
     g->layer->OnFlipExcept();
 }
 
-#ifndef VERSION_JP
 static inline void WakeFlipOn(ccGame* g)
 {
     ccWakeAllThread();
     ccBreathThread(1);
     FlipOn(g);
 }
-#endif
 
 static inline void FlipOff(ccGame* g)
 {
     fontOffFlip();
     g->layer->OffFlipExcept();
     DecFlip(&ccSys->stillLayer);
-#ifdef VERSION_JP
-    ccSleepNoSleepThread(1, 0);
-#else
     ccSleepNoSleepThread(1, 1);
-#endif
 }
 
 static inline void ClearBattle(ccGame* g)
@@ -161,30 +126,23 @@ inline ccGame::~ccGame()
     delete layer;
 }
 
-#ifdef VERSION_JP
-inline void ccGame::Init()
-#else
 void ccGame::Init()
-#endif
 {
-    status = 0;
-    request[0] = 0;
-    request[1] = 0;
-    request[2] = 0;
-    request[3] = 0;
+    status = imoq::kGameStatusBoot;
+    for (int& req : request) {
+        req = 0;
+    }
 
     setupMode = 0;
 
-    gameCnt[0] = 0;
-    gameCnt[1] = 0;
-    gameCnt[2] = 0;
+    for (int& cnt : gameCnt) {
+        cnt = 0;
+    }
     gameCntTotal = 0;
     gameCntStop = 0;
 
     areaLevel = 0;
-#ifndef VERSION_JP
     pauseFlag = 0;
-#endif
 
     enableReset = 0;
 
@@ -193,10 +151,9 @@ void ccGame::Init()
 
 void ccGame::ChangeRequest(int num, int sf)
 {
-    int i;
-    for (i = 0; i < 4; i++) {
-        if (request[i] == 0) {
-            request[i] = num;
+    for (int& req : request) {
+        if (req == 0) {
+            req = num;
             break;
         }
     }
@@ -307,12 +264,7 @@ void ccGame::ChangeArea(int a, int n)
 
 static inline void FadeScreen(int& fn, int t, int c0, int c1)
 {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 1, 1)
-    fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
-#else
-    fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, LAYER_W, LAYER_H);
-#endif
+    fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
 }
 
 int ccGame::CheckSceneReplace()
@@ -384,6 +336,25 @@ void ccGame::SetInBattle(int n)
     }
 }
 
+int ccGetVolumeFromClearFlag(int clearFlag)
+{
+    int vol = clearFlag + 1;
+    if (vol < kMinVolume) {
+        return kMinVolume;
+    }
+    if (vol > kMaxVolume) {
+        return kMaxVolume;
+    }
+    return vol;
+}
+
+void ccSyncVolumeFromSave()
+{
+    if (saveData) {
+        volumeNum = ccGetVolumeFromClearFlag(saveData->clearFlag);
+    }
+}
+
 void ccResetPlayTime()
 {
     if (game) {
@@ -399,30 +370,31 @@ void ccResetPlayTime()
 static inline void AddCnt(int v, ccGame* g, int i)
 {
     g->gameCnt[i] += v;
-    if (g->gameCnt[i] > 215999940) {
-        g->gameCnt[i] = 215999940;
+    if (g->gameCnt[i] > imoq::kMaxPlayTimeFrames) {
+        g->gameCnt[i] = imoq::kMaxPlayTimeFrames;
     }
 }
 
 static inline void AddTotal(int v, ccGame* g)
 {
     g->gameCntTotal += v;
-    if (g->gameCntTotal > 215999940) {
-        g->gameCntTotal = 215999940;
+    if (g->gameCntTotal > imoq::kMaxPlayTimeFrames) {
+        g->gameCntTotal = imoq::kMaxPlayTimeFrames;
     }
 }
 
 void ccAddPlayTime()
 {
     if (game && !game->gameCntStop) {
-        AddCnt(ccSys->GetFrameRate(), game, 0);
-        AddCnt(ccSys->GetFrameRate(), game, 1);
-        AddCnt(ccSys->GetFrameRate(), game, 2);
-        AddTotal(ccSys->GetFrameRate(), game);
+        const int rate = ccSys->GetFrameRate();
+        for (int i = 0; i < static_cast<int>(std::size(game->gameCnt)); i++) {
+            AddCnt(rate, game, i);
+        }
+        AddTotal(rate, game);
 
-        saveData->playTime += ccSys->GetFrameRate();
-        if (saveData->playTime > 215999940) {
-            saveData->playTime = 215999940;
+        saveData->playTime += rate;
+        if (saveData->playTime > imoq::kMaxPlayTimeFrames) {
+            saveData->playTime = imoq::kMaxPlayTimeFrames;
         }
     }
 }
@@ -437,149 +409,18 @@ static void ccThMotherDelete(void* data)
     delete eventMng;
 }
 
-#ifdef VERSION_PAL
-static void ccInitPadLostKanji(slong num, int kt, int color)
-{
-    slong i;
-
-    padLostLayer = new ccLayer(500, 0);
-    if (num >= 10) {
-        num = 9;
-    }
-    for (i = 0; i < num; i++) {
-        padLostKanji[(int)i] = new ccKanji(3, 16);
-        ccKanji* k = padLostKanji[(int)i];
-        k->SetDrawLayer(padLostLayer);
-        k->SetColor(color);
-        SetKanjiType(k, kt);
-        buttonIconKt = 0;
-        k->SetAlpha(0x80);
-    }
-    padLostKt = kt;
-    padLostKanjiNum = num;
-    padLostDisp = 1;
-}
-
-static inline void DeletePadLostKanji()
-{
-    slong i;
-
-    for (i = 0; i < padLostKanjiNum; i++) {
-        delete padLostKanji[(int)i];
-        padLostKanji[(int)i] = 0;
-    }
-    delete padLostLayer;
-    padLostLayer = 0;
-}
-
-static inline void DispPadLostKanji(int n, int x, int y, char* str)
-{
-    if (padLostDisp) {
-        ccKanji* k = padLostKanji[n];
-        k->SetPos(x, y);
-        k->Disp(str);
-    }
-}
-
-static inline void DispPadLostKanjiCenter(int n, int y, char* str)
-{
-    if (padLostDisp) {
-        slong w = ccKanjiStrWidth(str, padLostKt);
-        DispPadLostKanji(n, 260 - w / 2, y, str);
-    }
-}
-
-static inline void DispPadLostMsg()
-{
-    char** msg = padLostMsg;
-    int y;
-    slong i = 0;
-
-    if (padLostDisp) {
-        for (y = 250; i < 10; i++, y += 20) {
-            char* str = *msg++;
-            if (!str) {
-                break;
-            }
-            DispPadLostKanji(i + 5, 50, y, str);
-        }
-    }
-}
-
-// A DualShock in analog mode
-static inline int PadConnected(ccPad* pad)
-{
-    if (pad->status == 0) {
-        return 0;
-    }
-    if (pad->id == 7 && pad->press == 1) {
-        return 1;
-    }
-    return 0;
-}
-
-static int padLostCount;
-static slong padLostOpen;
-static slong padFoundCnt;
-static int padLostFade; // never set
-
-void ccResetPadLostCount()
-{
-    padLostCount = 0;
-}
-
-// Resume play after the pad stays connected for seven frames.
-int ccCheckPadLost()
-{
-    if (padLostCount) {
-        return PadConnected(&ccSys->pad[0]) ? 1 : 0;
-    }
-    padLostCount++;
-
-    if (PadConnected(&ccSys->pad[0])) {
-        if (padLostOpen) {
-            padLostDisp = 0;
-            if (++padFoundCnt > 6) {
-                game->fade->DeleteFade(padLostFade);
-                DeletePadLostKanji();
-                padLostOpen = 0;
-                padFoundCnt = 0;
-                return 1;
-            }
-            return 0;
-        }
-        return 1;
-    }
-
-    padFoundCnt = 0;
-    if (!padLostOpen) {
-        ccInitPadLostKanji(10, 0, 20);
-        padLostOpen = 1;
-        game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, LAYER_W, LAYER_H);
-    }
-    game->fade->SendPacket();
-    DispPadLostMsg();
-    return 0;
-}
-#elif defined(VERSION_US) || defined(VERSION_KR)
+// In character cells
 static inline int PadConnected(ccPad* p)
 {
     return p->status == 0 ? 0 : 1;
 }
-#endif
 
 void ccThMother(void* data)
 {
     ccTscb* tsm;
-#ifdef VERSION_PAL
-    ccTscb* evTscb;
-    int fn;
-    slong end;
-#elif defined(VERSION_US) || defined(VERSION_KR)
     ccTscb* evTscb;
     int fn;
     ccFont* fb;
-#endif
     tsm = (ccTscb*)data;
     tsm->name = "MOTHER";
     tsm->mask |= 3;
@@ -604,11 +445,7 @@ void ccThMother(void* data)
     saveData = new ccSaveData;
 
     eventMng = new ccEvent;
-#ifdef VERSION_JP
-    ccStartThread(ccThEvent, 0x20, 0x1000);
-#else
     evTscb = ccStartThread(ccThEvent, 0x20, 0x1000);
-#endif
     tsm->Breath(1);
 restart:
 
@@ -631,21 +468,18 @@ restart:
     ccSetFileListGcmn();
     ccFileExistCheck(0);
 
+    volumeNum = kMinVolume;
     game->Init();
     saveData->Init(1);
     eventMng->Init();
 
-    ccStartEvent(4, 0);
+    ccStartEvent(volumeNum, 0);
     game->ChangeRequest(2, 7);
     while (1) {
         switch (PopRequest(game)) {
         case 1:
             goto restart;
         case 2:
-
-#ifdef VERSION_PAL
-            ccSetNowLoading(0);
-#endif
 
             ccSetupDemo();
 
@@ -674,59 +508,7 @@ restart:
             FlipOn(game);
             ccDeleteAllThread();
 
-#ifdef VERSION_PAL
             break;
-        default:
-
-            if (eventMng->enablePhase >= 4) {
-                if (game->pauseFlag) {
-                    ccCheckPadLost();
-                }
-                else {
-                    if (PadConnected(&ccSys->pad[0]) == 0) {
-                        FlipOff(game);
-                        evTscb->mask &= ~2;
-                        ccSleepThread(evTscb);
-                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, LAYER_W, LAYER_H);
-                        ccInitPadLostKanji(10, 0, 20);
-                        end = 0;
-                        while (1) {
-                            game->fade->SendPacket();
-                            DispPadLostKanjiCenter(0, 170, (char*)LOCALIZED("P A U S E", "P A U S E", "P A U S E", "PAUSA", "P A U S A"));
-                            if (!PadConnected(&ccSys->pad[0])) {
-                                DispPadLostMsg();
-                            }
-                            else {
-                                DispPadLostKanjiCenter(1, 250, (char*)LOCALIZED("START button: Return to game",
-                                                                                "Touche START : retourner au jeu",
-                                                                                "Drücke START-Taste,  um zum Spiel zurückzukehren.",
-                                                                                "Tasto START: Ritorna al gioco",
-                                                                                "Botón START: volver al juego"));
-                                if (ccSys->pad[0].push & SCE_PADstart) {
-                                    end = 1;
-                                    padLostDisp = 0;
-                                }
-                                if (end) {
-                                    end++;
-                                    if (end >= 5) {
-                                        break;
-                                    }
-                                }
-                            }
-                            tsm->Breath(1);
-                        }
-                        DeletePadLostKanji();
-                        game->fade->DeleteFade(fn);
-                        WakeFlipOn(game);
-                        ccWakeThread(evTscb);
-                        evTscb->mask |= 2;
-                    }
-                }
-            }
-#endif
-
-            break;
-#if defined(VERSION_US) || defined(VERSION_KR)
         default:
 
             if (eventMng->enablePhase >= 4) {
@@ -735,7 +517,7 @@ restart:
                         FlipOff(game);
                         evTscb->mask &= ~2;
                         ccSleepThread(evTscb);
-                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, LAYER_W, LAYER_H);
+                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
                         while (1) {
                             game->fade->SendPacket();
                             fb = font;
@@ -765,7 +547,6 @@ restart:
                 }
             }
             break;
-#endif
         }
 
         tsm->Breath(1);
@@ -831,15 +612,7 @@ static void ccSetupDemo()
     ccSys->SetFrameRate(1);
 
     ccSndSQLoad(7);
-#ifdef VERSION_PAL
-    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DEMO.PRG",
-                               "cdrom0:\\\\PRG_PRF\\DEMO.PRG",
-                               "cdrom0:\\\\PRG_PRG\\DEMO.PRG",
-                               "cdrom0:\\\\PRG_PRI\\DEMO.PRG",
-                               "cdrom0:\\\\PRG_PRS\\DEMO.PRG"));
-#else
     ccLoadOverlay(1, "cdrom0:\\DATA\\DEMO.PRG");
-#endif
 
     saveData->NewGame(1);
 
@@ -877,15 +650,7 @@ static void ccSetupDesktop()
         return;
     }
 
-#ifdef VERSION_PAL
-    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DESKTOP.PRG",
-                               "cdrom0:\\\\PRG_PRF\\DESKTOP.PRG",
-                               "cdrom0:\\\\PRG_PRG\\DESKTOP.PRG",
-                               "cdrom0:\\\\PRG_PRI\\DESKTOP.PRG",
-                               "cdrom0:\\\\PRG_PRS\\DESKTOP.PRG"));
-#else
     ccLoadOverlay(1, "cdrom0:\\DATA\\DESKTOP.PRG");
-#endif
 
     ccSetFileListDesktop();
 
@@ -945,15 +710,7 @@ static void ccSetupToppage()
         return;
     }
 
-#ifdef VERSION_PAL
-    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\TOPPAGE.PRG",
-                               "cdrom0:\\\\PRG_PRF\\TOPPAGE.PRG",
-                               "cdrom0:\\\\PRG_PRG\\TOPPAGE.PRG",
-                               "cdrom0:\\\\PRG_PRI\\TOPPAGE.PRG",
-                               "cdrom0:\\\\PRG_PRS\\TOPPAGE.PRG"));
-#else
     ccLoadOverlay(1, "cdrom0:\\DATA\\TOPPAGE.PRG");
-#endif
 
     ccSetFileListToppage();
 
@@ -1007,15 +764,7 @@ static void ccSetupNewGame()
 
     scFadeDef->Init();
 
-#ifdef VERSION_PAL
-    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\GCMN.PRG",
-                               "cdrom0:\\\\PRG_PRF\\GCMN.PRG",
-                               "cdrom0:\\\\PRG_PRG\\GCMN.PRG",
-                               "cdrom0:\\\\PRG_PRI\\GCMN.PRG",
-                               "cdrom0:\\\\PRG_PRS\\GCMN.PRG"));
-#else
     ccLoadOverlay(1, "cdrom0:\\DATA\\GCMN.PRG");
-#endif
 
     ccSys->SetFrameRate(2);
 
@@ -1250,20 +999,11 @@ void ccThExecuteStream(ccTscb* tscb)
 }
 
 static ccFileList cmnFileList[7] = {
-#ifdef VERSION_PAL
-    { 0, "XASC00.CCS" }, { 0, "XNOTE.CCS" }, { 0, "XDL_LOAD.CCS" }, { 0, "XDL_TIT.CCS" }, { 0, "XALLOW0.CCS" }, { 1, "XWINDOW" LANGUAGE_SUFFIX ".CCS" }, { -1, 0 },
-#else
     { 0, "XASC00.CCS" }, { 0, "XNOTE.CCS" }, { 0, "XDL_LOAD.CCS" }, { 0, "XDL_TIT.CCS" }, { 0, "XALLOW0.CCS" }, { 1, "XWINDOW.CCS" }, { -1, 0 },
-#endif
 };
 static ccFileList gcmnFileList[32] = {
-#ifdef VERSION_PAL
-    { 1, "XWIN_BG.CCS" }, { 5, "XWIN_VIR" LANGUAGE_SUFFIX ".CCS" }, { 5, "XWIN_F00.CCS" }, { 9, "CTU1BODY.CCS" },
-    { 6, "DRAIN.CCS" },   { 6, "PARTICLE" LANGUAGE_SUFFIX ".CCS" }, { 6, "X104.CCS" },     { 6, "X204.CCS" },
-#else
     { 1, "XWIN_BG.CCS" }, { 5, "XWIN_VIR.CCS" }, { 5, "XWIN_F00.CCS" }, { 9, "CTU1BODY.CCS" },
     { 6, "DRAIN.CCS" },   { 6, "PARTICLE.CCS" }, { 6, "X104.CCS" },     { 6, "X204.CCS" },
-#endif
     { 6, "X304.CCS" },    { 6, "X404.CCS" },     { 6, "X504.CCS" },     { 6, "X604.CCS" },
     { 6, "X704.CCS" },    { 6, "X703.CCS" },     { 6, "X705.CCS" },     { 6, "X706.CCS" },
     { 8, "ctu0ski2" },    { 8, "ctu0ski3" },     { 8, "ctu0ski4" },     { 8, "cbu0ski2" },

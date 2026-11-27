@@ -1,4 +1,3 @@
-#line 2 "include/source/rtownnpc_text.inc"
 // Town players' speech bubbles: general, per shop, conversations
 
 static char* rtpcChatTbl[4] = {

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\areabk0.cpp"
 #include "eetypes.h"
 #include "source/eventarea.h"
 #include "source/calc.h"
@@ -178,15 +177,6 @@ EVENTAREAB8::EVENTAREAB8()
         anmArray[0]->anm->SetHitMatrix();
     }
 
-#ifdef VERSION_JP
-    bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6bac1", 0));
-    bg[0]->SetFogSw(0);
-    bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_1", 0));
-    bg[1]->SetFogSw(0);
-    bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_2", 0));
-    bg[2]->SetFogSw(0);
-    bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6moo1", 0));
-#else
     bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6bac1"));
     bg[0]->SetFogSw(0);
     bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_1"));
@@ -194,7 +184,6 @@ EVENTAREAB8::EVENTAREAB8()
     bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_2"));
     bg[2]->SetFogSw(0);
     bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6moo1"));
-#endif
     bg[3]->SetFogSw(0);
 
     discAnm = new ccAnm;
@@ -308,15 +297,9 @@ EVENTAREAB8::EVENTAREAB8()
     else {
         worldman->SetStartPos(pos2);
 
-#ifdef VERSION_JP
-        body[0] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit01", 0));
-        body[1] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit02", 0));
-        body[2] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit03", 0));
-#else
         body[0] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit01"));
         body[1] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit02"));
         body[2] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit03"));
-#endif
 
         pos2[0] = -1587.0f;
         pos2[1] = -9111.0f;
@@ -351,11 +334,7 @@ EVENTAREAB8::EVENTAREAB8()
 
     for (i = 0; i < 40; i++) {
         SetFloatRockParam(&rock[i]);
-#ifdef VERSION_JP
-        rock[i].rock = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(rockname[fieldrand(6)], 0));
-#else
         rock[i].rock = new ccClump((ccClumpChunk*)GetChunk(ccs, rockname[fieldrand(6)]));
-#endif
     }
 
     effccs = ccStream::GetCCSAdrs("town_z");
@@ -520,7 +499,7 @@ void EVENTAREAB8::HitEnable(int num)
 
 // While the world manager carries the field, the disc animation and
 // its position advance here as well.
-void EVENTAREAB8::MoveDisc()
+void EVENTAREAB8::UpdateDisc()
 {
     sceVu0FVECTOR pos;
     ccCoord* coord;
@@ -725,7 +704,7 @@ void EVENTAREAB8::Draw()
     }
 
     if (worldman->GetTransMode() == 1) {
-        ((EVENTAREAB8*)worldman->eventmap)->MoveDisc();
+        ((EVENTAREAB8*)worldman->eventmap)->UpdateDisc();
     }
 }
 

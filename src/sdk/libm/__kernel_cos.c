@@ -10,21 +10,12 @@
 #include "ieee_words.h"
 
 static const double one = 1.0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-static const double C1 = 4.16666666666666019037e-02;
-static const double C2 = -1.38888888888741095749e-03;
-static const double C3 = 2.48015872894767294178e-05;
-static const double C4 = -2.75573143513906633035e-07;
-static const double C5 = 2.08757232129817482790e-09;
-static const double C6 = -1.13596475577881948265e-11;
-#else
 static const double C1 = 0x1.555555555554cp-5;
 static const double C2 = -0x1.6c16c16c15177p-10;
 static const double C3 = 0x1.a01a019cb1590p-16;
 static const double C4 = -0x1.27e4f809c52adp-22;
 static const double C5 = 0x1.1ee9ebdb4b1c4p-29;
 static const double C6 = -0x1.8fae9be8838d4p-37;
-#endif
 
 double __kernel_cos(double x, double y)
 {

@@ -1,8 +1,8 @@
-#line 2 "C:\\CodeWarrior\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\vector"
 // Partial MSL vector; pointer vectors share __vector_pod<unsigned int>
 #ifndef MSL_VECTOR_H
 #define MSL_VECTOR_H
 
+#include <new>
 #include "msl_config.h"
 #ifndef _MSL_NO_EXCEPTIONS
 #include "msl/stdexcept"
@@ -12,7 +12,6 @@ namespace Metrowerks {
 template <bool> class compile_assert;
 template <> class compile_assert<true> { };
 
-#ifndef VERSION_JP
 template <class T> struct is_POD {
     static const bool value = false;
 };
@@ -25,7 +24,6 @@ template <> struct is_POD<int> {
 template <> struct is_POD<unsigned int> {
     static const bool value = true;
 };
-#endif
 
 // The empty T1 is a base, so it takes no space
 template <class T1, class T2> class compressed_pair_imp : private T1 {
@@ -37,21 +35,17 @@ public:
     {
     }
 
-#ifndef VERSION_JP
     T1& first()
     {
         return *this;
     }
-#endif
 
     T2& second()
-#ifndef VERSION_JP
     {
         return second_;
     }
 
     const T2& second() const
-#endif
     {
         return second_;
     }
@@ -64,43 +58,27 @@ public:
     {
     }
 
-#ifndef VERSION_JP
     T1& first()
     {
         return compressed_pair_imp<T1, T2>::first();
     }
-#endif
 
     T2& second()
-#ifndef VERSION_JP
     {
         return compressed_pair_imp<T1, T2>::second();
     }
 
     const T2& second() const
-#endif
     {
         return compressed_pair_imp<T1, T2>::second();
     }
 }; /* size 0x4 */
 }
 
-#ifndef VERSION_JP
-inline void* operator new(unsigned int, void* p)
-{
-    return p;
-}
-#endif
-
 namespace std {
-#ifdef VERSION_JP
-template <class T> class allocator { };
-
-template <class T> inline T* copy(const T* first, const T* last, T* result)
-#else
 template <class T> class allocator {
 public:
-    T* allocate(unsigned int n, const void* = 0)
+    T* allocate(unsigned int n)
     {
         T* p = static_cast<T*>(::operator new(n * sizeof(T)));
         if (!p) {
@@ -184,24 +162,14 @@ public:
 };
 
 template <class C, class T> inline bool operator==(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, T>& y)
-#endif
 {
-#ifdef VERSION_JP
-    for (; first < last; ++first, ++result) {
-        *result = *first;
-    }
-    return result;
-#else
     return x.base() == y.base();
-#endif
 }
 
-#ifndef VERSION_JP
 template <class C, class T> inline bool operator!=(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, T>& y)
 {
     return !(x == y);
 }
-#endif
 
 template <class T, class Allocator> class __vector_pod {
 public:
@@ -218,15 +186,9 @@ public:
 
     ~__vector_pod()
     {
-#ifdef VERSION_JP
-        if (begin()) {
-            ::operator delete(begin());
-        }
-#else
         if (data_) {
             ::operator delete(data_);
         }
-#endif
     }
 
     T*& begin()
@@ -236,11 +198,7 @@ public:
 
     T* end()
     {
-#ifdef VERSION_JP
-        return begin() + size_;
-#else
         return data() + size_;
-#endif
     }
 
     unsigned int size() const
@@ -250,14 +208,9 @@ public:
 
     T& operator[](unsigned int n)
     {
-#ifdef VERSION_JP
-        return data_[n];
-#else
         return *(data() + n);
-#endif
     }
 
-#ifndef VERSION_JP
     Allocator& alloc()
     {
         return capacity_.first();
@@ -287,7 +240,6 @@ public:
     {
         return *(end() - 1);
     }
-#endif
 
     void clear()
     {
@@ -310,7 +262,6 @@ template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned i
     return *(data_ + n);
 }
 
-#ifndef VERSION_JP
 template <class T> struct __msl_copy_imp {
     static T* copy(T* first, T* last, T* result)
     {
@@ -340,28 +291,18 @@ template <class T> inline void __msl_fill_n(T* first, unsigned int n, const T& v
         *first = value;
     }
 }
-#endif
 
 template <class T, class Allocator> T* __vector_pod<T, Allocator>::erase(T* position)
 {
-#ifdef VERSION_JP
-    T* last = end();
-
-    if (last - position - 1) {
-        copy(position + 1, last, position);
-    }
-#else
     T* e = end();
     unsigned int n = static_cast<unsigned int>(e - position) - 1;
     if (n > 0) {
         __msl_copy(position + 1, e, position);
     }
-#endif
     --size_;
     return position;
 }
 
-#ifndef VERSION_JP
 template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
 {
     if (n == 0) {
@@ -596,88 +537,8 @@ template <class T, class Allocator> __vector_deleter<T, Allocator>::~__vector_de
 }
 
 template <class T, bool is_pod = Metrowerks::is_POD<T>::value> class __vector_imp;
-#endif
 
 template <class T>
-#ifdef VERSION_JP
-class __vector_imp : private __vector_pod<unsigned int, allocator<unsigned int> >, private Metrowerks::compile_assert<sizeof(T) == sizeof(unsigned int)> {
-public:
-    using __vector_pod<unsigned int, allocator<unsigned int> >::size_;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::begin;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::end;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::operator[];
-    using __vector_pod<unsigned int, allocator<unsigned int> >::at;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::insert;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::clear;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::erase;
-
-    ~__vector_imp()
-    {
-    }
-}; /* size 0xc */
-
-// Only four-byte POD and pointer elements
-
-template <class T> class vector : private __vector_imp<T> {
-public:
-    typedef T* iterator;
-
-    using __vector_imp<T>::insert;
-    using __vector_imp<T>::clear;
-
-    T* erase(T* position)
-    {
-        return (T*)__vector_imp<T>::erase((unsigned int*)position);
-    }
-
-    T* insert(T* position, const T& x)
-    {
-        unsigned int offset = position - begin();
-
-        __vector_imp<T>::insert((unsigned int*)position, 1, (const unsigned int&)x);
-        return begin() + offset;
-    }
-
-    ~vector()
-    {
-    }
-
-    T* begin()
-    {
-        return (T*)__vector_imp<T>::begin();
-    }
-
-    T* end()
-    {
-        return (T*)__vector_imp<T>::end();
-    }
-
-    unsigned int size() const
-    {
-        return this->size_;
-    }
-
-    T& back()
-    {
-        return end()[-1];
-    }
-
-    T& operator[](unsigned int n)
-    {
-        return reinterpret_cast<T&>(__vector_imp<T>::operator[](n));
-    }
-
-    T& at(unsigned int n)
-    {
-        return (T&)__vector_imp<T>::at(n);
-    }
-
-    void push_back(const T& x)
-    {
-        this->insert(__vector_imp<T>::end(), 1, (const unsigned int&)x);
-    }
-}; /* size 0xc */
-#else
 class __vector_imp<T, true> : private __vector_pod<unsigned int, allocator<unsigned int> >, private Metrowerks::compile_assert<sizeof(T) == sizeof(unsigned int)> {
 public:
     using __vector_pod<unsigned int, allocator<unsigned int> >::size_;
@@ -810,7 +671,6 @@ public:
         __vector_imp<T>::push_back_imp(x);
     }
 }; /* size 0xc */
-#endif
 }
 
 #endif

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyD.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "system/libccs2.h"
@@ -18,9 +17,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyD[sizeof(ccEnemyD) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName edx1AnmTbl[11] = {
     "ANM_edx1atc0", "", "", "", "", "", "ANM_edx1nut0", "ANM_edx1nut0", "ANM_edx1dmg0", "ANM_edx1dmg0", "ANM_edx1dwn0",
@@ -354,9 +350,6 @@ void ccEnemyD::action()
 
 void ccEnemyD::moveED()
 {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
-#endif
     switch (actNum) {
     case 0:
         if (targetFlag) {
@@ -429,9 +422,6 @@ void ccEnemyD::moveED()
 
 void ccEnemyD::moveEDD()
 {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1)
-#endif
     float ls;
 
     switch (actNum) {
@@ -518,10 +508,6 @@ void ccEnemyD::exclusive()
         switch (actNum) {
         case 8:
         case 9:
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
 
             ccSetDist(&zoffs, -50.0f, 0.08f);
             break;

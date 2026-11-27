@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyC.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "source/sndlib.h"
@@ -25,7 +24,7 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-typedef char check_size_ccEnemyC[sizeof(ccEnemyC) == 0x350 ? 1 : -1];
+static_assert(sizeof(ccEnemyC) == 0x350);
 
 ccChunkName ecx1AnmTbl[11] = {
     "ANM_ecx1atc0", "", "", "", "", "", "ANM_ecx1nut0", "ANM_ecx1mov0", "ANM_ecx1dmg0", "ANM_ecx1dmg0", "ANM_ecx1dwn0",
@@ -277,9 +276,6 @@ void ccEnemyC::moveEC()
 {
     switch (actNum) {
     case 0:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -288,18 +284,12 @@ void ccEnemyC::moveEC()
         }
         break;
     case 2:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 1, 1)
-#endif
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
@@ -310,16 +300,9 @@ void ccEnemyC::moveEC()
         break;
     case 4:
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
-
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
@@ -355,9 +338,6 @@ void ccEnemyC::moveECS()
     case 0:
 
         if (targetFlag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
             actSlide(targetDirc, 0.03f, 0.0f, 0.06f, 0.0f);
         }
         break;
@@ -367,18 +347,11 @@ void ccEnemyC::moveECS()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 1, 1)
-#endif
-
         actSlide(targetDirc, 0.03f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
 
         if (targetFlag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
             actSlide(targetDirc, 0.09f, maxSpd, 0.28f, 1.0f);
         }
         break;

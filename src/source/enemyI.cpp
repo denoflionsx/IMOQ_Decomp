@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyI.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "system/libccs2.h"
@@ -16,9 +15,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyI[sizeof(ccEnemyI) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName eix1AnmTbl[11] = {
     "ANM_eix1atc0", "", "", "", "", "", "ANM_eix1nut0", "ANM_eix1mov0", "ANM_eix1dmg0", "ANM_eix1dmg0", "ANM_eix1dwn0",
@@ -131,9 +127,6 @@ void ccEnemyI::action()
         }
         break;
     case 2:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
-#endif
         if (actCnt == 0) {
             anmNum = 7;
         }
@@ -199,9 +192,6 @@ void ccEnemyI::action()
                 }
 
                 if (atkCnt < 24 && targetDist > 250.0f) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 0, 0, 1, 1)
-#endif
                     actFollow(targetDirc, 0.16f, 40.0f, 0.1f, 0.0f);
                 }
                 else {

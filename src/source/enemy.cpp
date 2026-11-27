@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemy.cpp"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/camera.h"
@@ -16,6 +15,7 @@
 #include "source/world_man.h"
 #include "math.h"
 #include "string.h"
+#include <iterator>
 #include "system/libccs2.h"
 #include "system/libhit.h"
 #include "system/libcc3d.h"
@@ -25,6 +25,40 @@
 #include "source/effect2.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
+
+namespace {
+
+struct EnemyDispScratch {
+    sceVu0FMATRIX m1;
+    sceVu0FVECTOR v1;
+    sceVu0FVECTOR r1;
+    sceVu0FVECTOR p1;
+};
+
+struct EnemySkillRangeScratch {
+    float dist;
+    sceVu0FVECTOR pos0;
+    sceVu0FVECTOR pos1;
+};
+
+struct EnemyTargetCandidate {
+    float dist;
+    signed short hp;
+    signed short level;
+    signed short patk;
+    signed short pdef;
+    signed short matk;
+    signed short mdef;
+};
+
+struct EnemyTargetSelectScratch {
+    sceVu0FVECTOR tp;
+    sceVu0FVECTOR ep;
+    sceVu0FVECTOR mp;
+    EnemyTargetCandidate s1[6];
+};
+
+} // namespace
 
 static ccEnemy* ccEnemyNoteChar;
 
@@ -179,11 +213,7 @@ unsigned char ccEnemy::main()
     if (drainFlag) {
         saveData->AddEnemyKill(eneId);
 
-#ifdef VERSION_JP
-        saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
-#else
         saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
-#endif
 
         clearConditionEnemy();
 
@@ -215,15 +245,6 @@ unsigned char ccEnemy::main()
     return 0;
 }
 
-#ifdef VERSION_JP
-typedef void (*ccNoteFunc)(ccAnmNote*);
-
-inline ccNoteFunc& NoteFunc(ccAnm* a)
-{
-    return a->funcNoteProcess;
-}
-#endif
-
 void ccEnemy::initEnemyCCS(ccEntry* ent)
 {
     int bid;
@@ -232,11 +253,7 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anmTbl = ent->anm;
 
-#ifdef VERSION_JP
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
-#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
-#endif
 
     ccEntryChangeCLUT(ent, clump);
 
@@ -246,21 +263,13 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, ent->anm[6]), 0);
 
-#ifdef VERSION_JP
-    NoteFunc(anm) = ccEnemyCheckNote;
-#else
     anm->funcNoteProcess = ccEnemyCheckNote;
-#endif
 
     bid = ccCheckMiddleBoss(eneId);
     if (bid >= 0) {
         ccsc2 = ent->ccsc2;
 
-#ifdef VERSION_JP
-        clump2 = new ccClump((ccClumpChunk*)ccsc2->GetChunkAdrsF("CMP_trall", 0));
-#else
         clump2 = new ccClump((ccClumpChunk*)GetChunk(ccsc2, "CMP_trall"));
-#endif
 
         anm2 = new ccAnm;
         anm2->ApplyClump(clump2, ccsc2);
@@ -406,7 +415,6 @@ void ccEnemy::clearConditionEnemy()
     ClearConditionEffect();
 }
 
-#pragma dont_inline on
 void ccEnemy::checkCrisisRate()
 {
     if (0.0f != tParam->atkRangeA) {
@@ -432,7 +440,6 @@ void ccEnemy::checkCrisisRate()
         }
     }
 }
-#pragma dont_inline reset
 
 inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 {
@@ -448,16 +455,11 @@ inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 }
 
 // Updates base and target direction and distance
-#ifndef VERSION_JP
-// FAKEMATCH: preserve lbp load order in MWCC 3.0b38
-#pragma opt_propagation off
-#endif
 void ccEnemy::checkEnemy()
 {
     sceVu0FVECTOR mp;
     sceVu0FVECTOR tp;
     ccChar* ltg;
-    ccCharBaseParam* lbp;
 
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
@@ -505,16 +507,12 @@ void ccEnemy::checkEnemy()
         targetDirc = ccGetDirc(mp, tp);
         targetDist = ccGetDist(mp, tp);
 
-        lbp = ltg->base;
-        targetDist -= bParam->width + lbp->width;
+        targetDist -= bParam->width + ltg->base->width;
 
         checkCrisisRate();
     }
 }
 
-#ifndef VERSION_JP
-#pragma opt_propagation reset
-#endif
 void ccEnemy::routineEnemy()
 {
     float lhp;
@@ -782,11 +780,7 @@ void ccEnemy::moveEnemy()
         lf = ccHitCheckLM2(ap, bp, 0x40000002);
 
         if (-1.0f != lf) {
-#ifdef VERSION_JP
-            *(u_long128*)mvec = 0;
-#else
             ZeroVector(mvec);
-#endif
         }
         else {
             sceVu0SubVector(mvec, hp1, lpos);
@@ -865,9 +859,6 @@ void ccEnemy::moveEnemy()
 
         if (retry) {
             for (i = 0; i < retry; i++) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1)
-#endif
                 ccSetDist(&hitSpd, 0.8f, 0.06f);
             }
         }
@@ -889,9 +880,6 @@ void ccEnemy::animEnemy()
 {
     ccChunkName anmName1;
     ccChunkName anmName2;
-#ifdef VERSION_PAL
-    const unsigned int base = 256 * 6 / 5;
-#endif
     float lspf;
     unsigned short lspd;
     float lcr;
@@ -907,11 +895,7 @@ void ccEnemy::animEnemy()
         }
     }
 
-#ifdef VERSION_PAL
-    lspd = base;
-#else
     lspd = 256;
-#endif
 
     if (1.0f != (lcr = tParam->anmSpd)) {
         switch (moveFlag) {
@@ -919,21 +903,13 @@ void ccEnemy::animEnemy()
         default:
 
             if (!mycon->dead && actNum != 6) {
-#ifdef VERSION_PAL
-                lspf = base * (1.0f + crisisRate);
-#else
                 lspf = 256.0f * (1.0f + crisisRate);
-#endif
                 lspd = lspf;
             }
             break;
         case 1:
 
-#ifdef VERSION_PAL
-            lspf = base * (lcr * (speed / maxSpd));
-#else
             lspf = lcr * (256.0f * (speed / maxSpd));
-#endif
             lspd = lspf;
             break;
         case 2:
@@ -943,17 +919,6 @@ void ccEnemy::animEnemy()
 
             selectTarget(0);
 
-#ifdef VERSION_PAL
-            lspf = targetDist / 400.0f;
-            if (lspf > 1.0f) {
-                lspf = 1.0f;
-            }
-            if (lspf < 0.0f) {
-                lspf = 0.0f;
-            }
-            lspf = 1.0f - lspf;
-            lspf = base + 2.0f * (base * lspf);
-#else
             lcr = targetDist / 400.0f;
             if (lcr > 1.0f) {
                 lcr = 1.0f;
@@ -964,7 +929,6 @@ void ccEnemy::animEnemy()
             lcr = 1.0f - lcr;
 
             lspf = 256.0f + 512.0f * lcr;
-#endif
             lspd = lspf;
 
             actNum = lact;
@@ -974,15 +938,9 @@ void ccEnemy::animEnemy()
         }
     }
 
-#ifdef VERSION_PAL
-    if (lspd < base / 2) {
-        lspd = base / 2;
-    }
-#else
     if (lspd < 64) {
         lspd = 64;
     }
-#endif
 
     anm->frameSpd = lspd;
     if (ccs2Flag) {
@@ -1008,25 +966,18 @@ void ccEnemy::noteEnemy()
 
 void ccEnemy::dispEnemy()
 {
-    class S {
-    public:
-        sceVu0FMATRIX m1;
-        sceVu0FVECTOR v1;
-        sceVu0FVECTOR r1;
-        sceVu0FVECTOR p1;
-    };
     sceVu0FVECTOR lofs;
     sceVu0FMATRIX lmat;
-    S* s;
+    EnemyDispScratch* s;
     float ltrans;
 
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(-0x4000));
-    sceVu0UnitVector(lofs);
+    ClearVector(lofs);
     lofs[0] = yoffs;
     sceVu0ApplyMatrix(lofs, lmat, lofs);
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EnemyDispScratch*)ccSpadAlloc(sizeof(EnemyDispScratch));
 
     sceVu0UnitMatrix(s->m1);
 
@@ -1049,9 +1000,6 @@ void ccEnemy::dispEnemy()
     ccSys->spadAdrs = (upointer)s;
 
     if (ccs2Flag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
         ltrans = ccGetCameraTransparency(pos, bParam->width, bParam->height, 7000.0f, 600.0f);
 
         ltrans *= setTransparency;
@@ -1425,11 +1373,7 @@ void ccEnemy::interruptThink()
 
             saveData->AddEnemyKill(eneId);
 
-#ifdef VERSION_JP
-            saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
-#else
             saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
-#endif
         }
 
         break;
@@ -1511,7 +1455,7 @@ void ccEnemy::clearSkillList()
     ccEnemySkill* lst;
     int i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::size(skillList); i++) {
         lst = &skillList[i];
         lst->atkFlag = 0;
         lst->intFlag = 0;
@@ -1807,18 +1751,12 @@ int ccEnemy::checkSkillList()
 
 unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
 {
-    class S0 {
-    public:
-        float dist;
-        sceVu0FVECTOR pos0;
-        sceVu0FVECTOR pos1;
-    };
-    S0* s0;
+    EnemySkillRangeScratch* s0;
     unsigned char ret;
 
     ret = 0;
 
-    s0 = (S0*)ccSpadAlloc(sizeof(S0));
+    s0 = (EnemySkillRangeScratch*)ccSpadAlloc(sizeof(EnemySkillRangeScratch));
 
     sceVu0CopyVector(s0->pos0, posP);
 
@@ -1985,18 +1923,6 @@ unsigned char ccEnemy::selectAttack()
     lper = 0.5f + ccRandF(0.5f);
 
     lpt = 0.0f;
-#ifdef VERSION_JP
-    for (lsi = 0; lsi < skillNum; lsi++) {
-        if (lsp[lsi]) {
-            lpt += lsp[lsi];
-            if (lper < lpt) {
-                i = lsi;
-
-                goto found;
-            }
-        }
-    }
-#else
     for (i = 0; i < skillNum; i++) {
         if (lsp[i]) {
             lpt += lsp[i];
@@ -2005,7 +1931,6 @@ unsigned char ccEnemy::selectAttack()
             }
         }
     }
-#endif
 
     return 0;
 found:
@@ -2044,25 +1969,8 @@ inline ccChar* NextPc(ccChar* c)
 // lttype 0: nearest in view; 1: lowest HP; 2: lowest level
 unsigned char ccEnemy::selectTarget(int lttype)
 {
-    class S1 {
-    public:
-        float dist;
-        signed short hp;
-        signed short level;
-        signed short patk;
-        signed short pdef;
-        signed short matk;
-        signed short mdef;
-    };
-    class S0 {
-    public:
-        sceVu0FVECTOR tp;
-        sceVu0FVECTOR ep;
-        sceVu0FVECTOR mp;
-        S1 s1[6];
-    };
-    S0* s0;
-    S1* sw;
+    EnemyTargetSelectScratch* s0;
+    EnemyTargetCandidate* sw;
     ccChar* tt;
     ccBattleAbility* tba;
     ccCondition* tcon;
@@ -2126,7 +2034,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
         }
     }
 
-    s0 = (S0*)ccSpadAlloc(sizeof(S0));
+    s0 = (EnemyTargetSelectScratch*)ccSpadAlloc(sizeof(EnemyTargetSelectScratch));
 
     sceVu0CopyVector(s0->mp, pos);
 
@@ -2346,13 +2254,8 @@ void ccEnemy::actEscape(int escType, float escReduce)
 {
     float crisisDirc;
     float crisisSpeed;
-#ifdef VERSION_JP
     float crisisRaise;
     float escapeParam;
-#else
-    float escapeParam;
-    float crisisRaise;
-#endif
     float lp;
 
     if (tParam->atkRangeA < 100.0f) {
@@ -2368,19 +2271,11 @@ void ccEnemy::actEscape(int escType, float escReduce)
         escReduce /= 1.5f;
     }
 
-#ifdef VERSION_JP
     crisisRaise = 1.0f;
 
     escapeParam = 10.0f * crisisRate;
     escapeParam = crisisRaise * (escapeParam * escapeParam) / 100.0f;
     crisisSpeed = maxSpd + maxSpd * escapeParam;
-#else
-    escapeParam = 1.0f;
-
-    crisisRaise = 10.0f * crisisRate;
-    crisisRaise = escapeParam * (crisisRaise * crisisRaise) / 100.0f;
-    crisisSpeed = maxSpd + maxSpd * crisisRaise;
-#endif
 
     crisisDirc = ccPiLimit(3.1415927f + targetDirc);
 
@@ -2407,9 +2302,6 @@ void ccEnemy::actEscape(int escType, float escReduce)
     switch (escType) {
     case 0:
     default:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
         actMove(crisisDirc, crisisRate / 5.0f * escReduce, crisisDirc, 0.1f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
 
         break;
@@ -2430,23 +2322,14 @@ void ccEnemy::actEscapeX()
 {
     float crisisDirc;
     float crisisSpeed;
-#ifdef VERSION_JP
     float crisisParam;
     float crisisRaise;
-#else
-    float crisisRaise;
-    float crisisParam;
-#endif
     float escapeParam;
     float lp;
 
     if (actCnt > 60) {
         if (selectAttack()) {
             setAct(6);
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1)
-#endif
 
             actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
         }
@@ -2457,21 +2340,11 @@ void ccEnemy::actEscapeX()
         return;
     }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
-
     escapeParam = 1.1f + ccRandF(0.2f);
 
-#ifdef VERSION_JP
     crisisParam = 10.0f * crisisRate;
     crisisParam = escapeParam * (crisisParam * crisisParam) / 100.0f;
     crisisSpeed = maxSpd + maxSpd * crisisParam;
-#else
-    crisisRaise = 10.0f * crisisRate;
-    crisisRaise = escapeParam * (crisisRaise * crisisRaise) / 100.0f;
-    crisisSpeed = maxSpd + maxSpd * crisisRaise;
-#endif
 
     crisisDirc = ccPiLimit(3.1415927f + targetDirc);
 
@@ -2495,14 +2368,7 @@ void ccEnemy::actEscapeX()
 
     crisisDirc = ccPiLimit(crisisDirc + lp);
 
-#ifdef VERSION_JP
     crisisRaise = 0.2f;
 
-#pragma stale_hascall(0, 1)
     actMove(crisisDirc, crisisRaise, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
-#else
-    crisisParam = 0.2f;
-
-    actMove(crisisDirc, crisisParam, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
-#endif
 }

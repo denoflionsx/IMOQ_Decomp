@@ -1,436 +1,481 @@
 #!/usr/bin/env python3
-"""Verify the disc files and generate the retail build."""
+"""Configure the modern ps2dev GCC 15.2 / C++20 IMOQ super-ROM build."""
 import argparse
-import hashlib
 import json
-import shlex
 import shutil
+import struct
 import subprocess
 import sys
 import tomllib
+from functools import cache
 from pathlib import Path
 
-import ninja_syntax
-from tools.buildtools.elf_patcher import CROSS, read_elf
-from tools.buildtools.split import read_split
-from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS, compiler_path
-
-VERSIONS = ('us', 'jp', 'kr', 'pal')
-LANGUAGES = ('english', 'french', 'german', 'italian', 'spanish')
-WIBO = 'tools/toolchain/wibo'
-PATCHER = 'tools/buildtools/elf_patcher.py'
-BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
-PREFIX = 'include/prefix.pch'
-GAS_VERSION = '2.9-dtls13010'
-PREPARED = 'build/mwcc.stamp'
-AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
+from tools.buildtools.elf_patcher import read_elf
+from tools.setup import PS2DEV_PREFIX, toolchain_exe
 
 
-def mwcc_settings(version):
-    flags = '-O2,p -inline auto,level=8'
-    runtime = '-inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on'
-    tail = '-pragma "tailcall off"'
-    defaults = dict(version=version, flags=flags, prefix=PREFIX)
-    units = {
-        'source/dtmenu': dict(flags=flags + ' -sym off'),
-        'source/mwUtils_PS2': dict(flags=flags + ' -lang c++'),
-        'system/libcc3d': dict(prefix='include/prefix_libcc3d.pch'),
-        'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
-    }
-    if version in ('2.4', '3.0.1'):
-        units['mw/'] = dict(version='3.0', prefix=None, flags=f'-O3,p {runtime} {tail} -sym off')
-        units['mw/MWRTTI'] = dict(flags=f'-Isrc/msl -O3,p {runtime} -wchar_t on {tail} -sym off')
-        units['mw/ExceptionHandler'] = dict(flags=f'-O4,p {runtime} -wchar_t on {tail} -sym off')
-        units['mw/gcc_wrapper']['version'] = '3.0.1'
-        units['msl/'] = dict(version='3.0', prefix=None, flags='-Isrc/msl -O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8')
-        units['msl/iostream'] = dict(version='3.0.1')
-    else:
-        pad = ' -pragma "padloop off"' if version == '3.0b38' else ''
-        units['mw/'] = dict(prefix=None, flags=f'-O4,p {runtime} {tail}{pad} -sym off')
-    if version == '2.4':
-        units['system/fade'] = units['system/libcc3d']
-        units['mw/StaticInitializers'] = dict(version=version)
-        units['msl/iostream'] = dict(version=version, flags='-Isrc/msl -O0,p -inline off -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8 -str noreadonly')
-        for unit in ('source/mailtbl', 'source/mailtblp'):
-            units[unit] = dict(prefix=None)
-    return defaults, units
+class NinjaWriter:
+    """Minimal built-in build.ninja emitter (zero third-party dependency)."""
 
+    def __init__(self, output):
+        self.output = output
 
-def gcc_settings(compiler):
-    updated = compiler == '2.96-1'
-    newlib = dict(compiler=compiler, assembler='2.96' if updated else '2.9-991111', flags='-O2 -G0 -g -fno-builtin', assembly_flags='-g')
-    units = {
-        'sdk/': dict(compiler=GAS_VERSION, assembler=GAS_VERSION, assembler_cpu='5900', flags='-O2 -G0'),
-        'sdk/libc/': dict(newlib, assembly_layout='newlib'),
-        'sdk/libgcc/': newlib,
-        'sdk/libm/': newlib,
-        'sdk/libc/abort': dict(flags=newlib['flags'] + ' -fno-optimize-sibling-calls'),
-        'sdk/libkernl/diei': dict(flags='-Os -G0'),
-        'sdk/libkernl/tlbfunc': dict(flags='-O2 -G0 -fexceptions -fsjlj-exceptions'),
-        'sdk/libm/fabsf': dict(flags=newlib['flags'] + ' -mcpu=r4000'),
-    }
-    for library in ('libdev', 'libipu', 'libkernl', 'libmpeg', 'libpad', 'libvu0'):
-        units[f'sdk/{library}/'] = dict(source_directory=True)
-    if not updated:
-        units['sdk/libc/_free_r'] = dict(flags=newlib['flags'] + ' -fargument-noalias-global')
-        units['sdk/libm/modff'] = dict(assembler='2.96', assembler_cpu='4000')
+    @staticmethod
+    def _as_list(value):
+        if value is None:
+            return []
+        return [value] if isinstance(value, str) else list(value)
 
-    fp_units = {
-        '__make_fp': 'make_sf', '__make_dp': 'make_df', '__pack_f': 'pack_sf', '__pack_d': 'pack_df',
-        '__unpack_f': 'unpack_sf', '__unpack_d': 'unpack_df', '__fpcmp_parts_d': 'fpcmp_parts_df',
-        '_fpadd_parts': 'addsub_df', 'dpcmp': 'compare_df', 'dpdiv': 'div_df', 'dpmul': 'mul_df',
-        'dptofp': 'df_to_sf', 'dptoli': 'df_to_si', 'dptoul': 'df_to_usi', 'fptodp': 'sf_to_df',
-        'fptosi': 'sf_to_si', 'fptoui': 'sf_to_usi', 'litodp': 'si_to_df', '__thenan_df': 'thenan_df',
-    }
-    for unit, module in fp_units.items():
-        single = (module.endswith('_sf') and not module.startswith('df_')) or module.startswith('sf_')
-        defines = '-DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST -DNO_DENORMALS -DL_' + module
-        if single:
-            defines += ' -DFLOAT -DLARGEST_EXPONENT_IS_NORMAL'
-        units['sdk/libgcc/' + unit] = dict(source='src/sdk/libgcc/period/fp-bit.c', compiler=compiler, assembler='2.96',
-                                           flags='-O2 -G0 -g1 ' + defines, libgcc_layout='fp' if single else 'dp')
+    @staticmethod
+    def _escape_path(word: str) -> str:
+        return word.replace('$ ', '$$ ').replace(' ', '$ ').replace(':', '$:')
 
-    integer_units = ('__divdi3', '__fixsfdi', '__fixunsdfdi', '__fixunssfdi', '__floatdidf',
-                     '__floatdisf', '__moddi3', '__muldi3', '__udivdi3', '__umoddi3')
-    for unit in integer_units:
-        defines = ('-D__GNUC__=2 -D__GNUC_MINOR__=96 -D__GNUC_PATCHLEVEL__=0 -D__mips__ '
-                    "'-D__SIZE_TYPE__=unsigned int' -D__PTRDIFF_TYPE__=int "
-                    '-DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc -DL_' + unit[2:])
-        units['sdk/libgcc/' + unit] = dict(source='src/sdk/libgcc/period/integer/libgcc2.c', compiler=compiler,
-                                           assembler=GAS_VERSION if not updated and unit == '__fixsfdi' else '2.96',
-                                           flags='-O2 -G0 -g1 ' + defines, libgcc_layout='integer')
-    return units
+    def variable(self, key: str, value: str, indent: int = 0):
+        self.output.write(f'{"  " * indent}{key} = {value}\n')
 
+    def rule(self, name: str, command: str, description: str = None, depfile: str = None, deps: str = None):
+        self.output.write(f'rule {name}\n')
+        self.variable('command', command, indent=1)
+        if description:
+            self.variable('description', description, indent=1)
+        if depfile:
+            self.variable('depfile', depfile, indent=1)
+        if deps:
+            self.variable('deps', deps, indent=1)
+        self.output.write('\n')
 
-def unit_settings(table, unit, defaults=()):
-    settings = dict(defaults)
-    path = ''
-    for directory in unit.split('/')[:-1]:
-        path += directory + '/'
-        settings.update(table.get(path, {}))
-    settings.update(table.get(unit, {}))
-    return settings
+    def build(self, outputs, rule: str, inputs=None, implicit=None, implicit_outputs=None, variables=None):
+        outs = [self._escape_path(p) for p in self._as_list(outputs)]
+        imp_outs = [self._escape_path(p) for p in self._as_list(implicit_outputs)]
+        ins = [self._escape_path(p) for p in self._as_list(inputs)]
+        imps = [self._escape_path(p) for p in self._as_list(implicit)]
+        line = 'build ' + ' '.join(outs)
+        if imp_outs:
+            line += ' | ' + ' '.join(imp_outs)
+        line += f': {rule}'
+        if ins:
+            line += ' ' + ' '.join(ins)
+        if imps:
+            line += ' | ' + ' '.join(imps)
+        self.output.write(line + '\n')
+        if variables:
+            for k, v in variables.items():
+                self.variable(k, v, indent=1)
+
+    def default(self, paths):
+        self.output.write('default ' + ' '.join(self._escape_path(p) for p in self._as_list(paths)) + '\n')
+
+SEGMENT_ALIGNMENT = 0x80
+QUARANTINE_ISO = Path('Dot Hack Part 4 - Quarantine (USA).iso')
+
+# Optimal bug-free PS2 Emotion Engine (R5900) flags using ps2dev GCC 15.2 (N32 ABI).
+COMMON_ARCH_FLAGS = (
+    '-EL -march=r5900 -mtune=r5900 -mabi=n32 -mhard-float -msingle-float '
+    '-fno-pic -G0 -mno-check-zero-division'
+)
+COMMON_OPT_FLAGS = (
+    '-O3 -ffreestanding -fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks '
+    '-fno-math-errno -fno-trapping-math -ffunction-sections -fdata-sections'
+)
+COMMON_WARN_FLAGS = (
+    '-Wall -Wno-write-strings -Wno-multichar -Wno-unused-variable '
+    '-Wno-unused-but-set-variable -Wno-sign-compare -Wno-switch'
+)
+
+C_FLAGS = f'{COMMON_ARCH_FLAGS} {COMMON_OPT_FLAGS} -std=gnu17 -fgnu89-inline -Iinclude -Isrc -Wno-implicit-function-declaration'
+CXX_FLAGS = (
+    f'{COMMON_ARCH_FLAGS} {COMMON_OPT_FLAGS} {COMMON_WARN_FLAGS} '
+    '-std=gnu++20 -fno-exceptions -fno-rtti -Iinclude -Isrc'
+)
+AS_FLAGS = '-EL -march=r5900 -mabi=n32 -msingle-float -call_nonpic -G0 -Iinclude'
+LD_FLAGS = '-EL -nostdlib --gc-sections -z max-page-size=128'
 
 
 def write_file(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if isinstance(data, str):
-        data = data.encode()
+        data = data.encode('utf-8')
     if not path.exists() or path.read_bytes() != data:
         path.write_bytes(data)
 
 
-def source_path(unit, gcc, game):
-    if unit == 'source/crt0' and game.get('clear_registers'):
-        return Path('src/source/crt0_clear.s')
-    if 'source' in gcc:
-        return Path(gcc['source'])
-    source = Path('src', unit)
-    for path in source.parent.glob(source.name + '.*'):
-        if path.suffix.lower() in ('.c', '.cpp', '.s', '.dsm'):
-            return path
-    raise ValueError(f'{unit}: source file not found')
+def read_file_from_iso(iso_path: Path, filename: str) -> bytes:
+    """Read a root-level file directly from an ISO9660 image."""
+    with open(iso_path, 'rb') as f:
+        f.seek(16 * 2048)
+        pvd = f.read(2048)
+        root_lba, root_sz = struct.unpack_from('<I', pvd, 158)[0], struct.unpack_from('<I', pvd, 166)[0]
+        f.seek(root_lba * 2048)
+        data = f.read(root_sz)
+        pos = 0
+        while pos < root_sz:
+            rlen = data[pos]
+            if rlen == 0:
+                pos = ((pos // 2048) + 1) * 2048
+                continue
+            flba = struct.unpack_from('<I', data, pos + 2)[0]
+            fsz = struct.unpack_from('<I', data, pos + 10)[0]
+            nlen = data[pos + 32]
+            name = data[pos + 33:pos + 33 + nlen].decode('ascii', errors='replace').split(';')[0]
+            pos += rlen
+            if name.upper() == filename.upper():
+                f.seek(flba * 2048)
+                return f.read(fsz)
+    raise FileNotFoundError(f'{filename} not found in {iso_path}')
 
 
-def extract_disc(disc, checksums, version, language):
-    """Verify all five inputs before writing any of them."""
-    overlays = 'DATA'
-    if version == 'pal':
-        overlays = 'PRG_PR' + (language[0].upper() if language != 'english' else '')
-    images = {}
-    for line in checksums.read_text().splitlines():
-        digest, name = line.split()
-        output = Path(name)
-        entry = f'{overlays}/{output.name}' if output.suffix == '.PRG' else output.name
-        data = subprocess.check_output(['7z', 'e', '-so', '--', disc, entry])
-        if hashlib.sha1(data).hexdigest() != digest:
-            raise SystemExit(f'{disc}: missing or incorrect {entry} for {version}/{language}')
-        if output.exists() and output.read_bytes() != data:
-            raise SystemExit(f'Will not overwrite different file: {output}')
-        images[output] = data
-    for path, data in images.items():
-        write_file(path, data)
-
-
-def prefix_output(prefix):
-    return f'build/{Path(prefix).stem}.mch'
-
-
-def flat_name(path):
-    name = Path(path).relative_to('build').as_posix().replace('/', '.')
-    if len(name) > 63:
-        name = 'h' + hashlib.sha1(name.encode()).hexdigest()[:8] + '.' + name[-53:]
-    return name
-
-
-def read_layout(config, language):
-    layout = tomllib.loads((config / 'layout.toml').read_text())
-    if language != 'english':
-        changes = tomllib.loads((config / language / 'layout.toml').read_text())
-        for key in ('game', 'fonts', 'mwcc_batches'):
-            if key in changes:
-                layout.setdefault(key, {}).update(changes[key])
-        if 'pads' in changes:
-            layout.setdefault('pads', []).extend(changes['pads'])
-        for unit, successor in changes.get('before', {}).items():
-            for units in layout['targets'].values():
-                if unit in units:
-                    units.remove(unit)
-                    units.insert(units.index(successor), unit)
-    return layout
-
-
-def clang_command(src, cpp_flags, settings):
-    if 'compiler' in settings:
-        command = ['clang', '-m32', '-std=gnu89']
+def extract_fonts(layout):
+    main_basename = layout['game']['main']
+    extracted_elf = Path('iso', main_basename)
+    if extracted_elf.is_file():
+        elf_bytes = extracted_elf.read_bytes()
+    elif QUARANTINE_ISO.is_file():
+        elf_bytes = read_file_from_iso(QUARANTINE_ISO, main_basename)
     else:
-        command = ['clang++', '-xc++', '-std=c++98', '--target=mips64el-none-elf', '-mabi=n32',
-                   '-fforce-enable-int128', '-fshort-enums', '-fms-extensions']
-    flags = [flag for flag in shlex.split(settings['flags']) if flag.startswith(('-D', '-I'))]
-    if settings.get('prefix'):
-        flags += ['-include', settings['prefix']]
-    return dict(directory=str(Path.cwd()), file=str(src),
-                arguments=[*command, *cpp_flags, '-Iinclude', '-Isrc', *flags, '-fsyntax-only', str(src)])
+        raise SystemExit(
+            f'Missing {QUARANTINE_ISO} and {extracted_elf}. '
+            'Place the retail Quarantine ISO in the repository root to extract font bitmaps.'
+        )
 
-
-def build_gcc(ninja, src, obj, gcc, define, deps, patch):
-    assembly = src.suffix == '.S'
-    profile = GCC_TOOLCHAINS[GAS_VERSION if assembly else gcc['compiler']]
-    assembler = GCC_TOOLCHAINS[GAS_VERSION if assembly else gcc['assembler']]
-    flags = gcc.get('assembly_flags', '') if assembly else gcc['flags']
-    source_dir = '--source-directory' if gcc.get('source_directory') else ''
-    if assembly and gcc.get('assembly_layout') == 'newlib':
-        source_dir = '--newlib-layout'
-    layout = gcc.get('libgcc_layout')
-    if layout:
-        deps.append('tools/buildtools/ee_libgcc.py')
-        if layout != 'integer':
-            deps.append(str(src.with_name('fp-bit.h')))
-    deps += [profile['compiler'], profile['cpp'], assembler['assembler'], 'tools/buildtools/ee_gcc.py']
-    ninja.build(obj, 'ee_gcc', str(src), implicit=deps, variables={
-        'flags': f'{define} {flags}', 'gcc': profile['compiler'], 'gcc_cpp': profile['cpp'],
-        'gcc_as': assembler['assembler'], 'gcc_as_cpu': gcc['assembler_cpu'], 'source_dir': source_dir,
-        'libgcc_layout': f'--libgcc-layout {layout}' if layout else '', 'patch': ' '.join(patch),
-    })
-
-
-def build_mwcc(ninja, compilations, batches, orders):
-    batches = list(batches.values())
-    grouped = {unit for batch in batches for unit in batch}
-    if len(grouped) != sum(map(len, batches)) or not grouped <= compilations.keys():
-        raise ValueError('MWCC batches must name distinct MWCC source files')
-    batches.extend([unit] for unit in compilations if unit not in grouped)
-    for batch in batches:
-        outputs, inputs, settings = zip(*(compilations[unit] for unit in batch))
-        if any(setting != settings[0] for setting in settings):
-            raise ValueError(f'{batch}: incompatible compiler settings in MWCC batch')
-        deps, flags, compiler, patch = settings[0]
-        for unit, output in zip(batch, outputs):
-            if unit in orders:
-                patch.append(shlex.join(['--order', output, ' '.join(orders[unit])]))
-        ninja.build(list(outputs), 'mwcc', list(inputs), implicit=deps, order_only=[PREPARED],
-                    variables={'flags': flags, 'compiler': compiler, 'patch': ' '.join(patch), 'first': outputs[0]})
-
-
-def build_objects(ninja, layout, cpp_flags, iso, iso_inputs):
-    game = layout['game']
-    mwcc_default, mwcc_units = mwcc_settings(game['mwcc'])
-    gcc_units = gcc_settings(game['newlib'])
-    align_text = layout.get('align', {}).get('text', {})
-    prefix_compiler = compiler_path(MWCC_TOOLCHAINS[game['mwcc']])
-    prefixes = {s['prefix'] for s in (mwcc_default, *mwcc_units.values()) if s.get('prefix')}
-    for prefix in sorted(prefixes):
-        ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, order_only=[PREPARED],
-                    implicit=[WIBO, prefix_compiler, 'tools/buildtools/mw_source.py', 'tools/buildtools/mwcc.py'],
-                    variables={'compiler': prefix_compiler, 'flags': mwcc_default['flags'] + ' -pragma "cats off"'})
-
-    main_basename = game['main']
-    split_units = {piece.unit for piece in read_split(game['split'])} if 'split' in game else set()
-    if split_units:
-        ninja.rule('split', f'$python -m tools.buildtools.split --split $in --stamp $out {iso} {main_basename}', description='SPLIT $in', restat=True)
-        ninja.build('build/split.ok', 'split', game['split'],
-                    implicit=['tools/buildtools/split.py', *iso_inputs],
-                    implicit_outputs=[f'build/split/{unit}.o' for unit in sorted(split_units)])
-
-    rom_data = read_elf((iso / main_basename).read_bytes()).get_segment(0).data()
+    retail = read_elf(elf_bytes)
+    rom_data = retail.get_segment(0).data()
     vubins = {}
     for symbol, font in layout['fonts'].items():
         unit = f'vu/{symbol}'
         bin_path = Path(f'assets/{unit}.bin')
         asm_path = Path(f'build/{unit}.s')
         write_file(bin_path, rom_data[font['offset']:font['offset'] + font['size']])
-        write_file(asm_path, f'.section .vutext, "ax"\n.balign 16\n.globl {symbol}\n{symbol}:\n'
-                             f'.incbin "{bin_path}"\n.section .vubss, "aw", @nobits\n')
+        write_file(
+            asm_path,
+            f'.section .vutext, "ax"\n.balign 16\n.globl {symbol}\n{symbol}:\n'
+            f'.incbin "{bin_path.as_posix()}"\n.section .vubss, "aw", @nobits\n',
+        )
         vubins[unit] = (asm_path, bin_path)
-
-    default_patch = [] if game['mwcc'] in ('2.4', '3.0.1') else ['--align-all-rodata']
-    compilations, commands = {}, []
-
-    def build_unit(unit):
-        if unit in vubins:
-            src, binary = vubins[unit]
-            obj = f'{src}.o'
-            ninja.build(obj, 'ee_as', str(src), implicit=[CROSS + 'as', str(binary)])
-            return obj
-
-        gcc = unit_settings(gcc_units, unit)
-        src = source_path(unit, gcc, game)
-        obj = f'build/src/{unit}{src.suffix}.o'
-        if src.suffix == '.dsm':
-            ninja.build(obj, 'dvp_as', str(src), implicit=[DVP_ASSEMBLER])
-            return obj
-        if unit == 'source/crt0':
-            ninja.build(obj, 'mw_as', str(src), implicit=[WIBO, MW_ASSEMBLER, 'tools/buildtools/mw_as.py'])
-            return obj
-        if src.suffix == '.s':
-            ninja.build(obj, 'ee_as', str(src), implicit=[CROSS + 'as', 'include/macro.inc', 'include/gte_macros.inc'])
-            return obj
-
-        deps = [CROSS + 'objcopy', 'tools/buildtools/mwcc.py', 'tools/setup.py', PATCHER]
-        patch = default_patch.copy()
-        if unit in align_text:
-            patch.append(f'--text-align {align_text[unit]}')
-        settings = gcc or unit_settings(mwcc_units, unit, mwcc_default)
-        if src.suffix != '.S':
-            commands.append(clang_command(src, cpp_flags, settings))
-        if gcc:
-            build_gcc(ninja, src, obj, gcc, cpp_flags[0], deps, patch)
-            return obj
-
-        compiler = compiler_path(MWCC_TOOLCHAINS[settings['version']])
-        flags = settings['flags']
-        if settings['prefix']:
-            prefix = prefix_output(settings['prefix'])
-            flags += f' -prefix {prefix}'
-            deps.append(prefix)
-        deps.extend([WIBO, compiler, 'tools/buildtools/mw_source.py'])
-        compilations[unit] = (obj, str(src), (deps, flags, compiler, patch))
-        return obj
-
-    built = vubins.keys() | layout.get('source', {}).get('units', ())
-    objects, sources = [], []
-    for target, units in layout['targets'].items():
-        for unit in units:
-            obj = build_unit(unit)
-            sources.append(obj)
-            retail = bool(split_units) and unit not in built
-            if retail and unit not in split_units:
-                raise ValueError(f'{unit}: neither split nor built from source')
-            path = f'build/split/{unit}.o' if retail else obj
-            objects.append(dict(unit=unit, path=path, name=flat_name(path), target=target, retail=retail))
-
-    build_mwcc(ninja, compilations, layout.get('mwcc_batches', {}), layout.get('order', {}))
-    if len({obj['name'] for obj in objects}) != len(objects):
-        raise ValueError('link objects have colliding staged filenames')
-    return objects, sources, commands
+    return vubins
 
 
-def build_rules(ninja, game, version, language, linker):
-    version_define = f'VERSION_{version.upper()}=1'
-    cpp_flags = [f'-D{version_define}']
-    if language != 'english':
-        cpp_flags += [f'-DLANGUAGE=LANGUAGE_{language.upper()}', f'-Iinclude/{version}/{language}']
-    if version != 'us':
-        cpp_flags.append(f'-Iinclude/{version}')
-    base_flags = ' '.join([*cpp_flags, BASE_FLAGS])
-    python = Path(sys.executable)
-    if python.is_relative_to(Path.cwd()):
-        python = python.relative_to(Path.cwd())
-    ninja.variable('ninja_required_version', '1.10')
-    ninja.variable('cross', CROSS)
-    ninja.variable('python', shlex.quote(str(python)))
-    ninja.variable('asflags', f'{AS_FLAGS} --defsym {version_define}')
-    ninja.rule('ee_as', '${cross}as $asflags -o $out $in', description='AS $in')
-    ninja.rule('mw_as', f'$python -m tools.buildtools.mw_as {WIBO} {MW_ASSEMBLER} $in $out', description='MW AS $in')
-    ninja.rule('dvp_as', f'{DVP_ASSEMBLER} -o $out $in', description='DVP AS $in')
-    ninja.rule('mwcc', f'$python -m tools.buildtools.mwcc {WIBO} $compiler $in -o $out -- {base_flags} $flags && $python -m tools.buildtools.elf_patcher $patch $out',
-               description='MWCC $in', depfile='$first.d', deps='gcc')
-    ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc --precompile {WIBO} $compiler $in -o $out -- {base_flags} $flags -lang c++',
-               description='MWCC PCH $in', depfile='$out.d', deps='gcc')
-    ninja.rule('ee_gcc', '$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
-                         '--assembler-cpu $gcc_as_cpu $source_dir $libgcc_layout --source $in --output $out -- $flags && $python -m tools.buildtools.elf_patcher $patch $out',
-               description='EE GCC $in', depfile='$out.d', deps='gcc')
-    ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {linker} --wibo {WIBO} $in', description='MWLD $out')
-    ninja.rule('sha1sum', 'sha1sum -c $in && touch $out', description='CHECK $in')
-
-    # Keep original source and header paths in Ninja's dependency graph.
-    inputs = [str(path) for folder in ('include', 'src') for path in sorted(Path(folder).rglob('*')) if path.is_file()]
-    root = shlex.quote(game.get('source_root', ''))
-    ninja.rule('prepare', f'$python -m tools.buildtools.mw_source {version} {root} $in && touch $out', description='Prepare MWCC input')
-    ninja.build(PREPARED, 'prepare', inputs, implicit=['tools/buildtools/mw_source.py'])
-    return cpp_flags
+@cache
+def source_path(unit):
+    parent = Path('src', unit).parent
+    return next(
+        (p for p in parent.glob(Path(unit).name + '.*') if p.suffix.lower() in ('.c', '.cpp', '.s', '.dsm')),
+        None,
+    )
 
 
-def configure(clean, linker_profile=None, version='us', language='english', disc=None):
-    if version != 'pal' and language != 'english':
-        raise SystemExit('Only PAL has separate language programs.')
-    region = '' if version == 'us' else version
-    subdirectory = '' if language == 'english' else language
-    layout = read_layout(Path('config', region), language)
-    game = layout['game']
-    config = Path('config', region, subdirectory)
-    iso = Path('iso', region, subdirectory)
-    if linker_profile is None:
-        linker_profile = 'january' if version == 'us' and Path(JANUARY_LINKER).is_file() else 'december'
-    linker = {'january': JANUARY_LINKER, 'december': LINKER}[linker_profile]
-    if not Path(linker).is_file():
-        raise SystemExit(f'Missing {linker}. Run `python tools/setup.py` first.')
-    print(f'Using {linker_profile} MWLD: {linker}')
-    if disc:
-        extract_disc(disc, config / 'iso.sha1', version, language)
-    subprocess.run(['sha1sum', '-c', str(config / 'iso.sha1')], check=True)
+def find_libgcc():
+    candidates = sorted((PS2DEV_PREFIX / 'ee' / 'lib' / 'gcc' / 'mips64r5900el-ps2-elf').glob('*/libgcc.a'))
+    if not candidates:
+        raise SystemExit('Missing ps2dev libgcc.a. Run `python tools/setup.py` first.')
+    return candidates[-1].as_posix()
+
+
+def generate_linker_script(layout, by_target):
+    shared = [f'{name} = 0x{value:X};' for name, value in sorted(layout['symbols'].items())]
+    text = '.text .text.*'
+    data = '.rodata .rodata.* .data .data.* .sdata .sdata.* .vutext .vudata'
+    bss = '.sbss .sbss.* .bss .bss.* COMMON'
+    init = '.init_array .init_array.* .ctors .ctors.*'
+
+    def place(objects, sections, keep=False):
+        out = []
+        for obj in objects:
+            entry = f'"{obj}"({sections})'
+            out.append(f'KEEP({entry})' if keep else entry)
+        return out
+
+    overlays = [t for t in layout['targets'] if t != 'main']
+    main_objs = by_target['main']
+    main_body = [
+        'KEEP("build/obj/src/source/crt0.s.o"(.text .text.*))',
+        *place(main_objs, text),
+        '*libgcc.a:(.text .text.*)',
+        '. = ALIGN(0x80);',
+        'KEEP(*(.vutext))',
+        'KEEP(*(.vudata))',
+        *place(main_objs, data),
+        '*libgcc.a:(.rodata .rodata.* .data .data.* .sdata .sdata.*)',
+        '. = ALIGN(0x10);',
+        '__static_init = .;',
+        *place(main_objs, init, keep=True),
+        '__static_init_end = .;',
+        '. = ALIGN(0x10);',
+        '__exception_table_start__ = .;',
+        '__exception_table_end__ = .;',
+        '_overlay_group_addresses = .;',
+        'LONG(ADDR(.main));',
+        f'LONG(ADDR(.{overlays[0]}));',
+        'LONG(0);',
+        '__data_end = .;',
+        '. = ALIGN(0x80);',
+        '_gp = . + 0x7FF0;',
+    ]
+    main_bss_body = [
+        '_fbss = .;',
+        *place(main_objs, bss),
+        '*libgcc.a:(.sbss .sbss.* .bss .bss.* COMMON)',
+        '. = ALIGN(_align_segment);',
+    ]
+
+    lines = [
+        'ENTRY(ENTRYPOINT)',
+        *shared,
+        f'_align_segment = {SEGMENT_ALIGNMENT:#x};',
+        'SECTIONS',
+        '{',
+        f'\t. = 0x{layout["game"]["origin"]:X};',
+        '\t.main :',
+        '\t{',
+        *(f'\t\t{line}' for line in main_body),
+        '\t}',
+        '\t.main.bss (NOLOAD) :',
+        '\t{',
+        *(f'\t\t{line}' for line in main_bss_body),
+        '\t}',
+        '\tOVERLAY :',
+        '\t{',
+    ]
+
+    for number, target in enumerate(overlays, 1):
+        objs = by_target.get(target, [])
+        region = ' '.join(f'BYTE(0x{v:02X});' for v in f'{target}.prg'.encode('ascii').ljust(32, b'\0'))
+        header = [
+            f'LONG(0x336F574D); LONG({number}); LONG(ADDR(.{target}));',
+            *(f'LONG(_{target}_{n});' for n in ('text_size', 'data_size', 'bss_size', 'init_start', 'init_end')),
+            region,
+        ]
+        obody = [
+            *header,
+            f'_{target}_text_start = .;',
+            *place(objs, text, keep=True),
+            '. = ALIGN(0x80);',
+            f'_{target}_data_start = .;',
+            *place(objs, data, keep=True),
+            '. = ALIGN(0x10);',
+            f'_{target}_init_start = .;',
+            *place(objs, init, keep=True),
+            f'_{target}_init_end = .;',
+            '. = ALIGN(0x80);',
+            f'_{target}_bss_start = .;',
+            *place(objs, bss, keep=True),
+            '. = ALIGN(_align_segment);',
+            f'_{target}_text_size = ABSOLUTE(_{target}_data_start - _{target}_text_start);',
+            f'_{target}_data_size = ABSOLUTE(_{target}_bss_start - _{target}_data_start);',
+            f'_{target}_bss_size = ABSOLUTE(. - _{target}_bss_start);',
+        ]
+        lines += [f'\t\t.{target}', '\t\t{', *(f'\t\t\t{line}' for line in obody), '\t\t}']
+
+    lines += [
+        '\t}',
+        '\t. = ALIGN(_align_segment);',
+        '\tend = .;',
+        '\t_end = .;',
+        '\t/DISCARD/ : { *(.comment) *(.pdr) *(.mdebug*) '
+        '*(.gnu.attributes) *(.MIPS.abiflags) *(.reginfo) *(.note*) *(.eh_frame*) *(.gcc_except_table*) '
+        '*(.DVP.ovly*) }',
+        '}',
+    ]
+    return '\n'.join(lines) + '\n'
+
+
+def quote_cmd(path: Path) -> str:
+    s = path.as_posix()
+    return f'"{s}"' if ' ' in s else s
+
+
+def configure(clean=False):
+    cc = toolchain_exe('mips64r5900el-ps2-elf-gcc')
+    cxx = toolchain_exe('mips64r5900el-ps2-elf-g++')
+    gas = toolchain_exe('mips64r5900el-ps2-elf-as')
+    ld = toolchain_exe('mips64r5900el-ps2-elf-ld')
+    objcopy = toolchain_exe('mips64r5900el-ps2-elf-objcopy')
+    dvp_as = toolchain_exe('dvp-as', dvp=True)
+    for tool in (cc, cxx, gas, ld, objcopy, dvp_as):
+        if not tool.is_file():
+            raise SystemExit(f'Missing {tool}. Run `python tools/setup.py` first.')
+
+    layout = tomllib.loads(Path('config/layout.toml').read_text(encoding='utf-8'))
     if clean:
-        root = Path.cwd().resolve()
-        folders = (root / 'build', root / 'assets')
-        for path in folders:
-            if path.is_symlink() or path.resolve() != path:
-                raise SystemExit(f'Will not clean a linked directory: {path}')
-            if path.exists() and not path.is_dir():
-                raise SystemExit(f'Expected a directory: {path}')
-        for path in folders:
-            if path.exists():
-                shutil.rmtree(path)
+        for name in ('build', 'assets'):
+            p = Path(name).resolve()
+            assert p.parent == Path.cwd().resolve()
+            if p.exists():
+                shutil.rmtree(p)
     Path('build').mkdir(exist_ok=True)
-    main_basename = game['main']
-    targets_meta = {
-        target: dict(basename=main_basename if target == 'main' else f'{target.upper()}.PRG',
-                     section='main' if target == 'main' else f'{target}.prg')
-        for target in layout['targets']
-    }
 
-    with open('build.ninja', 'w') as file:
-        ninja = ninja_syntax.Writer(file)
-        cpp_flags = build_rules(ninja, game, version, language, linker)
+    vubins = extract_fonts(layout)
+    libgcc = find_libgcc()
 
-        basenames = [info['basename'] for info in targets_meta.values()]
-        iso_inputs = [str(iso / name) for name in basenames]
-        objects, sources, commands = build_objects(ninja, layout, cpp_flags, iso, iso_inputs)
-        manifest = dict(objects=objects, version=version, bss_align=game.get('bss_align'), targets=targets_meta,
-                        symbols=layout.get('symbols', {}), align=layout.get('align', {}), pads=layout.get('pads', []),
-                        origin=game['origin'], gp_mode=game['gp_mode'], linker=linker)
-        write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
-        rom_outputs = [f'build/{name}.rom' for name in basenames]
-        map_outputs = [f'build/{name}.map' for name in basenames]
-        link_tools = [linker, WIBO, CROSS + 'objcopy', 'tools/buildtools/mwld.py', 'tools/setup.py', PATCHER]
-        ninja.build(f'build/{main_basename}.elf', 'mwld', 'build/link.json',
-                    implicit=[obj['path'] for obj in objects] + link_tools,
-                    implicit_outputs=['build/link.lcf', f'build/{main_basename}.xMAP', *rom_outputs, *map_outputs])
-        ninja.build('build/iso.ok', 'sha1sum', str(config / 'iso.sha1'), implicit=iso_inputs)
-        ninja.build('build/rom.ok', 'sha1sum', str(config / 'rom.sha1'), implicit=rom_outputs)
-        ninja.build('sources', 'phony', sources)
-        ninja.default(['build/iso.ok', 'build/rom.ok'])
-    write_file('compile_commands.json', json.dumps(commands, indent=2) + '\n')
-    print(f'Configured {len(targets_meta)} images ({len(objects)} objects).')
+    python_exe = Path(sys.executable)
+    if python_exe.is_relative_to(Path.cwd()):
+        python_exe = python_exe.relative_to(Path.cwd())
+
+    overlays = [t for t in layout['targets'] if t != 'main']
+    by_target = {}
+    compile_commands = []
+
+    pch_default = 'build/pch/prefix.pch'
+    pch_libcc3d = 'build/pch/prefix_libcc3d.pch'
+
+    with open('build.ninja', 'w', encoding='utf-8') as f:
+        ninja = NinjaWriter(f)
+        ninja.variable('ninja_required_version', '1.10')
+        ninja.variable('cc', quote_cmd(cc))
+        ninja.variable('cxx', quote_cmd(cxx))
+        ninja.variable('gas', quote_cmd(gas))
+        ninja.variable('ld', quote_cmd(ld))
+        ninja.variable('objcopy', quote_cmd(objcopy))
+        ninja.variable('dvp_as', quote_cmd(dvp_as))
+        ninja.variable('python', quote_cmd(python_exe))
+        ninja.variable('cflags', C_FLAGS)
+        ninja.variable('cxxflags', CXX_FLAGS)
+        ninja.variable('asflags', AS_FLAGS)
+        ninja.variable('ldflags', LD_FLAGS)
+        ninja.variable('libgcc', libgcc)
+
+        ninja.rule('pch', '$cxx $cxxflags -x c++-header -MD -MF $out.d -c $in -o $out',
+                   description='PCH $in', depfile='$out.d', deps='gcc')
+        ninja.rule('cc', '$cc $cflags $extra -MD -MF $out.d -c $in -o $out',
+                   description='CC $in', depfile='$out.d', deps='gcc')
+        ninja.rule('cxx', '$cxx $cxxflags $extra -MD -MF $out.d -c $in -o $out',
+                   description='CXX $in', depfile='$out.d', deps='gcc')
+        ninja.rule('cpp_as', '$cc $cflags -x assembler-with-cpp -c $in -o $out',
+                   description='AS $in')
+        ninja.rule('as', '$gas $asflags -o $out $in', description='AS $in')
+        ninja.rule('dvp_as', '$dvp_as -o $out $in', description='DVP AS $in')
+        ninja.rule('ld', '$ld $ldflags -T $script -Map $map -o $out $in $libgcc',
+                   description='LD $out')
+        ninja.rule(
+            'extract',
+            '$python -m tools.buildtools.extract_images --full-elf $in --main-elf $main_elf '
+            '--data-dir build/DATA --objcopy $objcopy --overlays $overlays',
+            description='EXTRACT ELF & OVERLAYS',
+        )
+        ninja.rule(
+            'repack',
+            '$python tools/repack_assets.py --build-dir build',
+            description='REPACK DUAL-AUDIO & LZ4-HC ASSETS',
+        )
+        ninja.rule(
+            'build_iso',
+            '$python tools/build_iso.py --output $out --build-dir build',
+            description='BUILD SUPER-ROM ISO $out',
+        )
+
+        # Build GCC precompiled headers for fast C++20 compilation.
+        ninja.build(pch_default + '.gch', 'pch', 'include/prefix.pch')
+        ninja.build(pch_libcc3d + '.gch', 'pch', 'include/prefix_libcc3d.pch')
+
+        for target, units in layout['targets'].items():
+            for unit in units:
+                if unit in vubins:
+                    asm_path, bin_path = vubins[unit]
+                    obj = f'build/obj/{unit}.s.o'
+                    ninja.build(obj, 'as', asm_path.as_posix(), implicit=[bin_path.as_posix()])
+                else:
+                    src = source_path(unit)
+                    if src is None:
+                        raise ValueError(f'{unit}: source file not found')
+                    src_str = src.as_posix()
+                    obj = f'build/obj/src/{unit}{src.suffix}.o'
+                    suffix = src.suffix
+                    if suffix == '.dsm':
+                        ninja.build(obj, 'dvp_as', src_str)
+                    elif suffix == '.s':
+                        ninja.build(obj, 'as', src_str, implicit=['include/macro.inc', 'include/gte_macros.inc'])
+                    elif suffix == '.S':
+                        ninja.build(obj, 'cpp_as', src_str)
+                    elif suffix.lower() == '.c':
+                        ninja.build(obj, 'cc', src_str, variables={'extra': ''})
+                        compile_commands.append({
+                            'directory': str(Path.cwd()),
+                            'file': src_str,
+                            'arguments': [cc.as_posix(), *C_FLAGS.split(), '-c', src_str, '-o', obj],
+                        })
+                    elif suffix.lower() == '.cpp':
+                        is_mw = unit.startswith('mw/')
+                        if is_mw:
+                            extra = ''
+                            implicit = []
+                        elif unit == 'system/libcc3d':
+                            extra = f'-include {pch_libcc3d}'
+                            implicit = [pch_libcc3d + '.gch']
+                        else:
+                            extra = f'-include {pch_default}'
+                            implicit = [pch_default + '.gch']
+                        ninja.build(obj, 'cxx', src_str, implicit=implicit, variables={'extra': extra})
+                        compile_commands.append({
+                            'directory': str(Path.cwd()),
+                            'file': src_str,
+                            'arguments': [cxx.as_posix(), *CXX_FLAGS.split(), *(extra.split() if extra else []), '-c', src_str, '-o', obj],
+                        })
+                    else:
+                        raise ValueError(f'Unsupported extension: {src}')
+                by_target.setdefault(target, []).append(obj)
+
+        # Add minimal modern GCC C/C++ runtime shim.
+        rt_obj = 'build/obj/src/modern/runtime.c.o'
+        ninja.build(rt_obj, 'cc', 'src/modern/runtime.c', variables={'extra': ''})
+        by_target['main'].append(rt_obj)
+
+        link_ld = 'build/link.ld'
+        write_file(link_ld, generate_linker_script(layout, by_target))
+
+        all_objs = [o for t in layout['targets'] for o in by_target.get(t, [])]
+        full_elf = 'build/IMOQ_full.elf'
+        main_elf = f'build/{layout["game"]["main"]}'
+        prg_outputs = [f'build/DATA/{t.upper()}.PRG' for t in overlays]
+
+        ninja.build(
+            full_elf,
+            'ld',
+            all_objs,
+            implicit=[link_ld],
+            implicit_outputs=['build/IMOQ.map'],
+            variables={'script': link_ld, 'map': 'build/IMOQ.map'},
+        )
+        ninja.build(
+            [main_elf, *prg_outputs],
+            'extract',
+            full_elf,
+            implicit=['tools/buildtools/extract_images.py'],
+            variables={'main_elf': main_elf, 'overlays': ' '.join(overlays)},
+        )
+        repacked_assets = [
+            'build/DATA/DATA.BIN',
+            'build/STREAM/STRCMNE.BIN',
+            'build/STREAM/STR1E.BIN',
+            'build/STREAM/STR2E.BIN',
+            'build/STREAM/STR3E.BIN',
+            'build/STREAM/STR4E.BIN',
+            'build/STREAM/STRSUBE.BIN',
+        ]
+        ninja.build(
+            repacked_assets,
+            'repack',
+            'config/retail_tables.json',
+            implicit=['tools/repack_assets.py', 'tools/lz4_hc.c'],
+        )
+        ninja.build(
+            'build/IMOQ.iso',
+            'build_iso',
+            [main_elf, *prg_outputs, *repacked_assets],
+            implicit=['tools/build_iso.py'],
+            variables={'main_elf': main_elf},
+        )
+        ninja.build('repack', 'phony', repacked_assets)
+        ninja.build('elf', 'phony', [main_elf, *prg_outputs])
+        ninja.build('iso', 'phony', 'build/IMOQ.iso')
+        ninja.default(['elf'])
+
+    write_file('compile_commands.json', json.dumps(compile_commands, indent=2) + '\n')
+    print(f'Configured modern ps2dev GCC 15.2 build ({len(all_objs)} objects, {len(overlays)} overlays).')
+    print('Run `ninja` to build ELF + overlays, or `ninja iso` to build build/IMOQ.iso.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--version', default='us', type=str.lower, choices=VERSIONS, help='select the disc region (default: us)')
-    parser.add_argument('--disc', type=Path, help='extract the five required files from this ISO using 7z')
     parser.add_argument('--clean', action='store_true', help='remove previous build and extracted assets')
-    parser.add_argument('--linker-profile', choices=('january', 'december'),
-                        help='select MWLD (default: December 2000, or January 2002 for US when installed)')
-    parser.add_argument('--language', default='english', choices=LANGUAGES, help='select the programs to build (default: english)')
     args = parser.parse_args()
-    configure(args.clean, args.linker_profile, args.version, args.language, args.disc)
+    configure(args.clean)

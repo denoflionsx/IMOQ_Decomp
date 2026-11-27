@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyT.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "system/libccs2.h"
@@ -16,11 +15,7 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyT[sizeof(ccEnemyT) == 0x350 ? 1 : -1];
-#endif
 
-#pragma align(8)
 ccChunkName etx1AnmTbl[13] = {
     "ANM_etx1atc0", "", "", "", "", "", "ANM_etx1nut0", "ANM_etx1nut0", "ANM_etx1dmg0", "ANM_etx1dmg0", "ANM_etx1dwn0", "", "",
 };
@@ -29,7 +24,6 @@ ccChunkName etn1AnmTbl[13] = {
     "ANM_etn1atc0", "", "ANM_etn1mag0", "ANM_etn1mag0", "", "", "ANM_etn1nut0", "ANM_etn1mov0", "ANM_etn1dmg0", "ANM_etn1dmg0", "ANM_etn1dwn0", "ANM_etn1nut1",
     "ANM_etn1nut2",
 };
-#pragma align
 
 static ccEnemyWpInfo etx1WpInfo[1] = {
     { "",
@@ -167,10 +161,6 @@ void ccEnemyT::action()
             break;
         }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
-#endif
-
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -188,9 +178,6 @@ void ccEnemyT::action()
             }
             break;
         case 1:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1)
-#endif
 
             if (actCnt == 0) {
                 if (anmNumOld != 7) {
@@ -219,9 +206,6 @@ void ccEnemyT::action()
             }
             break;
         case 1:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1, 1)
-#endif
 
             if (actCnt == 0) {
                 if (anmNumOld != 7) {

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\system.h"
 #ifndef SYSTEM_H
 #define SYSTEM_H
 
@@ -30,7 +29,7 @@ public:
     virtual int MenuFunc();
     /* 0x14: vtable pointer */
 }; /* size 0x18 */
-typedef char check_size_ccSysMenuItem[sizeof(ccSysMenuItem) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccSysMenuItem) == 0x18);
 
 class ccSysMenu : public ccSysMenuItem {
 public:
@@ -42,7 +41,7 @@ public:
     int MenuFunc();
     int ItemFunc(short x, short y);
 }; /* size 0x24 */
-typedef char check_size_ccSysMenu[sizeof(ccSysMenu) == 0x24 ? 1 : -1];
+static_assert(sizeof(ccSysMenu) == 0x24);
 
 class ccSysSubMenu : public ccSysMenu {
 public:
@@ -51,7 +50,7 @@ public:
     ccSysSubMenu();
     int MenuFunc();
 }; /* size 0x28 */
-typedef char check_size_ccSysSubMenu[sizeof(ccSysSubMenu) == 0x28 ? 1 : -1];
+static_assert(sizeof(ccSysSubMenu) == 0x28);
 
 class ccSysMenuItemPush : public ccSysMenuItem {
 public:
@@ -60,7 +59,7 @@ public:
     ccSysMenuItemPush();
     int MenuFunc();
 }; /* size 0x1c */
-typedef char check_size_ccSysMenuItemPush[sizeof(ccSysMenuItemPush) == 0x1c ? 1 : -1];
+static_assert(sizeof(ccSysMenuItemPush) == 0x1c);
 
 class ccSysMenuItemOnOff : public ccSysMenuItem {
 public:
@@ -69,9 +68,6 @@ public:
     ccSysMenuItemOnOff();
     int MenuFunc();
 }; /* size 0x1c */
-#ifdef __MWERKS__
-typedef char check_size_ccSysMenuItemOnOff[sizeof(ccSysMenuItemOnOff) == 0x1c ? 1 : -1];
-#endif
 
 class ccSysMenuItemSel : public ccSysMenuItem {
 public:
@@ -83,7 +79,7 @@ public:
     ccSysMenuItemSel();
     int MenuFunc();
 }; /* size 0x24 */
-typedef char check_size_ccSysMenuItemSel[sizeof(ccSysMenuItemSel) == 0x24 ? 1 : -1];
+static_assert(sizeof(ccSysMenuItemSel) == 0x24);
 
 class ccPadActCtrl {
 public:
@@ -92,7 +88,7 @@ public:
     /* 0x02 bit 1 */ unsigned char act0 : 1;
     /* 0x03 */ unsigned char act1;
 }; /* size 0x4 */
-typedef char check_size_ccPadActCtrl[sizeof(ccPadActCtrl) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccPadActCtrl) == 0x4);
 
 class ccPad {
 public:
@@ -121,21 +117,14 @@ public:
     /* 0x68 */ unsigned int push;
     /* 0x6C */ unsigned int unpush;
     /* 0x70 */ unsigned int repeat;
-#ifdef VERSION_PAL
-    /* 0x78 */ slong connectCnt;
-#endif
 
     static unsigned char actuaterSw;
     void Init(unsigned char _port, unsigned char _slot);
     void Ctrl();
     void SetActuater(int act0, int act1, int time);
     void Read();
-}; /* size 0x74, PAL 0x80 */
-#ifdef VERSION_PAL
-typedef char check_size_ccPad[sizeof(ccPad) == 0x80 ? 1 : -1];
-#else
-typedef char check_size_ccPad[sizeof(ccPad) == 0x74 ? 1 : -1];
-#endif
+}; /* size 0x74 */
+static_assert(sizeof(ccPad) == 0x74);
 
 class ccFBTex {
 public:
@@ -146,7 +135,7 @@ public:
     /* 0x10 */ signed short type;
     /* 0x12 */ signed short pad0;
 }; /* size 0x14 */
-typedef char check_size_ccFBTex[sizeof(ccFBTex) == 0x14 ? 1 : -1];
+static_assert(sizeof(ccFBTex) == 0x14);
 
 class ccFBSwapTbl {
 public:
@@ -172,7 +161,7 @@ public:
     /* 0x00 */ signed short adrs;
     /* 0x02 */ signed short count;
 }; /* size 0x4 */
-typedef char check_size_ccFBPage[sizeof(ccFBPage) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccFBPage) == 0x4);
 
 class ccFrameBuffer {
 public:
@@ -187,14 +176,14 @@ public:
 
     ccFrameBuffer();
 }; /* size 0x84c */
-typedef char check_size_ccFrameBuffer[sizeof(ccFrameBuffer) == 0x84c ? 1 : -1];
+static_assert(sizeof(ccFrameBuffer) == 0x84c);
 
 class ccFSAAInfo {
 public:
     /* 0x00 */ tGS_DISPLAY1 display1;
     /* 0x08 */ tGS_DISPFB1 dispfb1;
 }; /* size 0x10 */
-typedef char check_size_ccFSAAInfo[sizeof(ccFSAAInfo) == 0x10 ? 1 : -1];
+static_assert(sizeof(ccFSAAInfo) == 0x10);
 
 class ccSystem {
 public:
@@ -237,33 +226,33 @@ public:
     /* 0x260 */ upointer spadWork;
     /* 0x264 */ unsigned char spadSw;
     /* 0x268 */ ccPad pad[2];
-    /* 0x350, PAL 0x368 */ int padfd;
-    /* 0x354, PAL 0x36C */ unsigned int tick;
-    /* 0x358, PAL 0x370 */ unsigned int count;
-    /* 0x35C, PAL 0x374 */ ccFrameBuffer frameBuffer;
-    /* 0xBA8, PAL 0xBC0 */ unsigned int texBase;
-    /* 0xBAC, PAL 0xBC4 */ unsigned int fbuffAdrs[2];
-    /* 0xBB4, PAL 0xBCC */ unsigned int zbuffAdrs;
-    /* 0xBB8, PAL 0xBD0 */ unsigned int sbuffAdrs;
-    /* 0xBBC, PAL 0xBD4 */ unsigned int buffEndAdrs;
-    /* 0xBC0, PAL 0xBD8 */ unsigned char fbuffType;
-    /* 0xBC1, PAL 0xBD9 */ unsigned char zbuffType;
-    /* 0xBC2, PAL 0xBDA */ unsigned char sbuffType;
-    /* 0xBC3, PAL 0xBDB */ unsigned char zbuffSw;
-    /* 0xBC4, PAL 0xBDC */ unsigned char sbuffSw;
-    /* 0xBC5, PAL 0xBDD */ unsigned char field;
-    /* 0xBC6, PAL 0xBDE */ char pad1[2];
-    /* 0xBC8, PAL 0xBE0 */ ulong zbuf_1;
-    /* 0xBD0, PAL 0xBE8 */ unsigned short changeScreen_w;
-    /* 0xBD2, PAL 0xBEA */ unsigned short changeScreen_h;
-    /* 0xBD4, PAL 0xBEC */ signed char changeScreen_hf;
-    /* 0xBD5, PAL 0xBED */ unsigned char vblankMode;
-    /* 0xBD6, PAL 0xBEE */ unsigned char harfMode;
-    /* 0xBD7, PAL 0xBEF */ unsigned char noendThreadCnt;
-    /* 0xBD8, PAL 0xBF0 */ unsigned char page;
-    /* 0xBE0, PAL 0xC00 */ sceGsDBuff db;
-    /* 0xE10, PAL 0xE30 */ ccFSAAInfo fsaaInfo[2];
-    /* 0xE30, PAL 0xE50 */ ccDrawPacket stillDL;
+    /* 0x350 */ int padfd;
+    /* 0x354 */ unsigned int tick;
+    /* 0x358 */ unsigned int count;
+    /* 0x35C */ ccFrameBuffer frameBuffer;
+    /* 0xBA8 */ unsigned int texBase;
+    /* 0xBAC */ unsigned int fbuffAdrs[2];
+    /* 0xBB4 */ unsigned int zbuffAdrs;
+    /* 0xBB8 */ unsigned int sbuffAdrs;
+    /* 0xBBC */ unsigned int buffEndAdrs;
+    /* 0xBC0 */ unsigned char fbuffType;
+    /* 0xBC1 */ unsigned char zbuffType;
+    /* 0xBC2 */ unsigned char sbuffType;
+    /* 0xBC3 */ unsigned char zbuffSw;
+    /* 0xBC4 */ unsigned char sbuffSw;
+    /* 0xBC5 */ unsigned char field;
+    /* 0xBC6 */ char pad1[2];
+    /* 0xBC8 */ ulong zbuf_1;
+    /* 0xBD0 */ unsigned short changeScreen_w;
+    /* 0xBD2 */ unsigned short changeScreen_h;
+    /* 0xBD4 */ signed char changeScreen_hf;
+    /* 0xBD5 */ unsigned char vblankMode;
+    /* 0xBD6 */ unsigned char harfMode;
+    /* 0xBD7 */ unsigned char noendThreadCnt;
+    /* 0xBD8 */ unsigned char page;
+    /* 0xBE0 */ sceGsDBuff db;
+    /* 0xE10 */ ccFSAAInfo fsaaInfo[2];
+    /* 0xE30 */ ccDrawPacket stillDL;
 
     void Ctrl();
     void Init();
@@ -281,14 +270,7 @@ public:
         bgColor = c;
         *(ulong*)&db.clear0.rgbaq = *(ulong*)&db.clear1.rgbaq = (ulong)(bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
     }
-}; /* size 0xe40, PAL 0xe60 */
-#ifdef __MWERKS__
-#ifdef VERSION_PAL
-typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe60 ? 1 : -1];
-#else
-typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe40 ? 1 : -1];
-#endif
-#endif
+}; /* size 0xe40 */
 
 extern ccSystem* ccSys;
 extern sceVu0FVECTOR ccDefAmbientColor;
@@ -317,12 +299,10 @@ inline void* ccSpadAlloc(int size)
     return p;
 }
 
-#ifndef VERSION_JP
 static inline char* ccSysMenuDash()
 {
     return "----";
 }
-#endif
 
 inline ccSysMenuItem::ccSysMenuItem()
 {
@@ -331,11 +311,7 @@ inline ccSysMenuItem::ccSysMenuItem()
     event = 0;
     status = 0;
     next = 0;
-#ifdef VERSION_JP
-    name = "----";
-#else
     name = ccSysMenuDash();
-#endif
 }
 
 inline ccSysMenu::ccSysMenu()
@@ -345,11 +321,7 @@ inline ccSysMenu::ccSysMenu()
     event = 0;
     status = 0;
     next = 0;
-#ifdef VERSION_JP
-    name = "----";
-#else
     name = ccSysMenuDash();
-#endif
     root = 0;
     activeItem = 0;
     itemMax = 0;
@@ -362,11 +334,7 @@ inline ccSysSubMenu::ccSysSubMenu()
     event = 0;
     status = 0;
     next = 0;
-#ifdef VERSION_JP
-    name = "----";
-#else
     name = ccSysMenuDash();
-#endif
     root = 0;
     activeItem = 0;
     itemMax = 0;
@@ -380,11 +348,7 @@ inline ccSysMenuItemPush::ccSysMenuItemPush()
     event = 0;
     status = 0;
     next = 0;
-#ifdef VERSION_JP
-    name = "----";
-#else
     name = ccSysMenuDash();
-#endif
 }
 
 inline ccSysMenuItemOnOff::ccSysMenuItemOnOff()
@@ -394,11 +358,7 @@ inline ccSysMenuItemOnOff::ccSysMenuItemOnOff()
     event = 0;
     status = 0;
     next = 0;
-#ifdef VERSION_JP
-    name = "----";
-#else
     name = ccSysMenuDash();
-#endif
     sw = 0;
 }
 
@@ -409,11 +369,7 @@ inline ccSysMenuItemSel::ccSysMenuItemSel()
     event = 0;
     status = 0;
     next = 0;
-#ifdef VERSION_JP
-    name = "----";
-#else
     name = ccSysMenuDash();
-#endif
     sw = 0;
     swnum = 0;
     swmes = 0;

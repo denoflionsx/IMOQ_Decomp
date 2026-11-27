@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\spcchat.h"
+// Original header name unknown
 #ifndef SPCCHAT_H
 #define SPCCHAT_H
 
@@ -81,15 +81,15 @@ extern char* betterWeaponMessages[];
 extern char* worseWeaponMessages[];
 extern char* fellowIsHighLevelMessages[];
 extern char* walkingTalkMessages[][3];
-extern char* physicGuardMessages[];
-extern char* magicGuardMessages[];
+extern char* physicalToleranceMessages[];
+extern char* magicalToleranceMessages[];
 extern char* useItemMessages[];
-extern char* useLastItemMessages[];
-extern char* outOfBuffMessages[];
-extern char* outOfDebuffMessages[];
-extern char* pgAutoTravelingStartMessages[];
-extern char* pgAutoTravelingNotFoundMessages[];
-extern char* pgAutoTravelingExitMessages[];
-extern char* pgAutoTravelingArrivalMessages[];
+extern char* lastItemMessages[];
+extern char* noMoreBuffMessages[];
+extern char* noMoreDebuffMessages[];
+extern char* pgSearchMessages[];
+extern char* pgNothingLeftMessages[];
+extern char* pgAskDestinationMessages[];
+extern char* pgArrivedMessages[];
 
 #endif

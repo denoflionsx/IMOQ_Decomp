@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\thread.h"
 #ifndef THREAD_H
 #define THREAD_H
 
@@ -70,9 +69,6 @@ public:
 extern char* noname;
 extern ccTscb* tscbCtrl;
 extern int mainTid;
-#ifdef VERSION_PAL
-extern ulong nowLoadingFlag;
-#endif
 
 ccTscb* ccStartThread(void (*func)(void*), int pri, int size);
 
@@ -95,10 +91,5 @@ void ccInitThread();
 
 void ccThControl(void*);
 void ccThEndProcess(void*);
-
-#ifdef VERSION_PAL
-void ccSetNowLoading(ulong flag);
-void ccDispNowLoading();
-#endif
 
 #endif

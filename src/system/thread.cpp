@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\thread.cpp"
 #include "eekernel.h"
 #include "string.h"
 #include "system/system.h"
@@ -11,13 +10,6 @@ int mainTid;
 char* noname = "NO NAME";
 // Unused
 char* errString;
-
-#ifdef VERSION_PAL
-ulong nowLoadingFlag;
-static int nowLoadingX = 500;
-static int nowLoadingAlpha = 64;
-static int nowLoadingStep = 2;
-#endif
 
 ccTscb::ccTscb(int s)
 {
@@ -99,9 +91,6 @@ ccTscb* ccStartThread(void (*func)(void*), int pri, int size)
     return tscb;
 }
 
-#ifndef VERSION_JP
-#pragma optimization_level 1
-#endif
 void ccDeleteThread(ccTscb* tscb)
 {
     if (!(tscb->mask & 1)) {
@@ -146,7 +135,7 @@ void ccDeleteAllThread()
 void ccSleepThread(ccTscb* tscb)
 {
     if (!(tscb->mask & 2)) {
-        tscb->sleep++;
+        tscb->sleep = tscb->sleep + 1;
     }
     if (tscb->tid == GetThreadId()) {
         if (!(tscb->mask & 2)) {
@@ -168,7 +157,7 @@ void ccSleepAllThread()
             break;
         }
         if (!(tscb->mask & 2)) {
-            tscb->sleep++;
+            tscb->sleep = tscb->sleep + 1;
         }
     }
     tscb = ccCheckThreadMoving(GetThreadId());
@@ -191,7 +180,7 @@ void ccSleepNoSleepThread(int mask, int compel)
         }
         if (!(mask & tscb->mask)) {
             if (!tscb->sleep || compel) {
-                tscb->sleep++;
+                tscb->sleep = tscb->sleep + 1;
             }
         }
     }
@@ -203,11 +192,10 @@ void ccSleepNoSleepThread(int mask, int compel)
     }
 }
 
-#pragma optimization_level reset
 void ccWakeThread(ccTscb* tscb)
 {
     if (tscb->sleep) {
-        tscb->sleep--;
+        tscb->sleep = tscb->sleep - 1;
     }
 }
 
@@ -221,7 +209,7 @@ void ccWakeAllThread()
             break;
         }
         if (tscb->sleep) {
-            tscb->sleep--;
+            tscb->sleep = tscb->sleep - 1;
         }
     }
 }
@@ -338,13 +326,7 @@ void ccThControl(void*)
                     }
                     else if (tscb->del >= 3) {
                         prev->link = tscb->link;
-#ifdef VERSION_JP
-                        if (tscb == tscbEnd->link) {
-                            tscbEnd->link = prev;
-                        }
-#else
                         FixTscbEnd(tscb, prev);
-#endif
                         if (tscb->func) {
                             tscb->func(tscb->tmng);
                         }
@@ -357,11 +339,7 @@ void ccThControl(void*)
                 }
 
                 if (tscb->mask & 8) {
-#ifdef VERSION_JP
-                    tscb->mask &= ~8;
-#else
                     tscb->mask = *(volatile int*)&tscb->mask & ~8;
-#endif
                     ResumeThread(tscb->tid);
 
                     continue;
@@ -381,39 +359,3 @@ void ccThEndProcess(void*)
         WakeupThread(mainTid);
     }
 }
-
-#ifdef VERSION_PAL
-void ccSetNowLoading(ulong flag)
-{
-    nowLoadingFlag = flag;
-}
-
-void ccDispNowLoading()
-{
-    font->SetLocate(22.0f, 26.0f);
-    font->SetAlpha(nowLoadingAlpha);
-
-    nowLoadingAlpha += nowLoadingStep;
-    if (nowLoadingAlpha < 40) {
-        nowLoadingAlpha = 40;
-        nowLoadingStep = -nowLoadingStep;
-    }
-    if (nowLoadingAlpha > 128) {
-        nowLoadingAlpha = 128;
-        nowLoadingStep = -nowLoadingStep;
-    }
-
-    font->SetColor(12);
-    font->MakePacketStr(LOCALIZED("N O W   L O A D I N G",
-                                  "C H A R G E M E N T . . .",
-                                  "L A D E V O R G A N G . . .",
-                                  "C A R I C A M E N T O",
-                                  "C A R G A N D O"), 0);
-    font->SetAlpha(128);
-
-    nowLoadingX--;
-    if (nowLoadingX < -50) {
-        nowLoadingX = 512;
-    }
-}
-#endif

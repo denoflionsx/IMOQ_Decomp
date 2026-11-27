@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\wavetbl.h"
 #ifndef WAVETBL_H
 #define WAVETBL_H
 
@@ -12,8 +11,9 @@ public:
     /* 0x14 */ int NO;
 }; /* size 0x18 */
 
+// The entry count below the list terminator; MAX_WAVE_NUM stays the original track's index.
+extern int MAX_WAVE_LIST_NUM;
 extern int MAX_WAVE_NUM;
-extern int Default_WAVE_NUM; // Index of the original track.
 extern WaveData Wave[];
 
 #endif

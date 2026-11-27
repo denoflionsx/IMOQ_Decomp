@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.cpp"
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"
@@ -37,10 +36,6 @@ inline void SetNewsState(ccSaveData* s, int no, int state)
 {
     s->webnewsList[no] = state;
 }
-
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
 
 int Web_control::MainWebNews()
 {
@@ -126,7 +121,7 @@ Web_control::Web_control()
     scrweb.y = 12.0f;
     scrweb.hi = laysize.hi;
     scrweb.wid = 5.0f;
-    RepeatCount = GAME_FRAMES(30);
+    RepeatCount = 30;
 
     ResetWebNews();
 }
@@ -214,10 +209,6 @@ void Web_control::ResetWebNews()
     KillFlg = 0;
 }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(1)
-#endif
-
 void Web_control::SetData(ccStream* ccsc, ccLayer* layer)
 {
     Layer = layer;
@@ -240,22 +231,14 @@ void Web_control::WebDataSet()
 
     mask = new ccMask(20, 0);
     mask->SetDrawLayer(Layer);
-#ifdef VERSION_PAL
-    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
-#else
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
-#endif
     mask->SetTexPos(0, 55, 1);
     mask->SetSize(9, 25);
 
     for (m = 0; m < htmlnumber; m++) {
         kanji[m].SetDrawLayer(Layer);
 
-#ifdef VERSION_JP
-        kanji[m].SetColor(15);
-#else
         kanji[m].SetColor(7);
-#endif
 
         kanji[m].OffCtrl(0x10);
     }
@@ -323,7 +306,7 @@ void Web_control::MoveCur()
     if (ccSys->pad[0].push & saveData->assignPADcancel) {
         pushflg = 0;
         pushcnt = 0;
-        RepeatCount = GAME_FRAMES(30);
+        RepeatCount = 30;
     }
 
     if (KeyRepeat(0x1000)) {
@@ -430,64 +413,36 @@ void Web_control::WriteList()
 {
     int counter;
     int n = counter = 0;
-#if defined(VERSION_JP) || defined(VERSION_KR)
-    char colortitle[34] = "";
-#else
     char colortitle[64] = "";
-#endif
     char colorfrom[20] = "";
     HtmlData* Temphtml;
     int csr;
-#ifdef VERSION_JP
-    HtmlData** theIterator;
-#else
     std::vector<HtmlData*>::iterator theIterator;
     float kh;
-#endif
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 
     for (theIterator = htmllist.begin() + MinMax; theIterator != htmllist.end(); theIterator++) {
         Temphtml = *theIterator;
 
-#ifndef VERSION_JP
         kh = 16.5f * n;
-#endif
         if (listNO == n + MinMax) {
             strcat(colortitle, Temphtml->title);
-#ifdef VERSION_JP
-            kanji[n].OnCtrl(0x10);
-            kanji[n].SetPos(37.0f, n * 17 + 2);
-            kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
-#endif
             kanji[n].OffCtrl(0x10);
-
-#ifdef VERSION_JP
-            csr = n * 17 + 5;
-#else
             kanji[n].SetPos(44.0f, kh + 5.0f);
             kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
 
             csr = kh + 5.0f;
-#endif
         }
         else {
-#ifdef VERSION_JP
-            kanji[n].SetPos(37.0f, n * 17 + 2);
-#else
             kanji[n].SetPos(44.0f, kh + 5.0f);
-#endif
             kanji[n].Disp(Temphtml->title, -1, 1.0f, 1.0f);
         }
 
         if (Temphtml->flg == 0) {
             mask->SetTexPos(0, 55, 1);
             mask->SetSize(25, 9);
-#ifdef VERSION_JP
-            mask->SetPos(12.0f, n * 17 + 7);
-#else
             mask->SetPos(12.0f, kh + 7.0f);
-#endif
             mask->MakePacket(0, 1);
         }
 
@@ -549,32 +504,20 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
 
 void Web_control::SetLength()
 {
-#ifdef VERSION_JP
     float h;
-#endif
     float T;
     float Temp;
     float x;
     float y;
     float moveY;
     float Len;
-#ifdef VERSION_JP
-    Len = static_cast<float>(htmlnumber << 4);
-    T = static_cast<float>(Numremit << 4) / Len;
+    T = static_cast<float>(Numremit << 4) / static_cast<float>(htmlnumber << 4);
 
     h = scrsize.hi * T;
     Temp = h;
     if (h > scrsize.hi) {
         Temp = scrsize.hi;
     }
-#else
-    T = static_cast<float>(Numremit << 4) / static_cast<float>(htmlnumber << 4);
-
-    Temp = scrsize.hi * T;
-    if (Temp > scrsize.hi) {
-        Temp = scrsize.hi;
-    }
-#endif
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
@@ -638,17 +581,6 @@ void Web_control::SetWebLength()
     int moveY;
     breakRemit = Len = 0.0f;
 
-#ifdef VERSION_JP
-    Len = Html->hight / MovePoint * MovePoint;
-    T = Div(MovePoint * (websize.hi / MovePoint), Len);
-
-    h = scrweb.hi;
-    Temp = scrweb.hi * T;
-
-    if (Html->hight <= websize.hi) {
-        Temp = scrweb.hi;
-    }
-#else
     int mp = MovePoint;
     float wh = websize.hi;
     T = mp * (wh / mp) / (float)(Html->hight / mp * mp);
@@ -657,7 +589,6 @@ void Web_control::SetWebLength()
     if (Html->hight <= wh) {
         Temp = scrweb.hi;
     }
-#endif
 
     WebScrmask->SetTexPos(0, 23, 1);
     WebScrmask->SetTexelSize(7, 7);
@@ -709,11 +640,7 @@ int Web_control::setPage()
         tscb->SetParam(1, (spointer)Html->html);
 
         WebScrmask->SetDrawLayer(Layer);
-#ifdef VERSION_PAL
-        WebScrmask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
-#else
         WebScrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
-#endif
         HtmlProccess++;
 
         break;

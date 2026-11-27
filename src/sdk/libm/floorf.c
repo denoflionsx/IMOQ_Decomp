@@ -11,11 +11,7 @@
 
 float floorf(float x)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    const float huge = 1.0e30f;
-#else
     const float huge = 0x1.93e594p+99f;
-#endif
     int i0, j0, i;
     unsigned int ix;
 

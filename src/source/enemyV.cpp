@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyV.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "system/libccs2.h"
@@ -16,9 +15,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyV[sizeof(ccEnemyV) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName evx1AnmTbl[11] = {
     "ANM_evx1atc0", "", "", "", "", "", "ANM_evx1nut0", "ANM_evx1mov0", "ANM_evx1dmg0", "ANM_evx1dmg0", "ANM_evx1dwn0",
@@ -252,9 +248,6 @@ void ccEnemyV::think()
 
 void ccEnemyV::action()
 {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1)
-#endif
     switch (actNum) {
     case 0:
         if (actCnt == 0) {
@@ -276,18 +269,11 @@ void ccEnemyV::action()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1)
-#endif
-
         switch (eneType) {
         case 0:
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
             break;
         case 2:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 0, 0, 1, 0, 1, 1)
-#endif
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.06f, 2.0f);
             break;
         case 1:
@@ -307,9 +293,6 @@ void ccEnemyV::action()
         }
 
         if (targetFlag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(1, 0, 1)
-#endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -334,17 +317,11 @@ void ccEnemyV::action()
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
-#ifdef VERSION_JP
-#pragma stale_hascall(1, 0, 0, 1)
-#endif
 
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
         }
         else {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
             ccSetDist(&speed, 0.0f, 0.2f);
         }
         break;
@@ -372,9 +349,6 @@ void ccEnemyV::action()
                 }
                 break;
             default:
-#ifdef VERSION_JP
-#pragma stale_hascall(1, 0, 0, 1)
-#endif
 
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;

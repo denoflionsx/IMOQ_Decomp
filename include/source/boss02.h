@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss02.h"
 #ifndef BOSS02_H
 #define BOSS02_H
 
@@ -99,21 +98,21 @@ public:
     void ResetData();
     void ActionDecision();
     void ActionEnd();
-    void SwitchActionPattern(int pattern);
+    void SwitchActionPattern(int);
     void Pattern01();
     void Pattern02();
-    void Pattern03(int time);
-    void Pattern05(int dist);
+    void Pattern03(int);
+    void Pattern05(int);
     void Pattern06();
     void Pattern07();
     void Pattern08();
     void Pattern10();
-    void Pattern11(int dist);
+    void Pattern11(int);
     void SkillAttack();
     void DataDrainAtk();
-    int GetRndSkill_INIS(int atb);
+    int GetRndSkill_INIS(int);
     void Checkstate();
-    unsigned char CheckRange(float* pos);
+    unsigned char CheckRange(float*);
     ccChar* RndTarget();
     void ParticularCount();
     void SetCameraEyes();
@@ -123,16 +122,16 @@ public:
     void UnLockTarget();
     void DmgCheckCount();
     void MagicSquare();
-    static int MagicDamage(float*, int mode);
+    static int MagicDamage(float*, int);
     void EnemyAttack();
     void AllAttack();
     void IceAttack();
     void ThunderAttack();
     void BlazeAttack();
     virtual void Slave();
-    int EntrySlave(int sn, int on);
+    int EntrySlave(int, int);
 }; /* size 0x295C0 */
-typedef char check_size_ccBoss02[sizeof(ccBoss02) == 0x295C0 ? 1 : -1];
+static_assert(sizeof(ccBoss02) == 0x295C0);
 
 class ccBoss02Slave : public ccBoss {
 public:
@@ -160,13 +159,13 @@ public:
     /* 0x29400 */ int QuakeTime;
 
     ccBoss02Slave();
-    void SetMonster(int ID);
-    void EnemyAttackStream(int ID);
+    void SetMonster(int);
+    void EnemyAttackStream(int);
     virtual void Think();
     void SetStartPosition();
     virtual ~ccBoss02Slave();
     void EnemyBurst();
-    void GetPosRot(float (*Getpos)[4], float (*Getrot)[4]);
+    void GetPosRot(float (*)[4], float (*)[4]);
     void GetMasterTarget();
     void SetTan();
     void SetLotate();
@@ -175,9 +174,6 @@ public:
         return EndFlg;
     }
 }; /* size 0x29410 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss02Slave[sizeof(ccBoss02Slave) == 0x29410 ? 1 : -1];
-#endif
 
 void ccThBoss02(ccTscb* tscb);
 

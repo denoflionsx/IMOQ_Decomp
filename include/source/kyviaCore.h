@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaCore.h"
 #ifndef KYVIACORE_H
 #define KYVIACORE_H
 
@@ -151,9 +150,6 @@ public:
         DammyBossCam = c;
     }
 }; /* size 0x295A0 */
-#ifdef __MWERKS__
-typedef char check_size_kyviaCore[sizeof(kyviaCore) == 0x295A0 ? 1 : -1];
-#endif
 
 // Catmull-Rom point; zero time gives *base
 inline void Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time, float* base)

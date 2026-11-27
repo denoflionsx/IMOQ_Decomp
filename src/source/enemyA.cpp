@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyA.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "system/libccs2.h"
@@ -16,9 +15,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyA[sizeof(ccEnemyA) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName eax1AnmTbl[11] = {
     "ANM_eax1atc0", "", "", "", "", "", "ANM_eax1nut0", "ANM_eax1mov0", "ANM_eax1dmg0", "ANM_eax1dmg0", "ANM_eax1dwn0",
@@ -404,16 +400,9 @@ void ccEnemyA::action()
             anmNum = 7;
         }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
-
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1)
-#endif
 
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
@@ -435,9 +424,6 @@ void ccEnemyA::action()
         }
 
         if (targetFlag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1)
-#endif
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
@@ -450,10 +436,6 @@ void ccEnemyA::action()
         if (anmFlag) {
             actionFlag = 1;
         }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:

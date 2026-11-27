@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\stream.h"
 #ifndef STREAM_H
 #define STREAM_H
 
@@ -14,7 +13,7 @@ class ccStreamLoadPlay;
 extern ccStreamLoadPlay* strPtr;
 
 int ccGetStreamCode();
-void ccThExecuteStream(ccTscb* tscb);
+void ccThExecuteStream(ccTscb* tsm);
 ccStream* ccGetStreamAdrs();
 
 class ccStreamLoadTbl {
@@ -32,7 +31,7 @@ public:
         return type;
     }
 }; /* size 0x18 */
-typedef char check_size_ccStreamLoadTbl[sizeof(ccStreamLoadTbl) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccStreamLoadTbl) == 0x18);
 
 class ccStreamLoadOnmTbl {
 public:
@@ -47,7 +46,7 @@ public:
     /* 0x1D */ unsigned char gend;
     /* 0x20 */ ccStream* ccs;
 }; /* size 0x24 */
-typedef char check_size_ccStreamLoadOnmTbl[sizeof(ccStreamLoadOnmTbl) == 0x24 ? 1 : -1];
+static_assert(sizeof(ccStreamLoadOnmTbl) == 0x24);
 
 class ccStreamLoadPlay {
 public:
@@ -125,33 +124,8 @@ public:
         return readNum == ccsNum && decodeNum == ccsNum ? 1 : 0;
     }
 
-#ifdef VERSION_JP
-    void AddCCS(STREAMDATA* data)
-    {
-        ccsTbl[ccsNum].adrs = 0;
-        ccsTbl[ccsNum].name = data->name;
-        ccsTbl[ccsNum].type = data->type;
-        ccsTbl[ccsNum].flag = data->flag;
-        ccsTbl[ccsNum].gzip = data->gzip;
-        ccsTbl[ccsNum].ofs = data->ofs;
-        ccsTbl[ccsNum].size = data->size;
-        ccsNum++;
-        AddCCSEnd();
-    }
-
-    void AddCCSEnd()
-    {
-        ccsTbl[ccsNum].name = 0;
-        ccsTbl[ccsNum].type = 0;
-        ccsTbl[ccsNum].flag = 0;
-        ccsTbl[ccsNum].gzip = 0;
-        ccsTbl[ccsNum].ofs = 0;
-        ccsTbl[ccsNum].size = 0;
-    }
-#else
-    void AddCCS(STREAMDATA* data);
-    void AddCCSEnd();
-#endif
+    void AddStream(STREAMDATA* d);
+    void ClearStream();
 
     static void SetName(ccTscb* t, char* n)
     {
@@ -160,7 +134,7 @@ public:
 
     void StartThreads();
 }; /* size 0x334 */
-typedef char check_size_ccStreamLoadPlay[sizeof(ccStreamLoadPlay) == 0x334 ? 1 : -1];
+static_assert(sizeof(ccStreamLoadPlay) == 0x334);
 
 void ccRequestLoadStream(int code);
 void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea);

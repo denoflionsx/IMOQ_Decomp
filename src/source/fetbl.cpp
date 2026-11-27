@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fetbl.cpp"
 #include "source/fetbl.h"
 
 // Equipment IDs in fountain rank order

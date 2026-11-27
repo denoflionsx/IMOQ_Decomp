@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\entctrl.h"
 #ifndef ENTCTRL_H
 #define ENTCTRL_H
 
@@ -78,7 +77,7 @@ public:
     /* 0x20 */ ccChunkName clut CHUNKNAME_ALIGN;
     /* 0x40 */ ccFileList fileList;
 }; /* size 0x48 */
-typedef char check_size_ccEntry[sizeof(ccEntry) == 0x48 ? 1 : -1];
+static_assert(sizeof(ccEntry) == 0x48);
 
 class ccEntryCtrl {
 public:
@@ -118,40 +117,34 @@ public:
     void entryEnemyObject(ccEntryObj* obj);
     unsigned char entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret);
     void initEntryCCS();
-    void initObject(ccEntryObj* lobj);
-    ccEntryObj* entryEnemy(ccEntryParam* param);
-    ccEntryObj* entryGimmick(ccEntryParam* param);
-    ccEntryObj* entryNpc(ccEntryParam* param);
+    void initObject(ccEntryObj* obj);
+    ccEntryObj* entryEnemy(ccEntryParam* ep);
+    ccEntryObj* entryGimmick(ccEntryParam* ep);
+    ccEntryObj* entryNpc(ccEntryParam* ep);
     void restoreEntry();
     ccEntryObj* entryMagicCircle(ccEntryParam* param);
-#ifndef VERSION_JP
-    void ctrlAllObject();
-#endif
+    void routineAllObject();
     void deleteAllObject();
-    void deleteEnemy(ccEntryObj* en);
-    void ctrlAllEnemy();
+    void deleteEnemy(ccEntryObj* obj);
+    void routineEnemy();
     void deleteAllEnemy();
-    void deleteMagicCircle(ccEntryObj* mc);
-    void ctrlAllMagicCircle();
+    void deleteMagicCircle(ccEntryObj* obj);
+    void routineMagicCircle();
     void deleteAllMagicCircle();
-    void deleteGimmick(ccEntryObj* gim);
-    void ctrlAllGimmick();
+    void deleteGimmick(ccEntryObj* obj);
+    void routineGimmick();
     void deleteAllGimmick();
-    void deleteNpc(ccEntryObj* npc);
-    void ctrlAllNpc();
+    void deleteNpc(ccEntryObj* obj);
+    void routineNpc();
     void deleteAllNpc();
 }; /* size 0x40 */
-typedef char check_size_ccEntryCtrl[sizeof(ccEntryCtrl) == 0x40 ? 1 : -1];
+static_assert(sizeof(ccEntryCtrl) == 0x40);
 
 extern ccEntryCtrl* g_entCtrl;
 
 void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src);
 void ccEntryParamClear(ccEntryParam* p);
-#ifdef VERSION_JP
-void ccRegisterNpc(int lid);
-#else
 int ccRegisterNpc(int lid);
-#endif
 void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump);
 
 class ccEnemyList {

@@ -1,4 +1,3 @@
-#line 2 "include/source/skilltbl_text.inc"
 // Skill parameters
 
 ccSkillParam skillTbl[304] = {

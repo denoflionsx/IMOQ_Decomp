@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\desktopMode.cpp"
+#include <iterator>
 #include "source/desktop.h"
 #include "source/namemsg.h"
 #include "source/mailer.h"
@@ -99,17 +99,10 @@ void Desktop_control::PlayOpening()
     ccSeOn(0);
     do {
         ccBreathThread(1);
-#ifdef VERSION_PAL
-        if (Opening->frameNow >= 60 && OpenFlg) {
-            ccSeOn(1);
-            OpenFlg = 0;
-        }
-#else
         if (Opening->frameNow == 60 && OpenFlg) {
             ccSeOn(1);
             OpenFlg = 0;
         }
-#endif
 
         SetView(Back->cam);
         view = Opening->AnimateForward();
@@ -175,7 +168,7 @@ void Desktop_control::SelectMode()
 
 inline int FadeScreen(int t, int c0, int c1)
 {
-    return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, LAYER_W, LAYER_H);
+    return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
 }
 
 void Desktop_control::ChooseMode()
@@ -506,28 +499,18 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     MailviewAnm[0] = "ANM_xddpage2";
     MailviewAnm[1] = "ANM_xddphot0";
 
-    for (n = 0; n < 2; n++) {
+    for (n = 0; n < static_cast<int>(std::size(MailviewAnm)); n++) {
         Mailview[n].SetAnm(ccsc, MailviewAnm[n], 0);
     }
 
-    switch (volumeNum) {
-    case 0:
-    case 1:
-        WebnewsAnm = "ANM_xddpage3_1";
-        break;
-    case 2:
-
-        WebnewsAnm = "ANM_xddpage3_2";
-        break;
-    case 3:
-
-        WebnewsAnm = "ANM_xddpage3_3";
-        break;
-    case 4:
-
-        WebnewsAnm = "ANM_xddpage3_4";
-        break;
-    }
+    static const char* const kWebnewsAnms[4] = {
+        "ANM_xddpage3_1",
+        "ANM_xddpage3_2",
+        "ANM_xddpage3_3",
+        "ANM_xddpage3_4",
+    };
+    const int volIdx = (volumeNum >= 1 && volumeNum <= 4) ? (volumeNum - 1) : 0;
+    WebnewsAnm = const_cast<char*>(kWebnewsAnms[volIdx]);
 
     Webnews->SetAnm(ccsc, WebnewsAnm, 0);
 
@@ -544,16 +527,12 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     DataAnm[2] = "ANM_xddsel61";
     DataAnm[3] = "ANM_xddsel62";
 
-    for (n = 0; n < 4; n++) {
+    for (n = 0; n < static_cast<int>(std::size(DataAnm)); n++) {
         Data[n].SetAnm(ccsc, DataAnm[n], 0);
     }
 
     SetLayer(mask, kanjilayer);
-#ifdef VERSION_PAL
-    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
-#else
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
-#endif
     mask->SetTexPos(0, 0, 1);
     mask->SetSize(12, 9);
 }

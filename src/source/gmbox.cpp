@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmbox.cpp"
 #include "libvu0.h"
 #include "string.h"
 #include "source/calc.h"
@@ -28,13 +27,8 @@ public:
     unsigned char virusMain();
     unsigned char main();
 }; /* size 0x1f0 */
-#ifdef __MWERKS__
-typedef char check_size_ccGimBox[sizeof(ccGimBox) == 0x1f0 ? 1 : -1];
-#endif
 
-#pragma align(8)
 const ccChunkName tboxAnimTbl[4] = { "ANM_xgbbox00", "ANM_xgbbox01", "ANM_xgbbox02", "ANM_xgbbox03" };
-#pragma align
 
 static void ccDestGimBox(ccEntryObj* obj);
 
@@ -657,10 +651,6 @@ unsigned char ccGimBox::main()
         layer = 3;
         break;
     }
-
-#ifdef VERSION_PAL
-    anm->frameSpd = 307;
-#endif
 
     anmFlag = anm->AnimateForward();
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\fade.h"
 #ifndef FADE_H
 #define FADE_H
 
@@ -17,7 +16,7 @@ public:
         /* 0x00 */ sceGifTag gifTag;
     };
 }; /* size 0x10 */
-typedef char check_size_ccDma[sizeof(ccDma) == 0x10 ? 1 : -1];
+static_assert(sizeof(ccDma) == 0x10);
 
 class ccScFadeElement {
 public:
@@ -33,7 +32,7 @@ public:
     /* 0x1C */ int col0;
     /* 0x20 */ int col1;
 }; /* size 0x24 */
-typedef char check_size_ccScFadeElement[sizeof(ccScFadeElement) == 0x24 ? 1 : -1];
+static_assert(sizeof(ccScFadeElement) == 0x24);
 
 class ccScFadeTexDL {
 public:
@@ -50,16 +49,12 @@ public:
     /* 0x60 */ sceGsFba fba1;
     /* 0x68 */ slong fba1addr;
 }; /* size 0x70 */
-typedef char check_size_ccScFadeTexDL[sizeof(ccScFadeTexDL) == 0x70 ? 1 : -1];
+static_assert(sizeof(ccScFadeTexDL) == 0x70);
 
-#ifndef VERSION_JP
-// Integer initializers make MWCC load these from .rodata.
-static const float LAYER_W = 512;
-static const float LAYER_H = 384;
-#else
-#define LAYER_W 512.0f
-#define LAYER_H 384.0f
-#endif
+// With integer initializers MWCC does not fold these, so a unit that uses one
+// loads its own copy from .rodata.
+static const float SCREEN_W = 512;
+static const float SCREEN_H = 384;
 
 class ccScFade {
 public:
@@ -71,21 +66,10 @@ public:
     ~ccScFade();
     void Init();
     void SendPacket();
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1)
-    int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
-#pragma stale_hascall(0, 0, 1, 1)
-    int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
-#pragma stale_hascall(1, 0, 1, 0)
-    int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
-#pragma stale_hascall(0, 0, 1, 1)
-    int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 448.0f);
-#else
-    int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = LAYER_H);
-    int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = LAYER_H);
-    int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = LAYER_H);
-    int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = 448.0f);
-#endif
+    int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = SCREEN_H);
+    int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = SCREEN_H);
+    int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = SCREEN_H);
+    int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = 448.0f);
     void ContinueFade(int en, int t, int c1);
     int CheckFade(int pn);
     void DeleteFade(int pn);
@@ -96,7 +80,7 @@ public:
         layer = l;
     }
 }; /* size 0x98 */
-typedef char check_size_ccScFade[sizeof(ccScFade) == 0x98 ? 1 : -1];
+static_assert(sizeof(ccScFade) == 0x98);
 
 extern ccScFade* scFadeSys;
 extern ccScFade* scFadeDef;

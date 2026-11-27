@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\pgbreed.cpp"
 #include "math.h"
 #include "stdlib.h"
 #include "source/calc.h"
@@ -72,144 +71,6 @@ inline ccDummyPosChunk* GetMarker(char* name)
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
 }
 
-#ifdef VERSION_JP
-static char* pgAnmTblA[5] = {
-    "ANM_cdganut0",
-    "ANM_cdganut1",
-    "ANM_cdgaeat0",
-    "ANM_cdgawal0",
-    "ANM_cdgaevo0",
-};
-static char* pgAnmTblB[5] = {
-    "ANM_cdgbnut0",
-    "ANM_cdgbnut1",
-    "ANM_cdgbeat0",
-    "ANM_cdgbwal0",
-    "ANM_cdgbevo0",
-};
-static char* pgAnmTbl0[4] = {
-    "ANM_cdg0nut0",
-    "ANM_cdg0nut1",
-    "ANM_cdg0run0",
-    "ANM_cdg0wal0",
-};
-static char* pgAnmTbl2[4] = {
-    "ANM_cdg2nut0",
-    "ANM_cdg2nut1",
-    "ANM_cdg2run0",
-    "ANM_cdg2wal0",
-};
-static char* pgAnmTbl3[4] = {
-    "ANM_cdg3nut0",
-    "ANM_cdg3nut1",
-    "ANM_cdg3run0",
-    "ANM_cdg3wal0",
-};
-static char* pgAnmTbl4[4] = {
-    "ANM_cdg4nut0",
-    "ANM_cdg4nut1",
-    "ANM_cdg4run0",
-    "ANM_cdg4wal0",
-};
-static char* pgAnmTbl5[4] = {
-    "ANM_cdg5nut0",
-    "ANM_cdg5nut1",
-    "ANM_cdg5run0",
-    "ANM_cdg5wal0",
-};
-static char* pgAnmTbl6[4] = {
-    "ANM_cdg6nut0",
-    "ANM_cdg6nut1",
-    "ANM_cdg6run0",
-    "ANM_cdg6wal0",
-};
-static char* pgAnmTbl7[4] = {
-    "ANM_cdg7nut0",
-    "ANM_cdg7nut1",
-    "ANM_cdg7run0",
-    "ANM_cdg7wal0",
-};
-static char* pgAnmTbl8[4] = {
-    "ANM_cdg8nut0",
-    "ANM_cdg8nut1",
-    "ANM_cdg8run0",
-    "ANM_cdg8wal0",
-};
-static char* pgAnmTbl9[4] = {
-    "ANM_cdg9nut0",
-    "ANM_cdg9nut1",
-    "ANM_cdg9run0",
-    "ANM_cdg9wal0",
-};
-static char** pgAnmPtr[4] = {
-    pgAnmTblA,
-    pgAnmTblA,
-    pgAnmTblB,
-    pgAnmTblB,
-};
-static char** pgAnmPtrAdult[9] = {
-    pgAnmTbl0,
-    pgAnmTbl2,
-    pgAnmTbl3,
-    pgAnmTbl4,
-    pgAnmTbl5,
-    pgAnmTbl6,
-    pgAnmTbl7,
-    pgAnmTbl8,
-    pgAnmTbl9,
-};
-static char* ccsTblPG[9] = {
-    "cdogbod0",
-    "cdogbod2",
-    "cdogbod3",
-    "cdogbod4",
-    "cdogbod5",
-    "cdogbod6",
-    "cdogbod7",
-    "cdogbod8",
-    "cdogbod9",
-};
-static char* markerTbl1[4] = {
-    "DMY_marker34",
-    "DMY_marker35",
-    "DMY_marker36",
-    0,
-};
-static char* markerTbl2[4] = {
-    "DMY_marker27",
-    "DMY_marker26",
-    "DMY_marker30",
-    0,
-};
-static char* markerTbl3[4] = {
-    "DMY_marker118",
-    "DMY_marker119",
-    "DMY_marker120",
-    0,
-};
-static char* markerTbl4[4] = {
-    "DMY_marker01",
-    "DMY_marker02",
-    "DMY_marker03",
-    0,
-};
-static char* markerTblAdult[4] = {
-    "DMY_cdog0",
-    "DMY_cdog1",
-    "DMY_cdog2",
-    0,
-};
-static char** markPosTbl[8] = {
-    markerTbl1,
-    markerTblAdult,
-    markerTbl2,
-    markerTblAdult,
-    markerTbl3,
-    markerTblAdult,
-    markerTbl4,
-    markerTblAdult,
-};
-#else
 static char* pgAnmTblA[5] = { "ANM_cdganut0", "ANM_cdganut1", "ANM_cdgaeat0", "ANM_cdgawal0", "ANM_cdgaevo0" };
 static char* pgAnmTblB[5] = { "ANM_cdgbnut0", "ANM_cdgbnut1", "ANM_cdgbeat0", "ANM_cdgbwal0", "ANM_cdgbevo0" };
 static char* pgAnmTbl0[4] = { "ANM_cdg0nut0", "ANM_cdg0nut1", "ANM_cdg0run0", "ANM_cdg0wal0" };
@@ -230,7 +91,6 @@ static char* markerTbl3[4] = { "DMY_marker118", "DMY_marker119", "DMY_marker120"
 static char* markerTbl4[4] = { "DMY_marker01", "DMY_marker02", "DMY_marker03", 0 };
 static char* markerTblAdult[4] = { "DMY_cdog0", "DMY_cdog1", "DMY_cdog2", 0 };
 static char** markPosTbl[8] = { markerTbl1, markerTblAdult, markerTbl2, markerTblAdult, markerTbl3, markerTblAdult, markerTbl4, markerTblAdult };
-#endif
 static GROWTH_PARAM adultGusoParam[4] = {
     { 0, 30, 10, 5, 20, 15, 5, { 0, 0, 0 }, 0 },
     { 0, 40, 20, 10, 15, 15, 5, { 0, 0, 0 }, 0 },
@@ -279,107 +139,10 @@ static sceVu0FVECTOR playerPos[4] = {
     { 1008.81f, -2881.62f, 0.0f, 1.0f },
 };
 static char* pgChatTbl[16] = {
-#ifdef VERSION_JP
-    "ヘビグソミントが食べたいブヒー！",
-    "オニオンナイツが食べたいブヒー！",
-    "サボヘビテンが食べたいブヒー！",
-    "モウダメロンが食べたいブヒー！",
-    "トーチューカソーが食べたいブヒー！",
-    "ホワイトチェリーが食べたいブヒー！",
-    "カブカブが食べたいブヒー！",
-    "ラ・パンプキンが食べたいブヒー！",
-    "マジックキノコが食べたいブヒー！",
-    "マンドラゴルァが食べたいブヒー！",
-    "ナップルアップルが食べたいブヒー！",
-    "未完の卵が食べたいブヒー！",
-    "熊猫の卵が食べたいブヒー！",
-    "未だ見ぬ卵が食べたいブヒー！",
-    "血染めの卵が食べたいブヒー！",
-    "金の卵が食べたいブヒー！",
-#elif defined(VERSION_KR)
-    "헤비쿠소민트가 먹고 싶어 쁘히!", "어니언 나이츠가 먹고 싶어 쁘히!",
-    "사보헤비텐이 먹고 싶어 쁘히!", "모우다 메론이 먹고 싶어 쁘히!",
-    "동충하초가 먹고 싶어 쁘히!", "화이트 체리가 먹고 싶어 쁘히!",
-    "가브가브가 먹고 싶어 쁘히!", "라·펌프킨이 먹고 싶어 쁘히!",
-    "매직 버섯이 먹고 싶어 쁘히!", "만드라고라가 먹고 싶어 쁘히!",
-    "내플애플이 먹고 싶어 쁘히!", "미완의 알이 먹고 싶어 쁘히!",
-    "곰고양이 알이 먹고 싶어 쁘히!", "아직못본 알이 먹고 싶어 쁘히!",
-    "피로물든 알이 먹고 싶어 쁘히!", "황금 알이 먹고 싶어 쁘히!",
-#elif defined(VERSION_PAL)
-    LOCALIZED("I wanna eat some Grunt Mints oink!",
-              "Je veux manger des Dragées grunt.",
-              "Ich will ein paar Gruntbonbons,",
-              "Voglio delle mentine per Grunty.",
-              "¡Quiero comer mentolados, oink!"), LOCALIZED("I wanna eat Twilight Onions oink!",
-                                                    "Je veux manger des Oignons déclin.",
-                                                    "Ich will Nachtzwiebeln, oink!",
-                                                    "Voglio Cipolle del tramonto, oink!",
-                                                    "¡Quiero Cebolla ocaso!"), LOCALIZED("I wanna eat Snakey Cactus oink!",
-                                                                                         "J'veux du cactus perfide, grouik !",
-                                                                                         "Ich will Schlangenkaktus, oink!",
-                                                                                         "Dammi un Cactus serpente, oink!",
-                                                                                         "¡Quiero Cactus Serpenteante, oink!"),   LOCALIZED("I wanna eat Oh No Melon oink!",
-                                                                                                                              "Je veux du melon oh non.",
-                                                                                                                              "Ich will Oh No Melone, oink!",
-                                                                                                                              "Voglio dei Meloni Oh no!, oink!",
-                                                                                                                              "¡Quiero comer Melón Oh No, oink!"),
-    LOCALIZED("I wanna eat Cordyceps oink!",
-              "Je veux des Cordyceps.",
-              "Ich will Cordyceps, oink!",
-              "Voglio Funghi Cordyceps, oink!",
-              "¡Quiero comer Cordyceps, oink!"),        LOCALIZED("I wanna eat White Cherries oink!",
-                                                    "Je veux des Cerises blanches !",
-                                                    "Ich will Weiße Kirschen, oink!",
-                                                    "Voglio Ciliege albine, oink!",
-                                                    "¡Quiero Cerezas Blancas, oink!"),  LOCALIZED("I wanna eat Root Vegetables oink!",
-                                                                                         "Je veux des Légumineuses.",
-                                                                                         "Ich will Wurzelgemüse, oink!",
-                                                                                         "Voglio Radici vegetali, oink!",
-                                                                                         "¡Quiero comer Tubérculos, oink!"), LOCALIZED("I wanna eat La Pumpkins oink!",
-                                                                                                                              "Je veux de La Citrouille.",
-                                                                                                                              "Ich will La Kürbisse, oink!",
-                                                                                                                              "Voglio delle Zucche, oink!",
-                                                                                                                              "¡Quiero comer Calabazas La, oink!"),
-    LOCALIZED("I wanna eat Mushrooms oink!",
-              "Je veux des Champignons, grouik !",
-              "Ich will Pilze, oink!",
-              "Voglio dei Funghi, oink!",
-              "¡Quiero comer champiñones, oink!"),        LOCALIZED("I wanna eat Mandragoras oink!",
-                                                    "Je veux de la Mandragore !",
-                                                    "Ich will Mandragoras, oink!",
-                                                    "Voglio delle Mandragole, oink!",
-                                                    "¡Quiero comer Mandrágoras, oink!"),     LOCALIZED("I wanna eat Piney Apples oink!",
-                                                                                         "Je veux des Pommes de Pin !",
-                                                                                         "Ich will Ananas, oink!",
-                                                                                         "Voglio delle Mele sporche, oink!",
-                                                                                         "¡Quiero comer Piñas de Pino, oink!"),    LOCALIZED("I wanna eat Immature Eggs oink!",
-                                                                                                                              "Je veux des œufs verts.",
-                                                                                                                              "Ich will Junge Eier, oink!",
-                                                                                                                              "Voglio Uova non mature, oink!",
-                                                                                                                              "¡Quiero comer Huevos Inmaduros!"),
-    LOCALIZED("I wanna eat Bear Cat Eggs oink!",
-              "Je veux des œufs ours-chat.",
-              "Ich will Bärkatzeneier, oink!",
-              "Voglio Uova di orso-gatto, oink!",
-              "¡Quiero Huevos de Binturong, oink!"),    LOCALIZED("I wanna eat Invisible Eggs oink!",
-                                                    "Je veux des œufs invisibles.",
-                                                    "Ich will Unsichtbare Eier, oink!",
-                                                    "Voglio Uova invisibili, oink!",
-                                                    "¡Quiero Huevos Invisibles, oink!"),  LOCALIZED("I wanna eat Bloody Eggs oink!",
-                                                                                         "Je veux des œufs sang, grouik !",
-                                                                                         "Ich will Blutige Eier, oink!",
-                                                                                         "Voglio Uova insanguinate, oink!",
-                                                                                         "¡Quiero Huevos Sangrientos, oink!"),     LOCALIZED("I wanna eat Golden Eggs oink!",
-                                                                                                                              "Je veux des œufs or, grouik !",
-                                                                                                                              "Ich will Goldene Eier, oink!",
-                                                                                                                              "Voglio delle Uova d'oro, oink!",
-                                                                                                                              "¡Quiero Huevos Dorados, oink!"),
-#else
     "I wanna eat some Grunt Mints oink!", "I wanna eat Twilight Onions oink!", "I wanna eat Snakey Cactus oink!",   "I wanna eat Oh No Melon oink!",
     "I wanna eat Cordyceps oink!",        "I wanna eat White Cherries oink!",  "I wanna eat Root Vegetables oink!", "I wanna eat La Pumpkins oink!",
     "I wanna eat Mushrooms oink!",        "I wanna eat Mandragoras oink!",     "I wanna eat Piney Apples oink!",    "I wanna eat Immature Eggs oink!",
     "I wanna eat Bear Cat Eggs oink!",    "I wanna eat Invisible Eggs oink!",  "I wanna eat Bloody Eggs oink!",     "I wanna eat Golden Eggs oink!",
-#endif
 };
 
 static ccPGuso* pgPtr;
@@ -392,24 +155,19 @@ static ccFileList chibiFileList[4] = {
 };
 
 // The guso race's flag, text and cup
-static ccFileList pgRaceFileList[4] = {
+static ccFileList raceFileList[4] = {
     { 15, "xp_flag.ccs" },
-#ifdef VERSION_PAL
-    { 15, "xp_text" LANGUAGE_SUFFIX ".ccs" },
-    { 15, "xp_cup" LANGUAGE_SUFFIX ".ccs" },
-#else
     { 15, "xp_text.ccs" },
     { 15, "xp_cup.ccs" },
-#endif
     { -1, 0 },
 };
 
 // Race targets for adultMain: by course (from 1), then by runner (from 1)
-static sceVu0FVECTOR pgKizokuNextPos[5] = {
+static sceVu0FVECTOR racePosTbl[5] = {
     { 0.0f, 0.0f, 0.0f, 0.0f },        { 1525.75f, -5432.49f, 400.0f, 1.0f }, { 2244.13f, -4440.83f, 447.08f, 1.0f },
     { 0.0f, -3214.27f, 329.0f, 1.0f }, { 216.64f, -3231.09f, 313.72f, 1.0f },
 };
-static sceVu0FVECTOR pgAdultNextPos[9] = {
+static sceVu0FVECTOR raceRunPosTbl[9] = {
     { 0.0f, 0.0f, 0.0f, 0.0f },           { 3034.0f, 1636.14f, 400.0f, 1.0f },    { -2965.56f, -3460.84f, 183.36f, 1.0f },
     { -1000.0f, 5064.22f, 400.0f, 1.0f }, { -2595.72f, -4231.71f, 400.0f, 1.0f }, { 5430.0f, 238.16f, 20.4f, 1.0f },
     { -4586.52f, 7792.39f, 5.61f, 1.0f }, { -1148.31f, 622.57f, 172.48f, 1.0f },  { -1266.63f, -3182.56f, 408.67f, 1.0f },
@@ -425,25 +183,25 @@ void ccAddRequestFileListInu()
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod2.ccs");
         ccAddFileListName(11, "cdogbod3.ccs");
-        ccAddFileList(pgRaceFileList);
+        ccAddFileList(raceFileList);
         break;
     case 2:
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod4.ccs");
         ccAddFileListName(11, "cdogbod5.ccs");
-        ccAddFileList(pgRaceFileList);
+        ccAddFileList(raceFileList);
         break;
     case 3:
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod6.ccs");
         ccAddFileListName(11, "cdogbod7.ccs");
-        ccAddFileList(pgRaceFileList);
+        ccAddFileList(raceFileList);
         break;
     case 4:
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod8.ccs");
         ccAddFileListName(11, "cdogbod9.ccs");
-        ccAddFileList(pgRaceFileList);
+        ccAddFileList(raceFileList);
         break;
     }
 }
@@ -614,7 +372,7 @@ void ccRegisterInu()
         break;
     }
 
-    ccPgRaceInit();
+    ccInitGusoRace();
     if (gp->type[0] && gp->type[1] && gp->type[2]) {
         switch (game->town) {
         case 0:
@@ -635,13 +393,13 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
 }
 
 // Adults (0x91-0x99) start idle; chicks wander between markers
-#if defined(VERSION_US) || defined(VERSION_KR)
 extern "C" const char pgTrallClumpName[] = "CMP_trall";
-#endif
 
 ccPGuso::ccPGuso(ccEntry* ent)
 {
     ccEntryParam* lep;
+    ccDummyPosChunk* dmy;
+    ccDummyPosRotChunk* start;
 
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
@@ -678,17 +436,10 @@ ccPGuso::ccPGuso(ccEntry* ent)
     }
 
     ccsc = ent->ccsc;
-#ifdef VERSION_JP
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
-
-    ccscB = ccStream::GetCCSAdrs("cdogbodb");
-    clumpB = new ccClump((ccClumpChunk*)ccscB->GetChunkAdrsF("CMP_trall", 0));
-#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 
     ccscB = ccStream::GetCCSAdrs("cdogbodb");
     clumpB = new ccClump((ccClumpChunk*)GetChunk(ccscB, "CMP_trall"));
-#endif
 
     anmNum = 0;
 
@@ -696,15 +447,9 @@ ccPGuso::ccPGuso(ccEntry* ent)
     anmB = new ccAnm;
 
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[anmNum], 0), 0);
-#ifdef VERSION_JP
-    NoteFunc(anm) = inuCheckNote;
-    anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(pgAnmTblB[anmNum], 0), 0);
-    NoteFunc(anmB) = inuCheckNote;
-#else
     SetNoteFunc(inuCheckNote, anm);
     anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(pgAnmTblB[anmNum], 0), 0);
     SetNoteFunc(inuCheckNote, anmB);
-#endif
 
     actChange = -1;
     actProcess = 0;
@@ -717,7 +462,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
         markPosRes = markPos;
         markPos++;
 
-        ccDummyPosChunk* dmy = GetMarker(*markPos);
+        dmy = GetMarker(*markPos);
         sceVu0CopyVector(nextPos, dmy->pos);
         dirc[2] = ccGetDirc(pos, nextPos);
         actNum = actNumOld = 3;
@@ -740,8 +485,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
         // Town gusos start at a marker of the adult course
         markPos = markPosTbl[(game->town - 1) * 2 + 1];
         if (inuID > 0x91) {
-            int inuID2 = inuID - 0x92;
-            if (inuID2 % 2 == 0) {
+            if ((inuID - 0x92) % 2 == 0) {
                 markPos += 1;
             }
             else {
@@ -749,9 +493,9 @@ ccPGuso::ccPGuso(ccEntry* ent)
             }
         }
 
-        ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)GetMarker(*markPos);
-        sceVu0CopyVector(pos, dmy->pos);
-        sceVu0CopyVector(dirc, dmy->rot);
+        start = (ccDummyPosRotChunk*)GetMarker(*markPos);
+        sceVu0CopyVector(pos, start->pos);
+        sceVu0CopyVector(dirc, start->rot);
         actNum = actNumOld = 9;
         pgScale = 1.0f;
     }
@@ -1031,53 +775,47 @@ void ccPGuso::adultMain()
     ccDummyPosRotChunk* dmy;
     float ds;
     float deg;
-#ifndef VERSION_JP
-    float ndeg;
-#endif
-    float edeg;
-    float degree;
-#ifdef VERSION_JP
-    float ndeg;
-#endif
+    float d1;
+    float d0;
     unsigned short deg0;
     unsigned short deg1;
-    sceVu0FVECTOR cpos;
+    sceVu0FVECTOR tp;
 
     // The course's host Grunty walks to the start while the race sets up
-    if (ccPgRaceStartCheck()) {
-        if (pgRace->pgNum == inuID - 0x91) {
-            switch (pgRace->adultSw) {
+    if (ccCheckGusoRace()) {
+        if (gusoRace->course == inuID - 0x91) {
+            switch (gusoRace->sceneStep) {
             case 0:
                 break;
             case 1:
-                sceVu0CopyVector(cpos, pos);
-                cpos[2] += 100.0f;
-                cameraSetView(cpos, camID);
+                sceVu0CopyVector(tp, pos);
+                tp[2] += 100.0f;
+                cameraSetView(tp, camID);
                 break;
             case 2:
                 bodyHit.HitDisable();
                 ccDeleteCmnd(this);
-                pgRace->adultSw++;
+                gusoRace->sceneStep++;
                 actCnt = 0;
-                localID = pgRace->pgNum;
+                localID = gusoRace->course;
                 break;
             case 3:
                 if (actCnt++ > 5) {
                     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[1], 0), 0);
-                    pgRace->adultSw++;
+                    gusoRace->sceneStep++;
                     actCnt = 0;
                 }
                 break;
             case 4:
                 if (actCnt++ > 90) {
                     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[2], 0), 0);
-                    pgRace->adultSw++;
+                    gusoRace->sceneStep++;
                     actCnt = 0;
                     if (localID) {
-                        sceVu0CopyVector(nextPos, pgAdultNextPos[localID]);
+                        sceVu0CopyVector(nextPos, raceRunPosTbl[localID]);
                     }
                     else {
-                        sceVu0CopyVector(nextPos, pgKizokuNextPos[pgRace->townNum]);
+                        sceVu0CopyVector(nextPos, racePosTbl[gusoRace->server]);
                     }
                 }
                 break;
@@ -1089,16 +827,11 @@ void ccPGuso::adultMain()
                 deg1 = RAD2DEG(deg);
                 deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
                 dirc[2] = DEG2RAD(deg0);
-#ifdef VERSION_PAL
-                pos[0] += 1.2f * (12.0f * sinf(deg));
-                pos[1] -= 1.2f * (12.0f * cosf(deg));
-#else
                 pos[0] += 12.0f * sinf(deg);
                 pos[1] -= 12.0f * cosf(deg);
-#endif
-                sceVu0CopyVector(cpos, pos);
-                cpos[2] += 100.0f;
-                cameraSetView(cpos, camID);
+                sceVu0CopyVector(tp, pos);
+                tp[2] += 100.0f;
+                cameraSetView(tp, camID);
                 break;
             case 6:
                 return;
@@ -1121,11 +854,11 @@ void ccPGuso::adultMain()
         case 2:
             // Turn back to the marker's facing
             dmy = (ccDummyPosRotChunk*)GetMarker(*markPos);
-            edeg = RAD2DEG(dmy->rot[2]);
-            ndeg = RAD2DEG(dirc[2]);
-            degree = ccGetDircChg(ndeg, edeg, 0x80);
-            dirc[2] = DEG2RAD(ndeg + degree);
-            if (degree == 0.0f) {
+            d0 = RAD2DEG(dmy->rot[2]);
+            d1 = RAD2DEG(dirc[2]);
+            d0 = ccGetDircChg(d1, d0, 0x80);
+            dirc[2] = DEG2RAD(d1 + d0);
+            if (d0 == 0.0f) {
                 actProcess = 0;
             }
             break;
@@ -1180,22 +913,12 @@ void ccPGuso::move()
                 }
             }
             if (actNum == 3) {
-#ifdef VERSION_PAL
-                pos[0] += 1.2f * (1.5f * sinf(deg));
-                pos[1] -= 1.2f * (1.5f * cosf(deg));
-#else
                 pos[0] += 1.5f * sinf(deg);
                 pos[1] -= 1.5f * cosf(deg);
-#endif
             }
             else {
-#ifdef VERSION_PAL
-                pos[0] += 1.2f * (12.0f * sinf(deg));
-                pos[1] -= 1.2f * (12.0f * cosf(deg));
-#else
                 pos[0] += 12.0f * sinf(deg);
                 pos[1] -= 12.0f * cosf(deg);
-#endif
             }
         }
         else {
@@ -1256,19 +979,11 @@ static inline void JudgeGrowthTrait(short difference, short& result)
 
 void ccPGuso::JudgeGrowth(GROWTH_PARAM* gp, short (&judge)[6])
 {
-#ifdef VERSION_JP
-    short pure;
-    short iq;
-    short cruel;
-    short crooked;
-#endif
     short smell;
-#ifndef VERSION_JP
     short crooked;
     short cruel;
     short iq;
     short pure;
-#endif
 
     smell = gp->smell - grow.smell;
     crooked = gp->crooked - grow.crooked;
@@ -1971,14 +1686,6 @@ void ccPGuso::evoActAdult()
             if (anmNow->frameNow == 50) {
                 effEvolvePG(this);
             }
-
-#ifndef VERSION_JP
-            // FAKEMATCH: prevent MWCC 3.0b38 from jump-threading bne past the case 2 break
-            {
-                int x = evonum ? 1 : 2;
-                (void)x;
-            }
-#endif
         }
         break;
     case 3:
@@ -2137,19 +1844,11 @@ void ccPGuso::runAway()
     deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
     dirc[2] = DEG2RAD(deg0);
 
-#ifdef VERSION_PAL
-    pos[0] += 1.2f * (12.0f * sinf(deg));
-    pos[1] -= 1.2f * (12.0f * cosf(deg));
-
-    deg3 = DEG2RAD(spdeg);
-    pos[2] += 1.2f * (20.0f * sinf(deg3));
-#else
     pos[0] += 12.0f * sinf(deg);
     pos[1] -= 12.0f * cosf(deg);
 
     deg3 = DEG2RAD(spdeg);
     pos[2] += 20.0f * sinf(deg3);
-#endif
     spdeg += 0x40;
     if (spdeg > 0x8000) {
         spdeg = 0x8000;
@@ -2363,7 +2062,7 @@ void ccSetChibiGuso()
     if (gp->level == 4) {
         if (gp->type[0] && gp->type[1] && gp->type[2]) {
             for (i = 0; i < 3; i++) {
-                ccSetPgFlag(i);
+                ccSetRaceFlag(i);
             }
 
             return;
@@ -2821,10 +2520,6 @@ void ccPGuso::effect()
         ccSeOn3D(0x35, pos);
     }
 }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1)
-#endif
 
 void ccPGuso::moveCam()
 {

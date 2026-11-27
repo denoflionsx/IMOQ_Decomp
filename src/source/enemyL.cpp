@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyL.cpp"
 #include "source/calc.h"
 #include "source/common.h"
 #include "source/enemy.h"
@@ -16,8 +15,6 @@
 
 #include "math.h"
 #include "string.h"
-
-extern const ulong alphaBlendTbl[];
 
 class ccEnemyL : public ccEnemy {
 public:
@@ -64,9 +61,6 @@ public:
     void exclELG();
     void note(ccAnmNote* note);
 }; /* size 0x3b0 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyL[sizeof(ccEnemyL) == 0x3b0 ? 1 : -1];
-#endif
 
 ccChunkName elx1AnmTbl[11] = {
     "ANM_elx1atc0", "", "", "", "", "", "ANM_elx1nut0", "ANM_elx1mov0", "ANM_elx1dmg0", "ANM_elx1dmg1", "ANM_elx1dwn0",
@@ -637,9 +631,6 @@ void ccEnemyL::action()
 
 void ccEnemyL::moveEL()
 {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 1)
-#endif
     switch (actNum) {
     case 0:
         if (targetFlag) {
@@ -654,10 +645,6 @@ void ccEnemyL::moveEL()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 1, 1)
-#endif
 
         actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 1.0f);
 
@@ -675,9 +662,6 @@ void ccEnemyL::moveEL()
 
         break;
     case 4:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1)
-#endif
 
         actFollow(baseDirc, 0.03f, 0.6f * maxSpd, 0.3f, 1.0f);
         break;
@@ -693,16 +677,10 @@ void ccEnemyL::moveEL()
     case 6:
 
         if (targetFlag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(1, 0, 0, 1)
-#endif
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
@@ -714,9 +692,6 @@ void ccEnemyL::moveEL()
 
 void ccEnemyL::moveEL2()
 {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
-#endif
     switch (actNum) {
     case 0:
         if (targetFlag) {
@@ -825,15 +800,9 @@ void ccEnemyL::exclELD()
     if (dispSW) {
         if (actNum == 6 && atkNum == 4) {
             if (actCnt < 190) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
                 ccSetDist(&yoffs, 300.0f, 0.04f);
             }
             else {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
                 ccSetDist(&yoffs, 0.0f, 0.1f);
             }
         }
@@ -865,16 +834,10 @@ void ccEnemyL::animScale()
 {
     sceVu0FVECTOR scale0;
     sceVu0FVECTOR scale1;
-#ifdef VERSION_JP
     float lcv;
     float lzm;
-#else
-    float lzm;
-    float lcv;
-#endif
     scale0[0] = scale0[1] = scale0[2] = scale0[3] = 1.0f;
     sceVu0CopyVector(scale1, scale0);
-#ifdef VERSION_JP
     lcv = 0.12f;
 
     scaleDeg[0] += 1092;
@@ -890,23 +853,6 @@ void ccEnemyL::animScale()
     scale0[2] = 1.0f + lzm;
 
     scaleOfs = lzm;
-#else
-    lzm = 0.12f;
-
-    scaleDeg[0] += 1092;
-    lcv = (float)(lzm * ((1.0 + cos(DEG2RAD(scaleDeg[0]))) / 2.0));
-    scale0[0] = 1.0f + lcv;
-
-    scaleDeg[1] += 1092;
-    lcv = (float)(lzm * ((1.0 + sin(DEG2RAD(scaleDeg[1]))) / 2.0));
-    scale0[1] = 1.0f + lcv;
-
-    scaleDeg[2] += 728;
-    lcv = (float)(lzm * ((1.0 - sin(DEG2RAD(scaleDeg[2]))) / 2.0));
-    scale0[2] = 1.0f + lcv;
-
-    scaleOfs = lcv;
-#endif
 
     switch (actNum) {
     case 6:
@@ -975,11 +921,7 @@ inline void SetModelBlendType(ccModel* model, int type)
 
 inline bool IsBlinkOn(unsigned short cnt, unsigned short blink)
 {
-#ifdef VERSION_JP
-    return cnt % blink < blink / 2;
-#else
     return cnt % blink < (int)((unsigned int)blink >> 1);
-#endif
 }
 
 void ccEnemyL::animColor()
@@ -1251,9 +1193,6 @@ void ccEnemyL::setLight()
         sceVu0ApplyMatrix(lvec, lmat, lvec);
 
         sceVu0CopyVector(lpos, bobj0->lwMatrix[3]);
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1)
-#endif
 
         lpos[0] += ccRandF(30.0f, 10.0f);
         lpos[1] += ccRandF(30.0f, 10.0f);
@@ -1468,10 +1407,6 @@ void ccEnemyL::initELG()
     maxSP = 999;
 }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
-#endif
-
 void ccEnemyL::moveELG()
 {
     switch (actNum) {
@@ -1485,9 +1420,6 @@ void ccEnemyL::moveELG()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 0, 1)
-#endif
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
@@ -1498,9 +1430,6 @@ void ccEnemyL::moveELG()
         }
         break;
     case 1:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
-#endif
         actEscape(1, 0.3f);
         break;
     case 4:

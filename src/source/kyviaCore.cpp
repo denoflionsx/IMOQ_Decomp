@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaCore.cpp"
 
 #include "source/kyviaCore.h"
 #include "source/kyviaGomora.h"
@@ -46,10 +45,6 @@ void ccThkyviaCore(ccTscb* tscb)
     } while (!bs->CheckExit());
 }
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
-
 void kyviaCore::InitData()
 {
     int no;
@@ -76,11 +71,7 @@ void kyviaCore::InitData()
     NowDmgtime = 0;
     DmgCount = 0;
     DmgWait = 1000;
-#ifdef VERSION_JP
-    Dmgtime = 5400;
-#else
     Dmgtime = 3000;
-#endif
 
     AtkMeter = 30;
     ThinkLock = 0;
@@ -159,11 +150,7 @@ void kyviaCore::CoreInit(signed short kLv)
 
         actAnmTbl = kyviaCoreAnmTbl;
 
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("x01" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("x01");
-#endif
 
         DmgCount = maxHP;
 
@@ -175,11 +162,7 @@ void kyviaCore::CoreInit(signed short kLv)
 
         actAnmTbl = kyviaCoreAnmTbl;
 
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("x02" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("x02");
-#endif
 
         DmgCount = maxHP;
 
@@ -191,11 +174,7 @@ void kyviaCore::CoreInit(signed short kLv)
 
         actAnmTbl = kyviaCoreAnmTbl;
 
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("x03" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("x03");
-#endif
 
         DmgCount = maxHP;
 
@@ -207,11 +186,7 @@ void kyviaCore::CoreInit(signed short kLv)
 
         actAnmTbl = kyviaCoreAnmTbl;
 
-#ifdef VERSION_PAL
-        ccsc = ccStream::GetCCSAdrs("x04" LANGUAGE_SUFFIX);
-#else
         ccsc = ccStream::GetCCSAdrs("x04");
-#endif
 
         DmgCount = maxHP;
 
@@ -228,8 +203,8 @@ void kyviaCore::CoreInit(signed short kLv)
         slv->DammyBossCam = DammyBossCam;
         slv->GomoraInit(kLv);
         slv->SetMaster(this, i);
-        slv->state = 2; // Retail quirk: tests the flag's address, not the flag
-        slv->LifeFlg = &GomoraFlg[i] != 0;
+        slv->state = 2;
+        slv->LifeFlg = 1;
         slv++;
     }
 
@@ -389,10 +364,6 @@ void kyviaCore::Action()
         if (anmStatus) {
             ChangeAction(0, 0, 4);
         }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
         SpdDown(0.0f, 5.0f);
         break;
     case 3:
@@ -412,10 +383,6 @@ void kyviaCore::Action()
             if (Gcheck) {
                 ChangeAction(0, 1, 4);
             }
-
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1)
-#endif
             SpdDown(0.0f, 5.0f);
             break;
         }
@@ -666,11 +633,7 @@ void kyviaCore::Affect()
         switch (affectType) {
         case 1:
         case 3:
-#ifdef VERSION_JP
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
-#else
             ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
-#endif
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
@@ -1200,13 +1163,8 @@ unsigned char kyviaCore::FadeCheck()
 
     slv = (kyviaGomora*)slaveCtrl[0];
     for (i = 0; i < slaveNum[0]; i++) {
-#ifdef VERSION_JP
-        flg = slv->FadeFlg;
-#endif
         if (slv->state != 2 && slv->state != 3) {
-#ifndef VERSION_JP
             flg = slv->FadeFlg;
-#endif
             if (!flg) {
                 return 0;
             }
@@ -1231,16 +1189,9 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
         int i;
 
         for (i = 0; i < slaveNum[0]; i++) {
-#ifdef VERSION_JP
-            GomoraActNum = slv->actNum;
-            if (GomoraActNum == 0 || GomoraActNum == 14) {
-                Gomorastate = 1;
-            }
-#else
             if (slv->actNum == 0 || slv->actNum == 14) {
                 Gomorastate = 1;
             }
-#endif
             else {
                 return 0;
             }
@@ -1402,11 +1353,7 @@ void kyviaCore::CheckCountGomora()
     if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
         GomoraMeter = 0;
         GomoraCount = 0;
-#ifdef VERSION_JP
-        NowDmgtime += 1200;
-#else
         NowDmgtime += 1800;
-#endif
         slv = (kyviaGomora*)slaveCtrl[0];
         for (i = 0; i < 5; i++) {
             slv->NextGList();

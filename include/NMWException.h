@@ -1,4 +1,3 @@
-#line 2 "include/NMWException.h"
 #ifndef NMWEXCEPTION_H
 #define NMWEXCEPTION_H
 

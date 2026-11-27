@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss07.cpp"
 #include "source/eventarea.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -113,13 +112,14 @@ public:
 
     static ccBoss07* cmn_thisPtr;
 }; /* size 0x293b0 */
-typedef char check_size_ccBoss07[sizeof(ccBoss07) == 0x293b0 ? 1 : -1];
+static_assert(sizeof(ccBoss07) == 0x293b0);
 
 ccBoss07* ccBoss07::cmn_thisPtr;
 
 static char* boss0xAnmTbl[28] = {
     "ANM_ex71nut0", 0, 0, 0, "ANM_ex71atc0", 0, 0, 0, 0, 0, 0, 0, "ANM_ex7xnut0", "ANM_ex7xatc0", "ANM_ex7xdea0", 0, 0, 0, 0, 0, 0, "ANM_ex71in0", 0, 0, 0, 0, 0, 0,
 };
+// Unused
 static char* boss07ShieldClutTbl[3];
 
 static int boss07NormalActTbl[32] = {
@@ -186,15 +186,11 @@ ccBoss07::ccBoss07()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-#ifdef VERSION_PAL
-    ccsc = ccStream::GetCCSAdrs("x71" LANGUAGE_SUFFIX);
-#else
     ccsc = ccStream::GetCCSAdrs("x71");
-#endif
 
     anm = new ccAnm;
 
-    ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
+    ChangeAction(0, 0, 4);
 
     anmw = new ccAnm;
 
@@ -247,7 +243,7 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
     ccChar* target;
     int id;
     index = _index;
-    pattern = _patTbl[index++];
+    pattern = _patTbl[index++]; // Otherwise unused
     af = 1;
 
     moveSpd = 0.0f;
@@ -262,7 +258,7 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
 
     switch (pattern) {
     case 21:
-        ChangeAction(BOSS_ACT_ATK3, 3, 4);
+        ChangeAction(6, 3, 4);
         break;
     case 17:
 
@@ -274,11 +270,11 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
         break;
     case 14:
 
-        ChangeAction(BOSS_ACT_ATK0, 3, 4);
+        ChangeAction(3, 3, 4);
         break;
     case 15:
 
-        ChangeAction(BOSS_ACT_ATK2, 3, 4);
+        ChangeAction(5, 3, 4);
         break;
     case 2:
 
@@ -290,20 +286,20 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
         SetStopTime(st);
 
         if (CheckEpitaph()) {
-            ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
+            ChangeAction(12, 3, 4);
         }
         else {
-            ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
+            ChangeAction(0, 1, 4);
         }
 
         break;
     case 1:
 
         if (!CheckEpitaph()) {
-            ChangeAction(BOSS_ACT_ATK1, 3, 4);
+            ChangeAction(4, 3, 4);
         }
         else {
-            ChangeAction(BOSS_ACT_EPITAPH_ATK, 3, 4);
+            ChangeAction(13, 3, 4);
         }
 
         break;
@@ -442,9 +438,7 @@ void ccBoss07::SetDefMode(int d)
     }
     else if (d == 2) {
         SetBaseParam(ccGetBossParam(6), &param);
-#ifndef VERSION_JP
         return;
-#endif
     }
 }
 
@@ -463,10 +457,10 @@ void ccBoss07::Affect()
     short p0;
     short hp;
     short mhp;
-    short affectType;
+    short affectType; // Unused
     ccEffectElement* eff;
-    sceVu0FVECTOR s;
-    sceVu0FVECTOR offset;
+    sceVu0FVECTOR v;
+    sceVu0FVECTOR o;
     mhp = GetMaxHP();
     hp = HP;
     if (lockPlayer) {
@@ -495,8 +489,7 @@ void ccBoss07::Affect()
     case 1:
     case 3:
         if (p0 > 0 && !actNum) {
-            int n = abs(ccRand() % 5) + 60;
-            ccSeOn3DNote(0xC3, pos, n);
+            ccSeOn3DNote(0xC3, pos, abs(ccRand() % 5) + 60);
         }
         ccBoss::Affect();
         break;
@@ -528,12 +521,12 @@ void ccBoss07::Affect()
             if (ccSkillCheckType(affectParam[1]) == 0) {
                 eff = effResistantShield(this, 0, -1);
                 if (eff) {
-                    sceVu0CopyVector(s, eff->m_scale);
-                    sceVu0ScaleVector(s, s, 0.7f);
-                    sceVu0CopyVector(eff->m_scale, s);
-                    sceVu0CopyVector(offset, eff->m_offset);
-                    offset[2] += 80.0f;
-                    sceVu0CopyVector(eff->m_offset, offset);
+                    sceVu0CopyVector(v, eff->m_scale);
+                    sceVu0ScaleVector(v, v, 0.7f);
+                    sceVu0CopyVector(eff->m_scale, v);
+                    sceVu0CopyVector(o, eff->m_offset);
+                    o[2] += 80.0f;
+                    sceVu0CopyVector(eff->m_offset, o);
                 }
             }
             break;
@@ -542,12 +535,12 @@ void ccBoss07::Affect()
             if (ccSkillCheckType(affectParam[1]) == 1) {
                 eff = effResistantShield(this, 1, -1);
                 if (eff) {
-                    sceVu0CopyVector(s, eff->m_scale);
-                    sceVu0ScaleVector(s, s, 0.7f);
-                    sceVu0CopyVector(eff->m_scale, s);
-                    sceVu0CopyVector(offset, eff->m_offset);
-                    offset[2] += 80.0f;
-                    sceVu0CopyVector(eff->m_offset, offset);
+                    sceVu0CopyVector(v, eff->m_scale);
+                    sceVu0ScaleVector(v, v, 0.7f);
+                    sceVu0CopyVector(eff->m_scale, v);
+                    sceVu0CopyVector(o, eff->m_offset);
+                    o[2] += 80.0f;
+                    sceVu0CopyVector(eff->m_offset, o);
                 }
             }
             break;
@@ -570,24 +563,24 @@ void ccBoss07::PreDrawAnm()
 void ccBoss07::Think()
 {
     switch (actNum) {
-    case BOSS_ACT_NEUTRAL:
+    case 0:
         OnThinkNeutral();
         break;
 
-    case BOSS_ACT_DMG0:
-    case BOSS_ACT_DMG1:
-        ChangeAction(BOSS_ACT_NEUTRAL, 1, 0);
+    case 1:
+    case 2:
+        ChangeAction(0, 1, 0);
         break;
 
-    case BOSS_ACT_ATK0:
+    case 3:
         OnThinkSpikeShot();
         break;
 
-    case BOSS_ACT_ATK1:
+    case 4:
         OnThinkWave();
         break;
 
-    case BOSS_ACT_ATK2:
+    case 5:
         OnThinkSacrifice();
         break;
 
@@ -595,19 +588,19 @@ void ccBoss07::Think()
         OnThinkPoison();
         break;
 
-    case BOSS_ACT_DRAIN:
+    case 11:
         OnThinkDrain();
         break;
 
-    case BOSS_ACT_EPITAPH:
+    case 12:
         OnThinkEpitaph();
         break;
 
-    case BOSS_ACT_EPITAPH_ATK:
+    case 13:
         OnThinkEpitaphWave();
         break;
 
-    case BOSS_ACT_DEAD:
+    case 14:
         OnThinkDead();
         break;
 
@@ -615,15 +608,15 @@ void ccBoss07::Think()
         OnThinkWander();
         break;
 
-    case BOSS_ACT_RETURN:
+    case 17:
         OnThinkReturn();
         break;
 
-    case BOSS_ACT_MOV0:
+    case 7:
         OnThinkDashCenter();
         break;
 
-    case BOSS_ACT_CHASE:
+    case 18:
         OnThinkChase();
         break;
 
@@ -635,11 +628,11 @@ void ccBoss07::Think()
         OnThinkSkill();
         break;
 
-    case BOSS_ACT_ATK3:
+    case 6:
         OnThinkPhantom();
         break;
 
-    case BOSS_ACT_ESCAPE:
+    case 16:
         OnThinkEscape();
         break;
 
@@ -652,7 +645,7 @@ void ccBoss07::Think()
         break;
 
     default:
-        ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
+        ChangeAction(0, 0, 4);
         break;
     }
 }
@@ -692,7 +685,7 @@ void ccBoss07::OnThinkDrain()
 {
     cheatHP = 0;
 
-    ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
+    ChangeAction(12, 3, 4);
 
     SetDefMode(2);
 
@@ -1174,8 +1167,8 @@ void ccBoss07::OnThinkPhantom()
 void ccBoss07::OnThinkDataDrainAtk()
 {
     int pn;
-    int count;
-    count = actCount++;
+    int cnt;
+    cnt = actCount++;
     switch (actProccess) {
     case 0:
 
@@ -1198,7 +1191,7 @@ void ccBoss07::OnThinkDataDrainAtk()
         break;
     case 1:
 
-        if (count == 45) {
+        if (cnt == 45) {
             pn = ccPartyManager.CheckMemberID(targetChar->base->id);
             ccMenu->RequestStreamMenu(104, 1 << pn);
             actCount = 0;
@@ -1225,11 +1218,11 @@ void ccBoss07::OnThinkDataDrainAtk()
 
 void ccBoss07::OnThinkSpikeShot()
 {
-    int count;
-    count = actCount++;
+    int cnt;
+    cnt = actCount++;
     switch (actProccess) {
     case 0:
-        if (count == 0) {
+        if (cnt == 0) {
             targetChar = SelectTarget(0, 999999.0f);
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
                 ExecPattern(2, -1, 0, 0);
@@ -1238,7 +1231,7 @@ void ccBoss07::OnThinkSpikeShot()
             CalcTargetInfo();
             ccSeOnNote(0xF5, 0x39);
         }
-        else if (count == 30) {
+        else if (cnt == 30) {
             m_effSpike = ccGetBossEffAdrs(ccBossEffSpikeRainCreate(targetChar, this, _SpikeShotCB));
             actCount = 0;
             actProccess++;
@@ -1284,7 +1277,7 @@ void ccBoss07::OnThinkWander()
 
     if (!IsValidArea(posP)) {
         SetStopTime(30);
-        ChangeAction(BOSS_ACT_STOP, 3, 4);
+        ChangeAction(15, 3, 4);
     }
 
     switch (actProccess) {
@@ -1298,7 +1291,7 @@ void ccBoss07::OnThinkWander()
     case 1:
 
         if (actCount-- == 0) {
-            ChangeAction(BOSS_ACT_STOP, 3, 4);
+            ChangeAction(15, 3, 4);
         }
         break;
     }
@@ -1310,11 +1303,7 @@ inline void OpenTransferMenu(ccMenuCtrl* m)
 {
     m->streamNum = 0x66;
     m->streamFlag = 0;
-#ifdef VERSION_JP
-    m->openReqNum = 0x1048;
-#else
     m->openReqNum = 0x104A;
-#endif
     m->mode = 0;
     m->firstTime = 1;
 }
@@ -1612,7 +1601,7 @@ void ccBoss07::OnThinkReturn()
 
         if (actCount-- == 0) {
             SetStopTime(30);
-            ChangeAction(BOSS_ACT_STOP, 3, 4);
+            ChangeAction(15, 3, 4);
         }
         break;
     }
@@ -1694,9 +1683,7 @@ void ccBoss07::OnThinkEpitaphWave()
 
             if (anmStatus && aws) {
                 ChangeNextPattern();
-#ifndef VERSION_JP
                 return;
-#endif
             }
         }
         break;

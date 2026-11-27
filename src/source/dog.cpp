@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\dog.cpp"
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
@@ -52,7 +51,7 @@ public:
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
 }; /* size 0x240 */
-typedef char check_size_ccDog[sizeof(ccDog) == 0x240 ? 1 : -1];
+static_assert(sizeof(ccDog) == 0x240);
 
 static char* inuAnmTbl[4] = { "ANM_cdg1nut0", "ANM_cdg1nut1", "ANM_cdg1run0", "ANM_cdg1wal0" };
 
@@ -77,15 +76,6 @@ static ccDog* inuPtr;
 
 static void dogAction(ccChar* p);
 static void inuCheckNote(ccAnmNote* note);
-
-#ifdef VERSION_JP
-typedef void (*ccNoteFunc)(ccAnmNote*);
-
-inline ccNoteFunc& NoteFunc(ccAnm* a)
-{
-    return a->funcNoteProcess;
-}
-#endif
 
 inline ccDummyPosChunk* GetMarker(char* name)
 {
@@ -130,20 +120,12 @@ ccDog::ccDog(ccEntry* ent)
     anmTbl = inuAnmTbl;
 
     ccsc = ent->ccsc;
-#ifdef VERSION_JP
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
-#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
-#endif
 
     anm = new ccAnm;
 
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
-#ifdef VERSION_JP
-    NoteFunc(anm) = inuCheckNote;
-#else
     anm->funcNoteProcess = inuCheckNote;
-#endif
 
     actNum = actNumOld = 3;
     actChange = -1;
@@ -254,10 +236,6 @@ unsigned char ccDog::main()
         bodyHitCnt = 0;
     }
 
-#ifdef VERSION_PAL
-    anm->frameSpd = 307;
-#endif
-
     anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
 
@@ -298,22 +276,12 @@ void ccDog::move()
                 }
             }
             if (actNum == 4) {
-#ifdef VERSION_PAL
-                pos[0] += 1.2f * (1.5f * sinf(deg));
-                pos[1] -= 1.2f * (1.5f * cosf(deg));
-#else
                 pos[0] += 1.5f * sinf(deg);
                 pos[1] -= 1.5f * cosf(deg);
-#endif
             }
             else {
-#ifdef VERSION_PAL
-                pos[0] += 1.2f * (12.0f * sinf(deg));
-                pos[1] -= 1.2f * (12.0f * cosf(deg));
-#else
                 pos[0] += 12.0f * sinf(deg);
                 pos[1] -= 12.0f * cosf(deg);
-#endif
             }
         }
         else {
@@ -387,15 +355,9 @@ inline void EntryDog(int id)
     ep.type = 2;
     ep.id = id;
     ep.area = 0;
-#ifdef VERSION_JP
-    ep.areaNum = game->town;
-    ep.floor = game->floor;
-    ep.block = game->block;
-#else
     ep.areaNum = game->GetTown();
     ep.floor = game->GetFloor();
     ep.block = game->GetBlock();
-#endif
     ep.entRoot = -1;
     ep.param[0] = ccDog::inuNum;
     sceVu0CopyVector(ep.pos, GetMarker(markPosTbl[ccDog::inuNum][0])->pos);
@@ -404,13 +366,8 @@ inline void EntryDog(int id)
 
 void ccSetDog()
 {
-#ifdef VERSION_JP
-    if (game->area == 0) {
-        switch (game->town) {
-#else
     if (game->GetArea() == 0) {
         switch (game->GetTown()) {
-#endif
         case 1:
             ccDog::inuNum = 0;
             EntryDog(0x8D);

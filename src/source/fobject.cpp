@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fobject.cpp"
 #include "source/fobject.h"
 #include "libvu0.h"
 #include "math.h"
@@ -10,9 +9,20 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
+namespace {
+
+struct FieldObjectDrawScratch {
+    sceVu0FMATRIX local_world;
+    ccDrawModelParam param;
+};
+
+struct FieldCoverDrawScratch {
+    sceVu0FMATRIX local_world;
+    ccDrawModelParam param;
+    float t;
+};
+
+} // namespace
 
 inline float FadeValue(float l)
 {
@@ -202,13 +212,9 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
 
 void FOBJECT2::Draw()
 {
-    struct S {
-        sceVu0FMATRIX local_world;
-        ccDrawModelParam param;
-    };
     float x, y, l;
     sceVu0FVECTOR tmp;
-    S* s;
+    FieldObjectDrawScratch* s;
     sceVu0CopyVector(tmp, wp);
     ccTransPosW2P(lp, tmp);
     ccTransPosP2W(tmp, lp);
@@ -251,7 +257,7 @@ void FOBJECT2::Draw()
         }
     }
     else if (model) {
-        s = (S*)ccSpadAlloc(sizeof(S));
+        s = (FieldObjectDrawScratch*)ccSpadAlloc(sizeof(FieldObjectDrawScratch));
 
         sceVu0UnitMatrix(s->local_world);
         sceVu0TransMatrix(s->local_world, s->local_world, pos);
@@ -325,19 +331,14 @@ void FCOVER::SetPosition(int, int, int t, FIELD*, ccStream* ccs, char* name, flo
 
 void FCOVER::Draw(float* p)
 {
-    struct S {
-        sceVu0FMATRIX local_world;
-        ccDrawModelParam param;
-        float t;
-    };
     sceVu0FVECTOR lp;
     float l;
-    S* s;
+    FieldCoverDrawScratch* s;
     if (model) {
         ccTransPosW2P(lp, p);
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
         if (l <= 7200.0f) {
-            s = (S*)ccSpadAlloc(sizeof(S));
+            s = (FieldCoverDrawScratch*)ccSpadAlloc(sizeof(FieldCoverDrawScratch));
 
             sceVu0UnitMatrix(s->local_world);
             sceVu0TransMatrix(s->local_world, s->local_world, p);

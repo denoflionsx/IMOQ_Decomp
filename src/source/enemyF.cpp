@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyF.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "source/enemy.h"
@@ -22,11 +21,7 @@ public:
 
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyF[sizeof(ccEnemyF) == 0x350 ? 1 : -1];
-#endif
 
-#pragma align(8)
 ccChunkName efx1AnmTbl[11] = {
     "ANM_efx1atc0", "", "", "", "", "", "ANM_efx1nut0", "ANM_efx1nut0", "ANM_efx1dmg0", "ANM_efx1dmg0", "ANM_efx1dwn0",
 };
@@ -46,7 +41,6 @@ ccChunkName efs1AnmTbl[11] = {
 ccChunkName efe1AnmTbl[11] = {
     "ANM_efe1atc0", "ANM_efe1atc1", "ANM_efe1mag0", "ANM_efe1mag0", "", "", "ANM_efe1nut0", "ANM_efe1mov0", "ANM_efe1dmg0", "ANM_efe1dmg1", "ANM_efe1dwn0",
 };
-#pragma align
 
 static ccEnemyWpInfo efx1WpInfo[1] = {
     { "", "OBJ_efx1lite", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -25.0f, 25.0f, 1.0f } } },
@@ -224,9 +218,6 @@ void ccEnemyF::action()
         }
 
         if (!(actCnt & 0xF)) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
         actFollow(targetDirc, 0.01f, 0.6f * maxSpd, 0.06f, 1.0f);
@@ -238,9 +229,6 @@ void ccEnemyF::action()
         }
 
         if (targetFlag) {
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1)
-#endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -262,16 +250,9 @@ void ccEnemyF::action()
             anmNum = 7;
         }
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 1, 1)
-#endif
-
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1)
-#endif
 
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
@@ -297,9 +278,6 @@ void ccEnemyF::action()
             case 116:
 
                 if (atkCnt < 32 && targetDist > 200.0f) {
-#ifdef VERSION_JP
-#pragma stale_hascall(1, 0, 0, 1)
-#endif
                     actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
                 }
                 else {
@@ -307,9 +285,6 @@ void ccEnemyF::action()
                 }
                 break;
             default:
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 1, 1)
-#endif
 
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;

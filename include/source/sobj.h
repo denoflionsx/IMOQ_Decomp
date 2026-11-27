@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sobj.h"
 #ifndef SOBJ_H
 #define SOBJ_H
 
@@ -15,7 +14,7 @@ public:
     /* 0x0C */ char* posname;
     /* 0x10 */ float clip;
 }; /* size 0x14 */
-typedef char check_size_STATIC_MODEL_INFO[sizeof(STATIC_MODEL_INFO) == 0x14 ? 1 : -1];
+static_assert(sizeof(STATIC_MODEL_INFO) == 0x14);
 
 class STATIC_OBJ_INFO {
 public:
@@ -26,7 +25,7 @@ public:
     /* 0x10 */ char* posname;
     /* 0x14 */ float clip;
 }; /* size 0x18 */
-typedef char check_size_STATIC_OBJ_INFO[sizeof(STATIC_OBJ_INFO) == 0x18 ? 1 : -1];
+static_assert(sizeof(STATIC_OBJ_INFO) == 0x18);
 
 class STATICMODEL {
 public:
@@ -45,7 +44,7 @@ public:
     void SetPos(float* p);
     void GetPos(float* p);
 }; /* size 0x220 */
-typedef char check_size_STATICMODEL[sizeof(STATICMODEL) == 0x220 ? 1 : -1];
+static_assert(sizeof(STATICMODEL) == 0x220);
 
 class STATICOBJECT {
 public:
@@ -62,13 +61,13 @@ public:
     void Draw();
     void SetPos(float* p);
 }; /* size 0x40 */
-typedef char check_size_STATICOBJECT[sizeof(STATICOBJECT) == 0x40 ? 1 : -1];
+static_assert(sizeof(STATICOBJECT) == 0x40);
 
 class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
 }; /* size 0x8 */
-typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
+static_assert(sizeof(LIGHT_INFO) == 0x8);
 
 #endif

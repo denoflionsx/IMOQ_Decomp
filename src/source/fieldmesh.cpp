@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fieldmesh.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "source/field.h"
@@ -8,10 +7,6 @@
 #include "system/libccs.h"
 #include "system/syslayer.h"
 #include "system/system.h"
-
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
 
 FIELD_MESH::FIELD_MESH()
 {
@@ -125,48 +120,20 @@ static inline void SetVertexColor(FIELD_MESH* m, ccModelDmaColor* c, int x, int 
     c->b = col[2];
 }
 
-#ifdef VERSION_JP
-static inline void SetVertexHeightFirst(FIELD_MESH* m, ccModelDmaVertex* v, int x, int y)
-{
-    float h;
-
-    h = m->parent->GetHeight(x, y);
-    if (h > m->maxz) {
-        m->maxz = h;
-    }
-
-    if (h < m->minz) {
-        m->minz = h;
-    }
-
-    h = h / m->model->vertexScale;
-    h = 4096.0f * h;
-    v->z = h;
-}
-#endif
-
-// FAKEMATCH
-#pragma optimization_level 1
 void FIELD_MESH::SetMESH2(int x, int y, int, int)
 {
     ccMmat* mat;
     ccModelDmaVertex* vertexData;
-    ccModelDmaNormal* normalData;
     ccModelDmaColor* colorData;
 
     mat = model->mmat;
     vertexData = mat->vertexData;
-    normalData = mat->normalData;
     colorData = mat->colorData;
 
     minz = 5000.0f;
     maxz = -5000.0f;
 
-#ifdef VERSION_JP
-    SetVertexHeightFirst(this, &vertexData[0], (x << 1), (y << 1) + 1);
-#else
     SetVertexHeight(this, &vertexData[0], (x << 1), (y << 1) + 1);
-#endif
     SetVertexHeight(this, &vertexData[1], (x << 1), (y << 1));
     SetVertexHeight(this, &vertexData[2], (x << 1) + 1, (y << 1) + 1);
     SetVertexColor(this, &colorData[0], (x << 1), (y << 1) + 1);
@@ -228,7 +195,6 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     model->bbox->vertex[1][2] = maxz;
 }
 
-#pragma optimization_level reset
 
 static inline void PlaceMesh(FIELD_MESH* m, int x, int y, float dx, float dy)
 {

@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\evmsg.h"
+// Original header name unknown
 #ifndef EVMSG_H
 #define EVMSG_H
 

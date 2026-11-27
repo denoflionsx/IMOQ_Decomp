@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\syshelper.h"
 #ifndef SYSHELPER_H
 #define SYSHELPER_H
 
@@ -6,14 +5,8 @@
 
 #include "types.h"
 
-#ifdef __MWERKS__
-typedef char ccChunkName[30] __attribute__((aligned(8)));
-#define CHUNKNAME_ALIGN
-#else
-// GCC rejects arrays of an aligned 30-byte type; members align instead
 typedef char ccChunkName[30];
-#define CHUNKNAME_ALIGN __attribute__((aligned(8)))
-#endif
+#define CHUNKNAME_ALIGN alignas(8)
 
 class ccAnmIndex;
 class ccChunkIndex;
@@ -43,14 +36,14 @@ public:
     /* 0x10 */ ccChunkIndex** objIndexTbl;
     /* 0x14 */ signed short* parentTbl;
 }; /* size 0x18 */
-typedef char check_size_ccClumpChunk[sizeof(ccClumpChunk) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccClumpChunk) == 0x18);
 
 class ccDummyPosChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccDummyPosChunk* next;
     /* 0x10 */ sceVu0FVECTOR pos;
 }; /* size 0x20 */
-typedef char check_size_ccDummyPosChunk[sizeof(ccDummyPosChunk) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccDummyPosChunk) == 0x20);
 
 class ccDummyPosRotChunk : public ccChunkBasis {
 public:
@@ -58,7 +51,7 @@ public:
     /* 0x10 */ sceVu0FVECTOR pos;
     /* 0x20 */ sceVu0FVECTOR rot;
 }; /* size 0x30 */
-typedef char check_size_ccDummyPosRotChunk[sizeof(ccDummyPosRotChunk) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccDummyPosRotChunk) == 0x30);
 
 class ccCoordChunk : public ccChunkBasis {
 public:

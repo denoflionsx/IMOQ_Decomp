@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\desktop.cpp"
 #include "source/desktop.h"
 #include "source/namemsg.h"
 #include "source/filelib.h"
@@ -26,11 +25,7 @@ void ccThDesktopDelete(void* data)
     DESKTOP_FLG = 0;
 }
 
-#ifdef VERSION_PAL
-static ccFileList desktopFileList[2] = { { 3, "xddesk01" LANGUAGE_SUFFIX ".CCS" }, { -1, 0 } };
-#else
 static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
-#endif
 
 void ccAddRequestFileListDesktop()
 {
@@ -49,11 +44,7 @@ void ccThDesktop(void* data)
     tsm = (ccTscb*)data;
     tsm->name = "DESKTOP";
 
-#ifdef VERSION_PAL
-    ccsc = ccStream::GetCCSAdrs("xddesk01" LANGUAGE_SUFFIX);
-#else
     ccsc = ccStream::GetCCSAdrs("xddesk01");
-#endif
 
     Desktop_control* desk = new Desktop_control;
     SetDeleteFunc(tsm, ccThDesktopDelete, desk);

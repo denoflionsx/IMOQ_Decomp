@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmgate.cpp"
 #include "source/gmgate.h"
 
 #include "source/calc.h"

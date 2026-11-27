@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\ccnavi.cpp"
 #include "cchalt.h"
 #include "math.h"
 #include "stdio.h"
@@ -21,7 +20,7 @@ public:
     /* 0x00 */ char num;
     /* 0x04 */ float dist;
 }; /* size 0x8 */
-typedef char check_size_list[sizeof(list) == 0x8 ? 1 : -1];
+static_assert(sizeof(list) == 0x8);
 
 unsigned char buf[65536];
 signed short buf2[65536];
@@ -221,18 +220,11 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
         gp[2] += 150.0f;
         tp[0] = ccHitCheckLM2(sp, gp, result);
 
-#ifdef VERSION_PAL
-        temp = route;
-        *temp++ = 0xFE;
-        *temp++ = smp;
-        *temp = 0xFF;
-#else
         route[0] = 0xFE;
 
         route[1] = smp;
 
         route[2] = 0xFF;
-#endif
 
         if (tp[0] == -1.0f) {
             result = 0;
@@ -244,18 +236,10 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
                 break;
             }
             if (gmp == naviMapPtr[smp].link[i]) {
-#ifdef VERSION_PAL
-                temp = route;
-                *temp++ = 0xFE;
-                *temp++ = smp;
-                *temp++ = gmp;
-                *temp = 0xFF;
-#else
                 route[0] = 0xFE;
                 route[1] = smp;
                 route[2] = gmp;
                 route[3] = 0xFF;
-#endif
                 goto set;
             }
         }
@@ -318,17 +302,10 @@ set:
 
 unsigned char* ccNavi::SetRouteP2M(unsigned char* rt, int start, int goal)
 {
-#ifdef VERSION_PAL
-    *rt++ = start;
-    *rt++ = goal;
-
-    return rt;
-#else
     rt[0] = start;
     rt[1] = goal;
 
     return rt + 2;
-#endif
 }
 
 unsigned char* ccNavi::SetRouteM2M(unsigned char* rt, int start, int goal)
@@ -342,15 +319,9 @@ unsigned char* ccNavi::SetRouteM2M(unsigned char* rt, int start, int goal)
 
     for (i = 0; i < 8; i++) {
         if (goal == naviMapPtr[start].link[i]) {
-#ifdef VERSION_PAL
-            *rt++ = start;
-            *rt++ = goal;
-            return rt;
-#else
             rt[0] = start;
             rt[1] = goal;
             return rt + 2;
-#endif
         }
     }
 
@@ -395,17 +366,10 @@ unsigned char* ccNavi::SetRouteL2L(unsigned char* rt, int startJCT, int goalJCT)
 
 unsigned char* ccNavi::SetRouteM2P(unsigned char* rt, int start, int goal)
 {
-#ifdef VERSION_PAL
-    *rt++ = start;
-    *rt++ = goal;
-
-    return rt;
-#else
     rt[0] = start;
     rt[1] = goal;
 
     return rt + 2;
-#endif
 }
 
 unsigned char* ccNavi::SetRouteMainLine(unsigned char* rt, int num, int start, int goal)
@@ -687,19 +651,11 @@ float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
     CC_HALT()
 found:
 
-#ifdef VERSION_JP
-    while (b != m[j + a]) {
-        sceVu0SubVector(tp, naviMapPtr[static_cast<int>(m[j + a])].pos, naviMapPtr[static_cast<int>(m[j + a + 1])].pos);
-        dn += sqrtf(sceVu0InnerProduct(tp, tp));
-        a++;
-    }
-#else
     while (b != static_cast<int>(m[j + a])) {
         sceVu0SubVector(tp, naviMapPtr[static_cast<int>(m[j + a])].pos, naviMapPtr[static_cast<int>(m[j + a + 1])].pos);
         dn += sqrtf(sceVu0InnerProduct(tp, tp));
         a++;
     }
-#endif
 
     return dn;
 }
@@ -1182,83 +1138,43 @@ int ccNavi::LinkInfo(short* bp, int x, int y)
 
 int ccNavi::MinimumLinkDirc(short* bp, int x, int y)
 {
-#ifdef VERSION_JP
     signed short n;
     signed short m;
     signed short d;
 
     m = 0x7FFF;
-#else
-    signed short m;
-    signed short n;
-    signed short d;
-
-    n = 0x7FFF;
-#endif
     d = -1;
 
     if (y - 1 >= mapY) {
-#ifdef VERSION_JP
         n = bp[(y - 1) + (x << 8)];
         if (n >= 0 && n < m) {
             m = n;
             d = 0;
         }
-#else
-        m = bp[(y - 1) + (x << 8)];
-        if (m >= 0 && m < n) {
-            n = m;
-            d = 0;
-        }
-#endif
     }
 
     if (x + 1 < mapX + mapS) {
-#ifdef VERSION_JP
         n = bp[y + ((x + 1) << 8)];
         if (n >= 0 && n < m) {
             m = n;
             d = 1;
         }
-#else
-        m = bp[y + ((x + 1) << 8)];
-        if (m >= 0 && m < n) {
-            n = m;
-            d = 1;
-        }
-#endif
     }
 
     if (y + 1 < mapY + mapS) {
-#ifdef VERSION_JP
         n = bp[(y + 1) + (x << 8)];
         if (n >= 0 && n < m) {
             m = n;
             d = 2;
         }
-#else
-        m = bp[(y + 1) + (x << 8)];
-        if (m >= 0 && m < n) {
-            n = m;
-            d = 2;
-        }
-#endif
     }
 
     if (x - 1 >= mapX) {
-#ifdef VERSION_JP
         n = bp[y + ((x - 1) << 8)];
         if (n >= 0 && n < m) {
             m = n;
             d = 3;
         }
-#else
-        m = bp[y + ((x - 1) << 8)];
-        if (m >= 0 && m < n) {
-            n = m;
-            d = 3;
-        }
-#endif
     }
 
     return d;
@@ -1302,46 +1218,24 @@ int ccNavi::LinkNum(short* bp, int x, int y)
     return n;
 }
 
-#ifdef VERSION_JP
-#pragma optimization_level 1
-#endif
-
 
 void ccNavi::CheckBeaconPos(float* p, int n)
 {
     sceVu0FVECTOR b;
 
-#ifdef VERSION_JP
-    *(u_long128*)b = 0;
-#else
     ZeroVector(b);
-#endif
     b[0] = beacon.pos[route[n]].x;
     b[1] = beacon.pos[route[n]].y;
     worldman->Get3DPos(p, b);
 }
 
-#ifdef VERSION_JP
-#pragma optimization_level reset
-
-#pragma optimization_level 1
-#endif
-
 
 void ccNavi::CheckBeaconPos2D(float* p, int n)
 {
-#ifdef VERSION_JP
-    *(u_long128*)p = 0;
-#else
     ZeroVector(p);
-#endif
     p[0] = beacon.pos[route[n]].x;
     p[1] = beacon.pos[route[n]].y;
 }
-
-#ifdef VERSION_JP
-#pragma optimization_level reset
-#endif
 
 static inline int NaviBit0(unsigned char* t, int x, int y)
 {
@@ -1349,16 +1243,10 @@ static inline int NaviBit0(unsigned char* t, int x, int y)
         return 0;
     }
 
-#ifdef VERSION_JP
-    if (t[(y - 1) + (x << 8)] != 0 && t[(y - 1) + (x << 8)] != 4) {
-        return 1;
-    }
-#else
     unsigned char* p = (t + y) + (x << 8);
     if (p[-1] != 0 && p[-1] != 4) {
         return 1;
     }
-#endif
 
     return 0;
 }
@@ -1369,19 +1257,8 @@ static inline int NaviBit1(unsigned char* t, int x, int y)
         return 0;
     }
 
-#ifdef VERSION_JP
-    if (t[y + (x << 8) + 256] != 0 && t[y + (x << 8) + 256] != 4) {
-        return 2;
-    }
-#else
-    // FAKEMATCH: integer base avoids CSE with t[y + x * 256] while keeping 0x100(t2) offset
-    unsigned char* p = (unsigned char*)((x << 8) + (y + (int)t));
-    if (p[256] != 0 && p[256] != 4) {
-        return 2;
-    }
-#endif
-
-    return 0;
+    unsigned char v = t[((x + 1) << 8) + y];
+    return (v != 0 && v != 4) ? 2 : 0;
 }
 
 static inline int NaviBit2(unsigned char* t, int x, int y)
@@ -1390,19 +1267,8 @@ static inline int NaviBit2(unsigned char* t, int x, int y)
         return 0;
     }
 
-#ifdef VERSION_JP
-    if (t[(y + 1) + (x << 8)] != 0 && t[(y + 1) + (x << 8)] != 4) {
-        return 4;
-    }
-#else
-    // FAKEMATCH: integer base avoids CSE with t[y + x * 256] while keeping 1(t2) offset
-    unsigned char* p = (unsigned char*)((x << 8) + (y + (int)t));
-    if (p[1] != 0 && p[1] != 4) {
-        return 4;
-    }
-#endif
-
-    return 0;
+    unsigned char v = t[(x << 8) + (y + 1)];
+    return (v != 0 && v != 4) ? 4 : 0;
 }
 
 static inline int NaviBit3(unsigned char* t, int x, int y)
@@ -1411,19 +1277,8 @@ static inline int NaviBit3(unsigned char* t, int x, int y)
         return 0;
     }
 
-#ifdef VERSION_JP
-    if (t[y + (x << 8) - 256] != 0 && t[y + (x << 8) - 256] != 4) {
-        return 8;
-    }
-#else
-    // FAKEMATCH: integer base avoids CSE with t[y + x * 256] while keeping -0x100(t2) offset
-    unsigned char* p = (unsigned char*)((x << 8) + (y + (int)t));
-    if (p[-256] != 0 && p[-256] != 4) {
-        return 8;
-    }
-#endif
-
-    return 0;
+    unsigned char v = t[((x - 1) << 8) + y];
+    return (v != 0 && v != 4) ? 8 : 0;
 }
 
 static inline int NaviBitSum(int b8, int b4, int b2, int b1)
@@ -1451,19 +1306,11 @@ void SetPathFindingMap()
 
             for (x = mm[0]; x < mm[0] + mm[2]; x++) {
                 for (y = mm[1]; y < mm[1] + mm[2]; y++) {
-#ifdef VERSION_JP
-                    if ((a = t[y + (x << 8)]) != 0) {
-                        if (a != 4) {
-                            buf[y + (x << 8)] = NaviBitSum(NaviBit3(t, x, y), NaviBit2(t, x, y), NaviBit1(t, x, y), NaviBit0(t, x, y));
-                        }
-                    }
-#else
                     if ((a = t[y + x * 256]) != 0) {
                         if (a != 4) {
                             buf[y + (x << 8)] = NaviBitSum(NaviBit3(t, x, y), NaviBit2(t, x, y), NaviBit1(t, x, y), NaviBit0(t, x, y));
                         }
                     }
-#endif
                 }
             }
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\menu.h"
 #ifndef MENU_H
 #define MENU_H
 
@@ -91,7 +90,7 @@ public:
     /* 0x112 */ ccEquipment chatEquip[2];
     /* 0x12A */ signed short mailCnt;
     // Adult grunties counted when the menu opens in town
-    /* 0x12C */ signed short pgRaceAdult;
+    /* 0x12C */ signed short pgAdultCnt;
     /* 0x12E */ signed short protect[12];
     /* 0x146 */ signed short protectCnt[12];
     /* 0x160 */ ccChar* protectChar[12];
@@ -100,23 +99,13 @@ public:
     /* 0x1F4 */ int drainItemCnt;
     /* 0x1F8 */ ccChar* subTarget[16];
     /* 0x238 */ ccChar* dummyTarget;
-#ifndef VERSION_JP
     // Set while an idol is used from the menu; party chat commands wait for it
-    /* 0x23C */ int boxOpen;
-#endif
-    /* 0x240, JP 0x23C */ int itemNum;
-    /* 0x244, JP 0x240 */ int trapNum;
+    /* 0x23C */ int idolUse;
+    /* 0x240 */ int itemNum;
+    /* 0x244 */ int trapNum;
 
     ccMenuCtrl();
     ~ccMenuCtrl();
-
-    void OpenMenuReq(int n, int m)
-    {
-        openReqNum = n;
-        mode = m;
-        firstTime = 1;
-    }
-
     void InitMenuList();
     void Disp();
     void SetPanelBure(int id, short bure);
@@ -137,11 +126,7 @@ public:
     void ChangeMenu();
     void ChangeMenu(int m);
     int CheckMenuType();
-#ifdef VERSION_JP
-    int Select(int pn, int lim);
-#else
     int Select(int pn, int lim, int af);
-#endif
     int SelectScr(int pn, int lim, int ofs);
     int SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys);
     void SetMenuFace(int code);
@@ -196,12 +181,10 @@ public:
     void ResetMenu();
     void DataDrainDemoMenu();
     void DataDrainDemoMenuDisp();
-#ifndef VERSION_JP
     void VoiceMenu();
     void VoiceMenuDisp();
     void StrwinMenu();
     void StrwinMenuDisp();
-#endif
     void SpcMenu();
     void PcMenu();
     void NpcMenu();
@@ -274,13 +257,14 @@ public:
     void ItemBoxMenuT();
     void TransFieldMenu();
     void AreaInfoMenu();
-    void PgRaceMenu();
-    void PgRaceMenuDisp();
-    void PgRaceRankMenu();
-    void PgRaceRankMenuDisp();
-    void ItemCompleteMenu();
-    void ItemListMenu();
-    void ItemListMenuDisp();
+    // Grunty race entry and records, the item registry and its NPC
+    void GusoRaceMenu();
+    void GusoRaceMenuDisp();
+    void GusoRecordMenu();
+    void GusoRecordMenuDisp();
+    void RegistNpcMenu();
+    void RegistMenu();
+    void RegistMenuDisp();
 
     void BackMenu();
 
@@ -293,11 +277,7 @@ public:
     {
         streamNum = n;
         streamFlag = flag;
-#ifdef VERSION_JP
-        openReqNum = 0x1048;
-#else
         openReqNum = 0x104A;
-#endif
         mode = 0;
         firstTime = 1;
     }
@@ -311,12 +291,8 @@ public:
     {
         return menuFade;
     }
-}; /* size 0x248, JP 0x244 */
-#ifdef VERSION_JP
-typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x244 ? 1 : -1];
-#else
-typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x248 ? 1 : -1];
-#endif
+}; /* size 0x248 */
+static_assert(sizeof(ccMenuCtrl) == 0x248);
 
 extern ccMenuCtrl* ccMenu;
 

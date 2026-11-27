@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\party.cpp"
 #include "source/party.h"
 #include "source/player.h"
 #include "source/spc.h"
@@ -87,14 +86,9 @@ int getPartyMenberNum()
 
 inline int ccParty::CheckAnnihilation()
 {
-#ifndef VERSION_JP
     int n;
-#endif
     int i;
     int dead;
-#ifdef VERSION_JP
-    int n;
-#endif
 
     n = num;
     i = 0;
@@ -119,17 +113,12 @@ unsigned char checkPartyAnnihilation()
     return ccPartyManager.CheckAnnihilation();
 }
 
-// Exclude members counted as dead by CheckAnnihilation.
+// The party size less the members CheckAnnihilation counts as dead.
 inline int ccParty::GetAliveNum()
 {
-#ifndef VERSION_JP
     int n;
-#endif
     int i;
     int dead;
-#ifdef VERSION_JP
-    int n;
-#endif
 
     n = num;
     i = 0;
@@ -149,7 +138,7 @@ inline int ccParty::GetAliveNum()
     return n - dead;
 }
 
-int getPartyAliveMemberNum()
+int getPartyAliveNum()
 {
     return ccPartyManager.GetAliveNum();
 }

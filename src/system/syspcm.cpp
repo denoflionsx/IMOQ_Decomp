@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\syspcm.cpp"
 #include "system/syspcm.h"
 #include "system/thread.h"
 #include "source/sndSYS.h"
@@ -11,11 +10,7 @@ ccPcmSound sysPcmSound;
 ccPcmSound* ccPcmSound::active = &sysPcmSound;
 // Unused
 unsigned char ccPcmSound::pcmFlag;
-#ifdef VERSION_JP
-int ccPcmSound::sbuff[16];
-#else
 int ccPcmSound::sbuff[16] __attribute__((aligned(64)));
-#endif
 
 static int pcmSetData;
 
@@ -33,11 +28,7 @@ enum {
     PCM_CLOSE = 4,
 };
 
-#ifdef VERSION_JP
-void ccPcmSound::Open()
-#else
-void ccPcmSound::Open(int rn)
-#endif
+void ccPcmSound::Open(int voice)
 {
     SemaParam semaParam;
     pcmSetData = 0;
@@ -49,9 +40,7 @@ void ccPcmSound::Open(int rn)
     pcmBuffCntNext = -1;
     pcmErr0 = 0;
     pcmBuff = (char*)ccMemalign(0x80, 0x40000);
-#ifndef VERSION_JP
-    this->readID = rn;
-#endif
+    this->voice = voice;
 
     semaParam.initCount = 0;
     semaParam.maxCount = 0;

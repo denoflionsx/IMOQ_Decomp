@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\toppage.cpp"
 #include "source/toppage.h"
 
 #include "source/bbs.h"
@@ -19,11 +18,7 @@
 #include "system/thread_cleanup.h"
 
 static ccFileList toppageFileList[2] = {
-#ifdef VERSION_PAL
-    { 4, "XDTTOPEN0" LANGUAGE_SUFFIX ".CCS" },
-#else
     { 4, "XDTTOPEN0.CCS" },
-#endif
     { -1, 0 },
 };
 
@@ -100,11 +95,7 @@ ccThToppageCtrl::~ccThToppageCtrl()
 // After the constructor so it is not inlined there
 void ccThToppageCtrl::Init()
 {
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0" LANGUAGE_SUFFIX);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0");
-#endif
 
     m_anmEnter->SetAnm(ccsc, "ANM_xdttopst", 0);
     m_anmNeutral->SetAnm(ccsc, "ANM_xdttop1a", 0);
@@ -125,15 +116,9 @@ void ccThToppageCtrl::_ChangeMode(int mode)
     m_actCount = 0;
 
     char* nameTbl[4] = { "ANM_xdttop1a", "ANM_xdttop2a", "ANM_xdttop3a", "ANM_xdttop4a" };
-#ifdef VERSION_PAL
-    ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0" LANGUAGE_SUFFIX);
-
-    m_anmNeutral->SetAnm(ccStream::GetCCSAdrs("xdttopen0" LANGUAGE_SUFFIX), nameTbl[volumeNum - 1], 0);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0");
 
     m_anmNeutral->SetAnm(ccStream::GetCCSAdrs("xdttopen0"), nameTbl[volumeNum - 1], 0);
-#endif
     int cmnd = 0;
 
     if (mode == 1) {
@@ -240,11 +225,6 @@ void ccThToppageCtrl::_Normal()
     ccAnm* anm;
     anm = m_anmNeutral;
 
-#ifdef VERSION_PAL
-    m_anmCommand->Draw();
-    m_anmCommand->AnimateForward();
-#endif
-
     anm->AnimateForward();
     anm->Draw();
 
@@ -293,10 +273,6 @@ void ccThToppageCtrl::_Normal()
 
 void ccThToppageCtrl::_Exit()
 {
-#ifdef VERSION_PAL
-    m_anmCommand->Draw();
-    m_anmCommand->AnimateForward();
-#endif
     m_anmNeutral->AnimateForward();
     m_anmNeutral->Draw();
 

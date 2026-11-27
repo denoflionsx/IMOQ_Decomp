@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build C and preprocessed assembly with the pinned EE toolchain."""
+"""Compile C, or preprocess `.S`, with the pinned EE GCC and assembler."""
 import argparse
 import os
 import shlex
@@ -10,47 +10,6 @@ from pathlib import Path
 from tools.setup import GCC_TOOLCHAINS, file_matches
 from .elf_patcher import fix
 from .mwcc import write_depfile
-
-
-def compile_source(args, flags, profile, directory):
-    if args.newlib_layout:
-        root = directory.resolve() / 'newlib'
-        sources = root / 'src/newlib/libc/machine/r5900'
-        sources.parent.mkdir(parents=True)
-        sources.symlink_to(args.source.parent.resolve(), target_is_directory=True)
-        cwd = root / 'build/ee/newlib/libc/machine/r5900'
-        cwd.mkdir(parents=True)
-        source = os.path.relpath(sources / args.source.name, cwd)
-    elif args.source_directory:
-        cwd, source = args.source.parent, args.source.name
-    else:
-        cwd, source = Path('.'), args.source
-
-    depfile = directory / 'source.d'
-    assembly = directory / 'source.s'
-    obj = directory / 'source.o'
-    cpp_flags = ['-D' + define for define in profile['cpp_defines']]
-    cpp_flags.extend(flag for flag in flags if flag.startswith('-D'))
-    cpp_flags.append('-I' + os.path.relpath('include', cwd))
-    if args.source.suffix == '.S':
-        frontend = [Path(args.cpp).resolve(), '-lang-asm', *cpp_flags]
-        output = []
-    else:
-        frontend = [Path(args.compiler).resolve(), '-quiet', *cpp_flags]
-        frontend.extend(flag for flag in flags if not flag.startswith('-D'))
-        output = ['-o']
-    dependency_flag = '-MD' if args.newlib_layout else '-MMD'
-    subprocess.run([*frontend, dependency_flag, depfile.resolve(), source, *output, assembly.resolve()], cwd=cwd, check=True)
-    debug = ['-g'] if '-g' in flags else []
-    subprocess.run([args.assembler, '-EL', '-mcpu=' + args.assembler_cpu, '-mips3', '-G0', '-mabi=eabi', *debug,
-                    '-o', obj, assembly], check=True)
-
-    inputs = shlex.split(depfile.read_text().partition(':')[2].replace('\\\n', ' '))
-    if args.newlib_layout:
-        dependencies = {Path(os.path.relpath((cwd / path).resolve())) for path in inputs}
-    else:
-        dependencies = {Path(os.path.normpath(cwd / path)) for path in inputs}
-    return obj.read_bytes(), dependencies
 
 
 def main():
@@ -83,17 +42,59 @@ def main():
                 parser.exit(1, 'EE GCC runtime checksum mismatch; run tools/setup.py\n')
     flags = args.flags[1:] if args.flags[:1] == ['--'] else args.flags
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=args.output.parent.resolve()) as temporary:
+    libgcc_flags = flags.copy()
+    cpp_flags = ['-D' + define for define in profile['cpp_defines']]
+    cpp_flags.extend(flag for flag in flags if flag.startswith('-D'))
+    flags = [flag for flag in flags if not flag.startswith('-D')]
+    rebased_inputs = None
+    with tempfile.TemporaryDirectory(dir=args.output.parent) as temporary:
         directory = Path(temporary).relative_to(Path.cwd())
+        depfile = directory / 'source.d'
+        assembly = directory / 'source.s'
+        raw = directory / 'source.o'
         if args.libgcc_layout:
             from .ee_libgcc import compile_module
-            original, dependencies = compile_module(args.source, args.compiler, args.assembler, flags, directory, args.libgcc_layout)
+            original, rebased_inputs = compile_module(args.source, args.compiler, args.assembler, libgcc_flags, directory, args.libgcc_layout)
         else:
-            original, dependencies = compile_source(args, flags, profile, directory)
+            working_directory = args.source.parent if args.source_directory else Path('.')
+            source = args.source.name if args.source_directory else args.source
+            if args.newlib_layout:
+                layout_root = directory.resolve() / 'newlib'
+                source_directory = layout_root / 'src/newlib/libc/machine/r5900'
+                source_directory.parent.mkdir(parents=True)
+                source_directory.symlink_to(args.source.parent.resolve(), target_is_directory=True)
+                working_directory = layout_root / 'build/ee/newlib/libc/machine/r5900'
+                working_directory.mkdir(parents=True)
+                source = Path(os.path.relpath(source_directory / args.source.name, working_directory))
+            cpp_flags.append('-I' + os.path.relpath('include', working_directory))
+            if args.source.suffix == '.S':
+                frontend = [Path(args.cpp).resolve(), '-lang-asm', *cpp_flags]
+                output_option = []
+            else:
+                frontend = [Path(args.compiler).resolve(), '-quiet', *cpp_flags, *flags]
+                output_option = ['-o']
+            dependency_flag = '-MD' if args.newlib_layout else '-MMD'
+            subprocess.run([*frontend, dependency_flag, depfile.resolve(), source, *output_option, assembly.resolve()],
+                           cwd=working_directory, check=True)
+            dependencies = depfile.read_text()
+            assembler_flags = ['-g'] if '-g' in flags else []
+            subprocess.run([args.assembler, '-EL', '-mcpu=' + args.assembler_cpu, '-mips3', '-G0', '-mabi=eabi', *assembler_flags,
+                            '-o', str(raw), str(assembly)], check=True)
+            original = raw.read_bytes()
+            if args.source_directory or args.newlib_layout:
+                inputs = shlex.split(dependencies.partition(':')[2].replace('\\\n', ' '))
+                if args.newlib_layout:
+                    rebased_inputs = {Path(os.path.relpath((working_directory / path).resolve())) for path in inputs}
+                else:
+                    rebased_inputs = {Path(os.path.normpath(working_directory / path)) for path in inputs}
     normalized = bytearray(original)
     fix(normalized)
     args.output.write_bytes(normalized)
-    write_depfile(args.output, dependencies)
+    if rebased_inputs is not None:
+        write_depfile(args.output, rebased_inputs)
+    else:
+        target = str(args.output).replace('$', '$$').replace('#', r'\#').replace(' ', r'\ ')
+        Path(str(args.output) + '.d').write_text(target + ':' + dependencies.partition(':')[2])
 
 
 if __name__ == '__main__':

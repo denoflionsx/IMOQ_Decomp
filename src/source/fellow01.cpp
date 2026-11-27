@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow01.cpp"
 #include "source/fellow.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
@@ -57,31 +56,19 @@ ccSpcChar* ccFellow01Start(int listNum, int cmd)
 void ccThFellow01Delete(void*)
 {
     int num;
-#ifdef VERSION_JP
-    int del;
-#endif
     int pf;
-    int rf;
+    int recall;
 
     num = fw->SpcListNum;
-#ifdef VERSION_JP
-    del = fw->exitFlag; // FAKEMATCH: forces byte 0xE1 load before partyFlag
-#endif
     pf = fw->partyFlag;
-    rf = fw->recallFlag;
+    recall = fw->recallFlag;
 
     delete fw;
     fw = 0;
 
-#ifdef VERSION_JP
-    if ((del = pf) != 1 && !rf) {
+    if (pf != 1 && !recall) {
         ccSpcManager.DelSpc(num);
     }
-#else
-    if (pf != 1 && !rf) {
-        ccSpcManager.DelSpc(num);
-    }
-#endif
 }
 
 ccFellow01::ccFellow01(int listNum)

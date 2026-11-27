@@ -1,4 +1,3 @@
-#line 2 "include/source/desktop_flags.h"
 #ifndef DESKTOP_FLAGS_H
 #define DESKTOP_FLAGS_H
 

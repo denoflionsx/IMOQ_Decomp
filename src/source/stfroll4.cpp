@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\stfroll4.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "msl_vector.h"
@@ -68,7 +67,7 @@ public:
     void Update();
     void CalcCatmullRom(float* p0, float* p1, float* p2, float* p3);
 }; /* size 0x80 */
-typedef char check_size_StfRoll4Spline[sizeof(StfRoll4Spline) == 0x80 ? 1 : -1];
+static_assert(sizeof(StfRoll4Spline) == 0x80);
 
 class StfRoll4Ctrl {
 public:
@@ -139,7 +138,7 @@ public:
     void PopCredit();
     void PushCredit(StfRoll4Text* line);
 }; /* size 0x150 */
-typedef char check_size_StfRoll4Ctrl[sizeof(StfRoll4Ctrl) == 0x150 ? 1 : -1];
+static_assert(sizeof(StfRoll4Ctrl) == 0x150);
 
 ccParticleGeneratorParam stfRoll4GenParam[11] = {
     { 0, 0, 5, 1, 1, 1, 0, 150, 1.0f, 90, 190, 0, 16384, 0.0f, 5.0f, 0.1f, 0.1f, 0.0f, -32768, 0, 256, 256, { -1, -1, -1, -1 } },
@@ -162,18 +161,10 @@ ccParticleForceFieldParam stfRoll4FfParam[11] = {
     { 0, 0, 6, 0, 0.0f, { 0.5f, 0.1f, 120.0f, 1.0f } }, { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.01f, 1.0f } },
 };
 
-#ifndef VERSION_JP
-// FAKEMATCH
-#pragma inline_depth(1)
-#endif
 void ccThStaffRoll4Delete(void* data)
 {
     delete (StfRoll4Ctrl*)data;
 }
-
-#ifndef VERSION_JP
-#pragma inline_depth(8)
-#endif
 
 void ccThStaffRoll4(void* data)
 {
@@ -240,11 +231,11 @@ void StfRoll4Ctrl::Reset()
     for (i = 0; i < 10; i++) {
         reservedGen[i] = 0;
     }
-    sceVu0UnitVector(anmPos);
-    sceVu0UnitVector(anmRot);
+    ClearVector(anmPos);
+    ClearVector(anmRot);
     sceVu0UnitMatrix(workMat);
-    sceVu0UnitVector(camView);
-    sceVu0UnitVector(camPos);
+    ClearVector(camView);
+    ClearVector(camPos);
 }
 
 void StfRoll4Ctrl::Release()
@@ -282,11 +273,7 @@ void StfRoll4Ctrl::Init(int mode)
     switch (mode) {
     case 0:
         kanjiNum = 17;
-#if defined(VERSION_JP) || defined(VERSION_KR)
-        scrollSpeed = -0.52f;
-#else
         scrollSpeed = -0.55f;
-#endif
         holdTimer = 0;
         textLayer = 0;
         lineSpace = 5;
@@ -313,12 +300,7 @@ void StfRoll4Ctrl::Init(int mode)
             if (i != 0) {
                 creditIdx++;
             }
-
-#if defined(VERSION_JP) || defined(VERSION_KR)
-            SetKanjiType(&kanji[i], 2);
-#else
             SetKanjiType(&kanji[i], 4);
-#endif
             kanji[i].SetDrawLayer(textLayer);
             kanji[i].SetColor(7);
             PushCredit(&stfRoll4Credits[creditIdx]);
@@ -369,7 +351,7 @@ void StfRoll4Ctrl::Init(int mode)
 void StfRoll4Ctrl::SetSplineRoute(StfRoll4Spline* obj, int type)
 {
     sceVu0FVECTOR pos;
-    sceVu0UnitVector(pos);
+    ClearVector(pos);
     float tbl0[6] = { 50.0f, 80.0f, 90.0f, 70.0f, 60.0f, 60.0f };
     float tbl1[6] = { 60.0f, 80.0f, 90.0f, 45.0f, 100.0f, 50.0f };
     float tbl2[6] = { 30.0f, 60.0f, 50.0f, 45.0f, 20.0f, 50.0f };
@@ -378,7 +360,7 @@ void StfRoll4Ctrl::SetSplineRoute(StfRoll4Spline* obj, int type)
     switch (type) {
     case 0:
         for (i = 0; i < 4; i++) {
-            sceVu0UnitVector(pos);
+            ClearVector(pos);
             if (i != 3) {
                 pos[0] = ccRandF(tbl0[abs(ccRand() % 6)]);
                 pos[1] = ccRandF(tbl1[abs(ccRand() % 6)]);
@@ -393,7 +375,7 @@ void StfRoll4Ctrl::SetSplineRoute(StfRoll4Spline* obj, int type)
 
     case 1:
         for (i = 0; i < 4; i++) {
-            sceVu0UnitVector(pos);
+            ClearVector(pos);
             if (i != 3 && i != 0) {
                 pos[0] = ccRandF(tbl0[abs(ccRand() % 6)]);
                 pos[1] = ccRandF(tbl2[abs(ccRand() % 6)]);
@@ -423,27 +405,27 @@ void StfRoll4Ctrl::SetSplineRoute(StfRoll4Spline* obj, int type)
         pos[2] = 60.0f;
         obj->SetPoint(2, pos);
 
-        sceVu0UnitVector(pos);
+        ClearVector(pos);
         pos[2] = -15.0f;
         pos[1] = -60.0f;
         obj->SetPoint(3, pos);
         break;
 
     case 3:
-        sceVu0UnitVector(pos);
+        ClearVector(pos);
         obj->SetPoint(0, anmPos);
         obj->SetPoint(-1, anmPos);
 
-        sceVu0UnitVector(pos);
+        ClearVector(pos);
         pos[2] = -40.0f;
         sceVu0AddVector(pos, pos, anmPos);
         obj->SetPoint(1, pos);
 
-        sceVu0UnitVector(pos);
+        ClearVector(pos);
         pos[2] = -45.0f;
         obj->SetPoint(2, pos);
 
-        sceVu0UnitVector(pos);
+        ClearVector(pos);
         pos[2] = 420.0f;
         obj->SetPoint(3, pos);
         break;
@@ -452,11 +434,6 @@ void StfRoll4Ctrl::SetSplineRoute(StfRoll4Spline* obj, int type)
 
 void StfRoll4Ctrl::Main()
 {
-#ifdef VERSION_PAL
-    if (ccSys->pad[0].push & 0x800) {
-        exitFlag = 1;
-    }
-#endif
     ScrollCredits();
     FadeUpdate();
     DrawCreditsAndLogo();
@@ -497,14 +474,6 @@ void StfRoll4Ctrl::ParticleAdd()
     }
 }
 
-#ifndef VERSION_JP
-// FAKEMATCH
-static inline bool NotEnd(StfRoll4Spline** it, std::vector<StfRoll4Spline*>& list)
-{
-    return std::vector<StfRoll4Spline*>::iterator(it) != list.end();
-}
-#endif
-
 void StfRoll4Ctrl::ParticleUpdate()
 {
     std::vector<StfRoll4Spline*>::iterator it;
@@ -512,11 +481,7 @@ void StfRoll4Ctrl::ParticleUpdate()
     int delNum = 0;
 
     if (splineList.size() != 0) {
-#ifdef VERSION_JP
         for (it = splineList.begin(); it != splineList.end(); ++it) {
-#else
-        for (it = splineList.begin(); NotEnd(it.base(), splineList); ++it) {
-#endif
             sp = *it;
             sp->Update();
             if (sp->done == 1) {
@@ -527,11 +492,6 @@ void StfRoll4Ctrl::ParticleUpdate()
 
         while (delNum != 0) {
             it = *delList.begin();
-#ifdef VERSION_JP
-            if (!it) {
-                break;
-            }
-#endif
             sp = *it;
             delete sp;
             splineList.erase(it);
@@ -575,7 +535,7 @@ void StfRoll4Ctrl::AnmAlphaUpdate()
 void StfRoll4Ctrl::EffectUpdate()
 {
     sceVu0FVECTOR pos;
-    sceVu0UnitVector(pos);
+    ClearVector(pos);
     ccParticleGenerator* gp = 0;
 
     switch (scenePhase) {
@@ -696,19 +656,11 @@ void StfRoll4Ctrl::EffectUpdate()
     }
 }
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
-
 void StfRoll4Ctrl::AnmUpdate()
 {
-#ifdef VERSION_PAL
-    switch (scenePhase) {
-#else
     int phase = scenePhase;
 
     switch (phase) {
-#endif
     case 1:
         if (ringDone == 0) {
             if (fabs(anmPos[1]) < 180.0) {
@@ -829,7 +781,7 @@ void StfRoll4Ctrl::SceneCheck()
         anmPos[1] = 0.0f;
         scenePhase = 3;
         sceneTimer = 0;
-        sceVu0UnitVector(anmRot);
+        ClearVector(anmRot);
         anmRot[0] = 1.0f;
         break;
 
@@ -843,7 +795,7 @@ void StfRoll4Ctrl::SceneCheck()
         if (anm[1].frameNow >= 339 && anm[1].localtp > 1.0f) {
             scenePhase = 4;
             sceneTimer = 0;
-            sceVu0UnitVector(anmRot);
+            ClearVector(anmRot);
         }
         break;
 
@@ -851,7 +803,7 @@ void StfRoll4Ctrl::SceneCheck()
         if (bookReady != 0) {
             scenePhase = 5;
             sceneTimer = 0;
-            sceVu0UnitVector(anmRot);
+            ClearVector(anmRot);
         }
         break;
 
@@ -895,10 +847,6 @@ void StfRoll4Ctrl::ScrollCredits()
 
 void StfRoll4Ctrl::FadeUpdate()
 {
-#ifdef VERSION_JP
-    int lines = 0;
-    std::vector<StfRoll4Text*>::iterator it;
-#endif
     switch (textPhase) {
     case 0:
         if (fadeAlpha <= 1.0f) {
@@ -913,26 +861,15 @@ void StfRoll4Ctrl::FadeUpdate()
 
     case 1:
         if (creditList.size() != 0) {
-#ifdef VERSION_JP
-            for (it = creditList.begin(); it != creditList.end(); ++it) {
-            }
-#else
             for (std::vector<StfRoll4Text*>::iterator it = creditList.begin(); it != creditList.end(); ++it) {
             }
-#endif
         }
         break;
 
     case 2:
         if (creditList.size() != 0) {
-#ifdef VERSION_JP
-            for (it = creditList.begin(); it != creditList.end(); ++it) {
-                lines++;
-            }
-#else
             for (std::vector<StfRoll4Text*>::iterator it = creditList.begin(); it != creditList.end(); ++it) {
             }
-#endif
             if (logoDelay == 0) {
                 if (fadeAlpha <= 1.0f) {
                     fadeAlpha += fadeStep;
@@ -1101,11 +1038,11 @@ void StfRoll4Spline::AddSubGen(ccParticleGenerator* gp)
 void StfRoll4Spline::Reset()
 {
     subGens.clear();
-    sceVu0UnitVector(pt[0]);
-    sceVu0UnitVector(pt[1]);
-    sceVu0UnitVector(pt[2]);
-    sceVu0UnitVector(pt[3]);
-    sceVu0UnitVector(curPos);
+    ClearVector(pt[0]);
+    ClearVector(pt[1]);
+    ClearVector(pt[2]);
+    ClearVector(pt[3]);
+    ClearVector(curPos);
     speed = 0.0f;
     t = 0.0f;
     seg = 0;

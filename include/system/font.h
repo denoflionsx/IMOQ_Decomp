@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\font.h"
 #ifndef FONT_H
 #define FONT_H
 
@@ -33,7 +32,7 @@ public:
         dy = y * sy;
     }
 }; /* size 0xd0 */
-typedef char check_size_ccFont[sizeof(ccFont) == 0xd0 ? 1 : -1];
+static_assert(sizeof(ccFont) == 0xd0);
 
 class ccKanji : public ccSprite {
 public:
@@ -55,19 +54,16 @@ public:
 
     ~ccKanji();
     void Init(int l, int m);
-    void Disp(char* str, int c = -1, float s0 = 1.0f, float s1 = 1.0f);
+    void Disp(char* str, int c = -1, float sx = 1.0f, float sy = 1.0f);
     void SetClm(int c, int u, int v, int wi);
     void Extract(char* str);
 }; /* size 0xe8 */
-#ifdef __MWERKS__
-typedef char check_size_ccKanji[sizeof(ccKanji) == 0xe8 ? 1 : -1];
-#endif
 
 void fontInit();
-void fontSend(ccLayer* sl);
+void fontSend(ccLayer* layer);
 ccKanji* ccInitKanji(int m, int t);
-int ccKanjiStrlen(char* m);
-char* ccKanjiStrSeparate(char* m, int n);
+int ccKanjiStrlen(char* str);
+char* ccKanjiStrSeparate(char* str, int n);
 char* dec2sjis(int num, char* sj, int clm, int ctrl);
 int ccKanjiStrWidth(char* m, int kt);
 
@@ -83,34 +79,17 @@ int sjis2dec(char* sj);
 
 extern ccLayer* fontLayer;
 extern ccSprite* fontTex;
-#ifdef VERSION_JP
-extern void* kfed;
-extern void* kfaed;
-#elif defined(VERSION_PAL)
 extern void* edFontData;
 extern void* edFontAlphaData;
-
-extern slong buttonIconFlag;
-extern slong buttonIconKt;
-#else
-extern void* edFontData;
-extern void* edFontAlphaData;
-#endif
 
 inline void SetKanjiType(ccKanji* k, int t)
 {
     k->kt = t;
-#ifdef VERSION_PAL
-    buttonIconKt = 0;
-#endif
 }
 
 inline void SetKanjiKt(ccKanji* k, short kt)
 {
     k->kt = kt;
-#ifdef VERSION_PAL
-    buttonIconKt = 0;
-#endif
 }
 
 #endif

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmsymbol.cpp"
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
@@ -37,7 +36,7 @@ public:
     void fade(int act, int var);
     void main(int sw);
 }; /* size 0x20 */
-typedef char check_size_ccSymFire[sizeof(ccSymFire) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccSymFire) == 0x20);
 
 class ccGimSymbol : public ccGimmick {
 public:
@@ -88,18 +87,13 @@ public:
         sceVu0UnitMatrix(l->matrix);
         sceVu0TransMatrix(l->matrix, l->matrix, effPos);
         l->matCalcSW = 1;
-#ifdef VERSION_JP
-        cc3d->AddLightGrp(lgt);
-#else
         {
             ccLightGrp* grp = &cc3d->lightGrp;
             grp->AddGrp(lgt);
         }
-#endif
         lgtFlag = 1;
     }
 
-#ifndef VERSION_JP
     void objAddLight()
     {
         ccOmniLight* l;
@@ -113,11 +107,7 @@ public:
         cc3d->AddLightGrp(lgt);
         lgtFlag = 1;
     }
-#endif
 }; /* size 0x710 */
-#ifdef __MWERKS__
-typedef char check_size_ccGimSymbol[sizeof(ccGimSymbol) == 0x710 ? 1 : -1];
-#endif
 
 static const int symbolSkillTbl[16] = {
     0x128, 0x128, 0x129, 0x12A, 0x12B, 0x12C, 0x12D, 0x12E, 0x12F, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF, 0xC0, 0x128,
@@ -125,24 +115,13 @@ static const int symbolSkillTbl[16] = {
 
 static void ccDestGimSymbol(ccEntryObj* obj);
 
-#ifdef VERSION_JP
-inline void ItemSkill(ccChar* cp, int id, ccChar* tp)
-{
-    ccItemSkillRequest(cp, tp, id, 0);
-}
-#endif
-
 static inline void UseSymbol(ccGimSymbol* sym)
 {
     ccSeOn3D(0x23, sym->pos);
     effUseSymbol(sym->effPos);
-#ifdef VERSION_JP
-    ItemSkill(sym, sym->skillID, sym->affectPerson);
-#else
     ccChar* tp = sym->affectPerson;
     int id = sym->skillID;
     ccItemSkillRequest(sym, tp, id, 0);
-#endif
 }
 
 static inline void FadeUp(int& c, int var)
@@ -331,11 +310,7 @@ ccGimSymbol::ccGimSymbol(ccEntry* ent)
 
     ccsc = lccsc = ent->ccsc;
 
-#ifdef VERSION_JP
-    clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_xgsymbo0", 0));
-#else
     clump = lclump = new ccClump((ccClumpChunk*)GetChunk(lccsc, "CMP_xgsymbo0"));
-#endif
 
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
@@ -461,14 +436,10 @@ void ccGimSymbol::invokeEff()
 void ccGimSymbol::symDelLight()
 {
     if (lgtFlag) {
-#ifdef VERSION_JP
-        cc3d->DelLightGrp(lgt);
-#else
         {
             ccLightGrp* grp = &cc3d->lightGrp;
             grp->DelGrp(lgt);
         }
-#endif
         lgtFlag = 0;
     }
 }
@@ -496,9 +467,6 @@ unsigned char ccGimSymbol::main()
     return ret;
 }
 
-#ifndef VERSION_JP
-#pragma opt_propagation off
-#endif
 unsigned char ccGimSymbol::symMain()
 {
     if (initFlag) {
@@ -577,19 +545,12 @@ unsigned char ccGimSymbol::symMain()
     return 0;
 }
 
-#ifndef VERSION_JP
-#pragma opt_propagation on
-#endif
 unsigned char ccGimSymbol::objMain()
 {
     sceVu0FVECTOR expPos;
     sceVu0FVECTOR expSpd;
     sceVu0FMATRIX lmat;
-#ifdef VERSION_JP
-    symAddLight();
-#else
     objAddLight();
-#endif
 
     switch (actNum) {
     case 0:
@@ -619,14 +580,10 @@ unsigned char ccGimSymbol::objMain()
             actNum = 2;
             actCnt = 0;
 
-#ifdef VERSION_JP
-            symDelLight();
-#else
             if (lgtFlag) {
                 cc3d->DelLightGrp(lgt);
                 lgtFlag = 0;
             }
-#endif
             break;
         }
 

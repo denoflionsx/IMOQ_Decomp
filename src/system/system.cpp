@@ -1,12 +1,7 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
 
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
 
-#pragma optimization_level 4
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
 #include "system/syshelper.cpp"
@@ -35,9 +30,6 @@
 #include "system/system.h"
 #include "system/sysframe.h"
 #include "system/sysview.h"
-#ifdef VERSION_PAL
-#include "source/mother.h"
-#endif
 
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 
@@ -47,10 +39,8 @@ struct INTCList {
     int (*handler)(int);
 };
 
-// ccInitDL.dsm's DMA data, kept out of small data
-extern unsigned int ccInitDL_dsmS __attribute__((section(".vudata")));
-extern unsigned int ccInitDL_dsmE __attribute__((section(".vudata")));
-extern unsigned int mcVu0_Top __attribute__((section(".vudata")));
+#include "system/vucode.h"
+
 static void ccRefrashDL();
 
 sceVu0FVECTOR col255to1Vector = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
@@ -66,7 +56,7 @@ ccSystem* ccSys;
 unsigned char dma1trans;
 unsigned int tick;
 
-static INTCList IntcList[1] = { { 0, 0 } };
+INTCList IntcList[1] = { { 0, 0 } };
 
 inline int ccGetFramePageNum(unsigned char psm, unsigned short w, int h)
 {
@@ -298,7 +288,7 @@ void InitCCSys()
     ccDrawEnv::active = cc3d;
 }
 
-static short interMode;
+short interMode;
 
 void ccSystem::Ctrl()
 {
@@ -312,13 +302,6 @@ void ccSystem::Ctrl()
     do {
         ccShadowPacket::SetShadowPacketAll();
 
-#ifdef VERSION_PAL
-        if (nowLoadingFlag) {
-            ccDispNowLoading();
-        }
-        ccResetPadLostCount();
-#endif
-
         if (stillFlag != 1) {
             cpuPcount = *T0_COUNT;
         }
@@ -326,18 +309,18 @@ void ccSystem::Ctrl()
         do {
             if (sceGsSyncPath(0, 0)) {
                 sceGsResetPath();
-                dma1trans = 0;
+                *(volatile unsigned char*)&dma1trans = 0;
             }
-        } while (dma1trans == 1);
+        } while (*(volatile unsigned char*)&dma1trans == 1);
 
         if (!vblankMode) {
             do {
                 sceGsSyncV(0);
-            } while (frameRate > frameRateCnt);
+            } while (frameRate > *(volatile int*)&frameRateCnt);
         }
 
         *T0_COUNT = 0;
-        frameRateCnt = 0;
+        *(volatile int*)&frameRateCnt = 0;
 
         count++;
         changeScreen = changeScreen_hf;
@@ -426,11 +409,7 @@ void ccSystem::Init()
     gsDisplayDx = 0;
     gsDisplayDy = 0;
 
-#ifdef VERSION_PAL
-    SetScreenMode(512, 512, 0);
-#else
     SetScreenMode(512, 448, 0);
-#endif
 
     SetScreenModeMain();
 
@@ -620,25 +599,13 @@ void ccSystem::SetScreenModeMain()
     SetFreeTop(&frameBuffer, buffer.adrs);
 
     if (changeScreen_h <= 256) {
-#ifdef VERSION_PAL
-        sceGsResetGraph(0, interMode = 0, 3, 1);
-#else
         sceGsResetGraph(0, interMode = 0, 2, 1);
-#endif
     }
     else if (!hf) {
-#ifdef VERSION_PAL
-        sceGsResetGraph(0, interMode = 1, 3, 0);
-#else
         sceGsResetGraph(0, interMode = 1, 2, 0);
-#endif
     }
     else {
-#ifdef VERSION_PAL
-        sceGsResetGraph(0, interMode = 1, 3, 1);
-#else
         sceGsResetGraph(0, interMode = 1, 2, 1);
-#endif
     }
 
     sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw == 0 ? 0 : 3, zbuffType, 1);
@@ -669,14 +636,6 @@ void ccSystem::SetScreenModeMain()
 
     tailAdrs = zbuffAdrs * 64;
 
-#ifdef VERSION_JP
-    for (adrs = 0; adrs < tailAdrs; adrs += 0x800) {
-        sceGsSetDefLoadImage(&gs_limage, adrs / 64, 1, 0, 0, 0, 64, 32);
-        FlushCache(0);
-        sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
-        sceGsSyncPath(0, 0);
-    }
-#else
     int b;
     int a = 0;
     if (0 < tailAdrs) {
@@ -690,7 +649,6 @@ void ccSystem::SetScreenModeMain()
             b += 32;
         } while (a < tailAdrs);
     }
-#endif
 
     ccFree(clearBuff);
 

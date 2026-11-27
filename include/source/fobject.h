@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fobject.h"
 #ifndef FOBJECT_H
 #define FOBJECT_H
 
@@ -29,7 +28,7 @@ public:
     void SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname);
     void Draw(float*);
 }; /* size 0x50 */
-typedef char check_size_FOBJECT[sizeof(FOBJECT) == 0x50 ? 1 : -1];
+static_assert(sizeof(FOBJECT) == 0x50);
 
 class FOBJECT2 {
 public:
@@ -57,7 +56,7 @@ public:
     void Draw();
     void HitEnable();
 }; /* size 0x80 */
-typedef char check_size_FOBJECT2[sizeof(FOBJECT2) == 0x80 ? 1 : -1];
+static_assert(sizeof(FOBJECT2) == 0x80);
 
 class FCOVER {
 public:
@@ -73,6 +72,6 @@ public:
     void SetPosition(int, int, int t, FIELD* f, ccStream* ccs, char* name, float z);
     void Draw(float* p);
 }; /* size 0x40 */
-typedef char check_size_FCOVER[sizeof(FCOVER) == 0x40 ? 1 : -1];
+static_assert(sizeof(FCOVER) == 0x40);
 
 #endif

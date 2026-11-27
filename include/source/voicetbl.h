@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\voicetbl.h"
+// Original header name unknown
 #ifndef VOICETBL_H
 #define VOICETBL_H
 
@@ -45,6 +45,9 @@ extern VOICE_DATA inu2VoiceTblE[];
 extern VOICE_DATA inu3VoiceTblE[];
 extern VOICE_DATA fidhellVoiceTblE[];
 // Mia's English lines (MIAE.BIN) for some party, talk and present voices
-extern VOICE_DATA brokenMiaVoiceTblE[];
+extern VOICE_DATA miaVoiceTblE[];
+extern VOICE_DATA voiceSpc18TblE[];
+extern VOICE_DATA voiceSpc19TblE[];
+extern VOICE_DATA voiceSpc20TblE[];
 
 #endif
