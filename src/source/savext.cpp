@@ -32,10 +32,8 @@ void ccSetKeyItemCatalogSize(int count)
 }
 
 static constexpr unsigned int kMagic = 0x58514D49; // "IMQX"
-// Version 2 adds enemy records, 3 event words and statuses, 4 table values, 5 key items, 6 the base
-// save checksum, variable-length event step bits and two-part table keys, 7 the save generation and
-// base save hash. Older files load with the newer sections empty.
-static constexpr unsigned int kVersion = 7;
+// The only format this build reads: any other version (none exist outside testing) is rejected
+static constexpr unsigned int kVersion = 8;
 static constexpr int kMaxEnemyKills = 99;
 
 namespace {
@@ -106,21 +104,14 @@ void ccSaveExtension::Clear()
     eventStatus.clear();
     tableValues.clear();
     keyItems.clear();
-    stamp = {};
-    hasBaseSum = false;
-    hasStamp = false;
 }
 
-// Layout: magic, version, base save checksum, generation, base save hash, then counted sections in
-// version order.
-int ccSaveExtension::Write(unsigned char* out, int capacity, const SaveStamp& base) const
+// Layout: magic, version, then counted sections in version order.
+int ccSaveExtension::Write(unsigned char* out, int capacity) const
 {
     Writer w(out, capacity);
     w.U32(kMagic);
     w.U32(kVersion);
-    w.U32(base.baseSum);
-    w.U32(base.generation);
-    w.U32(base.baseHash);
     w.U32(keywordBits.size());
     for (unsigned int bits : keywordBits) {
         w.U32(bits);
@@ -174,22 +165,13 @@ ccSaveExtension::ReadResult ccSaveExtension::Read(const unsigned char* in, int s
     Clear();
     Reader r(in, size);
     unsigned int magic, version, count;
-    if (!r.U32(magic) || magic != kMagic || !r.U32(version) || version < 1) {
+    if (!r.U32(magic) || magic != kMagic || !r.U32(version)) {
         return ReadResult::Malformed;
     }
-    if (version > kVersion) {
+    if (version != kVersion) {
         return ReadResult::Unsupported;
     }
-    bool ok = true;
-    if (version >= 6) {
-        ok = r.U32(stamp.baseSum);
-        hasBaseSum = ok;
-    }
-    if (version >= 7) {
-        ok = ok && r.U32(stamp.generation) && r.U32(stamp.baseHash);
-        hasStamp = ok;
-    }
-    ok = ok && r.U32(count);
+    bool ok = r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
         unsigned int bits;
         ok = r.U32(bits);
@@ -197,8 +179,8 @@ ccSaveExtension::ReadResult ccSaveExtension::Read(const unsigned char* in, int s
     }
     ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
-        unsigned int grp, words = 2; // formats 1-5 stored two words per event
-        ok = r.U32(grp) && (version < 6 || r.U32(words));
+        unsigned int grp, words;
+        ok = r.U32(grp) && r.U32(words);
         EventSteps e { static_cast<int>(grp), {} };
         for (unsigned int k = 0; ok && k < words; k++) {
             unsigned int bits;
@@ -215,48 +197,35 @@ ccSaveExtension::ReadResult ccSaveExtension::Read(const unsigned char* in, int s
         memcpy(&item, &packed, sizeof(item));
         storage.push_back(item);
     }
-    if (version >= 2) {
-        ok = ok && r.U32(count);
-        for (unsigned int i = 0; ok && i < count; i++) {
-            unsigned int kills, a01, a23;
-            ok = r.U32(kills) && r.U32(a01) && r.U32(a23);
-            enemies.push_back({ static_cast<int>(kills), { static_cast<short>(a01), static_cast<short>(a01 >> 16), static_cast<short>(a23), static_cast<short>(a23 >> 16) } });
-        }
+    ok = ok && r.U32(count);
+    for (unsigned int i = 0; ok && i < count; i++) {
+        unsigned int kills, a01, a23;
+        ok = r.U32(kills) && r.U32(a01) && r.U32(a23);
+        enemies.push_back({ static_cast<int>(kills), { static_cast<short>(a01), static_cast<short>(a01 >> 16), static_cast<short>(a23), static_cast<short>(a23 >> 16) } });
     }
-    if (version >= 3) {
-        ok = ok && r.U32(count);
-        for (unsigned int i = 0; ok && i < count; i++) {
-            unsigned int grp, lo, hi;
-            ok = r.U32(grp) && r.U32(lo) && r.U32(hi);
-            eventWords.push_back({ static_cast<int>(grp), static_cast<slong>(static_cast<unsigned long long>(hi) << 32 | lo) });
-        }
-        ok = ok && r.U32(count);
-        for (unsigned int i = 0; ok && i < count; i++) {
-            unsigned int v;
-            ok = r.U32(v);
-            eventStatus.push_back(static_cast<signed char>(v));
-        }
+    ok = ok && r.U32(count);
+    for (unsigned int i = 0; ok && i < count; i++) {
+        unsigned int grp, lo, hi;
+        ok = r.U32(grp) && r.U32(lo) && r.U32(hi);
+        eventWords.push_back({ static_cast<int>(grp), static_cast<slong>(static_cast<unsigned long long>(hi) << 32 | lo) });
     }
-    if (version >= 4) {
-        ok = ok && r.U32(count);
-        for (unsigned int i = 0; ok && i < count; i++) {
-            unsigned int table, id, sub = 0, value;
-            ok = r.U32(table) && r.U32(id) && (version < 6 || r.U32(sub)) && r.U32(value);
-            if (version < 6 && table == static_cast<unsigned int>(SaveTable::Bbs)) {
-                // Formats 4-5 packed BBS keys as thread << 12 | post
-                sub = id & 0xFFF;
-                id >>= 12;
-            }
-            tableValues.push_back({ static_cast<int>(table), static_cast<int>(id), static_cast<int>(sub), static_cast<int>(value) });
-        }
+    ok = ok && r.U32(count);
+    for (unsigned int i = 0; ok && i < count; i++) {
+        unsigned int v;
+        ok = r.U32(v);
+        eventStatus.push_back(static_cast<signed char>(v));
     }
-    if (version >= 5) {
-        ok = ok && r.U32(count);
-        for (unsigned int i = 0; ok && i < count; i++) {
-            unsigned int n;
-            ok = r.U32(n);
-            keyItems.push_back(static_cast<signed char>(n));
-        }
+    ok = ok && r.U32(count);
+    for (unsigned int i = 0; ok && i < count; i++) {
+        unsigned int table, id, sub, value;
+        ok = r.U32(table) && r.U32(id) && r.U32(sub) && r.U32(value);
+        tableValues.push_back({ static_cast<int>(table), static_cast<int>(id), static_cast<int>(sub), static_cast<int>(value) });
+    }
+    ok = ok && r.U32(count);
+    for (unsigned int i = 0; ok && i < count; i++) {
+        unsigned int n;
+        ok = r.U32(n);
+        keyItems.push_back(static_cast<signed char>(n));
     }
     if (!ok) {
         Clear();
