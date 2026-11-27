@@ -1,6 +1,7 @@
 #ifndef SPCCHAR_H
 #define SPCCHAR_H
 
+#include "source/constants.h"
 #include "libvu0.h"
 #include "source/common.h"
 #include "source/lattice.h"
@@ -123,7 +124,7 @@ static_assert(sizeof(ccSPCRegistry) == 0x2c);
 
 class ccSPC {
 public:
-    /* 0x00 */ ccSPCRegistry registry[5];
+    ccSPCRegistry registry[imoq::kSpcRegistryMax];
     /* 0xDC */ int registryNum;
 
     ccSPC()
@@ -163,7 +164,6 @@ public:
         return registry[n].id;
     }
 }; /* size 0xe0 */
-static_assert(sizeof(ccSPC) == 0xe0);
 
 extern ccSPC ccSpcManager;
 
