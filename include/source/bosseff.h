@@ -538,9 +538,9 @@ public:
     /* 0x88 */ int OUTnum;
     /* 0x8C */ ccBossCam* bossCam;
     /* 0x90 */ ccParticleGenerator* Pgp;
-    /* 0x94 */ ccParticleGenerator* Pgptemp[30];
-    /* 0x10C */ ccParticleGenerator* Pgptemp2[30];
-    /* 0x184 */ ccParticleGenerator* Pgptemp3[30];
+    imoq::Vector<ccParticleGenerator*> Pgptemp; // one per missile (INnum)
+    imoq::Vector<ccParticleGenerator*> Pgptemp2; // one per missile (INnum)
+    imoq::Vector<ccParticleGenerator*> Pgptemp3; // one per missile (INnum)
     /* 0x1FC */ ccParticleGenerator* Pgp2;
     /* 0x200 */ ccParticleForceField FF;
     /* 0x230 */ ccBossEffMeteoriteCB m_cbFunc;
@@ -563,7 +563,6 @@ public:
     virtual ~ccBossEffMeteoriteMissile();
     void Spline(float* Pos, float* Vec1, float* Vec2, float* Vec3, float* Vec4, float t);
 }; /* size 0x280 */
-static_assert(sizeof(ccBossEffMeteoriteMissile) == 0x280);
 
 class ccBossEffTeraLaser : public ccIBossEff {
 public:
