@@ -12,7 +12,7 @@ class ccMsgData {
 public:
     /* 0x00 */ int emode;
     /* 0x04 */ ccMsgData* chain;
-    /* 0x08 */ char* str[4];
+    /* 0x08 */ const char* str[4];
 }; /* size 0x18 */
 static_assert(sizeof(ccMsgData) == 0x18);
 
@@ -34,7 +34,7 @@ public:
     /* 0x36 */ signed short select;
     /* 0x38 */ signed short waitCnt;
     /* 0x3A */ signed short waitCloseCnt;
-    /* 0x3C */ char* name;
+    const char* name;
     /* 0x40 */ ccLayer* layer;
     /* 0x44 */ void* data;
     /* 0x48 */ ccMsgData msg;
@@ -50,20 +50,20 @@ public:
     void Disp();
     void Close();
     void CloseInstant();
-    void SetMsg(ccMsgData* m, char* n);
-    void Open(ccMsgData* m, char* n, int grp, int msgnum);
-    void Change(ccMsgData* m, char* n, int grp, int msgnum);
-    void SetMsg(ccEvMsgData* m, char* n);
-    void Open(ccEvMsgData* m, char* n, int grp, int msgnum);
-    void Change(ccEvMsgData* m, char* n, int grp, int msgnum);
+    void SetMsg(ccMsgData* m, const char* n);
+    void Open(ccMsgData* m, const char* n, int grp, int msgnum);
+    void Change(ccMsgData* m, const char* n, int grp, int msgnum);
+    void SetMsg(ccEvMsgData* m, const char* n);
+    void Open(ccEvMsgData* m, const char* n, int grp, int msgnum);
+    void Change(ccEvMsgData* m, const char* n, int grp, int msgnum);
     int Check(int chk);
     void DispMsg(ccMsgData* m, char* n);
     void DispMsg(ccEvMsgData* m, char* n);
-    void SetInfo(char** mc);
-    void OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
-    void ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
-    void ChangeEpitaph(char* m0, char* m1, char* m2);
-    void DispInfo(char* m0, char* m1, char* m2, char* m3);
+    void SetInfo(const char** mc);
+    void OpenInfo(const char* m0, const char* m1, const char* m2, const char* m3, int grp, int msgnum);
+    void ChangeInfo(const char* m0, const char* m1, const char* m2, char* m3, int grp, int msgnum);
+    void ChangeEpitaph(const char* m0, const char* m1, const char* m2);
+    void DispInfo(const char* m0, const char* m1, const char* m2, const char* m3);
 
     void SetDispPos(float x, float y)
     {
@@ -76,9 +76,9 @@ static_assert(sizeof(ccMessage) == 0x198);
 class ccEvMsgData {
 public:
     /* 0x00 */ int emode;
-    /* 0x04 */ char* name;
-    /* 0x08 */ char* str;
-    char* GetName()
+    /* 0x04 */ const char* name;
+    /* 0x08 */ const char* str;
+    const char* GetName()
     {
         return name;
     }
@@ -103,7 +103,7 @@ public:
     ~ccChatMsg();
     void Disp(int t);
     void CheckScope();
-    int OpenChat(ccChar* c, char* m);
+    int OpenChat(ccChar* c, const char* m);
     void CloseChat();
     void DrawWindow(int h, int v, int n, int col, int a);
 }; /* size 0x1a0 */

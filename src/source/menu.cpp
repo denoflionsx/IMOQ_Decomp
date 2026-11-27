@@ -241,17 +241,17 @@ static inline ccEvMsgData* EvMsgAt(ccEvMsgData* em, int idx)
     return m;
 }
 
-static inline void OpenTalk(ccEvMsgData* m, char* name)
+static inline void OpenTalk(ccEvMsgData* m, const char* name)
 {
     ccMsg->Open(m, name, -1, -1);
 }
 
-static inline void OpenTalk(ccMsgData* m, char* name)
+static inline void OpenTalk(ccMsgData* m, const char* name)
 {
     ccMsg->Open(m, name, -1, -1);
 }
 
-static inline void ChangeTalk(ccMsgData* m, char* name)
+static inline void ChangeTalk(ccMsgData* m, const char* name)
 {
     ccMsg->Change(m, name, -1, -1);
 }
@@ -261,47 +261,47 @@ static inline void DispTalk(ccMsgData* m, char* name)
     ccMsg->DispMsg(m, name);
 }
 
-static inline void OpenEvMsg(ccEvMsgData* m, char* name, int grp, int msgnum)
+static inline void OpenEvMsg(ccEvMsgData* m, const char* name, int grp, int msgnum)
 {
     ccMsg->Open(m, name, grp, msgnum);
 }
 
-static inline void ChangeEvMsg(ccEvMsgData* m, char* name, int grp, int msgnum)
+static inline void ChangeEvMsg(ccEvMsgData* m, const char* name, int grp, int msgnum)
 {
     ccMsg->Change(m, name, grp, msgnum);
 }
 
-static inline void OpenInfo1(char* m0)
+static inline void OpenInfo1(const char* m0)
 {
     ccMsg->OpenInfo(m0, 0, 0, 0, -1, -1);
 }
 
-static inline void OpenInfo2(char* m0, char* m1)
+static inline void OpenInfo2(const char* m0, const char* m1)
 {
     ccMsg->OpenInfo(m0, m1, 0, 0, -1, -1);
 }
 
-static inline void OpenInfo3(char* m0, char* m1, char* m2, int grp, int msgnum)
+static inline void OpenInfo3(const char* m0, const char* m1, const char* m2, int grp, int msgnum)
 {
     ccMsg->OpenInfo(m0, m1, m2, 0, grp, msgnum);
 }
 
-static inline void ChangeInfo3(char* m0, char* m1, char* m2)
+static inline void ChangeInfo3(const char* m0, const char* m1, const char* m2)
 {
     ccMsg->ChangeInfo(m0, m1, m2, 0, -1, -1);
 }
 
-static inline void DispInfo2(char* m0, char* m1)
+static inline void DispInfo2(const char* m0, const char* m1)
 {
     ccMsg->DispInfo(m0, m1, 0, 0);
 }
 
-static inline void ChangeInfo3(char* m0, char* m1, char* m2, int grp, int msgnum)
+static inline void ChangeInfo3(const char* m0, const char* m1, char* m2, int grp, int msgnum)
 {
     ccMsg->ChangeInfo(m0, m1, m2, 0, grp, msgnum);
 }
 
-static inline void ChangeInfo2(char* m0, char* m1)
+static inline void ChangeInfo2(const char* m0, const char* m1)
 {
     ccMsg->ChangeInfo(m0, m1, 0, 0, -1, -1);
 }
@@ -1519,7 +1519,7 @@ void ccMenuCtrl::Disp()
         ccKanjiStrcat(nameStr, saveData->GetSpcParam(faceNum)->base.name, 16);
     }
     else {
-        char* strDef;
+        const char* strDef;
         ccBattleAbility* tbt;
         ccBattleAbility* tbtElm;
         ccAttribute* tat;
@@ -4926,7 +4926,7 @@ static int townChatAct[2] = { 9, 12 };
 // Chat command per order; 8..11 (strategy page) double as tactics
 static int btInChatAct[12] = { 0, 16, 17, 18, 15, 13, 14, 19, 7, 8, 9, 10 };
 
-static inline void OpenChat(ccChar* c, char* m)
+static inline void OpenChat(ccChar* c, const char* m)
 {
     ccChat->OpenChat(c, m);
 }
@@ -6406,7 +6406,7 @@ void ccMenuCtrl::ItemMenu()
     int useful;
     int in;
     ccMsgData m;
-    char* strT;
+    const char* strT;
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -7195,7 +7195,7 @@ void ccMenuCtrl::ImportantItemMenu()
         break;
     case 10:
         if (!menuStatus) {
-            char* strT;
+            const char* strT;
 
             strT = ccKanjiStrSeparate(itemMenuHelp[waitCount], 1);
             if (strT[0] == 0) {
@@ -12144,7 +12144,7 @@ void ccMenuCtrl::ControllerMenuDisp()
 void ccMenuCtrl::VibrationMenu()
 {
     ccMenuList* ml;
-    char* str;
+    const char* str;
     int i;
 
     ml = &menuList[menu];
@@ -12685,7 +12685,7 @@ void ccMenuCtrl::DataDrainDemoMenuDisp()
 void ccMenuCtrl::VoiceMenu()
 {
     ccMenuList* ml = &menuList[menu];
-    char* str;
+    const char* str;
     int i;
     switch (proccess) {
     case 0:
@@ -12771,7 +12771,7 @@ void ccMenuCtrl::VoiceMenuDisp()
 void ccMenuCtrl::StrwinMenu()
 {
     ccMenuList* ml = &menuList[menu];
-    char* str;
+    const char* str;
     int i;
     switch (proccess) {
     case 0:
@@ -15221,7 +15221,7 @@ void ccMenuCtrl::FountainMenuDisp2()
 void ccMenuCtrl::FountainMenuDisp3()
 {
     int elv;
-    char* strN;
+    const char* strN;
     char str[32];
     elv = game->server;
     if (worldman->wordparam->areaLevel > 3) {
@@ -19193,7 +19193,7 @@ void ccMenuCtrl::BuyMenuDisp()
     }
 }
 
-static inline void ClearEmptyLine(char*& line)
+static inline void ClearEmptyLine(const char*& line)
 {
     if (!*line) {
         line = 0;
@@ -19347,10 +19347,10 @@ void ccMenuCtrl::RecordMenu()
         int pns;
         int i;
         char* str;
-        char* str0;
-        char* str1;
-        char* str2;
-        char* str3;
+        const char* str0;
+        const char* str1;
+        const char* str2;
+        const char* str3;
         ccMsgData m;
         pn = saveSys->GetResult();
         pns = pn & 0xFFF;

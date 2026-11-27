@@ -261,7 +261,7 @@ static inline float TargetGap(float* v, ccCharBaseParam* t)
     return sqrtf(sceVu0InnerProduct(v, v)) - t->width;
 }
 
-static inline void OpenChat(ccChar* c, char* m)
+static inline void OpenChat(ccChar* c, const char* m)
 {
     ccChat->OpenChat(c, m);
 }
