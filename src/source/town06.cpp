@@ -46,15 +46,8 @@ ROOTTOWN06::ROOTTOWN06()
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < std::ssize(modelArray); i++) {
-        modelArray[i] = 0;
-    }
-    for (i = 0; i < std::ssize(anmArray); i++) {
-        anmArray[i] = 0;
-    }
-
     for (i = 0; i < sizeof(RT_MODELTABLE06) / sizeof(STATIC_MODEL_INFO); i++) {
-        modelArray[i] = new STATICMODEL(ccs, &RT_MODELTABLE06[i]);
+        modelArray.push_back(new STATICMODEL(ccs, &RT_MODELTABLE06[i]));
     }
 
     cbg[0] = 0;
@@ -87,6 +80,8 @@ ROOTTOWN06::ROOTTOWN06()
 
     lightNum = 0;
 
+    lightList.clear();
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
@@ -96,13 +91,13 @@ ROOTTOWN06::ROOTTOWN06()
             dist = (ccDistantLight*)GetSubst(lgtAnm, town06Light[i].lightName);
             cc3d->lightGrp.AddGrp(dist);
             worldman->SetLightDirection(dist);
-            lightList[lightNum] = dist;
+            lightList.push_back(dist);
             lightNum++;
             break;
         case 1:
             omni = (ccOmniLight*)GetSubst(lgtAnm, town06Light[i].lightName);
             cc3d->lightGrp.AddGrp(omni);
-            lightList[lightNum] = omni;
+            lightList.push_back(omni);
             lightNum++;
             break;
         }

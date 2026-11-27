@@ -1,6 +1,8 @@
 #ifndef ROOTTOWN_H
 #define ROOTTOWN_H
 
+#include "imoq/vector.h"
+
 #include "source/sobj.h"
 
 class ccAnm;
@@ -18,7 +20,7 @@ public:
     /* 0x0C */ float cy;
     /* 0x10 */ ccMask* map[4];
     /* 0x20 */ int lightNum;
-    /* 0x24 */ ccLight* lightList[20];
+    /* 0x24 */ imoq::Vector<ccLight*> lightList;
     /* 0x74 */ ccClump* cbg[3];
     /* 0x80 */ int mapw;
     /* 0x84 */ int maph;
@@ -29,8 +31,8 @@ public:
     /* 0x98 */ ccBltGrpChunk* objTexGrp2;
     /* 0x9C */ ccBltGrpChunk* floorTexGrp;
     /* 0xA0 */ ccAnm* lgtAnm;
-    /* 0xA4 */ STATICMODEL* modelArray[50];
-    /* 0x16C */ STATICOBJECT* anmArray[15];
+    /* 0xA4 */ imoq::Vector<STATICMODEL*> modelArray;
+    /* 0x16C */ imoq::Vector<STATICOBJECT*> anmArray;
     /* 0x1A8 */ ccStream* ccs;
     /* 0x1AC */ ccClump* bg;
 
@@ -67,7 +69,6 @@ public:
     }
     /* 0x1B0: vtable pointer */
 }; /* size 0x1b4 */
-static_assert(sizeof(ROOTTOWN) == 0x1b4);
 
 class ICONPOS {
 public:

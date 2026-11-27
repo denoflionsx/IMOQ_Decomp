@@ -66,13 +66,6 @@ EVENTAREA06::EVENTAREA06()
     for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = 0;
     }
-
-    for (i = 0; i < std::ssize(modelArray); i++) {
-        modelArray[i] = 0;
-    }
-    for (i = 0; i < std::ssize(anmArray); i++) {
-        anmArray[i] = 0;
-    }
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
@@ -84,6 +77,7 @@ EVENTAREA06::EVENTAREA06()
     pos[2] = 0.0f;
     dirc = 0;
     lightNum = 0;
+    lightList.clear();
     r = 0x6D;
     g = 0x7A;
     b = 0xA7;
@@ -91,13 +85,6 @@ EVENTAREA06::EVENTAREA06()
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(15000.0f, 35000.0f, 0.0f, 80.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
-
-    for (i = 0; i < std::ssize(modelArray); i++) {
-        modelArray[i] = 0;
-    }
-    for (i = 0; i < std::ssize(anmArray); i++) {
-        anmArray[i] = 0;
-    }
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
@@ -106,10 +93,10 @@ EVENTAREA06::EVENTAREA06()
     anmNum = 21;
 
     for (i = 0; i < modelNum; i++) {
-        modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE06[i]);
+        modelArray.push_back(new STATICMODEL(ccs, &EA_MODELTABLE06[i]));
     }
     for (i = 0; i < anmNum; i++) {
-        anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE06[i]);
+        anmArray.push_back(new STATICOBJECT(ccs, &EA_OBJTABLE06[i]));
     }
 
     for (i = 0; i < sizeof(EA_BGNAME06) / sizeof(char*); i++) {
@@ -126,6 +113,8 @@ EVENTAREA06::EVENTAREA06()
 
     lightNum = 0;
 
+    lightList.clear();
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
@@ -135,13 +124,13 @@ EVENTAREA06::EVENTAREA06()
             dist = (ccDistantLight*)GetSubst(lgtAnm, eventarea06Light[i].lightName);
             cc3d->lightGrp.AddGrp(dist);
             worldman->SetLightDirection(dist);
-            lightList[lightNum] = dist;
+            lightList.push_back(dist);
             lightNum++;
             break;
         case 1:
             omni = (ccOmniLight*)GetSubst(lgtAnm, eventarea06Light[i].lightName);
             cc3d->lightGrp.AddGrp(omni);
-            lightList[lightNum] = omni;
+            lightList.push_back(omni);
             lightNum++;
             break;
         }

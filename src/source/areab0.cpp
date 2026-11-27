@@ -160,13 +160,6 @@ EVENTAREAB0::EVENTAREAB0()
 
     // The base destructor visits every model and animation slot.
     // Its constructor already cleared the sixth background slot.
-
-    for (i = 0; i < std::ssize(modelArray); i++) {
-        modelArray[i] = 0;
-    }
-    for (i = 0; i < std::ssize(anmArray); i++) {
-        anmArray[i] = 0;
-    }
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
@@ -175,7 +168,7 @@ EVENTAREAB0::EVENTAREAB0()
     anmNum = 0;
 
     for (i = 0; i < modelNum; i++) {
-        modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLEB0[i]);
+        modelArray.push_back(new STATICMODEL(ccs, &EA_MODELTABLEB0[i]));
     }
 
     // The lighting animation supplies the ambient color and the stage lights.
@@ -246,6 +239,8 @@ EVENTAREAB0::EVENTAREAB0()
 
     lightNum = 0;
 
+    lightList.clear();
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
@@ -255,13 +250,13 @@ EVENTAREAB0::EVENTAREAB0()
             dist = (ccDistantLight*)GetSubst(lgtAnm, eventareaB0Light[i].lightName);
             cc3d->lightGrp.AddGrp(dist);
             worldman->SetLightDirection(dist);
-            lightList[lightNum] = dist;
+            lightList.push_back(dist);
             lightNum++;
             break;
         case 1:
             omni = (ccOmniLight*)GetSubst(lgtAnm, eventareaB0Light[i].lightName);
             cc3d->lightGrp.AddGrp(omni);
-            lightList[lightNum] = omni;
+            lightList.push_back(omni);
             lightNum++;
             break;
         }
@@ -492,14 +487,14 @@ void EVENTAREAB0::NextStage()
 {
     int i;
     if (game->field == 8 && !stageSW) {
-        for (i = 0; i < std::ssize(modelArray); i++) {
-            delete modelArray[i];
-            modelArray[i] = 0;
+        for (STATICMODEL* model : modelArray) {
+            delete model;
         }
-        for (i = 0; i < std::ssize(anmArray); i++) {
-            delete anmArray[i];
-            anmArray[i] = 0;
+        modelArray.clear();
+        for (STATICOBJECT* object : anmArray) {
+            delete object;
         }
+        anmArray.clear();
         for (i = lightNum - 1; i > 0; i--) {
             cc3d->lightGrp.DelGrp(lightList[i]);
         }
