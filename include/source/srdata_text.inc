@@ -1,8 +1,6 @@
 // Staff roll lines (x, y, text) and pages
 // The link dropped two pages' lines; their pointers are null
 
-// Unused
-ccSRData g_srDataTop[1];
 
 ccSRData g_srDataCharacterDesign[] = {
     { 0, 6, "      Character Design" },
@@ -287,8 +285,6 @@ ccSRData g_srDataTobeContinued[] = {
     { -2, 17, "To be continued..." },
 };
 
-// Unused
-ccSRData g_srDataHomePage[1];
 
 ccSRDataGrp g_srDataGrpVol1[29] = {
     { 0, 1, "TEX_xdsbac00" },

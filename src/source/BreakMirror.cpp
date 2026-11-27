@@ -10,8 +10,6 @@
 #include "source/vector.h"
 #include <iterator>
 
-// Unused
-ccParticleGeneratorParam MirrorGenerator;
 ccParticleForceFieldParam MirrorForceField[1];
 
 void BreakMirror::MainMirror()

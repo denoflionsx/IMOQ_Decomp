@@ -258,7 +258,6 @@ extern ccParticleGeneratorParam g_leafMarkerGen[];
 extern ccParticleForceFieldParam g_phantomFF[];
 extern ccParticleGeneratorParam g_phantomGen[];
 extern ccParticleForceFieldParam g_pollenFF[];
-extern ccParticleGeneratorParam g_auraGenerator[];
 extern ccParticleForceFieldParam g_auraFF[];
 extern ccParticleGeneratorParam g_lightRainGenerator[];
 extern ccParticleForceFieldParam g_lightRainFF[];

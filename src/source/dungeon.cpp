@@ -898,8 +898,6 @@ public:
 }; /* size 0x8 */
 static_assert(sizeof(DUNGEON_ATTRB) == 0x8);
 
-// Unused
-DUNGEON_ATTRB D0001;
 ROOMDATA D0001_room[10] = {
     { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 12, 10, 0, 2, 0, 0, 1, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
     { 0, 2, 8, 16, 0, 0, 0, 0, 6, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },    { 0, 3, 28, 14, 0, 1, 0, 0, 2, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
@@ -3153,8 +3151,6 @@ public:
 }; /* size 0x20 */
 static_assert(sizeof(KUJIRA_SMOKE) == 0x20);
 
-// Unused
-KUJIRA_SMOKE kujiraSmoke[6];
 void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
 {
     int i;
