@@ -350,11 +350,6 @@ static short defPersonalMenuTS[11] = { 7, 9, 8, 81, 5, 6, 7, 8, 63, 87, 10 };
 static short defSkillMenuT[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
 static short defTalkListMenu[5] = { 6, 9, 2, 47, 91 };
 // Per menu: list name, window title, layout data
-// Chat sub-menus opened by number
-constexpr int kChatMemberMenu = 71;
-constexpr int kChatSkillMenu = 72;
-constexpr int kChatTargetMenu = 73;
-
 static ccMenuElement menuElementData[] = {
     { 0, "PERSONAL", defPersonalTownMenu },
     { 0, "PERSONAL", defPersonalFieldMenu },
@@ -470,6 +465,7 @@ ccMenuCtrl* ccMenu;
 
 // One list per menu screen; add a screen by appending to menuElementData.
 static ccMenuList menuList[std::size(menuElementData)];
+static_assert(std::size(menuElementData) == kMenuCount);
 
 inline void ccMenuCtrl::BackMenu()
 {
@@ -1112,7 +1108,7 @@ void ccMenuCtrl::Disp()
     exDefX = 0;
     font = menuFont;
     bc = 0;
-    if (InBattle(game) == 1 && game->inBattleCnt == 0 && menuStatus == 0 && (CheckMenuType() == -1 || CheckMenuType() == 92)) {
+    if (InBattle(game) == 1 && game->inBattleCnt == 0 && menuStatus == 0 && (CheckMenuType() == -1 || CheckMenuType() == kMenuIdle)) {
         battleCnt++;
         if (battleCnt > 48) {
             battleCnt = 0;
@@ -2526,7 +2522,7 @@ void ccMenuCtrl::Disp()
                 menuNoiz->SetNoiz(a, a, a);
             }
         }
-        else if (menu != 66 && menu != 62) {
+        else if (menu != kMenuDataDrain && menu != kMenuGtHack) {
             menuNoiz->SetNoiz(0, 0, 0);
         }
     }
@@ -2618,137 +2614,137 @@ void ccMenuCtrl::SetPanelBure(int id, short bure)
 void ccMenuCtrl::ExceptionDisp()
 {
     switch (menu) {
-    case 3:
+    case kMenuChat:
         ChatMenuDisp();
         break;
-    case 72:
+    case kMenuChat2:
         SkillMenuDisp();
         break;
-    case 4:
+    case kMenuSkill:
         SkillMenuDisp();
         break;
-    case 5:
+    case kMenuItem:
         ItemMenuDisp();
         break;
-    case 6:
+    case kMenuImportantItem:
         ImportantItemMenuDisp();
         break;
-    case 7:
+    case kMenuThrowItem:
         ThrowItemMenuDisp();
         break;
-    case 30:
+    case kMenuReplaceItem:
         ItemMenuDisp();
         break;
-    case 31:
+    case kMenuItemStatus:
         ItemStatusMenuDisp();
         break;
-    case 8:
+    case kMenuStatus:
         StatusMenuDisp();
         break;
-    case 63:
+    case kMenuEquipment:
         EquipmentMenuDisp();
         break;
-    case 64:
+    case kMenuEquipStatus:
         EquipStatusMenuDisp();
         break;
-    case 15:
+    case kMenuScreen:
         ScreenMenuDisp();
         break;
-    case 13:
+    case kMenuController:
         ControllerMenuDisp();
         break;
-    case 14:
+    case kMenuVibration:
         VibrationMenuDisp();
         break;
-    case 18:
+    case kMenuDataDrainDemo:
         DataDrainDemoMenuDisp();
         break;
-    case 19:
+    case kMenuVoice:
         VoiceMenuDisp();
         break;
-    case 20:
+    case kMenuStrwin:
         StrwinMenuDisp();
         break;
-    case 16:
+    case kMenuSound:
         SoundMenuDisp();
         break;
-    case 48:
-    case 49:
+    case kMenuTrade:
+    case kMenuTradeSub:
         TradeMenuDisp();
         break;
-    case 50:
+    case kMenuPresent:
         PresentMenuDisp();
         break;
-    case 51:
+    case kMenuSell:
         SellMenuDisp();
         break;
-    case 52:
+    case kMenuBuy:
         BuyMenuDisp();
         break;
-    case 53:
+    case kMenuRecord:
         RecordMenuDisp();
         break;
-    case 54:
+    case kMenuItemDeposit:
         ItemDepositMenuDisp();
         break;
-    case 55:
+    case kMenuItemDraw:
         ItemDrawMenuDisp();
         break;
-    case 41:
+    case kMenuFountain2:
         FountainMenuDisp2();
         break;
-    case 42:
+    case kMenuFountain3:
         FountainMenuDisp3();
         break;
-    case 56:
+    case kMenuBreeding:
         BreedingMenuDisp();
         break;
-    case 46:
+    case kMenuInu:
         InuMenuDisp();
         break;
-    case 57:
+    case kMenuGtRandom:
         GtNewMenuDisp();
         break;
-    case 58:
+    case kMenuGtNew:
         GtNewMenuDisp();
         break;
-    case 59:
+    case kMenuGtList:
         GtListMenuDisp();
         break;
-    case 60:
+    case kMenuGtRecord:
         GtRecordMenuDisp();
         break;
-    case 61:
+    case kMenuGtTown:
         GtTownMenuDisp();
         break;
-    case 62:
+    case kMenuGtHack:
         GtHackMenuDisp();
         break;
-    case 68:
+    case kMenuPartyIn:
         PartyInMenuDisp();
         break;
-    case 77:
+    case kMenuPartyInT:
         PartyInMenuDisp();
         break;
-    case 79:
+    case kMenuGtNewT:
         GtNewMenuDisp();
         break;
-    case 81:
+    case kMenuSkillT:
         SkillMenuDisp();
         break;
-    case 83:
+    case kMenuChatT:
         ChatMenuDisp();
         break;
-    case 87:
+    case kMenuAreaInfo:
         GtNewMenuDisp();
         break;
-    case 88:
+    case kMenuGusoRace:
         GusoRaceMenuDisp();
         break;
-    case 89:
+    case kMenuGusoRecord:
         GusoRecordMenuDisp();
         break;
-    case 91:
+    case kMenuRegist:
         RegistMenuDisp();
         break;
     }
@@ -3445,7 +3441,7 @@ void ccMenuCtrl::OpenMenu(int t)
         ccSleepAllThread();
         StillOn();
     }
-    if (t != 75 && t != 78 && t != 80 && t != 83 && t != 84 && t != 85) {
+    if (t != kMenuPersonalT && t != kMenuGateT && t != kMenuPersonalTS && t != kMenuChatT && t != kMenuItemBoxT && t != kMenuItemBoxT2) {
         ccSeOn(16);
     }
 
@@ -4432,8 +4428,8 @@ void ccThMenu(void* data)
 
         n = ccMenu->openReqNum;
         if (n >= 0) {
-            if (n & 0x1000) {
-                ccMenu->OpenMenuNWD(n & 0xFFF);
+            if (n & kMenuOpenNoWindow) {
+                ccMenu->OpenMenuNWD(n & ~kMenuOpenNoWindow);
             }
             else {
                 ccMenu->OpenMenu(n);
@@ -4441,7 +4437,7 @@ void ccThMenu(void* data)
         }
 
         n = ccMenu->CheckMenuType();
-        if (n == 92) {
+        if (n == kMenuIdle) {
             ccMenuCtrl* mc = ccMenu;
 
             if (!mc->menuStatus) {
@@ -4466,291 +4462,291 @@ void ccThMenu(void* data)
 
         switch (ccMenu->CheckMenuType()) {
         case -1:
-        case 92:
+        case kMenuIdle:
             break;
-        case 0:
-        case 1:
+        case kMenuPersonalTown:
+        case kMenuPersonalField:
 
-        case 2:
+        case kMenuPersonalDungeon:
             ccMenu->SystemMenu();
             break;
-        case 3:
+        case kMenuChat:
             ccMenu->ChatMenu();
             break;
-        case 4:
+        case kMenuSkill:
             ccMenu->SkillMenu();
             break;
-        case 5:
+        case kMenuItem:
             ccMenu->ItemMenu();
             break;
-        case 6:
+        case kMenuImportantItem:
             ccMenu->ImportantItemMenu();
             break;
-        case 7:
+        case kMenuThrowItem:
             ccMenu->ThrowItemMenu();
             break;
-        case 31:
+        case kMenuItemStatus:
             ccMenu->ItemStatusMenu();
             break;
-        case 8:
+        case kMenuStatus:
 
             ccMenu->StatusMenu();
             break;
-        case 9:
+        case kMenuParty:
             ccMenu->PartyMenu();
             break;
-        case 10:
+        case kMenuGateout:
             ccMenu->GateoutMenu();
             break;
-        case 11:
+        case kMenuLogout:
             ccMenu->LogoutMenu();
             break;
-        case 12:
+        case kMenuOption:
             ccMenu->SystemMenu();
             break;
-        case 13:
+        case kMenuController:
 
             ccMenu->ControllerMenu();
             break;
-        case 14:
+        case kMenuVibration:
             ccMenu->VibrationMenu();
             break;
-        case 15:
+        case kMenuScreen:
             ccMenu->ScreenMenu();
             break;
-        case 16:
+        case kMenuSound:
             ccMenu->SoundMenu();
             break;
-        case 17:
+        case kMenuReset:
             ccMenu->ResetMenu();
             break;
-        case 18:
+        case kMenuDataDrainDemo:
             ccMenu->DataDrainDemoMenu();
             break;
-        case 19:
+        case kMenuVoice:
             ccMenu->VoiceMenu();
             break;
-        case 20:
+        case kMenuStrwin:
             ccMenu->StrwinMenu();
             break;
-        case 21:
+        case kMenuSpc:
 
             ccMenu->SpcMenu();
             break;
-        case 22:
+        case kMenuPc:
             ccMenu->PcMenu();
             break;
-        case 23:
+        case kMenuNpc:
             ccMenu->NpcMenu();
             break;
-        case 24:
+        case kMenuVender:
             ccMenu->VenderMenu();
             break;
-        case 25:
+        case kMenuRecorder:
             ccMenu->RecorderMenu();
             break;
-        case 26:
+        case kMenuFairyshop:
             ccMenu->FairyshopMenu();
             break;
-        case 27:
+        case kMenuBreeder:
             ccMenu->BreederMenu();
             break;
-        case 28:
+        case kMenuGate:
             ccMenu->GateMenu();
             break;
-        case 29:
+        case kMenuGetItem:
             ccMenu->GetItemMenu();
             break;
-        case 30:
+        case kMenuReplaceItem:
             ccMenu->ReplaceItemMenu();
             break;
-        case 32:
+        case kMenuItemBox:
             ccMenu->ItemBoxMenu();
             break;
-        case 33:
+        case kMenuTrapBox:
             ccMenu->TrapBoxMenu();
             break;
-        case 34:
+        case kMenuItemObj:
             ccMenu->ItemObjMenu();
             break;
-        case 35:
+        case kMenuTrapObj:
             ccMenu->TrapObjMenu();
             break;
-        case 36:
+        case kMenuSymbol:
             ccMenu->SymbolMenu();
             break;
-        case 37:
+        case kMenuVirus:
             ccMenu->VirusMenu();
             break;
-        case 38:
+        case kMenuItemIdol:
             ccMenu->ItemIdolMenu();
             break;
-        case 39:
+        case kMenuTimeIdol:
             ccMenu->TimeIdolMenu();
             break;
-        case 40:
+        case kMenuFountain:
             ccMenu->FountainMenu();
             break;
-        case 41:
+        case kMenuFountain2:
             ccMenu->FountainMenu2();
             break;
-        case 42:
+        case kMenuFountain3:
             ccMenu->FountainMenu3();
             break;
-        case 43:
+        case kMenuFood:
             ccMenu->FoodMenu();
             break;
-        case 44:
+        case kMenuNorainu:
             ccMenu->NorainuMenu();
             break;
-        case 45:
+        case kMenuOtonainu:
             ccMenu->OtonainuMenu();
             break;
-        case 46:
+        case kMenuInu:
             ccMenu->InuMenu();
             break;
-        case 47:
+        case kMenuTalk:
 
             ccMenu->TalkMenu();
             break;
-        case 48:
+        case kMenuTrade:
             ccMenu->TradeMenu();
             break;
-        case 49:
+        case kMenuTradeSub:
             ccMenu->TradeSubMenu();
             break;
-        case 50:
+        case kMenuPresent:
             ccMenu->PresentMenu();
             break;
-        case 51:
+        case kMenuSell:
             ccMenu->SellMenu();
             break;
-        case 52:
+        case kMenuBuy:
             ccMenu->BuyMenu();
             break;
-        case 53:
+        case kMenuRecord:
             ccMenu->RecordMenu();
             break;
-        case 54:
+        case kMenuItemDeposit:
             ccMenu->ItemDepositMenu();
             break;
-        case 55:
+        case kMenuItemDraw:
             ccMenu->ItemDrawMenu();
             break;
-        case 56:
+        case kMenuBreeding:
             ccMenu->BreedingMenu();
             break;
-        case 57:
+        case kMenuGtRandom:
             ccMenu->GtRandomMenu();
             break;
-        case 58:
+        case kMenuGtNew:
             ccMenu->GtNewMenu();
             break;
-        case 59:
+        case kMenuGtList:
             ccMenu->GtListMenu();
             break;
-        case 60:
+        case kMenuGtRecord:
             ccMenu->GtRecordMenu();
             break;
-        case 61:
+        case kMenuGtTown:
             ccMenu->GtTownMenu();
             break;
-        case 62:
+        case kMenuGtHack:
             ccMenu->GtHackMenu();
             break;
-        case 63:
+        case kMenuEquipment:
 
             ccMenu->EquipmentMenu();
             break;
-        case 64:
+        case kMenuEquipStatus:
             ccMenu->EquipStatusMenu();
             break;
-        case 65:
+        case kMenuTarget:
 
             ccMenu->TargetMenu();
             break;
-        case 66:
+        case kMenuDataDrain:
             ccMenu->DataDrainMenu();
             break;
-        case 67:
+        case kMenuDataDrainSub:
             ccMenu->DataDrainSubMenu();
             break;
-        case 74:
+        case kMenuStream:
             ccMenu->StreamMenu();
             break;
-        case 68:
+        case kMenuPartyIn:
 
             ccMenu->PartyInMenu();
             break;
-        case 69:
+        case kMenuPartyOut:
             ccMenu->PartyOutMenu();
             break;
-        case 70:
+        case kMenuPartyDisband:
             ccMenu->PartyDisbandMenu();
             break;
-        case 71:
+        case kMenuChat1:
 
             ccMenu->ChatMenu1();
             break;
-        case 72:
+        case kMenuChat2:
             ccMenu->ChatMenu2();
             break;
-        case 73:
+        case kMenuChat3:
             ccMenu->ChatMenu3();
             break;
-        case 75:
+        case kMenuPersonalT:
 
             ccMenu->PersonalMenuT();
             break;
-        case 76:
+        case kMenuPartyT:
             ccMenu->PartyMenuT();
             break;
-        case 77:
+        case kMenuPartyInT:
             ccMenu->PartyInMenuT();
             break;
-        case 78:
+        case kMenuGateT:
             ccMenu->GateMenuT();
             break;
-        case 79:
+        case kMenuGtNewT:
             ccMenu->GtNewMenuT();
             break;
-        case 80:
+        case kMenuPersonalTS:
 
             ccMenu->PersonalMenuTS();
             break;
-        case 81:
+        case kMenuSkillT:
             ccMenu->SkillMenuT();
             break;
-        case 82:
+        case kMenuTargetT:
             ccMenu->TargetMenuT();
             break;
-        case 83:
+        case kMenuChatT:
             ccMenu->ChatMenuT();
             break;
-        case 84:
+        case kMenuItemBoxT:
             ccMenu->ItemBoxMenuT();
             [[fallthrough]];
-        case 85:
+        case kMenuItemBoxT2:
             ccMenu->ItemBoxMenuT();
             break;
 
-        case 86:
+        case kMenuTransField:
             ccMenu->TransFieldMenu();
             break;
-        case 87:
+        case kMenuAreaInfo:
 
             ccMenu->AreaInfoMenu();
             break;
-        case 88:
+        case kMenuGusoRace:
             ccMenu->GusoRaceMenu();
             break;
-        case 89:
+        case kMenuGusoRecord:
             ccMenu->GusoRecordMenu();
             break;
-        case 90:
+        case kMenuRegistNpc:
             ccMenu->RegistNpcMenu();
             break;
-        case 91:
+        case kMenuRegist:
             ccMenu->RegistMenu();
             break;
         }
@@ -4776,19 +4772,19 @@ void ccMenuCtrl::SystemMenu()
         ccChangeCmndTarget(0);
         bgStatus = 1;
         switch (menu) {
-        case 2:
+        case kMenuPersonalDungeon:
             if ((worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9) && (game->inBattle || !eventMng->CheckOperate(14, 1))) {
                 reverseHead |= 0x80;
             }
             break;
-        case 1:
+        case kMenuPersonalField:
             if (game->inBattle || !eventMng->CheckOperate(14, 1)) {
                 reverseHead |= 0x80;
             }
             break;
         }
 
-        if (menu != 12) {
+        if (menu != kMenuOption) {
             if (plw.pw->condition.dead) {
                 reverseHead |= 7;
             }
@@ -4811,7 +4807,7 @@ void ccMenuCtrl::SystemMenu()
         break;
     case 1:
         Select(0, 0, 1);
-        if (menu != 12 && (game->field == 8 || game->field == 13) && ml->select == 6 && (ccSys->pad[0].push & saveData->assignPADok)) {
+        if (menu != kMenuOption && (game->field == 8 || game->field == 13) && ml->select == 6 && (ccSys->pad[0].push & saveData->assignPADok)) {
             ccSeOn(20);
             break;
         }
@@ -4826,7 +4822,7 @@ void ccMenuCtrl::SystemMenu()
             }
         }
         else if (i == saveData->assignPADok) {
-            if (menu != 12) {
+            if (menu != kMenuOption) {
                 if ((ml->select == 0 || ml->select == 1 || ml->select == 2) && plw.pw->condition.dead) {
                     menuStatus = 3;
                     proccess++;
@@ -4869,14 +4865,14 @@ void ccMenuCtrl::SystemMenu()
         sel = ml->select;
         str = 0;
         switch (menu) {
-        case 0:
+        case kMenuPersonalTown:
             if (sel >= 7) {
                 sel = 8;
             }
 
             str = personalMenuHelp[sel];
             break;
-        case 1:
+        case kMenuPersonalField:
             if (sel == 6) {
                 sel = 9;
             }
@@ -4886,14 +4882,14 @@ void ccMenuCtrl::SystemMenu()
 
             str = personalMenuHelp[sel];
             break;
-        case 2:
+        case kMenuPersonalDungeon:
             if (sel >= 6) {
                 sel = 9;
             }
 
             str = personalMenuHelp[sel];
             break;
-        case 12:
+        case kMenuOption:
             if (sel < 0) {
                 sel = 0;
             }
@@ -5071,8 +5067,8 @@ void ccMenuCtrl::ChatMenu()
                     if (cmnd) {
                         if (y == ml->select) {
                             chatMember = ml->select;
-                            menuList[kChatMemberMenu].select = 0;
-                            ChangeMenu(kChatMemberMenu);
+                            menuList[kMenuChat1].select = 0;
+                            ChangeMenu(kMenuChat1);
                             break;
                         }
                         y++;
@@ -5174,8 +5170,8 @@ void ccMenuCtrl::ChatMenu()
                     if (cmnd) {
                         if (y == ml->select) {
                             chatMember = ml->select;
-                            menuList[kChatMemberMenu].select = 0;
-                            ChangeMenu(kChatMemberMenu);
+                            menuList[kMenuChat1].select = 0;
+                            ChangeMenu(kMenuChat1);
                             break;
                         }
                         y++;
@@ -5587,9 +5583,9 @@ void ccMenuCtrl::ChatMenu1()
             y = 0;
             switch (chatAction) {
             case 11:
-                menuList[kChatTargetMenu].select = 0;
-                menuList[kChatTargetMenu].dy = 0;
-                ChangeMenu(kChatTargetMenu);
+                menuList[kMenuChat3].select = 0;
+                menuList[kMenuChat3].dy = 0;
+                ChangeMenu(kMenuChat3);
                 break;
             case 16: {
                 ccChar* cmnd;
@@ -5652,9 +5648,9 @@ void ccMenuCtrl::ChatMenu1()
                 break;
             }
             case 5:
-                menuList[kChatSkillMenu].select = 0;
-                menuList[kChatSkillMenu].dy = 0;
-                ChangeMenu(kChatSkillMenu);
+                menuList[kMenuChat2].select = 0;
+                menuList[kMenuChat2].dy = 0;
+                ChangeMenu(kMenuChat2);
                 break;
             case 20: {
                 ccChar* cmnd;
@@ -5663,7 +5659,7 @@ void ccMenuCtrl::ChatMenu1()
                     if (cmnd) {
                         if (chatMember == y) {
                             equipSpcNum = cmnd->base->id;
-                            ChangeMenu(63);
+                            ChangeMenu(kMenuEquipment);
                             firstTime = 1;
                             break;
                         }
@@ -5834,7 +5830,7 @@ void ccMenuCtrl::ChatMenu2()
                     }
                     else {
                         chatSkill = sl[ml->select];
-                        ChangeMenu(kChatTargetMenu);
+                        ChangeMenu(kMenuChat3);
                         break;
                     }
                 }
@@ -6180,7 +6176,7 @@ void ccMenuCtrl::SkillMenu()
                     break;
                 }
 
-                ChangeMenu(65);
+                ChangeMenu(kMenuTarget);
                 break;
             }
         }
@@ -6246,7 +6242,7 @@ void ccMenuCtrl::SkillMenuDisp()
 
     ml = &menuList[menu];
     cmnd = 0;
-    if (menu == 72) {
+    if (menu == kMenuChat2) {
         int y;
         int i;
 
@@ -6348,7 +6344,7 @@ void ccMenuCtrl::SkillMenuDisp()
                     reverseHead |= 1 << i;
 
                     // Menu 72: an ordered member can still use most skills
-                    if (menu == 72 && sl[i] != 180) {
+                    if (menu == kMenuChat2 && sl[i] != 180) {
                         if (game->inBattle) {
                             reverseHead &= ~(1 << i);
                         }
@@ -6440,7 +6436,7 @@ void ccMenuCtrl::ItemMenu()
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -6508,7 +6504,7 @@ void ccMenuCtrl::ItemMenu()
                     break;
                 }
                 else if (useful == 1) {
-                    ChangeMenu(65);
+                    ChangeMenu(kMenuTarget);
                     break;
                 }
             }
@@ -6628,7 +6624,7 @@ void ccMenuCtrl::ItemMenuDisp()
 
     ml = &menuList[menu];
     cmnd = 0;
-    if (menu == 31) {
+    if (menu == kMenuItemStatus) {
         int y;
         int i;
 
@@ -6767,7 +6763,7 @@ void ccMenuCtrl::ItemMenuDisp()
             il = &itlist[i];
             if (il->category >= 0 && ml->dy <= i) {
                 ccKanjiStrcat(str, ccGetItemName(il), 16);
-                if (menu == 5) {
+                if (menu == kMenuItem) {
                     rh = 0;
                     useful = ccCheckItemUseful(il->category, il->id);
                     if (!useful) {
@@ -6839,7 +6835,7 @@ void ccMenuCtrl::ItemMenuDisp()
                     itemIcon->SetAlpha(kanjiAlpha);
                     font->SetAlpha(kanjiAlpha);
                 }
-                else if (menu == 55 || menu == 54) {
+                else if (menu == kMenuItemDraw || menu == kMenuItemDeposit) {
                     if (reverseHead & (1 << (i - ml->dy))) {
                         if (exceptionDisp == 1) {
                             settingKanji[ski]->SetColor(0);
@@ -6876,7 +6872,7 @@ void ccMenuCtrl::ItemMenuDisp()
                 itemIcon->MakePacket(ccGetItemIcon(il->category, il->id), 1);
                 settingKanji[ski]->SetPos(67.0f, y);
                 settingKanji[ski]->MakePacket(kn, 1);
-                if (menu == 51) {
+                if (menu == kMenuSell) {
                     x = 187;
                     font->SetPos(x, y);
                     font->MakeNum(0, 7, ccGetItemPrice(il->category, il->id) / 2);
@@ -7020,7 +7016,7 @@ void ccMenuCtrl::ImportantItemMenu()
                     break;
                 }
                 else if (useful == 1) {
-                    ChangeMenu(65);
+                    ChangeMenu(kMenuTarget);
                     break;
                 }
             }
@@ -7397,7 +7393,7 @@ void ccMenuCtrl::ThrowItemMenu()
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -7880,7 +7876,7 @@ void ccMenuCtrl::TargetMenu()
 
                 plw.pw->SP = sp;
                 itemNum = sid;
-                ChangeMenu(66);
+                ChangeMenu(kMenuDataDrain);
                 break;
             }
 
@@ -8898,7 +8894,7 @@ void ccMenuCtrl::DataDrainMenu()
     }
 
         cmndTargetFix = 0;
-        ChangeMenu(67);
+        ChangeMenu(kMenuDataDrainSub);
         break;
     }
 }
@@ -8908,7 +8904,7 @@ void ccMenuCtrl::DataDrainSubMenu()
     if (drainItemCnt) {
         drainItemCnt--;
         itemNum = drainItem[drainItemCnt];
-        ChangeMenu(29);
+        ChangeMenu(kMenuGetItem);
     }
     else {
         CloseMenu();
@@ -9340,7 +9336,7 @@ void ccMenuCtrl::StatusMenu()
                 }
 
                 ccMsg->Close();
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -9348,7 +9344,7 @@ void ccMenuCtrl::StatusMenu()
             ccSeOn(18);
             temp[0] = ml->page;
             ccMsg->Close();
-            ChangeMenu(31);
+            ChangeMenu(kMenuItemStatus);
             break;
         }
 
@@ -10100,7 +10096,7 @@ void ccMenuCtrl::EquipmentMenu()
             info:
                 ccMsg->Close();
                 ccSeOn(18);
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
             }
         }
         break;
@@ -13354,11 +13350,11 @@ void ccMenuCtrl::BreederMenu()
                     proccess++;
                 }
                 else if (ml->select == 1) {
-                    ChangeMenu(88);
+                    ChangeMenu(kMenuGusoRace);
                     ccMsg->Close();
                 }
                 else {
-                    ChangeMenu(89);
+                    ChangeMenu(kMenuGusoRecord);
                     ccMsg->Close();
                 }
             }
@@ -13463,14 +13459,14 @@ void ccMenuCtrl::GetItemMenu()
         proccess++;
         break;
     case 4:
-        if (ml->prev == 67) {
+        if (ml->prev == kMenuDataDrainSub) {
             if (waitCount++ > 6) {
                 BackMenu();
             }
         }
         else {
             CloseMenu();
-            if (ml->prev == 84) {
+            if (ml->prev == kMenuItemBoxT) {
                 panelStatus = 3;
             }
             if (ml->prev == -1) {
@@ -13524,7 +13520,7 @@ void ccMenuCtrl::GetItemMenu()
         }
         break;
     case 15:
-        if (ml->prev == 67) {
+        if (ml->prev == kMenuDataDrainSub) {
             if (waitCount++ > 6) {
                 BackMenu();
             }
@@ -13565,7 +13561,7 @@ void ccMenuCtrl::GetItemMenu()
             else {
                 ccMsg->Close();
                 trapNum = itemNum;
-                ChangeMenu(30);
+                ChangeMenu(kMenuReplaceItem);
             }
         }
         break;
@@ -13593,7 +13589,7 @@ void ccMenuCtrl::GetItemMenu()
         }
         break;
     case 25:
-        if (ml->prev == 67) {
+        if (ml->prev == kMenuDataDrainSub) {
             if (waitCount++ > 6) {
                 BackMenu();
             }
@@ -13707,7 +13703,7 @@ void ccMenuCtrl::ReplaceItemMenu()
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -13824,8 +13820,8 @@ void ccMenuCtrl::ReplaceItemMenu()
         break;
     case 7:
         if (waitCount++ > 8) {
-            if (mlPrev->prev == 67) {
-                ChangeMenu(67);
+            if (mlPrev->prev == kMenuDataDrainSub) {
+                ChangeMenu(kMenuDataDrainSub);
             }
             else {
                 CloseMenu();
@@ -13931,8 +13927,8 @@ void ccMenuCtrl::ReplaceItemMenu()
         break;
     case 15:
         if (waitCount++ > 8) {
-            if (mlPrev->prev == 67) {
-                ChangeMenu(67);
+            if (mlPrev->prev == kMenuDataDrainSub) {
+                ChangeMenu(kMenuDataDrainSub);
             }
             else {
                 CloseMenu();
@@ -14003,7 +13999,7 @@ void ccMenuCtrl::ItemStatusMenu()
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -14098,7 +14094,7 @@ void ccMenuCtrl::ItemBoxMenu()
         AddItemBoxCount(saveData);
 
         ccSpcMessageOpenTreasureBox();
-        ChangeMenu(29);
+        ChangeMenu(kMenuGetItem);
         break;
     }
 }
@@ -14181,7 +14177,7 @@ void ccMenuCtrl::TrapBoxMenu()
         itemNum = AreaItem(itemNum, 2);
 
         AddItemBoxCount(saveData);
-        ChangeMenu(29);
+        ChangeMenu(kMenuGetItem);
         break;
     }
 }
@@ -14273,7 +14269,7 @@ void ccMenuCtrl::VirusMenu()
         if (itemNum < 0) {
             itemNum = 0xF0000;
         }
-        ChangeMenu(29);
+        ChangeMenu(kMenuGetItem);
         break;
     }
 }
@@ -14333,7 +14329,7 @@ void ccMenuCtrl::ItemObjMenu()
                 StillOn();
             }
             itemNum = AreaItem(itemNum, 3);
-            ChangeMenu(29);
+            ChangeMenu(kMenuGetItem);
         }
         break;
     }
@@ -14431,7 +14427,7 @@ void ccMenuCtrl::TrapObjMenu()
         itemNum = AreaItem(itemNum, 3);
 
         AddItemObjCount(saveData);
-        ChangeMenu(29);
+        ChangeMenu(kMenuGetItem);
         break;
     }
 }
@@ -14475,7 +14471,7 @@ void ccMenuCtrl::ItemIdolMenu()
         drainItem[2] = AreaItem(itemNum, 4);
         drainItem[1] = AreaItem(-1, 5);
         drainItem[0] = AreaItem(-1, 5);
-        ChangeMenu(67);
+        ChangeMenu(kMenuDataDrainSub);
         break;
     }
 }
@@ -14600,7 +14596,7 @@ void ccMenuCtrl::TimeIdolMenu()
     case 3:
 
         if (ccMsg->Check(0)) {
-            ChangeMenu(67);
+            ChangeMenu(kMenuDataDrainSub);
         }
         break;
     }
@@ -14642,7 +14638,7 @@ void ccMenuCtrl::FountainMenu()
                 CloseMenu();
             }
             else {
-                ChangeMenu(41);
+                ChangeMenu(kMenuFountain2);
             }
         }
         else if (i == saveData->assignPADcancel) {
@@ -14709,7 +14705,7 @@ void ccMenuCtrl::FountainMenu2()
         if (ccSys->pad[0].push & 0x10) {
             ccSeOn(18);
             itemNum = (il->category << 16) | il->id;
-            ChangeMenu(64);
+            ChangeMenu(kMenuEquipStatus);
             break;
         }
 
@@ -14724,7 +14720,7 @@ void ccMenuCtrl::FountainMenu2()
             itemNum = (il->category << 16) | il->id;
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
-            ChangeMenu(42);
+            ChangeMenu(kMenuFountain3);
         }
 
         m.emode = 0x100;
@@ -15149,7 +15145,7 @@ void ccMenuCtrl::FountainMenu3()
         break;
     case 17:
         if (waitCount++ > 6) {
-            ChangeMenu(67);
+            ChangeMenu(kMenuDataDrainSub);
         }
         break;
     }
@@ -15278,7 +15274,7 @@ void ccMenuCtrl::FoodMenu()
         }
 
         AddFoodCount(saveData, Low16(itemNum));
-        ChangeMenu(29);
+        ChangeMenu(kMenuGetItem);
         break;
     }
 }
@@ -16502,7 +16498,7 @@ void ccMenuCtrl::TradeMenu()
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -16520,7 +16516,7 @@ void ccMenuCtrl::TradeMenu()
             temp[0] = il->num;
             menuStatus = 3;
             ml->index = 0;
-            ChangeMenu(49);
+            ChangeMenu(kMenuTradeSub);
             break;
         }
 
@@ -16723,7 +16719,7 @@ void ccMenuCtrl::TradeSubMenu()
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -17898,7 +17894,7 @@ void ccMenuCtrl::PresentMenu()
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -18426,7 +18422,7 @@ void ccMenuCtrl::SellMenu()
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -18738,7 +18734,7 @@ void ccMenuCtrl::BuyMenu()
             if ((*il >> 16) >= 0 && (*il >> 16) < 10) {
                 ccSeOn(18);
                 itemNum = *il;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -19687,7 +19683,7 @@ void ccMenuCtrl::ItemDepositMenu()
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -20020,7 +20016,7 @@ void ccMenuCtrl::ItemDrawMenu()
             if (il->category >= 0 && il->category < 10) {
                 ccSeOn(18);
                 itemNum = (il->category << 16) | il->id;
-                ChangeMenu(64);
+                ChangeMenu(kMenuEquipStatus);
                 break;
             }
         }
@@ -20709,7 +20705,7 @@ void ccMenuCtrl::GtRandomMenu()
             if (!CheckProtect(saveData, info->code) && info->server == game->GetServer()
                 && (info->protect[1] || info->protect[3] || info->protect[5] || info->protect[7])) {
                 cmndTargetPrev->EntryAffect(plw.pw, 0, 0, 0, 0);
-                ChangeMenu(62);
+                ChangeMenu(kMenuGtHack);
                 break;
             }
         }
@@ -21057,7 +21053,7 @@ void ccMenuCtrl::GtNewMenu()
             if (!CheckProtect(saveData, info->code) && info->server == game->GetServer()
                 && (info->protect[1] || info->protect[3] || info->protect[5] || info->protect[7])) {
                 cmndTargetPrev->EntryAffect(plw.pw, 0, 0, 0, 0);
-                ChangeMenu(62);
+                ChangeMenu(kMenuGtHack);
                 break;
             }
         }
@@ -21206,7 +21202,7 @@ void ccMenuCtrl::GtNewMenuDisp()
 
     ml = &menuList[menu];
     yb = 32;
-    if (menu == 79) {
+    if (menu == kMenuGtNewT) {
         yb = 16;
     }
 
@@ -21889,7 +21885,7 @@ void ccMenuCtrl::GtListMenu()
             if (!CheckProtect(saveData, info->code) && info->server == game->GetServer()
                 && (info->protect[1] || info->protect[3] || info->protect[5] || info->protect[7])) {
                 cmndTargetPrev->EntryAffect(plw.pw, 0, 0, 0, 0);
-                ChangeMenu(62);
+                ChangeMenu(kMenuGtHack);
                 break;
             }
         }
@@ -22201,7 +22197,7 @@ void ccMenuCtrl::GtRecordMenu()
             if (!CheckProtect(saveData, info->code) && info->server == game->GetServer()
                 && (info->protect[1] || info->protect[3] || info->protect[5] || info->protect[7])) {
                 cmndTargetPrev->EntryAffect(plw.pw, 0, 0, 0, 0);
-                ChangeMenu(62);
+                ChangeMenu(kMenuGtHack);
                 break;
             }
         }
@@ -23970,7 +23966,7 @@ void ccMenuCtrl::SkillMenuT()
                 ccEvVoiceStop();
                 ccSeOn(18);
                 ccMsg->Close();
-                ChangeMenu(82);
+                ChangeMenu(kMenuTargetT);
             }
             else {
                 ccSeOn(20);
@@ -24196,7 +24192,7 @@ void ccMenuCtrl::ItemBoxMenuT()
             em = evMsgTblM1[4];
         }
 
-        if (menu == 84) {
+        if (menu == kMenuItemBoxT) {
             OpenEvMsg(EvMsgAt(em, 16), em[16].name, 4, 16);
         }
         else {
@@ -24240,7 +24236,7 @@ void ccMenuCtrl::ItemBoxMenuT()
     case 3:
         itemNum = AreaItem(itemNum, 0);
         AddItemBoxCount(saveData);
-        ChangeMenu(29);
+        ChangeMenu(kMenuGetItem);
         break;
     }
 }
@@ -24731,7 +24727,7 @@ void ccMenuCtrl::GusoRaceMenu()
                 itemNum = il->category << 16 | il->id;
             }
 
-            ChangeMenu(29);
+            ChangeMenu(kMenuGetItem);
         }
         break;
     case 50: {

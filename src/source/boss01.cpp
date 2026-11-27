@@ -103,7 +103,7 @@ inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 20;
     m->streamFlag = 1 << n;
-    m->openReqNum = 0x104A;
+    m->openReqNum = kMenuOpenNoWindow | kMenuStream;
     m->mode = 0;
     m->firstTime = 1;
 }
