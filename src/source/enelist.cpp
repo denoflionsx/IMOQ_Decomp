@@ -251,7 +251,7 @@ static int enemyList46[] = {
     84,  174, 264, 75,  191, 47,  94,  244, 96,  96,  191, 58,  58,  112, 112, 75,  34,  78,  78,  47,  238, 302, 302, 191, 75,  238,
 };
 
-ccEnemyList ccEnemyListInfo[ENEMY_LIST_SERVER_COUNT][ENEMY_LIST_CATEGORY_COUNT] = {
+ccEnemyList ccEnemyListInfo[imoq::kServerCount][ENEMY_LIST_CATEGORY_COUNT] = {
     {
         { enemyList00, sizeof(enemyList00) / sizeof(*enemyList00) },
         { enemyList01, sizeof(enemyList01) / sizeof(*enemyList01) },
