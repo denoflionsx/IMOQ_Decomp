@@ -1546,8 +1546,6 @@ void ccSPC::Wakeup(int playerOnly)
         num = 1;
     }
 
-    // The early continue matters: with Infection's nested test, MWCC's optimizer keeps the
-    // dead case labels of ResetArmsEffect's switch and no longer turns num into a movn.
     for (i = 0; i < num; i++) {
         spcID = GetSpcID(i);
         if (spcID == -1) {

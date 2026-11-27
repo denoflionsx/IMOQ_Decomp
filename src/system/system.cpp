@@ -583,7 +583,7 @@ void ccSystem::SetScreenModeMain()
 
     buffer.size = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
     fbuffAdrs[0] = 0;
-    fbuffAdrs[1] = adrs = buffer.size; // FAKEMATCH: retains the first framebuffer address in the cursor
+    fbuffAdrs[1] = adrs = buffer.size;
     adrs = ccGetFramePageNum(fbuffType, screenW, fh);
     buffer.adrs = adrs * 64;
 

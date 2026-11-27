@@ -3634,7 +3634,6 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    // FAKEMATCH
                     ch = 0;
                 }
 
@@ -8146,7 +8145,6 @@ void ccRegisterEventMng(int flag)
         }
     }
 
-    // FAKEMATCH: force ccSpcManager.registryNum load before eventMng
     int n = *(volatile int*)&ccSpcManager.registryNum;
     eventMng->registNpcNum += n;
 

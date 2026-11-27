@@ -94,7 +94,6 @@ int sceSifRebootIop(const char* img)
         end++;
     }
 
-    // FAKEMATCH: association
     if ((upointer)end + sizeof("rom0:UDNL ") - (upointer)img > sizeof(args)) {
         scePrintf("too long parameter '%s'\n", img);
         return 0;

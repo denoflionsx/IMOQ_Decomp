@@ -10,7 +10,8 @@ import tomllib
 from functools import cache
 from pathlib import Path
 
-from tools.buildtools.elf_patcher import read_elf
+from tools.build_iso import DEFAULT_ISOS
+from tools.buildtools.extract_images import read_first_load_segment
 from tools.setup import PS2DEV_PREFIX, toolchain_exe
 
 
@@ -66,7 +67,7 @@ class NinjaWriter:
         self.output.write('default ' + ' '.join(self._escape_path(p) for p in self._as_list(paths)) + '\n')
 
 SEGMENT_ALIGNMENT = 0x80
-QUARANTINE_ISO = Path('Dot Hack Part 4 - Quarantine (USA).iso')
+QUARANTINE_ISO = Path(DEFAULT_ISOS['quarantine'])
 
 # Optimal bug-free PS2 Emotion Engine (R5900) flags using ps2dev GCC 15.2 (N32 ABI).
 COMMON_ARCH_FLAGS = (
@@ -138,8 +139,7 @@ def extract_fonts(layout):
             'Place the retail Quarantine ISO in the repository root to extract font bitmaps.'
         )
 
-    retail = read_elf(elf_bytes)
-    rom_data = retail.get_segment(0).data()
+    rom_data = read_first_load_segment(elf_bytes)
     vubins = {}
     for symbol, font in layout['fonts'].items():
         unit = f'vu/{symbol}'
@@ -462,7 +462,6 @@ def configure(clean=False):
             'build_iso',
             [main_elf, *prg_outputs, *repacked_assets],
             implicit=['tools/build_iso.py'],
-            variables={'main_elf': main_elf},
         )
         ninja.build('repack', 'phony', repacked_assets)
         ninja.build('elf', 'phony', [main_elf, *prg_outputs])

@@ -1652,7 +1652,7 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         x = 160 - x;
         y = fobj2[water]->wp[1] / 300.0f;
 
-        for (i = 0; i < 9; i++) { // FAKEMATCH
+        for (i = 0; i < 9; i++) {
             minimap->SetDrawPos(x + (int)(subx - 80) - 9 + posofs[i * 2], y + suby - 9 + posofs[i * 2 + 1]);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
@@ -1914,7 +1914,7 @@ static inline void MiniMapCellIndices(float x, float y, int& subx, int& suby)
     suby = static_cast<int>(y);
 }
 
-// FAKEMATCH: each draw call scales the coordinates again.
+// each draw call scales the coordinates again.
 static inline const volatile int& MiniMapDrawCoordinate(const int& coordinate)
 {
     return coordinate;

@@ -1,6 +1,6 @@
 # Build, Architecture, and Verification
 
-Follow the setup commands in [README.md](../README.md). `python configure.py` extracts the font images from the Quarantine ISO (via [tools/buildtools/extract_images.py](../tools/buildtools/extract_images.py) and [config/layout.toml](../config/layout.toml)) and generates `build.ninja`. Re-run `python configure.py` whenever `config/layout.toml` or `configure.py` changes.
+Follow the setup commands in [README.md](../README.md). `python configure.py` extracts the font images from `quarantine.iso` (via [tools/buildtools/extract_images.py](../tools/buildtools/extract_images.py) and [config/layout.toml](../config/layout.toml)) and generates `build.ninja` using Python stdlib only (no third-party Python packages required). Re-run `python configure.py` whenever [config/layout.toml](../config/layout.toml) or [configure.py](../configure.py) changes.
 
 ## Modern PS2SDK Toolchain
 
@@ -12,7 +12,7 @@ The `IMOQ` branch drops Metrowerks CodeWarrior matching in favor of the modern `
 
 ## Overlay & Memory Layout
 
-[configure.py](../configure.py) generates a GNU LD linker script (`build/IMOQ.ld`) from [config/layout.toml](../config/layout.toml) that links the resident main program (`0x00100000`) and all four `MWo3` overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) in one pass at a shared overlay base address:
+[configure.py](../configure.py) generates a GNU LD linker script (`build/link.ld`) from [config/layout.toml](../config/layout.toml) that links the resident main program (`0x00100000`) and all four `MWo3` overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) in one pass at a shared overlay base address:
 
 - `source/mpeg`, `source/stfroll`, and `source/srdata` reside in `main` so Vol. 1–3 staff rolls and Vol. 2–4 opening FMVs can play during Desktop-to-Desktop volume transitions without overlay conflicts.
 - [tools/buildtools/extract_images.py](../tools/buildtools/extract_images.py) validates every `MWo3` header, writes `build/DATA/*.PRG`, strips overlay/DVP sections via `objcopy`, and outputs the single-`PT_LOAD` bootable PS2 ELF (`build/SLUS_205.64`, leaving ~25 MiB of free `ccHeap` out of 32 MiB EE RAM).
@@ -40,6 +40,6 @@ Run `python tools/verify_superrom.py` after `ninja iso`. It verifies:
 2. ECMA-119 ISO9660 compliance (PVD, terminator, sorted directory records, sector alignment, DVD-9 size cap, `SYSTEM.CNF`, byte-exact match of all 12 built files on the ISO, absence of redundant `STR1.BIN`/`STR2.BIN`, and all 40 critical 4-volume assets).
 3. In-bounds + Standard LZ4 Frame magic verification across all 1,072 `DATA.BIN` entries, full LZ4 decompression + CCS magic checks on `TITLE1..4.CCS`, `STFROLL1..3.CCS`, and `ENDING.CCS`, all 6 `STREAM/*.BIN` banks (including Gate Hacking `str7000Tbl*`), and full LZ4 decompression + dual-audio CCS (`voice=0` JP + `voice=1` EN) verification across Vol. 1–4.
 4. In-bounds verification of all 16 `VOICE`/`VOICE_E` banks across Vol. 1–4 plus full population of all Vol. 1–4 dialogue (`evMsgTbl*`) and subtitle (`evStrMsgTbl`) tables.
-5. Modern C++20 codebase cleanliness (zero `#line`, zero `__MWERKS__`, zero `DroppedDouble`, zero obsolete `#pragma`, zero function-local struct/class definitions).
+5. Modern C++20 codebase cleanliness (zero `#line`, zero `__MWERKS__`, zero `DroppedDouble`, zero obsolete `#pragma`, zero `FAKEMATCH` comments, zero function-local struct/class definitions).
 
 In addition to static verification, `build/IMOQ.iso` has been tested live end-to-end in an instrumented PCSX2 fork (`scph39001.bin` BIOS) covering cold boot, LZ4-HC `DATA.BIN` + all 6 dual-audio `STREAM/*.BIN` banks (including DVD-9 high-LBA reads past the 2,298,496-sector DVD-5 boundary), 3D Mac Anu (`GCMN.PRG`), memory card format/save/load, all four volume TOPPAGEs (`ver. 2.75`, `2.90`, `3.02`, `3.65`), all four finales and staff rolls (`STFROLL1..3.CCS` + 3D `ENDING.CCS`), all three automatic volume transitions (`OPENING2..4.PSS` + `ConvGame`), Vol. 1–4 Clear Save reload auto-conversion, and Vol. 4 post-game (`M416`).

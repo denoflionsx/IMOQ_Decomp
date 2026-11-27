@@ -1,10 +1,9 @@
-# Contributing
+# Contributing (`IMOQ` Super-ROM Branch)
 
-Land shared changes on the earliest applicable branch, then rebase descendants in order: infection → mutation → outbreak → quarantine. Check `git status` before edits and preserve unrelated work. Commit source and configuration only. Keep disc files, downloaded tools and generated output local.
+This branch builds the unified 4-in-1 `.hack//IMOQ` PlayStation 2 Super-ROM (`build/IMOQ.iso`) from the Quarantine engine baseline using a modern `ps2dev` GCC 15.2 / C++20 R5900 toolchain. Matching retail MWCC codegen is **not** a goal on this branch.
 
-- Run `ninja` before and after edits. All five retail hashes must pass. For structural or layout changes run both shift checks in [docs/build.md](docs/build.md). Preserve the modern GCC target. Keep verification in the existing build and shift checker.
-- Compile every unit from source. Use linked symbols for pointers and boundaries. Preserve evidenced names, types, scope, field access and declaration order. Keep assembly fallbacks, absolute VRAM addresses and edits to generated binaries out of fixes.
-- Retain the initial `#line 2 "<path>"` in MWCC files. Avoid bare line directives, blank-line padding, `name_counter` and DWARF-only stubs. This release uses the patched 3.0b38 compiler. Keep `stale_hascall` overrides out of new code.
-- Mark artificial matching constructs with `// FAKEMATCH` and explain non-obvious cases. Replace them when a natural equivalent matches. Use `include/types.h` for portable widths, pointers and array assignment. Guard MWCC-specific code and layout checks with `__MWERKS__` and old GCC constraints with `__GNUC__ < 3`.
-- Follow `.clang-format` (clang-format 18+, four spaces, Stroustrup braces, pointer stars with the type). Keep bodies multiline and wrapped call arguments one per line with the closing parenthesis on its own line. Allow up to 185 columns for conditions and 190 for call-less statements. Disable formatting around MWCC asm.
-- Keep includes, types, externs, data, prototypes and functions in order. Preserve field offsets, type sizes, license notices and matching annotations. Use `//` to explain formats, hardware or non-obvious behavior.
+- Commit source and configuration only. Never commit disc images (`*.iso`), downloaded toolchains (`tools/toolchain/`), or generated outputs (`build/`, `assets/`).
+- Place retail US discs in the repository root as `infection.iso`, `mutation.iso`, `outbreak.iso`, and `quarantine.iso`.
+- After code or build changes, run `python configure.py` (if `config/layout.toml` or `configure.py` changed), `ninja`, `ninja iso` (when shipping ISO changes), and `python tools/verify_superrom.py`.
+- Keep C++20 code clean and idiomatic: avoid magic iteration counts (use `std::size` / `sizeof` / named constants), keep struct/class definitions at namespace/header scope rather than inside function bodies, and avoid MWCC-era artifacts (`#line`, `__MWERKS__`, `DroppedDouble`, obsolete `#pragma`, `FAKEMATCH`).
+- Follow `.clang-format` (four spaces, Stroustrup braces, pointer stars with the type). Preserve binary data layouts and `static_assert(sizeof(...))` checks for save data, CCS streams, and PS2 hardware/overlay structures.

@@ -4061,7 +4061,6 @@ ccTreeSummonsElement::~ccTreeSummonsElement()
     m_gpLeaf->ParticleKill();
 }
 
-// FAKEMATCH: AnimateFade copy
 static inline int StepFade(ccAnimateObject* o)
 {
     int end = 1;

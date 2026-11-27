@@ -192,7 +192,7 @@ void ccThBoss06(ccTscb* tscb)
 
 ccBoss06::ccBoss06()
 {
-    SetBaseParam(ccGetBossParam(5), &param); // FAKEMATCH: the original expression that loads this before the table assignment is unknown.
+    SetBaseParam(ccGetBossParam(5), &param);
     GetCondition();
 
     actAnmTbl = BOSS06AnmTbl;

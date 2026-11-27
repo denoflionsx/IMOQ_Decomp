@@ -93,7 +93,6 @@ void ccThBoss02(ccTscb* tscb)
     }
 }
 
-// FAKEMATCH: preserve v0/v1 load order in MWCC 3.0b38
 static inline void SetBlurAbgr(ccBossBlur* b, unsigned int c)
 {
     b->m_abgr = c;
@@ -1843,7 +1842,6 @@ void ccBoss02::Pattern11(int dist)
     SpdUp(250.0f, 5.0f);
 }
 
-// FAKEMATCH: preserve add.s operand order in MWCC 3.0b38
 static inline float AddF(float a, float b)
 {
     return a + b;

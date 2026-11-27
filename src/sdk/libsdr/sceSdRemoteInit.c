@@ -92,7 +92,6 @@ int sceSdRemote(int arg, ...)
     sceSifEndFunc callback = 0;
     int result;
 
-    // FAKEMATCH
     int pad[4];
 
     va_start(args, arg);

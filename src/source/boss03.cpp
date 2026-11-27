@@ -314,7 +314,6 @@ static inline void ShowCommandTarget(ccBoss* bs)
     }
 }
 
-// FAKEMATCH: halfword test
 static inline int StopCount(signed short t)
 {
     return t;
@@ -3360,7 +3359,6 @@ inline void ccBoss03Leaf::SetBlinkTime(unsigned int t)
     m_blinkBaseTime = t;
 }
 
-// FAKEMATCH: preserve s0/s1 register allocation in MWCC 3.0b38
 ccBoss03LeafExplode::ccBoss03LeafExplode()
 {
     ccStream* ccs = ccStream::GetCCSAdrs("xeffect");
@@ -3445,7 +3443,6 @@ void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
     sceVu0CopyVector(dirc, _rot);
 }
 
-// FAKEMATCH: preserve s0/s1 register allocation in MWCC 3.0b38
 ccBoss03LaserShock::ccBoss03LaserShock()
 {
     m_ccs = ccStream::GetCCSAdrs("xeffect");
