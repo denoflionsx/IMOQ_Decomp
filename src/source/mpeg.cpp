@@ -181,7 +181,7 @@ int readBufBeginPut(ReadBuf* b, unsigned char** ptr);
 int readBufEndPut(ReadBuf* b, int size);
 int readBufBeginGet(ReadBuf* b, unsigned char** ptr);
 int readBufEndGet(ReadBuf* b, int size);
-int strFileOpen(StrFile* file, char* filename);
+int strFileOpen(StrFile* file, const char* filename);
 int strFileClose(StrFile* file);
 int strFileRead(StrFile* file, void* buff, int size);
 int viBufReset(ViBuf* f);
@@ -208,7 +208,7 @@ static void defMain(void*);
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file);
 static int isAudioOK();
 static void WakeThread(ccTscb*);
-static void initAll(char* bsfilename);
+static void initAll(const char* bsfilename);
 static void termAll();
 static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
 int decBs0(VideoDec* vd);
@@ -256,7 +256,7 @@ static inline void WaitVblankMode(ccSystem* s)
     s->vblankMode = 1;
 }
 
-int ccDecodeMpeg(char* name, unsigned int flag)
+int ccDecodeMpeg(const char* name, unsigned int flag)
 {
     unsigned char argp[16];
 
@@ -397,7 +397,7 @@ static void WakeThread(ccTscb*)
     }
 }
 
-static void initAll(char* bsfilename)
+static void initAll(const char* bsfilename)
 {
     struct ThreadParam th_param;
 
@@ -842,7 +842,7 @@ int readBufEndGet(ReadBuf* b, int size)
 
 int isStrFileInit;
 
-int strFileOpen(StrFile* file, char* filename)
+int strFileOpen(StrFile* file, const char* filename)
 {
     int ret;
     char fn[256];

@@ -23,7 +23,7 @@ public:
     }
 
     int Read2(unsigned int lsn, unsigned int sectSize, void* buf);
-    void* Read(char* fname, int);
+    void* Read(const char* fname, int);
     int ReadSt(unsigned int sectSize, void* buf);
     void StStart(unsigned int lsn);
     void StInit();
@@ -33,7 +33,7 @@ static_assert(sizeof(ccCdvd) == 0x278);
 extern ccCdvd* ccCd;
 
 void ccCdInit();
-void ccLoadModule(char* name, int args, char* argp);
+void ccLoadModule(const char* name, int args, char* argp);
 int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned int& readlsn, sceCdRMode& cdMode);
 
 #endif

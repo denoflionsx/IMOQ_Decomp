@@ -553,7 +553,7 @@ restart:
     }
 }
 
-int ccLoadOverlay(int num, char* fn)
+int ccLoadOverlay(int num, const char* fn)
 {
     ccTscb* tsm;
     int ret;

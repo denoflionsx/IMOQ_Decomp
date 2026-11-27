@@ -46,7 +46,7 @@ extern short spcBattleCondition;
 
 void ccAddRequestFileListEquip(int spcID);
 void ccMakeModelName(char* name, char* file, int cmd);
-void ccMakeName(char* header, char* name, char* file, int cmd);
+void ccMakeName(const char* header, char* name, char* file, int cmd);
 void ccSpcCheckLevelUp();
 unsigned char ccSpcConditionEffectSW();
 void ccSpcMessageOpenTreasureBox();

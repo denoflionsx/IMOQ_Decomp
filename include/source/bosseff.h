@@ -84,10 +84,10 @@ public:
     /* 0x20 */ sceVu0FVECTOR Rot;
     /* 0x30 */ sceVu0FVECTOR Scale;
     /* 0x40 */ sceVu0FVECTOR Spoint;
-    /* 0x50 */ char* CMPSTR;
-    /* 0x54 */ char* CLUTSTR;
-    /* 0x58 */ char* CLUT;
-    /* 0x5C */ char* CCSSTR;
+    /* 0x50 */ const char* CMPSTR;
+    /* 0x54 */ const char* CLUTSTR;
+    /* 0x58 */ const char* CLUT;
+    /* 0x5C */ const char* CCSSTR;
     /* 0x60 */ unsigned char EnyFlg;
     /* 0x64 */ int Flg;
     /* 0x68 */ int* FlgP;

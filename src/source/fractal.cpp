@@ -136,7 +136,7 @@ void FIREFLY::SetBasePosition(float* p)
     sceVu0CopyVector(oldPos, base);
 }
 
-void FIREFLY::Init(ccStream* c, char* name, char* name2, int l)
+void FIREFLY::Init(ccStream* c, const char* name, const char* name2, int l)
 {
     int i;
     float scale;
@@ -728,7 +728,7 @@ void FIREFLY2::Init(ccStream* c, const char* name)
     imoq::CopyText(effname, name);
 }
 
-void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d)
+void FIREFLY2::Init(ccStream* c, const char* name, float* p, float* d)
 {
     ofs[0] = ofs[1] = ofs[2] = 0.0f;
 
@@ -744,7 +744,7 @@ void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d)
     imoq::CopyText(effname, name);
 }
 
-void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d, int l)
+void FIREFLY2::Init(ccStream* c, const char* name, float* p, float* d, int l)
 {
     ofs[0] = ofs[1] = ofs[2] = 0.0f;
 

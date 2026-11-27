@@ -582,9 +582,9 @@ public:
     /* 0x1A0 */ sceVu0FVECTOR Rot;
     /* 0x1B0 */ sceVu0FVECTOR Scale;
     /* 0x1C0 */ sceVu0FVECTOR Spoint;
-    /* 0x1D0 */ char* CMPSTR;
-    /* 0x1D4 */ char* CLUTSTR;
-    /* 0x1D8 */ char* CLUT;
+    /* 0x1D0 */ const char* CMPSTR;
+    /* 0x1D4 */ const char* CLUTSTR;
+    /* 0x1D8 */ const char* CLUT;
     /* 0x1DC */ unsigned char EnyFlg;
     /* 0x1E0 */ int Flg;
     /* 0x1E4 */ int* FlgP;

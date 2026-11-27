@@ -2746,7 +2746,7 @@ static const char* Mon3[15] = { "ANM_ex21mon3" };
 ccBoss02Slave::ccBoss02Slave()
 {
     int n;
-    char* CMPSTR;
+    const char* CMPSTR;
     ccBoss02Slave* setP;
 
     samon = 0;

@@ -982,7 +982,7 @@ static inline void SetSyncRot(ccParticleGenerator* gp, float* rot)
 
 ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
-    char* CMPSTR;
+    const char* CMPSTR;
 
     t = 0.0f;
     EnyFlg = 0;
@@ -1249,7 +1249,7 @@ ccBossEffLightningMissile::~ccBossEffLightningMissile()
 
 ccBossEffLightningMissile::ccBossEffLightningMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
-    char* CMPSTR;
+    const char* CMPSTR;
 
     t = 0.0f;
     EnyFlg = 0;
@@ -1519,7 +1519,7 @@ ccBossEffBlazeMissile::~ccBossEffBlazeMissile()
 
 ccBossEffBlazeMissile::ccBossEffBlazeMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
-    char* CMPSTR;
+    const char* CMPSTR;
 
     t = 0.0f;
     EnyFlg = 0;
@@ -1773,7 +1773,7 @@ ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile()
 ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(sceVu0FVECTOR* POS, float range, int IN, int OUT, ccBossEffMeteoriteCB func, ccBossCam* Cam)
     : FF(0)
 {
-    char* CMPSTR;
+    const char* CMPSTR;
     int no;
     sceVu0FMATRIX mat;
     float rndRange;
@@ -2053,10 +2053,10 @@ ccBossEffThunderbolt::~ccBossEffThunderbolt()
 
 ccBossEffThunderbolt::ccBossEffThunderbolt(float* vec, int SetTime, int Ran, short num, ThunderData* dat)
 {
-    char* CLUT;
-    char* CLUTSTR;
-    char* CmpStr;
-    char* PlaStr;
+    const char* CLUT;
+    const char* CLUTSTR;
+    const char* CmpStr;
+    const char* PlaStr;
     ccClutChunk* tempChunk;
     ccClutChunk* old;
     Num = num;
