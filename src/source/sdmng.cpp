@@ -819,6 +819,24 @@ void ccSaveSys::MainProccess()
     }
 }
 
+#ifdef IMOQ_DEBUG_MODE
+namespace {
+
+// Virus Core A-Z are key items 0-25 (itemTblE)
+constexpr int kVirusCoreCount = 26;
+constexpr int kMaxKeyItemQuantity = 99;
+
+// Debug mode: Kite carries as many of every Virus Core as the inventory holds
+void DebugFillVirusCores(ccSaveData* s)
+{
+    for (int id = 0; id < kVirusCoreCount; id++) {
+        s->AddItem(0, 15, id, kMaxKeyItemQuantity);
+    }
+}
+
+} // namespace
+#endif
+
 // Reads slot fileNum on port from volume vol's save directory into saveData and saveDataEx;
 // unified saves also load their extension file. Returns the result code (0x1017 on success,
 // 0x2018 read error, 0x203F checksum mismatch).
@@ -849,6 +867,9 @@ int ccSaveSys::ReadSlot(int vol)
             }
             saveExt = loaded;
             ccSyncExtensionFromSave();
+#ifdef IMOQ_DEBUG_MODE
+            DebugFillVirusCores(saveData);
+#endif
             ret = 0x1017;
         }
     }
@@ -1455,6 +1476,9 @@ void ccSaveData::NewGame(int f)
     ccSys->SetDisplayOffset(screenX, screenY);
 
     SetSoundEnv();
+#ifdef IMOQ_DEBUG_MODE
+    DebugFillVirusCores(this);
+#endif
 }
 
 void ccSaveData::LoadGame()
