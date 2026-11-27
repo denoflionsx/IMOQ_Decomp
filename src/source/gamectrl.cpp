@@ -1,3 +1,5 @@
+#include "imoq/vector.h"
+#include <algorithm>
 #include "source/gamectrl.h"
 #include "math.h"
 #include "string.h"
@@ -1447,96 +1449,76 @@ int ccCalcTagPos(sceVu0FVECTOR& pos, sceVu0IVECTOR& hv, float* ofs)
     return ret;
 }
 
-static ccRecoveryReq recoveryReq[16];
+// Pending delayed heals; the list grows when every entry is in use.
+static imoq::Vector<ccRecoveryReq> recoveryReq;
 
 void ccInitRecoveryReq()
 {
-    ccRecoveryReq* rr;
-    int i;
-
-    rr = recoveryReq;
-    for (i = 0; i < 16; i++, rr++) {
-        rr->cmnd = 0;
-    }
+    recoveryReq.clear();
 }
 
 void ccEntryRecoveryReq(ccChar* c, int r)
 {
-    ccRecoveryReq* rr;
-    int i;
-
-    rr = recoveryReq;
-    for (i = 0; i < 16; i++, rr++) {
-        if (!rr->cmnd) {
-            rr->cmnd = c;
-            rr->recovery = r;
-            rr->cnt = 10;
-            break;
-        }
+    auto rr = std::find_if(recoveryReq.begin(), recoveryReq.end(), [](const ccRecoveryReq& req) { return !req.cmnd; });
+    if (rr == recoveryReq.end()) {
+        rr = &recoveryReq.emplace_back();
     }
+    rr->cmnd = c;
+    rr->recovery = r;
+    rr->cnt = 10;
 }
 
 void ccCtrlRecoveryReq()
 {
-    ccRecoveryReq* rr;
-    int i;
-    rr = recoveryReq;
-    for (i = 0; i < 16; i++, rr++) {
-        if (rr->cmnd) {
-            if (ccCheckTarget(rr->cmnd) && !rr->cmnd->condition.dead) {
-                rr->cnt--;
-                if (rr->cnt <= 0) {
-                    rr->cmnd->EntryAffect(rr->cmnd, 7, rr->recovery, 0, 0);
-                    rr->cmnd = 0;
-                }
-            }
-            else {
-                rr->cmnd = 0;
-            }
+    // Indexed: applying a heal can queue another request and grow the list
+    for (int i = 0; i < std::ssize(recoveryReq); i++) {
+        ccRecoveryReq& rr = recoveryReq[i];
+        if (!rr.cmnd) {
+            continue;
+        }
+        if (!ccCheckTarget(rr.cmnd) || rr.cmnd->condition.dead) {
+            rr.cmnd = 0;
+        }
+        else if (--rr.cnt <= 0) {
+            ccChar* target = rr.cmnd;
+            const int recovery = rr.recovery;
+            rr.cmnd = 0;
+            target->EntryAffect(target, 7, recovery, 0, 0);
         }
     }
 }
 
-static ccFlyFont flyFontCtrl[16];
+// Floating damage numbers; the list grows when every entry is showing.
+static imoq::Vector<ccFlyFont> flyFontCtrl;
 
 void ccInitFlyFont()
 {
-    ccFlyFont* ff;
-    int i;
-
-    ff = flyFontCtrl;
-    for (i = 0; i < 16; i++, ff++) {
-        ff->cnt = 0;
-    }
+    flyFontCtrl.clear();
 }
 
 static char ffMissStr[5] = "MISS";
 
 void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs)
 {
-    ccFlyFont* ff;
-    int i;
-    ff = flyFontCtrl;
-    for (i = 0; i < 16; i++, ff++) {
-        if (!ff->cnt) {
-            ff->cnt = 40;
-            ff->color = col;
-            if (num == -1) {
-                imoq::CopyText(ff->str, ffMissStr);
-            }
-            else {
-                ff->num = num;
-                ff->str[0] = 0;
-            }
-            sceVu0CopyVector(ff->pos, pos);
-            ff->pos[2] += 140.0f;
-            ff->sx = x;
-            ff->sy = y;
-
-            ff->xofs = xofs;
-            break;
-        }
+    auto ff = std::find_if(flyFontCtrl.begin(), flyFontCtrl.end(), [](const ccFlyFont& f) { return !f.cnt; });
+    if (ff == flyFontCtrl.end()) {
+        ff = &flyFontCtrl.emplace_back();
     }
+    ff->cnt = 40;
+    ff->color = col;
+    if (num == -1) {
+        imoq::CopyText(ff->str, ffMissStr);
+    }
+    else {
+        ff->num = num;
+        ff->str[0] = 0;
+    }
+    sceVu0CopyVector(ff->pos, pos);
+    ff->pos[2] += 140.0f;
+    ff->sx = x;
+    ff->sy = y;
+
+    ff->xofs = xofs;
 }
 
 inline void ScaleOf(ccSprite* sp, float x, float y)
@@ -1555,7 +1537,7 @@ void ccCtrlFlyFont(int t)
     int i;
     int sn;
     s = (FlyFontScratch*)ccSpadAlloc(sizeof(FlyFontScratch));
-    ff = flyFontCtrl;
+    ff = flyFontCtrl.begin();
     for (i = 0; i < std::ssize(flyFontCtrl); i++, ff++) {
         if (!ff->cnt) {
             continue;
