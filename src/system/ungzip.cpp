@@ -8,6 +8,7 @@
 #include "cchalt.h"
 #include "stdio.h"
 #include "string.h"
+#include <iterator>
 
 typedef ccUngzip::huft huft;
 

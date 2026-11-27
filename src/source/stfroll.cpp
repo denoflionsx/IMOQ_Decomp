@@ -13,6 +13,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include <iterator>
 
 class ccThStaffRollCtrl;
 

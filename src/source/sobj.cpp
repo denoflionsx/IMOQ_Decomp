@@ -10,6 +10,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "source/camera.h"
+#include <iterator>
 
 namespace {
 

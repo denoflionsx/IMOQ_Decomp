@@ -1758,7 +1758,7 @@ int ccRtownPC::whatShop()
     char posnum[64];
     ccDummyPosChunk* dmy;
     sceVu0FVECTOR p;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(merchanNum[0]); i++) {
         if (merchanNum[worldman->GetTownType()][i] == targetNum) {
             break;
         }

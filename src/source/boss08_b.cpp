@@ -26,6 +26,7 @@
 #include "math.h"
 #include "stdlib.h"
 #include "source/boss08.h"
+#include <iterator>
 
 class ccBoss08Root : public ccBoss {
 public:

@@ -69,6 +69,7 @@ inline void SetKt(ccKanji* k, int kt)
 }
 
 #include "source/loaddisp_text.inc"
+#include <iterator>
 
 static ccLoadDisp* ld;
 
