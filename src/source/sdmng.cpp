@@ -193,7 +193,7 @@ static void LoadSaveExtension(int port, int fileNum)
     if (size <= 0 || !saveExt.Read(buf.data(), size)) {
         saveExt.Clear();
     }
-    ccSyncStorageFromSave();
+    ccSyncExtensionFromSave();
 }
 
 static bool WriteSaveExtension(int port, int fileNum)
@@ -834,7 +834,7 @@ int ccSaveSys::ReadSlot(int vol)
             else {
                 // Previous-volume saves have no extension file
                 saveExt.Clear();
-                ccSyncStorageFromSave();
+                ccSyncExtensionFromSave();
             }
             ret = 0x1017;
         }
@@ -848,7 +848,7 @@ int ccSaveSys::ReadSlot(int vol)
 int ccSaveSys::WriteSlot()
 {
     unsigned short sum0;
-    ccSyncStorageToSave();
+    ccSyncExtensionToSave();
     ccSaveData* sd = static_cast<ccSaveData*>(ccMalloc(SAVE_SLOT_BYTES));
     *sd = *saveData;
     *reinterpret_cast<ccSaveDataEx*>(sd + 1) = *saveDataEx;
@@ -1104,6 +1104,11 @@ void ccSaveData::Init(int flag)
     for (auto& imp : impItemList) {
         imp = 0;
     }
+    // Fresh runtime storage and key item buffers before the defaults below are added
+    if (this == saveData) {
+        saveExt.Clear();
+        ccSyncExtensionFromSave();
+    }
     for (i = 0; i < imoq::kTotalCharacterCount; i++) {
         il = GetItemList(i);
         for (j = 0; j < imoq::kSpcInventoryMax; j++) {
@@ -1307,8 +1312,7 @@ void ccSaveData::Init(int flag)
     }
     saveDataEx->ClearFlag();
     if (this == saveData) {
-        saveExt.Clear();
-        ccSyncStorageFromSave();
+        ccSyncExtensionToSave();
     }
 }
 
@@ -2343,8 +2347,9 @@ void ccDelSkill(ccSkillList sl, int n)
 void ccSaveData::AddItem(int pid, int ca, int iid, int n)
 {
     if (pid == 0 && ca == 15) {
-        if (iid >= 0 && iid < std::ssize(impItemList)) {
-            auto& count = impItemList[iid];
+        std::span<char> keys = KeyItems();
+        if (iid >= 0 && iid < std::ssize(keys)) {
+            auto& count = keys[iid];
             count += std::clamp(n, -int(count), 99 - int(count));
         }
         return;
@@ -2360,7 +2365,8 @@ int ccSaveData::GetItemNum(int pid, int ca, int iid)
 
     ret = 0;
     if (pid == 0 && ca == 15) {
-        return iid >= 0 && iid < std::ssize(impItemList) ? impItemList[iid] : 0;
+        std::span<char> keys = KeyItems();
+        return iid >= 0 && iid < std::ssize(keys) ? keys[iid] : 0;
     }
     else {
         il = GetItemList(pid);
@@ -2429,15 +2435,12 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
     int i;
 
     if (pid == 0 && ca == 15) {
-        if (iid < 0 || iid >= std::ssize(impItemList)) {
+        std::span<char> keys = KeyItems();
+        if (iid < 0 || iid >= std::ssize(keys)) {
             return;
         }
-        n0 = impItemList[iid];
-        n0 -= n;
-        if (n0 < 0) {
-            n0 = 0;
-        }
-        impItemList[iid] = n0;
+        n0 = keys[iid] - n;
+        keys[iid] = n0 < 0 ? 0 : n0;
     }
     else {
         il = GetItemList(pid);

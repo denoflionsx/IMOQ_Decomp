@@ -281,9 +281,19 @@ public:
         return erosion;
     }
 
+    // Key item quantities: for saveData this covers every key item, including those past the
+    // retail table (ccKeyItems)
+    std::span<char> KeyItems()
+    {
+        if (this == saveData) {
+            return ccKeyItems();
+        }
+        return impItemList;
+    }
+
     char* GetImpItemList()
     {
-        return impItemList;
+        return KeyItems().data();
     }
 
     // Out of line; ids from 18 index a second table
