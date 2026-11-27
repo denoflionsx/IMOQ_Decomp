@@ -17,9 +17,16 @@ public:
 
     ~BlockPool()
     {
+        Release();
+    }
+
+    // Frees every block; the pool starts empty again
+    void Release()
+    {
         for (T* block : blocks_) {
             delete[] block;
         }
+        blocks_ = Vector<T*>();
     }
 
     BlockPool(const BlockPool&) = delete;

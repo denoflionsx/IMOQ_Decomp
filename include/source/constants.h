@@ -20,7 +20,7 @@ inline constexpr int kUnifiedSaveDirIndex = 3; // "/BASLUS-20564DOTHACK"
 inline constexpr int kSaveSlotCount = 12;
 inline constexpr int kMemoryCardPortCount = 2;
 // Retail 683 KB, plus one 1 KB cluster and half a directory cluster per slot's extension file
-inline constexpr int kSaveExtensionKb = kSaveSlotCount * 3 / 2;
+inline constexpr int kSaveExtensionKb = kSaveSlotCount * 3; // two 1 KB extension files per slot, plus their directory entries
 inline constexpr int kSaveRequiredKb = 683 + kSaveExtensionKb;
 
 // Party & character table counts

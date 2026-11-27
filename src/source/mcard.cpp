@@ -1,3 +1,4 @@
+#include "source/testhook.h"
 #include <iterator>
 #include "source/constants.h"
 #include "source/mcard.h"
@@ -313,6 +314,9 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
     int result;
     int errCode;
     char openFile[64];
+    if (ccTestFailDataWrite()) {
+        return 6; // write error injected by the test hook (save recovery check)
+    }
     errCode = 0;
 
     if (fileNum > 12) {
@@ -377,54 +381,66 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
     return -0x309;
 }
 
-static void ExtFileName(char (&path)[64], int fileNum)
+// Each slot keeps two extension files, dhextNN and dhextNNb, written alternately so the copy
+// matching the slot's current base save survives a failed write.
+static void ExtFileName(char (&path)[64], int fileNum, int copy)
 {
-    imoq::FormatText(path, "%s/dhext%02d", mcDirName[kUnifiedSaveDirIndex], fileNum + 1);
+    imoq::FormatText(path, "%s/dhext%02d%s", mcDirName[kUnifiedSaveDirIndex], fileNum + 1, copy ? "b" : "");
 }
 
-static int McWaitResult()
+static constexpr int kMcNoEntry = -4; // sceMcOpen result for a missing file
+
+// Waits for the command just submitted. sceMcSync returns 1 when it completes, 0 while it runs,
+// and -1 when nothing is pending (a rejected submission), which is reported as failure.
+static bool McWaitResult(int& result)
 {
-    int result;
-    while (sceMcSync(1, 0, &result) == 0) {
+    for (;;) {
+        const int state = sceMcSync(1, 0, &result);
+        if (state == 1) {
+            return true;
+        }
+        if (state < 0) {
+            return false;
+        }
         ccBreathThread(1);
     }
-    return result;
 }
 
-int ccMcard::ExtRead(int portNum, int fileNum, void* buf, int size)
+static bool McClose(int fd)
 {
-    char path[64];
-    ExtFileName(path, fileNum);
-    if (sceMcOpen(portNum, 0, path, 1) != 0) {
-        return -1;
-    }
-    const int fd = McWaitResult();
-    if (fd < 0) {
-        return -1;
-    }
-    sceMcRead(fd, buf, size);
-    const int bytes = McWaitResult();
-    sceMcClose(fd);
-    McWaitResult();
-    return bytes;
+    int result;
+    return sceMcClose(fd) == 0 && McWaitResult(result) && result == 0;
 }
 
-int ccMcard::ExtWrite(int portNum, int fileNum, const void* buf, int size)
+int ccMcard::ExtRead(int portNum, int fileNum, int copy, void* buf, int size)
 {
     char path[64];
-    ExtFileName(path, fileNum);
-    if (sceMcOpen(portNum, 0, path, 0x603) != 0) { // create | truncate | read-write
-        return -1;
+    ExtFileName(path, fileNum, copy);
+    int fd;
+    if (sceMcOpen(portNum, 0, path, 1) != 0 || !McWaitResult(fd)) {
+        return kExtError;
     }
-    const int fd = McWaitResult();
     if (fd < 0) {
+        return fd == kMcNoEntry ? kExtMissing : kExtError;
+    }
+    int bytes;
+    const bool read = sceMcRead(fd, buf, size) == 0 && McWaitResult(bytes) && bytes >= 0;
+    const bool closed = McClose(fd);
+    return read && closed ? bytes : kExtError;
+}
+
+int ccMcard::ExtWrite(int portNum, int fileNum, int copy, const void* buf, int size)
+{
+    char path[64];
+    ExtFileName(path, fileNum, copy);
+    int fd;
+    if (sceMcOpen(portNum, 0, path, 0x603) != 0 || !McWaitResult(fd) || fd < 0) { // create | truncate | read-write
         return -1;
     }
-    sceMcWrite(fd, const_cast<void*>(buf), size);
-    const int written = McWaitResult();
-    sceMcClose(fd);
-    McWaitResult();
-    return written == size ? 0 : -1;
+    int written;
+    const bool wrote = sceMcWrite(fd, const_cast<void*>(buf), size) == 0 && McWaitResult(written) && written == size;
+    const bool closed = McClose(fd);
+    return wrote && closed ? 0 : -1;
 }
 
 int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
@@ -558,7 +574,7 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
     if (errCode == -1) {
         return 5;
     }
-    return -0x309;
+    return kDataReadOk;
 }
 
 int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)

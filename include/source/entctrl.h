@@ -182,4 +182,7 @@ void ccThEntryCtrl(void* data);
 
 unsigned char ccCheckNameExtObject(const char* name);
 
+// Frees the entity registration tables (called before the GCMN overlay is replaced)
+void ccEntctrlReleaseTables();
+
 #endif

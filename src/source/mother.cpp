@@ -29,6 +29,7 @@ int volumeNum = 1;
 #include "source/pgbreed.h"
 #include "source/sdmng.h"
 #include "source/testhook.h"
+#include "system/sysmem.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
 #include "source/sndSYS.h"
@@ -561,10 +562,19 @@ restart:
     }
 }
 
+void (*ccOverlayRelease)() = nullptr;
+
 int ccLoadOverlay(int num, const char* fn)
 {
     ccTscb* tsm;
     int ret;
+    if (ccOverlayRelease) {
+        const unsigned int before = ccHeap::useSize;
+        ccOverlayRelease();
+        ccOverlayRelease = nullptr;
+        ccTestHook.overlayReleases = ccTestHook.overlayReleases + 1;
+        ccTestHook.overlayFreed = before - ccHeap::useSize;
+    }
     tsm = ccStartThread(ccThLoadOverlay, 0x11, 0xC00);
     tsm->param[0] = num;
     tsm->param[1] = (spointer)fn;

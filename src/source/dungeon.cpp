@@ -3824,8 +3824,9 @@ DUNGEON::DUNGEON(int c)
             roomsPerFloor = std::max(roomsPerFloor, layout->roomname[i].index + 1);
         }
     }
-    if (roomsPerFloor > 0xFE) {
-        CC_HALT() // room indices are stored in bytes, with roomsPerFloor as "no room"
+    if (roomsPerFloor > 0xFFFE) {
+        CC_HALT() // layout cells store room indices in 16 bits, with roomsPerFloor as "no room"
+        roomsPerFloor = 0xFFFE;
     }
 
     layoutCells = imoq::kDungeonLayoutCells;
@@ -4076,7 +4077,7 @@ DUNGEON::DUNGEON(int c)
     }
 
     for (k = 0; k < maxFloor; ++k) {
-        realmap[k].Fill({ 0, static_cast<unsigned char>(NoRoom()), static_cast<unsigned char>(NoRoom()) });
+        realmap[k].Fill({ 0, static_cast<unsigned short>(NoRoom()), static_cast<unsigned short>(NoRoom()) });
     }
 
     for (i = 0; i < std::ssize(roomdata); ++i) {
@@ -5593,7 +5594,7 @@ void DUNGEON::MakeFloor()
     imoq::Vector<FOOT*> foot(roomsPerFloor, nullptr);
     int cnt;
 retry:
-    realmap[level].Fill({ 0, static_cast<unsigned char>(NoRoom()), static_cast<unsigned char>(NoRoom()) });
+    realmap[level].Fill({ 0, static_cast<unsigned short>(NoRoom()), static_cast<unsigned short>(NoRoom()) });
 
     for (i = 0; i < std::ssize(foot); i++) {
         foot[i] = 0;
@@ -7494,12 +7495,12 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
     return 1;
 }
 
-static inline unsigned char MapHere(DUNGEON* d, int y, int x)
+static inline int MapHere(DUNGEON* d, int y, int x)
 {
     return d->realmap[d->level][x][y].here;
 }
 
-static inline unsigned char MapNext(DUNGEON* d, int y, int x)
+static inline int MapNext(DUNGEON* d, int y, int x)
 {
     return d->realmap[d->level][x][y].next;
 }
@@ -7516,8 +7517,8 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     ccCoord* coord;
     ROOMDATA* roomdata;
     int ret;
-    unsigned char here;
-    unsigned char next;
+    int here;
+    int next;
     unsigned char direc;
     float blocksize = kCellUnits;
     ccDummyPosRotChunk* dmyPosRot;

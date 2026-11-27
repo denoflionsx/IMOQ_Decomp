@@ -1494,6 +1494,18 @@ void ccCtrlRecoveryReq()
 // Floating damage numbers; the list grows when every entry is showing.
 static imoq::Vector<ccFlyFont> flyFontCtrl;
 
+// GCMN globals are rebuilt by the overlay's static constructors on every load and never destroyed,
+// so free what they own before the overlay is replaced (ccLoadOverlay).
+static void ReleaseGcmnHeap()
+{
+    recoveryReq = {};
+    flyFontCtrl = {};
+    ccEntctrlReleaseTables();
+    ccSpcManager.registry.Release();
+}
+
+[[maybe_unused]] static const bool gcmnReleaseRegistered = (ccOverlayRelease = ReleaseGcmnHeap, true);
+
 void ccInitFlyFont()
 {
     flyFontCtrl.clear();

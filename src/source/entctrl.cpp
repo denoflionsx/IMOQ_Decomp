@@ -490,6 +490,15 @@ void ccRegisterGimmick(int lid)
 }
 
 static imoq::Vector<int> ccRegisterNpcTbl;
+
+void ccEntctrlReleaseTables()
+{
+    ccRegisterEnemyTbl = {};
+    ccRegisterDrainTbl = {};
+    ccRegisterGimmickTbl = {};
+    ccRegisterNpcTbl = {};
+}
+
 int ccRegisterNpcNum = -1;
 
 void ccInitRegisterNpc()
