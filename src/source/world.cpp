@@ -27,6 +27,7 @@
 #include "source/vector.h"
 #include "source/ccSaveData.h"
 #include <iterator>
+#include "source/constants.h"
 
 class FIELDMAPICON {
 public:
@@ -1586,7 +1587,7 @@ void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
             minimap->SetSize(KeyIconTBL[fieldType][fobj2[i]->idx].w, KeyIconTBL[fieldType][fobj2[i]->idx].h);
             minimap->SetAlpha(64.0f * rate);
 
-            circleX = MiniMapPos(79 - fobj2[i]->mx, xpos);
+            circleX = MiniMapPos(imoq::kMapQuadGrid - 1 - fobj2[i]->mx, xpos);
             circleY = MiniMapPos(fobj2[i]->my, ypos);
 
             minimap->SetDrawPos(circleX - subx - KeyIconTBL[fieldType][fobj2[i]->idx].ofsx, circleY - suby - KeyIconTBL[fieldType][fobj2[i]->idx].ofsy);
@@ -1598,7 +1599,7 @@ void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
             minimap->SetSize(SubIconTBL[fieldType][fobj2[i]->idx].w, SubIconTBL[fieldType][fobj2[i]->idx].h);
             minimap->SetAlpha(64.0f * rate);
 
-            circleX = MiniMapPos(79 - fobj2[i]->mx, xpos);
+            circleX = MiniMapPos(imoq::kMapQuadGrid - 1 - fobj2[i]->mx, xpos);
             circleY = MiniMapPos(fobj2[i]->my, ypos);
 
             minimap->SetDrawPos(circleX - subx - SubIconTBL[fieldType][fobj2[i]->idx].ofsx, circleY - suby - SubIconTBL[fieldType][fobj2[i]->idx].ofsy);
@@ -1623,7 +1624,7 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
                     minimap->SetSize(BaseIconTBL[fieldType][fobj[i][j]->idx].w, BaseIconTBL[fieldType][fobj[i][j]->idx].h);
                     minimap->SetAlpha(64.0f * rate);
 
-                    circleX = MiniMapPos(79 - fobj[i][j]->mx, xpos);
+                    circleX = MiniMapPos(imoq::kMapQuadGrid - 1 - fobj[i][j]->mx, xpos);
                     circleY = MiniMapPos(fobj[i][j]->my, ypos);
 
                     minimap->SetDrawPos(circleX - subx - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsx, circleY - suby - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsy);
@@ -1636,7 +1637,7 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
                     minimap->SetCenter(TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx, TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy);
                     minimap->SetAlpha(64.0f * rate);
 
-                    circleX = MiniMapPos(79 - fobj[i][j]->mx, xpos);
+                    circleX = MiniMapPos(imoq::kMapQuadGrid - 1 - fobj[i][j]->mx, xpos);
                     circleY = MiniMapPos(fobj[i][j]->my, ypos);
 
                     minimap->SetDrawPos(circleX - subx - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx, circleY - suby - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy);
@@ -1681,7 +1682,7 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         }
     }
     else {
-        circleX = MiniMapPos(79 - fobj2[water]->mx, xpos);
+        circleX = MiniMapPos(imoq::kMapQuadGrid - 1 - fobj2[water]->mx, xpos);
         circleY = MiniMapPos(fobj2[water]->my, ypos);
 
         minimap->SetDrawPos(circleX - subx - 9, circleY - suby - 9);
@@ -1737,7 +1738,7 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
             }
         }
         else {
-            circleX = 79 - temp->entParam.x;
+            circleX = imoq::kMapQuadGrid - 1 - temp->entParam.x;
             circleY = temp->entParam.y;
             circleX = MiniMapPos(circleX, xpos);
             circleY = MiniMapPos(circleY, ypos);
@@ -1801,7 +1802,7 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         }
     }
     else {
-        circleX = 79 - dx[0];
+        circleX = imoq::kMapQuadGrid - 1 - dx[0];
         circleY = dy[0];
         circleX = MiniMapPos(circleX, xpos);
         circleY = MiniMapPos(circleY, ypos);
@@ -2899,9 +2900,9 @@ found:
     tex = (ccTexChunk*)ccs->GetChunkAdrsF(fieldminimap[fieldType], 0);
     texp = tex->bltData ? (unsigned char*)tex->bltData->dataAdrs : nullptr;
 
-    for (j = 0; j < 80; j++) {
-        k = 79;
-        for (i = 0; i < 80; i++) {
+    for (j = 0; j < imoq::kMapQuadGrid; j++) {
+        k = imoq::kMapQuadGrid - 1;
+        for (i = 0; i < imoq::kMapQuadGrid; i++) {
             h = field->GetHeight(i, j);
             h *= 0.12402344f;
             texp[k + ((255 - j) << 8)] = (unsigned char)h + 128;
@@ -4027,8 +4028,8 @@ void WORLD::SetMagicCircle()
         }
     }
 
-    for (j = 0; j < 40; j += 10) {
-        for (i = 0; i < 40; i += 10) {
+    for (j = 0; j < imoq::kFieldChipGrid; j += 10) {
+        for (i = 0; i < imoq::kFieldChipGrid; i += 10) {
             do {
                 cnt = 0;
                 k = fieldrand(10);

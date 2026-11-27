@@ -5,6 +5,7 @@
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 #include <iterator>
+#include "source/constants.h"
 
 FIELD::FIELD()
 {
@@ -43,18 +44,20 @@ void FIELD::SetCCS(ccStream* p)
 
 float FIELD::GetHeight(int x, int y)
 {
-    if (x >= 80) {
-        x -= 80;
+    // Coordinates wrap around the quad grid; negative ones land one quad short (retail behavior)
+    constexpr int grid = imoq::kMapQuadGrid;
+    if (x >= grid) {
+        x -= grid;
     }
     if (x < 0) {
-        x += 79;
+        x += grid - 1;
     }
 
-    if (y >= 80) {
-        y -= 80;
+    if (y >= grid) {
+        y -= grid;
     }
     if (y < 0) {
-        y += 79;
+        y += grid - 1;
     }
 
     return map[x][y];
@@ -103,8 +106,8 @@ void FIELD::MakeField(int type)
         }
         break;
     case 1:
-        for (i = 0; i < 80; i++) {
-            for (j = 0; j < 80; j++) {
+        for (i = 0; i < imoq::kMapQuadGrid; i++) {
+            for (j = 0; j < imoq::kMapQuadGrid; j++) {
                 SetHeight(i, j, 0.0f);
             }
         }
