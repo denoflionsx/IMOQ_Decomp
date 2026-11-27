@@ -655,12 +655,12 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         mmat->csBoneSize = size / 4;
 
         s->offsetNum = mmat->offsetNum;
-        s->transNum = -1;
+        s->transNum = -1; // unbounded: the loop below runs until the bone data ends
         s->tvnum = 0;
         s->tonum = 0;
         vd32 = s->data;
         ofsNum = 0;
-        for (k = 0; k < static_cast<int>(s->transNum); k++) {
+        for (k = 0; static_cast<unsigned int>(k) < s->transNum; k++) {
             for (;;) {
                 if (!ofsNum) {
                     do {
@@ -753,7 +753,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         }
 
         vd32 = s->data;
-        for (k = 0; k < static_cast<int>(s->transNum); k++) {
+        for (k = 0; static_cast<unsigned int>(k) < s->transNum; k++) {
             s->tvnum = s->vnumTbl[k];
             s->tonum = s->onumTbl[k];
             d32 = vd32 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3);
@@ -767,7 +767,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         }
 
         vd32 = s->data;
-        for (k = 0; k < static_cast<int>(s->transNum); k++) {
+        for (k = 0; static_cast<unsigned int>(k) < s->transNum; k++) {
             s->tvnum = s->vnumTbl[k];
             s->tonum = s->onumTbl[k];
             d32 = vd32 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3) + (s->tonum + 1);
@@ -786,7 +786,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         }
 
         vd32 = s->data;
-        for (k = 0; k < static_cast<int>(s->transNum); k++) {
+        for (k = 0; static_cast<unsigned int>(k) < s->transNum; k++) {
             s->tvnum = s->vnumTbl[k];
             s->tonum = s->onumTbl[k];
             d32 = vd32 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3) + (s->tonum + 1) + (s->tvnum + 5);
@@ -807,7 +807,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         vd32 = s->data;
         d32 = vd32; // nothing to pad when there are no transfers
         s->calAdrs = (spointer)mc03b_DrawModel0 >> 3;
-        for (k = 0; k < static_cast<int>(s->transNum); k++) {
+        for (k = 0; static_cast<unsigned int>(k) < s->transNum; k++) {
             s->tvnum = s->vnumTbl[k];
             s->tonum = s->onumTbl[k];
             d32 = vd32 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3) + (s->tonum + 1) + (s->tvnum + 5) + 6;
