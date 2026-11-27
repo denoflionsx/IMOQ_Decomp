@@ -34,65 +34,65 @@ short f_limitTbl[20] = {
 };
 
 // NUL-separated lines
-static char* saveSysMsgNOCARD1 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
-static char* saveSysMsgNOCARD2 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
-static char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
-static char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
-static char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
+static const char* saveSysMsgNOCARD1 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
+static const char* saveSysMsgNOCARD2 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
+static const char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
+static const char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
+static const char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
                                   "683KB is needed.\0\0\0";
-static char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
-static char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
-static char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
-static char* saveSysMsgLOADSEL = "Select data to load.\0\0\0\0";
-static char* saveSysMsgLOAD = "Load this data?\0\0\0\0";
-static char* saveSysMsgLOADING1 = "Loading....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgLOADING2 = "Loading....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
-static char* saveSysMsgLOADEND = "Data loaded.\0\0\0\0";
-static char* saveSysMsgLOADERR = "Load failed.\0\0\0\0";
-static char* saveSysMsgSAVESEL = "Select a place to save.\0\0\0\0";
-static char* saveSysMsgSAVE1 = "Saving....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgSAVE2 = "Saving....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
-static char* saveSysMsgSAVEEND = "Data saved.\0\0\0\0";
-static char* saveSysMsgSAVEERR = "Save failed.\0\0\0\0";
-static char* saveSysMsgNEWWRITE = "Create new data?\0\0\0\0";
-static char* saveSysMsgOVERWRITE = "Data already exists.\0Overwrite data?\0\0\0";
-static char* saveSysMsgFORMAT1 = "Formatting....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgFORMAT2 = "Formatting....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
-static char* saveSysMsgFORMATEND = "Formatted memory card (8MB)\0(for PlayStation%E2).\0\0\0";
-static char* saveSysMsgFORMATERR = "Format failed.\0\0\0\0";
-static char* saveSysMsgMKDIR1 = "Creating save data.\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgMKDIR2 = "Creating save data.\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
-static char* saveSysMsgMKDIREND = "Save data created.\0\0\0\0";
-static char* saveSysMsgMKDIRERR = "Data creation failed.\0\0\0\0";
-static char* saveSysMsgClrDataOVERWRITE_10 =
+static const char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
+static const char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
+static const char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
+static const char* saveSysMsgLOADSEL = "Select data to load.\0\0\0\0";
+static const char* saveSysMsgLOAD = "Load this data?\0\0\0\0";
+static const char* saveSysMsgLOADING1 = "Loading....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
+static const char* saveSysMsgLOADING2 = "Loading....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static const char* saveSysMsgLOADEND = "Data loaded.\0\0\0\0";
+static const char* saveSysMsgLOADERR = "Load failed.\0\0\0\0";
+static const char* saveSysMsgSAVESEL = "Select a place to save.\0\0\0\0";
+static const char* saveSysMsgSAVE1 = "Saving....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
+static const char* saveSysMsgSAVE2 = "Saving....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static const char* saveSysMsgSAVEEND = "Data saved.\0\0\0\0";
+static const char* saveSysMsgSAVEERR = "Save failed.\0\0\0\0";
+static const char* saveSysMsgNEWWRITE = "Create new data?\0\0\0\0";
+static const char* saveSysMsgOVERWRITE = "Data already exists.\0Overwrite data?\0\0\0";
+static const char* saveSysMsgFORMAT1 = "Formatting....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
+static const char* saveSysMsgFORMAT2 = "Formatting....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static const char* saveSysMsgFORMATEND = "Formatted memory card (8MB)\0(for PlayStation%E2).\0\0\0";
+static const char* saveSysMsgFORMATERR = "Format failed.\0\0\0\0";
+static const char* saveSysMsgMKDIR1 = "Creating save data.\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
+static const char* saveSysMsgMKDIR2 = "Creating save data.\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static const char* saveSysMsgMKDIREND = "Save data created.\0\0\0\0";
+static const char* saveSysMsgMKDIRERR = "Data creation failed.\0\0\0\0";
+static const char* saveSysMsgClrDataOVERWRITE_10 =
     "Data about to be overwritten is\0#R.hack//INFECTION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
-static char* saveSysMsgClrDataOVERWRITE_11 = "Saving will result in loss of\0#R.hack//INFECTION Clear Data#W.\0Overwrite data?\0\0";
-static char* saveSysMsgClrDataOVERWRITE_20 = "Data about to be overwritten is\0#R.hack//MUTATION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
-static char* saveSysMsgClrDataOVERWRITE_21 = "Saving will result in loss of\0#R.hack//MUTATION Clear Data#W.\0Overwrite data?\0\0";
-static char* saveSysMsgClrDataOVERWRITE_30 = "Data about to be overwritten is\0#R.hack//OUTBREAK Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
-static char* saveSysMsgClrDataOVERWRITE_31 = "Saving will result in loss of\0#R.hack//OUTBREAK Clear Data#W.\0Overwrite data?\0\0";
-static char* saveSysMsgClrDataOVERWRITE_40 = "Data about to be overwritten is\0#R.hack//QUARANTINE Clear Data#W.\0\0\0";
-static char* saveSysMsgClrDataOVERWRITE_41 = "Saving will result in loss of\0#R.hack//QUARANTINE Clear Data#W.\0Overwrite data?\0\0";
-static char* saveSysMsgNODIR = "There is no saved data for this\0game. Create new save data?\0\0\0";
-static char* saveSysMsgNODIR_10 = "There is no saved data for\0.hack//INFECTION (each volume\0requires its own saved data).\0\0";
-static char* saveSysMsgNODIR_11 = "Create new save data for\0.hack//INFECTION?\0\0\0";
-static char* saveSysMsgNODIR_20 = "There is no saved data for\0.hack//MUTATION (each volume\0requires its own saved data).\0\0";
-static char* saveSysMsgNODIR_21 = "Create new save data for\0.hack//MUTATION?\0\0\0";
-static char* saveSysMsgNODIR_30 = "There is no saved data for\0.hack//OUTBREAK. (each volume\0requires its own saved data).\0\0";
-static char* saveSysMsgNODIR_31 = "Create new save data for\0.hack//OUTBREAK?\0\0\0";
-static char* saveSysMsgNODIR_40 = "There is no saved data for\0.hack//QUARANTINE (each volume\0requires its own saved data).\0\0";
-static char* saveSysMsgNODIR_41 = "Create new save data for\0.hack//QUARANTINE?\0\0\0";
-static char* saveSysMsgNODIR_10_LD = "There is no .hack//INFECTION\0saved data.\0\0\0";
-static char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved data.\0\0\0";
-static char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
-static char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
-static char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
-static char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 683KB is needed to\0save this game.\0Start the game anyway?\0";
-static char* saveSysMsgMEMFULL_Boot =
+static const char* saveSysMsgClrDataOVERWRITE_11 = "Saving will result in loss of\0#R.hack//INFECTION Clear Data#W.\0Overwrite data?\0\0";
+static const char* saveSysMsgClrDataOVERWRITE_20 = "Data about to be overwritten is\0#R.hack//MUTATION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
+static const char* saveSysMsgClrDataOVERWRITE_21 = "Saving will result in loss of\0#R.hack//MUTATION Clear Data#W.\0Overwrite data?\0\0";
+static const char* saveSysMsgClrDataOVERWRITE_30 = "Data about to be overwritten is\0#R.hack//OUTBREAK Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
+static const char* saveSysMsgClrDataOVERWRITE_31 = "Saving will result in loss of\0#R.hack//OUTBREAK Clear Data#W.\0Overwrite data?\0\0";
+static const char* saveSysMsgClrDataOVERWRITE_40 = "Data about to be overwritten is\0#R.hack//QUARANTINE Clear Data#W.\0\0\0";
+static const char* saveSysMsgClrDataOVERWRITE_41 = "Saving will result in loss of\0#R.hack//QUARANTINE Clear Data#W.\0Overwrite data?\0\0";
+static const char* saveSysMsgNODIR = "There is no saved data for this\0game. Create new save data?\0\0\0";
+static const char* saveSysMsgNODIR_10 = "There is no saved data for\0.hack//INFECTION (each volume\0requires its own saved data).\0\0";
+static const char* saveSysMsgNODIR_11 = "Create new save data for\0.hack//INFECTION?\0\0\0";
+static const char* saveSysMsgNODIR_20 = "There is no saved data for\0.hack//MUTATION (each volume\0requires its own saved data).\0\0";
+static const char* saveSysMsgNODIR_21 = "Create new save data for\0.hack//MUTATION?\0\0\0";
+static const char* saveSysMsgNODIR_30 = "There is no saved data for\0.hack//OUTBREAK. (each volume\0requires its own saved data).\0\0";
+static const char* saveSysMsgNODIR_31 = "Create new save data for\0.hack//OUTBREAK?\0\0\0";
+static const char* saveSysMsgNODIR_40 = "There is no saved data for\0.hack//QUARANTINE (each volume\0requires its own saved data).\0\0";
+static const char* saveSysMsgNODIR_41 = "Create new save data for\0.hack//QUARANTINE?\0\0\0";
+static const char* saveSysMsgNODIR_10_LD = "There is no .hack//INFECTION\0saved data.\0\0\0";
+static const char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved data.\0\0\0";
+static const char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
+static const char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
+static const char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
+static const char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 683KB is needed to\0save this game.\0Start the game anyway?\0";
+static const char* saveSysMsgMEMFULL_Boot =
     "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 683KB\0is needed to save this game.\0Start the game anyway?\0";
 
 // Indexed by message number
-static char* saveSysMsg[64] = {
+static const char* saveSysMsg[64] = {
     0,
     0,
     0,
@@ -1034,9 +1034,9 @@ void ccSaveSys::NextProccess(int sel)
     }
 }
 
-char* ccSaveSys::GetMessage(int pn)
+const char* ccSaveSys::GetMessage(int pn)
 {
-    char* str;
+    const char* str;
 
     str = saveSysMsg[pn & 0xFFF];
     return str;
@@ -3218,9 +3218,9 @@ int ccSaveDataEx::CheckFlag(int id, int n)
     return ret;
 }
 
-char* ccGetItemName(int category, int id)
+const char* ccGetItemName(int category, int id)
 {
-    char* str;
+    const char* str;
     str = 0;
     switch (category) {
     case 0:
@@ -3247,14 +3247,14 @@ char* ccGetItemName(int category, int id)
     return str;
 }
 
-char* ccGetItemName(ccItemList* il)
+const char* ccGetItemName(ccItemList* il)
 {
     return ccGetItemName(il->category, il->id);
 }
 
-char* ccGetItemComment(int category, int id)
+const char* ccGetItemComment(int category, int id)
 {
-    char* str;
+    const char* str;
     str = 0;
     switch (category) {
     case 0:

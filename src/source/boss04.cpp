@@ -250,7 +250,7 @@ inline void PRED_TEXT::Set(int id)
     ccEvVoiceRequest(-40, voice[id]);
 }
 
-static char* boss0xAnmTbl[26] = {
+static const char* boss0xAnmTbl[26] = {
     "ANM_ex41nut", 0, 0, 0, "ANM_ex41act2", 0, 0, 0, 0, 0, 0, 0, "ANM_ex4xnut", "ANM_ex4xact1", "ANM_ex4xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 

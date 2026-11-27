@@ -28,7 +28,7 @@ LIGHT_INFO eventareaB8Light[1] = {
     { 0, "LGT_se1_6lig1" },
 };
 
-static char* rockname[6] = {
+static const char* rockname[6] = {
     "CMP_se1_6ro1", "CMP_se1_6ro2", "CMP_se1_6ro3", "CMP_se1_6ro4", "CMP_se1_6ro5", "CMP_se1_6ro6",
 };
 

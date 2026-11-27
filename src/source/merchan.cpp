@@ -23,13 +23,13 @@
 #include <iterator>
 #include "imoq/text.h"
 
-static char* merchan1AnmTbl[3] = { "ANM_ctr1nut0", "ANM_ctr1act0", "ANM_ctr1act2" };
-static char* merchan2AnmTbl[3] = { "ANM_ctr2nut0", "ANM_ctr2act0", "ANM_ctr2act2" };
-static char* merchan3AnmTbl[3] = { "ANM_ctr3nut0", "ANM_ctr3act0", "ANM_ctr3act2" };
-static char* merchan4AnmTbl[3] = { "ANM_ctr4nut0", "ANM_ctr4act0", "ANM_ctr4act2" };
-static char* sysopeAnmTbl[3] = { "ANM_ctr1nut0", "ANM_ctr1act0", "ANM_ctr1act2" };
-static char* quizmanAnmTbl[3] = { "ANM_ctr2nut0", "ANM_ctr2act0", "ANM_ctr2act2" };
-static char** merchanAnmPtr[4] = { merchan1AnmTbl, merchan2AnmTbl, merchan3AnmTbl, merchan4AnmTbl };
+static const char* merchan1AnmTbl[3] = { "ANM_ctr1nut0", "ANM_ctr1act0", "ANM_ctr1act2" };
+static const char* merchan2AnmTbl[3] = { "ANM_ctr2nut0", "ANM_ctr2act0", "ANM_ctr2act2" };
+static const char* merchan3AnmTbl[3] = { "ANM_ctr3nut0", "ANM_ctr3act0", "ANM_ctr3act2" };
+static const char* merchan4AnmTbl[3] = { "ANM_ctr4nut0", "ANM_ctr4act0", "ANM_ctr4act2" };
+static const char* sysopeAnmTbl[3] = { "ANM_ctr1nut0", "ANM_ctr1act0", "ANM_ctr1act2" };
+static const char* quizmanAnmTbl[3] = { "ANM_ctr2nut0", "ANM_ctr2act0", "ANM_ctr2act2" };
+static const char** merchanAnmPtr[4] = { merchan1AnmTbl, merchan2AnmTbl, merchan3AnmTbl, merchan4AnmTbl };
 
 sceVu0FVECTOR breederCamPos[4] = {
     { -2031.13f, -5310.77f, 195.58f, 1.0f },

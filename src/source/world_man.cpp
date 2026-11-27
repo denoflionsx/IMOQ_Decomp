@@ -493,25 +493,25 @@ FIELD_INFO FIELDINFO2[] = {
     { "FIELD_K1.CCS", "BG_K1_?", 8 }, { "FIELD_M1.CCS", "BG_M1_?", 8 }, { "FIELD_P1.CCS", "BG_P1_?", 8 },
 };
 
-char* DungeonName[] = {
+const char* DungeonName[] = {
     "sd1.ccs", "sd1", "sd2.ccs", "sd2", "sd3.ccs", "sd3", "sd5.ccs", "sd5", "sd6.ccs", "sd6",
     "sd7.ccs", "sd7", "sd8.ccs", "sd8", "sda.ccs", "sda", "sd4.ccs", "sd4", "sd9.ccs", "sd9",
 };
 
-char* DungeonName2[] = {
+const char* DungeonName2[] = {
     "sd1a.ccs", "sd1a", "sd2a.ccs", "sd2a", "sd3a.ccs", "sd3a", "sd5a.ccs", "sd5a", "sd6a.ccs", "sd6a",
     "sd7a.ccs", "sd7a", "sd8a.ccs", "sd8a", "sdaa.ccs", "sdaa", "sd4a.ccs", "sd4a", "sd4a.ccs", "sd4a",
 };
 
-char* TownCCS[] = {
+const char* TownCCS[] = {
     "town01.ccs", "town02.ccs", "town03.ccs", "town04.ccs", "town05.ccs", "town06.ccs",
 };
 
-char* TownDCCS[] = {
+const char* TownDCCS[] = {
     "town01d.ccs", "town02d.ccs", "town03d.ccs", "town04d.ccs", "town05.ccs", "town06.ccs",
 };
 
-char* tobjName[] = {
+const char* tobjName[] = {
     "t1.ccs", "t2.ccs", "se3_5wh1", "t4.ccs", "t5.ccs",
 };
 

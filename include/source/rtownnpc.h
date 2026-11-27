@@ -38,7 +38,7 @@ public:
     /* 0x2CC */ char targetNum;
     /* 0x2CD */ char targetNumOld;
     /* 0x2CE */ char targetNumStart;
-    /* 0x2D0 */ char** anmTbl;
+    /* 0x2D0 */ const char** anmTbl;
     /* 0x2D4 */ unsigned char thinkType;
     /* 0x2D5 */ unsigned char changeRouteFlag;
     // Placed by ccSetEventRtownPC

@@ -4563,7 +4563,7 @@ ccMagicCircleElement::ccMagicCircleElement(int attr)
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
     char* cltTbl[7] = { "CLT_x031c1", "CLT_x031c2", "CLT_x031c3", "CLT_x031c4", "CLT_x031c5", "CLT_x031c6", "CLT_x031" };
     ccClutChunk* clt;
-    char* name;
+    const char* name;
     ccClutChunk* cltOld;
 
     m_attr = attr & 0xFC;

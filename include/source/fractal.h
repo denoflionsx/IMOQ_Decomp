@@ -176,7 +176,7 @@ public:
     ~FIREFLY2();
     void SetBasePosition(float* b);
     void SetBasePosition2(float* b);
-    void Init(ccStream* c, char* name);
+    void Init(ccStream* c, const char* name);
     void Init(ccStream* c, char* name, float* p, float* d);
     void Init(ccStream* c, char* name, float* p, float* d, int l);
     void SetDirc(float* v);

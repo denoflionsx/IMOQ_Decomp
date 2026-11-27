@@ -34,10 +34,10 @@ public:
     /* 0x21C */ signed short posCnt;
     /* 0x220 */ float dist;
     /* 0x224 */ float speed;
-    /* 0x228 */ char** markPos;
-    /* 0x22C */ char** markPosRes;
-    /* 0x230 */ char** markPosOld;
-    /* 0x234 */ char** anmTbl;
+    /* 0x228 */ const char** markPos;
+    /* 0x22C */ const char** markPosRes;
+    /* 0x230 */ const char** markPosOld;
+    /* 0x234 */ const char** anmTbl;
 
     static int inuNum;
 
@@ -46,30 +46,30 @@ public:
     void move();
     void effect();
 
-    void ChangeAnm(char* name)
+    void ChangeAnm(const char* name)
     {
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
 }; /* size 0x240 */
 static_assert(sizeof(ccDog) == 0x240);
 
-static char* inuAnmTbl[4] = { "ANM_cdg1nut0", "ANM_cdg1nut1", "ANM_cdg1run0", "ANM_cdg1wal0" };
+static const char* inuAnmTbl[4] = { "ANM_cdg1nut0", "ANM_cdg1nut1", "ANM_cdg1run0", "ANM_cdg1wal0" };
 
-static char* markerTbl1[10] = {
+static const char* markerTbl1[10] = {
     "DMY_marker46", "DMY_marker45", "DMY_marker44", "DMY_marker09", "DMY_marker46", "DMY_marker67", "DMY_marker10", "DMY_marker49", "DMY_marker67", 0,
 };
 
-static char* markerTbl2[9] = {
+static const char* markerTbl2[9] = {
     "DMY_marker03", "DMY_marker06", "DMY_marker48", "DMY_marker47", "DMY_marker08", "DMY_marker07", "DMY_marker05", "DMY_marker04", 0,
 };
 
-static char* markerTbl3[4] = { "DMY_marker18", "DMY_marker19", "DMY_marker20", 0 };
+static const char* markerTbl3[4] = { "DMY_marker18", "DMY_marker19", "DMY_marker20", 0 };
 
-static char* markerTbl4[7] = {
+static const char* markerTbl4[7] = {
     "DMY_marker26", "DMY_marker27", "DMY_marker28", "DMY_marker29", "DMY_marker28", "DMY_marker27", 0,
 };
 
-static char** markPosTbl[4] = { markerTbl1, markerTbl2, markerTbl3, markerTbl4 };
+static const char** markPosTbl[4] = { markerTbl1, markerTbl2, markerTbl3, markerTbl4 };
 
 int ccDog::inuNum;
 static ccDog* inuPtr;
@@ -77,7 +77,7 @@ static ccDog* inuPtr;
 static void dogAction(ccChar* p);
 static void inuCheckNote(ccAnmNote* note);
 
-inline ccDummyPosChunk* GetMarker(char* name)
+inline ccDummyPosChunk* GetMarker(const char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
 }
@@ -310,7 +310,7 @@ void ccDog::move()
                 sceVu0CopyVector(nextPos, dmy->pos);
             }
             else {
-                char** markPosOld2;
+                const char** markPosOld2;
 
                 markPosOld2 = markPos;
                 markPos = markPosOld;

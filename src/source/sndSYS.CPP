@@ -726,7 +726,7 @@ int ccSndSQLoad(int param)
     SQTBL* sq = sqVolTblTitle[0]; // fallback for an unknown sound mode
     SQ_LOAD* sqData;
     unsigned int heapSize;
-    char* playType;
+    const char* playType;
 
     ccSnd->initBeforeLoad();
     do {

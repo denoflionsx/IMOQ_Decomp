@@ -513,7 +513,7 @@ void Data_Control::InfoMessage(int pn, bool FLG)
     int n = 0;
     int Max = 4;
 
-    char* str = saveSys->GetMessage(pn);
+    const char* str = saveSys->GetMessage(pn);
 
     switch (pn & 0xFFF) {
     case 0x13:

@@ -116,7 +116,7 @@ static_assert(sizeof(ccBoss07) == 0x293b0);
 
 ccBoss07* ccBoss07::cmn_thisPtr;
 
-static char* boss0xAnmTbl[28] = {
+static const char* boss0xAnmTbl[28] = {
     "ANM_ex71nut0", 0, 0, 0, "ANM_ex71atc0", 0, 0, 0, 0, 0, 0, 0, "ANM_ex7xnut0", "ANM_ex7xatc0", "ANM_ex7xdea0", 0, 0, 0, 0, 0, 0, "ANM_ex71in0", 0, 0, 0, 0, 0, 0,
 };
 

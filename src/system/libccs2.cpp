@@ -3598,7 +3598,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
     ccFree(l_indexTbl);
 }
 
-void ccAnm::SetAnm(ccStream* ccsc, char* name, unsigned int chgframe)
+void ccAnm::SetAnm(ccStream* ccsc, const char* name, unsigned int chgframe)
 {
     SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), chgframe);
 }

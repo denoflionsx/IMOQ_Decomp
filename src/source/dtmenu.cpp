@@ -40,7 +40,7 @@ static inline ccMenuList* CurList(ccDtMenu* m)
     return &m->menuListDt[m->menu];
 }
 
-static inline char* NextName(ccDtMenu* m, short*& d)
+static inline const char* NextName(ccDtMenu* m, short*& d)
 {
     ccMenuList* l = &m->menuListDt[*d];
 
@@ -187,7 +187,7 @@ void ccDtMenu::Disp()
     int x = 0;
     int y = 0;
     int w = 0;
-    char* str;
+    const char* str;
 
     font = menuFont;
     switch (menuStatus) {
@@ -540,7 +540,7 @@ void ccThDtMenu(void* data)
 void ccDtMenu::SystemMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
-    char* str;
+    char* str; // scratchpad buffer
     short* data;
     short n;
     int i;
@@ -657,7 +657,7 @@ void ccDtMenu::ControllerMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
     int key;
-    char* str;
+    const char* str;
     const char* m1;
 
     switch (proccess) {
@@ -733,7 +733,7 @@ void ccDtMenu::ControllerMenu()
             SetCamType(saveData, ml->select);
             setCameraCtrlType(ml->select);
             {
-                char* help = ctrlMenuHelp[ml->index];
+                const char* help = ctrlMenuHelp[ml->index];
                 const char* line1 = ccKanjiStrSeparate(help, 1);
 
                 ccMsg->ChangeInfo(ccKanjiStrSeparate(help, 0), line1, 0, 0, -1, -1);
@@ -777,7 +777,7 @@ void ccDtMenu::ControllerMenuDisp()
     float x;
     float y;
     int i;
-    char* str;
+    const char* str;
 
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
@@ -1571,7 +1571,7 @@ void ccDtMenu::ResetMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
     int key;
-    char* str;
+    const char* str;
     const char* m1;
 
     switch (proccess) {
@@ -1737,7 +1737,7 @@ void ccDtMenu::SaveSelMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
     int key;
-    char* str;
+    const char* str;
     int n;
     const char* m1;
     const char* m2;
@@ -1828,7 +1828,7 @@ void ccDtMenu::SaveMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
     int key;
-    char* msg;
+    const char* msg;
     const char* m0;
     const char* m1;
     const char* m2;

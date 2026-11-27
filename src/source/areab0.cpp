@@ -31,7 +31,7 @@ static LIGHT_INFO eventareaB0Light[20] = {
 };
 
 // The field number selects the effect. Slot zero is unused.
-static char* bossFireFlyEff[9] = {
+static const char* bossFireFlyEff[9] = {
     0, "EFF_se1_5fir1", "EFF_se2_3fir1", "EFF_se2_4fir1", "EFF_se3_2fir1", "EFF_se3_4fir1", "EFF_se4_3fir1", "EFF_se4_5fir1", "EFF_se4_7fir1",
 };
 

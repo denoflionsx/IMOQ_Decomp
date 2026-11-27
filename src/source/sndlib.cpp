@@ -1486,7 +1486,7 @@ static VOICE_DATA* voiceData[] = {
 };
 static_assert(std::size(voiceData) == imoq::kTotalCharacterCount);
 
-static char* spcVoiceData[] = {
+static const char* spcVoiceData[] = {
     "cdrom0:\\VOICE2\\SPC00.BIN", "cdrom0:\\VOICE2\\SPC01.BIN", "cdrom0:\\VOICE2\\SPC02.BIN", "cdrom0:\\VOICE2\\SPC03.BIN", "cdrom0:\\VOICE2\\SPC04.BIN",
     "cdrom0:\\VOICE2\\SPC05.BIN", "cdrom0:\\VOICE2\\SPC06.BIN", "cdrom0:\\VOICE2\\SPC07.BIN", "cdrom0:\\VOICE2\\SPC08.BIN", "cdrom0:\\VOICE2\\SPC09.BIN",
     "cdrom0:\\VOICE2\\SPC10.BIN", "cdrom0:\\VOICE2\\SPC11.BIN", "cdrom0:\\VOICE2\\SPC12.BIN", "cdrom0:\\VOICE2\\SPC13.BIN", "cdrom0:\\VOICE2\\SPC14.BIN",
@@ -1502,7 +1502,7 @@ static VOICE_DATA* voiceDataE[] = {
 };
 static_assert(std::size(voiceDataE) == imoq::kTotalCharacterCount);
 
-static char* spcVoiceDataE[] = {
+static const char* spcVoiceDataE[] = {
     "cdrom0:\\VOICE2_E\\SPC00_E.BIN", "cdrom0:\\VOICE2_E\\SPC01_E.BIN", "cdrom0:\\VOICE2_E\\SPC02_E.BIN", "cdrom0:\\VOICE2_E\\SPC03_E.BIN",
     "cdrom0:\\VOICE2_E\\SPC04_E.BIN", "cdrom0:\\VOICE2_E\\SPC05_E.BIN", "cdrom0:\\VOICE2_E\\SPC06_E.BIN", "cdrom0:\\VOICE2_E\\SPC07_E.BIN",
     "cdrom0:\\VOICE2_E\\SPC08_E.BIN", "cdrom0:\\VOICE2_E\\SPC09_E.BIN", "cdrom0:\\VOICE2_E\\SPC10_E.BIN", "cdrom0:\\VOICE2_E\\SPC11_E.BIN",
@@ -1516,7 +1516,7 @@ void skillVoicePlay()
 {
     int playFlag = 0;
     int i;
-    char* openfile;
+    const char* openfile;
     int selNum;
     VOICE_DATA* vdata;
     int skillNum;
@@ -1914,14 +1914,14 @@ void ccMesVoicePlay()
     }
 }
 
-static char* evVoiceFile[20] = {
+static const char* evVoiceFile[20] = {
     "cdrom0:\\VOICE\\PGUSO.BIN",   "cdrom0:\\VOICE\\FOUNTAIN.BIN", "cdrom0:\\VOICE\\PARTY.BIN",   "cdrom0:\\VOICE\\SPCTALK.BIN", "cdrom0:\\VOICE\\PRESENT.BIN",
     "cdrom0:\\VOICE\\INU.BIN",     "cdrom0:\\VOICE\\EVVOL1.BIN",   "cdrom0:\\VOICE\\EVVOL1S.BIN", "cdrom0:\\VOICE\\EVVOL1P.BIN", "cdrom0:\\VOICE\\EVVOL2.BIN",
     "cdrom0:\\VOICE\\EVVOL2S.BIN", "cdrom0:\\VOICE\\EVVOL2P.BIN",  "cdrom0:\\VOICE\\EVVOL3.BIN",  "cdrom0:\\VOICE\\EVVOL3S.BIN", "cdrom0:\\VOICE\\EVVOL3P.BIN",
     "cdrom0:\\VOICE\\EVVOL4.BIN",  "cdrom0:\\VOICE\\EVVOL4S.BIN",  "cdrom0:\\VOICE\\EVVOL4P.BIN", "cdrom0:\\VOICE\\FOOD.BIN",    "cdrom0:\\VOICE\\BOSSTALK.BIN",
 };
 
-static char* evVoiceFileE[21] = {
+static const char* evVoiceFileE[21] = {
     "cdrom0:\\VOICE_E\\PGUSO_E.BIN",  "cdrom0:\\VOICE_E\\FOUNT_E.BIN",  "cdrom0:\\VOICE_E\\PARTY_E.BIN",  "cdrom0:\\VOICE_E\\SPCTALKE.BIN",
     "cdrom0:\\VOICE_E\\PRESENTE.BIN", "cdrom0:\\VOICE_E\\INU_E.BIN",    "cdrom0:\\VOICE_E\\EVVOL1_E.BIN", "cdrom0:\\VOICE_E\\EVVOL1SE.BIN",
     "cdrom0:\\VOICE_E\\EVVOL1P.BIN",  "cdrom0:\\VOICE_E\\EVVOL2_E.BIN", "cdrom0:\\VOICE_E\\EVVOL2SE.BIN", "cdrom0:\\VOICE_E\\EVVOL2P.BIN",

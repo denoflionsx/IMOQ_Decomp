@@ -14,7 +14,7 @@ public:
     /* 0x1FC */ int anmOld;
     /* 0x200 */ signed short bodyHitFlag;
     /* 0x202 */ signed short bodyHitCnt;
-    /* 0x204 */ char** anmTbl;
+    /* 0x204 */ const char** anmTbl;
     /* 0x208 */ float transrate;
 
     ccMerchan(ccEntry* ent);
@@ -23,7 +23,7 @@ public:
     int sysopeAct();
     int eventAct();
 
-    void ChangeAnm(char* name)
+    void ChangeAnm(const char* name)
     {
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }

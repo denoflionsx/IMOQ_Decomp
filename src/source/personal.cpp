@@ -88,7 +88,7 @@ struct AIAttackSkillScratch {
 
 } // namespace
 
-char* naviPointNameTable[8] = {
+const char* naviPointNameTable[8] = {
     0, "DMY_gate", "DMY_merchant1", "DMY_merchant2", "DMY_merchant3", "DMY_merchant4", "DMY_merchant5", "DMY_merchant6",
 };
 ccAIParam spcAIParam[] = {
@@ -123,10 +123,10 @@ short debuffSkillAbilityTable[6] = { 163, 164, 165, 166, 167, 168 };
 short debuffSkillAttributeTable[6] = { 169, 170, 171, 172, 173, 174 };
 short buffSkillAbilityTable[6] = { 181, 182, 183, 184, 185, 186 };
 short buffSkillAttributeTable[6] = { 187, 188, 189, 190, 191, 192 };
-char* attributeStrTbl[8] = {
+const char* attributeStrTbl[8] = {
     "!", "?", "Earth", "Water", "Fire", "Wood", "Thunder", "Darkness",
 };
-char* attributeStrTbl2[8] = {
+const char* attributeStrTbl2[8] = {
     "!", "?", "Wood", "Fire", "Water", "Earth", "Darkness", "Thunder",
 };
 
@@ -220,12 +220,12 @@ static inline int HpUnderRate(ccAI* a, ccChar* tp, float rate)
     return result;
 }
 
-static inline ccDummyPosChunk* NaviPoint(char* name)
+static inline ccDummyPosChunk* NaviPoint(const char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
 }
 
-static inline char* CharName(ccChar* p)
+static inline const char* CharName(ccChar* p)
 {
     return p->base->name;
 }
@@ -4440,7 +4440,7 @@ done:
     return result;
 }
 
-void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
+void ccAI::ChatMessage(const char* message, const char* temp, const char* arg1, const char* arg2)
 {
     if (!manualSW) {
         if (message) {
@@ -4452,10 +4452,10 @@ void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
 }
 
 // Escapes: #0 player, #1 name (player if null), #a/#b args
-void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
+void ccAI::ChatMessageModify(const char* message, const char* name, const char* arg1, const char* arg2)
 {
     int n;
-    char* mp;
+    const char* mp;
     char* np;
     n = 0;
 
@@ -4466,7 +4466,7 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
         if (*mp == '#') {
             if (mp[1] == '0') {
                 {
-                    char* p0 = getPartyMenberChar(0)->base->name;
+                    const char* p0 = getPartyMenberChar(0)->base->name;
                     strcpy(np, p0);
                 }
                 while (*np) {
@@ -4481,7 +4481,7 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
                 }
                 else {
                     {
-                        char* p0 = getPartyMenberChar(0)->base->name;
+                        const char* p0 = getPartyMenberChar(0)->base->name;
                         strcpy(np, p0);
                     }
                 }
@@ -8864,7 +8864,7 @@ void ccAI::ChatMessagePresentOtherFellow(ccChar* tp)
     }
 }
 
-void ccAI::ChatMessageDeadOtherFellow(char* tname)
+void ccAI::ChatMessageDeadOtherFellow(const char* tname)
 {
     ccSpcChar* bp;
 
@@ -8948,7 +8948,7 @@ void ccAI::ChatMessageALotOfEnemy()
     }
 }
 
-void ccAI::ChatMessageBetterWeapon(char* tname)
+void ccAI::ChatMessageBetterWeapon(const char* tname)
 {
     ccSpcChar* bp;
 
@@ -8961,7 +8961,7 @@ void ccAI::ChatMessageBetterWeapon(char* tname)
     }
 }
 
-void ccAI::ChatMessageWorseWeaponMessages(char* tname)
+void ccAI::ChatMessageWorseWeaponMessages(const char* tname)
 {
     ccSpcChar* bp;
 
@@ -8974,7 +8974,7 @@ void ccAI::ChatMessageWorseWeaponMessages(char* tname)
     }
 }
 
-void ccAI::ChatMessageFellowIsHighLevel(char* tname)
+void ccAI::ChatMessageFellowIsHighLevel(const char* tname)
 {
     ccSpcChar* bp;
 
@@ -9067,7 +9067,7 @@ void ccAI::ChatMessageMagicalTolerance()
 void ccAI::ChatMessageUseItem(int iid)
 {
     ccSpcChar* bp;
-    char* iname;
+    const char* iname;
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
@@ -9079,7 +9079,7 @@ void ccAI::ChatMessageUseItem(int iid)
 void ccAI::ChatMessageLastItem(int iid)
 {
     ccSpcChar* bp;
-    char* iname;
+    const char* iname;
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
@@ -10932,10 +10932,10 @@ int itemHealPoint(int iid)
     return point;
 }
 
-char* getAttributeStr(int atype, int sw)
+const char* getAttributeStr(int atype, int sw)
 {
     int i;
-    char* result;
+    const char* result;
 
     i = atype;
     if (i < 2) {

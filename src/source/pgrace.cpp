@@ -26,13 +26,13 @@ void ccPuccigusoStart(int num);
 void ccSetPuccigusoPos(float* p, float* d);
 
 // Flag markers of the race course in each root town.
-char* raceFlagMarker1[3] = { "DMY_marker39", "DMY_marker20", "DMY_marker02" };
-char* raceFlagMarker2[3] = { "DMY_marker57", "DMY_marker12", "DMY_marker39" };
-char* raceFlagMarker3[3] = { "DMY_marker12", "DMY_marker34", "DMY_marker72" };
-char* raceFlagMarker4[3] = { "DMY_marker10", "DMY_marker44", "DMY_marker40" };
-char** raceFlagMarkerTbl[5] = { 0, raceFlagMarker1, raceFlagMarker2, raceFlagMarker3, raceFlagMarker4 };
+const char* raceFlagMarker1[3] = { "DMY_marker39", "DMY_marker20", "DMY_marker02" };
+const char* raceFlagMarker2[3] = { "DMY_marker57", "DMY_marker12", "DMY_marker39" };
+const char* raceFlagMarker3[3] = { "DMY_marker12", "DMY_marker34", "DMY_marker72" };
+const char* raceFlagMarker4[3] = { "DMY_marker10", "DMY_marker44", "DMY_marker40" };
+const char** raceFlagMarkerTbl[5] = { 0, raceFlagMarker1, raceFlagMarker2, raceFlagMarker3, raceFlagMarker4 };
 
-inline ccDummyPosChunk* GetMarker(char* name)
+inline ccDummyPosChunk* GetMarker(const char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
 }
@@ -214,8 +214,8 @@ sceVu0FVECTOR raceEndPos[5] = {
     { 924.32f, -2549.96f, 1.0f, 1.0f },
 };
 // Result models by placing.
-char* raceCupAnmName[4] = { "", "ANM_xp_cup1_a", "ANM_xp_cup2_a", "ANM_xp_cup3_a" };
-char* raceRankAnmName[4] = { "", "ANM_xp_1st_a", "ANM_xp_2nd_a", "ANM_xp_3rd_a" };
+const char* raceCupAnmName[4] = { "", "ANM_xp_cup1_a", "ANM_xp_cup2_a", "ANM_xp_cup3_a" };
+const char* raceRankAnmName[4] = { "", "ANM_xp_1st_a", "ANM_xp_2nd_a", "ANM_xp_3rd_a" };
 
 static void GetCameraFront(float* pos, float* rot, float dist, float z);
 

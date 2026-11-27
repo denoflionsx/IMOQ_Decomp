@@ -235,11 +235,11 @@ void ccThFieldDisp(void* data);
 void fieldSel();
 void dungeonSel();
 
-extern char* DungeonName[];
-extern char* DungeonName2[];
+extern const char* DungeonName[];
+extern const char* DungeonName2[];
 
-extern char* TownCCS[6];
-extern char* TownDCCS[6];
-extern char* tobjName[5];
+extern const char* TownCCS[6];
+extern const char* TownDCCS[6];
+extern const char* tobjName[5];
 
 #endif

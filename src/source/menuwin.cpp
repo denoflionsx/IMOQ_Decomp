@@ -212,7 +212,7 @@ void ccMenuWindow::SetType(int t)
 
 // Tile codes end in -1; skip (0) and stretch codes take a count
 // Row 0: str is a label; row 5: str is a width
-void ccMenuWindow::DispLine(int cn, int len, char* str)
+void ccMenuWindow::DispLine(int cn, int len, const char* str)
 {
     char code;
     int w;
@@ -432,7 +432,7 @@ static void DrawFrameSides(ccMenuWindow* window, int rows, char (&tiles)[5])
     window->DispLine(3, rows, tiles);
 }
 
-void ccMenuWindow::DispSquare(int w, int h, char* str)
+void ccMenuWindow::DispSquare(int w, int h, const char* str)
 {
     float x = dx;
     float y = dy;

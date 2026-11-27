@@ -129,7 +129,7 @@ inline void ccBoss01::SetPatMode(int m)
     m_patMode = m;
 }
 
-static char* Boss01AnmTbl[22] = {
+static const char* Boss01AnmTbl[22] = {
     "ANM_ex11nut0",
     "ANM_ex11dmg0",
     "ANM_ex11dmg1",

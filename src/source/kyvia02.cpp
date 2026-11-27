@@ -122,7 +122,7 @@ public:
 
 kyviaCore* ccBossKyvia02::CORE_THIS;
 
-static char* Kyvia02AnmTbl[15] = {
+static const char* Kyvia02AnmTbl[15] = {
     "ANM_ex02nut0", "ANM_ex02dmg0", "ANM_ex02dmg0", "ANM_ex02atc0", "ANM_ex02atc0", "ANM_ex02atc0", 0, 0, 0, 0, 0, 0, "ANM_ex02nut0", 0, "ANM_ex02dea0",
 };
 

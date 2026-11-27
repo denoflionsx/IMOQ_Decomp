@@ -150,7 +150,7 @@ static_assert(sizeof(ccEvCurrentOpen) == 0x20);
 class ccEvTbl {
 public:
     /* 0x00 */ short* tbl;
-    /* 0x04 */ char* str;
+    /* 0x04 */ const char* str;
 }; /* size 0x8 */
 static_assert(sizeof(ccEvTbl) == 0x8);
 

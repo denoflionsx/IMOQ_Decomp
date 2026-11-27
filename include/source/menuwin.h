@@ -48,8 +48,8 @@ public:
     void InitCursol(int f);
     void DispSelectCursol(float x, float y, int w, int sn, int a, int df);
     void SetType(int t);
-    void DispLine(int cn, int len, char* str);
-    void DispSquare(int w, int h, char* str);
+    void DispLine(int cn, int len, const char* str);
+    void DispSquare(int w, int h, const char* str);
     void DispSquareName(spointer w, int h);
     void DispSquareTag(int w, int h, int n, int m, int sn);
     void DispSquareW2(int w0, int w1, int h, char* str);

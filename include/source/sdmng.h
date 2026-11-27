@@ -81,14 +81,14 @@ public:
     void SaveDataReq(int fn);
     void BootCheckReq();
     void NextProccess(int sel);
-    char* GetMessage(int pn);
+    const char* GetMessage(int pn);
 }; /* size 0x2b8 */
 static_assert(sizeof(ccSaveSys) == 0x2b8);
 
 extern ccSaveSys* saveSys;
 
 void ccChangeEquipment(ccEquipment* eq, std::span<short> sl, int type, int e, ccSpcParam* d);
-char* ccGetItemComment(int category, int id);
+const char* ccGetItemComment(int category, int id);
 int ccGetItemTradeRate(short* tbl, int category, int id);
 int ccGetItemEditCode(int code);
 
@@ -99,8 +99,8 @@ int ccCheckSkillCount(ccEquipment*, int, ccSpcParam*);
 void ccDelSkill(std::span<short>, int);
 int ccGetEquipmentNum(ccEquipment*, int);
 
-char* ccGetItemName(int category, int id);
-char* ccGetItemName(ccItemList* il);
+const char* ccGetItemName(int category, int id);
+const char* ccGetItemName(ccItemList* il);
 int ccGetItemIcon(int category, int id);
 int ccGetItemIcon(ccItemList* il);
 int ccGetItemPrice(int category, int id);

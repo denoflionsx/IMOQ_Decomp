@@ -588,7 +588,7 @@ void ccKanji::Disp(const char* str, int c, float, float)
         ixn = 0;
         while (str[ix]) {
             if (str[ix] == '#' && str[ix + 1] == '0') {
-                char* name;
+                const char* name;
                 name = PlName();
                 while (*name) {
                     strn[ixn] = *name++;
@@ -597,7 +597,7 @@ void ccKanji::Disp(const char* str, int c, float, float)
                 ix += 2;
             }
             else if (str[ix] == '#' && str[ix + 1] == '1') {
-                char* name;
+                const char* name;
                 name = PlRealName();
                 while (*name) {
                     strn[ixn] = *name++;
@@ -873,7 +873,7 @@ ccKanji* ccInitKanji(int m, int t)
     return k;
 }
 
-void ccKanjiStrcat(char* s0, const char* s1, int m)
+void ccKanjiStrcat(const char* s0, const char* s1, int m)
 {
     char str[51];
     char* s2;
