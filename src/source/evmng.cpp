@@ -58,6 +58,7 @@
 #include "system/cdvd.h"
 #include "system/sysmem.h"
 #include <iterator>
+#include "imoq/text.h"
 
 namespace {
 
@@ -4891,7 +4892,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ccSeOn(74);
                     char str0[64];
 
-                    strcpy(str0, "#Y");
+                    imoq::CopyText(str0, "#Y");
                     char* str1 = ccKanjiStrSeparate(getItemMenuStr, 0);
                     strcat(str0, saveData->GetSpcParam(eos->code)->base.name);
                     strcat(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
@@ -5019,7 +5020,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ccSeOn(74);
                     char str0[64];
 
-                    strcpy(str0, "#B");
+                    imoq::CopyText(str0, "#B");
                     strcat(str0, ccKanjiStrSeparate(serverStr, info->server));
                     strcat(str0, " ");
                     strcat(str0, info->wordA);
@@ -5144,13 +5145,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     str0[0] = 0;
                     switch (eos->type) {
                     case 0:
-                        strcpy(str0, bookWallPaperAdd);
+                        imoq::CopyText(str0, bookWallPaperAdd);
                         break;
                     case 1:
-                        strcpy(str0, bookBgmAdd);
+                        imoq::CopyText(str0, bookBgmAdd);
                         break;
                     case 2:
-                        strcpy(str0, bookMovieAdd);
+                        imoq::CopyText(str0, bookMovieAdd);
                         break;
                     }
 
@@ -5880,7 +5881,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             char str0[64];
                             char str1[8];
                             ccSeOn(74);
-                            strcpy(str0, bookWallPaperAdd);
+                            imoq::CopyText(str0, bookWallPaperAdd);
                             dec2sjis(i, str1, 3, 0);
                             strcat(str0, str1);
                             strcat(str0, bookItemAddMsg);
@@ -5894,7 +5895,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             char str0[64];
                             char str1[8];
                             ccSeOn(74);
-                            strcpy(str0, bookWallPaperAdd);
+                            imoq::CopyText(str0, bookWallPaperAdd);
                             dec2sjis(i, str1, 3, 0);
                             strcat(str0, str1);
                             strcat(str0, bookItemAddMsg);

@@ -39,6 +39,7 @@
 #include <algorithm>
 #include <iterator>
 #include "source/skilltbl.h"
+#include "imoq/text.h"
 
 namespace {
 

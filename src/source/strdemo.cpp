@@ -24,6 +24,7 @@
 #include "stdlib.h"
 #include "string.h"
 #include <iterator>
+#include "imoq/text.h"
 
 namespace {
 
@@ -1518,7 +1519,7 @@ static ccStream* GetSceneStream(const char* name)
     stream = ccStream::GetCCSAdrsNE(name);
     if (!stream) {
         len = strlen(name);
-        strcpy(ccsName, name);
+        imoq::CopyText(ccsName, name);
         ccsName[len] = 'p';
         ccsName[len + 1] = 0;
         stream = ccStream::GetCCSAdrs(ccsName);
@@ -7130,7 +7131,7 @@ void ccSetStreamDemoThread(ccStream* ccs)
     eventExNum = 0;
     eventMsg = -2;
     vecWorkCnt = 0;
-    strcpy(ccsName, ccs->ccsName);
+    imoq::CopyText(ccsName, ccs->ccsName);
     sl = strlen(ccsName) - 1;
     if (ccsName[sl] == 'p') {
         ccsName[sl] = 0;

@@ -23,6 +23,7 @@
 #include "math.h"
 #include "cchalt.h"
 #include <iterator>
+#include "imoq/text.h"
 
 static inline ccSkillParam* SkillParamOf(ccSkill* s)
 {
@@ -5817,7 +5818,7 @@ ccExplodeElement::ccExplodeElement(int attr)
     for (i = 0; i < std::ssize(nameTbl); i++) {
         obj = (ccObj*)GetSubst(m_anm, nameTbl[i]);
 
-        strcpy(buff, cltTbl[i]);
+        imoq::CopyText(buff, cltTbl[i]);
         strcat(buff, c);
 
         clut = (ccClutChunk*)ccsc->GetChunkAdrsF(buff, 0);

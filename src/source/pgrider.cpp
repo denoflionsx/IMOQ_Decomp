@@ -32,6 +32,7 @@
 #include "system/thread_cleanup.h"
 #include "source/vector.h"
 #include <iterator>
+#include "imoq/text.h"
 
 #define PI 3.1415927f
 

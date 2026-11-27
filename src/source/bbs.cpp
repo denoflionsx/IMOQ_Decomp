@@ -11,6 +11,7 @@
 #include "system/system.h"
 #include <algorithm>
 #include <iterator>
+#include "imoq/text.h"
 
 static inline void SetScaleI(ccSprite* s, float w, int h)
 {
@@ -1068,8 +1069,8 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
         memset(m_timeRankTime[rank], 0, 61);
         memset(m_timeRankName[rank], 0, 61);
 
-        strcpy(m_timeRankTime[rank], "Time:   ");
-        strcpy(m_timeRankName[rank], "Player: ");
+        imoq::CopyText(m_timeRankTime[rank], "Time:   ");
+        imoq::CopyText(m_timeRankName[rank], "Player: ");
 
         strcat(m_timeRankTime[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][1]);
         strcat(m_timeRankName[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][0]);

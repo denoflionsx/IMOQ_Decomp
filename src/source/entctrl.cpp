@@ -25,6 +25,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
+#include "imoq/text.h"
 
 namespace {
 
@@ -281,7 +282,7 @@ void ccGetNameBossAnm(char* sp, char* dp)
     ccChunkName cname;
     char* cp;
 
-    strcpy(cname, sp);
+    imoq::CopyText(cname, sp);
 
     cp = cname;
     cp[7] = 'x';
@@ -294,7 +295,7 @@ unsigned char ccCheckNameExtObject(const char* name)
     ccChunkName cname;
     char* cp;
 
-    strcpy(cname, name);
+    imoq::CopyText(cname, name);
 
     cp = strchr(cname, '_');
     if (cp) {

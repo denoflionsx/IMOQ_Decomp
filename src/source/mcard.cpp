@@ -13,6 +13,7 @@
 #include "libcdvd.h"
 #include "libmc.h"
 #include "string.h"
+#include "imoq/text.h"
 
 static constexpr int kUnifiedSaveDirIndex = imoq::kUnifiedSaveDirIndex; // Unified Super-ROM save directory (/BASLUS-20564DOTHACK)
 
@@ -91,7 +92,7 @@ ccMcard::ccMcard()
     port[0].type = port[0].free = port[0].format = port[0].result = 0;
     port[1].type = port[1].free = port[1].format = port[1].result = 0;
 
-    strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
+    imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
 }
 
 int ccMcard::getInfo(int portNum, int slot)
@@ -167,8 +168,8 @@ int ccMcard::MakeDir(int portNum, int slot)
     int dataSiz;
     ccSaveData* dummyData;
 
-    strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
-    strcpy(fname, dirName);
+    imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
+    imoq::CopyText(fname, dirName);
     ret = sceMcMkdir(portNum, 0, fname);
     while (sceMcSync(1, 0, &result) == 0) {
         ccBreathThread(1);
@@ -178,7 +179,7 @@ int ccMcard::MakeDir(int portNum, int slot)
         return 9;
     }
 
-    strcpy(iconsysname, fname);
+    imoq::CopyText(iconsysname, fname);
     strcat(iconsysname, "/icon.sys");
     fd = sceMcOpen(portNum, 0, iconsysname, 0x203);
     while (sceMcSync(1, 0, &fd) == 0) {
@@ -219,7 +220,7 @@ int ccMcard::MakeDir(int portNum, int slot)
         return 9;
     }
 
-    strcpy(openFile, "\\DATA\\ICON.BIN;1");
+    imoq::CopyText(openFile, "\\DATA\\ICON.BIN;1");
     while (sceCdSearchFile(fp, openFile) == 0) {
     }
 
@@ -230,8 +231,8 @@ int ccMcard::MakeDir(int portNum, int slot)
         size = (dataSiz + 0x7FF) / 0x800;
         buf = (int*)ccMallocB((dataSiz + 0x7FF) & ~0x7FF);
         ccCd->Read2(lsn, size, buf);
-        strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
-        strcpy(writeFile, dirName);
+        imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
+        imoq::CopyText(writeFile, dirName);
         strcat(writeFile, "/");
         strcat(writeFile, iconName[i + kUnifiedSaveDirIndex * 3]);
         ret = sceMcOpen(portNum, 0, writeFile, 0x203);
@@ -318,8 +319,8 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
         return -1;
     }
 
-    strcpy(dirName, mcDirName[kUnifiedSaveDirIndex]);
-    strcpy(openFile, dirName);
+    imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
+    imoq::CopyText(openFile, dirName);
     strcat(openFile, "/");
 
     strcat(openFile, mcFname[fileNum + 1]);
@@ -385,7 +386,7 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
     char openFile[64];
     errCode = 0;
 
-    strcpy(openFile, mcDirName[kUnifiedSaveDirIndex]);
+    imoq::CopyText(openFile, mcDirName[kUnifiedSaveDirIndex]);
     strcat(openFile, mcDirName[kUnifiedSaveDirIndex]);
 
     ret = sceMcOpen(portNum, slot, openFile, 0x203);
@@ -454,7 +455,7 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
         return -1;
     }
 
-    strcpy(openFile, mcDirName[vol - 1]);
+    imoq::CopyText(openFile, mcDirName[vol - 1]);
     strcat(openFile, "/");
 
     strcat(openFile, mcFname[fileNum + 1]);
@@ -519,7 +520,7 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
     char openFile[64];
     errCode = 0;
 
-    strcpy(openFile, mcDirName[vol - 1]);
+    imoq::CopyText(openFile, mcDirName[vol - 1]);
     strcat(openFile, mcDirName[vol - 1]);
 
     ret = sceMcOpen(portNum, slot, openFile, 1);
@@ -636,7 +637,7 @@ int ccMcard::CheckPort(int portNum, int slot)
             if (strcmp((char*)d->EntryName, entryName + 1) == 0) {
                 totalA = 0;
 
-                strcpy(openname, mcDirName[kUnifiedSaveDirIndex]);
+                imoq::CopyText(openname, mcDirName[kUnifiedSaveDirIndex]);
             chdir:
                 ret = sceMcChdir(portNum, slot, openname, 0);
                 if (ret == 0) {

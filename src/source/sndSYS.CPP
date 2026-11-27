@@ -68,6 +68,7 @@ public:
 
 #include "source/player.h"
 #include <iterator>
+#include "imoq/text.h"
 
 static int seNum;
 static int sifDmaFalse;
@@ -685,7 +686,7 @@ int ccSndCommSeLoad()
         return -1;
     }
 
-    strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
+    imoq::CopyText(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
 
     dataLoad.iopAddr = seHDaddrTop;
     dataLoad.ofs = data[CommonSeOffset];
@@ -854,7 +855,7 @@ int ccSndSQLoad(int param)
         return -1;
     }
 
-    strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
+    imoq::CopyText(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
 
     dataLoad.iopAddr = sqHDaddrTop;
     dataLoad.ofs = sqData->ofs;
@@ -1344,7 +1345,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
         return;
     }
 
-    strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
+    imoq::CopyText(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
 
     dataLoad.iopAddr = sqHDaddrTop;
     dataLoad.ofs = sqData->ofs;

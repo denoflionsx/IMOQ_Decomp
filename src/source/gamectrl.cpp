@@ -27,6 +27,7 @@
 #include "system/thread.h"
 
 #include <iterator>
+#include "imoq/text.h"
 
 namespace {
 
@@ -1521,7 +1522,7 @@ void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs)
             ff->cnt = 40;
             ff->color = col;
             if (num == -1) {
-                strcpy(ff->str, ffMissStr);
+                imoq::CopyText(ff->str, ffMissStr);
             }
             else {
                 ff->num = num;

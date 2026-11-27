@@ -16,6 +16,7 @@
 #include "system/sysmem.h"
 #include "system/thread.h"
 #include "system/ungzip.h"
+#include "imoq/text.h"
 
 namespace {
 

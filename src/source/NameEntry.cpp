@@ -12,6 +12,7 @@
 
 #include "source/namemsg.h"
 #include <iterator>
+#include "imoq/text.h"
 
 int NameEntry_Control::Main()
 {
@@ -501,12 +502,12 @@ int NameEntry_Control::CheckSpace()
 
 inline void SetRealName(ccSaveData* data, char* name)
 {
-    strcpy(data->plRealName, name);
+    imoq::CopyText(data->plRealName, name);
 }
 
 void NameEntry_Control::SetSaveData()
 {
-    strcpy(saveData->plName, m_EntryGameName);
+    imoq::CopyText(saveData->plName, m_EntryGameName);
     SetRealName(saveData, m_EntryName);
 }
 
@@ -533,13 +534,13 @@ void NameEntry_Control::NameSelSet()
     }
     switch (m_NameAct) {
     case 0:
-        strcpy(m_TempName, m_MyName);
+        imoq::CopyText(m_TempName, m_MyName);
         break;
     case 1:
-        strcpy(m_TempName, m_SurName);
+        imoq::CopyText(m_TempName, m_SurName);
         break;
     case 2:
-        strcpy(m_TempName, m_GameName);
+        imoq::CopyText(m_TempName, m_GameName);
         break;
     }
     if (m_NameNum < m_StrMaxNum) {
@@ -991,12 +992,12 @@ void NameEntry_Control::KanjiDraw()
                 pointX = n / 6;
                 m_List[n].SetDrawPos(m_ListPos.X + 20 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
-                    strcpy(TempList, m_Blockbuf[0]);
+                    imoq::CopyText(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + pointX * 120 + (m_CurPos.X % 5) * 20;
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
-                    strcpy(TempList, HiraBlock[n]);
+                    imoq::CopyText(TempList, HiraBlock[n]);
                 }
 
                 m_List[n].Disp(TempList);
@@ -1011,12 +1012,12 @@ void NameEntry_Control::KanjiDraw()
                 pointX = n / 6;
                 m_DamyList[n].SetDrawPos(m_ListPos.X + 20 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
-                    strcpy(TempList, m_Blockbuf[0]);
+                    imoq::CopyText(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + pointX * 120 + (m_CurPos.X % 5) * 20;
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
-                    strcpy(TempList, HiraBlock[n]);
+                    imoq::CopyText(TempList, HiraBlock[n]);
                 }
 
                 m_DamyList[n].Disp(TempList);
@@ -1036,12 +1037,12 @@ void NameEntry_Control::KanjiDraw()
                 pointX = n / 6;
                 m_List[n].SetDrawPos(m_ListPos.X + 20 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
-                    strcpy(TempList, m_Blockbuf[0]);
+                    imoq::CopyText(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + pointX * 120 + (m_CurPos.X % 5) * 20;
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
-                    strcpy(TempList, KanaBlock[n]);
+                    imoq::CopyText(TempList, KanaBlock[n]);
                 }
 
                 m_List[n].Disp(TempList);
@@ -1056,12 +1057,12 @@ void NameEntry_Control::KanjiDraw()
                 pointX = n / 6;
                 m_DamyList[n].SetDrawPos(m_ListPos.X + 20 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
-                    strcpy(TempList, m_Blockbuf[0]);
+                    imoq::CopyText(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + pointX * 120 + (m_CurPos.X % 5) * 20;
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
-                    strcpy(TempList, KanaBlock[n]);
+                    imoq::CopyText(TempList, KanaBlock[n]);
                 }
 
                 m_DamyList[n].Disp(TempList);
@@ -1082,12 +1083,12 @@ void NameEntry_Control::KanjiDraw()
             pointY = n / 3;
             mlist[n].SetDrawPos(m_ListPos.X + 18 + pointX * 120, m_ListPos.Y - 4 + m_hi * pointY);
             if (n == m_NO) {
-                strcpy(TempList, m_Blockbuf[0]);
+                imoq::CopyText(TempList, m_Blockbuf[0]);
                 m_DispCurPos.X = (m_CurPos.X % 5) * 24 + (m_ListPos.X - 6 + pointX * 120);
                 m_DispCurPos.Y = m_ListPos.Y - 14 + m_hi * pointY;
             }
             else {
-                strcpy(TempList, EigoBlock[n]);
+                imoq::CopyText(TempList, EigoBlock[n]);
             }
 
             mlist[n].Disp(TempList);
@@ -1106,12 +1107,12 @@ void NameEntry_Control::KanjiDraw()
                 pointY = n / 3;
                 m_List[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
-                    strcpy(TempList, m_Blockbuf[0]);
+                    imoq::CopyText(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + 30 + pointX * 100 + (m_CurPos.X % 5) * 20;
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
-                    strcpy(TempList, KigouBlock[n]);
+                    imoq::CopyText(TempList, KigouBlock[n]);
                 }
 
                 m_List[n].Disp(TempList);
@@ -1126,12 +1127,12 @@ void NameEntry_Control::KanjiDraw()
                 pointY = n / 3;
                 m_DamyList[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
-                    strcpy(TempList, m_Blockbuf[0]);
+                    imoq::CopyText(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + 30 + pointX * 100 + (m_CurPos.X % 5) * 20;
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
-                    strcpy(TempList, KigouBlock[n]);
+                    imoq::CopyText(TempList, KigouBlock[n]);
                 }
 
                 m_DamyList[n].Disp(TempList);
@@ -1152,12 +1153,12 @@ void NameEntry_Control::KanjiDraw()
                     pointX = n / 5;
                     m_List[n].SetDrawPos(m_ListPos.X + 80 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                     if (n == m_NO) {
-                        strcpy(TempList, m_Blockbuf[0]);
+                        imoq::CopyText(TempList, m_Blockbuf[0]);
                         m_DispCurPos.X = m_ListPos.X + 60 + pointX * 120 + (m_CurPos.X % 5) * 20;
                         m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                     }
                     else {
-                        strcpy(TempList, KanjiBlock[n]);
+                        imoq::CopyText(TempList, KanjiBlock[n]);
                     }
 
                     m_List[n].Disp(TempList);
@@ -1172,12 +1173,12 @@ void NameEntry_Control::KanjiDraw()
                     pointX = n / 5;
                     m_DamyList[n].SetDrawPos(m_ListPos.X + 80 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                     if (n == m_NO) {
-                        strcpy(TempList, m_Blockbuf[0]);
+                        imoq::CopyText(TempList, m_Blockbuf[0]);
                         m_DispCurPos.X = m_ListPos.X + 60 + pointX * 120 + (m_CurPos.X % 5) * 20;
                         m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                     }
                     else {
-                        strcpy(TempList, KanjiBlock[n]);
+                        imoq::CopyText(TempList, KanjiBlock[n]);
                     }
 
                     m_DamyList[n].Disp(TempList);
@@ -1203,19 +1204,19 @@ void NameEntry_Control::KanjiDraw()
                 if (m_ListNum[n + m_BreakNum] == -1) {
                     m_KanjiList[n].SetDrawPos(m_ListPos.X, m_ListPos.Y + m_hi * n);
                     if (m_NO == n + m_BreakNum) {
-                        strcpy(TempList, m_Blockbuf_L[0]);
+                        imoq::CopyText(TempList, m_Blockbuf_L[0]);
                         m_DispCurPos.X = m_ListPos.X + m_CurPos.X * 20;
                         m_DispCurPos.Y = m_ListPos.Y + m_hi * n - 10;
                     }
                     else {
-                        strcpy(TempList, KanjiCodeBlock[n + m_BreakNum]);
+                        imoq::CopyText(TempList, KanjiCodeBlock[n + m_BreakNum]);
                     }
 
                     m_KanjiList[n].Disp(TempList);
                 }
                 else {
                     m_KanjiList[n].SetDrawPos(m_ListPos.X, m_ListPos.Y + m_hi * n);
-                    strcpy(TempList, KanjiList[m_ListNum[n + m_BreakNum]]);
+                    imoq::CopyText(TempList, KanjiList[m_ListNum[n + m_BreakNum]]);
                     m_KanjiList[n].Disp(TempList);
                 }
             }
@@ -1280,7 +1281,7 @@ void NameEntry_Control::KanjiDraw()
     }
 
     if (EntEndFlg) {
-        strcpy(EntEndList, MenuBlockE[m_CurAct]);
+        imoq::CopyText(EntEndList, MenuBlockE[m_CurAct]);
         m_EnterEnd->SetDrawPos(m_EnterEndPos.X, m_EnterEndPos.Y);
         m_EnterEnd->Disp(EntEndList);
         switch (m_CurAct) {
@@ -1441,7 +1442,7 @@ void NameEntry_Control::JudgmentProcess()
                 m_TmpWinAct = m_WinAct;
                 m_TmpNowMode = m_NowMode;
                 m_SW = 0;
-                strcpy(m_TempName, m_SurName);
+                imoq::CopyText(m_TempName, m_SurName);
                 if (m_Play_Lock == 0) {
                     m_Tlans_Act = 3;
                     m_Play_Lock = 2;
@@ -1567,7 +1568,7 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
     NameBuf name;
     NameBuf J_buf;
 
-    strcpy(J_buf, *TmpName);
+    imoq::CopyText(J_buf, *TmpName);
     strlwr(J_buf);
     name[0] = 0;
 
@@ -1659,8 +1660,8 @@ void NameEntry_Control::CutInBlock(char* cblk, int point)
     char* torken;
     NameBlockL dummy;
     NameBlockL bufBlock;
-    strcpy(set, "#G");
-    strcpy(dummy, cblk);
+    imoq::CopyText(set, "#G");
+    imoq::CopyText(dummy, cblk);
 
     for (n = point * 2; n < m_dat->Wid; n += 2) {
         dummy[n] = 0;
@@ -1671,13 +1672,13 @@ void NameEntry_Control::CutInBlock(char* cblk, int point)
     cbuf[1] = cblk[point * 2 + 1];
     cbuf[2] = 0;
 
-    strcpy(m_cbuf, cbuf);
+    imoq::CopyText(m_cbuf, cbuf);
 
     res = strcmp(cbuf, "  ");
 
     if (m_dat->NullFlg) {
         if (res == 0) {
-            strcpy(cbuf, "  ");
+            imoq::CopyText(cbuf, "  ");
         }
         if (res == 0 && m_dat->ResetFlg && m_SW == 1) {
             m_SW = 0;
@@ -1690,7 +1691,7 @@ void NameEntry_Control::CutInBlock(char* cblk, int point)
 
     torken = cblk + point * 2 + 2;
 
-    strcpy(bufBlock, torken);
+    imoq::CopyText(bufBlock, torken);
     sprintf(cblk, "%s%s%s#W%s", dummy, set, cbuf, bufBlock);
 }
 
@@ -1735,12 +1736,12 @@ void NameEntry_Control::Init()
     m_switch = 1;
     SetALLPos();
 
-    strcpy(m_MyName, "\0");
-    strcpy(m_SurName, "\0");
-    strcpy(m_GameName, "\0");
-    strcpy(m_TempName, "\0");
-    strcpy(m_TrueName, "\0");
-    strcpy(m_TrueGameName, "\0");
+    imoq::CopyText(m_MyName, "\0");
+    imoq::CopyText(m_SurName, "\0");
+    imoq::CopyText(m_GameName, "\0");
+    imoq::CopyText(m_TempName, "\0");
+    imoq::CopyText(m_TrueName, "\0");
+    imoq::CopyText(m_TrueGameName, "\0");
 
     FillName(m_MyName, 7);
     FillName(m_SurName, 18);
@@ -2000,13 +2001,13 @@ void NameEntry_Control::SetNameOne()
 
     m_dialog = 0;
 
-    strcpy(m_MyName, "\0");
+    imoq::CopyText(m_MyName, "\0");
 
     strncpy(m_MyName, m_TempName, m_NameNum);
 
     num = NameCount(this, m_MyName);
 
-    strcpy(m_TrueName, m_MyName);
+    imoq::CopyText(m_TrueName, m_MyName);
 
     m_InfoCount += 1;
     m_Windows->InitCursol(0);
@@ -2051,13 +2052,13 @@ void NameEntry_Control::PlayNameOne()
 {
     int num;
 
-    strcpy(m_MyName, "\0");
+    imoq::CopyText(m_MyName, "\0");
 
     strncpy(m_MyName, m_TempName, m_NameNum);
 
     num = NameCount(this, m_MyName);
 
-    strcpy(m_TrueName, m_MyName);
+    imoq::CopyText(m_TrueName, m_MyName);
 
     m_InfoCount += 1;
     m_Windows->InitCursol(0);
@@ -2079,13 +2080,13 @@ void NameEntry_Control::SetNameTwo()
     int num;
     m_dialog = 0;
 
-    strcpy(m_SurName, "\0");
+    imoq::CopyText(m_SurName, "\0");
 
     strncpy(m_SurName, m_TempName, m_NameNum);
 
     num = NameCount(this, m_SurName);
 
-    strcpy(m_TrueSurName, m_SurName);
+    imoq::CopyText(m_TrueSurName, m_SurName);
 
     m_InfoCount += 1;
     m_Windows->InitCursol(0);
@@ -2129,13 +2130,13 @@ void NameEntry_Control::PlayNameTwo()
 {
     int num;
 
-    strcpy(m_SurName, "\0");
+    imoq::CopyText(m_SurName, "\0");
 
     strncpy(m_SurName, m_TempName, m_NameNum);
 
     num = NameCount(this, m_SurName);
 
-    strcpy(m_TrueSurName, m_SurName);
+    imoq::CopyText(m_TrueSurName, m_SurName);
 
     m_InfoCount += 1;
     m_Windows->InitCursol(0);
@@ -2163,17 +2164,17 @@ void NameEntry_Control::SetNameThree()
     m_dialog = 0;
 
     m_StrMaxNum = 0x12;
-    strcpy(m_EntryName, m_TrueSurName);
+    imoq::CopyText(m_EntryName, m_TrueSurName);
     int num = NameCount(this, m_TrueSurName);
     m_EntryName[num] = 0;
 
     m_StrMaxNum = 0x12;
-    strcpy(m_EntrySurName, m_TrueSurName);
+    imoq::CopyText(m_EntrySurName, m_TrueSurName);
     num = NameCount(this, m_TrueSurName);
     m_EntrySurName[num] = 0;
 
     m_StrMaxNum = 0xE;
-    strcpy(m_EntryGameName, m_GameName);
+    imoq::CopyText(m_EntryGameName, m_GameName);
     num = NameCount(this, m_GameName);
     m_EntryGameName[num] = 0;
 }
