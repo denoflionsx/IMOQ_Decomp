@@ -56,88 +56,88 @@ EVENTAREAB0::EVENTAREAB0()
     switch (game->field) {
     case 1:
         ccs = ccStream::GetCCSAdrs("se1_5");
-        for (i = 0; i < sizeof(EA_MODELTABLEB0) / sizeof(STATIC_MODEL_INFO); i++) {
+        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
             EA_MODELTABLEB0[i].modelname[6] = '1';
             EA_MODELTABLEB0[i].modelname[8] = '5';
         }
-        for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
             eventareaB0Light[i].lightName[6] = '1';
             eventareaB0Light[i].lightName[8] = '5';
         }
         break;
     case 2:
         ccs = ccStream::GetCCSAdrs("se2_3");
-        for (i = 0; i < sizeof(EA_MODELTABLEB0) / sizeof(STATIC_MODEL_INFO); i++) {
+        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
             EA_MODELTABLEB0[i].modelname[6] = '2';
             EA_MODELTABLEB0[i].modelname[8] = '3';
         }
-        for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
             eventareaB0Light[i].lightName[6] = '2';
             eventareaB0Light[i].lightName[8] = '3';
         }
         break;
     case 3:
         ccs = ccStream::GetCCSAdrs("se2_4");
-        for (i = 0; i < sizeof(EA_MODELTABLEB0) / sizeof(STATIC_MODEL_INFO); i++) {
+        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
             EA_MODELTABLEB0[i].modelname[6] = '2';
             EA_MODELTABLEB0[i].modelname[8] = '4';
         }
-        for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
             eventareaB0Light[i].lightName[6] = '2';
             eventareaB0Light[i].lightName[8] = '4';
         }
         break;
     case 4:
         ccs = ccStream::GetCCSAdrs("se3_2");
-        for (i = 0; i < sizeof(EA_MODELTABLEB0) / sizeof(STATIC_MODEL_INFO); i++) {
+        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
             EA_MODELTABLEB0[i].modelname[6] = '3';
             EA_MODELTABLEB0[i].modelname[8] = '2';
         }
-        for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
             eventareaB0Light[i].lightName[6] = '3';
             eventareaB0Light[i].lightName[8] = '2';
         }
         break;
     case 5:
         ccs = ccStream::GetCCSAdrs("se3_4");
-        for (i = 0; i < sizeof(EA_MODELTABLEB0) / sizeof(STATIC_MODEL_INFO); i++) {
+        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
             EA_MODELTABLEB0[i].modelname[6] = '3';
             EA_MODELTABLEB0[i].modelname[8] = '4';
         }
-        for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
             eventareaB0Light[i].lightName[6] = '3';
             eventareaB0Light[i].lightName[8] = '4';
         }
         break;
     case 6:
         ccs = ccStream::GetCCSAdrs("se4_3");
-        for (i = 0; i < sizeof(EA_MODELTABLEB0) / sizeof(STATIC_MODEL_INFO); i++) {
+        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
             EA_MODELTABLEB0[i].modelname[6] = '4';
             EA_MODELTABLEB0[i].modelname[8] = '3';
         }
-        for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
             eventareaB0Light[i].lightName[6] = '4';
             eventareaB0Light[i].lightName[8] = '3';
         }
         break;
     case 7:
         ccs = ccStream::GetCCSAdrs("se4_5");
-        for (i = 0; i < sizeof(EA_MODELTABLEB0) / sizeof(STATIC_MODEL_INFO); i++) {
+        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
             EA_MODELTABLEB0[i].modelname[6] = '4';
             EA_MODELTABLEB0[i].modelname[8] = '5';
         }
-        for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
             eventareaB0Light[i].lightName[6] = '4';
             eventareaB0Light[i].lightName[8] = '5';
         }
         break;
     case 8:
         ccs = ccStream::GetCCSAdrs("se4_7");
-        for (i = 0; i < sizeof(EA_MODELTABLEB0) / sizeof(STATIC_MODEL_INFO); i++) {
+        for (i = 0; i < std::ssize(EA_MODELTABLEB0); i++) {
             EA_MODELTABLEB0[i].modelname[6] = '4';
             EA_MODELTABLEB0[i].modelname[8] = '7';
         }
-        for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventareaB0Light); i++) {
             eventareaB0Light[i].lightName[6] = '4';
             eventareaB0Light[i].lightName[8] = '7';
         }
@@ -244,7 +244,7 @@ EVENTAREAB0::EVENTAREAB0()
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
-    for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
+    for (i = 0; i < std::ssize(eventareaB0Light); i++) {
         switch (eventareaB0Light[i].type) {
         case 0:
             dist = (ccDistantLight*)GetSubst(lgtAnm, eventareaB0Light[i].lightName);

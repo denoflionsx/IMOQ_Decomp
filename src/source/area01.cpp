@@ -76,7 +76,7 @@ EVENTAREA01::EVENTAREA01()
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
-    for (i = 0; i < sizeof(eventarea01Light) / sizeof(LIGHT_INFO); i++) {
+    for (i = 0; i < std::ssize(eventarea01Light); i++) {
         switch (eventarea01Light[i].type) {
         case 0:
             dist = (ccDistantLight*)GetSubst(lgtAnm, eventarea01Light[i].lightName);

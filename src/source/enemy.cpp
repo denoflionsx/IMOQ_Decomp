@@ -1454,7 +1454,7 @@ void ccEnemy::clearSkillList()
     ccEnemySkill* lst;
     int i;
 
-    for (i = 0; i < std::size(skillList); i++) {
+    for (i = 0; i < std::ssize(skillList); i++) {
         lst = &skillList[i];
         lst->atkFlag = 0;
         lst->intFlag = 0;

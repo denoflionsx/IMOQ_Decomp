@@ -1,6 +1,8 @@
 #ifndef PERSONAL_H
 #define PERSONAL_H
 
+#include <iterator>
+
 #include "libvu0.h"
 #include "source/ccnavi.h"
 
@@ -335,15 +337,15 @@ public:
     ccAISystem();
     int AddEntry(ccAI* a, ccAIEntry* p);
     int SendMessage(ccAISysMsg* m);
-    ccAISysMsg* SearchHistoryMessage(unsigned int n, int t);
-    ccAISysMsg* SearchHistoryMessageP(unsigned int n, int p, int t, void* ptr);
+    ccAISysMsg* SearchHistoryMessage(int n, int t);
+    ccAISysMsg* SearchHistoryMessageP(int n, int p, int t, void* ptr);
     ccAISysMsg* SearchQueuedBuff(unsigned short r);
     ccAISysMsg* SearchQueuedDebuff(unsigned short r);
     ccAISysMsg* SearchBuffMessage(unsigned short r, int t);
     ccAISysMsg* SearchResurrectMessage(unsigned short s, unsigned short r, int t);
     ccAISysMsg* SearchClassMessageP(unsigned int n, int p, int t);
     int CalcEstimateDamage(ccChar* p, int t);
-    int DeleteDelayMessage(unsigned int n, unsigned short s, unsigned short r);
+    int DeleteDelayMessage(int n, unsigned short s, unsigned short r);
 
     unsigned int Time()
     {
@@ -369,11 +371,11 @@ public:
         return 0;
     }
 
-    ccAISysMsg* SearchQueued(unsigned int n)
+    ccAISysMsg* SearchQueued(int n)
     {
         int i;
 
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < std::ssize(msgBuff); i++) {
             if (msgBuff[i].state && msgBuff[i].name == n) {
                 return &msgBuff[i];
             }
@@ -386,7 +388,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < std::ssize(msgBuff); i++) {
             if (msgBuff[i].state && msgBuff[i].name == n && msgBuff[i].param == p) {
                 if (!ptr || msgBuff[i].pointer == ptr) {
                     return &msgBuff[i];

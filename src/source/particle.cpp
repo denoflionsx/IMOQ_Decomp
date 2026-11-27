@@ -1762,7 +1762,7 @@ void ccParticle::Main()
     }
 
     if (gene) {
-        for (i = 0; i < std::size(gene->ff); i++) {
+        for (i = 0; i < std::ssize(gene->ff); i++) {
             if (gene->ff[i]) {
                 if (gene->ff[i]->Calc(this)) {
                     lifeTime = -1;
@@ -2042,7 +2042,7 @@ void ccParticle::MainStr()
     }
 
     if (gene) {
-        for (i = 0; i < std::size(gene->ff); i++) {
+        for (i = 0; i < std::ssize(gene->ff); i++) {
             if (gene->ff[i]) {
                 if (gene->ff[i]->Calc(this)) {
                     lifeTime = -1;

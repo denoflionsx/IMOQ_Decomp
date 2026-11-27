@@ -34,7 +34,7 @@ int ccGetStreamCount()
 STREAMDATA* ccGetGateHackTown(int town, bool crisis)
 {
     static_assert(std::size(str7000TblTown) == std::size(str7000TblTownC));
-    const auto count = (std::size(str7000TblTown) - 1) / 2;
+    const int count = (std::ssize(str7000TblTown) - 1) / 2;
     const auto index = town >= 0 && town < count ? town : 0;
     return (crisis ? str7000TblTownC : str7000TblTown) + index * 2;
 }
@@ -42,7 +42,7 @@ STREAMDATA* ccGetGateHackTown(int town, bool crisis)
 STREAMDATA* ccGetGateHackDestination(int area)
 {
     for (const auto& out : str7000Out) {
-        if (out.areaNum == area && out.tblNum >= 0 && out.tblNum < (std::size(str7000TblAfter) - 1) / 2) {
+        if (out.areaNum == area && out.tblNum >= 0 && out.tblNum < (std::ssize(str7000TblAfter) - 1) / 2) {
             return &str7000TblAfter[out.tblNum * 2];
         }
     }

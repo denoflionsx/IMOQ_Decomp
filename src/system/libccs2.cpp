@@ -15,6 +15,7 @@
 #include "system/system.h"
 #include "system/syspcm.h"
 #include "system/vucode.h"
+#include <iterator>
 
 int __model;
 
@@ -325,7 +326,7 @@ void ccStream::DecodeHeaderSection()
     sceneNum = readBuff->ReadU32();
     if (sceneNum) {
         sceneSizeTbl = (unsigned int*)ccMalloc(sceneNum * sizeof(unsigned int));
-        for (i = 0; i < sceneNum; i++) {
+        for (i = 0; i < static_cast<int>(sceneNum); i++) {
             sceneSizeTbl[i] = readBuff->ReadU32();
         }
     }
@@ -349,7 +350,7 @@ void ccStream::DecodeIndexSection()
     l_cpathIndex = (ccCpathIndex*)ccMalloc(l_cpathIndexNum * sizeof(ccCpathIndex));
     l_chunkIndex = (ccChunkIndex*)ccMalloc(l_chunkIndexNum * sizeof(ccChunkIndex));
 
-    for (i = 0; i < l_cpathIndexNum; i++) {
+    for (i = 0; i < static_cast<int>(l_cpathIndexNum); i++) {
         int j;
         readBuff->ReadStruct(l_cpathIndex[i].name, 32);
 
@@ -363,7 +364,7 @@ void ccStream::DecodeIndexSection()
         }
     }
 
-    for (i = 0; i < l_chunkIndexNum; i++) {
+    for (i = 0; i < static_cast<int>(l_chunkIndexNum); i++) {
         int j;
 
         l_chunkIndex[i].chunk = (ccChunkBasis*)4;
@@ -537,7 +538,7 @@ void ccStream::Decode_FBPage()
 
     GetChunkIndex(s0->myID)->ccstag = 0x1200;
 
-    for (i = 0; i < s0->infoNum; i++) {
+    for (i = 0; i < static_cast<int>(s0->infoNum); i++) {
         readBuff->ReadStruct(s1, sizeof(s1));
     }
 }
@@ -563,7 +564,7 @@ void ccStream::Decode_BltGrp()
     index->ccstag = 0x1000;
     index->chunk = 0;
 
-    for (i = 0; i < s0->texNum; i++) {
+    for (i = 0; i < static_cast<int>(s0->texNum); i++) {
         readBuff->ReadU32();
     }
 }
@@ -659,7 +660,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         s->tonum = 0;
         vd32 = s->data;
         ofsNum = 0;
-        for (k = 0; k < s->transNum; k++) {
+        for (k = 0; k < static_cast<int>(s->transNum); k++) {
             for (;;) {
                 if (!ofsNum) {
                     do {
@@ -669,7 +670,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
                     } while (s->ofs[s->tonum++].flag == 0);
                 }
                 else {
-                    for (i = 0; i < ofsNum; i++) {
+                    for (i = 0; i < static_cast<int>(ofsNum); i++) {
                         s->ofs[i] = s->ofs[s->tonum + i];
                     }
                     s->tvnum = 0;
@@ -705,7 +706,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             *d32++ = 0x6900C001 | (s->tonum << 16);
             d16 = (unsigned short*)d32;
             ocnt = 0;
-            for (i = 0; i < s->tonum; i++) {
+            for (i = 0; i < static_cast<int>(s->tonum); i++) {
                 *d16++ = s->ofs[i].pow * 16;
                 *d16++ = s->ofs[i].id * 4 + 20;
                 if (!s->ofs[i].flag) {
@@ -720,7 +721,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             d32 = ccMmatAlignWords(d16);
 
             *d32++ = 0x68008002 | (s->tonum << 16);
-            for (i = 0; i < s->tonum; i++) {
+            for (i = 0; i < static_cast<int>(s->tonum); i++) {
                 if (vmm.minx > s->ofs[i].x) {
                     vmm.minx = s->ofs[i].x;
                 }
@@ -752,7 +753,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         }
 
         vd32 = s->data;
-        for (k = 0; k < s->transNum; k++) {
+        for (k = 0; k < static_cast<int>(s->transNum); k++) {
             s->tvnum = s->vnumTbl[k];
             s->tonum = s->onumTbl[k];
             d32 = vd32 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3);
@@ -760,13 +761,13 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             vd32 += s->tvnum + 13 + (s->tonum + 1 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3));
 
             *d32++ = 0x6E008003 | (s->tonum << 16);
-            for (i = 0; i < s->tonum; i++) {
+            for (i = 0; i < static_cast<int>(s->tonum); i++) {
                 *d32++ = readBuff->ReadU32();
             }
         }
 
         vd32 = s->data;
-        for (k = 0; k < s->transNum; k++) {
+        for (k = 0; k < static_cast<int>(s->transNum); k++) {
             s->tvnum = s->vnumTbl[k];
             s->tonum = s->onumTbl[k];
             d32 = vd32 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3) + (s->tonum + 1);
@@ -779,13 +780,13 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             *d32++ = 0x50505050;
             *d32++ = (s->tvnum << 16) | ((s->tonum * 3 + 1) | 0xC000) | 0x75000000;
 
-            for (i = 0; i < s->tvnum; i++) {
+            for (i = 0; i < static_cast<int>(s->tvnum); i++) {
                 *d32++ = (readBuff->ReadU32() & 0x0FFF0FFF) * 16;
             }
         }
 
         vd32 = s->data;
-        for (k = 0; k < s->transNum; k++) {
+        for (k = 0; k < static_cast<int>(s->transNum); k++) {
             s->tvnum = s->vnumTbl[k];
             s->tonum = s->onumTbl[k];
             d32 = vd32 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3) + (s->tonum + 1) + (s->tvnum + 5);
@@ -804,8 +805,9 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         }
 
         vd32 = s->data;
+        d32 = vd32; // nothing to pad when there are no transfers
         s->calAdrs = (spointer)mc03b_DrawModel0 >> 3;
-        for (k = 0; k < s->transNum; k++) {
+        for (k = 0; k < static_cast<int>(s->transNum); k++) {
             s->tvnum = s->vnumTbl[k];
             s->tonum = s->onumTbl[k];
             d32 = vd32 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3) + (s->tonum + 1) + (s->tvnum + 5) + 6;
@@ -1031,7 +1033,7 @@ void ccStream::Decode_Mmat01(ccModelChunk*, ccMmatChunk* mmat, unsigned short ty
         ccModelDmaTag_SetNormal(mmat->dmaTagData, mmat->vertexNum, type, mmat->normalData);
         ccModelDmaTag_SetColor(mmat->dmaTagData, mmat->vertexNum, type, mmat->colorData);
         ccModelDmaTag_SetST(mmat->dmaTagData, mmat->vertexNum, type, mmat->stData);
-        for (i = 0; i < mmat->vertexNum; i++) {
+        for (i = 0; i < static_cast<int>(mmat->vertexNum); i++) {
             mmat->vertexData[i].x = readBuff->ReadS16();
             mmat->vertexData[i].y = readBuff->ReadS16();
             mmat->vertexData[i].z = readBuff->ReadS16();
@@ -1061,26 +1063,26 @@ void ccStream::Decode_Mmat01(ccModelChunk*, ccMmatChunk* mmat, unsigned short ty
     }
 
     if (!(type & 0x40)) {
-        for (i = 0; i < mmat->vertexNum; i++) {
+        for (i = 0; i < static_cast<int>(mmat->vertexNum); i++) {
             reinterpret_cast<unsigned int*>(mmat->normalData)[i] = readBuff->ReadU32();
         }
     }
 
     if (!(type & 0x200)) {
         if (!(type & 1)) {
-            for (i = 0; i < mmat->vertexNum; i++) {
+            for (i = 0; i < static_cast<int>(mmat->vertexNum); i++) {
                 reinterpret_cast<unsigned int*>(mmat->colorData)[i] = readBuff->ReadU32();
             }
         }
         else {
-            for (i = 0; i < mmat->vertexNum; i++) {
+            for (i = 0; i < static_cast<int>(mmat->vertexNum); i++) {
                 readBuff->ReadU32();
             }
         }
     }
 
     if (!(type & 0x400)) {
-        for (i = 0; i < mmat->vertexNum; i++) {
+        for (i = 0; i < static_cast<int>(mmat->vertexNum); i++) {
             reinterpret_cast<unsigned int*>(mmat->stData)[i] = readBuff->ReadU32();
         }
     }
@@ -1255,7 +1257,7 @@ void ccStream::Decode_Clump()
     chunk->objNum = objNum;
     chunk->objIndexTbl = (ccChunkIndex**)(chunk + 1);
     chunk->shadowCheckFlag = 1;
-    for (i = 0; i < objNum; i++) {
+    for (i = 0; i < static_cast<int>(objNum); i++) {
         chunk->objIndexTbl[i] = &chunkIndex[readBuff->ReadU32()];
     }
 
@@ -1714,7 +1716,7 @@ void ccStream::Decode_Hit()
             h->color = readBuff->ReadU32();
             vertexNum /= 3;
 
-            for (int j = 0; j < vertexNum; j++) {
+            for (int j = 0; j < static_cast<int>(vertexNum); j++) {
                 h->v[0][0] = readBuff->ReadFloat();
                 h->v[0][1] = readBuff->ReadFloat();
                 h->v[0][2] = readBuff->ReadFloat();
@@ -1748,7 +1750,7 @@ void ccStream::Decode_Hit()
                 }
             }
 
-            for (int j = 0; j < vertexNum; j++) {
+            for (int j = 0; j < static_cast<int>(vertexNum); j++) {
                 h->v[0][0] = readBuff->ReadFloat();
                 h->v[0][1] = readBuff->ReadFloat();
                 h->v[0][2] = readBuff->ReadFloat();
@@ -2149,7 +2151,7 @@ void ccStream::Decode_Pcm()
     state |= 0x80;
     pcm = ccPcmSound::GetActive();
     if (pcm && s.setPcm.voice != pcm->voice) {
-        for (int k = 0; k < s.setPcm.dataNum * s.setPcm.dataSize; k++) {
+        for (int k = 0; k < static_cast<int>(s.setPcm.dataNum * s.setPcm.dataSize); k++) {
             readBuff->ReadU32();
         }
         return;
@@ -2160,19 +2162,19 @@ void ccStream::Decode_Pcm()
         pcmTransStream = this;
     }
 
-    for (i = 0; i < s.setPcm.dataNum; i++) {
+    for (i = 0; i < static_cast<int>(s.setPcm.dataNum); i++) {
         unsigned int* adrs = 0;
         if (pcm) {
             adrs = (unsigned int*)pcm->GetWriteBlock();
         }
         if (adrs) {
-            for (j = 0; j < s.setPcm.dataSize; j++) {
+            for (j = 0; j < static_cast<int>(s.setPcm.dataSize); j++) {
                 *adrs++ = readBuff->ReadU32();
             }
             pcm->SetWriteBlock();
         }
         else {
-            for (j = 0; j < s.setPcm.dataSize; j++) {
+            for (j = 0; j < static_cast<int>(s.setPcm.dataSize); j++) {
                 readBuff->ReadU32();
             }
         }
@@ -2408,13 +2410,13 @@ void ccStream::DecodeF_Pcm()
     pcm = ccPcmSound::GetActive();
 
     if (pcm && s.fsetPcm.voice != pcm->voice) {
-        for (i = 0; i < s.fsetPcm.dataNum * s.fsetPcm.dataSize; i++) {
+        for (i = 0; i < static_cast<int>(s.fsetPcm.dataNum * s.fsetPcm.dataSize); i++) {
             readBuff->ReadU32();
         }
         return;
     }
 
-    for (i = 0; i < s.fsetPcm.dataNum; i++) {
+    for (i = 0; i < static_cast<int>(s.fsetPcm.dataNum); i++) {
         adrs = 0;
 
         if (!pcmTransStream || pcmTransStream == this) {
@@ -2423,13 +2425,13 @@ void ccStream::DecodeF_Pcm()
             }
         }
         if (adrs) {
-            for (j = 0; j < s.fsetPcm.dataSize; j++) {
+            for (j = 0; j < static_cast<int>(s.fsetPcm.dataSize); j++) {
                 *adrs++ = readBuff->ReadU32();
             }
             pcm->SetWriteBlock();
         }
         else {
-            for (j = 0; j < s.fsetPcm.dataSize; j++) {
+            for (j = 0; j < static_cast<int>(s.fsetPcm.dataSize); j++) {
                 readBuff->ReadU32();
             }
         }
@@ -3466,7 +3468,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
                     }
 
                     if (modifyMat) {
-                        for (j = 0; j < model->useMatNum; j++) {
+                        for (j = 0; j < static_cast<unsigned int>(model->useMatNum); j++) {
                             AddSubstMaterial(modifyMat, model->useMatTbl[j]);
                         }
                     }
@@ -3496,7 +3498,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
                     }
 
                     if (modifyMat) {
-                        for (j = 0; j < obj->model->useMatNum; j++) {
+                        for (j = 0; j < static_cast<unsigned int>(obj->model->useMatNum); j++) {
                             AddSubstMaterial(modifyMat, obj->model->useMatTbl[j]);
                         }
                     }
@@ -3613,7 +3615,7 @@ void ccAnm::GetSubstAdrs(const char* name, ccSubstSearchResult* result)
     ccSetSearchChunkName(tmp, name);
 
     // A wildcard can select several entries. SetTbl keeps each substitute address once.
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         if (ccMatchIndex(tmp, anmChunk->indexTbl[i].index)) {
             result->SetTbl(anmIndex[i].subst, anmIndex[i].ccstag);
         }
@@ -3627,7 +3629,7 @@ void* ccAnm::GetSubstAdrsF(const char* name, bool f)
     ccSetSearchChunkName(tmp, name);
 
     // Index order determines which substitute a wildcard returns.
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         if (ccMatchIndex(tmp, anmChunk->indexTbl[i].index)) {
             return anmIndex[i].subst;
         }
@@ -3642,7 +3644,7 @@ void* ccAnm::GetSubstAdrsF(const char* name, bool f)
 
 void ccAnm::HitEnable()
 {
-    for (int i = 0; i < anmChunk->indexNum; i++) {
+    for (int i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         switch (anmIndex[i].ccstag) {
         case 0x800:
             if (((ccModel*)anmIndex[i].subst)->hit) {
@@ -3660,7 +3662,7 @@ void ccAnm::HitEnable()
 
 void ccAnm::HitEnable(int type)
 {
-    for (int i = 0; i < anmChunk->indexNum; i++) {
+    for (int i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         switch (anmIndex[i].ccstag) {
         case 0x800:
             ((ccModel*)anmIndex[i].subst)->HitEnable(type);
@@ -3677,7 +3679,7 @@ void ccAnm::HitEnable(int type)
 
 void ccAnm::HitDisable()
 {
-    for (int i = 0; i < anmChunk->indexNum; i++) {
+    for (int i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         switch (anmIndex[i].ccstag) {
         case 0x800:
             if (((ccModel*)anmIndex[i].subst)->hit) {
@@ -3696,7 +3698,7 @@ void ccAnm::HitDisable()
 void ccAnm::SetHitMatrix()
 {
     int i;
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
             ((ccObj*)anmIndex[i].subst)->SetHitMatrix();
@@ -3832,7 +3834,7 @@ void ccAnm::Draw()
         ccDrawEnv::active->SetAmbient(anmChunk->ambient);
     }
 
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         if (anmIndex[i].flag & 4) {
             switch (anmIndex[i].ccstag) {
             case 0x100:
@@ -3869,7 +3871,7 @@ void ccAnm::SetShadowSw(int sw)
 {
     int i;
 
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
             ((ccObj*)anmIndex[i].subst)->shadowSW = sw;
@@ -3887,7 +3889,7 @@ void ccAnm::SetFogSw(int sw)
 {
     int i;
 
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
             ((ccObj*)anmIndex[i].subst)->fogSW = sw;
@@ -3901,7 +3903,7 @@ void ccAnm::SetFogSw(int sw)
 
 void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
-    for (int i = 0; i < anmChunk->indexNum; i++) {
+    for (int i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
             ((ccObj*)anmIndex[i].subst)->SetRenderState(state, value);
@@ -3929,7 +3931,7 @@ inline void ccModel::SetBlendType(int type)
 void ccAnm::SetBlendType(unsigned char type)
 {
     int i;
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
             if (((ccObj*)anmIndex[i].subst)->model) {
@@ -3947,7 +3949,7 @@ void ccAnm::ChangeClut(ccClutChunk* clut1, ccClutChunk* clut2)
 {
     int i;
 
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
             if (((ccObj*)anmIndex[i].subst)->model) {
@@ -3965,7 +3967,7 @@ void ccAnm::SetUV(int u, int v, ccMaterialChunk* check, int mask)
 {
     int i;
 
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (i = 0; i < static_cast<int>(anmChunk->indexNum); i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
             if (((ccObj*)anmIndex[i].subst)->model) {

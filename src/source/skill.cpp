@@ -512,7 +512,7 @@ ccSkill::ccSkill(int snum)
 
     creator = 0;
     target = 0;
-    for (i = 0; i < std::size(effPtr); i++) {
+    for (i = 0; i < std::ssize(effPtr); i++) {
         effPtr[i] = 0;
     }
 
@@ -2822,7 +2822,7 @@ void ccSkill::FallSystem()
         }
     }
     else if (count > TC1) {
-        for (i = 0; i < std::size(effPtr); i++) {
+        for (i = 0; i < std::ssize(effPtr); i++) {
             if (effPtr[i] && effPtr[i]->endFlag) {
                 effPtr[i] = 0;
                 tempCnt--;

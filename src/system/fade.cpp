@@ -40,7 +40,7 @@ ccScFade::ccScFade()
     int i;
 
     flipFlag = 0;
-    for (i = 0; i < std::size(elm); i++) {
+    for (i = 0; i < std::ssize(elm); i++) {
         elm[i].status = 0;
     }
 
@@ -55,7 +55,7 @@ void ccScFade::Init()
 {
     int i;
 
-    for (i = 0; i < std::size(elm); i++) {
+    for (i = 0; i < std::ssize(elm); i++) {
         elm[i].status = 0;
     }
 }
@@ -86,7 +86,7 @@ void ccScFade::SendPacket()
 
         pn = 0;
 
-        for (int i = 0; i < std::size(elm); i++) {
+        for (int i = 0; i < std::ssize(elm); i++) {
             ccScFadeElement* e = &elm[i];
             if (e->status & 1) {
                 pn++;
@@ -99,7 +99,7 @@ void ccScFade::SendPacket()
                 p = pp + 8;
             }
 
-            for (int i = 0; i < std::size(elm); i++) {
+            for (int i = 0; i < std::ssize(elm); i++) {
                 ccScFadeElement* e = &elm[i];
                 if (e->status & 1) {
                     if (p) {
@@ -226,7 +226,7 @@ int ccScFade::EntryFlash(int t, int c0, float dx, float dy, float sx, float sy)
 
     pn = -1;
 
-    for (i = 0; i < std::size(elm); i++) {
+    for (i = 0; i < std::ssize(elm); i++) {
         e = &elm[i];
         if (e->status == 0) {
             e->status = 3;
@@ -253,7 +253,7 @@ int ccScFade::EntryFlash2(int t0, int t1, int c0, float dx, float dy, float sx, 
 
     pn = -1;
 
-    for (i = 0; i < std::size(elm); i++) {
+    for (i = 0; i < std::ssize(elm); i++) {
         e = &elm[i];
         if (e->status == 0) {
             e->status = 5;
@@ -281,7 +281,7 @@ int ccScFade::EntryFlash3(int t0, int t1, int t2, int c0, float dx, float dy, fl
 
     pn = -1;
 
-    for (i = 0; i < std::size(elm); i++) {
+    for (i = 0; i < std::ssize(elm); i++) {
         e = &elm[i];
         if (e->status == 0) {
             e->status = 9;
@@ -310,7 +310,7 @@ int ccScFade::EntryFade(int t, int c0, int c1, float dx, float dy, float sx, flo
 
     pn = -1;
 
-    for (i = 0; i < std::size(elm); i++) {
+    for (i = 0; i < std::ssize(elm); i++) {
         e = &elm[i];
         if (e->status == 0) {
             e->status = 1;

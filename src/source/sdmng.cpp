@@ -1048,7 +1048,7 @@ ccSaveData::ccSaveData()
     int i;
     saveDataEx = new ccSaveDataEx;
     sdc = (char*)this;
-    for (i = 0; i < sizeof(ccSaveData); i++) {
+    for (i = 0; i < static_cast<int>(sizeof(ccSaveData)); i++) {
         sdc[i] = 0;
     }
     Init(0);
@@ -2316,7 +2316,7 @@ void ccDelSkill(ccSkillList sl, int n)
 void ccSaveData::AddItem(int pid, int ca, int iid, int n)
 {
     if (pid == 0 && ca == 15) {
-        if (iid >= 0 && iid < std::size(impItemList)) {
+        if (iid >= 0 && iid < std::ssize(impItemList)) {
             auto& count = impItemList[iid];
             count += std::clamp(n, -int(count), 99 - int(count));
         }
@@ -2333,7 +2333,7 @@ int ccSaveData::GetItemNum(int pid, int ca, int iid)
 
     ret = 0;
     if (pid == 0 && ca == 15) {
-        return iid >= 0 && iid < std::size(impItemList) ? impItemList[iid] : 0;
+        return iid >= 0 && iid < std::ssize(impItemList) ? impItemList[iid] : 0;
     }
     else {
         il = GetItemList(pid);
@@ -2393,7 +2393,7 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
     int i;
 
     if (pid == 0 && ca == 15) {
-        if (iid < 0 || iid >= std::size(impItemList)) {
+        if (iid < 0 || iid >= std::ssize(impItemList)) {
             return;
         }
         n0 = impItemList[iid];
@@ -3121,7 +3121,7 @@ ccSaveDataEx::ccSaveDataEx()
     int i;
 
     sdc = (char*)this;
-    for (i = 0; i < sizeof(ccSaveDataEx); i++) {
+    for (i = 0; i < static_cast<int>(sizeof(ccSaveDataEx)); i++) {
         sdc[i] = 0;
     }
 }

@@ -14,6 +14,7 @@
 #include "system/thread.h"
 #include "system/syslayer.h"
 #include "system/sysmem.h"
+#include <iterator>
 
 
 ccStream* ccscRoot;
@@ -191,7 +192,7 @@ ccStream::~ccStream()
     for (ccs = ccscRoot; ccs; ccs = ccs->next) {
         if (ccs != this) {
             chunkFlag = 0;
-            for (i = 0; i < ccs->chunkIndexNum; i++) {
+            for (i = 0; i < static_cast<int>(ccs->chunkIndexNum); i++) {
                 index = &ccs->chunkIndex[i];
 
                 if (index->path[0] == '#') {
@@ -208,7 +209,7 @@ ccStream::~ccStream()
         }
     }
 
-    for (i = 1; i < chunkIndexNum; i++) {
+    for (i = 1; i < static_cast<int>(chunkIndexNum); i++) {
         index = &chunkIndex[i];
 
         if (index->path[0] == '#') {
@@ -513,7 +514,7 @@ void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
     int i;
     ccSetSearchChunkName(tmp, name);
 
-    for (i = 0; i < chunkIndexNum; i++) {
+    for (i = 0; i < static_cast<int>(chunkIndexNum); i++) {
         if (chunkIndex[i].path[0] != '#') {
             if ((index = ccMatchIndex(tmp, &chunkIndex[i]))) {
                 result->SetTbl(index->chunk);
@@ -530,7 +531,7 @@ ccChunkBasis* ccStream::GetChunkAdrsF(const char* name, int f)
     int i;
     ccSetSearchChunkName(tmp, name);
 
-    for (i = 0; i < chunkIndexNum; i++) {
+    for (i = 0; i < static_cast<int>(chunkIndexNum); i++) {
         if (chunkIndex[i].path[0] != '#') {
             if ((index = ccMatchIndex(tmp, &chunkIndex[i]))) {
                 return index->chunk;
@@ -1062,11 +1063,11 @@ void ccStream::CompleteIndexChunkAdrs()
         if (ccs != this) {
             if (ccs->chunkFlag) {
                 chunkFlag = 0;
-                for (i = 0; i < ccs->chunkIndexNum; i++) {
+                for (i = 0; i < static_cast<int>(ccs->chunkIndexNum); i++) {
                     index = &ccs->chunkIndex[i];
 
                     if ((spointer)index->chunk == 4) {
-                        for (j = 0; j < chunkIndexNum; j++) {
+                        for (j = 0; j < static_cast<int>(chunkIndexNum); j++) {
                             if (ccCmpChunkPathName(index->path, index->name, &chunkIndex[j], 2)) {
                                 index->ccstag = chunkIndex[j].ccstag;
                                 index->chunk = chunkIndex[j].chunk;
@@ -1085,13 +1086,13 @@ void ccStream::CompleteIndexChunkAdrs()
 
     chunkFlag = 0;
     l_chunkIndexNum = chunkIndexNum;
-    for (i = 0; i < l_chunkIndexNum; i++) {
+    for (i = 0; i < static_cast<int>(l_chunkIndexNum); i++) {
         index = &chunkIndex[i];
 
         if ((spointer)index->chunk == 4) {
             for (ccs = ccscRoot; ccs; ccs = ccs->next) {
                 if (ccs != this) {
-                    for (j = 0; j < ccs->chunkIndexNum; j++) {
+                    for (j = 0; j < static_cast<int>(ccs->chunkIndexNum); j++) {
                         if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2) != 0) {
                             index->ccstag = ccs->chunkIndex[j].ccstag;
                             index->chunk = ccs->chunkIndex[j].chunk;
@@ -1124,7 +1125,7 @@ void ccStream::CompleteChunkAdrs()
     ccChunkBasis* chunk;
     ccMmatChunk* mmat;
 
-    for (i = 0; i < chunkIndexNum; i++) {
+    for (i = 0; i < static_cast<int>(chunkIndexNum); i++) {
         index = &chunkIndex[i];
         if ((spointer)(chunk = index->chunk) == 4) {
             continue;
@@ -1137,7 +1138,7 @@ void ccStream::CompleteChunkAdrs()
                 for (mmat = ((ccModelChunk*)chunk)->mmat; mmat < &((ccModelChunk*)chunk)->mmat[((ccModelChunk*)chunk)->mmatNum]; mmat++) {
                     ResolveIndex(this, reinterpret_cast<unsigned int&>(mmat->materialIndex));
 
-                    for (j = 0; j < mmat->boneNum; j++) {
+                    for (j = 0; j < static_cast<int>(mmat->boneNum); j++) {
                         ResolveIndex(this, reinterpret_cast<unsigned int&>(mmat->boneData[j]));
                     }
                 }
@@ -1749,7 +1750,7 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
 
     if (readBuff->buffType == 2 || readBuff->buffType == 1) {
         frameOffsetTbl = (unsigned int*)ccMalloc(frameMax * sizeof(unsigned int));
-        for (i = 0; i < frameMax; i++) {
+        for (i = 0; i < static_cast<int>(frameMax); i++) {
             frameOffsetTbl[i] = 0;
         }
         frameOffsetTbl[0] = (upointer)frameDataStart;

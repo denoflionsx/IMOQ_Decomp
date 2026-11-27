@@ -117,10 +117,10 @@ ROOTTOWN01::ROOTTOWN01()
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, fogcolor);
 
-    for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE00); i++) {
         modelArray.push_back(new STATICMODEL(ccs, &RT_MODELTABLE00[i]));
     }
-    for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_OBJTABLE00); i++) {
         anmArray.push_back(new STATICOBJECT(ccs, &RT_OBJTABLE00[i]));
     }
 
@@ -209,7 +209,7 @@ ROOTTOWN01::ROOTTOWN01()
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
-    for (i = 0; i < sizeof(town00Light) / sizeof(LIGHT_INFO); i++) {
+    for (i = 0; i < std::ssize(town00Light); i++) {
         switch (town00Light[i].type) {
         case 0:
             dist = (ccDistantLight*)GetSubst(lgtAnm, town00Light[i].lightName);
@@ -302,7 +302,7 @@ void ROOTTOWN01::DrawObj(float* camPos)
 
     objTexGrp->LockBlt();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE00); i++) {
         if (modelArray[i]->type == 2) {
             if (clip[0]) {
                 if (i != 7 && i != 9 && i != 10 && i != 12 && i != 14 && i != 15) {
@@ -380,7 +380,7 @@ void ROOTTOWN01::DrawObj2(float* camPos)
 
     objTexGrp2->LockBlt();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE00); i++) {
         if (modelArray[i]->type == 3) {
             if (clip[0]) {
                 if (i != 18 && i != 20 && i != 21 && i != 23 && i != 25 && i != 26) {
@@ -397,7 +397,7 @@ void ROOTTOWN01::DrawObj2(float* camPos)
             }
         }
     }
-    for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_OBJTABLE00); i++) {
         if (anmArray[i]->type == 3) {
             if (!(camPos[0] < -3000.0f && camPos[1] < -3200.0f)) {
                 anmArray[i]->Draw();
@@ -415,7 +415,7 @@ void ROOTTOWN01::DrawFloor(float* camPos)
     int i;
 
     floorTexGrp->LockBlt();
-    for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE00); i++) {
         if (modelArray[i]->type == floorType) {
             if (clip[0]) {
                 if (i != 0 && i != 2 && i != 3 && i != 5) {
@@ -512,7 +512,7 @@ void ROOTTOWN01::DrawMap()
     map[2]->MakePacketS(0, 1);
 
     map[1]->SetCenter(0.0f, 0.0f);
-    for (i = 0; i < sizeof(RT01ICONPOS) / sizeof(ICONPOS); i++) {
+    for (i = 0; i < std::ssize(RT01ICONPOS); i++) {
         if (cy + addy < RT01ICONPOS[i].y) {
             map[1]->SetTexPos(0xA4, 0, 1);
             map[1]->SetTexelSize(54, 59);
@@ -706,7 +706,7 @@ void ROOTTOWN01::Draw()
 
     const int ungroupedType = 0;
 
-    for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_OBJTABLE00); i++) {
         if (anmArray[i]->type == ungroupedType) {
             anmArray[i]->Draw();
         }
@@ -742,7 +742,7 @@ void ROOTTOWN01::Draw()
 
     DrawMap();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE00); i++) {
         if (modelArray[i]->type == ungroupedType) {
             modelArray[i]->Draw();
         }

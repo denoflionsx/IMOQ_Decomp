@@ -153,7 +153,7 @@ void EVENTAREA07::ChangeBlock(int block)
             anmArray.push_back(new STATICOBJECT(ccs, &EA_OBJTABLE07[i]));
         }
 
-        for (i = 0; i < sizeof(EA_BGNAME07) / sizeof(char*); i++) {
+        for (i = 0; i < static_cast<int>(sizeof(EA_BGNAME07) / sizeof(char*)); i++) {
             bg[i] = new ccClump((ccClumpChunk*)GetChunk(ccs, EA_BGNAME07[i]));
             bg[i]->SetFogSw(0);
         }
@@ -172,7 +172,7 @@ void EVENTAREA07::ChangeBlock(int block)
         lgtAnm->GetAmbient(amb);
         cc3d->SetAmbient(amb);
 
-        for (i = 0; i < sizeof(eventarea07Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventarea07Light); i++) {
             switch (eventarea07Light[i].type) {
             case 0:
                 dist = (ccDistantLight*)lgtAnm->GetSubstAdrsF(eventarea07Light[i].lightName, 0);
@@ -246,7 +246,7 @@ void EVENTAREA07::ChangeBlock(int block)
         lgtAnm->GetAmbient(amb);
         cc3d->SetAmbient(amb);
 
-        for (i = 0; i < sizeof(eventarea0702Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventarea0702Light); i++) {
             switch (eventarea0702Light[i].type) {
             case 0:
                 dist = (ccDistantLight*)lgtAnm->GetSubstAdrsF(eventarea0702Light[i].lightName, 0);
@@ -297,7 +297,7 @@ void EVENTAREA07::DrawBG()
         }
     }
 
-    for (i = 0; i < sizeof(EA_moveTex07) / sizeof(MOVETEX); i++) {
+    for (i = 0; i < std::ssize(EA_moveTex07); i++) {
         MoveTexture(&EA_moveTex07[i], ccs);
     }
 

@@ -354,5 +354,5 @@ VOICE_DATA bgmWavTbl[] = {
 
 SQ_LOAD* ccGetStreamSequence(int code)
 {
-    return code >= 0 && code < std::size(sqDataStream) ? &sqDataStream[code] : nullptr;
+    return code >= 0 && code < std::ssize(sqDataStream) ? &sqDataStream[code] : nullptr;
 }

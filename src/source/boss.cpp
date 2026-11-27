@@ -98,7 +98,7 @@ ccBossAfterImageManager::ccBossAfterImageManager()
     bInitialized = 0;
     blendType = 0;
     m_setPreDrawCB = 0;
-    for (i = 0; i < std::size(afterImgs); i++) {
+    for (i = 0; i < std::ssize(afterImgs); i++) {
         afterImgs[i].SetManager(this);
     }
 }
@@ -299,7 +299,7 @@ int ccBossAfterImageEx::Draw()
         sceVu0CopyVector(m_scale, s);
     }
 
-    if (color != -1) {
+    if (color != 0xFFFFFFFFu) {
         ccDrawEnv::active->SetFogBlend(colorAlpha, color);
     }
     mngr = m_mngr;
@@ -318,7 +318,7 @@ int ccBossAfterImageEx::Draw()
     }
     anm->Draw();
 
-    if (color != -1) {
+    if (color != 0xFFFFFFFFu) {
         ccDrawEnv::active->ResetFogBlend();
     }
     eai->maxFrame = maxFrame;
@@ -359,7 +359,7 @@ ccBoss::ccBoss()
     bossCamSW = 0;
 
     master = 0;
-    for (int i = 0; i < std::size(slaveNum); i++) {
+    for (int i = 0; i < std::ssize(slaveNum); i++) {
         slaveNum[i] = 0;
         slaveCtrl[i] = 0;
     }

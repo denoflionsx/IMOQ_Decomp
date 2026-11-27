@@ -186,7 +186,7 @@ void EVENTAREA02::ChangeBlock(int block)
         lgtAnm->GetAmbient(amb);
         cc3d->SetAmbient(amb);
 
-        for (i = 0; i < sizeof(eventarea02Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventarea02Light); i++) {
             switch (eventarea02Light[i].type) {
             case 0:
                 dist = (ccDistantLight*)lgtAnm->GetSubstAdrsF(eventarea02Light[i].lightName, 0);
@@ -243,7 +243,7 @@ void EVENTAREA02::ChangeBlock(int block)
         lgtAnm->GetAmbient(amb);
         cc3d->SetAmbient(amb);
 
-        for (i = 0; i < sizeof(eventarea0202Light) / sizeof(LIGHT_INFO); i++) {
+        for (i = 0; i < std::ssize(eventarea0202Light); i++) {
             switch (eventarea0202Light[i].type) {
             case 0:
                 dist = (ccDistantLight*)lgtAnm->GetSubstAdrsF(eventarea0202Light[i].lightName, 0);
@@ -339,7 +339,7 @@ void EVENTAREA02::DrawBG()
 
     switch (blk) {
     case 0:
-        for (i = 0; i < sizeof(EA_moveTex02) / sizeof(MOVETEX); i++) {
+        for (i = 0; i < std::ssize(EA_moveTex02); i++) {
             MoveTexture(&EA_moveTex02[i], ccs);
         }
 

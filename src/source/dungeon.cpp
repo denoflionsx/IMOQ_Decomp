@@ -3294,7 +3294,7 @@ EDITDUNGEON* GetEditDungeonPtr(int val)
     int i;
 
     if (val) {
-        for (i = 0; i < sizeof(EditDungeon) / sizeof(EditDungeon[0]); i++) {
+        for (i = 0; i < static_cast<int>(sizeof(EditDungeon) / sizeof(EditDungeon[0])); i++) {
             if (val == EditDungeon[i].evNumber) {
                 return &EditDungeon[i];
             }
@@ -3758,7 +3758,7 @@ static inline EDITDUNGEON* FindEditDungeon(int val, int idx)
     }
 
     if (val) {
-        for (i = 0; i < sizeof(EditDungeon) / sizeof(EditDungeon[0]); i++) {
+        for (i = 0; i < static_cast<int>(sizeof(EditDungeon) / sizeof(EditDungeon[0])); i++) {
             if (val == EditDungeon[i].evNumber && idx == EditDungeon[i].index) {
                 return &EditDungeon[i];
             }
@@ -4478,7 +4478,7 @@ void DUNGEON::SetAllGim(int idx)
 
     result.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ppi*", &result);
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
@@ -4504,7 +4504,7 @@ void DUNGEON::SetAllGim(int idx)
 
     result2.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ppm*", &result2);
-    for (i = 0; i < result2.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result2.entries); i++) {
         coord = (ccCoord*)result2.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
@@ -4531,7 +4531,7 @@ void DUNGEON::SetAllGim(int idx)
 
     result3.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ppg", &result3);
-    for (i = 0; i < result3.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result3.entries); i++) {
         coord = (ccCoord*)result3.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
@@ -4547,7 +4547,7 @@ void DUNGEON::SetAllGim(int idx)
 
     result3.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_o_fountain_l0_", &result3);
-    for (i = 0; i < result3.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result3.entries); i++) {
         coord = (ccCoord*)result3.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(circlePos);
@@ -4563,7 +4563,7 @@ void DUNGEON::SetAllGim(int idx)
 
     result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps0*", &result4);
-    for (i = 0; i < result4.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result4.entries); i++) {
         ofs[0] = 0.0f;
         ofs[1] = -400.0f;
         ofs[2] = 0.0f;
@@ -4588,7 +4588,7 @@ void DUNGEON::SetAllGim(int idx)
 
     result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps1*", &result4);
-    for (i = 0; i < result4.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result4.entries); i++) {
         ofs[0] = -200.0f;
         ofs[1] = -100.0f;
         ofs[2] = 150.0f;
@@ -4613,7 +4613,7 @@ void DUNGEON::SetAllGim(int idx)
 
     result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps2*", &result4);
-    for (i = 0; i < result4.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result4.entries); i++) {
         ofs[0] = 0.0f;
         ofs[1] = 0.0f;
         ofs[2] = 150.0f;
@@ -4638,7 +4638,7 @@ void DUNGEON::SetAllGim(int idx)
 
     result4.entries.clear();
     room[level][idx]->GetSubstAdrs("OBJ_0ps3*", &result4);
-    for (i = 0; i < result4.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result4.entries); i++) {
         ofs[0] = 0.0f;
         ofs[1] = -150.0f;
         ofs[2] = 0.0f;
@@ -5417,7 +5417,7 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
 
     // Never read
 
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
         coord->UpdateLWMatrix();
         coord->GetWorldPos(entryPos);
@@ -6486,7 +6486,7 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
     }
 
     room[lvl][idx]->GetSubstAdrs(serachName[type], &result);
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
         if (!anmobj2[k]) {
             anmobj2[k] = new ccAnm;
@@ -6587,7 +6587,7 @@ void DUNGEON::SetWater(int lvl, int idx)
     result.entries.clear();
     room[lvl][idx]->GetSubstAdrs("OBJ_o_magma*", &result);
 
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
         sceVu0CopyMatrix(mat, coord->lwMatrix);
 
@@ -6662,7 +6662,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
     room[lvl][idx]->GetSubstAdrs("OBJ_o_light_m0*", &result);
 
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         if (cnt >= 32) {
             return;
         }
@@ -6710,7 +6710,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
     result.entries.clear();
     room[lvl][idx]->GetSubstAdrs("OBJ_o_light_s0*", &result);
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         if (cnt >= 32) {
             return;
         }
@@ -6781,7 +6781,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
     result.entries.clear();
     room[lvl][idx]->GetSubstAdrs("OBJ_o_altar_l0*", &result);
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         if (cnt >= 32) {
             return;
         }
@@ -6850,7 +6850,7 @@ void DUNGEON::SetObject(int lvl, int idx)
 
         result.entries.clear();
         room[level][idx]->GetSubstAdrs("OBJ_0ps0*", &result);
-        for (i = 0; i < result.entries.size(); i++) {
+        for (i = 0; i < std::ssize(result.entries); i++) {
             coord = (ccCoord*)result.entries[i].adrs;
             EntryObject(coord, lvl, idx, "CMP_o_statue_l2_", k);
             k++;
@@ -6858,7 +6858,7 @@ void DUNGEON::SetObject(int lvl, int idx)
 
         result.entries.clear();
         room[level][idx]->GetSubstAdrs("OBJ_0ps1*", &result);
-        for (i = 0; i < result.entries.size(); i++) {
+        for (i = 0; i < std::ssize(result.entries); i++) {
             coord = (ccCoord*)result.entries[i].adrs;
             EntryObject(coord, lvl, idx, "CMP_o_statue_l3_", k);
             k++;
@@ -6866,7 +6866,7 @@ void DUNGEON::SetObject(int lvl, int idx)
 
         result.entries.clear();
         room[level][idx]->GetSubstAdrs("OBJ_0ps2*", &result);
-        for (i = 0; i < result.entries.size(); i++) {
+        for (i = 0; i < std::ssize(result.entries); i++) {
             coord = (ccCoord*)result.entries[i].adrs;
             EntryObject(coord, lvl, idx, "CMP_o_flower_l2_", k);
             k++;
@@ -6874,7 +6874,7 @@ void DUNGEON::SetObject(int lvl, int idx)
 
         result.entries.clear();
         room[level][idx]->GetSubstAdrs("OBJ_0ps3*", &result);
-        for (i = 0; i < result.entries.size(); i++) {
+        for (i = 0; i < std::ssize(result.entries); i++) {
             coord = (ccCoord*)result.entries[i].adrs;
             EntryObject(coord, lvl, idx, "CMP_o_flower_l3_", k);
             k++;
@@ -6882,7 +6882,7 @@ void DUNGEON::SetObject(int lvl, int idx)
 
         result.entries.clear();
         room[level][idx]->GetSubstAdrs("OBJ_0ps4*", &result);
-        for (i = 0; i < result.entries.size(); i++) {
+        for (i = 0; i < std::ssize(result.entries); i++) {
             coord = (ccCoord*)result.entries[i].adrs;
             switch (fieldrand(4)) {
             case 0:
@@ -6916,7 +6916,7 @@ void DUNGEON::SetObject(int lvl, int idx)
     p[0] = pos[lvl][idx][0];
     p[1] = pos[lvl][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
         if (!anmobj[k]) {
             anmobj[k] = new ccAnm;
@@ -6955,7 +6955,7 @@ void DUNGEON::SetObject(int lvl, int idx)
     p[0] = pos[lvl][idx][0];
     p[1] = pos[lvl][idx][1];
     p[2] = 0.0f;
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
         if (!anmobj[k]) {
             anmobj[k] = new ccAnm;
@@ -7034,7 +7034,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
         }
     }
 
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
 
         door[i] = new ccAnm;
@@ -7106,7 +7106,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
         flag = CheckActiveDoor(lvl, idx);
         if (flag == 1) {
             doorFlag = 1;
-            for (j = 0; j < door[i]->anmChunk->frameMax; j++) {
+            for (j = 0; j < static_cast<int>(door[i]->anmChunk->frameMax); j++) {
                 door[i]->AnimateForward();
             }
         }
@@ -7140,7 +7140,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
             if (result.entries.empty()) {
                 room[lvl][idx]->GetSubstAdrs(doorname[0], &result);
             }
-            for (i = 0; i < result.entries.size(); i++) {
+            for (i = 0; i < std::ssize(result.entries); i++) {
                 coord = (ccCoord*)result.entries[i].adrs;
                 p[0] = pos[lvl][idx][0];
                 p[1] = pos[lvl][idx][1];
@@ -7243,7 +7243,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
         }
     }
 
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
 
         door[i] = new ccAnm;
@@ -7308,7 +7308,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
 
         doorFlag = 1;
         stillOpenDoor = 1;
-        for (j = 0; j < door[i]->anmChunk->frameMax; j++) {
+        for (j = 0; j < static_cast<int>(door[i]->anmChunk->frameMax); j++) {
             door[i]->AnimateForward();
         }
 
@@ -7349,7 +7349,7 @@ void DUNGEON::CloseDoor(int lvl, int idx)
         door[i] = 0;
     }
 
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
 
         door[i] = new ccAnm;
@@ -7538,7 +7538,7 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
         return 0;
     }
 
-    for (i = 0; i < result.entries.size(); i++) {
+    for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
         coord->GetWorldPos(p);
 
@@ -8243,7 +8243,7 @@ void DUNGEON::MoveDoor(int here)
                         }
                     }
                     else {
-                        if (CloseStart == door[i]->GetAnmFrameMax()) {
+                        if (CloseStart == static_cast<int>(door[i]->GetAnmFrameMax())) {
                             sceVu0CopyVector(n, door[i]->matrix[3]);
                             PlayDoorSound(type, n);
                         }
