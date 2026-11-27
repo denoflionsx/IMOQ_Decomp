@@ -3552,17 +3552,6 @@ void WORLD_MAN::GetDungeonMarkerPoint(float* in0, float* in1)
     sceVu0CopyVector(in1, inPoint[1]);
 }
 
-void WORLD_MAN::SetLastStage()
-{
-    switch (flag) {
-    case 1:
-        if (eventAreaNumber <= 8) {
-            ((EVENTAREAB0*)eventmap)->NextStage();
-        }
-        break;
-    }
-}
-
 static int eventAreaInfoNum = sizeof(eventAreaInfo) / sizeof(EVENTAREA_INFO);
 
 EVENTAREA_INFO* ccGetEventAreaInfo(int num)
