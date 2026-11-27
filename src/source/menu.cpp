@@ -686,6 +686,15 @@ static inline char* CharName(ccChar* c)
     return c->base->name;
 }
 
+// Ryu Books I-VIII (key items 273-280) open a reader when used from the menu.
+static constexpr int kRyuBookFirst = 273;
+static constexpr int kRyuBookCount = 8;
+
+static inline bool IsRyuBook(const ccItemList* il)
+{
+    return il->category == imoq::kCatKeyItem && il->id >= kRyuBookFirst && il->id < kRyuBookFirst + kRyuBookCount;
+}
+
 // Unread mark of gate word n in town t
 static inline int GateMark(ccSaveData* s, int t, int n)
 {
@@ -6994,7 +7003,7 @@ void ccMenuCtrl::ImportantItemMenu()
                         break;
                     }
 
-                    if (il->category == 15 && il->id >= 273 && il->id < 281 && game->area != 0) {
+                    if (IsRyuBook(il) && game->area != 0) {
                         waitCount = 8;
                         proccess = 10;
                         break;
@@ -7028,7 +7037,7 @@ void ccMenuCtrl::ImportantItemMenu()
                 CloseMenu();
                 break;
             }
-            if (il->category == 15 && il->id >= 273 && il->id < 281) {
+            if (IsRyuBook(il)) {
                 plw.pw->pauseSW = 1;
                 fn = menuFade->EntryFade(1, 0x80000000, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
                 ccMsg->CloseInstant();
@@ -7292,7 +7301,7 @@ void ccMenuCtrl::ImportantItemMenuDisp()
                         }
                     }
 
-                    if (il->category == 15 && il->id >= 273 && il->id < 281 && game->area != 0) {
+                    if (IsRyuBook(il) && game->area != 0) {
                         rh |= 1;
                     }
                 }
