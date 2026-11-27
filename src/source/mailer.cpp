@@ -17,6 +17,7 @@
 #include "source/mailer.h"
 
 #include "source/namemsg.h"
+#include "imoq/text.h"
 
 static inline float GetTransparency(ccCoord* c)
 {
@@ -666,8 +667,8 @@ void MailList_control::WriteTitle(int breakRemit)
     imoq::Vector<ccMailData*>::iterator theIterator;
     csr = 0;
 
-    strcpy(colortitle, "#G");
-    strcpy(colorfrom, "#G");
+    imoq::CopyText(colortitle, "#G");
+    imoq::CopyText(colorfrom, "#G");
 
     if (IconSFlg) {
         IconScale += 0.012f;

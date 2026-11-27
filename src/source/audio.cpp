@@ -20,6 +20,7 @@
 #include "system/thread.h"
 #include "source/registry.h"
 #include "source/audio.h"
+#include "imoq/text.h"
 
 static void BgmRead(void* data);
 
@@ -332,7 +333,7 @@ int Audio_control::SelectMode()
     int Mode;
     Mode = 0;
 
-    strcpy(colortitle, "#G");
+    imoq::CopyText(colortitle, "#G");
 
     if (KeyRepeat(0x1000)) {
         AccsMode--;
@@ -420,7 +421,7 @@ int Audio_control::SelectMode()
             Infokanji[2].SetPos(165.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 0));
 
-            strcpy(STR, ccKanjiStrSeparate(STR_STR_LOCK, 1));
+            imoq::CopyText(STR, ccKanjiStrSeparate(STR_STR_LOCK, 1));
             strcat(STR, NO);
             strcat(STR, ccKanjiStrSeparate(STR_STR_LOCK, 2));
 
@@ -662,8 +663,8 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
     int csr = 0;
     StrData* strList;
     imoq::Vector<StrData*>::iterator theIterator;
-    strcpy(colortitle, "#G");
-    strcpy(colorfrom, "#G");
+    imoq::CopyText(colortitle, "#G");
+    imoq::CopyText(colorfrom, "#G");
 
     for (theIterator = StrList.begin() + MinMax; theIterator != StrList.end(); theIterator++) {
         strList = *theIterator;
@@ -731,8 +732,8 @@ void Audio_control::WriteList()
     char colorfrom[20] = "";
     int csr = 0;
     imoq::Vector<WaveData*>::iterator theIterator;
-    strcpy(colortitle, "#G");
-    strcpy(colorfrom, "#G");
+    imoq::CopyText(colortitle, "#G");
+    imoq::CopyText(colorfrom, "#G");
 
     for (theIterator = WaveList.begin() + MinMax; theIterator != WaveList.end(); theIterator++) {
         TempWave = *theIterator;

@@ -16,6 +16,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/webnews.h"
+#include "imoq/text.h"
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
@@ -406,8 +407,8 @@ void Web_control::WriteList()
     int csr = 0;
     imoq::Vector<HtmlData*>::iterator theIterator;
     float kh;
-    strcpy(colortitle, "#G");
-    strcpy(colorfrom, "#G");
+    imoq::CopyText(colortitle, "#G");
+    imoq::CopyText(colorfrom, "#G");
 
     for (theIterator = htmllist.begin() + MinMax; theIterator != htmllist.end(); theIterator++) {
         Temphtml = *theIterator;

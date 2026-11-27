@@ -11,6 +11,7 @@
 #include "math.h"
 #include "string.h"
 #include <iterator>
+#include "imoq/text.h"
 
 void NSPLINE::PreCalc()
 {
@@ -724,7 +725,7 @@ void FIREFLY2::Init(ccStream* c, char* name)
     eff[0]->scaleX = 1.5f;
     eff[0]->scaleY = 1.5f;
 
-    strcpy(effname, name);
+    imoq::CopyText(effname, name);
 }
 
 void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d)
@@ -740,7 +741,7 @@ void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d)
     eff[0]->scaleX = 0.75f;
     eff[0]->scaleY = 0.75f;
 
-    strcpy(effname, name);
+    imoq::CopyText(effname, name);
 }
 
 void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d, int l)
@@ -759,7 +760,7 @@ void FIREFLY2::Init(ccStream* c, char* name, float* p, float* d, int l)
     eff[0]->scaleX = 1.2f;
     eff[0]->scaleY = 1.2f;
 
-    strcpy(effname, name);
+    imoq::CopyText(effname, name);
 }
 
 void FIREFLY2::SetDirc(float* v)

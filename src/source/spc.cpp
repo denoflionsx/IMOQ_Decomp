@@ -37,6 +37,7 @@
 #include "source/personal.h"
 #include "source/menumsg.h"
 #include <iterator>
+#include "imoq/text.h"
 
 inline void StopLattice(ccLattice* l)
 {
@@ -1925,7 +1926,7 @@ void ccAddRequestFileListSpc()
             }
 
             if (gateHackingOutID != -1) {
-                strcpy(tempName, "x");
+                imoq::CopyText(tempName, "x");
                 strcat(tempName, GateHackOutCcsName[gateHackingOutID]);
                 strcat(tempName, ".ccs");
                 GateHackOutFileList.name = tempName;
@@ -2031,7 +2032,7 @@ void ccSpcShoutOperationName()
         case 1:
             if (!eventMng->puppetShow) {
                 if (spcOpnCnt == 20) {
-                    strcpy(chatText, ccKanjiStrSeparate(chatActionStr, 5));
+                    imoq::CopyText(chatText, ccKanjiStrSeparate(chatActionStr, 5));
                     strcat(chatText, ccKanjiStrSeparate(chatMenuStr, saveData->GetTactics() + 1));
                     strcat(chatText, ccKanjiStrSeparate(chatActionStr, 6));
 

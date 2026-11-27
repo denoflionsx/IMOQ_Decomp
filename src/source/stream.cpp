@@ -18,6 +18,7 @@
 #include "system/ungzip.h"
 #include "source/effect.h"
 #include "source/particle.h"
+#include "imoq/text.h"
 
 enum {
     StreamPauseRequested = 0x01,

@@ -26,6 +26,7 @@
 #include "source/vector.h"
 #include "source/enesub.h"
 #include <iterator>
+#include "imoq/text.h"
 
 inline void ccCoord::SetMatrix_Pos(float* pos)
 {
@@ -1023,7 +1024,7 @@ ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBos
 
         for (i = 0; i < std::ssize(nameTbl); i++) {
             obj = (ccObj*)GetSubst(EffAnm2, nameTbl[i]);
-            strcpy(buff, cltTbl[i]);
+            imoq::CopyText(buff, cltTbl[i]);
             strcat(buff, "c1");
             clut = static_cast<ccClutChunk*>(Effccsc->GetChunkAdrsF(buff, 0));
             obj->Duplicate(0x2000);

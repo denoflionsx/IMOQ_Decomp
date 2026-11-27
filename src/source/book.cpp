@@ -24,6 +24,7 @@
 #include "system/thread_cleanup.h"
 #include "stdio.h"
 #include "string.h"
+#include "imoq/text.h"
 
 // The book lists the first 76 characters of charData.
 constexpr int bookCharCount = 76;
@@ -205,7 +206,7 @@ static void SetEnemyInfo(ENEMYINFO* enemyinfo)
     const int count = std::min(ccGetEnemyCount(), static_cast<int>(std::size(saveData->enemyKillCount)));
     for (int i = 0; i < count; ++i) {
         enemyinfo[i].killCnt = saveData->enemyKillCount[i];
-        strcpy(enemyinfo[i].name, enemyinfo[i].killCnt ? enemyTbl[i].param.base.name : hiddenName);
+        imoq::CopyText(enemyinfo[i].name, enemyinfo[i].killCnt ? enemyTbl[i].param.base.name : hiddenName);
     }
 }
 
@@ -249,7 +250,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         int iln;
 
         spc = ccGetCharParam(i);
-        strcpy(charinfo->name, spc->base.name);
+        imoq::CopyText(charinfo->name, spc->base.name);
         charinfo->tradeNum = saveData->CheckTradeCount(4, i);
         if (charinfo->tradeNum == -1) {
             charinfo->tradeNum = 0;
@@ -264,7 +265,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         if (charinfo->isFriend == 0 || charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
-            strcpy(charinfo->name, hiddenName);
+            imoq::CopyText(charinfo->name, hiddenName);
         }
 
         list = saveData->GetSpcTradeList(i - 1);
@@ -287,7 +288,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         int iln;
 
         npc = ccGetNpcParam(i);
-        strcpy(charinfo->name, npc->base.name);
+        imoq::CopyText(charinfo->name, npc->base.name);
         charinfo->tradeNum = saveData->CheckTradeCount(8, i);
         charinfo->isOnline = IsNpcOnline(i);
         charinfo->isFriend = charinfo->tradeNum;
@@ -297,7 +298,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         else if (charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
-            strcpy(charinfo->name, hiddenName);
+            imoq::CopyText(charinfo->name, hiddenName);
         }
 
         if (charinfo->tradeNum > 9999) {
@@ -324,7 +325,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         int iln;
 
         npc = ccGetNpcParam(i + 66);
-        strcpy(charinfo->name, npc->base.name);
+        imoq::CopyText(charinfo->name, npc->base.name);
         charinfo->tradeNum = saveData->CheckTradeCount(8, i + 66);
         charinfo->isOnline = IsNpcOnline(i + 66);
         charinfo->isFriend = charinfo->tradeNum;
@@ -334,7 +335,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         else if (charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
-            strcpy(charinfo->name, hiddenName);
+            imoq::CopyText(charinfo->name, hiddenName);
         }
 
         if (charinfo->tradeNum > 9999) {
@@ -384,7 +385,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         }
 
         npc = ccGetNpcParam(id);
-        strcpy(charinfo->name, npc->base.name);
+        imoq::CopyText(charinfo->name, npc->base.name);
         charinfo->tradeNum = saveData->CheckTradeCount(8, id);
         charinfo->isOnline = IsNpcOnline(id);
         charinfo->isFriend = charinfo->tradeNum;
@@ -394,7 +395,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         else if (charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
-            strcpy(charinfo->name, hiddenName);
+            imoq::CopyText(charinfo->name, hiddenName);
         }
 
         if (charinfo->tradeNum > 9999) {
@@ -926,7 +927,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
     case 2:
 
         sprintf(tmp, "%s%.2d", bookWallPaperAdd, bookItemList[saveData->hyItem].item);
-        strcpy(str, (char*)tmp);
+        imoq::CopyText(str, (char*)tmp);
 
         OpenMsg(str, bookItemAddMsg, 0);
         WaitMsg(this);
@@ -934,7 +935,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
         break;
     case 1:
         sprintf(tmp, "%s%.2d", bookBgmAdd, bookItemList[saveData->hyItem].item);
-        strcpy(str, (char*)tmp);
+        imoq::CopyText(str, (char*)tmp);
 
         OpenMsg(str, bookItemAddMsg, 0);
         WaitMsg(this);
@@ -942,7 +943,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
         break;
     case 4:
         sprintf(tmp, "%s%.2d", bookMovieAdd, bookItemList[saveData->hyItem].item);
-        strcpy(str, (char*)tmp);
+        imoq::CopyText(str, (char*)tmp);
 
         OpenMsg(str, bookItemAddMsg, bookMovieNotice);
         WaitMsg(this);
@@ -972,9 +973,9 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         switch (sel) {
         case 0:
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg10.str[1]);
+            imoq::CopyText(s0, BookItemMsg10.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg10.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -988,9 +989,9 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             sec = itemtbl->cnt % 10000 % 100;
 
             SetTimeStr(s0, hour, min, sec);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg11.str[1]);
+            imoq::CopyText(s0, BookItemMsg11.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg11.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1019,9 +1020,9 @@ void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         switch (sel) {
         case 0:
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg20.str[1]);
+            imoq::CopyText(s0, BookItemMsg20.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg20.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1031,9 +1032,9 @@ void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 
         case 1:
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg21.str[1]);
+            imoq::CopyText(s0, BookItemMsg21.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg21.str[2]);
             OpenMsg(s0, BookItemMsg21.str[3], 0);
@@ -1043,9 +1044,9 @@ void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 
         case 2:
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg22.str[1]);
+            imoq::CopyText(s0, BookItemMsg22.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg22.str[2]);
             OpenMsg(s0, BookItemMsg22.str[3], 0);
@@ -1075,13 +1076,13 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 0:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
             if (itemtbl->cnt == 999999999) {
                 OpenMsg(BookItemMsg31_comp.str[1], "", 0);
             }
             else {
-                strcpy(s0, BookItemMsg31.str[1]);
+                imoq::CopyText(s0, BookItemMsg31.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg31.str[2]);
                 ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1093,7 +1094,7 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 3:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
             OpenMsg(BookItemMsg31_comp.str[1], "", 0);
 
@@ -1103,9 +1104,9 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 1:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg30.str[1]);
+            imoq::CopyText(s0, BookItemMsg30.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg30.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1116,7 +1117,7 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 2:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
             OpenMsg(BookItemMsg30_comp.str[1], "", 0);
 
@@ -1144,13 +1145,13 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         switch (sel) {
         case 0:
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
             if (itemtbl->cnt == 999999999) {
                 OpenMsg(BookItemMsg40_comp.str[1], "", 0);
             }
             else {
-                strcpy(s0, BookItemMsg40.str[1]);
+                imoq::CopyText(s0, BookItemMsg40.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg40.str[2]);
                 ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1211,9 +1212,9 @@ void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 0:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg60.str[1]);
+            imoq::CopyText(s0, BookItemMsg60.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg60.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1224,9 +1225,9 @@ void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 1:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg61.str[1]);
+            imoq::CopyText(s0, BookItemMsg61.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg61.str[2]);
             OpenMsg(s0, BookItemMsg61.str[3], 0);
@@ -1236,9 +1237,9 @@ void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 2:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg62.str[1]);
+            imoq::CopyText(s0, BookItemMsg62.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg62.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1268,9 +1269,9 @@ void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 0:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg70.str[1]);
+            imoq::CopyText(s0, BookItemMsg70.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg70.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1281,9 +1282,9 @@ void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 1:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg71.str[1]);
+            imoq::CopyText(s0, BookItemMsg71.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg71.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1293,9 +1294,9 @@ void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 2:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
-            strcpy(s0, BookItemMsg72.str[1]);
+            imoq::CopyText(s0, BookItemMsg72.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg72.str[2]);
             ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1331,13 +1332,13 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 1:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
             if (itemtbl->cnt == 999999999) {
                 OpenMsg(BookItemMsg81_comp.str[1], BookItemMsg81_comp.str[2], 0);
             }
             else {
-                strcpy(s0, BookItemMsg81.str[1]);
+                imoq::CopyText(s0, BookItemMsg81.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg81.str[2]);
                 ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1349,13 +1350,13 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         case 2:
 
             itoa_ns(s0, itemtbl->cnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
             if (itemtbl->cnt == 999999999) {
                 OpenMsg(BookItemMsg81_comp.str[1], BookItemMsg81_comp.str[2], 0);
             }
             else {
-                strcpy(s0, BookItemMsg81.str[1]);
+                imoq::CopyText(s0, BookItemMsg81.str[1]);
                 strcat(s0, s1);
                 strcat(s0, BookItemMsg81.str[2]);
                 ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
@@ -1564,7 +1565,7 @@ void BOOK::Disp01()
     msg[2]->SetDrawPos(x + ccKanjiStrWidth(bookAreaMsg, 0) + 14, y);
 
     sprintf(s0, bookFmtInt5, num);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
 
@@ -1582,9 +1583,9 @@ void BOOK::Disp01()
         if (sel == 0) {
             if (!countOver) {
                 sprintf(s0, bookFmtInt, num);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
-                strcpy(help, bookCnt1);
+                imoq::CopyText(help, bookCnt1);
                 strcat(help, s1);
                 strcat(help, bookCnt2);
                 BookHelp10.str[3] = help;
@@ -1630,10 +1631,10 @@ void BOOK::Disp01()
     msg[3]->Disp(bookTimeMsg);
 
     SetTimeStr3(s0, hour, min, sec);
-    strcpy(time, (char*)s0);
+    imoq::CopyText(time, (char*)s0);
 
     SetTimeStr(s0, hour, min, sec);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     msg[4]->SetDrawPos(x + ccKanjiStrWidth(bookAreaMsg, 0) - 18, y + 20);
     SetKanjiType(msg[4], 1);
@@ -1651,7 +1652,7 @@ void BOOK::Disp01()
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-                strcpy(help, bookCnt3);
+                imoq::CopyText(help, bookCnt3);
                 strcat(help, s1);
                 strcat(help, bookPeriodStr);
 
@@ -2399,7 +2400,7 @@ void BOOK::Disp02()
         msg[1]->SetColor(7);
     }
     sprintf(s0, bookFmtInt5, num0);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
 
@@ -2414,9 +2415,9 @@ void BOOK::Disp02()
         if (sel == 0) {
             if (!countOver) {
                 sprintf(s0, bookFmtInt, num0);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
-                strcpy(help, bookCnt1);
+                imoq::CopyText(help, bookCnt1);
                 strcat(help, s1);
                 strcat(help, bookCnt2);
                 BookHelp20.str[3] = help;
@@ -2450,7 +2451,7 @@ void BOOK::Disp02()
     msg[4]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y + 20);
 
     sprintf(s0, bookFmtInt5, num1);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[4], 1);
 
@@ -2468,9 +2469,9 @@ void BOOK::Disp02()
         if (sel == 1) {
             if (!countOver) {
                 sprintf(s0, bookFmtInt, num1);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
-                strcpy(help, bookCnt1);
+                imoq::CopyText(help, bookCnt1);
                 strcat(help, s1);
                 strcat(help, bookCnt2);
                 BookHelp21.str[3] = help;
@@ -2504,7 +2505,7 @@ void BOOK::Disp02()
     msg[6]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y + 40);
 
     sprintf(s0, bookFmtInt5, num2);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[6], 1);
 
@@ -2522,9 +2523,9 @@ void BOOK::Disp02()
         if (sel == 2) {
             if (!countOver) {
                 sprintf(s0, bookFmtInt, num2);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
-                strcpy(help, bookCnt1);
+                imoq::CopyText(help, bookCnt1);
                 strcat(help, s1);
                 strcat(help, bookCnt2);
                 BookHelp22.str[3] = help;
@@ -2619,7 +2620,7 @@ void BOOK::Disp03()
             }
 
             sprintf(s0, "     %s", charData[i + scrollInfo.pageTop].name);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
             message->Disp(s1);
 
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x, y);
@@ -2629,7 +2630,7 @@ void BOOK::Disp03()
             }
 
             sprintf(s0, "%.2d:                       %2d", i + scrollInfo.pageTop + 1, charData[i + scrollInfo.pageTop].tradeNum);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
             SetKanjiType(msg[i + scrollInfo.pageIndexNum], 1);
             msg[i + scrollInfo.pageIndexNum]->Disp(s1);
             msg[i + scrollInfo.pageIndexNum]->kt = 0;
@@ -2672,7 +2673,7 @@ void BOOK::Disp03()
         sprintf(s0, "%d/%d", charNum, bookCharCount);
         SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 1], 1);
 
-        strcpy(s1, (char*)s0);
+        imoq::CopyText(s1, (char*)s0);
         msg[scrollInfo.pageIndexNum * 2 + 1]->Disp(s1);
 
         msg[scrollInfo.pageIndexNum * 2 + 1]->kt = 0;
@@ -2681,7 +2682,7 @@ void BOOK::Disp03()
             if (sel == 0) {
                 if (!countOver) {
                     sprintf(s0, bookFmtStrIntStr, bookCharMsg0, charNum, bookCharMsg1);
-                    strcpy(help, (char*)s0);
+                    imoq::CopyText(help, (char*)s0);
                     BookHelp30.str[1] = help;
                     BookHelp30.str[2] = 0;
                     BookHelp30.str[3] = 0;
@@ -2739,7 +2740,7 @@ void BOOK::Disp03()
 
         SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 3], 1);
 
-        strcpy(s1, (char*)s0);
+        imoq::CopyText(s1, (char*)s0);
         msg[scrollInfo.pageIndexNum * 2 + 3]->Disp(s1);
 
         msg[scrollInfo.pageIndexNum * 2 + 3]->kt = 0;
@@ -2748,7 +2749,7 @@ void BOOK::Disp03()
             if (sel == 1) {
                 if (!countOver) {
                     sprintf(s0, bookFmtStrIntStr, bookTradeMsg0, tradeNum, bookTradeMsg1);
-                    strcpy(help, (char*)s0);
+                    imoq::CopyText(help, (char*)s0);
                     BookHelp30.str[1] = help;
                     BookHelp30.str[2] = 0;
                     BookHelp30.str[3] = 0;
@@ -2766,9 +2767,9 @@ void BOOK::Disp03()
         if (helpDisp) {
             if (sel == 2) {
                 itoa_ns(s0, charNum);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
 
-                strcpy(help, bookTradeMsg2);
+                imoq::CopyText(help, bookTradeMsg2);
                 strcat(help, s1);
                 strcat(help, bookTradeMsg3);
                 strcat(help, charData[now].name);
@@ -2903,7 +2904,7 @@ void BOOK::Disp04()
             }
 
             sprintf(s0, "%.3d:                      %2d", i + scrollInfo.pageTop, enemyData[i + scrollInfo.pageTop - 1].killCnt);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
             SetKanjiType(msg[i + scrollInfo.pageIndexNum], 1);
             msg[i + scrollInfo.pageIndexNum]->Disp(s1);
             msg[i + scrollInfo.pageIndexNum]->kt = 0;
@@ -2938,7 +2939,7 @@ void BOOK::Disp04()
         }
 
         sprintf(s0, "%s       %4d/%d", bookEnemyList, enemyNum, int(std::ssize(enemyData)));
-        strcpy(s1, (char*)s0);
+        imoq::CopyText(s1, (char*)s0);
         SetKanjiType(msg[0], 1);
         msg[0]->Disp(s1);
         msg[0]->kt = 0;
@@ -2953,7 +2954,7 @@ void BOOK::Disp04()
                 if (!countOver) {
                     BookHelp40.emode = 0x100;
                     sprintf(s0, bookFmtStrIntStr, bookEnemyListMsg0, enemyNum, bookEnemyListMsg1);
-                    strcpy(help, (char*)s0);
+                    imoq::CopyText(help, (char*)s0);
                     BookHelp40.str[1] = help;
                     BookHelp40.str[2] = bookEnemyListMsg2;
 
@@ -2972,10 +2973,10 @@ void BOOK::Disp04()
             if (sel != 0) {
                 num = enemyData[now].killCnt;
                 itoa_ns(s0, num);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
 
                 BookHelp40.emode = 0x100;
-                strcpy(help, bookEnemySlainMsg0);
+                imoq::CopyText(help, bookEnemySlainMsg0);
                 strcat(help, enemyData[now].name);
                 strcat(help, bookSpaceStr);
                 strcat(help, s1);
@@ -2996,7 +2997,7 @@ void BOOK::Disp04()
     else {
         msg[1]->SetDrawPos(x + 42, y);
         msg[1]->SetColor(7);
-        strcpy(s0, bookEnemyName);
+        imoq::CopyText(s0, bookEnemyName);
         strcat(s0, enemyData[now].name);
         msg[1]->Disp(s0);
 
@@ -3010,7 +3011,7 @@ void BOOK::Disp04()
         msg[4]->SetDrawPos(x + 56, y + 60);
         msg[4]->SetColor(7);
         itoa(s0, enemyTbl[now].param.base.level);
-        strcpy(s1, (char*)s0);
+        imoq::CopyText(s1, (char*)s0);
         msg[4]->Disp(s1);
 
         msg[5]->SetDrawPos(x, y + 80);
@@ -3032,11 +3033,11 @@ void BOOK::Disp04()
             s0[3] = cheatHpStr[hp];
             s0[4] = 0;
 
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
         }
         else {
             itoa(s0, hp);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
         }
         msg[6]->Disp(s1);
 
@@ -3052,7 +3053,7 @@ void BOOK::Disp04()
         }
         itoa(s0, sp);
         itoa(s0, sp);
-        strcpy(s1, (char*)s0);
+        imoq::CopyText(s1, (char*)s0);
         msg[8]->Disp(s1);
 
         msg[9]->SetDrawPos(x, y + 140);
@@ -3131,7 +3132,7 @@ void BOOK::Disp04()
 
             short* id = saveData->GetEnemyKillArea(now);
 
-            strcpy(s0, "#B");
+            imoq::CopyText(s0, "#B");
 
             strcat(s0, bookServer[id[0]]);
 
@@ -3150,7 +3151,7 @@ void BOOK::Disp04()
 
             strcat(s0, "#W");
         }
-        strcpy(s1, bookSpaceStr);
+        imoq::CopyText(s1, bookSpaceStr);
         strcat(s1, bookBackMsg);
         BookHelp40.emode = 0x1100;
         BookHelp40.str[2] = s0;
@@ -3219,7 +3220,7 @@ void BOOK::Disp05()
 
         msg[i + scrollInfo.pageIndexNum + 1]->SetDrawPos(x + 154, y);
         sprintf(s0, "%7d", charData[i + scrollInfo.pageTop - 1].present);
-        strcpy(s1, (char*)s0);
+        imoq::CopyText(s1, (char*)s0);
         strcat(s1, bookGP);
         msg[i + scrollInfo.pageIndexNum + 1]->SetColor(7);
         if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) {
@@ -3267,7 +3268,7 @@ void BOOK::Disp05()
         if (sel == 0) {
             if (!countOver) {
                 sprintf(s0, "%s%d%s%s", bookPresentTotal2, money, bookGP, bookPeriodStr);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 BookHelp50.str[1] = s1;
                 BookHelp50.str[2] = 0;
 
@@ -3305,14 +3306,14 @@ void BOOK::Disp05()
 
             sprintf(s0, "%s%d%s%s", bookPresent2, charData[now].present, bookGP, bookPeriodStr);
 
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
 
             SetTimeStr(time, hour, min, sec);
             sprintf(s0, "%s%s%s", bookPlayTime, time, bookTime);
-            strcpy(s2, (char*)s0);
+            imoq::CopyText(s2, (char*)s0);
 
             sprintf(s0, bookFmtStrIntStr, bookFriendly, charData[now].friendship, bookFriendly1);
-            strcpy(s3, (char*)s0);
+            imoq::CopyText(s3, (char*)s0);
 
             BookHelp50.str[1] = s1;
             BookHelp50.str[2] = s2;
@@ -3377,7 +3378,7 @@ void BOOK::Disp06()
         msg[2]->SetColor(7);
     }
     sprintf(s0, bookFmtInt5, num0);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
 
@@ -3395,9 +3396,9 @@ void BOOK::Disp06()
         if (sel == 0) {
             if (!countOver) {
                 sprintf(s0, bookFmtInt, num0);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
-                strcpy(help, bookCnt1);
+                imoq::CopyText(help, bookCnt1);
                 strcat(help, s1);
                 strcat(help, bookCnt2);
                 BookHelp60.str[3] = help;
@@ -3429,7 +3430,7 @@ void BOOK::Disp06()
     msg[3]->Disp(bookBreakCnt);
 
     sprintf(s0, bookFmtInt5, num1);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[4], 1);
 
@@ -3449,9 +3450,9 @@ void BOOK::Disp06()
         if (sel == 1) {
             if (!countOver) {
                 sprintf(s0, bookFmtInt, num1);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
-                strcpy(help, bookCnt1);
+                imoq::CopyText(help, bookCnt1);
                 strcat(help, s1);
                 strcat(help, bookCnt2);
                 BookHelp61.str[3] = help;
@@ -3483,7 +3484,7 @@ void BOOK::Disp06()
     msg[5]->Disp(bookIdolCnt);
 
     sprintf(s0, bookFmtInt5, num2);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[6], 1);
 
@@ -3502,9 +3503,9 @@ void BOOK::Disp06()
         if (sel == 2) {
             if (!countOver) {
                 sprintf(s0, bookFmtInt, num2);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
-                strcpy(help, bookCnt1);
+                imoq::CopyText(help, bookCnt1);
                 strcat(help, s1);
                 strcat(help, bookCnt2);
                 BookHelp62.str[3] = help;
@@ -3572,7 +3573,7 @@ void BOOK::Disp07()
         msg[2]->SetColor(7);
     }
     sprintf(s0, bookFmtInt5, num);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     msg[2]->SetDrawPos(x + 182, y + 20);
     SetKanjiType(msg[2], 1);
@@ -3585,9 +3586,9 @@ void BOOK::Disp07()
         if (sel == 0) {
             if (!countOver) {
                 sprintf(s0, bookFmtInt, num);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
-                strcpy(help, bookEncountMsg);
+                imoq::CopyText(help, bookEncountMsg);
                 strcat(help, s1);
                 strcat(help, bookEncountMsg2);
 
@@ -3621,7 +3622,7 @@ void BOOK::Disp07()
     msg[3]->Disp(bookGranpa);
 
     sprintf(s0, bookFmtInt5, num);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     msg[4]->SetDrawPos(x + 182, y + 40);
     SetKanjiType(msg[4], 1);
@@ -3640,9 +3641,9 @@ void BOOK::Disp07()
         if (sel == 1) {
             if (!countOver) {
                 sprintf(s0, bookFmtInt, num);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
-                strcpy(help, bookEncountMsg);
+                imoq::CopyText(help, bookEncountMsg);
                 strcat(help, s1);
                 strcat(help, bookEncountMsg2);
 
@@ -3677,7 +3678,7 @@ void BOOK::Disp07()
     msg[5]->Disp(bookSymbl);
 
     sprintf(s0, bookFmtInt5, num);
-    strcpy(s1, (char*)s0);
+    imoq::CopyText(s1, (char*)s0);
 
     msg[6]->SetDrawPos(x + 182, y + 80);
     SetKanjiType(msg[6], 1);
@@ -3696,9 +3697,9 @@ void BOOK::Disp07()
         if (sel == 2) {
             if (!countOver) {
                 sprintf(s0, bookFmtInt, num);
-                strcpy(s1, (char*)s0);
+                imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
-                strcpy(help, bookCnt1);
+                imoq::CopyText(help, bookCnt1);
                 strcat(help, s1);
                 strcat(help, bookCnt2);
                 BookHelp72.str[3] = help;
@@ -3850,7 +3851,7 @@ void BOOK::Disp08()
             }
 
             sprintf(s0, bookFmtInt5, num);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
             msg[i + 10]->SetDrawPos(x + 182, y);
             if (countOver) {
                 msg[i + 10]->SetColor(18);
@@ -3917,7 +3918,7 @@ void BOOK::Disp08()
             }
 
             sprintf(s0, bookFmtInt5, num);
-            strcpy(s1, (char*)s0);
+            imoq::CopyText(s1, (char*)s0);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
             if (!num) {
                 msg[i + scrollInfo.pageIndexNum]->SetColor(16);
@@ -3949,7 +3950,7 @@ void BOOK::Disp08()
         msg[33]->Disp(puchiFoodTotal);
 
         sprintf(s0, "%6d", foodTotal);
-        strcpy(s1, (char*)s0);
+        imoq::CopyText(s1, (char*)s0);
         msg[34]->SetDrawPos(x + 146, y);
         if (!countOver) {
             msg[34]->SetColor(7);
@@ -3967,9 +3968,9 @@ void BOOK::Disp08()
             if (sel == 0) {
                 if (!countOver) {
                     sprintf(s0, "%d%s%s", foodTotal, bookPuchiNum, bookCnt2);
-                    strcpy(s1, (char*)s0);
+                    imoq::CopyText(s1, (char*)s0);
 
-                    strcpy(s0, s1);
+                    imoq::CopyText(s0, s1);
                     strcat(s0, puchiFoodTotal2);
                     BookHelp82.str[1] = s0;
                     BookHelp82.str[2] = bookBackMsg;
@@ -3988,7 +3989,7 @@ void BOOK::Disp08()
             }
             else {
                 sprintf(s0, "%d%s", saveData->GetPucciFoodCount(now), bookPuchiFoodNum);
-                strcpy(s0, gimmickTbl[now + 22].param.base.name);
+                imoq::CopyText(s0, gimmickTbl[now + 22].param.base.name);
                 strcat(s0, bookPuchiFood);
                 BookHelp82.str[1] = s0;
                 BookHelp82.str[2] = bookBackMsg;

@@ -34,6 +34,7 @@
 #include "string.h"
 #include "stdlib.h"
 #include <iterator>
+#include "imoq/text.h"
 
 namespace {
 
@@ -407,7 +408,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
 
             sp->nCcs = ccStream::GetCCSAdrs(ccGetSkillParam(id)->filename);
 
-            strcpy(name, "ANM_");
+            imoq::CopyText(name, "ANM_");
             strcat(name, ccGetSkillParam(id)->filename);
             sp->nTrack->SetAnm((ccAnmChunk*)sp->nCcs->GetChunkAdrsF(name, 0), 0);
 

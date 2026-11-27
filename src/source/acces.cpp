@@ -17,6 +17,7 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/thread.h"
+#include "imoq/text.h"
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
@@ -463,8 +464,8 @@ void Acces_control::WriteList()
     imoq::Vector<WallData*>::iterator theIterator;
     csr = 0;
 
-    strcpy(colortitle, "#G");
-    strcpy(colorfrom, "#G");
+    imoq::CopyText(colortitle, "#G");
+    imoq::CopyText(colorfrom, "#G");
 
     for (theIterator = wallList.begin() + MinMax; theIterator != wallList.end(); theIterator++) {
         TempWall = *theIterator;

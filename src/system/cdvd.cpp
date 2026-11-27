@@ -4,6 +4,7 @@
 #include "system/cdvd.h"
 #include "system/sysmem.h"
 #include "system/thread.h"
+#include "imoq/text.h"
 
 static upointer iop_buf;
 ccCdvd* ccCd;
@@ -116,8 +117,8 @@ void ccLoadModule(char* name, int args, char* argp)
     char module[64];
     char tmp[64];
 
-    strcpy(module, "cdrom0:\\MODULES\\");
-    strcpy(tmp, name);
+    imoq::CopyText(module, "cdrom0:\\MODULES\\");
+    imoq::CopyText(tmp, name);
 
     strcat(tmp, ";1");
     strupr(tmp);

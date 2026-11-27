@@ -14,6 +14,7 @@
 
 #include "source/namemsg.h"
 #include <iterator>
+#include "imoq/text.h"
 
 static inline void SetPosII(ccSprite* s, int x, int y)
 {
@@ -105,12 +106,12 @@ int Data_Control::Slot_Select()
     pn = saveSys->GetResult();
 
     if (m_CurNo == 0) {
-        strcpy(colortitle[0], "#G");
-        strcpy(colortitleMEMORY[0], "#G");
+        imoq::CopyText(colortitle[0], "#G");
+        imoq::CopyText(colortitleMEMORY[0], "#G");
     }
     if (m_CurNo == 1) {
-        strcpy(colortitle[1], "#G");
-        strcpy(colortitleMEMORY[1], "#G");
+        imoq::CopyText(colortitle[1], "#G");
+        imoq::CopyText(colortitleMEMORY[1], "#G");
     }
 
     strcat(colortitleMEMORY[0], STR_MEMORYCARD);
@@ -558,7 +559,7 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
     char ColStr[10] = "";
     int Y;
     int Y2;
-    strcpy(ColStr, "#G");
+    imoq::CopyText(ColStr, "#G");
 
     Y = 3;
     Y2 = 4;
@@ -700,7 +701,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         dec2sjis(minute, M, 2, 2);
         dec2sjis(second, S, 2, 2);
 
-        strcpy(Str_LV, STR_LV);
+        imoq::CopyText(Str_LV, STR_LV);
         strcat(Str_LV, LV);
 
         sprintf(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);

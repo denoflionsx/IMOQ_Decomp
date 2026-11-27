@@ -29,6 +29,7 @@
 #include "math.h"
 #include "string.h"
 #include <iterator>
+#include "imoq/text.h"
 
 class FOOT {
 public:
@@ -4391,7 +4392,7 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
 
             if (direc & 16) {
                 if (type != 8 && type != 9) {
-                    strcpy(name, "OBJ_0ppp");
+                    imoq::CopyText(name, "OBJ_0ppp");
 
                     coord = static_cast<ccObj*>(room[level][idx]->GetSubstAdrsF(name, false));
                     coord->UpdateLWMatrix();
@@ -4433,7 +4434,7 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
                 }
             }
             if (direc & 32) {
-                strcpy(name, "OBJ_0ppp");
+                imoq::CopyText(name, "OBJ_0ppp");
 
                 coord = static_cast<ccObj*>(room[level][idx]->GetSubstAdrsF(name, false));
                 coord->UpdateLWMatrix();
@@ -4868,7 +4869,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
             minimap[level][idx].flag = 0;
             if (direc & 16) {
                 if (type != 8 && type != 9) {
-                    strcpy(name, "OBJ_0ppp");
+                    imoq::CopyText(name, "OBJ_0ppp");
                     ccCoord* coord = static_cast<ccObj*>(room[level][idx]->GetSubstAdrsF(name, false));
                     coord->UpdateLWMatrix();
                     coord->GetWorldPos(circlePos);
@@ -4892,7 +4893,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
             }
 
             if (direc & 32) {
-                strcpy(name, "OBJ_0ppp");
+                imoq::CopyText(name, "OBJ_0ppp");
                 ccCoord* coord = static_cast<ccObj*>(room[level][idx]->GetSubstAdrsF(name, false));
                 coord->UpdateLWMatrix();
                 coord->GetWorldPos(circlePos);
@@ -5977,7 +5978,7 @@ void DUNGEON::SetClutList(char* add)
             break;
         }
 
-        strcpy(clutname, clutlist);
+        imoq::CopyText(clutname, clutlist);
         strcat(clutname, add);
         if (num < 64) {
             ccClutChunk* c0 = (ccClutChunk*)ccs->GetChunkAdrsF(clutlist, 0);
@@ -6036,7 +6037,7 @@ void DUNGEON::ChangeClut(ccEff* eff, char* add)
             break;
         }
 
-        strcpy(clutname, clutlist);
+        imoq::CopyText(clutname, clutlist);
         strcat(clutname, add);
         clutA = ClutChunkOf(ccs, clutlist);
         clutB = ClutChunkOf(ccs, clutname);
